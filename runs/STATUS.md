@@ -14,11 +14,12 @@ Pläne als `runs/blocks_<ziel>.txt` / `.json`. Ältere Ergebnisse ohne Kampf: `r
 | Ziel | Stand | Plan | Untergrenze | bewiesen |
 |---|---|---|---|---|
 | att30 | fertig (mit Kampf) | 3 h 11 min | 48 min | nein |
-| herb20 … thiev50 | offen bzw. läuft | | | |
+| herb20 | um 22:16 abgebrochen (Cloud übernimmt), Teilstand messreihe/herb20_0.05_abgebrochen.out | | | |
+| gp100k … thiev50 | offen, Cloud übernimmt | | | |
 | fish60 (ohne Kampf, früher) | fertig | 7 h 48 min | | ja, 5 % |
 | wc40 (ohne Kampf, früher) | fertig | 1 h 59 min | | ja, 5 % |
 
-Der PC rechnet den Lauf zu Ende (bis ca. 00:15) und lädt die Ergebnisse dann nochmals hoch.
+Der Lauf auf dem PC wurde um 22:16 beendet, die Cloud (Branch cloud-runs) rechnet die offenen Ziele.
 
 ## Unter Linux starten (Cloud)
 
