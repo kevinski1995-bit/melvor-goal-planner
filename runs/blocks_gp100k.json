@@ -1,40 +1,726 @@
 {
  "goal": "gp100k",
- "seconds": 4910.059329916701,
+ "seconds": 7263.095853318273,
  "replay_ok": true,
  "stages": [],
  "blocks": [
   {
    "kind": "do",
    "start_s": 0.0,
-   "dur_s": 672.2611868575283,
+   "dur_s": 5.54489429277153,
    "skill": "melvorD:Thieving",
    "action": "MAN",
    "action_id": "melvorF:MAN",
    "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 50
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "do",
+   "start_s": 5.54489429277153,
+   "dur_s": 29.268292363321066,
+   "skill": "melvorD:Astrology",
+   "action": "Deedree",
+   "action_id": "melvorF:Deedree",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 250
+    }
+   ],
+   "via": [
+    {
+     "type": "funds",
+     "gp": 100
+    }
+   ],
+   "nr": 2
+  },
+  {
+   "kind": "buy",
+   "start_s": 34.8131866560926,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Pickaxe",
+   "sell": [
+    [
+     "melvorF:Bobbys_Pocket",
+     0.004940419443245073
+    ],
+    [
+     "melvorF:Golden_Stardust",
+     0.1951219490888071
+    ],
+    [
+     "melvorF:Stardust",
+     0.4878048727220178
+    ]
+   ],
+   "ok": true,
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 34.8131866560926,
+   "dur_s": 31.575936104538727,
+   "skill": "melvorD:Mining",
+   "action": "Tin_Ore",
+   "action_id": "melvorD:Tin_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 31.575936104538727
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "do",
+   "start_s": 66.38912276063132,
+   "dur_s": 291.7350542512969,
+   "skill": "melvorD:Mining",
+   "action": "Copper_Ore",
+   "action_id": "melvorD:Copper_Ore",
+   "variant": "",
+   "food": null,
    "gear": [],
    "potion": null,
    "tablets": [],
    "until": [
     {
      "type": "mastery",
-     "action": "melvorF:MAN",
-     "level": 20
+     "action": "melvorD:Copper_Ore",
+     "level": 3
     }
    ],
    "via": [
     {
-     "type": "funds",
-     "gp": 50
+     "type": "time",
+     "seconds": 31.575939419917134
     },
     {
-     "type": "funds",
-     "gp": 100
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 2
+    }
+   ],
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 358.1241770119282,
+   "dur_s": 17.3167577188692,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Bar",
+   "action_id": "melvorD:Bronze_Bar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Tin_Ore"
+    }
+   ],
+   "nr": 6
+  },
+  {
+   "kind": "do",
+   "start_s": 375.44093473079744,
+   "dur_s": 17.3167577188692,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Dagger",
+   "action_id": "melvorD:Bronze_Dagger",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bronze_Bar"
+    }
+   ],
+   "via": [
+    {
+     "type": "item",
+     "item": "melvorD:Bronze_Dagger",
+     "qty": 1
     },
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 2
+    }
+   ],
+   "nr": 7
+  },
+  {
+   "kind": "buy",
+   "start_s": 392.75769244966665,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Axe",
+   "sell": [
+    [
+     "melvorD:Topaz",
+     0.443505125948368
+    ]
+   ],
+   "ok": true,
+   "nr": 8
+  },
+  {
+   "kind": "do",
+   "start_s": 392.75769244966665,
+   "dur_s": 328.89000100000004,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Woodcutting",
+     "level": 10
+    }
+   ],
+   "nr": 9
+  },
+  {
+   "kind": "do",
+   "start_s": 721.6476934496667,
+   "dur_s": 69.86199420380655,
+   "skill": "melvorD:Fletching",
+   "action": "Arrow_Shafts",
+   "action_id": "melvorF:Arrow_Shafts",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fletching",
+     "level": 3
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:Arrow_Shafts",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Fletching",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Arrow_Shafts",
+     "level": 3
+    }
+   ],
+   "nr": 10
+  },
+  {
+   "kind": "do",
+   "start_s": 791.5096876534732,
+   "dur_s": 17.16527863383363,
+   "skill": "melvorD:Mining",
+   "action": "Tin_Ore",
+   "action_id": "melvorD:Tin_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
     {
      "type": "time",
-     "seconds": 16.63467987831459
+     "seconds": 17.16527863383363
+    }
+   ],
+   "nr": 11
+  },
+  {
+   "kind": "do",
+   "start_s": 808.6749662873068,
+   "dur_s": 9.413718418192921,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Bar",
+   "action_id": "melvorD:Bronze_Bar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Tin_Ore"
+    }
+   ],
+   "nr": 12
+  },
+  {
+   "kind": "do",
+   "start_s": 818.0886847054998,
+   "dur_s": 9.413718418192921,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Arrowtips",
+   "action_id": "melvorD:Bronze_Arrowtips",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bronze_Bar"
+    }
+   ],
+   "nr": 13
+  },
+  {
+   "kind": "do",
+   "start_s": 827.5024031236927,
+   "dur_s": 241.97542049570364,
+   "skill": "melvorD:Mining",
+   "action": "Tin_Ore",
+   "action_id": "melvorD:Tin_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Tin_Ore",
+     "level": 3
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Tin_Ore",
+     "level": 2
+    }
+   ],
+   "nr": 14
+  },
+  {
+   "kind": "do",
+   "start_s": 1069.4778236193963,
+   "dur_s": 30.20857258881363,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Bar",
+   "action_id": "melvorD:Bronze_Bar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 4
+    }
+   ],
+   "nr": 15
+  },
+  {
+   "kind": "do",
+   "start_s": 1099.68639620821,
+   "dur_s": 22.4000005,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Arrowtips",
+   "action_id": "melvorD:Bronze_Arrowtips",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 5
+    }
+   ],
+   "nr": 16
+  },
+  {
+   "kind": "do",
+   "start_s": 1122.08639670821,
+   "dur_s": 3.904286044406815,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Gloves",
+   "action_id": "melvorD:Bronze_Gloves",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bronze_Bar"
+    }
+   ],
+   "nr": 17
+  },
+  {
+   "kind": "do",
+   "start_s": 1125.9906827526167,
+   "dur_s": 33.98285482237276,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Bar",
+   "action_id": "melvorD:Bronze_Bar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 6
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Bronze_Bar",
+     "level": 10
+    }
+   ],
+   "nr": 18
+  },
+  {
+   "kind": "do",
+   "start_s": 1159.9735375749897,
+   "dur_s": 13.800000749999993,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Scimitar",
+   "action_id": "melvorD:Bronze_Scimitar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 7
+    }
+   ],
+   "nr": 19
+  },
+  {
+   "kind": "do",
+   "start_s": 1173.7735383249897,
+   "dur_s": 1472.4144278647786,
+   "skill": "melvorD:Cooking",
+   "action": "Bread",
+   "action_id": "melvorD:Bread",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 44
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 2
     },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 16
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 31
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 32
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 34
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 35
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 37
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 38
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 39
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 40
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 41
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 42
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 43
+    }
+   ],
+   "nr": 20
+  },
+  {
+   "kind": "do",
+   "start_s": 2646.1879661897674,
+   "dur_s": 2978.9571705864923,
+   "skill": "melvorD:Thieving",
+   "action": "MAN",
+   "action_id": "melvorF:MAN",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "item",
+     "item": "melvorF:Jeweled_Necklace",
+     "qty": 1
+    }
+   ],
+   "via": [
     {
      "type": "mastery",
      "action": "melvorF:MAN",
@@ -144,58 +830,20 @@
      "type": "level",
      "skill": "melvorD:Thieving",
      "level": 5
-    }
-   ],
-   "nr": 1
-  },
-  {
-   "kind": "buy",
-   "start_s": 672.2611868575283,
-   "dur_s": 0.0,
-   "buy": "shop:melvorD:Iron_Pickaxe",
-   "sell": [],
-   "ok": true,
-   "nr": 2
-  },
-  {
-   "kind": "do",
-   "start_s": 672.2611868575283,
-   "dur_s": 189.8057486130003,
-   "skill": "melvorD:Mining",
-   "action": "Copper_Ore",
-   "action_id": "melvorD:Copper_Ore",
-   "variant": "",
-   "gear": [],
-   "potion": null,
-   "tablets": [],
-   "until": [
+    },
+    {
+     "type": "time",
+     "seconds": 9.098502782235636
+    },
+    {
+     "type": "time",
+     "seconds": 7.665009175568502
+    },
     {
      "type": "mastery",
-     "action": "melvorD:Copper_Ore",
-     "level": 2
-    }
-   ],
-   "nr": 3
-  },
-  {
-   "kind": "do",
-   "start_s": 862.0669354705286,
-   "dur_s": 2312.240878021735,
-   "skill": "melvorD:Thieving",
-   "action": "MAN",
-   "action_id": "melvorF:MAN",
-   "variant": "",
-   "gear": [],
-   "potion": null,
-   "tablets": [],
-   "until": [
-    {
-     "type": "item",
-     "item": "melvorF:Jeweled_Necklace",
-     "qty": 1
-    }
-   ],
-   "via": [
+     "action": "melvorF:MAN",
+     "level": 20
+    },
     {
      "type": "mastery",
      "action": "melvorF:MAN",
@@ -225,14 +873,6 @@
      "type": "mastery",
      "action": "melvorF:MAN",
      "level": 25
-    },
-    {
-     "type": "time",
-     "seconds": 19.463522417704304
-    },
-    {
-     "type": "time",
-     "seconds": 6.861325903087997
     },
     {
      "type": "mastery",
@@ -365,6 +1005,10 @@
      "level": 44
     },
     {
+     "type": "funds",
+     "gp": 40000
+    },
+    {
      "type": "mastery",
      "action": "melvorF:MAN",
      "level": 45
@@ -385,25 +1029,26 @@
      "level": 47
     },
     {
+     "type": "funds",
+     "gp": 50000
+    },
+    {
      "type": "level",
      "skill": "melvorD:Thieving",
      "level": 15
-    },
-    {
-     "type": "time",
-     "seconds": 66.64754339885732
     }
    ],
-   "nr": 4
+   "nr": 21
   },
   {
    "kind": "do",
-   "start_s": 3174.307813492264,
-   "dur_s": 1735.7515164244373,
+   "start_s": 5625.145136776258,
+   "dur_s": 1637.9507165420132,
    "skill": "melvorD:Thieving",
    "action": "MAN",
    "action_id": "melvorF:MAN",
    "variant": "",
+   "food": null,
    "gear": [
     "melvorF:Jeweled_Necklace"
    ],
@@ -446,13 +1091,13 @@
      "level": 51
     },
     {
+     "type": "time",
+     "seconds": 148.7190727130661
+    },
+    {
      "type": "mastery",
      "action": "melvorF:MAN",
      "level": 52
-    },
-    {
-     "type": "funds",
-     "gp": 75000
     },
     {
      "type": "level",
@@ -475,58 +1120,49 @@
      "level": 54
     },
     {
-     "type": "level",
-     "skill": "melvorD:Thieving",
-     "level": 20
-    },
-    {
-     "type": "mastery",
-     "action": "melvorF:MAN",
-     "level": 55
-    },
-    {
-     "type": "funds",
-     "gp": 100000
+     "type": "item",
+     "item": "melvorD:Gold_Topaz_Ring",
+     "qty": 1
     }
    ],
-   "nr": 5
+   "nr": 22
   },
   {
    "kind": "sell",
-   "start_s": 4910.059329916701,
+   "start_s": 7263.095853318271,
    "dur_s": 0.0,
    "sell": [
     [
-     "melvorD:Copper_Ore",
-     52.046282198858904
+     "melvorD:Bronze_Arrowtips",
+     238.6028918864469
     ],
     [
-     "melvorD:Topaz",
-     0.25765486237058866
+     "melvorD:Bronze_Gloves",
+     0.9521430222034075
     ],
     [
-     "melvorD:Sapphire",
-     0.09017920182970601
+     "melvorD:Bronze_Scimitar",
+     5.900000374999997
     ],
     [
-     "melvorD:Ruby",
-     0.09017920182970601
+     "melvorD:Bread",
+     418.9273794152365
     ],
     [
-     "melvorD:Emerald",
-     0.051530972474117726
+     "melvorD:Bread_Perfect",
+     59.535572576256996
     ],
     [
-     "melvorD:Diamond",
-     0.025765486237058863
+     "melvorD:Gold_Topaz_Ring",
+     0.0211656838265184
     ],
     [
      "melvorF:Bobbys_Pocket",
-     7.546490983183892
+     7.338852205627286
     ],
     [
      "melvorF:Jeweled_Necklace",
-     0.8090414714645227
+     0.7625102248915948
     ]
    ],
    "until": [
@@ -534,7 +1170,7 @@
      "type": "goal"
     }
    ],
-   "nr": 6
+   "nr": 23
   }
  ]
 }
