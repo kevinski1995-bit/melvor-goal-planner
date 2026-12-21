@@ -23,6 +23,23 @@ SETTINGS=_settings(); FARMING=bool(SETTINGS.get('farming',False)); _in=SETTINGS.
 INFLOW={i:q/3600 for i,q in (_in.get('items') or {}).items() if q}; INFLOW_GP=(_in.get('gp') or 0)/3600      # per second
 _bad=[i for i in INFLOW if i not in ITEMS]+[i for i,q in list(INFLOW.items())+[('gp',INFLOW_GP)] if q<0]
 if _bad: raise ValueError(f'settings.json: unknown item or negative inflow: {_bad}')
+def _unlimited():
+    """items that never run out ("unlimited_items" in settings.json: a list, or "herbs" = every herb Farming grows, the default;
+    [] switches it off). No action needs them as an input any more, so there is no stock of them to sell either; what
+    is found on the way (Thieving) is ordinary loot."""
+    u=SETTINGS.get('unlimited_items','herbs'); H=[r['productId'] for r in SK['melvorD:Farming']['recipes'] if r['categoryID']=='melvorD:Herb']
+    u=set(H) if u=='herbs' else {x for i in u for x in (H if i=='herbs' else [i])}
+    bad=[i for i in u if i not in ITEMS]
+    if bad: raise ValueError(f'settings.json: unknown item in unlimited_items: {bad}')
+    return u
+UNLIMITED=_unlimited()
+# TEMPORARY, until combat is planned (then make the default []): second ingredients of the first potions that come from combat or
+# Farming. Only Herblore gets them for nothing, else free chicken would also be free Cooking XP and money.
+UNLIMITED_HERBLORE=set(SETTINGS.get('unlimited_in_herblore',['melvorD:Potato_Seed','melvorD:Bones','melvorD:Raw_Chicken','melvorD:Raw_Beef','melvorF:Goo']))
+if any(i not in ITEMS for i in UNLIMITED_HERBLORE): raise ValueError('settings.json: unknown item in unlimited_in_herblore')
+for _a in ACTIONS:
+    _u=UNLIMITED|UNLIMITED_HERBLORE if _a.skill=='melvorD:Herblore' else UNLIMITED
+    if any(i in _u for i in _a.inputs): _a.inputs={i:q for i,q in _a.inputs.items() if i not in _u}
 def net(r):
     """rates of an action plus the background inflow (the action's own dict stays untouched)"""
     if not INFLOW and not INFLOW_GP: return r
@@ -45,7 +62,12 @@ def match(scope,a,cat=None):
     if 'realmID' in scope and scope['realmID']!='melvorD:Melvor': return False
     if 'currencyID' in scope and scope['currencyID']!='melvorD:GP': return False
     return True
+_MM={}; _PM={}                 # memo: the lists are read only
 def mastery_mods(a,mlev):
+    k=(a.skill,a.id,a.name,mlev); z=_MM.get(k)
+    if z is None: z=_MM[k]=_mastery_mods(a,mlev)
+    return z
+def _mastery_mods(a,mlev):
     out=[]
     for b in MLB[a.skill]:
         if b.get('filter') and not a.name.endswith(b['filter']): continue
@@ -56,6 +78,10 @@ def mastery_mods(a,mlev):
             sc=dict(sc); sc.pop('actionID',None); out.append((k,sc,v*n))
     return out
 def pool_mods(s,pct):
+    k=(s,sum(pct>=b['percent'] for b in MPB[s])); z=_PM.get(k)
+    if z is None: z=_PM[k]=_pool_mods(s,pct)
+    return z
+def _pool_mods(s,pct):
     out=[]
     for b in MPB[s]:
         if b.get('realm','melvorD:Melvor')!='melvorD:Melvor': continue
@@ -115,7 +141,10 @@ def rates(a,st,optimistic=False,mlev=None,extra=(),tablets=()):
     sources (potion, tablets, synergy, astrology, agility, equipment ...).
     optimistic=True gives a valid UPPER bound on every rate (used by the lower bound)."""
     mods,ml=active_mods(st,a,optimistic,mlev); mods=mods+list(extra)
-    S=lambda k: modsum(mods,a,k)
+    sums={}                                      # every key once, instead of a pass over all modifiers per key
+    for k,sc,v in mods:
+        if not sc or match(sc,a): sums[k]=sums.get(k,0)+v
+    S=lambda k: sums.get(k,0)
     pct=S('skillInterval')+(S('summoningSynergy_Octopus_Leprechaun') if a.id=='melvorF:FISHERMAN' else 0); flat=S('flatSkillInterval')
     I=r50(a.base_ms*(1+pct/100)+flat)
     dbl=min(100,max(0,S('skillItemDoublingChance')+S('globalItemDoublingChance')))

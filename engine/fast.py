@@ -430,6 +430,7 @@ def _highs_all(cost,A,b):
         except (AttributeError,TypeError): pass       # other scipy version
     res=linprog(cost,A_ub=A,b_ub=b,bounds=(0,None),method='highs')
     return (0,res.fun,res.x,-res.ineqlin.marginals) if res.status==0 else (res.status,None,None,None)
+COARSE=False              # play-outs of goals with huge LPs: few time intervals, no first_glove; still a valid bound, only weaker
 TIMES=(.02,.04,.07,.11,.15,.2,.26,.32,.39,.46,.54,.62,.7,.79,.89)
 def _chain(g,own): return {h for h in ancestors(g)|{g} if h not in own and (gprice(h) or 0)>0}
 def _ichain(g,own): return {h for h in ancestors(g)|{g} if h not in own and GLOBAL[h]['kind']!='shop' and GLOBAL[h].get('cost')}
@@ -529,7 +530,7 @@ def solve_timed(req,st,UB,closure):
     Time L spent in intervals from th on is at most max(0,T-th). While only T >= b is known this is relaxed to the
     chord between b and UB; every solve raises b."""
     if UB<=1e-3: return {'status':2,'LB_h':None},None       # no time left (goal reached or not: the caller has checked)
-    starts=[0.0]+[f*UB for f in TIMES]; Rs=[]
+    starts=[0.0]+[f*UB for f in ((.1,.35) if COARSE else TIMES)]; Rs=[]
     for t in starts[1:]+[UB]: Rs.append(closure(t,Rs[-1] if Rs else None))
     bv=_ti_blocks(st,Rs,starts,UB,set(req.xp)); bl=[x[0] for x in bv]
     for x in bv:
@@ -628,7 +629,7 @@ def solve_timed(req,st,UB,closure):
     # cases, so the smallest bound of the open cases is a bound.
     r=optimum(A,b)
     if r[0]!=0: return {'status':r[0],'LB_h':None},Rs[-1]
-    if glove and not hasattr(st,'maxglove'):
+    if glove and not hasattr(st,'maxglove') and not COARSE:
         jr=[]
         for i,(jh,share,E) in glove.items():
             if r[2][:n][jh].sum()<.05*r[1]: continue       # hardly worn: not worth a bound of its own
@@ -730,11 +731,12 @@ def _result(fun,x,mg,cost,A,b,thr,ir,gr,bl,off,keep,n):
         if i<ir: D[('thr',KEYS[int(thr[i,0])],float(thr[i,1]))]=float(mg[i])
         elif i<gr: D[('item',_T.items[i-ir])]=float(mg[i])
         else: D[('gp',)]=float(mg[i])
-    out['duals']=D; fb={}
+    out['duals']=D; fb={}; use=out['use']={}
     red=(cost+A.T@mg)[:n]; ai=np.concatenate([b.ai for b in bl])[keep]; m=ai>=0       # smallest reduced cost per action
     rc=np.full(len(CAT),np.inf); np.minimum.at(rc,ai[m],red[m]); out['redc']={i:float(rc[i]) for i in np.nonzero(rc<np.inf)[0]}
     for j in np.nonzero((x[:n]>1)&(cost[:n]>0))[0]:
         g=int(keep[j]); q=int(np.searchsorted(off,g,'right'))-1; a=bl[q].acts[g-off[q]]
+        use[a]=use.get(a,0)+float(x[j])
         for z in GREL.get(a,()): fb[z]=fb.get(z,0)+float(x[j])
     out['freeboosts']=fb
     return out

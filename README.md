@@ -74,6 +74,10 @@ purchases; boosts with a drawback must be equal). Check: `engine/t_dominance.py`
 
 ## Farming and Township: background inflow
 
+Herbs never run out (`unlimited_items` in `settings.json`, default `["herbs"]`, `[]` switches it off): they cost nothing and
+there is no stock of them to sell. **Temporary, until combat is planned:** `unlimited_in_herblore` gives Herblore alone also
+potato seeds, bones, raw chicken, raw beef and goo; the time to get them is not in the plans. Then make its default `[]`.
+
 Neither is planned; their levels stay as in the save. What they deliver is a constant inflow, set in `settings.json`
 next to this file (default: none):
 

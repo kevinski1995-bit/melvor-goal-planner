@@ -91,6 +91,19 @@ class Dominance:
         if M.shape[1]<d: M=np.hstack([M,np.zeros((M.shape[0],d-M.shape[1]))])
         if n==M.shape[0]: M=np.vstack([M,np.zeros_like(M)])
         M[n]=v; s.b[own]=(n+1,M); return False
+def subgoals(o,st,D):
+    """prices with a value for levels the LP solution needs but does not price: there a locked action may earn the XP that
+    unlocks it. The best way to train such a skill gets a small value (.15 s per s), so it is done when nothing better is."""
+    need={}
+    for a,x in o.get('use',{}).items():
+        for k,l in base_reqs(a):
+            if k[0]=='xp' and cur(st,k)<l-1e-6 and x>10: need[k]=min(need.get(k,1e18),l)
+    if not need: return D
+    D=dict(D)
+    for k,l in need.items():
+        m=max([finish_rates(b,rates(b,st,False,None,extra=[]),[],None)['xp'] for b in SIMACT if b.skill==k[1] and reqs_met(base_reqs(b),st)] or [0])
+        if m>0: D[('thr',k,l)]=D.get(('thr',k,l),0)+.15/m
+    return D
 def _rollout(blob,t,UB):
     """play greedily from a state to the goal, best LP value first, prices refreshed every few steps: (time, steps) or None.
     Only finds plans, proves nothing. Uses the preselected actions, like the plan phase."""
@@ -100,9 +113,10 @@ def _rollout(blob,t,UB):
             if goal_done(_S.req,n.st): return n.t,n.plan
             if d is None or k-kl>=25 or k>kl and n.t-tl>=UB/40:
                 kl=k; tl=n.t
-                o,_=bound(_S.req,n.st,UB-n.t,_CUT)
+                t1=time.time(); o,_=bound(_S.req,n.st,UB-n.t,_CUT)
+                if time.time()-t1>4: fast.COARSE=True          # prices need no proof
                 if o['status']==2 or o['status']==0 and n.t+o['LB_h']*3600>=UB: return None
-                d=o.get('duals') or d or {}
+                d=subgoals(o,n.st,o.get('duals') or d or {})
             n.lp={'duals':d}; k+=1; c=None
             for kid in _S.gen_kids(n)[:5]:
                 c=_S.make_child(n,kid)
@@ -112,7 +126,7 @@ def _rollout(blob,t,UB):
                 kl=-10**9; continue
             n=c
         return None
-    finally: _S.tmax=INF; _S.every=ev; fast.MAXCASES=mc; _S.P.chunk=ch
+    finally: fast.COARSE=False; _S.tmax=INF; _S.every=ev; fast.MAXCASES=mc; _S.P.chunk=ch
 class PNode:
     __slots__=('t','blob','parent','step','kids','key','stage')
     def __init__(s,t,blob,parent,step,key): s.t=t; s.blob=blob; s.parent=parent; s.step=step; s.kids=None; s.key=key; s.stage=0
