@@ -129,24 +129,35 @@ def path(n):
     return out
 
 ROLL_S=120
-def first_plan(req,log=True):
-    """a first plan from play-outs of the start state alone (one core): (time s, plan) or (INF, None)"""
+def _play(limit):
+    z=_rollout(pack(_ROOT),0.0,limit); return limit,z
+def first_plan(req,log=True,workers=None,eps=0.0):
+    """a first plan from play-outs of the start state, one process per time limit: (time s, plan) or (INF, None).
+    The limit decides which prices a play-out follows, so limits are tried side by side and the shortest plan is kept;
+    then once more with limits around it."""
     global _S,_CUT
     maxr=max_rates(bound3.solve(req,State())['cols']); search._init(req,maxr,dict(search._XPIDX)); compress_xpidx()
     _S=Search(req); _S.pool=None; _S.every=False; _CUT='s'; root=_S.root_st; o,_=bound(req,root,INF,'s'); best=(INF,None)
     if o['status']!=0 or not o['LB_h']: return best
-    lb=o['LB_h']*3600
-    for f in (1.5**k for k in range(1,16)):
-        z=_rollout(pack(root),0.0,lb*f)
-        if log: print(f"  play-out below {lb*f/3600:.3f} h: {'plan %.4f h'%(z[0]/3600) if z else 'none'}",flush=True)
-        if z: best=z; break
-    while best[1]:
-        z=_rollout(pack(root),0.0,best[0])
-        if not z or z[0]>=best[0]*(1-1e-6): return best
-        best=z
-        if log: print(f"  play-out plan {z[0]/3600:.4f} h",flush=True)
+    lb=o['LB_h']*3600; W=min(workers or os.cpu_count() or 4,20); t0=time.time()
+    for rnd in range(3):
+        lim=[lb*1.5*40**(k/max(W-1,1)) for k in range(W)] if rnd==0 else [best[0]*(1-.012*k) for k in range(W)]
+        old=best[0]; end=None; left=len(lim)
+        with mp.get_context('spawn').Pool(W,_winit,(req,maxr,dict(search._XPIDX),'s',False,root)) as pool:     # leaving it ends the rest
+            it=pool.imap_unordered(_play,lim)
+            while left and not (end and time.time()>end):
+                try: l,z=it.next(timeout=1.0)
+                except mp.TimeoutError: continue
+                left-=1
+                if log and not z: print(f"  play-out below {l/3600:.3f} h: none after {time.time()-t0:.0f} s",flush=True)
+                if z and z[0]<best[0]:
+                    best=z; end=time.time()+max(15.0,.5*(time.time()-t0))        # shorter limits get some more time
+                    if log: print(f"  play-out plan {z[0]/3600:.4f} h (limit {l/3600:.2f} h) after {time.time()-t0:.0f} s",flush=True)
+                    if eps:              # good enough already: no plan shorter than the cut
+                        o,_=bound(req,root,best[0]/(1+eps),'s')
+                        if o['status']==2 or o['status']==0 and o['LB_h']*3600*(1+eps)>=best[0]: return best
+        if not best[1] or best[0]>=old*(1-2e-3): break
     return best
-STAGES=(.05,.02,.01)
 def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True,eps=0.05,proven=0.0,rootp=0.0,stages=None,begin=None):
     if not FARMING and req.xp.get('melvorD:Farming',0)>0: raise ValueError('Farming runs in the background: no goal with Farming XP')
     t0=time.time(); best=plan; cnt=itertools.count(); S=Search(req); root=root or S.root_st
