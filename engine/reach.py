@@ -9,7 +9,7 @@ resource separately; what this pays for or unlocks is added, until nothing chang
 time: take the first moment a plan owns / unlocks something outside the closure. Until then all its rates were
 at most the closure's, so its GP, items, XP and mastery were too, and the closure would contain the new thing.
 Everything outside the closure can therefore be banned from bounds and decisions for plans shorter than T."""
-import bisect, math
+import bisect, copy, math
 from planner2 import *
 from planner2 import _mastery_milestones
 import planner2, bound3, model, fights
@@ -97,19 +97,19 @@ class Reach:
         return True
     def gear(s,a): return [g for g in GEAR_REL[a] if s.met(g['reqs'])]
     def usable(s,c): return all(s.amt.get(f['item'],0)>0 for f in c[2]) and (not c[3] or s.amt.get(c[3]['item'],0)>0) and s.met(c[4])
-    def runs(s,a):
+    def runs(s,a,stx=None):
         for k,q in BASE[a]:
             if q>s.get(k): return False
         for i in IN_[a]:
             if s.amt.get(i,0)<=0: return False
-        return a.kind!='combat' or fights.survives(a,s.stx,True)
+        return a.kind!='combat' or fights.survives(a,stx or s.stx,True)
     def allfights(s,stx):
         """best rate of every resource over all reachable fights"""
         ok=tuple(q<=s.get(k) for k,q in FREQ); fd=any(s.amt.get(i,0)>0 for i in FEAT); key=(stx.flv,stx.cgear,ok,fd); m=s.F.get(key)
         if m is None:
             m={}
             for a in FIGHTS_:
-                if not s.runs(a): continue
+                if not s.runs(a,stx): continue
                 for k,x in s.rates_of(a,stx).items():
                     if x>m.get(k,0): m[k]=x
             if len(s.F)>50000: s.F.clear()
@@ -150,10 +150,11 @@ class Reach:
             if NM.get(k,0)>0:
                 ma=mastery_actions(k); stx.mcap[k]=(sum(a.level<=stx.lcap[k] for a in ma),sum(lvl99(('c',a.id),max(s.mxp.get(a.id,0),st.mxp.get(a.id,0))) for a in ma)/(99*NM[k]))
         # equipment: owned, found, made, or for sale at a price that can be earned
-        stx.cgear=fights.pieces(i for i in fights.EQ if s.amt.get(i,0)>=1-1e-9 or SHOP_EQ.get(i,1e18)<=s.gp); s.stx=stx
+        s.gearall=fights.pieces(i for i in fights.EQ if s.amt.get(i,0)>=1-1e-9 or SHOP_EQ.get(i,1e18)<=s.gp); s.stx=stx
         T=s.dT; b0=s.b0; top={}; xr={}
-        stx.flv=fights.levels(stx,True)
-        for k,x in s.allfights(stx).items():
+        stx.flv=fights.levels(stx,True); stx.cgear=fights.canon(s.gearall,stx.flv)
+        up=copy.copy(stx); up.flv=tuple(fights.UP[l] for l in stx.flv); up.cgear=fights.canon(s.gearall,up.flv)     # levels rounded up: fewer different cases
+        for k,x in s.allfights(up).items():
             top[k]=x
             if x>0 and k[0]=='xp': xr[k[1]]=[(0,x)]
         for a in NOFIGHT:
@@ -280,7 +281,7 @@ def relevant(R,P):
             for k,q in rq: need(k,q)
         sk=a.skill
         if a.kind=='combat':                                               # levels, equipment and food all make fights faster
-            U.update(('xp',k) for k in fights.CS); U.update(('item',i) for i in R.stx.cgear); U.update(('item',i) for i in CB.FOOD if R.amt.get(i,0)>0)
+            U.update(('xp',k) for k in fights.CS); U.update(('item',i) for i in R.gearall); U.update(('item',i) for i in CB.FOOD if R.amt.get(i,0)>0)
         if a.kind=='thieving': U.add(('xp',sk))                             # success chance rises with the level
         if a.mastery and NM.get(sk,0)>0:
             up=R.pstep(sk,R.pool.get(sk,0))>R.pstep(sk,st.pool.get(sk,0))

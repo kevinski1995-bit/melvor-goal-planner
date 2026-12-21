@@ -106,6 +106,7 @@ def kid_bound(node,a,dt):
     o=node.lp or {}
     if 'redc' not in o or node.h is None or node.h>=INF: return node.f
     d=o['redc'].get(CATI[id(a)])
+    if d is None and a.kind=='combat': return node.f         # maybe only left out because another fight dominates it (fights.front)
     return INF if d is None else max(node.f,node.t+node.h+max(0.0,d)*dt*(1-1e-7)-1e-6)
 def _init(req,maxr,xpidx):
     global _REQ,_MAXR

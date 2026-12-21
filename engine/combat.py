@@ -70,7 +70,7 @@ for iid,it in ITEMS.items():
             if 'key' in e: st[e['key']]=st.get(e['key'],0)+e['value']
         rq=[(('xp',r['skillID']),X(r['level'])) for r in it.get('equipRequirements',[]) if r['type']=='SkillLevel']
         if any(r['type']!='SkillLevel' for r in it.get('equipRequirements',[])): rq.append((('unsupported','equipreq'),1))
-        EQUIP.append(dict(item=iid,slot=it['validSlots'][0],stats=st,reqs=rq,atype=it.get('attackType'),twohand='Shield' in it.get('occupiesSlots',[]),ammo=it.get('ammoType')))
+        EQUIP.append(dict(item=iid,slot=it['validSlots'][0],stats=st,reqs=rq,atype=it.get('attackType'),twohand='Shield' in it.get('occupiesSlots',[]),ammo=it.get('ammoType'),needs=None if it.get('ammoTypeRequired') in (None,'None') else it['ammoTypeRequired'],thrown='Weapon' in it.get('occupiesSlots',[])))
 FOOD={i:it['healsFor'] for i,it in ITEMS.items() if it.get('healsFor')}
 
 def std_stat(lvl,bonus): return (lvl+9)*(bonus+64)

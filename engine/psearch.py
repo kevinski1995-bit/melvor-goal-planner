@@ -125,7 +125,7 @@ def wish(req,o,st,left,ban=()):
     v0=full(st); lv=dict(zip(fights.CS,fights.levels(st,False))); c=[]
     if v0<=0: v0=1e-9
     T=min(left,sum(use.values())/v0)                      # the LP's fights take 1/v0 times as long at the present strength
-    for i in R.stx.cgear:
+    for i in R.gearall:
         if i in own or i in ban or not all(level(q)<=lv.get(k[1],1) for k,q in fights.EQ[i]['reqs']): continue
         s2=st.copy(); s2.items[i]=1.0; v=full(s2)
         if v>v0*1.02: c.append((T*(1-v0/v),i))

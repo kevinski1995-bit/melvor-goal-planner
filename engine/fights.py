@@ -40,6 +40,26 @@ class _Set(tuple):
 _SETS={}
 def pieces(it):
     t=_Set(sorted(it)); return _SETS.setdefault(t,t)
+TIER=sorted({1,3,5,8,10,13,15,18,20,23,25,28,30}|set(range(35,96,5))|{99}); UP=[next(t for t in TIER if t>=l) for l in range(100)]
+_CN={}
+def canon(raw,flv):
+    """the pieces of a set that can matter at these levels: usable, and no other usable piece of the slot is at least as good"""
+    k=(raw,flv); z=_CN.get(k)
+    if z is None:
+        lv=dict(zip(CS,flv)); g={}
+        for i in raw:
+            e=EQ[i]
+            if all(level(q)<=lv.get(s,1) for (_,s),q in e['reqs']):
+                g.setdefault((e['slot'],e['atype'],e['ammo'],e['needs'],e['twohand'],e['thrown']),[]).append(i)
+        out=[]
+        for l in g.values():
+            ks=sorted({x for i in l for x in EQ[i]['stats'] if x!='attackSpeed'}); v={i:tuple(EQ[i]['stats'].get(x,0) for x in ks)+(-(EQ[i]['stats'].get('attackSpeed',4000) or 4000),) for i in l}; keep=[]
+            for i in sorted(l,key=lambda i:(-sum(v[i]),i)):
+                if not any(all(x>=y for x,y in zip(v[j],v[i])) for j in keep): keep.append(i)
+            out+=keep
+        if len(_CN)>50000: _CN.clear()
+        z=_CN[k]=pieces(out)
+    return z
 def levels(st,opt):
     if opt:
         z=getattr(st,'flv',None)
@@ -51,27 +71,52 @@ def equipment(st,opt):
     if opt: return getattr(st,'cgear',None) or ()
     return pieces(i for i,q in st.items.items() if q>=1-1e-9 and i in EQ)
 def _stats(L,eq,sid,opt):
+    """real: (stats, pieces worn). Bound: a list of stats, one per weapon worth holding, every other slot at its best"""
     k=(L,eq,sid,opt); z=_S.get(k)
     if z is None:
         if len(_S)>50000: _S.clear()
         lv=dict(zip(CS,L)); at=CB.STYLES[sid]['attackType']; c=[EQ[i] for i in eq if all(level(q)<=lv.get(s,1) for (_,s),q in EQ[i]['reqs'])]
-        if at=='ranged': c=[e for e in c if e['slot']!='Quiver' or True]
-        if opt: z=(_best_each(c,at),())
-        else: z=CB.best_stats(c,sid,at)
+        wp=[e for e in c if (e['slot']=='Weapon' or e['thrown']) and (e['atype'] or 'melee')==at]; rest=[e for e in c if e['slot'] not in ('Weapon','Quiver')]
+        hold=[]                                             # (weapon, ammunition): thrown weapons are their own ammunition
+        for w in wp:
+            if at!='ranged' or w['thrown'] or not w['needs']: hold.append((w,None)); continue
+            am=[e for e in c if e['slot']=='Quiver' and not e['thrown'] and e['ammo']==w['needs']]
+            if am: hold.append((w,_best_each(am) if opt else max(am,key=lambda e:e['stats'].get('rangedStrengthBonus',0))))
+        if at!='ranged': hold.append((None,None))           # fists; a staff is no condition for spells
+        z=_hold_opt(hold,rest) if opt else _hold_real(hold,rest,sid,at)
         _S[k]=z
     return z
-def _best_each(c,at):
+def _hold_real(hold,rest,sid,at):
+    best=None; ac,st_={'melee':(CB.ACC_KEY.get(sid,'stabAttackBonus'),'meleeStrengthBonus'),'ranged':('rangedAttackBonus','rangedStrengthBonus'),'magic':('magicAttackBonus','magicDamageBonus')}[at]
+    for w,am in hold:
+        stats,worn=CB.best_stats([e for e in rest if not (w and w['twohand'] and e['slot']=='Shield')],sid,at); worn=[i for i in worn]
+        for e in (w,am):
+            if e is not None:
+                worn.append(e['item'])
+                for k,v in e['stats'].items(): stats[k]=stats.get(k,0)+v
+        sc=(64+stats.get(ac,0))*(64+stats.get(st_,0))/(stats.get('attackSpeed',4000) or 4000)+1e-6*stats.get('damageReduction',0)
+        if best is None or sc>best[0]: best=(sc,stats,worn)
+    return (best[1],best[2]) if best else ({},[])
+def _hold_opt(hold,rest):
+    b2=_best_each([e for e in rest if e['slot']!='Shield']); b1=_best_each(rest); out=[]
+    for w,am in hold:
+        t=dict(b2 if w and w['twohand'] else b1)
+        for d in (w and w['stats'],am):
+            for k,v in (d or {}).items(): t[k]=t.get(k,0)+v
+        out.append(t)
+    keys=sorted({k for t in out for k in t if k!='attackSpeed'}); vec=[[t.get(k,0) for k in keys]+[-(t.get('attackSpeed',4000) or 4000)] for t in out]; keep=[]
+    for i in sorted(range(len(out)),key=lambda i:-sum(vec[i])):
+        if not any(all(x>=y for x,y in zip(vec[j],vec[i])) for j in keep): keep.append(i)
+    return [out[i] for i in keep]
+def _best_each(c):
     """every stat at its maximum per slot, separately (nobody can wear more)"""
     sl={}
     for e in c:
-        if e['slot']=='Weapon' and e['atype'] and e['atype']!=at: continue
         d=sl.setdefault(e['slot'],{})
-        for k,v in e['stats'].items():
-            if k=='attackSpeed': d[k]=min(d.get(k,1e9),v) if v>0 else d.get(k,4000)
-            else: d[k]=max(d.get(k,0),v)
+        for k,v in e['stats'].items(): d[k]=max(d.get(k,0),v)
     t={}
     for d in sl.values():
-        for k,v in d.items(): t[k]=min(t.get(k,4000),v) if k=='attackSpeed' else t.get(k,0)+v
+        for k,v in d.items(): t[k]=t.get(k,0)+v
     return t
 def front(acts,stx,st,rel):
     """the fights a bound needs: one that another fight beats or equals in every resource (same variant, no harder entry) can be
@@ -119,8 +164,8 @@ def survives(a,st,opt):
         z=_V[k]=_survives(a,st,opt)
     return z
 def _survives(a,st,opt):
-    sid=a.extra['style']; L=levels(st,opt); stats=_stats(L,equipment(st,opt),sid,opt)[0]
-    return _one_hit(CB.MON[a.extra['mon']],sid,stats)<L[CS.index(HP)]*CB.NUM
+    sid=a.extra['style']; L=levels(st,opt); z=_stats(L,equipment(st,opt),sid,opt)
+    return any(_one_hit(CB.MON[a.extra['mon']],sid,x)<L[CS.index(HP)]*CB.NUM for x in (z if opt else z[:1]))
 NONE={'aps':0.0,'I':1000,'xp':0.0,'items':{},'xp2':{},'marks':{},'gp':0.0,'mxp':0.0,'pool':0.0,'pet':0.0,'succ':1.0,'S':{}}
 def _none(): return dict(NONE,items={},xp2={},marks={},S={})
 def best_food(st):
@@ -129,22 +174,22 @@ def best_food(st):
     return max(f)[1] if f else None
 def rates(a,st,opt,extra):
     eat=any(k==EAT for k,_,_ in extra); L=levels(st,opt); eq=equipment(st,opt); sid=a.extra['style']; at=CB.STYLES[sid]['attackType']; spell=None; ammo=None
-    stats,worn=_stats(L,eq,sid,opt); lv=dict(zip(CS,L))
+    z=_stats(L,eq,sid,opt); lv=dict(zip(CS,L)); stats,worn=(z,()) if opt else z
     if at=='magic':
         ok=[s for s in CB.STD_SPELLS if s['level']<=lv['melvorD:Magic'] and (opt or all(st.items.get(r,0)>1e-9 for r in s['runes']))]
         if not ok: return _none()
         spell=max(ok,key=lambda z:z['maxHit'])
     if at=='ranged':
         if opt:
-            if not any(EQ[i]['slot']=='Weapon' and EQ[i]['atype']=='ranged' for i in eq): return _none()
+            if not stats: return _none()
         else:
-            w=next((EQ[i] for i in worn if EQ[i]['slot']=='Weapon'),None); ammo=next((i for i in worn if EQ[i]['slot']=='Quiver'),None)
-            if w is None or w['atype']!='ranged' or w['ammo'] is not None and (ammo is None or EQ[ammo]['ammo']!=w['ammo']): return _none()
-            if w['ammo'] is None: ammo=None
+            w=next((EQ[i] for i in worn if EQ[i]['slot']=='Weapon' or EQ[i]['thrown']),None)
+            if w is None: return _none()
+            ammo=w['item'] if w['thrown'] else next((i for i in worn if EQ[i]['slot']=='Quiver'),None)
     k=(a.id,L,eq,opt,spell and spell['id'],eat); z=_C.get(k)
     if z is None:
         if len(_C)>200000: _C.clear()
-        z=_C[k]=_fight(a,lv,stats,sid,spell,opt)
+        z=_C[k]=_fight_opt(a,lv,stats,sid,spell) if opt else _fight(a,lv,stats,sid,spell,opt)
     if z is None: return _none()
     f,need,share=z; r=_none(); s=1.0
     if not eat: s=share
@@ -164,6 +209,11 @@ def rates(a,st,opt,extra):
             for ru,q in spell['runes'].items(): it[ru]=it.get(ru,0)-q*f['attacks']*s
         if ammo: it[ammo]=it.get(ammo,0)-f['attacks']*s
     return r
+def _fight_opt(a,lv,stats,sid,spell):
+    """the fastest weapon, with the smallest need of food per kill and the largest share of fighting time any weapon gives"""
+    l=[z for z in (_fight(a,lv,x,sid,spell,True) for x in stats) if z]
+    if not l: return None
+    f=max(l,key=lambda z:z[0]['kps'])[0]; return f,min(z[1]/z[0]['kps'] for z in l)*f['kps'],min(1.0,max(z[2]*z[0]['kps'] for z in l)/f['kps'])
 def _fight(a,lv,stats,sid,spell,opt):
     m=CB.MON[a.extra['mon']]; hp=lv[HP]*CB.NUM
     if _one_hit(m,sid,stats)>=hp: return None
