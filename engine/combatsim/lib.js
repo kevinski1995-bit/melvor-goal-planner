@@ -24,20 +24,20 @@ var __sim=function(cfg){
   const oE=C.onEnemyDeath; C.onEnemyDeath=function(){kills++;return oE.call(C);};
   const oP=C.onPlayerDeath; C.onPlayerDeath=function(){deaths++;P.hitpoints=P.stats.maxHitpoints;};
   const oL=C.loot.add; C.loot.add=function(item,q){loot[item.id]=(loot[item.id]||0)+q;return true;};
-  let dmgIn=0,healed=0; const oD=P.damage; P.damage=function(a,src,t){dmgIn+=a;return oD.call(P,a,src,t);}; const oH=P.heal; P.heal=function(a){healed+=a;return oH.call(P,a);};
+  let dmgIn=0,healed=0; const oD=P.damage; P.damage=function(a,src,t){dmgIn+=a;return oD.call(P,a,src,t);}; let inEat=false,regenHP=0; const oEat=P.eatFood; P.eatFood=function(...a){inEat=true;try{return oEat.apply(P,a)}finally{inEat=false}}; const oH=P.heal; P.heal=function(a){const b=P.hitpoints;const r=oH.call(P,a);const d=P.hitpoints-b; if(inEat)healed+=d; else regenHP+=d; return r;};
   const xp0={}; for(const s of game.skills.allObjects) xp0[s.localID]=s.xp;
   const gp0=game.gp.amount, sc0=game.slayerCoins.amount, food0=P.food.currentSlot.quantity;
   const m=game.monsters.getObjectByID(cfg.monster); const area=cfg.area?game.combatAreas.getObjectByID(cfg.area)??game.slayerAreas.getObjectByID(cfg.area):game.getMonsterArea(m);
-  C.selectMonster(m,area);
+  C.selectMonster(m,area); var __selOK=!!C.selectedMonster;
   const __lu=new Map(); for(const s of game.skills.allObjects){__lu.set(s,s.levelUp); s.levelUp=function(){};}
   const N=cfg.ticks||360000; let err=null;
   try{for(let i=0;i<N;i++){game.tick(); if(!C.isActive){C.selectMonster(m,area);} }}catch(e){err=e.message+' @ '+e.stack.split('\n')[1].trim();}
   for(const [s,f] of __lu) s.levelUp=f;
-  P.damage=oD;P.heal=oH;
+  P.damage=oD;P.heal=oH;P.eatFood=oEat;
   C.onEnemyDeath=oE;C.onPlayerDeath=oP;C.loot.add=oL;
   try{C.stop(true,true)}catch(e){}
   const h=N*TICK_INTERVAL/3.6e6, xp={};
   for(const s of game.skills.allObjects){const d=s.xp-xp0[s.localID]; if(d>0.001)xp[s.localID]=+(d/h).toFixed(1);}
   for(const k in loot) loot[k]=+(loot[k]/h).toFixed(3);
-  return {err,hours:h,killsPerHour:+(kills/h).toFixed(2),deathsPerHour:+(deaths/h).toFixed(3),xpPerHour:xp,gpPerHour:+((game.gp.amount-gp0)/h).toFixed(1),slayerCoinsPerHour:+((game.slayerCoins.amount-sc0)/h).toFixed(1),damageInPerHour:+(dmgIn/h).toFixed(0),healPerHour:+(healed/h).toFixed(0),foodPerHour:+((food0-P.food.currentSlot.quantity)/h).toFixed(2),lootPerHour:loot,stats:{maxHit:P.stats.maxHit,accuracy:P.stats.accuracy,interval:P.stats.attackInterval,maxHP:P.stats.maxHitpoints}};
+  return {err,hours:h,killsPerHour:+(kills/h).toFixed(2),deathsPerHour:+(deaths/h).toFixed(3),xpPerHour:xp,gpPerHour:+((game.gp.amount-gp0)/h).toFixed(1),slayerCoinsPerHour:+((game.slayerCoins.amount-sc0)/h).toFixed(1),damageInPerHour:+(dmgIn/h).toFixed(0),foodHealPerHour:+(healed/h).toFixed(0),regenPerHour:+(regenHP/h).toFixed(0),selected:__selOK,foodPerHour:+((food0-P.food.currentSlot.quantity)/h).toFixed(2),lootPerHour:loot,stats:{maxHit:P.stats.maxHit,accuracy:P.stats.accuracy,interval:P.stats.attackInterval,maxHP:P.stats.maxHitpoints}};
 };
