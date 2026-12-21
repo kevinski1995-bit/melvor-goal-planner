@@ -12,7 +12,7 @@ def show(d,now):
         p=min(1,t/d['limit']); n=int(30*p)
         out.append(f"  [{'#'*n}{'.'*(30-n)}] {p:4.0%} der Hoechstzeit")
         out.append(f"  laeuft seit {hms(t)}   noch hoechstens {hms(end-now)}   Ende spaetestens {clock(end)} (frueher, falls vollstaendig)")
-    else: out.append(f"  {({'proved':'FERTIG, Suche vollstaendig (noch ohne Verkaeufe)','time limit':'FERTIG, Hoechstzeit erreicht, Suche nicht vollstaendig'}).get(d['state'],'ABGEBROCHEN')} um {clock(d['updated'])} nach {hms(t)}")
+    else: out.append(f"  {({'proved':'FERTIG, Suche vollstaendig','time limit':'FERTIG, Hoechstzeit erreicht, Suche nicht vollstaendig'}).get(d['state'],'ABGEBROCHEN')} um {clock(d['updated'])} nach {hms(t)}")
     if ub: out.append(f"  bester Plan {ub:.4f} h   Untergrenze {lb:.4f} h   Luecke {(ub-lb)/ub:.1%}   geprueft {d['lps']}")
     return '\n'.join(out)
 def main():
