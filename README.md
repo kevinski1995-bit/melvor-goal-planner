@@ -36,3 +36,24 @@ priority; keep the Windows power plan on "Höchstleistung" and run nothing else n
 `reach.py` works out what a plan faster than the best one can reach at all (levels, GP, items, upgrades). The proof
 phase bans only the rest, in the bound and in the decisions. Proofs cover the actions the search knows (mean model,
 no combat, farming, agility course, passive cooking, shop items or item conversions).
+
+### Why the timed bound (`fast.solve_timed`) is a valid relaxation
+
+The LP splits the remaining time (less than UB, the best known plan) into intervals. Take any real plan with
+duration T < UB. It gives a feasible point of the LP with objective T, so the LP optimum is never above T:
+
+1. **Interval closures.** What a plan owns or has unlocked at time t lies in the closure for time t (`reach.py`,
+   induction over time). So every second played in interval k runs at a rate covered by a column of that
+   interval. Identical columns are kept once, for the earliest interval; that only allows more.
+2. **Late time.** At most max(0, T-th) seconds lie after th. With T >= b known, this convex function is replaced by
+   its chord between b and UB, which is never below it. b is the optimum of the previous solve, itself a bound.
+3. **Purchases cost money.** A column variant offers all boosts up to a price p. Second by second, the plan is put
+   into the variant of the most expensive relevant boost it owns: the variant's rates are at least the real ones.
+   It pays price / (UB - s) GP per second for that boost and its bought predecessors, where s is the start of the
+   first interval the boost is reachable in. A boost is owned for at most UB - s seconds, so the sum over all
+   seconds never exceeds what was really paid. Boosts already owned, or paid with items, cost nothing here.
+4. **Nothing else is added.** The other rows are those of the LP before; what the game additionally demands (such as
+   the order of XP inside the plan) is left out, which can only lower the optimum.
+
+The same argument with `dt` seconds of an action fixed gives the bounds for children (`kid_bound`, LP duality).
+`engine/t_bound.py` checks both on plans that were really played: no bound may exceed the time the plan took.
