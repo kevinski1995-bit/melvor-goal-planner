@@ -65,10 +65,23 @@ def gprice(g):
     return b.get('gp',0) or None
 GEAR_ITEMS={g['item'] for g in GEAR}
 GPRICES=sorted({x for x in (gprice(g) for g in GLOBAL if GLOBAL[g]['kind']!='pet') if x})
+def _rare_finds():
+    """rare finds that may serve a later goal although they carry no bonus themselves (area access, parts of an
+    upgrade, set pieces). Not: gems, ore, stardust, chests and Bobby's Pocket, which is only worth its price."""
+    out=set()
+    for a in ACTIONS:
+        if a.skill not in ('melvorD:Fishing','melvorD:Thieving') and not a.extra.get('side'): continue
+        l=set(a.extra.get('special') or ())|set(a.extra.get('side') or ())
+        if 'npc_unique' in a.extra: l.add(a.extra['npc_unique'][0])
+        for i in l:
+            it=ITEMS.get(i,{})
+            if it.get('type') not in ('Gem','General','Ore','Miscellaneous') and it.get('itemType')!='Openable' and i!='melvorF:Bobbys_Pocket': out.add(i)
+    return out
+KEEP=GEAR_ITEMS|_rare_finds()
 def keepq(i,req):
-    """pieces never sold: what the goal needs, and always one of every equippable item with a bonus
-    (rare finds like Ancient Ring of Skills stay in the bank for later goals -- user rule)"""
-    return max(req.items.get(i,0),1.0 if i in GEAR_ITEMS else 0.0)
+    """pieces never sold: what the goal needs, and always one of every equippable item with a bonus and of every
+    rare find (they stay in the bank for later goals -- user rule)"""
+    return max(req.items.get(i,0),1.0 if i in KEEP else 0.0)
 def funds(st,req):
     """GP on hand plus the sale value of stock that may be sold"""
     return st.gp+sum(max(0.0,q-keepq(i,req))*sells(i) for i,q in st.items.items() if q>0)

@@ -57,3 +57,7 @@ duration T < UB. It gives a feasible point of the LP with objective T, so the LP
 
 The same argument with `dt` seconds of an action fixed gives the bounds for children (`kid_bound`, LP duality).
 `engine/t_bound.py` checks both on plans that were really played: no bound may exceed the time the plan took.
+
+Two refinements of point 3: boosts paid with items (astrology) are charged the same way, for the actions of the goal
+skills. And Multi_Tree is decided per bound: every plan either never buys it (no pair columns) or pays it in full, so
+the smaller optimum of the two LPs is a bound; for the children the smaller reduced cost of both is used.

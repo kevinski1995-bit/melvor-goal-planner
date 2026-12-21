@@ -368,15 +368,19 @@ def _highs(cost,A,b):
         except (AttributeError,TypeError): pass       # other scipy version
     res=linprog(cost,A_ub=A,b_ub=b,bounds=(0,None),method='highs')
     return (0,res.fun,res.x,-res.ineqlin.marginals) if res.status==0 else (res.status,None,None,None)
-TIMES=(.04,.11,.23,.45)
+TIMES=(.04,.11,.2,.32,.45,.6,.8)
 def _chain(g,own): return {h for h in ancestors(g)|{g} if h not in own and (gprice(h) or 0)>0}
-def _ti_blocks(st,Rs,starts,UB):
-    """blocks per time interval and purchase level: [(block, first interval it is possible in, gp/s it pays)]
+def _ichain(g,own): return {h for h in ancestors(g)|{g} if h not in own and GLOBAL[h]['kind']!='shop' and GLOBAL[h].get('cost')}
+def _isize(g): return sum((GLOBAL[g].get('cost') or {}).values()) if GLOBAL[g]['kind']!='shop' else 0
+def _ti_blocks(st,Rs,starts,UB,main=()):
+    """blocks per time interval and purchase level: [(block, first interval it is possible in, gp/s, {item: rate} it pays, share of Multi_Tree in the gp/s)]
 
     Interval k only offers what is reachable by its end (closure Rs[k]). A variant offers all boosts up to a price
     p and pays for one boost that costs p and its predecessors: whoever has bought more expensive ones uses a
     higher variant. The price is spread over the longest time the boost can be owned, UB minus the start of the
-    first interval it is reachable in, so nobody is charged more than was really paid."""
+    first interval it is reachable in, so nobody is charged more than was really paid.
+    Boosts paid with items (astrology) work the same way, ordered by the number of items; if several cost the same,
+    only what all of them need is charged. Only actions of the skills in main get these variants, others pay nothing."""
     if _T.bytes>CACHE_BYTES: _BLK.clear(); _PAIR.clear(); _T.na=-1; _T.bytes=0; _T.clears+=1
     if len(bound3._SM)>20000: bound3._SM.clear()
     first={}
@@ -384,16 +388,27 @@ def _ti_blocks(st,Rs,starts,UB):
         for g in R.B: first.setdefault(g,t)
     def rate(gs): return sum(gprice(h)/(UB-first.get(h,0.0)) for h in gs)
     own=tuple(sorted(p for p in st.owned if SHOP_BOOST.get(p))); out=[]; seen=set()
-    def put(b,k,pay):
-        if b.n and id(b) not in seen: seen.add(id(b)); out.append((b,k,pay))
+    def put(b,k,pay,ipay={},multi=0.0):
+        if b.n and id(b) not in seen: seen.add(id(b)); out.append((b,k,pay,ipay,multi))
+    def irate(gs):
+        d={}
+        for h in gs:
+            for i,q in GLOBAL[h]['cost'].items(): d[i]=d.get(i,0)+q/(UB-first.get(h,0.0))
+        return d
+    def ivariants(rel,R):
+        v={0:{}}
+        for g in R.B:
+            if g in rel and g not in R.own and _isize(g)>0:
+                d=irate(_ichain(g,R.own)); o=v.get(_isize(g)); v[_isize(g)]=d if o is None else {i:min(q,o[i]) for i,q in d.items() if i in o}
+        return sorted(v.items(),key=lambda z:z[0])
     for k,R in enumerate(Rs):
         caps=R.caps(); stx=st.copy(); stx.noshop=True; stx.lcap=R.stx.lcap
         stx.pcap={q[1]:100*min(1,h/poolcap(q[1])) for q,(l,h) in caps.items() if q[0]=='pool' and poolcap(q[1])>0}
         ok=np.array([allowed((x,),caps,st) for x in ATOMS],np.uint8)
         priced=sorted((gprice(g),g) for g in R.B if (gprice(g) or 0)>0); lim={}
-        def level_(p):
-            if p not in lim: Q=copy.copy(R); Q.B={g for g in R.B if (gprice(g) or 0)<=p}; lim[p]=Q
-            return lim[p]
+        def level_(p,c=INF):
+            if (p,c) not in lim: Q=copy.copy(R); Q.B={g for g in R.B if (gprice(g) or 0)<=p and _isize(g)<=c}; lim[p,c]=Q
+            return lim[p,c]
         def variants(rel):
             v={0:0.0}
             for p,g in priced:
@@ -404,15 +419,19 @@ def _ti_blocks(st,Rs,starts,UB):
             if a not in R.acts or a.kind=='agility': continue
             if a.skill=='melvorD:Woodcutting': wood.append((ai,a)); wrel|=set(GREL[a]); continue
             mk=_mk(a,caps)
-            for p,pay in variants(set(GREL[a])): put(_action_block(ai,a,st,stx,caps,mk,ok,own,False,level_(p))[1],k,pay)
+            iv=ivariants(set(GREL[a]),R) if a.skill in main else [(INF,{})]
+            for p,pay in variants(set(GREL[a])):
+                for c,ip in iv: put(_action_block(ai,a,st,stx,caps,mk,ok,own,False,level_(p,c))[1],k,pay,ip)
         multi=MULTI_TREE in R.B or MULTI_TREE in R.own; mc=_chain(MULTI_TREE,R.own) if multi else set(); wrel.discard(MULTI_TREE)
         wv={}
         for p,g in [(0,None)]+[x for x in priced if x[1] in wrel]:
             c=_chain(g,R.own) if g else set(); x=(rate(c),rate(c|mc)); y=wv.get(p,x); wv[p]=(min(x[0],y[0]),min(x[1],y[1]))
+        iv=ivariants(wrel,R) if 'melvorD:Woodcutting' in main else [(INF,{})]
         for p,(pay,mpay) in sorted(wv.items()):
-            wk=[_action_block(ai,a,st,stx,caps,_mk(a,caps),ok,own,True,level_(p)) for ai,a in wood]
-            for _,b in wk: put(b,k,pay)
-            if multi: put(_pair_block(tuple(q for q,_ in wk if q),[b for _,b in wk if b.n]),k,mpay)
+            for c,ip in iv:
+                wk=[_action_block(ai,a,st,stx,caps,_mk(a,caps),ok,own,True,level_(p,c)) for ai,a in wood]
+                for _,b in wk: put(b,k,pay,ip)
+                if multi: put(_pair_block(tuple(q for q,_ in wk if q),[b for _,b in wk if b.n]),k,mpay,ip,mpay-pay)
     return out
 def _mk(a,caps):
     if not a.mastery: return None
@@ -423,27 +442,52 @@ def solve_timed(req,st,UB,closure):
     chord between b and UB; every solve raises b."""
     starts=[0.0]+[f*UB for f in TIMES]; Rs=[]
     for t in starts[1:]+[UB]: Rs.append(closure(t,Rs[-1] if Rs else None))
-    bv=_ti_blocks(st,Rs,starts,UB); bl=[b for b,_,_ in bv]
+    bv=_ti_blocks(st,Rs,starts,UB,set(req.xp)); bl=[x[0] for x in bv]
+    for x in bv:
+        for i in x[3]: kid(('item',i))
     out={'status':2,'LB_h':None}
     if not bl: return out,Rs[-1]
     cost,A,b,(thr,ir,ni,gr),(bl,off,keep,n)=lp(req,st,Rs[-1].caps(),UB/3600,Rs[-1],bl)
     if not n: return out,Rs[-1]
-    sz=[x.n for x in bl]; lev=np.repeat([k for _,k,_ in bv],sz)[keep]; pay=np.repeat([p for _,_,p in bv],sz)[keep]; nv=A.shape[1]
-    j=np.nonzero(pay)[0]; A=(A+sp.csr_matrix((pay[j],(np.full(len(j),gr),j)),shape=A.shape)).tocsr(); act=cost[:n]>0; lo=0.0
-    for it in range(3):
-        rows=[-cost] if lo else []; rhs=[-lo] if lo else []
-        for k in range(1,len(starts)):
-            th=starts[k]; L=np.zeros(nv); L[:n]=(lev>=k)&act
-            if th<=lo: rows.append(L-cost); rhs.append(-th)
-            else: q=(UB-th)/(UB-lo); rows.append(L-q*cost); rhs.append(-q*lo)
-        AA=sp.vstack([A,sp.csr_matrix(np.array(rows))]).tocsr(); bb=np.concatenate([b,rhs])
-        status,fun,x,mg=_highs(cost,AA,bb)
-        if status==2: return out,Rs[-1]
-        if status!=0: return {'status':status,'LB_h':None},Rs[-1]
-        if fun>=UB: return out,Rs[-1]
-        if fun<=lo*(1+1e-3)+1: break
-        lo=fun*(1-1e-9)
-    return _result(fun,x,mg,cost,AA,b,thr,ir,gr,bl,off,keep,n),Rs[-1]
+    sz=[x.n for x in bl]; lev=np.repeat([x[1] for x in bv],sz)[keep]; pay=np.repeat([x[2] for x in bv],sz)[keep]; nv=A.shape[1]
+    j=np.nonzero(pay)[0]; A=(A+sp.csr_matrix((pay[j],(np.full(len(j),gr),j)),shape=A.shape)).tocsr(); act=cost[:n]>0
+    qi=np.repeat(np.arange(len(bv)),sz)[keep]; ri=[]; ci=[]; vi=[]
+    for q,x in enumerate(bv):
+        for i,v in x[3].items():
+            js=np.nonzero(qi==q)[0]; ri+=[ir+_T.ipos[i]]*len(js); ci+=js.tolist(); vi+=[v]*len(js)
+    if vi: A=(A+sp.csr_matrix((vi,(ri,ci)),shape=A.shape)).tocsr()
+    def optimum(A,b):
+        """(status, bound s, x, row prices, matrix) of the LP with the late-time rows"""
+        lo=0.0
+        for it in range(3):
+            rows=[-cost] if lo else []; rhs=[-lo] if lo else []
+            for k in range(1,len(starts)):
+                th=starts[k]; L=np.zeros(nv); L[:n]=(lev>=k)&act
+                if th<=lo: rows.append(L-cost); rhs.append(-th)
+                else: q=(UB-th)/(UB-lo); rows.append(L-q*cost); rhs.append(-q*lo)
+            AA=sp.vstack([A,sp.csr_matrix(np.array(rows))]).tocsr(); status,fun,x,mg=_highs(cost,AA,np.concatenate([b,rhs]))
+            if status!=0: return status,None,None,None,None
+            if fun>=UB: return 2,None,None,None,None
+            if fun<=lo*(1+1e-3)+1: break
+            lo=fun*(1-1e-9)
+        return 0,fun,x,mg,AA
+    def result(r): return _result(r[1],r[2],r[3],cost,r[4],b,thr,ir,gr,bl,off,keep,n)
+    r=optimum(A,b)
+    if r[0]!=0: return {'status':r[0],'LB_h':None},Rs[-1]
+    # Multi_Tree costs so much that paying a small share of it is far off. Two cases cover every plan: it is never
+    # bought (its columns are empty), or it is bought and paid in full.
+    mu=np.repeat([x[4] for x in bv],sz)[keep]
+    if not (mu>0).any() or r[2][:n][mu>0].sum()<1: return result(r),Rs[-1]
+    L=np.zeros(nv); L[:n]=mu>0; a=optimum(sp.vstack([A,sp.csr_matrix(L)]).tocsr(),np.concatenate([b,[0.0]]))
+    j=np.nonzero(mu)[0]; b2=b.copy(); b2[gr]-=sum(gprice(h) for h in _chain(MULTI_TREE,Rs[-1].own))
+    c=optimum((A-sp.csr_matrix((mu[j],(np.full(len(j),gr),j)),shape=A.shape)).tocsr(),b2)
+    if any(z[0] not in (0,2) for z in (a,c)): return result(r),Rs[-1]
+    ok=[result(z) for z in (a,c) if z[0]==0]
+    if not ok: return out,Rs[-1]
+    o=min(ok,key=lambda z:z['LB_h'])
+    if len(ok)==2:             # T >= h + rc*dt holds in one of the two cases: take the weaker value of each
+        p,q=ok[0]['redc'],ok[1]['redc']; o['redc']={k:min(p.get(k,INF),q.get(k,INF)) for k in set(p)|set(q)}
+    return o,Rs[-1]
 def solve_fast(req,st,node=None,UB=None,R=None):
     node=node or ({},frozenset(),frozenset())
     if not supported(req,node): return bound3.solve(req,st,node,UB)
