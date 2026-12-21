@@ -50,9 +50,11 @@ def _work(blob,t,f,UB):
     n=Node(t,st,[],max(f,t+h)); n.lp=o; n.h=h; n.R=R; out=[]
     for kid in _S.gen_kids(n):
         c=_S.make_child(n,kid)
-        if c is None or c.f>=UB: continue                # proven: no better plan continues this way
+        if c is None: continue
+        done=goal_done(_S.req,c.st)
+        if c.f>=UB and not done: continue                # proven: no better plan continues this way
         k=hashlib.blake2b(repr(skey(c.st)).encode(),digest_size=16).digest()
-        out.append((c.t,k,c.plan,goal_done(_S.req,c.st),pack(c.st),c.f))
+        out.append((c.t,k,c.plan,done,pack(c.st),c.f))
     return h,out,(t1-t0,time.perf_counter()-t1)
 
 class PNode:
@@ -72,10 +74,10 @@ def path(n):
     while n is not None and n.step is not None: out=n.step+out; n=n.parent
     return out
 
-def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True):
+def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True,eps=0.01):
     t0=time.time(); best=plan; cnt=itertools.count(); S=Search(req); root=root or S.root_st
     state='starting'; laststat=0.0; nlp=nexp=0
-    def stat(): write_status(status,name=name or req.label,state=state,start=t0,limit=tlimit,proof=every,LB_h=LB/3600,UB_h=UB/3600 if UB<INF else None,hist=hist,lps=nlp,open=len(heap) if state!='starting' else 0,workers=workers)
+    def stat(): write_status(status,name=name or req.label,state=state,start=t0,limit=tlimit,proof=every,LB_h=LB/3600,UB_h=UB/3600 if UB<INF else None,eps=eps,hist=hist,lps=nlp,open=len(heap) if state!='starting' else 0,workers=workers)
     hist=[]; LB=0.0; stat()
     maxr=max_rates(bound3.solve(req,root)['cols'])
     ex=ProcessPoolExecutor(workers,mp_context=mp.get_context('spawn'),initializer=_winit,initargs=(req,maxr,dict(search._XPIDX),cuts,every))
@@ -87,6 +89,9 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
     def clean(h):
         while h and h[0][3].stage!=h[0][4]: heapq.heappop(h)
         return h
+    # tolerance eps: only plans shorter than cut() = UB/(1+eps) are still looked for. Whatever is dropped has no plan
+    # below the cut of that moment, which is never below the final one, so in the end optimum >= UB/(1+eps).
+    def cut(): return UB/(1+eps)
     push(0.0,PNode(0.0,pack(root),None,None,b'')); fly={}; seen={}; LB=0.0
     nlp=nexp=0; tl=tg=0.0; last=time.time(); done=False; goal=None
     state='running'
@@ -94,12 +99,12 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
     try:
         while time.time()-t0<tlimit:
             while clean(heap) and len(fly)<2*workers:
-                if heap[0][0]>=UB-1e-6: heap.clear(); deep.clear(); break
+                if heap[0][0]>=cut()-1e-6: heap.clear(); deep.clear(); break
                 turn+=1
                 if turn%every_deep==0 and clean(deep): _,_,_,n,_,f=heapq.heappop(deep)
                 else: f,_,_,n,_=heapq.heappop(heap)
                 n.stage+=1
-                if f>=UB-1e-6: n.kids=(); n.blob=None; continue
+                if f>=cut()-1e-6: n.kids=(); n.blob=None; continue
                 if n.kids is not None:
                     nexp+=1
                     for t,k,step,g,blob,fc in n.kids:
@@ -108,16 +113,16 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
                             if t<UB:
                                 UB=t; goal=c; best=path(c)
                                 if log: print(f"  plan {UB/3600:.4f} h  LB {LB/3600:.4f} h",flush=True)
-                        elif max(f,t,fc)<UB and seen.get(k,INF)>t: push(max(f,t,fc),c)
+                        elif max(f,t,fc)<cut() and seen.get(k,INF)>t: push(max(f,t,fc),c)
                     n.kids=(); continue
                 if seen.get(n.key,INF)<=n.t: continue      # same state reached no later before
-                seen[n.key]=n.t; fly[ex.submit(_work,n.blob,n.t,f,UB)]=(n,f); n.blob=None
-            if not fly and not heap: LB=UB; done=True; break
-            LB=max(LB,min(lower(),UB))
+                seen[n.key]=n.t; fly[ex.submit(_work,n.blob,n.t,f,cut())]=(n,f); n.blob=None
+            if not fly and not heap: LB=max(LB,cut()); done=True; break
+            LB=max(LB,min(lower(),cut()))
             for fu in wait(fly,timeout=1,return_when=FIRST_COMPLETED)[0]:
                 n,f=fly.pop(fu); h,kids,(a,b)=fu.result(); nlp+=1; tl+=a; tg+=b
                 f=max(f,n.t+h)
-                if f<UB and kids: n.kids=kids; push(f,n)
+                if f<cut() and kids: n.kids=kids; push(f,n)
             if time.time()-laststat>2:
                 laststat=time.time(); x=laststat-t0
                 if UB<INF and LB>0 and (not hist or x-hist[-1][0]>=5):
@@ -131,4 +136,4 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
     finally:
         stat()
         ex.shutdown(wait=True,cancel_futures=True)      # running LPs finish (well under a second)
-    return {'UB_h':UB/3600,'LB_h':LB/3600,'gap':(UB-LB)/UB if UB<INF else None,'proved':done,'plan':best,'expanded':nexp,'lps':nlp,'secs':time.time()-t0}
+    return {'UB_h':UB/3600,'LB_h':LB/3600,'gap':(UB-LB)/UB if UB<INF else None,'eps':eps,'proved':done,'plan':best,'expanded':nexp,'lps':nlp,'secs':time.time()-t0}

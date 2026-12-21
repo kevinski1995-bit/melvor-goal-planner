@@ -3,12 +3,12 @@ import glob, json, os, sys, time
 R=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'runs')
 def hms(s): s=max(0,int(s)); return f"{s//3600}:{s//60%60:02d}:{s%60:02d}"
 def clock(t): return time.strftime('%H:%M',time.localtime(t))
-def estimate(hist):
-    """total run time in s until the lower bound meets the best plan, None = no basis yet, inf = no progress.
+def estimate(hist,eps=0):
+    """total run time in s until the lower bound is within the tolerance eps of the best plan, None = no basis yet, inf = no progress.
     The bound rises ever more slowly, close to a + b*log(time); fitted to the last 60 % of the run."""
     if len(hist)<4 or hist[-1][0]<40: return None
     import math
-    ub=hist[-1][2]; p=[(math.log(t),lb) for t,lb,_ in hist if t>=0.4*hist[-1][0]]
+    ub=hist[-1][2]/(1+eps); p=[(math.log(t),lb) for t,lb,_ in hist if t>=0.4*hist[-1][0]]
     if len(p)<4: return None
     mx=sum(x for x,_ in p)/len(p); my=sum(y for _,y in p)/len(p); b=sum((x-mx)*(y-my) for x,y in p)/sum((x-mx)**2 for x,_ in p)
     if b<=1e-12: return math.inf
@@ -16,17 +16,17 @@ def estimate(hist):
     return math.exp(e) if e<30 else math.inf
 def show(d,now):
     end=d['start']+d['limit']; live=d['state'] in ('starting','running'); lost=live and now-d['updated']>60
-    t=(d['updated'] if lost or not live else now)-d['start']; lb,ub=d['LB_h'],d['UB_h']
+    eps=d.get('eps',0); t=(d['updated'] if lost or not live else now)-d['start']; lb,ub=d['LB_h'],d['UB_h']
     out=[f"{d['name']}  ({d['workers']} Prozesse, Start {clock(d['start'])})"]
     if lost: out.append(f"  Keine Rueckmeldung seit {hms(now-d['updated'])}: vermutlich abgebrochen (Laufzeit {hms(t)})")
     elif live:
         p=min(1,t/d['limit']); n=int(30*p)
         out.append(f"  [{'#'*n}{'.'*(30-n)}] {p:4.0%} der Hoechstzeit")
         out.append(f"  laeuft seit {hms(t)}   noch hoechstens {hms(end-now)}   Ende spaetestens {clock(end)} (frueher, falls vollstaendig)")
-    else: out.append(f"  {({'proved':'FERTIG, Suche vollstaendig','time limit':'FERTIG, Hoechstzeit erreicht, Suche nicht vollstaendig'}).get(d['state'],'ABGEBROCHEN')} um {clock(d['updated'])} nach {hms(t)}")
-    if ub: out.append(f"  bester Plan {ub:.4f} h   Untergrenze {lb:.4f} h   Luecke {(ub-lb)/ub:.1%}   geprueft {d['lps']}")
+    else: out.append(f"  {({'proved':f'FERTIG, hoechstens {eps:.1%} langsamer als der schnellstmoegliche' if eps else 'FERTIG, Suche vollstaendig','time limit':'FERTIG, Hoechstzeit erreicht, Suche nicht vollstaendig'}).get(d['state'],'ABGEBROCHEN')} um {clock(d['updated'])} nach {hms(t)}")
+    if ub: out.append(f"  bester Plan {ub:.4f} h   Untergrenze {lb:.4f} h   Luecke {(ub-lb)/ub:.1%}   Ziel-Luecke {eps:.1%}   geprueft {d['lps']}")
     if live and not lost:
-        e=estimate(d.get('hist',[]))
+        e=estimate(d.get('hist',[]),eps)
         if e is None: s='noch zu frueh'
         elif e<=d['limit']: s=f"fertig ca. {clock(d['start']+e)} (nach {hms(e)}), grob hochgerechnet"
         else: s=f"wird bis {clock(end)} nicht vollstaendig"+(f", braeuchte etwa {e/3600:.0f} h" if 3600<=e<100*3600 else ', braeuchte weit ueber 100 h' if e>=100*3600 else '')
