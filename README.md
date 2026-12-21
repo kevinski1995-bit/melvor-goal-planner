@@ -29,3 +29,10 @@ Live view of elapsed time, longest remaining time and gap: `watch.cmd` (or `pyth
 `t_psearch.py` first plans with the actions the LP values, then tries to prove the result with every available
 action (`plan`, `proof` or `both` as 6th argument). Only the lower bound of the proof phase is a proven bound.
 `python engine/t_bound.py wc20 1 4` checks the bounds against plans that were really played.
+
+**Full power is the default:** `suche.cmd wc40 3600` starts a search with one process per core at above normal
+priority; keep the Windows power plan on "Höchstleistung" and run nothing else next to a run that is measured.
+
+`reach.py` works out what a plan faster than the best one can reach at all (levels, GP, items, upgrades). The proof
+phase bans only the rest, in the bound and in the decisions. Proofs cover the actions the search knows (mean model,
+no combat, farming, agility course, passive cooking, shop items or item conversions).

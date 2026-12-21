@@ -108,7 +108,7 @@ def rates(a,st,optimistic=False,mlev=None,extra=(),tablets=()):
     succ=1.0; cycle=I
     if a.kind=='cooking': succ=min(1,(70+S('successfulCookChance'))/(100+S('cookingSuccessCap')))
     if a.kind=='thieving':
-        stealth=(99 if optimistic else st.lvl(a.skill))+S('thievingStealth')
+        stealth=(getattr(st,'lcap',{}).get(a.skill,99) if optimistic else st.lvl(a.skill))+S('thievingStealth')
         succ=min(1,(100+stealth)/(100+a.extra['perception']))
         cycle=I+(1-succ)*3000*(1+S('thievingStunInterval')/100)
     if a.kind=='mining':
@@ -194,7 +194,7 @@ def rates(a,st,optimistic=False,mlev=None,extra=(),tablets=()):
     if a.mastery:
         mi=I if a.mint=='actual' else a.mint
         s=a.skill; N=NM[s]
-        if optimistic: U=N; Tc_over=1.0
+        if optimistic: U,Tc_over=getattr(st,'mcap',{}).get(s,(N,1.0))      # mcap: reachable unlocks / mastery share (reach.py)
         else: U=unlocked(st,s); Tc_over=total_mlvl(st,s)/(99*N)
         base=(U*Tc_over+ml*N/10)*(mi/1000)/2
         m=aps*base*(1+mxm/100)

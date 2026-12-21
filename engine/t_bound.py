@@ -1,10 +1,18 @@
 """Check the proven child bounds: random plans to the goal are played and, seen from every state on the way,
-no bound may exceed the time the plan really took.  usage: t_bound.py goal seed [plans]"""
+no bound may exceed the time the plan really took, and everything the plan reached must lie in the closure (reach.py).  usage: t_bound.py goal seed [plans]"""
 import sys, random
 import bound3, search
 from search import *
 from fast import solve_fast
+from reach import Reach, Goal0
 from t_search import G
+def out_of(R,st,req):
+    """what the final state has beyond the closure"""
+    e=1+1e-9; own={g for g in st.gown}|{'shop:'+p for p in st.owned}
+    return [g for g in own if g not in R.B and g not in R.own]+[('xp',k) for k,x in st.xp.items() if x>max(R.xp.get(k,0),R.st.xp.get(k,0))*e+2]\
+      +[('item',i,q) for i,q in st.items.items() if q>max(R.amt.get(i,0),R.st.items.get(i,0))*e+1e-6]\
+      +[('mxp',i) for i,x in st.mxp.items() if x>max(R.mxp.get(i,0),R.st.mxp.get(i,0))*e+2]+[('pool',i) for i,x in st.pool.items() if x>max(R.pool.get(i,0),R.st.pool.get(i,0))*e+2]\
+      +(['gp'] if funds(st,Goal0)>R.gp*e+1 else [])
 if __name__=='__main__':
     goal=sys.argv[1]; rnd=random.Random(int(sys.argv[2])); N=int(sys.argv[3]) if len(sys.argv)>3 else 3
     r=G[goal](); search._MAXR=max_rates(bound3.solve(r,State())['cols']); S=Search(r); S.pool=None; bad=n_=0; tight=0.0
@@ -19,7 +27,9 @@ if __name__=='__main__':
             steps.append((n,pick,c)); n=c; n.lp={}
         T=n.t; UB=T*1.0001+1                          # the plan itself beats this UB, so every bound must stay <= T
         for a,pick,c in steps:
-            m=Node(a.t,a.st,[],0.0); m.lp=lp(a.st,UB-a.t); m.h=m.lp['LB_h']*3600 if m.lp['status']==0 else INF
+            R=Reach(r,a.st,UB-a.t); left=out_of(R,n.st,r)
+            if left: bad+=1; print('BAD closure',goal,'t',a.t,left[:5],flush=True)
+            m=Node(a.t,a.st,[],0.0); m.lp=solve_fast(r,a.st,(R.caps(),frozenset(),frozenset()),(UB-a.t)/3600,R); m.h=m.lp['LB_h']*3600 if m.lp['status']==0 else INF
             act=(pick[2][1] if pick[1]=='buydo' else pick[2][0])[0]; f=kid_bound(m,act,c.t-a.t); n_+=1
             tight=max(tight,f/T); ok=a.t+m.h<=T*(1+1e-6)+1e-3 and f<=T*(1+1e-6)+1e-3; bad+=not ok
             if not ok: print('BAD',goal,'t',a.t,'h',m.h,'child bound',f,'plan',T,c.plan[-2:],flush=True)

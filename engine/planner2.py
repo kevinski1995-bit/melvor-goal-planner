@@ -109,13 +109,14 @@ def _reach_now(g,st):
             elif u['type']!='ShopPurchase': return False
         return gprice(g) is not None and all(st.items.get(c['id'],0)>=c['quantity'] for c in p['cost'].get('items',[]))
     return reqs_met(b.get('reqs',[]),st) and all(st.items.get(i,0)>=q for i,q in b.get('cost',{}).items())
-def buy_classes(st,skip=()):
+def buy_classes(st,skip=(),only=None,boosts=None):
     """available actions grouped by the purchases that could matter for them now: {purchases: [actions]}"""
     ok={}; out={}
     def good_(g):
+        if boosts is not None and g not in boosts: return False
         if g not in ok: ok[g]=g not in st.gown and g not in skip and not (GLOBAL[g]['kind']=='shop' and GLOBAL[g]['pid'] in st.owned) and _reach_now(g,st)
         return ok[g]
-    for a in SIMACT:
+    for a in (SIMACT if only is None else only):
         if not reqs_met(base_reqs(a),st): continue
         c=tuple(sorted((g for g in WANT[a] if good_(g)),key=BUYORDER.get))
         if c: out.setdefault(c,[]).append(a)
@@ -137,10 +138,10 @@ def _subsets(c,st,step):
         return True
     return out if go(0,(),st) else None
 _STOPS={}
-def money_stops(st,skip=()):
+def money_stops(st,skip=(),only=None,boosts=None):
     """amounts of money at which another useful purchase (or joint purchase) becomes affordable"""
     out=set()
-    for c,acts in buy_classes(st,skip).items():
+    for c,acts in buy_classes(st,skip,only,boosts).items():
         c=tuple(g for g in c if gprice(g))
         k=(c,frozenset(INFL[a] for a in acts))
         if k not in _STOPS:
@@ -155,6 +156,7 @@ class _Bare:
     """only what _subsets reads; c lists every missing prerequisite, so the cached sums do not depend on it"""
     def __init__(s,st): s.gown=st.gown; s.owned=st.owned
 class Planner:
+    acts=None; boosts=None        # search: only these actions / purchases can matter (reach.relevant)
     def __init__(s,req,st=None,node=None,chunk=900,resolve_every=3*3600,log=False):
         s.req=req; s.st=(st or State()).copy(); s.node=node or ({},frozenset(),frozenset())
         st=s.st
@@ -412,7 +414,7 @@ class Planner:
         # money milestone: stop when GP + sellable stock first covers the price of another purchase
         fr=r.get('gp',0)+sum(q*sells(i) for i,q in r['items'].items() if q>0 and i!='ANY_ITEM')
         if fr>0:
-            f0=funds(st,s.req); nxt=next((p for p in money_stops(st,s.goalbuy) if p>f0+1e-6),None)
+            f0=funds(st,s.req); nxt=next((p for p in money_stops(st,s.goalbuy,s.acts,s.boosts) if p>f0+1e-6),None)
             if nxt: dt=min(dt,max(1.0,(nxt-f0)/fr+1e-6))
         for sk,x in [(a.skill,r['xp'])]+list(r['xp2'].items()):
             if x>0:

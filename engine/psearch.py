@@ -12,6 +12,7 @@ from 'h' was measurable on wc20."""
 import heapq, json, time, itertools, pickle, zlib, hashlib, os, multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 import search
+from reach import Reach
 from search import *
 from fast import solve_fast
 
@@ -24,20 +25,24 @@ def compress_xpidx():
         d=dict(zip(lv,pm)); search._XPIDX[sk]=(list(d),list(d.values()))
 def _winit(req,maxr,xpidx,cuts,every=True):
     global _S,_CUT
-    if os.name=='nt':                      # use every core, but let the desktop go first
+    if os.name=='nt':                      # above normal priority: the PC is reserved for the search
         import ctypes; k=ctypes.WinDLL('kernel32'); k.GetCurrentProcess.restype=ctypes.c_void_p
-        k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()),0x4000)
+        k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()),0x8000)
     search._init(req,maxr,xpidx); compress_xpidx(); _S=Search(req); _S.pool=None; _S.every=every; _CUT=cuts
-def lp_bound(req,st,Trem,cuts):
+def closure(req,st,Trem):
+    """what is reachable at all within Trem; None for goals the native LP cannot handle"""
+    return Reach(req,st,Trem) if Trem<INF and not (req.mxp or req.pool or req.purchases) else None
+def lp_bound(req,st,Trem,cuts,R=None):
+    if R is not None: return solve_fast(req,st,(R.caps(),frozenset(),frozenset()),Trem/3600,R)
     caps=reach_caps(st,Trem)
     return solve_fast(req,st,(caps,frozenset(),frozenset()),(Trem/3600 if cuts=='h' else Trem) if Trem<INF else None)
 def _work(blob,t,f,UB):
     """LP of one state and, unless pruned, its children: (h, [(t, key, step, goal reached, state)], times)"""
-    t0=time.perf_counter(); st=unpack(blob); o=lp_bound(_S.req,st,UB-t,_CUT); t1=time.perf_counter()
+    t0=time.perf_counter(); st=unpack(blob); R=closure(_S.req,st,UB-t) if _S.every else None; o=lp_bound(_S.req,st,UB-t,_CUT,R); t1=time.perf_counter()
     if o['status']==2: return INF,[],(t1-t0,0)          # infeasible: no plan faster than UB from here
     h=o['LB_h']*3600 if o['status']==0 else 0.0         # solver trouble is no proof: keep the node
     if max(f,t+h)>=UB: return h,[],(t1-t0,0)
-    n=Node(t,st,[],max(f,t+h)); n.lp=o; n.h=h; out=[]
+    n=Node(t,st,[],max(f,t+h)); n.lp=o; n.h=h; n.R=R; out=[]
     for kid in _S.gen_kids(n):
         c=_S.make_child(n,kid)
         if c is None or c.f>=UB: continue                # proven: no better plan continues this way

@@ -115,20 +115,24 @@ def _register(cols,keep=False):
 CACHE_BYTES=80<<20      # per process; the native copy doubles it
 class _T: na=-1; nk=-1; gen=0; bytes=0; clears=0
 
-def _action_block(ai,a,st,stx,caps,mk,ok,own,keep):
+def _action_block(ai,a,st,stx,caps,mk,ok,own,keep,R=None):
     pct=stx.pcap.get(a.skill,100)
+    if R is not None:                      # only what the closure reach.py leaves (its rates_of has the same scope)
+        if a.kind=='agility' or a not in R.acts: return None,_NONE
+        gb=tuple(g for g in GREL[a] if g in R.B or (g in R.own and g[:5]!='shop:')); cbs=[c for c in combos_of(a) if R.usable(c)]; gr=R.gear(a)
     key=(ai,own,_pstep(a.skill,pct),(mk if a.id in MXPKEYS else _mstep(a,99 if mk is None else mk)) if a.mastery else None,ok[ACT_ATOMS[ai]].tobytes())
+    if R is not None: key+=(gb,tuple(c[0] for c in cbs),tuple(g['item'] for g in gr),stx.lcap.get(a.skill) if a.kind=='thieving' else 0)
     b=_BLK.get(key)
     if b is not None: return key,b
     cols=[]
     if not (a.mastery and mk is not None and 'req_mxp' in a.extra and a.extra['req_mxp']>X(mk)):
-        gmods=gmods_for(a,(),())
-        gear=[g for g in GEAR_REL[a] if allowed(g['reqs'],caps,st)]
+        gmods=gmods_for(a,(),()) if R is None else [m for g in gb for m in GLOBAL[g]['mods'] if good(m)]
+        gear=[g for g in (GEAR_REL[a] if R is None else gr) if allowed(g['reqs'],caps,st)]
         base=[g for g in gear if all(k[0]=='item' for k,_ in g['reqs'])]
         lvl=[g for g in gear if g not in base]
         other=[g for g in lvl if all(k[0]=='item' or (k[0]=='xp' and k[1]!=a.skill) for k,_ in g['reqs'])]
         gearopts=[[]]+([base] if base else [])+([base+other] if other else [])+([gear] if len(lvl)>len(other) else [])
-        for name,mods,fl,p,creqs in combos_of(a):
+        for name,mods,fl,p,creqs in (combos_of(a) if R is None else cbs):
             for go in gearopts:
                 rq=base_reqs(a)+list(creqs)+[x for g in go for x in g['reqs']]
                 if not allowed(rq,caps,st): continue
@@ -145,6 +149,7 @@ def _action_block(ai,a,st,stx,caps,mk,ok,own,keep):
                     cols.append(Col(a,nm+'+bonfire',None,bo,rq))
     b=_BLK[key]=_register(cols,keep)
     return key,b
+_NONE=Blk(); _NONE.n=0; _NONE.cols=[]
 def _pair_block(wkeys,wblocks):
     b=_PAIR.get(wkeys)
     if b is None:
@@ -284,11 +289,12 @@ def _goal(req):
         for i in req.items: kid(('item',i))
         _REQC[k]=(req,lo)
     return _REQC[k][1]
-def blocks_for(req,st,caps):
+def blocks_for(req,st,caps,R=None):
     if _T.bytes>CACHE_BYTES: _BLK.clear(); _PAIR.clear(); _T.na=-1; _T.bytes=0; _T.clears+=1   # bounded memory
     if len(bound3._SM)>20000: bound3._SM.clear()
     stx=st.copy(); stx.noshop=True
     stx.pcap={k[1]:100*min(1,h/poolcap(k[1])) for k,(l,h) in caps.items() if k[0]=='pool' and poolcap(k[1])>0}
+    if R is not None: stx.lcap=R.stx.lcap
     own=tuple(sorted(p for p in st.owned if SHOP_BOOST.get(p)))
     ok=np.array([allowed((x,),caps,st) for x in ATOMS],np.uint8)
     bl=[]; wk=[]; wb=[]
@@ -298,17 +304,20 @@ def blocks_for(req,st,caps):
             c=caps.get(('mxp',a.id))
             if c is not None and c[1]<X(99): mk=level(c[1])
         wood=a.skill=='melvorD:Woodcutting'
-        k,b=_action_block(ai,a,st,stx,caps,mk,ok,own,wood)
+        k,b=_action_block(ai,a,st,stx,caps,mk,ok,own,wood,R)
         if wood: wk.append(k); wb.append(b)
         bl.append(b)
+    if R is not None:                      # the search has no combat, passive cooking or farming
+        if MULTI_TREE in R.B or MULTI_TREE in R.own: bl.append(_pair_block(tuple(k for k in wk if k),[b for b in wb if b.n]))
+        return [b for b in bl if b.n]
     bl.append(_combat_block(st,caps)); bl.append(_pair_block(tuple(wk),wb))
     bl.append(_passive_block(st,stx,caps,own,ok)); bl.append(_farm_block(st,stx,caps,own,ok))
     return [b for b in bl if b.n]
 
-def lp(req,st,caps,UB=None):
+def lp(req,st,caps,UB=None,R=None):
     """assemble the LP: returns cost, A, b, labels, column actions"""
     st=st.copy(); st.gown=set(); st.gban=set()
-    lo=_goal(req); bl=blocks_for(req,st,caps); T=_tables()
+    lo=_goal(req); bl=blocks_for(req,st,caps,R); T=_tables()
     ids=I32([_native(b,T) for b in bl]); nk=T.nk
     curv=F64([cur(st,k) for k in KEYS]); ni=len(T.items)
     irhs=F64([req.items.get(i,0)-st.items.get(i,0) for i in T.items])
@@ -358,10 +367,10 @@ def _highs(cost,A,b):
         except (AttributeError,TypeError): pass       # other scipy version
     res=linprog(cost,A_ub=A,b_ub=b,bounds=(0,None),method='highs')
     return (0,res.fun,res.x,-res.ineqlin.marginals) if res.status==0 else (res.status,None,None,None)
-def solve_fast(req,st,node=None,UB=None):
+def solve_fast(req,st,node=None,UB=None,R=None):
     node=node or ({},frozenset(),frozenset())
     if not supported(req,node): return bound3.solve(req,st,node,UB)
-    cost,A,b,(thr,ir,ni,gr),(bl,off,keep,n)=lp(req,st,node[0],UB)
+    cost,A,b,(thr,ir,ni,gr),(bl,off,keep,n)=lp(req,st,node[0],UB,R)
     status,fun,x,mg=_highs(cost,A,b)
     out={'status':status,'LB_h':fun/3600 if status==0 else None,'ncol':n,'nrow':len(b)}
     if status!=0: return out
