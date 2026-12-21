@@ -272,10 +272,11 @@ def build(req,st,node):
                         mk=level(caps[('mxp',a.id)][1])      # B&B: mastery of this action stays below the cap
                         if 'req_mxp' in a.extra and a.extra['req_mxp']>X(mk): continue
                     ck=(id(a),stx.pcap.get(a.skill,100),name,tuple(g['item'] for g in go),mk,tuple(g for g in GREL[a] if g in banned),tuple(g for g in GREL[a] if g in getattr(st,'gown',())),tuple(sorted(st.owned)))
-                    if ck in RCACHE: cols.append(Col(a,name+('+gear' if go else ''),k,RCACHE[ck],rr)); continue
-                    r=rates(a,stx,True,mk,extra=ext,tablets=fl)
-                    r=finish_rates(a,r,ext,p)
-                    RCACHE[ck]=r
+                    if ck in RCACHE: r=RCACHE[ck]          # cached rates (bonfire variant below is still added)
+                    else:
+                        r=rates(a,stx,True,mk,extra=ext,tablets=fl)
+                        r=finish_rates(a,r,ext,p)
+                        RCACHE[ck]=r
                     cols.append(Col(a,name+('+gear' if go else ''),k,r,rr))
                     if 'bonfire' in a.extra:
                         bi,bxp,bc=a.extra['bonfire']
