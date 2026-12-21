@@ -15,7 +15,7 @@ def rules():
 def replay(req,plan,st=None):
     """states of the plan: [(t, state before the step, step)], final time, final state; raises if a step is impossible"""
     import blocks
-    from planner2 import Planner
+    from planner2 import Planner, keepq
     from model import State
     from model import sells
     P=Planner(req,(st or State()).copy()); P.duals={}; P.t=0.0; P.plan=[]
@@ -27,6 +27,11 @@ def replay(req,plan,st=None):
             if not P.try_buy(e[2]): raise ValueError(f'cannot buy {e[2]} at {P.t:.0f} s')
         elif e[1]=='sell':
             i,x=e[2:]
+            from bound3 import OPEN
+            if i in OPEN and x>P.st.items.get(i,0)+1e-3:         # plan from before chests were opened: sell the contents
+                for o,q in OPEN[i].items():
+                    y=min(q*x,max(0.0,P.st.items.get(o,0)-keepq(o,req))); P.st.items[o]=P.st.items.get(o,0)-y; P.st.gp+=y*sells(o)
+                continue
             if P.st.items.get(i,0)<x-1e-3: raise ValueError(f'cannot sell {x} {i} at {P.t:.0f} s')
             P.st.items[i]-=x; P.st.gp+=x*sells(i)
         elif e[1]=='do':

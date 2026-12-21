@@ -141,6 +141,10 @@ the first second in them needs the whole price earned without them (same row and
 Every charge counts at its price there, else gloves pay for each other. If the LP wears a pair for more than 5 % of the
 time, `first_glove` bounds the earliest time its price can be earned without it (thiev50: 60 instead of 16 minutes).
 
+Chests and sacks (`bound3.OPEN`) whose contents sell for at least as much as they do are opened as soon as they are found;
+bird nests stay stock. The first piece of a rare find is never sold, in the bound neither. Play-outs save up for a whole
+block of bought materials instead of spending every coin at once (craft20: 24 minutes instead of 77 hours).
+
 ## Column generation
 
 Few of the up to 90,000 columns of an LP are ever used. `fast.ColGen` starts with a few, adds those with negative reduced

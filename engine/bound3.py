@@ -169,6 +169,21 @@ def combat_set(Lc,caps,st,tag,minlvl=None):
         out.append(Col(fake,kind+('+prayer' if pr else '')+(f' pre-{tag[1].split(":")[1]}' if tag else ''),None,r,list(arq),extra=tag))
     return out
 COMBAT_ACT={}
+def _openable():
+    """chests, sacks and presents whose contents sell for at least as much as they do: opening takes no time, so they are
+    opened as soon as they are found. {item: contents}. The others (bird nests) stay stock that is sold."""
+    o={}
+    for c in CONV:
+        i,=c['in'] if len(c['in'])==1 else (None,)
+        if i and c['id'].startswith('open:') and c['out'] and not c['gp'] and i not in c['out'] and sum(q*sells(x) for x,q in c['out'].items())>=sells(i): o[i]=c['out']
+    for _ in range(3): o={i:_flat(z,o) for i,z in o.items()}         # chests in chests
+    return o
+def _flat(z,o):
+    d={}
+    for i,q in z.items():
+        for x,y in (o[i].items() if i in o else ((i,1),)): d[x]=d.get(x,0)+q*y
+    return d
+OPEN=_openable()
 def finish_rates(a,r,ext,p):
     """side products, junk/special fish, gems, potion-charge use, npc uniques, pet chance"""
     r=dict(r); r['items']=dict(r['items']); r['xp2']=dict(r['xp2'])
@@ -229,6 +244,9 @@ def finish_rates(a,r,ext,p):
         i,q=a.extra['npc_unique']; r['items'][i]=r['items'].get(i,0)+r['aps']*q*(100+99)/100/a.extra['perception']/100
     for k,sc,v in ext:
         if k[0]=='@': addi(k[5:],-r['aps'])           # a charge of the worn gloves
+    for i in [i for i,q in r['items'].items() if q>0 and i in OPEN]:       # chests are opened at once
+        q=r['items'].pop(i)
+        for o,x in OPEN[i].items(): r['items'][o]=r['items'].get(o,0)+q*x
     r['pet']=pet_rate(a,r)
     return r
 RCACHE={}

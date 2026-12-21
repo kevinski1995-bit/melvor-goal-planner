@@ -323,6 +323,7 @@ def blocks_for(req,st,caps,R=None):
     if FARMING: bl.append(_farm_block(st,stx,caps,own,ok))
     return [b for b in bl if b.n]
 
+_USED=set()               # items some action consumes
 def lp(req,st,caps,UB=None,R=None,bl=None):
     """assemble the LP: returns cost, A, b, labels, column actions"""
     st=st.copy(); st.gown=set(); st.gban=set()
@@ -331,7 +332,10 @@ def lp(req,st,caps,UB=None,R=None,bl=None):
     ids=I32([_native(b,T) for b in bl]); nk=T.nk
     curv=F64([1e18 if k[0]=='item' and k[1] in INFLOW else cur(st,k) for k in KEYS]);     # inflow: a requirement on it needs no time (optimistic)
     ni=len(T.items)
-    irhs=F64([req.items.get(i,0)-st.items.get(i,0) for i in T.items])
+    # the first piece of a rare find or of gear is never sold (keepq): if no action consumes it, it is not stock
+    from planner2 import SIMACT, KEEP
+    if not _USED: _USED.update(i for x in SIMACT for i in x.inputs)
+    irhs=F64([req.items.get(i,0)-(st.items.get(i,0) if i not in KEEP or i in _USED or i in req.items else max(0.0,st.items.get(i,0)-1.0)) for i in T.items])
     gk=I32([KEY[('xp',s)] for s in lo]); gt=F64(list(lo.values()))
     nplots=F64([(plots_of(c[1]) or 1) if c[0]=='farm' else 0 for c in CATS]); tau=np.zeros(T.na); info=np.zeros(8,np.int32)
     _L.assemble(nk,T.na,T.ktype,T.akey,T.aamt,T.kap,curv,T.kop,T.oap,T.oa,len(ids),ids,UB*3600 if UB else 0.0,

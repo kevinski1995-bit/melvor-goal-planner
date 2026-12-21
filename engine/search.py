@@ -170,9 +170,13 @@ class Search:
                 left=min(s.UBcut,1e7)-node.t; pay=P.duals.get(('gp',),0)*max(0.0,funds(base,s.req)-funds(st2,s.req))/max(left,1.0)
                 for opt in P.options(use,every=s.every):
                     for v,r,gs in s.variants(P,opt):
-                        if s.runs(P,r): kids.append((-(v-pay-1e-6*abs(v)),'buydo',(S,opt,r,gs),st2))
+                        if s.runs(P,r,opt[0]): kids.append((-(v-pay-1e-6*abs(v)),'buydo',(S,opt,r,gs),st2))
         P.st=base
         s.add_actions(P,kids); s.add_gloves(P,kids)
+        if not kids and not s.every and not s.loose:        # money short of a whole block, but nothing else is worth doing
+            s.loose=True
+            try: return s.gen_kids(node)
+            finally: s.loose=False
         kids.sort(key=lambda z:z[0])
         return kids
     def focus(s,node,P):
@@ -194,8 +198,16 @@ class Search:
             gs=[g for g in gs if g]; e=ext+[m for g in gs for m in g['mods']]
             r=finish_rates(a,rates(a,P.st,False,None,extra=e,tablets=fl),e,p); out.append((P.value(a,r),r,gs))
         return out
-    def runs(s,P,r):
+    loose=False; tmax=INF           # tmax: play-outs look at the prices again after this time
+    def runs(s,P,r,a=None):
         r=net(buymat(P.st,r))
+        if a is not None and not s.every and not s.loose and r.get('gp',0)<0 and r['aps']>0:
+            # play-outs: materials are bought for a whole block (up to the next unlock or goal level), not for every coin earned
+            need=P.chunk; x=r['xp']
+            if x>0:
+                xp=P.st.xp.get(a.skill,0); L=level(xp); nxt=next((m for m in MILESTONES.get(a.skill,[99]) if m>L and m in UNLOCKS.get(a.skill,())),None)
+                need=min([need]+[(y-xp)/x for y in ([X(nxt)] if nxt else [])+[P.aug.xp.get(a.skill,0)] if y>xp])
+            if P.st.gp<-r['gp']*need*(1-1e-6): return False
         if r['aps']<=0 or r.get('gp',0)<0 and P.st.gp<=max(1e-6,-r['gp']): return False
         return not any(q<0 and i!='ANY_ITEM' and P.st.items.get(i,0)<=1e-9 for i,q in r['items'].items())
     def add_gloves(s,P,kids):
@@ -219,11 +231,11 @@ class Search:
         """every available action variant, run until the next event"""
         for opt in P.options(P.acts,every=s.every):
             for v,r,gs in s.variants(P,opt):
-                if s.runs(P,r): kids.append((-v,'do',(opt,r,gs),None)); continue
+                if s.runs(P,r,opt[0]): kids.append((-v,'do',(opt,r,gs),None)); continue
                 out=-net(buymat(P.st,r)).get('gp',0)          # no money left for its materials: sell stock for 15 minutes of them
                 if out>0 and funds(P.st,s.req)>P.st.gp+out:
                     st2=s.raise_gp(P,P.st,min(funds(P.st,s.req)*(1-1e-9),out*900)); st0=P.st; P.st=st2
-                    if s.runs(P,r): kids.append((-v,'buydo',((),opt,r,gs),st2))
+                    if s.runs(P,r,opt[0]): kids.append((-v,'buydo',((),opt,r,gs),st2))
                     P.st=st0
     def raise_gp(s,P,st,pr):
         """state after selling what the LP values least until pr GP are there"""
@@ -283,7 +295,7 @@ class Search:
             if dt<=1e-9 or dt>=INF: break
             P.apply(a,r,dt); steps.append(dt); T+=dt
             if a.mastery: P.spend_pool()
-            if not (P.soft and plain) or goal_done(s.req,P.st) or node.t+T>=s.UBcut: break
+            if not (P.soft and plain) or goal_done(s.req,P.st) or node.t+T>=s.UBcut or T>=s.tmax: break
             r=finish_rates(a,rates(a,P.st,False,None,extra=opt[2]+[m for g in gs for m in g['mods']],tablets=()),opt[2]+[m for g in gs for m in g['mods']],None)
             if not s.runs(P,r): break
         if not steps: return None
