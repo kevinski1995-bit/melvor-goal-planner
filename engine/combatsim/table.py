@@ -14,12 +14,17 @@ RANGED=[('Normal_Shortbow','Bronze_Arrows',['Leather_Cowl','Leather_Body','Leath
         ('Willow_Shortbow','Steel_Arrows',['Hard_Leather_Cowl','Hard_Leather_Body','Hard_Leather_Chaps','Hard_Leather_Boots','Hard_Leather_Vambraces'])]
 WIZ=[['Green_Wizard_Hat','Green_Wizard_Robes','Green_Wizard_Bottoms','Green_Wizard_Boots'],['Blue_Wizard_Hat','Blue_Wizard_Robes','Blue_Wizard_Bottoms','Blue_Wizard_Boots']]
 RUNES=[D+x for x in ['Air_Rune','Water_Rune','Earth_Rune','Fire_Rune','Mind_Rune','Chaos_Rune','Death_Rune','Blood_Rune','Body_Rune']]
-MONS=[D+'Plant',D+'Chicken',D+'Cow',D+'Golbin',D+'JuniorFarmer',D+'Skeleton',D+'FrozenArcher','melvorF:GooMonster']
+MONS0=[D+'Plant',D+'Chicken',D+'Cow',D+'Golbin',D+'JuniorFarmer',D+'Skeleton',D+'FrozenArcher','melvorF:GooMonster']
+MONS=[(x if ':' in x else (D+x if D+x in c.MON else 'melvorF:'+x)) for x in os.environ['MONS'].split(',')] if os.environ.get('MONS') else MONS0
+# PROFILES: ';'-separated 'Attack=20,Strength=5,Defence=5,Hitpoints=15' (other combat skills = 1); overrides LEVELS
+PROFILES=[dict((k,int(v)) for k,v in (kv.split('=') for kv in p.split(','))) for p in os.environ['PROFILES'].split(';')] if os.environ.get('PROFILES') else None
+OUT=os.environ.get('OUT','combat_rates.jsonl')
 LEVELS=[int(x) for x in os.environ.get('LEVELS','1,5,10,15,20,25,30,35,40').split(',')]
 HOURS=float(os.environ.get('HOURS','5'))
 cfgs=[]
-for L in LEVELS:
-    lv={'Attack':L,'Strength':L,'Defence':L,'Hitpoints':max(10,L),'Ranged':L,'Magic':L,'Prayer':1,'Slayer':1}
+PROFS=PROFILES or [{'Attack':L,'Strength':L,'Defence':L,'Hitpoints':max(10,L),'Ranged':L,'Magic':L} for L in LEVELS]
+for pr in PROFS:
+    lv={'Attack':1,'Strength':1,'Defence':1,'Hitpoints':10,'Ranged':1,'Magic':1,'Prayer':1,'Slayer':1}; lv.update(pr); L=max(lv['Attack'],lv['Ranged'],lv['Magic'])
     sets=[]
     for t in MELEE:
         for w,st in (('Sword','Stab'),('Scimitar','Slash'),('Scimitar','Block')):
@@ -27,26 +32,26 @@ for L in LEVELS:
     for bow,ar,arm in RANGED:
         for st in ('Accurate','Rapid','Longrange'):
             sets.append(([ns(bow),ns(ar)]+[ns(a) for a in arm],D+st,None,bow))
-    sp=max((s for s in c.STD_SPELLS if s['level']<=L and 'Strike' in s['id'] or s['level']<=L and 'Bolt' in s['id']),key=lambda s:(s['maxHit'],s['level']))
+    sp=max((s for s in c.STD_SPELLS if s['level']<=lv['Magic'] and 'Strike' in s['id'] or s['level']<=lv['Magic'] and 'Bolt' in s['id']),key=lambda s:(s['maxHit'],s['level']))
     for w in WIZ:
         sets.append(([ns('Staff_of_Air')]+[ns(a) for a in w],D+'Magic',sp['id'],w[0].split('_')[0]+' wizard'))
     for items,st,spell,label in sets:
         if not ok(items,lv): continue
         for m in MONS:
-            cfgs.append(dict(name=f'{m}|{st}|{L}|{label}',monster=m,levels=lv,equip=items,style=st,spell=spell,runes=RUNES if spell else [],
+            cfgs.append(dict(name=f'{m}|{st}|{json.dumps(lv,sort_keys=True)}|{label}',monster=m,levels=lv,equip=items,style=st,spell=spell,runes=RUNES if spell else [],
                              food=D+'Shrimp',purchases=[D+'Auto_Eat_Tier_I'],ticks=int(HOURS*72000)))
 print(len(cfgs),'configs',file=sys.stderr)
 NP=int(os.environ.get('NPROC',os.cpu_count() or 4))
 os.makedirs(os.path.join(HERE,'table'),exist_ok=True)
 procs=[]
 for k in range(NP):
-    fn=f'/tmp/cs_chunk{k}.json'; json.dump(cfgs[k::NP],open(fn,'w'))
+    fn=f'/tmp/cs_{OUT}_{k}.json'; json.dump(cfgs[k::NP],open(fn,'w'))
     procs.append(subprocess.Popen(['node',os.path.join(HERE,'run.js'),fn],stdout=subprocess.PIPE,text=True))
 res={}
 for p in procs:
     for line in p.communicate()[0].split('\n'):
         if line.startswith('{'): r=json.loads(line); res[r['name']]=r
-out=open(os.path.join(HERE,'table','combat_rates.jsonl'),'w')
+out=open(os.path.join(HERE,'table',OUT),'w')
 for cf in cfgs:
     r=res.get(cf['name'],{'err':'missing'})
     row=dict(monster=cf['monster'],style=cf['style'],levels=cf['levels'],equipment=cf['equip'],spell=cf['spell'],food=cf['food'],purchases=cf['purchases'],
