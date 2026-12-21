@@ -2,7 +2,7 @@
 # Cloud runner: works through runs/queue.txt (one goal per line: "goal seconds"), skips goals in runs/done.txt,
 # writes runs/<goal>.out, blocks_*, plan_* and pushes results to branch cloud-runs after every goal.
 cd "$(dirname "$0")"
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1 ROLL_S=${ROLL_S:-900}
 W=$(python3 -c "import os;print(len(os.sched_getaffinity(0)))")
 [ -f engine/libfastcore.so ] || python3 engine/build_native.py
 touch runs/done.txt

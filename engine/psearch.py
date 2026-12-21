@@ -192,7 +192,7 @@ def path(n):
     while n is not None and n.step is not None: out=n.step+out; n=n.parent
     return out
 
-ROLL_S=120; TRACE=None      # TRACE: for tests, called at every refresh of the prices
+ROLL_S=float(os.environ.get('ROLL_S',120)); TRACE=None      # TRACE: for tests, called at every refresh of the prices
 STAGES=(.05,.02,.01)
 def _play(limit):
     z=_rollout(pack(_ROOT),0.0,limit); return limit,z
