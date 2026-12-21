@@ -34,7 +34,7 @@ def aid(k,amt):
     x=(k,amt)
     if x not in ATOM: kid(k); ATOM[x]=len(ATOMS); ATOMS.append(x)
     return ATOM[x]
-CATS={}
+CATS={}; CATI={id(a):i for i,a in enumerate(CAT)}
 def cid(c): return CATS.setdefault(c,len(CATS))
 MXPKEYS={a.id for a in CAT if 'req_mxp' in a.extra}      # masteries that gate something: only their XP matters
 COMBOS={}
@@ -78,7 +78,7 @@ def _init_atoms():
 _init_atoms()
 
 class Blk:
-    __slots__=('id','n','acts','any','cols')
+    __slots__=('id','n','acts','ai','any','cols')
 _BLK={}; _PAIR={}
 def _register(cols,keep=False):
     """flatten a list of bound3.Col into a native block"""
@@ -107,7 +107,7 @@ def _register(cols,keep=False):
         elif c.kind=='passive': cat.append(cid(('cook',r['passive'][0]))); ln.append(r['passive'][1])
         else: cat.append(cid(('cook',a.extra.get('cat'))) if a.kind=='cooking' else -1); ln.append(0.0)
         aps.append(r['aps']); gp.append(r.get('gp',0) or 0); acts.append(a)
-    b=Blk(); b.n=n; b.acts=acts; b.any=anyc; b.cols=cols if keep else None
+    b=Blk(); b.n=n; b.acts=acts; b.ai=np.array([CATI.get(id(a),-1) if c.kind=='act' else -1 for a,c in zip(acts,cols)],np.int64); b.any=anyc; b.cols=cols if keep else None
     # requirement ids are renumbered (sorted by quantity, amount) only when new ones appear
     b.id=(I32(kind),I32(slot),I32(cat),F64(aps),F64(gp),F64(ln),I32(pp),I32(pk),F64(pv),I32(rp),np.asarray(ra,np.int64))
     _T.bytes+=sum(x.nbytes for x in b.id)
@@ -371,6 +371,8 @@ def solve_fast(req,st,node=None,UB=None):
         elif i<gr: D[('item',_T.items[i-ir])]=float(mg[i])
         else: D[('gp',)]=float(mg[i])
     out['duals']=D; fb={}
+    red=(cost+A.T@mg)[:n]; ai=np.concatenate([b.ai for b in bl])[keep]; m=ai>=0       # smallest reduced cost per action
+    rc=np.full(len(CAT),np.inf); np.minimum.at(rc,ai[m],red[m]); out['redc']={i:float(rc[i]) for i in np.nonzero(rc<np.inf)[0]}
     for j in np.nonzero((x[:n]>1)&(cost[:n]>0))[0]:
         g=int(keep[j]); q=int(np.searchsorted(off,g,'right'))-1; a=bl[q].acts[g-off[q]]
         for z in GREL.get(a,()): fb[z]=fb.get(z,0)+float(x[j])

@@ -566,6 +566,10 @@ def solve(req,st=None,node=None,UB=None):
                 FUND_CACHE[key]=fo['LB_h'] if fo['status']==0 else INF
             if FUND_CACHE[key]>out['LB_h']: out['LB_h']=FUND_CACHE[key]; out['fundcut']=k[1]
     x=res.x; out['x']=x; out['var']=var; out['cols']=cols
+    red=cost-A.T@res.ineqlin.marginals; rc=out['redc']={}      # smallest reduced cost per action (see search.kid_bound)
+    for j,c in enumerate(cols):
+        if c.kind=='act' and red[j]<rc.get(id(c.a),INF): rc[id(c.a)]=float(red[j])
+    out['redc']={i:rc[id(a)] for i,a in enumerate(CAT) if id(a) in rc}
     mg=res.ineqlin.marginals; out['duals']={l:-mg[i] for i,l in enumerate(LBL) if l is not None and abs(mg[i])>1e-12}
     use={}
     for j,c in enumerate(cols):

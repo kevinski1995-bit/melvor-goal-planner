@@ -14,6 +14,7 @@ def show(d,now):
         out.append(f"  laeuft seit {hms(t)}   noch hoechstens {hms(end-now)}   Ende spaetestens {clock(end)} (frueher, falls vollstaendig)")
     else: out.append(f"  {({'proved':'FERTIG, Suche vollstaendig','time limit':'FERTIG, Hoechstzeit erreicht, Suche nicht vollstaendig'}).get(d['state'],'ABGEBROCHEN')} um {clock(d['updated'])} nach {hms(t)}")
     if ub: out.append(f"  bester Plan {ub:.4f} h   Untergrenze {lb:.4f} h   Luecke {(ub-lb)/ub:.1%}   geprueft {d['lps']}")
+    if not d.get('proof'): out.append('  (Planungsphase: Untergrenze gilt nur fuer die vorausgewaehlten Aktionen, kein Beweis)')
     return '\n'.join(out)
 def main():
     once='--once' in sys.argv

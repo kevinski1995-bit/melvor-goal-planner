@@ -22,12 +22,12 @@ def compress_xpidx():
     """keep one entry per level in the rate table of reach_xp (same answers, short lists)"""
     for sk,(lv,pm) in list(search._XPIDX.items()):
         d=dict(zip(lv,pm)); search._XPIDX[sk]=(list(d),list(d.values()))
-def _winit(req,maxr,xpidx,cuts):
+def _winit(req,maxr,xpidx,cuts,every=True):
     global _S,_CUT
     if os.name=='nt':                      # use every core, but let the desktop go first
         import ctypes; k=ctypes.WinDLL('kernel32'); k.GetCurrentProcess.restype=ctypes.c_void_p
         k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()),0x4000)
-    search._init(req,maxr,xpidx); compress_xpidx(); _S=Search(req); _S.pool=None; _CUT=cuts
+    search._init(req,maxr,xpidx); compress_xpidx(); _S=Search(req); _S.pool=None; _S.every=every; _CUT=cuts
 def lp_bound(req,st,Trem,cuts):
     caps=reach_caps(st,Trem)
     return solve_fast(req,st,(caps,frozenset(),frozenset()),(Trem/3600 if cuts=='h' else Trem) if Trem<INF else None)
@@ -37,12 +37,12 @@ def _work(blob,t,f,UB):
     if o['status']==2: return INF,[],(t1-t0,0)          # infeasible: no plan faster than UB from here
     h=o['LB_h']*3600 if o['status']==0 else 0.0         # solver trouble is no proof: keep the node
     if max(f,t+h)>=UB: return h,[],(t1-t0,0)
-    n=Node(t,st,[],0.0); n.lp=o; out=[]
+    n=Node(t,st,[],max(f,t+h)); n.lp=o; n.h=h; out=[]
     for kid in _S.gen_kids(n):
         c=_S.make_child(n,kid)
-        if c is None: continue
+        if c is None or c.f>=UB: continue                # proven: no better plan continues this way
         k=hashlib.blake2b(repr(skey(c.st)).encode(),digest_size=16).digest()
-        out.append((c.t,k,c.plan,goal_done(_S.req,c.st),pack(c.st)))
+        out.append((c.t,k,c.plan,goal_done(_S.req,c.st),pack(c.st),c.f))
     return h,out,(t1-t0,time.perf_counter()-t1)
 
 class PNode:
@@ -62,13 +62,13 @@ def path(n):
     while n is not None and n.step is not None: out=n.step+out; n=n.parent
     return out
 
-def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name=''):
+def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True):
     t0=time.time(); best=plan; cnt=itertools.count(); S=Search(req); root=root or S.root_st
     state='starting'; laststat=0.0; nlp=nexp=0
-    def stat(): write_status(status,name=name or req.label,state=state,start=t0,limit=tlimit,LB_h=LB/3600,UB_h=UB/3600 if UB<INF else None,lps=nlp,open=len(heap) if state!='starting' else 0,workers=workers)
+    def stat(): write_status(status,name=name or req.label,state=state,start=t0,limit=tlimit,proof=every,LB_h=LB/3600,UB_h=UB/3600 if UB<INF else None,lps=nlp,open=len(heap) if state!='starting' else 0,workers=workers)
     LB=0.0; stat()
     maxr=max_rates(bound3.solve(req,root)['cols'])
-    ex=ProcessPoolExecutor(workers,mp_context=mp.get_context('spawn'),initializer=_winit,initargs=(req,maxr,dict(search._XPIDX),cuts))
+    ex=ProcessPoolExecutor(workers,mp_context=mp.get_context('spawn'),initializer=_winit,initargs=(req,maxr,dict(search._XPIDX),cuts,every))
     heap=[(0.0,0.0,next(cnt),PNode(0.0,pack(root),None,None,b''))]; fly={}; seen={}; LB=0.0
     nlp=nexp=0; tl=tg=0.0; last=time.time(); done=False; goal=None
     state='running'
@@ -80,13 +80,13 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
                 if f>=UB-1e-6: heap.clear(); break
                 if n.kids is not None:
                     nexp+=1
-                    for t,k,step,g,blob in n.kids:
+                    for t,k,step,g,blob,fc in n.kids:
                         c=PNode(t,blob,n,step,k)
                         if g:
                             if t<UB:
                                 UB=t; goal=c; best=path(c)
                                 if log: print(f"  plan {UB/3600:.4f} h  LB {LB/3600:.4f} h",flush=True)
-                        elif max(f,t)<UB and seen.get(k,INF)>t: heapq.heappush(heap,(max(f,t),-t,next(cnt),c))
+                        elif max(f,t,fc)<UB and seen.get(k,INF)>t: heapq.heappush(heap,(max(f,t,fc),-t,next(cnt),c))
                     n.kids=(); continue
                 if seen.get(n.key,INF)<=n.t: continue      # same state reached no later before
                 seen[n.key]=n.t; fly[ex.submit(_work,n.blob,n.t,f,UB)]=(n,f); n.blob=None

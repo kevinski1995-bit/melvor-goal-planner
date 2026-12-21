@@ -229,7 +229,8 @@ class Planner:
                     if s.log: print(f"  reject {g}: LB own {l2:.2f}h vs without {l3:.2f}h",flush=True)
         if s.log: print(f"  [t={s.t/3600:.2f}h] LP rest={o.get('LB_h')} use={list(o.get('use',{}).items())[:3]}",flush=True)
     # ---------- candidate options at the current state ----------
-    def options(s,only=None):
+    def options(s,only=None,every=False):
+        """every=True keeps actions without LP value (the search bounds them instead of dropping them)"""
         st=s.st; out=[]
         s.extra_val=any(l[0]=='thr' and (l[1][0]=='marks' or l[1]==('xp','melvorD:Summoning')) for l in s.duals)
         gear_owned=[g for g in GEAR if st.items.get(g['item'],0)>=1]
@@ -239,7 +240,7 @@ class Planner:
             if not reqs_met(base_reqs(a),st): continue
             if a.skill not in NONCOMBAT: continue
             gm=gmods_owned(a,st)
-            if not s.extra_val:
+            if not s.extra_val and not every:
                 r0=finish_rates(a,rates(a,st,False,None,extra=gm,tablets=()),gm,None)
                 if s.value(a,r0)<=1e-12: continue
             rel_gear=[g for g in gear_owned if g in GEAR_REL[a] and reqs_met(g['reqs'],st)]

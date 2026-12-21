@@ -96,6 +96,16 @@ def max_rates(cols):
         for k,v in r.get('xp2',{}).items(): up(('xp',k),v)
         for k,v in r.get('mxp2',{}).items(): up(('mxp',k),v)
     return m
+CATI={id(a):i for i,a in enumerate(CAT)}
+def kid_bound(node,a,dt):
+    """proven lower bound on the total time of any plan that beats UB and continues node by dt seconds of a.
+    LP duality: such a plan is a feasible point of the node's LP with dt on a column of a (every real rate is
+    covered by one of a's optimistic columns), so its duration is at least h + dt * (smallest reduced cost
+    among those columns). No column left means: no plan below UB runs a from here at all."""
+    o=node.lp or {}
+    if 'redc' not in o or node.h is None or node.h>=INF: return node.f
+    d=o['redc'].get(CATI[id(a)])
+    return INF if d is None else max(node.f,node.t+node.h+max(0.0,d)*dt*(1-1e-7)-1e-6)
 def _init(req,maxr,xpidx):
     global _REQ,_MAXR
     _REQ=req; _MAXR=maxr; _XPIDX.update(xpidx)
@@ -103,7 +113,7 @@ def _eval(args):
     st,Trem=args
     caps=reach_caps(st,Trem)
     o=solve(_REQ,st,(caps,frozenset(),frozenset()),Trem if Trem<INF else None)
-    return {'LB_h':o['LB_h'],'status':o['status'],'duals':o.get('duals',{}),'freeboosts':o.get('freeboosts',{})}
+    return {'LB_h':o['LB_h'],'status':o['status'],'duals':o.get('duals',{}),'freeboosts':o.get('freeboosts',{}),**({'redc':o['redc']} if 'redc' in o else {})}
 
 class Node:
     __slots__=('t','st','plan','h','lp','kids','f','id','done')
@@ -111,6 +121,7 @@ class Node:
         s.t=t; s.st=st; s.plan=plan; s.h=None; s.lp=None; s.kids=None; s.f=f; s.done=False
 
 class Search:
+    every=True        # False: skip actions without LP value (finds plans fast, but its lower bound proves nothing)
     def __init__(s,req,st=None,log=True):
         s.req=req; s.root_st=(st or State()).copy(); s.log=log
         s.P=Planner(req,s.root_st)            # reused as engine: options/eval/apply/step_len/try_buy
@@ -153,7 +164,7 @@ class Search:
                 use=[a for a in acts if justified(S,a)]
                 if not use: continue
                 P.st=st2
-                for opt in P.options(use):
+                for opt in P.options(use,every=s.every):
                     v,r,gs=P.eval_opt(opt)
                     if s.runs(P,r): kids.append((-v,'buydo',(S,opt,r,gs),st2))
         P.st=base
@@ -164,7 +175,7 @@ class Search:
         return r['aps']>0 and not any(q<0 and i!='ANY_ITEM' and P.st.items.get(i,0)<=1e-9 for i,q in r['items'].items())
     def add_actions(s,P,kids):
         """every available action variant, run until the next event"""
-        for opt in P.options():
+        for opt in P.options(every=s.every):
             v,r,gs=P.eval_opt(opt)
             if s.runs(P,r): kids.append((-v,'do',(opt,r,gs),None))
     def buy(s,P,st,g):
@@ -195,7 +206,7 @@ class Search:
         kids.sort(key=lambda z:z[0])
         return kids
     def make_child(s,node,kid):
-        _,kind,what,st2=kid
+        _,kind,what,st2=kid; parent=node
         if kind=='buy':
             c=Node(node.t,st2,node.plan+[(node.t,'buy',what)],node.f); return c
         buys=[]
@@ -207,7 +218,7 @@ class Search:
         P.apply(a,r,dt)
         if a.mastery: P.spend_pool()
         name=f"{a.id} {opt[1]}"+(' +'+','.join(g['item'] for g in gs) if gs else '')
-        return Node(node.t+dt,P.st,node.plan+buys+[(node.t,'do',name,dt)],node.f)
+        return Node(node.t+dt,P.st,node.plan+buys+[(node.t,'do',name,dt)],kid_bound(parent,a,dt))
     # ---- main loop ----
     def run(s,UB=INF,plan=None,maxnodes=10**6,tlimit=3600,report=60,workers=4):
         global _REQ
@@ -243,7 +254,7 @@ class Search:
             made=0
             while n.kids and made<workers:      # hand out a few children at once (parallel LP batch)
                 c=s.make_child(n,n.kids.pop(0))
-                if c is not None: heapq.heappush(open_,(c.f,next(s.cnt),c)); made+=1
+                if c is not None and c.f<s.UB: heapq.heappush(open_,(c.f,next(s.cnt),c)); made+=1
             if n.kids: heapq.heappush(open_,(n.f,next(s.cnt),n))   # parent stays until all children are out
             if s.log and time.time()-lastrep>report:
                 lastrep=time.time()
