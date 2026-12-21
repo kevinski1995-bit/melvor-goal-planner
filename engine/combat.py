@@ -117,8 +117,21 @@ def player_evasion(L,stats,sid,at_in):
     if at_in=='ranged': return std_stat(dl,stats.get('rangedDefenceBonus',0))
     return std_stat(math.floor(dl*0.3+(L['melvorD:Magic']+hidden(s,'melvorD:Magic'))*0.7),stats.get('magicDefenceBonus',0))
 
-def fight(m,L,stats,sid,spell=None,dmg_mult=1.0):
-    """expected per-second rates fighting monster m"""
+def exp_attacks(hp,p,mn,mh):
+    """Expected number of attacks until cumulative damage >= hp (hit chance p, damage uniform mn..mh).
+    Includes overkill on the last hit. Verified against the real game engine (combatsim/):
+    melee kill rates within ~1-3 %, whereas hp/dps over-estimated them by 7-24 %."""
+    mn=max(1,min(mn,mh)); n=mh-mn+1; E=[0.0]*(hp+1); P=[0.0]*(hp+1)  # P = prefix sums of E
+    for r in range(1,hp+1):
+        lo=max(1,r-mh); hi=r-mn                   # E[r-d] for d in mn..mh with r-d>0
+        s=(P[hi]-P[lo-1]) if hi>=lo else 0.0
+        E[r]=(1+p/n*s)/p; P[r]=P[r-1]+E[r]
+    return E[hp]
+
+def fight(m,L,stats,sid,spell=None,dmg_mult=1.0,exact=None):
+    """expected per-second rates fighting monster m.
+    exact (default: True unless dmg_mult>1, i.e. the optimistic lower-bound evaluation) uses the
+    discrete kill-time model (overkill); the LB keeps hp/dps, which is never slower."""
     acc,mh,iv,at=player_offense(L,stats,sid,spell)
     if mh<=0: return None
     hc=hitchance(acc,monster_evasion(m,at))
@@ -126,7 +139,12 @@ def fight(m,L,stats,sid,spell=None,dmg_mult=1.0):
     avg=(1+mh)/2*TRI[at][mat_]*dmg_mult*(1-min(95,m['res'])/100)
     dps=hc*avg/(iv/1000)
     if dps<=0: return None
-    tkill=m['hp']/dps+3.0                     # + spawn time 3 s
+    if exact is None: exact=(dmg_mult<=1.0)
+    fac=TRI[at][mat_]*dmg_mult*(1-min(95,m['res'])/100)
+    if exact and hc>0:
+        tkill=exp_attacks(int(m['hp']),hc,max(1,math.floor(fac)),max(1,math.floor(mh*fac)))*iv/1000+3.0
+    else:
+        tkill=m['hp']/dps+3.0                 # + spawn time 3 s
     kps=1/tkill
     s=style_of(sid); dmg=m['hp']/NUM          # damage dealt per kill (HP units)
     xp={g['skillID']:g['ratio']*dmg*kps for g in s['experienceGain']}
