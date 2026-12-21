@@ -349,7 +349,7 @@ def build(req,st,node):
             cols.append(Col(fake,'farm'+('+'+comp.split(':')[1] if comp else '')+('+gear' if go else ''),None,r,grq,kind='farm'))
     return cols
 def plots_of(catid): return len([p for k,v in PLOTS.items() for p in v if p['categoryID']==catid or 'melvorD:'+p['categoryID']==catid])
-LOWER_BETTER=('Interval','Cost','cost')
+SLOT_LOWER=('Interval','Cost','cost')
 _SM={}
 def slot_merge(go):
     k=tuple(id(g) for g in go)
@@ -362,7 +362,7 @@ def _slot_merge(go):
     for g in go:
         for k,sc,v in g['mods']:
             key=(g['slot'],k,tuple(sorted(sc.items())))
-            lb=any(t in k for t in LOWER_BETTER)
+            lb=any(t in k for t in SLOT_LOWER)
             if key not in best or (v<best[key] if lb else v>best[key]): best[key]=v
     return [(k,dict(sc),v) for (sl,k,sc),v in best.items()]
 FUND_CACHE={}
