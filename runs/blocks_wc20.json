@@ -1,0 +1,241 @@
+{
+ "goal": "wc20",
+ "seconds": 1141.75801469995,
+ "replay_ok": true,
+ "stages": [
+  [
+   0.05,
+   5.5,
+   0.3171550040833195,
+   0.3020523848412566,
+   0.3020523848412566
+  ]
+ ],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 54.54545554545455,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 7.341519736244024
+    }
+   ],
+   "via": [
+    {
+     "type": "funds",
+     "gp": 50
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "buy",
+   "start_s": 54.54545554545455,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Axe",
+   "sell": [
+    [
+     "melvorD:Normal_Logs",
+     18.181818515151516
+    ],
+    [
+     "melvorD:Bird_Nest",
+     0.09090909095670996
+    ]
+   ],
+   "ok": true,
+   "nr": 2
+  },
+  {
+   "kind": "do",
+   "start_s": 54.54545554545455,
+   "dur_s": 277.07181823181816,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Woodcutting",
+     "level": 10
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 9.228492067942586
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 13.842738026913867
+    }
+   ],
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 331.61727377727277,
+   "dur_s": 271.7140745308642,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 35.69439548481154
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "buy",
+   "start_s": 603.331348308137,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Steel_Axe",
+   "sell": [
+    [
+     "melvorD:Normal_Logs",
+     97.21818183572566
+    ],
+    [
+     "melvorD:Bird_Nest",
+     0.8436094299172342
+    ],
+    [
+     "melvorD:Oak_Logs",
+     71.50370346964847
+    ]
+   ],
+   "ok": true,
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 603.331348308137,
+   "dur_s": 538.4266663918131,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "funds",
+     "gp": 100
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 32.796064190789465
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Oak",
+     "level": 10
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    },
+    {
+     "type": "time",
+     "seconds": 47.20393580921053
+    }
+   ],
+   "nr": 6
+  }
+ ]
+}

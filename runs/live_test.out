@@ -1,0 +1,7 @@
+start 13:22:21 time limit 0:00:40 latest end 13:23
+planner UB 0.3417962966049384
+  [21s, max 0:00:19 left] LB 0.2405 h  UB 0.3418 h  open 29  expanded 58  LPs 85  (4/s, LP 357 ms, children 8 ms)
+  [36s, max 0:00:04 left] LB 0.2813 h  UB 0.3418 h  open 188  expanded 217  LPs 404  (11/s, LP 217 ms, children 8 ms)
+RESULT {'UB_h': 0.3417962966049384, 'LB_h': 0.28642600280095787, 'gap': 0.16199793372243496, 'proved': False, 'expanded': 270, 'lps': 517, 'secs': 41.44500398635864}
+(0.0, 'do', '<Woodcutting:Normal L1> ', 346.20000100000004)
+(346.20000100000004, 'do', '<Woodcutting:Oak L10> ', 884.266666777778)

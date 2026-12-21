@@ -1,0 +1,51 @@
+start 19:33:58 time limit 0:05:00 latest end 19:38
+  play-out below 0.788 h: none after 34 s
+  play-out below 0.898 h: none after 35 s
+  play-out below 1.023 h: none after 39 s
+  play-out below 1.166 h: none after 42 s
+  play-out below 1.329 h: none after 46 s
+  play-out plan 1.4591 h (limit 1.51 h) after 55 s
+  play-out below 1.126 h: none after 125 s
+  play-out below 1.144 h: none after 126 s
+  play-out below 1.231 h: none after 127 s
+  play-out below 1.249 h: none after 127 s
+  play-out below 1.161 h: none after 127 s
+  play-out below 1.196 h: none after 128 s
+  play-out below 1.266 h: none after 128 s
+  play-out below 1.284 h: none after 128 s
+  play-out below 1.214 h: none after 128 s
+  play-out below 1.179 h: none after 129 s
+  play-out below 1.389 h: none after 129 s
+  play-out below 1.354 h: none after 130 s
+  play-out below 1.302 h: none after 130 s
+  play-out below 1.337 h: none after 131 s
+  play-out below 1.319 h: none after 131 s
+  play-out below 1.372 h: none after 131 s
+  play-out below 1.424 h: none after 132 s
+  play-out below 1.459 h: none after 133 s
+  play-out below 1.407 h: none after 133 s
+  play-out below 1.442 h: none after 135 s
+start plan 1.4591 h after 149 s
+phase plan
+Traceback (most recent call last):
+  File "C:\dev\melvor-goal-planner-native\engine\psearch.py", line 235, in run
+    mark()
+  File "C:\dev\melvor-goal-planner-native\engine\psearch.py", line 177, in mark
+    for e in sorted({*(x for x in STAGES if x>eps),eps},reverse=True):
+                                  ^^^^^^
+NameError: name 'STAGES' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\dev\melvor-goal-planner-native\engine\t_psearch.py", line 25, in <module>
+    o=run(r,UB=UB,plan=best,tlimit=left,report=rep,workers=W,cuts=cuts,name=goal+(' Planen',' Beweisen')[every],every=every,eps=eps,proven=proven,rootp=rootp,stages=stages,begin=t0,
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\melvor-goal-planner-native\engine\psearch.py", line 259, in run
+    mark(); stat()
+    ^^^^^^
+  File "C:\dev\melvor-goal-planner-native\engine\psearch.py", line 177, in mark
+    for e in sorted({*(x for x in STAGES if x>eps),eps},reverse=True):
+                                  ^^^^^^
+NameError: name 'STAGES' is not defined
+exit 1 

@@ -1,0 +1,45 @@
+start 19:36:57 time limit 0:05:00 latest end 19:41
+  play-out below 0.752 h: none after 29 s
+  play-out below 0.857 h: none after 35 s
+  play-out below 0.976 h: none after 43 s
+  play-out below 1.113 h: none after 49 s
+  play-out below 1.268 h: none after 53 s
+  play-out below 1.445 h: none after 56 s
+  play-out below 1.647 h: none after 59 s
+  play-out below 1.877 h: none after 61 s
+  play-out below 2.140 h: none after 62 s
+  play-out below 4.115 h: none after 67 s
+  play-out below 2.780 h: none after 67 s
+  play-out below 2.439 h: none after 68 s
+  play-out below 5.345 h: none after 71 s
+  play-out below 3.611 h: none after 80 s
+  play-out below 3.168 h: none after 81 s
+  play-out below 6.092 h: none after 91 s
+  play-out below 4.690 h: none after 105 s
+  play-out below 6.943 h: none after 125 s
+  play-out below 9.019 h: none after 148 s
+  play-out below 7.913 h: none after 149 s
+start plan 2.1772 h after 378 s
+phase plan
+Traceback (most recent call last):
+  File "C:\dev\melvor-goal-planner-native\engine\psearch.py", line 235, in run
+    mark()
+  File "C:\dev\melvor-goal-planner-native\engine\psearch.py", line 177, in mark
+    for e in sorted({*(x for x in STAGES if x>eps),eps},reverse=True):
+                                  ^^^^^^
+NameError: name 'STAGES' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\dev\melvor-goal-planner-native\engine\t_psearch.py", line 25, in <module>
+    o=run(r,UB=UB,plan=best,tlimit=left,report=rep,workers=W,cuts=cuts,name=goal+(' Planen',' Beweisen')[every],every=every,eps=eps,proven=proven,rootp=rootp,stages=stages,begin=t0,
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\melvor-goal-planner-native\engine\psearch.py", line 259, in run
+    mark(); stat()
+    ^^^^^^
+  File "C:\dev\melvor-goal-planner-native\engine\psearch.py", line 177, in mark
+    for e in sorted({*(x for x in STAGES if x>eps),eps},reverse=True):
+                                  ^^^^^^
+NameError: name 'STAGES' is not defined
+exit 1 

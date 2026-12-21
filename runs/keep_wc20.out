@@ -1,0 +1,22 @@
+start 14:21:01 time limit 0:01:48 latest end 14:22
+planner UB 0.34179629660493827
+phase plan
+  plan 0.3254 h  LB 0.1229 h
+  plan 0.3165 h  LB 0.1874 h
+PHASE plan {'UB_h': 0.31651759293418913, 'LB_h': 0.31651759293418913, 'gap': 0.0, 'proved': True, 'expanded': 134, 'lps': 134, 'secs': 19.191731214523315}
+phase proof
+  [23s, max 0:01:05 left] LB 0.3105 h  UB 0.3165 h  open 349  expanded 93  LPs 210  (9/s, LP 77 ms, children 16 ms)
+  [43s, max 0:00:45 left] LB 0.3152 h  UB 0.3165 h  open 2081  expanded 2384  LPs 4848  (113/s, LP 72 ms, children 13 ms)
+  [63s, max 0:00:25 left] LB 0.3161 h  UB 0.3165 h  open 982  expanded 5300  LPs 9907  (157/s, LP 71 ms, children 10 ms)
+PHASE proof {'UB_h': 0.31651759293418913, 'LB_h': 0.31651759293418913, 'gap': 0.0, 'proved': True, 'expanded': 6741, 'lps': 12378, 'secs': 73.15610837936401}
+RESULT {'UB_h': 0.31651759293418913, 'LB_h': 0.31651759293418913, 'gap': 0.0, 'proved': True, 'expanded': 6741, 'lps': 12378, 'secs': 73.15610837936401}
+(0.0, 'do', 'melvorD:Normal ', 48.000001000000005)
+(48.000001000000005, 'buy', 'shop:melvorD:Iron_Axe')
+(48.000001000000005, 'do', 'melvorD:Normal ', 91.20000005)
+(139.20000105, 'do', 'melvorD:Normal ', 136.79999999999998)
+(276.00000105, 'do', 'melvorD:Normal ', 55.29000000000004)
+(331.29000105, 'do', 'melvorD:Oak ', 234.33333374853802)
+(565.623334798538, 'buy', 'shop:melvorD:Steel_Axe')
+(565.623334798538, 'do', 'melvorD:Oak ', 50.52631584210526)
+(616.1496506406434, 'do', 'melvorD:Oak ', 75.78947368421052)
+(691.9391243248539, 'do', 'melvorD:Oak ', 447.5242102382271)

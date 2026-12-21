@@ -1,0 +1,758 @@
+{
+ "goal": "mine40",
+ "seconds": 6870.089773894653,
+ "replay_ok": true,
+ "stages": [],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 164.87455297132618,
+   "skill": "melvorD:Mining",
+   "action": "Copper_Ore",
+   "action_id": "melvorD:Copper_Ore",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 98.92473118279572
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 32.974911394265234
+    },
+    {
+     "type": "time",
+     "seconds": 32.97491039426524
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "buy",
+   "start_s": 164.87455297132618,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Pickaxe",
+   "sell": [
+    [
+     "melvorD:Copper_Ore",
+     43.01075294904162
+    ],
+    [
+     "melvorD:Topaz",
+     0.21505376474520807
+    ],
+    [
+     "melvorD:Sapphire",
+     0.07526881766082283
+    ],
+    [
+     "melvorD:Ruby",
+     0.07526881766082283
+    ],
+    [
+     "melvorD:Emerald",
+     0.04301075294904161
+    ],
+    [
+     "melvorD:Diamond",
+     0.02150537615599526
+    ]
+   ],
+   "ok": true,
+   "nr": 2
+  },
+  {
+   "kind": "do",
+   "start_s": 164.87455297132618,
+   "dur_s": 977.7489120922378,
+   "skill": "melvorD:Mining",
+   "action": "Copper_Ore",
+   "action_id": "melvorD:Copper_Ore",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Mining",
+     "level": 15
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 2
+    },
+    {
+     "type": "funds",
+     "gp": 50
+    },
+    {
+     "type": "time",
+     "seconds": 30.555385463229445
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 8
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Mining",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 12
+    },
+    {
+     "type": "funds",
+     "gp": 1000
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 20
+    }
+   ],
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 1142.6234650635638,
+   "dur_s": 121.57755876398649,
+   "skill": "melvorD:Mining",
+   "action": "Iron_Ore",
+   "action_id": "melvorD:Iron_Ore",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 121.57755876398649
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "buy",
+   "start_s": 1264.2010238275502,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Steel_Pickaxe",
+   "sell": [
+    [
+     "melvorD:Copper_Ore",
+     306.1439309575876
+    ],
+    [
+     "melvorD:Topaz",
+     1.6416767974657607
+    ],
+    [
+     "melvorD:Sapphire",
+     0.5745868791130162
+    ],
+    [
+     "melvorD:Ruby",
+     0.5745868791130162
+    ],
+    [
+     "melvorD:Emerald",
+     0.3283353594931522
+    ],
+    [
+     "melvorD:Diamond",
+     0.16416768006510163
+    ],
+    [
+     "melvorD:Iron_Ore",
+     27.186715701175547
+    ]
+   ],
+   "ok": true,
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 1264.2010238275502,
+   "dur_s": 2441.028743097855,
+   "skill": "melvorD:Mining",
+   "action": "Iron_Ore",
+   "action_id": "melvorD:Iron_Ore",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Mining",
+     "level": 30
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 24.497428743636416
+    },
+    {
+     "type": "time",
+     "seconds": 24.49742870500234
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 6
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Mining",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 31
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 34
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Iron_Ore",
+     "level": 35
+    }
+   ],
+   "nr": 6
+  },
+  {
+   "kind": "do",
+   "start_s": 3705.229766925405,
+   "dur_s": 529.2906217098257,
+   "skill": "melvorD:Mining",
+   "action": "Silver_Ore",
+   "action_id": "melvorD:Silver_Ore",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 10000
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 5
+    }
+   ],
+   "nr": 7
+  },
+  {
+   "kind": "buy",
+   "start_s": 4234.520388635231,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Black_Pickaxe",
+   "sell": [
+    [
+     "melvorD:Topaz",
+     4.323737955624313
+    ],
+    [
+     "melvorD:Sapphire",
+     1.5133082844685095
+    ],
+    [
+     "melvorD:Ruby",
+     1.5133082844685095
+    ],
+    [
+     "melvorD:Emerald",
+     0.8647475911248627
+    ],
+    [
+     "melvorD:Diamond",
+     0.43237379556243133
+    ],
+    [
+     "melvorD:Iron_Ore",
+     782.7949346778732
+    ],
+    [
+     "melvorD:Silver_Ore",
+     111.56700541868379
+    ]
+   ],
+   "ok": true,
+   "nr": 8
+  },
+  {
+   "kind": "do",
+   "start_s": 4234.520388635231,
+   "dur_s": 2635.5693852594236,
+   "skill": "melvorD:Mining",
+   "action": "Silver_Ore",
+   "action_id": "melvorD:Silver_Ore",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "via": [
+    {
+     "type": "funds",
+     "gp": 50
+    },
+    {
+     "type": "funds",
+     "gp": 100
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 21
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Mining",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 25
+    },
+    {
+     "type": "time",
+     "seconds": 9.151151286620532
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 29
+    },
+    {
+     "type": "item",
+     "item": "melvorD:Gold_Topaz_Ring",
+     "qty": 1
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 31
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 34
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 37
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Silver_Ore",
+     "level": 38
+    }
+   ],
+   "nr": 9
+  }
+ ]
+}
