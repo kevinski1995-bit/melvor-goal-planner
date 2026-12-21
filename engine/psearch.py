@@ -210,11 +210,8 @@ def first_plan(req,log=True,workers=None,eps=0.0):
         if o['status']!=2: break
         lb*=1.5
     if o['status']==0: lb=max(lb,o['LB_h']*3600)
-    span=1.0; rnd=0
-    while rnd<3:
-        # with few workers the first limits reach only 12x the bound: if none of them gives a plan, try the next
-        # range up (12x-144x, ...) before the greedy fallback planner is used
-        lim=[lb*1.05*span*12**(k/max(W-1,1)) for k in range(W)] if rnd==0 else [best[0]*(1-.012*k) for k in range(W)]
+    for rnd in range(3):
+        lim=[lb*1.05*12**(k/max(W-1,1)) for k in range(W)] if rnd==0 else [best[0]*(1-.012*k) for k in range(W)]
         old=best[0]; end=None; left=len(lim)
         with mp.get_context('spawn').Pool(W,_winit,(req,maxr,dict(search._XPIDX),'s',False,root)) as pool:     # leaving it ends the rest
             it=pool.imap_unordered(_play,lim)
@@ -229,9 +226,7 @@ def first_plan(req,log=True,workers=None,eps=0.0):
                     if eps:              # good enough already: no plan shorter than the cut
                         o,_=bound(req,root,best[0]/(1+eps),'s')
                         if o['status']==2 or o['status']==0 and o['LB_h']*3600*(1+eps)>=best[0]: return best
-        if not best[1] and rnd==0 and span<144: span*=12; continue
         if not best[1] or best[0]>=old*(1-2e-3): break
-        rnd+=1
     return best
 def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True,eps=0.05,proven=0.0,rootp=0.0,stages=None,begin=None):
     if not FARMING and req.xp.get('melvorD:Farming',0)>0: raise ValueError('Farming runs in the background: no goal with Farming XP')
