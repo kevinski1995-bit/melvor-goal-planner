@@ -23,3 +23,5 @@ Goals in `engine/t_search.py`: wc20, wc40, fish60, thiev50, agi30, att30, gp1m, 
 * `engine/fast.c`, `engine/fast.py`: same LP as `bound3.solve`, assembled natively from cached column blocks
 * `engine/psearch.py`: asynchronous parallel A*, same decisions and pruning as `search.py`
 * `python engine/t_fast.py wc40 1 8`: checks the fast bound against `bound3.solve` on random states
+
+Live view of elapsed time, longest remaining time and gap: `watch.cmd` (or `python engine/watch.py`).

@@ -9,7 +9,7 @@ f >= best plan and states already reached no later.
 cuts='s' passes the remaining time to the LP exactly like search.py does (in seconds, although
 bound3.solve reads hours, so its time cuts stay loose but valid); cuts='h' passes hours. No gain
 from 'h' was measurable on wc20."""
-import heapq, time, itertools, pickle, zlib, hashlib, os, multiprocessing as mp
+import heapq, json, time, itertools, pickle, zlib, hashlib, os, multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 import search
 from search import *
@@ -41,17 +41,30 @@ def _work(blob,t,f,UB):
 class PNode:
     __slots__=('t','blob','parent','step','kids','key')
     def __init__(s,t,blob,parent,step,key): s.t=t; s.blob=blob; s.parent=parent; s.step=step; s.kids=None; s.key=key
+def hms(s): s=max(0,int(s)); return f"{s//3600}:{s//60%60:02d}:{s%60:02d}"
+def write_status(file,**d):
+    """live status for watch.py; never lets a locked or missing file disturb the search"""
+    if not file: return
+    try:
+        os.makedirs(os.path.dirname(file) or '.',exist_ok=True); tmp=file+'.tmp'
+        with open(tmp,'w') as fh: json.dump(dict(d,updated=time.time()),fh)
+        os.replace(tmp,file)
+    except OSError: pass
 def path(n):
     out=[]
     while n is not None and n.step is not None: out.append(n.step); n=n.parent
     return out[::-1]
 
-def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None):
+def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name=''):
     t0=time.time(); best=plan; cnt=itertools.count(); S=Search(req); root=root or S.root_st
+    state='starting'; laststat=0.0; nlp=nexp=0
+    def stat(): write_status(status,name=name or req.label,state=state,start=t0,limit=tlimit,LB_h=LB/3600,UB_h=UB/3600 if UB<INF else None,lps=nlp,open=len(heap) if state!='starting' else 0,workers=workers)
+    LB=0.0; stat()
     maxr=max_rates(bound3.solve(req,root)['cols'])
     ex=ProcessPoolExecutor(workers,mp_context=mp.get_context('spawn'),initializer=_winit,initargs=(req,maxr,dict(search._XPIDX),cuts))
     heap=[(0.0,0.0,next(cnt),PNode(0.0,pack(root),None,None,b''))]; fly={}; seen={}; LB=0.0
     nlp=nexp=0; tl=tg=0.0; last=time.time(); done=False; goal=None
+    state='running'
     def lower(): return min([heap[0][0] if heap else INF]+[f for _,f in fly.values()])
     try:
         while time.time()-t0<tlimit:
@@ -76,9 +89,13 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
                 n,f=fly.pop(fu); h,kids,(a,b)=fu.result(); nlp+=1; tl+=a; tg+=b
                 f=max(f,n.t+h)
                 if f<UB and kids: n.kids=kids; heapq.heappush(heap,(f,-n.t,next(cnt),n))
+            if time.time()-laststat>2: laststat=time.time(); stat()
             if log and time.time()-last>report:
                 last=time.time()
-                print(f"  [{last-t0:.0f}s] LB {LB/3600:.4f} h  UB {UB/3600:.4f} h  open {len(heap)}  expanded {nexp}  LPs {nlp}  ({nlp/(last-t0):.0f}/s, LP {1000*tl/max(nlp,1):.0f} ms, children {1000*tg/max(nlp,1):.0f} ms)",flush=True)
+                print(f"  [{last-t0:.0f}s, max {hms(t0+tlimit-last)} left] LB {LB/3600:.4f} h  UB {UB/3600:.4f} h  open {len(heap)}  expanded {nexp}  LPs {nlp}  ({nlp/(last-t0):.0f}/s, LP {1000*tl/max(nlp,1):.0f} ms, children {1000*tg/max(nlp,1):.0f} ms)",flush=True)
+        state='proved' if done else 'time limit'
+    except BaseException: state='aborted'; raise
     finally:
+        stat()
         ex.shutdown(wait=True,cancel_futures=True)      # running LPs finish (well under a second)
     return {'UB_h':UB/3600,'LB_h':LB/3600,'gap':(UB-LB)/UB if UB<INF else None,'proved':done,'plan':best,'expanded':nexp,'lps':nlp,'secs':time.time()-t0}
