@@ -12,7 +12,7 @@ import numpy as np, scipy.sparse as sp
 from scipy.optimize import linprog
 from bound3 import *
 import bound3
-from planner2 import gprice, ancestors
+from planner2 import gprice, ancestors, funds, CB_GLOVES
 from bound import forced_levels
 
 D_=os.path.dirname(os.path.abspath(__file__))
@@ -114,7 +114,7 @@ def _register(cols,keep=False):
     gi={}                            # columns that wear a found or made piece
     for j,c in enumerate(cols):
         for k,q in c.reqs:
-            if k[0]=='item' and k[1] in GEAR_ITEMS: gi.setdefault(k[1],set()).add(j)
+            if k[0]=='item' and (k[1] in GEAR_ITEMS or k[1] in CB_GLOVES): gi.setdefault(k[1],set()).add(j)
     b.gi={i:np.array(sorted(x),np.int64) for i,x in gi.items()}
     # requirement ids are renumbered (sorted by quantity, amount) only when new ones appear
     b.id=(I32(kind),I32(slot),I32(cat),F64(aps),F64(gp),F64(ln),I32(pp),I32(pk),F64(pv),I32(rp),np.asarray(ra,np.int64))
@@ -458,6 +458,7 @@ def _ti_blocks(st,Rs,starts,UB,main=()):
 def _mk(a,caps):
     if not a.mastery: return None
     c=caps.get(('mxp',a.id)); return level(c[1]) if c is not None and c[1]<X(99) else None
+class _NoItems: items={}
 def solve_timed(req,st,UB,closure):
     """lower bound for plans shorter than UB seconds; closure(T,warm) = reach.Reach at time T.
     Time L spent in intervals from th on is at most max(0,T-th). While only T >= b is known this is relaxed to the
@@ -469,7 +470,7 @@ def solve_timed(req,st,UB,closure):
         for i in x[3]: kid(('item',i))
     out={'status':2,'LB_h':None}
     if not bl: return out,Rs[-1]
-    cost,A,b,(thr,ir,ni,gr),(bl,off,keep,n)=lp(req,st,Rs[-1].caps(),UB/3600,Rs[-1],bl)
+    cost,A,b,(thr,ir,ni,gr),(bl,off,keep,n)=lp(req,st,Rs[-1].caps(),UB/3600,Rs[-1],bl); A0=A.tocsr()
     if not n: return out,Rs[-1]
     sz=[x.n for x in bl]; lev=np.repeat([x[1] for x in bv],sz)[keep]; pay=np.repeat([x[2] for x in bv],sz)[keep]; nv=A.shape[1]
     j=np.nonzero(pay)[0]; A=(A+sp.csr_matrix((pay[j],(np.full(len(j),gr),j)),shape=A.shape)).tocsr(); act=cost[:n]>0
@@ -503,14 +504,27 @@ def solve_timed(req,st,UB,closure):
                 jump[i,M_]=(jh,row/need); row=row*(-max(0.0,UB-E)/need); row[:n][jh]=1.0; jr.append(row)
         A=sp.vstack([A,sp.csr_matrix(np.array(jr))]).tocsr(); b=np.concatenate([b,np.zeros(len(jr))])
     # worn pieces, the same way: a plan that wears i for t s has first got one piece of it, not before E
-    gm={}; jr=[]
+    gm={}; jr=[]; T_sell=np.zeros(ni); T_sell[_T.sell[_T.sell<ni]]=_T.sellv[_T.sell<ni]
     for q,x in enumerate(bl):
         for i,js in x.gi.items():
             if st.items.get(i,0)<1-1e-9: gm.setdefault(i,[]).append(off[q]+js)
     if gm:
-        Ar=A.tocsr(); isact=np.zeros(nv,bool); isact[:n]=act
+        Ar=A.tocsr(); isact=np.zeros(nv,bool); isact[:n]=act; wealth=None
         for i,l in gm.items():
             jh=np.isin(keep,np.concatenate(l)); need=1-st.items.get(i,0)
+            if i in CB_GLOVES:
+                # gloves with charges: before the first second in them the whole price has been earned without them. The money of
+                # a plan never exceeds gp + sale value of its stock, and a column raises that by at most its own net value.
+                need=CB_GLOVES[i]['gp']-funds(st,_NoItems)
+                if not jh.any() or need<=1e-9: continue
+                if wealth is None:
+                    wealth=np.maximum(0.0,-A0[gr].toarray().ravel()-T_sell@A0[ir:ir+ni])     # before the shares of boost prices
+                row=wealth.copy(); row[:n][jh]=0.0; top=row[isact].max(initial=0.0)
+                k1=min((k for k,R in enumerate(Rs) if R.amt.get(i,0)>=1-1e-9),default=0); E=starts[k1]
+                if not (row[~isact]>0).any(): E=max(E,need/top) if top>0 else UB
+                lev[jh]=np.maximum(lev[jh],sum(x<=E for x in starts)-1)
+                jump[i]=(jh,row/need); row=row*(-max(0.0,UB-E)/need); row[:n][jh]+=1.0; jr.append(row)
+                continue
             if not jh.any() or i not in _T.ipos: continue
             row=np.maximum(0.0,-Ar[ir+_T.ipos[i]].toarray().ravel()); k1=min((k for k,R in enumerate(Rs) if R.amt.get(i,0)>=1-1e-9),default=0); E=starts[k1]
             if not (row[~isact]>0).any() and INFLOW.get(i,0)==0:      # only found or made by actions: no faster than the best of them

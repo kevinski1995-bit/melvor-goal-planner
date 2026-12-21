@@ -57,9 +57,15 @@ def _mastery_milestones(skill):
             while L<=min(mx,99): out.add(L); L+=sl
     return sorted(out)
 MMILE={}
+def big_mastery(skill):
+    """mastery levels with a bonus of their own, not one that grows a little every few levels"""
+    if skill not in _BIG: _BIG[skill]=sorted({99}|(set(CB_TIER) if skill=='melvorD:Herblore' else set())|{b['level'] for b in MLB.get(skill,[]) if not b.get('levelScalingSlope')})
+    return _BIG[skill]
+_BIG={}
 POOL_TH=(0.10,0.25,0.50,0.95)
 def gprice(g):
     """GP price of a global boost (incl. predecessors not yet relevant), None if it needs non-GP currency"""
+    if g[:5]=='item:': return CB_GLOVES[g[5:]]['gp']
     b=GLOBAL[g]
     if b['kind']=='shop':
         p=SHOP[b['pid']]; cur_=p['cost'].get('currencies',[])
@@ -67,6 +73,7 @@ def gprice(g):
         return sum(c['cost'] for c in cur_)
     return b.get('gp',0) or None
 GEAR_ITEMS={g['item'] for g in GEAR}
+from combos import GLOVES as CB_GLOVES, gloves_for, TIER_ML as CB_TIER
 GPRICES=sorted({x for x in (gprice(g) for g in GLOBAL if GLOBAL[g]['kind']!='pet') if x})
 def _rare_finds():
     """rare finds that may serve a later goal although they carry no bonus themselves (area access, parts of an
@@ -84,6 +91,7 @@ KEEP=GEAR_ITEMS|_rare_finds()
 def keepq(i,req):
     """pieces never sold: what the goal needs, and always one of every equippable item with a bonus and of every
     rare find (they stay in the bank for later goals -- user rule)"""
+    if i in CB_GLOVES: return 1e18           # charges of gloves
     return max(req.items.get(i,0),1.0 if i in KEEP else 0.0)
 def funds(st,req):
     """GP on hand plus the sale value of stock that may be sold"""
@@ -95,7 +103,7 @@ MATPRICE={}
 for _si in SHOPITEM:
     if len(_si['items'])==1 and not _si['req']:
         (_i,_q),=_si['items'].items()
-        if _i not in GEAR_ITEMS and _si['gp']/_q>=sells(_i): MATPRICE[_i]=min(MATPRICE.get(_i,1e18),_si['gp']/_q)
+        if _i not in GEAR_ITEMS and _i not in CB_GLOVES and _si['gp']/_q>=sells(_i): MATPRICE[_i]=min(MATPRICE.get(_i,1e18),_si['gp']/_q)
 def buymat(st,r):
     """rates with the inputs that are out of stock paid in GP instead"""
     l=[i for i,q in r['items'].items() if q<0 and i in MATPRICE and st.items.get(i,0)<=1e-9]
@@ -172,7 +180,7 @@ def _subsets(c,st,step):
             if len(out)>MAXSETS or not go(j+1,S+(g,),y): return False
         return True
     return out if go(0,(),st) else None
-_STOPS={}
+_STOPS={}; GLOVE_OF={a:gloves_for(a) for a in SIMACT}
 def money_stops(st,skip=(),only=None,boosts=None):
     """amounts of money at which another useful purchase (or joint purchase) becomes affordable"""
     out=set()
@@ -186,13 +194,15 @@ def money_stops(st,skip=(),only=None,boosts=None):
             if len(_STOPS)>5000: _STOPS.clear()
             _STOPS[k]=v
         out|=_STOPS[k]
+    for a in (SIMACT if only is None else only):
+        if GLOVE_OF.get(a) and reqs_met(base_reqs(a),st): out|={g['gp'] for g in GLOVE_OF[a]}
     return sorted(out)
 class _Bare:
     """only what _subsets reads; c lists every missing prerequisite, so the cached sums do not depend on it"""
     def __init__(s,st): s.gown=st.gown; s.owned=st.owned
 class Planner:
     useful=None                   # items (and '$') whose amount matters for a later step; None: all of them
-    ratestops=True                # proof: every stop is a decision; False: play on where only rates change (levels, mastery, chunk)
+    bigstops=True                 # proof: mastery levels with a bonus of their own are decisions; False: play on through them too
     acts=None; boosts=None        # search: only these actions / purchases can matter (reach.relevant)
     def __init__(s,req,st=None,node=None,chunk=900,resolve_every=3*3600,log=False):
         s.req=req; s.st=(st or State()).copy(); s.node=node or ({},frozenset(),frozenset())
@@ -286,9 +296,10 @@ class Planner:
             rel_gear=[g for g in gear_owned if g in GEAR_REL[a] and reqs_met(g['reqs'],st)]
             for name,mods,fl,p,creqs in combos(a):
                 if p and st.items.get(p['item'],0)<=0: continue
+                gl=any(k[0]=='item' and k[1] in CB_GLOVES for k,_ in creqs)
                 if any(st.items.get(f['item'],0)<=0 for f in fl): continue
                 if not reqs_met(creqs,st): continue
-                out.append((a,name,gm+mods,fl,p,rel_gear))
+                out.append((a,name,gm+mods,fl,p,[g for g in rel_gear if g['slot']!='Gloves'] if gl else rel_gear))
         return out
     def eval_opt(s,opt):
         a,name,ext,fl,p,rel_gear=opt; st=s.st
@@ -390,7 +401,12 @@ class Planner:
         print('  missing gp',max(0,r.gp-st.gp),{i:q-st.items.get(i,0) for i,q in r.items.items() if st.items.get(i,0)<q},
               {k:x-st.xp.get(k,0) for k,x in r.xp.items() if st.xp.get(k,0)<x},flush=True)
     def try_buy(s,g):
-        st=s.st; b=GLOBAL[g]
+        st=s.st
+        if g[:5]=='item:':                # a pair of gloves with charges
+            z=CB_GLOVES[g[5:]]
+            if st.gp<z['gp']: return False
+            st.gp-=z['gp']; st.items[g[5:]]=st.items.get(g[5:],0)+z['n']; s.plan.append((s.t,'buy',g)); return True
+        b=GLOBAL[g]
         if g in s.goalbuy: return False   # goal purchases: their cost is part of the goal (bought at the end)
         if b['kind']=='shop':
             pid=b['pid']
@@ -454,13 +470,16 @@ class Planner:
                 nxt=next((m for m in MILESTONES.get(sk,[99]) if m>L),None)
                 if nxt:
                     q=max(1.0,(X(nxt)-st.xp.get(sk,0))/x+1e-6)
-                    if s.ratestops or nxt in UNLOCKS.get(sk,()): dt=min(dt,q)
+                    if nxt in UNLOCKS.get(sk,()): dt=min(dt,q)
                     else: soft=min(soft,q)
         # mastery bonus levels of this action and pool thresholds (10/25/50/95 %)
         if a.mastery and r.get('mxp',0)>0:
             mm=MMILE.setdefault(a.skill,_mastery_milestones(a.skill)); ML=st.mlvl(a)
             nxt=next((m for m in mm if m>ML),None)
-            if nxt: soft=min(soft,max(1.0,(X(nxt)-st.mxp.get(a.id,0))/r['mxp']+1e-6))
+            if nxt:
+                q=max(1.0,(X(nxt)-st.mxp.get(a.id,0))/r['mxp']+1e-6)
+                if s.bigstops and nxt in big_mastery(a.skill): dt=min(dt,q)
+                else: soft=min(soft,q)
         if a.mastery and r.get('pool',0)>0 and NM.get(a.skill,0)>0:
             pc=poolcap(a.skill); f=st.pool.get(a.skill,0)/pc
             nxt=next((t for t in POOL_TH if t>f+1e-9),None)
@@ -489,7 +508,7 @@ class Planner:
         if soft<dt and (u is None or any(q>0 and i in u for i,q in r['items'].items()) or '$' in u and fr>0): dt=min(dt,s.chunk)
         # soft stop: only the rates of this very action change (its own mastery level), or nothing at all (chunk). Nothing
         # else becomes better or possible there, so it is no point to decide anew; the search plays on (search.make_child)
-        s.soft=soft<dt and not s.ratestops; return min(dt,soft)
+        s.soft=soft<dt; return min(dt,soft)
     def spend_pool(s):
         """spend pool XP on goal masteries (pool targets are kept)"""
         st=s.st

@@ -138,6 +138,8 @@ class Reach:
             elif k[0]=='marks': s.marks[k[1]]=max(s.marks.get(k[1],0),b0['marks'].get(k[1],0)+x*T)
         for i,p in MATPRICE.items():                    # materials from the shop
             if s.gp>=p: s.amt[i]=max(s.amt.get(i,0),b0['amt'].get(i,0)+top.get(('item',i),0)*T+s.gp/p)
+        for i,z in CB_GLOVES.items():                   # whole pairs only
+            if s.gp>=z['gp']: s.amt[i]=max(s.amt.get(i,0),b0['amt'].get(i,0)+math.floor(s.gp/z['gp'])*z['n'])
         for a in SIMACT:                                # goal masteries can be fed from the pool
             x=top.get(('mxp',a.id),0)*T+b0['mxp'].get(a.id,0)+(s.pool.get(a.skill,0) if a.id in s.req.mxp else 0)
             if a.mastery and x>s.mxp.get(a.id,0): s.mxp[a.id]=x
@@ -186,6 +188,7 @@ def relevant(R,P):
     buy={}; cost={}; seenreq=set()
     def need(k,a):
         """requirement k >= a of something useful"""
+        if k[0]=='item' and k[1] in CB_GLOVES: U.add('funds')
         if a<=cur(st,k) or k[0]=='own': return
         U.add(k)
     acts=[a for a in SIMACT if a in R.acts]; best={a:R.rates_of(a,R.stx) for a in acts}

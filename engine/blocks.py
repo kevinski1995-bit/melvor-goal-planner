@@ -80,7 +80,7 @@ def _find_opt(P,name):
     for a in CAT:
         if not (name.startswith(a.id+' ') or name.startswith(repr(a)+' ')): continue
         for cname,mods,fl,p,creqs in combos(a):
-            opt=(a,cname,gmods_owned(a,P.st)+mods,fl,p,[g for g in GEAR if P.st.items.get(g['item'],0)>=1 and g in GEAR_REL[a] and reqs_met(g['reqs'],P.st)])
+            opt=(a,cname,gmods_owned(a,P.st)+mods,fl,p,[g for g in GEAR if P.st.items.get(g['item'],0)>=1 and g in GEAR_REL[a] and reqs_met(g['reqs'],P.st) and not (g['slot']=='Gloves' and any(k[0]=='item' and k[1] in CB_GLOVES for k,_ in creqs))])
             v,r,gs=P.eval_opt(opt)
             if name in _names(a,opt,gs): return opt,r,gs
     raise KeyError('action not found while replaying: '+name)
@@ -118,7 +118,7 @@ def to_blocks(req,plan,st=None):
             P.apply(a,r,dt)
             if goal_done(req,P.st): why=[{'type':'goal'}]
             raw.append({'kind':'do','start_s':t,'dur_s':dt,'skill':a.skill,'action':a.name,'action_id':a.id,
-                        'variant':opt[1],'gear':[g['item'] for g in gs],'potion':(opt[4] or {}).get('item'),
+                        'variant':opt[1],'gear':[g['item'] for g in gs]+[i for i in CB_GLOVES if i.split(':')[1] in opt[1].split('+')],'potion':(opt[4] or {}).get('item'),
                         'tablets':[f['item'] for f in opt[3]],'until':why})
             t+=dt
     # merge consecutive segments of the same action/gear/potion/tablets

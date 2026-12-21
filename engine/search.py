@@ -170,7 +170,7 @@ class Search:
                     for v,r,gs in s.variants(P,opt):
                         if s.runs(P,r): kids.append((-v,'buydo',(S,opt,r,gs),st2))
         P.st=base
-        s.add_actions(P,kids)
+        s.add_actions(P,kids); s.add_gloves(P,kids)
         kids.sort(key=lambda z:z[0])
         return kids
     def focus(s,node,P):
@@ -196,6 +196,23 @@ class Search:
         r=net(buymat(P.st,r))
         if r['aps']<=0 or r.get('gp',0)<0 and P.st.gp<=max(1e-6,-r['gp']): return False
         return not any(q<0 and i!='ANY_ITEM' and P.st.items.get(i,0)<=1e-9 for i,q in r['items'].items())
+    def add_gloves(s,P,kids):
+        """buy a pair of gloves when the last one is used up, directly before an action that wears it (same argument as boosts)"""
+        use={}
+        for a in (SIMACT if P.acts is None else P.acts):
+            if reqs_met(base_reqs(a),P.st):
+                for g in GLOVE_OF[a]: use.setdefault(g['item'],[]).append(a)
+        st0=P.st; gpv=P.duals.get(('gp',),0)
+        for i,acts in use.items():
+            if st0.items.get(i,0)>=1 or funds(st0,s.req)<CB_GLOVES[i]['gp']: continue
+            st2=s.buy(P,st0,'item:'+i)
+            if st2 is None: continue
+            P.st=st2; tag=i.split(':')[1]; price=gpv*CB_GLOVES[i]['gp']/CB_GLOVES[i]['n']
+            for opt in P.options(acts,every=s.every):
+                if tag not in opt[1].split('+'): continue
+                for v,r,gs in s.variants(P,opt):
+                    if s.runs(P,r): kids.append((-(v-price*r['aps']),'buydo',(('item:'+i,),opt,r,gs),st2))
+        P.st=st0
     def add_actions(s,P,kids):
         """every available action variant, run until the next event"""
         for opt in P.options(P.acts,every=s.every):
@@ -241,7 +258,7 @@ class Search:
             if g in P.st.gown or g in P.goalbuy or GLOBAL[g]['kind']=='pet' or (P.boosts is not None and g not in P.boosts): continue
             st2=s.buy(P,P.st,g)
             if st2 is not None: kids.append((-1e18 if (node.lp or {}).get('freeboosts',{}).get(g,0)>0 else 0,'buy',g,st2))
-        s.add_actions(P,kids)
+        s.add_actions(P,kids); s.add_gloves(P,kids)
         kids.sort(key=lambda z:z[0])
         return kids
     def make_child(s,node,kid):
@@ -251,7 +268,7 @@ class Search:
         buys=[]
         if kind=='buydo': S,opt,r,gs=what; buys=[(node.t,*e) for e in st2.log]; st2=st2.copy(); st2.log=(); node=Node(node.t,st2,node.plan,node.f)
         else: opt,r,gs=what
-        a=opt[0]; P=s.bind(node,{}); P.acts=P.boosts=None; P.ratestops=s.every     # proof: every level at which another action may become better
+        a=opt[0]; P=s.bind(node,{}); P.acts=P.boosts=None; P.bigstops=s.every
         P.useful=None
         if s.every and getattr(parent,'R',None) is not None: P.acts,P.boosts,P.useful=parent.keep
         elif not s.every and parent.lp and parent.lp.get('duals'):

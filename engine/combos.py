@@ -24,6 +24,18 @@ def rel(mods,a):
             if k=='currencyGain' and not (a.gp or a.kind=='thieving'): continue
             return True
     return False
+# gloves with charges: bought in the shop in pairs of n charges, one charge per action while worn. In st.items their
+# amount is the number of charges left. The modifier USE+id makes finish_rates take the charge.
+USE='@use:'; GLOVES={}
+for pid,p in SHOP.items():
+    c=p.get('contains',{}).get('itemCharges'); cur=p['cost'].get('currencies',[])
+    if not c or len(cur)!=1 or cur[0]['currency']!='melvorD:GP' or p.get('purchaseRequirements') or p.get('unlockRequirements'): continue
+    it=ITEMS[c['id']]; mods=[m for x in it.get('conditionalModifiers',[]) for m in parse_mods(x['modifiers'])]
+    on=[(x['type'],x.get('categories'),x.get('actionGivesGems')) for x in it.get('consumesChargesOn',[])]
+    GLOVES[c['id']]={'item':c['id'],'pid':pid,'gp':cur[0]['cost'],'n':c['quantity'],'mods':mods+[(USE+c['id'],{},1)],'on':on}
+def gloves_for(a):
+    """gloves that use a charge on a"""
+    return [g for g in GLOVES.values() if any(t==a.skill.split(':')[1]+'Action' and (not c or a.extra.get('cat') in c) and (not gem or a.extra.get('gems')) for t,c,gem in g['on'])]
 def combos(a):
     """list of (name, extra_mods, tablets(list of familiar dicts), potion or None, reqs)"""
     pots=[None]+[p for p in POTIONS.get(a.skill,[]) if rel(p['mods'],a)]
@@ -43,8 +55,9 @@ def combos(a):
             reqs=[]
             if len(fl)==2:
                 reqs=[(('marks',fl[0]['id']),MARK_LEVELS[fl[1]['tier']]),(('marks',fl[1]['id']),MARK_LEVELS[fl[0]['tier']])]
-            out.append(((p['item'].split(':')[1] if p else '')+('+'+'+'.join(n.split(':')[1] for n in names) if names else ''),
-                        (p['mods'] if p else [])+tm, fl, p, reqs))
+            nm=(p['item'].split(':')[1] if p else '')+('+'+'+'.join(n.split(':')[1] for n in names) if names else '')
+            out.append((nm,(p['mods'] if p else [])+tm, fl, p, reqs))
+            for g in gloves_for(a): out.append((nm+'+'+g['item'].split(':')[1],(p['mods'] if p else [])+tm+g['mods'],fl,p,reqs+[(('item',g['item']),1)]))
     return out
 def column_rates(a,st,opt,mlev,cb):
     name,mods,fl,p,reqs=cb
@@ -74,6 +87,7 @@ for pid,p in SHOP.items():
     if p.get('purchaseRequirements') and any(u['type'] not in('SkillLevel',) for u in p['purchaseRequirements']): continue
     SHOPITEM.append({'id':pid,'gp':cur[0]['cost'],'items':{i['id']:i['quantity'] for i in its},
                      'req':[(('xp',u['skillID']),X(u['level'])) for u in p.get('purchaseRequirements',[]) if u['type']=='SkillLevel']})
+for g in GLOVES.values(): SHOPITEM.append({'id':g['pid'],'gp':g['gp'],'items':{g['item']:g['n']},'req':[]})
 ACTIONS2=ACTIONS+EXTRA
 if __name__=='__main__':
     n=sum(len(combos(a)) for a in ACTIONS2); print('columns',n,'potion skills',len(POTIONS),'shop items',len(SHOPITEM))

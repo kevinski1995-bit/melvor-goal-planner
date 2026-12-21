@@ -59,7 +59,7 @@ def compile_actions():
             mint='actual',xp=f['baseExperience']*(fc+sc)+jc,outputs={f['productId']:fc},kind='gather',extra={'area':a['id'],'fc':fc,'jc':jc,'sc':sc,'bxp':f['baseExperience']}))
     for r in SK[S('Mining')]['rockData']:
         A.append(Action(id=fid(r['id'],r['_ns']),skill=S('Mining'),name=r['id'],level=r['level'],base_ms=3000,mint='actual',
-            xp=r['baseExperience'],outputs={r['productId']:r.get('baseQuantity',1)},kind='mining',extra={'respawn':r['baseRespawnInterval']}))
+            xp=r['baseExperience'],outputs={r['productId']:r.get('baseQuantity',1)},kind='mining',extra={'respawn':r['baseRespawnInterval'],'cat':r.get('category')}))
     for l in SK[S('Firemaking')]['logs']:
         A.append(Action(id=fid(l['id'],l['_ns']),skill=S('Firemaking'),name=l['id'],level=l['level'],base_ms=l['baseInterval'],
             mint=0.6*l['baseInterval'],xp=l['baseExperience'],inputs={l['logID']:1},outputs={'melvorD:Coal_Ore':0.4},kind='artisan',

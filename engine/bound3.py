@@ -227,6 +227,8 @@ def finish_rates(a,r,ext,p):
         r['items'][p['item']]=r['items'].get(p['item'],0)-r['aps']/ch
     if a.kind=='thieving' and 'npc_unique' in a.extra:
         i,q=a.extra['npc_unique']; r['items'][i]=r['items'].get(i,0)+r['aps']*q*(100+99)/100/a.extra['perception']/100
+    for k,sc,v in ext:
+        if k[0]=='@': addi(k[5:],-r['aps'])           # a charge of the worn gloves
     r['pet']=pet_rate(a,r)
     return r
 RCACHE={}

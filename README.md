@@ -105,8 +105,9 @@ later. This does not hold for how much is gathered: too many logs cannot be undo
 the action makes something a later step can use (`Planner.useful`: an input, the cost of a boost, money for materials).
 With a potion or tablet the stop stays, because these can stop paying off at a mastery level.
 
-All of this holds for the `plan` phase and the play-outs only, also for levels that unlock nothing but raise rates
-(thieving, combat). The `proof` phase decides anew at every stop. fish60: 330 stops -> 25 decisions, thiev50: 222 -> 32.
+The same goes for levels that unlock nothing but raise rates (thieving, combat), and it holds in every phase, so a proof
+covers milestone plans. The `proof` phase also stops at mastery levels with a bonus of their own (`big_mastery`: no
+scaling bonus, e.g. fishing 50/65, herblore potion tiers); the plan phase plays on through these too. fish60: 330 stops -> 25 decisions, thiev50: 222 -> 32.
 
 ## Reference plans: run this before every commit to the model, the bound or the search
 
@@ -132,11 +133,16 @@ up, once the own stock is gone. The price is fixed and a purchase takes no time,
 there is no money left, stock is sold for 15 minutes of material. Gloves with charges, skill capes and item upgrades are
 not decisions of the search yet; the bound of the start state already allows capes and upgrades.
 
+## Gloves with charges
+
+Bought in whole packs (`combos.GLOVES`), one charge per action while worn; `st.items` holds the charges left. In the bound
+the first second in them needs the whole price earned without them (same row and case split as the worn pieces).
+
 ## What a proven gap refers to
 
 - `root_h`: LP bound of the start state. Holds for every plan made of the actions the search knows, wherever it switches.
-- `proven_h`: also counts the finished part of the search. That part only covers plans that switch at the stops
-  (levels, mastery levels, pool steps, prices, empty inputs, 15 minutes), so it is a statement about these plans.
+- `proven_h`: also counts the finished part of the search. That part only covers milestone plans: they switch
+  at unlock levels, big mastery levels, pool steps, prices of useful purchases, finds, empty inputs, the goal, and every
+  15 minutes where the gathered amount matters.
 
-Neither covers what the model lacks: combat, running the agility course, passive cooking, gloves with charges, item
-upgrades. A faster plan that uses one of these is possible.
+Neither covers what the model lacks: combat, running the agility course, passive cooking, item upgrades. A faster plan that uses one of these is possible.

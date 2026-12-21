@@ -37,7 +37,7 @@ def show(d,now):
             x=got.get(round(e,4))
             out.append(f"  Stufe {e:.1%}: "+(f"erreicht um {clock(d['begin']+x[1])} nach {hms(x[1])}, Plan {dur(x[2])}" if x else 'laeuft' if live and not lost and e==next(t for t in todo if round(t,4) not in got) else 'offen'))
         if ub and d.get('root_h'): out.append(f"  bewiesen fuer alle bekannten Aktionen (Untergrenze vom Start): hoechstens {ub/d['root_h']-1:.1%} langsamer als der schnellstmoegliche")
-        if ub and d.get('proven_h',0)>d.get('root_h',0): out.append(f"  bewiesen fuer Wechsel an den Haltepunkten der Suche: hoechstens {ub/d['proven_h']-1:.1%} langsamer")
+        if ub and d.get('proven_h',0)>d.get('root_h',0): out.append(f"  bewiesen fuer Meilenstein-Plaene: hoechstens {ub/d['proven_h']-1:.1%} langsamer")
     if live and not lost:
         e=estimate(d.get('hist',[]),eps)
         if e is None: s='noch zu frueh'
