@@ -67,6 +67,92 @@ GPRICES=sorted({x for x in (gprice(g) for g in GLOBAL if GLOBAL[g]['kind']!='pet
 def funds(st,req):
     """GP on hand plus the sale value of stock the goal does not need"""
     return st.gp+sum(max(0.0,q-req.items.get(i,0))*sells(i) for i,q in st.items.items() if q>0)
+# ---------- purchases in canonical form: buy only directly before an action that uses the boost ----------
+# Exchange argument: a purchase takes no time, its price is fixed, and unspent GP / stock stays available.
+# If the bought boost does not change the rates of the next action, buying after that action is just as
+# possible and leaves the same state. So "buy g, then do a" is only needed when g influences a, or g is a
+# prerequisite of another purchase made at the same moment that does.
+import inspect
+_SRC=''.join(inspect.getsource(f) for f in (rates,finish_rates,pet_rate,Action))
+RATE_KEYS={k for b in GLOBAL.values() for k,_,_ in b['mods'] if f"'{k}'" in _SRC}|{'masteryPoolCap'}
+def influences(g,a):
+    """can owning g change anything the simulator computes for action a?"""
+    b=GLOBAL[g]
+    if b['kind']=='shop': return any(k in RATE_KEYS and match(sc,a) for k,sc,_ in b['mods'])
+    return g in GREL[a]                  # gmods_owned reads the other boosts through GREL
+def _prereq(g):
+    b=GLOBAL[g]
+    if b['kind']=='shop': return ['shop:'+u['purchaseID'] for u in SHOP[b['pid']].get('unlockRequirements',[])+SHOP[b['pid']].get('purchaseRequirements',[]) if u['type']=='ShopPurchase']
+    return [b['prev']] if b.get('prev') else []
+ANC={}
+def ancestors(g):
+    if g not in ANC:
+        out=set()
+        for p in _prereq(g): out|={p}|(ancestors(p) if p in GLOBAL else set())
+        ANC[g]=frozenset(out)
+    return ANC[g]
+SIMACT=[a for a in CAT if a.kind!='agility' and not (a.kind=='altmagic' and 'ANY_ITEM' in a.inputs)]     # what options() offers
+INFL={a:frozenset(g for g in GLOBAL if GLOBAL[g]['kind']!='pet' and influences(g,a)) for a in SIMACT}
+WANT={a:frozenset(x for g in INFL[a] for x in ancestors(g)|{g}) for a in SIMACT}
+BUYORDER={g:i for i,g in enumerate(sorted(GLOBAL,key=lambda g:len(ancestors(g))))}      # prerequisites first
+def justified(S,a):
+    I=INFL[a]; return all(g in I or any(h in I and g in ancestors(h) for h in S) for g in S)
+def _reach_now(g,st):
+    """requirements other than prerequisites and GP are met"""
+    b=GLOBAL[g]
+    if b['kind']=='shop':
+        p=SHOP[b['pid']]
+        for u in p.get('unlockRequirements',[])+p.get('purchaseRequirements',[]):
+            if u['type']=='SkillLevel':
+                if st.lvl(u['skillID'])<u['level']: return False
+            elif u['type']!='ShopPurchase': return False
+        return gprice(g) is not None and all(st.items.get(c['id'],0)>=c['quantity'] for c in p['cost'].get('items',[]))
+    return reqs_met(b.get('reqs',[]),st) and all(st.items.get(i,0)>=q for i,q in b.get('cost',{}).items())
+def buy_classes(st,skip=()):
+    """available actions grouped by the purchases that could matter for them now: {purchases: [actions]}"""
+    ok={}; out={}
+    def good_(g):
+        if g not in ok: ok[g]=g not in st.gown and g not in skip and not (GLOBAL[g]['kind']=='shop' and GLOBAL[g]['pid'] in st.owned) and _reach_now(g,st)
+        return ok[g]
+    for a in SIMACT:
+        if not reqs_met(base_reqs(a),st): continue
+        c=tuple(sorted((g for g in WANT[a] if good_(g)),key=BUYORDER.get))
+        if c: out.setdefault(c,[]).append(a)
+    return out
+MAXSETS=256
+def _subsets(c,st,step):
+    """depth-first purchase sets of c, prerequisites first; step(state,g) -> next state or None. None = too many"""
+    out=[]; have=lambda g,S: g in S or g in st.gown or (g.startswith('shop:') and g[5:] in st.owned)
+    def go(i,S,x):
+        for j in range(i,len(c)):
+            g=c[j]
+            if any(not have(p,S) for p in _prereq(g)): continue
+            grp=GLOBAL[g].get('group')
+            if grp and any(GLOBAL[h].get('group')==grp for h in S): continue
+            y=step(x,g)
+            if y is None: continue
+            out.append((S+(g,),y))
+            if len(out)>MAXSETS or not go(j+1,S+(g,),y): return False
+        return True
+    return out if go(0,(),st) else None
+_STOPS={}
+def money_stops(st,skip=()):
+    """amounts of money at which another useful purchase (or joint purchase) becomes affordable"""
+    out=set()
+    for c,acts in buy_classes(st,skip).items():
+        c=tuple(g for g in c if gprice(g))
+        k=(c,frozenset(INFL[a] for a in acts))
+        if k not in _STOPS:
+            sub=_subsets(c,_Bare(st),lambda x,g:x)
+            if sub is None: v=set(GPRICES)
+            else: v={sum(gprice(g) for g in S) for S,_ in sub if any(justified(S,a) for a in acts)}
+            if len(_STOPS)>5000: _STOPS.clear()
+            _STOPS[k]=v
+        out|=_STOPS[k]
+    return sorted(out)
+class _Bare:
+    """only what _subsets reads; c lists every missing prerequisite, so the cached sums do not depend on it"""
+    def __init__(s,st): s.gown=st.gown; s.owned=st.owned
 class Planner:
     def __init__(s,req,st=None,node=None,chunk=900,resolve_every=3*3600,log=False):
         s.req=req; s.st=(st or State()).copy(); s.node=node or ({},frozenset(),frozenset())
@@ -143,11 +229,11 @@ class Planner:
                     if s.log: print(f"  reject {g}: LB own {l2:.2f}h vs without {l3:.2f}h",flush=True)
         if s.log: print(f"  [t={s.t/3600:.2f}h] LP rest={o.get('LB_h')} use={list(o.get('use',{}).items())[:3]}",flush=True)
     # ---------- candidate options at the current state ----------
-    def options(s):
+    def options(s,only=None):
         st=s.st; out=[]
         s.extra_val=any(l[0]=='thr' and (l[1][0]=='marks' or l[1]==('xp','melvorD:Summoning')) for l in s.duals)
         gear_owned=[g for g in GEAR if st.items.get(g['item'],0)>=1]
-        for a in CAT:
+        for a in (CAT if only is None else only):
             if a.kind=='altmagic' and 'ANY_ITEM' in a.inputs: continue
             if a.kind=='agility': continue
             if not reqs_met(base_reqs(a),st): continue
@@ -320,7 +406,7 @@ class Planner:
         # money milestone: stop when GP + sellable stock first covers the price of another purchase
         fr=r.get('gp',0)+sum(q*sells(i) for i,q in r['items'].items() if q>0 and i!='ANY_ITEM')
         if fr>0:
-            f0=funds(st,s.req); nxt=next((p for p in GPRICES if p>f0+1e-6),None)
+            f0=funds(st,s.req); nxt=next((p for p in money_stops(st,s.goalbuy) if p>f0+1e-6),None)
             if nxt: dt=min(dt,max(1.0,(nxt-f0)/fr+1e-6))
         for sk,x in [(a.skill,r['xp'])]+list(r['xp2'].items()):
             if x>0:

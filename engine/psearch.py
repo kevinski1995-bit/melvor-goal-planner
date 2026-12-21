@@ -42,7 +42,7 @@ def _work(blob,t,f,UB):
         c=_S.make_child(n,kid)
         if c is None: continue
         k=hashlib.blake2b(repr(skey(c.st)).encode(),digest_size=16).digest()
-        out.append((c.t,k,c.plan[-1],goal_done(_S.req,c.st),pack(c.st)))
+        out.append((c.t,k,c.plan,goal_done(_S.req,c.st),pack(c.st)))
     return h,out,(t1-t0,time.perf_counter()-t1)
 
 class PNode:
@@ -59,8 +59,8 @@ def write_status(file,**d):
     except OSError: pass
 def path(n):
     out=[]
-    while n is not None and n.step is not None: out.append(n.step); n=n.parent
-    return out[::-1]
+    while n is not None and n.step is not None: out=n.step+out; n=n.parent
+    return out
 
 def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name=''):
     t0=time.time(); best=plan; cnt=itertools.count(); S=Search(req); root=root or S.root_st
