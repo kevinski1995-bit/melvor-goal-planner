@@ -64,7 +64,7 @@ the smaller optimum of the two LPs is a bound; for the children the smaller redu
 
 ## Tolerance and stages
 
-One search passes the stages 5 %, 2 % and 1 % (default end, `--eps`, 0 = exact). A stage is reached once
+A search ends at 5 % (default, `--eps`, 0 = exact); with a smaller `--eps` it passes the stages 5 %, 2 % and 1 %. A stage is reached once
 best plan <= proven bound * (1+stage); output, status file and watch.cmd show when. The bound of the start state covers
 every action, also in the plan phase, so the first stages are usually proven while still planning.
 "Proven" always means: over the decisions the search knows (no combat, no farming, no agility course yet).
@@ -137,6 +137,15 @@ not decisions of the search yet; the bound of the start state already allows cap
 
 Bought in whole packs (`combos.GLOVES`), one charge per action while worn; `st.items` holds the charges left. In the bound
 the first second in them needs the whole price earned without them (same row and case split as the worn pieces).
+
+## Column generation
+
+Few of the up to 90,000 columns of an LP are ever used. `fast.ColGen` starts with a few, adds those with negative reduced
+cost until none is left, and keeps them for the next similar LP and for the case split. Same optimum; time per state
+(warm caches) fish60 7.8 -> 1.8 s, wc40 0.84 -> 0.51 s. If HiGHS has trouble with it, the whole LP is solved as before.
+
+The order of choices charges a purchase with its price spread over the time left. Without it the thieving play-out swapped
+two agility obstacles 111 times and never had the money for gloves: 10.17 h, now 7.27 h.
 
 ## What a proven gap refers to
 

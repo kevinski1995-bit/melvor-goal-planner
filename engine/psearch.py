@@ -128,7 +128,7 @@ def path(n):
     while n is not None and n.step is not None: out=n.step+out; n=n.parent
     return out
 
-ROLL_S=60
+ROLL_S=120
 def first_plan(req,log=True):
     """a first plan from play-outs of the start state alone (one core): (time s, plan) or (INF, None)"""
     global _S,_CUT
@@ -147,7 +147,7 @@ def first_plan(req,log=True):
         if log: print(f"  play-out plan {z[0]/3600:.4f} h",flush=True)
     return best
 STAGES=(.05,.02,.01)
-def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True,eps=0.01,proven=0.0,rootp=0.0,stages=None,begin=None):
+def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True,eps=0.05,proven=0.0,rootp=0.0,stages=None,begin=None):
     if not FARMING and req.xp.get('melvorD:Farming',0)>0: raise ValueError('Farming runs in the background: no goal with Farming XP')
     t0=time.time(); best=plan; cnt=itertools.count(); S=Search(req); root=root or S.root_st
     # proven: lower bound over ALL actions known so far (s). The LP of the root covers every action in both phases, so

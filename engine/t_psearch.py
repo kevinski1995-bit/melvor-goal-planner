@@ -1,13 +1,13 @@
-"""Fast parallel search: t_psearch.py goal seconds workers [s|h] [report seconds] [both|plan|proof] [--eps 0.01]
+"""Fast parallel search: t_psearch.py goal seconds workers [s|h] [report seconds] [both|plan|proof] [--eps 0.05]
 plan:  only actions the LP values (fast, finds good plans, proves nothing)
 proof: every available action, bounded by LP reduced costs (its lower bound is proven)
 both:  plan for at most half the time, then proof starting from the best plan found
---eps: tolerance, default 0.01: done once the plan is proven to be at most 1 % slower than the best one; 0 = exact"""
+--eps: tolerance, default 0.05: done once the plan is proven to be at most 5 % slower than the best one; 0 = exact"""
 import sys, os, time
 from psearch import *
 from t_search import G
 if __name__=='__main__':
-    eps=0.01
+    eps=0.05
     if '--eps' in sys.argv: i=sys.argv.index('--eps'); eps=float(sys.argv[i+1]); del sys.argv[i:i+2]
     goal=sys.argv[1]; tl=int(sys.argv[2]) if len(sys.argv)>2 else 600
     W=int(sys.argv[3]) if len(sys.argv)>3 else os.cpu_count() or 4

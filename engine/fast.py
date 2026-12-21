@@ -364,7 +364,52 @@ def lp(req,st,caps,UB=None,R=None,bl=None):
 try:
     from scipy.optimize._highspy import _core as _hc
 except ImportError: _hc=None
-def _highs(cost,A,b):
+class ColGen:
+    """min cost*x, A x <= b, x >= 0 with few columns: starts with those in `start`, adds columns of negative reduced cost until
+    none is left, so the optimum and the prices are those of the whole LP. Rows with b < 0 (and those in `more`) get an
+    artificial column; while one is used the value is still a lower bound. run(): (status, value, x, row prices)"""
+    ADD=600; BIG=1e6
+    def __init__(s,cost,A,b,start=None,more=()):
+        s.c=cost; s.A=A.tocsc(); s.AT=s.A.T.tocsr(); m,k=A.shape; s.k=k; s.inn=np.zeros(k,bool); inf=np.inf
+        if start is not None: s.inn[start]=True
+        neg=np.unique(np.concatenate([np.nonzero(b<-1e-9)[0],np.asarray(more,np.int64)])); s.na=na=len(neg)
+        s.pen=ColGen.BIG/np.where(b[neg]<-1e-9,-b[neg],1.0)
+        s.ids=np.nonzero(s.inn)[0]; B=sp.hstack([sp.csc_matrix((-np.ones(na),(neg,np.arange(na))),shape=(m,na)),s.A[:,s.ids]]).tocsc()
+        q=B.shape[1]; lp=_hc.HighsLp(); lp.num_col_=q; lp.num_row_=m; lp.col_cost_=np.concatenate([s.pen,cost[s.ids]])
+        lp.col_lower_=np.zeros(q); lp.col_upper_=np.full(q,inf); lp.row_lower_=np.full(m,-inf); lp.row_upper_=b
+        M=lp.a_matrix_; M.num_col_=q; M.num_row_=m; M.format_=_hc.MatrixFormat.kColwise; M.start_=B.indptr; M.index_=B.indices; M.value_=B.data
+        s.h=h=_hc._Highs()
+        for o,v in (('output_flag',False),('presolve','off'),('simplex_scale_strategy',0),('simplex_strategy',4)): h.setOptionValue(o,v)
+        h.passModel(lp)
+    def run(s,cut=INF):
+        h=s.h; S=_hc.HighsModelStatus; inf=np.inf
+        for it in range(400):
+            h.run()
+            if h.getModelStatus()!=S.kOptimal: return 1,None,None,None
+            so=h.getSolution(); y=np.array(so.row_dual); rc=s.c-s.AT@y; j=np.nonzero((rc<-1e-7)&~s.inn)[0]
+            if not len(j): break
+            if len(j)>s.ADD: j=j[np.argpartition(rc[j],s.ADD)[:s.ADD]]
+            B=s.A[:,j]; q=len(j)
+            h.addCols(q,s.c[j],np.zeros(q),np.full(q,inf),B.nnz,B.indptr[:-1].astype(np.int32),B.indices.astype(np.int32),B.data)
+            s.inn[j]=True; s.ids=np.concatenate([s.ids,j])
+        else: return 1,None,None,None
+        f=h.getInfo().objective_function_value; v=np.array(so.col_value)
+        if s.na and v[:s.na].max()>1e-9: return (2 if f>=cut else 1),None,None,None      # f bounds every solution of the LP from below
+        x=np.zeros(s.k); x[s.ids]=v[s.na:]; return 0,f,x,-y
+COLGEN=2500               # LPs with fewer columns are solved whole
+_warm={}
+def _highs(cost,A,b,cut=INF,warm=None):
+    """the LP by column generation, else as a whole; warm: dict that keeps the columns used for the next similar LP"""
+    if _hc is not None and A.shape[1]>COLGEN:
+        w=(warm or {}).get('ids')
+        try:
+            cg=ColGen(cost,A,b,w); r=cg.run(cut)
+            if r[0]!=1:
+                if warm is not None and r[0]==0: warm['ids']=np.nonzero(r[2]>0)[0] if w is None else np.union1d(w,np.nonzero(r[2]>0)[0])
+                return r
+        except (AttributeError,TypeError): pass
+    return _highs_all(cost,A,b)
+def _highs_all(cost,A,b):
     """min cost*x, A x <= b, x >= 0 with HiGHS directly. Presolve and scaling cost far more than they
     save on these LPs (23 instead of 114 ms); anything but 'optimal' is decided by plain linprog.
     returns status (linprog codes), objective, x, row prices >= 0"""
@@ -534,6 +579,7 @@ def solve_timed(req,st,UB,closure):
             lev[jh]=np.maximum(lev[jh],sum(x<=E for x in starts)-1)
             jump[i]=(jh,row/need); row=row*(-max(0.0,UB-E)/need); row[:n][jh]+=1.0; jr.append(row)
         if jr: A=sp.vstack([A,sp.csr_matrix(np.array(jr))]).tocsr(); b=np.concatenate([b,np.zeros(len(jr))])
+    warm={}
     def optimum(A,b,lo=0.0):
         """(status, bound s, x, row prices, matrix) of the LP with the late-time rows; lo: a bound known before"""
         for it in range(3):
@@ -542,7 +588,7 @@ def solve_timed(req,st,UB,closure):
                 th=starts[k]; L=np.zeros(nv); L[:n]=(lev>=k)&act
                 if th<=lo: rows.append(L-cost); rhs.append(-th)
                 else: q=(UB-th)/(UB-lo); rows.append(L-q*cost); rhs.append(-q*lo)
-            AA=sp.vstack([A,sp.csr_matrix(np.array(rows))]).tocsr(); status,fun,x,mg=_highs(cost,AA,np.concatenate([b,rhs]))
+            AA=sp.vstack([A,sp.csr_matrix(np.array(rows))]).tocsr(); status,fun,x,mg=_highs(cost,AA,np.concatenate([b,rhs]),UB,warm)
             if status!=0: return status,None,None,None,None
             if fun>=UB: return 2,None,None,None,None
             if fun<=lo*(1+1e-3)+1: break
@@ -595,18 +641,26 @@ def _jump_cases(cost,A,b,n,jump,r,UB):
     ids=list(jump); m=A.shape[0]; rows=[]
     for i in ids:
         L=np.zeros(A.shape[1]); L[:n]=jump[i][0]; rows+=[L,-jump[i][1]]              # rows m+2k (time after the jump), m+2k+1 (- share collected)
-    AA=sp.vstack([A,sp.csr_matrix(np.array(rows))]).tocsc(); inf=np.inf; h=_hc._Highs()
-    try:
-        lp=_hc.HighsLp(); k=AA.shape[1]; M_=AA.shape[0]; lp.num_col_=k; lp.num_row_=M_; lp.col_cost_=cost; lp.col_lower_=np.zeros(k); lp.col_upper_=np.full(k,inf)
-        lp.row_lower_=np.full(M_,-inf); lp.row_upper_=np.concatenate([b,np.tile([inf,0.0],len(ids))]); M=lp.a_matrix_
-        M.num_col_=k; M.num_row_=M_; M.format_=_hc.MatrixFormat.kColwise; M.start_=AA.indptr; M.index_=AA.indices; M.value_=AA.data
-        for o,v in (('output_flag',False),('presolve','off'),('simplex_scale_strategy',0)): h.setOptionValue(o,v)
-        h.passModel(lp)
-    except (AttributeError,TypeError): return [r]
+    AA=sp.vstack([A,sp.csr_matrix(np.array(rows))]).tocsc(); inf=np.inf; cg=None
+    if AA.shape[1]>COLGEN:
+        try: cg=ColGen(cost,AA,np.concatenate([b,np.tile([inf,0.0],len(ids))]),np.nonzero(r[2]>0)[0],[m+2*q+1 for q in range(len(ids))]); h=cg.h
+        except (AttributeError,TypeError): cg=None
+    if cg is None:
+        h=_hc._Highs()
+        try:
+            lp=_hc.HighsLp(); k=AA.shape[1]; M_=AA.shape[0]; lp.num_col_=k; lp.num_row_=M_; lp.col_cost_=cost; lp.col_lower_=np.zeros(k); lp.col_upper_=np.full(k,inf)
+            lp.row_lower_=np.full(M_,-inf); lp.row_upper_=np.concatenate([b,np.tile([inf,0.0],len(ids))]); M=lp.a_matrix_
+            M.num_col_=k; M.num_row_=M_; M.format_=_hc.MatrixFormat.kColwise; M.start_=AA.indptr; M.index_=AA.indices; M.value_=AA.data
+            for o,v in (('output_flag',False),('presolve','off'),('simplex_scale_strategy',0)): h.setOptionValue(o,v)
+            h.passModel(lp)
+        except (AttributeError,TypeError): return [r]
     AR=AA.tocsr()
     def solve_(dec):
         for q,i in enumerate(ids):
             y=dec.get(i); h.changeRowBounds(m+2*q,-inf,0.0 if y is False else inf); h.changeRowBounds(m+2*q+1,-inf,-1.0 if y else 0.0)
+        if cg is not None:
+            z=cg.run(UB)
+            return (z[0],) if z[0] else (2,) if z[1]>=UB else (0,z[1],z[2],z[3],AR)
         h.run(); t=h.getModelStatus(); S=_hc.HighsModelStatus
         if t==S.kInfeasible: return (2,)
         if t!=S.kOptimal: return (1,)

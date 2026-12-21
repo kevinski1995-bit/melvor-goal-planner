@@ -166,9 +166,11 @@ class Search:
                 use=[a for a in acts if justified(S,a)]
                 if not use: continue
                 P.st=st2
+                # order only: the price is spread over the time left, and a purchase that gains nothing comes after not buying
+                left=min(s.UBcut,1e7)-node.t; pay=P.duals.get(('gp',),0)*max(0.0,funds(base,s.req)-funds(st2,s.req))/max(left,1.0)
                 for opt in P.options(use,every=s.every):
                     for v,r,gs in s.variants(P,opt):
-                        if s.runs(P,r): kids.append((-v,'buydo',(S,opt,r,gs),st2))
+                        if s.runs(P,r): kids.append((-(v-pay-1e-6*abs(v)),'buydo',(S,opt,r,gs),st2))
         P.st=base
         s.add_actions(P,kids); s.add_gloves(P,kids)
         kids.sort(key=lambda z:z[0])
