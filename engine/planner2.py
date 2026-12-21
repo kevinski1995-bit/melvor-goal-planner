@@ -23,6 +23,38 @@ def reqs_met(reqs,st):
 
 def slot_of(g): return GLOBAL[g].get('group')
 
+# ---------- milestones: the only skill / mastery levels where any rate or option can change ----------
+def _milestones():
+    lv={}
+    def add(reqs):
+        for k,a in reqs:
+            if k[0]=='xp' and a>0: lv.setdefault(k[1],set()).add(level(a))
+    for a in CAT:
+        add(base_reqs(a))
+        try:
+            for cb in combos(a): add(cb[4])
+        except Exception: pass
+    for g in GLOBAL.values(): add(g.get('reqs',[]))
+    for g in GEAR: add(g['reqs'])
+    for si in SHOPITEM: add(si.get('req',[]))
+    for pid,p in SHOP.items():
+        for u in p.get('unlockRequirements',[])+p.get('purchaseRequirements',[]):
+            if u.get('type')=='SkillLevel': lv.setdefault(u['skillID'],set()).add(u['level'])
+    for sk in list(lv)+list(SKILLS): lv.setdefault(sk,set()).add(99)
+    for sk in CB.CS: lv[sk]=set(range(2,100))      # combat: hit chance / max hit change with every level
+    return {k:sorted(v) for k,v in lv.items()}
+MILESTONES=_milestones()
+def _mastery_milestones(skill):
+    out={99}
+    for b in MLB.get(skill,[]):
+        L0=b['level']; sl=b.get('levelScalingSlope'); mx=b.get('levelScalingMax',L0)
+        out.add(L0)
+        if sl:
+            L=L0
+            while L<=min(mx,99): out.add(L); L+=sl
+    return sorted(out)
+MMILE={}
+POOL_TH=(0.10,0.25,0.50,0.95)
 class Planner:
     def __init__(s,req,st=None,node=None,chunk=900,resolve_every=3*3600,log=False):
         s.req=req; s.st=(st or State()).copy(); s.node=node or ({},frozenset(),frozenset())
@@ -256,13 +288,27 @@ class Planner:
         st=s.st; dt=s.chunk
         for i,q in r['items'].items():
             if q<0 and i!='ANY_ITEM': dt=min(dt,max(0,st.items.get(i,0))/-q)
-        # stop at next level of any skill gaining XP (unlocks / rates change)
+        # stop only at milestones: the next skill level that unlocks anything (actions, boosts, gear,
+        # potions, tablets, shop) -- between milestones all rates are constant, so switching between
+        # actions inside a segment can be reordered without changing the end state (exchange argument)
         for sk,x in [(a.skill,r['xp'])]+list(r['xp2'].items()):
             if x>0:
                 L=level(st.xp.get(sk,0))
-                if L<99: dt=min(dt,max(1.0,(X(L+1)-st.xp[sk])/x+1e-6))
+                nxt=next((m for m in MILESTONES.get(sk,[99]) if m>L),None)
+                if nxt: dt=min(dt,max(1.0,(X(nxt)-st.xp.get(sk,0))/x+1e-6))
+        # mastery bonus levels of this action and pool thresholds (10/25/50/95 %)
+        if a.mastery and r.get('mxp',0)>0:
+            mm=MMILE.setdefault(a.skill,_mastery_milestones(a.skill)); ML=st.mlvl(a)
+            nxt=next((m for m in mm if m>ML),None)
+            if nxt: dt=min(dt,max(1.0,(X(nxt)-st.mxp.get(a.id,0))/r['mxp']+1e-6))
+        if a.mastery and r.get('pool',0)>0 and NM.get(a.skill,0)>0:
+            pc=poolcap(a.skill); f=st.pool.get(a.skill,0)/pc
+            nxt=next((t for t in POOL_TH if t>f+1e-9),None)
+            if nxt: dt=min(dt,max(1.0,(nxt*pc-st.pool.get(a.skill,0))/r['pool']+1e-6))
+        for sk,x in [(a.skill,r['xp'])]+list(r['xp2'].items()):
+            if x>0:
                 tgt=s.aug.xp.get(sk)
-                if tgt and st.xp[sk]<tgt: dt=min(dt,max(1.0,(tgt-st.xp[sk])/x+1e-6))
+                if tgt and st.xp.get(sk,0)<tgt: dt=min(dt,max(1.0,(tgt-st.xp.get(sk,0))/x+1e-6))
         for i,q in r['items'].items():
             tgt=s.aug.items.get(i)
             if q>0 and tgt and st.items.get(i,0)<tgt: dt=min(dt,max(1.0,(tgt-st.items.get(i,0))/q+1e-6))
