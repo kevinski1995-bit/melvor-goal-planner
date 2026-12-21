@@ -7,7 +7,7 @@ times and the matrix, HiGHS solves the LP.
 
 Only for what the search needs: nothing owned/banned in the node, goals without mastery / pool
 targets, caps without lower ends. supported() says whether that holds; otherwise use bound3.solve."""
-import ctypes as ct, os, sys, math, copy
+import ctypes as ct, os, sys, math, copy, heapq, itertools
 import numpy as np, scipy.sparse as sp
 from scipy.optimize import linprog
 from bound3 import *
@@ -79,7 +79,7 @@ def _init_atoms():
 _init_atoms()
 
 class Blk:
-    __slots__=('id','n','acts','ai','any','cols')
+    __slots__=('id','n','acts','ai','any','cols','mx','mx2')
 _BLK={}; _PAIR={}
 def _register(cols,keep=False):
     """flatten a list of bound3.Col into a native block"""
@@ -109,6 +109,7 @@ def _register(cols,keep=False):
         else: cat.append(cid(('cook',a.extra.get('cat'))) if a.kind=='cooking' else -1); ln.append(0.0)
         aps.append(r['aps']); gp.append(r.get('gp',0) or 0); acts.append(a)
     b=Blk(); b.n=n; b.acts=acts; b.ai=np.array([CATI.get(id(a),-1) if c.kind=='act' else -1 for a,c in zip(acts,cols)],np.int64); b.any=anyc; b.cols=cols if keep else None
+    b.mx=F64([c.r.get('mxp',0) or 0 for c in cols]); b.mx2=[(j,i,x) for j,c in enumerate(cols) for i,x in (c.r.get('mxp2') or {}).items() if x]
     # requirement ids are renumbered (sorted by quantity, amount) only when new ones appear
     b.id=(I32(kind),I32(slot),I32(cat),F64(aps),F64(gp),F64(ln),I32(pp),I32(pk),F64(pv),I32(rp),np.asarray(ra,np.int64))
     _T.bytes+=sum(x.nbytes for x in b.id)
@@ -150,7 +151,7 @@ def _action_block(ai,a,st,stx,caps,mk,ok,own,keep,R=None):
                     cols.append(Col(a,nm+'+bonfire',None,bo,rq))
     b=_BLK[key]=_register(cols,keep)
     return key,b
-_NONE=Blk(); _NONE.n=0; _NONE.cols=[]
+_NONE=Blk(); _NONE.n=0; _NONE.mx=F64([]); _NONE.mx2=[]; _NONE.cols=[]
 def _pair_block(wkeys,wblocks):
     b=_PAIR.get(wkeys)
     if b is None:
@@ -374,12 +375,16 @@ def _highs(cost,A,b):
         except (AttributeError,TypeError): pass       # other scipy version
     res=linprog(cost,A_ub=A,b_ub=b,bounds=(0,None),method='highs')
     return (0,res.fun,res.x,-res.ineqlin.marginals) if res.status==0 else (res.status,None,None,None)
-TIMES=(.04,.11,.2,.32,.45,.6,.8)
+TIMES=(.02,.04,.07,.11,.15,.2,.26,.32,.39,.46,.54,.62,.7,.79,.89)
 def _chain(g,own): return {h for h in ancestors(g)|{g} if h not in own and (gprice(h) or 0)>0}
 def _ichain(g,own): return {h for h in ancestors(g)|{g} if h not in own and GLOBAL[h]['kind']!='shop' and GLOBAL[h].get('cost')}
 def _isize(g): return sum((GLOBAL[g].get('cost') or {}).values()) if GLOBAL[g]['kind']!='shop' else 0
+# mastery levels where an action jumps (Fishing 65: no junk any more, up to +38 % XP; Thieving 50: 0.2 s faster).
+# For the goal skills the time after the jump has to be earned by mastery XP collected before it, see solve_timed.
+JUMP={'melvorD:Fishing':65,'melvorD:Thieving':50}
 def _ti_blocks(st,Rs,starts,UB,main=()):
-    """blocks per time interval and purchase level: [(block, first interval it is possible in, gp/s, {item: rate} it pays, share of Multi_Tree in the gp/s)]
+    """blocks per time interval and purchase level: [(block, first interval it is possible in, gp/s, {item: rate} it pays, share of Multi_Tree in the gp/s, jump)]
+    jump: None, (action, False) for columns before its mastery jump, (action, True) after it
 
     Interval k only offers what is reachable by its end (closure Rs[k]). A variant offers all boosts up to a price
     p and pays for one boost that costs p and its predecessors: whoever has bought more expensive ones uses a
@@ -394,8 +399,8 @@ def _ti_blocks(st,Rs,starts,UB,main=()):
         for g in R.B: first.setdefault(g,t)
     def rate(gs): return sum(gprice(h)/(UB-first.get(h,0.0)) for h in gs)
     own=tuple(sorted(p for p in st.owned if SHOP_BOOST.get(p))); out=[]; seen=set()
-    def put(b,k,pay,ipay={},multi=0.0):
-        if b.n and id(b) not in seen: seen.add(id(b)); out.append((b,k,pay,ipay,multi))
+    def put(b,k,pay,ipay={},multi=0.0,jump=None):
+        if b.n and id(b) not in seen: seen.add(id(b)); out.append((b,k,pay,ipay,multi,jump))
     def irate(gs):
         d={}
         for h in gs:
@@ -424,10 +429,12 @@ def _ti_blocks(st,Rs,starts,UB,main=()):
         for ai,a in enumerate(CAT):
             if a not in R.acts or a.kind=='agility': continue
             if a.skill=='melvorD:Woodcutting': wood.append((ai,a)); wrel|=set(GREL[a]); continue
-            mk=_mk(a,caps)
+            mk=_mk(a,caps); M=JUMP.get(a.skill) if a.skill in main and a.mastery else None
+            ml=[(mk,None)] if M is None or st.mxp.get(a.id,0)>=X(M) else [(M-1,(a,False)),(mk,(a,True))] if mk is None or mk>=M else [(mk,(a,False))]
             iv=ivariants(set(GREL[a]),R) if a.skill in main else [(INF,{})]
             for p,pay in variants(set(GREL[a])):
-                for c,ip in iv: put(_action_block(ai,a,st,stx,caps,mk,ok,own,False,level_(p,c))[1],k,pay,ip)
+                for c,ip in iv:
+                    for m_,j_ in ml: put(_action_block(ai,a,st,stx,caps,m_,ok,own,False,level_(p,c))[1],k,pay,ip,0.0,j_)
         multi=MULTI_TREE in R.B or MULTI_TREE in R.own; mc=_chain(MULTI_TREE,R.own) if multi else set(); wrel.discard(MULTI_TREE)
         wv={}
         for p,g in [(0,None)]+[x for x in priced if x[1] in wrel]:
@@ -462,9 +469,26 @@ def solve_timed(req,st,UB,closure):
         for i,v in x[3].items():
             js=np.nonzero(qi==q)[0]; ri+=[ir+_T.ipos[i]]*len(js); ci+=js.tolist(); vi+=[v]*len(js)
     if vi: A=(A+sp.csr_matrix((vi,(ri,ci)),shape=A.shape)).tocsr()
-    def optimum(A,b):
-        """(status, bound s, x, row prices, matrix) of the LP with the late-time rows"""
-        lo=0.0
+    # mastery jump at level M of action a: a plan that works t s after the jump has first collected X(M) mastery XP on a.
+    # It cannot jump before E (closure, and the missing mastery XP at the best rate from the first interval a is
+    # possible in), so t <= UB-E and  t <= (UB-E)/missing * mastery XP collected before the jump.
+    ja={x[5][0].id:x[5][0] for x in bv if x[5] and x[5][1]}; jr=[]; jump={}
+    if ja:
+        mx=np.concatenate([x.mx for x in bl])[keep]; pos=np.full(off[-1],-1,np.int64); pos[keep]=np.arange(n); m2={}
+        for q,x in enumerate(bl):
+            for j,i,v in x.mx2:
+                if i in ja and pos[off[q]+j]>=0: m2.setdefault(i,[]).append((int(pos[off[q]+j]),v))
+        tag={q:(x[5][0].id,x[5][1]) for q,x in enumerate(bv) if x[5]}
+        for i,a in ja.items():
+            M=X(JUMP[a.skill]); need=M-st.mxp.get(i,0); lo=[q for q,g in tag.items() if g==(i,False)]; hi=[q for q,g in tag.items() if g==(i,True)]
+            row=np.zeros(nv); jl=np.isin(qi,lo); row[:n][jl]=mx[jl]
+            for j,v in m2.get(i,()): row[j]+=v
+            top=row.max(); k0=min((k for k,R in enumerate(Rs) if a in R.acts),default=0); k1=min((k for k,R in enumerate(Rs) if R.mxp.get(i,0)>=M),default=0)
+            E=max(starts[k1],starts[k0]+need/top if top>0 else UB); jh=np.isin(qi,hi); lev[jh]=np.maximum(lev[jh],sum(x<=E for x in starts)-1)
+            jump[i]=(jh,row/need); row=row*(-max(0.0,UB-E)/need); row[:n][jh]=1.0; jr.append(row)
+        A=sp.vstack([A,sp.csr_matrix(np.array(jr))]).tocsr(); b=np.concatenate([b,np.zeros(len(jr))])
+    def optimum(A,b,lo=0.0):
+        """(status, bound s, x, row prices, matrix) of the LP with the late-time rows; lo: a bound known before"""
         for it in range(3):
             rows=[-cost] if lo else []; rhs=[-lo] if lo else []
             for k in range(1,len(starts)):
@@ -476,24 +500,81 @@ def solve_timed(req,st,UB,closure):
             if fun>=UB: return 2,None,None,None,None
             if fun<=lo*(1+1e-3)+1: break
             lo=fun*(1-1e-9)
-        return 0,fun,x,mg,AA
+        return 0,fun,x,mg,AA,rhs
     def result(r): return _result(r[1],r[2],r[3],cost,r[4],b,thr,ir,gr,bl,off,keep,n)
+    # A plan pays a one-off price in full or does not get the thing, an LP pays any fraction. So cases are split where the
+    # LP pays only a part: Multi_Tree (1M GP) is never bought (its columns are empty) or bought and paid in full; an action
+    # never makes its mastery jump, or all the missing mastery XP is collected on it before. Every plan is in one of the
+    # cases, so the smallest bound of the open cases is a bound.
     r=optimum(A,b)
     if r[0]!=0: return {'status':r[0],'LB_h':None},Rs[-1]
-    # Multi_Tree costs so much that paying a small share of it is far off. Two cases cover every plan: it is never
-    # bought (its columns are empty), or it is bought and paid in full.
-    mu=np.repeat([x[4] for x in bv],sz)[keep]
-    if not (mu>0).any() or r[2][:n][mu>0].sum()<1: return result(r),Rs[-1]
-    L=np.zeros(nv); L[:n]=mu>0; a=optimum(sp.vstack([A,sp.csr_matrix(L)]).tocsr(),np.concatenate([b,[0.0]]))
-    j=np.nonzero(mu)[0]; b2=b.copy(); b2[gr]-=sum(gprice(h) for h in _chain(MULTI_TREE,Rs[-1].own))
-    c=optimum((A-sp.csr_matrix((mu[j],(np.full(len(j),gr),j)),shape=A.shape)).tocsr(),b2)
-    if any(z[0] not in (0,2) for z in (a,c)): return result(r),Rs[-1]
-    ok=[result(z) for z in (a,c) if z[0]==0]
+    base=[(A,b,r)]; mu=np.repeat([x[4] for x in bv],sz)[keep]
+    if (mu>0).any() and r[2][:n][mu>0].sum()>=1:
+        lo=r[1]*(1-1e-9); L=np.zeros(nv); L[:n]=mu>0; A1=sp.vstack([A,sp.csr_matrix(L)]).tocsr(); b1=np.concatenate([b,[0.0]])
+        j=np.nonzero(mu)[0]; b2=b.copy(); b2[gr]-=sum(gprice(h) for h in _chain(MULTI_TREE,Rs[-1].own))
+        A2=(A-sp.csr_matrix((mu[j],(np.full(len(j),gr),j)),shape=A.shape)).tocsr()
+        z=[(A1,b1,optimum(A1,b1,lo)),(A2,b2,optimum(A2,b2,lo))]
+        if all(q[2][0] in (0,2) for q in z): base=z
+    ok=[]
+    for A_,b_,r in base:
+        if r[0]!=0: continue
+        for rnd in range(2):
+            l=_jump_cases(cost,r[4],np.concatenate([b_,r[5]]),n,jump,r,UB) if jump else [r]
+            if len(l)<2 or rnd: break
+            f=min(x[1] for x in l)*(1-1e-9)
+            if f<r[1]*1.01: break
+            r2=optimum(A_,b_,f)                              # sharper late-time rows with the better bound, then split again
+            if r2[0]==2: l=[]; break
+            if r2[0]!=0: break
+            r=r2
+        ok+=[result(x) for x in l]
     if not ok: return out,Rs[-1]
     o=min(ok,key=lambda z:z['LB_h'])
-    if len(ok)==2:             # T >= h + rc*dt holds in one of the two cases: take the weaker value of each
-        p,q=ok[0]['redc'],ok[1]['redc']; o['redc']={k:min(p.get(k,INF),q.get(k,INF)) for k in set(p)|set(q)}
+    if len(ok)>1:             # T >= h + rc*dt holds in one of the cases: take the weakest value of all
+        ks=set().union(*(z['redc'] for z in ok)); o['redc']={k:min(z['redc'].get(k,INF) for z in ok) for k in ks}
     return o,Rs[-1]
+MAXCASES=15
+def _jump_cases(cost,A,b,n,jump,r,UB):
+    """best-first split over the mastery jumps: list of (0, bound, x, row prices, matrix), one per open case; [] = none open.
+    One HiGHS model for all cases: a case only changes row limits, so every solve starts from the basis of the last one."""
+    def pick(dec,x):
+        best=(60.0,None)
+        for i,(jh,row) in jump.items():
+            if i not in dec:
+                u=x[:n][jh].sum()*(1-min(1.0,float(row@x)))
+                if u>best[0]: best=(u,i)
+        return best[1]
+    if _hc is None or MAXCASES<3 or pick({},r[2]) is None: return [r]
+    ids=list(jump); m=A.shape[0]; rows=[]
+    for i in ids:
+        L=np.zeros(A.shape[1]); L[:n]=jump[i][0]; rows+=[L,-jump[i][1]]              # rows m+2k (time after the jump), m+2k+1 (- share collected)
+    AA=sp.vstack([A,sp.csr_matrix(np.array(rows))]).tocsc(); inf=np.inf; h=_hc._Highs()
+    try:
+        lp=_hc.HighsLp(); k=AA.shape[1]; M_=AA.shape[0]; lp.num_col_=k; lp.num_row_=M_; lp.col_cost_=cost; lp.col_lower_=np.zeros(k); lp.col_upper_=np.full(k,inf)
+        lp.row_lower_=np.full(M_,-inf); lp.row_upper_=np.concatenate([b,np.tile([inf,0.0],len(ids))]); M=lp.a_matrix_
+        M.num_col_=k; M.num_row_=M_; M.format_=_hc.MatrixFormat.kColwise; M.start_=AA.indptr; M.index_=AA.indices; M.value_=AA.data
+        for o,v in (('output_flag',False),('presolve','off'),('simplex_scale_strategy',0)): h.setOptionValue(o,v)
+        h.passModel(lp)
+    except (AttributeError,TypeError): return [r]
+    AR=AA.tocsr()
+    def solve_(dec):
+        for q,i in enumerate(ids):
+            y=dec.get(i); h.changeRowBounds(m+2*q,-inf,0.0 if y is False else inf); h.changeRowBounds(m+2*q+1,-inf,-1.0 if y else 0.0)
+        h.run(); t=h.getModelStatus(); S=_hc.HighsModelStatus
+        if t==S.kInfeasible: return (2,)
+        if t!=S.kOptimal: return (1,)
+        f=h.getInfo().objective_function_value
+        if f>=UB: return (2,)
+        so=h.getSolution(); return 0,f,np.array(so.col_value),-np.array(so.row_dual),AR
+    cnt=itertools.count(); hp=[(r[1],next(cnt),{},r)]; full=[]; nc=1
+    while hp and nc<MAXCASES:
+        f,_,dec,z=heapq.heappop(hp); w=pick(dec,z[2])
+        if w is None: full.append(z); break                # the smallest case is paid in full: more cases cannot raise the bound
+        two=[({**dec,w:y},solve_({**dec,w:y})) for y in (False,True)]; nc+=2
+        if any(q[0]==1 for _,q in two): full.append(z); break          # solver trouble: keep the undivided case
+        for d,q in two:
+            if q[0]==0: heapq.heappush(hp,(q[1],next(cnt),d,q))
+    return full+[x[3] for x in hp]
 def solve_fast(req,st,node=None,UB=None,R=None):
     node=node or ({},frozenset(),frozenset())
     if not supported(req,node): return bound3.solve(req,st,node,UB)

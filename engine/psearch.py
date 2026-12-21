@@ -11,7 +11,7 @@ bound3.solve reads hours, so its time cuts stay loose but valid); cuts='h' passe
 from 'h' was measurable on wc20."""
 import heapq, json, time, itertools, pickle, zlib, hashlib, os, multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
-import search
+import search, fast
 import numpy as np
 from reach import Reach
 from search import *
@@ -45,10 +45,10 @@ def bound(req,st,Trem,cuts):
 def timed(req,Trem): return Trem<INF and not (req.mxp or req.pool or req.purchases)
 def _rootbound(UB):
     """lower bound of the start state (s) over all actions, for plans faster than UB"""
-    o,_=bound(_S.req,_ROOT,UB,_CUT); return INF if o['status']==2 else o['LB_h']*3600 if o['status']==0 else 0.0
+    mc=fast.MAXCASES; fast.MAXCASES=127; o,_=bound(_S.req,_ROOT,UB,_CUT); fast.MAXCASES=mc; return INF if o['status']==2 else o['LB_h']*3600 if o['status']==0 else 0.0
 def _work(blob,t,f,UB):
     """LP of one state and, unless pruned, its children: (h, [(t, key, step, goal reached, state)], times)"""
-    t0=time.perf_counter(); st=unpack(blob); o,R=bound(_S.req,st,UB-t,_CUT); t1=time.perf_counter()
+    t0=time.perf_counter(); st=unpack(blob); _S.UBcut=UB; o,R=bound(_S.req,st,UB-t,_CUT); t1=time.perf_counter()
     if o['status']==2: return INF,[],(t1-t0,0)          # infeasible: no plan faster than UB from here
     h=o['LB_h']*3600 if o['status']==0 else 0.0         # solver trouble is no proof: keep the node
     if max(f,t+h)>=UB: return h,[],(t1-t0,0)
@@ -94,7 +94,7 @@ class Dominance:
 def _rollout(blob,t,UB):
     """play greedily from a state to the goal, best LP value first, prices refreshed every few steps: (time, steps) or None.
     Only finds plans, proves nothing. Uses the preselected actions, like the plan phase."""
-    n=Node(t,unpack(blob),[],t); ev=_S.every; _S.every=False; t0=time.time(); k=kl=0; tl=t; d=None
+    n=Node(t,unpack(blob),[],t); ev=_S.every; _S.every=False; _S.UBcut=UB; mc=fast.MAXCASES; fast.MAXCASES=1; t0=time.time(); k=kl=0; tl=t; d=None
     try:
         while n.t<UB and time.time()-t0<ROLL_S:
             if goal_done(_S.req,n.st): return n.t,n.plan
@@ -110,7 +110,7 @@ def _rollout(blob,t,UB):
             if c is None: return None
             n=c
         return None
-    finally: _S.every=ev
+    finally: _S.every=ev; fast.MAXCASES=mc
 class PNode:
     __slots__=('t','blob','parent','step','kids','key','stage')
     def __init__(s,t,blob,parent,step,key): s.t=t; s.blob=blob; s.parent=parent; s.step=step; s.kids=None; s.key=key; s.stage=0
@@ -178,7 +178,7 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
     dom=Dominance()
     def cut(): return UB/(1+eps)
     rolls={}; nroll=0; every_roll=12 if every else 6           # share of the tasks spent on playing plans to the end
-    push(0.0,PNode(0.0,pack(root),None,None,b'')); fly={}; seen={}; LB=0.0
+    push(proven,PNode(0.0,pack(root),None,None,b'')); fly={}; seen={}; LB=0.0
     nlp=nexp=0; tl=tg=0.0; last=time.time(); done=False; goal=None
     state='running'
     def lower(): return min([clean(heap)[0][0] if clean(heap) else INF]+[f for _,f in fly.values()])
@@ -209,6 +209,8 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
             if not fly and not heap:
                 LB=max(LB,cut()); done=True
                 if every: proven=max(proven,cut())
+                for fu,c_ in rootfly.items(): proven=max(proven,min(fu.result(),c_))       # may spare the proof phase
+                rootfly.clear()
                 mark(); break
             LB=max(LB,min(lower(),cut()))
             if every: proven=max(proven,LB)

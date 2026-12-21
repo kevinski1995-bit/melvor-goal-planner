@@ -16,7 +16,7 @@ if __name__=='__main__':
     r=G[goal](); t0=time.time(); UB,best=first_plan(r)
     if not best:                               # no play-out reached the goal: the old greedy planner knows more mechanics
         h,p=plan(r); UB=h*3600 if h else INF
-        if h: best=[(x[0],'buy','shop:'+x[2]) if x[1]=='shop' else (x[0],'buy',x[2]) if x[1]=='build' else x for x in p.plan if x[1]!='sell']   # same words as the search
+        if h: best=[(x[0],'buy','shop:'+x[2]) if x[1]=='shop' else (x[0],'buy',x[2]) if x[1]=='build' else x for x in p.plan]   # same words as the search
     print(f"start plan {UB/3600:.4f} h after {time.time()-t0:.0f} s",flush=True)
     mode=sys.argv[6] if len(sys.argv)>6 else 'both'; t0=time.time(); stages={}; proven=0.0
     for every in {'plan':(False,),'proof':(True,),'both':(False,True)}[mode]:
@@ -30,6 +30,8 @@ if __name__=='__main__':
     pl=o.pop('plan'); print('RESULT',o,flush=True)
     for x in pl or []:
         if x[1]!='sell': print(x)
+    import reference
+    if pl: reference.export(goal,pl,UB,proven,eps)
     try:                                       # the best plan as blocks for the player / the mod, checked by replaying it
         import blocks
         bl=blocks.to_blocks(r,pl); T=sum(b['dur_s'] for b in bl); end=bl[-1]['until'] if bl else []

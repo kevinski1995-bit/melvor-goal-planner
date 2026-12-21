@@ -29,15 +29,23 @@ class Reach:
         s.T=T; s.req=req; s.own=set(getattr(st,'gown',()))|{'shop:'+p for p in st.owned}; s.B=set(); s.owns=tuple(sorted(st.owned))
         s.xp=dict(st.xp); s.amt={i:q for i,q in st.items.items() if q>0}; s.mxp={}; s.pool={}; s.marks=dict(getattr(st,'marks',{}))
         s.gp=funds(st,Goal0); s.st=st
-        s.fin=(INFLOW_GP+sum(q*sells(i) for i,q in INFLOW.items()))*T          # background inflow: any plan has it as well
+        # With warm = the closure of a shorter time, only the time since then is played on top of what was reachable by
+        # then: the rates of this closure cannot have been available earlier than its own interval.
+        s.dT=T-(warm.T if warm is not None else 0.0); w=warm
+        s.b0={'xp':dict(w.xp),'amt':dict(w.amt),'mxp':dict(w.mxp),'pool':dict(w.pool),'marks':dict(w.marks)} if w is not None else \
+             {'xp':dict(st.xp),'amt':dict(st.items),'mxp':dict(st.mxp),'pool':dict(st.pool),'marks':dict(getattr(st,'marks',{}))}
+        for f,d in (('xp',st.xp),('amt',st.items),('mxp',st.mxp),('pool',st.pool),('marks',getattr(st,'marks',{}))):
+            for k,x in d.items(): s.b0[f][k]=max(s.b0[f].get(k,0),x)
+        s.g0=max(w.gp,s.gp) if w is not None else s.gp
+        s.fin=(INFLOW_GP+sum(q*sells(i) for i,q in INFLOW.items()))*s.dT       # background inflow: any plan has it as well
         s.goal_skip={'shop:'+p for p in req.purchases}
         only=len(req.xp)==1 and not (req.gp or req.items or req.mxp or req.pool or req.purchases)
         s.stop=next(iter(req.xp.items())) if only else None      # single XP goal: nothing gated at / above it helps
         if warm is not None:                 # closure of a shorter time: a subset, so the least fixpoint stays the same
-            s.B=set(warm.B); s.gp=warm.gp
+            s.B=set(warm.B)
             for f in ('xp','amt','mxp','pool','marks'): setattr(s,f,dict(getattr(warm,f)))
-        for i,q in INFLOW.items(): s.amt[i]=max(s.amt.get(i,0),st.items.get(i,0)+q*T)
-        s.gp=max(s.gp,funds(st,Goal0)+s.fin); key=None; s.rounds=0
+        for i,q in INFLOW.items(): s.amt[i]=max(s.amt.get(i,0),s.b0['amt'].get(i,0)+q*s.dT)
+        s.gp=max(s.gp,s.g0+s.fin); key=None; s.rounds=0
         while True:
             s.step(st); s.rounds+=1
             k=(frozenset(s.B),frozenset(i for i,q in s.amt.items() if q>=1),frozenset(s.amt),tuple(sorted((k,level(x)) for k,x in s.xp.items())),
@@ -107,7 +115,7 @@ class Reach:
             if NM.get(k,0)>0:
                 ma=mastery_actions(k); stx.mcap[k]=(sum(a.level<=stx.lcap[k] for a in ma),sum(lvl99(('c',a.id),max(s.mxp.get(a.id,0),st.mxp.get(a.id,0))) for a in ma)/(99*NM[k]))
         s.stx=stx
-        T=s.T; top={}; xr={}
+        T=s.dT; b0=s.b0; top={}; xr={}
         for a in SIMACT:
             if not s.runs(a): continue
             need=X(a.level) if a.level>1 else 0
@@ -115,7 +123,7 @@ class Reach:
                 if x>top.get(k,0): top[k]=x
                 if x>0 and k[0]=='xp': xr.setdefault(k[1],[]).append((need if k[1]==a.skill else 0,x))
         for sk,l in xr.items():                         # XP: level by level, best action unlocked so far
-            l.sort(); x=st.xp.get(sk,0); t=0.0; r=0; j=0
+            l.sort(); x=b0['xp'].get(sk,0); t=0.0; r=0; j=0
             while t<T:
                 while j<len(l) and l[j][0]<=x+1e-9: r=max(r,l[j][1]); j+=1
                 if r<=0: break
@@ -124,12 +132,12 @@ class Reach:
                 t+=(nx-x)/r; x=nx
             s.xp[sk]=max(s.xp.get(sk,0),x)
         for k,x in top.items():
-            if k=='funds': s.gp=max(s.gp,funds(st,Goal0)+s.fin+x*T)
-            elif k[0]=='item': s.amt[k[1]]=max(s.amt.get(k[1],0),st.items.get(k[1],0)+(x+INFLOW.get(k[1],0))*T)
-            elif k[0]=='pool': s.pool[k[1]]=max(s.pool.get(k[1],0),st.pool.get(k[1],0)+x*T)
-            elif k[0]=='marks': s.marks[k[1]]=max(s.marks.get(k[1],0),getattr(st,'marks',{}).get(k[1],0)+x*T)
+            if k=='funds': s.gp=max(s.gp,s.g0+s.fin+x*T)
+            elif k[0]=='item': s.amt[k[1]]=max(s.amt.get(k[1],0),b0['amt'].get(k[1],0)+(x+INFLOW.get(k[1],0))*T)
+            elif k[0]=='pool': s.pool[k[1]]=max(s.pool.get(k[1],0),b0['pool'].get(k[1],0)+x*T)
+            elif k[0]=='marks': s.marks[k[1]]=max(s.marks.get(k[1],0),b0['marks'].get(k[1],0)+x*T)
         for a in SIMACT:                                # goal masteries can be fed from the pool
-            x=top.get(('mxp',a.id),0)*T+st.mxp.get(a.id,0)+(s.pool.get(a.skill,0) if a.id in s.req.mxp else 0)
+            x=top.get(('mxp',a.id),0)*T+b0['mxp'].get(a.id,0)+(s.pool.get(a.skill,0) if a.id in s.req.mxp else 0)
             if a.mastery and x>s.mxp.get(a.id,0): s.mxp[a.id]=x
         for g in sorted(GLOBAL,key=BUYORDER.get):
             if g not in s.B and g not in s.own and g not in s.goal_skip and s.buyable(g): s.B.add(g)

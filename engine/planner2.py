@@ -422,7 +422,7 @@ class Planner:
         for f,x in r['marks'].items(): st.marks[f]=min(61,st.marks.get(f,0)+x*dt)
         s.t+=dt
     def step_len(s,a,r):
-        st=s.st; dt=s.chunk; r=net(r)
+        st=s.st; dt=INF; soft=s.chunk; r=net(r)
         for i,q in r['items'].items():
             if q<0 and i!='ANY_ITEM': dt=min(dt,max(0,st.items.get(i,0))/-q)
         # stop only at milestones: the next skill level that unlocks anything (actions, boosts, gear,
@@ -437,7 +437,7 @@ class Planner:
         if a.mastery and r.get('mxp',0)>0:
             mm=MMILE.setdefault(a.skill,_mastery_milestones(a.skill)); ML=st.mlvl(a)
             nxt=next((m for m in mm if m>ML),None)
-            if nxt: dt=min(dt,max(1.0,(X(nxt)-st.mxp.get(a.id,0))/r['mxp']+1e-6))
+            if nxt: soft=min(soft,max(1.0,(X(nxt)-st.mxp.get(a.id,0))/r['mxp']+1e-6))
         if a.mastery and r.get('pool',0)>0 and NM.get(a.skill,0)>0:
             pc=poolcap(a.skill); f=st.pool.get(a.skill,0)/pc
             nxt=next((t for t in POOL_TH if t>f+1e-9),None)
@@ -461,7 +461,9 @@ class Planner:
         if r.get('gp',0)>0 and st.gp<s.aug.gp: dt=min(dt,max(1.0,(s.aug.gp-st.gp)/r['gp']+1e-6))
         if a.id in s.aug.mxp and r.get('mxp'):
             dt=min(dt,max(1.0,(X(min(99,st.mlvl(a)+1))-st.mxp.get(a.id,0))/r['mxp']+1e-6))
-        return dt
+        # soft stop: only the rates of this very action change (its own mastery level), or nothing at all (chunk). Nothing
+        # else becomes better or possible there, so it is no point to decide anew; the search plays on (search.make_child)
+        s.soft=soft<dt; return min(dt,soft)
     def spend_pool(s):
         """spend pool XP on goal masteries (pool targets are kept)"""
         st=s.st

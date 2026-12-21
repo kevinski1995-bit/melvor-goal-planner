@@ -122,6 +122,7 @@ class Node:
         s.t=t; s.st=st; s.plan=plan; s.h=None; s.lp=None; s.kids=None; s.f=f; s.done=False
 
 class Search:
+    UBcut=float('inf')   # no use in playing a step on beyond this time
     every=True        # False: skip actions without LP value (finds plans fast, but its lower bound proves nothing)
     def __init__(s,req,st=None,log=True):
         s.req=req; s.root_st=(st or State()).copy(); s.log=log
@@ -197,7 +198,7 @@ class Search:
                 if s.runs(P,r): kids.append((-v,'do',(opt,r,gs),None))
     def buy(s,P,st,g):
         """state after buying g now, if necessary by selling stock the goal does not need; None if impossible"""
-        st0=P.st; P.st=st.copy()
+        st0=P.st; P.st=st.copy(); log=getattr(st,'log',())            # log: sales and purchases since the last step, in order
         ok=P.try_buy(g)
         if not ok:         # sell first what the LP values least relative to its price
             pr=gprice(g)
@@ -208,8 +209,9 @@ class Search:
                     x=q-keepq(i,s.req)
                     if x>1e-9 and sells(i)>0:
                         x=min(x,(pr-P.st.gp)/sells(i)+1e-9) if gpv==0 else x
-                        P.st.items[i]-=x; P.st.gp+=x*sells(i)
+                        P.st.items[i]-=x; P.st.gp+=x*sells(i); log+=(('sell',i,x),)
                 ok=P.try_buy(g)
+        P.st.log=log+(('buy',g),)
         out=P.st if ok else None; P.st=st0
         return out
     def gen_kids_plain(s,node):
@@ -225,18 +227,26 @@ class Search:
     def make_child(s,node,kid):
         _,kind,what,st2=kid; parent=node
         if kind=='buy':
-            c=Node(node.t,st2,node.plan+[(node.t,'buy',what)],node.f); return c
+            c=Node(node.t,st2,node.plan+[(node.t,*e) for e in st2.log],node.f); st2.log=(); return c
         buys=[]
-        if kind=='buydo': S,opt,r,gs=what; buys=[(node.t,'buy',g) for g in S]; node=Node(node.t,st2,node.plan,node.f)
+        if kind=='buydo': S,opt,r,gs=what; buys=[(node.t,*e) for e in st2.log]; st2=st2.copy(); st2.log=(); node=Node(node.t,st2,node.plan,node.f)
         else: opt,r,gs=what
         a=opt[0]; P=s.bind(node,{}); P.acts=P.boosts=None
         if s.every and getattr(parent,'R',None) is not None: P.acts,P.boosts=parent.keep
-        dt=P.step_len(a,r)
-        if dt<=1e-9 or dt>=INF: return None
-        P.apply(a,r,dt)
-        if a.mastery: P.spend_pool()
+        steps=[]; T=0.0; plain=not opt[3] and not opt[4]      # a potion or tablet may stop paying off at a mastery level
+        while True:
+            dt=P.step_len(a,r)
+            if dt<=1e-9 or dt>=INF: break
+            P.apply(a,r,dt); steps.append(dt); T+=dt
+            if a.mastery: P.spend_pool()
+            if not (P.soft and plain) or goal_done(s.req,P.st) or node.t+T>=s.UBcut: break
+            r=finish_rates(a,rates(a,P.st,False,None,extra=opt[2]+[m for g in gs for m in g['mods']],tablets=()),opt[2]+[m for g in gs for m in g['mods']],None)
+            if not s.runs(P,r): break
+        if not steps: return None
         name=f"{a.id} {opt[1]}"+(' +'+','.join(g['item'] for g in gs) if gs else '')
-        return Node(node.t+dt,P.st,node.plan+buys+[(node.t,'do',name,dt)],kid_bound(parent,a,dt))
+        out=[]; t=node.t
+        for dt in steps: out.append((t,'do',name,dt)); t+=dt
+        return Node(node.t+T,P.st,node.plan+buys+out,kid_bound(parent,a,T))
     # ---- main loop ----
     def run(s,UB=INF,plan=None,maxnodes=10**6,tlimit=3600,report=60,workers=4):
         global _REQ

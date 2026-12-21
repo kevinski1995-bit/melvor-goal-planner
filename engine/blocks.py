@@ -99,10 +99,13 @@ def to_blocks(req,plan,st=None):
         if not hasattr(P.st,k): setattr(P.st,k,v)
     P.st.noshop=False
     raw=[]; t=0.0
+    pend=[]
     for e in plan:
-        if e[1]=='buy':
-            g=e[2]; ok=P.try_buy(g); sold=[]
-            if not ok: sold=_sell_for(P,g); ok=P.try_buy(g)
+        if e[1]=='sell':                       # the search says what it sells before a purchase
+            i,x=e[2],e[3]; P.st.items[i]=P.st.items.get(i,0)-x; P.st.gp+=x*sells(i); pend.append((i,x))
+        elif e[1]=='buy':
+            g=e[2]; ok=P.try_buy(g); sold=pend; pend=[]
+            if not ok: sold=sold+_sell_for(P,g); ok=P.try_buy(g)
             raw.append({'kind':'buy','start_s':t,'dur_s':0.0,'buy':g,'sell':sold,'ok':bool(ok)})
         elif e[1]=='do':
             name,dt=e[2],e[3]

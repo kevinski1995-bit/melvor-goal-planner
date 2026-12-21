@@ -82,3 +82,37 @@ next to this file (default: none):
 It is credited for every second played, in the plans and in the bound. Without an inflow, potions from farmed herbs are
 only possible with herbs from drops, purchases or the bank. That is intended.
 `farming: true` brings back the old farming columns of the bound and the greedy planner; the search never had farming.
+
+## Cases for one-off prices, mastery jumps
+
+An LP pays any fraction of a one-off price. So the bound splits cases where that matters and takes the smallest value
+of the open ones; every plan is in one of them:
+
+- Multi_Tree is never bought, or paid in full (1M GP).
+- `JUMP` in fast.py: from mastery 65 a fish area gives no junk (up to +38 % XP), from mastery 50 pickpocketing is 0.2 s
+  faster. For each action of a goal skill, either it never gets there, or all missing mastery XP is collected on it
+  before. Without the split: t s after the jump need t <= (UB-E)/missing * mastery XP collected before, E = earliest
+  possible time of the jump (closure; missing XP at the best rate), because then the jump is at E or later.
+
+A case only changes row limits, so all cases share one HiGHS model and start from the last basis. fish60, start state:
+6.38 h -> 7.42 h. `MAXCASES` limits the cases per state (start state 127, others 15); fewer cases only weaken the bound.
+
+## Steps without a decision
+
+A step goes on while only the rates of the same action change (its own mastery level) or nothing at all (the 15 minute
+chunk). Nothing else becomes possible or better there, so leaving at such a point gains nothing over leaving earlier or
+later. With a potion or tablet the stop stays, because these can stop paying off at a mastery level.
+
+## Reference plans: run this before every commit to the model, the bound or the search
+
+    .venv\Scripts\python.exe engine\reference.py check
+
+replays every plan in engine/reference and bounds the rest of it at up to 40 states. A bound above the time the plan
+still takes is an error. `show <goal>` prints bound/rest along the plan (where the bound gives time away),
+`add <goal>` stores the plan of the last run if it is better. Plans contain every sale and purchase.
+
+## Closures interval by interval
+
+The closure up to time t(k) starts from the closure up to t(k-1) and only plays the time since then on top of it. So a
+rate that opens up in a late interval no longer counts for the whole time before. With this, 15 instead of 7 times
+(`TIMES`) cost about the same as before. Bound / real rest along the fish60 plan: worst 0.95, before 0.92.
