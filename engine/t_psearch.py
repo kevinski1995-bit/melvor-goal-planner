@@ -14,14 +14,15 @@ if __name__=='__main__':
     cuts=sys.argv[4] if len(sys.argv)>4 else 's'; rep=int(sys.argv[5]) if len(sys.argv)>5 else 60
     print(time.strftime('start %H:%M:%S'),'time limit',hms(tl),'latest end',time.strftime('%H:%M',time.localtime(time.time()+tl)),flush=True)
     r=G[goal](); h,p=plan(r); UB=h*3600 if h else INF; print('planner UB',h,flush=True)
-    mode=sys.argv[6] if len(sys.argv)>6 else 'both'; best=p.plan if h else None; t0=time.time()
+    mode=sys.argv[6] if len(sys.argv)>6 else 'both'; best=p.plan if h else None; t0=time.time(); stages={}; proven=0.0
     for every in {'plan':(False,),'proof':(True,),'both':(False,True)}[mode]:
         left=tl-(time.time()-t0); left=left/2 if mode=='both' and not every else left
         print('phase',('plan','proof')[every],flush=True)
-        o=run(r,UB=UB,plan=best,tlimit=left,report=rep,workers=W,cuts=cuts,name=goal+(' Planen',' Beweisen')[every],every=every,eps=eps,
+        o=run(r,UB=UB,plan=best,tlimit=left,report=rep,workers=W,cuts=cuts,name=goal+(' Planen',' Beweisen')[every],every=every,eps=eps,proven=proven,stages=stages,begin=t0,
           status=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'runs',f'status_{goal}.json'))
-        UB=o['UB_h']*3600; best=o['plan']
+        UB=o['UB_h']*3600; best=o['plan']; proven=o['proven_h']*3600
         print('PHASE',('plan','proof')[every],{k:v for k,v in o.items() if k!='plan'},flush=True)
+        if eps in stages: break                # already proven over all actions
     pl=o.pop('plan'); print('RESULT',o,flush=True)
     for x in pl or []:
         if x[1]!='sell': print(x)

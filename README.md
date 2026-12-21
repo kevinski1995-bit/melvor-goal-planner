@@ -61,3 +61,24 @@ The same argument with `dt` seconds of an action fixed gives the bounds for chil
 Two refinements of point 3: boosts paid with items (astrology) are charged the same way, for the actions of the goal
 skills. And Multi_Tree is decided per bound: every plan either never buys it (no pair columns) or pays it in full, so
 the smaller optimum of the two LPs is a bound; for the children the smaller reduced cost of both is used.
+
+## Tolerance and stages
+
+One search passes the stages 5 %, 2 % and 1 % (default end, `--eps`, 0 = exact). A stage is reached once
+best plan <= proven bound * (1+stage); output, status file and watch.cmd show when. The bound of the start state covers
+every action, also in the plan phase, so the first stages are usually proven while still planning.
+"Proven" always means: over the decisions the search knows (no combat, no farming, no agility course yet).
+
+A state is dropped if an evaluated one is no later and has at least as much of everything (XP, mastery, pool, items, GP,
+purchases; boosts with a drawback must be equal). Check: `engine/t_dominance.py`.
+
+## Farming and Township: background inflow
+
+Neither is planned; their levels stay as in the save. What they deliver is a constant inflow, set in `settings.json`
+next to this file (default: none):
+
+    {"farming": false, "inflow_per_hour": {"gp": 0, "items": {"melvorD:Garum_Herb": 0}}}
+
+It is credited for every second played, in the plans and in the bound. Without an inflow, potions from farmed herbs are
+only possible with herbs from drops, purchases or the bank. That is intended.
+`farming: true` brings back the old farming columns of the bound and the greedy planner; the search never had farming.

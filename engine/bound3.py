@@ -318,7 +318,7 @@ def build(req,st,node):
         r['passive']=(a.extra['cat'],Ip/1000)
         cols.append(Col(a,'passive',None,r,rq,kind='passive'))
     # farming cycles: per recipe x compost
-    for rc in SK['melvorD:Farming']['recipes']:
+    for rc in SK['melvorD:Farming']['recipes'] if FARMING else []:
         rid=fid(rc['id'],rc['_ns']); catid=rc['categoryID']; cat=FARM_CAT[catid.split(':')[1]]
         fake=Action(id=rid,skill='melvorD:Farming',name=rc['id'],level=rc['level'],base_ms=rc['baseInterval'],mint='actual',xp=rc['baseExperience'],kind='farming',extra={'cat':catid})
         rq=[(('xp','melvorD:Farming'),X(rc['level']))] if rc['level']>1 else []
@@ -403,7 +403,7 @@ def solve(req,st=None,node=None,UB=None):
     def row(d,b,l=None): R.append(d); rhs.append(b); LBL.append(l)
     shopv={si['id']:V(('shop',si)) for si in SHOPITEM if allowed(si['req'],caps,st)}
     convv={c['id']:V(('conv',c)) for c in CONV}
-    items=set(req.items)
+    items=set(req.items)|set(INFLOW)
     for c in cols: items|=set(c.r['items'])
     for c in CONV: items|=set(c['in'])|set(c['out'])
     for si in SHOPITEM: items|=set(si['items'])
@@ -468,9 +468,15 @@ def solve(req,st=None,node=None,UB=None):
         for v,j,ii in anyv:
             if ii==i: d[v]=-1.0   # each cast consumes 1 item (v = number of casts)
         if i in svar: d[svar[i]]=-1
+        if INFLOW.get(i):                     # background inflow for every second played
+            for j,c in enumerate(cols):
+                if c.kind=='act': d[j]=d.get(j,0)+INFLOW[i]
         if d: row(d,req.items.get(i,0)-st.items.get(i,0),('item',i))
     # GP
     d={j:c.r['gp'] for j,c in enumerate(cols) if c.r.get('gp')}
+    if INFLOW_GP:
+        for j,c in enumerate(cols):
+            if c.kind=='act': d[j]=d.get(j,0)+INFLOW_GP
     for i,v in svar.items(): d[v]=sells(i)
     for sid,v in shopv.items(): d[v]=-shopd[sid]['gp']
     for cid,v in convv.items():

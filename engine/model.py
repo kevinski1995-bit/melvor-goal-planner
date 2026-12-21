@@ -11,6 +11,24 @@ def parse_mods(md):
         else:
             for e in v: out.append((k,{x:y for x,y in e.items() if x!='value'},e['value']))
     return out
+# ---- settings.json (optional, next to README.md; path from MELVOR_SETTINGS if set)
+#   {"farming": false, "inflow_per_hour": {"gp": 0, "items": {"melvorD:Garum_Herb": 0}}}
+# Farming and Township run in the background (user rule): nothing of them is planned, what they deliver is a constant
+# inflow. farming: true brings back the old farming columns of bound3 / the greedy planner.
+def _settings():
+    f=os.environ.get('MELVOR_SETTINGS') or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'settings.json')
+    if not os.path.exists(f): return {}
+    with open(f,encoding='utf8') as h: return json.load(h)
+SETTINGS=_settings(); FARMING=bool(SETTINGS.get('farming',False)); _in=SETTINGS.get('inflow_per_hour') or {}
+INFLOW={i:q/3600 for i,q in (_in.get('items') or {}).items() if q}; INFLOW_GP=(_in.get('gp') or 0)/3600      # per second
+_bad=[i for i in INFLOW if i not in ITEMS]+[i for i,q in list(INFLOW.items())+[('gp',INFLOW_GP)] if q<0]
+if _bad: raise ValueError(f'settings.json: unknown item or negative inflow: {_bad}')
+def net(r):
+    """rates of an action plus the background inflow (the action's own dict stays untouched)"""
+    if not INFLOW and not INFLOW_GP: return r
+    r=dict(r); r['items']=dict(r['items']); r['gp']=(r.get('gp',0) or 0)+INFLOW_GP
+    for i,q in INFLOW.items(): r['items'][i]=r['items'].get(i,0)+q
+    return r
 # ---- mastery level / pool bonuses from data, per skill
 MLB={}; MPB={}
 NM.setdefault('melvorD:Farming',len(SK['melvorD:Farming']['recipes']))

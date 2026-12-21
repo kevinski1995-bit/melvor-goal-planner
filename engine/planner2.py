@@ -400,11 +400,12 @@ class Planner:
         for i,q in r['items'].items():
             if i=='ANY_ITEM': continue
             st.items[i]=st.items.get(i,0)+q*dt
-        st.gp+=r.get('gp',0)*dt
+        for i,q in INFLOW.items(): st.items[i]=st.items.get(i,0)+q*dt        # farming / township in the background
+        st.gp+=(r.get('gp',0)+INFLOW_GP)*dt
         for f,x in r['marks'].items(): st.marks[f]=min(61,st.marks.get(f,0)+x*dt)
         s.t+=dt
     def step_len(s,a,r):
-        st=s.st; dt=s.chunk
+        st=s.st; dt=s.chunk; r=net(r)
         for i,q in r['items'].items():
             if q<0 and i!='ANY_ITEM': dt=min(dt,max(0,st.items.get(i,0))/-q)
         # stop only at milestones: the next skill level that unlocks anything (actions, boosts, gear,
@@ -466,7 +467,7 @@ class Planner:
             best=(0,None,None,None); wcs={}; blocked=(0,None,None)
             for opt in s.options():
                 v,r,gs=s.eval_opt(opt)
-                lack=[i for i,q in r['items'].items() if q<0 and i!='ANY_ITEM' and s.st.items.get(i,0)<=1e-9]
+                lack=[i for i,q in net(r)['items'].items() if q<0 and i!='ANY_ITEM' and s.st.items.get(i,0)<=1e-9]
                 if lack:
                     if v>blocked[0]: blocked=(v,r,lack)
                     continue
@@ -570,6 +571,7 @@ def _farm_init(s):
 Planner._farm_init=_farm_init
 
 def farm_zero_time(s):
+    if not FARMING: return
     s._farm_init(); st=s.st; D=s.duals
     # harvest
     for pid,v in list(s.plots.items()):

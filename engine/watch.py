@@ -24,7 +24,13 @@ def show(d,now):
         out.append(f"  [{'#'*n}{'.'*(30-n)}] {p:4.0%} der Hoechstzeit")
         out.append(f"  laeuft seit {hms(t)}   noch hoechstens {hms(end-now)}   Ende spaetestens {clock(end)} (frueher, falls vollstaendig)")
     else: out.append(f"  {({'proved':f'FERTIG, hoechstens {eps:.1%} langsamer als der schnellstmoegliche' if eps else 'FERTIG, Suche vollstaendig','time limit':'FERTIG, Hoechstzeit erreicht, Suche nicht vollstaendig'}).get(d['state'],'ABGEBROCHEN')} um {clock(d['updated'])} nach {hms(t)}")
-    if ub: out.append(f"  bester Plan {ub:.4f} h   Untergrenze {lb:.4f} h   Luecke {(ub-lb)/ub:.1%}   Ziel-Luecke {eps:.1%}   geprueft {d['lps']}")
+    if ub: out.append(f"  bester Plan {ub:.4f} h   Untergrenze {lb:.4f} h   Luecke {ub/lb-1 if lb else 1:.1%}   Ziel-Luecke {eps:.1%}   geprueft {d['lps']}")
+    if d.get('stages') is not None:
+        got={round(x[0],4):x for x in d['stages']}; todo=[e for e in sorted({.05,.02,.01,eps},reverse=True) if e>=eps]
+        for e in todo:
+            x=got.get(round(e,4))
+            out.append(f"  Stufe {e:.1%}: "+(f"erreicht um {clock(d['begin']+x[1])} nach {hms(x[1])}, Plan {x[2]:.4f} h" if x else 'laeuft' if live and not lost and e==next(t for t in todo if round(t,4) not in got) else 'offen'))
+        if ub and d.get('proven_h'): out.append(f"  bewiesen ueber alle Aktionen: hoechstens {ub/d['proven_h']-1:.1%} langsamer als der schnellstmoegliche")
     if live and not lost:
         e=estimate(d.get('hist',[]),eps)
         if e is None: s='noch zu frueh'

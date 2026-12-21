@@ -189,7 +189,7 @@ class Search:
             r=finish_rates(a,rates(a,P.st,False,None,extra=e,tablets=fl),e,p); out.append((P.value(a,r),r,gs))
         return out
     def runs(s,P,r):
-        return r['aps']>0 and not any(q<0 and i!='ANY_ITEM' and P.st.items.get(i,0)<=1e-9 for i,q in r['items'].items())
+        return r['aps']>0 and not any(q<0 and i!='ANY_ITEM' and P.st.items.get(i,0)<=1e-9 for i,q in net(r)['items'].items())
     def add_actions(s,P,kids):
         """every available action variant, run until the next event"""
         for opt in P.options(P.acts,every=s.every):

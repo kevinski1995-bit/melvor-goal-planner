@@ -312,15 +312,18 @@ def blocks_for(req,st,caps,R=None):
         if MULTI_TREE in R.B or MULTI_TREE in R.own: bl.append(_pair_block(tuple(k for k in wk if k),[b for b in wb if b.n]))
         return [b for b in bl if b.n]
     bl.append(_combat_block(st,caps)); bl.append(_pair_block(tuple(wk),wb))
-    bl.append(_passive_block(st,stx,caps,own,ok)); bl.append(_farm_block(st,stx,caps,own,ok))
+    bl.append(_passive_block(st,stx,caps,own,ok))
+    if FARMING: bl.append(_farm_block(st,stx,caps,own,ok))
     return [b for b in bl if b.n]
 
 def lp(req,st,caps,UB=None,R=None,bl=None):
     """assemble the LP: returns cost, A, b, labels, column actions"""
     st=st.copy(); st.gown=set(); st.gban=set()
+    for i in INFLOW: kid(('item',i))
     lo=_goal(req); bl=blocks_for(req,st,caps,R) if bl is None else bl; T=_tables()
     ids=I32([_native(b,T) for b in bl]); nk=T.nk
-    curv=F64([cur(st,k) for k in KEYS]); ni=len(T.items)
+    curv=F64([1e18 if k[0]=='item' and k[1] in INFLOW else cur(st,k) for k in KEYS]);     # inflow: a requirement on it needs no time (optimistic)
+    ni=len(T.items)
     irhs=F64([req.items.get(i,0)-st.items.get(i,0) for i in T.items])
     gk=I32([KEY[('xp',s)] for s in lo]); gt=F64(list(lo.values()))
     nplots=F64([(plots_of(c[1]) or 1) if c[0]=='farm' else 0 for c in CATS]); tau=np.zeros(T.na); info=np.zeros(8,np.int32)
@@ -346,6 +349,9 @@ def lp(req,st,caps,UB=None,R=None,bl=None):
     if extra: rhs=np.concatenate([rhs,extra])
     A=sp.csr_matrix((np.concatenate(V),(np.concatenate(R).astype(np.int64),np.concatenate(C).astype(np.int64))),shape=(len(rhs),nv))
     cost=np.zeros(nv); kinds=np.concatenate([b.id[0] for b in bl])[keep]; cost[:n]=kinds==ACT_
+    js=np.nonzero(cost)[0]                 # background inflow for every second played
+    for row_,q in [(ir+T.ipos[i],q) for i,q in INFLOW.items()]+[(gr,INFLOW_GP)]:
+        if q: A=A-sp.csr_matrix((np.full(len(js),q),(np.full(len(js),row_),js)),shape=A.shape)
     thr=_buf('out_thr',2*nthr).reshape(-1,2)
     return cost,A,rhs,(thr,ir,ni,gr),(bl,off,keep,n)
 try:

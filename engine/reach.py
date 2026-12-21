@@ -29,13 +29,15 @@ class Reach:
         s.T=T; s.req=req; s.own=set(getattr(st,'gown',()))|{'shop:'+p for p in st.owned}; s.B=set(); s.owns=tuple(sorted(st.owned))
         s.xp=dict(st.xp); s.amt={i:q for i,q in st.items.items() if q>0}; s.mxp={}; s.pool={}; s.marks=dict(getattr(st,'marks',{}))
         s.gp=funds(st,Goal0); s.st=st
+        s.fin=(INFLOW_GP+sum(q*sells(i) for i,q in INFLOW.items()))*T          # background inflow: any plan has it as well
         s.goal_skip={'shop:'+p for p in req.purchases}
         only=len(req.xp)==1 and not (req.gp or req.items or req.mxp or req.pool or req.purchases)
         s.stop=next(iter(req.xp.items())) if only else None      # single XP goal: nothing gated at / above it helps
         if warm is not None:                 # closure of a shorter time: a subset, so the least fixpoint stays the same
             s.B=set(warm.B); s.gp=warm.gp
             for f in ('xp','amt','mxp','pool','marks'): setattr(s,f,dict(getattr(warm,f)))
-        key=None; s.rounds=0
+        for i,q in INFLOW.items(): s.amt[i]=max(s.amt.get(i,0),st.items.get(i,0)+q*T)
+        s.gp=max(s.gp,funds(st,Goal0)+s.fin); key=None; s.rounds=0
         while True:
             s.step(st); s.rounds+=1
             k=(frozenset(s.B),frozenset(i for i,q in s.amt.items() if q>=1),frozenset(s.amt),tuple(sorted((k,level(x)) for k,x in s.xp.items())),
@@ -122,8 +124,8 @@ class Reach:
                 t+=(nx-x)/r; x=nx
             s.xp[sk]=max(s.xp.get(sk,0),x)
         for k,x in top.items():
-            if k=='funds': s.gp=max(s.gp,funds(st,Goal0)+x*T)
-            elif k[0]=='item': s.amt[k[1]]=max(s.amt.get(k[1],0),st.items.get(k[1],0)+x*T)
+            if k=='funds': s.gp=max(s.gp,funds(st,Goal0)+s.fin+x*T)
+            elif k[0]=='item': s.amt[k[1]]=max(s.amt.get(k[1],0),st.items.get(k[1],0)+(x+INFLOW.get(k[1],0))*T)
             elif k[0]=='pool': s.pool[k[1]]=max(s.pool.get(k[1],0),st.pool.get(k[1],0)+x*T)
             elif k[0]=='marks': s.marks[k[1]]=max(s.marks.get(k[1],0),getattr(st,'marks',{}).get(k[1],0)+x*T)
         for a in SIMACT:                                # goal masteries can be fed from the pool

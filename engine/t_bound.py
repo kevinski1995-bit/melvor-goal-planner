@@ -22,6 +22,7 @@ if __name__=='__main__':
     for k in range(N):
         n=Node(0.0,S.root_st,[],0.0); n.lp={}; steps=[]
         while not goal_done(r,n.st):
+            if goal[:2]=='gp': n.R=Reach(r,n.st,1800)          # money goals: without the closure the purchase sets explode
             n.lp={'duals':n.lp.get('duals') or lp(n.st,1e7)['duals']} ; kids=S.gen_kids(n)
             pick=rnd.choice(kids) if rnd.random()<0.25 else max(kids,key=lambda z:-z[0])      # mostly sensible, some detours
             c=S.make_child(n,pick)
