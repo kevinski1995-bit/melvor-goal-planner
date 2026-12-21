@@ -115,6 +115,7 @@ scaling bonus, e.g. fishing 50/65, herblore potion tiers); the plan phase plays 
 
 replays every plan in engine/reference and bounds the rest of it at up to 40 states. A bound above the time the plan
 still takes is an error. `show <goal>` prints bound/rest along the plan (where the bound gives time away),
+Without goals it also runs `t_end.py`, a whole search that has to go on after its first plan.
 `add <goal>` stores the plan of the last run if it is better. Plans contain every sale and purchase.
 
 ## Closures interval by interval

@@ -129,6 +129,7 @@ def path(n):
     return out
 
 ROLL_S=120
+STAGES=(.05,.02,.01)
 def _play(limit):
     z=_rollout(pack(_ROOT),0.0,limit); return limit,z
 def first_plan(req,log=True,workers=None,eps=0.0):

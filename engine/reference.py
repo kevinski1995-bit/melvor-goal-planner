@@ -88,4 +88,7 @@ def export(goal,plan,seconds,proven,eps):
 if __name__=='__main__':
     a=sys.argv[1:] or ['check']
     if a[0]=='add': add(a[1])
-    else: sys.exit(1 if check(a[1:],show=a[0]=='show') else 0)
+    else:
+        bad=check(a[1:],show=a[0]=='show')
+        if len(a)==1: from t_end import end_to_end; bad=end_to_end() or bad     # the whole program too
+        sys.exit(1 if bad else 0)
