@@ -14,14 +14,27 @@ from planner2 import *
 from planner2 import _mastery_milestones
 import planner2, bound3, model
 
+_LV={}
+def lvl99(k,x):
+    """level(min(X(99),x)), remembered per quantity k: most values do not change from round to round"""
+    v=_LV.get(k)
+    if v is None or v[0]!=x: v=_LV[k]=(x,level(min(X99,x)))
+    return v[1]
+X99=X(99); BASE={}; COMB={}
+for _a in SIMACT:
+    BASE[_a]=base_reqs(_a); COMB[_a]=planner2.combos(_a)
+IN_={a:[i for i in a.inputs if i!='ANY_ITEM'] for a in SIMACT}
 class Reach:
-    def __init__(s,req,st,T):
+    def __init__(s,req,st,T,warm=None):
         s.T=T; s.req=req; s.own=set(getattr(st,'gown',()))|{'shop:'+p for p in st.owned}; s.B=set(); s.owns=tuple(sorted(st.owned))
         s.xp=dict(st.xp); s.amt={i:q for i,q in st.items.items() if q>0}; s.mxp={}; s.pool={}; s.marks=dict(getattr(st,'marks',{}))
         s.gp=funds(st,Goal0); s.st=st
         s.goal_skip={'shop:'+p for p in req.purchases}
         only=len(req.xp)==1 and not (req.gp or req.items or req.mxp or req.pool or req.purchases)
         s.stop=next(iter(req.xp.items())) if only else None      # single XP goal: nothing gated at / above it helps
+        if warm is not None:                 # closure of a shorter time: a subset, so the least fixpoint stays the same
+            s.B=set(warm.B); s.gp=warm.gp
+            for f in ('xp','amt','mxp','pool','marks'): setattr(s,f,dict(getattr(warm,f)))
         key=None; s.rounds=0
         while True:
             s.step(st); s.rounds+=1
@@ -52,18 +65,25 @@ class Reach:
         for g in GEAR: c[('item',g['item'])]=(0,s.get(('item',g['item'])))
         for f in model.FAMILIARS: c[('marks',f['id'])]=(0,s.marks.get(f['id'],0))
         return c
-    def met(s,reqs): return all(a<=s.get(k) for k,a in reqs)
+    def met(s,reqs):
+        for k,a in reqs:
+            if a>s.get(k): return False
+        return True
     def gear(s,a): return [g for g in GEAR_REL[a] if s.met(g['reqs'])]
     def usable(s,c): return all(s.amt.get(f['item'],0)>0 for f in c[2]) and (not c[3] or s.amt.get(c[3]['item'],0)>0) and s.met(c[4])
-    def runs(s,a): return s.met(base_reqs(a)) and all(s.amt.get(i,0)>0 for i in a.inputs if i!='ANY_ITEM')
+    def runs(s,a):
+        for k,q in BASE[a]:
+            if q>s.get(k): return False
+        for i in IN_[a]:
+            if s.amt.get(i,0)<=0: return False
+        return True
     def rates_of(s,a,stx):
         """best rate of every resource over all reachable variants of a"""
-        gm=[m for g in GREL[a] if g in s.B or (g in s.own and g[:5]!='shop:') for m in GLOBAL[g]['mods'] if good(m)]
-        gear=s.gear(a); mk=level(min(X(99),s.mxp.get(a.id,0))) if a.mastery else None
-        cb=[c for c in planner2.combos(a) if all(s.amt.get(f['item'],0)>0 for f in c[2]) and (not c[3] or s.amt.get(c[3]['item'],0)>0) and s.met(c[4])]
+        gear=s.gear(a); mk=lvl99(('r',a.id),s.mxp.get(a.id,0)) if a.mastery else None
+        cb=[c for c in COMB[a] if s.usable(c)]
         sig=(frozenset(g for g in GREL[a] if g in s.B or g in s.own),tuple(g['item'] for g in gear),tuple(c[0] for c in cb),mk,s.pstep(a.skill,stx.pool_.get(a.skill,0)),stx.lcap.get(a.skill) if a.kind=='thieving' else 0,stx.mcap.get(a.skill),s.owns)
         if (a,sig) in s.M: return s.M[a,sig]
-        m={}
+        m={}; gm=[m_ for g in GREL[a] if g in s.B or (g in s.own and g[:5]!='shop:') for m_ in GLOBAL[g]['mods'] if good(m_)]
         for name,mods,fl,p,_ in cb:
             for go in ([],gear) if gear else ([],):
                 ext=gm+mods+slot_merge(go); r=finish_rates(a,rates(a,stx,True,mk,extra=ext,tablets=fl),ext,p)
@@ -83,7 +103,7 @@ class Reach:
         stx.mcap={}
         for k in SKILLS:
             if NM.get(k,0)>0:
-                ma=mastery_actions(k); stx.mcap[k]=(sum(a.level<=stx.lcap[k] for a in ma),sum(level(min(X(99),max(s.mxp.get(a.id,0),st.mxp.get(a.id,0)))) for a in ma)/(99*NM[k]))
+                ma=mastery_actions(k); stx.mcap[k]=(sum(a.level<=stx.lcap[k] for a in ma),sum(lvl99(('c',a.id),max(s.mxp.get(a.id,0),st.mxp.get(a.id,0))) for a in ma)/(99*NM[k]))
         s.stx=stx
         T=s.T; top={}; xr={}
         for a in SIMACT:

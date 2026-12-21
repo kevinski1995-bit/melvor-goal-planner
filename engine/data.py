@@ -1,7 +1,7 @@
 """Generic game-data layer: loads Melvor base-game data (1.3.1, no DLC) and compiles a
 uniform ACTION CATALOG. Every skill action becomes the same structure, so the planner
 never needs skill-specific code paths beyond this compiler."""
-import json, math
+import bisect, json, math
 from collections import defaultdict
 import os
 G=os.environ.get('MELVOR_DATA') or (os.path.join(os.path.dirname(os.path.abspath(__file__)),'gamedata') if os.path.isdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'gamedata')) else '/home/user/game/')
@@ -32,9 +32,7 @@ def xp_table(n=121):
 XPT=xp_table()
 def X(L): return XPT[L-1]
 def level(x,cap=99):
-    lo=1
-    while lo<cap and x>=XPT[lo]: lo+=1
-    return lo
+    return max(1,min(cap,bisect.bisect_right(XPT,x)))
 def sells(i): it=ITEMS.get(i,{}); return it.get('sellsFor',{}).get('price',0) if isinstance(it.get('sellsFor'),dict) else it.get('sellsFor',0) or 0
 
 class Action:

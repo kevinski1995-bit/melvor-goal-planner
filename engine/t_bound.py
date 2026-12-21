@@ -3,7 +3,7 @@ no bound may exceed the time the plan really took, and everything the plan reach
 import sys, random
 import bound3, search
 from search import *
-from fast import solve_fast
+from fast import solve_fast, solve_timed
 from reach import Reach, Goal0
 from t_search import G
 def out_of(R,st,req):
@@ -16,6 +16,7 @@ def out_of(R,st,req):
 if __name__=='__main__':
     G.update(fish30=lambda: g_level('melvorD:Fishing',30),mine30=lambda: g_level('melvorD:Mining',30),gp50k=lambda: g_gp(50000))      # short plans
     goal=sys.argv[1]; rnd=random.Random(int(sys.argv[2])); N=int(sys.argv[3]) if len(sys.argv)>3 else 3
+    M=int(sys.argv[4]) if len(sys.argv)>4 else 30
     r=G[goal](); search._MAXR=max_rates(bound3.solve(r,State())['cols']); S=Search(r); S.pool=None; bad=n_=0; tight=0.0
     def lp(st,Trem): return solve_fast(r,st,(reach_caps(st,Trem),frozenset(),frozenset()),Trem)
     for k in range(N):
@@ -27,10 +28,10 @@ if __name__=='__main__':
             if c is None: continue
             steps.append((n,pick,c)); n=c; n.lp={}
         T=n.t; UB=T*1.0001+1                          # the plan itself beats this UB, so every bound must stay <= T
-        for a,pick,c in steps[::max(1,len(steps)//60)]:          # at most ~60 states per plan
-            R=Reach(r,a.st,UB-a.t); left=out_of(R,n.st,r)
+        for a,pick,c in steps[::max(1,len(steps)//M)]:          # at most ~60  states per plan
+            m=Node(a.t,a.st,[],0.0); m.lp,R=solve_timed(r,a.st,UB-a.t,lambda t,w: Reach(r,a.st,t,w)); left=out_of(R,n.st,r)
             if left: bad+=1; print('BAD closure',goal,'t',a.t,left[:5],flush=True)
-            m=Node(a.t,a.st,[],0.0); m.lp=solve_fast(r,a.st,(R.caps(),frozenset(),frozenset()),(UB-a.t)/3600,R); m.h=m.lp['LB_h']*3600 if m.lp['status']==0 else INF
+            m.h=m.lp['LB_h']*3600 if m.lp['status']==0 else INF
             act=(pick[2][1] if pick[1]=='buydo' else pick[2][0])[0]; f=kid_bound(m,act,c.t-a.t); n_+=1
             tight=max(tight,f/T); ok=a.t+m.h<=T*(1+1e-6)+1e-3 and f<=T*(1+1e-6)+1e-3; bad+=not ok
             if not ok: print('BAD',goal,'t',a.t,'h',m.h,'child bound',f,'plan',T,c.plan[-2:],flush=True)
