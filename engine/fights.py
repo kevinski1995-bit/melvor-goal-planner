@@ -216,6 +216,7 @@ def _fight_opt(a,lv,stats,sid,spell):
     f=max(l,key=lambda z:z[0]['kps'])[0]; return f,min(z[1]/z[0]['kps'] for z in l)*f['kps'],min(1.0,max(z[2]*z[0]['kps'] for z in l)/f['kps'])
 def _fight(a,lv,stats,sid,spell,opt):
     m=CB.MON[a.extra['mon']]; hp=lv[HP]*CB.NUM
+    if not opt and m['special'] and not m['frost']: return None      # special attacks this model lacks: no plan relies on them
     if _one_hit(m,sid,stats)>=hp: return None
     f=CB.fight(m,lv,stats,sid,spell,exact=not opt)
     if not f: return None
