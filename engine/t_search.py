@@ -6,7 +6,7 @@ G={'wc40':lambda:g_level('melvorD:Woodcutting',40),'fish60':lambda:g_level('melv
    'gp1m':lambda:g_gp(1000000),'att30':lambda:g_level('melvorD:Attack',30),
    'fletch30':lambda:g_level('melvorD:Fletching',30),'craft20':lambda:g_level('melvorD:Crafting',20),
    'gp100k':lambda:g_gp(100000)}
-for _n,_s in (('mine','Mining'),('smith','Smithing'),('cook','Cooking'),('fire','Firemaking'),('fletch','Fletching'),('craft','Crafting'),('rune','Runecrafting'),
+for _n,_s in (('att','Attack'),('str','Strength'),('def','Defence'),('hp','Hitpoints'),('range','Ranged'),('mine','Mining'),('smith','Smithing'),('cook','Cooking'),('fire','Firemaking'),('fletch','Fletching'),('craft','Crafting'),('rune','Runecrafting'),
               ('herb','Herblore'),('agi','Agility'),('astro','Astrology'),('summ','Summoning'),('magic','Magic'),('fish','Fishing'),('thiev','Thieving'),('wc','Woodcutting')):
     for _l in range(10,100,10): G.setdefault(f'{_n}{_l}',lambda s=_s,l=_l:g_level('melvorD:'+s,l))
 if __name__=='__main__':

@@ -117,8 +117,23 @@ def player_evasion(L,stats,sid,at_in):
     if at_in=='ranged': return std_stat(dl,stats.get('rangedDefenceBonus',0))
     return std_stat(math.floor(dl*0.3+(L['melvorD:Magic']+hidden(s,'melvorD:Magic'))*0.7),stats.get('magicDefenceBonus',0))
 
-def fight(m,L,stats,sid,spell=None,dmg_mult=1.0):
-    """expected per-second rates fighting monster m"""
+def exp_attacks(hp,p,mn,mh):
+    """Expected number of attacks until cumulative damage >= hp (hit chance p, damage uniform mn..mh).
+    Includes overkill on the last hit. Verified against the real game engine (combatsim/ on main):
+    melee kill rates within ~1-3 %, whereas hp/dps over-estimated them by 7-24 %."""
+    mn=max(1,min(mn,mh)); n=mh-mn+1
+    if hp>20*mh:                                  # renewal theory: the overshoot has settled
+        mu=(mn+mh)/2; d2=((n*n-1)/12+mu*mu-mu)/(2*mu); return (hp+d2)/mu/p
+    E=[0.0]*(hp+1); P=[0.0]*(hp+1)                # P = prefix sums of E
+    for r in range(1,hp+1):
+        lo=max(1,r-mh); hi=r-mn                   # E[r-d] for d in mn..mh with r-d>0
+        s=(P[hi]-P[lo-1]) if hi>=lo else 0.0
+        E[r]=(1+p/n*s)/p; P[r]=P[r-1]+E[r]
+    return E[hp]
+
+def fight(m,L,stats,sid,spell=None,dmg_mult=1.0,exact=False):
+    """expected per-second rates fighting monster m. exact: discrete kill time with overkill (for plans); otherwise hp/dps, which is
+    never slower (lower bound)."""
     acc,mh,iv,at=player_offense(L,stats,sid,spell)
     if mh<=0: return None
     hc=hitchance(acc,monster_evasion(m,at))
@@ -126,7 +141,11 @@ def fight(m,L,stats,sid,spell=None,dmg_mult=1.0):
     avg=(1+mh)/2*TRI[at][mat_]*dmg_mult*(1-min(95,m['res'])/100)
     dps=hc*avg/(iv/1000)
     if dps<=0: return None
-    tkill=m['hp']/dps+3.0                     # + spawn time 3 s
+    tkill=m['hp']/dps
+    if exact:
+        fac=TRI[at][mat_]*dmg_mult*(1-min(95,m['res'])/100)
+        tkill=max(tkill,exp_attacks(int(m['hp']),hc,max(1,math.floor(fac)),max(1,math.floor(mh*fac)))*iv/1000)
+    natt=tkill/(iv/1000); tkill+=3.0                                 # + spawn time 3 s
     kps=1/tkill
     s=style_of(sid); dmg=m['hp']/NUM          # damage dealt per kill (HP units)
     xp={g['skillID']:g['ratio']*dmg*kps for g in s['experienceGain']}
@@ -139,7 +158,7 @@ def fight(m,L,stats,sid,spell=None,dmg_mult=1.0):
     mhc=hitchance(macc,player_evasion(L,stats,sid,mat))
     dr=min(95,stats.get('damageReduction',0)*TRI_RED[at][mat])/100
     dpsin=mhc*(1+mmh)/2*TRI[mat][at]*(1-dr)/(miv/1000)*(1-3.0/tkill)
-    return dict(kps=kps,xp=xp,items=items,gp=kps*m['gp'],dpsin=dpsin,attacks=kps*(m['hp']/max(1e-9,hc*avg)),at=at,interval=iv)
+    return dict(kps=kps,xp=xp,items=items,gp=kps*m['gp'],dpsin=dpsin,attacks=kps*natt,at=at,interval=iv)
 
 def best_stats(cands,sid,atype):
     """per slot the item maximising a style score; returns summed stats + chosen items"""

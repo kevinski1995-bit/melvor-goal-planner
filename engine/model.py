@@ -135,6 +135,8 @@ def rates(a,st,optimistic=False,mlev=None,extra=(),tablets=()):
     """expected per-second rates for doing action a in state st, with extra modifier
     sources (potion, tablets, synergy, astrology, agility, equipment ...).
     optimistic=True gives a valid UPPER bound on every rate (used by the lower bound)."""
+    if a.kind=='combat':
+        import fights; return fights.rates(a,st,optimistic,extra)
     mods,ml=active_mods(st,a,optimistic,mlev); mods=mods+list(extra)
     sums={}                                      # every key once, instead of a pass over all modifiers per key
     for k,sc,v in mods:

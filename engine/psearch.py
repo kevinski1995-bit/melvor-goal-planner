@@ -11,9 +11,9 @@ bound3.solve reads hours, so its time cuts stay loose but valid); cuts='h' passe
 from 'h' was measurable on wc20."""
 import heapq, json, time, itertools, pickle, zlib, hashlib, os, multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
-import search, fast
+import search, fast, fights
 import numpy as np
-from reach import Reach
+from reach import Reach, SHOP_EQ
 from search import *
 from fast import solve_fast, solve_timed
 
@@ -104,19 +104,65 @@ def subgoals(o,st,D):
         m=max([finish_rates(b,rates(b,st,False,None,extra=[]),[],None)['xp'] for b in SIMACT if b.skill==k[1] and reqs_met(base_reqs(b),st)] or [0])
         if m>0: D[('thr',k,l)]=D.get(('thr',k,l),0)+.15/m
     return D
+_MADE=set(i for a in SIMACT if a.kind!='combat' for i in a.outputs)
+def drop_time(i,st,R):
+    """expected time to find a piece that only monsters drop, at the present strength (0: there are other sources)"""
+    if i in _MADE or i in SHOP_EQ: return 0.0
+    q=max([_free(a,st)['items'].get(i,0) for a in fights.FIGHTS if a in R.acts and any(x==i for x in _loot(a))] or [0]); return 1/q if q>0 else INF
+def _loot(a): return CB.MON[a.extra['mon']]['loot']
+def wish(req,o,st,left,ban=()):
+    """equipment for fights: (piece, prices to get it, s) with the largest gain, or None. Gain = fighting time saved at the present
+    level, cost = lower bound of the time to get it. Only for play-outs: a guess, the search itself decides nothing by it."""
+    use={}
+    for a,x in o.get('use',{}).items():
+        if a.kind=='combat': use[a.extra['mon']]=use.get(a.extra['mon'],0)+x
+    if not use or sum(use.values())<60: return None
+    R=o['R']; sk={a.skill for a in o['use'] if a.kind=='combat'} if any(k in fights.CS for k in req.xp) else None
+    acts=[a for a in fights.FIGHTS if a.extra['mon'] in use and a in R.acts and (sk is None or a.skill in sk)]     # any style, unless a combat level is the goal
+    own=fights.equipment(st,False); D=o['duals']
+    P=_S.P; P.st=st; P.duals=D
+    full=lambda s2: max([(P.value(a,r),a.name) for a in acts for v in ('eatFood',) for r in [_free(a,s2)] if r['aps']>0] or [(0,'')])[0]
+    v0=full(st); lv=dict(zip(fights.CS,fights.levels(st,False))); c=[]
+    if v0<=0: v0=1e-9
+    T=min(left,sum(use.values())/v0)                      # the LP's fights take 1/v0 times as long at the present strength
+    for i in R.stx.cgear:
+        if i in own or i in ban or not all(level(q)<=lv.get(k[1],1) for k,q in fights.EQ[i]['reqs']): continue
+        s2=st.copy(); s2.items[i]=1.0; v=full(s2)
+        if v>v0*1.02: c.append((T*(1-v0/v),i))
+    best=None
+    for g,i in sorted(c,reverse=True)[:6]:
+        if best and g<=best[0]: break
+        w=drop_time(i,st,R)
+        if w>=g/2: continue
+        q=Req(); q.label='gear'; q.items={i:1}; z,_=bound(q,st,max(60.0,min(left,g)),_CUT)
+        if z['status']==0:
+            w=max(w,z['LB_h']*3600)
+            if best is None or g-w>best[0]: best=(g-w,i,z,q,min(g,3*w+300))
+    return best if best and best[0]>0 else None
+def _free(a,st):
+    """rates of a fight if food were no question"""
+    s=st.copy(); s.items['melvorD:Shark']=1e6; r=finish_rates(a,rates(a,s,False,None,extra=[(fights.EAT,{},1)]),[],None)
+    if r['aps']<=0: r=finish_rates(a,rates(a,s,False,None,extra=[]),[],None)
+    r['items'].pop('melvorD:Shark',None); return r
 def _rollout(blob,t,UB):
     """play greedily from a state to the goal, best LP value first, prices refreshed every few steps: (time, steps) or None.
     Only finds plans, proves nothing. Uses the preselected actions, like the plan phase."""
-    n=Node(t,unpack(blob),[],t); ev=_S.every; _S.every=False; _S.UBcut=UB; mc=fast.MAXCASES; fast.MAXCASES=1; ch=_S.P.chunk; _S.P.chunk=min(ch,UB/25); _S.tmax=UB/40; t0=time.time(); k=kl=0; tl=t; d=None
+    n=Node(t,unpack(blob),[],t); ev=_S.every; _S.every=False; _S.UBcut=UB; mc=fast.MAXCASES; fast.MAXCASES=1; ch=_S.P.chunk; _S.P.chunk=min(ch,UB/25); _S.tmax=UB/40; t0=time.time(); k=kl=0; tl=t; d=None; goal=None; ban=set(); limit=INF
     try:
         while n.t<UB and time.time()-t0<ROLL_S:
             if goal_done(_S.req,n.st): return n.t,n.plan
+            if goal is not None and all(n.st.items.get(i,0)>=1-1e-9 for i in goal.items): goal=None; d=None; _S.P.wish=()
+            if goal is not None and n.t>limit: ban.update(goal.items); goal=None; d=None; _S.P.wish=()     # dearer than thought
             if d is None or k-kl>=25 or k>kl and n.t-tl>=UB/40:
                 kl=k; tl=n.t
-                t1=time.time(); o,_=bound(_S.req,n.st,UB-n.t,_CUT)
+                t1=time.time(); o,_R=bound(goal or _S.req,n.st,UB-n.t,_CUT)
                 if time.time()-t1>4: fast.COARSE=True          # prices need no proof
                 if o['status']==2 or o['status']==0 and n.t+o['LB_h']*3600>=UB: return None
                 d=subgoals(o,n.st,o.get('duals') or d or {})
+                if goal is None and any(a.kind=='combat' for a in o.get('use',())):
+                    o['R']=_R; w=wish(_S.req,o,n.st,UB-n.t,ban)
+                    if w: goal=w[3]; d=subgoals(w[2],n.st,w[2]['duals']); _S.P.wish=tuple(goal.items); limit=n.t+w[4]
+            if TRACE and kl==k: TRACE(n,o,goal)
             n.lp={'duals':d}; k+=1; c=None
             for kid in _S.gen_kids(n)[:5]:
                 c=_S.make_child(n,kid)
@@ -126,7 +172,9 @@ def _rollout(blob,t,UB):
                 kl=-10**9; continue
             n=c
         return None
-    finally: fast.COARSE=False; _S.tmax=INF; _S.every=ev; fast.MAXCASES=mc; _S.P.chunk=ch
+    finally:
+        if TRACE: TRACE(n,None,None)
+        _S.P.wish=(); fast.COARSE=False; _S.tmax=INF; _S.every=ev; fast.MAXCASES=mc; _S.P.chunk=ch
 class PNode:
     __slots__=('t','blob','parent','step','kids','key','stage')
     def __init__(s,t,blob,parent,step,key): s.t=t; s.blob=blob; s.parent=parent; s.step=step; s.kids=None; s.key=key; s.stage=0
@@ -144,7 +192,7 @@ def path(n):
     while n is not None and n.step is not None: out=n.step+out; n=n.parent
     return out
 
-ROLL_S=120
+ROLL_S=120; TRACE=None      # TRACE: for tests, called at every refresh of the prices
 STAGES=(.05,.02,.01)
 def _play(limit):
     z=_rollout(pack(_ROOT),0.0,limit); return limit,z

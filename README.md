@@ -35,7 +35,7 @@ priority; keep the Windows power plan on "Höchstleistung" and run nothing else n
 
 `reach.py` works out what a plan faster than the best one can reach at all (levels, GP, items, upgrades). The proof
 phase bans only the rest, in the bound and in the decisions. Proofs cover the actions the search knows (mean model,
-no combat, farming, agility course, passive cooking, shop items or item conversions).
+no farming, agility course, passive cooking, shop items or item conversions).
 
 ### Why the timed bound (`fast.solve_timed`) is a valid relaxation
 
@@ -67,7 +67,7 @@ the smaller optimum of the two LPs is a bound; for the children the smaller redu
 A search ends at 5 % (default, `--eps`, 0 = exact); with a smaller `--eps` it passes the stages 5 %, 2 % and 1 %. A stage is reached once
 best plan <= proven bound * (1+stage); output, status file and watch.cmd show when. The bound of the start state covers
 every action, also in the plan phase, so the first stages are usually proven while still planning.
-"Proven" always means: over the decisions the search knows (no combat, no farming, no agility course yet).
+"Proven" always means: over the decisions the search knows (combat as described below, no farming, no agility course yet).
 
 A state is dropped if an evaluated one is no later and has at least as much of everything (XP, mastery, pool, items, GP,
 purchases; boosts with a drawback must be equal). Check: `engine/t_dominance.py`.
@@ -164,4 +164,15 @@ two agility obstacles 111 times and never had the money for gloves: 10.17 h, now
   at unlock levels, big mastery levels, pool steps, prices of useful purchases, finds, empty inputs, the goal, and every
   15 minutes where the gathered amount matters.
 
-Neither covers what the model lacks: combat, running the agility course, passive cooking, item upgrades. A faster plan that uses one of these is possible.
+Neither covers what the model lacks: parts of combat (see below), running the agility course, passive cooking, item upgrades. A faster plan that uses one of these is possible.
+
+## Combat (first version)
+
+`engine/fights.py` offers every monster x attack style as an ordinary action of the search (formulas in `engine/combat.py`), so loot,
+XP and equipment are planned with everything else. 'eat' fights without a break and uses food, 'rest' waits for the hitpoints.
+Plans use real levels, owned equipment (a two-handed weapon takes the shield slot), food, ammunition and runes, and the kill time with
+overkill. Kill rates agree with the real game engine (table on main, engine/combatsim) within 1 % in the median. A fight is
+only allowed if a single hit cannot kill a player with full hitpoints; the plan assumes that the player eats in time (no auto eat).
+The bound uses the best equipment and levels obtainable by then, so it is valid but still far below combat plans: these are not proven yet.
+Play-outs pick equipment to work for by the fighting time it saves (`psearch.wish`).
+Not modelled: prayer, combat potions, slayer tasks, dungeons, special attacks, combat bonuses of upgrades, player deaths.

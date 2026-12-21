@@ -116,6 +116,13 @@ def _eval(args):
     o=solve(_REQ,st,(caps,frozenset(),frozenset()),Trem if Trem<INF else None)
     return {'LB_h':o['LB_h'],'status':o['status'],'duals':o.get('duals',{}),'freeboosts':o.get('freeboosts',{}),**({'redc':o['redc']} if 'redc' in o else {})}
 
+def _orphan():
+    """a worker ends itself when the program that started it is gone (stopped from outside), otherwise it would go on using the CPU"""
+    import multiprocessing as mp, threading, os
+    p=mp.parent_process()
+    if p is not None: threading.Thread(target=lambda: (p.join(),os._exit(1)),daemon=True).start()
+_orphan()
+
 class Node:
     __slots__=('t','st','plan','h','lp','kids','f','id','done','R','keep')
     def __init__(s,t,st,plan,f):

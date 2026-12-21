@@ -12,7 +12,8 @@ Everything outside the closure can therefore be banned from bounds and decisions
 import bisect, math
 from planner2 import *
 from planner2 import _mastery_milestones
-import planner2, bound3, model
+import planner2, bound3, model, fights
+SHOP_EQ={i:si['gp'] for si in SHOPITEM for i in si['items'] if i in fights.EQ}
 
 _LV={}
 def lvl99(k,x):
@@ -24,6 +25,21 @@ X99=X(99); BASE={}; COMB={}
 for _a in SIMACT:
     BASE[_a]=base_reqs(_a); COMB[_a]=planner2.combos(_a)
 IN_={a:[i for i in a.inputs if i!='ANY_ITEM'] for a in SIMACT}
+def _item_use():
+    """items with a use of their own beside being the input of an action (its inputs are added per closure)"""
+    u=set(CB.FOOD)|set(bound3.OPEN)|GEAR_ITEMS|set(CB_GLOVES)
+    for b in GLOBAL.values(): u.update(b.get('cost') or {})
+    for p in SHOP.values(): u.update(x['id'] for x in p['cost'].get('items',[]))
+    for a in SIMACT:
+        for _,_,fl,p,rq in COMB[a]:
+            u.update(f['item'] for f in fl)
+            if p: u.add(p['item'])
+            u.update(k[1] for k,_ in rq if k[0]=='item')
+        u.update(k[1] for k,_ in BASE[a] if k[0]=='item')
+    return frozenset(u)
+ITEM_USE=_item_use()
+NOFIGHT=[a for a in SIMACT if a.kind!='combat']; FIGHTS_=[a for a in SIMACT if a.kind=='combat']; FREQ=sorted({x for a in FIGHTS_ for x in BASE[a]})
+FEAT=sorted({f['item'] for a in FIGHTS_ for c in COMB[a] for f in c[2]}|{c[3]['item'] for a in FIGHTS_ for c in COMB[a] if c[3]}|{i for a in FIGHTS_ for i in IN_[a]})
 class Reach:
     def __init__(s,req,st,T,warm=None):
         s.T=T; s.req=req; s.own=set(getattr(st,'gown',()))|{'shop:'+p for p in st.owned}; s.B=set(); s.owns=tuple(sorted(st.owned))
@@ -86,12 +102,25 @@ class Reach:
             if q>s.get(k): return False
         for i in IN_[a]:
             if s.amt.get(i,0)<=0: return False
-        return True
+        return a.kind!='combat' or fights.survives(a,s.stx,True)
+    def allfights(s,stx):
+        """best rate of every resource over all reachable fights"""
+        ok=tuple(q<=s.get(k) for k,q in FREQ); fd=any(s.amt.get(i,0)>0 for i in FEAT); key=(stx.flv,stx.cgear,ok,fd); m=s.F.get(key)
+        if m is None:
+            m={}
+            for a in FIGHTS_:
+                if not s.runs(a): continue
+                for k,x in s.rates_of(a,stx).items():
+                    if x>m.get(k,0): m[k]=x
+            if len(s.F)>50000: s.F.clear()
+            s.F[key]=m
+        return m
+    F={}
     def rates_of(s,a,stx):
         """best rate of every resource over all reachable variants of a"""
         gear=s.gear(a); mk=lvl99(('r',a.id),s.mxp.get(a.id,0)) if a.mastery else None
         cb=[c for c in COMB[a] if s.usable(c)]
-        sig=(frozenset(g for g in GREL[a] if g in s.B or g in s.own),tuple(g['item'] for g in gear),tuple(c[0] for c in cb),mk,s.pstep(a.skill,stx.pool_.get(a.skill,0)),stx.lcap.get(a.skill) if a.kind=='thieving' else 0,stx.mcap.get(a.skill),s.owns)
+        sig=(frozenset(g for g in GREL[a] if g in s.B or g in s.own),tuple(g['item'] for g in gear),tuple(c[0] for c in cb),(stx.flv,stx.cgear) if a.kind=='combat' else mk,s.pstep(a.skill,stx.pool_.get(a.skill,0)),stx.lcap.get(a.skill) if a.kind=='thieving' else 0,stx.mcap.get(a.skill),s.owns)
         if (a,sig) in s.M: return s.M[a,sig]
         m={}; gm=[m_ for g in GREL[a] if g in s.B or (g in s.own and g[:5]!='shop:') for m_ in GLOBAL[g]['mods'] if good(m_)]
         for name,mods,fl,p,_ in cb:
@@ -105,6 +134,12 @@ class Reach:
                 for k,x in v.items(): m[k]=max(m.get(k,0),x)
         if len(s.M)>200000: s.M.clear()
         s.M[a,sig]=m; return m
+    def fights(s,acts):
+        """the reachable fights without those another one dominates (for bounds only, a plan may want any)"""
+        rel=set(s.req.items)|ITEM_USE
+        for a in acts:
+            if a.kind!='combat': rel.update(a.inputs)
+        return fights.front([a for a in SIMACT if a.kind=='combat' and a in acts],s.stx,s.st,rel)
     M={}
     def step(s,st):
         stx=st.copy(); stx.noshop=True; stx.gown=set(); stx.pool_=dict(s.pool); stx.lcap={k:level(x) for k,x in s.xp.items()}
@@ -114,9 +149,14 @@ class Reach:
         for k in SKILLS:
             if NM.get(k,0)>0:
                 ma=mastery_actions(k); stx.mcap[k]=(sum(a.level<=stx.lcap[k] for a in ma),sum(lvl99(('c',a.id),max(s.mxp.get(a.id,0),st.mxp.get(a.id,0))) for a in ma)/(99*NM[k]))
-        s.stx=stx
+        # equipment: owned, found, made, or for sale at a price that can be earned
+        stx.cgear=fights.pieces(i for i in fights.EQ if s.amt.get(i,0)>=1-1e-9 or SHOP_EQ.get(i,1e18)<=s.gp); s.stx=stx
         T=s.dT; b0=s.b0; top={}; xr={}
-        for a in SIMACT:
+        stx.flv=fights.levels(stx,True)
+        for k,x in s.allfights(stx).items():
+            top[k]=x
+            if x>0 and k[0]=='xp': xr[k[1]]=[(0,x)]
+        for a in NOFIGHT:
             if not s.runs(a): continue
             need=X(a.level) if a.level>1 else 0
             for k,x in s.rates_of(a,stx).items():
@@ -239,6 +279,8 @@ def relevant(R,P):
             if p: U.add(('item',p['item']))
             for k,q in rq: need(k,q)
         sk=a.skill
+        if a.kind=='combat':                                               # levels, equipment and food all make fights faster
+            U.update(('xp',k) for k in fights.CS); U.update(('item',i) for i in R.stx.cgear); U.update(('item',i) for i in CB.FOOD if R.amt.get(i,0)>0)
         if a.kind=='thieving': U.add(('xp',sk))                             # success chance rises with the level
         if a.mastery and NM.get(sk,0)>0:
             up=R.pstep(sk,R.pool.get(sk,0))>R.pstep(sk,st.pool.get(sk,0))

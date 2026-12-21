@@ -15,7 +15,8 @@ from goals import *
 from goals import _purchase
 patch_actions(ACTIONS2)
 AM=altmagic_columns(ACTIONS2)
-CAT=[a for a in ACTIONS2 if a.kind!='altmagic']+AM
+import fights
+CAT=[a for a in ACTIONS2 if a.kind!='altmagic']+AM+fights.FIGHTS
 ACT1={}
 for a in CAT: ACT1.setdefault(a.id,a)
 # relevant global boosts per action (precomputed)
@@ -62,6 +63,7 @@ def base_reqs(a):
         r.append((('own','agi:'+a.id),1))
         r+=GLOBAL.get('agi:'+a.id,{}).get('reqs',[])
     if a.level>1: r.append((('xp',a.skill),X(a.level)))
+    if 'req_area' in a.extra: r+=a.extra['req_area']
     if 'req_mxp' in a.extra: r.append((('mxp',a.id),a.extra['req_mxp']))
     if 'req_marks' in a.extra: r.append((('marks',a.extra['req_marks'][0]),1))
     return r

@@ -38,6 +38,8 @@ def gloves_for(a):
     return [g for g in GLOVES.values() if any(t==a.skill.split(':')[1]+'Action' and (not c or a.extra.get('cat') in c) and (not gem or a.extra.get('gems')) for t,c,gem in g['on'])]
 def combos(a):
     """list of (name, extra_mods, tablets(list of familiar dicts), potion or None, reqs)"""
+    if a.kind=='combat':
+        import fights; return fights.VARIANTS
     pots=[None]+[p for p in POTIONS.get(a.skill,[]) if rel(p['mods'],a)]
     tabs=[((),[],[])]
     fams=[f for f in FAMILIARS if a.skill in f['consume_skills'] or (a.skill in f['skills'])]

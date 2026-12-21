@@ -129,7 +129,7 @@ def _action_block(ai,a,st,stx,caps,mk,ok,own,keep,R=None):
         if a.kind=='agility' or a not in R.acts: return None,_NONE
         gb=tuple(g for g in GREL[a] if g in R.B or (g in R.own and g[:5]!='shop:')); cbs=[c for c in combos_of(a) if R.usable(c)]; gr=R.gear(a)
     key=(ai,own,_pstep(a.skill,pct),(mk if a.id in MXPKEYS else _mstep(a,99 if mk is None else mk)) if a.mastery else None,ok[ACT_ATOMS[ai]].tobytes())
-    if R is not None: key+=(gb,tuple(c[0] for c in cbs),tuple(g['item'] for g in gr),stx.lcap.get(a.skill) if a.kind=='thieving' else 0)
+    if R is not None: key+=(gb,tuple(c[0] for c in cbs),tuple(g['item'] for g in gr),stx.lcap.get(a.skill) if a.kind=='thieving' else (stx.flv,stx.cgear) if a.kind=='combat' else 0)
     b=_BLK.get(key)
     if b is not None: return key,b
     cols=[]
@@ -302,11 +302,13 @@ def blocks_for(req,st,caps,R=None):
     if len(bound3._SM)>20000: bound3._SM.clear()
     stx=st.copy(); stx.noshop=True
     stx.pcap={k[1]:100*min(1,h/poolcap(k[1])) for k,(l,h) in caps.items() if k[0]=='pool' and poolcap(k[1])>0}
-    if R is not None: stx.lcap=R.stx.lcap
+    if R is not None: stx.lcap=R.stx.lcap; stx.cgear=R.stx.cgear; stx.flv=R.stx.flv
     own=tuple(sorted(p for p in st.owned if SHOP_BOOST.get(p)))
     ok=np.array([allowed((x,),caps,st) for x in ATOMS],np.uint8)
     bl=[]; wk=[]; wb=[]
+    fr=R.fights(R.acts) if R is not None else ()
     for ai,a in enumerate(CAT):
+        if a.kind=='combat' and a not in fr: continue
         mk=None
         if a.mastery:
             c=caps.get(('mxp',a.id))
@@ -470,7 +472,7 @@ def _ti_blocks(st,Rs,starts,UB,main=()):
                 d=irate(_ichain(g,R.own)); o=v.get(_isize(g)); v[_isize(g)]=d if o is None else {i:min(q,o[i]) for i,q in d.items() if i in o}
         return sorted(v.items(),key=lambda z:z[0])
     for k,R in enumerate(Rs):
-        caps=R.caps(); stx=st.copy(); stx.noshop=True; stx.lcap=R.stx.lcap
+        caps=R.caps(); stx=st.copy(); stx.noshop=True; stx.lcap=R.stx.lcap; stx.cgear=R.stx.cgear; stx.flv=R.stx.flv
         stx.pcap={q[1]:100*min(1,h/poolcap(q[1])) for q,(l,h) in caps.items() if q[0]=='pool' and poolcap(q[1])>0}
         ok=np.array([allowed((x,),caps,st) for x in ATOMS],np.uint8)
         priced=sorted((gprice(g),g) for g in R.B if (gprice(g) or 0)>0); lim={}
@@ -483,8 +485,9 @@ def _ti_blocks(st,Rs,starts,UB,main=()):
                 if g in rel: v[p]=min(v.get(p,INF),rate(_chain(g,R.own)))
             return sorted(v.items())
         wrel=set(); wood=[]
+        fr=R.fights(R.acts)
         for ai,a in enumerate(CAT):
-            if a not in R.acts or a.kind=='agility': continue
+            if a not in R.acts or a.kind=='agility' or a.kind=='combat' and a not in fr: continue
             if a.skill=='melvorD:Woodcutting': wood.append((ai,a)); wrel|=set(GREL[a]); continue
             mk=_mk(a,caps); Ms=[M for M in JUMP.get(a.skill,()) if st.mxp.get(a.id,0)<X(M)] if a.skill in main and a.mastery else []
             ml=[(mk,None)]

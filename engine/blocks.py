@@ -121,10 +121,13 @@ def to_blocks(req,plan,st=None):
             cands=stop_candidates(P,a,r)
             why=[w for d,w in cands if abs(d-dt)<=max(1.0,1e-6*dt)] or [{'type':'time','seconds':dt}]
             if goal_done(req,P.st): why=[{'type':'goal'}]
+            fg=[i for i in fights.worn(a,P.st)] if a.kind=='combat' else []; food=next((i for i,q in r['items'].items() if q<0 and i in CB.FOOD),None) if a.kind=='combat' else None
             P.apply(a,r,dt)
+            made=[i for i,q in r['items'].items() if i in fights.EQ and q>0 and 1-1e-6<=P.st.items.get(i,0)<1+1e-3 and P.st.items.get(i,0)-q*dt<1-1e-6]
+            if made and why[0]['type']=='time': why=[{'type':'item','item':made[0],'qty':1}]
             if goal_done(req,P.st): why=[{'type':'goal'}]
             raw.append({'kind':'do','start_s':t,'dur_s':dt,'skill':a.skill,'action':a.name,'action_id':a.id,
-                        'variant':opt[1],'gear':[g['item'] for g in gs]+[i for i in CB_GLOVES if i.split(':')[1] in opt[1].split('+')],'potion':(opt[4] or {}).get('item'),
+                        'variant':opt[1],'food':food,'gear':fg+[g['item'] for g in gs]+[i for i in CB_GLOVES if i.split(':')[1] in opt[1].split('+')],'potion':(opt[4] or {}).get('item'),
                         'tablets':[f['item'] for f in opt[3]],'until':why})
             t+=dt
     # merge consecutive segments of the same action/gear/potion/tablets
@@ -133,7 +136,7 @@ def to_blocks(req,plan,st=None):
         raw.append({'kind':'sell','start_s':t,'dur_s':0.0,'sell':_sell_until(P,req.gp),'until':[{'type':'goal'}]})
     for b in raw:
         p=blocks[-1] if blocks else None
-        if p and b['kind']=='do' and p['kind']=='do' and all(p[k]==b[k] for k in ('action_id','variant','gear','potion','tablets')):
+        if p and b['kind']=='do' and p['kind']=='do' and all(p[k]==b[k] for k in ('action_id','variant','gear','potion','tablets','food')):
             p['via']=p.get('via',[])+p['until']; p['until']=b['until']; p['dur_s']+=b['dur_s']
         else: blocks.append(b)
     for n,b in enumerate(blocks,1): b['nr']=n
@@ -152,6 +155,9 @@ def cond_text(c):
     if t=='time': return f"nach {c['seconds']/60:.1f} Min."
     return str(c)
 def hms(s): s=int(round(s)); return f"{s//3600}:{s%3600//60:02d}:{s%60:02d}"
+def _act(b):
+    if not b['action_id'].startswith('combat:'): return b['action']
+    m,s=b['action_id'].split(':')[2:]; return f"Kampf gegen {CB.MON[b['action_id'].split(':',1)[1].rsplit(':',1)[0]]['name']} (Stil {s})"
 def render(blocks):
     out=[]
     for b in blocks:
@@ -165,9 +171,11 @@ def render(blocks):
         else:
             extra=[]
             if b['gear']: extra.append("Ausrüstung: "+", ".join(iname(i) for i in b['gear']))
+            if b.get('food'): extra.append("Essen: "+iname(b['food']))
+            elif b['action_id'].startswith('combat:'): extra.append('ohne Essen: nach Kämpfen warten, bis die Lebenspunkte wieder reichen')
             if b['potion']: extra.append("Trank: "+iname(b['potion']))
             if b['tablets']: extra.append("Tablets: "+", ".join(iname(i) for i in b['tablets']))
-            out.append(f"{b['nr']:>3}. [{hms(b['start_s'])}] {sname(b['skill'])}: {b['action']}  bis {' / '.join(cond_text(c) for c in b['until'])}  (Timer {hms(b['dur_s'])})")
+            out.append(f"{b['nr']:>3}. [{hms(b['start_s'])}] {sname(b['skill'])}: {_act(b)}  bis {' / '.join(cond_text(c) for c in b['until'])}  (Timer {hms(b['dur_s'])})")
             for e in extra: out.append("       "+e)
             via=[]
             for c in b.get('via',[]):

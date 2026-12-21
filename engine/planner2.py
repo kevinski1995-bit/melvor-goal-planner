@@ -42,6 +42,7 @@ def _milestones():
             if u.get('type')=='SkillLevel': lv.setdefault(u['skillID'],set()).add(u['level'])
     for sk in list(lv)+list(SKILLS): lv.setdefault(sk,set()).add(99)
     UNLOCKS.update({k:sorted(v) for k,v in lv.items()})
+    for sk,l in fights.EQ_LEVELS.items(): UNLOCKS[sk]=sorted(set(UNLOCKS.get(sk,()))|l)     # equipment
     for sk in CB.CS: lv[sk]=set(range(2,100))      # combat: hit chance / max hit change with every level
     lv['melvorD:Thieving']=set(range(2,100))       # thieving: success chance (until it hits 100 %) and sleight-of-hand doubling grow with every level
     return {k:sorted(v) for k,v in lv.items()}
@@ -87,7 +88,7 @@ def _rare_finds():
             it=ITEMS.get(i,{})
             if it.get('type') not in ('Gem','General','Ore','Miscellaneous') and it.get('itemType')!='Openable' and i!='melvorF:Bobbys_Pocket': out.add(i)
     return out
-KEEP=GEAR_ITEMS|_rare_finds()
+KEEP=GEAR_ITEMS|_rare_finds()|set(fights.EQ)
 def keepq(i,req):
     """pieces never sold: what the goal needs, and always one of every equippable item with a bonus and of every
     rare find (they stay in the bank for later goals -- user rule)"""
@@ -201,6 +202,7 @@ class _Bare:
     """only what _subsets reads; c lists every missing prerequisite, so the cached sums do not depend on it"""
     def __init__(s,st): s.gown=st.gown; s.owned=st.owned
 class Planner:
+    wish=()                       # equipment a play-out works for
     useful=None                   # items (and '$') whose amount matters for a later step; None: all of them
     bigstops=True                 # proof: mastery levels with a bonus of their own are decisions; False: play on through them too
     acts=None; boosts=None        # search: only these actions / purchases can matter (reach.relevant)
@@ -486,7 +488,7 @@ class Planner:
             if nxt: dt=min(dt,max(1.0,(nxt*pc-st.pool.get(a.skill,0))/r['pool']+1e-6))
         # item milestone: stop when a gear/requirement item (e.g. Ancient Ring of Skills from Fishing) reaches 1 piece
         for i,q in r['items'].items():
-            if q>0 and i in GEAR_ITEMS and st.items.get(i,0)<1-1e-9:
+            if q>0 and (i in GEAR_ITEMS or i in s.wish) and st.items.get(i,0)<1-1e-9:
                 dt=min(dt,max(1.0,(1-st.items.get(i,0))/q+1e-6))
         # money milestone: stop when GP + sellable stock first covers the price of another purchase
         fr=r.get('gp',0)+sum(q*sells(i) for i,q in r['items'].items() if q>0 and i!='ANY_ITEM' and st.items.get(i,0)>=keepq(i,s.req)-1e-9)
