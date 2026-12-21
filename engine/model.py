@@ -33,13 +33,8 @@ def _unlimited():
     if bad: raise ValueError(f'settings.json: unknown item in unlimited_items: {bad}')
     return u
 UNLIMITED=_unlimited()
-# TEMPORARY, until combat is planned (then make the default []): second ingredients of the first potions that come from combat or
-# Farming. Only Herblore gets them for nothing, else free chicken would also be free Cooking XP and money.
-UNLIMITED_HERBLORE=set(SETTINGS.get('unlimited_in_herblore',['melvorD:Potato_Seed','melvorD:Bones','melvorD:Raw_Chicken','melvorD:Raw_Beef','melvorF:Goo']))
-if any(i not in ITEMS for i in UNLIMITED_HERBLORE): raise ValueError('settings.json: unknown item in unlimited_in_herblore')
 for _a in ACTIONS:
-    _u=UNLIMITED|UNLIMITED_HERBLORE if _a.skill=='melvorD:Herblore' else UNLIMITED
-    if any(i in _u for i in _a.inputs): _a.inputs={i:q for i,q in _a.inputs.items() if i not in _u}
+    if any(i in UNLIMITED for i in _a.inputs): _a.inputs={i:q for i,q in _a.inputs.items() if i not in UNLIMITED}
 def net(r):
     """rates of an action plus the background inflow (the action's own dict stays untouched)"""
     if not INFLOW and not INFLOW_GP: return r
