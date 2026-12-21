@@ -338,21 +338,41 @@ def lp(req,st,caps,UB=None):
     cost=np.zeros(nv); kinds=np.concatenate([b.id[0] for b in bl])[keep]; cost[:n]=kinds==ACT_
     thr=_buf('out_thr',2*nthr).reshape(-1,2)
     return cost,A,rhs,(thr,ir,ni,gr),(bl,off,keep,n)
+try:
+    from scipy.optimize._highspy import _core as _hc
+except ImportError: _hc=None
+def _highs(cost,A,b):
+    """min cost*x, A x <= b, x >= 0 with HiGHS directly. Presolve and scaling cost far more than they
+    save on these LPs (23 instead of 114 ms); anything but 'optimal' is decided by plain linprog.
+    returns status (linprog codes), objective, x, row prices >= 0"""
+    if _hc is not None:
+        try:
+            A=A.tocsc(); m,k=A.shape; lp=_hc.HighsLp(); lp.num_col_=k; lp.num_row_=m; lp.col_cost_=cost
+            lp.col_lower_=np.zeros(k); lp.col_upper_=np.full(k,np.inf); lp.row_lower_=np.full(m,-np.inf); lp.row_upper_=b
+            M=lp.a_matrix_; M.num_col_=k; M.num_row_=m; M.format_=_hc.MatrixFormat.kColwise; M.start_=A.indptr; M.index_=A.indices; M.value_=A.data
+            h=_hc._Highs()
+            for o,v in (('output_flag',False),('presolve','off'),('simplex_scale_strategy',0)): h.setOptionValue(o,v)
+            h.passModel(lp); h.run()
+            if h.getModelStatus()==_hc.HighsModelStatus.kOptimal:
+                so=h.getSolution(); return 0,h.getInfo().objective_function_value,np.array(so.col_value),-np.array(so.row_dual)
+        except (AttributeError,TypeError): pass       # other scipy version
+    res=linprog(cost,A_ub=A,b_ub=b,bounds=(0,None),method='highs')
+    return (0,res.fun,res.x,-res.ineqlin.marginals) if res.status==0 else (res.status,None,None,None)
 def solve_fast(req,st,node=None,UB=None):
     node=node or ({},frozenset(),frozenset())
     if not supported(req,node): return bound3.solve(req,st,node,UB)
     cost,A,b,(thr,ir,ni,gr),(bl,off,keep,n)=lp(req,st,node[0],UB)
-    res=linprog(cost,A_ub=A,b_ub=b,bounds=(0,None),method='highs')
-    out={'status':res.status,'LB_h':res.fun/3600 if res.status==0 else None,'ncol':n,'nrow':len(b)}
-    if res.status!=0: return out
-    mg=-res.ineqlin.marginals; D={}
+    status,fun,x,mg=_highs(cost,A,b)
+    out={'status':status,'LB_h':fun/3600 if status==0 else None,'ncol':n,'nrow':len(b)}
+    if status!=0: return out
+    D={}
     for i in np.nonzero(np.abs(mg[:gr+1])>1e-12)[0]:
         if i<ir: D[('thr',KEYS[int(thr[i,0])],float(thr[i,1]))]=float(mg[i])
         elif i<gr: D[('item',_T.items[i-ir])]=float(mg[i])
         else: D[('gp',)]=float(mg[i])
     out['duals']=D; fb={}
-    for j in np.nonzero((res.x[:n]>1)&(cost[:n]>0))[0]:
+    for j in np.nonzero((x[:n]>1)&(cost[:n]>0))[0]:
         g=int(keep[j]); q=int(np.searchsorted(off,g,'right'))-1; a=bl[q].acts[g-off[q]]
-        for z in GREL.get(a,()): fb[z]=fb.get(z,0)+float(res.x[j])
+        for z in GREL.get(a,()): fb[z]=fb.get(z,0)+float(x[j])
     out['freeboosts']=fb
     return out

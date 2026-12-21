@@ -3,7 +3,8 @@ usage: t_fast.py goal seed [states]"""
 import sys, random, time
 import bound3, search
 from search import *
-from fast import solve_fast
+from fast import solve_fast, lp, _highs
+import copy, psearch
 from t_search import G
 if __name__=='__main__':
     goal=sys.argv[1]; rnd=random.Random(int(sys.argv[2])); N=int(sys.argv[3]) if len(sys.argv)>3 else 6
@@ -33,12 +34,15 @@ if __name__=='__main__':
                 if m: break
             if m: n=m
         if n.t>=S.UB*0.9 or goal_done(r,n.st): n=start(); continue
-        rem=S.UB-n.t; caps=reach_caps(n.st,rem); node=(caps,frozenset(),frozenset())
+        rem=S.UB-n.t; full=dict(search._XPIDX); caps=reach_caps(n.st,rem); psearch.compress_xpidx(); samecaps=reach_caps(n.st,rem)==caps; search._XPIDX.update(full); node=(caps,frozenset(),frozenset())
         ub=rnd.choice((rem,rem,rem/3600))            # search passes seconds; also test the hour-scale cuts
         bound3.RCACHE.clear()                        # bound3 drops bonfire columns on a cache hit
         t=time.perf_counter(); a=bound3.solve(r,n.st,node,ub); t1=time.perf_counter(); b=solve_fast(r,n.st,node,ub); t2=time.perf_counter()
         c=solve_fast(r,n.st,node,ub); t3=time.perf_counter(); tr+=t1-t; tf+=t3-t2; done+=1
         same=a['status']==b['status']==c['status'] and (a['status']!=0 or abs(a['LB_h']-b['LB_h'])<=1e-7*max(1e-6,a['LB_h'])) and a.get('ncol',b['ncol'])==b['ncol']
+        if same and b['status']==0:                  # row prices certify the bound: b*y = optimum, no negative reduced cost
+            co,A,rh,_,_=lp(r,n.st,caps,ub); _,fu,_,y=_highs(co,A,rh)
+            same=samecaps and abs(-(rh@y)-fu)<=1e-6*max(1,abs(fu)) and y.min()>-1e-6 and (co+A.T@y).min()>-1e-6
         bad+=not same
         print('ok ' if same else 'BAD',goal,f't={n.t:.0f}s',a['status'],b['status'],a['LB_h'],b['LB_h'],'cols',a.get('ncol'),b['ncol'],f'{t1-t:.2f}s {t2-t1:.2f}s {t3-t2:.3f}s',flush=True)
         if rnd.random()<0.5: n=start()

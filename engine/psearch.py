@@ -18,9 +18,16 @@ from fast import solve_fast
 def pack(st): return zlib.compress(pickle.dumps(st,5),1)
 def unpack(b): return pickle.loads(zlib.decompress(b))
 _S=None; _CUT='s'
+def compress_xpidx():
+    """keep one entry per level in the rate table of reach_xp (same answers, short lists)"""
+    for sk,(lv,pm) in list(search._XPIDX.items()):
+        d=dict(zip(lv,pm)); search._XPIDX[sk]=(list(d),list(d.values()))
 def _winit(req,maxr,xpidx,cuts):
     global _S,_CUT
-    search._init(req,maxr,xpidx); _S=Search(req); _S.pool=None; _CUT=cuts
+    if os.name=='nt':                      # use every core, but let the desktop go first
+        import ctypes; k=ctypes.WinDLL('kernel32'); k.GetCurrentProcess.restype=ctypes.c_void_p
+        k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()),0x4000)
+    search._init(req,maxr,xpidx); compress_xpidx(); _S=Search(req); _S.pool=None; _CUT=cuts
 def lp_bound(req,st,Trem,cuts):
     caps=reach_caps(st,Trem)
     return solve_fast(req,st,(caps,frozenset(),frozenset()),(Trem/3600 if cuts=='h' else Trem) if Trem<INF else None)
