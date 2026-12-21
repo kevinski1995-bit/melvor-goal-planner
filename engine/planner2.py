@@ -65,9 +65,13 @@ def gprice(g):
     return b.get('gp',0) or None
 GEAR_ITEMS={g['item'] for g in GEAR}
 GPRICES=sorted({x for x in (gprice(g) for g in GLOBAL if GLOBAL[g]['kind']!='pet') if x})
+def keepq(i,req):
+    """pieces never sold: what the goal needs, and always one of every equippable item with a bonus
+    (rare finds like Ancient Ring of Skills stay in the bank for later goals -- user rule)"""
+    return max(req.items.get(i,0),1.0 if i in GEAR_ITEMS else 0.0)
 def funds(st,req):
-    """GP on hand plus the sale value of stock the goal does not need"""
-    return st.gp+sum(max(0.0,q-req.items.get(i,0))*sells(i) for i,q in st.items.items() if q>0)
+    """GP on hand plus the sale value of stock that may be sold"""
+    return st.gp+sum(max(0.0,q-keepq(i,req))*sells(i) for i,q in st.items.items() if q>0)
 class Planner:
     def __init__(s,req,st=None,node=None,chunk=900,resolve_every=3*3600,log=False):
         s.req=req; s.st=(st or State()).copy(); s.node=node or ({},frozenset(),frozenset())
@@ -239,7 +243,7 @@ class Planner:
         # stuck with LP rest ~0: the LP counts sellable stock as GP -> sell everything the goal does not need
         st=s.st; done=False
         for i,q in list(st.items.items()):
-            keep=s.req.items.get(i,0)
+            keep=keepq(i,s.req)
             if q-keep>1e-9 and sells(i)>0:
                 x=q-keep; st.items[i]-=x; st.gp+=x*sells(i); s.plan.append((s.t,'sell',i,x)); done=True
         return done
