@@ -29,3 +29,17 @@ Speed: about 0.2 s per simulated game hour.
 - Incoming damage: melee within ~12 %, ranged/magic off by up to 57 %. Food eaten differs
   from damage taken (regeneration, auto-eat threshold/efficiency, overheal), up to +40 %.
   => food per hour should come from the engine, not from the analytic model.
+
+## Rate table (`table/combat_rates.jsonl`, built by `table.py`)
+One JSON object per line: monster, style, levels (all combat skills equal, Hitpoints max(10, L)),
+equipment (item IDs), spell, food (Shrimp), purchases (Auto Eat Tier I), hours simulated (5),
+killsPerHour, xpPerHour per skill, damageInPerHour (before regeneration), foodHealPerHour
+(HP actually restored by eating), regenPerHour, foodPerHour, deathsPerHour (combat continues
+after a death in the simulation; in the game a death stops combat and loses an item, so rows
+with deaths > 0 are not usable plans), gpPerHour, lootPerHour, player stats.
+Grid: levels 1,5,10,...,40; monsters Plant, Chicken, Cow, Golbin, JuniorFarmer, Skeleton,
+FrozenArcher, GooMonster; melee bronze/iron/steel (Stab sword, Slash/Block scimitar, full set
+with shield), ranged normal/oak/willow shortbow with matching arrows and leather (Accurate,
+Rapid, Longrange), magic Staff of Air + green/blue wizard set with the best strike/bolt spell.
+Sets whose equip requirements are not met are skipped. Env: LEVELS, HOURS, NPROC.
+Rare state errors in long runs are retried (up to 3 times).

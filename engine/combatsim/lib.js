@@ -31,7 +31,7 @@ var __sim=function(cfg){
   C.selectMonster(m,area); var __selOK=!!C.selectedMonster;
   const __lu=new Map(); for(const s of game.skills.allObjects){__lu.set(s,s.levelUp); s.levelUp=function(){};}
   const N=cfg.ticks||360000; let err=null;
-  try{for(let i=0;i<N;i++){game.tick(); if(!C.isActive){C.selectMonster(m,area);} }}catch(e){err=e.message+' @ '+e.stack.split('\n')[1].trim();}
+  try{for(let i=0;i<N;i++){game.tick(); if(!C.isActive){C.selectMonster(m,area);} }}catch(e){err=e.message+' @ '+e.stack.split('\n').slice(1,7).map(s=>s.trim()).join(' < ');}
   for(const [s,f] of __lu) s.levelUp=f;
   P.damage=oD;P.heal=oH;P.eatFood=oEat;
   C.onEnemyDeath=oE;C.onPlayerDeath=oP;C.loot.add=oL;
