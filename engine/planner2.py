@@ -55,6 +55,18 @@ def _mastery_milestones(skill):
     return sorted(out)
 MMILE={}
 POOL_TH=(0.10,0.25,0.50,0.95)
+def gprice(g):
+    """GP price of a global boost (incl. predecessors not yet relevant), None if it needs non-GP currency"""
+    b=GLOBAL[g]
+    if b['kind']=='shop':
+        p=SHOP[b['pid']]; cur_=p['cost'].get('currencies',[])
+        if any(c['type']!='Fixed' or c['currency']!='melvorD:GP' for c in cur_): return None
+        return sum(c['cost'] for c in cur_)
+    return b.get('gp',0) or None
+GPRICES=sorted({x for x in (gprice(g) for g in GLOBAL if GLOBAL[g]['kind']!='pet') if x})
+def funds(st,req):
+    """GP on hand plus the sale value of stock the goal does not need"""
+    return st.gp+sum(max(0.0,q-req.items.get(i,0))*sells(i) for i,q in st.items.items() if q>0)
 class Planner:
     def __init__(s,req,st=None,node=None,chunk=900,resolve_every=3*3600,log=False):
         s.req=req; s.st=(st or State()).copy(); s.node=node or ({},frozenset(),frozenset())
@@ -305,6 +317,11 @@ class Planner:
             pc=poolcap(a.skill); f=st.pool.get(a.skill,0)/pc
             nxt=next((t for t in POOL_TH if t>f+1e-9),None)
             if nxt: dt=min(dt,max(1.0,(nxt*pc-st.pool.get(a.skill,0))/r['pool']+1e-6))
+        # money milestone: stop when GP + sellable stock first covers the price of another purchase
+        fr=r.get('gp',0)+sum(q*sells(i) for i,q in r['items'].items() if q>0 and i!='ANY_ITEM')
+        if fr>0:
+            f0=funds(st,s.req); nxt=next((p for p in GPRICES if p>f0+1e-6),None)
+            if nxt: dt=min(dt,max(1.0,(nxt-f0)/fr+1e-6))
         for sk,x in [(a.skill,r['xp'])]+list(r['xp2'].items()):
             if x>0:
                 tgt=s.aug.xp.get(sk)
