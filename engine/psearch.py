@@ -1,0 +1,84 @@
+"""Asynchronous parallel version of search.Search (same decisions, same bound, same pruning).
+
+search.py expands one node, then waits for its few children; most workers idle. Here every free
+worker immediately gets the most promising open state. A worker evaluates the LP *and* generates
+the children, states travel as compressed bytes, the main process only keeps the queue.
+Proven lower bound = min f over open and in-flight nodes; nothing is dropped except nodes with
+f >= best plan and states already reached no later.
+
+cuts='s' passes the remaining time to the LP exactly like search.py does (in seconds, although
+bound3.solve reads hours, so its time cuts stay loose but valid); cuts='h' passes hours. No gain
+from 'h' was measurable on wc20."""
+import heapq, time, itertools, pickle, zlib, hashlib, os, multiprocessing as mp
+from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
+import search
+from search import *
+from fast import solve_fast
+
+def pack(st): return zlib.compress(pickle.dumps(st,5),1)
+def unpack(b): return pickle.loads(zlib.decompress(b))
+_S=None; _CUT='s'
+def _winit(req,maxr,xpidx,cuts):
+    global _S,_CUT
+    search._init(req,maxr,xpidx); _S=Search(req); _S.pool=None; _CUT=cuts
+def lp_bound(req,st,Trem,cuts):
+    caps=reach_caps(st,Trem)
+    return solve_fast(req,st,(caps,frozenset(),frozenset()),(Trem/3600 if cuts=='h' else Trem) if Trem<INF else None)
+def _work(blob,t,f,UB):
+    """LP of one state and, unless pruned, its children: (h, [(t, key, step, goal reached, state)], times)"""
+    t0=time.perf_counter(); st=unpack(blob); o=lp_bound(_S.req,st,UB-t,_CUT); t1=time.perf_counter()
+    if o['status']==2: return INF,[],(t1-t0,0)          # infeasible: no plan faster than UB from here
+    h=o['LB_h']*3600 if o['status']==0 else 0.0         # solver trouble is no proof: keep the node
+    if max(f,t+h)>=UB: return h,[],(t1-t0,0)
+    n=Node(t,st,[],0.0); n.lp=o; out=[]
+    for kid in _S.gen_kids(n):
+        c=_S.make_child(n,kid)
+        if c is None: continue
+        k=hashlib.blake2b(repr(skey(c.st)).encode(),digest_size=16).digest()
+        out.append((c.t,k,c.plan[-1],goal_done(_S.req,c.st),pack(c.st)))
+    return h,out,(t1-t0,time.perf_counter()-t1)
+
+class PNode:
+    __slots__=('t','blob','parent','step','kids','key')
+    def __init__(s,t,blob,parent,step,key): s.t=t; s.blob=blob; s.parent=parent; s.step=step; s.kids=None; s.key=key
+def path(n):
+    out=[]
+    while n is not None and n.step is not None: out.append(n.step); n=n.parent
+    return out[::-1]
+
+def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None):
+    t0=time.time(); best=plan; cnt=itertools.count(); S=Search(req); root=root or S.root_st
+    maxr=max_rates(bound3.solve(req,root)['cols'])
+    ex=ProcessPoolExecutor(workers,mp_context=mp.get_context('spawn'),initializer=_winit,initargs=(req,maxr,dict(search._XPIDX),cuts))
+    heap=[(0.0,0.0,next(cnt),PNode(0.0,pack(root),None,None,b''))]; fly={}; seen={}; LB=0.0
+    nlp=nexp=0; tl=tg=0.0; last=time.time(); done=False; goal=None
+    def lower(): return min([heap[0][0] if heap else INF]+[f for _,f in fly.values()])
+    try:
+        while time.time()-t0<tlimit:
+            while heap and len(fly)<2*workers:
+                f,_,_,n=heapq.heappop(heap)
+                if f>=UB-1e-6: heap.clear(); break
+                if n.kids is not None:
+                    nexp+=1
+                    for t,k,step,g,blob in n.kids:
+                        c=PNode(t,blob,n,step,k)
+                        if g:
+                            if t<UB:
+                                UB=t; goal=c; best=path(c)
+                                if log: print(f"  plan {UB/3600:.4f} h  LB {LB/3600:.4f} h",flush=True)
+                        elif max(f,t)<UB and seen.get(k,INF)>t: heapq.heappush(heap,(max(f,t),-t,next(cnt),c))
+                    n.kids=(); continue
+                if seen.get(n.key,INF)<=n.t: continue      # same state reached no later before
+                seen[n.key]=n.t; fly[ex.submit(_work,n.blob,n.t,f,UB)]=(n,f); n.blob=None
+            if not fly and not heap: LB=UB; done=True; break
+            LB=max(LB,min(lower(),UB))
+            for fu in wait(fly,timeout=1,return_when=FIRST_COMPLETED)[0]:
+                n,f=fly.pop(fu); h,kids,(a,b)=fu.result(); nlp+=1; tl+=a; tg+=b
+                f=max(f,n.t+h)
+                if f<UB and kids: n.kids=kids; heapq.heappush(heap,(f,-n.t,next(cnt),n))
+            if log and time.time()-last>report:
+                last=time.time()
+                print(f"  [{last-t0:.0f}s] LB {LB/3600:.4f} h  UB {UB/3600:.4f} h  open {len(heap)}  expanded {nexp}  LPs {nlp}  ({nlp/(last-t0):.0f}/s, LP {1000*tl/max(nlp,1):.0f} ms, children {1000*tg/max(nlp,1):.0f} ms)",flush=True)
+    finally:
+        ex.shutdown(wait=True,cancel_futures=True)      # running LPs finish (well under a second)
+    return {'UB_h':UB/3600,'LB_h':LB/3600,'gap':(UB-LB)/UB if UB<INF else None,'proved':done,'plan':best,'expanded':nexp,'lps':nlp,'secs':time.time()-t0}

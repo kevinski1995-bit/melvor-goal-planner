@@ -13,3 +13,13 @@ Fastest path to any Melvor Idle goal (mean-value model), base game 1.3.1.
     python engine/t_search.py wc20 1800 28     # goal, seconds, worker processes
 
 Goals in `engine/t_search.py`: wc20, wc40, fish60, thiev50, agi30, att30, gp1m, dragonaxe.
+
+## Fast search (C core, all cores busy)
+
+    pip install -r requirements.txt
+    python engine/build_native.py              # compiles fast.c once, no other compiler needed
+    python engine/t_psearch.py wc20 600 24     # goal, seconds, worker processes
+
+* `engine/fast.c`, `engine/fast.py`: same LP as `bound3.solve`, assembled natively from cached column blocks
+* `engine/psearch.py`: asynchronous parallel A*, same decisions and pruning as `search.py`
+* `python engine/t_fast.py wc40 1 8`: checks the fast bound against `bound3.solve` on random states
