@@ -1,0 +1,194 @@
+{
+ "goal": "wc10",
+ "seconds": 331.61727377727266,
+ "replay_ok": true,
+ "stages": [
+  [
+   0.05,
+   8.8,
+   0.09211590938257574,
+   0.09135833333333335,
+   0.09135833333333335
+  ],
+  [
+   0.02,
+   8.8,
+   0.09211590938257574,
+   0.09135833333333335,
+   0.09135833333333335
+  ],
+  [
+   0.01,
+   8.8,
+   0.09211590938257574,
+   0.09135833333333335,
+   0.09135833333333335
+  ],
+  [
+   0.0,
+   24.1,
+   0.09211590938257574,
+   0.09211590938257574,
+   0.09135833333333335
+  ]
+ ],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 54.545455545454544,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 13.105315545454538
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "buy",
+   "start_s": 54.545455545454544,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Axe",
+   "sell": [
+    [
+     "melvorD:Normal_Logs",
+     18.181818515151512
+    ],
+    [
+     "melvorD:Bird_Nest",
+     0.09090909095670996
+    ]
+   ],
+   "ok": true,
+   "nr": 2
+  },
+  {
+   "kind": "do",
+   "start_s": 54.545455545454544,
+   "dur_s": 277.0718182318181,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 6.942703686363625
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    },
+    {
+     "type": "funds",
+     "gp": 250
+    },
+    {
+     "type": "funds",
+     "gp": 250
+    },
+    {
+     "type": "time",
+     "seconds": 13.813380000000002
+    }
+   ],
+   "nr": 3
+  }
+ ]
+}

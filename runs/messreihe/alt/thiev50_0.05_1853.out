@@ -1,0 +1,13 @@
+start 18:45:57 time limit 0:15:00 latest end 19:00
+  play-out below 1.965 h: none
+  play-out below 2.948 h: none
+  play-out below 4.421 h: none
+  play-out below 6.632 h: none
+  play-out below 9.948 h: plan 7.5422 h
+start plan 7.5422 h after 188 s
+phase plan
+  [64s, max 0:06:26 left] LB 5.0274 h  UB 7.5422 h  open 52  expanded 12  LPs 61  (1/s, LP 8898 ms, children 21 ms)
+  plan 7.2651 h  LB 5.0277 h  (played on from 0.00 h)
+  [124s, max 0:05:25 left] LB 5.0280 h  UB 7.2651 h  open 183  expanded 25  LPs 152  (1/s, LP 9437 ms, children 39 ms)
+  [184s, max 0:04:25 left] LB 5.0290 h  UB 7.2651 h  open 260  expanded 31  LPs 234  (1/s, LP 10296 ms, children 52 ms)
+  [245s, max 0:03:24 left] LB 5.0308 h  UB 7.2651 h  open 369  expanded 39  LPs 328  (1/s, LP 10234 ms, children 65 ms)

@@ -1,0 +1,45 @@
+start 17:51:09 time limit 0:05:00 latest end 17:56
+  play-out below 0.086 h: none
+  play-out below 0.129 h: none
+  play-out below 0.193 h: none
+  play-out below 0.290 h: none
+  play-out below 0.435 h: plan 0.3172 h
+start plan 0.3172 h after 16 s
+phase plan
+  STAGE 5.0% after 0:00:06: plan 0.3172 h, proven at most 1.67% slower than the best possible (start bound alone 1.67%)
+  STAGE 2.0% after 0:00:06: plan 0.3172 h, proven at most 1.67% slower than the best possible (start bound alone 1.67%)
+PHASE plan {'UB_h': 0.3171550040833193, 'LB_h': 0.3171550040833193, 'gap': 0.0, 'proven_h': 0.3119566825120173, 'root_h': 0.3119566825120173, 'eps': 0.0, 'dominated': 0, 'rollouts': 12, 'proved': True, 'expanded': 54, 'lps': 77, 'secs': 15.509266138076782}
+phase proof
+  STAGE 1.0% after 0:00:37: plan 0.3172 h, proven at most 0.96% slower than the best possible (start bound alone 1.67%)
+  [63s, max 0:03:41 left] LB 0.3161 h  UB 0.3172 h  open 1255  expanded 1035  LPs 1839  (29/s, LP 406 ms, children 9 ms)
+  [123s, max 0:02:41 left] LB 0.3167 h  UB 0.3172 h  open 1732  expanded 2577  LPs 4616  (38/s, LP 386 ms, children 8 ms)
+  [183s, max 0:01:41 left] LB 0.3170 h  UB 0.3172 h  open 913  expanded 4116  LPs 7437  (41/s, LP 382 ms, children 8 ms)
+  STAGE 0.0% after 0:03:43: plan 0.3172 h, proven at most 0.00% slower than the best possible (start bound alone 1.67%)
+PHASE proof {'UB_h': 0.3171550040833193, 'LB_h': 0.3171550040833193, 'gap': 0.0, 'proven_h': 0.3171550040833193, 'root_h': 0.3119566825120173, 'eps': 0.0, 'dominated': 0, 'rollouts': 622, 'proved': True, 'expanded': 4741, 'lps': 8601, 'secs': 209.66045093536377}
+RESULT {'UB_h': 0.3171550040833193, 'LB_h': 0.3171550040833193, 'gap': 0.0, 'proven_h': 0.3171550040833193, 'root_h': 0.3119566825120173, 'eps': 0.0, 'dominated': 0, 'rollouts': 622, 'proved': True, 'expanded': 4741, 'lps': 8601, 'secs': 209.66045093536377}
+(0.0, 'do', 'melvorD:Normal ', 54.54545554545455)
+(54.54545554545455, 'buy', 'shop:melvorD:Iron_Axe')
+(54.54545554545455, 'do', 'melvorD:Normal ', 62.63628749999999)
+(117.18174304545454, 'do', 'melvorD:Normal ', 41.00007618636366)
+(158.1818192318182, 'do', 'melvorD:Normal ', 62.63628749999999)
+(220.81810673181818, 'do', 'melvorD:Normal ', 62.63628749999999)
+(283.4543942318182, 'do', 'melvorD:Normal ', 30.1819704545455)
+(313.63636468636366, 'do', 'melvorD:Normal ', 17.98090909090908)
+(331.61727377727277, 'do', 'melvorD:Oak ', 62.63628749999999)
+(394.25356127727275, 'do', 'melvorD:Oak ', 62.63628749999999)
+(456.88984877727273, 'do', 'melvorD:Oak ', 62.63628749999999)
+(519.5261362772727, 'do', 'melvorD:Oak ', 62.63628749999999)
+(582.1624237772727, 'do', 'melvorD:Oak ', 21.16892453086421)
+(603.331348308137, 'buy', 'shop:melvorD:Steel_Axe')
+(603.331348308137, 'do', 'melvorD:Oak ', 53.333333385964956)
+(656.6646816941019, 'do', 'melvorD:Oak ', 62.63628749999999)
+(719.3009691941019, 'do', 'melvorD:Oak ', 17.363712500000002)
+(736.6646816941019, 'do', 'melvorD:Oak ', 62.63628749999999)
+(799.3009691941019, 'do', 'melvorD:Oak ', 62.63628749999999)
+(861.9372566941018, 'do', 'melvorD:Oak ', 62.63628749999999)
+(924.5735441941018, 'do', 'melvorD:Oak ', 62.63628749999999)
+(987.2098316941018, 'do', 'melvorD:Oak ', 55.35362807875832)
+(1042.5634597728601, 'do', 'melvorD:Oak ', 62.63628749999999)
+(1105.1997472728601, 'do', 'melvorD:Oak ', 36.55826742708947)
+BLOCKS 6 replay ok
+exit 0 

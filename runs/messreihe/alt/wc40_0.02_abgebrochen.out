@@ -1,0 +1,14 @@
+start 15:57:27 time limit 0:30:00 latest end 16:27
+planner UB 2.3342407411237507
+phase plan
+  plan 2.0678 h  LB 1.9569 h
+  plan 2.0255 h  LB 1.9605 h
+  STAGE 5.0% after 0:00:54: plan 2.0255 h, proven at most 3.64% slower than the best possible
+  [63s, max 0:13:57 left] LB 1.9641 h  UB 2.0255 h  open 2364  expanded 659  LPs 1477  (23/s, LP 581 ms, children 11 ms)
+  [123s, max 0:12:57 left] LB 1.9743 h  UB 2.0255 h  open 5176  expanded 2408  LPs 4100  (33/s, LP 496 ms, children 9 ms)
+  [183s, max 0:11:57 left] LB 1.9771 h  UB 2.0255 h  open 7442  expanded 4262  LPs 6801  (37/s, LP 472 ms, children 9 ms)
+  [243s, max 0:10:57 left] LB 1.9784 h  UB 2.0255 h  open 9718  expanded 6236  LPs 9533  (39/s, LP 460 ms, children 9 ms)
+  [303s, max 0:09:57 left] LB 1.9793 h  UB 2.0255 h  open 11981  expanded 8252  LPs 12334  (41/s, LP 451 ms, children 9 ms)
+  [363s, max 0:08:57 left] LB 1.9800 h  UB 2.0255 h  open 14145  expanded 10216  LPs 15052  (41/s, LP 447 ms, children 9 ms)
+  [423s, max 0:07:56 left] LB 1.9806 h  UB 2.0255 h  open 16357  expanded 12315  LPs 17918  (42/s, LP 441 ms, children 9 ms)
+  [483s, max 0:06:56 left] LB 1.9811 h  UB 2.0255 h  open 18304  expanded 14432  LPs 20840  (43/s, LP 436 ms, children 9 ms)

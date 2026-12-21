@@ -1,0 +1,356 @@
+{
+ "goal": "wc40",
+ "seconds": 7157.915872318055,
+ "replay_ok": true,
+ "stages": [
+  [
+   0.05,
+   7.7,
+   1.9885606110482714,
+   1.9583250797747949
+  ],
+  [
+   0.02,
+   7.7,
+   1.9885606110482714,
+   1.9583250797747949
+  ],
+  [
+   0.01,
+   336.0,
+   1.988309964532793,
+   1.9686237272601912
+  ]
+ ],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 5.54489429277153,
+   "skill": "melvorD:Thieving",
+   "action": "MAN",
+   "action_id": "melvorF:MAN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 50
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "buy",
+   "start_s": 5.54489429277153,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Axe",
+   "sell": [
+    [
+     "melvorF:Bobbys_Pocket",
+     0.004940418188918552
+    ]
+   ],
+   "ok": true,
+   "nr": 2
+  },
+  {
+   "kind": "do",
+   "start_s": 5.54489429277153,
+   "dur_s": 328.890001,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Woodcutting",
+     "level": 10
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 103.63635529115551
+    },
+    {
+     "type": "time",
+     "seconds": 155.45454545454544
+    }
+   ],
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 334.4348952927715,
+   "dur_s": 243.56592130630673,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 243.56592130630673
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "buy",
+   "start_s": 578.0008165990782,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Steel_Axe",
+   "sell": [
+    [
+     "melvorF:Bobbys_Pocket",
+     1.2543265211217847e-09
+    ],
+    [
+     "melvorD:Normal_Logs",
+     115.40000035087719
+    ],
+    [
+     "melvorD:Bird_Nest",
+     0.8974814771574211
+    ],
+    [
+     "melvorD:Oak_Logs",
+     64.09629472634387
+    ]
+   ],
+   "ok": true,
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 578.0008165990782,
+   "dur_s": 1309.1558458546685,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 652.7921643450009
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 53.333333385964856
+    },
+    {
+     "type": "time",
+     "seconds": 79.99999999999999
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Woodcutting",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Oak",
+     "level": 10
+    }
+   ],
+   "nr": 6
+  },
+  {
+   "kind": "buy",
+   "start_s": 1887.1566624537468,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Black_Axe",
+   "sell": [
+    [
+     "melvorD:Bird_Nest",
+     1.8182720081314843
+    ],
+    [
+     "melvorD:Oak_Logs",
+     372.7209594307961
+    ]
+   ],
+   "ok": true,
+   "nr": 7
+  },
+  {
+   "kind": "do",
+   "start_s": 1887.1566624537468,
+   "dur_s": 61.594298067871975,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Woodcutting",
+     "level": 25
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Oak",
+     "level": 20
+    },
+    {
+     "type": "funds",
+     "gp": 100
+    }
+   ],
+   "nr": 8
+  },
+  {
+   "kind": "do",
+   "start_s": 1948.7509605216187,
+   "dur_s": 2813.5000001477274,
+   "skill": "melvorD:Woodcutting",
+   "action": "Willow",
+   "action_id": "melvorD:Willow",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Woodcutting",
+     "level": 35
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 44.0465862769173
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Woodcutting",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Willow",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Willow",
+     "level": 20
+    }
+   ],
+   "nr": 9
+  },
+  {
+   "kind": "do",
+   "start_s": 4762.250960669346,
+   "dur_s": 421.34349510804833,
+   "skill": "melvorD:Woodcutting",
+   "action": "Teak",
+   "action_id": "melvorD:Teak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 421.34349510804833
+    }
+   ],
+   "nr": 10
+  },
+  {
+   "kind": "buy",
+   "start_s": 5183.594455777394,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Mithril_Axe",
+   "sell": [
+    [
+     "melvorD:Bird_Nest",
+     3.8136617082226754
+    ],
+    [
+     "melvorD:Oak_Logs",
+     19.304239809482443
+    ],
+    [
+     "melvorD:Willow_Logs",
+     691.636977553809
+    ],
+    [
+     "melvorD:Teak_Logs",
+     82.61637137757818
+    ]
+   ],
+   "ok": true,
+   "nr": 11
+  },
+  {
+   "kind": "do",
+   "start_s": 5183.594455777394,
+   "dur_s": 1974.3214165406616,
+   "skill": "melvorD:Woodcutting",
+   "action": "Teak",
+   "action_id": "melvorD:Teak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 22.068965576065278
+    },
+    {
+     "type": "funds",
+     "gp": 250
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Teak",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Teak",
+     "level": 20
+    },
+    {
+     "type": "item",
+     "item": "melvorD:Gold_Topaz_Ring",
+     "qty": 1
+    }
+   ],
+   "nr": 12
+  }
+ ]
+}

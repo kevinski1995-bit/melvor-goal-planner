@@ -1,0 +1,90 @@
+start 21:13:39 time limit 0:05:00 latest end 21:18
+  play-out below 0.556 h: none after 36 s
+  play-out plan 0.7418 h (limit 3.47 h) after 37 s
+  play-out plan 0.6280 h (limit 0.63 h) after 46 s
+  play-out plan 0.6066 h (limit 0.82 h) after 46 s
+  play-out plan 0.6038 h (limit 0.94 h) after 47 s
+  play-out below 0.473 h: none after 73 s
+  play-out below 0.495 h: none after 73 s
+  play-out below 0.488 h: none after 73 s
+  play-out below 0.502 h: none after 73 s
+  play-out below 0.510 h: none after 73 s
+  play-out below 0.466 h: none after 73 s
+  play-out below 0.481 h: none after 73 s
+  play-out below 0.517 h: none after 73 s
+  play-out below 0.524 h: none after 73 s
+  play-out below 0.539 h: none after 75 s
+  play-out below 0.531 h: none after 75 s
+  play-out below 0.546 h: none after 75 s
+  play-out below 0.553 h: none after 77 s
+  play-out below 0.560 h: none after 77 s
+  play-out below 0.568 h: none after 79 s
+  play-out below 0.575 h: none after 80 s
+  play-out below 0.582 h: none after 81 s
+  play-out below 0.589 h: none after 82 s
+  play-out below 0.597 h: none after 83 s
+  play-out below 0.604 h: none after 84 s
+start plan 0.6038 h after 92 s
+phase plan
+PHASE plan {'UB_h': 0.603772790410187, 'LB_h': 0.5750217051525591, 'gap': 0.04761904761904768, 'proven_h': 0.530321598959352, 'root_h': 0.530321598959352, 'eps': 0.05, 'dominated': 0, 'rollouts': 0, 'proved': True, 'expanded': 1, 'lps': 2, 'secs': 16.45113730430603}
+phase proof
+  [64s, max 0:03:39 left] LB 0.5305 h  UB 0.6038 h  open 961  expanded 85  LPs 544  (9/s, LP 975 ms, children 52 ms)
+  plan 0.5971 h  LB 0.5313 h  (played on from 0.03 h)
+  [124s, max 0:02:39 left] LB 0.5329 h  UB 0.5971 h  open 2250  expanded 236  LPs 1417  (11/s, LP 1007 ms, children 53 ms)
+  [187s, max 0:01:36 left] LB 0.5338 h  UB 0.5971 h  open 2865  expanded 309  LPs 1908  (10/s, LP 1096 ms, children 54 ms)
+  [248s, max 0:00:35 left] LB 0.5342 h  UB 0.5971 h  open 3352  expanded 372  LPs 2183  (9/s, LP 1288 ms, children 59 ms)
+PHASE proof {'UB_h': 0.597061417338575, 'LB_h': 0.5342977438885732, 'gap': 0.10512096683415467, 'proven_h': 0.5342977438885732, 'root_h': 0.530321598959352, 'eps': 0.05, 'dominated': 0, 'rollouts': 79, 'proved': False, 'expanded': 409, 'lps': 2371, 'secs': 296.660826921463}
+RESULT {'UB_h': 0.597061417338575, 'LB_h': 0.5342977438885732, 'gap': 0.10512096683415467, 'proven_h': 0.5342977438885732, 'root_h': 0.530321598959352, 'eps': 0.05, 'dominated': 0, 'rollouts': 79, 'proved': False, 'expanded': 409, 'lps': 2371, 'secs': 296.660826921463}
+(0.0, 'do', 'melvorD:Normal ', 54.54545554545455)
+(54.54545554545455, 'do', 'melvorD:Normal_Logs ', 13.698630885844748)
+(68.2440864312993, 'do', 'melvorD:Normal_Logs ', 1.8765247788828394)
+(70.12061121018213, 'do', 'melvorD:Normal_Logs ', 1.0)
+(71.12061121018213, 'buy', 'shop:melvorD:Iron_Axe')
+(71.12061121018213, 'do', 'melvorD:Normal ', 49.526014602693834)
+(120.64662581287597, 'do', 'melvorD:Normal ', 86.94328181906694)
+(207.5899076319429, 'do', 'melvorD:Normal_Logs ', 18.1116061187278)
+(225.7015137506707, 'do', 'melvorD:Normal_Logs ', 2.4810419340722976)
+(228.182555684743, 'do', 'melvorD:Normal_Logs ', 1.0)
+(229.182555684743, 'do', 'melvorD:Normal_Logs ', 83.30588149299862)
+(312.4884371777416, 'do', 'melvorD:Normal ', 86.94328181906694)
+(399.43171899680857, 'do', 'melvorD:Normal ', 53.65923999099051)
+(453.09095898779907, 'do', 'melvorD:Oak ', 56.30073942419761)
+(509.3916984119967, 'do', 'melvorD:Normal_Logs ', 86.94328181906694)
+(596.3349802310636, 'do', 'melvorD:Normal_Logs ', 22.383033672161147)
+(618.7180139032247, 'do', 'melvorD:Oak_Logs ', 11.200000658119663)
+(629.9180145613443, 'do', 'melvorD:Oak_Logs ', 18.431967459879075)
+(648.3499820212234, 'buy', 'shop:melvorD:Steel_Axe')
+(648.3499820212234, 'do', 'melvorD:Oak ', 86.94328181906694)
+(735.2932638402903, 'do', 'melvorD:Oak_Logs ', 48.30182323281497)
+(783.5950870731052, 'do', 'melvorD:Oak ', 86.94328181906694)
+(870.5383688921721, 'do', 'melvorD:Oak_Logs ', 48.30182323281497)
+(918.8401921249871, 'do', 'melvorD:Oak ', 86.94328181906694)
+(1005.783473944054, 'do', 'melvorD:Oak_Logs ', 48.30182323281497)
+(1054.085297176869, 'do', 'melvorD:Oak ', 86.94328181906694)
+(1141.028578995936, 'do', 'melvorD:Oak_Logs ', 48.30182323281497)
+(1189.330402228751, 'do', 'melvorD:Oak ', 86.94328181906694)
+(1276.2736840478178, 'do', 'melvorD:Oak_Logs ', 48.30182323281497)
+(1324.5755072806328, 'do', 'melvorD:Oak ', 86.94328181906694)
+(1411.5187890996997, 'do', 'melvorD:Oak_Logs ', 18.57173688886657)
+(1430.0905259885662, 'do', 'melvorD:Oak_Logs ', 10.8269498743469)
+(1440.917475862913, 'do', 'melvorD:Oak_Logs ', 18.9031364696015)
+(1459.8206123325147, 'do', 'melvorD:Oak ', 86.94328181906694)
+(1546.7638941515816, 'do', 'melvorD:Oak_Logs ', 48.30182323281497)
+(1595.0657173843965, 'do', 'melvorD:Oak ', 60.50263050826698)
+(1655.5683478926635, 'do', 'melvorD:Oak_Logs ', 33.61257250459277)
+(1689.1809203972562, 'do', 'melvorD:Oak ', 73.39685430376144)
+(1762.5777747010177, 'do', 'melvorD:Oak_Logs ', 42.81483167719418)
+(1805.392606378212, 'do', 'melvorD:Oak ', 86.94328181906694)
+(1892.3358881972788, 'do', 'melvorD:Oak_Logs ', 21.501002718807698)
+(1913.8368909160865, 'do', 'melvorD:Oak_Logs ', 1.0)
+(1914.8368909160865, 'do', 'melvorD:Oak_Logs ', 14.411645697813544)
+(1929.2485366139001, 'do', 'melvorD:Oak_Logs ', 9.870990203981641)
+(1939.1195268178817, 'do', 'melvorD:Oak_Logs ', 3.933275773852838)
+(1943.0528025917345, 'do', 'melvorD:Oak ', 10.3650205702979)
+(1953.4178231620324, 'do', 'melvorD:Oak_Logs ', 6.046261999340443)
+(1959.4640851613729, 'buy', 'shop:melvorD:Black_Axe')
+(1959.4640851613729, 'do', 'melvorD:Oak ', 45.194159424495396)
+(2004.6582445858683, 'do', 'melvorD:Oak ', 72.85714285714286)
+(2077.515387443011, 'do', 'melvorD:Oak_Logs ', 71.90571497585871)
+BLOCKS 35 replay ok
+exit 0 

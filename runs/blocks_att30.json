@@ -1,0 +1,1815 @@
+{
+ "goal": "att30",
+ "seconds": 11488.073070044673,
+ "replay_ok": true,
+ "stages": [],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 164.87455297132618,
+   "skill": "melvorD:Mining",
+   "action": "Copper_Ore",
+   "action_id": "melvorD:Copper_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 98.92473118279572
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 32.974911394265234
+    },
+    {
+     "type": "time",
+     "seconds": 32.97491039426524
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "buy",
+   "start_s": 164.87455297132618,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Pickaxe",
+   "sell": [
+    [
+     "melvorD:Topaz",
+     0.21505376474520807
+    ],
+    [
+     "melvorD:Sapphire",
+     0.07526881766082283
+    ],
+    [
+     "melvorD:Ruby",
+     0.07526881766082283
+    ],
+    [
+     "melvorD:Emerald",
+     0.04301075294904161
+    ],
+    [
+     "melvorD:Diamond",
+     0.021505376474520804
+    ],
+    [
+     "melvorD:Copper_Ore",
+     43.01075294904162
+    ]
+   ],
+   "ok": true,
+   "nr": 2
+  },
+  {
+   "kind": "do",
+   "start_s": 164.87455297132618,
+   "dur_s": 360.6163927460029,
+   "skill": "melvorD:Mining",
+   "action": "Copper_Ore",
+   "action_id": "melvorD:Copper_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 7
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 2
+    },
+    {
+     "type": "funds",
+     "gp": 50
+    },
+    {
+     "type": "time",
+     "seconds": 30.555385463229445
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 6
+    }
+   ],
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 525.490945717329,
+   "dur_s": 362.4484553991298,
+   "skill": "melvorD:Mining",
+   "action": "Tin_Ore",
+   "action_id": "melvorD:Tin_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Tin_Ore",
+     "level": 4
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Mining",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Tin_Ore",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Tin_Ore",
+     "level": 3
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "do",
+   "start_s": 887.9394011164588,
+   "dur_s": 110.400001,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Bar",
+   "action_id": "melvorD:Bronze_Bar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 4
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 2
+    }
+   ],
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 998.3394021164589,
+   "dur_s": 2.000001,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Sword",
+   "action_id": "melvorD:Bronze_Sword",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "item",
+     "item": "melvorD:Bronze_Sword",
+     "qty": 1
+    }
+   ],
+   "nr": 6
+  },
+  {
+   "kind": "do",
+   "start_s": 1000.3394031164589,
+   "dur_s": 20.399999500000003,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Dagger",
+   "action_id": "melvorD:Bronze_Dagger",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 5
+    }
+   ],
+   "nr": 7
+  },
+  {
+   "kind": "do",
+   "start_s": 1020.739402616459,
+   "dur_s": 12.4000005,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Gloves",
+   "action_id": "melvorD:Bronze_Gloves",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 6
+    }
+   ],
+   "nr": 8
+  },
+  {
+   "kind": "do",
+   "start_s": 1033.1394031164589,
+   "dur_s": 13.800000000000002,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Scimitar",
+   "action_id": "melvorD:Bronze_Scimitar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 7
+    }
+   ],
+   "nr": 9
+  },
+  {
+   "kind": "do",
+   "start_s": 1046.9394031164588,
+   "dur_s": 15.100000000000001,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Helmet",
+   "action_id": "melvorD:Bronze_Helmet",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 8
+    }
+   ],
+   "nr": 10
+  },
+  {
+   "kind": "do",
+   "start_s": 1062.0394031164587,
+   "dur_s": 1.799999833333331,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Battleaxe",
+   "action_id": "melvorD:Bronze_Battleaxe",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bronze_Bar"
+    }
+   ],
+   "nr": 11
+  },
+  {
+   "kind": "do",
+   "start_s": 1063.839402949792,
+   "dur_s": 307.79980050708775,
+   "skill": "melvorD:Mining",
+   "action": "Copper_Ore",
+   "action_id": "melvorD:Copper_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Mining",
+     "level": 15
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 14
+    }
+   ],
+   "nr": 12
+  },
+  {
+   "kind": "do",
+   "start_s": 1371.6392034568796,
+   "dur_s": 94.06526814168767,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Bar",
+   "action_id": "melvorD:Bronze_Bar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Tin_Ore"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Bronze_Bar",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bronze_Bar",
+     "level": 20
+    }
+   ],
+   "nr": 13
+  },
+  {
+   "kind": "do",
+   "start_s": 1465.7044715985671,
+   "dur_s": 343.63132755651634,
+   "skill": "melvorD:Mining",
+   "action": "Rune_Essence",
+   "action_id": "melvorD:Rune_Essence",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Rune_Essence",
+     "level": 5
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Rune_Essence",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Rune_Essence",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Rune_Essence",
+     "level": 4
+    }
+   ],
+   "nr": 14
+  },
+  {
+   "kind": "do",
+   "start_s": 1809.3357991550834,
+   "dur_s": 234.21886649564672,
+   "skill": "melvorD:Cooking",
+   "action": "Bread",
+   "action_id": "melvorD:Bread",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 4
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 10
+    }
+   ],
+   "nr": 15
+  },
+  {
+   "kind": "do",
+   "start_s": 2043.55466565073,
+   "dur_s": 27.664206285606095,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 2000
+    }
+   ],
+   "nr": 16
+  },
+  {
+   "kind": "do",
+   "start_s": 2071.218871936336,
+   "dur_s": 6.628933037521039,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "nr": 17
+  },
+  {
+   "kind": "do",
+   "start_s": 2077.8478049738574,
+   "dur_s": 2.1550599451961054,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 2000
+    }
+   ],
+   "nr": 18
+  },
+  {
+   "kind": "do",
+   "start_s": 2080.0028649190535,
+   "dur_s": 0.5163982628332889,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    },
+    {
+     "type": "funds",
+     "gp": 2000
+    }
+   ],
+   "nr": 19
+  },
+  {
+   "kind": "do",
+   "start_s": 2080.519263181887,
+   "dur_s": 1.0,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 2000
+    }
+   ],
+   "nr": 20
+  },
+  {
+   "kind": "do",
+   "start_s": 2081.519263181887,
+   "dur_s": 0.23962129869491772,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "nr": 21
+  },
+  {
+   "kind": "do",
+   "start_s": 2081.758884480582,
+   "dur_s": 500.6575898481395,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 8
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 3
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 4
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 5
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 6
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 11
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 7
+    }
+   ],
+   "nr": 22
+  },
+  {
+   "kind": "do",
+   "start_s": 2582.4164743287215,
+   "dur_s": 80.86537667866615,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Beef"
+    }
+   ],
+   "nr": 23
+  },
+  {
+   "kind": "do",
+   "start_s": 2663.2818510073876,
+   "dur_s": 144.54377153016225,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 5
+    }
+   ],
+   "nr": 24
+  },
+  {
+   "kind": "do",
+   "start_s": 2807.8256225375503,
+   "dur_s": 146.80005034202486,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 10
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 9
+    }
+   ],
+   "nr": 25
+  },
+  {
+   "kind": "do",
+   "start_s": 2954.625672879575,
+   "dur_s": 37.39940112580369,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 7
+    },
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 8
+    }
+   ],
+   "nr": 26
+  },
+  {
+   "kind": "do",
+   "start_s": 2992.0250740053793,
+   "dur_s": 432.7900458217594,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 13
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 12
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 11
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 12
+    }
+   ],
+   "nr": 27
+  },
+  {
+   "kind": "do",
+   "start_s": 3424.8151198271385,
+   "dur_s": 111.39843750337833,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 14
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 15
+    }
+   ],
+   "nr": 28
+  },
+  {
+   "kind": "do",
+   "start_s": 3536.2135573305177,
+   "dur_s": 364.96793256123823,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 15
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 13
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 14
+    }
+   ],
+   "nr": 29
+  },
+  {
+   "kind": "do",
+   "start_s": 3901.1814898917555,
+   "dur_s": 94.82812500185739,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 18
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 20
+    }
+   ],
+   "nr": 30
+  },
+  {
+   "kind": "do",
+   "start_s": 3996.0096148936127,
+   "dur_s": 169.87515414441674,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 10000
+    }
+   ],
+   "nr": 31
+  },
+  {
+   "kind": "do",
+   "start_s": 4165.88476903803,
+   "dur_s": 44.35189598844964,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 21
+    },
+    {
+     "type": "funds",
+     "gp": 10000
+    },
+    {
+     "type": "funds",
+     "gp": 10000
+    },
+    {
+     "type": "funds",
+     "gp": 10000
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 22
+    }
+   ],
+   "nr": 32
+  },
+  {
+   "kind": "do",
+   "start_s": 4210.23666502648,
+   "dur_s": 14.025393980740974,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 14.025393980740974
+    }
+   ],
+   "nr": 33
+  },
+  {
+   "kind": "do",
+   "start_s": 4224.262059007221,
+   "dur_s": 3.661823402979948,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 1.000685062253205
+    },
+    {
+     "type": "time",
+     "seconds": 1.0
+    }
+   ],
+   "nr": 34
+  },
+  {
+   "kind": "do",
+   "start_s": 4227.923882410201,
+   "dur_s": 512.701035388292,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 18
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 16
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 14
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 17
+    }
+   ],
+   "nr": 35
+  },
+  {
+   "kind": "do",
+   "start_s": 4740.624917798494,
+   "dur_s": 134.42378061091455,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 27
+    }
+   ],
+   "nr": 36
+  },
+  {
+   "kind": "do",
+   "start_s": 4875.048698409408,
+   "dur_s": 3695.456465062797,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 472.549636274852
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 15
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 19
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 20
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 16
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 21
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 22
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 17
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 23
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 24
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 18
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 25
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 19
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 26
+    }
+   ],
+   "nr": 37
+  },
+  {
+   "kind": "do",
+   "start_s": 8570.505163472204,
+   "dur_s": 445.0487706516633,
+   "skill": "melvorD:Cooking",
+   "action": "Beef",
+   "action_id": "melvorD:Beef",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 17
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 31
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 33
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 34
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 37
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef",
+     "level": 38
+    }
+   ],
+   "nr": 38
+  },
+  {
+   "kind": "do",
+   "start_s": 9015.553934123867,
+   "dur_s": 535.3266975019674,
+   "skill": "melvorD:Attack",
+   "action": "FrozenArcher/Stab",
+   "action_id": "combat:melvorD:FrozenArcher:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Beef"
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 27
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 20
+    }
+   ],
+   "nr": 39
+  },
+  {
+   "kind": "do",
+   "start_s": 9550.880631625834,
+   "dur_s": 425.5737622386476,
+   "skill": "melvorD:Cooking",
+   "action": "Beef_Pie",
+   "action_id": "melvorD:Beef_Pie",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 25
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 4
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Beef_Pie",
+     "level": 22
+    }
+   ],
+   "nr": 40
+  },
+  {
+   "kind": "do",
+   "start_s": 9976.454393864478,
+   "dur_s": 503.3926849590462,
+   "skill": "melvorD:Attack",
+   "action": "FrozenArcher/Stab",
+   "action_id": "combat:melvorD:FrozenArcher:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef_Pie",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 21
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 28
+    }
+   ],
+   "nr": 41
+  },
+  {
+   "kind": "do",
+   "start_s": 10479.847078823524,
+   "dur_s": 704.7694203142611,
+   "skill": "melvorD:Attack",
+   "action": "Skeleton/Stab",
+   "action_id": "combat:melvorD:Skeleton:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef_Pie",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 472.549636274852
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 29
+    }
+   ],
+   "nr": 42
+  },
+  {
+   "kind": "do",
+   "start_s": 11184.616499137786,
+   "dur_s": 106.95600662051726,
+   "skill": "melvorD:Attack",
+   "action": "FrozenArcher/Stab",
+   "action_id": "combat:melvorD:FrozenArcher:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef_Perfect",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Beef_Perfect"
+    }
+   ],
+   "nr": 43
+  },
+  {
+   "kind": "do",
+   "start_s": 11291.572505758304,
+   "dur_s": 24.89215942842988,
+   "skill": "melvorD:Attack",
+   "action": "FrozenArcher/Stab",
+   "action_id": "combat:melvorD:FrozenArcher:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef_Pie_Perfect",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Beef_Pie_Perfect"
+    }
+   ],
+   "nr": 44
+  },
+  {
+   "kind": "do",
+   "start_s": 11316.464665186733,
+   "dur_s": 19.534522448829858,
+   "skill": "melvorD:Attack",
+   "action": "FrozenArcher/Stab",
+   "action_id": "combat:melvorD:FrozenArcher:Stab",
+   "variant": "eat",
+   "food": "melvorD:Beef_Pie",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Beef_Pie"
+    }
+   ],
+   "nr": 45
+  },
+  {
+   "kind": "do",
+   "start_s": 11335.999187635563,
+   "dur_s": 4.172388340456394,
+   "skill": "melvorD:Attack",
+   "action": "FrozenArcher/Stab",
+   "action_id": "combat:melvorD:FrozenArcher:Stab",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bread"
+    }
+   ],
+   "nr": 46
+  },
+  {
+   "kind": "do",
+   "start_s": 11340.171575976019,
+   "dur_s": 0.1557332771147827,
+   "skill": "melvorD:Attack",
+   "action": "FrozenArcher/Stab",
+   "action_id": "combat:melvorD:FrozenArcher:Stab",
+   "variant": "eat",
+   "food": "melvorD:Bread_Perfect",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bread_Perfect"
+    }
+   ],
+   "nr": 47
+  },
+  {
+   "kind": "do",
+   "start_s": 11340.327309253134,
+   "dur_s": 147.74576079153502,
+   "skill": "melvorD:Attack",
+   "action": "Chicken/Stab",
+   "action_id": "combat:melvorD:Chicken:Stab",
+   "variant": "rest",
+   "food": null,
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Helmet",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "nr": 48
+  }
+ ]
+}

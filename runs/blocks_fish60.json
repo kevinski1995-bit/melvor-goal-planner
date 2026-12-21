@@ -1,0 +1,2150 @@
+{
+ "goal": "fish60",
+ "seconds": 28084.28105006345,
+ "replay_ok": true,
+ "stages": [
+  [
+   0.05,
+   13.2,
+   7.801189180573181,
+   7.429703981498267,
+   7.429703981498267
+  ]
+ ],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 692.4000010000002,
+   "skill": "melvorD:Astrology",
+   "action": "Deedree",
+   "action_id": "melvorF:Deedree",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Astrology",
+     "level": 10
+    }
+   ],
+   "via": [
+    {
+     "type": "funds",
+     "gp": 50
+    },
+    {
+     "type": "funds",
+     "gp": 100
+    },
+    {
+     "type": "funds",
+     "gp": 250
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "buy",
+   "start_s": 692.4000010000002,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Fishing_Rod",
+   "sell": [
+    [
+     "melvorF:Golden_Stardust",
+     0.100000001
+    ]
+   ],
+   "ok": true,
+   "nr": 2
+  },
+  {
+   "kind": "buy",
+   "start_s": 692.4000010000002,
+   "dur_s": 0.0,
+   "buy": "astro:melvorF:Ameria:s0:1",
+   "sell": [],
+   "ok": true,
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 692.4000010000002,
+   "dur_s": 547.4257435742575,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Shrimp",
+   "action_id": "melvorD:Raw_Shrimp",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 5
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 23
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "do",
+   "start_s": 1239.8257445742577,
+   "dur_s": 284.242937000966,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Sardine",
+   "action_id": "melvorD:Raw_Sardine",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 8
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 11
+    }
+   ],
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 1524.0686815752238,
+   "dur_s": 204.61075688142154,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Blowfish",
+   "action_id": "melvorD:Raw_Blowfish",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 10
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 6
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 7
+    }
+   ],
+   "nr": 6
+  },
+  {
+   "kind": "buy",
+   "start_s": 1728.6794384566454,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Steel_Fishing_Rod",
+   "sell": [
+    [
+     "melvorD:Raw_Shrimp",
+     75.08912949388575
+    ],
+    [
+     "melvorD:Old_Boot",
+     5.6251049641965585
+    ],
+    [
+     "melvorD:Old_Hat",
+     5.6251049641965585
+    ],
+    [
+     "melvorD:Seaweed",
+     5.6251049641965585
+    ],
+    [
+     "melvorD:Rusty_Key",
+     5.6251049641965585
+    ],
+    [
+     "melvorD:Shell",
+     5.6251049641965585
+    ],
+    [
+     "melvorD:Rope",
+     5.6251049641965585
+    ],
+    [
+     "melvorD:Glass_Bottle",
+     5.6251049641965585
+    ],
+    [
+     "melvorD:Rubber_Ducky",
+     5.6251049641965585
+    ],
+    [
+     "melvorD:Topaz",
+     0.23414592369649778
+    ],
+    [
+     "melvorD:Sapphire",
+     0.1873167389571982
+    ],
+    [
+     "melvorD:Ruby",
+     0.16390214658754843
+    ],
+    [
+     "melvorD:Emerald",
+     0.02769931134789507
+    ]
+   ],
+   "ok": true,
+   "nr": 7
+  },
+  {
+   "kind": "do",
+   "start_s": 1728.6794384566454,
+   "dur_s": 550.2127554286225,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Herring",
+   "action_id": "melvorD:Raw_Herring",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 15
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 23
+    }
+   ],
+   "nr": 8
+  },
+  {
+   "kind": "do",
+   "start_s": 2278.8921938852677,
+   "dur_s": 477.03564403568987,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Seahorse",
+   "action_id": "melvorD:Raw_Seahorse",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 20
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 17
+    },
+    {
+     "type": "funds",
+     "gp": 10000
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 21
+    }
+   ],
+   "nr": 9
+  },
+  {
+   "kind": "buy",
+   "start_s": 2755.9278379209572,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Black_Fishing_Rod",
+   "sell": [
+    [
+     "melvorD:Old_Boot",
+     2.547281275132512
+    ],
+    [
+     "melvorD:Old_Hat",
+     2.547281275132512
+    ],
+    [
+     "melvorD:Seaweed",
+     2.547281275132512
+    ],
+    [
+     "melvorD:Rusty_Key",
+     2.547281275132512
+    ],
+    [
+     "melvorD:Shell",
+     2.547281275132512
+    ],
+    [
+     "melvorD:Rope",
+     2.547281275132512
+    ],
+    [
+     "melvorD:Glass_Bottle",
+     2.547281275132512
+    ],
+    [
+     "melvorD:Rubber_Ducky",
+     2.547281275132512
+    ],
+    [
+     "melvorD:Topaz",
+     1.2130995914313503
+    ],
+    [
+     "melvorD:Sapphire",
+     0.9704796731450802
+    ],
+    [
+     "melvorD:Ruby",
+     0.8491697140019449
+    ],
+    [
+     "melvorD:Emerald",
+     0.695923446216029
+    ],
+    [
+     "melvorD:Diamond",
+     0.28944910302556964
+    ],
+    [
+     "melvorD:Treasure_Chest",
+     0.18090568939098098
+    ],
+    [
+     "melvorD:Raw_Sardine",
+     40.594340765373715
+    ],
+    [
+     "melvorD:Raw_Blowfish",
+     27.848309089932286
+    ],
+    [
+     "melvorD:Raw_Herring",
+     85.06180852177445
+    ],
+    [
+     "melvorD:Raw_Seahorse",
+     46.529167212548266
+    ]
+   ],
+   "ok": true,
+   "nr": 10
+  },
+  {
+   "kind": "do",
+   "start_s": 2755.9278379209572,
+   "dur_s": 3906.851485208341,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Seahorse",
+   "action_id": "melvorD:Raw_Seahorse",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 35
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 31
+    },
+    {
+     "type": "time",
+     "seconds": 35.21150626316789
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 34
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 37
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 38
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 39
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 40
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 41
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 42
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 43
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 44
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 45
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 46
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 47
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 48
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 49
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 50
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 51
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 52
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 53
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 54
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 55
+    },
+    {
+     "type": "time",
+     "seconds": 242.50483562299502
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 56
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 57
+    }
+   ],
+   "nr": 11
+  },
+  {
+   "kind": "buy",
+   "start_s": 6662.7793231293,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:CargoNet",
+   "sell": [
+    [
+     "melvorD:Topaz",
+     13.50333381613655
+    ],
+    [
+     "melvorD:Sapphire",
+     10.802667052909236
+    ],
+    [
+     "melvorD:Ruby",
+     6.023164737224652
+    ]
+   ],
+   "ok": true,
+   "nr": 12
+  },
+  {
+   "kind": "buy",
+   "start_s": 6662.7793231293,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Mithril_Fishing_Rod",
+   "sell": [
+    [
+     "melvorD:Ruby",
+     3.429168934070928
+    ],
+    [
+     "melvorD:Emerald",
+     6.751666908068275
+    ],
+    [
+     "melvorD:Diamond",
+     2.700666763227309
+    ],
+    [
+     "melvorD:Treasure_Chest",
+     1.6879167270170687
+    ],
+    [
+     "melvorD:Raw_Seahorse",
+     259.99777414694506
+    ]
+   ],
+   "ok": true,
+   "nr": 13
+  },
+  {
+   "kind": "do",
+   "start_s": 6662.7793231293,
+   "dur_s": 6105.463109011981,
+   "skill": "melvorD:Fishing",
+   "action": "Leaping_Salmon",
+   "action_id": "melvorD:Leaping_Salmon",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 45
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 31
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 34
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 37
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 38
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 39
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 40
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 41
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 42
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 43
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 44
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 45
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 46
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 47
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 48
+    },
+    {
+     "type": "item",
+     "item": "melvorD:Gold_Topaz_Ring",
+     "qty": 1
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 40
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 49
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 50
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 51
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 52
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 53
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 54
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 55
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 56
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 57
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 58
+    },
+    {
+     "type": "time",
+     "seconds": 335.42953714079493
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 59
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 60
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 61
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Leaping_Salmon",
+     "level": 62
+    }
+   ],
+   "nr": 14
+  },
+  {
+   "kind": "do",
+   "start_s": 12768.242432141287,
+   "dur_s": 3469.5524756894592,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Skeleton_Fish",
+   "action_id": "melvorD:Raw_Skeleton_Fish",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 50
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 25
+    },
+    {
+     "type": "funds",
+     "gp": 70000
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 31
+    },
+    {
+     "type": "funds",
+     "gp": 75000
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 34
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 37
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 38
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 39
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 40
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 41
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 42
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 43
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 44
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 45
+    },
+    {
+     "type": "funds",
+     "gp": 100000
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 46
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 47
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 48
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 49
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 50
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 51
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 52
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 53
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 54
+    }
+   ],
+   "nr": 15
+  },
+  {
+   "kind": "buy",
+   "start_s": 16237.794907830747,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Adamant_Fishing_Rod",
+   "sell": [
+    [
+     "melvorD:Gold_Topaz_Ring",
+     0.6166731440678239
+    ],
+    [
+     "melvorD:Old_Boot",
+     6.359857405220814
+    ],
+    [
+     "melvorD:Old_Hat",
+     6.359857405220814
+    ],
+    [
+     "melvorD:Seaweed",
+     6.359857405220814
+    ],
+    [
+     "melvorD:Rusty_Key",
+     6.359857405220814
+    ],
+    [
+     "melvorD:Shell",
+     6.359857405220814
+    ],
+    [
+     "melvorD:Rope",
+     6.359857405220814
+    ],
+    [
+     "melvorD:Glass_Bottle",
+     6.359857405220814
+    ],
+    [
+     "melvorD:Rubber_Ducky",
+     6.359857405220814
+    ],
+    [
+     "melvorD:Topaz",
+     12.25678772137817
+    ],
+    [
+     "melvorD:Sapphire",
+     9.805430177102533
+    ],
+    [
+     "melvorD:Ruby",
+     8.579751404964718
+    ],
+    [
+     "melvorD:Emerald",
+     6.128393860689085
+    ],
+    [
+     "melvorD:Diamond",
+     2.4513575442756332
+    ],
+    [
+     "melvorD:Treasure_Chest",
+     1.5320984651722713
+    ],
+    [
+     "melvorD:Raw_Seahorse",
+     561.2389589978352
+    ],
+    [
+     "melvorD:Leaping_Salmon",
+     1128.3031438260898
+    ],
+    [
+     "melvorD:Raw_Skeleton_Fish",
+     64.43753101680777
+    ]
+   ],
+   "ok": true,
+   "nr": 16
+  },
+  {
+   "kind": "do",
+   "start_s": 16237.794907830747,
+   "dur_s": 5334.155940656558,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Skeleton_Fish",
+   "action_id": "melvorD:Raw_Skeleton_Fish",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 55
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 55
+    },
+    {
+     "type": "time",
+     "seconds": 182.45808127282524
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 56
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 57
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 58
+    },
+    {
+     "type": "time",
+     "seconds": 201.7854505641839
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 59
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 60
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 61
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 62
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 63
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 64
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 65
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 66
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Skeleton_Fish",
+     "level": 67
+    }
+   ],
+   "nr": 17
+  },
+  {
+   "kind": "do",
+   "start_s": 21571.950848487308,
+   "dur_s": 6512.330201576149,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Fanfish",
+   "action_id": "melvorD:Raw_Fanfish",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 31
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 34
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 37
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 38
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 39
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 40
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 41
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 42
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 43
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 44
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 45
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 46
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 47
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 48
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 49
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 50
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 51
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 52
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 53
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 54
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 55
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 56
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 57
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 58
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 59
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 60
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 61
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 62
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Fanfish",
+     "level": 63
+    }
+   ],
+   "nr": 18
+  }
+ ]
+}

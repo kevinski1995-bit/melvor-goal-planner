@@ -1,0 +1,540 @@
+{
+ "goal": "gp100k",
+ "seconds": 4910.059329916701,
+ "replay_ok": true,
+ "stages": [],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 672.2611868575283,
+   "skill": "melvorD:Thieving",
+   "action": "MAN",
+   "action_id": "melvorF:MAN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 20
+    }
+   ],
+   "via": [
+    {
+     "type": "funds",
+     "gp": 50
+    },
+    {
+     "type": "funds",
+     "gp": 100
+    },
+    {
+     "type": "time",
+     "seconds": 16.63467987831459
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 13
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 19
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 5
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "buy",
+   "start_s": 672.2611868575283,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Pickaxe",
+   "sell": [],
+   "ok": true,
+   "nr": 2
+  },
+  {
+   "kind": "do",
+   "start_s": 672.2611868575283,
+   "dur_s": 189.8057486130003,
+   "skill": "melvorD:Mining",
+   "action": "Copper_Ore",
+   "action_id": "melvorD:Copper_Ore",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Copper_Ore",
+     "level": 2
+    }
+   ],
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 862.0669354705286,
+   "dur_s": 2312.240878021735,
+   "skill": "melvorD:Thieving",
+   "action": "MAN",
+   "action_id": "melvorF:MAN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "item",
+     "item": "melvorF:Jeweled_Necklace",
+     "qty": 1
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 24
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 25
+    },
+    {
+     "type": "time",
+     "seconds": 19.463522417704304
+    },
+    {
+     "type": "time",
+     "seconds": 6.861325903087997
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 28
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 31
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 34
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 37
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 38
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 39
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 40
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 41
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 42
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 43
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 44
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 45
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 46
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 47
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 15
+    },
+    {
+     "type": "time",
+     "seconds": 66.64754339885732
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "do",
+   "start_s": 3174.307813492264,
+   "dur_s": 1735.7515164244373,
+   "skill": "melvorD:Thieving",
+   "action": "MAN",
+   "action_id": "melvorF:MAN",
+   "variant": "",
+   "gear": [
+    "melvorF:Jeweled_Necklace"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 48
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 49
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 50
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 51
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 52
+    },
+    {
+     "type": "funds",
+     "gp": 75000
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 53
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 54
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 55
+    },
+    {
+     "type": "funds",
+     "gp": 100000
+    }
+   ],
+   "nr": 5
+  },
+  {
+   "kind": "sell",
+   "start_s": 4910.059329916701,
+   "dur_s": 0.0,
+   "sell": [
+    [
+     "melvorD:Copper_Ore",
+     52.046282198858904
+    ],
+    [
+     "melvorD:Topaz",
+     0.25765486237058866
+    ],
+    [
+     "melvorD:Sapphire",
+     0.09017920182970601
+    ],
+    [
+     "melvorD:Ruby",
+     0.09017920182970601
+    ],
+    [
+     "melvorD:Emerald",
+     0.051530972474117726
+    ],
+    [
+     "melvorD:Diamond",
+     0.025765486237058863
+    ],
+    [
+     "melvorF:Bobbys_Pocket",
+     7.546490983183892
+    ],
+    [
+     "melvorF:Jeweled_Necklace",
+     0.8090414714645227
+    ]
+   ],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "nr": 6
+  }
+ ]
+}

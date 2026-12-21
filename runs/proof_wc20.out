@@ -1,0 +1,15 @@
+start 14:02:51 time limit 0:45:00 latest end 14:47
+planner UB 0.34179629660493827
+phase plan
+  plan 0.3253 h  LB 0.2057 h
+  plan 0.3163 h  LB 0.2396 h
+PHASE plan {'UB_h': 0.3163336698375746, 'LB_h': 0.3163336698375746, 'gap': 0.0, 'proved': True, 'expanded': 131, 'lps': 131, 'secs': 18.238401412963867}
+phase proof
+  [63s, max 0:43:39 left] LB 0.2096 h  UB 0.3163 h  open 64128  expanded 5540  LPs 10259  (164/s, LP 47 ms, children 34 ms)
+  [123s, max 0:42:39 left] LB 0.2109 h  UB 0.3163 h  open 159313  expanded 13919  LPs 25974  (212/s, LP 42 ms, children 34 ms)
+  [183s, max 0:41:39 left] LB 0.2119 h  UB 0.3163 h  open 258327  expanded 22757  LPs 42459  (233/s, LP 41 ms, children 32 ms)
+  [243s, max 0:40:39 left] LB 0.2124 h  UB 0.3163 h  open 359517  expanded 32085  LPs 60040  (248/s, LP 41 ms, children 31 ms)
+  [303s, max 0:39:39 left] LB 0.2124 h  UB 0.3163 h  open 457611  expanded 41210  LPs 76940  (254/s, LP 40 ms, children 30 ms)
+  [363s, max 0:38:39 left] LB 0.2127 h  UB 0.3163 h  open 556567  expanded 50170  LPs 93675  (258/s, LP 40 ms, children 30 ms)
+  [423s, max 0:37:39 left] LB 0.2127 h  UB 0.3163 h  open 652649  expanded 58914  LPs 110070  (260/s, LP 40 ms, children 30 ms)
+exit abgebrochen (falsche Schranke)
