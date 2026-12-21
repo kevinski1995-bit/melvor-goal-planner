@@ -316,7 +316,13 @@ class Planner:
         # buy node boosts and boosts the LP leans on, when affordable
         fb=(s.lp or {}).get('freeboosts',{})
         cand=[g for g in s.want if g not in st.gown]+[g for g,t in sorted(fb.items(),key=lambda z:-z[1]) if t>600 and g not in st.gown]
+        if gpv<=0 and s.req.xp:               # and every GP boost that speeds up an available action of a goal skill, cheapest first
+            c2={g for a in s.acts or SIMACT if s.req.xp.get(a.skill,0)>st.xp.get(a.skill,0) and level(st.xp.get(a.skill,0))>=a.level for g in INFL[a]}
+            cand+=sorted((g for g in c2 if g not in st.gown and gprice(g) and g not in cand),key=gprice)
         for g in cand:
+            if gpv<=0:                        # GP has no other use for this goal: sell stock for the boosts that help
+                for h in sorted(ancestors(g)|{g},key=BUYORDER.get):
+                    if h in GLOBAL and h not in st.gown and h not in s.goalbuy: s.sell_for(gprice(h) or 0); s.try_buy(h)
             s.try_buy(g)
         # shop items (GP -> items) that the LP values above their cost
         for si in SHOPITEM:
@@ -339,6 +345,16 @@ class Planner:
                 x=q-keep
                 if x>1e-9:
                     st.items[i]-=x; st.gp+=x*sells(i); s.plan.append((s.t,'sell',i,x))
+    def sell_for(s,price):
+        """sell stock the goal and the LP have no use for until price is covered, cheapest items first; nothing if it is not enough"""
+        st=s.st
+        if st.gp>=price: return
+        free=[(sells(i),i,q-max(keepq(i,s.req),s.aug.items.get(i,0))) for i,q in st.items.items() if sells(i)>0 and s.duals.get(('item',i),0)<=0]
+        free=sorted(z for z in free if z[2]>1e-9)
+        if st.gp+sum(v*x for v,_,x in free)<price: return
+        for v,i,x in free:
+            if st.gp>=price: break
+            x=min(x,(price-st.gp)/v+1e-9); st.items[i]-=x; st.gp+=x*v; s.plan.append((s.t,'sell',i,x))
     def need_buffer(s,i):
         return 0.0 if s.duals.get(('item',i),0)==0 else 1e18 if False else 0.0
     def gp_reserved(s): return 0.0

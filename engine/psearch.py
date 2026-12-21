@@ -91,6 +91,26 @@ class Dominance:
         if M.shape[1]<d: M=np.hstack([M,np.zeros((M.shape[0],d-M.shape[1]))])
         if n==M.shape[0]: M=np.vstack([M,np.zeros_like(M)])
         M[n]=v; s.b[own]=(n+1,M); return False
+def _rollout(blob,t,UB):
+    """play greedily from a state to the goal, best LP value first, prices refreshed every few steps: (time, steps) or None.
+    Only finds plans, proves nothing. Uses the preselected actions, like the plan phase."""
+    n=Node(t,unpack(blob),[],t); ev=_S.every; _S.every=False; t0=time.time(); k=kl=0; tl=t; d=None
+    try:
+        while n.t<UB and time.time()-t0<ROLL_S:
+            if goal_done(_S.req,n.st): return n.t,n.plan
+            if d is None or k-kl>=25 or k>kl and n.t-tl>=UB/40:
+                kl=k; tl=n.t
+                o,_=bound(_S.req,n.st,UB-n.t,_CUT)
+                if o['status']==2 or o['status']==0 and n.t+o['LB_h']*3600>=UB: return None
+                d=o.get('duals') or d or {}
+            n.lp={'duals':d}; k+=1; c=None
+            for kid in _S.gen_kids(n)[:5]:
+                c=_S.make_child(n,kid)
+                if c is not None: break
+            if c is None: return None
+            n=c
+        return None
+    finally: _S.every=ev
 class PNode:
     __slots__=('t','blob','parent','step','kids','key','stage')
     def __init__(s,t,blob,parent,step,key): s.t=t; s.blob=blob; s.parent=parent; s.step=step; s.kids=None; s.key=key; s.stage=0
@@ -108,6 +128,24 @@ def path(n):
     while n is not None and n.step is not None: out=n.step+out; n=n.parent
     return out
 
+ROLL_S=60
+def first_plan(req,log=True):
+    """a first plan from play-outs of the start state alone (one core): (time s, plan) or (INF, None)"""
+    global _S,_CUT
+    maxr=max_rates(bound3.solve(req,State())['cols']); search._init(req,maxr,dict(search._XPIDX)); compress_xpidx()
+    _S=Search(req); _S.pool=None; _S.every=False; _CUT='s'; root=_S.root_st; o,_=bound(req,root,INF,'s'); best=(INF,None)
+    if o['status']!=0 or not o['LB_h']: return best
+    lb=o['LB_h']*3600
+    for f in (1.5**k for k in range(1,16)):
+        z=_rollout(pack(root),0.0,lb*f)
+        if log: print(f"  play-out below {lb*f/3600:.3f} h: {'plan %.4f h'%(z[0]/3600) if z else 'none'}",flush=True)
+        if z: best=z; break
+    while best[1]:
+        z=_rollout(pack(root),0.0,best[0])
+        if not z or z[0]>=best[0]*(1-1e-6): return best
+        best=z
+        if log: print(f"  play-out plan {z[0]/3600:.4f} h",flush=True)
+    return best
 STAGES=(.05,.02,.01)
 def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True,eps=0.01,proven=0.0,stages=None,begin=None):
     if not FARMING and req.xp.get('melvorD:Farming',0)>0: raise ValueError('Farming runs in the background: no goal with Farming XP')
@@ -139,6 +177,7 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
     # below the cut of that moment, which is never below the final one, so in the end optimum >= UB/(1+eps).
     dom=Dominance()
     def cut(): return UB/(1+eps)
+    rolls={}; nroll=0; every_roll=12 if every else 6           # share of the tasks spent on playing plans to the end
     push(0.0,PNode(0.0,pack(root),None,None,b'')); fly={}; seen={}; LB=0.0
     nlp=nexp=0; tl=tg=0.0; last=time.time(); done=False; goal=None
     state='running'
@@ -164,6 +203,7 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
                     n.kids=(); continue
                 if seen.get(n.key,INF)<=n.t: continue      # same state reached no later before
                 seen[n.key]=n.t
+                if (nlp+len(fly))%every_roll==0 and len(rolls)<max(1,workers//4): rolls[ex.submit(_rollout,n.blob,n.t,UB)]=n
                 if dom.dominated(unpack(n.blob),n.t): n.kids=(); n.blob=None; continue
                 fly[ex.submit(_work,n.blob,n.t,f,cut())]=(n,f); n.blob=None
             if not fly and not heap:
@@ -176,6 +216,11 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
             if UB<=proven*(1+eps)+1e-6: LB=max(LB,proven); done=True; break
             if not every and not rootfly and cut()<rootcut-1: rootcut=cut(); rootfly[ex.submit(_rootbound,rootcut)]=rootcut
             for fu in [x for x in rootfly if x.done()]: c_=rootfly.pop(fu); proven=max(proven,min(fu.result(),c_))
+            for fu in [x for x in rolls if x.done()]:
+                n=rolls.pop(fu); z=fu.result(); nroll+=1
+                if z and z[0]<UB:
+                    UB=z[0]; best=path(n)+z[1]
+                    if log: print(f"  plan {UB/3600:.4f} h  LB {LB/3600:.4f} h  (played on from {n.t/3600:.2f} h)",flush=True)
             for fu in wait(fly,timeout=1,return_when=FIRST_COMPLETED)[0]:
                 n,f=fly.pop(fu); h,kids,(a,b)=fu.result(); nlp+=1; tl+=a; tg+=b
                 f=max(f,n.t+h)
@@ -193,4 +238,4 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
     finally:
         mark(); stat()
         ex.shutdown(wait=True,cancel_futures=True)      # running LPs finish (well under a second)
-    return {'UB_h':UB/3600,'LB_h':LB/3600,'gap':(UB-LB)/UB if UB<INF else None,'proven_h':proven/3600,'eps':eps,'dominated':dom.hits,'proved':done,'plan':best,'expanded':nexp,'lps':nlp,'secs':time.time()-t0}
+    return {'UB_h':UB/3600,'LB_h':LB/3600,'gap':(UB-LB)/UB if UB<INF else None,'proven_h':proven/3600,'eps':eps,'dominated':dom.hits,'rollouts':nroll,'proved':done,'plan':best,'expanded':nexp,'lps':nlp,'secs':time.time()-t0}

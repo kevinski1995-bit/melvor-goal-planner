@@ -13,8 +13,12 @@ if __name__=='__main__':
     W=int(sys.argv[3]) if len(sys.argv)>3 else os.cpu_count() or 4
     cuts=sys.argv[4] if len(sys.argv)>4 else 's'; rep=int(sys.argv[5]) if len(sys.argv)>5 else 60
     print(time.strftime('start %H:%M:%S'),'time limit',hms(tl),'latest end',time.strftime('%H:%M',time.localtime(time.time()+tl)),flush=True)
-    r=G[goal](); h,p=plan(r); UB=h*3600 if h else INF; print('planner UB',h,flush=True)
-    mode=sys.argv[6] if len(sys.argv)>6 else 'both'; best=p.plan if h else None; t0=time.time(); stages={}; proven=0.0
+    r=G[goal](); t0=time.time(); UB,best=first_plan(r)
+    if not best:                               # no play-out reached the goal: the old greedy planner knows more mechanics
+        h,p=plan(r); UB=h*3600 if h else INF
+        if h: best=[(x[0],'buy','shop:'+x[2]) if x[1]=='shop' else (x[0],'buy',x[2]) if x[1]=='build' else x for x in p.plan if x[1]!='sell']   # same words as the search
+    print(f"start plan {UB/3600:.4f} h after {time.time()-t0:.0f} s",flush=True)
+    mode=sys.argv[6] if len(sys.argv)>6 else 'both'; t0=time.time(); stages={}; proven=0.0
     for every in {'plan':(False,),'proof':(True,),'both':(False,True)}[mode]:
         left=tl-(time.time()-t0); left=left/2 if mode=='both' and not every else left
         print('phase',('plan','proof')[every],flush=True)
