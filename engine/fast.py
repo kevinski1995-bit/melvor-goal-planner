@@ -504,10 +504,27 @@ def _mk(a,caps):
     if not a.mastery: return None
     c=caps.get(('mxp',a.id)); return level(c[1]) if c is not None and c[1]<X(99) else None
 class _NoItems: items={}
+def first_glove(st,i,UB):
+    """earliest time (s) a plan can have the price of gloves i, which it has to earn without these or dearer ones: the bound of
+    a small goal of its own, solved again with a tighter horizon"""
+    from reach import Reach
+    from goals import Req
+    z=CB_GLOVES[i]; q=Req(); q.label='gloves'; q.gp=z['gp']; s=st.copy(); s.maxglove=z['gp']; E=0.0; U=UB
+    q.gp=max(0.0,z['gp']-sum(st.items.get(h,0)*y['gp']/y['n'] for h,y in CB_GLOVES.items()))
+    if q.gp<=st.gp: return 0.0
+    for _ in range(2):
+        o,_r=solve_timed(q,s,U,lambda t,w: Reach(q,s,t,w))
+        if o['status']==2: E=max(E,U); break
+        if o['status']!=0: break
+        E=max(E,o['LB_h']*3600*(1-1e-9))
+        if 2*E>=U: break
+        U=2*E
+    return min(E,UB)
 def solve_timed(req,st,UB,closure):
     """lower bound for plans shorter than UB seconds; closure(T,warm) = reach.Reach at time T.
     Time L spent in intervals from th on is at most max(0,T-th). While only T >= b is known this is relaxed to the
     chord between b and UB; every solve raises b."""
+    if UB<=1e-3: return {'status':2,'LB_h':None},None       # no time left (goal reached or not: the caller has checked)
     starts=[0.0]+[f*UB for f in TIMES]; Rs=[]
     for t in starts[1:]+[UB]: Rs.append(closure(t,Rs[-1] if Rs else None))
     bv=_ti_blocks(st,Rs,starts,UB,set(req.xp)); bl=[x[0] for x in bv]
@@ -549,7 +566,9 @@ def solve_timed(req,st,UB,closure):
                 jump[i,M_]=(jh,row/need); row=row*(-max(0.0,UB-E)/need); row[:n][jh]=1.0; jr.append(row)
         A=sp.vstack([A,sp.csr_matrix(np.array(jr))]).tocsr(); b=np.concatenate([b,np.zeros(len(jr))])
     # worn pieces, the same way: a plan that wears i for t s has first got one piece of it, not before E
-    gm={}; jr=[]; T_sell=np.zeros(ni); T_sell[_T.sell[_T.sell<ni]]=_T.sellv[_T.sell<ni]
+    gm={}; jr=[]; glove={}; late=[]; T_sell=np.zeros(ni); T_sell[_T.sell[_T.sell<ni]]=_T.sellv[_T.sell<ni]
+    for i,z in CB_GLOVES.items():            # a charge counts what it cost, else gloves pay for each other
+        if _T.ipos.get(i,ni)<ni: T_sell[_T.ipos[i]]=z['gp']/z['n']
     for q,x in enumerate(bl):
         for i,js in x.gi.items():
             if st.items.get(i,0)<1-1e-9: gm.setdefault(i,[]).append(off[q]+js)
@@ -560,7 +579,7 @@ def solve_timed(req,st,UB,closure):
             if i in CB_GLOVES:
                 # gloves with charges: before the first second in them the whole price has been earned without them. The money of
                 # a plan never exceeds gp + sale value of its stock, and a column raises that by at most its own net value.
-                need=CB_GLOVES[i]['gp']-funds(st,_NoItems)
+                need=CB_GLOVES[i]['gp']-funds(st,_NoItems)-sum(st.items.get(h,0)*z['gp']/z['n'] for h,z in CB_GLOVES.items())
                 if not jh.any() or need<=1e-9: continue
                 if wealth is None:
                     wealth=np.maximum(0.0,-A0[gr].toarray().ravel()-T_sell@A0[ir:ir+ni])     # before the shares of boost prices
@@ -568,7 +587,7 @@ def solve_timed(req,st,UB,closure):
                 k1=min((k for k,R in enumerate(Rs) if R.amt.get(i,0)>=1-1e-9),default=0); E=starts[k1]
                 if not (row[~isact]>0).any(): E=max(E,need/top) if top>0 else UB
                 lev[jh]=np.maximum(lev[jh],sum(x<=E for x in starts)-1)
-                jump[i]=(jh,row/need); row=row*(-max(0.0,UB-E)/need); row[:n][jh]+=1.0; jr.append(row)
+                jump[i]=(jh,row/need); glove[i]=(jh,row/need,E); row=row*(-max(0.0,UB-E)/need); row[:n][jh]+=1.0; jr.append(row)
                 continue
             if not jh.any() or i not in _T.ipos: continue
             row=np.maximum(0.0,-Ar[ir+_T.ipos[i]].toarray().ravel()); k1=min((k for k,R in enumerate(Rs) if R.amt.get(i,0)>=1-1e-9),default=0); E=starts[k1]
@@ -588,6 +607,10 @@ def solve_timed(req,st,UB,closure):
                 th=starts[k]; L=np.zeros(nv); L[:n]=(lev>=k)&act
                 if th<=lo: rows.append(L-cost); rhs.append(-th)
                 else: q=(UB-th)/(UB-lo); rows.append(L-q*cost); rhs.append(-q*lo)
+            for th,jh in late:                             # time in gloves is at most T - (earliest time they can be paid)
+                L=np.zeros(nv); L[:n]=jh&act
+                if th<=lo: rows.append(L-cost); rhs.append(-th)
+                else: q=(UB-th)/(UB-lo); rows.append(L-q*cost); rhs.append(-q*lo)
             AA=sp.vstack([A,sp.csr_matrix(np.array(rows))]).tocsr(); status,fun,x,mg=_highs(cost,AA,np.concatenate([b,rhs]),UB,warm)
             if status!=0: return status,None,None,None,None
             if fun>=UB: return 2,None,None,None,None
@@ -601,6 +624,16 @@ def solve_timed(req,st,UB,closure):
     # cases, so the smallest bound of the open cases is a bound.
     r=optimum(A,b)
     if r[0]!=0: return {'status':r[0],'LB_h':None},Rs[-1]
+    if glove and not hasattr(st,'maxglove'):
+        jr=[]
+        for i,(jh,share,E) in glove.items():
+            if r[2][:n][jh].sum()<.05*r[1]: continue       # hardly worn: not worth a bound of its own
+            E0=first_glove(st,i,UB)
+            if E0<=E: continue
+            late.append((E0,jh)); row=share*-(UB-E0); row[:n][jh]+=1.0; jr.append(row)
+        if jr:
+            A=sp.vstack([A,sp.csr_matrix(np.array(jr))]).tocsr(); b=np.concatenate([b,np.zeros(len(jr))]); r=optimum(A,b,r[1]*(1-1e-9))
+            if r[0]!=0: return {'status':r[0],'LB_h':None},Rs[-1]
     base=[(A,b,r)]; mu=np.repeat([x[4] for x in bv],sz)[keep]
     if (mu>0).any() and r[2][:n][mu>0].sum()>=1:
         lo=r[1]*(1-1e-9); L=np.zeros(nv); L[:n]=mu>0; A1=sp.vstack([A,sp.csr_matrix(L)]).tocsr(); b1=np.concatenate([b,[0.0]])

@@ -11,7 +11,7 @@ def gmods_owned(a,st):
     return [m for g in GREL[a] if g in st.gown and not g.startswith('shop:') for m in GLOBAL[g]['mods']]
 
 def goal_done(req,st):
-    if st.gp+1e-6<req.gp: return False
+    if st.gp+1e-6<req.gp and funds(st,req)+1e-6<req.gp: return False       # stock is sold at the end
     if any(st.items.get(i,0)+1e-6<q for i,q in req.items.items()): return False
     if any(st.xp.get(s,0)+1e-6<x for s,x in req.xp.items()): return False
     if any(st.mxp.get(a,0)+1e-6<x for a,x in req.mxp.items()): return False
@@ -500,7 +500,9 @@ class Planner:
         for i,q in r['items'].items():
             tgt=s.aug.items.get(i)
             if q>0 and tgt and st.items.get(i,0)<tgt: dt=min(dt,max(1.0,(tgt-st.items.get(i,0))/q+1e-6))
-        if r.get('gp',0)>0 and st.gp<s.aug.gp: dt=min(dt,max(1.0,(s.aug.gp-st.gp)/r['gp']+1e-6))
+        if fr>0 and st.gp<s.aug.gp:
+            f0=funds(st,s.req)
+            if f0<s.aug.gp: dt=min(dt,max(1.0,(s.aug.gp-f0)/fr+1e-6))
         if a.id in s.aug.mxp and r.get('mxp'):
             dt=min(dt,max(1.0,(X(min(99,st.mlvl(a)+1))-st.mxp.get(a.id,0))/r['mxp']+1e-6))
         # how much of something to gather is a decision of its own: there the chunk stays a stop

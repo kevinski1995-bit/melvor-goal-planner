@@ -137,6 +137,8 @@ not decisions of the search yet; the bound of the start state already allows cap
 
 Bought in whole packs (`combos.GLOVES`), one charge per action while worn; `st.items` holds the charges left. In the bound
 the first second in them needs the whole price earned without them (same row and case split as the worn pieces).
+Every charge counts at its price there, else gloves pay for each other. If the LP wears a pair for more than 5 % of the
+time, `first_glove` bounds the earliest time its price can be earned without it (thiev50: 60 instead of 16 minutes).
 
 ## Column generation
 

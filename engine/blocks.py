@@ -83,11 +83,17 @@ def _find_opt(P,name):
             opt=(a,cname,gmods_owned(a,P.st)+mods,fl,p,[g for g in GEAR if P.st.items.get(g['item'],0)>=1 and g in GEAR_REL[a] and reqs_met(g['reqs'],P.st) and not (g['slot']=='Gloves' and any(k[0]=='item' and k[1] in CB_GLOVES for k,_ in creqs))])
             v,r,gs=P.eval_opt(opt)
             if name in _names(a,opt,gs): return opt,r,gs
+    # the plan says which pieces are worn; without LP prices eval_opt may choose others (money goals)
+    worn=set(name.split(' +')[-1].split(',')) if ' +' in name else set()
+    for opt in P.options([a for a in SIMACT if name.startswith(a.id+' ')],every=True):
+        a=opt[0]; gs=[g for g in opt[5] if g['item'] in worn]; ext=opt[2]+[m for g in gs for m in g['mods']]
+        if name in _names(a,opt,gs): return opt,finish_rates(a,rates(a,P.st,False,None,extra=ext,tablets=opt[3]),ext,opt[4]),gs
     raise KeyError('action not found while replaying: '+name)
 
-def _sell_for(P,g):
-    """replay of the search's sell-to-buy: sell sellable stock (never kept pieces) until the price is covered"""
-    pr=gprice(g) or 0; sold=[]
+def _sell_for(P,g): return _sell_until(P,gprice(g) or 0)
+def _sell_until(P,pr):
+    """sell sellable stock (never kept pieces) until GP reach pr"""
+    sold=[]
     for i,q in sorted(P.st.items.items(),key=lambda z:sells(z[0])):
         if P.st.gp>=pr: break
         x=q-keepq(i,P.req)
@@ -123,6 +129,8 @@ def to_blocks(req,plan,st=None):
             t+=dt
     # merge consecutive segments of the same action/gear/potion/tablets
     blocks=[]
+    if P.st.gp<req.gp<=funds(P.st,req)+1e-6:           # money goal: the stock is sold at the end
+        raw.append({'kind':'sell','start_s':t,'dur_s':0.0,'sell':_sell_until(P,req.gp),'until':[{'type':'goal'}]})
     for b in raw:
         p=blocks[-1] if blocks else None
         if p and b['kind']=='do' and p['kind']=='do' and all(p[k]==b[k] for k in ('action_id','variant','gear','potion','tablets')):
@@ -152,6 +160,8 @@ def render(blocks):
             sold=[(i,q) for i,q in b['sell'] if q>=0.5]
             if sold: s+="  (vorher verkaufen: "+", ".join(f"{q:.0f}x {iname(i)}" for i,q in sold)+")"
             out.append(s)
+        elif b['kind']=='sell':
+            out.append(f"{b['nr']:>3}. [{hms(b['start_s'])}] Verkaufen: "+", ".join(f"{q:.0f}x {iname(i)}" for i,q in b['sell'] if q>=0.5))
         else:
             extra=[]
             if b['gear']: extra.append("Ausrüstung: "+", ".join(iname(i) for i in b['gear']))
@@ -161,7 +171,7 @@ def render(blocks):
             for e in extra: out.append("       "+e)
             via=[]
             for c in b.get('via',[]):
-                if c['type'] in ('time','funds'): continue    # money stops are search-internal, not player milestones
+                if c['type'] in ('time','funds') or c['type']=='mastery' and c['action'] in ACT1 and c['level'] not in big_mastery(ACT1[c['action']].skill): continue    # money stops are search-internal, not player milestones
                 t=cond_text(c)
                 if t not in via: via.append(t)
             if via: out.append("       unterwegs: "+", ".join(via))

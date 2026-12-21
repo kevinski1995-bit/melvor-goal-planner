@@ -140,8 +140,13 @@ def first_plan(req,log=True,workers=None,eps=0.0):
     _S=Search(req); _S.pool=None; _S.every=False; _CUT='s'; root=_S.root_st; o,_=bound(req,root,INF,'s'); best=(INF,None)
     if o['status']!=0 or not o['LB_h']: return best
     lb=o['LB_h']*3600; W=min(workers or os.cpu_count() or 4,20); t0=time.time()
+    for _ in range(25):                  # the shortest horizon in which the goal is not ruled out gives the scale
+        o,_r=bound(req,root,lb*1.5,'s')
+        if o['status']!=2: break
+        lb*=1.5
+    if o['status']==0: lb=max(lb,o['LB_h']*3600)
     for rnd in range(3):
-        lim=[lb*1.5*40**(k/max(W-1,1)) for k in range(W)] if rnd==0 else [best[0]*(1-.012*k) for k in range(W)]
+        lim=[lb*1.05*12**(k/max(W-1,1)) for k in range(W)] if rnd==0 else [best[0]*(1-.012*k) for k in range(W)]
         old=best[0]; end=None; left=len(lim)
         with mp.get_context('spawn').Pool(W,_winit,(req,maxr,dict(search._XPIDX),'s',False,root)) as pool:     # leaving it ends the rest
             it=pool.imap_unordered(_play,lim)

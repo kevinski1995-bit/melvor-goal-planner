@@ -139,7 +139,7 @@ class Reach:
         for i,p in MATPRICE.items():                    # materials from the shop
             if s.gp>=p: s.amt[i]=max(s.amt.get(i,0),b0['amt'].get(i,0)+top.get(('item',i),0)*T+s.gp/p)
         for i,z in CB_GLOVES.items():                   # whole pairs only
-            if s.gp>=z['gp']: s.amt[i]=max(s.amt.get(i,0),b0['amt'].get(i,0)+math.floor(s.gp/z['gp'])*z['n'])
+            if s.gp>=z['gp'] and z['gp']<getattr(st,'maxglove',INF): s.amt[i]=max(s.amt.get(i,0),b0['amt'].get(i,0)+math.floor(s.gp/z['gp'])*z['n'])
         for a in SIMACT:                                # goal masteries can be fed from the pool
             x=top.get(('mxp',a.id),0)*T+b0['mxp'].get(a.id,0)+(s.pool.get(a.skill,0) if a.id in s.req.mxp else 0)
             if a.mastery and x>s.mxp.get(a.id,0): s.mxp[a.id]=x
