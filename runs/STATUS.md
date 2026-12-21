@@ -25,7 +25,7 @@ Der PC rechnet den Lauf zu Ende (bis ca. 00:15) und lädt die Ergebnisse dann no
     python3 -m venv .venv && . .venv/bin/activate
     pip install -r requirements.txt
     python engine/fetch_data.py          # Spieldaten nach engine/gamedata/
-    python engine/build_native.py        # fast.c -> fast.so (über ziglang)
+    python engine/build_native.py        # fast.c -> libfastcore.so (über ziglang)
     sh runs/kette.sh                     # alle 15 Ziele wie oben, je 300 s
     python engine/watch.py               # Live-Ansicht (watch.cmd)
 
