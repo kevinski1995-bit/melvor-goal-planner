@@ -231,7 +231,7 @@ class Search:
         buys=[]
         if kind=='buydo': S,opt,r,gs=what; buys=[(node.t,*e) for e in st2.log]; st2=st2.copy(); st2.log=(); node=Node(node.t,st2,node.plan,node.f)
         else: opt,r,gs=what
-        a=opt[0]; P=s.bind(node,{}); P.acts=P.boosts=None
+        a=opt[0]; P=s.bind(node,{}); P.acts=P.boosts=None; P.ratestops=s.every     # proof: every level at which another action may become better
         if s.every and getattr(parent,'R',None) is not None: P.acts,P.boosts=parent.keep
         steps=[]; T=0.0; plain=not opt[3] and not opt[4]      # a potion or tablet may stop paying off at a mastery level
         while True:

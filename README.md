@@ -103,6 +103,10 @@ A step goes on while only the rates of the same action change (its own mastery l
 chunk). Nothing else becomes possible or better there, so leaving at such a point gains nothing over leaving earlier or
 later. With a potion or tablet the stop stays, because these can stop paying off at a mastery level.
 
+Levels that unlock nothing but raise rates (thieving, combat) are played through in the `plan` phase and in the play-outs.
+The `proof` phase still stops there: such a level can make another action the better one, so leaving it out would not be
+proven. fish60: 330 stops -> 25 decisions, thiev50: 222 -> 32.
+
 ## Reference plans: run this before every commit to the model, the bound or the search
 
     .venv\Scripts\python.exe engine\reference.py check

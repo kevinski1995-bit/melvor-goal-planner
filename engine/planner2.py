@@ -41,9 +41,11 @@ def _milestones():
         for u in p.get('unlockRequirements',[])+p.get('purchaseRequirements',[]):
             if u.get('type')=='SkillLevel': lv.setdefault(u['skillID'],set()).add(u['level'])
     for sk in list(lv)+list(SKILLS): lv.setdefault(sk,set()).add(99)
+    UNLOCKS.update({k:sorted(v) for k,v in lv.items()})
     for sk in CB.CS: lv[sk]=set(range(2,100))      # combat: hit chance / max hit change with every level
     lv['melvorD:Thieving']=set(range(2,100))       # thieving: success chance (until it hits 100 %) and sleight-of-hand doubling grow with every level
     return {k:sorted(v) for k,v in lv.items()}
+UNLOCKS={}                # levels that unlock something; MILESTONES also has those that only change rates
 MILESTONES=_milestones()
 def _mastery_milestones(skill):
     out={99}
@@ -174,6 +176,7 @@ class _Bare:
     """only what _subsets reads; c lists every missing prerequisite, so the cached sums do not depend on it"""
     def __init__(s,st): s.gown=st.gown; s.owned=st.owned
 class Planner:
+    ratestops=True                # stop at levels that only change rates (thieving, combat); False: play on through them
     acts=None; boosts=None        # search: only these actions / purchases can matter (reach.relevant)
     def __init__(s,req,st=None,node=None,chunk=900,resolve_every=3*3600,log=False):
         s.req=req; s.st=(st or State()).copy(); s.node=node or ({},frozenset(),frozenset())
@@ -432,7 +435,10 @@ class Planner:
             if x>0:
                 L=level(st.xp.get(sk,0))
                 nxt=next((m for m in MILESTONES.get(sk,[99]) if m>L),None)
-                if nxt: dt=min(dt,max(1.0,(X(nxt)-st.xp.get(sk,0))/x+1e-6))
+                if nxt:
+                    q=max(1.0,(X(nxt)-st.xp.get(sk,0))/x+1e-6)
+                    if s.ratestops or nxt in UNLOCKS.get(sk,()): dt=min(dt,q)
+                    else: soft=min(soft,q)
         # mastery bonus levels of this action and pool thresholds (10/25/50/95 %)
         if a.mastery and r.get('mxp',0)>0:
             mm=MMILE.setdefault(a.skill,_mastery_milestones(a.skill)); ML=st.mlvl(a)

@@ -1,0 +1,1665 @@
+{
+ "goal": "thiev50",
+ "start": "new game (model.State())",
+ "seconds": 38767.43514739572,
+ "proven_bound_s": 26201.07010304735,
+ "proven_gap": 0.4796126644799452,
+ "eps": null,
+ "rules": {
+  "settings": {},
+  "keep_one_of": [
+   "melvorD:Almighty_Ring",
+   "melvorD:Amulet_Of_Burning_Leech",
+   "melvorD:Amulet_Of_Poison_Leech",
+   "melvorD:Amulet_of_Fishing",
+   "melvorD:Amulet_of_Looting",
+   "melvorD:Ancient_Ring_Of_Mastery",
+   "melvorD:Ancient_Ring_Of_Skills",
+   "melvorD:Ancient_Sword",
+   "melvorD:Ancient_Wizard_Boots",
+   "melvorD:Ancient_Wizard_Hat",
+   "melvorD:Aorpheats_Signet_Ring",
+   "melvorD:Barbarian_Gloves",
+   "melvorD:Bloodthirst_Amulet",
+   "melvorD:Bobs_Rake",
+   "melvorD:Bone_Necklace",
+   "melvorD:Burning_Amulet_of_Ash",
+   "melvorD:Burning_Amulet_of_Gold",
+   "melvorD:Burning_Amulet_of_Stardust",
+   "melvorD:Burning_Amulet_of_XP",
+   "melvorD:Christmas_Coal",
+   "melvorD:Circlet_of_Rhaelyx",
+   "melvorD:Clue_Chasers_Insignia",
+   "melvorD:Cooking_Skillcape",
+   "melvorD:Crown_of_Rhaelyx",
+   "melvorD:DEBUG_ITEM",
+   "melvorD:DEBUG_STICK",
+   "melvorD:Dragonfire_Shield",
+   "melvorD:Farming_Skillcape",
+   "melvorD:Firemaking_Skillcape",
+   "melvorD:Fishing_Skillcape",
+   "melvorD:Gold_Topaz_Ring",
+   "melvorD:Heavy_Gloves",
+   "melvorD:Hitpoints_Skillcape",
+   "melvorD:Jewel_of_Rhaelyx",
+   "melvorD:Magic_Crit_Amulet",
+   "melvorD:Melee_Crit_Amulet",
+   "melvorD:Message_In_A_Bottle",
+   "melvorD:Mining_Skillcape",
+   "melvorD:Mysterious_Stone",
+   "melvorD:Pirates_Lost_Ring",
+   "melvorD:Ranger_Boots",
+   "melvorD:Rangers_Hat",
+   "melvorD:Ring_Of_Balance",
+   "melvorD:Smithing_Skillcape",
+   "melvorD:Ultimate_Speed_Boots",
+   "melvorD:Warding_Shield",
+   "melvorD:Woodcutting_Skillcape",
+   "melvorF:Absorbing_Shield",
+   "melvorF:Agility_Skillcape",
+   "melvorF:Air_Acolyte_Wizard_Boots",
+   "melvorF:Air_Acolyte_Wizard_Hat",
+   "melvorF:Air_Adept_Wizard_Boots",
+   "melvorF:Air_Adept_Wizard_Hat",
+   "melvorF:Air_Expert_Wizard_Boots",
+   "melvorF:Air_Expert_Wizard_Hat",
+   "melvorF:Almighty_Lute",
+   "melvorF:Amulet_Of_Incantation",
+   "melvorF:Astrology_Skillcape",
+   "melvorF:Big_Ron",
+   "melvorF:Blacksmiths_Boots",
+   "melvorF:Blacksmiths_Hat",
+   "melvorF:Bobs_Gloves",
+   "melvorF:Book_Of_Scholars",
+   "melvorF:Book_of_Occults",
+   "melvorF:Boots_Of_Stealth",
+   "melvorF:Burning_Madness_Gloves",
+   "melvorF:Burning_Madness_Ring",
+   "melvorF:Burning_Mans_Boots",
+   "melvorF:Burning_Mans_Hat",
+   "melvorF:Cape_of_Arrow_Preservation",
+   "melvorF:Cape_of_Completion",
+   "melvorF:Cave_Giant_Boots",
+   "melvorF:Chapeau_Noir",
+   "melvorF:Chefs_Hat",
+   "melvorF:Chefs_Spoon",
+   "melvorF:Cloudburst_Staff",
+   "melvorF:Clown_Hat",
+   "melvorF:Confetti_Crossbow",
+   "melvorF:Crafters_Boots",
+   "melvorF:Crafters_Hat",
+   "melvorF:Crafting_Skillcape",
+   "melvorF:Deadeye_Amulet",
+   "melvorF:Earth_Acolyte_Wizard_Boots",
+   "melvorF:Earth_Acolyte_Wizard_Hat",
+   "melvorF:Earth_Adept_Wizard_Boots",
+   "melvorF:Earth_Adept_Wizard_Hat",
+   "melvorF:Earth_Expert_Wizard_Boots",
+   "melvorF:Earth_Expert_Wizard_Hat",
+   "melvorF:Fine_Coinpurse",
+   "melvorF:Fire_Acolyte_Wizard_Boots",
+   "melvorF:Fire_Acolyte_Wizard_Hat",
+   "melvorF:Fire_Adept_Wizard_Boots",
+   "melvorF:Fire_Adept_Wizard_Hat",
+   "melvorF:Fire_Expert_Wizard_Boots",
+   "melvorF:Fire_Expert_Wizard_Hat",
+   "melvorF:Fishermans_Boots",
+   "melvorF:Fishermans_Hat",
+   "melvorF:Fletchers_Boots",
+   "melvorF:Fletchers_Hat",
+   "melvorF:Fletching_Skillcape",
+   "melvorF:Glacia_God_Boots",
+   "melvorF:Glacia_God_Gloves",
+   "melvorF:Glacia_God_Helmet",
+   "melvorF:Gloves_of_Silence",
+   "melvorF:Golbin_Mask",
+   "melvorF:Gold_Crested_Shield",
+   "melvorF:Gold_Diamond_Ring",
+   "melvorF:Gold_Emerald_Ring",
+   "melvorF:Gold_Ruby_Necklace",
+   "melvorF:Gold_Ruby_Ring",
+   "melvorF:Gold_Sapphire_Ring",
+   "melvorF:Gold_Topaz_Necklace",
+   "melvorF:Green_Party_Hat",
+   "melvorF:Guardian_Amulet",
+   "melvorF:Herblore_Skillcape",
+   "melvorF:Hunters_Hat",
+   "melvorF:Hunters_Ring",
+   "melvorF:Jesters_Hat",
+   "melvorF:Jeweled_Necklace",
+   "melvorF:Knights_Defender",
+   "melvorF:Lumberjacks_Top",
+   "melvorF:Magic_Skillcape",
+   "melvorF:Max_Skillcape",
+   "melvorF:Merchants_Permit",
+   "melvorF:Miners_Boots",
+   "melvorF:Miners_Hat",
+   "melvorF:Miners_Helmet",
+   "melvorF:Miolite_Sceptre",
+   "melvorF:Natures_Blessing_Ring",
+   "melvorF:Necromancer_Boots",
+   "melvorF:Necromancer_Hat",
+   "melvorF:Performance_Enhancing_Boots",
+   "melvorF:Performance_Enhancing_Hat",
+   "melvorF:Pirate_Captain_Hat",
+   "melvorF:Poison_Virulence_Gloves",
+   "melvorF:Poison_Virulence_Ring",
+   "melvorF:Potion_Makers_Boots",
+   "melvorF:Potion_Makers_Hat",
+   "melvorF:Prayer_Skillcape",
+   "melvorF:Priest_Hat",
+   "melvorF:Ranged_Skillcape",
+   "melvorF:Recoil_Shield",
+   "melvorF:Relentless_Fury_Gloves",
+   "melvorF:Relentless_Fury_Ring",
+   "melvorF:Ring_Of_Power",
+   "melvorF:Ring_Of_Wealth",
+   "melvorF:Runecrafters_Boots",
+   "melvorF:Runecrafters_Hat",
+   "melvorF:Runecrafting_Skillcape",
+   "melvorF:Sailors_Top",
+   "melvorF:Shaman_Ring",
+   "melvorF:Shield_Of_Magic_Power",
+   "melvorF:Shield_Of_Melee_Power",
+   "melvorF:Shield_Of_Ranged_Power",
+   "melvorF:Silver_Emerald_Necklace",
+   "melvorF:Silver_Ruby_Necklace",
+   "melvorF:Silver_Sapphire_Necklace",
+   "melvorF:Silver_Topaz_Necklace",
+   "melvorF:Skillers_Boots",
+   "melvorF:Skillers_Hat",
+   "melvorF:Skull_Cape",
+   "melvorF:Slayer_Cowl_Basic",
+   "melvorF:Slayer_Cowl_Elite",
+   "melvorF:Slayer_Cowl_Master",
+   "melvorF:Slayer_Cowl_Strong",
+   "melvorF:Slayer_Helmet_Basic",
+   "melvorF:Slayer_Helmet_Elite",
+   "melvorF:Slayer_Helmet_Master",
+   "melvorF:Slayer_Helmet_Strong",
+   "melvorF:Slayer_Skillcape",
+   "melvorF:Slayer_Wizard_Hat_Basic",
+   "melvorF:Slayer_Wizard_Hat_Elite",
+   "melvorF:Slayer_Wizard_Hat_Master",
+   "melvorF:Slayer_Wizard_Hat_Strong",
+   "melvorF:Spiked_Shell_Gloves",
+   "melvorF:Spiked_Shell_Ring",
+   "melvorF:Star_Gazing_Boots",
+   "melvorF:Star_Gazing_Hat",
+   "melvorF:Summoning_Skillcape",
+   "melvorF:Thievers_Cape",
+   "melvorF:Thieving_Skillcape",
+   "melvorF:Top_Hat",
+   "melvorF:Township_Skillcape",
+   "melvorF:Training_Shield",
+   "melvorF:Warlock_Amulet",
+   "melvorF:Warm_Beanie",
+   "melvorF:Wasteful_Ring",
+   "melvorF:Water_Acolyte_Wizard_Boots",
+   "melvorF:Water_Acolyte_Wizard_Hat",
+   "melvorF:Water_Adept_Wizard_Boots",
+   "melvorF:Water_Adept_Wizard_Hat",
+   "melvorF:Water_Expert_Wizard_Boots",
+   "melvorF:Water_Expert_Wizard_Hat",
+   "melvorF:Woodcutters_Boots",
+   "melvorF:Woodcutters_Hat"
+  ]
+ },
+ "commit": "",
+ "date": "2026-12-21",
+ "plan": [
+  [
+   0.0,
+   "do",
+   "melvorF:Deedree ",
+   7.317074170731708
+  ],
+  [
+   7.317074170731708,
+   "do",
+   "melvorF:Deedree ",
+   7.3170731707317085
+  ],
+  [
+   14.634147341463416,
+   "do",
+   "melvorF:Deedree ",
+   21.951219512195127
+  ],
+  [
+   36.58536685365854,
+   "do",
+   "melvorF:Deedree ",
+   655.8146341463416
+  ],
+  [
+   692.4000010000002,
+   "do",
+   "melvorF:Deedree ",
+   771.0146341463413
+  ],
+  [
+   1463.4146351463414,
+   "buy",
+   "astro:melvorF:Ko:s0:1"
+  ],
+  [
+   1463.4146351463414,
+   "do",
+   "melvorF:MAN ",
+   11.089786827740921
+  ],
+  [
+   1474.5044219740823,
+   "sell",
+   "melvorF:Bobbys_Pocket",
+   0.009880837320314237
+  ],
+  [
+   1474.5044219740823,
+   "sell",
+   "melvorF:Golden_Stardust",
+   9.756097567642277
+  ],
+  [
+   1474.5044219740823,
+   "sell",
+   "melvorF:Stardust",
+   14.390243018375179
+  ],
+  [
+   1474.5044219740823,
+   "buy",
+   "agi:melvorF:CargoNet"
+  ],
+  [
+   1474.5044219740823,
+   "do",
+   "melvorF:MAN ",
+   5.447046051466036
+  ],
+  [
+   1479.9514680255484,
+   "do",
+   "melvorF:MAN ",
+   5.447046033819647
+  ],
+  [
+   1485.398514059368,
+   "do",
+   "melvorF:MAN ",
+   16.34113810145894
+  ],
+  [
+   1501.7396521608268,
+   "do",
+   "melvorF:MAN ",
+   70.48902608683248
+  ],
+  [
+   1572.2286782476592,
+   "do",
+   "melvorF:MAN ",
+   44.331721883175405
+  ],
+  [
+   1616.5604001308345,
+   "do",
+   "melvorF:MAN ",
+   15.20825205786998
+  ],
+  [
+   1631.7686521887044,
+   "do",
+   "melvorF:MAN ",
+   44.27737176282367
+  ],
+  [
+   1676.046023951528,
+   "do",
+   "melvorF:MAN ",
+   36.36066849531126
+  ],
+  [
+   1712.4066924468393,
+   "do",
+   "melvorF:MAN ",
+   32.10933517070254
+  ],
+  [
+   1744.5160276175418,
+   "do",
+   "melvorF:MAN ",
+   29.6878316982048
+  ],
+  [
+   1774.2038593157465,
+   "do",
+   "melvorF:MAN ",
+   2.1889354004801778
+  ],
+  [
+   1776.3927947162267,
+   "do",
+   "melvorF:MAN ",
+   25.48624851375877
+  ],
+  [
+   1801.8790432299854,
+   "do",
+   "melvorF:MAN ",
+   26.850339290297637
+  ],
+  [
+   1828.729382520283,
+   "do",
+   "melvorF:MAN ",
+   26.19855030698221
+  ],
+  [
+   1854.9279328272653,
+   "do",
+   "melvorF:MAN ",
+   25.917083366924558
+  ],
+  [
+   1880.8450161941898,
+   "do",
+   "melvorF:MAN ",
+   26.017845990996907
+  ],
+  [
+   1906.8628621851867,
+   "do",
+   "melvorF:MAN ",
+   26.191834133625118
+  ],
+  [
+   1933.054696318812,
+   "do",
+   "melvorF:MAN ",
+   8.570948335518693
+  ],
+  [
+   1941.6256446543312,
+   "do",
+   "melvorF:WOMAN ",
+   111.28429468204857
+  ],
+  [
+   2052.90993933638,
+   "do",
+   "melvorF:WOMAN ",
+   57.741189534927884
+  ],
+  [
+   2110.6511288713077,
+   "do",
+   "melvorF:WOMAN ",
+   3.484336169056989
+  ],
+  [
+   2114.1354650403646,
+   "do",
+   "melvorF:WOMAN ",
+   45.61125890970548
+  ],
+  [
+   2159.74672395007,
+   "do",
+   "melvorF:WOMAN ",
+   37.501626932589446
+  ],
+  [
+   2197.2483508826595,
+   "do",
+   "melvorF:WOMAN ",
+   33.1476385590561
+  ],
+  [
+   2230.3959894417158,
+   "do",
+   "melvorF:WOMAN ",
+   30.67191137588904
+  ],
+  [
+   2261.067900817605,
+   "do",
+   "melvorF:WOMAN ",
+   27.192480438971145
+  ],
+  [
+   2288.260381256576,
+   "do",
+   "melvorF:WOMAN ",
+   1.5011434411048117
+  ],
+  [
+   2289.7615246976807,
+   "do",
+   "melvorF:WOMAN ",
+   27.79210508945075
+  ],
+  [
+   2317.5536297871313,
+   "do",
+   "melvorF:WOMAN ",
+   27.134468314287023
+  ],
+  [
+   2344.6880981014183,
+   "do",
+   "melvorF:WOMAN ",
+   26.859215870841403
+  ],
+  [
+   2371.54731397226,
+   "do",
+   "melvorF:WOMAN ",
+   26.979589542519047
+  ],
+  [
+   2398.526903514779,
+   "do",
+   "melvorF:WOMAN ",
+   9.631110341068576
+  ],
+  [
+   2408.1580138558475,
+   "sell",
+   "melvorF:Bobbys_Pocket",
+   0.8294654717412772
+  ],
+  [
+   2408.1580138558475,
+   "buy",
+   "agi:melvorF:RopeClimb"
+  ],
+  [
+   2408.1580138558475,
+   "do",
+   "melvorF:WOMAN ",
+   3.9032698139031305
+  ],
+  [
+   2412.0612836697505,
+   "do",
+   "melvorF:WOMAN ",
+   3.9032698331154463
+  ],
+  [
+   2415.964553502866,
+   "do",
+   "melvorF:WOMAN ",
+   9.394133325387457
+  ],
+  [
+   2425.358686828253,
+   "do",
+   "melvorF:WOMAN ",
+   2.275302337508039
+  ],
+  [
+   2427.6339891657612,
+   "do",
+   "melvorF:WOMAN ",
+   24.714888226403048
+  ],
+  [
+   2452.3488773921645,
+   "do",
+   "melvorF:WOMAN ",
+   17.97167880941764
+  ],
+  [
+   2470.320556201582,
+   "do",
+   "melvorF:WOMAN ",
+   9.732530229346793
+  ],
+  [
+   2480.0530864309285,
+   "do",
+   "melvorF:WOMAN ",
+   28.365201491811874
+  ],
+  [
+   2508.4182879227405,
+   "do",
+   "melvorF:WOMAN ",
+   29.211063245096238
+  ],
+  [
+   2537.629351167837,
+   "do",
+   "melvorF:WOMAN ",
+   30.3148003535638
+  ],
+  [
+   2567.9441515214007,
+   "do",
+   "melvorF:WOMAN ",
+   31.49054970267229
+  ],
+  [
+   2599.434701224073,
+   "do",
+   "melvorF:WOMAN ",
+   32.8574912003688
+  ],
+  [
+   2632.2921924244415,
+   "do",
+   "melvorF:WOMAN ",
+   21.458532175451147
+  ],
+  [
+   2653.7507245998927,
+   "do",
+   "melvorF:WOMAN ",
+   12.82009818113504
+  ],
+  [
+   2666.570822781028,
+   "do",
+   "melvorF:WOMAN ",
+   35.925276173852914
+  ],
+  [
+   2702.496098954881,
+   "do",
+   "melvorF:WOMAN ",
+   37.638226232022745
+  ],
+  [
+   2740.1343251869034,
+   "do",
+   "melvorF:WOMAN ",
+   39.66794679341807
+  ],
+  [
+   2779.8022719803216,
+   "do",
+   "melvorF:WOMAN ",
+   41.868013183449044
+  ],
+  [
+   2821.6702851637706,
+   "do",
+   "melvorF:WOMAN ",
+   22.623871258480403
+  ],
+  [
+   2844.294156422251,
+   "do",
+   "melvorF:WOMAN ",
+   21.52892644603547
+  ],
+  [
+   2865.8230828682863,
+   "do",
+   "melvorF:WOMAN ",
+   46.601292346323525
+  ],
+  [
+   2912.42437521461,
+   "do",
+   "melvorF:WOMAN ",
+   49.447125828027566
+  ],
+  [
+   2961.8715010426376,
+   "do",
+   "melvorF:WOMAN ",
+   52.454600691788336
+  ],
+  [
+   3014.326101734426,
+   "do",
+   "melvorF:WOMAN ",
+   28.320346899812336
+  ],
+  [
+   3042.6464486342384,
+   "do",
+   "melvorF:WOMAN ",
+   11.77873934279122
+  ],
+  [
+   3054.4251879770295,
+   "do",
+   "melvorF:Deedree ",
+   14.634144742044327
+  ],
+  [
+   3069.0593327190736,
+   "do",
+   "melvorF:Deedree ",
+   900
+  ],
+  [
+   3969.0593327190736,
+   "do",
+   "melvorF:Deedree ",
+   303.9512211116144
+  ],
+  [
+   4273.010553830688,
+   "do",
+   "melvorF:Deedree ",
+   900
+  ],
+  [
+   5173.010553830688,
+   "do",
+   "melvorF:Deedree ",
+   900
+  ],
+  [
+   6073.010553830688,
+   "do",
+   "melvorF:Deedree ",
+   27.1832364918563
+  ],
+  [
+   6100.193790322544,
+   "sell",
+   "melvorF:Golden_Stardust",
+   2.6573015783670577
+  ],
+  [
+   6100.193790322544,
+   "buy",
+   "agi:melvorF:CargoNet"
+  ],
+  [
+   6100.193790322544,
+   "buy",
+   "astro:melvorF:Ko:s0:2"
+  ],
+  [
+   6100.193790322544,
+   "do",
+   "melvorF:WOMAN ",
+   15.860990483667454
+  ],
+  [
+   6116.054780806212,
+   "do",
+   "melvorF:WOMAN ",
+   60.28864311805751
+  ],
+  [
+   6176.34342392427,
+   "do",
+   "melvorF:WOMAN ",
+   64.22825468563963
+  ],
+  [
+   6240.571678609909,
+   "do",
+   "melvorF:WOMAN ",
+   54.640747687337054
+  ],
+  [
+   6295.212426297247,
+   "do",
+   "melvorF:WOMAN ",
+   13.77892116110195
+  ],
+  [
+   6308.991347458348,
+   "do",
+   "melvorF:WOMAN ",
+   72.84808178768066
+  ],
+  [
+   6381.839429246029,
+   "do",
+   "melvorF:WOMAN ",
+   77.80621340851924
+  ],
+  [
+   6459.645642654548,
+   "do",
+   "melvorF:WOMAN ",
+   55.39188355821648
+  ],
+  [
+   6515.0375262127645,
+   "sell",
+   "melvorF:Golden_Stardust",
+   4.004195203622263
+  ],
+  [
+   6515.0375262127645,
+   "buy",
+   "agi:melvorF:RopeClimb"
+  ],
+  [
+   6515.0375262127645,
+   "do",
+   "melvorF:WOMAN ",
+   27.169639659887128
+  ],
+  [
+   6542.207165872652,
+   "do",
+   "melvorF:WOMAN ",
+   86.94343616002018
+  ],
+  [
+   6629.150602032672,
+   "do",
+   "melvorF:WOMAN ",
+   93.12988582529405
+  ],
+  [
+   6722.280487857966,
+   "do",
+   "melvorF:WOMAN ",
+   26.284741906935214
+  ],
+  [
+   6748.565229764901,
+   "do",
+   "melvorF:WOMAN ",
+   73.294206775638
+  ],
+  [
+   6821.859436540539,
+   "do",
+   "melvorF:WOMAN ",
+   106.67853691440676
+  ],
+  [
+   6928.537973454945,
+   "do",
+   "melvorF:WOMAN ",
+   68.49915838882698
+  ],
+  [
+   6997.037131843772,
+   "do",
+   "melvorF:WOMAN ",
+   45.81468412762846
+  ],
+  [
+   7042.8518159714,
+   "do",
+   "melvorF:WOMAN ",
+   122.53809389487223
+  ],
+  [
+   7165.389909866272,
+   "do",
+   "melvorF:WOMAN ",
+   98.95983543843509
+  ],
+  [
+   7264.3497453047075,
+   "do",
+   "melvorF:WOMAN ",
+   32.56233468751697
+  ],
+  [
+   7296.912079992225,
+   "do",
+   "melvorF:WOMAN ",
+   141.05195306798603
+  ],
+  [
+   7437.964033060211,
+   "do",
+   "melvorF:WOMAN ",
+   112.4851876475556
+  ],
+  [
+   7550.449220707767,
+   "buy",
+   "agi:melvorF:CargoNet"
+  ],
+  [
+   7550.449220707767,
+   "do",
+   "melvorF:WOMAN ",
+   39.89290986587588
+  ],
+  [
+   7590.342130573643,
+   "do",
+   "melvorF:WOMAN ",
+   165.925519427798
+  ],
+  [
+   7756.26765000144,
+   "do",
+   "melvorF:WOMAN ",
+   100.80322855697031
+  ],
+  [
+   7857.070878558411,
+   "do",
+   "melvorF:WOMAN ",
+   77.5930021962693
+  ],
+  [
+   7934.663880754681,
+   "do",
+   "melvorF:WOMAN ",
+   191.8129793667675
+  ],
+  [
+   8126.476860121448,
+   "do",
+   "melvorF:WOMAN ",
+   1.0
+  ],
+  [
+   8127.476860121448,
+   "buy",
+   "agi:melvorF:RopeClimb"
+  ],
+  [
+   8127.476860121448,
+   "do",
+   "melvorF:WOMAN ",
+   60.05670604097012
+  ],
+  [
+   8187.5335661624185,
+   "do",
+   "melvorF:WOMAN ",
+   141.15135795055988
+  ],
+  [
+   8328.684924112978,
+   "do",
+   "melvorF:WOMAN ",
+   214.51597766884214
+  ],
+  [
+   8543.20090178182,
+   "do",
+   "melvorF:WOMAN ",
+   3.220107870322633
+  ],
+  [
+   8546.421009652142,
+   "do",
+   "melvorF:WOMAN ",
+   237.90698750909078
+  ],
+  [
+   8784.327997161232,
+   "do",
+   "melvorF:WOMAN ",
+   122.43742001657179
+  ],
+  [
+   8906.765417177805,
+   "buy",
+   "agi:melvorF:CargoNet"
+  ],
+  [
+   8906.765417177805,
+   "do",
+   "melvorF:WOMAN ",
+   136.39614186760966
+  ],
+  [
+   9043.161559045415,
+   "do",
+   "melvorF:WOMAN ",
+   255.75276975726612
+  ],
+  [
+   9298.91432880268,
+   "buy",
+   "agi:melvorF:RopeClimb"
+  ],
+  [
+   9298.91432880268,
+   "do",
+   "melvorF:WOMAN ",
+   25.149848604591963
+  ],
+  [
+   9324.064177407272,
+   "do",
+   "melvorF:WOMAN ",
+   296.77512361009434
+  ],
+  [
+   9620.839301017366,
+   "do",
+   "melvorF:WOMAN ",
+   101.73649888178869
+  ],
+  [
+   9722.575799899154,
+   "do",
+   "melvorF:WOMAN ",
+   217.99650570460963
+  ],
+  [
+   9940.572305603764,
+   "do",
+   "melvorF:WOMAN ",
+   238.40784196155815
+  ],
+  [
+   10178.980147565322,
+   "do",
+   "melvorF:WOMAN ",
+   106.21977569079179
+  ],
+  [
+   10285.199923256114,
+   "do",
+   "melvorF:WOMAN ",
+   371.47507206649067
+  ],
+  [
+   10656.674995322604,
+   "do",
+   "melvorF:WOMAN ",
+   16.1606104649176
+  ],
+  [
+   10672.835605787523,
+   "do",
+   "melvorF:WOMAN ",
+   383.98246818371706
+  ],
+  [
+   11056.818073971239,
+   "do",
+   "melvorF:WOMAN ",
+   149.41482812104172
+  ],
+  [
+   11206.23290209228,
+   "do",
+   "melvorF:WOMAN ",
+   282.1680108971598
+  ],
+  [
+   11488.40091298944,
+   "do",
+   "melvorF:WOMAN ",
+   294.5330081225049
+  ],
+  [
+   11782.933921111948,
+   "buy",
+   "agi:melvorF:CargoNet"
+  ],
+  [
+   11782.933921111948,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   106.64800222280532
+  ],
+  [
+   11889.581923334754,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   61.74652748365564
+  ],
+  [
+   11951.32845081841,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   46.97185892185642
+  ],
+  [
+   11998.300309740265,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   39.00387436266077
+  ],
+  [
+   12037.304184102926,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   34.697272209755326
+  ],
+  [
+   12072.001456312682,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   32.25581001001287
+  ],
+  [
+   12104.257266322695,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   30.29018125319069
+  ],
+  [
+   12134.547447575886,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   29.503584243526255
+  ],
+  [
+   12164.051031819412,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   28.880802938766845
+  ],
+  [
+   12192.93183475818,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   28.654212476629738
+  ],
+  [
+   12221.586047234809,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   28.84332995589778
+  ],
+  [
+   12250.429377190707,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   29.109748720203694
+  ],
+  [
+   12279.539125910911,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   29.543089039354612
+  ],
+  [
+   12309.082214950266,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   1.0
+  ],
+  [
+   12310.082214950266,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   29.35876990713799
+  ],
+  [
+   12339.440984857403,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   31.189386932378127
+  ],
+  [
+   12370.63037178978,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   32.171051753935394
+  ],
+  [
+   12402.801423543717,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   33.438645666493215
+  ],
+  [
+   12436.24006921021,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   34.788305341582756
+  ],
+  [
+   12471.028374551792,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   36.35235348952489
+  ],
+  [
+   12507.380728041317,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   38.027708255881315
+  ],
+  [
+   12545.408436297197,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   39.995241797372216
+  ],
+  [
+   12585.40367809457,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   41.961491381469706
+  ],
+  [
+   12627.36516947604,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   44.28626168631043
+  ],
+  [
+   12671.65143116235,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   46.80736799812651
+  ],
+  [
+   12718.458799160477,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   49.49942944560416
+  ],
+  [
+   12767.958228606081,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   46.223253807600244
+  ],
+  [
+   12814.181482413682,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   6.160284801855798
+  ],
+  [
+   12820.341767215537,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   55.576409451940734
+  ],
+  [
+   12875.918176667477,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   59.03721726433326
+  ],
+  [
+   12934.95539393181,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   62.8082242380964
+  ],
+  [
+   12997.763618169907,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   66.90128042883414
+  ],
+  [
+   13064.664898598741,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   71.37038962123862
+  ],
+  [
+   13136.03528821998,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   76.17718755799923
+  ],
+  [
+   13212.21247577798,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   81.41148086106053
+  ],
+  [
+   13293.623956639041,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   30.369413269660036
+  ],
+  [
+   13323.993369908701,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   56.60607891961216
+  ],
+  [
+   13380.599448828314,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   93.0756379317215
+  ],
+  [
+   13473.675086760035,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   99.68278748402282
+  ],
+  [
+   13573.357874244059,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   106.92295836392479
+  ],
+  [
+   13680.280832607983,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   114.74123366258596
+  ],
+  [
+   13795.022066270569,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   60.74973963581183
+  ],
+  [
+   13855.771805906379,
+   "buy",
+   "agi:melvorF:RopeClimb"
+  ],
+  [
+   13855.771805906379,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   61.11238418180389
+  ],
+  [
+   13916.884190088183,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   129.5371860427899
+  ],
+  [
+   14046.421376130973,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   139.30723902480423
+  ],
+  [
+   14185.728615155776,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   149.84638036152973
+  ],
+  [
+   14335.574995517307,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   82.75462184614155
+  ],
+  [
+   14418.329617363448,
+   "buy",
+   "agi:melvorF:CargoNet"
+  ],
+  [
+   14418.329617363448,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   79.93712414015668
+  ],
+  [
+   14498.266741503605,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   176.83174530468136
+  ],
+  [
+   14675.098486808287,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   190.51388391318727
+  ],
+  [
+   14865.612370721474,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   152.85130447380078
+  ],
+  [
+   15018.463675195275,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   52.46784612074825
+  ],
+  [
+   15070.931521316023,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   221.18893394032247
+  ],
+  [
+   15292.120455256345,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   238.69449350528043
+  ],
+  [
+   15530.814948761625,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   130.64289258814154
+  ],
+  [
+   15661.457841349766,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   126.82291149217124
+  ],
+  [
+   15788.280752841936,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   284.5644366517319
+  ],
+  [
+   16072.845189493668,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   255.58057475753972
+  ],
+  [
+   16328.42576425121,
+   "buy",
+   "agi:melvorF:RopeClimb"
+  ],
+  [
+   16328.42576425121,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   50.712514056302204
+  ],
+  [
+   16379.138278307511,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   325.00522270816657
+  ],
+  [
+   16704.14350101568,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   337.4868581865312
+  ],
+  [
+   17041.63035920221,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   13.86215271202987
+  ],
+  [
+   17055.49251191424,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   379.3658156178957
+  ],
+  [
+   17434.858327532136,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   377.00422728016116
+  ],
+  [
+   17811.8625548123,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   33.40557518274227
+  ],
+  [
+   17845.26812999504,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   443.42779398292276
+  ],
+  [
+   18288.695923977964,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   355.5757273777677
+  ],
+  [
+   18644.27165135573,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   124.2615679851602
+  ],
+  [
+   18768.53321934089,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   518.9706539852588
+  ],
+  [
+   19287.50387332615,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   258.21887166474284
+  ],
+  [
+   19545.722744990893,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   303.4092973296537
+  ],
+  [
+   19849.132042320547,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   608.0677199371146
+  ],
+  [
+   20457.19976225766,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   65.69425113293762
+  ],
+  [
+   20522.894013390596,
+   "buy",
+   "agi:melvorF:CargoNet"
+  ],
+  [
+   20522.894013390596,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   603.8378124741309
+  ],
+  [
+   21126.73182586473,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   454.89309295663395
+  ],
+  [
+   21581.624918821362,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   271.7567626466995
+  ],
+  [
+   21853.38168146806,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   787.1196117796095
+  ],
+  [
+   22640.50129324767,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   90.48451782526658
+  ],
+  [
+   22730.985811072936,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   761.8858270276841
+  ],
+  [
+   23492.87163810062,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   485.3093157713319
+  ],
+  [
+   23978.18095387195,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   438.49292449535767
+  ],
+  [
+   24416.673878367306,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   900
+  ],
+  [
+   25316.673878367306,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   16.90392321719869
+  ],
+  [
+   25333.577801584506,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   84.50431702559511
+  ],
+  [
+   25418.082118610102,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   900
+  ],
+  [
+   26318.082118610102,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   185.12404030018143
+  ],
+  [
+   26503.206158910285,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   302.0016629034069
+  ],
+  [
+   26805.207821813692,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   874.4773401184392
+  ],
+  [
+   27679.68516193213,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   725.5805489882409
+  ],
+  [
+   28405.265710920372,
+   "buy",
+   "agi:melvorF:RopeClimb"
+  ],
+  [
+   28405.265710920372,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   539.2917679560878
+  ],
+  [
+   28944.55747887646,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   900
+  ],
+  [
+   29844.55747887646,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   300.6713160608684
+  ],
+  [
+   30145.228794937328,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   155.6581852862401
+  ],
+  [
+   30300.886980223568,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   900
+  ],
+  [
+   31200.886980223568,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   570.9823375958225
+  ],
+  [
+   31771.86931781939,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   264.5162378906059
+  ],
+  [
+   32036.385555709996,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   900
+  ],
+  [
+   32936.385555709996,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   431.26476223018227
+  ],
+  [
+   33367.65031794018,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   725.397521823459
+  ],
+  [
+   34093.04783976363,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   900
+  ],
+  [
+   34993.04783976363,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   106.38838541052449
+  ],
+  [
+   35099.436225174155,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   900
+  ],
+  [
+   35999.436225174155,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   331.80945930604656
+  ],
+  [
+   36331.24568448021,
+   "buy",
+   "agi:melvorF:CargoNet"
+  ],
+  [
+   36331.24568448021,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   660.5288320133313
+  ],
+  [
+   36991.77451649354,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   900
+  ],
+  [
+   37891.77451649354,
+   "do",
+   "melvorF:ASSISTANT_COOK ",
+   875.6606309021831
+  ]
+ ]
+}
