@@ -192,7 +192,7 @@ class _Bare:
     def __init__(s,st): s.gown=st.gown; s.owned=st.owned
 class Planner:
     useful=None                   # items (and '$') whose amount matters for a later step; None: all of them
-    ratestops=True                # stop at levels that only change rates (thieving, combat); False: play on through them
+    ratestops=True                # proof: every stop is a decision; False: play on where only rates change (levels, mastery, chunk)
     acts=None; boosts=None        # search: only these actions / purchases can matter (reach.relevant)
     def __init__(s,req,st=None,node=None,chunk=900,resolve_every=3*3600,log=False):
         s.req=req; s.st=(st or State()).copy(); s.node=node or ({},frozenset(),frozenset())
@@ -489,7 +489,7 @@ class Planner:
         if soft<dt and (u is None or any(q>0 and i in u for i,q in r['items'].items()) or '$' in u and fr>0): dt=min(dt,s.chunk)
         # soft stop: only the rates of this very action change (its own mastery level), or nothing at all (chunk). Nothing
         # else becomes better or possible there, so it is no point to decide anew; the search plays on (search.make_child)
-        s.soft=soft<dt; return min(dt,soft)
+        s.soft=soft<dt and not s.ratestops; return min(dt,soft)
     def spend_pool(s):
         """spend pool XP on goal masteries (pool targets are kept)"""
         st=s.st

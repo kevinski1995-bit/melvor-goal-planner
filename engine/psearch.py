@@ -147,21 +147,23 @@ def first_plan(req,log=True):
         if log: print(f"  play-out plan {z[0]/3600:.4f} h",flush=True)
     return best
 STAGES=(.05,.02,.01)
-def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True,eps=0.01,proven=0.0,stages=None,begin=None):
+def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True,eps=0.01,proven=0.0,rootp=0.0,stages=None,begin=None):
     if not FARMING and req.xp.get('melvorD:Farming',0)>0: raise ValueError('Farming runs in the background: no goal with Farming XP')
     t0=time.time(); best=plan; cnt=itertools.count(); S=Search(req); root=root or S.root_st
     # proven: lower bound over ALL actions known so far (s). The LP of the root covers every action in both phases, so
     # its value counts in the plan phase too; it is solved again whenever the best plan got shorter.
+    # rootp: the part of it that comes from the LP of the start state alone. It holds for every plan made of the actions the
+    # search knows, wherever they switch; the bound of the finished search only for plans that switch at the stops.
     # stages: {tolerance: [seconds since begin, best plan h, proven bound h]}, one search passes them one by one.
     stages={} if stages is None else stages; begin=begin or t0; rootfly={}; rootcut=INF
     def mark():
         if not (UB<INF and proven>0): return
         for e in sorted({*(x for x in STAGES if x>eps),eps},reverse=True):
             if e not in stages and UB<=proven*(1+e)+1e-6:
-                stages[e]=[round(time.time()-begin,1),UB/3600,proven/3600]
-                if log: print(f"  STAGE {e:.1%} after {hms(time.time()-begin)}: plan {UB/3600:.4f} h, proven at most {UB/proven-1:.2%} slower than the best possible",flush=True)
+                stages[e]=[round(time.time()-begin,1),UB/3600,proven/3600,rootp/3600]
+                if log: print(f"  STAGE {e:.1%} after {hms(time.time()-begin)}: plan {UB/3600:.4f} h, proven at most {UB/proven-1:.2%} slower than the best possible (start bound alone {UB/rootp-1 if rootp>0 else INF:.2%})",flush=True)
     state='starting'; laststat=0.0; nlp=nexp=0
-    def stat(): write_status(status,name=name or req.label,state=state,start=t0,limit=tlimit,proof=every,LB_h=LB/3600,UB_h=UB/3600 if UB<INF else None,eps=eps,begin=begin,proven_h=proven/3600,stages=[[e,*v] for e,v in sorted(stages.items(),reverse=True)],hist=hist,lps=nlp,open=len(heap) if state!='starting' else 0,workers=workers)
+    def stat(): write_status(status,name=name or req.label,state=state,start=t0,limit=tlimit,proof=every,LB_h=LB/3600,UB_h=UB/3600 if UB<INF else None,eps=eps,begin=begin,proven_h=proven/3600,root_h=rootp/3600,stages=[[e,*v] for e,v in sorted(stages.items(),reverse=True)],hist=hist,lps=nlp,open=len(heap) if state!='starting' else 0,workers=workers)
     hist=[]; LB=0.0; stat()
     maxr=max_rates(bound3.solve(req,root)['cols'])
     ex=ProcessPoolExecutor(workers,mp_context=mp.get_context('spawn'),initializer=_winit,initargs=(req,maxr,dict(search._XPIDX),cuts,every,root))
@@ -209,7 +211,7 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
             if not fly and not heap:
                 LB=max(LB,cut()); done=True
                 if every: proven=max(proven,cut())
-                for fu,c_ in rootfly.items(): proven=max(proven,min(fu.result(),c_))       # may spare the proof phase
+                for fu,c_ in rootfly.items(): rootp=max(rootp,min(fu.result(),c_)); proven=max(proven,rootp)       # may spare the proof phase
                 rootfly.clear()
                 mark(); break
             LB=max(LB,min(lower(),cut()))
@@ -217,7 +219,7 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
             mark()
             if UB<=proven*(1+eps)+1e-6: LB=max(LB,proven); done=True; break
             if not every and not rootfly and cut()<rootcut-1: rootcut=cut(); rootfly[ex.submit(_rootbound,rootcut)]=rootcut
-            for fu in [x for x in rootfly if x.done()]: c_=rootfly.pop(fu); proven=max(proven,min(fu.result(),c_))
+            for fu in [x for x in rootfly if x.done()]: c_=rootfly.pop(fu); rootp=max(rootp,min(fu.result(),c_)); proven=max(proven,rootp)
             for fu in [x for x in rolls if x.done()]:
                 n=rolls.pop(fu); z=fu.result(); nroll+=1
                 if z and z[0]<UB:
@@ -240,4 +242,4 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
     finally:
         mark(); stat()
         ex.shutdown(wait=True,cancel_futures=True)      # running LPs finish (well under a second)
-    return {'UB_h':UB/3600,'LB_h':LB/3600,'gap':(UB-LB)/UB if UB<INF else None,'proven_h':proven/3600,'eps':eps,'dominated':dom.hits,'rollouts':nroll,'proved':done,'plan':best,'expanded':nexp,'lps':nlp,'secs':time.time()-t0}
+    return {'UB_h':UB/3600,'LB_h':LB/3600,'gap':(UB-LB)/UB if UB<INF else None,'proven_h':proven/3600,'root_h':rootp/3600,'eps':eps,'dominated':dom.hits,'rollouts':nroll,'proved':done,'plan':best,'expanded':nexp,'lps':nlp,'secs':time.time()-t0}

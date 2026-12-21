@@ -18,13 +18,13 @@ if __name__=='__main__':
         h,p=plan(r); UB=h*3600 if h else INF
         if h: best=[(x[0],'buy','shop:'+x[2]) if x[1]=='shop' else (x[0],'buy',x[2]) if x[1]=='build' else x for x in p.plan]   # same words as the search
     print(f"start plan {UB/3600:.4f} h after {time.time()-t0:.0f} s",flush=True)
-    mode=sys.argv[6] if len(sys.argv)>6 else 'both'; t0=time.time(); stages={}; proven=0.0
+    mode=sys.argv[6] if len(sys.argv)>6 else 'both'; t0=time.time(); stages={}; proven=rootp=0.0
     for every in {'plan':(False,),'proof':(True,),'both':(False,True)}[mode]:
         left=tl-(time.time()-t0); left=left/2 if mode=='both' and not every else left
         print('phase',('plan','proof')[every],flush=True)
-        o=run(r,UB=UB,plan=best,tlimit=left,report=rep,workers=W,cuts=cuts,name=goal+(' Planen',' Beweisen')[every],every=every,eps=eps,proven=proven,stages=stages,begin=t0,
+        o=run(r,UB=UB,plan=best,tlimit=left,report=rep,workers=W,cuts=cuts,name=goal+(' Planen',' Beweisen')[every],every=every,eps=eps,proven=proven,rootp=rootp,stages=stages,begin=t0,
           status=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'runs',f'status_{goal}.json'))
-        UB=o['UB_h']*3600; best=o['plan']; proven=o['proven_h']*3600
+        UB=o['UB_h']*3600; best=o['plan']; proven=o['proven_h']*3600; rootp=o['root_h']*3600
         print('PHASE',('plan','proof')[every],{k:v for k,v in o.items() if k!='plan'},flush=True)
         if eps in stages: break                # already proven over all actions
     pl=o.pop('plan'); print('RESULT',o,flush=True)
