@@ -3,6 +3,17 @@ import glob, json, os, sys, time
 R=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'runs')
 def hms(s): s=max(0,int(s)); return f"{s//3600}:{s//60%60:02d}:{s%60:02d}"
 def clock(t): return time.strftime('%H:%M',time.localtime(t))
+def estimate(hist):
+    """total run time in s until the lower bound meets the best plan, None = no basis yet, inf = no progress.
+    The bound rises ever more slowly, close to a + b*log(time); fitted to the last 60 % of the run."""
+    if len(hist)<4 or hist[-1][0]<40: return None
+    import math
+    ub=hist[-1][2]; p=[(math.log(t),lb) for t,lb,_ in hist if t>=0.4*hist[-1][0]]
+    if len(p)<4: return None
+    mx=sum(x for x,_ in p)/len(p); my=sum(y for _,y in p)/len(p); b=sum((x-mx)*(y-my) for x,y in p)/sum((x-mx)**2 for x,_ in p)
+    if b<=1e-12: return math.inf
+    e=math.log(hist[-1][0])+(ub-hist[-1][1])/b
+    return math.exp(e) if e<30 else math.inf
 def show(d,now):
     end=d['start']+d['limit']; live=d['state'] in ('starting','running'); lost=live and now-d['updated']>60
     t=(d['updated'] if lost or not live else now)-d['start']; lb,ub=d['LB_h'],d['UB_h']
@@ -14,6 +25,12 @@ def show(d,now):
         out.append(f"  laeuft seit {hms(t)}   noch hoechstens {hms(end-now)}   Ende spaetestens {clock(end)} (frueher, falls vollstaendig)")
     else: out.append(f"  {({'proved':'FERTIG, Suche vollstaendig','time limit':'FERTIG, Hoechstzeit erreicht, Suche nicht vollstaendig'}).get(d['state'],'ABGEBROCHEN')} um {clock(d['updated'])} nach {hms(t)}")
     if ub: out.append(f"  bester Plan {ub:.4f} h   Untergrenze {lb:.4f} h   Luecke {(ub-lb)/ub:.1%}   geprueft {d['lps']}")
+    if live and not lost:
+        e=estimate(d.get('hist',[]))
+        if e is None: s='noch zu frueh'
+        elif e<=d['limit']: s=f"fertig ca. {clock(d['start']+e)} (nach {hms(e)}), grob hochgerechnet"
+        else: s=f"wird bis {clock(end)} nicht vollstaendig"+(f", braeuchte etwa {e/3600:.0f} h" if 3600<=e<100*3600 else ', braeuchte weit ueber 100 h' if e>=100*3600 else '')
+        out.append('  Schaetzung: '+s)
     if not d.get('proof'): out.append('  (Planungsphase: Untergrenze gilt nur fuer die vorausgewaehlten Aktionen, kein Beweis)')
     return '\n'.join(out)
 def main():

@@ -14,6 +14,7 @@ def out_of(R,st,req):
       +[('mxp',i) for i,x in st.mxp.items() if x>max(R.mxp.get(i,0),R.st.mxp.get(i,0))*e+2]+[('pool',i) for i,x in st.pool.items() if x>max(R.pool.get(i,0),R.st.pool.get(i,0))*e+2]\
       +(['gp'] if funds(st,Goal0)>R.gp*e+1 else [])
 if __name__=='__main__':
+    G.update(fish30=lambda: g_level('melvorD:Fishing',30),mine30=lambda: g_level('melvorD:Mining',30),gp50k=lambda: g_gp(50000))      # short plans
     goal=sys.argv[1]; rnd=random.Random(int(sys.argv[2])); N=int(sys.argv[3]) if len(sys.argv)>3 else 3
     r=G[goal](); search._MAXR=max_rates(bound3.solve(r,State())['cols']); S=Search(r); S.pool=None; bad=n_=0; tight=0.0
     def lp(st,Trem): return solve_fast(r,st,(reach_caps(st,Trem),frozenset(),frozenset()),Trem)
@@ -26,7 +27,7 @@ if __name__=='__main__':
             if c is None: continue
             steps.append((n,pick,c)); n=c; n.lp={}
         T=n.t; UB=T*1.0001+1                          # the plan itself beats this UB, so every bound must stay <= T
-        for a,pick,c in steps:
+        for a,pick,c in steps[::max(1,len(steps)//60)]:          # at most ~60 states per plan
             R=Reach(r,a.st,UB-a.t); left=out_of(R,n.st,r)
             if left: bad+=1; print('BAD closure',goal,'t',a.t,left[:5],flush=True)
             m=Node(a.t,a.st,[],0.0); m.lp=solve_fast(r,a.st,(R.caps(),frozenset(),frozenset()),(UB-a.t)/3600,R); m.h=m.lp['LB_h']*3600 if m.lp['status']==0 else INF

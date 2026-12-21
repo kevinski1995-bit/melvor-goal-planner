@@ -38,7 +38,7 @@ def lp_bound(req,st,Trem,cuts,R=None):
     return solve_fast(req,st,(caps,frozenset(),frozenset()),(Trem/3600 if cuts=='h' else Trem) if Trem<INF else None)
 def _work(blob,t,f,UB):
     """LP of one state and, unless pruned, its children: (h, [(t, key, step, goal reached, state)], times)"""
-    t0=time.perf_counter(); st=unpack(blob); R=closure(_S.req,st,UB-t) if _S.every else None; o=lp_bound(_S.req,st,UB-t,_CUT,R); t1=time.perf_counter()
+    t0=time.perf_counter(); st=unpack(blob); R=closure(_S.req,st,UB-t); o=lp_bound(_S.req,st,UB-t,_CUT,R); t1=time.perf_counter()
     if o['status']==2: return INF,[],(t1-t0,0)          # infeasible: no plan faster than UB from here
     h=o['LB_h']*3600 if o['status']==0 else 0.0         # solver trouble is no proof: keep the node
     if max(f,t+h)>=UB: return h,[],(t1-t0,0)
@@ -70,8 +70,8 @@ def path(n):
 def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,root=None,status=None,name='',every=True):
     t0=time.time(); best=plan; cnt=itertools.count(); S=Search(req); root=root or S.root_st
     state='starting'; laststat=0.0; nlp=nexp=0
-    def stat(): write_status(status,name=name or req.label,state=state,start=t0,limit=tlimit,proof=every,LB_h=LB/3600,UB_h=UB/3600 if UB<INF else None,lps=nlp,open=len(heap) if state!='starting' else 0,workers=workers)
-    LB=0.0; stat()
+    def stat(): write_status(status,name=name or req.label,state=state,start=t0,limit=tlimit,proof=every,LB_h=LB/3600,UB_h=UB/3600 if UB<INF else None,hist=hist,lps=nlp,open=len(heap) if state!='starting' else 0,workers=workers)
+    hist=[]; LB=0.0; stat()
     maxr=max_rates(bound3.solve(req,root)['cols'])
     ex=ProcessPoolExecutor(workers,mp_context=mp.get_context('spawn'),initializer=_winit,initargs=(req,maxr,dict(search._XPIDX),cuts,every))
     heap=[(0.0,0.0,next(cnt),PNode(0.0,pack(root),None,None,b''))]; fly={}; seen={}; LB=0.0
@@ -101,7 +101,11 @@ def run(req,UB=INF,plan=None,tlimit=3600,report=60,workers=4,cuts='s',log=True,r
                 n,f=fly.pop(fu); h,kids,(a,b)=fu.result(); nlp+=1; tl+=a; tg+=b
                 f=max(f,n.t+h)
                 if f<UB and kids: n.kids=kids; heapq.heappush(heap,(f,-n.t,next(cnt),n))
-            if time.time()-laststat>2: laststat=time.time(); stat()
+            if time.time()-laststat>2:
+                laststat=time.time(); x=laststat-t0
+                if UB<INF and LB>0 and (not hist or x-hist[-1][0]>=5):
+                    hist.append((round(x,1),LB/3600,UB/3600)); hist[:]=hist if len(hist)<400 else hist[::2]
+                stat()
             if log and time.time()-last>report:
                 last=time.time()
                 print(f"  [{last-t0:.0f}s, max {hms(t0+tlimit-last)} left] LB {LB/3600:.4f} h  UB {UB/3600:.4f} h  open {len(heap)}  expanded {nexp}  LPs {nlp}  ({nlp/(last-t0):.0f}/s, LP {1000*tl/max(nlp,1):.0f} ms, children {1000*tg/max(nlp,1):.0f} ms)",flush=True)

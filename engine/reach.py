@@ -167,7 +167,9 @@ def relevant(R,P):
         for k,x in r['xp2'].items(): v[('xp',k)]=v.get(('xp',k),0)+x
         for k,x in r['marks'].items(): v[('marks',k)]=x
         for it,q in r['items'].items():
-            if q>0 and it!='ANY_ITEM': v[('item',it)]=q; v['funds']+=q*sells(it)
+            if q>0 and it!='ANY_ITEM':
+                v[('item',it)]=q
+                if amt(it)>=keepq(it,req)-1e-9: v['funds']+=q*sells(it)      # kept pieces bring no money
         now.append((i,b,v))
     nowv={b:v for _,b,v in now}
     def geq(v,m): return all(v.get(k,0)>=m[k]*(1-1e-12) for k in m if k in U and m[k]>0)

@@ -205,7 +205,7 @@ class Search:
                 D=P.duals; gpv=D.get(('gp',),0)
                 for i,q in sorted(P.st.items.items(),key=lambda z:D.get(('item',z[0]),0)/max(sells(z[0]),1e-9)):
                     if P.st.gp>=pr: break
-                    x=q-s.req.items.get(i,0)
+                    x=q-keepq(i,s.req)
                     if x>1e-9 and sells(i)>0:
                         x=min(x,(pr-P.st.gp)/sells(i)+1e-9) if gpv==0 else x
                         P.st.items[i]-=x; P.st.gp+=x*sells(i)
