@@ -88,6 +88,21 @@ def keepq(i,req):
 def funds(st,req):
     """GP on hand plus the sale value of stock that may be sold"""
     return st.gp+sum(max(0.0,q-keepq(i,req))*sells(i) for i,q in st.items.items() if q>0)
+# ---------- materials bought just in time ----------
+# Exchange argument: the price is fixed and a purchase takes no time, so buying a unit in the very second it is used up is
+# never worse than earlier. Own stock is used first: it sells for less than the shop asks.
+MATPRICE={}
+for _si in SHOPITEM:
+    if len(_si['items'])==1 and not _si['req']:
+        (_i,_q),=_si['items'].items()
+        if _i not in GEAR_ITEMS and _si['gp']/_q>=sells(_i): MATPRICE[_i]=min(MATPRICE.get(_i,1e18),_si['gp']/_q)
+def buymat(st,r):
+    """rates with the inputs that are out of stock paid in GP instead"""
+    l=[i for i,q in r['items'].items() if q<0 and i in MATPRICE and st.items.get(i,0)<=1e-9]
+    if not l: return r
+    r=dict(r); it=dict(r['items']); r['gp']=(r.get('gp',0) or 0)+sum(it[i]*MATPRICE[i] for i in l)
+    for i in l: it[i]=0.0
+    r['items']=it; return r
 # ---------- purchases in canonical form: buy only directly before an action that uses the boost ----------
 # Exchange argument: a purchase takes no time, its price is fixed, and unspent GP / stock stays available.
 # If the bought boost does not change the rates of the next action, buying after that action is just as
@@ -176,6 +191,7 @@ class _Bare:
     """only what _subsets reads; c lists every missing prerequisite, so the cached sums do not depend on it"""
     def __init__(s,st): s.gown=st.gown; s.owned=st.owned
 class Planner:
+    useful=None                   # items (and '$') whose amount matters for a later step; None: all of them
     ratestops=True                # stop at levels that only change rates (thieving, combat); False: play on through them
     acts=None; boosts=None        # search: only these actions / purchases can matter (reach.relevant)
     def __init__(s,req,st=None,node=None,chunk=900,resolve_every=3*3600,log=False):
@@ -403,7 +419,7 @@ class Planner:
         st.gown.add(g); s.plan.append((s.t,'build',g)); return True
     # ---------- apply a rate vector for dt seconds ----------
     def apply(s,a,r,dt):
-        st=s.st
+        st=s.st; r=buymat(st,r)
         st.xp[a.skill]=st.xp.get(a.skill,0)+r['xp']*dt
         for sk,x in r['xp2'].items(): st.xp[sk]=st.xp.get(sk,0)+x*dt
         if r.get('per'):
@@ -425,7 +441,8 @@ class Planner:
         for f,x in r['marks'].items(): st.marks[f]=min(61,st.marks.get(f,0)+x*dt)
         s.t+=dt
     def step_len(s,a,r):
-        st=s.st; dt=INF; soft=s.chunk; r=net(r)
+        st=s.st; dt=INF; soft=s.chunk; r=net(buymat(st,r))
+        if r.get('gp',0)<0: dt=min(dt,max(0.0,st.gp)/-r['gp'])            # money for materials runs out
         for i,q in r['items'].items():
             if q<0 and i!='ANY_ITEM': dt=min(dt,max(0,st.items.get(i,0))/-q)
         # stop only at milestones: the next skill level that unlocks anything (actions, boosts, gear,
@@ -467,6 +484,9 @@ class Planner:
         if r.get('gp',0)>0 and st.gp<s.aug.gp: dt=min(dt,max(1.0,(s.aug.gp-st.gp)/r['gp']+1e-6))
         if a.id in s.aug.mxp and r.get('mxp'):
             dt=min(dt,max(1.0,(X(min(99,st.mlvl(a)+1))-st.mxp.get(a.id,0))/r['mxp']+1e-6))
+        # how much of something to gather is a decision of its own: there the chunk stays a stop
+        u=s.useful
+        if soft<dt and (u is None or any(q>0 and i in u for i,q in r['items'].items()) or '$' in u and fr>0): dt=min(dt,s.chunk)
         # soft stop: only the rates of this very action change (its own mastery level), or nothing at all (chunk). Nothing
         # else becomes better or possible there, so it is no point to decide anew; the search plays on (search.make_child)
         s.soft=soft<dt; return min(dt,soft)

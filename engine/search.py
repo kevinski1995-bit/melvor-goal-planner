@@ -177,7 +177,10 @@ class Search:
         """restrict P to the actions and purchases a plan faster than UB may need (reach.py; proof mode only)"""
         P.acts=P.boosts=None; R=getattr(node,'R',None)
         if not s.every or R is None: return
-        keep,_=relevant(R,P); P.acts=list(keep); P.boosts=R.B; node.keep=(P.acts,P.boosts)
+        keep,U=relevant(R,P); P.acts=list(keep); P.boosts=R.B
+        u={k[1] for k in U if k[0]=='item' and k[1] not in GEAR_ITEMS}        # pieces to wear have a stop of their own
+        if 'funds' in U and any(i in MATPRICE for a in keep for i in a.inputs): u.add('$')
+        node.keep=(P.acts,P.boosts,u)
     def variants(s,P,opt):
         """rate variants of an option by worn gear: a single harmless piece per slot is worn, else every choice"""
         if not s.every: return [P.eval_opt(opt)]
@@ -190,12 +193,29 @@ class Search:
             r=finish_rates(a,rates(a,P.st,False,None,extra=e,tablets=fl),e,p); out.append((P.value(a,r),r,gs))
         return out
     def runs(s,P,r):
-        return r['aps']>0 and not any(q<0 and i!='ANY_ITEM' and P.st.items.get(i,0)<=1e-9 for i,q in net(r)['items'].items())
+        r=net(buymat(P.st,r))
+        if r['aps']<=0 or r.get('gp',0)<0 and P.st.gp<=max(1e-6,-r['gp']): return False
+        return not any(q<0 and i!='ANY_ITEM' and P.st.items.get(i,0)<=1e-9 for i,q in r['items'].items())
     def add_actions(s,P,kids):
         """every available action variant, run until the next event"""
         for opt in P.options(P.acts,every=s.every):
             for v,r,gs in s.variants(P,opt):
-                if s.runs(P,r): kids.append((-v,'do',(opt,r,gs),None))
+                if s.runs(P,r): kids.append((-v,'do',(opt,r,gs),None)); continue
+                out=-net(buymat(P.st,r)).get('gp',0)          # no money left for its materials: sell stock for 15 minutes of them
+                if out>0 and funds(P.st,s.req)>P.st.gp+out:
+                    st2=s.raise_gp(P,P.st,min(funds(P.st,s.req)*(1-1e-9),out*900)); st0=P.st; P.st=st2
+                    if s.runs(P,r): kids.append((-v,'buydo',((),opt,r,gs),st2))
+                    P.st=st0
+    def raise_gp(s,P,st,pr):
+        """state after selling what the LP values least until pr GP are there"""
+        st=st.copy(); log=getattr(st,'log',()); D=P.duals; gpv=D.get(('gp',),0)
+        for i,q in sorted(st.items.items(),key=lambda z:D.get(('item',z[0]),0)/max(sells(z[0]),1e-9)):
+            if st.gp>=pr: break
+            x=q-keepq(i,s.req)
+            if x>1e-9 and sells(i)>0:
+                x=min(x,(pr-st.gp)/sells(i)+1e-9) if gpv==0 else x
+                st.items[i]-=x; st.gp+=x*sells(i); log+=(('sell',i,x),)
+        st.log=log; return st
     def buy(s,P,st,g):
         """state after buying g now, if necessary by selling stock the goal does not need; None if impossible"""
         st0=P.st; P.st=st.copy(); log=getattr(st,'log',())            # log: sales and purchases since the last step, in order
@@ -232,7 +252,12 @@ class Search:
         if kind=='buydo': S,opt,r,gs=what; buys=[(node.t,*e) for e in st2.log]; st2=st2.copy(); st2.log=(); node=Node(node.t,st2,node.plan,node.f)
         else: opt,r,gs=what
         a=opt[0]; P=s.bind(node,{}); P.acts=P.boosts=None; P.ratestops=s.every     # proof: every level at which another action may become better
-        if s.every and getattr(parent,'R',None) is not None: P.acts,P.boosts=parent.keep
+        P.useful=None
+        if s.every and getattr(parent,'R',None) is not None: P.acts,P.boosts,P.useful=parent.keep
+        elif not s.every and parent.lp and parent.lp.get('duals'):
+            D=parent.lp['duals']; gpv=D.get(('gp',),0)
+            P.useful={k[1] for k,v in D.items() if k[0]=='item' and k[1] not in GEAR_ITEMS and v>sells(k[1])*gpv*(1+1e-6)+1e-9}
+            if gpv>0 and any(b.skill in s.req.xp and any(i in MATPRICE for i in b.inputs) for b in SIMACT): P.useful.add('$')
         steps=[]; T=0.0; plain=not opt[3] and not opt[4]      # a potion or tablet may stop paying off at a mastery level
         while True:
             dt=P.step_len(a,r)

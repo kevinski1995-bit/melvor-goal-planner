@@ -136,6 +136,8 @@ class Reach:
             elif k[0]=='item': s.amt[k[1]]=max(s.amt.get(k[1],0),b0['amt'].get(k[1],0)+(x+INFLOW.get(k[1],0))*T)
             elif k[0]=='pool': s.pool[k[1]]=max(s.pool.get(k[1],0),b0['pool'].get(k[1],0)+x*T)
             elif k[0]=='marks': s.marks[k[1]]=max(s.marks.get(k[1],0),b0['marks'].get(k[1],0)+x*T)
+        for i,p in MATPRICE.items():                    # materials from the shop
+            if s.gp>=p: s.amt[i]=max(s.amt.get(i,0),b0['amt'].get(i,0)+top.get(('item',i),0)*T+s.gp/p)
         for a in SIMACT:                                # goal masteries can be fed from the pool
             x=top.get(('mxp',a.id),0)*T+b0['mxp'].get(a.id,0)+(s.pool.get(a.skill,0) if a.id in s.req.mxp else 0)
             if a.mastery and x>s.mxp.get(a.id,0): s.mxp[a.id]=x
@@ -215,6 +217,7 @@ def relevant(R,P):
         for k,q in base_reqs(a): need(k,q)
         for it in a.inputs:
             if it!='ANY_ITEM': U.add(('item',it))
+            if it in MATPRICE: U.add('funds')
         for g in INFL[a]:
             for h in ancestors(g)|{g}:
                 if g in R.B and h in R.B and h not in buy and h not in R.own:

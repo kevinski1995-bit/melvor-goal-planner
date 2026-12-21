@@ -101,7 +101,9 @@ A case only changes row limits, so all cases share one HiGHS model and start fro
 
 A step goes on while only the rates of the same action change (its own mastery level) or nothing at all (the 15 minute
 chunk). Nothing else becomes possible or better there, so leaving at such a point gains nothing over leaving earlier or
-later. With a potion or tablet the stop stays, because these can stop paying off at a mastery level.
+later. This does not hold for how much is gathered: too many logs cannot be undone. So the chunk stays a real stop when
+the action makes something a later step can use (`Planner.useful`: an input, the cost of a boost, money for materials).
+With a potion or tablet the stop stays, because these can stop paying off at a mastery level.
 
 Levels that unlock nothing but raise rates (thieving, combat) are played through in the `plan` phase and in the play-outs.
 The `proof` phase still stops there: such a level can make another action the better one, so leaving it out would not be
@@ -120,3 +122,13 @@ still takes is an error. `show <goal>` prints bound/rest along the plan (where t
 The closure up to time t(k) starts from the closure up to t(k-1) and only plays the time since then on top of it. So a
 rate that opens up in a late interval no longer counts for the whole time before. With this, 15 instead of 7 times
 (`TIMES`) cost about the same as before. Bound / real rest along the fish60 plan: worst 0.95, before 0.92.
+
+## Worn pieces, bought materials
+
+Time in a column that wears a found or made piece needs the piece first: t <= (UB-E)/missing * pieces got, E = earliest
+possible find, with the same case split as the mastery jumps.
+
+Shop materials (`MATPRICE`: feathers, bowstring, leather, flour, summoning shards ...) are paid in the second they are used
+up, once the own stock is gone. The price is fixed and a purchase takes no time, so buying earlier is never better. If
+there is no money left, stock is sold for 15 minutes of material. Gloves with charges, skill capes and item upgrades are
+not decisions of the search yet; the bound of the start state already allows capes and upgrades.

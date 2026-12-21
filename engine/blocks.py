@@ -34,6 +34,8 @@ def stop_candidates(P,a,r):
     """same stops as Planner.step_len, each with its reason"""
     st=P.st; out=[(P.chunk,{'type':'time','seconds':P.chunk})]
     def c(d,why): out.append((d,why))
+    r=buymat(st,r)
+    if r.get('gp',0)<0: c(max(0.0,st.gp)/-r['gp'],{'type':'gp_empty'})
     for i,q in r['items'].items():
         if q<0 and i!='ANY_ITEM': c(max(0,st.items.get(i,0))/-q,{'type':'input_empty','item':i})
     for sk,x in [(a.skill,r['xp'])]+list(r['xp2'].items()):
@@ -136,6 +138,7 @@ def cond_text(c):
     if t=='pool': return f"{sname(c['skill'])} Mastery-Pool {c['pct']} %"
     if t=='item': return f"{c['qty']:g}x {iname(c['item'])} im Lager"
     if t=='funds': return f"Geld (inkl. verkaufbarem Lager) {c['gp']:,.0f} GP".replace(',',"'")
+    if t=='gp_empty': return 'kein GP mehr fuer Material'
     if t=='input_empty': return f"{iname(c['item'])} aufgebraucht"
     if t=='goal': return "Ziel erreicht"
     if t=='time': return f"nach {c['seconds']/60:.1f} Min."

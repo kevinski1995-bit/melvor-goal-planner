@@ -94,7 +94,7 @@ class Dominance:
 def _rollout(blob,t,UB):
     """play greedily from a state to the goal, best LP value first, prices refreshed every few steps: (time, steps) or None.
     Only finds plans, proves nothing. Uses the preselected actions, like the plan phase."""
-    n=Node(t,unpack(blob),[],t); ev=_S.every; _S.every=False; _S.UBcut=UB; mc=fast.MAXCASES; fast.MAXCASES=1; t0=time.time(); k=kl=0; tl=t; d=None
+    n=Node(t,unpack(blob),[],t); ev=_S.every; _S.every=False; _S.UBcut=UB; mc=fast.MAXCASES; fast.MAXCASES=1; ch=_S.P.chunk; _S.P.chunk=min(ch,UB/25); t0=time.time(); k=kl=0; tl=t; d=None
     try:
         while n.t<UB and time.time()-t0<ROLL_S:
             if goal_done(_S.req,n.st): return n.t,n.plan
@@ -110,7 +110,7 @@ def _rollout(blob,t,UB):
             if c is None: return None
             n=c
         return None
-    finally: _S.every=ev; fast.MAXCASES=mc
+    finally: _S.every=ev; fast.MAXCASES=mc; _S.P.chunk=ch
 class PNode:
     __slots__=('t','blob','parent','step','kids','key','stage')
     def __init__(s,t,blob,parent,step,key): s.t=t; s.blob=blob; s.parent=parent; s.step=step; s.kids=None; s.key=key; s.stage=0

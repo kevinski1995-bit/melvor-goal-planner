@@ -78,8 +78,9 @@ def _init_atoms():
     FARM_ATOMS=np.array(sorted({aid(k,q) for k,q in s}),np.int64)
 _init_atoms()
 
+from planner2 import GEAR_ITEMS
 class Blk:
-    __slots__=('id','n','acts','ai','any','cols','mx','mx2')
+    __slots__=('id','n','acts','ai','any','cols','mx','mx2','gi')
 _BLK={}; _PAIR={}
 def _register(cols,keep=False):
     """flatten a list of bound3.Col into a native block"""
@@ -110,6 +111,11 @@ def _register(cols,keep=False):
         aps.append(r['aps']); gp.append(r.get('gp',0) or 0); acts.append(a)
     b=Blk(); b.n=n; b.acts=acts; b.ai=np.array([CATI.get(id(a),-1) if c.kind=='act' else -1 for a,c in zip(acts,cols)],np.int64); b.any=anyc; b.cols=cols if keep else None
     b.mx=F64([c.r.get('mxp',0) or 0 for c in cols]); b.mx2=[(j,i,x) for j,c in enumerate(cols) for i,x in (c.r.get('mxp2') or {}).items() if x]
+    gi={}                            # columns that wear a found or made piece
+    for j,c in enumerate(cols):
+        for k,q in c.reqs:
+            if k[0]=='item' and k[1] in GEAR_ITEMS: gi.setdefault(k[1],set()).add(j)
+    b.gi={i:np.array(sorted(x),np.int64) for i,x in gi.items()}
     # requirement ids are renumbered (sorted by quantity, amount) only when new ones appear
     b.id=(I32(kind),I32(slot),I32(cat),F64(aps),F64(gp),F64(ln),I32(pp),I32(pk),F64(pv),I32(rp),np.asarray(ra,np.int64))
     _T.bytes+=sum(x.nbytes for x in b.id)
@@ -151,7 +157,7 @@ def _action_block(ai,a,st,stx,caps,mk,ok,own,keep,R=None):
                     cols.append(Col(a,nm+'+bonfire',None,bo,rq))
     b=_BLK[key]=_register(cols,keep)
     return key,b
-_NONE=Blk(); _NONE.n=0; _NONE.mx=F64([]); _NONE.mx2=[]; _NONE.cols=[]
+_NONE=Blk(); _NONE.n=0; _NONE.mx=F64([]); _NONE.mx2=[]; _NONE.gi={}; _NONE.cols=[]
 def _pair_block(wkeys,wblocks):
     b=_PAIR.get(wkeys)
     if b is None:
@@ -381,10 +387,11 @@ def _ichain(g,own): return {h for h in ancestors(g)|{g} if h not in own and GLOB
 def _isize(g): return sum((GLOBAL[g].get('cost') or {}).values()) if GLOBAL[g]['kind']!='shop' else 0
 # mastery levels where an action jumps (Fishing 65: no junk any more, up to +38 % XP; Thieving 50: 0.2 s faster).
 # For the goal skills the time after the jump has to be earned by mastery XP collected before it, see solve_timed.
-JUMP={'melvorD:Fishing':65,'melvorD:Thieving':50}
+# More levels per skill make bands of mastery levels, each paid like a jump (thieving, 7 levels: +0.1 % bound, twice the time).
+JUMP={'melvorD:Fishing':(65,),'melvorD:Thieving':(50,)}
 def _ti_blocks(st,Rs,starts,UB,main=()):
     """blocks per time interval and purchase level: [(block, first interval it is possible in, gp/s, {item: rate} it pays, share of Multi_Tree in the gp/s, jump)]
-    jump: None, (action, False) for columns before its mastery jump, (action, True) after it
+    jump: None or (action, number of its mastery jumps the columns have behind them)
 
     Interval k only offers what is reachable by its end (closure Rs[k]). A variant offers all boosts up to a price
     p and pays for one boost that costs p and its predecessors: whoever has bought more expensive ones uses a
@@ -429,8 +436,10 @@ def _ti_blocks(st,Rs,starts,UB,main=()):
         for ai,a in enumerate(CAT):
             if a not in R.acts or a.kind=='agility': continue
             if a.skill=='melvorD:Woodcutting': wood.append((ai,a)); wrel|=set(GREL[a]); continue
-            mk=_mk(a,caps); M=JUMP.get(a.skill) if a.skill in main and a.mastery else None
-            ml=[(mk,None)] if M is None or st.mxp.get(a.id,0)>=X(M) else [(M-1,(a,False)),(mk,(a,True))] if mk is None or mk>=M else [(mk,(a,False))]
+            mk=_mk(a,caps); Ms=[M for M in JUMP.get(a.skill,()) if st.mxp.get(a.id,0)<X(M)] if a.skill in main and a.mastery else []
+            ml=[(mk,None)]
+            if Ms:                   # levels below each jump, and the best level reachable after the last one
+                r_=[M for M in Ms if mk is None or mk>=M]; ml=[(M-1,(a,q)) for q,M in enumerate(r_)]+[(mk,(a,len(r_)))]
             iv=ivariants(set(GREL[a]),R) if a.skill in main else [(INF,{})]
             for p,pay in variants(set(GREL[a])):
                 for c,ip in iv:
@@ -472,21 +481,45 @@ def solve_timed(req,st,UB,closure):
     # mastery jump at level M of action a: a plan that works t s after the jump has first collected X(M) mastery XP on a.
     # It cannot jump before E (closure, and the missing mastery XP at the best rate from the first interval a is
     # possible in), so t <= UB-E and  t <= (UB-E)/missing * mastery XP collected before the jump.
-    ja={x[5][0].id:x[5][0] for x in bv if x[5] and x[5][1]}; jr=[]; jump={}
+    ja={x[5][0].id:x[5][0] for x in bv if x[5] and x[5][1]>0}; jr=[]; jump={}
     if ja:
         mx=np.concatenate([x.mx for x in bl])[keep]; pos=np.full(off[-1],-1,np.int64); pos[keep]=np.arange(n); m2={}
         for q,x in enumerate(bl):
             for j,i,v in x.mx2:
                 if i in ja and pos[off[q]+j]>=0: m2.setdefault(i,[]).append((int(pos[off[q]+j]),v))
-        tag={q:(x[5][0].id,x[5][1]) for q,x in enumerate(bv) if x[5]}
+        tg={}
+        for q,x in enumerate(bv):
+            if x[5]: tg.setdefault(x[5][0].id,{})[q]=x[5][1]
         for i,a in ja.items():
-            M=X(JUMP[a.skill]); need=M-st.mxp.get(i,0); lo=[q for q,g in tag.items() if g==(i,False)]; hi=[q for q,g in tag.items() if g==(i,True)]
-            row=np.zeros(nv); jl=np.isin(qi,lo); row[:n][jl]=mx[jl]
-            for j,v in m2.get(i,()): row[j]+=v
-            top=row.max(); k0=min((k for k,R in enumerate(Rs) if a in R.acts),default=0); k1=min((k for k,R in enumerate(Rs) if R.mxp.get(i,0)>=M),default=0)
-            E=max(starts[k1],starts[k0]+need/top if top>0 else UB); jh=np.isin(qi,hi); lev[jh]=np.maximum(lev[jh],sum(x<=E for x in starts)-1)
-            jump[i]=(jh,row/need); row=row*(-max(0.0,UB-E)/need); row[:n][jh]=1.0; jr.append(row)
+            Ms=[M for M in JUMP[a.skill] if st.mxp.get(i,0)<X(M)]; w=np.full(len(bv),-1); w[list(tg[i])]=list(tg[i].values()); w=w[qi]
+            k0=min((k for k,R in enumerate(Rs) if a in R.acts),default=0)
+            Eb=starts[k0]; prev=st.mxp.get(i,0)                # earliest time the band can be passed, band by band at its best rate
+            for m_,M_ in enumerate(Ms[:int(w.max())]):
+                need=X(M_)-prev; prev=X(M_); jl=w==m_; jh=w>m_
+                row=np.zeros(nv); row[:n][jl]=mx[jl]
+                for j,v in m2.get(i,()): row[j]+=v
+                top=row.max(); k1=min((k for k,R in enumerate(Rs) if R.mxp.get(i,0)>=X(M_)),default=0)
+                Eb=max(starts[k1],Eb+need/top if top>0 else UB); E=Eb; lev[jh]=np.maximum(lev[jh],sum(x<=E for x in starts)-1)
+                jump[i,M_]=(jh,row/need); row=row*(-max(0.0,UB-E)/need); row[:n][jh]=1.0; jr.append(row)
         A=sp.vstack([A,sp.csr_matrix(np.array(jr))]).tocsr(); b=np.concatenate([b,np.zeros(len(jr))])
+    # worn pieces, the same way: a plan that wears i for t s has first got one piece of it, not before E
+    gm={}; jr=[]
+    for q,x in enumerate(bl):
+        for i,js in x.gi.items():
+            if st.items.get(i,0)<1-1e-9: gm.setdefault(i,[]).append(off[q]+js)
+    if gm:
+        Ar=A.tocsr(); isact=np.zeros(nv,bool); isact[:n]=act
+        for i,l in gm.items():
+            jh=np.isin(keep,np.concatenate(l)); need=1-st.items.get(i,0)
+            if not jh.any() or i not in _T.ipos: continue
+            row=np.maximum(0.0,-Ar[ir+_T.ipos[i]].toarray().ravel()); k1=min((k for k,R in enumerate(Rs) if R.amt.get(i,0)>=1-1e-9),default=0); E=starts[k1]
+            if not (row[~isact]>0).any() and INFLOW.get(i,0)==0:      # only found or made by actions: no faster than the best of them
+                top=row.max(); E=max(E,need/top) if top>0 else UB
+            need-=INFLOW.get(i,0)*UB
+            if need<=1e-9: continue
+            lev[jh]=np.maximum(lev[jh],sum(x<=E for x in starts)-1)
+            jump[i]=(jh,row/need); row=row*(-max(0.0,UB-E)/need); row[:n][jh]+=1.0; jr.append(row)
+        if jr: A=sp.vstack([A,sp.csr_matrix(np.array(jr))]).tocsr(); b=np.concatenate([b,np.zeros(len(jr))])
     def optimum(A,b,lo=0.0):
         """(status, bound s, x, row prices, matrix) of the LP with the late-time rows; lo: a bound known before"""
         for it in range(3):
@@ -566,11 +599,14 @@ def _jump_cases(cost,A,b,n,jump,r,UB):
         f=h.getInfo().objective_function_value
         if f>=UB: return (2,)
         so=h.getSolution(); return 0,f,np.array(so.col_value),-np.array(so.row_dual),AR
+    def with_(dec,w,y):
+        """passing a mastery band means having passed the lower ones; not passing it, none of the higher ones"""
+        return {**dec,**{v:y for v in ids if isinstance(w,tuple) and isinstance(v,tuple) and v[0]==w[0] and (v[1]<w[1] if y else v[1]>w[1])},w:y}
     cnt=itertools.count(); hp=[(r[1],next(cnt),{},r)]; full=[]; nc=1
     while hp and nc<MAXCASES:
         f,_,dec,z=heapq.heappop(hp); w=pick(dec,z[2])
         if w is None: full.append(z); break                # the smallest case is paid in full: more cases cannot raise the bound
-        two=[({**dec,w:y},solve_({**dec,w:y})) for y in (False,True)]; nc+=2
+        two=[(d,solve_(d)) for d in (with_(dec,w,False),with_(dec,w,True))]; nc+=2
         if any(q[0]==1 for _,q in two): full.append(z); break          # solver trouble: keep the undivided case
         for d,q in two:
             if q[0]==0: heapq.heappush(hp,(q[1],next(cnt),d,q))
