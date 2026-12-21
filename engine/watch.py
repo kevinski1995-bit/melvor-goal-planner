@@ -2,6 +2,12 @@
 import glob, json, os, sys, time
 R=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'runs')
 def hms(s): s=max(0,int(s)); return f"{s//3600}:{s//60%60:02d}:{s%60:02d}"
+def dur(h):
+    """game time h as '2 h 01 min', below one hour as '19 min 02 s'"""
+    s=round(h*3600)
+    if s<3600: return f"{s//60} min {s%60:02d} s"
+    m=round(s/60); return f"{m//60} h {m%60:02d} min"
+def num(n): return f"{n:,}".replace(',',"'")
 def clock(t): return time.strftime('%H:%M',time.localtime(t))
 def estimate(hist,eps=0):
     """total run time in s until the lower bound is within the tolerance eps of the best plan, None = no basis yet, inf = no progress.
@@ -24,12 +30,12 @@ def show(d,now):
         out.append(f"  [{'#'*n}{'.'*(30-n)}] {p:4.0%} der Hoechstzeit")
         out.append(f"  laeuft seit {hms(t)}   noch hoechstens {hms(end-now)}   Ende spaetestens {clock(end)} (frueher, falls vollstaendig)")
     else: out.append(f"  {({'proved':f'FERTIG, hoechstens {eps:.1%} langsamer als der schnellstmoegliche' if eps else 'FERTIG, Suche vollstaendig','time limit':'FERTIG, Hoechstzeit erreicht, Suche nicht vollstaendig'}).get(d['state'],'ABGEBROCHEN')} um {clock(d['updated'])} nach {hms(t)}")
-    if ub: out.append(f"  bester Plan {ub:.4f} h   Untergrenze {lb:.4f} h   Luecke {ub/lb-1 if lb else 1:.1%}   Ziel-Luecke {eps:.1%}   geprueft {d['lps']}")
+    if ub: out.append(f"  bester Plan {dur(ub)}   Untergrenze {dur(lb)}   Luecke {ub/lb-1 if lb else 1:.1%}   Ziel-Luecke {eps:.1%}   geprueft {num(d['lps'])}")
     if d.get('stages') is not None:
         got={round(x[0],4):x for x in d['stages']}; todo=[e for e in sorted({.05,.02,.01,eps},reverse=True) if e>=eps]
         for e in todo:
             x=got.get(round(e,4))
-            out.append(f"  Stufe {e:.1%}: "+(f"erreicht um {clock(d['begin']+x[1])} nach {hms(x[1])}, Plan {x[2]:.4f} h" if x else 'laeuft' if live and not lost and e==next(t for t in todo if round(t,4) not in got) else 'offen'))
+            out.append(f"  Stufe {e:.1%}: "+(f"erreicht um {clock(d['begin']+x[1])} nach {hms(x[1])}, Plan {dur(x[2])}" if x else 'laeuft' if live and not lost and e==next(t for t in todo if round(t,4) not in got) else 'offen'))
         if ub and d.get('proven_h'): out.append(f"  bewiesen ueber alle Aktionen: hoechstens {ub/d['proven_h']-1:.1%} langsamer als der schnellstmoegliche")
     if live and not lost:
         e=estimate(d.get('hist',[]),eps)
@@ -38,6 +44,8 @@ def show(d,now):
         else: s=f"wird bis {clock(end)} nicht vollstaendig"+(f", braeuchte etwa {e/3600:.0f} h" if 3600<=e<100*3600 else ', braeuchte weit ueber 100 h' if e>=100*3600 else '')
         out.append('  Schaetzung: '+s)
     if not d.get('proof'): out.append('  (Planungsphase: Untergrenze gilt nur fuer die vorausgewaehlten Aktionen, kein Beweis)')
+    f=os.path.join(R,f"blocks_{d['name'].split()[0]}.txt")
+    if os.path.exists(f) and os.path.getmtime(f)>=d['start']: out.append(f'  Plan als Bloecke: {f}')
     return '\n'.join(out)
 def main():
     once='--once' in sys.argv

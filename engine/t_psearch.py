@@ -26,3 +26,13 @@ if __name__=='__main__':
     pl=o.pop('plan'); print('RESULT',o,flush=True)
     for x in pl or []:
         if x[1]!='sell': print(x)
+    try:                                       # the best plan as blocks for the player / the mod, checked by replaying it
+        import blocks
+        bl=blocks.to_blocks(r,pl); T=sum(b['dur_s'] for b in bl); end=bl[-1]['until'] if bl else []
+        ok=abs(T-UB)<=2 and {'type':'goal'} in end and all(b.get('ok',True) for b in bl)
+        note='' if ok else 'ACHTUNG: Nachspielen weicht vom Plan der Suche ab\n'
+        d=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'runs')
+        with open(os.path.join(d,f'blocks_{goal}.txt'),'w',encoding='utf8') as fh: fh.write(f"Plan {goal}: {hms(UB)}, {len(bl)} Bloecke\n{note}\n{blocks.render(bl)}\n")
+        with open(os.path.join(d,f'blocks_{goal}.json'),'w',encoding='utf8') as fh: json.dump({'goal':goal,'seconds':UB,'replay_ok':ok,'stages':[[e,*v] for e,v in stages.items()],'blocks':bl},fh,indent=1,default=str)
+        print('BLOCKS',len(bl),'replay ok' if ok else f'REPLAY DIFFERS: {T:.1f} s instead of {UB:.1f} s, end {end}',flush=True)
+    except Exception as e: print('BLOCKS failed:',repr(e),flush=True)
