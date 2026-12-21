@@ -42,6 +42,7 @@ def _milestones():
             if u.get('type')=='SkillLevel': lv.setdefault(u['skillID'],set()).add(u['level'])
     for sk in list(lv)+list(SKILLS): lv.setdefault(sk,set()).add(99)
     for sk in CB.CS: lv[sk]=set(range(2,100))      # combat: hit chance / max hit change with every level
+    lv['melvorD:Thieving']=set(range(2,100))       # thieving: success chance (until it hits 100 %) and sleight-of-hand doubling grow with every level
     return {k:sorted(v) for k,v in lv.items()}
 MILESTONES=_milestones()
 def _mastery_milestones(skill):
