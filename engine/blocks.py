@@ -101,6 +101,10 @@ def _sell_until(P,pr):
             x=min(x,(pr-P.st.gp)/sells(i)+1e-9); P.st.items[i]-=x; P.st.gp+=x*sells(i); sold.append((i,x))
     return sold
 
+def _qty(q):
+    """mean model: quantities are expected values; show a decimal where rounding would mislead"""
+    return f"{q:.0f}" if q>=10 or abs(q-round(q))<0.05 else f"{q:.1f}"
+
 def to_blocks(req,plan,st=None):
     P=Planner(req,(st or State()).copy()); P.duals={}; P.t=0.0; P.plan=[]
     for k,v in (('gown',set()),('marks',{}),('pets',set()),('owned_items',set())):
@@ -164,10 +168,10 @@ def render(blocks):
         if b['kind']=='buy':
             s=f"{b['nr']:>3}. [{hms(b['start_s'])}] Kaufen: {gname(b['buy'])}"
             sold=[(i,q) for i,q in b['sell'] if q>=0.5]
-            if sold: s+="  (vorher verkaufen: "+", ".join(f"{q:.0f}x {iname(i)}" for i,q in sold)+")"
+            if sold: s+="  (vorher verkaufen: "+", ".join(f"{_qty(q)}x {iname(i)}" for i,q in sold)+")"
             out.append(s)
         elif b['kind']=='sell':
-            out.append(f"{b['nr']:>3}. [{hms(b['start_s'])}] Verkaufen: "+", ".join(f"{q:.0f}x {iname(i)}" for i,q in b['sell'] if q>=0.5))
+            out.append(f"{b['nr']:>3}. [{hms(b['start_s'])}] Verkaufen: "+", ".join(f"{_qty(q)}x {iname(i)}" for i,q in b['sell'] if q>=0.5))
         else:
             extra=[]
             if b['gear']: extra.append("Ausrüstung: "+", ".join(iname(i) for i in b['gear']))
