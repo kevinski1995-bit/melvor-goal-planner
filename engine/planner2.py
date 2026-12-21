@@ -63,6 +63,7 @@ def gprice(g):
         if any(c['type']!='Fixed' or c['currency']!='melvorD:GP' for c in cur_): return None
         return sum(c['cost'] for c in cur_)
     return b.get('gp',0) or None
+GEAR_ITEMS={g['item'] for g in GEAR}
 GPRICES=sorted({x for x in (gprice(g) for g in GLOBAL if GLOBAL[g]['kind']!='pet') if x})
 def funds(st,req):
     """GP on hand plus the sale value of stock the goal does not need"""
@@ -317,6 +318,10 @@ class Planner:
             pc=poolcap(a.skill); f=st.pool.get(a.skill,0)/pc
             nxt=next((t for t in POOL_TH if t>f+1e-9),None)
             if nxt: dt=min(dt,max(1.0,(nxt*pc-st.pool.get(a.skill,0))/r['pool']+1e-6))
+        # item milestone: stop when a gear/requirement item (e.g. Ancient Ring of Skills from Fishing) reaches 1 piece
+        for i,q in r['items'].items():
+            if q>0 and i in GEAR_ITEMS and st.items.get(i,0)<1-1e-9:
+                dt=min(dt,max(1.0,(1-st.items.get(i,0))/q+1e-6))
         # money milestone: stop when GP + sellable stock first covers the price of another purchase
         fr=r.get('gp',0)+sum(q*sells(i) for i,q in r['items'].items() if q>0 and i!='ANY_ITEM')
         if fr>0:
