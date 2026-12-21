@@ -16,7 +16,7 @@ from planner2 import gprice, ancestors, funds, CB_GLOVES
 from bound import forced_levels
 
 D_=os.path.dirname(os.path.abspath(__file__))
-_L=ct.CDLL(os.path.join(D_,'fast.dll' if os.name=='nt' else 'fast.so'))
+_L=ct.CDLL(os.path.join(D_,'fast.dll' if os.name=='nt' else 'libfastcore.so'))
 _i=np.ctypeslib.ndpointer(np.int32,flags='C'); _d=np.ctypeslib.ndpointer(np.float64,flags='C')
 _L.add_block.argtypes=[ct.c_int,_i,_i,_i,_d,_d,_d,_i,_i,_d,_i,_i]
 _L.assemble.argtypes=[ct.c_int,ct.c_int,_i,_i,_d,_i,_d,_i,_i,_i,ct.c_int,_i,ct.c_double,ct.c_int,_i,_d,_i,ct.c_int,_d,ct.c_double,ct.c_int,_d,ct.c_int,_d,_i]

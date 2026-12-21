@@ -1,0 +1,19 @@
+#!/bin/bash
+# Cloud runner: works through runs/queue.txt (one goal per line: "goal seconds"), skips goals in runs/done.txt,
+# writes runs/<goal>.out, blocks_*, plan_* and pushes results to branch cloud-runs after every goal.
+cd "$(dirname "$0")"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1
+W=$(nproc)
+[ -f engine/libfastcore.so ] || python3 engine/build_native.py
+touch runs/done.txt
+push(){ git add -f -A runs >/dev/null 2>&1; git commit -qm "cloud run: $1" >/dev/null 2>&1; for i in 1 2 3 4; do git push -q -u origin cloud-runs 2>/dev/null && break; sleep $((i*5)); done; }
+while read -r goal secs; do
+  [ -z "$goal" ] && continue; case "$goal" in \#*) continue;; esac
+  grep -qx "$goal" runs/done.txt && continue
+  echo "$goal $(date -u +%FT%TZ)" > runs/current.txt
+  timeout $((secs+900)) nice -n 0 python3 engine/t_psearch.py "$goal" "$secs" "$W" --eps 0.05 > "runs/$goal.out" 2>&1
+  echo "exit $?" >> "runs/$goal.out"
+  echo "$goal" >> runs/done.txt; rm -f runs/current.txt
+  push "$goal"
+done < runs/queue.txt
+echo "queue empty $(date -u +%FT%TZ)" > runs/current.txt; push "queue empty"
