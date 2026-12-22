@@ -4,7 +4,7 @@
 cd "$(dirname "$0")"
 exec 9>/tmp/cloud_js.lock; flock -n 9 || { echo "runs already"; exit 0; }
 [ -f js/tables.json ] || (cd engine && python3 export_tables.py)
-node js/batch.js "${1:-30}" 4 >> /tmp/jsbatch.log 2>&1 9>&- &
+node js/batch.js "${1:-30}" "${2:-4}" >> /tmp/jsbatch.log 2>&1 9>&- &
 B=$!; trap 'kill $B' EXIT
 while kill -0 $B; do
   sleep 600 9>&-; node js/sync.js pc-runs 9>&-; nice timeout 400 node js/plan_check.js 9>&-; (cd engine && nice timeout 300 python3 replay.py 9>&-)
