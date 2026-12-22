@@ -6,7 +6,7 @@ export function createUI({ S, G, X, act, showBar }) {
   const btn = (txt, cls, f) => { const b = h('button', `btn btn-sm ${cls}`, txt); b.type = 'button'; b.addEventListener('click', f); return b }
   const page = h('div', 'content d-none'); page.id = 'goal-planner-container'; const bar = h('div', 'gp-bar d-none'); bar.setAttribute('role', 'button'); bar.tabIndex = 0
   const main = document.getElementById('main-container'), head = document.getElementById('page-header'); main.append(page); head ? head.after(bar) : main.prepend(bar)
-  const toPage = () => G.open('goalPlanner:Planner'); bar.addEventListener('click', toPage); bar.addEventListener('keydown', (e) => { if (e.key === 'Enter') toPage() })
+  const toPage = () => G.open('goalPlanner:Planner'); bar.addEventListener('click', toPage); bar.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === bar) toPage() })
   const E = { goals: h('div', 'gp-box'), status: h('div', 'gp-status'), now: h('div'), next: h('div'), notes: h('details', 'gp-notes') }; page.append(h('div', 'gp-page', E.goals, E.status, E.now, E.next, E.notes))
   let form = null, all = false, open = new Set(), live = {}
 
@@ -89,16 +89,21 @@ export function createUI({ S, G, X, act, showBar }) {
     const a = G.activity(b); return [a.state, a.state === 'other' ? t('s_other', { x: a.name }) : t(`s_${a.state}`)]
   }
 
+  /* ---- working on its own */
+  const autoText = () => S.why ? t(S.why.why, { x: S.why.x.b ? label(S.why.x.b, G.look(S.why.x.b)) : S.why.x.e || '' }) : S.auto ? S.note ? t(S.note) : t('a_on') : t('a_off')
+  const autoBtn = () => btn(S.auto ? t('a_pause') : t('a_start'), S.auto ? 'btn-warning' : 'btn-success', (e) => { e.stopPropagation(); act.auto() })
+  function autoRow() { live.auto = h('span', S.why ? 'gp-warn' : 'gp-dim'); live.auto.textContent = autoText(); return h('div', 'gp-auto', autoBtn(), live.auto) }
+
   /* ---- current step and all further ones */
   function now() {
     const p = S.meta && S.plan, b = p && p.blocks[p.ptr]; live = {}; if (!b) { E.now.replaceChildren(); return }
-    const l = G.look(b), part = h('div'), txt = h('span', 'gp-left'), dot = h('span', 'gp-dot'), stt = h('span'), tot = h('span'), at = h('span'); live = { b, part, txt, dot, stt, tot, at }
-    E.now.replaceChildren(h('div', 'gp-box gp-now', h('div', 'gp-h', h('h3', '', t('now')), h('span', 'gp-dim', t('stepOf', { a: S.done + 1, b: S.done + p.blocks.length - p.ptr }))),
+    const l = G.look(b), part = h('div'), row = autoRow(), txt = h('span', 'gp-left'), dot = h('span', 'gp-dot'), stt = h('span'), tot = h('span'), at = h('span'); live = { b, part, txt, dot, stt, tot, at, auto: live.auto }
+    E.now.replaceChildren(h('div', 'gp-box gp-now', h('div', 'gp-h', h('h3', '', t('now')), h('span', 'gp-dim', t('stepOf', { a: S.done + 1, b: S.done + p.blocks.length - p.ptr }))), row,
       h('div', 'gp-now-m', icon(b, l, 'gp-pic-l'), h('div', 'gp-now-t', h('div', 'gp-title', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('div', '', cond(b)), h('div', 'gp-state', dot, stt)), h('div', 'gp-btns', btn(t('open'), 'btn-info', () => G.open(l.page)), p.ptr < p.blocks.length - 1 && btn(t('skip'), 'btn-dark', act.skip))),
       part, txt, ...details(b), h('div', 'gp-sum', h('div', '', h('span', 'gp-dim', t('leftAll')), tot), h('div', '', h('span', 'gp-dim', t('doneAt')), at)))); tickNow()
   }
   function tickNow() {
-    const p = S.meta && S.plan, b = live.b; if (!b) return; const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), w = left(p, g.part); live.dot.className = `gp-dot gp-${k}`; live.stt.textContent = s
+    const p = S.meta && S.plan, b = live.b; if (!b) return; const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), w = left(p, g.part); live.dot.className = `gp-dot gp-${k}`; live.stt.textContent = s; live.auto.textContent = autoText()
     live.part.replaceChildren(meter(g.part, 'gp-meter-l')); live.txt.textContent = b.k === 'buy' ? '' : `${Math.floor(100 * g.part)} %, ${t('left', { x: dur(b.dt * (1 - g.part)) })}`; live.tot.textContent = dur(w); live.at.textContent = clock(Date.now() + w * 1000)
   }
   function next() {
@@ -116,12 +121,12 @@ export function createUI({ S, G, X, act, showBar }) {
   let barKey = ''
   function drawBar() {
     const p = S.meta && S.plan, b = p && p.blocks[p.ptr], here = game.openPage && game.openPage.id === 'goalPlanner:Planner', on = !!b && showBar() && !here && S.goals.length > 0; bar.classList.toggle('d-none', !on); if (!on) { barKey = ''; return }
-    const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), key = `${p.id}|${p.ptr}|${p.seconds}|${t('now')}`
+    const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), key = `${p.id}|${p.ptr}|${p.seconds}|${S.auto}|${t('now')}`
     if (key !== barKey) {
       barKey = key; const l = G.look(b), [gm, gs] = goalLook(S.goals[0]), nx = p.blocks.slice(p.ptr + 1, p.ptr + 6), all_ = h('span', 'gp-dim'), st = h('span', 'gp-dim'), dot = h('span'), m = h('div', 'gp-bar-m'), lf = h('span', 'gp-bar-l'); bar._ = { all_, st, dot, m, lf }
-      bar.replaceChildren(h('div', 'gp-bar-g', img(gm, 'gp-i', gs), h('div', '', h('b', '', gs + (S.goals.length > 1 ? ` +${S.goals.length - 1}` : '')), all_)), h('div', 'gp-bar-c', icon(b, l), h('div', 'gp-bar-t', h('div', '', dot, h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), ' ', h('span', 'gp-dim', cond(b))), m, st), lf), nx.length > 0 && h('div', 'gp-bar-n', h('span', 'gp-dim', t('after')), nx.map((x) => { const q = G.look(x); return img(q.media, 'gp-i', `${label(x, q)} ${cond(x)}`) })))
+      bar.replaceChildren(h('div', 'gp-bar-g', img(gm, 'gp-i', gs), h('div', '', h('b', '', gs + (S.goals.length > 1 ? ` +${S.goals.length - 1}` : '')), all_)), h('div', 'gp-bar-c', icon(b, l), h('div', 'gp-bar-t', h('div', '', dot, h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), ' ', h('span', 'gp-dim', cond(b))), m, st), lf), nx.length > 0 && h('div', 'gp-bar-n', h('span', 'gp-dim', t('after')), nx.map((x) => { const q = G.look(x); return img(q.media, 'gp-i', `${label(x, q)} ${cond(x)}`) })), autoBtn())
     }
-    const _ = bar._; _.dot.className = `gp-dot gp-${k}`; _.st.textContent = k === 'match' ? '' : s; _.m.replaceChildren(meter(g.part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
+    const _ = bar._; _.dot.className = `gp-dot gp-${k}`; _.st.textContent = S.why ? autoText() : k === 'match' ? '' : s; _.m.replaceChildren(meter(g.part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
   }
   const visible = () => !page.classList.contains('d-none')
   const ui = { all() { goals(); status(); now(); next(); notes(); drawBar() }, status, bar: drawBar, tick() { if (visible()) tickNow(); drawBar() } }

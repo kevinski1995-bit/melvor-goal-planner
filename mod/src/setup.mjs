@@ -2,7 +2,7 @@
    This file: life cycle, background thread, state of the plan. Reading the game: game.mjs, screen: ui.mjs, planner: worker.js */
 const VERSION = '__VERSION__', TABLES = '1.3.1'
 export async function setup(ctx) {
-  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { t } = X
+  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { t } = X
   X.setLanguage('auto')
   await ctx.gameData.addPackage({ $schema: '', namespace: 'goalPlanner', data: { pages: [{ id: 'Planner', customName: 'Goal Planner', media: 'melvor:assets/media/main/milestones_header.png', containerID: 'goal-planner-container', headerBgClass: 'bg-astrology', hasGameGuide: false, canBeDefault: true, sidebarItem: { categoryID: '', icon: 'melvor:assets/media/main/milestones_header.png', after: 'melvorD:Bank' } }] } })
 
@@ -14,17 +14,17 @@ export async function setup(ctx) {
   ])
 
   /* S: everything the screen shows. plan = {seconds, blocks, genes, ptr, base, firstSeconds, made}; blocks before ptr are done */
-  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0 }
-  let lastStuck = 0, ui = null, worker = null, ready = null, id = 0, slot = 0
+  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '' }
+  let ready_ = false, lastStuck = 0, ui = null, worker = null, ready = null, id = 0, slot = 0
   const key = () => `goalPlanner:plan:${slot}:${game.characterName}`
   /* the game keeps characterStorage only for mods installed from mod.io, so the goals are in localStorage as well (local test of the ZIP) */
   const save = () => {
     try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e) }
-    try { if (S.goals.length) localStorage.setItem(key(), JSON.stringify({ goals: S.goals, done: S.done, plan: S.plan })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
+    try { if (S.goals.length) localStorage.setItem(key(), JSON.stringify({ goals: S.goals, done: S.done, plan: S.plan, auto: S.auto })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
   }
   const load = () => {
     let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
-    if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.plan = d.plan; S.done = d.done || 0 } return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
+    if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.plan = d.plan; S.done = d.done || 0; S.auto = !!d.auto } return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
   }
 
   /* ---- background thread */
@@ -34,7 +34,7 @@ export async function setup(ctx) {
     w.onerror = (e) => { console.error('[Goal Planner] worker', e.message); S.state = 'fail'; S.info = { kind: 'error' }; ui && ui.all() }
     w.onmessage = ({ data: m }) => {
       if (w !== worker) return
-      if (m.type === 'meta') { S.meta = m; G.setMeta(m); const l = G.live(); S.live = l; w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, no: l.no }) }
+      if (m.type === 'beat') return beat(); if (m.type === 'meta') { S.meta = m; G.setMeta(m); const l = G.live(); S.live = l; w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, no: l.no }) }
       else if (m.type === 'ready') { S.changed = m.changed; notes(); ok() } else if (m.type === 'fail' && !m.id) { console.error('[Goal Planner]', m.error); S.state = 'fail'; S.info = m; ui && ui.all() } else if (m.id === id) receive(m)
     }
     w.postMessage({ type: 'init', tablesUrl: ctx.getResourceUrl('tables.json'), seedsUrl: ctx.getResourceUrl('seeds.json') })
@@ -47,7 +47,7 @@ export async function setup(ctx) {
   }
   /* fresh: the goals have changed; otherwise the rest of the plan goes on from the real progress */
   async function calculate(fresh) {
-    const me = ++id, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
+    const me = S.id = ++id, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
     if (fresh) { S.plan = null; S.done = 0; S.first = 0 } S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return
     const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
     S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: S.goals, state, alt, genes: b ? p.genes.slice(b.g0) : null, budget: fresh ? full : Math.min(full, 45) }); S.budget = fresh ? full : Math.min(full, 45)
@@ -56,7 +56,7 @@ export async function setup(ctx) {
     if (m.type === 'plan') {
       if (!S.first) S.first = m.seconds
       const same = S.plan && S.plan.id === m.id, cur = S.plan && S.plan.blocks[S.plan.ptr], old = S.plan
-      S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
+      S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
       S.info = { ...S.info, stage: m.stage, elapsed: m.elapsed }; if (m.stage === 'done') S.state = 'ready'
       const b0 = m.blocks[0]; if (b0) { S.plan.base = G.baseline(b0); if (b0.skill && S.from) S.plan.base.xp = S.from[b0.skill] ?? S.plan.base.xp } advance(false)
       // the block that is running stays: a slightly better plan with another block (below 2 %) waits until it is finished and is then compared again
@@ -64,8 +64,8 @@ export async function setup(ctx) {
       save(); ui.all()
     } else if (m.type === 'work') { S.info = { ...S.info, elapsed: m.elapsed }; ui.status() }
     else if (m.type === 'try') { S.info = { ...S.info, tries: m.n }; ui.status() }
-    else if (m.type === 'reached') { S.plan = null; S.state = 'reached'; save(); ui.all() }
-    else if (m.type === 'fail') { if (m.error) console.error('[Goal Planner]', m.error); if (S.plan) S.state = 'ready'; else { S.state = 'fail'; S.info = m } ui.all() }
+    else if (m.type === 'reached') { if (S.auto) { for (const g of S.goals) if (g.t === 'gp') auto.cash(g.qty); S.auto = false } S.plan = null; S.state = 'reached'; save(); ui.all() }
+    else if (m.type === 'fail') { if (m.error) console.error('[Goal Planner]', m.error); if (S.plan) S.state = 'ready'; else { S.state = 'fail'; S.info = m; S.auto = false } ui.all() }
   }
   /* moves on while the current block is finished; returns the number of finished blocks */
   function advance(refine = true) {
@@ -74,10 +74,17 @@ export async function setup(ctx) {
     const b = p.blocks[p.ptr]; if (!n && refine && b && G.stuck(b, st) && Date.now() - lastStuck > 20000) { lastStuck = Date.now(); S.retry = (S.retry || 0) + 1; calculate(false) }
     if (n) { S.done += refine ? n : 0; if (refine) { save(); calculate(false) } } return n
   }
+  const auto = createAuto({ S, G, ctx, recalc: () => calculate(false), changed: () => { save(); ui && ui.all() } })
+  let last = 0
+  function beat() {
+    if (!ui || !ready_ || Date.now() - last < 900) return; last = Date.now()
+    if (S.plan && !loadingOfflineProgress) { if (!advance()) ui.tick(); auto.tick() } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() }
+  }
   const act = {
+    auto(v = !S.auto) { if (v && !S.plan && S.goals.length) calculate(true); auto.set(v) },
     add(g) { S.goals.push(g); save(); ui.all() }, remove(n) { S.goals.splice(n, 1); act.end() },
     plan() { if (S.goals.length) calculate(true) }, replan() { S.plan ? calculate(false) : calculate(true) },
-    end() { id++; if (S.state === 'work') start(); S.plan = null; S.state = 'idle'; save(); ui.all() },
+    end() { id++; if (S.state === 'work') start(); S.plan = null; S.auto = false; S.why = null; S.state = 'idle'; save(); ui.all() },
     skip() { const p = S.plan; if (p && p.ptr < p.blocks.length - 1) { p.ptr++; p.base = null; S.done++; advance(false); save(); ui.all() } },
   }
 
@@ -85,8 +92,7 @@ export async function setup(ctx) {
   ctx.onInterfaceReady(async () => {
     const active = load(); ui = createUI({ S, G, X, act, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }
-    let last = 0
-    setInterval(() => { if (!S.plan || document.hidden && Date.now() - last < 5000) return; last = Date.now(); if (!advance()) ui.tick(); if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() } }, 1000)
+    ready_ = true; setInterval(beat, 1000)
   })
   ctx.api({ state: () => S, act })
 }

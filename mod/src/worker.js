@@ -21,7 +21,7 @@ class GoalSearch extends Search {
 async function init(m) {
   T = m.tables || await (await fetch(m.tablesUrl)).json(); seeds = m.seeds || (m.seedsUrl ? await (await fetch(m.seedsUrl)).json() : {}); C = new Conv(T)
   const map = l => new Map(l.map((x, n) => [x, n])); ix = { item: map(T.items), skill: map(T.skills), mast: map(T.mids), mark: map(T.marks), boost: map(T.boosts.map(b => b.key)) }
-  send({ type: 'meta', model: MODEL, items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), shopItems: T.shop.map(z => T.items[z[0]]), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
+  send({ type: 'meta', model: MODEL, items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), shopItems: T.shop.map(z => T.items[z[0]]), food: T.food.map(f => T.items[f[0]]), bones: T.bonepts.slice().sort((a, b) => b[1] - a[1]).map(z => T.items[z[0]]), chests: T.open.map(z => T.items[z[0]]), mm: Object.fromEntries(new Core(T, null).mm.map((l, s) => [T.skills[s], l && [...l]])), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
     acts: T.acts.filter(a => a.kind !== 'combat').map(a => [T.skills[a.skill], a.kind, a.id, a.level, a.xp, a.ms]), sell: T.sell, keep: T.keep, charges: T.gloves.map(g => T.items[g[0]]), xpt: T.xpt })
 }
 /* values read from the running game replace those of the tables; the differences are reported */
@@ -70,7 +70,7 @@ function seedGenes(goals) {
   }
   return any ? out.filter(l => l.length) : []
 }
-const from = l => { const o = []; for (const x of l) try { o.push(C.from(x)) } catch { } return o.filter(x => x.k !== 'buy' || x.g !== undefined).filter(x => x.i === undefined || x.i >= 0) }
+const from = l => { const o = []; for (const x of l) try { o.push(C.from(x)) } catch { } return o.filter(x => x.k !== 'buy' || x.g !== undefined).filter(x => x.i === undefined || x.i >= 0).filter(x => x.k !== 'item' || T.shop.some(z => z[0] === x.i)) }
 
 /* plan -> blocks for the screen. Everything is named by the ids of the game */
 function show(P, pl) {
@@ -93,12 +93,13 @@ function show(P, pl) {
     if (k === pl.genes.length - 1) {      // the last block ends with the goal, which can be earlier than its own condition
       const G = P.goal, x = u[0] === 'xp' && s1.xp[u[1]] < u[2] - 1 && G.xp.find(z => z[0] === u[1]), i = u[0] === 'have' && s1.items[u[1]] < u[2] - 1e-3 && G.items.find(z => z[0] === u[1]), m = u[0] === 'mxp' && s1.mxp[u[1]] < u[2] - 1 && G.mxp.find(z => z[0] === u[1])
       if (x || m) { const y = (x || m)[1]; Object.assign(b.cond, { xp: y, level: P.level(y + 1e-3) }) } else if (i) b.cond.qty = i[1]
+      else if ((u[0] === 'xp' ? s1.xp[u[1]] < u[2] - 1 : u[0] === 'have' ? s1.items[u[1]] < u[2] - 1e-3 : u[0] === 'mxp' ? s1.mxp[u[1]] < u[2] - 1 : false)) b.cond = G.gp && !G.items.length && !G.xp.length ? { t: 'gp', qty: G.gp } : { t: 'time' }
     }
     if (u[0] === 'goal') { const G = P.goal; b.cond = G.gp && !G.xp.length && !G.items.length ? { t: 'gp', qty: G.gp } : { t: 'time' } }
     if (combat) {
-      const v = P.vars[g.c], r = steps.reduce((x, y) => y[3] > x[3] ? y : x)[2]; Object.assign(b, { mon: a0.dung === undefined ? a0.mon : null, dungeon: a0.dung === undefined ? null : T.dung[a0.dung].id, style: (T.styles[a0.style].ns || 'melvorD:') + a0.style, gear: r.worn.map(I), prayers: v.pr.map(p => T.prayers[p].id), pot: v.pot >= 0 ? I(T.cpots[v.pot].i) : null, task: !!v.task, food: P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I) })
+      const v = P.vars[g.c], r = steps.reduce((x, y) => y[3] > x[3] ? y : x)[2]; Object.assign(b, { mon: a0.dung === undefined ? a0.mon : null, dungeon: a0.dung === undefined ? null : T.dung[a0.dung].id, style: (T.styles[a0.style].ns || 'melvorD:') + a0.style, gear: r.worn.map(I), prayers: v.pr.map(p => T.prayers[p].id), pot: v.pot >= 0 ? I(T.cpots[v.pot].i) : null, task: v.task || r.task ? T.slay[P.tierOf(T.mon[a0.mon])]?.id || null : null, food: P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I) })
       if (T.styles[a0.style].at === 'magic') { const sp = P.spell(s0, P.levels(s0)[P.cs.indexOf(P.MAG)]); b.spell = sp ? sp.id : null }
-    } else if (!course) { const c = a.combos[g.c]; b.gear = [...new Set(steps[steps.length - 1][2].map(z => I(z[0])).concat(c.use.map(I)))]; b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])) }
+    } else if (!course) { const c = a.combos[g.c]; b.gear = [...new Set(steps[steps.length - 1][2].map(z => I(z[0])).concat(c.use.map(I)))]; b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null }
     else b.course = T.boosts.filter((x, n) => s0.own[n] && x.kind === 'agility').map(x => x.key)
     if (g.p && !P.goal.mxp.length && a.m >= 0 && !combat && !course) { const z = P.copy(s0); try { P.play(z, t0, { ...g, p: 0 }, k, Infinity, uses, []); b.pool = z.pool[a0.skill] > s1.pool[a0.skill] + 1 } catch { b.pool = true } }      // the block spends mastery pool on its own action
     if (P.goal.mxp.length) { b.spend = []; for (const z of P.masteries(a0.skill) || []) if (z.m !== a.m && !course) { const L0 = P.level(s0.mxp[z.m]), L1 = P.level(s1.mxp[z.m]); if (L1 > L0) b.spend.push([T.mids[z.m], L1]) } }
@@ -120,7 +121,7 @@ function phases(l) {
 
 async function plan(m) {
   const me = ++run, t0 = Date.now(), el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
-  const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: phases(show(P, chk)), genes: chk.genes.map(x => C.to(x)), elapsed: el() }) }
+  const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: phases(show(P, chk)), genes: chk.genes.map(x => C.to(x)), masteries: P.goal.mxp.length ? Object.fromEntries(T.skills.map((s, n) => [s, (P.masteries(n) || []).map(z => [T.mids[z.m], z.x, z.need])]).filter(z => z[1].length)) : null, elapsed: el() }) }
   try {
     const goal = goalOf(m.goals), core = new Core(T, null); P = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); for (const i of m.state.locked || []) if (ix.item.has(i)) P.keep[ix.item.get(i)] = 1e18      // items locked in the bank are never sold
     if (P.done(P.start_)) return send({ type: 'reached', id: m.id })
@@ -135,4 +136,5 @@ async function plan(m) {
     if (me === run) post('done')
   } catch (e) { send({ type: 'fail', id: m.id, kind: e && e.kind || 'error', what: e && e.what !== undefined && typeof e.what === 'string' ? e.what : null, error: e && e.stack ? e.stack.split('\n').slice(0, 10).join(' ') : null }) }
 }
+setInterval(() => send({ type: 'beat' }), 1000)      // timers of the page are slowed down while its tab is hidden, those of a worker are not
 self.onmessage = e => { const m = e.data; if (m.type === 'init') init(m).catch(x => send({ type: 'fail', id: 0, kind: 'error', error: String(x) })); else if (m.type === 'sync') send({ type: 'ready', changed: sync(m) }); else if (m.type === 'plan') plan(m); else if (m.type === 'stop') run++ }

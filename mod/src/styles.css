@@ -31,3 +31,4 @@
 @media (max-width: 600px) { .gp-row { flex-direction: column; gap: 2px; } .gp-k { flex: none; } .gp-body { padding-left: 4px; } .gp-bar-l { display: none; } .gp-no { flex-basis: 22px; } }
 
 .gp-part { display: flex; gap: .75rem; align-items: baseline; margin-top: .75rem; padding-top: .5rem; border-top: 1px solid rgba(255, 255, 255, .1); }
+.gp-auto { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: .25rem 0 .75rem; } .gp-warn { color: #ffb84d; }

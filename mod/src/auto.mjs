@@ -1,0 +1,190 @@
+/* Works off the plan: starts what the current block asks for, buys, sells, changes equipment, and keeps the running activity supplied.
+   Only functions that the buttons of the game use as well; nothing is created or shortened. Off by default, every step can be paused. */
+const REALM = 'melvorD:Melvor', SLOT = 'melvorD:Extra_Bank_Slot'
+export function createAuto({ S, G, ctx, recalc, changed }) {
+  const bank = () => game.bank, pl = () => game.combat.player, qty = (i) => (i ? bank().getQty(i) : 0), on = () => S.auto && !!S.plan
+  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0
+  const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
+  const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; changed() }
+
+  /* ---- money */
+  const sellable = (i) => i && !bank().lockedItems.has(i) && i.sellsFor && i.sellsFor.currency === game.gp && i.sellsFor.quantity > 0
+  const sell = (i, q) => { q = Math.min(Math.floor(q), qty(i) - (G.keeps(i.id) && !worn(i) ? 1 : 0)); if (q > 0 && sellable(i)) bank().processItemSale(i, q); return q > 0 }
+  const worn = (i) => pl().equipmentSets.some((s) => s.equipment.checkForItem(i))
+  /* what the rest of the plan sells anyway and does not need before: selling it earlier changes nothing for the plan */
+  function spare() {
+    const p = S.plan, sum = new Map(), need = new Map(), add = (m, k, q) => m.set(k, (m.get(k) || 0) + q)
+    for (const b of p.blocks.slice(p.ptr)) { for (const [i, q] of b.sells || []) add(sum, i, q); for (const [i, q] of b.needs || []) add(need, i, q); for (const [i, q] of b.cost || []) add(need, i, q); if (b.cond && b.cond.t === 'item') need.set(b.cond.item, Math.max(need.get(b.cond.item) || 0, b.cond.qty)) }
+    for (const g of S.goals) if (g.t === 'item') need.set(g.item, Math.max(need.get(g.item) || 0, g.qty))
+    return [...sum].map(([id, q]) => [G.item(id), q, need.get(id) || 0]).filter(([i]) => sellable(i)).map(([i, q, n]) => [i, Math.min(q, qty(i) - n)]).filter((z) => z[1] > 0)
+  }
+  /* brings the GP up to x with the sales of the block, then with other sales of the plan */
+  function raise(x, b) {
+    if (game.gp.amount >= x) return true
+    for (const s of b.sells || []) { const i = G.item(s[0]); if (!i || !(s[1] > 0) || !sellable(i)) continue; const n = Math.min(s[1], qty(i)); if (sell(i, n)) s[1] -= n; if (game.gp.amount >= x) return true }
+    for (const [i, q] of spare()) { sell(i, q); if (game.gp.amount >= x) return true }
+    return false
+  }
+  /* a goal in GP counts what can be sold; at the end it is really sold */
+  function cash(x) { for (const i of [...bank().items.keys()].filter(sellable).sort((a, b) => a.sellsFor.quantity - b.sellsFor.quantity)) { if (game.gp.amount >= x) return; if (!G.item(i.id) || i.validSlots) continue; sell(i, Math.ceil((x - game.gp.amount) / i.sellsFor.quantity)) } }
+
+  /* ---- shop */
+  function buy(p, n = 1) {
+    const s = game.shop, old = s.buyQuantity, before = game.gp.amount, c0 = s.getPurchaseCount(p); let done = 0
+    if (!s.getPurchaseCosts(p, 1).checkIfOwned() || !game.checkRequirements(p.purchaseRequirements)) return 0
+    if (p.allowQuantityPurchase) { let lo = 1, hi = Math.max(1, n); while (lo < hi) { const m = Math.ceil((lo + hi) / 2); if (s.getPurchaseCosts(p, m).checkIfOwned()) lo = m; else hi = m - 1 } s.buyQuantity = lo; try { s.buyItemOnClick(p, true) } finally { s.buyQuantity = old } done = lo } else for (; done < Math.min(n, 50) && s.getPurchaseCosts(p, 1).checkIfOwned() && !s.isPurchaseAtBuyLimit(p); done++) s.buyItemOnClick(p, true)
+    return done && (game.gp.amount !== before || s.getPurchaseCount(p) !== c0 || p.contains.items.length) ? done : 0
+  }
+  const seller = (i) => game.shop.purchases.filter((p) => p.contains.items.length === 1 && p.contains.items[0].item === i && !p.contains.itemCharges && game.checkRequirements(p.purchaseRequirements))[0]
+  const gpOf = (p, n) => { const c = game.shop.getPurchaseCosts(p, n); return c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0) }
+  function upgradeOf(i) { for (const l of bank().itemUpgrades.values()) for (const u of l) if (u.upgradedItem === i) return u; return null }
+  function own(k, b) {
+    const u = G.upgrade(k), o = u.obj; if (!o) return false
+    if (u.kind === 'shop') { raise(gpOf(o, 1), b); return buy(o) > 0 }
+    if (u.kind === 'agi' || u.kind === 'pillar') {
+      const a = game.agility, c = u.kind === 'agi' ? a.getObstacleBuildCosts(o) : a.getPillarBuildCosts(o); raise(c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
+      if (!c.checkIfOwned() || !a.isSlotUnlocked(o.slot) || u.kind === 'agi' && !game.checkRequirements(o.skillRequirements)) return false
+      if (a.isActive && !a.stop()) return false; u.kind === 'agi' ? a.buildObstacle(o) : a.buildPillar(o); return true
+    }
+    const s = game.astrology, l = u.star === 's' ? o.standardModifiers : o.uniqueModifiers, n0 = u.mod.timesBought; for (let k = 0; k < 10 && u.mod.timesBought < u.rank; k++) u.star === 's' ? s.upgradeStandardModifier(o, l.indexOf(u.mod)) : s.upgradeUniqueModifier(o, l.indexOf(u.mod)); return u.mod.timesBought > n0
+  }
+  function shop(b) {
+    if (b.own) return b.own.filter((k) => !G.owned(k)).every((k) => own(k, b))
+    const i = G.item(b.item), up = G.bought(b.item); if (up) { raise(gpOf(up, 1), b); return buy(up) > 0 } if (!i) return false
+    if (b.charges) { const p = game.shop.purchases.find((p) => p.contains.itemCharges && p.contains.itemCharges.item === i); if (!p) return false; const n = Math.max(1, Math.round(b.qty / p.contains.itemCharges.quantity)); raise(gpOf(p, n), b); return buy(p, n) > 0 }
+    const miss = Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6), p = seller(i); if (miss <= 0) return true
+    if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); raise(gpOf(p, n), b); return buy(p, n) > 0 }
+    const u = upgradeOf(i); if (!u) return false; const n = Math.ceil(miss / u.upgradedQuantity); raise(n * u.currencyCosts.filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
+    if (bank().getMaxUpgradeQuantity(u) < 1) return false; bank().upgradeItemOnClick(u, n); return true
+  }
+  /* materials that come from the shop, for the rest of the block */
+  function supply(b, part) {
+    if (!(b.n > 0)) return; for (const [id, all] of b.needs || []) {
+      if (!(b.mats || []).some((m) => m[0] === id)) continue; const i = G.item(id), per = all / b.n, have = qty(i); if (!i || have >= per * 3 && have >= 1) continue; const p = seller(i); if (!p) continue
+      const want = Math.max(Math.ceil(per * 5), Math.ceil(all * (1 - part)) - have), n = Math.ceil(want / p.contains.items[0].quantity); raise(gpOf(p, n), b); buy(p, n)
+    }
+  }
+  function room() {
+    const b = bank(), free = () => b.maximumSlots - b.occupiedSlots; if (free() > 1) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() > 1) return true }
+    if (free() < 1) { const p = purchase(SLOT); if (p) buy(p) } return free() > 0
+  }
+
+  /* ---- equipment */
+  function equip(ids, max) {
+    const p = pl(), set = p.selectedEquipmentSet, l = ids.map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length); let ok = true; const used = new Set()
+    for (const i of l) {
+      const at = p.equipment.getSlotOfItem(i); if (at) { used.add(at.id); if (max && at.allowQuantity && qty(i) > 0) p.equipItem(i, set, at, qty(i)); continue }
+      if (qty(i) < 1) { ok = false; continue } const slot = i.validSlots.find((s) => !used.has(s.id)) || i.validSlots[0]; if (p.equipItem(i, set, slot, slot.allowQuantity ? qty(i) : 1)) used.add(slot.id); else ok = false
+    } return ok
+  }
+  function food(b) {
+    const p = pl(), f = p.food, cur = f.currentSlot; if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1) return
+    const best = (b.food && b.food.length ? b.food : G.foods()).map(G.item).filter((i) => i && qty(i) > 0).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0]; if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
+    if (cur.quantity > 0 && cur.item !== best && !f.slots.some((s) => s.item === best || s.quantity === 0)) return; if (p.equipFood(best, qty(best))) { const k = f.slots.findIndex((s) => s.item === best); if (k >= 0 && !(f.currentSlot.quantity > 0)) p.selectFood(k) }
+  }
+  const reuse = new Set()
+  function potion(id, action) {
+    const m = game.potions, i = id && G.item(id); if (!i) { for (const a of reuse) if (a === action && m.autoReuseActions.has(a)) { m.toggleAutoReusePotion(a); reuse.delete(a) } return }
+    if (!m.isPotionActive(i) && qty(i) > 0) m.usePotion(i); if (!m.autoReusePotionsForAction(i.action)) { m.toggleAutoReusePotion(i.action); reuse.add(i.action) }
+  }
+  function prayers(ids) {
+    const p = pl(), want = new Set((ids || []).map((i) => game.prayers.getObjectByID(i)).filter(Boolean)); for (const x of [...p.activePrayers]) if (!want.has(x)) p.togglePrayer(x)
+    if (!want.size) return; if (p.prayerPoints < 200) for (const i of G.bones().map(G.item).filter((i) => i && qty(i) > 0 && !bank().lockedItems.has(i))) { const per = bank().getPrayerPointsPerBone(i); bank().buryItemOnClick(i, Math.ceil((1000 - p.prayerPoints) / per)); if (p.prayerPoints >= 1000) break }
+    if (p.prayerPoints > 0) for (const x of want) if (!p.activePrayers.has(x)) p.togglePrayer(x)
+  }
+  /* x: block or phase of a dungeon */
+  function dress(x) {
+    const ok = equip(x.gear || [], true); const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
+    if (x.spell) { const q = game.attackSpells.getObjectByID(x.spell); if (q && p.spellSelection.attack !== q) p.selectAttackSpell(q) } prayers(x.prayers); potion(x.pot, game.combat); food(x); return ok
+  }
+
+  /* ---- starting a block */
+  const free = () => { const a = game.activeAction; return !a || !a.isActive || a.stop() !== false }
+  function start(b) {
+    if (b.kind === 'combat') return fight(b); const s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill), a = b.act && G.action(b.skill, b.act, b.kind); if (!free()) return false
+    equip((b.gear || []).concat(b.tabs || []), true); potion(b.pot, s); supply(b, 0)
+    if (b.kind === 'course') { s.startAgilityOnClick(); return true } if (!a) return false; if (a.level > s.level) return false
+    switch (b.skill) {
+      case 'melvorD:Woodcutting': for (const t of [...s.activeTrees]) s.selectTree(t); s.selectTree(a); if (s.treeCutLimit > 1) for (const t of s.actions.filter((t) => t !== a && t.realm === a.realm && s.isTreeUnlocked(t)).sort((x, y) => y.level - x.level).slice(0, s.treeCutLimit - 1)) s.selectTree(t); break
+      case 'melvorD:Mining': s.onRockClick(a); break
+      case 'melvorD:Fishing': { const r = s.areas.find((x) => x.fish.includes(a)); if (!r) return false; s.onAreaFishSelection(r, a); s.onAreaStartButtonClick(r); break }
+      case 'melvorD:Firemaking': s.selectLog(a); s.burnLog(); break
+      case 'melvorD:Cooking': s.onRecipeSelectionClick(a); s.onActiveCookButtonClick(a.category); break
+      case 'melvorD:Thieving': { food(b); const r = s.areas.find((x) => x.npcs.includes(a)); if (!r) return false; s.startThieving(r, a); break }
+      case 'melvorD:Astrology': s.studyConstellationOnClick(a); break
+      default: if (b.kind === 'altmagic') { s.selectSpellOnClick(a); const m = (b.inp || []).map(G.item), t = game.smithing.actions.find((r) => r.product.id === b.product && r.category.id === 'melvorD:Bars'); if (t) s.selectBarOnClick(t); else { const list = s.getSpellItemSelection(a), i = m.find((x) => list.includes(x)); if (i) s.selectItemOnClick(i) } s.castButtonOnClick(); break }
+        if (!s.selectRecipeOnClick) return false; s.selectRecipeOnClick(a)
+        if (a.alternativeCosts && s.selectAltRecipeOnClick) { const k = a.alternativeCosts.findIndex((c) => c.itemCosts.every((z) => (b.inp || []).includes(z.item.id))); if (k >= 0) s.selectAltRecipeOnClick(k) }
+        if (a.nonShardItemCosts && a.nonShardItemCosts.length > 1) { const k = a.nonShardItemCosts.findIndex((i) => (b.inp || []).includes(i.id)); if (k >= 0) s.selectNonShardCostOnClick(k) }
+        s.createButtonOnClick()
+    } return true
+  }
+  function roll(b) {      // slayer task for the monster of the block
+    const t = game.combat.slayerTask; if (!b.task || t.active && t.monster && t.monster.id === b.mon) return true; if (t.taskTimer.isActive) return false
+    const c = t.categories.find((c) => c.id.split(':').pop() === b.task); if (c) t.selectTask(c, true, false, true); return false
+  }
+  function fight(b) {
+    const c = game.combat, x = b.parts ? b.parts[0] : b, p = pl(); if (b.task) roll(b)
+    if (!free()) return false; if (!dress(x)) return false
+    if (p.hitpoints < p.stats.maxHitpoints * 0.5 && !(p.food.currentSlot.quantity > 0)) { wait = Date.now() + 5000; S.note = 'a_heal'; return null }
+    mon = null; if (b.dungeon) c.selectDungeon(G.dungeon(b.dungeon)); else { const m = game.monsters.getObjectByID(b.mon); if (!m) return false; c.selectMonster(m, game.getMonsterArea(m)) } return true
+  }
+
+  /* ---- while it runs */
+  function keep(b, part) {
+    const k = G.skill(b.skill); if (b.kind === 'combat') {
+      const c = game.combat; if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b)
+      if (c.paused) { const n = c.areaProgress - (c.selectedArea.monsters.length - 3), x = b.parts && b.parts.find((y) => y.phase === (n === 0 ? '1' : n === 1 ? '2' : 'end')); if (!x || dress(x)) c.resumeDungeon() }
+      else if (!b.dungeon) { equip(b.gear || [], true); prayers(b.prayers) } food(b)
+    } else { supply(b, part); equip((b.gear || []).concat(b.tabs || []), true); if (b.skill === 'melvorD:Thieving') food(b) } potion(b.pot, b.kind === 'combat' ? game.combat : k); pool(b)
+  }
+  /* chests and tokens count at once in the plan */
+  function open() {
+    for (const i of G.chests().map(G.item)) if (i && qty(i) > 0 && !bank().lockedItems.has(i)) bank().processItemOpen(i, qty(i))
+    for (const i of [...bank().items.keys()]) if (i instanceof MasteryTokenItem && !bank().lockedItems.has(i) && i.skill.hasMastery && i.skill.isUnlocked !== false && i.skill.getMasteryPoolXP(i.realm) < 0.98 * i.skill.getMasteryPoolCap(i.realm)) bank().claimMasteryTokenOnClick(i, qty(i))
+  }
+  /* mastery pool, the same rules as in the planner: the running action up to its next useful level, or the masteries of the goal */
+  function pool(b) {
+    const k = G.skill(b.skill); if (!k || !k.hasMastery || b.kind === 'altmagic') return; const r = realm(), cap = k.getMasteryPoolCap(r), get = () => k.getMasteryPoolXP(r), l = S.plan.masteries && S.plan.masteries[b.skill]
+    if (l) {
+      let R = 0; for (const [id, x, need] of l) { const a = k.actions.getObjectByID(id); if (!a) continue; const q = x - k.getMasteryXP(a); if (q > 0) R += k.xp < need ? Infinity : q } if (!(R > 0)) return; let P = get() >= R ? get() : get() - 0.95 * cap
+      for (const [id, x, need] of l) { const a = k.actions.getObjectByID(id); if (!a || k.xp < need) continue; const q = Math.min(Math.floor(P), Math.ceil(x - k.getMasteryXP(a))); if (q < 1) continue; k.exchangePoolXPForActionXP(a, q); P -= q } return
+    }
+    if (!b.pool) return; const a = b.act && k.actions.getObjectByID(b.act), mm = S.meta.mm[b.skill]; if (!a || !mm) return; const f = get() / cap + 1e-9, low = f >= 0.95 ? 0.95 : f >= 0.5 ? 0.5 : f >= 0.25 ? 0.25 : f >= 0.1 ? 0.1 : 0
+    for (let n = 0; n < 20; n++) { const nx = mm[k.getMasteryLevel(a)]; if (!nx) return; const q = Math.ceil(G.xpFor(nx) - k.getMasteryXP(a) + 1); if (get() - low * cap < q) return; k.exchangePoolXPForActionXP(a, q) }
+  }
+
+  /* ---- staying alive: eats when the next hit could kill, leaves the fight without food */
+  function threat() {
+    if (game.activeAction === game.combat) { const e = game.combat.enemy; if (e.hitpoints <= 0) return 0; let m = e.stats.maxHit * (1 - Math.min(95, pl().stats.getResistance(e.damageType)) / 100); for (const a of e.availableAttacks) try { m = Math.max(m, e.getAttackMaxDamage(a.attack)) } catch { /* attack without damage */ } return m }
+    const t = game.thieving; return t && game.activeAction === t && t.currentNPC ? Math.floor(t.currentNPC.maxHit * numberMultiplier) : 0
+  }
+  function guard() {
+    if (!on()) return; const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0) return
+    for (let n = 0; n < 60 && p.hitpoints <= m && p.hitpoints < p.stats.maxHitpoints; n++) { if (!(p.food.currentSlot.quantity > 0)) { const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k < 0) break; p.selectFood(k); if (!(p.food.currentSlot.quantity > 0)) break } const h = p.hitpoints; p.eatFood(1, true); if (p.hitpoints <= h) break }
+    if (p.hitpoints <= m) flee = true
+  }
+  ctx.patch(Player, 'damage').after(() => { try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
+  const safe = (C, who) => ctx.patch(C, 'activeTick').replace(function (o, ...a) {
+    if (on()) { if (who === 'combat' && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
+  })
+  safe(CombatManager, 'combat'); safe(Thieving, 'thieving')
+
+  /* ---- once a second */
+  function tick() {
+    if (!on() || loadingOfflineProgress || game.isGolbinRaid || Date.now() < wait) return; const p = S.plan, b = p.blocks[p.ptr]; if (!b) return
+    if (S.state === 'work' && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
+    const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0 } S.note = ''
+    if (Date.now() - slow > 10000) { slow = Date.now(); open(); if (!room()) S.note = 'a_full' }
+    if (fled > 2) { fled = 0; if (wentOut++) return pause('a_danger'); recalc(); return }
+    if (b.k === 'buy') { if (!shop(b)) return failed(b); fails = 0; return }
+    const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
+    if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }
+    const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else failed(b)
+  }
+  function failed(b) { fails++; if (fails === 4 || fails === 12) recalc(); if (fails > 20) pause('a_stuck', { b }) }
+  return {
+    tick() { try { tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) pause('a_error', { e: String(e.message || e) }) } },
+    set(v) { S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
+  }
+}

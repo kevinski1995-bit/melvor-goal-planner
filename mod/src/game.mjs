@@ -25,7 +25,8 @@ export function upgrade(key) {
   const m = /^(.+):([su])(\d+):(\d+)$/.exec(rest), o = m && game.astrology.actions.getObjectByID(m[1]), l = o && (m[2] === 's' ? o.standardModifiers : o.uniqueModifiers), mod = l && l[+m[3]]
   return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Astrology', obj: o, kind: k, star: m ? m[2] : '', n: m ? +m[3] + 1 : 0, rank: m ? +m[4] : 0, mod }
 }
-function owned(key) {
+export const foods = () => meta.food, bones = () => meta.bones, chests = () => meta.chests, keeps = (id) => keep.has(id)
+export function owned(key) {
   const u = upgrade(key); if (!u.obj) return false
   if (u.kind === 'shop') return game.shop.getPurchaseCount(u.obj) > 0
   if (u.kind === 'agi') return [...courses()].some((c) => [...c.builtObstacles.values()].includes(u.obj))
