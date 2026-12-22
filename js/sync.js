@@ -16,6 +16,15 @@ const sync = (other, code) => {
     if (!o || (d.model || 1) > (o.model || 1) || (d.model || 1) === (o.model || 1) && d.seconds < o.seconds - 1e-6) { fs.writeFileSync(mine + '.tmps', JSON.stringify(d)); fs.renameSync(mine + '.tmps', mine); out.plans++ }
   } return out
 }
-const push = (branch, text) => { unlock(); git('add', '-f', 'runs/plans'); try { git('commit', '-qm', text, '--', 'runs/plans') } catch { return false } for (let n = 0; n < 3; n++) try { git('push', '-q', '-u', 'origin', branch); return true } catch { } return false }
-module.exports = { sync, push, unpack }
-if (require.main === module) console.log(new Date().toISOString().slice(11, 19), JSON.stringify(sync(process.argv[2], process.argv[3] === 'code')))
+/* lower bounds of another branch: every bound is valid for itself, so the largest one counts */
+const bounds = other => {
+  const ref = 'origin/' + other; let n = 0; fs.mkdirSync(path.join(R, 'runs/bounds'), { recursive: true }); let list = ''; try { list = git('ls-tree', '-r', ref, 'runs/bounds') } catch { return 0 } const ours = new Map(git('ls-tree', '-r', 'HEAD', 'runs/bounds').split('\n').map(l => l.split('\t')).map(([a, f]) => [f, a.split(' ')[2]]))
+  for (const l of list.split('\n')) {
+    const [a, f] = l.split('\t'); if (!f || !f.endsWith('.json') || ours.get(f) === a.split(' ')[2]) continue; const d = JSON.parse(git('cat-file', 'blob', a.split(' ')[2])), mine = path.join(R, f); let o = null; try { o = JSON.parse(fs.readFileSync(mine)) } catch { }
+    if (o && (o.v || 0) > (d.v || 0)) continue; const m = o && o.v === d.v ? { ...o } : { goal: d.goal, v: d.v }; for (const k of ['early', 'window', 'lp', 'bound', 'ev', 'wv']) if (d[k] > (m[k] || 0)) m[k] = d[k]; if (d.mip && !m.mip) m.mip = d.mip
+    let p = null; try { p = JSON.parse(fs.readFileSync(path.join(D, m.goal + '.json'))).seconds } catch { } m.plan = p || d.plan; m.gap = m.plan ? 1 - m.bound / m.plan : 0; if (JSON.stringify(m) !== JSON.stringify(o)) { fs.writeFileSync(mine + '.tmps', JSON.stringify(m)); fs.renameSync(mine + '.tmps', mine); n++ }
+  } return n
+}
+const push = (branch, text) => { unlock(); const dirs = ['runs/plans', ...(fs.existsSync(path.join(R, 'runs/bounds')) ? ['runs/bounds'] : [])]; git('add', '-f', ...dirs); try { git('commit', '-qm', text, '--', ...dirs) } catch { return false } for (let n = 0; n < 3; n++) try { git('push', '-q', '-u', 'origin', branch); return true } catch { } return false }
+module.exports = { sync, push, unpack, bounds, git }
+if (require.main === module) for (const b of process.argv[2] === 'workers' ? git('ls-remote', '--heads', 'origin', 'cloud-w*').split('\n').filter(Boolean).map(l => l.split('refs/heads/')[1]) : [process.argv[2]]) console.log(new Date().toISOString().slice(11, 19), b, JSON.stringify(sync(b, process.argv[3] === 'code')), 'bounds', bounds(b))

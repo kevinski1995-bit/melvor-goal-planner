@@ -40,7 +40,9 @@ if (process.argv[2] === 'worker') {
   })
 } else {
   let secs = +process.argv[2] || 20; const os = require('os'), want = +process.argv[3] || 4, fit = Math.max(2, Math.floor(os.freemem() * 0.9 / 8e8)), cores = Math.min(want, fit),   // about 0.7 GB each: never more than fit into free memory, swapping costs far more
-     T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), all = process.argv[4] ? process.argv[4].split(',') : Object.keys(T.goals).filter(g => g !== 'hp10'); if (cores < want) console.log(`${cores} instead of ${want} workers: free memory`); let round = 0, q = [], busy = 0, seed = Date.now() % 1e6 | 0
+     T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), all = process.argv[4] ? process.argv[4].split(',') : Object.keys(T.goals)  .filter(g => g !== 'hp10'); if (cores < want) console.log(`${cores} instead of ${want} workers: free memory`)
+  { const [i, n] = (process.env.SLOT || '0/1').split('/').map(Number), k = Math.floor(all.length * i / n); all.push(...all.splice(0, k)) }      // several computers: each one starts at another place of the list
+  let round = 0, q = [], busy = 0, seed = Date.now() % 1e6 | 0
   const log = s => console.log(new Date().toISOString().slice(11, 19), s)
   const bigs = process.argv[4] ? [] : ['all99', 'all99m', 'all99', 'all99m', ...all.filter(g => /^all/.test(g))]; let nb = 0      // on a big machine half of the workers stay with the large goals
   const next = w => { if (w.big && bigs.length) { const g = bigs[nb++ % bigs.length]; busy++; w.g = g; w.send({ g, secs: 300, seed: seed++ + round }); return } if (!q.length) { if (ws.some(v => v.g && !v.big)) { w.idle = true; return } if (round) { log(`round ${round - 1} finished`); if (process.argv[4]) process.exit() } q = all.slice(); log(`round ${round++}: ${q.length} goals, ${secs.toFixed(0)} s each`); if (round > 1) secs *= 1.5; for (const v of ws) if (v.idle) { v.idle = false; next(v) } } const g = q.shift(); if (!g) { w.idle = true; return } busy++; w.g = g; w.send({ g, secs: /^all/.test(g) ? secs * 6 : secs, seed: seed++ + round }) }
