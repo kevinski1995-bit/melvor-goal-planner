@@ -2,7 +2,7 @@
 /* Solves the reference goals (js/refgoals.js) with much computing time: many independent ways to a plan, each improved for a while before it is compared with the best one.
    node solve.js <goal> <seconds> [seed] [way]      one try;      node solve.js loop <slot/slots>      tries without end by runs/ref/schedule.json
    Plans go to runs/ref/<goal>.json, every try is one line in runs/ref/tries_<host>.jsonl: what each way brings, and how close independent tries come to each other. */
-const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { Chain } = require('./chain.js'), { modelOf } = require('./core.js'), RG = require('./refgoals.js')
+const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { Chain } = require('./chain.js'), { modelOf } = require('./core.js'), { invest } = require('./spread.js'), RG = require('./refgoals.js')
 const R_ = path.join(__dirname, '..'), D = path.join(R_, 'runs/ref'), P_ = path.join(R_, 'runs/plans'), rd = f => { try { return JSON.parse(fs.readFileSync(f)) } catch { return null } }
 const T = RG.add(JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json')))), C = new Conv(T), HOST = process.env.HOST_ID || require('os').hostname().slice(0, 12)
 const load = g => { const a = rd(path.join(D, g + '.json')), b = rd(path.join(P_, g + '.json')); return !a ? b : !b ? a : (b.model || 0) === (a.model || 0) && b.seconds < a.seconds ? b : a }
@@ -94,13 +94,14 @@ class Solver {
   improve(p, secs, heat = 0.015) {
     const P = this.P, R = this.R, t0 = Date.now(), left = () => secs - (Date.now() - t0) / 1000
     if (p.genes.length < 90) { while (left() > 1) p = P.anneal(p, Math.min(left(), Math.max(10, secs / 3)), heat *= 0.6); return p }
+    if (secs > 40 && R.next() < 0.6) p = invest(P, p, secs / 8).p      // purchases that pay over the whole rest of the plan
     while (left() > 1) {
       const r = R.next(); if (r < 0.2) { P.look(p); const t1 = Date.now(); while (Date.now() - t1 < 5000) { const k = P.byTime(p, g => g.k === 'do'), q = k < 0 ? null : P.tune(p, k); if (q) p = q } } else if (r < 0.65) p = this.C.whole(p, Math.min(left(), 8))[0]; else p = this.C.stretch(p, R.of([2, 4, 8]))
     } return p
   }
   /* long plans: every gain is stored at once, and what others have stored in the meantime is taken over, the own gains put into it */
   shared(p, secs) {
-    const g = this.g, m = modelOf(T.goals[g]); let base = 0; return this.C.together(p, secs, () => { const n = load(g); if (!n || n.model !== m || n.seconds === base) return null; base = n.seconds; return n.genes.map(x => C.from(x)) }, q => { const n = load(g); if (n && n.seconds !== base) return false; const f = this.play(q.genes.slice(), 60); if (!f) return false; const k = save(g, this.P, f, 'old'); if (k) base = f.T; return k })
+    const g = this.g, m = modelOf(T.goals[g]), t0 = Date.now(); let base = 0; if (secs > 40 && this.R.next() < 0.6) { const q = this.play(invest(this.P, p, secs / 8).p.genes.slice(), 60); if (q && q.T < p.T - 1) { p = q; save(g, this.P, q, 'invest') } } return this.C.together(p, secs - (Date.now() - t0) / 1000, () => { const n = load(g); if (!n || n.model !== m || n.seconds === base) return null; base = n.seconds; return n.genes.map(x => C.from(x)) }, q => { const n = load(g); if (n && n.seconds !== base) return false; const f = this.play(q.genes.slice(), 60); if (!f) return false; const k = save(g, this.P, f, 'old'); if (k) base = f.T; return k })
   }
   solve(secs, way) {
     this.secs = secs; const t0 = Date.now(), before = load(this.g)?.seconds; let p = this.start(way); if (!p) return { g: this.g, way, from: this.from, fail: this.P.why ? `${this.P.why.kind} ${T.items[this.P.why.what] || this.P.why.what}` : 'no start', secs: (Date.now() - t0) / 1000 }
