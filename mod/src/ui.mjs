@@ -25,7 +25,7 @@ export function createUI({ S, G, X, act, showBar }) {
   const cond = (b) => {
     const c = b.cond; if (!c) return b.gp >= 1 ? `${num(b.gp)} GP` : ''; switch (c.t) {
       case 'xp': return t('c_xp', { s: G.skill(c.skill).name, n: c.level }); case 'item': return t(c.item.startsWith('cleared:') ? 'c_clear' : 'c_item', { n: num(c.qty), s: itemName(c.item) }); case 'gp': return t('c_gp', { n: num(c.qty) }); case 'mastery': return t('c_mastery', { n: c.level })
-      case 'marks': return t('c_marks', { n: num(c.qty), s: game.summoning.actions.getObjectByID(c.mark).name }); case 'pool': return t('c_pool')
+      case 'marks': return t('c_marks', { n: num(c.qty), s: (game.summoning.actions.getObjectByID(c.mark) || { name: c.mark.split(':').pop() }).name }); case 'pool': return t('c_pool')
     } return t('c_time', { x: dur(b.dt) })
   }
   const itemName = (id) => id === 'currency:SlayerCoins' ? game.slayerCoins.name : id.startsWith('cleared:') ? G.dungeon(id.slice(8)).name : id.startsWith('tasks:') ? 'Slayer Tasks' : (G.item(id) || G.bought(id) || { name: id.split(':').pop() }).name
@@ -35,8 +35,8 @@ export function createUI({ S, G, X, act, showBar }) {
     const r = [], row = (k, ...v) => { if (v.flat(9).filter(Boolean).length) r.push(h('div', 'gp-row', h('span', 'gp-k', t(k)), h('span', 'gp-v', ...v))) }, ids = (l) => chips((l || []).map((i) => [i, 0]))
     if (b.k === 'buy') row('d_cost', b.gp >= 1 && h('span', 'gp-chip', img(G.GP(), 'gp-i-s'), num(b.gp)), chips((b.cost || []).filter((c) => c[1] > 0)))
     if (b.parts) { for (const x of b.parts) r.push(h('div', 'gp-part', h('b', '', t(`p_${x.phase}`)), h('span', 'gp-dim', dur(x.dt))), ...details({ ...x, k: 'part' })); r.push(h('div', 'gp-hint', t('p_hint'))) } else if (b.style) { const s = game.attackStyles.getObjectByID(b.style); if (s) row('d_style', s.name) } if (b.spell && !b.parts) row('d_spell', [game.attackSpells.getObjectByID(b.spell), G.aurora(b.aurora), G.curse(b.curse)].filter(Boolean).map((s) => h('span', 'gp-chip', img(s.media, 'gp-i-s'), s.name)))
-    if (b.parts) b = { ...b, gear: null, pot: null, tabs: null, prayers: null, food: null, spell: null }
-    row('d_gear', ids(b.gear)); if (b.pot) row('d_pot', ids([b.pot])); row('d_tabs', ids(b.tabs)); if (b.prayers && b.prayers.length) row('d_prayers', b.prayers.map((p) => game.prayers.getObjectByID(p)).filter(Boolean).map((p) => h('span', 'gp-chip', img(p.media, 'gp-i-s'), p.name)))
+    if (b.parts) b = { ...b, gear: null, pot: null, tabs: null, cons: null, passive: null, prayers: null, food: null, spell: null }
+    row('d_gear', ids((b.gear || []).filter((i) => i !== b.passive))); if (b.passive) row('d_pass', ids([b.passive])); if (b.pot) row('d_pot', ids([b.pot])); row('d_tabs', ids(b.tabs)); row('d_cons', ids(b.cons)); if (b.prayers && b.prayers.length) row('d_prayers', b.prayers.map((p) => game.prayers.getObjectByID(p)).filter(Boolean).map((p) => h('span', 'gp-chip', img(p.media, 'gp-i-s'), p.name)))
     row('d_food', ids(b.food)); if (b.task) row('d_task', t('yes')); row('d_mats', chips(b.mats || [])); row('d_needs', chips((b.needs || []).filter((n) => !(b.mats || []).some((m) => m[0] === n[0]) && n[0] !== b.pot))); row('d_herbs', chips(G.herbs(b))); if (b.sells && b.sells.length) row('d_sell', chips(b.sells, 12))
     if (b.spend && b.spend.length) row('d_spend', b.spend.slice(0, 12).map(([id, L]) => { const a = G.action(b.skill, id); return a && h('span', 'gp-chip', img(a.media, 'gp-i-s'), `${a.name} ${L}`) }), b.spend.length > 12 && h('span', 'gp-dim', t('more', { n: b.spend.length - 12 })))
     if (b.pool) r.push(h('div', 'gp-hint', img(G.pic('assets/media/main/mastery_pool.png'), 'gp-i-s'), ' ', t('d_pool')))

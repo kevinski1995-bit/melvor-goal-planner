@@ -34,7 +34,8 @@ function sync(m) {
   const gone = a => no.skill.has(T.skills[a.skill]) || (a.kind === 'combat' ? T.styles[a.style].gain.some(z => no.skill.has(T.skills[z[0]])) || (a.dung === undefined ? no.mon.has(a.mon) || a.slayer && no.skill.has('melvorD:Slayer') : no.dung.has(T.dung[a.dung].id)) : no.act.has(k.get(a)))
   for (const key in T.tiers) { const l = T.tiers[key].filter(x => !gone(T.acts[x])); if (l.length) T.tiers[key] = l; else delete T.tiers[key] }
   const train = new Set(Object.values(T.tiers).flat().map(x => T.acts[x].m)), never = q => q[0] === 0 && no.skill.has(T.skills[q[1]]) || q[0] === 1 && !train.has(q[1])
-  T.boosts.forEach(b => { if (no.boost.has(b.key) || no.skill.size && b.reqs.some(never)) b.ok = 0 }); T.shop = T.shop.filter((z, x) => !no.shop.has(x)); return n
+  T.boosts.forEach(b => { if (no.boost.has(b.key) || no.skill.size && b.reqs.some(never)) b.ok = 0 }); T.shop = T.shop.filter((z, x) => !no.shop.has(x))
+  if (no.skill.has('melvorD:Summoning')) { T.cfam = []; T.csyn = [] } if (no.skill.has('melvorD:Magic')) { T.auras = []; T.curses = [] } return n
 }
 function root(P, s) {
   const st = P.root(); st.xp.fill(0)
@@ -77,7 +78,7 @@ function show(P, pl) {
   const out = [], uses = P.uses(pl.genes), I = i => T.items[i], S = s => T.skills[s]
   pl.genes.forEach((g, k) => {
     if (g.k === 'cut') return      // a mark for the search, nothing to do
-    const [t0, s0] = pl.snap[k], [t1, s1] = pl.snap[k + 1], sells = pl.logs[k].filter(l => l[0] === 'sell' && l[2] >= 0.5).map(l => [I(l[1]), Math.ceil(l[2])]), b = { g0: k, g1: k + 1, t: t0, dt: t1 - t0, sells }
+    const [t0, s0] = pl.snap[k], [t1, s1] = pl.snap[k + 1], sells = pl.logs[k].filter(l => l[0] === 'sell' && (l[2] >= 0.5 || l[2] > 1e-3 && s0.items[l[1]] >= 1)).map(l => [I(l[1]), Math.ceil(l[2])]), b = { g0: k, g1: k + 1, t: t0, dt: t1 - t0, sells }
     if (g.k !== 'do') {
       const own = pl.logs[k].filter(l => l[0] === 'buy').map(l => T.boosts[l[1]].key); if (g.k === 'buy') { if (!own.length) return; Object.assign(b, { k: 'buy', own, gp: own.reduce((s, x) => s + T.boosts[ix.boost.get(x)].gp, 0) }) } else {
         const q = s1.items[g.i] - s0.items[g.i]; if (!(q > 0)) return; const last = out[out.length - 1]; if (last && last.item === I(g.i)) { last.qty += q; last.until = s1.items[g.i]; last.g1 = k + 1; last.sells.push(...sells); last.gp += P.glove.has(g.i) ? P.glove.get(g.i)[1] : 0; return }
@@ -98,9 +99,11 @@ function show(P, pl) {
     }
     if (u[0] === 'goal') { const G = P.goal; b.cond = G.gp && !G.xp.length && !G.items.length ? { t: 'gp', qty: G.gp } : { t: 'time' } }
     if (combat) {
-      const v = P.vars[g.c], r = steps.reduce((x, y) => y[3] > x[3] ? y : x)[2]; Object.assign(b, { mon: a0.dung === undefined ? a0.mon : null, dungeon: a0.dung === undefined ? null : T.dung[a0.dung].id, style: (T.styles[a0.style].ns || 'melvorD:') + a0.style, gear: r.worn.map(I), prayers: v.pr.map(p => T.prayers[p].id), pot: v.pot >= 0 ? I(T.cpots[v.pot].i) : null, tabs: v.fam.map(f => I(T.cfam[f].i)), task: v.task || r.task ? T.slay[P.tierOf(T.mon[a0.mon])]?.id || null : null, food: P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I) })
+      const v = P.vars[g.c], r = steps.reduce((x, y) => y[3] > x[3] ? y : x)[2]; Object.assign(b, { mon: a0.dung === undefined ? a0.mon : null, dungeon: a0.dung === undefined ? null : T.dung[a0.dung].id, style: (T.styles[a0.style].ns || 'melvorD:') + a0.style, gear: r.worn.map(I), prayers: v.pr.map(p => T.prayers[p].id), pot: v.pot >= 0 ? I(T.cpots[v.pot].i) : null, tabs: v.fam.map(f => I(T.cfam[f].i)), cons: v.con >= 0 ? [I(T.ccons[v.con].i)] : [], passive: r.pas >= 0 ? I(r.pas) : null, task: v.task || r.task ? T.slay[P.tierOf(T.mon[a0.mon])]?.id || null : null, food: P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I) })
       if (T.styles[a0.style].at === 'magic') { const sp = P.spell(s0, P.levels(s0)[P.cs.indexOf(P.MAG)]); b.spell = sp ? sp.id : null; b.aurora = v.aur >= 0 ? T.auras[v.aur].id : null; b.curse = v.cur >= 0 ? T.curses[v.cur].id : null }
-    } else if (!course) { const c = a.combos[g.c]; b.gear = [...new Set(steps[steps.length - 1][2].map(z => I(z[0])).concat(c.use.map(I)))]; b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null }
+    } else if (!course) { const c = a.combos[g.c], l = steps[steps.length - 1][2]; b.gear = [...new Set(l.map(z => z[0]).concat(c.use).map(I))]; b.cons = c.cons.map(z => I(z[0]))
+      if (s0.items[T.mist] >= 1) { const seen = new Set(); for (const [i, s] of l) { if (seen.has(s)) b.passive = I(i); seen.add(s) } }      // the second piece of a slot belongs in the passive slot
+      b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null }
     else b.course = T.boosts.filter((x, n) => s0.own[n] && x.kind === 'agility').map(x => x.key)
     if (g.p && !P.goal.mxp.length && a.m >= 0 && !combat && !course) { const z = P.copy(s0); try { P.play(z, t0, { ...g, p: 0 }, k, Infinity, uses, []); b.pool = z.pool[a0.skill] > s1.pool[a0.skill] + 1 } catch { b.pool = true } }      // the block spends mastery pool on its own action
     if (P.goal.mxp.length) { b.spend = []; for (const z of P.masteries(a0.skill) || []) if (z.m !== a.m && !course) { const L0 = P.level(s0.mxp[z.m]), L1 = P.level(s1.mxp[z.m]); if (L1 > L0) b.spend.push([T.mids[z.m], L1]) } }
@@ -113,7 +116,7 @@ const PHASE = /^(.*:Into_the_Mist)(?:\/(.*))?$/
 function phases(l) {
   const out = []; for (const b of l) {
     const m = PHASE.exec(b.dungeon || ''); if (!m) { out.push(b); continue }
-    const part = { phase: m[2] || 'end', dt: b.dt, style: b.style, gear: b.gear, prayers: b.prayers, pot: b.pot, tabs: b.tabs, spell: b.spell, aurora: b.aurora, curse: b.curse, food: b.food }, last = out[out.length - 1], needs = b.needs.filter(z => !z[0].startsWith('cleared:'))
+    const part = { phase: m[2] || 'end', dt: b.dt, style: b.style, gear: b.gear, prayers: b.prayers, pot: b.pot, tabs: b.tabs, cons: b.cons, passive: b.passive, spell: b.spell, aurora: b.aurora, curse: b.curse, food: b.food }, last = out[out.length - 1], needs = b.needs.filter(z => !z[0].startsWith('cleared:'))
     if (!last || !last.parts || last.closed) { out.push({ ...b, dungeon: m[1], needs, parts: [part], closed: !m[2] }); continue }
     const sum = new Map(last.needs); for (const [i, q] of needs) sum.set(i, (sum.get(i) || 0) + q)
     Object.assign(last, { ...b, dungeon: m[1], g0: last.g0, t: last.t, dt: last.dt + b.dt, sells: last.sells.concat(b.sells), needs: [...sum], parts: last.parts.concat(part), closed: !m[2] })

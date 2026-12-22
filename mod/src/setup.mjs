@@ -75,10 +75,12 @@ export async function setup(ctx) {
     if (n) { S.done += refine ? n : 0; if (refine) { save(); calculate(false) } } return n
   }
   const auto = createAuto({ S, G, ctx, recalc: () => calculate(false), changed: () => { save(); ui && ui.all() } })
+  /* all goals can be reached in the middle of a block, for example by a better drop than expected */
+  function met() { if (!S.goals.length) return false; const st = G.stock(); return S.goals.every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   let last = 0
   function beat() {
     if (!ui || !ready_ || Date.now() - last < 900) return; last = Date.now()
-    if (S.plan && !loadingOfflineProgress) { if (!advance()) ui.tick(); auto.tick() } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() }
+    if (S.plan && !loadingOfflineProgress) { if (met()) { id++; worker.postMessage({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); auto.tick() } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() }
   }
   const act = {
     auto(v = !S.auto) { if (v && !S.plan && S.goals.length) calculate(true); auto.set(v) },

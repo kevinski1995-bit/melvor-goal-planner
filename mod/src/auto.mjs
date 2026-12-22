@@ -70,15 +70,21 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
 
   /* ---- equipment */
-  function equip(ids, max) {
-    const p = pl(), set = p.selectedEquipmentSet, l = ids.map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length); let ok = true; const used = new Set()
+  const PASSIVE = 'melvorD:Passive', stacks = (x) => [...(x.tabs || []), ...(x.cons || [])]      // familiars and consumables are worn in stacks
+  function equip(ids, max, passive) {
+    const p = pl(), set = p.selectedEquipmentSet, l = ids.filter((id) => id !== passive).map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length); let ok = true; const used = new Set([PASSIVE])
+    const slot = passive && game.equipmentSlots.getObjectByID(PASSIVE), own = passive && G.item(passive)      // the piece for the passive slot first: it can come from the slot of another piece
+    if (own && slot && p.equipment.getSlotOfItem(own) !== slot) {
+      const at = p.equipment.getSlotOfItem(own); if (at) p.unequipItem(set, at); if (qty(own) < 1 || !game.checkRequirements(slot.requirements) || !p.equipItem(own, set, slot, 1)) ok = false
+    }
     for (const i of l) {
-      const at = p.equipment.getSlotOfItem(i); if (at) { used.add(at.id); if (max && at.allowQuantity && qty(i) > 0) p.equipItem(i, set, at, qty(i)); continue }
+      let at = p.equipment.getSlotOfItem(i); if (at && at.id === PASSIVE) at = p.unequipItem(set, at) ? undefined : at
+      if (at) { used.add(at.id); if (max && at.allowQuantity && qty(i) > 0) p.equipItem(i, set, at, qty(i)); continue }
       if (qty(i) < 1) { ok = false; continue } const slot = i.validSlots.find((s) => !used.has(s.id)) || i.validSlots[0]; if (p.equipItem(i, set, slot, slot.allowQuantity ? qty(i) : 1)) used.add(slot.id); else ok = false
     } return ok
   }
-  /* familiars that the block does not count on go back to the bank, they would be used up */
-  function dismiss(ids) { const p = pl(), want = ids || []; for (const e of p.equipment.equippedArray) if (e.slot.id.startsWith('melvorD:Summon') && e.quantity > 0 && !want.includes(e.item.id)) p.unequipItem(p.selectedEquipmentSet, e.slot) }
+  /* familiars and consumables that the block does not count on go back to the bank, they would be used up */
+  function dismiss(ids) { const p = pl(), want = ids || []; for (const e of p.equipment.equippedArray) if ((e.slot.id.startsWith('melvorD:Summon') || e.slot.id === 'melvorD:Consumable') && e.quantity > 0 && !want.includes(e.item.id)) p.unequipItem(p.selectedEquipmentSet, e.slot) }
   function food(b) {
     const p = pl(), f = p.food, cur = f.currentSlot; if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1) return
     const best = (b.food && b.food.length ? b.food : G.foods()).map(G.item).filter((i) => i && qty(i) > 0).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0]; if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
@@ -99,11 +105,11 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const p = pl(), s = p.spellSelection, a = G.aurora(x.aurora) || undefined, c = G.curse(x.curse) || undefined
     if (s.aurora !== a) p.toggleAurora(a || s.aurora); if (s.curse !== c) p.toggleCurse(c || s.curse)
   }
-  /* tablets that are used up: the block is over, like without food */
-  const out = (b) => b.kind === 'combat' && !b.dungeon && (b.tabs || []).some((id) => { const i = G.item(id); return i && qty(i) < 1 && !pl().equipment.checkForItem(i) })
+  /* tablets or consumables that are used up: the block is over, like without food */
+  const out = (b) => b.kind === 'combat' && !b.dungeon && stacks(b).some((id) => { const i = G.item(id); return i && qty(i) < 1 && !pl().equipment.checkForItem(i) })
   /* x: block or phase of a dungeon */
   function dress(x) {
-    dismiss(x.tabs); const ok = equip((x.gear || []).concat(x.tabs || []), true); const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
+    dismiss(stacks(x)); const ok = equip((x.gear || []).concat(stacks(x)), true, x.passive); const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
     if (x.spell) { const q = game.attackSpells.getObjectByID(x.spell); if (q && p.spellSelection.attack !== q) p.selectAttackSpell(q); casts(x) } prayers(x.prayers); potion(x.pot, game.combat); food(x); return ok
   }
 
@@ -111,7 +117,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const free = () => { const a = game.activeAction; return !a || !a.isActive || a.stop() !== false }
   function start(b) {
     if (b.kind === 'combat') return fight(b); const s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill), a = b.act && G.action(b.skill, b.act, b.kind); if (!free()) return false
-    dismiss(b.tabs); equip((b.gear || []).concat(b.tabs || []), true); potion(b.pot, s); supply(b, 0)
+    dismiss(stacks(b)); equip((b.gear || []).concat(stacks(b)), true, b.passive); potion(b.pot, s); supply(b, 0)
     if (b.kind === 'course') { s.startAgilityOnClick(); return true } if (!a) return false; if (a.level > s.level) return false
     switch (b.skill) {
       case 'melvorD:Woodcutting': for (const t of [...s.activeTrees]) s.selectTree(t); s.selectTree(a); if (s.treeCutLimit > 1) for (const t of s.actions.filter((t) => t !== a && t.realm === a.realm && s.isTreeUnlocked(t)).sort((x, y) => y.level - x.level).slice(0, s.treeCutLimit - 1)) s.selectTree(t); break
@@ -144,8 +150,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const k = G.skill(b.skill); if (b.kind === 'combat') {
       const c = game.combat; if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b)
       if (c.paused) { const n = c.areaProgress - (c.selectedArea.monsters.length - 3), x = b.parts && b.parts.find((y) => y.phase === (n === 0 ? '1' : n === 1 ? '2' : 'end')); if (!x || dress(x)) c.resumeDungeon() }
-      else if (!b.dungeon) { equip((b.gear || []).concat(b.tabs || []), true); prayers(b.prayers) } food(b)
-    } else { supply(b, part); equip((b.gear || []).concat(b.tabs || []), true); if (b.skill === 'melvorD:Thieving') food(b) } potion(b.pot, b.kind === 'combat' ? game.combat : k); pool(b)
+      else if (!b.dungeon) { equip((b.gear || []).concat(stacks(b)), true, b.passive); prayers(b.prayers) } food(b)
+    } else { supply(b, part); equip((b.gear || []).concat(stacks(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') food(b) } potion(b.pot, b.kind === 'combat' ? game.combat : k); pool(b)
   }
   /* chests and tokens count at once in the plan */
   function open() {
