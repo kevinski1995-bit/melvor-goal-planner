@@ -21,7 +21,7 @@ class Core {
     this.nI = nI; this.nS = nS; this.nM = T.mids.length; this.nF = T.marks.length; this.nB = T.boosts.length
     this.sell = Float64Array.from(T.sell); this.xpt = Float64Array.from(T.xpt)
     this.sellable = []; for (let i = 0; i < nI; i++) if (T.sell[i] > 0) this.sellable.push(i)
-    this.enough = this.demand(); this.sellable.sort((a, b) => (this.enough[a] === Infinity) - (this.enough[b] === Infinity) || T.sell[a] - T.sell[b])
+    this.enough = this.demand(); this.sellable.sort((a, b) => (this.enough[a] === Infinity) - (this.enough[b] === Infinity) || T.sell[a] - T.sell[b]); this.sellL = Int32Array.from(this.sellable)
     this.open = new Map(T.open); for (const [i] of goal?.items || []) this.open.delete(i);      // chests are opened at once, but not those that are the goal
     this.mat = new Float64Array(nI); for (const [i, p] of T.mat) this.mat[i] = p
     this.gearItem = new Uint8Array(nI); for (const i of T.gearitems) this.gearItem[i] = 1
@@ -69,9 +69,14 @@ class Core {
   }
   /* how much of item i may be sold: free = made by blocks for money */
   spare(st, i) { const h = st.items[i], f = st.free[i], m = h - this.enough[i]; return Math.max(0, Math.min(h - this.keep[i], f > m ? f : m)) }
-  copy(s) { return { free: s.free.slice(), hold: s.hold && s.hold.slice(), ord: s.ord, xp: s.xp.slice(), mxp: s.mxp.slice(), pool: s.pool.slice(), items: s.items.slice(), marks: s.marks.slice(), own: s.own.slice(), gp: s.gp, log: [] } }
+  /* copy of a state: all numbers in one piece of memory, which is much faster than nine arrays. free is shared until one of the two writes to it (see mine) */
+  copy(s) {
+    const S = this.nS * 8, M = this.nM * 8, I = this.nI * 8, F = this.nF * 8, e = 2 * S + M + I + F; let b; if (s.ab) b = s.ab.slice(0); else { b = new ArrayBuffer(e + this.nB); let o = 0; for (const x of [s.xp, s.mxp, s.pool, s.items, s.marks]) { new Float64Array(b, o, x.length).set(x); o += x.length * 8 } new Uint8Array(b, e, this.nB).set(s.own) }
+    s.sf = 1; return { free: s.free, sf: 1, hold: s.hold && s.hold.slice(), ord: s.ord, xp: new Float64Array(b, 0, this.nS), mxp: new Float64Array(b, S, this.nM), pool: new Float64Array(b, S + M, this.nS), items: new Float64Array(b, 2 * S + M, this.nI), marks: new Float64Array(b, 2 * S + M + I, this.nF), own: new Uint8Array(b, e, this.nB), gp: s.gp, cm: undefined, log: [], ab: b }
+  }
+  mine(st, i, x) { if (st.free[i] === x) return; if (st.sf) { st.free = st.free.slice(); st.sf = 0 } st.free[i] = x }
   has(st, r) { const [t, i, x] = r; return t === 0 ? st.xp[i] >= x : t === 1 ? st.mxp[i] >= x : t === 2 ? st.items[i] >= x - 1e-9 : t === 3 ? st.marks[i] >= x : t === 4 ? st.own[i] > 0 : false }      // 4: a purchase or constellation that is owned
-  funds(st) { let f = st.gp; const l = this.sellable, it = st.items, k = this.keep, p = this.sell; for (let n = 0; n < l.length; n++) { const i = l[n]; if (it[i] > k[i]) f += this.spare(st, i) * p[i] } return f }
+  funds(st) { let f = st.gp; const l = this.sellL, it = st.items, k = this.keep, p = this.sell, fr = st.free, en = this.enough; for (let n = 0; n < l.length; n++) { const i = l[n], h = it[i]; if (h > k[i]) { const a = fr[i], m = h - en[i], x = a > m ? a : m, y = h - k[i], z = y < x ? y : x; if (z > 0) f += z * p[i] } } return f }
   done(st) {
     const g = this.goal
     for (const [s, x] of g.xp) if (st.xp[s] + 1e-6 < x) return false
@@ -189,7 +194,7 @@ class Core {
   fire(st) { const l = this.T.bonfire, x = st.xp[this.FM]; let n = l.length - 1; while (n > 0 && x < this.X(l[n][1])) n--; return n }      // the best bonfire of the level
   /* two trees at once: the longer interval counts. The faster tree gives that many times more experience and logs (whole logs only), everything else comes once per action, and both get the mastery experience of the whole time */
   both(z, st) {
-    const [x, y] = z.a.two, r1 = this.at(this.ctx(st, x, z.ci, z.gear), st), r2 = this.at(this.ctx(st, y, z.ci, z.gear), st), one = r1.aps <= r2.aps, s = one ? r1 : r2, f = one ? r2 : r1; let m = z.tab.get(r1); if (!m) z.tab.set(r1, m = new Map()); let r = m.get(r2)
+    const [x, y] = z.a.two, c = z.two ||= [this.ctx(st, x, z.ci, z.gear), this.ctx(st, y, z.ci, z.gear)], r1 = this.at(c[0], st), r2 = this.at(c[1], st), one = r1.aps <= r2.aps, s = one ? r1 : r2, f = one ? r2 : r1; let m = z.tab.get(r1); if (!m) z.tab.set(r1, m = new Map()); let r = m.get(r2)
     if (!r) {
       const k = f.aps / s.aps, it = new Map(), add = (i, q) => it.set(i, (it.get(i) || 0) + q); for (let n = 0; n < s.n; n++) add(s.it[n], s.iq[n])
       const [i, q, l] = f.prod, lo = Math.floor(q + 1e-9), p = q - lo, logs = s.aps * ((1 - p) * Math.floor(lo * k + 1e-9) + p * Math.floor((lo + 1) * k + 1e-9)); add(i, logs); for (const [j, v] of l) add(j, logs * v)
@@ -476,9 +481,10 @@ class Core {
     let dbl = 1; { let x = 0; for (const m of ml) x += (m.globalItemDoublingChance || 0) + (m.combatLootDoublingChance || 0); dbl += Math.min(100, Math.max(0, x)) / 100 } for (const [i, q] of D.loot) o.items.set(i, q * dbl / t); if (D.bones) for (const [, , m, n] of L) { const b = T.mon[m].bones; if (b) o.items.set(b[0], (o.items.get(b[0]) || 0) + b[1] * n * dbl / t) } this.unpack(o.items); o.items.set(D.done, 1 / t); o.stats = { ...o.stats, ch: Math.min(...L.map(z => z[0].stats.ch)) }; if (D.use) for (const [i, q] of D.use) o.items.set(i, -q / t); return o
   }
   lap(st, ci = 0, gear = NONE) {                                      // agility course: all built obstacles in turn
-    const T = this.T, l = []; for (let n = 0; T.obst[n]; n++) { const g = T.obst[n].find(g => st.own[g]); if (g === undefined) break; l.push(T.acts[T.obs[g]]) }
-    if (!l.length) return null
-    const rs = l.map(a => { a.idx ??= 0; return this.at(this.ctx(st, a, ci, gear), st) }), lap = rs.reduce((x, r) => x + 1 / r.aps, 0), it = new Map(), mk = new Map(), t = { aps: 1, xp: 0, gp: 0, pool: 0, mxp: 0, xp2: [], per: [], pcap: 1 }
+    let L = this.lapC; if (!L || L.own !== st.own || L.gear !== gear || L.ci !== ci) {      // kept while the obstacles stay: buy() clears it
+      const T = this.T, l = []; for (let n = 0; T.obst[n]; n++) { const g = T.obst[n].find(g => st.own[g]); if (g === undefined) break; l.push(T.acts[T.obs[g]]) } if (!l.length) return null; L = this.lapC = { own: st.own, gear, ci, l, z: l.map(a => { a.idx ??= 0; return this.ctx(st, a, ci, gear) }) }
+    }
+    const l = L.l, rs = L.z.map(z => this.at(z, st)), lap = rs.reduce((x, r) => x + 1 / r.aps, 0), it = new Map(), mk = new Map(), t = { aps: 1, xp: 0, gp: 0, pool: 0, mxp: 0, xp2: [], per: [], pcap: 1 }
     rs.forEach((r, n) => { const f = 1 / r.aps / lap; t.xp += r.xp * f; t.gp += r.gp * f; t.pool += r.pool * f; t.pcap = r.pcap; for (let q = 0; q < r.n; q++) it.set(r.it[q], (it.get(r.it[q]) || 0) + r.iq[q] * f); for (const [i, q] of r.marks) mk.set(i, (mk.get(i) || 0) + q * f); t.per.push([l[n].m, r.mxp * f]) })
     t.marks = [...mk]; return this.pack(t, it)
   }
