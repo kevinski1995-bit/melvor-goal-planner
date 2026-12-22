@@ -201,7 +201,8 @@ class Planner extends Core {
     const i = this.pick(c)[1], x = this.left(st, a, r, u, sec); throw new Short(k, 'item', i, Math.max(1, r.need * Math.max(60, x < 1e17 ? Math.min(x, HORIZON) : 600) / heal(i) * 1.02))
   }
   left(st, a, r, u, sec) {
-    const d = (n, x) => x > 0 ? n / x : BIG; switch (u[0]) { case 'sec': return u[2] - sec; case 'xp': return d(u[2] - st.xp[u[1]], this.xpr(a, r, u[1])); case 'have': return d(u[2] - st.items[u[1]], this.item(r, u[1])); case 'marks': return d(u[2] - st.marks[u[1]], this.mark(r, u[1])); case 'mxp': return d(u[2] - st.mxp[u[1]], r.mxp); case 'pool': return d(Math.max(1, this.unmastered(st, u[1]) - st.pool[u[1]]), r.pool + (a.m >= 0 && st.mxp[a.m] < this.X(99) ? r.mxp : 0)) }
+    const d = (n, x) => x > 0 ? n / x : BIG; switch (u[0]) { case 'sec': { let l = u[2] - sec; const G = this.goal; if (!G.gp && !G.mxp.length && G.items.every(z => st.items[z[0]] >= z[1])) { let m = 0; for (const [s, x] of G.xp) if (st.xp[s] < x) m = Math.max(m, d(x - st.xp[s], this.xpr(a, r, s))); if (m > 0) l = Math.min(l, m) } return l }      // a block never runs longer than until the goal is reached
+      case 'xp': return d(u[2] - st.xp[u[1]], this.xpr(a, r, u[1])); case 'have': return d(u[2] - st.items[u[1]], this.item(r, u[1])); case 'marks': return d(u[2] - st.marks[u[1]], this.mark(r, u[1])); case 'mxp': return d(u[2] - st.mxp[u[1]], r.mxp); case 'pool': return d(Math.max(1, this.unmastered(st, u[1]) - st.pool[u[1]]), r.pool + (a.m >= 0 && st.mxp[a.m] < this.X(99) ? r.mxp : 0)) }
     const G = u[0] === 'gp' ? u[2] : this.goal.gp, fr = this.value(r); let m = 0; if (G && fr > 0) m = Math.max(m, (G - this.funds(st)) / fr)
     if (u[0] === 'goal') { for (const [s, x] of this.goal.xp) { const v = this.xpr(a, r, s); if (v > 0 && st.xp[s] < x) m = Math.max(m, (x - st.xp[s]) / v) } for (const [i, q] of this.goal.items) { const v = this.item(r, i); if (v > 0 && st.items[i] < q) m = Math.max(m, (q - st.items[i]) / v) } } return m || BIG
   }
@@ -335,7 +336,7 @@ class Planner extends Core {
       const l = T.tiers[[c, mod, mon, sid].join(':')]; if (!l) continue; const a = T.acts[l[0]], grow = new Set([a.skill, ...T.styles[sid].gain.map(z => z[0]), ...(T.styles[sid].at === 'melee' ? this.cs.filter(s => /Attack|Strength/.test(T.skills[s])) : []), this.HP, ...this.cs.filter(s => /Defence/.test(T.skills[s]))]); let hits = 0
       for (let L = 1; L <= 99 && hits < 3; L += L < 10 ? 9 : L < 95 ? 5 : 4) {
         const lvA = lv0.map((x, n) => grow.has(this.cs[n]) ? Math.max(x, L) : x), can = e => e.reqs.every(([s, q]) => q <= (lvA[this.cs.indexOf(s)] ?? 1)); if (L > 1 && lvA.every((x, n) => x === lv0[n])) continue
-        const up = grow_ => { let t = 0; lvA.forEach((x, n) => { if (x > lv0[n]) t += this.lt(this.cs[n], this.X(x)) - this.lt(this.cs[n], Math.max(st.xp[this.cs[n]], this.start_.xp[this.cs[n]])) }); return Math.max(0, t) }, tl = up(); if (!(tl < 1e16)) break
+        const up = grow_ => { let t = 0; lvA.forEach((x, n) => { if (x > lv0[n]) t += this.train_t(st, this.cs[n], this.X(x)) }); return Math.max(0, t) }, tl = up(); if (!(tl < 1e16)) break
         const train = this.cs.flatMap((s, n) => lvA[n] > lv0[n] ? [[s, this.X(lvA[n]) + 1e-6]] : []); let any = false
         for (const price of L >= 90 ? [0, 1800, 36000, 1e15, 1e16] : [0, 1800, 36000, 1e15]) {      // with what is there, with pieces up to a price, and last with some pieces from fights that are lost now themselves
           const eq = price ? T.eq.map((_, n) => n).filter(n => own.includes(n) || can(T.eq[n]) && ((this.shop.has(T.eq[n].i) ? this.recipe(st, T.eq[n].i) : this.unit(T.eq[n].i)) < price || price > 1e15 && this.rng.next() < 0.7 && this.spoil(T.eq[n].i))) : own; const f = this.fight(st, a, lvA, eq, undefined, this.finite); if (typeof f === 'string') continue
@@ -386,7 +387,9 @@ class Planner extends Core {
   }
   src(st, t, w) { const S = this.src_, l = this.sources(this.live(st), t, w); return (t === 'gp' ? S.gp : S[t].get(w) || []).concat(l) }
   recipe(st, i) { const [, gp, q, rq, cost] = this.shop.get(i); return (1 + gp * this.cg + cost.reduce((s, [j, x]) => s + Math.max(0, x - st.items[j]) * this.unit(j), 0) + this.ulock(st, rq)) / q }
-  ulock(st, rq) { let t = 0; for (const [k, i, x] of rq) { if (k === 0) { if (st.xp[i] < x) t += Math.max(0, this.lt(i, x) - this.lt(i, Math.max(st.xp[i], this.start_.xp[i]))) } else if (k === 1) t += st.mxp[i] < x ? 3600 : 0; else if (k === 2) t += st.items[i] < x ? this.unit(i) * x : 0; else if (k === 3) t += st.marks[i] < x ? this.cm[i] * x : 0; else t += BIG } return t }
+  /* seconds to train skill s up to x from here; no known way = the last resort, not free */
+  train_t(st, s, x) { const b = this.lt(s, x); return b >= BIG ? 5e15 : Math.max(0, b - this.lt(s, Math.max(st.xp[s], this.start_.xp[s]))) }
+  ulock(st, rq) { let t = 0; for (const [k, i, x] of rq) { if (k === 0) { if (st.xp[i] < x) t += this.train_t(st, i, x) } else if (k === 1) t += st.mxp[i] < x ? 3600 : 0; else if (k === 2) t += st.items[i] < x ? this.unit(i) * x : 0; else if (k === 3) t += st.marks[i] < x ? this.cm[i] * x : 0; else t += BIG } return t }
   choose(st, l, amt, not = null) { const c = []; for (const z of l) { if (not && z[0].key === not && !(z[3] || 0)) continue; const t = z[1] * amt + this.ulock(st, z[2]); if (t < 1e16) c.push([t, z]) } if (!c.length) return null
     return this.pickLong(c)[1] }      // the longer the block, the less is left to chance
   pickLong(c) { const T0 = this.temp, m = Math.min(...c.map(z => z[0])); if (m > 7200) this.temp *= Math.min(6, 1 + Math.log2(m / 7200)); const r = this.pick(c); this.temp = T0; return r }
@@ -438,7 +441,7 @@ class Planner extends Core {
         let i = what; if (this.foodHeal[i] && g[k] && g[k].k === 'do' && this.act(g[k].a).kind === 'combat' && this.rng.next() < 0.9) for (let p = k - 1; p >= 0; p--) if (g[p].k === 'do' && g[p].u[0] === 'have' && this.foodHeal[g[p].u[1]]) { const j = g[p].u[1]; amt *= this.foodHeal[i] / this.foodHeal[j]; i = j; break }
         if (g[k] && g[k].k === 'do' && g[k].a !== 'AGI') {      // what is missing costs far more than the same result in another way: change the block
           const x = g[k], u = x.u, w = u[0] === 'xp' ? u[2] - st.xp[u[1]] : u[0] === 'have' ? u[2] - st.items[u[1]] : u[0] === 'gp' ? u[2] - this.funds(st) : 0, l = w > 0 ? this.src(st, u[0] === 'have' ? 'item' : u[0], u[1]) : [], t = l.length ? this.now(st, i, amt) : 0
-          if (t > 7200) { const m = l.filter(z => z[0].key !== x.a).map(z => [z[1] * w + this.ulock(st, z[2]), z]).filter(z => z[0] < 0.3 * t); if (m.length) { g.splice(k, 1, this.do(this.pickLong(m)[1], u, x)); return k } }
+          if (t > 7200) { const m = l.filter(z => z[0].key !== x.a && z[2].every(q => this.has(st, q))).map(z => [z[1] * w, z]).filter(z => z[0] < 0.3 * t); if (m.length) { g.splice(k, 1, this.do(this.pickLong(m)[1], u, x)); return k } }
         }
         const have = st.items[i]; for (let p = k - 1; p >= 0; p--) if (g[p].k === 'do' && g[p].u[0] === 'have' && g[p].u[1] === i && (!this.start_.hold || !g[p].h === !own)) { if (p >= k - 2 || have < amt * 3 && amt < 3 * g[p].u[2]) { g[p] = { ...g[p], u: ['have', i, Math.max(g[p].u[2], (own ? this.seen(pl.snap[p][1]) : pl.snap[p][1]).items[i]) + Math.max(amt, (g[p].u[2] > 1e4 ? 0.1 : 0.02) * g[p].u[2])] }; return p } break }
         if (this.glove.has(i)) return ins([{ k: 'glove', i }]); const l = this.src(st, 'item', i), a = l.length ? this.choose(st, l, amt) : null

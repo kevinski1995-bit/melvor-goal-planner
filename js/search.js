@@ -11,6 +11,18 @@ class Search extends Planner {
   look(p, k = null) {
     if (k === null) { this.win = null; this.estimate(); return } const t = p.snap[k][0], e = t + 0.08 * p.T; let j = k + 1; while (j < p.genes.length && (p.snap[j][0] < e || j < k + 12)) j++; this.win = [k, j]; this.estimate(p.snap[k][1]); this.pr_ = null
   }
+  /* a plan made for a new character, for a state in the middle of a game. Blocks that train what is already there are not simply left out: later blocks may live on their masteries, marks and by-products.
+     So they first run as long as in the old plan, which can hardly take longer than the old plan; then they go skill by skill where the plan gets shorter without them. Returns the best plan found, or null */
+  adopt(genes, secs = 20, fixes = 2500) {
+    const t0 = Date.now(), left = () => Date.now() - t0 < 1000 * secs, S = this.start_; let best = null, mark = null, D = null
+    const go = (l, seed) => { const p = this.plan(l.map(x => ({ ...x }))); if (seed) this.rng.next(); return this.repair(p, best ? best.T - 1 : Infinity, 0, fixes, true) ? p : null }, take = p => { if (p && (!best || p.T < best.T)) { best = p; return true } return false }
+    try { this.start_ = this.root(); const p = this.plan(genes.map(x => ({ ...x }))); if (this.repair(p, Infinity, 0, 300)) { genes = p.genes; D = genes.map((_, k) => p.snap[k + 1][0] - p.snap[k][0]); mark = new Map(); genes.forEach((x, k) => { if (x.k === 'do' && x.a !== 'AGI' && D[k] > 1 && (x.u[0] === 'xp' && S.xp[x.u[1]] >= x.u[2] || x.u[0] === 'mxp' && S.mxp[x.u[1]] >= x.u[2])) { const s = this.act(x.a).skill; if (!mark.has(s)) mark.set(s, []); mark.get(s).push(k) } }) } } finally { this.start_ = S; this.estimate() }
+    take(go(genes)); if (mark && mark.size) {
+      const gone = new Set(), list = () => genes.map((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return x; const l = mark.get(this.act(x.a).skill); return l && l.includes(k) && !gone.has(this.act(x.a).skill) ? { ...x, u: ['sec', 0, D[k]] } : x })
+      const old = best; best = null; const p = go(list()); if (p) { best = p; for (const s of [...mark.keys()].sort((a, b) => mark.get(b).reduce((t, k) => t + D[k], 0) - mark.get(a).reduce((t, k) => t + D[k], 0))) { if (!left()) break; gone.add(s); if (!take(go(list()))) gone.delete(s) } } take(old)
+    }
+    for (let n = 0; n < 3 && left() && !best; n++) take(go(genes, 1)); this.look(best || this.plan()); return best
+  }
   mutate(p) {
     const R = this.rng, g = p.genes, n = g.length, T = this.T; if (!n) return null; let r = R.next() * TOTAL, m = NAMES[0]; for (const x of NAMES) { r -= MOVES[x]; if (r <= 0) { m = x; break } }
     const dur = i => p.snap[i + 1][0] - p.snap[i][0]; let k = this.win ? Math.min(n - 1, this.win[0] + R.int(Math.max(1, this.win[1] - this.win[0]))) : R.int(n); if (R.next() < 0.6) { const j = this.byTime(p); if (j >= 0) k = j }
