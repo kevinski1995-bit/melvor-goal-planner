@@ -1,0 +1,126 @@
+/* Everything that reads the running game: snapshot of the character, names and pictures, progress of a block, current activity. Nothing here changes the game. */
+const REALM = 'melvorD:Melvor'
+let meta, xpt, sell, keep, charges
+export function setMeta(m) { meta = m; xpt = m.xpt; charges = new Set(m.charges); sell = new Map(m.items.map((i, n) => [i, m.sell[n]])); keep = new Set(m.keep.map(i => m.items[i])) }
+export const skill = (id) => game.skills.getObjectByID(id)
+export const item = (id) => game.items.getObjectByID(id)
+export const xpFor = (L) => xpt[L - 1]
+export const level = (x) => { let L = 1; while (L < 99 && xpt[L] <= x + 1e-6) L++; return L }
+const media = (o, f = 'assets/media/main/question.png') => (o && o.media) || assets.getURI(f)
+export const pic = (p) => assets.getURI(p)
+export const GP = () => pic('assets/media/main/coins.png')
+
+/* ---- objects behind the ids of the planner */
+export function action(skillID, id, kind) {
+  if (kind === 'altmagic') return game.altMagic.actions.getObjectByID(id)
+  const s = skill(skillID); return s && s.actions ? s.actions.getObjectByID(id) : undefined
+}
+const loose = (reg, key) => reg.getObjectByID(key) || reg.getObjectByID('melvorF:' + key) || reg.getObjectByID('melvorD:' + key)
+/* upgrade key -> {name, media, page, rank} */
+export function upgrade(key) {
+  const i = key.indexOf(':'), k = key.slice(0, i), rest = key.slice(i + 1)
+  if (k === 'shop') { const p = game.shop.purchases.getObjectByID(rest); return { name: p ? p.name : rest, media: media(p), page: 'melvorD:Shop', obj: p, kind: k } }
+  if (k === 'agi') { const o = game.agility.actions.getObjectByID(rest); return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Agility', obj: o, kind: k, slot: o ? o.category + 1 : 0 } }
+  if (k === 'pillar') { const o = loose(game.agility.pillars, rest); return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Agility', obj: o, kind: k } }
+  const m = /^(.+):([su])(\d+):(\d+)$/.exec(rest), o = m && game.astrology.actions.getObjectByID(m[1]), l = o && (m[2] === 's' ? o.standardModifiers : o.uniqueModifiers), mod = l && l[+m[3]]
+  return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Astrology', obj: o, kind: k, star: m ? m[2] : '', n: m ? +m[3] + 1 : 0, rank: m ? +m[4] : 0, mod }
+}
+function owned(key) {
+  const u = upgrade(key); if (!u.obj) return false
+  if (u.kind === 'shop') return game.shop.getPurchaseCount(u.obj) > 0
+  if (u.kind === 'agi') return [...courses()].some((c) => [...c.builtObstacles.values()].includes(u.obj))
+  if (u.kind === 'pillar') return [...courses()].some((c) => [...c.builtPillars.values()].includes(u.obj))
+  return !!u.mod && u.mod.timesBought >= u.rank
+}
+const courses = () => game.agility.courses.values()
+
+/* ---- stock: bank, worn equipment of all sets, equipped food */
+export function stock() {
+  const m = new Map(), add = (i, q) => { if (i && q > 0 && i.id !== 'melvorD:Empty_Equipment' && i.id !== 'melvorD:Empty_Food') m.set(i.id, (m.get(i.id) || 0) + q) }
+  game.bank.items.forEach((b, i) => add(i, b.quantity))
+  const p = game.combat.player; for (const s of p.equipmentSets) for (const e of Object.values(s.equipment.equippedItems)) if (!e.isEmpty && !e.occupiedBy) add(e.item, e.quantity)
+  for (const f of p.food.slots) add(f.item, f.quantity)
+  for (const id of charges) { const i = item(id); if (i) { const c = game.itemCharges.getCharges(i); if (c > 0) m.set(id, c); else m.delete(id) } }
+  m.set('currency:SlayerCoins', game.slayerCoins.amount)
+  for (const d of meta.dungeons) { const o = game.dungeons.getObjectByID(d), n = o ? game.combat.getDungeonCompleteCount(o) : 0; if (n) m.set('cleared:' + d, n) }
+  for (const id of meta.items) if (id.startsWith('tasks:')) { const c = loose(game.combat.slayerTask.categories, id.slice(6)); if (c && c.tasksCompleted) m.set(id, c.tasksCompleted) }
+  return m
+}
+export function snapshot() {
+  const s = { xp: {}, mxp: {}, pool: {}, items: Object.fromEntries(stock()), marks: {}, own: [], gp: game.gp.amount, locked: [...game.bank.lockedItems].map((i) => i.id) }
+  for (const id of meta.skills) { const k = skill(id); if (!k) continue; s.xp[id] = k.xp; if (k.hasMastery) s.pool[id] = k.getMasteryPoolXP(game.realms.getObjectByID(REALM)) }
+  for (const [id, sk] of meta.mids) { const k = skill(sk), a = k && k.actions.getObjectByID(id); if (a) { const x = k.getMasteryXP(a); if (x > 0) s.mxp[id] = x } }
+  for (const id of meta.marks) { const a = game.summoning.actions.getObjectByID(id), n = a ? game.summoning.getMarkCount(a) : 0; if (n) s.marks[id] = n }
+  for (const [k] of meta.boosts) if (owned(k)) s.own.push(k)
+  return s
+}
+/* base values of the running game in the order of the tables; null = not known here */
+export function live() {
+  const num = (x) => (typeof x === 'number' && isFinite(x) ? x : null), missing = []
+  const acts = meta.acts.map(([sk, kind, id]) => {
+    const a = action(sk, id, kind); if (!a) { missing.push(id); return null } const own = kind === 'agility' || kind === 'cooking' || sk === 'melvorD:Woodcutting' || sk === 'melvorD:Firemaking'
+    return [sk === 'melvorD:Runecrafting' || a.baseExperience === undefined ? null : num(a.baseExperience), own ? num(a.baseInterval ?? a.baseFiremakingInterval) : null]
+  })
+  const prices = meta.items.map((id) => { const i = item(id); return i && i.sellsFor && i.sellsFor.currency === game.gp ? num(i.sellsFor.quantity) : null })
+  const known = new Set(meta.acts.map((a) => a[0] + a[2])), extra = {}
+  for (const id of new Set(meta.acts.map((a) => a[0]))) { const s = skill(id); if (!s || !s.actions) continue; const l = s.actions.filter((a) => (a.realm === undefined || a.realm.id === REALM) && !known.has(id + a.id)); if (l.length) extra[id] = l.map((a) => a.name) }
+  return { acts, sell: prices, missing, extra }
+}
+
+/* ---- progress of a block. base = values when the block became the current one */
+export function funds(st) { let f = game.gp.amount; const locked = game.bank.lockedItems; for (const [id, q] of st) { const p = sell.get(id); if (!p || charges.has(id)) continue; const i = item(id); if (!i || locked.has(i)) continue; const n = q - (keep.has(id) ? 1 : 0); if (n > 0) f += n * p } return f }
+const mastery = (sk, id) => { const k = skill(sk), a = k && k.actions.getObjectByID(id); return a ? k.getMasteryXP(a) : 0 }
+export function baseline(b) { const st = stock(); return { xp: b.skill ? skill(b.skill).xp : 0, cond: value(b, st), q: b.item ? st.get(b.item) || 0 : 0, time: Date.now() } }
+function value(b, st) {
+  const c = b.cond; if (!c) return 0
+  switch (c.t) { case 'xp': return skill(c.skill).xp; case 'item': return st.get(c.item) || 0; case 'gp': return funds(st); case 'mastery': return mastery(c.skill, c.action); case 'marks': { const a = game.summoning.actions.getObjectByID(c.mark); return a ? game.summoning.getMarkCount(a) : 0 } }
+  return 0
+}
+/* {done, part 0..1, now, goal} */
+export function progress(b, base, st = stock()) {
+  if (b.k === 'buy') {
+    if (b.own) { const n = b.own.filter(owned).length; return { done: n === b.own.length, part: n / b.own.length, now: n, goal: b.own.length } }
+    const q = st.get(b.item) || 0, goal = b.charges ? base.q + b.qty * 0.9 : Math.floor(b.until + 1e-6); return { done: q >= goal, part: q >= goal ? 1 : 0, now: q, goal }
+  }
+  const c = b.cond
+  if (c.t === 'time') { const x = skill(b.skill).xp - base.xp; return { done: x >= b.xp * 0.999, part: Math.max(0, Math.min(1, b.xp > 0 ? x / b.xp : 1)), now: x, goal: b.xp } }
+  if (c.t === 'pool') { const k = skill(c.skill); let r = 0; for (const [id, sk] of meta.mids) if (sk === c.skill) r += Math.max(0, xpFor(99) - mastery(sk, id)); const p = k.getMasteryPoolXP(game.realms.getObjectByID(REALM)); return { done: r <= p, part: r > 0 ? Math.min(1, p / r) : 1, now: p, goal: r } }
+  const v = value(b, st), goal = c.t === 'xp' || c.t === 'mastery' ? c.xp - 0.01 : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
+}
+export function goalPart(g, st) {
+  switch (g.t) {
+    case 'level': return [skill(g.skill).xp, xpFor(g.level)]; case 'item': return [st.get(g.item) || 0, g.qty]; case 'gp': return [game.gp.amount, g.qty]; case 'mastery': return [mastery(g.skill, g.action), xpFor(g.level)]
+    case 'dungeon': return [st.get('cleared:' + g.dungeon) || 0, g.qty]; case 'own': return [owned(g.key) ? 1 : 0, 1]
+    case 'all': { let a = 0, b = 0; for (const s of meta.allSkills) { a += Math.min(level(skill(s).xp), g.level); b += g.level } if (g.mastery) for (const [id, sk] of meta.mids) { a += level(mastery(sk, id)); b += 99 } return [a, b] }
+  } return [0, 1]
+}
+
+/* ---- what the character is doing: {state: 'match' | 'other' | 'idle', name, media} */
+export function activity(b) {
+  const a = game.activeAction; if (!a) return { state: 'idle' }
+  let name = a.name || '', m = a.media, match = false
+  try {
+    if (a === game.combat) {
+      const mon = game.combat.selectedMonster, area = game.combat.selectedArea; name = mon ? mon.name : ''; m = mon ? mon.media : pic('assets/media/skills/combat/combat.png')
+      if (area && b && b.dungeon) { match = area.id === b.dungeon; if (match) { name = area.name; m = area.media } } else match = !!(b && b.mon && mon && mon.id === b.mon)
+    } else if (a === game.agility) match = !!b && b.kind === 'course'
+    else if (a === game.woodcutting) { const l = [...a.activeTrees]; match = !!b && l.some((t) => t.id === b.act) && b.skill === a.id; const t = l.find((t) => b && t.id === b.act) || l[0]; if (t) { name = t.name; m = t.media } }
+    else { const x = a === game.thieving ? a.currentNPC : a === game.astrology ? a.studiedConstellation : a === game.altMagic ? a.selectedSpell : a.masteryAction; if (x) { name = x.name; m = x.media; match = !!b && b.act === x.id && (b.kind === 'altmagic') === (a === game.altMagic) && (b.kind === 'altmagic' || b.skill === a.id) } }
+  } catch { /* an activity without a selected recipe */ }
+  return { state: b && b.k === 'do' && match ? 'match' : 'other', name, media: m }
+}
+
+/* ---- name, picture and page of a block */
+export function look(b) {
+  if (b.k === 'buy') {
+    if (b.own) { const l = b.own.map(upgrade), u = l[l.length - 1]; return { name: u.name, media: u.media, page: u.page, up: u } }
+    const i = item(b.item); return { name: i ? i.name : b.item, media: media(i), page: b.cost && b.cost.length ? 'melvorD:Bank' : 'melvorD:Shop' }
+  }
+  if (b.kind === 'course') return { name: game.agility.name, media: game.agility.media, page: 'melvorD:Agility' }
+  if (b.kind === 'combat') { const o = b.dungeon ? game.dungeons.getObjectByID(b.dungeon) : game.monsters.getObjectByID(b.mon); return { name: o ? o.name : b.mon || b.dungeon, media: media(o), page: 'melvorD:Combat', badge: pic('assets/media/skills/combat/combat.png') } }
+  const a = action(b.skill, b.act, b.kind), s = b.kind === 'altmagic' ? game.altMagic : skill(b.skill), pg = b.kind === 'altmagic' ? 'melvorF:AltMagic' : [...game.pages.allObjects].find((p) => p.skills && p.skills[0] === skill(b.skill) && p.id !== 'melvorD:Combat')
+  return { name: a ? a.name : b.act, media: media(a), badge: s.media, skill: s.name, page: typeof pg === 'string' ? pg : pg && pg.id }
+}
+/* herbs of a potion: they come from Farming, which the planner leaves out */
+export function herbs(b) { if (b.skill !== 'melvorD:Herblore' || b.k !== 'do') return []; const a = action(b.skill, b.act); if (!a || !a.itemCosts) return []; const got = new Set((b.needs || []).map((n) => n[0])); return a.itemCosts.filter((c) => !got.has(c.item.id) && c.item.id.endsWith('_Herb')).map((c) => [c.item.id, Math.ceil(c.quantity * b.n)]) }
+export function open(page) { const p = game.pages.getObjectByID(page); if (p) changePage(p) }

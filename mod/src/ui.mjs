@@ -1,0 +1,127 @@
+/* The screen: a page of its own (goals, current step, all further steps) and a bar on every other page. Pictures come from the game. */
+export function createUI({ S, G, X, act, showBar }) {
+  const { t, num, dur, clock } = X
+  const h = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; for (const k of kids.flat(9)) if (k !== null && k !== undefined && k !== false) e.append(k); return e }
+  const img = (src, cls = 'gp-i', title) => { const e = h('img', cls); e.src = src; e.alt = title || ''; if (title) e.title = title; return e }
+  const btn = (txt, cls, f) => { const b = h('button', `btn btn-sm ${cls}`, txt); b.type = 'button'; b.addEventListener('click', f); return b }
+  const page = h('div', 'content d-none'); page.id = 'goal-planner-container'; const bar = h('div', 'gp-bar d-none'); bar.setAttribute('role', 'button'); bar.tabIndex = 0
+  const main = document.getElementById('main-container'), head = document.getElementById('page-header'); main.append(page); head ? head.after(bar) : main.prepend(bar)
+  const toPage = () => G.open('goalPlanner:Planner'); bar.addEventListener('click', toPage); bar.addEventListener('keydown', (e) => { if (e.key === 'Enter') toPage() })
+  const E = { goals: h('div', 'gp-box'), status: h('div', 'gp-status'), now: h('div'), next: h('div'), notes: h('details', 'gp-notes') }; page.append(h('div', 'gp-page', E.goals, E.status, E.now, E.next, E.notes))
+  let form = null, all = false, open = new Set(), live = {}
+
+  /* ---- words for goals and blocks */
+  const goalLook = (g) => {
+    switch (g.t) {
+      case 'level': { const s = G.skill(g.skill); return [s.media, `${s.name} ${t('level')} ${g.level}`] } case 'item': { const i = G.item(g.item); return [i.media, `${num(g.qty)}× ${i.name}`] } case 'gp': return [G.GP(), `${num(g.qty)} GP`]
+      case 'mastery': { const a = G.action(g.skill, g.action); return [a.media, `${a.name}: Mastery ${g.level}`] } case 'dungeon': { const d = game.dungeons.getObjectByID(g.dungeon); return [d.media, `${d.name}${g.qty > 1 ? ` ${num(g.qty)}×` : ''}`] }
+      case 'own': { const u = G.upgrade(g.key); return [u.media, upName(u)] } case 'all': return [G.pic('assets/media/main/completion_log.png'), `${t('t_all')} ${g.level}${g.mastery ? ` ${t('withMastery')}` : ''}`]
+    } return ['', '?']
+  }
+  const upName = (u) => u.kind === 'astro' ? `${u.name}: ${u.star === 'u' ? t('unique') : t('star')} ${u.n}, ${t('rank')} ${u.rank}` : u.name
+  const verb = (b, l) => b.k === 'buy' ? (l.up ? { shop: t('buy'), agi: t('build'), pillar: t('build'), astro: t('buy') }[l.up.kind] : t('buy')) : b.kind === 'course' ? '' : b.kind === 'combat' ? t(b.dungeon ? 'dungeon' : 'fight') : l.skill
+  const name = (b, l) => b.k !== 'buy' ? (b.kind === 'course' ? t('course') : l.name) : b.own ? upName(l.up) + (b.own.length > 1 ? ` (+${b.own.length - 1})` : '') : b.charges ? `${l.name} (${num(b.qty)} ${t('charges')})` : `${num(Math.ceil(b.qty))}× ${l.name}`
+  const label = (b, l) => { const v = verb(b, l), n = name(b, l); return b.k === 'buy' ? `${n}` : v && v !== n ? `${v}: ${n}` : n }
+  const cond = (b) => {
+    const c = b.cond; if (!c) return b.gp >= 1 ? `${num(b.gp)} GP` : ''; switch (c.t) {
+      case 'xp': return t('c_xp', { s: G.skill(c.skill).name, n: c.level }); case 'item': return t('c_item', { n: num(c.qty), s: itemName(c.item) }); case 'gp': return t('c_gp', { n: num(c.qty) }); case 'mastery': return t('c_mastery', { n: c.level })
+      case 'marks': return t('c_marks', { n: num(c.qty), s: game.summoning.actions.getObjectByID(c.mark).name }); case 'pool': return t('c_pool')
+    } return t('c_time', { x: dur(b.dt) })
+  }
+  const itemName = (id) => id === 'currency:SlayerCoins' ? game.slayerCoins.name : id.startsWith('cleared:') ? game.dungeons.getObjectByID(id.slice(8)).name : id.startsWith('tasks:') ? 'Slayer Tasks' : (G.item(id) || { name: id.split(':').pop() }).name
+  const itemPic = (id) => id === 'currency:SlayerCoins' ? game.slayerCoins.media : id.startsWith('cleared:') ? game.dungeons.getObjectByID(id.slice(8)).media : (G.item(id) || { media: G.pic('assets/media/main/question.png') }).media
+  const chips = (l, max = 24) => [l.slice(0, max).map(([id, q]) => h('span', 'gp-chip', img(itemPic(id), 'gp-i-s'), q ? `${num(q)}× ` : '', itemName(id))), l.length > max ? h('span', 'gp-dim', t('more', { n: l.length - max })) : null]
+  function details(b) {
+    const r = [], row = (k, ...v) => { if (v.flat(9).filter(Boolean).length) r.push(h('div', 'gp-row', h('span', 'gp-k', t(k)), h('span', 'gp-v', ...v))) }, ids = (l) => chips((l || []).map((i) => [i, 0]))
+    if (b.k === 'buy') row('d_cost', b.gp >= 1 && h('span', 'gp-chip', img(G.GP(), 'gp-i-s'), num(b.gp)), chips((b.cost || []).filter((c) => c[1] > 0)))
+    if (b.style) { const s = game.attackStyles.getObjectByID(b.style); if (s) row('d_style', s.name) } if (b.spell) { const s = game.attackSpells.getObjectByID(b.spell); if (s) row('d_spell', h('span', 'gp-chip', img(s.media, 'gp-i-s'), s.name)) }
+    row('d_gear', ids(b.gear)); if (b.pot) row('d_pot', ids([b.pot])); row('d_tabs', ids(b.tabs)); if (b.prayers && b.prayers.length) row('d_prayers', b.prayers.map((p) => game.prayers.getObjectByID(p)).filter(Boolean).map((p) => h('span', 'gp-chip', img(p.media, 'gp-i-s'), p.name)))
+    row('d_food', ids(b.food)); if (b.task) row('d_task', t('yes')); row('d_mats', chips(b.mats || [])); row('d_needs', chips((b.needs || []).filter((n) => !(b.mats || []).some((m) => m[0] === n[0]) && n[0] !== b.pot))); row('d_herbs', chips(G.herbs(b))); if (b.sells && b.sells.length) row('d_sell', chips(b.sells, 12))
+    if (b.spend && b.spend.length) row('d_spend', b.spend.slice(0, 12).map(([id, L]) => { const a = G.action(b.skill, id); return a && h('span', 'gp-chip', img(a.media, 'gp-i-s'), `${a.name} ${L}`) }), b.spend.length > 12 && h('span', 'gp-dim', t('more', { n: b.spend.length - 12 })))
+    if (b.k === 'do' && b.n >= 1) r.push(h('div', 'gp-dim', t(b.dungeon ? 'd_runs' : b.kind === 'combat' ? 'd_kills' : 'd_acts', { n: num(Math.round(b.n)) }))); return r
+  }
+  const icon = (b, l, cls = '') => h('span', `gp-pic ${cls}`, img(l.media, 'gp-pic-m', l.name), l.badge && img(l.badge, 'gp-pic-b'))
+
+  /* ---- goals */
+  function goals() {
+    const busy = S.state === 'loading', st = S.meta && G.stock(); E.goals.replaceChildren(h('div', 'gp-h', h('h3', '', t('goals')), h('div', 'gp-btns', !form && S.meta && btn(t('addGoal'), 'btn-secondary', () => { form = { t: 'level' }; goals() }), S.goals.length > 0 && !busy && (S.plan || S.state === 'work' ? [btn(t('replan'), 'btn-secondary', act.replan), btn(t('stop'), 'btn-danger', act.end)] : btn(t('plan'), 'btn-success', act.plan)))))
+    if (!S.goals.length) E.goals.append(h('p', 'gp-dim', busy ? t('loading') : t('noGoal'))); else E.goals.append(h('div', 'gp-goals', S.goals.map((g, n) => { const [m, s] = goalLook(g), [a, b] = st ? G.goalPart(g, st) : [0, 1], x = h('button', 'gp-x', '×'); x.type = 'button'; x.title = t('remove'); x.setAttribute('aria-label', `${t('remove')}: ${s}`); x.addEventListener('click', () => act.remove(n)); return h('div', 'gp-goal', img(m, 'gp-i-l'), h('div', 'gp-goal-t', h('b', '', s), meter(a / b)), x) })))
+    if (S.goals.length > 1) E.goals.append(h('p', 'gp-dim mb-0', t('several'))); if (form) E.goals.append(formView())
+  }
+  const meter = (p, cls = '') => { const i = h('i'), e = h('div', `gp-meter ${cls}`, i); i.style.width = `${100 * Math.max(0, Math.min(1, p))}%`; return e }
+  const sel = (l, v, f) => { const s = h('select', 'form-control form-control-sm'); for (const [k, x] of l) { const o = h('option', '', x); o.value = k; s.append(o) } s.value = v; s.addEventListener('change', () => f(s.value)); return s }
+  const inp = (v, max, f) => { const i = h('input', 'form-control form-control-sm'); i.type = 'number'; i.min = 1; i.max = max; i.value = v; i.addEventListener('input', () => f(Math.max(1, Math.min(max, Math.floor(+i.value || 1))))); return i }
+  /* search field with pictures; l = [[key, name, media]] */
+  function picker(l, cur, f) {
+    const box = h('div', 'gp-pick'), q = h('input', 'form-control form-control-sm'), res = h('div', 'gp-res'), now = l.find((x) => x[0] === cur); q.type = 'text'; q.placeholder = t('search'); if (now) q.value = now[1]
+    const show = () => { const w = q.value.toLowerCase(), hit = l.filter((x) => !w || x[1].toLowerCase().includes(w)).slice(0, 40); res.replaceChildren(...hit.map((x) => { const b = h('button', 'gp-opt', img(x[2](), 'gp-i'), x[1]); b.type = 'button'; b.addEventListener('click', () => f(x[0])); return b })) }
+    q.addEventListener('input', show); q.addEventListener('focus', () => { q.select(); const w = q.value; q.value = ''; show(); q.value = w }); box.append(q, res); return box
+  }
+  function formView() {
+    const f = form, M = S.meta, up = (o) => { Object.assign(form, o); goals() }, fld = (k, e) => h('label', 'gp-f', h('span', '', k), e), out = [], skills = M.skills.filter((s, n) => M.levels[n] > 1 && G.skill(s)).map((s) => [s, G.skill(s).name]).sort((a, b) => a[1].localeCompare(b[1])); let ok = null
+    const lev = (d = 99) => fld(t('level'), inp(f.level ||= d, 99, (v) => { f.level = v }))
+    switch (f.t) {
+      case 'level': f.skill ||= 'melvorD:Woodcutting'; out.push(fld('Skill', sel(skills, f.skill, (v) => up({ skill: v }))), lev()); ok = () => ({ t: 'level', skill: f.skill, level: f.level }); break
+      case 'item': out.push(fld('Item', picker(M.items.map((i) => G.item(i)).filter(Boolean).map((i) => [i.id, i.name, () => i.media]).sort((a, b) => a[1].localeCompare(b[1])), f.item, (v) => up({ item: v }))), fld(`${t('qty')} (${t('total')})`, inp(f.qty ||= 1, 1e12, (v) => { f.qty = v }))); if (f.item) ok = () => ({ t: 'item', item: f.item, qty: f.qty }); break
+      case 'gp': out.push(fld('GP', inp(f.gp ||= 1000000, 1e13, (v) => { f.gp = v }))); ok = () => ({ t: 'gp', qty: f.gp }); break
+      case 'mastery': { const ms = [...new Set(M.mids.map((m) => m[1]))].map((s) => [s, G.skill(s).name]).sort((a, b) => a[1].localeCompare(b[1])); if (!ms.some((m) => m[0] === f.ms)) f.ms = 'melvorD:Woodcutting'; out.push(fld('Skill', sel(ms, f.ms, (v) => up({ ms: v, action: null }))), fld('Mastery', picker(M.mids.filter((m) => m[1] === f.ms).map(([i]) => G.action(f.ms, i)).filter(Boolean).map((a) => [a.id, a.name, () => a.media]), f.action, (v) => up({ action: v }))), lev()); if (f.action) ok = () => ({ t: 'mastery', skill: f.ms, action: f.action, level: f.level }); break }
+      case 'dungeon': { const l = M.dungeons.map((d) => game.dungeons.getObjectByID(d)).filter(Boolean); f.dungeon ||= l[0].id; f.runs ||= game.combat.getDungeonCompleteCount(game.dungeons.getObjectByID(f.dungeon)) + 1; out.push(fld(t('t_dungeon'), sel(l.map((d) => [d.id, d.name]), f.dungeon, (v) => up({ dungeon: v, runs: 0 }))), fld(t('times'), inp(f.runs, 1e5, (v) => { f.runs = v }))); ok = () => ({ t: 'dungeon', dungeon: f.dungeon, qty: f.runs }); break }
+      case 'own': { const l = M.boosts.filter((b) => b[2] && b[1] !== 'astro' || b[1] === 'astro').map((b) => [b[0], G.upgrade(b[0])]).filter(([, u]) => u.obj).map(([k, u]) => [k, upName(u), () => u.media]); out.push(fld(t('t_own'), picker(l, f.key, (v) => up({ key: v })))); if (f.key) ok = () => ({ t: 'own', key: f.key }); break }
+      case 'all': { const c = h('input'); c.type = 'checkbox'; c.checked = !!f.mastery; c.addEventListener('change', () => up({ mastery: c.checked, ...(c.checked ? { level: 99 } : {}) })); out.push(lev(), h('label', 'gp-f gp-f-c', c, h('span', '', t('withMastery')))); ok = () => ({ t: 'all', level: f.mastery ? 99 : f.level, mastery: !!f.mastery }); break }
+    }
+    const add = btn(t('add'), 'btn-success', () => { if (!ok) return; const g = ok(); form = null; act.add(g) }); add.disabled = !ok
+    return h('div', 'gp-form', h('div', 'gp-tabs', ['level', 'item', 'gp', 'mastery', 'dungeon', 'own', 'all'].map((k) => btn(t(`t_${k}`), f.t === k ? 'btn-info' : 'btn-dark', () => up({ t: k })))), h('div', 'gp-fields', out), h('div', 'gp-btns', add, btn(t('cancel'), 'btn-dark', () => { form = null; goals() })))
+  }
+
+  /* ---- calculation */
+  function status() {
+    const p = S.plan, i = S.info, l = []; if (S.state === 'work') l.push(h('span', 'spinner-border spinner-border-sm text-info mr-2'), p ? t('calcMore', { x: dur(i.elapsed || 0), y: dur(S.budget || 0) }) : t('calcFirst') + (i.tries > 1 ? ` (${i.tries})` : ''))
+    else if (S.state === 'ready' && p) l.push(t('calcDone'), '. ', t('noProof')); if (p && S.first > p.seconds * 1.005 && !S.done) l.push(` ${t('better', { x: dur(S.first - p.seconds) })}.`)
+    if (S.state === 'reached') l.push(h('div', 'gp-box gp-good', img(G.pic('assets/media/main/completion_log.png'), 'gp-i-l'), h('div', '', h('b', '', t('reached')), h('div', '', t('reachedText')))))
+    if (S.state === 'fail') l.push(h('div', 'gp-box gp-bad', h('b', '', t('fail')), h('div', '', i.kind === 'unknown' ? t('unknown', { x: i.what }) : i.what && i.kind === 'item' ? t('failItem', { x: itemName(i.what) }) : t('failOther'))))
+    E.status.replaceChildren(...l)
+  }
+  const left = (p, part) => { const b = p.blocks[p.ptr]; return b ? p.seconds - b.t - b.dt * part : 0 }
+  function state(b) {
+    if (b.k === 'buy') { const u = b.own && G.upgrade(b.own[0]); return ['buy', t(!u ? b.cost && b.cost.length && b.gp < 1 ? 's_make' : 's_buy' : u.kind === 'shop' ? 's_buy' : u.kind === 'astro' ? 's_star' : 's_build')] }
+    const a = G.activity(b); return [a.state, a.state === 'other' ? t('s_other', { x: a.name }) : t(`s_${a.state}`)]
+  }
+
+  /* ---- current step and all further ones */
+  function now() {
+    const p = S.plan, b = p && p.blocks[p.ptr]; live = {}; if (!b) { E.now.replaceChildren(); return }
+    const l = G.look(b), part = h('div'), txt = h('span', 'gp-left'), dot = h('span', 'gp-dot'), stt = h('span'), tot = h('span'), at = h('span'); live = { b, part, txt, dot, stt, tot, at }
+    E.now.replaceChildren(h('div', 'gp-box gp-now', h('div', 'gp-h', h('h3', '', t('now')), h('span', 'gp-dim', t('stepOf', { a: S.done + 1, b: S.done + p.blocks.length - p.ptr }))),
+      h('div', 'gp-now-m', icon(b, l, 'gp-pic-l'), h('div', 'gp-now-t', h('div', 'gp-title', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('div', '', cond(b)), h('div', 'gp-state', dot, stt)), h('div', 'gp-btns', btn(t('open'), 'btn-info', () => G.open(l.page)), p.ptr < p.blocks.length - 1 && btn(t('skip'), 'btn-dark', act.skip))),
+      part, txt, ...details(b), h('div', 'gp-sum', h('div', '', h('span', 'gp-dim', t('leftAll')), tot), h('div', '', h('span', 'gp-dim', t('doneAt')), at)))); tickNow()
+  }
+  function tickNow() {
+    const p = S.plan, b = live.b; if (!b) return; const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), w = left(p, g.part); live.dot.className = `gp-dot gp-${k}`; live.stt.textContent = s
+    live.part.replaceChildren(meter(g.part, 'gp-meter-l')); live.txt.textContent = b.k === 'buy' ? '' : `${Math.floor(100 * g.part)} %, ${t('left', { x: dur(b.dt * (1 - g.part)) })}`; live.tot.textContent = dur(w); live.at.textContent = clock(Date.now() + w * 1000)
+  }
+  function next() {
+    const p = S.plan; if (!p) { E.next.replaceChildren(); return } const from = p.ptr + 1, l = p.blocks.slice(from), n = all ? l.length : Math.min(25, l.length), t0 = p.blocks[p.ptr] ? p.blocks[p.ptr].t : 0
+    E.next.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', `${t('next')} (${num(l.length)})`)), !l.length && h('p', 'gp-dim mb-0', t('nothingNext')), h('ol', 'gp-list', l.slice(0, n).map((b, i) => step(b, from + i, S.done + i + 2, t0))), n < l.length && btn(t('showAll', { n: num(l.length) }), 'btn-secondary', () => { all = true; next() })))
+  }
+  function step(b, k, no, t0) {
+    const l = G.look(b), li = h('li', b.k === 'buy' ? 'gp-step gp-step-b' : 'gp-step'), body = h('div', 'gp-body d-none'), hd = h('button', 'gp-step-h', h('span', 'gp-no', no), icon(b, l), h('span', 'gp-step-t', h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('span', 'gp-dim', cond(b))), h('span', 'gp-time', h('span', '', b.k === 'buy' ? '' : dur(b.dt)), h('span', 'gp-dim', t('in', { x: dur(b.t - t0) })))); hd.type = 'button'; hd.setAttribute('aria-expanded', 'false')
+    const id = `${b.g0}`, show = (o) => { body.classList.toggle('d-none', !o); hd.setAttribute('aria-expanded', o); if (o && !body.childNodes.length) { const d = details(b); body.append(...d, btn(t('open'), 'btn-dark', () => G.open(l.page))) } }
+    hd.addEventListener('click', () => { open.has(id) ? open.delete(id) : open.add(id); show(open.has(id)) }); if (open.has(id)) show(true); li.append(hd, body); return li
+  }
+  function notes() { E.notes.replaceChildren(h('summary', '', t('notes')), h('ul', '', S.notes.map((n) => h('li', '', n)))); E.notes.classList.toggle('d-none', !S.notes.length) }
+
+  /* ---- bar on the other pages */
+  let barKey = ''
+  function drawBar() {
+    const p = S.plan, b = p && p.blocks[p.ptr], here = game.openPage && game.openPage.id === 'goalPlanner:Planner', on = !!b && showBar() && !here && S.goals.length > 0; bar.classList.toggle('d-none', !on); if (!on) { barKey = ''; return }
+    const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), key = `${p.id}|${p.ptr}|${p.seconds}|${t('now')}`
+    if (key !== barKey) {
+      barKey = key; const l = G.look(b), [gm, gs] = goalLook(S.goals[0]), nx = p.blocks.slice(p.ptr + 1, p.ptr + 6), all_ = h('span', 'gp-dim'), st = h('span', 'gp-dim'), dot = h('span'), m = h('div', 'gp-bar-m'), lf = h('span', 'gp-bar-l'); bar._ = { all_, st, dot, m, lf }
+      bar.replaceChildren(h('div', 'gp-bar-g', img(gm, 'gp-i', gs), h('div', '', h('b', '', gs + (S.goals.length > 1 ? ` +${S.goals.length - 1}` : '')), all_)), h('div', 'gp-bar-c', icon(b, l), h('div', 'gp-bar-t', h('div', '', dot, h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), ' ', h('span', 'gp-dim', cond(b))), m, st), lf), nx.length > 0 && h('div', 'gp-bar-n', h('span', 'gp-dim', t('after')), nx.map((x) => { const q = G.look(x); return img(q.media, 'gp-i', `${label(x, q)} ${cond(x)}`) })))
+    }
+    const _ = bar._; _.dot.className = `gp-dot gp-${k}`; _.st.textContent = k === 'match' ? '' : s; _.m.replaceChildren(meter(g.part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
+  }
+  const visible = () => !page.classList.contains('d-none')
+  const ui = { all() { goals(); status(); now(); next(); notes(); drawBar() }, status, bar: drawBar, tick() { if (visible()) tickNow(); drawBar() } }
+  return ui
+}

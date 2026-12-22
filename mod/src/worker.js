@@ -1,0 +1,111 @@
+'use strict'
+/* Background thread of the mod: takes a snapshot of the character and a list of goals, returns plans as display blocks.
+   First a rough plan within seconds (from the shipped seed plans or a fresh start), then better ones until the time budget is used up.
+   The planner itself is js/core.js, planner.js, search.js, convert.js of this repository, bundled by build.js; nothing of it is changed here. */
+const { Core, Short, MODEL } = require('./core.js'), { Search } = require('./search.js'), { Conv } = require('./convert.js')
+let T = null, C = null, seeds = {}, ix = null, run = 0
+const pause = () => new Promise(r => setTimeout(r, 0)), send = m => self.postMessage(m)
+const SEED = { 'melvorD:Attack': 'att', 'melvorD:Strength': 'str', 'melvorD:Defence': 'def', 'melvorD:Hitpoints': 'hp', 'melvorD:Ranged': 'range', 'melvorD:Magic': 'magic', 'melvorD:Prayer': 'pray', 'melvorD:Slayer': 'slay', 'melvorD:Mining': 'mine', 'melvorD:Smithing': 'smith', 'melvorD:Cooking': 'cook', 'melvorD:Firemaking': 'fire', 'melvorD:Fletching': 'fletch', 'melvorD:Crafting': 'craft', 'melvorD:Runecrafting': 'rune', 'melvorD:Herblore': 'herb', 'melvorD:Agility': 'agi', 'melvorD:Astrology': 'astro', 'melvorD:Summoning': 'summ', 'melvorD:Fishing': 'fish', 'melvorD:Thieving': 'thiev', 'melvorD:Woodcutting': 'wc' }
+
+/* Search with one more kind of goal: owning an upgrade (shop, agility obstacle, constellation) */
+class GoalSearch extends Search {
+  done(st) { for (const g of this.goal.own) if (!st.own[g]) return false; return super.done(st) }
+  fix(pl, z) {
+    if (z.kind === 'goal') { const st = pl.snap[z.k][1], g = this.goal.own.find(g => !st.own[g]); if (g !== undefined && super.done(st)) { pl.genes.splice(z.k, 0, { k: 'buy', g }); return z.k } }
+    return super.fix(pl, z)
+  }
+}
+
+async function init(m) {
+  T = m.tables || await (await fetch(m.tablesUrl)).json(); seeds = m.seeds || (m.seedsUrl ? await (await fetch(m.seedsUrl)).json() : {}); C = new Conv(T)
+  const map = l => new Map(l.map((x, n) => [x, n])); ix = { item: map(T.items), skill: map(T.skills), mast: map(T.mids), mark: map(T.marks), boost: map(T.boosts.map(b => b.key)) }
+  send({ type: 'meta', model: MODEL, items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
+    acts: T.acts.filter(a => a.kind !== 'combat').map(a => [T.skills[a.skill], a.kind, a.id, a.level, a.xp, a.ms]), sell: T.sell, keep: T.keep, charges: T.gloves.map(g => T.items[g[0]]), xpt: T.xpt })
+}
+/* values read from the running game replace those of the tables; the differences are reported */
+function sync(m) {
+  let n = 0; const acts = T.acts.filter(a => a.kind !== 'combat')
+  m.acts.forEach((v, k) => { if (!v) return; const a = acts[k]; for (const [f, x] of [['xp', v[0]], ['ms', v[1]]]) if (x !== null && Math.abs(a[f] - x) > 1e-9) { a[f] = x; n++ } })
+  m.sell.forEach((x, i) => { if (x !== null && T.sell[i] !== x) { T.sell[i] = x; n++ } }); return n
+}
+function root(P, s) {
+  const st = P.root(); st.xp.fill(0)
+  for (const k in s.xp) if (ix.skill.has(k)) st.xp[ix.skill.get(k)] = s.xp[k]
+  for (const k in s.mxp) if (ix.mast.has(k)) st.mxp[ix.mast.get(k)] = Math.min(P.X(99), s.mxp[k])
+  for (const k in s.pool) if (ix.skill.has(k)) st.pool[ix.skill.get(k)] = s.pool[k]
+  for (const k in s.items) if (ix.item.has(k)) st.items[ix.item.get(k)] = s.items[k]
+  for (const k in s.marks) if (ix.mark.has(k)) st.marks[ix.mark.get(k)] = s.marks[k]
+  for (const k of s.own) if (ix.boost.has(k)) st.own[ix.boost.get(k)] = 1
+  st.gp = s.gp; return st
+}
+function goalOf(goals) {
+  const X = L => T.xpt[L - 1], xp = new Map(), it = new Map(), mx = new Map(), own = []; let gp = 0; const up = (m, k, v) => m.set(k, Math.max(m.get(k) || 0, v)), miss = x => { throw { kind: 'unknown', what: x } }
+  const get = (m, k) => m.has(k) ? m.get(k) : miss(k)
+  for (const g of goals) switch (g.t) {
+    case 'level': up(xp, get(ix.skill, g.skill), X(g.level)); break
+    case 'item': up(it, get(ix.item, g.item), g.qty); break
+    case 'gp': gp = Math.max(gp, g.qty); break
+    case 'mastery': up(mx, get(ix.mast, g.action), X(g.level)); break
+    case 'dungeon': up(it, get(ix.item, 'cleared:' + g.dungeon), g.qty); break
+    case 'own': own.push(get(ix.boost, g.key)); break
+    case 'all': for (const [s] of T.goals.all99.xp) up(xp, s, X(g.level)); if (g.mastery) for (const [m, x] of T.goals.all99m.mxp) up(mx, m, x); break
+  }
+  return { label: '', xp: [...xp], items: [...it], gp, mxp: [...mx], buy: [], lost: [], own }
+}
+/* shipped plans that fit: exact ones, else the next higher and lower level */
+function seedGenes(goals) {
+  const out = [[], []]; let any = false
+  const near = (p, L) => { const l = Object.keys(seeds).filter(k => k.startsWith(p) && /^\d+$/.test(k.slice(p.length))).map(k => +k.slice(p.length)).sort((a, b) => a - b); return [l.find(x => x >= L), l.filter(x => x < L).pop()].map(x => x === undefined ? null : seeds[p + x]) }
+  for (const g of goals) {
+    let s = [null, null]; if (g.t === 'level' && SEED[g.skill]) s = near(SEED[g.skill], g.level); else if (g.t === 'all') s = g.mastery ? [seeds.all99m, seeds.all99] : near('all', g.level); else if (g.t === 'dungeon') s = [seeds['dung_' + g.dungeon.split(':')[1]], null]
+    for (const n of [0, 1]) if (s[n]) { out[n].push(...s[n]); any = true }
+  }
+  return any ? out.filter(l => l.length) : []
+}
+const from = l => { const o = []; for (const x of l) try { o.push(C.from(x)) } catch { } return o.filter(x => x.k !== 'buy' || x.g !== undefined).filter(x => x.i === undefined || x.i >= 0) }
+
+/* plan -> blocks for the screen. Everything is named by the ids of the game */
+function show(P, pl) {
+  const out = [], uses = P.uses(pl.genes), I = i => T.items[i], S = s => T.skills[s]
+  pl.genes.forEach((g, k) => {
+    const [t0, s0] = pl.snap[k], [t1, s1] = pl.snap[k + 1], sells = pl.logs[k].filter(l => l[0] === 'sell' && l[2] >= 0.5).map(l => [I(l[1]), Math.ceil(l[2])]), b = { g0: k, g1: k + 1, t: t0, dt: t1 - t0, sells }
+    if (g.k !== 'do') {
+      const own = pl.logs[k].filter(l => l[0] === 'buy').map(l => T.boosts[l[1]].key); if (g.k === 'buy') { if (!own.length) return; Object.assign(b, { k: 'buy', own, gp: own.reduce((s, x) => s + T.boosts[ix.boost.get(x)].gp, 0) }) } else {
+        const q = s1.items[g.i] - s0.items[g.i]; if (!(q > 0)) return; const last = out[out.length - 1]; if (last && last.item === I(g.i)) { last.qty += q; last.until = s1.items[g.i]; last.g1 = k + 1; last.sells.push(...sells); last.gp += P.glove.has(g.i) ? P.glove.get(g.i)[1] : 0; return }
+        const sh = P.shop.get(g.i); Object.assign(b, { k: 'buy', item: I(g.i), qty: q, until: s1.items[g.i], charges: g.k === 'glove', gp: g.k === 'glove' ? P.glove.get(g.i)[1] : sh[1] * Math.ceil(q / sh[2] - 1e-9), cost: g.k === 'glove' ? [] : sh[4].map(([j, x]) => [I(j), x * Math.ceil(q / sh[2] - 1e-9)]) })
+      } out.push(b); return
+    }
+    const steps = [], u = g.u, st = P.copy(s0); P.play(st, t0, g, k, Infinity, uses, steps); if (!steps.length || b.dt < 0.5) return
+    const a0 = P.act(g.a), a = steps[steps.length - 1][0], combat = a0.kind === 'combat', course = a0.kind === 'course', used = new Map(); let n = 0
+    for (const [x, , r, dt] of steps) if (combat) { n += r.aps * dt; for (const z of r.neg) used.set(r.it[z], (used.get(r.it[z]) || 0) - r.iq[z] * dt) } else if (!course) { const rr = P.at(P.ctx(s0, x, g.c, r), s0); n += rr.aps * dt; for (const z of rr.neg) used.set(rr.it[z], (used.get(rr.it[z]) || 0) - rr.iq[z] * dt) }
+    Object.assign(b, { k: 'do', kind: a0.kind, act: course ? null : a.id, skill: S(a0.skill), n, xp: s1.xp[a0.skill] - s0.xp[a0.skill], xp1: s1.xp[a0.skill], needs: [...used].filter(z => z[1] >= 0.5).map(([i, q]) => [I(i), Math.ceil(q)]), mats: [...used].filter(([i, q]) => P.mat[i] && q - s0.items[i] >= 0.5).map(([i, q]) => [I(i), Math.ceil(q - s0.items[i])]) })
+    b.cond = { xp: () => ({ t: 'xp', skill: S(u[1]), xp: u[2], level: P.level(u[2] + 1e-3) }), have: () => ({ t: 'item', item: I(u[1]), qty: Math.max(1, Math.ceil(u[2] - 1e-3)) }), gp: () => ({ t: 'gp', qty: Math.ceil(u[2]) }), mxp: () => ({ t: 'mastery', action: T.mids[u[1]], skill: S(T.mskill[u[1]]), xp: u[2], level: P.level(u[2] + 1e-3) }), marks: () => ({ t: 'marks', mark: T.marks[u[1]], qty: Math.max(1, Math.ceil(u[2] - 1e-3)) }), pool: () => ({ t: 'pool', skill: S(u[1]) }) }[u[0]]?.() || { t: 'time' }
+    if (u[0] === 'goal') { const G = P.goal; b.cond = G.gp && !G.xp.length && !G.items.length ? { t: 'gp', qty: G.gp } : { t: 'time' } }
+    if (combat) {
+      const v = P.vars[g.c], r = steps.reduce((x, y) => y[3] > x[3] ? y : x)[2]; Object.assign(b, { mon: a0.dung === undefined ? a0.mon : null, dungeon: a0.dung === undefined ? null : T.dung[a0.dung].id, style: (T.styles[a0.style].ns || 'melvorD:') + a0.style, gear: r.worn.map(I), prayers: v.pr.map(p => T.prayers[p].id), pot: v.pot >= 0 ? I(T.cpots[v.pot].i) : null, task: !!v.task, food: P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I) })
+      if (T.styles[a0.style].at === 'magic') { const sp = P.spell(s0, P.levels(s0)[P.cs.indexOf(P.MAG)]); b.spell = sp ? sp.id : null }
+    } else if (!course) { const c = a.combos[g.c]; b.gear = [...new Set(steps[steps.length - 1][2].map(z => I(z[0])).concat(c.use.map(I)))]; b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])) }
+    else b.course = T.boosts.filter((x, n) => s0.own[n] && x.kind === 'agility').map(x => x.key)
+    if (P.goal.mxp.length) { b.spend = []; for (const z of P.masteries(a0.skill) || []) if (z.m !== a.m && !course) { const L0 = P.level(s0.mxp[z.m]), L1 = P.level(s1.mxp[z.m]); if (L1 > L0) b.spend.push([T.mids[z.m], L1]) } }
+    out.push(b)
+  }); return out
+}
+
+async function plan(m) {
+  const me = ++run, t0 = Date.now(), el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
+  const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: show(P, chk), genes: chk.genes.map(x => C.to(x)), elapsed: el() }) }
+  try {
+    const goal = goalOf(m.goals), core = new Core(T, null); P = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); for (const i of m.state.locked || []) if (ix.item.has(i)) P.keep[ix.item.get(i)] = 1e18      // items locked in the bank are never sold
+    if (P.done(P.start_)) return send({ type: 'reached', id: m.id })
+    const tried = l => { const p = P.plan(from(l)); if (!P.repair(p, Infinity, 0, 2500)) return null; const q = P.plan(P.clean(p)); return P.repair(q, Infinity, 0, 50) && P.score(q) <= P.score(p) ? q : p }, take = p => { if (p && (!best || P.score(p) < P.score(best))) best = p }
+    if (m.genes) { take(tried(m.genes)); if (best) { post('first'); await pause() } }
+    const old = !!best; if (!old || m.fresh) { for (const l of seedGenes(m.goals)) { take(tried(l)); if (best && sent === Infinity) post('first'); await pause(); if (me !== run) return } }
+    if (!best) for (let n = 0; n < 12 && !best; n++) { send({ type: 'try', id: m.id, n: n + 1 }); await pause(); P.temp = [4, 2, 8][n % 3]; const p = P.plan(); if (P.repair(p, Infinity, 0, n < 4 ? 600 : 3000)) take(p); else P.why = p.why; P.temp = 4; if (me !== run) return; if (el() > 120) break }
+    if (!best) { const w = P.why || {}; return send({ type: 'fail', id: m.id, kind: w.kind || '?', what: w.kind === 'item' || w.kind === 'glove' ? T.items[w.what] : w.kind === 'xp' ? T.skills[w.what] : null }) }
+    if (sent === Infinity) post('first')
+    const big = best.genes.length > 80; if (!old && !big && m.budget > 15) { await pause(); const f = P.race(Math.min(12, m.budget * 0.2), 400); take(f); post('better') }
+    for (let c = 3; el() < m.budget && me === run; c = Math.min(8, c + 1)) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; best = P.anneal(best, Math.min(c, Math.max(1, m.budget - el())), 0.015); post('better') }
+    if (me === run) post('done')
+  } catch (e) { send({ type: 'fail', id: m.id, kind: e && e.kind || 'error', what: e && e.what !== undefined && typeof e.what === 'string' ? e.what : null, error: e && e.stack ? e.stack.split('\n').slice(0, 4).join(' ') : null }) }
+}
+self.onmessage = e => { const m = e.data; if (m.type === 'init') init(m).catch(x => send({ type: 'fail', id: 0, kind: 'error', error: String(x) })); else if (m.type === 'sync') send({ type: 'ready', changed: sync(m) }); else if (m.type === 'plan') plan(m); else if (m.type === 'stop') run++ }
