@@ -11,7 +11,8 @@ const save = (g, P, p, how) => {
   fs.mkdirSync(D, { recursive: true }); fs.writeFileSync(f + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: p.T, genes: p.genes.map(x => C.to(x)), by: how, model: m, time: new Date().toISOString() })); fs.renameSync(f + '.tmp' + process.pid, f); return true
 }
 const skillsOf = g => new Map(RG.goalOf(T, g).xp), covers = (a, b) => { const A = skillsOf(a), B = skillsOf(b); for (const [s, x] of B) if (!(A.get(s) >= x - 1)) return false; return !T.goals[b].items.length && !T.goals[b].gp && !T.goals[b].mxp.length }
-const stored = () => { const o = new Set(); for (const d of [D, P_]) try { for (const f of fs.readdirSync(d)) if (f.endsWith('.json') && T.goals[f.slice(0, -5)]) o.add(f.slice(0, -5)) } catch { } return [...o] }
+/* stored plans to start from; SKIP = goals that are left out (for tests: as if they had never been solved), SKIP.old = only plans of the reference goals */
+const SKIP = new Set(), stored = () => { const o = new Set(); for (const d of SKIP.old ? [D] : [D, P_]) try { for (const f of fs.readdirSync(d)) if (f.endsWith('.json') && T.goals[f.slice(0, -5)] && !SKIP.has(f.slice(0, -5))) o.add(f.slice(0, -5)) } catch { } return [...o] }
 /* a stored plan as a part of another one: blocks that ran for a fixed time get an aim, so that they end sooner (or not run at all) when something is there already */
 const AIM = new Map(), aimed = g => {
   const d = load(g); if (!d) return null; const old = AIM.get(g); if (old && old[0] === d.seconds) return old[1]; const P = new Search(T, RG.goalOf(T, g), 1); let p; try { p = P.plan(d.genes.map(x => C.from(x))) } catch { return null } if (!P.repair(p, Infinity, 0, 600)) return null
@@ -82,7 +83,7 @@ class Solver {
     const better = save(this.g, this.P, q, way); return { g: this.g, way, from: this.from, start: s0, end: q.T, before, better, blocks: q.genes.length, secs: (Date.now() - t0) / 1000 }
   }
 }
-module.exports = { Solver, load, save, stored, covers, aimed, skillsOf, T, C, D }
+module.exports = { SKIP, Solver, load, save, stored, covers, aimed, skillsOf, T, C, D }
 if (require.main === module) {
   const h = x => x ? (x / 3600).toFixed(2) : '-', say = r => console.log(new Date().toISOString().slice(11, 19), r.g.padEnd(11), (r.way || '').padEnd(6), r.fail ? 'FAIL ' + r.fail : `${h(r.start)} -> ${h(r.end)} h  (best before ${h(r.before)})${r.better ? '  BETTER' : ''}  ${r.blocks} blocks  ${r.secs.toFixed(0)} s ${r.from || ''}`)
   const note = r => { fs.mkdirSync(D, { recursive: true }); fs.appendFileSync(path.join(D, `tries_${HOST}.jsonl`), JSON.stringify({ t: Date.now(), ...r }) + '\n') }
