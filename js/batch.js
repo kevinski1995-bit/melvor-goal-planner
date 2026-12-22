@@ -5,6 +5,7 @@ const D = path.join(__dirname, '../runs/plans'), file = g => path.join(D, g + '.
 const load = g => { try { return JSON.parse(fs.readFileSync(file(g))) } catch { return null } }
 if (process.argv[2] === 'worker') {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), { MODEL } = require('./core.js')
+  process.on('disconnect', () => process.exit())        // the main process is gone
   process.on('message', ({ g, secs, seed }) => {
     const r = { g }; try {
       const P = new Search(T, T.goals[g], seed), old = load(g); let p = null
