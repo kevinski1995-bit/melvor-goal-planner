@@ -128,6 +128,7 @@ def fill(T,I,SI,boost_mods):
         if it.get('itemType')!='Potion' or it.get('action')!='melvorD:Combat': continue
         m=mods(it.get('modifiers'),SI,i); on=it['consumesOn'][0]['type']
         if m and on in('PlayerAttack','EnemyAttack','PlayerHitpointRegeneration','PrayerPointConsumption','FoodEaten'): T['cpots'].append(dict(i=I(i),charges=it['charges'],on=on,mods=m,tier=it['tier']))
+    T['ccons']=[dict(id=x,i=I('melvorF:'+x),mods=mods(ITEMS['melvorF:'+x]['modifiers'],SI,x),on=on,at=at) for x,on,at in (('Whetstone','att','melee'),('Prayer_Scroll','pray',None),('Wizards_Scroll','rune','magic'))]      # one piece per attack, prayer use or cast
     ar={}
     for n,d in D.items():
         for a in d.get('slayerAreas',[]):

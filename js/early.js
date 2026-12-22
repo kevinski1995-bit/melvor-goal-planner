@@ -5,7 +5,7 @@
    Time of one action = its own time + the longest of the times its materials take (materials come from other actions; joint products are not counted twice).
    node early.js goal,goal.. [step]   step 0.03 = time grows by 3 % per step; rates of a step are those at its end */
 const { Bound, BV } = require('./bound.js')
-class Avail extends Set { usable(c) { return c.tabs.every(t => this.has(t[0])) && (!c.pot || this.has(c.pot[0])) && c.use.every(i => this.has(i)) && c.reqs.every(q => q[0] !== 3 || this.mk[q[1]] >= q[2] - 1e-9) } }
+class Avail extends Set { usable(c) { return c.tabs.every(t => this.has(t[0])) && (!c.pot || this.has(c.pot[0])) && c.use.every(i => this.has(i)) && c.cons.every(z => this.has(z[0])) && c.reqs.every(q => q[0] !== 3 || this.mk[q[1]] >= q[2] - 1e-9) } }
 class Early extends Bound {
   /* The obstacles of an agility course are run in the order of their slots, from the first one on. So the best rate of anything is that of the best laps over the slots 0..k,
      not that of the best single obstacle. All obstacles together become one row; every product at its own best rate. */

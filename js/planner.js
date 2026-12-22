@@ -56,7 +56,7 @@ class Planner extends Core {
         for (const i of c.use) if (st.items[i] < 1) throw new Short(k, 'glove', i)
         if (!ctx || a.gear.length) { let s = ''; for (const q of a.gear) s += st.items[q[0]] >= 1 - 1e-9 ? '1' : '0'; s += this.level(st.xp[a.skill]); if (s !== gearK || !ctx) { gear = this.gearFor(st, a, g.c, u); ctx = this.ctx(st, a, g.c, gear); gearK = s } }
         r = this.at(ctx, st)
-        const out = c.pot && st.items[c.pot[0]] <= 1e-9 ? c.pot[0] : (c.tabs.find(f => st.items[f[0]] <= 1e-9) || [-1])[0]; if (out >= 0) { const l = this.left(st, a, r, u, sec); throw new Short(k, 'item', out, Math.max(1, l < 1e9 ? -this.item(r, out) * l * 1.01 : 20)) }      // enough for the rest of the block
+        const out = c.pot && st.items[c.pot[0]] <= 1e-9 ? c.pot[0] : (c.tabs.find(f => st.items[f[0]] <= 1e-9) || c.cons.find(f => st.items[f[0]] <= 1e-9) || [-1])[0]; if (out >= 0) { const l = this.left(st, a, r, u, sec); throw new Short(k, 'item', out, Math.max(1, l < 1e9 ? -this.item(r, out) * l * 1.01 : 20)) }      // enough for the rest of the block
       }
       let dt = Math.max(MAXSTEP, 0.02 * (t + this.t0)); if (u[0] === 'sec') { dt = Math.min(dt, u[2] - sec); if (dt <= 1e-6) break }
       let gpr = r.gp, empty = -1; const buyq = [], neg = r.neg
@@ -181,7 +181,7 @@ class Planner extends Core {
   // ---- whole plans
   geneUses(g) {
     const T = this.T; let key = g.k + (g.a || '') + '|' + (g.c || 0) + '|' + (g.g ?? g.i ?? '') + (g.u && g.u[0] === 'have' ? g.u[1] : ''), z = this.usesOf.get(key); if (z) return z; z = []
-    if (g.k === 'do') { const a = this.act(g.a); if (a.kind === 'combat') { z.push(...this.food); const v = this.vars[g.c || 0]; if (v.pr.length) z.push(...this.boneList); if (v.pot >= 0) z.push(T.cpots[v.pot].i); z.push(...v.items); const at = T.styles[a.style].at; if (at === 'magic') z.push(...this.runes); if (at === 'ranged') z.push(...this.ammo) } else { z.push(...a.inp.map(i => i[0])); const c = a.combos[g.c]; if (c) { z.push(...c.tabs.map(f => f[0])); if (c.pot) z.push(c.pot[0]) } } if (g.u[0] === 'have') z.push(g.u[1]) }
+    if (g.k === 'do') { const a = this.act(g.a); if (a.kind === 'combat') { z.push(...this.food); const v = this.vars[g.c || 0]; if (v.pr.length) z.push(...this.boneList); if (v.pot >= 0) z.push(T.cpots[v.pot].i); z.push(...v.items); const at = T.styles[a.style].at; if (at === 'magic') z.push(...this.runes); if (at === 'ranged') z.push(...this.ammo) } else { z.push(...a.inp.map(i => i[0])); const c = a.combos[g.c]; if (c) { z.push(...c.tabs.map(f => f[0]), ...c.cons.map(f => f[0])); if (c.pot) z.push(c.pot[0]) } } if (g.u[0] === 'have') z.push(g.u[1]) }
     else if (g.k === 'item') z.push(...this.shop.get(g.i)[4].map(c => c[0]))
     else if (g.k === 'buy') for (const h of [...T.boosts[g.g].anc, g.g]) z.push(...T.boosts[h].cost.map(c => c[0]))
     this.usesOf.set(key, z); return z
@@ -283,7 +283,7 @@ class Planner extends Core {
   }
   spoil(i) { return !!this.byItem && this.byItem.has(i) && this.unit(i) >= 1e15 }      // drops from fights only, and none of them can be won now
   hard(st, i) { this.sources(this.live(st), 'gp', 0); return this.stronger(st, this.byItem.get(i) || []) }     // an item from fights that cannot be won or entered yet
-  onTask(c) { const v = this.vars[c]; return v.t1 ??= this.variant(v.pr, v.pot, 1, v.fam, v.aur, v.cur) }
+  onTask(c) { const v = this.vars[c]; return v.t1 ??= this.variant(v.pr, v.pot, 1, v.fam, v.aur, v.cur, v.con) }
   /* familiars that bring money in a fight, as far as they can be made now */
   money(st) {
     const f = this.T.cfam, L = this.level(st.xp[this.SUM]), ok = n => st.items[f[n].i] >= 1 || f[n].level <= L && st.marks[f[n].mark] >= 1, a = f.findIndex(z => z.id === 'GolbinThief'), b = f.findIndex(z => z.id === 'Minotaur'), o = []; if (a < 0 || b < 0 || !ok(a)) return o

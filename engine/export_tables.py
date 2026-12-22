@@ -54,7 +54,7 @@ def action(key,a):
         sets=[[[I(q) for q in l],mm(m,a)] for l,m in SETS if all(any(g['item']==q for g in GEAR_REL[a]) for q in l)]; sets=[z for z in sets if z[1]]
         if sets: d['sets']=sets
         d['combos']=[dict(name=n,mods=mm([m for m in mods if m[0][0]!='@'],a),tabs=[[I(f['item']),n[0],f['level'],fam[f['id']],*(n[1:] if n[1] or n[2] else ())] for f,n in zip(fl,consumed(a,fl,p))],pot=[I(p['item']),p['charges']] if p else None,
-                          reqs=rq(c),gl=1 if any(k[0]=='item' and k[1] in CB_GLOVES for k,_ in c) else 0,use=[I(m[0][5:]) for m in mods if m[0][0]=='@']) for n,mods,fl,p,c in combos(a)]
+                          reqs=rq(c),gl=1 if any(k[0]=='item' and k[1] in CB_GLOVES for k,_ in c) else 0,use=[I(m[0][5:]) for m in mods if m[0][0]=='@' and m[0][5:] in CB_GLOVES],cons=[[I(m[0][5:]),int(m[0][5:]=='melvorF:Thiefs_Moneysack')] for m in mods if m[0][0]=='@' and m[0][5:] not in CB_GLOVES]) for n,mods,fl,p,c in combos(a)]
     if a.kind=='thieving': d.update(perc=e['perception'],gpmax=e.get('gpmax') or 0,loot=il(e.get('loot',{})),auniq=il(e.get('auniq',{})),nu=[I(e['npc_unique'][0]),e['npc_unique'][1]] if 'npc_unique' in e else None)
     if a.kind=='mining': d.update(respawn=e['respawn'],bar=[I(bound3.ORE2BAR[o]) for o in a.outputs if o in bound3.ORE2BAR])
     if 'gems' in e: d['gems']=il(e['gems'])
