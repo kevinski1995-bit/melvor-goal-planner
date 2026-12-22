@@ -9,13 +9,38 @@ flatHiddenSkillLevel meleeStrengthBonus rangedStrengthBonus magicDamageBonus fla
 meleeProtection rangedProtection magicProtection flatMaxHitpoints maxHitpoints hitpointRegeneration flatHPRegen flatRegenerationInterval lifesteal magicLifesteal
 foodHealingValue foodPreservationChance ammoPreservationChance runePreservationChance combatLootDoublingChance globalItemDoublingChance currencyGain currencyGainFromCombat
 flatCurrencyGainFromMonsterDrops skillXP flatMonsterRespawnInterval flatPrayerPointCost prayerPointCost prayerPointPreservationChance attackRolls flatSlayerAreaEffectNegation
-doubleRuneProvision autoEatEfficiency flatCurrencyGainOnEnemyHit potionChargePreservationChance flatPotionCharges'''.split())
+doubleRuneProvision dragonBreathDamage autoEatEfficiency flatCurrencyGainOnEnemyHit potionChargePreservationChance flatPotionCharges'''.split())
 # known, but without effect on expected rates (or only through things the plan does not use)
 NONE=set('''damageDealtToMonstersInArea damageDealtToBosses effectIgnoreChance reflectDamage rolledReflectDamage autoLooting autoBurying itemProtection freeProtectItem autoEatThreshold autoEatHPLimit
-allowSignetDrops seedDropConversionChance onHitSlowMagnitude dragonBreathDamage summoningMaxHit bypassSlayerItems slayerTaskLength burnLifesteal poisonLifesteal allowAttackAugmentingMagic
+allowSignetDrops seedDropConversionChance onHitSlowMagnitude summoningMaxHit bypassSlayerItems slayerTaskLength burnLifesteal poisonLifesteal allowAttackAugmentingMagic
 summoningChargePreservationChance'''.split())
 NONCOMBAT=('melvorD:Woodcutting','melvorD:Fishing','melvorD:Mining','melvorD:Farming','melvorD:Agility','melvorD:Astrology','melvorD:Thieving','melvorD:Township')
 miss={}
+def load(): return ((CB.D0,'melvorD'),(CB.F0,'melvorF'))
+ATTACKS={ns+':'+a['id']:a for d,ns in load() for a in d.get('attacks',[])}
+EFFECTS={ns+':'+e['id']:e for d,ns in load() for e in d.get('combatEffects',[])}
+RAWMON={ns+':'+m['id']:m for d,ns in load() for m in d.get('monsters',[])}
+def effect(e):
+    """what an effect does to its target in the mean model: [kind, chance, size, turns or seconds]"""
+    i=e['effectID'].split(':')[1]; x=EFFECTS.get(e['effectID'],{}); par={p['name']:p.get('initialValue',0) for p in x.get('parameters',[])}; par.update({p['name']:p.get('value',0) for p in e.get('initialParams',[])}); ch=e.get('chance',100)/100
+    dot=x.get('damageGroups') and x['damageGroups'][0]['damage'][0]
+    if i in('Stun','Sleep','Freeze'): return ['stun',ch,1,par.get('turns',1)]
+    if i=='Slow': return ['slow',ch,par.get('magnitude',0),par.get('turns',1)]
+    if i=='Frostburn': return ['frost',ch,3,2]
+    if dot and 'procs' in par: return ['dot'+dot['maxRoll'],ch,dot['maxPercent'],par['procs']*par['interval']/1000]
+    m=[g.get('modifiers',{}) for g in x.get('statGroups',[])]
+    if m and 'maxStacks' in par: return ['stack',ch,{k:v if not isinstance(v,list) else v[0]['value'] for k,v in m[0].items()},par['maxStacks']]
+    if m and x.get('target')=='Target' and any(k.endswith('vasion') or k=='accuracyRating' for k in m[0]): return ['weak',ch,m[0],0]
+    if m and x.get('target')=='Target' and 'damageTaken' in m[0]: return ['open',ch,30,par.get('turns',1)]
+    if m and x.get('target')=='Self' and 'attackInterval' in m[0]: return ['haste',ch,m[0]['attackInterval'],par.get('turns',1)]
+    return ['?'+i,ch,0,0]
+def specials(m):
+    l=m.get('specialAttacks') or []; ov=m.get('overrideSpecialChances'); out=[]
+    for n,a in enumerate(l):
+        s=ATTACKS[a]; fx=[effect(e) for e in s.get('prehitEffects',[])+s.get('onhitEffects',[]) if 'effectID' in e]
+        dm=[[d['damageType'] if d['damageType']=='Normal' else d['character'][0]+d['maxRoll'],d.get('amplitude',d.get('maxPercent',0)),d.get('minPercent',d.get('maxPercent',0)) if d.get('roll') else d.get('maxPercent',0)] for d in s.get('damage',[])]
+        out.append(dict(p=(ov[n] if ov else s['defaultChance'])/100,n=s.get('attackCount',1),d=s.get('attackInterval',50)/1000,cant=bool(s.get('cantMiss')),dmg=dm,fx=fx,breath=bool(s.get('isDragonbreath')),life=s.get('lifesteal',0),normal=bool(s.get('canNormalAttack')),id=a))
+    return out
 def mods(d,SI,src=''):
     """{'key': value | [{scope.., value}]} -> [[key, value]]; magic keys with a spell category become 'key:Category'"""
     out=[]
@@ -41,7 +66,7 @@ def mods(d,SI,src=''):
 def fill(T,I,SI,boost_mods):
     D={'melvorD':CB.D0,'melvorF':CB.F0}; ns=CB._ns
     for e in T['eq']:
-        it=ITEMS[T['items'][e['i']]]; e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['spec']=1 if it.get('specialAttacks') else 0
+        it=ITEMS[T['items'][e['i']]]; e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['spec']=specials(it) if it.get('specialAttacks') else 0
         pr=it.get('providedRunes'); 
         if pr: e['prov']=[[I(r['id']),r['quantity']] for r in pr]
     for b in T['boosts']: b['cm']=mods(boost_mods(b['key']),SI,b['key'])
@@ -66,6 +91,7 @@ def fill(T,I,SI,boost_mods):
             for i in a['monsterIDs']: ar[ns(i,n)]=dict(id=a['id'],mods=m,mag=z.get('magnitude',0),other=bool(z) and not m)
     for i,m in T['mon'].items():
         lv=CB.MON[i]['lv']; g=lambda k:lv.get(k,1); base=.25*(g('Defence')+g('Hitpoints')); m['clv']=math.floor(base+max(.325*(g('Attack')+g('Strength')),.325*math.floor(3*g('Ranged')/2),.325*math.floor(3*g('Magic')/2)))
+        if m['special']: m['sp']=specials(RAWMON[i]); m['passive']=RAWMON[i].get('passives') or []
         m['canSlayer']=bool(CB.MON[i]['slayer'])
         if i in ar: m['area']=ar[i]
     cat={}

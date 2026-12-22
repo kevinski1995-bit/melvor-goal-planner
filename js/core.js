@@ -215,14 +215,14 @@ class Core {
     for (const [w, am] of hold) {
       const [s, ch] = this.best(rest.filter(e => !(w && w.two && e.slot === 'Shield')), sid, at)
       for (const e of [w, am]) if (e) { ch.push(e); for (const q in e.stats) s[q] = (s[q] || 0) + e.stats[q] }
-      const wm = w ? (w.wm ||= {})[sid] ??= this.worthMods(w.mods, at, T.styles[sid].gain[0][0]) : 0, sc = (64 + (s[ac] || 0)) * (64 + (s[sb] || 0)) / (s.attackSpeed || 4000) * (1 + wm / 220 + (w && w.prov ? 0.02 : 0)) + 1e-6 * (s.damageReduction || 0); if (!best || sc > best[0]) best = [sc, s, ch]
+      const wm = w ? (w.wm ||= {})[sid] ??= this.worthMods(w.mods, at, T.styles[sid].gain[0][0]) : 0, sc = (64 + (s[ac] || 0)) * (64 + (s[sb] || 0)) / (s.attackSpeed || 4000) * (1 + wm / 220 + (w && w.prov ? 0.02 : 0)) * (w && w.spec ? w.spx ??= this.specWorth(w.spec, w.stats.attackSpeed || 4000) : 1) + 1e-6 * (s.damageReduction || 0); if (!best || sc > best[0]) best = [sc, s, ch]
     }
     const m = Object.create(null); if (best) for (const e of best[2]) addm(m, e.mods)
     z = best ? [best[1], best[2], m] : [{}, [], m]; if (this.sc.size > 50000) this.sc.clear(); this.sc.set(k, z); return z
   }
-  duel(a, lvA, stats, spell, ml = [], v = this.vars[0]) {   // {kps, need, xp ...} or null; ml = modifier records that apply
+  duel(a, lvA, stats, spell, ml = [], v = this.vars[0], ws = null) {   // {kps, need, xp ...} or null; ml = modifier records that apply
     const T = this.T, m = T.mon[a.mon], s = T.styles[a.style], at = s.at, area = m.area
-    if (m.special && !m.frost) return null
+    const ms = m.special && !m.frost && !this.raw ? m.sp : null
     const M0 = k => { let x = 0; for (const o of ml) x += o[k] || 0; return x }
     const am = Object.create(null); if (area && area.mods.length && !(area.id === 'Runic_Ruins' && at === 'magic')) { const g = Math.max(0, area.mag - M0('flatSlayerAreaEffectNegation')); for (const [k, x] of area.mods) am[k] = x * g } if (area && area.other && a.slayer && area.mag > 0 && M0('flatSlayerAreaEffectNegation') < area.mag) return null
     const M = k => M0(k) + (am[k] || 0), task = this.easy(m)
@@ -236,22 +236,36 @@ class Core {
     else { const g = lv(this.MAG); acc = this.stat(g, stats.magicAttackBonus || 0); mh = spell ? Math.floor(NUM * spell.max * (1 + Math.floor((stats.magicDamageBonus || 0) * (1 + M('magicDamageBonus') / 100)) / 100) * (1 + (g + 1) / 200)) : 0 }
     if (mh <= 0) return null
     if (accm) acc = Math.floor(acc * (1 + accm / 100)); if (mhm) mh = Math.max(1, Math.floor(mh * (1 + mhm / 100))); mh += flat; minh = Math.max(1, Math.min(mh, 1 + minh + Math.floor(mh * M('minHitBasedOnMaxHit') / 100)))
-    let hc = this.hit(acc, m.eva[at]); const rolls = M('attackRolls'); if (rolls) hc = 1 - (1 - hc) ** (1 + rolls)
+    let hc = this.hit(acc, m.eva[at]), W = null; const rolls = M('attackRolls'); if (rolls) hc = 1 - (1 - hc) ** (1 + rolls)
     const crit = Math.min(100, Math.max(0, M(at + 'CritChance'))) / 100, share0 = 1, dealt = 1 + (M('damageDealtToAllMonsters') + (task ? share0 * M('damageDealtToSlayerTasks') : 0)) / 100
     const res = Math.max(0, Math.min(95, m.res + (v.em.flatResistance || 0))), fac = T.tri[at][mat] * (1 - res / 100) * dealt * (1 + crit / 2), dps = hc * (minh + mh) / 2 * fac / (iv / 1000); if (dps <= 0) return null
-    const wait = Math.max(250, 3000 + M('flatMonsterRespawnInterval')) / 1000, tk = Math.max(m.hp / dps, this.attacks(Math.trunc(m.hp), hc, Math.max(1, Math.floor(minh * fac)), Math.max(1, Math.floor(mh * fac))) * iv / 1000), natt = tk / (iv / 1000), tkill = tk + wait, kps = 1 / tkill, dmg = m.hp / NUM, xp = new Map(), fs = 1 - wait / tkill
+    if (ws) { W = this.special(ws, { acc, mh, minh, hc, iv, miv, fac, hp, mhp: m.hp, eva: m.eva[at], at, mag: lv(this.MAG) }); hc = W.hc }
+    let lost = 1, heal = 0, nh = 1; if (ms) { const ev0 = M('evasion') + M(mat + 'Evasion'), dl0 = lv(this.DEF), e0 = Math.max(1, Math.floor((mat === 'melee' ? this.stat(dl0, stats.meleeDefenceBonus || 0) : mat === 'ranged' ? this.stat(dl0, stats.rangedDefenceBonus || 0) : this.stat(Math.floor(dl0 * 0.3 + lv(this.MAG) * 0.7), stats.magicDefenceBonus || 0)) * (1 + ev0 / 100))), h0 = this.hit(macc, e0); for (const x of ms) for (const [k, ch, sz, tn] of x.fx) { const q = x.p * (1 - (1 - (x.cant ? 1 : h0) * ch) ** x.n) * iv / miv; if (k === 'stun') lost += q * tn; else if (k === 'slow') lost += Math.min(1, q * tn) * sz / 100 } }
+    const wait = Math.max(250, 3000 + M('flatMonsterRespawnInterval')) / 1000, tk = W ? W.turns * W.iv / 1000 : Math.max(m.hp / dps, this.attacks(Math.trunc(m.hp), hc, Math.max(1, Math.floor(minh * fac)), Math.max(1, Math.floor(mh * fac))) * iv / 1000), natt = W ? W.turns : tk / iv * 1000, tkill = tk * lost + wait, kps = 1 / tkill, dmg = m.hp / NUM, xp = new Map(), fs = 1 - wait / tkill
     const gxp = 1 + M('skillXP') / 100, xf = k => gxp + M('skillXP:' + k) / 100
     for (const [k, r] of s.gain) xp.set(k, r * dmg * kps); xp.set(this.HP, (xp.get(this.HP) || 0) + 1.33 * dmg * kps); if (v.ratio) xp.set(this.PRAY, v.ratio * dmg * kps)
     const dl = lv(this.DEF), evm = M('evasion') + M(mat + 'Evasion'); let ev = mat === 'melee' ? this.stat(dl, stats.meleeDefenceBonus || 0) : mat === 'ranged' ? this.stat(dl, stats.rangedDefenceBonus || 0) : this.stat(Math.floor(dl * 0.3 + lv(this.MAG) * 0.7), stats.magicDefenceBonus || 0); if (evm) ev = Math.max(1, Math.floor(ev * (1 + evm / 100)))
     const prot = M(mat + 'Protection'); let mhc = prot ? Math.max(0, 1 - prot / 100) : this.hit(macc, ev); if (m.frost) mhc = 0.7 * mhc + 0.3
-    const eatt = this.enemyAttacks(natt, iv / miv) * kps; let d = mhc * (1 + mmh) / 2 * (1 - red) * eatt; if (m.frost) d += 0.3 * 0.03 * 0.8 * hp * (1 - red) / (iv / 1000) * fs
+    let eatt, d, big = mmh * (1 - red)
+    if (ms) {                                    // special attacks of the monster: damage of its mean turn
+      let p0 = 1, D = 0, tt = 0, haste = 1; const dots = []; for (const x of ms) p0 -= x.normal ? 0 : x.p; D += Math.max(0, p0) * mhc * (1 + mmh) / 2; tt += miv
+      for (const x of ms) {
+        const c = x.cant ? 1 : mhc, br = x.breath ? 1 + M('dragonBreathDamage') / 100 : 1; let h = 0, top = 0; tt += x.p * (x.n - 1) * x.d * 1000; nh += x.p * (x.n - 1)
+        for (const [k, a, b] of x.dmg) { const u = k === 'Normal' ? a / 100 * mmh : k === 'AFixed' ? a * NUM : k === 'ACurrentHP' ? a / 100 * m.hp : k === 'TMaxHit' ? a / 100 * mh : k === 'TCurrentHP' || k === 'TMaxHP' ? a / 100 * hp : k === 'AMaxHP' ? a / 100 * m.hp : 0; top += u; h += k === 'Normal' ? a / 100 * (1 + mmh) / 2 : k === 'ACurrentHP' || k === 'TCurrentHP' ? (1 + b / a) / 2 * u / 2 : u }
+        D += x.p * x.n * c * h * br; big = Math.max(big, top * br * (1 - red)); if (x.life) heal += x.p * x.n * c * h * br * (1 - red) * x.life / 100
+        for (const [k, ch, sz, tn] of x.fx) { const q = x.p * (1 - (1 - c * ch) ** x.n); if (k.startsWith('dot')) dots.push([q, k === 'dotDamageDealt' ? sz / 100 * h : Math.min(1000, sz / 100 * hp * (k === 'dotCurrentHP' ? 0.55 : 1)), tn]); else if (k === 'frost') D += q * 2 * 0.03 * 0.55 * hp; else if (k === 'haste') haste += Math.min(1, x.p * tn) * sz / 100 }
+      }
+      tt *= haste; for (const [q, x, s] of dots) { const l = q / (tt / 1000); D += tt / 1000 * x * l / (1 + l * s) }   // an effect does not stack: it runs again only when it has ended
+      if (big >= hp) return null; eatt = this.enemyAttacks(natt, iv / tt) * kps; d = D * (1 - red) * eatt; eatt *= nh
+    } else { eatt = this.enemyAttacks(natt, iv / miv) * kps; d = mhc * (1 + mmh) / 2 * (1 - red) * eatt }
+    if (W && W.enemy < 1) { eatt *= W.enemy; d *= W.enemy } if (m.frost) d += 0.3 * 0.03 * 0.8 * hp * (1 - red) / (iv / 1000) * fs
     let sl = 0; if (a.slayer) sl += dmg / 2; if (task) sl += dmg * this.onTask(lvA, tkill); if (sl) xp.set(this.SLAY, (xp.get(this.SLAY) || 0) + sl * kps)
     for (const [k, x] of xp) { const f = xf(k); if (f !== 1) xp.set(k, x * f) }
     const items = new Map(), dbl = 1 + Math.min(100, Math.max(0, M('globalItemDoublingChance') + M('combatLootDoublingChance'))) / 100; for (const [i, q] of m.loot) items.set(i, (items.get(i) || 0) + kps * m.lc * q * dbl); if (m.bones) items.set(m.bones[0], (items.get(m.bones[0]) || 0) + kps * m.bones[1] * dbl); this.unpack(items)
     const gm = 1 + (M('currencyGain') + M('currencyGainFromCombat')) / 100, gp = m.gp > 0 ? Math.max(0, (m.gp + M('flatCurrencyGainFromMonsterDrops')) * gm - this.floorLoss(m.gp, gm)) * kps : 0, hits = M('flatCurrencyGainOnEnemyHit')
-    const regs = Math.max(1000, 10000 + M('flatRegenerationInterval')) / 1000, regen = Math.max(0, Math.floor((hp / 100 + NUM * M('flatHPRegen')) * (1 + M('hitpointRegeneration') / 100)) / regs), steal = (M('lifesteal') + (at === 'magic' ? M('magicLifesteal') : 0)) / 100 * m.hp * kps, att = kps * natt
+    const regs = Math.max(1000, 10000 + M('flatRegenerationInterval')) / 1000, regen = Math.max(0, Math.floor((hp / 100 + NUM * M('flatHPRegen')) * (1 + M('hitpointRegeneration') / 100)) / regs), steal = (M('lifesteal') + (at === 'magic' ? M('magicLifesteal') : 0) + (W ? W.life : 0)) / 100 * m.hp * kps, att = kps * natt
     /* Hitpoints fall with drift mu and variance s2 from full (reflecting) to zero, where the mod eats: hp / E[time]. Regeneration at full hitpoints is lost. */
-    const mxd = mmh * (1 - red), mu = d - regen - steal, s2 = mhc * mxd * mxd / 3 * eatt, z = s2 > 0 ? 2 * mu * hp / s2 : 0
+    const mxd = big, mu = d - regen - steal, s2 = mhc * mxd * mxd / 3 * eatt, z = s2 > 0 ? 2 * mu * hp / s2 : 0
     const life = d <= 0 ? Infinity : z < -500 ? Infinity : Math.abs(z) < 1e-4 ? hp * hp / s2 : hp / mu - s2 / (2 * mu * mu) * (1 - Math.exp(-z))
     let need = Math.min(d, hp / life); const raw = need = need < 1e-3 ? 0 : need, ticks = (regen > 0 ? Math.min(1, 1.1 * Math.max(0, d - steal - need) / regen) : 1) / regs
     need = need / (1 + M('foodHealingValue') / 100) * (1 - Math.min(80, M('foodPreservationChance')) / 100)
@@ -259,6 +273,29 @@ class Core {
     let pp = 0, ppn = 0; if (v.pr.length) { const c = n => n > 0 ? Math.max(1, Math.floor((n + M('flatPrayerPointCost')) * (1 + M('prayerPointCost') / 100))) : 0; for (const p of v.pr) { const q = T.prayers[p]; pp += c(q.pl) * att + c(q.en) * eatt + c(q.re) * ticks; ppn += (q.pl > 0 ? att : 0) + (q.en > 0 ? eatt : 0) + (q.re > 0 ? ticks : 0) } pp *= 1 - Math.min(80, Math.max(0, M('prayerPointPreservationChance'))) / 100 }
     let pot = 0; if (v.pot >= 0) { const c = T.cpots[v.pot], on = { PlayerAttack: att, EnemyAttack: eatt, PlayerHitpointRegeneration: ticks, PrayerPointConsumption: ppn, FoodEaten: need / 500 }[c.on]; pot = on / (c.charges + M('flatPotionCharges')) * (1 - Math.min(80, M('potionChargePreservationChance')) / 100) }
     const x0 = xp.get(a.skill) || 0; xp.delete(a.skill); return { kps, need, att, xp: x0, xp2: [...xp], gp: gp + hits * hc * att, items, pp, pot, ammo: 1 - Math.min(80, Math.max(0, M('ammoPreservationChance'))) / 100, rune: 1 - Math.min(80, Math.max(0, M('runePreservationChance'))) / 100, prov: M('doubleRuneProvision') ? 2 : 1, stats: { acc, mh, minh, iv, hc: hc, ev, hp, red, mhc, eatt, tk, raw } }
+  }
+  /* mean number of turns to take hp away; mix = [chance, least, most damage] of a turn, the rest misses */
+  attacksMix(hp, mix) {
+    const N = 300, u = Math.max(1, hp / N), n = Math.ceil(hp / u - 1e-9), E = new Float64Array(n + 1), S = new Float64Array(n + 2); let P = 0; for (const z of mix) P += z[0]; if (!(P > 0)) return Infinity
+    for (let h = 1; h <= n; h++) { let s = 1; for (const [p, a, b] of mix) { const lo = Math.max(1, Math.round(a / u)), hi = Math.max(lo, Math.round(b / u)), t = h - lo; if (t >= 1) s += p * (S[t + 1] - S[Math.max(1, h - hi)]) / (hi - lo + 1) } E[h] = s / P; S[h + 1] = S[h] + E[h] }
+    return E[n]
+  }
+  specWorth(ws, iv) { const z = this.special(ws, { acc: 5000, mh: 300, minh: 1, hc: this.hit(5000, 5000), iv, miv: 3000, fac: 1, hp: 700, mhp: 1500, eva: 5000, at: 'melee', mag: 60 }); return 1500 / (this.hit(5000, 5000) * 150.5) / z.turns * iv / z.iv }
+  /* special attacks of the weapon: {hc, iv = mean time of a turn, time = factor on the kill time, life = lifesteal in %, enemy = share of the turns the monster keeps} */
+  special(ws, f) {
+    const n = Math.max(1, f.mhp / (f.hc * (f.minh + f.mh) / 2 * f.fac)), fill = (q, mx) => { let s = 0; const k = Math.max(1, Math.min(200, Math.round(n))); for (let i = 0; i < k; i++) s += mx === 1 ? 1 - (1 - q) ** i : Math.min(mx, q * i); return s / k }; let acc = f.acc, iv = f.iv, mh = f.mh, eva = f.eva, life = 0
+    for (const x of ws) for (const [k, ch, sz, mx] of x.fx) { const q = x.p * ch * (x.cant ? 1 : f.hc); if (k === 'stack') { const s = fill(k === 'stack' ? x.p * ch : q, mx); iv += (sz.flatAttackInterval || 0) * s; acc *= 1 + (sz.accuracyRating || 0) * s / 100; mh *= 1 + (sz.maxHit || 0) * s / 100 } else if (k === 'weak') eva *= 1 + (sz[f.at + 'Evasion'] || sz.evasion || 0) / 100 * fill(q, 1); else if (k === 'haste') iv *= 1 + Math.min(1, x.p * mx) * sz / 100 }
+    const hc = f.hc * this.hit(acc, eva) / this.hit(f.acc, f.eva), avg = hc * (f.minh + mh) / 2; let p0 = 1, D = 0, tt = iv, stun = 0, slow = 0, open = 0; const dots = []
+    for (const x of ws) p0 -= x.normal ? 0 : x.p; D = Math.max(0, p0) * avg; const mix = [[Math.max(0, p0) * hc, f.minh, mh]]
+    for (const x of ws) {
+      const c = x.cant ? 1 : hc, amps = x.dmg.filter(z => z[0] === 'Normal'); let h = 0; tt += x.p * (x.n - 1) * x.d * 1000
+      if (amps.length > 1) h = amps.reduce((s, z) => s + z[1], 0) / 100 * (f.minh + mh) / 2 / x.n; else for (const [k, u] of x.dmg) h += k === 'Normal' ? u / 100 * (f.minh + mh) / 2 : k === 'AFixed' ? u * NUM : k === 'AMaxHit' || k === 'AMaxHitScaledByHP' ? u / 100 * mh * (k === 'AMaxHit' ? 1 : 0.6) : k === 'AMagicScaling' ? u / 100 * (f.mag + 1) * NUM : k === 'AFixedPlusMaxHit50' ? u * NUM + mh / 2 : k === 'APoisonMax35' ? (u + 15) / 100 * (f.minh + mh) / 2 : 0
+      const fix = x.dmg.length && x.dmg[0][0] !== 'Normal' && x.dmg[0][0] !== 'APoisonMax35', am = h / ((f.minh + mh) / 2); mix.push([x.p * (1 - (1 - c) ** x.n), fix ? h * x.n * c : am * f.minh * Math.max(1, x.n * c), fix ? h * x.n * c : am * mh * (x.n > 1 ? Math.max(1, 0.5 + x.n * c / 2) : 1) + (x.n > 1 ? 0 : 0)])
+      D += x.p * x.n * c * h; life += x.p * x.n * c * h * x.life / 100
+      for (const [k, ch, sz, tn] of x.fx) { const q = x.p * (1 - (1 - c * ch) ** x.n); if (k.startsWith('dot')) dots.push([q, k === 'dotDamageDealt' || k === 'dotRend' ? sz / 100 * h : k === 'dotFixed' ? sz * NUM : Math.min(1000, sz / 100 * f.mhp * (k === 'dotCurrentHP' ? 0.55 : 1)), tn]); else if (k === 'stun') { stun += q * tn; open += q * tn * 30 } else if (k === 'slow') slow += Math.min(1, q * tn) * sz / 100; else if (k === 'open') open += q * tn * sz }
+    }
+    for (const [q, x, s] of dots) { const l = q / (tt / 1000); D += tt / 1000 * x * l / (1 + l * s) }
+    const off = stun * f.miv / tt; D *= 1 + open * f.miv / tt / 100 / (1 + off); const turns = Math.max(f.mhp / (D * f.fac), this.attacksMix(f.mhp, mix.map(([p, a, b]) => [p, Math.max(1, a * f.fac), Math.max(1, b * f.fac)])) * mix.reduce((s, [p, a, b]) => s + p * (a + b) / 2, 0) / D); return { hc, iv: tt, turns, life: 100 * life / D, enemy: 1 / ((1 + off) * (1 + slow)) }
   }
   /* mean loss by rounding down x * g for whole x around mean */
   floorLoss(mean, g) { if (g === 1) return 0; const lo = Math.max(1, Math.round(mean * 0.5)), hi = Math.max(lo, Math.round(mean * 1.5)), st = Math.max(1, Math.floor((hi - lo) / 30)); let s = 0, n = 0; for (let x = lo; x <= hi; x += st, n++) s += x * g + 1e-9 - Math.floor(x * g + 1e-9); return s / n }
@@ -289,7 +326,7 @@ class Core {
   fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone) {
     const [stats, worn, wm] = this.dress(lvA, eq, ek, a.style); let am = -1
     if (at !== 'melee') { const w = worn.find(e => e.slot === 'Weapon' || e.thrown); if (!w) return 'bow'; if (at === 'ranged') am = w.thrown ? w.i : (worn.find(e => e.slot === 'Quiver') || { i: -1 }).i }
-    const f = this.duel(a, lvA, stats, sp, [wm, om.m, v.m], v); if (!f) return 'no'
+    const f = this.duel(a, lvA, stats, sp, [wm, om.m, v.m], v, this.raw ? null : (worn.find(e => e.slot === 'Weapon' || e.thrown) || { spec: null }).spec || null); if (!f) return 'no'
     if (f.need > 1e-12 && food < 0 && !free) return 'food'
     const it = new Map(f.items), eat = f.need > 1e-12, use = (i, q) => it.set(i, (it.get(i) || 0) - q)
     if (eat && !free) use(food, f.need / (this.foodHeal[food] * NUM))
@@ -305,5 +342,5 @@ class Core {
     t.marks = [...mk]; return this.pack(t, it)
   }
 }
-const MODEL = 2                                     // rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions)
+const MODEL = 3                                     // rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
 module.exports = { MODEL, Core, Short, NUM, BIG }
