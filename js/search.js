@@ -2,7 +2,7 @@
 /* Local search over whole plans (simulated annealing). Every change is repaired by backward chaining, so all accepted plans run in the game. */
 const { Planner } = require('./planner.js')
 const { Short, BIG } = require('./core.js')
-const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3 }
+const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, cut: 3, arm: 5 }
 const NAMES = Object.keys(MOVES), TOTAL = NAMES.reduce((s, m) => s + MOVES[m], 0)
 class Search extends Planner {
   weighted(l, w) { let s = 0; for (const x of w) s += x; let r = this.rng.next() * s; for (let n = 0; n < l.length; n++) { r -= w[n]; if (r <= 0) return l[n] } return l[l.length - 1] }
@@ -79,8 +79,24 @@ class Search extends Planner {
       case 'pool': {                               // spend the mastery pool in one block or in all blocks of the skill, or stop doing so
         if (this.goal.mxp.length || !isDo || !(a.m >= 0)) return null; const v = x.p ? 0 : 1, one = R.next() < 0.5; let f = -1; g.forEach((y, i) => { if (one ? i !== k : y.k !== 'do' || y.a === 'AGI' || this.act(y.a).skill !== a.skill || !y.p === !v) return; h[i] = { ...y, p: v }; if (f < 0) f = i }); return f < 0 ? null : ok(f)
       }
+      case 'arm': {                                // equipment that pays for itself: worn in this fight and in all later ones of the same kind
+        const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const w = this.arm(p, j); if (!w) return null; h.splice(j, 1, ...w); return ok(j)
+      }
+      case 'cut': { h.splice(k, 0, { k: 'cut' }); return ok(k) }      // things needed later may be sold here and made anew
       case 'trim': { const e = p.snap[n][1]; for (let j = n - 1; j >= 0; j--) if (g[j].k === 'do' && g[j].u[0] === 'have' && !this.gItem[g[j].u[1]]) { const z = g[j].u, w = e.items[z[1]] - Math.min(1, this.keep[z[1]]); if (w > 1e-3 * z[2] && w > 1e-6) { h[j] = { ...g[j], u: ['have', z[1], Math.max(1e-3, z[2] - w)] }; return ok(j) } } return null }
     } return null
+  }
+  /* pieces for the fight of block j, one after the other, always the one that saves the most time: seconds saved in this and later fights of the same kind less the seconds to get it */
+  arm(p, j) {
+    const T = this.T, R = this.rng, g = p.genes, x = g[j], a = this.act(x.a), s = p.snap[j][1], lv = this.levels(s), at = T.styles[a.style].at, dur = i => p.snap[i + 1][0] - p.snap[i][0]; let D = 0; for (let i = j; i < g.length; i++) if (g[i].k === 'do') { const b = this.act(g[i].a); if (b.kind === 'combat' && T.styles[b.style].at === at) D += dur(i) }
+    const eq = this.worn(s).slice(), has = new Set(eq), hard = R.next() < 0.3 ? 1 : R.next() * 1.5, val = l => { const r = this.fight(s, a, lv, l, undefined, this.finite, x.c); return typeof r === 'string' ? 0 : this.worth(a, r, x.u) / (1 + (r.need ? r.need * this.cf : 0) + r.pp * this.cb + r.neg.reduce((t, n) => t - r.iq[n] * Math.min(this.unit(r.it[n]), this.mat[r.it[n]] ? this.mat[r.it[n]] * this.cg : BIG), 0)) }
+    const cand = []; T.eq.forEach((e, n) => { if (has.has(n) || e.atype && e.atype !== at || !e.reqs.every(([z, q]) => q <= (lv[this.cs.indexOf(z)] ?? 1))) return; const c = this.shop.has(e.i) ? this.recipe(s, e.i) : this.unit(e.i); if (c * hard < D) cand.push([n, c]) }); if (!cand.length) return null
+    let v = val(eq), get = [], l = cand; for (let k = 0; k < 12 && l.length; k++) {
+      let b = null, o = 0; const nx = []; for (const [n, c] of l) { const z = val([...eq, n].sort((x, y) => x - y)), save = D * (1 - v / Math.max(z, 1e-12)) - c * hard; if (z > v * (1 + 1e-6)) nx.push([n, c]); if (save > o) { o = save; b = [n, c, z] } } if (!b) break
+      eq.push(b[0]); eq.sort((x, y) => x - y); D *= v > 0 ? v / b[2] : 1; v = b[2]; get.push(T.eq[b[0]].i); l = nx.filter(z => z[0] !== b[0])
+    } if (!get.length) return null
+    const out = [], s2 = this.copy(s); for (const i of get) { s2.items[i] = Math.max(1, s2.items[i]); if (this.shop.has(i)) out.push({ k: 'item', i }); else { const q = this.src(s, 'item', i), b = q.length ? this.choose(s, q, 1) : null; if (b) out.push(this.do(b, ['have', i, 1])) } } if (!out.length) return null
+    let y = x; if (x.u[0] === 'xp' && R.next() < 0.7) { const b = this.choose(s2, this.src(s2, 'xp', x.u[1]), x.u[2] - s.xp[x.u[1]]); if (b) y = this.do(b, x.u) } return [...out, y]
   }
   /* removes from h the blocks that only make items with f(item), and then the blocks that only served those; returns the first index */
   prune(p, h, f) {

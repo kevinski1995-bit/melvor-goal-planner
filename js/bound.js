@@ -73,6 +73,7 @@ class LP {
     const Q = new LP(), state = this.name.map(s => /^(z|own|buy|mas|pool|spend):/.test(s)), col = this.name.map((s, j) => { const l = []; for (let t = 0; t < n; t++) { if (this.at[j] >= 0 && this.at[j] !== t) { l.push(-1); continue } const g = goalZ.get(j); l.push(Q.v(s + '@' + t, this.c[j], g !== undefined && g > t ? 0 : this.ub[j], this.int[j] && g === undefined ? 1 : 0)) } return l })
     state.forEach((x, j) => { if (x) for (let t = 1; t < n; t++) Q.row([[col[j][t], 1], [col[j][t - 1], -1]], 0, null) })
     for (const [js, xs, lo, hi, kind] of this.rows) {
+      if (kind === 3) { for (let t = 0; t < n; t++) Q.row(js.map((j, k) => [col[j][t], xs[k]]).filter(z => z[0] >= 0), lo, hi); continue }      // holds in every stage, columns of other stages are zero
       if (!kind) { for (let t = 0; t < n; t++) { const l = js.map((j, k) => [col[j][t], xs[k]]).filter(z => z[0] >= 0); if (l.length === js.length) Q.row(l, lo, hi) } continue }
       // balance over time: a stock carried from stage to stage. Turned so that the stock is never negative
       const st = js.map((j, k) => [j, xs[k]]).filter(z => state[z[0]]), fl = js.map((j, k) => [j, xs[k]]).filter(z => !state[z[0]]); let sg = 0
@@ -186,7 +187,7 @@ Bound.prototype.program = function (goal, UB, opt = {}) {
         for (const [k, l] of gr) if (l.length > 1) P.row([...l, ...swings.map(([f, r]) => [f, -r * (k === 'prayer' ? 2 : 1)])], null, 0); P.cur = -1
       }
     }
-    P.row(time, 0, null); if (opt.log) console.log('fight columns', time.length, 'targets', M.melee.length, M.ranged.length, M.magic.length, 'best', M.melee.slice(0, 5).map(m => m.name).join())
+    P.row(time, 0, null, 3); if (opt.log) console.log('fight columns', time.length, 'targets', M.melee.length, M.ranged.length, M.magic.length, 'best', M.melee.slice(0, 5).map(m => m.name).join())
   }
   if (single && Z[single[0]]) for (const z of Z[single[0]]) P.row([[z, 1]], 1, null, 2)
   // XP: a band can only be used when the one before is full
@@ -317,7 +318,7 @@ const r50_ = x => Math.max(250, Math.round(x / 50) * 50)
 Bound.prototype.specMost = function (w, iv) { return w.spMost ??= Math.max(1, this.specWorth(w.spec, iv)) * 1.1 }
 module.exports = { Bound, LP }
 if (require.main === module) {
-  const fs = require('fs'), path = require('path'), T = JSON.parse(fs.readFileSync(__dirname + '/tables.json')); const g = process.argv[2], pl = JSON.parse(fs.readFileSync(path.join(__dirname, '../runs/plans', g + '.json'))), B = new Bound(T, T.goals[g]), P = B.program(T.goals[g], pl.seconds, { log: 1, W: require('./early.js').reachable(T, T.goals[g], pl.seconds) })
-  const fd = fs.openSync(process.argv[3] || `/tmp/lp_${g}.json`, 'w'); fs.writeSync(fd, JSON.stringify({ goal: g, ub: pl.seconds, c: P.c, vub: P.ub, int: P.int, name: P.name }).slice(0, -1) + ',"rows":['); for (let n = 0; n < P.rows.length; n += 5000) fs.writeSync(fd, (n ? ',' : '') + P.rows.slice(n, n + 5000).map(r => JSON.stringify(r)).join(',')); fs.writeSync(fd, ']}'); fs.closeSync(fd)      // in pieces, large goals do not fit into one string
+  const fs = require('fs'), path = require('path'), T = JSON.parse(fs.readFileSync(__dirname + '/tables.json')); const g = process.argv[2], pl = JSON.parse(fs.readFileSync(path.join(__dirname, '../runs/plans', g + '.json'))), B = new Bound(T, T.goals[g]), at = +process.argv[4] || pl.seconds, P = B.program(T.goals[g], at, { log: 1, W: require('./early.js').reachable(T, T.goals[g], at) })      // at < plan: only what can exist by then. No solution within 'at' seconds proves that every plan takes longer
+  const fd = fs.openSync(process.argv[3] || `/tmp/lp_${g}.json`, 'w'); fs.writeSync(fd, JSON.stringify({ goal: g, ub: at, c: P.c, vub: P.ub, int: P.int, name: P.name }).slice(0, -1) + ',"rows":['); for (let n = 0; n < P.rows.length; n += 5000) fs.writeSync(fd, (n ? ',' : '') + P.rows.slice(n, n + 5000).map(r => JSON.stringify(r)).join(',')); fs.writeSync(fd, ']}'); fs.closeSync(fd)      // in pieces, large goals do not fit into one string
   if (0) for (const n of P.name) { const k = n.split(':')[0]; kinds[k] = (kinds[k] || 0) + 1 } P.rows.forEach((r, n) => { if (r[1].some(x => !Number.isFinite(x))) throw Error('bad row ' + n + ' ' + r[0].map((j, i) => P.name[j] + '=' + r[1][i]).slice(0, 5)) }); P.c.forEach((x, j) => { if (!Number.isFinite(x)) throw Error('bad cost ' + P.name[j]) }); const kinds = {}; for (const n of P.name) { const k = n.split(':').slice(0, 2).join(':').replace(/[0-9]+$/, '#').slice(0, 9); kinds[k] = (kinds[k] || 0) + 1 } console.log(JSON.stringify(kinds).slice(0, 900)); console.log(g, 'columns', P.c.length, 'rows', P.rows.length)
 }

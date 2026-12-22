@@ -1,0 +1,51 @@
+'use strict'
+/* Third lower bound: time cut into windows. early.js says what can exist and how good every action can be at the end of a window at the latest;
+   a linear program then shares out the seconds of all windows: materials, money, food, levels and mastery have to be earned one after the other,
+   so - unlike in early.js - the time for all the parts of a goal adds up. Every real plan is a feasible point, also one with other pauses.
+   node window.js goal file.json [ratio of the windows]      engine/window.py solves it */
+const { Early } = require('./early.js'), GP = 1e-3
+class Window extends Early {
+  windows(goal, UB, ratio) {
+    const W = []; let next = 60; this.all = true
+    this.snap = (tau, xp, gp, amt) => { if (tau < next && tau < UB) return; W.push({ end: tau, list: this.list.map(r => ({ ...r })), xp: Array.from(xp), gp }); next = tau * ratio }
+    this.run(goal, 0.05, UB); return W
+  }
+  build(goal, UB, ratio) {
+    const T = this.T, W = this.windows(goal, UB, ratio), st0 = this.root(), F = new Map(T.food), col = { t: [], w: [], n: [] }, rows = [], v = (n, w, t = 0) => { col.n.push(n); col.w.push(w); col.t.push(t); return col.n.length - 1 }
+    // items that something needs; the others are money at once
+    const track = new Set([...goal.items.map(z => z[0]), ...F.keys()]); for (const w of W) for (const r of w.list) for (const [i] of r.inp) if (!this.mat[i]) track.add(i); for (const [i, , , , cost] of T.shop) if (track.has(i)) for (const [j] of cost) track.add(j)
+    const stock = new Map(), G = { gp: -1, hp: -1 }, X = T.skills.map(() => -1)
+    const mrow = new Map(goal.mxp.map(z => [z[0], []])), pool = new Map(), ends = []
+    W.forEach((w, k) => {
+      const d = w.end - (k ? W[k - 1].end : 0), time = [], gp = [], hp = [], xs = T.skills.map(() => []), it = new Map(), put = (i, j, q) => { if (!it.has(i)) it.set(i, []); it.get(i).push([j, q]) }, gate = new Map(), row = (l, lo, hi, tag = '') => rows.push({ w: k, l, lo, hi, tag })
+      for (const r of this.thin(w.list, track)) {
+        const j = v(r.a.key, k, r.t); time.push([j, r.t]); let g = r.gp; for (const [i, q] of r.out) if (track.has(i)) put(i, j, q); else g += q * (this.sell[i] || 0); for (const [i, q] of r.inp) if (this.mat[i]) g -= q * this.mat[i]; else put(i, j, -q); if (g) gp.push([j, g * GP]); if (r.need) hp.push([j, -r.need / 1000])
+        for (const [s, q] of r.xs) if (q) xs[s].push([j, q]); for (const q of r.a.reqs) if (q[0] === 0 && q[2] > st0.xp[q[1]] + 1) { const id = q[1] + ':' + q[2]; if (!gate.has(id)) gate.set(id, []); gate.get(id).push([j, r.t]) }
+        if (r.a.m >= 0 && r.mx) { const s = r.a.skill; if (mrow.has(r.a.m)) mrow.get(r.a.m).push([j, r.mx]); if (!pool.has(s)) pool.set(s, []); pool.get(s).push([j, r.mx * 0.5 + r.tok]) }
+      }
+      row(time, null, d, 'time')
+      for (const i of track) if (it.has(i) || stock.has(i)) { if (this.sell[i]) { const j = v('sell:' + T.items[i], k); put(i, j, -1); gp.push([j, this.sell[i] * GP]) } if (F.has(i)) { const j = v('eat:' + T.items[i], k); put(i, j, -1); hp.push([j, F.get(i) / 100]) } }
+      for (const [i, , n, , cost] of T.shop) if (track.has(i)) { const j = v('shop:' + T.items[i], k); put(i, j, n); gp.push([j, -this.shop.get(i)[1] * GP]); for (const [c, q] of cost) if (track.has(c)) put(c, j, -q) } for (const [i, p, n] of T.gloves) if (track.has(i)) { const j = v('glove:' + T.items[i], k); put(i, j, n); gp.push([j, -p * GP]) }
+      const E = { items: new Map(), xp: [] }; for (const [i, l] of it) { const s = v('stock:' + T.items[i], k), o = stock.get(i); row([...l, [s, -1], ...(o === undefined ? [] : [[o, 1]])], o === undefined ? -(st0.items[i] || 0) : 0, o === undefined ? -(st0.items[i] || 0) : 0); stock.set(i, s) }
+      for (const [n, l] of [['gp', gp], ['hp', hp]]) { const s = v('stock:' + n, k), c = n === 'gp' ? -(st0.gp || 0) * GP : 0; row([...l, [s, -1], ...(k ? [[G[n], 1]] : [])], k ? 0 : c, k ? 0 : c); G[n] = s }
+      xs.forEach((l, s) => { const m = this.X(99) + 1, j = v('xp:' + T.skills[s], k); row([...l.map(([a, q]) => [a, q / m]), [j, -1], ...(k ? [[X[s], 1]] : [])], k ? 0 : -st0.xp[s] / m, k ? 0 : -st0.xp[s] / m); X[s] = j; for (const [id, z] of gate) { const [q, x] = id.split(':').map(Number); if (q === s) row([...z.map(([a, t]) => [a, t / d]), [j, -m / (x - 1)]], null, 0) } })
+      ends.push({ items: goal.items.map(([i, q]) => [stock.get(i) ?? -1, q]), xp: goal.xp.map(([s, x]) => [X[s], x / (this.X(99) + 1)]), gp: goal.gp ? [G.gp, goal.gp * GP] : null })
+    })
+    // mastery over the whole plan: own experience and a share of the pool, which can be spent only once
+    const M = []; const sp = new Map(); for (const [m, x] of goal.mxp) { const s = T.mskill[m], j = v('spend:' + T.mids[m], -1); if (!sp.has(s)) sp.set(s, []); sp.get(s).push([j, -1e-6]); M.push({ l: [...mrow.get(m).map(([a, q]) => [a, q * 1e-6]), [j, 1e-6]], lo: x * 1e-6 }) } for (const [s, l] of sp) M.push({ l: [...(pool.get(s) || []).map(([a, q]) => [a, q * 1e-6]), ...l], lo: 0 })
+    return { goal: goal.label, ub: UB, edges: W.map(w => w.end), col, rows, ends, M }
+  }
+  /* fights that bring less of everything and need more than another one of the same window are left out: their time can go to the other one */
+  thin(list, track) {
+    const L = list.map(r => { const m = new Map(); let g = r.gp; for (const [i, q] of r.out) if (track.has(i)) m.set(i, (m.get(i) || 0) + q / r.t); else g += q * (this.sell[i] || 0); m.set('g', g / r.t); for (const [s, q] of r.xs) m.set('x' + s, (m.get('x' + s) || 0) + q / r.t); return { r, m, n: r.need / r.t } }), out = []
+    const fs = L.filter(z => z.r.a.kind === 'combat').sort((a, b) => b.m.size - a.m.size || (a.r.a.key < b.r.a.key ? -1 : 1)), reqs = r => r.a.reqs.filter(q => q[0] === 0).every(q => q[2] <= 1), dead = new Set()
+    for (const a of fs) for (const b of fs) { if (a === b || dead.has(b) || !reqs(b.r) || b.n > a.n + 1e-12) continue; let ok = true; for (const [k, x] of a.m) if ((b.m.get(k) || 0) < x) { ok = false; break } if (ok) { dead.add(a); break } }
+    return L.filter(z => !dead.has(z)).map(z => z.r)
+  }
+}
+module.exports = { Window }
+if (require.main === module) {
+  const fs = require('fs'), path = require('path'), T = JSON.parse(fs.readFileSync(__dirname + '/tables.json')), g = process.argv[2], pl = JSON.parse(fs.readFileSync(path.join(__dirname, '../runs/plans', g + '.json')))
+  const P = new Window(T, T.goals[g]).build(T.goals[g], pl.seconds, +process.argv[4] || 1.3), fd = fs.openSync(process.argv[3], 'w'); P.id = g; const { rows, ...rest } = P
+  fs.writeSync(fd, JSON.stringify(rest).slice(0, -1) + ',"rows":['); for (let n = 0; n < rows.length; n += 5000) fs.writeSync(fd, (n ? ',' : '') + rows.slice(n, n + 5000).map(r => JSON.stringify(r)).join(',')); fs.writeSync(fd, ']}'); fs.closeSync(fd); console.log(g, 'windows', P.edges.length, 'columns', P.col.n.length, 'rows', rows.length)
+}

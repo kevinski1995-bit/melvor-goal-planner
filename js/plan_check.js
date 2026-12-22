@@ -9,11 +9,11 @@ module.exports.check = (sim, g, per = 8) => {
   const f = path.join(D, g + '.json'), d = JSON.parse(fs.readFileSync(f)), P = new Planner(T, T.goals[g], 1), C = new Conv(T), pl = P.plan(d.genes.map(x => C.from(x))); let note = ''
   try { P.simulate(pl) } catch (e) { note = 'laeuft nicht: ' + (e.kind || e.message) } if (!note && Math.abs(pl.T - d.seconds) > 1 + 1e-6 * d.seconds) note = `${pl.T.toFixed(0)} s statt ${d.seconds.toFixed(0)} s`
   const F = [], out = []; if (!note) {
-    const uses = P.uses(pl.genes); pl.genes.forEach((x, k) => {
+    const uses = P.uses(pl.genes); pl.genes.forEach((x, k) => { if (x.k === 'cut') return
       const [t0, s0] = pl.snap[k], steps = [], st = P.copy(s0); if (x.k === 'do') { const a = P.act(x.a); let t = t0; P.watch = (s, r, dt) => { if (a.kind === 'combat') F.push({ st: P.copy(s), a, c: x.c, r, dt }) }; P.play(st, t, x, k, Infinity, uses, steps); P.watch = null }
       const j = C.to(x), what = x.k !== 'do' ? 'Kaufe ' + nm(j[1].replace(/:(\w+):(\d+)$/, ' $1 Stufe $2')) : x.a === 'AGI' ? 'Agility-Parcours laufen' : `${T.pname[x.a] || nm(x.a)}` + (j[2] && j[2] !== 'eat' && j[2] !== 'rest' ? ` [${j[2].split(/[+|]/).map(nm).join(', ')}]` : '')
       const worn = steps.length && P.act(x.a).kind === 'combat' ? steps[steps.length - 1][2].worn.map(i => nm(T.items[i])).join(', ') : ''
-      const sold = pl.logs[k].filter(l => l[0] === 'sell').map(l => `${num(l[2])}x ${nm(T.items[l[1]])}`); out.push(`${String(k + 1).padStart(4)}. ab ${hms(t0).padEnd(14)} ${what}${x.k === 'do' ? ', ' + cond(P, x.u) + ` (Dauer ${hms(pl.snap[k + 1][0] - t0)}${x.p && !P.goal.mxp.length && x.a !== 'AGI' && P.act(x.a).m >= 0 ? ', Mastery-Pool auf diese Aktion ausgeben' : ''})` : ''}${worn ? `\n        Ausruestung: ${worn}` : ''}${sold.length ? `\n        vorher verkaufen: ${sold.join(', ')}` : ''}`)
+      const sold = pl.logs[k].filter(l => l[0] === 'sell').map(l => `${num(l[2])}x ${nm(T.items[l[1]])}`); out.push(`${String(out.length + 1).padStart(4)}. ab ${hms(t0).padEnd(14)} ${what}${x.k === 'do' ? ', ' + cond(P, x.u) + ` (Dauer ${hms(pl.snap[k + 1][0] - t0)}${x.p && !P.goal.mxp.length && x.a !== 'AGI' && P.act(x.a).m >= 0 ? ', Mastery-Pool auf diese Aktion ausgeben' : ''})` : ''}${worn ? `\n        Ausruestung: ${worn}` : ''}${sold.length ? `\n        vorher verkaufen: ${sold.join(', ')}` : ''}`)
     })
   }
   let tot = 0, chk = 0, dx = 0, dk = 0, worst = ''; for (const z of F) tot += z.dt; const seen = new Map(), bad = []
@@ -23,7 +23,7 @@ module.exports.check = (sim, g, per = 8) => {
     const kills = z.r.aps * 3600 / e.killsPerHour - 1, main = z.r.xp * 3600 / (e.xpPerHour[T.skills[z.a.skill].split(':')[1]] || NaN) - 1; chk += z.dt; dk += z.dt * kills; dx += z.dt * main; if (!(Math.abs(kills) < 0.08) || !(Math.abs(main) < 0.08)) bad.push(`${z.a.key.slice(7)} ${P.vars[z.c].name} Kills ${(100 * kills).toFixed(1)} % XP ${(100 * main).toFixed(1)} % [${z.r.worn.map(i => nm(T.items[i])).join(', ')}]`)
   }
   const now = JSON.parse(fs.readFileSync(f)), eng = F.length ? { hours: tot / 3600, compared: chk / tot, kills: dk / chk, xp: dx / chk, bad } : null
-  fs.writeFileSync(f.slice(0, -4) + 'txt', `Plan ${g}: ${hms(d.seconds)}, ${pl.genes.length} Bloecke\n${note ? 'ACHTUNG: ' + note + '\n' : ''}${eng ? `Spiel-Engine: ${(100 * eng.compared).toFixed(0)} % der Kampfzeit verglichen, Abweichung XP ${(100 * eng.xp).toFixed(1)} %, Kills ${(100 * eng.kills).toFixed(1)} %\n` : ''}\n${out.join('\n')}\n`)
+  fs.writeFileSync(f.slice(0, -4) + 'txt', `Plan ${g}: ${hms(d.seconds)}, ${pl.genes.filter(x => x.k !== 'cut').length} Bloecke\n${note ? 'ACHTUNG: ' + note + '\n' : ''}${eng ? `Spiel-Engine: ${(100 * eng.compared).toFixed(0)} % der Kampfzeit verglichen, Abweichung XP ${(100 * eng.xp).toFixed(1)} %, Kills ${(100 * eng.kills).toFixed(1)} %\n` : ''}\n${out.join('\n')}\n`)
   if (now.seconds === d.seconds) { Object.assign(now, { replay_ok: !note, checked: d.seconds, note, engine: eng }); fs.writeFileSync(f + '.tmpc', JSON.stringify(now)); fs.renameSync(f + '.tmpc', f) } return { g, note, eng }
 }
 if (require.main === module) {

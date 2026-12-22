@@ -1,6 +1,6 @@
 'use strict'
 /* Block planner: backward chaining + local search on whole plans (same method as engine/improve.py).
-   genes: {k:'do', a:key of the action, c:index of the variant, u:[type, what, amount]} | {k:'buy', g:boost} | {k:'item', i:item} | {k:'glove', i:item}
+   genes: {k:'do', a:key of the action, c:index of the variant, u:[type, what, amount]} | {k:'buy', g:boost} | {k:'item', i:item} | {k:'glove', i:item} | {k:'cut'} = what is needed after this point does not stop sales before it
    u types: xp (skill), have (item), gp, mxp (mastery), marks (familiar), sec, empty, goal */
 const { Core, Short, NUM, BIG } = require('./core.js')
 const BLOCK_S = 3, MAXSTEP = 900
@@ -31,7 +31,7 @@ class Planner extends Core {
   reached(st, u) { switch (u[0]) { case 'xp': return st.xp[u[1]] >= u[2] - 1e-6; case 'have': return st.items[u[1]] >= u[2] * (1 - 1e-9); case 'gp': return this.funds(st) >= u[2] - 1e-6; case 'mxp': return st.mxp[u[1]] >= u[2] - 1e-6; case 'marks': return st.marks[u[1]] >= u[2] - 1e-9; case 'pool': return !(this.unmastered(st, u[1]) > 1e-6) } return false }
   play(st, t, g, k, limit, uses, out) {
     const T = this.T
-    this.gene++; if (g.k !== 'do') { this.buy(st, g, k, uses); return t }
+    this.gene++; if (g.k === 'cut') return t; if (g.k !== 'do') { this.buy(st, g, k, uses); return t }
     let a = this.act(g.a); const u = g.u, multi = g.a !== 'AGI' && this.T.tiers[g.a].length > 1, goal = this.goal, combat = a.kind === 'combat', course = a.kind === 'course'
     let sec = 0, n = 0, gearK = null, gear = [], ctx = null, eq = null, lastA = null, shot = -1
     for (; ;) {
@@ -183,7 +183,7 @@ class Planner extends Core {
     else if (g.k === 'buy') for (const h of [...T.boosts[g.g].anc, g.g]) z.push(...T.boosts[h].cost.map(c => c[0]))
     this.usesOf.set(key, z); return z
   }
-  uses(genes) { const o = new Array(genes.length); let z = new Uint8Array(this.nI); for (let k = genes.length - 1; k >= 0; k--) { const l = this.geneUses(genes[k]); let nw = false; for (let n = 0; n < l.length; n++) if (!z[l[n]]) { if (!nw) { z = z.slice(); nw = true } z[l[n]] = 1 } o[k] = z } return o }
+  uses(genes) { const o = new Array(genes.length); let z = new Uint8Array(this.nI); for (let k = genes.length - 1; k >= 0; k--) { if (genes[k].k === 'cut') { o[k] = z; z = new Uint8Array(this.nI); continue } const l = this.geneUses(genes[k]); let nw = false; for (let n = 0; n < l.length; n++) if (!z[l[n]]) { if (!nw) { z = z.slice(); nw = true } z[l[n]] = 1 } o[k] = z } return o }
   simulate(pl, from = 0, limit = Infinity) {
     const g = pl.genes, uses = this.uses(g), us = pl.us; pl.us = uses
     // later blocks decide what may be sold earlier: go back to the first sale whose list of needed items has changed
@@ -364,6 +364,6 @@ class Planner extends Core {
   }
   mast(m, x) { const T = this.T, w = (this.mway[m] || []).filter(z => z[0] < 1e15); if (!w.length) { const k = this.keys.find(k => T.acts[T.tiers[k][0]].m === m); return this.do(T.acts[T.tiers[k][0]], ['mxp', m, x]) } return this.do(this.pick(w)[1], ['mxp', m, x]) }     // some have several recipes
   begin(tries = 12, secs = 30, fixes = 400) { let best = null, lim = Infinity; const t0 = Date.now(); for (let n = 0; n < tries; n++) { if (best && Date.now() - t0 > secs * 1000) break; const p = this.plan(); if (this.repair(p, lim, 0, fixes) && (!best || this.score(p) < this.score(best))) { best = p; lim = p.T * 1.5 } else this.why = p.why } return best }
-  clean(p) { const o = []; p.genes.forEach((x, k) => { if (!p.n[k] && !p.logs[k].length) return; const y = o[o.length - 1]; if (y && x.k === 'do' && y.k === 'do' && y.a === x.a && y.c === x.c && x.u[0] !== 'sec' && y.u[0] !== 'sec') { o[o.length - 1] = x; return } o.push(x) }); return o }
+  clean(p) { const o = []; p.genes.forEach((x, k) => { if (x.k === 'cut') { if (o.length && o[o.length - 1].k !== 'cut') o.push(x); return } if (!p.n[k] && !p.logs[k].length) return; const y = o[o.length - 1]; if (y && x.k === 'do' && y.k === 'do' && y.a === x.a && y.c === x.c && x.u[0] !== 'sec' && y.u[0] !== 'sec') { o[o.length - 1] = x; return } o.push(x) }); return o }
 }
 module.exports = { Planner, Rng, BLOCK_S }
