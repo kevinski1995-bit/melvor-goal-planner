@@ -162,8 +162,8 @@ class Search extends Planner {
   /* one of the choices [seconds, choice], the better ones more often */
   lean(p, k, l) { const D = p.snap[k + 1][0] - p.snap[k][0], m = Math.min(...l.map(z => z[0])); return this.pick(l.map(z => [z[0] - m + 0.02 * D + 1, z[1]]))[1] }
   combos_(p, k) {
-    const x = p.genes[k], a = this.tier(p.snap[k][1], x.a), s = p.snap[k][1], D = p.snap[k + 1][0] - p.snap[k][0], cost = this.costs(p, k), price = this.worth_ ? new Map(this.worth_.xp.map(z => [z[0], z[2]])) : cost.xp, gr = x.a === 'AGI' ? [] : this.gearFor(s, a, 0, x.u), l = []; let v0 = 0
-    a.combos.forEach((c, n) => { const r = this.at(this.ctx(s, a, n, gr), s), v = this.worth(a, r, x.u); if (!n) v0 = v; if (!(v > 0) || !(v0 > 0)) return; let w = 1; for (const z of r.neg) w += -r.iq[z] * this.price_(p, cost, r.it[z], -r.iq[z] * D); for (const [q, y] of r.xp2) w -= y * (price.get(q) || 0); const lv = Math.max(0, ...c.tabs.map(z => this.X(z[2]))) - s.xp[this.SUM], t = D * v0 / v * w + this.ulock(s, c.reqs) + (lv > 0 ? 0.5 * lv * (price.get(this.SUM) || 0) : 0); if (t < 1e16) l.push([t, n]) }); return l
+    const x = p.genes[k], s = p.snap[k][1], a = x.a === 'AGI' ? this.course : this.tier(s, x.a), D = p.snap[k + 1][0] - p.snap[k][0], l = []; if (x.a === 'AGI' && !this.lap(s)) return l; const cost = this.costs(p, k), price = this.worth_ ? new Map(this.worth_.xp.map(z => [z[0], z[2]])) : cost.xp, gr = this.gearFor(s, a, 0, x.u); let v0 = 0
+    a.combos.forEach((c, n) => { const r = this.rec(s, a, n, gr), v = this.worth(a, r, x.u); if (!n) v0 = v; if (!(v > 0) || !(v0 > 0)) return; let w = 1; for (const z of r.neg) w += -r.iq[z] * this.price_(p, cost, r.it[z], -r.iq[z] * D); for (const [q, y] of r.xp2) w -= y * (price.get(q) || 0); const lv = Math.max(0, ...c.tabs.map(z => this.X(z[2]))) - s.xp[this.SUM], t = D * v0 / v * w + this.ulock(s, c.reqs) + (lv > 0 ? 0.5 * lv * (price.get(this.SUM) || 0) : 0); if (t < 1e16) l.push([t, n]) }); return l
   }
   /* familiars, or aurora and curse, or a consumable, for the fight of block j: like combo, by what the whole block costs with each choice. [familiars, aurora, curse, consumable] */
   extras(p, j) { const l = this.extras_(p, j); return l.length ? this.lean(p, j, l) : null }
@@ -182,7 +182,7 @@ class Search extends Planner {
   }
   /* block k with what comes out best by the estimate, tried on the whole plan one after the other; then the same for all blocks like it. null = nothing better */
   tune(p, k, found = () => 0) {
-    const g = p.genes[k]; if (g.k !== 'do' || g.a === 'AGI') return null; const fight = this.act(g.a).kind === 'combat'; if (!fight && !(this.act(g.a).combos?.length > 1)) return null
+    const g = p.genes[k]; if (g.k !== 'do') return null; const fight = this.act(g.a).kind === 'combat'; if (!fight && !(this.act(g.a).combos?.length > 1)) return null
     const v = this.vars[g.c || 0], l = (fight ? this.extras_(p, k, true).map(([t, z]) => [t, this.variant(v.pr, v.pot, v.task, ...z)]) : this.combos_(p, k)).sort((a, b) => a[0] - b[0]), now = l.find(z => z[1] === (g.c || 0))
     const put = (q, i, c) => { const w = this.clone(q); w.genes[i] = { ...w.genes[i], c }; return this.repair(w, q.T - 1, i, 15) && this.score(w) < this.score(q) ? (found(q.genes, w.genes), w) : null }
     for (const [t, c] of l.slice(0, 4)) {
