@@ -1,0 +1,1669 @@
+{
+ "goal": "att30",
+ "seconds": 10307.99982172333,
+ "replay_ok": true,
+ "stages": [],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 11.089787585543059,
+   "skill": "melvorD:Thieving",
+   "action": "MAN",
+   "action_id": "melvorF:MAN",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 11.089787585543059
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "buy",
+   "start_s": 11.089787585543059,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Fishing_Rod",
+   "sell": [
+    [
+     "melvorF:Bobbys_Pocket",
+     0.0098808367411783
+    ]
+   ],
+   "ok": true,
+   "nr": 2
+  },
+  {
+   "kind": "do",
+   "start_s": 11.089787585543059,
+   "dur_s": 552.9000010000001,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Shrimp",
+   "action_id": "melvorD:Raw_Shrimp",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 5
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Shrimp",
+     "level": 23
+    }
+   ],
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 563.9897885855431,
+   "dur_s": 287.0853663658537,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Sardine",
+   "action_id": "melvorD:Raw_Sardine",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 8
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Sardine",
+     "level": 11
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "do",
+   "start_s": 851.0751549513967,
+   "dur_s": 205.78533648422626,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Blowfish",
+   "action_id": "melvorD:Raw_Blowfish",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 0.0005829596412846197
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Blowfish",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 10
+    }
+   ],
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 1056.8604914356229,
+   "dur_s": 0.01442909170671401,
+   "skill": "melvorD:Defence",
+   "action": "Chicken/Block",
+   "action_id": "combat:melvorD:Chicken:Block",
+   "variant": "eat",
+   "food": "melvorD:Whale",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 0.01442909170671401
+    }
+   ],
+   "nr": 6
+  },
+  {
+   "kind": "buy",
+   "start_s": 1056.8749205273296,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Steel_Fishing_Rod",
+   "sell": [
+    [
+     "melvorD:Raw_Shrimp",
+     75.8756938503214
+    ],
+    [
+     "melvorD:Feathers",
+     0.018200001261340745
+    ],
+    [
+     "melvorD:Raw_Sardine",
+     41.01083146810252
+    ],
+    [
+     "melvorD:Bones",
+     0.0008000000554435492
+    ],
+    [
+     "melvorD:Raw_Blowfish",
+     28.01085283650503
+    ],
+    [
+     "melvorD:Glass_Bottle",
+     5.6777794467565625
+    ],
+    [
+     "melvorD:Old_Boot",
+     5.6777794467565625
+    ],
+    [
+     "melvorD:Old_Hat",
+     5.6777794467565625
+    ],
+    [
+     "melvorD:Rope",
+     5.6777794467565625
+    ],
+    [
+     "melvorD:Rusty_Key",
+     5.6777794467565625
+    ],
+    [
+     "melvorD:Seaweed",
+     5.6777794467565625
+    ],
+    [
+     "melvorD:Shell",
+     5.6777794467565625
+    ],
+    [
+     "melvorD:Steel_Bar",
+     0.013082780644002617
+    ],
+    [
+     "melvorD:Rubber_Ducky",
+     4.96589291581438
+    ]
+   ],
+   "ok": true,
+   "nr": 7
+  },
+  {
+   "kind": "do",
+   "start_s": 1056.8749205273296,
+   "dur_s": 556.3766067981088,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Herring",
+   "action_id": "melvorD:Raw_Herring",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Fishing",
+     "level": 15
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Herring",
+     "level": 24
+    }
+   ],
+   "nr": 8
+  },
+  {
+   "kind": "buy",
+   "start_s": 1613.2515273254392,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Pickaxe",
+   "sell": [
+    [
+     "melvorD:Glass_Bottle",
+     2.5758176240653192
+    ],
+    [
+     "melvorD:Old_Boot",
+     2.5758176240653192
+    ],
+    [
+     "melvorD:Old_Hat",
+     2.5758176240653192
+    ],
+    [
+     "melvorD:Rope",
+     2.5758176240653192
+    ],
+    [
+     "melvorD:Rusty_Key",
+     2.5758176240653192
+    ],
+    [
+     "melvorD:Seaweed",
+     2.5758176240653192
+    ],
+    [
+     "melvorD:Shell",
+     2.5758176240653192
+    ],
+    [
+     "melvorD:Rubber_Ducky",
+     1.5326697543817707
+    ]
+   ],
+   "ok": true,
+   "nr": 9
+  },
+  {
+   "kind": "do",
+   "start_s": 1613.2515273254392,
+   "dur_s": 141.52136242614398,
+   "skill": "melvorD:Mining",
+   "action": "Copper_Ore",
+   "action_id": "melvorD:Copper_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 141.52136242614398
+    }
+   ],
+   "nr": 10
+  },
+  {
+   "kind": "do",
+   "start_s": 1754.772889751583,
+   "dur_s": 234.21886649564672,
+   "skill": "melvorD:Cooking",
+   "action": "Bread",
+   "action_id": "melvorD:Bread",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 4
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 10
+    }
+   ],
+   "nr": 11
+  },
+  {
+   "kind": "do",
+   "start_s": 1988.9917562472297,
+   "dur_s": 133.157449906818,
+   "skill": "melvorD:Mining",
+   "action": "Tin_Ore",
+   "action_id": "melvorD:Tin_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 133.157449906818
+    }
+   ],
+   "nr": 12
+  },
+  {
+   "kind": "do",
+   "start_s": 2122.1492061540475,
+   "dur_s": 68.41288524017361,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Bar",
+   "action_id": "melvorD:Bronze_Bar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 35.2128842401736
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 29.04005741218905
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 2
+    }
+   ],
+   "nr": 13
+  },
+  {
+   "kind": "do",
+   "start_s": 2190.562091394221,
+   "dur_s": 43.39355837991321,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Dagger",
+   "action_id": "melvorD:Bronze_Dagger",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 5
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 4
+    }
+   ],
+   "nr": 14
+  },
+  {
+   "kind": "do",
+   "start_s": 2233.9556497741346,
+   "dur_s": 12.4001005,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Gloves",
+   "action_id": "melvorD:Bronze_Gloves",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bronze_Bar"
+    }
+   ],
+   "via": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bronze_Bar"
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 6
+    }
+   ],
+   "nr": 15
+  },
+  {
+   "kind": "do",
+   "start_s": 2246.3557502741346,
+   "dur_s": 0.00025821478237522195,
+   "skill": "melvorD:Cooking",
+   "action": "Chicken",
+   "action_id": "melvorD:Chicken",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Chicken"
+    }
+   ],
+   "nr": 16
+  },
+  {
+   "kind": "do",
+   "start_s": 2246.356008488917,
+   "dur_s": 737.3885836738812,
+   "skill": "melvorD:Strength",
+   "action": "Chicken/Slash",
+   "action_id": "combat:melvorD:Chicken:Slash",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 10.568417951993524
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 3
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 4
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 5
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 6
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 11
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 8
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 9
+    }
+   ],
+   "nr": 17
+  },
+  {
+   "kind": "do",
+   "start_s": 2983.744592162798,
+   "dur_s": 220.7242739708081,
+   "skill": "melvorD:Cooking",
+   "action": "Chicken",
+   "action_id": "melvorD:Chicken",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 0.00023923444977775956
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 10
+    }
+   ],
+   "nr": 18
+  },
+  {
+   "kind": "do",
+   "start_s": 3204.4688661336063,
+   "dur_s": 22.184186990317073,
+   "skill": "melvorD:Cooking",
+   "action": "Herring",
+   "action_id": "melvorD:Herring",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 22.184186990317073
+    }
+   ],
+   "nr": 19
+  },
+  {
+   "kind": "do",
+   "start_s": 3226.653053123923,
+   "dur_s": 121.75351920554333,
+   "skill": "melvorD:Fishing",
+   "action": "Raw_Seahorse",
+   "action_id": "melvorD:Raw_Seahorse",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 16.91558788238215
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Raw_Seahorse",
+     "level": 3
+    }
+   ],
+   "nr": 20
+  },
+  {
+   "kind": "do",
+   "start_s": 3348.4065723294666,
+   "dur_s": 266.1821776952894,
+   "skill": "melvorD:Cooking",
+   "action": "Chicken",
+   "action_id": "melvorD:Chicken",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 15
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 24
+    }
+   ],
+   "nr": 21
+  },
+  {
+   "kind": "do",
+   "start_s": 3614.588750024756,
+   "dur_s": 79.59080362249888,
+   "skill": "melvorD:Cooking",
+   "action": "Seahorse",
+   "action_id": "melvorD:Seahorse",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Seahorse"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Seahorse",
+     "level": 2
+    },
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Seahorse"
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 17
+    }
+   ],
+   "nr": 22
+  },
+  {
+   "kind": "do",
+   "start_s": 3694.179553647255,
+   "dur_s": 2261.781704129362,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 20
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 3
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 4
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 12
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 5
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 6
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 8
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 9
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 13
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 11
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 12
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 13
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 14
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 14
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 15
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 16
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 15
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 17
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 18
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 16
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 19
+    }
+   ],
+   "nr": 23
+  },
+  {
+   "kind": "do",
+   "start_s": 5955.961257776617,
+   "dur_s": 219.21236249541576,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Seahorse",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 17
+    }
+   ],
+   "nr": 24
+  },
+  {
+   "kind": "do",
+   "start_s": 6175.173620272032,
+   "dur_s": 350.2325183114902,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 22
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 21
+    }
+   ],
+   "nr": 25
+  },
+  {
+   "kind": "do",
+   "start_s": 6525.406138583522,
+   "dur_s": 254.28465998239864,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Seahorse",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 18
+    }
+   ],
+   "nr": 26
+  },
+  {
+   "kind": "do",
+   "start_s": 6779.690798565921,
+   "dur_s": 435.8311550915138,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 24
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 23
+    }
+   ],
+   "nr": 27
+  },
+  {
+   "kind": "do",
+   "start_s": 7215.521953657434,
+   "dur_s": 399.0648633667091,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Seahorse",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 25
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 19
+    }
+   ],
+   "nr": 28
+  },
+  {
+   "kind": "do",
+   "start_s": 7614.586817024144,
+   "dur_s": 439.52035281018243,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 26
+    }
+   ],
+   "nr": 29
+  },
+  {
+   "kind": "do",
+   "start_s": 8054.107169834326,
+   "dur_s": 483.7912142020988,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Seahorse",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 27
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 20
+    }
+   ],
+   "nr": 30
+  },
+  {
+   "kind": "do",
+   "start_s": 8537.898384036424,
+   "dur_s": 442.60558484524876,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 21
+    }
+   ],
+   "nr": 31
+  },
+  {
+   "kind": "do",
+   "start_s": 8980.503968881672,
+   "dur_s": 91.21346011769936,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 28
+    }
+   ],
+   "nr": 32
+  },
+  {
+   "kind": "do",
+   "start_s": 9071.71742899937,
+   "dur_s": 332.5769032208434,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Seahorse",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Seahorse"
+    }
+   ],
+   "nr": 33
+  },
+  {
+   "kind": "do",
+   "start_s": 9404.294332220214,
+   "dur_s": 255.5476864669783,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 29
+    }
+   ],
+   "nr": 34
+  },
+  {
+   "kind": "do",
+   "start_s": 9659.842018687192,
+   "dur_s": 208.57106003782553,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Herring",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 22
+    }
+   ],
+   "nr": 35
+  },
+  {
+   "kind": "do",
+   "start_s": 9868.413078725018,
+   "dur_s": 192.2296452978955,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Chicken_Perfect",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Chicken_Perfect"
+    }
+   ],
+   "nr": 36
+  },
+  {
+   "kind": "do",
+   "start_s": 10060.642724022913,
+   "dur_s": 120.35294587393332,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bread"
+    }
+   ],
+   "nr": 37
+  },
+  {
+   "kind": "do",
+   "start_s": 10180.995669896847,
+   "dur_s": 69.73204594589089,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Chicken"
+    }
+   ],
+   "nr": 38
+  },
+  {
+   "kind": "do",
+   "start_s": 10250.727715842739,
+   "dur_s": 57.27210588059151,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Herring",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "nr": 39
+  }
+ ]
+}

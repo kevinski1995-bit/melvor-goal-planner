@@ -1,0 +1,25 @@
+start 16:54:15 time limit 0:30:00 latest end 17:24
+  play-out below 3.117 h: none
+  play-out below 4.676 h: none
+  play-out below 7.014 h: none
+  play-out below 10.521 h: plan 7.8090 h
+start plan 7.8090 h after 51 s
+phase plan
+  STAGE 5.0% after 0:00:10: plan 7.8090 h, proven at most 4.20% slower than the best possible
+PHASE plan {'UB_h': 7.808984126010498, 'LB_h': 7.731667451495542, 'gap': 0.009900990099009872, 'proven_h': 7.494551393509243, 'eps': 0.01, 'dominated': 0, 'rollouts': 0, 'proved': True, 'expanded': 0, 'lps': 1, 'secs': 21.203152894973755}
+phase proof
+  [63s, max 0:28:36 left] LB 7.4946 h  UB 7.8090 h  open 313  expanded 26  LPs 178  (3/s, LP 3701 ms, children 55 ms)
+  [123s, max 0:27:36 left] LB 7.4946 h  UB 7.8090 h  open 694  expanded 50  LPs 469  (4/s, LP 3434 ms, children 87 ms)
+  [183s, max 0:26:35 left] LB 7.4946 h  UB 7.8090 h  open 1048  expanded 78  LPs 802  (4/s, LP 3237 ms, children 92 ms)
+  [243s, max 0:25:35 left] LB 7.4946 h  UB 7.8090 h  open 1487  expanded 113  LPs 1149  (5/s, LP 3104 ms, children 93 ms)
+  [303s, max 0:24:35 left] LB 7.4946 h  UB 7.8090 h  open 1891  expanded 147  LPs 1502  (5/s, LP 3006 ms, children 92 ms)
+  [363s, max 0:23:35 left] LB 7.4946 h  UB 7.8090 h  open 2376  expanded 189  LPs 1876  (5/s, LP 2921 ms, children 92 ms)
+  plan 7.7458 h  LB 7.4946 h  (played on from 0.35 h)
+  [423s, max 0:22:35 left] LB 7.4946 h  UB 7.7458 h  open 2764  expanded 222  LPs 2247  (5/s, LP 2863 ms, children 90 ms)
+  [483s, max 0:21:35 left] LB 7.4946 h  UB 7.7458 h  open 3061  expanded 249  LPs 2598  (5/s, LP 2847 ms, children 89 ms)
+  [543s, max 0:20:35 left] LB 7.4946 h  UB 7.7458 h  open 3386  expanded 277  LPs 2968  (5/s, LP 2833 ms, children 82 ms)
+  [604s, max 0:19:34 left] LB 7.4946 h  UB 7.7458 h  open 3692  expanded 300  LPs 3338  (6/s, LP 2819 ms, children 77 ms)
+  plan 7.7410 h  LB 7.4946 h  (played on from 0.84 h)
+  [664s, max 0:18:34 left] LB 7.4946 h  UB 7.7410 h  open 4001  expanded 328  LPs 3734  (6/s, LP 2789 ms, children 73 ms)
+  plan 7.7401 h  LB 7.4946 h  (played on from 5.91 h)
+  [724s, max 0:17:34 left] LB 7.4946 h  UB 7.7401 h  open 4456  expanded 368  LPs 4102  (6/s, LP 2777 ms, children 73 ms)

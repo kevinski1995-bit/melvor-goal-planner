@@ -15,7 +15,8 @@ from goals import *
 from goals import _purchase
 patch_actions(ACTIONS2)
 AM=altmagic_columns(ACTIONS2)
-CAT=[a for a in ACTIONS2 if a.kind!='altmagic']+AM
+import fights
+CAT=[a for a in ACTIONS2 if a.kind!='altmagic']+AM+fights.FIGHTS
 ACT1={}
 for a in CAT: ACT1.setdefault(a.id,a)
 # relevant global boosts per action (precomputed)
@@ -62,6 +63,7 @@ def base_reqs(a):
         r.append((('own','agi:'+a.id),1))
         r+=GLOBAL.get('agi:'+a.id,{}).get('reqs',[])
     if a.level>1: r.append((('xp',a.skill),X(a.level)))
+    if 'req_area' in a.extra: r+=a.extra['req_area']
     if 'req_mxp' in a.extra: r.append((('mxp',a.id),a.extra['req_mxp']))
     if 'req_marks' in a.extra: r.append((('marks',a.extra['req_marks'][0]),1))
     return r
@@ -169,6 +171,21 @@ def combat_set(Lc,caps,st,tag,minlvl=None):
         out.append(Col(fake,kind+('+prayer' if pr else '')+(f' pre-{tag[1].split(":")[1]}' if tag else ''),None,r,list(arq),extra=tag))
     return out
 COMBAT_ACT={}
+def _openable():
+    """chests, sacks and presents whose contents sell for at least as much as they do: opening takes no time, so they are
+    opened as soon as they are found. {item: contents}. The others (bird nests) stay stock that is sold."""
+    o={}
+    for c in CONV:
+        i,=c['in'] if len(c['in'])==1 else (None,)
+        if i and c['id'].startswith('open:') and c['out'] and not c['gp'] and i not in c['out'] and sum(q*sells(x) for x,q in c['out'].items())>=sells(i): o[i]=c['out']
+    for _ in range(3): o={i:_flat(z,o) for i,z in o.items()}         # chests in chests
+    return o
+def _flat(z,o):
+    d={}
+    for i,q in z.items():
+        for x,y in (o[i].items() if i in o else ((i,1),)): d[x]=d.get(x,0)+q*y
+    return d
+OPEN=_openable()
 def finish_rates(a,r,ext,p):
     """side products, junk/special fish, gems, potion-charge use, npc uniques, pet chance"""
     r=dict(r); r['items']=dict(r['items']); r['xp2']=dict(r['xp2'])
@@ -227,6 +244,11 @@ def finish_rates(a,r,ext,p):
         r['items'][p['item']]=r['items'].get(p['item'],0)-r['aps']/ch
     if a.kind=='thieving' and 'npc_unique' in a.extra:
         i,q=a.extra['npc_unique']; r['items'][i]=r['items'].get(i,0)+r['aps']*q*(100+99)/100/a.extra['perception']/100
+    for k,sc,v in ext:
+        if k[0]=='@': addi(k[5:],-r['aps'])           # a charge of the worn gloves
+    for i in [i for i,q in r['items'].items() if q>0 and i in OPEN]:       # chests are opened at once
+        q=r['items'].pop(i)
+        for o,x in OPEN[i].items(): r['items'][o]=r['items'].get(o,0)+q*x
     r['pet']=pet_rate(a,r)
     return r
 RCACHE={}
@@ -318,7 +340,7 @@ def build(req,st,node):
         r['passive']=(a.extra['cat'],Ip/1000)
         cols.append(Col(a,'passive',None,r,rq,kind='passive'))
     # farming cycles: per recipe x compost
-    for rc in SK['melvorD:Farming']['recipes']:
+    for rc in SK['melvorD:Farming']['recipes'] if FARMING else []:
         rid=fid(rc['id'],rc['_ns']); catid=rc['categoryID']; cat=FARM_CAT[catid.split(':')[1]]
         fake=Action(id=rid,skill='melvorD:Farming',name=rc['id'],level=rc['level'],base_ms=rc['baseInterval'],mint='actual',xp=rc['baseExperience'],kind='farming',extra={'cat':catid})
         rq=[(('xp','melvorD:Farming'),X(rc['level']))] if rc['level']>1 else []
@@ -403,7 +425,7 @@ def solve(req,st=None,node=None,UB=None):
     def row(d,b,l=None): R.append(d); rhs.append(b); LBL.append(l)
     shopv={si['id']:V(('shop',si)) for si in SHOPITEM if allowed(si['req'],caps,st)}
     convv={c['id']:V(('conv',c)) for c in CONV}
-    items=set(req.items)
+    items=set(req.items)|set(INFLOW)
     for c in cols: items|=set(c.r['items'])
     for c in CONV: items|=set(c['in'])|set(c['out'])
     for si in SHOPITEM: items|=set(si['items'])
@@ -468,9 +490,15 @@ def solve(req,st=None,node=None,UB=None):
         for v,j,ii in anyv:
             if ii==i: d[v]=-1.0   # each cast consumes 1 item (v = number of casts)
         if i in svar: d[svar[i]]=-1
+        if INFLOW.get(i):                     # background inflow for every second played
+            for j,c in enumerate(cols):
+                if c.kind=='act': d[j]=d.get(j,0)+INFLOW[i]
         if d: row(d,req.items.get(i,0)-st.items.get(i,0),('item',i))
     # GP
     d={j:c.r['gp'] for j,c in enumerate(cols) if c.r.get('gp')}
+    if INFLOW_GP:
+        for j,c in enumerate(cols):
+            if c.kind=='act': d[j]=d.get(j,0)+INFLOW_GP
     for i,v in svar.items(): d[v]=sells(i)
     for sid,v in shopv.items(): d[v]=-shopd[sid]['gp']
     for cid,v in convv.items():
@@ -566,6 +594,10 @@ def solve(req,st=None,node=None,UB=None):
                 FUND_CACHE[key]=fo['LB_h'] if fo['status']==0 else INF
             if FUND_CACHE[key]>out['LB_h']: out['LB_h']=FUND_CACHE[key]; out['fundcut']=k[1]
     x=res.x; out['x']=x; out['var']=var; out['cols']=cols
+    red=cost-A.T@res.ineqlin.marginals; rc=out['redc']={}      # smallest reduced cost per action (see search.kid_bound)
+    for j,c in enumerate(cols):
+        if c.kind=='act' and red[j]<rc.get(id(c.a),INF): rc[id(c.a)]=float(red[j])
+    out['redc']={i:rc[id(a)] for i,a in enumerate(CAT) if id(a) in rc}
     mg=res.ineqlin.marginals; out['duals']={l:-mg[i] for i,l in enumerate(LBL) if l is not None and abs(mg[i])>1e-12}
     use={}
     for j,c in enumerate(cols):

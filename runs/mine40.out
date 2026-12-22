@@ -1,0 +1,44 @@
+start 04:06:25 time limit 1:00:00 latest end 05:06
+  play-out below 1.757 h: none after 69 s
+  play-out plan 1.9084 h (limit 9.21 h) after 80 s
+  play-out below 1.908 h: none after 147 s
+  play-out below 1.885 h: none after 148 s
+  play-out below 1.840 h: none after 153 s
+  play-out below 1.863 h: none after 153 s
+start plan 1.9084 h after 164 s
+phase plan
+  [66s, max 0:28:54 left] LB 1.6743 h  UB 1.9084 h  open 78  expanded 4  LPs 22  (0/s, LP 4789 ms, children 993 ms)
+  [126s, max 0:27:54 left] LB 1.6770 h  UB 1.9084 h  open 173  expanded 10  LPs 73  (1/s, LP 3583 ms, children 1048 ms)
+  [187s, max 0:26:53 left] LB 1.6787 h  UB 1.9084 h  open 278  expanded 17  LPs 113  (1/s, LP 3527 ms, children 1145 ms)
+  [247s, max 0:25:52 left] LB 1.6798 h  UB 1.9084 h  open 323  expanded 20  LPs 148  (1/s, LP 3783 ms, children 1216 ms)
+  [308s, max 0:24:52 left] LB 1.6802 h  UB 1.9084 h  open 410  expanded 27  LPs 199  (1/s, LP 3551 ms, children 1187 ms)
+  [369s, max 0:23:51 left] LB 1.6804 h  UB 1.9084 h  open 447  expanded 30  LPs 245  (1/s, LP 3499 ms, children 1188 ms)
+  [429s, max 0:22:51 left] LB 1.6808 h  UB 1.9084 h  open 509  expanded 34  LPs 283  (1/s, LP 3523 ms, children 1226 ms)
+  [489s, max 0:21:50 left] LB 1.6816 h  UB 1.9084 h  open 564  expanded 39  LPs 315  (1/s, LP 3625 ms, children 1273 ms)
+  [549s, max 0:20:50 left] LB 1.6819 h  UB 1.9084 h  open 642  expanded 47  LPs 360  (1/s, LP 3617 ms, children 1236 ms)
+  [610s, max 0:19:50 left] LB 1.6821 h  UB 1.9084 h  open 720  expanded 52  LPs 405  (1/s, LP 3588 ms, children 1239 ms)
+  [671s, max 0:18:49 left] LB 1.6824 h  UB 1.9084 h  open 769  expanded 57  LPs 444  (1/s, LP 3591 ms, children 1217 ms)
+  [731s, max 0:17:49 left] LB 1.6826 h  UB 1.9084 h  open 831  expanded 61  LPs 487  (1/s, LP 3614 ms, children 1216 ms)
+  [791s, max 0:16:49 left] LB 1.6828 h  UB 1.9084 h  open 911  expanded 68  LPs 539  (1/s, LP 3567 ms, children 1201 ms)
+  [851s, max 0:15:48 left] LB 1.6830 h  UB 1.9084 h  open 1046  expanded 76  LPs 587  (1/s, LP 3521 ms, children 1176 ms)
+  [912s, max 0:14:48 left] LB 1.6833 h  UB 1.9084 h  open 1099  expanded 81  LPs 627  (1/s, LP 3506 ms, children 1186 ms)
+  [972s, max 0:13:47 left] LB 1.6834 h  UB 1.9084 h  open 1221  expanded 90  LPs 685  (1/s, LP 3473 ms, children 1153 ms)
+  [1033s, max 0:12:47 left] LB 1.6835 h  UB 1.9084 h  open 1317  expanded 98  LPs 735  (1/s, LP 3447 ms, children 1144 ms)
+  [1093s, max 0:11:46 left] LB 1.6838 h  UB 1.9084 h  open 1462  expanded 106  LPs 806  (1/s, LP 3350 ms, children 1098 ms)
+  [1153s, max 0:10:46 left] LB 1.6838 h  UB 1.9084 h  open 1531  expanded 113  LPs 904  (1/s, LP 3163 ms, children 1018 ms)
+  [1214s, max 0:09:45 left] LB 1.6839 h  UB 1.9084 h  open 1609  expanded 118  LPs 943  (1/s, LP 3197 ms, children 1035 ms)
+  [1275s, max 0:08:44 left] LB 1.6841 h  UB 1.9084 h  open 1693  expanded 124  LPs 989  (1/s, LP 3196 ms, children 1046 ms)
+  [1335s, max 0:07:44 left] LB 1.6842 h  UB 1.9084 h  open 1772  expanded 131  LPs 1040  (1/s, LP 3179 ms, children 1042 ms)
+  [1396s, max 0:06:44 left] LB 1.6843 h  UB 1.9084 h  open 1810  expanded 134  LPs 1077  (1/s, LP 3196 ms, children 1065 ms)
+  [1456s, max 0:05:43 left] LB 1.6843 h  UB 1.9084 h  open 1898  expanded 142  LPs 1127  (1/s, LP 3199 ms, children 1064 ms)
+  [1516s, max 0:04:43 left] LB 1.6845 h  UB 1.9084 h  open 1937  expanded 146  LPs 1155  (1/s, LP 3245 ms, children 1072 ms)
+  [1576s, max 0:03:43 left] LB 1.6846 h  UB 1.9084 h  open 2010  expanded 150  LPs 1192  (1/s, LP 3281 ms, children 1084 ms)
+  [1637s, max 0:02:42 left] LB 1.6847 h  UB 1.9084 h  open 2045  expanded 153  LPs 1228  (1/s, LP 3308 ms, children 1102 ms)
+  [1698s, max 0:01:42 left] LB 1.6848 h  UB 1.9084 h  open 2098  expanded 157  LPs 1279  (1/s, LP 3309 ms, children 1099 ms)
+  [1758s, max 0:00:42 left] LB 1.6848 h  UB 1.9084 h  open 2135  expanded 160  LPs 1323  (1/s, LP 3320 ms, children 1085 ms)
+BLOCKS 9 replay ok
+PHASE plan {'UB_h': 1.908358270526293, 'LB_h': 1.68478280197849, 'gap': 0.11715591982953198, 'proven_h': 1.6729267710096718, 'root_h': 1.6729267710096718, 'eps': 0.05, 'dominated': 0, 'rollouts': 78, 'proved': False, 'expanded': 165, 'lps': 1360, 'secs': 1828.8913111686707}
+phase proof
+  [67s, max 0:28:22 left] LB 1.6752 h  UB 1.9084 h  open 52  expanded 7  LPs 22  (0/s, LP 6139 ms, children 333 ms)
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-voonodc0', '/mp-7m544m5l', '/mp-69btcv8n', '/mp-gh6sd6sn', '/mp-k76bb9zm'}
+  warnings.warn(

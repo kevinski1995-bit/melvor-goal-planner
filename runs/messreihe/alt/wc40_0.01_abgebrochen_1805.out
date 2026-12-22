@@ -1,0 +1,22 @@
+start 17:55:11 time limit 0:30:00 latest end 18:25
+  play-out below 0.527 h: none
+  play-out below 0.791 h: none
+  play-out below 1.187 h: none
+  play-out below 1.780 h: none
+  play-out below 2.670 h: plan 1.9880 h
+  play-out plan 1.9879 h
+start plan 1.9879 h after 53 s
+phase plan
+  STAGE 5.0% after 0:00:09: plan 1.9879 h, proven at most 1.51% slower than the best possible (start bound alone 1.51%)
+  STAGE 2.0% after 0:00:09: plan 1.9879 h, proven at most 1.51% slower than the best possible (start bound alone 1.51%)
+  plan 1.9879 h  LB 1.9588 h  (played on from 0.00 h)
+PHASE plan {'UB_h': 1.987858575307394, 'LB_h': 1.9681768072350436, 'gap': 0.009900990099009896, 'proven_h': 1.9582929801841218, 'root_h': 1.9582929801841218, 'eps': 0.01, 'dominated': 0, 'rollouts': 13, 'proved': True, 'expanded': 151, 'lps': 254, 'secs': 47.08001112937927}
+phase proof
+  plan 1.9879 h  LB 1.9588 h  (played on from 0.00 h)
+  [63s, max 0:28:10 left] LB 1.9592 h  UB 1.9879 h  open 1187  expanded 212  LPs 494  (8/s, LP 1397 ms, children 31 ms)
+  [123s, max 0:27:10 left] LB 1.9592 h  UB 1.9879 h  open 3155  expanded 567  LPs 1237  (10/s, LP 1320 ms, children 31 ms)
+  [183s, max 0:26:10 left] LB 1.9595 h  UB 1.9879 h  open 4872  expanded 883  LPs 1981  (11/s, LP 1299 ms, children 31 ms)
+  [243s, max 0:25:10 left] LB 1.9596 h  UB 1.9879 h  open 6258  expanded 1149  LPs 2572  (11/s, LP 1363 ms, children 34 ms)
+  [303s, max 0:24:09 left] LB 1.9598 h  UB 1.9879 h  open 7242  expanded 1329  LPs 3007  (10/s, LP 1478 ms, children 37 ms)
+  [363s, max 0:23:09 left] LB 1.9598 h  UB 1.9879 h  open 8238  expanded 1519  LPs 3452  (10/s, LP 1560 ms, children 39 ms)
+  [423s, max 0:22:09 left] LB 1.9599 h  UB 1.9879 h  open 9331  expanded 1718  LPs 3893  (9/s, LP 1625 ms, children 41 ms)

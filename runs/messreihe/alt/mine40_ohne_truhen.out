@@ -1,0 +1,148 @@
+start 20:26:36 time limit 0:05:00 latest end 20:31
+  play-out below 1.758 h: none after 31 s
+  play-out plan 1.9084 h (limit 2.00 h) after 47 s
+  play-out below 1.611 h: none after 99 s
+  play-out below 1.588 h: none after 99 s
+  play-out below 1.496 h: none after 99 s
+  play-out below 1.656 h: none after 100 s
+  play-out below 1.473 h: none after 100 s
+  play-out below 1.634 h: none after 100 s
+  play-out below 1.542 h: none after 100 s
+  play-out below 1.725 h: none after 100 s
+  play-out below 1.840 h: none after 100 s
+  play-out below 1.565 h: none after 100 s
+  play-out below 1.519 h: none after 100 s
+  play-out below 1.863 h: none after 101 s
+  play-out below 1.679 h: none after 101 s
+  play-out below 1.702 h: none after 101 s
+  play-out below 1.771 h: none after 101 s
+  play-out below 1.748 h: none after 101 s
+  play-out below 1.817 h: none after 103 s
+  play-out below 1.794 h: none after 103 s
+  play-out below 1.885 h: none after 108 s
+  play-out below 1.908 h: none after 111 s
+start plan 1.9084 h after 124 s
+phase plan
+PHASE plan {'UB_h': 1.9083582705262925, 'LB_h': 1.8174840671678976, 'gap': 0.04761904761904767, 'proven_h': 1.6729267710096725, 'root_h': 1.6729267710096725, 'eps': 0.05, 'dominated': 0, 'rollouts': 0, 'proved': True, 'expanded': 0, 'lps': 1, 'secs': 17.922749042510986}
+phase proof
+  [64s, max 0:03:38 left] LB 1.6773 h  UB 1.9084 h  open 402  expanded 45  LPs 269  (4/s, LP 2143 ms, children 72 ms)
+  [124s, max 0:02:37 left] LB 1.6779 h  UB 1.9084 h  open 1103  expanded 118  LPs 713  (6/s, LP 2172 ms, children 80 ms)
+  [184s, max 0:01:37 left] LB 1.6782 h  UB 1.9084 h  open 1770  expanded 193  LPs 1125  (6/s, LP 2228 ms, children 85 ms)
+  [244s, max 0:00:37 left] LB 1.6784 h  UB 1.9084 h  open 2353  expanded 257  LPs 1541  (6/s, LP 2232 ms, children 89 ms)
+PHASE proof {'UB_h': 1.9083582705262925, 'LB_h': 1.678490449728366, 'gap': 0.12045317923166131, 'proven_h': 1.678490449728366, 'root_h': 1.6729267710096725, 'eps': 0.05, 'dominated': 0, 'rollouts': 88, 'proved': False, 'expanded': 300, 'lps': 1805, 'secs': 292.7519624233246}
+RESULT {'UB_h': 1.9083582705262925, 'LB_h': 1.678490449728366, 'gap': 0.12045317923166131, 'proven_h': 1.678490449728366, 'root_h': 1.6729267710096725, 'eps': 0.05, 'dominated': 0, 'rollouts': 88, 'proved': False, 'expanded': 300, 'lps': 1805, 'secs': 292.7519624233246}
+(0.0, 'do', 'melvorD:Copper_Ore ', 32.974911394265234)
+(32.974911394265234, 'do', 'melvorD:Copper_Ore ', 32.97491039426524)
+(65.94982178853047, 'do', 'melvorD:Copper_Ore ', 98.92473118279572)
+(164.87455297132618, 'buy', 'shop:melvorD:Iron_Pickaxe')
+(164.87455297132618, 'do', 'melvorD:Copper_Ore ', 23.044759108821435)
+(187.91931208014762, 'do', 'melvorD:Copper_Ore ', 8.255447342741393)
+(196.174759422889, 'do', 'melvorD:Copper_Ore ', 30.555385463229445)
+(226.73014488611844, 'do', 'melvorD:Copper_Ore ', 63.11847283232577)
+(289.8486177184442, 'do', 'melvorD:Copper_Ore ', 74.56559096937497)
+(364.41420868781915, 'do', 'melvorD:Copper_Ore ', 60.3043028935945)
+(424.7185115814137, 'do', 'melvorD:Copper_Ore ', 52.606355772861136)
+(477.32486735427483, 'do', 'melvorD:Copper_Ore ', 48.16607836305418)
+(525.490945717329, 'do', 'melvorD:Copper_Ore ', 44.68304591245037)
+(570.1739916297794, 'do', 'melvorD:Copper_Ore ', 12.51655987231447)
+(582.6905515020939, 'do', 'melvorD:Copper_Ore ', 30.575184448514594)
+(613.2657359506085, 'do', 'melvorD:Copper_Ore ', 41.83597516961082)
+(655.1017111202193, 'do', 'melvorD:Copper_Ore ', 41.222553124913595)
+(696.3242642451329, 'do', 'melvorD:Copper_Ore ', 41.25411594504051)
+(737.5783801901734, 'do', 'melvorD:Copper_Ore ', 41.43047365384168)
+(779.0088538440151, 'do', 'melvorD:Copper_Ore ', 41.87121051782417)
+(820.8800643618392, 'do', 'melvorD:Copper_Ore ', 42.94163866500871)
+(863.8217030268479, 'do', 'melvorD:Copper_Ore ', 43.984406176796824)
+(907.8061092036447, 'do', 'melvorD:Copper_Ore ', 45.25074071696962)
+(953.0568499206144, 'do', 'melvorD:Copper_Ore ', 46.92947323654241)
+(999.9863231571568, 'do', 'melvorD:Copper_Ore ', 48.73186640920853)
+(1048.7181895663653, 'do', 'melvorD:Copper_Ore ', 50.84206016710076)
+(1099.560249733466, 'do', 'melvorD:Copper_Ore ', 43.06321533009787)
+(1142.6234650635638, 'do', 'melvorD:Iron_Ore ', 121.57755876398649)
+(1264.2010238275502, 'buy', 'shop:melvorD:Steel_Pickaxe')
+(1264.2010238275502, 'do', 'melvorD:Iron_Ore ', 24.497428743636416)
+(1288.6984525711866, 'do', 'melvorD:Iron_Ore ', 24.49742870500234)
+(1313.195881276189, 'do', 'melvorD:Iron_Ore ', 48.77518416195812)
+(1361.9710654381472, 'do', 'melvorD:Iron_Ore ', 120.27330261942453)
+(1482.2443680575718, 'do', 'melvorD:Iron_Ore ', 87.32729701773059)
+(1569.5716650753025, 'do', 'melvorD:Iron_Ore ', 69.93281065032632)
+(1639.5044757256287, 'do', 'melvorD:Iron_Ore ', 60.41934013747641)
+(1699.9238158631051, 'do', 'melvorD:Iron_Ore ', 42.74757192165928)
+(1742.6713877847644, 'do', 'melvorD:Iron_Ore ', 12.082791010950329)
+(1754.7541787957148, 'do', 'melvorD:Iron_Ore ', 50.45942303720859)
+(1805.2136018329234, 'do', 'melvorD:Iron_Ore ', 48.31368743862981)
+(1853.5272892715532, 'do', 'melvorD:Iron_Ore ', 46.603912838194034)
+(1900.1312021097472, 'do', 'melvorD:Iron_Ore ', 45.6546079951422)
+(1945.7858101048894, 'do', 'melvorD:Iron_Ore ', 45.45056707471394)
+(1991.2363771796033, 'do', 'melvorD:Iron_Ore ', 45.42843580803351)
+(2036.6648129876369, 'do', 'melvorD:Iron_Ore ', 45.71363369729328)
+(2082.37844668493, 'do', 'melvorD:Iron_Ore ', 46.697594702698595)
+(2129.0760413876287, 'do', 'melvorD:Iron_Ore ', 47.65888660512888)
+(2176.7349279927575, 'do', 'melvorD:Iron_Ore ', 48.86825758175995)
+(2225.6031855745173, 'do', 'melvorD:Iron_Ore ', 50.526028982141646)
+(2276.129214556659, 'do', 'melvorD:Iron_Ore ', 52.31795975610126)
+(2328.44717431276, 'do', 'melvorD:Iron_Ore ', 54.4400391924842)
+(2382.8872135052443, 'do', 'melvorD:Iron_Ore ', 56.73450917686391)
+(2439.621722682108, 'do', 'melvorD:Iron_Ore ', 59.46873847653423)
+(2499.0904611586425, 'do', 'melvorD:Iron_Ore ', 62.20404342712394)
+(2561.2945045857664, 'do', 'melvorD:Iron_Ore ', 65.47304876466625)
+(2626.7675533504325, 'do', 'melvorD:Iron_Ore ', 69.03330581941165)
+(2695.800859169844, 'do', 'melvorD:Iron_Ore ', 72.84652721114767)
+(2768.6473863809915, 'do', 'melvorD:Iron_Ore ', 76.95846074128283)
+(2845.6058471222746, 'do', 'melvorD:Iron_Ore ', 81.63130403727587)
+(2927.23715115955, 'do', 'melvorD:Iron_Ore ', 86.58453400580174)
+(3013.821685165352, 'do', 'melvorD:Iron_Ore ', 91.993661357918)
+(3105.81534652327, 'do', 'melvorD:Iron_Ore ', 97.87576372709073)
+(3203.6911102503605, 'do', 'melvorD:Iron_Ore ', 104.30974326406967)
+(3308.00085351443, 'do', 'melvorD:Iron_Ore ', 111.23961219091267)
+(3419.240465705343, 'do', 'melvorD:Iron_Ore ', 118.79686738537687)
+(3538.03733309072, 'do', 'melvorD:Iron_Ore ', 126.9799773407939)
+(3665.017310431514, 'do', 'melvorD:Iron_Ore ', 40.21245649389067)
+(3705.229766925405, 'do', 'melvorD:Silver_Ore ', 220.08808073533933)
+(3925.317847660744, 'do', 'melvorD:Silver_Ore ', 127.61074065350957)
+(4052.928588314254, 'do', 'melvorD:Silver_Ore ', 94.3507034007524)
+(4147.279291715006, 'do', 'melvorD:Silver_Ore ', 75.961525562877)
+(4223.240817277883, 'do', 'melvorD:Silver_Ore ', 11.279571357347473)
+(4234.52038863523, 'buy', 'shop:melvorD:Black_Pickaxe')
+(4234.52038863523, 'do', 'melvorD:Silver_Ore ', 6.849894335623792)
+(4241.370282970854, 'do', 'melvorD:Silver_Ore ', 6.849894291754756)
+(4248.220177262609, 'do', 'melvorD:Silver_Ore ', 41.8314090722104)
+(4290.051586334819, 'do', 'melvorD:Silver_Ore ', 60.68532285947458)
+(4350.736909194294, 'do', 'melvorD:Silver_Ore ', 55.65883130693642)
+(4406.39574050123, 'do', 'melvorD:Silver_Ore ', 53.09829179566655)
+(4459.494032296896, 'do', 'melvorD:Silver_Ore ', 51.032124992585004)
+(4510.526157289481, 'do', 'melvorD:Silver_Ore ', 49.814931257555436)
+(4560.341088547036, 'do', 'melvorD:Silver_Ore ', 49.42361942992736)
+(4609.764707976963, 'do', 'melvorD:Silver_Ore ', 49.24023748715405)
+(4659.004945464118, 'do', 'melvorD:Silver_Ore ', 49.39861191658634)
+(4708.403557380704, 'do', 'melvorD:Silver_Ore ', 50.31743536702559)
+(4758.72099274773, 'do', 'melvorD:Silver_Ore ', 51.215092898930095)
+(4809.93608564666, 'do', 'melvorD:Silver_Ore ', 52.3819784631062)
+(4862.318064109766, 'do', 'melvorD:Silver_Ore ', 54.030310511710596)
+(4916.348374621477, 'do', 'melvorD:Silver_Ore ', 55.821561988367534)
+(4972.169936609845, 'do', 'melvorD:Silver_Ore ', 57.96363749978068)
+(5030.133574109625, 'do', 'melvorD:Silver_Ore ', 60.28695959028166)
+(5090.4205336999075, 'do', 'melvorD:Silver_Ore ', 14.752737860075623)
+(5105.173271559983, 'do', 'melvorD:Silver_Ore ', 48.3215793066446)
+(5153.4948508666275, 'do', 'melvorD:Silver_Ore ', 65.85903857961016)
+(5219.353889446238, 'do', 'melvorD:Silver_Ore ', 69.20445747087807)
+(5288.558346917116, 'do', 'melvorD:Silver_Ore ', 72.73470653535776)
+(5361.293053452473, 'do', 'melvorD:Silver_Ore ', 1.0)
+(5362.293053452473, 'do', 'melvorD:Silver_Ore ', 9.151151286620717)
+(5371.444204739094, 'do', 'melvorD:Silver_Ore ', 66.76754255114267)
+(5438.211747290236, 'do', 'melvorD:Silver_Ore ', 80.97911912752133)
+(5519.190866417758, 'do', 'melvorD:Silver_Ore ', 85.78014394066734)
+(5604.971010358426, 'do', 'melvorD:Silver_Ore ', 90.86830251116632)
+(5695.839312869592, 'do', 'melvorD:Silver_Ore ', 5.0787610896446225)
+(5700.918073959237, 'do', 'melvorD:Silver_Ore ', 91.34826228279117)
+(5792.266336242028, 'do', 'melvorD:Silver_Ore ', 102.47305436360266)
+(5894.73939060563, 'do', 'melvorD:Silver_Ore ', 109.08782643985086)
+(6003.827217045481, 'do', 'melvorD:Silver_Ore ', 116.21160085890729)
+(6120.038817904388, 'do', 'melvorD:Silver_Ore ', 123.98065454781889)
+(6244.019472452207, 'do', 'melvorD:Silver_Ore ', 132.3921175508587)
+(6376.411590003066, 'do', 'melvorD:Silver_Ore ', 141.5608917134395)
+(6517.972481716505, 'do', 'melvorD:Silver_Ore ', 151.4168252442269)
+(6669.389306960732, 'do', 'melvorD:Silver_Ore ', 162.22963473958882)
+(6831.618941700321, 'do', 'melvorD:Silver_Ore ', 38.47083219433232)
+BLOCKS 9 replay ok
+exit 0 

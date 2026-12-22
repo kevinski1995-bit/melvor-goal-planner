@@ -1,7 +1,7 @@
 """Generic expected-value rate model + simulator state. One code path for every skill:
 rates are derived from the catalog entry and a modifier query, exactly like the game's
 getActionModifierQuery()/modifiers.getValue()."""
-import math
+import math, bisect
 from data import *
 SK_ID=lambda n:'melvorD:'+n
 def parse_mods(md):
@@ -11,6 +11,36 @@ def parse_mods(md):
         else:
             for e in v: out.append((k,{x:y for x,y in e.items() if x!='value'},e['value']))
     return out
+# ---- settings.json (optional, next to README.md; path from MELVOR_SETTINGS if set)
+#   {"farming": false, "inflow_per_hour": {"gp": 0, "items": {"melvorD:Garum_Herb": 0}}}
+# Farming and Township run in the background (user rule): nothing of them is planned, what they deliver is a constant
+# inflow. farming: true brings back the old farming columns of bound3 / the greedy planner.
+def _settings():
+    f=os.environ.get('MELVOR_SETTINGS') or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'settings.json')
+    if not os.path.exists(f): return {}
+    with open(f,encoding='utf8') as h: return json.load(h)
+SETTINGS=_settings(); FARMING=bool(SETTINGS.get('farming',False)); _in=SETTINGS.get('inflow_per_hour') or {}
+INFLOW={i:q/3600 for i,q in (_in.get('items') or {}).items() if q}; INFLOW_GP=(_in.get('gp') or 0)/3600      # per second
+_bad=[i for i in INFLOW if i not in ITEMS]+[i for i,q in list(INFLOW.items())+[('gp',INFLOW_GP)] if q<0]
+if _bad: raise ValueError(f'settings.json: unknown item or negative inflow: {_bad}')
+def _unlimited():
+    """items that never run out ("unlimited_items" in settings.json: a list, or "herbs" = every herb Farming grows, the default;
+    [] switches it off). No action needs them as an input any more, so there is no stock of them to sell either; what
+    is found on the way (Thieving) is ordinary loot."""
+    u=SETTINGS.get('unlimited_items','herbs'); H=[r['productId'] for r in SK['melvorD:Farming']['recipes'] if r['categoryID']=='melvorD:Herb']
+    u=set(H) if u=='herbs' else {x for i in u for x in (H if i=='herbs' else [i])}
+    bad=[i for i in u if i not in ITEMS]
+    if bad: raise ValueError(f'settings.json: unknown item in unlimited_items: {bad}')
+    return u
+UNLIMITED=_unlimited()
+for _a in ACTIONS:
+    if any(i in UNLIMITED for i in _a.inputs): _a.inputs={i:q for i,q in _a.inputs.items() if i not in UNLIMITED}
+def net(r):
+    """rates of an action plus the background inflow (the action's own dict stays untouched)"""
+    if not INFLOW and not INFLOW_GP: return r
+    r=dict(r); r['items']=dict(r['items']); r['gp']=(r.get('gp',0) or 0)+INFLOW_GP
+    for i,q in INFLOW.items(): r['items'][i]=r['items'].get(i,0)+q
+    return r
 # ---- mastery level / pool bonuses from data, per skill
 MLB={}; MPB={}
 NM.setdefault('melvorD:Farming',len(SK['melvorD:Farming']['recipes']))
@@ -27,7 +57,12 @@ def match(scope,a,cat=None):
     if 'realmID' in scope and scope['realmID']!='melvorD:Melvor': return False
     if 'currencyID' in scope and scope['currencyID']!='melvorD:GP': return False
     return True
+_MM={}; _PM={}                 # memo: the lists are read only
 def mastery_mods(a,mlev):
+    k=(a.skill,a.id,a.name,mlev); z=_MM.get(k)
+    if z is None: z=_MM[k]=_mastery_mods(a,mlev)
+    return z
+def _mastery_mods(a,mlev):
     out=[]
     for b in MLB[a.skill]:
         if b.get('filter') and not a.name.endswith(b['filter']): continue
@@ -38,6 +73,10 @@ def mastery_mods(a,mlev):
             sc=dict(sc); sc.pop('actionID',None); out.append((k,sc,v*n))
     return out
 def pool_mods(s,pct):
+    k=(s,sum(pct>=b['percent'] for b in MPB[s])); z=_PM.get(k)
+    if z is None: z=_PM[k]=_pool_mods(s,pct)
+    return z
+def _pool_mods(s,pct):
     out=[]
     for b in MPB[s]:
         if b.get('realm','melvorD:Melvor')!='melvorD:Melvor': continue
@@ -59,8 +98,14 @@ class State:
             if hasattr(s,k): v=getattr(s,k); setattr(n,k,v.copy() if hasattr(v,'copy') else v)
         return n
 def poolcap(s): return NM[s]*500000
-def unlocked(st,s): return sum(1 for a in mastery_actions(s) if a.level<=st.lvl(s))
-def total_mlvl(st,s): return sum(st.mlvl(a) for a in mastery_actions(s))
+_ML={}
+def _mlist(s):
+    if s not in _ML: l=mastery_actions(s); _ML[s]=(sorted(a.level for a in l),[a.id for a in l],__import__('collections').Counter(a.id for a in l))
+    return _ML[s]
+def unlocked(st,s): return bisect.bisect_right(_mlist(s)[0],st.lvl(s))
+def total_mlvl(st,s):
+    _,l,c=_mlist(s)                            # everything untouched is level 1
+    return len(l)+sum((level(x)-1)*c[i] for i,x in st.mxp.items() if i in c)
 
 def modsum(mods,a,key):
     return sum(v for k,sc,v in mods if k==key and match(sc,a))
@@ -96,8 +141,13 @@ def rates(a,st,optimistic=False,mlev=None,extra=(),tablets=()):
     """expected per-second rates for doing action a in state st, with extra modifier
     sources (potion, tablets, synergy, astrology, agility, equipment ...).
     optimistic=True gives a valid UPPER bound on every rate (used by the lower bound)."""
+    if a.kind=='combat':
+        import fights; return fights.rates(a,st,optimistic,extra)
     mods,ml=active_mods(st,a,optimistic,mlev); mods=mods+list(extra)
-    S=lambda k: modsum(mods,a,k)
+    sums={}                                      # every key once, instead of a pass over all modifiers per key
+    for k,sc,v in mods:
+        if not sc or match(sc,a): sums[k]=sums.get(k,0)+v
+    S=lambda k: sums.get(k,0)
     pct=S('skillInterval')+(S('summoningSynergy_Octopus_Leprechaun') if a.id=='melvorF:FISHERMAN' else 0); flat=S('flatSkillInterval')
     I=r50(a.base_ms*(1+pct/100)+flat)
     dbl=min(100,max(0,S('skillItemDoublingChance')+S('globalItemDoublingChance')))
@@ -108,7 +158,7 @@ def rates(a,st,optimistic=False,mlev=None,extra=(),tablets=()):
     succ=1.0; cycle=I
     if a.kind=='cooking': succ=min(1,(70+S('successfulCookChance'))/(100+S('cookingSuccessCap')))
     if a.kind=='thieving':
-        stealth=(99 if optimistic else st.lvl(a.skill))+S('thievingStealth')
+        stealth=(getattr(st,'lcap',{}).get(a.skill,99) if optimistic else st.lvl(a.skill))+S('thievingStealth')
         succ=min(1,(100+stealth)/(100+a.extra['perception']))
         cycle=I+(1-succ)*3000*(1+S('thievingStunInterval')/100)
     if a.kind=='mining':
@@ -194,7 +244,7 @@ def rates(a,st,optimistic=False,mlev=None,extra=(),tablets=()):
     if a.mastery:
         mi=I if a.mint=='actual' else a.mint
         s=a.skill; N=NM[s]
-        if optimistic: U=N; Tc_over=1.0
+        if optimistic: U,Tc_over=getattr(st,'mcap',{}).get(s,(N,1.0))      # mcap: reachable unlocks / mastery share (reach.py)
         else: U=unlocked(st,s); Tc_over=total_mlvl(st,s)/(99*N)
         base=(U*Tc_over+ml*N/10)*(mi/1000)/2
         m=aps*base*(1+mxm/100)

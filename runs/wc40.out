@@ -1,0 +1,25 @@
+start 18:25:22 time limit 0:15:00 latest end 18:40
+  play-out below 0.527 h: none
+  play-out below 0.791 h: none
+  play-out below 1.187 h: none
+  play-out below 1.780 h: none
+  play-out below 2.670 h: plan 1.9880 h
+  play-out plan 1.9879 h
+start plan 1.9879 h after 65 s
+phase plan
+  STAGE 5.0% after 0:00:10: plan 1.9879 h, proven at most 1.51% slower than the best possible (start bound alone 1.51%)
+  STAGE 2.0% after 0:00:10: plan 1.9879 h, proven at most 1.51% slower than the best possible (start bound alone 1.51%)
+  plan 1.9879 h  LB 1.9588 h  (played on from 0.00 h)
+  plan 1.9879 h  LB 1.9622 h  (played on from 0.09 h)
+PHASE plan {'UB_h': 1.9878585751989866, 'LB_h': 1.9681768071277093, 'gap': 0.009900990099009965, 'proven_h': 1.9582929801838447, 'root_h': 1.9582929801838447, 'eps': 0.01, 'dominated': 0, 'rollouts': 11, 'proved': True, 'expanded': 149, 'lps': 247, 'secs': 60.87789964675903}
+phase proof
+  plan 1.9879 h  LB 1.9588 h  (played on from 0.00 h)
+  [63s, max 0:12:56 left] LB 1.9592 h  UB 1.9879 h  open 698  expanded 126  LPs 312  (5/s, LP 2150 ms, children 61 ms)
+  [123s, max 0:11:56 left] LB 1.9592 h  UB 1.9879 h  open 1628  expanded 291  LPs 686  (6/s, LP 2345 ms, children 70 ms)
+  [183s, max 0:10:55 left] LB 1.9592 h  UB 1.9879 h  open 2528  expanded 456  LPs 1037  (6/s, LP 2461 ms, children 75 ms)
+  [243s, max 0:09:55 left] LB 1.9593 h  UB 1.9879 h  open 3548  expanded 638  LPs 1392  (6/s, LP 2509 ms, children 77 ms)
+  [303s, max 0:08:55 left] LB 1.9595 h  UB 1.9879 h  open 4317  expanded 786  LPs 1748  (6/s, LP 2532 ms, children 79 ms)
+  [363s, max 0:07:55 left] LB 1.9595 h  UB 1.9879 h  open 5141  expanded 933  LPs 2086  (6/s, LP 2566 ms, children 81 ms)
+  [423s, max 0:06:55 left] LB 1.9596 h  UB 1.9879 h  open 5938  expanded 1094  LPs 2439  (6/s, LP 2582 ms, children 81 ms)
+  [484s, max 0:05:55 left] LB 1.9597 h  UB 1.9879 h  open 6751  expanded 1241  LPs 2778  (6/s, LP 2604 ms, children 82 ms)
+  [544s, max 0:04:55 left] LB 1.9598 h  UB 1.9879 h  open 7596  expanded 1401  LPs 3148  (6/s, LP 2598 ms, children 82 ms)

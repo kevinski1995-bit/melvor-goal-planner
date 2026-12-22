@@ -1,7 +1,7 @@
 """Generic game-data layer: loads Melvor base-game data (1.3.1, no DLC) and compiles a
 uniform ACTION CATALOG. Every skill action becomes the same structure, so the planner
 never needs skill-specific code paths beyond this compiler."""
-import json, math
+import bisect, json, math
 from collections import defaultdict
 import os
 G=os.environ.get('MELVOR_DATA') or (os.path.join(os.path.dirname(os.path.abspath(__file__)),'gamedata') if os.path.isdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'gamedata')) else '/home/user/game/')
@@ -32,9 +32,7 @@ def xp_table(n=121):
 XPT=xp_table()
 def X(L): return XPT[L-1]
 def level(x,cap=99):
-    lo=1
-    while lo<cap and x>=XPT[lo]: lo+=1
-    return lo
+    return max(1,min(cap,bisect.bisect_right(XPT,x)))
 def sells(i): it=ITEMS.get(i,{}); return it.get('sellsFor',{}).get('price',0) if isinstance(it.get('sellsFor'),dict) else it.get('sellsFor',0) or 0
 
 class Action:
@@ -61,7 +59,7 @@ def compile_actions():
             mint='actual',xp=f['baseExperience']*(fc+sc)+jc,outputs={f['productId']:fc},kind='gather',extra={'area':a['id'],'fc':fc,'jc':jc,'sc':sc,'bxp':f['baseExperience']}))
     for r in SK[S('Mining')]['rockData']:
         A.append(Action(id=fid(r['id'],r['_ns']),skill=S('Mining'),name=r['id'],level=r['level'],base_ms=3000,mint='actual',
-            xp=r['baseExperience'],outputs={r['productId']:r.get('baseQuantity',1)},kind='mining',extra={'respawn':r['baseRespawnInterval']}))
+            xp=r['baseExperience'],outputs={r['productId']:r.get('baseQuantity',1)},kind='mining',extra={'respawn':r['baseRespawnInterval'],'cat':r.get('category')}))
     for l in SK[S('Firemaking')]['logs']:
         A.append(Action(id=fid(l['id'],l['_ns']),skill=S('Firemaking'),name=l['id'],level=l['level'],base_ms=l['baseInterval'],
             mint=0.6*l['baseInterval'],xp=l['baseExperience'],inputs={l['logID']:1},outputs={'melvorD:Coal_Ore':0.4},kind='artisan',

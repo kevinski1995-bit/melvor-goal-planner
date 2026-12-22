@@ -1,0 +1,276 @@
+{
+ "goal": "herb20",
+ "seconds": 875.4667927435742,
+ "replay_ok": true,
+ "stages": [
+  [
+   0.05,
+   7.0,
+   0.24318522020654837,
+   0.23160497162528418,
+   0.23160497162528418
+  ]
+ ],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 155.200001,
+   "skill": "melvorD:Herblore",
+   "action": "Bird_Nest_Potion",
+   "action_id": "melvorF:Bird_Nest_Potion",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 5
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:Bird_Nest_Potion",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Bird_Nest_Potion",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Bird_Nest_Potion",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Bird_Nest_Potion",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Bird_Nest_Potion",
+     "level": 5
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "do",
+   "start_s": 155.200001,
+   "dur_s": 191.500000375,
+   "skill": "melvorD:Herblore",
+   "action": "Melee_Accuracy_Potion",
+   "action_id": "melvorF:Melee_Accuracy_Potion",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 10
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 22.400000500000008
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 6
+    },
+    {
+     "type": "funds",
+     "gp": 250
+    },
+    {
+     "type": "funds",
+     "gp": 250
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 7
+    }
+   ],
+   "nr": 2
+  },
+  {
+   "kind": "do",
+   "start_s": 346.700001375,
+   "dur_s": 251.87126785250953,
+   "skill": "melvorD:Herblore",
+   "action": "Melee_Evasion_Potion",
+   "action_id": "melvorF:Melee_Evasion_Potion",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 15
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 11
+    }
+   ],
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 598.5712692275094,
+   "dur_s": 158.52052339106453,
+   "skill": "melvorD:Herblore",
+   "action": "Ranged_Assistance_Potion",
+   "action_id": "melvorF:Ranged_Assistance_Potion",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 18
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:Ranged_Assistance_Potion",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Ranged_Assistance_Potion",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Ranged_Assistance_Potion",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Ranged_Assistance_Potion",
+     "level": 5
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "do",
+   "start_s": 757.091792618574,
+   "dur_s": 118.37500012499999,
+   "skill": "melvorD:Herblore",
+   "action": "Hinder_Potion",
+   "action_id": "melvorF:Hinder_Potion",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:Hinder_Potion",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Hinder_Potion",
+     "level": 3
+    }
+   ],
+   "nr": 5
+  }
+ ]
+}

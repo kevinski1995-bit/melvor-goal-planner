@@ -1,0 +1,19 @@
+start 15:39:00 time limit 0:30:00 latest end 16:09
+planner UB 9.61422459211242
+phase plan
+  [63s, max 0:13:57 left] LB 6.3722 h  UB 9.6142 h  open 734  expanded 549  LPs 846  (13/s, LP 1048 ms, children 8 ms)
+  [123s, max 0:12:57 left] LB 6.3730 h  UB 9.6142 h  open 2403  expanded 1193  LPs 2079  (17/s, LP 999 ms, children 9 ms)
+  [183s, max 0:11:57 left] LB 6.3730 h  UB 9.6142 h  open 4297  expanded 1595  LPs 3285  (18/s, LP 992 ms, children 11 ms)
+  [243s, max 0:10:57 left] LB 6.3730 h  UB 9.6142 h  open 6436  expanded 2014  LPs 4551  (19/s, LP 976 ms, children 11 ms)
+  [303s, max 0:09:57 left] LB 6.3730 h  UB 9.6142 h  open 8892  expanded 2401  LPs 5796  (19/s, LP 969 ms, children 12 ms)
+  [363s, max 0:08:57 left] LB 6.3730 h  UB 9.6142 h  open 11160  expanded 2782  LPs 7122  (20/s, LP 954 ms, children 13 ms)
+  [423s, max 0:07:57 left] LB 6.3730 h  UB 9.6142 h  open 13565  expanded 3176  LPs 8465  (20/s, LP 941 ms, children 14 ms)
+  [483s, max 0:06:56 left] LB 6.3730 h  UB 9.6142 h  open 16256  expanded 3595  LPs 9823  (20/s, LP 931 ms, children 14 ms)
+  [543s, max 0:05:56 left] LB 6.3730 h  UB 9.6142 h  open 18838  expanded 4045  LPs 11182  (21/s, LP 923 ms, children 14 ms)
+  [603s, max 0:04:56 left] LB 6.3730 h  UB 9.6142 h  open 21460  expanded 4467  LPs 12549  (21/s, LP 916 ms, children 15 ms)
+  [663s, max 0:03:56 left] LB 6.3730 h  UB 9.6142 h  open 23970  expanded 4896  LPs 13886  (21/s, LP 912 ms, children 15 ms)
+  [723s, max 0:02:56 left] LB 6.3730 h  UB 9.6142 h  open 26653  expanded 5336  LPs 15184  (21/s, LP 912 ms, children 15 ms)
+  [783s, max 0:01:56 left] LB 6.3730 h  UB 9.6142 h  open 29183  expanded 5758  LPs 16511  (21/s, LP 910 ms, children 15 ms)
+  [843s, max 0:00:56 left] LB 6.3730 h  UB 9.6142 h  open 31699  expanded 6182  LPs 17813  (21/s, LP 909 ms, children 15 ms)
+PHASE plan {'UB_h': 9.61422459211242, 'LB_h': 6.372992862762675, 'gap': 0.337128771883369, 'proven_h': 6.350096289279138, 'eps': 0.05, 'dominated': 9, 'proved': False, 'expanded': 6570, 'lps': 19066, 'secs': 903.8509471416473}
+phase proof

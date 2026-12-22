@@ -1,0 +1,768 @@
+{
+ "goal": "fire30",
+ "seconds": 2149.42110241887,
+ "replay_ok": true,
+ "stages": [],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 54.54545554545455,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 54.54545554545455
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "do",
+   "start_s": 54.54545554545455,
+   "dur_s": 16.57515566472759,
+   "skill": "melvorD:Firemaking",
+   "action": "Normal_Logs",
+   "action_id": "melvorD:Normal_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 100
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 13.698630885844748
+    },
+    {
+     "type": "funds",
+     "gp": 100
+    }
+   ],
+   "nr": 2
+  },
+  {
+   "kind": "buy",
+   "start_s": 71.12061121018213,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Axe",
+   "sell": [
+    [
+     "melvorD:Bird_Nest",
+     0.09090909257575758
+    ],
+    [
+     "melvorD:Coal_Ore",
+     1.3986013547296037
+    ]
+   ],
+   "ok": true,
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 71.12061121018213,
+   "dur_s": 136.46929642176076,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 49.526014602693834
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "do",
+   "start_s": 207.5899076319429,
+   "dur_s": 104.89852954579872,
+   "skill": "melvorD:Firemaking",
+   "action": "Normal_Logs",
+   "action_id": "melvorD:Normal_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Firemaking",
+     "level": 10
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 18.1116061187278
+    },
+    {
+     "type": "time",
+     "seconds": 2.4810419340722976
+    },
+    {
+     "type": "funds",
+     "gp": 250
+    }
+   ],
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 312.4884371777416,
+   "dur_s": 140.60252181005745,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Woodcutting",
+     "level": 10
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 6
+  },
+  {
+   "kind": "do",
+   "start_s": 453.09095898779907,
+   "dur_s": 56.30073942419761,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 56.30073942419761
+    }
+   ],
+   "nr": 7
+  },
+  {
+   "kind": "do",
+   "start_s": 509.3916984119967,
+   "dur_s": 109.32631549122809,
+   "skill": "melvorD:Firemaking",
+   "action": "Normal_Logs",
+   "action_id": "melvorD:Normal_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Normal_Logs"
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 8
+  },
+  {
+   "kind": "do",
+   "start_s": 618.7180139032247,
+   "dur_s": 29.63196811799874,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Firemaking",
+     "level": 15
+    }
+   ],
+   "nr": 9
+  },
+  {
+   "kind": "buy",
+   "start_s": 648.3499820212234,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Steel_Axe",
+   "sell": [
+    [
+     "melvorD:Bird_Nest",
+     0.5601708294736253
+    ],
+    [
+     "melvorD:Coal_Ore",
+     42.61078536032547
+    ]
+   ],
+   "ok": true,
+   "nr": 10
+  },
+  {
+   "kind": "do",
+   "start_s": 648.3499820212234,
+   "dur_s": 86.94328181906694,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 11
+  },
+  {
+   "kind": "do",
+   "start_s": 735.2932638402903,
+   "dur_s": 48.30182323281497,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "nr": 12
+  },
+  {
+   "kind": "do",
+   "start_s": 783.5950870731052,
+   "dur_s": 86.94328181906694,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 13
+  },
+  {
+   "kind": "do",
+   "start_s": 870.5383688921721,
+   "dur_s": 48.30182323281497,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "nr": 14
+  },
+  {
+   "kind": "do",
+   "start_s": 918.8401921249871,
+   "dur_s": 86.94328181906694,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 15
+  },
+  {
+   "kind": "do",
+   "start_s": 1005.783473944054,
+   "dur_s": 48.30182323281497,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "nr": 16
+  },
+  {
+   "kind": "do",
+   "start_s": 1054.085297176869,
+   "dur_s": 86.94328181906694,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 17
+  },
+  {
+   "kind": "do",
+   "start_s": 1141.028578995936,
+   "dur_s": 48.30182323281497,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "nr": 18
+  },
+  {
+   "kind": "do",
+   "start_s": 1189.330402228751,
+   "dur_s": 86.94328181906694,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 19
+  },
+  {
+   "kind": "do",
+   "start_s": 1276.2736840478178,
+   "dur_s": 48.30182323281497,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "nr": 20
+  },
+  {
+   "kind": "do",
+   "start_s": 1324.5755072806328,
+   "dur_s": 86.94328181906694,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 21
+  },
+  {
+   "kind": "do",
+   "start_s": 1411.5187890996997,
+   "dur_s": 48.30182323281497,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Firemaking",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Oak_Logs",
+     "level": 2
+    }
+   ],
+   "nr": 22
+  },
+  {
+   "kind": "do",
+   "start_s": 1459.8206123325147,
+   "dur_s": 86.94328181906694,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 23
+  },
+  {
+   "kind": "do",
+   "start_s": 1546.7638941515816,
+   "dur_s": 48.30182323281497,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "nr": 24
+  },
+  {
+   "kind": "do",
+   "start_s": 1595.0657173843965,
+   "dur_s": 60.50263050826698,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Oak",
+     "level": 10
+    }
+   ],
+   "nr": 25
+  },
+  {
+   "kind": "do",
+   "start_s": 1655.5683478926635,
+   "dur_s": 33.61257250459277,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "nr": 26
+  },
+  {
+   "kind": "do",
+   "start_s": 1689.1809203972562,
+   "dur_s": 73.39685430376144,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Woodcutting",
+     "level": 20
+    }
+   ],
+   "nr": 27
+  },
+  {
+   "kind": "do",
+   "start_s": 1762.5777747010177,
+   "dur_s": 42.81483167719418,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "nr": 28
+  },
+  {
+   "kind": "do",
+   "start_s": 1805.392606378212,
+   "dur_s": 86.94328181906694,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 86.94328181906694
+    }
+   ],
+   "nr": 29
+  },
+  {
+   "kind": "do",
+   "start_s": 1892.3358881972788,
+   "dur_s": 50.71691439445571,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Oak_Logs",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Oak_Logs",
+     "level": 3
+    },
+    {
+     "type": "time",
+     "seconds": 14.411645697813544
+    },
+    {
+     "type": "time",
+     "seconds": 9.870990203981641
+    }
+   ],
+   "nr": 30
+  },
+  {
+   "kind": "do",
+   "start_s": 1943.0528025917345,
+   "dur_s": 10.3650205702979,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 2500
+    }
+   ],
+   "nr": 31
+  },
+  {
+   "kind": "do",
+   "start_s": 1953.4178231620324,
+   "dur_s": 6.046261999340443,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Oak_Logs"
+    }
+   ],
+   "nr": 32
+  },
+  {
+   "kind": "buy",
+   "start_s": 1959.4640851613729,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Black_Axe",
+   "sell": [
+    [
+     "melvorD:Bird_Nest",
+     1.1664038332428637
+    ],
+    [
+     "melvorD:Coal_Ore",
+     102.33767568995313
+    ],
+    [
+     "melvorF:Ash",
+     146.3470624050082
+    ],
+    [
+     "melvorF:Stardust",
+     2.9633562367566006
+    ]
+   ],
+   "ok": true,
+   "nr": 33
+  },
+  {
+   "kind": "do",
+   "start_s": 1959.4640851613729,
+   "dur_s": 118.05130228163826,
+   "skill": "melvorD:Woodcutting",
+   "action": "Oak",
+   "action_id": "melvorD:Oak",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 72.85714285714286
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 45.194159424495396
+    }
+   ],
+   "nr": 34
+  },
+  {
+   "kind": "do",
+   "start_s": 2077.515387443011,
+   "dur_s": 71.90571497585871,
+   "skill": "melvorD:Firemaking",
+   "action": "Oak_Logs",
+   "action_id": "melvorD:Oak_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "nr": 35
+  }
+ ]
+}

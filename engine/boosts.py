@@ -8,7 +8,7 @@
 import json
 from combos import *
 D0=json.load(open(G+'melvorDemo.json'))['data']; F0=json.load(open(G+'melvorFull.json'))['data']
-GEAR_SLOTS=['Helmet','Body','Legs','Boots','Gloves','Cape','Amulet','Ring','Weapon','Shield']
+GEAR_SLOTS=['Helmet','Platebody','Platelegs','Boots','Gloves','Cape','Amulet','Ring','Weapon','Shield','Enhancement1','Enhancement2','Enhancement3']
 def _gear():
     g=[]
     for iid,it in ITEMS.items():
@@ -19,7 +19,7 @@ def _gear():
         for u in it.get('equipRequirements',[]):
             if u['type']=='SkillLevel': reqs.append((('xp',u['skillID']),X(u['level'])))
             else: reqs.append((('unsupported',u['type']),1))
-        g.append({'item':iid,'slot':vs[0],'mods':mods,'reqs':reqs+[(('item',iid),1)],'charges':it.get('charges'),
+        g.append({'item':iid,'slot':'EnhancementS' if len(vs)==3 else vs[0],'mods':mods,'reqs':reqs+[(('item',iid),1)],'charges':it.get('charges'),
                   'consumes':{'melvorD:'+c['type'][:-6] for c in it.get('consumesChargesOn',[]) if c.get('type','').endswith('Action')}})
     return g
 GEAR=_gear()

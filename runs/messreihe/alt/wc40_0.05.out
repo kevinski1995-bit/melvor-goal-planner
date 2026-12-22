@@ -1,0 +1,42 @@
+start 16:16:21 time limit 0:30:00 latest end 16:46
+  play-out below 0.527 h: none
+  play-out below 0.791 h: none
+  play-out below 1.187 h: none
+  play-out below 1.780 h: none
+  play-out below 2.670 h: plan 1.9886 h
+start plan 1.9886 h after 24 s
+phase plan
+  STAGE 5.0% after 0:00:05: plan 1.9886 h, proven at most 5.00% slower than the best possible
+PHASE plan {'UB_h': 1.9885606110482714, 'LB_h': 1.8938672486174013, 'gap': 0.047619047619047714, 'proven_h': 1.8938672486174013, 'eps': 0.05, 'dominated': 0, 'rollouts': 0, 'proved': True, 'expanded': 0, 'lps': 1, 'secs': 9.807746648788452}
+RESULT {'UB_h': 1.9885606110482714, 'LB_h': 1.8938672486174013, 'gap': 0.047619047619047714, 'proven_h': 1.8938672486174013, 'eps': 0.05, 'dominated': 0, 'rollouts': 0, 'proved': True, 'expanded': 0, 'lps': 1, 'secs': 9.807746648788452}
+(0.0, 'do', 'melvorD:Normal ', 54.54545554545455)
+(54.54545554545455, 'buy', 'shop:melvorD:Iron_Axe')
+(54.54545554545455, 'do', 'melvorD:Normal ', 103.63636368636364)
+(158.1818192318182, 'do', 'melvorD:Normal ', 155.45454545454544)
+(313.63636468636366, 'do', 'melvorD:Normal ', 17.98090909090908)
+(331.61727377727277, 'do', 'melvorD:Oak ', 271.71407453086425)
+(603.331348308137, 'buy', 'shop:melvorD:Steel_Axe')
+(603.331348308137, 'do', 'melvorD:Oak ', 53.33333338596492)
+(656.6646816941019, 'do', 'melvorD:Oak ', 79.99999999999999)
+(736.6646816941019, 'do', 'melvorD:Oak ', 405.0933330058478)
+(1141.7580146999496, 'do', 'melvorD:Oak ', 111.96528141377293)
+(1253.7232961137227, 'do', 'melvorD:Oak ', 658.5506218453656)
+(1912.2739179590883, 'buy', 'shop:melvorD:Black_Axe')
+(1912.2739179590883, 'do', 'melvorD:Oak ', 36.61053586636907)
+(1948.8844538254573, 'do', 'melvorD:Willow ', 8.907048055777137)
+(1957.7915018812344, 'do', 'melvorD:Willow ', 54.255319148936174)
+(2012.0468210301706, 'do', 'melvorD:Willow ', 900)
+(2912.0468210301706, 'do', 'melvorD:Willow ', 103.39445112483176)
+(3015.4412721550025, 'do', 'melvorD:Willow ', 136.2442121175875)
+(3151.6854842725897, 'do', 'melvorD:Willow ', 726.8280445774539)
+(3878.5135288500437, 'do', 'melvorD:Willow ', 883.8709251231398)
+(4762.384453973184, 'do', 'melvorD:Teak ', 434.4136756900818)
+(5196.798129663265, 'buy', 'shop:melvorD:Mithril_Axe')
+(5196.798129663265, 'do', 'melvorD:Teak ', 22.068965576064837)
+(5218.86709523933, 'do', 'melvorD:Teak ', 33.103448275862064)
+(5251.970543515193, 'do', 'melvorD:Teak ', 417.7479000378674)
+(5669.71844355306, 'do', 'melvorD:Teak ', 713.747071486339)
+(6383.465515039399, 'do', 'melvorD:Teak ', 613.600764230681)
+(6997.0662792700805, 'do', 'melvorD:Teak ', 161.75192050369742)
+BLOCKS 12 replay ok
+exit 0 

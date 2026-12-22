@@ -1,0 +1,122 @@
+start 20:19:14 time limit 0:05:00 latest end 20:24
+  play-out below 1.123 h: none after 33 s
+  play-out below 1.280 h: none after 34 s
+  play-out below 1.459 h: none after 42 s
+  play-out plan 1.3115 h (limit 1.66 h) after 50 s
+  play-out below 1.028 h: none after 102 s
+  play-out below 1.013 h: none after 102 s
+  play-out below 1.044 h: none after 102 s
+  play-out below 1.138 h: none after 102 s
+  play-out below 1.280 h: none after 102 s
+  play-out below 1.091 h: none after 102 s
+  play-out below 1.075 h: none after 102 s
+  play-out below 1.123 h: none after 102 s
+  play-out below 1.060 h: none after 102 s
+  play-out below 1.107 h: none after 102 s
+  play-out below 1.312 h: none after 102 s
+  play-out below 1.170 h: none after 106 s
+  play-out below 1.186 h: none after 106 s
+  play-out below 1.154 h: none after 107 s
+  play-out below 1.217 h: none after 108 s
+  play-out below 1.264 h: none after 108 s
+  play-out below 1.233 h: none after 108 s
+  play-out below 1.201 h: none after 109 s
+  play-out below 1.249 h: none after 109 s
+  play-out below 1.296 h: none after 113 s
+start plan 1.3115 h after 126 s
+phase plan
+  [64s, max 0:01:25 left] LB 1.0808 h  UB 1.3115 h  open 449  expanded 42  LPs 255  (4/s, LP 2365 ms, children 60 ms)
+  [125s, max 0:00:25 left] LB 1.0813 h  UB 1.3115 h  open 1274  expanded 115  LPs 676  (5/s, LP 2327 ms, children 57 ms)
+PHASE plan {'UB_h': 1.3115357651383293, 'LB_h': 1.0814963471257768, 'gap': 0.17539698430434333, 'proven_h': 1.0779834276827258, 'root_h': 1.0779834276827258, 'eps': 0.05, 'dominated': 0, 'rollouts': 54, 'proved': False, 'expanded': 142, 'lps': 838, 'secs': 169.5840802192688}
+phase proof
+  [64s, max 0:01:05 left] LB 1.0810 h  UB 1.3115 h  open 621  expanded 72  LPs 276  (4/s, LP 2044 ms, children 47 ms)
+  [125s, max 0:00:05 left] LB 1.0817 h  UB 1.3115 h  open 1634  expanded 184  LPs 707  (6/s, LP 2249 ms, children 58 ms)
+PHASE proof {'UB_h': 1.3115357651383293, 'LB_h': 1.0816884564815354, 'gap': 0.175250507661567, 'proven_h': 1.0816884564815354, 'root_h': 1.0779834276827258, 'eps': 0.05, 'dominated': 0, 'rollouts': 51, 'proved': False, 'expanded': 193, 'lps': 747, 'secs': 144.37223720550537}
+RESULT {'UB_h': 1.3115357651383293, 'LB_h': 1.0816884564815354, 'gap': 0.175250507661567, 'proven_h': 1.0816884564815354, 'root_h': 1.0779834276827258, 'eps': 0.05, 'dominated': 0, 'rollouts': 51, 'proved': False, 'expanded': 193, 'lps': 747, 'secs': 144.37223720550537}
+(0.0, 'do', 'melvorF:MAN ', 5.54489429277153)
+(5.54489429277153, 'do', 'melvorF:MAN ', 5.54489329277153)
+(11.08978758554306, 'do', 'melvorF:MAN ', 16.63467987831459)
+(27.72446746385765, 'do', 'melvorF:MAN ', 81.08957563746037)
+(108.81404310131802, 'do', 'melvorF:MAN ', 45.84922644916601)
+(154.66326955048402, 'do', 'melvorF:MAN ', 13.695534572529182)
+(168.3588041230132, 'do', 'melvorF:MAN ', 44.27737176282367)
+(212.63617588583685, 'do', 'melvorF:MAN ', 36.36066849531126)
+(248.9968443811481, 'do', 'melvorF:MAN ', 32.10933517070254)
+(281.10617955185063, 'do', 'melvorF:MAN ', 29.6878316982048)
+(310.7940112500554, 'do', 'melvorF:MAN ', 5.151853648303931)
+(315.94586489835933, 'do', 'melvorF:MAN ', 22.53285733425599)
+(338.4787222326153, 'do', 'melvorF:MAN ', 26.850339290297637)
+(365.329061522913, 'do', 'melvorF:MAN ', 26.19855030698221)
+(391.5276118298952, 'do', 'melvorF:MAN ', 25.917083366924558)
+(417.44469519681974, 'do', 'melvorF:MAN ', 26.017845990996907)
+(443.46254118781667, 'do', 'melvorF:MAN ', 26.191834133625118)
+(469.65437532144176, 'do', 'melvorF:MAN ', 12.905354415238675)
+(482.5597297366805, 'do', 'melvorF:MAN ', 13.56088029923738)
+(496.1206100359179, 'do', 'melvorF:MAN ', 27.127457203526312)
+(523.2480672394441, 'do', 'melvorF:MAN ', 27.809552342692957)
+(551.0576195821371, 'do', 'melvorF:MAN ', 28.62310750175157)
+(579.6807270838887, 'do', 'melvorF:MAN ', 29.688275809898713)
+(609.3690028937874, 'do', 'melvorF:MAN ', 30.82270377530169)
+(640.1917066690891, 'do', 'melvorF:MAN ', 10.35255921827334)
+(650.5442658873624, 'do', 'melvorF:MAN ', 21.716920970165916)
+(672.2611868575283, 'do', 'melvorF:MAN ', 33.44315892053608)
+(705.7043457780644, 'do', 'melvorF:MAN ', 35.10298546582383)
+(740.8073312438883, 'do', 'melvorF:MAN ', 36.75547667981651)
+(777.5628079237048, 'do', 'melvorF:MAN ', 38.7151543285731)
+(816.2779622522779, 'do', 'melvorF:MAN ', 7.184368166088244)
+(823.4623304183662, 'do', 'melvorF:MAN ', 33.53861935420194)
+(857.0009497725681, 'do', 'melvorF:MAN ', 22.932224351147767)
+(879.9331741237158, 'do', 'melvorF:MAN ', 6.861325903087997)
+(886.7945000268038, 'do', 'melvorF:MAN ', 13.16062099651296)
+(899.9551210233168, 'do', 'melvorF:MAN ', 45.376512820546225)
+(945.3316338438631, 'do', 'melvorF:MAN ', 48.11909287236816)
+(993.4507267162312, 'do', 'melvorF:MAN ', 11.094687934758014)
+(1004.5454146509892, 'do', 'melvorF:MAN ', 39.78121996237877)
+(1044.326634613368, 'do', 'melvorF:MAN ', 53.97788422835334)
+(1098.3045188417213, 'do', 'melvorF:MAN ', 57.38230602144952)
+(1155.6868248631708, 'do', 'melvorF:MAN ', 37.046189712650104)
+(1192.733014575821, 'do', 'melvorF:MAN ', 23.955668891097613)
+(1216.6886834669185, 'do', 'melvorF:MAN ', 64.82863707140442)
+(1281.517320538323, 'do', 'melvorF:MAN ', 69.14572952602471)
+(1350.6630500643478, 'do', 'melvorF:MAN ', 42.26991620863133)
+(1392.932966272979, 'do', 'melvorF:MAN ', 31.4230273317017)
+(1424.3559936046806, 'do', 'melvorF:MAN ', 78.58790950553849)
+(1502.943903110219, 'do', 'melvorF:MAN ', 83.99770262375472)
+(1586.9416057339738, 'do', 'melvorF:MAN ', 17.80234047554168)
+(1604.7439462095156, 'do', 'melvorF:MAN ', 71.85177249989322)
+(1676.5957187094089, 'do', 'melvorF:MAN ', 95.94460304526041)
+(1772.5403217546693, 'do', 'melvorF:MAN ', 57.30182671138011)
+(1829.8421484660494, 'do', 'melvorF:MAN ', 45.33099128073088)
+(1875.1731397467802, 'do', 'melvorF:MAN ', 109.81378045907572)
+(1984.986920205856, 'do', 'melvorF:MAN ', 85.99526915162065)
+(2070.9821893574767, 'do', 'melvorF:MAN ', 31.72909332349114)
+(2102.711282680968, 'do', 'melvorF:MAN ', 125.9955262015176)
+(2228.706808882486, 'do', 'melvorF:MAN ', 99.6286848354166)
+(2328.3354937179024, 'do', 'melvorF:MAN ', 35.5850949574141)
+(2363.9205886753166, 'do', 'melvorF:MAN ', 144.94677497145025)
+(2508.867363646767, 'do', 'melvorF:MAN ', 94.26242908448185)
+(2603.129792731249, 'do', 'melvorF:MAN ', 61.33200069986127)
+(2664.46179343111, 'do', 'melvorF:MAN ', 167.01279943163365)
+(2831.4745928627435, 'do', 'melvorF:MAN ', 67.9830275620666)
+(2899.45762042481, 'do', 'melvorF:MAN ', 68.89297815513879)
+(2968.3505985799484, 'do', 'melvorF:MAN ', 16.151466299315107)
+(2984.5020648792633, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 26.307905368383384)
+(3010.8099702476466, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 192.82344003366765)
+(3203.6334102813144, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 13.712396472176765)
+(3217.345806753491, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 193.18771303528774)
+(3410.533519788779, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 139.36797937458914)
+(3549.901499163368, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 85.94971337203607)
+(3635.851212535404, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 239.4839888311534)
+(3875.3352013665576, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 2.7315905455416516)
+(3878.0667919120992, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 12.236083039767946)
+(3890.302874951867, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 7.070840422548362)
+(3897.3737153744155, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 239.4839888311534)
+(4136.857704205569, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 1.365158382065565)
+(4138.222862587634, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 132.62653805234623)
+(4270.849400639981, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 147.23536696425748)
+(4418.084767604238, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 239.4839888311534)
+(4657.568756435391, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 16.37925494012659)
+(4673.948011375518, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 45.30556992818292)
+(4719.253581303701, 'do', 'melvorF:MAN  +melvorF:Jeweled_Necklace', 2.2751731942845947)
+BLOCKS 3 replay ok
+exit 0 

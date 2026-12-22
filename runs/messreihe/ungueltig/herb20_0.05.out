@@ -1,0 +1,43 @@
+start 20:53:12 time limit 0:05:00 latest end 20:58
+  play-out plan 0.2432 h (limit 2.36 h) after 34 s
+start plan 0.2432 h after 43 s
+phase plan
+  STAGE 5.0% after 0:00:06: plan 0.2432 h, proven at most 5.00% slower than the best possible (start bound alone 5.00%)
+PHASE plan {'UB_h': 0.24318522020654837, 'LB_h': 0.23160497162528418, 'gap': 0.04761904761904763, 'proven_h': 0.23160497162528418, 'root_h': 0.23160497162528418, 'eps': 0.05, 'dominated': 0, 'rollouts': 0, 'proved': True, 'expanded': 0, 'lps': 1, 'secs': 12.487778902053833}
+RESULT {'UB_h': 0.24318522020654837, 'LB_h': 0.23160497162528418, 'gap': 0.04761904761904763, 'proven_h': 0.23160497162528418, 'root_h': 0.23160497162528418, 'eps': 0.05, 'dominated': 0, 'rollouts': 0, 'proved': True, 'expanded': 0, 'lps': 1, 'secs': 12.487778902053833}
+(0.0, 'do', 'melvorF:Bird_Nest_Potion ', 64.87959041966049)
+(64.87959041966049, 'do', 'melvorF:Bird_Nest_Potion ', 35.12041058033951)
+(100.000001, 'do', 'melvorF:Bird_Nest_Potion ', 1.0)
+(101.000001, 'do', 'melvorF:Bird_Nest_Potion ', 26.303862951837132)
+(127.30386395183713, 'do', 'melvorF:Bird_Nest_Potion ', 21.94046931438838)
+(149.2443332662255, 'do', 'melvorF:Bird_Nest_Potion ', 5.955667733774479)
+(155.200001, 'do', 'melvorF:Melee_Accuracy_Potion ', 22.400000500000008)
+(177.6000015, 'do', 'melvorF:Melee_Accuracy_Potion ', 42.20498261313929)
+(219.80498411313928, 'do', 'melvorF:Melee_Accuracy_Potion ', 35.54664173709927)
+(255.35162585023855, 'do', 'melvorF:Melee_Accuracy_Potion ', 26.59503055413776)
+(281.9466564043763, 'do', 'melvorF:Melee_Accuracy_Potion ', 21.91528145414058)
+(303.8619378585169, 'do', 'melvorF:Melee_Accuracy_Potion ', 19.417854734517736)
+(323.27979259303464, 'do', 'melvorF:Melee_Accuracy_Potion ', 4.320208906965379)
+(327.6000015, 'do', 'melvorF:Melee_Accuracy_Potion ', 13.692725448076569)
+(341.29272694807656, 'do', 'melvorF:Melee_Accuracy_Potion ', 5.407274426923439)
+(346.70000137500006, 'do', 'melvorF:Melee_Evasion_Potion ', 64.23294999355092)
+(410.93295136855096, 'do', 'melvorF:Melee_Evasion_Potion ', 35.441644132960256)
+(446.37459550151124, 'do', 'melvorF:Melee_Evasion_Potion ', 26.54155529166667)
+(472.9161507931779, 'do', 'melvorF:Melee_Evasion_Potion ', 21.881583545924585)
+(494.7977343391025, 'do', 'melvorF:Melee_Evasion_Potion ', 19.39351831573314)
+(514.1912526548356, 'do', 'melvorF:Melee_Evasion_Potion ', 17.99377702213331)
+(532.1850296769688, 'do', 'melvorF:Melee_Evasion_Potion ', 16.881415791974867)
+(549.0664454689437, 'do', 'melvorF:Melee_Evasion_Potion ', 16.438071972175756)
+(565.5045174411196, 'do', 'melvorF:Melee_Evasion_Potion ', 16.093105513540525)
+(581.5976229546601, 'do', 'melvorF:Melee_Evasion_Potion ', 15.973646272849509)
+(597.5712692275096, 'do', 'melvorF:Melee_Evasion_Potion ', 1.0)
+(598.5712692275096, 'do', 'melvorF:Ranged_Assistance_Potion ', 63.66888457977658)
+(662.2401538072861, 'do', 'melvorF:Ranged_Assistance_Potion ', 35.2823691011266)
+(697.5225229084127, 'do', 'melvorF:Ranged_Assistance_Potion ', 26.460762080109884)
+(723.9832849885227, 'do', 'melvorF:Ranged_Assistance_Potion ', 21.830926080976695)
+(745.8142110694994, 'do', 'melvorF:Ranged_Assistance_Potion ', 11.277581549074757)
+(757.0917926185741, 'do', 'melvorF:Hinder_Potion ', 63.18339200346021)
+(820.2751846220343, 'do', 'melvorF:Hinder_Potion ', 35.14393040506802)
+(855.4191150271023, 'do', 'melvorF:Hinder_Potion ', 20.047677716471757)
+BLOCKS 5 replay ok
+exit 0 

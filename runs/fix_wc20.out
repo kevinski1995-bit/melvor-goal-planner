@@ -1,0 +1,9 @@
+start 14:11:00 time limit 0:45:00 latest end 14:56
+planner UB 0.34179629660493827
+phase plan
+  plan 0.3253 h  LB 0.1209 h
+  plan 0.3163 h  LB 0.1849 h
+PHASE plan {'UB_h': 0.3163336698375746, 'LB_h': 0.3163336698375746, 'gap': 0.0, 'proved': True, 'expanded': 131, 'lps': 131, 'secs': 17.83172917366028}
+phase proof
+  [62s, max 0:43:39 left] LB 0.0954 h  UB 0.3163 h  open 65241  expanded 6309  LPs 9952  (159/s, LP 52 ms, children 31 ms)
+exit gestoppt (Vergleichsstand)

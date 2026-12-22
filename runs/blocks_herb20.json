@@ -1,0 +1,1243 @@
+{
+ "goal": "herb20",
+ "seconds": 7140.016771545307,
+ "replay_ok": true,
+ "stages": [],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 119.00095192633171,
+   "skill": "melvorD:Mining",
+   "action": "Copper_Ore",
+   "action_id": "melvorD:Copper_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 119.00095192633171
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "do",
+   "start_s": 119.00095192633171,
+   "dur_s": 234.21967621224587,
+   "skill": "melvorD:Cooking",
+   "action": "Bread",
+   "action_id": "melvorD:Bread",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 0.000809716599160313
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Bread",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 4
+    }
+   ],
+   "nr": 2
+  },
+  {
+   "kind": "do",
+   "start_s": 353.2206281385776,
+   "dur_s": 107.10612015795073,
+   "skill": "melvorD:Mining",
+   "action": "Tin_Ore",
+   "action_id": "melvorD:Tin_Ore",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 107.10612015795073
+    }
+   ],
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 460.3267482965283,
+   "dur_s": 55.43944943558088,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Bar",
+   "action_id": "melvorD:Bronze_Bar",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Tin_Ore"
+    }
+   ],
+   "via": [
+    {
+     "type": "time",
+     "seconds": 19.15749883215764
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 2
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "do",
+   "start_s": 515.7661977321092,
+   "dur_s": 49.880276282209564,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Dagger",
+   "action_id": "melvorD:Bronze_Dagger",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 5
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Smithing",
+     "level": 4
+    }
+   ],
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 565.6464740143188,
+   "dur_s": 2.0,
+   "skill": "melvorD:Smithing",
+   "action": "Bronze_Gloves",
+   "action_id": "melvorD:Bronze_Gloves",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bronze_Bar"
+    }
+   ],
+   "nr": 6
+  },
+  {
+   "kind": "do",
+   "start_s": 567.6464740143188,
+   "dur_s": 21.21376438260571,
+   "skill": "melvorD:Strength",
+   "action": "Cow/Slash",
+   "action_id": "combat:melvorD:Cow:Slash",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 21.21376438260571
+    }
+   ],
+   "nr": 7
+  },
+  {
+   "kind": "do",
+   "start_s": 588.8602383969245,
+   "dur_s": 1578.4998035518483,
+   "skill": "melvorD:Strength",
+   "action": "Chicken/Slash",
+   "action_id": "combat:melvorD:Chicken:Slash",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 93.28795147535101
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 3
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 4
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 5
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 6
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 11
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 8
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 9
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 12
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 11
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 12
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 13
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 13
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 14
+    }
+   ],
+   "nr": 8
+  },
+  {
+   "kind": "do",
+   "start_s": 2167.3600419487725,
+   "dur_s": 39.591352596344784,
+   "skill": "melvorD:Attack",
+   "action": "Cow/Stab",
+   "action_id": "combat:melvorD:Cow:Stab",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 39.591352596344784
+    }
+   ],
+   "nr": 9
+  },
+  {
+   "kind": "do",
+   "start_s": 2206.951394545117,
+   "dur_s": 770.0107585156298,
+   "skill": "melvorD:Cooking",
+   "action": "Chicken",
+   "action_id": "melvorD:Chicken",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 8.603768652713981
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 25
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 30
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Cooking",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 31
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorD:Chicken",
+     "level": 33
+    }
+   ],
+   "nr": 10
+  },
+  {
+   "kind": "do",
+   "start_s": 2976.9621530607474,
+   "dur_s": 1276.4523048789724,
+   "skill": "melvorD:Attack",
+   "action": "JuniorFarmer/Stab",
+   "action_id": "combat:melvorD:JuniorFarmer:Stab",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 31.265408747634183
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 3
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 4
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 5
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 6
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 14
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 8
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 9
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 11
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 15
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 12
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 13
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 14
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Attack",
+     "level": 15
+    }
+   ],
+   "nr": 11
+  },
+  {
+   "kind": "do",
+   "start_s": 4253.41445793972,
+   "dur_s": 48.88707092617949,
+   "skill": "melvorD:Cooking",
+   "action": "Beef_Pie",
+   "action_id": "melvorD:Beef_Pie",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Raw_Beef"
+    }
+   ],
+   "nr": 12
+  },
+  {
+   "kind": "do",
+   "start_s": 4302.301528865899,
+   "dur_s": 811.0202954405221,
+   "skill": "melvorD:Strength",
+   "action": "JuniorFarmer/Slash",
+   "action_id": "combat:melvorD:JuniorFarmer:Slash",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 19
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 16
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 15
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 16
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 17
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 17
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 18
+    }
+   ],
+   "nr": 13
+  },
+  {
+   "kind": "do",
+   "start_s": 5113.321824306422,
+   "dur_s": 224.15347105791855,
+   "skill": "melvorD:Strength",
+   "action": "JuniorFarmer/Slash",
+   "action_id": "combat:melvorD:JuniorFarmer:Slash",
+   "variant": "eat",
+   "food": "melvorD:Beef_Pie",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 20
+    }
+   ],
+   "nr": 14
+  },
+  {
+   "kind": "do",
+   "start_s": 5337.475295364341,
+   "dur_s": 80.8912254924023,
+   "skill": "melvorD:Strength",
+   "action": "JuniorFarmer/Slash",
+   "action_id": "combat:melvorD:JuniorFarmer:Slash",
+   "variant": "eat",
+   "food": "melvorD:Chicken_Perfect",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 18
+    }
+   ],
+   "nr": 15
+  },
+  {
+   "kind": "do",
+   "start_s": 5418.366520856744,
+   "dur_s": 163.11365186827877,
+   "skill": "melvorD:Strength",
+   "action": "JuniorFarmer/Slash",
+   "action_id": "combat:melvorD:JuniorFarmer:Slash",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 21
+    }
+   ],
+   "nr": 16
+  },
+  {
+   "kind": "do",
+   "start_s": 5581.480172725022,
+   "dur_s": 154.1722985348207,
+   "skill": "melvorD:Strength",
+   "action": "JuniorFarmer/Slash",
+   "action_id": "combat:melvorD:JuniorFarmer:Slash",
+   "variant": "eat",
+   "food": "melvorD:Beef_Pie",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Beef_Pie"
+    }
+   ],
+   "nr": 17
+  },
+  {
+   "kind": "do",
+   "start_s": 5735.652471259843,
+   "dur_s": 112.32074832179842,
+   "skill": "melvorD:Strength",
+   "action": "JuniorFarmer/Slash",
+   "action_id": "combat:melvorD:JuniorFarmer:Slash",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Strength",
+     "level": 22
+    }
+   ],
+   "nr": 18
+  },
+  {
+   "kind": "do",
+   "start_s": 5847.973219581641,
+   "dur_s": 124.7471315237307,
+   "skill": "melvorD:Strength",
+   "action": "JuniorFarmer/Slash",
+   "action_id": "combat:melvorD:JuniorFarmer:Slash",
+   "variant": "eat",
+   "food": "melvorD:Chicken_Perfect",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Chicken_Perfect"
+    }
+   ],
+   "nr": 19
+  },
+  {
+   "kind": "do",
+   "start_s": 5972.720351105372,
+   "dur_s": 40.58330215273423,
+   "skill": "melvorD:Strength",
+   "action": "JuniorFarmer/Slash",
+   "action_id": "combat:melvorD:JuniorFarmer:Slash",
+   "variant": "eat",
+   "food": "melvorD:Bread",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Bread"
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 19
+    }
+   ],
+   "nr": 20
+  },
+  {
+   "kind": "do",
+   "start_s": 6013.303653258106,
+   "dur_s": 18.763116662200108,
+   "skill": "melvorD:Strength",
+   "action": "JuniorFarmer/Slash",
+   "action_id": "combat:melvorD:JuniorFarmer:Slash",
+   "variant": "eat",
+   "food": "melvorD:Chicken",
+   "gear": [
+    "melvorD:Bronze_Gloves",
+    "melvorD:Bronze_Dagger"
+   ],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 18.533125879031125
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Hitpoints",
+     "level": 19
+    }
+   ],
+   "nr": 21
+  },
+  {
+   "kind": "do",
+   "start_s": 6032.066769920307,
+   "dur_s": 155.200001,
+   "skill": "melvorD:Herblore",
+   "action": "Bird_Nest_Potion",
+   "action_id": "melvorF:Bird_Nest_Potion",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Potato_Seed"
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 5
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:Bird_Nest_Potion",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Bird_Nest_Potion",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Bird_Nest_Potion",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Bird_Nest_Potion",
+     "level": 5
+    }
+   ],
+   "nr": 22
+  },
+  {
+   "kind": "do",
+   "start_s": 6187.266770920307,
+   "dur_s": 681.7500006249999,
+   "skill": "melvorD:Herblore",
+   "action": "Melee_Accuracy_Potion",
+   "action_id": "melvorF:Melee_Accuracy_Potion",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 26.894838269909886
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 23
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 24
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Accuracy_Potion",
+     "level": 29
+    }
+   ],
+   "nr": 23
+  },
+  {
+   "kind": "do",
+   "start_s": 6869.016771545307,
+   "dur_s": 271.0,
+   "skill": "melvorD:Herblore",
+   "action": "Melee_Evasion_Potion",
+   "action_id": "melvorF:Melee_Evasion_Potion",
+   "variant": "",
+   "food": null,
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Herblore",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:Melee_Evasion_Potion",
+     "level": 12
+    }
+   ],
+   "nr": 24
+  }
+ ]
+}
