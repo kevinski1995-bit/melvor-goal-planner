@@ -14,7 +14,7 @@ while read -r goal secs; do
   git fetch -q origin native-engine 2>/dev/null && git merge -q --no-edit -X ours origin/native-engine >/dev/null 2>&1 || git merge --abort 2>/dev/null
   [ engine/fast.c -nt engine/libfastcore.so ] && python3 engine/build_native.py >/dev/null 2>&1
   echo "$goal $(date -u +%FT%TZ)" > runs/current.txt
-  timeout $((secs+900)) nice -n 0 python3 engine/t_psearch.py "$goal" "$secs" "$W" --eps 0.05 > "runs/$goal.out" 2>&1
+  timeout $((secs*2+2400)) nice -n 0 python3 engine/t_psearch.py "$goal" "$secs" "$W" --eps 0.05 > "runs/$goal.out" 2>&1
   echo "exit $?" >> "runs/$goal.out"
   echo "$goal" >> runs/done.txt; rm -f runs/current.txt
   push "$goal"
