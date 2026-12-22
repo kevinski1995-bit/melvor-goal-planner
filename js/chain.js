@@ -18,31 +18,37 @@ class Chain {
   }
   late(s) { const P = this.S, n = this.T.skills[s].slice(8); return P.cs.includes(s) ? s === P.STR || s === P.ATT ? 2 : s === P.PRAY || s === P.SLAY || s === P.HP ? 4 : 3 : n === 'Summoning' ? 1.5 : n === 'Township' ? 9 : ['Astrology', 'Agility', 'Thieving'].includes(n) ? 0 : 0.5 }      // fights with what the other skills can make
   piece(st, part, secs, seed, from = null) {      // best plan for one part from state st: [genes, end state, seconds]
-    const g = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [], ...part }; const Q = new Part(this.T, g, seed, st); Q.t0 = this.now || 0; Q.f0 = Q.funds(st); if (this.prices) Q.worth_ = { xp: this.goal.xp.filter(z => !part.xp?.some(y => y[0] === z[0]) && this.prices[this.T.skills[z[0]]]).map(z => [z[0], z[1], 0.8 * this.prices[this.T.skills[z[0]]]]), gp: this.rest > 3 ? 0.5 * Math.min(Q.cg, 1e-2) : 0 }; if (Q.done(st)) return [[], st, 0]
+    const g = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [], ...part }; const Q = new Part(this.T, g, seed, st); Q.t0 = this.now || 0; if (this.goal.mxp.length) Q.mgoal = this.goal.mxp; Q.f0 = Q.funds(st); if (this.prices) Q.worth_ = { xp: this.goal.xp.filter(z => !part.xp?.some(y => y[0] === z[0]) && this.prices[this.T.skills[z[0]]]).map(z => [z[0], z[1], 0.8 * this.prices[this.T.skills[z[0]]]]), gp: this.rest > 3 ? 0.5 * Math.min(Q.cg, 1e-2) : 0 }; if (Q.done(st)) return [[], st, 0]
     for (const [i, q] of this.goal.items) Q.keep[i] = Math.max(q, Q.keep[i]); let p = null; if (from) { p = Q.plan(from); if (!Q.repair(p, Infinity, 0, 60)) return null; Q.last_ = 0; p = Q.anneal(p, secs, Q.rng.of([0.003, 0.02, 0.06])) } else p = Q.race(secs, 1500, 12); if (!p) return null; const e = p.snap.at(-1)[1]
-    const n = p.genes.length - 1, z = g.xp.find(z => p.snap[n][1].xp[z[0]] < z[1] - 1e-6) || g.xp[0], u = z ? ['xp', z[0], z[1]] : null; return [p.genes.map((x, k) => x.k === 'do' && (x.u[0] === 'goal' || k === n) && u ? { ...x, u } : x), Q.copy(e), p.T, Q.score(p)]      // the last block stops as soon as the part is done, whatever it was meant for
+    const n = p.genes.length - 1, z = g.xp.find(z => p.snap[n][1].xp[z[0]] < z[1] - 1e-6) || g.xp[0], u = z ? ['xp', z[0], z[1]] : ['sec', 0, p.snap[n + 1][0] - p.snap[n][0]]; return [p.genes.map((x, k) => x.k === 'do' && (x.u[0] === 'goal' || k === n) ? { ...x, u } : x), Q.copy(e), p.T, Q.score(p)]      // the last block stops as soon as the part is done, whatever it was meant for
   }
   /* the cheapest next step first: every skill waits with its next level, the one that costs least time from here is done (costs only fall while others are done,
      so a price from earlier is a good guess and only the cheapest one has to be looked at again) */
-  greedy(secs, tiers, noise = 0.3) {
-    const T = this.T, P = this.S, R = P.rng, N = [], look = secs / 3; const paid = {}; let st = P.start_, genes = [], t = 0, n = 0
+  /* a goal with masteries: the plan for the same levels without them, then the masteries skill by skill */
+  onto(genes, secs, noise = 0.3) {
+    const P = this.S, G = P.goal; P.mgoal = G.mxp; P.goal = { ...G, mxp: [] }; let p; try { p = P.plan(genes); if (!P.repair(p, Infinity, 0, 300)) return null } finally { P.goal = G } return this.greedy(secs, [99], noise, p)
+  }
+  greedy(secs, tiers, noise = 0.3, base = null) {      // base: a plan that is continued
+    const T = this.T, P = this.S, R = P.rng, N = [], look = secs / 3; const paid = {}; let st = base ? base.snap.at(-1)[1] : P.start_, genes = base ? base.genes.slice() : [], t = base ? base.snap.at(-1)[0] : 0, n = 0
     const next = (s, x) => { const L = tiers.find(L => (L >= 99 ? x : P.X(L) + 1e-6) > st.xp[s] + 1); return L === undefined ? null : { s, x, to: L >= 99 ? x : Math.min(x, P.X(L) + 1e-6), at: -1, cost: 0, f: Math.exp(noise * (R.next() * 2 - 1)) } }
     for (const [s, x] of this.goal.xp) { const z = next(s, x); if (z) N.push(z) }
+    const M = new Map(); for (const [m, x] of this.goal.mxp) { const s = T.mskill[m]; if (!M.has(s)) M.set(s, []); M.get(s).push([m, x]) } const want = z => z.m ? { mxp: z.m } : { xp: [[z.s, z.to]] }, after = z => { const y = z.m ? null : next(z.s, z.x); if (y) N.push(y); else if (!z.m && M.has(z.s)) N.push({ s: z.s, m: M.get(z.s), at: -1, cost: 0, f: 1 }) }
+    for (const s of M.keys()) if (!N.some(z => z.s === s)) N.push({ s, m: M.get(s), at: -1, cost: 0, f: 1 })      // the masteries of a skill come after its last level
     while (N.length) {
       this.rest = N.length; this.now = t; N.sort((a, b) => a.cost * (a.cost > 0 ? a.f : 1) - b.cost * (b.cost > 0 ? b.f : 1)); const z = N[0]; if (z.fail > 5) return null
-      if (st.xp[z.s] >= z.to - 1) { N.shift(); const y = next(z.s, z.x); if (y) N.push(y); continue }
-      if (z.at !== n) { const r = this.piece(st, { xp: [[z.s, z.to]] }, look, this.seed * 1000 + R.int(999)); z.at = n; if (r) { z.cost = r[3]; z.r = r } else { z.cost = z.cost * 2 + 1e6; z.r = null; z.fail = (z.fail || 0) + 1 } continue }
-      let r = this.piece(st, { xp: [[z.s, z.to]] }, secs, this.seed * 1000 + R.int(999)); if (!r || z.r && z.r[3] < r[3]) r = z.r; if (!r) { z.at = -1; continue }
-      if (this.log) console.log(`${(t / 3600).toFixed(1).padStart(8)} h  ${T.skills[z.s].slice(8)} ${P.level(z.to)}  ${(r[2] / 3600).toFixed(2)} h  ${r[0].length} blocks`)
-      if (genes.length) genes.push({ k: 'cut' }); if (z.to >= z.x - 1) paid[T.skills[z.s]] = Math.min(1, r[2] / Math.max(1, z.to - st.xp[z.s])); genes.push(...r[0]); st = r[1]; t += r[2]; n++; N.shift(); const y = next(z.s, z.x); if (y) N.push(y)
+      if (z.m ? z.m.every(([m, x]) => st.mxp[m] >= x - 1e-6) : st.xp[z.s] >= z.to - 1) { N.shift(); after(z); continue }
+      if (z.at !== n) { const r = this.piece(st, want(z), look, this.seed * 1000 + R.int(999)); z.at = n; if (r) { z.cost = r[3]; z.r = r } else { z.cost = z.cost * 2 + 1e6; z.r = null; z.fail = (z.fail || 0) + 1 } continue }
+      let r = this.piece(st, want(z), secs, this.seed * 1000 + R.int(999)); if (!r || z.r && z.r[3] < r[3]) r = z.r; if (!r) { z.at = -1; continue }
+      if (this.log) console.log(`${(t / 3600).toFixed(1).padStart(8)} h  ${T.skills[z.s].slice(8)} ${z.m ? 'Masteries' : P.level(z.to)}  ${(r[2] / 3600).toFixed(2)} h  ${r[0].length} blocks`)
+      if (genes.length) genes.push({ k: 'cut' }); if (!z.m && z.to >= z.x - 1) paid[T.skills[z.s]] = Math.min(1, r[2] / Math.max(1, z.to - st.xp[z.s])); genes.push(...r[0]); st = r[1]; t += r[2]; n++; N.shift(); after(z)
     } this.sum = t; this.paid = paid; return genes
   }
   /* a stretch of a finished plan, annealed alone: it has to end with at least the same experience, money and every item that is needed later, so the rest can go on as before */
   stretch(p, secs, log = 0) {
     const T_ = this.T, P = this.S, R = P.rng, G = p.genes, n = G.length, len = Math.min(n, R.of([8, 15, 25, 40, 60])); let k = P.byTime(p), i = Math.max(0, Math.min(n - len, k - R.int(len))), j = i + len; const st = p.snap[i][1], en = p.snap[j][1], T0 = p.snap[i][0], D = p.snap[j][0] - T0, later = p.us[j - 1] || [], end = j === n
-    const goal = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [] }; for (let s = 0; s < P.nS; s++) { const want = end ? P.gXp[s] || 0 : en.xp[s]; if (want > st.xp[s] * (1 + 1e-9) + 1) goal.xp.push([s, want * (1 - 1e-9)]) } if (end) { goal.items = this.goal.items; goal.gp = this.goal.gp } else { for (let x = 0; x < P.nI; x++) if (later[x] && en.items[x] > 1e-6) goal.items.push([x, en.items[x] * (1 - 1e-6)]); else if (this.gear[x] && en.items[x] >= 1 && st.items[x] < 1) goal.items.push([x, 1]); goal.gp = P.funds(en) * 0.999 }
+    const goal = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [] }; for (let s = 0; s < P.nS; s++) { const want = end ? P.gXp[s] || 0 : Math.min(en.xp[s], Math.max(P.gXp[s] || 0, P.X(99) + 1e-6)); if (want > st.xp[s] * (1 + 1e-9) + 1) goal.xp.push([s, want * (1 - 1e-9)]) } if (end) { goal.items = this.goal.items; goal.gp = this.goal.gp } else { for (let x = 0; x < P.nI; x++) if (later[x] && en.items[x] > 1e-6) goal.items.push([x, en.items[x] * (1 - 1e-6)]); else if (this.gear[x] && en.items[x] >= 1 && st.items[x] < 1) goal.items.push([x, 1]); goal.gp = P.funds(en) * 0.999 }
     for (const [m, x] of this.goal.mxp) { const y = end ? x : Math.min(x, en.mxp[m]); if (y > st.mxp[m] + 1) goal.mxp.push([m, y * (1 - 1e-9)]) }
-    if (!goal.xp.length && !goal.items.length) return p; const Q = new Search(this.T, goal, R.int(1e9), P.copy(st)); Q.t0 = T0; let q = Q.plan(G.slice(i, j)); if (!Q.repair(q, Infinity, 0, 20)) return p
+    if (!goal.xp.length && !goal.items.length && !goal.mxp.length) return p; const Q = new Search(this.T, goal, R.int(1e9), P.copy(st)); Q.t0 = T0; if (this.goal.mxp.length) Q.mgoal = this.goal.mxp; let q = Q.plan(G.slice(i, j)); if (!Q.repair(q, Infinity, 0, 20)) return p
     const t1 = q.T; q = Q.anneal(q, secs, R.of([0.002, 0.01, 0.04])); if (!(q.T < Math.min(t1, D) - 1)) return p; const m = q.genes.length - 1; if (m < 0) return p
     const new_ = q.genes.map((x, y) => { if (x.k !== 'do' || y < m && x.u[0] !== 'goal') return x; const a = q.snap[y][1], z = goal.xp.find(z => a.xp[z[0]] < z[1] - 1e-6 && (x.u[0] === 'goal' || y === m) && Q.act(x.a).skill === z[0]); return { ...x, u: z ? ['xp', z[0], z[1]] : ['sec', 0, q.snap[y + 1][0] - q.snap[y][0]] } })
     const e2 = q.snap[m + 1][1]; if (!end) for (let b = 0; b < P.nB; b++) if (en.own[b] && !e2.own[b] && (T_.boosts[b].kind !== 'agility' || !T_.boosts[b].group)) new_.push({ k: 'buy', g: b })      // what was bought stays bought
