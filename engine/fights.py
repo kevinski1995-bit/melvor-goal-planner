@@ -1,7 +1,7 @@
 """Combat as ordinary actions of the search: one action per monster and attack style (formulas in combat.py).
 
-Two variants (combos): 'rest' needs nothing -- fight, then wait until the hitpoints are back, so the time share of the fight is
-regeneration / incoming damage -- and 'eat', which fights without a break and pays the missing healing with food.
+Two variants (combos): 'rest' needs nothing, but regeneration must cover the incoming damage (the player uses an auto-eat mod that
+flees when the food is gone, so there is no fighting and waiting in turns), and 'eat', which pays the missing healing with food.
 Planner (real): current levels, best owned equipment per slot (a two-handed weapon also takes the shield slot), food, ammo and
 runes from the bank. A fight is only allowed if one hit of the monster cannot kill a player with full hitpoints.
 Bound (optimistic): levels at the caps, per slot the best value of all equipment obtainable so far (closure), food at its
@@ -192,7 +192,7 @@ def rates(a,st,opt,extra):
         z=_C[k]=_fight_opt(a,lv,stats,sid,spell) if opt else _fight(a,lv,stats,sid,spell,opt)
     if z is None: return _none()
     f,need,share=z; r=_none(); s=1.0
-    if not eat: s=share
+    if not eat and need>1e-12: return _none()                   # without food the auto-eat mod flees: no waiting for hitpoints
     r['aps']=f['kps']*s; r['xp2']={q:x*s for q,x in f['xp'].items() if q!=a.skill}; r['xp']=f['xp'].get(a.skill,0)*s
     m=CB.MON[a.extra['mon']]
     if a.extra['area']=='slayer': r['xp2']['melvorD:Slayer']=r['xp2'].get('melvorD:Slayer',0)+m['hp']/CB.NUM/2*r['aps']

@@ -1,7 +1,7 @@
 """Generic expected-value rate model + simulator state. One code path for every skill:
 rates are derived from the catalog entry and a modifier query, exactly like the game's
 getActionModifierQuery()/modifiers.getValue()."""
-import math
+import math, bisect
 from data import *
 SK_ID=lambda n:'melvorD:'+n
 def parse_mods(md):
@@ -98,8 +98,14 @@ class State:
             if hasattr(s,k): v=getattr(s,k); setattr(n,k,v.copy() if hasattr(v,'copy') else v)
         return n
 def poolcap(s): return NM[s]*500000
-def unlocked(st,s): return sum(1 for a in mastery_actions(s) if a.level<=st.lvl(s))
-def total_mlvl(st,s): return sum(st.mlvl(a) for a in mastery_actions(s))
+_ML={}
+def _mlist(s):
+    if s not in _ML: l=mastery_actions(s); _ML[s]=(sorted(a.level for a in l),[a.id for a in l],__import__('collections').Counter(a.id for a in l))
+    return _ML[s]
+def unlocked(st,s): return bisect.bisect_right(_mlist(s)[0],st.lvl(s))
+def total_mlvl(st,s):
+    _,l,c=_mlist(s)                            # everything untouched is level 1
+    return len(l)+sum((level(x)-1)*c[i] for i,x in st.mxp.items() if i in c)
 
 def modsum(mods,a,key):
     return sum(v for k,sc,v in mods if k==key and match(sc,a))

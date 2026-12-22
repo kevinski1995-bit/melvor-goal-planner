@@ -71,6 +71,12 @@ def _names(a,opt,gs):
     return {f"{a.id} {opt[1]}"+(' +'+','.join(g['item'] for g in gs) if gs else ''),
             f"{a} {opt[1]}"+('+'+','.join(g['item'].split(':')[1] for g in gs) if gs else '')}
 def _find_opt(P,name):
+    if '#' in name.split(' ')[0]:                 # one of several recipes for the same product (improve.py numbers them)
+        import improve
+        k=name.split(' ')[0]; a=improve.tier(P.st,k[:-2] if k.endswith('#0') else k); rest=name[len(k):]; worn=set(rest.split(' +')[-1].split(',')) if ' +' in rest else set()
+        for opt in P.options([a],every=True):
+            gs=[g for g in opt[5] if g['item'] in worn]; ext=opt[2]+[m for g in gs for m in g['mods']]
+            if a.id+rest in _names(a,opt,gs): return opt,finish_rates(a,rates(a,P.st,False,None,extra=ext,tablets=opt[3]),ext,opt[4]),gs
     for opt in P.options():
         a=opt[0]
         if not (name.startswith(a.id+' ') or name.startswith(repr(a)+' ')): continue
@@ -121,14 +127,18 @@ def to_blocks(req,plan,st=None):
             raw.append({'kind':'buy','start_s':t,'dur_s':0.0,'buy':g,'sell':sold,'ok':bool(ok)})
         elif e[1]=='do':
             name,dt=e[2],e[3]
-            opt,r,gs=_find_opt(P,name); a=opt[0]
+            if name.startswith('course'):          # agility: all built obstacles in turn
+                import improve
+                r=P.agility_option(); a=improve.COURSE; r['aps']=1.0; opt=(a,'',[],[],None,[]); gs=[]
+            else: opt,r,gs=_find_opt(P,name); a=opt[0]
             cands=stop_candidates(P,a,r)
             why=[w for d,w in cands if abs(d-dt)<=max(1.0,1e-6*dt)] or [{'type':'time','seconds':dt}]
             if goal_done(req,P.st): why=[{'type':'goal'}]
             fg=[i for i in fights.worn(a,P.st)] if a.kind=='combat' else []; food=next((i for i,q in r['items'].items() if q<0 and i in CB.FOOD),None) if a.kind=='combat' else None
-            P.apply(a,r,dt)
+            P.apply(ACT1[r['per'][0][0].id] if r.get('per') else a,r,dt)
             made=[i for i,q in r['items'].items() if i in fights.EQ and q>0 and 1-1e-6<=P.st.items.get(i,0)<1+1e-3 and P.st.items.get(i,0)-q*dt<1-1e-6]
             if made and why[0]['type']=='time': why=[{'type':'item','item':made[0],'qty':1}]
+            if len(e)>4 and e[4] is not None: why=[e[4]]                       # improve.py says why the block ends
             if goal_done(req,P.st): why=[{'type':'goal'}]
             raw.append({'kind':'do','start_s':t,'dur_s':dt,'skill':a.skill,'action':a.name,'action_id':a.id,
                         'variant':opt[1],'food':food,'gear':fg+[g['item'] for g in gs]+[i for i in CB_GLOVES if i.split(':')[1] in opt[1].split('+')],'potion':(opt[4] or {}).get('item'),
@@ -140,9 +150,12 @@ def to_blocks(req,plan,st=None):
         raw.append({'kind':'sell','start_s':t,'dur_s':0.0,'sell':_sell_until(P,req.gp),'until':[{'type':'goal'}]})
     for b in raw:
         p=blocks[-1] if blocks else None
-        if p and b['kind']=='do' and p['kind']=='do' and all(p[k]==b[k] for k in ('action_id','variant','gear','potion','tablets','food')):
+        if p and b['kind']=='do' and p['kind']=='do' and all(p[k]==b[k] for k in ('action_id','variant','gear','potion','tablets')) and bool(p['food'])==bool(b['food']):
+            if b['food'] and b['food'] not in p['foods']: p['foods'].append(b['food'])      # the auto-eat mod takes the next food by itself
             p['via']=p.get('via',[])+p['until']; p['until']=b['until']; p['dur_s']+=b['dur_s']
-        else: blocks.append(b)
+        else:
+            blocks.append(b)
+            if b.get('food'): b['foods']=[b['food']]
     for n,b in enumerate(blocks,1): b['nr']=n
     return blocks
 
@@ -151,10 +164,11 @@ def cond_text(c):
     if t=='level': return f"{sname(c['skill'])} Level {c['level']}"
     if t=='mastery': return f"Mastery {ACT1[c['action']].name if c['action'] in ACT1 else c['action']} Level {c['level']}"
     if t=='pool': return f"{sname(c['skill'])} Mastery-Pool {c['pct']} %"
-    if t=='item': return f"{c['qty']:g}x {iname(c['item'])} im Lager"
+    if t=='item': return f"{_qty(c['qty'])}x {iname(c['item'])} im Lager"
     if t=='funds': return f"Geld (inkl. verkaufbarem Lager) {c['gp']:,.0f} GP".replace(',',"'")
     if t=='gp_empty': return 'kein GP mehr fuer Material'
     if t=='input_empty': return f"{iname(c['item'])} aufgebraucht"
+    if t=='marks': return f"{_qty(c['qty'])} Marks {c['familiar'].split(':')[1]}"
     if t=='goal': return "Ziel erreicht"
     if t=='time': return f"nach {c['seconds']/60:.1f} Min."
     return str(c)
@@ -175,8 +189,8 @@ def render(blocks):
         else:
             extra=[]
             if b['gear']: extra.append("Ausrüstung: "+", ".join(iname(i) for i in b['gear']))
-            if b.get('food'): extra.append("Essen: "+iname(b['food']))
-            elif b['action_id'].startswith('combat:'): extra.append('ohne Essen: nach Kämpfen warten, bis die Lebenspunkte wieder reichen')
+            if b.get('food'): extra.append("Essen: "+", ".join(iname(i) for i in b.get('foods',[b['food']])))
+            elif b['action_id'].startswith('combat:'): extra.append('ohne Essen: Regeneration deckt den Schaden')
             if b['potion']: extra.append("Trank: "+iname(b['potion']))
             if b['tablets']: extra.append("Tablets: "+", ".join(iname(i) for i in b['tablets']))
             out.append(f"{b['nr']:>3}. [{hms(b['start_s'])}] {sname(b['skill'])}: {_act(b)}  bis {' / '.join(cond_text(c) for c in b['until'])}  (Timer {hms(b['dur_s'])})")
