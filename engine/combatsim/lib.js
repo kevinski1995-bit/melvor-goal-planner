@@ -12,9 +12,12 @@ var __sim=function(cfg){
   try{C.stop(true,true)}catch(e){} P.equipment.unequipAll(); P.unequipFoodAll?.(); P.food.slots?.forEach(s=>{s.item=game.emptyFoodItem;s.quantity=0;});
   game.bank.items.clear?.();
   for(const id of (cfg.equip||[])){const it=game.items.getObjectByID(id); if(!it)throw new Error('item '+id); const q=it.validSlots[0].allowQuantity?1e7:1; game.bank.addItem(it,q,false,false,true,false); P.equipItem(it,0,it.validSlots[0],q);}
+  game.summoning.actions.forEach(r=>game.summoning.marksUnlocked.set(r,cfg.marks??61));      // familiars worn, every synergy unlocked
+  (cfg.familiars||[]).forEach((id,n)=>{const it=game.items.getObjectByID(id); game.bank.addItem(it,1e7,false,false,true,false); P.equipItem(it,0,it.validSlots[n],1e7);});
   if(cfg.food){const f=game.items.getObjectByID(cfg.food); game.bank.addItem(f,1e7,false,false,true,false); P.equipFood(f,1e7);}
   for(const r of (cfg.runes||[])) game.bank.addItem(game.items.getObjectByID(r),1e8,false,false,true,false);
   if(cfg.spell){P.selectAttackSpell(game.attackSpells.getObjectByID(cfg.spell),false);}
+  P.spellSelection.aurora=undefined; P.spellSelection.curse=undefined;
   if(cfg.style){const st=game.attackStyles.getObjectByID(cfg.style); P.setAttackStyle(st.attackType,st);}
   P.activePrayers?.clear?.();
   P.prayerPoints=1e9; P.addPrayerPoints?.(1e9);
@@ -25,6 +28,8 @@ var __sim=function(cfg){
   for(const [id,t,n,q] of (cfg.astro||[])){const r=game.astrology.actions.getObjectByID(id); r[t==='s'?'standardModifiers':'uniqueModifiers'][n].timesBought=q;} game.astrology.computeProvidedStats(false);
   for(const p of game.potions.activePotions.values()) game.events.unassignMatchers(p.unassigners); game.potions.activePotions.clear(); game.potions.computeProvidedStats(false); game.potions.autoReuseActions?.clear?.();
   if(cfg.potion){const it=game.items.getObjectByID(cfg.potion); game.bank.addItem(it,1e7,false,false,true,false); game.potions.usePotion(it,false); game.potions.autoReuseActions.add(it.action); game.potions.computeProvidedStats(false);}
+  if(cfg.aurora)P.toggleAurora(game.auroraSpells.getObjectByID('melvorF:'+cfg.aurora),false); if(cfg.curse)P.toggleCurse(game.curseSpells.getObjectByID('melvorF:'+cfg.curse),false);
+  const tab0=game.stats.Summoning.get(SummoningStats.TabletsUsed);
   C.computeAllStats();
   P.hitpoints=P.stats.maxHitpoints;
   // counters
@@ -49,7 +54,7 @@ var __sim=function(cfg){
   try{for(let i=0;i<N;i++){tickN=i; game.tick(); if(ph&&(C.areaProgress>=ph[1]||C.areaProgress<ph[0]))C.stop(true,true); if(C.paused)C.resumeDungeon?.(); if(!C.isActive){go();} }}catch(e){err=e.message+' @ '+e.stack.split('\n').slice(1,7).map(s=>s.trim()).join(' < ');}
   for(const [s,f] of __lu) s.levelUp=f;
   for(let i=0;i<400&&!(C.fightInProgress&&C.isActive);i++)game.tick(); C.computeAllStats(); const mm={}; for(const k of (cfg.mods||[])){try{const v=P.modifiers[k]; if(v)mm[k]=v}catch(e){}} const st2={mods:mm,maxHit:P.stats.maxHit,minHit:P.stats.minHit,accuracy:P.stats.accuracy,interval:P.stats.attackInterval,maxHP:P.stats.maxHitpoints,hit:P.stats.hitChance,evasion:{...P.stats.evasion},res:P.stats.getResistance(game.normalDamage)};
-  P.consumePrayerPoints=oPP; E0.clampDamageValue=oC; E0.attack=oA; const used={eAtt:eAtt/(N*TICK_INTERVAL/3.6e6),eHit:eHit/(N*TICK_INTERVAL/3.6e6),charges:(game.stats.Herblore.get(HerbloreStats.ChargesUsed)-pc0)/(N*TICK_INTERVAL/3.6e6),pu:game.stats.Herblore.get(HerbloreStats.PotionsUsed)-pu0,reuse:game.potions.autoReuseActions.size,pp:pp/(N*TICK_INTERVAL/3.6e6),potions:cfg.potion?(pot0-game.bank.getQty(game.items.getObjectByID(cfg.potion)))/(N*TICK_INTERVAL/3.6e6):0,ammo:(q0-quiver())/(N*TICK_INTERVAL/3.6e6),runes:(cfg.runes||[]).map((r,i)=>(runes0[i]-game.bank.getQty(game.items.getObjectByID(r)))/(N*TICK_INTERVAL/3.6e6))};
+  P.consumePrayerPoints=oPP; E0.clampDamageValue=oC; E0.attack=oA; const used={tabs:(game.stats.Summoning.get(SummoningStats.TabletsUsed)-tab0)/(N*TICK_INTERVAL/3.6e6),eAtt:eAtt/(N*TICK_INTERVAL/3.6e6),eHit:eHit/(N*TICK_INTERVAL/3.6e6),charges:(game.stats.Herblore.get(HerbloreStats.ChargesUsed)-pc0)/(N*TICK_INTERVAL/3.6e6),pu:game.stats.Herblore.get(HerbloreStats.PotionsUsed)-pu0,reuse:game.potions.autoReuseActions.size,pp:pp/(N*TICK_INTERVAL/3.6e6),potions:cfg.potion?(pot0-game.bank.getQty(game.items.getObjectByID(cfg.potion)))/(N*TICK_INTERVAL/3.6e6):0,ammo:(q0-quiver())/(N*TICK_INTERVAL/3.6e6),runes:(cfg.runes||[]).map((r,i)=>(runes0[i]-game.bank.getQty(game.items.getObjectByID(r)))/(N*TICK_INTERVAL/3.6e6))};
   P.damage=oD;P.heal=oH;P.eatFood=oEat;
   C.onEnemyDeath=oE;C.onSelection=oS;C.onPlayerDeath=oP;C.loot.add=oL;
   try{C.stop(true,true)}catch(e){}
