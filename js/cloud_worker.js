@@ -18,10 +18,11 @@ const work = () => {
     await run('python3', ['engine/window.py', 'all', '1.3', '0', part], 'b' + k); if (g !== gen) return; if (!--left) stage = 'plans'; log('bounds of core ' + k + ' done'); plans(1, part, 'plans' + k)
   })()
 }
+const self = () => git('rev-parse', 'origin/cloud-runs:js/cloud_worker.js').trim(); let me = ''
 const turn = async first => {
   try {
     const up = first || push(B, 'worker ' + i + ' ' + new Date().toISOString().slice(11, 16))      // own plans first: a better one from cloud-runs would replace them, and js/merge.js needs both
-    const s = sync('cloud-runs', false), t = tree(); bounds('cloud-runs'); if (t !== code) { git('checkout', 'origin/cloud-runs', '--', 'js', 'engine'); unpack(); code = t; const u = basis(); if (!first && (stage === 'plans' || u !== used)) { log('new code'); stop(); setTimeout(work, 3000) } used = u }
+    const s = sync('cloud-runs', false), t = tree(); bounds('cloud-runs'); if (!me) me = self(); else if (self() !== me) { git('checkout', 'origin/cloud-runs', '--', 'js', 'engine'); log('starts again with its own new code'); stop(); spawn('bash', ['-c', `sleep 3; ./cloud_worker.sh ${i} ${n}`], { cwd: R, detached: true, stdio: 'ignore', env: { ...process.env, BRANCH: B } }).unref(); return process.exit() } if (t !== code) { git('checkout', 'origin/cloud-runs', '--', 'js', 'engine'); unpack(); code = t; const u = basis(); if (!first && (stage === 'plans' || u !== used)) { log('new code'); stop(); setTimeout(work, 3000) } used = u }
     if (!first) log(`${s.plans} better plans taken, push ${up}`)
   } catch (e) { log('ERR ' + String(e.message).slice(0, 200)) }
 }
