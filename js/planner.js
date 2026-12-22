@@ -109,7 +109,7 @@ class Planner extends Core {
         } else if (!this.mat[i] || h > 1e-9) fr += q * this.sell[i]
       }
       if (G) { const f0 = this.funds(st); if (fr > 0 && f0 < G) { dt = Math.min(dt, Math.max(1e-3, (G - f0) / fr + 1e-6)); prog = prog || u[0] === 'gp' || u[0] === 'goal' } }
-      if (!prog && u[0] !== 'sec' && u[0] !== 'empty' || !(dt >= 0)) throw new Short(k, 'no')
+      if (!prog && u[0] !== 'sec' && u[0] !== 'empty' || !(dt >= 0)) { const e = new Short(k, 'no'); if (u[0] === 'have') { e.at = st; e.sec = sec } throw e }
       dt = Math.max(dt, 1e-4); this.steps++
       if (this.watch) this.watch(st, r, dt)
       // apply
@@ -339,6 +339,12 @@ class Planner extends Core {
     const seen = new Set(), l = []; for (const a of acts) { const k = a.mon; if (seen.has(k)) continue; seen.add(k); l.push(...this.chances(st, a)) } if (!l.length) return null; const [, train, get, a] = this.pick(l), o = []
     for (const [s, x] of train) if (st.xp[s] < x) { const z = this.trainer(st, s, x); if (!z) return null; o.push(...z) } for (const i of get) { if (this.shop.has(i)) o.push({ k: 'item', i }); else { const c = this.src(st, 'item', i), b = c.length ? this.choose(st, c, 1) : null; if (b) o.push(this.do(b, ['have', i, 1])); else if (this.spoil(i)) { const l = this.byItem.get(i); o.push(this.do(l[Math.floor(this.rng.next() * l.length)], ['have', i, 1])) } } } return [o, a]
   }
+  /* item i cannot be made any more (a well mastered kitchen makes only perfect food): block k ends here, and later blocks that need it take another recipe for the same thing */
+  reroute(pl, k, s2, i, sec) {
+    const T = this.T, g = pl.genes, x = g[k]; let n = 0; const needs = a => (a.inp || []).some(z => z[0] === i)
+    for (let p = k + 1; p < g.length; p++) { const y = g[p]; if (y.k !== 'do' || y.a === 'AGI') continue; const a = this.act(y.a); if (a.kind === 'combat' || a.m < 0 || !needs(a)) continue
+      const l = this.keys.map(q => T.acts[T.tiers[q][0]]).filter(b => b.m === a.m && b !== a && !needs(b)).map(b => [1 + b.inp.reduce((t, [j, q]) => t + q * Math.min(this.unit(j), this.mat[j] ? this.mat[j] * this.cg : BIG), 0), b]).filter(z => z[0] < 1e16); if (!l.length) return false; g[p] = { ...y, a: this.pick(l)[1].key }; n++ }
+    if (sec > 1) g[k] = { ...x, u: ['sec', 0, sec * 0.9999] }; else g.splice(k, 1); return n > 0 || sec > 1 }
   makers(i) { if (!this.makers_) { this.makers_ = new Map(); for (const k of this.keys) for (const n of this.T.tiers[k]) { const a = this.T.acts[n]; for (const [o] of a.perfect >= 0 ? [...a.out, [a.perfect]] : a.out || []) { if (!this.makers_.has(o)) this.makers_.set(o, []); this.makers_.get(o).push(a) } } } return this.makers_.get(i) || [] }      // actions that make it, also when an ingredient cannot be had yet
   spoil(i) { return !!this.byItem && this.byItem.has(i) && this.unit(i) >= 1e15 }      // drops from fights only, and none of them can be won now
   hard(st, i) { this.sources(this.live(st), 'gp', 0); return this.stronger(st, this.byItem.get(i) || []) }     // an item from fights that cannot be won or entered yet
@@ -400,7 +406,7 @@ class Planner extends Core {
     switch (kind) {
       case 'no': {
         const x = g[k], u = x.u, s2 = z.at, l = u[0] === 'xp' ? this.src(s2, 'xp', u[1]) : u[0] === 'have' ? this.src(s2, 'item', u[1]) : u[0] === 'gp' ? this.src(s2, 'gp') : null; if (!l) return null; const cur = x.k === 'do' ? this.act(x.a) : null
-        const b = this.choose(s2, l, u[0] === 'xp' ? u[2] - s2.xp[u[1]] : u[2], x.a); if (cur && cur.kind === 'combat' && u[0] === 'have' && z.sec < 1 && (!b || this.rng.next() < 0.3)) { const w = this.stronger(st, [cur]); if (w) { g.splice(k, 1, ...w[0], this.do(w[1], u)); return k } } if (!b) return null; const y = this.do(b, u); g.splice(k, 1, ...(z.sec > 1 ? [{ ...x, u: ['sec', 0, z.sec * 0.9999] }, y] : [y])); return k
+        const b = this.choose(s2, l, u[0] === 'xp' ? u[2] - s2.xp[u[1]] : u[2], x.a); if (cur && cur.kind === 'combat' && u[0] === 'have' && z.sec < 1 && (!b || this.rng.next() < 0.3)) { const w = this.stronger(st, [cur]); if (w) { g.splice(k, 1, ...w[0], this.do(w[1], u)); return k } } if (!b) return u[0] === 'have' && this.reroute(pl, k, s2, u[1], z.sec) ? k : null; const y = this.do(b, u); g.splice(k, 1, ...(z.sec > 1 ? [{ ...x, u: ['sec', 0, z.sec * 0.9999] }, y] : [y])); return k
       }
       case 'bare': g.splice(k, 1, ...(z.sec > 1 ? [{ ...g[k], u: ['sec', 0, z.sec * 0.9999] }] : []), { ...g[k], c: z.c }); return k
       case 'xp': return ins(this.trainer(st, what, amt + 1e-3)); case 'mxp': return ins(this.masts(st, what, amt + 1e-3)); case 'glove': return ins([{ k: 'glove', i: what }]); case 'course': return ins([{ k: 'buy', g: this.pick(this.T.obst[0].map(o => [1 + this.price(o), o]))[1] }])

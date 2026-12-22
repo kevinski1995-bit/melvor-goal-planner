@@ -17,7 +17,7 @@ class Core {
     this.sell = Float64Array.from(T.sell); this.xpt = Float64Array.from(T.xpt)
     this.sellable = []; for (let i = 0; i < nI; i++) if (T.sell[i] > 0) this.sellable.push(i)
     this.sellable.sort((a, b) => T.sell[a] - T.sell[b])
-    this.open = new Map(T.open); for (const [i] of goal.items) this.open.delete(i);      // chests are opened at once, but not those that are the goal
+    this.open = new Map(T.open); for (const [i] of goal?.items || []) this.open.delete(i);      // chests are opened at once, but not those that are the goal
     this.mat = new Float64Array(nI); for (const [i, p] of T.mat) this.mat[i] = p
     this.gearItem = new Uint8Array(nI); for (const i of T.gearitems) this.gearItem[i] = 1
     this.pas = new Uint8Array(nI); for (const i of T.pas) this.pas[i] = 1; this.eqItem = new Uint8Array(nI); for (const e of T.eq) this.eqItem[e.i] = 1
@@ -317,7 +317,7 @@ class Core {
     if (area && area.heal && !this.raw) { const p = Math.max(0, area.heal[1] - M0('flatSlayerAreaEffectNegation')) / 100; if (p) {      // heals so much of what it has left every few of its turns
       const n = area.heal[0] * (miv + (ms ? ms.reduce((s, y) => s + y.p * (y.n - 1) * y.d * 1000, 0) : 0)) * quick / (iv * slowed * lost), hit = W ? 2 * m.hp / W.turns / hc : 0, f = this.regrow(p, n, hc, (W ? 0 : minh * fac) / m.hp, (W ? hit : mh * fac) / m.hp); if (!(f < 100)) return null
       slowed *= f; healed = (1 + healed) * f - 1 } }
-    const wait = this.raw && m.sp && (m.heals ??= m.sp.some(x => x.life || x.fx.some(z => z[0] === 'regen'))) ? 0.25 : Math.max(250, 3000 + M('flatMonsterRespawnInterval')) / 1000, tk0 = slowed * (W ? W.turns * W.iv / 1000 : Math.max(m.hp / dps, this.attacks(Math.trunc(m.hp), hc, Math.max(1, Math.floor(minh * fac)), Math.max(1, Math.floor(mh * fac))) * iv / 1000)), natt0 = W ? W.turns * slowed : tk0 / iv * 1000
+    const wait = this.raw && (m.heals ??= !!m.area?.heal || !!m.sp?.some(x => x.life || x.fx.some(z => z[0] === 'regen'))) ? 0.25 : Math.max(250, 3000 + M('flatMonsterRespawnInterval')) / 1000, tk0 = slowed * (W ? W.turns * W.iv / 1000 : Math.max(m.hp / dps, this.attacks(Math.trunc(m.hp), hc, Math.max(1, Math.floor(minh * fac)), Math.max(1, Math.floor(mh * fac))) * iv / 1000)), natt0 = W ? W.turns * slowed : tk0 / iv * 1000
     // familiars attack every 3 s of the fight, the wait starts anew with every monster: mean number for a fight of length t. Their damage brings no experience
     let own = 1, sn = 0, sdmg = 0, si = 3, tk1 = tk0, na = natt0; const extra = cu && cu.currentHPDamageTakenOnAttack ? up * cu.currentHPDamageTakenOnAttack / 100 * 0.35 * (1 - res / 100) * 1000 / miv : 0
     if (v.smax || extra) { si = Math.max(0.25, r50(3000 * (1 + M('summoningAttackInterval') / 100) + M('flatSummoningAttackInterval')) / 1000); const top = Math.floor(v.smax * (1 + M('summoningMaxHit') / 100)), t1 = tk0 * lost; sdmg = v.smax ? hc1 * (1 + top) / 2 * T.tri[at][mat] * (1 - res / 100) : 0; if (v.smax) { const T1 = (W ? W.iv / 1000 : iv / 1000) * slowed * lost, f1 = W ? fac * W.D / (hc * (minh + mh) / 2) : fac, l = Math.max(1, minh * f1), h = Math.max(1, mh * f1), c = hc, z = this.pair(m.hp, T1, c, l, h, si, hc1, top * T.tri[at][mat] * (1 - res / 100)); own = z[3]; sn = z[2]; tk1 = z[0] / lost; na = z[1] * slowed } if (extra) { const f = 1 / (1 + extra * (v.smax ? tk1 : t1)); own *= f; sn *= f; tk1 *= f; na *= f } }
@@ -337,8 +337,8 @@ class Core {
       }
       tt *= haste; for (const [q, x, s] of dots) { const l = q / (tt / 1000); D += tt / 1000 * x * l / (1 + l * s) }   // an effect does not stack: it runs again only when it has ended
       if (off) big *= 1.3      // a stunned player takes 30 % more
-      if (big >= hp) return null; eatt = this.enemyAttacks(natt, iv / tt) * lost * kps; d = D * (1 - red) * eatt; eatt *= nh
-    } else { eatt = this.enemyAttacks(natt, iv / miv) * kps; d = mhc * (1 + mmh) / 2 * (1 - red) * eatt }
+      if (big >= hp) return null; eatt = this.enemyAttacks(natt, (W ? W.iv : iv) / tt) * lost * kps; d = D * (1 - red) * eatt; eatt *= nh
+    } else { eatt = this.enemyAttacks(natt, (W ? W.iv : iv) / miv) * kps; d = mhc * (1 + mmh) / 2 * (1 - red) * eatt }
     if (m.afflict && big >= hp * (1 - Math.min(50, Math.ceil(0.7 * eatt / kps)) / 100)) return null      // every attack takes one more percent of the maximum hitpoints
     if (area && area.poison) { const l = eatt * mhc * Math.max(0, area.mag - M0('flatSlayerAreaEffectNegation')) / 100; d += Math.min(1000, 0.1 * hp) * l / (1 + 10 * l) * (1 - red) }      // poison: a tenth of the hitpoints in 10 s
     if (W && W.enemy < 1) { eatt *= W.enemy; d *= W.enemy } if (m.frost) d += 0.3 * 0.03 * 0.8 * hp * (1 - red) / (iv / 1000) * fs
@@ -375,7 +375,7 @@ class Core {
     const cb = ws.find(x => x.fx.some(z => z[0] === 'combo')); if (cb) {      // combo: a stack with every hit of this attack, all gone with the first miss
       const [, , sz, mx] = cb.fx.find(z => z[0] === 'combo'), pn = Math.max(0, 1 - ws.reduce((s, x) => s + x.p, 0)), k = Math.max(1, Math.min(60, Math.round(n))); let miss = pn * (1 - f.hc), s = new Float64Array(mx + 1), sum = 0; for (const x of ws) if (x !== cb && !x.cant) miss += x.p * (1 - f.hc ** x.n); s[0] = 1
       for (let i = 0; i < k; i++) { for (let j = 1; j <= mx; j++) sum += s[j] * j; let c = s; for (let h = 0; h < cb.n; h++) { const d = new Float64Array(mx + 1); d[0] = 1 - f.hc; for (let j = 0; j <= mx; j++) d[Math.min(mx, j + 1)] += c[j] * f.hc; c = d } const o = new Float64Array(mx + 1); o[0] = miss; for (let j = 0; j <= mx; j++) o[j] += (1 - cb.p - miss) * s[j] + cb.p * c[j]; s = o }
-      mh *= 1 + (sz.maxHit || 0) * sum / k / 100
+      mh *= 1 + (sz.maxHit || 0) * sum / k / 100; acc *= 1 + (sz.accuracyRating || 0) * sum / k / 100; iv = Math.max(250, iv + (sz.flatAttackInterval || 0) * sum / k)
     }
     for (const x of ws) for (const [k, ch, sz, mx] of x.fx) { const q = x.p * ch * (x.cant ? 1 : f.hc); if (k === 'stack') { const s = fill(k === 'stack' ? x.p * ch : q, mx); iv += (sz.flatAttackInterval || 0) * s; acc *= 1 + (sz.accuracyRating || 0) * s / 100; mh *= 1 + (sz.maxHit || 0) * s / 100 } else if (k === 'weak') eva *= 1 + (sz[f.at + 'Evasion'] || sz.evasion || 0) / 100 * fill(q, 1); else if (k === 'haste') iv *= 1 + Math.min(1, x.p * mx) * sz / 100 }
     const hc = f.hc * this.hit(acc, eva) / this.hit(f.acc, f.eva), avg = hc * (f.minh + mh) / 2; let p0 = 1, D = 0, tt = iv, stun = 0, slow = 0, open = 0; const dots = []
@@ -449,6 +449,6 @@ class Core {
   }
 }
 const SBOW = { rangedStrengthBonus: 33 }, RON = []
-const MODEL = 9.6                                   // 9.6: monsters that heal every few turns, shields, stuns start an attack over, items an area asks for take a slot; 9.4: food heals no more than what is missing; 9.2: strongholds, stacks of Ahrenia; 9: Slayer Crossbow, Stormsnap, familiar pairs with resistance; 8: familiars, auroras and curses in fights; 7: tablets are used up by their own and by their synergy's event; 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
+const MODEL = 9.8                                   // 9.8: weapons with a combo get faster and less exact with every stack; 9.6: monsters that heal every few turns, shields, stuns start an attack over, items an area asks for take a slot; 9.4: food heals no more than what is missing; 9.2: strongholds, stacks of Ahrenia; 9: Slayer Crossbow, Stormsnap, familiar pairs with resistance; 8: familiars, auroras and curses in fights; 7: tablets are used up by their own and by their synergy's event; 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
 const modelOf = g => g.mxp.length ? MODEL + 0.1 : MODEL      // of a goal; +0.1: the pool is spent on masteries in an order that no longer changes with the search
 module.exports = { SUMXP, MODEL, modelOf, Core, Short, NUM, BIG }
