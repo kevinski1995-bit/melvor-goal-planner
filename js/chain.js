@@ -10,17 +10,17 @@ class Part extends Search {
   mutate(p) { this.last_ = this.credit(p); return super.mutate(p) }
 }
 class Chain {
-  constructor(T, goal, seed) { this.T = T; this.goal = goal; this.seed = seed; this.S = new Search(T, goal, seed); this.log = 0 }
+  constructor(T, goal, seed) { this.T = T; this.goal = goal; this.seed = seed; this.S = new Search(T, goal, seed); this.log = 0; this.gear = new Uint8Array(T.items.length); for (const e of T.eq) this.gear[e.i] = 1; for (const i of T.gearitems || []) this.gear[i] = 1 }
   /* parts of the goal in steps of levels; a skill that needs others (or all fights) comes in any order: its own search trains what it lacks */
   parts(tiers) {
     const P = this.S, R = P.rng, l = []; let lo = 0
     for (const L of tiers) { const z = []; for (const [s, x] of this.goal.xp) { const y = Math.min(x, L >= 99 ? x : P.X(L) + 1e-6); if (y > lo) z.push([R.next() + this.late(s) * (R.next() < 0.85), s, y]) } z.sort((a, b) => a[0] - b[0]); l.push(...z.map(q => ({ xp: [[q[1], q[2]]] }))) } return l
   }
   late(s) { const P = this.S, n = this.T.skills[s].slice(8); return P.cs.includes(s) ? s === P.STR || s === P.ATT ? 2 : s === P.PRAY || s === P.SLAY || s === P.HP ? 4 : 3 : n === 'Summoning' ? 1.5 : n === 'Township' ? 9 : ['Astrology', 'Agility', 'Thieving'].includes(n) ? 0 : 0.5 }      // fights with what the other skills can make
-  piece(st, part, secs, seed, limit = Infinity) {      // best plan for one part from state st: [genes, end state, seconds]
-    const g = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [], ...part }; const Q = new Part(this.T, g, seed, st); Q.t0 = this.now || 0; Q.f0 = Q.funds(st); if (this.prices) Q.worth_ = { xp: this.goal.xp.filter(z => z[0] !== part.xp?.[0][0] && this.prices[this.T.skills[z[0]]]).map(z => [z[0], z[1], 0.8 * this.prices[this.T.skills[z[0]]]]), gp: this.rest > 3 ? 0.5 * Math.min(Q.cg, 1e-2) : 0 }; if (Q.done(st)) return [[], st, 0]
-    for (const [i, q] of this.goal.items) Q.keep[i] = Math.max(q, Q.keep[i]); let p = Q.race(secs, 1500, 12); if (!p) return null; const e = p.snap.at(-1)[1]
-    const u = g.xp.length ? ['xp', g.xp[0][0], g.xp[0][1]] : null; const n = p.genes.length - 1; return [p.genes.map((x, k) => x.k === 'do' && (x.u[0] === 'goal' || k === n) && u ? { ...x, u } : x), Q.copy(e), p.T, Q.score(p)]      // the last block stops as soon as the part is done, whatever it was meant for
+  piece(st, part, secs, seed, from = null) {      // best plan for one part from state st: [genes, end state, seconds]
+    const g = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [], ...part }; const Q = new Part(this.T, g, seed, st); Q.t0 = this.now || 0; Q.f0 = Q.funds(st); if (this.prices) Q.worth_ = { xp: this.goal.xp.filter(z => !part.xp?.some(y => y[0] === z[0]) && this.prices[this.T.skills[z[0]]]).map(z => [z[0], z[1], 0.8 * this.prices[this.T.skills[z[0]]]]), gp: this.rest > 3 ? 0.5 * Math.min(Q.cg, 1e-2) : 0 }; if (Q.done(st)) return [[], st, 0]
+    for (const [i, q] of this.goal.items) Q.keep[i] = Math.max(q, Q.keep[i]); let p = null; if (from) { p = Q.plan(from); if (!Q.repair(p, Infinity, 0, 60)) return null; Q.last_ = 0; p = Q.anneal(p, secs, Q.rng.of([0.003, 0.02, 0.06])) } else p = Q.race(secs, 1500, 12); if (!p) return null; const e = p.snap.at(-1)[1]
+    const n = p.genes.length - 1, z = g.xp.find(z => p.snap[n][1].xp[z[0]] < z[1] - 1e-6) || g.xp[0], u = z ? ['xp', z[0], z[1]] : null; return [p.genes.map((x, k) => x.k === 'do' && (x.u[0] === 'goal' || k === n) && u ? { ...x, u } : x), Q.copy(e), p.T, Q.score(p)]      // the last block stops as soon as the part is done, whatever it was meant for
   }
   /* the cheapest next step first: every skill waits with its next level, the one that costs least time from here is done (costs only fall while others are done,
      so a price from earlier is a good guess and only the cheapest one has to be looked at again) */
@@ -37,6 +37,45 @@ class Chain {
       if (genes.length) genes.push({ k: 'cut' }); if (z.to >= z.x - 1) paid[T.skills[z.s]] = Math.min(1, r[2] / Math.max(1, z.to - st.xp[z.s])); genes.push(...r[0]); st = r[1]; t += r[2]; n++; N.shift(); const y = next(z.s, z.x); if (y) N.push(y)
     } this.sum = t; this.paid = paid; return genes
   }
+  /* a stretch of a finished plan, annealed alone: it has to end with at least the same experience, money and every item that is needed later, so the rest can go on as before */
+  stretch(p, secs, log = 0) {
+    const T_ = this.T, P = this.S, R = P.rng, G = p.genes, n = G.length, len = Math.min(n, R.of([8, 15, 25, 40, 60])); let k = P.byTime(p), i = Math.max(0, Math.min(n - len, k - R.int(len))), j = i + len; const st = p.snap[i][1], en = p.snap[j][1], T0 = p.snap[i][0], D = p.snap[j][0] - T0, later = p.us[j - 1] || [], end = j === n
+    const goal = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [] }; for (let s = 0; s < P.nS; s++) { const want = end ? P.gXp[s] || 0 : en.xp[s]; if (want > st.xp[s] * (1 + 1e-9) + 1) goal.xp.push([s, want * (1 - 1e-9)]) } if (end) { goal.items = this.goal.items; goal.gp = this.goal.gp } else { for (let x = 0; x < P.nI; x++) if (later[x] && en.items[x] > 1e-6) goal.items.push([x, en.items[x] * (1 - 1e-6)]); else if (this.gear[x] && en.items[x] >= 1 && st.items[x] < 1) goal.items.push([x, 1]); goal.gp = P.funds(en) * 0.999 }
+    for (const [m, x] of this.goal.mxp) { const y = end ? x : Math.min(x, en.mxp[m]); if (y > st.mxp[m] + 1) goal.mxp.push([m, y * (1 - 1e-9)]) }
+    if (!goal.xp.length && !goal.items.length) return p; const Q = new Search(this.T, goal, R.int(1e9), P.copy(st)); Q.t0 = T0; let q = Q.plan(G.slice(i, j)); if (!Q.repair(q, Infinity, 0, 20)) return p
+    const t1 = q.T; q = Q.anneal(q, secs, R.of([0.002, 0.01, 0.04])); if (!(q.T < Math.min(t1, D) - 1)) return p; const m = q.genes.length - 1; if (m < 0) return p
+    const new_ = q.genes.map((x, y) => { if (x.k !== 'do' || y < m && x.u[0] !== 'goal') return x; const a = q.snap[y][1], z = goal.xp.find(z => a.xp[z[0]] < z[1] - 1e-6 && (x.u[0] === 'goal' || y === m) && Q.act(x.a).skill === z[0]); return { ...x, u: z ? ['xp', z[0], z[1]] : ['sec', 0, q.snap[y + 1][0] - q.snap[y][0]] } })
+    const e2 = q.snap[m + 1][1]; if (!end) for (let b = 0; b < P.nB; b++) if (en.own[b] && !e2.own[b] && (T_.boosts[b].kind !== 'agility' || !T_.boosts[b].group)) new_.push({ k: 'buy', g: b })      // what was bought stays bought
+    const w = P.clone(p); w.genes.splice(i, len, ...new_); if (!P.repair(w, p.T - 1, i, 12)) { if (log > 1) console.log('    stretch', i, len, (D / 3600).toFixed(1), (q.T / 3600).toFixed(1), 'rest', w.why?.kind, this.T.items[w.why?.what] || ''); return p }
+    if (log) console.log(`    stretch ${i}+${len} ${(D / 3600).toFixed(1)} -> ${(q.T / 3600).toFixed(1)} h   plan ${(w.T / 3600).toFixed(1)}`); if (P.score(w) < P.score(p)) { this.swap = [G.slice(i, j), new_]; return w } return p
+  }
+  /* many workers on one plan: whoever finds a better stretch stores the plan at once, the others put their own finds into it. read() -> genes if the stored plan has changed since the last read, write(plan) -> stored? (only if better and nothing has changed) */
+  together(p, secs, read, write) {
+    const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u]); let mine = []
+    while (Date.now() - t0 < secs * 1000) {
+      const l = read(); if (l) {
+        let q = P.plan(l); if (P.repair(q, Infinity, 0, 60)) {
+          for (const [a, b] of mine) { const A = a.map(key), Q = q.genes.map(key), i = Q.findIndex((_, i) => A.every((x, n) => Q[i + n] === x)); if (i < 0) continue; const w = P.clone(q); w.genes.splice(i, a.length, ...b); if (P.repair(w, q.T - 1, i, 12) && P.score(w) < P.score(q)) q = w }
+          if (P.score(q) < P.score(p)) p = q; if (write(p)) mine = []
+        }
+      }
+      this.swap = null; const q = this.stretch(p, P.rng.of([2, 4, 8])); if (q !== p) { p = q; if (this.swap) mine.push(this.swap); if (write(p)) mine = [] }
+    } return p
+  }
+  /* a finished plan, part by part: one to three neighbouring parts are searched again from the state they start in, the rest is played after them */
+  improve(p, secs, log = 0) {
+    const P = this.S, R = P.rng, t0 = Date.now(); let n = 0, ok = 0; this.rest = 9
+    while (Date.now() - t0 < secs * 1000) {
+      if (!this.pure || R.next() < 0.5) { p = this.stretch(p, 4, log); continue }
+      const G = p.genes, C = [-1]; G.forEach((g, k) => { if (g.k === 'cut') C.push(k) }); C.push(G.length); const w = []; for (let k = 0; k + 1 < C.length; k++) w.push(p.snap[C[k + 1]][0] - p.snap[C[k] + 1][0] + 60)
+      let r = R.next() * w.reduce((a, b) => a + b, 0), k = 0; while (k < w.length - 1 && (r -= w[k]) > 0) k++; const m = R.of([1, 1, 2, 3]), i = C[k] + 1, k1 = Math.min(C.length - 1, k + m), j = C[k1], T0 = p.snap[i][0], D = p.snap[j][0] - T0; n++
+      const st = p.snap[i][1], en = p.snap[j][1], seg = G.slice(i, j).filter(g => g.k !== 'cut'), xp = new Map(); for (const g of G.slice(i, j)) if (g.k === 'do' && g.u[0] === 'xp') xp.set(g.u[1], Math.max(xp.get(g.u[1]) || 0, g.u[2])); let goals = [...xp].filter(z => st.xp[z[0]] < z[1]); if (!goals.length) continue
+      const last = new Set(); for (let q = k; q < k1; q++) for (let y = C[q + 1] - 1; y > C[q]; y--) if (G[y].k === 'do' && G[y].u[0] === 'xp') { last.add(G[y].u[1]); break } goals = goals.filter(z => last.has(z[0])); if (!goals.length) continue      // what each part was for
+      this.now = T0; const x = this.piece(P.copy(st), { xp: goals }, Math.min(12, 1.5 + D / 72000) * m, this.seed * 7919 + n, R.next() < 0.7 ? seg : null); const say = w => log > 1 && console.log('   ', w, goals.map(z => this.T.skills[z[0]].slice(8) + ' ' + P.level(z[1])).join(', '), (D / 3600).toFixed(1), x ? (x[2] / 3600).toFixed(1) : ''); if (!x || !x[0].length) { say('none'); continue }
+      const q = P.clone(p); q.genes.splice(i, j - i, ...x[0]); if (!P.repair(q, p.T - 1, i, 25)) { say('rest ' + q.why?.kind + ' ' + (this.T.items[q.why?.what] || '') + ' at ' + (q.why?.k - i)); continue } if (P.score(q) < P.score(p) - 1e-6) { ok++; p = q }
+      if (log) console.log(`   ${((Date.now() - t0) / 1000).toFixed(0)} s  ${(p.T / 3600).toFixed(1)} h  ${ok}/${n}  ${goals.map(z => this.T.skills[z[0]].slice(8) + ' ' + P.level(z[1])).join(', ')}  ${(D / 3600).toFixed(1)} -> ${(x[2] / 3600).toFixed(1)} h`)
+    } return p
+  }
   build(secs, tiers, order = this.parts(tiers)) {
     const T = this.T; let st = this.S.start_, genes = [], t = 0; const open = order.slice(); let n = 0
     while (open.length) { this.now = t;
@@ -49,9 +88,9 @@ class Chain {
 module.exports = { Chain }
 if (require.main === module) {
   const T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), g = process.argv[2], secs = +process.argv[3] || 4, seed = +process.argv[4] || 1, C = new Chain(T, T.goals[g], seed), V = new Conv(T), t0 = Date.now(); C.log = 1
-  const tiers = (process.env.TIERS || '99').split(',').map(Number), pf = path.join(__dirname, '../runs/prices.json'); if (process.env.PRICES !== '0' && fs.existsSync(pf)) C.prices = JSON.parse(fs.readFileSync(pf))[g]?.paid; const genes = process.env.ORDER ? C.build(secs, tiers) : C.greedy(secs, tiers); if (!genes) { console.log('no chain'); process.exit() } console.log('prices', JSON.stringify(C.paid)); console.log('chain', (C.sum / 3600).toFixed(1), 'h', genes.length, 'blocks', ((Date.now() - t0) / 1000).toFixed(0), 's')
+  const tiers = (process.env.TIERS || '99').split(',').map(Number), pf = path.join(__dirname, '../runs/prices.json'); if (process.env.PRICES !== '0' && fs.existsSync(pf)) C.prices = JSON.parse(fs.readFileSync(pf))[g]?.paid; const stored = process.env.STORED && JSON.parse(fs.readFileSync(path.join(__dirname, '../runs/plans', g + '.json'))).genes.map(x => V.from(x)), genes = stored || (process.env.ORDER ? C.build(secs, tiers) : C.greedy(secs, tiers)); if (!genes) { console.log('no chain'); process.exit() }  console.log('chain', (C.sum / 3600).toFixed(1), 'h', genes.length, 'blocks', ((Date.now() - t0) / 1000).toFixed(0), 's')
   const P = C.S; let p = P.plan(genes); if (!P.repair(p, Infinity, 0, 3000)) { console.log('whole plan', P.why || p.why); process.exit() } console.log('whole', (p.T / 3600).toFixed(1), 'h', p.genes.length, 'blocks')
-  if (+process.argv[5]) p = P.anneal(p, +process.argv[5], 0.003, 20); const q = P.plan(p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log('check', q.why); process.exit() }
+  if (+process.env.IMPROVE) p = C.improve(p, +process.env.IMPROVE, +process.env.LOG || 1); if (+process.argv[5]) p = P.anneal(p, +process.argv[5], 0.003, 20); const q = P.plan(p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log('check', q.why); process.exit() }
   const file = path.join(__dirname, '../runs/plans', g + '.json'); let old = null; try { old = JSON.parse(fs.readFileSync(file)) } catch { } console.log(g, (q.T / 3600).toFixed(1), 'h', q.genes.length, 'blocks, stored', old && (old.seconds / 3600).toFixed(1))
   if (!old || q.T < old.seconds - 1e-6) { fs.writeFileSync(file + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => V.to(x)), events: V.events(P, q), by: 'js', model: MODEL, time: new Date().toISOString() })); fs.renameSync(file + '.tmp' + process.pid, file); console.log('stored') }
 }

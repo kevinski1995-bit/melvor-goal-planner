@@ -15,12 +15,16 @@ if (process.argv[2] === 'worker') {
         const { Chain } = require('./chain.js'), R = P.rng, c = new Chain(T, T.goals[g], seed), last = Math.max(...T.goals[g].xp.map(z => P.level(z[1]))), tiers = R.of([[], [50], [40, 70], [50, 80], [30, 60, 85], [70], [70, 90], [40, 60, 80, 90]]).filter(L => L < last).concat(99)
         const pf = path.join(D, '../prices.json'), prices = () => { try { return JSON.parse(fs.readFileSync(pf)) } catch { return {} } }, w0 = prices()[g]      // seconds per XP of every skill in the best chain so far
         if (w0 && R.next() < 0.7) { const f = R.of([0.5, 1, 1.25]); c.prices = Object.fromEntries(Object.entries(w0.paid).map(([k, x]) => [k, x * f])) }
-        const l = c.greedy(R.of([1, 2, 4]) * (last > 60 ? 1 : 0.5), tiers, R.of([0, 0.3, 0.8])); if (l) { const f = P.plan(l); if (P.repair(f, Infinity, 0, 1500)) { r.chain = f.T; const all = prices(); if (!all[g] || f.T < all[g].sum) { all[g] = { sum: f.T, paid: c.paid }; fs.writeFileSync(pf + '.tmp' + process.pid, JSON.stringify(all)); fs.renameSync(pf + '.tmp' + process.pid, pf) } const w = P.anneal(f, secs, 0.004); if (!p || P.score(w) < P.score(p)) p = w; r.chained = w.T } }
+        const l = c.greedy(R.of([1, 2, 4]) * (last > 60 ? 1 : 0.5), tiers, R.of([0, 0.3, 0.8])); if (l) { const f = P.plan(l); if (P.repair(f, Infinity, 0, 1500)) { r.chain = f.T; const all = prices(); if (!all[g] || f.T < all[g].sum) { all[g] = { sum: f.T, paid: c.paid }; fs.writeFileSync(pf + '.tmp' + process.pid, JSON.stringify(all)); fs.renameSync(pf + '.tmp' + process.pid, pf) } r.chained = f.T; if (!p || P.score(f) < P.score(p)) p = f } }
       }
       if (!p) r.why = P.why ? `${P.why.kind} ${T.items[P.why.what] || P.why.what}` : '?'
       else {
-        p = P.anneal(p, secs * (!fresh ? 1 : old ? 0.4 : 0.2), 0.015); const chk = P.plan(p.genes); if (!P.repair(chk, Infinity, 0, 60)) throw P.why || chk.why; r.seconds = chk.T; r.blocks = chk.genes.length; r.tries = P.tries
-        const now = load(g); if (!now || now.model !== MODEL || chk.T < now.seconds - 1e-6) { fs.writeFileSync(file(g) + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), by: 'js', model: MODEL, time: new Date().toISOString() })); fs.renameSync(file(g) + '.tmp' + process.pid, file(g)) }
+        const save = (chk, now) => { if (now && now.model === MODEL && chk.T >= now.seconds - 1e-6) return false; fs.writeFileSync(file(g) + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), by: 'js', model: MODEL, time: new Date().toISOString() })); fs.renameSync(file(g) + '.tmp' + process.pid, file(g)); return true }
+        if (p.genes.length > 100) {        // long plans: stretch by stretch, together with the other workers
+          const { Chain } = require('./chain.js'), c = new Chain(T, T.goals[g], seed); let base = 0; c.S = P; p = c.together(p, secs, () => { const now = load(g); if (!now || now.model !== MODEL || now.seconds === base) return null; base = now.seconds; return now.genes.map(x => C.from(x)) }, q => { const now = load(g); if (now && now.model === MODEL && now.seconds !== base) return false; const k = save(q, now); if (k) base = q.T; return k })
+        } else p = P.anneal(p, secs * (!fresh ? 1 : old ? 0.4 : 0.2), 0.015)
+        const chk = P.plan(p.genes); if (!P.repair(chk, Infinity, 0, 60)) throw P.why || chk.why; r.seconds = chk.T; r.blocks = chk.genes.length; r.tries = P.tries
+        save(chk, load(g))
       }
     } catch (e) { r.why = e.kind ? 'Short ' + e.kind : e.stack.split('\n').slice(0, 3).join(' ') } process.send(r)
   })
