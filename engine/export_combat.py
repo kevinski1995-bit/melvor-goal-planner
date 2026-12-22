@@ -27,9 +27,10 @@ def effect(e):
     if i in('Stun','Sleep','Freeze'): return ['stun',ch,1,par.get('turns',1)]
     if i=='Slow': return ['slow',ch,par.get('magnitude',0),par.get('turns',1)]
     if i=='Frostburn': return ['frost',ch,3,2]
+    if dot and x.get('templateID')=='melvorD:Regen': return ['regen',ch,dot['maxPercent'],par['procs']*par['interval']/1000]      # heals the attacker
     if dot and 'procs' in par: return ['dot'+dot['maxRoll'],ch,dot['maxPercent'],par['procs']*par['interval']/1000]
     m=[g.get('modifiers',{}) for g in x.get('statGroups',[])]
-    if m and 'maxStacks' in par: return ['stack',ch,{k:v if not isinstance(v,list) else v[0]['value'] for k,v in m[0].items()},par['maxStacks']]
+    if m and 'maxStacks' in par: return ['combo' if x.get('templateID')=='melvorD:Combo' else 'stack',ch,{k:v if not isinstance(v,list) else v[0]['value'] for k,v in m[0].items()},par['maxStacks']]
     if m and x.get('target')=='Target' and any(k.endswith('vasion') or k=='accuracyRating' for k in m[0]): return ['weak',ch,m[0],0]
     if m and x.get('target')=='Target' and 'damageTaken' in m[0]: return ['open',ch,30,par.get('turns',1)]
     if m and x.get('target')=='Self' and 'attackInterval' in m[0]: return ['haste',ch,m[0]['attackInterval'],par.get('turns',1)]
@@ -63,12 +64,42 @@ def mods(d,SI,src=''):
             if sc and k not in('foodHealingValue',): miss.setdefault(k+str(sorted(sc)),src); continue
             out.append([k,x])
     return out
+NORMAL=dict(type='DamageType',character='Player',damageType='melvorD:Normal')
+def always(c):
+    """fighting styles in which a condition always holds (all damage is Normal in the base game), None if it depends on the fight"""
+    if c==NORMAL: return ('melee','ranged','magic')
+    if c.get('type')=='CombatType' and c.get('character')=='Player' and c.get('targetAttackType')=='any': return (c['thisAttackType'],)
+    if c.get('type')=='Every':
+        l=[always(x) for x in c['conditions']]; return None if None in l else tuple(a for a in ('melee','ranged','magic') if all(a in z for z in l))
+    return None
+def onhit(it):
+    """effects of a worn piece: [fighting styles, 'out' with own hits | 'in' when hit, effect]"""
+    out=[]
+    for e in it.get('combatEffects') or []:
+        st=always(e['condition']) if e.get('condition') else ('melee','ranged','magic'); w={'HitWithAttack':'out','PostAttack':'out','HitByFirstAttack':'in'}.get(e.get('appliesWhen'))
+        if st is None or w is None: continue
+        tb=[dict(e,effectID=z['effectID'],chance=e.get('chance',100)*z['weight']/sum(y['weight'] for y in TABLES[e['tableID']]),initialParams=z.get('initialParams',[])) for z in TABLES[e['tableID']]] if 'tableID' in e else [e]
+        out+=[[list(st),w,x] for z in tb for x in [effect(z)] if x[0][0]!='?']
+    return out
+TABLES={ns+':'+t['id']:t['table'] for d,ns in load() for t in d.get('combatEffectTables',[])}
 def fill(T,I,SI,boost_mods):
     D={'melvorD':CB.D0,'melvorF':CB.F0}; ns=CB._ns
     for e in T['eq']:
-        it=ITEMS[T['items'][e['i']]]; e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['spec']=specials(it) if it.get('specialAttacks') else 0
-        pr=it.get('providedRunes'); 
+        it=ITEMS[T['items'][e['i']]]; e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['mods']+=[['bigRon',1]] if it['id']=='Big_Ron' else []; e['spec']=specials(it) if it.get('specialAttacks') else 0
+        for c in it.get('conditionalModifiers') or []:
+            m=mods(c.get('modifiers'),SI,T['items'][e['i']]) if always(c['condition']) else []
+            for a in always(c['condition']) or ():
+                if m: e.setdefault('cond',{}).setdefault(a,[]).extend(m)
+        h=onhit(it)
+        if h: e['hit']=h
+        pr=it.get('providedRunes')
         if pr: e['prov']=[[I(r['id']),r['quantity']] for r in pr]
+    T['eq']=[e for e in T['eq'] if e['stats'] or e['mods'] or e.get('cond') or e.get('hit')]; worn={T['items'][e['i']] for e in T['eq']}
+    T['csets']=[]      # pieces that do more together, in fights
+    for n,d in D.items():
+        for z in d.get('itemSynergies',[]):
+            m=mods(z.get('playerModifiers'),SI,'set'); l=[ns(q,n) for q in z['itemIDs']]
+            if m and all(q in worn for q in l): T['csets'].append([[I(q) for q in l],m])
     for b in T['boosts']: b['cm']=mods(boost_mods(b['key']),SI,b['key'])
     T['prayers']=[]
     for n,d in D.items():
@@ -90,7 +121,7 @@ def fill(T,I,SI,boost_mods):
             z=a.get('areaEffect') or {}; m=mods(z.get('modifiers'),SI,a['id']) if z.get('target')=='Player' else []
             for i in a['monsterIDs']: ar[ns(i,n)]=dict(id=a['id'],mods=m,mag=z.get('magnitude',0),other=bool(z) and not m)
     for i,m in T['mon'].items():
-        lv=CB.MON[i]['lv']; g=lambda k:lv.get(k,1); base=.25*(g('Defence')+g('Hitpoints')); m['clv']=math.floor(base+max(.325*(g('Attack')+g('Strength')),.325*math.floor(3*g('Ranged')/2),.325*math.floor(3*g('Magic')/2)))
+        m['boss']=bool(RAWMON[i].get('isBoss')); m['afflict']=m.get('afflict',False) or 'melvorF:Purity' in RAWMON[i].get('passives',[]); lv=CB.MON[i]['lv']; g=lambda k:lv.get(k,1); base=.25*(g('Defence')+g('Hitpoints')); m['clv']=math.floor(base+max(.325*(g('Attack')+g('Strength')),.325*math.floor(3*g('Ranged')/2),.325*math.floor(3*g('Magic')/2)))
         if m['special']: m['sp']=specials(RAWMON[i]); m['passive']=RAWMON[i].get('passives') or []
         m['canSlayer']=bool(CB.MON[i]['slayer'])
         if i in ar: m['area']=ar[i]

@@ -23,6 +23,9 @@ class Planner extends Core {
     if (!sl.size) return []
     let best = [], v = this.worth(a, this.at(this.ctx(st, a, ci, best), st), u)
     for (const gs of sl.values()) { let b = null; for (const g of gs) { const w = this.worth(a, this.at(this.ctx(st, a, ci, [...best, g]), st), u); if (w > v * (1 + 1e-9)) { v = w; b = g } } if (b) best = [...best, b] }
+    if (a.sets) for (const [ids] of a.sets) {      // a whole set instead of the best single pieces
+      const l = ids.map(i => [...sl.values()].flat().find(g => g[0] === i)); if (l.some(g => !g)) continue; const o = [...best.filter(g => !l.some(h => h[1] === g[1])), ...l], w = this.worth(a, this.at(this.ctx(st, a, ci, o), st), u); if (w > v * (1 + 1e-9)) { v = w; best = o }
+    }
     return best
   }
   reached(st, u) { switch (u[0]) { case 'xp': return st.xp[u[1]] >= u[2] - 1e-6; case 'have': return st.items[u[1]] >= u[2] * (1 - 1e-9); case 'gp': return this.funds(st) >= u[2] - 1e-6; case 'mxp': return st.mxp[u[1]] >= u[2] - 1e-6; case 'marks': return st.marks[u[1]] >= u[2] - 1e-9; case 'pool': return !(this.unmastered(st, u[1]) > 1e-6) } return false }
@@ -264,17 +267,18 @@ class Planner extends Core {
         const lvA = lv0.map((x, n) => grow.has(this.cs[n]) ? Math.max(x, L) : x), can = e => e.reqs.every(([s, q]) => q <= (lvA[this.cs.indexOf(s)] ?? 1)); if (L > 1 && lvA.every((x, n) => x === lv0[n])) continue
         const up = grow_ => { let t = 0; lvA.forEach((x, n) => { if (x > lv0[n]) t += this.lt(this.cs[n], this.X(x)) - this.lt(this.cs[n], Math.max(st.xp[this.cs[n]], this.start_.xp[this.cs[n]])) }); return Math.max(0, t) }, tl = up(); if (!(tl < 1e16)) break
         const train = this.cs.flatMap((s, n) => lvA[n] > lv0[n] ? [[s, this.X(lvA[n]) + 1e-6]] : []); let any = false
-        for (const price of [0, 1800, 36000, 1e15]) {           // with what is there, and with pieces up to a price
-          const eq = price ? T.eq.map((_, n) => n).filter(n => own.includes(n) || can(T.eq[n]) && (this.shop.has(T.eq[n].i) ? this.recipe(st, T.eq[n].i) : this.unit(T.eq[n].i)) < price) : own; const f = this.fight(st, a, lvA, eq, undefined, this.finite); if (typeof f === 'string') continue
-          const get = price ? f.worn.filter(i => st.items[i] < 1 - 1e-9) : []; out.push([1 + base + tl + get.reduce((t, i) => t + (this.shop.has(i) ? this.recipe(st, i) : this.unit(i)), 0), train, get, a]); any = true; if (!price) break
+        for (const price of L >= 90 ? [0, 1800, 36000, 1e15, 1e16] : [0, 1800, 36000, 1e15]) {      // with what is there, with pieces up to a price, and last with some pieces from fights that are lost now themselves
+          const eq = price ? T.eq.map((_, n) => n).filter(n => own.includes(n) || can(T.eq[n]) && ((this.shop.has(T.eq[n].i) ? this.recipe(st, T.eq[n].i) : this.unit(T.eq[n].i)) < price || price > 1e15 && this.rng.next() < 0.7 && this.spoil(T.eq[n].i))) : own; const f = this.fight(st, a, lvA, eq, undefined, this.finite); if (typeof f === 'string') continue
+          const get = price ? f.worn.filter(i => st.items[i] < 1 - 1e-9) : []; out.push([1 + base + tl + get.reduce((t, i) => t + Math.min(this.shop.has(i) ? this.recipe(st, i) : this.unit(i), 4e5), 0), train, get, a]); any = true; if (!price) break
         } if (any) hits++
       }
     } return out
   }
   stronger(st, acts) {
     const seen = new Set(), l = []; for (const a of acts) { const k = a.mon; if (seen.has(k)) continue; seen.add(k); l.push(...this.chances(st, a)) } if (!l.length) return null; const [, train, get, a] = this.pick(l), o = []
-    for (const [s, x] of train) if (st.xp[s] < x) { const z = this.trainer(st, s, x); if (!z) return null; o.push(...z) } for (const i of get) { if (this.shop.has(i)) o.push({ k: 'item', i }); else { const c = this.src(st, 'item', i), b = c.length ? this.choose(st, c, 1) : null; if (b) o.push(this.do(b, ['have', i, 1])) } } return [o, a]
+    for (const [s, x] of train) if (st.xp[s] < x) { const z = this.trainer(st, s, x); if (!z) return null; o.push(...z) } for (const i of get) { if (this.shop.has(i)) o.push({ k: 'item', i }); else { const c = this.src(st, 'item', i), b = c.length ? this.choose(st, c, 1) : null; if (b) o.push(this.do(b, ['have', i, 1])); else if (this.spoil(i)) { const l = this.byItem.get(i); o.push(this.do(l[Math.floor(this.rng.next() * l.length)], ['have', i, 1])) } } } return [o, a]
   }
+  spoil(i) { return !!this.byItem && this.byItem.has(i) && this.unit(i) >= 1e15 }      // drops from fights only, and none of them can be won now
   hard(st, i) { this.sources(this.live(st), 'gp', 0); return this.stronger(st, this.byItem.get(i) || []) }     // an item from fights that cannot be won or entered yet
   onTask(c) { const v = this.vars[c]; return v.t1 ??= this.variant(v.pr, v.pot, 1) }
   /* variants worth considering as sources: no prayer, and the strongest prayers for this kind of attack */

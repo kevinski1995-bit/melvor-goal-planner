@@ -63,11 +63,11 @@ for src,ns in ((D0,'melvorD'),(F0,'melvorF')):
     for d in src.get('dungeons',[]):
         DUNGEONS.append(dict(id=ns+':'+d['id'],name=d['name'],monsters=d['monsterIDs'],rewards=d.get('rewardItemIDs',[]),reqs=area_reqs(d),bones=d.get('dropBones',False)))
 # equipment
-EQUIP=[]
+EQUIP=[]; WORN=('Helmet','Platebody','Platelegs','Boots','Gloves','Cape','Amulet','Ring','Weapon','Shield')      # pieces without stats count too when they do something in a fight
 for iid,it in ITEMS.items():
-    if it.get('equipmentStats') and it.get('validSlots') and 'DEBUG' not in iid and it.get('category')!='Events' and not it.get('golbinRaidExclusive'):
+    if (it.get('equipmentStats') or (it.get('modifiers') or it.get('conditionalModifiers') or it.get('combatEffects')) and it.get('validSlots',['-'])[0] in WORN) and it.get('validSlots') and 'DEBUG' not in iid and it.get('category')!='Events' and not it.get('golbinRaidExclusive'):
         st={}
-        for e in it['equipmentStats']:
+        for e in it.get('equipmentStats') or []:
             if 'key' in e: st[e['key']]=st.get(e['key'],0)+e['value']
         rq=[(('xp',r['skillID']),X(r['level'])) for r in it.get('equipRequirements',[]) if r['type']=='SkillLevel']
         if any(r['type']!='SkillLevel' for r in it.get('equipRequirements',[])): rq.append((('unsupported','equipreq'),1))
