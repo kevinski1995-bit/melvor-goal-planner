@@ -40,13 +40,22 @@ def effect(e):
     if m and x.get('target')=='Target' and any(k.endswith('vasion') or k=='accuracyRating' for k in m[0]): return ['weak',ch,m[0],0]
     if m and x.get('target')=='Target' and 'damageTaken' in m[0]: return ['open',ch,30,par.get('turns',1)]
     if m and x.get('target')=='Self' and 'attackInterval' in m[0]: return ['haste',ch,m[0]['attackInterval'],par.get('turns',1)]
+    if guard(e): return ['none',0,0,0]
     return ['?'+i,ch,0,0]
+def guard(e):
+    """what makes a monster harder to hit for some of its turns (Elusiveness, Stone Wall)"""
+    x=EFFECTS.get(e['effectID'],{}); par={p['name']:p.get('initialValue',0) for p in x.get('parameters',[])}; par.update({p['name']:p.get('value',0) for p in e.get('initialParams',[])}); m=[g.get('modifiers',{}) for g in x.get('statGroups',[])]
+    if not m or x.get('target')!='Self' or 'maxStacks' in par: return []
+    d={k:v if not isinstance(v,list) else v[0]['value'] for k,v in m[0].items()}
+    return [['guard',1,d,par.get('turns',1)]] if any(d.get(k,0)>0 for k in('evasion','meleeEvasion','rangedEvasion','magicEvasion','flatResistance')) else []
 def specials(m):
     l=m.get('specialAttacks') or []; ov=m.get('overrideSpecialChances'); out=[]
     for n,a in enumerate(l):
-        s=ATTACKS[a]; fx=[effect(e) for e in s.get('prehitEffects',[])+s.get('onhitEffects',[]) if 'effectID' in e]
+        s=ATTACKS[a]; fx=[f for e in s.get('prehitEffects',[])+s.get('onhitEffects',[]) if 'effectID' in e for f in [effect(e)]+guard(e) if f[0]!='none']
         dm=[[d['damageType'] if d['damageType']=='Normal' else d['character'][0]+d['maxRoll'],d.get('amplitude',d.get('maxPercent',0)),d.get('minPercent',d.get('maxPercent',0)) if d.get('roll') else d.get('maxPercent',0)] for d in s.get('damage',[])]
-        out.append(dict(p=(ov[n] if ov else s['defaultChance'])/100,n=s.get('attackCount',1),d=s.get('attackInterval',50)/1000,cant=bool(s.get('cantMiss')),dmg=dm,fx=fx,breath=bool(s.get('isDragonbreath')),life=s.get('lifesteal',0),normal=bool(s.get('canNormalAttack')),id=a))
+        p=(ov[n] if ov else s['defaultChance'])/100; iv=next((x['value'] for x in m.get('equipmentStats',[]) if x['key']=='attackSpeed'),4000)/1000; tn=max([f[3]/iv if f[0].startswith('dot') else f[3] for f in fx if f[0] in('haste','guard','slow','stun') or f[0].startswith('dot')]+[0])
+        if s.get('canNormalAttack') and fx: p=1/(1/p+tn)      # while its effect holds the monster attacks as usual instead: casts per turn
+        out.append(dict(p=p,n=s.get('attackCount',1),d=s.get('attackInterval',50)/1000,cant=bool(s.get('cantMiss')),dmg=dm,fx=fx,breath=bool(s.get('isDragonbreath')),life=s.get('lifesteal',0),normal=bool(s.get('canNormalAttack')),id=a))
     return out
 def mods(d,SI,src=''):
     """{'key': value | [{scope.., value}]} -> [[key, value]]; magic keys with a spell category become 'key:Category'"""
@@ -123,7 +132,7 @@ def fill(T,I,SI,boost_mods):
         for z in d.get('itemSynergies',[]):
             m=mods(z.get('playerModifiers'),SI,'set'); st={x['key']:x['value'] for x in z.get('equipmentStats',[])}; l=[ns(q,n) for q in z['itemIDs'] if q not in KIND]; k=[KIND[q] for q in z['itemIDs'] if q in KIND]
             if (m or st) and all(q in have for q in l): T['csets'].append([[I(q) for q in l],m,k[0] if k else 0,st])
-    part_of={i for z in T['csets'] for i in z[0]}; T['eq']=[e for e in T['eq'] if e['stats'] or e['mods'] or e.get('cond') or e.get('hit') or e['i'] in part_of or e['slot'].startswith('Enh')]
+    part_of={i for z in T['csets'] for i in z[0]}; T['eq']=[e for e in T['eq'] if e['stats'] or e['mods'] or e.get('cond') or e.get('hit') or e['i'] in part_of or T['items'][e['i']] in CB.ENTRY or e['slot'].startswith('Enh')]
     for b in T['boosts']: b['cm']=mods(boost_mods(b['key']),SI,b['key'])
     T['prayers']=[]
     for n,d in D.items():
@@ -144,12 +153,14 @@ def fill(T,I,SI,boost_mods):
     for n,d in D.items():
         for a in d.get('slayerAreas',[]):
             z=a.get('areaEffect') or {}; m=mods(z.get('modifiers'),SI,a['id']) if z.get('target')=='Player' else []
-            for i in a['monsterIDs']: ar[ns(i,n)]=dict(id=a['id'],mods=m,mag=z.get('magnitude',0),other=bool(z) and not m)
+            for i in a['monsterIDs']: ar[ns(i,n)]=dict(id=a['id'],mods=m,mag=z.get('magnitude',0),poison=(z.get('applicator') or {}).get('effectID')=='melvorD:Poison')
     for i,m in T['mon'].items():
         m['boss']=bool(RAWMON[i].get('isBoss')); m['afflict']=m.get('afflict',False) or 'melvorF:Purity' in RAWMON[i].get('passives',[]); lv=CB.MON[i]['lv']; g=lambda k:lv.get(k,1); base=.25*(g('Defence')+g('Hitpoints')); m['clv']=math.floor(base+max(.325*(g('Attack')+g('Strength')),.325*math.floor(3*g('Ranged')/2),.325*math.floor(3*g('Magic')/2)))
         if m['special']: m['sp']=specials(RAWMON[i]); m['passive']=RAWMON[i].get('passives') or []
         m['mlv']=g('Magic'); m['canSlayer']=bool(CB.MON[i]['slayer'])
         if i in ar: m['area']=ar[i]
+        for x in RAWMON[i].get('combatEffects',[]):
+            if x.get('effectID')=='melvorD:SlayerEndOfTurnCurrentHealing': q={y['name']:y['value'] for y in x['initialParams']}; m['area']['heal']=[q['XTurns'],q['percent']]      # heals so much of its current hitpoints every so many of its turns, less what negates the area
     for d in T['dung']: T['mon']['dungeon:'+d['id']]=dict(name=d['name'],hp=1,res=0,atype='melee',loot=d['loot']+[[d['done'],1]],lc=1,bones=None,gp=0,frost=False,special=False,off=[1,1,4000,'melee'],eva=dict(melee=1,ranged=1,magic=1),clv=0,canSlayer=False)
     cat={}
     for n,d in D.items():
