@@ -7,6 +7,7 @@
 const { Core, BIG } = require('./core.js')
 const LOW = new Set(['skillInterval', 'flatSkillInterval', 'miningNodeRespawnInterval', 'smithingCoalCost', 'flatSmithingCoalCost', 'flatSummoningShardCost', 'flatTier1SummoningShardCost', 'flatTier2SummoningShardCost', 'flatTier3SummoningShardCost', 'thievingStunInterval', 'flatCraftingDragonhideCost'])   // less is better
 const SWITCH = ['perfectCookChance', 'cannotFishJunk', 'fishingSpecialChance', 'bonusFishingSpecialChance', 'thievingAutoSellPrice', 'summoningSynergy_Ent_Leprechaun', 'woodcuttingJewelryChance']                                    // good for one thing, bad for another: both ways are looked at
+const uses = t => t[1] + (t[4] || 0) + (t[5] || 0) > 0, NCX = 1.2          // tablets an action uses up; most a gear can add to XP outside combat
 class Bound extends Core {
   /* best value of every modifier an action can have; L = highest own level (requirements above it are out) */
   most(a, L, ml = 99) {
@@ -29,7 +30,7 @@ class Bound extends Core {
     if (S.flatCoalGainedOnCookingFailure) o.items.set(this.T.coal, Math.max(0, o.items.get(this.T.coal) || 0) + 0.3 * S.flatCoalGainedOnCookingFailure)
     this.sums = () => [Object.create(null), []]; const r0 = this.rates(a, null, [], null, 0, 0, 1); o.xp0 = r0.xp / r0.aps / (a.kind === 'cooking' || a.kind === 'thieving' ? 1 : 1); if (a.fish) o.xp0 = Math.min(o.xp0, 0); this.sums = keep
     // tablets can bring Summoning XP with every action
-    let sx = 0; for (const c of a.combos || []) { let x = 0; for (const [, cons, l] of c.tabs) if (cons) x += o.t * l / ((l + 10) / 10); sx = Math.max(sx, x) } if (sx) o.xp2.set(this.SUM, Math.max(sx * 1.0001, o.xp2.get(this.SUM) || 0)); return o
+    let sx = 0; for (const c of a.combos || []) { let x = 0; for (const [, n0, l, , n1 = 0, n2 = 0] of c.tabs) x += (n0 + n1 + n2) * o.t * 1.2 * l / ((l + 10) / 10); sx = Math.max(sx, x) } if (sx) o.xp2.set(this.SUM, Math.max(sx * 1.0001, o.xp2.get(this.SUM) || 0)); return o
   }
   // ---- value of one action with a given set of modifiers, per action
   per(a, lists, L, ml = 0, ps = 0) {
@@ -242,7 +243,7 @@ Bound.prototype.block = function (P, E) {
       const [k, g, l, gr] = z; let bef, aft; if (k === 'p') { const n0 = pools.indexOf(z); bef = mods(pools.slice(0, n0)); aft = new Set(mods(pools.slice(n0 + 1))) } else if (k === 'b' && !gr) { const up = T.boosts[g].anc; if (up.length) bef = mods(parts.filter(z => z[0] === 'b' && up.includes(z[1]))); const dn = mods(parts.filter(z => z[0] === 'b' && T.boosts[z[1]].anc.includes(g))); if (dn.length) aft = new Set(dn) }
       const u = use(k + g, l, gr, bef, aft); if (u < 0) continue; if (k === 'b') P.row([[u, 1 / cap], [E.boost(g), -1]], null, 0); if (k === 'g') P.row([[u, 1 / cap], [E.own(g), -1]], null, 0); if (k === 'p' && a.m >= 0) { const w = stone('pool:' + T.skills[s] + ':' + z[4], z[4] / 100 * this.cap[s], -1); P.row([[u, 1 / cap], [w.v, -1]], null, 0) }
     }
-    for (const c of combos) { const slot = combos === one ? 'combo' + kind3(c) : 'combo', u = use('c' + c.name, c.mods, slot); let j = u; if (u < 0) { if (!c.tabs.some(t => t[1])) continue; j = P.v(`u:c${c.name}:${a.key}:${tag}`, 0); group(slot, j) } for (const [i] of c.tabs) E.needItem(j, 1 / cap, i); if (c.pot) E.needItem(j, 1 / cap, c.pot[0]); for (const [i, cons, l] of c.tabs) if (cons) { it(i).push([j, -0.2]); secondary[this.SUM].push([j, base.t * l / ((l + 10) / 10)]) } if (c.pot) it(c.pot[0]).push([j, -1 / (c.pot[1] * 6)]); for (const i of c.use) it(i).push([j, -1]) }
+    for (const c of combos) { const slot = combos === one ? 'combo' + kind3(c) : 'combo', u = use('c' + c.name, c.mods, slot); let j = u; if (u < 0) { if (!c.tabs.some(uses)) continue; j = P.v(`u:c${c.name}:${a.key}:${tag}`, 0); group(slot, j) } for (const [i] of c.tabs) E.needItem(j, 1 / cap, i); if (c.pot) E.needItem(j, 1 / cap, c.pot[0]); for (const t of c.tabs) if (uses(t)) { const [i, n0, l, , n1 = 0, n2 = 0] = t; if (n0) it(i).push([j, -0.2 * n0]); secondary[this.SUM].push([j, (n0 + n1 + n2) * base.t * NCX * l / ((l + 10) / 10)]) } if (c.pot) it(c.pot[0]).push([j, -1 / (c.pot[1] * 6)]); for (const i of c.use) it(i).push([j, -1]) }
     if (this.probe) this.probe({ a, L, g0, base, mine, parts, combos, slot3: combos === one ? kind3 : () => 0, used, least: this.action(a, L, i1 < tiers.length ? tiers[i1][1] - 1 : 99).t })
     for (const l of groups.values()) P.row(l, null, 0); const w = P.v(`t:${a.key}:${tag}`, 1); P.row([...tl.map(([j, x]) => [j, -x]), [n, -this.action(a, L, i1 < tiers.length ? tiers[i1][1] - 1 : 99).t], [w, 1]], 0, null)
   }); P.cur = -1

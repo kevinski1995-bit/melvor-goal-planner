@@ -104,7 +104,7 @@ class Core {
     }
     const w = S('woodcuttingXPAddedAsFiremakingXP'); if (w && sk === WC) xp2.push([T.skills.indexOf('melvorD:Firemaking'), xp * w / 100])
     const tp = Math.min(80, Math.max(0, S('summoningChargePreservationChance'))) / 100, eq = new Set()
-    if (c) for (const [it, cons, L, f] of c.tabs) { eq.add(f); if (cons) { add(it, -aps * (1 - tp)); xp2.push([T.skills.indexOf('melvorD:Summoning'), aps * (I / 1000) * L / ((L + 10) / 10)]) } }
+    if (c) for (const [it, n0, L, f, n1 = 0, n2 = 0] of c.tabs) { const n = n0 + n1 * succ + n2 * (1 - succ); eq.add(f); if (n) { add(it, -aps * n * (1 - tp)); xp2.push([T.skills.indexOf('melvorD:Summoning'), aps * n * (I / 1000) * L / ((L + 10) / 10) * (1 + S('nonCombatSkillXP') / 100)]) } }      // n tablets per action: every time, when it works, when it fails
     for (const [f, d] of a.fams) marks.push([f, aps * Math.min(1, (eq.has(f) ? (a.m >= 0 ? 2.5 : 2) : 1) * I / d / 100)])
     // side products (finish_rates)
     for (const [i, q] of a.side) add(i, aps * succ * q * (i === T.nest && S('woodcuttingJewelryChance') ? 1 - Math.min(100, S('woodcuttingJewelryChance')) / 100 : 1))
@@ -377,5 +377,5 @@ class Core {
   }
 }
 const RON = []
-const MODEL = 6                                     // 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
+const MODEL = 7                                     // 7: tablets are used up by their own and by their synergy's event; 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
 module.exports = { MODEL, Core, Short, NUM, BIG }

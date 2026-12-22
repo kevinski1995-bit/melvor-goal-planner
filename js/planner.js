@@ -42,7 +42,7 @@ class Planner extends Core {
         if (u[0] === 'have' && !a.out.some(o => o[0] === u[1])) { const b = this.T.tiers[g.a].map(x => this.T.acts[x]).find(b => b.out.some(o => o[0] === u[1])); if (b) for (const q of b.reqs) if (q[0] === 1 && !this.has(st, q)) throw new Short(k, 'mxp', q[1], q[2]) }
       }
       if (a !== lastA) { for (const q of a.reqs) this.need(st, q, k); if (!combat && !course) for (const q of a.combos[g.c].reqs) this.need(st, q, k); ctx = null; lastA = a }
-      const lift = g.p && !this.mg.length && !combat && !course && a.m >= 0 ? this.lift(st, a) : 0
+      const lift = g.p && !this.mg.length && !combat && !course && a.m >= 0 ? this.lift(st, a) : 0; if (lift && this.reached(st, u)) break
       let r, gn = ''
       if (combat) { eq = this.worn(st); r = this.fight(st, a, undefined, eq, undefined, null, g.c); if (typeof r === 'string') try { this.lack(st, a, r, k, u, sec, g.c) } catch (e) { if (e.kind === 'no') { e.at = st; e.sec = sec } throw e }
         if (shot >= 0 && st.items[shot] < 1 - 1e-9) {   // ammunition used up: get more instead of living on what the monster drops
@@ -52,10 +52,11 @@ class Planner extends Core {
       }
       else if (course) { r = this.lap(st); if (!r) throw new Short(k, 'course') }
       else {
-        const c = a.combos[g.c]; if (c.pot && st.items[c.pot[0]] <= 1e-9) throw new Short(k, 'item', c.pot[0], 20); for (const f of c.tabs) if (st.items[f[0]] <= 1e-9) throw new Short(k, 'item', f[0], 20)
+        const c = a.combos[g.c]
         for (const i of c.use) if (st.items[i] < 1) throw new Short(k, 'glove', i)
         if (!ctx || a.gear.length) { let s = ''; for (const q of a.gear) s += st.items[q[0]] >= 1 - 1e-9 ? '1' : '0'; s += this.level(st.xp[a.skill]); if (s !== gearK || !ctx) { gear = this.gearFor(st, a, g.c, u); ctx = this.ctx(st, a, g.c, gear); gearK = s } }
         r = this.at(ctx, st)
+        const out = c.pot && st.items[c.pot[0]] <= 1e-9 ? c.pot[0] : (c.tabs.find(f => st.items[f[0]] <= 1e-9) || [-1])[0]; if (out >= 0) { const l = this.left(st, a, r, u, sec); throw new Short(k, 'item', out, Math.max(1, l < 1e9 ? -this.item(r, out) * l * 1.01 : 20)) }      // enough for the rest of the block
       }
       let dt = Math.max(MAXSTEP, 0.02 * (t + this.t0)); if (u[0] === 'sec') { dt = Math.min(dt, u[2] - sec); if (dt <= 1e-6) break }
       let gpr = r.gp, empty = -1; const buyq = [], neg = r.neg

@@ -56,16 +56,21 @@ class Chain {
     if (log) console.log(`    stretch ${i}+${len} ${(D / 3600).toFixed(1)} -> ${(q.T / 3600).toFixed(1)} h   plan ${(w.T / 3600).toFixed(1)}`); if (P.score(w) < P.score(p)) { this.swap = [G.slice(i, j), new_]; return w } return p
   }
   /* single changes tried on the whole plan, only gains are kept: leave a block out, cut it short, or any move of the search. In long plans much is left over from earlier versions of the later parts. Returns [plan, changes made] */
-  whole(p, secs, share = 0.6, log = 0) {
-    const P = this.S, R = P.rng, t0 = Date.now(), done = []; let n = 0
+  /* blocks that run for a fixed time but train a skill of the goal: until the experience they reach, so that they end sooner when it comes from elsewhere */
+  aims(p) {
+    const P = this.S, q = P.clone(p); let c = 0; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.u[0] !== 'sec' || x.a === 'AGI') return; const a = P.act(x.a), s = a.skill, y = p.snap[k + 1][1].xp[s]; if (a.kind !== 'combat' && P.gXp[s] > 0 && y > p.snap[k][1].xp[s] + 1) { q.genes[k] = { ...x, u: ['xp', s, y * (1 - 1e-9)] }; c++ } }); return c && P.repair(q, p.T + 60, 0, 15) ? q : p
+  }
+  whole(p, secs, share = 0.6, log = 0, near = 0.8) {
+    const P = this.S, R = P.rng, t0 = Date.now(), done = []; let n = 0; if (R.next() < 0.7) p = this.aims(p)
     while (Date.now() - t0 < secs * 1000) {
+      if (n % 40 === 0) P.look(p, near && R.next() < near ? (R.next() < 0.5 ? R.int(p.genes.length) : P.byTime(p)) : null)
       n++; let q, from, m = 'out'; if (R.next() < share) {
-        const k = R.next() < 0.7 ? R.int(p.genes.length) : P.byTime(p), x = p.genes[k], D = p.snap[k + 1][0] - p.snap[k][0]; q = P.clone(p); from = k; if (x.k === 'do' && D > 1800 && R.next() < 0.4) { q.genes[k] = { ...x, u: ['sec', 0, D * R.of([0.3, 0.5, 0.8, 0.9])] }; m = 'short' } else q.genes.splice(k, 1)
+        const w = P.win, k = R.next() < 0.7 ? w ? Math.min(p.genes.length - 1, w[0] + R.int(w[1] - w[0])) : R.int(p.genes.length) : Math.max(0, P.byTime(p)), x = p.genes[k], D = p.snap[k + 1][0] - p.snap[k][0]; q = P.clone(p); from = k; if (x.k === 'do' && D > 1800 && R.next() < 0.4) { q.genes[k] = { ...x, u: ['sec', 0, D * R.of([0.3, 0.5, 0.8, 0.9])] }; m = 'short' } else q.genes.splice(k, 1)
       } else { const z = P.mutate(p); if (!z) continue; [m, q, from] = z }
       const A = p.genes, B = q.genes.slice(); if (!P.repair(q, p.T - 1, Math.min(from, q.snap.length - 1), m === 'ruin' || m === 'style' ? 40 : 15)) continue; const g = P.clean(q); if (g.length < q.genes.length) { const r = P.plan(g); if (P.repair(r, p.T - 1, 0, 5) && P.score(r) <= P.score(q)) q = r } if (!(P.score(q) < P.score(p) - 1e-6)) continue
       let i = 0, a = A.length, b = B.length; while (i < a && i < b && A[i] === B[i]) i++; while (a > i && b > i && A[a - 1] === B[b - 1]) { a--; b-- } if (i === a) { if (a < A.length) { a++; b++ } else if (i) i-- } if (a - i < 60) done.push([A.slice(i, a), B.slice(i, b)])
       if (log) console.log(`   ${((Date.now() - t0) / 1000).toFixed(0)} s ${m} ${((p.T - q.T) / 3600).toFixed(2)} -> ${(q.T / 3600).toFixed(1)}`); p = q
-    } this.S.tries += n; return [p, done]
+    } P.look(p); this.S.tries += n; return [p, done]
   }
   /* many workers on one plan: whoever finds a better stretch stores the plan at once, the others put their own finds into it. read() -> genes if the stored plan has changed since the last read, write(plan) -> stored? (only if better and nothing has changed) */
   together(p, secs, read, write) {
