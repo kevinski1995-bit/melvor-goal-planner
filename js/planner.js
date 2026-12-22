@@ -27,6 +27,9 @@ class Planner extends Core {
     if (a.sets) for (const [ids] of a.sets) {      // a whole set instead of the best single pieces
       const l = ids.map(i => [...sl.values()].flat().find(g => g[0] === i)); if (l.some(g => !g)) continue; const o = [...best.filter(g => !l.some(h => h[1] === g[1])), ...l], w = this.worth(a, this.at(this.ctx(st, a, ci, o), st), u); if (w > v * (1 + 1e-9)) { v = w; best = o }
     }
+    if (st.items[this.T.mist] >= 1 - 1e-9) {      // passive slot
+      let b = null; for (const gs of sl.values()) for (const g of gs) if (this.pas[g[0]] && !best.includes(g)) { const w = this.worth(a, this.at(this.ctx(st, a, ci, [...best, g]), st), u); if (w > v * (1 + 1e-9)) { v = w; b = g } } if (b) best = [...best, b]
+    }
     return best
   }
   reached(st, u) { switch (u[0]) { case 'xp': return st.xp[u[1]] >= u[2] - 1e-6; case 'have': return st.items[u[1]] >= u[2] * (1 - 1e-9); case 'gp': return this.funds(st) >= u[2] - 1e-6; case 'mxp': return st.mxp[u[1]] >= u[2] - 1e-6; case 'marks': return st.marks[u[1]] >= u[2] - 1e-9; case 'pool': return !(this.unmastered(st, u[1]) > 1e-6) } return false }
@@ -44,7 +47,8 @@ class Planner extends Core {
       if (a !== lastA) { for (const q of a.reqs) this.need(st, q, k); if (!combat && !course) for (const q of a.combos[g.c].reqs) this.need(st, q, k); ctx = null; lastA = a }
       const lift = g.p && !this.mg.length && !combat && !course && a.m >= 0 ? this.lift(st, a) : 0; if (lift && this.reached(st, u)) break
       let r, gn = ''
-      if (combat) { eq = this.worn(st); r = this.fight(st, a, undefined, eq, undefined, null, g.c); if (typeof r === 'string') try { this.lack(st, a, r, k, u, sec, g.c) } catch (e) { if (e.kind === 'no') { e.at = st; e.sec = sec } throw e }
+      if (combat) { eq = this.worn(st); if (u[0] === 'have' && this.ammo.has(u[1])) { const z = eq.filter(n => this.T.eq[n].i !== u[1]); if (typeof this.fight(st, a, undefined, z, undefined, null, g.c) !== 'string') eq = z }      // ammunition that is collected is not shot at the same time
+        r = this.fight(st, a, undefined, eq, undefined, null, g.c); if (typeof r === 'string') try { this.lack(st, a, r, k, u, sec, g.c) } catch (e) { if (e.kind === 'no') { e.at = st; e.sec = sec } throw e }
         if (shot >= 0 && st.items[shot] < 1 - 1e-9) {   // ammunition used up: get more instead of living on what the monster drops
           if (u[0] === 'empty' || u[0] === 'sec') break; throw new Short(k, 'item', shot, this.needs(st, a, shot, u, sec, 10, null, g.c))
         }
@@ -54,7 +58,7 @@ class Planner extends Core {
       else {
         const c = a.combos[g.c]
         for (const i of c.use) if (st.items[i] < 1) throw new Short(k, 'glove', i)
-        if (!ctx || a.gear.length) { let s = ''; for (const q of a.gear) s += st.items[q[0]] >= 1 - 1e-9 ? '1' : '0'; s += this.level(st.xp[a.skill]); if (s !== gearK || !ctx) { gear = this.gearFor(st, a, g.c, u); ctx = this.ctx(st, a, g.c, gear); gearK = s } }
+        if (!ctx || a.gear.length) { let s = ''; for (const q of a.gear) s += st.items[q[0]] >= 1 - 1e-9 ? '1' : '0'; s += (st.items[this.T.mist] >= 1 - 1e-9 ? '+' : ' ') + this.level(st.xp[a.skill]); if (s !== gearK || !ctx) { gear = this.gearFor(st, a, g.c, u); ctx = this.ctx(st, a, g.c, gear); gearK = s } }
         r = this.at(ctx, st)
         const out = c.pot && st.items[c.pot[0]] <= 1e-9 ? c.pot[0] : (c.tabs.find(f => st.items[f[0]] <= 1e-9) || c.cons.find(f => st.items[f[0]] <= 1e-9) || [-1])[0]; if (out >= 0) { const l = this.left(st, a, r, u, sec); throw new Short(k, 'item', out, Math.max(1, l < 1e9 ? -this.item(r, out) * l * 1.01 : 20)) }      // enough for the rest of the block
       }
@@ -134,7 +138,11 @@ class Planner extends Core {
     const q = -this.item(r, i); if (!(q > 0)) return least; const x = this.left(st, a, r, u, sec); return Math.max(least, q * (x < 1e17 ? x : 600) * 1.02)
   }
   lack(st, a, why, k, u, sec, vi = 0) {
-    const T = this.T, lv = this.levels(st), l = s => lv[this.cs.indexOf(s)] ?? 1, can = e => e.reqs.every(([s, q]) => q <= l(s)); if (why === 'no') throw new Short(k, 'no')
+    const T = this.T, lv = this.levels(st), l = s => lv[this.cs.indexOf(s)] ?? 1, can = e => e.reqs.every(([s, q]) => q <= l(s))
+    if (why === 'no' && T.styles[a.style].at === 'magic') {      // runs out of runes for the only spell that is strong enough
+      const s = this.spell(st, l(this.MAG), () => true), i = s ? s.runes.map(z => z[0]).find(i => st.items[i] <= 1e-9) : undefined, r = i === undefined ? '' : this.fight(st, a, lv, this.worn(st), undefined, () => true, vi); if (i !== undefined && typeof r !== 'string') throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10, s.runes.map(z => z[0]), vi))
+    }
+    if (why === 'no') throw new Short(k, 'no')
     if (why === 'runes') { const c = T.spells.filter(s => s.level <= l(this.MAG)).map(s => [s.runes.reduce((x, [i, q]) => x + this.unit(i) * q, 0), s]); const s = c.reduce((a, b) => b[0] < a[0] ? b : a)[1]; for (const [i, q] of s.runes) if (st.items[i] <= 1e-9) throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10 * q, s.runes.map(r => r[0]), vi)); throw new Short(k, 'no') }
     if (why === 'bow') {
       const at = T.styles[a.style].at

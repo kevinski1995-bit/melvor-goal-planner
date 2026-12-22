@@ -186,6 +186,9 @@ for _o in SK['melvorD:Agility']['obstacles']: _RAW['agi:'+fid(_o['id'],_o['_ns']
 for _o in SK['melvorD:Agility']['pillars']: _RAW['pillar:'+_o['id']]=_o.get('modifiers')
 def boost_mods(k): return SHOP[k[5:]].get('contains',{}).get('modifiers') if k.startswith('shop:') else _RAW.get(k)
 export_combat.fill(T,I,SI,boost_mods)
+# the passive slot opens with the first Into the Mist: one more piece, its modifiers without its stats. The dungeon stands in the list of equipment as a piece of its own
+T['pas']=[I(i) for i,it in ITEMS.items() if 'Passive' in (it.get('validSlots') or [])]; T['mist']=next(d['done'] for d in T['dung'] if d['id']=='melvorF:Into_the_Mist')
+T['eq'].append(dict(i=T['mist'],slot='Key',stats={},mods=[],reqs=[],spec=0))
 for z in T['slay']: z['done']=I(TASKS(z['id']))
 T['items']=list(items); T['sell']=[sells(i) for i in items]
 p=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'js','tables.json')

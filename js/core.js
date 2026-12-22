@@ -8,6 +8,7 @@ const AGAINST = { melee: 'flatResistanceAgainstMelee', ranged: 'flatResistanceAg
 const addm = (m, l) => { for (const [k, x] of l) m[k] = (m[k] || 0) + x }
 const r50 = x => Math.max(250, pyround(x / 50) * 50)
 
+const TANK = [3, 15, 60, 1000]      // what a percent of damage reduction counts for in the choice of armour
 class Core {
   constructor(T, goal) {
     this.T = T; const nI = T.items.length, nS = T.skills.length
@@ -17,7 +18,7 @@ class Core {
     this.sellable.sort((a, b) => T.sell[a] - T.sell[b])
     this.open = new Map(T.open); this.mat = new Float64Array(nI); for (const [i, p] of T.mat) this.mat[i] = p
     this.gearItem = new Uint8Array(nI); for (const i of T.gearitems) this.gearItem[i] = 1
-    this.eqItem = new Uint8Array(nI); for (const e of T.eq) this.eqItem[e.i] = 1
+    this.pas = new Uint8Array(nI); for (const i of T.pas) this.pas[i] = 1; this.eqItem = new Uint8Array(nI); for (const e of T.eq) this.eqItem[e.i] = 1
     this.foodHeal = new Float64Array(nI); for (const [i, h] of T.food) this.foodHeal[i] = h
     this.glove = new Map(T.gloves.map(g => [g[0], g])); this.shop = new Map(T.shop.map(g => [g[0], g]))
     this.ms = T.milestones.map(l => this.nextTable(l)); this.mm = T.mm.map(l => this.nextTable(l)); this.mtier = T.mm.map(l => { const t = new Uint8Array(100); for (let L = 1; L < 100; L++) t[L] = l.filter(x => x <= L).length; return t })
@@ -203,27 +204,30 @@ class Core {
     } return v
   }
   em(e, at) { return e.cond && e.cond[at] ? (e.by_ ||= {})[at] ||= [...e.mods, ...e.cond[at]] : e.mods }      // modifiers of a piece with this kind of attack
-  best(c, sid, at, tank = false) {
+  best(c, sid, at, tank = 0, two = false) {
     const ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }, sk = this.T.styles[sid].gain[0][0], [k0, k1] = { melee: [ACC[sid] || 'stabAttackBonus', 'meleeStrengthBonus'], ranged: ['rangedAttackBonus', 'rangedStrengthBonus'], magic: ['magicAttackBonus', 'magicDamageBonus'] }[at], sl = new Map()
-    for (const e of c) { const s = e.stats; e.wm ||= {}; const wm = e.mods.length || e.cond || e.hit ? e.wm[sid] ??= this.worthMods(this.em(e, at), at, sk) + this.worthHits(e, at) : 0, sc = (s[k0] || 0) + 2 * (s[k1] || 0) + 0.3 * ((s.meleeDefenceBonus || 0) + (s.rangedDefenceBonus || 0) + (s.magicDefenceBonus || 0)) + (tank ? 1000 : 3) * (s.damageReduction || 0) + wm; if (sc > (sl.has(e.slot) ? sl.get(e.slot)[0] : 0)) sl.set(e.slot, [sc, e]) }
+    for (const e of c) { if (two && e.slot === 'Shield') continue; const s = e.stats; e.wm ||= {}; const wm = e.mods.length || e.cond || e.hit ? e.wm[sid] ??= this.worthMods(this.em(e, at), at, sk) + this.worthHits(e, at) : 0, sc = (s[k0] || 0) + 2 * (s[k1] || 0) + 0.3 * ((s.meleeDefenceBonus || 0) + (s.rangedDefenceBonus || 0) + (s.magicDefenceBonus || 0)) + TANK[tank] * (s.damageReduction || 0) + wm; if (sc > (sl.has(e.slot) ? sl.get(e.slot)[0] : 0)) sl.set(e.slot, [sc, e]) }
     const t = {}, ch = []; for (const [, e] of sl.values()) { ch.push(e); for (const k in e.stats) t[k] = (t[k] || 0) + e.stats[k] } return [t, ch]
   }
   /* the slayer item that has to be worn in the area of the monster */
   areaItem(a) { if (a.wear === undefined) { const q = a.reqs.find(q => q[0] === 2 && this.eqItem[q[1]]); a.wear = q ? q[1] : -1 } return a.wear }
-  dress(lvA, eq, ek, sid, must = -1, tank = false) {                      // best equipment for a style: [stats, pieces, modifiers]
-    const T = this.T, lv = s => lvA[this.cs.indexOf(s)] ?? 1, use = eq.filter(n => T.eq[n].slot !== 'Summon1' && T.eq[n].reqs.every(([s, q]) => q <= lv(s))), k = sid + (tank ? 'T' : '') + '|' + must + '|' + use.join(','); let z = this.sc.get(k); if (z) return z
-    const at = T.styles[sid].at, c = use.map(n => T.eq[n]), wp = c.filter(e => (e.slot === 'Weapon' || e.thrown) && (e.atype || 'melee') === at), me = must < 0 ? null : c.find(e => e.i === must) || null, rest = c.filter(e => e.slot !== 'Weapon' && e.slot !== 'Quiver' && !(me && e.slot === me.slot)), hold = []
+  /* pieces.pas = the one in the passive slot, which only gives its modifiers */
+  dress(lvA, eq, ek, sid, must = -1, tank = 0) {                      // best equipment for a style: [stats, pieces, modifiers]
+    const T = this.T, lv = s => lvA[this.cs.indexOf(s)] ?? 1, use = eq.filter(n => T.eq[n].slot !== 'Summon1' && T.eq[n].reqs.every(([s, q]) => q <= lv(s))), k = sid + (tank || '') + '|' + must + '|' + use.join(','); let z = this.sc.get(k); if (z) return z
+    const at = T.styles[sid].at, c = use.map(n => T.eq[n]), wp = c.filter(e => (e.slot === 'Weapon' || e.thrown) && (e.atype || 'melee') === at), me = must < 0 ? null : c.find(e => e.i === must) || null, open = c.some(e => e.slot === 'Key'), rest = c.filter(e => e.slot !== 'Weapon' && e.slot !== 'Key' && e.slot !== 'Quiver' && !(me && e.slot === me.slot)), hold = []
     for (const w of wp) {
       if (at !== 'ranged' || w.thrown || !w.needs) { hold.push([w, null]); continue }
       let b = null; for (const e of c) if (e.slot === 'Quiver' && !e.thrown && e.ammo === w.needs && (!b || (e.stats.rangedStrengthBonus || 0) > (b.stats.rangedStrengthBonus || 0))) b = e; if (b) hold.push([w, b])
     }
     if (at === 'melee') hold.push([null, null])                     // fists are melee: spells need a staff or wand
     const ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }, [ac, sb] = { melee: [ACC[sid] || 'stabAttackBonus', 'meleeStrengthBonus'], ranged: ['rangedAttackBonus', 'rangedStrengthBonus'], magic: ['magicAttackBonus', 'magicDamageBonus'] }[at]; let best = null
-    for (const [w, am] of hold) {
-      if (me && me.slot === 'Shield' && w && w.two) continue
-      const [s, ch] = this.best(rest.filter(e => !(w && w.two && e.slot === 'Shield')), sid, at, tank)
-      for (const e of [w, am, me]) if (e) { ch.push(e); for (const q in e.stats) s[q] = (s[q] || 0) + e.stats[q] }
-      const wm = w ? (w.wm ||= {})[sid] ??= this.worthMods(this.em(w, at), at, T.styles[sid].gain[0][0]) : 0, sc = (64 + (s[ac] || 0)) * (64 + (s[sb] || 0)) / (s.attackSpeed || 4000) * (1 + wm / 220 + (w && w.prov ? 0.02 : 0)) * (w && w.spec ? w.spx ??= this.specWorth(w.spec, w.stats.attackSpeed || 4000) : 1) * (tank ? Math.exp(0.1 * (s.damageReduction || 0)) : 1) + 1e-6 * (s.damageReduction || 0); if (!best || sc > best[0]) best = [sc, s, ch]
+    const sk = T.styles[sid].gain[0][0], extra = e => e.wx ??= {}, bonus = e => extra(e)[sid] ??= this.worthMods(this.em(e, at), at, sk) + this.worthHits(e, at), spare = me && open && this.pas[me.i] ? [me, null] : [me]      // the piece the area asks for may be in the passive slot
+    for (const [w, am] of hold) for (const own of spare) {
+      if (own && own.slot === 'Shield' && w && w.two) continue
+      const [s, ch] = this.best(own ? rest : me ? c.filter(e => e.slot !== 'Weapon' && e.slot !== 'Quiver' && e.slot !== 'Key' && e !== me) : rest, sid, at, tank, w && w.two)
+      for (const e of [w, am, own]) if (e) { ch.push(e); for (const q in e.stats) s[q] = (s[q] || 0) + e.stats[q] }
+      let p = own === me ? null : me; if (open && !p) { let v = 0; for (const e of c) if (this.pas[e.i] && !ch.includes(e)) { const x = bonus(e) + (tank ? TANK[tank] / 100 * e.mods.reduce((y, [k, q]) => y + (k === 'flatResistance' ? q : 0), 0) : 0); if (x > v) { v = x; p = e } } }
+      const wm = (w ? (w.wm ||= {})[sid] ??= this.worthMods(this.em(w, at), at, sk) : 0) + (p ? bonus(p) : 0), sc = (64 + (s[ac] || 0)) * (64 + (s[sb] || 0)) / (s.attackSpeed || 4000) * (1 + wm / 220 + (w && w.prov ? 0.02 : 0)) * (w && w.spec ? w.spx ??= this.specWorth(w.spec, w.stats.attackSpeed || 4000) : 1) * (tank ? Math.exp([0, 0.03, 0.06, 0.1][tank] * (s.damageReduction || 0)) : 1) + 1e-6 * (s.damageReduction || 0); if (!best || sc > best[0]) { if (p) { ch.push(p); ch.pas = p } best = [sc, s, ch] }
     }
     const m = Object.create(null); if (best) for (const e of best[2]) { addm(m, this.em(e, at)); if (e.hit) for (const h of e.hit) if (h[0].includes(at)) (m.fx ||= []).push(h) }
     for (const [l, x] of T.csets) if (best && l.every(i => best[2].some(e => e.i === i))) addm(m, x)
@@ -376,16 +380,16 @@ class Core {
     const om = this.ownMods(st), k = `${a.key}|${lvA.join()}|${ek}|${sp ? sp.id : ''}|${free ? 'F' : food}|${om.id}|${c}|${bone}|${others}`; let r = this.fc.get(k); if (r) return r
     r = this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others); if (this.fc.size > (+process.env.FC || 25000)) this.fc.clear(); this.fc.set(k, r); return r
   }
-  fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, tank = false) {      // tank: lost with the strongest gear, so once more with the most damage reduction
+  fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, tank = 0) {      // tank: lost with the strongest gear, so once more with more and more weight on damage reduction, 3 = as much as there is
     const [stats, worn, wm] = this.dress(lvA, eq, ek, a.style, this.areaItem(a), tank); let am = -1
     if (at !== 'melee') { const w = worn.find(e => e.slot === 'Weapon' || e.thrown); if (!w) return 'bow'; if (at === 'ranged') am = w.thrown ? w.i : (worn.find(e => e.slot === 'Quiver') || { i: -1 }).i }
-    const ws = this.raw ? null : (worn.find(e => e.slot === 'Weapon' || e.thrown) || { spec: null }).spec || null, ml = [wm, om.m, v.m], f = a.dung === undefined ? this.duel(a, lvA, stats, sp, ml, v, ws, others) : this.run(a, lvA, stats, sp, ml, v, ws); if (!f) return tank ? 'no' : this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, true)
+    const ws = this.raw ? null : (worn.find(e => e.slot === 'Weapon' || e.thrown) || { spec: null }).spec || null, ml = [wm, om.m, v.m], f = a.dung === undefined ? this.duel(a, lvA, stats, sp, ml, v, ws, others) : this.run(a, lvA, stats, sp, ml, v, ws); if (!f) return tank > 2 ? 'no' : this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, tank + 1)
     if (f.need > 1e-12 && food < 0 && !free) return 'food'
     const it = new Map(f.items), eat = f.need > 1e-12, use = (i, q) => it.set(i, (it.get(i) || 0) - q)
     if (eat && !free) use(food, f.need / (this.foodHeal[food] * NUM))
     if (sp) { const pv = new Map(); for (const e of worn) if (e.prov) for (const [i, q] of e.prov) pv.set(i, (pv.get(i) || 0) + q * f.prov); for (const [l, n] of [[sp.runes, f.att], [v.casts[0] ? v.casts[0].runes : [], f.att], [v.casts[1] ? v.casts[1].runes : [], f.cast]]) for (const [i, q] of l) use(i, Math.max(1, q - (pv.get(i) || 0)) * n * f.rune) }
     if (am >= 0) use(am, f.att * f.ammo); if (v.con >= 0) { const c = this.T.ccons[v.con]; use(c.i, c.on === 'att' ? f.att : c.on === 'pray' ? f.ppn : f.att * (v.casts[0] ? 2 : 1) + (v.casts[1] ? f.cast : 0)) } if (f.pot > 0) use(this.T.cpots[v.pot].i, f.pot); if (f.sn > 0) for (const n of v.fam) use(this.T.cfam[n].i, f.sn * v.each * f.pres); if (v.casts[0] && v.casts[0].item >= 0 && !worn.some(e => e.i === v.casts[0].item)) return 'no'; if (f.pp > 0 && !free) use(bone, f.pp / this.bonePt[bone])
-    return this.pack({ aps: f.kps, xp: f.xp, gp: f.gp, xp2: f.xp2, marks: f.marks, mxp: 0, pool: 0, need: f.need / NUM, pp: f.pp, eat, worn: worn.map(e => e.i), task: others > 0, stats: f.stats }, it)
+    return this.pack({ aps: f.kps, xp: f.xp, gp: f.gp, xp2: f.xp2, marks: f.marks, mxp: 0, pool: 0, need: f.need / NUM, pp: f.pp, eat, worn: worn.map(e => e.i), pas: worn.pas ? worn.pas.i : -1, task: others > 0, stats: f.stats }, it)
   }
   /* a whole dungeon: its monsters one after another, no loot but the chest at the end; kps = dungeons per second */
   run(a, lvA, stats, sp, ml, v, ws) {

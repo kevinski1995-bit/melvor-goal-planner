@@ -12,6 +12,7 @@ var __sim=function(cfg){
   try{C.stop(true,true)}catch(e){} P.equipment.unequipAll(); P.unequipFoodAll?.(); P.food.slots?.forEach(s=>{s.item=game.emptyFoodItem;s.quantity=0;});
   game.bank.items.clear?.();
   for(const id of (cfg.equip||[])){const it=game.items.getObjectByID(id); if(!it)throw new Error('item '+id); const q=it.validSlots[0].allowQuantity?1e7:1; game.bank.addItem(it,q,false,false,true,false); P.equipItem(it,0,it.validSlots[0],q);}
+  if(cfg.passive){const it=game.items.getObjectByID(cfg.passive),sl=game.equipmentSlots.getObjectByID('melvorD:Passive'); sl.requirements=[]; game.bank.addItem(it,1,false,false,true,false); P.equipItem(it,0,sl,1); if(!P.equipment.equippedArray.some(e=>e.slot===sl&&e.item===it))throw new Error('passive '+cfg.passive);}
   game.summoning.actions.forEach(r=>game.summoning.marksUnlocked.set(r,cfg.marks??61));      // familiars worn, every synergy unlocked
   (cfg.familiars||[]).forEach((id,n)=>{const it=game.items.getObjectByID(id); game.bank.addItem(it,1e7,false,false,true,false); P.equipItem(it,0,it.validSlots[n],1e7);});
   if(cfg.food){const f=game.items.getObjectByID(cfg.food); game.bank.addItem(f,1e7,false,false,true,false); P.equipFood(f,1e7);}
