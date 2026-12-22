@@ -25,6 +25,7 @@ const AIM = new Map(), aimed = g => {
   }
   const q = P.plan(out), ok = P.repair(q, p.T * 1.01, 0, 60), r = ok ? q.genes.slice() : G.map(x => x.k === 'do' && x.u[0] === 'goal' ? { ...x, u: ['xp', ...P.goal.xp[0]] } : x); AIM.set(g, [d.seconds, r]); return r
 }
+const LUCK = {}
 class Solver {
   constructor(g, seed = 1, root = null) { this.g = g; this.goal = RG.goalOf(T, g); this.P = new Search(T, this.goal, seed, root); this.R = this.P.rng; this.C = new Chain(T, this.goal, seed); this.C.S = this.P; this.seed = seed; this.S = skillsOf(g) }
   play(genes, fixes = 1500, limit = Infinity) { const p = this.P.plan(genes); return this.P.repair(p, limit, 0, fixes) ? p : null }
@@ -38,14 +39,27 @@ class Solver {
   }
   /* a plan for more skills: everything it has built up is there at first; then what this goal does not need goes, skill by skill, the longest ones first, as long as the plan gets shorter.
      So investments that pay only together are found, which single additions never find */
-  over(from, secs = this.secs * 0.6) {
-    const g = this.read(from); if (!g) return null; const P = this.P, t0 = Date.now(), left = () => Date.now() - t0 < secs * 1000; let best = this.play(g, 600); if (!best) return null; best = this.clean(best); const skill = x => x.k === 'do' && x.a !== 'AGI' && P.act(x.a).kind !== 'combat' ? P.act(x.a).skill : x.k === 'do' ? (x.a === 'AGI' ? P.AGI : -1) : -2
+  over(from, secs = this.secs * 0.6) { const g = this.read(from), p = g && this.play(g, 600); return p && this.strip(this.clean(p), secs) }
+  strip(best, secs) {
+    const P = this.P, t0 = Date.now(), left = () => Date.now() - t0 < secs * 1000; const skill = x => x.k === 'do' && x.a !== 'AGI' && P.act(x.a).kind !== 'combat' ? P.act(x.a).skill : x.k === 'do' ? (x.a === 'AGI' ? P.AGI : -1) : -2
     const take = l => { const q = this.play(l, 400, best.T - 1); if (!q) return false; const c = this.clean(q, 1); if (c.T >= best.T - 1e-6) return false; best = c; return true }
     for (let again = 0; again < 3 && left(); again++) {
       const D = new Map(), T0 = best.T; best.genes.forEach((x, k) => { if (x.k !== 'do') return; const d = best.snap[k + 1][0] - best.snap[k][0], s = x.u[0] === 'xp' && !this.S.has(x.u[1]) ? 'xp' + x.u[1] : skill(x) >= 0 && !this.S.has(skill(x)) ? 'by' + skill(x) : P.act(x.a).kind === 'combat' && ![...P.T.styles[P.act(x.a).style].gain.map(z => z[0]), P.HP, P.PRAY, P.SLAY].some(z => this.S.has(z)) ? 'fight' : null; if (s) D.set(s, (D.get(s) || 0) + d) })
       for (const [s] of [...D].sort((a, b) => b[1] - a[1])) { if (!left()) break; const is = x => x.k === 'do' && (s === 'fight' ? P.act(x.a).kind === 'combat' : s.startsWith('xp') ? x.u[0] === 'xp' && x.u[1] === +s.slice(2) : skill(x) === +s.slice(2)); if (!take(best.genes.filter(x => !is(x)))) for (const f of [0.5, 0.75]) { let t = 0; const L = D.get(s); if (take(best.genes.filter((x, k) => { if (!is(x)) return true; t += best.snap[k + 1][0] - best.snap[k][0]; return t < f * L }))) break } }
       take(this.useful(best)); if (best.T > 0.97 * T0) break
     } return best
+  }
+  /* another skill first, as far as its own plan goes or only a part of it, then the best way from there, then what has not paid goes: finds supplies and money that no single step towards the goal would start with */
+  after(secs = this.secs * 0.6) {
+    const R = this.R, P = this.P, l = stored().filter(h => h !== this.g && skillsOf(h).size < 4 && !T.goals[h].mxp.length && !T.goals[h].items.length && !T.goals[h].gp && (T.goals[h].xp[0]?.[1] || 0) > 1e6 && [...skillsOf(h).keys()].some(s => !this.S.has(s)) && !covers(h, this.g)); if (!l.length) return null
+    const h = P.weighted(l, l.map(h => this.luck('after', h))), G = aimed(h); this.from = h; if (!G) return null; const Q = new Search(T, RG.goalOf(T, h), 1), q = Q.plan(G); if (!Q.repair(q, Infinity, 0, 600)) return null
+    const f = R.of([0.25, 0.5, 0.75, 1, 1, 1]) * q.T; let n = 0; while (n < q.genes.length && q.snap[n + 1][0] <= f + 1) n++; const r = this.C.piece(P.copy(q.snap[n][1]), { xp: this.goal.xp }, secs * 0.6, R.int(1e9)); if (!r) return null
+    const p = this.play([...q.genes.slice(0, n), { k: 'cut' }, ...r[0]].map(x => x.k === 'do' && x.u[0] === 'goal' ? { ...x, u: ['xp', ...this.goal.xp[0]] } : x), 600); return p && this.strip(this.clean(p), secs * 0.4)
+  }
+  /* what a start has brought in earlier tries of all machines: near 1 if it came close to the best plan, near 0 if it was far away, 0.5 if it is new */
+  luck(way, from) {
+    const now = Date.now(); if (!LUCK.t || now - LUCK.t > 240000) { LUCK.t = now; LUCK.m = new Map(); try { for (const f of fs.readdirSync(D)) if (f.endsWith('.jsonl')) for (const x of fs.readFileSync(path.join(D, f), 'utf8').split('\n')) { let r; try { r = JSON.parse(x) } catch { continue } if (!r.end && !r.fail || r.way !== 'after') continue; const k = r.g + ' ' + r.way + ' ' + r.from; if (!LUCK.m.has(k)) LUCK.m.set(k, []); LUCK.m.get(k).push(r.end || Infinity) } } catch { } }
+    const l = LUCK.m.get(this.g + ' ' + way + ' ' + from), b = load(this.g)?.seconds; return !l || !b ? 0.5 : Math.max(0.03, Math.exp(-12 * Math.max(0, Math.min(...l) / b - 1)) / Math.sqrt(l.length))
   }
   /* plans for some of the skills each, one after the other, in the order that turns out best: two parts change places or one moves, as long as there is time */
   join(parts, secs = 0) {
@@ -65,6 +79,7 @@ class Solver {
       case 'chain': { const l = this.C.greedy(R.of([1, 2, 3]) * Math.min(1, this.secs / 200), R.of([[99], [50, 99], [40, 70, 99], [70, 99], [60, 85, 99]]), R.of([0, 0.3, 0.8])); return l && this.play(l, 2500) }
       case 'over': { const l = stored().filter(g => g !== this.g && covers(g, this.g) && !T.goals[g].mxp.length && skillsOf(g).size <= Math.max(5, 2 * this.S.size)); if (!l.length) return null;      // from much larger plans too much is left over
          const g = P.weighted(l, l.map(x => 1 / skillsOf(x).size)); this.from = g; return this.over(g) }
+      case 'after': return this.after()
       case 'join': { if (this.S.size < 2) return null; const l = this.split(); if (!l) return null; return this.join(l, this.secs * 0.25) }
       case 'near': { const [s, x] = this.goal.xp[0], l = stored().filter(g => g !== this.g && T.goals[g].xp.length === 1 && T.goals[g].xp[0][0] === s && T.goals[g].xp[0][1] > 0.1 * x); if (!l.length || this.S.size > 1) return null; const g = R.of(l); this.from = g; const y = this.read(g); return y && this.play(y, 600) }
     } return null
@@ -78,7 +93,7 @@ class Solver {
     } return p
   }
   solve(secs, way) {
-    this.secs = secs; const t0 = Date.now(), before = load(this.g)?.seconds; let p = this.start(way); if (!p) return { g: this.g, way, fail: this.P.why ? `${this.P.why.kind} ${T.items[this.P.why.what] || this.P.why.what}` : 'no start', secs: (Date.now() - t0) / 1000 }
+    this.secs = secs; const t0 = Date.now(), before = load(this.g)?.seconds; let p = this.start(way); if (!p) return { g: this.g, way, from: this.from, fail: this.P.why ? `${this.P.why.kind} ${T.items[this.P.why.what] || this.P.why.what}` : 'no start', secs: (Date.now() - t0) / 1000 }
     const s0 = p.T; p = this.improve(p, Math.max(5, secs - (Date.now() - t0) / 1000), way === 'old' ? 0.015 : 0.03); const q = this.play(p.genes, 60); if (!q) return { g: this.g, way, fail: 'check' }
     const better = save(this.g, this.P, q, way); return { g: this.g, way, from: this.from, start: s0, end: q.T, before, better, blocks: q.genes.length, secs: (Date.now() - t0) / 1000 }
   }
@@ -89,7 +104,7 @@ if (require.main === module) {
   const note = r => { fs.mkdirSync(D, { recursive: true }); fs.appendFileSync(path.join(D, `tries_${HOST}.jsonl`), JSON.stringify({ t: Date.now(), ...r }) + '\n') }
   if (process.argv[2] === 'loop') {
     const [i, n] = (process.argv[3] || '0/1').split('/').map(Number); let seed = (Date.now() % 1e6 | 0) * 64 + i; const turn = () => {
-      const S = rd(path.join(D, 'schedule.json')) || { goals: Object.fromEntries([...RG.single, ...Object.keys(RG.SETS)].map(g => [g, 1])), secs: 120 }, l = Object.entries(S.goals).filter(([g]) => RG.goalOf(T, g)); seed = seed * 16807 % 2147483647; const r0 = new Search(T, T.goals[l[0][0]], seed), g = r0.weighted(l.map(z => z[0]), l.map(z => z[1])), many = skillsOf(g).size, W = { ...(load(g) ? { old: 5 } : {}), fresh: many < 4 ? 2 : 0.3, over: 0.7, join: many > 1 ? 3 : 0, near: many > 1 ? 0 : 0.7, chain: many > 2 ? 1 : 0, ...(S.ways || {}), ...(S.by?.[g] || {}) }, way = r0.weighted(Object.keys(W), Object.values(W))
+      const S = rd(path.join(D, 'schedule.json')) || { goals: Object.fromEntries([...RG.single, ...Object.keys(RG.SETS)].map(g => [g, 1])), secs: 120 }, l = Object.entries(S.goals).filter(([g]) => RG.goalOf(T, g)); seed = seed * 16807 % 2147483647; const r0 = new Search(T, T.goals[l[0][0]], seed), g = r0.weighted(l.map(z => z[0]), l.map(z => z[1])), many = skillsOf(g).size, W = { ...(load(g) ? { old: 5 } : {}), fresh: many < 4 ? 2 : 0.3, over: 0.7, join: many > 1 ? 3 : 0, near: many > 1 ? 0 : 0.7, after: many < 3 ? 3 : many < 5 ? 1 : 0, chain: many > 2 ? 1 : 0, ...(S.ways || {}), ...(S.by?.[g] || {}) }, way = r0.weighted(Object.keys(W), Object.values(W))
       const secs = (S.secs || 120) * Math.min(4, Math.max(1, Math.sqrt(many))); let r; try { r = new Solver(g, seed).solve(secs, way) } catch (e) { r = { g, way, fail: e.kind ? 'Short ' + e.kind : String(e.stack).split('\n').slice(0, 3).join(' ') } } say(r); note(r); setTimeout(turn, 10)
     }; turn()
   } else { const g = process.argv[2]; for (const way of (process.argv[5] || 'old').split(',')) { const r = new Solver(g, +process.argv[4] || 1).solve(+process.argv[3] || 60, way); say(r); note(r) } }
