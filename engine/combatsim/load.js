@@ -5,6 +5,7 @@ const ctx={console,setTimeout,clearTimeout,setInterval:()=>0,clearInterval(){},q
 ctx.window=ctx;ctx.parent=ctx;ctx.top=ctx;ctx.checkFileVersion=()=>{};ctx.gonative=any();ctx.self=ctx;ctx.globalThis=ctx;
 const store={};ctx.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};ctx.sessionStorage=ctx.localStorage;
 for(const n of ['document','$','jQuery','Swal','tippy','PIXI','Sortable','PetiteVue','Velocity','ifvisible','PlayFab','PlayFabClientSDK','fflate','Dexie','dagre','mitt','Fuse','One','customElements','navigator','location','history','screen','nativeManager','Capacitor','cordova','sidebar','Minibar','basis','pako']) ctx[n]=any(n);
+ctx.mitt=()=>{const all=new Map();return{all,on(t,h){all.has(t)?all.get(t).push(h):all.set(t,[h])},off(t,h){const l=all.get(t);if(l){if(h){const i=l.indexOf(h);if(i>=0)l.splice(i,1)}else all.set(t,[])}},emit(t,e){(all.get(t)||[]).slice().forEach(h=>h(e))}}};
 ctx.HTMLElement=class{};for(const n of ["HTMLTemplateElement","HTMLDivElement","HTMLSpanElement","HTMLImageElement","HTMLButtonElement","HTMLInputElement","SVGElement","Node","Text"])ctx[n]=class{};ctx.DocumentFragment=class{};ctx.Element=class{};ctx.Image=class{};ctx.Event=class{};ctx.CustomEvent=class{};ctx.MutationObserver=class{observe(){}};ctx.ResizeObserver=class{observe(){}};ctx.IntersectionObserver=class{observe(){}};
 ctx.addEventListener=()=>{};ctx.removeEventListener=()=>{};ctx.requestAnimationFrame=()=>0;ctx.matchMedia=()=>({matches:false,addEventListener(){}});
 vm.createContext(ctx);

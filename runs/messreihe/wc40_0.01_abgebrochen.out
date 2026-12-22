@@ -1,0 +1,28 @@
+start 16:17:43 time limit 0:30:00 latest end 16:47
+  play-out below 0.527 h: none
+  play-out below 0.791 h: none
+  play-out below 1.187 h: none
+  play-out below 1.780 h: none
+  play-out below 2.670 h: plan 1.9886 h
+start plan 1.9886 h after 24 s
+phase plan
+  STAGE 5.0% after 0:00:07: plan 1.9886 h, proven at most 1.88% slower than the best possible
+  STAGE 2.0% after 0:00:07: plan 1.9886 h, proven at most 1.88% slower than the best possible
+PHASE plan {'UB_h': 1.9885606110482714, 'LB_h': 1.9688718921270014, 'gap': 0.0099009900990099, 'proven_h': 1.9518908579045167, 'eps': 0.01, 'dominated': 0, 'rollouts': 30, 'proved': True, 'expanded': 430, 'lps': 681, 'secs': 45.10279846191406}
+phase proof
+  plan 1.9883 h  LB 1.9545 h  (played on from 0.09 h)
+  [62s, max 0:28:12 left] LB 1.9599 h  UB 1.9883 h  open 2816  expanded 630  LPs 1334  (21/s, LP 492 ms, children 22 ms)
+  [122s, max 0:27:12 left] LB 1.9605 h  UB 1.9883 h  open 5667  expanded 1477  LPs 3256  (27/s, LP 483 ms, children 23 ms)
+  [182s, max 0:26:12 left] LB 1.9608 h  UB 1.9883 h  open 8395  expanded 2296  LPs 5174  (28/s, LP 480 ms, children 23 ms)
+  [242s, max 0:25:12 left] LB 1.9611 h  UB 1.9883 h  open 11233  expanded 3191  LPs 7200  (30/s, LP 472 ms, children 23 ms)
+  [302s, max 0:24:12 left] LB 1.9613 h  UB 1.9883 h  open 13963  expanded 4083  LPs 9210  (30/s, LP 469 ms, children 23 ms)
+  [362s, max 0:23:12 left] LB 1.9615 h  UB 1.9883 h  open 16339  expanded 4923  LPs 11120  (31/s, LP 470 ms, children 23 ms)
+  [422s, max 0:22:12 left] LB 1.9617 h  UB 1.9883 h  open 18503  expanded 5757  LPs 13126  (31/s, LP 469 ms, children 23 ms)
+  [483s, max 0:21:12 left] LB 1.9619 h  UB 1.9883 h  open 20625  expanded 6649  LPs 15184  (31/s, LP 467 ms, children 22 ms)
+  [543s, max 0:20:12 left] LB 1.9621 h  UB 1.9883 h  open 22851  expanded 7624  LPs 17251  (32/s, LP 464 ms, children 21 ms)
+  [603s, max 0:19:12 left] LB 1.9622 h  UB 1.9883 h  open 25409  expanded 8759  LPs 19326  (32/s, LP 463 ms, children 21 ms)
+  [663s, max 0:18:12 left] LB 1.9624 h  UB 1.9883 h  open 27838  expanded 9869  LPs 21343  (32/s, LP 462 ms, children 21 ms)
+  [723s, max 0:17:12 left] LB 1.9626 h  UB 1.9883 h  open 30145  expanded 10932  LPs 23231  (32/s, LP 465 ms, children 20 ms)
+  [783s, max 0:16:12 left] LB 1.9627 h  UB 1.9883 h  open 32564  expanded 12072  LPs 25285  (32/s, LP 464 ms, children 20 ms)
+  [843s, max 0:15:12 left] LB 1.9629 h  UB 1.9883 h  open 35092  expanded 13236  LPs 27276  (32/s, LP 464 ms, children 20 ms)
+  [903s, max 0:14:12 left] LB 1.9630 h  UB 1.9883 h  open 37525  expanded 14424  LPs 29157  (32/s, LP 466 ms, children 20 ms)

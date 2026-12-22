@@ -3,6 +3,7 @@ var __sim=function(cfg){
   const C=game.combat;
   const lv=cfg.levels||{};
   for(const s of game.skills.allObjects){const L=lv[s.localID]??(s.localID==='Hitpoints'?10:1); s.setXP(exp.levelToXP(L)+1);}
+  if(cfg.others) for(const s of game.skills.allObjects) if(!(s.localID in lv)) s.setXP(exp.levelToXP(cfg.others)+1);
   // shop upgrades (auto eat etc.)
   game.shop.upgradesPurchased.clear();
   for(const id of (cfg.purchases||[])) game.shop.upgradesPurchased.set(game.shop.purchases.getObjectByID(id),1);
@@ -16,7 +17,14 @@ var __sim=function(cfg){
   if(cfg.spell){P.selectAttackSpell(game.attackSpells.getObjectByID(cfg.spell),false);}
   if(cfg.style){const st=game.attackStyles.getObjectByID(cfg.style); P.setAttackStyle(st.attackType,st);}
   P.activePrayers?.clear?.();
+  P.prayerPoints=1e9; P.addPrayerPoints?.(1e9);
   for(const pr of (cfg.prayers||[])) P.togglePrayer(game.prayers.getObjectByID(pr),false);
+  // agility course, constellations (upgrades bought), potion
+  const crs=game.agility.courses.get(game.defaultRealm); if(crs){crs.builtObstacles.clear(); for(const id of (cfg.obstacles||[])){const o=game.agility.actions.getObjectByID(id); crs.builtObstacles.set(o.category,o);} game.agility.computeProvidedStats(false);}
+  for(const r of game.astrology.actions.allObjects){r.standardModifiers.forEach(x=>x.timesBought=0);r.uniqueModifiers.forEach(x=>x.timesBought=0);}
+  for(const [id,t,n,q] of (cfg.astro||[])){const r=game.astrology.actions.getObjectByID(id); r[t==='s'?'standardModifiers':'uniqueModifiers'][n].timesBought=q;} game.astrology.computeProvidedStats(false);
+  for(const p of game.potions.activePotions.values()) game.events.unassignMatchers(p.unassigners); game.potions.activePotions.clear(); game.potions.computeProvidedStats(false); game.potions.autoReuseActions?.clear?.();
+  if(cfg.potion){const it=game.items.getObjectByID(cfg.potion); game.bank.addItem(it,1e7,false,false,true,false); game.potions.usePotion(it,false); game.potions.autoReuseActions.add(it.action); game.potions.computeProvidedStats(false);}
   C.computeAllStats();
   P.hitpoints=P.stats.maxHitpoints;
   // counters
@@ -24,20 +32,26 @@ var __sim=function(cfg){
   const oE=C.onEnemyDeath; C.onEnemyDeath=function(){kills++;return oE.call(C);};
   const oP=C.onPlayerDeath; C.onPlayerDeath=function(){deaths++;P.hitpoints=P.stats.maxHitpoints;};
   const oL=C.loot.add; C.loot.add=function(item,q){loot[item.id]=(loot[item.id]||0)+q;return true;};
-  let dmgIn=0,healed=0; const oD=P.damage; P.damage=function(a,src,t){dmgIn+=a;return oD.call(P,a,src,t);}; let inEat=false,regenHP=0; const oEat=P.eatFood; P.eatFood=function(...a){inEat=true;try{return oEat.apply(P,a)}finally{inEat=false}}; const oH=P.heal; P.heal=function(a){const b=P.hitpoints;const r=oH.call(P,a);const d=P.hitpoints-b; if(inEat)healed+=d; else regenHP+=d; return r;};
+  let dmgIn=0,healed=0; const oD=P.damage; P.damage=function(a,src,t){dmgIn+=a; if(cfg.eatmod&&a>=P.hitpoints){healed+=P.stats.maxHitpoints-P.hitpoints;P.hitpoints=P.stats.maxHitpoints;}return oD.call(P,a,src,t);}; let inEat=false,regenHP=0; const oEat=P.eatFood; P.eatFood=function(...a){inEat=true;try{return oEat.apply(P,a)}finally{inEat=false}}; const oH=P.heal; P.heal=function(a){const b=P.hitpoints;const r=oH.call(P,a);const d=P.hitpoints-b; if(inEat)healed+=d; else regenHP+=d; return r;};
+  const pc0=game.stats.Herblore.get(HerbloreStats.ChargesUsed),pu0=game.stats.Herblore.get(HerbloreStats.PotionsUsed); let pp=0; const oPP=P.consumePrayerPoints; P.consumePrayerPoints=function(a,u){const b=P.prayerPoints;const r=oPP.call(P,a,u);pp+=b-P.prayerPoints;return r;}; const runes0=(cfg.runes||[]).map(r=>game.bank.getQty(game.items.getObjectByID(r))); const pot0=cfg.potion?game.bank.getQty(game.items.getObjectByID(cfg.potion)):0; const ammo0=P.equipment.getQuantityOfItem?0:0; const quiver=()=>P.equipment.equippedArray.find(e=>e.slot.id==='melvorD:Quiver')?.quantity??0; const q0=quiver();
   const xp0={}; for(const s of game.skills.allObjects) xp0[s.localID]=s.xp;
   const gp0=game.gp.amount, sc0=game.slayerCoins.amount, food0=P.food.currentSlot.quantity;
   const m=game.monsters.getObjectByID(cfg.monster); const area=cfg.area?game.combatAreas.getObjectByID(cfg.area)??game.slayerAreas.getObjectByID(cfg.area):game.getMonsterArea(m);
+  if(cfg.task){C.slayerTask.monster=m; C.slayerTask.category=C.slayerTask.categories.getObjectByID('melvorF:Easy'); C.slayerTask.active=true; C.slayerTask.killsLeft=1e9;} else C.slayerTask.active=false;
   C.selectMonster(m,area); var __selOK=!!C.selectedMonster;
   const __lu=new Map(); for(const s of game.skills.allObjects){__lu.set(s,s.levelUp); s.levelUp=function(){};}
+  let eAtt=0,eHit=0; const E0=C.enemy, oC=E0.clampDamageValue, oA=E0.attack; if(cfg.eatmod) E0.clampDamageValue=d=>d; E0.attack=function(...z){eAtt++; const r=oA.apply(E0,z); if(r>0)eHit++; return r;};
+  const pets0=game.petManager.rollForPet; game.petManager.rollForPet=()=>{}; for(const s of game.skills.allObjects) s.rollForPets=()=>{};
   const N=cfg.ticks||360000; let err=null;
   try{for(let i=0;i<N;i++){game.tick(); if(!C.isActive){C.selectMonster(m,area);} }}catch(e){err=e.message+' @ '+e.stack.split('\n').slice(1,7).map(s=>s.trim()).join(' < ');}
   for(const [s,f] of __lu) s.levelUp=f;
+  for(let i=0;i<400&&!(C.fightInProgress&&C.isActive);i++)game.tick(); C.computeAllStats(); const mm={}; for(const k of (cfg.mods||[])){try{const v=P.modifiers[k]; if(v)mm[k]=v}catch(e){}} const st2={mods:mm,maxHit:P.stats.maxHit,minHit:P.stats.minHit,accuracy:P.stats.accuracy,interval:P.stats.attackInterval,maxHP:P.stats.maxHitpoints,hit:P.stats.hitChance,evasion:{...P.stats.evasion},res:P.stats.getResistance(game.normalDamage)};
+  P.consumePrayerPoints=oPP; E0.clampDamageValue=oC; E0.attack=oA; const used={eAtt:eAtt/(N*TICK_INTERVAL/3.6e6),eHit:eHit/(N*TICK_INTERVAL/3.6e6),charges:(game.stats.Herblore.get(HerbloreStats.ChargesUsed)-pc0)/(N*TICK_INTERVAL/3.6e6),pu:game.stats.Herblore.get(HerbloreStats.PotionsUsed)-pu0,reuse:game.potions.autoReuseActions.size,pp:pp/(N*TICK_INTERVAL/3.6e6),potions:cfg.potion?(pot0-game.bank.getQty(game.items.getObjectByID(cfg.potion)))/(N*TICK_INTERVAL/3.6e6):0,ammo:(q0-quiver())/(N*TICK_INTERVAL/3.6e6),runes:(cfg.runes||[]).map((r,i)=>(runes0[i]-game.bank.getQty(game.items.getObjectByID(r)))/(N*TICK_INTERVAL/3.6e6))};
   P.damage=oD;P.heal=oH;P.eatFood=oEat;
   C.onEnemyDeath=oE;C.onPlayerDeath=oP;C.loot.add=oL;
   try{C.stop(true,true)}catch(e){}
   const h=N*TICK_INTERVAL/3.6e6, xp={};
   for(const s of game.skills.allObjects){const d=s.xp-xp0[s.localID]; if(d>0.001)xp[s.localID]=+(d/h).toFixed(1);}
   for(const k in loot) loot[k]=+(loot[k]/h).toFixed(3);
-  return {err,hours:h,killsPerHour:+(kills/h).toFixed(2),deathsPerHour:+(deaths/h).toFixed(3),xpPerHour:xp,gpPerHour:+((game.gp.amount-gp0)/h).toFixed(1),slayerCoinsPerHour:+((game.slayerCoins.amount-sc0)/h).toFixed(1),damageInPerHour:+(dmgIn/h).toFixed(0),foodHealPerHour:+(healed/h).toFixed(0),regenPerHour:+(regenHP/h).toFixed(0),selected:__selOK,foodPerHour:+((food0-P.food.currentSlot.quantity)/h).toFixed(2),lootPerHour:loot,stats:{maxHit:P.stats.maxHit,accuracy:P.stats.accuracy,interval:P.stats.attackInterval,maxHP:P.stats.maxHitpoints}};
+  return {err,hours:h,killsPerHour:+(kills/h).toFixed(2),deathsPerHour:+(deaths/h).toFixed(3),xpPerHour:xp,gpPerHour:+((game.gp.amount-gp0)/h).toFixed(1),slayerCoinsPerHour:+((game.slayerCoins.amount-sc0)/h).toFixed(1),damageInPerHour:+(dmgIn/h).toFixed(0),foodHealPerHour:+(healed/h).toFixed(0),regenPerHour:+(regenHP/h).toFixed(0),selected:__selOK,foodPerHour:+((food0-P.food.currentSlot.quantity)/h).toFixed(2),lootPerHour:loot,used,stats:st2};
 };

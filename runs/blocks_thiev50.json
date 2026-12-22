@@ -1,0 +1,1679 @@
+{
+ "goal": "thiev50",
+ "seconds": 36598.75718009949,
+ "replay_ok": true,
+ "stages": [],
+ "blocks": [
+  {
+   "kind": "do",
+   "start_s": 0.0,
+   "dur_s": 5.54489429277153,
+   "skill": "melvorD:Thieving",
+   "action": "MAN",
+   "action_id": "melvorF:MAN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 50
+    }
+   ],
+   "nr": 1
+  },
+  {
+   "kind": "do",
+   "start_s": 5.54489429277153,
+   "dur_s": 7.317072851125939,
+   "skill": "melvorD:Astrology",
+   "action": "Deedree",
+   "action_id": "melvorF:Deedree",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "funds",
+     "gp": 100
+    }
+   ],
+   "nr": 2
+  },
+  {
+   "kind": "buy",
+   "start_s": 12.86196714389747,
+   "dur_s": 0.0,
+   "buy": "shop:melvorD:Iron_Axe",
+   "sell": [
+    [
+     "melvorF:Bobbys_Pocket",
+     0.004940418188918552
+    ]
+   ],
+   "ok": true,
+   "nr": 3
+  },
+  {
+   "kind": "do",
+   "start_s": 12.86196714389747,
+   "dur_s": 51.81817573636363,
+   "skill": "melvorD:Woodcutting",
+   "action": "Normal",
+   "action_id": "melvorD:Normal",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 51.81817573636363
+    }
+   ],
+   "nr": 4
+  },
+  {
+   "kind": "do",
+   "start_s": 64.6801428802611,
+   "dur_s": 36.363632095693774,
+   "skill": "melvorD:Firemaking",
+   "action": "Normal_Logs",
+   "action_id": "melvorD:Normal_Logs",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "input_empty",
+     "item": "melvorD:Normal_Logs"
+    }
+   ],
+   "nr": 5
+  },
+  {
+   "kind": "do",
+   "start_s": 101.04377497595488,
+   "dur_s": 868.9615963905757,
+   "skill": "melvorD:Thieving",
+   "action": "MAN",
+   "action_id": "melvorF:MAN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 6.861325903087873
+    }
+   ],
+   "via": [
+    {
+     "type": "funds",
+     "gp": 250
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 7
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 13
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 19
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 24
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:MAN",
+     "level": 25
+    },
+    {
+     "type": "time",
+     "seconds": 10.644215007691269
+    }
+   ],
+   "nr": 6
+  },
+  {
+   "kind": "buy",
+   "start_s": 970.0053713665307,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:CargoNet",
+   "sell": [
+    [
+     "melvorF:Bobbys_Pocket",
+     0.9121973360399178
+    ],
+    [
+     "melvorF:Golden_Stardust",
+     0.048780485674172924
+    ],
+    [
+     "melvorD:Coal_Ore",
+     6.177721973208019
+    ]
+   ],
+   "ok": true,
+   "nr": 7
+  },
+  {
+   "kind": "do",
+   "start_s": 970.0053713665307,
+   "dur_s": 10.132839818161969,
+   "skill": "melvorD:Thieving",
+   "action": "MAN",
+   "action_id": "melvorF:MAN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "time",
+     "seconds": 10.132839818161969
+    }
+   ],
+   "nr": 8
+  },
+  {
+   "kind": "do",
+   "start_s": 980.1382111846926,
+   "dur_s": 351.26383705988474,
+   "skill": "melvorD:Thieving",
+   "action": "WOMAN",
+   "action_id": "melvorF:WOMAN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 8
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:WOMAN",
+     "level": 2
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:WOMAN",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:WOMAN",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:WOMAN",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:WOMAN",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:WOMAN",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:WOMAN",
+     "level": 8
+    }
+   ],
+   "nr": 9
+  },
+  {
+   "kind": "do",
+   "start_s": 1331.402048244577,
+   "dur_s": 2674.6829281488745,
+   "skill": "melvorD:Astrology",
+   "action": "Deedree",
+   "action_id": "melvorF:Deedree",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Astrology",
+     "level": 20
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Astrology",
+     "level": 10
+    },
+    {
+     "type": "time",
+     "seconds": 164.8398710799718
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    }
+   ],
+   "nr": 10
+  },
+  {
+   "kind": "buy",
+   "start_s": 4006.084976393451,
+   "dur_s": 0.0,
+   "buy": "astro:melvorF:Ko:s0:1",
+   "sell": [],
+   "ok": true,
+   "nr": 11
+  },
+  {
+   "kind": "buy",
+   "start_s": 4006.084976393451,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:RopeClimb",
+   "sell": [
+    [
+     "melvorF:Bobbys_Pocket",
+     0.30211834036346075
+    ],
+    [
+     "melvorF:Golden_Stardust",
+     5.907805803458555
+    ]
+   ],
+   "ok": true,
+   "nr": 12
+  },
+  {
+   "kind": "buy",
+   "start_s": 4006.084976393451,
+   "dur_s": 0.0,
+   "buy": "astro:melvorF:Ko:s0:2",
+   "sell": [],
+   "ok": true,
+   "nr": 13
+  },
+  {
+   "kind": "do",
+   "start_s": 4006.084976393451,
+   "dur_s": 824.513808073854,
+   "skill": "melvorD:Thieving",
+   "action": "GOLBIN",
+   "action_id": "melvorF:GOLBIN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 12
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 3
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 10
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 17
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 23
+    }
+   ],
+   "nr": 14
+  },
+  {
+   "kind": "buy",
+   "start_s": 4830.598784467304,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:CargoNet",
+   "sell": [
+    [
+     "melvorF:Bobbys_Pocket",
+     0.6248249778702019
+    ]
+   ],
+   "ok": true,
+   "nr": 15
+  },
+  {
+   "kind": "do",
+   "start_s": 4830.598784467304,
+   "dur_s": 956.4074527617538,
+   "skill": "melvorD:Thieving",
+   "action": "GOLBIN",
+   "action_id": "melvorF:GOLBIN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 16
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 27
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 31
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 14
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 34
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 35
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 37
+    }
+   ],
+   "nr": 16
+  },
+  {
+   "kind": "buy",
+   "start_s": 5787.006237229059,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:RopeClimb",
+   "sell": [],
+   "ok": true,
+   "nr": 17
+  },
+  {
+   "kind": "do",
+   "start_s": 5787.006237229059,
+   "dur_s": 1237.2742752638376,
+   "skill": "melvorD:Thieving",
+   "action": "GOLBIN",
+   "action_id": "melvorF:GOLBIN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 20
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 38
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 39
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 40
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 41
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 42
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 43
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 44
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 45
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 46
+    }
+   ],
+   "nr": 18
+  },
+  {
+   "kind": "buy",
+   "start_s": 7024.280512492896,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:CargoNet",
+   "sell": [],
+   "ok": true,
+   "nr": 19
+  },
+  {
+   "kind": "do",
+   "start_s": 7024.280512492896,
+   "dur_s": 369.06914225794526,
+   "skill": "melvorD:Thieving",
+   "action": "GOLBIN",
+   "action_id": "melvorF:GOLBIN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 21
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 47
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 48
+    }
+   ],
+   "nr": 20
+  },
+  {
+   "kind": "buy",
+   "start_s": 7393.349654750842,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:RopeClimb",
+   "sell": [],
+   "ok": true,
+   "nr": 21
+  },
+  {
+   "kind": "do",
+   "start_s": 7393.349654750842,
+   "dur_s": 1222.9273330291394,
+   "skill": "melvorD:Thieving",
+   "action": "GOLBIN",
+   "action_id": "melvorF:GOLBIN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "item",
+     "item": "melvorD:Gold_Topaz_Ring",
+     "qty": 1
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 49
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 50
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 51
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 52
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 53
+    }
+   ],
+   "nr": 22
+  },
+  {
+   "kind": "buy",
+   "start_s": 8616.27698777998,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:CargoNet",
+   "sell": [],
+   "ok": true,
+   "nr": 23
+  },
+  {
+   "kind": "do",
+   "start_s": 8616.27698777998,
+   "dur_s": 1016.2813496823069,
+   "skill": "melvorD:Thieving",
+   "action": "GOLBIN",
+   "action_id": "melvorF:GOLBIN",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 26
+    }
+   ],
+   "via": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 54
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 55
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:GOLBIN",
+     "level": 56
+    }
+   ],
+   "nr": 24
+  },
+  {
+   "kind": "buy",
+   "start_s": 9632.558337462286,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:RopeClimb",
+   "sell": [],
+   "ok": true,
+   "nr": 25
+  },
+  {
+   "kind": "do",
+   "start_s": 9632.558337462286,
+   "dur_s": 2067.024592789652,
+   "skill": "melvorD:Thieving",
+   "action": "ASSISTANT_COOK",
+   "action_id": "melvorF:ASSISTANT_COOK",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 30
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 2
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 3
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 4
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 5
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 6
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 7
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 8
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 9
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 10
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 11
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 12
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 13
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 14
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 27
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 15
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 16
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 17
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 18
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 19
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 20
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 21
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 22
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 23
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 24
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 25
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 26
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 27
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 28
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 30
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 31
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 34
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 29
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 37
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 38
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 39
+    }
+   ],
+   "nr": 26
+  },
+  {
+   "kind": "buy",
+   "start_s": 11699.58293025194,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:CargoNet",
+   "sell": [],
+   "ok": true,
+   "nr": 27
+  },
+  {
+   "kind": "do",
+   "start_s": 11699.58293025194,
+   "dur_s": 561.5068872923698,
+   "skill": "melvorD:Thieving",
+   "action": "ASSISTANT_COOK",
+   "action_id": "melvorF:ASSISTANT_COOK",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 31
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 40
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 41
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 42
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 43
+    }
+   ],
+   "nr": 28
+  },
+  {
+   "kind": "buy",
+   "start_s": 12261.08981754431,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:RopeClimb",
+   "sell": [],
+   "ok": true,
+   "nr": 29
+  },
+  {
+   "kind": "do",
+   "start_s": 12261.08981754431,
+   "dur_s": 1905.1843891852334,
+   "skill": "melvorD:Thieving",
+   "action": "ASSISTANT_COOK",
+   "action_id": "melvorF:ASSISTANT_COOK",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 34
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 44
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 45
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 46
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 32
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 47
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 48
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 49
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 33
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 50
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 51
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 52
+    }
+   ],
+   "nr": 30
+  },
+  {
+   "kind": "buy",
+   "start_s": 14166.274206729544,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:CargoNet",
+   "sell": [],
+   "ok": true,
+   "nr": 31
+  },
+  {
+   "kind": "do",
+   "start_s": 14166.274206729544,
+   "dur_s": 4192.808142457119,
+   "skill": "melvorD:Thieving",
+   "action": "ASSISTANT_COOK",
+   "action_id": "melvorF:ASSISTANT_COOK",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 39
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 53
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 54
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 35
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 55
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 36
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 56
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 57
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 37
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 58
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 59
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 38
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 60
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 61
+    }
+   ],
+   "nr": 32
+  },
+  {
+   "kind": "buy",
+   "start_s": 18359.082349186665,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:RopeClimb",
+   "sell": [],
+   "ok": true,
+   "nr": 33
+  },
+  {
+   "kind": "do",
+   "start_s": 18359.082349186665,
+   "dur_s": 7879.646789150887,
+   "skill": "melvorD:Thieving",
+   "action": "ASSISTANT_COOK",
+   "action_id": "melvorF:ASSISTANT_COOK",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 45
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 62
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 40
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 63
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 64
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 41
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 65
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 42
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 66
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 43
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 67
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 68
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 44
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 69
+    }
+   ],
+   "nr": 34
+  },
+  {
+   "kind": "buy",
+   "start_s": 26238.729138337556,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:CargoNet",
+   "sell": [],
+   "ok": true,
+   "nr": 35
+  },
+  {
+   "kind": "do",
+   "start_s": 26238.729138337556,
+   "dur_s": 7923.791615555324,
+   "skill": "melvorD:Thieving",
+   "action": "ASSISTANT_COOK",
+   "action_id": "melvorF:ASSISTANT_COOK",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 49
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 70
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 46
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 71
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 72
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 47
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 73
+    },
+    {
+     "type": "level",
+     "skill": "melvorD:Thieving",
+     "level": 48
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    },
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 74
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    }
+   ],
+   "nr": 36
+  },
+  {
+   "kind": "buy",
+   "start_s": 34162.52075389287,
+   "dur_s": 0.0,
+   "buy": "agi:melvorF:RopeClimb",
+   "sell": [],
+   "ok": true,
+   "nr": 37
+  },
+  {
+   "kind": "do",
+   "start_s": 34162.52075389287,
+   "dur_s": 2436.2364262066203,
+   "skill": "melvorD:Thieving",
+   "action": "ASSISTANT_COOK",
+   "action_id": "melvorF:ASSISTANT_COOK",
+   "variant": "",
+   "gear": [],
+   "potion": null,
+   "tablets": [],
+   "until": [
+    {
+     "type": "goal"
+    }
+   ],
+   "via": [
+    {
+     "type": "mastery",
+     "action": "melvorF:ASSISTANT_COOK",
+     "level": 75
+    },
+    {
+     "type": "time",
+     "seconds": 900
+    }
+   ],
+   "nr": 38
+  }
+ ]
+}

@@ -24,6 +24,8 @@ Result: plan (UB), proven LB, gap; gap 0 = optimum within the mean model.
 """
 import heapq, time, math, copy, itertools, multiprocessing as mp
 from planner2 import *
+from planner2 import _subsets
+from reach import Reach, relevant
 import bound3
 from bound3 import solve
 
@@ -95,6 +97,17 @@ def max_rates(cols):
         for k,v in r.get('xp2',{}).items(): up(('xp',k),v)
         for k,v in r.get('mxp2',{}).items(): up(('mxp',k),v)
     return m
+CATI={id(a):i for i,a in enumerate(CAT)}
+def kid_bound(node,a,dt):
+    """proven lower bound on the total time of any plan that beats UB and continues node by dt seconds of a.
+    LP duality: such a plan is a feasible point of the node's LP with dt on a column of a (every real rate is
+    covered by one of a's optimistic columns), so its duration is at least h + dt * (smallest reduced cost
+    among those columns). No column left means: no plan below UB runs a from here at all."""
+    o=node.lp or {}
+    if 'redc' not in o or node.h is None or node.h>=INF: return node.f
+    d=o['redc'].get(CATI[id(a)])
+    if d is None and a.kind=='combat': return node.f         # maybe only left out because another fight dominates it (fights.front)
+    return INF if d is None else max(node.f,node.t+node.h+max(0.0,d)*dt*(1-1e-7)-1e-6)
 def _init(req,maxr,xpidx):
     global _REQ,_MAXR
     _REQ=req; _MAXR=maxr; _XPIDX.update(xpidx)
@@ -102,14 +115,23 @@ def _eval(args):
     st,Trem=args
     caps=reach_caps(st,Trem)
     o=solve(_REQ,st,(caps,frozenset(),frozenset()),Trem if Trem<INF else None)
-    return {'LB_h':o['LB_h'],'status':o['status'],'duals':o.get('duals',{}),'freeboosts':o.get('freeboosts',{})}
+    return {'LB_h':o['LB_h'],'status':o['status'],'duals':o.get('duals',{}),'freeboosts':o.get('freeboosts',{}),**({'redc':o['redc']} if 'redc' in o else {})}
+
+def _orphan():
+    """a worker ends itself when the program that started it is gone (stopped from outside), otherwise it would go on using the CPU"""
+    import multiprocessing as mp, threading, os
+    p=mp.parent_process()
+    if p is not None: threading.Thread(target=lambda: (p.join(),os._exit(1)),daemon=True).start()
+_orphan()
 
 class Node:
-    __slots__=('t','st','plan','h','lp','kids','f','id','done')
+    __slots__=('t','st','plan','h','lp','kids','f','id','done','R','keep')
     def __init__(s,t,st,plan,f):
         s.t=t; s.st=st; s.plan=plan; s.h=None; s.lp=None; s.kids=None; s.f=f; s.done=False
 
 class Search:
+    UBcut=float('inf')   # no use in playing a step on beyond this time
+    every=True        # False: skip actions without LP value (finds plans fast, but its lower bound proves nothing)
     def __init__(s,req,st=None,log=True):
         s.req=req; s.root_st=(st or State()).copy(); s.log=log
         s.P=Planner(req,s.root_st)            # reused as engine: options/eval/apply/step_len/try_buy
@@ -136,47 +158,159 @@ class Search:
     def gen_kids(s,node):
         """ordered list of child generators (decisions), best LP value first; nothing omitted"""
         P=s.bind(node,node.lp.get('duals',{}) if node.lp else {})
-        P.spend_pool()
+        P.spend_pool(); s.focus(node,P)
         kids=[]
-        # zero-time: buy a boost now (every affordable one)
+        # purchases: "buy S, then immediately do a" for every purchase set S that a makes use of (see planner2:
+        # canonical form); sets are tried cheapest prerequisite first, each action once per set
+        base=P.st; bought={}
+        def step(st,g):
+            key=(id(st),g)
+            if key not in bought: bought[key]=(st,s.buy(P,st,g))      # keeps st alive: ids stay unique
+            return bought[key][1]
+        for c,acts in buy_classes(base,P.goalbuy,P.acts,P.boosts).items():
+            sets=_subsets(c,base,step)
+            if sets is None: return s.gen_kids_plain(node)            # too many combinations: one purchase at a time
+            for S,st2 in sets:
+                use=[a for a in acts if justified(S,a)]
+                if not use: continue
+                P.st=st2
+                # order only: the price is spread over the time left, and a purchase that gains nothing comes after not buying
+                left=min(s.UBcut,1e7)-node.t; pay=P.duals.get(('gp',),0)*max(0.0,funds(base,s.req)-funds(st2,s.req))/max(left,1.0)
+                for opt in P.options(use,every=s.every):
+                    for v,r,gs in s.variants(P,opt):
+                        if s.runs(P,r,opt[0]): kids.append((-(v-pay-1e-6*abs(v)),'buydo',(S,opt,r,gs),st2))
+        P.st=base
+        s.add_actions(P,kids); s.add_gloves(P,kids)
+        if not kids and not s.every and not s.loose:        # money short of a whole block, but nothing else is worth doing
+            s.loose=True
+            try: return s.gen_kids(node)
+            finally: s.loose=False
+        kids.sort(key=lambda z:z[0])
+        return kids
+    def focus(s,node,P):
+        """restrict P to the actions and purchases a plan faster than UB may need (reach.py; proof mode only)"""
+        P.acts=P.boosts=None; R=getattr(node,'R',None)
+        if not s.every or R is None: return
+        keep,U=relevant(R,P); P.acts=list(keep); P.boosts=R.B
+        u={k[1] for k in U if k[0]=='item' and k[1] not in GEAR_ITEMS}        # pieces to wear have a stop of their own
+        if 'funds' in U and any(i in MATPRICE for a in keep for i in a.inputs): u.add('$')
+        node.keep=(P.acts,P.boosts,u)
+    def variants(s,P,opt):
+        """rate variants of an option by worn gear: a single harmless piece per slot is worn, else every choice"""
+        if not s.every: return [P.eval_opt(opt)]
+        a,name,ext,fl,p,rel=opt; slots={}
+        for g in rel: slots.setdefault(g['slot'],[]).append(g)
+        ch=[l if len(l)==1 and all(good(m) for m in l[0]['mods']) else [None]+l for l in slots.values()]
+        out=[]
+        for gs in itertools.product(*ch):
+            gs=[g for g in gs if g]; e=ext+[m for g in gs for m in g['mods']]
+            r=finish_rates(a,rates(a,P.st,False,None,extra=e,tablets=fl),e,p); out.append((P.value(a,r),r,gs))
+        return out
+    loose=False; tmax=INF           # tmax: play-outs look at the prices again after this time
+    def runs(s,P,r,a=None):
+        r=net(buymat(P.st,r))
+        if a is not None and not s.every and not s.loose and r.get('gp',0)<0 and r['aps']>0:
+            # play-outs: materials are bought for a whole block (up to the next unlock or goal level), not for every coin earned
+            need=P.chunk; x=r['xp']
+            if x>0:
+                xp=P.st.xp.get(a.skill,0); L=level(xp); nxt=next((m for m in MILESTONES.get(a.skill,[99]) if m>L and m in UNLOCKS.get(a.skill,())),None)
+                need=min([need]+[(y-xp)/x for y in ([X(nxt)] if nxt else [])+[P.aug.xp.get(a.skill,0)] if y>xp])
+            if P.st.gp<-r['gp']*need*(1-1e-6): return False
+        if r['aps']<=0 or r.get('gp',0)<0 and P.st.gp<=max(1e-6,-r['gp']): return False
+        return not any(q<0 and i!='ANY_ITEM' and P.st.items.get(i,0)<=1e-9 for i,q in r['items'].items())
+    def add_gloves(s,P,kids):
+        """buy a pair of gloves when the last one is used up, directly before an action that wears it (same argument as boosts)"""
+        use={}
+        for a in (SIMACT if P.acts is None else P.acts):
+            if reqs_met(base_reqs(a),P.st):
+                for g in GLOVE_OF[a]: use.setdefault(g['item'],[]).append(a)
+        st0=P.st; gpv=P.duals.get(('gp',),0)
+        for i,acts in use.items():
+            if st0.items.get(i,0)>=1 or funds(st0,s.req)<CB_GLOVES[i]['gp']: continue
+            st2=s.buy(P,st0,'item:'+i)
+            if st2 is None: continue
+            P.st=st2; tag=i.split(':')[1]; price=gpv*CB_GLOVES[i]['gp']/CB_GLOVES[i]['n']
+            for opt in P.options(acts,every=s.every):
+                if tag not in opt[1].split('+'): continue
+                for v,r,gs in s.variants(P,opt):
+                    if s.runs(P,r): kids.append((-(v-price*r['aps']),'buydo',(('item:'+i,),opt,r,gs),st2))
+        P.st=st0
+    def add_actions(s,P,kids):
+        """every available action variant, run until the next event"""
+        for opt in P.options(P.acts,every=s.every):
+            for v,r,gs in s.variants(P,opt):
+                if s.runs(P,r,opt[0]): kids.append((-v,'do',(opt,r,gs),None)); continue
+                out=-net(buymat(P.st,r)).get('gp',0)          # no money left for its materials: sell stock for 15 minutes of them
+                if out>0 and funds(P.st,s.req)>P.st.gp+out:
+                    st2=s.raise_gp(P,P.st,min(funds(P.st,s.req)*(1-1e-9),out*900)); st0=P.st; P.st=st2
+                    if s.runs(P,r,opt[0]): kids.append((-v,'buydo',((),opt,r,gs),st2))
+                    P.st=st0
+    def raise_gp(s,P,st,pr):
+        """state after selling what the LP values least until pr GP are there"""
+        st=st.copy(); log=getattr(st,'log',()); D=P.duals; gpv=D.get(('gp',),0)
+        for i,q in sorted(st.items.items(),key=lambda z:D.get(('item',z[0]),0)/max(sells(z[0]),1e-9)):
+            if st.gp>=pr: break
+            x=q-keepq(i,s.req)
+            if x>1e-9 and sells(i)>0:
+                x=min(x,(pr-st.gp)/sells(i)+1e-9) if gpv==0 else x
+                st.items[i]-=x; st.gp+=x*sells(i); log+=(('sell',i,x),)
+        st.log=log; return st
+    def buy(s,P,st,g):
+        """state after buying g now, if necessary by selling stock the goal does not need; None if impossible"""
+        st0=P.st; P.st=st.copy(); log=getattr(st,'log',())            # log: sales and purchases since the last step, in order
+        ok=P.try_buy(g)
+        if not ok:         # sell first what the LP values least relative to its price
+            pr=gprice(g)
+            if pr and funds(P.st,s.req)>=pr:
+                D=P.duals; gpv=D.get(('gp',),0)
+                for i,q in sorted(P.st.items.items(),key=lambda z:D.get(('item',z[0]),0)/max(sells(z[0]),1e-9)):
+                    if P.st.gp>=pr: break
+                    x=q-keepq(i,s.req)
+                    if x>1e-9 and sells(i)>0:
+                        x=min(x,(pr-P.st.gp)/sells(i)+1e-9) if gpv==0 else x
+                        P.st.items[i]-=x; P.st.gp+=x*sells(i); log+=(('sell',i,x),)
+                ok=P.try_buy(g)
+        P.st.log=log+(('buy',g),)
+        out=P.st if ok else None; P.st=st0
+        return out
+    def gen_kids_plain(s,node):
+        """fallback without the canonical form: each affordable purchase is a zero-time child of its own"""
+        P=s.bind(node,node.lp.get('duals',{}) if node.lp else {}); P.spend_pool(); s.focus(node,P); kids=[]
         for g in GLOBAL:
-            if g in P.st.gown or g in P.goalbuy: continue
-            if GLOBAL[g]['kind']=='pet': continue
-            st0=P.st; P.st=st0.copy()
-            ok=P.try_buy(g)
-            if not ok:     # sell stock the goal does not need (and the LP does not value above its price), then buy
-                pr=gprice(g)
-                if pr and funds(P.st,s.req)>=pr:
-                    D=P.duals; gpv=D.get(('gp',),0)
-                    for i,q in sorted(P.st.items.items(),key=lambda z:D.get(('item',z[0]),0)/max(sells(z[0]),1e-9)):
-                        if P.st.gp>=pr: break
-                        x=q-keepq(i,s.req)
-                        if x>1e-9 and sells(i)>0:
-                            x=min(x,(pr-P.st.gp)/sells(i)+1e-9) if gpv==0 else x
-                            P.st.items[i]-=x; P.st.gp+=x*sells(i)
-                    ok=P.try_buy(g)
-            if ok: kids.append((-1e18 if (node.lp or {}).get('freeboosts',{}).get(g,0)>0 else 0,'buy',g,P.st))
-            P.st=st0
-        # actions: every available action variant, run until the next event
-        for opt in P.options():
-            v,r,gs=P.eval_opt(opt)
-            if any(q<0 and i!='ANY_ITEM' and P.st.items.get(i,0)<=1e-9 for i,q in r['items'].items()): continue
-            if r['aps']<=0: continue
-            kids.append((-v,'do',(opt,r,gs),None))
+            if g in P.st.gown or g in P.goalbuy or GLOBAL[g]['kind']=='pet' or (P.boosts is not None and g not in P.boosts): continue
+            st2=s.buy(P,P.st,g)
+            if st2 is not None: kids.append((-1e18 if (node.lp or {}).get('freeboosts',{}).get(g,0)>0 else 0,'buy',g,st2))
+        s.add_actions(P,kids); s.add_gloves(P,kids)
         kids.sort(key=lambda z:z[0])
         return kids
     def make_child(s,node,kid):
-        _,kind,what,st2=kid
+        _,kind,what,st2=kid; parent=node
         if kind=='buy':
-            c=Node(node.t,st2,node.plan+[(node.t,'buy',what)],node.f); return c
-        opt,r,gs=what; a=opt[0]
-        P=s.bind(node,{})
-        dt=P.step_len(a,r)
-        if dt<=1e-9 or dt>=INF: return None
-        P.apply(a,r,dt)
-        if a.mastery: P.spend_pool()
+            c=Node(node.t,st2,node.plan+[(node.t,*e) for e in st2.log],node.f); st2.log=(); return c
+        buys=[]
+        if kind=='buydo': S,opt,r,gs=what; buys=[(node.t,*e) for e in st2.log]; st2=st2.copy(); st2.log=(); node=Node(node.t,st2,node.plan,node.f)
+        else: opt,r,gs=what
+        a=opt[0]; P=s.bind(node,{}); P.acts=P.boosts=None; P.bigstops=s.every
+        P.useful=None
+        if s.every and getattr(parent,'R',None) is not None: P.acts,P.boosts,P.useful=parent.keep
+        elif not s.every and parent.lp and parent.lp.get('duals'):
+            D=parent.lp['duals']; gpv=D.get(('gp',),0)
+            P.useful={k[1] for k,v in D.items() if k[0]=='item' and k[1] not in GEAR_ITEMS and v>sells(k[1])*gpv*(1+1e-6)+1e-9}
+            if gpv>0 and any(b.skill in s.req.xp and any(i in MATPRICE for i in b.inputs) for b in SIMACT): P.useful.add('$')
+        steps=[]; T=0.0; plain=not opt[3] and not opt[4]      # a potion or tablet may stop paying off at a mastery level
+        while True:
+            dt=P.step_len(a,r)
+            if dt<=1e-9 or dt>=INF: break
+            P.apply(a,r,dt); steps.append(dt); T+=dt
+            if a.mastery: P.spend_pool()
+            if not (P.soft and plain) or goal_done(s.req,P.st) or node.t+T>=s.UBcut or T>=s.tmax: break
+            r=finish_rates(a,rates(a,P.st,False,None,extra=opt[2]+[m for g in gs for m in g['mods']],tablets=()),opt[2]+[m for g in gs for m in g['mods']],None)
+            if not s.runs(P,r): break
+        if not steps: return None
         name=f"{a.id} {opt[1]}"+(' +'+','.join(g['item'] for g in gs) if gs else '')
-        return Node(node.t+dt,P.st,node.plan+[(node.t,'do',name,dt)],node.f)
+        out=[]; t=node.t
+        for dt in steps: out.append((t,'do',name,dt)); t+=dt
+        return Node(node.t+T,P.st,node.plan+buys+out,kid_bound(parent,a,T))
     # ---- main loop ----
     def run(s,UB=INF,plan=None,maxnodes=10**6,tlimit=3600,report=60,workers=4):
         global _REQ
@@ -212,7 +346,7 @@ class Search:
             made=0
             while n.kids and made<workers:      # hand out a few children at once (parallel LP batch)
                 c=s.make_child(n,n.kids.pop(0))
-                if c is not None: heapq.heappush(open_,(c.f,next(s.cnt),c)); made+=1
+                if c is not None and c.f<s.UB: heapq.heappush(open_,(c.f,next(s.cnt),c)); made+=1
             if n.kids: heapq.heappush(open_,(n.f,next(s.cnt),n))   # parent stays until all children are out
             if s.log and time.time()-lastrep>report:
                 lastrep=time.time()

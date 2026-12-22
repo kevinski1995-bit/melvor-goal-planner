@@ -1,0 +1,562 @@
+{
+ "goal": "wc40",
+ "start": "new game (model.State())",
+ "seconds": 7156.29110371421,
+ "proven_bound_s": 7053.160193996923,
+ "proven_gap": 0.014621943480748412,
+ "eps": null,
+ "rules": {
+  "settings": {},
+  "keep_one_of": [
+   "melvorD:Almighty_Ring",
+   "melvorD:Amulet_Of_Burning_Leech",
+   "melvorD:Amulet_Of_Poison_Leech",
+   "melvorD:Amulet_of_Fishing",
+   "melvorD:Amulet_of_Looting",
+   "melvorD:Ancient_Ring_Of_Mastery",
+   "melvorD:Ancient_Ring_Of_Skills",
+   "melvorD:Ancient_Sword",
+   "melvorD:Ancient_Wizard_Boots",
+   "melvorD:Ancient_Wizard_Hat",
+   "melvorD:Aorpheats_Signet_Ring",
+   "melvorD:Barbarian_Gloves",
+   "melvorD:Bloodthirst_Amulet",
+   "melvorD:Bobs_Rake",
+   "melvorD:Bone_Necklace",
+   "melvorD:Burning_Amulet_of_Ash",
+   "melvorD:Burning_Amulet_of_Gold",
+   "melvorD:Burning_Amulet_of_Stardust",
+   "melvorD:Burning_Amulet_of_XP",
+   "melvorD:Christmas_Coal",
+   "melvorD:Circlet_of_Rhaelyx",
+   "melvorD:Clue_Chasers_Insignia",
+   "melvorD:Cooking_Skillcape",
+   "melvorD:Crown_of_Rhaelyx",
+   "melvorD:DEBUG_ITEM",
+   "melvorD:DEBUG_STICK",
+   "melvorD:Dragonfire_Shield",
+   "melvorD:Farming_Skillcape",
+   "melvorD:Firemaking_Skillcape",
+   "melvorD:Fishing_Skillcape",
+   "melvorD:Gold_Topaz_Ring",
+   "melvorD:Heavy_Gloves",
+   "melvorD:Hitpoints_Skillcape",
+   "melvorD:Jewel_of_Rhaelyx",
+   "melvorD:Magic_Crit_Amulet",
+   "melvorD:Melee_Crit_Amulet",
+   "melvorD:Message_In_A_Bottle",
+   "melvorD:Mining_Skillcape",
+   "melvorD:Mysterious_Stone",
+   "melvorD:Pirates_Lost_Ring",
+   "melvorD:Ranger_Boots",
+   "melvorD:Rangers_Hat",
+   "melvorD:Ring_Of_Balance",
+   "melvorD:Smithing_Skillcape",
+   "melvorD:Ultimate_Speed_Boots",
+   "melvorD:Warding_Shield",
+   "melvorD:Woodcutting_Skillcape",
+   "melvorF:Absorbing_Shield",
+   "melvorF:Agility_Skillcape",
+   "melvorF:Air_Acolyte_Wizard_Boots",
+   "melvorF:Air_Acolyte_Wizard_Hat",
+   "melvorF:Air_Adept_Wizard_Boots",
+   "melvorF:Air_Adept_Wizard_Hat",
+   "melvorF:Air_Expert_Wizard_Boots",
+   "melvorF:Air_Expert_Wizard_Hat",
+   "melvorF:Almighty_Lute",
+   "melvorF:Amulet_Of_Incantation",
+   "melvorF:Astrology_Skillcape",
+   "melvorF:Big_Ron",
+   "melvorF:Blacksmiths_Boots",
+   "melvorF:Blacksmiths_Hat",
+   "melvorF:Bobs_Gloves",
+   "melvorF:Book_Of_Scholars",
+   "melvorF:Book_of_Occults",
+   "melvorF:Boots_Of_Stealth",
+   "melvorF:Burning_Madness_Gloves",
+   "melvorF:Burning_Madness_Ring",
+   "melvorF:Burning_Mans_Boots",
+   "melvorF:Burning_Mans_Hat",
+   "melvorF:Cape_of_Arrow_Preservation",
+   "melvorF:Cape_of_Completion",
+   "melvorF:Cave_Giant_Boots",
+   "melvorF:Chapeau_Noir",
+   "melvorF:Chefs_Hat",
+   "melvorF:Chefs_Spoon",
+   "melvorF:Cloudburst_Staff",
+   "melvorF:Clown_Hat",
+   "melvorF:Confetti_Crossbow",
+   "melvorF:Crafters_Boots",
+   "melvorF:Crafters_Hat",
+   "melvorF:Crafting_Skillcape",
+   "melvorF:Deadeye_Amulet",
+   "melvorF:Earth_Acolyte_Wizard_Boots",
+   "melvorF:Earth_Acolyte_Wizard_Hat",
+   "melvorF:Earth_Adept_Wizard_Boots",
+   "melvorF:Earth_Adept_Wizard_Hat",
+   "melvorF:Earth_Expert_Wizard_Boots",
+   "melvorF:Earth_Expert_Wizard_Hat",
+   "melvorF:Fine_Coinpurse",
+   "melvorF:Fire_Acolyte_Wizard_Boots",
+   "melvorF:Fire_Acolyte_Wizard_Hat",
+   "melvorF:Fire_Adept_Wizard_Boots",
+   "melvorF:Fire_Adept_Wizard_Hat",
+   "melvorF:Fire_Expert_Wizard_Boots",
+   "melvorF:Fire_Expert_Wizard_Hat",
+   "melvorF:Fishermans_Boots",
+   "melvorF:Fishermans_Hat",
+   "melvorF:Fletchers_Boots",
+   "melvorF:Fletchers_Hat",
+   "melvorF:Fletching_Skillcape",
+   "melvorF:Glacia_God_Boots",
+   "melvorF:Glacia_God_Gloves",
+   "melvorF:Glacia_God_Helmet",
+   "melvorF:Gloves_of_Silence",
+   "melvorF:Golbin_Mask",
+   "melvorF:Gold_Crested_Shield",
+   "melvorF:Gold_Diamond_Ring",
+   "melvorF:Gold_Emerald_Ring",
+   "melvorF:Gold_Ruby_Necklace",
+   "melvorF:Gold_Ruby_Ring",
+   "melvorF:Gold_Sapphire_Ring",
+   "melvorF:Gold_Topaz_Necklace",
+   "melvorF:Green_Party_Hat",
+   "melvorF:Guardian_Amulet",
+   "melvorF:Herblore_Skillcape",
+   "melvorF:Hunters_Hat",
+   "melvorF:Hunters_Ring",
+   "melvorF:Jesters_Hat",
+   "melvorF:Jeweled_Necklace",
+   "melvorF:Knights_Defender",
+   "melvorF:Lumberjacks_Top",
+   "melvorF:Magic_Skillcape",
+   "melvorF:Max_Skillcape",
+   "melvorF:Merchants_Permit",
+   "melvorF:Miners_Boots",
+   "melvorF:Miners_Hat",
+   "melvorF:Miners_Helmet",
+   "melvorF:Miolite_Sceptre",
+   "melvorF:Natures_Blessing_Ring",
+   "melvorF:Necromancer_Boots",
+   "melvorF:Necromancer_Hat",
+   "melvorF:Performance_Enhancing_Boots",
+   "melvorF:Performance_Enhancing_Hat",
+   "melvorF:Pirate_Captain_Hat",
+   "melvorF:Poison_Virulence_Gloves",
+   "melvorF:Poison_Virulence_Ring",
+   "melvorF:Potion_Makers_Boots",
+   "melvorF:Potion_Makers_Hat",
+   "melvorF:Prayer_Skillcape",
+   "melvorF:Priest_Hat",
+   "melvorF:Ranged_Skillcape",
+   "melvorF:Recoil_Shield",
+   "melvorF:Relentless_Fury_Gloves",
+   "melvorF:Relentless_Fury_Ring",
+   "melvorF:Ring_Of_Power",
+   "melvorF:Ring_Of_Wealth",
+   "melvorF:Runecrafters_Boots",
+   "melvorF:Runecrafters_Hat",
+   "melvorF:Runecrafting_Skillcape",
+   "melvorF:Sailors_Top",
+   "melvorF:Shaman_Ring",
+   "melvorF:Shield_Of_Magic_Power",
+   "melvorF:Shield_Of_Melee_Power",
+   "melvorF:Shield_Of_Ranged_Power",
+   "melvorF:Silver_Emerald_Necklace",
+   "melvorF:Silver_Ruby_Necklace",
+   "melvorF:Silver_Sapphire_Necklace",
+   "melvorF:Silver_Topaz_Necklace",
+   "melvorF:Skillers_Boots",
+   "melvorF:Skillers_Hat",
+   "melvorF:Skull_Cape",
+   "melvorF:Slayer_Cowl_Basic",
+   "melvorF:Slayer_Cowl_Elite",
+   "melvorF:Slayer_Cowl_Master",
+   "melvorF:Slayer_Cowl_Strong",
+   "melvorF:Slayer_Helmet_Basic",
+   "melvorF:Slayer_Helmet_Elite",
+   "melvorF:Slayer_Helmet_Master",
+   "melvorF:Slayer_Helmet_Strong",
+   "melvorF:Slayer_Skillcape",
+   "melvorF:Slayer_Wizard_Hat_Basic",
+   "melvorF:Slayer_Wizard_Hat_Elite",
+   "melvorF:Slayer_Wizard_Hat_Master",
+   "melvorF:Slayer_Wizard_Hat_Strong",
+   "melvorF:Spiked_Shell_Gloves",
+   "melvorF:Spiked_Shell_Ring",
+   "melvorF:Star_Gazing_Boots",
+   "melvorF:Star_Gazing_Hat",
+   "melvorF:Summoning_Skillcape",
+   "melvorF:Thievers_Cape",
+   "melvorF:Thieving_Skillcape",
+   "melvorF:Top_Hat",
+   "melvorF:Township_Skillcape",
+   "melvorF:Training_Shield",
+   "melvorF:Warlock_Amulet",
+   "melvorF:Warm_Beanie",
+   "melvorF:Wasteful_Ring",
+   "melvorF:Water_Acolyte_Wizard_Boots",
+   "melvorF:Water_Acolyte_Wizard_Hat",
+   "melvorF:Water_Adept_Wizard_Boots",
+   "melvorF:Water_Adept_Wizard_Hat",
+   "melvorF:Water_Expert_Wizard_Boots",
+   "melvorF:Water_Expert_Wizard_Hat",
+   "melvorF:Woodcutters_Boots",
+   "melvorF:Woodcutters_Hat"
+  ]
+ },
+ "commit": "",
+ "date": "2026-12-21",
+ "plan": [
+  [
+   0.0,
+   "do",
+   "melvorD:Normal ",
+   54.54545554545455
+  ],
+  [
+   54.54545554545455,
+   "sell",
+   "melvorD:Normal_Logs",
+   18.181818515151516
+  ],
+  [
+   54.54545554545455,
+   "sell",
+   "melvorD:Bird_Nest",
+   0.09090909095670996
+  ],
+  [
+   54.54545554545455,
+   "buy",
+   "shop:melvorD:Iron_Axe"
+  ],
+  [
+   54.54545554545455,
+   "do",
+   "melvorD:Normal ",
+   103.63636368636364
+  ],
+  [
+   158.1818192318182,
+   "do",
+   "melvorD:Normal ",
+   155.45454545454544
+  ],
+  [
+   313.63636468636366,
+   "do",
+   "melvorD:Normal ",
+   17.98090909090908
+  ],
+  [
+   331.61727377727277,
+   "do",
+   "melvorD:Oak ",
+   271.71407453086425
+  ],
+  [
+   603.331348308137,
+   "sell",
+   "melvorD:Normal_Logs",
+   97.21818183572566
+  ],
+  [
+   603.331348308137,
+   "sell",
+   "melvorD:Bird_Nest",
+   0.8436094299172342
+  ],
+  [
+   603.331348308137,
+   "sell",
+   "melvorD:Oak_Logs",
+   71.50370346964847
+  ],
+  [
+   603.331348308137,
+   "buy",
+   "shop:melvorD:Steel_Axe"
+  ],
+  [
+   603.331348308137,
+   "do",
+   "melvorD:Oak ",
+   53.33333338596492
+  ],
+  [
+   656.6646816941019,
+   "do",
+   "melvorD:Oak ",
+   79.99999999999999
+  ],
+  [
+   736.6646816941019,
+   "do",
+   "melvorD:Oak ",
+   286.26931165868285
+  ],
+  [
+   1022.9339933527847,
+   "do",
+   "melvorD:Oak ",
+   118.82402134716497
+  ],
+  [
+   1141.7580146999499,
+   "do",
+   "melvorD:Oak ",
+   53.57404200305688
+  ],
+  [
+   1195.3320567030066,
+   "do",
+   "melvorD:Oak ",
+   286.26931165868285
+  ],
+  [
+   1481.6013683616895,
+   "do",
+   "melvorD:Oak ",
+   286.26931165868285
+  ],
+  [
+   1767.8706800203724,
+   "do",
+   "melvorD:Oak ",
+   9.51529368515819
+  ],
+  [
+   1777.3859737055307,
+   "do",
+   "melvorD:Oak ",
+   128.22314485134123
+  ],
+  [
+   1905.6091185568719,
+   "sell",
+   "melvorD:Bird_Nest",
+   1.808719125345465
+  ],
+  [
+   1905.6091185568719,
+   "sell",
+   "melvorD:Oak_Logs",
+   373.3896612258174
+  ],
+  [
+   1905.6091185568719,
+   "buy",
+   "shop:melvorD:Black_Axe"
+  ],
+  [
+   1905.6091185568719,
+   "do",
+   "melvorD:Oak ",
+   42.905068635129325
+  ],
+  [
+   1948.5141871920011,
+   "do",
+   "melvorD:Willow ",
+   3.0785377604350814
+  ],
+  [
+   1951.5927249524361,
+   "do",
+   "melvorD:Willow ",
+   54.255319148936174
+  ],
+  [
+   2005.8480441013724,
+   "do",
+   "melvorD:Willow ",
+   286.26931165868285
+  ],
+  [
+   2292.117355760055,
+   "do",
+   "melvorD:Willow ",
+   286.26931165868285
+  ],
+  [
+   2578.386667418738,
+   "do",
+   "melvorD:Willow ",
+   286.26931165868285
+  ],
+  [
+   2864.655979077421,
+   "do",
+   "melvorD:Willow ",
+   11.519051145398718
+  ],
+  [
+   2876.1750302228197,
+   "do",
+   "melvorD:Willow ",
+   138.8959752987269
+  ],
+  [
+   3015.071005521547,
+   "do",
+   "melvorD:Willow ",
+   286.26931165868285
+  ],
+  [
+   3301.3403171802297,
+   "do",
+   "melvorD:Willow ",
+   144.32673346145756
+  ],
+  [
+   3445.667050641687,
+   "do",
+   "melvorD:Willow ",
+   286.26931165868285
+  ],
+  [
+   3731.93636230037,
+   "do",
+   "melvorD:Willow ",
+   286.26931165868285
+  ],
+  [
+   4018.205673959053,
+   "do",
+   "melvorD:Willow ",
+   259.2484796731411
+  ],
+  [
+   4277.454153632194,
+   "do",
+   "melvorD:Willow ",
+   286.26931165868285
+  ],
+  [
+   4563.723465290876,
+   "do",
+   "melvorD:Willow ",
+   198.29072204885173
+  ],
+  [
+   4762.014187339729,
+   "sell",
+   "melvorD:Bird_Nest",
+   3.3730956893431046
+  ],
+  [
+   4762.014187339729,
+   "sell",
+   "melvorD:Oak_Logs",
+   13.881052019025535
+  ],
+  [
+   4762.014187339729,
+   "sell",
+   "melvorD:Willow_Logs",
+   705.3734854115339
+  ],
+  [
+   4762.014187339729,
+   "do",
+   "melvorF:Ent ",
+   8.293723112728912e-08
+  ],
+  [
+   4762.014187422666,
+   "do",
+   "melvorD:Teak ",
+   286.26931165868285
+  ],
+  [
+   5048.283499081348,
+   "do",
+   "melvorD:Teak ",
+   111.47826237758598
+  ],
+  [
+   5159.761761458934,
+   "sell",
+   "melvorD:Bird_Nest",
+   0.389948601996342
+  ],
+  [
+   5159.761761458934,
+   "sell",
+   "melvorD:Teak_Logs",
+   77.98972018703317
+  ],
+  [
+   5159.761761458934,
+   "buy",
+   "shop:melvorD:Mithril_Axe"
+  ],
+  [
+   5159.761761458934,
+   "do",
+   "melvorD:Teak ",
+   22.068965576065278
+  ],
+  [
+   5181.830727035,
+   "do",
+   "melvorD:Teak ",
+   33.103448275862064
+  ],
+  [
+   5214.934175310862,
+   "do",
+   "melvorD:Teak ",
+   286.26931165868285
+  ],
+  [
+   5501.203486969544,
+   "do",
+   "melvorD:Teak ",
+   17.5104951308225
+  ],
+  [
+   5518.713982100367,
+   "do",
+   "melvorD:Teak ",
+   286.26931165868285
+  ],
+  [
+   5804.983293759049,
+   "do",
+   "melvorD:Teak ",
+   286.2297112541419
+  ],
+  [
+   6091.213005013191,
+   "do",
+   "melvorD:Teak ",
+   286.26931165868285
+  ],
+  [
+   6377.482316671873,
+   "do",
+   "melvorD:Teak ",
+   286.26931165868285
+  ],
+  [
+   6663.751628330556,
+   "do",
+   "melvorD:Teak ",
+   252.3863057892546
+  ],
+  [
+   6916.137934119811,
+   "do",
+   "melvorD:Teak ",
+   78.40124837412218
+  ],
+  [
+   6994.539182493934,
+   "do",
+   "melvorD:Teak ",
+   161.75192122027565
+  ]
+ ]
+}

@@ -36,13 +36,14 @@ for src,ns in ((D0,'melvorD'),(F0,'melvorF')):
             atype=m.get('attackType','melee'),speed=eq.get('attackSpeed',2400),lootChance=m.get('lootChance',0)/100,
             loot=ev_table(m.get('lootTable',[])),bones=(m['bones']['itemID'],m['bones'].get('quantity',1)) if m.get('bones') else None,
             gp=sum((c['min']+c['max'])/2 for c in m.get('currencyDrops',[]) if c['currencyID']=='melvorD:GP'),
-            slayer=m.get('canSlayer',False),boss=m.get('isBoss',False),spell=m.get('selectedSpell'))
+            slayer=m.get('canSlayer',False),boss=m.get('isBoss',False),spell=m.get('selectedSpell'),frost=m.get('specialAttacks')==['melvorD:Frostburn'] and not m.get('overrideSpecialChances'),
+            special=bool(m.get('specialAttacks') or m.get('passives')))
 SPELLS={}
 for src,ns in ((D0,'melvorD'),(F0,'melvorF')):
     for s in src.get('attackSpells',[]):
         SPELLS[ns+':'+s['id']]=dict(id=ns+':'+s['id'],book=s.get('spellbook'),maxHit=s.get('maxHit',0),level=s.get('level',1),
-            runes={r['id']:r['quantity'] for r in s.get('runesRequired',[])})
-STD_SPELLS=[s for s in SPELLS.values() if s['book'] in ('melvorD:Standard','melvorF:Standard','Standard')] or list(SPELLS.values())
+            runes={r['id']:r['quantity'] for r in s.get('runesRequired',[])},item=s.get('requiredItemID'),special=s.get('specialAttackID'))
+STD_SPELLS=[s for s in SPELLS.values() if s['book'] in ('melvorD:Standard','melvorF:Standard','Standard') and not s['item']]   # spells of a special staff left out or list(SPELLS.values())
 # areas: monster -> list of (kind, reqs)
 def area_reqs(a):
     out=[]
@@ -70,7 +71,7 @@ for iid,it in ITEMS.items():
             if 'key' in e: st[e['key']]=st.get(e['key'],0)+e['value']
         rq=[(('xp',r['skillID']),X(r['level'])) for r in it.get('equipRequirements',[]) if r['type']=='SkillLevel']
         if any(r['type']!='SkillLevel' for r in it.get('equipRequirements',[])): rq.append((('unsupported','equipreq'),1))
-        EQUIP.append(dict(item=iid,slot=it['validSlots'][0],stats=st,reqs=rq,atype=it.get('attackType'),twohand='Shield' in it.get('occupiesSlots',[]),ammo=it.get('ammoType')))
+        EQUIP.append(dict(item=iid,slot=it['validSlots'][0],stats=st,reqs=rq,atype=it.get('attackType'),twohand='Shield' in it.get('occupiesSlots',[]),ammo=it.get('ammoType'),needs=None if it.get('ammoTypeRequired') in (None,'None') else it['ammoTypeRequired'],thrown='Weapon' in it.get('occupiesSlots',[])))
 FOOD={i:it['healsFor'] for i,it in ITEMS.items() if it.get('healsFor')}
 
 def std_stat(lvl,bonus): return (lvl+9)*(bonus+64)
@@ -117,21 +118,24 @@ def player_evasion(L,stats,sid,at_in):
     if at_in=='ranged': return std_stat(dl,stats.get('rangedDefenceBonus',0))
     return std_stat(math.floor(dl*0.3+(L['melvorD:Magic']+hidden(s,'melvorD:Magic'))*0.7),stats.get('magicDefenceBonus',0))
 
+FROST=0.30
 def exp_attacks(hp,p,mn,mh):
     """Expected number of attacks until cumulative damage >= hp (hit chance p, damage uniform mn..mh).
-    Includes overkill on the last hit. Verified against the real game engine (combatsim/):
+    Includes overkill on the last hit. Verified against the real game engine (combatsim/ on main):
     melee kill rates within ~1-3 %, whereas hp/dps over-estimated them by 7-24 %."""
-    mn=max(1,min(mn,mh)); n=mh-mn+1; E=[0.0]*(hp+1); P=[0.0]*(hp+1)  # P = prefix sums of E
+    mn=max(1,min(mn,mh)); n=mh-mn+1
+    if hp>20*mh:                                  # renewal theory: the overshoot has settled
+        mu=(mn+mh)/2; d2=((n*n-1)/12+mu*mu-mu)/(2*mu); return (hp+d2)/mu/p
+    E=[0.0]*(hp+1); P=[0.0]*(hp+1)                # P = prefix sums of E
     for r in range(1,hp+1):
         lo=max(1,r-mh); hi=r-mn                   # E[r-d] for d in mn..mh with r-d>0
         s=(P[hi]-P[lo-1]) if hi>=lo else 0.0
         E[r]=(1+p/n*s)/p; P[r]=P[r-1]+E[r]
     return E[hp]
 
-def fight(m,L,stats,sid,spell=None,dmg_mult=1.0,exact=None):
-    """expected per-second rates fighting monster m.
-    exact (default: True unless dmg_mult>1, i.e. the optimistic lower-bound evaluation) uses the
-    discrete kill-time model (overkill); the LB keeps hp/dps, which is never slower."""
+def fight(m,L,stats,sid,spell=None,dmg_mult=1.0,exact=False):
+    """expected per-second rates fighting monster m. exact: discrete kill time with overkill (for plans); otherwise hp/dps, which is
+    never slower (lower bound)."""
     acc,mh,iv,at=player_offense(L,stats,sid,spell)
     if mh<=0: return None
     hc=hitchance(acc,monster_evasion(m,at))
@@ -139,12 +143,13 @@ def fight(m,L,stats,sid,spell=None,dmg_mult=1.0,exact=None):
     avg=(1+mh)/2*TRI[at][mat_]*dmg_mult*(1-min(95,m['res'])/100)
     dps=hc*avg/(iv/1000)
     if dps<=0: return None
-    if exact is None: exact=(dmg_mult<=1.0)
-    fac=TRI[at][mat_]*dmg_mult*(1-min(95,m['res'])/100)
-    if exact and hc>0:
-        tkill=exp_attacks(int(m['hp']),hc,max(1,math.floor(fac)),max(1,math.floor(mh*fac)))*iv/1000+3.0
-    else:
-        tkill=m['hp']/dps+3.0                 # + spawn time 3 s
+    tkill=m['hp']/dps; burn=0.0
+    if exact:
+        if m['frost']: burn=0.3                # Frostburn, 30 % of its attacks: 3 % of the current hitpoints per turn. Share of turns that burn: fitted
+                                               # to the game engine (table on main), which also shows no slower attacks
+        fac=TRI[at][mat_]*dmg_mult*(1-min(95,m['res'])/100)
+        tkill=max(tkill,exp_attacks(int(m['hp']),hc,max(1,math.floor(fac)),max(1,math.floor(mh*fac)))*iv/1000)
+    natt=tkill/(iv/1000); tkill+=3.0                                 # + spawn time 3 s
     kps=1/tkill
     s=style_of(sid); dmg=m['hp']/NUM          # damage dealt per kill (HP units)
     xp={g['skillID']:g['ratio']*dmg*kps for g in s['experienceGain']}
@@ -155,9 +160,11 @@ def fight(m,L,stats,sid,spell=None,dmg_mult=1.0,exact=None):
     # incoming damage
     macc,mmh,miv,mat=monster_offense(m); mat=mat if mat in TRI else 'melee'
     mhc=hitchance(macc,player_evasion(L,stats,sid,mat))
+    if burn: mhc=(1-FROST)*mhc+FROST            # the special attack cannot miss
     dr=min(95,stats.get('damageReduction',0)*TRI_RED[at][mat])/100
     dpsin=mhc*(1+mmh)/2*TRI[mat][at]*(1-dr)/(miv/1000)*(1-3.0/tkill)
-    return dict(kps=kps,xp=xp,items=items,gp=kps*m['gp'],dpsin=dpsin,attacks=kps*(m['hp']/max(1e-9,hc*avg)),at=at,interval=iv)
+    if burn: dpsin+=burn*0.03*0.8*L['melvorD:Hitpoints']*NUM*(1-dr)/(iv/1000)*(1-3.0/tkill)      # current hitpoints: 80 % on average
+    return dict(kps=kps,xp=xp,items=items,gp=kps*m['gp'],dpsin=dpsin,attacks=kps*natt,at=at,interval=iv)
 
 def best_stats(cands,sid,atype):
     """per slot the item maximising a style score; returns summed stats + chosen items"""

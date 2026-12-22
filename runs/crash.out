@@ -1,0 +1,172 @@
+start 14:31:15 time limit 0:00:40 latest end 14:31
+planner UB 2.3342407411237516
+phase plan
+  [8s, max 0:00:32 left] LB 1.1143 h  UB 2.3342 h  open 5  expanded 11  LPs 16  (2/s, LP 115 ms, children 6 ms)
+  [14s, max 0:00:26 left] LB 1.1502 h  UB 2.3342 h  open 40  expanded 29  LPs 67  (5/s, LP 118 ms, children 7 ms)
+  [19s, max 0:00:21 left] LB 1.1671 h  UB 2.3342 h  open 99  expanded 77  LPs 137  (7/s, LP 118 ms, children 7 ms)
+  [24s, max 0:00:16 left] LB 1.2453 h  UB 2.3342 h  open 235  expanded 233  LPs 333  (14/s, LP 120 ms, children 7 ms)
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\queues.py", line 246, in _feed
+    send_bytes(obj)
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 184, in send_bytes
+    self._check_closed()
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\connection.py", line 137, in _check_closed
+    raise OSError("handle is closed")
+OSError: handle is closed
+Traceback (most recent call last):
+  File "C:\dev\melvor-goal-planner-native\engine\t_psearch.py", line 18, in <module>
+    o=run(r,UB=UB,plan=best,tlimit=left,report=rep,workers=W,cuts=cuts,name=goal+(' Planen',' Beweisen')[every],every=every,
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\melvor-goal-planner-native\engine\psearch.py", line 101, in run
+    n,f=fly.pop(fu); h,kids,(a,b)=fu.result(); nlp+=1; tl+=a; tg+=b
+                                  ^^^^^^^^^^^
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kevin\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

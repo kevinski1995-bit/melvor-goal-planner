@@ -1,0 +1,2629 @@
+{
+ "goal": "fish60",
+ "start": "new game (model.State())",
+ "seconds": 28115.1700257169,
+ "proven_bound_s": 26901.12379750012,
+ "proven_gap": 0.04512994465791054,
+ "eps": null,
+ "rules": {
+  "settings": {},
+  "keep_one_of": [
+   "melvorD:Almighty_Ring",
+   "melvorD:Amulet_Of_Burning_Leech",
+   "melvorD:Amulet_Of_Poison_Leech",
+   "melvorD:Amulet_of_Fishing",
+   "melvorD:Amulet_of_Looting",
+   "melvorD:Ancient_Ring_Of_Mastery",
+   "melvorD:Ancient_Ring_Of_Skills",
+   "melvorD:Ancient_Sword",
+   "melvorD:Ancient_Wizard_Boots",
+   "melvorD:Ancient_Wizard_Hat",
+   "melvorD:Aorpheats_Signet_Ring",
+   "melvorD:Barbarian_Gloves",
+   "melvorD:Bloodthirst_Amulet",
+   "melvorD:Bobs_Rake",
+   "melvorD:Bone_Necklace",
+   "melvorD:Burning_Amulet_of_Ash",
+   "melvorD:Burning_Amulet_of_Gold",
+   "melvorD:Burning_Amulet_of_Stardust",
+   "melvorD:Burning_Amulet_of_XP",
+   "melvorD:Christmas_Coal",
+   "melvorD:Circlet_of_Rhaelyx",
+   "melvorD:Clue_Chasers_Insignia",
+   "melvorD:Cooking_Skillcape",
+   "melvorD:Crown_of_Rhaelyx",
+   "melvorD:DEBUG_ITEM",
+   "melvorD:DEBUG_STICK",
+   "melvorD:Dragonfire_Shield",
+   "melvorD:Farming_Skillcape",
+   "melvorD:Firemaking_Skillcape",
+   "melvorD:Fishing_Skillcape",
+   "melvorD:Gold_Topaz_Ring",
+   "melvorD:Heavy_Gloves",
+   "melvorD:Hitpoints_Skillcape",
+   "melvorD:Jewel_of_Rhaelyx",
+   "melvorD:Magic_Crit_Amulet",
+   "melvorD:Melee_Crit_Amulet",
+   "melvorD:Message_In_A_Bottle",
+   "melvorD:Mining_Skillcape",
+   "melvorD:Mysterious_Stone",
+   "melvorD:Pirates_Lost_Ring",
+   "melvorD:Ranger_Boots",
+   "melvorD:Rangers_Hat",
+   "melvorD:Ring_Of_Balance",
+   "melvorD:Smithing_Skillcape",
+   "melvorD:Ultimate_Speed_Boots",
+   "melvorD:Warding_Shield",
+   "melvorD:Woodcutting_Skillcape",
+   "melvorF:Absorbing_Shield",
+   "melvorF:Agility_Skillcape",
+   "melvorF:Air_Acolyte_Wizard_Boots",
+   "melvorF:Air_Acolyte_Wizard_Hat",
+   "melvorF:Air_Adept_Wizard_Boots",
+   "melvorF:Air_Adept_Wizard_Hat",
+   "melvorF:Air_Expert_Wizard_Boots",
+   "melvorF:Air_Expert_Wizard_Hat",
+   "melvorF:Almighty_Lute",
+   "melvorF:Amulet_Of_Incantation",
+   "melvorF:Astrology_Skillcape",
+   "melvorF:Big_Ron",
+   "melvorF:Blacksmiths_Boots",
+   "melvorF:Blacksmiths_Hat",
+   "melvorF:Bobs_Gloves",
+   "melvorF:Book_Of_Scholars",
+   "melvorF:Book_of_Occults",
+   "melvorF:Boots_Of_Stealth",
+   "melvorF:Burning_Madness_Gloves",
+   "melvorF:Burning_Madness_Ring",
+   "melvorF:Burning_Mans_Boots",
+   "melvorF:Burning_Mans_Hat",
+   "melvorF:Cape_of_Arrow_Preservation",
+   "melvorF:Cape_of_Completion",
+   "melvorF:Cave_Giant_Boots",
+   "melvorF:Chapeau_Noir",
+   "melvorF:Chefs_Hat",
+   "melvorF:Chefs_Spoon",
+   "melvorF:Cloudburst_Staff",
+   "melvorF:Clown_Hat",
+   "melvorF:Confetti_Crossbow",
+   "melvorF:Crafters_Boots",
+   "melvorF:Crafters_Hat",
+   "melvorF:Crafting_Skillcape",
+   "melvorF:Deadeye_Amulet",
+   "melvorF:Earth_Acolyte_Wizard_Boots",
+   "melvorF:Earth_Acolyte_Wizard_Hat",
+   "melvorF:Earth_Adept_Wizard_Boots",
+   "melvorF:Earth_Adept_Wizard_Hat",
+   "melvorF:Earth_Expert_Wizard_Boots",
+   "melvorF:Earth_Expert_Wizard_Hat",
+   "melvorF:Fine_Coinpurse",
+   "melvorF:Fire_Acolyte_Wizard_Boots",
+   "melvorF:Fire_Acolyte_Wizard_Hat",
+   "melvorF:Fire_Adept_Wizard_Boots",
+   "melvorF:Fire_Adept_Wizard_Hat",
+   "melvorF:Fire_Expert_Wizard_Boots",
+   "melvorF:Fire_Expert_Wizard_Hat",
+   "melvorF:Fishermans_Boots",
+   "melvorF:Fishermans_Hat",
+   "melvorF:Fletchers_Boots",
+   "melvorF:Fletchers_Hat",
+   "melvorF:Fletching_Skillcape",
+   "melvorF:Glacia_God_Boots",
+   "melvorF:Glacia_God_Gloves",
+   "melvorF:Glacia_God_Helmet",
+   "melvorF:Gloves_of_Silence",
+   "melvorF:Golbin_Mask",
+   "melvorF:Gold_Crested_Shield",
+   "melvorF:Gold_Diamond_Ring",
+   "melvorF:Gold_Emerald_Ring",
+   "melvorF:Gold_Ruby_Necklace",
+   "melvorF:Gold_Ruby_Ring",
+   "melvorF:Gold_Sapphire_Ring",
+   "melvorF:Gold_Topaz_Necklace",
+   "melvorF:Green_Party_Hat",
+   "melvorF:Guardian_Amulet",
+   "melvorF:Herblore_Skillcape",
+   "melvorF:Hunters_Hat",
+   "melvorF:Hunters_Ring",
+   "melvorF:Jesters_Hat",
+   "melvorF:Jeweled_Necklace",
+   "melvorF:Knights_Defender",
+   "melvorF:Lumberjacks_Top",
+   "melvorF:Magic_Skillcape",
+   "melvorF:Max_Skillcape",
+   "melvorF:Merchants_Permit",
+   "melvorF:Miners_Boots",
+   "melvorF:Miners_Hat",
+   "melvorF:Miners_Helmet",
+   "melvorF:Miolite_Sceptre",
+   "melvorF:Natures_Blessing_Ring",
+   "melvorF:Necromancer_Boots",
+   "melvorF:Necromancer_Hat",
+   "melvorF:Performance_Enhancing_Boots",
+   "melvorF:Performance_Enhancing_Hat",
+   "melvorF:Pirate_Captain_Hat",
+   "melvorF:Poison_Virulence_Gloves",
+   "melvorF:Poison_Virulence_Ring",
+   "melvorF:Potion_Makers_Boots",
+   "melvorF:Potion_Makers_Hat",
+   "melvorF:Prayer_Skillcape",
+   "melvorF:Priest_Hat",
+   "melvorF:Ranged_Skillcape",
+   "melvorF:Recoil_Shield",
+   "melvorF:Relentless_Fury_Gloves",
+   "melvorF:Relentless_Fury_Ring",
+   "melvorF:Ring_Of_Power",
+   "melvorF:Ring_Of_Wealth",
+   "melvorF:Runecrafters_Boots",
+   "melvorF:Runecrafters_Hat",
+   "melvorF:Runecrafting_Skillcape",
+   "melvorF:Sailors_Top",
+   "melvorF:Shaman_Ring",
+   "melvorF:Shield_Of_Magic_Power",
+   "melvorF:Shield_Of_Melee_Power",
+   "melvorF:Shield_Of_Ranged_Power",
+   "melvorF:Silver_Emerald_Necklace",
+   "melvorF:Silver_Ruby_Necklace",
+   "melvorF:Silver_Sapphire_Necklace",
+   "melvorF:Silver_Topaz_Necklace",
+   "melvorF:Skillers_Boots",
+   "melvorF:Skillers_Hat",
+   "melvorF:Skull_Cape",
+   "melvorF:Slayer_Cowl_Basic",
+   "melvorF:Slayer_Cowl_Elite",
+   "melvorF:Slayer_Cowl_Master",
+   "melvorF:Slayer_Cowl_Strong",
+   "melvorF:Slayer_Helmet_Basic",
+   "melvorF:Slayer_Helmet_Elite",
+   "melvorF:Slayer_Helmet_Master",
+   "melvorF:Slayer_Helmet_Strong",
+   "melvorF:Slayer_Skillcape",
+   "melvorF:Slayer_Wizard_Hat_Basic",
+   "melvorF:Slayer_Wizard_Hat_Elite",
+   "melvorF:Slayer_Wizard_Hat_Master",
+   "melvorF:Slayer_Wizard_Hat_Strong",
+   "melvorF:Spiked_Shell_Gloves",
+   "melvorF:Spiked_Shell_Ring",
+   "melvorF:Star_Gazing_Boots",
+   "melvorF:Star_Gazing_Hat",
+   "melvorF:Summoning_Skillcape",
+   "melvorF:Thievers_Cape",
+   "melvorF:Thieving_Skillcape",
+   "melvorF:Top_Hat",
+   "melvorF:Township_Skillcape",
+   "melvorF:Training_Shield",
+   "melvorF:Warlock_Amulet",
+   "melvorF:Warm_Beanie",
+   "melvorF:Wasteful_Ring",
+   "melvorF:Water_Acolyte_Wizard_Boots",
+   "melvorF:Water_Acolyte_Wizard_Hat",
+   "melvorF:Water_Adept_Wizard_Boots",
+   "melvorF:Water_Adept_Wizard_Hat",
+   "melvorF:Water_Expert_Wizard_Boots",
+   "melvorF:Water_Expert_Wizard_Hat",
+   "melvorF:Woodcutters_Boots",
+   "melvorF:Woodcutters_Hat"
+  ]
+ },
+ "commit": "",
+ "date": "2026-12-21",
+ "plan": [
+  [
+   0.0,
+   "do",
+   "melvorF:Deedree ",
+   7.317074170731708
+  ],
+  [
+   7.317074170731708,
+   "do",
+   "melvorF:Deedree ",
+   7.3170731707317085
+  ],
+  [
+   14.634147341463416,
+   "sell",
+   "melvorF:Golden_Stardust",
+   0.09756098227642276
+  ],
+  [
+   14.634147341463416,
+   "sell",
+   "melvorF:Stardust",
+   0.2439017733577237
+  ],
+  [
+   14.634147341463416,
+   "buy",
+   "shop:melvorD:Iron_Fishing_Rod"
+  ],
+  [
+   14.634147341463416,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   61.168635662231054
+  ],
+  [
+   75.80278300369447,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   10.68969502731858
+  ],
+  [
+   86.49247803101305,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   39.47476760188413
+  ],
+  [
+   125.96724563289717,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   29.518247951430773
+  ],
+  [
+   155.48549358432794,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   24.31764461620357
+  ],
+  [
+   179.80313820053152,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   21.54300449167764
+  ],
+  [
+   201.34614269220916,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   19.982194464910044
+  ],
+  [
+   221.3283371571192,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   18.742937341418475
+  ],
+  [
+   240.07127449853766,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   18.24780343928227
+  ],
+  [
+   258.31907793781994,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   17.862647969954356
+  ],
+  [
+   276.1817259077743,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   17.728298098164224
+  ],
+  [
+   293.9100240059385,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   17.855384530102654
+  ],
+  [
+   311.76540853604115,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   7.960975987698226
+  ],
+  [
+   319.72638452373945,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   10.072745898682337
+  ],
+  [
+   329.7991304224218,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   18.31834211335593
+  ],
+  [
+   348.1174725357777,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   18.872721098080042
+  ],
+  [
+   366.99019363385776,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   19.411147298925485
+  ],
+  [
+   386.4013409327832,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   20.045257459455616
+  ],
+  [
+   406.44659839223885,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   20.86042734216126
+  ],
+  [
+   427.3070257344001,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   21.729909988761268
+  ],
+  [
+   449.0369357231614,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   22.736627075932798
+  ],
+  [
+   471.7735627990942,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   23.816536925848414
+  ],
+  [
+   495.5900997249426,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   25.083360572449532
+  ],
+  [
+   520.6734602973921,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   26.353572223873453
+  ],
+  [
+   547.0270325212656,
+   "do",
+   "melvorD:Raw_Shrimp ",
+   20.50711582019798
+  ],
+  [
+   567.5341483414636,
+   "do",
+   "melvorD:Raw_Sardine ",
+   70.95455413397534
+  ],
+  [
+   638.4887024754389,
+   "do",
+   "melvorD:Raw_Sardine ",
+   39.220723177594586
+  ],
+  [
+   677.7094256530335,
+   "do",
+   "melvorD:Raw_Sardine ",
+   29.389382374209926
+  ],
+  [
+   707.0988080272434,
+   "do",
+   "melvorD:Raw_Sardine ",
+   24.23675682077417
+  ],
+  [
+   731.3355648480176,
+   "do",
+   "melvorD:Raw_Sardine ",
+   21.48481006103068
+  ],
+  [
+   752.8203749090483,
+   "do",
+   "melvorD:Raw_Sardine ",
+   19.93655362308629
+  ],
+  [
+   772.7569285321346,
+   "do",
+   "melvorD:Raw_Sardine ",
+   18.705718322033526
+  ],
+  [
+   791.462646854168,
+   "do",
+   "melvorD:Raw_Sardine ",
+   18.215653159918382
+  ],
+  [
+   809.6783000140864,
+   "do",
+   "melvorD:Raw_Sardine ",
+   17.834288498474805
+  ],
+  [
+   827.5125885125613,
+   "do",
+   "melvorD:Raw_Sardine ",
+   17.702624006537842
+  ],
+  [
+   845.215212519099,
+   "do",
+   "melvorD:Raw_Sardine ",
+   9.404302188218162
+  ],
+  [
+   854.6195147073173,
+   "do",
+   "melvorF:Deedree ",
+   677.7658536585367
+  ],
+  [
+   1532.385368365854,
+   "buy",
+   "astro:melvorF:Ameria:s0:1"
+  ],
+  [
+   1532.385368365854,
+   "do",
+   "melvorD:Raw_Blowfish ",
+   69.96945732254123
+  ],
+  [
+   1602.3548256883953,
+   "do",
+   "melvorD:Raw_Blowfish ",
+   38.94063306835992
+  ],
+  [
+   1641.2954587567551,
+   "do",
+   "melvorD:Raw_Blowfish ",
+   29.246897819591616
+  ],
+  [
+   1670.5423565763467,
+   "do",
+   "melvorD:Raw_Blowfish ",
+   24.147256241719695
+  ],
+  [
+   1694.6896128180665,
+   "do",
+   "melvorD:Raw_Blowfish ",
+   21.420426941302985
+  ],
+  [
+   1716.1100397593696,
+   "do",
+   "melvorD:Raw_Blowfish ",
+   19.88608548790606
+  ],
+  [
+   1735.9961252472756,
+   "do",
+   "melvorD:Raw_Blowfish ",
+   1.0
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Raw_Shrimp",
+   75.8756938503214
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Old_Boot",
+   5.667584135894216
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Old_Hat",
+   5.667584135894216
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Seaweed",
+   5.667584135894216
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Rusty_Key",
+   5.667584135894216
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Shell",
+   5.667584135894216
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Rope",
+   5.667584135894216
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Glass_Bottle",
+   5.667584135894216
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Rubber_Ducky",
+   5.667584135894216
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Topaz",
+   0.23414592369649778
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Sapphire",
+   0.1873167389571982
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Ruby",
+   0.16390214658754843
+  ],
+  [
+   1736.9961252472756,
+   "sell",
+   "melvorD:Emerald",
+   0.016714699044034234
+  ],
+  [
+   1736.9961252472756,
+   "buy",
+   "shop:melvorD:Steel_Fishing_Rod"
+  ],
+  [
+   1736.9961252472756,
+   "do",
+   "melvorD:Raw_Herring ",
+   68.96097598677272
+  ],
+  [
+   1805.9571012340484,
+   "do",
+   "melvorD:Raw_Herring ",
+   38.65009095531701
+  ],
+  [
+   1844.6071921893654,
+   "do",
+   "melvorD:Raw_Herring ",
+   29.098495000476092
+  ],
+  [
+   1873.7056871898415,
+   "do",
+   "melvorD:Raw_Herring ",
+   24.0538758578927
+  ],
+  [
+   1897.7595630477342,
+   "do",
+   "melvorD:Raw_Herring ",
+   21.35319828481594
+  ],
+  [
+   1919.1127613325502,
+   "do",
+   "melvorD:Raw_Herring ",
+   19.83336821372757
+  ],
+  [
+   1938.946129546278,
+   "do",
+   "melvorD:Raw_Herring ",
+   18.62163105855767
+  ],
+  [
+   1957.5677606048355,
+   "do",
+   "melvorD:Raw_Herring ",
+   18.143082213416076
+  ],
+  [
+   1975.7108428182516,
+   "do",
+   "melvorD:Raw_Herring ",
+   17.770339216937817
+  ],
+  [
+   1993.4811820351895,
+   "do",
+   "melvorD:Raw_Herring ",
+   17.644793170900833
+  ],
+  [
+   2011.1259752060903,
+   "do",
+   "melvorD:Raw_Herring ",
+   17.77796979624336
+  ],
+  [
+   2028.9039450023336,
+   "do",
+   "melvorD:Raw_Herring ",
+   17.961167899632837
+  ],
+  [
+   2046.8651129019663,
+   "do",
+   "melvorD:Raw_Herring ",
+   18.24948855404882
+  ],
+  [
+   2065.114601456015,
+   "do",
+   "melvorD:Raw_Herring ",
+   18.806065106500807
+  ],
+  [
+   2083.9206665625156,
+   "do",
+   "melvorD:Raw_Herring ",
+   19.346407781744055
+  ],
+  [
+   2103.2670743442595,
+   "do",
+   "melvorD:Raw_Herring ",
+   19.981854479094537
+  ],
+  [
+   2123.248928823354,
+   "do",
+   "melvorD:Raw_Herring ",
+   20.797616321270617
+  ],
+  [
+   2144.046545144625,
+   "do",
+   "melvorD:Raw_Herring ",
+   21.667417410917555
+  ],
+  [
+   2165.7139625555424,
+   "do",
+   "melvorD:Raw_Herring ",
+   22.673989167009115
+  ],
+  [
+   2188.3879517225514,
+   "do",
+   "melvorD:Raw_Herring ",
+   23.75351702081722
+  ],
+  [
+   2212.1414687433685,
+   "do",
+   "melvorD:Raw_Herring ",
+   25.019460062691795
+  ],
+  [
+   2237.1609288060604,
+   "do",
+   "melvorD:Raw_Herring ",
+   26.288796886742038
+  ],
+  [
+   2263.4497256928025,
+   "do",
+   "melvorD:Raw_Herring ",
+   23.759154989399622
+  ],
+  [
+   2287.208880682202,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   66.87461397570814
+  ],
+  [
+   2354.0834946579103,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   38.03987490977768
+  ],
+  [
+   2392.123369567688,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   28.786525116792575
+  ],
+  [
+   2420.9098946844806,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   23.858100009453466
+  ],
+  [
+   2444.7679946939343,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   21.212824899686332
+  ],
+  [
+   2465.9808195936207,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   19.723814291429438
+  ],
+  [
+   2485.70463388505,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   18.532800568178693
+  ],
+  [
+   2504.2374344532286,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   18.066819812644646
+  ],
+  [
+   2522.304254265873,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   17.703498194791223
+  ],
+  [
+   2540.0077524606645,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   17.584675763133383
+  ],
+  [
+   2557.592428223798,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   17.722560105145067
+  ],
+  [
+   2575.314988328943,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   17.909538392709813
+  ],
+  [
+   2593.2245267216526,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   18.200775194503002
+  ],
+  [
+   2611.4253019161556,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   18.759176974909018
+  ],
+  [
+   2630.184478891065,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   19.301126689676927
+  ],
+  [
+   2649.485605580742,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   19.93775782289911
+  ],
+  [
+   2669.423363403641,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   11.301966111451424
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Old_Boot",
+   2.547281275161698
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Old_Hat",
+   2.547281275161698
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Seaweed",
+   2.547281275161698
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Rusty_Key",
+   2.547281275161698
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Shell",
+   2.547281275161698
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Rope",
+   2.547281275161698
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Glass_Bottle",
+   2.547281275161698
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Rubber_Ducky",
+   2.547281275161698
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Topaz",
+   1.000710637180352
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Sapphire",
+   0.8005685097442815
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Ruby",
+   0.700497446026246
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Emerald",
+   0.6007135813943906
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Diamond",
+   0.2469713121753699
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Treasure_Chest",
+   0.15435707010960617
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Raw_Sardine",
+   41.01083146810252
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Raw_Blowfish",
+   27.848309089932286
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Raw_Herring",
+   85.06180852279435
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorD:Raw_Seahorse",
+   65.767583185347
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorF:Golden_Stardust",
+   4.518439024390244
+  ],
+  [
+   2680.725329515092,
+   "sell",
+   "melvorF:Stardust",
+   1.2960971814495785
+  ],
+  [
+   2680.725329515092,
+   "buy",
+   "agi:melvorF:CargoNet"
+  ],
+  [
+   2680.725329515092,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   4.704291016064911
+  ],
+  [
+   2685.429620531157,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   4.56258002973475
+  ],
+  [
+   2689.992200560892,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   14.219821932879125
+  ],
+  [
+   2704.2120224937707,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   6.980603235806054
+  ],
+  [
+   2711.192625729577,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   22.187391735933268
+  ],
+  [
+   2733.3800174655103,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   23.24572291995887
+  ],
+  [
+   2756.6257403854693,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   7.618784332422934
+  ],
+  [
+   2764.244524717892,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   16.836308659602043
+  ],
+  [
+   2781.080833377494,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   25.684413957520174
+  ],
+  [
+   2806.765247335014,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   27.15186400451378
+  ],
+  [
+   2833.9171113395278,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   28.744772649094646
+  ],
+  [
+   2862.6618839886223,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   30.448150486966473
+  ],
+  [
+   2893.1100344755887,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   32.28191250092035
+  ],
+  [
+   2925.391946976509,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   34.3572507137019
+  ],
+  [
+   2959.749197690211,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   36.55751898966753
+  ],
+  [
+   2996.3067166798787,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   38.95758443199059
+  ],
+  [
+   3035.2643011118694,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   41.565816021222226
+  ],
+  [
+   3076.830117133092,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   44.41687381231905
+  ],
+  [
+   3121.2469909454107,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   20.277218945759714
+  ],
+  [
+   3141.524209891171,
+   "sell",
+   "melvorD:Topaz",
+   1.1718095712663825
+  ],
+  [
+   3141.524209891171,
+   "sell",
+   "melvorD:Sapphire",
+   0.9374476570131062
+  ],
+  [
+   3141.524209891171,
+   "sell",
+   "melvorD:Ruby",
+   0.8202666998864677
+  ],
+  [
+   3141.524209891171,
+   "sell",
+   "melvorD:Emerald",
+   0.5859047856331913
+  ],
+  [
+   3141.524209891171,
+   "sell",
+   "melvorD:Diamond",
+   0.23436191425327654
+  ],
+  [
+   3141.524209891171,
+   "sell",
+   "melvorD:Treasure_Chest",
+   0.14647619640829782
+  ],
+  [
+   3141.524209891171,
+   "sell",
+   "melvorD:Raw_Seahorse",
+   82.47796018342113
+  ],
+  [
+   3141.524209891171,
+   "buy",
+   "shop:melvorD:Black_Fishing_Rod"
+  ],
+  [
+   3141.524209891171,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   4.2663919689027345
+  ],
+  [
+   3145.7906018600734,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   17.06556763629457
+  ],
+  [
+   3162.856169496368,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   5.878891900235869
+  ],
+  [
+   3168.7350613966037,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   50.836601510550764
+  ],
+  [
+   3219.5716629071544,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   54.46303497634763
+  ],
+  [
+   3274.034697883502,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   58.416372565521115
+  ],
+  [
+   3332.451070449023,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   62.66945484479542
+  ],
+  [
+   3395.1205252938184,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   67.3357037843701
+  ],
+  [
+   3462.4562290781887,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   72.3825946489195
+  ],
+  [
+   3534.8388237271083,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   77.84623648259756
+  ],
+  [
+   3612.685060209706,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   83.78036361899025
+  ],
+  [
+   3696.465423828696,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   90.2541919785465
+  ],
+  [
+   3786.719615807243,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   97.24948986742402
+  ],
+  [
+   3883.969105674667,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   98.0173961614729
+  ],
+  [
+   3981.9865018361393,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   6.850816250941245
+  ],
+  [
+   3988.8373180870803,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   113.16446617019689
+  ],
+  [
+   4102.001784257277,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   122.13093915437402
+  ],
+  [
+   4224.132723411651,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   131.90866776773075
+  ],
+  [
+   4356.041391179381,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   142.53635162648106
+  ],
+  [
+   4498.577742805863,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   154.08486604700278
+  ],
+  [
+   4652.662608852866,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   71.24331369226664
+  ],
+  [
+   4723.905922545133,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   95.34483716760758
+  ],
+  [
+   4819.250759712741,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   180.211017525986
+  ],
+  [
+   4999.461777238726,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   195.05067912685857
+  ],
+  [
+   5194.512456365585,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   211.21526126292804
+  ],
+  [
+   5405.727717628513,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   228.7741505754081
+  ],
+  [
+   5634.501868203922,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   247.91742030458434
+  ],
+  [
+   5882.419288508506,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   268.74414396562054
+  ],
+  [
+   6151.163432474126,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   291.4069997200046
+  ],
+  [
+   6442.570432194131,
+   "do",
+   "melvorD:Raw_Seahorse ",
+   251.09786658862603
+  ],
+  [
+   6693.668298782756,
+   "sell",
+   "melvorD:Topaz",
+   12.649900225402604
+  ],
+  [
+   6693.668298782756,
+   "sell",
+   "melvorD:Sapphire",
+   10.119920180322083
+  ],
+  [
+   6693.668298782756,
+   "sell",
+   "melvorD:Ruby",
+   8.854930157781821
+  ],
+  [
+   6693.668298782756,
+   "sell",
+   "melvorD:Emerald",
+   6.324950112701302
+  ],
+  [
+   6693.668298782756,
+   "sell",
+   "melvorD:Diamond",
+   2.5299800450805208
+  ],
+  [
+   6693.668298782756,
+   "sell",
+   "melvorD:Treasure_Chest",
+   1.5812375281753255
+  ],
+  [
+   6693.668298782756,
+   "sell",
+   "melvorD:Raw_Seahorse",
+   40.96674557070301
+  ],
+  [
+   6693.668298782756,
+   "buy",
+   "shop:melvorD:Mithril_Fishing_Rod"
+  ],
+  [
+   6693.668298782756,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   55.91745935060496
+  ],
+  [
+   6749.585758133361,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   34.21605165326655
+  ],
+  [
+   6783.801809786628,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   26.598447854257557
+  ],
+  [
+   6810.400257640886,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   22.35506625733756
+  ],
+  [
+   6832.755323898224,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   20.04756512316868
+  ],
+  [
+   6852.802889021393,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   18.7486509592
+  ],
+  [
+   6871.551539980593,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   17.69026241304429
+  ],
+  [
+   6889.241802393637,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   17.29995279823221
+  ],
+  [
+   6906.541755191869,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   16.99391599197584
+  ],
+  [
+   6923.535671183845,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   16.913335040149665
+  ],
+  [
+   6940.449006223995,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   17.073705155645687
+  ],
+  [
+   6957.52271137964,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   17.277306931254895
+  ],
+  [
+   6974.800018310895,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   17.578516833210085
+  ],
+  [
+   6992.378535144106,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   18.135775988081072
+  ],
+  [
+   7010.514311132187,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   18.675762779436422
+  ],
+  [
+   7029.190073911624,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   19.306304618993416
+  ],
+  [
+   7048.496378530617,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   20.110244293178354
+  ],
+  [
+   7068.606622823796,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   20.96591649089224
+  ],
+  [
+   7089.572539314689,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   21.95360894521303
+  ],
+  [
+   7111.526148259902,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   23.01178334471238
+  ],
+  [
+   7134.537931604614,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   24.250547597434988
+  ],
+  [
+   7158.788479202049,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   25.492687048341864
+  ],
+  [
+   7184.281166250391,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   26.9572282622313
+  ],
+  [
+   7211.238394512622,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   28.546533460600184
+  ],
+  [
+   7239.784927973223,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   30.245786829112195
+  ],
+  [
+   7270.030714802335,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   32.07482789962391
+  ],
+  [
+   7302.105542701959,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   34.14421667509871
+  ],
+  [
+   7336.249759377058,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   36.338122798344294
+  ],
+  [
+   7372.587882175402,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   38.731012944931884
+  ],
+  [
+   7411.318895120334,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   41.33127815650514
+  ],
+  [
+   7452.650173276839,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   44.17345302950877
+  ],
+  [
+   7496.823626306348,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   47.235043408723314
+  ],
+  [
+   7544.058669715071,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   50.57300218157039
+  ],
+  [
+   7594.631671896642,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   54.18796516514624
+  ],
+  [
+   7648.819637061788,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   58.12875570971677
+  ],
+  [
+   7706.948392771505,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   62.36841844430509
+  ],
+  [
+   7769.31681121581,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   67.01989983747664
+  ],
+  [
+   7836.336711053286,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   72.0509113625188
+  ],
+  [
+   7908.387622415805,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   77.49746860835789
+  ],
+  [
+   7985.885091024163,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   83.41314243266326
+  ],
+  [
+   8069.298233456826,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   89.86693172101212
+  ],
+  [
+   8159.165165177838,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   96.8407720632867
+  ],
+  [
+   8256.005937241125,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   104.43627633602037
+  ],
+  [
+   8360.442213577146,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   112.7074277530928
+  ],
+  [
+   8473.149641330238,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   121.64704249883889
+  ],
+  [
+   8594.796683829076,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   131.39569752481205
+  ],
+  [
+   8726.192381353889,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   141.9920558440185
+  ],
+  [
+   8868.184437197908,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   58.77486788840105
+  ],
+  [
+   8926.959305086304,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   80.18396828395136
+  ],
+  [
+   9007.143273370255,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   14.53732313916589
+  ],
+  [
+   9021.68059650942,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   165.9022693984788
+  ],
+  [
+   9187.5828659079,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   179.52000708076795
+  ],
+  [
+   9367.102872988668,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   194.3151750578455
+  ],
+  [
+   9561.418048046513,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   210.43172594192032
+  ],
+  [
+   9771.849773988433,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   227.9389495786007
+  ],
+  [
+   9999.788723567033,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   247.02639286840866
+  ],
+  [
+   10246.815116435442,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   267.79295528803146
+  ],
+  [
+   10514.608071723474,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   290.39096240221266
+  ],
+  [
+   10804.999034125687,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   314.9918036295474
+  ],
+  [
+   11119.990837755235,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   341.8134868413097
+  ],
+  [
+   11461.804324596544,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   371.0019167220217
+  ],
+  [
+   11832.806241318565,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   402.8062038498093
+  ],
+  [
+   12235.612445168375,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   437.4592007746363
+  ],
+  [
+   12673.071645943011,
+   "do",
+   "melvorD:Leaping_Salmon ",
+   126.05976185172398
+  ],
+  [
+   12799.131407794735,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   48.52242289251078
+  ],
+  [
+   12847.653830687246,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   31.528941079854242
+  ],
+  [
+   12879.1827717671,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   25.111247415212322
+  ],
+  [
+   12904.294019182313,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   21.38378851168426
+  ],
+  [
+   12925.677807693997,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   19.334818819245456
+  ],
+  [
+   12945.012626513242,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   18.184242561486005
+  ],
+  [
+   12963.196869074729,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   17.228247009058993
+  ],
+  [
+   12980.425116083788,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   16.90079028508712
+  ],
+  [
+   12997.325906368875,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   16.642600397832645
+  ],
+  [
+   13013.968506766707,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   16.596512422768274
+  ],
+  [
+   13030.565019189475,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   16.781230982866
+  ],
+  [
+   13047.34625017234,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   17.004579118637416
+  ],
+  [
+   13064.350829290977,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   17.321159639026906
+  ],
+  [
+   13081.671988930004,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   17.88815075089416
+  ],
+  [
+   13099.560139680898,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   18.436803626984883
+  ],
+  [
+   13117.996943307882,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   19.073842885295218
+  ],
+  [
+   13137.070786193177,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   19.881535964876615
+  ],
+  [
+   13156.952322158053,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   20.73996407941139
+  ],
+  [
+   13177.692286237465,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   21.728743369658034
+  ],
+  [
+   13199.421029607123,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   22.787173593913685
+  ],
+  [
+   13222.208203201037,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   24.024448516770075
+  ],
+  [
+   13246.232651717806,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   25.26515912501006
+  ],
+  [
+   13271.497810842817,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   26.726449008735724
+  ],
+  [
+   13298.224259851553,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   28.311696779565306
+  ],
+  [
+   13326.535956631118,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   30.006293338737198
+  ],
+  [
+   13356.542249969856,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   31.829989995855744
+  ],
+  [
+   13388.372239965713,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   33.89260174808651
+  ],
+  [
+   13422.264841713799,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   36.07926475165904
+  ],
+  [
+   13458.344106465458,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   38.463974898071996
+  ],
+  [
+   13496.80808136353,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   41.05515199021604
+  ],
+  [
+   13537.863233353746,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   43.88718589782167
+  ],
+  [
+   13581.750419251568,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   46.93781281282851
+  ],
+  [
+   13628.688232064396,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   50.26370356447202
+  ],
+  [
+   13678.951935628867,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   53.865577192546276
+  ],
+  [
+   13732.817512821413,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   57.79205173294499
+  ],
+  [
+   13790.60956455436,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   62.0164146779254
+  ],
+  [
+   13852.625979232285,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   66.65106057970628
+  ],
+  [
+   13919.277039811992,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   71.66398187238799
+  ],
+  [
+   13990.94102168438,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   77.09108969764893
+  ],
+  [
+   14068.03211138203,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   82.98576949073315
+  ],
+  [
+   14151.017880872763,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   89.41677335520455
+  ],
+  [
+   14240.434654227967,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   96.36623749660866
+  ],
+  [
+   14336.800891724575,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   103.93538358312902
+  ],
+  [
+   14440.736275307705,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   112.17805904597763
+  ],
+  [
+   14552.914334353683,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   121.08723590965946
+  ],
+  [
+   14674.001570263343,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   130.80296722930925
+  ],
+  [
+   14804.804537492651,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   141.36388263372976
+  ],
+  [
+   14946.168420126382,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   152.8405303465852
+  ],
+  [
+   15099.008950472968,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   165.31495133909385
+  ],
+  [
+   15264.323901812062,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   178.89639835215021
+  ],
+  [
+   15443.220300164212,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   193.6525704269536
+  ],
+  [
+   15636.872870591165,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   209.7270800287137
+  ],
+  [
+   15846.599950619879,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   227.1891458595841
+  ],
+  [
+   16073.789096479462,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   194.89478700473265
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Gold_Topaz_Ring",
+   0.6175398303761725
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Old_Boot",
+   6.359857405220812
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Old_Hat",
+   6.359857405220812
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Seaweed",
+   6.359857405220812
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Rusty_Key",
+   6.359857405220812
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Shell",
+   6.359857405220812
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Rope",
+   6.359857405220812
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Glass_Bottle",
+   6.359857405220812
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Rubber_Ducky",
+   6.359857405220812
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Topaz",
+   12.25678772137817
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Sapphire",
+   9.805430177102531
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Ruby",
+   8.579751404964716
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Emerald",
+   6.128393860689085
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Diamond",
+   2.451357544275633
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Treasure_Chest",
+   1.5320984651722713
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Raw_Seahorse",
+   679.1983038031145
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Leaping_Salmon",
+   1128.3031438260896
+  ],
+  [
+   16268.683883484195,
+   "sell",
+   "melvorD:Raw_Skeleton_Fish",
+   37.47441446766364
+  ],
+  [
+   16268.683883484195,
+   "buy",
+   "shop:melvorD:Adamant_Fishing_Rod"
+  ],
+  [
+   16268.683883484195,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   51.242361688388335
+  ],
+  [
+   16319.926245172583,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   266.47693364536855
+  ],
+  [
+   16586.403178817953,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   288.9861963808382
+  ],
+  [
+   16875.389375198793,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   313.4913893430248
+  ],
+  [
+   17188.880764541816,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   340.209792783197
+  ],
+  [
+   17529.090557325013,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   369.286957585115
+  ],
+  [
+   17898.377514910128,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   400.97118823508464
+  ],
+  [
+   18299.348703145213,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   435.4946473540066
+  ],
+  [
+   18734.84335049922,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   473.1154380900917
+  ],
+  [
+   19207.958788589312,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   514.1289457383367
+  ],
+  [
+   19722.087734327648,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   558.8254216048051
+  ],
+  [
+   20280.913155932452,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   607.5552484392522
+  ],
+  [
+   20888.468404371706,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   660.6988619058347
+  ],
+  [
+   21549.16726627754,
+   "do",
+   "melvorD:Raw_Skeleton_Fish ",
+   53.672557863214735
+  ],
+  [
+   21602.839824140752,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   40.16111210048597
+  ],
+  [
+   21643.00093624124,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   28.06013043166872
+  ],
+  [
+   21671.061066672908,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   23.08008115289414
+  ],
+  [
+   21694.1411478258,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   20.01517263765658
+  ],
+  [
+   21714.15632046346,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   18.31038132869854
+  ],
+  [
+   21732.466701792157,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   17.36182263711285
+  ],
+  [
+   21749.82852442927,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   16.54824639080292
+  ],
+  [
+   21766.376770820076,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   16.30878968614827
+  ],
+  [
+   21782.685560506223,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   16.118417869978554
+  ],
+  [
+   21798.8039783762,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   16.1214954200669
+  ],
+  [
+   21814.925473796266,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   16.340964898739635
+  ],
+  [
+   21831.266438695005,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   16.592663454108823
+  ],
+  [
+   21847.859102149116,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   16.931356053949926
+  ],
+  [
+   21864.790458203064,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   17.51217470862808
+  ],
+  [
+   21882.30263291169,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   18.073220542680463
+  ],
+  [
+   21900.37585345437,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   18.719494183981276
+  ],
+  [
+   21919.09534763835,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   19.5323432619753
+  ],
+  [
+   21938.627690900328,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   20.394483278425994
+  ],
+  [
+   21959.022174178754,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   21.38448385515247
+  ],
+  [
+   21980.406658033906,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   22.442911002701518
+  ],
+  [
+   22002.849569036607,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   23.677545110252755
+  ],
+  [
+   22026.52711414686,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   24.91573736526669
+  ],
+  [
+   22051.442851512125,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   26.37173370060918
+  ],
+  [
+   22077.814585212735,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   27.950466551053808
+  ],
+  [
+   22105.76505176379,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   29.637640314206283
+  ],
+  [
+   22135.402692077994,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   31.452867074136066
+  ],
+  [
+   22166.85555915213,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   33.50481055267028
+  ],
+  [
+   22200.3603697048,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   35.68009283519384
+  ],
+  [
+   22236.040462539993,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   38.05198191613078
+  ],
+  [
+   22274.092444456124,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   40.62893964460947
+  ],
+  [
+   22314.721384100732,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   43.44513045025408
+  ],
+  [
+   22358.166514550987,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   46.47864442878677
+  ],
+  [
+   22404.645158979773,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   49.785715246704896
+  ],
+  [
+   22454.430874226477,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   53.36718905739151
+  ],
+  [
+   22507.79806328387,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   57.27136519109756
+  ],
+  [
+   22565.069428474966,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   61.47190550325263
+  ],
+  [
+   22626.541333978217,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   66.08034973784015
+  ],
+  [
+   22692.621683716057,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   71.06512380978305
+  ],
+  [
+   22763.68680752584,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   76.46197630703873
+  ],
+  [
+   22840.14878383288,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   82.32400470383944
+  ],
+  [
+   22922.472788536717,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   88.71957799010727
+  ],
+  [
+   23011.192366526826,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   95.63114214336869
+  ],
+  [
+   23106.823508670193,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   103.15931202381313
+  ],
+  [
+   23209.982820694007,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   111.35772375704752
+  ],
+  [
+   23321.340544451054,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   120.21959004557684
+  ],
+  [
+   23441.56013449663,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   129.8841512161077
+  ],
+  [
+   23571.44428571274,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   140.38998427728217
+  ],
+  [
+   23711.83426999002,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   151.8073715786464
+  ],
+  [
+   23863.641641568665,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   164.2180300933369
+  ],
+  [
+   24027.859671662,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   177.730733096187
+  ],
+  [
+   24205.59040475819,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   192.41299838031205
+  ],
+  [
+   24398.0034031385,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   208.4077904391699
+  ],
+  [
+   24606.41119357767,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   225.78418217383825
+  ],
+  [
+   24832.195375751508,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   244.73039779999417
+  ],
+  [
+   25076.925773551502,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   265.3449272956531
+  ],
+  [
+   25342.270700847155,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   287.7792297721629
+  ],
+  [
+   25630.04993061932,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   312.2037114270422
+  ],
+  [
+   25942.253642046362,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   338.8350487430785
+  ],
+  [
+   26281.088690789442,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   367.81851170856345
+  ],
+  [
+   26648.907202498005,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   399.40173839285745
+  ],
+  [
+   27048.308940890864,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   433.8163273096121
+  ],
+  [
+   27482.125268200474,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   471.3197521814661
+  ],
+  [
+   27953.44502038194,
+   "do",
+   "melvorD:Raw_Fanfish ",
+   161.72500533494957
+  ]
+ ]
+}
