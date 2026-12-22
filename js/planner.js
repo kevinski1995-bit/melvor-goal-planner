@@ -38,6 +38,7 @@ class Planner extends Core {
         if (u[0] === 'have' && !a.out.some(o => o[0] === u[1])) { const b = this.T.tiers[g.a].map(x => this.T.acts[x]).find(b => b.out.some(o => o[0] === u[1])); if (b) for (const q of b.reqs) if (q[0] === 1 && !this.has(st, q)) throw new Short(k, 'mxp', q[1], q[2]) }
       }
       if (a !== lastA) { for (const q of a.reqs) this.need(st, q, k); if (!combat && !course) for (const q of a.combos[g.c].reqs) this.need(st, q, k); ctx = null; lastA = a }
+      const lift = g.p && !goal.mxp.length && !combat && !course && a.m >= 0 ? this.lift(st, a) : 0
       let r, gn = ''
       if (combat) { eq = this.worn(st); r = this.fight(st, a, undefined, eq, undefined, null, g.c); if (typeof r === 'string') try { this.lack(st, a, r, k, u, sec, g.c) } catch (e) { if (e.kind === 'no') { e.at = st; e.sec = sec } throw e }
         if (shot >= 0 && st.items[shot] < 1 - 1e-9) {   // ammunition used up: get more instead of living on what the monster drops
@@ -70,6 +71,7 @@ class Planner extends Core {
         const mx = st.mxp[a.m], nx = this.mm[a.skill][this.level(mx)]; if (nx) dt = Math.min(dt, Math.max(0.5, (this.X(nx) - mx) / r.mxp + 1e-6)); if (u[0] === 'mxp' && u[1] === a.m) { dt = Math.min(dt, (u[2] - mx) / r.mxp + 1e-6); prog = true }
         const cap = this.cap[a.skill]; if (r.pool > 0 && cap) { const f = st.pool[a.skill] / cap, nx2 = f + 1e-9 < 0.1 ? 0.1 : f + 1e-9 < 0.25 ? 0.25 : f + 1e-9 < 0.5 ? 0.5 : f + 1e-9 < 0.95 ? 0.95 : 0; if (nx2) dt = Math.min(dt, Math.max(0.5, (nx2 * cap - st.pool[a.skill]) / r.pool + 1e-6)) }
       }
+      if (lift > 0 && r.pool > 0) dt = Math.min(dt, Math.max(0.5, lift / (r.pool + r.mxp) + 1e-6))
       if (r.per) for (const [m, x] of r.per) if (x > 0 && st.mxp[m] < this.xpt[98]) {
         const nx = this.mm[a.skill][this.level(st.mxp[m])]; if (nx) dt = Math.min(dt, Math.max(0.5, (this.X(nx) - st.mxp[m]) / x + 1e-6)); if (u[0] === 'mxp' && u[1] === m) { dt = Math.min(dt, (u[2] - st.mxp[m]) / x + 1e-6); prog = true }
       }
@@ -101,6 +103,12 @@ class Planner extends Core {
       if (t > limit) throw new Short(k, 'late'); if (n > 8000) throw new Short(k, 'no')
     }
     this.did = n; return t
+  }
+  /* mastery pool in any other goal (blocks with p = 1): pays the running action up to its next useful mastery level as soon as it can,
+     without falling below a step of the pool already reached. Returns what is still missing for the next one. */
+  lift(st, a) {
+    const s = a.skill, cap = this.cap[s], f = st.pool[s] / cap + 1e-9, low = f >= 0.95 ? 0.95 : f >= 0.5 ? 0.5 : f >= 0.25 ? 0.25 : f >= 0.1 ? 0.1 : 0
+    for (;;) { const x = st.mxp[a.m], nx = this.mm[s][this.level(x)]; if (!nx) return 0; const q = this.X(nx) + 1e-6 - x, free = st.pool[s] - low * cap; if (free < q) return q - free; st.pool[s] -= q; st.mxp[a.m] += q }
   }
   /* mastery pool in a mastery goal: everything above the 95 % step pays for the actions that are slowest to train; the rest is spent once it finishes the skill */
   spendPool(st, s) {
@@ -290,7 +298,7 @@ class Planner extends Core {
   ulock(st, rq) { let t = 0; for (const [k, i, x] of rq) { if (k === 0) { if (st.xp[i] < x) t += Math.max(0, this.lt(i, x) - this.lt(i, Math.max(st.xp[i], this.start_.xp[i]))) } else if (k === 1) t += st.mxp[i] < x ? 3600 : 0; else if (k === 2) t += st.items[i] < x ? this.unit(i) * x : 0; else if (k === 3) t += st.marks[i] < x ? this.cm[i] * x : 0; else t += BIG } return t }
   choose(st, l, amt, not = null) { const c = []; for (const z of l) { if (not && z[0].key === not && !(z[3] || 0)) continue; const t = z[1] * amt + this.ulock(st, z[2]); if (t < 1e16) c.push([t, z]) } if (!c.length) return null
     const T0 = this.temp, m = Math.min(...c.map(z => z[0])); if (m > 7200) this.temp *= Math.min(6, 1 + Math.log2(m / 7200)); const r = this.pick(c)[1]; this.temp = T0; return r }      // the longer the block, the less is left to chance
-  do(z, u) { return Array.isArray(z) ? { k: 'do', a: z[0].key, c: z[3] || 0, u } : { k: 'do', a: z.key, c: 0, u } }   // z: action or source [action, cost, requirements, variant]
+  do(z, u) { return Array.isArray(z) ? { k: 'do', a: z[0].key, c: z[3] || 0, u, p: 1 } : { k: 'do', a: z.key, c: 0, u, p: 1 } }   // z: action or source [action, cost, requirements, variant]
   trainer(st, s, x) {
     let x0 = st.xp[s]; const out = []; if (s === this.AGI) return this.train_agi(st, x); const s2 = this.copy(st), lv = new Set([x]); for (const [, , rq] of this.src_.xp.get(s) || []) for (const q of rq) if (q[0] === 0 && q[1] === s && q[2] > x0 && q[2] < x) lv.add(q[2])
     if (this.cs.includes(s)) { const L = this.level(x0); for (let l = L - L % 10 + 10; l < 99; l += 10) if (this.X(l) > x0 && this.X(l) < x) lv.add(this.X(l)) }

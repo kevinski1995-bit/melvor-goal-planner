@@ -38,17 +38,29 @@ class Bound extends Core {
     for (let n = 0; n < r.n; n++) o.items.set(r.it[n], r.iq[n] * f); return o
   }
   /* best gain of a modifier list: alone or on top of all others (products grow, capped sums shrink, so one of the two is the largest) */
-  gain(a, l, base, S, L) {
-    const all = this.full_, wo = all.map(z => z === l ? [] : z), A = this.per(a, [...this.gift_, l], L), Z = all.includes(l) ? all : [...all, l], F = this.per(a, Z, L), W = this.per(a, wo, L), up = (x, y, u, v) => Math.max(0, x - y, u - v), o = { t: up(base.t, A.t, W.t, F.t), xp: up(A.xp, base.xp, F.xp, W.xp), gp: up(A.gp, base.gp, F.gp, W.gp), mk: up(A.mk, base.mk, F.mk, W.mk), items: new Map(), xp2: new Map() }
+  gain(a, l, base, S, L, before = [], after = null) {
+    const all = after ? this.full_.filter(z => !after.has(z)) : this.full_, wo = all.map(z => z === l ? [] : z), A = this.per(a, [...this.gift_, ...before, l], L), Z = all.includes(l) ? all : [...all, l], F = this.per(a, Z, L), W = this.per(a, wo, L); if (before.length) base = this.per(a, [...this.gift_, ...before], L); const up = (x, y, u, v) => Math.max(0, x - y, u - v), o = { t: up(base.t, A.t, W.t, F.t), xp: up(A.xp, base.xp, F.xp, W.xp), gp: up(A.gp, base.gp, F.gp, W.gp), mk: up(A.mk, base.mk, F.mk, W.mk), items: new Map(), xp2: new Map() }
     for (const i of new Set([...A.items.keys(), ...F.items.keys()])) { const g = q => q.items.get(i) || 0, d = up(g(A), g(base), g(F), g(W)); if (d > 1e-9) o.items.set(i, d) } for (const [k, x] of A.xp2) if (x > 0) o.xp2.set(k, x * 1.5); if (o.t > 0) o.t += 0.025; return o
   }
 }
 /* sparse program: min c x, rows lo <= A x <= hi */
 Bound.prototype.good = function (l) { return l.filter(m => LOW.has(m[0]) ? m[1] < 0 : m[1] > 0) }
 class LP {
-  constructor() { this.c = []; this.ub = []; this.int = []; this.name = []; this.rows = [] }
-  v(name, c = 0, ub = null, int = 0) { this.c.push(c); this.ub.push(ub); this.int.push(int); this.name.push(name); return this.c.length - 1 }
-  row(t, lo, hi) { const m = new Map(); for (const [j, x] of t) if (x) m.set(j, (m.get(j) || 0) + x); this.rows.push([[...m.keys()], [...m.values()], lo, hi]) }
+  constructor() { this.c = []; this.ub = []; this.int = []; this.name = []; this.rows = []; this.at = []; this.cur = -1 }
+  v(name, c = 0, ub = null, int = 0) { this.c.push(c); this.ub.push(ub); this.int.push(int); this.name.push(name); this.at.push(this.cur); return this.c.length - 1 }
+  row(t, lo, hi, kind = 0) { const m = new Map(); for (const [j, x] of t) if (x) m.set(j, (m.get(j) || 0) + x); this.rows.push([[...m.keys()], [...m.values()], lo, hi, kind]) }      // kind 1: a balance over time, 2: only at the end
+  /* the same program in the order of time. The stages are the level bands of the goal skill, which any plan passes one after the other.
+     Every quantity is split by the stage in which it is made or used; what is used up to a stage must have been made up to that stage, and
+     upgrades, equipment and levels ("state") are only there from the stage on in which they were paid for. at[j] >= 0: column belongs to that stage. */
+  staged(n, goalZ) {
+    const Q = new LP(), state = this.name.map(s => /^(z|own|buy|mas|pool|spend):/.test(s)), col = this.name.map((s, j) => { const l = []; for (let t = 0; t < n; t++) { if (this.at[j] >= 0 && this.at[j] !== t) { l.push(-1); continue } const g = goalZ.get(j); l.push(Q.v(s + '@' + t, this.c[j], g !== undefined && g > t ? 0 : this.ub[j], this.int[j] && g === undefined ? 1 : 0)) } return l })
+    state.forEach((x, j) => { if (x) for (let t = 1; t < n; t++) Q.row([[col[j][t], 1], [col[j][t - 1], -1]], 0, null) })
+    for (const [js, xs, lo, hi, kind] of this.rows) for (let t = kind === 2 ? n - 1 : 0; t < n; t++) {
+      const l = []; let now = false; js.forEach((j, k) => { if (kind && !state[j]) { for (let q = 0; q <= t; q++) if (col[j][q] >= 0) { l.push([col[j][q], xs[k]]); if (q === t) now = true } } else if (col[j][t] >= 0) { l.push([col[j][t], xs[k]]); now = true } })
+      if (!now) continue; const a = kind === 1 && lo > 0 && t < n - 1 ? 0 : lo; Q.row(l, a, hi)
+    }
+    return Q
+  }
 }
 /* program of a goal; UB = seconds of a known plan */
 Bound.prototype.program = function (goal, UB, opt = {}) {
@@ -75,14 +87,22 @@ Bound.prototype.program = function (goal, UB, opt = {}) {
   const lowOf = (s, x) => { let b = 0; while (b + 1 < bands[s].length && bands[s][b + 1] <= x + 1) b++; return b }                 // band that starts at or below x
   const needXp = (j, s, x) => { if (x <= st0.xp[s] + 1) return; if (!bands[s]) return; if (this.level(x + 1) > top[s]) { P.ub[j] = 0; return } P.row([[j, 1], [Z[s][lowOf(s, x)], -1]], null, 0) }
   // things owned: upgrades and pieces of equipment
-  const Y = new Map(), own = i => { let y = Y.get('i' + i); if (y === undefined) { y = P.v('own:' + T.items[i], 0, 1, 1); Y.set('i' + i, y); it(i).push([y, -1]) } return y }, mast = new Map(), mrow = m => { let r = mast.get(m); if (!r) mast.set(m, r = []); return r }, Mreq = []
-  const boost = g => { let y = Y.get(g); if (y !== undefined) return y; const b = T.boosts[g]; y = P.v('buy:' + b.key, 0, 1, 1); Y.set(g, y); for (const h of b.anc) P.row([[y, 1], [boost(h), -1]], null, 0); if (b.gp) gpRow.push([y, -b.gp]); for (const [i, q] of b.cost) it(i).push([y, -q]); for (const q of b.reqs) if (q[0] === 0) needXp(y, q[1], q[2]); else if (q[0] === 2) P.row([[y, 1], [own(q[1]), -1]], null, 0); else if (q[0] === 1 && q[2] > 0) Mreq.push([y, q[1], q[2]]); return y }
+  const Y = new Map(), own = i => { let y = Y.get('i' + i); if (y === undefined) { const c0 = P.cur; P.cur = -1; y = P.v('own:' + T.items[i], 0, 1, 1); P.cur = c0; Y.set('i' + i, y); it(i).push([y, -1]) } return y }, mast = new Map(), mrow = m => { let r = mast.get(m); if (!r) mast.set(m, r = []); return r }, Mreq = []
+  const boost = g => { let y = Y.get(g); if (y !== undefined) return y; const b = T.boosts[g]; const c0 = P.cur; P.cur = -1; y = P.v('buy:' + b.key, 0, 1, 1); P.cur = c0; Y.set(g, y); for (const h of b.anc) P.row([[y, 1], [boost(h), -1]], null, 0); if (b.gp) gpRow.push([y, -b.gp]); for (const [i, q] of b.cost) it(i).push([y, -q]); for (const q of b.reqs) if (q[0] === 0) needXp(y, q[1], q[2]); else if (q[0] === 2) P.row([[y, 1], [own(q[1]), -1]], null, 0); else if (q[0] === 1 && q[2] > 0) Mreq.push([y, q[1], q[2]]); return y }
   if (opt.log) console.log('top', T.skills.map((n, s) => n.slice(8) + ':' + top[s] + (bands[s] ? '/' + bands[s].length : '')).join(' '), 'actions', [...can].filter(z => z.key).length, 'boosts', [...can].filter(z => !z.key).length, 'items', have.size)
+  /* skills worked out in detail (every bonus has to be bought or made): those of the goal and those that make their materials.
+     Everything else is only a source: each action has all bonuses at once for nothing, but still needs its level and materials. */
+  const detail = new Set(goal.xp.map(z => z[0])); for (const [m] of goal.mxp) detail.add(T.mskill[m]); { const w = new Set(goal.items.map(z => z[0])); for (const s of detail) for (const a of bySkill[s]) if (can.has(a)) for (const [i] of a.inp) w.add(i); for (const i of w) { let best = null; for (const a of acts) if (can.has(a)) { const o = this.action(a, top[a.skill]), q = o.items.get(i) || 0; if (q > 0 && (!best || o.t / q < best[0])) best = [o.t / q, a.skill] } if (best && opt.wide !== 0) detail.add(best[1]) } }
+  const poolIn = [], spent = [], spend = new Map(), reachd = new Map(), made = new Map()       // mastery milestones: levels and pool shares that have to be earned first
   const floor = T.skills.map(() => []), secondary = T.skills.map(() => []), slackXp = []
   for (let s = 0; s < NS; s++) {
     if (!bands[s]) continue; const B = bands[s]
     for (const a of bySkill[s]) if (can.has(a)) for (let b = 0; b < B.length; b++) {
       const hi = stop(s, b); if (req(a) > hi - 1.5) continue; const L = hi === Infinity ? top[s] : Math.max(1, this.level(hi) - (hi <= this.X(this.level(hi)) + 1 ? 1 : 0)), L0 = this.level(B[b] + 1), reach = rq => rq.every(q => !(q[0] === 0 && q[1] === s && q[2] > hi - 1.5)) && rq.every(q => !(q[0] === 0 && this.level(q[2] + 1) > top[q[1]]))
+      if (!detail.has(s)) {
+        const o = this.action(a, L), n = P.v(`n:${a.key}:${b}`, o.t, 1.05 * UB / o.t); P.row([[n, o.t / (1.05 * UB)], [Z[s][b], -1]], null, 0); fill[s][b].push([n, o.xp]); if (o.gp) gpRow.push([n, o.gp]); for (const [i, q] of o.items) it(i).push([n, q]); for (const [k, x] of o.xp2) secondary[k].push([n, x])
+        if (a.m >= 0) { const mm = this.mtop(a, UB, L); mrow(a.m).push([n, mm.mk * mm.rate]) } continue
+      }
       const gift = fightGoal || opt.gift ? a.boost.filter(([g]) => can.has('b' + g) && T.boosts[g].kind === 'astro' && reach(T.boosts[g].reqs)).map(z => this.good(z[1])) : []      // small bonuses taken as given, to keep the program small
       const base = this.per(a, gift, L), low = this.per(a, [], L0); this.full_ = []; const parts = []
       for (const [g, l] of a.boost) { const bo = T.boosts[g]; if (!can.has('b' + g) || gift.length && bo.kind === 'astro' || !reach(bo.reqs) || bo.gp > 1e18) continue; parts.push(['b', g, l, bo.kind === 'agility' ? bo.group : null]) }
@@ -90,14 +110,20 @@ Bound.prototype.program = function (goal, UB, opt = {}) {
       // milestones of mastery and pool: free here (bounded below by what mastery can be reached)
       const ms = []; for (const [M0, st, mx, l] of a.mast) for (let k = M0; k <= mx; k += st || 1000) { ms.push([k, l]); if (!st) break } const mm = this.mtop(a, UB, L); const ch = new Map(); for (const [k, l] of ms) if (k <= mm.ml) { const c = k < 10 ? k : k - k % 20 < 20 ? 10 : k - k % 20; if (!ch.has(c)) ch.set(c, [k, []]); ch.get(c)[0] = Math.min(k, ch.get(c)[0]); ch.get(c)[1].push(...l) } for (const [k, l] of ch.values()) parts.push(['m', k, l, null]); a.pool.forEach(([p, l], k) => { if (p <= mm.pool) parts.push(['p', k, l, null]) })
       const combos = (a.combos || []).filter(c => c.name && reach(c.reqs) && okC(c)); this.gift_ = gift; this.full_ = [...gift, ...parts.map(p => p[2])]; const big = Object.create(null); for (const c of combos) for (const m of c.mods) { const k = m.length === 3 ? m[0] + '|' + m[2] : m[0]; if (!big[k] || Math.abs(big[k][1]) < Math.abs(m[1])) big[k] = m } this.full_.push(...Object.values(big).map(m => [m]))
-      const n = P.v(`n:${a.key}:${b}`, base.t), M = [n]; const cap = low.xp > 0 && hi < Infinity ? (hi - B[b]) / (low.xp * 0.75) + 1 : 1.2 * UB / Math.max(0.25, base.t * 0.2); P.ub[n] = cap; if (low.xp > 0) (floor[s][b] ||= []).push([n, low.xp * 0.75]); P.row([[n, 1 / cap], [Z[s][b], -1]], null, 0); for (const q of a.reqs) if (q[0] === 0 && q[1] !== s) needXp(Z[s][b], q[1], 0)
+      P.cur = single && single[0] === s ? b : -1
+      const n = P.v(`n:${a.key}:${b}`, base.t), M = [n]; const cap = low.xp > 0 && hi < Infinity ? (hi - B[b]) / (low.xp) + 1 : 1.2 * UB / Math.max(0.25, base.t * 0.2); P.ub[n] = cap; if (low.xp > 0) (floor[s][b] ||= []).push([n, low.xp]); P.row([[n, 1 / cap], [Z[s][b], -1]], null, 0); for (const q of a.reqs) if (q[0] === 0 && q[1] !== s) needXp(Z[s][b], q[1], 0)
       fill[s][b].push([n, base.xp]); const apply = (j, o, sign = 1) => { if (o.gp) gpRow.push([j, o.gp]); for (const [i, q] of o.items) it(i).push([j, q]); for (const [k, x] of o.xp2) secondary[k].push([j, x]) }; apply(n, base); const mx = mm.rate; if (a.m >= 0) mrow(a.m).push([n, base.mk * mx]); const tl = [[n, -base.t]]
-      const groups = new Map(), use = (name, l, g) => { const o = this.gain(a, l, base, null, L); if (!(o.t > 1e-9 || o.xp > 1e-9 || o.gp > 1e-9 || o.mk > 1e-9 || o.items.size || o.xp2.size)) return -1; const u = P.v(`u:${name}:${a.key}:${b}`, -o.t); tl.push([u, o.t]); if (o.xp) fill[s][b].push([u, o.xp]); if (o.mk && a.m >= 0) mrow(a.m).push([u, o.mk * mx]); apply(u, o); if (g) { if (!groups.has(g)) groups.set(g, [[n, -1]]); groups.get(g).push([u, 1]) } else P.row([[u, 1], [n, -1]], null, 0); return u }
-      for (const [k, g, l, gr] of parts) { const u = use(k + g, l, gr); if (u < 0) continue; if (k === 'b') P.row([[u, 1 / cap], [boost(g), -1]], null, 0); if (k === 'g') { P.row([[u, 1 / cap], [own(g), -1]], null, 0) } if (k === 'm' && a.m >= 0) { const nm = this.X(g) / (mm.rate * mm.mk); P.row([[u, 1], [n, -Math.max(0, 1 - nm / Math.max(cap, nm * 1.0001))]], null, 0) } }
+      const groups = new Map(), use = (name, l, g, bef, aft) => { const o = this.gain(a, l, base, null, L, bef, aft); if (!(o.t > 1e-9 || o.xp > 1e-9 || o.gp > 1e-9 || o.mk > 1e-9 || o.items.size || o.xp2.size)) return -1; const u = P.v(`u:${name}:${a.key}:${b}`, -o.t); tl.push([u, o.t]); if (o.xp) fill[s][b].push([u, o.xp]); if (o.mk && a.m >= 0) mrow(a.m).push([u, o.mk * mx]); apply(u, o); if (g) { if (!groups.has(g)) groups.set(g, [[n, -1]]); groups.get(g).push([u, 1]) } else P.row([[u, 1], [n, -1]], null, 0); return u }
+      const tiers = parts.filter(p => p[0] === 'm'), pools = parts.filter(p => p[0] === 'p'), R0 = mm.rate * mm.mk, inc = R0 * (top[s] >= 99 ? 0.5 : 0.25) + this.unl[s][top[s]] / 18500 * this.cap[s] * 0.0015
+      if (a.m >= 0) { (poolIn[s] ||= []).push([n, inc]); if (!spend.has(a.m)) { const c0 = P.cur; P.cur = -1; spend.set(a.m, P.v('spend:' + a.key, 0)); P.cur = c0; (spent[s] ||= []).push([spend.get(a.m), 1]) } }
+      for (const pt of parts) { const [k, g, l, gr] = pt; let bef, aft; if (k === 'm' || k === 'p') { const c = k === 'm' ? tiers : pools, n0 = c.indexOf(pt); bef = c.slice(0, n0).map(z => z[2]); aft = new Set(c.slice(n0 + 1).map(z => z[2])) } else if (k === 'b' && !gr) { const up = T.boosts[g].anc; if (up.length) bef = parts.filter(z => z[0] === 'b' && up.includes(z[1])).map(z => z[2]); const dn = parts.filter(z => z[0] === 'b' && T.boosts[z[1]].anc.includes(g)).map(z => z[2]); if (dn.length) aft = new Set(dn) }
+        const u = use(k + g, l, gr, bef, aft); if (u < 0) continue; if (k === 'b') P.row([[u, 1 / cap], [boost(g), -1]], null, 0); if (k === 'g') { P.row([[u, 1 / cap], [own(g), -1]], null, 0) } if ((k === 'm' && g > 1 || k === 'p') && a.m >= 0) { const id = k === 'm' ? 'mas:' + a.key + ':' + g : 'pool:' + T.skills[s] + ':' + a.pool[g][0]; let w = reachd.get(id); if (!w) { const c0 = P.cur; P.cur = -1; reachd.set(id, w = { v: P.v(id, 0, 1, 1), u: [], need: k === 'm' ? this.X(g) : a.pool[g][0] / 100 * this.cap[s], s, m: k === 'm' ? a.m : -1, n: new Set() }); P.cur = c0 } P.row([[u, 1 / cap], [w.v, -1]], null, 0); w.u.push([u, -(k === 'm' ? R0 : inc)]) } if (k === 'm' && a.m >= 0) (made.get(a.m) || made.set(a.m, new Map()).get(a.m)).set(n, R0) }
       for (const c of combos) { const u = use('c' + c.name, c.mods, 'combo'); let j = u; if (u < 0) { if (!c.tabs.some(t => t[1])) continue; j = P.v(`u:c${c.name}:${a.key}:${b}`, 0); if (!groups.has('combo')) groups.set('combo', [[n, -1]]); groups.get('combo').push([j, 1]) } for (const [i, cons, l] of c.tabs) if (cons) { it(i).push([j, -0.2]); secondary[this.SUM].push([j, base.t * l / ((l + 10) / 10)]) } if (c.pot) it(c.pot[0]).push([j, -1 / (c.pot[1] * 6)]); for (const i of c.use) it(i).push([j, -1]) }
-      for (const l of groups.values()) P.row(l, null, 0); P.row(tl, null, -this.least(a, L) * 0 ); P.row([...tl.map(([j, x]) => [j, -x]), [n, -this.least(a, L)]], 0, null)
+      for (const l of groups.values()) P.row(l, null, 0); P.row(tl, null, -this.least(a, L) * 0 ); P.row([...tl.map(([j, x]) => [j, -x]), [n, -this.least(a, L)]], 0, null); P.cur = -1
     }
   }
+  for (const w of reachd.values()) P.row([...(w.m >= 0 ? [...made.get(w.m), [spend.get(w.m), 1]] : poolIn[w.s]), ...w.u, [w.v, -w.need]].map(([j, x]) => [j, x / w.need]), 0, null, 1)
+  spent.forEach((l, s) => { if (l) P.row([...l, ...poolIn[s].map(([j, x]) => [j, -x])], null, 0, 1) })
   // fights: kills with everything at its best at the levels of a band; loot in both ways
   const loot = (j, c) => { if (c.gp) gpRow.push([j, c.gp]); for (const [i, q] of c.items) it(i).push([j, q]) }
   if (!fightGoal) for (const c of this.kills(top, have)) { const j = P.v('k:' + c.key, c.t); loot(j, c) }
@@ -111,6 +137,7 @@ Bound.prototype.program = function (goal, UB, opt = {}) {
       for (const p of grid) {
         const lv = top.slice(); dims.forEach((s, k) => { lv[s] = end(s, p[k]) }); if (at === 'melee' && opt.skip && opt.skip(p)) continue
         if (opt.log > 1) console.log(sid, p.join('/'), 'weapons', this.arms(at, lv, have).length, 'pieces', this.wear(at, lv, have, can, null).length, Date.now() % 1e6)
+        P.cur = single && dims.includes(single[0]) ? p[dims.indexOf(single[0])] : -1
         const pool = new Map(), swings = [], give = (j, x, k = 1) => { for (const [s, r] of sty.gain) if (dims.includes(s)) fill[s][p[dims.indexOf(s)]].push([j, r * x]); else secondary[s].push([j, r * x]); secondary[this.HP].push([j, 1.33 * x]) }; let capA = 0
         for (const w of this.arms(at, lv, have)) {
           const parts = this.wear(at, lv, have, can, w), full = parts.map(z => z.mod), h = l => this.pace(sid, lv, w, [astro, ...l], M), b0 = h([]), bF = h(full); if (!b0.d && !bF.d) continue
@@ -124,24 +151,24 @@ Bound.prototype.program = function (goal, UB, opt = {}) {
           const u = P.v(`w:${z.name}:${sid}:${p.join('/')}`, 0); give(u, d); P.row([[u, 1], ...on.map(([f, r]) => [f, -r])], null, 0); if (!gr.has(z.slot)) gr.set(z.slot, []); gr.get(z.slot).push([u, 1]); const tie = y => P.row([[u, 1 / capA], [y, -1]], null, 0)
           if (z.item >= 0) { tie(own(z.item)); if (z.use) it(z.item).push([u, -z.use]) } if (z.pot !== undefined) it(z.pot).push([u, -z.use]); if (z.boost !== undefined) tie(boost(z.boost)); if (z.pl !== undefined && bands[this.PRAY]) { const b = lowOf(this.PRAY, this.X(z.level)); if (b) tie(Z[this.PRAY][b]); secondary[this.PRAY].push([u, z.pl / 3 * bF]) }
         }
-        for (const [k, l] of gr) if (l.length > 1) P.row([...l, ...swings.map(([f, r]) => [f, -r * (k === 'prayer' ? 2 : 1)])], null, 0)
+        for (const [k, l] of gr) if (l.length > 1) P.row([...l, ...swings.map(([f, r]) => [f, -r * (k === 'prayer' ? 2 : 1)])], null, 0); P.cur = -1
       }
     }
     P.row(time, 0, null); if (opt.log) console.log('fight columns', time.length, 'targets', M.melee.length, M.ranged.length, M.magic.length, 'best', M.melee.slice(0, 5).map(m => m.name).join())
   }
-  if (single && Z[single[0]]) for (const z of Z[single[0]]) P.row([[z, 1]], 1, null)
+  if (single && Z[single[0]]) for (const z of Z[single[0]]) P.row([[z, 1]], 1, null, 2)
   // XP: a band can only be used when the one before is full
   const goalRow = []; for (let s = 0; s < NS; s++) {
-    if (!bands[s]) { if (goalXp.has(s) && goalXp.get(s) > st0.xp[s]) this.open_ = true; continue } const B = bands[s], sec = []; B.forEach((x, b) => { const w = (b + 1 < B.length ? B[b + 1] : Math.max(this.X(99) + 1, x * 1.01)) - x, e = P.v(`s:${s}:${b}`); sec.push([e, 1]); fill[s][b].push([e, 1]); if (b + 1 < B.length) { P.row([...fill[s][b].map(([j, q]) => [j, q / w]), [Z[s][b + 1], -1]], 0, null); if (this.cs.includes(s) && s !== this.MAG && fightGoal) P.row(fill[s][b].map(([j, q]) => [j, q / w]), null, 1.0001); else if (goalXp.has(s) && floor[s]?.[b]?.length) P.row(floor[s][b].map(([j, q]) => [j, q / w]), null, 1.0001) } }); P.row([...sec, ...secondary[s].map(([j, x]) => [j, -x])], null, 0)
-    for (let b = 1; b < B.length; b++) P.row([[Z[s][b], 1], [Z[s][b - 1], -1]], null, 0); if (single && single[0] === s) { const b = B.length - 1, w = stop(s, b) - B[b]; P.row(fill[s][b].map(([j, q]) => [j, q / w]), 1, null); if (floor[s][b]?.length) P.row(floor[s][b].map(([j, q]) => [j, q / w]), null, 1.0001); if (this.cs.includes(s) && s !== this.MAG) P.row(fill[s][b].map(([j, q]) => [j, q / w]), null, 1.0001) } else if (goalXp.has(s)) { const x = goalXp.get(s); B.forEach((y, b) => { if (y >= x - 1.5 && !P.done?.has(s)) { (P.done ||= new Set()).add(s); P.row([[Z[s][b], 1]], 1, null) } }); if (!P.done?.has(s)) P.row(fill[s].flat(), x - st0.xp[s], null) }
+    if (!bands[s]) { if (goalXp.has(s) && goalXp.get(s) > st0.xp[s]) this.open_ = true; continue } const B = bands[s], sec = []; B.forEach((x, b) => { const w = (b + 1 < B.length ? B[b + 1] : Math.max(this.X(99) + 1, x * 1.01)) - x, e = (P.cur = single && single[0] === s ? b : -1, P.v(`s:${s}:${b}`)); P.cur = -1; sec.push([e, 1]); fill[s][b].push([e, 1]); if (b + 1 < B.length) { P.row([...fill[s][b].map(([j, q]) => [j, q / w]), [Z[s][b + 1], -1]], 0, null, 1); if (this.cs.includes(s) && s !== this.MAG && fightGoal) P.row(fill[s][b].map(([j, q]) => [j, q / w]), null, 1.0001, 1); else if (goalXp.has(s) && floor[s]?.[b]?.length) P.row(floor[s][b].map(([j, q]) => [j, q / w]), null, 1.0001, 1) } }); P.row([...sec, ...secondary[s].map(([j, x]) => [j, -x])], null, 0, 1)
+    for (let b = 1; b < B.length; b++) P.row([[Z[s][b], 1], [Z[s][b - 1], -1]], null, 0); if (single && single[0] === s) { const b = B.length - 1, w = stop(s, b) - B[b]; P.row(fill[s][b].map(([j, q]) => [j, q / w]), 1, null, 2); if (floor[s][b]?.length) P.row(floor[s][b].map(([j, q]) => [j, q / w]), null, 1.0001, 1); if (this.cs.includes(s) && s !== this.MAG) P.row(fill[s][b].map(([j, q]) => [j, q / w]), null, 1.0001, 1) } else if (goalXp.has(s)) { const x = goalXp.get(s); B.forEach((y, b) => { if (y >= x - 1.5 && !P.done?.has(s)) { (P.done ||= new Set()).add(s); P.row([[Z[s][b], 1]], 1, null) } }); if (!P.done?.has(s)) P.row(fill[s].flat(), x - st0.xp[s], null) }
   }
-  for (const [y, m, x] of Mreq) { const s = T.mskill[m]; P.row([...mrow(m).map(([j, q]) => [j, q / x]), ...(this.mOf[s] || []).flatMap(k => mrow(k).map(([j, q]) => [j, q * 0.51 / x])), [y, -1]], 0, null) }
+  for (const [y, m, x] of Mreq) { const s = T.mskill[m]; P.row([...mrow(m).map(([j, q]) => [j, q / x]), ...(this.mOf[s] || []).flatMap(k => mrow(k).map(([j, q]) => [j, q * 0.51 / x])), [y, -1]], 0, null, 1) }
   // items: made + bought >= used + sold + goal
   for (const [i, , q, rq, cost] of T.shop) { const gp = this.shop.get(i)[1]; const j = P.v('shop:' + T.items[i]); it(i).push([j, q]); gpRow.push([j, -gp]); for (const [k, x] of cost) it(k).push([j, -x]); for (const z of rq) if (z[0] === 0 && bands[z[1]] && z[2] > st0.xp[z[1]] + 1 && this.level(z[2] + 1) > top[z[1]]) P.ub[j] = 0 }
   for (const [i, gp, n] of T.gloves) { const j = P.v('glove:' + T.items[i]); it(i).push([j, n]); gpRow.push([j, -gp]) }
   for (const [i, p] of T.mat) { const j = P.v('mat:' + T.items[i]); it(i).push([j, 1]); gpRow.push([j, -p]) }
-  const want = new Map(goal.items); for (const [i, q] of want) it(i); for (const [i, l] of item) { if (this.sell[i] > 0) { const j = P.v('sell:' + T.items[i]); l.push([j, -1]); gpRow.push([j, this.sell[i]]) } P.row(l, want.get(i) || 0, null) }
-  P.row(gpRow.map(([j, x]) => [j, x * GP]), (goal.gp || 0) * GP, null); return P
+  const want = new Map(goal.items); for (const [i, q] of want) it(i); for (const [i, l] of item) { if (this.sell[i] > 0) { const j = P.v('sell:' + T.items[i]); l.push([j, -1]); gpRow.push([j, this.sell[i]]) } P.row(l, want.get(i) || 0, null, 1) }
+  P.row(gpRow.map(([j, x]) => [j, x * GP]), (goal.gp || 0) * GP, null, 1); if (single && opt.stages !== 0) return P.staged(bands[single[0]].length, new Map(Z[single[0]].map((z, b) => [z, b]))); return P
 }
 /* highest mastery level and pool share an action can have within UB, and mastery XP per unit then */
 Bound.prototype.mtop = function (a, UB, L) {

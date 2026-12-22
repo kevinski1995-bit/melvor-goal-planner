@@ -13,7 +13,7 @@ module.exports.check = (sim, g, per = 8) => {
       const [t0, s0] = pl.snap[k], steps = [], st = P.copy(s0); if (x.k === 'do') { const a = P.act(x.a); let t = t0; P.watch = (s, r, dt) => { if (a.kind === 'combat') F.push({ st: P.copy(s), a, c: x.c, r, dt }) }; P.play(st, t, x, k, Infinity, uses, steps); P.watch = null }
       const j = C.to(x), what = x.k !== 'do' ? 'Kaufe ' + nm(j[1].replace(/:(\w+):(\d+)$/, ' $1 Stufe $2')) : x.a === 'AGI' ? 'Agility-Parcours laufen' : `${T.pname[x.a] || nm(x.a)}` + (j[2] && j[2] !== 'eat' && j[2] !== 'rest' ? ` [${j[2].split(/[+|]/).map(nm).join(', ')}]` : '')
       const worn = steps.length && P.act(x.a).kind === 'combat' ? steps[steps.length - 1][2].worn.map(i => nm(T.items[i])).join(', ') : ''
-      const sold = pl.logs[k].filter(l => l[0] === 'sell').map(l => `${num(l[2])}x ${nm(T.items[l[1]])}`); out.push(`${String(k + 1).padStart(4)}. ab ${hms(t0).padEnd(14)} ${what}${x.k === 'do' ? ', ' + cond(P, x.u) + ` (Dauer ${hms(pl.snap[k + 1][0] - t0)})` : ''}${worn ? `\n        Ausruestung: ${worn}` : ''}${sold.length ? `\n        vorher verkaufen: ${sold.join(', ')}` : ''}`)
+      const sold = pl.logs[k].filter(l => l[0] === 'sell').map(l => `${num(l[2])}x ${nm(T.items[l[1]])}`); out.push(`${String(k + 1).padStart(4)}. ab ${hms(t0).padEnd(14)} ${what}${x.k === 'do' ? ', ' + cond(P, x.u) + ` (Dauer ${hms(pl.snap[k + 1][0] - t0)}${x.p && !P.goal.mxp.length && x.a !== 'AGI' && P.act(x.a).m >= 0 ? ', Mastery-Pool auf diese Aktion ausgeben' : ''})` : ''}${worn ? `\n        Ausruestung: ${worn}` : ''}${sold.length ? `\n        vorher verkaufen: ${sold.join(', ')}` : ''}`)
     })
   }
   let tot = 0, chk = 0, dx = 0, dk = 0, worst = ''; for (const z of F) tot += z.dt; const seen = new Map(), bad = []

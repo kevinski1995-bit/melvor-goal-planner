@@ -5,7 +5,7 @@ from scipy.sparse import csr_matrix
 from scipy.optimize import milp,LinearConstraint,Bounds
 def load(f):
     d=json.load(open(f)); n=len(d['c']); I=[];J=[];V=[];lo=[];hi=[]
-    for r,(j,v,a,b) in enumerate(d['rows']):
+    for r,(j,v,a,b,*_) in enumerate(d['rows']):
         I+=[r]*len(j); J+=j; V+=v; lo.append(-np.inf if a is None else a); hi.append(np.inf if b is None else b)
     return d,csr_matrix((V,(I,J)),shape=(len(lo),n)),np.array(lo),np.array(hi),np.array([np.inf if u is None else u for u in d['vub']])
 def solve(f,secs=60,relax=False,show=0):
