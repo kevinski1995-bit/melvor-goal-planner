@@ -151,6 +151,8 @@ async function plan(m) {
     const take = p => { if (p && (!best || P.score(p) < P.score(best))) best = p }
     if (m.genes) { take(tried(m.genes)); if (best) { post('first'); await pause() } }
     if (m.alt) take(tried(m.alt)); const old = !!best; if (!old || m.fresh) { for (const l of seedGenes(m.goals)) { take(tried(l)); if (best && sent === Infinity) post('first'); await pause(); if (me !== run) return } }
+    /* in the middle of a game: what the shipped plan trains although it is already there falls away step by step */
+    if (!old && Object.values(m.state.xp).filter(x => x > P.X(10)).length > 1) { const l = seedGenes(m.goals)[0]; if (l && l.length > 80) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); take(P.adopt(from(l), Math.min(60, m.budget * 0.3))); if (me !== run) return; if (best) post(sent === Infinity ? 'first' : 'better') } }
     if (!best) for (let n = 0; n < 12 && !best; n++) { send({ type: 'try', id: m.id, n: n + 1 }); await pause(); P.temp = [4, 2, 8][n % 3]; const p = P.plan(); if (P.repair(p, Infinity, 0, n < 4 ? 600 : 3000)) take(p); else P.why = p.why; P.temp = 4; if (me !== run) return; if (el() > 120) break }
     if (!best) { const w = P.why || {}; return send({ type: 'fail', id: m.id, kind: w.kind || '?', what: w.kind === 'item' || w.kind === 'glove' ? T.items[w.what] : w.kind === 'xp' ? T.skills[w.what] : null }) }
     if (sent === Infinity) post('first')
