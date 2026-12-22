@@ -111,7 +111,61 @@ const trim = (P, p, secs, found = p => P.publish?.(p)) => {
   }
   return { p, stat }
 }
-module.exports = { share, trim, rotate, steady, spread, invest, loosen, equip }
+/* Potions and tablets that are left over: the masteries of Herblore and Summoning alone make millions of them. Every block uses what helps it most, as long as there is some (e = 1), and what gets scarce has a price,
+   so that it goes where it saves the most time. The prices come from the plan itself, after every round */
+const outfit = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG, calm = false) => {      // calm: also where nothing is in stock yet; then an earlier start of the skills that make it shows what it is worth
+  const end = Date.now() + secs * 1000, T = P.T, stat = { tried: 0, ok: 0, from: p.T }, price = new Float64Array(P.nI), bad = new Set(), able = x => x.k === 'do' && x.u[0] !== 'sec' && x.u[0] !== 'empty' && (x.a === 'AGI' ? P.course : P.act(x.a)).combos?.length > 1 && (x.a === 'AGI' || P.act(x.a).kind !== 'combat')
+  const pick = q => {      // the best variant of every block at these prices; what is never in stock is not looked at
+    const N = q.genes.length, E = q.snap[N][1], most = new Float64Array(P.nI), by = new Map(); let next = -1; for (let k = N; k > 0; k--) { const it = q.snap[k][1].items; for (const i of SUP(P)) if (it[i] > most[i]) most[i] = it[i] }
+    for (let k = 0; k < N; k++) {
+      const x = q.genes[k], [t, st] = q.snap[k], D = q.snap[k + 1][0] - t; if (!able(x) || D < 60) continue; if (t >= next) { P.estimate(st); next = t + 0.08 * q.T }
+      const a = x.a === 'AGI' ? P.course : P.tier(st, x.a); if (x.a === 'AGI' && !P.lap(st)) continue; const gear = P.gearFor(st, a, x.c || 0, x.u); let best = null, was = null
+      for (let c = 0; c < a.combos.length; c++) {
+        const z = a.combos[c], S = P.supplies(a, c), own = c === (x.c || 0); if (!own && (z.use.length || !S.every(i => most[i] > 10) || !z.reqs.every(r => P.has(E, r)) || bad.has(id(x, c)))) continue; const r = P.rec(st, a, c, gear), v = P.worth(a, r, x.u); if (!(v > 0)) continue
+        let w = 1; for (const y of r.neg) { const i = r.it[y]; w -= r.iq[y] * (S.includes(i) ? price[i] : Math.min(1e6, P.mat[i] ? P.mat[i] * P.cg : P.unit(i))) } const y = [w / v * (1 + 1e-6 * S.length), c]; if (own) was = y; if (!best || y[0] < best[0]) best = y
+      }
+      if (best && was && best[1] !== was[1] && best[0] < was[0] * (1 - 5e-4)) { if (!by.has(a.skill)) by.set(a.skill, []); by.get(a.skill).push([x, { ...x, c: best[1], e: 1 }, D * (1 - best[0] / was[0])]) }
+    } return [...by.values()].sort((a, b) => b.reduce((s, z) => s + z[2], 0) - a.reduce((s, z) => s + z[2], 0))
+  }, id = (x, c) => x.a + x.u + '|' + c
+  /* all of them at once, or one half after the other where that does not work */
+  const put = l => {
+    if (Date.now() > end) return; const m = new Map(l), q = P.clone(p); let k0 = -1; q.genes = q.genes.map((x, k) => { const y = m.get(x); if (y && k0 < 0) k0 = k; return y || x }); if (k0 < 0) return; stat.tried++
+    if (P.repair(q, p.T * 1.01, k0, 60) && P.score(q) < P.score(p) + (calm ? 5 * l.length : -1e-3)) { stat.ok++; if (log) console.log('outfit', l.length, T.skills[P.act(l[0][0].a === 'AGI' ? 'AGI' : l[0][0].a).skill], ((q.T - p.T) / 3600).toFixed(2) + ' h'); p = q; found(p); return }
+    if (l.length === 1) { bad.add(id(l[0][0], l[0][1].c)); if (log && l[0][2] > 1800) console.log('   not', l[0][0].a, P.act(l[0][0].a).combos[l[0][1].c].name, (l[0][2] / 3600).toFixed(1), q.why?.kind, T.items[q.why?.what]); return } const h = l.length >> 1; put(l.slice(0, h)); put(l.slice(h))
+  }
+  for (let r = 0; Date.now() < end; r++) {
+    if (P.newest) p = P.newest(p); const L = pick(p), t = p.T; if (!L.length) break; for (const l of L) put(l); if (log) console.log('round', r, L.reduce((s, l) => s + l.length, 0), ((p.T - t) / 3600).toFixed(1) + ' h', 'tried', stat.tried)
+    const E = p.snap[p.genes.length][1]; for (const i of SUP(P)) { let most = 0; for (const [, s] of p.snap) if (s.items[i] > most) most = s.items[i]; if (!(most > 0)) continue; if (E.items[i] < 0.02 * most) price[i] = Math.max(price[i] * 1.6, 0.002); else price[i] *= E.items[i] > 0.2 * most ? 0.5 : 0.85 } if (r > 3 && t - p.T < 60) break
+  } return { p, stat }
+}
+/* Blocks for things and money make as much as the plan needed when they were put in. After a bigger change much of it may be left over at the end: all of them at once make that much less, the last ones first */
+const tighten = (P, p, rounds = 3) => {
+  for (let r = 0; r < rounds; r++) {
+    const N = p.genes.length, by = new Map(), g = p.genes.slice(); let k0 = N, gain = 0; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.u[0] !== 'have' && x.u[0] !== 'gp') return; const i = x.u[0] === 'gp' ? -1 : x.u[1]; if (i >= 0 && P.gItem[i]) return; if (!by.has(i)) by.set(i, []); by.get(i).push(k) })
+    for (const [i, l] of by) {
+      const val = k => { const s = p.snap[k][1]; return i < 0 ? s.gp : s.items[i] - Math.max(P.keep[i] < 1e17 ? P.keep[i] : 0, P.eqItem[i] || P.gearItem[i] ? 1 : 0) }; let j = N, low = Infinity
+      for (let n = l.length - 1; n >= 0; n--) {
+        const k = l[n]; for (; j > k; j--) low = Math.min(low, val(j)); if (!(low > 1e-6)) break; const made = val(k + 1) - val(k), d = Math.min(low, made); if (!(d > 0) || d < 0.002 * made) continue; const x = p.genes[k], t = (p.snap[k + 1][0] - p.snap[k][0]) * d / made; if (t < 5) { low -= d; continue }
+        g[k] = d > made * 0.999 ? null : { ...x, u: [x.u[0], x.u[1], x.u[2] - d * 0.9999] }; low -= d; k0 = Math.min(k0, k); gain += t
+      }
+    } if (k0 === N || gain < 60) break; const q = P.clone(p); q.genes = g.filter(x => x); if (!P.repair(q, p.T, k0, 150) || !(P.score(q) < P.score(p) - 1e-3)) break; p = q
+  } return p
+}
+/* A stretch of the plan goes to another place: tablets, potions, money and upgrades help everything that comes after them. What is missing there is made first, what is done already falls away */
+const shift = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) => {
+  const end = Date.now() + secs * 1000, T = P.T, R = P.rng, stat = { tried: 0, ok: 0, from: p.T }, HERB = T.skills.indexOf('melvorD:Herblore'), of = x => x.k !== 'do' ? -1 : x.a === 'AGI' ? P.AGI : P.act(x.a).kind === 'combat' ? -2 : P.act(x.a).skill
+  while (Date.now() < end) {
+    if (P.newest) p = P.newest(p); const g = p.genes, at = t => { let lo = 0, hi = g.length; while (lo < hi) { const m = (lo + hi) >> 1; if (p.snap[m][0] < t) lo = m + 1; else hi = m } return lo }, only = R.next() < 0.6 ? R.of([P.SUM, P.SUM, HERB, HERB, P.AGI, T.skills.indexOf('melvorD:Astrology')]) : null
+    let i = at(R.next() * p.T); if (only !== null) { const l = []; g.forEach((x, k) => { if (of(x) === only && p.snap[k + 1][0] - p.snap[k][0] > 3600) l.push(k) }); if (l.length) i = R.of(l) } if (i >= g.length) continue
+    const s = of(g[i]), slack = R.next() < 0.5 ? 0 : 10 ** (2 + 3 * R.next()); let j = i + 1, i0 = i; const fits = k => of(g[k]) === s || p.snap[k + 1][0] - p.snap[k][0] < slack, lim = 3600 * 10 ** (0.5 + 2 * R.next())      // the blocks around it of the same skill, with the short ones between them
+    while (j < g.length && fits(j) && p.snap[j + 1][0] - p.snap[i0][0] < lim) j++; while (i0 > 0 && fits(i0 - 1) && p.snap[j][0] - p.snap[i0 - 1][0] < lim) i0--; if (j - i0 > 0.5 * g.length) continue
+    const t0 = p.snap[i0][0], k = at(R.next() < 0.75 ? t0 * R.next() : p.snap[j][0] + (p.T - p.snap[j][0]) * R.next()); if (k >= i0 && k <= j) continue
+    let q = P.clone(p); const l = q.genes.splice(i0, j - i0), d = k > j ? k - l.length : k; q.genes.splice(d, 0, ...l); stat.tried++; const c0 = Date.now(), ok = P.repair(q, p.T * 1.06, Math.min(i0, d), 80); const t1 = q.T; if (ok) q = tighten(P, q); if (log > 1 || log && ok && q.T < p.T - 60) console.log('shift', s < 0 ? s : T.skills[s], l.length, 'blocks', ((p.snap[j][0] - t0) / 3600).toFixed(1), 'h from', (t0 / 3600).toFixed(0), 'to', (p.snap[k][0] / 3600).toFixed(0), ok ? ((t1 - p.T) / 3600).toFixed(2) + ' -> ' + ((q.T - p.T) / 3600).toFixed(2) + ' h' : q.why?.kind, Date.now() - c0, 'ms')
+    if (ok && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p) }
+  } return { p, stat }
+}
+const SUP = P => P.sup_ ||= [...new Set([...P.T.acts, P.course].flatMap(a => a.kind === 'combat' || !a.combos ? [] : a.combos.flatMap(z => [...z.tabs.map(q => q[0]), ...z.cons.map(q => q[0]), ...(z.pot ? [z.pot[0]] : [])])))]
+module.exports = { tighten, shift, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
 if (require.main === module) {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))
