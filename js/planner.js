@@ -9,7 +9,7 @@ class Rng { constructor(s) { this.s = (s >>> 0) || 1 } next() { let t = this.s +
 const HORIZON = 72000                                 // supplies for a long fight are estimated for 20 h: later levels need less, repair adds what is missing
 class Planner extends Core {
   constructor(T, goal, seed = 1, root = null) {
-    super(T, goal); this.rng = new Rng(seed); this.start_ = root || this.root(); this.temp = 4; this.block = BLOCK_S
+    super(T, goal); this.rng = new Rng(seed); this.start_ = root || this.root(); this.temp = 4; this.block = BLOCK_S; this.t0 = 0      // t0: what a part of a plan starts at, only for the length of the steps
     T.acts.forEach((a, n) => { a.idx = n }); this.keys = Object.keys(T.tiers); this.src_ = null; this.live_ = new Map(); this.estimate()
     this.boostsOf = new Map(); this.agiB = T.boosts.map((b, g) => g).filter(g => T.boosts[g].kind === 'agility' || T.boosts[g].general); this.tries = 0; this.stat_ = {}
     this.usesOf = new Map(); this.food = new Set(T.food.map(f => f[0]))
@@ -56,7 +56,7 @@ class Planner extends Core {
         if (!ctx || a.gear.length) { let s = ''; for (const q of a.gear) s += st.items[q[0]] >= 1 - 1e-9 ? '1' : '0'; s += this.level(st.xp[a.skill]); if (s !== gearK || !ctx) { gear = this.gearFor(st, a, g.c, u); ctx = this.ctx(st, a, g.c, gear); gearK = s } }
         r = this.at(ctx, st)
       }
-      let dt = Math.max(MAXSTEP, 0.02 * t); if (u[0] === 'sec') { dt = Math.min(dt, u[2] - sec); if (dt <= 1e-6) break }
+      let dt = Math.max(MAXSTEP, 0.02 * (t + this.t0)); if (u[0] === 'sec') { dt = Math.min(dt, u[2] - sec); if (dt <= 1e-6) break }
       let gpr = r.gp, empty = -1; const buyq = [], neg = r.neg
       for (let z = 0; z < neg.length; z++) { const i = r.it[neg[z]], q = r.iq[neg[z]], h = st.items[i]; if (this.mat[i] && h <= 1e-9) { gpr += q * this.mat[i]; buyq.push(neg[z]); continue } const x = h / -q; if (x <= 1e-6) { empty = i; break } if (x < dt) dt = x }
       if (empty < 0 && gpr < 0) { const x = st.gp / -gpr; if (x <= 1) { if (!this.sellTo(st, -gpr * Math.max(600, dt), k, uses, true)) empty = -2; else continue } else if (x < dt) dt = x }

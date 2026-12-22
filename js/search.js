@@ -62,7 +62,7 @@ class Search extends Planner {
           else if (pot >= 0 && w < 0.78) pot = -1; else { const l = T.cpots.map((_, z) => z).filter(z => z !== pot && this.unit(T.cpots[z].i) < 1e15 && !T.cpots[z].mods.every(([m]) => /^(melee|ranged|magic)(MaxHit|Acc|Str)/.test(m) && !m.startsWith(at))); if (!l.length) return null; pot = R.of(l) }
           const c = this.variant(pr, pot, task), o = g[j].c, one = R.next() < 0.4, sid = this.act(g[j].a).style; let f = -1; g.forEach((y, i) => { if (y.k !== 'do' || y.c !== o || this.act(y.a).kind !== 'combat' || (one ? i !== j : i < j || this.act(y.a).style !== sid || task && this.tierOf(T.mon[this.act(y.a).mon]) <= 0)) return; h[i] = { ...y, c }; if (f < 0) f = i }); return ok(f)
         }
-        if (!isDo || !a.combos || a.combos.length < 2) return null; const c = R.int(a.combos.length); if (c === x.c) return null; h[k] = { ...x, c }; return ok(k) }
+        if (!isDo || !a.combos || a.combos.length < 2) return null; const c = R.next() < 0.6 ? this.combo(p, k) : R.int(a.combos.length); if (c === x.c) return null; h[k] = { ...x, c }; return ok(k) }
       case 'join': {
         if (!isDo) return null; const l = []; g.forEach((y, i) => { if (i !== k && y.k === 'do' && y.a === x.a && y.c === x.c) l.push(i) }); if (!l.length) return null; const j = R.of(l), i0 = Math.min(j, k), i1 = Math.max(j, k), u0 = g[i0].u, u1 = g[i1].u, v = u0[0] === 'have' && u1[0] === 'have' && u0[1] === u1[1] ? ['have', u0[1], u0[2] + u1[2]] : u1
         if (R.next() < 0.5) { h[i0] = { ...x, u: v }; h.splice(i1, 1) } else { h[i1] = { ...x, u: v }; h.splice(i0, 1) } return ok(i0)
@@ -97,6 +97,12 @@ class Search extends Planner {
     } if (!get.length) return null
     const out = [], s2 = this.copy(s); for (const i of get) { s2.items[i] = Math.max(1, s2.items[i]); if (this.shop.has(i)) out.push({ k: 'item', i }); else { const q = this.src(s, 'item', i), b = q.length ? this.choose(s, q, 1) : null; if (b) out.push(this.do(b, ['have', i, 1])) } } if (!out.length) return null
     let y = x; if (x.u[0] === 'xp' && R.next() < 0.7) { const b = this.choose(s2, this.src(s2, 'xp', x.u[1]), x.u[2] - s.xp[x.u[1]]); if (b) y = this.do(b, x.u) } return [...out, y]
+  }
+  /* potion, tablets and gloves for block k: what the whole block costs with each choice (time, materials, unlocking), less what its by-products are worth to other parts */
+  combo(p, k) {
+    const x = p.genes[k], a = this.tier(p.snap[k][1], x.a), s = p.snap[k][1], D = p.snap[k + 1][0] - p.snap[k][0], price = new Map((this.worth_?.xp || []).map(z => [z[0], z[2]])), gr = x.a === 'AGI' ? [] : this.gearFor(s, a, 0, x.u), l = []; let v0 = 0
+    a.combos.forEach((c, n) => { const r = this.at(this.ctx(s, a, n, gr), s), v = this.worth(a, r, x.u); if (!n) v0 = v; if (!(v > 0) || !(v0 > 0)) return; let w = 1; for (const z of r.neg) w -= r.iq[z] * Math.min(this.unit(r.it[z]), this.mat[r.it[z]] ? this.mat[r.it[z]] * this.cg : BIG); for (const [q, y] of r.xp2) w -= y * (price.get(q) || 0); const t = D * v0 / v * w + this.ulock(s, c.reqs); if (t < 1e16) l.push([t, n]) }); if (!l.length) return x.c
+    const m = Math.min(...l.map(z => z[0])); return this.pick(l.map(z => [z[0] - m + 0.02 * D + 1, z[1]]))[1]
   }
   /* removes from h the blocks that only make items with f(item), and then the blocks that only served those; returns the first index */
   prune(p, h, f) {
