@@ -98,9 +98,13 @@ class Solver {
       const r = R.next(); if (r < 0.2) { P.look(p); const t1 = Date.now(); while (Date.now() - t1 < 5000) { const k = P.byTime(p, g => g.k === 'do'), q = k < 0 ? null : P.tune(p, k); if (q) p = q } } else if (r < 0.65) p = this.C.whole(p, Math.min(left(), 8))[0]; else p = this.C.stretch(p, R.of([2, 4, 8]))
     } return p
   }
+  /* long plans: every gain is stored at once, and what others have stored in the meantime is taken over, the own gains put into it */
+  shared(p, secs) {
+    const g = this.g, m = modelOf(T.goals[g]); let base = 0; return this.C.together(p, secs, () => { const n = load(g); if (!n || n.model !== m || n.seconds === base) return null; base = n.seconds; return n.genes.map(x => C.from(x)) }, q => { const n = load(g); if (n && n.seconds !== base) return false; const f = this.play(q.genes.slice(), 60); if (!f) return false; const k = save(g, this.P, f, 'old'); if (k) base = f.T; return k })
+  }
   solve(secs, way) {
     this.secs = secs; const t0 = Date.now(), before = load(this.g)?.seconds; let p = this.start(way); if (!p) return { g: this.g, way, from: this.from, fail: this.P.why ? `${this.P.why.kind} ${T.items[this.P.why.what] || this.P.why.what}` : 'no start', secs: (Date.now() - t0) / 1000 }
-    const s0 = p.T; p = this.improve(p, Math.max(5, secs - (Date.now() - t0) / 1000), way === 'old' ? 0.015 : 0.03); const q = this.play(p.genes, 60); if (!q) return { g: this.g, way, fail: 'check' }
+    const s0 = p.T, rest = Math.max(5, secs - (Date.now() - t0) / 1000); p = way === 'old' && p.genes.length > 250 ? this.shared(p, rest) : this.improve(p, rest, way === 'old' ? 0.015 : 0.03); const q = this.play(p.genes, 60); if (!q) return { g: this.g, way, fail: 'check' }
     const better = save(this.g, this.P, q, way); return { g: this.g, way, from: this.from, start: s0, end: q.T, before, better, blocks: q.genes.length, secs: (Date.now() - t0) / 1000 }
   }
 }
