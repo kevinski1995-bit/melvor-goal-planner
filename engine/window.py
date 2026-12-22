@@ -107,7 +107,9 @@ def whole(d,b,secs=40,total=240):      # things sold in lots (gloves) are bought
 def hash_(g): return sum(map(ord,g))
 def run(g,ratio=1.3,show=0):
     t=time.time(); f='/tmp/win_%d.json'%os.getpid(); p=json.load(open(f'{R}/runs/plans/{g}.json')); q=f'{R}/runs/bounds/{g}.json'
-    o=subprocess.run(['node','--max-old-space-size=3500',f'{R}/js/window.js',g,f,str(ratio)],capture_output=True,text=True)
+    for rough in ('0','1','2'):      # out of memory: again with fewer kinds of fights
+        o=subprocess.run(['node','--max-old-space-size=3500',f'{R}/js/window.js',g,f,str(ratio)],capture_output=True,text=True,env={**os.environ,'ROUGH':rough})
+        if not o.returncode: break
     if o.returncode: return print(g,'no program',o.stderr[-400:],flush=True)
     t1=time.time()-t; d=load(f); os.remove(f); os.remove(f+'.bin'); b,note=bound(d,show); b=whole(d,b); old=stored(q,g); u=p['seconds']; old['wv']=WV; old['window']=max(b,old.get('window') or 0); old['bound']=max(b,old.get('bound') or 0); old['plan']=u; old['gap']=1-old['bound']/u if u else 0
     json.dump(old,open(q,'w')); print('%-22s window %12.0f best %12.0f plan %12.0f gap %5.1f %%  %d columns  %.0f + %.0f s%s'%(g,b,old['bound'],u,100*old['gap'],len(d['col']['n']),t1,time.time()-t-t1,'  ABOVE THE PLAN' if b>u else ''),flush=True)
