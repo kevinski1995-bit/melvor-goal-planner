@@ -16,7 +16,7 @@ class Core {
     this.nI = nI; this.nS = nS; this.nM = T.mids.length; this.nF = T.marks.length; this.nB = T.boosts.length
     this.sell = Float64Array.from(T.sell); this.xpt = Float64Array.from(T.xpt)
     this.sellable = []; for (let i = 0; i < nI; i++) if (T.sell[i] > 0) this.sellable.push(i)
-    this.sellable.sort((a, b) => T.sell[a] - T.sell[b])
+    this.enough = this.demand(); this.sellable.sort((a, b) => (this.enough[a] === Infinity) - (this.enough[b] === Infinity) || T.sell[a] - T.sell[b])
     this.open = new Map(T.open); for (const [i] of goal?.items || []) this.open.delete(i);      // chests are opened at once, but not those that are the goal
     this.mat = new Float64Array(nI); for (const [i, p] of T.mat) this.mat[i] = p
     this.gearItem = new Uint8Array(nI); for (const i of T.gearitems) this.gearItem[i] = 1
@@ -48,12 +48,24 @@ class Core {
   level(x) { const t = this.xpt; let lo = 0, hi = 99; while (lo < hi) { const m = (lo + hi) >> 1; if (t[m] <= x) lo = m + 1; else hi = m } return lo < 1 ? 1 : lo }
   X(L) { return this.xpt[L - 1] }
   root() {
-    const s = { xp: new Float64Array(this.nS), mxp: new Float64Array(this.nM), pool: new Float64Array(this.nS), items: new Float64Array(this.nI), marks: new Float64Array(this.nF), own: new Uint8Array(this.nB), gp: 0, log: [] }
+    const s = { xp: new Float64Array(this.nS), mxp: new Float64Array(this.nM), pool: new Float64Array(this.nS), items: new Float64Array(this.nI), marks: new Float64Array(this.nF), own: new Uint8Array(this.nB), free: new Float64Array(this.nI), hold: null, gp: 0, log: [] }
     for (const [k, x] of this.T.root.xp) s.xp[k] = x; return s
   }
-  copy(s) { return { ord: s.ord, xp: s.xp.slice(), mxp: s.mxp.slice(), pool: s.pool.slice(), items: s.items.slice(), marks: s.marks.slice(), own: s.own.slice(), gp: s.gp, log: [] } }
+  /* the most of each item that any goal can still use: without limit what recipes, fights or other skills use up, one piece of equipment, and what all purchases and upgrades together cost. Only what is above that may be sold, or what a block for money has made */
+  demand() {
+    const T = this.T, n = new Float64Array(T.items.length), all = i => { if (i >= 0) n[i] = Infinity }
+    for (const a of T.acts) { for (const [i] of a.inp || []) all(i); for (const c of a.combos || []) { for (const z of [...c.tabs, ...c.cons]) all(z[0]); if (c.pot) all(c.pot[0]) } }
+    for (const l of [T.food, T.bonepts, T.open, T.mat]) for (const z of l) all(z[0]); for (const l of [T.cpots, T.ccons, T.cfam]) for (const z of l) all(z.i); for (const s of T.spells) for (const z of s.runes) all(z[0]); for (const l of [T.auras, T.curses]) for (const z of l) for (const r of z.runes || []) all(r[0])
+    for (const e of T.eq) if (e.slot === 'Quiver' || e.thrown || e.slot === 'Consumable') all(e.i); for (const [i, q] of T.useful || []) n[i] += q < 0 ? Infinity : q
+    for (const i of [...T.keep, ...T.gearitems, ...T.eq.map(e => e.i)]) n[i] = Math.max(1, n[i])
+    for (const b of T.boosts) for (const [i, q] of b.cost) n[i] += q
+    const own = n.slice(); for (let k = 0; k < 12; k++) { const m = own.slice(); for (const [i, , q, , cost] of T.shop) if (n[i] > 0) for (const [j, x] of cost) m[j] += x * Math.ceil(n[i] / q); let same = true; for (let i = 0; i < n.length; i++) if (n[i] !== m[i]) { n[i] = m[i]; same = false } if (same) break } return n      // upgrades of upgrades
+  }
+  /* how much of item i may be sold: free = made by blocks for money */
+  spare(st, i) { const h = st.items[i], f = st.free[i], m = h - this.enough[i]; return Math.max(0, Math.min(h - this.keep[i], f > m ? f : m)) }
+  copy(s) { return { free: s.free.slice(), hold: s.hold && s.hold.slice(), ord: s.ord, xp: s.xp.slice(), mxp: s.mxp.slice(), pool: s.pool.slice(), items: s.items.slice(), marks: s.marks.slice(), own: s.own.slice(), gp: s.gp, log: [] } }
   has(st, r) { const [t, i, x] = r; return t === 0 ? st.xp[i] >= x : t === 1 ? st.mxp[i] >= x : t === 2 ? st.items[i] >= x - 1e-9 : t === 3 ? st.marks[i] >= x : false }
-  funds(st) { let f = st.gp; const l = this.sellable, it = st.items, k = this.keep, p = this.sell; for (let n = 0; n < l.length; n++) { const i = l[n], q = it[i] - k[i]; if (q > 0) f += q * p[i] } return f }
+  funds(st) { let f = st.gp; const l = this.sellable, it = st.items, k = this.keep, p = this.sell; for (let n = 0; n < l.length; n++) { const i = l[n]; if (it[i] > k[i]) f += this.spare(st, i) * p[i] } return f }
   done(st) {
     const g = this.goal
     for (const [s, x] of g.xp) if (st.xp[s] + 1e-6 < x) return false
@@ -146,7 +158,7 @@ class Core {
   item(r, i) { for (let n = 0; n < r.n; n++) if (r.it[n] === i) return r.iq[n]; return 0 }
   xpr(a, r, s) { let x = a.skill === s ? r.xp : 0; for (const z of r.xp2) if (z[0] === s) x += z[1]; return x }
   mark(r, f) { for (const z of r.marks) if (z[0] === f) return z[1]; return 0 }
-  value(r) { let f = r.gp; for (let n = 0; n < r.n; n++) f += r.iq[n] * this.sell[r.it[n]]; return f }
+  value(r) { let f = r.gp; for (let n = 0; n < r.n; n++) if (r.iq[n] > 0) f += r.iq[n] * this.sell[r.it[n]]; return f }
   tier(st, key) { const l = this.T.tiers[key]; if (l.length > 1) for (let n = l.length - 1; n > 0; n--) { const a = this.T.acts[l[n]]; if (a.reqs.every(q => q[0] !== 1 || this.has(st, q))) return a } return this.T.acts[l[0]] }
   poolStep(st, s) { const l = this.T.pct[s]; if (!this.cap[s]) return 0; const f = 100 * st.pool[s] / this.cap[s]; let n = 0; for (const p of l) if (f >= p) n++; return n }
   /* context of a block: action, variant and worn gear are fixed, owned boosts too -> table of rate records */
@@ -411,7 +423,7 @@ class Core {
     if (!free?.open) for (const q of v.reqs) if (!this.has(st, q)) return 'req'; if (at !== 'magic' && (v.aur >= 0 || v.cur >= 0) || v.con >= 0 && T.ccons[v.con].at && T.ccons[v.con].at !== at) return 'no'
     const tier = this.tierOf(T.mon[a.mon]), others = tier === 0 || tier > 0 && v.task ? this.rolls(st, tier) : 0; if (v.task && (tier < 0 || lvA[this.cs.indexOf(this.SLAY)] < T.slay[tier].level)) return tier < 0 ? 'no' : 'slayer'; if (tier === 0 && v.task) return 'no'
     if (!free) {
-      let b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q > 1e-9 && q * h >= b) { b = q * h; food = i } }
+      let b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q >= 0.5 && q * h >= b) { b = q * h; food = i } }
       if (v.pr.length) { b = 0; for (const [i, h] of T.bonepts) { const q = st.items[i]; if (q > 1e-9 && q * h > b) { b = q * h; bone = i } } if (bone < 0) return 'bones' }
       if (v.pot >= 0 && !(st.items[T.cpots[v.pot].i] > 1e-9)) return 'potion'; for (const i of v.items) if (!(st.items[i] > 1e-9)) return 'extra'
     }
@@ -449,6 +461,6 @@ class Core {
   }
 }
 const SBOW = { rangedStrengthBonus: 33 }, RON = []
-const MODEL = 9.8                                   // 9.8: weapons with a combo get faster and less exact with every stack; 9.6: monsters that heal every few turns, shields, stuns start an attack over, items an area asks for take a slot; 9.4: food heals no more than what is missing; 9.2: strongholds, stacks of Ahrenia; 9: Slayer Crossbow, Stormsnap, familiar pairs with resistance; 8: familiars, auroras and curses in fights; 7: tablets are used up by their own and by their synergy's event; 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
+const MODEL = 10                                    // 10: only what no goal can use is sold, money comes from blocks for money; 9.8: weapons with a combo get faster and less exact with every stack; 9.6: monsters that heal every few turns, shields, stuns start an attack over, items an area asks for take a slot; 9.4: food heals no more than what is missing; 9.2: strongholds, stacks of Ahrenia; 9: Slayer Crossbow, Stormsnap, familiar pairs with resistance; 8: familiars, auroras and curses in fights; 7: tablets are used up by their own and by their synergy's event; 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
 const modelOf = g => g.mxp.length ? MODEL + 0.1 : MODEL      // of a goal; +0.1: the pool is spent on masteries in an order that no longer changes with the search
 module.exports = { SUMXP, MODEL, modelOf, Core, Short, NUM, BIG }

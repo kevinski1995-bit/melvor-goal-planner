@@ -2,7 +2,7 @@
 /* Local search over whole plans (simulated annealing). Every change is repaired by backward chaining, so all accepted plans run in the game. */
 const { Planner } = require('./planner.js')
 const { Short, BIG } = require('./core.js')
-const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, cut: 3, arm: 5, tabs: 8, mix: 4, ord: 4 }
+const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, arm: 5, tabs: 8, mix: 4, ord: 4 }
 const NAMES = Object.keys(MOVES), TOTAL = NAMES.reduce((s, m) => s + MOVES[m], 0)
 const OPEN = Object.assign(() => true, { open: true })      // everything at hand, see fight
 class Search extends Planner {
@@ -24,8 +24,8 @@ class Search extends Planner {
           const m = u[0] === 'mxp' ? u[1] : R.of(this.masteries(u[1])).m, y = R.next() < 0.7 || u[0] === 'pool' ? { ...this.mast(m, 1), u } : { ...x, u: ['pool', a.skill, 0] }; if (y.a === x.a && y.u === u) return null; h[k] = y; return ok(k)
         }
         if (!isDo) return null; let l, amt; const gx = this.openXp(st)
-        switch (u[0]) { case 'have': if (R.next() < 0.1) { const w = this.hard(st, u[1]); if (w) { h.splice(k, 1, ...w[0], this.do(w[1], u)); return ok(k) } } l = this.src(st, 'item', u[1]); amt = u[2]; break; case 'xp': l = this.src(st, 'xp', u[1]); amt = u[2] - st.xp[u[1]]; break; case 'marks': l = this.src(st, 'marks', u[1]); amt = u[2]; break; case 'gp': l = this.src(st, 'gp'); amt = u[2]; break; case 'goal': if (this.goal.gp) { l = this.src(st, 'gp'); amt = this.goal.gp } else if (gx) { l = this.src(st, 'xp', gx[0]); amt = gx[1] - st.xp[gx[0]] } else return null; break; default: return null }
-        const b = this.choose(st, l, amt, x.a); if (!b) return null; h[k] = this.do(b, u); return ok(k)
+        switch (u[0]) { case 'have': if (R.next() < 0.1) { const w = this.hard(st, u[1]); if (w) { h.splice(k, 1, ...w[0], this.do(w[1], u, x)); return ok(k) } } l = this.src(st, 'item', u[1]); amt = u[2]; break; case 'xp': l = this.src(st, 'xp', u[1]); amt = u[2] - st.xp[u[1]]; break; case 'marks': l = this.src(st, 'marks', u[1]); amt = u[2]; break; case 'gp': l = this.src(st, 'gp'); amt = u[2]; break; case 'goal': if (this.goal.gp) { l = this.src(st, 'gp'); amt = this.goal.gp } else if (gx) { l = this.src(st, 'xp', gx[0]); amt = gx[1] - st.xp[gx[0]] } else return null; break; default: return null }
+        const b = this.choose(st, l, amt, x.a); if (!b) return null; h[k] = this.do(b, u, x); return ok(k)
       }
       case 'amount': {
         if (!isDo) return null; const f = R.of([.5, .8, .9, .97, 1.03, 1.1, 1.25, 1.5, 2]); let v
@@ -39,7 +39,7 @@ class Search extends Planner {
           const s = u[0] === 'xp' ? u[1] : a.skill, L0 = this.level(st.xp[s]), L1 = this.level(p.snap[k + 1][1].xp[s]); if (L1 <= L0 + 1) return null; let L = L0 + 1 + R.int(L1 - L0); const l = T.unlocks[s].filter(z => z > L0 && z <= L1); if (l.length && R.next() < 0.7) L = R.of(l)
           const s2 = this.copy(st); s2.xp[s] = this.X(L); const b = this.choose(s2, this.src(s2, 'xp', s), 1e4, x.a); if (!b) return null; const y = this.do(b, u), cut = ['xp', s, this.X(L) + 1e-6]
           if (R.next() < 0.8) h.splice(k, 1, { ...x, u: cut }, y); else h.splice(k, 1, { ...y, u: cut }, x)
-        } else h.splice(k, 1, { ...x, u: ['sec', 0, d * R.next()] }, x); return ok(k)
+        } else h.splice(k, 1, this.bit(x, d * R.next()), x); return ok(k)
       }
       case 'tool': {
         const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind !== 'combat'); if (j < 0) return null; const s = p.snap[j][1], b = this.act(g[j].a), c = []
@@ -73,7 +73,7 @@ class Search extends Planner {
         g.forEach((z, i) => { if (i === j || f0 && z.k === 'do' && z.a === y.a && z.c === y.c) { h[i] = { ...z, c }; f = Math.min(f, i) } }); return ok(f)
       }
       case 'join': {
-        if (!isDo) return null; const l = []; g.forEach((y, i) => { if (i !== k && y.k === 'do' && y.a === x.a && y.c === x.c) l.push(i) }); if (!l.length) return null; const j = R.of(l), i0 = Math.min(j, k), i1 = Math.max(j, k), u0 = g[i0].u, u1 = g[i1].u, v = u0[0] === 'have' && u1[0] === 'have' && u0[1] === u1[1] ? ['have', u0[1], u0[2] + u1[2]] : u1
+        if (!isDo) return null; const l = []; g.forEach((y, i) => { if (i !== k && y.k === 'do' && y.a === x.a && y.c === x.c) l.push(i) }); if (!l.length) return null; const j = R.of(l), i0 = Math.min(j, k), i1 = Math.max(j, k), u0 = g[i0].u, u1 = g[i1].u, v = u0[0] === 'have' && u1[0] === 'have' && u0[1] === u1[1] ? ['have', u0[1], u0[2] + u1[2]] : u0[0] === 'gp' && u1[0] === 'gp' ? ['gp', 0, u0[2] + u1[2]] : u1
         if (R.next() < 0.5) { h[i0] = { ...x, u: v }; h.splice(i1, 1) } else { h[i1] = { ...x, u: v }; h.splice(i0, 1) } return ok(i0)
       }
       case 'style': {                              // another fighting style for one or all fights; what only served the old one goes
@@ -98,7 +98,6 @@ class Search extends Planner {
       case 'arm': {                                // equipment that pays for itself: worn in this fight and in all later ones of the same kind
         const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const w = this.arm(p, j); if (!w) return null; h.splice(j, 1, ...w); return ok(j)
       }
-      case 'cut': { h.splice(k, 0, { k: 'cut' }); return ok(k) }      // things needed later may be sold here and made anew
       case 'trim': { const e = p.snap[n][1]; for (let j = n - 1; j >= 0; j--) if (g[j].k === 'do' && g[j].u[0] === 'have' && !this.gItem[g[j].u[1]]) { const z = g[j].u, w = e.items[z[1]] - Math.min(1, this.keep[z[1]]); if (w > 1e-3 * z[2] && w > 1e-6) { h[j] = { ...g[j], u: ['have', z[1], Math.max(1e-3, z[2] - w)] }; return ok(j) } } return null }
     } return null
   }
@@ -135,8 +134,8 @@ class Search extends Planner {
   combo(p, k) { const l = this.combos_(p, k); return l.length ? this.lean(p, k, l) : p.genes[k].c }
   /* puts y in the place of the last share f of block j, and the blocks before it make less of what is no longer used; returns the first block changed */
   blend(p, h, j, y, f, D) {
-    const x = h[j], s0 = p.snap[j][1], s1 = p.snap[j + 1][1]; let k0 = j; for (const [i] of this.act(x.a).inp) { let less = Math.max(0, s0.items[i] - s1.items[i]) * f; for (let k = j - 1; k >= 0 && less > 1e-6 && h[k].k !== 'cut'; k--) if (h[k].k === 'do' && h[k].u[0] === 'have' && h[k].u[1] === i) { const was = p.snap[k][1].items[i], n = Math.max(was, h[k].u[2] - less); less -= h[k].u[2] - n; h[k] = { ...h[k], u: ['have', i, Math.max(1e-3, n)] }; k0 = k } }
-    if (f >= 1) h[j] = y; else h.splice(j, 1, { ...x, u: ['sec', 0, D * (1 - f)] }, y); return k0
+    const x = h[j], s0 = p.snap[j][1], s1 = p.snap[j + 1][1]; let k0 = j; for (const [i] of this.act(x.a).inp) { let less = Math.max(0, s0.items[i] - s1.items[i]) * f; for (let k = j - 1; k >= 0 && less > 1e-6; k--) if (h[k].k === 'do' && h[k].u[0] === 'have' && h[k].u[1] === i) { const was = p.snap[k][1].items[i], n = Math.max(was, h[k].u[2] - less); less -= h[k].u[2] - n; h[k] = { ...h[k], u: ['have', i, Math.max(1e-3, n)] }; k0 = k } }
+    if (f >= 1) h[j] = y; else h.splice(j, 1, this.bit(x, D * (1 - f)), y); return k0
   }
   /* [seconds for the whole block, action, share of the block, combo] for the other actions of the skill */
   mixes(p, j) {
