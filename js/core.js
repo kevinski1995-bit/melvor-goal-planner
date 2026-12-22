@@ -49,7 +49,7 @@ class Core {
     const s = { xp: new Float64Array(this.nS), mxp: new Float64Array(this.nM), pool: new Float64Array(this.nS), items: new Float64Array(this.nI), marks: new Float64Array(this.nF), own: new Uint8Array(this.nB), gp: 0, log: [] }
     for (const [k, x] of this.T.root.xp) s.xp[k] = x; return s
   }
-  copy(s) { return { xp: s.xp.slice(), mxp: s.mxp.slice(), pool: s.pool.slice(), items: s.items.slice(), marks: s.marks.slice(), own: s.own.slice(), gp: s.gp, log: [] } }
+  copy(s) { return { ord: s.ord, xp: s.xp.slice(), mxp: s.mxp.slice(), pool: s.pool.slice(), items: s.items.slice(), marks: s.marks.slice(), own: s.own.slice(), gp: s.gp, log: [] } }
   has(st, r) { const [t, i, x] = r; return t === 0 ? st.xp[i] >= x : t === 1 ? st.mxp[i] >= x : t === 2 ? st.items[i] >= x - 1e-9 : t === 3 ? st.marks[i] >= x : false }
   funds(st) { let f = st.gp; const l = this.sellable, it = st.items, k = this.keep, p = this.sell; for (let n = 0; n < l.length; n++) { const i = l[n], q = it[i] - k[i]; if (q > 0) f += q * p[i] } return f }
   done(st) {

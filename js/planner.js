@@ -37,7 +37,7 @@ class Planner extends Core {
   reached(st, u) { switch (u[0]) { case 'xp': return st.xp[u[1]] >= u[2] - 1e-6; case 'have': return st.items[u[1]] >= u[2] * (1 - 1e-9); case 'gp': return this.funds(st) >= u[2] - 1e-6; case 'mxp': return st.mxp[u[1]] >= u[2] - 1e-6; case 'marks': return st.marks[u[1]] >= u[2] - 1e-9; case 'pool': return !(this.unmastered(st, u[1]) > 1e-6) } return false }
   play(st, t, g, k, limit, uses, out) {
     const T = this.T
-    this.gene++; if (g.k === 'cut') return t; if (g.k !== 'do') { this.buy(st, g, k, uses); return t }
+    this.gene++; if (g.k === 'cut') return t; if (g.k === 'ord') { st.ord = [g.m, ...(st.ord || []).filter(m => m !== g.m)]; this.did = 1; return t } if (g.k !== 'do') { this.buy(st, g, k, uses); return t }
     let a = this.act(g.a); const u = g.u, multi = g.a !== 'AGI' && this.T.tiers[g.a].length > 1, goal = this.goal, combat = a.kind === 'combat', course = a.kind === 'course'
     let sec = 0, n = 0, gearK = null, gear = [], ctx = null, eq = null, lastA = null, shot = -1
     for (; ;) {
@@ -124,7 +124,7 @@ class Planner extends Core {
   }
   /* mastery pool in a mastery goal: everything above the 95 % step pays for the actions that are slowest to train; the rest is spent once it finishes the skill */
   spendPool(st, s) {
-    const l = this.masteries(s); if (!l) return; let R = 0; for (const z of l) { const q = z.x - st.mxp[z.m]; if (q > 0) { if (st.xp[s] < z.need) R = Infinity; R += q } } if (!(R > 0)) return
+    const l = this.order(st, s); if (!l) return; let R = 0; for (const z of l) { const q = z.x - st.mxp[z.m]; if (q > 0) { if (st.xp[s] < z.need) R = Infinity; R += q } } if (!(R > 0)) return
     let P = st.pool[s] >= R ? st.pool[s] : st.pool[s] - 0.95 * this.cap[s]; for (const z of l) { if (!(P > 0)) break; const q = Math.min(P, z.x - st.mxp[z.m]); if (q > 0 && st.xp[s] >= z.need) { st.pool[s] -= q; st.mxp[z.m] += q; P -= q } }
   }
   /* masteries of the goal in skill s, slowest first */
@@ -137,6 +137,10 @@ class Planner extends Core {
   /* what the order of spending goes by: prices at the start of the game, the same whatever was computed before, so that a plan always plays the same */
   fixedCost() {
     if (this.T.mfix_) return this.T.mfix_; const k = ['tab', 'ci', 'cm', 'mat', 'cg', 'cf', 'cb', 'src_', 'mway', 'mcost', 'finite', 'byItem_'], o = k.map(x => this[x]); this.estimate(this.root()); this.T.mfix_ = this.mcost; k.forEach((x, n) => { this[x] = o[n] }); this.live_.clear(); return this.T.mfix_
+  }
+  /* the same with those first that the plan puts first (gene 'ord') */
+  order(st, s) {
+    const l = this.masteries(s), o = st.ord; if (!o || !l) return l; const c = (this.ord_ ||= new WeakMap()); let z = c.get(o); if (!z) c.set(o, z = new Map()); let r = z.get(s); if (!r) z.set(s, r = [...o.map(m => l.find(y => y.m === m)).filter(y => y), ...l.filter(y => !o.includes(y.m))]); return r
   }
   unmastered(st, s) { let R = 0; for (const z of this.masteries(s) || []) R += Math.max(0, z.x - st.mxp[z.m]); return R }
   needs(st, a, i, u, sec, least, set = null, c = 0) {             // how much of i (ammunition, rune) the rest of the block uses

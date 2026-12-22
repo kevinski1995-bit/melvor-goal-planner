@@ -2,7 +2,7 @@
 /* Local search over whole plans (simulated annealing). Every change is repaired by backward chaining, so all accepted plans run in the game. */
 const { Planner } = require('./planner.js')
 const { Short, BIG } = require('./core.js')
-const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, cut: 3, arm: 5, tabs: 8, mix: 4 }
+const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, cut: 3, arm: 5, tabs: 8, mix: 4, ord: 4 }
 const NAMES = Object.keys(MOVES), TOTAL = NAMES.reduce((s, m) => s + MOVES[m], 0)
 const OPEN = Object.assign(() => true, { open: true })      // everything at hand, see fight
 class Search extends Planner {
@@ -84,6 +84,9 @@ class Search extends Planner {
       }
       case 'ruin': {                               // take out a stretch (or a random part) completely, repair builds it anew
         const w = 2 + R.int(Math.max(2, Math.min(25, n / 2))), i0 = Math.max(0, k - R.int(w)); if (R.next() < 0.5) { h.splice(i0, w); return ok(i0) } const pr = 0.3 + 0.7 * R.next(); let f = -1; for (let i = Math.min(n - 1, i0 + w); i >= i0; i--) if (R.next() < pr) { h.splice(i, 1); f = i } return f < 0 ? null : ok(f)
+      }
+      case 'ord': {                                // the pool of a skill goes to another mastery first, from some block on
+        if (!this.mg.length) return null; const j = this.byTime(p, z => z.k === 'do' && z.u[0] === 'mxp'); if (j < 0) return null; const m = g[j].u[1], i = R.next() < 0.3 ? 0 : R.int(j + 1); h.splice(i, 0, { k: 'ord', m }); return ok(i)
       }
       case 'mix': {                                // part of a long block with another action of the skill, one that uses up what is left over or needs less
         const j = this.byTime(p, z => z.k === 'do' && z.a !== 'AGI' && (z.u[0] === 'xp' || z.u[0] === 'pool' || z.u[0] === 'goal') && this.act(z.a).combos); if (j < 0) return null; const l = this.mixes(p, j); if (!l.length) return null; const [, b, f, c] = this.lean(p, j, l.map(z => [z[0], z])), D = dur(j), y = { ...g[j], a: b, c }

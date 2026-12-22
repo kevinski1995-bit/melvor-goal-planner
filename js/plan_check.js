@@ -9,7 +9,7 @@ module.exports.check = (sim, g, per = 8) => {
   const f = path.join(D, g + '.json'), d = JSON.parse(fs.readFileSync(f)), P = new Planner(T, T.goals[g], 1), C = new Conv(T), pl = P.plan(d.genes.map(x => C.from(x))); let note = ''
   try { P.simulate(pl) } catch (e) { note = 'laeuft nicht: ' + (e.kind || e.message) } if (!note && Math.abs(pl.T - d.seconds) > 1 + 1e-6 * d.seconds) note = `${pl.T.toFixed(0)} s statt ${d.seconds.toFixed(0)} s`
   const F = [], out = []; if (!note) {
-    const uses = P.uses(pl.genes); pl.genes.forEach((x, k) => { if (x.k === 'cut') return
+    const uses = P.uses(pl.genes); pl.genes.forEach((x, k) => { if (x.k === 'cut') return; if (x.k === 'ord') { out.push(`${String(out.length + 1).padStart(4)}. ab ${hms(pl.snap[k][0]).padEnd(14)} Mastery-Pool zuerst auf ${nm(T.mids[x.m])}`); return }
       const [t0, s0] = pl.snap[k], steps = [], st = P.copy(s0); if (x.k === 'do') { const a = P.act(x.a); let t = t0; P.watch = (s, r, dt) => { if (a.kind === 'combat') F.push({ st: P.copy(s), a, c: x.c, r, dt }) }; P.play(st, t, x, k, Infinity, uses, steps); P.watch = null }
       const j = C.to(x), what = x.k !== 'do' ? 'Kaufe ' + nm(j[1].replace(/:(\w+):(\d+)$/, ' $1 Stufe $2')) : x.a === 'AGI' ? 'Agility-Parcours laufen' : `${T.pname[x.a] || nm(x.a)}` + (j[2] && j[2] !== 'eat' && j[2] !== 'rest' ? ` [${j[2].split(/[+|]/).map(nm).join(', ')}]` : '')
       const worn = steps.length && P.act(x.a).kind === 'combat' ? steps[steps.length - 1][2].worn.map(i => nm(T.items[i])).join(', ') : ''
