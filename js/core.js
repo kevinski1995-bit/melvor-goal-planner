@@ -8,11 +8,16 @@ const AGAINST = { melee: 'flatResistanceAgainstMelee', ranged: 'flatResistanceAg
 const addm = (m, l) => { for (const [k, x] of l) m[k] = (m[k] || 0) + x }
 const r50 = x => Math.max(250, pyround(x / 50) * 50)
 
+/* what js/extend.js leaves out because it is the same in several places: two trees have the bonuses of their first one, obstacles the variants (potion) and the equipment of the course */
+const link = T => {
+  if (!T.ext || T.linked) return T; for (const a of T.acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'side', 'fams', 'gear', 'combos', 'sets']) if (x[k]) a[k] = x[k]; a.two = [x, y] }
+  const c = [{ name: '', reqs: [], tabs: [], mods: [], use: [], cons: [] }, ...T.agipot]; for (const n of Object.values(T.obs)) if (n !== null && T.acts[n]) T.acts[n].combos = c; Object.defineProperty(T, 'laps', { value: c, enumerable: false }); Object.defineProperty(T, 'linked', { value: true, enumerable: false }); return T
+}
 const TANK = [3, 15, 60, 1000]      // what a percent of damage reduction counts for in the choice of armour
 const active = (x, turns) => Math.min(1, x.p * turns)      // share of a monster's turns with an effect of its attack x
 class Core {
   constructor(T, goal) {
-    this.T = T; const nI = T.items.length, nS = T.skills.length
+    this.T = link(T); const nI = T.items.length, nS = T.skills.length
     this.nI = nI; this.nS = nS; this.nM = T.mids.length; this.nF = T.marks.length; this.nB = T.boosts.length
     this.sell = Float64Array.from(T.sell); this.xpt = Float64Array.from(T.xpt)
     this.sellable = []; for (let i = 0; i < nI; i++) if (T.sell[i] > 0) this.sellable.push(i)
@@ -34,7 +39,8 @@ class Core {
     this.bonePt = new Float64Array(nI); for (const [i, h] of T.bonepts) this.bonePt[i] = h
     this.tierMon = T.slay.map((_, n) => T.acts.filter(a => a.kind === 'combat' && this.tierOf(T.mon[a.mon]) === n && a.style === Object.keys(T.styles)[0]).map(a => a.reqs)); this.avm = new Map(); this.variant([], -1); this.boneList = T.bonepts.map(z => z[0])
     this.ctxs = new Map(); this.fc = new Map(); this.sc = new Map(); this.xc = new Map(); this.gene = 0; this.steps = 0
-    this.course = { key: 'AGI', id: 'AGI', skill: this.AGI, kind: 'course', m: -1, reqs: [], inp: [], combos: [{ name: '', reqs: [], tabs: [], mods: [], use: [], cons: [] }] }
+    this.course = { key: 'AGI', id: 'AGI', skill: this.AGI, kind: 'course', m: -1, reqs: [], inp: [], boost: [], gear: T.agigear || [], combos: T.laps || [{ name: '', reqs: [], tabs: [], mods: [], use: [], cons: [] }] }
+    this.FM = T.skills.indexOf('melvorD:Firemaking')
     if (goal) this.setGoal(goal)
   }
   setGoal(g) {
@@ -64,7 +70,7 @@ class Core {
   /* how much of item i may be sold: free = made by blocks for money */
   spare(st, i) { const h = st.items[i], f = st.free[i], m = h - this.enough[i]; return Math.max(0, Math.min(h - this.keep[i], f > m ? f : m)) }
   copy(s) { return { free: s.free.slice(), hold: s.hold && s.hold.slice(), ord: s.ord, xp: s.xp.slice(), mxp: s.mxp.slice(), pool: s.pool.slice(), items: s.items.slice(), marks: s.marks.slice(), own: s.own.slice(), gp: s.gp, log: [] } }
-  has(st, r) { const [t, i, x] = r; return t === 0 ? st.xp[i] >= x : t === 1 ? st.mxp[i] >= x : t === 2 ? st.items[i] >= x - 1e-9 : t === 3 ? st.marks[i] >= x : false }
+  has(st, r) { const [t, i, x] = r; return t === 0 ? st.xp[i] >= x : t === 1 ? st.mxp[i] >= x : t === 2 ? st.items[i] >= x - 1e-9 : t === 3 ? st.marks[i] >= x : t === 4 ? st.own[i] > 0 : false }      // 4: a purchase or constellation that is owned
   funds(st) { let f = st.gp; const l = this.sellable, it = st.items, k = this.keep, p = this.sell; for (let n = 0; n < l.length; n++) { const i = l[n]; if (it[i] > k[i]) f += this.spare(st, i) * p[i] } return f }
   done(st) {
     const g = this.goal
@@ -95,7 +101,8 @@ class Core {
     const aps = 1000 / cycle, items = new Map(), xp2 = [], marks = []; let gpb = a.gp
     const add = (i, q) => { if (q) items.set(i, (items.get(i) || 0) + q) }
     if (a.kind === 'thieving' && a.gpmax) { const mn = Math.max(1, Math.floor(a.gpmax * S('minThievingCurrencyGain') / 100)); gpb = (mn + a.gpmax) / 2 + S('flatThievingCurrencyGain') }
-    let xp = aps * a.xp * succ * (1 + xpm / 100), gp = aps * succ * gpb * (1 + S('currencyGain') / 100), fishq = 1, dblf = 1 + dbl / 100, js = null
+    const bf = c && c.bf ? T.bonfire[c.bf === 1 ? a.bf : lvl] : null, bi = bf ? Math.max(250, r50(bf[2] * (1 + S('firemakingBonfireInterval') / 100))) : 0; let prod = null      // bonfire: of the logs that burn, or the best one of the level
+    let xp = aps * a.xp * succ * (1 + xpm / 100) * (bf ? 1 + bf[3] / 100 : 1) * (a.rune ? 1 + S('runecraftingBaseXPForRunes') / 100 : 1), gp = aps * succ * gpb * (1 + S('currencyGain') / 100), fishq = 1, dblf = 1 + dbl / 100, js = null
     if (a.fish) {
       let { fc, jc, sc } = a.fish; sc += S('bonusFishingSpecialChance') / 100; fc -= S('bonusFishingSpecialChance') / 100; const sh = Math.min(fc, S('fishingSpecialChance') / 100); fc -= sh; sc += sh
       if (S('cannotFishJunk')) { fc += jc; jc = 0 } fc = Math.max(0, fc); xp = aps * (a.fish.bxp * (fc + sc) + jc) * (1 + xpm / 100); fishq = fc; js = [jc, sc]; dblf *= 1 + Math.min(100, S('fishingMasteryDoublingChance')) / 100
@@ -105,6 +112,7 @@ class Core {
       const q = sk === 'melvorD:Fishing' ? fishq : q0, base = (q + S('flatBasePrimaryProductQuantity') + Math.min(100, S('flatBasePrimaryProductQuantityChance')) / 100) * (1 + S('basePrimaryProductQuantity') / 100)
       let qty = base * dblf * 2 ** S('doubleItemsSkill') + S('flatAdditionalPrimaryProductQuantity') + S('additionalPrimaryProductChance') / 100
       if (a.kind === 'cooking' && a.perfect >= 0) { const pc = Math.min(100, Math.max(0, S('perfectCookChance'))) / 100; add(a.perfect, aps * succ * qty * pc); qty *= 1 - pc }
+      if (sk === WC) prod = [it, qty, sp.filter(z => z[0] === 'additionalItemBasedOnPrimaryQuantityChance').map(z => [z[2], z[1] / 100])]
       add(it, aps * succ * qty); for (const [k, v, j] of sp) if (k === 'additionalItemBasedOnPrimaryQuantityChance') add(j, aps * qty * v / 100)
     }
     for (const [k, v, j] of sp) { if (k === 'randomProductChance') add(j, aps * v / 100 * (1 + S('flatBaseRandomProductQuantity'))); else if (k === 'additionalRandomSkillItemChance') add(j, aps * v / 100); else if (k === 'flatAdditionalSkillItem') add(j, aps * v) }
@@ -144,11 +152,12 @@ class Core {
       if (S('fishingCookedChance') > 0) for (const o of a.fish.cooked) add(o, aps * (1 - jc - sc) * Math.min(100, S('fishingCookedChance')) / 100)
     }
     if (a.gems) for (const [i, q] of a.gems) add(i, aps * q * gemm * (1 + Math.min(100, S('summoningSynergy_4_5')) / 100))
-    if (c && c.pot) { const ch = Math.max(1, Math.floor((c.pot[1] + S('flatPotionCharges')) * (1 + S('potionCharges') / 100))) / (1 - Math.min(80, S('potionChargePreservationChance')) / 100); add(c.pot[0], -aps / ch) }
+    if (c && c.pot) { const ch = Math.max(1, Math.floor((c.pot[1] + S('flatPotionCharges')) * (1 + S('potionCharges') / 100))) / (1 - Math.min(80, S('potionChargePreservationChance')) / 100); add(c.pot[0], -(c.bf ? 1000 / bi : aps) / ch) }
+    if (bf && c.bf < 3) add(bf[0], -bf[4] * 1000 / bi); if (a.rune && S('elementalRuneChance') > 0) for (const i of T.elem) add(i, aps * Math.min(100, S('elementalRuneChance')) / 100 * Math.max(1, S('elementalRuneQuantity')) / T.elem.length)
     if (a.nu) add(a.nu[0], aps * a.nu[1] * 1.99 / a.perc / 100)
     if (c) { for (const i of c.use) add(i, -aps); for (const [i, ok] of c.cons) add(i, -aps * (ok ? succ : 1)) }
     this.unpack(items); const mi = (a.mint || I) / 1000
-    return this.pack({ aps, xp, gp, xp2, marks, mk: a.m >= 0 ? aps * mi / 2 * (1 + mxm / 100) : 0, pcap: 1 + S('masteryPoolCap') / 100, tok: 1 + S('flatMasteryTokens') }, items)
+    return this.pack({ aps, xp, gp, xp2, marks, mk: a.m >= 0 ? aps * mi / 2 * (1 + mxm / 100) : 0, pcap: 1 + S('masteryPoolCap') / 100, tok: 1 + S('flatMasteryTokens'), prod }, items)
   }
   unpack(items) { for (const [i, q] of [...items]) if (q > 0 && this.open.has(i)) { items.delete(i); for (const [o, x] of this.open.get(i)) items.set(o, (items.get(o) || 0) + q * x) } }
   pack(r, items) {
@@ -164,16 +173,30 @@ class Core {
   /* context of a block: action, variant and worn gear are fixed, owned boosts too -> table of rate records */
   ctx(st, a, ci, gear) {
     let k = `${a.key}|${a.idx}|${ci}|`; for (const g of gear) k += g[0] + ','; k += '|'; for (const b of a.boost) if (st.own[b[0]]) k += b[0] + ','
-    let z = this.ctxs.get(k); if (!z) { if (this.ctxs.size > 60000) this.ctxs.clear(); z = { a, c: a.combos ? a.combos[ci] : null, gear, own: st.own, tab: new Map() }; this.ctxs.set(k, z) } return z
+    let z = this.ctxs.get(k); if (!z) { if (this.ctxs.size > 60000) this.ctxs.clear(); z = { a, ci, c: a.combos ? a.combos[ci] : null, gear, own: st.own, tab: new Map() }; this.ctxs.set(k, z) } return z
   }
   at(z, st) {
-    const a = z.a, s = a.skill, ml = a.m >= 0 ? this.level(st.mxp[a.m]) : 0, mt = a.m >= 0 ? this.mtier[s][ml] : 0, ps = a.m >= 0 ? this.poolStep(st, s) : 0, lv = a.kind === 'thieving' ? this.level(st.xp[s]) : 0, k = (mt * 8 + ps) * 128 + lv
+    if (z.a.two) return this.both(z, st); const a = z.a, s = a.skill, ml = a.m >= 0 ? this.level(st.mxp[a.m]) : 0, mt = a.m >= 0 ? this.mtier[s][ml] : 0, ps = a.m >= 0 ? this.poolStep(st, s) : 0, lv = a.kind === 'thieving' ? this.level(st.xp[s]) : z.c && z.c.bf > 1 ? this.fire(st) : 0, k = (mt * 8 + ps) * 128 + lv
     let r = z.tab.get(k); if (!r) { r = this.rates(a, z.c, z.gear, st.own, ml, ps, lv); z.tab.set(k, r) }
     if (a.m >= 0) {                              // mastery and pool XP follow the levels of the whole skill
       const L = this.level(st.xp[s]), N = this.T.nm[s], U = this.unl[s][L]; let t = N; const l = this.mOf[s]; for (let n = 0; n < l.length; n++) { const x = st.mxp[l[n]]; if (x > 0) t += this.level(x) - 1 }
       r.mxp = r.mk * (U * t / (99 * N) + ml * N / 10); r.pool = (L >= 99 ? 0.5 : 0.25) * r.mxp + r.aps * (U / 18500) * Math.floor(this.cap[s] * r.pcap * 0.001) * r.tok
     } else { r.mxp = 0; r.pool = 0 }
     return r
+  }
+  /* rates of any action that is no fight, the agility course too */
+  rec(st, a, ci, gear) { return a.kind === 'course' ? this.lap(st, ci, gear) : this.at(this.ctx(st, a, ci, gear), st) }
+  fire(st) { const l = this.T.bonfire, x = st.xp[this.FM]; let n = l.length - 1; while (n > 0 && x < this.X(l[n][1])) n--; return n }      // the best bonfire of the level
+  /* two trees at once: the longer interval counts. The faster tree gives that many times more experience and logs (whole logs only), everything else comes once per action, and both get the mastery experience of the whole time */
+  both(z, st) {
+    const [x, y] = z.a.two, r1 = this.at(this.ctx(st, x, z.ci, z.gear), st), r2 = this.at(this.ctx(st, y, z.ci, z.gear), st), one = r1.aps <= r2.aps, s = one ? r1 : r2, f = one ? r2 : r1; let m = z.tab.get(r1); if (!m) z.tab.set(r1, m = new Map()); let r = m.get(r2)
+    if (!r) {
+      const k = f.aps / s.aps, it = new Map(), add = (i, q) => it.set(i, (it.get(i) || 0) + q); for (let n = 0; n < s.n; n++) add(s.it[n], s.iq[n])
+      const [i, q, l] = f.prod, lo = Math.floor(q + 1e-9), p = q - lo, logs = s.aps * ((1 - p) * Math.floor(lo * k + 1e-9) + p * Math.floor((lo + 1) * k + 1e-9)); add(i, logs); for (const [j, v] of l) add(j, logs * v)
+      const xp2 = s.xp2.map(v => v.slice()); for (const [t, v] of f.xp2) if (t === this.FM) { const o = xp2.find(o => o[0] === t); if (o) o[1] += v; else xp2.push([t, v]) }
+      m.set(r2, r = this.pack({ ...s, xp: s.xp + f.xp, xp2, per: [[x.m, 0], [y.m, 0]] }, it))
+    }
+    r.per[0][1] = r1.mxp; r.per[1][1] = r2.mxp; r.mxp = r1.mxp; r.pool = s.pool + (st.xp[z.a.skill] >= this.xpt[98] ? 0.5 : 0.25) * f.mxp; return r
   }
   // ---- fights
   stat(lv, b) { return (lv + 9) * (b + 64) }
@@ -452,15 +475,15 @@ class Core {
     for (const [f, d] of L) for (const [k, x] of f.xp2) xp.set(k, (xp.get(k) || 0) + x * d / t); o.xp2 = [...xp]; const mk = new Map(); for (const [f, d] of L) for (const [k, x] of f.marks) mk.set(k, (mk.get(k) || 0) + x * d / t); o.marks = [...mk]; const boss = L[L.length - 1]; o.gp = (D.wear ? L.reduce((s, [f, d]) => s + (f.gp - f.hitgp) * d, 0) : (boss[0].gp - boss[0].hitgp) / boss[0].kps) / t + L.reduce((s, [f, d]) => s + f.hitgp * d, 0) / t
     let dbl = 1; { let x = 0; for (const m of ml) x += (m.globalItemDoublingChance || 0) + (m.combatLootDoublingChance || 0); dbl += Math.min(100, Math.max(0, x)) / 100 } for (const [i, q] of D.loot) o.items.set(i, q * dbl / t); if (D.bones) for (const [, , m, n] of L) { const b = T.mon[m].bones; if (b) o.items.set(b[0], (o.items.get(b[0]) || 0) + b[1] * n * dbl / t) } this.unpack(o.items); o.items.set(D.done, 1 / t); o.stats = { ...o.stats, ch: Math.min(...L.map(z => z[0].stats.ch)) }; if (D.use) for (const [i, q] of D.use) o.items.set(i, -q / t); return o
   }
-  lap(st) {                                      // agility course: all built obstacles in turn
+  lap(st, ci = 0, gear = NONE) {                                      // agility course: all built obstacles in turn
     const T = this.T, l = []; for (let n = 0; T.obst[n]; n++) { const g = T.obst[n].find(g => st.own[g]); if (g === undefined) break; l.push(T.acts[T.obs[g]]) }
     if (!l.length) return null
-    const rs = l.map(a => { a.idx ??= 0; return this.at(this.ctx(st, a, -1, []), st) }), lap = rs.reduce((x, r) => x + 1 / r.aps, 0), it = new Map(), mk = new Map(), t = { aps: 1, xp: 0, gp: 0, pool: 0, mxp: 0, xp2: [], per: [], pcap: 1 }
+    const rs = l.map(a => { a.idx ??= 0; return this.at(this.ctx(st, a, ci, gear), st) }), lap = rs.reduce((x, r) => x + 1 / r.aps, 0), it = new Map(), mk = new Map(), t = { aps: 1, xp: 0, gp: 0, pool: 0, mxp: 0, xp2: [], per: [], pcap: 1 }
     rs.forEach((r, n) => { const f = 1 / r.aps / lap; t.xp += r.xp * f; t.gp += r.gp * f; t.pool += r.pool * f; t.pcap = r.pcap; for (let q = 0; q < r.n; q++) it.set(r.it[q], (it.get(r.it[q]) || 0) + r.iq[q] * f); for (const [i, q] of r.marks) mk.set(i, (mk.get(i) || 0) + q * f); t.per.push([l[n].m, r.mxp * f]) })
     t.marks = [...mk]; return this.pack(t, it)
   }
 }
-const SBOW = { rangedStrengthBonus: 33 }, RON = []
-const MODEL = 10                                    // 10: only what no goal can use is sold, money comes from blocks for money; 9.8: weapons with a combo get faster and less exact with every stack; 9.6: monsters that heal every few turns, shields, stuns start an attack over, items an area asks for take a slot; 9.4: food heals no more than what is missing; 9.2: strongholds, stacks of Ahrenia; 9: Slayer Crossbow, Stormsnap, familiar pairs with resistance; 8: familiars, auroras and curses in fights; 7: tablets are used up by their own and by their synergy's event; 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
+const NONE = [], SBOW = { rangedStrengthBonus: 33 }, RON = []
+const MODEL = 11                                    // 11: two trees at once, +150 % base experience for runes, bonfires, potions for agility, runes and bonfires, equipment for agility; 10: only what no goal can use is sold, money comes from blocks for money; 9.8: weapons with a combo get faster and less exact with every stack; 9.6: monsters that heal every few turns, shields, stuns start an attack over, items an area asks for take a slot; 9.4: food heals no more than what is missing; 9.2: strongholds, stacks of Ahrenia; 9: Slayer Crossbow, Stormsnap, familiar pairs with resistance; 8: familiars, auroras and curses in fights; 7: tablets are used up by their own and by their synergy's event; 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
 const modelOf = g => g.mxp.length ? MODEL + 0.1 : MODEL      // of a goal; +0.1: the pool is spent on masteries in an order that no longer changes with the search
-module.exports = { SUMXP, MODEL, modelOf, Core, Short, NUM, BIG }
+module.exports = { link, SUMXP, MODEL, modelOf, Core, Short, NUM, BIG }

@@ -9,7 +9,7 @@ except ImportError:      # the cloud machines install it by themselves
     subprocess.run([sys.executable,'-m','pip','install','-q','highspy'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); import highspy
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 BV=int(re.search(r'const BV = (\d+)',open(f'{R}/js/bound.js').read()).group(1))
-WV=3      # raise it when a new version gives better bounds: then everything is done again
+WV=4      # raise it when a new version gives better bounds: then everything is done again
 def stored(q,g):      # bounds with an old number may be wrong
     d=json.load(open(q)) if os.path.exists(q) else {}
     return d if d.get('v')==BV else dict(goal=g,v=BV)
@@ -65,8 +65,64 @@ class CG:
         v=np.array(s.h.getSolution().col_value)[s.na:]; x=np.zeros(len(s.c)); x[np.array(s.ids)]=v; return x*s.q
     def near(s,f,top):      # columns that can be part of a solution not longer than top
         rc=s.c-s.S.T@np.array(s.h.getSolution().row_dual); return np.flatnonzero(rc<=max(0,top-f)+1e-6)
+class Full:
+    """The program of window k solved at once: much faster than column by column as long as it is small enough for the memory"""
+    def __init__(s,z): s.A,s.lo,s.hi,s.c,s.use=z; s.ok=True
+    def solve(s,secs=900):
+        eq=s.lo==s.hi; up=~eq&np.isfinite(s.hi); dn=~eq&np.isfinite(s.lo); A=s.A
+        r=linprog(s.c,A_ub=vstack([A[up],-A[dn]]),b_ub=np.concatenate([s.hi[up],-s.lo[dn]]),A_eq=A[eq],b_eq=s.lo[eq],bounds=(0,None),method='highs-ipm' if len(s.c)>15000 else 'highs',options=dict(time_limit=secs)); s.r=r
+        return r.status,(r.fun if r.status==0 else None)
+    def values(s): return s.r.x
+    def near(s,f,top): return np.flatnonzero(s.r.lower.marginals<=max(0,top-f)+1e-6)
+class Curved(Full):
+    """The same with the time of the fighters (js/fight.js), a convex function: its tangents are added where a solution lies below the curve"""
+    def __init__(s,z,C,n):
+        super().__init__(z); at=np.full(n,-1); at[s.use]=np.arange(len(s.use)); s.C=[]
+        for c in C: s.C.append(dict(x=at[c['x']],t=at[c['t']],wait=c['wait'],n1=c['n1'],terms=c['terms'],F=[(at[[j for j,_ in l]],np.array([a for _,a in l])) for l in c['F']],lin=(at[[j for j,_ in c['lin']]],np.array([b for _,b in c['lin']])) if c['lin'] else None))
+        h=s.h=highspy.Highs(); h.setOptionValue('output_flag',False); h.setOptionValue('threads',1); A=s.A.tocsc(); m=highspy.HighsLp(); m.num_col_=A.shape[1]; m.num_row_=A.shape[0]; m.col_cost_=s.c; m.col_lower_=np.zeros(A.shape[1]); m.col_upper_=np.full(A.shape[1],highspy.kHighsInf); m.row_lower_=s.lo; m.row_upper_=s.hi; m.a_matrix_.format_=highspy.MatrixFormat.kColwise; m.a_matrix_.start_=A.indptr; m.a_matrix_.index_=A.indices; m.a_matrix_.value_=A.data; h.passModel(m)
+        s.add([s.tangent(c,y) for c in s.C for y in s.first(c)])
+    def first(s,c):      # places to start with: nothing, everything at once, and halfway
+        J=np.unique(np.concatenate([j for j,_ in c['F']]+([c['lin'][0]] if c['lin'] else []))); return [{},{j:1. for j in J},{j:.3 for j in J},{j:.1 for j in J},{j:.03 for j in J}]
+    def tangent(s,c,y):      # row at the shares y
+        f=c['wait']; gr={}
+        for q0,hit in c['terms']:
+            e=0.; g1={}
+            for J,b in c['F'] if hit else c['F'][:c['n1']]:
+                q=1+sum(z*y.get(j,0.) for j,z in zip(J,b)); e-=np.log(q)
+                for j,z in zip(J,b): g1[j]=g1.get(j,0)-z/q
+            if c['lin']:
+                for j,b in zip(*c['lin']): e+=b*y.get(j,0.); g1[j]=g1.get(j,0)+b
+            e=q0*np.exp(e); f+=e
+            for j,b in g1.items(): gr[j]=gr.get(j,0)+e*b
+        s.f=f; return {c['t']:1.,c['x']:-(f-sum(b*y.get(j,0.) for j,b in gr.items())),**{j:-b for j,b in gr.items()}}
+    def add(s,R):
+        for r in R: s.h.addRow(0.,highspy.kHighsInf,len(r),np.fromiter(r,np.int32,len(r)),np.fromiter(r.values(),float,len(r)))
+    def solve(s,secs=900):
+        t=time.time(); old=0
+        for n in range(200):
+            s.h.setOptionValue('solver','ipm' if n==0 else 'simplex'); s.h.setOptionValue('time_limit',s.h.getRunTime()+max(20,secs-time.time()+t)); s.h.run(); st=s.h.getModelStatus(); M=highspy.HighsModelStatus
+            if st==M.kInfeasible: return 2,None
+            if st!=M.kOptimal: return (0,old) if n else (1,None)      # with fewer tangents it is a bound too
+            f=s.h.getInfo().objective_function_value; v=s.v=np.array(s.h.getSolution().col_value); R=[]
+            for c in s.C:
+                x=v[c['x']]
+                if x<1e-3: continue
+                J=[j for l,_ in c['F'] for j in l]+(list(c['lin'][0]) if c['lin'] else []); r=s.tangent(c,{j:v[j]/x for j in J if v[j]>0})
+                if x*s.f>v[c['t']]*(1+1e-3)+1e-2: R.append(r)
+            if os.environ.get('LOG'): print('   tangents',n,len(R),'f %.1f'%f,'%.0f s'%(time.time()-t),flush=True)
+            if not R or time.time()-t>secs or n>12 and f<old*(1+1e-5): return 0,f
+            old=f; s.add(R)
+    def values(s): return s.v
+    def near(s,f,top): return np.arange(len(s.c))
 def solve(d,k,secs=900):
-    g=CG(d,k,~d['fight'])
+    z=cut(d,k)
+    if z is None: return None,None,None
+    C=[c for c in d.get('conv') or [] if c['w']<=k]
+    if C: g=Curved(z,C,len(d['w_'])); return g.solve(secs)+(g,)
+    if z[0].nnz<6e6:
+        g=Full(z); s,f=g.solve(300)
+        if s in (0,2): return s,f,g if s==0 else None
+    del z; g=CG(d,k,~d['fight'])
     if not g.ok: return None,None,None
     s,f=g.solve(secs); return s,f,g if s==0 else None
 def bound(d,show=0):
@@ -87,7 +143,7 @@ def bound(d,show=0):
     return (E[k-1] if k else 0)+f,note
 def whole(d,b,secs=40,total=240):      # things sold in lots (gloves) are bought whole: from the window of the relaxed bound on, solved with whole numbers for them
     E=d['edges']; k=next(n for n,e in enumerate(E) if b<=e*(1+1e-9)); N=d['col']['n']; Z=d['col'].get('z'); t=time.time()
-    if not Z or not any(z and n.endswith('_Gloves') and n.startswith('has:') for z,n in zip(Z,N)): return b
+    if d.get('conv') or not Z or not any(z and n.endswith('_Gloves') and n.startswith('has:') for z,n in zip(Z,N)): return b
     while k<len(E) and time.time()-t<total:
         st,f,g=solve(d,k)
         if st in (2,None): k+=1; b=max(b,E[k-1]); continue
@@ -107,7 +163,9 @@ def whole(d,b,secs=40,total=240):      # things sold in lots (gloves) are bought
 def hash_(g): return sum(map(ord,g))
 def run(g,ratio=1.3,show=0):
     t=time.time(); f='/tmp/win_%d.json'%os.getpid(); p=json.load(open(f'{R}/runs/plans/{g}.json')); q=f'{R}/runs/bounds/{g}.json'
-    o=subprocess.run(['node','--max-old-space-size=3500',f'{R}/js/window.js',g,f,str(ratio)],capture_output=True,text=True)
+    for rough in ('0','1','2'):      # out of memory: again with fewer kinds of fights
+        o=subprocess.run(['node','--max-old-space-size=3500',f'{R}/js/window.js',g,f,str(ratio)],capture_output=True,text=True,env={**os.environ,'ROUGH':rough,**({'PAID':'0'} if ratio>1e6 else {})})
+        if not o.returncode: break
     if o.returncode: return print(g,'no program',o.stderr[-400:],flush=True)
     t1=time.time()-t; d=load(f); os.remove(f); os.remove(f+'.bin'); b,note=bound(d,show); b=whole(d,b); old=stored(q,g); u=p['seconds']; old['wv']=WV; old['window']=max(b,old.get('window') or 0); old['bound']=max(b,old.get('bound') or 0); old['plan']=u; old['gap']=1-old['bound']/u if u else 0
     json.dump(old,open(q,'w')); print('%-22s window %12.0f best %12.0f plan %12.0f gap %5.1f %%  %d columns  %.0f + %.0f s%s'%(g,b,old['bound'],u,100*old['gap'],len(d['col']['n']),t1,time.time()-t-t1,'  ABOVE THE PLAN' if b>u else ''),flush=True)
@@ -118,5 +176,5 @@ if __name__=='__main__':
         tr=f'/tmp/wtry_{WV}_{g}'; n=int(open(tr).read()) if os.path.exists(tr) else 0      # a goal that ended the whole program twice (memory) is left out
         if sys.argv[1]=='all' and n>=2: continue
         open(tr,'w').write(str(n+1))
-        r=float(sys.argv[2]) if len(sys.argv)>2 else 1.3      # goals with many skills have far more columns: wider windows
-        run(g,max(r,1.6) if len(G[g]['xp'])>3 else r,int(sys.argv[3]) if len(sys.argv)>3 else 0)
+        r=float(sys.argv[2]) if len(sys.argv)>2 else 1.3      # goals with many skills: one window for the whole plan, its time is the sum over the skills, bonuses free. With several windows the program gets too big
+        run(g,1e9 if len(G[g]['xp'])>3 else r,int(sys.argv[3]) if len(sys.argv)>3 else 0)
