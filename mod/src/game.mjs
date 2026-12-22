@@ -112,10 +112,13 @@ function uses() {
 /* ---- progress of a block. base = values when the block became the current one */
 export function funds(st) { let f = game.gp.amount; const locked = game.bank.lockedItems; for (const [id, q] of st) { const p = sell.get(id); if (!p || charges.has(id)) continue; const i = item(id); if (!i || locked.has(i)) continue; f += free(id, q) * p } return f }
 const mastery = (sk, id) => { const k = skill(sk), a = k && k.actions.getObjectByID(id); return a ? k.getMasteryXP(a) : 0 }
+/* mastery experience that the goals still want in a skill, less what is in the mastery pool */
+let want = null; export const setWant = (m) => { want = m }
+function unpaid(s) { let r = 0; const l = want && want[s] || meta.mids.filter((z) => z[1] === s).map((z) => [z[0], xpFor(99)]); for (const [id, x] of l) r += Math.max(0, x - mastery(s, id)); return r - skill(s).getMasteryPoolXP(game.realms.getObjectByID(REALM)) }
 export function baseline(b) { const st = stock(); return { xp: b.skill ? skill(b.skill).xp : 0, cond: value(b, st), q: b.item ? st.get(b.item) || 0 : 0, time: Date.now() } }
 function value(b, st) {
   const c = b.cond; if (!c) return 0
-  switch (c.t) { case 'xp': return skill(c.skill).xp; case 'item': return st.get(c.item) || 0; case 'gp': return funds(st); case 'mastery': return mastery(c.skill, c.action); case 'marks': { const a = game.summoning.actions.getObjectByID(c.mark); return a ? game.summoning.getMarkCount(a) : 0 } }
+  switch (c.t) { case 'xp': return skill(c.skill).xp; case 'item': return st.get(c.item) || 0; case 'gp': return funds(st); case 'mastery': return mastery(c.skill, c.action); case 'marks': { const a = game.summoning.actions.getObjectByID(c.mark); return a ? game.summoning.getMarkCount(a) : 0 } case 'pool': return unpaid(c.skill) }
   return 0
 }
 /* {done, part 0..1, now, goal} */
@@ -126,7 +129,7 @@ export function progress(b, base, st = stock()) {
   }
   const c = b.cond
   if (c.t === 'time') { const x = skill(b.skill).xp - base.xp; return { done: x >= b.xp * 0.999, part: Math.max(0, Math.min(1, b.xp > 0 ? x / b.xp : 1)), now: x, goal: b.xp } }
-  if (c.t === 'pool') { const k = skill(c.skill); let r = 0; for (const [id, sk] of meta.mids) if (sk === c.skill) r += Math.max(0, xpFor(99) - mastery(sk, id)); const p = k.getMasteryPoolXP(game.realms.getObjectByID(REALM)); return { done: r <= p, part: r > 0 ? Math.min(1, p / r) : 1, now: p, goal: r } }
+  if (c.t === 'pool') { const v = value(b, st), goal = Math.max(c.rest || 0, 0.5), done = v <= goal; return { done, part: done ? 1 : Math.max(0, Math.min(1, (base.cond - v) / Math.max(1e-9, base.cond - goal))), now: v, goal } }
   const v = value(b, st), goal = c.t === 'xp' || c.t === 'mastery' ? c.xp - 0.01 : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
 }
 /* the block cannot be finished any more: too little GP for the purchase, or the materials are used up before the condition is met (less luck than on average) */

@@ -24,7 +24,7 @@ export async function setup(ctx) {
   }
   const load = () => {
     let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.mark = d && d.mark || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
-    if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.plan = d.plan; S.done = d.done || 0; S.auto = !!d.auto } return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
+    if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.plan = d.plan; if (S.plan) G.setWant(S.plan.masteries); S.done = d.done || 0; S.auto = !!d.auto } return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
   }
 
   /* ---- background thread */
@@ -56,7 +56,7 @@ export async function setup(ctx) {
     if (m.type === 'plan') {
       if (!S.first) S.first = m.seconds
       const same = S.plan && S.plan.id === m.id, cur = S.plan && S.plan.blocks[S.plan.ptr], old = S.plan
-      S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
+      G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
       S.info = { ...S.info, stage: m.stage, elapsed: m.elapsed }; if (m.stage === 'done') S.state = 'ready'
       const b0 = m.blocks[0]; if (b0) { S.plan.base = G.baseline(b0); if (b0.skill && S.from) S.plan.base.xp = S.from[b0.skill] ?? S.plan.base.xp } advance(false)
       // the block that is running stays: a slightly better plan with another block (below 2 %) waits until it is finished and is then compared again

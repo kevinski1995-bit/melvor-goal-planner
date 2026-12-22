@@ -25,7 +25,7 @@ export function createUI({ S, G, X, act, showBar }) {
   const cond = (b) => {
     const c = b.cond; if (!c) return b.gp >= 1 ? `${num(b.gp)} GP` : ''; switch (c.t) {
       case 'xp': return t('c_xp', { s: G.skill(c.skill).name, n: c.level }); case 'item': return t(c.item.startsWith('cleared:') ? 'c_clear' : 'c_item', { n: num(c.qty), s: itemName(c.item) }); case 'gp': return t('c_gp', { n: num(c.qty) }); case 'mastery': return t('c_mastery', { n: c.level })
-      case 'marks': return t('c_marks', { n: num(c.qty), s: (game.summoning.actions.getObjectByID(c.mark) || { name: c.mark.split(':').pop() }).name }); case 'pool': return t('c_pool')
+      case 'marks': return t('c_marks', { n: num(c.qty), s: (game.summoning.actions.getObjectByID(c.mark) || { name: c.mark.split(':').pop() }).name }); case 'pool': return c.rest >= 1 ? t('c_rest', { n: num(Math.round(c.rest)), s: G.skill(c.skill).name }) : t('c_pool')
     } return t('c_time', { x: dur(b.dt) })
   }
   const itemName = (id) => id === 'currency:SlayerCoins' ? game.slayerCoins.name : id.startsWith('cleared:') ? G.dungeon(id.slice(8)).name : id.startsWith('tasks:') ? 'Slayer Tasks' : (G.item(id) || G.bought(id) || { name: id.split(':').pop() }).name
