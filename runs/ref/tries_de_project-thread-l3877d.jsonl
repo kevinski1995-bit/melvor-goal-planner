@@ -82,3 +82,8 @@
 {"t":1797972856441,"g":"r_combat","way":"chain","start":5314798.30461031,"end":3884165.963213634,"before":3392279.2016257574,"better":false,"blocks":291,"secs":339.511}
 {"t":1797972991656,"g":"p_mine_rune","way":"join","from":"mine99>rune99","start":821926.8514819737,"end":821298.4907016164,"before":776562.3232256473,"better":false,"blocks":46,"secs":169.729}
 {"t":1797972992392,"g":"p_def_hp","way":"after","from":"astro80","start":3444641.2241270617,"end":2845618.0768466513,"before":1710924.808382491,"better":false,"blocks":154,"secs":172.95}
+{"t":1797973026493,"g":"p_str_def","way":"old","start":1256148.0351488122,"end":1251186.107087141,"before":1256148.0351488122,"better":false,"blocks":149,"secs":169.843}
+{"t":1797973148334,"g":"r_combat","way":"join","from":"p_pray_slay>p_def_hp>p_range_magic>p_att_str","start":5458981.470293654,"end":4360141.583148906,"before":3392279.2016257574,"better":false,"blocks":296,"secs":339.26}
+{"t":1797973166258,"g":"p_mine_rune","way":"over","from":"r_runes","start":1011634.378590178,"end":772909.5043098693,"before":776562.3232256473,"better":true,"blocks":70,"secs":173.689}
+{"t":1797973197479,"g":"p_def_hp","way":"old","start":1686095.413311975,"end":1657279.1278151765,"before":1686095.413311975,"better":true,"blocks":113,"secs":170.756}
+{"t":1797973232278,"g":"t_four","way":"base","from":"range99","start":2657269.8103247117,"end":2586777.0918246936,"before":2535264.721104455,"better":false,"blocks":272,"secs":240.112}
