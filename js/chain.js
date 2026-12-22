@@ -13,7 +13,7 @@ class Chain {
   piece(st, part, secs, seed, limit = Infinity) {      // best plan for one part from state st: [genes, end state, seconds]
     const g = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [], ...part }; const Q = new Search(this.T, g, seed, st); if (Q.done(st)) return [[], st, 0]
     for (const [i, q] of this.goal.items) Q.keep[i] = Math.max(q, Q.keep[i]); let p = Q.race(secs, 1500, 12); if (!p) return null; const e = p.snap.at(-1)[1]
-    const u = g.xp.length ? ['xp', g.xp[0][0], g.xp[0][1]] : null; return [p.genes.map(x => x.k === 'do' && x.u[0] === 'goal' && u ? { ...x, u } : x), Q.copy(e), p.T]
+    const u = g.xp.length ? ['xp', g.xp[0][0], g.xp[0][1]] : null; const n = p.genes.length - 1; return [p.genes.map((x, k) => x.k === 'do' && (x.u[0] === 'goal' || k === n) && u ? { ...x, u } : x), Q.copy(e), p.T]      // the last block stops as soon as the part is done, whatever it was meant for
   }
   /* the cheapest next step first: every skill waits with its next level, the one that costs least time from here is done (costs only fall while others are done,
      so a price from earlier is a good guess and only the cheapest one has to be looked at again) */

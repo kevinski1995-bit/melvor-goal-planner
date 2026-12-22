@@ -29,6 +29,7 @@ class Window extends Early {
       const E = { items: new Map(), xp: [] }; for (const [i, l] of it) { const s = v('stock:' + T.items[i], k), o = stock.get(i); row([...l, [s, -1], ...(o === undefined ? [] : [[o, 1]])], o === undefined ? -(st0.items[i] || 0) : 0, o === undefined ? -(st0.items[i] || 0) : 0); stock.set(i, s) }
       for (const [n, l] of [['gp', gp], ['hp', hp]]) { const s = v('stock:' + n, k), c = n === 'gp' ? -(st0.gp || 0) * GP : 0; row([...l, [s, -1], ...(k ? [[G[n], 1]] : [])], k ? 0 : c, k ? 0 : c); G[n] = s }
       xs.forEach((l, s) => { const m = this.X(99) + 1, j = v('xp:' + T.skills[s], k); row([...l.map(([a, q]) => [a, q / m]), [j, -1], ...(k ? [[X[s], 1]] : [])], k ? 0 : -st0.xp[s] / m, k ? 0 : -st0.xp[s] / m); X[s] = j; for (const [id, z] of gate) { const [q, x] = id.split(':').map(Number); if (q === s) row([...z.map(([a, t]) => [a, t / d]), [j, -m / (x - 1)]], null, 0) } })
+      for (const [s] of goal.xp) row([[X[s], 1]], null, w.xp[s] / (this.X(99) + 1) * (1 + 1e-6), 'cap')      // never more than early.js allows
       ends.push({ items: goal.items.map(([i, q]) => [stock.get(i) ?? -1, q]), xp: goal.xp.map(([s, x]) => [X[s], x / (this.X(99) + 1)]), gp: goal.gp ? [G.gp, goal.gp * GP] : null })
     })
     // mastery over the whole plan: own experience and a share of the pool, which can be spent only once
