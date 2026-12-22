@@ -85,14 +85,27 @@ const rotate = (P, p, secs, found = () => { }) => {
   }
   return { p, stat }
 }
-module.exports = { rotate, steady, spread, invest, loosen, equip }
+/* blocks that gather more than is ever used, since what they were made for has become shorter: the smallest stock from there on is what was too much */
+const trim = (P, p, secs, found = () => { }) => {
+  const end = Date.now() + secs * 1000, T = P.T, stat = { tried: 0, ok: 0, from: p.T }, done = new Set()
+  while (Date.now() < end) {
+    let b = null; p.genes.forEach((x, k) => {
+      if (x.k !== 'do' || x.u[0] !== 'have' || done.has(x)) return; const i = x.u[1], t = p.snap[k + 1][0] - p.snap[k][0], q = p.snap[k + 1][1].items[i], q0 = p.snap[k][1].items[i]; if (t < 600 || !(q > q0)) return
+      let low = Infinity; for (let j = k + 1; j < p.snap.length; j++) low = Math.min(low, p.snap[j][1].items[i]); const f = Math.min(1, (low - (P.goal.keep?.[i] || (P.keep?.[i] > 0 ? 1 : 0))) / (q - q0)); if (f > 0.01 && (!b || f * t > b[0])) b = [f * t, k, x, q - f * (q - q0)]
+    }); if (!b) break; const [w, k, x, q1] = b, y = { ...x, u: ['have', x.u[1], q1 * (1 + 1e-9)] }; done.add(x); let q = null, ok = false, top = p.T; for (const f of w > 36000 ? [1, 0.6, 0.3] : [1]) { const v = P.clone(p); v.genes[k] = f < 1 ? { ...x, u: ['have', x.u[1], q1 + (p.snap[k + 1][1].items[x.u[1]] - q1) * (1 - f)] } : y; stat.tried++; const o = P.repair(v, top, k, w > 36000 ? 400 : 40); if (o || !q) q = v; if (o) { ok = true; top = v.T } }
+    if (process.env.LOG) console.log('trim', k, x.a, T.items[x.u[1]], (w / 3600).toFixed(1), 'h too much', ok ? ((q.T - p.T) / 3600).toFixed(1) + ' h' : q.why?.kind); if (ok && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p) }
+  }
+  return { p, stat }
+}
+module.exports = { trim, rotate, steady, spread, invest, loosen, equip }
 if (require.main === module) {
   const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))
   P.start_ = P.root(); if (!P.repair(p, Infinity, 0, 60)) { console.log(g, 'not playable'); process.exit(1) }
-  p = loosen(P, p); const v = process.env.INVEST === '0' ? { p, stat: { list: [], tried: 0 } } : invest(P, p, secs / 2), o = rotate(P, v.p, secs / 4), e = process.env.EQUIP ? equip(P, o.p, secs / 4) : { p: o.p, stat: { list: [] } }, r = spread(P, e.p, secs / 2), q = P.plan(r.p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log(g, 'not repeatable'); process.exit(1) }
+  p = loosen(P, p); const v = process.env.INVEST === '0' ? { p, stat: { list: [], tried: 0 } } : invest(P, p, secs / 2), c = trim(P, v.p, secs / 4), o = rotate(P, c.p, secs / 4), e = process.env.EQUIP ? equip(P, o.p, secs / 4) : { p: o.p, stat: { list: [] } }, r = spread(P, e.p, secs / 2), q = P.plan(r.p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log(g, 'not repeatable'); process.exit(1) }
   const now = load(), m = modelOf(T.goals[g]), t = f + '.tmp' + process.pid; if ((now.model !== m || q.T < now.seconds - 1e-6)) { fs.writeFileSync(t, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), by: 'js', model: m, time: new Date().toISOString() })); fs.renameSync(t, f) }
   if (e.stat.list.length) console.log('   equipment', e.stat.list.join(', '), 'of', e.stat.tried)
+  if (c.stat.ok) console.log('   less gathered', ((c.stat.from - c.p.T) / 3600).toFixed(1), 'h')
   if (o.stat.ok) console.log('   obstacles', o.stat.ok, 'of', o.stat.tried)
   if (v.stat.list.length) console.log('  ', v.stat.list.join(', '), 'of', v.stat.tried)
   console.log(new Date().toISOString().slice(11, 19), 'spread', g, `${(p.T / 3600).toFixed(1)} -> ${(r.stat.from / 3600).toFixed(1)} -> ${(q.T / 3600).toFixed(1)} h, ${r.stat.ok} of ${r.stat.tried} changes`, Object.entries(r.stat).filter(z => z[1].length).map(z => `${z[0]} ${z[1][0]}x ${z[1][1].toFixed(1)} h`).join(', '))

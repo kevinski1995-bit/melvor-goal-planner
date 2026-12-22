@@ -31,7 +31,7 @@ if (process.argv[2] === 'worker') {
       else {
         const save = (chk, now) => { if (now && now.model === MODEL && chk.T >= now.seconds - 1e-6) return false; fs.writeFileSync(file(g) + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), by: 'js', model: MODEL, time: new Date().toISOString() })); for (let n = 0; ; n++) try { fs.renameSync(file(g) + '.tmp' + process.pid, file(g)); break } catch (e) { if (n > 20) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200) }; return true }
         if (p.T > 2e5 && seed % 3) {      // upgrades that pay over the whole plan; which masteries are trained and which ones the pool pays for
-          const { spread, invest, loosen, rotate } = require('./spread.js'), m = T.goals[g].mxp.length > 3, n = Math.max(m ? 60 : 20, secs); let q = invest(P, loosen(P, p), n / 2).p; if (m) q = spread(P, seed % 2 ? rotate(P, q, n / 2).p : q, n).p
+          const { spread, invest, loosen, rotate, trim } = require('./spread.js'), m = T.goals[g].mxp.length > 3, n = Math.max(m ? 60 : 20, secs); let q = invest(P, loosen(P, p), n / 2).p; q = trim(P, q, n / 2).p; if (m) q = spread(P, seed % 2 ? rotate(P, q, n / 2).p : q, n).p
           const f = P.plan(q.genes.slice()); if (P.repair(f, Infinity, 0, 60) && P.score(f) < P.score(p)) { r.spread = [p.T, f.T].map(t => (t / 3600).toFixed(2)); p = f; save(f, load(g)) }
         }
         if (p.genes.length > 100) {        // long plans: stretch by stretch, together with the other workers
