@@ -39,3 +39,10 @@
 {"t":1797971440541,"g":"p_hp_slay","way":"join","from":"slay99>hp99","start":1974770.9927898045,"end":1897147.6262973263,"better":true,"blocks":166,"secs":170.039}
 {"t":1797971440726,"g":"p_thiev_summ","way":"after","from":"pray80","start":3452300.000272835,"end":2818911.1385147623,"better":true,"blocks":327,"secs":169.904}
 {"t":1797971478980,"g":"r_shoot","way":"join","from":"range99>hp99>magic99","start":4219877.599627891,"end":3627238.4696050887,"before":3053069.051564043,"better":false,"blocks":232,"secs":208.281}
+{"t":1797971683041,"g":"p_str_hp","way":"join","from":"hp99>str99","start":1757593.2317132559,"end":1710872.9751183123,"better":true,"blocks":111,"secs":172.09}
+{"t":1797971718856,"g":"r_metal","way":"join","from":"craft99>smith99>mine99","start":1635922.6382864648,"end":1526482.7697882587,"before":1389810.5534899891,"better":false,"blocks":135,"secs":207.658}
+{"t":1797971719084,"g":"r_shoot","way":"join","from":"p_range_magic>hp99","start":4232555.573296184,"end":3688048.8371438934,"before":2988846.223289035,"better":false,"blocks":284,"secs":208.108}
+{"t":1797971839348,"g":"smith99","way":"old","start":965030.0361561312,"end":965030.0361561312,"before":965030.0361561312,"better":false,"blocks":39,"secs":120.012}
+{"t":1797971853549,"g":"p_mine_smith","way":"join","from":"smith99>mine99","start":1248318.9617581465,"end":1239838.6590120513,"better":true,"blocks":123,"secs":169.817}
+{"t":1797971853965,"g":"r_wood","way":"over","fail":"no start","secs":0.006}
+{"t":1797971889822,"g":"p_str_hp","way":"after","from":"fire90","start":2311701.260651499,"end":2047380.746726821,"before":1710872.9751183123,"better":false,"blocks":164,"secs":170.568}
