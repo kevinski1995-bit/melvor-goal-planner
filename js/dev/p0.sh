@@ -1,1 +1,0 @@
-g=$1; cd /tmp; t=$(date +%s); DIAG=1 PAID=${P:-0} timeout 1500 node --max-old-space-size=3500 /home/user/gpd/js/window.js $g /tmp/p0_$g.json 1e9 && python3 p0.py $g | tail -1 | cut -c1-90; python3 sk.py $g | head -40; echo $(($(date +%s)-t)) s

@@ -1,0 +1,38 @@
+'use strict'
+/* Mechanics the export from the Python catalogue leaves out, added to js/tables.json (MODEL 11):  node extend.js <folder with melvorDemo.json and melvorFull.json>
+   Run it after engine/export_tables.py. Doing it twice changes nothing.
+   - Multi-Tree (shop, 1'000'000 GP): two trees at once, as actions of their own with the key "tree&tree" (woodcutting.js: the longer interval counts, the faster tree gives proportionally more)
+   - Runecrafting pool 25 %: +150 % base experience for runes (a.rune)
+   - bonfires: +5 to +45 % base experience for 10 logs each, free with a Controlled Heat Potion (combo.bf: 1 = own logs, 2 = best logs, 3 = free with the potion, always the best one of the level)
+   - Elemental Potion for Runecrafting, Performance Enhancing Potion and general equipment for Agility */
+const fs = require('fs'), path = require('path'), FILE = path.join(__dirname, 'tables.json')
+const data = dir => { const D = {}; for (const f of ['melvorDemo.json', 'melvorFull.json']) { const d = JSON.parse(fs.readFileSync(path.join(dir, f))); for (const [k, v] of Object.entries(d.data)) if (Array.isArray(v)) (D[k] ||= []).push(...v.map(x => typeof x === 'object' ? { ...x, ns: d.namespace } : x)) } return D }
+/* upgrades that need a cleared dungeon: -15 % interval in nine skills for 50'000'000 GP each (MODEL 12) */
+const cleared = (T, D) => {
+  for (const p of D.shopPurchases) for (const u of p.purchaseRequirements || []) if (u.type === 'DungeonCompletion' && p.contains.modifiers?.skillInterval) { const b = T.boosts.find(b => b.key === `shop:${p.ns}:${p.id}`), i = T.items.indexOf('cleared:' + u.dungeonID); if (b && i >= 0 && !b.ok) { b.ok = 1; b.reqs.push([2, i, u.count]) } }
+}
+const extend = (T, D) => {
+  cleared(T, D); if (T.ext) return T; const S = n => T.skills.indexOf('melvorD:' + n), WC = S('Woodcutting'), FM = S('Firemaking'), RC = S('Runecrafting'), AG = S('Agility'), I = id => T.items.indexOf(id), X = L => T.xpt[L - 1], item = new Map(D.items.map(i => [i.ns + ':' + i.id, i])), skill = n => D.skillData.filter(z => z.skillID === 'melvorD:' + n).map(z => z.data)
+  const pot = name => [1, 2, 3, 4].map(n => ['I', 'II', 'III', 'IV'][n - 1]).map(n => { const id = [...item.keys()].find(k => k.endsWith(`:${name}_Potion_${n}`)); return { id, n: `${name}_Potion_${n}`, i: I(id), ch: item.get(id).charges, d: item.get(id) } }).filter(z => z.i >= 0)
+  // two trees
+  const g = T.boosts.findIndex(b => b.key === 'shop:melvorD:Multi_Tree'), W = T.acts.map((a, n) => [a, n]).filter(z => z[0].skill === WC && z[0].kind === 'gather'); T.multi = g
+  for (let x = 0; x < W.length; x++) for (let y = x + 1; y < W.length; y++) { const [a, n] = W[x], [b, m] = W[y], key = a.id + '&' + b.id; T.tiers[key] = [T.acts.length]; T.pname[key] = `${a.name} + ${b.name}`; T.acts.push({ key, id: key, name: `${a.name} + ${b.name}`, skill: WC, kind: 'gather', level: Math.max(a.level, b.level), reqs: [...(a.level > b.level ? a : b).reqs, [4, g, 1]], ms: Math.max(a.ms, b.ms), mint: 0, xp: a.xp + b.xp, gp: 0, m: a.m, inp: [], out: [...a.out, ...b.out], pair: [n, m] }) }
+  // runes
+  for (const a of T.acts) if (a.skill === RC && /_Rune$/.test(a.id)) a.rune = 1
+  T.elem = ['Air', 'Water', 'Earth', 'Fire'].map(n => I(`melvorD:${n}_Rune`)); const EP = pot('Elemental'); for (const a of T.acts) if (a.rune) { const base = a.combos.filter(c => !c.pot); for (const p of EP) for (const c of base) a.combos.push({ ...c, name: p.n + c.name, mods: [...c.mods, ['elementalRuneChance', p.d.modifiers.elementalRuneChance], ['elementalRuneQuantity', p.d.modifiers.elementalRuneQuantity || 1]], pot: [p.i, p.ch] }) }
+  // bonfires
+  const logs = skill('Firemaking').flatMap(d => d.logs || []).filter(l => l.baseBonfireInterval).sort((a, b) => a.level - b.level); T.bonfire = logs.map(l => [I(l.logID), l.level, l.baseBonfireInterval, l.bonfireXPBonus, l.bonfireCost || 10]); const HP = pot('Controlled_Heat')
+  for (const a of T.acts) if (a.skill === FM) { a.bf = T.bonfire.findIndex(z => z[0] === a.log); const base = a.combos.slice(); for (const c of base) { a.combos.push({ ...c, name: c.name + '+Bonfire', bf: 1 }, { ...c, name: c.name + '+Best_Bonfire', bf: 2 }); if (!c.pot) for (const p of HP) a.combos.push({ ...c, name: p.n + c.name, bf: 3, pot: [p.i, p.ch] }) } }
+  // agility: potion and the equipment that counts for every skill
+  T.agipot = pot('Performance_Enhancing').map(p => ({ name: p.n, reqs: [], tabs: [], mods: p.d.modifiers.skillInterval.filter(z => z.skillID === 'melvorD:Agility').map(z => ['skillInterval', z.value]), use: [], cons: [], pot: [p.i, p.ch] }))
+  const ALL = new Set(['skillXP', 'nonCombatSkillXP', 'masteryXP', 'skillInterval']), seen = new Map(); for (const a of T.acts) for (const q of a.gear || []) if (!seen.has(q[0])) seen.set(q[0], q)
+  T.agigear = []; for (const [i, q] of seen) { const m = item.get(T.items[i])?.modifiers || {}, l = []; for (const [k, v] of Object.entries(m)) if (ALL.has(k)) for (const z of Array.isArray(v) ? v : [v]) { if (typeof z === 'number') l.push([k, z]); else if (!z.skillID && !z.actionID || z.skillID === 'melvorD:Agility') l.push([k, z.value]) } if (l.some(z => z[0] === 'skillInterval' ? z[1] < 0 : z[1] > 0)) T.agigear.push([i, q[1], l, q[3]]) }
+  T.ext = 1; return T
+}
+/* what two trees share is not stored twice */
+const link = T => { if (!T.ext || T.linked) return T; for (const a of T.acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'side', 'fams', 'gear', 'combos', 'sets']) if (x[k]) a[k] = x[k]; a.two = [x, y] } Object.defineProperty(T, 'linked', { value: true, enumerable: false }); return T }
+module.exports = { extend, link }
+if (require.main === module) {
+  const T = JSON.parse(fs.readFileSync(FILE)), n = T.acts.length; extend(T, data(process.argv[2])); console.log(T.acts.length - n, 'pairs of trees,', T.acts.filter(a => a.rune).length, 'runes,', T.bonfire.length, 'bonfires,', T.agipot.map(p => p.name + ' ' + JSON.stringify(p.mods)).join(' '), '| agility gear', T.agigear.map(q => T.items[q[0]].split(':')[1] + ' ' + q[1] + ' ' + q[2].map(z => z.join(' ')).join(',')).join('; '))
+  const s = JSON.stringify(T); fs.writeFileSync(FILE + '.tmp', s); fs.renameSync(FILE + '.tmp', FILE); fs.writeFileSync(FILE + '.gz', require('zlib').gzipSync(s, { level: 9 })); console.log((s.length / 1e6).toFixed(1), 'MB')
+}
