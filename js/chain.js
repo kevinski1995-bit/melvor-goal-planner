@@ -1,7 +1,7 @@
 'use strict'
 /* Plans for goals with many parts: one part after the other, each searched from the state that the parts before it have reached, then everything together.
    node chain.js goal [seconds per part] [seed] [seconds for the whole plan]      the result goes to runs/plans if it is better */
-const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { MODEL } = require('./core.js')
+const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js')
 /* one part of a large goal: what it brings for the other parts (experience in their skills, money) counts at the price it has there */
 class Part extends Search {
   credit(p) { const w = this.worth_, e = p.snap[p.genes.length]?.[1], b = this.start_; if (!w || !e) return 0; let c = 0; for (const [s, x, y] of w.xp) if (b.xp[s] < x) c += y * (Math.min(e.xp[s], x) - b.xp[s]); if (w.gp) c += w.gp * Math.max(0, this.funds(e) - this.f0); return Math.min(c, 0.5 * p.T) }      // never a reason to do more than the part needs
@@ -76,7 +76,7 @@ class Chain {
   }
   /* many workers on one plan: whoever finds a better stretch stores the plan at once, the others put their own finds into it. read() -> genes if the stored plan has changed since the last read, write(plan) -> stored? (only if better and nothing has changed) */
   together(p, secs, read, write) {
-    const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u]); let mine = []
+    const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u, g.m]); let mine = []
     for (; ;) {
       const l = read(); if (l) {
         let q = P.plan(l); if (P.repair(q, Infinity, 0, 60)) {
@@ -119,5 +119,5 @@ if (require.main === module) {
   const P = C.S; let p = P.plan(genes); if (!P.repair(p, Infinity, 0, 3000)) { console.log('whole plan', P.why || p.why); process.exit() } console.log('whole', (p.T / 3600).toFixed(1), 'h', p.genes.length, 'blocks')
   if (+process.env.IMPROVE) p = C.improve(p, +process.env.IMPROVE, +process.env.LOG || 1); if (+process.argv[5]) p = P.anneal(p, +process.argv[5], 0.003, 20); const q = P.plan(p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log('check', q.why); process.exit() }
   const file = path.join(__dirname, '../runs/plans', g + '.json'); let old = null; try { old = JSON.parse(fs.readFileSync(file)) } catch { } console.log(g, (q.T / 3600).toFixed(1), 'h', q.genes.length, 'blocks, stored', old && (old.seconds / 3600).toFixed(1))
-  if (!old || q.T < old.seconds - 1e-6) { fs.writeFileSync(file + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => V.to(x)), events: V.events(P, q), by: 'js', model: MODEL, time: new Date().toISOString() })); fs.renameSync(file + '.tmp' + process.pid, file); console.log('stored') }
+  if (!old || q.T < old.seconds - 1e-6) { fs.writeFileSync(file + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => V.to(x)), events: V.events(P, q), by: 'js', model: modelOf(T.goals[g]), time: new Date().toISOString() })); fs.renameSync(file + '.tmp' + process.pid, file); console.log('stored') }
 }
