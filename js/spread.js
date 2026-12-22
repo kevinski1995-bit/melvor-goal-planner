@@ -70,14 +70,30 @@ const steady = (P, p) => {
   const five = [P.ATT, P.STR, P.DEF, P.RNG, P.MAG], g = p.genes.map((x, k) => { if (x.k !== 'do' || x.u[0] !== 'sec' || x.u[1] || x.a === 'AGI' || P.act(x.a).kind !== 'combat') return x; const a = p.snap[k][1].xp, b = p.snap[k + 1][1].xp, s = five.reduce((m, i) => b[i] - a[i] > b[m] - a[m] ? i : m, five[0]); return b[s] - a[s] > 1 && b[s] < X99 * 1.0001 ? { ...x, u: ['xp', s, b[s]] } : x })
   const q = P.plan(g); return P.repair(q, p.T * 1.002, 0, 60) ? q : p
 }
-module.exports = { steady, spread, invest, loosen, equip }
+/* Agility: only the obstacles that stand earn mastery themselves, and none once it is at 99, so a finished one should make room for another one that is still open */
+const rotate = (P, p, secs, found = () => { }) => {
+  const end = Date.now() + secs * 1000, T = P.T, R = P.rng, A = P.AGI, stat = { tried: 0, ok: 0, from: p.T }, dull = new Map(), mark = T.boosts.map(b => b.kind === 'agility' && b.group.startsWith('agi/') ? T.mids.indexOf(b.key.slice(4)) : -1), slot = g => +T.boosts[g].group.slice(4)
+  { const q = P.plan(p.genes.map((x, k) => { if (x.k !== 'do' || x.a !== 'AGI' || x.u[0] !== 'sec' || p.snap[k + 1][0] - p.snap[k][0] < 1e4) return x; const s = p.snap[k + 1][1]; return { ...x, u: ['pool', A, Math.max(0, P.unmastered(s, A) - s.pool[A])] } })); if (P.repair(q, p.T * 1.003, 0, 60)) p = q }
+  let priced = null
+  while (Date.now() < end) {
+    const L = []; p.genes.forEach((x, k) => { if (x.k === 'do' && x.a === 'AGI') { const t = p.snap[k + 1][0] - p.snap[k][0]; if (t > 3600) L.push([k, t]) } }); if (!L.length) break
+    let w = R.next() * L.reduce((s, z) => s + z[1], 0), z = L[0]; for (z of L) if ((w -= z[1]) < 0) break; const [k] = z, a = p.snap[k][1], b = p.snap[k + 1][1]; if (priced !== p.genes[k]) { P.estimate(a); priced = p.genes[k] }
+    const c = []; mark.forEach((m, g) => { if (m < 0 || !a.own[g]) return; const full = a.mxp[m] >= X99 - 1; for (const h of T.obst[slot(g)] || []) if (h !== g && T.boosts[h].ok && !P.noBuy?.[h] && a.mxp[mark[h]] < X99 - 1) { const id = g + '>' + h + (full ? '' : '.'), n = dull.get(id) || 0, pr = P.price(h); if (pr < 1e6) c.push([(b.mxp[m] >= X99 - 1 ? 1 : 0.2) / (1 + n * 3) / (3e4 + pr), g, h, m, full, id]) } }); if (!c.length) { p.genes.length && dull.size > 500 && dull.clear(); if (L.length < 2) break; continue }
+    let u = R.next() * c.reduce((s, x) => s + x[0], 0), t = c[0]; for (t of c) if ((u -= t[0]) < 0) break; const [, g, h, m, full, id] = t, q = P.clone(p); q.genes.splice(k, 0, ...(full ? [] : [{ k: 'do', a: 'AGI', c: 0, u: ['mxp', m, X99] }]), { k: 'buy', g: h }); stat.tried++
+    const ok = P.repair(q, p.T * 1.02, k, 60); if (process.env.LOG) console.log('rotate', k, T.boosts[g].key, '->', T.boosts[h].key, full ? '' : 'at 99', 'price', (P.price(h) / 3600).toFixed(1), ok ? ((q.T - p.T) / 3600).toFixed(1) + ' h' : q.why?.kind); dull.set(id, (dull.get(id) || 0) + 1)
+    if (ok && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p) }
+  }
+  return { p, stat }
+}
+module.exports = { rotate, steady, spread, invest, loosen, equip }
 if (require.main === module) {
   const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))
   P.start_ = P.root(); if (!P.repair(p, Infinity, 0, 60)) { console.log(g, 'not playable'); process.exit(1) }
-  p = loosen(P, p); const v = process.env.INVEST === '0' ? { p, stat: { list: [], tried: 0 } } : invest(P, p, secs / 2), e = process.env.EQUIP ? equip(P, v.p, secs / 4) : { p: v.p, stat: { list: [] } }, r = spread(P, e.p, secs / 2), q = P.plan(r.p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log(g, 'not repeatable'); process.exit(1) }
+  p = loosen(P, p); const v = process.env.INVEST === '0' ? { p, stat: { list: [], tried: 0 } } : invest(P, p, secs / 2), o = rotate(P, v.p, secs / 4), e = process.env.EQUIP ? equip(P, o.p, secs / 4) : { p: o.p, stat: { list: [] } }, r = spread(P, e.p, secs / 2), q = P.plan(r.p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log(g, 'not repeatable'); process.exit(1) }
   const now = load(), m = modelOf(T.goals[g]), t = f + '.tmp' + process.pid; if ((now.model !== m || q.T < now.seconds - 1e-6)) { fs.writeFileSync(t, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), by: 'js', model: m, time: new Date().toISOString() })); fs.renameSync(t, f) }
   if (e.stat.list.length) console.log('   equipment', e.stat.list.join(', '), 'of', e.stat.tried)
+  if (o.stat.ok) console.log('   obstacles', o.stat.ok, 'of', o.stat.tried)
   if (v.stat.list.length) console.log('  ', v.stat.list.join(', '), 'of', v.stat.tried)
   console.log(new Date().toISOString().slice(11, 19), 'spread', g, `${(p.T / 3600).toFixed(1)} -> ${(r.stat.from / 3600).toFixed(1)} -> ${(q.T / 3600).toFixed(1)} h, ${r.stat.ok} of ${r.stat.tried} changes`, Object.entries(r.stat).filter(z => z[1].length).map(z => `${z[0]} ${z[1][0]}x ${z[1][1].toFixed(1)} h`).join(', '))
 }
