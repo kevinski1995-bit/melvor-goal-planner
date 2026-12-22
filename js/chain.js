@@ -55,18 +55,31 @@ class Chain {
     const w = P.clone(p); w.genes.splice(i, len, ...new_); if (!P.repair(w, p.T - 1, i, 12)) { if (log > 1) console.log('    stretch', i, len, (D / 3600).toFixed(1), (q.T / 3600).toFixed(1), 'rest', w.why?.kind, this.T.items[w.why?.what] || ''); return p }
     if (log) console.log(`    stretch ${i}+${len} ${(D / 3600).toFixed(1)} -> ${(q.T / 3600).toFixed(1)} h   plan ${(w.T / 3600).toFixed(1)}`); if (P.score(w) < P.score(p)) { this.swap = [G.slice(i, j), new_]; return w } return p
   }
+  /* single changes tried on the whole plan, only gains are kept: leave a block out, cut it short, or any move of the search. In long plans much is left over from earlier versions of the later parts. Returns [plan, changes made] */
+  whole(p, secs, share = 0.6, log = 0) {
+    const P = this.S, R = P.rng, t0 = Date.now(), done = []; let n = 0
+    while (Date.now() - t0 < secs * 1000) {
+      n++; let q, from, m = 'out'; if (R.next() < share) {
+        const k = R.next() < 0.7 ? R.int(p.genes.length) : P.byTime(p), x = p.genes[k], D = p.snap[k + 1][0] - p.snap[k][0]; q = P.clone(p); from = k; if (x.k === 'do' && D > 1800 && R.next() < 0.4) { q.genes[k] = { ...x, u: ['sec', 0, D * R.of([0.3, 0.5, 0.8, 0.9])] }; m = 'short' } else q.genes.splice(k, 1)
+      } else { const z = P.mutate(p); if (!z) continue; [m, q, from] = z }
+      const A = p.genes, B = q.genes.slice(); if (!P.repair(q, p.T - 1, Math.min(from, q.snap.length - 1), m === 'ruin' || m === 'style' ? 40 : 15)) continue; const g = P.clean(q); if (g.length < q.genes.length) { const r = P.plan(g); if (P.repair(r, p.T - 1, 0, 5) && P.score(r) <= P.score(q)) q = r } if (!(P.score(q) < P.score(p) - 1e-6)) continue
+      let i = 0, a = A.length, b = B.length; while (i < a && i < b && A[i] === B[i]) i++; while (a > i && b > i && A[a - 1] === B[b - 1]) { a--; b-- } if (i === a) { if (a < A.length) { a++; b++ } else if (i) i-- } if (a - i < 60) done.push([A.slice(i, a), B.slice(i, b)])
+      if (log) console.log(`   ${((Date.now() - t0) / 1000).toFixed(0)} s ${m} ${((p.T - q.T) / 3600).toFixed(2)} -> ${(q.T / 3600).toFixed(1)}`); p = q
+    } this.S.tries += n; return [p, done]
+  }
   /* many workers on one plan: whoever finds a better stretch stores the plan at once, the others put their own finds into it. read() -> genes if the stored plan has changed since the last read, write(plan) -> stored? (only if better and nothing has changed) */
   together(p, secs, read, write) {
     const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u]); let mine = []
-    while (Date.now() - t0 < secs * 1000) {
+    for (; ;) {
       const l = read(); if (l) {
         let q = P.plan(l); if (P.repair(q, Infinity, 0, 60)) {
-          for (const [a, b] of mine) { const A = a.map(key), Q = q.genes.map(key), i = Q.findIndex((_, i) => A.every((x, n) => Q[i + n] === x)); if (i < 0) continue; const w = P.clone(q); w.genes.splice(i, a.length, ...b); if (P.repair(w, q.T - 1, i, 12) && P.score(w) < P.score(q)) q = w }
-          if (P.score(q) < P.score(p)) p = q; if (write(p)) mine = []
+          for (const [a, b] of mine) { const A = a.map(key), Q = q.genes.map(key), i = Q.findIndex((_, i) => A.every((x, n) => Q[i + n] === x)); if (i < 0) continue; const w = P.clone(q); w.genes.splice(i, a.length, ...b); if (P.repair(w, q.T - 1, i, 15) && P.score(w) < P.score(q)) q = w }
+          if (P.score(q) < P.score(p)) p = q
         }
       }
-      this.swap = null; const q = this.stretch(p, P.rng.of([2, 4, 8])); if (q !== p) { p = q; if (this.swap) mine.push(this.swap); if (write(p)) mine = [] }
-    } return p
+      if (mine.length && write(p)) mine = []; if (Date.now() - t0 > secs * 1000) return p
+      if (P.rng.next() < 0.6) { const [q, l] = this.whole(p, 6); p = q; mine.push(...l) } else { this.swap = null; const q = this.stretch(p, P.rng.of([2, 4, 8])); if (q !== p) { p = q; mine.push(this.swap) } }
+    }
   }
   /* a finished plan, part by part: one to three neighbouring parts are searched again from the state they start in, the rest is played after them */
   improve(p, secs, log = 0) {
