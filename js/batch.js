@@ -3,6 +3,7 @@
 const fs = require('fs'), path = require('path'), { fork } = require('child_process')
 const D = path.join(__dirname, '../runs/plans'), file = g => path.join(D, g + '.json')
 const load = g => { try { return JSON.parse(fs.readFileSync(file(g))) } catch { return null } }
+const near = (g, R) => { const m = /^(\D+)(\d+)$/.exec(g); if (!m) return null; const l = fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => /^(\D+)(\d+)\.json$/.exec(f)).filter(z => z && z[1] === m[1]).map(z => +z[2]).sort((a, b) => a - b), k = l.indexOf(+m[2]), c = [k - 1, k + 1].filter(i => k >= 0 ? i >= 0 && i < l.length : false).map(i => l[i]); return c.length ? m[1] + R.of(c) : null }
 if (process.argv[2] === 'worker') {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), { MODEL } = require('./core.js')
   process.on('disconnect', () => process.exit())        // the main process is gone
@@ -19,6 +20,9 @@ if (process.argv[2] === 'worker') {
         const pf = path.join(D, '../prices.json'), prices = () => { try { return JSON.parse(fs.readFileSync(pf)) } catch { return {} } }, w0 = prices()[g]      // seconds per XP of every skill in the best chain so far
         if (w0 && R.next() < 0.7) { const f = R.of([0.5, 1, 1.25]); c.prices = Object.fromEntries(Object.entries(w0.paid).map(([k, x]) => [k, x * f])) }
         const l = c.greedy(R.of([1, 2, 4]) * (last > 60 ? 1 : 0.5), tiers, R.of([0, 0.3, 0.8])); if (l) { const f = P.plan(l); if (P.repair(f, Infinity, 0, 1500)) { r.chain = f.T; const all = prices(); if (!all[g] || f.T < all[g].sum) { all[g] = { sum: f.T, paid: c.paid }; fs.writeFileSync(pf + '.tmp' + process.pid, JSON.stringify(all)); fs.renameSync(pf + '.tmp' + process.pid, pf) } r.chained = f.T; if (!p || P.score(f) < P.score(p)) p = f } }
+      }
+      const nb = !big && seed % 4 === 2 && near(g, P.rng); if (nb) {      // the plan for a neighbouring level of the same skill, made to fit
+        const { Chain } = require('./chain.js'); let q = null; try { q = P.plan(load(nb).genes.map(x => C.from(x))) } catch { } if (q && P.repair(q, p ? p.T * 1.6 : Infinity, 0, 300)) { const w = P.plan(P.clean(q)); if (P.repair(w, Infinity, 0, 20)) q = w; const c = new Chain(T, T.goals[g], seed); c.S = P; q = c.whole(q, secs * 0.6, 0.7)[0]; r.near = q.T; if (!p || P.score(q) < P.score(p)) p = q }
       }
       if (!p) r.why = P.why ? `${P.why.kind} ${T.items[P.why.what] || P.why.what}` : '?'
       else {
@@ -37,6 +41,6 @@ if (process.argv[2] === 'worker') {
   const log = s => console.log(new Date().toISOString().slice(11, 19), s)
   const bigs = process.argv[4] ? [] : ['all99', 'all99m', 'all99', 'all99m', ...all.filter(g => /^all/.test(g))]; let nb = 0      // on a big machine half of the workers stay with the large goals
   const next = w => { if (w.big && bigs.length) { const g = bigs[nb++ % bigs.length]; busy++; w.g = g; w.send({ g, secs: 300, seed: seed++ + round }); return } if (!q.length) { if (ws.some(v => v.g && !v.big)) { w.idle = true; return } if (round) { log(`round ${round - 1} finished`); if (process.argv[4]) process.exit() } q = all.slice(); log(`round ${round++}: ${q.length} goals, ${secs.toFixed(0)} s each`); if (round > 1) secs *= 1.5; for (const v of ws) if (v.idle) { v.idle = false; next(v) } } const g = q.shift(); if (!g) { w.idle = true; return } busy++; w.g = g; w.send({ g, secs: /^all/.test(g) ? secs * 6 : secs, seed: seed++ + round }) }
-  const ws = []; const mk = n => { const w = fork(__filename, ['worker'], { execArgv: ['--max-old-space-size=' + (cores >= 8 && n % 2 === 1 ? 1700 : 1000), '--max-semi-space-size=8', '--single-threaded-gc'] }); ws[n] = w; w.big = cores >= 8 && n % 2 === 1; w.on('message', r => { busy--; w.g = null; log(`${r.g.padEnd(10)} ${r.before ? (r.before / 3600).toFixed(3) : '-'} -> ${r.seconds ? (r.seconds / 3600).toFixed(3) + ' h ' + r.blocks + ' blocks ' + r.tries + (r.chain ? ` chain ${(r.chain / 3600).toFixed(1)} -> ${(r.chained / 3600).toFixed(1)}` : '') : 'FAIL ' + r.why}`); next(w) }); w.on('exit', c => { log(`worker died ${w.g} ${c}`); if (w.g) busy--; mk(n); next(ws[n]) }) }
+  const ws = []; const mk = n => { const w = fork(__filename, ['worker'], { execArgv: ['--max-old-space-size=' + (cores >= 8 && n % 2 === 1 ? 1700 : 1000), '--max-semi-space-size=8', '--single-threaded-gc'] }); ws[n] = w; w.big = cores >= 8 && n % 2 === 1; w.on('message', r => { busy--; w.g = null; log(`${r.g.padEnd(10)} ${r.before ? (r.before / 3600).toFixed(3) : '-'} -> ${r.seconds ? (r.seconds / 3600).toFixed(3) + ' h ' + r.blocks + ' blocks ' + r.tries + (r.near ? ` near ${(r.near / 3600).toFixed(1)}` : '') + (r.chain ? ` chain ${(r.chain / 3600).toFixed(1)} -> ${(r.chained / 3600).toFixed(1)}` : '') : 'FAIL ' + r.why}`); next(w) }); w.on('exit', c => { log(`worker died ${w.g} ${c}`); if (w.g) busy--; mk(n); next(ws[n]) }) }
   for (let n = 0; n < cores; n++) mk(n); ws.forEach(next)
 }
