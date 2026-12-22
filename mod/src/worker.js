@@ -76,6 +76,7 @@ const from = l => { const o = []; for (const x of l) try { o.push(C.from(x)) } c
 function show(P, pl) {
   const out = [], uses = P.uses(pl.genes), I = i => T.items[i], S = s => T.skills[s]
   pl.genes.forEach((g, k) => {
+    if (g.k === 'cut') return      // a mark for the search, nothing to do
     const [t0, s0] = pl.snap[k], [t1, s1] = pl.snap[k + 1], sells = pl.logs[k].filter(l => l[0] === 'sell' && l[2] >= 0.5).map(l => [I(l[1]), Math.ceil(l[2])]), b = { g0: k, g1: k + 1, t: t0, dt: t1 - t0, sells }
     if (g.k !== 'do') {
       const own = pl.logs[k].filter(l => l[0] === 'buy').map(l => T.boosts[l[1]].key); if (g.k === 'buy') { if (!own.length) return; Object.assign(b, { k: 'buy', own, gp: own.reduce((s, x) => s + T.boosts[ix.boost.get(x)].gp, 0) }) } else {
