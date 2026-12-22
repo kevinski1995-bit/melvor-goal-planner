@@ -13,7 +13,8 @@ class GoalSearch extends Search {
   fightsOf(S, a) { return this.T.tiers[a.key] ? super.fightsOf(S, a) : [] }      // fights that the running game does not have
   tier(st, key) { return this.T.tiers[key] ? super.tier(st, key) : NEVER }      // an action that the running game does not have
   /* food for a dungeon with a reserve: the planner knows the average damage, and a run that ends without food is lost as a whole */
-  run(...l) { const o = super.run(...l); if (o) o.need *= 1.4; return o }
+  run(...l) { const o = super.run(...l); if (o) o.need *= this.reserve; return o }
+  get reserve() { return this.spare || 1.4 }
   done(st) { for (const g of this.goal.own) if (!st.own[g]) return false; return super.done(st) }
   fix(pl, z) {
     if (z.kind === 'mxp' && !this.keys.some(k => this.T.acts[this.T.tiers[k][0]].m === z.what)) return null
@@ -25,7 +26,7 @@ class GoalSearch extends Search {
 async function init(m) {
   T = m.tables || await (await fetch(m.tablesUrl)).json(); seeds = m.seeds || (m.seedsUrl ? await (await fetch(m.seedsUrl)).json() : {}); C = new Conv(T)
   const map = l => new Map(l.map((x, n) => [x, n])); ix = { item: map(T.items), skill: map(T.skills), mast: map(T.mids), mark: map(T.marks), boost: map(T.boosts.map(b => b.key)) }
-  send({ type: 'meta', model: MODEL, items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), shopItems: T.shop.map(z => T.items[z[0]]), food: T.food.map(f => T.items[f[0]]), bones: T.bonepts.slice().sort((a, b) => b[1] - a[1]).map(z => T.items[z[0]]), chests: T.open.map(z => T.items[z[0]]), mm: Object.fromEntries(new Core(T, null).mm.map((l, s) => [T.skills[s], l && [...l]])), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
+  send({ type: 'meta', model: MODEL, items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), shopItems: T.shop.map(z => T.items[z[0]]), food: T.food.map(f => T.items[f[0]]), bones: T.bonepts.slice().sort((a, b) => b[1] - a[1]).map(z => T.items[z[0]]), chests: T.open.map(z => T.items[z[0]]), mm: Object.fromEntries(new Core(T, { items: [], xp: [], mxp: [] }).mm.map((l, s) => [T.skills[s], l && [...l]])), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
     acts: T.acts.filter(a => a.kind !== 'combat').map(a => [T.skills[a.skill], a.kind, a.id, a.level, a.xp, a.ms]), sell: T.sell, keep: T.keep, charges: T.gloves.map(g => T.items[g[0]]), xpt: T.xpt })
 }
 /* values read from the running game replace those of the tables; the differences are reported */
@@ -133,9 +134,12 @@ async function plan(m) {
   const me = ++run, t0 = Date.now(), el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
   const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: phases(show(P, chk)), genes: chk.genes.map(x => C.to(x)), masteries: P.goal.mxp.length ? Object.fromEntries(T.skills.map((s, n) => [s, (P.masteries(n) || []).map(z => [T.mids[z.m], z.x, z.need])]).filter(z => z[1].length)) : null, elapsed: el() }) }
   try {
-    const goal = goalOf(m.goals), core = new Core(T, null); P = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); for (const i of m.state.locked || []) if (ix.item.has(i)) P.keep[ix.item.get(i)] = 1e18      // items locked in the bank are never sold
+    const goal = goalOf(m.goals), core = new Core(T, goal); const make = spare => { const p = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); p.spare = spare; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; return p }; P = make(1.4)      // items locked in the bank are never sold
     if (P.done(P.start_)) return send({ type: 'reached', id: m.id })
-    const tried = l => { const p = P.plan(from(l)); if (!P.repair(p, Infinity, 0, 2500)) return null; const q = P.plan(P.clean(p)); return P.repair(q, Infinity, 0, 50) && P.score(q) <= P.score(p) ? q : p }, take = p => { if (p && (!best || P.score(p) < P.score(best))) best = p }
+    const fit = l => { const p = P.plan(from(l)); if (!P.repair(p, Infinity, 0, 2500)) return null; const q = P.plan(P.clean(p)); return P.repair(q, Infinity, 0, 50) && P.score(q) <= P.score(p) ? q : p }
+    /* a long plan that is tight can fall apart with the reserve of food: then without it */
+    const tried = l => { const p = fit(l); if (P.spare === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l); if (q && (!p || P.score(q) < 0.95 * Q.score(p))) return q; P = Q; return p }
+    const take = p => { if (p && (!best || P.score(p) < P.score(best))) best = p }
     if (m.genes) { take(tried(m.genes)); if (best) { post('first'); await pause() } }
     if (m.alt) take(tried(m.alt)); const old = !!best; if (!old || m.fresh) { for (const l of seedGenes(m.goals)) { take(tried(l)); if (best && sent === Infinity) post('first'); await pause(); if (me !== run) return } }
     if (!best) for (let n = 0; n < 12 && !best; n++) { send({ type: 'try', id: m.id, n: n + 1 }); await pause(); P.temp = [4, 2, 8][n % 3]; const p = P.plan(); if (P.repair(p, Infinity, 0, n < 4 ? 600 : 3000)) take(p); else P.why = p.why; P.temp = 4; if (me !== run) return; if (el() > 120) break }

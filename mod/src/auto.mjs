@@ -187,9 +187,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item, b) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
     } else { supply(b, part); equip((b.gear || []).concat(stacks(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') food(b) } potion(b.pot, b.kind === 'combat' ? game.combat : k); pool(b)
   }
-  /* chests and tokens count at once in the plan */
+  /* chests and tokens count at once in the plan, but not a chest that is the goal itself */
   function open() {
-    for (const i of new Set([...G.chests().map(G.item), ...[...bank().items.keys()].filter((i) => i instanceof OpenableItem && /_Enhancement_Scroll/.test(i.id))])) if (i && qty(i) > 0 && !bank().lockedItems.has(i) && bank().maximumSlots > bank().occupiedSlots) try { bank().processItemOpen(i, qty(i)) } catch { /* the first find has no place in the bank: next time */ }
+    for (const i of new Set([...G.chests().map(G.item), ...[...bank().items.keys()].filter((i) => i instanceof OpenableItem && /_Enhancement_Scroll/.test(i.id))])) if (i && qty(i) > 0 && !S.goals.some((g) => g.t === 'item' && g.item === i.id) && !bank().lockedItems.has(i) && bank().maximumSlots > bank().occupiedSlots) try { bank().processItemOpen(i, qty(i)) } catch { /* the first find has no place in the bank: next time */ }
     for (const i of [...bank().items.keys()]) if (i instanceof MasteryTokenItem && !bank().lockedItems.has(i) && i.skill.hasMastery && i.skill.isUnlocked !== false && i.skill.getMasteryPoolXP(i.realm) < 0.98 * i.skill.getMasteryPoolCap(i.realm)) bank().claimMasteryTokenOnClick(i, qty(i))
   }
   /* mastery pool, the same rules as in the planner: the running action up to its next useful level, or the masteries of the goal */
