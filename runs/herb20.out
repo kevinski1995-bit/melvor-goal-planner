@@ -1,26 +1,83 @@
-start 22:02:52 time limit 0:05:00 latest end 22:07
-  play-out below 0.686 h: none after 47 s
-  play-out below 0.890 h: none after 68 s
-  play-out below 0.781 h: none after 74 s
-  play-out below 1.015 h: none after 76 s
-  play-out below 1.157 h: none after 80 s
-  play-out below 1.318 h: none after 91 s
-  play-out below 1.502 h: none after 95 s
-  play-out below 1.712 h: none after 104 s
-  play-out below 1.952 h: none after 110 s
-  play-out below 2.535 h: none after 116 s
-  play-out below 3.753 h: none after 125 s
-  play-out below 2.889 h: none after 126 s
-  play-out below 3.293 h: none after 128 s
-  play-out below 4.278 h: none after 131 s
-  play-out below 4.875 h: none after 134 s
-  play-out below 2.224 h: none after 134 s
-  play-out below 5.557 h: none after 145 s
-  play-out below 6.333 h: none after 147 s
-  play-out below 7.218 h: none after 154 s
-  play-out below 8.226 h: none after 154 s
-start plan 23.8239 h after 498 s
+start 00:24:38 time limit 1:00:00 latest end 01:24
+  play-out below 0.686 h: none after 34 s
+  play-out below 1.569 h: none after 127 s
+  play-out below 3.593 h: none after 178 s
+  play-out below 8.226 h: none after 229 s
+  play-out plan 15.1294 h (limit 98.71 h) after 399 s
+  play-out plan 11.8611 h (limit 43.12 h) after 424 s
+  play-out plan 11.1354 h (limit 18.83 h) after 453 s
+  play-out below 8.226 h: none after 470 s
+  play-out below 10.868 h: none after 634 s
+  play-out below 11.135 h: none after 645 s
+  play-out below 10.734 h: none after 647 s
+  play-out plan 10.5916 h (limit 11.00 h) after 717 s
+  play-out below 10.592 h: none after 839 s
+  play-out below 10.465 h: none after 947 s
+  play-out below 10.210 h: none after 947 s
+  play-out below 10.337 h: none after 959 s
+start plan 10.5916 h after 974 s
 phase plan
-  [69s, max 0:01:21 left] LB 0.5761 h  UB 23.8239 h  open 297  expanded 3  LPs 65  (1/s, LP 5400 ms, children 300 ms)
-  plan 10.4467 h  LB 0.5809 h  (played on from 0.00 h)
-  [129s, max 0:00:20 left] LB 0.5874 h  UB 10.4467 h  open 1500  expanded 15  LPs 227  (2/s, LP 4915 ms, children 420 ms)
+  [69s, max 0:28:51 left] LB 0.5976 h  UB 10.5916 h  open 99  expanded 1  LPs 17  (0/s, LP 6626 ms, children 529 ms)
+  [129s, max 0:27:51 left] LB 0.5979 h  UB 10.5916 h  open 407  expanded 4  LPs 57  (0/s, LP 4797 ms, children 519 ms)
+  [189s, max 0:26:50 left] LB 0.6069 h  UB 10.5916 h  open 811  expanded 8  LPs 102  (1/s, LP 4286 ms, children 523 ms)
+  [250s, max 0:25:50 left] LB 0.6082 h  UB 10.5916 h  open 1017  expanded 10  LPs 150  (1/s, LP 3983 ms, children 514 ms)
+  [310s, max 0:24:50 left] LB 0.6101 h  UB 10.5916 h  open 1324  expanded 13  LPs 198  (1/s, LP 3784 ms, children 512 ms)
+  plan 10.4176 h  LB 0.6122 h  (played on from 0.24 h)
+  [370s, max 0:23:49 left] LB 0.6122 h  UB 10.4176 h  open 1526  expanded 15  LPs 235  (1/s, LP 3924 ms, children 502 ms)
+  [431s, max 0:22:48 left] LB 0.6143 h  UB 10.4176 h  open 1836  expanded 18  LPs 281  (1/s, LP 3863 ms, children 505 ms)
+  [491s, max 0:21:48 left] LB 0.6160 h  UB 10.4176 h  open 2143  expanded 21  LPs 332  (1/s, LP 3759 ms, children 496 ms)
+  [552s, max 0:20:48 left] LB 0.6182 h  UB 10.4176 h  open 2355  expanded 23  LPs 378  (1/s, LP 3752 ms, children 498 ms)
+  [613s, max 0:19:47 left] LB 0.6186 h  UB 10.4176 h  open 2567  expanded 25  LPs 427  (1/s, LP 3684 ms, children 500 ms)
+  [673s, max 0:18:46 left] LB 0.6188 h  UB 10.4176 h  open 2984  expanded 29  LPs 485  (1/s, LP 3571 ms, children 492 ms)
+  [734s, max 0:17:45 left] LB 0.6189 h  UB 10.4176 h  open 3195  expanded 31  LPs 539  (1/s, LP 3522 ms, children 488 ms)
+  [795s, max 0:16:45 left] LB 0.6196 h  UB 10.4176 h  open 3607  expanded 35  LPs 595  (1/s, LP 3465 ms, children 484 ms)
+  [855s, max 0:15:44 left] LB 0.6202 h  UB 10.4176 h  open 3916  expanded 38  LPs 648  (1/s, LP 3428 ms, children 484 ms)
+  [915s, max 0:14:44 left] LB 0.6207 h  UB 10.4176 h  open 4325  expanded 42  LPs 701  (1/s, LP 3392 ms, children 485 ms)
+  [976s, max 0:13:43 left] LB 0.6208 h  UB 10.4176 h  open 4734  expanded 46  LPs 755  (1/s, LP 3353 ms, children 487 ms)
+  [1036s, max 0:12:43 left] LB 0.6212 h  UB 10.4176 h  open 4942  expanded 48  LPs 797  (1/s, LP 3373 ms, children 493 ms)
+  [1097s, max 0:11:43 left] LB 0.6216 h  UB 10.4176 h  open 5355  expanded 52  LPs 849  (1/s, LP 3354 ms, children 494 ms)
+  [1157s, max 0:10:43 left] LB 0.6223 h  UB 10.4176 h  open 5560  expanded 54  LPs 892  (1/s, LP 3369 ms, children 495 ms)
+  [1217s, max 0:09:43 left] LB 0.6227 h  UB 10.4176 h  open 5873  expanded 57  LPs 939  (1/s, LP 3380 ms, children 494 ms)
+  [1277s, max 0:08:42 left] LB 0.6230 h  UB 10.4176 h  open 6181  expanded 60  LPs 987  (1/s, LP 3378 ms, children 493 ms)
+  [1338s, max 0:07:42 left] LB 0.6231 h  UB 10.4176 h  open 6484  expanded 63  LPs 1035  (1/s, LP 3379 ms, children 494 ms)
+  [1399s, max 0:06:41 left] LB 0.6236 h  UB 10.4176 h  open 6889  expanded 67  LPs 1092  (1/s, LP 3346 ms, children 492 ms)
+  [1459s, max 0:05:40 left] LB 0.6241 h  UB 10.4176 h  open 7202  expanded 70  LPs 1150  (1/s, LP 3327 ms, children 487 ms)
+  [1519s, max 0:04:40 left] LB 0.6243 h  UB 10.4176 h  open 7703  expanded 75  LPs 1213  (1/s, LP 3280 ms, children 483 ms)
+  [1580s, max 0:03:39 left] LB 0.6245 h  UB 10.4176 h  open 8111  expanded 79  LPs 1275  (1/s, LP 3247 ms, children 479 ms)
+  [1641s, max 0:02:39 left] LB 0.6250 h  UB 10.4176 h  open 8418  expanded 82  LPs 1330  (1/s, LP 3231 ms, children 479 ms)
+  [1701s, max 0:01:38 left] LB 0.6254 h  UB 10.4176 h  open 8827  expanded 86  LPs 1389  (1/s, LP 3212 ms, children 476 ms)
+  [1762s, max 0:00:37 left] LB 0.6258 h  UB 10.4176 h  open 9223  expanded 90  LPs 1441  (1/s, LP 3204 ms, children 476 ms)
+PHASE plan {'UB_h': 10.417643947865242, 'LB_h': 0.6259891605028315, 'gap': 0.9399106781115217, 'proven_h': 0.6003285677030261, 'root_h': 0.6003285677030261, 'eps': 0.05, 'dominated': 1, 'rollouts': 12, 'proved': False, 'expanded': 93, 'lps': 1478, 'secs': 1814.440215587616}
+phase proof
+  [67s, max 0:28:38 left] LB 0.6003 h  UB 10.4176 h  open 219  expanded 2  LPs 16  (0/s, LP 6387 ms, children 914 ms)
+  [127s, max 0:27:38 left] LB 0.6019 h  UB 10.4176 h  open 563  expanded 5  LPs 64  (1/s, LP 4073 ms, children 847 ms)
+  [188s, max 0:26:37 left] LB 0.6028 h  UB 10.4176 h  open 1024  expanded 9  LPs 116  (1/s, LP 3405 ms, children 840 ms)
+  [248s, max 0:25:37 left] LB 0.6035 h  UB 10.4176 h  open 1377  expanded 12  LPs 169  (1/s, LP 3246 ms, children 854 ms)
+  [309s, max 0:24:36 left] LB 0.6042 h  UB 10.4176 h  open 1833  expanded 16  LPs 222  (1/s, LP 3101 ms, children 842 ms)
+  [369s, max 0:23:35 left] LB 0.6044 h  UB 10.4176 h  open 2285  expanded 20  LPs 275  (1/s, LP 2999 ms, children 837 ms)
+  [430s, max 0:22:35 left] LB 0.6046 h  UB 10.4176 h  open 2746  expanded 24  LPs 332  (1/s, LP 2925 ms, children 837 ms)
+  [490s, max 0:21:35 left] LB 0.6047 h  UB 10.4176 h  open 3180  expanded 28  LPs 386  (1/s, LP 2891 ms, children 835 ms)
+  [550s, max 0:20:35 left] LB 0.6049 h  UB 10.4176 h  open 3528  expanded 31  LPs 436  (1/s, LP 2878 ms, children 846 ms)
+  [610s, max 0:19:35 left] LB 0.6052 h  UB 10.4176 h  open 3870  expanded 34  LPs 488  (1/s, LP 2845 ms, children 842 ms)
+  plan 10.2069 h  LB 0.6052 h  (played on from 0.01 h)
+  [671s, max 0:18:34 left] LB 0.6054 h  UB 10.2069 h  open 4216  expanded 37  LPs 529  (1/s, LP 2922 ms, children 844 ms)
+  [732s, max 0:17:33 left] LB 0.6055 h  UB 10.2069 h  open 4559  expanded 40  LPs 582  (1/s, LP 2893 ms, children 841 ms)
+  [792s, max 0:16:33 left] LB 0.6055 h  UB 10.2069 h  open 5019  expanded 44  LPs 632  (1/s, LP 2880 ms, children 850 ms)
+  [853s, max 0:15:32 left] LB 0.6057 h  UB 10.2069 h  open 5473  expanded 47  LPs 679  (1/s, LP 2898 ms, children 853 ms)
+  [913s, max 0:14:32 left] LB 0.6057 h  UB 10.2069 h  open 5608  expanded 48  LPs 734  (1/s, LP 2874 ms, children 853 ms)
+  [974s, max 0:13:31 left] LB 0.6057 h  UB 10.2069 h  open 5849  expanded 50  LPs 781  (1/s, LP 2875 ms, children 857 ms)
+  [1034s, max 0:12:31 left] LB 0.6057 h  UB 10.2069 h  open 6200  expanded 53  LPs 822  (1/s, LP 2904 ms, children 876 ms)
+  [1094s, max 0:11:30 left] LB 0.6057 h  UB 10.2069 h  open 6447  expanded 55  LPs 862  (1/s, LP 2919 ms, children 894 ms)
+  [1155s, max 0:10:30 left] LB 0.6057 h  UB 10.2069 h  open 6694  expanded 57  LPs 900  (1/s, LP 2938 ms, children 914 ms)
+  [1216s, max 0:09:29 left] LB 0.6057 h  UB 10.2069 h  open 6942  expanded 59  LPs 938  (1/s, LP 2983 ms, children 931 ms)
+  [1276s, max 0:08:29 left] LB 0.6057 h  UB 10.2069 h  open 7520  expanded 64  LPs 980  (1/s, LP 2993 ms, children 944 ms)
+  plan 10.2018 h  LB 0.6057 h  (played on from 0.01 h)
+  [1336s, max 0:07:29 left] LB 0.6057 h  UB 10.2018 h  open 8083  expanded 69  LPs 1019  (1/s, LP 3000 ms, children 959 ms)
+  [1396s, max 0:06:29 left] LB 0.6057 h  UB 10.2018 h  open 8546  expanded 73  LPs 1061  (1/s, LP 3019 ms, children 969 ms)
+  [1457s, max 0:05:28 left] LB 0.6057 h  UB 10.2018 h  open 8670  expanded 74  LPs 1101  (1/s, LP 3028 ms, children 979 ms)
+  [1518s, max 0:04:27 left] LB 0.6057 h  UB 10.2018 h  open 8909  expanded 76  LPs 1143  (1/s, LP 3042 ms, children 988 ms)
+  [1578s, max 0:03:27 left] LB 0.6057 h  UB 10.2018 h  open 9147  expanded 78  LPs 1186  (1/s, LP 3052 ms, children 990 ms)
+  [1638s, max 0:02:27 left] LB 0.6057 h  UB 10.2018 h  open 9604  expanded 82  LPs 1237  (1/s, LP 3042 ms, children 983 ms)
+  [1699s, max 0:01:26 left] LB 0.6057 h  UB 10.2018 h  open 10039  expanded 85  LPs 1284  (1/s, LP 3041 ms, children 983 ms)
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-mhr3ecy2', '/mp-t89jqmtr', '/mp-q0e9axkk', '/mp-5o8esmyb', '/mp-tqb2fep8'}
+  warnings.warn(
