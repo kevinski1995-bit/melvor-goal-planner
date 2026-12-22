@@ -65,7 +65,7 @@ def run(g,ratio=1.3,show=0):
     t1=time.time()-t; d=json.load(open(f)); os.remove(f); b,note=bound(d,show); b=whole(d,b); old=stored(q,g); u=p['seconds']; old['wv']=WV; old['window']=max(b,old.get('window') or 0); old['bound']=max(b,old.get('bound') or 0); old['plan']=u; old['gap']=1-old['bound']/u if u else 0
     json.dump(old,open(q,'w')); print('%-22s window %12.0f best %12.0f plan %12.0f gap %5.1f %%  %d columns  %.0f + %.0f s%s'%(g,b,old['bound'],u,100*old['gap'],len(d['col']['n']),t1,time.time()-t-t1,'  ABOVE THE PLAN' if b>u else ''),flush=True)
 if __name__=='__main__':
-    P=[z[:-5] for z in os.listdir(f'{R}/runs/plans') if z.endswith('.json')]; G=json.load(open(f'{R}/js/tables.json'))['goals']; P=[g for g in P if g in G]
+    P=[z[:-5] for z in os.listdir(f'{R}/runs/plans') if z.endswith('.json')]; G=json.load(open(f'{R}/js/tables.json'))['goals']; P=[g for g in P if g in G and json.load(open(f'{R}/runs/plans/{g}.json'))['seconds']>0]
     for g in (sorted(P,key=lambda g:json.load(open(f'{R}/runs/plans/{g}.json'))['seconds']) if sys.argv[1]=='all' else sys.argv[1].split(',')):
         if sys.argv[1]=='all' and stored(f'{R}/runs/bounds/{g}.json',g).get('wv')==WV or len(sys.argv)>4 and hash_(g)%int(sys.argv[4].split('/')[1])!=int(sys.argv[4].split('/')[0]): continue
         r=float(sys.argv[2]) if len(sys.argv)>2 else 1.3      # goals with many skills have far more columns: wider windows
