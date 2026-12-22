@@ -12,6 +12,18 @@ const save = (g, P, p, how) => {
 }
 const skillsOf = g => new Map(RG.goalOf(T, g).xp), covers = (a, b) => { const A = skillsOf(a), B = skillsOf(b); for (const [s, x] of B) if (!(A.get(s) >= x - 1)) return false; return !T.goals[b].items.length && !T.goals[b].gp && !T.goals[b].mxp.length }
 const stored = () => { const o = new Set(); for (const d of [D, P_]) try { for (const f of fs.readdirSync(d)) if (f.endsWith('.json') && T.goals[f.slice(0, -5)]) o.add(f.slice(0, -5)) } catch { } return [...o] }
+/* a stored plan as a part of another one: blocks that ran for a fixed time get an aim, so that they end sooner (or not run at all) when something is there already */
+const AIM = new Map(), aimed = g => {
+  const d = load(g); if (!d) return null; const old = AIM.get(g); if (old && old[0] === d.seconds) return old[1]; const P = new Search(T, RG.goalOf(T, g), 1); let p; try { p = P.plan(d.genes.map(x => C.from(x))) } catch { return null } if (!P.repair(p, Infinity, 0, 600)) return null
+  const G = p.genes, n = G.length, S = new Map(P.goal.xp), need = new Uint8Array(P.nI), out = G.slice(); for (const [i] of P.goal.items) need[i] = 1
+  for (let k = n - 1; k >= 0; k--) {
+    const x = G[k], a0 = p.snap[k][1], a1 = p.snap[k + 1][1]; if (x.k === 'do' && (x.u[0] === 'sec' || x.u[0] === 'goal')) {
+      const a = P.act(x.a), s = a.kind === 'combat' ? T.styles[a.style].gain.map(z => z[0]).find(s => S.has(s)) ?? a.skill : a.skill; let u = null; if (P.earns(x.u)) u = ['gp', 0, P.funds(a1) * (1 - 1e-9)]; else if (S.has(s) && a1.xp[s] > a0.xp[s] + 1) u = ['xp', s, Math.min(S.get(s), a1.xp[s] * (1 - 1e-9))]
+      else { let b = -1, most = 0; for (let i = 0; i < P.nI; i++) if (need[i] && a1.items[i] > a0.items[i] + 1e-6) { const v = (a1.items[i] - a0.items[i]) * Math.min(P.unit(i), 1e6); if (v > most) { most = v; b = i } } if (b >= 0) u = ['have', b, a1.items[b] * (1 - 1e-9)]; else if (a1.xp[s] > a0.xp[s] + 1) u = ['xp', s, a1.xp[s] * (1 - 1e-9)] } if (u) out[k] = { ...x, u }
+    } if (x.k !== 'cut' && x.k !== 'ord') for (const i of P.geneUses(x)) need[i] = 1
+  }
+  const q = P.plan(out), ok = P.repair(q, p.T * 1.01, 0, 60), r = ok ? q.genes.slice() : G.map(x => x.k === 'do' && x.u[0] === 'goal' ? { ...x, u: ['xp', ...P.goal.xp[0]] } : x); AIM.set(g, [d.seconds, r]); return r
+}
 class Solver {
   constructor(g, seed = 1, root = null) { this.g = g; this.goal = RG.goalOf(T, g); this.P = new Search(T, this.goal, seed, root); this.R = this.P.rng; this.C = new Chain(T, this.goal, seed); this.C.S = this.P; this.seed = seed; this.S = skillsOf(g) }
   play(genes, fixes = 1500, limit = Infinity) { const p = this.P.plan(genes); return this.P.repair(p, limit, 0, fixes) ? p : null }
@@ -34,8 +46,15 @@ class Solver {
       take(this.useful(best)); if (best.T > 0.97 * T0) break
     } return best
   }
-  /* plans for some of the skills each, one after the other */
-  join(parts) { let l = []; for (const g of parts) { const x = this.read(g); if (!x) return null; if (l.length) l.push({ k: 'cut' }); l.push(...x.map(y => y.k === 'do' && y.u[0] === 'goal' ? { ...y, u: ['xp', ...T.goals[g].xp[0]] } : y)) } const p = this.play(l, 2500); return p && this.clean(p) }
+  /* plans for some of the skills each, one after the other, in the order that turns out best: two parts change places or one moves, as long as there is time */
+  join(parts, secs = 0) {
+    const R = this.R, t0 = Date.now(), L = parts.map(g => [g, aimed(g)]); if (L.some(z => !z[1])) return null
+    const one = (l, lim, fixes) => { const o = []; for (const [, x] of l) { if (o.length) o.push({ k: 'cut' }); o.push(...x) } const p = this.play(o, fixes, lim); return p && this.clean(p, 2) }
+    let l = L, best = null; for (let n = 0; n < 4 && !best; n++) { best = one(l, Infinity, 2500); if (!best) { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = R.int(i + 1); [l[i], l[j]] = [l[j], l[i]] } } } if (!best) return null
+    const seen = new Set([l.map(z => z[0]).join()]), max = [0, 1, 2, 6, 24, 120][l.length] || 1e9; while (l.length > 1 && seen.size < max && Date.now() - t0 < 1000 * secs) {
+      const m = l.slice(), i = R.int(m.length), k = R.int(m.length); if (i === k) continue; if (R.next() < 0.5) [m[i], m[k]] = [m[k], m[i]]; else m.splice(k, 0, m.splice(i, 1)[0]); const key = m.map(z => z[0]).join(); if (seen.has(key)) continue; seen.add(key); const p = one(m, best.T - 1, 400); if (p && p.T < best.T) { best = p; l = m }
+    } this.from = l.map(z => z[0]).join('>'); return best
+  }
   /* sets of stored goals that make up this one together */
   split() { const R = this.R, l = stored().filter(g => g !== this.g && covers(this.g, g) && [...skillsOf(g)].every(([s, x]) => x >= this.S.get(s) - 1)), left = new Set(this.S.keys()), out = []; while (left.size) { const c = l.filter(g => [...skillsOf(g).keys()].some(s => left.has(s))); if (!c.length) return null; const w = c.map(g => [...skillsOf(g).keys()].filter(s => left.has(s)).length ** 2), g = this.P.weighted(c, w); out.push(g); for (const s of skillsOf(g).keys()) left.delete(s) } for (let i = out.length - 1; i > 0; i--) { const j = R.int(i + 1); [out[i], out[j]] = [out[j], out[i]] } return out }
   start(way) {
@@ -44,7 +63,7 @@ class Solver {
       case 'fresh': return P.race(this.secs * 0.3, 1500, R.of([6, 12, 24]))
       case 'chain': { const l = this.C.greedy(R.of([1, 2, 3]) * Math.min(1, this.secs / 200), R.of([[99], [50, 99], [40, 70, 99], [70, 99], [60, 85, 99]]), R.of([0, 0.3, 0.8])); return l && this.play(l, 2500) }
       case 'over': { const l = stored().filter(g => g !== this.g && covers(g, this.g) && !T.goals[g].mxp.length); if (!l.length) return null; const g = P.weighted(l, l.map(x => 1 / skillsOf(x).size)); this.from = g; return this.over(g) }
-      case 'join': { if (this.S.size < 2) return null; const l = this.split(); if (!l) return null; this.from = l.join('>'); return this.join(l) }
+      case 'join': { if (this.S.size < 2) return null; const l = this.split(); if (!l) return null; return this.join(l, this.secs * 0.25) }
       case 'near': { const [s, x] = this.goal.xp[0], l = stored().filter(g => g !== this.g && T.goals[g].xp.length === 1 && T.goals[g].xp[0][0] === s && T.goals[g].xp[0][1] > 0.1 * x); if (!l.length || this.S.size > 1) return null; const g = R.of(l); this.from = g; const y = this.read(g); return y && this.play(y, 600) }
     } return null
   }
@@ -62,7 +81,7 @@ class Solver {
     const better = save(this.g, this.P, q, way); return { g: this.g, way, from: this.from, start: s0, end: q.T, before, better, blocks: q.genes.length, secs: (Date.now() - t0) / 1000 }
   }
 }
-module.exports = { Solver, load, save, stored, covers, T, C, D }
+module.exports = { Solver, load, save, stored, covers, aimed, skillsOf, T, C, D }
 if (require.main === module) {
   const h = x => x ? (x / 3600).toFixed(2) : '-', say = r => console.log(new Date().toISOString().slice(11, 19), r.g.padEnd(11), (r.way || '').padEnd(6), r.fail ? 'FAIL ' + r.fail : `${h(r.start)} -> ${h(r.end)} h  (best before ${h(r.before)})${r.better ? '  BETTER' : ''}  ${r.blocks} blocks  ${r.secs.toFixed(0)} s ${r.from || ''}`)
   const note = r => { fs.mkdirSync(D, { recursive: true }); fs.appendFileSync(path.join(D, `tries_${HOST}.jsonl`), JSON.stringify({ t: Date.now(), ...r }) + '\n') }
