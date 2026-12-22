@@ -12,6 +12,6 @@ const take = (branch, settings = false) => {
     let d, o = null; try { d = JSON.parse(txt) } catch { continue } try { o = JSON.parse(fs.readFileSync(at)) } catch { } if (!o || (d.model || 0) > (o.model || 0) || (d.model || 0) === (o.model || 0) && d.seconds < o.seconds - 1e-6) { put(); n++ }
   } return n
 }
-const workers = () => git('ls-remote', '--heads', 'origin', 'cloud-w*', 'pc-ref', 'claude/project-thread-*').split('\n').filter(Boolean).map(l => l.split('refs/heads/')[1])
+const workers = () => git('ls-remote', '--heads', 'origin', 'cloud-w*', 'pc-runs', 'claude/project-thread-*').split('\n').filter(Boolean).map(l => l.split('refs/heads/')[1])
 module.exports = { take, workers, D, R, git }
 if (require.main === module && process.argv[2] === 'take') for (const b of process.argv[3] === 'workers' ? workers().filter(b => b !== process.argv[4]) : [process.argv[3]]) try { const n = take(b); if (n) console.log(b, n, 'better plans') } catch (e) { console.log(b, String(e.message).slice(0, 100)) }
