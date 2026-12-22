@@ -101,6 +101,7 @@ class Curved(Full):
         t=time.time(); old=0
         for n in range(200):
             s.h.setOptionValue('solver','ipm' if n==0 else 'simplex'); s.h.setOptionValue('time_limit',s.h.getRunTime()+max(20,secs-time.time()+t)); s.h.run(); st=s.h.getModelStatus(); M=highspy.HighsModelStatus
+            if n==0 and st not in (M.kOptimal,M.kInfeasible,M.kTimeLimit): s.h.clearSolver(); s.h.setOptionValue('solver','simplex'); s.h.setOptionValue('time_limit',s.h.getRunTime()+secs); s.h.run(); st=s.h.getModelStatus()      # the interior point method gave up
             if st==M.kInfeasible: return 2,None
             if st!=M.kOptimal: return (0,old) if n else (1,None)      # with fewer tangents it is a bound too
             f=s.h.getInfo().objective_function_value; v=s.v=np.array(s.h.getSolution().col_value); R=[]
