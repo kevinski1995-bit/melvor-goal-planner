@@ -4,7 +4,7 @@
    (each thing for itself). What is not yet reachable cannot help anyone. A real plan does these things one after the other, so it is never faster.
    Time of one action = its own time + the longest of the times its materials take (materials come from other actions; joint products are not counted twice).
    node early.js goal,goal.. [step]   step 0.03 = time grows by 3 % per step; rates of a step are those at its end */
-const { Bound, BV } = require('./bound.js'), EV = 2      // EV: raise it when a new version gives better bounds, then everything is done again
+const { Bound, BV } = require('./bound.js'), EV = 3      // EV: raise it when a new version gives better bounds, then everything is done again
 class Avail extends Set { usable(c) { return c.tabs.every(t => this.has(t[0])) && (!c.pot || this.has(c.pot[0])) && c.use.every(i => this.has(i)) && c.cons.every(z => this.has(z[0])) && c.reqs.every(q => q[0] !== 3 || this.mk[q[1]] >= q[2] - 1e-9) } }
 class Early extends Bound {
   /* The obstacles of an agility course are run in the order of their slots, from the first one on. So the best rate of anything is that of the best laps over the slots 0..k,
@@ -25,7 +25,7 @@ class Early extends Bound {
     const lev = x => T.skills.map((_, s) => this.level(x.xp[s] + 1))
     const world = (x, t) => {           // everything there can be at time t
       const lv = lev(x), av = new Avail(); for (let i = 0; i < nI; i++) if (x.amt[i] >= 1 - 1e-9 || this.mat[i]) av.add(i); for (const [i, p] of T.gloves) if (x.gp >= p) av.add(i); else av.delete(i)
-      const ok = q => q[0] === 0 ? lv[q[1]] >= this.level(q[2] + 1) : q[0] === 2 ? av.has(q[1]) : q[0] === 3 ? x.mk[q[1]] >= q[2] - 1e-9 : true; av.mk = x.mk
+      const ok = q => q[0] === 0 ? lv[q[1]] >= this.level(q[2] + 1) : q[0] === 2 ? av.has(q[1]) : q[0] === 3 ? x.mk[q[1]] >= q[2] - 1e-9 : q[0] === 4 ? av.has('b' + q[1]) : true; av.mk = x.mk
       for (let old = -1; old !== av.size;) { old = av.size; T.boosts.forEach((b, g) => { if (b.ok && !av.has('b' + g) && x.gp >= b.gp && b.cost.every(([i, q]) => x.amt[i] >= q || this.mat[i]) && b.reqs.every(ok) && b.anc.every(h => av.has('b' + h))) av.add('b' + g) }) }
       if (process.env.NEW) { this.seen_ ||= new Set(); const l = [...av].filter(z => !this.seen_.has(z)); for (const z of l) this.seen_.add(z); if (l.length) console.log('  new at', t.toFixed(0), l.map(z => typeof z === 'number' ? T.items[z].split(':')[1] : T.boosts[+z.slice(1)].key).join(' ')) }
       return { lv, av, ok, key: lv.join() + '|' + [...av].join() + '|' + [...x.mk].map(z => Math.floor(Math.min(62, z))) + '|' + Math.round(Math.log(t + 1) * 4) }
