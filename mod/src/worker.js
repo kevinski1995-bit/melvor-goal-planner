@@ -40,7 +40,8 @@ function sync(m) {
   m.sell.forEach((x, i) => { if (x !== null && T.sell[i] !== x) { T.sell[i] = x; n++ } })
   // what this game does not have (demo, locked skills) is taken out of the choice
   const no = { skill: new Set(m.no.skills), act: new Set(m.no.acts), mon: new Set(m.no.monsters), dung: new Set(m.no.dungeons), boost: new Set(m.no.boosts), shop: new Set(m.no.shopItems) }, k = new Map(acts.map((a, x) => [a, x]))
-  const gone = a => no.skill.has(T.skills[a.skill]) || (a.kind === 'combat' ? T.styles[a.style].gain.some(z => no.skill.has(T.skills[z[0]])) || (a.dung === undefined ? no.mon.has(a.mon) || a.slayer && no.skill.has('melvorD:Slayer') : no.dung.has(T.dung[a.dung].id)) : no.act.has(k.get(a)))
+  for (const a of acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); a.xp = x.xp + y.xp; a.ms = Math.max(x.ms, y.ms) }
+  const gone = a => no.skill.has(T.skills[a.skill]) || a.reqs.some(q => q[0] === 4 && no.boost.has(T.boosts[q[1]].key)) || (a.kind === 'combat' ? T.styles[a.style].gain.some(z => no.skill.has(T.skills[z[0]])) || (a.dung === undefined ? no.mon.has(a.mon) || a.slayer && no.skill.has('melvorD:Slayer') : no.dung.has(T.dung[a.dung].id)) : no.act.has(k.get(a)))
   for (const key in T.tiers) { const l = T.tiers[key].filter(x => !gone(T.acts[x])); if (l.length) T.tiers[key] = l; else delete T.tiers[key] }
   const train = new Set(Object.values(T.tiers).flat().map(x => T.acts[x].m)), never = q => q[0] === 0 && no.skill.has(T.skills[q[1]]) || q[0] === 1 && !train.has(q[1])
   T.boosts.forEach(b => { if (no.boost.has(b.key) || no.skill.size && b.reqs.some(never)) b.ok = 0 }); T.shop = T.shop.filter((z, x) => !no.shop.has(x))
@@ -118,7 +119,7 @@ function show(P, pl) {
       if (T.styles[a0.style].at === 'magic') { const sp = P.spell(s0, P.levels(s0)[P.cs.indexOf(P.MAG)]); b.spell = sp ? sp.id : null; b.aurora = v.aur >= 0 ? T.auras[v.aur].id : null; b.curse = v.cur >= 0 ? T.curses[v.cur].id : null }
     } else if (!course) { const c = a.combos[g.c], l = steps[steps.length - 1][2]; b.gear = [...new Set(l.map(z => z[0]).concat(c.use).map(I))]; b.cons = c.cons.map(z => I(z[0]))
       if (s0.items[T.mist] >= 1) { const seen = new Set(); for (const [i, s] of l) { if (seen.has(s) && T.pas.includes(i)) b.passive = I(i); seen.add(s) } }      // the second piece of a slot belongs in the passive slot
-      b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null }
+      b.bf = c.bf || 0; b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null }
     else b.course = T.boosts.filter((x, n) => s0.own[n] && x.kind === 'agility').map(x => x.key)
     if (g.p && !P.goal.mxp.length && a.m >= 0 && !combat && !course) { const z = P.copy(s0); try { P.play(z, t0, { ...g, p: 0 }, k, Infinity, []); b.pool = z.pool[a0.skill] > s1.pool[a0.skill] + 1 } catch { b.pool = true } }      // the block spends mastery pool on its own action
     if (s0.ord && !course) { const l = P.order(s0, a0.skill); if (l) b.ord = l.map(z => T.mids[z.m]) }      // the pool goes to the masteries in this order

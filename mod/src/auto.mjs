@@ -156,10 +156,10 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     dismiss(stacks(b)); equip((b.gear || []).concat(stacks(b)), true, b.passive); potion(b.pot, s); supply(b, 0)
     if (b.kind === 'course') { s.startAgilityOnClick(); return true } if (!a) return false; if (a.level > s.level) return false
     switch (b.skill) {
-      case 'melvorD:Woodcutting': for (const t of [...s.activeTrees]) s.selectTree(t); s.selectTree(a); if (s.treeCutLimit > 1) for (const t of s.actions.filter((t) => t !== a && t.realm === a.realm && s.isTreeUnlocked(t)).sort((x, y) => y.level - x.level).slice(0, s.treeCutLimit - 1)) s.selectTree(t); break
+      case 'melvorD:Woodcutting': for (const t of [...s.activeTrees]) s.selectTree(t); for (const t of G.trees(b)) s.selectTree(t); break
       case 'melvorD:Mining': s.onRockClick(a); break
       case 'melvorD:Fishing': { const r = s.areas.find((x) => x.fish.includes(a)); if (!r) return false; s.onAreaFishSelection(r, a); s.onAreaStartButtonClick(r); break }
-      case 'melvorD:Firemaking': s.selectLog(a); s.burnLog(); break
+      case 'melvorD:Firemaking': s.selectLog(a); s.burnLog(); fire(b); break
       case 'melvorD:Cooking': s.onRecipeSelectionClick(a); s.onActiveCookButtonClick(a.category); break
       case 'melvorD:Thieving': { food(b); const r = s.areas.find((x) => x.npcs.includes(a)); if (!r) return false; s.startThieving(r, a); break }
       case 'melvorD:Astrology': s.studyConstellationOnClick(a); break
@@ -169,6 +169,11 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
         if (a.nonShardItemCosts && a.nonShardItemCosts.length > 1) { const k = a.nonShardItemCosts.findIndex((i) => (b.inp || []).includes(i.id)); if (k >= 0) s.selectNonShardCostOnClick(k) }
         s.createButtonOnClick()
     } return true
+  }
+  /* the bonfire that the block counts on; one that it does not count on would only use up logs. The game lights the same one again by itself */
+  function fire(b) {
+    const f = game.firemaking, a = G.bonfire(b), now = f.isBonfireActive ? f.activeBonfire : undefined; if (now === a) return
+    if (!a) return f.stopBonfire(); if (b.bf === 3 ? !game.modifiers.freeBonfires : qty(a.log) < a.bonfireCost) return; if (now) f.stopBonfire(); f.lightBonfire(a)
   }
   function roll(b) {      // slayer task for the monster of the block
     const t = game.combat.slayerTask; if (!b.task || t.active && t.monster && t.monster.id === b.mon) return true; if (t.taskTimer.isActive) return false
@@ -189,7 +194,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       if (c.paused) { const n = c.areaProgress - (c.selectedArea.monsters.length - 3), x = b.parts && b.parts.find((y) => y.phase === (n === 0 ? '1' : n === 1 ? '2' : 'end')); if (!x || dress(x)) c.resumeDungeon() }
       else if (!b.dungeon) { equip((b.gear || []).concat(stacks(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) prayers(b.prayers); if (!b.parts) stance(b)
       if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item, b) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
-    } else { supply(b, part); equip((b.gear || []).concat(stacks(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') food(b) } potion(b.pot, b.kind === 'combat' ? game.combat : k); pool(b)
+    } else { supply(b, part); equip((b.gear || []).concat(stacks(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') food(b) } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
   }
   /* chests and tokens count at once in the plan, but not a chest that is the goal itself */
   function open() {
@@ -203,7 +208,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       if (b.ord) l.sort((x, y) => b.ord.indexOf(x[0]) - b.ord.indexOf(y[0])); let R = 0; for (const [id, x, need] of l) { const a = k.actions.getObjectByID(id); if (!a) continue; const q = x - k.getMasteryXP(a); if (q > 0) R += k.xp < need ? Infinity : q } if (!(R > 0)) return; let P = get() >= R ? get() : get() - 0.95 * cap
       for (const [id, x, need] of l) { const a = k.actions.getObjectByID(id); if (!a || k.xp < need) continue; const q = Math.min(Math.floor(P), Math.ceil(x - k.getMasteryXP(a))); if (q < 1) continue; k.exchangePoolXPForActionXP(a, q); P -= q } return
     }
-    if (!b.pool) return; const a = b.act && k.actions.getObjectByID(b.act), mm = S.meta.mm[b.skill]; if (!a || !mm) return; const f = get() / cap + 1e-9, low = f >= 0.95 ? 0.95 : f >= 0.5 ? 0.5 : f >= 0.25 ? 0.25 : f >= 0.1 ? 0.1 : 0
+    if (!b.pool) return; const a = b.act && G.action(b.skill, b.act), mm = S.meta.mm[b.skill]; if (!a || !mm) return; const f = get() / cap + 1e-9, low = f >= 0.95 ? 0.95 : f >= 0.5 ? 0.5 : f >= 0.25 ? 0.25 : f >= 0.1 ? 0.1 : 0
     for (let n = 0; n < 20; n++) { const nx = mm[k.getMasteryLevel(a)]; if (!nx) return; const q = Math.ceil(G.xpFor(nx) - k.getMasteryXP(a) + 1); if (get() - low * cap < q) return; k.exchangePoolXPForActionXP(a, q) }
   }
 

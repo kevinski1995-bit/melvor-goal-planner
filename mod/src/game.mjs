@@ -20,7 +20,14 @@ export const GP = () => pic('assets/media/main/coins.png')
 /* ---- objects behind the ids of the planner */
 export function action(skillID, id, kind) {
   if (kind === 'altmagic') return game.altMagic.actions.getObjectByID(id)
-  const s = skill(skillID); return s && s.actions ? s.actions.getObjectByID(id) : undefined
+  const s = skill(skillID); return s && s.actions ? s.actions.getObjectByID(id.split('&')[0]) : undefined
+}
+/* 'tree&tree' stands for two trees that are cut at once */
+export const trees = (b) => b.act.split('&').map((id) => action(b.skill, id))
+/* the bonfire of a block: of the logs that burn (1), or the best one of the level (2, and 3 = free with the potion) */
+export function bonfire(b) {
+  const f = game.firemaking; if (!b.bf) return undefined; if (b.bf === 1) return action(b.skill, b.act)
+  return f.actions.filter((a) => a.baseBonfireInterval > 0 && !a.hasAbyssalBonfire && a.level <= f.level && (a.realm === undefined || a.realm.id === REALM)).sort((x, y) => y.level - x.level)[0]
 }
 const loose = (reg, key) => reg.getObjectByID(key) || reg.getObjectByID('melvorF:' + key) || reg.getObjectByID('melvorD:' + key)
 /* upgrade key -> {name, media, page, rank} */
@@ -81,14 +88,14 @@ export function snapshot(minFood, ch) {
 export function live() {
   const num = (x) => (typeof x === 'number' && isFinite(x) ? x : null), missing = []
   const acts = meta.acts.map(([sk, kind, id]) => {
-    const a = action(sk, id, kind); if (!a) { missing.push(id); return null } const own = kind === 'agility' || kind === 'cooking' || sk === 'melvorD:Woodcutting' || sk === 'melvorD:Firemaking'
+    if (id.includes('&')) return null; const a = action(sk, id, kind); if (!a) { missing.push(id); return null } const own = kind === 'agility' || kind === 'cooking' || sk === 'melvorD:Woodcutting' || sk === 'melvorD:Firemaking'
     return [sk === 'melvorD:Runecrafting' || a.baseExperience === undefined ? null : num(a.baseExperience), own ? num(a.baseInterval ?? a.baseFiremakingInterval) : null]
   })
   const prices = meta.items.map((id) => { const i = item(id); return i && i.sellsFor && i.sellsFor.currency === game.gp ? num(i.sellsFor.quantity) : null })
   const known = new Set(meta.acts.map((a) => a[0] + a[2])), extra = {}
   for (const id of new Set(meta.acts.map((a) => a[0]))) { const s = skill(id); if (!s || !s.actions) continue; const l = s.actions.filter((a) => (a.realm === undefined || a.realm.id === REALM) && !known.has(id + a.id)); if (l.length) extra[id] = l.map((a) => a.name) }
   const off = (id) => { const s = skill(id); return !s || s.isUnlocked === false }, no = { skills: meta.skills.filter(off), acts: [], monsters: meta.monsters.filter((id) => !game.monsters.getObjectByID(id)), dungeons: meta.dungeons.filter((id) => !dungeon(id)), boosts: meta.boosts.map((b) => b[0]).filter((k) => !upgrade(k).obj), shopItems: [] }
-  meta.acts.forEach(([sk, kind, id], n) => { if (!action(sk, id, kind)) no.acts.push(n) }); meta.shopItems.forEach((id, n) => { if (!item(id) && !bought(id)) no.shopItems.push(n) })
+  meta.acts.forEach(([sk, kind, id], n) => { if (id.split('&').some((x) => !action(sk, x, kind))) no.acts.push(n) }); meta.shopItems.forEach((id, n) => { if (!item(id) && !bought(id)) no.shopItems.push(n) })
   return { acts, most: uses(), sell: prices, missing, extra, no }
 }
 
@@ -146,7 +153,7 @@ export function activity(b) {
       const mon = game.combat.selectedMonster, area = game.combat.selectedArea; name = mon ? mon.name : ''; m = mon ? mon.media : pic('assets/media/skills/combat/combat.png')
       if (area && b && b.dungeon) { match = area.id === b.dungeon.split('/')[0] && (!stronghold(b.dungeon) || game.combat.strongholdTier === tier(b.dungeon)); if (match) { name = area.name; m = area.media } } else match = !!(b && b.mon && mon && mon.id === b.mon)
     } else if (a === game.agility) match = !!b && b.kind === 'course'
-    else if (a === game.woodcutting) { const l = [...a.activeTrees]; match = !!b && l.some((t) => t.id === b.act) && b.skill === a.id; const t = l.find((t) => b && t.id === b.act) || l[0]; if (t) { name = t.name; m = t.media } }
+    else if (a === game.woodcutting) { const l = [...a.activeTrees], w = b && b.skill === a.id && b.act ? b.act.split('&') : []; match = w.length > 0 && w.length === l.length && l.every((t) => w.includes(t.id)); if (l[0]) { name = l.map((t) => t.name).join(' + '); m = l[0].media } }
     else { const x = a === game.thieving ? a.currentNPC : a === game.astrology ? a.studiedConstellation : a === game.altMagic ? a.selectedSpell : a.masteryAction; if (x) { name = x.name; m = x.media; match = !!b && b.act === x.id && (b.kind === 'altmagic') === (a === game.altMagic) && (b.kind === 'altmagic' || b.skill === a.id) } }
   } catch { /* an activity without a selected recipe */ }
   return { state: b && b.k === 'do' && match ? 'match' : 'other', name, media: m }
@@ -161,7 +168,7 @@ export function look(b) {
   if (b.kind === 'course') return { name: game.agility.name, media: game.agility.media, page: 'melvorD:Agility' }
   if (b.kind === 'combat') { const o = b.dungeon ? dungeon(b.dungeon) : game.monsters.getObjectByID(b.mon); return { name: o ? (b.dungeon && stronghold(b.dungeon) ? o.getTierName(tier(b.dungeon)) : o.name) : b.mon || b.dungeon, media: media(o), page: 'melvorD:Combat', badge: pic('assets/media/skills/combat/combat.png') } }
   const a = action(b.skill, b.act, b.kind), s = b.kind === 'altmagic' ? game.altMagic : skill(b.skill), pg = b.kind === 'altmagic' ? 'melvorF:AltMagic' : [...game.pages.allObjects].find((p) => p.skills && p.skills[0] === skill(b.skill) && p.id !== 'melvorD:Combat')
-  return { name: a ? a.name : b.act, media: media(a), badge: s.media, skill: s.name, page: typeof pg === 'string' ? pg : pg && pg.id }
+  return { name: a ? (b.act.includes('&') ? trees(b).map((x) => x.name).join(' + ') : a.name) : b.act, media: media(a), badge: s.media, skill: s.name, page: typeof pg === 'string' ? pg : pg && pg.id }
 }
 /* herbs of a potion: they come from Farming, which the planner leaves out */
 export function herbs(b) { if (b.skill !== 'melvorD:Herblore' || b.k !== 'do') return []; const a = action(b.skill, b.act); if (!a || !a.itemCosts) return []; const got = new Set((b.needs || []).map((n) => n[0])); return a.itemCosts.filter((c) => !got.has(c.item.id) && c.item.id.endsWith('_Herb')).map((c) => [c.item.id, Math.ceil(c.quantity * b.n)]) }
