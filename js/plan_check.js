@@ -17,7 +17,7 @@ module.exports.check = (sim, g, per = 8) => {
     })
   }
   let tot = 0, chk = 0, dx = 0, dk = 0, worst = ''; for (const z of F) tot += z.dt; const seen = new Map(), bad = []
-  for (const z of F) { const k = z.a.key + z.c + z.r.worn.join(), y = seen.get(k); if (!y) seen.set(k, { ...z, one: z.dt }); else { y.dt += z.dt; if (z.dt > y.one) Object.assign(y, { st: z.st, r: z.r, one: z.dt }) } }   // one comparison for each monster + gear, weighted by all of its time
+  for (const z of F) { if (z.a.dung !== undefined) continue; const k = z.a.key + z.c + z.r.worn.join(), y = seen.get(k); if (!y) seen.set(k, { ...z, one: z.dt }); else { y.dt += z.dt; if (z.dt > y.one) Object.assign(y, { st: z.st, r: z.r, one: z.dt }) } }   // one comparison for each monster + gear, weighted by all of its time
   for (const z of [...seen.values()].sort((a, b) => b.dt - a.dt).slice(0, per)) {
     let e; try { e = sim(engineCfg(P, z.st, z.a, z.c, z.r, z.r.aps * 3600 < 60 ? 12 : 4, [])) } catch (x) { e = { err: x.message } } if (e.err || !e.selected) { bad.push(z.a.key + ' ' + (e.err || 'Monster nicht waehlbar')); continue }
     const kills = z.r.aps * 3600 / e.killsPerHour - 1, main = z.r.xp * 3600 / (e.xpPerHour[T.skills[z.a.skill].split(':')[1]] || NaN) - 1; chk += z.dt; dk += z.dt * kills; dx += z.dt * main; if (!(Math.abs(kills) < 0.08) || !(Math.abs(main) < 0.08)) bad.push(`${z.a.key.slice(7)} ${P.vars[z.c].name} Kills ${(100 * kills).toFixed(1)} % XP ${(100 * main).toFixed(1)} % [${z.r.worn.map(i => nm(T.items[i])).join(', ')}]`)

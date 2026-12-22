@@ -94,6 +94,7 @@ def fill(T,I,SI,boost_mods):
         if m['special']: m['sp']=specials(RAWMON[i]); m['passive']=RAWMON[i].get('passives') or []
         m['canSlayer']=bool(CB.MON[i]['slayer'])
         if i in ar: m['area']=ar[i]
+    for d in T['dung']: T['mon']['dungeon:'+d['id']]=dict(name=d['name'],hp=1,res=0,atype='melee',loot=d['loot']+[[d['done'],1]],lc=1,bones=None,gp=0,frost=False,special=False,off=[1,1,4000,'melee'],eva=dict(melee=1,ranged=1,magic=1),clv=0,canSlayer=False)
     cat={}
     for n,d in D.items():
         for s in d.get('attackSpells',[]): cat[ns(s['id'],n)]=[c.split(':')[1] and c for c in s.get('categories',[])]
