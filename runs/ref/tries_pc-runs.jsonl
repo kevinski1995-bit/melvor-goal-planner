@@ -401,3 +401,25 @@
 {"t":1797972525391,"g":"p_pray_slay","way":"over","fail":"no start","secs":0.002}
 {"t":1797972525782,"g":"p_herb_craft","way":"over","fail":"no start","secs":0.001}
 {"t":1797972527096,"g":"r_metal","way":"base","from":"craft99","start":1581171.2435029305,"end":1493059.6173760241,"before":1139329.980118359,"better":false,"blocks":184,"secs":210.763}
+{"t":1797972606295,"g":"thiev99","way":"over","from":"p_agi_thiev","start":694761.4090504895,"end":693179.1101902757,"before":675020.2096671696,"better":false,"blocks":59,"secs":120.058}
+{"t":1797972606711,"g":"p_range_slay","way":"old","start":2403555.511601334,"end":2398330.2673518606,"before":2403555.511601334,"better":false,"blocks":179,"secs":169.786}
+{"t":1797972632567,"g":"r_craft","way":"join","from":"r_wood>craft99>herb99>smith99>rune99>cook99>fire99","start":3249747.875879866,"end":3053031.6222643713,"before":3108064.540012875,"better":true,"blocks":288,"secs":316.936}
+{"t":1797972636009,"g":"r_craft","way":"join","from":"fire99>p_herb_craft>cook99>fletch99>smith99>rune99","start":3245614.1514936434,"end":3041402.8160106405,"before":3108064.540012875,"better":true,"blocks":293,"secs":320.106}
+{"t":1797972655737,"g":"p_def_hp","way":"fresh","start":4060898.409031675,"end":2915876.75158758,"before":2002614.2834636772,"better":false,"blocks":120,"secs":169.536}
+{"t":1797972655871,"g":"p_pray_hp","way":"old","start":3543199.159262358,"end":3187246.586186421,"before":3543199.159262358,"better":false,"blocks":170,"secs":169.784}
+{"t":1797972656157,"g":"p_cook_str","way":"fresh","start":1958008.1277570112,"end":1457795.0882138773,"better":false,"blocks":160,"secs":169.976}
+{"t":1797972657383,"g":"p_att_slay","way":"join","from":"slay99>att99","start":2348521.6154810023,"end":1939865.8069784767,"before":2414393.749494155,"better":true,"blocks":188,"secs":169.807}
+{"t":1797972659417,"g":"p_def_slay","way":"old","start":1847398.531362573,"end":1840365.628374724,"before":1847398.531362573,"better":true,"blocks":177,"secs":173.497}
+{"t":1797972659393,"g":"p_att_slay","way":"fresh","start":2678616.3522065105,"end":2314315.331973872,"before":2414393.749494155,"better":false,"blocks":111,"secs":169.807}
+{"t":1797972660115,"g":"p_magic_slay","way":"base","from":"slay99","start":3255202.1088005733,"end":3230627.3622410567,"better":true,"blocks":196,"secs":174.085}
+{"t":1797972660188,"g":"p_range_hp","way":"base","from":"hp99","start":2348198.428680814,"end":1865660.8015069014,"before":1918123.1044280324,"better":true,"blocks":157,"secs":171.277}
+{"t":1797972660382,"g":"p_def_hp","way":"after","from":"att80","start":1915903.7873520225,"end":1845664.8801195873,"before":2002614.2834636772,"better":false,"blocks":129,"secs":170.349}
+{"t":1797972693543,"g":"p_smith_craft","way":"old","start":1467438.91008304,"end":1426187.9200423076,"before":1467438.91008304,"better":true,"blocks":151,"secs":169.274}
+{"t":1797972696287,"g":"p_str_def","way":"base","from":"str99","start":1256948.959370506,"end":1244835.0578017225,"before":1256148.0351488122,"better":true,"blocks":145,"secs":169.973}
+{"t":1797972697255,"g":"p_agi_thiev","way":"join","from":"thiev99>agi99","start":1517708.3572412843,"end":1488254.094697542,"before":1468709.5348645789,"better":false,"blocks":120,"secs":169.767}
+{"t":1797972704592,"g":"r_town","way":"fresh","start":2113585.8025094476,"end":2017877.7890614504,"before":1851014.4642136237,"better":false,"blocks":115,"secs":210.172}
+{"t":1797972765685,"g":"r_peace","way":"old","start":5283703.802203131,"end":5254908.735189,"before":5283703.802203131,"better":false,"blocks":793,"secs":449.821}
+{"t":1797972776109,"g":"wc99","way":"old","start":497186.8350852203,"end":497186.8350852203,"before":497186.8350852203,"better":false,"blocks":46,"secs":120.007}
+{"t":1797972776221,"g":"cook99","way":"near","from":"cook80","start":1223496.9919971677,"end":804358.3678210276,"before":658154.0786249213,"better":false,"blocks":172,"secs":120.056}
+{"t":1797972776546,"g":"p_agi_astro","way":"base","fail":"Error: EPERM: operation not permitted, rename 'C:\\dev\\goal-planner-pc\\runs\\ref\\p_agi_astro.json.tmp5752' -> 'C:\\dev\\goal-planner-pc\\runs\\ref\\p_agi_astro.json'     at Object.renameSync (node:fs:1012:11)     at save (C:\\dev\\goal-planner-pc\\js\\solve.js:11:216)"}
+{"t":1797972780045,"g":"p_def_hp","way":"old","start":1710924.808382491,"end":1686095.413311975,"before":1710924.808382491,"better":true,"blocks":125,"secs":172.95}
