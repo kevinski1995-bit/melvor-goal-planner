@@ -378,7 +378,7 @@ Bound.prototype.pace = function (sid, lv, w, l, M) {
 }
 const r50_ = x => Math.max(250, Math.round(x / 50) * 50)
 Bound.prototype.specMost = function (w, iv) { return w.spMost ??= Math.max(1, this.specWorth(w.spec, iv)) * 1.1 }
-const BV = 6      // number of the bounds: raise it when older ones may be wrong, they are then thrown away
+const BV = 7      // number of the bounds: raise it when older ones may be wrong, they are then thrown away
 module.exports = { Bound, LP, BV }
 if (require.main === module) {
   const fs = require('fs'), path = require('path'), T = JSON.parse(fs.readFileSync(__dirname + '/tables.json')); const g = process.argv[2], pl = JSON.parse(fs.readFileSync(path.join(__dirname, '../runs/plans', g + '.json'))), B = new Bound(T, T.goals[g]), at = +process.argv[4] || pl.seconds, P = B.program(T.goals[g], at, { log: 1, W: require('./early.js').reachable(T, T.goals[g], at) })      // at < plan: only what can exist by then. No solution within 'at' seconds proves that every plan takes longer
