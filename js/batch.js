@@ -9,7 +9,7 @@ if (process.argv[2] === 'worker') {
   process.on('message', ({ g, secs, seed }) => {
     const r = { g }; try {
       const P = new Search(T, T.goals[g], seed), old = load(g); let p = null
-      if (old) { const q = P.plan(old.genes.map(x => C.from(x))); if (P.repair(q, Infinity, 0, 300)) p = q; if (old.model === MODEL) r.before = old.seconds }
+      if (old) { const q = P.plan(old.genes.map(x => C.from(x))); if (P.repair(q, Infinity, 0, 300)) p = q; if (!T.goals[g].mxp.length && !q.genes.some(x => x.p)) { const w = P.plan(q.genes.map(x => x.k === 'do' ? { ...x, p: 1 } : x)); if (P.repair(w, Infinity, 0, 300) && (!p || w.T < p.T)) p = w } if (old.model === MODEL) r.before = old.seconds }
       const big = /^all/.test(g), fresh = !p || seed % 2 && !big; if (fresh) { const f = P.race(secs * (p ? 0.6 : 0.8), big ? 3000 : 400); if (f && (!p || P.score(f) < P.score(p))) p = f }
       if (!p) r.why = P.why ? `${P.why.kind} ${T.items[P.why.what] || P.why.what}` : '?'
       else {
