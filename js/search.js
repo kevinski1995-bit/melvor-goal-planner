@@ -1,0 +1,99 @@
+'use strict'
+/* Local search over whole plans (simulated annealing). Every change is repaired by backward chaining, so all accepted plans run in the game. */
+const { Planner } = require('./planner.js')
+const { Short, BIG } = require('./core.js')
+const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, train: 6, variant: 3, join: 5, trim: 3, style: 4, ruin: 4 }
+const NAMES = Object.keys(MOVES), TOTAL = NAMES.reduce((s, m) => s + MOVES[m], 0)
+class Search extends Planner {
+  weighted(l, w) { let s = 0; for (const x of w) s += x; let r = this.rng.next() * s; for (let n = 0; n < l.length; n++) { r -= w[n]; if (r <= 0) return l[n] } return l[l.length - 1] }
+  mutate(p) {
+    const R = this.rng, g = p.genes, n = g.length, T = this.T; if (!n) return null; let r = R.next() * TOTAL, m = NAMES[0]; for (const x of NAMES) { r -= MOVES[x]; if (r <= 0) { m = x; break } }
+    const dur = i => p.snap[i + 1][0] - p.snap[i][0]; let k = R.int(n); if (R.next() < 0.6) k = this.byTime(p)
+    const x = g[k], st = p.snap[k][1], q = this.clone(p), h = q.genes, ok = from => [m, q, from]
+    const isDo = x.k === 'do', a = isDo ? this.act(x.a) : null, u = x.u
+    switch (m) {
+      case 'drop': h.splice(k, R.of([1, 1, 1, 2, 3, 6])); return ok(k)
+      case 'move': { let j = R.next() < 0.5 ? R.int(n) : Math.max(0, Math.min(n - 1, k + R.of([-3, -2, -1, 1, 2, 3]))); if (j === k) return null; const b = h.splice(k, R.of([1, 1, 2, 3])); j = Math.min(j, h.length); h.splice(j, 0, ...b); return ok(Math.min(j, k)) }
+      case 'source': {
+        if (!isDo) return null; let l, amt; const gx = this.openXp(st)
+        switch (u[0]) { case 'have': l = this.src(st, 'item', u[1]); amt = u[2]; break; case 'xp': l = this.src(st, 'xp', u[1]); amt = u[2] - st.xp[u[1]]; break; case 'marks': l = this.src(st, 'marks', u[1]); amt = u[2]; break; case 'gp': l = this.src(st, 'gp'); amt = u[2]; break; case 'goal': if (this.goal.gp) { l = this.src(st, 'gp'); amt = this.goal.gp } else if (gx) { l = this.src(st, 'xp', gx[0]); amt = gx[1] - st.xp[gx[0]] } else return null; break; default: return null }
+        const b = this.choose(st, l, amt, x.a); if (!b) return null; h[k] = { k: 'do', a: b.key, c: 0, u }; return ok(k)
+      }
+      case 'amount': {
+        if (!isDo) return null; const f = R.of([.5, .8, .9, .97, 1.03, 1.1, 1.25, 1.5, 2]); let v
+        if (u[0] === 'have' || u[0] === 'sec' || u[0] === 'gp') v = [u[0], u[1], u[2] * f]
+        else if (u[0] === 'xp') { let L = this.level(u[2]) + R.of([-10, -5, -3, -2, -1, 1, 2, 3, 5, 10]); if (R.next() < 0.5) L = R.of(T.unlocks[u[1]]); L = Math.max(2, Math.min(99, L)); v = ['xp', u[1], this.X(L) + 1e-6]; if (v[2] <= st.xp[u[1]]) return null } else return null
+        h[k] = { ...x, u: v }; return ok(k)
+      }
+      case 'split': {
+        if (!isDo || u[0] === 'sec') return null; const d = dur(k); if (d < 20) return null
+        if (u[0] === 'xp' || u[0] === 'goal' && this.goal.xp.length) {
+          const s = u[0] === 'xp' ? u[1] : a.skill, L0 = this.level(st.xp[s]), L1 = this.level(p.snap[k + 1][1].xp[s]); if (L1 <= L0 + 1) return null; let L = L0 + 1 + R.int(L1 - L0); const l = T.unlocks[s].filter(z => z > L0 && z <= L1); if (l.length && R.next() < 0.7) L = R.of(l)
+          const s2 = this.copy(st); s2.xp[s] = this.X(L); const b = this.choose(s2, this.src(s2, 'xp', s), 1e4, x.a); if (!b) return null; const y = { k: 'do', a: b.key, c: 0, u }, cut = ['xp', s, this.X(L) + 1e-6]
+          if (R.next() < 0.8) h.splice(k, 1, { ...x, u: cut }, y); else h.splice(k, 1, { ...y, u: cut }, x)
+        } else h.splice(k, 1, { ...x, u: ['sec', 0, d * R.next()] }, x); return ok(k)
+      }
+      case 'tool': {
+        const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind !== 'combat'); if (j < 0) return null; const s = p.snap[j][1], b = this.act(g[j].a), c = []
+        for (const o of b.kind === 'course' ? this.agiB : this.boostList(b)) { const z = T.boosts[o]; if (s.own[o] || !z.ok || this.noBuy[o]) continue; c.push([1 + this.price(o) + this.ulock(s, z.reqs), o]) } if (!c.length) return null
+        this.temp = 1; const o = this.pick(c)[1]; this.temp = 4; h.splice(j, 0, { k: 'buy', g: o }); return ok(j)
+      }
+      case 'wear': {
+        const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const s = p.snap[j][1], at = T.styles[this.act(g[j].a).style].at, lv = this.levels(s), V = this.live(s), c = []
+        for (const e of T.eq) { const i = e.i; if (s.items[i] >= 1 || e.atype && e.atype !== at || !e.reqs.every(([z, q]) => q <= (lv[this.cs.indexOf(z)] ?? 1) + 5)) continue; if (this.shop.has(i)) c.push([30 + this.shop.get(i)[1] * this.cg, i]); else if (this.ci[i] < 1e16) c.push([30 + this.ci[i], i]) } if (!c.length) return null
+        this.temp = 1; const i = this.pick(c)[1]; this.temp = 4; if (this.shop.has(i)) h.splice(j, 0, { k: 'item', i }); else { const l = this.src(s, 'item', i), b = l.length ? this.choose(s, l, 1) : null; if (!b) return null; h.splice(j, 0, { k: 'do', a: b.key, c: 0, u: ['have', i, 1] }) } return ok(j)
+      }
+      case 'train': {
+        const S = this.trainable ||= T.skills.map((_, s) => s).filter(s => T.unlocks[s].length > 1 && (this.src_.xp.has(s) || this.cs.includes(s))); const s = isDo && R.next() < 0.5 ? a.skill : R.of(S), L = this.level(st.xp[s]), l = T.unlocks[s].filter(z => z > L).slice(0, 4); if (!l.length) return null
+        const z = this.trainer(st, s, this.X(R.of(l)) + 1e-6); if (!z) return null; h.splice(k, 0, ...z); return ok(k)
+      }
+      case 'variant': { if (!isDo || !a.combos || a.combos.length < 2) return null; const c = R.int(a.combos.length); if (c === x.c) return null; h[k] = { ...x, c }; return ok(k) }
+      case 'join': {
+        if (!isDo) return null; const l = []; g.forEach((y, i) => { if (i !== k && y.k === 'do' && y.a === x.a && y.c === x.c) l.push(i) }); if (!l.length) return null; const j = R.of(l), i0 = Math.min(j, k), i1 = Math.max(j, k), u0 = g[i0].u, u1 = g[i1].u, v = u0[0] === 'have' && u1[0] === 'have' && u0[1] === u1[1] ? ['have', u0[1], u0[2] + u1[2]] : u1
+        if (R.next() < 0.5) { h[i0] = { ...x, u: v }; h.splice(i1, 1) } else { h[i1] = { ...x, u: v }; h.splice(i0, 1) } return ok(i0)
+      }
+      case 'style': {                              // another fighting style for one or all fights; what only served the old one goes
+        const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const old = this.act(g[j].a).style, sid = R.of(Object.keys(T.styles)), one = R.next() < 0.3; if (sid === old) return null; let f = -1
+        g.forEach((y, i) => { if (y.k !== 'do' || !y.a.startsWith('combat:') || one && i !== j) return; const [c, mod, mon, sy] = y.a.split(':'); if (sy !== old) return; const b = [c, mod, mon, sid].join(':'); if (!T.tiers[b]) return; h[i] = { ...y, a: b }; if (f < 0) f = i }); if (f < 0) return null
+        if (T.styles[sid].at !== T.styles[old].at) f = Math.min(f, this.prune(p, h, i => this.eqItem[i] || this.runes.has(i)))
+        return ok(f)
+      }
+      case 'ruin': {                               // take out a stretch (or a random part) completely, repair builds it anew
+        const w = 2 + R.int(Math.max(2, Math.min(25, n / 2))), i0 = Math.max(0, k - R.int(w)); if (R.next() < 0.5) { h.splice(i0, w); return ok(i0) } const pr = 0.3 + 0.7 * R.next(); let f = -1; for (let i = Math.min(n - 1, i0 + w); i >= i0; i--) if (R.next() < pr) { h.splice(i, 1); f = i } return f < 0 ? null : ok(f)
+      }
+      case 'trim': { const e = p.snap[n][1]; for (let j = n - 1; j >= 0; j--) if (g[j].k === 'do' && g[j].u[0] === 'have' && !this.gItem[g[j].u[1]]) { const z = g[j].u, w = e.items[z[1]] - Math.min(1, this.keep[z[1]]); if (w > 1e-3 * z[2] && w > 1e-6) { h[j] = { ...g[j], u: ['have', z[1], Math.max(1e-3, z[2] - w)] }; return ok(j) } } return null }
+    } return null
+  }
+  /* removes from h the blocks that only make items with f(item), and then the blocks that only served those; returns the first index */
+  prune(p, h, f) {
+    let first = h.length; const bad = new Set(); for (let i = h.length - 1; i >= 0; i--) { const x = h[i]; if (x.k !== 'do' || x.u[0] !== 'have' || this.gItem[x.u[1]] || this.act(x.a).kind === 'combat') continue; if (f(x.u[1])) { this.act(x.a).inp.forEach(z => bad.add(z[0])); h.splice(i, 1); first = Math.min(first, i) } else if (bad.has(x.u[1])) { this.act(x.a).inp.forEach(z => bad.add(z[0])); h.splice(i, 1); first = Math.min(first, i) } }
+    return Math.min(first, Math.max(0, h.length))
+  }
+  openXp(st) { const l = this.goal.xp.filter(([s, x]) => st.xp[s] < x); return l.length ? this.rng.of(l) : null }
+  byTime(p, f) { const l = [], w = []; p.genes.forEach((g, i) => { if (!f || f(g)) { l.push(i); w.push(p.snap[i + 1][0] - p.snap[i][0] + p.T / 500 + 1) } }); return l.length ? this.weighted(l, w) : -1 }
+  boostList(a) { if (!this.boostsOf.has(a.key)) this.boostsOf.set(a.key, a.boost.map(b => b[0])); return this.boostsOf.get(a.key) }
+  /* annealing from pl for secs seconds; T0 = accepted worsening at the start (share of the plan's time) */
+  anneal(pl, secs, T0 = 0.02, log = 0) {
+    let best = pl, cur = pl; const t0 = Date.now(); let last = t0, n = 0
+    for (; ;) {
+      const f = (Date.now() - t0) / (secs * 1000); if (f >= 1) break; n++; const Tm = Math.max(1e-5, T0 * (1 - f) ** 2) * this.score(cur), z = this.mutate(cur); if (!z) continue
+      let [m, q, k] = z; const c = this.stat_[m] ||= [0, 0, 0]; c[0]++; const lim = this.score(cur) - Tm * Math.log(Math.max(this.rng.next(), 1e-12)); if (!this.repair(q, lim, Math.min(k, q.snap.length - 1), m === 'ruin' || m === 'style' ? 60 : 25)) continue
+      c[1]++; const g = this.clean(q); if (g.length < q.genes.length) { const r = this.plan(g); if (this.repair(r, lim, 0, 5) && this.score(r) <= this.score(q)) q = r }
+      const s = this.score(q); if (s < lim) { if (s < this.score(cur) - 1e-6) c[2]++; cur = q; if (s < this.score(best) - 1e-6) best = q }
+      if (log && Date.now() - last > log * 1000) { last = Date.now(); console.log(`    ${((last - t0) / 1000).toFixed(0)}s  ${(best.T / 3600).toFixed(4)} h  ${best.genes.length} blocks  now ${(cur.T / 3600).toFixed(4)}  tries ${n}`) }
+    } this.tries += n; return best
+  }
+  /* many different starts, short annealing, the better half goes on with twice the time (successive halving) */
+  race(secs, tries = 400, max = 24) {
+    const t0 = Date.now(), L = []; while (L.length < max && (Date.now() - t0 < secs * 200 || L.length < 2 && Date.now() - t0 < secs * 600)) { const p = this.plan(); this.temp = [4, 2, 8][L.length % 3]; if (this.repair(p, L.length > 3 ? 4 * Math.min(...L.map(q => q.T)) : Infinity, 0, tries)) L.push(p); else this.why = p.why } this.temp = 4; if (!L.length) return null
+    let l = L; const rounds = Math.max(1, Math.ceil(Math.log2(l.length)) + 1), rest = secs - (Date.now() - t0) / 1000, each = Math.max(0.5, rest) / rounds
+    for (let r = 0; r < rounds; r++) { l = l.map(p => this.anneal(p, each / l.length, r === rounds - 1 ? 0.02 : 0.04)).sort((a, b) => this.score(a) - this.score(b)); if (l.length > 1) l = l.slice(0, Math.ceil(l.length / 2)) }
+    return l[0]
+  }
+}
+module.exports = { Search }
+if (require.main === module) {
+  const T = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'tables.json'))), { Conv } = require('./convert.js'), C = new Conv(T), g = process.argv[2], secs = +process.argv[3] || 20
+  let t = Date.now(); const P = new Search(T, T.goals[g], +process.argv[4] || 1); console.log('estimate', Date.now() - t, 'ms'); t = Date.now(); let p = process.env.RACE ? P.race(secs / 2) : P.begin(12, 20); console.log('start', p ? (p.T / 3600).toFixed(4) : P.why, p && p.genes.length, Date.now() - t, 'ms')
+  if (p) { p = P.anneal(p, secs, 0.03, secs / 5); console.log(g, (p.T / 3600).toFixed(4), 'h', P.tries, 'tries', P.steps, 'steps', JSON.stringify(P.stat_)); if (process.argv[5]) for (const [k, x] of p.genes.entries()) console.log((p.snap[k][0] / 3600).toFixed(3), JSON.stringify(C.to(x)), (p.snap[k + 1][0] - p.snap[k][0]).toFixed(0)) }
+}

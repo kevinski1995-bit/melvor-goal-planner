@@ -10,7 +10,9 @@ replace, split, other tool, other source ...), repairs them and keeps what is fa
 Every accepted plan is executable, so its time is a valid upper bound. The search leaves nothing out on principle: every action
 and every purchase of the engine can be drawn. It proves nothing; the proof is the business of psearch / fast."""
 import sys, os, time, math, random, json
-from psearch import *
+if sys.implementation.name=='pypy': sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'pypy_stubs'))
+import multiprocessing as mp
+from search import *
 from planner2 import _mastery_milestones
 import search as search_
 TIERS={}; KEY_={}                         # one id can stand for several entries: other recipes for the same thing get a key of their own

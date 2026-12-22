@@ -1,0 +1,239 @@
+'use strict'
+/* Rate model and block simulation: the JavaScript twin of model.rates / bound3.finish_rates / fights.rates / improve.Env.play.
+   T = tables (js/tables.json; in the mod built from the game's registries). Everything is expected value ("mean model"). */
+const NUM = 10, BIG = 1e18
+class Short { constructor(k, kind, what = 0, amt = 0) { this.k = k; this.kind = kind; this.what = what; this.amt = amt } }
+const pyround = x => { const f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : f % 2 ? f + 1 : f }
+const r50 = x => Math.max(250, pyround(x / 50) * 50)
+
+class Core {
+  constructor(T, goal) {
+    this.T = T; const nI = T.items.length, nS = T.skills.length
+    this.nI = nI; this.nS = nS; this.nM = T.mids.length; this.nF = T.marks.length; this.nB = T.boosts.length
+    this.sell = Float64Array.from(T.sell); this.xpt = Float64Array.from(T.xpt)
+    this.sellable = []; for (let i = 0; i < nI; i++) if (T.sell[i] > 0) this.sellable.push(i)
+    this.sellable.sort((a, b) => T.sell[a] - T.sell[b])
+    this.open = new Map(T.open); this.mat = new Float64Array(nI); for (const [i, p] of T.mat) this.mat[i] = p
+    this.gearItem = new Uint8Array(nI); for (const i of T.gearitems) this.gearItem[i] = 1
+    this.eqItem = new Uint8Array(nI); for (const e of T.eq) this.eqItem[e.i] = 1
+    this.foodHeal = new Float64Array(nI); for (const [i, h] of T.food) this.foodHeal[i] = h
+    this.glove = new Map(T.gloves.map(g => [g[0], g])); this.shop = new Map(T.shop.map(g => [g[0], g]))
+    this.ms = T.milestones.map(l => this.nextTable(l)); this.mm = T.mm.map(l => this.nextTable(l)); this.mtier = T.mm.map(l => { const t = new Uint8Array(100); for (let L = 1; L < 100; L++) t[L] = l.filter(x => x <= L).length; return t })
+    this.unl = T.skills.map((_, s) => { const t = new Float64Array(100); for (let L = 1; L < 100; L++) t[L] = T.ulev[s].filter(x => x <= L).length; return t })
+    this.cap = T.nm.map(n => n * 500000)
+    this.mOf = T.skills.map((_, s) => T.mskill.map((x, m) => x === s ? m : -1).filter(m => m >= 0))
+    this.runes = new Set(T.spells.flatMap(s => s.runes.map(r => r[0]))); this.ammo = new Set(T.eq.filter(e => e.slot === 'Quiver' || e.thrown).map(e => e.i))
+    this.cs = T.cs; this.HP = T.skills.indexOf('melvorD:Hitpoints'); this.MAG = T.skills.indexOf('melvorD:Magic'); this.AGI = T.skills.indexOf('melvorD:Agility'); this.SLAY = T.skills.indexOf('melvorD:Slayer')
+    this.THIEV = T.skills.indexOf('melvorD:Thieving'); this.ATT = T.skills.indexOf('melvorD:Attack'); this.STR = T.skills.indexOf('melvorD:Strength'); this.DEF = T.skills.indexOf('melvorD:Defence'); this.RNG = T.skills.indexOf('melvorD:Ranged')
+    this.ctxs = new Map(); this.fc = new Map(); this.sc = new Map(); this.xc = new Map(); this.gene = 0; this.steps = 0
+    this.course = { key: 'AGI', id: 'AGI', skill: this.AGI, kind: 'course', m: -1, reqs: [], inp: [], combos: [{ name: '', reqs: [], tabs: [], mods: [], use: [] }] }
+    if (goal) this.setGoal(goal)
+  }
+  setGoal(g) {
+    this.goal = g; this.gItem = new Float64Array(this.nI); for (const [i, q] of g.items) this.gItem[i] = q
+    this.gXp = new Float64Array(this.nS); for (const [s, x] of g.xp) this.gXp[s] = x
+    this.keep = new Float64Array(this.nI); for (const i of this.T.keep) this.keep[i] = 1
+    for (const [i, q] of g.items) this.keep[i] = Math.max(q, this.keep[i]); for (const [i] of this.T.gloves) this.keep[i] = BIG
+    this.noBuy = new Uint8Array(this.nB); for (const b of g.buy || []) this.noBuy[b] = 1
+  }
+  nextTable(l) { const t = new Uint8Array(100); for (let L = 0; L < 100; L++) { const n = l.find(m => m > L); t[L] = n || 0 } return t }
+  level(x) { const t = this.xpt; let lo = 0, hi = 99; while (lo < hi) { const m = (lo + hi) >> 1; if (t[m] <= x) lo = m + 1; else hi = m } return lo < 1 ? 1 : lo }
+  X(L) { return this.xpt[L - 1] }
+  root() {
+    const s = { xp: new Float64Array(this.nS), mxp: new Float64Array(this.nM), pool: new Float64Array(this.nS), items: new Float64Array(this.nI), marks: new Float64Array(this.nF), own: new Uint8Array(this.nB), gp: 0, log: [] }
+    for (const [k, x] of this.T.root.xp) s.xp[k] = x; return s
+  }
+  copy(s) { return { xp: s.xp.slice(), mxp: s.mxp.slice(), pool: s.pool.slice(), items: s.items.slice(), marks: s.marks.slice(), own: s.own.slice(), gp: s.gp, log: [] } }
+  has(st, r) { const [t, i, x] = r; return t === 0 ? st.xp[i] >= x : t === 1 ? st.mxp[i] >= x : t === 2 ? (st.items[i] >= 1 ? 1 : 0) >= x : t === 3 ? st.marks[i] >= x : false }
+  funds(st) { let f = st.gp; const l = this.sellable, it = st.items, k = this.keep, p = this.sell; for (let n = 0; n < l.length; n++) { const i = l[n], q = it[i] - k[i]; if (q > 0) f += q * p[i] } return f }
+  done(st) {
+    const g = this.goal
+    for (const [s, x] of g.xp) if (st.xp[s] + 1e-6 < x) return false
+    for (const [i, q] of g.items) if (st.items[i] + 1e-6 < q) return false
+    for (const [m, x] of g.mxp) if (st.mxp[m] + 1e-6 < x) return false
+    return !(g.gp && st.gp + 1e-6 < g.gp && this.funds(st) + 1e-6 < g.gp)
+  }
+  // ---- rates that only depend on owned boosts, combo, gear, mastery tier, pool step (and the level for thieving)
+  sums(a, c, gear, own, mt, ps) {
+    const S = Object.create(null), sp = []
+    const add = (l, n = 1) => { for (const m of l) if (m.length === 3) sp.push([m[0], m[1] * n, m[2]]); else S[m[0]] = (S[m[0]] || 0) + m[1] * n }
+    for (const [g, l] of a.boost) if (own[g]) add(l)
+    for (const [L0, sl, mx, l] of a.mast) if (mt >= L0) add(l, sl ? Math.floor((Math.min(mt, mx) - L0) / sl) + 1 : 1)
+    for (let n = 0; n < a.pool.length; n++) if (n < ps) add(a.pool[n][1])
+    if (c) add(c.mods); for (const g of gear) add(g[2]); return [S, sp]
+  }
+  rates(a, c, gear, own, ml, ps, lvl) {
+    const T = this.T, [S_, sp] = this.sums(a, c, gear, own, ml, ps), S = k => S_[k] || 0, WC = 'melvorD:Woodcutting', sk = T.skills[a.skill]
+    const pct = S('skillInterval') + (a.id === 'melvorF:FISHERMAN' ? S('summoningSynergy_Octopus_Leprechaun') : 0)
+    const I = r50(a.ms * (1 + pct / 100) + S('flatSkillInterval')); let dbl = Math.min(100, Math.max(0, S('skillItemDoublingChance') + S('globalItemDoublingChance')))
+    if (S('halveWoodcuttingDoubleChance') && sk === WC) dbl /= 2
+    const pres = Math.min(80 + S('skillPreservationCap'), Math.max(0, S('skillPreservationChance'))), xpm = S('skillXP') + S('nonCombatSkillXP') + (a.kind === 'altmagic' ? S('altMagicSkillXP') : 0), mxm = S('masteryXP')
+    let succ = 1, cycle = I
+    if (a.kind === 'cooking') succ = Math.min(1, (70 + S('successfulCookChance')) / (100 + S('cookingSuccessCap')))
+    if (a.kind === 'thieving') { succ = Math.min(1, (100 + lvl + S('thievingStealth')) / (100 + a.perc)); cycle = I + (1 - succ) * 3000 * (1 + S('thievingStunInterval') / 100) }
+    if (a.kind === 'mining') { const hp = 5 + S('flatMiningNodeHP'), nd = Math.min(100, S('noMiningNodeDamageChance')) / 100; cycle = I + Math.max(250, a.respawn * (1 + S('miningNodeRespawnInterval') / 100)) / (nd < 1 ? hp / (1 - nd) : 1e9) }
+    const aps = 1000 / cycle, items = new Map(), xp2 = [], marks = []; let gpb = a.gp
+    const add = (i, q) => { if (q) items.set(i, (items.get(i) || 0) + q) }
+    if (a.kind === 'thieving' && a.gpmax) { const mn = Math.max(1, Math.floor(a.gpmax * S('minThievingCurrencyGain') / 100)); gpb = (mn + a.gpmax) / 2 + S('flatThievingCurrencyGain') }
+    let xp = aps * a.xp * succ * (1 + xpm / 100), gp = aps * succ * gpb * (1 + S('currencyGain') / 100), fishq = 1, dblf = 1 + dbl / 100, js = null
+    if (a.fish) {
+      let { fc, jc, sc } = a.fish; sc += S('bonusFishingSpecialChance') / 100; fc -= S('bonusFishingSpecialChance') / 100; const sh = Math.min(fc, S('fishingSpecialChance') / 100); fc -= sh; sc += sh
+      if (S('cannotFishJunk')) { fc += jc; jc = 0 } fc = Math.max(0, fc); xp = aps * (a.fish.bxp * (fc + sc) + jc) * (1 + xpm / 100); fishq = fc; js = [jc, sc]; dblf *= 1 + Math.min(100, S('fishingMasteryDoublingChance')) / 100
+    }
+    const red = S('skillCostReduction')
+    for (const [it, q0] of a.out) {
+      const q = sk === 'melvorD:Fishing' ? fishq : q0, base = (q + S('flatBasePrimaryProductQuantity') + Math.min(100, S('flatBasePrimaryProductQuantityChance')) / 100) * (1 + S('basePrimaryProductQuantity') / 100)
+      let qty = base * dblf * 2 ** S('doubleItemsSkill') + S('flatAdditionalPrimaryProductQuantity') + S('additionalPrimaryProductChance') / 100
+      if (a.kind === 'cooking' && a.perfect >= 0) { const pc = Math.min(100, Math.max(0, S('perfectCookChance'))) / 100; add(a.perfect, aps * succ * qty * pc); qty *= 1 - pc }
+      add(it, aps * succ * qty); for (const [k, v, j] of sp) if (k === 'additionalItemBasedOnPrimaryQuantityChance') add(j, aps * qty * v / 100)
+    }
+    for (const [k, v, j] of sp) { if (k === 'randomProductChance') add(j, aps * v / 100 * (1 + S('flatBaseRandomProductQuantity'))); else if (k === 'additionalRandomSkillItemChance') add(j, aps * v / 100); else if (k === 'flatAdditionalSkillItem') add(j, aps * v) }
+    let gemm = 1; if (a.kind === 'mining') { if (S('bonusCoalMining')) add(T.coal, aps * S('bonusCoalMining')); gemm = (1 + S('miningGemChance')) * (1 + S('offItemChance') / 100) }
+    if (a.log !== undefined) gp += aps * this.sell[a.log] * S('firemakingLogCurrencyGain') / 100
+    const rpres = a.kind === 'altmagic' ? Math.min(80, S('runePreservationChance') + S('altMagicRunePreservationChance')) : 0
+    for (const [it, q, shard, rune, hide] of a.inp) {
+      let qq = q; const sc = sk === 'melvorD:Smithing' && it === T.coal
+      if (red || sc) { const rr = red + (sc ? -S('smithingCoalCost') : 0); if (rr || S('flatSmithingCoalCost')) qq = Math.max(1, Math.ceil(q * (1 - Math.min(80, rr) / 100)) + (sc ? S('flatSmithingCoalCost') : 0)) }
+      if (sk === 'melvorD:Summoning') qq = shard ? Math.max(1, q + S('flatSummoningShardCost') + S(`flatTier${a.tier}SummoningShardCost`)) : Math.max(1, Math.ceil(q * (1 - Math.min(80, S('nonShardSummoningCostReduction')) / 100)))
+      if (sk === 'melvorD:Crafting' && hide && S('flatCraftingDragonhideCost')) qq = Math.max(1, qq + S('flatCraftingDragonhideCost'))
+      add(it, -aps * qq * (1 - (a.kind === 'altmagic' && rune ? rpres : pres) / 100))
+    }
+    const w = S('woodcuttingXPAddedAsFiremakingXP'); if (w && sk === WC) xp2.push([T.skills.indexOf('melvorD:Firemaking'), xp * w / 100])
+    const tp = Math.min(80, Math.max(0, S('summoningChargePreservationChance'))) / 100, eq = new Set()
+    if (c) for (const [it, cons, L, f] of c.tabs) { eq.add(f); if (cons) { add(it, -aps * (1 - tp)); xp2.push([T.skills.indexOf('melvorD:Summoning'), aps * (I / 1000) * L / ((L + 10) / 10)]) } }
+    for (const [f, d] of a.fams) marks.push([f, aps * Math.min(1, (eq.has(f) ? (a.m >= 0 ? 2.5 : 2) : 1) * I / d / 100)])
+    // side products (finish_rates)
+    for (const [i, q] of a.side) add(i, aps * succ * q * (i === T.nest && S('woodcuttingJewelryChance') ? 1 - Math.min(100, S('woodcuttingJewelryChance')) / 100 : 1))
+    if (a.kind === 'thieving') {
+      let im = 1, gm = 1; if (S('summoningSynergy_Leprechaun_Devil') > 0) { im = 1.9; gm = 1.35 }
+      if (S('summoningSynergy_Ent_Leprechaun') > 0 && a.id === 'melvorF:LUMBERJACK') { add(T.nest, aps * succ * S('summoningSynergy_Ent_Leprechaun')); gm = 0 } gp *= gm
+      const bonus = S('summoningSynergy_Octopus_Leprechaun') > 0 && a.id === 'melvorF:FISHERMAN' ? 2 : 0; let tot = 0; for (const [, q] of a.loot) tot += q; const pd = tot ? 0.75 : 0
+      if (S('thievingAutoSellPrice') > 0) for (const [i, q] of a.loot) gp += aps * succ * q * this.sell[i] * S('thievingAutoSellPrice')
+      else for (const [i, q] of a.loot) add(i, aps * succ * im * (q + (bonus + S('flatAdditionalThievingCommonDropQuantity')) * q / (tot || 1) * 0.75))
+      if (a.id === 'melvorF:MINER' && S('thievingMinerRandomBarChance') > 0) for (const b of T.bars) add(b, aps * succ * pd * S('thievingMinerRandomBarChance') / 100 / T.bars.length)
+      if (a.id === 'melvorF:BOB_THE_FARMER' && S('thievingFarmerHerbSackChance') > 0) add(T.sack, aps * succ * pd * S('thievingFarmerHerbSackChance') / 100)
+      for (const [i, q] of a.auniq) add(i, aps * succ * (q + S('thievingAreaUniqueChance') / 100) * (1 + S('thievingAreaUniqueChancePercent') / 100))
+    }
+    if (a.kind === 'cooking' && S('flatCoalGainedOnCookingFailure') > 0) add(T.coal, aps * (1 - succ) * S('flatCoalGainedOnCookingFailure'))
+    if (S('additionalRandomGemChance') > 0) for (const [i, q] of T.gems) add(i, aps * Math.min(100, S('additionalRandomGemChance')) / 100 * q)
+    if (a.kind === 'mining' && S('miningBarChance') > 0) for (const b of a.bar) add(b, aps * Math.min(100, S('miningBarChance')) / 100)
+    if (js) {
+      const [jc, sc] = js, sm = 1 + Math.min(100, S('fishingAdditionalSpecialItemChance')) / 100, y = Math.min(100, S('summoningSynergy_4_5')) / 100
+      for (const [i, q] of a.fish.junk) add(i, aps * jc * q)
+      for (const [i, q, gem] of a.fish.special) { add(i, aps * sc * q * sm); if (gem && y > 0) for (const [gi, gq] of T.gems) add(gi, aps * sc * q * y * gq) }
+      if (S('fishingCookedChance') > 0) for (const o of a.fish.cooked) add(o, aps * (1 - jc - sc) * Math.min(100, S('fishingCookedChance')) / 100)
+    }
+    if (a.gems) for (const [i, q] of a.gems) add(i, aps * q * gemm * (1 + Math.min(100, S('summoningSynergy_4_5')) / 100))
+    if (c && c.pot) { const ch = Math.max(1, Math.floor((c.pot[1] + S('flatPotionCharges')) * (1 + S('potionCharges') / 100))) / (1 - Math.min(80, S('potionChargePreservationChance')) / 100); add(c.pot[0], -aps / ch) }
+    if (a.nu) add(a.nu[0], aps * a.nu[1] * 1.99 / a.perc / 100)
+    if (c) for (const i of c.use) add(i, -aps)
+    this.unpack(items); const mi = (a.mint || I) / 1000
+    return this.pack({ aps, xp, gp, xp2, marks, mk: a.m >= 0 ? aps * mi / 2 * (1 + mxm / 100) : 0, pcap: 1 + S('masteryPoolCap') / 100, tok: 1 + S('flatMasteryTokens') }, items)
+  }
+  unpack(items) { for (const [i, q] of [...items]) if (q > 0 && this.open.has(i)) { items.delete(i); for (const [o, x] of this.open.get(i)) items.set(o, (items.get(o) || 0) + q * x) } }
+  pack(r, items) {
+    r.n = 0; r.it = new Int32Array(items.size); r.iq = new Float64Array(items.size); r.fr = 0; for (const [i, q] of items) if (q) { r.it[r.n] = i; r.iq[r.n++] = q }
+    r.neg = []; for (let n = 0; n < r.n; n++) if (r.iq[n] < 0) r.neg.push(n); return r
+  }
+  item(r, i) { for (let n = 0; n < r.n; n++) if (r.it[n] === i) return r.iq[n]; return 0 }
+  xpr(a, r, s) { let x = a.skill === s ? r.xp : 0; for (const z of r.xp2) if (z[0] === s) x += z[1]; return x }
+  mark(r, f) { for (const z of r.marks) if (z[0] === f) return z[1]; return 0 }
+  value(r) { let f = r.gp; for (let n = 0; n < r.n; n++) f += r.iq[n] * this.sell[r.it[n]]; return f }
+  tier(st, key) { const l = this.T.tiers[key]; if (l.length > 1) for (let n = l.length - 1; n > 0; n--) { const a = this.T.acts[l[n]]; if (a.reqs.every(q => q[0] !== 1 || this.has(st, q))) return a } return this.T.acts[l[0]] }
+  poolStep(st, s) { const l = this.T.pct[s]; if (!this.cap[s]) return 0; const f = 100 * st.pool[s] / this.cap[s]; let n = 0; for (const p of l) if (f >= p) n++; return n }
+  /* context of a block: action, variant and worn gear are fixed, owned boosts too -> table of rate records */
+  ctx(st, a, ci, gear) {
+    let k = `${a.key}|${a.idx}|${ci}|`; for (const g of gear) k += g[0] + ','; k += '|'; for (const b of a.boost) if (st.own[b[0]]) k += b[0] + ','
+    let z = this.ctxs.get(k); if (!z) { if (this.ctxs.size > 60000) this.ctxs.clear(); z = { a, c: a.combos ? a.combos[ci] : null, gear, own: st.own, tab: new Map() }; this.ctxs.set(k, z) } return z
+  }
+  at(z, st) {
+    const a = z.a, s = a.skill, ml = a.m >= 0 ? this.level(st.mxp[a.m]) : 0, mt = a.m >= 0 ? this.mtier[s][ml] : 0, ps = a.m >= 0 ? this.poolStep(st, s) : 0, lv = a.kind === 'thieving' ? this.level(st.xp[s]) : 0, k = (mt * 8 + ps) * 128 + lv
+    let r = z.tab.get(k); if (!r) { r = this.rates(a, z.c, z.gear, st.own, ml, ps, lv); z.tab.set(k, r) }
+    if (a.m >= 0) {                              // mastery and pool XP follow the levels of the whole skill
+      const L = this.level(st.xp[s]), N = this.T.nm[s], U = this.unl[s][L]; let t = N; const l = this.mOf[s]; for (let n = 0; n < l.length; n++) { const x = st.mxp[l[n]]; if (x > 0) t += this.level(x) - 1 }
+      r.mxp = r.mk * (U * t / (99 * N) + ml * N / 10); r.pool = (L >= 99 ? 0.5 : 0.25) * r.mxp + r.aps * (U / 18500) * Math.floor(this.cap[s] * r.pcap * 0.001) * r.tok
+    } else { r.mxp = 0; r.pool = 0 }
+    return r
+  }
+  // ---- fights
+  stat(lv, b) { return (lv + 9) * (b + 64) }
+  maxhit(lv, sb) { const e = lv + 9; return Math.floor(NUM * (1.3 + e / 10 + sb / 80 + e * sb / 640)) }
+  hit(a, e) { return a < e ? 0.5 * a / e : 1 - 0.5 * e / a }
+  attacks(hp, p, mn, mh) {
+    mn = Math.max(1, Math.min(mn, mh)); const n = mh - mn + 1
+    if (hp > 20 * mh) { const mu = (mn + mh) / 2; return (hp + ((n * n - 1) / 12 + mu * mu - mu) / (2 * mu)) / mu / p }
+    const k = hp * 1e7 + mn * 1e4 + mh, key = k + p; let z = this.xc.get(key); if (z !== undefined) return z
+    const E = new Float64Array(hp + 1), P = new Float64Array(hp + 1)
+    for (let r = 1; r <= hp; r++) { const lo = Math.max(1, r - mh), hi = r - mn; E[r] = (1 + (hi >= lo ? p / n * (P[hi] - P[lo - 1]) : 0)) / p; P[r] = P[r - 1] + E[r] }
+    if (this.xc.size > 200000) this.xc.clear(); this.xc.set(key, E[hp]); return E[hp]
+  }
+  levels(st) { return this.cs.map(s => this.level(st.xp[s])) }
+  worn(st) { const l = this.T.eq, o = []; for (let n = 0; n < l.length; n++) if (st.items[l[n].i] >= 1 - 1e-9) o.push(n); return o }
+  best(c, sid, at) {
+    const ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }, [k0, k1] = { melee: [ACC[sid] || 'stabAttackBonus', 'meleeStrengthBonus'], ranged: ['rangedAttackBonus', 'rangedStrengthBonus'], magic: ['magicAttackBonus', 'magicDamageBonus'] }[at], sl = new Map()
+    for (const e of c) { const s = e.stats, sc = (s[k0] || 0) + 2 * (s[k1] || 0) + 0.3 * ((s.meleeDefenceBonus || 0) + (s.rangedDefenceBonus || 0) + (s.magicDefenceBonus || 0)) + 3 * (s.resistance || 0); if (sc > (sl.has(e.slot) ? sl.get(e.slot)[0] : 0)) sl.set(e.slot, [sc, e]) }
+    const t = {}, ch = []; for (const [, e] of sl.values()) { ch.push(e); for (const k in e.stats) t[k] = (t[k] || 0) + e.stats[k] } return [t, ch]
+  }
+  dress(lvA, eq, ek, sid) {                      // best equipment for a style: [stats, pieces]
+    const T = this.T, lv = s => lvA[this.cs.indexOf(s)] ?? 1, use = eq.filter(n => T.eq[n].reqs.every(([s, q]) => q <= lv(s))), k = sid + '|' + use.join(','); let z = this.sc.get(k); if (z) return z
+    const at = T.styles[sid].at, c = use.map(n => T.eq[n]), wp = c.filter(e => (e.slot === 'Weapon' || e.thrown) && (e.atype || 'melee') === at), rest = c.filter(e => e.slot !== 'Weapon' && e.slot !== 'Quiver'), hold = []
+    for (const w of wp) {
+      if (at !== 'ranged' || w.thrown || !w.needs) { hold.push([w, null]); continue }
+      let b = null; for (const e of c) if (e.slot === 'Quiver' && !e.thrown && e.ammo === w.needs && (!b || (e.stats.rangedStrengthBonus || 0) > (b.stats.rangedStrengthBonus || 0))) b = e; if (b) hold.push([w, b])
+    }
+    if (at !== 'ranged') hold.push([null, null])
+    const ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }, [ac, sb] = { melee: [ACC[sid] || 'stabAttackBonus', 'meleeStrengthBonus'], ranged: ['rangedAttackBonus', 'rangedStrengthBonus'], magic: ['magicAttackBonus', 'magicDamageBonus'] }[at]; let best = null
+    for (const [w, am] of hold) {
+      const [s, ch] = this.best(rest.filter(e => !(w && w.two && e.slot === 'Shield')), sid, at)
+      for (const e of [w, am]) if (e) { ch.push(e); for (const q in e.stats) s[q] = (s[q] || 0) + e.stats[q] }
+      const sc = (64 + (s[ac] || 0)) * (64 + (s[sb] || 0)) / (s.attackSpeed || 4000) + 1e-6 * (s.damageReduction || 0); if (!best || sc > best[0]) best = [sc, s, ch]
+    }
+    z = best ? [best[1], best[2]] : [{}, []]; if (this.sc.size > 50000) this.sc.clear(); this.sc.set(k, z); return z
+  }
+  duel(a, lvA, stats, spell) {                   // {kps, need, xp ...} or null
+    const T = this.T, m = T.mon[a.mon], s = T.styles[a.style], at = s.at, lv = k => (lvA[this.cs.indexOf(k)] ?? 1) + (s.hid[k] || 0), hp = lvA[this.cs.indexOf(this.HP)] * NUM, [macc, mmh, miv, mat] = m.off
+    if (m.special && !m.frost) return null
+    const red = Math.min(95, (stats.damageReduction || 0) * T.red[at][mat]) / 100; if (mmh * T.tri[mat][at] * (1 - red) >= hp) return null
+    const iv = Math.max(250, (stats.attackSpeed || 4000) + s.iv), ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }; let acc, mh
+    if (at === 'melee') { acc = this.stat(lv(this.ATT), stats[ACC[a.style]] || 0); mh = this.maxhit(lv(this.STR), stats.meleeStrengthBonus || 0) }
+    else if (at === 'ranged') { acc = this.stat(lv(this.RNG), stats.rangedAttackBonus || 0); mh = this.maxhit(lv(this.RNG), stats.rangedStrengthBonus || 0) }
+    else { const g = lv(this.MAG); acc = this.stat(g, stats.magicAttackBonus || 0); mh = spell ? Math.floor(NUM * spell.max * (1 + (stats.magicDamageBonus || 0) / 100) * (1 + (g + 1) / 200)) : 0 }
+    if (mh <= 0) return null
+    const hc = this.hit(acc, m.eva[at]), fac = T.tri[at][mat] * (1 - Math.min(95, m.res) / 100), dps = hc * (1 + mh) / 2 * fac / (iv / 1000); if (dps <= 0) return null
+    const tk = Math.max(m.hp / dps, this.attacks(Math.trunc(m.hp), hc, Math.max(1, Math.floor(fac)), Math.max(1, Math.floor(mh * fac))) * iv / 1000), natt = tk / (iv / 1000), tkill = tk + 3, kps = 1 / tkill, dmg = m.hp / NUM, xp = new Map()
+    for (const [k, r] of s.gain) xp.set(k, r * dmg * kps); xp.set(this.HP, (xp.get(this.HP) || 0) + 1.33 * dmg * kps)
+    const dl = lv(this.DEF), ev = mat === 'melee' ? this.stat(dl, stats.meleeDefenceBonus || 0) : mat === 'ranged' ? this.stat(dl, stats.rangedDefenceBonus || 0) : this.stat(Math.floor(dl * 0.3 + lv(this.MAG) * 0.7), stats.magicDefenceBonus || 0)
+    let mhc = this.hit(macc, ev); if (m.frost) mhc = 0.7 * mhc + 0.3
+    let d = mhc * (1 + mmh) / 2 * T.tri[mat][at] * (1 - red) / (miv / 1000) * (1 - 3 / tkill); if (m.frost) d += 0.3 * 0.03 * 0.8 * hp * (1 - red) / (iv / 1000) * (1 - 3 / tkill)
+    if (a.slayer) xp.set(this.SLAY, (xp.get(this.SLAY) || 0) + dmg / 2 * kps)
+    const items = new Map(); for (const [i, q] of m.loot) items.set(i, (items.get(i) || 0) + kps * m.lc * q); if (m.bones) items.set(m.bones[0], (items.get(m.bones[0]) || 0) + kps * m.bones[1]); this.unpack(items)
+    const x0 = xp.get(a.skill) || 0; xp.delete(a.skill); return { kps, need: Math.max(0, d - hp / 1000), att: kps * natt, xp: x0, xp2: [...xp], gp: kps * m.gp, items }
+  }
+  spell(st, L, any) { let b = null; for (const s of this.T.spells) if (s.level <= L && (!b || s.max > b.max) && (any ? s.runes.every(r => any(r[0])) : s.runes.every(r => st.items[r[0]] > 1e-9))) b = s; return b }
+  /* rate record of a fight at st, or a string saying what is missing. free: food, runes and ammunition are at hand (for estimates) */
+  fight(st, a, lvA = this.levels(st), eq = this.worn(st), ek = eq.join(','), free = null) {
+    const T = this.T, at = T.styles[a.style].at; let sp = null, food = -1
+    if (at === 'magic') { sp = this.spell(st, lvA[this.cs.indexOf(this.MAG)], free); if (!sp) return 'runes' }
+    if (!free) { let b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q > 1e-9 && q * h >= b) { b = q * h; food = i } } }
+    const k = `${a.key}|${lvA.join()}|${ek}|${sp ? sp.id : ''}|${free ? 'F' : food}`; let r = this.fc.get(k); if (r) return r
+    r = this.fight_(a, lvA, eq, ek, sp, at, food, free); if (this.fc.size > 150000) this.fc.clear(); this.fc.set(k, r); return r
+  }
+  fight_(a, lvA, eq, ek, sp, at, food, free) {
+    const [stats, worn] = this.dress(lvA, eq, ek, a.style); let am = -1
+    if (at === 'ranged') { const w = worn.find(e => e.slot === 'Weapon' || e.thrown); if (!w) return 'bow'; am = w.thrown ? w.i : (worn.find(e => e.slot === 'Quiver') || { i: -1 }).i }
+    const f = this.duel(a, lvA, stats, sp); if (!f) return 'no'
+    if (f.need > 1e-12 && food < 0 && !free) return 'food'
+    const it = new Map(f.items), eat = f.need > 1e-12
+    if (eat && !free) it.set(food, (it.get(food) || 0) - f.need / (this.foodHeal[food] * NUM))
+    if (sp) for (const [i, q] of sp.runes) it.set(i, (it.get(i) || 0) - q * f.att); if (am >= 0) it.set(am, (it.get(am) || 0) - f.att)
+    return this.pack({ aps: f.kps, xp: f.xp, gp: f.gp, xp2: f.xp2, marks: [], mxp: 0, pool: 0, need: f.need / NUM, eat, worn: worn.map(e => e.i) }, it)
+  }
+  lap(st) {                                      // agility course: all built obstacles in turn
+    const T = this.T, l = []; for (let n = 0; T.obst[n]; n++) { const g = T.obst[n].find(g => st.own[g]); if (g === undefined) break; l.push(T.acts[T.obs[g]]) }
+    if (!l.length) return null
+    const rs = l.map(a => { a.idx ??= 0; return this.at(this.ctx(st, a, -1, []), st) }), lap = rs.reduce((x, r) => x + 1 / r.aps, 0), it = new Map(), mk = new Map(), t = { aps: 1, xp: 0, gp: 0, pool: 0, mxp: 0, xp2: [], per: [], pcap: 1 }
+    rs.forEach((r, n) => { const f = 1 / r.aps / lap; t.xp += r.xp * f; t.gp += r.gp * f; t.pool += r.pool * f; t.pcap = r.pcap; for (let q = 0; q < r.n; q++) it.set(r.it[q], (it.get(r.it[q]) || 0) + r.iq[q] * f); for (const [i, q] of r.marks) mk.set(i, (mk.get(i) || 0) + q * f); t.per.push([l[n].m, r.mxp * f]) })
+    t.marks = [...mk]; return this.pack(t, it)
+  }
+}
+module.exports = { Core, Short, NUM, BIG }
