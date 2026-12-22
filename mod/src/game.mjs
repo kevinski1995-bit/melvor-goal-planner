@@ -32,6 +32,9 @@ function owned(key) {
   if (u.kind === 'pillar') return [...courses()].some((c) => [...c.builtPillars.values()].includes(u.obj))
   return !!u.mod && u.mod.timesBought >= u.rank
 }
+/* the planner splits Into the Mist into phases "id/phase"; entries "upgrade:X" stand for a purchase in the shop */
+export const dungeon = (id) => game.dungeons.getObjectByID(id.split('/')[0])
+export const bought = (id) => (id.startsWith('upgrade:') ? loose(game.shop.purchases, id.slice(8)) : undefined)
 const courses = () => game.agility.courses.values()
 
 /* ---- stock: bank, worn equipment of all sets, equipped food */
@@ -42,7 +45,10 @@ export function stock() {
   for (const f of p.food.slots) add(f.item, f.quantity)
   for (const id of charges) { const i = item(id); if (i) { const c = game.itemCharges.getCharges(i); if (c > 0) m.set(id, c); else m.delete(id) } }
   m.set('currency:SlayerCoins', game.slayerCoins.amount)
-  for (const d of meta.dungeons) { const o = game.dungeons.getObjectByID(d), n = o ? game.combat.getDungeonCompleteCount(o) : 0; if (n) m.set('cleared:' + d, n) }
+  for (const d of meta.dungeons) { if (d.includes('/')) continue; const o = game.dungeons.getObjectByID(d), n = o ? game.combat.getDungeonCompleteCount(o) : 0; if (n) m.set('cleared:' + d, n) }
+  for (const id of meta.items) { const p = bought(id); if (p && game.shop.getPurchaseCount(p) > 0) m.set(id, 1) }
+  const c = game.combat, a = c.selectedArea      // an unfinished run: every phase uses up the one before
+  if (a && c.isActive && meta.dungeons.includes(a.id + '/mob')) { const k = c.areaProgress - (a.monsters.length - 3); if (k <= 0) { if (c.areaProgress > 0) m.set(`cleared:${a.id}/mob`, Math.min(20, c.areaProgress)) } else m.set(`cleared:${a.id}/${k}`, 1) }
   for (const id of meta.items) if (id.startsWith('tasks:')) { const c = loose(game.combat.slayerTask.categories, id.slice(6)); if (c && c.tasksCompleted) m.set(id, c.tasksCompleted) }
   return m
 }
@@ -64,8 +70,8 @@ export function live() {
   const prices = meta.items.map((id) => { const i = item(id); return i && i.sellsFor && i.sellsFor.currency === game.gp ? num(i.sellsFor.quantity) : null })
   const known = new Set(meta.acts.map((a) => a[0] + a[2])), extra = {}
   for (const id of new Set(meta.acts.map((a) => a[0]))) { const s = skill(id); if (!s || !s.actions) continue; const l = s.actions.filter((a) => (a.realm === undefined || a.realm.id === REALM) && !known.has(id + a.id)); if (l.length) extra[id] = l.map((a) => a.name) }
-  const off = (id) => { const s = skill(id); return !s || s.isUnlocked === false }, no = { skills: meta.skills.filter(off), acts: [], monsters: meta.monsters.filter((id) => !game.monsters.getObjectByID(id)), dungeons: meta.dungeons.filter((id) => !game.dungeons.getObjectByID(id)), boosts: meta.boosts.map((b) => b[0]).filter((k) => !upgrade(k).obj), shopItems: [] }
-  meta.acts.forEach(([sk, kind, id], n) => { if (!action(sk, id, kind)) no.acts.push(n) }); meta.shopItems.forEach((id, n) => { if (!item(id)) no.shopItems.push(n) })
+  const off = (id) => { const s = skill(id); return !s || s.isUnlocked === false }, no = { skills: meta.skills.filter(off), acts: [], monsters: meta.monsters.filter((id) => !game.monsters.getObjectByID(id)), dungeons: meta.dungeons.filter((id) => !dungeon(id)), boosts: meta.boosts.map((b) => b[0]).filter((k) => !upgrade(k).obj), shopItems: [] }
+  meta.acts.forEach(([sk, kind, id], n) => { if (!action(sk, id, kind)) no.acts.push(n) }); meta.shopItems.forEach((id, n) => { if (!item(id) && !bought(id)) no.shopItems.push(n) })
   return { acts, sell: prices, missing, extra, no }
 }
 
@@ -123,10 +129,10 @@ export function activity(b) {
 export function look(b) {
   if (b.k === 'buy') {
     if (b.own) { const l = b.own.map(upgrade), u = l[l.length - 1]; return { name: u.name, media: u.media, page: u.page, up: u } }
-    const i = item(b.item); return { name: i ? i.name : b.item, media: media(i), page: b.cost && b.cost.length ? 'melvorD:Bank' : 'melvorD:Shop' }
+    const i = item(b.item) || bought(b.item); return { name: i ? i.name : b.item, media: media(i), page: b.cost && b.cost.length ? 'melvorD:Bank' : 'melvorD:Shop' }
   }
   if (b.kind === 'course') return { name: game.agility.name, media: game.agility.media, page: 'melvorD:Agility' }
-  if (b.kind === 'combat') { const o = b.dungeon ? game.dungeons.getObjectByID(b.dungeon) : game.monsters.getObjectByID(b.mon); return { name: o ? o.name : b.mon || b.dungeon, media: media(o), page: 'melvorD:Combat', badge: pic('assets/media/skills/combat/combat.png') } }
+  if (b.kind === 'combat') { const o = b.dungeon ? dungeon(b.dungeon) : game.monsters.getObjectByID(b.mon); return { name: o ? o.name : b.mon || b.dungeon, media: media(o), page: 'melvorD:Combat', badge: pic('assets/media/skills/combat/combat.png') } }
   const a = action(b.skill, b.act, b.kind), s = b.kind === 'altmagic' ? game.altMagic : skill(b.skill), pg = b.kind === 'altmagic' ? 'melvorF:AltMagic' : [...game.pages.allObjects].find((p) => p.skills && p.skills[0] === skill(b.skill) && p.id !== 'melvorD:Combat')
   return { name: a ? a.name : b.act, media: media(a), badge: s.media, skill: s.name, page: typeof pg === 'string' ? pg : pg && pg.id }
 }

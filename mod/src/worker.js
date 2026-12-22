@@ -106,9 +106,21 @@ function show(P, pl) {
   }); return out
 }
 
+/* Into the Mist is four actions of the planner (random monsters, boss 1, boss 2, Ahrenia) but one run in the game: one block with parts */
+const PHASE = /^(.*:Into_the_Mist)(?:\/(.*))?$/
+function phases(l) {
+  const out = []; for (const b of l) {
+    const m = PHASE.exec(b.dungeon || ''); if (!m) { out.push(b); continue }
+    const part = { phase: m[2] || 'end', dt: b.dt, style: b.style, gear: b.gear, prayers: b.prayers, pot: b.pot, spell: b.spell, food: b.food }, last = out[out.length - 1], needs = b.needs.filter(z => !z[0].startsWith('cleared:'))
+    if (!last || !last.parts || last.closed) { out.push({ ...b, dungeon: m[1], needs, parts: [part], closed: !m[2] }); continue }
+    const sum = new Map(last.needs); for (const [i, q] of needs) sum.set(i, (sum.get(i) || 0) + q)
+    Object.assign(last, { ...b, dungeon: m[1], g0: last.g0, t: last.t, dt: last.dt + b.dt, sells: last.sells.concat(b.sells), needs: [...sum], parts: last.parts.concat(part), closed: !m[2] })
+  } return out
+}
+
 async function plan(m) {
   const me = ++run, t0 = Date.now(), el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
-  const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: show(P, chk), genes: chk.genes.map(x => C.to(x)), elapsed: el() }) }
+  const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: phases(show(P, chk)), genes: chk.genes.map(x => C.to(x)), elapsed: el() }) }
   try {
     const goal = goalOf(m.goals), core = new Core(T, null); P = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); for (const i of m.state.locked || []) if (ix.item.has(i)) P.keep[ix.item.get(i)] = 1e18      // items locked in the bank are never sold
     if (P.done(P.start_)) return send({ type: 'reached', id: m.id })

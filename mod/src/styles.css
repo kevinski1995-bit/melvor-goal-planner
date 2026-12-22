@@ -29,3 +29,5 @@
 .gp-page button:focus-visible, .gp-bar:focus-visible { outline: 2px solid #5cace5; outline-offset: 1px; }
 @media (max-width: 991px) { .gp-bar-n, .gp-bar-g > div { display: none; } .gp-bar { gap: 10px; padding: 6px 10px; } .gp-bar-c { padding-left: 10px; } }
 @media (max-width: 600px) { .gp-row { flex-direction: column; gap: 2px; } .gp-k { flex: none; } .gp-body { padding-left: 4px; } .gp-bar-l { display: none; } .gp-no { flex-basis: 22px; } }
+
+.gp-part { display: flex; gap: .75rem; align-items: baseline; margin-top: .75rem; padding-top: .5rem; border-top: 1px solid rgba(255, 255, 255, .1); }
