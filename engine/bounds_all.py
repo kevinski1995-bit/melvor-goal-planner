@@ -15,8 +15,8 @@ def run(g,secs):
     data=L.load(f); os.remove(f); d=data[0]; n=len(d['c']); _,b,_,_=L.solve(f,4*secs,True,data=data); m=[]
     if b: m=[L.solve(f,secs,only=o,data=data)[1] for o in (None,('z','buy:shop'))]      # all whole numbers, or only levels and shop upgrades (weaker, but solved faster)
     new=max([x for x in [b,*m] if x and x>0] or [0]); lb=max(new,old.get('bound') or 0); u=p['seconds']; os.makedirs(os.path.dirname(q),exist_ok=True)
-    json.dump({**old,**dict(goal=g,bound=lb,lp=b,mip=m,plan=u,gap=1-lb/u,columns=n,model=p.get('model'),secs=round(time.time()-t,1),time=time.time())},open(q,'w'))
-    print('%-14s bound %12.1f s (new %.1f)  plan %12.1f s  gap %5.1f %%  columns %7d  %.0f s'%(g,lb,new,u,100*(1-lb/u),n,time.time()-t),flush=True)
+    json.dump({**old,**dict(goal=g,bound=lb,lp=b,mip=m,plan=u,gap=1-lb/u if u else 0,columns=n,model=p.get('model'),secs=round(time.time()-t,1),time=time.time())},open(q,'w'))
+    print('%-14s bound %12.1f s (new %.1f)  plan %12.1f s  gap %5.1f %%  columns %7d  %.0f s'%(g,lb,new,u,100*(1-lb/u if u else 0),n,time.time()-t),flush=True)
 if __name__=='__main__':
     secs=float(sys.argv[2]) if len(sys.argv)>2 else 60; G=json.load(open(f'{R}/js/tables.json'))['goals']
     P={g:json.load(open(f'{R}/runs/plans/{g}.json'))['seconds'] for g in G if os.path.exists(f'{R}/runs/plans/{g}.json')}
