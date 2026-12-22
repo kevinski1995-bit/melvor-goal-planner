@@ -56,7 +56,7 @@ class Planner extends Core {
   }
   perform(st, t, g, k, limit, out) {
     const T = this.T, earn = g.k === 'do' && this.earns(g.u)
-    this.gene++; if (g.k === 'cut') return t; if (g.k === 'ord') { st.ord = [g.m, ...(st.ord || []).filter(m => m !== g.m)]; this.did = 1; return t } if (g.k !== 'do') { this.buy(st, g, k); return t }
+    this.gene++; if (g.k === 'cut') return t; if (g.k === 'ord') { st.ord = [g.x ? [g.m, g.x] : g.m, ...(st.ord || []).filter(m => g.x ? m[0] !== g.m || m[1] !== g.x : m !== g.m)]; this.did = 1; return t } if (g.k !== 'do') { this.buy(st, g, k); return t }
     let a = this.act(g.a); const u = g.u, multi = g.a !== 'AGI' && this.T.tiers[g.a].length > 1, goal = this.goal, combat = a.kind === 'combat', course = a.kind === 'course'
     let sec = 0, n = 0, g0 = -1, g1 = -1, g2 = -1, gear = [], ctx = null, eq = null, lastA = null, shot = -1, ci = g.c || 0; const gone = g.e && !combat ? new Set() : null      // gone: what the variant of an easy block (e = 1) has used up
     for (; ;) {
@@ -156,8 +156,8 @@ class Planner extends Core {
   }
   /* mastery pool in a mastery goal: everything above the 95 % step pays for the actions that are slowest to train; the rest is spent once it finishes the skill */
   spendPool(st, s) {
-    const l = this.order(st, s); if (!l) return; let R = 0; for (const z of l) { const q = z.x - st.mxp[z.m]; if (q > 0) { if (st.xp[s] < z.need) R = Infinity; R += q } } if (!(R > 0)) return
-    let P = st.pool[s] >= R ? st.pool[s] : st.pool[s] - 0.95 * this.cap[s]; for (const z of l) { if (!(P > 0)) break; const q = Math.min(P, z.x - st.mxp[z.m]); if (q > 0 && st.xp[s] >= z.need) { st.pool[s] -= q; st.mxp[z.m] += q; P -= q } }
+    const l = this.order(st, s); if (!l) return; let R = 0; for (const z of this.masteries(s)) { const q = z.x - st.mxp[z.m]; if (q > 0) { if (st.xp[s] < z.need) R = Infinity; R += q } } if (!(R > 0)) return
+    let P = st.pool[s] >= R ? st.pool[s] : st.pool[s] - 0.95 * this.cap[s]; for (const z of l) { if (!(P > 0)) break; const q = Math.min(P, z.x - st.mxp[z.m]); if (q > 0 && st.xp[s] >= z.need) { st.pool[s] -= q; st.mxp[z.m] += q; P -= q; if (this.paid) this.paid[z.m] += q; if (this.paidS) this.paidS[s] += q } }
   }
   /* masteries of the goal in skill s, slowest first */
   masteries(s) {
@@ -170,9 +170,10 @@ class Planner extends Core {
   fixedCost() {
     if (this.T.mfix_) return this.T.mfix_; const k = ['tab', 'ci', 'cm', 'mat', 'cg', 'cf', 'cb', 'src_', 'mway', 'mcost', 'finite', 'byItem_'], o = k.map(x => this[x]); this.estimate(this.root()); this.T.mfix_ = this.mcost; k.forEach((x, n) => { this[x] = o[n] }); this.live_.clear(); return this.T.mfix_
   }
-  /* the same with those first that the plan puts first (gene 'ord') */
+  /* the same with those first that the plan puts first (gene 'ord'), with x only up to this amount: the first levels are the slowest ones */
   order(st, s) {
-    const l = this.masteries(s), o = st.ord; if (!o || !l) return l; const c = (this.ord_ ||= new WeakMap()); let z = c.get(o); if (!z) c.set(o, z = new Map()); let r = z.get(s); if (!r) z.set(s, r = [...o.map(m => l.find(y => y.m === m)).filter(y => y), ...l.filter(y => !o.includes(y.m))]); return r
+    const l = this.masteries(s), o = st.ord; if (!o || !l) return l; const c = (this.ord_ ||= new WeakMap()); let z = c.get(o); if (!z) c.set(o, z = new Map()); let r = z.get(s)
+    if (!r) z.set(s, r = [...o.map(m => { const y = l.find(y => y.m === (m[0] ?? m)); return y && m.length ? { ...y, x: Math.min(y.x, m[1]) } : y }).filter(y => y), ...l.filter(y => !o.includes(y.m))]); return r
   }
   unmastered(st, s) { let R = 0; for (const z of this.masteries(s) || []) R += Math.max(0, z.x - st.mxp[z.m]); return R }
   needs(st, a, i, u, sec, least, set = null, c = 0) {             // how much of i (ammunition, rune) the rest of the block uses
@@ -455,7 +456,7 @@ class Planner extends Core {
           const x = g[k], u = x.u, w = u[0] === 'xp' ? u[2] - st.xp[u[1]] : u[0] === 'have' ? u[2] - st.items[u[1]] : u[0] === 'gp' ? u[2] - this.funds(st) : 0, l = w > 0 ? this.src(st, u[0] === 'have' ? 'item' : u[0], u[1]) : [], t = l.length ? this.now(st, i, amt) : 0
           if (t > 7200) { const m = l.filter(z => z[0].key !== x.a && z[2].every(q => this.has(st, q))).map(z => [z[1] * w, z]).filter(z => z[0] < 0.3 * t); if (m.length) { g.splice(k, 1, this.do(this.pickLong(m)[1], u, x)); return k } }
         }
-        const have = st.items[i]; for (let p = k - 1; p >= 0; p--) if (g[p].k === 'do' && g[p].u[0] === 'have' && g[p].u[1] === i && (!this.start_.hold || !g[p].h === !own)) { if (p >= k - 2 || have < amt * 3 && amt < 3 * g[p].u[2]) { g[p] = { ...g[p], u: ['have', i, Math.max(g[p].u[2], (own ? this.seen(pl.snap[p][1]) : pl.snap[p][1]).items[i]) + Math.max(amt, (g[p].u[2] > 1e4 ? 0.1 : 0.02) * g[p].u[2])] }; return p } break }
+        const have = st.items[i]; for (let p = k - 1; p >= 0; p--) if (g[p].k === 'do' && g[p].u[0] === 'have' && g[p].u[1] === i && (!this.start_.hold || !g[p].h === !own)) { if (p >= k - 2 || !this.exact && have < amt * 3 && amt < 3 * g[p].u[2]) { g[p] = { ...g[p], u: ['have', i, Math.max(g[p].u[2], (own ? this.seen(pl.snap[p][1]) : pl.snap[p][1]).items[i]) + Math.max(this.exact ? amt * 1.05 + 1 : amt, this.exact ? 0 : (g[p].u[2] > 1e4 ? 0.1 : 0.02) * g[p].u[2])] }; return p } break }
         if (this.glove.has(i)) return ins([{ k: 'glove', i }]); const l = this.src(st, 'item', i), a = l.length ? this.choose(st, l, amt) : null
         if (this.shop.has(i)) { const c = [[this.recipe(st, i) * amt, 0]]; if (a) c.push([a[1] * amt + this.ulock(st, a[2]), 1]); if (this.pick(c)[1] === 0) return ins([{ k: 'item', i, n: Math.ceil(have + amt - 1e-6) }]) }
          const u = ['have', i, Math.max(have + amt, Math.ceil(have + amt - 1e-6))]; if (!a) { const tz = T.slay.find(z => z.done === i); if (tz && st.xp[this.SLAY] < this.X(tz.level)) return ins(this.trainer(st, this.SLAY, this.X(tz.level) + 1e-3)); const w = this.hard(st, i); if (w) return ins([...w[0], this.do(w[1], u)]); const m = this.makers(i), x = g[k]; if (x && x.k === 'do' && x.u[0] === 'have') { const c = this.src(st, 'item', x.u[1]).filter(z => z[0] !== x.a && (z[0].key || '') !== x.a), y = c.length ? this.choose(st, c, x.u[2]) : null; if (y && this.do(y, x.u).a !== x.a) { g.splice(k, 1, this.do(y, x.u)); return k } } if (!m.length) return null; const b = m[Math.floor(this.rng.next() * m.length)], q = b.reqs.find(q => q[0] === 1 && !this.has(st, q)); return ins([...(q ? this.masts(st, q[1], q[2] + 1e-3) || [] : []), this.do(b, u)]) }
