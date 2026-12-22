@@ -8,7 +8,7 @@
 import json
 from combos import *
 D0=json.load(open(G+'melvorDemo.json'))['data']; F0=json.load(open(G+'melvorFull.json'))['data']
-GEAR_SLOTS=['Helmet','Body','Legs','Boots','Gloves','Cape','Amulet','Ring','Weapon','Shield']
+GEAR_SLOTS=['Helmet','Platebody','Platelegs','Boots','Gloves','Cape','Amulet','Ring','Weapon','Shield']
 def _gear():
     g=[]
     for iid,it in ITEMS.items():

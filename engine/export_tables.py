@@ -41,6 +41,7 @@ def mastery(a):
         if l: out.append([b['level'],b.get('levelScalingSlope') or 0,b.get('levelScalingMax',b['level']),l])
     return out
 def pool(a): return [[b['percent'],mm(parse_mods(b['modifiers']),a)] for b in MPB.get(a.skill,[]) if b.get('realm','melvorD:Melvor')=='melvorD:Melvor']
+SETS=[([q if ':' in q else 'melvorF:'+q for q in z['itemIDs']],parse_mods(z['playerModifiers'])) for d in (CB.D0,CB.F0) for z in d.get('itemSynergies',[]) if z.get('playerModifiers')]      # worn together they do more
 def action(key,a):
     d=dict(key=key,id=a.id,name=a.name,skill=SI[a.skill],kind=a.kind,level=a.level,reqs=rq(base_reqs(a)))
     if a.kind=='combat': d.update(mon=a.extra['mon'],style=a.extra['style'],slayer=a.extra['area']=='slayer'); return d
@@ -50,6 +51,8 @@ def action(key,a):
       fams=[[fam[f['id']],2000*(f['tier']+1)**2] for f in FAMILIARS if a.skill in f['skills']])
     if a.kind!='agility':
         d['gear']=[[I(g['item']),g['slot'],mm(g['mods'],a),rq(g['reqs'])] for g in GEAR_REL[a]]
+        sets=[[[I(q) for q in l],mm(m,a)] for l,m in SETS if all(any(g['item']==q for g in GEAR_REL[a]) for q in l)]; sets=[z for z in sets if z[1]]
+        if sets: d['sets']=sets
         d['combos']=[dict(name=n,mods=mm([m for m in mods if m[0][0]!='@'],a),tabs=[[I(f['item']),1 if a.skill in f['consume_skills'] else 0,f['level'],fam[f['id']]] for f in fl],pot=[I(p['item']),p['charges']] if p else None,
                           reqs=rq(c),gl=1 if any(k[0]=='item' and k[1] in CB_GLOVES for k,_ in c) else 0,use=[I(m[0][5:]) for m in mods if m[0][0]=='@']) for n,mods,fl,p,c in combos(a)]
     if a.kind=='thieving': d.update(perc=e['perception'],gpmax=e.get('gpmax') or 0,loot=il(e.get('loot',{})),auniq=il(e.get('auniq',{})),nu=[I(e['npc_unique'][0]),e['npc_unique'][1]] if 'npc_unique' in e else None)
@@ -77,10 +80,23 @@ def _area(d,key):
         elif u['type']=='SlayerItem': out.append([2,I(u['itemID']),1])
         else: return None
     return out
+MIST='melvorF:Into_the_Mist'; SWAP='upgrade:Dungeon_Equipment_Swapping'; MISTMON={}      # copies of monsters inside the dungeon: no loot, no gp but the last one's; passive Afflicted
+def mist(d,i,reqs):
+    """Into the Mist: 20 random monsters, then three bosses that are immune to all but melee, ranged, magic. Every phase is an action that uses up the phase before;
+    changing the gear between them needs the shop upgrade."""
+    prev=None; pool=CB.F0['itmMonsters']; it=lambda x:I('cleared:'+i+x)
+    for tag,name,mons,at,done,n in (('/mob','Into the Mist (random monster)',pool,None,it('/mob'),20),('/1','Into the Mist (boss 1)',['melvorF:MysteriousFigurePhase1'],'melee',it('/1'),1),('/2','Into the Mist (boss 2)',['melvorF:MysteriousFigurePhase2'],'ranged',it('/2'),1),('','Into the Mist (Ahrenia)',['melvorF:Ahrenia'],'magic',it(''),1)):
+        for m in mons: MISTMON['mist:'+m]=(m,at is None,at=='magic')
+        DUNG.append(dict(id=i+tag,name=name,mons=[['mist:'+m,1/len(mons)] for m in mons],loot=[[I(q),1] for q in d['rewardItemIDs']] if tag=='' else [],done=done,bones=False,use=[prev] if prev else []))
+        for sid in CB.STYLES:
+            if at and CB.STYLES[sid]['attackType']!=at: continue
+            k=f'dungeon:{i}{tag}:{sid}'; tiers[k]=[len(acts)]; PNAME[k]=k; acts.append(dict(key=k,id=k,name=name,skill=next(a['skill'] for a in acts if a['kind']=='combat' and a['style']==sid),kind='combat',level=1,reqs=reqs+[[2,I(SWAP),1]]+([[2]+prev] if prev else []),mon='dungeon:'+i+tag,dung=len(DUNG)-1,style=sid,slayer=False))
+        prev=[done,n]
 for _src,_ns in ((CB.D0,'melvorD'),(CB.F0,'melvorF')):
     for d in _src.get('dungeons',[]):
         r1,r2=_area(d,'entryRequirements'),_area(d,'unlockRequirement'); i=_ns+':'+d['id']
         if r1 is None or r2 is None or any(m not in CB.MON for m in d['monsterIDs']) or d.get('eventID'): print('dungeon left out:',i); continue
+        if i==MIST: mist(d,i,r1+r2); continue
         n={}
         for m in d['monsterIDs']: n[m]=n.get(m,0)+1
         DUNG.append(dict(id=i,name=d['name'],mons=list(n.items()),loot=[[I(q),1] for q in d.get('rewardItemIDs',[])],done=I('cleared:'+i),bones=bool(d.get('dropBones'))))
@@ -112,6 +128,7 @@ def shopreq(l):
         else: return None
     return out
 _have={z[0] for z in T['shop']}
+T['shop'].append([I(SWAP),SHOP['melvorD:Dungeon_Equipment_Swapping']['cost']['currencies'][0]['cost'],1,[],[]])
 for pid,pp in SHOP.items():
     its=pp.get('contains',{}).get('items',[]); cur=pp['cost'].get('currencies',[])
     if len(its)!=1 or pp['contains'].get('modifiers') or any(z['type']!='Fixed' or z['currency'] not in('melvorD:GP','melvorD:SlayerCoins') for z in cur): continue
@@ -136,7 +153,7 @@ eq=sorted(fights.EQ); T['eq']=[dict(i=I(i),slot=e['slot'],stats=e['stats'],reqs=
 T['food']=[[I(i),h] for i,h in sorted(CB.FOOD.items())]; T['spells']=[dict(id=s['id'],max=s['maxHit'],level=s['level'],runes=il(s['runes'])) for s in CB.STD_SPELLS]
 def off(m): a,mh,iv,at=CB.monster_offense(m); return [a,mh,iv,at if at in CB.TRI else 'melee']
 T['mon']={i:dict(name=m['name'],hp=m['hp'],res=m['res'],atype=m['atype'] if m['atype'] in CB.TRI else 'melee',loot=il(m['loot']),lc=m['lootChance'],bones=[I(m['bones'][0]),m['bones'][1]] if m['bones'] else None,gp=m['gp'],frost=bool(m['frost']),special=bool(m['special']),off=off(m),
-          eva={t:CB.monster_evasion(m,t) for t in CB.TRI}) for i,m in CB.MON.items() if any(a['kind']=='combat' and a['mon']==i for a in acts) or any(i==q for d in DUNG for q,_ in d['mons'])}
+          eva={t:CB.monster_evasion(m,t) for t in CB.TRI}) for i,m in CB.MON.items() if any(a['kind']=='combat' and a['mon']==i for a in acts) or any(i==q for d in DUNG for q,_ in d['mons']) or any(i==z[0] for z in MISTMON.values())}
 T['styles']={i:dict(at=s['attackType'],iv=s.get('modifiers',{}).get('flatAttackInterval',0) if isinstance(s.get('modifiers',{}).get('flatAttackInterval',0),(int,float)) else 0,hid={SI[k]:CB.hidden(s,k) for k in fights.CS if CB.hidden(s,k)},gain=[[SI[g['skillID']],g['ratio']] for g in s['experienceGain']]) for i,s in CB.STYLES.items()}
 T['tri']=CB.TRI; T['red']=CB.TRI_RED
 root=fresh(State()); T['root']=dict(xp=[[SI[k],x] for k,x in root.xp.items() if x])
@@ -155,7 +172,8 @@ for L in (20,30,40,50,60,70,80,90,99): T['goals'][f'all{L}']=goal(allskills(L))
 _none=lambda **k: dict(dict(label='',xp=[],items=[],gp=0,mxp=[],buy=[],lost=[]),**k)
 for L in (10,20,30,40,50,60,70,80,90,99):
     for n,s in (('slay','melvorD:Slayer'),('pray','melvorD:Prayer')): T['goals'][f'{n}{L}']=_none(label=f'{s} {L}',xp=[[SI[s],X(L)]])
-for d in DUNG: T['goals']['dung_'+d['id'].split(':')[1]]=_none(label=d['name'],items=[[d['done'],1]])
+for d in DUNG:
+    if '/' not in d['id']: T['goals']['dung_'+d['id'].split(':')[1]]=_none(label=d['name'],items=[[d['done'],1]])
 T['goals']['all99m']=goal(allskills(99,True))
 import export_combat
 from data import SK, fid
@@ -171,4 +189,8 @@ export_combat.fill(T,I,SI,boost_mods)
 for z in T['slay']: z['done']=I(TASKS(z['id']))
 T['items']=list(items); T['sell']=[sells(i) for i in items]
 p=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'js','tables.json')
+for k,(m,hard,_) in MISTMON.items():
+    c=dict(T['mon'][m],loot=[],lc=0,bones=None,gp=T['mon'][m]['gp'] if m=='melvorF:Ahrenia' else 0,canSlayer=False,area=None)
+    if hard: c['res']+=20; c['afflict']=True
+    T['mon'][k]=c
 json.dump(T,open(p,'w'),separators=(',',':')); print(len(items),'items',len(acts),'actions',os.path.getsize(p)>>10,'KB',{g:x['lost'] for g,x in T['goals'].items() if x['lost']})

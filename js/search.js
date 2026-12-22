@@ -2,7 +2,7 @@
 /* Local search over whole plans (simulated annealing). Every change is repaired by backward chaining, so all accepted plans run in the game. */
 const { Planner } = require('./planner.js')
 const { Short, BIG } = require('./core.js')
-const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3 }
+const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3 }
 const NAMES = Object.keys(MOVES), TOTAL = NAMES.reduce((s, m) => s + MOVES[m], 0)
 class Search extends Planner {
   weighted(l, w) { let s = 0; for (const x of w) s += x; let r = this.rng.next() * s; for (let n = 0; n < l.length; n++) { r -= w[n]; if (r <= 0) return l[n] } return l[l.length - 1] }
@@ -40,6 +40,11 @@ class Search extends Planner {
         const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind !== 'combat'); if (j < 0) return null; const s = p.snap[j][1], b = this.act(g[j].a), c = []
         for (const o of b.kind === 'course' ? this.agiB : this.boostList(b)) { const z = T.boosts[o]; if (s.own[o] || !z.ok || this.noBuy[o]) continue; c.push([1 + this.price(o) + this.ulock(s, z.reqs), o]) } if (!c.length) return null
         this.temp = 1; const o = this.pick(c)[1]; this.temp = 4; h.splice(j, 0, { k: 'buy', g: o }); return ok(j)
+      }
+      case 'outfit': {                             // a piece of equipment (or a whole set) for a skill
+        const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).gear?.length); if (j < 0) return null; const s = p.snap[j][1], b = this.act(g[j].a), cost = i => this.shop.has(i) ? this.recipe(s, i) : this.ci[i], c = []
+        for (const q of b.gear) if (s.items[q[0]] < 1 && cost(q[0]) < 1e16) c.push([60 + cost(q[0]) + this.ulock(s, q[3].filter(z => z[0] === 0)), [q[0]]]); for (const [ids] of b.sets || []) { const l = ids.filter(i => s.items[i] < 1), t = l.reduce((x, i) => x + cost(i), 0); if (l.length > 1 && t < 1e16) c.push([60 + t, l]) } if (!c.length) return null
+        this.temp = 1; const l = this.pick(c)[1], add = []; this.temp = 4; for (const i of l) { if (this.shop.has(i)) add.push({ k: 'item', i }); else { const q = this.src(s, 'item', i), o = q.length ? this.choose(s, q, 1) : null; if (!o) return null; add.push(this.do(o, ['have', i, 1])) } } h.splice(j, 0, ...add); return ok(j)
       }
       case 'wear': {
         const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const s = p.snap[j][1], at = T.styles[this.act(g[j].a).style].at, lv = this.levels(s), c = []
@@ -98,7 +103,7 @@ class Search extends Planner {
   }
   /* many different starts, short annealing, the better half goes on with twice the time (successive halving) */
   race(secs, tries = 400, max = 24) {
-    const t0 = Date.now(), L = []; while (L.length < max && (Date.now() - t0 < secs * 200 || L.length < 2 && Date.now() - t0 < secs * 600)) { const p = this.plan(); this.temp = [4, 2, 8][L.length % 3]; if (this.repair(p, L.length > 3 ? 4 * Math.min(...L.map(q => q.T)) : Infinity, 0, tries)) L.push(p); else this.why = p.why } this.temp = 4; if (!L.length) return null
+    const t0 = Date.now(), L = []; while (L.length < max && (Date.now() - t0 < secs * 200 || Date.now() - t0 < secs * (L.length ? 600 : 850) && L.length < 2)) { const p = this.plan(); this.temp = [4, 2, 8][L.length % 3]; if (this.repair(p, L.length > 3 ? 4 * Math.min(...L.map(q => q.T)) : Infinity, 0, tries)) L.push(p); else { this.why = p.why; if (!L.length) tries = Math.min(3000, tries * 1.5) } }      // long chains need more repairs this.temp = 4; if (!L.length) return null
     let l = L; const rounds = Math.max(1, Math.ceil(Math.log2(l.length)) + 1), rest = secs - (Date.now() - t0) / 1000, each = Math.max(0.5, rest) / rounds
     for (let r = 0; r < rounds; r++) { l = l.map(p => this.anneal(p, each / l.length, r === rounds - 1 ? 0.02 : 0.04)).sort((a, b) => this.score(a) - this.score(b)); if (l.length > 1) l = l.slice(0, Math.ceil(l.length / 2)) }
     return l[0]
