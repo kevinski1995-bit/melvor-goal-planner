@@ -17,4 +17,4 @@ const turn = async first => {
     if (!first) log(`${s.plans} better plans taken, push ${push(B, 'worker ' + i + ' ' + new Date().toISOString().slice(11, 16))}`)
   } catch (e) { log('ERR ' + String(e.message).slice(0, 200)) }
 }
-turn(true).then(() => { work(); setInterval(turn, 600000, false) }); process.on('SIGTERM', () => { stop(); process.exit() })
+turn(true).then(() => { work(); setInterval(turn, +process.env.TURN || 600000, false) }); process.on('SIGTERM', () => { stop(); process.exit() })
