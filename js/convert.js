@@ -7,18 +7,18 @@ class Conv {
     if (g[0] === 'cut') return { k: 'cut' }; if (g[0] === 'ord') return { k: 'ord', m: this.M.get(g[1]) }
     if (g[0] === 'buy') { const x = g[1]; if (x.startsWith('item:')) return { k: 'glove', i: this.I.get(x.slice(5)) }; return this.B.has(x) ? { k: 'buy', g: this.B.get(x) } : { k: 'item', i: this.I.get(x), ...(g[2] ? { n: g[2] } : {}) } }
     const [, a, cn, u] = g, act = a === 'AGI' ? null : this.T.acts[this.T.tiers[a][0]], c = act && act.combos ? Math.max(0, act.combos.findIndex(z => z.name === cn)) : act && act.kind === 'combat' ? this.core().variantOf(cn) : 0
-    const m = { xp: () => ['xp', this.S.get(u[1]), u[2]], have: () => ['have', this.I.get(u[1]), u[2]], gp: () => ['gp', 0, u[1]], mxp: () => ['mxp', this.M.get(u[1].split('#')[0]), u[2]], marks: () => ['marks', this.F.get(u[1]), u[2]], sec: () => ['sec', 0, u[1]], empty: () => ['empty', 0, 0], pool: () => ['pool', this.S.get(u[1]), 0], goal: () => ['goal', 0, 0] }[u[0]]; return { k: 'do', a, c, u: m(), p: g[4] ? 1 : 0 }
+    const m = { xp: () => ['xp', this.S.get(u[1]), u[2]], have: () => ['have', this.I.get(u[1]), u[2]], gp: () => ['gp', 0, u[1]], mxp: () => ['mxp', this.M.get(u[1].split('#')[0]), u[2]], marks: () => ['marks', this.F.get(u[1]), u[2]], sec: () => ['sec', u[2] ? 1 : 0, u[1]], empty: () => ['empty', 0, 0], pool: () => ['pool', this.S.get(u[1]), 0], goal: () => ['goal', 0, 0] }[u[0]]; return { k: 'do', a, c, u: m(), p: g[4] & 1, ...(g[4] & 2 ? { h: 1 } : {}) }
   }
   core() { return (this.T.reg || (new (require('./core.js').Core)(this.T, null), this.T.reg)).core }
   cname(g) { const a = g.a === 'AGI' ? null : this.T.acts[this.T.tiers[g.a][0]]; return a && a.combos ? a.combos[g.c].name : a && a.kind === 'combat' ? this.core().vars[g.c].name || 'eat' : '' }
   to(g) {
     const T = this.T; if (g.k === 'cut') return ['cut']; if (g.k === 'ord') return ['ord', T.mids[g.m]]; if (g.k === 'buy') return ['buy', T.boosts[g.g].key]; if (g.k === 'item') return g.n > 1 ? ['buy', T.items[g.i], g.n] : ['buy', T.items[g.i]]; if (g.k === 'glove') return ['buy', 'item:' + T.items[g.i]]
-    const u = g.u, w = { xp: () => ['xp', T.skills[u[1]], u[2]], have: () => ['have', T.items[u[1]], u[2]], gp: () => ['gp', u[2]], mxp: () => ['mxp', T.mids[u[1]], u[2]], marks: () => ['marks', T.marks[u[1]], u[2]], sec: () => ['sec', u[2]], empty: () => ['empty'], pool: () => ['pool', T.skills[u[1]]], goal: () => ['goal'] }[u[0]](); return g.p && act_(T, g) ? ['do', g.a, this.cname(g), w, 1] : ['do', g.a, this.cname(g), w]
+    const u = g.u, w = { xp: () => ['xp', T.skills[u[1]], u[2]], have: () => ['have', T.items[u[1]], u[2]], gp: () => ['gp', u[2]], mxp: () => ['mxp', T.mids[u[1]], u[2]], marks: () => ['marks', T.marks[u[1]], u[2]], sec: () => u[1] ? ['sec', u[2], 1] : ['sec', u[2]], empty: () => ['empty'], pool: () => ['pool', T.skills[u[1]]], goal: () => ['goal'] }[u[0]](); const f = (g.p && act_(T, g) ? 1 : 0) + (g.h ? 2 : 0); return f ? ['do', g.a, this.cname(g), w, f] : ['do', g.a, this.cname(g), w]
   }
   events(P, pl) {
-    const T = this.T, out = [], uses = P.uses(pl.genes)
+    const T = this.T, out = []
     pl.genes.forEach((g, k) => {
-      let [t, s0] = pl.snap[k]; if (g.k === 'ord') { out.push([t, 'poolfirst', T.mids[g.m]]); return } const st = P.copy(s0), steps = []; P.play(st, t, g, k, Infinity, uses, steps)
+      let [t, s0] = pl.snap[k]; if (g.k === 'ord') { out.push([t, 'poolfirst', T.mids[g.m]]); return } const st = P.copy(s0), steps = []; P.play(st, t, g, k, Infinity, steps)
       for (const [w, i, x] of st.log) out.push(w === 'sell' ? [t, 'sell', T.items[i], x] : [t, w === 'item' ? 'buyitem' : 'buy', w === 'item' ? T.items[i] : w === 'glove' ? 'item:' + T.items[i] : T.boosts[i].key])
       const u = g.u, c = u && { xp: () => ({ type: 'level', skill: T.skills[u[1]], level: P.level(u[2]) }), have: () => ({ type: 'item', item: T.items[u[1]], qty: u[2] }), gp: () => ({ type: 'funds', gp: u[2] }), mxp: () => ({ type: 'mastery', action: T.mids[u[1]], level: P.level(u[2]) }), marks: () => ({ type: 'marks', familiar: T.marks[u[1]], qty: u[2] }), sec: () => ({ type: 'time', seconds: u[2] }) }[u[0]]
       steps.forEach(([a, ci, r, dt], n) => {

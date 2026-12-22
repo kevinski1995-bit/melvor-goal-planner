@@ -207,4 +207,28 @@ for k,(m,hard,_) in MISTMON.items():
     if hard: c['res']+=20; c['afflict']=True
     T['mon'][k]=c
 for k,(m,l,b) in SHMON.items(): T['mon'][k]=export_combat.passives(dict(T['mon'][m],loot=[],lc=0,bones=None,canSlayer=False,area=None),l+(b if T['mon'][m]['boss'] else []))
+# what other skills or later purchases can use although no action or purchase of the tables does: -1 = without limit
+_use={}
+def _costs(x,paid=False):
+    if isinstance(x,list):
+        for y in x: _costs(y,paid)
+    elif isinstance(x,dict):
+        if paid and x.get('id') in ITEMS: _use[x['id']]=-1
+        for k,y in x.items(): _costs(y,paid or 'cost' in k.lower())
+for _s in SK.values(): _costs(_s.get('recipes',[]))
+for _r in SK['melvorD:Farming']['recipes']:
+    if _r['categoryID']=='melvorD:Herb': _use[_r['productId']]=-1
+for i,_it in ITEMS.items():
+    if 'Compost' in i or i=='melvorD:Weird_Gloop' or 'Consumable' in (_it.get('validSlots') or []) or _it.get('itemType')=='Potion' or 'Mastery_Token' in i or _it.get('type') in ('Seeds','Potion'): _use[i]=-1
+_shop={z[0] for z in T['shop']}
+def _some(i,q):
+    if _use.get(i,0)>=0: _use[i]=_use.get(i,0)+q
+for _u in cat('itemUpgrades'):
+    if items.get(_u.get('upgradedItemID')) not in _shop:
+        for z in _u.get('itemCosts',[]): _some(z['id'],z['quantity'])
+for _t in SK['melvorD:Township']['tasks']+SK['melvorD:Township']['casualTasks']:
+    for z in _t.get('goals',{}).get('items',[]): _some(z['id'],z['quantity'])
+for i,_it in ITEMS.items():
+    if _it.get('validSlots') and i not in _use: _use[i]=1
+T['useful']=[[items[i],q] for i,q in _use.items() if i in items]
 json.dump(T,open(p,'w'),separators=(',',':')); print(len(items),'items',len(acts),'actions',os.path.getsize(p)>>10,'KB',{g:x['lost'] for g,x in T['goals'].items() if x['lost']})
