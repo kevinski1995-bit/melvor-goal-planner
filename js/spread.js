@@ -5,8 +5,10 @@
 const X99 = 13034431
 /* blocks up to an amount of experience beyond level 99 become blocks up to what the masteries still need: then a change earlier in the plan (another mastery trained, a new upgrade) makes them shorter or longer as it should */
 const loosen = (P, p) => {
-  if (!P.goal.mxp.length) return p; const g = p.genes.map((x, k) => { if (x.k !== 'do' || x.u[0] !== 'xp' || x.u[1] === P.AGI || !(x.u[2] > X99) || !P.masteries(x.u[1])) return x; const s = p.snap[k + 1][1], R = P.unmastered(s, x.u[1]) - s.pool[x.u[1]]; return { ...x, u: ['pool', x.u[1], Math.max(0, R)] } })
-  const q = P.plan(g); return P.repair(q, p.T * 1.01, 0, 60) ? q : p
+  if (!P.goal.mxp.length) return p; const top = p.T * 1.01, turn = (x, k) => { if (x.k !== 'do' || x.u[0] !== 'xp' || x.u[1] === P.AGI || !(x.u[2] > X99) || !P.masteries(x.u[1])) return x; const s = p.snap[k + 1][1], R = P.unmastered(s, x.u[1]) - s.pool[x.u[1]]; return { ...x, u: ['pool', x.u[1], Math.max(0, R)] } }
+  const q = P.plan(p.genes.map(turn)); if (P.repair(q, p.T * 1.002, 0, 60)) return q
+  for (const x of p.genes.slice()) { const k = p.genes.indexOf(x); if (k < 0) continue; const y = turn(x, k); if (y === x) continue; const w = P.clone(p); w.genes[k] = y; const ok = P.repair(w, Math.min(top, p.T * 1.003), k, 30); if (process.env.LOG) console.log('loosen', k, x.a, ok ? ((w.T - p.T) / 3600).toFixed(2) + ' h' : 'no', y.u[2].toExponential(2)); if (ok) p = w }      // one by one where all at once do not fit
+  return p
 }
 /* improves p (a played plan of the search P) for some seconds; found(p) is called after every success */
 const spread = (P, p, secs, found = () => { }) => {
