@@ -125,7 +125,7 @@ T['coins']=I(COINS)
 T['gloves']=[[I(i),z['gp'],z['n']] for i,z in CB_GLOVES.items()]
 T['mat']=[[I(i),p] for i,p in MATPRICE.items()]; T['gearitems']=[I(i) for i in GEAR_ITEMS]; T['keep']=[I(i) for i in KEEP]
 T['open']=[[I(i),il(o)] for i,o in bound3.OPEN.items()]; T['gems']=il(bound3.RANDOM_GEMS); T['bars']=[I(i) for i in bound3.BARS]
-T['marks']=[f['id'] for f in FAMILIARS]; T['skills']=skills; T['nm']=[NM.get(s,0) for s in skills]; T['mids']=list(mids)
+T['marks']=[f['id'] for f in FAMILIARS]; T['fam']=[dict(skills=[SI[s] for s in f['skills'] if s in SI],d=2000*(f['tier']+1)**2,xp=X(f['level']),m=list(mids).index(f['id'])) for f in FAMILIARS]; T['skills']=skills; T['nm']=[NM.get(s,0) for s in skills]; T['mids']=list(mids)
 T['mskill']=[None]*len(mids); T['ulev']=[sorted(a.level for a in mastery_actions(s)) if s in SKILLS else [] for s in skills]
 for s in SKILLS:
     for a in mastery_actions(s): T['mskill'][mids[a.id]]=SI[s]
