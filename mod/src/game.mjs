@@ -1,8 +1,10 @@
 /* Everything that reads the running game: snapshot of the character, names and pictures, progress of a block, current activity. Nothing here changes the game. */
 const REALM = 'melvorD:Melvor'
-let meta, xpt, sell, keep, charges, most, S = { loot: {}, goals: [] }
+let meta, xpt, sell, keep, charges, most, S = { loot: {}, gath: {}, goals: [] }
 export const setState = (s) => { S = s }
 export function setMeta(m) { meta = m; xpt = m.xpt; charges = new Set(m.charges); sell = new Map(m.items.map((i, n) => [i, m.sell[n]])); keep = new Set(m.keep.map(i => m.items[i])); most = new Map(m.items.map((i, n) => [i, m.most[n]])) }
+/* pieces that a step for GP may use up */
+export const own = (id) => (most.get(id) === Infinity ? (S.loot[id] || 0) + (S.gath[id] || 0) : Infinity)
 /* pieces of an item that may be sold when there are q: what a step for GP has made, and what is more than can be of use. Goals keep their items */
 export function free(id, q) {
   if (!sell.get(id) || charges.has(id)) return 0; let k = Math.max(keep.has(id) ? 1 : 0, Math.min(most.get(id) ?? Infinity, q - (S.loot[id] || 0))); for (const g of S.goals) if (g.t === 'item' && g.item === id) k = Math.max(k, g.qty); return Math.max(0, q - k)
@@ -72,7 +74,7 @@ export function snapshot(minFood, ch) {
   for (const [id, sk] of meta.mids) { const k = skill(sk), a = k && k.actions.getObjectByID(id); if (a) { const x = k.getMasteryXP(a); if (x > 0) s.mxp[id] = x } }
   for (const id of meta.marks) { const a = game.summoning.actions.getObjectByID(id), n = a ? game.summoning.getMarkCount(a) : 0; if (n) s.marks[id] = n }
   for (const [k] of meta.boosts) if (owned(k)) s.own.push(k)
-  s.loot = { ...S.loot }
+  s.loot = { ...S.loot }; s.gath = { ...S.gath }
   return s
 }
 /* base values of the running game in the order of the tables; null = not known here */

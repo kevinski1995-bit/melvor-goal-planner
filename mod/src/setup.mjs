@@ -14,16 +14,16 @@ export async function setup(ctx) {
   ])
 
   /* S: everything the screen shows. plan = {seconds, blocks, genes, ptr, base, firstSeconds, made}; blocks before ptr are done */
-  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '', loot: {}, mark: null }; G.setState(S)
+  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '', loot: {}, gath: {}, mark: null }; G.setState(S)
   let ready_ = false, lastStuck = 0, ui = null, worker = null, ready = null, id = 0, slot = 0
   const key = () => `goalPlanner:plan:${slot}:${game.characterName}`
   /* the game keeps characterStorage only for mods installed from mod.io, so the goals are in localStorage as well (local test of the ZIP) */
   const save = () => {
     try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e) }
-    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, mark: S.mark })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
+    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, gath: S.gath, mark: S.mark })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
   }
   const load = () => {
-    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.mark = d && d.mark || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
+    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.mark = d && d.mark || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
     if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.plan = d.plan; S.done = d.done || 0; S.auto = !!d.auto } return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
   }
 
@@ -77,11 +77,14 @@ export async function setup(ctx) {
   const auto = createAuto({ S, G, ctx, recalc: () => calculate(false), changed: () => { save(); ui && ui.all() } })
   /* all goals can be reached in the middle of a block, for example by a better drop than expected */
   function met() { if (!S.goals.length) return false; const st = G.stock(); return S.goals.every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
-  /* book of what the steps for GP have made (loot): only that is sold, everything else in the bank stays */
+  /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
   function tally() {
-    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), run = S.note === 'a_earn' || b && b.money && G.activity(b).state === 'match'
-    if (S.mark && (run || S.mark.run)) for (const [id, q] of st) { const d = q - (S.mark.st[id] || 0); if (d > 0) S.loot[id] = (S.loot[id] || 0) + d }
-    S.mark = run ? { run, st: Object.fromEntries(st) } : null; for (const id in S.loot) { const q = Math.min(S.loot[id], st.get(id) || 0); if (q > 0) S.loot[id] = q; else delete S.loot[id] }
+    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', run = S.note === 'a_earn' || on && b.money ? 'loot' : on && b.stock ? 'gath' : '', m = S.mark, kind = run || m && m.run
+    if (m) for (const id of new Set([...st.keys(), ...Object.keys(m.st)])) {
+      let d = (st.get(id) || 0) - (m.st[id] || 0); if (d > 0 && kind) S[kind][id] = (S[kind][id] || 0) + d
+      if (d < 0) for (const l of kind ? [S.gath, S.loot] : [S.loot, S.gath]) if (l[id]) { const q = Math.min(l[id], -d); l[id] -= q; d += q }
+    }
+    S.mark = { run, st: Object.fromEntries(st) }; for (const l of [S.loot, S.gath]) for (const id in l) { const q = Math.min(l[id], st.get(id) || 0); if (q > 0) l[id] = q; else delete l[id] }
   }
   let last = 0
   function beat() {

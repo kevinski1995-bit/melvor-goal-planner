@@ -9,20 +9,16 @@ const SEED = { 'melvorD:Attack': 'att', 'melvorD:Strength': 'str', 'melvorD:Defe
 
 /* Search with one more kind of goal: owning an upgrade (shop, agility obstacle, constellation) */
 const NEVER = { reqs: [[0, 0, Infinity]] }
-/* how many pieces of an item can still be of use: no limit for materials, food, potions, bones, ammunition and chests, one of a piece of equipment, for single purchases what they cost in total */
-function mostOf(core) {
-  if (T.most) return T.most; if (core.most) return core.most; const l = new Float64Array(T.items.length), all = i => { l[i] = Infinity }, add = (i, q) => { l[i] += q }
-  T.items.forEach((x, i) => { if (/_Seeds?$|Rune$|_Token_/.test(x)) all(i) }); for (const e of T.eq) if (e.slot === 'Quiver' || e.thrown) all(e.i); else l[e.i] = Math.max(l[e.i], 1)
-  for (const a of T.acts) { for (const z of a.inp || []) all(z[0]); for (const c of a.combos || []) { if (c.pot) all(c.pot[0]); for (const z of (c.tabs || []).concat(c.cons || [])) all(z[0]) } } for (const z of [T.food, T.bonepts, T.open].flat()) all(z[0]); for (const z of [T.cpots, T.cfam, T.ccons].flat()) all(z.i)
-  for (const z of T.shop) for (const [i, q] of z[4]) add(i, q); for (const b of T.boosts) for (const [i, q] of b.cost) add(i, q); return l
-}
-
 class GoalSearch extends Search {
   fightsOf(S, a) { return this.T.tiers[a.key] ? super.fightsOf(S, a) : [] }      // fights that the running game does not have
   tier(st, key) { return this.T.tiers[key] ? super.tier(st, key) : NEVER }      // an action that the running game does not have
+  /* only GP are wanted: then every step is one for GP and leaves the stock alone */
+  get coin() { const g = this.goal; return g.gp > 0 && !g.xp.length && !g.items.length && !g.mxp.length && !g.own.length }
+  apart(g) { return !!g && this.coin || super.apart(g) }
+  do(...l) { const g = super.do(...l); if (this.coin) g.h = 1; return g }
   /* food for a dungeon with a reserve: the planner knows the average damage, and a run that ends without food is lost as a whole */
   run(...l) { const o = super.run(...l); if (o) o.need *= this.reserve; return o }
-  get reserve() { return this.spare || 1.4 }
+  get reserve() { return this.reserve_ || 1.4 }
   done(st) { for (const g of this.goal.own) if (!st.own[g]) return false; return super.done(st) }
   fix(pl, z) {
     if (z.kind === 'mxp' && !this.keys.some(k => this.T.acts[this.T.tiers[k][0]].m === z.what)) return null
@@ -35,7 +31,7 @@ async function init(m) {
   T = m.tables || await (await fetch(m.tablesUrl)).json(); seeds = m.seeds || (m.seedsUrl ? await (await fetch(m.seedsUrl)).json() : {}); C = new Conv(T)
   const map = l => new Map(l.map((x, n) => [x, n])); ix = { item: map(T.items), skill: map(T.skills), mast: map(T.mids), mark: map(T.marks), boost: map(T.boosts.map(b => b.key)) }
   send({ type: 'meta', model: MODEL, items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), shopItems: T.shop.map(z => T.items[z[0]]), food: T.food.map(f => T.items[f[0]]), bones: T.bonepts.slice().sort((a, b) => b[1] - a[1]).map(z => T.items[z[0]]), chests: T.open.map(z => T.items[z[0]]), mm: Object.fromEntries(new Core(T, { items: [], xp: [], mxp: [] }).mm.map((l, s) => [T.skills[s], l && [...l]])), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
-    acts: T.acts.filter(a => a.kind !== 'combat').map(a => [T.skills[a.skill], a.kind, a.id, a.level, a.xp, a.ms]), sell: T.sell, keep: T.keep, most: [...mostOf(new Core(T, { items: [], xp: [], mxp: [] }))], charges: T.gloves.map(g => T.items[g[0]]), xpt: T.xpt })
+    acts: T.acts.filter(a => a.kind !== 'combat').map(a => [T.skills[a.skill], a.kind, a.id, a.level, a.xp, a.ms]), sell: T.sell, keep: T.keep, most: [...new Core(T, { items: [], xp: [], mxp: [] }).enough], charges: T.gloves.map(g => T.items[g[0]]), xpt: T.xpt })
 }
 /* values read from the running game replace those of the tables; the differences are reported */
 function sync(m) {
@@ -50,8 +46,6 @@ function sync(m) {
   T.boosts.forEach(b => { if (no.boost.has(b.key) || no.skill.size && b.reqs.some(never)) b.ok = 0 }); T.shop = T.shop.filter((z, x) => !no.shop.has(x))
   if (no.skill.has('melvorD:Summoning')) { T.cfam = []; T.csyn = [] } if (no.skill.has('melvorD:Magic')) { T.auras = []; T.curses = [] } if (no.skill.has('melvorD:Prayer')) T.prayers = []; return n
 }
-/* the stock is not for sale, except what a step for GP has made (loot) and what is more than can be of use */
-function guard(P, s) { const most = mostOf(P), loot = s.loot || {}; for (const k in s.items) { const i = ix.item.get(k); if (i !== undefined) P.keep[i] = Math.max(P.keep[i], Math.min(most[i], s.items[k] - (loot[k] || 0))) } }
 function root(P, s) {
   const st = P.root(); st.xp.fill(0)
   for (const k in s.xp) if (ix.skill.has(k)) st.xp[ix.skill.get(k)] = s.xp[k]
@@ -60,6 +54,9 @@ function root(P, s) {
   for (const k in s.items) if (ix.item.has(k)) st.items[ix.item.get(k)] = s.items[k]
   for (const k in s.marks) if (ix.mark.has(k)) st.marks[ix.mark.get(k)] = s.marks[k]
   for (const k of s.own) if (ix.boost.has(k)) st.own[ix.boost.get(k)] = 1
+  /* made for GP (loot) may be sold; steps for GP leave the rest of the stock alone, except what was gathered for them */
+  st.free = new Float64Array(P.nI); st.hold = new Float64Array(P.nI); const loot = s.loot || {}, gath = s.gath || {}
+  for (const k in s.items) { const i = ix.item.get(k); if (i !== undefined) { st.free[i] = Math.min(s.items[k], loot[k] || 0); st.hold[i] = Math.max(0, s.items[k] - (loot[k] || 0) - (gath[k] || 0)) } }
   st.gp = s.gp; return st
 }
 function goalOf(goals) {
@@ -90,7 +87,7 @@ const from = l => { const o = []; for (const x of l) try { o.push(C.from(x)) } c
 
 /* plan -> blocks for the screen. Everything is named by the ids of the game */
 function show(P, pl) {
-  const out = [], uses = P.uses(pl.genes), I = i => T.items[i], S = s => T.skills[s]
+  const out = [], I = i => T.items[i], S = s => T.skills[s]
   pl.genes.forEach((g, k) => {
     if (g.k === 'cut' || g.k === 'ord') return      // marks for the planner, nothing to do
     const [t0, s0] = pl.snap[k], [t1, s1] = pl.snap[k + 1], sells = pl.logs[k].filter(l => l[0] === 'sell' && (l[2] >= 0.5 || l[2] > 1e-3 && s0.items[l[1]] >= 1)).map(l => [I(l[1]), Math.ceil(l[2])]), b = { g0: k, g1: k + 1, t: t0, dt: t1 - t0, sells }
@@ -100,7 +97,7 @@ function show(P, pl) {
         const sh = P.shop.get(g.i); Object.assign(b, { k: 'buy', item: I(g.i), qty: q, until: s1.items[g.i], charges: g.k === 'glove', gp: g.k === 'glove' ? P.glove.get(g.i)[1] : sh[1] * Math.ceil(q / sh[2] - 1e-9), cost: g.k === 'glove' ? [] : sh[4].map(([j, x]) => [I(j), x * Math.ceil(q / sh[2] - 1e-9)]) })
       } out.push(b); return
     }
-    const steps = [], u = g.u, st = P.copy(s0); P.play(st, t0, g, k, Infinity, uses, steps); if (!steps.length || b.dt < 0.5) return
+    const steps = [], u = g.u, st = P.copy(s0); P.play(st, t0, g, k, Infinity, steps); if (!steps.length || b.dt < 0.5) return
     const a0 = P.act(g.a), a = steps[steps.length - 1][0], combat = a0.kind === 'combat', course = a0.kind === 'course', used = new Map(); let n = 0
     for (const [x, , r, dt] of steps) if (combat) { n += r.aps * dt; for (const z of r.neg) used.set(r.it[z], (used.get(r.it[z]) || 0) - r.iq[z] * dt) } else if (!course) { const rr = P.at(P.ctx(s0, x, g.c, r), s0); n += rr.aps * dt; for (const z of rr.neg) used.set(rr.it[z], (used.get(rr.it[z]) || 0) - rr.iq[z] * dt) }
     if (!combat && n > 0.001 && n < 1) { for (const [i, q] of used) used.set(i, q / n); n = 1 }      // less than one action: it has to be done as a whole
@@ -112,7 +109,8 @@ function show(P, pl) {
       if (x || m) { const y = (x || m)[1]; Object.assign(b.cond, { xp: y, level: P.level(y + 1e-3) }) } else if (i) b.cond.qty = i[1]
       else if ((u[0] === 'xp' ? s1.xp[u[1]] < u[2] - 1 : u[0] === 'have' ? s1.items[u[1]] < u[2] - 1e-3 : u[0] === 'mxp' ? s1.mxp[u[1]] < u[2] - 1 : false)) b.cond = G.gp && !G.items.length && !G.xp.length ? { t: 'gp', qty: G.gp } : { t: 'time' }
     }
-    b.money = u[0] === 'gp' || u[0] === 'goal' && P.goal.gp > 0      // a step for GP: what it makes is sold
+    b.money = P.earns(u); b.stock = !b.money && P.apart(g)      // a step for GP: what it makes is sold; one that gathers for it
+    if (P.apart(g) && b.cond.t === 'item' && s0.hold && P.enough[u[1]] === Infinity) b.cond.qty = Math.ceil(b.cond.qty + Math.min(s0.hold[u[1]], s0.items[u[1]]) - 1e-3)
     if (u[0] === 'goal') { const G = P.goal; b.cond = G.gp && !G.xp.length && !G.items.length ? { t: 'gp', qty: G.gp } : { t: 'time' } }
     if (combat) {
       const v = P.vars[g.c], r = steps.reduce((x, y) => y[3] > x[3] ? y : x)[2]; Object.assign(b, { mon: a0.dung === undefined ? a0.mon : null, dungeon: a0.dung === undefined ? null : T.dung[a0.dung].id, style: (T.styles[a0.style].ns || 'melvorD:') + a0.style, gear: r.worn.map(I), prayers: v.pr.map(p => T.prayers[p].id), pot: v.pot >= 0 ? I(T.cpots[v.pot].i) : null, tabs: v.fam.map(f => I(T.cfam[f].i)), cons: v.con >= 0 ? [I(T.ccons[v.con].i)] : [], passive: r.pas >= 0 ? I(r.pas) : null, task: v.task || r.task ? T.slay[P.tierOf(T.mon[a0.mon])]?.id || null : null, food: P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I) })
@@ -122,7 +120,7 @@ function show(P, pl) {
       if (s0.items[T.mist] >= 1) { const seen = new Set(); for (const [i, s] of l) { if (seen.has(s) && T.pas.includes(i)) b.passive = I(i); seen.add(s) } }      // the second piece of a slot belongs in the passive slot
       b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null }
     else b.course = T.boosts.filter((x, n) => s0.own[n] && x.kind === 'agility').map(x => x.key)
-    if (g.p && !P.goal.mxp.length && a.m >= 0 && !combat && !course) { const z = P.copy(s0); try { P.play(z, t0, { ...g, p: 0 }, k, Infinity, uses, []); b.pool = z.pool[a0.skill] > s1.pool[a0.skill] + 1 } catch { b.pool = true } }      // the block spends mastery pool on its own action
+    if (g.p && !P.goal.mxp.length && a.m >= 0 && !combat && !course) { const z = P.copy(s0); try { P.play(z, t0, { ...g, p: 0 }, k, Infinity, []); b.pool = z.pool[a0.skill] > s1.pool[a0.skill] + 1 } catch { b.pool = true } }      // the block spends mastery pool on its own action
     if (s0.ord && !course) { const l = P.order(s0, a0.skill); if (l) b.ord = l.map(z => T.mids[z.m]) }      // the pool goes to the masteries in this order
     if (P.goal.mxp.length) { b.spend = []; for (const z of P.masteries(a0.skill) || []) if (z.m !== a.m && !course) { const L0 = P.level(s0.mxp[z.m]), L1 = P.level(s1.mxp[z.m]); if (L1 > L0) b.spend.push([T.mids[z.m], L1]) } }
     out.push(b)
@@ -145,11 +143,11 @@ async function plan(m) {
   const me = ++run, t0 = Date.now(), el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
   const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: phases(show(P, chk)), genes: chk.genes.map(x => C.to(x)), masteries: P.goal.mxp.length ? Object.fromEntries(T.skills.map((s, n) => [s, (P.masteries(n) || []).map(z => [T.mids[z.m], z.x, z.need])]).filter(z => z[1].length)) : null, elapsed: el() }) }
   try {
-    const goal = goalOf(m.goals), core = new Core(T, goal); const make = spare => { const p = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); p.spare = spare; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; guard(p, m.state); return p }; P = make(1.4)      // items locked in the bank are never sold
+    const goal = goalOf(m.goals), core = new Core(T, goal); const make = spare => { const p = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); p.reserve_ = spare; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; if (T.most) T.most.forEach((x, i) => { if (x > p.enough[i]) p.enough[i] = x }); return p }; P = make(1.4)      // items locked in the bank are never sold
     if (P.done(P.start_)) return send({ type: 'reached', id: m.id })
     const fit = l => { const p = P.plan(from(l)); if (!P.repair(p, Infinity, 0, 2500)) return null; const q = P.plan(P.clean(p)); return P.repair(q, Infinity, 0, 50) && P.score(q) <= P.score(p) ? q : p }
     /* a long plan that is tight can fall apart with the reserve of food: then without it */
-    const tried = l => { const p = fit(l); if (P.spare === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l); if (q && (!p || P.score(q) < 0.95 * Q.score(p))) return q; P = Q; return p }
+    const tried = l => { const p = fit(l); if (P.reserve_ === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l); if (q && (!p || P.score(q) < 0.95 * Q.score(p))) return q; P = Q; return p }
     const take = p => { if (p && (!best || P.score(p) < P.score(best))) best = p }
     if (m.genes) { take(tried(m.genes)); if (best) { post('first'); await pause() } }
     if (m.alt) take(tried(m.alt)); const old = !!best; if (!old || m.fresh) { for (const l of seedGenes(m.goals)) { take(tried(l)); if (best && sent === Infinity) post('first'); await pause(); if (me !== run) return } }

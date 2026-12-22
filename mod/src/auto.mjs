@@ -90,9 +90,10 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* familiars and consumables that the block does not count on go back to the bank, they would be used up */
   function dismiss(ids) { const p = pl(), want = ids || []; for (const e of p.equipment.equippedArray) if ((e.slot.id.startsWith('melvorD:Summon') || e.slot.id === 'melvorD:Consumable') && e.quantity > 0 && !want.includes(e.item.id)) p.unequipItem(p.selectedEquipmentSet, e.slot) }
   function food(b) {
-    const p = pl(), f = p.food, cur = f.currentSlot; if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1) return
-    const best = (b.food && b.food.length ? b.food : G.foods()).map(G.item).filter((i) => i && qty(i) > 0).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0]; if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
-    if (cur.quantity > 0 && cur.item !== best && !f.slots.some((s) => s.item === best || s.quantity === 0)) return; if (p.equipFood(best, qty(best))) { const k = f.slots.findIndex((s) => s.item === best); if (k >= 0 && !(f.currentSlot.quantity > 0)) p.selectFood(k) }
+    const p = pl(), f = p.food, held = b.money || b.stock, worn = (i) => f.slots.reduce((n, z) => n + (z.item === i ? z.quantity : 0), 0), may = (i) => (held ? Math.floor(G.own(i.id) + 1e-6) - worn(i) : Infinity)      // a step for GP eats only what was made for it
+    if (held && !fixed()) f.slots.forEach((z, k) => { if (z.quantity > 0 && may(z.item) < 0) { p.selectFood(k); p.unequipFood() } }); const cur = f.currentSlot; if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1) return
+    const best = (b.food && b.food.length ? b.food : G.foods()).map(G.item).filter((i) => i && Math.min(qty(i), may(i)) >= 1).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0]; if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
+    if (cur.quantity > 0 && cur.item !== best && !f.slots.some((s) => s.item === best || s.quantity === 0)) return; if (p.equipFood(best, Math.min(qty(best), may(best)))) { const k = f.slots.findIndex((s) => s.item === best); if (k >= 0 && !(f.currentSlot.quantity > 0)) p.selectFood(k) }
   }
   /* in a dungeon or stronghold the game allows no other equipment and food until the upgrade for it is bought */
   const fixed = () => { const c = game.combat, m = pl().modifiers; return c.selectedArea !== undefined && (c.areaType === CombatAreaType.Dungeon && !(m.dungeonEquipmentSwapping > 0) || c.areaType === CombatAreaType.Stronghold && !(m.strongholdEquipmentSwapping > 0)) }
@@ -122,6 +123,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (s.aurora !== a) p.toggleAurora(a || s.aurora); if (s.curse !== c) p.toggleCurse(c || s.curse)
   }
   /* tablets or consumables that are used up: the block is over, like without food */
+  /* a step for GP has used up what was made for it and would go on with the stock of the bank */
+  const dips = (b) => (b.money || b.stock) && (b.needs || []).some(([id, q]) => q >= 1 && !(b.mats || []).some((m) => m[0] === id) && G.item(id) && G.own(id) < Math.min(1, q))
   const out = (b) => b.kind === 'combat' && !b.dungeon && stacks(b).some((id) => { const i = G.item(id); return i && qty(i) < 1 && !pl().equipment.checkForItem(i) })
   /* attack style and spells: two blocks in a row can fight the same monster in different ways */
   function stance(x) {
@@ -232,7 +235,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (earn) { if (bridge()) return; earn = 0 }
     if (b.k === 'buy') { if (!shop(b)) { earn = short(b); return failed(b) } fails = 0; return }
     const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
-    if (out(b) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
+    if ((out(b) || part < 0.98 && dips(b)) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
     if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }
     const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else { earn = short(b); failed(b) }
   }
