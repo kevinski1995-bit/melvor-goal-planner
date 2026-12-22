@@ -9,7 +9,7 @@ class Search extends Planner {
   weighted(l, w) { let s = 0; for (const x of w) s += x; let r = this.rng.next() * s; for (let n = 0; n < l.length; n++) { r -= w[n]; if (r <= 0) return l[n] } return l[l.length - 1] }
   /* estimates and choice of blocks from here on for the time around block k: what is quick then, not at the start; null = the whole plan again */
   look(p, k = null) {
-    if (k === null) { this.win = null; this.estimate(); return } const t = p.snap[k][0], e = t + 0.08 * p.T; let j = k + 1; while (j < p.genes.length && (p.snap[j][0] < e || j < k + 12)) j++; this.win = [k, j]; this.estimate(p.snap[k][1]); this.pr_ = null
+    if (k === null || !p.snap[k]) { this.win = null; this.estimate(); return } const t = p.snap[k][0], e = t + 0.08 * p.T; let j = k + 1; while (j < p.genes.length && (p.snap[j][0] < e || j < k + 12)) j++; this.win = [k, j]; this.estimate(p.snap[k][1]); this.pr_ = null
   }
   /* a plan made for a new character, for a state in the middle of a game. Blocks that train what is already there are not simply left out: later blocks may live on their masteries, marks and by-products.
      So they first run as long as in the old plan, which can hardly take longer than the old plan; then they go skill by skill where the plan gets shorter without them. Returns the best plan found, or null */
@@ -33,7 +33,7 @@ class Search extends Planner {
       case 'move': { let j = R.next() < 0.5 ? R.int(n) : Math.max(0, Math.min(n - 1, k + R.of([-3, -2, -1, 1, 2, 3]))); if (j === k) return null; const b = h.splice(k, R.of([1, 1, 2, 3])); j = Math.min(j, h.length); h.splice(j, 0, ...b); return ok(Math.min(j, k)) }
       case 'source': {
         if (isDo && (u[0] === 'mxp' || u[0] === 'pool') && u[1] !== this.AGI && x.a !== 'AGI') {
-          const m = u[0] === 'mxp' ? u[1] : R.of(this.masteries(u[1])).m, y = R.next() < 0.7 || u[0] === 'pool' ? { ...this.mast(m, 1), u } : { ...x, u: ['pool', a.skill, 0] }; if (y.a === x.a && y.u === u) return null; h[k] = y; return ok(k)
+          if (u[0] === 'pool' && !this.masteries(u[1])) return null; const m = u[0] === 'mxp' ? u[1] : R.of(this.masteries(u[1])).m, y = R.next() < 0.7 || u[0] === 'pool' ? { ...this.mast(m, 1), u } : { ...x, u: ['pool', a.skill, 0] }; if (y.a === x.a && y.u === u) return null; h[k] = y; return ok(k)
         }
         if (!isDo) return null; let l, amt; const gx = this.openXp(st)
         switch (u[0]) { case 'have': if (R.next() < 0.1) { const w = this.hard(st, u[1]); if (w) { h.splice(k, 1, ...w[0], this.do(w[1], u, x)); return ok(k) } } l = this.src(st, 'item', u[1]); amt = u[2]; break; case 'xp': l = this.src(st, 'xp', u[1]); amt = u[2] - st.xp[u[1]]; break; case 'marks': l = this.src(st, 'marks', u[1]); amt = u[2]; break; case 'gp': l = this.src(st, 'gp'); amt = u[2]; break; case 'goal': if (this.goal.gp) { l = this.src(st, 'gp'); amt = this.goal.gp } else if (gx) { l = this.src(st, 'xp', gx[0]); amt = gx[1] - st.xp[gx[0]] } else return null; break; default: return null }
