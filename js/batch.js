@@ -30,6 +30,9 @@ if (process.argv[2] === 'worker') {
       if (!p) r.why = P.why ? `${P.why.kind} ${T.items[P.why.what] || P.why.what}` : '?'
       else {
         const save = (chk, now) => { if (now && now.model === MODEL && chk.T >= now.seconds - 1e-6) return false; fs.writeFileSync(file(g) + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), by: 'js', model: MODEL, time: new Date().toISOString() })); for (let n = 0; ; n++) try { fs.renameSync(file(g) + '.tmp' + process.pid, file(g)); break } catch (e) { if (n > 20) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200) }; return true }
+        if (T.goals[g].mxp.length > 3 && seed % 3) {      // which masteries are trained and which ones the pool pays for
+          const w = require('./spread.js').spread(P, p, Math.max(60, secs)).p, f = P.plan(w.genes.slice()); if (P.repair(f, Infinity, 0, 60) && P.score(f) < P.score(p)) { p = f; r.spread = f.T; save(f, load(g)) }
+        }
         if (p.genes.length > 100) {        // long plans: stretch by stretch, together with the other workers
           const { Chain } = require('./chain.js'), c = new Chain(T, T.goals[g], seed); let base = 0; c.S = P; p = c.together(p, secs, () => { const now = load(g); if (!now || now.model !== MODEL || now.seconds === base) return null; base = now.seconds; return now.genes.map(x => C.from(x)) }, q => { const now = load(g); if (now && now.model === MODEL && now.seconds !== base) return false; const f = P.plan(q.genes.slice()); if (!P.repair(f, Infinity, 0, 60)) return false; const k = save(f, now); if (k) base = f.T; return k })      // only what also holds when it is played from the start
         } else p = P.anneal(p, secs * (!fresh ? 1 : old ? 0.4 : 0.2), 0.015)
