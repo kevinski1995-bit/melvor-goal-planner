@@ -15,7 +15,7 @@ const work = () => {
   if (!own) return plans(cores, `${i}/${n}`, 'plans')
   for (let k = 0; k < cores; k++) (async () => {
     const part = `${i * cores + k}/${n * cores}`; await run('node', ['--max-old-space-size=3000', 'js/early.js', 'all', '0.05', part], 'b' + k); if (g !== gen) return
-    await run('python3', ['engine/window.py', 'all', '1.3', '0', part], 'b' + k); if (g !== gen) return; if (!--left) stage = 'plans'; log('bounds of core ' + k + ' done'); plans(1, part, 'plans' + k)
+    for (let c = 1, h = 0; c !== 0 && h < 20 && g === gen; h++) c = await run('python3', ['engine/window.py', 'all', '1.3', '0', part], 'b' + k); if (g !== gen) return; if (!--left) stage = 'plans'; log('bounds of core ' + k + ' done'); plans(1, part, 'plans' + k)
   })()
 }
 const self = () => git('rev-parse', 'origin/cloud-runs:js/cloud_worker.js').trim(); let me = ''
