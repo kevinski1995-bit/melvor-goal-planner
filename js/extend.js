@@ -7,8 +7,12 @@
    - Elemental Potion for Runecrafting, Performance Enhancing Potion and general equipment for Agility */
 const fs = require('fs'), path = require('path'), FILE = path.join(__dirname, 'tables.json')
 const data = dir => { const D = {}; for (const f of ['melvorDemo.json', 'melvorFull.json']) { const d = JSON.parse(fs.readFileSync(path.join(dir, f))); for (const [k, v] of Object.entries(d.data)) if (Array.isArray(v)) (D[k] ||= []).push(...v.map(x => typeof x === 'object' ? { ...x, ns: d.namespace } : x)) } return D }
+/* upgrades that need a cleared dungeon: -15 % interval in nine skills for 50'000'000 GP each (MODEL 12) */
+const cleared = (T, D) => {
+  for (const p of D.shopPurchases) for (const u of p.purchaseRequirements || []) if (u.type === 'DungeonCompletion' && p.contains.modifiers?.skillInterval) { const b = T.boosts.find(b => b.key === `shop:${p.ns}:${p.id}`), i = T.items.indexOf('cleared:' + u.dungeonID); if (b && i >= 0 && !b.ok) { b.ok = 1; b.reqs.push([2, i, u.count]) } }
+}
 const extend = (T, D) => {
-  if (T.ext) return T; const S = n => T.skills.indexOf('melvorD:' + n), WC = S('Woodcutting'), FM = S('Firemaking'), RC = S('Runecrafting'), AG = S('Agility'), I = id => T.items.indexOf(id), X = L => T.xpt[L - 1], item = new Map(D.items.map(i => [i.ns + ':' + i.id, i])), skill = n => D.skillData.filter(z => z.skillID === 'melvorD:' + n).map(z => z.data)
+  cleared(T, D); if (T.ext) return T; const S = n => T.skills.indexOf('melvorD:' + n), WC = S('Woodcutting'), FM = S('Firemaking'), RC = S('Runecrafting'), AG = S('Agility'), I = id => T.items.indexOf(id), X = L => T.xpt[L - 1], item = new Map(D.items.map(i => [i.ns + ':' + i.id, i])), skill = n => D.skillData.filter(z => z.skillID === 'melvorD:' + n).map(z => z.data)
   const pot = name => [1, 2, 3, 4].map(n => ['I', 'II', 'III', 'IV'][n - 1]).map(n => { const id = [...item.keys()].find(k => k.endsWith(`:${name}_Potion_${n}`)); return { id, n: `${name}_Potion_${n}`, i: I(id), ch: item.get(id).charges, d: item.get(id) } }).filter(z => z.i >= 0)
   // two trees
   const g = T.boosts.findIndex(b => b.key === 'shop:melvorD:Multi_Tree'), W = T.acts.map((a, n) => [a, n]).filter(z => z[0].skill === WC && z[0].kind === 'gather'); T.multi = g
