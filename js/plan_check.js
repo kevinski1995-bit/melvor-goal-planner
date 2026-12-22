@@ -27,6 +27,6 @@ module.exports.check = (sim, g, per = 8) => {
   if (now.seconds === d.seconds) { Object.assign(now, { replay_ok: !note, checked: d.seconds, note, engine: eng }); fs.writeFileSync(f + '.tmpc', JSON.stringify(now)); fs.renameSync(f + '.tmpc', f) } return { g, note, eng }
 }
 if (require.main === module) {
-  const { MODEL } = require('./core.js'), L = process.argv.length > 2 ? process.argv.slice(2) : fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).filter(g => { const d = JSON.parse(fs.readFileSync(path.join(D, g + '.json'))); return T.goals[g] && d.model === MODEL && d.checked !== d.seconds })
+  const { modelOf } = require('./core.js'), L = process.argv.length > 2 ? process.argv.slice(2) : fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).filter(g => { const d = JSON.parse(fs.readFileSync(path.join(D, g + '.json'))); return T.goals[g] && d.model === modelOf(T.goals[g]) && d.checked !== d.seconds })
   require('../engine/combatsim/run.js')().then(sim => { let n = 0, b = 0; for (const g of L) { const r = module.exports.check(sim, g); n++; if (r.note || r.eng && r.eng.bad.length) { b++; console.log(g, r.note, r.eng ? r.eng.bad.join(' ; ') : '') } } console.log(n, 'checked,', b, 'with remarks') })
 }

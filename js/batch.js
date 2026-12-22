@@ -5,10 +5,10 @@ const D = path.join(__dirname, '../runs/plans'), file = g => path.join(D, g + '.
 const load = g => { try { return JSON.parse(fs.readFileSync(file(g))) } catch { return null } }
 const near = (g, R) => { const m = /^(\D+)(\d+)$/.exec(g); if (!m) return null; const l = fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => /^(\D+)(\d+)\.json$/.exec(f)).filter(z => z && z[1] === m[1]).map(z => +z[2]).sort((a, b) => a - b), k = l.indexOf(+m[2]), c = [k - 1, k + 1].filter(i => k >= 0 ? i >= 0 && i < l.length : false).map(i => l[i]); return c.length ? m[1] + R.of(c) : null }
 if (process.argv[2] === 'worker') {
-  const { Search } = require('./search.js'), { Conv } = require('./convert.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), { MODEL } = require('./core.js')
+  const { Search } = require('./search.js'), { Conv } = require('./convert.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), { modelOf } = require('./core.js')
   process.on('disconnect', () => process.exit())        // the main process is gone
   process.on('message', ({ g, secs, seed }) => {
-    const r = { g }; try {
+    const r = { g }, MODEL = modelOf(T.goals[g]); try {
       const P = new Search(T, T.goals[g], seed); let old = load(g); let p = null; if (old) try { old.genes.forEach(x => C.from(x)) } catch { old = null }      // names an action that no longer exists
       if (old) { const q = P.plan(old.genes.map(x => C.from(x))); if (P.repair(q, Infinity, 0, 300)) p = q; if (!T.goals[g].mxp.length && !q.genes.some(x => x.p)) { const w = P.plan(q.genes.map(x => x.k === 'do' ? { ...x, p: 1 } : x)); if (P.repair(w, Infinity, 0, 300) && (!p || w.T < p.T)) p = w } if (old.model === MODEL) r.before = old.seconds }
       const big = /^all/.test(g), fresh = !p || seed % 2 && !big; if (fresh) { const f = P.race(secs * (p ? 0.6 : 0.8), big ? 3000 : 400); if (f && (!p || P.score(f) < P.score(p))) p = f }
@@ -31,7 +31,7 @@ if (process.argv[2] === 'worker') {
       else {
         const save = (chk, now) => { if (now && now.model === MODEL && chk.T >= now.seconds - 1e-6) return false; fs.writeFileSync(file(g) + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), by: 'js', model: MODEL, time: new Date().toISOString() })); fs.renameSync(file(g) + '.tmp' + process.pid, file(g)); return true }
         if (p.genes.length > 100) {        // long plans: stretch by stretch, together with the other workers
-          const { Chain } = require('./chain.js'), c = new Chain(T, T.goals[g], seed); let base = 0; c.S = P; p = c.together(p, secs, () => { const now = load(g); if (!now || now.model !== MODEL || now.seconds === base) return null; base = now.seconds; return now.genes.map(x => C.from(x)) }, q => { const now = load(g); if (now && now.model === MODEL && now.seconds !== base) return false; const k = save(q, now); if (k) base = q.T; return k })
+          const { Chain } = require('./chain.js'), c = new Chain(T, T.goals[g], seed); let base = 0; c.S = P; p = c.together(p, secs, () => { const now = load(g); if (!now || now.model !== MODEL || now.seconds === base) return null; base = now.seconds; return now.genes.map(x => C.from(x)) }, q => { const now = load(g); if (now && now.model === MODEL && now.seconds !== base) return false; const f = P.plan(q.genes.slice()); if (!P.repair(f, Infinity, 0, 60)) return false; const k = save(f, now); if (k) base = f.T; return k })      // only what also holds when it is played from the start
         } else p = P.anneal(p, secs * (!fresh ? 1 : old ? 0.4 : 0.2), 0.015)
         const chk = P.plan(p.genes); if (!P.repair(chk, Infinity, 0, 60)) throw P.why || chk.why; r.seconds = chk.T; r.blocks = chk.genes.length; r.tries = P.tries
         save(chk, load(g))

@@ -427,4 +427,5 @@ class Core {
 }
 const SBOW = { rangedStrengthBonus: 33 }, RON = []
 const MODEL = 9                                     // 9: Slayer Crossbow, Stormsnap, familiar pairs with resistance; 8: familiars, auroras and curses in fights; 7: tablets are used up by their own and by their synergy's event; 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
-module.exports = { SUMXP, MODEL, Core, Short, NUM, BIG }
+const modelOf = g => g.mxp.length ? MODEL + 0.1 : MODEL      // of a goal; 9.1: the pool is spent on masteries in an order that no longer changes with the search
+module.exports = { SUMXP, MODEL, modelOf, Core, Short, NUM, BIG }
