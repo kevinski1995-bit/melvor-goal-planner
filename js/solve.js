@@ -62,7 +62,8 @@ class Solver {
       case 'old': { const l = this.read(this.g); return l && this.play(l, 300) }
       case 'fresh': return P.race(this.secs * 0.3, 1500, R.of([6, 12, 24]))
       case 'chain': { const l = this.C.greedy(R.of([1, 2, 3]) * Math.min(1, this.secs / 200), R.of([[99], [50, 99], [40, 70, 99], [70, 99], [60, 85, 99]]), R.of([0, 0.3, 0.8])); return l && this.play(l, 2500) }
-      case 'over': { const l = stored().filter(g => g !== this.g && covers(g, this.g) && !T.goals[g].mxp.length); if (!l.length) return null; const g = P.weighted(l, l.map(x => 1 / skillsOf(x).size)); this.from = g; return this.over(g) }
+      case 'over': { const l = stored().filter(g => g !== this.g && covers(g, this.g) && !T.goals[g].mxp.length && skillsOf(g).size <= Math.max(5, 2 * this.S.size)); if (!l.length) return null;      // from much larger plans too much is left over
+         const g = P.weighted(l, l.map(x => 1 / skillsOf(x).size)); this.from = g; return this.over(g) }
       case 'join': { if (this.S.size < 2) return null; const l = this.split(); if (!l) return null; return this.join(l, this.secs * 0.25) }
       case 'near': { const [s, x] = this.goal.xp[0], l = stored().filter(g => g !== this.g && T.goals[g].xp.length === 1 && T.goals[g].xp[0][0] === s && T.goals[g].xp[0][1] > 0.1 * x); if (!l.length || this.S.size > 1) return null; const g = R.of(l); this.from = g; const y = this.read(g); return y && this.play(y, 600) }
     } return null
@@ -87,7 +88,7 @@ if (require.main === module) {
   const note = r => { fs.mkdirSync(D, { recursive: true }); fs.appendFileSync(path.join(D, `tries_${HOST}.jsonl`), JSON.stringify({ t: Date.now(), ...r }) + '\n') }
   if (process.argv[2] === 'loop') {
     const [i, n] = (process.argv[3] || '0/1').split('/').map(Number); let seed = (Date.now() % 1e6 | 0) * 64 + i; const turn = () => {
-      const S = rd(path.join(D, 'schedule.json')) || { goals: Object.fromEntries([...RG.single, ...Object.keys(RG.SETS)].map(g => [g, 1])), secs: 120 }, l = Object.entries(S.goals).filter(([g]) => RG.goalOf(T, g)); seed = seed * 16807 % 2147483647; const r0 = new Search(T, T.goals[l[0][0]], seed), g = r0.weighted(l.map(z => z[0]), l.map(z => z[1])), many = skillsOf(g).size, W = { ...(load(g) ? { old: 5 } : {}), fresh: many < 4 ? 2 : 0.3, over: 1.5, join: many > 1 ? 2 : 0, near: many > 1 ? 0 : 1, chain: many > 2 ? 1 : 0, ...(S.ways || {}), ...(S.by?.[g] || {}) }, way = r0.weighted(Object.keys(W), Object.values(W))
+      const S = rd(path.join(D, 'schedule.json')) || { goals: Object.fromEntries([...RG.single, ...Object.keys(RG.SETS)].map(g => [g, 1])), secs: 120 }, l = Object.entries(S.goals).filter(([g]) => RG.goalOf(T, g)); seed = seed * 16807 % 2147483647; const r0 = new Search(T, T.goals[l[0][0]], seed), g = r0.weighted(l.map(z => z[0]), l.map(z => z[1])), many = skillsOf(g).size, W = { ...(load(g) ? { old: 5 } : {}), fresh: many < 4 ? 2 : 0.3, over: 0.7, join: many > 1 ? 3 : 0, near: many > 1 ? 0 : 0.7, chain: many > 2 ? 1 : 0, ...(S.ways || {}), ...(S.by?.[g] || {}) }, way = r0.weighted(Object.keys(W), Object.values(W))
       const secs = (S.secs || 120) * Math.min(4, Math.max(1, Math.sqrt(many))); let r; try { r = new Solver(g, seed).solve(secs, way) } catch (e) { r = { g, way, fail: e.kind ? 'Short ' + e.kind : String(e.stack).split('\n').slice(0, 3).join(' ') } } say(r); note(r); setTimeout(turn, 10)
     }; turn()
   } else { const g = process.argv[2]; for (const way of (process.argv[5] || 'old').split(',')) { const r = new Solver(g, +process.argv[4] || 1).solve(+process.argv[3] || 60, way); say(r); note(r) } }
