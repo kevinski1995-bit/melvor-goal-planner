@@ -75,7 +75,7 @@ class Chain {
     } P.look(p); this.S.tries += n; return [p, done]
   }
   /* many workers on one plan: whoever finds a better stretch stores the plan at once, the others put their own finds into it. read() -> genes if the stored plan has changed since the last read, write(plan) -> stored? (only if better and nothing has changed) */
-  together(p, secs, read, write, slice = 1) {      // slice: shorter turns when there is little time
+  together(p, secs, read, write, slice = 1, mix = [0.2, 0.6]) {      // slice: shorter turns when there is little time; mix: share of single blocks tuned, share of single changes in the rest
     const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u, g.m]); let mine = []
     for (; ;) {
       const l = read(); if (l) {
@@ -85,8 +85,8 @@ class Chain {
         }
       }
       if (mine.length && write(p)) mine = []; if (Date.now() - t0 > secs * 1000) return p
-      if (P.rng.next() < 0.2) { this.S.look(p); const t1 = Date.now(); while (Date.now() - t1 < 6000 * slice) { const k = P.byTime(p, g => g.k === 'do'), q = k < 0 ? null : P.tune(p, k, (a, b) => mine.push(...this.diff(a, b))); if (q) p = q } continue }
-      if (P.rng.next() < 0.6) { const [q, l] = this.whole(p, 6 * slice); p = q; mine.push(...l) } else { this.swap = null; const q = this.stretch(p, P.rng.of([2, 4, 8]) * slice); if (q !== p) { p = q; mine.push(this.swap) } }
+      if (P.rng.next() < mix[0]) { this.S.look(p); const t1 = Date.now(); while (Date.now() - t1 < 6000 * slice) { const k = P.byTime(p, g => g.k === 'do'), q = k < 0 ? null : P.tune(p, k, (a, b) => mine.push(...this.diff(a, b))); if (q) p = q } continue }
+      if (P.rng.next() < mix[1]) { const [q, l] = this.whole(p, 6 * slice); p = q; mine.push(...l) } else { this.swap = null; const q = this.stretch(p, P.rng.of([2, 4, 8]) * slice); if (q !== p) { p = q; mine.push(this.swap) } }
     }
   }
   /* a finished plan, part by part: one to three neighbouring parts are searched again from the state they start in, the rest is played after them */

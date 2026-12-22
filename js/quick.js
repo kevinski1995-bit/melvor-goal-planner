@@ -5,15 +5,17 @@
    2. All workers improve the best starts, after every round the good ones go on and the others are dropped. */
 const fs = require('fs'), os = require('os'), path = require('path'), { isMainThread, parentPort, threadId, Worker, workerData } = require('worker_threads'), { SKIP, Solver, load, save, stored, covers, skillsOf, aimed, T, C } = require('./solve.js'), RG = require('./refgoals.js')
 class Quick extends Solver {
-  constructor(g, seed) { super(g, seed); const L = [...this.S]; this.parts = stored().filter(h => h !== g && !T.goals[h].mxp.length && !T.goals[h].items.length && !T.goals[h].gp && skillsOf(h).size && [...skillsOf(h)].every(([s, x]) => this.S.has(s) && x >= this.S.get(s) - 1)).map(h => ({ h, t: this.until(h), s: new Set(skillsOf(h).keys()) })) }
+  constructor(g, seed) { super(g, seed); const L = [...this.S]; this.parts = stored().filter(h => h !== g && !T.goals[h].mxp.length && !T.goals[h].items.length && !T.goals[h].gp && skillsOf(h).size && !covers(h, g) && this.fits(h)).map(h => ({ h, t: this.until(h), s: new Set(skillsOf(h).keys()) })) }
+  /* a solved goal can be a part of this one if it brings more skills that are needed than others */
+  fits(h) { let n = 0; for (const [s, x] of skillsOf(h)) if (this.S.has(s)) { if (!(x >= this.S.get(s) - 1)) return false; n++ } return n > skillsOf(h).size / 2 }
   /* the time a stored plan needs for the levels of this goal */
-  until(h) { const d = load(h); if ([...skillsOf(h)].every(([s, x]) => x <= this.S.get(s) + 1)) return d.seconds; let r = 0; for (const [s, x] of skillsOf(h)) r = Math.max(r, Math.min(1, (this.S.get(s) / x) ** 0.6)); return d.seconds * r }
+  until(h) { const d = load(h); if ([...skillsOf(h)].every(([s, x]) => x <= (this.S.get(s) ?? x) + 1)) return d.seconds; let r = 0; for (const [s, x] of skillsOf(h)) if (this.S.has(s)) r = Math.max(r, Math.min(1, (this.S.get(s) / x) ** 0.6)); return d.seconds * r }
   capped(h) { const l = aimed(h); return l && l.map(x => x.k === 'do' && x.u[0] === 'xp' && this.S.get(x.u[1]) < x.u[2] ? { ...x, u: ['xp', x.u[1], this.S.get(x.u[1])] } : x) }
   /* ways to put the goal together, the ones first whose parts take the least time; what two parts both bring is paid twice, about half of it comes back */
   ways(n) {
     const R = this.R, seen = new Map(), one = new Map(); for (const p of this.parts) if (p.s.size === 1) { const [s] = p.s; one.set(s, Math.min(one.get(s) ?? Infinity, p.t)) }
     for (let k = 0; k < 3000; k++) {
-      const left = new Set(this.S.keys()), o = []; let t = 0; while (left.size) { const c = this.parts.filter(p => [...p.s].some(s => left.has(s))); if (!c.length) { o.length = 0; break } const w = c.map(p => { let a = 0, b = 0; for (const s of p.s) { const x = one.get(s) ?? p.t / p.s.size; b += x; if (left.has(s)) a += x } return (a / p.t) ** (k % 2 ? 6 : 2) * (0.2 + a / b) }), p = this.P.weighted(c, w); let twice = 0; for (const s of p.s) if (!left.delete(s)) twice += one.get(s) ?? 0; o.push(p.h); t += p.t - 0.5 * Math.min(twice, p.t) }
+      const left = new Set(this.S.keys()), o = []; let t = 0; while (left.size) { const c = this.parts.filter(p => [...p.s].some(s => left.has(s))); if (!c.length) { o.length = 0; break } const w = c.map(p => { let a = 0, b = 0; for (const s of p.s) { const x = one.get(s) ?? p.t / p.s.size; if (!this.S.has(s)) continue; b += x; if (left.has(s)) a += x } return (a / p.t) ** (k % 2 ? 6 : 2) * (0.2 + a / b) }), p = this.P.weighted(c, w); let twice = 0; for (const s of p.s) if (!left.delete(s) && this.S.has(s)) twice += one.get(s) ?? 0; o.push(p.h); t += p.t - 0.5 * Math.min(twice, p.t) }
       if (!o.length) break; const key = o.slice().sort().join(); if (!seen.has(key)) seen.set(key, [t, o])
     } return [...seen.values()].sort((a, b) => a[0] - b[0]).slice(0, n).map(z => z[1])
   }
@@ -22,17 +24,17 @@ class Quick extends Solver {
     const t0 = Date.now(), left = () => secs - (Date.now() - t0) / 1000, L = [], put = (p, from) => { if (p && !L.some(z => Math.abs(z[0].T - p.T) < 1)) L.push([p, from]) }, m = this.S.size, jobs = [], R = this.R; this.cap = 1; this.secs = secs
     if (i === 0 && load(this.g) && !SKIP.has(this.g)) put(this.play(this.read(this.g), 300), 'stored')
     const W = this.ways(8), mix = l => { const o = l.slice(); for (let k = o.length - 1; k > 0; k--) { const j = R.int(k + 1); [o[k], o[j]] = [o[j], o[k]] } return o }, big = stored().filter(h => h !== this.g && covers(h, this.g) && !T.goals[h].mxp.length && skillsOf(h).size <= Math.max(4, 2 * m)).sort((a, b) => this.until(a) - this.until(b)).slice(0, 3)
-    if (W.length) put(this.join(i ? mix(W[i % Math.min(2, W.length)]) : W[0], secs * (m > 3 ? 0.55 : 0.2)), this.from)
+    const extra = l => l.some(h => [...skillsOf(h).keys()].some(s => !this.S.has(s))), joined = (l, t) => { const p = this.join(l, t); if (p) put(extra(l) ? this.strip(p, secs * 0.15) : p, this.from) }; if (W.length) joined(i ? mix(W[i % Math.min(2, W.length)]) : W[0], secs * (m > 3 ? 0.55 : 0.2))
     /* on one part: the ones that bring most of the goal first; the best whole is often one that no sum of parts comes near to */
-    const B = this.parts.filter(p => p.s.size < m).map(p => [p.h, p.t * (0.5 + p.s.size / m)]).sort((a, b) => b[1] - a[1]).slice(0, Math.max(4, n)), on = h => () => { const p = this.on(h, secs * 0.7); if (p) put(this.strip(p, secs * 0.1), 'on ' + h) }, over = h => () => { const l = this.capped(h), p = l && this.play(l, 600); if (p) put(this.strip(this.clean(p), secs * 0.4), 'from ' + h) }
-    if (m < 9) jobs.push(...B.map(([h]) => on(h))); jobs.splice(1, 0, ...big.map(over)); if (m < 3) for (let k = 0; k < 2; k++) jobs.splice(2 * k, 0, () => put(this.after(secs * 0.7), 'after ' + this.from)); jobs.push(...W.slice(2).map(l => () => put(this.join(l, 1), this.from)))
+    const B = this.parts.filter(p => [...p.s].filter(s => this.S.has(s)).length < m).map(p => [p.h, p.t * (0.5 + p.s.size / m)]).sort((a, b) => b[1] - a[1]).slice(0, Math.max(4, n)), on = h => () => { const p = this.on(h, secs * 0.7); if (p) put(this.strip(p, secs * 0.1), 'on ' + h) }, over = h => () => { const l = this.capped(h), p = l && this.play(l, 600); if (p) put(this.strip(this.clean(p), secs * 0.4), 'from ' + h) }
+    if (m < 9) jobs.push(...B.map(([h]) => on(h))); jobs.splice(1, 0, ...big.map(over)); if (m < 3) for (let k = 0; k < 2; k++) jobs.splice(2 * k, 0, () => put(this.after(secs * 0.7), 'after ' + this.from)); jobs.push(...W.slice(2).map(l => () => joined(l, 1)))
     if (!W.length && !big.length) jobs.unshift(...[...Array(n)].map(() => () => put(this.P.race(Math.max(3, left()), 1500, 8), 'search')))
     for (let k = i; k < jobs.length && left() > secs * 0.1; k += n) try { jobs[k]() } catch (e) { if (!e.kind) throw e } L.sort((a, b) => a[0].T - b[0].T); return L.slice(0, 3)
   }
   /* all workers on one plan that lies in a file: whoever finds something better puts it there, the others take it over and put their own finds into it */
   share(p, secs, file) {
     const rd = () => { try { return JSON.parse(fs.readFileSync(file)) } catch { return null } }; let base = 0; return this.C.together(p, secs, () => { const n = rd(); if (!n || n.T === base) return null; base = n.T; return n.genes.map(x => C.from(x)) },
-      q => { const n = rd(); if (n && n.T !== base) return false; const z = this.play(q.genes.slice(), 60); if (!z || n && z.T >= n.T - 1e-6) return false; put(file, z.T, z.genes.map(x => C.to(x))); base = z.T; return true }, 0.4)
+      q => { const n = rd(); if (n && n.T !== base) return false; const z = this.play(q.genes.slice(), 60); if (!z || n && z.T >= n.T - 1e-6) return false; put(file, z.T, z.genes.map(x => C.to(x))); base = z.T; return true }, +process.env.SLICE || 0.25, (process.env.MIX || '0.03,0.97').split(',').map(Number))
   }
 }
 const put = (file, t, genes) => { const f = file + '.' + process.pid + '_' + threadId; fs.writeFileSync(f, JSON.stringify({ T: t, genes })); fs.renameSync(f, file) }

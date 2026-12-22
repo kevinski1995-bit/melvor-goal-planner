@@ -78,7 +78,10 @@ class Solver {
     } this.from = l.map(z => z[0]).join('>'); return best
   }
   /* sets of stored goals that make up this one together */
-  split() { const R = this.R, l = stored().filter(g => g !== this.g && covers(this.g, g) && [...skillsOf(g)].every(([s, x]) => x >= this.S.get(s) - 1)), left = new Set(this.S.keys()), out = []; while (left.size) { const c = l.filter(g => [...skillsOf(g).keys()].some(s => left.has(s))); if (!c.length) return null; const w = c.map(g => [...skillsOf(g).keys()].filter(s => left.has(s)).length ** 2), g = this.P.weighted(c, w); out.push(g); for (const s of skillsOf(g).keys()) left.delete(s) } for (let i = out.length - 1; i > 0; i--) { const j = R.int(i + 1); [out[i], out[j]] = [out[j], out[i]] } return out }
+  split() {      // a set may bring skills that this goal does not need, if it brings more that it needs: what they cost goes again afterwards
+    const R = this.R, l = stored().filter(g => { if (g === this.g || !T.goals[g].xp.length || T.goals[g].mxp.length || T.goals[g].items.length || T.goals[g].gp || covers(g, this.g)) return false; let n = 0; for (const [s, x] of skillsOf(g)) if (this.S.has(s)) { if (!(x >= this.S.get(s) - 1)) return false; n++ } return n > skillsOf(g).size / 2 }), left = new Set(this.S.keys()), out = []; this.extra = false
+    while (left.size) { const c = l.filter(g => [...skillsOf(g).keys()].some(s => left.has(s))); if (!c.length) return null; const w = c.map(g => { const n = [...skillsOf(g).keys()].filter(s => left.has(s)).length; return n ** 3 / skillsOf(g).size }), g = this.P.weighted(c, w); for (const s of skillsOf(g).keys()) { left.delete(s); if (!this.S.has(s)) this.extra = true } out.push(g) } for (let i = out.length - 1; i > 0; i--) { const j = R.int(i + 1); [out[i], out[j]] = [out[j], out[i]] } return out
+  }
   start(way) {
     const R = this.R, P = this.P; switch (way) {
       case 'old': { const l = this.read(this.g); return l && this.play(l, 300) }
@@ -88,7 +91,7 @@ class Solver {
          const g = P.weighted(l, l.map(x => 1 / skillsOf(x).size)); this.from = g; return this.over(g) }
       case 'after': return this.after()
       case 'base': { const l = stored().filter(h => h !== this.g && covers(this.g, h) && skillsOf(h).size < this.S.size && [...skillsOf(h)].every(([s, x]) => x >= this.S.get(s) - 1)); if (!l.length) return null; const h = P.weighted(l, l.map(h => skillsOf(h).size)), p = this.on(h, this.secs * 0.3, R.of([[99], [99], [70, 99]]), R.of([0.2, 0.5, 1])); return p && this.strip(p, this.secs * 0.15) }
-      case 'join': { if (this.S.size < 2) return null; const l = this.split(); if (!l) return null; return this.join(l, this.secs * 0.25) }
+      case 'join': { if (this.S.size < 2) return null; const l = this.split(); if (!l) return null; const p = this.join(l, this.secs * 0.25); return p && (this.extra ? this.strip(p, this.secs * 0.15) : p) }
       case 'near': { const [s, x] = this.goal.xp[0], l = stored().filter(g => g !== this.g && T.goals[g].xp.length === 1 && T.goals[g].xp[0][0] === s && T.goals[g].xp[0][1] > 0.1 * x); if (!l.length || this.S.size > 1) return null; const g = R.of(l); this.from = g; const y = this.read(g); return y && this.play(y, 600) }
     } return null
   }
@@ -103,7 +106,7 @@ class Solver {
   }
   /* long plans: every gain is stored at once, and what others have stored in the meantime is taken over, the own gains put into it */
   shared(p, secs) {
-    const g = this.g, m = modelOf(T.goals[g]), t0 = Date.now(); let base = 0; if (secs > 40 && this.R.next() < 0.6) { const q = this.play(invest(this.P, p, secs / 8).p.genes.slice(), 60); if (q && q.T < p.T - 1) { p = q; save(g, this.P, q, 'invest') } } return this.C.together(p, secs - (Date.now() - t0) / 1000, () => { const n = load(g); if (!n || n.model !== m || n.seconds === base) return null; base = n.seconds; return n.genes.map(x => C.from(x)) }, q => { const n = load(g); if (n && n.seconds !== base) return false; const f = this.play(q.genes.slice(), 60); if (!f) return false; const k = save(g, this.P, f, 'old'); if (k) base = f.T; return k })
+    const g = this.g, m = modelOf(T.goals[g]), t0 = Date.now(); let base = 0; if (secs > 40 && this.R.next() < 0.6) { const q = this.play(invest(this.P, p, secs / 8).p.genes.slice(), 60); if (q && q.T < p.T - 1) { p = q; save(g, this.P, q, 'invest') } } return this.C.together(p, secs - (Date.now() - t0) / 1000, () => { const n = load(g); if (!n || n.model !== m || n.seconds === base) return null; base = n.seconds; return n.genes.map(x => C.from(x)) }, q => { const n = load(g); if (n && n.seconds !== base) return false; const f = this.play(q.genes.slice(), 60); if (!f) return false; const k = save(g, this.P, f, 'old'); if (k) base = f.T; return k }, 0.6, [0.08, 0.8])
   }
   solve(secs, way) {
     this.secs = secs; const t0 = Date.now(), before = load(this.g)?.seconds; let p = this.start(way); if (!p) return { g: this.g, way, from: this.from, fail: this.P.why ? `${this.P.why.kind} ${T.items[this.P.why.what] || this.P.why.what}` : 'no start', secs: (Date.now() - t0) / 1000 }
