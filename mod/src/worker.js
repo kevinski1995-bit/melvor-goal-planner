@@ -8,8 +8,10 @@ const pause = () => new Promise(r => setTimeout(r, 0)), send = m => self.postMes
 const SEED = { 'melvorD:Attack': 'att', 'melvorD:Strength': 'str', 'melvorD:Defence': 'def', 'melvorD:Hitpoints': 'hp', 'melvorD:Ranged': 'range', 'melvorD:Magic': 'magic', 'melvorD:Prayer': 'pray', 'melvorD:Slayer': 'slay', 'melvorD:Mining': 'mine', 'melvorD:Smithing': 'smith', 'melvorD:Cooking': 'cook', 'melvorD:Firemaking': 'fire', 'melvorD:Fletching': 'fletch', 'melvorD:Crafting': 'craft', 'melvorD:Runecrafting': 'rune', 'melvorD:Herblore': 'herb', 'melvorD:Agility': 'agi', 'melvorD:Astrology': 'astro', 'melvorD:Summoning': 'summ', 'melvorD:Fishing': 'fish', 'melvorD:Thieving': 'thiev', 'melvorD:Woodcutting': 'wc' }
 
 /* Search with one more kind of goal: owning an upgrade (shop, agility obstacle, constellation) */
+const NEVER = { reqs: [[0, 0, Infinity]] }
 class GoalSearch extends Search {
   fightsOf(S, a) { return this.T.tiers[a.key] ? super.fightsOf(S, a) : [] }      // fights that the running game does not have
+  tier(st, key) { return this.T.tiers[key] ? super.tier(st, key) : NEVER }      // an action that the running game does not have
   /* food for a dungeon with a reserve: the planner knows the average damage, and a run that ends without food is lost as a whole */
   run(...l) { const o = super.run(...l); if (o) o.need *= 1.4; return o }
   /* food heals at most what is missing: with few hitpoints a large meal is partly wasted. It is eaten late, so about 70 % of the hitpoints are missing then */
@@ -84,7 +86,7 @@ const from = l => { const o = []; for (const x of l) try { o.push(C.from(x)) } c
 function show(P, pl) {
   const out = [], uses = P.uses(pl.genes), I = i => T.items[i], S = s => T.skills[s]
   pl.genes.forEach((g, k) => {
-    if (g.k === 'cut') return      // a mark for the search, nothing to do
+    if (g.k === 'cut' || g.k === 'ord') return      // marks for the planner, nothing to do
     const [t0, s0] = pl.snap[k], [t1, s1] = pl.snap[k + 1], sells = pl.logs[k].filter(l => l[0] === 'sell' && (l[2] >= 0.5 || l[2] > 1e-3 && s0.items[l[1]] >= 1)).map(l => [I(l[1]), Math.ceil(l[2])]), b = { g0: k, g1: k + 1, t: t0, dt: t1 - t0, sells }
     if (g.k !== 'do') {
       const own = pl.logs[k].filter(l => l[0] === 'buy').map(l => T.boosts[l[1]].key); if (g.k === 'buy') { if (!own.length) return; Object.assign(b, { k: 'buy', own, gp: own.reduce((s, x) => s + T.boosts[ix.boost.get(x)].gp, 0) }) } else {
@@ -113,6 +115,7 @@ function show(P, pl) {
       b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null }
     else b.course = T.boosts.filter((x, n) => s0.own[n] && x.kind === 'agility').map(x => x.key)
     if (g.p && !P.goal.mxp.length && a.m >= 0 && !combat && !course) { const z = P.copy(s0); try { P.play(z, t0, { ...g, p: 0 }, k, Infinity, uses, []); b.pool = z.pool[a0.skill] > s1.pool[a0.skill] + 1 } catch { b.pool = true } }      // the block spends mastery pool on its own action
+    if (s0.ord && !course) { const l = P.order(s0, a0.skill); if (l) b.ord = l.map(z => T.mids[z.m]) }      // the pool goes to the masteries in this order
     if (P.goal.mxp.length) { b.spend = []; for (const z of P.masteries(a0.skill) || []) if (z.m !== a.m && !course) { const L0 = P.level(s0.mxp[z.m]), L1 = P.level(s1.mxp[z.m]); if (L1 > L0) b.spend.push([T.mids[z.m], L1]) } }
     out.push(b)
   }); return out

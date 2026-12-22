@@ -196,7 +196,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function pool(b) {
     const k = G.skill(b.skill); if (!k || !k.hasMastery || b.kind === 'altmagic') return; const r = realm(), cap = k.getMasteryPoolCap(r), get = () => k.getMasteryPoolXP(r), l = S.plan.masteries && S.plan.masteries[b.skill]
     if (l) {
-      let R = 0; for (const [id, x, need] of l) { const a = k.actions.getObjectByID(id); if (!a) continue; const q = x - k.getMasteryXP(a); if (q > 0) R += k.xp < need ? Infinity : q } if (!(R > 0)) return; let P = get() >= R ? get() : get() - 0.95 * cap
+      if (b.ord) l.sort((x, y) => b.ord.indexOf(x[0]) - b.ord.indexOf(y[0])); let R = 0; for (const [id, x, need] of l) { const a = k.actions.getObjectByID(id); if (!a) continue; const q = x - k.getMasteryXP(a); if (q > 0) R += k.xp < need ? Infinity : q } if (!(R > 0)) return; let P = get() >= R ? get() : get() - 0.95 * cap
       for (const [id, x, need] of l) { const a = k.actions.getObjectByID(id); if (!a || k.xp < need) continue; const q = Math.min(Math.floor(P), Math.ceil(x - k.getMasteryXP(a))); if (q < 1) continue; k.exchangePoolXPForActionXP(a, q); P -= q } return
     }
     if (!b.pool) return; const a = b.act && k.actions.getObjectByID(b.act), mm = S.meta.mm[b.skill]; if (!a || !mm) return; const f = get() / cap + 1e-9, low = f >= 0.95 ? 0.95 : f >= 0.5 ? 0.5 : f >= 0.25 ? 0.25 : f >= 0.1 ? 0.1 : 0
