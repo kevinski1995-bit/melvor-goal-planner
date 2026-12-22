@@ -102,6 +102,15 @@ for _src,_ns in ((CB.D0,'melvorD'),(CB.F0,'melvorF')):
         DUNG.append(dict(id=i,name=d['name'],mons=list(n.items()),loot=[[I(q),1] for q in d.get('rewardItemIDs',[])],done=I('cleared:'+i),bones=bool(d.get('dropBones'))))
         for sid in CB.STYLES:
             k=f'dungeon:{i}:{sid}'; tiers[k]=[len(acts)]; PNAME[k]=k; acts.append(dict(key=k,id=k,name=d['name'],skill=next(a['skill'] for a in acts if a['kind']=='combat' and a['style']==sid),kind='combat',level=1,reqs=r1+[q for q in r2 if q not in r1],mon='dungeon:'+i,dung=len(DUNG)-1,style=sid,slayer=False))
+SHMON={}                                     # strongholds: dungeons in three grades, the two higher ones only with the three pieces of the grade before worn; every grade counts as a completion
+for s in CB.F0['strongholds']:
+    i='melvorF:'+s['id']; r=_area(s,'entryRequirements'); n={}
+    for m in s['monsterIDs']: n[m]=n.get(m,0)+1
+    for t,x in s['tiers'].items():
+        for m in n: SHMON[f"sh:{s['id'][12:]}{t[:3]}:{m}"]=(m,x['passives'],s['bossOnlyPassives'])
+        w=[I(q) for q in x['requiredItems']]; DUNG.append(dict(id=i+'/'+t,name=s['id'].replace('StrongholdOf','Stronghold of ').replace('The','the ')+f' ({t})',mons=[[f"sh:{s['id'][12:]}{t[:3]}:{m}",q] for m,q in n.items()],loot=[[I(z['id']),z['quantity']*x['rewards']['chance']/100] for z in x['rewards']['items']],done=I('cleared:'+i),bones=False,wear=w))
+        for sid in CB.STYLES:
+            k=f'dungeon:{i}/{t}:{sid}'; tiers[k]=[len(acts)]; PNAME[k]=k; acts.append(dict(key=k,id=k,name=DUNG[-1]['name'],skill=next(a['skill'] for a in acts if a['kind']=='combat' and a['style']==sid),kind='combat',level=1,reqs=r+[[2,q,1] for q in w],mon='dungeon:'+i+'/'+t,dung=len(DUNG)-1,style=sid,slayer=False))
 T['dung']=DUNG
 T.update(acts=acts,tiers=tiers,pname=PNAME,obs=obs,obst={n:[GI[g] for g in l] for n,l in OBST.items()})
 T['boosts']=[]
@@ -153,7 +162,7 @@ eq=sorted(fights.EQ); T['eq']=[dict(i=I(i),slot=e['slot'],stats=e['stats'],reqs=
 T['food']=[[I(i),h] for i,h in sorted(CB.FOOD.items())]; T['spells']=[dict(id=s['id'],max=s['maxHit'],level=s['level'],runes=il(s['runes'])) for s in CB.STD_SPELLS]
 def off(m): a,mh,iv,at=CB.monster_offense(m); return [a,mh,iv,at if at in CB.TRI else 'melee']
 T['mon']={i:dict(name=m['name'],hp=m['hp'],res=m['res'],atype=m['atype'] if m['atype'] in CB.TRI else 'melee',loot=il(m['loot']),lc=m['lootChance'],bones=[I(m['bones'][0]),m['bones'][1]] if m['bones'] else None,gp=m['gp'],frost=bool(m['frost']),special=bool(m['special']),off=off(m),
-          eva={t:CB.monster_evasion(m,t) for t in CB.TRI}) for i,m in CB.MON.items() if any(a['kind']=='combat' and a['mon']==i for a in acts) or any(i==q for d in DUNG for q,_ in d['mons']) or any(i==z[0] for z in MISTMON.values())}
+          eva={t:CB.monster_evasion(m,t) for t in CB.TRI}) for i,m in CB.MON.items() if any(a['kind']=='combat' and a['mon']==i for a in acts) or any(i==q for d in DUNG for q,_ in d['mons']) or any(i==z[0] for z in [*MISTMON.values(),*SHMON.values()])}
 T['styles']={i:dict(at=s['attackType'],iv=s.get('modifiers',{}).get('flatAttackInterval',0) if isinstance(s.get('modifiers',{}).get('flatAttackInterval',0),(int,float)) else 0,hid={SI[k]:CB.hidden(s,k) for k in fights.CS if CB.hidden(s,k)},gain=[[SI[g['skillID']],g['ratio']] for g in s['experienceGain']]) for i,s in CB.STYLES.items()}
 T['tri']=CB.TRI; T['red']=CB.TRI_RED
 root=fresh(State()); T['root']=dict(xp=[[SI[k],x] for k,x in root.xp.items() if x])
@@ -173,7 +182,7 @@ _none=lambda **k: dict(dict(label='',xp=[],items=[],gp=0,mxp=[],buy=[],lost=[]),
 for L in (10,20,30,40,50,60,70,80,90,99):
     for n,s in (('slay','melvorD:Slayer'),('pray','melvorD:Prayer')): T['goals'][f'{n}{L}']=_none(label=f'{s} {L}',xp=[[SI[s],X(L)]])
 for d in DUNG:
-    if '/' not in d['id']: T['goals']['dung_'+d['id'].split(':')[1]]=_none(label=d['name'],items=[[d['done'],1]])
+    if '/' not in d['id'] or d['id'].endswith('/Standard'): T['goals']['dung_'+d['id'].split(':')[1].split('/')[0]]=_none(label=d['name'].split(' (')[0],items=[[d['done'],1]])
 T['goals']['all99m']=goal(allskills(99,True))
 import export_combat
 from data import SK, fid
@@ -196,4 +205,5 @@ for k,(m,hard,_) in MISTMON.items():
     c=dict(T['mon'][m],loot=[],lc=0,bones=None,gp=T['mon'][m]['gp'] if m=='melvorF:Ahrenia' else 0,canSlayer=False,area=None)
     if hard: c['res']+=20; c['afflict']=True
     T['mon'][k]=c
+for k,(m,l,b) in SHMON.items(): T['mon'][k]=export_combat.passives(dict(T['mon'][m],loot=[],lc=0,bones=None,canSlayer=False,area=None),l+(b if T['mon'][m]['boss'] else []))
 json.dump(T,open(p,'w'),separators=(',',':')); print(len(items),'items',len(acts),'actions',os.path.getsize(p)>>10,'KB',{g:x['lost'] for g,x in T['goals'].items() if x['lost']})

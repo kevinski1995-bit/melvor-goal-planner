@@ -11,7 +11,7 @@ var __sim=function(cfg){
   // reset equipment
   try{C.stop(true,true)}catch(e){} P.equipment.unequipAll(); P.unequipFoodAll?.(); P.food.slots?.forEach(s=>{s.item=game.emptyFoodItem;s.quantity=0;});
   game.bank.items.clear?.();
-  for(const id of (cfg.equip||[])){const it=game.items.getObjectByID(id); if(!it)throw new Error('item '+id); const q=it.validSlots[0].allowQuantity?1e7:1; game.bank.addItem(it,q,false,false,true,false); P.equipItem(it,0,it.validSlots[0],q);}
+  const many=id=>game.items.getObjectByID(id)?.validSlots.length>1&&/Enhancement/.test(id); for(const id of [...(cfg.equip||[]).filter(i=>!many(i)),...(cfg.equip||[]).filter(many)]){const it=game.items.getObjectByID(id); if(!it)throw new Error('item '+id); const q=it.validSlots[0].allowQuantity?1e7:1; game.bank.addItem(it,q,false,false,true,false); P.equipItem(it,0,many(id)?it.validSlots.find(s=>P.equipment.getItemInSlot(s.id)===game.emptyEquipmentItem)??it.validSlots[0]:it.validSlots[0],q);}
   if(cfg.passive){const it=game.items.getObjectByID(cfg.passive),sl=game.equipmentSlots.getObjectByID('melvorD:Passive'); sl.requirements=[]; game.bank.addItem(it,1,false,false,true,false); P.equipItem(it,0,sl,1); if(!P.equipment.equippedArray.some(e=>e.slot===sl&&e.item===it))throw new Error('passive '+cfg.passive);}
   game.summoning.actions.forEach(r=>game.summoning.marksUnlocked.set(r,cfg.marks??61));      // familiars worn, every synergy unlocked
   (cfg.familiars||[]).forEach((id,n)=>{const it=game.items.getObjectByID(id); game.bank.addItem(it,1e7,false,false,true,false); P.equipItem(it,0,it.validSlots[n],1e7);});
@@ -44,8 +44,8 @@ var __sim=function(cfg){
   const gp0=game.gp.amount, sc0=game.slayerCoins.amount, food0=P.food.currentSlot.quantity;
   const m=game.monsters.getObjectByID(cfg.monster); const area=cfg.area?game.combatAreas.getObjectByID(cfg.area)??game.slayerAreas.getObjectByID(cfg.area):game.getMonsterArea(m);
   if(cfg.task){C.slayerTask.monster=m; C.slayerTask.category=C.slayerTask.categories.getObjectByID('melvorF:Easy'); C.slayerTask.active=true; C.slayerTask.killsLeft=1e9;} else C.slayerTask.active=false;
-  const dun=cfg.dungeon?game.dungeons.getObjectByID(cfg.dungeon):null, go=()=>dun?C.selectDungeon(dun):C.selectMonster(m,area), done0=dun?C.getDungeonCompleteCount(dun):0; if(dun)game.settings.boolData.autoRestartDungeon.currentValue=true;
-  if(dun) for(const d of game.dungeons.allObjects) if(d!==dun) C.dungeonCompletion.set(d,Math.max(1,C.getDungeonCompleteCount(d)));
+  const hold=cfg.tier?game.strongholds.getObjectByID(cfg.dungeon):null, dun=hold||(cfg.dungeon?game.dungeons.getObjectByID(cfg.dungeon):null), count=()=>hold?hold.timesCompleted:C.getDungeonCompleteCount(dun), go=()=>hold?C.selectStronghold(hold,cfg.tier):dun?C.selectDungeon(dun):C.selectMonster(m,area), done0=dun?count():0; if(dun)game.settings.boolData.autoRestartDungeon.currentValue=true;
+  if(dun) for(const d of game.dungeons.allObjects) if(d!==dun) C.dungeonCompletion.set(d,Math.max(hold?100:1,C.getDungeonCompleteCount(d)));
   const ph=cfg.phase, oS=C.onSelection; if(ph) C.onSelection=function(){C.areaProgress=ph[0];return oS.call(C);};      // phase: only the monsters [from, to) of the dungeon, again and again
   go(); if(dun)for(let i=0;i<200&&!C.selectedMonster;i++)game.tick(); var __selOK=!!C.selectedMonster;
   const __lu=new Map(); for(const s of game.skills.allObjects){__lu.set(s,s.levelUp); s.levelUp=function(){};}
@@ -62,5 +62,5 @@ var __sim=function(cfg){
   const h=N*TICK_INTERVAL/3.6e6, xp={};
   for(const s of game.skills.allObjects){const d=s.xp-xp0[s.localID]; if(d>0.001)xp[s.localID]=+(d/h).toFixed(1);}
   for(const k in loot) loot[k]=+(loot[k]/h).toFixed(3);
-  return {by,runsPerHour:dun?(C.getDungeonCompleteCount(dun)-done0)/h:undefined,err,hours:h,killsPerHour:+(kills/h).toFixed(2),deathsPerHour:+(deaths/h).toFixed(3),xpPerHour:xp,gpPerHour:+((game.gp.amount-gp0)/h).toFixed(1),slayerCoinsPerHour:+((game.slayerCoins.amount-sc0)/h).toFixed(1),damageInPerHour:+(dmgIn/h).toFixed(0),foodHealPerHour:+(healed/h).toFixed(0),regenPerHour:+(regenHP/h).toFixed(0),selected:__selOK,foodPerHour:+((food0-P.food.currentSlot.quantity)/h).toFixed(2),lootPerHour:loot,used,stats:st2};
+  return {by,runsPerHour:dun?(count()-done0)/h:undefined,err,hours:h,killsPerHour:+(kills/h).toFixed(2),deathsPerHour:+(deaths/h).toFixed(3),xpPerHour:xp,gpPerHour:+((game.gp.amount-gp0)/h).toFixed(1),slayerCoinsPerHour:+((game.slayerCoins.amount-sc0)/h).toFixed(1),damageInPerHour:+(dmgIn/h).toFixed(0),foodHealPerHour:+(healed/h).toFixed(0),regenPerHour:+(regenHP/h).toFixed(0),selected:__selOK,foodPerHour:+((food0-P.food.currentSlot.quantity)/h).toFixed(2),lootPerHour:loot,used,stats:st2};
 };
