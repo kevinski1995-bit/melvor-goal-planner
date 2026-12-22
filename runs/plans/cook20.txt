@@ -1,20 +1,16 @@
-Plan cook20: 0:30:56, 10 Bloecke
+Plan cook20: 30 min 02 s, 10 Bloecke
+Spiel-Engine: 100 % der Kampfzeit verglichen, Abweichung XP 0.1 %, Kills 0.1 %
 
-  1. [0:00:00] Mining: Tin_Ore  bis 5.6x Tin Ore im Lager  (Timer 0:00:21)
-  2. [0:00:21] Cooking: Bread  bis 8.5x Bread im Lager  (Timer 0:00:32)
-  3. [0:00:54] Mining: Copper_Ore  bis 5.6x Copper Ore im Lager  (Timer 0:00:21)
-  4. [0:01:15] Smithing: Bronze_Bar  bis 5.6x Bronze Bar im Lager  (Timer 0:00:11)
-  5. [0:01:26] Smithing: Bronze_Dagger  bis Smithing Level 2  (Timer 0:00:11)
-  6. [0:01:37] Strength: Kampf gegen Chicken (Stil Slash)  bis 81x Raw Chicken im Lager  (Timer 0:10:03)
-       Ausrüstung: Bronze Dagger
-       Essen: Bread
-       unterwegs: Strength Level 2, Strength Level 3, Strength Level 4, Strength Level 5, Strength Level 6, Hitpoints Level 11, Strength Level 7
-  7. [0:11:40] Cooking: Bread  bis Cooking Level 4  (Timer 0:03:22)
-       unterwegs: Cooking Level 4
-  8. [0:15:02] Attack: Kampf gegen Cow (Stil Stab)  bis 16x Raw Beef im Lager  (Timer 0:02:52)
-       Ausrüstung: Bronze Dagger
-       Essen: Bread
-       unterwegs: Attack Level 2, Attack Level 3, Attack Level 4
-  9. [0:17:54] Cooking: Chicken  bis Cooking Level 17  (Timer 0:10:52)
-       unterwegs: Cooking Level 5, Cooking Level 9, Cooking Level 10, Cooking Level 15
- 10. [0:28:45] Cooking: Beef_Pie  bis Ziel erreicht  (Timer 0:02:10)
+   1. ab 0 min 00 s     melvorD:Copper_Ore, bis 1x Copper Ore im Lager (Dauer 0 min 04 s)
+   2. ab 0 min 04 s     melvorD:Tin_Ore, bis 1.01x Tin Ore im Lager (Dauer 0 min 04 s)
+   3. ab 0 min 08 s     melvorD:Bronze_Bar, bis 1x Bronze Bar im Lager (Dauer 0 min 02 s)
+   4. ab 0 min 10 s     melvorD:Bread, 0 min 43 s lang (Dauer 0 min 15 s)
+        vorher verkaufen: 0.0045x Copper Ore, 0.00561x Tin Ore, 0.0101x Topaz, 0.00352x Sapphire, 0.00352x Ruby, 0.00201x Emerald, 0.00101x Diamond
+   5. ab 0 min 25 s     melvorD:Bronze_Dagger, bis 1x Bronze Dagger im Lager (Dauer 0 min 02 s)
+   6. ab 0 min 27 s     combat:melvorD:Chicken:Slash, bis 81.5x Raw Chicken im Lager (Dauer 10 min 03 s)
+        Ausruestung: Bronze Dagger
+   7. ab 10 min 30 s    melvorD:Bread, bis Cooking Level 4 (Dauer 3 min 39 s)
+   8. ab 14 min 09 s    melvorD:Chicken, bis Cooking Level 17 (Dauer 10 min 52 s)
+   9. ab 25 min 01 s    combat:melvorD:Cow:Stab, bis 16.3x Raw Beef im Lager (Dauer 2 min 52 s)
+        Ausruestung: Bronze Dagger
+  10. ab 27 min 52 s    melvorD:Beef_Pie, bis Cooking Level 20 (Dauer 2 min 10 s)
