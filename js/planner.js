@@ -51,12 +51,13 @@ class Planner extends Core {
   seen(st) { if (!st.hold) return st; const s = this.copy(st); this.hide(s); return s }
   hide(s) { const o = new Float64Array(this.nI); for (let i = 0; i < this.nI; i++) if (s.hold[i] > 0 && this.enough[i] === Infinity) { o[i] = Math.min(s.hold[i], s.items[i]); s.items[i] -= o[i] } return o }
   play(st, t, g, k, limit, out) {
+    if (g.f >= 0 && this.meal !== g.f) { this.meal = g.f; try { return this.play(st, t, g, k, limit, out) } finally { this.meal = -1 } }      // food that this fight eats
     if (!st.hold) return this.perform(st, t, g, k, limit, out); const o = this.apart(g) ? this.hide(st) : null; t = this.perform(st, t, g, k, limit, out)
     if (o) for (let i = 0; i < this.nI; i++) st.items[i] += o[i]; else for (let i = 0; i < this.nI; i++) if (st.hold[i] > st.items[i]) st.hold[i] = st.items[i]; return t
   }
   perform(st, t, g, k, limit, out) {
     const T = this.T, earn = g.k === 'do' && this.earns(g.u)
-    this.gene++; if (g.k === 'cut') return t; if (g.k === 'ord') { st.ord = [g.x ? [g.m, g.x] : g.m, ...(st.ord || []).filter(m => g.x ? m[0] !== g.m || m[1] !== g.x : m !== g.m)]; this.did = 1; return t } if (g.k !== 'do') { this.buy(st, g, k); return t }
+    this.gene++; if (g.k === 'cut') return t; if (g.k === 'ord') { st.ord = g.l ? g.l : [g.x ? [g.m, g.x] : g.m, ...(st.ord || []).filter(m => g.x ? m[0] !== g.m || m[1] !== g.x : m !== g.m)]; this.did = 1; return t } if (g.k !== 'do') { this.buy(st, g, k); return t }
     let a = this.act(g.a); const u = g.u, multi = g.a !== 'AGI' && this.T.tiers[g.a].length > 1, goal = this.goal, combat = a.kind === 'combat', course = a.kind === 'course'
     let sec = 0, n = 0, g0 = -1, g1 = -1, g2 = -1, gear = [], ctx = null, eq = null, lastA = null, shot = -1, ci = g.c || 0; const gone = g.e && !combat ? new Set() : null      // gone: what the variant of an easy block (e = 1) has used up
     for (; ;) {

@@ -76,7 +76,7 @@ class Chain {
   }
   /* many workers on one plan: whoever finds a better stretch stores the plan at once, the others put their own finds into it. read() -> genes if the stored plan has changed since the last read, write(plan) -> stored? (only if better and nothing has changed) */
   together(p, secs, read, write, slice = 1, mix = [0.2, 0.6]) {      // slice: shorter turns when there is little time; mix: share of single blocks tuned, share of single changes in the rest
-    const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u, g.m]); let mine = []
+    const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u, g.m, g.x, g.l, g.e, g.f]); let mine = []
     for (; ;) {
       const l = read(); if (l) {
         let q = P.plan(l); if (P.repair(q, Infinity, 0, 60)) {
