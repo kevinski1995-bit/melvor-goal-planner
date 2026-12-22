@@ -126,7 +126,7 @@ for g in G_:
         d.update(gp=pr or 0,reqs=z,cost=[[I(c['id']),c['quantity']] for c in p['cost'].get('items',[])])
     T['boosts'].append(d)
 for i,b in enumerate(T['boosts']): b['order']=BUYORDER[b['key']]
-COINS='currency:SlayerCoins'; TASKS=lambda c:'tasks:'+c; CLEARED=lambda d:'cleared:'+d          # slayer coins, finished tasks and cleared dungeons are counted like items
+COINS='currency:SlayerCoins'; TASKS=lambda c:'tasks:'+c.split(':')[-1]; CLEARED=lambda d:'cleared:'+d          # slayer coins, finished tasks and cleared dungeons are counted like items
 T['shop']=[[I(i),si['gp'],q,rq(si['req']),[]] for i,(si,q) in SHOPI.items() if i not in CB_GLOVES]
 def shopreq(l):
     out=[]
@@ -137,6 +137,7 @@ def shopreq(l):
         else: return None
     return out
 _have={z[0] for z in T['shop']}
+_map=SHOP['melvorF:Map_To_The_Unhallowed_Wasteland']; T['shop'].append([I('upgrade:Map_To_The_Unhallowed_Wasteland'),0,1,shopreq(_map['purchaseRequirements']),[[I(COINS),_map['cost']['currencies'][0]['cost']]]])
 T['shop'].append([I(SWAP),SHOP['melvorD:Dungeon_Equipment_Swapping']['cost']['currencies'][0]['cost'],1,[],[]])
 for pid,pp in SHOP.items():
     its=pp.get('contains',{}).get('items',[]); cur=pp['cost'].get('currencies',[])

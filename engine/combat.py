@@ -50,6 +50,8 @@ def area_reqs(a):
     for r in a.get('entryRequirements',[]):
         if r['type']=='SkillLevel': out.append((('xp',r['skillID']),X(r['level'])))
         elif r['type']=='SlayerItem': out.append((('item',r['itemID']),1))
+        elif r['type']=='DungeonCompletion': out.append((('item','cleared:'+r['dungeonID']),r['count']))
+        elif r['type']=='ShopPurchase': out.append((('item','upgrade:'+r['purchaseID'].split(':')[1]),1))      # counted like an item
         else: out.append((('unsupported',r['type']),1))
     return out
 MAREA={}
@@ -65,8 +67,9 @@ for src,ns in ((D0,'melvorD'),(F0,'melvorF')):
 # equipment
 EQUIP=[]; WORN=('Helmet','Platebody','Platelegs','Boots','Gloves','Cape','Amulet','Ring','Weapon','Shield','Enhancement1','Enhancement2','Enhancement3')      # pieces without stats count too when they do something in a fight
 TOGETHER={i if ':' in i else ns+':'+i for src,ns in ((D0,'melvorD'),(F0,'melvorF')) for z in src.get('itemSynergies',[]) for i in z['itemIDs']}      # or when they do with another piece
+ENTRY={r['itemID'] for src in (D0,F0) for a in src.get('slayerAreas',[]) for r in a.get('entryRequirements',[]) if r['type']=='SlayerItem'}      # or when an area asks for them: they take a slot
 for iid,it in ITEMS.items():
-    if (it.get('equipmentStats') or iid in TOGETHER or (it.get('modifiers') or it.get('conditionalModifiers') or it.get('combatEffects')) and it.get('validSlots',['-'])[0] in WORN) and it.get('validSlots') and 'DEBUG' not in iid and it.get('category')!='Events' and not it.get('golbinRaidExclusive'):
+    if (it.get('equipmentStats') or iid in TOGETHER or iid in ENTRY or (it.get('modifiers') or it.get('conditionalModifiers') or it.get('combatEffects')) and it.get('validSlots',['-'])[0] in WORN) and it.get('validSlots') and 'DEBUG' not in iid and it.get('category')!='Events' and not it.get('golbinRaidExclusive'):
         st={}
         for e in it.get('equipmentStats') or []:
             if 'key' in e: st[e['key']]=st.get(e['key'],0)+e['value']

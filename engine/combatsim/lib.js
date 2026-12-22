@@ -43,6 +43,7 @@ var __sim=function(cfg){
   const xp0={}; for(const s of game.skills.allObjects) xp0[s.localID]=s.xp;
   const gp0=game.gp.amount, sc0=game.slayerCoins.amount, food0=P.food.currentSlot.quantity;
   const m=game.monsters.getObjectByID(cfg.monster); const area=cfg.area?game.combatAreas.getObjectByID(cfg.area)??game.slayerAreas.getObjectByID(cfg.area):game.getMonsterArea(m);
+  if(!cfg.dungeon){ const mist=game.dungeons.getObjectByID('melvorF:Into_the_Mist'); C.dungeonCompletion.set(mist,Math.max(1,C.getDungeonCompleteCount(mist))); game.shop.upgradesPurchased.set(game.shop.purchases.getObjectByID('melvorF:Map_To_The_Unhallowed_Wasteland'),1); }
   if(cfg.task){C.slayerTask.monster=m; C.slayerTask.category=C.slayerTask.categories.getObjectByID('melvorF:Easy'); C.slayerTask.active=true; C.slayerTask.killsLeft=1e9;} else C.slayerTask.active=false;
   const hold=cfg.tier?game.strongholds.getObjectByID(cfg.dungeon):null, dun=hold||(cfg.dungeon?game.dungeons.getObjectByID(cfg.dungeon):null), count=()=>hold?hold.timesCompleted:C.getDungeonCompleteCount(dun), go=()=>hold?C.selectStronghold(hold,cfg.tier):dun?C.selectDungeon(dun):C.selectMonster(m,area), done0=dun?count():0; if(dun)game.settings.boolData.autoRestartDungeon.currentValue=true;
   if(dun) for(const d of game.dungeons.allObjects) if(d!==dun) C.dungeonCompletion.set(d,Math.max(hold?100:1,C.getDungeonCompleteCount(d)));
