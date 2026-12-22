@@ -48,7 +48,7 @@ def run(g,ratio=1.3,show=0):
     t=time.time(); f='/tmp/win_%d.json'%os.getpid(); p=json.load(open(f'{R}/runs/plans/{g}.json')); q=f'{R}/runs/bounds/{g}.json'
     o=subprocess.run(['node','--max-old-space-size=3500',f'{R}/js/window.js',g,f,str(ratio)],capture_output=True,text=True)
     if o.returncode: return print(g,'no program',o.stderr[-400:],flush=True)
-    t1=time.time()-t; d=json.load(open(f)); os.remove(f); b,note=bound(d,show); old=stored(q,g); u=p['seconds']; old['window']=max(b,old.get('window') or 0); old['bound']=max(b,old.get('bound') or 0); old['plan']=u; old['gap']=1-old['bound']/u
+    t1=time.time()-t; d=json.load(open(f)); os.remove(f); b,note=bound(d,show); old=stored(q,g); u=p['seconds']; old['window']=max(b,old.get('window') or 0); old['bound']=max(b,old.get('bound') or 0); old['plan']=u; old['gap']=1-old['bound']/u if u else 0
     json.dump(old,open(q,'w')); print('%-22s window %12.0f best %12.0f plan %12.0f gap %5.1f %%  %d columns  %.0f + %.0f s%s'%(g,b,old['bound'],u,100*old['gap'],len(d['col']['n']),t1,time.time()-t-t1,'  ABOVE THE PLAN' if b>u else ''),flush=True)
 if __name__=='__main__':
     P=[z[:-5] for z in os.listdir(f'{R}/runs/plans') if z.endswith('.json')]; G=json.load(open(f'{R}/js/tables.json'))['goals']; P=[g for g in P if g in G]
