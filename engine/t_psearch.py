@@ -6,6 +6,21 @@ both:  plan for at most half the time, then proof starting from the best plan fo
 import sys, os, time
 from psearch import *
 from t_search import G
+def save(goal,r,pl,UB,proven,eps,stages):
+    """plan + blocks to runs/ after every phase, so a run that is killed keeps its best plan"""
+    import reference
+    if pl: reference.export(goal,pl,UB,proven,eps)
+    try:                                       # the best plan as blocks for the player / the mod, checked by replaying it
+        import blocks
+        bl=blocks.to_blocks(r,pl); T=sum(b['dur_s'] for b in bl); end=bl[-1]['until'] if bl else []
+        ok=abs(T-UB)<=2 and {'type':'goal'} in end and all(b.get('ok',True) for b in bl)
+        note='' if ok else 'ACHTUNG: Nachspielen weicht vom Plan der Suche ab\n'
+        d=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'runs')
+        with open(os.path.join(d,f'blocks_{goal}.txt'),'w',encoding='utf8') as fh: fh.write(f"Plan {goal}: {hms(UB)}, {len(bl)} Bloecke\n{note}\n{blocks.render(bl)}\n")
+        with open(os.path.join(d,f'blocks_{goal}.json'),'w',encoding='utf8') as fh: json.dump({'goal':goal,'seconds':UB,'replay_ok':ok,'stages':[[e,*v] for e,v in stages.items()],'blocks':bl},fh,indent=1,default=str)
+        print('BLOCKS',len(bl),'replay ok' if ok else f'REPLAY DIFFERS: {T:.1f} s instead of {UB:.1f} s, end {end}',flush=True)
+    except Exception as e: print('BLOCKS failed:',repr(e),flush=True)
+
 if __name__=='__main__':
     eps=0.05
     if '--eps' in sys.argv: i=sys.argv.index('--eps'); eps=float(sys.argv[i+1]); del sys.argv[i:i+2]
@@ -25,20 +40,10 @@ if __name__=='__main__':
         o=run(r,UB=UB,plan=best,tlimit=left,report=rep,workers=W,cuts=cuts,name=goal+(' Planen',' Beweisen')[every],every=every,eps=eps,proven=proven,rootp=rootp,stages=stages,begin=t0,
           status=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'runs',f'status_{goal}.json'))
         UB=o['UB_h']*3600; best=o['plan']; proven=o['proven_h']*3600; rootp=o['root_h']*3600
+        if best: save(goal,r,best,UB,proven,eps,stages)
         print('PHASE',('plan','proof')[every],{k:v for k,v in o.items() if k!='plan'},flush=True)
         if eps in stages: break                # already proven over all actions
     pl=o.pop('plan'); print('RESULT',o,flush=True)
     for x in pl or []:
         if x[1]!='sell': print(x)
-    import reference
-    if pl: reference.export(goal,pl,UB,proven,eps)
-    try:                                       # the best plan as blocks for the player / the mod, checked by replaying it
-        import blocks
-        bl=blocks.to_blocks(r,pl); T=sum(b['dur_s'] for b in bl); end=bl[-1]['until'] if bl else []
-        ok=abs(T-UB)<=2 and {'type':'goal'} in end and all(b.get('ok',True) for b in bl)
-        note='' if ok else 'ACHTUNG: Nachspielen weicht vom Plan der Suche ab\n'
-        d=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'runs')
-        with open(os.path.join(d,f'blocks_{goal}.txt'),'w',encoding='utf8') as fh: fh.write(f"Plan {goal}: {hms(UB)}, {len(bl)} Bloecke\n{note}\n{blocks.render(bl)}\n")
-        with open(os.path.join(d,f'blocks_{goal}.json'),'w',encoding='utf8') as fh: json.dump({'goal':goal,'seconds':UB,'replay_ok':ok,'stages':[[e,*v] for e,v in stages.items()],'blocks':bl},fh,indent=1,default=str)
-        print('BLOCKS',len(bl),'replay ok' if ok else f'REPLAY DIFFERS: {T:.1f} s instead of {UB:.1f} s, end {end}',flush=True)
-    except Exception as e: print('BLOCKS failed:',repr(e),flush=True)
+    save(goal,r,pl,UB,proven,eps,stages)
