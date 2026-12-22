@@ -69,7 +69,7 @@ class Core {
   rates(a, c, gear, own, ml, ps, lvl) {
     const T = this.T, [S_, sp] = this.sums(a, c, gear, own, ml, ps), S = k => S_[k] || 0, WC = 'melvorD:Woodcutting', sk = T.skills[a.skill]
     const pct = S('skillInterval') + (a.id === 'melvorF:FISHERMAN' ? S('summoningSynergy_Octopus_Leprechaun') : 0)
-    const I = r50(a.ms * (1 + pct / 100) + S('flatSkillInterval')); let dbl = Math.min(100, Math.max(0, S('skillItemDoublingChance') + S('globalItemDoublingChance')))
+    const I0 = a.ms * (1 + pct / 100) + S('flatSkillInterval'), I = this.raw ? Math.max(250, I0) : r50(I0); let dbl = Math.min(100, Math.max(0, S('skillItemDoublingChance') + S('globalItemDoublingChance')))
     if (S('halveWoodcuttingDoubleChance') && sk === WC) dbl /= 2
     const pres = Math.min(80 + S('skillPreservationCap'), Math.max(0, S('skillPreservationChance'))), xpm = S('skillXP') + S('nonCombatSkillXP') + (a.kind === 'altmagic' ? S('altMagicSkillXP') : 0), mxm = S('masteryXP')
     let succ = 1, cycle = I

@@ -210,7 +210,7 @@ Bound.prototype.block = function (P, E) {
     const n = P.v(`n:${a.key}:${tag}`, base.t - 0.025), cap = low.xp > 0 && hi < Infinity ? E.width / low.xp + 1 : 1.02 * UB / this.action(a, L, 99).t + 1; P.ub[n] = cap; (E.busy[s][b] ||= []).push([n, this.action(a, L, 99).t]); if (low.xp > 0) (E.floor[s][b] ||= []).push([n, low.xp]); P.row([[n, 1 / cap], [Z[s][b], -1]], null, 0); E.needs(n, 1 / cap, a); if (!c0) for (const q of a.reqs) if (q[0] === 0 && q[1] !== s) E.needXp(Z[s][b], q[1], 0)
     const apply = (j, o) => { if (o.xp) E.fill[s][b].push([j, o.xp]); if (o.gp) gpRow.push([j, o.gp]); for (const [i, q] of o.items) it(i).push([j, q]); for (const [k, x] of o.xp2) secondary[k].push([j, x]); if (o.mk && a.m >= 0) E.mrow(a.m).push([j, o.mk * mm.rate]) }; apply(n, base)
     const tl = [[n, 0.025 - base.t]], groups = new Map(), group = (g, j) => { if (!groups.has(g)) groups.set(g, [[n, -1]]); groups.get(g).push([j, 1]) }
-    const use = (name, l, g, bef, aft) => { const o = this.gain(a, l, base, null, L, bef, aft); if (!(o.t > 1e-9 || o.xp > 1e-9 || o.gp > 1e-9 || o.mk > 1e-9 || o.items.size || o.xp2.size)) return -1; const u = P.v(`u:${name}:${a.key}:${tag}`, -o.t); tl.push([u, o.t]); apply(u, o); if (g) group(g, u); else P.row([[u, 1], [n, -1]], null, 0); return u }
+    const used = new Map(), use = (name, l, g, bef, aft) => { const o = this.gain(a, l, base, null, L, bef, aft); used.set(l, o); if (!(o.t > 1e-9 || o.xp > 1e-9 || o.gp > 1e-9 || o.mk > 1e-9 || o.items.size || o.xp2.size)) return -1; const u = P.v(`u:${name}:${a.key}:${tag}`, -o.t); tl.push([u, o.t]); apply(u, o); if (g) group(g, u); else P.row([[u, 1], [n, -1]], null, 0); return u }
     if (i0) { const w = stone('mas:' + a.key + ':' + tiers[i0][1], this.X(tiers[i0][1]), a.m); P.row([[n, 1 / cap], [w.v, -1]], null, 0); before(w, []) }
     let r = Rm(given.length), last = n; earn(n, r, tok)
     mine.forEach((z, k) => {
@@ -222,6 +222,7 @@ Bound.prototype.block = function (P, E) {
       const u = use(k + g, l, gr, bef, aft); if (u < 0) continue; if (k === 'b') P.row([[u, 1 / cap], [E.boost(g), -1]], null, 0); if (k === 'g') P.row([[u, 1 / cap], [E.own(g), -1]], null, 0); if (k === 'p' && a.m >= 0) { const w = stone('pool:' + T.skills[s] + ':' + z[4], z[4] / 100 * this.cap[s], -1); P.row([[u, 1 / cap], [w.v, -1]], null, 0) }
     }
     for (const c of combos) { const slot = combos === one ? 'combo' + kind3(c) : 'combo', u = use('c' + c.name, c.mods, slot); let j = u; if (u < 0) { if (!c.tabs.some(t => t[1])) continue; j = P.v(`u:c${c.name}:${a.key}:${tag}`, 0); group(slot, j) } for (const [i] of c.tabs) E.needItem(j, 1 / cap, i); if (c.pot) E.needItem(j, 1 / cap, c.pot[0]); for (const [i, cons, l] of c.tabs) if (cons) { it(i).push([j, -0.2]); secondary[this.SUM].push([j, base.t * l / ((l + 10) / 10)]) } if (c.pot) it(c.pot[0]).push([j, -1 / (c.pot[1] * 6)]); for (const i of c.use) it(i).push([j, -1]) }
+    if (this.probe) this.probe({ a, L, g0, base, mine, parts, combos, slot3: combos === one ? kind3 : () => 0, used, least: this.action(a, L, i1 < tiers.length ? tiers[i1][1] - 1 : 99).t })
     for (const l of groups.values()) P.row(l, null, 0); const w = P.v(`t:${a.key}:${tag}`, 1); P.row([...tl.map(([j, x]) => [j, -x]), [n, -this.action(a, L, i1 < tiers.length ? tiers[i1][1] - 1 : 99).t], [w, 1]], 0, null)
   }); P.cur = -1
 }
