@@ -6,6 +6,7 @@ const { Core, Short, NUM, BIG } = require('./core.js')
 const BLOCK_S = 3, MAXSTEP = 900
 class Rng { constructor(s) { this.s = (s >>> 0) || 1 } next() { let t = this.s += 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296 } int(n) { return Math.floor(this.next() * n) } of(l) { return l[this.int(l.length)] } }
 
+const FEW = +process.env.FEW || 8      // fights of a style that are worked out as sources of experience or money
 const HORIZON = 72000                                 // supplies for a long fight are estimated for 20 h: later levels need less, repair adds what is missing
 class Planner extends Core {
   constructor(T, goal, seed = 1, root = null) {
@@ -264,9 +265,23 @@ class Planner extends Core {
         for (const s of new Set([a.skill, ...T.styles[a.style].gain.map(z => z[0]), this.HP, this.PRAY])) push(this.byXp, s, a); if (a.slayer || this.tierOf(m) >= 0) push(this.byXp, this.SLAY, a)
       }
     }
-    for (const a of (t === 'gp' ? this.fights_ : t === 'item' ? this.byItem.get(w) : t === 'xp' ? this.byXp.get(w) : t === 'marks' ? [...new Set(T.fam[w].skills.flatMap(s => this.byXp.get(s) || []))] : null) || []) for (const [r, c, rq, v, f] of this.fightsOf(S, a)) {
-      const y = t === 'gp' ? f : t === 'item' ? this.item(r, w) : t === 'marks' ? this.mark(r, w) : this.xpr(a, r, w); if (y > 0) l.push([a, c / y, rq, v])
-    } return l
+    const put = a => { let n = 0; for (const [r, c, rq, v, f] of this.fightsOf(S, a)) {
+      const y = t === 'gp' ? f : t === 'item' ? this.item(r, w) : t === 'marks' ? this.mark(r, w) : this.xpr(a, r, w); if (y > 0) { l.push([a, c / y, rq, v]); n = 1 }
+    } return n }
+    const L = (t === 'gp' ? this.fights_ : t === 'item' ? this.byItem.get(w) : t === 'xp' ? this.byXp.get(w) : t === 'marks' ? [...new Set(T.fam[w].skills.flatMap(s => this.byXp.get(s) || []))] : null) || []; if (t === 'item' || L.length < 40) { for (const a of L) put(a); return l }
+    // of the many fights for experience or money only the best of every style by a quick estimate are worked out
+    const by = new Map(); for (const a of L) { const v = this.quick(S, a, t === 'gp'); if (v > 0) { if (!by.has(a.style)) by.set(a.style, []); by.get(a.style).push([v, a]) } } for (const z of by.values()) { z.sort((x, y) => y[0] - x[0]); let n = 0; for (const [, a] of z) if ((n += put(a)) >= FEW) break } return l
+  }
+  /* hitpoints (or money) per second of a fight, from accuracy, strength and speed against its defences; less the food its attacks cost; no familiars, prayers or special attacks of our own */
+  quick(S, a, money) {
+    const T = this.T, at = T.styles[a.style].at, p = (S.power ||= {})[a.style] ??= this.power(S, a.style); if (!p || !a.reqs.every(q => q[0] !== 0 || this.has(S.st, q))) return 0; let t = 0, y = 0
+    for (const [k, n] of a.dung === undefined ? [[a.mon, 1]] : T.dung[a.dung].mons) { const m = T.mon[k]; const d = p.def[m.off[3]], tk = m.hp / (this.hit(p.acc, m.eva[at]) * (p.minh + p.mh) / 2 * T.tri[at][m.off[3]] * (1 - m.res / 100)) * p.iv / 1000 + p.iv / 2000; let e = 0; if (d) { let q = 1, h = this.hit(m.off[0], d.ev) * m.off[1] / 2; for (const x of m.sp || []) q -= x.p; h *= Math.max(0, q); for (const x of m.sp || []) h += x.p * x.n * (x.cant ? 1 : this.hit(m.off[0], d.ev)) * x.dmg.reduce((s, [k, v]) => s + (k === 'Normal' ? v / 100 * m.off[1] / 2 : k === 'AFixed' ? v * NUM : 0), 0); e = Math.max(0, h * (1 - d.red) * 1000 / m.off[2] - d.hp / 100 / d.regs) / NUM } t += n * (tk * (1 + e * this.cf) + 3); y += n * (money ? 0 : m.hp) }
+    if (money) { const m = T.mon[a.mon]; y = m.worth_ ??= m.gp + m.lc * this.loots(m).reduce((s, [i, q]) => s + q * this.sell[i], 0) + (m.bones ? m.bones[1] * this.sell[m.bones[0]] : 0) } return y / t
+  }
+  loots(m) { const o = new Map(m.loot); this.unpack(o); return [...o] }
+  power(S, sid) {      // accuracy and strength with the first weapon, from a fight that is won
+    const T = this.T, at = T.styles[sid].at, kit = (S.kits[at] ||= this.kits(S.st, S.lvA, S.eq, at))[0]; if (!kit) return null; const easy = (this.easy_ ||= {})[sid] ||= this.fights_.filter(a => a.style === sid && a.dung === undefined).sort((x, y) => T.mon[x.mon].clv - T.mon[y.mon].clv)
+    let o = null; const def = {}; for (const a of easy) { const k = T.mon[a.mon].off[3]; if (def[k]) continue; const r = this.fight(S.st, a, S.lvA, kit[0], kit[1], this.finite, 0); if (typeof r === 'string') continue; o ||= { ...r.stats, def }; def[k] = r.stats; if (Object.keys(def).length > 2) break } return o
   }
   fightsOf(S, a) {
     let l = S.acts.get(a.idx); if (l) return l; S.acts.set(a.idx, l = []); const st = S.st; if (!a.reqs.every(q => this.has(st, q))) return l

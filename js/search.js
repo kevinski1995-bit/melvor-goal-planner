@@ -2,7 +2,7 @@
 /* Local search over whole plans (simulated annealing). Every change is repaired by backward chaining, so all accepted plans run in the game. */
 const { Planner } = require('./planner.js')
 const { Short, BIG } = require('./core.js')
-const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, cut: 3, arm: 5, tabs: 8 }
+const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, cut: 3, arm: 5, tabs: 8, mix: 4 }
 const NAMES = Object.keys(MOVES), TOTAL = NAMES.reduce((s, m) => s + MOVES[m], 0)
 const OPEN = Object.assign(() => true, { open: true })      // everything at hand, see fight
 class Search extends Planner {
@@ -85,6 +85,10 @@ class Search extends Planner {
       case 'ruin': {                               // take out a stretch (or a random part) completely, repair builds it anew
         const w = 2 + R.int(Math.max(2, Math.min(25, n / 2))), i0 = Math.max(0, k - R.int(w)); if (R.next() < 0.5) { h.splice(i0, w); return ok(i0) } const pr = 0.3 + 0.7 * R.next(); let f = -1; for (let i = Math.min(n - 1, i0 + w); i >= i0; i--) if (R.next() < pr) { h.splice(i, 1); f = i } return f < 0 ? null : ok(f)
       }
+      case 'mix': {                                // part of a long block with another action of the skill, one that uses up what is left over or needs less
+        const j = this.byTime(p, z => z.k === 'do' && z.a !== 'AGI' && (z.u[0] === 'xp' || z.u[0] === 'pool' || z.u[0] === 'goal') && this.act(z.a).combos); if (j < 0) return null; const l = this.mixes(p, j); if (!l.length) return null; const [, b, f, c] = this.lean(p, j, l.map(z => [z[0], z])), D = dur(j), y = { ...g[j], a: b, c }
+        return ok(this.blend(p, h, j, y, f, D))
+      }
       case 'pool': {                               // spend the mastery pool in one block or in all blocks of the skill, or stop doing so
         if (this.goal.mxp.length || !isDo || !(a.m >= 0)) return null; const v = x.p ? 0 : 1, one = R.next() < 0.5; let f = -1; g.forEach((y, i) => { if (one ? i !== k : y.k !== 'do' || y.a === 'AGI' || this.act(y.a).skill !== a.skill || !y.p === !v) return; h[i] = { ...y, p: v }; if (f < 0) f = i }); return f < 0 ? null : ok(f)
       }
@@ -126,6 +130,21 @@ class Search extends Planner {
   }
   /* potion, tablets, gloves and consumable for block k: what the whole block costs with each choice (time, materials, unlocking), less what its by-products are worth to other parts */
   combo(p, k) { const l = this.combos_(p, k); return l.length ? this.lean(p, k, l) : p.genes[k].c }
+  /* puts y in the place of the last share f of block j, and the blocks before it make less of what is no longer used; returns the first block changed */
+  blend(p, h, j, y, f, D) {
+    const x = h[j], s0 = p.snap[j][1], s1 = p.snap[j + 1][1]; let k0 = j; for (const [i] of this.act(x.a).inp) { let less = Math.max(0, s0.items[i] - s1.items[i]) * f; for (let k = j - 1; k >= 0 && less > 1e-6 && h[k].k !== 'cut'; k--) if (h[k].k === 'do' && h[k].u[0] === 'have' && h[k].u[1] === i) { const was = p.snap[k][1].items[i], n = Math.max(was, h[k].u[2] - less); less -= h[k].u[2] - n; h[k] = { ...h[k], u: ['have', i, Math.max(1e-3, n)] }; k0 = k } }
+    if (f >= 1) h[j] = y; else h.splice(j, 1, { ...x, u: ['sec', 0, D * (1 - f)] }, y); return k0
+  }
+  /* [seconds for the whole block, action, share of the block, combo] for the other actions of the skill */
+  mixes(p, j) {
+    const T = this.T, x = p.genes[j], a = this.tier(p.snap[j][1], x.a), s = p.snap[j][1], D = p.snap[j + 1][0] - p.snap[j][0], e = p.snap[p.genes.length][1], cost = this.costs(p, j), l = [], u = x.u[0] === 'goal' ? ['xp', a.skill, 0] : x.u
+    const un = new Map(), unit = i => { if (!un.has(i)) un.set(i, this.mat[i] ? BIG : this.now(s, i, 1e4) / 1e4); return un.get(i) }, price = this.worth_ ? new Map(this.worth_.xp.map(z => [z[0], z[2]])) : cost.xp, one = (b, c, f) => { const r = this.at(this.ctx(s, b, c, this.gearFor(s, b, c, u)), s), v = this.worth(b, r, u); if (!(v > 0)) return null; let w = 1; for (const z of r.neg) { const i = r.it[z], n = -r.iq[z] * D * f, free = Math.max(0, e.items[i] - this.keep[i]), q = Math.min(unit(i), cost.tab.get(i) ?? BIG, this.mat[i] ? this.mat[i] * cost.gp : BIG); w += -r.iq[z] * (free >= n ? 1.2 * this.sell[i] * cost.gp : q) } for (const [q, y] of r.xp2) w -= y * (price.get(q) || 0); w -= r.gp * cost.gp; for (let z = 0; z < r.n; z++) if (r.iq[z] > 0) w -= r.iq[z] * this.sell[r.it[z]] * cost.gp; return [v, w] }
+    const z0 = one(a, x.c || 0, 1); if (!z0) return l; const seen = new Set()
+    for (const b of T.acts) { if (b.skill !== a.skill || !b.combos || b.kind !== a.kind || seen.has(b.key)) continue; seen.add(b.key); const q = this.tier(s, b.key); if (q === a || !q.reqs.every(z => z[0] === 2 || this.has(s, z))) continue
+      const cs = [0]; const same = q.combos.findIndex(c => c.name === a.combos[x.c || 0].name); if (same > 0) cs.push(same)
+      for (const c of cs) for (const f of [0.25, 0.5, 0.75, 1]) { const z = one(q, c, f); if (z) { const t = D * (1 - f) * z0[1] + D * f * z0[0] / z[0] * z[1] + this.ulock(s, q.reqs.filter(y => y[0] === 2)); if (t < D * z0[1] * 1.05 && t < 1e16) l.push([Math.max(1, t), b.key, f, c]) } }
+    } return l
+  }
   /* one of the choices [seconds, choice], the better ones more often */
   lean(p, k, l) { const D = p.snap[k + 1][0] - p.snap[k][0], m = Math.min(...l.map(z => z[0])); return this.pick(l.map(z => [z[0] - m + 0.02 * D + 1, z[1]]))[1] }
   combos_(p, k) {
