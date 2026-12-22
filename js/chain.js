@@ -60,6 +60,8 @@ class Chain {
   aims(p) {
     const P = this.S, q = P.clone(p); let c = 0; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.u[0] !== 'sec' || x.a === 'AGI') return; const a = P.act(x.a), s = a.skill, y = p.snap[k + 1][1].xp[s]; if (a.kind !== 'combat' && P.gXp[s] > 0 && y > p.snap[k][1].xp[s] + 1) { q.genes[k] = { ...x, u: ['xp', s, y * (1 - 1e-9)] }; c++ } }); return c && P.repair(q, p.T + 60, 0, 15) ? q : p
   }
+  /* what differs between two lists of blocks, as [[old part, new part]]; nothing if it is too long to be put into another plan */
+  diff(A, B) { let i = 0, a = A.length, b = B.length; while (i < a && i < b && A[i] === B[i]) i++; while (a > i && b > i && A[a - 1] === B[b - 1]) { a--; b-- } if (i === a) { if (a < A.length) { a++; b++ } else if (i) i-- } return a - i < 60 ? [[A.slice(i, a), B.slice(i, b)]] : [] }
   whole(p, secs, share = 0.6, log = 0, near = 0.8) {
     const P = this.S, R = P.rng, t0 = Date.now(), done = []; let n = 0; if (R.next() < 0.7) p = this.aims(p)
     while (Date.now() - t0 < secs * 1000) {
@@ -68,7 +70,7 @@ class Chain {
         const w = P.win, k = R.next() < 0.7 ? w ? Math.min(p.genes.length - 1, w[0] + R.int(w[1] - w[0])) : R.int(p.genes.length) : Math.max(0, P.byTime(p)), x = p.genes[k], D = p.snap[k + 1][0] - p.snap[k][0]; q = P.clone(p); from = k; if (x.k === 'do' && D > 1800 && R.next() < 0.4) { q.genes[k] = { ...x, u: ['sec', 0, D * R.of([0.3, 0.5, 0.8, 0.9])] }; m = 'short' } else q.genes.splice(k, 1)
       } else { const z = P.mutate(p); if (!z) continue; [m, q, from] = z }
       const A = p.genes, B = q.genes.slice(); if (!P.repair(q, p.T - 1, Math.min(from, q.snap.length - 1), m === 'ruin' || m === 'style' ? 40 : 15)) continue; const g = P.clean(q); if (g.length < q.genes.length) { const r = P.plan(g); if (P.repair(r, p.T - 1, 0, 5) && P.score(r) <= P.score(q)) q = r } if (!(P.score(q) < P.score(p) - 1e-6)) continue
-      let i = 0, a = A.length, b = B.length; while (i < a && i < b && A[i] === B[i]) i++; while (a > i && b > i && A[a - 1] === B[b - 1]) { a--; b-- } if (i === a) { if (a < A.length) { a++; b++ } else if (i) i-- } if (a - i < 60) done.push([A.slice(i, a), B.slice(i, b)])
+      done.push(...this.diff(A, B))
       if (log) console.log(`   ${((Date.now() - t0) / 1000).toFixed(0)} s ${m} ${((p.T - q.T) / 3600).toFixed(2)} -> ${(q.T / 3600).toFixed(1)}`); p = q
     } P.look(p); this.S.tries += n; return [p, done]
   }
@@ -83,6 +85,7 @@ class Chain {
         }
       }
       if (mine.length && write(p)) mine = []; if (Date.now() - t0 > secs * 1000) return p
+      if (P.rng.next() < 0.2) { this.S.look(p); const t1 = Date.now(); while (Date.now() - t1 < 6000) { const k = P.byTime(p, g => g.k === 'do'), q = k < 0 ? null : P.tune(p, k, (a, b) => mine.push(...this.diff(a, b))); if (q) p = q } continue }
       if (P.rng.next() < 0.6) { const [q, l] = this.whole(p, 6); p = q; mine.push(...l) } else { this.swap = null; const q = this.stretch(p, P.rng.of([2, 4, 8])); if (q !== p) { p = q; mine.push(this.swap) } }
     }
   }

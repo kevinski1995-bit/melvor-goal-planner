@@ -91,13 +91,14 @@ def onhit(it):
         tb=[dict(e,effectID=z['effectID'],chance=e.get('chance',100)*z['weight']/sum(y['weight'] for y in TABLES[e['tableID']]),initialParams=z.get('initialParams',[])) for z in TABLES[e['tableID']]] if 'tableID' in e else [e]
         out+=[[list(st),w,x] for z in tb for x in [effect(z)] if x[0][0]!='?']
     return out
+MARKS=dict(Big_Ron='bigRon',Slayer_Crossbow='slayerBow',Stormsnap='stormsnap',Obsidian_Cape='obsidian')      # pieces with rules of their own in the game code, see duel in core.js
 TABLES={ns+':'+t['id']:t['table'] for d,ns in load() for t in d.get('combatEffectTables',[])}
 def fill(T,I,SI,boost_mods):
     D={'melvorD':CB.D0,'melvorF':CB.F0}; ns=CB._ns
     for e in T['eq']:
         it=ITEMS[T['items'][e['i']]]
         if 'Familiar' in it['id']: e['stats']={}; e['mods']=[]; continue      # tablets are part of the variant of a fight
-        e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['mods']+=[['bigRon',1]] if it['id']=='Big_Ron' else []; e['spec']=specials(it) if it.get('specialAttacks') else 0
+        e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['mods']+=[[MARKS[it['id']],1]] if it['id'] in MARKS else []; e['spec']=specials(it) if it.get('specialAttacks') else 0
         for c in it.get('conditionalModifiers') or []:
             m=mods(c.get('modifiers'),SI,T['items'][e['i']]) if always(c['condition']) else []
             for a in always(c['condition']) or ():
@@ -127,6 +128,7 @@ def fill(T,I,SI,boost_mods):
         if it.get('itemType')!='Potion' or it.get('action')!='melvorD:Combat': continue
         m=mods(it.get('modifiers'),SI,i); on=it['consumesOn'][0]['type']
         if m and on in('PlayerAttack','EnemyAttack','PlayerHitpointRegeneration','PrayerPointConsumption','FoodEaten'): T['cpots'].append(dict(i=I(i),charges=it['charges'],on=on,mods=m,tier=it['tier']))
+    T['ccons']=[dict(id=x,i=I('melvorF:'+x),mods=mods(ITEMS['melvorF:'+x]['modifiers'],SI,x),on=on,at=at) for x,on,at in (('Whetstone','att','melee'),('Prayer_Scroll','pray',None),('Wizards_Scroll','rune','magic'))]      # one piece per attack, prayer use or cast
     ar={}
     for n,d in D.items():
         for a in d.get('slayerAreas',[]):
@@ -135,7 +137,7 @@ def fill(T,I,SI,boost_mods):
     for i,m in T['mon'].items():
         m['boss']=bool(RAWMON[i].get('isBoss')); m['afflict']=m.get('afflict',False) or 'melvorF:Purity' in RAWMON[i].get('passives',[]); lv=CB.MON[i]['lv']; g=lambda k:lv.get(k,1); base=.25*(g('Defence')+g('Hitpoints')); m['clv']=math.floor(base+max(.325*(g('Attack')+g('Strength')),.325*math.floor(3*g('Ranged')/2),.325*math.floor(3*g('Magic')/2)))
         if m['special']: m['sp']=specials(RAWMON[i]); m['passive']=RAWMON[i].get('passives') or []
-        m['canSlayer']=bool(CB.MON[i]['slayer'])
+        m['mlv']=g('Magic'); m['canSlayer']=bool(CB.MON[i]['slayer'])
         if i in ar: m['area']=ar[i]
     for d in T['dung']: T['mon']['dungeon:'+d['id']]=dict(name=d['name'],hp=1,res=0,atype='melee',loot=d['loot']+[[d['done'],1]],lc=1,bones=None,gp=0,frost=False,special=False,off=[1,1,4000,'melee'],eva=dict(melee=1,ranged=1,magic=1),clv=0,canSlayer=False)
     cat={}

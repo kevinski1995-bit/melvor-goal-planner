@@ -7,7 +7,7 @@ def work(g):
     from t_search import G
     import blocks
     p=os.path.join(D,g+'.json'); d=json.load(open(p,encoding='utf8'))
-    if 'events' not in d or d.get('py_checked')==d['seconds'] or g not in G or any(str(x[1]).startswith('combat:') or len(x)>4 for x in d['genes']): return None   # fights: js/plan_check.js
+    if 'events' not in d or d.get('py_checked')==d['seconds'] or g not in G or any(len(x)>4 or len(x)>1 and str(x[1]).startswith('combat:') for x in d['genes']): return None   # fights: js/plan_check.js
     try:
         bl=blocks.to_blocks(G[g](),[tuple(e) for e in d['events']]); T=sum(b['dur_s'] for b in bl); bad=[b.get('nr') for b in bl if not b.get('ok',True)]; ok=abs(T-d['seconds'])<=2+1e-3*d['seconds'] and not bad; note='' if ok else f'{T:.0f} s instead of {d["seconds"]:.0f} s, blocks {bad[:5]}'
     except Exception as e: ok=False; T=0; note=repr(e)[:200]

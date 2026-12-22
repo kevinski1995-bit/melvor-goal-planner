@@ -24,6 +24,9 @@ if (process.argv[2] === 'worker') {
       const nb = !big && seed % 4 === 2 && near(g, P.rng); if (nb) {      // the plan for a neighbouring level of the same skill, made to fit
         const { Chain } = require('./chain.js'); let q = null; try { q = P.plan(load(nb).genes.map(x => C.from(x))) } catch { } if (q && P.repair(q, p ? p.T * 1.6 : Infinity, 0, 300)) { const w = P.plan(P.clean(q)); if (P.repair(w, Infinity, 0, 20)) q = w; const c = new Chain(T, T.goals[g], seed); c.S = P; q = c.whole(q, secs * 0.6, 0.7)[0]; r.near = q.T; if (!p || P.score(q) < P.score(p)) p = q }
       }
+      if (p && !big && seed % 4 === 1 && p.T > 3e5) {      // a hard goal (dungeon, high level): what a plan for many skills has already reached comes first, then what is not needed goes
+        const { Chain } = require('./chain.js'), b = load('all' + P.rng.of([40, 50, 60, 70, 80, 90])); let q = null; try { q = P.plan([...b.genes.map(x => C.from(x)), ...p.genes]) } catch { } if (q && P.repair(q, Infinity, 0, 1500)) { const w = P.plan(P.clean(q)); if (P.repair(w, Infinity, 0, 60)) q = w; const c = new Chain(T, T.goals[g], seed); c.S = P; for (let n = 0, t = Infinity; n < 12 && q.T < 0.98 * t; n++) { t = q.T; q = c.whole(q, Math.max(20, secs * 0.6), 0.8)[0] } r.from = q.T; if (P.score(q) < P.score(p)) p = q }
+      }
       if (!p) r.why = P.why ? `${P.why.kind} ${T.items[P.why.what] || P.why.what}` : '?'
       else {
         const save = (chk, now) => { if (now && now.model === MODEL && chk.T >= now.seconds - 1e-6) return false; fs.writeFileSync(file(g) + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), by: 'js', model: MODEL, time: new Date().toISOString() })); fs.renameSync(file(g) + '.tmp' + process.pid, file(g)); return true }

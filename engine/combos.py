@@ -36,6 +36,12 @@ for pid,p in SHOP.items():
 def gloves_for(a):
     """gloves that use a charge on a"""
     return [g for g in GLOVES.values() if any(t==a.skill.split(':')[1]+'Action' and (not c or a.extra.get('cat') in c) and (not gem or a.extra.get('gems')) for t,c,gem in g['on'])]
+# the slot for consumables: one piece per action while worn. Pieces that only Township or its trader brings are left out, like Township itself; bags for potions and seeds
+# are never worth it (one bag per charge saves less than a tenth of a charge)
+CONS={}
+for iid in ('melvorF:Fishing_Hook','melvorF:Runecrafting_Pouch','melvorF:Thiefs_Moneysack'):
+    it=ITEMS[iid]; CONS[iid]={'item':iid,'mods':parse_mods(it['modifiers'])+[(USE+iid,{},1)],'on':it['consumesOn']}
+def cons_for(a): return [c for c in CONS.values() if any(sum(_on(o,a,None)) for o in c['on'])]
 RAW={i for a in ACTIONS if a.skill=='melvorD:Cooking' for i in a.inputs}; ORES={i for a in ACTIONS if a.skill=='melvorD:Smithing' for i in a.inputs}
 SYN={frozenset((s['summonIDs'][0],s['summonIDs'][1])):s.get('consumesOn',[]) for s in SK['melvorD:Summoning']['synergies']}
 def _on(c,a,pot):
@@ -83,7 +89,9 @@ def combos(a):
             if p: tm=[(k,{},v) if k=='potionCharges' and p['item'].rsplit('_',1)[0]==sc.get('actionID') else (k,sc,v) for k,sc,v in tm]      # more charges for this potion
             nm=(p['item'].split(':')[1] if p else '')+('+'+'+'.join(n.split(':')[1] for n in names) if names else '')
             out.append((nm,(p['mods'] if p else [])+tm, fl, p, reqs))
-            for g in gloves_for(a): out.append((nm+'+'+g['item'].split(':')[1],(p['mods'] if p else [])+tm+g['mods'],fl,p,reqs+[(('item',g['item']),1)]))
+            gl,cl=gloves_for(a),cons_for(a)
+            for worn in [[g] for g in gl]+[[c] for c in cl]+[[g,c] for g in gl for c in cl]:
+                out.append((nm+''.join('+'+w['item'].split(':')[1] for w in worn),(p['mods'] if p else [])+tm+[m for w in worn for m in w['mods']],fl,p,reqs+[(('item',w['item']),1) for w in worn if w['item'] in GLOVES]))
     return out
 def column_rates(a,st,opt,mlev,cb):
     name,mods,fl,p,reqs=cb
