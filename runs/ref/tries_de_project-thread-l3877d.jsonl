@@ -65,3 +65,12 @@
 {"t":1797971925309,"g":"p_rune_magic","way":"old","start":1796658.809545448,"end":1788106.9552086154,"before":1796658.809545448,"better":false,"blocks":94,"secs":169.776}
 {"t":1797971962097,"g":"r_metal","way":"after","from":"pray99","start":2331213.921830509,"end":1703163.4236837628,"before":1389810.5534899891,"better":false,"blocks":169,"secs":207.907}
 {"t":1797972046068,"g":"summ99","way":"old","start":1169807.498403556,"end":1169792.9759849582,"before":1169807.498403556,"better":true,"blocks":126,"secs":120.892}
+{"t":1797972234713,"g":"p_thiev_astro","way":"after","from":"smith80","start":1286758.7899299336,"end":1239242.6799467842,"better":true,"blocks":89,"secs":169.738}
+{"t":1797972234782,"g":"p_agi_astro","way":"after","from":"slay90","start":1683032.0646943569,"end":1397210.4231283073,"better":true,"blocks":143,"secs":169.794}
+{"t":1797972235328,"g":"p_att_def","way":"fresh","start":1874378.7470921695,"end":1573144.121583679,"better":true,"blocks":125,"secs":170.34}
+{"t":1797972235487,"g":"p_def_slay","way":"base","from":"slay99","start":2308592.312149124,"end":2037094.0852655263,"better":true,"blocks":167,"secs":170.526}
+{"t":1797972474284,"g":"p_smith_craft","way":"join","from":"craft99>smith99","start":1068439.842227458,"end":1041683.2272916316,"better":true,"blocks":172,"secs":169.025}
+{"t":1797972477331,"g":"p_att_hp","way":"join","from":"att99>hp99","start":1831603.6856384212,"end":1578376.9277474256,"better":true,"blocks":189,"secs":172.074}
+{"t":1797972513291,"g":"r_melee","way":"join","from":"str99>p_att_def","start":1817926.5467737569,"end":1614734.928709584,"before":1676486.3170642564,"better":true,"blocks":231,"secs":208.013}
+{"t":1797972513451,"g":"p_pray_hp","way":"over","fail":"no start","secs":0.001}
+{"t":1797972516623,"g":"r_runes","way":"base","from":"magic99","start":2117668.5408149124,"end":1957586.7851822618,"before":1909329.0021602302,"better":false,"blocks":198,"secs":211.325}
