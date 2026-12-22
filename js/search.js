@@ -2,7 +2,7 @@
 /* Local search over whole plans (simulated annealing). Every change is repaired by backward chaining, so all accepted plans run in the game. */
 const { Planner } = require('./planner.js')
 const { Short, BIG } = require('./core.js')
-const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, arm: 5, tabs: 8, mix: 4, ord: 4 }
+const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, arm: 5, tabs: 8, mix: 4, ord: 4, invest: 4 }
 const NAMES = Object.keys(MOVES), TOTAL = NAMES.reduce((s, m) => s + MOVES[m], 0)
 const OPEN = Object.assign(() => true, { open: true })      // everything at hand, see fight
 class Search extends Planner {
@@ -110,9 +110,31 @@ class Search extends Planner {
       case 'arm': {                                // equipment that pays for itself: worn in this fight and in all later ones of the same kind
         const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const w = this.arm(p, j); if (!w) return null; h.splice(j, 1, ...w); return ok(j)
       }
+      case 'invest': { const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind !== 'combat'); if (j < 0) return null; const w = this.invest(p, j); if (!w) return null; h.splice(j, 0, ...w); return ok(j) }
       case 'trim': { const e = p.snap[n][1]; for (let j = n - 1; j >= 0; j--) if (g[j].k === 'do' && g[j].u[0] === 'have' && !this.gItem[g[j].u[1]]) { const z = g[j].u, w = e.items[z[1]] - Math.min(1, this.keep[z[1]]); if (w > 1e-3 * z[2] && w > 1e-6) { h[j] = { ...g[j], u: ['have', z[1], Math.max(1e-3, z[2] - w)] }; return ok(j) } } return null }
     } return null
   }
+  /* bonuses and equipment for the long blocks from block j on, one after the other, always what saves the most time there less what it costs with everything it asks for. Levels the goal asks for anyway cost little, only the order changes */
+  invest(p, j, most = 1 + this.rng.int(5)) {
+    const T = this.T, R = this.rng, g = p.genes, s = this.copy(p.snap[j][1]), hard = 0.2 + 1.1 * R.next(), B = [], gpc = Math.min(this.cg, this.costs(p, j).gp), long = []
+    for (let k = j; k < g.length; k++) { const d = p.snap[k + 1][0] - p.snap[k][0]; if (g[k].k === 'do' && d > 0.004 * p.T && this.act(g[k].a).kind !== 'combat') long.push([d, k]) } long.sort((a, b) => b[0] - a[0])
+    for (const [d, k] of long.slice(0, 7)) {
+      const x = g[k], st = p.snap[k][1], a = x.a === 'AGI' ? this.course : this.tier(st, x.a); if (x.a === 'AGI' && !this.lap(st)) continue; const b = { d, u: x.u, a, c: x.c || 0, st: this.copy(st), gear: this.gearFor(st, a, x.c || 0, x.u), on: new Set(x.a === 'AGI' ? this.agiB : this.boostList(a)) }; b.v = this.gain(b, b.st, b.gear); if (b.v > 0) B.push(b)
+    } if (!B.length) return null
+    const lv = rq => rq.reduce((t, q) => t + (q[0] === 0 && this.gXp[q[1]] >= q[2] - 1 ? 0.15 : 1) * this.ulock(s, [q]), 0), cand = [], seen = new Set()
+    for (const b of B) { for (const o of b.on) if (!seen.has(o)) { seen.add(o); if (!s.own[o] && T.boosts[o].ok && !this.noBuy[o]) cand.push({ o, all: [...T.boosts[o].anc, o] }) } for (const q of b.a.gear || []) if (!seen.has('i' + q[0])) { seen.add('i' + q[0]); if (s.items[q[0]] < 1 - 1e-9) cand.push({ q }) } }
+    const cost = z => { if (z.q) { const i = z.q[0]; return 5 + (this.shop.has(i) ? this.recipe(s, i) : this.unit(i)) + lv(z.q[3].filter(y => y[0] !== 2)) } let t = 5; for (const o of z.all) if (!s.own[o]) { const b = T.boosts[o]; t += b.gp * gpc + b.cost.reduce((y, [i, n]) => y + Math.max(0, n - s.items[i]) * (this.mat[i] ? this.mat[i] * gpc : this.unit(i)), 0) + lv(b.reqs) } return t }
+    const put = (z, st) => { if (z.q) { const o = st.items[z.q[0]]; st.items[z.q[0]] = 1; return () => { st.items[z.q[0]] = o } } const old = st.own.slice(), G = T.boosts[z.o].group; if (T.boosts[z.o].kind === 'agility' && G) T.boosts.forEach((y, n) => { if (st.own[n] && y.kind === 'agility' && y.group === G) st.own[n] = 0 }); for (const o of z.all) st.own[o] = 1; this.lapC = null; return () => { st.own.set(old); this.lapC = null } }
+    const wear = (z, b) => { if (!z.q) return b.gear; if (!b.a.gear?.some(q => q[0] === z.q[0]) || b.a.combos[b.c].gl && z.q[1] === 'Gloves') return null; return [...b.gear.filter(q => q[1] !== z.q[1]), z.q] }, got = []; let l = cand
+    for (let n = 0; n < most && l.length; n++) {
+      let best = null, top = 0; const nx = []
+      for (const z of l) { let save = 0; for (const b of B) { if (z.q ? !b.a.gear?.some(q => q[0] === z.q[0]) : !z.all.some(o => b.on.has(o))) continue; const gear = wear(z, b); if (!gear) continue; const back = put(z, b.st), v = this.gain(b, b.st, gear); back(); if (v > 0) save += b.d * (1 - b.v / v) } if (!(save > 1)) continue; nx.push(z); const c = cost(z); if (!(c < 1e15)) continue; const w = save * (0.6 + 0.8 * R.next()) - c * hard; if (w > top) { top = w; best = z } }
+      if (!best) break; got.push(best); for (const b of B) { const gear = wear(best, b); put(best, b.st); if (gear) b.gear = gear; const v = this.gain(b, b.st, b.gear); if (v > 0) { b.d *= b.v / v; b.v = v } } put(best, s); for (const q of best.q ? best.q[3] : best.all.flatMap(o => T.boosts[o].reqs)) if (q[0] === 0) s.xp[q[1]] = Math.max(s.xp[q[1]], q[2]); l = nx.filter(z => z !== best)
+    } if (!got.length) return null; const out = [], s0 = p.snap[j][1]
+    for (const z of got) { if (z.o !== undefined) out.push({ k: 'buy', g: z.o }); else if (this.shop.has(z.q[0])) out.push({ k: 'item', i: z.q[0] }); else { const q = this.src(s0, 'item', z.q[0]), b = q.length ? this.choose(s0, q, 1) : null; if (b) out.push(this.do(b, ['have', z.q[0], 1])) } } return out.length ? out : null
+  }
+  /* what a block gets per second of all work in it: its own time and that of its materials */
+  gain(b, st, gear) { const r = b.a.kind === 'course' ? this.lap(st, b.c, gear) : this.at(this.ctx(st, b.a, b.c, gear), st); if (!r) return 0; let w = 1; for (const z of r.neg) { const i = r.it[z]; w -= r.iq[z] * Math.min(this.unit(i), this.mat[i] ? this.mat[i] * this.cg : BIG) } return w < 1e12 ? this.worth(b.a, r, b.u) / w : 0 }
   /* pieces for the fight of block j, one after the other, always the one that saves the most time: seconds saved in this and later fights of the same kind less the seconds to get it */
   arm(p, j) {
     const T = this.T, R = this.rng, g = p.genes, x = g[j], a = this.act(x.a), s = p.snap[j][1], lv = this.levels(s), at = T.styles[a.style].at, dur = i => p.snap[i + 1][0] - p.snap[i][0]; let D = 0; for (let i = j; i < g.length; i++) if (g[i].k === 'do') { const b = this.act(g[i].a); if (b.kind === 'combat' && T.styles[b.style].at === at) D += dur(i) }
@@ -162,8 +184,8 @@ class Search extends Planner {
   /* one of the choices [seconds, choice], the better ones more often */
   lean(p, k, l) { const D = p.snap[k + 1][0] - p.snap[k][0], m = Math.min(...l.map(z => z[0])); return this.pick(l.map(z => [z[0] - m + 0.02 * D + 1, z[1]]))[1] }
   combos_(p, k) {
-    const x = p.genes[k], a = this.tier(p.snap[k][1], x.a), s = p.snap[k][1], D = p.snap[k + 1][0] - p.snap[k][0], cost = this.costs(p, k), price = this.worth_ ? new Map(this.worth_.xp.map(z => [z[0], z[2]])) : cost.xp, gr = x.a === 'AGI' ? [] : this.gearFor(s, a, 0, x.u), l = []; let v0 = 0
-    a.combos.forEach((c, n) => { const r = this.at(this.ctx(s, a, n, gr), s), v = this.worth(a, r, x.u); if (!n) v0 = v; if (!(v > 0) || !(v0 > 0)) return; let w = 1; for (const z of r.neg) w += -r.iq[z] * this.price_(p, cost, r.it[z], -r.iq[z] * D); for (const [q, y] of r.xp2) w -= y * (price.get(q) || 0); const lv = Math.max(0, ...c.tabs.map(z => this.X(z[2]))) - s.xp[this.SUM], t = D * v0 / v * w + this.ulock(s, c.reqs) + (lv > 0 ? 0.5 * lv * (price.get(this.SUM) || 0) : 0); if (t < 1e16) l.push([t, n]) }); return l
+    const x = p.genes[k], s = p.snap[k][1], a = x.a === 'AGI' ? this.course : this.tier(s, x.a), D = p.snap[k + 1][0] - p.snap[k][0], l = []; if (x.a === 'AGI' && !this.lap(s)) return l; const cost = this.costs(p, k), price = this.worth_ ? new Map(this.worth_.xp.map(z => [z[0], z[2]])) : cost.xp, gr = this.gearFor(s, a, 0, x.u); let v0 = 0
+    a.combos.forEach((c, n) => { const r = this.rec(s, a, n, gr), v = this.worth(a, r, x.u); if (!n) v0 = v; if (!(v > 0) || !(v0 > 0)) return; let w = 1; for (const z of r.neg) w += -r.iq[z] * this.price_(p, cost, r.it[z], -r.iq[z] * D); for (const [q, y] of r.xp2) w -= y * (price.get(q) || 0); const lv = Math.max(0, ...c.tabs.map(z => this.X(z[2]))) - s.xp[this.SUM], t = D * v0 / v * w + this.ulock(s, c.reqs) + (lv > 0 ? 0.5 * lv * (price.get(this.SUM) || 0) : 0); if (t < 1e16) l.push([t, n]) }); return l
   }
   /* familiars, or aurora and curse, or a consumable, for the fight of block j: like combo, by what the whole block costs with each choice. [familiars, aurora, curse, consumable] */
   extras(p, j) { const l = this.extras_(p, j); return l.length ? this.lean(p, j, l) : null }
@@ -182,7 +204,7 @@ class Search extends Planner {
   }
   /* block k with what comes out best by the estimate, tried on the whole plan one after the other; then the same for all blocks like it. null = nothing better */
   tune(p, k, found = () => 0) {
-    const g = p.genes[k]; if (g.k !== 'do' || g.a === 'AGI') return null; const fight = this.act(g.a).kind === 'combat'; if (!fight && !(this.act(g.a).combos?.length > 1)) return null
+    const g = p.genes[k]; if (g.k !== 'do') return null; const fight = this.act(g.a).kind === 'combat'; if (!fight && !(this.act(g.a).combos?.length > 1)) return null
     const v = this.vars[g.c || 0], l = (fight ? this.extras_(p, k, true).map(([t, z]) => [t, this.variant(v.pr, v.pot, v.task, ...z)]) : this.combos_(p, k)).sort((a, b) => a[0] - b[0]), now = l.find(z => z[1] === (g.c || 0))
     const put = (q, i, c) => { const w = this.clone(q); w.genes[i] = { ...w.genes[i], c }; return this.repair(w, q.T - 1, i, 15) && this.score(w) < this.score(q) ? (found(q.genes, w.genes), w) : null }
     for (const [t, c] of l.slice(0, 4)) {
@@ -210,7 +232,8 @@ class Search extends Planner {
   }
   /* many different starts, short annealing, the better half goes on with twice the time (successive halving) */
   race(secs, tries = 400, max = 24) {
-    const t0 = Date.now(), L = []; while (L.length < max && (Date.now() - t0 < secs * 200 || Date.now() - t0 < secs * (L.length ? 600 : 850) && L.length < 2)) { const p = this.plan(); this.temp = [4, 2, 8][L.length % 3]; if (this.repair(p, L.length > 3 ? 4 * Math.min(...L.map(q => q.T)) : Infinity, 0, tries)) L.push(p); else { this.why = p.why; if (!L.length) tries = Math.min(3000, tries * 1.5) } }      // long chains need more repairs this.temp = 4; if (!L.length) return null
+    const t0 = Date.now(), L = []; while (L.length < max && (Date.now() - t0 < secs * 200 || Date.now() - t0 < secs * (L.length ? 600 : 850) && L.length < 2)) { const p = this.plan(); this.temp = [4, 2, 8][L.length % 3]; if (this.repair(p, L.length > 3 ? 4 * Math.min(...L.map(q => q.T)) : Infinity, 0, tries)) L.push(p); else { this.why = p.why; if (!L.length) tries = Math.min(3000, tries * 1.5) } }      // long chains need more repairs
+    this.temp = 4; if (!L.length) return null
     let l = L; const rounds = Math.max(1, Math.ceil(Math.log2(l.length)) + 1), rest = secs - (Date.now() - t0) / 1000, each = Math.max(0.5, rest) / rounds
     for (let r = 0; r < rounds; r++) { l = l.map(p => this.anneal(p, each / l.length, r === rounds - 1 ? 0.02 : 0.04)).sort((a, b) => this.score(a) - this.score(b)); if (l.length > 1) l = l.slice(0, Math.ceil(l.length / 2)) }
     return l[0]

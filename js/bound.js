@@ -4,11 +4,22 @@
    (all bonuses at once, exclusive slots counted once): least time, most XP/GP/items, least material. A real plan is therefore always a
    feasible point with at most its own time, and the optimum of the program is a proven lower bound.
    node bound.js <goal> writes the program as JSON; engine/lp_bound.py solves it with HiGHS. */
-const { Core, BIG, SUMXP } = require('./core.js')
+const { Core, BIG, SUMXP, link } = require('./core.js')
 const LOW = new Set(['skillInterval', 'flatSkillInterval', 'miningNodeRespawnInterval', 'smithingCoalCost', 'flatSmithingCoalCost', 'flatSummoningShardCost', 'flatTier1SummoningShardCost', 'flatTier2SummoningShardCost', 'flatTier3SummoningShardCost', 'thievingStunInterval', 'flatCraftingDragonhideCost'])   // less is better
 const SWITCH = ['perfectCookChance', 'cannotFishJunk', 'fishingSpecialChance', 'bonusFishingSpecialChance', 'thievingAutoSellPrice', 'summoningSynergy_Ent_Leprechaun', 'summoningSynergy_Octopus_Leprechaun', 'woodcuttingJewelryChance']                                    // good for one thing, bad for another: both ways are looked at
 const uses = t => t[1] + (t[4] || 0) + (t[5] || 0) > 0, NCX = 1.2          // tablets an action uses up; most a gear can add to XP outside combat
+/* the actions as the bounds see them: a second tree at the same time counts as cutting one tree in half the time (whatever two trees are cut together, each of them gets half of the time), burning logs always has the best
+   bonfire of the level, for nothing, and every obstacle has the potions and the equipment of the course */
+const plain = T => {
+  if (!T.ext) return T; if (T.plain) return T.plain; const g = T.multi, trees = [...new Set(T.acts.filter(a => a.pair).flatMap(a => a.pair))], acts = T.acts.filter(a => !a.pair).map(a => a.kind === 'agility' ? { ...a, gear: T.agigear } : a.combos && a.combos.some(c => c.bf) ? { ...a, combos: a.combos.filter(c => !c.bf) } : a)
+  for (const n of trees) { const a = T.acts[n]; acts.push({ ...a, key: a.key + '*2', half: 1, reqs: [...a.reqs, [4, g, 1]] }) } const P = Object.create(T, { acts: { value: acts, enumerable: true, writable: true } }); Object.defineProperty(T, 'plain', { value: P, enumerable: false }); return P
+}
 class Bound extends Core {
+  constructor(T, ...a) { super(link(T), ...a); this.T = plain(this.T) }
+  rates(a, c, gear, own, ml, ps, lvl, ...z) {
+    const r = super.rates(a, c, gear, own, ml, ps, lvl, ...z); if (!r) return r; if (a.bf !== undefined && a.kind !== 'agility') { let b = 0; for (const l of this.T.bonfire) if (l[1] <= Math.max(lvl || 1, a.level)) b = Math.max(b, l[3]); r.xp *= 1 + b / 100 }
+    if (a.half) { for (const k of ['aps', 'xp', 'gp', 'mk']) r[k] *= 2; r.xp2 = r.xp2.map(([k, x]) => [k, 2 * x]); r.marks = r.marks.map(([k, x]) => [k, 2 * x]); for (let n = 0; n < r.n; n++) r.iq[n] *= 2 } return r
+  }
   em(e, at) { const l = super.em(e, at); return l.some(z => z[0].startsWith('ramp')) ? (e.full ||= {})[at] ||= l.map(([k, x]) => k === 'rampAcc' ? ['accuracyRating', 5 * x] : k === 'rampHit' ? ['maxHit', 5 * x] : k === 'rampEva' ? ['evasion', 5 * x] : [k, x]) : l }      // what grows during a fight counts in full
   /* best value of every modifier an action can have; L = highest own level (requirements above it are out) */
   most(a, L, ml = 99) {
@@ -367,7 +378,7 @@ Bound.prototype.pace = function (sid, lv, w, l, M) {
 }
 const r50_ = x => Math.max(250, Math.round(x / 50) * 50)
 Bound.prototype.specMost = function (w, iv) { return w.spMost ??= Math.max(1, this.specWorth(w.spec, iv)) * 1.1 }
-const BV = 5      // number of the bounds: raise it when older ones may be wrong, they are then thrown away
+const BV = 7      // number of the bounds: raise it when older ones may be wrong, they are then thrown away
 module.exports = { Bound, LP, BV }
 if (require.main === module) {
   const fs = require('fs'), path = require('path'), T = JSON.parse(fs.readFileSync(__dirname + '/tables.json')); const g = process.argv[2], pl = JSON.parse(fs.readFileSync(path.join(__dirname, '../runs/plans', g + '.json'))), B = new Bound(T, T.goals[g]), at = +process.argv[4] || pl.seconds, P = B.program(T.goals[g], at, { log: 1, W: require('./early.js').reachable(T, T.goals[g], at) })      // at < plan: only what can exist by then. No solution within 'at' seconds proves that every plan takes longer
