@@ -26,8 +26,10 @@ const AIM = new Map(), aimed = g => {
   const q = P.plan(out), ok = P.repair(q, p.T * 1.01, 0, 60), r = ok ? q.genes.slice() : G.map(x => x.k === 'do' && x.u[0] === 'goal' ? { ...x, u: ['xp', ...P.goal.xp[0]] } : x); AIM.set(g, [d.seconds, r]); return r
 }
 const LUCK = {}
+/* seconds per experience of every skill in its own solved plan: what a block brings for the other skills of the goal counts that much when one skill after the other is searched (a fight for magic brings hitpoints too, a spell does not) */
+let WORTH = null; const worth = () => { if (WORTH) return WORTH; WORTH = {}; for (const g of stored()) { const x = T.goals[g].xp; if (x.length === 1 && x[0][1] > 1e7 && !T.goals[g].mxp.length && !T.goals[g].items.length) { const d = load(g); if (d) WORTH[T.skills[x[0][0]]] = d.seconds / x[0][1] } } return WORTH }
 class Solver {
-  constructor(g, seed = 1, root = null) { this.g = g; this.goal = RG.goalOf(T, g); this.P = new Search(T, this.goal, seed, root); this.R = this.P.rng; this.C = new Chain(T, this.goal, seed); this.C.S = this.P; this.seed = seed; this.S = skillsOf(g) }
+  constructor(g, seed = 1, root = null) { this.g = g; this.goal = RG.goalOf(T, g); this.P = new Search(T, this.goal, seed, root); this.R = this.P.rng; this.C = new Chain(T, this.goal, seed); this.C.S = this.P; this.seed = seed; this.S = skillsOf(g); this.C.prices = worth() }
   play(genes, fixes = 1500, limit = Infinity) { const p = this.P.plan(genes); return this.P.repair(p, limit, 0, fixes) ? p : null }
   read(g) { const d = load(g); if (!d) return null; try { return d.genes.map(x => C.from(x)) } catch { return null } }
   clean(p, n = 4) { for (let k = 0; k < n; k++) { const l = this.P.clean(p); if (l.length >= p.genes.length) break; const q = this.play(l, 60); if (!q || q.T > p.T) break; p = q } return p }
