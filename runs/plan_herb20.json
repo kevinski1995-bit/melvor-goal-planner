@@ -1,0 +1,2574 @@
+{
+ "goal": "herb20",
+ "start": "new game (model.State())",
+ "seconds": 35177.70882180755,
+ "proven_bound_s": 2176.6517799026665,
+ "proven_gap": 15.161385641290128,
+ "eps": 0.05,
+ "rules": {
+  "settings": {},
+  "keep_one_of": [
+   "melvorD:Adamant_2H_Sword",
+   "melvorD:Adamant_Arrows",
+   "melvorD:Adamant_Battleaxe",
+   "melvorD:Adamant_Boots",
+   "melvorD:Adamant_Boots_T_G",
+   "melvorD:Adamant_Boots_T_S",
+   "melvorD:Adamant_Dagger",
+   "melvorD:Adamant_Gloves",
+   "melvorD:Adamant_Helmet",
+   "melvorD:Adamant_Helmet_T_G",
+   "melvorD:Adamant_Helmet_T_S",
+   "melvorD:Adamant_Platebody",
+   "melvorD:Adamant_Platebody_T_G",
+   "melvorD:Adamant_Platebody_T_S",
+   "melvorD:Adamant_Platelegs",
+   "melvorD:Adamant_Platelegs_T_G",
+   "melvorD:Adamant_Platelegs_T_S",
+   "melvorD:Adamant_Scimitar",
+   "melvorD:Adamant_Shield",
+   "melvorD:Adamant_Shield_T_G",
+   "melvorD:Adamant_Shield_T_S",
+   "melvorD:Adamant_Sword",
+   "melvorD:Adamant_Throwing_Knife",
+   "melvorD:Air_Battlestaff",
+   "melvorD:Almighty_Ring",
+   "melvorD:Amulet_Of_Burning_Leech",
+   "melvorD:Amulet_Of_Poison_Leech",
+   "melvorD:Amulet_of_Accuracy",
+   "melvorD:Amulet_of_Calculated_Promotion",
+   "melvorD:Amulet_of_Defence",
+   "melvorD:Amulet_of_Fishing",
+   "melvorD:Amulet_of_Fury",
+   "melvorD:Amulet_of_Glory",
+   "melvorD:Amulet_of_Looting",
+   "melvorD:Amulet_of_Magic",
+   "melvorD:Amulet_of_Ranged",
+   "melvorD:Amulet_of_Strength",
+   "melvorD:Amulet_of_Torture",
+   "melvorD:Ancient_Helmet",
+   "melvorD:Ancient_Helmet_T_G",
+   "melvorD:Ancient_Helmet_T_S",
+   "melvorD:Ancient_Longbow",
+   "melvorD:Ancient_Platebody",
+   "melvorD:Ancient_Platebody_T_G",
+   "melvorD:Ancient_Platebody_T_S",
+   "melvorD:Ancient_Platelegs",
+   "melvorD:Ancient_Platelegs_T_G",
+   "melvorD:Ancient_Platelegs_T_S",
+   "melvorD:Ancient_Ring_Of_Mastery",
+   "melvorD:Ancient_Ring_Of_Skills",
+   "melvorD:Ancient_Shield",
+   "melvorD:Ancient_Shield_T_G",
+   "melvorD:Ancient_Shield_T_S",
+   "melvorD:Ancient_Sword",
+   "melvorD:Ancient_Wizard_Boots",
+   "melvorD:Ancient_Wizard_Bottoms",
+   "melvorD:Ancient_Wizard_Hat",
+   "melvorD:Ancient_Wizard_Robes",
+   "melvorD:Aorpheats_Signet_Ring",
+   "melvorD:Attack_Skillcape",
+   "melvorD:Barbarian_Gloves",
+   "melvorD:Black_2H_Sword",
+   "melvorD:Black_Battleaxe",
+   "melvorD:Black_Boots",
+   "melvorD:Black_Boots_T_G",
+   "melvorD:Black_Boots_T_S",
+   "melvorD:Black_Dagger",
+   "melvorD:Black_Dhide_Body",
+   "melvorD:Black_Dhide_Body_U",
+   "melvorD:Black_Dhide_Chaps",
+   "melvorD:Black_Dhide_Chaps_U",
+   "melvorD:Black_Dhide_Vambraces",
+   "melvorD:Black_Dhide_Vambraces_U",
+   "melvorD:Black_Helmet",
+   "melvorD:Black_Helmet_T_G",
+   "melvorD:Black_Helmet_T_S",
+   "melvorD:Black_Platebody",
+   "melvorD:Black_Platebody_T_G",
+   "melvorD:Black_Platebody_T_S",
+   "melvorD:Black_Platelegs",
+   "melvorD:Black_Platelegs_T_G",
+   "melvorD:Black_Platelegs_T_S",
+   "melvorD:Black_Scimitar",
+   "melvorD:Black_Shield",
+   "melvorD:Black_Shield_T_G",
+   "melvorD:Black_Shield_T_S",
+   "melvorD:Black_Sword",
+   "melvorD:Black_Wizard_Boots",
+   "melvorD:Black_Wizard_Bottoms",
+   "melvorD:Black_Wizard_Hat",
+   "melvorD:Black_Wizard_Robes",
+   "melvorD:Bloodthirst_Amulet",
+   "melvorD:Blue_Dhide_Body",
+   "melvorD:Blue_Dhide_Body_U",
+   "melvorD:Blue_Dhide_Chaps",
+   "melvorD:Blue_Dhide_Chaps_U",
+   "melvorD:Blue_Dhide_Vambraces",
+   "melvorD:Blue_Dhide_Vambraces_U",
+   "melvorD:Blue_Wizard_Boots",
+   "melvorD:Blue_Wizard_Bottoms",
+   "melvorD:Blue_Wizard_Hat",
+   "melvorD:Blue_Wizard_Robes",
+   "melvorD:Bobs_Rake",
+   "melvorD:Bone_Necklace",
+   "melvorD:Book_of_Eli",
+   "melvorD:Bronze_2H_Sword",
+   "melvorD:Bronze_Arrows",
+   "melvorD:Bronze_Battleaxe",
+   "melvorD:Bronze_Boots",
+   "melvorD:Bronze_Boots_T_G",
+   "melvorD:Bronze_Boots_T_S",
+   "melvorD:Bronze_Dagger",
+   "melvorD:Bronze_Gloves",
+   "melvorD:Bronze_Helmet",
+   "melvorD:Bronze_Helmet_T_G",
+   "melvorD:Bronze_Helmet_T_S",
+   "melvorD:Bronze_Platebody",
+   "melvorD:Bronze_Platebody_T_G",
+   "melvorD:Bronze_Platebody_T_S",
+   "melvorD:Bronze_Platelegs",
+   "melvorD:Bronze_Platelegs_T_G",
+   "melvorD:Bronze_Platelegs_T_S",
+   "melvorD:Bronze_Scimitar",
+   "melvorD:Bronze_Shield",
+   "melvorD:Bronze_Shield_T_G",
+   "melvorD:Bronze_Shield_T_S",
+   "melvorD:Bronze_Sword",
+   "melvorD:Bronze_Throwing_Knife",
+   "melvorD:Burning_Amulet_of_Ash",
+   "melvorD:Burning_Amulet_of_Gold",
+   "melvorD:Burning_Amulet_of_Stardust",
+   "melvorD:Burning_Amulet_of_XP",
+   "melvorD:Cape_Of_Prat",
+   "melvorD:Christmas_Coal",
+   "melvorD:Circlet_of_Rhaelyx",
+   "melvorD:Clue_Chasers_Insignia",
+   "melvorD:Cooking_Skillcape",
+   "melvorD:Crown_of_Rhaelyx",
+   "melvorD:DEBUG_ITEM",
+   "melvorD:DEBUG_STICK",
+   "melvorD:Defence_Skillcape",
+   "melvorD:Dragon_2H_Sword",
+   "melvorD:Dragon_Arrows",
+   "melvorD:Dragon_Battleaxe",
+   "melvorD:Dragon_Boots",
+   "melvorD:Dragon_Boots_T_G",
+   "melvorD:Dragon_Boots_T_S",
+   "melvorD:Dragon_Dagger",
+   "melvorD:Dragon_Gloves",
+   "melvorD:Dragon_Helmet",
+   "melvorD:Dragon_Helmet_T_G",
+   "melvorD:Dragon_Helmet_T_S",
+   "melvorD:Dragon_Platebody",
+   "melvorD:Dragon_Platebody_T_G",
+   "melvorD:Dragon_Platebody_T_S",
+   "melvorD:Dragon_Platelegs",
+   "melvorD:Dragon_Platelegs_T_G",
+   "melvorD:Dragon_Platelegs_T_S",
+   "melvorD:Dragon_Scimitar",
+   "melvorD:Dragon_Shield",
+   "melvorD:Dragon_Shield_T_G",
+   "melvorD:Dragon_Shield_T_S",
+   "melvorD:Dragon_Sword",
+   "melvorD:Dragon_Throwing_Knife",
+   "melvorD:Dragonfire_Shield",
+   "melvorD:Earth_Battlestaff",
+   "melvorD:Elerine_Longbow",
+   "melvorD:Elerine_Spear",
+   "melvorD:Elite_Amulet_of_Accuracy",
+   "melvorD:Elite_Amulet_of_Defence",
+   "melvorD:Elite_Amulet_of_Glory",
+   "melvorD:Elite_Amulet_of_Magic",
+   "melvorD:Elite_Amulet_of_Ranged",
+   "melvorD:Elite_Amulet_of_Strength",
+   "melvorD:Enchanted_Cape",
+   "melvorD:Enchanted_Shield",
+   "melvorD:Farming_Skillcape",
+   "melvorD:Fire_Battlestaff",
+   "melvorD:Fire_Cape",
+   "melvorD:Firemaking_Skillcape",
+   "melvorD:Fishing_Skillcape",
+   "melvorD:Fury_of_the_Elemental_Zodiac",
+   "melvorD:Gold_Topaz_Ring",
+   "melvorD:Green_Dhide_Body",
+   "melvorD:Green_Dhide_Body_U",
+   "melvorD:Green_Dhide_Chaps",
+   "melvorD:Green_Dhide_Chaps_U",
+   "melvorD:Green_Dhide_Vambraces",
+   "melvorD:Green_Dhide_Vambraces_U",
+   "melvorD:Green_Wizard_Boots",
+   "melvorD:Green_Wizard_Bottoms",
+   "melvorD:Green_Wizard_Hat",
+   "melvorD:Green_Wizard_Robes",
+   "melvorD:Heavy_Gloves",
+   "melvorD:Hitpoints_Skillcape",
+   "melvorD:Ice_2h_Sword",
+   "melvorD:Ice_Arrows",
+   "melvorD:Ice_Battleaxe",
+   "melvorD:Ice_Boots",
+   "melvorD:Ice_Dagger",
+   "melvorD:Ice_Helmet",
+   "melvorD:Ice_Longbow",
+   "melvorD:Ice_Platebody",
+   "melvorD:Ice_Platelegs",
+   "melvorD:Ice_Shield",
+   "melvorD:Ice_Shortbow",
+   "melvorD:Ice_Sword",
+   "melvorD:Iron_2H_Sword",
+   "melvorD:Iron_Arrows",
+   "melvorD:Iron_Battleaxe",
+   "melvorD:Iron_Boots",
+   "melvorD:Iron_Boots_T_G",
+   "melvorD:Iron_Boots_T_S",
+   "melvorD:Iron_Dagger",
+   "melvorD:Iron_Gloves",
+   "melvorD:Iron_Helmet",
+   "melvorD:Iron_Helmet_T_G",
+   "melvorD:Iron_Helmet_T_S",
+   "melvorD:Iron_Platebody",
+   "melvorD:Iron_Platebody_T_G",
+   "melvorD:Iron_Platebody_T_S",
+   "melvorD:Iron_Platelegs",
+   "melvorD:Iron_Platelegs_T_G",
+   "melvorD:Iron_Platelegs_T_S",
+   "melvorD:Iron_Scimitar",
+   "melvorD:Iron_Shield",
+   "melvorD:Iron_Shield_T_G",
+   "melvorD:Iron_Shield_T_S",
+   "melvorD:Iron_Sword",
+   "melvorD:Iron_Throwing_Knife",
+   "melvorD:Jewel_of_Rhaelyx",
+   "melvorD:Leather_Boots",
+   "melvorD:Leather_Chaps",
+   "melvorD:Leather_Cowl",
+   "melvorD:Leather_Vambraces",
+   "melvorD:Magic_Crit_Amulet",
+   "melvorD:Magic_Longbow",
+   "melvorD:Magic_Shortbow",
+   "melvorD:Magic_Wand_Basic",
+   "melvorD:Magic_Wand_Elite",
+   "melvorD:Magic_Wand_Powerful",
+   "melvorD:Maple_Longbow",
+   "melvorD:Maple_Shortbow",
+   "melvorD:Melee_Crit_Amulet",
+   "melvorD:Message_In_A_Bottle",
+   "melvorD:Mining_Skillcape",
+   "melvorD:Mithril_2H_Sword",
+   "melvorD:Mithril_Arrows",
+   "melvorD:Mithril_Battleaxe",
+   "melvorD:Mithril_Boots",
+   "melvorD:Mithril_Boots_T_G",
+   "melvorD:Mithril_Boots_T_S",
+   "melvorD:Mithril_Dagger",
+   "melvorD:Mithril_Gloves",
+   "melvorD:Mithril_Helmet",
+   "melvorD:Mithril_Helmet_T_G",
+   "melvorD:Mithril_Helmet_T_S",
+   "melvorD:Mithril_Platebody",
+   "melvorD:Mithril_Platebody_T_G",
+   "melvorD:Mithril_Platebody_T_S",
+   "melvorD:Mithril_Platelegs",
+   "melvorD:Mithril_Platelegs_T_G",
+   "melvorD:Mithril_Platelegs_T_S",
+   "melvorD:Mithril_Scimitar",
+   "melvorD:Mithril_Shield",
+   "melvorD:Mithril_Shield_T_G",
+   "melvorD:Mithril_Shield_T_S",
+   "melvorD:Mithril_Sword",
+   "melvorD:Mithril_Throwing_Knife",
+   "melvorD:Mysterious_Stone",
+   "melvorD:Mystic_Air_Staff",
+   "melvorD:Normal_Shortbow",
+   "melvorD:Oak_Shortbow",
+   "melvorD:Pirates_Lost_Ring",
+   "melvorD:Purple_Party_Hat",
+   "melvorD:Ranger_Boots",
+   "melvorD:Rangers_Hat",
+   "melvorD:Red_Dhide_Body",
+   "melvorD:Red_Dhide_Body_U",
+   "melvorD:Red_Dhide_Chaps",
+   "melvorD:Red_Dhide_Chaps_U",
+   "melvorD:Red_Dhide_Vambraces",
+   "melvorD:Red_Dhide_Vambraces_U",
+   "melvorD:Red_Party_Hat",
+   "melvorD:Red_Wizard_Boots",
+   "melvorD:Red_Wizard_Bottoms",
+   "melvorD:Red_Wizard_Hat",
+   "melvorD:Red_Wizard_Robes",
+   "melvorD:Redwood_Longbow",
+   "melvorD:Ring_Of_Balance",
+   "melvorD:Rune_2H_Sword",
+   "melvorD:Rune_Arrows",
+   "melvorD:Rune_Battleaxe",
+   "melvorD:Rune_Boots",
+   "melvorD:Rune_Boots_T_G",
+   "melvorD:Rune_Boots_T_S",
+   "melvorD:Rune_Dagger",
+   "melvorD:Rune_Gloves",
+   "melvorD:Rune_Helmet",
+   "melvorD:Rune_Helmet_T_G",
+   "melvorD:Rune_Helmet_T_S",
+   "melvorD:Rune_Platebody",
+   "melvorD:Rune_Platebody_T_G",
+   "melvorD:Rune_Platebody_T_S",
+   "melvorD:Rune_Platelegs",
+   "melvorD:Rune_Platelegs_T_G",
+   "melvorD:Rune_Platelegs_T_S",
+   "melvorD:Rune_Scimitar",
+   "melvorD:Rune_Shield",
+   "melvorD:Rune_Shield_T_G",
+   "melvorD:Rune_Shield_T_S",
+   "melvorD:Rune_Sword",
+   "melvorD:Rune_Throwing_Knife",
+   "melvorD:Slingshot",
+   "melvorD:Smithing_Skillcape",
+   "melvorD:Steel_2H_Sword",
+   "melvorD:Steel_Arrows",
+   "melvorD:Steel_Battleaxe",
+   "melvorD:Steel_Boots",
+   "melvorD:Steel_Boots_T_G",
+   "melvorD:Steel_Boots_T_S",
+   "melvorD:Steel_Dagger",
+   "melvorD:Steel_Gloves",
+   "melvorD:Steel_Helmet",
+   "melvorD:Steel_Helmet_T_G",
+   "melvorD:Steel_Helmet_T_S",
+   "melvorD:Steel_Platebody",
+   "melvorD:Steel_Platebody_T_G",
+   "melvorD:Steel_Platebody_T_S",
+   "melvorD:Steel_Platelegs",
+   "melvorD:Steel_Platelegs_T_G",
+   "melvorD:Steel_Platelegs_T_S",
+   "melvorD:Steel_Scimitar",
+   "melvorD:Steel_Shield",
+   "melvorD:Steel_Shield_T_G",
+   "melvorD:Steel_Shield_T_S",
+   "melvorD:Steel_Sword",
+   "melvorD:Steel_Throwing_Knife",
+   "melvorD:Strength_Skillcape",
+   "melvorD:Sunset_Rapier",
+   "melvorD:Ultimate_Speed_Boots",
+   "melvorD:Warding_Shield",
+   "melvorD:Water_Battlestaff",
+   "melvorD:Woodcutting_Skillcape",
+   "melvorD:Yellow_Party_Hat",
+   "melvorD:Yew_Shortbow",
+   "melvorF:Absorbing_Shield",
+   "melvorF:Adamant_Crossbow",
+   "melvorF:Adamant_Javelin",
+   "melvorF:Aeris_God_Boots",
+   "melvorF:Aeris_God_Gloves",
+   "melvorF:Aeris_God_Helmet",
+   "melvorF:Aeris_God_Platebody",
+   "melvorF:Aeris_God_Platelegs",
+   "melvorF:Aeris_Godsword",
+   "melvorF:Agility_Skillcape",
+   "melvorF:Air_Acolyte_Wizard_Boots",
+   "melvorF:Air_Acolyte_Wizard_Bottoms",
+   "melvorF:Air_Acolyte_Wizard_Hat",
+   "melvorF:Air_Acolyte_Wizard_Robes",
+   "melvorF:Air_Adept_Wizard_Boots",
+   "melvorF:Air_Adept_Wizard_Bottoms",
+   "melvorF:Air_Adept_Wizard_Hat",
+   "melvorF:Air_Adept_Wizard_Robes",
+   "melvorF:Air_Expert_Wizard_Boots",
+   "melvorF:Air_Expert_Wizard_Bottoms",
+   "melvorF:Air_Expert_Wizard_Hat",
+   "melvorF:Air_Expert_Wizard_Robes",
+   "melvorF:Air_Imbued_Wand",
+   "melvorF:Almighty_Lute",
+   "melvorF:Amulet_Of_Incantation",
+   "melvorF:Ancient_2H_Sword",
+   "melvorF:Ancient_Arrow",
+   "melvorF:Ancient_Claw",
+   "melvorF:Ancient_Crossbow",
+   "melvorF:Ancient_Dhide_Body",
+   "melvorF:Ancient_Dhide_Body_U",
+   "melvorF:Ancient_Dhide_Chaps",
+   "melvorF:Ancient_Dhide_Chaps_U",
+   "melvorF:Ancient_Dhide_Shield",
+   "melvorF:Ancient_Dhide_Shield_U",
+   "melvorF:Ancient_Dhide_Vambraces",
+   "melvorF:Ancient_Dhide_Vambraces_U",
+   "melvorF:Ancient_Javelin",
+   "melvorF:Ancient_Throwing_Knife",
+   "melvorF:Astrology_Skillcape",
+   "melvorF:Big_Ron",
+   "melvorF:Black_Dhide_Shield",
+   "melvorF:Black_Dhide_Shield_U",
+   "melvorF:Blacksmiths_Boots",
+   "melvorF:Blacksmiths_Hat",
+   "melvorF:Blue_Dhide_Shield",
+   "melvorF:Blue_Dhide_Shield_U",
+   "melvorF:Bobs_Gloves",
+   "melvorF:Book_Of_Scholars",
+   "melvorF:Book_of_Occults",
+   "melvorF:Boots_Of_Stealth",
+   "melvorF:Bronze_Crossbow",
+   "melvorF:Bronze_Javelin",
+   "melvorF:Burning_Madness_Gloves",
+   "melvorF:Burning_Madness_Ring",
+   "melvorF:Burning_Mans_Boots",
+   "melvorF:Burning_Mans_Hat",
+   "melvorF:Cape_of_Arrow_Preservation",
+   "melvorF:Cape_of_Completion",
+   "melvorF:Cave_Giant_Boots",
+   "melvorF:Chapeau_Noir",
+   "melvorF:Chefs_Hat",
+   "melvorF:Chefs_Spoon",
+   "melvorF:Cloudburst_Staff",
+   "melvorF:Clown_Hat",
+   "melvorF:Confetti_Crossbow",
+   "melvorF:Crafters_Boots",
+   "melvorF:Crafters_Hat",
+   "melvorF:Crafting_Skillcape",
+   "melvorF:Darksteel_Dagger",
+   "melvorF:Deadeye_Amulet",
+   "melvorF:Deadeye_Ring",
+   "melvorF:Desert_Sabre",
+   "melvorF:Desert_Shortbow",
+   "melvorF:Desert_Wrappings",
+   "melvorF:Diamond_Bolts",
+   "melvorF:Dragon_Claw",
+   "melvorF:Dragon_Crossbow",
+   "melvorF:Dragon_Javelin",
+   "melvorF:Earth_Acolyte_Wizard_Boots",
+   "melvorF:Earth_Acolyte_Wizard_Bottoms",
+   "melvorF:Earth_Acolyte_Wizard_Hat",
+   "melvorF:Earth_Acolyte_Wizard_Robes",
+   "melvorF:Earth_Adept_Wizard_Boots",
+   "melvorF:Earth_Adept_Wizard_Bottoms",
+   "melvorF:Earth_Adept_Wizard_Hat",
+   "melvorF:Earth_Adept_Wizard_Robes",
+   "melvorF:Earth_Expert_Wizard_Boots",
+   "melvorF:Earth_Expert_Wizard_Bottoms",
+   "melvorF:Earth_Expert_Wizard_Hat",
+   "melvorF:Earth_Expert_Wizard_Robes",
+   "melvorF:Earth_Imbued_Wand",
+   "melvorF:Earth_Layered_Shield",
+   "melvorF:Elementalist_Gloves",
+   "melvorF:Emerald_Bolts",
+   "melvorF:Fighter_Ring",
+   "melvorF:Fine_Coinpurse",
+   "melvorF:Fire_Acolyte_Wizard_Boots",
+   "melvorF:Fire_Acolyte_Wizard_Bottoms",
+   "melvorF:Fire_Acolyte_Wizard_Hat",
+   "melvorF:Fire_Acolyte_Wizard_Robes",
+   "melvorF:Fire_Adept_Wizard_Boots",
+   "melvorF:Fire_Adept_Wizard_Bottoms",
+   "melvorF:Fire_Adept_Wizard_Hat",
+   "melvorF:Fire_Adept_Wizard_Robes",
+   "melvorF:Fire_Expert_Wizard_Boots",
+   "melvorF:Fire_Expert_Wizard_Bottoms",
+   "melvorF:Fire_Expert_Wizard_Hat",
+   "melvorF:Fire_Expert_Wizard_Robes",
+   "melvorF:Fire_Imbued_Wand",
+   "melvorF:Fishermans_Boots",
+   "melvorF:Fishermans_Hat",
+   "melvorF:Fletchers_Boots",
+   "melvorF:Fletchers_Hat",
+   "melvorF:Fletching_Skillcape",
+   "melvorF:Glacia_God_Boots",
+   "melvorF:Glacia_God_Gloves",
+   "melvorF:Glacia_God_Helmet",
+   "melvorF:Glacia_God_Platebody",
+   "melvorF:Glacia_God_Platelegs",
+   "melvorF:Glacia_Godsword",
+   "melvorF:Gloves_of_Silence",
+   "melvorF:Golbin_Mask",
+   "melvorF:Gold_Crested_Shield",
+   "melvorF:Gold_Diamond_Necklace",
+   "melvorF:Gold_Diamond_Ring",
+   "melvorF:Gold_Emerald_Necklace",
+   "melvorF:Gold_Emerald_Ring",
+   "melvorF:Gold_Ruby_Necklace",
+   "melvorF:Gold_Ruby_Ring",
+   "melvorF:Gold_Sapphire_Necklace",
+   "melvorF:Gold_Sapphire_Ring",
+   "melvorF:Gold_Topaz_Necklace",
+   "melvorF:Green_Dhide_Shield",
+   "melvorF:Green_Dhide_Shield_U",
+   "melvorF:Green_Party_Hat",
+   "melvorF:Guardian_Amulet",
+   "melvorF:Guardian_Ring",
+   "melvorF:Hard_Leather_Body",
+   "melvorF:Hard_Leather_Boots",
+   "melvorF:Hard_Leather_Chaps",
+   "melvorF:Hard_Leather_Cowl",
+   "melvorF:Hard_Leather_Gloves",
+   "melvorF:Hard_Leather_Vambraces",
+   "melvorF:Herblore_Skillcape",
+   "melvorF:Hunters_Hat",
+   "melvorF:Hunters_Ring",
+   "melvorF:Infernal_Cape",
+   "melvorF:Infernal_Claw",
+   "melvorF:Iron_Crossbow",
+   "melvorF:Iron_Javelin",
+   "melvorF:Jadestone_Bolts",
+   "melvorF:Jesters_Hat",
+   "melvorF:Jeweled_Necklace",
+   "melvorF:Knights_Cape",
+   "melvorF:Knights_Defender",
+   "melvorF:Leather_Body",
+   "melvorF:Leather_Gloves",
+   "melvorF:Lumberjacks_Top",
+   "melvorF:Magic_Skillcape",
+   "melvorF:Max_Skillcape",
+   "melvorF:Merchants_Permit",
+   "melvorF:Miners_Boots",
+   "melvorF:Miners_Hat",
+   "melvorF:Miners_Helmet",
+   "melvorF:Miolite_Boots",
+   "melvorF:Miolite_Helmet",
+   "melvorF:Miolite_Platebody",
+   "melvorF:Miolite_Platelegs",
+   "melvorF:Miolite_Sceptre",
+   "melvorF:Miolite_Shield",
+   "melvorF:Mirror_Shield",
+   "melvorF:Mithril_Crossbow",
+   "melvorF:Mithril_Javelin",
+   "melvorF:Mystic_Earth_Staff",
+   "melvorF:Mystic_Fire_Staff",
+   "melvorF:Mystic_Water_Staff",
+   "melvorF:Natures_Blessing_Ring",
+   "melvorF:Natures_Call_Staff",
+   "melvorF:Natures_Wrath_Staff",
+   "melvorF:Necromancer_Boots",
+   "melvorF:Necromancer_Hat",
+   "melvorF:Normal_Longbow",
+   "melvorF:Oak_Longbow",
+   "melvorF:Ocean_Song",
+   "melvorF:Paladin_Gloves",
+   "melvorF:Performance_Enhancing_Boots",
+   "melvorF:Performance_Enhancing_Hat",
+   "melvorF:Pirate_Captain_Hat",
+   "melvorF:Poison_Virulence_Gloves",
+   "melvorF:Poison_Virulence_Ring",
+   "melvorF:Poisoned_Dagger",
+   "melvorF:Poisoned_Shortbow",
+   "melvorF:Potion_Makers_Boots",
+   "melvorF:Potion_Makers_Hat",
+   "melvorF:Prayer_Skillcape",
+   "melvorF:Priest_Hat",
+   "melvorF:Ragnar_God_Boots",
+   "melvorF:Ragnar_God_Gloves",
+   "melvorF:Ragnar_God_Helmet",
+   "melvorF:Ragnar_God_Platebody",
+   "melvorF:Ragnar_God_Platelegs",
+   "melvorF:Ragnar_Godsword",
+   "melvorF:Ranged_Skillcape",
+   "melvorF:Recoil_Shield",
+   "melvorF:Red_Dhide_Shield",
+   "melvorF:Red_Dhide_Shield_U",
+   "melvorF:Redwood_Shortbow",
+   "melvorF:Relentless_Fury_Gloves",
+   "melvorF:Relentless_Fury_Ring",
+   "melvorF:Ring_Of_Power",
+   "melvorF:Ring_Of_Wealth",
+   "melvorF:Ruby_Bolts",
+   "melvorF:Rune_Crossbow",
+   "melvorF:Rune_Javelin",
+   "melvorF:Runecrafters_Boots",
+   "melvorF:Runecrafters_Hat",
+   "melvorF:Runecrafting_Skillcape",
+   "melvorF:Sailors_Top",
+   "melvorF:Sand_Treaders",
+   "melvorF:Sanguine_Blade",
+   "melvorF:Sapphire_Bolts",
+   "melvorF:Scaled_Shield",
+   "melvorF:Shaman_Ring",
+   "melvorF:Shield_Of_Magic_Power",
+   "melvorF:Shield_Of_Melee_Power",
+   "melvorF:Shield_Of_Ranged_Power",
+   "melvorF:Shockwave",
+   "melvorF:Silver_Diamond_Ring",
+   "melvorF:Silver_Emerald_Necklace",
+   "melvorF:Silver_Emerald_Ring",
+   "melvorF:Silver_Ruby_Necklace",
+   "melvorF:Silver_Ruby_Ring",
+   "melvorF:Silver_Sapphire_Necklace",
+   "melvorF:Silver_Sapphire_Ring",
+   "melvorF:Silver_Topaz_Necklace",
+   "melvorF:Silver_Topaz_Ring",
+   "melvorF:Skillers_Boots",
+   "melvorF:Skillers_Hat",
+   "melvorF:Skull_Cape",
+   "melvorF:Slayer_Cowl_Basic",
+   "melvorF:Slayer_Cowl_Elite",
+   "melvorF:Slayer_Cowl_Master",
+   "melvorF:Slayer_Cowl_Strong",
+   "melvorF:Slayer_Crossbow",
+   "melvorF:Slayer_Helmet_Basic",
+   "melvorF:Slayer_Helmet_Elite",
+   "melvorF:Slayer_Helmet_Master",
+   "melvorF:Slayer_Helmet_Strong",
+   "melvorF:Slayer_Leather_Body_Basic",
+   "melvorF:Slayer_Leather_Body_Elite",
+   "melvorF:Slayer_Leather_Body_Master",
+   "melvorF:Slayer_Leather_Body_Strong",
+   "melvorF:Slayer_Platebody_Basic",
+   "melvorF:Slayer_Platebody_Elite",
+   "melvorF:Slayer_Platebody_Master",
+   "melvorF:Slayer_Platebody_Strong",
+   "melvorF:Slayer_Skillcape",
+   "melvorF:Slayer_Wizard_Hat_Basic",
+   "melvorF:Slayer_Wizard_Hat_Elite",
+   "melvorF:Slayer_Wizard_Hat_Master",
+   "melvorF:Slayer_Wizard_Hat_Strong",
+   "melvorF:Slayer_Wizard_Robes_Basic",
+   "melvorF:Slayer_Wizard_Robes_Elite",
+   "melvorF:Slayer_Wizard_Robes_Master",
+   "melvorF:Slayer_Wizard_Robes_Strong",
+   "melvorF:Spiked_Shell_Gloves",
+   "melvorF:Spiked_Shell_Ring",
+   "melvorF:Staff_of_Air",
+   "melvorF:Staff_of_Earth",
+   "melvorF:Staff_of_Fire",
+   "melvorF:Staff_of_Water",
+   "melvorF:Star_Gazing_Boots",
+   "melvorF:Star_Gazing_Hat",
+   "melvorF:Steel_Crossbow",
+   "melvorF:Steel_Javelin",
+   "melvorF:Stormsnap",
+   "melvorF:Summoning_Familiar_Centaur",
+   "melvorF:Summoning_Familiar_Cyclops",
+   "melvorF:Summoning_Familiar_Dragon",
+   "melvorF:Summoning_Familiar_Golbin_Thief",
+   "melvorF:Summoning_Familiar_Minotaur",
+   "melvorF:Summoning_Familiar_Occultist",
+   "melvorF:Summoning_Familiar_Unicorn",
+   "melvorF:Summoning_Familiar_Witch",
+   "melvorF:Summoning_Familiar_Wolf",
+   "melvorF:Summoning_Familiar_Yak",
+   "melvorF:Summoning_Skillcape",
+   "melvorF:Terran_God_Boots",
+   "melvorF:Terran_God_Gloves",
+   "melvorF:Terran_God_Helmet",
+   "melvorF:Terran_God_Platebody",
+   "melvorF:Terran_God_Platelegs",
+   "melvorF:Terran_Godsword",
+   "melvorF:Thievers_Cape",
+   "melvorF:Thieving_Skillcape",
+   "melvorF:Tidal_Edge",
+   "melvorF:Top_Hat",
+   "melvorF:Topaz_Bolts",
+   "melvorF:Tormented_Ring",
+   "melvorF:Township_Skillcape",
+   "melvorF:Training_Shield",
+   "melvorF:Twin_Exiles",
+   "melvorF:Ultima_Godsword",
+   "melvorF:War_Axe",
+   "melvorF:Warberd",
+   "melvorF:Warlock_Amulet",
+   "melvorF:Warlock_Ring",
+   "melvorF:Warm_Beanie",
+   "melvorF:Wasteful_Ring",
+   "melvorF:Water_Acolyte_Wizard_Boots",
+   "melvorF:Water_Acolyte_Wizard_Bottoms",
+   "melvorF:Water_Acolyte_Wizard_Hat",
+   "melvorF:Water_Acolyte_Wizard_Robes",
+   "melvorF:Water_Adept_Wizard_Boots",
+   "melvorF:Water_Adept_Wizard_Bottoms",
+   "melvorF:Water_Adept_Wizard_Hat",
+   "melvorF:Water_Adept_Wizard_Robes",
+   "melvorF:Water_Expert_Wizard_Boots",
+   "melvorF:Water_Expert_Wizard_Bottoms",
+   "melvorF:Water_Expert_Wizard_Hat",
+   "melvorF:Water_Expert_Wizard_Robes",
+   "melvorF:Water_Imbued_Wand",
+   "melvorF:Willow_Longbow",
+   "melvorF:Willow_Shortbow",
+   "melvorF:Woodcutters_Boots",
+   "melvorF:Woodcutters_Hat",
+   "melvorF:Yew_Longbow"
+  ]
+ },
+ "commit": "4b42c00",
+ "date": "2026-12-22",
+ "plan": [
+  [
+   0.0,
+   "do",
+   "melvorD:Normal ",
+   54.54545554545455
+  ],
+  [
+   54.54545554545455,
+   "do",
+   "melvorD:Normal_Logs ",
+   13.698630885844748
+  ],
+  [
+   68.2440864312993,
+   "do",
+   "melvorD:Normal_Logs ",
+   1.8765247788828394
+  ],
+  [
+   70.12061121018213,
+   "do",
+   "melvorF:Deedree ",
+   1.0
+  ],
+  [
+   71.12061121018213,
+   "do",
+   "melvorF:Deedree ",
+   21.088526669186553
+  ],
+  [
+   92.20913787936868,
+   "do",
+   "combat:melvorD:BlackKnight:Stab rest",
+   900
+  ],
+  [
+   992.2091378793687,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   20.788481365575443
+  ],
+  [
+   1012.9976192449441,
+   "do",
+   "melvorD:Copper_Ore ",
+   5.957069597238655
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorD:Topaz",
+   0.00777009077900694
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorD:Coal_Ore",
+   3.115031132945518
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorF:Ash",
+   3.115031132945518
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorF:Stardust",
+   0.44601788947674714
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorF:Golden_Stardust",
+   0.14725684446124365
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorD:Bones",
+   0.038900138147519504
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorD:Sapphire",
+   0.002719531772652429
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorD:Ruby",
+   0.002719531772652429
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorD:Emerald",
+   0.001554018155801388
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorD:Diamond",
+   0.000777009077900694
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorD:Bird_Nest",
+   0.09090909257575758
+  ],
+  [
+   1018.9546888421827,
+   "sell",
+   "melvorD:Copper_Ore",
+   1.5540181558013881
+  ],
+  [
+   1018.9546888421827,
+   "buy",
+   "shop:melvorD:Iron_Pickaxe"
+  ],
+  [
+   1018.9546888421827,
+   "do",
+   "melvorD:Copper_Ore ",
+   31.57593946234248
+  ],
+  [
+   1050.5306283045252,
+   "do",
+   "melvorD:Copper_Ore ",
+   31.575939419917134
+  ],
+  [
+   1082.1065677244424,
+   "do",
+   "melvorD:Copper_Ore ",
+   120.62864144245813
+  ],
+  [
+   1202.7352091669004,
+   "do",
+   "melvorD:Copper_Ore ",
+   101.92930563829664
+  ],
+  [
+   1304.664514805197,
+   "do",
+   "melvorD:Copper_Ore ",
+   74.56559096937497
+  ],
+  [
+   1379.2301057745722,
+   "do",
+   "melvorD:Copper_Ore ",
+   60.3043028935945
+  ],
+  [
+   1439.5344086681666,
+   "do",
+   "melvorD:Copper_Ore ",
+   52.606355772861136
+  ],
+  [
+   1492.1407644410278,
+   "do",
+   "melvorD:Copper_Ore ",
+   48.16607836305418
+  ],
+  [
+   1540.306842804082,
+   "do",
+   "melvorD:Copper_Ore ",
+   44.68304591245037
+  ],
+  [
+   1584.9898887165323,
+   "do",
+   "melvorD:Copper_Ore ",
+   5.458844495570487
+  ],
+  [
+   1590.4487332121028,
+   "do",
+   "melvorD:Copper_Ore ",
+   37.63289982525857
+  ],
+  [
+   1628.0816330373614,
+   "do",
+   "melvorD:Copper_Ore ",
+   41.83597516961082
+  ],
+  [
+   1669.917608206972,
+   "do",
+   "melvorD:Copper_Ore ",
+   41.222553124913595
+  ],
+  [
+   1711.1401613318858,
+   "do",
+   "melvorD:Copper_Ore ",
+   41.25411594504051
+  ],
+  [
+   1752.3942772769262,
+   "do",
+   "melvorD:Copper_Ore ",
+   41.43047365384168
+  ],
+  [
+   1793.824750930768,
+   "do",
+   "melvorD:Copper_Ore ",
+   41.87121051782417
+  ],
+  [
+   1835.6959614485922,
+   "do",
+   "melvorD:Copper_Ore ",
+   42.94163866500871
+  ],
+  [
+   1878.637600113601,
+   "do",
+   "melvorD:Copper_Ore ",
+   43.984406176796824
+  ],
+  [
+   1922.6220062903976,
+   "do",
+   "melvorD:Copper_Ore ",
+   45.25074071696962
+  ],
+  [
+   1967.8727470073673,
+   "do",
+   "melvorD:Copper_Ore ",
+   46.92947323654241
+  ],
+  [
+   2014.8022202439097,
+   "do",
+   "melvorD:Copper_Ore ",
+   48.73186640920853
+  ],
+  [
+   2063.5340866531183,
+   "do",
+   "melvorD:Copper_Ore ",
+   50.84206016710076
+  ],
+  [
+   2114.376146820219,
+   "do",
+   "melvorD:Copper_Ore ",
+   34.771044122384794
+  ],
+  [
+   2149.1471909426036,
+   "sell",
+   "melvorD:Copper_Ore",
+   347.4186788450179
+  ],
+  [
+   2149.1471909426036,
+   "sell",
+   "melvorD:Topaz",
+   1.7116887117627142
+  ],
+  [
+   2149.1471909426036,
+   "sell",
+   "melvorD:Sapphire",
+   0.5990910491169501
+  ],
+  [
+   2149.1471909426036,
+   "sell",
+   "melvorD:Ruby",
+   0.5990910491169501
+  ],
+  [
+   2149.1471909426036,
+   "sell",
+   "melvorD:Emerald",
+   0.34233774235254294
+  ],
+  [
+   2149.1471909426036,
+   "sell",
+   "melvorD:Diamond",
+   0.17116887117627147
+  ],
+  [
+   2149.1471909426036,
+   "do",
+   "melvorF:Headless_Arrows ",
+   16.270507211474854
+  ],
+  [
+   2165.4176981540786,
+   "buy",
+   "shop:melvorD:Iron_Axe"
+  ],
+  [
+   2165.4176981540786,
+   "do",
+   "melvorD:Normal ",
+   277.07181823181816
+  ],
+  [
+   2442.489516385897,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   23.580913645370547
+  ],
+  [
+   2466.0704300312673,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   24.4292517752674
+  ],
+  [
+   2490.4996818065347,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   18.286491263488184
+  ],
+  [
+   2508.786173070023,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   15.072536184632161
+  ],
+  [
+   2523.858709254655,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   4.230805131241689
+  ],
+  [
+   2528.089514385897,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   9.122660085152749
+  ],
+  [
+   2537.21217447105,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   12.38779683430502
+  ],
+  [
+   2549.5999713053548,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   11.62173315281968
+  ],
+  [
+   2561.2217044581744,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   11.31633058480709
+  ],
+  [
+   2572.5380350429814,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   11.078703497648421
+  ],
+  [
+   2583.6167385406297,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   10.996351356448804
+  ],
+  [
+   2594.6130898970787,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   11.075982074288428
+  ],
+  [
+   2605.689071971367,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   11.187283316285097
+  ],
+  [
+   2616.876355287652,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   11.364429362911714
+  ],
+  [
+   2628.240784650564,
+   "do",
+   "melvorF:Arrow_Shafts ",
+   10.823110850230336
+  ],
+  [
+   2639.0638955007944,
+   "do",
+   "melvorD:Copper_Ore ",
+   1.6372743066929252
+  ],
+  [
+   2640.7011698074875,
+   "buy",
+   "shop:melvorD:Steel_Axe"
+  ],
+  [
+   2640.7011698074875,
+   "do",
+   "melvorD:Oak ",
+   789.8226060186964
+  ],
+  [
+   3430.5237758261837,
+   "sell",
+   "melvorD:Bird_Nest",
+   1.5830667508712624
+  ],
+  [
+   3430.5237758261837,
+   "sell",
+   "melvorD:Headless_Arrows",
+   122.0288040860614
+  ],
+  [
+   3430.5237758261837,
+   "sell",
+   "melvorD:Oak_Logs",
+   219.3951683385268
+  ],
+  [
+   3430.5237758261837,
+   "sell",
+   "melvorD:Sapphire",
+   0.0009394196841680716
+  ],
+  [
+   3430.5237758261837,
+   "sell",
+   "melvorD:Ruby",
+   0.0009394196841680716
+  ],
+  [
+   3430.5237758261837,
+   "sell",
+   "melvorD:Emerald",
+   0.000536811248096041
+  ],
+  [
+   3430.5237758261837,
+   "sell",
+   "melvorD:Diamond",
+   0.0002684056240480205
+  ],
+  [
+   3430.5237758261837,
+   "sell",
+   "melvorD:Topaz",
+   0.0026840562404802054
+  ],
+  [
+   3430.5237758261837,
+   "sell",
+   "melvorD:Copper_Ore",
+   0.5529155855389222
+  ],
+  [
+   3430.5237758261837,
+   "buy",
+   "shop:melvorD:Steel_Pickaxe"
+  ],
+  [
+   3430.5237758261837,
+   "do",
+   "melvorD:Copper_Ore ",
+   8.292252974389852
+  ],
+  [
+   3438.816028800574,
+   "do",
+   "melvorD:Copper_Ore ",
+   8.454063947983109
+  ],
+  [
+   3447.270092748557,
+   "do",
+   "melvorD:Copper_Ore ",
+   31.583967113179565
+  ],
+  [
+   3478.8540598617365,
+   "do",
+   "melvorD:Copper_Ore ",
+   24.344881243556756
+  ],
+  [
+   3503.198941105293,
+   "do",
+   "melvorD:Copper_Ore ",
+   58.62004368544028
+  ],
+  [
+   3561.8189847907333,
+   "do",
+   "melvorD:Copper_Ore ",
+   61.817932447638846
+  ],
+  [
+   3623.636917238372,
+   "do",
+   "melvorD:Copper_Ore ",
+   65.29563157815635
+  ],
+  [
+   3688.932548816528,
+   "do",
+   "melvorD:Copper_Ore ",
+   69.01786829649541
+  ],
+  [
+   3757.950417113024,
+   "do",
+   "melvorD:Copper_Ore ",
+   73.02877181637328
+  ],
+  [
+   3830.979188929397,
+   "do",
+   "melvorD:Copper_Ore ",
+   77.57835434686675
+  ],
+  [
+   3908.557543276264,
+   "do",
+   "melvorD:Copper_Ore ",
+   82.40144075000245
+  ],
+  [
+   3990.9589840262665,
+   "do",
+   "melvorD:Copper_Ore ",
+   87.6658260317477
+  ],
+  [
+   4078.624810058014,
+   "do",
+   "melvorD:Copper_Ore ",
+   93.38892432205992
+  ],
+  [
+   4172.013734380074,
+   "do",
+   "melvorD:Copper_Ore ",
+   99.64717759406837
+  ],
+  [
+   4271.660911974142,
+   "do",
+   "melvorD:Copper_Ore ",
+   1.0
+  ],
+  [
+   4272.660911974142,
+   "do",
+   "melvorD:Copper_Ore ",
+   105.38826040981891
+  ],
+  [
+   4378.049172383961,
+   "do",
+   "melvorD:Copper_Ore ",
+   113.7390020057679
+  ],
+  [
+   4491.78817438973,
+   "do",
+   "melvorD:Copper_Ore ",
+   121.69916904966773
+  ],
+  [
+   4613.487343439398,
+   "do",
+   "melvorD:Copper_Ore ",
+   130.37677083700262
+  ],
+  [
+   4743.8641142764,
+   "do",
+   "melvorD:Copper_Ore ",
+   139.70966486935166
+  ],
+  [
+   4883.573779145751,
+   "do",
+   "melvorD:Copper_Ore ",
+   149.9491842528501
+  ],
+  [
+   5033.522963398602,
+   "do",
+   "melvorD:Copper_Ore ",
+   161.02106172946827
+  ],
+  [
+   5194.54402512807,
+   "do",
+   "melvorD:Oak ",
+   6.017394139198393
+  ],
+  [
+   5200.561419267268,
+   "sell",
+   "melvorD:Gold_Topaz_Ring",
+   0.3680412720883446
+  ],
+  [
+   5200.561419267268,
+   "sell",
+   "melvorD:Bird_Nest",
+   0.008357491859997767
+  ],
+  [
+   5200.561419267268,
+   "sell",
+   "melvorD:Copper_Ore",
+   649.5644444938393
+  ],
+  [
+   5200.561419267268,
+   "sell",
+   "melvorD:Sapphire",
+   1.0863755000339128
+  ],
+  [
+   5200.561419267268,
+   "sell",
+   "melvorD:Ruby",
+   1.0863755000339128
+  ],
+  [
+   5200.561419267268,
+   "sell",
+   "melvorD:Emerald",
+   0.6207860000193789
+  ],
+  [
+   5200.561419267268,
+   "buy",
+   "shop:melvorD:Black_Axe"
+  ],
+  [
+   5200.561419267268,
+   "do",
+   "melvorD:Oak ",
+   429.1857241644982
+  ],
+  [
+   5629.747143431767,
+   "do",
+   "melvorD:Oak ",
+   335.13427589105737
+  ],
+  [
+   5964.881419322824,
+   "do",
+   "melvorD:Copper_Ore ",
+   173.00402227144508
+  ],
+  [
+   6137.885441594269,
+   "do",
+   "melvorD:Copper_Ore ",
+   186.01575670031065
+  ],
+  [
+   6323.901198294579,
+   "do",
+   "melvorD:Copper_Ore ",
+   200.20800751850464
+  ],
+  [
+   6524.109205813084,
+   "do",
+   "melvorD:Copper_Ore ",
+   215.5383245952657
+  ],
+  [
+   6739.64753040835,
+   "do",
+   "melvorD:Copper_Ore ",
+   232.23071749849268
+  ],
+  [
+   6971.878247906842,
+   "do",
+   "melvorD:Tin_Ore ",
+   167.3162499882201
+  ],
+  [
+   7139.194497895062,
+   "do",
+   "melvorD:Tin_Ore ",
+   95.81441034592532
+  ],
+  [
+   7235.008908240988,
+   "do",
+   "melvorD:Tin_Ore ",
+   71.66120996157498
+  ],
+  [
+   7306.670118202563,
+   "do",
+   "melvorD:Tin_Ore ",
+   58.596022367166164
+  ],
+  [
+   7365.266140569729,
+   "do",
+   "melvorD:Tin_Ore ",
+   51.448257593971235
+  ],
+  [
+   7416.7143981637,
+   "do",
+   "melvorD:Tin_Ore ",
+   47.30500866048896
+  ],
+  [
+   7464.019406824189,
+   "do",
+   "melvorD:Tin_Ore ",
+   44.013631881652294
+  ],
+  [
+   7508.033038705841,
+   "do",
+   "melvorD:Tin_Ore ",
+   42.53776031969207
+  ],
+  [
+   7550.570799025533,
+   "do",
+   "melvorD:Tin_Ore ",
+   41.36580685069888
+  ],
+  [
+   7591.9366058762325,
+   "do",
+   "melvorD:Tin_Ore ",
+   40.81149003524892
+  ],
+  [
+   7632.748095911482,
+   "do",
+   "melvorD:Tin_Ore ",
+   40.88460679519964
+  ],
+  [
+   7673.632702706682,
+   "do",
+   "melvorD:Tin_Ore ",
+   41.09372672480001
+  ],
+  [
+   7714.726429431482,
+   "do",
+   "melvorD:Tin_Ore ",
+   41.559687155661415
+  ],
+  [
+   7756.286116587144,
+   "do",
+   "melvorD:Tin_Ore ",
+   42.64700941468112
+  ],
+  [
+   7798.933126001824,
+   "do",
+   "melvorD:Tin_Ore ",
+   43.70430276642048
+  ],
+  [
+   7842.637428768245,
+   "do",
+   "melvorD:Tin_Ore ",
+   44.98176304607139
+  ],
+  [
+   7887.619191814315,
+   "do",
+   "melvorD:Bronze_Bar ",
+   33.200001
+  ],
+  [
+   7920.819192814315,
+   "do",
+   "melvorD:Bronze_Bar ",
+   77.2
+  ],
+  [
+   7998.019192814315,
+   "do",
+   "melvorD:Bronze_Bar ",
+   6.015429564200702
+  ],
+  [
+   8004.034622378515,
+   "do",
+   "melvorD:Bronze_Bar ",
+   38.78457043579929
+  ],
+  [
+   8042.819192814315,
+   "do",
+   "melvorD:Bronze_Dagger ",
+   2.000001
+  ],
+  [
+   8044.819193814315,
+   "do",
+   "melvorD:Bronze_Gloves ",
+   11.400000250000002
+  ],
+  [
+   8056.219194064315,
+   "do",
+   "melvorD:Bronze_Scimitar ",
+   13.800000000000002
+  ],
+  [
+   8070.019194064315,
+   "do",
+   "melvorD:Bronze_Helmet ",
+   15.100000000000001
+  ],
+  [
+   8085.119194064316,
+   "do",
+   "melvorD:Bronze_Bar ",
+   18.142124509078116
+  ],
+  [
+   8103.2613185733935,
+   "do",
+   "melvorD:Bronze_Bar ",
+   49.05787249092189
+  ],
+  [
+   8152.319191064315,
+   "do",
+   "melvorD:Bronze_Bar ",
+   32.214840332450635
+  ],
+  [
+   8184.534031396766,
+   "do",
+   "melvorD:Bronze_Bar ",
+   41.78515966754942
+  ],
+  [
+   8226.319191064316,
+   "do",
+   "melvorD:Bronze_Bar ",
+   81.60000000000002
+  ],
+  [
+   8307.919191064317,
+   "do",
+   "melvorD:Bronze_Bar ",
+   24.566348481190463
+  ],
+  [
+   8332.485539545507,
+   "do",
+   "melvorD:Bronze_Bar ",
+   65.83365151880955
+  ],
+  [
+   8398.319191064316,
+   "do",
+   "melvorD:Bronze_Battleaxe ",
+   16.60000083333334
+  ],
+  [
+   8414.91919189765,
+   "do",
+   "melvorD:Bronze_Battleaxe ",
+   18.266666666666662
+  ],
+  [
+   8433.185858564317,
+   "do",
+   "melvorD:Bronze_Battleaxe ",
+   20.266666666666662
+  ],
+  [
+   8453.452525230983,
+   "do",
+   "melvorD:Iron_Ore ",
+   197.8231885559164
+  ],
+  [
+   8651.2757137869,
+   "do",
+   "melvorD:Iron_Ore ",
+   113.09227104602957
+  ],
+  [
+   8764.367984832928,
+   "do",
+   "melvorD:Iron_Ore ",
+   83.72774849107562
+  ],
+  [
+   8848.095733324004,
+   "do",
+   "melvorD:Iron_Ore ",
+   67.7317622400607
+  ],
+  [
+   8915.827495564065,
+   "do",
+   "melvorD:Iron_Ore ",
+   58.88134086656218
+  ],
+  [
+   8974.708836430627,
+   "do",
+   "melvorD:Iron_Ore ",
+   53.6586800967405
+  ],
+  [
+   9028.367516527367,
+   "do",
+   "melvorD:Iron_Ore ",
+   24.06949564603701
+  ],
+  [
+   9052.437012173405,
+   "do",
+   "melvorD:Iron_Bar ",
+   83.74999724999998
+  ],
+  [
+   9136.187009423404,
+   "do",
+   "melvorD:Iron_Bar ",
+   29.846638608990506
+  ],
+  [
+   9166.033648032395,
+   "do",
+   "melvorD:Iron_Bar ",
+   62.403361391009526
+  ],
+  [
+   9228.437009423404,
+   "do",
+   "melvorD:Iron_Bar ",
+   2.7587831814801156
+  ],
+  [
+   9231.195792604884,
+   "do",
+   "melvorD:Iron_Bar ",
+   90.82263690489546
+  ],
+  [
+   9322.018429509779,
+   "do",
+   "melvorD:Iron_Bar ",
+   8.4185799136244
+  ],
+  [
+   9330.437009423404,
+   "do",
+   "melvorF:Deedree ",
+   138.14263232668054
+  ],
+  [
+   9468.579641750084,
+   "do",
+   "melvorF:Deedree ",
+   14.55066668244615
+  ],
+  [
+   9483.13030843253,
+   "do",
+   "melvorF:Deedree ",
+   517.6181753216869
+  ],
+  [
+   10000.748483754216,
+   "do",
+   "melvorF:Deedree ",
+   900
+  ],
+  [
+   10900.748483754216,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   102.71379654868807
+  ],
+  [
+   11003.462280302903,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   105.98957221962426
+  ],
+  [
+   11109.451852522527,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   112.20141527339958
+  ],
+  [
+   11221.653267795926,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   116.71726170339188
+  ],
+  [
+   11338.37052949932,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   122.76154846481751
+  ],
+  [
+   11461.132077964137,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   92.79888987039503
+  ],
+  [
+   11553.930967834533,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   35.70915333151632
+  ],
+  [
+   11589.640121166049,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   136.238771669421
+  ],
+  [
+   11725.87889283547,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   151.57691152624324
+  ],
+  [
+   11877.455804361713,
+   "do",
+   "combat:melvorD:Chicken:Block rest",
+   166.91505138306547
+  ],
+  [
+   12044.370855744779,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   69.29609445734522
+  ],
+  [
+   12113.666950202125,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   43.184404118157225
+  ],
+  [
+   12156.851354320283,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   30.670090644529644
+  ],
+  [
+   12187.521444964812,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   81.17318020562975
+  ],
+  [
+   12268.694625170441,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   87.70056278672078
+  ],
+  [
+   12356.395187957161,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   95.63389483024196
+  ],
+  [
+   12452.029082787403,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   104.92300563786631
+  ],
+  [
+   12556.952088425269,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   113.27442292192606
+  ],
+  [
+   12670.226511347195,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   62.21486897909579
+  ],
+  [
+   12732.44138032629,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   62.22486711006204
+  ],
+  [
+   12794.666247436353,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   133.8754924055487
+  ],
+  [
+   12928.541739841903,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   146.04890632172908
+  ],
+  [
+   13074.590646163631,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   160.16019268275622
+  ],
+  [
+   13234.750838846388,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   87.76901093595274
+  ],
+  [
+   13322.51984978234,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   86.99219892953053
+  ],
+  [
+   13409.512048711871,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   190.54667395553994
+  ],
+  [
+   13600.05872266741,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   209.56587429473964
+  ],
+  [
+   13809.62459696215,
+   "do",
+   "combat:melvorD:Chicken:Slash rest",
+   145.16135773874652
+  ],
+  [
+   13954.785954700897,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   340.55309250105097
+  ],
+  [
+   14295.33904720195,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   362.76866094247026
+  ],
+  [
+   14658.10770814442,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   384.8843511829813
+  ],
+  [
+   15042.9920593274,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   408.40138124307157
+  ],
+  [
+   15451.393440570471,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   78.45902995705784
+  ],
+  [
+   15529.852470527529,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   336.59354222273475
+  ],
+  [
+   15866.446012750263,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   436.90749954576665
+  ],
+  [
+   16303.353512296031,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   465.72614539601665
+  ],
+  [
+   16769.079657692047,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   191.0980005033367
+  ],
+  [
+   16960.177658195385,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   289.6555952275159
+  ],
+  [
+   17249.8332534229,
+   "do",
+   "combat:melvorD:JuniorFarmer:Stab rest",
+   336.0205276459838
+  ],
+  [
+   17585.853781068887,
+   "do",
+   "combat:melvorD:JuniorFarmer:Stab rest",
+   369.2444359174772
+  ],
+  [
+   17955.098216986364,
+   "do",
+   "combat:melvorD:JuniorFarmer:Stab rest",
+   401.2837914510385
+  ],
+  [
+   18356.382008437402,
+   "buy",
+   "astro:melvorF:Qimican:s0:1"
+  ],
+  [
+   18356.382008437402,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   6.822199730059566
+  ],
+  [
+   18363.204208167463,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   458.02597074098946
+  ],
+  [
+   18821.230178908452,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   249.41777647072934
+  ],
+  [
+   19070.647955379183,
+   "do",
+   "combat:melvorD:Cow:Block rest",
+   228.14765219606434
+  ],
+  [
+   19298.795607575245,
+   "do",
+   "combat:melvorD:JuniorFarmer:Stab rest",
+   377.17686579338067
+  ],
+  [
+   19675.972473368623,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   2.800000001068968
+  ],
+  [
+   19678.772473369692,
+   "do",
+   "combat:melvorD:JuniorFarmer:Stab rest",
+   407.85912593298207
+  ],
+  [
+   20086.631599302673,
+   "do",
+   "combat:melvorD:JuniorFarmer:Stab rest",
+   444.53673848091535
+  ],
+  [
+   20531.168337783587,
+   "do",
+   "combat:melvorD:JuniorFarmer:Stab rest",
+   477.45240421476706
+  ],
+  [
+   21008.62074199836,
+   "do",
+   "melvorD:Bronze_Platebody ",
+   18.000000840000002
+  ],
+  [
+   21026.620742838357,
+   "do",
+   "melvorD:Bronze_Platebody ",
+   31.737695231033513
+  ],
+  [
+   21058.35843806939,
+   "do",
+   "melvorD:Iron_Bar ",
+   33.10427980920535
+  ],
+  [
+   21091.462717878596,
+   "sell",
+   "melvorD:Bird_Nest",
+   1.1240000000816994
+  ],
+  [
+   21091.462717878596,
+   "sell",
+   "melvorD:Gold_Topaz_Ring",
+   1.1944823253444845
+  ],
+  [
+   21091.462717878596,
+   "sell",
+   "melvorD:Mysterious_Stone",
+   0.07850319757273994
+  ],
+  [
+   21091.462717878596,
+   "sell",
+   "melvorF:Stardust",
+   16.17185790551356
+  ],
+  [
+   21091.462717878596,
+   "sell",
+   "melvorF:Golden_Stardust",
+   7.574270736663094
+  ],
+  [
+   21091.462717878596,
+   "buy",
+   "shop:melvorD:Black_Pickaxe"
+  ],
+  [
+   21091.462717878596,
+   "do",
+   "melvorD:Coal_Ore ",
+   180.74063899290803
+  ],
+  [
+   21272.203356871505,
+   "do",
+   "melvorD:Coal_Ore ",
+   108.20676583908426
+  ],
+  [
+   21380.41012271059,
+   "do",
+   "melvorD:Coal_Ore ",
+   81.50675858191585
+  ],
+  [
+   21461.916881292505,
+   "do",
+   "melvorD:Coal_Ore ",
+   66.51211589007622
+  ],
+  [
+   21528.428997182582,
+   "do",
+   "melvorD:Coal_Ore ",
+   58.11617429461317
+  ],
+  [
+   21586.545171477195,
+   "do",
+   "melvorD:Coal_Ore ",
+   53.13380542471954
+  ],
+  [
+   21639.678976901916,
+   "do",
+   "melvorD:Coal_Ore ",
+   49.15396257422761
+  ],
+  [
+   21688.832939476142,
+   "do",
+   "melvorD:Coal_Ore ",
+   47.24460202308065
+  ],
+  [
+   21736.077541499224,
+   "do",
+   "melvorD:Coal_Ore ",
+   45.705890739937345
+  ],
+  [
+   21781.78343223916,
+   "do",
+   "melvorD:Coal_Ore ",
+   44.87725209132241
+  ],
+  [
+   21826.660684330483,
+   "do",
+   "melvorD:Coal_Ore ",
+   44.7583871212624
+  ],
+  [
+   21871.419071451746,
+   "do",
+   "melvorD:Coal_Ore ",
+   44.80325409143624
+  ],
+  [
+   21916.22232554318,
+   "do",
+   "melvorD:Coal_Ore ",
+   45.140129785260044
+  ],
+  [
+   21961.362455328443,
+   "do",
+   "melvorD:Coal_Ore ",
+   46.159450370705216
+  ],
+  [
+   22007.521905699145,
+   "do",
+   "melvorF:Deedree ",
+   900
+  ],
+  [
+   22907.521905699145,
+   "do",
+   "melvorF:Deedree ",
+   189.60000000000022
+  ],
+  [
+   23097.121905699143,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   10.325000000482975
+  ],
+  [
+   23107.446905699628,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   900
+  ],
+  [
+   24007.446905699628,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   9.241845423742511
+  ],
+  [
+   24016.68875112337,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   434.14912496268914
+  ],
+  [
+   24450.837876086058,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   84.87029225410564
+  ],
+  [
+   24535.708168340163,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   900
+  ],
+  [
+   25435.708168340163,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   15.388567445029302
+  ],
+  [
+   25451.09673578519,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   378.4758860280575
+  ],
+  [
+   25829.572621813248,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   900
+  ],
+  [
+   26729.572621813248,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   14.532313040806045
+  ],
+  [
+   26744.104934854055,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   161.30817843196294
+  ],
+  [
+   26905.413113286017,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   1.8483633707399205
+  ],
+  [
+   26907.261476656757,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   2.0616079102825746
+  ],
+  [
+   26909.32308456704,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   0.023623108160019488
+  ],
+  [
+   26909.346707675202,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   1.0
+  ],
+  [
+   26910.346707675202,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   0.01145858436135976
+  ],
+  [
+   26910.358166259564,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   390.87105968586815
+  ],
+  [
+   27301.229225945433,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   547.2195271195407
+  ],
+  [
+   27848.44875306497,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   3.8862197152098226
+  ],
+  [
+   27852.33497278018,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   7.046532697034277
+  ],
+  [
+   27859.381505477217,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   900
+  ],
+  [
+   28759.381505477217,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   11.171235362859539
+  ],
+  [
+   28770.552740840078,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   67.50886421412136
+  ],
+  [
+   28838.061605054198,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   900
+  ],
+  [
+   29738.061605054198,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   12.30316791995761
+  ],
+  [
+   29750.364772974157,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   700.641856400058
+  ],
+  [
+   30451.006629374217,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   680.0676478273188
+  ],
+  [
+   31131.074277201533,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   5.1033663379854355
+  ],
+  [
+   31136.17764353952,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   12.733326745489405
+  ],
+  [
+   31148.910970285007,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   900
+  ],
+  [
+   32048.910970285007,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   12.371948358423708
+  ],
+  [
+   32061.282918643432,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   92.00527913681188
+  ],
+  [
+   32153.288197780243,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   900
+  ],
+  [
+   33053.288197780246,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   1.5295058882025747
+  ],
+  [
+   33054.81770366845,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   12.44148470484324
+  ],
+  [
+   33067.25918837329,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   863.5850569582501
+  ],
+  [
+   33930.84424533154,
+   "do",
+   "combat:melvorD:JuniorFarmer:Block rest",
+   503.0359636013686
+  ],
+  [
+   34433.88020893291,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   9.498984609545138
+  ],
+  [
+   34443.37919354246,
+   "do",
+   "melvorF:Bird_Nest_Potion ",
+   4.58422429263223
+  ],
+  [
+   34447.96341783509,
+   "do",
+   "melvorF:Melee_Accuracy_Potion ",
+   64.60498311313931
+  ],
+  [
+   34512.56840094823,
+   "do",
+   "melvorF:Melee_Accuracy_Potion ",
+   35.546641737099264
+  ],
+  [
+   34548.11504268533,
+   "do",
+   "melvorF:Melee_Accuracy_Potion ",
+   26.59503055413776
+  ],
+  [
+   34574.71007323947,
+   "do",
+   "melvorF:Melee_Accuracy_Potion ",
+   21.91528145414058
+  ],
+  [
+   34596.625354693606,
+   "do",
+   "melvorF:Melee_Accuracy_Potion ",
+   19.417854734517736
+  ],
+  [
+   34616.04320942812,
+   "do",
+   "melvorF:Melee_Accuracy_Potion ",
+   18.012934355041946
+  ],
+  [
+   34634.056143783164,
+   "do",
+   "melvorF:Melee_Accuracy_Potion ",
+   3.511234822963043
+  ],
+  [
+   34637.56737860613,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   64.23294999355092
+  ],
+  [
+   34701.80032859968,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   35.441644132960256
+  ],
+  [
+   34737.24197273264,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   26.54155529166667
+  ],
+  [
+   34763.78352802431,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   21.881583545924585
+  ],
+  [
+   34785.66511157023,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   19.39351831573314
+  ],
+  [
+   34805.05862988596,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   17.99377702213331
+  ],
+  [
+   34823.0524069081,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   16.881415791974867
+  ],
+  [
+   34839.93382270008,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   16.438071972175756
+  ],
+  [
+   34856.37189467225,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   16.093105513540525
+  ],
+  [
+   34872.46500018579,
+   "do",
+   "melvorF:Melee_Evasion_Potion ",
+   14.01326970944887
+  ],
+  [
+   34886.47826989524,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   63.696852461867415
+  ],
+  [
+   34950.175122357105,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   35.29020092556636
+  ],
+  [
+   34985.46532328267,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   26.464691798990135
+  ],
+  [
+   35011.930015081656,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   21.833362024525123
+  ],
+  [
+   35033.76337710618,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   9.999192933322481
+  ],
+  [
+   35043.762570039515,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   9.348595589784836
+  ],
+  [
+   35053.1111656293,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   17.948566527140056
+  ],
+  [
+   35071.05973215644,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   16.844497379308237
+  ],
+  [
+   35087.90422953575,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   16.406142234862557
+  ],
+  [
+   35104.31037177061,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   16.06490883288928
+  ],
+  [
+   35120.3752806035,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   15.948092727542239
+  ],
+  [
+   35136.32337333104,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   16.06572590799643
+  ],
+  [
+   35152.38909923904,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   16.228974045423367
+  ],
+  [
+   35168.61807328446,
+   "do",
+   "melvorF:Ranged_Assistance_Potion ",
+   9.090748523086884
+  ]
+ ]
+}
