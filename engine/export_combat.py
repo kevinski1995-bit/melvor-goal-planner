@@ -9,11 +9,17 @@ flatHiddenSkillLevel meleeStrengthBonus rangedStrengthBonus magicDamageBonus fla
 meleeProtection rangedProtection magicProtection flatMaxHitpoints maxHitpoints hitpointRegeneration flatHPRegen flatRegenerationInterval lifesteal magicLifesteal
 foodHealingValue foodPreservationChance ammoPreservationChance runePreservationChance combatLootDoublingChance globalItemDoublingChance currencyGain currencyGainFromCombat
 flatCurrencyGainFromMonsterDrops skillXP flatMonsterRespawnInterval flatPrayerPointCost prayerPointCost prayerPointPreservationChance attackRolls flatSlayerAreaEffectNegation
+meleeLifesteal rangedLifesteal flatMinHit flatMaxHit meleeMinHitBasedOnMaxHitSlayerTask rangedMinHitBasedOnMaxHitSlayerTask magicMinHitBasedOnMaxHitSlayerTask
+flatResistanceAgainstMelee flatResistanceAgainstRanged flatResistanceAgainstMagic flatStabAttackBonus flatSlashAttackBonus flatBlockAttackBonus flatMeleeStrengthBonus flatRangedAttackBonus flatRangedStrengthBonus
+flatMeleeDefenceBonus flatRangedDefenceBonus flatMagicDefenceBonus flatMeleeDefenceBonusBasedOnResistance flatRangedDefenceBonusBasedOnResistance flatHPRegenBasedOnMeleeMaxHit flatHPRegenBasedOnRangedMaxHit flatHPRegenBasedOnMagicMaxHit
+hitpointRegenerationAgainstSlayerTasks summoningAttackLifesteal healingOnAttackBasedOnResistance summoningChargePreservationChance summoningMaxHit summoningAttackInterval flatSummoningAttackInterval damageTaken currentHPDamageTakenOnAttack
 doubleRuneProvision dragonBreathDamage autoEatEfficiency flatCurrencyGainOnEnemyHit potionChargePreservationChance flatPotionCharges'''.split())
 # known, but without effect on expected rates (or only through things the plan does not use)
 NONE=set('''damageDealtToMonstersInArea damageDealtToBosses effectIgnoreChance reflectDamage rolledReflectDamage autoLooting autoBurying itemProtection freeProtectItem autoEatThreshold autoEatHPLimit
-allowSignetDrops seedDropConversionChance onHitSlowMagnitude summoningMaxHit bypassSlayerItems slayerTaskLength burnLifesteal poisonLifesteal allowAttackAugmentingMagic
-summoningChargePreservationChance'''.split())
+allowSignetDrops seedDropConversionChance onHitSlowMagnitude bypassSlayerItems slayerTaskLength burnLifesteal poisonLifesteal allowAttackAugmentingMagic'''.split())
+# money that depends on what happens in the fight: name here for GP and for slayer coins
+MONEY=dict(currencyGainPerMeleeDamageDealt='PerDamage:melee',currencyGainPerRangedDamageDealt='PerDamage:ranged',currencyGainPerMagicDamageDealt='PerDamage:magic',currencyGainPerMagicDamageDealtOnSlayerTask='PerTaskDamage:magic',
+ currencyGainOnMonsterKillBasedOnEvasion='PerEvasion',currencyGainFromSlayerTaskMonsterDrops='TaskDrops',flatCurrencyGainWhenHitBasedOnResistance='PerHitTaken',currencyGainOnRegenBasedOnHPGained='PerRegen',currencyGainFromLifesteal='PerLifesteal')
 NONCOMBAT=('melvorD:Woodcutting','melvorD:Fishing','melvorD:Mining','melvorD:Farming','melvorD:Agility','melvorD:Astrology','melvorD:Thieving','melvorD:Township')
 miss={}
 def load(): return ((CB.D0,'melvorD'),(CB.F0,'melvorF'))
@@ -47,6 +53,10 @@ def mods(d,SI,src=''):
     out=[]
     for k,v in (d or {}).items():
         if k in NONE: continue
+        if k in MONEY or k=='currencyGain':
+            for e in v: 
+                if e['currencyID']!='melvorD:GP' or k in MONEY: out.append([('gp' if e['currencyID']=='melvorD:GP' else 'coins')+MONEY.get(k,'Gain'),e['value']])
+            if k in MONEY: continue
         if k not in KEYS: miss.setdefault(k,src); continue
         for e in (v if isinstance(v,list) else [{'value':v}]):
             x=e['value']; sc={a:b for a,b in e.items() if a!='value'}; sc.pop('realmID',None)
@@ -57,7 +67,7 @@ def mods(d,SI,src=''):
                 if s is not None:
                     if s not in CB.CS: continue
                     out.append([f'{k}:{SI[s]}',x]); continue
-            elif k in('flatResistance','flatResistanceAgainstSlayerTasks'):
+            elif 'esistance' in k and 'damageTypeID' in sc:
                 if sc.pop('damageTypeID','melvorD:Normal')!='melvorD:Normal': continue
             elif 'agic' in k and 'subcategoryID' in sc: out.append([f"{k}:{sc['subcategoryID']}",x]); continue
             if k=='foodHealingValue' and sc: continue
@@ -73,10 +83,10 @@ def always(c):
         l=[always(x) for x in c['conditions']]; return None if None in l else tuple(a for a in ('melee','ranged','magic') if all(a in z for z in l))
     return None
 def onhit(it):
-    """effects of a worn piece: [fighting styles, 'out' with own hits | 'in' when hit, effect]"""
+    """effects of a worn piece: [fighting styles, 'out' with own hits | 'post' with every own attack | 'in' when hit, effect]"""
     out=[]
     for e in it.get('combatEffects') or []:
-        st=always(e['condition']) if e.get('condition') else ('melee','ranged','magic'); w={'HitWithAttack':'out','PostAttack':'out','HitByFirstAttack':'in'}.get(e.get('appliesWhen'))
+        st=always(e['condition']) if e.get('condition') else ('melee','ranged','magic'); w={'HitWithAttack':'out','PostAttack':'post','HitByFirstAttack':'in'}.get(e.get('appliesWhen'))
         if st is None or w is None: continue
         tb=[dict(e,effectID=z['effectID'],chance=e.get('chance',100)*z['weight']/sum(y['weight'] for y in TABLES[e['tableID']]),initialParams=z.get('initialParams',[])) for z in TABLES[e['tableID']]] if 'tableID' in e else [e]
         out+=[[list(st),w,x] for z in tb for x in [effect(z)] if x[0][0]!='?']
@@ -85,7 +95,9 @@ TABLES={ns+':'+t['id']:t['table'] for d,ns in load() for t in d.get('combatEffec
 def fill(T,I,SI,boost_mods):
     D={'melvorD':CB.D0,'melvorF':CB.F0}; ns=CB._ns
     for e in T['eq']:
-        it=ITEMS[T['items'][e['i']]]; e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['mods']+=[['bigRon',1]] if it['id']=='Big_Ron' else []; e['spec']=specials(it) if it.get('specialAttacks') else 0
+        it=ITEMS[T['items'][e['i']]]
+        if 'Familiar' in it['id']: e['stats']={}; e['mods']=[]; continue      # tablets are part of the variant of a fight
+        e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['mods']+=[['bigRon',1]] if it['id']=='Big_Ron' else []; e['spec']=specials(it) if it.get('specialAttacks') else 0
         for c in it.get('conditionalModifiers') or []:
             m=mods(c.get('modifiers'),SI,T['items'][e['i']]) if always(c['condition']) else []
             for a in always(c['condition']) or ():
@@ -132,4 +144,35 @@ def fill(T,I,SI,boost_mods):
     for s in T['spells']: s['cat']=cat.get(s['id'],[])
     cats=[c for d in D.values() for c in d.get('slayerTaskCategories',[])]
     T['slay']=[dict(id=c['id'],level=c['level'],roll=sum(x['quantity'] for x in c['rollCost']),lo=c['monsterSelection']['minLevel'],hi=c['monsterSelection'].get('maxLevel',9999),base=c['baseTaskLength']) for c in cats]
+    familiars(T,I,SI); spells(T,I,SI,D,ns)
     T['cmiss']=miss
+def familiars(T,I,SI):
+    """tablets in fights: every summon attack uses one of each worn, and one more of both when their synergy is unlocked"""
+    from model import FAMILIARS, MARK_LEVELS
+    from data import SK
+    T['cfam']=[]; at={}
+    for f in FAMILIARS:
+        it=ITEMS[f['item']]; mh=sum(x['value'] for x in it.get('equipmentStats',[]) if x['key']=='summoningMaxhit')
+        if not mh: continue
+        at[f['id']]=len(T['cfam']); T['cfam'].append(dict(id=f['id'].split(':')[1],i=I(f['item']),level=f['level'],mark=T['marks'].index(f['id']),max=round(10*mh),mods=mods(it.get('modifiers'),SI,f['id']),emods=mods(it.get('enemyModifiers'),SI,f['id']),hit=onhit(it)))
+    tier={f['id']:f['tier'] for f in FAMILIARS}; T['csyn']=[]
+    for s in SK['melvorD:Summoning']['synergies']:
+        if any(i not in at for i in s['summonIDs']): continue
+        a,b=s['summonIDs']; src='+'.join(i.split(':')[1] for i in (a,b)); o=dict(a=at[a],b=at[b],reqs=[[3,T['marks'].index(a),MARK_LEVELS[tier[b]]],[3,T['marks'].index(b),MARK_LEVELS[tier[a]]]],mods=mods(s.get('modifiers'),SI,src),emods=mods(s.get('enemyModifiers'),SI,src),task=[],etask=[],vs={})
+        for c in s.get('conditionalModifiers',[]):
+            k=c['condition']; m=mods(c.get('modifiers'),SI,src); e=mods(c.get('enemyModifiers'),SI,src)
+            if k['type']=='FightingSlayerTask': o['task']+=m; o['etask']+=e
+            elif k['type']=='CombatType' and k['character']=='Enemy' and k['targetAttackType']=='any': o['vs'][k['thisAttackType']]=m
+            else: miss.setdefault('synergy '+src,k['type'])      # depends on hitpoints or burns during the fight
+        h=onhit(s)
+        if h: o['hit']=h
+        T['csyn'].append(o)
+def spells(T,I,SI,D,ns):
+    """auroras and curses: at most one of each, only with a magic attack; level and runes per cast"""
+    T['auras']=[]; T['curses']=[]
+    for n,d in D.items():
+        for s in d.get('auroraSpells',[]): T['auras'].append(dict(id=s['id'],level=s['level'],runes=[[I(r['id']),r['quantity']] for r in s['runesRequired']],mods=mods(s['modifiers'],SI,s['id']),item=I(s['requiredItemID']) if s.get('requiredItemID') else -1))
+        for s in d.get('curseSpells',[]):
+            m={}
+            for g in EFFECTS[s['effectID']]['statGroups']: m.update(g['modifiers'])
+            T['curses'].append(dict(id=s['id'],level=s['level'],runes=[[I(r['id']),r['quantity']] for r in s['runesRequired']],mods=mods(m,SI,s['id'])))

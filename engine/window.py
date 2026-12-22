@@ -1,10 +1,14 @@
 """Solve a window program of js/window.js:  python3 window.py goal,goal..|all [ratio] [show]  ->  runs/bounds/<goal>.json (field window)
 The plan ends in some window. For every window it is asked whether the goal can be reached by its end at all; the first one where it can gives the bound."""
-import json,os,subprocess,sys,time
+import json,os,re,subprocess,sys,time
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.optimize import linprog
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+BV=int(re.search(r'const BV = (\d+)',open(f'{R}/js/bound.js').read()).group(1))
+def stored(q,g):      # bounds with an old number may be wrong
+    d=json.load(open(q)) if os.path.exists(q) else {}
+    return d if d.get('v')==BV else dict(goal=g,v=BV)
 def cut(d,k):      # rows and columns of the windows 0..k, goal due at the end of k; least time spent in window k
     w=np.array(d['col']['w']); n=len(w); I=[];J=[];V=[];lo=[];hi=[]
     def row(l,a,b):
@@ -39,12 +43,15 @@ def bound(d,show=0):
             if q*v>1: g[N[j]]=g.get(N[j],0)+q*v
         for n,v in sorted(g.items(),key=lambda z:-z[1])[:show]: print('   %-60s %12.0f s'%(n,v))
     return (E[k-1] if k else 0)+f,note
+def hash_(g): return sum(map(ord,g))
 def run(g,ratio=1.3,show=0):
     t=time.time(); f='/tmp/win_%d.json'%os.getpid(); p=json.load(open(f'{R}/runs/plans/{g}.json')); q=f'{R}/runs/bounds/{g}.json'
     o=subprocess.run(['node','--max-old-space-size=3500',f'{R}/js/window.js',g,f,str(ratio)],capture_output=True,text=True)
     if o.returncode: return print(g,'no program',o.stderr[-400:],flush=True)
-    t1=time.time()-t; d=json.load(open(f)); os.remove(f); b,note=bound(d,show); old=json.load(open(q)) if os.path.exists(q) else dict(goal=g); u=p['seconds']; old['window']=max(b,old.get('window') or 0); old['bound']=max(b,old.get('bound') or 0); old['plan']=u; old['gap']=1-old['bound']/u
+    t1=time.time()-t; d=json.load(open(f)); os.remove(f); b,note=bound(d,show); old=stored(q,g); u=p['seconds']; old['window']=max(b,old.get('window') or 0); old['bound']=max(b,old.get('bound') or 0); old['plan']=u; old['gap']=1-old['bound']/u
     json.dump(old,open(q,'w')); print('%-22s window %12.0f best %12.0f plan %12.0f gap %5.1f %%  %d columns  %.0f + %.0f s%s'%(g,b,old['bound'],u,100*old['gap'],len(d['col']['n']),t1,time.time()-t-t1,'  ABOVE THE PLAN' if b>u else ''),flush=True)
 if __name__=='__main__':
     P=[z[:-5] for z in os.listdir(f'{R}/runs/plans') if z.endswith('.json')]; G=json.load(open(f'{R}/js/tables.json'))['goals']; P=[g for g in P if g in G]
-    for g in (sorted(P,key=lambda g:json.load(open(f'{R}/runs/plans/{g}.json'))['seconds']) if sys.argv[1]=='all' else sys.argv[1].split(',')): run(g,float(sys.argv[2]) if len(sys.argv)>2 else 1.3,int(sys.argv[3]) if len(sys.argv)>3 else 0)
+    for g in (sorted(P,key=lambda g:json.load(open(f'{R}/runs/plans/{g}.json'))['seconds']) if sys.argv[1]=='all' else sys.argv[1].split(',')):
+        if sys.argv[1]=='all' and stored(f'{R}/runs/bounds/{g}.json',g).get('window') or len(sys.argv)>4 and hash_(g)%int(sys.argv[4].split('/')[1])!=int(sys.argv[4].split('/')[0]): continue
+        run(g,float(sys.argv[2]) if len(sys.argv)>2 else 1.3,int(sys.argv[3]) if len(sys.argv)>3 else 0)

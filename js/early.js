@@ -4,9 +4,18 @@
    (each thing for itself). What is not yet reachable cannot help anyone. A real plan does these things one after the other, so it is never faster.
    Time of one action = its own time + the longest of the times its materials take (materials come from other actions; joint products are not counted twice).
    node early.js goal,goal.. [step]   step 0.03 = time grows by 3 % per step; rates of a step are those at its end */
-const { Bound } = require('./bound.js')
+const { Bound, BV } = require('./bound.js')
 class Avail extends Set { usable(c) { return c.tabs.every(t => this.has(t[0])) && (!c.pot || this.has(c.pot[0])) && c.use.every(i => this.has(i)) && c.reqs.every(q => q[0] !== 3 || this.mk[q[1]] >= q[2] - 1e-9) } }
 class Early extends Bound {
+  /* The obstacles of an agility course are run in the order of their slots, from the first one on. So the best rate of anything is that of the best laps over the slots 0..k,
+     not that of the best single obstacle. All obstacles together become one row; every product at its own best rate. */
+  laps(list) {
+    const T = this.T, sl = this.slotOf ||= new Map(Object.entries(T.obst).flatMap(([n, l]) => l.map(g => [T.acts[T.obs[g]], +n]))), S = [], rest = []; for (const r of list) if (r.a.kind === 'agility') { r.slot = sl.get(r.a); (S[r.slot] ||= []).push(r) } else rest.push(r)
+    let n = 0; while (S[n]) n++; if (!n) return rest
+    const top = f => { let x = 0; for (let k = 0; k < 60; k++) { let q = 0, t = 0, b = 0, y = x; for (let i = 0; i < n; i++) { let m = null, v = -Infinity; for (const r of S[i]) { const w = f(r) - x * r.t; if (w > v) { v = w; m = r } } q += f(m); t += m.t; if (q - x * t > b) { b = q - x * t; y = q / t } } if (!(y > x * (1 + 1e-12))) break; x = y } return x * (1 + 1e-9) }
+    const all = S.slice(0, n).flat(), ids = k => [...new Set(all.flatMap(r => r[k].map(z => z[0])))], sum = (l, i) => l.reduce((t, z) => t + (z[0] === i ? z[1] : 0), 0)
+    rest.push({ a: { kind: 'agility', key: 'course', reqs: [], m: -1, skill: all[0].a.skill }, t: 1, gp: top(r => r.gp), xs: ids('xs').map(s => [s, top(r => sum(r.xs, s))]), marks: ids('marks').map(s => [s, top(r => sum(r.marks, s))]), out: ids('out').map(i => [i, top(r => sum(r.out, i))]), inp: [], need: 0, mx: 0, tok: 0 }); return rest
+  }
   run(goal, step = 0.03, limit = 1e9, log = 0) {
     const T = this.T, nS = this.nS, st0 = this.root(), xp = Float64Array.from(st0.xp), amt = Float64Array.from(st0.items), nI = this.nI, F = new Map(T.food), mk = new Float64Array(T.fam.length); let gp = st0.gp || 0, tau = 0
     const acts = T.acts.filter(a => a.kind !== 'combat'), fights = new Map(); for (const a of T.acts) if (a.kind === 'combat') { const k = (a.dung === undefined ? a.mon : 'D' + a.dung) + T.styles[a.style].at + T.styles[a.style].gain.map(z => z[0]); if (!fights.has(k)) fights.set(k, a) }
@@ -25,9 +34,9 @@ class Early extends Bound {
       this.only = w.av; this.cmods = null; const out = []
       for (const a of acts) { if (a.kind === 'agility' ? !w.av.has('b' + built.get(a)) || w.lv[a.skill] < a.level : !a.reqs.every(w.ok)) continue; const L = w.lv[a.skill], mm = a.m >= 0 ? this.mtop(a, t, L) : { ml: 0, pool: 0 }; this.pl = mm.pool; if (a.reqs.some(q => q[0] === 1 && this.level(q[2] + 1) > mm.ml + 1)) continue; const o = this.action(a, L, Math.min(99, mm.ml + 1)), xs = [[a.skill, o.xp], ...o.xp2]; out.push({ a, t: o.t, gp: o.gp, xs, marks: [...o.marks], out: [...o.items].filter(z => z[1] > 0), inp: [...o.items].filter(z => z[1] < 0).map(z => [z[0], -z[1]]), need: 0, mx: (mm.mk || 0) * (mm.rate || 0) * (a.m >= 0), tok: this.unl[a.skill][L] / 18500 * this.cap[a.skill] * 0.0015 || 0 }) }
       for (const a of fights.values()) {
-        if (!a.reqs.every(w.ok)) continue; const one = m => { const o = this.kill(m, a.style, w.lv, w.av, w.av); return o && this.bears(T.mon[m], T.styles[a.style].at, w.lv, w.av) ? o : null }; let o
+        if (!a.reqs.every(w.ok)) continue; const one = m => { const o = this.kill(m, a.style, w.lv, w.av, w.av); return o && this.bears(T.mon[m], T.styles[a.style].at, w.lv, w.av) ? (o.drain && out.push({ a, t: 1, gp: 0, xs: [...o.drain], marks: [], out: [], inp: [], need: 0, arms: o.drain.arms }), o) : null }; let o
         if (a.dung === undefined) o = one(a.mon); else { const D = T.dung[a.dung]; o = { t: 0, need: 0, gp: 0, items: new Map(), xp: new Map(), marks: new Map() }; for (const [m, n] of D.mons) { const f = one(m); if (!f) { o = null; break } o.t += n * f.t; o.need += n * f.need; for (const [q, y] of f.marks) o.marks.set(q, (o.marks.get(q) || 0) + n * y); for (const [s, q] of f.xp) o.xp.set(s, (o.xp.get(s) || 0) + n * q); if (D.bones && T.mon[m].bones) o.items.set(T.mon[m].bones[0], (o.items.get(T.mon[m].bones[0]) || 0) + 2 * n * T.mon[m].bones[1]) } if (o) { const l = new Map(D.loot.map(([i, q]) => [i, q * 2])); this.unpack(l); for (const [i, q] of l) o.items.set(i, (o.items.get(i) || 0) + q); o.items.set(D.done, 1) } }
-        if (o) out.push({ a, t: o.t, gp: o.gp, xs: [...o.xp], marks: [...(o.marks || [])], out: [...o.items].filter(z => z[1] > 0), inp: [], need: o.need })
+        if (o) out.push({ a, t: o.t, gp: o.gp, xs: [...o.xp], marks: [...(o.marks || [])], out: [...o.items].filter(z => z[1] > 0), inp: [], need: o.need, arms: o.arms })
       }
       this.only = null; return out
     }
@@ -59,7 +68,7 @@ class Early extends Bound {
     }
     for (let n = 0; n < 5000; n++) {
       const dt = Math.max(5, tau * step), add = r => { const y = { mk: mk.slice(), xp: xp.slice(), amt: amt.slice(), gp: gp + (cg < 1e17 ? dt / cg : 0) }; if (r) T.fam.forEach((f, n) => { if (y.xp[this.SUM] >= f.xp) y.mk[n] += r.mr[n] * dt }); if (r) for (let s = 0; s < nS; s++) y.xp[s] += r.xr[s] * dt; for (let i = 0; i < nI; i++) if (c[i] < 1e17) y.amt[i] += dt / c[i]; return y }
-      let y = add(R); for (let k = 0; k < 12; k++) { const w = world(y, tau + dt); if (w.key === sig) break; sig = w.key; this.ok_ = w.ok; R = solve(this.list = rates(w, Math.exp((Math.round(Math.log(tau + dt + 1) * 4) + 0.5) / 4))); y = add(R); this.world = w }      // mastery as at the end of the time for which this list is used
+      let y = add(R); for (let k = 0; k < 12; k++) { const w = world(y, tau + dt); if (w.key === sig) break; sig = w.key; this.ok_ = w.ok; R = solve(this.laps(this.list = rates(w, Math.exp((Math.round(Math.log(tau + dt + 1) * 4) + 0.5) / 4)))); y = add(R); this.world = w }      // mastery as at the end of the time for which this list is used
       tau += dt; if (log && n % log === 0) console.log(tau.toFixed(0), T.skills.map((z, s) => z.slice(8, 11) + this.level(y.xp[s] + 1)).join(' '), 'gp', y.gp.toFixed(0), R.who.gp, goal.xp.map(([s]) => R.who[s] + ' ' + R.xr[s].toFixed(3)).join())
       if (lost(goal, y)) { let f = 0; for (const [s, q] of goal.xp) if (y.xp[s] > xp[s]) f = Math.max(f, (q - xp[s]) / (y.xp[s] - xp[s])); for (const [i, q] of goal.items) if (y.amt[i] > amt[i]) f = Math.max(f, (q - amt[i]) / (y.amt[i] - amt[i])); if (goal.gp && y.gp > gp) f = Math.max(f, (goal.gp - gp) / (y.gp - gp)); return tau - dt + Math.min(1, Math.max(0, f)) * dt }
       xp.set(y.xp); mk.set(y.mk); amt.set(y.amt); gp = y.gp; if (this.snap) this.snap(tau, xp, gp, amt); if (tau > limit) return tau
@@ -73,7 +82,8 @@ if (require.main === module) {       // node early.js all|goal,goal.. [step] [pa
   const fs = require('fs'), path = require('path'), T = JSON.parse(fs.readFileSync(__dirname + '/tables.json')), D = path.join(__dirname, '../runs/bounds'), read = f => { try { return JSON.parse(fs.readFileSync(f)) } catch { return null } }, [p, m] = (process.argv[4] || '0/1').split('/').map(Number)
   fs.mkdirSync(D, { recursive: true }); const plans = Object.keys(T.goals).map(g => [g, read(path.join(__dirname, '../runs/plans', g + '.json'))]).filter(z => z[1]).sort((x, y) => x[1].seconds - y[1].seconds), l = process.argv[2] === 'all' ? plans.filter((_, n) => n % m === p) : plans.filter(z => process.argv[2].split(',').includes(z[0]))
   for (const [g, pl] of l) {
-    const t = Date.now(), b = new Early(T, T.goals[g]).run(T.goals[g], +process.argv[3] || 0.05, 2 * pl.seconds, +process.env.LOG || 0), f = path.join(D, g + '.json'), o = read(f) || { goal: g }; o.early = Math.max(b, o.early || 0); o.bound = Math.max(o.bound || 0, b); o.plan = pl.seconds; o.gap = 1 - o.bound / o.plan; fs.writeFileSync(f, JSON.stringify(o))
+    const o0 = read(path.join(D, g + '.json')); if (process.argv[2] === 'all' && o0 && o0.v === BV && o0.early) continue      // done before
+    const t = Date.now(), b = new Early(T, T.goals[g]).run(T.goals[g], +process.argv[3] || 0.05, 2 * pl.seconds, +process.env.LOG || 0), f = path.join(D, g + '.json'), o = o0 && o0.v === BV ? o0 : { goal: g, v: BV }; o.early = Math.max(b, o.early || 0); o.bound = Math.max(o.bound || 0, b); o.plan = pl.seconds; o.gap = 1 - o.bound / o.plan; fs.writeFileSync(f, JSON.stringify(o))
     console.log(g.padEnd(24), 'bound', b.toFixed(0), 'best', o.bound.toFixed(0), 'plan', pl.seconds.toFixed(0), 'gap', (100 * o.gap).toFixed(1) + ' %', ((Date.now() - t) / 1000).toFixed(0) + ' s', b > pl.seconds ? 'ABOVE THE PLAN' : '')
   }
 }

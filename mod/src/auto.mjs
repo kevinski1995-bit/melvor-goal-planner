@@ -3,7 +3,7 @@
 const REALM = 'melvorD:Melvor', SLOT = 'melvorD:Extra_Bank_Slot'
 export function createAuto({ S, G, ctx, recalc, changed }) {
   const bank = () => game.bank, pl = () => game.combat.player, qty = (i) => (i ? bank().getQty(i) : 0), on = () => S.auto && !!S.plan
-  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0
+  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0
   const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
   const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; changed() }
 
@@ -77,6 +77,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       if (qty(i) < 1) { ok = false; continue } const slot = i.validSlots.find((s) => !used.has(s.id)) || i.validSlots[0]; if (p.equipItem(i, set, slot, slot.allowQuantity ? qty(i) : 1)) used.add(slot.id); else ok = false
     } return ok
   }
+  /* familiars that the block does not count on go back to the bank, they would be used up */
+  function dismiss(ids) { const p = pl(), want = ids || []; for (const e of p.equipment.equippedArray) if (e.slot.id.startsWith('melvorD:Summon') && e.quantity > 0 && !want.includes(e.item.id)) p.unequipItem(p.selectedEquipmentSet, e.slot) }
   function food(b) {
     const p = pl(), f = p.food, cur = f.currentSlot; if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1) return
     const best = (b.food && b.food.length ? b.food : G.foods()).map(G.item).filter((i) => i && qty(i) > 0).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0]; if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
@@ -92,17 +94,24 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (!want.size) return; if (p.prayerPoints < 200) for (const i of G.bones().map(G.item).filter((i) => i && qty(i) > 0 && !bank().lockedItems.has(i))) { const per = bank().getPrayerPointsPerBone(i); bank().buryItemOnClick(i, Math.ceil((1000 - p.prayerPoints) / per)); if (p.prayerPoints >= 1000) break }
     if (p.prayerPoints > 0) for (const x of want) if (!p.activePrayers.has(x)) p.togglePrayer(x)
   }
+  /* aurora and curse go with magic attacks; one that the plan does not want would only use up runes */
+  function casts(x) {
+    const p = pl(), s = p.spellSelection, a = G.aurora(x.aurora) || undefined, c = G.curse(x.curse) || undefined
+    if (s.aurora !== a) p.toggleAurora(a || s.aurora); if (s.curse !== c) p.toggleCurse(c || s.curse)
+  }
+  /* tablets that are used up: the block is over, like without food */
+  const out = (b) => b.kind === 'combat' && !b.dungeon && (b.tabs || []).some((id) => { const i = G.item(id); return i && qty(i) < 1 && !pl().equipment.checkForItem(i) })
   /* x: block or phase of a dungeon */
   function dress(x) {
-    const ok = equip(x.gear || [], true); const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
-    if (x.spell) { const q = game.attackSpells.getObjectByID(x.spell); if (q && p.spellSelection.attack !== q) p.selectAttackSpell(q) } prayers(x.prayers); potion(x.pot, game.combat); food(x); return ok
+    dismiss(x.tabs); const ok = equip((x.gear || []).concat(x.tabs || []), true); const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
+    if (x.spell) { const q = game.attackSpells.getObjectByID(x.spell); if (q && p.spellSelection.attack !== q) p.selectAttackSpell(q); casts(x) } prayers(x.prayers); potion(x.pot, game.combat); food(x); return ok
   }
 
   /* ---- starting a block */
   const free = () => { const a = game.activeAction; return !a || !a.isActive || a.stop() !== false }
   function start(b) {
     if (b.kind === 'combat') return fight(b); const s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill), a = b.act && G.action(b.skill, b.act, b.kind); if (!free()) return false
-    equip((b.gear || []).concat(b.tabs || []), true); potion(b.pot, s); supply(b, 0)
+    dismiss(b.tabs); equip((b.gear || []).concat(b.tabs || []), true); potion(b.pot, s); supply(b, 0)
     if (b.kind === 'course') { s.startAgilityOnClick(); return true } if (!a) return false; if (a.level > s.level) return false
     switch (b.skill) {
       case 'melvorD:Woodcutting': for (const t of [...s.activeTrees]) s.selectTree(t); s.selectTree(a); if (s.treeCutLimit > 1) for (const t of s.actions.filter((t) => t !== a && t.realm === a.realm && s.isTreeUnlocked(t)).sort((x, y) => y.level - x.level).slice(0, s.treeCutLimit - 1)) s.selectTree(t); break
@@ -135,7 +144,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const k = G.skill(b.skill); if (b.kind === 'combat') {
       const c = game.combat; if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b)
       if (c.paused) { const n = c.areaProgress - (c.selectedArea.monsters.length - 3), x = b.parts && b.parts.find((y) => y.phase === (n === 0 ? '1' : n === 1 ? '2' : 'end')); if (!x || dress(x)) c.resumeDungeon() }
-      else if (!b.dungeon) { equip(b.gear || [], true); prayers(b.prayers) } food(b)
+      else if (!b.dungeon) { equip((b.gear || []).concat(b.tabs || []), true); prayers(b.prayers) } food(b)
     } else { supply(b, part); equip((b.gear || []).concat(b.tabs || []), true); if (b.skill === 'melvorD:Thieving') food(b) } potion(b.pot, b.kind === 'combat' ? game.combat : k); pool(b)
   }
   /* chests and tokens count at once in the plan */
@@ -179,6 +188,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (fled > 2) { fled = 0; if (wentOut++) return pause('a_danger'); recalc(); return }
     if (b.k === 'buy') { if (!shop(b)) return failed(b); fails = 0; return }
     const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
+    if (out(b) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
     if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }
     const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else failed(b)
   }

@@ -35,6 +35,7 @@ export function owned(key) {
 }
 /* the planner splits Into the Mist into phases "id/phase"; entries "upgrade:X" stand for a purchase in the shop */
 export const dungeon = (id) => game.dungeons.getObjectByID(id.split('/')[0])
+export const aurora = (id) => id && loose(game.auroraSpells, id), curse = (id) => id && loose(game.curseSpells, id)
 export const bought = (id) => (id.startsWith('upgrade:') ? loose(game.shop.purchases, id.slice(8)) : undefined)
 const courses = () => game.agility.courses.values()
 

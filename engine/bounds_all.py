@@ -1,11 +1,15 @@
 """Proven lower bounds for the stored plans:  python3 bounds_all.py goal,goal..|plain [seconds per goal for branch and bound] [oldest age in h]  ->  runs/bounds/<goal>.json
 plain = every goal without fighting. A bound stays valid when a better plan is found, so the best one is kept."""
-import json,os,resource,subprocess,sys,time
+import json,os,re,resource,subprocess,sys,time
 import lp_bound as L
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+BV=int(re.search(r'const BV = (\d+)',open(f'{R}/js/bound.js').read()).group(1))
+def stored(q,g):      # bounds with an old number may be wrong
+    d=json.load(open(q)) if os.path.exists(q) else {}
+    return d if d.get('v')==BV else dict(goal=g,v=BV)
 FIGHT=('att','str','def','hp','rng','ran','mag','pray','slay','dung','all','mon','kill')
 def run(g,secs):
-    t=time.time(); f=f'/tmp/lpb_{os.getpid()}.json'; p=json.load(open(f'{R}/runs/plans/{g}.json')); q=f'{R}/runs/bounds/{g}.json'; old=json.load(open(q)) if os.path.exists(q) else {}
+    t=time.time(); f=f'/tmp/lpb_{os.getpid()}.json'; p=json.load(open(f'{R}/runs/plans/{g}.json')); q=f'{R}/runs/bounds/{g}.json'; old=stored(q,g)
     try: subprocess.run(['node','--max-old-space-size=3000',f'{R}/js/bound.js',g,f],check=True,capture_output=True,timeout=300)
     except Exception as e: return print(g,'no program',str(getattr(e,'stderr',e))[-300:],flush=True)
     data=L.load(f); os.remove(f); d=data[0]; n=len(d['c']); _,b,_,_=L.solve(f,4*secs,True,data=data); m=[]
@@ -16,4 +20,5 @@ def run(g,secs):
 if __name__=='__main__':
     secs=float(sys.argv[2]) if len(sys.argv)>2 else 60; G=json.load(open(f'{R}/js/tables.json'))['goals']
     P={g:json.load(open(f'{R}/runs/plans/{g}.json'))['seconds'] for g in G if os.path.exists(f'{R}/runs/plans/{g}.json')}
-    for g in sorted((g for g in P if not g.startswith(FIGHT)),key=P.get) if sys.argv[1]=='plain' else sys.argv[1].split(','): run(g,secs)
+    for g in sorted((g for g in P if not g.startswith(FIGHT)),key=P.get) if sys.argv[1]=='plain' else sys.argv[1].split(','):
+        if sys.argv[1]!='plain' or 'mip' not in stored(f'{R}/runs/bounds/{g}.json',g): run(g,secs)

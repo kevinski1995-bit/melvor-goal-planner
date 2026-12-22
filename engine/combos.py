@@ -36,6 +36,25 @@ for pid,p in SHOP.items():
 def gloves_for(a):
     """gloves that use a charge on a"""
     return [g for g in GLOVES.values() if any(t==a.skill.split(':')[1]+'Action' and (not c or a.extra.get('cat') in c) and (not gem or a.extra.get('gems')) for t,c,gem in g['on'])]
+RAW={i for a in ACTIONS if a.skill=='melvorD:Cooking' for i in a.inputs}; ORES={i for a in ACTIONS if a.skill=='melvorD:Smithing' for i in a.inputs}
+SYN={frozenset((s['summonIDs'][0],s['summonIDs'][1])):s.get('consumesOn',[]) for s in SK['melvorD:Summoning']['synergies']}
+def _on(c,a,pot):
+    """how often an action of a sets off this consumption: (every time, only when it works, only when it fails)"""
+    if c['type']!=a.skill.split(':')[1]+'Action': return (0,0,0)
+    e=a.extra; first=next(iter(a.outputs),None)
+    if 'categoryIDs' in c and e.get('cat') not in c['categoryIDs']: return (0,0,0)
+    if 'subcategoryIDs' in c and not any(z in e.get('subcats',()) for z in c['subcategoryIDs']): return (0,0,0)
+    if any(k in c and a.id not in c[k] for k in ('actionIDs','npcIDs')): return (0,0,0)
+    if 'consumedItemIDs' in c and not any(i in a.inputs for i in c['consumedItemIDs']): return (0,0,0)
+    if 'activePotionIDs' in c and not (pot and pot['item'] in c['activePotionIDs']): return (0,0,0)
+    if c.get('actionGivesGems') and not e.get('gems') or c.get('nestGiven'): return (0,0,0)      # nests are rare, the few tablets for them are left out
+    if c.get('smithedVersionExists') and first not in ORES or c.get('cookedVersionExists') and first not in RAW: return (0,0,0)
+    if 'succesful' in c: return (0,0.75 if c.get('commonDropObtained') else 1,0) if c['succesful'] else (0,0,1)
+    return (1,0,0)
+def consumed(a,fl,pot):
+    """tablets used per action for every familiar worn: each one's own event, and both by the event of their synergy"""
+    both=[_on(c,a,pot) for c in SYN.get(frozenset(f['id'] for f in fl),[])] if len(fl)==2 else []
+    return [tuple(sum(x) for x in zip((0,0,0),*both,*[_on(c,a,pot) for c in ITEMS[f['item']].get('consumesOn',[])])) for f in fl]
 def combos(a):
     """list of (name, extra_mods, tablets(list of familiar dicts), potion or None, reqs)"""
     if a.kind=='combat':
@@ -44,19 +63,24 @@ def combos(a):
     tabs=[((),[],[])]
     fams=[f for f in FAMILIARS if a.skill in f['consume_skills'] or (a.skill in f['skills'])]
     for f in fams:
-        if a.skill in f['consume_skills'] and rel(f['mods'],a): tabs.append(((f['id'],),[f],f['mods']))
+        if a.skill in f['consume_skills']: tabs.append(((f['id'],),[f],f['mods']))
         elif a.skill in f['skills']: tabs.append(((f['id'],),[f],f['mods']))   # equipped only for 2.5x marks
+    own=[f for f in fams if a.skill in f['consume_skills']]
+    for n,f in enumerate(own):                         # two that are both used up here, without a synergy
+        for g in own[n+1:]:
+            if frozenset((f['id'],g['id'])) not in SYN: tabs.append(((f['id'],g['id']),[f,g],f['mods']+g['mods']))
     for s in SYNERGIES:
-        if not s['mods'] or not rel(s['mods'],a): continue
         fa,fb=FAM_BY_ID[s['a']],FAM_BY_ID[s['b']]
-        if a.skill not in fa['consume_skills'] and a.skill not in fb['consume_skills']: continue
+        if not (rel(s['mods'],a) and (a.skill in fa['consume_skills'] or a.skill in fb['consume_skills'])) and a.skill not in s['consume_skills']: continue
         tabs.append(((fa['id'],fb['id']),[fa,fb],fa['mods']+fb['mods']+s['mods']))
     out=[]
     for p in pots:
         for names,fl,tm in tabs:
             reqs=[]
-            if len(fl)==2:
+            if len(fl)==2 and frozenset(names) in SYN and not rel(sum((s['mods'] for s in SYNERGIES if {s['a'],s['b']}==set(names)),[]),a) and not any(sum(x) for x in consumed(a,fl,p)): continue      # does nothing here
+            if len(fl)==2 and frozenset(names) in SYN:
                 reqs=[(('marks',fl[0]['id']),MARK_LEVELS[fl[1]['tier']]),(('marks',fl[1]['id']),MARK_LEVELS[fl[0]['tier']])]
+            if p: tm=[(k,{},v) if k=='potionCharges' and p['item'].rsplit('_',1)[0]==sc.get('actionID') else (k,sc,v) for k,sc,v in tm]      # more charges for this potion
             nm=(p['item'].split(':')[1] if p else '')+('+'+'+'.join(n.split(':')[1] for n in names) if names else '')
             out.append((nm,(p['mods'] if p else [])+tm, fl, p, reqs))
             for g in gloves_for(a): out.append((nm+'+'+g['item'].split(':')[1],(p['mods'] if p else [])+tm+g['mods'],fl,p,reqs+[(('item',g['item']),1)]))
