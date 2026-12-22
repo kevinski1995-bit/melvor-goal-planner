@@ -449,3 +449,27 @@
 {"t":1797973006156,"g":"r_mixed","way":"base","from":"str99","start":2167512.609096552,"end":2157751.9946421413,"before":2151370.785023825,"better":false,"blocks":214,"secs":240.226}
 {"t":1797973006459,"g":"p_pray_slay","way":"over","fail":"no start","secs":0.002}
 {"t":1797973034824,"g":"p_range_hp","way":"base","from":"hp99","start":2286932.720517562,"end":1890043.265778701,"before":1865660.8015069014,"better":false,"blocks":163,"secs":168.89}
+{"t":1797973037034,"g":"p_pray_magic","way":"after","from":"slay80","start":2575665.7619086574,"end":2324386.0793518727,"before":2588528.091567258,"better":true,"blocks":166,"secs":169.936}
+{"t":1797973042424,"g":"p_att_slay","way":"old","start":1939865.8069784767,"end":1904528.5372836133,"before":1939865.8069784767,"better":false,"blocks":188,"secs":169.289}
+{"t":1797973045154,"g":"p_pray_magic","way":"fresh","start":2702210.2598609296,"end":2317851.259557204,"before":2588528.091567258,"better":true,"blocks":167,"secs":170.022}
+{"t":1797973070666,"g":"p_range_slay","way":"join","from":"range99>slay99","start":2666902.234488743,"end":2320948.849865324,"before":2351850.2472876725,"better":true,"blocks":163,"secs":169.814}
+{"t":1797973070956,"g":"p_att_hp","way":"over","fail":"no start","secs":0.002}
+{"t":1797973072101,"g":"r_metal","way":"join","from":"p_smith_craft>mine99","start":1178750.8142002076,"end":1120397.0993209304,"before":1139329.980118359,"better":true,"blocks":129,"secs":207.958}
+{"t":1797973072478,"g":"p_att_slay","way":"over","fail":"no start","secs":0.002}
+{"t":1797973080368,"g":"r_metal","way":"join","from":"p_smith_craft>mine99","start":1178750.8142002076,"end":1103516.9796974808,"before":1139329.980118359,"better":true,"blocks":133,"secs":212.657}
+{"t":1797973111706,"g":"r_peace","way":"old","start":5262748.487180551,"end":5241269.063671408,"before":5262748.487180551,"better":true,"blocks":780,"secs":451.856}
+{"t":1797973116442,"g":"r_combat","way":"old","start":3392279.2016257574,"end":3340311.237755561,"before":3392279.2016257574,"better":true,"blocks":214,"secs":339.61}
+{"t":1797973124202,"g":"r_craft","way":"over","from":"r_peace","start":4804588.979896728,"end":4359741.744735304,"before":3041402.8160106405,"better":false,"blocks":537,"secs":317.613}
+{"t":1797973134353,"g":"p_range_slay","way":"join","from":"range99>slay99","start":2666098.1518598944,"end":2355549.0323245754,"before":2351850.2472876725,"better":false,"blocks":203,"secs":169.938}
+{"t":1797973141642,"g":"p_agi_thiev","way":"after","from":"r_shoot","start":3971867.647529514,"end":3450430.396306951,"before":1461184.7556745647,"better":false,"blocks":275,"secs":173.387}
+{"t":1797973170672,"g":"p_mine_rune","way":"fresh","start":923621.9832929221,"end":847521.8191043221,"before":776562.3232256473,"better":false,"blocks":122,"secs":169.744}
+{"t":1797973170970,"g":"p_rune_magic","way":"old","start":1747891.1165416827,"end":1746190.0491771689,"before":1747891.1165416827,"better":false,"blocks":105,"secs":169.725}
+{"t":1797973176038,"g":"p_range_hp","way":"join","from":"range99>hp99","start":2219180.5934763583,"end":2115099.776703545,"before":1865660.8015069014,"better":false,"blocks":161,"secs":169.792}
+{"t":1797973176594,"g":"p_att_hp","way":"fresh","start":2557603.3980496894,"end":2179672.9710825756,"before":1578376.9277474256,"better":false,"blocks":120,"secs":169.79}
+{"t":1797973200946,"g":"rune99","way":"after","from":"att99","start":865962.3029018076,"end":572641.6460702395,"before":493629.21611181705,"better":false,"blocks":101,"secs":120.102}
+{"t":1797973204879,"g":"p_fire_fletch","way":"after","from":"thiev80","start":1482180.9651930504,"end":1261346.21416827,"before":1011052.498727639,"better":false,"blocks":214,"secs":169.753}
+{"t":1797973207131,"g":"p_mine_rune","way":"base","from":"rune99","start":867466.3519816406,"end":855503.8811630923,"before":776562.3232256473,"better":false,"blocks":46,"secs":169.75}
+{"t":1797973207131,"g":"r_runes","way":"join","from":"mine99>p_rune_magic","start":2062963.2960976865,"end":1968490.3506465815,"before":1909329.0021602302,"better":false,"blocks":131,"secs":207.927}
+{"t":1797973212684,"g":"p_str_def","way":"join","from":"str99>def99","start":1293896.5434412928,"end":1208345.370538119,"before":1244745.991296321,"better":true,"blocks":164,"secs":169.875}
+{"t":1797973215389,"g":"p_mine_rune","way":"old","start":776562.3232256473,"end":763762.336451093,"before":776562.3232256473,"better":true,"blocks":92,"secs":169.79}
+{"t":1797973246631,"g":"p_att_slay","way":"old","start":1866344.601444374,"end":1825431.3296348415,"before":1866344.601444374,"better":true,"blocks":181,"secs":173.808}
