@@ -49,7 +49,7 @@ export async function setup(ctx) {
   async function calculate(fresh) {
     const me = S.id = ++id, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
     if (fresh) { S.plan = null; S.done = 0; S.first = 0 } S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return
-    const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
+    const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood, S.minCh), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
     S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: S.goals, state, alt, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45) }); S.budget = fresh ? full : Math.min(full, 45)
   }
   function receive(m) {

@@ -94,12 +94,12 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* in a dungeon or stronghold the game allows no other equipment and food until the upgrade for it is bought */
   const fixed = () => { const c = game.combat, m = pl().modifiers; return c.selectedArea !== undefined && (c.areaType === CombatAreaType.Dungeon && !(m.dungeonEquipmentSwapping > 0) || c.areaType === CombatAreaType.Stronghold && !(m.strongholdEquipmentSwapping > 0)) }
   const free1 = (b) => (G.stronghold(b.dungeon) ? pl().modifiers.strongholdEquipmentSwapping : pl().modifiers.dungeonEquipmentSwapping) > 0
-  const healing = (i) => (qty(i) + pl().food.slots.reduce((s, z) => s + (z.item === i ? z.quantity : 0), 0)) * G.heal(i)      // all there is of one kind
+  const healing = (i, b) => (qty(i) + pl().food.slots.reduce((s, z) => s + (z.item === i ? z.quantity : 0), 0)) * G.heal(i, b.ch)      // all there is of one kind
   /* hitpoints of food that one run takes in the plan */
-  const perRun = (b) => { const f = new Set(G.foods()); return (b.needs || []).filter((z) => f.has(z[0])).reduce((s, [i, q]) => s + q * G.heal(G.item(i)), 0) / Math.max(1, b.n) }
+  const perRun = (b) => { const f = new Set(G.foods()); return (b.needs || []).filter((z) => f.has(z[0])).reduce((s, [i, q]) => s + q * G.heal(G.item(i), b.ch), 0) / Math.max(1, b.n) }
   /* so a run starts with one kind of food that lasts for all of it. False: no kind does */
   function provisions(b) {
-    const p = pl(), f = p.food, best = G.foods().map(G.item).filter(Boolean).sort((a, c) => healing(c) - healing(a))[0], need = perRun(b) * 0.95; if (!(need > 0)) { food(b); return true } if (!best || healing(best) < need) return false
+    const p = pl(), f = p.food, best = G.foods().map(G.item).filter(Boolean).sort((a, c) => healing(c, b) - healing(a, b))[0], need = perRun(b) * 0.95; if (!(need > 0)) { food(b); return true } if (!best || healing(best, b) < need) return false
     if (f.currentSlot.item !== best) { let k = f.slots.findIndex((s) => s.item === best); if (k < 0) k = f.slots.findIndex((s) => !(s.quantity > 0)); if (k >= 0) p.selectFood(k); else p.unequipFood() }
     if (qty(best) > 0) p.equipFood(best, qty(best)); return f.currentSlot.item === best
   }
@@ -171,7 +171,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const c = t.categories.find((c) => c.id.split(':').pop() === b.task); if (c) t.selectTask(c, true, false, true); return false
   }
   function fight(b) {
-    if (b.dungeon && !b.parts && !free1(b) && free() && !provisions(b)) { S.minFood = perRun(b) * 0.95; wait = Date.now() + 3000; if (Date.now() - dry > 20000) { dry = Date.now(); recalc() } return null }      // the new plan does not count kinds of which there is too little
+    if (b.dungeon && !b.parts && !free1(b) && free() && !provisions(b)) { S.minFood = perRun(b) * 0.95; S.minCh = b.ch; wait = Date.now() + 3000; if (Date.now() - dry > 20000) { dry = Date.now(); recalc() } return null }      // the new plan does not count kinds of which there is too little
     const c = game.combat, x = b.parts ? b.parts[0] : b, p = pl(); if (b.task) roll(b)
     if (!free()) return false; if (!dress(x)) return false
     if (p.hitpoints < p.stats.maxHitpoints * 0.5 && !(p.food.currentSlot.quantity > 0)) { wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return null }      // the new plan makes food if that is faster than waiting
@@ -184,7 +184,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       const c = game.combat, p0 = pl(); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b)
       if (c.paused) { const n = c.areaProgress - (c.selectedArea.monsters.length - 3), x = b.parts && b.parts.find((y) => y.phase === (n === 0 ? '1' : n === 1 ? '2' : 'end')); if (!x || dress(x)) c.resumeDungeon() }
       else if (!b.dungeon) { equip((b.gear || []).concat(stacks(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) prayers(b.prayers); if (!b.parts) stance(b)
-      if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
+      if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item, b) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
     } else { supply(b, part); equip((b.gear || []).concat(stacks(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') food(b) } potion(b.pot, b.kind === 'combat' ? game.combat : k); pool(b)
   }
   /* chests and tokens count at once in the plan */

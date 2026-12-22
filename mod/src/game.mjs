@@ -57,12 +57,12 @@ export function stock() {
   for (const id of meta.items) if (id.startsWith('tasks:')) { const c = loose(game.combat.slayerTask.categories, id.slice(6)); if (c && c.tasksCompleted) m.set(id, c.tasksCompleted) }
   return m
 }
-/* what a piece of food really heals when it is eaten late (the same rule as in the planner) */
-export const heal = (i) => { const p = game.combat.player; return Math.min(p.getFoodHealing(i), p.stats.maxHitpoints * 0.7) }
+/* what a piece of food really heals: at most what is missing (ch of the block, in the unit of the tables), the same rule as in the planner */
+export const heal = (i, ch) => { const h = game.combat.player.getFoodHealing(i), base = i.healsFor * numberMultiplier; return ch > 0 && base > 0 ? h * Math.min(1, ch * numberMultiplier / base) : h }
 /* minFood: food of which there is less than that many hitpoints is left out, because a dungeon has to be done with one kind */
-export function snapshot(minFood) {
+export function snapshot(minFood, ch) {
   const s = { xp: {}, mxp: {}, pool: {}, items: Object.fromEntries(stock()), marks: {}, own: [], gp: game.gp.amount, locked: [...game.bank.lockedItems].map((i) => i.id) }
-  if (minFood > 0) for (const id of meta.food) if (s.items[id] && s.items[id] * heal(item(id)) < minFood) delete s.items[id]
+  if (minFood > 0) for (const id of meta.food) if (s.items[id] && s.items[id] * heal(item(id), ch) < minFood) delete s.items[id]
   for (const id of meta.skills) { const k = skill(id); if (!k) continue; s.xp[id] = k.xp; if (k.hasMastery) s.pool[id] = k.getMasteryPoolXP(game.realms.getObjectByID(REALM)) }
   for (const [id, sk] of meta.mids) { const k = skill(sk), a = k && k.actions.getObjectByID(id); if (a) { const x = k.getMasteryXP(a); if (x > 0) s.mxp[id] = x } }
   for (const id of meta.marks) { const a = game.summoning.actions.getObjectByID(id), n = a ? game.summoning.getMarkCount(a) : 0; if (n) s.marks[id] = n }

@@ -14,11 +14,6 @@ class GoalSearch extends Search {
   tier(st, key) { return this.T.tiers[key] ? super.tier(st, key) : NEVER }      // an action that the running game does not have
   /* food for a dungeon with a reserve: the planner knows the average damage, and a run that ends without food is lost as a whole */
   run(...l) { const o = super.run(...l); if (o) o.need *= 1.4; return o }
-  /* food heals at most what is missing: with few hitpoints a large meal is partly wasted. It is eaten late, so about 70 % of the hitpoints are missing then */
-  fight(st, a, lvA = this.levels(st), ...l) {
-    const L = lvA[this.cs.indexOf(this.HP)]; if (L !== this.hpL) { this.heal0 ||= this.foodHeal; this.heals ||= []; this.hpL = L; this.foodHeal = this.heals[L] ||= this.heal0.map(x => Math.min(x, L * 0.7)) }
-    return super.fight(st, a, lvA, ...l)
-  }
   done(st) { for (const g of this.goal.own) if (!st.own[g]) return false; return super.done(st) }
   fix(pl, z) {
     if (z.kind === 'mxp' && !this.keys.some(k => this.T.acts[this.T.tiers[k][0]].m === z.what)) return null
@@ -109,6 +104,7 @@ function show(P, pl) {
     if (u[0] === 'goal') { const G = P.goal; b.cond = G.gp && !G.xp.length && !G.items.length ? { t: 'gp', qty: G.gp } : { t: 'time' } }
     if (combat) {
       const v = P.vars[g.c], r = steps.reduce((x, y) => y[3] > x[3] ? y : x)[2]; Object.assign(b, { mon: a0.dung === undefined ? a0.mon : null, dungeon: a0.dung === undefined ? null : T.dung[a0.dung].id, style: (T.styles[a0.style].ns || 'melvorD:') + a0.style, gear: r.worn.map(I), prayers: v.pr.map(p => T.prayers[p].id), pot: v.pot >= 0 ? I(T.cpots[v.pot].i) : null, tabs: v.fam.map(f => I(T.cfam[f].i)), cons: v.con >= 0 ? [I(T.ccons[v.con].i)] : [], passive: r.pas >= 0 ? I(r.pas) : null, task: v.task || r.task ? T.slay[P.tierOf(T.mon[a0.mon])]?.id || null : null, food: P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I) })
+      b.ch = r.stats && r.stats.ch      // the most that a piece of food heals in this fight, in the unit of the tables
       if (T.styles[a0.style].at === 'magic') { const sp = P.spell(s0, P.levels(s0)[P.cs.indexOf(P.MAG)]); b.spell = sp ? sp.id : null; b.aurora = v.aur >= 0 ? T.auras[v.aur].id : null; b.curse = v.cur >= 0 ? T.curses[v.cur].id : null }
     } else if (!course) { const c = a.combos[g.c], l = steps[steps.length - 1][2]; b.gear = [...new Set(l.map(z => z[0]).concat(c.use).map(I))]; b.cons = c.cons.map(z => I(z[0]))
       if (s0.items[T.mist] >= 1) { const seen = new Set(); for (const [i, s] of l) { if (seen.has(s) && T.pas.includes(i)) b.passive = I(i); seen.add(s) } }      // the second piece of a slot belongs in the passive slot
