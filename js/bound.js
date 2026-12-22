@@ -13,9 +13,9 @@ class Bound extends Core {
     const T = this.T, S = Object.create(null), sp = new Map(), x = this.X(L + 1 > 99 ? 99 : L + 1) - (L >= 99 ? -1e12 : 1)
     const reach = rq => rq.every(q => !(q[0] === 0 && q[1] === a.skill && q[2] > x)), put = (o, l, n = 1) => { for (const m of l) { const k = m.length === 3 ? m[0] + '|' + m[2] : m[0], v = m[1] * n; if (LOW.has(m[0]) ? v < 0 : v > 0) o[k] = (o[k] || 0) + v } }
     const best = ls => { const o = Object.create(null); for (const l of ls) { const p = Object.create(null); put(p, l); for (const k in p) if (o[k] === undefined || Math.abs(p[k]) > Math.abs(o[k])) o[k] = p[k] } for (const k in o) S[k] = (S[k] || 0) + o[k] }
-    const gr = new Map(); for (const [g, l] of a.boost) { const b = T.boosts[g]; if (!b.ok || !reach(b.reqs)) continue; if (b.kind === 'agility' && b.group) { if (!gr.has(b.group)) gr.set(b.group, []); gr.get(b.group).push(l) } else put(S, l) } for (const l of gr.values()) best(l)
-    for (const [L0, sl, mx, l] of a.mast) if (ml >= L0) put(S, l, sl ? Math.floor((Math.min(ml, mx) - L0) / sl) + 1 : 1); for (const p of a.pool) put(S, p[1])
-    best((a.combos || []).filter(c => reach(c.reqs)).map(c => c.mods)); const sl = new Map(); for (const g of a.gear) if (reach(g[3])) { if (!sl.has(g[1])) sl.set(g[1], []); sl.get(g[1]).push(g[2]) } for (const l of sl.values()) best(l)
+    const gr = new Map(); for (const [g, l] of a.boost) { const b = T.boosts[g]; if (!b.ok || this.only && !this.only.has('b' + g) || !reach(b.reqs)) continue; if (b.kind === 'agility' && b.group) { if (!gr.has(b.group)) gr.set(b.group, []); gr.get(b.group).push(l) } else put(S, l) } for (const l of gr.values()) best(l)
+    for (const [L0, sl, mx, l] of a.mast) if (ml >= L0) put(S, l, sl ? Math.floor((Math.min(ml, mx) - L0) / sl) + 1 : 1); for (const p of a.pool) if (!this.only || p[0] <= this.pl) put(S, p[1])
+    best((a.combos || []).filter(c => reach(c.reqs) && (!this.only || this.only.usable(c))).map(c => c.mods)); const sl = new Map(); for (const g of a.gear || []) if (reach(g[3]) && (!this.only || this.only.has(g[0]))) { if (!sl.has(g[1])) sl.set(g[1], []); sl.get(g[1]).push(g[2]) } for (const l of sl.values()) best(l)
     const s = Object.create(null), pr = []; for (const k in S) { const [n, j] = k.split('|'); if (j !== undefined) pr.push([n, S[k], +j]); else s[n] = S[k] } return [s, pr]
   }
   /* one action at its best: {t seconds, xp, gp, out, inp (least), xp2, mk mastery units, xp0 least XP} */
@@ -59,6 +59,15 @@ class LP {
     this.rows.forEach((r, n) => { if (n === gpRow || r[2] !== 0 || r[3] !== null) return; const neg = r[0].filter((j, k) => r[1][k] < 0); if (neg.length !== 1 || !sell.has(neg[0]) || users.get(neg[0]) !== 2) return; const p = price.get(neg[0]); r[0].forEach((j, k) => { if (j !== neg[0]) add.set(j, (add.get(j) || 0) + p * r[1][k]) }); add.delete(neg[0]); gone.add(n); dead.add(neg[0]) })
     this.rows[gpRow] = [[...add.keys()], [...add.values()], G[2], G[3], G[4]]; this.rows = this.rows.filter((_, n) => !gone.has(n)); this.keepOnly(j => !dead.has(j)); return this
   }
+  /* a source that brings no more of anything per second than another one, and needs no less, is never needed: the time can go to the other one */
+  prune() {
+    const N = this.c.length, col = Array.from({ length: N }, () => null), cand = []; this.name.forEach((s, j) => { if (/^[kn]:/.test(s) && this.at[j] < 0 && this.c[j] > 0) { col[j] = new Map(); cand.push(j) } })
+    this.rows.forEach((r, n) => { const sg = r[2] === null ? -1 : 1, both = r[2] !== null && r[3] !== null; r[0].forEach((j, k) => { if (col[j]) { const x = r[1][k] * sg / this.c[j]; if (both) col[j].set(n + 'b', -Math.abs(x)); col[j].set(n, x) } }) })
+    const inf = cand.map(j => { const p = [], m = []; for (const [r, x] of col[j]) (x > 0 ? p : m).push([r, x]); return { j, p, m, col: col[j] } }), dead = new Set(), best = new Map()
+    for (const a of inf) for (const [r] of a.p) { const l = best.get(r); if (l) l.push(a); else best.set(r, [a]) }
+    for (const a of inf) { let l = inf; for (const [r] of a.p) if (best.get(r).length < l.length) l = best.get(r); for (const b of l) { if (b === a || dead.has(b.j)) continue; if (a.p.every(([r, x]) => (b.col.get(r) || 0) >= x - 1e-12) && b.m.every(([r, x]) => x >= (a.col.get(r) || 0) - 1e-12)) { dead.add(a.j); break } } }
+    this.keepOnly(j => !dead.has(j)); return dead.size
+  }
   keepOnly(f) { const m = []; let n = 0; const keep = this.c.map((_, j) => { const k = f(j); m.push(k ? n++ : -1); return k }), cut = l => l.filter((_, j) => keep[j]); this.c = cut(this.c); this.ub = cut(this.ub); this.int = cut(this.int); this.name = cut(this.name); this.at = cut(this.at); for (const r of this.rows) { const l = r[0].map((j, k) => [m[j], r[1][k]]).filter(z => z[0] >= 0); r[0] = l.map(z => z[0]); r[1] = l.map(z => z[1]) } this.map = m }
   staged(n, goalZ) {
     const Q = new LP(), state = this.name.map(s => /^(z|own|buy|mas|pool|spend):/.test(s)), col = this.name.map((s, j) => { const l = []; for (let t = 0; t < n; t++) { if (this.at[j] >= 0 && this.at[j] !== t) { l.push(-1); continue } const g = goalZ.get(j); l.push(Q.v(s + '@' + t, this.c[j], g !== undefined && g > t ? 0 : this.ub[j], this.int[j] && g === undefined ? 1 : 0)) } return l })
@@ -82,16 +91,17 @@ Bound.prototype.program = function (goal, UB, opt = {}) {
   // highest level a skill can reach within UB: best XP per second at any level it can have
   const acts = T.acts.filter(a => a.kind !== 'combat' && !a.reqs.some(q => q[0] === 9) && a.kind !== 'agility'), bySkill = T.skills.map((_, s) => acts.filter(a => a.skill === s)), req = a => Math.max(0, ...a.reqs.filter(q => q[0] === 0 && q[1] === a.skill).map(q => q[2]))
   const top = T.skills.map((_, s) => { if (this.cs.includes(s)) return 99; let L = this.level(st0.xp[s]); for (; L < 99; L++) { let r = 0; for (const a of bySkill[s]) if (req(a) <= this.X(L) + 1) { const o = this.action(a, L); r = Math.max(r, o.xp / o.t) } r *= 1.0; const extra = s === this.SUM ? 3 : s === T.skills.indexOf('melvorD:Firemaking') ? 20 : 0; if (st0.xp[s] + (r + extra) * UB < this.X(L + 1)) break } return L })
-  this.reachCombat(UB, top)
+  if (opt.W) opt.W.lv.forEach((L, s) => { top[s] = s === this.AGI ? Math.max(top[s], L) : L }); else this.reachCombat(UB, top)
   const single = goal.xp.length === 1 && !goal.items.length && !goal.gp && !goal.mxp.length ? goal.xp[0] : null; if (single) top[single[0]] = Math.min(top[single[0]], Math.max(this.level(st0.xp[single[0]]), this.level(single[1] + 1) - 1))      // the plan ends at this level
   // what can exist at all within UB
-  const have = new Set(T.mat.map(z => z[0])), okRq = rq => rq.every(q => q[0] === 0 ? this.level(q[2] + 1) <= top[q[1]] : q[0] === 2 ? have.has(q[1]) : true);
+  const W = opt.W && opt.W.av, have = new Set(T.mat.map(z => z[0])), okRq = rq => rq.every(q => q[0] === 0 ? this.level(q[2] + 1) <= top[q[1]] : q[0] === 2 ? have.has(q[1]) : true);
   const drops = this.kills(top, null); for (const c of drops) c.ready = T.acts.find(a => a.key === c.key).reqs.filter(q => q[0] === 2).map(q => q[1])
   const can = new Set(); for (let old = -1; old !== have.size + can.size;) {
     old = have.size + can.size; for (const [i, l] of T.open) if (have.has(i)) for (const [o] of l) have.add(o); for (const [i, , , rq, cost] of T.shop) if (okRq(rq) && cost.every(c => have.has(c[0]))) have.add(i); for (const [i] of T.gloves) have.add(i); T.boosts.forEach((b, g) => { if (b.ok && !this.noBuy[g] && okRq(b.reqs) && b.cost.every(c => have.has(c[0])) && b.anc.every(h => can.has('b' + h))) can.add('b' + g) })
     for (const c of drops) if (c.ready.every(i => have.has(i))) for (const i of c.items.keys()) have.add(i)
     for (const a of acts) if (!can.has(a) && this.level(req(a) + 1) <= top[a.skill] && okRq(a.reqs) && a.inp.every(i => have.has(i[0]))) { can.add(a); for (const L of [top[a.skill]]) for (const [i, q] of this.action(a, L).items) if (q > 0) have.add(i) }
   }
+  if (W) { for (const i of [...have]) if (!W.has(i)) have.delete(i); for (const z of [...can]) if (typeof z === 'string' && !W.has(z)) can.delete(z) }
   const okC = c => okRq(c.reqs) && c.tabs.every(t => have.has(t[0])) && (!c.pot || have.has(c.pot[0]))
   // level bands: the end of a band is a level where something of this skill is unlocked
   const only = goal.xp.map(z => z[0]).filter(x => this.cs.includes(x)), meleeOnly = only.length && only.every(x => x === this.ATT || x === this.STR), rngOnly = only.length && only.every(x => x === this.RNG), styles = Object.keys(T.styles).filter(z => meleeOnly ? T.styles[z].at === 'melee' : rngOnly ? T.styles[z].at === 'ranged' : true)     // other styles then only bring loot (idle time), their skills are taken as trained
@@ -136,9 +146,19 @@ Bound.prototype.program = function (goal, UB, opt = {}) {
   for (const w of reachd.values()) if (w.m >= 0) P.row([...w.f, ...[...income].flatMap(([m, l]) => m === w.m || T.mskill[m] !== w.s ? [] : l.flat()), [w.v, -w.need]].map(([j, x]) => [j, x / w.need]), 0, null, 1)
   spent.forEach((l, s) => { if (l) P.row([...l, ...poolIn[s].map(([j, x]) => [j, -x])], null, 0, 1) })
   busy.forEach((B, s) => B.forEach((l, b) => { if (b && l.length > 1) P.row([...l.map(([j, x]) => [j, x / (1.02 * UB)]), [Z[s][b], -1]], null, 0, 1) }))      // no more time in a band than the whole plan has
+  const Mfight = []
   // fights: kills with everything at its best at the levels of a band; loot in both ways
   const loot = (j, c) => { if (c.gp) gpRow.push([j, c.gp]); for (const [i, q] of c.items) it(i).push([j, q]) }
-  if (!fightGoal) for (const c of this.kills(top, have)) { const j = P.v('k:' + c.key, c.t); loot(j, c) }
+  if (!fightGoal) {
+    /* fights in steps of strength: with levels up to steps[p] only after the experience for more than steps[p - 1] was fought for (all combat skills together).
+       A fight must be over within the plan; dungeons pay at the end, so at least one whole run */
+    this.only = W || null; this.cmods = null; const mx = Math.max(...this.cs.filter(s => s !== this.SLAY && s !== this.PRAY).map(s => top[s])), steps = [10, 20, 30, 40, 55, 70, 85].filter(L => L < mx); steps.push(99); const xpRow = (fill[this.MAG] || []).flat().concat(secondary[this.MAG]), five = this.cs.filter(s => s !== this.SLAY && s !== this.PRAY && s !== this.HP)
+    steps.forEach((L, p) => {
+      const lv = top.map((x, s) => five.includes(s) ? Math.min(x, L) : x), hp = this.level(st0.xp[this.HP] + 2 * this.X(Math.min(99, L + 1))); lv[this.HP] = Math.min(top[this.HP], hp); const y = p ? P.v('mas:fight' + steps[p - 1], 0, 1, 1) : -1; if (p) Mfight.push([y, this.X(steps[p - 1] + 1) - 1 - Math.max(...five.map(s => st0.xp[s]))])
+      for (const c of this.kills(lv, have, undefined, undefined, null, top)) { const mons = c.key.startsWith('dungeon') ? T.dung[T.acts.find(a => a.key === c.key).dung].mons.map(z => z[0]) : [c.mon]; if (c.t > UB || !mons.every(m => this.bears(T.mon[m], c.at, lv, have))) continue; const j = P.v(`k:${c.key}~${L}`, c.t); loot(j, c); let x = 0; for (const [s, q] of c.xp) if (five.includes(s)) x += q; if (x) xpRow.push([j, x * 1.01]); if (p) P.row([[j, c.t / (1.02 * UB)], [y, -1]], null, 0); if (c.t > 0.05 * UB && c.key.startsWith('dungeon')) { const w = P.v('own:run ' + c.key + L, 0, 1, 1); P.row([[j, c.t / (1.02 * UB)], [w, -1]], null, 0); P.row([[j, 1], [w, -1]], 0, null, 1) } }
+    })
+    this.only = null; this.cmods = null; for (const [y, x] of Mfight) if (x > 0) P.row([...xpRow.map(([j, q]) => [j, q / x]), [y, -1]], 0, null, 1)
+  }
   else {
     /* seconds of fighting by style, level band and weapon; every other piece, prayer, potion and upgrade adds at most its largest gain while it is worn.
        A real second gives at most the damage of the best monster; what is lost to worse monsters is "idle" time. Loot shares the same seconds. */
@@ -180,7 +200,7 @@ Bound.prototype.program = function (goal, UB, opt = {}) {
   for (const [i, gp, n] of T.gloves) { const j = P.v('glove:' + T.items[i]); it(i).push([j, n]); gpRow.push([j, -gp]) }
   for (const [i, p] of T.mat) { const j = P.v('mat:' + T.items[i]); it(i).push([j, 1]); gpRow.push([j, -p]) }
   const want = new Map(goal.items); for (const [i, q] of want) it(i); for (const [i, l] of item) { if (this.sell[i] > 0) { const j = P.v('sell:' + T.items[i]); l.push([j, -1]); gpRow.push([j, this.sell[i]]) } P.row(l, want.get(i) || 0, null, 1) }
-  P.row(gpRow.map(([j, x]) => [j, x * GP]), (goal.gp || 0) * GP, null, 1); P.slim(P.rows.length - 1); if (single && opt.stages !== 0) return P.staged(bands[single[0]].length, new Map(Z[single[0]].map((z, b) => [P.map[z], b]))); return P
+  P.row(gpRow.map(([j, x]) => [j, x * GP]), (goal.gp || 0) * GP, null, 1); P.slim(P.rows.length - 1); { const m = P.map, d = P.prune(); P.map = m.map(j => j < 0 ? -1 : P.map[j]); if (opt.log) console.log('pruned', d) } if (single && opt.stages !== 0) return P.staged(bands[single[0]].length, new Map(Z[single[0]].map((z, b) => [P.map[z], b]))); return P
 }
 /* Columns of one action in one level band. n = number of actions, u = how many of them have a certain bonus, w = time lost.
    Bonuses add up at their largest gain. Where gains depend strongly on the mastery level (nodes in mining), the actions are split by mastery. */
@@ -241,14 +261,14 @@ Bound.prototype.combatMods = function (at, lv, have, boosts) {
   const best = (ls, n = 1) => { const v = Object.create(null); for (const l of ls) { const o = Object.create(null); put(o, l); for (const k in o) (v[k] ||= []).push(o[k]) } for (const k in v) { v[k].sort((a, b) => Math.abs(b) - Math.abs(a)); for (const x of v[k].slice(0, n)) m[k] = (m[k] || 0) + x } }
   const slots = new Map(); for (const e of T.eq) if (can(e) && !(e.slot === 'Weapon' && (e.atype || 'melee') !== at)) { const k = e.thrown ? 'Weapon' : e.slot; if (e.thrown && at !== 'ranged') continue; if (!slots.has(k)) slots.set(k, []); slots.get(k).push(e) }
   let speed = at === 'melee' ? 4000 : 9999; for (const [k, l] of slots) { best(l.map(e => e.mods), k === 'Ring' || k === 'Passive' ? 1 : 1); const v = Object.create(null); for (const e of l) for (const q in e.stats) if (q !== 'attackSpeed') v[q] = Math.max(v[q] || 0, e.stats[q]); for (const q in v) st[q] = (st[q] || 0) + v[q]; if (k === 'Weapon') for (const e of l) speed = Math.min(speed, e.stats.attackSpeed || 4000) }
-  if (speed > 9000) return null; st.attackSpeed = speed; best(T.prayers.filter(p => p.level <= lv[this.PRAY]).map(p => p.mods), 2); best(T.cpots.map(p => p.mods)); const gr = new Map(); T.boosts.forEach((b, g) => { if (!b.cm.length || !b.ok || boosts && !boosts.has('b' + g)) return; if (b.group) { if (!gr.has(b.group)) gr.set(b.group, []); gr.get(b.group).push(b.cm) } else put(m, b.cm) }); for (const l of gr.values()) best(l)
-  st.damageReduction = 95; m.flatMaxHitpoints = 1e6; m.flatSlayerAreaEffectNegation = 1000; delete m.halveWoodcuttingDoubleChance
+  if (speed > 9000) return null; st.attackSpeed = speed; best(T.prayers.filter(p => p.level <= lv[this.PRAY]).map(p => p.mods), 2); best(T.cpots.filter(p => !this.only || this.only.has(p.i)).map(p => p.mods)); const gr = new Map(); T.boosts.forEach((b, g) => { if (!b.cm.length || !b.ok || boosts && !boosts.has('b' + g)) return; if (b.group) { if (!gr.has(b.group)) gr.set(b.group, []); gr.get(b.group).push(b.cm) } else put(m, b.cm) }); for (const l of gr.values()) best(l)
+  if (this.only) st.damageReduction = Math.min(95, (st.damageReduction || 0) + Math.max(0, m.flatResistance || 0)); else { st.damageReduction = 95; m.flatMaxHitpoints = 1e6 } m.flatSlayerAreaEffectNegation = 1000; delete m.halveWoodcuttingDoubleChance
   const specs = [null, ...new Map((slots.get('Weapon') || []).filter(e => e.spec).map(e => [JSON.stringify(e.spec), e.spec])).values()], r = { st, m, specs }; this.cmods.set(key, r); return r
 }
 Bound.prototype.kill = function (mon, sid, lv, have, boosts) {
   const T = this.T, at = T.styles[sid].at, c = this.combatMods(at, lv, have, boosts); if (!c) return null; let sp = null; if (at === 'magic') { for (const s of T.spells) if (s.level <= lv[this.MAG] && (!sp || s.max > sp.max)) sp = s; if (!sp) return null }
   const a = { mon, style: sid, skill: T.styles[sid].gain[0][0], slayer: false }, lvA = this.cs.map(s => lv[s]); let o = null; const v = this.vars[0]
-  for (const ws of c.specs) { const f = this.duel(a, lvA, c.st, sp, [c.m], v, ws); if (!f) continue; const t = 1 / f.kps; if (!o) { o = { t, gp: f.gp * t, items: new Map(), xp: new Map() }; for (const [i, q] of f.items) o.items.set(i, q * t); for (const [k, x] of [[a.skill, f.xp], ...f.xp2]) o.xp.set(k, (o.xp.get(k) || 0) + x * t) } else { o.t = Math.min(o.t, t); o.gp = Math.max(o.gp, f.gp * t); for (const [i, q] of f.items) o.items.set(i, Math.max(o.items.get(i) || 0, q * t)) } }
+  for (const ws of c.specs) { const f = this.duel(a, lvA, c.st, sp, [c.m], v, ws); if (!f) continue; const t = 1 / f.kps; if (!o) { o = { t, need: f.need * t, gp: f.gp * t, items: new Map(), xp: new Map(), marks: new Map(f.marks.map(([k, x]) => [k, x * t])) }; for (const [i, q] of f.items) o.items.set(i, q * t); for (const [k, x] of [[a.skill, f.xp], ...f.xp2]) o.xp.set(k, (o.xp.get(k) || 0) + x * t) } else { o.t = Math.min(o.t, t); o.need = Math.min(o.need, f.need * t); o.gp = Math.max(o.gp, f.gp * t); for (const [i, q] of f.items) o.items.set(i, Math.max(o.items.get(i) || 0, q * t)) } }
   if (!o) return null; const gx = 1 + ((c.m.skillXP || 0) + (c.m['skillXP:' + this.PRAY] || 0)) / 100, dmg = T.mon[mon].hp / 10; let pr = 0; const l = T.prayers.filter(p => p.level <= lv[this.PRAY]).map(p => p.pl / 3).sort((x, y) => y - x); pr = (l[0] || 0) + (l[1] || 0); if (pr) o.xp.set(this.PRAY, pr * dmg * gx)
   if (T.mon[mon].canSlayer) { const g2 = 1 + ((c.m.skillXP || 0) + (c.m['skillXP:' + this.SLAY] || 0)) / 100, tier = this.tierOf(T.mon[mon]); if (tier >= 0) { if (this.level(T.slay[tier].level) >= 0 && lv[this.SLAY] >= T.slay[tier].level) { o.xp.set(this.SLAY, 1.5 * dmg * g2); o.items.set(T.coins, dmg); for (let q = 0; q <= tier; q++) o.items.set(T.slay[q].done, 1 / T.slay[tier].base) } } }
   if (T.acts.some(z => z.kind === 'combat' && z.mon === mon && z.slayer)) o.xp.set(this.SLAY, Math.max(o.xp.get(this.SLAY) || 0, 1.5 * dmg * (1 + ((c.m.skillXP || 0) + (c.m['skillXP:' + this.SLAY] || 0)) / 100))); return o
@@ -263,6 +283,12 @@ Bound.prototype.kills = function (top, have, boosts, cache, only = null, high = 
   const T = this.T, out = [], seen = new Set(); for (const a of T.acts) { if (a.kind !== 'combat' || a.dung !== undefined || only && a.style !== only || !this.monReady(a, high, have)) continue; const at = T.styles[a.style].at, k = a.mon + at; if (seen.has(k)) continue; seen.add(k); const o = this.kill(a.mon, a.style, top); if (o) { if (a.slayer) o.slayer = 1; out.push({ key: a.key, mon: a.mon, at, ...o }) } }
   for (const a of T.acts) { if (a.dung === undefined || only && a.style !== only || !this.monReady(a, high, have)) continue; const at = T.styles[a.style].at, k = a.mon + at; if (seen.has(k)) continue; seen.add(k); const D = T.dung[a.dung], o = { t: 0, gp: 0, items: new Map(), xp: new Map() }; let ok = true; for (const [m, n] of D.mons) { const f = this.kill(m, a.style, top); if (!f) { ok = false; break } o.t += n * f.t; o.gp = Math.max(o.gp, f.gp); for (const [s, x] of f.xp) o.xp.set(s, (o.xp.get(s) || 0) + n * x); if (D.bones && T.mon[m].bones) o.items.set(T.mon[m].bones[0], (o.items.get(T.mon[m].bones[0]) || 0) + 2 * n * T.mon[m].bones[1]) } if (!ok) continue; const L = new Map(); for (const [i, q] of D.loot) L.set(i, q * 2); this.unpack(L); for (const [i, q] of L) o.items.set(i, q); o.items.set(D.done, 1); out.push({ key: a.key, mon: a.mon, at, ...o }) }
   return out
+}
+/* can the hardest hit of a monster be survived with the most damage reduction there is at these levels? */
+Bound.prototype.bears = function (m, at, lv, have) {
+  const T = this.T, k = this.cs.map(s => lv[s]).join() + have.size, c = this.dr_ ||= new Map(); let dr = c.get(k)
+  if (dr === undefined) { const sl = new Map(); for (const e of T.eq) if (have.has(e.i) && e.reqs.every(([s, q]) => q <= (lv[s] ?? 99))) { const d = (e.stats.damageReduction || 0) + e.mods.reduce((s, [k, x]) => s + (k === 'flatResistance' && x > 0 ? x : 0), 0), q = e.thrown ? 'Weapon' : e.slot; sl.set(q, Math.max(sl.get(q) || 0, d)) } dr = 10; for (const x of sl.values()) dr += x; c.set(k, dr) }
+  return m.off[1] * (1 - Math.min(95, dr * T.red[at][m.off[3]]) / 100) < lv[this.HP] * 10 * 1.2 + 300
 }
 /* monsters that can be survived at all, reduced to those not worse than another in hitpoints, evasion and resistance */
 Bound.prototype.targets = function (top, have) {
@@ -291,6 +317,7 @@ const r50_ = x => Math.max(250, Math.round(x / 50) * 50)
 Bound.prototype.specMost = function (w, iv) { return w.spMost ??= Math.max(1, this.specWorth(w.spec, iv)) * 1.1 }
 module.exports = { Bound, LP }
 if (require.main === module) {
-  const fs = require('fs'), path = require('path'), T = JSON.parse(fs.readFileSync(__dirname + '/tables.json')); const g = process.argv[2], pl = JSON.parse(fs.readFileSync(path.join(__dirname, '../runs/plans', g + '.json'))), B = new Bound(T, T.goals[g]), P = B.program(T.goals[g], pl.seconds, { log: 1 })
-  fs.writeFileSync(process.argv[3] || `/tmp/lp_${g}.json`, JSON.stringify({ goal: g, ub: pl.seconds, c: P.c, vub: P.ub, int: P.int, name: P.name, rows: P.rows })); if (0) for (const n of P.name) { const k = n.split(':')[0]; kinds[k] = (kinds[k] || 0) + 1 } P.rows.forEach((r, n) => { if (r[1].some(x => !Number.isFinite(x))) throw Error('bad row ' + n + ' ' + r[0].map((j, i) => P.name[j] + '=' + r[1][i]).slice(0, 5)) }); P.c.forEach((x, j) => { if (!Number.isFinite(x)) throw Error('bad cost ' + P.name[j]) }); const kinds = {}; for (const n of P.name) { const k = n.split(':').slice(0, 2).join(':').replace(/[0-9]+$/, '#').slice(0, 9); kinds[k] = (kinds[k] || 0) + 1 } console.log(JSON.stringify(kinds).slice(0, 900)); console.log(g, 'columns', P.c.length, 'rows', P.rows.length)
+  const fs = require('fs'), path = require('path'), T = JSON.parse(fs.readFileSync(__dirname + '/tables.json')); const g = process.argv[2], pl = JSON.parse(fs.readFileSync(path.join(__dirname, '../runs/plans', g + '.json'))), B = new Bound(T, T.goals[g]), P = B.program(T.goals[g], pl.seconds, { log: 1, W: require('./early.js').reachable(T, T.goals[g], pl.seconds) })
+  const fd = fs.openSync(process.argv[3] || `/tmp/lp_${g}.json`, 'w'); fs.writeSync(fd, JSON.stringify({ goal: g, ub: pl.seconds, c: P.c, vub: P.ub, int: P.int, name: P.name }).slice(0, -1) + ',"rows":['); for (let n = 0; n < P.rows.length; n += 5000) fs.writeSync(fd, (n ? ',' : '') + P.rows.slice(n, n + 5000).map(r => JSON.stringify(r)).join(',')); fs.writeSync(fd, ']}'); fs.closeSync(fd)      // in pieces, large goals do not fit into one string
+  if (0) for (const n of P.name) { const k = n.split(':')[0]; kinds[k] = (kinds[k] || 0) + 1 } P.rows.forEach((r, n) => { if (r[1].some(x => !Number.isFinite(x))) throw Error('bad row ' + n + ' ' + r[0].map((j, i) => P.name[j] + '=' + r[1][i]).slice(0, 5)) }); P.c.forEach((x, j) => { if (!Number.isFinite(x)) throw Error('bad cost ' + P.name[j]) }); const kinds = {}; for (const n of P.name) { const k = n.split(':').slice(0, 2).join(':').replace(/[0-9]+$/, '#').slice(0, 9); kinds[k] = (kinds[k] || 0) + 1 } console.log(JSON.stringify(kinds).slice(0, 900)); console.log(g, 'columns', P.c.length, 'rows', P.rows.length)
 }
