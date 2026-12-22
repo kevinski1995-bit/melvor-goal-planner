@@ -423,3 +423,29 @@
 {"t":1797972776221,"g":"cook99","way":"near","from":"cook80","start":1223496.9919971677,"end":804358.3678210276,"before":658154.0786249213,"better":false,"blocks":172,"secs":120.056}
 {"t":1797972776546,"g":"p_agi_astro","way":"base","fail":"Error: EPERM: operation not permitted, rename 'C:\\dev\\goal-planner-pc\\runs\\ref\\p_agi_astro.json.tmp5752' -> 'C:\\dev\\goal-planner-pc\\runs\\ref\\p_agi_astro.json'     at Object.renameSync (node:fs:1012:11)     at save (C:\\dev\\goal-planner-pc\\js\\solve.js:11:216)"}
 {"t":1797972780045,"g":"p_def_hp","way":"old","start":1710924.808382491,"end":1686095.413311975,"before":1710924.808382491,"better":true,"blocks":125,"secs":172.95}
+{"t":1797972795553,"g":"t_five","way":"join","from":"str99>p_agi_astro>rune99>cook99","start":3009406.1686897855,"end":2907508.1543795364,"before":3031677.4843156873,"better":true,"blocks":299,"secs":270.969}
+{"t":1797972806252,"g":"p_att_def","way":"over","from":"r_melee","start":1675370.0181363933,"end":1283283.0540463661,"before":1406580.747072169,"better":true,"blocks":136,"secs":173.241}
+{"t":1797972826299,"g":"r_fishcook","way":"after","from":"pray99","start":1228276.932140436,"end":757390.0049394559,"before":720893.8610825863,"better":false,"blocks":149,"secs":169.8}
+{"t":1797972830322,"g":"p_pray_slay","way":"fresh","start":5843960.196680868,"end":4459074.604400759,"before":2599908.345254311,"better":false,"blocks":176,"secs":169.82}
+{"t":1797972830475,"g":"p_str_def","way":"after","from":"fire80","start":2117225.2016887264,"end":1450476.3928047402,"before":1256148.0351488122,"better":false,"blocks":155,"secs":169.776}
+{"t":1797972835719,"g":"p_str_def","way":"old","start":1256148.0351488122,"end":1244745.991296321,"before":1256148.0351488122,"better":true,"blocks":134,"secs":175.921}
+{"t":1797972843572,"g":"r_gather","way":"base","from":"fish99","start":1190682.4286569415,"end":1128219.8779330074,"before":1081293.506589982,"better":false,"blocks":102,"secs":207.147}
+{"t":1797972863859,"g":"p_att_slay","way":"fresh","start":2663328.700578037,"end":2290412.010349935,"before":1939865.8069784767,"better":false,"blocks":114,"secs":169.974}
+{"t":1797972865459,"g":"r_shoot","way":"fresh","start":5059776.090665705,"end":4070203.549278242,"before":2676736.1912071197,"better":false,"blocks":180,"secs":207.845}
+{"t":1797972866852,"g":"p_agi_astro","way":"old","start":1397210.4231283073,"end":1386247.7170722226,"before":1397210.4231283073,"better":false,"blocks":166,"secs":170.045}
+{"t":1797972867416,"g":"p_str_slay","way":"after","from":"p_wc_fire","start":3519532.421708673,"end":2220699.277054122,"before":1795923.6002775822,"better":false,"blocks":262,"secs":169.796}
+{"t":1797972872807,"g":"r_melee","way":"join","from":"str99>p_att_def","start":1867330.665499686,"end":1590180.094735365,"before":1676486.3170642564,"better":true,"blocks":180,"secs":212.276}
+{"t":1797972874790,"g":"p_agi_astro","way":"after","from":"slay80","start":1756018.9994194326,"end":1456252.290859402,"before":1397210.4231283073,"better":false,"blocks":217,"secs":169.781}
+{"t":1797972900590,"g":"def99","way":"old","start":871547.8485421982,"end":849777.4160115247,"before":871547.8485421982,"better":true,"blocks":121,"secs":120.187}
+{"t":1797972946311,"g":"p_def_slay","way":"join","from":"slay99>def99","start":2378786.9792874884,"end":1908699.325339205,"before":1840365.628374724,"better":false,"blocks":193,"secs":169.826}
+{"t":1797972954695,"g":"p_agi_astro","way":"after","from":"slay80","start":1844937.7508782868,"end":1413495.9075064368,"before":1397210.4231283073,"better":false,"blocks":164,"secs":178.213}
+{"t":1797972964085,"g":"range99","way":"old","start":1004731.2600136977,"end":996158.6227379803,"before":1004731.2600136977,"better":true,"blocks":95,"secs":120.181}
+{"t":1797972967230,"g":"all99","way":"old","start":7348894.52527253,"end":7332886.410103383,"before":7348894.52527253,"better":false,"blocks":1241,"secs":481.28}
+{"t":1797972967996,"g":"p_range_magic","way":"after","from":"r_fishcook","start":3116574.9395521693,"end":2934706.8439906957,"before":2400158.17647685,"better":false,"blocks":256,"secs":172.036}
+{"t":1797972998928,"g":"p_def_hp","way":"join","from":"def99>hp99","start":1906901.1650172481,"end":1590888.6101246842,"before":1686095.413311975,"better":true,"blocks":164,"secs":172.133}
+{"t":1797973000635,"g":"p_str_def","way":"base","from":"str99","start":1252892.4176509546,"end":1252048.4082644845,"before":1244835.0578017225,"better":false,"blocks":120,"secs":169.979}
+{"t":1797973000892,"g":"p_magic_hp","way":"base","from":"hp99","start":3145244.229647629,"end":3049322.9079281935,"before":2458846.0810014987,"better":false,"blocks":177,"secs":170.05}
+{"t":1797973005797,"g":"p_mine_rune","way":"base","from":"rune99","start":865380.4973439703,"end":848580.1973750831,"before":776562.3232256473,"better":false,"blocks":36,"secs":169.713}
+{"t":1797973006156,"g":"r_mixed","way":"base","from":"str99","start":2167512.609096552,"end":2157751.9946421413,"before":2151370.785023825,"better":false,"blocks":214,"secs":240.226}
+{"t":1797973006459,"g":"p_pray_slay","way":"over","fail":"no start","secs":0.002}
+{"t":1797973034824,"g":"p_range_hp","way":"base","from":"hp99","start":2286932.720517562,"end":1890043.265778701,"before":1865660.8015069014,"better":false,"blocks":163,"secs":168.89}
