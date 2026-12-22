@@ -63,15 +63,16 @@ for src,ns in ((D0,'melvorD'),(F0,'melvorF')):
     for d in src.get('dungeons',[]):
         DUNGEONS.append(dict(id=ns+':'+d['id'],name=d['name'],monsters=d['monsterIDs'],rewards=d.get('rewardItemIDs',[]),reqs=area_reqs(d),bones=d.get('dropBones',False)))
 # equipment
-EQUIP=[]; WORN=('Helmet','Platebody','Platelegs','Boots','Gloves','Cape','Amulet','Ring','Weapon','Shield')      # pieces without stats count too when they do something in a fight
+EQUIP=[]; WORN=('Helmet','Platebody','Platelegs','Boots','Gloves','Cape','Amulet','Ring','Weapon','Shield','Enhancement1','Enhancement2','Enhancement3')      # pieces without stats count too when they do something in a fight
+TOGETHER={i if ':' in i else ns+':'+i for src,ns in ((D0,'melvorD'),(F0,'melvorF')) for z in src.get('itemSynergies',[]) for i in z['itemIDs']}      # or when they do with another piece
 for iid,it in ITEMS.items():
-    if (it.get('equipmentStats') or (it.get('modifiers') or it.get('conditionalModifiers') or it.get('combatEffects')) and it.get('validSlots',['-'])[0] in WORN) and it.get('validSlots') and 'DEBUG' not in iid and it.get('category')!='Events' and not it.get('golbinRaidExclusive'):
+    if (it.get('equipmentStats') or iid in TOGETHER or (it.get('modifiers') or it.get('conditionalModifiers') or it.get('combatEffects')) and it.get('validSlots',['-'])[0] in WORN) and it.get('validSlots') and 'DEBUG' not in iid and it.get('category')!='Events' and not it.get('golbinRaidExclusive'):
         st={}
         for e in it.get('equipmentStats') or []:
             if 'key' in e: st[e['key']]=st.get(e['key'],0)+e['value']
         rq=[(('xp',r['skillID']),X(r['level'])) for r in it.get('equipRequirements',[]) if r['type']=='SkillLevel']
         if any(r['type']!='SkillLevel' for r in it.get('equipRequirements',[])): rq.append((('unsupported','equipreq'),1))
-        EQUIP.append(dict(item=iid,slot=it['validSlots'][0],stats=st,reqs=rq,atype=it.get('attackType'),twohand='Shield' in it.get('occupiesSlots',[]),ammo=it.get('ammoType'),needs=None if it.get('ammoTypeRequired') in (None,'None') else it['ammoTypeRequired'],thrown='Weapon' in it.get('occupiesSlots',[])))
+        EQUIP.append(dict(item=iid,slot=it['validSlots'][0] if not (it['validSlots'][0].startswith('Enhancement') and len(it['validSlots'])>1) else 'EnhancementS',stats=st,reqs=rq,atype=it.get('attackType'),twohand='Shield' in it.get('occupiesSlots',[]),ammo=it.get('ammoType'),needs=None if it.get('ammoTypeRequired') in (None,'None') else it['ammoTypeRequired'],thrown='Weapon' in it.get('occupiesSlots',[])))
 FOOD={i:it['healsFor'] for i,it in ITEMS.items() if it.get('healsFor')}
 
 def std_stat(lvl,bonus): return (lvl+9)*(bonus+64)

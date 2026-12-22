@@ -3,7 +3,7 @@ changes a fight in the mean model, as flat [key, value] lists with resolved scop
 import json, math
 from data import ITEMS, G, X
 import combat as CB
-KEYS=set('''accuracyRating meleeAccuracyRating rangedAccuracyRating magicAccuracyRating maxHit meleeMaxHit rangedMaxHit magicMaxHit flatMagicMaxHit
+KEYS=set('''magicMinHitBasedOnMaxHit stunDurationIncreaseChance accuracyRating meleeAccuracyRating rangedAccuracyRating magicAccuracyRating maxHit meleeMaxHit rangedMaxHit magicMaxHit flatMagicMaxHit
 minHitBasedOnMaxHit flatMagicMinHit attackInterval flatAttackInterval meleeCritChance rangedCritChance magicCritChance damageDealtToAllMonsters damageDealtToSlayerTasks
 flatHiddenSkillLevel meleeStrengthBonus rangedStrengthBonus magicDamageBonus flatResistance flatResistanceAgainstSlayerTasks evasion meleeEvasion rangedEvasion magicEvasion
 meleeProtection rangedProtection magicProtection flatMaxHitpoints maxHitpoints hitpointRegeneration flatHPRegen flatRegenerationInterval lifesteal magicLifesteal
@@ -13,7 +13,7 @@ meleeLifesteal rangedLifesteal flatMinHit flatMaxHit meleeMinHitBasedOnMaxHitSla
 flatResistanceAgainstMelee flatResistanceAgainstRanged flatResistanceAgainstMagic flatStabAttackBonus flatSlashAttackBonus flatBlockAttackBonus flatMeleeStrengthBonus flatRangedAttackBonus flatRangedStrengthBonus
 flatMeleeDefenceBonus flatRangedDefenceBonus flatMagicDefenceBonus flatMeleeDefenceBonusBasedOnResistance flatRangedDefenceBonusBasedOnResistance flatHPRegenBasedOnMeleeMaxHit flatHPRegenBasedOnRangedMaxHit flatHPRegenBasedOnMagicMaxHit
 hitpointRegenerationAgainstSlayerTasks summoningAttackLifesteal healingOnAttackBasedOnResistance summoningChargePreservationChance summoningMaxHit summoningAttackInterval flatSummoningAttackInterval damageTaken currentHPDamageTakenOnAttack
-doubleRuneProvision dragonBreathDamage autoEatEfficiency flatCurrencyGainOnEnemyHit potionChargePreservationChance flatPotionCharges'''.split())
+dungeonDamage rampAcc rampHit rampEva doubleRuneProvision dragonBreathDamage autoEatEfficiency flatCurrencyGainOnEnemyHit potionChargePreservationChance flatPotionCharges'''.split())
 # known, but without effect on expected rates (or only through things the plan does not use)
 NONE=set('''damageDealtToMonstersInArea damageDealtToBosses effectIgnoreChance reflectDamage rolledReflectDamage autoLooting autoBurying itemProtection freeProtectItem autoEatThreshold autoEatHPLimit
 allowSignetDrops seedDropConversionChance onHitSlowMagnitude bypassSlayerItems slayerTaskLength burnLifesteal poisonLifesteal allowAttackAugmentingMagic'''.split())
@@ -52,6 +52,7 @@ def mods(d,SI,src=''):
     """{'key': value | [{scope.., value}]} -> [[key, value]]; magic keys with a spell category become 'key:Category'"""
     out=[]
     for k,v in (d or {}).items():
+        if k=='damageDealtToMonstersInArea': out+=[['dungeonDamage',e['value']] for e in v if e.get('categoryID')=='melvorD:Dungeons']
         if k in NONE: continue
         if k in MONEY or k=='currencyGain':
             for e in v: 
@@ -82,6 +83,11 @@ def always(c):
     if c.get('type')=='Every':
         l=[always(x) for x in c['conditions']]; return None if None in l else tuple(a for a in ('melee','ranged','magic') if all(a in z for z in l))
     return None
+def part(c):
+    """share of a fight in which a condition on the player's own hitpoints holds: they fall evenly from full to nothing, where the mod eats"""
+    if c.get('type')!='Hitpoints' or c.get('character')!='Player': return 0
+    return c['value']/100 if c['operator'] in('<','<=') else 1-c['value']/100
+def scaled(l,f): return [[k,x*f] for k,x in l]
 def onhit(it):
     """effects of a worn piece: [fighting styles, 'out' with own hits | 'post' with every own attack | 'in' when hit, effect]"""
     out=[]
@@ -98,21 +104,26 @@ def fill(T,I,SI,boost_mods):
     for e in T['eq']:
         it=ITEMS[T['items'][e['i']]]
         if 'Familiar' in it['id']: e['stats']={}; e['mods']=[]; continue      # tablets are part of the variant of a fight
-        e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['mods']+=[[MARKS[it['id']],1]] if it['id'] in MARKS else []; e['spec']=specials(it) if it.get('specialAttacks') else 0
+        e['mods']=mods(it.get('modifiers'),SI,T['items'][e['i']]); e['mods']+=[[MARKS[it['id']],1]] if it['id'] in MARKS else []; e['mods']+=[['gpPerDamage:ranged',100]] if it['id']=='Confetti_Crossbow' else [];      # 1 GP for a point of damage, more (up to 25) only with more than 2 million GP at hand
+        e['spec']=specials(it) if it.get('specialAttacks') else 0
         for c in it.get('conditionalModifiers') or []:
-            m=mods(c.get('modifiers'),SI,T['items'][e['i']]) if always(c['condition']) else []
+            m=mods(c.get('modifiers'),SI,T['items'][e['i']]) if always(c['condition']) else []; f=part(c['condition'])
+            if f: e['mods']+=scaled(mods(c.get('modifiers'),SI,T['items'][e['i']]),f)
             for a in always(c['condition']) or ():
                 if m: e.setdefault('cond',{}).setdefault(a,[]).extend(m)
-        h=onhit(it)
+        # superior enhancements: 4 % more with every turn of a fight, five times at most; the burn of the dragons' one comes with 0 to 10 % in turn
+        e['mods']+={'Undead_Enhancement_Superior':[['rampAcc',4]],'Magic_Enhancement_Superior':[['rampEva',4]],'Gods_Enhancement_Superior':[['rampHit',4]]}.get(it['id'],[])
+        h=onhit(it) if it['id']!='Dragon_Enhancement_Superior' else [[['melee','ranged','magic'],'post',effect(dict(effectID='melvorD:Burn',chance=4))]]
         if h: e['hit']=h
         pr=it.get('providedRunes')
         if pr: e['prov']=[[I(r['id']),r['quantity']] for r in pr]
-    T['eq']=[e for e in T['eq'] if e['stats'] or e['mods'] or e.get('cond') or e.get('hit')]; worn={T['items'][e['i']] for e in T['eq']}
-    T['csets']=[]      # pieces that do more together, in fights
+    # pieces that do more together, in fights: [pieces, modifiers, kind of weapon that belongs to it, equipment stats]
+    KIND={'ThrowingWeapon':'thrown','Melee2HWeapon':'two'}; have={T['items'][e['i']] for e in T['eq']}; T['csets']=[]
     for n,d in D.items():
         for z in d.get('itemSynergies',[]):
-            m=mods(z.get('playerModifiers'),SI,'set'); l=[ns(q,n) for q in z['itemIDs']]
-            if m and all(q in worn for q in l): T['csets'].append([[I(q) for q in l],m])
+            m=mods(z.get('playerModifiers'),SI,'set'); st={x['key']:x['value'] for x in z.get('equipmentStats',[])}; l=[ns(q,n) for q in z['itemIDs'] if q not in KIND]; k=[KIND[q] for q in z['itemIDs'] if q in KIND]
+            if (m or st) and all(q in have for q in l): T['csets'].append([[I(q) for q in l],m,k[0] if k else 0,st])
+    part_of={i for z in T['csets'] for i in z[0]}; T['eq']=[e for e in T['eq'] if e['stats'] or e['mods'] or e.get('cond') or e.get('hit') or e['i'] in part_of or e['slot'].startswith('Enh')]
     for b in T['boosts']: b['cm']=mods(boost_mods(b['key']),SI,b['key'])
     T['prayers']=[]
     for n,d in D.items():
@@ -148,6 +159,26 @@ def fill(T,I,SI,boost_mods):
     T['slay']=[dict(id=c['id'],level=c['level'],roll=sum(x['quantity'] for x in c['rollCost']),lo=c['monsterSelection']['minLevel'],hi=c['monsterSelection'].get('maxLevel',9999),base=c['baseTaskLength']) for c in cats]
     familiars(T,I,SI); spells(T,I,SI,D,ns)
     T['cmiss']=miss
+def passives(m,l):
+    """a monster of a stronghold: its hitpoints, speed, damage (no resistance helps against it) and effects with the passives l"""
+    d={p['id']:p for D,_ in load() for p in D.get('combatPassives',[])}; m=dict(m,off=list(m['off'])); hp=iv=0; fx=[]
+    for p in (d[i.split(':')[1]] for i in l):
+        for k,v in p.get('modifiers',{}).items():
+            if k=='maxHitpoints': hp+=v
+            elif k=='attackInterval': iv+=v
+            elif k=='damageDealt': m['deal']=1+v/100
+            elif k=='flatResistance': m['res']+=v[0]['value']
+            else: miss.setdefault('passive '+k,p['id'])
+        for e in p.get('combatEffects') or []:
+            if e.get('effectID')=='melvorD:EndOfTurnCurrentHealing': fx.append(['regen',1,next(x['value'] for x in e['initialParams'] if x['name']=='percent')*.5,0]); continue      # of the hitpoints left: half of all in the mean
+            if e.get('effectID')=='melvorD:Affliction': m['afflict']=True; continue
+            t=TABLES[e['tableID']] if 'tableID' in e else [e]; s=sum(z.get('weight',1) for z in t); fx+=[[k,c*e.get("chance",100)/100*z.get("weight",1)/s,a,b] for z in t for k,c,a,b in [effect(dict(effectID=z['effectID'],initialParams=z.get('initialParams',[])))]]
+    m['hp']=math.floor(m['hp']*(1+hp/100)); m['off'][2]=round(m['off'][2]*(1+iv/100)/50)*50
+    if fx:
+        sp=[dict(x,fx=x['fx']+fx) for x in m.get('sp') or []]; p=1-sum(x['p'] for x in sp if not x['normal'])
+        if p>1e-9: sp.append(dict(p=p,n=1,d=0,cant=False,dmg=[['Normal',100,0]],fx=fx,breath=False,life=0,normal=False,id='normal'))
+        m['sp']=sp; m['special']=True; m.setdefault('passive',[])
+    return m
 def familiars(T,I,SI):
     """tablets in fights: every summon attack uses one of each worn, and one more of both when their synergy is unlocked"""
     from model import FAMILIARS, MARK_LEVELS
@@ -165,6 +196,7 @@ def familiars(T,I,SI):
             k=c['condition']; m=mods(c.get('modifiers'),SI,src); e=mods(c.get('enemyModifiers'),SI,src)
             if k['type']=='FightingSlayerTask': o['task']+=m; o['etask']+=e
             elif k['type']=='CombatType' and k['character']=='Enemy' and k['targetAttackType']=='any': o['vs'][k['thisAttackType']]=m
+            elif part(k): o['mods']+=scaled(m,part(k)); o['emods']+=scaled(e,part(k))
             else: miss.setdefault('synergy '+src,k['type'])      # depends on hitpoints or burns during the fight
         h=onhit(s)
         if h: o['hit']=h
