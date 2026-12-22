@@ -2,7 +2,7 @@
 /* Local search over whole plans (simulated annealing). Every change is repaired by backward chaining, so all accepted plans run in the game. */
 const { Planner } = require('./planner.js')
 const { Short, BIG } = require('./core.js')
-const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, train: 6, variant: 3, join: 5, trim: 3, style: 4, ruin: 4 }
+const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4 }
 const NAMES = Object.keys(MOVES), TOTAL = NAMES.reduce((s, m) => s + MOVES[m], 0)
 class Search extends Planner {
   weighted(l, w) { let s = 0; for (const x of w) s += x; let r = this.rng.next() * s; for (let n = 0; n < l.length; n++) { r -= w[n]; if (r <= 0) return l[n] } return l[l.length - 1] }
@@ -17,7 +17,7 @@ class Search extends Planner {
       case 'source': {
         if (!isDo) return null; let l, amt; const gx = this.openXp(st)
         switch (u[0]) { case 'have': l = this.src(st, 'item', u[1]); amt = u[2]; break; case 'xp': l = this.src(st, 'xp', u[1]); amt = u[2] - st.xp[u[1]]; break; case 'marks': l = this.src(st, 'marks', u[1]); amt = u[2]; break; case 'gp': l = this.src(st, 'gp'); amt = u[2]; break; case 'goal': if (this.goal.gp) { l = this.src(st, 'gp'); amt = this.goal.gp } else if (gx) { l = this.src(st, 'xp', gx[0]); amt = gx[1] - st.xp[gx[0]] } else return null; break; default: return null }
-        const b = this.choose(st, l, amt, x.a); if (!b) return null; h[k] = { k: 'do', a: b.key, c: 0, u }; return ok(k)
+        const b = this.choose(st, l, amt, x.a); if (!b) return null; h[k] = this.do(b, u); return ok(k)
       }
       case 'amount': {
         if (!isDo) return null; const f = R.of([.5, .8, .9, .97, 1.03, 1.1, 1.25, 1.5, 2]); let v
@@ -29,7 +29,7 @@ class Search extends Planner {
         if (!isDo || u[0] === 'sec') return null; const d = dur(k); if (d < 20) return null
         if (u[0] === 'xp' || u[0] === 'goal' && this.goal.xp.length) {
           const s = u[0] === 'xp' ? u[1] : a.skill, L0 = this.level(st.xp[s]), L1 = this.level(p.snap[k + 1][1].xp[s]); if (L1 <= L0 + 1) return null; let L = L0 + 1 + R.int(L1 - L0); const l = T.unlocks[s].filter(z => z > L0 && z <= L1); if (l.length && R.next() < 0.7) L = R.of(l)
-          const s2 = this.copy(st); s2.xp[s] = this.X(L); const b = this.choose(s2, this.src(s2, 'xp', s), 1e4, x.a); if (!b) return null; const y = { k: 'do', a: b.key, c: 0, u }, cut = ['xp', s, this.X(L) + 1e-6]
+          const s2 = this.copy(st); s2.xp[s] = this.X(L); const b = this.choose(s2, this.src(s2, 'xp', s), 1e4, x.a); if (!b) return null; const y = this.do(b, u), cut = ['xp', s, this.X(L) + 1e-6]
           if (R.next() < 0.8) h.splice(k, 1, { ...x, u: cut }, y); else h.splice(k, 1, { ...y, u: cut }, x)
         } else h.splice(k, 1, { ...x, u: ['sec', 0, d * R.next()] }, x); return ok(k)
       }
@@ -39,15 +39,22 @@ class Search extends Planner {
         this.temp = 1; const o = this.pick(c)[1]; this.temp = 4; h.splice(j, 0, { k: 'buy', g: o }); return ok(j)
       }
       case 'wear': {
-        const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const s = p.snap[j][1], at = T.styles[this.act(g[j].a).style].at, lv = this.levels(s), V = this.live(s), c = []
+        const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const s = p.snap[j][1], at = T.styles[this.act(g[j].a).style].at, lv = this.levels(s), c = []
         for (const e of T.eq) { const i = e.i; if (s.items[i] >= 1 || e.atype && e.atype !== at || !e.reqs.every(([z, q]) => q <= (lv[this.cs.indexOf(z)] ?? 1) + 5)) continue; if (this.shop.has(i)) c.push([30 + this.shop.get(i)[1] * this.cg, i]); else if (this.ci[i] < 1e16) c.push([30 + this.ci[i], i]) } if (!c.length) return null
-        this.temp = 1; const i = this.pick(c)[1]; this.temp = 4; if (this.shop.has(i)) h.splice(j, 0, { k: 'item', i }); else { const l = this.src(s, 'item', i), b = l.length ? this.choose(s, l, 1) : null; if (!b) return null; h.splice(j, 0, { k: 'do', a: b.key, c: 0, u: ['have', i, 1] }) } return ok(j)
+        this.temp = 1; const i = this.pick(c)[1]; this.temp = 4; if (this.shop.has(i)) h.splice(j, 0, { k: 'item', i }); else { const l = this.src(s, 'item', i), b = l.length ? this.choose(s, l, 1) : null; if (!b) return null; h.splice(j, 0, this.do(b, ['have', i, 1])) } return ok(j)
       }
       case 'train': {
         const S = this.trainable ||= T.skills.map((_, s) => s).filter(s => T.unlocks[s].length > 1 && (this.src_.xp.has(s) || this.cs.includes(s))); const s = isDo && R.next() < 0.5 ? a.skill : R.of(S), L = this.level(st.xp[s]), l = T.unlocks[s].filter(z => z > L).slice(0, 4); if (!l.length) return null
         const z = this.trainer(st, s, this.X(R.of(l)) + 1e-6); if (!z) return null; h.splice(k, 0, ...z); return ok(k)
       }
-      case 'variant': { if (!isDo || !a.combos || a.combos.length < 2) return null; const c = R.int(a.combos.length); if (c === x.c) return null; h[k] = { ...x, c }; return ok(k) }
+      case 'variant': {
+        if (a && a.kind === 'combat' || R.next() < 0.5) {      // prayers or potion of one fight or of all fights like it
+          const j = a && a.kind === 'combat' ? k : this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const s = p.snap[j][1], v = this.vars[g[j].c], L = this.level(s.xp[this.PRAY]) + 5, at = T.styles[this.act(g[j].a).style].at; let pr = v.pr.slice(), pot = v.pot; const w = R.next()
+          if (w < 0.55) { const l = T.prayers.map((_, z) => z).filter(z => T.prayers[z].level <= L && !pr.includes(z) && T.prayers[z].mods.some(([m]) => !/^(melee|ranged|magic)(MaxHit|Acc)/.test(m) || m.startsWith(at))); if (!l.length) return null; const z = R.of(l); if (pr.length > 1) pr[R.int(2)] = z; else pr.push(z) } else if (w < 0.7) { if (!pr.length) return null; pr.splice(R.int(pr.length), 1) }
+          else if (pot >= 0 && w < 0.78) pot = -1; else { const l = T.cpots.map((_, z) => z).filter(z => z !== pot && this.unit(T.cpots[z].i) < 1e15 && !T.cpots[z].mods.every(([m]) => /^(melee|ranged|magic)(MaxHit|Acc|Str)/.test(m) && !m.startsWith(at))); if (!l.length) return null; pot = R.of(l) }
+          const c = this.variant(pr, pot), o = g[j].c, one = R.next() < 0.4, sid = this.act(g[j].a).style; let f = -1; g.forEach((y, i) => { if (y.k !== 'do' || y.c !== o || !y.a.startsWith('combat:') || (one ? i !== j : i < j || this.act(y.a).style !== sid)) return; h[i] = { ...y, c }; if (f < 0) f = i }); return ok(f)
+        }
+        if (!isDo || !a.combos || a.combos.length < 2) return null; const c = R.int(a.combos.length); if (c === x.c) return null; h[k] = { ...x, c }; return ok(k) }
       case 'join': {
         if (!isDo) return null; const l = []; g.forEach((y, i) => { if (i !== k && y.k === 'do' && y.a === x.a && y.c === x.c) l.push(i) }); if (!l.length) return null; const j = R.of(l), i0 = Math.min(j, k), i1 = Math.max(j, k), u0 = g[i0].u, u1 = g[i1].u, v = u0[0] === 'have' && u1[0] === 'have' && u0[1] === u1[1] ? ['have', u0[1], u0[2] + u1[2]] : u1
         if (R.next() < 0.5) { h[i0] = { ...x, u: v }; h.splice(i1, 1) } else { h[i1] = { ...x, u: v }; h.splice(i0, 1) } return ok(i0)

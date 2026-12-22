@@ -1,0 +1,12 @@
+'use strict'
+/* settings for the headless game engine (engine/combatsim) that reproduce one fight of a plan: state st, action a, variant c, rate record r of core.fight */
+const LV = ['Attack', 'Strength', 'Defence', 'Hitpoints', 'Ranged', 'Magic', 'Prayer', 'Slayer']
+function engineCfg(C, st, a, c, r, hours, mods) {
+  const T = C.T, lvA = C.levels(st), v = C.vars[c], at = T.styles[a.style].at, sp = at === 'magic' ? C.spell(st, lvA[T.cs.indexOf(C.MAG)], i => st.items[i] > 1e-9 || C.runesFree) : null, astro = {}, L = {}
+  for (const s of T.cs) { const n = T.skills[s].split(':')[1]; if (LV.includes(n)) L[n] = C.level(st.xp[s]) } for (const n of LV) L[n] ??= C.level(st.xp[T.skills.indexOf('melvorD:' + n)] || 0)
+  T.boosts.forEach((b, g) => { if (b.kind === 'astro' && st.own[g]) { const [, ns, id, x, q] = b.key.split(':'), k = `${ns}:${id}|${x}`; astro[k] = Math.max(astro[k] || 0, +q) } })
+  const obstacles = []; for (let n = 0; T.obst[n]; n++) { const g = T.obst[n].find(g => st.own[g]); if (g === undefined) break; obstacles.push(T.boosts[g].key.slice(4)) }
+  return { monster: a.mon, levels: L, equip: r.worn.map(i => T.items[i]), style: (T.styles[a.style].ns || 'melvorD:') + a.style, spell: sp && sp.id, runes: sp ? sp.runes.map(x => T.items[x[0]]) : [], food: 'melvorD:Whale', eatmod: true, others: 99,
+    purchases: T.boosts.filter((b, g) => b.kind === 'shop' && b.cm.length && st.own[g]).map(b => b.key.slice(5)), prayers: v.pr.map(p => T.prayers[p].id), potion: v.pot >= 0 ? T.items[T.cpots[v.pot].i] : null, obstacles, astro: Object.entries(astro).map(([k, q]) => { const [id, x] = k.split('|'); return [id, x[0], +x.slice(1), q] }), task: r.task, ticks: hours * 72000, mods: mods || [] }
+}
+module.exports = { engineCfg }

@@ -1,9 +1,9 @@
 {
  "goal": "herb20",
  "start": "new game (model.State())",
- "seconds": 35177.70882180755,
- "proven_bound_s": 2176.6517799026665,
- "proven_gap": 15.161385641290128,
+ "seconds": 7140.016771545307,
+ "proven_bound_s": 0.0,
+ "proven_gap": null,
  "eps": 0.05,
  "rules": {
   "settings": {},
@@ -684,1891 +684,992 @@
    "melvorF:Yew_Longbow"
   ]
  },
- "commit": "4b42c00",
+ "commit": "b3806da",
  "date": "2026-12-22",
  "plan": [
   [
    0.0,
    "do",
-   "melvorD:Normal ",
-   54.54545554545455
-  ],
-  [
-   54.54545554545455,
-   "do",
-   "melvorD:Normal_Logs ",
-   13.698630885844748
-  ],
-  [
-   68.2440864312993,
-   "do",
-   "melvorD:Normal_Logs ",
-   1.8765247788828394
-  ],
-  [
-   70.12061121018213,
-   "do",
-   "melvorF:Deedree ",
-   1.0
-  ],
-  [
-   71.12061121018213,
-   "do",
-   "melvorF:Deedree ",
-   21.088526669186553
-  ],
-  [
-   92.20913787936868,
-   "do",
-   "combat:melvorD:BlackKnight:Stab rest",
-   900
-  ],
-  [
-   992.2091378793687,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   20.788481365575443
-  ],
-  [
-   1012.9976192449441,
-   "do",
    "melvorD:Copper_Ore ",
-   5.957069597238655
+   119.00095192633171
   ],
   [
-   1018.9546888421827,
+   119.00095192633171,
    "sell",
    "melvorD:Topaz",
-   0.00777009077900694
+   0.15521863294738916
   ],
   [
-   1018.9546888421827,
-   "sell",
-   "melvorD:Coal_Ore",
-   3.115031132945518
-  ],
-  [
-   1018.9546888421827,
-   "sell",
-   "melvorF:Ash",
-   3.115031132945518
-  ],
-  [
-   1018.9546888421827,
-   "sell",
-   "melvorF:Stardust",
-   0.44601788947674714
-  ],
-  [
-   1018.9546888421827,
-   "sell",
-   "melvorF:Golden_Stardust",
-   0.14725684446124365
-  ],
-  [
-   1018.9546888421827,
-   "sell",
-   "melvorD:Bones",
-   0.038900138147519504
-  ],
-  [
-   1018.9546888421827,
+   119.00095192633171,
    "sell",
    "melvorD:Sapphire",
-   0.002719531772652429
+   0.05432652153158621
   ],
   [
-   1018.9546888421827,
-   "sell",
-   "melvorD:Ruby",
-   0.002719531772652429
-  ],
-  [
-   1018.9546888421827,
+   119.00095192633171,
    "sell",
    "melvorD:Emerald",
-   0.001554018155801388
+   0.031043726589477835
   ],
   [
-   1018.9546888421827,
+   119.00095192633171,
+   "sell",
+   "melvorD:Ruby",
+   0.05432652153158621
+  ],
+  [
+   119.00095192633171,
    "sell",
    "melvorD:Diamond",
-   0.000777009077900694
+   0.015521863294738918
   ],
   [
-   1018.9546888421827,
-   "sell",
-   "melvorD:Bird_Nest",
-   0.09090909257575758
-  ],
-  [
-   1018.9546888421827,
-   "sell",
-   "melvorD:Copper_Ore",
-   1.5540181558013881
-  ],
-  [
-   1018.9546888421827,
-   "buy",
-   "shop:melvorD:Iron_Pickaxe"
-  ],
-  [
-   1018.9546888421827,
-   "do",
-   "melvorD:Copper_Ore ",
-   31.57593946234248
-  ],
-  [
-   1050.5306283045252,
-   "do",
-   "melvorD:Copper_Ore ",
-   31.575939419917134
-  ],
-  [
-   1082.1065677244424,
-   "do",
-   "melvorD:Copper_Ore ",
-   120.62864144245813
-  ],
-  [
-   1202.7352091669004,
-   "do",
-   "melvorD:Copper_Ore ",
-   101.92930563829664
-  ],
-  [
-   1304.664514805197,
-   "do",
-   "melvorD:Copper_Ore ",
-   74.56559096937497
-  ],
-  [
-   1379.2301057745722,
-   "do",
-   "melvorD:Copper_Ore ",
-   60.3043028935945
-  ],
-  [
-   1439.5344086681666,
-   "do",
-   "melvorD:Copper_Ore ",
-   52.606355772861136
-  ],
-  [
-   1492.1407644410278,
-   "do",
-   "melvorD:Copper_Ore ",
-   48.16607836305418
-  ],
-  [
-   1540.306842804082,
-   "do",
-   "melvorD:Copper_Ore ",
-   44.68304591245037
-  ],
-  [
-   1584.9898887165323,
-   "do",
-   "melvorD:Copper_Ore ",
-   5.458844495570487
-  ],
-  [
-   1590.4487332121028,
-   "do",
-   "melvorD:Copper_Ore ",
-   37.63289982525857
-  ],
-  [
-   1628.0816330373614,
-   "do",
-   "melvorD:Copper_Ore ",
-   41.83597516961082
-  ],
-  [
-   1669.917608206972,
-   "do",
-   "melvorD:Copper_Ore ",
-   41.222553124913595
-  ],
-  [
-   1711.1401613318858,
-   "do",
-   "melvorD:Copper_Ore ",
-   41.25411594504051
-  ],
-  [
-   1752.3942772769262,
-   "do",
-   "melvorD:Copper_Ore ",
-   41.43047365384168
-  ],
-  [
-   1793.824750930768,
-   "do",
-   "melvorD:Copper_Ore ",
-   41.87121051782417
-  ],
-  [
-   1835.6959614485922,
-   "do",
-   "melvorD:Copper_Ore ",
-   42.94163866500871
-  ],
-  [
-   1878.637600113601,
-   "do",
-   "melvorD:Copper_Ore ",
-   43.984406176796824
-  ],
-  [
-   1922.6220062903976,
-   "do",
-   "melvorD:Copper_Ore ",
-   45.25074071696962
-  ],
-  [
-   1967.8727470073673,
-   "do",
-   "melvorD:Copper_Ore ",
-   46.92947323654241
-  ],
-  [
-   2014.8022202439097,
-   "do",
-   "melvorD:Copper_Ore ",
-   48.73186640920853
-  ],
-  [
-   2063.5340866531183,
-   "do",
-   "melvorD:Copper_Ore ",
-   50.84206016710076
-  ],
-  [
-   2114.376146820219,
-   "do",
-   "melvorD:Copper_Ore ",
-   34.771044122384794
-  ],
-  [
-   2149.1471909426036,
-   "sell",
-   "melvorD:Copper_Ore",
-   347.4186788450179
-  ],
-  [
-   2149.1471909426036,
-   "sell",
-   "melvorD:Topaz",
-   1.7116887117627142
-  ],
-  [
-   2149.1471909426036,
-   "sell",
-   "melvorD:Sapphire",
-   0.5990910491169501
-  ],
-  [
-   2149.1471909426036,
-   "sell",
-   "melvorD:Ruby",
-   0.5990910491169501
-  ],
-  [
-   2149.1471909426036,
-   "sell",
-   "melvorD:Emerald",
-   0.34233774235254294
-  ],
-  [
-   2149.1471909426036,
-   "sell",
-   "melvorD:Diamond",
-   0.17116887117627147
-  ],
-  [
-   2149.1471909426036,
-   "do",
-   "melvorF:Headless_Arrows ",
-   16.270507211474854
-  ],
-  [
-   2165.4176981540786,
-   "buy",
-   "shop:melvorD:Iron_Axe"
-  ],
-  [
-   2165.4176981540786,
-   "do",
-   "melvorD:Normal ",
-   277.07181823181816
-  ],
-  [
-   2442.489516385897,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   23.580913645370547
-  ],
-  [
-   2466.0704300312673,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   24.4292517752674
-  ],
-  [
-   2490.4996818065347,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   18.286491263488184
-  ],
-  [
-   2508.786173070023,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   15.072536184632161
-  ],
-  [
-   2523.858709254655,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   4.230805131241689
-  ],
-  [
-   2528.089514385897,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   9.122660085152749
-  ],
-  [
-   2537.21217447105,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   12.38779683430502
-  ],
-  [
-   2549.5999713053548,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   11.62173315281968
-  ],
-  [
-   2561.2217044581744,
+   119.00095192633171,
    "do",
-   "melvorF:Arrow_Shafts ",
-   11.31633058480709
+   "melvorD:Bread ",
+   60.456904211566055
   ],
   [
-   2572.5380350429814,
+   179.45785613789775,
    "do",
-   "melvorF:Arrow_Shafts ",
-   11.078703497648421
+   "melvorD:Bread ",
+   33.29331782464847
   ],
   [
-   2583.6167385406297,
+   212.7511739625462,
    "do",
-   "melvorF:Arrow_Shafts ",
-   10.996351356448804
+   "melvorD:Bread ",
+   24.91643432500296
   ],
   [
-   2594.6130898970787,
+   237.66760828754917,
    "do",
-   "melvorF:Arrow_Shafts ",
-   11.075982074288428
-  ],
-  [
-   2605.689071971367,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   11.187283316285097
-  ],
-  [
-   2616.876355287652,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   11.364429362911714
-  ],
-  [
-   2628.240784650564,
-   "do",
-   "melvorF:Arrow_Shafts ",
-   10.823110850230336
-  ],
-  [
-   2639.0638955007944,
-   "do",
-   "melvorD:Copper_Ore ",
-   1.6372743066929252
-  ],
-  [
-   2640.7011698074875,
-   "buy",
-   "shop:melvorD:Steel_Axe"
-  ],
-  [
-   2640.7011698074875,
-   "do",
-   "melvorD:Oak ",
-   789.8226060186964
-  ],
-  [
-   3430.5237758261837,
-   "sell",
-   "melvorD:Bird_Nest",
-   1.5830667508712624
-  ],
-  [
-   3430.5237758261837,
-   "sell",
-   "melvorD:Headless_Arrows",
-   122.0288040860614
-  ],
-  [
-   3430.5237758261837,
-   "sell",
-   "melvorD:Oak_Logs",
-   219.3951683385268
-  ],
-  [
-   3430.5237758261837,
-   "sell",
-   "melvorD:Sapphire",
-   0.0009394196841680716
-  ],
-  [
-   3430.5237758261837,
-   "sell",
-   "melvorD:Ruby",
-   0.0009394196841680716
-  ],
-  [
-   3430.5237758261837,
-   "sell",
-   "melvorD:Emerald",
-   0.000536811248096041
-  ],
-  [
-   3430.5237758261837,
-   "sell",
-   "melvorD:Diamond",
-   0.0002684056240480205
-  ],
-  [
-   3430.5237758261837,
-   "sell",
-   "melvorD:Topaz",
-   0.0026840562404802054
-  ],
-  [
-   3430.5237758261837,
-   "sell",
-   "melvorD:Copper_Ore",
-   0.5529155855389222
-  ],
-  [
-   3430.5237758261837,
-   "buy",
-   "shop:melvorD:Steel_Pickaxe"
-  ],
-  [
-   3430.5237758261837,
-   "do",
-   "melvorD:Copper_Ore ",
-   8.292252974389852
-  ],
-  [
-   3438.816028800574,
-   "do",
-   "melvorD:Copper_Ore ",
-   8.454063947983109
-  ],
-  [
-   3447.270092748557,
-   "do",
-   "melvorD:Copper_Ore ",
-   31.583967113179565
-  ],
-  [
-   3478.8540598617365,
-   "do",
-   "melvorD:Copper_Ore ",
-   24.344881243556756
-  ],
-  [
-   3503.198941105293,
-   "do",
-   "melvorD:Copper_Ore ",
-   58.62004368544028
-  ],
-  [
-   3561.8189847907333,
-   "do",
-   "melvorD:Copper_Ore ",
-   61.817932447638846
-  ],
-  [
-   3623.636917238372,
-   "do",
-   "melvorD:Copper_Ore ",
-   65.29563157815635
-  ],
-  [
-   3688.932548816528,
-   "do",
-   "melvorD:Copper_Ore ",
-   69.01786829649541
-  ],
-  [
-   3757.950417113024,
-   "do",
-   "melvorD:Copper_Ore ",
-   73.02877181637328
-  ],
-  [
-   3830.979188929397,
-   "do",
-   "melvorD:Copper_Ore ",
-   77.57835434686675
-  ],
-  [
-   3908.557543276264,
-   "do",
-   "melvorD:Copper_Ore ",
-   82.40144075000245
-  ],
-  [
-   3990.9589840262665,
-   "do",
-   "melvorD:Copper_Ore ",
-   87.6658260317477
-  ],
-  [
-   4078.624810058014,
-   "do",
-   "melvorD:Copper_Ore ",
-   93.38892432205992
-  ],
-  [
-   4172.013734380074,
-   "do",
-   "melvorD:Copper_Ore ",
-   99.64717759406837
-  ],
-  [
-   4271.660911974142,
-   "do",
-   "melvorD:Copper_Ore ",
-   1.0
-  ],
-  [
-   4272.660911974142,
-   "do",
-   "melvorD:Copper_Ore ",
-   105.38826040981891
-  ],
-  [
-   4378.049172383961,
-   "do",
-   "melvorD:Copper_Ore ",
-   113.7390020057679
-  ],
-  [
-   4491.78817438973,
-   "do",
-   "melvorD:Copper_Ore ",
-   121.69916904966773
-  ],
-  [
-   4613.487343439398,
-   "do",
-   "melvorD:Copper_Ore ",
-   130.37677083700262
-  ],
-  [
-   4743.8641142764,
-   "do",
-   "melvorD:Copper_Ore ",
-   139.70966486935166
-  ],
-  [
-   4883.573779145751,
-   "do",
-   "melvorD:Copper_Ore ",
-   149.9491842528501
-  ],
-  [
-   5033.522963398602,
-   "do",
-   "melvorD:Copper_Ore ",
-   161.02106172946827
-  ],
-  [
-   5194.54402512807,
-   "do",
-   "melvorD:Oak ",
-   6.017394139198393
-  ],
-  [
-   5200.561419267268,
-   "sell",
-   "melvorD:Gold_Topaz_Ring",
-   0.3680412720883446
-  ],
-  [
-   5200.561419267268,
-   "sell",
-   "melvorD:Bird_Nest",
-   0.008357491859997767
-  ],
-  [
-   5200.561419267268,
-   "sell",
-   "melvorD:Copper_Ore",
-   649.5644444938393
-  ],
-  [
-   5200.561419267268,
-   "sell",
-   "melvorD:Sapphire",
-   1.0863755000339128
-  ],
-  [
-   5200.561419267268,
-   "sell",
-   "melvorD:Ruby",
-   1.0863755000339128
-  ],
-  [
-   5200.561419267268,
-   "sell",
-   "melvorD:Emerald",
-   0.6207860000193789
-  ],
-  [
-   5200.561419267268,
-   "buy",
-   "shop:melvorD:Black_Axe"
+   "melvorD:Bread ",
+   20.535062663537637
   ],
   [
-   5200.561419267268,
+   258.2026709510868,
    "do",
-   "melvorD:Oak ",
-   429.1857241644982
+   "melvorD:Bread ",
+   18.196523316322033
   ],
   [
-   5629.747143431767,
+   276.39919426740886,
    "do",
-   "melvorD:Oak ",
-   335.13427589105737
+   "melvorD:Bread ",
+   16.880958987451184
   ],
   [
-   5964.881419322824,
+   293.28015325486007,
    "do",
-   "melvorD:Copper_Ore ",
-   173.00402227144508
+   "melvorD:Bread ",
+   15.835904830894888
   ],
   [
-   6137.885441594269,
+   309.11605808575496,
    "do",
-   "melvorD:Copper_Ore ",
-   186.01575670031065
+   "melvorD:Bread ",
+   15.418932485815702
   ],
   [
-   6323.901198294579,
+   324.5349905715707,
    "do",
-   "melvorD:Copper_Ore ",
-   200.20800751850464
+   "melvorD:Bread ",
+   15.094526336346544
   ],
   [
-   6524.109205813084,
+   339.6295169079172,
    "do",
-   "melvorD:Copper_Ore ",
-   215.5383245952657
+   "melvorD:Bread ",
+   13.590301514061222
   ],
   [
-   6739.64753040835,
+   353.2198184219784,
    "do",
-   "melvorD:Copper_Ore ",
-   232.23071749849268
+   "melvorD:Bread ",
+   0.000809716599160313
   ],
   [
-   6971.878247906842,
+   353.2206281385776,
    "do",
    "melvorD:Tin_Ore ",
-   167.3162499882201
+   107.10612015795073
   ],
   [
-   7139.194497895062,
-   "do",
-   "melvorD:Tin_Ore ",
-   95.81441034592532
-  ],
-  [
-   7235.008908240988,
-   "do",
-   "melvorD:Tin_Ore ",
-   71.66120996157498
-  ],
-  [
-   7306.670118202563,
-   "do",
-   "melvorD:Tin_Ore ",
-   58.596022367166164
-  ],
-  [
-   7365.266140569729,
-   "do",
-   "melvorD:Tin_Ore ",
-   51.448257593971235
-  ],
-  [
-   7416.7143981637,
-   "do",
-   "melvorD:Tin_Ore ",
-   47.30500866048896
-  ],
-  [
-   7464.019406824189,
-   "do",
-   "melvorD:Tin_Ore ",
-   44.013631881652294
-  ],
-  [
-   7508.033038705841,
-   "do",
-   "melvorD:Tin_Ore ",
-   42.53776031969207
-  ],
-  [
-   7550.570799025533,
-   "do",
-   "melvorD:Tin_Ore ",
-   41.36580685069888
-  ],
-  [
-   7591.9366058762325,
-   "do",
-   "melvorD:Tin_Ore ",
-   40.81149003524892
-  ],
-  [
-   7632.748095911482,
-   "do",
-   "melvorD:Tin_Ore ",
-   40.88460679519964
-  ],
-  [
-   7673.632702706682,
-   "do",
-   "melvorD:Tin_Ore ",
-   41.09372672480001
-  ],
-  [
-   7714.726429431482,
-   "do",
-   "melvorD:Tin_Ore ",
-   41.559687155661415
-  ],
-  [
-   7756.286116587144,
-   "do",
-   "melvorD:Tin_Ore ",
-   42.64700941468112
-  ],
-  [
-   7798.933126001824,
-   "do",
-   "melvorD:Tin_Ore ",
-   43.70430276642048
-  ],
-  [
-   7842.637428768245,
-   "do",
-   "melvorD:Tin_Ore ",
-   44.98176304607139
-  ],
-  [
-   7887.619191814315,
+   460.3267482965283,
    "do",
    "melvorD:Bronze_Bar ",
-   33.200001
+   19.15749883215764
   ],
   [
-   7920.819192814315,
+   479.4842471286859,
    "do",
    "melvorD:Bronze_Bar ",
-   77.2
+   14.04250216784236
   ],
   [
-   7998.019192814315,
+   493.5267492965283,
    "do",
    "melvorD:Bronze_Bar ",
-   6.015429564200702
+   22.239448435580886
   ],
   [
-   8004.034622378515,
-   "do",
-   "melvorD:Bronze_Bar ",
-   38.78457043579929
-  ],
-  [
-   8042.819192814315,
+   515.7661977321092,
    "do",
    "melvorD:Bronze_Dagger ",
-   2.000001
+   27.480276282209562
   ],
   [
-   8044.819193814315,
+   543.2464740143188,
+   "do",
+   "melvorD:Bronze_Dagger ",
+   22.400000000000002
+  ],
+  [
+   565.6464740143188,
    "do",
    "melvorD:Bronze_Gloves ",
-   11.400000250000002
+   2.0
   ],
   [
-   8056.219194064315,
+   567.6464740143188,
    "do",
-   "melvorD:Bronze_Scimitar ",
-   13.800000000000002
+   "combat:melvorD:Cow:Slash eat",
+   21.21376438260571
   ],
   [
-   8070.019194064315,
+   588.8602383969245,
    "do",
-   "melvorD:Bronze_Helmet ",
-   15.100000000000001
+   "combat:melvorD:Chicken:Slash eat",
+   42.09948408324069
   ],
   [
-   8085.119194064316,
+   630.9597224801652,
    "do",
-   "melvorD:Bronze_Bar ",
-   18.142124509078116
+   "combat:melvorD:Chicken:Slash eat",
+   72.72779995698541
   ],
   [
-   8103.2613185733935,
+   703.6875224371506,
    "do",
-   "melvorD:Bronze_Bar ",
-   49.05787249092189
+   "combat:melvorD:Chicken:Slash eat",
+   78.52247568753327
   ],
   [
-   8152.319191064315,
+   782.2099981246839,
    "do",
-   "melvorD:Bronze_Bar ",
-   32.214840332450635
+   "combat:melvorD:Chicken:Slash eat",
+   84.7777537019905
   ],
   [
-   8184.534031396766,
+   866.9877518266744,
    "do",
-   "melvorD:Bronze_Bar ",
-   41.78515966754942
+   "combat:melvorD:Chicken:Slash eat",
+   92.38982751723982
   ],
   [
-   8226.319191064316,
+   959.3775793439142,
    "do",
-   "melvorD:Bronze_Bar ",
-   81.60000000000002
+   "combat:melvorD:Chicken:Slash eat",
+   74.53801219675734
   ],
   [
-   8307.919191064317,
+   1033.9155915406716,
    "do",
-   "melvorD:Bronze_Bar ",
-   24.566348481190463
+   "combat:melvorD:Chicken:Slash eat",
+   26.770539031616373
   ],
   [
-   8332.485539545507,
+   1060.686130572288,
    "do",
-   "melvorD:Bronze_Bar ",
-   65.83365151880955
+   "combat:melvorD:Chicken:Slash eat",
+   109.31929565147115
   ],
   [
-   8398.319191064316,
+   1170.005426223759,
    "do",
-   "melvorD:Bronze_Battleaxe ",
-   16.60000083333334
+   "combat:melvorD:Chicken:Slash eat",
+   120.04302156654182
   ],
   [
-   8414.91919189765,
+   1290.048447790301,
    "do",
-   "melvorD:Bronze_Battleaxe ",
-   18.266666666666662
+   "combat:melvorD:Chicken:Slash eat",
+   130.56665423977276
   ],
   [
-   8433.185858564317,
+   1420.6151020300738,
    "do",
-   "melvorD:Bronze_Battleaxe ",
-   20.266666666666662
+   "combat:melvorD:Chicken:Slash eat",
+   97.12577134884268
   ],
   [
-   8453.452525230983,
+   1517.7408733789164,
    "do",
-   "melvorD:Iron_Ore ",
-   197.8231885559164
+   "combat:melvorD:Chicken:Slash eat",
+   45.17990032935517
   ],
   [
-   8651.2757137869,
+   1562.9207737082716,
    "do",
-   "melvorD:Iron_Ore ",
-   113.09227104602957
+   "combat:melvorD:Chicken:Slash eat",
+   155.92177390989292
   ],
   [
-   8764.367984832928,
+   1718.8425476181644,
    "do",
-   "melvorD:Iron_Ore ",
-   83.72774849107562
+   "combat:melvorD:Chicken:Slash eat",
+   170.00331232802193
   ],
   [
-   8848.095733324004,
+   1888.8458599461865,
    "do",
-   "melvorD:Iron_Ore ",
-   67.7317622400607
+   "combat:melvorD:Chicken:Slash eat",
+   141.35686014154237
   ],
   [
-   8915.827495564065,
+   2030.2027200877287,
    "do",
-   "melvorD:Iron_Ore ",
-   58.88134086656218
+   "combat:melvorD:Chicken:Slash eat",
+   43.86937038569308
   ],
   [
-   8974.708836430627,
+   2074.0720904734217,
    "do",
-   "melvorD:Iron_Ore ",
-   53.6586800967405
+   "combat:melvorD:Chicken:Slash eat",
+   93.28795147535101
   ],
   [
-   9028.367516527367,
+   2167.3600419487725,
    "do",
-   "melvorD:Iron_Ore ",
-   24.06949564603701
+   "combat:melvorD:Cow:Stab eat",
+   39.591352596344784
   ],
   [
-   9052.437012173405,
+   2206.951394545117,
    "do",
-   "melvorD:Iron_Bar ",
-   83.74999724999998
+   "melvorD:Chicken ",
+   28.84342071800155
   ],
   [
-   9136.187009423404,
+   2235.794815263119,
    "do",
-   "melvorD:Iron_Bar ",
-   29.846638608990506
+   "melvorD:Chicken ",
+   31.09067276892827
   ],
   [
-   9166.033648032395,
+   2266.8854880320473,
    "do",
-   "melvorD:Iron_Bar ",
-   62.403361391009526
+   "melvorD:Chicken ",
+   33.112916448213966
   ],
   [
-   9228.437009423404,
+   2299.9984044802613,
    "do",
-   "melvorD:Iron_Bar ",
-   2.7587831814801156
+   "melvorD:Chicken ",
+   24.824506172255283
   ],
   [
-   9231.195792604884,
+   2324.822910652517,
    "do",
-   "melvorD:Iron_Bar ",
-   90.82263690489546
+   "melvorD:Chicken ",
+   20.47713994989473
   ],
   [
-   9322.018429509779,
+   2345.3000506024114,
    "do",
-   "melvorD:Iron_Bar ",
-   8.4185799136244
+   "melvorD:Chicken ",
+   18.1547070174198
   ],
   [
-   9330.437009423404,
+   2363.454757619831,
    "do",
-   "melvorF:Deedree ",
-   138.14263232668054
+   "melvorD:Chicken ",
+   16.848057269713465
   ],
   [
-   9468.579641750084,
+   2380.3028148895446,
    "do",
-   "melvorF:Deedree ",
-   14.55066668244615
+   "melvorD:Chicken ",
+   2.435850616904714
   ],
   [
-   9483.13030843253,
+   2382.7386655064493,
    "do",
-   "melvorF:Deedree ",
-   517.6181753216869
+   "melvorD:Chicken ",
+   13.364319217336428
   ],
   [
-   10000.748483754216,
+   2396.1029847237855,
    "do",
-   "melvorF:Deedree ",
-   900
+   "melvorD:Chicken ",
+   15.386536904948626
   ],
   [
-   10900.748483754216,
+   2411.489521628734,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   102.71379654868807
+   "melvorD:Chicken ",
+   15.06583215177885
   ],
   [
-   11003.462280302903,
+   2426.555353780513,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   105.98957221962426
+   "melvorD:Chicken ",
+   1.1200944049436379
   ],
   [
-   11109.451852522527,
+   2427.675448185457,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   112.20141527339958
+   "melvorD:Chicken ",
+   13.828847015281745
   ],
   [
-   11221.653267795926,
+   2441.5042952007384,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   116.71726170339188
+   "melvorD:Chicken ",
+   15.05874285451132
   ],
   [
-   11338.37052949932,
+   2456.5630380552498,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   122.76154846481751
+   "melvorD:Chicken ",
+   15.211836756914286
   ],
   [
-   11461.132077964137,
+   2471.774874812164,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   92.79888987039503
+   "melvorD:Chicken ",
+   15.454232266080282
   ],
   [
-   11553.930967834533,
+   2487.2291070782444,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   35.70915333151632
+   "melvorD:Chicken ",
+   15.923975469841288
   ],
   [
-   11589.640121166049,
+   2503.153082548086,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   136.238771669421
+   "melvorD:Chicken ",
+   16.380097094171198
   ],
   [
-   11725.87889283547,
+   2519.533179642257,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   151.57691152624324
+   "melvorD:Chicken ",
+   16.916836959814578
   ],
   [
-   11877.455804361713,
+   2536.4500166020716,
    "do",
-   "combat:melvorD:Chicken:Block rest",
-   166.91505138306547
+   "melvorD:Chicken ",
+   17.606296755116126
   ],
   [
-   12044.370855744779,
+   2554.0563133571877,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   69.29609445734522
+   "melvorD:Chicken ",
+   18.341544154622905
   ],
   [
-   12113.666950202125,
+   2572.397857511811,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   43.184404118157225
+   "melvorD:Chicken ",
+   19.19259380136104
   ],
   [
-   12156.851354320283,
+   2591.590451313172,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   30.670090644529644
+   "melvorD:Chicken ",
+   20.10541059168012
   ],
   [
-   12187.521444964812,
+   2611.695861904852,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   81.17318020562975
+   "melvorD:Chicken ",
+   21.176013982326023
   ],
   [
-   12268.694625170441,
+   2632.871875887178,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   87.70056278672078
+   "melvorD:Chicken ",
+   22.249484388040685
   ],
   [
-   12356.395187957161,
+   2655.1213602752186,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   95.63389483024196
+   "melvorD:Chicken ",
+   23.51690204621183
   ],
   [
-   12452.029082787403,
+   2678.6382623214304,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   104.92300563786631
+   "melvorD:Chicken ",
+   24.892889508490992
   ],
   [
-   12556.952088425269,
+   2703.5311518299213,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   113.27442292192606
+   "melvorD:Chicken ",
+   7.145859495301475
   ],
   [
-   12670.226511347195,
+   2710.677011325223,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   62.21486897909579
+   "melvorD:Chicken ",
+   19.213654357807766
   ],
   [
-   12732.44138032629,
+   2729.8906656830304,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   62.22486711006204
+   "melvorD:Chicken ",
+   27.94176450909724
   ],
   [
-   12794.666247436353,
+   2757.8324301921275,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   133.8754924055487
+   "melvorD:Chicken ",
+   29.734800489580163
   ],
   [
-   12928.541739841903,
+   2787.5672306817078,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   146.04890632172908
+   "melvorD:Chicken ",
+   31.635799032006013
   ],
   [
-   13074.590646163631,
+   2819.203029713714,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   160.16019268275622
+   "melvorD:Chicken ",
+   33.709526085303715
   ],
   [
-   13234.750838846388,
+   2852.912555799018,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   87.76901093595274
+   "melvorD:Chicken ",
+   5.905506847410743
   ],
   [
-   13322.51984978234,
+   2858.8180626464286,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   86.99219892953053
+   "melvorD:Chicken ",
+   30.05078088538508
   ],
   [
-   13409.512048711871,
+   2888.8688435318136,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   190.54667395553994
+   "melvorD:Chicken ",
+   38.41808900639454
   ],
   [
-   13600.05872266741,
+   2927.286932538208,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   209.56587429473964
+   "melvorD:Chicken ",
+   41.07145186982531
   ],
   [
-   13809.62459696215,
+   2968.3583844080335,
    "do",
-   "combat:melvorD:Chicken:Slash rest",
-   145.16135773874652
+   "melvorD:Chicken ",
+   8.603768652713981
   ],
   [
-   13954.785954700897,
+   2976.9621530607474,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   340.55309250105097
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   1.6596477775919514
   ],
   [
-   14295.33904720195,
+   2978.6218008383394,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   362.76866094247026
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   54.90472771099133
   ],
   [
-   14658.10770814442,
+   3033.5265285493306,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   384.8843511829813
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   59.95980635405196
   ],
   [
-   15042.9920593274,
+   3093.4863349033826,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   408.40138124307157
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   64.37143835570858
   ],
   [
-   15451.393440570471,
+   3157.857773259091,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   78.45902995705784
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   69.87872592694836
   ],
   [
-   15529.852470527529,
+   3227.7364991860395,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   336.59354222273475
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   59.73800186683351
   ],
   [
-   15866.446012750263,
+   3287.474501052873,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   436.90749954576665
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   16.691816142032437
   ],
   [
-   16303.353512296031,
+   3304.166317194906,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   465.72614539601665
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   82.34984854242323
   ],
   [
-   16769.079657692047,
+   3386.516165737329,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   191.0980005033367
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   90.36593829796193
   ],
   [
-   16960.177658195385,
+   3476.882104035291,
    "do",
-   "combat:melvorD:Cow:Block rest",
-   289.6555952275159
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   98.28276567921023
   ],
   [
-   17249.8332534229,
+   3575.164869714501,
    "do",
-   "combat:melvorD:JuniorFarmer:Stab rest",
-   336.0205276459838
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   107.16677214129959
   ],
   [
-   17585.853781068887,
+   3682.3316418558006,
    "do",
-   "combat:melvorD:JuniorFarmer:Stab rest",
-   369.2444359174772
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   91.59549080777852
   ],
   [
-   17955.098216986364,
+   3773.927132663579,
    "do",
-   "combat:melvorD:JuniorFarmer:Stab rest",
-   401.2837914510385
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   25.92306597472148
   ],
   [
-   18356.382008437402,
-   "buy",
-   "astro:melvorF:Qimican:s0:1"
-  ],
-  [
-   18356.382008437402,
-   "do",
-   "melvorF:Bird_Nest_Potion ",
-   6.822199730059566
-  ],
-  [
-   18363.204208167463,
-   "do",
-   "combat:melvorD:Cow:Block rest",
-   458.02597074098946
-  ],
-  [
-   18821.230178908452,
-   "do",
-   "combat:melvorD:Cow:Block rest",
-   249.41777647072934
-  ],
-  [
-   19070.647955379183,
-   "do",
-   "combat:melvorD:Cow:Block rest",
-   228.14765219606434
-  ],
-  [
-   19298.795607575245,
-   "do",
-   "combat:melvorD:JuniorFarmer:Stab rest",
-   377.17686579338067
-  ],
-  [
-   19675.972473368623,
-   "do",
-   "melvorF:Bird_Nest_Potion ",
-   2.800000001068968
-  ],
-  [
-   19678.772473369692,
-   "do",
-   "combat:melvorD:JuniorFarmer:Stab rest",
-   407.85912593298207
-  ],
-  [
-   20086.631599302673,
-   "do",
-   "combat:melvorD:JuniorFarmer:Stab rest",
-   444.53673848091535
-  ],
-  [
-   20531.168337783587,
-   "do",
-   "combat:melvorD:JuniorFarmer:Stab rest",
-   477.45240421476706
-  ],
-  [
-   21008.62074199836,
-   "do",
-   "melvorD:Bronze_Platebody ",
-   18.000000840000002
-  ],
-  [
-   21026.620742838357,
-   "do",
-   "melvorD:Bronze_Platebody ",
-   31.737695231033513
-  ],
-  [
-   21058.35843806939,
-   "do",
-   "melvorD:Iron_Bar ",
-   33.10427980920535
-  ],
-  [
-   21091.462717878596,
-   "sell",
-   "melvorD:Bird_Nest",
-   1.1240000000816994
-  ],
-  [
-   21091.462717878596,
-   "sell",
-   "melvorD:Gold_Topaz_Ring",
-   1.1944823253444845
-  ],
-  [
-   21091.462717878596,
-   "sell",
-   "melvorD:Mysterious_Stone",
-   0.07850319757273994
-  ],
-  [
-   21091.462717878596,
-   "sell",
-   "melvorF:Stardust",
-   16.17185790551356
-  ],
-  [
-   21091.462717878596,
-   "sell",
-   "melvorF:Golden_Stardust",
-   7.574270736663094
-  ],
-  [
-   21091.462717878596,
-   "buy",
-   "shop:melvorD:Black_Pickaxe"
-  ],
-  [
-   21091.462717878596,
-   "do",
-   "melvorD:Coal_Ore ",
-   180.74063899290803
-  ],
-  [
-   21272.203356871505,
-   "do",
-   "melvorD:Coal_Ore ",
-   108.20676583908426
-  ],
-  [
-   21380.41012271059,
-   "do",
-   "melvorD:Coal_Ore ",
-   81.50675858191585
-  ],
-  [
-   21461.916881292505,
-   "do",
-   "melvorD:Coal_Ore ",
-   66.51211589007622
-  ],
-  [
-   21528.428997182582,
-   "do",
-   "melvorD:Coal_Ore ",
-   58.11617429461317
-  ],
-  [
-   21586.545171477195,
-   "do",
-   "melvorD:Coal_Ore ",
-   53.13380542471954
-  ],
-  [
-   21639.678976901916,
-   "do",
-   "melvorD:Coal_Ore ",
-   49.15396257422761
-  ],
-  [
-   21688.832939476142,
-   "do",
-   "melvorD:Coal_Ore ",
-   47.24460202308065
-  ],
-  [
-   21736.077541499224,
-   "do",
-   "melvorD:Coal_Ore ",
-   45.705890739937345
-  ],
-  [
-   21781.78343223916,
-   "do",
-   "melvorD:Coal_Ore ",
-   44.87725209132241
-  ],
-  [
-   21826.660684330483,
-   "do",
-   "melvorD:Coal_Ore ",
-   44.7583871212624
-  ],
-  [
-   21871.419071451746,
-   "do",
-   "melvorD:Coal_Ore ",
-   44.80325409143624
-  ],
-  [
-   21916.22232554318,
-   "do",
-   "melvorD:Coal_Ore ",
-   45.140129785260044
-  ],
-  [
-   21961.362455328443,
-   "do",
-   "melvorD:Coal_Ore ",
-   46.159450370705216
-  ],
-  [
-   22007.521905699145,
-   "do",
-   "melvorF:Deedree ",
-   900
-  ],
-  [
-   22907.521905699145,
-   "do",
-   "melvorF:Deedree ",
-   189.60000000000022
-  ],
-  [
-   23097.121905699143,
-   "do",
-   "melvorF:Bird_Nest_Potion ",
-   10.325000000482975
-  ],
-  [
-   23107.446905699628,
-   "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   900
-  ],
-  [
-   24007.446905699628,
-   "do",
-   "melvorF:Bird_Nest_Potion ",
-   9.241845423742511
-  ],
-  [
-   24016.68875112337,
-   "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   434.14912496268914
-  ],
-  [
-   24450.837876086058,
-   "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   84.87029225410564
-  ],
-  [
-   24535.708168340163,
-   "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   900
-  ],
-  [
-   25435.708168340163,
-   "do",
-   "melvorF:Bird_Nest_Potion ",
-   15.388567445029302
-  ],
-  [
-   25451.09673578519,
-   "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   378.4758860280575
-  ],
-  [
-   25829.572621813248,
-   "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   900
-  ],
-  [
-   26729.572621813248,
-   "do",
-   "melvorF:Bird_Nest_Potion ",
-   14.532313040806045
-  ],
-  [
-   26744.104934854055,
-   "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   161.30817843196294
-  ],
-  [
-   26905.413113286017,
-   "do",
-   "melvorF:Bird_Nest_Potion ",
-   1.8483633707399205
-  ],
-  [
-   26907.261476656757,
-   "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   2.0616079102825746
-  ],
-  [
-   26909.32308456704,
+   3799.8501986383003,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   0.023623108160019488
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   128.27763391494932
   ],
   [
-   26909.346707675202,
+   3928.1278325532494,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   1.0
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   139.9564526784596
   ],
   [
-   26910.346707675202,
+   4068.084285231709,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   0.01145858436135976
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   154.06476396037627
   ],
   [
-   26910.358166259564,
+   4222.149049192086,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   390.87105968586815
+   "combat:melvorD:JuniorFarmer:Stab eat",
+   31.265408747634183
   ],
   [
-   27301.229225945433,
+   4253.41445793972,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   547.2195271195407
+   "melvorD:Beef_Pie ",
+   48.88707092617949
   ],
   [
-   27848.44875306497,
+   4302.301528865899,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   3.8862197152098226
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   33.66171926921599
   ],
   [
-   27852.33497278018,
+   4335.963248135115,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   7.046532697034277
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   47.243373285272924
   ],
   [
-   27859.381505477217,
+   4383.206621420388,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   900
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   162.07186365311514
   ],
   [
-   28759.381505477217,
+   4545.278485073503,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   11.171235362859539
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   173.36682841022588
   ],
   [
-   28770.552740840078,
+   4718.645313483729,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   67.50886421412136
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   143.43365049475318
   ],
   [
-   28838.061605054198,
+   4862.0789639784825,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   900
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   45.58595247233814
   ],
   [
-   29738.061605054198,
+   4907.664916450821,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   12.30316791995761
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   205.65690785560085
   ],
   [
-   29750.364772974157,
+   5113.321824306422,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   700.641856400058
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   224.15347105791855
   ],
   [
-   30451.006629374217,
+   5337.475295364341,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   680.0676478273188
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   80.8912254924023
   ],
   [
-   31131.074277201533,
+   5418.366520856744,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   5.1033663379854355
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   163.11365186827877
   ],
   [
-   31136.17764353952,
+   5581.480172725022,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   12.733326745489405
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   154.1722985348207
   ],
   [
-   31148.910970285007,
+   5735.652471259843,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   900
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   112.32074832179842
   ],
   [
-   32048.910970285007,
+   5847.973219581641,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   12.371948358423708
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   124.7471315237307
   ],
   [
-   32061.282918643432,
+   5972.720351105372,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   92.00527913681188
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   40.58330215273423
   ],
   [
-   32153.288197780243,
+   6013.303653258106,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   900
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   0.22999078316898375
   ],
   [
-   33053.288197780246,
+   6013.533644041276,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   1.5295058882025747
+   "combat:melvorD:JuniorFarmer:Slash eat",
+   18.533125879031125
   ],
   [
-   33054.81770366845,
+   6032.066769920307,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   12.44148470484324
+   "melvorF:Bird_Nest_Potion#0 ",
+   64.87959041966049
   ],
   [
-   33067.25918837329,
+   6096.946360339967,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   863.5850569582501
+   "melvorF:Bird_Nest_Potion#0 ",
+   35.624302317836865
   ],
   [
-   33930.84424533154,
+   6132.570662657804,
    "do",
-   "combat:melvorD:JuniorFarmer:Block rest",
-   503.0359636013686
+   "melvorF:Bird_Nest_Potion#0 ",
+   26.634780992115683
   ],
   [
-   34433.88020893291,
+   6159.205443649919,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   9.498984609545138
+   "melvorF:Bird_Nest_Potion#0 ",
+   21.94046931438838
   ],
   [
-   34443.37919354246,
+   6181.145912964308,
    "do",
-   "melvorF:Bird_Nest_Potion ",
-   4.58422429263223
+   "melvorF:Bird_Nest_Potion#0 ",
+   6.120857955998579
   ],
   [
-   34447.96341783509,
+   6187.266770920307,
    "do",
-   "melvorF:Melee_Accuracy_Potion ",
+   "melvorF:Melee_Accuracy_Potion#0 ",
    64.60498311313931
   ],
   [
-   34512.56840094823,
+   6251.871754033446,
    "do",
-   "melvorF:Melee_Accuracy_Potion ",
+   "melvorF:Melee_Accuracy_Potion#0 ",
    35.546641737099264
   ],
   [
-   34548.11504268533,
+   6287.418395770545,
    "do",
-   "melvorF:Melee_Accuracy_Potion ",
+   "melvorF:Melee_Accuracy_Potion#0 ",
    26.59503055413776
   ],
   [
-   34574.71007323947,
+   6314.013426324683,
    "do",
-   "melvorF:Melee_Accuracy_Potion ",
+   "melvorF:Melee_Accuracy_Potion#0 ",
    21.91528145414058
   ],
   [
-   34596.625354693606,
+   6335.928707778823,
    "do",
-   "melvorF:Melee_Accuracy_Potion ",
+   "melvorF:Melee_Accuracy_Potion#0 ",
    19.417854734517736
   ],
   [
-   34616.04320942812,
+   6355.346562513341,
    "do",
-   "melvorF:Melee_Accuracy_Potion ",
+   "melvorF:Melee_Accuracy_Potion#0 ",
    18.012934355041946
   ],
   [
-   34634.056143783164,
+   6373.359496868383,
    "do",
-   "melvorF:Melee_Accuracy_Potion ",
-   3.511234822963043
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   5.407274426923439
   ],
   [
-   34637.56737860613,
+   6378.766771295306,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   64.23294999355092
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   11.482465200870477
   ],
   [
-   34701.80032859968,
+   6390.249236496176,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   35.441644132960256
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   16.442215849820947
   ],
   [
-   34737.24197273264,
+   6406.691452345997,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   26.54155529166667
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   16.096712215807123
   ],
   [
-   34763.78352802431,
+   6422.7881645618045,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   21.881583545924585
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   15.976868606764615
   ],
   [
-   34785.66511157023,
+   6438.765033168569,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   19.39351831573314
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   16.09240880951671
   ],
   [
-   34805.05862988596,
+   6454.857441978086,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   17.99377702213331
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   16.25398717620189
   ],
   [
-   34823.0524069081,
+   6471.111429154288,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   16.881415791974867
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   16.511248616008167
   ],
   [
-   34839.93382270008,
+   6487.622677770296,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   16.438071972175756
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   17.011583333932013
   ],
   [
-   34856.37189467225,
+   6504.634261104228,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   16.093105513540525
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   17.497487424267252
   ],
   [
-   34872.46500018579,
+   6522.131748528495,
    "do",
-   "melvorF:Melee_Evasion_Potion ",
-   14.01326970944887
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   18.069602979828684
   ],
   [
-   34886.47826989524,
+   6540.201351508324,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   63.696852461867415
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   18.8049070631381
   ],
   [
-   34950.175122357105,
+   6559.006258571461,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   35.29020092556636
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   19.589155446331546
   ],
   [
-   34985.46532328267,
+   6578.595414017793,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   26.464691798990135
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   20.497107928717533
   ],
   [
-   35011.930015081656,
+   6599.092521946511,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   21.833362024525123
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   21.4710384678624
   ],
   [
-   35033.76337710618,
+   6620.563560414374,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   9.999192933322481
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   22.613474503120038
   ],
   [
-   35043.762570039515,
+   6643.177034917494,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   9.348595589784836
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   23.758967046866314
   ],
   [
-   35053.1111656293,
+   6666.93600196436,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   17.948566527140056
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   25.11155360207172
   ],
   [
-   35071.05973215644,
+   6692.047555566432,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   16.844497379308237
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   0.9692157288743627
   ],
   [
-   35087.90422953575,
+   6693.016771295306,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   16.406142234862557
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   25.604016999409694
   ],
   [
-   35104.31037177061,
+   6718.620788294716,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   16.06490883288928
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   28.143237135874852
   ],
   [
-   35120.3752806035,
+   6746.764025430591,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   15.948092727542239
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   29.833860653441487
   ],
   [
-   35136.32337333104,
+   6776.597886084032,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   16.06572590799643
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   31.747557911543158
   ],
   [
-   35152.38909923904,
+   6808.345443995576,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   16.228974045423367
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   33.77648927982094
   ],
   [
-   35168.61807328446,
+   6842.121933275397,
    "do",
-   "melvorF:Ranged_Assistance_Potion ",
-   9.090748523086884
+   "melvorF:Melee_Accuracy_Potion#0 ",
+   26.894838269909886
+  ],
+  [
+   6869.016771545307,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   63.33517564640366
+  ],
+  [
+   6932.351947191711,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   18.26482435359633
+  ],
+  [
+   6950.616771545307,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   16.865040806369613
+  ],
+  [
+   6967.481812351676,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   26.35120180831793
+  ],
+  [
+   6993.8330141599945,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   21.762334543477724
+  ],
+  [
+   7015.595348703472,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   19.30795867614947
+  ],
+  [
+   7034.903307379622,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   17.92687944052859
+  ],
+  [
+   7052.830186820151,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   16.827037766333362
+  ],
+  [
+   7069.657224586484,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   16.391253589204396
+  ],
+  [
+   7086.048478175688,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   16.05194360971896
+  ],
+  [
+   7102.100421785407,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   15.936504487340006
+  ],
+  [
+   7118.036926272747,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   16.055110149289302
+  ],
+  [
+   7134.0920364220365,
+   "do",
+   "melvorF:Melee_Evasion_Potion#0 ",
+   5.924735123270697
   ]
  ]
 }

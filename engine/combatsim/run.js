@@ -1,0 +1,3 @@
+const boot=require('./boot.js');const fs=require('fs');
+module.exports=async()=>{const {run,ctx}=await boot();run(fs.readFileSync(__dirname+'/setup.js','utf8'));run(fs.readFileSync(__dirname+'/lib.js','utf8'));return cfg=>{ctx.__cfg=cfg;return run('__sim(__cfg)')};};
+if(require.main===module)module.exports().then(sim=>{const cfgs=JSON.parse(fs.readFileSync(process.argv[2]));for(const c of cfgs){const t=Date.now();let r;for(let k=0;k<3;k++){try{r=sim(c)}catch(e){r={err:e.message}};if(!r.err)break;}r.ms=Date.now()-t;console.log(JSON.stringify({name:c.name,...r}));}}).catch(e=>console.log('ERR',e.stack.split('\n').slice(0,6).join('\n')));

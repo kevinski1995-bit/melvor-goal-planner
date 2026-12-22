@@ -1,5 +1,5 @@
 #!/bin/bash
-# keeps the block planner running in the cloud: all goals round after round (js/batch.js), independent replay and push every 15 min
+# keeps the block planner running in the cloud: all goals round after round (js/batch.js), check against the game engine, replay in Python and push every 15 min
 # ./cloud_js.sh [seconds per goal]   log: /tmp/jsbatch.log, /tmp/jsloop.log   (starts nothing if it already runs)
 cd "$(dirname "$0")"
 exec 9>/tmp/cloud_js.lock; flock -n 9 || { echo "runs already"; exit 0; }
@@ -7,6 +7,6 @@ exec 9>/tmp/cloud_js.lock; flock -n 9 || { echo "runs already"; exit 0; }
 node js/batch.js "${1:-30}" 4 >> /tmp/jsbatch.log 2>&1 &
 B=$!; trap 'kill $B' EXIT
 while kill -0 $B; do
-  sleep 900; (cd engine && nice timeout 600 python3 replay.py)
+  sleep 900; nice timeout 400 node js/plan_check.js; (cd engine && nice timeout 300 python3 replay.py)
   git add -f runs/plans && git commit -qm "plans $(date -u +%H:%M)" -- runs/plans && for i in 1 2 3; do git push -q -u origin cloud-runs && break; sleep 5; done
 done

@@ -1,6 +1,6 @@
 {
  "goal": "mine40",
- "seconds": 6870.089773894653,
+ "seconds": 6870.089773894654,
  "replay_ok": true,
  "stages": [],
  "blocks": [
@@ -12,13 +12,14 @@
    "action": "Copper_Ore",
    "action_id": "melvorD:Copper_Ore",
    "variant": "",
+   "food": null,
    "gear": [],
    "potion": null,
    "tablets": [],
    "until": [
     {
      "type": "time",
-     "seconds": 98.92473118279572
+     "seconds": 98.92473118279571
     }
    ],
    "via": [
@@ -45,15 +46,15 @@
     ],
     [
      "melvorD:Topaz",
-     0.21505376474520807
+     0.21505376474520804
     ],
     [
      "melvorD:Sapphire",
-     0.07526881766082283
+     0.07526881766082281
     ],
     [
      "melvorD:Ruby",
-     0.07526881766082283
+     0.07526881766082281
     ],
     [
      "melvorD:Emerald",
@@ -70,11 +71,12 @@
   {
    "kind": "do",
    "start_s": 164.87455297132618,
-   "dur_s": 977.7489120922378,
+   "dur_s": 977.7489120922379,
    "skill": "melvorD:Mining",
    "action": "Copper_Ore",
    "action_id": "melvorD:Copper_Ore",
    "variant": "",
+   "food": null,
    "gear": [],
    "potion": null,
    "tablets": [],
@@ -97,7 +99,7 @@
     },
     {
      "type": "time",
-     "seconds": 30.555385463229445
+     "seconds": 30.55538546322944
     },
     {
      "type": "mastery",
@@ -203,12 +205,13 @@
   },
   {
    "kind": "do",
-   "start_s": 1142.6234650635638,
+   "start_s": 1142.623465063564,
    "dur_s": 121.57755876398649,
    "skill": "melvorD:Mining",
    "action": "Iron_Ore",
    "action_id": "melvorD:Iron_Ore",
    "variant": "",
+   "food": null,
    "gear": [],
    "potion": null,
    "tablets": [],
@@ -222,7 +225,7 @@
   },
   {
    "kind": "buy",
-   "start_s": 1264.2010238275502,
+   "start_s": 1264.2010238275504,
    "dur_s": 0.0,
    "buy": "shop:melvorD:Steel_Pickaxe",
    "sell": [
@@ -236,11 +239,11 @@
     ],
     [
      "melvorD:Sapphire",
-     0.5745868791130162
+     0.5745868791130163
     ],
     [
      "melvorD:Ruby",
-     0.5745868791130162
+     0.5745868791130163
     ],
     [
      "melvorD:Emerald",
@@ -260,12 +263,13 @@
   },
   {
    "kind": "do",
-   "start_s": 1264.2010238275502,
+   "start_s": 1264.2010238275504,
    "dur_s": 2441.028743097855,
    "skill": "melvorD:Mining",
    "action": "Iron_Ore",
    "action_id": "melvorD:Iron_Ore",
    "variant": "",
+   "food": null,
    "gear": [],
    "potion": null,
    "tablets": [],
@@ -279,11 +283,11 @@
    "via": [
     {
      "type": "time",
-     "seconds": 24.497428743636416
+     "seconds": 24.497428743636412
     },
     {
      "type": "time",
-     "seconds": 24.49742870500234
+     "seconds": 24.497428705002335
     },
     {
      "type": "mastery",
@@ -471,6 +475,7 @@
    "action": "Silver_Ore",
    "action_id": "melvorD:Silver_Ore",
    "variant": "",
+   "food": null,
    "gear": [],
    "potion": null,
    "tablets": [],
@@ -550,6 +555,7 @@
    "action": "Silver_Ore",
    "action_id": "melvorD:Silver_Ore",
    "variant": "",
+   "food": null,
    "gear": [],
    "potion": null,
    "tablets": [],

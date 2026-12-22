@@ -113,5 +113,16 @@ def allskills(L,m=False):
     r.xp.pop('melvorD:Farming',None); r.xp.pop('melvorD:Township',None); return r
 for L in (20,30,40,50,60,70,80,90,99): T['goals'][f'all{L}']=goal(allskills(L))
 T['goals']['all99m']=goal(allskills(99,True))
+import export_combat
+from data import SK, fid
+_RAW={}
+for _c in SK['melvorD:Astrology']['recipes']:
+    for _k in ('standardModifiers','uniqueModifiers'):
+        for _n,_m in enumerate(_c.get(_k,[])):
+            for _r in range(_m['maxCount']): _RAW[f"astro:{fid(_c['id'],_c['_ns'])}:{_k[0]}{_n}:{_r+1}"]=_m['modifiers']
+for _o in SK['melvorD:Agility']['obstacles']: _RAW['agi:'+fid(_o['id'],_o['_ns'])]=_o.get('modifiers')
+for _o in SK['melvorD:Agility']['pillars']: _RAW['pillar:'+_o['id']]=_o.get('modifiers')
+def boost_mods(k): return SHOP[k[5:]].get('contains',{}).get('modifiers') if k.startswith('shop:') else _RAW.get(k)
+export_combat.fill(T,I,SI,boost_mods)
 p=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'js','tables.json')
 json.dump(T,open(p,'w'),separators=(',',':')); print(len(items),'items',len(acts),'actions',os.path.getsize(p)>>10,'KB',{g:x['lost'] for g,x in T['goals'].items() if x['lost']})

@@ -42,8 +42,8 @@ SPELLS={}
 for src,ns in ((D0,'melvorD'),(F0,'melvorF')):
     for s in src.get('attackSpells',[]):
         SPELLS[ns+':'+s['id']]=dict(id=ns+':'+s['id'],book=s.get('spellbook'),maxHit=s.get('maxHit',0),level=s.get('level',1),
-            runes={r['id']:r['quantity'] for r in s.get('runesRequired',[])})
-STD_SPELLS=[s for s in SPELLS.values() if s['book'] in ('melvorD:Standard','melvorF:Standard','Standard')] or list(SPELLS.values())
+            runes={r['id']:r['quantity'] for r in s.get('runesRequired',[])},item=s.get('requiredItemID'),special=s.get('specialAttackID'))
+STD_SPELLS=[s for s in SPELLS.values() if s['book'] in ('melvorD:Standard','melvorF:Standard','Standard') and not s['item']]   # spells of a special staff left out or list(SPELLS.values())
 # areas: monster -> list of (kind, reqs)
 def area_reqs(a):
     out=[]

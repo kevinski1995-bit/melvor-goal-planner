@@ -37,9 +37,9 @@ class Planner extends Core {
       }
       if (a !== lastA) { for (const q of a.reqs) this.need(st, q, k); if (!combat && !course) for (const q of a.combos[g.c].reqs) this.need(st, q, k); ctx = null; lastA = a }
       let r, gn = ''
-      if (combat) { eq = this.worn(st); r = this.fight(st, a, undefined, eq); if (typeof r === 'string') try { this.lack(st, a, r, k, u, sec) } catch (e) { if (e.kind === 'no') { e.at = st; e.sec = sec } throw e }
+      if (combat) { eq = this.worn(st); r = this.fight(st, a, undefined, eq, undefined, null, g.c); if (typeof r === 'string') try { this.lack(st, a, r, k, u, sec, g.c) } catch (e) { if (e.kind === 'no') { e.at = st; e.sec = sec } throw e }
         if (shot >= 0 && st.items[shot] < 1 - 1e-9) {   // ammunition used up: get more instead of living on what the monster drops
-          if (u[0] === 'empty' || u[0] === 'sec') break; throw new Short(k, 'item', shot, this.needs(st, a, shot, u, sec, 10))
+          if (u[0] === 'empty' || u[0] === 'sec') break; throw new Short(k, 'item', shot, this.needs(st, a, shot, u, sec, 10, null, g.c))
         }
         shot = -1; if (this.T.styles[a.style].at === 'ranged') for (let z = 0; z < r.neg.length; z++) { const i = r.it[r.neg[z]]; if (this.eqItem[i]) shot = i }
       }
@@ -80,6 +80,7 @@ class Planner extends Core {
       if (G) { const f0 = this.funds(st); if (fr > 0 && f0 < G) { dt = Math.min(dt, Math.max(1e-3, (G - f0) / fr + 1e-6)); prog = prog || u[0] === 'gp' || u[0] === 'goal' } }
       if (!prog && u[0] !== 'sec' && u[0] !== 'empty' || !(dt >= 0)) throw new Short(k, 'no')
       dt = Math.max(dt, 1e-4); this.steps++
+      if (this.watch) this.watch(st, r, dt)
       // apply
       st.xp[a.skill] += r.xp * dt; for (const z of r.xp2) st.xp[z[0]] += z[1] * dt
       const X99 = this.xpt[98]; if (r.per) { for (const z of r.per) st.mxp[z[0]] = Math.min(X99, st.mxp[z[0]] + z[1] * dt) } else if (a.m >= 0) st.mxp[a.m] = Math.min(X99, st.mxp[a.m] + r.mxp * dt)
@@ -93,20 +94,25 @@ class Planner extends Core {
     this.did = n; return t
   }
   spendPool(st, s) { for (const [m, x] of this.goal.mxp) if (this.T.mskill[m] === s) { const q = Math.min(x - st.mxp[m], st.pool[s]); if (q > 0) { st.pool[s] -= q; st.mxp[m] += q } } }
-  needs(st, a, i, u, sec, least, set = null) {             // how much of i (ammunition, rune) the rest of the block uses
+  needs(st, a, i, u, sec, least, set = null, c = 0) {             // how much of i (ammunition, rune) the rest of the block uses
     const n = this.T.eq.findIndex(e => e.i === i), eq = this.worn(st); if (n >= 0 && !eq.includes(n)) { eq.push(n); eq.sort((x, y) => x - y) }
-    const r = this.fight(st, a, this.levels(st), eq, undefined, set ? j => set.includes(j) : j => j === i || st.items[j] > 1e-9 || this.ci[j] < 1e15); if (typeof r === 'string') return least
+    const r = this.fight(st, a, this.levels(st), eq, undefined, set ? j => set.includes(j) : j => j === i || st.items[j] > 1e-9 || this.ci[j] < 1e15, c); if (typeof r === 'string') return least
     const q = -this.item(r, i); if (!(q > 0)) return least; const x = this.left(st, a, r, u, sec); return Math.max(least, q * (x < 1e17 ? x : 600) * 1.02)
   }
-  lack(st, a, why, k, u, sec) {
+  lack(st, a, why, k, u, sec, vi = 0) {
     const T = this.T, lv = this.levels(st), l = s => lv[this.cs.indexOf(s)] ?? 1, can = e => e.reqs.every(([s, q]) => q <= l(s)); if (why === 'no') throw new Short(k, 'no')
-    if (why === 'runes') { const c = T.spells.filter(s => s.level <= l(this.MAG)).map(s => [s.runes.reduce((x, [i, q]) => x + this.unit(i) * q, 0), s]); const s = c.reduce((a, b) => b[0] < a[0] ? b : a)[1]; for (const [i, q] of s.runes) if (st.items[i] <= 1e-9) throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10 * q, s.runes.map(r => r[0]))); throw new Short(k, 'no') }
+    if (why === 'runes') { const c = T.spells.filter(s => s.level <= l(this.MAG)).map(s => [s.runes.reduce((x, [i, q]) => x + this.unit(i) * q, 0), s]); const s = c.reduce((a, b) => b[0] < a[0] ? b : a)[1]; for (const [i, q] of s.runes) if (st.items[i] <= 1e-9) throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10 * q, s.runes.map(r => r[0]), vi)); throw new Short(k, 'no') }
     if (why === 'bow') {
-      const own = T.eq.filter(e => st.items[e.i] >= 1 - 1e-9 && can(e)), w = own.filter(e => (e.slot === 'Weapon' || e.thrown) && e.atype === 'ranged')
-      if (!w.length) { const c = T.eq.filter(e => (e.slot === 'Weapon' && e.atype === 'ranged' && e.needs || e.thrown) && can(e) && this.unit(e.i) < 1e16).map(e => [this.unit(e.i), e.i]); if (!c.length) throw new Short(k, 'no'); { const i = this.pick(c)[1], e = T.eq.find(e => e.i === i); throw new Short(k, 'item', i, e.thrown ? this.needs(st, a, i, u, sec, 10) : 1) } }
-      const nd = new Set(w.map(e => e.needs)), c = T.eq.filter(e => e.slot === 'Quiver' && !e.thrown && nd.has(e.ammo) && can(e) && this.unit(e.i) < 1e16).map(e => [this.unit(e.i), e.i]); if (!c.length) throw new Short(k, 'no'); { const i = this.pick(c)[1]; throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10)) }
+      const at = T.styles[a.style].at
+      const own = T.eq.filter(e => st.items[e.i] >= 1 - 1e-9 && can(e)), w = own.filter(e => (e.slot === 'Weapon' || e.thrown) && e.atype === at)
+      if (!w.length) { const c = T.eq.filter(e => (e.slot === 'Weapon' && e.atype === at && (at !== 'ranged' || e.needs) || e.thrown && at === 'ranged') && can(e) && this.unit(e.i) < 1e16).map(e => [this.unit(e.i), e.i]); if (!c.length) throw new Short(k, 'no'); { const i = this.pick(c)[1], e = T.eq.find(e => e.i === i); throw new Short(k, 'item', i, e.thrown ? this.needs(st, a, i, u, sec, 10, null, vi) : 1) } }
+      const nd = new Set(w.map(e => e.needs)), c = T.eq.filter(e => e.slot === 'Quiver' && !e.thrown && nd.has(e.ammo) && can(e) && this.unit(e.i) < 1e16).map(e => [this.unit(e.i), e.i]); if (!c.length) throw new Short(k, 'no'); { const i = this.pick(c)[1]; throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10, null, vi)) }
     }
-    const r = this.fight(st, a, lv, this.worn(st), undefined, i => st.items[i] > 1e-9); if (typeof r === 'string') throw new Short(k, 'no')
+    if (why === 'prayer') throw new Short(k, 'xp', this.PRAY, this.vars[vi].reqs[0][2])
+    const r = this.fight(st, a, lv, this.worn(st), undefined, i => st.items[i] > 1e-9, vi); if (typeof r === 'string') throw new Short(k, 'no')
+    const long = this.left(st, a, r, u, sec), rest = Math.max(60, long < 1e17 ? long : 600)
+    if (why === 'bones') { const b = T.bonepts.filter(z => this.unit(z[0]) < 1e16).map(([i, h]) => [this.unit(i) / h, i]); if (!b.length) throw new Short(k, 'no'); const i = this.pick(b)[1]; throw new Short(k, 'item', i, Math.max(1, r.pp * rest / this.bonePt[i] * 1.02)) }
+    if (why === 'potion') { const i = T.cpots[this.vars[vi].pot].i, q = -this.item(r, i); throw new Short(k, 'item', i, Math.max(1, q * rest * 1.02)) }
     const c = T.food.filter(f => this.unit(f[0]) < 1e16).map(([i, h]) => [this.unit(i) / h, i]); if (!c.length) throw new Short(k, 'no')
     const i = this.pick(c)[1], x = this.left(st, a, r, u, sec); throw new Short(k, 'item', i, Math.max(1, r.need * Math.max(60, x < 1e17 ? x : 600) / this.foodHeal[i] * 1.02))
   }
@@ -126,15 +132,15 @@ class Planner extends Core {
     if (g.k === 'glove') { const [i, gp, n] = this.glove.get(g.i); if (!this.sellTo(st, gp, k, uses)) throw new Short(k, 'gp', 0, gp); st.gp -= gp; st.items[i] += n; st.log.push(['glove', i]); return }
     if (st.own[g.g]) return; const ch = [...T.boosts[g.g].anc, g.g].filter(h => !st.own[h]).sort((a, b) => T.boosts[a].order - T.boosts[b].order)
     for (const h of ch) {
-      const b = T.boosts[h]; if (!b.ok || this.noBuy[h]) throw new Short(k, 'no'); for (const z of b.reqs) this.need(st, z, k); for (const [i, q] of b.cost) if (st.items[i] < q - 1e-9) throw new Short(k, 'item', i, q - st.items[i])
+      const b = T.boosts[h]; if (!b.ok || this.noBuy[h]) throw new Short(k, 'no'); if (b.kind === 'agility') { const n = b.group.startsWith('agi/') ? +b.group.slice(4) : T.obst.length; for (let q = 0; q < n && T.obst[q]; q++) if (!T.obst[q].some(o => st.own[o])) throw new Short(k, 'slot', q) } for (const z of b.reqs) this.need(st, z, k); for (const [i, q] of b.cost) if (st.items[i] < q - 1e-9) throw new Short(k, 'item', i, q - st.items[i])
       if (!this.sellTo(st, b.gp, k, uses)) throw new Short(k, 'gp', 0, b.gp); st.gp -= b.gp; for (const [i, q] of b.cost) st.items[i] = Math.max(0, st.items[i] - q)
-      if (b.kind === 'agility' && b.group) T.boosts.forEach((x, n) => { if (st.own[n] && x.kind === 'agility' && x.group === b.group) st.own[n] = 0 }); st.own[h] = 1; st.log.push(['buy', h])
+      if (b.kind === 'agility' && b.group) T.boosts.forEach((x, n) => { if (st.own[n] && x.kind === 'agility' && x.group === b.group) st.own[n] = 0 }); st.own[h] = 1; st.cm = undefined; st.log.push(['buy', h])
     }
   }
   // ---- whole plans
   geneUses(g) {
     const T = this.T; let key = g.k + (g.a || '') + '|' + (g.c || 0) + '|' + (g.g ?? g.i ?? '') + (g.u && g.u[0] === 'have' ? g.u[1] : ''), z = this.usesOf.get(key); if (z) return z; z = []
-    if (g.k === 'do') { const a = this.act(g.a); if (a.kind === 'combat') { z.push(...this.food); const at = T.styles[a.style].at; if (at === 'magic') z.push(...this.runes); if (at === 'ranged') z.push(...this.ammo) } else { z.push(...a.inp.map(i => i[0])); const c = a.combos[g.c]; if (c) { z.push(...c.tabs.map(f => f[0])); if (c.pot) z.push(c.pot[0]) } } if (g.u[0] === 'have') z.push(g.u[1]) }
+    if (g.k === 'do') { const a = this.act(g.a); if (a.kind === 'combat') { z.push(...this.food); const v = this.vars[g.c || 0]; if (v.pr.length) z.push(...this.boneList); if (v.pot >= 0) z.push(T.cpots[v.pot].i); const at = T.styles[a.style].at; if (at === 'magic') z.push(...this.runes); if (at === 'ranged') z.push(...this.ammo) } else { z.push(...a.inp.map(i => i[0])); const c = a.combos[g.c]; if (c) { z.push(...c.tabs.map(f => f[0])); if (c.pot) z.push(c.pot[0]) } } if (g.u[0] === 'have') z.push(g.u[1]) }
     else if (g.k === 'buy') for (const h of [...T.boosts[g.g].anc, g.g]) z.push(...T.boosts[h].cost.map(c => c[0]))
     this.usesOf.set(key, z); return z
   }
@@ -173,7 +179,7 @@ class Planner extends Core {
       }
       tr.forEach((l, s) => { if (!l.length) return; l.sort((a, b) => a[0] - b[0] || a[1] - b[1]); let x0 = st.xp[s], t = 0, b = 0; const o = [[x0, 0]]; for (const [x, c] of l) { if (x > x0 && b) { t += (x - x0) * b; x0 = x; o.push([x0, t]) } if (!b || c < b) { if (x > x0 && !b) break; b = c } } if (b) o.push([Math.max(x0 + 1, this.xpt[98]), t + Math.max(1, this.xpt[98] - x0) * b]); tab[s] = o })
     }
-    for (const [i, p] of T.mat) ci[i] = Math.min(ci[i], p * cg); for (const [i, [, gp, q]] of this.shop) if (!this.mat[i]) ci[i] = Math.min(ci[i], (1 + gp * cg) / q); this.ci = ci; this.cm = cm; this.cg = cg; this.cf = cf; const S = this.src_ = { item: new Map(), xp: new Map(), marks: new Map(), gp: [] }
+    for (const [i, p] of T.mat) ci[i] = Math.min(ci[i], p * cg); for (const [i, [, gp, q]] of this.shop) if (!this.mat[i]) ci[i] = Math.min(ci[i], (1 + gp * cg) / q); this.ci = ci; this.cb = BIG; for (const [i, h] of T.bonepts) this.cb = Math.min(this.cb, ci[i] / h); this.cm = cm; this.cg = cg; this.cf = cf; const S = this.src_ = { item: new Map(), xp: new Map(), marks: new Map(), gp: [] }
     const push = (m, k, z) => { if (!m.has(k)) m.set(k, []); m.get(k).push(z) }
     for (const [a, rq, r, nd] of R) {
       if (a.kind === 'combat') continue; const w = 1 + inpOf(r, nd); if (w > 1e16) continue
@@ -184,39 +190,58 @@ class Planner extends Core {
   }
   lt(s, x) { const l = this.tab[s]; if (!l) return BIG; for (let n = 1; n < l.length; n++) if (x <= l[n][0] + 1e-6) return l[n - 1][1] + (x - l[n - 1][0]) / Math.max(l[n][0] - l[n - 1][0], 1e-9) * (l[n][1] - l[n - 1][1]); return BIG }
   live(st) {
-    const lvA = this.levels(st), eq = this.worn(st), k = lvA.join() + '|' + eq.join(); let S = this.live_.get(k); if (S) return S; S = { item: new Map(), xp: new Map(), marks: new Map(), gp: [] }
-    const push = (m, k, z) => { if (!m.has(k)) m.set(k, []); m.get(k).push(z) }
-    const own = [[eq, undefined, []]]; let kits = null
-    for (const a of this.fights_ ||= this.T.acts.filter(a => a.kind === 'combat')) {
-      if (!a.reqs.every(q => this.has(st, q))) continue; const kit = this.T.styles[a.style].at === 'ranged' ? (kits ||= this.kits(st, lvA, eq)) : own
-      for (const [e2, ek2, rq] of kit) {
-      const r = this.fight(st, a, lvA, e2, ek2, this.finite); if (typeof r === 'string') continue
-      let w = 1 + (r.need ? r.need * this.cf : 0), f = r.gp; for (const n of r.neg) w += -r.iq[n] * Math.min(this.ci[r.it[n]], this.mat[r.it[n]] ? this.mat[r.it[n]] * this.cg : BIG); if (w > 1e15) continue
-      for (let n = 0; n < r.n; n++) if (r.iq[n] > 0) { push(S.item, r.it[n], [a, w / r.iq[n], rq]); f += r.iq[n] * this.sell[r.it[n]] } if (f > 0) S.gp.push([a, w / f, rq]); if (r.xp > 0) push(S.xp, a.skill, [a, w / r.xp, rq]); for (const [s, x] of r.xp2) if (x > 0) push(S.xp, s, [a, w / x, rq])
+    // sources are estimates: levels in bands of 4 and only the pieces that would be worn decide whether they are computed anew
+    const lvA = this.levels(st), eq = this.worn(st), ek = eq.join(','); let k = lvA.map(l => l < 8 ? l : 8 + (l >> 2)).join(); for (const sid of ['Slash', 'Rapid', 'Magic', 'Block']) if (this.T.styles[sid]) k += '|' + this.dress(lvA, eq, ek, sid)[1].map(e => e.i).join(); let S = this.live_.get(k); if (S) return S;     if (this.live_.size > 3000) this.live_.clear(); S = { st, lvA, eq, kits: { melee: [[eq, ek, []]] }, acts: new Map(), memo: new Map() }; this.live_.set(k, S); return S
+  }
+  /* fights that can give something at the state of S: only those are computed, on demand. [action, seconds per unit, requirements, variant] */
+  sources(S, t, w) {
+    const T = this.T, key = t + w; let l = S.memo.get(key); if (l) return l; S.memo.set(key, l = [])
+    if (!this.byItem) {
+      this.fights_ = T.acts.filter(a => a.kind === 'combat'); this.byItem = new Map(); this.byXp = new Map(); const push = (m, k, z) => { if (!m.has(k)) m.set(k, []); m.get(k).push(z) }, loot = new Map()
+      for (const a of this.fights_) {
+        const m = T.mon[a.mon]; let it = loot.get(a.mon); if (!it) { it = new Map(m.loot.map(([i]) => [i, 1])); if (m.bones) it.set(m.bones[0], 1); this.unpack(it); loot.set(a.mon, it) } for (const i of it.keys()) push(this.byItem, i, a)
+        for (const s of new Set([a.skill, ...T.styles[a.style].gain.map(z => z[0]), this.HP, this.PRAY])) push(this.byXp, s, a); if (a.slayer || this.easy(m)) push(this.byXp, this.SLAY, a)
       }
     }
-    if (this.live_.size > 3000) this.live_.clear(); this.live_.set(k, S); return S
+    for (const a of (t === 'gp' ? this.fights_ : t === 'item' ? this.byItem.get(w) : t === 'xp' ? this.byXp.get(w) : null) || []) for (const [r, c, rq, v, f] of this.fightsOf(S, a)) {
+      const y = t === 'gp' ? f : t === 'item' ? this.item(r, w) : this.xpr(a, r, w); if (y > 0) l.push([a, c / y, rq, v])
+    } return l
+  }
+  fightsOf(S, a) {
+    let l = S.acts.get(a.idx); if (l) return l; S.acts.set(a.idx, l = []); const st = S.st; if (!a.reqs.every(q => this.has(st, q))) return l
+    const at = this.T.styles[a.style].at, kit = S.kits[at] ||= this.kits(st, S.lvA, S.eq, at)
+    for (const [e2, ek2, rq] of kit) for (const c of this.pairs(st, at)) {
+      const r = this.fight(st, a, S.lvA, e2, ek2, this.finite, c); if (typeof r === 'string') continue
+      let w = 1 + (r.need ? r.need * this.cf : 0) + r.pp * this.cb, f = r.gp; for (const n of r.neg) w += -r.iq[n] * Math.min(this.ci[r.it[n]], this.mat[r.it[n]] ? this.mat[r.it[n]] * this.cg : BIG); if (w > 1e15) continue
+      for (let n = 0; n < r.n; n++) if (r.iq[n] > 0) f += r.iq[n] * this.sell[r.it[n]]; l.push([r, w, rq, c, f])
+    } return l
+  }
+  /* variants worth considering as sources: no prayer, and the strongest prayers for this kind of attack */
+  pairs(st, at) {
+    const L = this.level(st.xp[this.PRAY]), k = at + L; let z = (this.pairs_ ||= new Map()).get(k); if (z) return z; const T = this.T, w = T.prayers.map((p, n) => [n, p.level > L || !p.pl ? 0 : p.mods.reduce((s, [m, x]) => s + (m === at + 'MaxHit' || m === at + 'AccuracyRating' ? x : m === 'evasion' || m.endsWith('Evasion') ? 0.2 * x : 0), 0)]).filter(z => z[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(z => z[0])
+    z = w.length ? [0, this.variant(w, -1)] : [0]; this.pairs_.set(k, z); return z
   }
   /* bow + ammunition (or thrown weapon) combinations worth considering at st: owned ones, otherwise the ones to get first */
-  kits(st, lvA, eq) {
+  kits(st, lvA, eq, at) {
     const T = this.T, can = e => e.reqs.every(([s, q]) => q <= (lvA[this.cs.indexOf(s)] ?? 1)), W = [], A = [], rest = eq.filter(n => !(T.eq[n].slot === 'Weapon' || T.eq[n].slot === 'Quiver' || T.eq[n].thrown)), out = []
-    T.eq.forEach((e, n) => { if (!can(e)) return; const own = st.items[e.i] >= 1 - 1e-9; if (!own && !(this.ci[e.i] < 1e15)) return; if (e.thrown) W.push([n, e, own]); else if (e.slot === 'Weapon' && e.atype === 'ranged') W.push([n, e, own]); else if (e.slot === 'Quiver') A.push([n, e]) })
+    T.eq.forEach((e, n) => { if (!can(e)) return; const own = st.items[e.i] >= 1 - 1e-9; if (!own && !(this.ci[e.i] < 1e15)) return; if (at === 'magic') { if (e.slot === 'Weapon' && e.atype === 'magic') W.push([n, e, own]) } else if (e.thrown) W.push([n, e, own]); else if (e.slot === 'Weapon' && e.atype === 'ranged') W.push([n, e, own]); else if (e.slot === 'Quiver') A.push([n, e]) })
     for (const [n, e, own] of W) for (const [m, f] of e.thrown || !e.needs ? [[-1, null]] : A.filter(z => z[1].ammo === e.needs)) {
+      if (at === 'magic') { const v = (64 + (e.stats.magicAttackBonus || 0)) * (100 + (e.stats.magicDamageBonus || 0)); out.push([(own ? 1 : 1 + this.ci[e.i] / 3600) / v, [...rest, n].sort((a, b) => a - b), own ? [] : [[2, e.i, 1]]]); continue }
       const am = f || e, sp = e.stats.attackSpeed || 4000, str = 64 + (e.stats.rangedStrengthBonus || 0) + (f ? f.stats.rangedStrengthBonus || 0 : 0), acc = 64 + (e.stats.rangedAttackBonus || 0) + (f ? f.stats.rangedAttackBonus || 0 : 0), rq = []; if (!own) rq.push([2, e.i, 1])
       const dps = str * acc / sp, c = (1 + this.ci[am.i] / (sp / 1000)) / dps; out.push([c * (own ? 1 : 1 + this.ci[e.i] / 3600), [...rest, n, ...(m >= 0 ? [m] : [])].sort((a, b) => a - b), rq])
     }
     return out.sort((a, b) => a[0] - b[0]).slice(0, 4).map(([, l, rq]) => [l, l.join(','), rq])
   }
-  src(st, t, w) { const S = this.src_, V = this.live(st); return t === 'gp' ? S.gp.concat(V.gp) : (S[t].get(w) || []).concat(V[t].get(w) || []) }
+  src(st, t, w) { const S = this.src_, l = t === 'marks' ? [] : this.sources(this.live(st), t, w); return (t === 'gp' ? S.gp : S[t].get(w) || []).concat(l) }
   ulock(st, rq) { let t = 0; for (const [k, i, x] of rq) { if (k === 0) { if (st.xp[i] < x) t += Math.max(0, this.lt(i, x) - this.lt(i, Math.max(st.xp[i], this.start_.xp[i]))) } else if (k === 1) t += st.mxp[i] < x ? 3600 : 0; else if (k === 2) t += st.items[i] < x ? this.unit(i) * x : 0; else if (k === 3) t += st.marks[i] < x ? this.cm[i] * x : 0; else t += BIG } return t }
-  choose(st, l, amt, not = null) { const c = []; for (const z of l) { if (not && z[0].key === not) continue; const t = z[1] * amt + this.ulock(st, z[2]); if (t < 1e16) c.push([t, z[0]]) } return c.length ? this.pick(c)[1] : null }
-  do(a, u, c = 0) { return { k: 'do', a: a.key, c, u } }
+  choose(st, l, amt, not = null) { const c = []; for (const z of l) { if (not && z[0].key === not && !(z[3] || 0)) continue; const t = z[1] * amt + this.ulock(st, z[2]); if (t < 1e16) c.push([t, z]) } return c.length ? this.pick(c)[1] : null }
+  do(z, u) { return Array.isArray(z) ? { k: 'do', a: z[0].key, c: z[3] || 0, u } : { k: 'do', a: z.key, c: 0, u } }   // z: action or source [action, cost, requirements, variant]
   trainer(st, s, x) {
     let x0 = st.xp[s]; const out = []; if (s === this.AGI) return this.train_agi(st, x); const s2 = this.copy(st), lv = new Set([x]); for (const [, , rq] of this.src_.xp.get(s) || []) for (const q of rq) if (q[0] === 0 && q[1] === s && q[2] > x0 && q[2] < x) lv.add(q[2])
     if (this.cs.includes(s)) { const L = this.level(x0); for (let l = L - L % 10 + 10; l < 99; l += 10) if (this.X(l) > x0 && this.X(l) < x) lv.add(this.X(l)) }
     for (const y of [...lv].sort((a, b) => a - b)) {
-      s2.xp[s] = x0; const c = []; for (const [a, w, rq] of this.src(s2, 'xp', s)) { if (rq.some(q => q[0] === 0 && q[1] === s && q[2] > x0 + 1)) continue; const t = w * (y - x0) + this.ulock(s2, rq); if (t < 1e15) c.push([t, a]) } if (!c.length) return null
-      if (out.length) { const last = out[out.length - 1], p = c.find(z => z[1].key === last.a), m = Math.min(...c.map(z => z[0])); if (p && p[0] <= 1.05 * m) { out[out.length - 1] = { ...last, u: ['xp', s, y] }; x0 = y; continue } } out.push(this.do(this.pick(c)[1], ['xp', s, y])); x0 = y
+      s2.xp[s] = x0; const c = []; for (const z of this.src(s2, 'xp', s)) { const [, w, rq] = z; if (rq.some(q => q[0] === 0 && q[1] === s && q[2] > x0 + 1)) continue; const t = w * (y - x0) + this.ulock(s2, rq); if (t < 1e15) c.push([t, z]) } if (!c.length) return null
+      if (out.length) { const last = out[out.length - 1], p = c.find(z => z[1][0].key === last.a && (z[1][3] || 0) === last.c), m = Math.min(...c.map(z => z[0])); if (p && p[0] <= 1.05 * m) { out[out.length - 1] = { ...last, u: ['xp', s, y] }; x0 = y; continue } } out.push(this.do(this.pick(c)[1], ['xp', s, y])); x0 = y
     } return out
   }
   train_agi(st, x) {
@@ -241,12 +266,13 @@ class Planner extends Core {
         const b = this.choose(s2, l, u[0] === 'xp' ? u[2] - s2.xp[u[1]] : u[2], x.a); if (!b) return null; const y = this.do(b, u); g.splice(k, 1, ...(z.sec > 1 ? [{ ...x, u: ['sec', 0, z.sec * 0.9999] }, y] : [y])); return k
       }
       case 'xp': return ins(this.trainer(st, what, amt + 1e-3)); case 'mxp': return ins([this.mast(what, amt + 1e-3)]); case 'glove': return ins([{ k: 'glove', i: what }]); case 'course': return ins([{ k: 'buy', g: this.pick(this.T.obst[0].map(o => [1 + this.price(o), o]))[1] }])
+      case 'slot': { const c = this.T.obst[what].filter(o => this.T.boosts[o].ok && !this.noBuy[o]).map(o => [1 + this.price(o) + this.ulock(st, this.T.boosts[o].reqs), o]); return c.length ? ins([{ k: 'buy', g: this.pick(c)[1] }]) : null }
       case 'marks': { const a = this.choose(st, this.src(st, 'marks', what), amt); return a ? ins([this.do(a, ['marks', what, amt])]) : null }
       case 'gp': { const p = g[k - 1]; if (k && p.k === 'do' && p.u[0] === 'gp') { g[k - 1] = { ...p, u: ['gp', 0, Math.max(p.u[2], this.funds(st)) + Math.max(1, amt * 1.01)] }; return k - 1 } const a = this.choose(st, this.src(st, 'gp'), amt); return a ? ins([this.do(a, ['gp', 0, Math.max(amt, st.gp + 1)])]) : null }
       case 'item': {
         let i = what; if (this.foodHeal[i] && g[k] && g[k].k === 'do' && this.act(g[k].a).kind === 'combat' && this.rng.next() < 0.9) for (let p = k - 1; p >= 0; p--) if (g[p].k === 'do' && g[p].u[0] === 'have' && this.foodHeal[g[p].u[1]]) { const j = g[p].u[1]; amt *= this.foodHeal[i] / this.foodHeal[j]; i = j; break }
         const have = st.items[i]; for (let p = k - 1; p >= 0; p--) if (g[p].k === 'do' && g[p].u[0] === 'have' && g[p].u[1] === i) { if (have < amt * 3 || p >= k - 2) { g[p] = { ...g[p], u: ['have', i, Math.max(g[p].u[2], pl.snap[p][1].items[i]) + Math.max(amt, 0.02 * g[p].u[2])] }; return p } break }
-        if (this.shop.has(i) && !this.mat[i]) return ins([{ k: 'item', i }]); if (this.mat[i]) return null; const l = this.src(st, 'item', i), a = l.length ? this.choose(st, l, amt) : null; return a ? ins([this.do(a, ['have', i, have + amt])]) : null
+        if (this.shop.has(i) && !this.mat[i]) return ins([{ k: 'item', i }]); if (this.mat[i]) return null; const l = this.src(st, 'item', i), a = l.length ? this.choose(st, l, amt) : null; return a ? ins([this.do(a, ['have', i, Math.max(have + amt, Math.ceil(have + amt - 1e-6))])]) : null
       }
     } return null
   }

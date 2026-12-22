@@ -4,6 +4,7 @@
 const NUM = 10, BIG = 1e18
 class Short { constructor(k, kind, what = 0, amt = 0) { this.k = k; this.kind = kind; this.what = what; this.amt = amt } }
 const pyround = x => { const f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : f % 2 ? f + 1 : f }
+const addm = (m, l) => { for (const [k, x] of l) m[k] = (m[k] || 0) + x }
 const r50 = x => Math.max(250, pyround(x / 50) * 50)
 
 class Core {
@@ -25,6 +26,9 @@ class Core {
     this.runes = new Set(T.spells.flatMap(s => s.runes.map(r => r[0]))); this.ammo = new Set(T.eq.filter(e => e.slot === 'Quiver' || e.thrown).map(e => e.i))
     this.cs = T.cs; this.HP = T.skills.indexOf('melvorD:Hitpoints'); this.MAG = T.skills.indexOf('melvorD:Magic'); this.AGI = T.skills.indexOf('melvorD:Agility'); this.SLAY = T.skills.indexOf('melvorD:Slayer')
     this.THIEV = T.skills.indexOf('melvorD:Thieving'); this.ATT = T.skills.indexOf('melvorD:Attack'); this.STR = T.skills.indexOf('melvorD:Strength'); this.DEF = T.skills.indexOf('melvorD:Defence'); this.RNG = T.skills.indexOf('melvorD:Ranged')
+    this.PRAY = T.skills.indexOf('melvorD:Prayer'); this.cboosts = T.boosts.map((b, g) => g).filter(g => T.boosts[g].cm.length); this.om = new Map(); const reg = T.reg || Object.defineProperty(T, 'reg', { value: { vars: [], vn: new Map(), core: this }, enumerable: false }).reg; this.vars = reg.vars; this.vn = reg.vn
+    this.bonePt = new Float64Array(nI); for (const [i, h] of T.bonepts) this.bonePt[i] = h
+    this.nEasy = Object.values(T.mon).filter(m => this.easy(m)).length; this.variant([], -1); this.boneList = T.bonepts.map(z => z[0])
     this.ctxs = new Map(); this.fc = new Map(); this.sc = new Map(); this.xc = new Map(); this.gene = 0; this.steps = 0
     this.course = { key: 'AGI', id: 'AGI', skill: this.AGI, kind: 'course', m: -1, reqs: [], inp: [], combos: [{ name: '', reqs: [], tabs: [], mods: [], use: [] }] }
     if (goal) this.setGoal(goal)
@@ -169,64 +173,129 @@ class Core {
   }
   levels(st) { return this.cs.map(s => this.level(st.xp[s])) }
   worn(st) { const l = this.T.eq, o = []; for (let n = 0; n < l.length; n++) if (st.items[l[n].i] >= 1 - 1e-9) o.push(n); return o }
+  /* modifiers of owned upgrades, obstacles and constellations that act in combat, as one interned record {id, m} per state */
+  ownMods(st) {
+    if (st.cm) return st.cm; let k = ''; for (const g of this.cboosts) if (st.own[g]) k += g + ','; let z = this.om.get(k); if (!z) { const m = Object.create(null); for (const g of this.cboosts) if (st.own[g]) addm(m, this.T.boosts[g].cm); z = { id: this.om.size, m }; this.om.set(k, z) } return st.cm = z
+  }
+  /* variant of a fight: active prayers and a potion. Index 0 = none. Names: "Clarity of Thought+Superhuman Strength|melvorD:Melee_..." */
+  variant(pr, pot) {
+    pr = pr.slice().sort((a, b) => a - b); const T = this.T, name = pr.map(p => T.prayers[p].id).join('+') + (pot >= 0 ? '|' + T.items[T.cpots[pot].i] : ''); let n = this.vn.get(name); if (n !== undefined) return n
+    const m = Object.create(null), em = Object.create(null); let ratio = 0; for (const p of pr) { addm(m, T.prayers[p].mods); addm(em, T.prayers[p].emods || []); ratio += T.prayers[p].pl / 3 } if (pot >= 0) addm(m, T.cpots[pot].mods)
+    n = this.vars.length; this.vars.push({ name, pr, pot, m, em, ratio, reqs: pr.length ? [[0, this.PRAY, Math.max(...pr.map(p => this.X(T.prayers[p].level)))]] : [] }); this.vn.set(name, n); return n
+  }
+  variantOf(name) {
+    if (!name || name === 'eat' || name === 'rest') return 0; const n = this.vn.get(name); if (n !== undefined) return n; const T = this.T, [a, b] = name.split('|'), pot = b ? T.cpots.findIndex(p => T.items[p.i] === b) : -1
+    return this.variant(a ? a.split('+').map(x => T.prayers.findIndex(p => p.id === x)) : [], pot)
+  }
+  worthMods(l, at, sk) {                         // rough worth of modifiers in points of attack bonus, only used to choose what to wear
+    let v = 0; for (const [k0, x] of l) {
+      const [k, sc] = k0.split(':'); switch (k) {
+        case 'accuracyRating': v += 1.2 * x; break; case at + 'AccuracyRating': v += (sc ? 0.4 : 1.2) * x; break; case 'maxHit': case 'damageDealtToAllMonsters': v += 2.2 * x; break; case at + 'MaxHit': v += (sc ? 0.8 : 2.2) * x; break
+        case 'attackInterval': v -= 3.4 * x; break; case 'flatAttackInterval': v -= 0.11 * x; break; case at + 'CritChance': v += 1.1 * x; break; case 'minHitBasedOnMaxHit': v += 1.1 * x; break; case 'flatMagicMinHit': if (at === 'magic') v += 4 * x; break
+        case 'skillXP': if (!sc || +sc === sk) v += 2.2 * x; break; case 'flatResistance': v += 3 * x; break; case 'lifesteal': v += 0.5 * x; break; case 'magicLifesteal': if (at === 'magic') v += 0.5 * x; break; case 'flatHiddenSkillLevel': v += x; break
+        case 'evasion': v += 0.2 * x; break; case 'maxHitpoints': v += 0.2 * x; break; case 'combatLootDoublingChance': case 'globalItemDoublingChance': case 'currencyGain': case 'currencyGainFromCombat': v += 0.05 * x; break
+        case 'ammoPreservationChance': if (at === 'ranged') v += 0.2 * x; break; case 'runePreservationChance': if (at === 'magic') v += 0.4 * x; break; case 'flatHPRegen': case 'flatMaxHitpoints': v += x; break; case 'hitpointRegeneration': v += 0.05 * x; break
+      }
+    } return v
+  }
   best(c, sid, at) {
-    const ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }, [k0, k1] = { melee: [ACC[sid] || 'stabAttackBonus', 'meleeStrengthBonus'], ranged: ['rangedAttackBonus', 'rangedStrengthBonus'], magic: ['magicAttackBonus', 'magicDamageBonus'] }[at], sl = new Map()
-    for (const e of c) { const s = e.stats, sc = (s[k0] || 0) + 2 * (s[k1] || 0) + 0.3 * ((s.meleeDefenceBonus || 0) + (s.rangedDefenceBonus || 0) + (s.magicDefenceBonus || 0)) + 3 * (s.resistance || 0); if (sc > (sl.has(e.slot) ? sl.get(e.slot)[0] : 0)) sl.set(e.slot, [sc, e]) }
+    const ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }, sk = this.T.styles[sid].gain[0][0], [k0, k1] = { melee: [ACC[sid] || 'stabAttackBonus', 'meleeStrengthBonus'], ranged: ['rangedAttackBonus', 'rangedStrengthBonus'], magic: ['magicAttackBonus', 'magicDamageBonus'] }[at], sl = new Map()
+    for (const e of c) { const s = e.stats; e.wm ||= {}; const wm = e.mods.length ? e.wm[sid] ??= this.worthMods(e.mods, at, sk) : 0, sc = (s[k0] || 0) + 2 * (s[k1] || 0) + 0.3 * ((s.meleeDefenceBonus || 0) + (s.rangedDefenceBonus || 0) + (s.magicDefenceBonus || 0)) + 3 * (s.resistance || 0) + wm; if (sc > (sl.has(e.slot) ? sl.get(e.slot)[0] : 0)) sl.set(e.slot, [sc, e]) }
     const t = {}, ch = []; for (const [, e] of sl.values()) { ch.push(e); for (const k in e.stats) t[k] = (t[k] || 0) + e.stats[k] } return [t, ch]
   }
-  dress(lvA, eq, ek, sid) {                      // best equipment for a style: [stats, pieces]
-    const T = this.T, lv = s => lvA[this.cs.indexOf(s)] ?? 1, use = eq.filter(n => T.eq[n].reqs.every(([s, q]) => q <= lv(s))), k = sid + '|' + use.join(','); let z = this.sc.get(k); if (z) return z
+  dress(lvA, eq, ek, sid) {                      // best equipment for a style: [stats, pieces, modifiers]
+    const T = this.T, lv = s => lvA[this.cs.indexOf(s)] ?? 1, use = eq.filter(n => T.eq[n].slot !== 'Summon1' && T.eq[n].reqs.every(([s, q]) => q <= lv(s))), k = sid + '|' + use.join(','); let z = this.sc.get(k); if (z) return z
     const at = T.styles[sid].at, c = use.map(n => T.eq[n]), wp = c.filter(e => (e.slot === 'Weapon' || e.thrown) && (e.atype || 'melee') === at), rest = c.filter(e => e.slot !== 'Weapon' && e.slot !== 'Quiver'), hold = []
     for (const w of wp) {
       if (at !== 'ranged' || w.thrown || !w.needs) { hold.push([w, null]); continue }
       let b = null; for (const e of c) if (e.slot === 'Quiver' && !e.thrown && e.ammo === w.needs && (!b || (e.stats.rangedStrengthBonus || 0) > (b.stats.rangedStrengthBonus || 0))) b = e; if (b) hold.push([w, b])
     }
-    if (at !== 'ranged') hold.push([null, null])
+    if (at === 'melee') hold.push([null, null])                     // fists are melee: spells need a staff or wand
     const ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }, [ac, sb] = { melee: [ACC[sid] || 'stabAttackBonus', 'meleeStrengthBonus'], ranged: ['rangedAttackBonus', 'rangedStrengthBonus'], magic: ['magicAttackBonus', 'magicDamageBonus'] }[at]; let best = null
     for (const [w, am] of hold) {
       const [s, ch] = this.best(rest.filter(e => !(w && w.two && e.slot === 'Shield')), sid, at)
       for (const e of [w, am]) if (e) { ch.push(e); for (const q in e.stats) s[q] = (s[q] || 0) + e.stats[q] }
-      const sc = (64 + (s[ac] || 0)) * (64 + (s[sb] || 0)) / (s.attackSpeed || 4000) + 1e-6 * (s.damageReduction || 0); if (!best || sc > best[0]) best = [sc, s, ch]
+      const wm = w ? (w.wm ||= {})[sid] ??= this.worthMods(w.mods, at, T.styles[sid].gain[0][0]) : 0, sc = (64 + (s[ac] || 0)) * (64 + (s[sb] || 0)) / (s.attackSpeed || 4000) * (1 + wm / 220 + (w && w.prov ? 0.02 : 0)) + 1e-6 * (s.damageReduction || 0); if (!best || sc > best[0]) best = [sc, s, ch]
     }
-    z = best ? [best[1], best[2]] : [{}, []]; if (this.sc.size > 50000) this.sc.clear(); this.sc.set(k, z); return z
+    const m = Object.create(null); if (best) for (const e of best[2]) addm(m, e.mods)
+    z = best ? [best[1], best[2], m] : [{}, [], m]; if (this.sc.size > 50000) this.sc.clear(); this.sc.set(k, z); return z
   }
-  duel(a, lvA, stats, spell) {                   // {kps, need, xp ...} or null
-    const T = this.T, m = T.mon[a.mon], s = T.styles[a.style], at = s.at, lv = k => (lvA[this.cs.indexOf(k)] ?? 1) + (s.hid[k] || 0), hp = lvA[this.cs.indexOf(this.HP)] * NUM, [macc, mmh, miv, mat] = m.off
+  duel(a, lvA, stats, spell, ml = [], v = this.vars[0]) {   // {kps, need, xp ...} or null; ml = modifier records that apply
+    const T = this.T, m = T.mon[a.mon], s = T.styles[a.style], at = s.at, area = m.area
     if (m.special && !m.frost) return null
-    const red = Math.min(95, (stats.damageReduction || 0) * T.red[at][mat]) / 100; if (mmh * T.tri[mat][at] * (1 - red) >= hp) return null
-    const iv = Math.max(250, (stats.attackSpeed || 4000) + s.iv), ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }; let acc, mh
-    if (at === 'melee') { acc = this.stat(lv(this.ATT), stats[ACC[a.style]] || 0); mh = this.maxhit(lv(this.STR), stats.meleeStrengthBonus || 0) }
-    else if (at === 'ranged') { acc = this.stat(lv(this.RNG), stats.rangedAttackBonus || 0); mh = this.maxhit(lv(this.RNG), stats.rangedStrengthBonus || 0) }
-    else { const g = lv(this.MAG); acc = this.stat(g, stats.magicAttackBonus || 0); mh = spell ? Math.floor(NUM * spell.max * (1 + (stats.magicDamageBonus || 0) / 100) * (1 + (g + 1) / 200)) : 0 }
+    const M0 = k => { let x = 0; for (const o of ml) x += o[k] || 0; return x }
+    const am = Object.create(null); if (area && area.mods.length && !(area.id === 'Runic_Ruins' && at === 'magic')) { const g = Math.max(0, area.mag - M0('flatSlayerAreaEffectNegation')); for (const [k, x] of area.mods) am[k] = x * g } if (area && area.other && a.slayer && area.mag > 0 && M0('flatSlayerAreaEffectNegation') < area.mag) return null
+    const M = k => M0(k) + (am[k] || 0), task = this.easy(m)
+    const lv = k => (lvA[this.cs.indexOf(k)] ?? 1) + (s.hid[k] || 0) + M('flatHiddenSkillLevel:' + k), hp = Math.floor((lvA[this.cs.indexOf(this.HP)] * NUM) * (1 + M('maxHitpoints') / 100)) + NUM * M('flatMaxHitpoints'), [macc, mmh, miv, mat] = m.off
+    const red = Math.max(0, Math.min(95, ((stats.damageReduction || 0) + M('flatResistance') + (task ? M('flatResistanceAgainstSlayerTasks') : 0)) * T.red[at][mat])) / 100; if (mmh * (1 - red) >= hp) return null      // the combat triangle scales the damage of the player only
+    const iv = Math.max(250, r50((stats.attackSpeed || 4000) * (1 + M('attackInterval') / 100) + s.iv + M('flatAttackInterval'))), ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }; let acc, mh, accm = M('accuracyRating') + M(at + 'AccuracyRating'), mhm = M('maxHit') + M(at + 'MaxHit'), minh = 0, flat = 0
+    if (spell) for (const c of spell.cat) { accm += M('magicAccuracyRating:' + c); mhm += M('magicMaxHit:' + c); minh += NUM * M('flatMagicMinHit:' + c); flat += NUM * M('flatMagicMaxHit:' + c) }
+    if (at === 'magic') { minh += NUM * M('flatMagicMinHit'); flat += NUM * M('flatMagicMaxHit') }
+    if (at === 'melee') { acc = this.stat(lv(this.ATT), stats[ACC[a.style]] || 0); mh = this.maxhit(lv(this.STR), Math.floor((stats.meleeStrengthBonus || 0) * (1 + M('meleeStrengthBonus') / 100))) }
+    else if (at === 'ranged') { acc = this.stat(lv(this.RNG), stats.rangedAttackBonus || 0); mh = this.maxhit(lv(this.RNG), Math.floor((stats.rangedStrengthBonus || 0) * (1 + M('rangedStrengthBonus') / 100))) }
+    else { const g = lv(this.MAG); acc = this.stat(g, stats.magicAttackBonus || 0); mh = spell ? Math.floor(NUM * spell.max * (1 + Math.floor((stats.magicDamageBonus || 0) * (1 + M('magicDamageBonus') / 100)) / 100) * (1 + (g + 1) / 200)) : 0 }
     if (mh <= 0) return null
-    const hc = this.hit(acc, m.eva[at]), fac = T.tri[at][mat] * (1 - Math.min(95, m.res) / 100), dps = hc * (1 + mh) / 2 * fac / (iv / 1000); if (dps <= 0) return null
-    const tk = Math.max(m.hp / dps, this.attacks(Math.trunc(m.hp), hc, Math.max(1, Math.floor(fac)), Math.max(1, Math.floor(mh * fac))) * iv / 1000), natt = tk / (iv / 1000), tkill = tk + 3, kps = 1 / tkill, dmg = m.hp / NUM, xp = new Map()
-    for (const [k, r] of s.gain) xp.set(k, r * dmg * kps); xp.set(this.HP, (xp.get(this.HP) || 0) + 1.33 * dmg * kps)
-    const dl = lv(this.DEF), ev = mat === 'melee' ? this.stat(dl, stats.meleeDefenceBonus || 0) : mat === 'ranged' ? this.stat(dl, stats.rangedDefenceBonus || 0) : this.stat(Math.floor(dl * 0.3 + lv(this.MAG) * 0.7), stats.magicDefenceBonus || 0)
-    let mhc = this.hit(macc, ev); if (m.frost) mhc = 0.7 * mhc + 0.3
-    let d = mhc * (1 + mmh) / 2 * T.tri[mat][at] * (1 - red) / (miv / 1000) * (1 - 3 / tkill); if (m.frost) d += 0.3 * 0.03 * 0.8 * hp * (1 - red) / (iv / 1000) * (1 - 3 / tkill)
-    if (a.slayer) xp.set(this.SLAY, (xp.get(this.SLAY) || 0) + dmg / 2 * kps)
-    const items = new Map(); for (const [i, q] of m.loot) items.set(i, (items.get(i) || 0) + kps * m.lc * q); if (m.bones) items.set(m.bones[0], (items.get(m.bones[0]) || 0) + kps * m.bones[1]); this.unpack(items)
-    const x0 = xp.get(a.skill) || 0; xp.delete(a.skill); return { kps, need: Math.max(0, d - hp / 1000), att: kps * natt, xp: x0, xp2: [...xp], gp: kps * m.gp, items }
+    if (accm) acc = Math.floor(acc * (1 + accm / 100)); if (mhm) mh = Math.max(1, Math.floor(mh * (1 + mhm / 100))); mh += flat; minh = Math.max(1, Math.min(mh, 1 + minh + Math.floor(mh * M('minHitBasedOnMaxHit') / 100)))
+    let hc = this.hit(acc, m.eva[at]); const rolls = M('attackRolls'); if (rolls) hc = 1 - (1 - hc) ** (1 + rolls)
+    const crit = Math.min(100, Math.max(0, M(at + 'CritChance'))) / 100, share0 = 1, dealt = 1 + (M('damageDealtToAllMonsters') + (task ? share0 * M('damageDealtToSlayerTasks') : 0)) / 100
+    const res = Math.max(0, Math.min(95, m.res + (v.em.flatResistance || 0))), fac = T.tri[at][mat] * (1 - res / 100) * dealt * (1 + crit / 2), dps = hc * (minh + mh) / 2 * fac / (iv / 1000); if (dps <= 0) return null
+    const wait = Math.max(250, 3000 + M('flatMonsterRespawnInterval')) / 1000, tk = Math.max(m.hp / dps, this.attacks(Math.trunc(m.hp), hc, Math.max(1, Math.floor(minh * fac)), Math.max(1, Math.floor(mh * fac))) * iv / 1000), natt = tk / (iv / 1000), tkill = tk + wait, kps = 1 / tkill, dmg = m.hp / NUM, xp = new Map(), fs = 1 - wait / tkill
+    const gxp = 1 + M('skillXP') / 100, xf = k => gxp + M('skillXP:' + k) / 100
+    for (const [k, r] of s.gain) xp.set(k, r * dmg * kps); xp.set(this.HP, (xp.get(this.HP) || 0) + 1.33 * dmg * kps); if (v.ratio) xp.set(this.PRAY, v.ratio * dmg * kps)
+    const dl = lv(this.DEF), evm = M('evasion') + M(mat + 'Evasion'); let ev = mat === 'melee' ? this.stat(dl, stats.meleeDefenceBonus || 0) : mat === 'ranged' ? this.stat(dl, stats.rangedDefenceBonus || 0) : this.stat(Math.floor(dl * 0.3 + lv(this.MAG) * 0.7), stats.magicDefenceBonus || 0); if (evm) ev = Math.max(1, Math.floor(ev * (1 + evm / 100)))
+    const prot = M(mat + 'Protection'); let mhc = prot ? Math.max(0, 1 - prot / 100) : this.hit(macc, ev); if (m.frost) mhc = 0.7 * mhc + 0.3
+    const eatt = this.enemyAttacks(natt, iv / miv) * kps; let d = mhc * (1 + mmh) / 2 * (1 - red) * eatt; if (m.frost) d += 0.3 * 0.03 * 0.8 * hp * (1 - red) / (iv / 1000) * fs
+    let sl = 0; if (a.slayer) sl += dmg / 2; if (task) sl += dmg * this.onTask(lvA, tkill); if (sl) xp.set(this.SLAY, (xp.get(this.SLAY) || 0) + sl * kps)
+    for (const [k, x] of xp) { const f = xf(k); if (f !== 1) xp.set(k, x * f) }
+    const items = new Map(), dbl = 1 + Math.min(100, Math.max(0, M('globalItemDoublingChance') + M('combatLootDoublingChance'))) / 100; for (const [i, q] of m.loot) items.set(i, (items.get(i) || 0) + kps * m.lc * q * dbl); if (m.bones) items.set(m.bones[0], (items.get(m.bones[0]) || 0) + kps * m.bones[1] * dbl); this.unpack(items)
+    const gm = 1 + (M('currencyGain') + M('currencyGainFromCombat')) / 100, gp = m.gp > 0 ? Math.max(0, (m.gp + M('flatCurrencyGainFromMonsterDrops')) * gm - this.floorLoss(m.gp, gm)) * kps : 0, hits = M('flatCurrencyGainOnEnemyHit')
+    const regs = Math.max(1000, 10000 + M('flatRegenerationInterval')) / 1000, regen = Math.max(0, Math.floor((hp / 100 + NUM * M('flatHPRegen')) * (1 + M('hitpointRegeneration') / 100)) / regs), steal = (M('lifesteal') + (at === 'magic' ? M('magicLifesteal') : 0)) / 100 * m.hp * kps, att = kps * natt
+    /* Hitpoints fall with drift mu and variance s2 from full (reflecting) to zero, where the mod eats: hp / E[time]. Regeneration at full hitpoints is lost. */
+    const mxd = mmh * (1 - red), mu = d - regen - steal, s2 = mhc * mxd * mxd / 3 * eatt, z = s2 > 0 ? 2 * mu * hp / s2 : 0
+    const life = d <= 0 ? Infinity : z < -500 ? Infinity : Math.abs(z) < 1e-4 ? hp * hp / s2 : hp / mu - s2 / (2 * mu * mu) * (1 - Math.exp(-z))
+    let need = Math.min(d, hp / life); const raw = need = need < 1e-3 ? 0 : need, ticks = (regen > 0 ? Math.min(1, 1.1 * Math.max(0, d - steal - need) / regen) : 1) / regs
+    need = need / (1 + M('foodHealingValue') / 100) * (1 - Math.min(80, M('foodPreservationChance')) / 100)
+    // prayer points per second
+    let pp = 0, ppn = 0; if (v.pr.length) { const c = n => n > 0 ? Math.max(1, Math.floor((n + M('flatPrayerPointCost')) * (1 + M('prayerPointCost') / 100))) : 0; for (const p of v.pr) { const q = T.prayers[p]; pp += c(q.pl) * att + c(q.en) * eatt + c(q.re) * ticks; ppn += (q.pl > 0 ? att : 0) + (q.en > 0 ? eatt : 0) + (q.re > 0 ? ticks : 0) } pp *= 1 - Math.min(80, Math.max(0, M('prayerPointPreservationChance'))) / 100 }
+    let pot = 0; if (v.pot >= 0) { const c = T.cpots[v.pot], on = { PlayerAttack: att, EnemyAttack: eatt, PlayerHitpointRegeneration: ticks, PrayerPointConsumption: ppn, FoodEaten: need / 500 }[c.on]; pot = on / (c.charges + M('flatPotionCharges')) * (1 - Math.min(80, M('potionChargePreservationChance')) / 100) }
+    const x0 = xp.get(a.skill) || 0; xp.delete(a.skill); return { kps, need, att, xp: x0, xp2: [...xp], gp: gp + hits * hc * att, items, pp, pot, ammo: 1 - Math.min(80, Math.max(0, M('ammoPreservationChance'))) / 100, rune: 1 - Math.min(80, Math.max(0, M('runePreservationChance'))) / 100, prov: M('doubleRuneProvision') ? 2 : 1, stats: { acc, mh, minh, iv, hc: hc, ev, hp, red, mhc, eatt, tk, raw } }
   }
+  /* mean loss by rounding down x * g for whole x around mean */
+  floorLoss(mean, g) { if (g === 1) return 0; const lo = Math.max(1, Math.round(mean * 0.5)), hi = Math.max(lo, Math.round(mean * 1.5)), st = Math.max(1, Math.floor((hi - lo) / 30)); let s = 0, n = 0; for (let x = lo; x <= hi; x += st, n++) s += x * g + 1e-9 - Math.floor(x * g + 1e-9); return s / n }
+  /* mean number of whole enemy attacks in a fight of n (mean) player attacks, r = player interval / enemy interval; a tie counts */
+  enemyAttacks(n, r) {
+    if (Math.abs(r - Math.round(r)) < 1e-9) return n * r
+    const w = n * 0.6, lo = Math.max(1, Math.ceil(n - w)), hi = Math.max(lo, Math.floor(n + w)), step = Math.max(1, Math.floor((hi - lo) / 40)); let s = 0, f = 0
+    for (let k = lo; k <= hi; k += step) { const g = 1 - Math.abs(k - n) / (w + 1); s += g; f += g * (k * r + 1e-9 - Math.floor(k * r + 1e-9)) }
+    return Math.max(0, n * r - f / s)
+  }
+  /* Easy slayer tasks cost nothing to roll: the mod rolls (1 s each) until the monster of the block comes up */
+  easy(m) { const e = this.T.slay[0]; return m.canSlayer && m.clv >= e.lo && m.clv <= e.hi }
+  onTask(lvA, tkill) { const L = lvA[this.cs.indexOf(this.SLAY)] ?? 1, n = this.T.slay[0].base + 2 * (L + 1), t = n * tkill; return t / (t + this.nEasy) }
   spell(st, L, any) { let b = null; for (const s of this.T.spells) if (s.level <= L && (!b || s.max > b.max) && (any ? s.runes.every(r => any(r[0])) : s.runes.every(r => st.items[r[0]] > 1e-9))) b = s; return b }
-  /* rate record of a fight at st, or a string saying what is missing. free: food, runes and ammunition are at hand (for estimates) */
-  fight(st, a, lvA = this.levels(st), eq = this.worn(st), ek = eq.join(','), free = null) {
-    const T = this.T, at = T.styles[a.style].at; let sp = null, food = -1
+  /* rate record of a fight at st, or a string saying what is missing. free: food, runes and ammunition are at hand (for estimates). c = variant */
+  fight(st, a, lvA = this.levels(st), eq = this.worn(st), ek = eq.join(','), free = null, c = 0) {
+    const T = this.T, at = T.styles[a.style].at, v = this.vars[c]; let sp = null, food = -1, bone = -1
     if (at === 'magic') { sp = this.spell(st, lvA[this.cs.indexOf(this.MAG)], free); if (!sp) return 'runes' }
-    if (!free) { let b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q > 1e-9 && q * h >= b) { b = q * h; food = i } } }
-    const k = `${a.key}|${lvA.join()}|${ek}|${sp ? sp.id : ''}|${free ? 'F' : food}`; let r = this.fc.get(k); if (r) return r
-    r = this.fight_(a, lvA, eq, ek, sp, at, food, free); if (this.fc.size > 150000) this.fc.clear(); this.fc.set(k, r); return r
+    if (v.reqs.length && !this.has(st, v.reqs[0])) return 'prayer'
+    if (!free) {
+      let b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q > 1e-9 && q * h >= b) { b = q * h; food = i } }
+      if (v.pr.length) { b = 0; for (const [i, h] of T.bonepts) { const q = st.items[i]; if (q > 1e-9 && q * h > b) { b = q * h; bone = i } } if (bone < 0) return 'bones' }
+      if (v.pot >= 0 && !(st.items[T.cpots[v.pot].i] > 1e-9)) return 'potion'
+    }
+    const om = this.ownMods(st), k = `${a.key}|${lvA.join()}|${ek}|${sp ? sp.id : ''}|${free ? 'F' : food}|${om.id}|${c}|${bone}`; let r = this.fc.get(k); if (r) return r
+    r = this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone); if (this.fc.size > 150000) this.fc.clear(); this.fc.set(k, r); return r
   }
-  fight_(a, lvA, eq, ek, sp, at, food, free) {
-    const [stats, worn] = this.dress(lvA, eq, ek, a.style); let am = -1
-    if (at === 'ranged') { const w = worn.find(e => e.slot === 'Weapon' || e.thrown); if (!w) return 'bow'; am = w.thrown ? w.i : (worn.find(e => e.slot === 'Quiver') || { i: -1 }).i }
-    const f = this.duel(a, lvA, stats, sp); if (!f) return 'no'
+  fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone) {
+    const [stats, worn, wm] = this.dress(lvA, eq, ek, a.style); let am = -1
+    if (at !== 'melee') { const w = worn.find(e => e.slot === 'Weapon' || e.thrown); if (!w) return 'bow'; if (at === 'ranged') am = w.thrown ? w.i : (worn.find(e => e.slot === 'Quiver') || { i: -1 }).i }
+    const f = this.duel(a, lvA, stats, sp, [wm, om.m, v.m], v); if (!f) return 'no'
     if (f.need > 1e-12 && food < 0 && !free) return 'food'
-    const it = new Map(f.items), eat = f.need > 1e-12
-    if (eat && !free) it.set(food, (it.get(food) || 0) - f.need / (this.foodHeal[food] * NUM))
-    if (sp) for (const [i, q] of sp.runes) it.set(i, (it.get(i) || 0) - q * f.att); if (am >= 0) it.set(am, (it.get(am) || 0) - f.att)
-    return this.pack({ aps: f.kps, xp: f.xp, gp: f.gp, xp2: f.xp2, marks: [], mxp: 0, pool: 0, need: f.need / NUM, eat, worn: worn.map(e => e.i) }, it)
+    const it = new Map(f.items), eat = f.need > 1e-12, use = (i, q) => it.set(i, (it.get(i) || 0) - q)
+    if (eat && !free) use(food, f.need / (this.foodHeal[food] * NUM))
+    if (sp) { const pv = new Map(); for (const e of worn) if (e.prov) for (const [i, q] of e.prov) pv.set(i, (pv.get(i) || 0) + q * f.prov); for (const [i, q] of sp.runes) use(i, Math.max(1, q - (pv.get(i) || 0)) * f.att * f.rune) }
+    if (am >= 0) use(am, f.att * f.ammo); if (f.pot > 0) use(this.T.cpots[v.pot].i, f.pot); if (f.pp > 0 && !free) use(bone, f.pp / this.bonePt[bone])
+    return this.pack({ aps: f.kps, xp: f.xp, gp: f.gp, xp2: f.xp2, marks: [], mxp: 0, pool: 0, need: f.need / NUM, pp: f.pp, eat, worn: worn.map(e => e.i), task: this.easy(this.T.mon[a.mon]), stats: f.stats }, it)
   }
   lap(st) {                                      // agility course: all built obstacles in turn
     const T = this.T, l = []; for (let n = 0; T.obst[n]; n++) { const g = T.obst[n].find(g => st.own[g]); if (g === undefined) break; l.push(T.acts[T.obs[g]]) }
@@ -236,4 +305,5 @@ class Core {
     t.marks = [...mk]; return this.pack(t, it)
   }
 }
-module.exports = { Core, Short, NUM, BIG }
+const MODEL = 2                                     // rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions)
+module.exports = { MODEL, Core, Short, NUM, BIG }

@@ -4,16 +4,16 @@ const fs = require('fs'), path = require('path'), { fork } = require('child_proc
 const D = path.join(__dirname, '../runs/plans'), file = g => path.join(D, g + '.json')
 const load = g => { try { return JSON.parse(fs.readFileSync(file(g))) } catch { return null } }
 if (process.argv[2] === 'worker') {
-  const { Search } = require('./search.js'), { Conv } = require('./convert.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
+  const { Search } = require('./search.js'), { Conv } = require('./convert.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), { MODEL } = require('./core.js')
   process.on('message', ({ g, secs, seed }) => {
     const r = { g }; try {
       const P = new Search(T, T.goals[g], seed), old = load(g); let p = null
-      if (old) { const q = P.plan(old.genes.map(x => C.from(x))); if (P.repair(q, Infinity, 0, 100)) p = q; r.before = old.seconds }
+      if (old) { const q = P.plan(old.genes.map(x => C.from(x))); if (P.repair(q, Infinity, 0, 300)) p = q; if (old.model === MODEL) r.before = old.seconds }
       const big = /^all/.test(g), fresh = !p || seed % 2 && !big; if (fresh) { const f = P.race(secs * (p ? 0.6 : 0.8), big ? 3000 : 400); if (f && (!p || P.score(f) < P.score(p))) p = f }
       if (!p) r.why = P.why ? `${P.why.kind} ${T.items[P.why.what] || P.why.what}` : '?'
       else {
         p = P.anneal(p, secs * (!fresh ? 1 : old ? 0.4 : 0.2), 0.015); const chk = P.plan(p.genes); if (!P.repair(chk, Infinity, 0, 60)) throw P.why || chk.why; r.seconds = chk.T; r.blocks = chk.genes.length; r.tries = P.tries
-        const now = load(g); if (!now || chk.T < now.seconds - 1e-6) { fs.writeFileSync(file(g) + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), by: 'js', time: new Date().toISOString() })); fs.renameSync(file(g) + '.tmp' + process.pid, file(g)) }
+        const now = load(g); if (!now || now.model !== MODEL || chk.T < now.seconds - 1e-6) { fs.writeFileSync(file(g) + '.tmp' + process.pid, JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), by: 'js', model: MODEL, time: new Date().toISOString() })); fs.renameSync(file(g) + '.tmp' + process.pid, file(g)) }
       }
     } catch (e) { r.why = e.kind ? 'Short ' + e.kind : e.stack.split('\n').slice(0, 3).join(' ') } process.send(r)
   })
