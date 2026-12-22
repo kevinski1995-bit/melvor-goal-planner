@@ -3,7 +3,7 @@
 const REALM = 'melvorD:Melvor', SLOT = 'melvorD:Extra_Bank_Slot'
 export function createAuto({ S, G, ctx, recalc, changed }) {
   const bank = () => game.bank, pl = () => game.combat.player, qty = (i) => (i ? bank().getQty(i) : 0), on = () => S.auto && !!S.plan
-  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0
+  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, cleared = -1
   const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
   const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; changed() }
 
@@ -72,11 +72,12 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* ---- equipment */
   const PASSIVE = 'melvorD:Passive', stacks = (x) => [...(x.tabs || []), ...(x.cons || [])]      // familiars and consumables are worn in stacks
   function equip(ids, max, passive) {
-    const p = pl(), set = p.selectedEquipmentSet, l = ids.filter((id) => id !== passive).map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length); let ok = true; const used = new Set([PASSIVE])
+    const p = pl(), set = p.selectedEquipmentSet, l = ids.filter((id) => id !== passive).map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length || a.validSlots.length - b.validSlots.length); let ok = true; const used = new Set([PASSIVE])
     const slot = passive && game.equipmentSlots.getObjectByID(PASSIVE), own = passive && G.item(passive)      // the piece for the passive slot first: it can come from the slot of another piece
     if (own && slot && p.equipment.getSlotOfItem(own) !== slot) {
       const at = p.equipment.getSlotOfItem(own); if (at) p.unequipItem(set, at); if (qty(own) < 1 || !game.checkRequirements(slot.requirements) || !p.equipItem(own, set, slot, 1)) ok = false
     }
+    for (const e of p.equipment.equippedArray) if (e.quantity > 0 && !l.includes(e.item) && e.item !== own && l.some((i) => (i.cantEquipWith || []).includes(e.item) || (e.item.cantEquipWith || []).includes(i))) p.unequipItem(set, e.slot)      // pieces that exclude each other
     for (const i of l) {
       let at = p.equipment.getSlotOfItem(i); if (at && at.id === PASSIVE) at = p.unequipItem(set, at) ? undefined : at
       if (at) { used.add(at.id); if (max && at.allowQuantity && qty(i) > 0) p.equipItem(i, set, at, qty(i)); continue }
@@ -89,6 +90,18 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const p = pl(), f = p.food, cur = f.currentSlot; if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1) return
     const best = (b.food && b.food.length ? b.food : G.foods()).map(G.item).filter((i) => i && qty(i) > 0).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0]; if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
     if (cur.quantity > 0 && cur.item !== best && !f.slots.some((s) => s.item === best || s.quantity === 0)) return; if (p.equipFood(best, qty(best))) { const k = f.slots.findIndex((s) => s.item === best); if (k >= 0 && !(f.currentSlot.quantity > 0)) p.selectFood(k) }
+  }
+  /* in a dungeon or stronghold the game allows no other equipment and food until the upgrade for it is bought */
+  const fixed = () => { const c = game.combat, m = pl().modifiers; return c.selectedArea !== undefined && (c.areaType === CombatAreaType.Dungeon && !(m.dungeonEquipmentSwapping > 0) || c.areaType === CombatAreaType.Stronghold && !(m.strongholdEquipmentSwapping > 0)) }
+  const free1 = (b) => (G.stronghold(b.dungeon) ? pl().modifiers.strongholdEquipmentSwapping : pl().modifiers.dungeonEquipmentSwapping) > 0
+  const healing = (i) => (qty(i) + pl().food.slots.reduce((s, z) => s + (z.item === i ? z.quantity : 0), 0)) * G.heal(i)      // all there is of one kind
+  /* hitpoints of food that one run takes in the plan */
+  const perRun = (b) => { const f = new Set(G.foods()); return (b.needs || []).filter((z) => f.has(z[0])).reduce((s, [i, q]) => s + q * G.heal(G.item(i)), 0) / Math.max(1, b.n) }
+  /* so a run starts with one kind of food that lasts for all of it. False: no kind does */
+  function provisions(b) {
+    const p = pl(), f = p.food, best = G.foods().map(G.item).filter(Boolean).sort((a, c) => healing(c) - healing(a))[0], need = perRun(b) * 0.95; if (!(need > 0)) { food(b); return true } if (!best || healing(best) < need) return false
+    if (f.currentSlot.item !== best) { let k = f.slots.findIndex((s) => s.item === best); if (k < 0) k = f.slots.findIndex((s) => !(s.quantity > 0)); if (k >= 0) p.selectFood(k); else p.unequipFood() }
+    if (qty(best) > 0) p.equipFood(best, qty(best)); return f.currentSlot.item === best
   }
   const reuse = new Set()
   function potion(id, action) {
@@ -107,10 +120,29 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   /* tablets or consumables that are used up: the block is over, like without food */
   const out = (b) => b.kind === 'combat' && !b.dungeon && stacks(b).some((id) => { const i = G.item(id); return i && qty(i) < 1 && !pl().equipment.checkForItem(i) })
+  /* attack style and spells: two blocks in a row can fight the same monster in different ways */
+  function stance(x) {
+    const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
+    if (x.spell) { const q = game.attackSpells.getObjectByID(x.spell); if (q && p.spellSelection.attack !== q) p.selectAttackSpell(q); casts(x) }
+  }
   /* x: block or phase of a dungeon */
   function dress(x) {
-    dismiss(stacks(x)); const ok = equip((x.gear || []).concat(stacks(x)), true, x.passive); const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
-    if (x.spell) { const q = game.attackSpells.getObjectByID(x.spell); if (q && p.spellSelection.attack !== q) p.selectAttackSpell(q); casts(x) } prayers(x.prayers); potion(x.pot, game.combat); food(x); return ok
+    dismiss(stacks(x)); const ok = equip((x.gear || []).concat(stacks(x)), true, x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
+  }
+
+  /* the planner counts in fractions, so a purchase can be a few GP short although the plan is right. Returns the GP that are needed, 0 if money is not the problem */
+  function short(b) {
+    const gp = game.gp.amount, few = (x) => (x > gp && x - gp <= 100 ? x : 0)
+    if (b.k === 'buy') { const l = b.own ? b.own.filter((k) => !G.owned(k)).map(G.upgrade).filter((u) => u.kind === 'shop' && u.obj).map((u) => gpOf(u.obj, 1)) : []; if (l.length) return few(l[0]); const i = G.item(b.item), p = i && !b.charges && seller(i); return p ? few(gpOf(p, 1)) : 0 }
+    if (b.kind === 'combat' || !(b.n > 0)) return 0
+    for (const [id, all] of b.needs || []) { const i = G.item(id), p = i && (b.mats || []).some((m) => m[0] === id) && qty(i) < Math.max(1, Math.round(all / b.n)) && seller(i); if (p) { const x = few(gpOf(p, 1)); if (x) return x } } return 0
+  }
+  /* sells what the plan does not need; without that it cuts normal trees until the few GP are there. True as long as it is busy with it */
+  function bridge() {
+    if (game.gp.amount >= earn) return false; const need = new Map(); for (const b of S.plan.blocks.slice(S.plan.ptr)) for (const [i, q] of (b.needs || []).concat(b.cost || [])) need.set(i, (need.get(i) || 0) + q)
+    for (const g of S.goals) if (g.t === 'item') need.set(g.item, Math.max(need.get(g.item) || 0, g.qty))
+    for (const i of [...bank().items.keys()].filter((i) => sellable(i) && !i.validSlots).sort((a, b) => a.sellsFor.quantity - b.sellsFor.quantity)) { const q = Math.min(qty(i) - Math.ceil(need.get(i.id) || 0), Math.ceil((earn - game.gp.amount) / i.sellsFor.quantity)); if (q > 0) sell(i, q); if (game.gp.amount >= earn) return false }
+    const w = game.woodcutting, a = w.actions.getObjectByID('melvorD:Normal'); if (!a) return false; if (!(game.activeAction === w && w.activeTrees.has(a))) { if (!free()) return false; for (const t of [...w.activeTrees]) w.selectTree(t); w.selectTree(a) } S.note = 'a_earn'; return true
   }
 
   /* ---- starting a block */
@@ -139,23 +171,25 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const c = t.categories.find((c) => c.id.split(':').pop() === b.task); if (c) t.selectTask(c, true, false, true); return false
   }
   function fight(b) {
+    if (b.dungeon && !b.parts && !free1(b) && free() && !provisions(b)) { S.minFood = perRun(b) * 0.95; wait = Date.now() + 3000; if (Date.now() - dry > 20000) { dry = Date.now(); recalc() } return null }      // the new plan does not count kinds of which there is too little
     const c = game.combat, x = b.parts ? b.parts[0] : b, p = pl(); if (b.task) roll(b)
     if (!free()) return false; if (!dress(x)) return false
-    if (p.hitpoints < p.stats.maxHitpoints * 0.5 && !(p.food.currentSlot.quantity > 0)) { wait = Date.now() + 5000; S.note = 'a_heal'; return null }
-    mon = null; if (b.dungeon) c.selectDungeon(G.dungeon(b.dungeon)); else { const m = game.monsters.getObjectByID(b.mon); if (!m) return false; c.selectMonster(m, game.getMonsterArea(m)) } return true
+    if (p.hitpoints < p.stats.maxHitpoints * 0.5 && !(p.food.currentSlot.quantity > 0)) { wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return null }      // the new plan makes food if that is faster than waiting
+    mon = null; S.minFood = 0; if (b.dungeon && G.stronghold(b.dungeon)) c.selectStronghold(G.stronghold(b.dungeon), G.tier(b.dungeon)); else if (b.dungeon) c.selectDungeon(G.dungeon(b.dungeon)); else { const m = game.monsters.getObjectByID(b.mon); if (!m) return false; c.selectMonster(m, game.getMonsterArea(m)) } return true
   }
 
   /* ---- while it runs */
   function keep(b, part) {
     const k = G.skill(b.skill); if (b.kind === 'combat') {
-      const c = game.combat; if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b)
+      const c = game.combat, p0 = pl(); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b)
       if (c.paused) { const n = c.areaProgress - (c.selectedArea.monsters.length - 3), x = b.parts && b.parts.find((y) => y.phase === (n === 0 ? '1' : n === 1 ? '2' : 'end')); if (!x || dress(x)) c.resumeDungeon() }
-      else if (!b.dungeon) { equip((b.gear || []).concat(stacks(b)), true, b.passive); prayers(b.prayers) } food(b)
+      else if (!b.dungeon) { equip((b.gear || []).concat(stacks(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) prayers(b.prayers); if (!b.parts) stance(b)
+      if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
     } else { supply(b, part); equip((b.gear || []).concat(stacks(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') food(b) } potion(b.pot, b.kind === 'combat' ? game.combat : k); pool(b)
   }
   /* chests and tokens count at once in the plan */
   function open() {
-    for (const i of G.chests().map(G.item)) if (i && qty(i) > 0 && !bank().lockedItems.has(i)) bank().processItemOpen(i, qty(i))
+    for (const i of new Set([...G.chests().map(G.item), ...[...bank().items.keys()].filter((i) => i instanceof OpenableItem && /_Enhancement_Scroll/.test(i.id))])) if (i && qty(i) > 0 && !bank().lockedItems.has(i) && bank().maximumSlots > bank().occupiedSlots) try { bank().processItemOpen(i, qty(i)) } catch { /* the first find has no place in the bank: next time */ }
     for (const i of [...bank().items.keys()]) if (i instanceof MasteryTokenItem && !bank().lockedItems.has(i) && i.skill.hasMastery && i.skill.isUnlocked !== false && i.skill.getMasteryPoolXP(i.realm) < 0.98 * i.skill.getMasteryPoolCap(i.realm)) bank().claimMasteryTokenOnClick(i, qty(i))
   }
   /* mastery pool, the same rules as in the planner: the running action up to its next useful level, or the masteries of the goal */
@@ -176,7 +210,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   function guard() {
     if (!on()) return; const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0) return
-    for (let n = 0; n < 60 && p.hitpoints <= m && p.hitpoints < p.stats.maxHitpoints; n++) { if (!(p.food.currentSlot.quantity > 0)) { const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k < 0) break; p.selectFood(k); if (!(p.food.currentSlot.quantity > 0)) break } const h = p.hitpoints; p.eatFood(1, true); if (p.hitpoints <= h) break }
+    for (let n = 0; n < 60 && p.hitpoints <= m && p.hitpoints < p.stats.maxHitpoints; n++) { if (!(p.food.currentSlot.quantity > 0) && !fixed()) { const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan.blocks[S.plan.ptr] || {}); if (!(p.food.currentSlot.quantity > 0)) break }      // the next kind of food from the bank
+      if (!(p.food.currentSlot.quantity > 0) && !(p.modifiers.autoSwapFoodUnlocked > 0 && game.settings.enableAutoSwapFood && p.food.slots.some((s) => s.quantity > 0))) break; const h = p.hitpoints; p.eatFood(1, true); if (p.hitpoints <= h) break }
     if (p.hitpoints <= m) flee = true
   }
   ctx.patch(Player, 'damage').after(() => { try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
@@ -189,14 +224,16 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function tick() {
     if (!on() || loadingOfflineProgress || game.isGolbinRaid || Date.now() < wait) return; const p = S.plan, b = p.blocks[p.ptr]; if (!b) return
     if (S.state === 'work' && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
-    const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0 } S.note = ''
-    if (Date.now() - slow > 10000) { slow = Date.now(); open(); if (!room()) S.note = 'a_full' }
+    const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0 } S.note = ''
+    if (Date.now() - slow > 10000) { slow = Date.now(); if (!room()) S.note = 'a_full'; open() }
+    if (b.dungeon) { const n = G.clears(b.dungeon); if (n !== cleared) { cleared = n; fled = 0; wentOut = 0 } }
     if (fled > 2) { fled = 0; if (wentOut++) return pause('a_danger'); recalc(); return }
-    if (b.k === 'buy') { if (!shop(b)) return failed(b); fails = 0; return }
+    if (earn) { if (bridge()) return; earn = 0 }
+    if (b.k === 'buy') { if (!shop(b)) { earn = short(b); return failed(b) } fails = 0; return }
     const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
     if (out(b) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
     if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }
-    const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else failed(b)
+    const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else { earn = short(b); failed(b) }
   }
   function failed(b) { fails++; if (fails === 4 || fails === 12) recalc(); if (fails > 20) pause('a_stuck', { b }) }
   return {

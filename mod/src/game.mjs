@@ -34,7 +34,10 @@ export function owned(key) {
   return !!u.mod && u.mod.timesBought >= u.rank
 }
 /* the planner splits Into the Mist into phases "id/phase"; entries "upgrade:X" stand for a purchase in the shop */
-export const dungeon = (id) => game.dungeons.getObjectByID(id.split('/')[0])
+export const stronghold = (id) => game.strongholds && game.strongholds.getObjectByID(id.split('/')[0]), tier = (id) => id.split('/')[1]      // 'melvorF:StrongholdOfMagic/Augmented'
+export const dungeon = (id) => game.dungeons.getObjectByID(id.split('/')[0]) || stronghold(id)
+export const clears = (id) => { const o = dungeon(id); return !o ? 0 : o === stronghold(id) ? o.timesCompleted : game.combat.getDungeonCompleteCount(o) }
+export const runs = () => [...new Set(meta.dungeons.map((d) => d.split('/')[0]))].map(dungeon).filter(Boolean)      // everything that can be cleared, each once
 export const aurora = (id) => id && loose(game.auroraSpells, id), curse = (id) => id && loose(game.curseSpells, id)
 export const bought = (id) => (id.startsWith('upgrade:') ? loose(game.shop.purchases, id.slice(8)) : undefined)
 const courses = () => game.agility.courses.values()
@@ -47,15 +50,19 @@ export function stock() {
   for (const f of p.food.slots) add(f.item, f.quantity)
   for (const id of charges) { const i = item(id); if (i) { const c = game.itemCharges.getCharges(i); if (c > 0) m.set(id, c); else m.delete(id) } }
   m.set('currency:SlayerCoins', game.slayerCoins.amount)
-  for (const d of meta.dungeons) { if (d.includes('/')) continue; const o = game.dungeons.getObjectByID(d), n = o ? game.combat.getDungeonCompleteCount(o) : 0; if (n) m.set('cleared:' + d, n) }
+  for (const o of runs()) { const n = clears(o.id); if (n) m.set('cleared:' + o.id, n) }
   for (const id of meta.items) { const p = bought(id); if (p && game.shop.getPurchaseCount(p) > 0) m.set(id, 1) }
   const c = game.combat, a = c.selectedArea      // an unfinished run: every phase uses up the one before
   if (a && c.isActive && meta.dungeons.includes(a.id + '/mob')) { const k = c.areaProgress - (a.monsters.length - 3); if (k <= 0) { if (c.areaProgress > 0) m.set(`cleared:${a.id}/mob`, Math.min(20, c.areaProgress)) } else m.set(`cleared:${a.id}/${k}`, 1) }
   for (const id of meta.items) if (id.startsWith('tasks:')) { const c = loose(game.combat.slayerTask.categories, id.slice(6)); if (c && c.tasksCompleted) m.set(id, c.tasksCompleted) }
   return m
 }
-export function snapshot() {
+/* what a piece of food really heals when it is eaten late (the same rule as in the planner) */
+export const heal = (i) => { const p = game.combat.player; return Math.min(p.getFoodHealing(i), p.stats.maxHitpoints * 0.7) }
+/* minFood: food of which there is less than that many hitpoints is left out, because a dungeon has to be done with one kind */
+export function snapshot(minFood) {
   const s = { xp: {}, mxp: {}, pool: {}, items: Object.fromEntries(stock()), marks: {}, own: [], gp: game.gp.amount, locked: [...game.bank.lockedItems].map((i) => i.id) }
+  if (minFood > 0) for (const id of meta.food) if (s.items[id] && s.items[id] * heal(item(id)) < minFood) delete s.items[id]
   for (const id of meta.skills) { const k = skill(id); if (!k) continue; s.xp[id] = k.xp; if (k.hasMastery) s.pool[id] = k.getMasteryPoolXP(game.realms.getObjectByID(REALM)) }
   for (const [id, sk] of meta.mids) { const k = skill(sk), a = k && k.actions.getObjectByID(id); if (a) { const x = k.getMasteryXP(a); if (x > 0) s.mxp[id] = x } }
   for (const id of meta.marks) { const a = game.summoning.actions.getObjectByID(id), n = a ? game.summoning.getMarkCount(a) : 0; if (n) s.marks[id] = n }
@@ -119,7 +126,7 @@ export function activity(b) {
   try {
     if (a === game.combat) {
       const mon = game.combat.selectedMonster, area = game.combat.selectedArea; name = mon ? mon.name : ''; m = mon ? mon.media : pic('assets/media/skills/combat/combat.png')
-      if (area && b && b.dungeon) { match = area.id === b.dungeon; if (match) { name = area.name; m = area.media } } else match = !!(b && b.mon && mon && mon.id === b.mon)
+      if (area && b && b.dungeon) { match = area.id === b.dungeon.split('/')[0] && (!stronghold(b.dungeon) || game.combat.strongholdTier === tier(b.dungeon)); if (match) { name = area.name; m = area.media } } else match = !!(b && b.mon && mon && mon.id === b.mon)
     } else if (a === game.agility) match = !!b && b.kind === 'course'
     else if (a === game.woodcutting) { const l = [...a.activeTrees]; match = !!b && l.some((t) => t.id === b.act) && b.skill === a.id; const t = l.find((t) => b && t.id === b.act) || l[0]; if (t) { name = t.name; m = t.media } }
     else { const x = a === game.thieving ? a.currentNPC : a === game.astrology ? a.studiedConstellation : a === game.altMagic ? a.selectedSpell : a.masteryAction; if (x) { name = x.name; m = x.media; match = !!b && b.act === x.id && (b.kind === 'altmagic') === (a === game.altMagic) && (b.kind === 'altmagic' || b.skill === a.id) } }
@@ -134,7 +141,7 @@ export function look(b) {
     const i = item(b.item) || bought(b.item); return { name: i ? i.name : b.item, media: media(i), page: b.cost && b.cost.length ? 'melvorD:Bank' : 'melvorD:Shop' }
   }
   if (b.kind === 'course') return { name: game.agility.name, media: game.agility.media, page: 'melvorD:Agility' }
-  if (b.kind === 'combat') { const o = b.dungeon ? dungeon(b.dungeon) : game.monsters.getObjectByID(b.mon); return { name: o ? o.name : b.mon || b.dungeon, media: media(o), page: 'melvorD:Combat', badge: pic('assets/media/skills/combat/combat.png') } }
+  if (b.kind === 'combat') { const o = b.dungeon ? dungeon(b.dungeon) : game.monsters.getObjectByID(b.mon); return { name: o ? (b.dungeon && stronghold(b.dungeon) ? o.getTierName(tier(b.dungeon)) : o.name) : b.mon || b.dungeon, media: media(o), page: 'melvorD:Combat', badge: pic('assets/media/skills/combat/combat.png') } }
   const a = action(b.skill, b.act, b.kind), s = b.kind === 'altmagic' ? game.altMagic : skill(b.skill), pg = b.kind === 'altmagic' ? 'melvorF:AltMagic' : [...game.pages.allObjects].find((p) => p.skills && p.skills[0] === skill(b.skill) && p.id !== 'melvorD:Combat')
   return { name: a ? a.name : b.act, media: media(a), badge: s.media, skill: s.name, page: typeof pg === 'string' ? pg : pg && pg.id }
 }
