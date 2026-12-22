@@ -14,16 +14,16 @@ export async function setup(ctx) {
   ])
 
   /* S: everything the screen shows. plan = {seconds, blocks, genes, ptr, base, firstSeconds, made}; blocks before ptr are done */
-  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '' }
+  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '', loot: {}, mark: null }; G.setState(S)
   let ready_ = false, lastStuck = 0, ui = null, worker = null, ready = null, id = 0, slot = 0
   const key = () => `goalPlanner:plan:${slot}:${game.characterName}`
   /* the game keeps characterStorage only for mods installed from mod.io, so the goals are in localStorage as well (local test of the ZIP) */
   const save = () => {
     try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e) }
-    try { if (S.goals.length) localStorage.setItem(key(), JSON.stringify({ goals: S.goals, done: S.done, plan: S.plan, auto: S.auto })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
+    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, mark: S.mark })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
   }
   const load = () => {
-    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
+    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.mark = d && d.mark || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
     if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.plan = d.plan; S.done = d.done || 0; S.auto = !!d.auto } return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
   }
 
@@ -34,13 +34,13 @@ export async function setup(ctx) {
     w.onerror = (e) => { console.error('[Goal Planner] worker', e.message); S.state = 'fail'; S.info = { kind: 'error' }; ui && ui.all() }
     w.onmessage = ({ data: m }) => {
       if (w !== worker) return
-      if (m.type === 'beat') return beat(); if (m.type === 'meta') { S.meta = m; G.setMeta(m); const l = G.live(); S.live = l; w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, no: l.no }) }
+      if (m.type === 'beat') return beat(); if (m.type === 'meta') { S.meta = m; G.setMeta(m); const l = G.live(); S.live = l; w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, no: l.no, most: l.most }) }
       else if (m.type === 'ready') { S.changed = m.changed; notes(); ok() } else if (m.type === 'fail' && !m.id) { console.error('[Goal Planner]', m.error); S.state = 'fail'; S.info = m; ui && ui.all() } else if (m.id === id) receive(m)
     }
     w.postMessage({ type: 'init', tablesUrl: ctx.getResourceUrl('tables.json'), seedsUrl: ctx.getResourceUrl('seeds.json') })
   }
   function notes() {
-    const l = [t('n_lucky'), t('n_farm'), t('n_eat')], v = typeof gameVersion === 'string' ? gameVersion.replace(/^v/, '') : (/v([\d.]+)/.exec(typeof gameTitle === 'string' ? gameTitle : '') || [])[1]
+    const l = [t('n_lucky'), t('n_farm'), t('n_eat'), t('n_sell')], v = typeof gameVersion === 'string' ? gameVersion.replace(/^v/, '') : (/v([\d.]+)/.exec(typeof gameTitle === 'string' ? gameTitle : '') || [])[1]
     if (game.petManager && game.petManager.unlocked && game.petManager.unlocked.size) l.push(t('n_pets')); if (v && !v.startsWith(TABLES)) l.unshift(t('n_version', { a: TABLES, b: v })); if (S.changed) l.push(t('n_changed', { n: S.changed }))
     const off = S.live.no.skills.map((s) => G.skill(s)).filter(Boolean).map((s) => s.name); if (off.length) l.push(t('n_off', { x: off.join(', ') }))
     for (const s in S.live.extra) { const e = S.live.extra[s]; l.push(t('n_extra', { s: G.skill(s).name, x: e.slice(0, 5).join(', ') + (e.length > 5 ? ' …' : '') })) } S.notes = l
@@ -77,9 +77,16 @@ export async function setup(ctx) {
   const auto = createAuto({ S, G, ctx, recalc: () => calculate(false), changed: () => { save(); ui && ui.all() } })
   /* all goals can be reached in the middle of a block, for example by a better drop than expected */
   function met() { if (!S.goals.length) return false; const st = G.stock(); return S.goals.every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
+  /* book of what the steps for GP have made (loot): only that is sold, everything else in the bank stays */
+  function tally() {
+    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), run = S.note === 'a_earn' || b && b.money && G.activity(b).state === 'match'
+    if (S.mark && (run || S.mark.run)) for (const [id, q] of st) { const d = q - (S.mark.st[id] || 0); if (d > 0) S.loot[id] = (S.loot[id] || 0) + d }
+    S.mark = run ? { run, st: Object.fromEntries(st) } : null; for (const id in S.loot) { const q = Math.min(S.loot[id], st.get(id) || 0); if (q > 0) S.loot[id] = q; else delete S.loot[id] }
+  }
   let last = 0
   function beat() {
     if (!ui || !ready_ || Date.now() - last < 900) return; last = Date.now()
+    if (!loadingOfflineProgress) tally()
     if (S.plan && !loadingOfflineProgress) { if (met()) { id++; worker.postMessage({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); auto.tick() } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() }
   }
   const act = {

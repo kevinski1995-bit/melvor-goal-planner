@@ -9,24 +9,27 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
 
   /* ---- money */
   const sellable = (i) => i && !bank().lockedItems.has(i) && i.sellsFor && i.sellsFor.currency === game.gp && i.sellsFor.quantity > 0
-  const sell = (i, q) => { q = Math.min(Math.floor(q), qty(i) - (G.keeps(i.id) && !worn(i) ? 1 : 0)); if (q > 0 && sellable(i)) bank().processItemSale(i, q); return q > 0 }
+  /* sells up to q pieces, but only what may be sold (game.mjs, free) */
+  const sell = (i, q) => {
+    q = Math.min(Math.floor(q), qty(i) - (G.keeps(i.id) && !worn(i) ? 1 : 0), Math.floor(G.free(i.id, G.stock().get(i.id) || 0) + 1e-6)); if (!(q > 0) || !sellable(i)) return 0
+    bank().processItemSale(i, q); if (S.loot[i.id]) S.loot[i.id] = Math.max(0, S.loot[i.id] - q); if (S.mark && S.mark.st[i.id]) S.mark.st[i.id] -= q; return q
+  }
   const worn = (i) => pl().equipmentSets.some((s) => s.equipment.checkForItem(i))
-  /* what the rest of the plan sells anyway and does not need before: selling it earlier changes nothing for the plan */
+  /* what may be sold and is not needed by the rest of the plan */
   function spare() {
-    const p = S.plan, sum = new Map(), need = new Map(), add = (m, k, q) => m.set(k, (m.get(k) || 0) + q)
-    for (const b of p.blocks.slice(p.ptr)) { for (const [i, q] of b.sells || []) add(sum, i, q); for (const [i, q] of b.needs || []) add(need, i, q); for (const [i, q] of b.cost || []) add(need, i, q); if (b.cond && b.cond.t === 'item') need.set(b.cond.item, Math.max(need.get(b.cond.item) || 0, b.cond.qty)) }
-    for (const g of S.goals) if (g.t === 'item') need.set(g.item, Math.max(need.get(g.item) || 0, g.qty))
-    return [...sum].map(([id, q]) => [G.item(id), q, need.get(id) || 0]).filter(([i]) => sellable(i)).map(([i, q, n]) => [i, Math.min(q, qty(i) - n)]).filter((z) => z[1] > 0)
+    const need = new Map(), add = (i, q) => need.set(i, (need.get(i) || 0) + q), st = G.stock()
+    if (S.plan) for (const b of S.plan.blocks.slice(S.plan.ptr)) { for (const [i, q] of (b.needs || []).concat(b.cost || [])) add(i, q); if (b.cond && b.cond.t === 'item') need.set(b.cond.item, Math.max(need.get(b.cond.item) || 0, b.cond.qty)) }
+    return [...bank().items.keys()].filter(sellable).map((i) => { const q = st.get(i.id) || 0; return [i, Math.floor(Math.min(G.free(i.id, q), q - (need.get(i.id) || 0)) + 1e-6)] }).filter((z) => z[1] > 0).sort((a, b) => a[0].sellsFor.quantity - b[0].sellsFor.quantity)
   }
   /* brings the GP up to x with the sales of the block, then with other sales of the plan */
   function raise(x, b) {
     if (game.gp.amount >= x) return true
-    for (const s of b.sells || []) { const i = G.item(s[0]); if (!i || !(s[1] > 0) || !sellable(i)) continue; const n = Math.min(s[1], qty(i)); if (sell(i, n)) s[1] -= n; if (game.gp.amount >= x) return true }
+    for (const s of b.sells || []) { const i = G.item(s[0]); if (!i || !(s[1] > 0) || !sellable(i)) continue; s[1] -= sell(i, Math.min(s[1], qty(i))); if (game.gp.amount >= x) return true }
     for (const [i, q] of spare()) { sell(i, q); if (game.gp.amount >= x) return true }
     return false
   }
   /* a goal in GP counts what can be sold; at the end it is really sold */
-  function cash(x) { for (const i of [...bank().items.keys()].filter(sellable).sort((a, b) => a.sellsFor.quantity - b.sellsFor.quantity)) { if (game.gp.amount >= x) return; if (!G.item(i.id) || i.validSlots) continue; sell(i, Math.ceil((x - game.gp.amount) / i.sellsFor.quantity)) } }
+  function cash(x) { for (const i of [...bank().items.keys()].filter(sellable).sort((a, b) => a.sellsFor.quantity - b.sellsFor.quantity)) { if (game.gp.amount >= x) return; sell(i, Math.ceil((x - game.gp.amount) / i.sellsFor.quantity)) } }
 
   /* ---- shop */
   function buy(p, n = 1) {
@@ -139,9 +142,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   /* sells what the plan does not need; without that it cuts normal trees until the few GP are there. True as long as it is busy with it */
   function bridge() {
-    if (game.gp.amount >= earn) return false; const need = new Map(); for (const b of S.plan.blocks.slice(S.plan.ptr)) for (const [i, q] of (b.needs || []).concat(b.cost || [])) need.set(i, (need.get(i) || 0) + q)
-    for (const g of S.goals) if (g.t === 'item') need.set(g.item, Math.max(need.get(g.item) || 0, g.qty))
-    for (const i of [...bank().items.keys()].filter((i) => sellable(i) && !i.validSlots).sort((a, b) => a.sellsFor.quantity - b.sellsFor.quantity)) { const q = Math.min(qty(i) - Math.ceil(need.get(i.id) || 0), Math.ceil((earn - game.gp.amount) / i.sellsFor.quantity)); if (q > 0) sell(i, q); if (game.gp.amount >= earn) return false }
+    if (game.gp.amount >= earn) return false; for (const [i, q] of spare()) { sell(i, Math.min(q, Math.ceil((earn - game.gp.amount) / i.sellsFor.quantity))); if (game.gp.amount >= earn) return false }
     const w = game.woodcutting, a = w.actions.getObjectByID('melvorD:Normal'); if (!a) return false; if (!(game.activeAction === w && w.activeTrees.has(a))) { if (!free()) return false; for (const t of [...w.activeTrees]) w.selectTree(t); w.selectTree(a) } S.note = 'a_earn'; return true
   }
 
@@ -225,7 +226,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (!on() || loadingOfflineProgress || game.isGolbinRaid || Date.now() < wait) return; const p = S.plan, b = p.blocks[p.ptr]; if (!b) return
     if (S.state === 'work' && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
     const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0 } S.note = ''
-    if (Date.now() - slow > 10000) { slow = Date.now(); if (!room()) S.note = 'a_full'; open() }
+    if (Date.now() - slow > 10000) { slow = Date.now(); if (b.money) for (const [i, q] of spare()) sell(i, q); if (!room()) S.note = 'a_full'; open() }
     if (b.dungeon) { const n = G.clears(b.dungeon); if (n !== cleared) { cleared = n; fled = 0; wentOut = 0 } }
     if (fled > 2) { fled = 0; if (wentOut++) return pause('a_danger'); recalc(); return }
     if (earn) { if (bridge()) return; earn = 0 }

@@ -1,7 +1,12 @@
 /* Everything that reads the running game: snapshot of the character, names and pictures, progress of a block, current activity. Nothing here changes the game. */
 const REALM = 'melvorD:Melvor'
-let meta, xpt, sell, keep, charges
-export function setMeta(m) { meta = m; xpt = m.xpt; charges = new Set(m.charges); sell = new Map(m.items.map((i, n) => [i, m.sell[n]])); keep = new Set(m.keep.map(i => m.items[i])) }
+let meta, xpt, sell, keep, charges, most, S = { loot: {}, goals: [] }
+export const setState = (s) => { S = s }
+export function setMeta(m) { meta = m; xpt = m.xpt; charges = new Set(m.charges); sell = new Map(m.items.map((i, n) => [i, m.sell[n]])); keep = new Set(m.keep.map(i => m.items[i])); most = new Map(m.items.map((i, n) => [i, m.most[n]])) }
+/* pieces of an item that may be sold when there are q: what a step for GP has made, and what is more than can be of use. Goals keep their items */
+export function free(id, q) {
+  if (!sell.get(id) || charges.has(id)) return 0; let k = Math.max(keep.has(id) ? 1 : 0, Math.min(most.get(id) ?? Infinity, q - (S.loot[id] || 0))); for (const g of S.goals) if (g.t === 'item' && g.item === id) k = Math.max(k, g.qty); return Math.max(0, q - k)
+}
 export const skill = (id) => game.skills.getObjectByID(id)
 export const item = (id) => game.items.getObjectByID(id)
 export const xpFor = (L) => xpt[L - 1]
@@ -67,6 +72,7 @@ export function snapshot(minFood, ch) {
   for (const [id, sk] of meta.mids) { const k = skill(sk), a = k && k.actions.getObjectByID(id); if (a) { const x = k.getMasteryXP(a); if (x > 0) s.mxp[id] = x } }
   for (const id of meta.marks) { const a = game.summoning.actions.getObjectByID(id), n = a ? game.summoning.getMarkCount(a) : 0; if (n) s.marks[id] = n }
   for (const [k] of meta.boosts) if (owned(k)) s.own.push(k)
+  s.loot = { ...S.loot }
   return s
 }
 /* base values of the running game in the order of the tables; null = not known here */
@@ -81,11 +87,21 @@ export function live() {
   for (const id of new Set(meta.acts.map((a) => a[0]))) { const s = skill(id); if (!s || !s.actions) continue; const l = s.actions.filter((a) => (a.realm === undefined || a.realm.id === REALM) && !known.has(id + a.id)); if (l.length) extra[id] = l.map((a) => a.name) }
   const off = (id) => { const s = skill(id); return !s || s.isUnlocked === false }, no = { skills: meta.skills.filter(off), acts: [], monsters: meta.monsters.filter((id) => !game.monsters.getObjectByID(id)), dungeons: meta.dungeons.filter((id) => !dungeon(id)), boosts: meta.boosts.map((b) => b[0]).filter((k) => !upgrade(k).obj), shopItems: [] }
   meta.acts.forEach(([sk, kind, id], n) => { if (!action(sk, id, kind)) no.acts.push(n) }); meta.shopItems.forEach((id, n) => { if (!item(id) && !bought(id)) no.shopItems.push(n) })
-  return { acts, sell: prices, missing, extra, no }
+  return { acts, most: uses(), sell: prices, missing, extra, no }
+}
+
+/* the planner knows its own recipes; what else the running game can still use is added here, so that it is never sold: every recipe, seed, upgrade and shop price */
+function uses() {
+  const all = new Set(), once = new Map(), put = (l) => { for (const z of l || []) { const i = z && (z.item || (z.id && z)); if (i) all.add(i.id) } }, one = (l) => { for (const z of l || []) once.set(z.item.id, (once.get(z.item.id) || 0) + z.quantity) }
+  for (const i of game.items.allObjects) if (i instanceof OpenableItem || i instanceof FoodItem || i instanceof PotionItem || i instanceof BoneItem || i instanceof MasteryTokenItem || i instanceof CompostItem) all.add(i.id)
+  for (const s of [...game.skills.allObjects, game.altMagic]) if (s && s.actions) for (const a of s.actions.allObjects) { put(a.itemCosts); put(a.fixedItemCosts); put(a.nonShardItemCosts); for (const c of a.alternativeCosts || []) put(c.itemCosts); put(a.runesRequired); put(a.runesRequiredAlt); if (a.seedCost) put([a.seedCost]); if (a.log) put([a.log]) }
+  for (const r of [game.attackSpells, game.auroraSpells, game.curseSpells]) if (r) for (const a of r.allObjects) { put(a.runesRequired); put(a.runesRequiredAlt) }
+  for (const l of game.bank.itemUpgrades.values()) for (const u of l) one(u.itemCosts); for (const p of game.shop.purchases.allObjects) one(p.costs && p.costs.items)
+  return meta.items.map((id, n) => { const m = all.has(id) ? Infinity : Math.max(meta.most[n], (once.get(id) || 0) + (item(id) instanceof EquipmentItem ? 1 : 0)); most.set(id, m); return m })
 }
 
 /* ---- progress of a block. base = values when the block became the current one */
-export function funds(st) { let f = game.gp.amount; const locked = game.bank.lockedItems; for (const [id, q] of st) { const p = sell.get(id); if (!p || charges.has(id)) continue; const i = item(id); if (!i || locked.has(i)) continue; const n = q - (keep.has(id) ? 1 : 0); if (n > 0) f += n * p } return f }
+export function funds(st) { let f = game.gp.amount; const locked = game.bank.lockedItems; for (const [id, q] of st) { const p = sell.get(id); if (!p || charges.has(id)) continue; const i = item(id); if (!i || locked.has(i)) continue; f += free(id, q) * p } return f }
 const mastery = (sk, id) => { const k = skill(sk), a = k && k.actions.getObjectByID(id); return a ? k.getMasteryXP(a) : 0 }
 export function baseline(b) { const st = stock(); return { xp: b.skill ? skill(b.skill).xp : 0, cond: value(b, st), q: b.item ? st.get(b.item) || 0 : 0, time: Date.now() } }
 function value(b, st) {
