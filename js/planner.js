@@ -52,7 +52,8 @@ class Planner extends Core {
       if (combat) { eq = this.worn(st); if (u[0] === 'have' && this.ammo.has(u[1])) { const z = eq.filter(n => this.T.eq[n].i !== u[1]); if (typeof this.fight(st, a, undefined, z, undefined, null, g.c) !== 'string') eq = z }      // ammunition that is collected is not shot at the same time
         r = this.fight(st, a, undefined, eq, undefined, null, g.c); if (typeof r === 'string') try { this.lack(st, a, r, k, u, sec, g.c) } catch (e) { if (e.kind === 'no') { e.at = st; e.sec = sec } throw e }
         if (shot >= 0 && st.items[shot] < 1 - 1e-9) {   // ammunition used up: get more instead of living on what the monster drops
-          if (u[0] === 'empty' || u[0] === 'sec') break; const [s2, n] = this.shots(st, a, shot, u, sec, g.c); if (s2 === shot || st.items[s2] < 0.97 * n) throw new Short(k, 'item', s2, n - (s2 === shot ? 0 : st.items[s2]))      // or there is enough of another kind
+          if (u[0] === 'empty' || u[0] === 'sec') break; const i2 = r.neg.map(z => r.it[z]).find(i => this.eqItem[i]) ?? -1, q = i2 < 0 ? 0 : -this.item(r, i2) * this.left(st, a, r, u, sec), kind = this.quiver(shot)      // or there is enough of other kinds; no estimates here, so that a plan always plays the same
+          if (!kind.some(i => i === i2) || !(kind.reduce((s, i) => s + (st.items[i] >= 1 ? st.items[i] : 0), 0) >= 0.97 * q)) { const [s2, n] = this.shots(st, a, shot, u, sec, g.c), h = s2 === shot ? 0 : st.items[s2]; if (n > h) throw new Short(k, 'item', s2, n - h); throw new Short(k, 'item', i2 < 0 ? shot : i2, Math.max(10, q * 1.02)) }
         }
         shot = -1; if (this.T.styles[a.style].at === 'ranged') for (let z = 0; z < r.neg.length; z++) { const i = r.it[r.neg[z]]; if (this.eqItem[i]) shot = i }
       }
@@ -143,6 +144,7 @@ class Planner extends Core {
     const r = this.fight(st, a, this.levels(st), eq, undefined, set ? j => set.includes(j) : j => j === i || st.items[j] > 1e-9 || this.ci[j] < 1e15, c); if (typeof r === 'string') return least
     const q = -this.item(r, i); if (!(q > 0)) return least; const x = this.left(st, a, r, u, sec); return Math.max(least, q * (x < 1e17 ? x : 600) * 1.02)
   }
+  quiver(i) { const T = this.T, e0 = T.eq.find(e => e.i === i); return e0 && !e0.thrown ? T.eq.filter(e => e.slot === 'Quiver' && !e.thrown && e.ammo === e0.ammo).map(e => e.i) : [] }
   /* which ammunition to get for the rest of a fight: time to make it and time to fight with it */
   shots(st, a, i0, u, sec, c) {
     const T = this.T, e0 = T.eq.find(e => e.i === i0); const n0 = this.needs(st, a, i0, u, sec, 10, null, c); if (!e0 || e0.thrown) return [i0, n0]; const lv = this.levels(st), eq = this.worn(st).filter(n => T.eq[n].slot !== 'Quiver'), l = []; if (this.now(st, i0, n0) < 1800) return [i0, n0]
