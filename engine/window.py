@@ -54,4 +54,5 @@ if __name__=='__main__':
     P=[z[:-5] for z in os.listdir(f'{R}/runs/plans') if z.endswith('.json')]; G=json.load(open(f'{R}/js/tables.json'))['goals']; P=[g for g in P if g in G]
     for g in (sorted(P,key=lambda g:json.load(open(f'{R}/runs/plans/{g}.json'))['seconds']) if sys.argv[1]=='all' else sys.argv[1].split(',')):
         if sys.argv[1]=='all' and stored(f'{R}/runs/bounds/{g}.json',g).get('window') or len(sys.argv)>4 and hash_(g)%int(sys.argv[4].split('/')[1])!=int(sys.argv[4].split('/')[0]): continue
-        run(g,float(sys.argv[2]) if len(sys.argv)>2 else 1.3,int(sys.argv[3]) if len(sys.argv)>3 else 0)
+        r=float(sys.argv[2]) if len(sys.argv)>2 else 1.3      # goals with many skills have far more columns: wider windows
+        run(g,max(r,1.6) if len(G[g]['xp'])>3 else r,int(sys.argv[3]) if len(sys.argv)>3 else 0)
