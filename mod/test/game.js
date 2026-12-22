@@ -6,8 +6,8 @@ const CACHE = process.env.MELVOR_CACHE || '/tmp/melvor-cache', HOST = 'https://m
 const TYPE = { js: 'text/javascript', css: 'text/css', json: 'application/json', png: 'image/png', svg: 'image/svg+xml', php: 'text/html', html: 'text/html', woff2: 'font/woff2', jpg: 'image/jpeg', ico: 'image/x-icon' }
 const busy = new Map()
 const fetchFile = (url, file) => { if (!busy.has(file)) busy.set(file, new Promise(ok => { fs.mkdirSync(path.dirname(file), { recursive: true }); execFile('curl', ['-sSfL', '--max-time', '60', '-o', file + '.tmp', url], e => { busy.delete(file); if (e) return ok(false); fs.renameSync(file + '.tmp', file); ok(true) }) })); return busy.get(file) }
-async function open({ width = 1400, height = 900, scale = 1, log = false } = {}) {
-  const browser = await chromium.launch(), context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale }), page = await context.newPage(), errors = []
+async function open({ width = 1400, height = 900, scale = 1, log = false, locale = 'en-US' } = {}) {
+  const browser = await chromium.launch(), context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, locale }), page = await context.newPage(), errors = []
   page.on('pageerror', e => errors.push(e.message)); if (log) page.on('console', m => console.log('  [page]', m.type(), m.text().slice(0, 300)))
   await context.route('**/*', async route => {
     const u = new URL(route.request().url()); if (u.protocol === 'blob:' || u.protocol === 'data:') return route.continue()

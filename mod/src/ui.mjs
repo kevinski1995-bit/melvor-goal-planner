@@ -38,6 +38,7 @@ export function createUI({ S, G, X, act, showBar }) {
     row('d_gear', ids(b.gear)); if (b.pot) row('d_pot', ids([b.pot])); row('d_tabs', ids(b.tabs)); if (b.prayers && b.prayers.length) row('d_prayers', b.prayers.map((p) => game.prayers.getObjectByID(p)).filter(Boolean).map((p) => h('span', 'gp-chip', img(p.media, 'gp-i-s'), p.name)))
     row('d_food', ids(b.food)); if (b.task) row('d_task', t('yes')); row('d_mats', chips(b.mats || [])); row('d_needs', chips((b.needs || []).filter((n) => !(b.mats || []).some((m) => m[0] === n[0]) && n[0] !== b.pot))); row('d_herbs', chips(G.herbs(b))); if (b.sells && b.sells.length) row('d_sell', chips(b.sells, 12))
     if (b.spend && b.spend.length) row('d_spend', b.spend.slice(0, 12).map(([id, L]) => { const a = G.action(b.skill, id); return a && h('span', 'gp-chip', img(a.media, 'gp-i-s'), `${a.name} ${L}`) }), b.spend.length > 12 && h('span', 'gp-dim', t('more', { n: b.spend.length - 12 })))
+    if (b.pool) r.push(h('div', 'gp-hint', img(G.pic('assets/media/main/mastery_pool.png'), 'gp-i-s'), ' ', t('d_pool')))
     if (b.k === 'do' && b.n >= 1) r.push(h('div', 'gp-dim', t(b.dungeon ? 'd_runs' : b.kind === 'combat' ? 'd_kills' : 'd_acts', { n: num(Math.round(b.n)) }))); return r
   }
   const icon = (b, l, cls = '') => h('span', `gp-pic ${cls}`, img(l.media, 'gp-pic-m', l.name), l.badge && img(l.badge, 'gp-pic-b'))
@@ -75,7 +76,7 @@ export function createUI({ S, G, X, act, showBar }) {
 
   /* ---- calculation */
   function status() {
-    const p = S.plan, i = S.info, l = []; if (S.state === 'work') l.push(h('span', 'spinner-border spinner-border-sm text-info mr-2'), p ? t('calcMore', { x: dur(i.elapsed || 0), y: dur(S.budget || 0) }) : t('calcFirst') + (i.tries > 1 ? ` (${i.tries})` : ''))
+    const p = S.meta && S.plan, i = S.info, l = []; if (S.state === 'work') l.push(h('span', 'spinner-border spinner-border-sm text-info mr-2'), p ? t('calcMore', { x: dur(i.elapsed || 0), y: dur(S.budget || 0) }) : t('calcFirst') + (i.tries > 1 ? ` (${i.tries})` : ''))
     else if (S.state === 'ready' && p) l.push(t('calcDone'), '. ', t('noProof')); if (p && S.first > p.seconds * 1.005 && !S.done) l.push(` ${t('better', { x: dur(S.first - p.seconds) })}.`)
     if (S.state === 'reached') l.push(h('div', 'gp-box gp-good', img(G.pic('assets/media/main/completion_log.png'), 'gp-i-l'), h('div', '', h('b', '', t('reached')), h('div', '', t('reachedText')))))
     if (S.state === 'fail') l.push(h('div', 'gp-box gp-bad', h('b', '', t('fail')), h('div', '', i.kind === 'unknown' ? t('unknown', { x: i.what }) : i.what && i.kind === 'item' ? t('failItem', { x: itemName(i.what) }) : t('failOther'))))
@@ -89,18 +90,18 @@ export function createUI({ S, G, X, act, showBar }) {
 
   /* ---- current step and all further ones */
   function now() {
-    const p = S.plan, b = p && p.blocks[p.ptr]; live = {}; if (!b) { E.now.replaceChildren(); return }
+    const p = S.meta && S.plan, b = p && p.blocks[p.ptr]; live = {}; if (!b) { E.now.replaceChildren(); return }
     const l = G.look(b), part = h('div'), txt = h('span', 'gp-left'), dot = h('span', 'gp-dot'), stt = h('span'), tot = h('span'), at = h('span'); live = { b, part, txt, dot, stt, tot, at }
     E.now.replaceChildren(h('div', 'gp-box gp-now', h('div', 'gp-h', h('h3', '', t('now')), h('span', 'gp-dim', t('stepOf', { a: S.done + 1, b: S.done + p.blocks.length - p.ptr }))),
       h('div', 'gp-now-m', icon(b, l, 'gp-pic-l'), h('div', 'gp-now-t', h('div', 'gp-title', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('div', '', cond(b)), h('div', 'gp-state', dot, stt)), h('div', 'gp-btns', btn(t('open'), 'btn-info', () => G.open(l.page)), p.ptr < p.blocks.length - 1 && btn(t('skip'), 'btn-dark', act.skip))),
       part, txt, ...details(b), h('div', 'gp-sum', h('div', '', h('span', 'gp-dim', t('leftAll')), tot), h('div', '', h('span', 'gp-dim', t('doneAt')), at)))); tickNow()
   }
   function tickNow() {
-    const p = S.plan, b = live.b; if (!b) return; const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), w = left(p, g.part); live.dot.className = `gp-dot gp-${k}`; live.stt.textContent = s
+    const p = S.meta && S.plan, b = live.b; if (!b) return; const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), w = left(p, g.part); live.dot.className = `gp-dot gp-${k}`; live.stt.textContent = s
     live.part.replaceChildren(meter(g.part, 'gp-meter-l')); live.txt.textContent = b.k === 'buy' ? '' : `${Math.floor(100 * g.part)} %, ${t('left', { x: dur(b.dt * (1 - g.part)) })}`; live.tot.textContent = dur(w); live.at.textContent = clock(Date.now() + w * 1000)
   }
   function next() {
-    const p = S.plan; if (!p) { E.next.replaceChildren(); return } const from = p.ptr + 1, l = p.blocks.slice(from), n = all ? l.length : Math.min(25, l.length), t0 = p.blocks[p.ptr] ? p.blocks[p.ptr].t : 0
+    const p = S.meta && S.plan; if (!p) { E.next.replaceChildren(); return } const from = p.ptr + 1, l = p.blocks.slice(from), n = all ? l.length : Math.min(25, l.length), t0 = p.blocks[p.ptr] ? p.blocks[p.ptr].t : 0
     E.next.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', `${t('next')} (${num(l.length)})`)), !l.length && h('p', 'gp-dim mb-0', t('nothingNext')), h('ol', 'gp-list', l.slice(0, n).map((b, i) => step(b, from + i, S.done + i + 2, t0))), n < l.length && btn(t('showAll', { n: num(l.length) }), 'btn-secondary', () => { all = true; next() })))
   }
   function step(b, k, no, t0) {
@@ -113,7 +114,7 @@ export function createUI({ S, G, X, act, showBar }) {
   /* ---- bar on the other pages */
   let barKey = ''
   function drawBar() {
-    const p = S.plan, b = p && p.blocks[p.ptr], here = game.openPage && game.openPage.id === 'goalPlanner:Planner', on = !!b && showBar() && !here && S.goals.length > 0; bar.classList.toggle('d-none', !on); if (!on) { barKey = ''; return }
+    const p = S.meta && S.plan, b = p && p.blocks[p.ptr], here = game.openPage && game.openPage.id === 'goalPlanner:Planner', on = !!b && showBar() && !here && S.goals.length > 0; bar.classList.toggle('d-none', !on); if (!on) { barKey = ''; return }
     const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), key = `${p.id}|${p.ptr}|${p.seconds}|${t('now')}`
     if (key !== barKey) {
       barKey = key; const l = G.look(b), [gm, gs] = goalLook(S.goals[0]), nx = p.blocks.slice(p.ptr + 1, p.ptr + 6), all_ = h('span', 'gp-dim'), st = h('span', 'gp-dim'), dot = h('span'), m = h('div', 'gp-bar-m'), lf = h('span', 'gp-bar-l'); bar._ = { all_, st, dot, m, lf }

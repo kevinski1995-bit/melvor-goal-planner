@@ -64,7 +64,9 @@ export function live() {
   const prices = meta.items.map((id) => { const i = item(id); return i && i.sellsFor && i.sellsFor.currency === game.gp ? num(i.sellsFor.quantity) : null })
   const known = new Set(meta.acts.map((a) => a[0] + a[2])), extra = {}
   for (const id of new Set(meta.acts.map((a) => a[0]))) { const s = skill(id); if (!s || !s.actions) continue; const l = s.actions.filter((a) => (a.realm === undefined || a.realm.id === REALM) && !known.has(id + a.id)); if (l.length) extra[id] = l.map((a) => a.name) }
-  return { acts, sell: prices, missing, extra }
+  const off = (id) => { const s = skill(id); return !s || s.isUnlocked === false }, no = { skills: meta.skills.filter(off), acts: [], monsters: meta.monsters.filter((id) => !game.monsters.getObjectByID(id)), dungeons: meta.dungeons.filter((id) => !game.dungeons.getObjectByID(id)), boosts: meta.boosts.map((b) => b[0]).filter((k) => !upgrade(k).obj), shopItems: [] }
+  meta.acts.forEach(([sk, kind, id], n) => { if (!action(sk, id, kind)) no.acts.push(n) }); meta.shopItems.forEach((id, n) => { if (!item(id)) no.shopItems.push(n) })
+  return { acts, sell: prices, missing, extra, no }
 }
 
 /* ---- progress of a block. base = values when the block became the current one */
@@ -86,6 +88,13 @@ export function progress(b, base, st = stock()) {
   if (c.t === 'time') { const x = skill(b.skill).xp - base.xp; return { done: x >= b.xp * 0.999, part: Math.max(0, Math.min(1, b.xp > 0 ? x / b.xp : 1)), now: x, goal: b.xp } }
   if (c.t === 'pool') { const k = skill(c.skill); let r = 0; for (const [id, sk] of meta.mids) if (sk === c.skill) r += Math.max(0, xpFor(99) - mastery(sk, id)); const p = k.getMasteryPoolXP(game.realms.getObjectByID(REALM)); return { done: r <= p, part: r > 0 ? Math.min(1, p / r) : 1, now: p, goal: r } }
   const v = value(b, st), goal = c.t === 'xp' || c.t === 'mastery' ? c.xp - 0.01 : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
+}
+/* the block cannot be finished any more: too little GP for the purchase, or the materials are used up before the condition is met (less luck than on average) */
+export function stuck(b, st) {
+  if (b.k === 'buy') return b.gp > funds(st) + 0.5
+  if (b.k !== 'do' || !b.needs || !b.needs.length || !(b.n >= 1) || activity(b).state === 'match') return false
+  const shop = new Set((b.mats || []).map((m) => m[0])), poor = b.price > funds(st)      // bought materials only count as missing without the GP for them
+  return b.needs.some(([id, q]) => (!shop.has(id) || poor) && b.kind !== 'combat' && q / b.n >= 0.5 && (st.get(id) || 0) < Math.round(q / b.n))
 }
 export function goalPart(g, st) {
   switch (g.t) {
