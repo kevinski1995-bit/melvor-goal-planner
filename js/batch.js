@@ -8,9 +8,13 @@ if (process.argv[2] === 'worker') {
   process.on('disconnect', () => process.exit())        // the main process is gone
   process.on('message', ({ g, secs, seed }) => {
     const r = { g }; try {
-      const P = new Search(T, T.goals[g], seed), old = load(g); let p = null
+      const P = new Search(T, T.goals[g], seed); let old = load(g); let p = null; if (old) try { old.genes.forEach(x => C.from(x)) } catch { old = null }      // names an action that no longer exists
       if (old) { const q = P.plan(old.genes.map(x => C.from(x))); if (P.repair(q, Infinity, 0, 300)) p = q; if (!T.goals[g].mxp.length && !q.genes.some(x => x.p)) { const w = P.plan(q.genes.map(x => x.k === 'do' ? { ...x, p: 1 } : x)); if (P.repair(w, Infinity, 0, 300) && (!p || w.T < p.T)) p = w } if (old.model === MODEL) r.before = old.seconds }
       const big = /^all/.test(g), fresh = !p || seed % 2 && !big; if (fresh) { const f = P.race(secs * (p ? 0.6 : 0.8), big ? 3000 : 400); if (f && (!p || P.score(f) < P.score(p))) p = f }
+      if (big && T.goals[g].xp.length > 1 && seed % 2) {      // built up skill by skill in a new order; takes longer than secs
+        const { Chain } = require('./chain.js'), R = P.rng, c = new Chain(T, T.goals[g], seed), last = Math.max(...T.goals[g].xp.map(z => P.level(z[1]))), tiers = R.of([[], [50], [40, 70], [50, 80], [30, 60, 85], [70], [70, 90], [40, 60, 80, 90]]).filter(L => L < last).concat(99)
+        const l = c.greedy(R.of([1, 2, 4]) * (last > 60 ? 1 : 0.5), tiers, R.of([0, 0.3, 0.8])); if (l) { const f = P.plan(l); if (P.repair(f, Infinity, 0, 1500)) { r.chain = f.T; const w = P.anneal(f, secs, 0.004); if (!p || P.score(w) < P.score(p)) p = w; r.chained = w.T } }
+      }
       if (!p) r.why = P.why ? `${P.why.kind} ${T.items[P.why.what] || P.why.what}` : '?'
       else {
         p = P.anneal(p, secs * (!fresh ? 1 : old ? 0.4 : 0.2), 0.015); const chk = P.plan(p.genes); if (!P.repair(chk, Infinity, 0, 60)) throw P.why || chk.why; r.seconds = chk.T; r.blocks = chk.genes.length; r.tries = P.tries

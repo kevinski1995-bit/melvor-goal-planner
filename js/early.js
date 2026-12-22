@@ -23,7 +23,7 @@ class Early extends Bound {
     }
     const rates = (w, t) => {
       this.only = w.av; this.cmods = null; const out = []
-      for (const a of acts) { if (a.kind === 'agility' ? !w.av.has('b' + built.get(a)) || w.lv[a.skill] < a.level : !a.reqs.every(w.ok)) continue; const L = w.lv[a.skill], mm = a.m >= 0 ? this.mtop(a, t, L) : { ml: 0, pool: 0 }; this.pl = mm.pool; if (a.reqs.some(q => q[0] === 1 && this.level(q[2] + 1) > mm.ml + 1)) continue; const o = this.action(a, L, Math.min(99, mm.ml + 1)), xs = [[a.skill, o.xp], ...o.xp2]; out.push({ a, t: o.t, gp: o.gp, xs, marks: [...o.marks], out: [...o.items].filter(z => z[1] > 0), inp: [...o.items].filter(z => z[1] < 0).map(z => [z[0], -z[1]]), need: 0 }) }
+      for (const a of acts) { if (a.kind === 'agility' ? !w.av.has('b' + built.get(a)) || w.lv[a.skill] < a.level : !a.reqs.every(w.ok)) continue; const L = w.lv[a.skill], mm = a.m >= 0 ? this.mtop(a, t, L) : { ml: 0, pool: 0 }; this.pl = mm.pool; if (a.reqs.some(q => q[0] === 1 && this.level(q[2] + 1) > mm.ml + 1)) continue; const o = this.action(a, L, Math.min(99, mm.ml + 1)), xs = [[a.skill, o.xp], ...o.xp2]; out.push({ a, t: o.t, gp: o.gp, xs, marks: [...o.marks], out: [...o.items].filter(z => z[1] > 0), inp: [...o.items].filter(z => z[1] < 0).map(z => [z[0], -z[1]]), need: 0, mx: (mm.mk || 0) * (mm.rate || 0) * (a.m >= 0), tok: this.unl[a.skill][L] / 18500 * this.cap[a.skill] * 0.0015 || 0 }) }
       for (const a of fights.values()) {
         if (!a.reqs.every(w.ok)) continue; const one = m => { const o = this.kill(m, a.style, w.lv, w.av, w.av); return o && this.bears(T.mon[m], T.styles[a.style].at, w.lv, w.av) ? o : null }; let o
         if (a.dung === undefined) o = one(a.mon); else { const D = T.dung[a.dung]; o = { t: 0, need: 0, gp: 0, items: new Map(), xp: new Map(), marks: new Map() }; for (const [m, n] of D.mons) { const f = one(m); if (!f) { o = null; break } o.t += n * f.t; o.need += n * f.need; for (const [q, y] of f.marks) o.marks.set(q, (o.marks.get(q) || 0) + n * y); for (const [s, q] of f.xp) o.xp.set(s, (o.xp.get(s) || 0) + n * q); if (D.bones && T.mon[m].bones) o.items.set(T.mon[m].bones[0], (o.items.get(T.mon[m].bones[0]) || 0) + 2 * n * T.mon[m].bones[1]) } if (o) { const l = new Map(D.loot.map(([i, q]) => [i, q * 2])); this.unpack(l); for (const [i, q] of l) o.items.set(i, (o.items.get(i) || 0) + q); o.items.set(D.done, 1) } }
@@ -59,10 +59,10 @@ class Early extends Bound {
     }
     for (let n = 0; n < 5000; n++) {
       const dt = Math.max(5, tau * step), add = r => { const y = { mk: mk.slice(), xp: xp.slice(), amt: amt.slice(), gp: gp + (cg < 1e17 ? dt / cg : 0) }; if (r) T.fam.forEach((f, n) => { if (y.xp[this.SUM] >= f.xp) y.mk[n] += r.mr[n] * dt }); if (r) for (let s = 0; s < nS; s++) y.xp[s] += r.xr[s] * dt; for (let i = 0; i < nI; i++) if (c[i] < 1e17) y.amt[i] += dt / c[i]; return y }
-      let y = add(R); for (let k = 0; k < 12; k++) { const w = world(y, tau + dt); if (w.key === sig) break; sig = w.key; this.ok_ = w.ok; R = solve(rates(w, tau + dt)); y = add(R); this.world = w }
+      let y = add(R); for (let k = 0; k < 12; k++) { const w = world(y, tau + dt); if (w.key === sig) break; sig = w.key; this.ok_ = w.ok; R = solve(this.list = rates(w, Math.exp((Math.round(Math.log(tau + dt + 1) * 4) + 0.5) / 4))); y = add(R); this.world = w }      // mastery as at the end of the time for which this list is used
       tau += dt; if (log && n % log === 0) console.log(tau.toFixed(0), T.skills.map((z, s) => z.slice(8, 11) + this.level(y.xp[s] + 1)).join(' '), 'gp', y.gp.toFixed(0), R.who.gp, goal.xp.map(([s]) => R.who[s] + ' ' + R.xr[s].toFixed(3)).join())
       if (lost(goal, y)) { let f = 0; for (const [s, q] of goal.xp) if (y.xp[s] > xp[s]) f = Math.max(f, (q - xp[s]) / (y.xp[s] - xp[s])); for (const [i, q] of goal.items) if (y.amt[i] > amt[i]) f = Math.max(f, (q - amt[i]) / (y.amt[i] - amt[i])); if (goal.gp && y.gp > gp) f = Math.max(f, (goal.gp - gp) / (y.gp - gp)); return tau - dt + Math.min(1, Math.max(0, f)) * dt }
-      xp.set(y.xp); mk.set(y.mk); amt.set(y.amt); gp = y.gp; if (tau > limit) return tau
+      xp.set(y.xp); mk.set(y.mk); amt.set(y.amt); gp = y.gp; if (this.snap) this.snap(tau, xp, gp, amt); if (tau > limit) return tau
     } return tau
   }
 }
