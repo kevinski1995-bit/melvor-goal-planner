@@ -155,10 +155,31 @@ const outfit = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG, 
 }
 /* Blocks for things and money make as much as the plan needed when they were put in. After a bigger change much of it may be left over at the end: all of them at once make that much less, the last ones first */
 const tighten = (P, p, rounds = 3) => P.tighten(p, rounds)
-/* slots of the bank: each purchase only as many as the blocks up to the next one need, and that much less money before it */
-const shelves = (P, p) => {
-  const R = P.room(p), g = p.genes.slice(); let top = 0, some = false; for (let k = g.length - 1; k >= 0; k--) { const [, s] = p.snap[k]; if (g[k].k !== 'slots') { if (R[k] > 0) top = Math.max(top, R[k] - P.slots(s) + s.bank); continue } if (top < g[k].n) { some = true; g[k] = top > s.bank ? { k: 'slots', n: top } : null } top = 0 }
-  if (!some) return p; const q = P.clone(p); q.genes = g.filter(x => x); if (!P.repair(q, p.T * 1.002 + 60, 0, 150)) return p; const r = P.tighten(q); return P.score(r) < P.score(p) - 1e-3 ? r : p
+/* slots of the bank. First the purchases go right before the block that does not fit any more, all that wait for it as one: money blocks in between keep what was spent earlier until now, so everything plays the same.
+   Then other amounts: those that cost the least time over the whole plan (a few more at one of them may save the last one), or as few as the rule allows (P.cushion more than are needed) each time */
+const shelves = (P, p) => { const q = shelve(P, p); return q === p ? p : P.strip(q) }
+const shelve = (P, p) => {
+  const pr = P.slotp, C = P.cushion, better = (q, r, by) => P.score(q) < P.score(r) - by; if (!p.genes.some(x => x.k === 'slots')) return p
+  const asks = p => { const R = P.room(p), first = []; let M = p.snap[0][1].bank; const ask = p.genes.map((x, k) => { const s = p.snap[k][1]; return R[k] > 0 ? R[k] - P.slots(s) + s.bank : 0 }); ask.forEach((a, k) => { while (M < a) first[M++] = k }); return { ask, first, M } }      // first[b]: the block that no longer fits with b slots
+  const place = (p, buy) => {      // buy: block -> slots bought before it
+    const g = p.genes, G = [], b0 = p.snap[0][1].bank; let had = b0, got = b0; g.forEach((x, k) => {      // had, got: slots bought until now in the old and in the new plan
+      const more = pr[had] - pr[got]; if (buy.has(k)) { const n = buy.get(k), d = pr[n] - pr[got] - more, y = G[G.length - 1]; if (n > got) { if (d && y && y.k === 'do' && y.u[0] === 'gp' && y.u[2] + d > 1) G[G.length - 1] = { ...y, u: ['gp', y.u[1], y.u[2] + d] }; G.push({ k: 'slots', n }); got = n } }
+      if (x.k === 'slots') { had = Math.max(had, x.n); return } const e = pr[had] - pr[got]; G.push(e > 0 && x.k === 'do' && x.u[0] === 'gp' ? { ...x, u: ['gp', x.u[1], x.u[2] + e] } : x)
+    }); return { ...P.clone(p), genes: G }
+  }
+  for (let i = 0, { ask } = asks(p); i < p.genes.length; i++) {      // i: the first purchase that no block has asked for yet
+    const g = p.genes, b = p.snap[i][1].bank; if (g[i].k !== 'slots' || p.snap[i + 1][1].bank <= b) continue; let k = i; while (k < g.length && ask[k] <= b) k++; if (k === i + 1 && k < g.length) { i = k; continue }
+    if (k === g.length) { let q = P.clone(p); q.genes = g.filter((x, j) => j < i || x.k !== 'slots'); if (P.repair(q, p.T * 1.0002 + 60, i, 12)) { q = P.tighten(q); if (!better(p, q, 1e-3)) p = q } break }      // nothing ever asks for them
+    const l = []; for (let j = i; j < k; j++) { const e = pr[p.snap[j][1].bank] - pr[b], x = g[j]; if (x.k !== 'slots') l.push(e > 0 && x.k === 'do' && x.u[0] === 'gp' ? { ...x, u: ['gp', x.u[1], x.u[2] + e] } : x) }
+    const q = P.clone(p); q.genes.splice(i, k - i, ...l, { k: 'slots', n: p.snap[k][1].bank }); if (P.repair(q, p.T * 1.0002 + 60, i, 12) && !better(p, q, 1)) { p = q; ask = asks(p).ask; i += l.length } else i = k
+  }
+  const a = asks(p); if (a.M <= p.snap[0][1].bank || !p.genes.some(x => x.k === 'slots')) return p
+  const b0 = p.snap[0][1].bank, { ask, first, M } = a, was = P.priced(), rate = []; let z = null; for (let b = b0; b < M; b++) { const [t, s] = p.snap[first[b]]; if (!z || t > 1.2 * z[0] + 600) { P.estimate(s); z = [t, P.cg] } rate[b] = z[1] } P.priced(was)
+  const V = [], next = []; for (let b = M - 1; b >= b0; b--) { V[b] = Infinity; const a = ask[first[b]] + C; for (let n = a; n <= Math.max(a, M); n++) { const v = (pr[n] - pr[b]) * rate[b] + (n < M ? V[n] : 0); if (v < V[b]) { V[b] = v; next[b] = n } } }
+  const now = p.genes.filter(x => x.k === 'slots').map(x => x.n).join(), seen = new Set([now]); let best = p; for (const f of [b => next[b], b => ask[first[b]] + C]) {
+    const buy = new Map(); for (let b = b0; b < M;) { const n = f(b); buy.set(first[b], n); b = n } const key = [...buy.values()].join(); if (seen.has(key)) continue; seen.add(key)
+    let q = place(p, buy); if (!P.repair(q, p.T * 1.03 + 1800, 0, 300)) continue; q = P.tighten(q); if (better(q, best, 1e-3)) best = q
+  } return best
 }
 /* A stretch of the plan goes to another place: tablets, potions, money and upgrades help everything that comes after them. What is missing there is made first, what is done already falls away */
 const shift = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) => {

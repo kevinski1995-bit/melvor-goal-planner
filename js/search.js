@@ -14,6 +14,14 @@ class Search extends Planner {
   }
   /* a plan made for a new character, for a state in the middle of a game. Blocks that train what is already there are not simply left out: later blocks may live on their masteries, marks and by-products.
      So they first run as long as in the old plan, which can hardly take longer than the old plan; then they go skill by skill where the plan gets shorter without them. Returns the best plan found, or null */
+  /* a running game: what lies in the bank is eaten first, one kind per fight, the small amounts before the big ones. That saves cooking, and every kind that is used up leaves a place in the bank */
+  pantry(p) {
+    const S = this.start_, l = this.T.food.filter(([i]) => S.items[i] >= 1 && !this.gItem[i]).map(([i]) => [S.items[i] * this.foodHeal[i], i]).sort((a, b) => a[0] - b[0]), g = p.genes.slice(); let first = -1
+    for (let k = 0; k < g.length && l.length; k++) {
+      const x = g[k]; if (x.k !== 'do' || x.a === 'AGI' || x.f >= 0 || !/combat|thieving/.test(this.act(x.a).kind)) continue; const a = p.snap[k][1].items, b = p.snap[k + 1][1].items; let hp = 0; for (const [i] of this.T.food) if (a[i] > b[i]) hp += (a[i] - b[i]) * this.foodHeal[i]
+      if (!(hp > 0)) continue; let z = l.length - 1; while (z > 0 && l[z][0] > hp) z--; g[k] = { ...x, f: l[z][1] }; if (first < 0) first = k; if ((l[z][0] -= hp) <= 0) l.splice(z, 1)
+    } if (first < 0) return p; const q = this.clone(p); q.genes = g; return this.repair(q, p.T, first, 300, true) && this.score(q) < this.score(p) - 1e-3 ? q : p
+  }
   adopt(genes, secs = 20, fixes = 2500) {
     const t0 = Date.now(), left = () => Date.now() - t0 < 1000 * secs, S = this.start_; let best = null, mark = null, D = null
     const go = (l, seed, fresh = true) => { const p = this.plan(l.map(x => ({ ...x }))); if (seed) this.rng.next(); this.due = t0 + 1000 * secs * (fresh ? 1 : 3); try { return this.repair(p, best ? best.T - 1 : Infinity, 0, fixes, fresh) ? p : null } finally { this.due = 0 } }, take = p => { if (p && (!best || p.T < best.T)) { best = p; return true } return false }
@@ -22,7 +30,7 @@ class Search extends Planner {
       const gone = new Set(), list = () => genes.map((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return x; const l = mark.get(this.act(x.a).skill); return l && l.includes(k) && !gone.has(this.act(x.a).skill) ? { ...x, u: ['sec', 0, D[k]] } : x })
       const old = best; best = null; const p = go(list()); if (p) { best = p; for (const s of [...mark.keys()].sort((a, b) => mark.get(b).reduce((t, k) => t + D[k], 0) - mark.get(a).reduce((t, k) => t + D[k], 0))) { if (!left()) break; gone.add(s); if (!take(go(list()))) gone.delete(s) } } take(old)
     }
-    for (let n = 0; n < 3 && left() && !best; n++) take(go(genes, 1)); this.look(best || this.plan()); return best
+    for (let n = 0; n < 3 && left() && !best; n++) take(go(genes, 1)); if (best) best = this.pantry(best); this.look(best || this.plan()); return best
   }
   mutate(p) {
     const R = this.rng, g = p.genes, n = g.length, T = this.T; if (!n) return null; let r = R.next() * TOTAL, m = NAMES[0]; for (const x of NAMES) { r -= MOVES[x]; if (r <= 0) { m = x; break } }
@@ -40,9 +48,10 @@ class Search extends Planner {
         switch (u[0]) { case 'have': if (R.next() < 0.1) { const w = this.hard(st, u[1]); if (w) { h.splice(k, 1, ...w[0], this.do(w[1], u, x)); return ok(k) } } l = this.src(st, 'item', u[1]); amt = u[2]; break; case 'xp': l = this.src(st, 'xp', u[1]); amt = u[2] - st.xp[u[1]]; break; case 'marks': l = this.src(st, 'marks', u[1]); amt = u[2]; break; case 'gp': l = this.src(st, 'gp'); amt = u[2]; break; case 'goal': if (this.goal.gp) { l = this.src(st, 'gp'); amt = this.goal.gp } else if (gx) { l = this.src(st, 'xp', gx[0]); amt = gx[1] - st.xp[gx[0]] } else return null; break; default: return null }
         const b = this.choose(st, l, amt, x.a); if (!b) return null; h[k] = this.do(b, u, x); return ok(k)
       }
-      case 'slots': {                              // fewer slots for the bank, as many as are needed now, or none at this point; and the money for them again
-        const l = []; g.forEach((y, i) => { if (y.k === 'slots') l.push(i) }); if (!l.length) return null; const j = R.of(l), need = this.room(p); let z = g.findIndex((y, i) => i > j && y.k === 'slots'), top = 0; if (z < 0) z = n
-        for (let i = j + 1; i < z; i++) { const s = p.snap[i][1]; top = Math.max(top, need[i] - this.slots(s) + s.bank) } if (R.next() < 0.6 && top > p.snap[j][1].bank && top < g[j].n) h[j] = { k: 'slots', n: top }; else h.splice(j, 1)
+      case 'slots': {                              // a purchase of slots: as few as the rule allows (Planner.fits), or so many that the next one falls away, or none at this point; and the money for them again
+        const l = []; g.forEach((y, i) => { if (y.k === 'slots') l.push(i) }); if (!l.length) return null; const j = R.of(l), need = this.room(p), b = p.snap[j][1].bank, z = g.findIndex((y, i) => i > j && y.k === 'slots'), e = z < 0 ? -1 : g.findIndex((y, i) => i > z && y.k === 'slots'), r = R.next(); let low = 0, top = 0
+        for (let i = j + 1; i < (e < 0 ? n : e); i++) { if (!(need[i] > 0)) continue; const s = p.snap[i][1], a = need[i] - this.slots(s) + s.bank; if (!low && a > b) low = a + this.cushion; if (a > top) top = a }
+        if (low && r < 0.35 && low < g[j].n) h[j] = { k: 'slots', n: low }; else if (low && z > 0 && r < 0.7) { h[j] = { k: 'slots', n: Math.max(low, top) }; h.splice(z, 1) } else h.splice(j, 1)
         if (j && g[j - 1].k === 'do' && g[j - 1].u[0] === 'gp' && R.next() < 0.7) { h.splice(j - 1, 1); return ok(j - 1) } return ok(j)
       }
       case 'amount': {
