@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:49",
+ "time": "2026-12-23T21:54",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6.3,
+ "load": 4.9,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "21:37:16 str99      199.29 -> 199.29 h, 34 s | 0.00 to 60.00 h: 199.29 -> 199.29 h, free 12.29, program 463.84, 0 of 0 exchanges",
-  "21:39:39 all70      276.14 -> 276.14 h, 143 s | 21.14 to 81.14 h: 276.14 -> 276.14 h, free 56.66, program 55.90, 0 of 7 exchanges",
   "21:42:56 all90      949.50 -> 949.50 h, 196 s | 336.18 to 616.30 h: 949.50 -> 949.50 h, free 204.92, program 205.32, 0 of 0 exchanges",
   "21:43:06 wc99m      283.34 -> 283.34 h, 9 s | 179.62 to 240.30 h: 283.34 -> 283.34 h, free 61.39, program 61.39, 0 of 0 exchanges",
   "21:44:43 all60      142.80 -> 142.37 h, 96 s | 0.00 to 60.00 h: 142.80 -> 142.80 h, free 43.47, program 41.84, 0 of 7 exchanges",
-  "21:48:16 all99m_over 6090.88 -> 6090.37 h, 213 s | 4483.73 to 6090.37 h: 6090.37 -> 6090.37 h, free 1328.51, program 1106.49, 0 of 7 exchanges"
+  "21:48:16 all99m_over 6090.88 -> 6090.37 h, 213 s | 4483.73 to 6090.37 h: 6090.37 -> 6090.37 h, free 1328.51, program 1106.49, 0 of 7 exchanges",
+  "21:49:28 att99      205.41 -> 205.41 h, 71 s | 2.40 to 62.40 h: 205.41 -> 205.41 h, free 6.55, program 6.43, 0 of 7 exchanges",
+  "21:53:54 all90      947.97 -> 947.97 h, 266 s | 459.64 to 636.39 h: 947.97 -> 947.97 h, free 100.17, program 99.67, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:38:12 all30      30.346 -> 30.343 h 181 blocks 1219",
   "21:41:14 all40      46.986 -> 46.951 h 233 blocks 1533",
-  "21:42:35 all50      81.123 -> 71.788 h 313 blocks 1873 | stretch 8.87/393 invest 0.16/124 trim 0.11/1 forgo 0.09/18 hoist 0.05/32 coins 0.04/49 later 0.00/1 looks 0.00/183 kitchen 0.00/9 guards 0.00/6"
+  "21:42:35 all50      81.123 -> 71.788 h 313 blocks 1873 | stretch 8.87/393 invest 0.16/124 trim 0.11/1 forgo 0.09/18 hoist 0.05/32 coins 0.04/49 later 0.00/1 looks 0.00/183 kitchen 0.00/9 guards 0.00/6",
+  "21:50:05 all80      572.803 -> 570.742 h 671 blocks 988 | later 0.91/180 stretch 0.74/236 guards 0.24/12 coins 0.07/50 forgo 0.06/27 trim 0.03/2 looks 0.00/168 invest 0.00/75 kitchen 0.00/13 hoist 0.00/47"
  ]
 }
