@@ -1,0 +1,43 @@
+0 2026-12-23T16:25:05 machine 3
+AVG ranged melee ratio 1.010 tri 1.1 redf 0.95 red 0.019 E undefined combat:melvorD:MasterFarmer:Longrange
+AVG melee melee ratio 0.995 tri 1 redf 1 red 0.03 E undefined combat:melvorF:UndeadWerewolf:Block
+AVG magic melee ratio 0.994 tri 0.85 redf 1.25 red 0.0375 E undefined combat:melvorF:Paladin:Magic
+AVG ranged melee ratio 1.003 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorD:ConfusedPirate:Accurate
+   USE melvorD:MossGiant:Longrange  food 1421/1649 melvorF:Ultimate_Strength+melvorF:Safeguard|melvorF:Diamond_Luck_Potion_I#fam=Wolf iv 3000 kills 221.4 regen 4940 in 6594 att 975.5009046671657 978.4 hit 0.12342563837129054 0.11999182338511857 avg 56.16695059625213 L {"Attack":95,"Strength":65,"Defence":93,"Hitpoints":61,"Ranged":92,"Magic":87,"Prayer":77,"Slayer":91}
+AVG melee melee ratio 1.017 tri 1 redf 1 red 0.04 E undefined combat:melvorD:MithrilKnight:Slash
+   USE melvorD:RangedGolbin:Magic  food 323/490 melvorF:Thick_Skin+melvorF:Sharp_Eye|melvorF:Diamond_Luck_Potion_I#fam=Wolf+Minotaur#use=Wizards_Scroll iv 3000 kills 455 regen 1451 in 1954 att 692.0832994178542 661 hit 0.21435406698564594 0.20816944024205747 avg 14.200581395348838 L {"Attack":18,"Strength":10,"Defence":9,"Hitpoints":13,"Ranged":13,"Magic":9,"Prayer":10,"Slayer":17}
+AVG melee magic ratio 0.999 tri 1.1 redf 0.75 red 0.105 E undefined combat:melvorD:Wizard:Stab
+   USE melvorD:MithrilKnight:Stab  food 59/271 melvorF:Sharp_Eye+melvorF:Mystic_Lore#fam=Occultist+Minotaur#use=Prayer_Scroll iv 2400 kills 304 regen 2861 in 3151 att 849.61956369969 858.6 hit 0.1475309273080462 0.14511996273002561 avg 25.288924558587482 L {"Attack":52,"Strength":49,"Defence":40,"Hitpoints":52,"Ranged":34,"Magic":49,"Prayer":53,"Slayer":55}
+AVG ranged melee ratio 1.023 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorD:Zombie:Rapid
+   USE melvorD:Zombie:Rapid  food 1115/1401 |melvorF:Ranged_Assistance_Potion_III iv 2800 kills 207.2 regen 2462 in 3916 att 859.9780364937277 856.4 hit 0.1794134560092007 0.1816907986921999 avg 25.167095115681235 L {"Attack":31,"Strength":35,"Defence":57,"Hitpoints":33,"Ranged":44,"Magic":32,"Prayer":43,"Slayer":49}
+AVG magic magic ratio 0.988 tri 1 redf 1 red 0 E undefined combat:melvorD:Wizard:Defensive
+RUNE melvorD:Wizard:Defensive melvorD:Mind_Rune 1341 1197 #fam=Unicorn#curse=Confusion#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,3],[502,2],[503,1]]] kills 431 426 natt 0 iv 2900 Water_Acolyte_Wizard_Bottoms,Sand_Treaders,Staff_of_Fire
+RUNE melvorD:Wizard:Defensive melvorD:Body_Rune 894 798 #fam=Unicorn#curse=Confusion#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,3],[502,2],[503,1]]] kills 431 426 natt 0 iv 2900 Water_Acolyte_Wizard_Bottoms,Sand_Treaders,Staff_of_Fire
+RUNE melvorD:Wizard:Defensive melvorD:Chaos_Rune 447 399 #fam=Unicorn#curse=Confusion#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,3],[502,2],[503,1]]] kills 431 426 natt 0 iv 2900 Water_Acolyte_Wizard_Bottoms,Sand_Treaders,Staff_of_Fire
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.0 % max 0.0 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean    0.7 % max 4.7 % 
+enemyHit    12 mean    0.7 % max 5.3 % 
+resist      10 mean   21.1 % max 90.0 % 
+hit         12 mean    1.5 % max 10.4 % 
+kills       12 mean    0.2 % max 1.5 % 
+gp          12 mean    0.1 % max 3.0 % 
+xp          12 mean    0.2 % max 1.9 % 
+hpxp        12 mean    0.2 % max 1.9 % 
+prayxp       6 mean    0.8 % max 1.9 % 
+marks       57 mean   -0.9 % max 8.8 % 
+pp           7 mean   -1.7 % max 13.2 % 
+use Prayer_Scroll    4 mean   -1.3 % max 5.4 % 
+potion       8 mean   -0.0 % max 0.6 % only model: 1
+food        10 mean  -15.0 % max 78.1 % 
+ammo         4 mean   -0.2 % max 0.6 % 
+runes       15 mean    1.0 % max 12.1 % 
+kills pair    4 mean    0.1 % max 0.6 % 
+summxp       6 mean   -1.2 % max 2.6 % 
+tablets      6 mean   -0.2 % max 1.4 % 
+use Whetstone    2 mean   -0.6 % max 1.2 % 
+use Wizards_Scroll    2 mean    2.3 % max 4.1 % 
