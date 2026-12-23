@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:29",
+ "time": "2026-12-23T21:34",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 5.3,
+ "load": 4.6,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "21:14:22 all70      276.28 -> 276.28 h, 101 s | 42.32 to 117.44 h: 276.28 -> 276.28 h, free 77.85, program 76.72, 0 of 7 exchanges",
-  "21:14:41 fletch99   181.83 -> 181.83 h, 19 s | 81.86 to 141.86 h: 181.83 -> 181.83 h, free 65.25, program 65.25, 0 of 0 exchanges",
-  "21:18:43 all99      1638.56 -> 1638.56 h, 241 s | 108.27 to 421.17 h: 1638.56 -> 1638.56 h, free 280.59, program 275.19, 0 of 7 exchanges",
   "21:20:21 all60      142.82 -> 142.80 h, 98 s | 16.46 to 76.46 h: 142.80 -> 142.80 h, free 47.40, program 46.32, 0 of 7 exchanges",
   "21:20:39 magic90    191.67 -> 191.67 h, 17 s | 20.77 to 80.77 h: 191.67 -> 191.67 h, free 161.33, program 161.10, 0 of 0 exchanges",
-  "21:26:05 all99      1638.56 -> 1638.56 h, 326 s | 529.66 to 965.88 h: 1638.56 -> 1638.56 h, free 382.01, program 379.55, 0 of 7 exchanges"
+  "21:26:05 all99      1638.56 -> 1638.56 h, 326 s | 529.66 to 965.88 h: 1638.56 -> 1638.56 h, free 382.01, program 379.55, 0 of 7 exchanges",
+  "21:29:18 all90      949.69 -> 949.56 h, 192 s | 0.00 to 213.24 h: 949.69 -> 949.69 h, free 193.93, program 192.80, 0 of 7 exchanges",
+  "21:29:59 rune99m    736.78 -> 736.78 h, 41 s | 243.96 to 448.59 h: 736.78 -> 736.78 h, free 204.29, program 203.47, 0 of 7 exchanges",
+  "21:32:58 all80      572.80 -> 572.80 h, 179 s | 486.28 to 562.67 h: 572.80 -> 572.80 h, free 54.10, program 53.66, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:18:58 wc50       4.842 -> 4.842 h 14 blocks 7015 dung_StrongholdOfTheUndead@0.0 4.9",
-  "21:19:25 wc60       11.344 -> 11.344 h 17 blocks 2541",
-  "21:20:07 wc70       21.086 -> 21.086 h 36 blocks 3882 near 25.7"
+  "21:30:08 all90      951.180 -> 949.498 h 927 blocks 421 | stretch 0.52/133 looks 0.51/226 trim 0.49/35 hoist 0.13/132 later 0.03/77 forgo 0.00/27 kitchen 0.00/20 guards 0.00/11 coins 0.00/0 invest 0.00/151",
+  "21:30:51 wc80       39.644 -> 39.644 h 50 blocks 1697 agi90@0.1 39.6",
+  "21:33:24 wc90       79.100 -> 79.100 h 53 blocks 2491 | trim 0.00/0 coins 0.00/0 anneal 0.00/81 invest 0.00/46 kitchen 0.00/0 guards 0.00/2 later 0.00/2 hoist 0.00/5 looks 0.00/0 forgo 0.00/0"
  ]
 }
