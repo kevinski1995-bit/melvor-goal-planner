@@ -247,6 +247,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const t = game.combat.slayerTask; if (!b.task || t.active && t.monster && t.monster.id === b.mon) return true; if (t.taskTimer.isActive) return false
     const c = t.categories.find((c) => c.id.split(':').pop() === b.task); if (c) t.selectTask(c, true, false, true); return false
   }
+  /* a task with another monster is given back at once, as the planner counts it (a second for each), also while the game catches up on offline time */
+  ctx.patch(SlayerTask, 'setTask').after(() => { try { const b = on() && S.plan && S.plan.blocks[S.plan.ptr]; if (b && (b.task || b.tasks && !loadingOfflineProgress) && game.activeAction === game.combat && G.activity(b).state === 'match') b.task ? roll(b) : hunt(b) } catch (e) { console.warn('[Goal Planner]', e) } })
   /* a monster without an area comes only as a Slayer task: new tasks until it is the one */
   function rare(b) { const t = game.combat.slayerTask; if (!b.mon || game.monsterAreas.has(game.monsters.getObjectByID(b.mon)) || t.active && t.monster && t.monster.id === b.mon) return false; return { task: G.category('Normal') } }
   function fight(b) {
