@@ -1,0 +1,45 @@
+0 2026-12-23T16:46:14 machine 34
+AVG melee melee ratio 0.994 tri 1 redf 1 red 0.06 E undefined combat:melvorD:Zombie:Block
+AVG ranged melee ratio 0.999 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorD:WetMonster:Accurate
+AVG ranged magic ratio 0.999 tri 0.85 redf 1.25 red 0.1375 E undefined combat:melvorF:StoneSnake:Longrange
+AVG ranged melee ratio 1.038 tri 1.1 redf 0.95 red 0.0475 E undefined combat:melvorD:Tentacle:Longrange
+   USE melvorD:Tentacle:Longrange  food 365/537 melvorF:Clarity_of_Thought+melvorF:Superhuman_Strength#use=Prayer_Scroll iv 3200 kills 210 regen 2724 in 3270 att 1166.3627270264487 1173.2 hit 0.17983539094650206 0.17354244800545515 avg 16.060903732809432 L {"Attack":28,"Strength":29,"Defence":26,"Hitpoints":20,"Ranged":35,"Magic":34,"Prayer":21,"Slayer":36}
+AVG magic melee ratio 0.983 tri 0.85 redf 1.25 red 0 E undefined combat:melvorD:MossGiant:Magic
+AVG melee melee ratio 1.012 tri 1 redf 1 red 0.06 E undefined combat:melvorF:Paladin:Slash
+   USE melvorD:Leech:Defensive  food 4/112 |melvorF:Ranged_Strength_Potion_IV iv 3000 kills 453.6 regen 2430 in 2548 att 754.681036133373 746.2 hit 0.1457973291437549 0.15491825247922808 avg 22.041522491349482 L {"Attack":55,"Strength":84,"Defence":76,"Hitpoints":63,"Ranged":57,"Magic":81,"Prayer":60,"Slayer":55}
+   mods  agi:melvorF:CargoNet,agi:melvorF:BalanceBeam,agi:melvorF:PipeClimb
+melvorD:Golbin:Longrange L 5  ev 2617.0/2559.0 | Training_Shield,Amulet_of_Ranged,Green_Party_Hat,Leather_Boots,Slayer_Leather_Body_Basic,Steel_Crossbow,Topaz_Bolts,Magic_Enhancement_Superior |  | 3 19
+AVG ranged melee ratio 1.026 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorD:ZombieHand:Rapid
+   USE melvorD:ZombieHand:Rapid  food 1204/1479 melvorF:Mystic_Lore+melvorF:Steel_Skin|melvorF:Ranged_Strength_Potion_I#fam=Wolf+Cyclops#use=Prayer_Scroll iv 2200 kills 411 regen 1527 in 3077 att 692.1715724218523 690.6 hit 0.215513237343242 0.2189400521285838 avg 20.3505291005291 L {"Attack":43,"Strength":32,"Defence":36,"Hitpoints":39,"Ranged":44,"Magic":30,"Prayer":41,"Slayer":56}
+   pot {"name":"melvorF:Mystic_Lore+melvorF:Steel_Skin|melvorF:Ranged_Strength_Potion_I#fam=Wolf+Cyclops#use=Prayer_Scroll","pr":[10,11],"pot":28,"task":0,"fam":[2,6],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"magicAccuracyRating":10,"magicEvasion":10,"meleeEvasion":25,"rangedMaxHit":5,"lifesteal":2,"coinsGain":10,"coinsPerLifesteal":200,"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["magicAccuracyRating",10],["magicEvasion",10],["meleeEvasion",25],["rangedMaxHit",5],["lifesteal",2],["coinsGain",10],["coinsPerLifesteal",200],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5]]},"em":{},"ratio":1.6666666666666665,"reqs":[[0,21,27473],[3,2,31],[3,12,6]],"smax":194,"each":2,"tm":null,"tem":null,"vs":{},"hit":[],"curse":null,"casts":[null,null,null],"items":[704,714,776]}
+   mods attackInterval 10/0, flatAttackInterval 0/-400, minHitBasedOnMaxHit 4/9, ammoPreservationChance 18/3 
+melvorD:ZombieHand:Rapid L 50  acc 6802.0/6659.0 | Leather_Boots,Desert_Wrappings,Ring_Of_Power,Maple_Shortbow,Steel_Arrows,Gods_Enhancement_2,Undead_Enhancement_Superior,Prayer_Scroll | melvorF:Mystic_Lore+melvorF:Steel_Skin|melvorF:Ranged_Strength_Potion_I#fam=Wolf+Cyclops#use=Prayer_Scroll | 0 16
+AVG ranged magic ratio 0.996 tri 0.85 redf 1.25 red 0.0875 E undefined combat:melvorD:MasterWizard:Rapid
+AVG magic ranged ratio 0.995 tri 1.1 redf 0.85 red 0.034 E undefined combat:melvorF:Vampire:Magic
+accuracy    12 mean    0.2 % max 2.1 % 
+maxHit      12 mean   -0.0 % max 0.5 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.2 % max 2.3 % 
+enemyAtt    12 mean   -0.1 % max 1.6 % 
+enemyHit    12 mean    1.0 % max 8.4 % 
+resist      10 mean   15.9 % max 42.5 % 
+hit         12 mean    0.0 % max 0.3 % 
+kills       12 mean   -0.0 % max 1.9 % 
+summxp       6 mean   -0.2 % max 1.6 % 
+tablets      6 mean    0.2 % max 1.0 % 
+gp          12 mean    0.3 % max 2.4 % 
+xp          12 mean    0.1 % max 1.9 % 
+hpxp        12 mean    0.1 % max 1.9 % 
+marks       58 mean   -1.3 % max 14.0 % 
+use Whetstone    2 mean    0.3 % max 0.6 % 
+potion       6 mean    0.2 % max 0.5 % only model: 2
+food        11 mean  -12.8 % max 96.3 % 
+prayxp       7 mean   -0.1 % max 1.9 % 
+pp           8 mean    0.0 % max 0.4 % 
+use Prayer_Scroll    4 mean    0.1 % max 0.2 % 
+ammo         6 mean    0.0 % max 0.5 % 
+kills pair    4 mean    0.2 % max 0.9 % 
+use Wizards_Scroll    2 mean   -0.4 % max 0.8 % 
+runes       12 mean   -1.4 % max 6.9 % 

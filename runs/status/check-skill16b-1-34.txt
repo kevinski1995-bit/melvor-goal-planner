@@ -1,0 +1,42 @@
+0 2026-12-23T16:46:14 machine 34
+AVG ranged melee ratio 0.978 tri 1.1 redf 0.95 red 0.0475 E undefined combat:melvorD:ConfusedPirate:Longrange
+AVG melee magic ratio 1.005 tri 1.1 redf 0.75 red 0.045 E undefined combat:melvorF:WanderingBard:Slash
+AVG magic melee ratio 1.007 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorD:AdultFarmer:Magic
+   USE melvorD:AdultFarmer:Magic  food 542/1007  iv 3000 kills 335 regen 2689 in 3781 att 911.8663349616518 924.8 hit 0.18973625025557145 0.19636678200692043 avg 20.820484581497798 L {"Attack":53,"Strength":45,"Defence":59,"Hitpoints":50,"Ranged":40,"Magic":33,"Prayer":46,"Slayer":42}
+AVG melee magic ratio 1.002 tri 1.1 redf 0.75 red 0.0525 E undefined combat:melvorF:StoneSnake:Block
+   USE melvorF:StoneSnake:Block  pot* 58/0 |melvorF:Famished_Potion_I iv 4000 kills 34 regen 3263 in 39380 att 1152.9494569191086 1153.2 hit 0.5970111448834854 0.6021505376344085 avg 56.71082949308756 L {"Attack":74,"Strength":53,"Defence":56,"Hitpoints":70,"Ranged":79,"Magic":62,"Prayer":68,"Slayer":63}
+   USE melvorD:MithrilKnight:Slash  food 128/314 melvorF:Thick_Skin+melvorF:Incredible_Reflexes|melvorF:Damage_Reduction_Potion_I#fam=GolbinThief+Occultist#use=Prayer_Scroll iv 4000 kills 194.6 regen 2602 in 2988 att 1067.0644941246346 1059.4 hit 0.10910328141539392 0.11195016046818952 avg 25.193929173693085 L {"Attack":55,"Strength":67,"Defence":57,"Hitpoints":56,"Ranged":92,"Magic":99,"Prayer":71,"Slayer":64}
+AVG magic magic ratio 0.999 tri 1 redf 1 red 0.08 E undefined combat:melvorD:MasterWizard:Magic
+AVG ranged melee ratio 0.982 tri 1.1 redf 0.95 red 0 E undefined combat:melvorD:BlackKnight:Longrange
+   mods accuracyRating 35/51 agi:melvorF:RopeClimb,agi:melvorF:MonkeyBars,agi:melvorF:PitJump,agi:melvorF:MudCrawl,agi:melvorF:RooftopRun
+melvorD:BlackKnight:Longrange L 30  acc 5216.0/5448.0 | Silver_Sapphire_Ring,Willow_Longbow,Ice_Arrows,Undead_Enhancement_Superior,Prayer_Scroll | melvorF:Thick_Skin+melvorF:Superhuman_Strength#use=Prayer_Scroll | 5 19
+AVG ranged melee ratio 1.020 tri 1.1 redf 0.95 red 0.019 E undefined combat:melvorD:ConfusedPirate:Rapid
+   pot {"name":"melvorF:Burst_of_Strength+melvorF:Sharp_Eye|melvorF:Hinder_Potion_I#fam=Witch#use=Prayer_Scroll","pr":[1,3],"pot":48,"task":0,"fam":[5],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeMaxHit":5,"rangedAccuracyRating":10,"rangedEvasion":10,"magicMaxHit":3,"magicAccuracyRating":3,"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["meleeMaxHit",5],["rangedAccuracyRating",10],["rangedEvasion",10],["magicMaxHit",3],["magicAccuracyRating",3],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5]]},"em":{},"ratio":0.6666666666666666,"reqs":[[0,21,1154]],"smax":116,"each":1,"tm":null,"tem":null,"vs":null,"hit":[[["melee","ranged","magic"],"out",["slow",1,3,2]]],"curse":null,"casts":[null,null,null],"items":[710,776]}
+   mods evasion 0/16, flatAttackInterval 0/-400 agi:melvorF:RopeSwing,agi:melvorF:BalanceBeam,agi:melvorF:PipeBalance,agi:melvorF:MudCrawl,agi:melvorF:CliffBalance,agi:melvorF:ForestTrail,agi:melvorF:BoulderTrap
+melvorD:ConfusedPirate:Rapid L 15  ev 2264.0/2331.0 | Aorpheats_Signet_Ring,Blue_Wizard_Robes,Leather_Cowl,Normal_Longbow,Ice_Arrows,Magic_Enhancement_Superior,Prayer_Scroll | melvorF:Burst_of_Strength+melvorF:Sharp_Eye|melvorF:Hinder_Potion_I#fam=Witch#use=Prayer_Scroll | 7 16
+accuracy    12 mean   -0.4 % max 4.3 % 
+maxHit      12 mean    0.0 % max 0.0 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean   -0.2 % max 2.9 % 
+enemyAtt    12 mean   -0.3 % max 10.6 % 
+enemyHit    12 mean   -0.2 % max 8.5 % 
+resist      10 mean   16.8 % max 90.0 % 
+hit         12 mean   -0.1 % max 1.3 % 
+kills       12 mean    0.4 % max 3.8 % 
+kills pair    6 mean    0.1 % max 0.7 % 
+summxp       8 mean   -0.8 % max 1.5 % 
+tablets      8 mean    0.1 % max 0.8 % 
+gp          12 mean    0.7 % max 9.8 % 
+xp          12 mean    0.2 % max 3.6 % 
+hpxp        12 mean    0.2 % max 3.6 % 
+prayxp       9 mean   -0.2 % max 1.6 % 
+marks       61 mean   -0.7 % max 23.0 % 
+pp           9 mean   -0.8 % max 10.2 % 
+potion       6 mean    0.4 % max 0.9 % only model: 1
+ammo         5 mean    0.5 % max 1.3 % 
+food         7 mean  -15.5 % max 59.3 % 
+runes       16 mean   -6.9 % max 107.3 % 
+use Prayer_Scroll    3 mean    0.2 % max 0.3 % 
+use Wizards_Scroll    1 mean    0.0 % max 0.0 % 
