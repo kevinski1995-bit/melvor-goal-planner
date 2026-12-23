@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:27",
+ "time": "2026-12-23T21:32",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.9,
+ "load": 4.5,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "21:16:39 agi99m     948.38 -> 948.38 h, 9 s | 319.43 to 551.51 h: 948.38 -> 948.38 h, free 7.84, program 7.84, 0 of 0 exchanges",
   "21:18:57 all99      1638.57 -> 1638.57 h, 137 s | 197.33 to 431.36 h: 1638.57 -> 1638.57 h, free 271.41, program 271.24, 0 of 0 exchanges",
   "21:21:19 all99m_over 6106.57 -> 6106.36 h, 142 s | 0.00 to 1680.58 h: 6106.36 -> 6106.36 h, free 1534.34, program 1879.85, 0 of 0 exchanges",
   "21:22:44 cook99m_over 723.05 -> 723.05 h, 84 s | 261.85 to 392.63 h: 723.05 -> 723.05 h, free 140.47, program 140.08, 0 of 0 exchanges",
   "21:25:14 all90      951.18 -> 951.18 h, 149 s | 411.58 to 617.16 h: 951.18 -> 951.18 h, free 146.81, program 146.78, 0 of 0 exchanges",
-  "21:27:00 all99      1638.28 -> 1638.24 h, 106 s | 112.25 to 456.61 h: 1638.28 -> 1638.28 h, free 330.55, program 330.31, 0 of 0 exchanges"
+  "21:27:00 all99      1638.28 -> 1638.24 h, 106 s | 112.25 to 456.61 h: 1638.28 -> 1638.28 h, free 330.55, program 330.31, 0 of 0 exchanges",
+  "21:28:27 dung_Infernal_Stronghold 150.58 -> 150.58 h, 86 s | 14.63 to 74.63 h: 150.58 -> 150.58 h, free 42.41, program 39.58, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:25:25 slay99     467.268 -> 455.879 h 215 blocks 339 near 517.0 | stretch 11.39/60 trim 0.00/10 forgo 0.00/9 coins 0.00/2 later 0.00/0 looks 0.00/16 guards 0.00/0 hoist 0.00/15 invest 0.00/20 kitchen 0.00/0",
-  "21:27:41 all60      142.791 -> 142.771 h 401 blocks 1646 | stretch 0.02/350 trim 0.00/1 looks 0.00/50 forgo 0.00/10 hoist 0.00/30 later 0.00/40 coins 0.00/74 guards 0.00/8 invest 0.00/238 kitchen 0.00/9",
-  "21:27:41 pray99     331.441 -> 319.088 h 223 blocks 13 | forgo 9.26/28 later 1.62/6 stretch 0.85/40 hoist 0.44/21 kitchen 0.17/1 invest 0.01/30 looks 0.01/8 guards 0.00/0 trim 0.00/1 coins 0.00/0"
+  "21:29:39 dung_Frozen_Cove 3.837 -> 3.822 h 66 blocks 787 dung_StrongholdOfMagic@0.0 3.8",
+  "21:30:11 dung_Deep_Sea_Ship 4.238 -> 4.238 h 47 blocks 153",
+  "21:30:52 dung_Volcanic_Cave 19.617 -> 19.603 h 119 blocks 216"
  ]
 }
