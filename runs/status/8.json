@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:55",
+ "time": "2026-12-23T23:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.8,
+ "load": 4.8,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "22:39:19 all80      566.70 -> 566.70 h, 134 s | 480.62 to 562.72 h: 566.70 -> 566.70 h, free 49.50, program 49.55, 0 of 0 exchanges",
   "22:39:55 agi99m     947.80 -> 947.80 h, 35 s | 32.87 to 158.00 h: 947.80 -> 947.80 h, free 26.98, program 26.69, 0 of 7 exchanges",
   "22:44:11 all99m_over 6069.74 -> 6069.31 h, 256 s | 3911.32 to 5593.40 h: 6069.31 -> 6069.31 h, free 1550.59, program 1528.51, 0 of 7 exchanges",
   "22:45:43 all70      275.54 -> 275.04 h, 91 s | 11.86 to 94.88 h: 275.54 -> 275.54 h, free 79.30, program 77.74, 0 of 7 exchanges",
   "22:46:49 cook99m_over 719.95 -> 719.95 h, 66 s | 118.20 to 313.97 h: 719.95 -> 719.95 h, free 174.78, program 173.65, 0 of 7 exchanges",
-  "22:54:37 all99      1616.82 -> 1616.82 h, 468 s | 6.47 to 971.31 h: 1616.82 -> 1616.82 h, free 846.79, program 837.37, 0 of 6 exchanges"
+  "22:54:37 all99      1616.82 -> 1616.82 h, 468 s | 6.47 to 971.31 h: 1616.82 -> 1616.82 h, free 846.79, program 837.37, 0 of 6 exchanges",
+  "22:56:44 all60      142.21 -> 142.18 h, 126 s | 32.32 to 92.32 h: 142.18 -> 142.18 h, free 48.29, program 48.13, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:51:15 cook99     182.947 -> 182.943 h 108 blocks 1622 dung_StrongholdOfTheUndead@0.0 182.9 | stretch 0.00/66 kitchen 0.00/3 trim 0.00/0 forgo 0.00/0 guards 0.00/0 later 0.00/3 hoist 0.00/2 looks 0.00/0 coins 0.00/0 in",
-  "22:53:46 fire99     140.432 -> 140.420 h 114 blocks 2223 near 218.3 | stretch 0.01/96 kitchen 0.00/0 later 0.00/0 guards 0.00/0 trim 0.00/0 looks 0.00/0 coins 0.00/0 forgo 0.00/2 invest 0.00/31 hoist 0.00/4",
-  "22:54:26 all90      945.578 -> 944.975 h 955 blocks 599 | stretch 0.40/267 looks 0.12/151 trim 0.05/14 later 0.03/69 forgo 0.00/18 hoist 0.00/151 kitchen 0.00/60 coins 0.00/0 guards 0.00/8 invest 0.00/75"
+  "22:54:26 all90      945.578 -> 944.975 h 955 blocks 599 | stretch 0.40/267 looks 0.12/151 trim 0.05/14 later 0.03/69 forgo 0.00/18 hoist 0.00/151 kitchen 0.00/60 coins 0.00/0 guards 0.00/8 invest 0.00/75",
+  "22:56:00 fletch99   179.586 -> 179.586 h 98 blocks 1276 | kitchen 0.00/0 looks 0.00/0 anneal 0.00/91 guards 0.00/1 forgo 0.00/0 trim 0.00/0 coins 0.00/0 later 0.00/1 invest 0.00/30 hoist 0.00/10",
+  "22:57:05 craft99    105.940 -> 105.912 h 106 blocks 1675 mine40@1.7 106.5 | stretch 0.03/78 looks 0.00/4 trim 0.00/3 kitchen 0.00/0 invest 0.00/47 coins 0.00/0 later 0.00/0 hoist 0.00/3 forgo 0.00/1 guards 0.00/0"
  ]
 }
