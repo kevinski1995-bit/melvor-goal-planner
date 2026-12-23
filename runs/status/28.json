@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:45",
+ "time": "2026-12-23T21:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.7,
+ "load": 4.6,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "21:23:54 all99      1638.39 -> 1638.35 h, 448 s | 226.89 to 987.65 h: 1638.39 -> 1638.39 h, free 649.09, program 639.19, 0 of 6 exchanges",
-  "21:26:10 all80      572.80 -> 572.80 h, 135 s | 105.72 to 205.26 h: 572.80 -> 572.80 h, free 83.73, program 82.87, 0 of 7 exchanges",
-  "21:26:41 range99    245.71 -> 245.71 h, 31 s | 28.94 to 106.62 h: 245.71 -> 245.71 h, free 6.74, program 6.74, 0 of 0 exchanges",
   "21:35:41 all99m_over 6106.57 -> 6104.52 h, 539 s | 1615.66 to 4969.35 h: 6106.36 -> 6106.36 h, free 2628.20, program 2419.16, 0 of 0 exchanges",
   "21:38:04 all70      276.14 -> 276.14 h, 142 s | 30.71 to 91.35 h: 276.14 -> 276.14 h, free 54.72, program 54.30, 0 of 7 exchanges",
-  "21:39:02 smith99m_over 822.82 -> 822.82 h, 58 s | 302.32 to 422.08 h: 822.82 -> 822.82 h, free 159.56, program 158.03, 0 of 7 exchanges"
+  "21:39:02 smith99m_over 822.82 -> 822.82 h, 58 s | 302.32 to 422.08 h: 822.82 -> 822.82 h, free 159.56, program 158.03, 0 of 7 exchanges",
+  "21:45:56 all99      1638.35 -> 1625.50 h, 413 s | 607.55 to 928.88 h: 1638.35 -> 1638.35 h, free 284.22, program 280.98, 0 of 7 exchanges",
+  "21:48:09 all60      142.37 -> 142.37 h, 133 s | 28.85 to 88.85 h: 142.37 -> 142.37 h, free 47.91, program 46.69, 0 of 7 exchanges",
+  "21:48:38 thiev99m_over 520.44 -> 520.44 h, 28 s | 69.00 to 233.41 h: 520.44 -> 520.44 h, free 171.52, program 171.49, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:38:26 magic60    18.735 -> 18.735 h 21 blocks 848 near 19.8",
-  "21:38:57 magic70    37.717 -> 37.717 h 32 blocks 358",
-  "21:42:24 all99m_over 6106.574 -> 6101.221 h 2795 blocks 0 | shift 8.59/159 rungs 3.13/228 trim 1.52/37 forgo 0.47/59 invest 0.02/77 coins 0.00/4 kitchen 0.00/83 looks 0.00/78 guards 0.00/85"
+  "21:49:02 all70      277.874 -> 275.857 h 505 blocks 1245 | stretch 2.00/395 coins 0.01/38 trim 0.00/4 hoist 0.00/85 guards 0.00/8 looks 0.00/75 forgo 0.00/24 later 0.00/43 kitchen 0.00/7 invest 0.00/133",
+  "21:49:41 fish30     1.722 -> 1.722 h 10 blocks 5688 near 1.7",
+  "21:50:07 fish40     3.280 -> 3.280 h 16 blocks 3021"
  ]
 }
