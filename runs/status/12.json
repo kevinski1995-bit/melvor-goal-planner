@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:03",
+ "time": "2026-12-23T22:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 3.7,
+ "load": 5,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "21:41:53 all99      1638.57 -> 1638.56 h, 224 s | 318.43 to 825.58 h: 1638.57 -> 1638.57 h, free 449.06, program 438.97, 0 of 7 exchanges",
-  "21:46:22 all99m_over 6101.23 -> 6101.23 h, 268 s | 3125.08 to 4818.13 h: 6101.23 -> 6101.23 h, free 1688.48, program 1667.46, 0 of 7 exchanges",
-  "21:46:46 cook90     108.25 -> 108.25 h, 23 s | 9.72 to 69.72 h: 108.25 -> 108.25 h, free 94.78, program 94.77, 0 of 0 exchanges",
   "21:50:58 all90      949.83 -> 947.97 h, 252 s | 401.83 to 627.90 h: 949.83 -> 949.83 h, free 157.12, program 154.74, 0 of 7 exchanges",
   "21:55:08 all99      1621.11 -> 1620.72 h, 249 s | 0.00 to 1056.56 h: 1620.97 -> 1620.97 h, free 909.13, program 906.85, 0 of 0 exchanges",
-  "21:55:33 hp80       107.35 -> 107.35 h, 25 s | 0.00 to 60.00 h: 107.35 -> 107.35 h, free 10.20, program 350.09, 0 of 0 exchanges"
+  "21:55:33 hp80       107.35 -> 107.35 h, 25 s | 0.00 to 60.00 h: 107.35 -> 107.35 h, free 10.20, program 350.09, 0 of 0 exchanges",
+  "22:03:34 all99m_over 6090.88 -> 6090.37 h, 481 s | 2665.26 to 5603.67 h: 6090.37 -> 6090.37 h, free 2635.87, program 2571.09, 0 of 7 exchanges",
+  "22:05:05 all99      1620.31 -> 1620.31 h, 90 s | 85.57 to 464.02 h: 1620.31 -> 1620.31 h, free 353.51, program 353.38, 0 of 0 exchanges",
+  "22:05:24 thiev99    228.30 -> 228.30 h, 19 s | 25.10 to 85.10 h: 228.30 -> 228.30 h, free 124.47, program 124.45, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:53:42 all99      1638.567 -> 1620.755 h 1284 blocks 141 | stretch 16.28/90 later 1.10/302 trim 0.22/22 invest 0.14/76 hoist 0.06/75 looks 0.01/75 forgo 0.01/34 coins 0.00/48 guards 0.00/49 kitchen 0.00/44",
-  "22:02:34 all80      571.886 -> 569.265 h 674 blocks 321 | looks 1.71/358 stretch 0.51/82 later 0.17/155 coins 0.07/54 trim 0.02/9 guards 0.00/13 kitchen 0.00/14 hoist 0.00/49 invest 0.00/75",
-  "22:03:00 slay10     0.774 -> 0.774 h 17 blocks 432"
+  "22:07:00 pray20     4.840 -> 4.840 h 44 blocks 302",
+  "22:07:28 all99      1620.755 -> 1620.311 h 1283 blocks 633 | stretch 0.29/233 looks 0.15/153 later 0.01/302 guards 0.00/15 kitchen 0.00/31 coins 0.00/75",
+  "22:07:51 slay30     4.719 -> 4.709 h 40 blocks 273 herb10@0.0 4.7"
  ]
 }
