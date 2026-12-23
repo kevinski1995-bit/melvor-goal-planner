@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:42",
+ "time": "2026-12-23T22:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 5.5,
+ "load": 5.2,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "22:31:25 all90      945.89 -> 945.89 h, 154 s | 224.40 to 491.47 h: 945.89 -> 945.89 h, free 229.41, program 229.82, 0 of 0 exchanges",
-  "22:32:15 slay99     443.91 -> 443.91 h, 49 s | 32.79 to 127.27 h: 443.91 -> 443.91 h, free 6.26, program 6.20, 0 of 7 exchanges",
-  "22:34:46 all80      566.84 -> 566.70 h, 151 s | 94.42 to 214.54 h: 566.84 -> 566.84 h, free 93.58, program 92.63, 0 of 7 exchanges",
   "22:38:52 all99      1617.56 -> 1617.56 h, 245 s | 485.26 to 868.75 h: 1617.56 -> 1617.56 h, free 355.08, program 351.90, 0 of 7 exchanges",
   "22:39:22 cook99m_over 719.95 -> 719.95 h, 30 s | 3.47 to 144.23 h: 719.95 -> 719.95 h, free 122.53, program 122.26, 0 of 0 exchanges",
-  "22:40:31 all70      275.54 -> 275.54 h, 68 s | 83.22 to 157.57 h: 275.54 -> 275.54 h, free 66.81, program 66.74, 0 of 0 exchanges"
+  "22:40:31 all70      275.54 -> 275.54 h, 68 s | 83.22 to 157.57 h: 275.54 -> 275.54 h, free 66.81, program 66.74, 0 of 0 exchanges",
+  "22:43:57 all90      945.56 -> 945.37 h, 206 s | 393.26 to 622.19 h: 945.56 -> 945.56 h, free 165.04, program 163.40, 0 of 7 exchanges",
+  "22:44:21 magic90    191.65 -> 191.65 h, 24 s | 16.35 to 76.35 h: 191.65 -> 191.65 h, free 58.23, program 58.23, 0 of 0 exchanges",
+  "22:46:15 all60      142.21 -> 142.18 h, 113 s | 26.57 to 86.57 h: 142.18 -> 142.18 h, free 50.75, program 50.54, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:39:40 rune60     10.334 -> 10.334 h 22 blocks 4913 near 10.5",
-  "22:40:06 rune70     23.446 -> 23.446 h 22 blocks 1707",
-  "22:40:49 rune80     43.440 -> 43.440 h 18 blocks 2812 mine40@1.7 44.0"
+  "22:44:38 all99m     6611.310 -> 6577.205 h 2663 blocks 0 | rungs 21.41/77 later 10.77/76 spread 2.56/76 forgo 2.34/46 shift 0.25/80 looks 0.20/73 hoist 0.00/75 invest 0.00/75 guards 0.00/76 rotate 0.00/75 kitchen 0.00/82",
+  "22:47:13 rune90     71.330 -> 71.252 h 27 blocks 5014 near 71.4 | hoist 0.08/17 anneal 0.00/87 later 0.00/0 coins 0.00/0 kitchen 0.00/0 trim 0.00/0 invest 0.00/31 looks 0.00/0 forgo 0.00/0 guards 0.00/0",
+  "22:47:40 herb10     1.674 -> 1.674 h 25 blocks 549"
  ]
 }
