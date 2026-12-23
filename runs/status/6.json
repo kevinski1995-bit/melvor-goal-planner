@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:57",
+ "time": "2026-12-23T22:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 3.5,
+ "load": 4.6,
+ "free": 3.3,
  "lp": true,
  "trade": [
-  "21:46:25 all99m_over 6097.58 -> 6095.75 h, 336 s | 3032.32 to 4650.67 h: 6097.58 -> 6097.58 h, free 1597.67, program 1576.12, 0 of 7 exchanges",
   "21:48:47 all70      276.14 -> 275.86 h, 141 s | 2.77 to 73.53 h: 276.14 -> 276.14 h, free 62.61, program 60.17, 0 of 7 exchanges",
   "21:49:23 rune99     136.35 -> 136.35 h, 36 s | 19.32 to 79.32 h: 136.35 -> 136.35 h, free 114.52, program 114.52, 0 of 0 exchanges",
   "21:50:57 all99      1625.49 -> 1625.48 h, 93 s | 40.49 to 539.59 h: 1625.49 -> 1625.49 h, free 439.90, program 441.32, 0 of 0 exchanges",
   "21:53:03 all60      142.37 -> 142.37 h, 126 s | 4.34 to 64.34 h: 142.37 -> 142.37 h, free 45.93, program 44.35, 0 of 7 exchanges",
-  "21:54:10 str90      101.52 -> 101.52 h, 66 s | 0.76 to 60.76 h: 101.52 -> 101.52 h, free 9.08, program 9.03, 0 of 7 exchanges"
+  "21:54:10 str90      101.52 -> 101.52 h, 66 s | 0.76 to 60.76 h: 101.52 -> 101.52 h, free 9.08, program 9.03, 0 of 7 exchanges",
+  "22:00:16 all99      1625.40 -> 1625.40 h, 366 s | 765.72 to 1261.06 h: 1625.40 -> 1625.40 h, free 305.67, program 303.27, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:49:47 dung_StrongholdOfMagic 27.475 -> 27.463 h 146 blocks 247",
   "21:52:11 dung_StrongholdOfDragons 331.190 -> 331.178 h 323 blocks 94 | stretch 0.01/36 trim 0.00/1 coins 0.00/0 kitchen 0.00/23 invest 0.00/18 guards 0.00/2 looks 0.00/28 hoist 0.00/17 forgo 0.00/11 later 0.00/0",
-  "21:55:24 dung_StrongholdOfTheGods 1095.682 -> 1088.782 h 793 blocks 20 mine70@9.6 1102.3 | forgo 4.85/15 stretch 1.93/18 trim 0.09/16 later 0.03/15 guards 0.01/12 looks 0.00/15 invest 0.00/16 hoist 0.00/20 kitchen 0.00/7"
+  "21:55:24 dung_StrongholdOfTheGods 1095.682 -> 1088.782 h 793 blocks 20 mine70@9.6 1102.3 | forgo 4.85/15 stretch 1.93/18 trim 0.09/16 later 0.03/15 guards 0.01/12 looks 0.00/15 invest 0.00/16 hoist 0.00/20 kitchen 0.00/7",
+  "22:02:44 all99      1625.496 -> 1625.395 h 1273 blocks 299 | stretch 0.08/161 trim 0.02/43 invest 0.01/233 forgo 0.00/24 later 0.00/76 hoist 0.00/198 looks 0.00/76"
  ]
 }
