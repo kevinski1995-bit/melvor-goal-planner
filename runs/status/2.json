@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:31",
+ "time": "2026-12-23T21:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 6.5,
+ "load": 4.8,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "21:11:59 all99      1638.66 -> 1638.29 h, 257 s | 0.00 to 1030.26 h: 1638.66 -> 1638.66 h, free 910.46, program 908.04, 0 of 0 exchanges",
-  "21:12:39 fire99m_over 799.76 -> 799.76 h, 40 s | 552.65 to 702.20 h: 799.76 -> 799.76 h, free 174.19, program 173.26, 0 of 7 exchanges",
-  "21:20:23 all99      1638.29 -> 1638.29 h, 464 s | 116.61 to 997.86 h: 1638.29 -> 1638.29 h, free 756.70, program 750.84, 0 of 3 exchanges",
   "21:22:12 all80      572.80 -> 572.80 h, 109 s | 171.68 to 327.56 h: 572.80 -> 572.80 h, free 120.67, program 120.73, 0 of 0 exchanges",
   "21:22:45 hp80       107.42 -> 107.42 h, 33 s | 17.50 to 77.50 h: 107.42 -> 107.42 h, free 2.26, program 2.26, 0 of 0 exchanges",
-  "21:30:13 all99m_over 6105.24 -> 6101.43 h, 447 s | 2136.89 to 3831.59 h: 6105.24 -> 6105.24 h, free 1254.12, program 1234.36, 0 of 7 exchanges"
+  "21:30:13 all99m_over 6105.24 -> 6101.43 h, 447 s | 2136.89 to 3831.59 h: 6105.24 -> 6105.24 h, free 1254.12, program 1234.36, 0 of 7 exchanges",
+  "21:32:32 all70      276.14 -> 276.14 h, 139 s | 35.43 to 102.61 h: 276.14 -> 276.14 h, free 62.23, program 61.91, 0 of 7 exchanges",
+  "21:32:36 pray99     331.44 -> 331.44 h, 4 s | 236.26 to 296.26 h: 331.44 -> 331.44 h, free 0.04, program 0.00, 0 of 0 exchanges",
+  "21:34:07 all99      1638.29 -> 1638.29 h, 90 s | 61.80 to 274.67 h: 1638.29 -> 1638.29 h, free 226.00, program 225.91, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:29:18 all99m_over 6118.242 -> 6101.426 h 2754 blocks 43 | later 19.99/79 stretch 3.10/77 looks 1.45/76 rungs 0.87/75 trim 0.72/55 forgo 0.46/50 kitchen 0.00/87 guards 0.00/79 hoist 0.00/76 coins 0.00/1 rotate 0.00/78 ",
-  "21:29:46 agi60      17.357 -> 17.357 h 24 blocks 476",
-  "21:30:27 agi70      35.056 -> 35.056 h 35 blocks 1162 near 37.3"
+  "21:30:27 agi70      35.056 -> 35.056 h 35 blocks 1162 near 37.3",
+  "21:33:00 agi80      63.694 -> 63.689 h 54 blocks 527 | anneal 0.01/31 looks 0.00/0 forgo 0.00/1 hoist 0.00/7 trim 0.00/0 coins 0.00/0 invest 0.00/92 guards 0.00/2 later 0.00/0 kitchen 0.00/0",
+  "21:35:38 agi90      125.509 -> 125.508 h 58 blocks 1486 astro40@0.8 125.5 | anneal 0.00/87 guards 0.00/1 hoist 0.00/1 looks 0.00/0 forgo 0.00/1 coins 0.00/0 kitchen 0.00/0 later 0.00/0 invest 0.00/46 trim 0.00/0"
  ]
 }
