@@ -15,9 +15,12 @@ const withOwn = (T, have) => {
 }
 /* Kills as something that a goal can ask for: 'kills:<monster>' is a thing that every kill leaves behind, whatever the fight is (alone, as a slayer task, in a dungeon). It takes no place in the bank and cannot be sold. The first state
    holds the kills so far, the goal the number wanted in the end: { items: [[T.items.indexOf('kills:melvorD:Cow'), 100]] }. withKills(T, ['melvorD:Cow', ...]) also has to be called before anything else uses the tables. Gives back
-   the monsters that no fight of the tables has */
+   the monsters that no fight of the tables has. 'melvorD:Golbin@melvorD:Bronze_2H_Sword': only the kills with that piece worn */
 const withKills = (T, ids) => {
   if (T.linked || T.reg) throw new Error('the tables are in use already'); const met = new Set(T.acts.filter(a => a.kind === 'combat' && T.mon[a.mon] && a.dung === undefined).map(a => a.mon)), un = []; for (const d of Object.values(T.dung)) for (const [m] of d.mons) met.add(m)
-  for (const id of new Set(ids)) { const m = T.mon[id]; if (!m || !met.has(id)) { un.push(id); continue } if (m.kill === undefined) { m.kill = T.items.length; T.items.push('kills:' + id); T.sell.push(0) } } return un
+  for (const id of new Set(ids)) {
+    const [mon, piece] = id.split('@'), m = T.mon[mon], i = piece ? T.items.indexOf(piece) : -1; if (!m || !met.has(mon) || piece && !T.eq.some(e => e.i === i)) { un.push(id); continue }
+    if (!piece) { if (m.kill === undefined) { m.kill = T.items.length; T.items.push('kills:' + id); T.sell.push(0) } } else if (!(m.killw ||= []).some(z => z[1] === i)) { m.killw.push([T.items.length, i]); (T.killw ||= {})[T.items.length] = i; T.items.push('kills:' + id); T.sell.push(0) }
+  } return un
 }
 module.exports = { withOwn, withKills }

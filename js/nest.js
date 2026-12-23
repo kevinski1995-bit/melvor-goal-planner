@@ -46,12 +46,21 @@ function nest(P, T, C, g, p, secs, log = 0, shelf = disk()) {
     const each = Math.max(0.3, left() / Math.max(1, Math.ceil(Math.log2(n)) + 1 - r) / L.length); for (const z of L) { z[0] = P.whole(z[0], each * 0.7, 0.85)[0]; const q = P.tighten(z[0]); if (P.score(q) < P.score(z[0])) z[0] = q; z[0] = P.anneal(z[0], each * 0.3, 0.01); if (L.length < 3) z[0] = P.hoist(z[0], each * 0.3) } L.sort((a, b) => P.score(a[0]) - P.score(b[0])); if (log) console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s`, L.map(z => `${z[1]} ${(z[0].T / 3600).toFixed(2)}`).join(', ')); if (L.length > 1) L.length = Math.ceil(L.length / 2); else if (left() < 1) break
   } return L[0]
 }
+/* the last resort when nothing is found from the start: behind a stored plan that gets far (all skills to 90, 99, ..), where every fight can be won that can be won at all. Long, but a plan. Then behind shorter ones of the same kind, as long as there is time */
+function rescue(P, T, C, g, secs, model, shelf = disk(), must = true) {
+  const t0 = Date.now(), have = new Set(shelf.names()); let best = null, n = 0; const go = h => {
+    if (h === g || !have.has(h) || !T.goals[h]) return false; const d = shelf.info(h); if (!d || Math.floor(d.model) !== Math.floor(model) || best && d.seconds > 0.95 * best.T) return false; const x = shelf.read(h).genes.map(z => C.from(z)), e = x.findIndex(y => y.k === 'do' && y.u[0] === 'goal'); if (e >= 0) x.length = e
+    const p = P.plan(x), due = P.due, left = secs - (Date.now() - t0) / 1000; if ((n++ && (best || !must)) && left < 1) return false; P.due = best || !must ? Date.now() + 1000 * left : 0; try { if (P.repair(p, best ? 0.98 * best.T : Infinity, 0, 3000, true)) { best = p; return true } return false } finally { P.due = due }      // (must: there is no plan at all, so the search for one may take as long as it needs)
+  }
+  for (const h of ['all90', 'dung_Into_the_Mist', 'all99', 'dung_Impending_Darkness']) if (go(h)) break
+  if (best) for (const h of ['all70', 'all50', 'all80', 'all60', 'all40']) go(h); return best
+}
 /* a plan for any goal in short time: a search from nothing, then with what the stored plans have for it, twice. g = name of the goal if it is a stored one */
 function quick(P, T, C, g, secs, log = 0, shelf = disk()) {
-  const t0 = Date.now(), left = () => secs - (Date.now() - t0) / 1000; let p = P.race(secs * 0.2, 400) || P.race(secs * 0.2, 2000); if (!p) return null
+  const t0 = Date.now(), left = () => secs - (Date.now() - t0) / 1000; let p = P.race(secs * 0.2, 400) || P.race(secs * 0.15, 2000); const all = shelf.info('all90'); if (!p || all && p.T > 1.2 * all.seconds) { const r = rescue(P, T, C, g, left() * 0.6, require('./core.js').modelOf(P.goal), shelf, !p); if (r && (!p || r.T < p.T)) p = r } if (!p) return null      // (a first plan that takes far longer than all skills to 90 is worth no more than none)
   for (const f of [0.6, 1]) { if (left() < 1) break; const [q, from] = nest(P, T, C, g, p, left() * f, log > 1 ? log : 0, shelf); if (log) console.log(`  ${((Date.now() - t0) / 1000).toFixed(0)} s ${(p.T / 3600).toFixed(2)} -> ${q ? (q.T / 3600).toFixed(2) + ' ' + from : '-'}`); if (q && P.score(q) < P.score(p)) p = q } return P.hoist(p, Math.max(0.1, left()))
 }
-module.exports = { nest, reach, starts, quick }
+module.exports = { nest, reach, starts, quick, rescue }
 
 if (require.main === module) {
   const fs = require('fs'), path = require('path'), { D, read } = disk(), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), [, , gs, secs, seed] = process.argv, out = process.env.OUT || D
