@@ -323,11 +323,24 @@ async function plan(m) {
       if (!best && T.shop.some(y => goal.items.length && y[0] === goal.items[0][0] && y[4].length > 1)) await split(); if (me !== run) return
       if (!best || !left.length && best.T > 0 && !whole) take(sure(P, m.goals, 90)); if (!best) await split(); if (me !== run) return; if (best && sent < Infinity) post('better')
     }
+    /* the last resort: behind a shipped plan that gets far, where every fight can be won that can be won at all. All of them for a short time first; one that ran out of time goes on from there in the next round */
+    if (!best) {
+      const open = new Map(); let on = true
+      for (let most = 20; !best && on && el() < 400; most *= 2) {
+        on = false
+        for (const k of ['dung_Impending_Darkness', 'all99', 'dung_Into_the_Mist', 'all90']) {
+          if (!seeds[k] || most > 20 && !open.has(k)) continue; send({ type: 'try', id: m.id, n: 1 }); await pause(); if (me !== run) return
+          const was = open.get(k), l = from(seeds[k]), e = l.findIndex(x => x.k === 'do' && x.u[0] === 'goal'); if (e >= 0) l.length = e; const p = was || P.plan(l); P.due = Date.now() + most * 1000
+          try { if (P.repair(p, Infinity, was ? Math.min(p.why.k, p.snap.length - 1) : 0, 3000, true)) { take(p); post('first'); break } if (Date.now() > P.due && p.why) { open.set(k, p); on = true } else { open.delete(k); P.why = p.why } } finally { P.due = 0 }
+        }
+      }
+      if (best) { await pause(); if (me !== run) return; take(neat(P, best)); best = P.forgo(best, 20).p; post('better') }
+    }
     if (!best) for (let n = 0; n < 6 && !best && el() < 400; n++) { await pause(); if (me !== run) return; P.temp = [4, 2, 8][n % 3]; const p = P.plan(); P.until = Date.now() + 60000; if (P.repair(p, Infinity, 0, 3000)) take(p); else P.why = p.why; P.temp = 4; P.until = 0 }
     if (!best && !grace && left < 60) return again(); if (!best) { const w = P.why || {}; return send({ type: 'fail', id: m.id, kind: w.kind || '?', what: w.kind === 'item' || w.kind === 'glove' ? T.items[w.what] : w.kind === 'xp' ? T.skills[w.what] : null }) }
     const big = best.genes.length > 80; if (sent === Infinity && (!torn || big)) post('first')
-    if (!big && m.budget > 15) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; const f = P.race(Math.min(12, m.budget * 0.2), 400), g = torn && f ? P.anneal(f, Math.min(12, m.budget * 0.25), 0.03) : f; take(g); post(sent === Infinity ? 'first' : 'better') }
-    if (m.budget > 15) { best = P.early(best, Math.min(big ? 20 : 8, m.budget * 0.2)); post('better') }
+    if (!big && m.budget > 15) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; const secs = Math.min(12, m.budget * 0.2); P.due = Date.now() + 1300 * secs + 500; let f; try { f = P.race(secs, 400) } finally { P.due = 0 } const g = torn && f ? P.anneal(f, Math.min(12, m.budget * 0.25), 0.03) : f; take(g); post(sent === Infinity ? 'first' : 'better') }
+    if (m.budget > 15) { best = P.forgo(P.early(best, Math.min(big ? 20 : 8, m.budget * 0.2)), m.budget * 0.1).p; post('better') }
     for (let c = 3; el() < m.budget && me === run; c = Math.min(8, c + 1)) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; best = P.anneal(best, Math.min(c, Math.max(1, m.budget - el())), 0.015); if (c % 2) best = P.early(best, Math.min(c, Math.max(0.1, m.budget - el())) / 2); post('better') }
     if (me === run) post('done')
     /* after that the search goes on without an end (m.on): a piece of work, then a rest, so that the machine stays free for the game. The next plan that is asked for ends it. Now and then it moves further away, short plans also get new starts. What was tried is remembered (P.remember). Without a better plan for a while it starts again somewhere else: a line of its own gets time to become better than the best plan, then the next one follows, each further away */
@@ -336,7 +349,7 @@ async function plan(m) {
       if (still && n % 2) {      // the other line
         if (!side) { far = far % 4 + 1; age = 0; side = !big && far % 2 ? P.race(4, 400) : P.away(best, 4 * far, 0.05 * far, 4) } else { side = P.anneal(side, 3, 0.03 * (1 - age / LONG) + 0.005); if (++age > LONG || age > LONG / 2 && P.score(side) > 1.2 * was) side = P.score(side) < was ? side : null }
         if (side && P.score(side) < was) { take(side); side = null }
-      } else if (!big && n % 5 === 0) take(P.race(4, 400)); else if (n % 5 === 2) best = P.early(best, 3); else best = P.anneal(best, 3, n % 4 ? 0.015 : 0.05)
+      } else if (!big && n % 5 === 0) take(P.race(4, 400)); else if (n % 5 === 2) best = P.early(best, 3); else if (n % 5 === 4) best = P.forgo(best, 3).p; else best = P.anneal(best, 3, n % 4 ? 0.015 : 0.05)
       if (P.score(best) < was * 0.9995) gain = Date.now(); post('better'); send({ type: 'on', id: m.id, elapsed: el(), idle: (Date.now() - gain) / 1000 })
       await new Promise(r => setTimeout(r, (Date.now() - t) * (1 / share - 1)))
     }
