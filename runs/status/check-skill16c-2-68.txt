@@ -1,0 +1,35 @@
+0 2026-12-23T17:13:40 machine 28
+AVG melee melee ratio 1.011 tri 1 redf 1 red 0.01 E undefined combat:melvorD:GiantCrab:Slash
+   pot {"name":"melvorF:Thick_Skin+melvorF:Burst_of_Strength|melvorF:Famished_Potion_II#fam=Occultist+Witch#use=Whetstone","pr":[0,1],"pot":45,"task":0,"fam":[1,5],"aur":-1,"cur":-1,"con":0,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeEvasion":10,"meleeMaxHit":10,"autoEatEfficiency":10,"foodPreservationChance":10,"evasion":10,"magicMaxHit":3,"magicAccuracyRating":3,"flatMagicDefenceBonus":100,"meleeAccuracyRating":5,"flat_":[["meleeEvasion",10],["meleeMaxHit",10],["autoEatEfficiency",10],["foodPreservationChance",10],["evasion",10],["magicMaxHit",3],["magicAccuracyRating",3],["flatMagicDefenceBonus",100],["meleeAccuracyRating",5]]},"em":{"evasion":-10},"ratio":0.6666666666666666,"reqs":[[0,21,276],[3,1,16],[3,8,6]],"smax":156,"each":2,"tm":null,"tem":null,"vs":{},"hit":[],"curse":null,"casts":[null,null,null],"items":[703,710,758]}
+   mods evasion 10/30 agi:melvorF:CargoNet,agi:melvorF:RopeJump,agi:melvorF:PipeClimb,agi:melvorF:GapJump,agi:melvorF:RooftopRun,agi:melvorF:TreeBalance
+melvorD:GiantCrab:Slash L 30  ev 4854.0/5050.0 | Iron_Shield_T_S,Mithril_Boots,Silver_Diamond_Ring,Iron_Scimitar,Magic_Enhancement_Superior,Whetstone | melvorF:Thick_Skin+melvorF:Burst_of_Strength|melvorF:Famished_Potion_II#fam=Occultist+Witch#use=Whetstone | 6 18
+AVG melee magic ratio 0.983 tri 1.1 redf 0.75 red 0.0375 E undefined combat:melvorF:WanderingBard:Stab
+AVG melee ranged ratio 1.006 tri 0.85 redf 1.25 red 0.075 E undefined combat:melvorD:Bandit:Block
+   USE melvorD:Bandit:Block  pot* 40/0 melvorF:Rock_Skin+melvorF:Mystic_Lore|melvorF:Famished_Potion_I#fam=Wolf+Unicorn iv 2200 kills 285 regen 5224 in 29119 att 1282.4075590274163 1280.8 hit 0.6020659882824545 0.5958775765146784 avg 38.153825995807125 L {"Attack":41,"Strength":42,"Defence":39,"Hitpoints":58,"Ranged":31,"Magic":37,"Prayer":35,"Slayer":39}
+   USE melvorD:RangedGolbin:Defensive  food 395/488 melvorF:Burst_of_Strength+melvorF:Mystic_Will#fam=GolbinThief+Wolf iv 3000 kills 440 regen 1083 in 1578 att 759.871751210968 759.8 hit 0.16810506566604128 0.1579362990260595 avg 13.15 L {"Attack":29,"Strength":27,"Defence":22,"Hitpoints":26,"Ranged":27,"Magic":21,"Prayer":19,"Slayer":18}
+accuracy     6 mean    0.0 % max 0.0 % 
+maxHit       6 mean    0.0 % max 0.0 % 
+minHit       6 mean    0.0 % max 0.0 % 
+interval     6 mean    0.0 % max 0.0 % 
+maxHP        6 mean    0.0 % max 0.0 % 
+evasion      6 mean   -0.6 % max 3.9 % 
+enemyAtt     6 mean    0.4 % max 1.7 % 
+enemyHit     5 mean    1.9 % max 6.4 % 
+resist       5 mean   11.9 % max 27.5 % 
+hit          6 mean    0.0 % max 0.0 % 
+kills        6 mean   -0.2 % max 1.5 % 
+kills pair    4 mean   -0.1 % max 1.5 % 
+summxp       4 mean   -0.4 % max 0.9 % 
+tablets      4 mean    0.2 % max 0.4 % 
+gp           6 mean   -1.4 % max 3.7 % 
+xp           6 mean   -0.1 % max 0.9 % 
+hpxp         6 mean   -0.1 % max 0.9 % 
+prayxp       4 mean    0.1 % max 0.9 % 
+marks       34 mean   -1.1 % max 8.5 % 
+pp           4 mean   -0.1 % max 0.6 % 
+use Whetstone    1 mean   -0.0 % max 0.0 % 
+potion       3 mean    0.3 % max 0.3 % only model: 2
+food         4 mean   -5.6 % max 19.0 % 
+ammo         2 mean   -0.0 % max 0.1 % 
+use Prayer_Scroll    1 mean    0.2 % max 0.2 % 
+runes        3 mean    0.0 % max 0.0 % 
