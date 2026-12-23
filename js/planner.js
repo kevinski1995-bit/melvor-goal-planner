@@ -46,7 +46,7 @@ class Planner extends Core {
   gearFor(st, a, ci, u, chg = st.items[this.T.charge] >= 1) {      // chg: there are charges for the crown
     if (!a.gear.length) return NOGEAR; u = this.aim(u); if (u[0] === 'mxp' || u[0] === 'pool') return this.gearFor_(st, a, ci, u, chg)
     let k = `${a.key}|${a.idx}|${ci}|${this.garb}${u[0]}${u[1]}|${a.m >= 0 ? this.level(st.mxp[a.m]) * 8 + this.poolStep(st, a.skill) : 0}|${a.kind === 'thieving' ? this.level(st.xp[a.skill]) : a.two ? this.level(st.mxp[a.two[1].m]) : a.turns ? a.turns.reduce((n, b) => n + (st.xp[b.skill] >= this.X(b.level) ? 1 : 0), 0) : a.bf >= 0 ? this.fire(st) : 0}${st.items[this.T.mist] >= 1 - 1e-9 ? '+' : ' '}${chg ? 'c' : ''}`, n = 0, b = 0; for (const g of a.gear) { if (st.items[g[0]] >= 1 - 1e-9 && g[3].every(q => this.has(st, q))) b |= 1 << n; if (++n === 30) { k += b + ','; n = b = 0 } } k += b + '|' + this.owned(st, a)
-    let z = this.gearC.get(k); if (!z) { if (this.gearC.size > 60000) this.gearC.clear(); this.gearC.set(k, z = this.gearFor_(st, a, ci, u, chg)) } return z
+    let z = this.gearC.get(k); if (!z) { if (this.gearC.size > 30000) this.gearC.clear(); this.gearC.set(k, z = this.gearFor_(st, a, ci, u, chg)) } return z
   }
   gearFor_(st, a, ci, u, chg) {
     const l = a.gear, sl = new Map(), gl = a.combos[ci].gl; for (const g of l) if (st.items[g[0]] >= 1 - 1e-9 && !(gl && g[1] === 'Gloves') && (g[4] ? chg : true) && g[3].every(q => this.has(st, q))) { if (!sl.has(g[1])) sl.set(g[1], []); sl.get(g[1]).push(g) }

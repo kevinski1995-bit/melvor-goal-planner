@@ -32,9 +32,9 @@ if (require.main === module) {
   if (g === 'loop') {
     const [i, n] = (a || '0/1').split('/').map(Number), secs = +b || 420, log = s => console.log(new Date().toISOString().slice(11, 19), s), load = f => { try { return JSON.parse(fs.readFileSync(path.join(D, f))) } catch { return null } }
     try { execFileSync('python3', ['-c', 'import highspy'], { stdio: 'ignore' }) } catch { log('python3 with highspy is missing'); process.exit(3) } try { fs.writeFileSync('/proc/self/oom_score_adj', '700') } catch { }      // if the memory runs out, this one goes first, not the search beside it
-    const T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), big = ['all99m', 'all99', 'all90', 'all99m_over', 'all99', 'all80', 'all99m', 'all99', 'all70', 'all99m_over', 'all90']; for (let r = i, z = 0; ; r++) {
+    const T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), big = ['all99m_over', 'all99', 'all90', 'all99', 'all80', 'all99', 'all99m_over', 'all70', 'all90', 'all99', 'all60']; for (let r = i, z = 0; ; r++) {
       const long = fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), load(f)]).filter(([h, d]) => T.goals[h] && d && d.seconds > 3e5 && !/^all/.test(h)).map(z => z[0]), h = r % 3 === 2 && long.length ? long[(i * 7 + z++ * n) % long.length] : big[(r + i * 3) % big.length], d = load(h + '.json'); if (!d) continue
-      const t = Date.now(), c = spawnSync('node', ['--max-old-space-size=5000', '--max-semi-space-size=64', __filename, h, String(secs), String((Date.now() % 1e6 | 0) + i)], { encoding: 'utf8', timeout: (secs + 900) * 1000, env: { ...process.env, LOG: '1' } }), e = load(h + '.json')
+      const t = Date.now(), c = spawnSync('node', ['--max-old-space-size=4000', '--max-semi-space-size=64', __filename, h, String(secs), String((Date.now() % 1e6 | 0) + i)], { encoding: 'utf8', timeout: (secs + 900) * 1000, env: { ...process.env, LOG: '1' } }), e = load(h + '.json')
       log(`${h.padEnd(10)} ${hrs(d.seconds)} -> ${hrs(e.seconds)} h, ${((Date.now() - t) / 1000).toFixed(0)} s | ${(c.stdout || '').trim().split('\n').slice(-1)[0].slice(0, 200)}${c.status ? ' FAIL ' + c.status + ' ' + (c.stderr || '').split('\n').filter(x => /Error|error/.test(x)).slice(0, 2).join(' ').slice(0, 300) : ''}`)
     }
   }

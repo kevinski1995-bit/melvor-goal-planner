@@ -1,5 +1,5 @@
 'use strict'
-/* Exchange of plans between two computers through two branches, without merges: node sync.js <other branch> [code]
+/* Exchange of plans between two computers through two branches, without merges: node sync.js <other branch> [code]      (workers: all the other computers)
    Takes every plan of the other branch that is better (same or newer model); with "code" also its js folder. Returns/prints {plans, code}. */
 const { execFileSync } = require('child_process'), fs = require('fs'), path = require('path'), zlib = require('zlib'), R = path.join(__dirname, '..'), D = path.join(R, 'runs', 'plans')
 const git = (...a) => execFileSync('git', a, { cwd: R, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true })
@@ -9,9 +9,9 @@ const blobs = shas => { const out = new Map(), l = [...new Set(shas)]; if (!l.le
 const files = (ref, dir) => git('ls-tree', '-r', ref, dir).split('\n').map(l => l.split('\t')).filter(z => z[1] && z[1].endsWith('.json')).map(([a, f]) => [f, a.split(' ')[2]])
 /* a lock left behind by a git that was cut off would stop every exchange; none of our calls takes 10 minutes */
 const unlock = () => { const f = path.join(R, '.git', 'index.lock'); try { if (Date.now() - fs.statSync(f).mtimeMs > 600000) fs.unlinkSync(f) } catch { } }
-const sync = (other, code) => {
+const sync = (other, code, fetched) => {
   unlock()
-  git('fetch', '-q', 'origin', other); const ref = 'origin/' + other, out = { plans: 0, code: false }; fs.mkdirSync(D, { recursive: true })
+  if (!fetched) git('fetch', '-q', 'origin', other); const ref = 'origin/' + other, out = { plans: 0, code: false }; fs.mkdirSync(D, { recursive: true })
   if (code) { const t = git('rev-parse', ref + ':js').trim(), m = path.join(R, '.git', 'js_tree'), old = fs.existsSync(m) ? fs.readFileSync(m, 'utf8') : ''; if (t !== old) { git('checkout', ref, '--', 'js'); unpack(); fs.writeFileSync(m, t); out.code = true } }
   const same = new Map(files('HEAD', 'runs/plans')), l = files(ref, 'runs/plans').filter(([f, sha]) => same.get(f) !== sha), B = blobs(l.map(z => z[1]))
   for (const [f, sha] of l) {
@@ -30,4 +30,7 @@ const bounds = other => {
 }
 const push = (branch, text) => { unlock(); const dirs = ['runs/plans', ...['runs/bounds', 'runs/status'].filter(d => fs.existsSync(path.join(R, d)))]; git('add', '-f', ...dirs); try { git('commit', '-qm', text, '--', ...dirs) } catch { return false } for (let n = 0; n < 3; n++) try { git('push', '-q', '-u', 'origin', branch); return true } catch { } return false }
 module.exports = { sync, push, unpack, bounds, git }
-if (require.main === module) for (const b of process.argv[2] === 'workers' ? git('ls-remote', '--heads', 'origin', 'cloud-w*', 'claude/project-thread-*').split('\n').filter(Boolean).map(l => l.split('refs/heads/')[1]) : [process.argv[2]]) try { console.log(new Date().toISOString().slice(11, 19), b, JSON.stringify(sync(b, process.argv[3] === 'code')), 'bounds', bounds(b)) } catch (e) { console.log(b, 'not readable', String(e.message).slice(0, 200)) }
+if (require.main === module) {
+  const many = process.argv[2] === 'workers'; if (many) { unlock(); git('fetch', '-q', '--prune', 'origin') }      // all branches at once: one by one took a minute
+  for (const b of many ? git('for-each-ref', '--format=%(refname:lstrip=3)', 'refs/remotes/origin').split('\n').filter(b => /^(cloud-w|claude\/project-thread-|pc-runs)/.test(b)) : [process.argv[2]]) try { console.log(new Date().toISOString().slice(11, 19), b, JSON.stringify(sync(b, process.argv[3] === 'code', many)), 'bounds', bounds(b)) } catch (e) { console.log(b, 'not readable', String(e.message).slice(0, 200)) }
+}

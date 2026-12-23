@@ -12,6 +12,8 @@ const share = (P, C, g, D, model) => {
     fs.writeFileSync(t, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), way: C.way(P, q), by: 'js', model, time: new Date().toISOString() })); for (let n = 0; ; n++) try { fs.renameSync(t, f); break } catch (e) { if (n > 20) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200) }; seen = when(); base = q.T; return true
   }
 }
+/* several processes work on the same plan (P.newest): each one begins at another place, so that they don't all find the same */
+const luck = P => P.newest ? 0.15 + 0.85 * P.rng.next() : 1
 /* blocks up to an amount of experience beyond level 99 become blocks up to what the masteries still need: then a change earlier in the plan (another mastery trained, a new upgrade) makes them shorter or longer as it should */
 /* Goals that only ask for levels: a block that trains a skill beyond what is still asked of it is there for something else: the experience that its tablets give in Summoning, money, or goods. That becomes its target, so that it gets shorter
    as soon as the same comes from elsewhere. (74 hours of thieving in "all skills 99" only used up tablets, and no tablets in other blocks could ever make them shorter) */
@@ -51,6 +53,24 @@ const spread = (P, p, secs, found = p => P.publish?.(p)) => {
     if (ok && P.score(q) < P.score(p) - 1e-3) { stat.ok++; stat[kind] = [(stat[kind] || [0, 0])[0] + 1, (stat[kind] || [0, 0])[1] + (p.T - q.T) / 3600]; p = q; last.delete(id); found(p) }
   }
   return { p, stat }
+}
+/* An action gives up to ten times as much mastery experience once its own mastery is high, and thieves are caught less often: the first levels are the slowest ones to train. So the surplus of the pool pays them, for the masteries that the plan
+   trains itself later on, in the order in which their blocks come, each up to some level (genes 'ord' with an amount). The masteries that only the pool pays get less then, so for some seconds others may be trained instead */
+const rungs = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) => {
+  const end = Date.now() + secs * 1000, T = P.T, R = P.rng, stat = { tried: 0, ok: 0, from: p.T }, dull = new Map(), S = [...new Set(P.goal.mxp.map(z => T.mskill[z[0]]))].filter(s => s !== P.AGI && P.cap[s] > 0)
+  while (Date.now() < end) {
+    if (P.newest) p = P.newest(p)
+    const D = new Map(S.map(s => [s, []])); p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || x.u[0] !== 'mxp') return; const s = T.mskill[x.u[1]], t = p.snap[k + 1][0] - p.snap[k][0], st = p.snap[k][1], L = P.level(st.mxp[x.u[1]]); if (D.has(s) && t > 300 && L < 92 && P.trains(P.act(x.a), x.u[1])) D.get(s).push({ k, m: x.u[1], L, t: t * (1 - P.X(L) / P.X(99)) / 4 }) })
+    const c = []; for (const [s, l] of D) { const full = p.snap.findIndex(z => z[1].pool[s] >= 0.95 * P.cap[s]); if (full < 0) continue; const o = l.filter(z => z.k > full); if (o.length) c.push([o.reduce((a, z) => a + z.t, 0) / (1 + (dull.get(s) || 0)), s, full, o]) } if (!c.length) break
+    let u = R.next() * c.reduce((a, z) => a + z[0], 0), b = c[0]; for (b of c) if ((u -= b[0]) < 0) break; const [, s, full, o] = b, X = R.of([50, 60, 70, 76, 80, 84, 88, 92]); let l = o.filter(z => z.L < X), i = full; dull.set(s, (dull.get(s) || 0) + 1); if (!l.length) continue
+    if (R.next() < 0.5) { const n = R.int(l.length), w = 1 + R.int(l.length - n); l = l.slice(n, n + w); if (R.next() < 0.5) i = full + R.int(l[0].k - full) } const one = [...new Map(l.map(z => [z.m, z])).values()], q = P.clone(p), more = []
+    if (R.next() < 0.5) {      // the cheapest ones of those that only the pool would pay, in front of the last blocks of the skill
+      const own = new Set(D.get(s).map(z => z.m)), A = p.snap[full][1], open = P.masteries(s).filter(z => !own.has(z.m) && A.mxp[z.m] < X99 - 1 && A.xp[s] >= z.need).slice(-6); let j = p.genes.length - 1; while (j > full && !(p.genes[j].k === 'do' && (p.genes[j].u[0] === 'pool' && p.genes[j].u[1] === s || p.genes[j].u[0] === 'mxp' && T.mskill[p.genes[j].u[1]] === s))) j--
+      for (let n = 1 + R.int(3); n > 0 && open.length; n--) { const [z] = open.splice(R.int(open.length), 1); let y = null; try { y = P.mast(z.m, 1) } catch { } if (y) { more.push(z.m); one.push({ m: z.m }); q.genes.splice(Math.max(i, l[l.length - 1].k + 1, j), 0, { ...y, u: ['mxp', z.m, X99] }) } }
+    } q.genes.splice(i, 0, ...one.reverse().map(z => ({ k: 'ord', m: z.m, x: P.X(X) + 1 })))
+    stat.tried++; const c0 = Date.now(); let ok = P.repair(q, S.length > 2 ? p.T : p.T * (1 + Math.min(0.02, 0.002 * one.length)), i, 80), r = q; const t1 = ok ? q.T : 0; if (ok && S.length < 3 && P.score(q) >= P.score(p) - 1e-3) { const beat = P.beat; P.beat = p.T; r = spread(P, q, Math.min(8, Math.max(1, (end - Date.now()) / 1000)), () => { }).p; P.beat = beat }
+    if (log) console.log('rungs', P.names[s], 'level', X, one.length, 'masteries', more.length ? 'with ' + more.map(m => T.mids[m].split(':')[1]).join('+') : '', ok ? ((t1 - p.T) / 3600).toFixed(2) + ' -> ' + ((r.T - p.T) / 3600).toFixed(2) + ' h' : q.why?.kind, Date.now() - c0, 'ms'); if (ok && P.score(r) < P.score(p) - 1) { stat.ok++; p = r; dull.delete(s); found(p) }
+  } return { p, stat }
 }
 /* upgrades that are missing or bought too late: what each one would save in the rest of the whole plan, measured on a sample of blocks (no block alone is long enough to pay for the dear ones) */
 const invest = (P, p, secs, found = p => P.publish?.(p)) => {
@@ -120,7 +140,7 @@ const trim = (P, p, secs, found = p => P.publish?.(p)) => {
     if (P.newest) p = P.newest(p)
     let b = null; p.genes.forEach((x, k) => {
       if (x.k !== 'do' || x.u[0] !== 'have' || done.has(id(x))) return; const i = x.u[1], t = p.snap[k + 1][0] - p.snap[k][0], q = p.snap[k + 1][1].items[i], q0 = p.snap[k][1].items[i]; if (t < 600 || !(q > q0)) return
-      let low = Infinity; for (let j = k + 1; j < p.snap.length; j++) low = Math.min(low, p.snap[j][1].items[i]); const f = Math.min(1, (low - (P.goal.keep?.[i] || (P.keep?.[i] > 0 ? 1 : 0))) / (q - q0)); if (f > 0.01 && (!b || f * t > b[0])) b = [f * t, k, x, q - f * (q - q0)]
+      let low = Infinity; for (let j = k + 1; j < p.snap.length; j++) low = Math.min(low, p.snap[j][1].items[i]); const f = Math.min(1, (low - (P.goal.keep?.[i] || (P.keep?.[i] > 0 ? 1 : 0))) / (q - q0)); if (!(f > 0.01)) return; const z = f * t * luck(P); if (!b || z > b[4]) b = [f * t, k, x, q - f * (q - q0), z]
     }); if (!b) break; const [w, k, x, q1] = b, y = { ...x, u: ['have', x.u[1], q1 * (1 + 1e-9)] }; done.add(id(x)); let q = null, ok = false, top = p.T; for (const f of w > 36000 ? [1, 0.6, 0.3] : [1]) { const v = P.clone(p); v.genes[k] = f < 1 ? { ...x, u: ['have', x.u[1], q1 + (p.snap[k + 1][1].items[x.u[1]] - q1) * (1 - f)] } : y; stat.tried++; const o = P.repair(v, top, k, w > 36000 ? 400 : 40); if (o || !q) q = v; if (o) { ok = true; top = v.T } }
     if (process.env.LOG) console.log('trim', k, x.a, T.items[x.u[1]], (w / 3600).toFixed(1), 'h too much', ok ? ((q.T - p.T) / 3600).toFixed(1) + ' h' : q.why?.kind); if (ok && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p) }
   }
@@ -207,7 +227,7 @@ const later = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) =
         let to = N; if (x.u[0] === 'have') { const i = x.u[1], q = f * (p.snap[k + 1][1].items[i] - st.items[i]); to = k + 1; while (to < N && p.snap[to + 1][1].items[i] >= q) to++ }
         const g = at.filter(z => z[0] > k + 1 && z[0] <= to).map(z => [f * D * (1 - v0 / val(z[1])), z[0]]), top = g.reduce((s, z) => Math.max(s, z[0]), 0); if (top < 120) continue; const near = g.find(z => z[0] > 0.6 * top), best = g.find(z => z[0] > 0.97 * top); out.push([near[0], x, f, p.genes[near[1]]]); if (best !== near) out.push([best[0], x, f, p.genes[best[1]]])
       }
-    }); return out.sort((a, b) => b[0] - a[0])
+    }); for (const z of out) z.push(z[0] * luck(P)); return out.sort((a, b) => b[4] - a[4])
   }
   let l = list(p), n = 0; while (Date.now() < end) {
     if (P.newest) { const q = P.newest(p); if (q !== p) { p = q; l = list(p); n = 0 } }
@@ -241,7 +261,7 @@ const coins = (P, p, secs, found = p => P.publish?.(p)) => {
   const seen = new Set(), key = x => x.a + '|' + (x.c || 0) + '|' + x.u      // fights in which prayer points cost nothing any more, because the bones come in bundles: with the prayers that are best then
   while (Date.now() < end) {
     const n = p.genes.length; let min = Infinity, b = null, t0 = 900; for (let k = n; k >= 0; k--) { min = Math.min(min, p.snap[k][1].items[C]); const x = p.genes[k]; if (!x || x.k !== 'do' || x.a === 'AGI' || P.act(x.a).kind !== 'combat' || !['xp', 'have', 'sec'].includes(x.u[0]) || seen.has(key(x))) continue; const s = p.snap[k][1], t = p.snap[k + 1][0] - p.snap[k][0]; if (t > t0 && [...P.packs.keys()].some(i => can(s, i) && 5 * cost(i) <= min)) { b = k; t0 = t } } if (b === null) break
-    const x = p.genes[b], s = p.snap[b][1]; seen.add(key(x)); P.estimate(s); P.cb = Math.min(P.cb, 1e-4); const a = P.act(x.a), a9 = x.u[0] === 'sec' ? P.fightsOf({ st: s, lvA: P.levels(s), eq: P.worn(s), acts: new Map(), kits: {}, extra: {} }, a).map(z => [a, z[1] / Math.max(1e-12, P.worth(a, z[0], x.u)), z[2], z[3]]) : P.src(s, x.u[0] === 'xp' ? 'xp' : 'item', x.u[1]), l = a9.filter(z => z[0].kind === 'combat' && z[2].every(q => P.has(s, q))).sort((y, z) => y[1] - z[1]).slice(0, 4)
+    const x = p.genes[b], s = p.snap[b][1]; seen.add(key(x)); P.estimate(s); P.cb = Math.min(P.cb, 1e-4); const a = P.act(x.a), a9 = x.u[0] === 'sec' ? P.fightsOf({ st: s, lvA: P.levels(s), eq: P.worn(s), acts: new Map(), kits: { melee: [[P.worn(s), P.worn(s).k, []]] }, extra: {} }, a).map(z => [a, z[1] / Math.max(1e-12, P.worth(a, z[0], x.u)), z[2], z[3]]) : P.src(s, x.u[0] === 'xp' ? 'xp' : 'item', x.u[1]), l = a9.filter(z => z[0].kind === 'combat' && z[2].every(q => P.has(s, q))).sort((y, z) => y[1] - z[1]).slice(0, 4)
     for (const z of l) { if (z[0].key === x.a && (z[3] || 0) === (x.c || 0) || Date.now() > end) continue; const q = P.clone(p); q.genes[b] = { ...P.do(z, x.u), ...(x.h ? { h: 1 } : {}) }; stat.tried++; if (P.repair(q, p.T, b, 60) && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p); break } }
   } return { p, stat }
 }
@@ -249,7 +269,7 @@ const coins = (P, p, secs, found = p => P.publish?.(p)) => {
 const spare = (P, p, secs, found, is, change) => {
   const end = Date.now() + secs * 1000, stat = { tried: 0, ok: 0, from: p.T }, seen = new Set(), key = x => x.a + '|' + (x.c || 0) + '|' + x.u
   while (Date.now() < end) {
-    let b = -1, t0 = 600; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || !is(P.act(x.a)) || seen.has(key(x))) return; const t = p.snap[k + 1][0] - p.snap[k][0]; if (t > t0) { t0 = t; b = k } }); if (b < 0) break
+    let b = -1, t0 = 0; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || !is(P.act(x.a)) || seen.has(key(x))) return; const t = p.snap[k + 1][0] - p.snap[k][0]; if (!(t > 600)) return; const z = t * luck(P); if (z > t0) { t0 = z; b = k } }); if (b < 0) break
     seen.add(key(p.genes[b])); const w = change(p, b); if (!w) continue; const q = P.clone(p); q.genes.splice(b, 1, ...w); stat.tried++; if (!P.repair(q, p.T * 1.01 + 600, b, 60)) continue
     const r = tighten(P, q); if (P.score(r) < P.score(p) - 1e-3) { stat.ok++; p = r; found(p) }
   } return { p, stat }
@@ -263,7 +283,7 @@ const looks = (P, p, secs, found = p => P.publish?.(p)) => {
       const b0 = P.rec(s, a, c, []), of = w => { P.garb = w; const g = P.gearFor(s, a, c, x.u); P.garb = 0; return g }, g0 = of(x.w || 0), i0 = g0.map(z => z[0]).join(), val = (g, w) => { P.garb = w; const v = P.fit(a, P.rec(s, a, c, g), x.u, b0); P.garb = 0; return v }
       for (const w of [0, 1, 2, 3]) { if (w === (x.w || 0) || w === 2 && !(x.u[0] === 'xp' && a.m >= 0)) continue; const n = name(x, w); if (seen.has(n)) continue; const g = of(w); if (g.map(z => z[0]).join() === i0) continue; const m = w === 2 ? 2 : 1, v0 = val(g0, m), v = val(g, m); let z = L.get(n); if (!z) L.set(n, z = [0, [], w]); z[1].push(k); if (v > 0) z[0] += t * (w === 2 ? 0.3 : 1) * (1 - v0 / v) }
     }
-    const l = [...L].sort((a, b) => b[1][0] - a[1][0]); if (!l.length) break; let better = false
+    for (const z of L.values()) z[3] = z[0] * luck(P); const l = [...L].sort((a, b) => b[1][3] - a[1][3]); if (!l.length) break; let better = false
     for (const [n, [d, ks, w]] of l) {
       if (Date.now() > end || better && P.rng.next() < 0.2) break; seen.add(n); const q = P.clone(p); let first = -1; for (const k of ks) { const { w: _, ...y } = q.genes[k] || {}; if (y.k !== 'do' || y !== y) continue; if (first < 0) first = k; q.genes[k] = w ? { ...y, w } : y }
       stat.tried++; if (!P.repair(q, p.T * 1.01 + 600, first, 60)) continue; const r = tighten(P, q); if (process.env.LOG) console.log(n, ks.length, 'blocks, hoped for', (d / 3600).toFixed(2), 'h, got', ((p.T - r.T) / 3600).toFixed(2)); if (P.score(r) < P.score(p) - 1e-3) { stat.ok++; p = r; found(p); better = true; break }
@@ -275,7 +295,7 @@ const forgo = (P, p, secs, found = p => P.publish?.(p)) => P.forgo(p, secs, foun
 const guards = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.hit > 0, (p, b) => P.guard(p, b))
 const kitchen = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.kind === 'cooking', (p, b) => { const w = P.aside(p, b), { sd, ...x } = p.genes[b]; return w && [...w.buy, w.sd ? { ...x, sd: w.sd } : x] })
 const SUP = P => P.sup_ ||= [...new Set([...P.T.acts, P.course].flatMap(a => a.kind === 'combat' || !a.combos ? [] : a.combos.flatMap(z => [...z.tabs.map(q => q[0]), ...z.cons.map(q => q[0]), ...(z.pot ? [z.pot[0]] : [])])))]
-module.exports = { shelves, aims, coins, guards, forgo, kitchen, looks, tighten, shift, later, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
+module.exports = { shelves, aims, coins, guards, forgo, kitchen, looks, tighten, shift, later, outfit, share, trim, rotate, steady, spread, rungs, invest, loosen, equip }
 if (require.main === module) {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))
