@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:15",
+ "time": "2026-12-23T21:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
+ "load": 4.3,
  "free": 4.7,
  "lp": true,
  "trade": [
-  "20:45:33 all99m_over 6145.05 -> 6145.04 h, 257 s | 2826.13 to 4763.46 h: 6145.04 -> 6145.04 h, free 1752.29, program 253884.17, 0 of 0 exchanges",
-  "20:51:42 dung_Impending_Darkness 3323.05 -> 3321.83 h, 368 s | 897.81 to 1819.56 h: 3321.83 -> 3321.83 h, free 733.61, program 571.19, 0 of 7 exchanges",
   "20:55:45 all90      958.66 -> 958.66 h, 242 s | 7.07 to 257.30 h: 958.66 -> 958.66 h, free 218.36, program 216.56, 0 of 7 exchanges",
   "21:00:03 all99      1661.41 -> 1661.41 h, 258 s | 0.00 to 252.67 h: 1661.41 -> 1661.41 h, free 217.16, program 209.34, 0 of 7 exchanges",
   "21:00:30 fish99m_over 439.59 -> 436.22 h, 26 s | 327.80 to 428.85 h: 439.59 -> 439.59 h, free 101.99, program 90.21, 0 of 7 exchanges",
-  "21:08:32 all99m_over 6132.72 -> 6115.57 h, 481 s | 4138.64 to 5712.60 h: 6132.72 -> 6130.77 h, free 1376.04, program 1259.17, 1 of 11 exchanges"
+  "21:08:32 all99m_over 6132.72 -> 6115.57 h, 481 s | 4138.64 to 5712.60 h: 6132.72 -> 6130.77 h, free 1376.04, program 1259.17, 1 of 11 exchanges",
+  "21:16:21 all99      1638.66 -> 1638.39 h, 468 s | 0.00 to 942.22 h: 1638.66 -> 1638.66 h, free 838.41, program 835.22, 0 of 7 exchanges",
+  "21:16:25 hp99       396.40 -> 396.40 h, 4 s | 221.63 to 341.42 h: 396.40 -> 396.40 h, free 0.27, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:08:38 summ20     2.137 -> 2.137 h 23 blocks 816",
-  "21:09:06 summ30     3.483 -> 3.483 h 39 blocks 622",
-  "21:09:49 summ40     6.114 -> 6.112 h 47 blocks 1433 fish40@2.5 7.0"
+  "21:18:57 summ50     11.744 -> 11.744 h 41 blocks 482",
+  "21:19:28 summ60     23.888 -> 23.888 h 63 blocks 353",
+  "21:20:12 summ70     42.195 -> 42.195 h 59 blocks 808 summ80 42.9"
  ]
 }
