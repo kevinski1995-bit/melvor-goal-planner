@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:44",
+ "time": "2026-12-23T22:49",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.7,
+ "load": 5,
+ "free": 6.9,
  "lp": true,
  "trade": [
-  "22:26:48 all70      275.55 -> 275.55 h, 68 s | 73.01 to 133.01 h: 275.55 -> 275.55 h, free 56.94, program 56.92, 0 of 0 exchanges",
-  "22:31:11 all90      945.89 -> 945.88 h, 262 s | 372.26 to 634.00 h: 945.89 -> 945.89 h, free 174.34, program 172.12, 0 of 7 exchanges",
-  "22:31:49 hp80       107.16 -> 107.16 h, 37 s | 19.49 to 79.49 h: 107.16 -> 107.16 h, free 2.26, program 2.26, 0 of 0 exchanges",
   "22:34:49 all60      142.27 -> 142.21 h, 180 s | 51.28 to 111.28 h: 142.27 -> 142.27 h, free 38.33, program 37.82, 0 of 7 exchanges",
   "22:42:34 all99m_over 6069.74 -> 6068.36 h, 464 s | 2904.94 to 4267.70 h: 6069.26 -> 6069.26 h, free 1311.18, program 1301.61, 0 of 7 exchanges",
-  "22:42:37 pray99     291.21 -> 291.21 h, 3 s | 182.88 to 242.88 h: 291.21 -> 291.21 h, free 0.50, program 0.00, 0 of 0 exchanges"
+  "22:42:37 pray99     291.21 -> 291.21 h, 3 s | 182.88 to 242.88 h: 291.21 -> 291.21 h, free 0.50, program 0.00, 0 of 0 exchanges",
+  "22:45:41 all90      945.45 -> 945.37 h, 183 s | 288.45 to 499.38 h: 945.45 -> 945.45 h, free 194.92, program 195.99, 0 of 0 exchanges",
+  "22:47:41 all99      1616.82 -> 1616.82 h, 120 s | 440.74 to 752.98 h: 1616.82 -> 1616.82 h, free 267.40, program 266.60, 0 of 0 exchanges",
+  "22:48:54 smith99    199.36 -> 189.51 h, 72 s | 118.18 to 181.78 h: 199.36 -> 189.51 h, free 79.94, program 53.93, 10 of 14 exchanges"
  ],
  "plans": [
-  "22:39:28 agi60      17.357 -> 17.357 h 24 blocks 330",
-  "22:40:09 agi70      35.056 -> 35.056 h 35 blocks 1503 near 35.8",
-  "22:42:44 agi80      63.654 -> 63.654 h 59 blocks 1735 | anneal 0.00/107 coins 0.00/0 hoist 0.00/8 later 0.00/0 invest 0.00/15 guards 0.00/3 kitchen 0.00/0 looks 0.00/0 forgo 0.00/2 trim 0.00/0"
+  "22:48:08 astro10    0.192 -> 0.192 h 1 blocks 62530 near 0.2",
+  "22:48:32 astro20    0.405 -> 0.405 h 2 blocks 54321",
+  "22:49:14 astro30    0.758 -> 0.758 h 3 blocks 40952 agi90 0.8"
  ]
 }
