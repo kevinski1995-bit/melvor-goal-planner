@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:11",
+ "time": "2026-12-23T20:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 6.2,
+ "load": 4.5,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "19:45:27 all99      1724.57 -> 1724.57 h, 239 s | 128.61 to 468.32 h: 1724.57 -> 1724.57 h, free 320.29, program 314.89, 0 of 7 exchanges",
   "19:53:04 all90      965.52 -> 963.24 h, 456 s | 249.90 to 836.21 h: 965.52 -> 965.52 h, free 360.26, program 359.07, 0 of 3 exchanges",
   "20:01:32 dung_Impending_Darkness 3563.56 -> 3505.51 h, 508 s | 369.53 to 1202.41 h: 3563.28 -> 3563.28 h, free 715.63, program 695.57, 0 of 2 exchanges",
   "20:03:27 all80      575.84 -> 575.84 h, 114 s | 330.49 to 416.91 h: 575.84 -> 575.84 h, free 54.14, program 53.79, 0 of 7 exchanges",
   "20:09:07 all99      1709.09 -> 1680.38 h, 339 s | 882.08 to 1212.85 h: 1709.09 -> 1709.09 h, free 246.96, program 246.17, 0 of 7 exchanges",
-  "20:09:22 fish99m_over 455.30 -> 455.30 h, 15 s | 204.22 to 288.89 h: 455.30 -> 455.30 h, free 98.09, program 97.91, 0 of 0 exchanges"
+  "20:09:22 fish99m_over 455.30 -> 455.30 h, 15 s | 204.22 to 288.89 h: 455.30 -> 455.30 h, free 98.09, program 97.91, 0 of 0 exchanges",
+  "20:13:28 all70      277.87 -> 277.87 h, 245 s | 0.00 to 119.80 h: 277.87 -> 277.87 h, free 117.30, program 114.48, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:04:02 craft70    14.818 -> 14.818 h 38 blocks 1044 gp1m@3.4 14.8",
-  "20:10:03 all99m     7010.672 -> 6850.221 h 2488 blocks 40 | rotate 109.53/76 trim 22.38/79 spread 14.16/78 coins 8.60/77 hoist 3.34/49 forgo 2.31/61 rungs 2.20/75 stretch 1.27/81 looks 0.01/80 kitchen 0.00/76 shift 0.00/",
-  "20:10:25 craft80    28.285 -> 28.277 h 37 blocks 351"
+  "20:12:59 craft90    55.570 -> 55.570 h 41 blocks 780 | kitchen 0.00/1 anneal 0.00/46 trim 0.00/0 hoist 0.00/2 forgo 0.00/1 coins 0.00/0 guards 0.00/2 invest 0.00/80 looks 0.00/0 later 0.00/3",
+  "20:13:40 rune10     0.167 -> 0.167 h 4 blocks 34550 dung_Bandit_Base@0.0 0.2",
+  "20:14:05 rune20     0.396 -> 0.396 h 10 blocks 19759"
  ]
 }
