@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:45",
+ "time": "2026-12-23T21:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 7.5,
+ "load": 5.3,
+ "free": 7.8,
  "lp": true,
  "trade": [
-  "21:36:23 all99      1638.21 -> 1638.00 h, 166 s | 123.28 to 408.38 h: 1638.20 -> 1638.20 h, free 253.60, program 251.39, 0 of 7 exchanges",
-  "21:38:26 all60      142.82 -> 142.80 h, 122 s | 39.32 to 99.32 h: 142.80 -> 142.80 h, free 43.90, program 43.61, 0 of 7 exchanges",
-  "21:39:11 pray99     331.44 -> 331.44 h, 45 s | 5.23 to 99.31 h: 331.44 -> 331.44 h, free 35.22, program 34.78, 0 of 7 exchanges",
   "21:41:29 all99      1637.82 -> 1637.77 h, 137 s | 218.07 to 741.55 h: 1637.82 -> 1637.82 h, free 481.51, program 480.71, 0 of 0 exchanges",
   "21:44:28 all90      951.02 -> 951.02 h, 179 s | 49.72 to 346.16 h: 951.02 -> 951.02 h, free 250.24, program 249.34, 0 of 7 exchanges",
-  "21:44:40 smith99    213.79 -> 213.79 h, 12 s | 49.26 to 109.92 h: 213.79 -> 213.79 h, free 86.48, program 86.48, 0 of 0 exchanges"
+  "21:44:40 smith99    213.79 -> 213.79 h, 12 s | 49.26 to 109.92 h: 213.79 -> 213.79 h, free 86.48, program 86.48, 0 of 0 exchanges",
+  "21:48:02 all80      571.89 -> 571.73 h, 202 s | 0.00 to 319.81 h: 571.73 -> 571.73 h, free 285.98, program 284.76, 0 of 7 exchanges",
+  "21:49:43 all99      1625.50 -> 1625.50 h, 100 s | 105.56 to 588.38 h: 1625.50 -> 1625.50 h, free 434.19, program 433.34, 0 of 0 exchanges",
+  "21:49:51 thiev99    228.30 -> 228.30 h, 8 s | 102.66 to 162.66 h: 228.30 -> 228.30 h, free 69.94, program 69.94, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:41:59 all99      1638.257 -> 1637.767 h 1275 blocks 190 | trim 0.24/24 stretch 0.22/154 invest 0.01/326 looks 0.01/76 forgo 0.01/31 guards 0.00/91 coins 0.00/48 kitchen 0.00/61",
-  "21:44:12 smith90    114.785 -> 114.751 h 105 blocks 357 | hoist 0.02/16 later 0.01/2 invest 0.00/77 trim 0.00/0 guards 0.00/4 coins 0.00/0 anneal 0.00/30 kitchen 0.00/0 forgo 0.00/4 looks 0.00/0",
-  "21:44:55 cook10     0.541 -> 0.541 h 6 blocks 5789 cook20 0.5"
+  "21:44:55 cook10     0.541 -> 0.541 h 6 blocks 5789 cook20 0.5",
+  "21:45:21 cook20     1.275 -> 1.275 h 8 blocks 1619",
+  "21:46:00 cook30     2.352 -> 2.351 h 16 blocks 3498 near 2.4"
  ]
 }
