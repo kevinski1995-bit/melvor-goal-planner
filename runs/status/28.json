@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:55",
+ "time": "2026-12-23T21:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 5.5,
+ "load": 4.4,
+ "free": 7.9,
  "lp": true,
  "trade": [
-  "20:21:02 all90      961.14 -> 961.14 h, 240 s | 333.70 to 503.69 h: 961.14 -> 961.14 h, free 171.47, program 172.20, 0 of 0 exchanges",
-  "20:27:34 all99      1675.66 -> 1675.66 h, 392 s | 103.04 to 627.13 h: 1675.66 -> 1675.66 h, free 476.12, program 469.11, 0 of 7 exchanges",
   "20:33:43 cook99m    670.34 -> 670.34 h, 368 s | 552.75 to 668.31 h: 670.34 -> 670.34 h, free 110.28, program 94.48, 0 of 7 exchanges",
   "20:41:15 all99      1675.66 -> 1661.41 h, 452 s | 116.18 to 1268.18 h: 1675.66 -> 1675.66 h, free 924.32, program 900.69, 0 of 1 exchanges",
   "20:45:33 all99m_over 6145.05 -> 6145.04 h, 257 s | 2826.13 to 4763.46 h: 6145.04 -> 6145.04 h, free 1752.29, program 253884.17, 0 of 0 exchanges",
-  "20:51:42 dung_Impending_Darkness 3323.05 -> 3321.83 h, 368 s | 897.81 to 1819.56 h: 3321.83 -> 3321.83 h, free 733.61, program 571.19, 0 of 7 exchanges"
+  "20:51:42 dung_Impending_Darkness 3323.05 -> 3321.83 h, 368 s | 897.81 to 1819.56 h: 3321.83 -> 3321.83 h, free 733.61, program 571.19, 0 of 7 exchanges",
+  "20:55:45 all90      958.66 -> 958.66 h, 242 s | 7.07 to 257.30 h: 958.66 -> 958.66 h, free 218.36, program 216.56, 0 of 7 exchanges",
+  "21:00:03 all99      1661.41 -> 1661.41 h, 258 s | 0.00 to 252.67 h: 1661.41 -> 1661.41 h, free 217.16, program 209.34, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:53:09 astro10    0.192 -> 0.192 h 1 blocks 56699",
-  "20:54:23 agi90      125.509 -> 125.509 h 59 blocks 1220 astro30@0.8 125.5 | invest 0.00/61 kitchen 0.00/0 later 0.00/0 guards 0.00/1 coins 0.00/0 hoist 0.00/8 trim 0.00/0 looks 0.00/0 anneal 0.00/65 forgo 0.00/1",
-  "20:54:48 astro20    0.405 -> 0.405 h 2 blocks 43678"
+  "20:55:54 astro40    1.443 -> 1.443 h 4 blocks 21384",
+  "20:56:32 astro50    2.887 -> 2.887 h 5 blocks 20747 near 2.9",
+  "20:59:36 all40      47.110 -> 47.066 h 235 blocks 1480"
  ]
 }
