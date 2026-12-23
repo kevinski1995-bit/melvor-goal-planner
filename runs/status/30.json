@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:41",
+ "time": "2026-12-23T21:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 7.5,
+ "load": 4.8,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "21:27:00 fish99m    437.70 -> 437.70 h, 13 s | 243.03 to 312.28 h: 437.70 -> 437.70 h, free 69.06, program 69.06, 0 of 0 exchanges",
-  "21:29:47 all99      1637.55 -> 1637.40 h, 167 s | 51.22 to 421.36 h: 1637.55 -> 1637.55 h, free 330.29, program 328.60, 0 of 7 exchanges",
   "21:34:29 all99m_over 6106.57 -> 6103.63 h, 282 s | 3786.23 to 4813.61 h: 6106.36 -> 6103.63 h, free 1011.60, program 1005.02, 3 of 14 exchanges",
   "21:34:52 hp90       230.05 -> 230.05 h, 22 s | 37.69 to 97.69 h: 230.05 -> 230.05 h, free 2.19, program 2.19, 0 of 0 exchanges",
   "21:37:50 all90      951.03 -> 951.03 h, 177 s | 279.56 to 423.32 h: 951.03 -> 951.03 h, free 142.15, program 141.11, 0 of 7 exchanges",
-  "21:41:33 all99      1637.02 -> 1637.01 h, 222 s | 634.82 to 890.69 h: 1637.02 -> 1637.02 h, free 237.33, program 232.65, 0 of 7 exchanges"
+  "21:41:33 all99      1637.02 -> 1637.01 h, 222 s | 634.82 to 890.69 h: 1637.02 -> 1637.02 h, free 237.33, program 232.65, 0 of 7 exchanges",
+  "21:42:07 range90    128.66 -> 128.66 h, 34 s | 21.72 to 81.72 h: 128.66 -> 128.66 h, free 9.53, program 9.51, 0 of 0 exchanges",
+  "21:46:32 all99m_over 6103.63 -> 6103.63 h, 264 s | 3133.99 to 5038.23 h: 6103.63 -> 6103.63 h, free 1900.06, program 1863.22, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:35:45 slay20     2.214 -> 2.214 h 19 blocks 414",
-  "21:36:33 pray20     4.853 -> 4.840 h 44 blocks 418 range10@0.0 4.8",
-  "21:37:05 slay30     4.722 -> 4.719 h 40 blocks 232"
+  "21:44:54 pray30     7.223 -> 7.223 h 49 blocks 249",
+  "21:45:41 slay40     9.482 -> 9.482 h 68 blocks 342 dung_Miolite_Caves 9.5",
+  "21:46:12 pray40     13.421 -> 13.340 h 75 blocks 208"
  ]
 }
