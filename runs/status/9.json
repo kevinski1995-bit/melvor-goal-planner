@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:12",
+ "time": "2026-12-23T19:22",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.3,
+ "load": 4.6,
+ "free": 3.3,
  "lp": true,
  "trade": [
-  "18:57:58 all99      1783.71 -> 1782.52 h, 398 s | 11.11 to 566.54 h: 1783.71 -> 1783.71 h, free 507.60, program 495.16, 0 of 7 exchanges",
   "18:59:04 all70      288.32 -> 288.29 h, 66 s | 94.76 to 154.76 h: 288.29 -> 288.29 h, free 58.18, program 58.18, 0 of 0 exchanges",
   "18:59:14 herb99m_over 1134.57 -> 1134.57 h, 9 s | 211.19 to 407.02 h: 1134.57 -> 1134.57 h, free 368.82, program 368.81, 0 of 0 exchanges",
   "19:01:14 all90      977.92 -> 977.92 h, 119 s | 14.70 to 177.28 h: 977.92 -> 977.92 h, free 184.94, program 184.28, 0 of 7 exchanges",
   "19:09:51 all99m     7211.69 -> 7171.66 h, 516 s | 603.13 to 1776.40 h: 7211.69 -> 7211.69 h, free 1175.17, program 1163.30, 0 of 7 exchanges",
-  "19:10:35 pray90     203.12 -> 203.12 h, 44 s | 22.27 to 86.02 h: 203.12 -> 203.12 h, free 5.03, program 4.95, 0 of 7 exchanges"
+  "19:10:35 pray90     203.12 -> 203.12 h, 44 s | 22.27 to 86.02 h: 203.12 -> 203.12 h, free 5.03, program 4.95, 0 of 7 exchanges",
+  "19:19:19 all99m_over 6385.48 -> 6383.73 h, 368 s | exchange of 10.8 h: program 1244.58 -> 1238.11 h; plan 6409.36 h, 25.63 h; 21 s"
  ],
  "plans": [
-  "19:10:46 all40      47.502 -> 47.470 h 223 blocks 562",
-  "19:11:33 str80      54.790 -> 54.761 h 138 blocks 429",
-  "19:12:48 all99m_over 6404.027 -> 6399.122 h 2492 blocks 52"
+  "19:18:11 fletch99m  1074.409 -> 1025.159 h 255 blocks 111 | spread 16.94/15 hoist 10.56/13 trim 7.94/8 invest 3.72/18 looks 3.58/28 later 2.61/13 stretch 2.30/18 shift 1.19/15 forgo 0.31/3 kitchen 0.00/1 coins 0.00/1 gua",
+  "19:20:21 craft99m   994.786 -> 966.409 h 294 blocks 195 | later 14.08/31 shift 11.29/16 hoist 2.01/16 stretch 0.36/19 forgo 0.24/2 spread 0.22/30 looks 0.07/2 trim 0.00/0 invest 0.00/17 coins 0.00/0 guards 0.00/0 kitchen",
+  "19:20:50 rune99m    763.344 -> 760.147 h 137 blocks 719 mine99m@33.6 765.3 | shift 2.66/43 forgo 0.33/1 stretch 0.18/19 later 0.03/7 spread 0.00/15 looks 0.00/15 guards 0.00/0 rotate 0.00/0 hoist 0.00/4 kitchen 0.00/0 tr"
  ]
 }
