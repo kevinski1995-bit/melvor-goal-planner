@@ -8,15 +8,15 @@ const [i, n] = (process.argv[2] || '0/1').split('/').map(Number), only = process
 for (const [z, f] of fs.readdirSync(D).filter(f => f.endsWith('.json')).sort().entries()) {
   if (z % n !== i || only && !only.has(f.slice(0, -5))) continue; const d = JSON.parse(fs.readFileSync(path.join(D, f))); if (!d.genes || !T.goals[d.goal]) continue
   const P = new Search(T, T.goals[d.goal], 1), p = P.plan(d.genes.map(x => C.from(x))), no = []; try { P.simulate(p) } catch (e) { console.log(d.goal, 'does not play:', e.kind || e.message); bad++; continue }
-  /* own books, from what each block has changed: A = there for other reasons, M = gathered or made for money, S = made for sale */
+  /* own books, from what each block has changed: A = there for other reasons, M = gathered or made for money, S = made for sale. What is left of M may be sold, too: it was gathered for money */
   const N = P.nI, M = new Float64Array(N), S = new Float64Array(N)
   p.genes.forEach((g, k) => {
     const a = p.snap[k][1].items, b = p.snap[k + 1][1].items, earn = g.k === 'do' && P.earns(g.u), money = earn || g.h === 1 || g.s === 1, sold = new Map(); for (const e of p.logs[k]) if (e[0] === 'sell') { sold.set(e[1], (sold.get(e[1]) || 0) + e[2]); sales++ } if (money) blocks++
     for (let j = 0; j < N; j++) {
       const s = sold.get(j) || 0, q = b[j] - a[j] + s, inf = P.enough[j] === Infinity, tol = 1e-3 + 1e-6 * a[j]; if (!q && !s) continue
-      if (s > 0) { const left = a[j] + Math.max(0, q) - s; if (inf && s > S[j] + (earn ? Math.max(0, q) : 0) + tol) no.push(`${k} sells ${s.toFixed(1)} ${T.items[j]}, made for sale ${S[j].toFixed(1)}`); if (!inf && s > S[j] + (earn ? Math.max(0, q) : 0) + tol && left < P.enough[j] - tol) no.push(`${k} sells ${s.toFixed(1)} ${T.items[j]}, ${left.toFixed(1)} of ${P.enough[j]} left`); if (left < P.keep[j] - tol && P.keep[j] < 1e17) no.push(`${k} sells the last ${T.items[j]}`) }
+      if (s > 0) { const left = a[j] + Math.max(0, q) - s; if (inf && s > S[j] + M[j] + (earn ? Math.max(0, q) : 0) + tol) no.push(`${k} sells ${s.toFixed(1)} ${T.items[j]}, made for sale ${S[j].toFixed(1)}, left of what was gathered for it ${M[j].toFixed(1)}`); if (!inf && s > S[j] + M[j] + (earn ? Math.max(0, q) : 0) + tol && left < P.enough[j] - tol) no.push(`${k} sells ${s.toFixed(1)} ${T.items[j]}, ${left.toFixed(1)} of ${P.enough[j]} left`); if (left < P.keep[j] - tol && P.keep[j] < 1e17) no.push(`${k} sells the last ${T.items[j]}`) }
       if (money && inf && q < 0 && -q > M[j] + S[j] + tol) no.push(`${k} ${JSON.stringify(C.to(g)).slice(0, 60)} takes ${(-q).toFixed(1)} ${T.items[j]}, ${(M[j] + S[j]).toFixed(1)} are for it`)
-      if (earn || g.s) S[j] += Math.max(0, q); else if (money) M[j] += Math.max(0, q); S[j] = Math.max(0, S[j] - s); if (q < 0 && money) { const m = Math.min(M[j], -q); M[j] -= m; S[j] = Math.max(0, S[j] + q + m) } S[j] = Math.min(S[j], b[j]); M[j] = Math.min(M[j], b[j] - S[j])
+      if (earn || g.s) S[j] += Math.max(0, q); else if (money) M[j] += Math.max(0, q); const m0 = Math.max(0, s - S[j]); S[j] = Math.max(0, S[j] - s); M[j] = Math.max(0, M[j] - m0); if (q < 0 && money) { const m = Math.min(M[j], -q); M[j] -= m; S[j] = Math.max(0, S[j] + q + m) } S[j] = Math.min(S[j], b[j]); M[j] = Math.min(M[j], b[j] - S[j])
     }
   }); if (no.length) { bad++; console.log(d.goal, no.length, no.slice(0, 3).join(' | ').slice(0, 300)) } else ok++
 }

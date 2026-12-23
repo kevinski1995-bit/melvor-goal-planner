@@ -24,7 +24,7 @@ const work = () => {
   })()
 }
 /* A comparison with the game that is shared out between the machines, before anything else: js/flags.json { "check": { "tag": "skill16", "parts": 72, "machines": [0, 1, ..], "game": 1, "cmds": [["js/skill_check.js", "$p/$n", "20", "", "177"], ..] } }.
-   Every part of every command runs on one machine, what it prints goes to runs/status/check-<tag>-<command>-<part>.txt and is pushed at once. The game's own files come from its web page, into /tmp only */
+   A command may begin with settings ("LAP=1"). Every part of every command runs on one machine, what it prints goes to runs/status/check-<tag>-<command>-<part>.txt and is pushed at once. The game's own files come from its web page, into /tmp only */
 const game = () => {
   const G = '/tmp/melvor_game', J = path.join(G, 'js'), l = fs.readFileSync(path.join(R, 'engine/combatsim/script_order.txt'), 'utf8').trim().split('\n'), W = 'https://melvoridle.com/assets/', want = [...l.map(f => [path.join(J, f), W + 'js/built/' + f]), ...['melvorDemo.json', 'melvorFull.json'].map(f => [path.join(G, f), W + 'data/' + f])].filter(z => !fs.existsSync(z[0])); fs.mkdirSync(J, { recursive: true })
   if (want.length) { fs.writeFileSync(G + '/list', want.map(([f, u]) => `url = "${u}"\noutput = "${f}"\n`).join('')); execFileSync('curl', ['-sSf', '--retry', '4', '--parallel', '--parallel-max', '6', '-K', G + '/list'], { timeout: 300000, stdio: 'ignore' }) } return G
@@ -33,7 +33,7 @@ const check = async () => {
   const c = flags().check, k = c ? c.machines.indexOf(i) : -1, d = path.join(R, 'runs/status'), out = (m, p) => path.join(d, `check-${c.tag}-${m}-${p}.txt`); if (k < 0) return; const todo = c.cmds.map((x, m) => [...Array(c.parts).keys()].filter(p => p % c.machines.length === k && !fs.existsSync(out(m, p))).map(p => [m, p])).filter(l => l.length); if (!todo.length) return
   const g = gen; stage = 'check'; log('check ' + c.tag); fs.mkdirSync(d, { recursive: true }); const env = c.game ? { MELVOR_GAME_DIR: game() } : {}
   for (const l of todo) {
-    await Promise.all([...Array(cores)].map(async () => { while (l.length && g === gen) { const [m, p] = l.shift(), t = `check-${c.tag}-${m}-${p}`, f = `/tmp/worker_${t}.log`; try { fs.unlinkSync(f) } catch { } const code = await run('node', c.cmds[m].map(x => x.replace('$p', p).replace('$n', c.parts)), t, env); if (g === gen) fs.writeFileSync(out(m, p), `${code} ${new Date().toISOString().slice(0, 19)} machine ${i}\n` + fs.readFileSync(f, 'utf8').slice(-20000)) } }))
+    await Promise.all([...Array(cores)].map(async () => { while (l.length && g === gen) { const [m, p] = l.shift(), t = `check-${c.tag}-${m}-${p}`, f = `/tmp/worker_${t}.log`; try { fs.unlinkSync(f) } catch { } const x = c.cmds[m].map(x => x.replace('$p', p).replace('$n', c.parts)), own = x.filter(z => /^[A-Z]+=/.test(z)), code = await run('node', x.slice(own.length), t, { ...env, ...Object.fromEntries(own.map(z => z.split('='))) }); if (g === gen) fs.writeFileSync(out(m, p), `${code} ${new Date().toISOString().slice(0, 19)} machine ${i}\n` + fs.readFileSync(f, 'utf8').slice(-20000)) } }))
     if (g !== gen) return; push(B, 'check ' + c.tag)
   }
 }
