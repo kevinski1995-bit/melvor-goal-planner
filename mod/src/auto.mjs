@@ -281,7 +281,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const s = `${c.eventProgress}|${c.activeEventAreas.size}`; if (s !== step) { step = s; fled = 0 }
     if (game.activeAction === c && c.isActive) {
       const m = c.enemy.monster; if (!m) return true; const x = of(m, c.areaProgress === c.eventDungeonLength - (c.atLastEventDungeon ? 2 : 1)), k = `${m.id}|${c.enemy.attackType}|${s}|${c.areaProgress}`; if (c.paused && !x) { c.stop(); return null }
-      if (x && dressed !== k) { dressed = k; wear(x) } else if (!(p.food.currentSlot.quantity > 0) || Date.now() - slow > 5000) food(b); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (c.paused) c.resumeDungeon(); return true
+      if (x && dressed !== k) { dressed = k; wear(x) } else if (!(p.food.currentSlot.quantity > 0) || Date.now() - slow > 5000) food(b); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (c.paused) { c.resumeDungeon(); guard() } return true
     }
     if (!free()) return false; if (!strong(b)) return null; const a = [...c.activeEventAreas.keys()].sort((x, y) => place(WAY, x.id.split(':').pop()) - place(WAY, y.id.split(':').pop()))[0]; if (!a) return false
     const x = b.sets.find((z) => a.monsters.some((m) => m.id === z.mon)); if (!x) return false; dressed = ''; mon = null; S.minFood = 0; wear(x); if (!c.selectedMonster) c.selectedMonster = a.monsters[0]; c.selectEventArea(a);      // (the game wants one to be set, although it picks another at random)
@@ -295,7 +295,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function keep(b, part) {
     const k = G.skill(b.skill); if (b.kind === 'combat') {
       const c = game.combat, p0 = pl(); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b); if (b.tasks) { hunt(b); const z = c.selectedMonster && same(b, c.selectedMonster); if (z) b = { ...b, ...z } }
-      if (c.paused) { const n = c.areaProgress - (c.selectedArea.monsters.length - 3), x = b.parts && b.parts.find((y) => y.phase === (n === 0 ? '1' : n === 1 ? '2' : 'end')); if (!x || dress(x)) c.resumeDungeon() }
+      if (c.paused) { const n = c.areaProgress - (c.selectedArea.monsters.length - 3), x = b.parts && b.parts.find((y) => y.phase === (n === 0 ? '1' : n === 1 ? '2' : 'end')); if (!x || dress(x)) { c.resumeDungeon(); guard() } }
       else if (!b.dungeon) { equip((b.gear || []).concat(stacks(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) { outfit(b); prayers(b.prayers) } if (!b.parts) stance(b)
       if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item, b) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
     } else { supply(b, part); equip((b.gear || []).concat(stacks(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
@@ -334,7 +334,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     guard(true); const m = threat(); for (let n = 0; n < 20 && m > 0 && p.hitpoints > 0 && p.hitpoints <= 2 * m && p.food.currentSlot.quantity > 0 && p.hitpoints + p.getFoodHealing(p.food.currentSlot.item) <= p.stats.maxHitpoints; n++) { const h = p.hitpoints; meal = true; try { p.eatFood(1, true) } finally { meal = false } if (p.hitpoints <= h) break }
   }
   function guard(now) {
-    if (meal || !on() || game.activeAction === game.combat && game.combat.paused) return; due = false; const p = pl(), m = threat();      // (a dungeon that waits: what is put on for the next enemy counts, not what was worn for the last one)
+    if (meal || !on() || game.activeAction === game.combat && (game.combat.paused || !game.combat.fightInProgress)) return; due = false; const p = pl(), m = threat();      // (no enemy yet: the last one is still known then. In a dungeon that waits, what is put on for the next enemy counts, not what was worn for the last one)
     if (!(m > 0) || p.hitpoints <= 0) return; if (!now && p.hitpoints <= m && patient(p)) { due = true; return }
     for (let n = 0; n < 60 && p.hitpoints <= m && p.hitpoints < p.stats.maxHitpoints; n++) { if (!(p.food.currentSlot.quantity > 0) && !fixed()) { const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan.blocks[S.plan.ptr] || {}); if (!(p.food.currentSlot.quantity > 0)) break }      // the next kind of food from the bank
       if (!(p.food.currentSlot.quantity > 0) && !(p.modifiers.autoSwapFoodUnlocked > 0 && game.settings.enableAutoSwapFood && p.food.slots.some((s) => s.quantity > 0))) break; const h = p.hitpoints; meal = true; try { p.eatFood(1, true) } finally { meal = false } if (p.hitpoints <= h) break }
@@ -345,7 +345,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   ctx.patch(Player, 'queueNextAction').before(() => { try { spare() } catch (e) { console.warn('[Goal Planner]', e) } })
   ctx.patch(Character, 'queueNextAction').after(function () { if (this === game.combat.enemy) try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
   const safe = (C, who) => ctx.patch(C, 'activeTick').replace(function (o, ...a) {
-    if (on()) { if (who === 'combat' && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (due && who === 'combat' && !(game.combat.enemy.timers.act.ticksLeft > 1)) try { guard(true) } catch { /* no enemy any more */ } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
+    if (on()) { if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (due && who === 'combat' && !(game.combat.enemy.timers.act.ticksLeft > 1)) try { guard(true) } catch { /* no enemy any more */ } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
   })
   safe(CombatManager, 'combat'); safe(Thieving, 'thieving')
 
