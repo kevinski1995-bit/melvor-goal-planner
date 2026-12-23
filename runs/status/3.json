@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:21",
+ "time": "2026-12-23T23:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.3,
+ "load": 4.2,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "22:58:35 str90      101.52 -> 101.52 h, 85 s | 9.38 to 69.38 h: 101.52 -> 101.52 h, free 3.67, program 3.57, 0 of 7 exchanges",
-  "23:00:21 all99      1616.35 -> 1616.35 h, 106 s | 187.90 to 638.81 h: 1616.35 -> 1616.35 h, free 406.93, program 406.62, 0 of 0 exchanges",
   "23:09:07 all99      1614.68 -> 1613.38 h, 455 s | 162.78 to 1136.42 h: 1614.68 -> 1614.68 h, free 840.74, program 837.95, 0 of 3 exchanges",
   "23:12:11 all90      943.20 -> 943.18 h, 183 s | 353.22 to 646.27 h: 943.20 -> 943.20 h, free 197.90, program 198.20, 0 of 0 exchanges",
   "23:14:15 dung_Infernal_Stronghold 150.00 -> 150.00 h, 123 s | 5.75 to 65.75 h: 150.00 -> 150.00 h, free 51.12, program 47.86, 0 of 7 exchanges",
-  "23:15:57 all80      558.99 -> 558.99 h, 101 s | 0.00 to 150.23 h: 558.99 -> 558.99 h, free 140.82, program 138.91, 0 of 7 exchanges"
+  "23:15:57 all80      558.99 -> 558.99 h, 101 s | 0.00 to 150.23 h: 558.99 -> 558.99 h, free 140.82, program 138.91, 0 of 7 exchanges",
+  "23:23:42 all99      1612.99 -> 1612.21 h, 465 s | 184.63 to 894.51 h: 1612.99 -> 1612.99 h, free 648.19, program 645.23, 0 of 6 exchanges",
+  "23:24:23 fletch90   95.36 -> 95.36 h, 41 s | 0.00 to 60.00 h: 95.36 -> 95.36 h, free 62.14, program 61.29, 0 of 7 exchanges"
  ],
  "plans": [
-  "23:20:46 craft40    2.033 -> 2.033 h 16 blocks 1962 near 2.0",
-  "23:21:06 all90      943.202 -> 943.166 h 961 blocks 106 | forgo 0.03/77 later 0.01/134 invest 0.00/158 stretch 0.00/76 looks 0.00/151 kitchen 0.00/71 hoist 0.00/134 trim 0.00/3 guards 0.00/7 coins 0.00/0",
-  "23:21:12 craft50    4.498 -> 4.498 h 17 blocks 1178"
+  "23:22:59 craft90    55.568 -> 55.300 h 47 blocks 1147 dung_Into_the_Mist@1.4 55.4",
+  "23:23:24 rune10     0.167 -> 0.167 h 4 blocks 42112",
+  "23:23:44 rune20     0.396 -> 0.396 h 10 blocks 17983"
  ]
 }
