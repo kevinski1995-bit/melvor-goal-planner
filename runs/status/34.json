@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T18:52",
+ "time": "2026-12-23T19:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 6.2,
- "free": 7.5,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "18:37:47 all99      1791.28 -> 1784.64 h, 378 s | 213.66 to 530.36 h: 1791.28 -> 1791.28 h, free 301.97, program 296.98, 0 of 7 exchanges",
-  "18:45:02 all90      977.92 -> 977.92 h, 435 s | 28.92 to 644.15 h: 977.92 -> 977.92 h, free 528.66, program 526.15, 0 of 7 exchanges",
-  "18:45:31 craft99    106.98 -> 106.98 h, 28 s | 27.86 to 87.86 h: 106.98 -> 106.98 h, free 64.24, program 64.63, 0 of 0 exchanges",
   "18:49:45 all99      1784.64 -> 1783.41 h, 254 s | 475.40 to 877.32 h: 1784.64 -> 1784.64 h, free 324.93, program 316.66, 0 of 7 exchanges",
   "18:52:08 all80      582.05 -> 582.05 h, 142 s | 257.63 to 396.74 h: 582.05 -> 582.05 h, free 83.18, program 83.19, 0 of 0 exchanges",
-  "18:52:12 str99      204.26 -> 204.26 h, 4 s | 38.21 to 98.83 h: 204.26 -> 204.26 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "18:52:12 str99      204.26 -> 204.26 h, 4 s | 38.21 to 98.83 h: 204.26 -> 204.26 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "18:56:38 all99      1783.41 -> 1783.10 h, 266 s | 489.68 to 874.21 h: 1783.41 -> 1783.41 h, free 318.49, program 315.91, 0 of 7 exchanges",
+  "18:58:40 all70      288.56 -> 288.56 h, 121 s | 21.06 to 81.06 h: 288.56 -> 288.56 h, free 55.99, program 53.74, 0 of 7 exchanges",
+  "18:59:36 herb99m_over 1137.79 -> 1137.79 h, 56 s | 628.03 to 987.20 h: 1137.79 -> 1137.79 h, free 485.89, program 439.90, 0 of 7 exchanges"
  ],
  "plans": [
-  "18:45:03 dung_StrongholdOfDragons 371.534 -> 371.475 h 337 blocks 38 fish70@7.5 376.0",
-  "18:48:29 dung_StrongholdOfTheGods 1146.074 -> 1133.077 h 823 blocks 13",
-  "18:48:45 all99m     7218.883 -> 7217.267 h 2501 blocks 27"
+  "19:01:13 fire99     142.705 -> 142.394 h 103 blocks 540",
+  "19:01:41 cook99     184.977 -> 184.291 h 117 blocks 469 near 207.1",
+  "19:02:30 fletch99   199.154 -> 197.899 h 133 blocks 441 dung_Infernal_Stronghold@0.6 198.3"
  ]
 }
