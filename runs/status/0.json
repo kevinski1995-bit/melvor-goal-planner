@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:28",
+ "time": "2026-12-23T20:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 4.8,
+ "load": 4.2,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "20:13:43 all99m_over 6210.36 -> 6196.85 h, 651 s | 550.26 to 4553.79 h: 6210.36 -> 6210.36 h, free 3208.54, program 2990.17, 0 of 0 exchanges",
   "20:16:50 all70      277.87 -> 277.71 h, 187 s | 9.42 to 95.22 h: 277.87 -> 277.87 h, free 83.93, program 83.30, 0 of 7 exchanges",
   "20:20:29 dung_Fire_God_Dungeon 373.74 -> 373.74 h, 218 s | 86.63 to 205.48 h: 373.74 -> 373.74 h, free 134.08, program 133.85, 0 of 0 exchanges",
   "20:22:32 all99      1675.74 -> 1675.74 h, 123 s | 73.27 to 563.71 h: 1675.74 -> 1675.74 h, free 428.54, program 427.65, 0 of 0 exchanges",
   "20:24:15 all60      144.57 -> 144.26 h, 102 s | 0.01 to 60.01 h: 144.57 -> 144.57 h, free 57.83, program 56.97, 0 of 7 exchanges",
-  "20:24:45 fish99m    440.35 -> 440.35 h, 29 s | 43.03 to 144.29 h: 440.35 -> 440.35 h, free 116.68, program 115.49, 0 of 7 exchanges"
+  "20:24:45 fish99m    440.35 -> 440.35 h, 29 s | 43.03 to 144.29 h: 440.35 -> 440.35 h, free 116.68, program 115.49, 0 of 7 exchanges",
+  "20:30:32 all99      1675.67 -> 1667.89 h, 346 s | 822.40 to 1180.46 h: 1675.67 -> 1667.89 h, free 296.62, program 295.41, 13 of 14 exchanges"
  ],
  "plans": [
-  "20:23:57 def60      18.639 -> 18.589 h 92 blocks 242",
   "20:24:58 def70      34.261 -> 34.248 h 111 blocks 189 near 37.3",
-  "20:27:32 def80      64.907 -> 64.870 h 136 blocks 281 | stretch 0.04/76 invest 0.00/39 later 0.00/0 kitchen 0.00/1 hoist 0.00/12 forgo 0.00/4 looks 0.00/3 coins 0.00/0 trim 0.00/0 guards 0.00/0"
+  "20:27:32 def80      64.907 -> 64.870 h 136 blocks 281 | stretch 0.04/76 invest 0.00/39 later 0.00/0 kitchen 0.00/1 hoist 0.00/12 forgo 0.00/4 looks 0.00/3 coins 0.00/0 trim 0.00/0 guards 0.00/0",
+  "20:32:19 all70      277.707 -> 277.592 h 534 blocks 722 | coins 0.07/64 trim 0.02/9 stretch 0.02/238 hoist 0.01/93 forgo 0.00/16 kitchen 0.00/15 invest 0.00/236 later 0.00/43 guards 0.00/21 looks 0.00/75"
  ]
 }
