@@ -93,7 +93,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const miss = Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6), p = seller(i); if (miss <= 0) return true
     if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); fetch(game.shop.getPurchaseCosts(p, n).getItemQuantityArray(), b); raise(gpOf(p, n), b); const got = buy(p, n); if (got && b.stock) S.gath[i.id] = (S.gath[i.id] || 0) + got * p.contains.items[0].quantity; return got > 0 }      // bought for a step for GP
     const u = upgradeOf(i); if (!u) return false; const n = Math.ceil(miss / u.upgradedQuantity); fetch(u.itemCosts.map((z) => ({ item: z.item, quantity: z.quantity * n })), b); raise(n * u.currencyCosts.filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
-    if (bank().getMaxUpgradeQuantity(u) < 1) return false; const q0 = qty(i); bank().upgradeItemOnClick(u, n); if (b.stock && qty(i) > q0) S.gath[i.id] = (S.gath[i.id] || 0) + qty(i) - q0; return true
+    if (bank().getMaxUpgradeQuantity(u) < 1) return false; const q0 = qty(i); bank().upgradeItemOnClick(u, n); if (G.packs().includes(i.id)) { if (qty(i) > q0) (S.packs ||= {})[i.id] = (S.packs[i.id] || 0) + qty(i) - q0 } else if (b.stock && qty(i) > q0) S.gath[i.id] = (S.gath[i.id] || 0) + qty(i) - q0; return true      // chests that the plan counts as opened
   }
   /* materials that come from the shop, for the rest of the block */
   function supply(b, part) {

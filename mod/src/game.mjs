@@ -43,7 +43,7 @@ export function upgrade(key) {
   const m = /^(.+):([su])(\d+):(\d+)$/.exec(rest), o = m && game.astrology.actions.getObjectByID(m[1]), l = o && (m[2] === 's' ? o.standardModifiers : o.uniqueModifiers), mod = l && l[+m[3]]
   return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Astrology', obj: o, kind: k, star: m ? m[2] : '', n: m ? +m[3] + 1 : 0, rank: m ? +m[4] : 0, mod }
 }
-export const foods = () => meta.food, bones = () => meta.bones, chests = () => meta.chests, keeps = (id) => keep.has(id)
+export const foods = () => meta.food, bones = () => meta.bones, chests = () => meta.chests, packs = () => meta.packs || [], keeps = (id) => keep.has(id)
 export function owned(key) {
   const u = upgrade(key); if (!u.obj) return false
   if (u.kind === 'shop') return game.shop.getPurchaseCount(u.obj) > 0
@@ -74,7 +74,7 @@ export function stock() {
   m.set('currency:SlayerCoins', game.slayerCoins.amount)
   for (const o of runs()) { const n = clears(o.id); if (n) m.set('cleared:' + o.id, n) }
   for (const id of meta.items) {
-    if (id.startsWith('pack:')) { if (S.packs && S.packs[id]) m.set(id, S.packs[id]); continue } const p = bought(id); if (p && game.shop.getPurchaseCount(p) > 0) m.set(id, 1)      // the game does not count purchases that only bring items: the book of the mod does
+    if (id.startsWith('pack:') || packs().includes(id)) { if (S.packs && S.packs[id]) m.set(id, S.packs[id]); else m.delete(id); continue } const p = bought(id); if (p && game.shop.getPurchaseCount(p) > 0) m.set(id, 1)      // the game does not count purchases that only bring items: the book of the mod does
     if (id.startsWith('pet:')) { const x = pet(id); if (x && game.petManager.isPetUnlocked(x)) m.set(id, 1) }
   }
   for (const [, z] of game.cooking.stockpileItems) add(z.item, z.quantity)      // cooked on the side, not collected yet
@@ -208,3 +208,13 @@ export function look(b) {
 /* herbs of a potion: they come from Farming, which the planner leaves out */
 export function herbs(b) { if (b.skill !== 'melvorD:Herblore' || b.k !== 'do') return []; const a = action(b.skill, b.act); if (!a || !a.itemCosts) return []; const got = new Set((b.needs || []).map((n) => n[0])); return a.itemCosts.filter((c) => !got.has(c.item.id) && c.item.id.endsWith('_Herb')).map((c) => [c.item.id, Math.ceil(c.quantity * b.n)]) }
 export function open(page) { const p = game.pages.getObjectByID(page); if (p) changePage(p) }
+
+/* where something comes from that no step of the planner can bring */
+export function origin(kind, id) {
+  if (kind === 'skill' || id === 'skill:melvorD:Township') return /Farming/.test(id) ? 'farm' : /Township/.test(id) ? 'town' : /^melvor(D|F|Base):/.test(id) ? 'demo' : 'expansion'
+  if (kind !== 'item') return 'none'; const it = item(id); if (!it) return /^melvor(TotH|AoD|ItA):/.test(id) ? 'expansion' : 'none'
+  const T = game.township, has = (l) => [...l || []].some((z) => (z.item || z) === it), f = game.farming
+  if (f && f.actions.allObjects.some((a) => a.product === it || a.seedCost && a.seedCost.item === it)) return 'farm'
+  if (T && ([...(T.itemConversions && T.itemConversions.fromTownship || new Map()).values()].some(has) || T.tasks && T.tasks.tasks.allObjects.some((x) => has(x.rewards.items))) || game.shop.purchases.allObjects.some((p) => /Township/.test(p.category.id) && has(p.contains.items))) return 'town'
+  if (it.golbinRaidExclusive) return 'raid'; return /^Events/.test(it.category) || /Birthday|Party|Christmas/.test(id) ? 'event' : 'none'
+}

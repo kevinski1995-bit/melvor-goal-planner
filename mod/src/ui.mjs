@@ -19,6 +19,11 @@ export function createUI({ S, G, X, act, showBar }) {
     } return ['', '?']
   }
   const upName = (u) => u.kind === 'astro' ? `${u.name}: ${u.star === 'u' ? t('unique') : t('star')} ${u.n}, ${t('rank')} ${u.rank}` : u.name
+  /* why a goal is out of reach: what is missing for what, and where the last thing comes from in this game */
+  const never = (l) => {
+    const nm = ([k, id]) => k === 'item' ? id === 'skill:melvorD:Township' ? 'Township' : itemName(id) : k === 'skill' ? G.skill(id).name : k === 'own' ? upName(G.upgrade(id)) : k === 'mastery' ? `Mastery (${id.split(':')[1].replace(/_/g, ' ')})` : id.split(':').pop().replace(/_/g, ' '), end = l[l.length - 1], o = G.origin(...end)
+    return h('span', '', l.slice(1).map((x, n) => t('needs', { x: nm(l[n]), y: nm(x) })).join(' '), l.length > 1 ? ' ' : '', t(`n_${o}`, { x: nm(end) }))
+  }
   const verb = (b, l) => b.k === 'buy' ? (l.up ? { shop: t('buy'), agi: t('build'), pillar: t('build'), astro: t('buy') }[l.up.kind] : t('buy')) : b.kind === 'course' ? '' : b.kind === 'combat' ? t(b.dungeon ? 'dungeon' : 'fight') : l.skill
   const name = (b, l) => b.k !== 'buy' ? (b.kind === 'course' ? t('course') : l.name) : b.slots ? t('slots', { n: num(b.qty) }) : b.raze !== undefined ? t('raze', { n: b.raze + 1 }) : b.own ? upName(l.up) + (b.own.length > 1 ? ` (+${b.own.length - 1})` : '') : b.charges ? `${l.name} (${num(b.qty)} ${t('charges')})` : `${num(Math.ceil(b.qty))}× ${l.name}`
   const label = (b, l) => { const v = verb(b, l), n = name(b, l); return b.k === 'buy' ? `${n}` : v && v !== n ? `${v}: ${n}` : n }
@@ -85,7 +90,7 @@ export function createUI({ S, G, X, act, showBar }) {
     const p = S.meta && S.plan, i = S.info, l = []; if (S.state === 'work') l.push(h('span', 'spinner-border spinner-border-sm text-info mr-2'), p ? t('calcMore', { x: dur(i.elapsed || 0), y: dur(S.budget || 0) }) : t('calcFirst') + (i.tries > 1 ? ` (${i.tries})` : ''))
     else if (S.state === 'ready' && p) l.push(i.on ? t('calcOn', { x: dur(Math.max(1, (Date.now() - S.better) / 1000)) }) : t('calcDone'), '. ', t('noProof')); if (p && S.first > p.seconds * 1.005 && !S.done) l.push(` ${t('better', { x: dur(S.first - p.seconds) })}.`)
     if (S.state === 'reached') l.push(h('div', 'gp-box gp-good', img(G.pic('assets/media/main/completion_log.png'), 'gp-i-l'), h('div', '', h('b', '', t('reached')), h('div', '', t('reachedText')))))
-    if (S.state === 'fail') l.push(h('div', 'gp-box gp-bad', h('b', '', t('fail')), h('div', '', i.kind === 'unknown' ? t('unknown', { x: i.what }) : i.what && i.kind === 'item' ? t('failItem', { x: itemName(i.what) }) : t('failOther'))))
+    if (S.state === 'fail') l.push(h('div', 'gp-box gp-bad', h('b', '', t('fail')), h('div', '', i.kind === 'never' ? never(i.chain) : i.kind === 'unknown' ? t('unknown', { x: i.what }) : i.what && i.kind === 'item' ? t('failItem', { x: itemName(i.what) }) : t('failOther'))))
     E.status.replaceChildren(...l)
   }
   const left = (p, part) => { const b = p.blocks[p.ptr]; return b ? p.seconds - b.t - b.dt * part : 0 }
