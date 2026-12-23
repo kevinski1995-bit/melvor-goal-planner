@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:01",
+ "time": "2026-12-23T20:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 8.2,
+ "load": 5.9,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "19:44:16 all80      577.84 -> 577.84 h, 149 s | 14.18 to 185.09 h: 577.84 -> 577.84 h, free 155.33, program 154.63, 0 of 7 exchanges",
-  "19:45:01 att90      113.45 -> 113.45 h, 45 s | 8.77 to 68.77 h: 113.45 -> 113.45 h, free 1.19, program 1.19, 0 of 0 exchanges",
-  "19:53:27 all99m_over 6264.69 -> 6251.59 h, 505 s | 0.00 to 1762.51 h: 6262.78 -> 6262.78 h, free 1667.86, program 1627.70, 0 of 6 exchanges",
   "19:54:59 all70      278.48 -> 278.48 h, 92 s | 50.67 to 139.66 h: 278.48 -> 278.48 h, free 83.72, program 83.49, 0 of 0 exchanges",
   "19:55:03 def99      244.07 -> 244.07 h, 3 s | 70.96 to 130.96 h: 244.07 -> 244.07 h, free 0.32, program 0.00, 0 of 0 exchanges",
-  "20:01:23 all99      1717.60 -> 1717.60 h, 380 s | 32.27 to 909.12 h: 1717.60 -> 1717.60 h, free 787.13, program 785.94, 0 of 0 exchanges"
+  "20:01:23 all99      1717.60 -> 1717.60 h, 380 s | 32.27 to 909.12 h: 1717.60 -> 1717.60 h, free 787.13, program 785.94, 0 of 0 exchanges",
+  "20:03:12 all60      145.24 -> 145.02 h, 108 s | 16.58 to 76.58 h: 145.24 -> 145.24 h, free 50.25, program 49.92, 0 of 7 exchanges",
+  "20:03:31 fire99     140.74 -> 140.74 h, 19 s | 35.92 to 95.92 h: 140.74 -> 140.74 h, free 101.23, program 101.23, 0 of 0 exchanges",
+  "20:05:34 all99      1709.09 -> 1709.09 h, 122 s | 385.61 to 635.48 h: 1709.09 -> 1709.09 h, free 212.07, program 211.86, 0 of 0 exchanges"
  ],
  "plans": [
-  "19:58:52 hp50       15.083 -> 15.083 h 87 blocks 143 near 15.1",
-  "19:59:21 hp60       27.786 -> 27.774 h 97 blocks 114",
-  "20:01:27 hp70       58.557 -> 58.549 h 101 blocks 144 fish50@0.7 58.7 | stretch 0.01/59 guards 0.00/0 coins 0.00/0 trim 0.00/0 invest 0.00/50 hoist 0.00/14 later 0.00/0 kitchen 0.00/0 forgo 0.00/5 looks 0.00/3"
+  "20:05:52 range20    0.999 -> 0.999 h 16 blocks 619",
+  "20:06:07 range10    0.358 -> 0.359 h 9 blocks 1771 dung_Bandit_Base@0.0 0.4",
+  "20:06:33 range30    2.448 -> 2.448 h 25 blocks 1042 near 2.5"
  ]
 }
