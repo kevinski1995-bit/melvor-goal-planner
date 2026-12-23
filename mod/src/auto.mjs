@@ -334,7 +334,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     guard(true); const m = threat(); for (let n = 0; n < 20 && m > 0 && p.hitpoints > 0 && p.hitpoints <= 2 * m && p.food.currentSlot.quantity > 0 && p.hitpoints + p.getFoodHealing(p.food.currentSlot.item) <= p.stats.maxHitpoints; n++) { const h = p.hitpoints; meal = true; try { p.eatFood(1, true) } finally { meal = false } if (p.hitpoints <= h) break }
   }
   function guard(now) {
-    if (meal || !on()) return; due = false; const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0) return; if (!now && p.hitpoints <= m && patient(p)) { due = true; return }
+    if (meal || !on() || game.activeAction === game.combat && game.combat.paused) return; due = false; const p = pl(), m = threat();      // (a dungeon that waits: what is put on for the next enemy counts, not what was worn for the last one)
+    if (!(m > 0) || p.hitpoints <= 0) return; if (!now && p.hitpoints <= m && patient(p)) { due = true; return }
     for (let n = 0; n < 60 && p.hitpoints <= m && p.hitpoints < p.stats.maxHitpoints; n++) { if (!(p.food.currentSlot.quantity > 0) && !fixed()) { const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan.blocks[S.plan.ptr] || {}); if (!(p.food.currentSlot.quantity > 0)) break }      // the next kind of food from the bank
       if (!(p.food.currentSlot.quantity > 0) && !(p.modifiers.autoSwapFoodUnlocked > 0 && game.settings.enableAutoSwapFood && p.food.slots.some((s) => s.quantity > 0))) break; const h = p.hitpoints; meal = true; try { p.eatFood(1, true) } finally { meal = false } if (p.hitpoints <= h) break }
     if (p.hitpoints <= m) flee = true
