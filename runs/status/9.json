@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:28",
+ "time": "2026-12-23T21:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
+ "load": 4.7,
  "free": 5,
  "lp": true,
  "trade": [
-  "21:00:46 all90      958.66 -> 957.23 h, 179 s | 23.95 to 179.84 h: 958.66 -> 958.66 h, free 170.40, program 169.25, 0 of 7 exchanges",
-  "21:06:28 all99      1657.84 -> 1657.84 h, 342 s | 765.42 to 1169.45 h: 1657.84 -> 1657.84 h, free 320.42, program 318.45, 0 of 7 exchanges",
-  "21:07:35 agi99m_over 942.78 -> 942.78 h, 66 s | 14.73 to 276.02 h: 942.78 -> 942.78 h, free 29.56, program 29.00, 0 of 7 exchanges",
   "21:15:34 all99m_over 6132.72 -> 6106.57 h, 478 s | 3456.82 to 6089.90 h: 6132.72 -> 6132.72 h, free 2355.85, program 2111.18, 0 of 1 exchanges",
   "21:23:25 all99      1638.57 -> 1638.57 h, 471 s | 480.43 to 1189.13 h: 1638.57 -> 1638.57 h, free 579.83, program 576.14, 0 of 4 exchanges",
-  "21:24:02 craft99    106.22 -> 106.22 h, 36 s | 0.75 to 60.75 h: 106.22 -> 106.22 h, free 90.38, program 91.05, 0 of 0 exchanges"
+  "21:24:02 craft99    106.22 -> 106.22 h, 36 s | 0.75 to 60.75 h: 106.22 -> 106.22 h, free 90.38, program 91.05, 0 of 0 exchanges",
+  "21:29:11 all99      1638.57 -> 1638.55 h, 308 s | 364.87 to 874.54 h: 1638.57 -> 1638.57 h, free 470.00, program 467.78, 0 of 7 exchanges",
+  "21:29:49 all80      572.80 -> 572.80 h, 38 s | 43.72 to 195.22 h: 572.80 -> 572.80 h, free 150.32, program 150.53, 0 of 0 exchanges",
+  "21:32:28 dung_Into_the_Mist 995.57 -> 995.57 h, 158 s | 31.67 to 301.65 h: 995.57 -> 995.57 h, free 152.02, program 141.79, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:25:58 def50      9.149 -> 9.095 h 35 blocks 418 near 10.8",
   "21:26:33 def60      18.589 -> 18.591 h 90 blocks 200",
-  "21:27:43 def70      34.232 -> 34.210 h 111 blocks 139 fish40@0.5 34.6"
+  "21:27:43 def70      34.232 -> 34.210 h 111 blocks 139 fish40@0.5 34.6",
+  "21:32:28 all99m     6634.944 -> 6630.831 h 2628 blocks 11 | spread 13.06/77 stretch 2.65/78 forgo 1.11/75 rungs 0.35/76 hoist 0.00/78 guards 0.00/75 invest 0.00/78 kitchen 0.00/84 shift 0.00/86 coins 0.00/75 later 0.00/2"
  ]
 }
