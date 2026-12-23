@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:49",
+ "time": "2026-12-23T23:54",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 8.4,
+ "load": 4.5,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "23:27:56 cook99     182.94 -> 182.94 h, 17 s | 0.00 to 60.00 h: 182.94 -> 182.94 h, free 68.85, program 68.80, 0 of 0 exchanges",
-  "23:32:46 all99m_over 6045.97 -> 6045.97 h, 289 s | 0.00 to 1869.54 h: 6045.97 -> 6045.97 h, free 1704.83, program 2022.41, 0 of 0 exchanges",
   "23:35:32 all70      273.40 -> 273.38 h, 165 s | 52.81 to 127.98 h: 273.40 -> 273.40 h, free 69.33, program 68.86, 0 of 7 exchanges",
   "23:43:33 dung_Impending_Darkness 3081.77 -> 3081.77 h, 481 s | 319.54 to 2202.73 h: 3081.77 -> 3081.77 h, free 1130.89, program 964.89, 0 of 1 exchanges",
   "23:46:29 all99      1606.41 -> 1606.41 h, 176 s | 251.67 to 470.17 h: 1606.41 -> 1606.41 h, free 213.57, program 213.37, 0 of 0 exchanges",
-  "23:48:59 all60      141.87 -> 141.87 h, 149 s | 31.72 to 91.72 h: 141.87 -> 141.87 h, free 48.50, program 47.34, 0 of 7 exchanges"
+  "23:48:59 all60      141.87 -> 141.87 h, 149 s | 31.72 to 91.72 h: 141.87 -> 141.87 h, free 48.50, program 47.34, 0 of 7 exchanges",
+  "23:49:15 fish99m_over 434.27 -> 434.27 h, 15 s | 219.51 to 321.65 h: 434.27 -> 434.27 h, free 107.07, program 107.07, 0 of 0 exchanges",
+  "23:51:15 all99      1606.41 -> 1606.41 h, 120 s | 46.44 to 526.57 h: 1606.41 -> 1606.41 h, free 432.02, program 432.54, 0 of 0 exchanges"
  ],
  "plans": [
-  "23:44:43 def20      0.984 -> 0.984 h 11 blocks 1349 near 1.0",
-  "23:45:10 def30      2.413 -> 2.413 h 18 blocks 460",
-  "23:45:57 def40      4.650 -> 4.628 h 32 blocks 537 smith10@0.0 4.6"
+  "23:51:40 all99m_over 6045.968 -> 6031.257 h 2845 blocks 25 | invest 28.97/81 trim 0.86/76 stretch 0.56/78 forgo 0.31/69 rungs 0.03/38 guards 0.00/77 spread 0.00/81 rotate 0.00/78 kitchen 0.00/76 coins 0.00/76 hoist 0.00/",
+  "23:52:26 def50      9.056 -> 9.052 h 33 blocks 547 near 9.2",
+  "23:52:59 def60      18.573 -> 18.573 h 89 blocks 136"
  ]
 }
