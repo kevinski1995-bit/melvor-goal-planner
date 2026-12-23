@@ -6,9 +6,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, cleared = -1, pile = 0, full = 0
   const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
   const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; settings(null); changed() }
-  /* settings of the game that a block counts on: go on with a full bank (what the plan still needs has its slot, unless the plan was made as if there were enough), combination runes, perfect food. S.prefs keeps what the player had, for the end */
+  /* settings of the game that a block counts on: go on with a full bank (what the plan still needs has its slot, unless the plan was made as if there were enough), combination runes, perfect food, thieving that goes on after a stun. S.prefs keeps what the player had, for the end */
   function settings(b) {
-    const g = game.settings, want = b ? { ...(S.plan && S.plan.roomy ? {} : { continueIfBankFull: true }), ...(b.k === 'do' && (b.kind === 'altmagic' || b.spell) ? { useCombinationRunes: !!b.combo } : {}), ...(b.kind === 'cooking' ? { enablePerfectCooking: !b.plain } : {}) } : S.prefs || {}
+    const g = game.settings, want = b ? { ...(S.plan && S.plan.roomy ? {} : { continueIfBankFull: true }), ...(b.k === 'do' && (b.kind === 'altmagic' || b.spell) ? { useCombinationRunes: !!b.combo } : {}), ...(b.kind === 'cooking' ? { enablePerfectCooking: !b.plain } : {}), ...(b.skill === 'melvorD:Thieving' ? { continueThievingOnStun: true } : {}) } : S.prefs || {}
     for (const k in want) if (typeof g[k] === 'boolean' && g[k] !== want[k]) { if (b && !(k in (S.prefs ||= {}))) S.prefs[k] = g[k]; g.toggleSetting(k) } if (!b) { S.prefs = null; collect() }
   }
 
@@ -84,7 +84,22 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   function room() {
     const b = bank(), free = () => b.maximumSlots - b.occupiedSlots; if (free() > 1) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() > 1) return true }
-    if (free() < 1) { const p = purchase(G.SLOT); if (p) buy(p) } return free() > 0
+    if (free() < 1) stow(); if (free() < 1) { const p = purchase(G.SLOT); if (p) buy(p) } return free() > 0
+  }
+  /* the plan counts single pieces of equipment as worn and up to three kinds of food as carried: with a full bank they go to places that are empty */
+  function stow() {
+    if (game.activeAction === game.combat || fixed()) return; const b = bank(), p = pl(), set = p.selectedEquipmentSet, used = new Set(), l = S.plan ? S.plan.blocks.slice(S.plan.ptr) : [], held = l[0] && (l[0].money || l[0].stock); for (const x of l) for (const i of [...(x.inp || []), ...(x.cost || []).map((z) => z[0]), ...(x.mats || []).map((z) => z[0])]) used.add(i)
+    for (const i of [...b.items.keys()]) {
+      if (b.occupiedSlots < b.maximumSlots) return; if (used.has(i.id) || b.lockedItems.has(i)) continue
+      if (i instanceof FoodItem) { const f = p.food, o = f.selectedSlot; if (held || !f.slots.some((z) => !(z.quantity > 0))) continue; p.equipFood(i, qty(i)); if (f.selectedSlot !== o && f.slots[o].quantity > 0) p.selectFood(o); continue }
+      if (!(i instanceof EquipmentItem) || qty(i) > 1 || !i.validSlots) continue; const e = p.equipment, open = (z) => { const x = e.equippedItems[z.id]; return x && x.isEmpty && !x.occupiedBy }
+      const z = i.validSlots.find((z) => !z.allowQuantity && z.id !== PASSIVE && open(z)); if (z && (i.occupiesSlots || []).every(open) && !e.equippedArray.some((x) => x.quantity > 0 && ((i.cantEquipWith || []).includes(x.item) || (x.item.cantEquipWith || []).includes(i)))) p.equipItem(i, set, z, 1)
+    }
+  }
+  /* what the block makes has no place in the bank: the game would use up the materials all the same */
+  function lost(b) {
+    const k = bank(); if (b.k !== 'do' || k.occupiedSlots < k.maximumSlots) return false; const l = [b.product, b.cond && b.cond.t === 'item' && b.cond.item]; if (b.act && b.act.includes('&')) for (const x of b.act.split('&')) { const a = G.action(b.skill, x); if (a && a.product) l.push(a.product.id) }
+    return l.some((i) => i && G.item(i) && !k.items.has(G.item(i)) && !pl().food.slots.some((z) => z.quantity > 0 && z.item.id === i && b.meal === i))
   }
 
   /* ---- equipment */
@@ -166,7 +181,14 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* sells what the plan does not need; without that it cuts normal trees until the few GP are there. True as long as it is busy with it */
   function bridge() {
     if (game.gp.amount >= earn) return false; for (const [i, q] of spare()) { sell(i, Math.min(q, Math.ceil((earn - game.gp.amount) / i.sellsFor.quantity))); if (game.gp.amount >= earn) return false }
+    if (bank().occupiedSlots >= bank().maximumSlots && !bank().items.has(G.item('melvorD:Normal_Logs'))) return steal()
     const w = game.woodcutting, a = w.actions.getObjectByID('melvorD:Normal'); if (!a) return false; if (!(game.activeAction === w && w.activeTrees.has(a))) { if (!free()) return false; for (const t of [...w.activeTrees]) w.selectTree(t); w.selectTree(a) } S.note = 'a_earn'; return true
+  }
+
+  /* GP that need no place in the bank: the first victim of Thieving, with a break as soon as two hits could kill */
+  function steal() {
+    const t = game.thieving, n = t && t.actions.getObjectByID('melvorF:MAN'), r = n && t.areas.find((x) => x.npcs.includes(n)), p = pl(); if (!r) return false; const low = p.hitpoints <= 2 * Math.floor(n.maxHit * numberMultiplier) && !(p.food.currentSlot.quantity > 0), at = game.activeAction === t && t.currentNPC === n
+    S.note = 'a_slot'; if (low) { if (at) free(); wait = Date.now() + 5000; return true } if (at) return true; if (!free()) return true; settings({ skill: t.id }); t.startThieving(r, n); return true
   }
 
   /* ---- starting a block */
@@ -311,6 +333,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (b.dungeon) { const n = G.clears(b.dungeon); if (n !== cleared) { cleared = n; fled = 0; wentOut = 0 } }
     if (fled > 2) { fled = 0; if (wentOut++) return pause('a_danger'); recalc(); return }
     if (earn) { if (bridge()) return; earn = 0 }
+    if (lost(b) && !room()) { const p = purchase(G.SLOT); earn = p ? gpOf(p, 1) : 0; if (earn && bridge()) { S.note = 'a_slot'; return } earn = 0; if (free()) S.note = 'a_full'; return }      // a slot is earned first
     if (b.k === 'buy') { if (!shop(b)) { earn = short(b); return failed(b) } fails = 0; return }
     if (b.dungeon === G.EVENT) { const r = event(b); if (r === false) failed(b); else if (r) fails = 0; return } if (b.kind === 'combat' && game.combat.isEventActive) return pause('a_event')      // the game allows no other fight as long as the event is on
     const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
