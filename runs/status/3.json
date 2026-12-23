@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:11",
+ "time": "2026-12-23T22:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 5.4,
+ "load": 4.6,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "21:54:16 agi99      244.44 -> 244.44 h, 43 s | 9.60 to 75.04 h: 244.44 -> 244.44 h, free 33.36, program 32.94, 0 of 7 exchanges",
   "21:56:02 all60      142.35 -> 142.35 h, 106 s | 34.29 to 94.29 h: 142.35 -> 142.35 h, free 47.01, program 46.54, 0 of 7 exchanges",
   "22:03:13 all99m_over 6090.88 -> 6090.37 h, 430 s | 2635.39 to 6090.37 h: 6090.37 -> 6090.37 h, free 2999.68, program 2671.49, 0 of 7 exchanges",
   "22:04:10 cook99m    666.23 -> 666.23 h, 56 s | 149.61 to 284.50 h: 666.23 -> 666.23 h, free 121.23, program 121.67, 0 of 0 exchanges",
   "22:05:44 all90      947.97 -> 947.97 h, 93 s | 90.06 to 317.15 h: 947.97 -> 947.97 h, free 168.96, program 168.81, 0 of 0 exchanges",
-  "22:09:40 all99      1625.08 -> 1625.08 h, 236 s | 324.75 to 654.45 h: 1625.08 -> 1625.08 h, free 300.15, program 297.90, 0 of 7 exchanges"
+  "22:09:40 all99      1625.08 -> 1625.08 h, 236 s | 324.75 to 654.45 h: 1625.08 -> 1625.08 h, free 300.15, program 297.90, 0 of 7 exchanges",
+  "22:13:15 dung_Impending_Darkness 3284.06 -> 3284.06 h, 215 s | 93.88 to 495.43 h: 3284.06 -> 3284.06 h, free 398.43, program 393.04, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:05:22 all99      1625.496 -> 1625.078 h 1271 blocks 614 | stretch 0.34/311 looks 0.08/97 guards 0.00/31 invest 0.00/77 kitchen 0.00/56 coins 0.00/226 forgo 0.00/14",
   "22:07:08 all30      30.292 -> 30.287 h 177 blocks 1207",
-  "22:10:17 all40      46.956 -> 46.950 h 232 blocks 999"
+  "22:10:17 all40      46.956 -> 46.950 h 232 blocks 999",
+  "22:11:24 all50      72.236 -> 71.561 h 306 blocks 2627 | stretch 0.62/588 later 0.02/5 forgo 0.02/15 trim 0.00/1 hoist 0.00/20 coins 0.00/27 kitchen 0.00/3 invest 0.00/152"
  ]
 }
