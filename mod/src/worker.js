@@ -158,10 +158,10 @@ function root(P, s) {
   for (const k in s.marks) if (ix.mark.has(k)) st.marks[ix.mark.get(k)] = s.marks[k]
   for (const k of s.own) if (ix.boost.has(k)) st.own[ix.boost.get(k)] = 1
   /* made for GP (loot) may be sold; steps for GP leave the rest of the stock alone, except what was gathered for them */
-  st.free = new Float64Array(P.nI); st.hold = new Float64Array(P.nI); const loot = s.loot || {}, gath = s.gath || {}
+  st.free = new Array(P.nI).fill(0); st.hold = new Array(P.nI).fill(0); const loot = s.loot || {}, gath = s.gath || {}
   for (const k in s.items) { const i = ix.item.get(k); if (i !== undefined) { st.free[i] = Math.min(s.items[k], loot[k] || 0); st.hold[i] = Math.max(0, s.items[k] - (loot[k] || 0) - (gath[k] || 0)) } }
   st.bank = s.bank || 0; st.bt = new Uint8Array(P.nB); for (const [k, n, on] of s.built || []) if (ix.boost.has(k)) st.bt[ix.boost.get(k)] = (on ? 128 : 0) | Math.min(127, n)
-  P.relink(st); st.gp = s.gp; return st
+  st.ok = 0; P.relink(st); st.gp = s.gp; return st
 }
 function goalOf(goals) {
   const X = L => T.xpt[L - 1], xp = new Map(), it = new Map(), mx = new Map(), own = [], fill = new Map(); let gp = 0; const up = (m, k, v) => m.set(k, Math.max(m.get(k) || 0, v)), miss = x => { throw { kind: 'unknown', what: x } }
