@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:35",
+ "time": "2026-12-23T19:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 3.6,
+ "load": 4.4,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "19:00:27 all90      977.46 -> 976.04 h, 348 s | 115.22 to 413.42 h: 977.46 -> 977.46 h, free 245.22, program 242.52, 0 of 7 exchanges",
   "19:09:33 all99m_over 6397.21 -> 6374.29 h, 545 s | 2688.24 to 4139.54 h: 6397.21 -> 6397.21 h, free 1250.43, program 1228.98, 0 of 3 exchanges",
   "19:17:20 all90      971.44 -> 970.96 h, 450 s | 150.17 to 737.38 h: 971.44 -> 971.44 h, free 360.11, program 358.74, 0 of 1 exchanges",
   "19:19:13 mine99m_over 473.90 -> 473.90 h, 113 s | 0.00 to 301.60 h: 473.90 -> 473.90 h, free 305.83, program 295.24, 0 of 7 exchanges",
   "19:27:53 all90      969.00 -> 968.65 h, 458 s | 0.00 to 405.80 h: 969.00 -> 969.00 h, free 346.86, program 343.24, 0 of 5 exchanges",
-  "19:28:47 mine99m_over 473.90 -> 473.90 h, 54 s | 3.66 to 151.71 h: 473.90 -> 473.90 h, free 204.55, program 201.59, 0 of 7 exchanges"
+  "19:28:47 mine99m_over 473.90 -> 473.90 h, 54 s | 3.66 to 151.71 h: 473.90 -> 473.90 h, free 204.55, program 201.59, 0 of 7 exchanges",
+  "19:36:29 all99      1751.17 -> 1749.66 h, 462 s | 824.73 to 1040.63 h: 1751.17 -> 1750.72 h, free 186.09, program 183.20, 1 of 7 exchanges"
  ],
  "plans": [
-  "19:24:53 fletch60   9.534 -> 9.534 h 40 blocks 540",
-  "19:25:34 fletch70   20.672 -> 20.672 h 49 blocks 1200 near 25.4",
-  "19:26:03 fletch80   46.236 -> 46.236 h 47 blocks 495"
+  "19:39:23 fletch90   95.485 -> 95.403 h 70 blocks 822 | anneal 0.08/92 later 0.00/2 forgo 0.00/1 hoist 0.00/4 trim 0.00/0 coins 0.00/0 invest 0.00/28 guards 0.00/6 kitchen 0.00/0 looks 0.00/0",
+  "19:39:57 all90      968.694 -> 966.054 h 908 blocks 192 | invest 1.51/254 stretch 0.66/152 later 0.29/77 forgo 0.10/24 looks 0.06/76 hoist 0.01/76 trim 0.01/10 kitchen 0.00/77 guards 0.00/66 coins 0.00/0",
+  "19:40:03 craft50    4.499 -> 4.498 h 17 blocks 1430 near 4.6"
  ]
 }
