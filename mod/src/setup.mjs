@@ -3,14 +3,12 @@
 const VERSION = '__VERSION__', TABLES = '1.3.1'
 export async function setup(ctx) {
   const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { t } = X
-  X.setLanguage('auto')
   await ctx.gameData.addPackage({ $schema: '', namespace: 'goalPlanner', data: { pages: [{ id: 'Planner', customName: 'Goal Planner', media: 'melvor:assets/media/main/milestones_header.png', containerID: 'goal-planner-container', headerBgClass: 'bg-astrology', hasGameGuide: false, canBeDefault: true, sidebarItem: { categoryID: '', icon: 'melvor:assets/media/main/milestones_header.png', after: 'melvorD:Bank' } }] } })
 
   const sec = ctx.settings.section('Goal Planner'), get = (k, d) => sec.get(k) ?? d
   sec.add([
     { type: 'dropdown', name: 'time', label: t('set_time'), default: '120', options: [['30', t('sec', { n: 30 })], ['120', t('min', { n: 2 })], ['300', t('min', { n: 5 })], ['900', t('min', { n: 15 })]].map(([value, display]) => ({ value, display })) },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
-    { type: 'dropdown', name: 'lang', label: t('set_lang'), default: 'auto', options: [{ value: 'auto', display: t('auto') }, { value: 'de', display: 'Deutsch' }, { value: 'en', display: 'English' }], onChange: (v) => setTimeout(() => { X.setLanguage(v); ui && ui.all() }, 0) },
   ])
 
   /* S: everything the screen shows. plan = {seconds, blocks, genes, ptr, base, firstSeconds, made}; blocks before ptr are done */
@@ -105,7 +103,7 @@ export async function setup(ctx) {
     skip() { const p = S.plan; if (p && p.ptr < p.blocks.length - 1) { p.ptr++; p.base = null; S.done++; advance(false); save(); ui.all() } },
   }
 
-  ctx.onCharacterLoaded(() => { slot = typeof currentCharacter === 'number' ? currentCharacter : 0; X.setLanguage(get('lang', 'auto')) })
+  ctx.onCharacterLoaded(() => { slot = typeof currentCharacter === 'number' ? currentCharacter : 0 })
   ctx.onInterfaceReady(async () => {
     const active = load(); ui = createUI({ S, G, X, act, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }
