@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:33",
+ "time": "2026-12-23T20:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.5,
- "free": 5.5,
+ "load": 5.9,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "20:23:38 all90      961.14 -> 960.05 h, 225 s | 49.10 to 481.68 h: 961.14 -> 961.14 h, free 372.88, program 368.89, 0 of 7 exchanges",
-  "20:23:56 herb99m_over 1126.56 -> 1126.56 h, 17 s | 236.07 to 526.72 h: 1126.56 -> 1126.56 h, free 889.45, program 840.96, 0 of 7 exchanges",
-  "20:25:21 all60      144.26 -> 144.26 h, 85 s | 14.03 to 74.03 h: 144.26 -> 144.26 h, free 48.12, program 47.82, 0 of 7 exchanges",
   "20:30:33 all99m_over 6184.56 -> 6183.32 h, 312 s | 2508.95 to 4377.57 h: 6183.32 -> 6183.32 h, free 1633.54, program 1618.57, 0 of 7 exchanges",
   "20:30:48 craft99    106.68 -> 106.68 h, 15 s | 18.85 to 78.85 h: 106.68 -> 106.68 h, free 72.42, program 72.46, 0 of 0 exchanges",
-  "20:32:23 all90      960.05 -> 960.05 h, 95 s | 75.11 to 376.94 h: 960.05 -> 960.05 h, free 255.40, program 255.10, 0 of 0 exchanges"
+  "20:32:23 all90      960.05 -> 960.05 h, 95 s | 75.11 to 376.94 h: 960.05 -> 960.05 h, free 255.40, program 255.10, 0 of 0 exchanges",
+  "20:34:16 all99      1675.60 -> 1671.93 h, 113 s | 473.97 to 737.86 h: 1675.60 -> 1675.60 h, free 267.56, program 266.75, 0 of 0 exchanges",
+  "20:34:47 str99      200.94 -> 200.94 h, 30 s | 19.47 to 79.47 h: 200.94 -> 200.94 h, free 2.84, program 2.78, 0 of 7 exchanges",
+  "20:35:53 all99      1671.93 -> 1671.93 h, 65 s | 89.01 to 306.30 h: 1671.93 -> 1671.93 h, free 197.09, program 197.33, 0 of 0 exchanges"
  ],
  "plans": [
-  "20:31:09 dung_Fire_God_Dungeon 373.740 -> 365.364 h 547 blocks 87 | forgo 5.86/21 stretch 1.33/21 trim 0.61/8 hoist 0.30/30 later 0.28/10 kitchen 0.00/8 guards 0.00/5 invest 0.00/15 coins 0.00/0 looks 0.00/15",
-  "20:32:15 dung_Dragons_Den 11.536 -> 11.350 h 117 blocks 666",
-  "20:33:04 dung_Miolite_Caves 9.812 -> 9.710 h 71 blocks 288 pray30@0.5 9.9"
+  "20:35:51 dung_Into_the_Mist 999.240 -> 995.569 h 700 blocks 4 | trim 2.22/15 stretch 1.04/22 forgo 0.37/15 looks 0.04/15 kitchen 0.00/11 coins 0.00/27 hoist 0.00/18 invest 0.00/11",
+  "20:36:29 dung_Infernal_Stronghold 152.596 -> 150.578 h 267 blocks 324 | trim 2.02/7 later 0.00/3 looks 0.00/16 forgo 0.00/5 guards 0.00/2 stretch 0.00/16 kitchen 0.00/3 invest 0.00/34 hoist 0.00/16 coins 0.00/33",
+  "20:37:13 dung_StrongholdOfTheUndead 8.309 -> 8.305 h 66 blocks 434 fletch40@0.0 8.3"
  ]
 }
