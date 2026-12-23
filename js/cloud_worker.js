@@ -1,6 +1,6 @@
 'use strict'
 /* One more cloud machine:  node js/cloud_worker.js <number> <of how many>      (started by cloud_worker.sh, own branch: the one that is checked out)
-   Its share of the lower bounds first, then the search for plans with all cores. Every 10 minutes: new code and better plans from cloud-runs, own results to the own branch. */
+   Its share of the lower bounds first, then the search for plans with all cores. Every 5 minutes: new code and better plans from cloud-runs, own results to the own branch. */
 const { spawn, execFileSync } = require('child_process'), fs = require('fs'), path = require('path'), { sync, push, unpack, bounds, git } = require('./sync.js'), R = path.join(__dirname, '..'), [i, n] = process.argv.slice(2).map(Number), B = process.env.BRANCH || git('rev-parse', '--abbrev-ref', 'HEAD').trim(), os = require('os'), cores = os.cpus().length
 const log = s => console.log(new Date().toISOString().slice(0, 19), s), tree = () => ['js', 'engine'].map(d => git('rev-parse', 'origin/cloud-runs:' + d).trim()).join()
 let jobs = [], code = '', gen = 0, stage = '', used = ''
@@ -48,4 +48,4 @@ const turn = async first => {
   } catch (e) { log('ERR ' + String(e.message).slice(0, 200)) }
 }
 const begin = () => { const g = gen; check().catch(e => log('ERR check ' + String(e.message).slice(0, 200))).then(() => { if (g === gen) work() }) }
-turn(true).then(() => { begin(); setInterval(turn, +process.env.TURN || 600000, false) }); process.on('SIGTERM', () => { stop(); process.exit() })
+turn(true).then(() => { begin(); setInterval(turn, +process.env.TURN || 300000, false) }); process.on('SIGTERM', () => { stop(); process.exit() })
