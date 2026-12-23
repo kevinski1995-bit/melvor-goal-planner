@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:48",
+ "time": "2026-12-23T22:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.4,
- "free": 6.2,
+ "load": 6,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "22:39:52 all60      142.21 -> 142.18 h, 142 s | 60.59 to 120.59 h: 142.18 -> 142.18 h, free 34.36, program 34.11, 0 of 7 exchanges",
-  "22:40:05 magic90    191.65 -> 191.65 h, 12 s | 26.39 to 86.39 h: 191.65 -> 191.65 h, free 161.33, program 161.33, 0 of 0 exchanges",
-  "22:41:39 all99      1617.56 -> 1617.56 h, 93 s | 86.87 to 601.68 h: 1617.56 -> 1617.56 h, free 452.91, program 452.68, 0 of 0 exchanges",
   "22:44:21 all90      945.58 -> 945.37 h, 162 s | 195.31 to 350.45 h: 945.58 -> 945.58 h, free 101.92, program 101.60, 0 of 7 exchanges",
   "22:46:03 dung_Earth_God_Dungeon 218.73 -> 218.73 h, 101 s | 65.15 to 129.14 h: 218.73 -> 218.73 h, free 39.18, program 38.77, 0 of 7 exchanges",
-  "22:47:45 all80      561.37 -> 561.37 h, 102 s | 0.00 to 163.11 h: 561.37 -> 561.37 h, free 162.73, program 161.06, 0 of 7 exchanges"
+  "22:47:45 all80      561.37 -> 561.37 h, 102 s | 0.00 to 163.11 h: 561.37 -> 561.37 h, free 162.73, program 161.06, 0 of 7 exchanges",
+  "22:51:16 all99      1616.82 -> 1616.66 h, 211 s | 1020.48 to 1444.38 h: 1616.82 -> 1616.82 h, free 146.25, program 145.90, 0 of 0 exchanges",
+  "22:51:18 thiev99    228.30 -> 228.30 h, 2 s | 88.23 to 148.23 h: 228.30 -> 228.30 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "22:52:48 all70      275.04 -> 275.04 h, 89 s | 52.35 to 120.93 h: 275.04 -> 275.04 h, free 66.61, program 66.40, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:45:57 dung_Undead_Graveyard 0.955 -> 0.955 h 32 blocks 572",
-  "22:46:21 dung_Spider_Forest 2.613 -> 2.613 h 68 blocks 262",
-  "22:46:51 dung_Frozen_Cove 3.706 -> 3.706 h 63 blocks 376"
+  "22:46:51 dung_Frozen_Cove 3.706 -> 3.706 h 63 blocks 376",
+  "22:52:34 all99m_over 6069.735 -> 6062.889 h 2803 blocks 0 | invest 4.18/79 spread 3.35/77 trim 1.26/76 coins 0.89/76 forgo 0.81/59 shift 0.41/82 rungs 0.03/75 looks 0.00/76 guards 0.00/86 kitchen 0.00/80 hoist 0.00/48",
+  "22:53:06 dung_Deep_Sea_Ship 4.237 -> 4.237 h 47 blocks 253"
  ]
 }
