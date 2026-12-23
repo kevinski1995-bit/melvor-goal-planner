@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:33",
+ "time": "2026-12-23T22:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 5.2,
+ "load": 6.6,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "22:11:41 str99      199.29 -> 199.29 h, 26 s | 1.93 to 61.93 h: 199.29 -> 199.29 h, free 10.33, program 348.72, 0 of 0 exchanges",
   "22:20:08 all80      568.78 -> 568.78 h, 105 s | 255.36 to 397.17 h: 568.78 -> 568.78 h, free 67.79, program 67.94, 0 of 0 exchanges",
   "22:20:33 craft99    105.94 -> 105.94 h, 24 s | 11.21 to 71.21 h: 105.94 -> 105.94 h, free 77.37, program 77.41, 0 of 0 exchanges",
   "22:27:55 all99m_over 6083.07 -> 6083.07 h, 442 s | 63.79 to 1457.19 h: 6083.07 -> 6083.07 h, free 1324.55, program 1301.11, 0 of 7 exchanges",
   "22:29:52 all70      275.86 -> 275.55 h, 116 s | 30.32 to 90.50 h: 275.86 -> 275.86 h, free 54.73, program 53.56, 0 of 7 exchanges",
-  "22:30:38 summ99m_over 1850.35 -> 1850.35 h, 45 s | 1289.93 to 1746.24 h: 1850.35 -> 1850.35 h, free 543.94, program 481.39, 0 of 7 exchanges"
+  "22:30:38 summ99m_over 1850.35 -> 1850.35 h, 45 s | 1289.93 to 1746.24 h: 1850.35 -> 1850.35 h, free 543.94, program 481.39, 0 of 7 exchanges",
+  "22:37:31 all99      1619.78 -> 1617.56 h, 412 s | 824.50 to 1111.89 h: 1619.78 -> 1619.64 h, free 233.52, program 227.00, 2 of 14 exchanges"
  ],
  "plans": [
-  "22:22:28 pray50     19.819 -> 19.796 h 117 blocks 273 near 22.5",
-  "22:23:09 slay60     30.544 -> 30.544 h 95 blocks 108",
-  "22:24:05 pray60     31.820 -> 31.803 h 120 blocks 98 agi80@0.1 31.8"
+  "22:36:06 slay70     62.396 -> 62.331 h 119 blocks 171 near 67.8 | coins 0.06/43 trim 0.00/3 guards 0.00/0 later 0.00/0 invest 0.00/31 stretch 0.00/15 looks 0.00/10 kitchen 0.00/0 hoist 0.00/19 forgo 0.00/13",
+  "22:37:09 pray70     58.904 -> 58.859 h 163 blocks 80 | hoist 0.02/59 looks 0.02/16 guards 0.00/0 later 0.00/0 stretch 0.00/20 invest 0.00/17 coins 0.00/10 kitchen 0.00/0 forgo 0.00/10 trim 0.00/3",
+  "22:37:55 all90      947.969 -> 945.575 h 957 blocks 190 | later 2.10/202 stretch 0.28/81 looks 0.01/224 invest 0.00/75 trim 0.00/4 forgo 0.00/53 hoist 0.00/134 coins 0.00/0 kitchen 0.00/15 guards 0.00/21"
  ]
 }
