@@ -55,7 +55,7 @@ class Search extends Planner {
       }
       case 'tool': {
         const j = this.byTime(p, z => z.k === 'do' && this.act(z.a).kind !== 'combat'); if (j < 0) return null; const s = p.snap[j][1], b = this.act(g[j].a), c = []
-        for (const o of b.kind === 'course' ? this.agiB : this.boostList(b)) { const z = T.boosts[o]; if (s.own[o] || !z.ok || this.noBuy[o]) continue; c.push([1 + this.price(o) + this.ulock(s, z.reqs), o]) } if (!c.length) return null
+        for (const o of b.kind === 'course' ? this.agiB : this.boostList(b)) { const z = T.boosts[o]; if (s.own[o] || s.bt[o] & 128 || !z.ok || this.noBuy[o]) continue; c.push([1 + this.price(o, s) + this.ulock(s, z.reqs), o]) } if (!c.length) return null
         this.temp = 1; const o = this.pick(c)[1]; this.temp = 4; h.splice(j, 0, { k: 'buy', g: o }); return ok(j)
       }
       case 'outfit': {                             // a piece of equipment (or a whole set) for a skill
@@ -122,9 +122,9 @@ class Search extends Planner {
       const x = g[k], st = p.snap[k][1], a = x.a === 'AGI' ? this.course : this.tier(st, x.a); if (x.a === 'AGI' && !this.lap(st)) continue; const b = { d, u: x.u, a, c: x.c || 0, st: this.copy(st), gear: this.gearFor(st, a, x.c || 0, x.u), on: new Set(x.a === 'AGI' ? this.agiB : this.boostList(a)) }; b.v = this.gain(b, b.st, b.gear); if (b.v > 0) B.push(b)
     } if (!B.length) return null
     const lv = rq => rq.reduce((t, q) => t + (q[0] === 0 && this.gXp[q[1]] >= q[2] - 1 ? 0.15 : 1) * this.ulock(s, [q]), 0), cand = [], seen = new Set()
-    for (const b of B) { for (const o of b.on) if (!seen.has(o)) { seen.add(o); if (!s.own[o] && T.boosts[o].ok && !this.noBuy[o]) cand.push({ o, all: [...T.boosts[o].anc, o] }) } for (const q of b.a.gear || []) if (!seen.has('i' + q[0])) { seen.add('i' + q[0]); if (s.items[q[0]] < 1 - 1e-9) cand.push({ q }) } }
-    const cost = z => { if (z.q) { const i = z.q[0]; return 5 + (this.shop.has(i) ? this.recipe(s, i) : this.unit(i)) + lv(z.q[3].filter(y => y[0] !== 2)) } let t = 5; for (const o of z.all) if (!s.own[o]) { const b = T.boosts[o]; t += b.gp * gpc + b.cost.reduce((y, [i, n]) => y + Math.max(0, n - s.items[i]) * (this.mat[i] ? this.mat[i] * gpc : this.unit(i)), 0) + lv(b.reqs) } return t }
-    const put = (z, st) => { if (z.q) { const o = st.items[z.q[0]]; st.items[z.q[0]] = 1; return () => { st.items[z.q[0]] = o } } const old = st.own.slice(), G = T.boosts[z.o].group; if (T.boosts[z.o].kind === 'agility' && G) T.boosts.forEach((y, n) => { if (st.own[n] && y.kind === 'agility' && y.group === G) st.own[n] = 0 }); for (const o of z.all) st.own[o] = 1; this.lapC = null; return () => { st.own.set(old); this.lapC = null } }
+    for (const b of B) { for (const o of b.on) if (!seen.has(o)) { seen.add(o); if (!s.own[o] && !(s.bt[o] & 128) && T.boosts[o].ok && !this.noBuy[o]) cand.push({ o, all: [...T.boosts[o].anc, o] }) } for (const q of b.a.gear || []) if (!seen.has('i' + q[0])) { seen.add('i' + q[0]); if (s.items[q[0]] < 1 - 1e-9) cand.push({ q }) } }
+    const cost = z => { if (z.q) { const i = z.q[0]; return 5 + (this.shop.has(i) ? this.recipe(s, i) : this.unit(i)) + lv(z.q[3].filter(y => y[0] !== 2)) } let t = 5; for (const o of z.all) if (!s.own[o]) { const b = T.boosts[o], c = this.bill(s, o); t += c.gp * gpc + c.cost.reduce((y, [i, n]) => y + Math.max(0, n - s.items[i]) * (this.mat[i] ? this.mat[i] * gpc : this.unit(i)), 0) + lv(b.reqs) } return t }
+    const put = (z, st) => { if (z.q) { const o = st.items[z.q[0]]; st.items[z.q[0]] = 1; return () => { st.items[z.q[0]] = o } } const old = st.own.slice(), was = st.bt.slice(); if (T.boosts[z.o].kind === 'agility') this.build(st, z.o); else for (const o of z.all) st.own[o] = 1; this.sync(st); this.lapC = null; st.cm = undefined; return () => { st.own.set(old); st.bt.set(was); this.lapC = null; st.cm = undefined } }
     const wear = (z, b) => { if (!z.q) return b.gear; if (!b.a.gear?.some(q => q[0] === z.q[0]) || b.a.combos[b.c].gl && z.q[1] === 'Gloves') return null; return [...b.gear.filter(q => q[1] !== z.q[1]), z.q] }, got = []; let l = cand
     for (let n = 0; n < most && l.length; n++) {
       let best = null, top = 0; const nx = []
