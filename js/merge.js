@@ -3,7 +3,7 @@
    Takes the best plan of a goal and tries every place where the plan of another branch differs. Without this only one computer's work on a long plan would survive. Compared plans are remembered in runs/merged_<goal>.json. */
 const fs = require('fs'), path = require('path'), { git } = require('./sync.js'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), R = path.join(__dirname, '..'), D = path.join(R, 'runs/plans'), M = g => path.join(R, 'runs/merged_' + g + '.json')
 const T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), secs = +process.argv[2] || 120, goals = process.argv[3] ? process.argv[3].split(',') : Object.keys(T.goals).filter(g => /^all/.test(g)).reverse()
-const load = g => { try { return JSON.parse(fs.readFileSync(path.join(D, g + '.json'))) } catch { return null } }, key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u, g.m, g.x, g.l, g.e, g.f])
+const load = g => { try { return JSON.parse(fs.readFileSync(path.join(D, g + '.json'))) } catch { return null } }, key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u, g.m, g.x, g.l, g.e, g.f, g.h, g.s, g.q, g.d, g.sd])
 /* the places where B differs from A: [from, to, instead], the longest common sequence stays */
 const hunks = (A, B) => {
   const a = A.map(key), b = B.map(key), n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1)); for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1])

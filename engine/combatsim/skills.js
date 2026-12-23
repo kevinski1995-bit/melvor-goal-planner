@@ -4,6 +4,7 @@
           purchases [ids], equip [ids], potion, familiars [ids], astro [[constellation, 's'|'u', number, times]], obstacles [ids], pillar, pets [ids], bonfire (log id), passive [recipe ids], bar (recipe, alt. magic), item (alt. magic),
           alt (number of the alternative ingredients), actions (how many, 20000) } */
 var __skill = function (cfg) {
+  game.settings.boolData.useCombinationRunes.currentValue = !!cfg.combo; game.settings.boolData.enablePerfectCooking.currentValue = !cfg.plain
   game.settings.boolData.enableAutoEquipFood.currentValue = false      // cooked food goes to the bank
   const B = game.bank, SK = id => game.skills.getObjectByID(id.includes(':') ? id : 'melvorD:' + id), S = SK(cfg.skill), one = (r, id) => { const x = r.getObjectByID(id); if (!x) throw new Error('unknown ' + id); return x }
   game.skills.forEach(s => { if (s.isActive && s.stop) try { s.stop() } catch (e) { } }); try { game.combat.stop(true, true) } catch (e) { }
