@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:08",
+ "time": "2026-12-23T20:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 3.9,
+ "load": 6,
+ "free": 6,
  "lp": true,
  "trade": [
-  "19:55:07 all99m_over 6264.69 -> 6251.59 h, 471 s | 3.30 to 2556.64 h: 6262.56 -> 6262.56 h, free 1991.51, program 1934.40, 0 of 4 exchanges",
-  "19:58:23 all70      278.48 -> 278.20 h, 195 s | 71.43 to 242.59 h: 278.48 -> 278.48 h, free 114.58, program 114.60, 0 of 0 exchanges",
-  "19:59:07 str99      202.54 -> 202.54 h, 43 s | 29.02 to 89.02 h: 202.54 -> 202.54 h, free 2.84, program 2.78, 0 of 7 exchanges",
   "20:00:05 all99      1698.25 -> 1698.07 h, 58 s | 0.00 to 281.91 h: 1698.07 -> 1698.07 h, free 282.92, program 284.95, 0 of 0 exchanges",
   "20:01:30 all60      145.02 -> 145.02 h, 84 s | 24.76 to 84.76 h: 145.02 -> 145.02 h, free 53.49, program 52.40, 0 of 7 exchanges",
-  "20:01:32 herb99m_over 1126.56 -> 1126.56 h, 2 s | 416.00 to 713.95 h: 1126.56 -> 1126.56 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "20:01:32 herb99m_over 1126.56 -> 1126.56 h, 2 s | 416.00 to 713.95 h: 1126.56 -> 1126.56 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "20:08:59 all99      1698.07 -> 1680.38 h, 447 s | 724.94 to 1452.81 h: 1698.07 -> 1698.07 h, free 438.86, program 433.71, 0 of 2 exchanges",
+  "20:11:51 all90      962.41 -> 962.41 h, 171 s | 0.00 to 222.61 h: 962.41 -> 962.41 h, free 195.74, program 194.67, 0 of 7 exchanges",
+  "20:12:35 craft99    106.68 -> 106.68 h, 44 s | 1.92 to 61.92 h: 106.68 -> 106.68 h, free 89.06, program 89.18, 0 of 0 exchanges"
  ],
  "plans": [
-  "20:04:39 slay80     121.321 -> 121.303 h 183 blocks 212 agi99@4.7 122.8 | stretch 0.02/48 hoist 0.00/15 kitchen 0.00/3 later 0.00/0 guards 0.00/0 looks 0.00/0 forgo 0.00/19 trim 0.00/5 coins 0.00/5 invest 0.00/46",
-  "20:05:20 pray80     134.524 -> 123.797 h 219 blocks 145 | coins 9.83/25 hoist 0.77/38 stretch 0.12/16 kitchen 0.00/11 looks 0.00/15 invest 0.00/18 guards 0.00/0 later 0.00/5 trim 0.00/1 forgo 0.00/6",
-  "20:06:56 slay90     237.409 -> 237.331 h 183 blocks 184 | stretch 0.08/50 coins 0.00/16 invest 0.00/17 kitchen 0.00/16 hoist 0.00/31 looks 0.00/0 guards 0.00/0 later 0.00/0 trim 0.00/1 forgo 0.00/6"
+  "20:12:06 dung_Undead_Graveyard 0.961 -> 0.961 h 37 blocks 469",
+  "20:12:32 dung_Spider_Forest 2.721 -> 2.676 h 76 blocks 179",
+  "20:13:02 dung_Frozen_Cove 3.837 -> 3.837 h 68 blocks 213"
  ]
 }
