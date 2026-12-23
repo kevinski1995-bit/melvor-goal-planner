@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:00",
+ "time": "2026-12-23T20:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.2,
+ "load": 5.3,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "19:37:33 summ99m    3755.66 -> 3733.79 h, 318 s | 866.19 to 1317.52 h: 3755.66 -> 3734.11 h, free 470.80, program 446.84, 8 of 14 exchanges",
-  "19:40:36 slay90     237.41 -> 237.41 h, 3 s | 115.30 to 175.30 h: 237.41 -> 237.41 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "19:46:20 all99m_over 6264.69 -> 6262.71 h, 343 s | 649.89 to 2358.90 h: 6262.71 -> 6262.71 h, free 1263.98, program 1254.36, 0 of 7 exchanges",
   "19:48:44 all99      1724.57 -> 1724.57 h, 143 s | 405.99 to 666.38 h: 1724.57 -> 1724.57 h, free 235.25, program 234.99, 0 of 0 exchanges",
   "19:56:06 summ99m    3733.79 -> 3660.09 h, 441 s | 2020.71 to 2515.85 h: 3733.79 -> 3660.09 h, free 509.67, program 336.08, 5 of 14 exchanges",
-  "19:59:12 all99      1716.34 -> 1713.43 h, 186 s | 142.18 to 591.36 h: 1716.34 -> 1716.34 h, free 383.61, program 377.87, 0 of 7 exchanges"
+  "19:59:12 all99      1716.34 -> 1713.43 h, 186 s | 142.18 to 591.36 h: 1716.34 -> 1716.34 h, free 383.61, program 377.87, 0 of 7 exchanges",
+  "20:00:35 all80      577.05 -> 575.84 h, 82 s | 104.83 to 191.72 h: 577.05 -> 577.05 h, free 85.83, program 85.37, 0 of 7 exchanges",
+  "20:01:03 agi99      247.81 -> 247.81 h, 28 s | 26.17 to 86.17 h: 247.81 -> 247.81 h, free 25.55, program 26.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "19:46:06 dung_StrongholdOfDragons 353.687 -> 344.280 h 337 blocks 17 | coins 6.23/20 looks 1.55/33 kitchen 1.20/10 invest 0.43/17 stretch 0.00/16 guards 0.00/0 trim 0.00/2 forgo 0.00/5 hoist 0.00/32 later 0.00/1",
-  "19:46:17 dung_StrongholdOfTheGods 1121.200 -> 1121.020 h 813 blocks 37 | trim 0.16/14 stretch 0.02/17 invest 0.00/33 guards 0.00/11 looks 0.00/16 coins 0.00/0 later 0.00/17 hoist 0.00/17 forgo 0.00/12",
-  "19:50:57 dung_Impending_Darkness 3563.561 -> 3496.121 h 1514 blocks 50 | trim 24.38/28 stretch 22.04/19 later 11.62/16 looks 0.00/23 coins 0.00/16 guards 0.00/15 invest 0.00/22"
+  "20:02:02 all99m     6984.857 -> 6875.375 h 2434 blocks 32 | trim 63.15/79 coins 18.17/76 stretch 9.59/76 spread 8.66/79 shift 7.23/61 rungs 5.48/79 forgo 0.14/61 guards 0.03/75 kitchen 0.02/83 invest 0.00/80 rotate 0.00/",
+  "20:04:18 att99      210.754 -> 208.472 h 147 blocks 167 | hoist 2.06/32 stretch 0.22/50 kitchen 0.00/2 later 0.00/0 forgo 0.00/6 looks 0.00/14 trim 0.00/1 invest 0.00/15 coins 0.00/14 guards 0.00/0",
+  "20:05:10 all99      1723.555 -> 1706.852 h 1304 blocks 90 | stretch 6.36/81 coins 4.09/76 trim 3.01/48 later 2.91/75 forgo 0.22/29 hoist 0.12/144 invest 0.00/75 looks 0.00/78 guards 0.00/42 kitchen 0.00/172"
  ]
 }
