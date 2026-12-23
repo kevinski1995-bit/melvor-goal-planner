@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:47",
+ "time": "2026-12-23T21:52",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 3.8,
+ "load": 5,
+ "free": 7.5,
  "lp": true,
  "trade": [
-  "21:38:32 all99      1637.04 -> 1637.01 h, 411 s | 0.00 to 880.51 h: 1637.04 -> 1637.04 h, free 793.50, program 782.11, 0 of 7 exchanges",
   "21:39:19 hp90       230.05 -> 230.05 h, 46 s | 0.00 to 70.42 h: 230.05 -> 230.05 h, free 28.70, program 27.46, 0 of 7 exchanges",
   "21:41:02 all70      276.14 -> 276.14 h, 103 s | 1.09 to 62.03 h: 276.14 -> 276.14 h, free 55.40, program 54.25, 0 of 7 exchanges",
   "21:43:38 all90      951.00 -> 951.00 h, 155 s | 233.75 to 437.17 h: 951.00 -> 951.00 h, free 179.00, program 178.69, 0 of 0 exchanges",
   "21:44:23 thiev99m   563.66 -> 563.66 h, 45 s | 74.03 to 158.53 h: 563.66 -> 563.66 h, free 103.75, program 103.75, 0 of 0 exchanges",
-  "21:45:41 all60      142.62 -> 142.60 h, 78 s | 0.00 to 60.00 h: 142.62 -> 142.62 h, free 43.46, program 42.09, 0 of 7 exchanges"
+  "21:45:41 all60      142.62 -> 142.60 h, 78 s | 0.00 to 60.00 h: 142.62 -> 142.62 h, free 43.46, program 42.09, 0 of 7 exchanges",
+  "21:52:30 all99m_over 6090.88 -> 6090.37 h, 408 s | 2257.70 to 6090.37 h: 6090.37 -> 6090.37 h, free 3190.82, program 2916.53, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:38:37 wc70       21.086 -> 21.086 h 35 blocks 2011 dung_StrongholdOfMagic@0.0 21.1",
   "21:39:05 wc80       39.644 -> 39.644 h 50 blocks 959",
-  "21:41:36 wc90       79.100 -> 79.100 h 53 blocks 2738 near 85.8 | later 0.00/0 kitchen 0.00/0 guards 0.00/2 forgo 0.00/1 coins 0.00/0 anneal 0.00/77 trim 0.00/0 hoist 0.00/7 invest 0.00/45 looks 0.00/0"
+  "21:41:36 wc90       79.100 -> 79.100 h 53 blocks 2738 near 85.8 | later 0.00/0 kitchen 0.00/0 guards 0.00/2 forgo 0.00/1 coins 0.00/0 anneal 0.00/77 trim 0.00/0 hoist 0.00/7 invest 0.00/45 looks 0.00/0",
+  "21:51:52 all99m     6634.944 -> 6611.310 h 2609 blocks 53 | later 15.55/151 rungs 13.84/151 trim 2.36/76 hoist 1.87/75 stretch 0.76/81 rotate 0.00/152 guards 0.00/128"
  ]
 }
