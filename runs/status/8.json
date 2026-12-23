@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:40",
+ "time": "2026-12-23T21:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 3.2,
+ "load": 5.5,
+ "free": 4.2,
  "lp": true,
  "trade": [
-  "21:21:53 all90      951.18 -> 951.18 h, 178 s | 60.30 to 344.79 h: 951.18 -> 951.18 h, free 240.34, program 239.53, 0 of 7 exchanges",
-  "21:25:55 all99      1638.46 -> 1638.46 h, 242 s | 805.21 to 1200.51 h: 1638.46 -> 1638.46 h, free 297.61, program 297.01, 0 of 0 exchanges",
-  "21:25:59 def90      133.69 -> 133.69 h, 3 s | 27.86 to 87.86 h: 133.69 -> 133.69 h, free 0.72, program 0.00, 0 of 0 exchanges",
   "21:31:02 all99m_over 6105.30 -> 6101.71 h, 303 s | 150.02 to 1040.78 h: 6105.30 -> 6105.30 h, free 853.82, program 845.85, 0 of 7 exchanges",
   "21:33:38 all99      1638.46 -> 1638.46 h, 156 s | 178.64 to 517.28 h: 1638.46 -> 1638.46 h, free 322.62, program 322.37, 0 of 0 exchanges",
-  "21:34:35 dung_Water_God_Dungeon 159.15 -> 159.15 h, 56 s | 60.02 to 120.02 h: 159.15 -> 159.15 h, free 39.97, program 41.04, 0 of 0 exchanges"
+  "21:34:35 dung_Water_God_Dungeon 159.15 -> 159.15 h, 56 s | 60.02 to 120.02 h: 159.15 -> 159.15 h, free 39.97, program 41.04, 0 of 0 exchanges",
+  "21:42:07 all99      1638.46 -> 1638.46 h, 452 s | 21.75 to 982.48 h: 1638.46 -> 1638.46 h, free 836.77, program 820.54, 0 of 7 exchanges",
+  "21:43:36 all80      572.80 -> 572.80 h, 88 s | 122.35 to 241.61 h: 572.80 -> 572.80 h, free 116.16, program 115.87, 0 of 0 exchanges",
+  "21:43:57 herb99     84.07 -> 84.07 h, 20 s | 0.84 to 60.84 h: 84.07 -> 84.07 h, free 79.79, program 79.79, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:37:55 all40      46.986 -> 46.968 h 230 blocks 1057",
-  "21:39:29 astro99m_over 502.561 -> 502.561 h 90 blocks 957 | guards 0.00/0 trim 0.00/0 later 0.00/0 hoist 0.00/0 anneal 0.00/30 spread 0.00/0 rungs 0.00/25 looks 0.00/1 invest 0.00/46 kitchen 0.00/0 rotate 0.00/0 coins 0.",
-  "21:40:15 summ99m_over 1928.323 -> 1850.347 h 697 blocks 0 | rungs 44.68/18 hoist 16.22/16 looks 13.26/7 later 2.16/15 spread 1.46/15 invest 0.10/16 shift 0.10/16 coins 0.00/1 kitchen 0.00/15 guards 0.00/1 rotate 0.00/15"
+  "21:44:19 wc99m_over 273.753 -> 273.725 h 97 blocks 596 | spread 0.03/30 guards 0.00/1 coins 0.00/0 hoist 0.00/4 forgo 0.00/1 anneal 0.00/30 rotate 0.00/0 rungs 0.00/0 invest 0.00/31 looks 0.00/0 trim 0.00/0 shift 0.00/31",
+  "21:44:35 fish60     9.241 -> 9.241 h 21 blocks 1578",
+  "21:44:59 thiev50    9.822 -> 9.818 h 35 blocks 1454 near 10.1"
  ]
 }
