@@ -54,7 +54,7 @@ export const clears = (id) => { const o = dungeon(id); return !o ? 0 : o === str
 export const runs = () => [...new Set(meta.dungeons.map((d) => d.split('/')[0]))].map(dungeon).filter(Boolean)      // everything that can be cleared, each once
 export const category = (id) => loose(game.combat.slayerTask.categories, id)
 export const aurora = (id) => id && loose(game.auroraSpells, id), curse = (id) => id && loose(game.curseSpells, id)
-export const bought = (id) => { const m = /^(?:upgrade|pack):(.+)$/.exec(id); return m ? loose(game.shop.purchases, m[1]) : undefined }
+export const bought = (id) => { if (id.startsWith('pet:')) return game.shop.purchases.find((p) => p.contains.pet && p.contains.pet.id === id.slice(4)); const m = /^(?:upgrade|pack):(.+)$/.exec(id); return m ? loose(game.shop.purchases, m[1]) : undefined }
 export const SLOT = 'melvorD:Extra_Bank_Slot', TOKEN = 'melvorF:Bank_Slot_Token', slots = () => { const p = game.shop.purchases.getObjectByID(SLOT); return p ? game.shop.getPurchaseCount(p) : 0 }      // slots of the bank that were bought
 export const readings = () => meta.read, crown = () => meta.crown, isRead = (id) => (id === 'melvorF:Merchants_Permit' ? !!game.merchantsPermitRead : !!game.fishing.secretAreaUnlocked)
 const pet = (id) => game.pets.getObjectByID(id.slice(4))
@@ -74,7 +74,7 @@ export function stock() {
     if (id.startsWith('pet:')) { const x = pet(id); if (x && game.petManager.isPetUnlocked(x)) m.set(id, 1) }
   }
   for (const [, z] of game.cooking.stockpileItems) add(z.item, z.quantity)      // cooked on the side, not collected yet
-  for (const id of meta.read) if (isRead(id)) m.set(id, Math.max(1, m.get(id) || 0)); if (game.township && skill('melvorD:Township')) m.set('skill:melvorD:Township', game.township.level); m.set('currency:PrayerPoints', p.prayerPoints)
+  for (const id of meta.read) if (isRead(id)) m.set(id, Math.max(1, m.get(id) || 0)); if (game.township && skill('melvorD:Township')) { const w = game.township; m.set('skill:melvorD:Township', w.level); for (const id of meta.items) if (id === 'town:tasks') m.set(id, w.tasks.getTasksCompletedInRealm(game.defaultRealm)); else if (id.startsWith('town:')) { const o = w.buildings.getObjectByID(id.slice(5)); if (o) m.set(id, w.countNumberOfBuildings(o)) } } m.set('currency:PrayerPoints', p.prayerPoints)
   const c = game.combat, a = c.selectedArea      // an unfinished run: every phase uses up the one before
   if (a && c.isActive && meta.dungeons.includes(a.id + '/mob')) { const k = c.areaProgress - (a.monsters.length - 3); if (k <= 0) { if (c.areaProgress > 0) m.set(`cleared:${a.id}/mob`, Math.min(20, c.areaProgress)) } else m.set(`cleared:${a.id}/${k}`, 1) }
   for (const id of meta.items) if (id.startsWith('tasks:')) { const c = loose(game.combat.slayerTask.categories, id.slice(6)); if (c && c.tasksCompleted) m.set(id, c.tasksCompleted) }
@@ -96,6 +96,8 @@ export function snapshot(minFood, ch) {
   s.loot = { ...S.loot }; s.gath = { ...S.gath }
   return s
 }
+/* consumables that only the town gives: how many there are of each kind */
+export function gifts() { const st = stock(), o = {}; for (const id of meta.extras || []) { const q = st.get(id); if (q >= 1) o[id] = q } return o }
 /* base values of the running game in the order of the tables; null = not known here */
 export function live() {
   const num = (x) => (typeof x === 'number' && isFinite(x) ? x : null), missing = []
@@ -144,7 +146,7 @@ export function progress(b, base, st = stock()) {
   const c = b.cond
   if (c.t === 'time') { const x = skill(b.skill).xp - base.xp; return { done: x >= b.xp * 0.999, part: Math.max(0, Math.min(1, b.xp > 0 ? x / b.xp : 1)), now: x, goal: b.xp } }
   if (c.t === 'pool') { const v = value(b, st), goal = Math.max(c.rest || 0, 0.5), done = v <= goal; return { done, part: done ? 1 : Math.max(0, Math.min(1, (base.cond - v) / Math.max(1e-9, base.cond - goal))), now: v, goal } }
-  const v = value(b, st), goal = c.t === 'xp' || c.t === 'mastery' ? c.xp - 0.01 : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
+  const v = value(b, st), goal = c.t === 'xp' || c.t === 'mastery' ? Math.max(c.xp - 0.01, Math.min(c.xp, xpFor(level(c.xp)))) : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
 }
 /* the block cannot be finished any more: too little GP for the purchase, or the materials are used up before the condition is met (less luck than on average) */
 export function stuck(b, st) {

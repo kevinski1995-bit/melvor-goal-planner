@@ -2,15 +2,15 @@
 /* Background thread of the mod: takes a snapshot of the character and a list of goals, returns plans as display blocks.
    First a rough plan within seconds (from the shipped seed plans or a fresh start), then better ones until the time budget is used up.
    The planner itself is js/core.js, planner.js, search.js, convert.js of this repository, bundled by build.js; nothing of it is changed here. */
-const { Core, Short, MODEL } = require('./core.js'), { Search } = require('./search.js'), { Conv } = require('./convert.js')
-let T = null, C = null, seeds = {}, ix = null, run = 0
+const { Core, Short, MODEL } = require('./core.js'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { withOwn } = require('./own.js')
+let T = null, C = null, seeds = {}, ix = null, run = 0, fresh = null, mine = ''
 const pause = () => new Promise(r => setTimeout(r, 0)), send = m => self.postMessage(m)
 const SEED = { 'melvorD:Attack': 'att', 'melvorD:Strength': 'str', 'melvorD:Defence': 'def', 'melvorD:Hitpoints': 'hp', 'melvorD:Ranged': 'range', 'melvorD:Magic': 'magic', 'melvorD:Prayer': 'pray', 'melvorD:Slayer': 'slay', 'melvorD:Mining': 'mine', 'melvorD:Smithing': 'smith', 'melvorD:Cooking': 'cook', 'melvorD:Firemaking': 'fire', 'melvorD:Fletching': 'fletch', 'melvorD:Crafting': 'craft', 'melvorD:Runecrafting': 'rune', 'melvorD:Herblore': 'herb', 'melvorD:Agility': 'agi', 'melvorD:Astrology': 'astro', 'melvorD:Summoning': 'summ', 'melvorD:Fishing': 'fish', 'melvorD:Thieving': 'thiev', 'melvorD:Woodcutting': 'wc' }
 
 /* Search with one more kind of goal: owning an upgrade (shop, agility obstacle, constellation) */
 let RESERVE = 1.4
 const reserve = x => { if (x !== RESERVE && T.reg) T.reg.fights = {}; RESERVE = x }      // fights that were worked out with another one do not count any more
-const NEVER = { reqs: [[0, 0, Infinity]] }
+const NEVER = { reqs: [[0, 0, Infinity]], out: [[-1, 0]] }
 class GoalSearch extends Search {
   slots(st) { return super.slots(st) + (this.extra || 0) }
   adopt(genes, secs) { this.until = Date.now() + Math.max(20, 2 * secs) * 1000; this.brisk = true; try { return super.adopt(genes, secs) } finally { this.until = 0; this.brisk = false } }
@@ -32,14 +32,16 @@ class GoalSearch extends Search {
   }
 }
 
+/* the names of everything in the tables, for look-ups */
+function index() { C = new Conv(T); const map = l => new Map(l.map((x, n) => [x, n])); ix = { item: map(T.items), skill: map(T.skills), mast: map(T.mids), mark: map(T.marks), boost: map(T.boosts.map(b => b.key)) } }
 async function init(m) {
-  T = m.tables || await (await fetch(m.tablesUrl)).json(); seeds = m.seeds || (m.seedsUrl ? await (await fetch(m.seedsUrl)).json() : {}); C = new Conv(T)
-  const map = l => new Map(l.map((x, n) => [x, n])); ix = { item: map(T.items), skill: map(T.skills), mast: map(T.mids), mark: map(T.marks), boost: map(T.boosts.map(b => b.key)) }
-  send({ type: 'meta', model: MODEL, items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), shopItems: T.shop.map(z => T.items[z[0]]), food: T.food.map(f => T.items[f[0]]), bones: T.bonepts.slice().sort((a, b) => b[1] - a[1]).map(z => T.items[z[0]]), chests: T.open.map(z => T.items[z[0]]), mm: Object.fromEntries(new Core(T, { items: [], xp: [], mxp: [] }).mm.map((l, s) => [T.skills[s], l && [...l]])), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
+  fresh = async () => m.tables ? JSON.parse(JSON.stringify(m.tables)) : (await fetch(m.tablesUrl)).json(); T = await fresh(); seeds = m.seeds || (m.seedsUrl ? await (await fetch(m.seedsUrl)).json() : {}); index()
+  send({ type: 'meta', model: MODEL, extras: (T.extras || []).map(x => x.id), items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), shopItems: T.shop.map(z => T.items[z[0]]), food: T.food.map(f => T.items[f[0]]), bones: T.bonepts.slice().sort((a, b) => b[1] - a[1]).map(z => T.items[z[0]]), chests: T.open.map(z => T.items[z[0]]), mm: Object.fromEntries(new Core(T, { items: [], xp: [], mxp: [] }).mm.map((l, s) => [T.skills[s], l && [...l]])), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
     acts: T.acts.filter(a => a.kind !== 'combat').map(a => [T.skills[a.skill], a.kind, a.id, a.level, a.xp, a.ms]), sell: T.sell, keep: T.keep, most: [...new Core(T, { items: [], xp: [], mxp: [] }).enough], charges: T.gloves.map(g => T.items[g[0]]), read: T.read.map(i => T.items[i]), crown: T.crown.map(i => T.items[i]), xpt: T.xpt })
 }
 /* values read from the running game replace those of the tables; the differences are reported */
-function sync(m) {
+async function sync(m) {
+  const own = Object.keys(m.own || {}).sort().join(); if (own !== mine) { T = await fresh(); if (own) withOwn(T, m.own); index(); mine = own }      // consumables from the town that the player has: choices of their own, which have to be in the tables from the start
   let n = 0; const acts = T.acts.filter(a => a.kind !== 'combat'); if (m.most) T.most = m.most
   m.acts.forEach((v, k) => { if (!v) return; const a = acts[k]; for (const [f, x] of [['xp', v[0]], ['ms', v[1]]]) if (x !== null && Math.abs(a[f] - x) > 1e-9) { a[f] = x; n++ } })
   m.sell.forEach((x, i) => { if (x !== null && T.sell[i] !== x) { T.sell[i] = x; n++ } })
@@ -134,7 +136,7 @@ function show(P, pl) {
         b.sets = r.sets.map(([key, , long]) => { const x = by.get(key), f = P.fight(s0, x, undefined, undefined, undefined, null, one, [0, long]), ok = typeof f !== 'string'; return { mon: x.mon, long: !!long, gear: (ok ? f.worn : r.worn).map(I), passive: ok && f.pas >= 0 ? I(f.pas) : null } })
       } else if (a0.event) b.sets = r.sets.map(([key, , , name]) => { const m = /\/dark:\d\+?:(.+):(\w+)$/.exec(key) || []; return { mon: m[1], style: way(m[2] || a0.style), prayers: names(P.vars[P.variantOf(name)].pr) } })
       b.ch = r.stats && r.stats.ch      // the most that a piece of food heals in this fight, in the unit of the tables
-      if (sp) { b.spell = sp.id.replace('~', ''); b.combo = sp.id.endsWith('~'); b.aurora = v.aur >= 0 ? T.auras[v.aur].id : null; b.curse = v.cur >= 0 ? T.curses[v.cur].id : null }
+      if (sp) { b.spell = sp.id.replace('~', ''); b.combo = sp.id.endsWith('~') } b.aurora = v.aur >= 0 ? T.auras[v.aur].id : null; b.curse = v.cur >= 0 ? T.curses[v.cur].id : null
     } else if (!course) { const c = a.combos[g.c], l = steps[steps.length - 1][2]; b.gear = [...new Set(l.map(z => z[0]).concat(c.use).map(I))]; b.cons = c.cons.map(z => I(z[0]))
       if (s0.items[T.mist] >= 1) { const seen = new Set(); for (const [i, s] of l) { if (seen.has(s) && T.pas.includes(i)) b.passive = I(i); seen.add(s) } }      // the second piece of a slot belongs in the passive slot
       b.bf = c.bf || 0; b.pot = c.pot ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => I(f[0])); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null
@@ -164,7 +166,7 @@ function phases(l) {
 /* a bank that is almost full at the start: where a long plan could not pay the slots it needs at once, it is made as if there were enough (`extra`, which leaves the price of slots alone). The page says so, and such a plan is kept for an hour before the real number is tried again */
 let roomy = 0
 async function plan(m) {
-  const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1).length, grace = m.grace || Date.now() - roomy < 36e5 || vast && left < 20, again = () => { roomy = Date.now(); return plan({ ...m, grace: true }) }, el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
+  const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1 && !(T.most && T.most[ix.item.get(k)] <= 0)).length, grace = m.grace || Date.now() - roomy < 36e5 || vast && left < 20, again = () => { roomy = Date.now(); return plan({ ...m, grace: true }) }, el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
   const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: phases(show(P, chk)), genes: chk.genes.map(x => C.to(x)), masteries: P.goal.mxp.length ? Object.fromEntries(T.skills.map((s, n) => [s, (P.masteries(n) || []).map(z => [T.mids[z.m], z.x, z.need])]).filter(z => z[1].length)) : null, roomy: !!grace, elapsed: el() }) }
   try {
     const goal = goalOf(m.goals), core = new Core(T, goal); const make = spare => { reserve(spare); const p = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); if (grace) p.extra = 400; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; if (T.most) T.most.forEach((x, i) => { if (x > p.enough[i]) p.enough[i] = x }); return p }; P = make(1.4)      // items locked in the bank are never sold
@@ -187,4 +189,5 @@ async function plan(m) {
   } catch (e) { send({ type: 'fail', id: m.id, kind: e && e.kind || 'error', what: e && e.what !== undefined && typeof e.what === 'string' ? e.what : null, error: e && e.stack ? e.stack.split('\n').slice(0, 10).join(' ') : null }) }
 }
 setInterval(() => send({ type: 'beat' }), 1000)      // timers of the page are slowed down while its tab is hidden, those of a worker are not
-self.onmessage = e => { const m = e.data; if (m.type === 'init') init(m).catch(x => send({ type: 'fail', id: 0, kind: 'error', error: String(x) })); else if (m.type === 'sync') send({ type: 'ready', changed: sync(m) }); else if (m.type === 'plan') plan(m); else if (m.type === 'stop') run++ }
+let synced = Promise.resolve()
+self.onmessage = e => { const m = e.data; if (m.type === 'init') init(m).catch(x => send({ type: 'fail', id: 0, kind: 'error', error: String(x) })); else if (m.type === 'sync') { run++; synced = sync(m).then(n => send({ type: 'ready', changed: n })).catch(x => send({ type: 'fail', id: 0, kind: 'error', error: String(x && x.stack || x) })) } else if (m.type === 'plan') { const me = ++run; synced.then(() => me === run && plan(m)) } else if (m.type === 'stop') run++ }

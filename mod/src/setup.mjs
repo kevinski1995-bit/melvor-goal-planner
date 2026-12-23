@@ -34,7 +34,7 @@ export async function setup(ctx) {
     w.onerror = (e) => { console.error('[Goal Planner] worker', e.message); S.state = 'fail'; S.info = { kind: 'error' }; ui && ui.all() }
     w.onmessage = ({ data: m }) => {
       if (w !== worker) return
-      if (m.type === 'beat') return beat(); if (m.type === 'meta') { S.meta = m; G.setMeta(m); const l = G.live(); S.live = l; w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, no: l.no, most: l.most }) }
+      if (m.type === 'beat') return beat(); if (m.type === 'meta') { S.meta = m; G.setMeta(m); S.live = G.live(); sync(w) }
       else if (m.type === 'ready') { S.changed = m.changed; notes(); ok() } else if (m.type === 'fail' && !m.id) { console.error('[Goal Planner]', m.error); S.state = 'fail'; S.info = m; ui && ui.all() } else if (m.id === id) receive(m)
     }
     w.postMessage({ type: 'init', tablesUrl: ctx.getResourceUrl('tables.json'), seedsUrl: ctx.getResourceUrl('seeds.json') })
@@ -45,10 +45,13 @@ export async function setup(ctx) {
     const off = S.live.no.skills.map((s) => G.skill(s)).filter(Boolean).map((s) => s.name); if (off.length) l.push(t('n_off', { x: off.join(', ') }))
     for (const s in S.live.extra) { const e = S.live.extra[s]; l.push(t('n_extra', { s: G.skill(s).name, x: e.slice(0, 5).join(', ') + (e.length > 5 ? ' …' : '') })) } S.notes = l
   }
+  /* what this game has goes to the background thread; again when there is another kind of consumable that the planner cannot make itself */
+  let gifts = ''
+  function sync(w) { const l = S.live, own = G.gifts(); gifts = Object.keys(own).sort().join(); w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, no: l.no, most: l.most, own }) }
   /* fresh: the goals have changed; otherwise the rest of the plan goes on from the real progress */
   async function calculate(fresh) {
     const me = S.id = ++id, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
-    if (fresh) { S.plan = null; S.done = 0; S.first = 0 } S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return
+    if (fresh) { S.plan = null; S.done = 0; S.first = 0 } S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return; if (Object.keys(G.gifts()).sort().join() !== gifts) sync(worker)
     const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood, S.minCh), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
     S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: S.goals, state, alt, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45) }); S.budget = fresh ? full : Math.min(full, 45)
   }

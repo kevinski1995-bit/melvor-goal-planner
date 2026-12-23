@@ -56,11 +56,19 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     }
     const s = game.astrology, l = u.star === 's' ? o.standardModifiers : o.uniqueModifiers, n0 = u.mod.timesBought; for (let k = 0; k < 10 && u.mod.timesBought < u.rank; k++) u.star === 's' ? s.upgradeStandardModifier(o, l.indexOf(u.mod)) : s.upgradeUniqueModifier(o, l.indexOf(u.mod)); return u.mod.timesBought > n0
   }
+  /* Clue Chasers Insignia: it appears when six certain items are the first of bank tab 1, in this order. Afterwards all of them go back to where they were */
+  const CLUE = 'melvorD:Clue_Chasers_Insignia', CLUES = ['Maple_Logs', 'Redwood_Logs', 'Raw_Swordfish', 'Raw_Crab', 'Herring', 'Burnt_Cave_Fish'].map((x) => 'melvorD:' + x)
+  function clue() {
+    const k = bank(), l = CLUES.map(G.item), f = pl().food, back = [], put = (z, tab, n) => { if (z.tab !== tab) k.moveItemToNewTab(z.tab, tab, z.tabPosition); k.moveItemInTab(tab, z.tabPosition, n) }
+    for (const i of l) { const n = f.slots.findIndex((s) => s.item === i && s.quantity > 0); if (i && qty(i) < 1 && n >= 0) { const o = f.selectedSlot; pl().selectFood(n); pl().unequipFood(); if (o !== n) pl().selectFood(o) } }
+    if (l.some((i) => !i || qty(i) < 1) || k.occupiedSlots >= k.maximumSlots) return false
+    l.forEach((i, n) => { const z = k.items.get(i); back.unshift([z, z.tab, z.tabPosition]); put(z, 0, n) }); for (const z of back) put(...z); return qty(G.item(CLUE)) > 0
+  }
   function shop(b) {
     collect(); if (b.slots) { const p = purchase(G.SLOT), n = b.slots - G.slots(); if (!p) return false; raise(gpOf(p, n), b); return buy(p, n) > 0 }
     if (b.raze !== undefined) { const a = game.agility; if (a.isActive && !a.stop()) return false; a.destroyObstacle(b.raze); return true }
     if (b.own) return b.own.filter((k) => !G.owned(k)).every((k) => own(k, b))
-    const i = G.item(b.item), up = G.bought(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
+    if (b.item === CLUE) return clue(); const i = G.item(b.item), up = G.bought(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
     if (b.charges) { const p = game.shop.purchases.find((p) => p.contains.itemCharges && p.contains.itemCharges.item === i); if (!p) return false; const n = Math.max(1, Math.round(b.qty / p.contains.itemCharges.quantity)); raise(gpOf(p, n), b); return buy(p, n) > 0 }
     const miss = Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6), p = seller(i); if (miss <= 0) return true
     if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); raise(gpOf(p, n), b); return buy(p, n) > 0 }
@@ -125,7 +133,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (!want.size) return; if (p.prayerPoints < 200) for (const i of G.bones().map(G.item).filter((i) => i && qty(i) > 0 && !bank().lockedItems.has(i))) { const per = bank().getPrayerPointsPerBone(i); bank().buryItemOnClick(i, Math.ceil((1000 - p.prayerPoints) / per)); if (p.prayerPoints >= 1000) break }
     if (p.prayerPoints > 0) for (const x of want) if (!p.activePrayers.has(x)) p.togglePrayer(x)
   }
-  /* aurora and curse go with magic attacks; one that the plan does not want would only use up runes */
+  /* aurora and curse; one that the plan does not want would only use up runes */
   function casts(x) {
     const p = pl(), s = p.spellSelection, a = G.aurora(x.aurora) || undefined, c = G.curse(x.curse) || undefined
     if (s.aurora !== a) p.toggleAurora(a || s.aurora); if (s.curse !== c) p.toggleCurse(c || s.curse)
@@ -137,7 +145,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* attack style and spells: two blocks in a row can fight the same monster in different ways */
   function stance(x) {
     const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
-    if (x.spell) { const q = game.attackSpells.getObjectByID(x.spell); if (q && p.spellSelection.attack !== q) p.selectAttackSpell(q); casts(x) }
+    if (x.spell) { const q = game.attackSpells.getObjectByID(x.spell); if (q && p.spellSelection.attack !== q) p.selectAttackSpell(q) } casts(x)      // with a Miolite Sceptre they go with a blade, too
   }
   /* monsters of a dungeon with their own gear, as soon as the game allows to change it there */
   function outfit(b) {
@@ -214,7 +222,10 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const t = game.combat.slayerTask; if (!b.task || t.active && t.monster && t.monster.id === b.mon) return true; if (t.taskTimer.isActive) return false
     const c = t.categories.find((c) => c.id.split(':').pop() === b.task); if (c) t.selectTask(c, true, false, true); return false
   }
+  /* a monster without an area comes only as a Slayer task: new tasks until it is the one */
+  function rare(b) { const t = game.combat.slayerTask; if (!b.mon || game.monsterAreas.has(game.monsters.getObjectByID(b.mon)) || t.active && t.monster && t.monster.id === b.mon) return false; return { task: G.category('Normal') } }
   function fight(b) {
+    { const z = rare(b), t = game.combat.slayerTask; if (z) { if (t.taskTimer.isActive) return null; if (!z.task || !t.getRollCosts(z.task).checkIfOwned()) return false; t.selectTask(z.task, true, false, true); return null } }
     if (b.dungeon === 'melvorF:Impending_Darkness') { pause('a_event'); return null } if (b.tasks) { S.minFood = 0; const ok = hunt(b); if (ok && G.activity(b).state !== 'match') { wait = Date.now() + 1200; return null } return ok }      // the event asks the player to choose, so it is left to them
     if (b.dungeon && !b.parts && !free1(b) && free() && !provisions(b)) { S.minFood = perRun(b) * 0.95; S.minCh = b.ch; wait = Date.now() + 3000; if (Date.now() - dry > 20000) { dry = Date.now(); recalc() } return null }      // the new plan does not count kinds of which there is too little
     const c = game.combat, x = b.parts ? b.parts[0] : b, p = pl(); if (b.task) roll(b)
