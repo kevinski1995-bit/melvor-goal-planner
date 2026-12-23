@@ -51,7 +51,8 @@ export async function setup(ctx) {
   const EVERY = 600000
   async function calculate(fresh, soft = false) {
     const me = S.id = ++id, on = get('on', true) !== false, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
-    if (fresh) { S.plan = null; S.done = 0; S.first = 0; S.packs = {} } S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return; if (Object.keys(G.gifts()).sort().join() !== gifts) sync(worker)
+    if (fresh) { S.plan = null; S.done = 0; S.first = 0; S.packs = {}; S.loot = {}; S.gath = {} }      // with a new plan all that is there is stock
+    S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return; if (Object.keys(G.gifts()).sort().join() !== gifts) sync(worker)
     const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood, S.minCh), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
     S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: S.goals, most: G.uses(), state, alt, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on }); S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
   }
@@ -85,9 +86,9 @@ export async function setup(ctx) {
   function met() { if (!S.goals.length) return false; const st = G.stock(); return S.goals.every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
   function tally() {
-    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', run = S.note === 'a_earn' || S.note === 'a_slot' || on && b.money ? 'loot' : on && b.stock ? 'gath' : '', m = S.mark, kind = run || m && m.run
+    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', run = S.note === 'a_earn' || S.note === 'a_slot' || on && b.money ? 'loot' : on && b.stock ? 'gath' : '', m = S.mark, kind = m && m.run === run ? run : ''      // only what comes in while the step goes on; the moment it ends belongs to the stock
     if (m) for (const id of new Set([...st.keys(), ...Object.keys(m.st)])) {
-      let d = (st.get(id) || 0) - (m.st[id] || 0); if (d > 0 && kind) S[kind][id] = (S[kind][id] || 0) + d
+      let d = (st.get(id) || 0) - (m.st[id] || 0); if (d > 0 && kind && !(kind === 'loot' && G.grown(id))) S[kind][id] = (S[kind][id] || 0) + d
       if (d < 0) for (const l of kind ? [S.gath, S.loot] : [S.loot, S.gath]) if (l[id]) { const q = Math.min(l[id], -d); l[id] -= q; d += q }
     }
     S.mark = { run, st: Object.fromEntries(st) }; for (const l of [S.loot, S.gath]) for (const id in l) { const q = Math.min(l[id], st.get(id) || 0); if (q > 0) l[id] = q; else delete l[id] }

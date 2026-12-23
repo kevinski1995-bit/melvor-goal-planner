@@ -1,16 +1,18 @@
 /* Everything that reads the running game: snapshot of the character, names and pictures, progress of a block, current activity. Nothing here changes the game. */
 const REALM = 'melvorD:Melvor'
+const DUST = ['melvorF:Stardust', 'melvorF:Golden_Stardust']
 let meta, xpt, sell, keep, charges, most, S = { loot: {}, gath: {}, goals: [] }
 export const setState = (s) => { S = s }
 export function setMeta(m) { meta = m; xpt = m.xpt; charges = new Set(m.charges); sell = new Map(m.items.map((i, n) => [i, m.sell[n]])); keep = new Set(m.keep.map(i => m.items[i])); most = new Map(m.items.map((i, n) => [i, m.most[n]])) }
 /* pieces that a step for GP may use up */
 export const own = (id) => (most.get(id) === Infinity ? (S.loot[id] || 0) + (S.gath[id] || 0) : Infinity)
-/* true for an item of which a limited number is enough */
-export const spare = (id) => most.get(id) !== undefined && most.get(id) !== Infinity
-/* pieces of an item that may be sold when there are q: only what is more than can be of any use, so nothing at all of what a skill, a recipe or a fight can use up, and of gear all but one. Goals keep their items */
+/* pieces of an item that may be sold when there are q: what a step for GP has made (the stock from before never shrinks), and what is more than can be of any use. Goals keep their items */
 export function free(id, q) {
-  if (!sell.get(id) || charges.has(id)) return 0; let k = Math.max(keep.has(id) ? 1 : 0, most.get(id) ?? Infinity); for (const g of S.goals) if (g.t === 'item' && g.item === id) k = Math.max(k, g.qty); return Math.max(0, q - k)
+  if (!sell.get(id) || charges.has(id)) return 0; let k = Math.max(keep.has(id) ? 1 : 0, Math.min(most.get(id) ?? Infinity, q - (S.loot[id] || 0))); for (const g of S.goals) if (g.t === 'item' && g.item === id) k = Math.max(k, g.qty); return Math.max(0, q - k)
 }
+export const useless = (id) => most.get(id) !== undefined && most.get(id) !== Infinity
+/* harvests come in on the side (from the player or another mod): they are never the product of a step for GP */
+let crops = null; export const grown = (id) => (crops ||= new Set(game.farming ? game.farming.actions.allObjects.map((a) => a.product && a.product.id) : [])).has(id)
 export const skill = (id) => game.skills.getObjectByID(id)
 export const item = (id) => game.items.getObjectByID(id)
 export const xpFor = (L) => xpt[L - 1]
@@ -116,7 +118,6 @@ export function live() {
 }
 
 /* the planner knows its own recipes; what else the running game can still use is added here, so that it is never sold: every recipe, seed, upgrade and shop price */
-const DUST = ['melvorF:Stardust', 'melvorF:Golden_Stardust']
 export function uses() {
   const all = new Set(), once = new Map(), put = (l) => { for (const z of l || []) { const i = z && (z.item || (z.id && z)); if (i) all.add(i.id) } }, one = (l) => { for (const z of l || []) once.set(z.item.id, (once.get(z.item.id) || 0) + z.quantity) }
   for (const i of game.items.allObjects) if (i instanceof OpenableItem || i instanceof FoodItem || i instanceof PotionItem || i instanceof BoneItem || i instanceof MasteryTokenItem || i instanceof CompostItem) all.add(i.id)

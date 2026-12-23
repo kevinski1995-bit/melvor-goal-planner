@@ -45,17 +45,32 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   const seller = (i) => game.shop.purchases.filter((p) => p.contains.items.length === 1 && p.contains.items[0].item === i && !p.contains.itemCharges && game.checkRequirements(p.purchaseRequirements))[0]
   const gpOf = (p, n) => { const c = game.shop.getPurchaseCosts(p, n); return c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0) }
-  /* what a purchase costs in goods that the shop sells is bought first: the planner counts these with their price */
-  function fetch(l, b) { for (const { item: i, quantity: q } of l) { const f = pl().food, n0 = f.slots.findIndex((z) => z.item === i && z.quantity > 0); if (qty(i) < q && n0 >= 0 && game.activeAction !== game.combat) { const o = f.selectedSlot; pl().selectFood(n0); pl().unequipFood(); if (o !== n0) pl().selectFood(o) }      // (food that is carried lies in the bank again)
-    const m = q - qty(i), p = m > 0 && seller(i); if (!p) continue; const n = Math.ceil(m / p.contains.items[0].quantity); raise(gpOf(p, n), b); buy(p, n) } }
+  /* what a purchase costs in goods has to lie in the bank: food and ammunition that are carried are put down, and what the shop sells is bought (the planner counts it with its price) */
+  function fetch(l, b) {
+    for (const { item: i, quantity: q } of l) {
+      if (qty(i) < q && game.activeAction !== game.combat) {
+        const p = pl(), f = p.food, n = f.slots.findIndex((z) => z.item === i && z.quantity > 0), at = p.equipment.getSlotOfItem(i); if (n >= 0) { const o = f.selectedSlot; p.selectFood(n); p.unequipFood(); if (o !== n) p.selectFood(o) } if (at) p.unequipItem(p.selectedEquipmentSet, at)
+      }
+      const m = q - qty(i), p = m > 0 && seller(i); if (!p) continue; const n = Math.ceil(m / p.contains.items[0].quantity); raise(gpOf(p, n), b); buy(p, n)
+    }
+  }
+  /* the planner counts on the piece of equipment that makes obstacles cheaper, so it is worn for the moment of building. Returns a function that puts back what was worn */
+  function thrifty() {
+    const p = pl(), off = (i) => (i.modifiers || []).reduce((t, m) => t + (m.modifier && m.modifier.id === 'melvorD:agilityObstacleCost' ? m.value : 0), 0), nothing = () => {}; if (game.activeAction === game.combat || fixed()) return nothing
+    let best = null, x = Math.min(0, ...p.equipment.equippedArray.filter((e) => e.quantity > 0).map((e) => off(e.item))); for (const i of bank().items.keys()) if (i instanceof EquipmentItem && i.validSlots && i.validSlots.length && off(i) < x && game.checkRequirements(i.equipRequirements || [])) { best = i; x = off(i) }
+    if (!best) return nothing; const set = p.selectedEquipmentSet, slot = best.validSlots[0], old = p.equipment.equippedItems[slot.id], was = old && old.quantity > 0 && !old.isEmpty ? old.item : null; if (!p.equipItem(best, set, slot, 1)) return nothing
+    return () => { if (was && qty(was) > 0) p.equipItem(was, set, slot, 1); else p.unequipItem(set, slot) }
+  }
   function upgradeOf(i) { for (const l of bank().itemUpgrades.values()) for (const u of l) if (u.upgradedItem === i) return u; return null }
   function own(k, b) {
     const u = G.upgrade(k), o = u.obj; if (!o) return false
     if (u.kind === 'shop') { fetch(game.shop.getPurchaseCosts(o, 1).getItemQuantityArray(), b); raise(gpOf(o, 1), b); return buy(o) > 0 }
     if (u.kind === 'agi' || u.kind === 'pillar') {
-      const a = game.agility, c = u.kind === 'agi' ? a.getObstacleBuildCosts(o) : a.getPillarBuildCosts(o); fetch(c.getItemQuantityArray(), b); raise(c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
-      if (!c.checkIfOwned() || !a.isSlotUnlocked(o.slot) || u.kind === 'agi' && !game.checkRequirements(o.skillRequirements)) return false
-      if (a.isActive && !a.stop()) return false; u.kind === 'agi' ? a.buildObstacle(o) : a.buildPillar(o); return true
+      const a = game.agility, back = u.kind === 'agi' ? thrifty() : () => {}; try {
+        const c = u.kind === 'agi' ? a.getObstacleBuildCosts(o) : a.getPillarBuildCosts(o); fetch(c.getItemQuantityArray(), b); raise(c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
+        if (!c.checkIfOwned() || !a.isSlotUnlocked(o.slot) || u.kind === 'agi' && !game.checkRequirements(o.skillRequirements)) return false
+        if (a.isActive && !a.stop()) return false; u.kind === 'agi' ? a.buildObstacle(o) : a.buildPillar(o); return true
+      } finally { back() }
     }
     const s = game.astrology, l = u.star === 's' ? o.standardModifiers : o.uniqueModifiers, n0 = u.mod.timesBought; for (let k = 0; k < 10 && u.mod.timesBought < u.rank; k++) u.star === 's' ? s.upgradeStandardModifier(o, l.indexOf(u.mod)) : s.upgradeUniqueModifier(o, l.indexOf(u.mod)); return u.mod.timesBought > n0
   }
