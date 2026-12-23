@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:09",
+ "time": "2026-12-23T19:19",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 5.4,
+ "load": 4.8,
+ "free": 3.1,
  "lp": true,
  "trade": [
-  "18:46:03 all99      1784.64 -> 1783.41 h, 459 s | 0.00 to 1244.29 h: 1784.64 -> 1784.64 h, free 1102.05, program 1090.60, 0 of 4 exchanges",
-  "18:46:05 agi99      248.00 -> 248.00 h, 2 s | 90.19 to 150.19 h: 248.00 -> 248.00 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "18:54:21 all99m     7225.55 -> 7225.55 h, 496 s | 4162.79 to 6202.57 h: 7225.55 -> 7225.55 h, free 1735.48, program 1446.28, 0 of 7 exchanges",
   "19:02:14 all99      1782.97 -> 1782.12 h, 473 s | 756.54 to 1157.32 h: 1782.97 -> 1782.12 h, free 370.66, program 365.52, 2 of 13 exchanges",
   "19:03:03 cook99m    735.93 -> 735.93 h, 48 s | 546.08 to 690.61 h: 735.93 -> 735.93 h, free 132.20, program 130.18, 0 of 7 exchanges",
-  "19:07:55 all99m_over 6404.03 -> 6403.31 h, 292 s | 762.54 to 1840.62 h: 6403.31 -> 6403.31 h, free 962.65, program 962.13, 0 of 0 exchanges"
+  "19:07:55 all99m_over 6404.03 -> 6403.31 h, 292 s | 762.54 to 1840.62 h: 6403.31 -> 6403.31 h, free 962.65, program 962.13, 0 of 0 exchanges",
+  "19:11:03 slay90     237.66 -> 237.66 h, 62 s | 4.32 to 64.32 h: 237.66 -> 237.66 h, free 12.04, program 11.63, 0 of 7 exchanges",
+  "19:15:42 all99m     7139.80 -> 7139.80 h, 278 s | phases 58.68 766.82 1491.63 2403.75 3388.00 4294.71 4862.93 free 3958.94"
  ],
  "plans": [
-  "19:07:29 fish99m    450.016 -> 449.505 h 79 blocks 256",
-  "19:09:00 all99m     7225.549 -> 7169.672 h 2488 blocks 29",
-  "19:09:12 thiev99m   613.526 -> 590.621 h 153 blocks 228"
+  "19:15:20 dung_StrongholdOfDragons 367.015 -> 363.911 h 332 blocks 90 | trim 1.12/8 forgo 0.75/13 stretch 0.63/32 looks 0.61/26 invest 0.00/16 later 0.00/1 hoist 0.00/25 coins 0.00/16 kitchen 0.00/3 guards 0.00/1",
+  "19:15:42 dung_StrongholdOfTheGods 1132.612 -> 1122.848 h 828 blocks 38 | trim 4.65/15 later 4.04/16 guards 0.41/15 stretch 0.27/21 looks 0.18/15 invest 0.00/35 hoist 0.00/15 coins 0.00/0 forgo 0.00/5",
+  "19:19:17 dung_Impending_Darkness 3715.163 -> 3667.380 h 1604 blocks 28 | later 25.57/17 trim 15.92/17 looks 6.29/18 forgo 0.00/18 guards 0.00/16 coins 0.00/16 hoist 0.00/15 kitchen 0.00/17"
  ]
 }
