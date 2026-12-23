@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:14",
+ "time": "2026-12-23T22:19",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6.8,
+ "load": 4.6,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "21:59:23 all99      1625.50 -> 1625.49 h, 329 s | 684.06 to 1155.22 h: 1625.50 -> 1625.50 h, free 364.39, program 356.60, 0 of 7 exchanges",
-  "22:00:05 dung_Air_God_Dungeon 100.65 -> 100.65 h, 41 s | 2.22 to 62.22 h: 100.65 -> 100.65 h, free 49.44, program 49.35, 0 of 0 exchanges",
   "22:01:39 all99      1625.49 -> 1625.47 h, 94 s | 0.00 to 441.95 h: 1625.49 -> 1625.49 h, free 431.43, program 432.36, 0 of 0 exchanges",
   "22:09:29 all99m_over 6090.37 -> 6086.22 h, 470 s | 3941.11 to 5244.88 h: 6090.37 -> 6086.22 h, free 1257.28, program 1199.91, 2 of 7 exchanges",
   "22:09:55 fire99m    827.37 -> 827.37 h, 25 s | 75.12 to 237.19 h: 827.37 -> 827.37 h, free 214.59, program 214.43, 0 of 0 exchanges",
-  "22:13:40 all90      947.23 -> 947.22 h, 224 s | 135.27 to 422.71 h: 947.23 -> 947.23 h, free 267.80, program 265.37, 0 of 7 exchanges"
+  "22:13:40 all90      947.23 -> 947.22 h, 224 s | 135.27 to 422.71 h: 947.23 -> 947.23 h, free 267.80, program 265.37, 0 of 7 exchanges",
+  "22:16:42 all99      1625.37 -> 1625.35 h, 182 s | 301.13 to 652.22 h: 1625.37 -> 1625.37 h, free 300.19, program 299.92, 0 of 0 exchanges",
+  "22:17:13 herb99m_over 1125.04 -> 1125.04 h, 30 s | 0.00 to 593.22 h: 1125.04 -> 1125.04 h, free 1122.21, program 1066.46, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:08:37 all99      1625.496 -> 1625.367 h 1280 blocks 690 | stretch 0.09/320 later 0.02/77 looks 0.01/75 trim 0.01/20 hoist 0.00/153 forgo 0.00/39 coins 0.00/126",
-  "22:09:40 all80      570.742 -> 568.328 h 666 blocks 921 | stretch 1.68/234 guards 0.48/20 trim 0.16/11 later 0.04/142 coins 0.03/43 hoist 0.02/46 looks 0.00/136 forgo 0.00/13 invest 0.00/156 kitchen 0.00/7",
-  "22:10:06 slay10     0.774 -> 0.774 h 17 blocks 416"
+  "22:17:28 all90      947.969 -> 947.102 h 945 blocks 626 | stretch 0.60/272 later 0.17/219 trim 0.10/50 looks 0.00/76 hoist 0.00/75 forgo 0.00/47 coins 0.00/0 guards 0.00/29 kitchen 0.00/43",
+  "22:18:11 pray10     2.966 -> 2.966 h 38 blocks 414",
+  "22:18:54 slay20     2.214 -> 2.213 h 19 blocks 608 pray20@0.0 2.2"
  ]
 }
