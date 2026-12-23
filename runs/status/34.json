@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:48",
+ "time": "2026-12-23T20:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 6.6,
+ "load": 6.1,
+ "free": 4.2,
  "lp": true,
  "trade": [
-  "20:40:11 all99m_over 6147.54 -> 6147.54 h, 258 s | 109.77 to 1223.00 h: 6147.54 -> 6147.54 h, free 1082.54, program 1073.38, 0 of 7 exchanges",
-  "20:40:35 herb99m_over 1126.56 -> 1126.56 h, 23 s | 0.00 to 674.10 h: 1126.56 -> 1126.56 h, free 1123.73, program 1054.07, 0 of 7 exchanges",
   "20:42:57 all90      959.06 -> 959.06 h, 142 s | 289.99 to 511.27 h: 959.06 -> 959.06 h, free 213.88, program 213.55, 0 of 0 exchanges",
   "20:44:14 all99      1671.93 -> 1661.41 h, 76 s | 213.41 to 460.68 h: 1671.93 -> 1671.93 h, free 199.83, program 199.66, 0 of 0 exchanges",
   "20:44:30 craft99    106.22 -> 106.22 h, 16 s | 18.00 to 78.00 h: 106.22 -> 106.22 h, free 72.52, program 72.56, 0 of 0 exchanges",
-  "20:47:40 all99m_over 6145.05 -> 6145.04 h, 190 s | 3551.26 to 4804.08 h: 6145.04 -> 6145.04 h, free 1258.24, program 1241.85, 0 of 7 exchanges"
+  "20:47:40 all99m_over 6145.05 -> 6145.04 h, 190 s | 3551.26 to 4804.08 h: 6145.04 -> 6145.04 h, free 1258.24, program 1241.85, 0 of 7 exchanges",
+  "20:48:49 all99      1661.41 -> 1661.40 h, 68 s | 7.18 to 258.14 h: 1661.41 -> 1661.41 h, free 278.78, program 279.38, 0 of 0 exchanges",
+  "20:49:19 str99      200.94 -> 200.94 h, 30 s | 15.78 to 75.78 h: 200.94 -> 200.94 h, free 3.03, program 3.01, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:40:46 dung_StrongholdOfDragons 331.209 -> 331.190 h 325 blocks 60 | trim 0.02/8 later 0.00/0 kitchen 0.00/8 forgo 0.00/15 looks 0.00/15 stretch 0.00/17 guards 0.00/1 coins 0.00/0 hoist 0.00/43 invest 0.00/32",
-  "20:43:08 dung_StrongholdOfTheGods 1103.964 -> 1095.980 h 795 blocks 51 | forgo 5.83/29 trim 1.19/10 stretch 0.60/21 later 0.34/15 guards 0.02/7 kitchen 0.00/6 hoist 0.00/16 looks 0.00/15 invest 0.00/16 coins 0.00/0",
-  "20:44:21 all99m     6794.923 -> 6769.712 h 2597 blocks 36 | stretch 20.76/76 rungs 7.59/76 trim 1.02/77 forgo 0.91/59 looks 0.83/78 shift 0.27/75 later 0.27/76 rotate 0.00/77 spread 0.00/77 kitchen 0.00/80 invest 0.00/60"
+  "20:44:21 all99m     6794.923 -> 6769.712 h 2597 blocks 36 | stretch 20.76/76 rungs 7.59/76 trim 1.02/77 forgo 0.91/59 looks 0.83/78 shift 0.27/75 later 0.27/76 rotate 0.00/77 spread 0.00/77 kitchen 0.00/80 invest 0.00/60",
+  "20:49:24 all60      144.080 -> 143.352 h 411 blocks 879 | stretch 0.64/238 trim 0.09/2 coins 0.00/111 invest 0.00/389 hoist 0.00/13 kitchen 0.00/3 later 0.00/8 forgo 0.00/15 looks 0.00/19 guards 0.00/10",
+  "20:52:09 dung_Impending_Darkness 3323.053 -> 3303.416 h 1463 blocks 0 | trim 14.06/15 looks 4.10/18 stretch 0.23/19 forgo 0.02/17 hoist 0.00/18 later 0.00/15 guards 0.00/21 coins 0.00/12"
  ]
 }
