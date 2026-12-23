@@ -53,7 +53,7 @@ export async function setup(ctx) {
     const me = S.id = ++id, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
     if (fresh) { S.plan = null; S.done = 0; S.first = 0 } S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return; if (Object.keys(G.gifts()).sort().join() !== gifts) sync(worker)
     const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood, S.minCh), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
-    S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: S.goals, state, alt, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45) }); S.budget = fresh ? full : Math.min(full, 45)
+    S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: S.goals, state, alt, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45) }); S.budget = fresh ? full : Math.min(full, 45)
   }
   function receive(m) {
     if (m.type === 'plan') {
@@ -74,7 +74,7 @@ export async function setup(ctx) {
   function advance(refine = true) {
     const p = S.plan; if (!p) return 0; let n = 0; const st = G.stock()
     for (; p.ptr < p.blocks.length; p.ptr++, n++) { const b = p.blocks[p.ptr]; if (!p.base) p.base = G.baseline(b); if (!G.progress(b, p.base, st).done) break; p.base = null }
-    const b = p.blocks[p.ptr]; if (!n && refine && b && G.stuck(b, st) && Date.now() - lastStuck > 20000) { lastStuck = Date.now(); S.retry = (S.retry || 0) + 1; calculate(false) }
+    const b = p.blocks[p.ptr]; if (!n && refine && b && G.stuck(b, st) && Date.now() - lastStuck > 20000 && (S.state !== 'work' || Date.now() - S.began > 60000)) { lastStuck = Date.now(); S.retry = (S.retry || 0) + 1; calculate(false) }
     if (n) { S.done += refine ? n : 0; if (refine) { save(); calculate(false) } } return n
   }
   const auto = createAuto({ S, G, ctx, recalc: () => calculate(false), changed: () => { save(); ui && ui.all() } })
