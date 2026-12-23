@@ -1,0 +1,40 @@
+0 2026-12-23T16:19:21 machine 2
+AVG melee melee ratio 1.005 tri 1 redf 1 red 0.06 E undefined combat:melvorF:Mummy:Block
+AVG magic melee ratio 1.037 tri 0.85 redf 1.25 red 0.0125 E undefined combat:melvorD:BlackKnight:Magic
+   USE melvorD:ZombieHand:Longrange  food 404/560 melvorF:Burst_of_Strength+melvorF:Protect_from_Ranged|melvorF:Damage_Reduction_Potion_III iv 2600 kills 264.4 regen 2055 in 2672 att 811.4673715044958 809 hit 0.18282111899133174 0.17132262051915945 avg 19.27849927849928 L {"Attack":51,"Strength":37,"Defence":36,"Hitpoints":51,"Ranged":55,"Magic":54,"Prayer":57,"Slayer":40}
+AVG magic melee ratio 1.007 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorF:Paladin:Defensive
+   USE melvorF:Paladin:Defensive  pot* 51/0 |melvorF:Famished_Potion_II#aura=FuryII#use=Wizards_Scroll iv 3300 kills 111.4 regen 5209 in 64995 att 1110.1500487515311 1114.6 hit 0.7369878183831673 0.7346133141934327 avg 79.37835857352223 L {"Attack":36,"Strength":49,"Defence":40,"Hitpoints":31,"Ranged":59,"Magic":56,"Prayer":50,"Slayer":33}
+   pot {"name":"|melvorF:Famished_Potion_II#aura=FuryII#use=Wizards_Scroll","pr":[],"pot":45,"task":0,"fam":[],"aur":5,"cur":-1,"con":2,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"autoEatEfficiency":10,"foodPreservationChance":10,"flatMaxHit":5,"magicEvasion":10,"runePreservationChance":10,"flat_":[["autoEatEfficiency",10],["foodPreservationChance",10],["flatMaxHit",5],["magicEvasion",10],["runePreservationChance",10]]},"em":{},"ratio":0,"reqs":[[0,8,101333]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[{"id":"FuryII","level":50,"runes":[[500,4],[507,2]],"mods":[["flatMaxHit",5],["magicEvasion",10]],"item":-1},null,null],"items":[500,507,775]}
+   mods  agi:melvorF:CargoNet,agi:melvorF:RopeJump
+melvorF:Paladin:Defensive L 50  acc 8955.0/8138.0 | Enchanted_Cape,Spiked_Shell_Ring,Air_Battlestaff,Undead_Enhancement_Superior,Wizards_Scroll | |melvorF:Famished_Potion_II#aura=FuryII#use=Wizards_Scroll | 2 16
+AVG ranged magic ratio 1.017 tri 0.85 redf 1.25 red 0.2 E undefined combat:melvorF:Shaman:Rapid
+AVG ranged magic ratio 0.972 tri 0.85 redf 1.25 red 0.05 E undefined combat:melvorF:Fairy:Accurate
+AVG magic magic ratio 1.002 tri 1 redf 1 red 0.02 E undefined combat:melvorD:Wizard:Defensive
+AVG melee ranged ratio 0.995 tri 0.85 redf 1.25 red 0.15 E undefined combat:melvorF:Thief:Block
+   USE melvorF:Thief:Block  food 8937/7794 #fam=Unicorn+Dragon iv 2200 kills 227.6 regen 9138 in 16948 att 1544.6230156233178 1538.4 hit 0.22872852233676977 0.21866874674986997 avg 50.380499405469685 L {"Attack":52,"Strength":50,"Defence":74,"Hitpoints":56,"Ranged":81,"Magic":74,"Prayer":59,"Slayer":78}
+accuracy    12 mean    0.8 % max 10.0 % 
+maxHit      12 mean    0.0 % max 0.0 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean    0.8 % max 5.4 % 
+enemyHit    12 mean    2.4 % max 8.3 % 
+resist      12 mean    8.7 % max 25.0 % 
+hit         12 mean    0.5 % max 6.1 % 
+kills       12 mean   -0.1 % max 2.5 % 
+summxp       4 mean   -1.2 % max 1.8 % 
+tablets      4 mean    0.1 % max 0.5 % 
+gp          12 mean    0.5 % max 3.1 % 
+xp          12 mean    0.4 % max 5.3 % 
+hpxp        12 mean    0.4 % max 5.3 % 
+marks       56 mean   -0.7 % max 6.6 % 
+potion       6 mean    2.2 % max 5.0 % only model: 1
+runes       22 mean   -0.5 % max 25.5 % 
+prayxp       5 mean    0.2 % max 2.5 % 
+pp           5 mean    0.1 % max 0.7 % 
+use Prayer_Scroll    2 mean   -0.0 % max 0.1 % 
+food         8 mean   -2.0 % max 27.8 % only model: 1
+kills pair    3 mean   -0.8 % max 1.2 % 
+ammo         5 mean    0.3 % max 2.0 % 
+use Wizards_Scroll    2 mean    1.5 % max 1.9 % 

@@ -1,0 +1,43 @@
+0 2026-12-23T16:19:24 machine 2
+AVG magic melee ratio 0.986 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorD:MossGiant:Defensive
+AVG ranged ranged ratio 1.013 tri 1 redf 1 red 0.1 E undefined combat:melvorD:BanditTrainee:Rapid
+AVG magic melee ratio 1.093 tri 0.85 redf 1.25 red 0.1 E undefined combat:melvorF:UndeadWerewolf:Magic
+RUNE melvorF:UndeadWerewolf:Magic melvorD:Mind_Rune 1272 1010 |melvorF:Magic_Assistance_Potion_I#curse=WeakeningIII#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,3],[502,1],[509,2]]] kills 324 321 natt 0 iv 3000 Blue_Wizard_Robes,Amulet_of_Fury,Fire_Expert_Wizard_Bottoms,Knights_Cape,Staff_of_Air,Training_Shield
+RUNE melvorF:UndeadWerewolf:Magic melvorD:Body_Rune 424 337 |melvorF:Magic_Assistance_Potion_I#curse=WeakeningIII#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,3],[502,1],[509,2]]] kills 324 321 natt 0 iv 3000 Blue_Wizard_Robes,Amulet_of_Fury,Fire_Expert_Wizard_Bottoms,Knights_Cape,Staff_of_Air,Training_Shield
+RUNE melvorF:UndeadWerewolf:Magic melvorF:Havoc_Rune 848 673 |melvorF:Magic_Assistance_Potion_I#curse=WeakeningIII#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,3],[502,1],[509,2]]] kills 324 321 natt 0 iv 3000 Blue_Wizard_Robes,Amulet_of_Fury,Fire_Expert_Wizard_Bottoms,Knights_Cape,Staff_of_Air,Training_Shield
+AVG melee melee ratio 0.988 tri 1 redf 1 red 0.02 E undefined combat:melvorD:MoistMonster:Block
+AVG ranged magic ratio 1.015 tri 0.85 redf 1.25 red 0.0375 E undefined combat:melvorF:Angel:Rapid
+AVG melee magic ratio 1.005 tri 1.1 redf 0.75 red 0.0375 E undefined combat:melvorF:Angel:Block
+   USE melvorF:Angel:Block  pot* 138/0 melvorF:Protect_from_Ranged+melvorF:Eagle_Eye|melvorF:Famished_Potion_I#use=Prayer_Scroll iv 2200 kills 55.8 regen 2519 in 80287 att 1118.6466846065923 1117 hit 0.8051941651882515 0.7939122649955237 avg 90.53563373928733 L {"Attack":70,"Strength":57,"Defence":53,"Hitpoints":74,"Ranged":43,"Magic":51,"Prayer":58,"Slayer":42}
+AVG ranged melee ratio 0.993 tri 1.1 redf 0.95 red 0 E undefined combat:melvorD:BlackKnight:Accurate
+AVG melee magic ratio 0.992 tri 1.1 redf 0.75 red 0.03 E undefined combat:melvorD:Wizard:Block
+   mods  agi:melvorF:RopeClimb,agi:melvorF:MonkeyBars,agi:melvorF:BurningCoals
+melvorD:Wizard:Block L 30  mh 95.0/91.0 | Silver_Diamond_Ring,Slayer_Helmet_Basic,Steel_Battleaxe,Gods_Enhancement_Superior,Whetstone | #fam=Dragon#use=Whetstone | 3 19
+AVG melee melee ratio 1.007 tri 1 redf 1 red 0.05 E undefined combat:melvorF:Statue:Slash
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.4 % max 4.4 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean   -0.4 % max 6.8 % 
+resist      11 mean    7.7 % max 25.0 % 
+hit         12 mean   -0.0 % max 0.0 % 
+kills       12 mean   -0.0 % max 1.7 % 
+gp          12 mean    0.5 % max 4.0 % 
+xp          12 mean   -0.2 % max 2.6 % 
+hpxp        12 mean   -0.2 % max 2.6 % 
+marks       51 mean   -1.2 % max 12.5 % 
+potion       6 mean   -1.0 % max 4.2 % only model: 1
+enemyHit    11 mean    1.4 % max 4.2 % 
+summxp       6 mean   -0.9 % max 2.8 % 
+tablets      6 mean    0.1 % max 1.6 % 
+runes       15 mean    5.4 % max 26.0 % 
+kills pair    3 mean   -0.7 % max 1.0 % 
+pp           6 mean    0.3 % max 1.0 % 
+ammo         4 mean    0.5 % max 0.8 % 
+prayxp       5 mean    0.2 % max 1.7 % 
+food         7 mean   -3.2 % max 10.0 % 
+use Wizards_Scroll    1 mean    7.4 % max 7.4 % 
+use Whetstone    2 mean    0.6 % max 0.6 % 
+use Prayer_Scroll    3 mean   -0.1 % max 0.3 % 
