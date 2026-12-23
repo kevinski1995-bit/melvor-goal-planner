@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:56",
+ "time": "2026-12-23T22:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.9,
+ "load": 6,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "21:44:36 all70      276.14 -> 276.14 h, 91 s | 73.72 to 143.39 h: 276.14 -> 276.14 h, free 63.62, program 63.59, 0 of 0 exchanges",
-  "21:45:07 rune99     136.67 -> 136.67 h, 30 s | 29.82 to 89.82 h: 136.67 -> 136.67 h, free 106.10, program 105.29, 0 of 7 exchanges",
   "21:47:02 all99      1638.56 -> 1625.50 h, 114 s | 422.24 to 664.18 h: 1638.56 -> 1638.56 h, free 207.99, program 207.96, 0 of 0 exchanges",
   "21:48:51 all60      142.37 -> 142.37 h, 109 s | 21.74 to 81.74 h: 142.37 -> 142.37 h, free 51.80, program 51.54, 0 of 7 exchanges",
   "21:49:47 str90      101.52 -> 101.52 h, 55 s | 0.00 to 60.00 h: 101.52 -> 101.52 h, free 10.52, program 10.47, 0 of 7 exchanges",
-  "21:54:08 all99      1625.50 -> 1625.50 h, 261 s | 120.56 to 362.02 h: 1625.50 -> 1625.50 h, free 203.75, program 200.21, 0 of 7 exchanges"
+  "21:54:08 all99      1625.50 -> 1625.50 h, 261 s | 120.56 to 362.02 h: 1625.50 -> 1625.50 h, free 203.75, program 200.21, 0 of 7 exchanges",
+  "22:01:02 all90      947.97 -> 947.97 h, 413 s | 686.79 to 935.00 h: 947.97 -> 947.97 h, free 115.56, program 115.16, 0 of 7 exchanges",
+  "22:01:19 wc99       138.46 -> 138.46 h, 16 s | 27.82 to 87.82 h: 138.46 -> 138.46 h, free 101.28, program 101.28, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:54:16 all70      276.145 -> 275.836 h 502 blocks 1337 | stretch 0.31/410 hoist 0.00/48 trim 0.00/5 forgo 0.00/50 kitchen 0.00/11 looks 0.00/151 guards 0.00/15 coins 0.00/23 later 0.00/26 invest 0.00/76",
-  "21:54:59 rune70     23.470 -> 23.446 h 22 blocks 1928 herb80@1.4 23.5",
-  "21:55:27 rune80     43.440 -> 43.440 h 18 blocks 1353"
+  "21:55:27 rune80     43.440 -> 43.440 h 18 blocks 1353",
+  "21:58:01 rune90     71.592 -> 71.330 h 30 blocks 1895 near 72.2 | invest 0.26/91 looks 0.00/0 later 0.00/1 trim 0.00/0 kitchen 0.00/0 guards 0.00/0 forgo 0.00/2 coins 0.00/0 hoist 0.00/4 anneal 0.00/37",
+  "21:58:27 herb10     1.674 -> 1.674 h 25 blocks 539"
  ]
 }
