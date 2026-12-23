@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:48",
+ "time": "2026-12-23T21:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6,
+ "load": 4.5,
+ "free": 4,
  "lp": true,
  "trade": [
-  "21:27:23 all90      951.09 -> 951.09 h, 168 s | 329.70 to 464.49 h: 951.09 -> 951.09 h, free 127.80, program 127.78, 0 of 0 exchanges",
-  "21:32:35 all99      1637.98 -> 1637.98 h, 312 s | 0.85 to 368.30 h: 1637.98 -> 1637.98 h, free 336.95, program 335.83, 0 of 7 exchanges",
-  "21:36:26 dung_StrongholdOfTheGods 1095.98 -> 1095.76 h, 230 s | 233.18 to 470.12 h: 1095.98 -> 1095.76 h, free 170.33, program 167.70, 1 of 8 exchanges",
   "21:41:15 all99m_over 6100.74 -> 6097.89 h, 289 s | 3992.98 to 5042.93 h: 6100.73 -> 6099.97 h, free 1043.36, program 1029.77, 1 of 9 exchanges",
   "21:44:39 all99      1637.98 -> 1625.50 h, 203 s | 564.28 to 820.12 h: 1637.98 -> 1637.98 h, free 237.65, program 235.70, 0 of 7 exchanges",
-  "21:47:42 fletch99m_over 1012.77 -> 1012.77 h, 182 s | 364.26 to 974.34 h: 1012.77 -> 1012.77 h, free 646.26, program 516.05, 0 of 7 exchanges"
+  "21:47:42 fletch99m_over 1012.77 -> 1012.77 h, 182 s | 364.26 to 974.34 h: 1012.77 -> 1012.77 h, free 646.26, program 516.05, 0 of 7 exchanges",
+  "21:49:33 all99      1625.43 -> 1625.43 h, 111 s | 44.67 to 526.08 h: 1625.43 -> 1625.43 h, free 434.44, program 435.39, 0 of 0 exchanges",
+  "21:50:41 all80      571.52 -> 571.51 h, 67 s | 2.89 to 75.70 h: 571.52 -> 571.52 h, free 107.81, program 107.14, 0 of 7 exchanges",
+  "21:50:55 mine99m    468.08 -> 468.08 h, 14 s | 0.00 to 117.67 h: 468.08 -> 468.08 h, free 127.25, program 127.11, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:40:21 cook20     1.275 -> 1.275 h 8 blocks 1653",
-  "21:41:03 cook30     2.352 -> 2.352 h 15 blocks 3744 fletch99m_over@0.2 2.4",
-  "21:41:30 cook40     3.356 -> 3.352 h 35 blocks 662"
+  "21:52:18 cook50     5.658 -> 5.658 h 36 blocks 411",
+  "21:53:01 cook60     11.146 -> 11.146 h 36 blocks 949 str30@1.8 11.2",
+  "21:53:31 cook70     23.722 -> 23.722 h 48 blocks 575"
  ]
 }
