@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:25",
+ "time": "2026-12-23T21:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 6.4,
+ "load": 4.6,
+ "free": 4,
  "lp": true,
  "trade": [
-  "21:07:29 all99      1657.98 -> 1638.66 h, 156 s | 141.97 to 402.44 h: 1657.98 -> 1657.98 h, free 239.91, program 239.82, 0 of 0 exchanges",
-  "21:07:47 cook90     108.25 -> 108.25 h, 17 s | 0.00 to 60.00 h: 108.25 -> 108.25 h, free 58.61, program 58.51, 0 of 0 exchanges",
   "21:13:11 all99m_over 6118.24 -> 6115.53 h, 324 s | 3376.64 to 4218.56 h: 6118.24 -> 6115.53 h, free 834.48, program 827.43, 3 of 14 exchanges",
   "21:18:15 all99      1638.62 -> 1638.56 h, 303 s | 904.48 to 1420.14 h: 1638.62 -> 1638.62 h, free 207.11, program 204.62, 0 of 7 exchanges",
   "21:19:44 dung_Earth_God_Dungeon 220.23 -> 220.23 h, 89 s | 27.26 to 87.26 h: 220.23 -> 220.23 h, free 44.24, program 43.86, 0 of 7 exchanges",
-  "21:23:17 all99      1638.46 -> 1638.26 h, 212 s | 1069.76 to 1305.25 h: 1638.46 -> 1638.46 h, free 104.39, program 104.33, 0 of 0 exchanges"
+  "21:23:17 all99      1638.46 -> 1638.26 h, 212 s | 1069.76 to 1305.25 h: 1638.46 -> 1638.46 h, free 104.39, program 104.33, 0 of 0 exchanges",
+  "21:25:38 all80      572.80 -> 572.80 h, 140 s | 153.40 to 335.32 h: 572.80 -> 572.80 h, free 140.61, program 139.99, 0 of 7 exchanges",
+  "21:26:15 fire99m_over 799.76 -> 799.76 h, 37 s | 549.91 to 657.67 h: 799.76 -> 799.76 h, free 128.53, program 127.19, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:24:12 range90    128.660 -> 128.527 h 270 blocks 181 astro30@0.5 128.7 | stretch 0.05/28 forgo 0.04/11 trim 0.02/9 invest 0.02/34 hoist 0.00/16 guards 0.00/0 later 0.00/0 looks 0.00/15 kitchen 0.00/24 coins 0.00/1",
-  "21:24:27 all90      953.150 -> 951.018 h 950 blocks 95 | invest 1.70/155 trim 0.23/31 looks 0.09/75 later 0.05/150 stretch 0.05/77 coins 0.01/75 forgo 0.00/63 kitchen 0.00/16 hoist 0.00/151 guards 0.00/16",
-  "21:24:36 mine20     0.412 -> 0.412 h 4 blocks 16477"
+  "21:26:54 mine70     9.629 -> 9.629 h 19 blocks 1975",
+  "21:27:34 mine80     18.873 -> 18.873 h 22 blocks 3879 near 19.0",
+  "21:28:03 mine90     37.158 -> 37.158 h 41 blocks 701"
  ]
 }
