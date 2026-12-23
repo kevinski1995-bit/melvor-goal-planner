@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:28",
+ "time": "2026-12-23T21:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.6,
- "free": 5.4,
+ "free": 4,
  "lp": true,
  "trade": [
-  "21:21:04 all90      951.18 -> 951.18 h, 150 s | 35.72 to 243.40 h: 951.18 -> 951.18 h, free 174.95, program 173.34, 0 of 7 exchanges",
-  "21:21:23 herb99m_over 1125.52 -> 1125.52 h, 19 s | 55.17 to 408.27 h: 1125.52 -> 1125.52 h, free 1052.55, program 1004.91, 0 of 7 exchanges",
-  "21:22:32 all80      572.80 -> 572.80 h, 69 s | 110.54 to 221.02 h: 572.80 -> 572.80 h, free 109.68, program 109.34, 0 of 7 exchanges",
   "21:24:13 all99      1638.57 -> 1638.57 h, 101 s | 0.00 to 459.44 h: 1638.57 -> 1638.57 h, free 433.10, program 431.92, 0 of 0 exchanges",
   "21:24:36 craft99    105.95 -> 105.94 h, 22 s | 47.89 to 105.95 h: 105.95 -> 105.94 h, free 46.47, program 40.63, 1 of 9 exchanges",
-  "21:25:47 all70      276.14 -> 276.14 h, 71 s | 50.75 to 115.65 h: 276.14 -> 276.14 h, free 57.43, program 57.32, 0 of 0 exchanges"
+  "21:25:47 all70      276.14 -> 276.14 h, 71 s | 50.75 to 115.65 h: 276.14 -> 276.14 h, free 57.43, program 57.32, 0 of 0 exchanges",
+  "21:28:51 all90      951.18 -> 951.18 h, 184 s | 203.09 to 494.53 h: 951.18 -> 951.18 h, free 237.08, program 234.75, 0 of 7 exchanges",
+  "21:28:55 str99      199.29 -> 199.29 h, 3 s | 73.83 to 133.83 h: 199.29 -> 199.29 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "21:29:58 all60      142.82 -> 142.80 h, 63 s | 13.62 to 73.62 h: 142.80 -> 142.80 h, free 44.36, program 43.94, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:23:27 magic99    417.096 -> 417.083 h 81 blocks 1082 | anneal 0.01/109 coins 0.00/0 trim 0.00/0 looks 0.00/0 guards 0.00/0 hoist 0.00/7 forgo 0.00/2 invest 0.00/15 later 0.00/2 kitchen 0.00/0",
-  "21:23:46 fish99     76.431 -> 76.360 h 43 blocks 3499 summ99@1.7 77.3 | hoist 0.07/26 coins 0.00/0 guards 0.00/0 trim 0.00/0 forgo 0.00/1 invest 0.00/60 anneal 0.00/45 looks 0.00/0 kitchen 0.00/0 later 0.00/1",
-  "21:26:21 thiev99    228.377 -> 228.297 h 126 blocks 1196 near 234.6 | stretch 0.06/56 invest 0.02/46 hoist 0.00/15 later 0.00/5 coins 0.00/0 looks 0.00/3 kitchen 0.00/0 trim 0.00/0 guards 0.00/8 forgo 0.00/2"
+  "21:28:36 wc99       138.464 -> 138.464 h 57 blocks 1156 | forgo 0.00/1 invest 0.00/65 kitchen 0.00/0 later 0.00/1 anneal 0.00/60 trim 0.00/0 looks 0.00/0 hoist 0.00/6 coins 0.00/0 guards 0.00/1",
+  "21:31:14 mine99m    468.076 -> 468.076 h 126 blocks 1477 astro50@2.9 468.1 | rotate 1.18/0 coins 0.00/0 hoist 0.00/6 looks 0.00/0 spread 0.00/16 stretch 0.00/21 forgo 0.00/3 trim 0.00/0 rungs 0.00/45 later 0.00/3 guards ",
+  "21:32:32 all99m     6634.944 -> 6626.301 h 2653 blocks 39 | rungs 9.67/228 forgo 4.02/116 trim 3.90/75 stretch 0.82/85 later 0.54/151 guards 0.25/82 rotate 0.01/75 coins 0.00/0"
  ]
 }
