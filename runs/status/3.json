@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:31",
+ "time": "2026-12-23T21:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.6,
+ "load": 4.6,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "21:16:19 all99m_over 6118.24 -> 6118.24 h, 354 s | 3597.66 to 5109.22 h: 6118.24 -> 6118.24 h, free 1514.82, program 1479.28, 0 of 7 exchanges",
-  "21:17:40 all70      276.28 -> 276.14 h, 80 s | 79.03 to 139.03 h: 276.28 -> 276.28 h, free 58.86, program 58.78, 0 of 0 exchanges",
-  "21:17:47 herb99     84.07 -> 84.07 h, 7 s | 0.00 to 60.00 h: 84.07 -> 84.07 h, free 81.51, program 81.51, 0 of 0 exchanges",
   "21:25:25 all99      1638.57 -> 1638.57 h, 458 s | 370.97 to 1126.72 h: 1638.57 -> 1638.57 h, free 641.18, program 636.21, 0 of 5 exchanges",
   "21:26:47 all60      142.82 -> 142.80 h, 81 s | 0.66 to 60.66 h: 142.80 -> 142.80 h, free 42.96, program 41.35, 0 of 7 exchanges",
-  "21:27:09 mine99m_over 458.39 -> 458.39 h, 21 s | 191.77 to 447.31 h: 458.39 -> 458.39 h, free 254.74, program 254.75, 0 of 0 exchanges"
+  "21:27:09 mine99m_over 458.39 -> 458.39 h, 21 s | 191.77 to 447.31 h: 458.39 -> 458.39 h, free 254.74, program 254.75, 0 of 0 exchanges",
+  "21:31:39 all99      1638.57 -> 1637.68 h, 270 s | 383.49 to 890.89 h: 1638.57 -> 1638.57 h, free 434.32, program 420.48, 0 of 7 exchanges",
+  "21:34:06 all90      950.29 -> 950.29 h, 147 s | 301.90 to 522.61 h: 950.29 -> 950.29 h, free 211.04, program 211.81, 0 of 0 exchanges",
+  "21:35:16 slay90     237.22 -> 237.22 h, 69 s | 0.00 to 60.00 h: 237.22 -> 237.22 h, free 17.31, program 16.78, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:25:24 fish10     0.293 -> 0.293 h 5 blocks 31130 near 0.3",
-  "21:30:34 all80      572.803 -> 572.665 h 661 blocks 629 | later 0.05/146 trim 0.05/12 stretch 0.03/156 looks 0.00/151 hoist 0.00/55 coins 0.00/36 kitchen 0.00/5 guards 0.00/10 forgo 0.00/14 invest 0.00/226",
-  "21:31:16 fish20     0.700 -> 0.700 h 8 blocks 15215 fish50 0.7"
+  "21:31:43 fish30     1.722 -> 1.722 h 10 blocks 3673",
+  "21:32:22 fish40     3.280 -> 3.280 h 16 blocks 5509 near 3.3",
+  "21:32:48 fish50     5.887 -> 5.887 h 18 blocks 3413"
  ]
 }
