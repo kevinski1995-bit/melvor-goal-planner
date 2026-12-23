@@ -43,7 +43,7 @@ export function upgrade(key) {
   const m = /^(.+):([su])(\d+):(\d+)$/.exec(rest), o = m && game.astrology.actions.getObjectByID(m[1]), l = o && (m[2] === 's' ? o.standardModifiers : o.uniqueModifiers), mod = l && l[+m[3]]
   return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Astrology', obj: o, kind: k, star: m ? m[2] : '', n: m ? +m[3] + 1 : 0, rank: m ? +m[4] : 0, mod }
 }
-export const foods = () => meta.food, bones = () => meta.bones, chests = () => meta.chests, packs = () => meta.packs || [], keeps = (id) => keep.has(id)
+export const foods = () => meta.food, bones = () => meta.bones, chests = () => meta.chests, keeps = (id) => keep.has(id)
 export function owned(key) {
   const u = upgrade(key); if (!u.obj) return false
   if (u.kind === 'shop') return game.shop.getPurchaseCount(u.obj) > 0
@@ -59,6 +59,7 @@ export const runs = () => [...new Set(meta.dungeons.map((d) => d.split('/')[0]))
 export const category = (id) => loose(game.combat.slayerTask.categories, id)
 export const aurora = (id) => id && loose(game.auroraSpells, id), curse = (id) => id && loose(game.curseSpells, id)
 export const bought = (id) => { if (id.startsWith('pet:')) return game.shop.purchases.find((p) => p.contains.pet && p.contains.pet.id === id.slice(4)); const m = /^(?:upgrade|pack):(.+)$/.exec(id); return m ? loose(game.shop.purchases, m[1]) : undefined }
+export const chest = (id) => id.startsWith('pack:') ? item(id.slice(5)) : undefined      // a chest that is made of shards in the bank and opened at once
 export const SLOT = 'melvorD:Extra_Bank_Slot', TOKEN = 'melvorF:Bank_Slot_Token', slots = () => { const p = game.shop.purchases.getObjectByID(SLOT); return p ? game.shop.getPurchaseCount(p) : 0 }      // slots of the bank that were bought
 export const readings = () => meta.read, crown = () => meta.crown, isRead = (id) => (id === 'melvorF:Merchants_Permit' ? !!game.merchantsPermitRead : !!game.fishing.secretAreaUnlocked)
 const pet = (id) => game.pets.getObjectByID(id.slice(4))
@@ -74,7 +75,7 @@ export function stock() {
   m.set('currency:SlayerCoins', game.slayerCoins.amount)
   for (const o of runs()) { const n = clears(o.id); if (n) m.set('cleared:' + o.id, n) }
   for (const id of meta.items) {
-    if (id.startsWith('pack:') || packs().includes(id)) { if (S.packs && S.packs[id]) m.set(id, S.packs[id]); else m.delete(id); continue } const p = bought(id); if (p && game.shop.getPurchaseCount(p) > 0) m.set(id, 1)      // the game does not count purchases that only bring items: the book of the mod does
+    if (id.startsWith('pack:')) { if (S.packs && S.packs[id]) m.set(id, S.packs[id]); continue } const p = bought(id); if (p && game.shop.getPurchaseCount(p) > 0) m.set(id, 1)      // the game does not count purchases that only bring items: the book of the mod does
     if (id.startsWith('pet:')) { const x = pet(id); if (x && game.petManager.isPetUnlocked(x)) m.set(id, 1) }
   }
   for (const [, z] of game.cooking.stockpileItems) add(z.item, z.quantity)      // cooked on the side, not collected yet
@@ -113,7 +114,7 @@ export function live() {
   const known = new Set(meta.acts.map((a) => a[0] + a[2])), extra = {}
   for (const id of new Set(meta.acts.map((a) => a[0]))) { const s = skill(id); if (!s || !s.actions) continue; const l = s.actions.filter((a) => (a.realm === undefined || a.realm.id === REALM) && !known.has(id + a.id)); if (l.length) extra[id] = l.map((a) => a.name) }
   const off = (id) => { const s = skill(id); return !s || s.isUnlocked === false }, no = { skills: meta.skills.filter(off), acts: [], monsters: meta.monsters.filter((id) => !game.monsters.getObjectByID(id)), dungeons: meta.dungeons.filter((id) => !dungeon(id)), boosts: meta.boosts.filter((b) => b[1] !== 'auto' && !upgrade(b[0]).obj).map((b) => b[0]), shopItems: [] }
-  meta.acts.forEach(([sk, kind, id], n) => { if (id.split('&').some((x) => !action(sk, x, kind))) no.acts.push(n) }); meta.shopItems.forEach((id, n) => { if (!item(id) && !bought(id)) no.shopItems.push(n) })
+  meta.acts.forEach(([sk, kind, id], n) => { if (id.split('&').some((x) => !action(sk, x, kind))) no.acts.push(n) }); meta.shopItems.forEach((id, n) => { if (!item(id) && !bought(id) && !chest(id)) no.shopItems.push(n) })
   return { acts, most: uses(), sell: prices, missing, extra, no }
 }
 
@@ -197,7 +198,7 @@ export function look(b) {
   if (b.k === 'buy') {
     if (b.slots) { const p = game.shop.purchases.getObjectByID(SLOT); return { name: p.name, media: p.media, page: 'melvorD:Shop' } } if (b.raze !== undefined) return { name: game.agility.name, media: game.agility.media, page: 'melvorD:Agility' }
     if (b.own) { const l = b.own.map(upgrade), u = l[l.length - 1]; return { name: u.name, media: u.media, page: u.page, up: u } }
-    const i = item(b.item) || bought(b.item); return { name: i ? i.name : b.item, media: media(i), page: b.cost && b.cost.length ? 'melvorD:Bank' : 'melvorD:Shop' }
+    const i = item(b.item) || bought(b.item) || chest(b.item); return { name: i ? i.name : b.item, media: media(i), page: b.cost && b.cost.length ? 'melvorD:Bank' : 'melvorD:Shop' }
   }
   if (b.kind === 'course') return { name: game.agility.name, media: game.agility.media, page: 'melvorD:Agility' }
   if (b.tasks) { const c = loose(game.combat.slayerTask.categories, b.tasks); return { name: `${game.slayer.name}: ${c ? c.name : b.tasks}`, media: game.slayer.media, page: 'melvorD:Combat', badge: pic('assets/media/skills/combat/combat.png') } }

@@ -88,12 +88,12 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     collect(); if (b.slots) { const p = purchase(G.SLOT), n = b.slots - G.slots(); if (!p) return false; raise(gpOf(p, n), b); return buy(p, n) > 0 }
     if (b.raze !== undefined) { const a = game.agility; if (a.isActive && !a.stop()) return false; a.destroyObstacle(b.raze); return true }
     if (b.own) return b.own.filter((k) => !G.owned(k)).every((k) => own(k, b))
-    if (b.item === CLUE) return clue(); const i = G.item(b.item), up = G.bought(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.item.startsWith('pack:')) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + got; if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
+    if (b.item === CLUE) return clue(); const up = G.bought(b.item), i = G.item(b.item) || !up && G.chest(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.item.startsWith('pack:')) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + got; if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
     if (b.charges) { const p = game.shop.purchases.find((p) => p.contains.itemCharges && p.contains.itemCharges.item === i); if (!p) return false; const n = Math.max(1, Math.round(b.qty / p.contains.itemCharges.quantity)); raise(gpOf(p, n), b); return buy(p, n) > 0 }
     const miss = Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6), p = seller(i); if (miss <= 0) return true
     if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); fetch(game.shop.getPurchaseCosts(p, n).getItemQuantityArray(), b); raise(gpOf(p, n), b); const got = buy(p, n); if (got && b.stock) S.gath[i.id] = (S.gath[i.id] || 0) + got * p.contains.items[0].quantity; return got > 0 }      // bought for a step for GP
     const u = upgradeOf(i); if (!u) return false; const n = Math.ceil(miss / u.upgradedQuantity); fetch(u.itemCosts.map((z) => ({ item: z.item, quantity: z.quantity * n })), b); raise(n * u.currencyCosts.filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
-    if (bank().getMaxUpgradeQuantity(u) < 1) return false; const q0 = qty(i); bank().upgradeItemOnClick(u, n); if (G.packs().includes(i.id)) { if (qty(i) > q0) (S.packs ||= {})[i.id] = (S.packs[i.id] || 0) + qty(i) - q0 } else if (b.stock && qty(i) > q0) S.gath[i.id] = (S.gath[i.id] || 0) + qty(i) - q0; return true      // chests that the plan counts as opened
+    if (bank().getMaxUpgradeQuantity(u) < 1) return false; const q0 = qty(i); bank().upgradeItemOnClick(u, n); if (b.item.startsWith('pack:')) { if (qty(i) > q0) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + qty(i) - q0 } else if (b.stock && qty(i) > q0) S.gath[i.id] = (S.gath[i.id] || 0) + qty(i) - q0; return true      // chests that the plan counts as opened
   }
   /* materials that come from the shop, for the rest of the block */
   function supply(b, part) {
@@ -354,8 +354,15 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function pool(b) {
     const k = G.skill(b.skill); if (!k || !k.hasMastery || b.kind === 'altmagic') return; const r = realm(), low = 0.95 * k.getBaseMasteryPoolCap(r), get = () => k.getMasteryPoolXP(r) - low, top = Math.max(k.getMasteryPoolCap(r) - low, get()), l = S.plan.masteries && S.plan.masteries[b.skill]
     const cost = (a) => { const n = k.getMasteryLevel(a); return n >= 99 ? Infinity : Math.ceil(G.xpFor(n + 1) + 1 - k.getMasteryXP(a)) }, pay = (a) => { const q = cost(a); if (!(q > 0 && q <= get())) return false; k.exchangePoolXPForActionXP(a, q); return true }
+    if (l && l.length && top < G.xpFor(99) - G.xpFor(98)) {      // skills with few masteries (`scarce` in planner.js): the high levels cost more than can ever be free, only the running action can be paid there shortly before each level. The cheap levels of the others wait for a full pool
+      let L = 1; while (L < 99 && G.xpFor(L + 1) - G.xpFor(L) <= top) L++; const xl = G.xpFor(L), z = l.map(([id, x, need]) => [k.actions.getObjectByID(id), x, need]).filter((v) => v[0]); let cheap = 0, open = 0; for (const [a, x, need] of z) { const y = k.getMasteryXP(a); if (y < x) { open += x - y; if (y < xl && k.xp >= need) cheap += Math.min(xl, x) - y } }
+      if (cheap < open / 6) {
+        for (const a of b.act ? b.act.split('&').map((id) => G.action(b.skill, id)) : []) { const v = a && z.find((y) => y[0] === a); if (v) while (k.getMasteryXP(a) < v[1] && pay(a)); } if (get() < top - 2) return
+        for (const [id, x, need] of [...(b.ord || []), ...l]) { const a = k.actions.getObjectByID(id); if (a && k.xp >= need && k.getMasteryXP(a) < x && pay(a)) return } return
+      }
+    }
     if (l && l.length) { for (const [id, x, need] of [...(b.ord || []), ...l]) { const a = k.actions.getObjectByID(id); if (!a || k.xp < need) continue; while (k.getMasteryXP(a) < x && pay(a)); if (k.getMasteryXP(a) < x && cost(a) <= top) return } return }
-    if (!b.pool) return; const a = b.act && G.action(b.skill, b.act), mm = S.meta.mm[b.skill]; if (!a || !mm) return; while (mm[k.getMasteryLevel(a)] && pay(a));
+    if (!b.pool) return; const mm = S.meta.mm[b.skill]; if (!b.act || !mm) return; for (;;) { const a = b.act.split('&').map((id) => G.action(b.skill, id)).filter((x) => x && mm[k.getMasteryLevel(x)]).sort((x, y) => cost(x) - cost(y))[0]; if (!a || !pay(a)) return }
   }
 
   /* ---- staying alive */
