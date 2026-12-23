@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:53",
+ "time": "2026-12-23T23:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
+ "load": 5.8,
  "free": 5.2,
  "lp": true,
  "trade": [
-  "23:36:22 all90      940.49 -> 940.49 h, 137 s | 194.61 to 468.56 h: 940.49 -> 940.49 h, free 216.53, program 214.34, 0 of 7 exchanges",
-  "23:36:35 mine99m    467.96 -> 467.96 h, 12 s | 213.63 to 356.86 h: 467.96 -> 467.96 h, free 136.91, program 136.91, 0 of 0 exchanges",
-  "23:37:48 all60      141.94 -> 141.94 h, 73 s | 11.97 to 71.97 h: 141.94 -> 141.94 h, free 42.15, program 41.52, 0 of 7 exchanges",
   "23:42:39 all99m_over 6036.72 -> 6033.05 h, 291 s | 3240.38 to 4942.33 h: 6036.72 -> 6036.72 h, free 1686.79, program 1657.48, 0 of 7 exchanges",
   "23:48:22 dung_Impending_Darkness 3081.77 -> 3077.37 h, 342 s | 982.38 to 1461.77 h: 3081.77 -> 3077.37 h, free 416.73, program 329.63, 1 of 8 exchanges",
-  "23:51:56 all90      939.47 -> 939.47 h, 214 s | 0.00 to 260.89 h: 939.47 -> 939.47 h, free 233.90, program 232.27, 0 of 7 exchanges"
+  "23:51:56 all90      939.47 -> 939.47 h, 214 s | 0.00 to 260.89 h: 939.47 -> 939.47 h, free 233.90, program 232.27, 0 of 7 exchanges",
+  "23:55:05 all99      1606.27 -> 1602.05 h, 189 s | 725.77 to 928.95 h: 1606.27 -> 1606.27 h, free 162.78, program 155.83, 0 of 7 exchanges",
+  "23:55:28 thiev99m_over 518.26 -> 518.26 h, 22 s | 94.18 to 242.02 h: 518.26 -> 518.26 h, free 162.11, program 162.11, 0 of 0 exchanges",
+  "23:56:52 all99      1602.05 -> 1602.05 h, 84 s | 0.00 to 390.64 h: 1602.05 -> 1602.05 h, free 368.51, program 369.96, 0 of 0 exchanges"
  ],
  "plans": [
-  "23:51:23 dung_Fire_God_Dungeon 267.059 -> 265.065 h 515 blocks 267 | stretch 0.94/62 kitchen 0.43/8 forgo 0.38/8 trim 0.20/2 hoist 0.04/15 later 0.00/4 coins 0.00/0 looks 0.00/15 invest 0.00/19 guards 0.00/2",
-  "23:52:19 dung_Dragons_Den 10.792 -> 10.751 h 119 blocks 537 str60@0.6 11.3",
-  "23:52:49 dung_Miolite_Caves 9.685 -> 9.685 h 68 blocks 135"
+  "23:56:54 dung_Into_the_Mist 880.035 -> 879.835 h 648 blocks 44 | trim 0.16/16 stretch 0.03/16 later 0.01/17 looks 0.00/15 hoist 0.00/16 guards 0.00/17 coins 0.00/0 forgo 0.00/15 invest 0.00/15 kitchen 0.00/5",
+  "23:57:25 dung_StrongholdOfTheUndead 8.305 -> 8.305 h 66 blocks 147",
+  "23:57:57 dung_StrongholdOfMagic 27.386 -> 27.381 h 144 blocks 209"
  ]
 }
