@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T16:47",
+ "time": "2026-12-23T16:57",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.5,
- "free": 12.5,
+ "load": 5.5,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "16:05:31 magic99    418.18 -> 418.18 h, 15 s | 0.00 to 261.59 h: 418.18 -> 418.18 h, free 417.86, program 417.85, 0 of 0 exchanges",
-  "16:12:43 all99      1782.56 -> 1782.56 h, 431 s | 621.98 to 1097.75 h: 1782.56 -> 1782.56 h, free 412.26, program 394.50, 0 of 7 exchanges",
   "16:14:45 all70      283.78 -> 283.78 h, 122 s | 84.81 to 157.38 h: 283.78 -> 283.78 h, free 66.31, program 66.31, 0 of 0 exchanges",
   "16:15:56 slay90     236.42 -> 236.42 h, 70 s | 0.00 to 60.00 h: 236.42 -> 236.42 h, free 16.81, program 16.10, 0 of 7 exchanges",
   "16:31:20 fletch99m_over 1146.12 -> 1138.85 h, 123 s | 276.58 to 515.57 h: 1146.12 -> 1138.85 h, free 398.76, program 367.87, 6 of 14 exchanges",
-  "16:32:43 all90      1008.08 -> 1007.90 h, 83 s | 0.00 to 301.20 h: 1007.90 -> 1007.90 h, free 249.97, program 251.43, 0 of 0 exchanges"
+  "16:32:43 all90      1008.08 -> 1007.90 h, 83 s | 0.00 to 301.20 h: 1007.90 -> 1007.90 h, free 249.97, program 251.43, 0 of 0 exchanges",
+  "16:48:24 fletch99m_over 1146.12 -> 1146.12 h, 67 s | 594.60 to 899.47 h: 1146.12 -> 1146.12 h, free 454.58, program 349.43, 0 of 7 exchanges",
+  "16:55:22 all90      1008.08 -> 1006.44 h, 418 s | 31.24 to 692.97 h: 1008.08 -> 1008.08 h, free 545.67, program 534.33, 0 of 7 exchanges"
  ],
  "plans": [
-  "16:37:00 magic60    18.795 -> 18.795 h 18 blocks 425",
-  "16:47:16 round 0: 352 goals, 30 s each",
-  "16:47:40 summ10     0.974 -> 0.974 h 8 blocks 4365"
+  "16:55:46 magic50    9.940 -> 9.914 h 48 blocks 1068 near 10.1",
+  "16:56:14 magic60    18.795 -> 18.795 h 18 blocks 340",
+  "16:56:57 magic70    38.067 -> 38.067 h 21 blocks 774 mine40@1.7 39.1"
  ]
 }
