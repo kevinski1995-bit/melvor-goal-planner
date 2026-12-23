@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:23",
+ "time": "2026-12-23T20:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.4,
+ "load": 4.9,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "20:03:06 all99m_over 6251.59 -> 6224.32 h, 373 s | 566.00 to 2181.13 h: 6251.59 -> 6251.59 h, free 1366.49, program 1327.74, 0 of 7 exchanges",
-  "20:04:13 thiev99    231.95 -> 231.95 h, 66 s | 0.00 to 62.29 h: 231.95 -> 231.95 h, free 148.01, program 146.40, 0 of 7 exchanges",
   "20:10:39 all90      962.76 -> 962.41 h, 385 s | 173.00 to 685.82 h: 962.76 -> 962.76 h, free 340.07, program 335.30, 0 of 7 exchanges",
   "20:13:51 all99      1680.38 -> 1678.57 h, 192 s | 657.98 to 961.36 h: 1680.38 -> 1680.38 h, free 262.61, program 260.74, 0 of 7 exchanges",
   "20:15:30 dung_StrongholdOfDragons 344.28 -> 344.28 h, 99 s | 26.68 to 176.11 h: 344.28 -> 344.28 h, free 46.63, program 46.11, 0 of 7 exchanges",
-  "20:20:14 all99      1678.46 -> 1675.74 h, 284 s | 633.63 to 1151.76 h: 1678.46 -> 1678.46 h, free 438.89, program 427.96, 0 of 7 exchanges"
+  "20:20:14 all99      1678.46 -> 1675.74 h, 284 s | 633.63 to 1151.76 h: 1678.46 -> 1678.46 h, free 438.89, program 427.96, 0 of 7 exchanges",
+  "20:24:24 all99m_over 6203.27 -> 6184.56 h, 249 s | 4457.18 to 5807.33 h: 6203.27 -> 6203.05 h, free 1163.07, program 1126.01, 1 of 11 exchanges",
+  "20:25:36 rune99m_over 735.04 -> 735.04 h, 71 s | 0.00 to 486.88 h: 735.04 -> 735.04 h, free 492.05, program 490.56, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:18:20 astro70    13.374 -> 13.374 h 7 blocks 15978",
-  "20:18:58 astro80    30.429 -> 30.429 h 8 blocks 7443 near 30.4",
-  "20:21:35 all80      575.844 -> 574.607 h 656 blocks 1467 | stretch 0.45/273 looks 0.29/136 later 0.20/85 coins 0.06/67 forgo 0.03/20 trim 0.03/5 invest 0.00/154 hoist 0.00/34 guards 0.00/18 kitchen 0.00/17"
+  "20:26:21 summ50     11.744 -> 11.744 h 41 blocks 494",
+  "20:26:51 summ60     23.976 -> 23.976 h 63 blocks 431",
+  "20:27:37 summ70     42.195 -> 42.195 h 59 blocks 814 summ80 44.9"
  ]
 }
