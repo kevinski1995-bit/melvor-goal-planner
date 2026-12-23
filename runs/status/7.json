@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T16:56",
+ "time": "2026-12-23T17:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 6.4,
+ "load": 5,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "15:55:13 all99m     6030.99 -> 6030.99 h, 333 s | 3033.44 to 6026.35 h: 6030.99 -> 6030.99 h, free 2577.81, program 306093.99, 0 of 0 exchanges",
-  "16:00:58 all99      1783.13 -> 1783.13 h, 344 s | 86.87 to 532.68 h: 1783.13 -> 1783.13 h, free 400.39, program 391.92, 0 of 7 exchanges",
-  "16:02:08 pray99     370.12 -> 370.12 h, 69 s | 29.49 to 259.08 h: 370.12 -> 370.12 h, free 34.87, program 34.68, 0 of 7 exchanges",
   "16:07:09 all99m     6030.16 -> 6030.11 h, 301 s | 3101.75 to 4733.23 h: 6030.16 -> 6030.16 h, free 1541.08, program 1486.91, 0 of 7 exchanges",
   "16:14:03 all99      1783.13 -> 1783.13 h, 413 s | 614.56 to 1138.84 h: 1783.13 -> 1783.13 h, free 501.89, program 482.60, 0 of 7 exchanges",
-  "16:15:31 smith99m   946.56 -> 974.06 h, 87 s | 664.80 to 856.04 h: 946.56 -> 930.33 h, free 241.68, program 172.27, 7 of 14 exchanges"
+  "16:15:31 smith99m   946.56 -> 974.06 h, 87 s | 664.80 to 856.04 h: 946.56 -> 930.33 h, free 241.68, program 172.27, 7 of 14 exchanges",
+  "16:57:50 all99m     7910.57 -> 7885.67 h, 510 s | 3495.00 to 5785.22 h: 7910.57 -> 7910.57 h, free 2083.54, program 1963.48, 0 of 3 exchanges",
+  "16:58:23 pray99     372.84 -> 372.84 h, 33 s | 29.15 to 137.15 h: 372.84 -> 372.84 h, free 34.39, program 34.34, 0 of 0 exchanges",
+  "17:03:50 all70      303.93 -> 302.14 h, 326 s | 5.51 to 147.13 h: 302.14 -> 302.14 h, free 127.68, program 125.29, 0 of 7 exchanges"
  ],
  "plans": [
-  "16:53:14 pray70     67.395 -> 66.398 h 163 blocks 91",
-  "16:54:12 slay80     121.799 -> 121.782 h 182 blocks 95",
-  "16:55:54 pray80     147.531 -> 145.544 h 336 blocks 63 mine60@2.3 149.5"
+  "17:03:34 dung_Frozen_Cove 3.899 -> 3.880 h 74 blocks 171",
+  "17:04:04 dung_Deep_Sea_Ship 4.383 -> 4.361 h 60 blocks 105",
+  "17:05:00 dung_Volcanic_Cave 19.947 -> 19.838 h 127 blocks 194 all99@0.0 19.9"
  ]
 }
