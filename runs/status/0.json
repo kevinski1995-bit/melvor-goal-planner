@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T14:37",
+ "time": "2026-12-23T14:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 5.2,
+ "load": 5.6,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "14:14:17 all99      1797.84 -> 1797.84 h, 166 s | 507.31 to 988.89 h: 1797.84 -> 1797.84 h, free 418.91, program 417.80, 0 of 0 exchanges",
-  "14:14:42 craft99    122.74 -> 122.74 h, 25 s | 33.29 to 93.29 h: 122.74 -> 122.74 h, free 74.50, program 74.54, 0 of 0 exchanges",
-  "14:20:16 all99m     6091.34 -> 6079.47 h, 334 s | 3433.95 to 5254.70 h: 6091.34 -> 6091.34 h, free 1799.68, program 1778.83, 0 of 7 exchanges",
   "14:27:47 all99      1794.25 -> 1793.91 h, 451 s | 17.59 to 419.59 h: 1794.25 -> 1794.25 h, free 394.39, program 392.93, 0 of 7 exchanges",
   "14:28:26 dung_StrongholdOfDragons 372.72 -> 372.72 h, 39 s | 270.98 to 348.03 h: 372.72 -> 372.72 h, free 44.98, program 44.98, 0 of 0 exchanges",
-  "14:35:47 all90      1012.27 -> 1012.27 h, 441 s | 328.83 to 776.59 h: 1012.27 -> 1012.27 h, free 310.77, program 305.16, 0 of 6 exchanges"
+  "14:35:47 all90      1012.27 -> 1012.27 h, 441 s | 328.83 to 776.59 h: 1012.27 -> 1012.27 h, free 310.77, program 305.16, 0 of 6 exchanges",
+  "14:42:23 all99m     6070.97 -> 6068.26 h, 395 s | 3725.70 to 5632.48 h: 6069.70 -> 6068.26 h, free 1848.54, program 1801.32, 1 of 8 exchanges",
+  "14:42:38 herb99     84.36 -> 84.36 h, 14 s | 0.00 to 60.00 h: 84.36 -> 84.36 h, free 81.81, program 81.76, 0 of 0 exchanges",
+  "14:46:12 all90      1012.27 -> 1011.97 h, 214 s | 118.73 to 427.35 h: 1012.27 -> 1012.27 h, free 270.39, program 268.67, 0 of 7 exchanges"
  ],
  "plans": [
-  "14:36:05 range60    17.628 -> 17.628 h 98 blocks 313",
-  "14:36:18 range50    10.388 -> 10.388 h 92 blocks 588 near 12.0",
-  "14:37:03 range70    32.562 -> 32.535 h 107 blocks 362 range80 33.2"
+  "14:40:33 mine40     1.605 -> 1.605 h 9 blocks 16121 mine60 1.6",
+  "14:41:04 mine50     3.223 -> 3.223 h 12 blocks 9422",
+  "14:41:53 mine60     5.060 -> 5.060 h 19 blocks 10235 near 5.1"
  ]
 }
