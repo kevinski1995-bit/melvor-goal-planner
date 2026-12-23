@@ -28,7 +28,7 @@ const unite = (P, p, V, X, end, stat = { n: 0, ok: 0 }) => {
 }
 module.exports = { edits, unite, key }
 /* versions of a plan that were pushed: { s: the name of its file in git, d: the plan, x: its genes } */
-const version = (c, g, model) => { try { const s = git('rev-parse', `${c}:runs/plans/${g}.json`).trim(); return { s, get: () => { const d = JSON.parse(git('cat-file', 'blob', s)); return d.model === model ? { s, d, x: d.genes.map(x => C.from(x)) } : null } } } catch { return null } }
+const version = (c, g, model) => { try { const s = git('rev-parse', `${c}:runs/plans/${g}.json`).trim(); return { s, get: () => { const d = JSON.parse(git('cat-file', 'blob', s)); return d.model === model ? { s, d: { seconds: d.seconds }, x: d.genes.map(x => C.from(x)) } : null } } } catch { return null } }
 const count = l => { const m = new Map(); for (const x of l) { const k = key(x); m.set(k, (m.get(k) || 0) + 1) } return m }, far = (a, b) => { let d = 0; for (const [k, n] of a) d += Math.abs(n - (b.get(k) || 0)); for (const [k, n] of b) if (!a.has(k)) d += n; return d }
 if (require.main === module) {
   const refs = git('for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin').split('\n').filter(r => /\/(cloud-|pc-runs|claude\/project-thread-)/.test(r)), log = s => console.log(new Date().toISOString().slice(11, 19), s), h = x => (x / 3600).toFixed(2), S = require('./spread.js')

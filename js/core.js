@@ -185,13 +185,13 @@ class Core {
   /* number of the set of boosts of a state (ok: forgotten wherever cm is), and of those among them that matter for action a: short keys, without going through the list every time */
   ownId(st) { if (st.ok) return st.ok; const R = this.T.reg, M = R.owns ||= new Map(), k = String.fromCharCode.apply(null, st.own); let n = M.get(k); if (!n) { if (M.size > 40000) M.clear(); M.set(k, n = R.ownN = (R.ownN || 0) + 1) } return st.ok = n }
   owned(st, a) {
-    const n = this.ownId(st), Q = a.owns_ ||= new Map(); let z = Q.get(n); if (z !== undefined) return z; const I = this.T.reg.ownK ||= new Map(); let k = ''; for (const b of a.boost) { const n = st.own[b[0]]; if (n) k += n > 1 ? b[0] + 'x' + n + ',' : b[0] + ',' }
+    const n = this.ownId(st), Q = a.owns_ ||= new Map(); let z = Q.get(n); if (z !== undefined) return z; if (Q.size > 3000) Q.clear(); const I = this.T.reg.ownK ||= new Map(); let k = ''; for (const b of a.boost) { const n = st.own[b[0]]; if (n) k += n > 1 ? b[0] + 'x' + n + ',' : b[0] + ',' }
     z = I.get(k); if (z === undefined) I.set(k, z = I.size); if (Q.size > 3000) Q.clear(); Q.set(n, z); return z      // (the number belongs to the text: several actions may have the same key)
   }
   /* context of a block: action, variant and worn gear are fixed, owned boosts too -> table of rate records */
   ctx(st, a, ci, gear) {
     let k = `${a.key}|${a.idx}|${ci}|${this.owned(st, a)}|`; for (let n = 0; n < gear.length; n++) { const g = gear[n]; k += g[4] ? g[0] + '*,' : g[0] + ',' }
-    let z = this.ctxs.get(k); if (!z) { if (this.ctxs.size > 60000) this.ctxs.clear(); z = { a, ci, c: a.combos ? a.combos[ci] : null, gear, own: st.own, tab: new Map() }; this.ctxs.set(k, z) } return z
+    let z = this.ctxs.get(k); if (!z) { if (this.ctxs.size > 25000) this.ctxs.clear(); z = { a, ci, c: a.combos ? a.combos[ci] : null, gear, own: st.own, tab: new Map() }; this.ctxs.set(k, z) } return z
   }
   at(z, st) {
     if (z.a.two) return this.both(z, st); if (z.a.turns) return this.rotate(z, st); const a = z.a, s = a.skill, ml = a.m >= 0 ? this.level(st.mxp[a.m]) : 0, mt = a.m >= 0 ? this.mtier[s][ml] : 0, ps = this.poolStep(st, s), lv = a.kind === 'thieving' ? this.level(st.xp[s]) : z.c && z.c.bf > 1 ? this.fire(st) : 0, k = (mt * 8 + ps) * 128 + lv
@@ -294,7 +294,7 @@ class Core {
     if (M.size > 50000) M.clear(); M.set(key, o); return o
   }
   shares(k, R) {
-    let o = (this.turn_ ||= new Map()).get(k); if (o) return o; if (this.turn_.size > 50000) this.turn_.clear(); const n = R.length, l = R.map(r => r.rock)
+    let o = (this.turn_ ||= new Map()).get(k); if (o) return o; if (this.turn_.size > 20000) this.turn_.clear(); const n = R.length, l = R.map(r => r.rock)
     if (!this.raw) {
       const H = l.map(r => r[4]), hp = H.slice(), back = new Float64Array(n), t = new Float64Array(n), sure = l.every(r => r[2] === 1), far = sure ? 0 : this.wearout(l[0][0], H[0], l[0][2]), rare = far > 200, from = rare ? 0 : 9e5, end = from + (sure ? 1.8e6 + 40 * Math.max(...l.map(r => r[3] + r[0] * r[4])) : 8000 * l[0][0]); let T = 0, wait = 0, beat = 1e4, x = 88172645, gone = 0
       const go = to => { for (; beat <= to; beat += 1e4) for (let j = 0; j < n; j++) { if (back[j] && back[j] <= beat) { back[j] = 0; hp[j] = H[j] } if (!back[j] && hp[j] < H[j]) hp[j]++ } for (let j = 0; j < n; j++) if (back[j] && back[j] <= to) { back[j] = 0; hp[j] = H[j] } }
