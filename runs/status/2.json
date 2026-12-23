@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T17:14",
+ "time": "2026-12-23T17:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 6.2,
+ "load": 5.5,
+ "free": 9.3,
  "lp": true,
  "trade": [
-  "16:34:24 all90      1006.38 -> 1006.38 h, 105 s | 0.00 to 258.68 h: 1006.38 -> 1006.38 h, free 221.96, program 223.74, 0 of 0 exchanges",
-  "16:46:30 craft99m   1084.24 -> 1084.24 h, 30 s | 130.77 to 287.10 h: 1084.24 -> 1084.24 h, free 150.17, program 150.17, 0 of 0 exchanges",
-  "16:56:03 all99m_over 6831.53 -> 6735.28 h, 572 s | 5174.17 to 6395.44 h: 6830.61 -> 6735.28 h, free 1266.36, program 913.85, 6 of 9 exchanges",
-  "17:00:27 all90      1006.00 -> 1005.69 h, 264 s | 332.83 to 480.51 h: 1005.99 -> 1005.85 h, free 148.06, program 146.62, 1 of 11 exchanges",
   "17:02:34 dung_StrongholdOfDragons 377.48 -> 377.48 h, 126 s | 84.98 to 298.78 h: 377.48 -> 377.48 h, free 73.39, program 73.17, 0 of 7 exchanges",
-  "17:08:57 craft99m   1084.24 -> 1084.24 h, 16 s | 509.57 to 790.45 h: 1084.24 -> 1084.24 h, free 564.74, program 441.89, 0 of 7 exchanges"
+  "17:08:57 craft99m   1084.24 -> 1084.24 h, 16 s | 509.57 to 790.45 h: 1084.24 -> 1084.24 h, free 564.74, program 441.89, 0 of 7 exchanges",
+  "17:17:40 all99m_over 6830.63 -> 6830.56 h, 522 s | 2975.16 to 4951.65 h: 6830.56 -> 6830.56 h, free 1764.23, program 1704.62, 0 of 4 exchanges",
+  "17:21:28 all90      990.81 -> 990.52 h, 228 s | 298.31 to 549.51 h: 990.52 -> 990.52 h, free 232.37, program 228.96, 0 of 7 exchanges",
+  "17:22:43 dung_StrongholdOfDragons 377.48 -> 377.48 h, 74 s | 8.87 to 129.35 h: 377.48 -> 377.48 h, free 50.59, program 49.72, 0 of 7 exchanges",
+  "17:24:24 all99      1801.21 -> 1801.21 h, 101 s | 222.45 to 522.07 h: 1801.21 -> 1801.21 h, free 282.11, program 282.02, 0 of 0 exchanges"
  ],
  "plans": [
-  "17:11:40 smith30    1.008 -> 1.006 h 12 blocks 4384",
-  "17:12:06 smith40    2.013 -> 2.013 h 11 blocks 3458",
-  "17:12:48 smith50    4.548 -> 4.526 h 13 blocks 2823 mine40@1.7 4.5"
+  "17:20:17 smith70    24.455 -> 24.403 h 42 blocks 1376",
+  "17:21:03 smith80    58.167 -> 58.096 h 34 blocks 1362 mine90@7.1 59.6",
+  "17:22:16 smith90    115.442 -> 114.935 h 108 blocks 838"
  ]
 }
