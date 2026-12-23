@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T17:20",
+ "time": "2026-12-23T17:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 8.2,
+ "load": 4.7,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "16:33:40 all90      1008.08 -> 1007.89 h, 68 s | 26.36 to 263.94 h: 1007.89 -> 1007.89 h, free 194.11, program 196.54, 0 of 0 exchanges",
   "17:00:20 all99      1815.15 -> 1809.84 h, 525 s | 319.94 to 894.46 h: 1814.86 -> 1814.86 h, free 496.94, program 491.22, 0 of 5 exchanges",
   "17:01:31 all90      1006.61 -> 1006.60 h, 71 s | 116.71 to 250.52 h: 1006.61 -> 1006.61 h, free 107.62, program 107.41, 0 of 0 exchanges",
   "17:09:59 dung_Impending_Darkness 4060.82 -> 3932.65 h, 507 s | 328.82 to 1581.74 h: 4060.82 -> 3932.65 h, free 1423.76, program 1119.26, 3 of 7 exchanges",
   "17:15:47 all99      1802.98 -> 1802.98 h, 86 s | 5.63 to 255.59 h: 1802.98 -> 1802.98 h, free 308.54, program 307.86, 0 of 0 exchanges",
-  "17:19:14 all90      990.81 -> 990.52 h, 206 s | 266.77 to 401.42 h: 990.52 -> 990.52 h, free 111.01, program 108.50, 0 of 7 exchanges"
+  "17:19:14 all90      990.81 -> 990.52 h, 206 s | 266.77 to 401.42 h: 990.52 -> 990.52 h, free 111.01, program 108.50, 0 of 7 exchanges",
+  "17:27:56 dung_Impending_Darkness 4060.82 -> 3939.19 h, 522 s | 636.34 to 1582.28 h: 4060.82 -> 3939.19 h, free 1137.36, program 869.21, 1 of 7 exchanges"
  ],
  "plans": [
-  "17:17:51 fletch50   4.713 -> 4.690 h 53 blocks 2349 near 4.9",
-  "17:18:20 fletch60   9.595 -> 9.576 h 39 blocks 832",
-  "17:19:04 fletch70   20.787 -> 20.755 h 41 blocks 1097 hp60@0.0 20.8"
+  "17:27:38 craft10    0.159 -> 0.158 h 3 blocks 19342 fish70@0.1 0.2",
+  "17:28:03 craft30    1.032 -> 0.969 h 13 blocks 1689",
+  "17:30:35 all99m     7304.254 -> 7288.707 h 2497 blocks 36"
  ]
 }
