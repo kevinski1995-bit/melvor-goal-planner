@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T16:01",
+ "time": "2026-12-23T16:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 6.1,
+ "load": 5,
+ "free": 6.4,
  "lp": true,
  "trade": [
-  "15:49:59 all99m     6031.03 -> 6030.85 h, 492 s | 2269.72 to 5920.65 h: 6031.01 -> 6031.01 h, free 3007.50, program 2896.69, 0 of 0 exchanges",
-  "15:50:03 range90    127.06 -> 127.06 h, 3 s | 41.67 to 101.67 h: 127.06 -> 127.06 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "15:51:36 all80      574.12 -> 574.12 h, 93 s | 102.73 to 178.92 h: 574.12 -> 574.12 h, free 55.89, program 55.61, 0 of 7 exchanges",
-  "15:57:28 all99m     6030.85 -> 6030.82 h, 351 s | 4078.69 to 5115.74 h: 6030.83 -> 6030.83 h, free 1028.28, program 1014.66, 0 of 7 exchanges",
-  "15:57:57 craft99    106.41 -> 106.41 h, 29 s | 0.00 to 60.00 h: 106.41 -> 106.41 h, free 91.35, program 91.25, 0 of 0 exchanges",
-  "15:59:37 all70      283.83 -> 283.83 h, 100 s | 0.00 to 76.00 h: 283.83 -> 283.83 h, free 74.76, program 73.34, 0 of 7 exchanges"
+  "15:59:37 all70      283.83 -> 283.83 h, 100 s | 0.00 to 76.00 h: 283.83 -> 283.83 h, free 74.76, program 73.34, 0 of 7 exchanges",
+  "16:03:36 all90      997.89 -> 997.89 h, 238 s | 326.07 to 451.50 h: 997.89 -> 997.89 h, free 121.47, program 120.31, 0 of 7 exchanges",
+  "16:03:39 range90    127.06 -> 127.06 h, 3 s | 71.11 to 127.06 h: 127.06 -> 127.06 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "16:08:39 all99      1782.64 -> 1782.64 h, 300 s | 76.76 to 381.89 h: 1782.64 -> 1782.64 h, free 287.94, program 278.46, 0 of 7 exchanges",
+  "16:09:51 all90      997.89 -> 997.89 h, 72 s | 0.00 to 145.07 h: 997.89 -> 997.89 h, free 208.83, program 208.25, 0 of 0 exchanges",
+  "16:10:12 craft99    106.41 -> 106.41 h, 20 s | 35.40 to 95.40 h: 106.41 -> 106.41 h, free 67.87, program 67.92, 0 of 0 exchanges"
  ],
  "plans": [
-  "15:59:22 all99m     6030.826 -> 6030.775 h 2422 blocks 65",
-  "15:59:59 slay70     62.715 -> 62.713 h 107 blocks 108 near 72.0",
-  "16:00:32 pray70     65.539 -> 65.095 h 167 blocks 67"
+  "16:07:24 pray99     370.118 -> 370.051 h 221 blocks 51",
+  "16:07:54 dung_Chicken_Coop 0.399 -> 0.399 h 20 blocks 1545",
+  "16:08:28 dung_Undead_Graveyard 0.905 -> 0.905 h 36 blocks 767"
  ]
 }
