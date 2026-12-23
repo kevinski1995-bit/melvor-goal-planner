@@ -145,11 +145,13 @@ function unpaid(s) { let r = 0; const l = want && want[s] || meta.mids.filter((z
 export function baseline(b) { const st = stock(); return { xp: b.skill ? skill(b.skill).xp : 0, cond: value(b, st), q: b.item ? st.get(b.item) || 0 : 0, time: Date.now() } }
 function value(b, st) {
   const c = b.cond; if (!c) return 0
-  switch (c.t) { case 'xp': return skill(c.skill).xp; case 'item': return st.get(c.item) || 0; case 'gp': return funds(st); case 'mastery': return mastery(c.skill, c.action); case 'marks': { const a = game.summoning.actions.getObjectByID(c.mark); return a ? game.summoning.getMarkCount(a) : 0 } case 'pool': return unpaid(c.skill) }
+  switch (c.t) { case 'xp': return skill(c.skill).xp; case 'item': return st.get(c.item) || 0; case 'gp': return funds(st); case 'mastery': return mastery(c.skill, c.action); case 'marks': { const a = game.summoning.actions.getObjectByID(c.mark); return a ? game.summoning.getMarkCount(a) : 0 } case 'pool': return unpaid(c.skill); case 'fill': return skill(c.skill).getMasteryPoolXP(realm()) }
   return 0
 }
 export const EVENT = 'melvorF:Impending_Darkness'
 /* {done, part 0..1, now, goal} */
+/* a block for the mastery of another action than the one that runs: it fills the pool, and what is above 95 % pays for that mastery */
+export const feeds = (b) => !!(b.cond && b.cond.t === 'mastery' && b.act && b.kind !== 'course' && !b.act.split('&').includes(b.cond.action))
 export function progress(b, base, st = stock()) {
   if (b.k === 'buy') {
     if (b.slots) { const q = slots(); return { done: q >= b.slots, part: q >= b.slots ? 1 : 0, now: q, goal: b.slots } }
@@ -160,7 +162,7 @@ export function progress(b, base, st = stock()) {
   const c = b.cond
   if (c.t === 'time') { const x = skill(b.skill).xp - base.xp; return { done: x >= b.xp * 0.999, part: Math.max(0, Math.min(1, b.xp > 0 ? x / b.xp : 1)), now: x, goal: b.xp } }
   if (c.t === 'pool') { const v = value(b, st), goal = Math.max(c.rest || 0, 0.5), done = v <= goal; return { done, part: done ? 1 : Math.max(0, Math.min(1, (base.cond - v) / Math.max(1e-9, base.cond - goal))), now: v, goal } }
-  const v = value(b, st), goal = c.t === 'xp' || c.t === 'mastery' ? Math.max(c.xp - 0.01, Math.min(c.xp, xpFor(level(c.xp)))) : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
+  const v = value(b, st), goal = c.t === 'fill' ? c.xp - 0.5 : c.t === 'xp' || c.t === 'mastery' ? Math.max(c.xp - 0.01, Math.min(c.xp, xpFor(level(c.xp)))) : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
 }
 /* the block cannot be finished any more: too little GP for the purchase, or the materials are used up before the condition is met (less luck than on average) */
 export function stuck(b, st) {

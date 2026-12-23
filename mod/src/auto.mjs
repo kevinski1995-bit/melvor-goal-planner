@@ -357,8 +357,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     return b.cond && b.cond.t === 'fill' || !l.some(([id, x]) => { const a = k.actions.getObjectByID(id); return a && k.getMasteryXP(a) < x }) ? Math.max(0.95, ...g.map((x) => x / 100)) * base : 0.95 * base
   }
   function pool(b) {
-    const k = G.skill(b.skill); if (!k || !k.hasMastery || b.kind === 'altmagic') return; const r = realm(), low = lowest(b, k, r), get = () => k.getMasteryPoolXP(r) - low, top = Math.max(k.getMasteryPoolCap(r) - low, get()), l = S.plan.masteries && S.plan.masteries[b.skill]
+    const k = G.skill(b.skill), c = b.cond || {}; if (!k || !k.hasMastery || b.kind === 'altmagic' || c.t === 'fill') return; const r = realm(), low = lowest(b, k, r), get = () => k.getMasteryPoolXP(r) - low, top = Math.max(k.getMasteryPoolCap(r) - low, get()), l = S.plan.masteries && S.plan.masteries[b.skill]
     const cost = (a) => { const n = k.getMasteryLevel(a); return n >= 99 ? Infinity : Math.ceil(G.xpFor(n + 1) + 1 - k.getMasteryXP(a)) }, pay = (a) => { const q = cost(a); if (!(q > 0 && q <= get())) return false; k.exchangePoolXPForActionXP(a, q); return true }
+    if (G.feeds(b)) { const a = k.actions.getObjectByID(c.action); if (a) while (k.getMasteryXP(a) < c.xp - 0.01 && pay(a)); return }      // this action only fills the pool, for the mastery of another one
     if (l && l.length && top < G.xpFor(99) - G.xpFor(98)) {      // skills with few masteries (`scarce` in planner.js): the high levels cost more than can ever be free, only the running action can be paid there shortly before each level. The cheap levels of the others wait for a full pool
       let L = 1; while (L < 99 && G.xpFor(L + 1) - G.xpFor(L) <= top) L++; const xl = G.xpFor(L), z = l.map(([id, x, need]) => [k.actions.getObjectByID(id), x, need]).filter((v) => v[0]); let cheap = 0, open = 0; for (const [a, x, need] of z) { const y = k.getMasteryXP(a); if (y < x) { open += x - y; if (y < xl && k.xp >= need) cheap += Math.min(xl, x) - y } }
       if (cheap < open / 6) {

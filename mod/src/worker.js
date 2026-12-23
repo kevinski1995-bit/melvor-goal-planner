@@ -213,7 +213,7 @@ function show(P, pl) {
     if (!combat && n > 0.001 && n < 1) { for (const [i, q] of used) used.set(i, q / n); n = 1 }      // less than one action: it has to be done as a whole
     Object.assign(b, { k: 'do', kind: a0.kind, act: course ? null : a.id, skill: S(a0.skill), n, xp: s1.xp[a0.skill] - s0.xp[a0.skill], xp1: s1.xp[a0.skill], needs: [...used].filter(z => z[1] >= 0.02).map(([i, q]) => [I(i), Math.ceil(q)]), mats: [...used].filter(([i, q]) => P.mat[i] && q - s0.items[i] >= 0.02).map(([i, q]) => [I(i), Math.ceil(q - s0.items[i])]) })
     b.price = Math.max(0, ...b.mats.map(([i]) => { const z = P.shop.get(ix.item.get(i)); return z ? z[1] : 0 }))      // GP for the next purchase of the dearest material
-    b.cond = { xp: () => ({ t: 'xp', skill: S(u[1]), xp: u[2], level: P.level(u[2] + 1e-3) }), have: () => ({ t: 'item', item: I(u[1]), qty: Math.max(1, Math.ceil(u[2] - 1e-3)) }), gp: () => ({ t: 'gp', qty: Math.ceil(u[2]) }), mxp: () => ({ t: 'mastery', action: T.mids[u[1]], skill: S(T.mskill[u[1]]), xp: u[2], level: P.level(u[2] + 1e-3) }), marks: () => ({ t: 'marks', mark: T.marks[u[1]], qty: Math.max(1, Math.ceil(u[2] - 1e-3)) }), pool: () => ({ t: 'pool', skill: S(u[1]), rest: u[2] || 0 }) }[u[0]]?.() || { t: 'time' }
+    b.cond = { xp: () => ({ t: 'xp', skill: S(u[1]), xp: u[2], level: P.level(u[2] + 1e-3) }), have: () => ({ t: 'item', item: I(u[1]), qty: Math.max(1, Math.ceil(u[2] - 1e-3)) }), gp: () => ({ t: 'gp', qty: Math.ceil(u[2]) }), mxp: () => ({ t: 'mastery', action: T.mids[u[1]], skill: S(T.mskill[u[1]]), xp: u[2], level: P.level(u[2] + 1e-3) }), marks: () => ({ t: 'marks', mark: T.marks[u[1]], qty: Math.max(1, Math.ceil(u[2] - 1e-3)) }), pool: () => ({ t: 'pool', skill: S(u[1]), rest: u[2] || 0 }), fill: () => ({ t: 'fill', skill: S(u[1]), xp: u[2] }) }[u[0]]?.() || { t: 'time' }
     if (k === pl.genes.length - 1) {      // the last block ends with the goal, which can be earlier than its own condition
       const G = P.goal, x = u[0] === 'xp' && s1.xp[u[1]] < u[2] - 1 && G.xp.find(z => z[0] === u[1]), i = u[0] === 'have' && s1.items[u[1]] < u[2] - 1e-3 && G.items.find(z => z[0] === u[1]), m = u[0] === 'mxp' && s1.mxp[u[1]] < u[2] - 1 && G.mxp.find(z => z[0] === u[1])
       if (x || m) { const y = (x || m)[1]; Object.assign(b.cond, { xp: y, level: P.level(y + 1e-3) }) } else if (i) b.cond.qty = i[1]
@@ -307,12 +307,21 @@ async function plan(m) {
         }
       } return b
     }
+    let whole = false      // put together from its parts
+    const split = async () => {      // what it is made of or paid with, one by one, and put together
+      if (goal.items.length + goal.own.length !== 1) return
+      const i = goal.items.length ? goal.items[0][0] : -1, q = i < 0 ? 1 : goal.items[0][1] - (P.start_.items[i] || 0), z = i < 0 ? null : T.shop.find(y => y[0] === i), a = i < 0 || z ? null : P.makers(i)[0], cost = i < 0 ? T.boosts[goal.own[0]].cost : z ? z[4] : a ? a.inp || [] : []
+      const need = cost.map(([j, n]) => ({ t: 'item', item: T.items[j], qty: Math.ceil(n * q - 1e-9) })).filter(g => !(P.start_.items[ix.item.get(g.item)] >= g.qty)), l = []
+      if (need.length > 1 && need.length < 7) { for (const g of need) { const Q = make(1, goalOf([g])), b = sure(Q, [g], 90); if (!b) break; l.push(b); await pause(); if (me !== run) return } reserve(1) }
+      if (l.length === need.length && l.length > 1) { l.sort((x, y) => y.T - x.T); for (const o of [l, l.slice().reverse()]) { const p = go(P, o.flatMap(b => b.genes), 60); if (p) { take(neat(P, p)); whole = true } } }
+    }
     if (!old && (!best || best.T > 360000)) {
       if (best && sent === Infinity) post('first'); await pause(); if (me !== run) return; if (!best) P = make(1)      // without the reserve of food: a long plan holds together far more quickly
       const spare = RESERVE, left = m.goals.length > 1 && m.goals.length < 9 ? m.goals : []; let l = []
       for (const g of left) { const Q = make(spare, goalOf([g])); if (Q.done(Q.start_)) continue; const b = sure(Q, [g], 100 / left.length); if (b) l.push(b); await pause(); if (me !== run) return } reserve(spare)
       l.sort((x, y) => y.T - x.T); if (l.length > 1) for (const o of [l, l.slice().reverse()]) { const p = go(P, o.flatMap(b => b.genes), 40); if (p) take(neat(P, p)) } if (best && sent === Infinity) post('first')
-      if (!best || !left.length) take(sure(P, m.goals, 90)); if (best && sent < Infinity) post('better')
+      if (!best && T.shop.some(y => goal.items.length && y[0] === goal.items[0][0] && y[4].length > 1)) await split(); if (me !== run) return
+      if (!best || !left.length && best.T > 0 && !whole) take(sure(P, m.goals, 90)); if (!best) await split(); if (me !== run) return; if (best && sent < Infinity) post('better')
     }
     if (!best) for (let n = 0; n < 6 && !best && el() < 400; n++) { await pause(); if (me !== run) return; P.temp = [4, 2, 8][n % 3]; const p = P.plan(); P.until = Date.now() + 60000; if (P.repair(p, Infinity, 0, 3000)) take(p); else P.why = p.why; P.temp = 4; P.until = 0 }
     if (!best && !grace && left < 60) return again(); if (!best) { const w = P.why || {}; return send({ type: 'fail', id: m.id, kind: w.kind || '?', what: w.kind === 'item' || w.kind === 'glove' ? T.items[w.what] : w.kind === 'xp' ? T.skills[w.what] : null }) }
