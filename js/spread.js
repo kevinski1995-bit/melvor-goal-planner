@@ -155,6 +155,11 @@ const outfit = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG, 
 }
 /* Blocks for things and money make as much as the plan needed when they were put in. After a bigger change much of it may be left over at the end: all of them at once make that much less, the last ones first */
 const tighten = (P, p, rounds = 3) => P.tighten(p, rounds)
+/* slots of the bank: each purchase only as many as the blocks up to the next one need, and that much less money before it */
+const shelves = (P, p) => {
+  const R = P.room(p), g = p.genes.slice(); let top = 0, some = false; for (let k = g.length - 1; k >= 0; k--) { const [, s] = p.snap[k]; if (g[k].k !== 'slots') { if (R[k] > 0) top = Math.max(top, R[k] - P.slots(s) + s.bank); continue } if (top < g[k].n) { some = true; g[k] = top > s.bank ? { k: 'slots', n: top } : null } top = 0 }
+  if (!some) return p; const q = P.clone(p); q.genes = g.filter(x => x); if (!P.repair(q, p.T * 1.002 + 60, 0, 150)) return p; const r = P.tighten(q); return P.score(r) < P.score(p) - 1e-3 ? r : p
+}
 /* A stretch of the plan goes to another place: tablets, potions, money and upgrades help everything that comes after them. What is missing there is made first, what is done already falls away */
 const shift = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) => {
   const end = Date.now() + secs * 1000, T = P.T, R = P.rng, stat = { tried: 0, ok: 0, from: p.T }, HERB = T.skills.indexOf('melvorD:Herblore'), of = x => x.k !== 'do' ? -1 : x.a === 'AGI' ? P.AGI : P.act(x.a).kind === 'combat' ? -2 : P.act(x.a).skill
@@ -222,7 +227,7 @@ const looks = (P, p, secs, found = p => P.publish?.(p)) => {
 const guards = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.hit > 0, (p, b) => P.guard(p, b))
 const kitchen = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.kind === 'cooking', (p, b) => { const w = P.aside(p, b), { sd, ...x } = p.genes[b]; return w && [...w.buy, w.sd ? { ...x, sd: w.sd } : x] })
 const SUP = P => P.sup_ ||= [...new Set([...P.T.acts, P.course].flatMap(a => a.kind === 'combat' || !a.combos ? [] : a.combos.flatMap(z => [...z.tabs.map(q => q[0]), ...z.cons.map(q => q[0]), ...(z.pot ? [z.pot[0]] : [])])))]
-module.exports = { aims, coins, guards, kitchen, looks, tighten, shift, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
+module.exports = { shelves, aims, coins, guards, kitchen, looks, tighten, shift, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
 if (require.main === module) {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))
