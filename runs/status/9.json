@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T18:52",
+ "time": "2026-12-23T19:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 5.1,
+ "load": 5.6,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "18:40:25 all99      1784.64 -> 1784.64 h, 87 s | 0.00 to 350.21 h: 1784.64 -> 1784.64 h, free 329.03, program 328.70, 0 of 0 exchanges",
-  "18:44:54 all90      977.92 -> 977.92 h, 269 s | 0.00 to 675.66 h: 977.92 -> 977.92 h, free 557.62, program 557.20, 0 of 0 exchanges",
-  "18:45:33 dung_Air_God_Dungeon 108.50 -> 106.77 h, 38 s | 25.41 to 85.41 h: 106.77 -> 106.77 h, free 43.37, program 43.37, 0 of 0 exchanges",
-  "18:48:57 all99      1783.74 -> 1783.71 h, 204 s | 1109.27 to 1421.22 h: 1783.74 -> 1783.74 h, free 192.62, program 193.11, 0 of 0 exchanges",
   "18:51:04 all80      582.96 -> 582.96 h, 126 s | 0.00 to 150.61 h: 582.96 -> 582.96 h, free 139.48, program 138.88, 0 of 7 exchanges",
-  "18:51:19 fire99m    852.77 -> 852.77 h, 15 s | 120.88 to 265.73 h: 852.77 -> 852.77 h, free 198.46, program 198.46, 0 of 0 exchanges"
+  "18:51:19 fire99m    852.77 -> 852.77 h, 15 s | 120.88 to 265.73 h: 852.77 -> 852.77 h, free 198.46, program 198.46, 0 of 0 exchanges",
+  "18:57:58 all99      1783.71 -> 1782.52 h, 398 s | 11.11 to 566.54 h: 1783.71 -> 1783.71 h, free 507.60, program 495.16, 0 of 7 exchanges",
+  "18:59:04 all70      288.32 -> 288.29 h, 66 s | 94.76 to 154.76 h: 288.29 -> 288.29 h, free 58.18, program 58.18, 0 of 0 exchanges",
+  "18:59:14 herb99m_over 1134.57 -> 1134.57 h, 9 s | 211.19 to 407.02 h: 1134.57 -> 1134.57 h, free 368.82, program 368.81, 0 of 0 exchanges",
+  "19:01:14 all90      977.92 -> 977.92 h, 119 s | 14.70 to 177.28 h: 977.92 -> 977.92 h, free 184.94, program 184.28, 0 of 7 exchanges"
  ],
  "plans": [
-  "18:49:18 agi30      1.974 -> 1.973 h 4 blocks 6153 astro10@0.1 2.0",
-  "18:49:45 dragonaxe  53.773 -> 53.773 h 24 blocks 463",
-  "18:50:07 gp1m       7.716 -> 7.716 h 13 blocks 568"
+  "18:56:19 att20      0.877 -> 0.877 h 13 blocks 1166 near 0.9",
+  "18:57:03 att40      5.195 -> 5.194 h 32 blocks 257",
+  "18:57:58 att50      8.899 -> 8.899 h 61 blocks 260 mine40@0.4 9.1"
  ]
 }
