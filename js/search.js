@@ -2,7 +2,7 @@
 /* Local search over whole plans (simulated annealing). Every change is repaired by backward chaining, so all accepted plans run in the game. */
 const { Planner } = require('./planner.js')
 const { Short, BIG } = require('./core.js')
-const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, arm: 5, tabs: 8, mix: 4, ord: 4, invest: 4 }
+const MOVES = { drop: 18, move: 14, source: 14, amount: 16, split: 8, tool: 8, wear: 5, outfit: 3, train: 6, variant: 8, join: 5, trim: 3, style: 4, ruin: 4, pool: 3, arm: 5, tabs: 8, mix: 4, ord: 4, invest: 4, slots: 3 }
 const NAMES = Object.keys(MOVES), TOTAL = NAMES.reduce((s, m) => s + MOVES[m], 0)
 const OPEN = Object.assign(() => true, { open: true })      // everything at hand, see fight
 class Search extends Planner {
@@ -38,6 +38,11 @@ class Search extends Planner {
         if (!isDo) return null; let l, amt; const gx = this.openXp(st)
         switch (u[0]) { case 'have': if (R.next() < 0.1) { const w = this.hard(st, u[1]); if (w) { h.splice(k, 1, ...w[0], this.do(w[1], u, x)); return ok(k) } } l = this.src(st, 'item', u[1]); amt = u[2]; break; case 'xp': l = this.src(st, 'xp', u[1]); amt = u[2] - st.xp[u[1]]; break; case 'marks': l = this.src(st, 'marks', u[1]); amt = u[2]; break; case 'gp': l = this.src(st, 'gp'); amt = u[2]; break; case 'goal': if (this.goal.gp) { l = this.src(st, 'gp'); amt = this.goal.gp } else if (gx) { l = this.src(st, 'xp', gx[0]); amt = gx[1] - st.xp[gx[0]] } else return null; break; default: return null }
         const b = this.choose(st, l, amt, x.a); if (!b) return null; h[k] = this.do(b, u, x); return ok(k)
+      }
+      case 'slots': {                              // fewer slots for the bank, as many as are needed now, or none at this point; and the money for them again
+        const l = []; g.forEach((y, i) => { if (y.k === 'slots') l.push(i) }); if (!l.length) return null; const j = R.of(l), need = this.room(p); let z = g.findIndex((y, i) => i > j && y.k === 'slots'), top = 0; if (z < 0) z = n
+        for (let i = j + 1; i < z; i++) { const s = p.snap[i][1]; top = Math.max(top, need[i] - this.slots(s) + s.bank) } if (R.next() < 0.6 && top > p.snap[j][1].bank && top < g[j].n) h[j] = { k: 'slots', n: top }; else h.splice(j, 1)
+        if (j && g[j - 1].k === 'do' && g[j - 1].u[0] === 'gp' && R.next() < 0.7) { h.splice(j - 1, 1); return ok(j - 1) } return ok(j)
       }
       case 'amount': {
         if (!isDo) return null; const f = R.of([.5, .8, .9, .97, 1.03, 1.1, 1.25, 1.5, 2]); let v
@@ -75,9 +80,9 @@ class Search extends Planner {
       case 'variant': {
         if (a && a.kind === 'combat' || R.next() < 0.5) {      // prayers or potion of one fight or of all fights like it
           const j = a && a.kind === 'combat' ? k : this.byTime(p, z => z.k === 'do' && this.act(z.a).kind === 'combat'); if (j < 0) return null; const s = p.snap[j][1], v = this.vars[g[j].c], L = this.level(s.xp[this.PRAY]) + 5, at = T.styles[this.act(g[j].a).style].at; let pr = v.pr.slice(), pot = v.pot, task = v.task; const w = R.next(), extra = R.next() < 0.5 ? this.extras(p, j) : null
-          if (extra) ; else if (this.tierOf(T.mon[this.act(g[j].a).mon]) > 0 && R.next() < 0.3) task = 1 - task; else if (w < 0.55) { const l = T.prayers.map((_, z) => z).filter(z => T.prayers[z].level <= L && !pr.includes(z) && T.prayers[z].mods.some(([m]) => !/^(melee|ranged|magic)(MaxHit|Acc)/.test(m) || m.startsWith(at))); if (!l.length) return null; const z = R.of(l); if (pr.length > 1) pr[R.int(2)] = z; else pr.push(z) } else if (w < 0.7) { if (!pr.length) return null; pr.splice(R.int(pr.length), 1) }
+          let acc = v.acc; if (extra) ; else if (this.act(g[j].a).tasks !== undefined && R.next() < 0.3) acc = R.of([0, 0, -1, 1, 2, 3, 4, 5].filter(z => z !== acc)); else if (this.act(g[j].a).tasks === undefined && this.tierOf(T.mon[this.act(g[j].a).mon]) > 0 && R.next() < 0.3) task = 1 - task; else if (w < 0.55) { const l = T.prayers.map((_, z) => z).filter(z => T.prayers[z].level <= L && !pr.includes(z) && T.prayers[z].mods.some(([m]) => !/^(melee|ranged|magic)(MaxHit|Acc)/.test(m) || m.startsWith(at))); if (!l.length) return null; const z = R.of(l); if (pr.length > 1) pr[R.int(2)] = z; else pr.push(z) } else if (w < 0.7) { if (!pr.length) return null; pr.splice(R.int(pr.length), 1) }
           else if (pot >= 0 && w < 0.78) pot = -1; else { const l = T.cpots.map((_, z) => z).filter(z => z !== pot && this.unit(T.cpots[z].i) < 1e15 && !T.cpots[z].mods.every(([m]) => /^(melee|ranged|magic)(MaxHit|Acc|Str)/.test(m) && !m.startsWith(at))); if (!l.length) return null; pot = R.of(l) }
-          const c = this.vary(v, extra || { pr, pot, task }), o = g[j].c; if (c === o) return null; const one = R.next() < 0.4, sid = this.act(g[j].a).style; let f = -1; g.forEach((y, i) => { if (y.k !== 'do' || y.c !== o || this.act(y.a).kind !== 'combat' || (one ? i !== j : i < j || this.act(y.a).style !== sid || task && this.tierOf(T.mon[this.act(y.a).mon]) <= 0)) return; h[i] = { ...y, c }; if (f < 0) f = i }); return ok(f)
+          const c = this.vary(v, extra || { pr, pot, task, acc }), o = g[j].c; if (c === o) return null; const one = R.next() < 0.4, sid = this.act(g[j].a).style; let f = -1; g.forEach((y, i) => { if (y.k !== 'do' || y.c !== o || this.act(y.a).kind !== 'combat' || (one ? i !== j : i < j || this.act(y.a).style !== sid || task && this.tierOf(T.mon[this.act(y.a).mon]) <= 0 || acc && this.act(y.a).tasks === undefined)) return; h[i] = { ...y, c }; if (f < 0) f = i }); return ok(f)
         }
         if (!isDo || !a.combos || a.combos.length < 2) return null; const c = R.next() < 0.6 ? this.combo(p, k) : R.int(a.combos.length); if (c === x.c) return null; h[k] = { ...x, c }; return ok(k) }
       case 'tabs': {                               // potion and tablets for a long block, or for all blocks of the same kind

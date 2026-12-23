@@ -36,6 +36,11 @@ const fights = (T, D, { I, item, X, keep }) => {
     for (const p of m.passive || []) for (const [n, x, sc] of flat(PAS.get(p)?.modifiers)) { if (n === 'effectImmunity' || n === 'effectIgnoreChance' && x >= 100) for (const e of KIND[short(sc.effectGroupID)] || []) imm.add(e); if (!k.startsWith('sh:')) { if (n === 'flatResistance') m.res += x; if (n === 'lifesteal') m.leech = x; if (n === 'reflectDamage') m.thorns = x; if (n === 'rebirthChance') m.again = 1 / (1 - x / 100); if (n === 'globalEvasionHPScaling') m.fleet = x } } if (imm.size) m.imm = [...imm]
   }
   for (const t of T.slay) { const c = D.slayerTaskCategories.find(c => c.id === t.id); t.ext = c.extensionCost[0].quantity; t.more = c.extensionMultiplier }
+  require('./event.js').event(T)
+  T.slay.forEach((t, q) => {      // tasks of a whole tier, whatever monster comes next
+    const id = 'tasks:melvorD:' + t.id, lv = [0, T.skills.indexOf('melvorD:Slayer'), T.xpt[t.level - 1]]; T.mon[id] = { name: 'Slayer tasks ' + t.id, tasks: q, hp: 1, res: 0, atype: 'melee', loot: [], lc: 0, bones: null, gp: 0, frost: false, special: false, off: [1, 1, 4000, 'melee'], eva: { melee: 1, ranged: 1, magic: 1 }, clv: 0, mlv: 0, canSlayer: false }
+    for (const s of Object.keys(T.styles)) { const key = id + ':' + s, src = T.acts.find(a => a.kind === 'combat' && a.style === s); T.tiers[key] = [T.acts.length]; T.acts.push({ key, id: key, name: `Slayer tasks ${t.id}/${s}`, skill: src.skill, kind: 'combat', level: t.level, reqs: [lv], mon: id, tasks: q, style: s, slayer: true }) }
+  })
   T.signet = ['Gold_Topaz_Ring', 'Signet_Ring_Half_A', 'Signet_Ring_Half_B', 'Aorpheats_Signet_Ring'].map(n => I('melvorD:' + n))
   // ---- food that heals more once its mastery is 99, prayer points that bones give at once with a necklace
   T.foodM = T.food.map(([i]) => { const a = T.acts.find(a => a.kind === 'cooking' && (a.perfect === i || a.out.some(o => o[0] === i))); return a && a.m >= 0 ? a.m : -1 }); T.pp = I('currency:PrayerPoints'); T.bonepts.push([T.pp, 1])

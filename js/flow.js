@@ -149,13 +149,13 @@ const course = (P, X, start) => { const V = start.mxp.slice(), out = [V.slice()]
 
 /* plays blocks from k on without asking for the goal and without repair */
 const run = (P, q, k, limit = Infinity) => {
-  try { for (; k < q.genes.length; k++) { const [t, s0] = q.snap[k], st = P.copy(s0); st.cm = s0.cm; P.did = 0; const t2 = P.play(st, t, q.genes[k], k, limit, null); q.snap.push([t2, st]); q.logs.push(st.log); q.n.push(P.did) } return true } catch (e) { if (!(e instanceof Short)) throw e; return e }
+  try { for (; k < q.genes.length; k++) { const [t, s0] = q.snap[k], st = P.copy(s0); st.cm = s0.cm; P.did = 0; const t2 = P.play(st, t, q.genes[k], k, limit, null); q.snap.push([t2, st]); q.logs.push(st.log); q.n.push(P.did); q.uses.push(P.usl) } return true } catch (e) { if (!(e instanceof Short)) throw e; return e }
 }
 
 /* plays what the solution X does in its first phase, at the end of the plan q. stay: blocks that stay as they are. Returns what could not be done */
 const stage = (P, q, X, stay, tm, opt = {}) => {
   const T = P.T, S = () => q.snap[q.genes.length][1], now = () => q.snap[q.genes.length][0], S0 = S(), t0 = now(), log = opt.log || 0, pr = X.price[0], price = k => pr.get(k) || 0
-  const add = (g, limit) => { const k = q.genes.length; q.genes.push(...(Array.isArray(g) ? g : [g])); const e = run(P, q, k, limit); if (e !== true) { q.genes.length = k; q.snap.length = k + 1; q.logs.length = q.n.length = k } return e }
+  const add = (g, limit) => { const k = q.genes.length; q.genes.push(...(Array.isArray(g) ? g : [g])); const e = run(P, q, k, limit); if (e !== true) { q.genes.length = k; q.snap.length = k + 1; q.logs.length = q.n.length = q.uses.length = k } return e }
   // what is to be done: amounts of the whole phase
   const tasks = new Map(), pay = Array.from({ length: X.K }, () => new Map()), inc = Array.from({ length: X.K }, () => new Map())
   for (const u of X.used) {
