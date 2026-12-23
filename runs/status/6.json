@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T15:30",
+ "time": "2026-12-23T15:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 5.9,
+ "load": 5.6,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "15:21:15 all80      583.07 -> 583.07 h, 50 s | 0.00 to 108.72 h: 583.07 -> 583.07 h, free 120.39, program 119.63, 0 of 7 exchanges",
-  "15:23:01 all99m     6072.14 -> 6071.94 h, 105 s | 0.00 to 962.76 h: 6072.14 -> 6072.14 h, free 943.01, program 1305.42, 0 of 0 exchanges",
-  "15:23:25 str90      102.21 -> 102.21 h, 24 s | 0.00 to 60.00 h: 102.21 -> 102.21 h, free 11.04, program 464.54, 0 of 0 exchanges",
-  "15:25:42 all70      292.38 -> 292.38 h, 137 s | 69.18 to 129.18 h: 292.38 -> 292.38 h, free 61.62, program 60.58, 0 of 7 exchanges",
   "15:27:22 all90      1010.76 -> 1010.76 h, 100 s | 256.73 to 421.77 h: 1010.76 -> 1010.76 h, free 143.67, program 143.56, 0 of 0 exchanges",
-  "15:28:03 agi90      126.61 -> 126.61 h, 40 s | 0.00 to 60.00 h: 126.61 -> 126.61 h, free 15.18, program 14.95, 0 of 7 exchanges"
+  "15:28:03 agi90      126.61 -> 126.61 h, 40 s | 0.00 to 60.00 h: 126.61 -> 126.61 h, free 15.18, program 14.95, 0 of 7 exchanges",
+  "15:33:48 all99      1792.59 -> 1792.57 h, 345 s | 0.00 to 995.64 h: 1792.59 -> 1792.59 h, free 910.50, program 909.53, 0 of 0 exchanges",
+  "15:37:55 all90      1010.76 -> 1010.67 h, 246 s | 318.41 to 621.86 h: 1010.76 -> 1010.76 h, free 288.84, program 284.30, 0 of 7 exchanges",
+  "15:38:20 craft99    122.74 -> 122.74 h, 24 s | 0.00 to 60.00 h: 122.74 -> 122.74 h, free 75.52, program 75.42, 0 of 0 exchanges",
+  "15:40:10 all99      1792.57 -> 1792.57 h, 110 s | 218.04 to 565.49 h: 1792.57 -> 1792.57 h, free 327.38, program 327.44, 0 of 0 exchanges"
  ],
  "plans": [
-  "15:18:06 dung_StrongholdOfTheGods 1172.216 -> 1172.105 h 816 blocks 13",
-  "15:19:02 dung_StrongholdOfDragons 372.717 -> 372.627 h 338 blocks 54",
-  "15:28:25 all99      1792.650 -> 1792.570 h 1222 blocks 266"
+  "15:38:01 range99    283.005 -> 282.789 h 225 blocks 78",
+  "15:39:09 mine99     76.906 -> 74.096 h 51 blocks 1676 mine99m 74.3",
+  "15:40:32 smith99    239.036 -> 238.029 h 86 blocks 892"
  ]
 }
