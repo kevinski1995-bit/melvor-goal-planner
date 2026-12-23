@@ -1,0 +1,44 @@
+0 2026-12-23T16:50:12 machine 4
+AVG magic melee ratio 1.085 tri 0.85 redf 1.25 red 0.0625 E undefined combat:melvorD:Ghost:Magic
+RUNE melvorD:Ghost:Magic melvorD:Mind_Rune 1290 1069 melvorF:Improved_Reflexes+melvorF:Safeguard|melvorF:Divine_Potion_IV#curse=WeakeningII#use=Wizards_Scroll [[492,5],[505,1],[498,7]] cast [null,[[499,3],[502,1]]] kills 289 289 natt 0 iv 3000 Mithril_Boots_T_S,Mithril_Gloves,Earth_Adept_Wizard_Robes,Water_Acolyte_Wizard_Hat,Gold_Ruby_Ring,Air_Battlestaff
+RUNE melvorD:Ghost:Magic melvorD:Body_Rune 430 356 melvorF:Improved_Reflexes+melvorF:Safeguard|melvorF:Divine_Potion_IV#curse=WeakeningII#use=Wizards_Scroll [[492,5],[505,1],[498,7]] cast [null,[[499,3],[502,1]]] kills 289 289 natt 0 iv 3000 Mithril_Boots_T_S,Mithril_Gloves,Earth_Adept_Wizard_Robes,Water_Acolyte_Wizard_Hat,Gold_Ruby_Ring,Air_Battlestaff
+AVG ranged melee ratio 0.996 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorF:Statue:Longrange
+AVG ranged melee ratio 0.990 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorD:MossGiant:Rapid
+AVG magic melee ratio 1.025 tri 0.85 redf 1.25 red 0.0375 E undefined combat:melvorD:BlackKnight:Defensive
+RUNE melvorD:BlackKnight:Defensive melvorD:Body_Rune 419 348 |melvorF:Ranged_Strength_Potion_IV#fam=GolbinThief+Minotaur#curse=BlindingI#use=Wizards_Scroll [[492,1],[499,1],[498,1]] cast [null,[[499,2],[502,1]]] kills 355 352 natt 0 iv 3000 Silver_Sapphire_Necklace,Enchanted_Cape,Green_Wizard_Robes,Leather_Cowl,Elementalist_Gloves,Black_Boots,Staff_of_Fire,Gods_Enhancement_Superior
+   pot {"name":"|melvorF:Ranged_Strength_Potion_IV#fam=GolbinThief+Minotaur#curse=BlindingI#use=Wizards_Scroll","pr":[],"pot":31,"task":0,"fam":[0,3],"aur":-1,"cur":0,"con":2,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"rangedMaxHit":25,"flatCurrencyGainOnEnemyHit":30,"meleeMaxHit":3,"meleeAccuracyRating":3,"gpPerDamage:melee":2500,"runePreservationChance":10,"flat_":[["rangedMaxHit",25],["flatCurrencyGainOnEnemyHit",30],["meleeMaxHit",3],["meleeAccuracyRating",3],["gpPerDamage:melee",2500],["runePreservationChance",10]]},"em":{},"ratio":0,"reqs":[[3,0,16],[3,6,6],[0,8,1154]],"smax":99,"each":2,"tm":null,"tem":null,"vs":{},"hit":[],"curse":{"accuracyRating":-5},"casts":[null,{"id":"BlindingI","level":10,"runes":[[499,2],[502,1]],"mods":[["accuracyRating",-5]]},null],"items":[696,707,499,502,775]}
+   mods  
+melvorD:BlackKnight:Defensive L 15  mh 137.0/134.0 | Silver_Sapphire_Necklace,Enchanted_Cape,Green_Wizard_Robes,Leather_Cowl,Elementalist_Gloves,Black_Boots,Staff_of_Fire,Gods_Enhancement_Superior,Wizards_Scroll | |melvorF:Ranged_Strength_Potion_IV#fam=GolbinThief+Minotaur#curse=BlindingI#use=Wizards_Scroll | 0 15
+   USE melvorF:PurpleGooMonster:Slash  food 1044/769  iv 2400 kills 155.4 regen 3204 in 4131 att 979.0808588755345 976.2 hit 0.14268706470623252 0.14279860684286008 avg 29.634146341463413 L {"Attack":99,"Strength":56,"Defence":97,"Hitpoints":99,"Ranged":74,"Magic":81,"Prayer":73,"Slayer":83}
+AVG ranged melee ratio 1.013 tri 1.1 redf 0.95 red 0.0475 E undefined combat:melvorF:ScatteredGooMonster:Rapid
+AVG melee melee ratio 0.994 tri 1 redf 1 red 0.03 E undefined combat:melvorF:PurpleGooMonster:Stab
+AVG ranged melee ratio 0.969 tri 1.1 redf 0.95 red 0 E undefined combat:melvorD:MasterFarmer:Longrange
+AVG melee melee ratio 0.997 tri 1 redf 1 red 0.02 E undefined combat:melvorF:FierceDevil:Block
+   USE melvorD:BlackKnight:Rapid  pp 837/1163 melvorF:Rock_Skin+melvorF:Rapid_Heal#fam=Wolf#use=Prayer_Scroll iv 2600 kills 379.6 regen 1929 in 1929 att 926.6118593736162 919.8 hit 0.10545454545454545 0.10176125244618395 avg 20.60897435897436 L {"Attack":30,"Strength":51,"Defence":59,"Hitpoints":53,"Ranged":56,"Magic":46,"Prayer":50,"Slayer":57}
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.2 % max 2.2 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean    1.5 % max 8.7 % 
+enemyHit    12 mean   -0.5 % max 7.2 % 
+resist      11 mean   13.3 % max 42.5 % only model: 1
+hit         12 mean    0.0 % max 0.0 % 
+kills       12 mean    0.2 % max 2.1 % 
+gp          12 mean   -0.0 % max 3.8 % 
+xp          12 mean    0.0 % max 1.5 % 
+hpxp        12 mean    0.0 % max 1.5 % 
+prayxp       5 mean    0.2 % max 1.4 % 
+marks       54 mean   -0.8 % max 9.2 % 
+pp           5 mean   -6.2 % max 28.0 % 
+use Wizards_Scroll    2 mean    6.5 % max 6.5 % 
+potion       7 mean    0.4 % max 1.1 % 
+food         8 mean    4.8 % max 35.7 % 
+runes        9 mean    7.9 % max 20.6 % 
+ammo         5 mean   -0.1 % max 0.5 % 
+use Whetstone    1 mean    0.2 % max 0.2 % 
+kills pair    4 mean    0.5 % max 1.0 % 
+summxp       5 mean   -1.4 % max 4.9 % 
+tablets      5 mean   -0.6 % max 3.4 % 
+use Prayer_Scroll    3 mean   -5.1 % max 11.4 % 

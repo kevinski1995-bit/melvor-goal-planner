@@ -1,0 +1,47 @@
+0 2026-12-23T16:50:12 machine 4
+AVG magic magic ratio 1.152 tri 1 redf 1 red 0.09 E undefined combat:melvorD:DarkWizard:Defensive
+   USE melvorD:DarkWizard:Defensive  pot* 53/0 melvorF:Steel_Skin+melvorF:Eagle_Eye|melvorF:Famished_Potion_II#aura=FuryI#curse=WeakeningIII iv 3000 kills 92.6 regen 2160 in 67962 att 1294.0475459622799 1301 hit 0.6327308169413433 0.626902382782475 avg 83.32761157430113 L {"Attack":43,"Strength":68,"Defence":49,"Hitpoints":60,"Ranged":70,"Magic":75,"Prayer":71,"Slayer":47}
+AVG melee magic ratio 0.998 tri 1.1 redf 0.75 red 0.03 E undefined combat:melvorF:Angel:Stab
+AVG magic melee ratio 0.988 tri 0.85 redf 1.25 red 0.0625 E undefined combat:melvorD:MasterFarmer:Magic
+   USE melvorD:MasterFarmer:Magic  food 36/138 melvorF:Clarity_of_Thought+melvorF:Superhuman_Strength|melvorF:Magic_Damage_Potion_III#curse=AnguishIII iv 3000 kills 438.4 regen 6526 in 6710 att 784.4660258261166 780.2 hit 0.2658870595476227 0.2665983081261215 avg 32.25961538461539 L {"Attack":99,"Strength":57,"Defence":80,"Hitpoints":72,"Ranged":82,"Magic":81,"Prayer":55,"Slayer":71}
+AVG melee melee ratio 0.988 tri 1 redf 1 red 0.08 E undefined combat:melvorD:SweatyMonster:Block
+   mods accuracyRating 30/38 agi:melvorF:CargoNet,agi:melvorF:BalanceBeam,agi:melvorF:PipeBalance,agi:melvorF:CaveClimb,agi:melvorF:RockClimb
+melvorD:SweatyMonster:Block L 15  acc 2968.0/2820.0 | Black_Shield_T_G,Blue_Wizard_Bottoms,Desert_Wrappings,Guardian_Ring,Leather_Body,Steel_Sword,Undead_Enhancement_Superior | melvorF:Thick_Skin+melvorF:Burst_of_Strength#fam=GolbinThief | 5 19
+AVG melee ranged ratio 1.000 tri 0.85 redf 1.25 red 0 E undefined combat:melvorF:HolyArcher:Slash
+   pot {"name":"melvorF:Rock_Skin+melvorF:Rapid_Heal|melvorF:Ranged_Assistance_Potion_III","pr":[5,8],"pot":14,"task":0,"fam":[],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeEvasion":20,"flatHPRegen":1,"rangedAccuracyRating":12,"rangedEvasion":12,"ign":1,"ignore:PoisonDOT":10,"flat_":[["meleeEvasion",20],["flatHPRegen",1],["rangedAccuracyRating",12],["rangedEvasion",12],["ign",1],["ignore:PoisonDOT",10]]},"em":{},"ratio":0.6666666666666666,"reqs":[[0,21,7028]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[]}
+   mods prayerPointCost 20/15 agi:melvorF:RopeSwing,agi:melvorF:MonkeyBars,agi:melvorF:BurningCoals,agi:melvorF:MudDive
+melvorF:HolyArcher:Slash L 30  kills 8/8 | Mithril_Shield_T_S,Amulet_of_Calculated_Promotion,Iron_Boots_T_G,Slayer_Platebody_Basic | melvorF:Rock_Skin+melvorF:Rapid_Heal|melvorF:Ranged_Assistance_Potion_III | 4 19
+AVG melee ranged ratio 1.016 tri 0.85 redf 1.25 red 0.0875 E undefined combat:melvorF:Thief:Stab
+   pot {"name":"melvorF:Mystic_Will+melvorF:Stone_Skin|melvorF:Ranged_Strength_Potion_III#use=Prayer_Scroll","pr":[4,23],"pot":30,"task":0,"fam":[],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"magicAccuracyRating":5,"magicEvasion":5,"flatResistance":3,"rangedMaxHit":15,"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["magicAccuracyRating",5],["magicEvasion",5],["flatResistance",3],["rangedMaxHit",15],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5]]},"em":{},"ratio":0.3333333333333333,"reqs":[[0,21,1986068]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[776]}
+   mods accuracyRating 33/53, magicEvasion -45/-35 agi:melvorF:CargoNet,agi:melvorF:BalanceBeam,agi:melvorF:PitJump,agi:melvorF:CoalStones
+melvorF:Thief:Stab L 90  acc 11228.0/11710.0 | Gold_Crested_Shield,Black_Platelegs_T_G,Dragon_Platebody_T_S,Rangers_Hat,Hunters_Ring,Mithril_Sword,Undead_Enhancement_Superior,Prayer_Scroll | melvorF:Mystic_Will+melvorF:Stone_Skin|melvorF:Ranged_Strength_Potion_III#use=Prayer_Scroll | 4 19
+AVG ranged melee ratio 1.005 tri 1.1 redf 0.95 red 0 E undefined combat:melvorF:PurpleGooMonster:Rapid
+AVG melee magic ratio 1.029 tri 1.1 redf 0.75 red 0 E undefined combat:melvorF:Fairy:Block
+   mods maxHit 0/20 agi:melvorF:RopeClimb,agi:melvorF:RopeJump,agi:melvorF:BalanceSeesaw,agi:melvorF:MudDive
+melvorF:Fairy:Block L 50  mh 99.0/102.0 | Black_Platelegs_T_S,Rangers_Hat,Fire_Acolyte_Wizard_Robes,Silver_Ruby_Necklace,Mithril_Dagger,Gods_Enhancement_Superior | melvorF:Thick_Skin+melvorF:Improved_Reflexes | 4 16
+accuracy    12 mean    0.1 % max 5.2 % 
+maxHit      12 mean   -0.2 % max 2.9 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean   -0.1 % max 0.6 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean   -0.3 % max 3.3 % 
+enemyHit    12 mean    0.6 % max 6.0 % 
+resist       8 mean    5.6 % max 25.0 % 
+hit         12 mean    0.1 % max 3.0 % 
+kills       12 mean    1.0 % max 8.2 % 
+gp          12 mean    1.4 % max 9.0 % 
+xp          12 mean    0.9 % max 6.4 % 
+hpxp        12 mean    0.9 % max 6.4 % 
+prayxp       9 mean    1.0 % max 6.3 % 
+marks       58 mean   -1.0 % max 14.0 % 
+pp           9 mean   -0.0 % max 0.8 % 
+use Wizards_Scroll    1 mean   -0.2 % max 0.2 % 
+runes       26 mean   -1.9 % max 80.1 % 
+summxp       5 mean   -1.1 % max 2.9 % 
+tablets      5 mean   -0.1 % max 1.3 % 
+potion       7 mean    0.2 % max 1.2 % only model: 1
+ammo         2 mean    0.5 % max 1.1 % 
+food         8 mean   -9.4 % max 74.2 % 
+kills pair    3 mean    0.3 % max 0.6 % 
+use Prayer_Scroll    2 mean   -0.1 % max 0.3 % 

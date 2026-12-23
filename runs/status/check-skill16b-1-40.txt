@@ -1,0 +1,20 @@
+1 2026-12-23T16:50:06 machine 4
+AVG ranged magic ratio 0.988 tri 0.85 redf 1.25 red 0.1125 E undefined combat:melvorD:DarkWizard:Longrange
+AVG ranged melee ratio 0.996 tri 1.1 redf 0.95 red 0.0095 E undefined combat:melvorD:MossGiant:Accurate
+   pot {"name":"melvorF:Thick_Skin+melvorF:Rapid_Heal|melvorF:Ranged_Assistance_Potion_III#use=Prayer_Scroll","pr":[0,8],"pot":14,"task":0,"fam":[],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeEvasion":10,"flatHPRegen":1,"rangedAccuracyRating":12,"rangedEvasion":12,"ign":1,"ignore:PoisonDOT":10,"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["meleeEvasion",10],["flatHPRegen",1],["rangedAccuracyRating",12],["rangedEvasion",12],["ign",1],["ignore:PoisonDOT",10],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5]]},"em":{},"ratio":0.3333333333333333,"reqs":[[0,21,7028]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[776]}
+   mods accuracyRating 29/49 agi:melvorF:CargoNet,agi:melvorF:RopeJump,agi:melvorF:BurningCoals,agi:melvorF:CoalStones,agi:melvorF:RooftopRun,agi:melvorF:RaftDrifting
+melvorD:MossGiant:Accurate L 70  acc 14032.0/14699.0 | Yellow_Party_Hat,Leather_Boots,Red_Dhide_Vambraces,Rune_Platelegs_T_S,Hard_Leather_Body,Mithril_Crossbow,Topaz_Bolts,Undead_Enhancement_Superior,Prayer_Scroll | melvorF:Thick_Skin+melvorF:Rapid_Heal|melvorF:Ranged_Assistance_Potion_III#use=Prayer_Scroll | 6 17
+AVG melee ranged ratio 1.009 tri 0.85 redf 1.25 red 0.05 E undefined combat:melvorF:Vampire:Slash
+AVG melee melee ratio 1.010 tri 1 redf 1 red 0.15 E undefined combat:melvorD:AdamantKnight:Slash
+/home/user/gpw/js/arms.js:86
+          for (const [s, l] of G.slots) { if (lock.has(s) || s === 'Shield' && W.two) continue; const cur = P.get(s), rest = cur ? minus(REST, tot, cur.f) : tot; let g = null; for (const z of l) { if (z === cur || pas && pas.e === z.e) continue; const q = this.tell(put(TRY, rest, z.f), K); if (q > (g ? g[0] : v0) + 1e-9) g = [q, z] } if (cur) { const q = this.tell(rest, K); if (q > (g ? g[0] : v0) + 1e-9) g = [q, null] } if (g) { v0 = g[0]; if (g[1]) { P.set(s, g[1]); tot = add(rest, g[1].f) } else { P.delete(s); tot = rest.slice() } } }
+                                                                                 ^
+
+TypeError: Cannot read properties of null (reading 'two')
+    at climb (/home/user/gpw/js/arms.js:86:82)
+    at Core.gearUp (/home/user/gpw/js/arms.js:91:17)
+    at Core.fight_ (/home/user/gpw/js/core.js:748:22)
+    at Core.fight (/home/user/gpw/js/core.js:734:14)
+    at /home/user/gpw/js/engine_check.js:19:17
+
+Node.js v22.24.0
