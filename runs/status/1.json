@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:36",
+ "time": "2026-12-23T19:41",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 3.8,
+ "load": 6.3,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "19:07:59 pray80     139.75 -> 139.75 h, 116 s | 7.06 to 67.06 h: 139.75 -> 139.75 h, free 40.13, program 38.57, 0 of 7 exchanges",
-  "19:13:21 all99      1764.18 -> 1764.18 h, 126 s | 0.00 to 270.28 h: 1764.18 -> 1764.18 h, free 296.62, program 296.78, 0 of 0 exchanges",
   "19:13:49 att90      113.48 -> 113.48 h, 28 s | 0.00 to 60.00 h: 113.48 -> 113.48 h, free 6.43, program 6.42, 0 of 0 exchanges",
   "19:24:50 all99      1757.56 -> 1757.56 h, 194 s | 894.02 to 1157.86 h: 1757.56 -> 1757.56 h, free 178.32, program 177.79, 0 of 0 exchanges",
   "19:25:22 att90      113.45 -> 113.45 h, 32 s | 0.00 to 60.00 h: 113.45 -> 113.45 h, free 6.52, program 6.52, 0 of 0 exchanges",
-  "19:31:59 all99m     7081.93 -> 7056.52 h, 397 s | 3289.57 to 4277.92 h: 7081.93 -> 7081.93 h, free 974.15, program 912.53, 0 of 7 exchanges"
+  "19:31:59 all99m     7081.93 -> 7056.52 h, 397 s | 3289.57 to 4277.92 h: 7081.93 -> 7081.93 h, free 974.15, program 912.53, 0 of 7 exchanges",
+  "19:39:39 all99      1750.57 -> 1743.33 h, 460 s | 21.02 to 851.22 h: 1750.57 -> 1750.57 h, free 758.44, program 753.86, 0 of 4 exchanges",
+  "19:40:58 def99      244.07 -> 244.07 h, 79 s | 12.51 to 75.68 h: 244.07 -> 244.07 h, free 6.97, program 6.69, 0 of 7 exchanges"
  ],
  "plans": [
-  "19:29:20 hp20       1.369 -> 1.369 h 18 blocks 280",
-  "19:29:50 hp30       3.572 -> 3.559 h 40 blocks 300",
-  "19:30:43 hp40       7.533 -> 7.533 h 41 blocks 171 gp100k@0.4 7.6"
+  "19:38:24 all99      1757.563 -> 1743.326 h 1333 blocks 116 | stretch 11.62/155 trim 1.29/97 later 1.25/76 forgo 0.08/38 kitchen 0.01/81 hoist 0.00/79 coins 0.00/75 invest 0.00/105 looks 0.00/78 guards 0.00/28",
+  "19:38:48 hp60       27.786 -> 27.786 h 94 blocks 109",
+  "19:41:02 hp70       58.634 -> 58.557 h 101 blocks 278 fish30@0.7 58.7 | stretch 0.05/75 hoist 0.03/16 looks 0.00/6 later 0.00/0 invest 0.00/31 forgo 0.00/4 trim 0.00/0 coins 0.00/0 kitchen 0.00/0 guards 0.00/0"
  ]
 }
