@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:17",
+ "time": "2026-12-23T22:22",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
+ "load": 4.5,
  "free": 5.6,
  "lp": true,
  "trade": [
-  "22:00:16 all99      1625.40 -> 1625.40 h, 366 s | 765.72 to 1261.06 h: 1625.40 -> 1625.40 h, free 305.67, program 303.27, 0 of 7 exchanges",
   "22:06:17 all90      947.97 -> 947.97 h, 360 s | 234.02 to 722.02 h: 947.97 -> 947.97 h, free 319.93, program 317.89, 0 of 7 exchanges",
   "22:06:44 wc99       138.46 -> 138.46 h, 27 s | 0.00 to 60.00 h: 138.46 -> 138.46 h, free 78.59, program 78.22, 0 of 7 exchanges",
   "22:08:25 all80      571.89 -> 571.76 h, 101 s | 12.85 to 184.45 h: 571.76 -> 571.76 h, free 155.33, program 153.84, 0 of 7 exchanges",
   "22:16:06 all99      1625.40 -> 1625.40 h, 460 s | 305.94 to 1440.31 h: 1625.40 -> 1625.40 h, free 766.46, program 739.74, 0 of 4 exchanges",
-  "22:16:51 att90      113.25 -> 113.25 h, 45 s | 0.00 to 60.00 h: 113.25 -> 113.25 h, free 6.40, program 6.36, 0 of 7 exchanges"
+  "22:16:51 att90      113.25 -> 113.25 h, 45 s | 0.00 to 60.00 h: 113.25 -> 113.25 h, free 6.40, program 6.36, 0 of 7 exchanges",
+  "22:18:33 all90      947.72 -> 947.72 h, 30 s | 84.15 to 212.27 h: 947.72 -> 947.72 h, free 109.86, program 110.16, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:13:40 str99      199.291 -> 199.134 h 190 blocks 181 | looks 0.08/7 trim 0.04/1 stretch 0.04/36 kitchen 0.00/5 hoist 0.00/35 forgo 0.00/18 guards 0.00/0 coins 0.00/0 later 0.00/0 invest 0.00/31",
-  "22:15:04 def99      236.407 -> 235.198 h 181 blocks 169 near 289.4 | invest 1.06/64 stretch 0.14/39 hoist 0.00/13 forgo 0.00/4 trim 0.00/0 kitchen 0.00/0 later 0.00/0 coins 0.00/7 looks 0.00/10 guards 0.00/0",
-  "22:15:57 hp99       396.403 -> 396.067 h 253 blocks 196 | stretch 0.33/87 looks 0.00/8 hoist 0.00/17 trim 0.00/0 forgo 0.00/6 invest 0.00/15 coins 0.00/0 kitchen 0.00/1 later 0.00/2 guards 0.00/0"
+  "22:21:15 thiev90    118.761 -> 118.700 h 188 blocks 1381 | stretch 0.05/86 trim 0.01/0 invest 0.00/30 hoist 0.00/5 coins 0.00/0 kitchen 0.00/0 guards 0.00/3 later 0.00/7 forgo 0.00/0 looks 0.00/4",
+  "22:21:54 wc50       4.842 -> 4.842 h 13 blocks 5642 near 4.9",
+  "22:22:21 wc60       11.344 -> 11.344 h 17 blocks 2784"
  ]
 }
