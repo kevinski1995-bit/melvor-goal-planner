@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:02",
+ "time": "2026-12-23T21:07",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 3.5,
+ "load": 4.8,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "20:52:36 all99      1661.20 -> 1660.87 h, 269 s | 508.66 to 881.00 h: 1661.20 -> 1661.20 h, free 311.96, program 302.03, 0 of 7 exchanges",
   "20:53:00 pray80     120.61 -> 120.61 h, 23 s | 0.82 to 60.82 h: 120.61 -> 120.61 h, free 11.20, program 359.50, 0 of 0 exchanges",
   "20:54:29 all70      276.77 -> 276.77 h, 88 s | 108.25 to 168.25 h: 276.77 -> 276.77 h, free 45.76, program 45.76, 0 of 0 exchanges",
   "20:57:14 all90      958.04 -> 958.04 h, 165 s | 133.28 to 321.38 h: 958.04 -> 958.04 h, free 158.80, program 158.18, 0 of 7 exchanges",
   "20:58:46 slay99     467.27 -> 467.27 h, 91 s | 0.64 to 287.87 h: 467.27 -> 467.27 h, free 32.53, program 31.39, 0 of 7 exchanges",
-  "20:59:53 all60      142.91 -> 142.83 h, 67 s | 12.74 to 72.74 h: 142.91 -> 142.91 h, free 43.50, program 43.12, 0 of 7 exchanges"
+  "20:59:53 all60      142.91 -> 142.83 h, 67 s | 12.74 to 72.74 h: 142.91 -> 142.91 h, free 43.50, program 43.12, 0 of 7 exchanges",
+  "21:06:57 all99m_over 6132.72 -> 6132.72 h, 424 s | 3385.63 to 4687.42 h: 6132.72 -> 6132.72 h, free 1314.35, program 1230.86, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:01:13 slay40     9.482 -> 9.482 h 68 blocks 135",
-  "21:02:05 pray40     13.600 -> 13.421 h 77 blocks 208 dung_Earth_God_Dungeon@0.1 13.6",
-  "21:02:39 slay50     16.932 -> 16.900 h 92 blocks 107"
+  "21:02:39 slay50     16.932 -> 16.900 h 92 blocks 107",
+  "21:03:15 pray50     19.822 -> 19.819 h 118 blocks 130",
+  "21:07:34 all60      145.021 -> 142.791 h 406 blocks 1228 | later 1.67/145 stretch 0.45/234 coins 0.08/72 hoist 0.02/58 trim 0.01/2 looks 0.00/77 invest 0.00/150 kitchen 0.00/21 forgo 0.00/29 guards 0.00/22"
  ]
 }
