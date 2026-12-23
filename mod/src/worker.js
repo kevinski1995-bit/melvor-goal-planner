@@ -15,8 +15,8 @@ const NEVER = { reqs: [[0, 0, Infinity]], out: [[-1, 0]] }
 const DUST = ['melvorF:Stardust', 'melvorF:Golden_Stardust']
 class GoalSearch extends Search {
   slots(st) { return super.slots(st) + (this.extra || 0) }
-  adopt(genes, secs) { this.until = Date.now() + Math.max(20, 2 * secs) * 1000; this.brisk = true; try { return super.adopt(genes, secs) } finally { this.until = 0; this.brisk = false } }
-  repair(pl, limit, from, fixes, fresh = false) { return super.repair(pl, limit, from, fixes, fresh && !this.brisk) }
+  adopt(genes, secs) { this.until = Date.now() + Math.max(20, 2 * secs) * 1000; this.brisk = true; this.home = this.start_; try { return super.adopt(genes, secs) } finally { this.until = 0; this.brisk = false } }
+  repair(pl, limit, from, fixes, fresh = false) { const ok = super.repair(pl, limit, from, fixes, fresh && !this.brisk); const f = this.show; if (ok && f && this.start_ === this.home) { this.show = null; try { f(pl) } finally { this.show = f } } return ok }      // show: what adopt has so far, for the display
   fightsOf(S, a) { return this.T.tiers[a.key] ? super.fightsOf(S, a) : [] }      // fights that the running game does not have
   tier(st, key) { return this.T.tiers[key] ? super.tier(st, key) : NEVER }      // an action that the running game does not have
   /* only GP are wanted: then every step is one for GP and leaves the stock alone */
@@ -288,7 +288,7 @@ async function plan(m) {
     /* the rest of the plan can have become far longer than it was (`was`), when something it relied on is missing: then nothing is shown before a new start was tried as well */
     const torn = m.was > 0 && !(old && best.T <= 1.3 * m.was + 60), early = Object.values(m.state.xp).filter(x => x > P.X(10)).length < 2; if (old && !torn) { post('first'); await pause() }
     /* in the middle of a game: what the shipped plan trains although it is already there falls away step by step. Quicker than mending that plan as it is, which is only tried without a result here. A very long plan gets its time whatever the budget is: cut short it can come out several times as long */
-    if (!old && !early) { const l = seedGenes(m.goals)[0]; if (l && l.length > 80) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); own(3, P.plan().genes.length <= 6 ? 90 : 6); const lean = best && best.genes.length <= 80; if (lean) { post('first'); await pause() } take(P.adopt(from(l), lean ? Math.min(10, m.budget * 0.3) : l.length > 300 ? 120 : Math.min(60, m.budget * 0.3))); if (me !== run) return; if (best) post(sent === Infinity ? 'first' : 'better') } }
+    if (!old && !early) { const l = seedGenes(m.goals)[0]; if (l && l.length > 80) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); own(3, P.plan().genes.length <= 6 ? 90 : 6); const lean = best && best.genes.length <= 80; if (lean) { post('first'); await pause() } if (l.length > 300 && !torn) P.show = p => { if (best && P.score(p) >= P.score(best)) return; take(p); post(sent === Infinity ? 'first' : 'better') }; take(P.adopt(from(l), lean ? Math.min(10, m.budget * 0.3) : l.length > 300 ? 120 : Math.min(60, m.budget * 0.3))); P.show = null; if (me !== run) return; if (best) post(sent === Infinity ? 'first' : 'better') } }
     if (!best || old && m.fresh) { for (const l of seedGenes(m.goals)) {
       const small = l.length <= 80; if (small) { if (!early) take(P.adopt(from(l), 3)); own(4, early ? 4 : 10) }      // short goals: a start of its own is often far better, for an advanced character than the plan of a new one, for a new one than a plan that was made under other rules
       take(tried(l)); if (best && !torn && sent === Infinity) post('first'); await pause(); if (me !== run) return
