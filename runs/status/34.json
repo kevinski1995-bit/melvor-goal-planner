@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:58",
+ "time": "2026-12-23T23:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.3,
- "free": 4.8,
+ "load": 5.7,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "22:51:16 all99      1616.82 -> 1616.66 h, 211 s | 1020.48 to 1444.38 h: 1616.82 -> 1616.82 h, free 146.25, program 145.90, 0 of 0 exchanges",
   "22:51:18 thiev99    228.30 -> 228.30 h, 2 s | 88.23 to 148.23 h: 228.30 -> 228.30 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "22:52:48 all70      275.04 -> 275.04 h, 89 s | 52.35 to 120.93 h: 275.04 -> 275.04 h, free 66.61, program 66.40, 0 of 7 exchanges",
   "22:53:24 all90      945.37 -> 943.57 h, 36 s | 76.99 to 195.81 h: 945.37 -> 945.37 h, free 118.05, program 118.16, 0 of 0 exchanges",
   "22:53:52 mine99m    467.96 -> 467.96 h, 27 s | 14.81 to 143.10 h: 467.96 -> 467.96 h, free 126.67, program 125.28, 0 of 7 exchanges",
-  "22:55:33 all60      142.18 -> 142.18 h, 100 s | 5.03 to 65.03 h: 142.18 -> 142.18 h, free 43.95, program 42.81, 0 of 7 exchanges"
+  "22:55:33 all60      142.18 -> 142.18 h, 100 s | 5.03 to 65.03 h: 142.18 -> 142.18 h, free 43.95, program 42.81, 0 of 7 exchanges",
+  "23:00:03 all99m_over 6060.15 -> 6059.68 h, 269 s | 3059.02 to 3970.02 h: 6059.68 -> 6059.68 h, free 889.42, program 875.57, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:53:39 dung_Volcanic_Cave 19.584 -> 19.573 h 117 blocks 256",
-  "22:54:10 dung_Bandit_Base 2.854 -> 2.854 h 39 blocks 370",
-  "22:54:57 dung_Hall_of_Wizards 4.455 -> 4.441 h 89 blocks 636 fire40@0.4 4.4"
+  "23:00:37 dung_Air_God_Dungeon 60.258 -> 59.723 h 230 blocks 209 | stretch 0.27/64 forgo 0.12/11 trim 0.07/3 looks 0.07/8 hoist 0.00/3 guards 0.00/7 invest 0.00/31 coins 0.00/0 kitchen 0.00/3 later 0.00/2",
+  "23:00:45 all99      1616.822 -> 1614.268 h 1269 blocks 484 | stretch 1.91/235 forgo 0.37/16 later 0.27/226 looks 0.00/153 invest 0.00/155 guards 0.00/25",
+  "23:03:01 dung_Water_God_Dungeon 158.270 -> 158.267 h 388 blocks 33 | trim 0.00/2 stretch 0.00/22 hoist 0.00/15 invest 0.00/19 later 0.00/9 looks 0.00/31 coins 0.00/2 kitchen 0.00/16 forgo 0.00/17 guards 0.00/1"
  ]
 }
