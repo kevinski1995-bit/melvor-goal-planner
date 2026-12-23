@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:46",
+ "time": "2026-12-23T21:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 5.7,
+ "load": 4.9,
+ "free": 7.9,
  "lp": true,
  "trade": [
-  "21:36:34 all60      142.82 -> 142.80 h, 147 s | 23.03 to 83.03 h: 142.80 -> 142.80 h, free 53.82, program 52.87, 0 of 7 exchanges",
-  "21:37:26 smith99    213.79 -> 213.79 h, 51 s | 0.00 to 60.00 h: 213.79 -> 213.79 h, free 135.88, program 134.75, 0 of 7 exchanges",
-  "21:41:58 all99      1638.21 -> 1638.20 h, 271 s | 703.68 to 963.86 h: 1638.21 -> 1638.21 h, free 222.85, program 221.62, 0 of 7 exchanges",
-  "21:43:01 all90      949.41 -> 949.41 h, 63 s | 47.26 to 171.42 h: 949.41 -> 949.41 h, free 145.54, program 145.44, 0 of 0 exchanges",
-  "21:43:17 thiev99    228.38 -> 228.38 h, 16 s | 106.89 to 166.89 h: 228.38 -> 228.38 h, free 69.94, program 55.06, 0 of 7 exchanges",
-  "21:44:16 all80      572.67 -> 572.67 h, 58 s | 28.65 to 110.54 h: 572.67 -> 572.67 h, free 74.66, program 74.05, 0 of 7 exchanges"
+  "21:44:16 all80      572.67 -> 572.67 h, 58 s | 28.65 to 110.54 h: 572.67 -> 572.67 h, free 74.66, program 74.05, 0 of 7 exchanges",
+  "21:46:31 all99      1638.19 -> 1625.50 h, 135 s | 169.58 to 522.80 h: 1638.19 -> 1638.19 h, free 332.03, program 331.78, 0 of 0 exchanges",
+  "21:46:40 astro99    149.87 -> 149.87 h, 9 s | 6.55 to 66.55 h: 149.87 -> 149.87 h, free 57.64, program 57.64, 0 of 0 exchanges",
+  "21:49:19 all70      275.86 -> 275.80 h, 158 s | 50.26 to 135.46 h: 275.86 -> 275.86 h, free 79.38, program 79.13, 0 of 7 exchanges",
+  "21:50:40 all90      947.97 -> 947.97 h, 81 s | 47.90 to 271.00 h: 947.97 -> 947.97 h, free 180.46, program 180.65, 0 of 0 exchanges",
+  "21:50:57 craft99m   943.30 -> 943.30 h, 16 s | 603.19 to 830.08 h: 943.30 -> 943.30 h, free 336.64, program 292.86, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:44:15 astro60    6.080 -> 6.080 h 6 blocks 23608 astro70 6.1",
   "21:44:40 astro70    13.374 -> 13.374 h 7 blocks 12257",
-  "21:45:18 astro80    30.429 -> 30.429 h 8 blocks 6513 near 30.4"
+  "21:45:18 astro80    30.429 -> 30.429 h 8 blocks 6513 near 30.4",
+  "21:49:31 all99      1638.289 -> 1625.496 h 1272 blocks 130 | invest 12.70/227 hoist 0.05/156 trim 0.02/12 looks 0.01/76 later 0.01/151 stretch 0.00/87 forgo 0.00/35 guards 0.00/22 coins 0.00/48"
  ]
 }
