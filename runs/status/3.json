@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:01",
+ "time": "2026-12-23T20:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.3,
+ "load": 4.5,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "19:17:09 all90      971.44 -> 971.44 h, 92 s | 31.51 to 308.54 h: 971.44 -> 971.44 h, free 222.68, program 222.09, 0 of 0 exchanges",
-  "19:25:49 all99      1757.56 -> 1757.56 h, 272 s | 61.57 to 492.21 h: 1757.56 -> 1757.56 h, free 404.46, program 393.12, 0 of 7 exchanges",
   "19:29:08 all90      969.00 -> 968.68 h, 198 s | 83.98 to 370.09 h: 969.00 -> 969.00 h, free 249.18, program 247.96, 0 of 7 exchanges",
   "19:37:35 dung_Impending_Darkness 3714.56 -> 3666.08 h, 507 s | 1197.72 to 2028.74 h: 3714.56 -> 3666.08 h, free 789.98, program 461.14, 7 of 10 exchanges",
   "19:45:27 all99      1724.57 -> 1724.57 h, 239 s | 128.61 to 468.32 h: 1724.57 -> 1724.57 h, free 320.29, program 314.89, 0 of 7 exchanges",
-  "19:53:04 all90      965.52 -> 963.24 h, 456 s | 249.90 to 836.21 h: 965.52 -> 965.52 h, free 360.26, program 359.07, 0 of 3 exchanges"
+  "19:53:04 all90      965.52 -> 963.24 h, 456 s | 249.90 to 836.21 h: 965.52 -> 965.52 h, free 360.26, program 359.07, 0 of 3 exchanges",
+  "20:01:32 dung_Impending_Darkness 3563.56 -> 3505.51 h, 508 s | 369.53 to 1202.41 h: 3563.28 -> 3563.28 h, free 715.63, program 695.57, 0 of 2 exchanges",
+  "20:03:27 all80      575.84 -> 575.84 h, 114 s | 330.49 to 416.91 h: 575.84 -> 575.84 h, free 54.14, program 53.79, 0 of 7 exchanges"
  ],
  "plans": [
-  "19:47:33 fletch70   20.672 -> 20.672 h 49 blocks 2085 near 24.8",
-  "19:58:03 all99      1724.574 -> 1711.977 h 1319 blocks 118 | stretch 5.42/77 trim 4.27/85 later 2.61/76 forgo 0.17/24 invest 0.13/79 hoist 0.00/78 looks 0.00/79 coins 0.00/77 kitchen 0.00/159 guards 0.00/75",
-  "19:58:47 fletch80   46.236 -> 46.236 h 47 blocks 909 wc80@18.3 49.7"
+  "20:02:55 craft50    4.498 -> 4.498 h 17 blocks 2519 near 4.6",
+  "20:03:20 craft60    10.500 -> 10.500 h 21 blocks 796",
+  "20:04:02 craft70    14.818 -> 14.818 h 38 blocks 1044 gp1m@3.4 14.8"
  ]
 }
