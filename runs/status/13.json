@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T13:42",
+ "time": "2026-12-23T13:52",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 7.2,
+ "load": 4.9,
+ "free": 7.5,
  "lp": true,
  "trade": [
-  "13:23:43 all99      1820.67 -> 1816.93 h, 421 s | 676.94 to 1217.46 h: 1820.67 -> 1820.67 h, free 493.33, program 486.00, 0 of 7 exchanges",
-  "13:26:15 all80      584.19 -> 584.19 h, 152 s | 128.94 to 236.53 h: 584.19 -> 584.19 h, free 106.87, program 106.54, 0 of 7 exchanges",
   "13:28:21 dung_Earth_God_Dungeon 211.19 -> 211.19 h, 126 s | 120.57 to 182.63 h: 211.19 -> 211.19 h, free 23.13, program 23.14, 0 of 0 exchanges",
   "13:31:20 all99      1816.82 -> 1816.27 h, 179 s | 1566.23 to 1816.82 h: 1816.82 -> 1816.57 h, free 41.61, program 41.02, 1 of 8 exchanges",
   "13:33:48 all70      302.09 -> 301.99 h, 147 s | 66.85 to 126.85 h: 302.09 -> 302.09 h, free 52.36, program 52.15, 0 of 7 exchanges",
-  "13:35:53 dung_Fire_God_Dungeon 613.06 -> 606.40 h, 125 s | 315.46 to 427.99 h: 606.40 -> 606.40 h, free 44.22, program 44.63, 0 of 0 exchanges"
+  "13:35:53 dung_Fire_God_Dungeon 613.06 -> 606.40 h, 125 s | 315.46 to 427.99 h: 606.40 -> 606.40 h, free 44.22, program 44.63, 0 of 0 exchanges",
+  "13:44:15 all99m     6129.88 -> 6117.18 h, 501 s | 4219.17 to 5878.59 h: 6129.88 -> 6129.31 h, free 1569.07, program 1518.51, 1 of 9 exchanges",
+  "13:47:23 all99      1815.03 -> 1814.94 h, 187 s | 0.00 to 417.27 h: 1815.03 -> 1815.03 h, free 406.39, program 405.55, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:44:42 all99      1844.747 -> 1829.968 h 1232 blocks 1181",
   "12:52:44 all99m     6112.984 -> 6090.180 h 2650 blocks 462",
-  "13:12:26 round 0: 16 goals, 300 s each"
+  "13:12:26 round 0: 16 goals, 300 s each",
+  "13:43:05 all99      1820.856 -> 1815.029 h 1287 blocks 1014"
  ]
 }
