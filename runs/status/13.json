@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T18:03",
+ "time": "2026-12-23T18:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.3,
- "free": 6.8,
+ "load": 4.7,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "17:43:10 all99m     7292.17 -> 7288.19 h, 550 s | 4228.97 to 6041.90 h: 7292.17 -> 7292.17 h, free 1630.17, program 1331.37, 0 of 6 exchanges",
-  "17:43:22 mine99m_over 482.49 -> 482.49 h, 11 s | 1.42 to 61.42 h: 482.49 -> 482.49 h, free 77.18, program 77.18, 0 of 0 exchanges",
-  "17:46:47 all90      987.24 -> 987.24 h, 205 s | 250.33 to 400.74 h: 987.24 -> 987.24 h, free 136.45, program 135.56, 0 of 7 exchanges",
   "17:53:29 all99m_over 6830.56 -> 6830.56 h, 402 s | 4598.14 to 5502.10 h: 6830.56 -> 6830.56 h, free 898.45, program 857.30, 0 of 7 exchanges",
   "17:54:04 agi99      254.24 -> 254.24 h, 34 s | 44.94 to 116.06 h: 254.24 -> 254.24 h, free 20.44, program 20.13, 0 of 7 exchanges",
-  "17:55:00 all80      586.42 -> 586.42 h, 56 s | 31.45 to 116.47 h: 586.42 -> 586.42 h, free 80.65, program 79.97, 0 of 7 exchanges"
+  "17:55:00 all80      586.42 -> 586.42 h, 56 s | 31.45 to 116.47 h: 586.42 -> 586.42 h, free 80.65, program 79.97, 0 of 7 exchanges",
+  "18:06:08 all70      290.47 -> 289.23 h, 151 s | 0.89 to 69.45 h: 290.47 -> 290.47 h, free 60.80, program 58.43, 0 of 7 exchanges",
+  "18:07:26 def90      137.55 -> 137.55 h, 76 s | 0.00 to 60.00 h: 137.55 -> 137.55 h, free 8.99, program 8.75, 0 of 7 exchanges",
+  "18:09:51 all90      979.11 -> 979.11 h, 145 s | 374.83 to 589.51 h: 979.11 -> 979.11 h, free 213.48, program 214.84, 0 of 0 exchanges"
  ],
  "plans": [
-  "16:55:10 round 0: 17 goals, 300 s each",
   "17:17:00 round 0: 17 goals, 300 s each",
-  "17:26:20 round 0: 17 goals, 300 s each"
+  "17:26:20 round 0: 17 goals, 300 s each",
+  "18:03:37 round 0: 17 goals, 300 s each"
  ]
 }
