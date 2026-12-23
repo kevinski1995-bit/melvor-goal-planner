@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:56",
+ "time": "2026-12-23T21:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 4.1,
+ "load": 6,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "20:33:08 all99m_over 6203.74 -> 6147.54 h, 475 s | 920.08 to 2435.26 h: 6203.74 -> 6203.74 h, free 1038.99, program 1034.88, 0 of 2 exchanges",
-  "20:34:33 summ99m_over 2046.99 -> 2046.99 h, 84 s | 1115.32 to 1666.86 h: 2046.99 -> 2046.99 h, free 913.08, program 835.71, 0 of 7 exchanges",
   "20:39:13 all90      959.06 -> 959.06 h, 280 s | 278.39 to 465.05 h: 959.06 -> 959.06 h, free 170.54, program 169.55, 0 of 7 exchanges",
   "20:42:44 all99      1671.90 -> 1661.41 h, 210 s | 329.53 to 636.52 h: 1671.90 -> 1671.90 h, free 282.56, program 280.58, 0 of 7 exchanges",
   "20:44:09 agi99m     952.86 -> 952.86 h, 84 s | 0.00 to 657.06 h: 952.86 -> 952.86 h, free 83.52, program 77.98, 0 of 7 exchanges",
-  "20:49:32 all99      1661.41 -> 1660.35 h, 322 s | 643.93 to 963.49 h: 1661.41 -> 1661.41 h, free 285.17, program 283.46, 0 of 7 exchanges"
+  "20:49:32 all99      1661.41 -> 1660.35 h, 322 s | 643.93 to 963.49 h: 1661.41 -> 1661.41 h, free 285.17, program 283.46, 0 of 7 exchanges",
+  "20:58:17 all99m_over 6145.05 -> 6132.61 h, 525 s | 3773.00 to 5736.90 h: 6145.04 -> 6145.04 h, free 1760.08, program 1628.68, 0 of 5 exchanges",
+  "20:59:25 cook99m_over 725.38 -> 725.38 h, 67 s | 441.23 to 614.87 h: 725.38 -> 725.38 h, free 165.30, program 165.29, 0 of 0 exchanges"
  ],
  "plans": [
-  "20:53:11 cook70     23.722 -> 23.722 h 48 blocks 300",
-  "20:54:01 cook80     55.354 -> 55.354 h 83 blocks 678 near 57.2",
-  "20:55:18 all50      81.123 -> 80.917 h 310 blocks 1344 | stretch 0.20/424 looks 0.00/96 trim 0.00/4 kitchen 0.00/19 forgo 0.00/13 guards 0.00/21 later 0.00/1 coins 0.00/33 hoist 0.00/51 invest 0.00/152"
+  "20:59:40 fire60     7.889 -> 7.889 h 15 blocks 2684",
+  "21:00:12 fire70     17.850 -> 17.850 h 17 blocks 3485 agi80@0.1 17.9",
+  "21:01:01 fire80     36.483 -> 36.380 h 87 blocks 775 near 42.6"
  ]
 }
