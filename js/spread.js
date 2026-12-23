@@ -164,8 +164,33 @@ const shift = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) =
     if (ok && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p) }
   } return { p, stat }
 }
+/* slayer coins that nothing asks for any more buy bundles of supplies: first what the money blocks would have to earn (from the first one on), then what single blocks make or gather. All at once, and one by one where that does not fit */
+const coins = (P, p, secs, found = p => P.publish?.(p)) => {
+  const end = Date.now() + secs * 1000, T = P.T, C = T.coins, stat = { tried: 0, ok: 0, from: p.T }; if (!P.packs.size) return { p, stat }
+  const cost = i => P.shop.get(i)[4][0][1], worth = i => P.packs.get(i).reduce((s, [j, q]) => s + q * P.sell[j], 0), can = (st, i) => P.shop.get(i)[3].every(z => P.has(st, z))
+  const list = (p, sale) => {      // [block, bundle, how many] for this plan
+    const n = p.genes.length, at = p.snap.map(z => z[1].items[C]), out = []; let min = at.slice(); for (let k = n - 1; k >= 0; k--) min[k] = Math.min(min[k], min[k + 1])
+    p.genes.forEach((x, k) => {
+      if (x.k !== 'do' || min[k] < 1000) return; const s = p.snap[k][1]; let i = -1, m = 0
+      if (sale) { if (x.u[0] !== 'gp') return; for (const j of P.packs.keys()) if (can(s, j) && cost(j) <= min[k] && (i < 0 || worth(j) / cost(j) > worth(i) / cost(i))) i = j; if (i >= 0) m = Math.min(Math.floor(min[k] / cost(i)), Math.ceil((x.u[2] - P.funds(s)) / worth(i))) }
+      else { if (x.u[0] !== 'have') return; const l = P.bundles(x.u[1]).filter(z => can(s, z[0]) && cost(z[0]) <= min[k]).sort((a, b) => cost(a[0]) / a[1] - cost(b[0]) / b[1])[0]; if (!l) return; i = l[0]; m = Math.min(Math.floor(min[k] / cost(i)), Math.ceil((x.u[2] - s.items[x.u[1]]) / l[1])) }
+      if (i < 0 || !(m > 0)) return; out.push([k, i, m]); const c = m * cost(i); for (let j = k; j <= n; j++) min[j] -= c; for (let j = k - 1; j >= 0; j--) min[j] = Math.min(min[j], min[j + 1])
+    }); return out
+  }
+  const put = (p, l, sale) => { const g = [], more = new Map(); let z = 0; p.genes.forEach((x, k) => { while (z < l.length && l[z][0] === k) { const [, i, m] = l[z++], b = Math.round(p.snap[k][1].items[i]) + (more.get(i) || 0) + m; more.set(i, (more.get(i) || 0) + m); g.push({ k: 'item', i, n: b, ...(sale ? { s: 1 } : {}) }) } g.push(x.k === 'item' && more.has(x.i) && P.packs.has(x.i) ? { ...x, n: (x.n || 1) + more.get(x.i) } : x) }); return P.plan(g) }
+  for (const sale of [1, 0]) for (let r = 0; r < 4 && Date.now() < end; r++) {
+    const l = list(p, sale); if (!l.length) break; const go = l => { stat.tried++; const q = put(p, l, sale); if (!P.repair(q, p.T, 0, 60) || !(P.score(q) < P.score(p) - 1e-3)) return false; p = q; stat.ok++; found(p); return true }
+    if (go(l)) continue; let any = 0; for (const z of l.sort((a, b) => b[2] * cost(b[1]) - a[2] * cost(a[1])).slice(0, 12)) if (Date.now() < end && go([z])) { any = 1; break } if (!any) break
+  }
+  const seen = new Set(), key = x => x.a + '|' + (x.c || 0) + '|' + x.u      // fights in which prayer points cost nothing any more, because the bones come in bundles: with the prayers that are best then
+  while (Date.now() < end) {
+    const n = p.genes.length; let min = Infinity, b = null, t0 = 900; for (let k = n; k >= 0; k--) { min = Math.min(min, p.snap[k][1].items[C]); const x = p.genes[k]; if (!x || x.k !== 'do' || x.a === 'AGI' || P.act(x.a).kind !== 'combat' || !['xp', 'have', 'sec'].includes(x.u[0]) || seen.has(key(x))) continue; const s = p.snap[k][1], t = p.snap[k + 1][0] - p.snap[k][0]; if (t > t0 && [...P.packs.keys()].some(i => can(s, i) && 5 * cost(i) <= min)) { b = k; t0 = t } } if (b === null) break
+    const x = p.genes[b], s = p.snap[b][1]; seen.add(key(x)); P.estimate(s); P.cb = Math.min(P.cb, 1e-4); const a = P.act(x.a), a9 = x.u[0] === 'sec' ? P.fightsOf({ st: s, lvA: P.levels(s), eq: P.worn(s), acts: new Map(), kits: {}, extra: {} }, a).map(z => [a, z[1] / Math.max(1e-12, P.worth(a, z[0], x.u)), z[2], z[3]]) : P.src(s, x.u[0] === 'xp' ? 'xp' : 'item', x.u[1]), l = a9.filter(z => z[0].kind === 'combat' && z[2].every(q => P.has(s, q))).sort((y, z) => y[1] - z[1]).slice(0, 4)
+    for (const z of l) { if (z[0].key === x.a && (z[3] || 0) === (x.c || 0) || Date.now() > end) continue; const q = P.clone(p); q.genes[b] = { ...P.do(z, x.u), ...(x.h ? { h: 1 } : {}) }; stat.tried++; if (P.repair(q, p.T, b, 60) && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p); break } }
+  } return { p, stat }
+}
 const SUP = P => P.sup_ ||= [...new Set([...P.T.acts, P.course].flatMap(a => a.kind === 'combat' || !a.combos ? [] : a.combos.flatMap(z => [...z.tabs.map(q => q[0]), ...z.cons.map(q => q[0]), ...(z.pot ? [z.pot[0]] : [])])))]
-module.exports = { tighten, shift, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
+module.exports = { coins, tighten, shift, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
 if (require.main === module) {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))

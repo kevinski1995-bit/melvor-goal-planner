@@ -17,11 +17,11 @@ module.exports = Core => {
     const bound = k => { let m = null; for (const z of sp) if (z[0] === k) (m ||= new Map()).set(z[2], (m.get(z[2]) || 0) + z[1]); return m || NO }, at = (k, i) => { let v = 0; for (const z of sp) if (z[0] === k && z[2] === i) v += z[1]; return v }
     // ---- time
     const pct = Math.round(1e6 * (S('skillInterval') + (a.id === 'melvorF:FISHERMAN' ? S('summoningSynergy_Octopus_Leprechaun') : 0))) / 1e6, iv = x => x * (1 + pct / 100) + S('flatSkillInterval'), I = this.raw ? Math.max(250, iv(a.ms) - 50) : a.span ? (r50(iv(a.span[0])) + r50(iv(a.span[1]))) / 2 : r50(iv(a.ms)), mi = a.mint || I      // a fish takes a random time between two
-    let succ = 1, cycle = I, dbl = S('skillItemDoublingChance') + S('globalItemDoublingChance'), gemdbl = 0, st = 0
+    let succ = 1, cycle = I, rock = null, dbl = S('skillItemDoublingChance') + S('globalItemDoublingChance'), gemdbl = 0, st = 0
     if (n === 'Cooking') succ = Math.min(100 + S('cookingSuccessCap'), Math.max(0, 70 + S('successfulCookChance'))) / 100
     if (n === 'Thieving') { st = lvl + S('thievingStealth'); succ = Math.min(1, (100 + st) / (100 + a.perc)); cycle = I + (1 - succ) * r50(3000 * (1 + S('thievingStunInterval') / 100)); dbl += 25 * st / a.perc }
     if (n === 'Mining') {      // a rock wears down by one for every action that does not spare it, and gets one back every 10 s
-      const hp = Math.max(1, a.hp || 5 + S('flatMiningNodeHP')), loss = 1 - pc(S('noMiningNodeDamageChance')), net = loss - I / 10000, res = Math.max(250, a.respawn * (1 + S('miningNodeRespawnInterval') / 100)); gemdbl = pc(dbl - S('ownDoubling')); if (net > 1e-6) cycle = I + res * net / Math.max(1, hp - 0.5 * I / 10000)
+      const hp = Math.max(1, Math.max(1, a.hp || 5 + S('flatMiningNodeHP')) - 0.5 * I / 10000), loss = 1 - pc(S('noMiningNodeDamageChance')), net = loss - I / 10000, res = this.raw ? 0 : Math.max(250, a.respawn * (1 + S('miningNodeRespawnInterval') / 100)); gemdbl = pc(dbl - S('ownDoubling')); if (net > 1e-6) cycle = I + res * net / hp; rock = [I, hp, loss, res]
     }
     dbl = pc(dbl); if (n === 'Woodcutting' && S('halveWoodcuttingDoubleChance') > 0) dbl /= 2
     const aps = 1000 / cycle, ok = aps * succ, items = new Map(), xp2 = [], marks = [], dyn = new Map(), add = (i, q) => { if (q) items.set(i, (items.get(i) || 0) + q) }, mult = (1 + dbl) * 2 ** S('doubleItemsSkill'); let prod = null, nest = 0, good = succ, hit = succ
@@ -80,7 +80,7 @@ module.exports = Core => {
     }
     if (S('crownCharge') > 0) add(T.charge, -aps * S('crownCharge') / 100)
     for (const [f, d] of a.fams) marks.push([f, ok * Math.min(1, (on.has(f) ? a.m >= 0 ? 2.5 : 2 : 1) * (magic ? I : mi) / d / 100)])
-    this.unpack(items); return this.pack({ aps, xp, gp, xp2, marks, mk: a.m >= 0 ? ok * mi / 2000 * (1 + S('masteryXP') / 100) : 0, pcap: 1 + S('masteryPoolCap') / 100, tok: succ * off * (1 + S('flatMasteryTokens')), prod, ok: succ, good, nest, hurt: a.hit && !(S('ignoreThievingDamage') > 0) ? aps * (1 - succ) * (1 - pc(S('ignoreThievingDamageChance'))) : 0 }, items, dyn)
+    this.unpack(items); return this.pack({ aps, xp, gp, xp2, marks, mk: a.m >= 0 ? ok * mi / 2000 * (1 + S('masteryXP') / 100) : 0, pcap: 1 + S('masteryPoolCap') / 100, tok: succ * off * (1 + S('flatMasteryTokens')), rock, prod, ok: succ, good, nest, hurt: a.hit && !(S('ignoreThievingDamage') > 0) ? aps * (1 - succ) * (1 - pc(S('ignoreThievingDamageChance'))) : 0 }, items, dyn)
   }
 }
 const NO = new Map(), ONE = [1], r50 = x => Math.max(250, Math.floor(x / 50) * 50)
