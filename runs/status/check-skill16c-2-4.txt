@@ -1,0 +1,39 @@
+0 2026-12-23T17:07:38 machine 4
+AVG melee melee ratio 1.005 tri 1 redf 1 red 0.06 E undefined combat:melvorF:PurpleGooMonster:Slash
+AVG ranged melee ratio 1.010 tri 1.1 redf 0.95 red 0 E undefined combat:melvorD:GiantCrab:Longrange
+   USE melvorD:GiantCrab:Longrange  food 4440/5096 melvorF:Burst_of_Strength+melvorF:Improved_Reflexes|melvorF:Lethal_Toxins_Potion_III#use=Prayer_Scroll iv 2200 kills 130 regen 3134 in 8249 att 1282.7220296459936 1291.2 hit 0.3002701080432173 0.3000309789343246 avg 21.293236964377904 L {"Attack":30,"Strength":25,"Defence":33,"Hitpoints":26,"Ranged":29,"Magic":29,"Prayer":32,"Slayer":23}
+AVG melee ranged ratio 1.004 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorD:BanditTrainee:Stab
+   mods  agi:melvorF:CargoNet,agi:melvorF:RopeJump,agi:melvorF:BurningCoals,agi:melvorF:MudCrawl,agi:melvorF:TreeClimb,agi:melvorF:TreeBalance,agi:melvorF:FreezingTrap
+melvorD:BanditTrainee:Stab L 5  acc 1462.0/1276.0 | Slayer_Helmet_Basic,Almighty_Lute,Gods_Enhancement_2,Undead_Enhancement_Superior |  | 7 15
+AVG melee melee ratio 0.988 tri 1 redf 1 red 0.04 E undefined combat:melvorF:Mummy:Block
+   pot {"name":"melvorF:Thick_Skin+melvorF:Burst_of_Strength|melvorF:Ranged_Strength_Potion_II","pr":[0,1],"pot":29,"task":0,"fam":[],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeEvasion":10,"meleeMaxHit":5,"rangedMaxHit":10,"flat_":[["meleeEvasion",10],["meleeMaxHit",5],["rangedMaxHit",10]]},"em":{},"ratio":0.6666666666666666,"reqs":[[0,21,276]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[]}
+   mods accuracyRating 26/31, maxHit 0/20 agi:melvorF:CargoNet,agi:melvorF:RopeJump,agi:melvorF:BurningCoals,agi:melvorF:CoalStones,agi:melvorF:RockClimb,agi:melvorF:TreeBalance
+melvorF:Mummy:Block L 5  mh 46.0/47.0 | Bronze_Boots_T_S,Knights_Cape,Ring_Of_Power,Slayer_Helmet_Basic,Iron_Dagger,Gods_Enhancement_Superior | melvorF:Thick_Skin+melvorF:Burst_of_Strength|melvorF:Ranged_Strength_Potion_II | 6 20
+RUNE melvorF:GooMonster:Defensive melvorD:Mind_Rune 970 840 #fam=Occultist#curse=BlindingI [[492,2],[503,1],[501,3]] cast [null,[[499,2],[502,1]]] kills 343 345 natt 0 iv 3600 Spiked_Shell_Ring,Air_Acolyte_Wizard_Boots,Staff_of_Fire
+RUNE melvorF:GooMonster:Defensive melvorD:Body_Rune 485 420 #fam=Occultist#curse=BlindingI [[492,2],[503,1],[501,3]] cast [null,[[499,2],[502,1]]] kills 343 345 natt 0 iv 3600 Spiked_Shell_Ring,Air_Acolyte_Wizard_Boots,Staff_of_Fire
+   USE melvorF:GooMonster:Defensive  food 11/67 #fam=Occultist#curse=BlindingI iv 3600 kills 345.2 regen 2010 in 2099 att 953.6076163785576 968.4 hit 0.1330222693531283 0.12825278810408922 avg 16.900161030595815 L {"Attack":27,"Strength":22,"Defence":30,"Hitpoints":32,"Ranged":21,"Magic":19,"Prayer":31,"Slayer":30}
+accuracy     6 mean    2.4 % max 14.6 % 
+maxHit       6 mean   -0.4 % max 2.1 % 
+minHit       6 mean    0.0 % max 0.0 % 
+interval     6 mean    0.0 % max 0.0 % 
+maxHP        6 mean    0.0 % max 0.0 % 
+evasion      6 mean    0.0 % max 0.0 % 
+enemyAtt     6 mean   -0.3 % max 1.5 % 
+enemyHit     6 mean    4.5 % max 18.0 % 
+resist       4 mean    8.6 % max 25.0 % 
+hit          6 mean    2.4 % max 14.6 % 
+kills        6 mean    1.2 % max 2.4 % 
+kills pair    2 mean    0.8 % max 1.8 % 
+summxp       3 mean    1.3 % max 5.3 % 
+tablets      3 mean    2.0 % max 6.5 % 
+gp           6 mean    2.0 % max 9.8 % 
+xp           6 mean   -0.3 % max 6.4 % 
+hpxp         6 mean   -0.3 % max 6.4 % 
+marks       29 mean   -1.0 % max 7.8 % 
+potion       3 mean   -0.1 % max 0.5 % 
+food         5 mean  -19.1 % max 84.2 % 
+prayxp       2 mean    1.4 % max 2.3 % 
+pp           2 mean   -0.0 % max 0.0 % 
+use Prayer_Scroll    1 mean    0.1 % max 0.1 % 
+ammo         1 mean   -0.9 % max 0.9 % 
+runes        9 mean    3.7 % max 15.5 % 
