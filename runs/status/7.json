@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:42",
+ "time": "2026-12-23T23:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 4.5,
+ "load": 5.3,
+ "free": 7,
  "lp": true,
  "trade": [
-  "23:17:07 all90      943.20 -> 943.20 h, 312 s | 407.12 to 672.98 h: 943.20 -> 943.20 h, free 144.56, program 142.43, 0 of 7 exchanges",
-  "23:21:34 all99      1613.22 -> 1613.18 h, 267 s | 344.39 to 836.96 h: 1613.22 -> 1613.22 h, free 438.60, program 436.35, 0 of 7 exchanges",
-  "23:22:28 smith99m   844.37 -> 844.37 h, 53 s | 572.63 to 818.70 h: 844.37 -> 844.37 h, free 268.48, program 189.41, 0 of 7 exchanges",
   "23:32:49 all99m_over 6051.25 -> 6038.31 h, 620 s | 3697.47 to 5083.27 h: 6051.25 -> 6051.15 h, free 1388.90, program 1380.35, 1 of 6 exchanges",
   "23:34:46 all99      1611.12 -> 1611.12 h, 117 s | 2.17 to 293.64 h: 1611.12 -> 1611.12 h, free 278.92, program 278.10, 0 of 0 exchanges",
-  "23:37:00 thiev99m   559.10 -> 559.10 h, 134 s | 8.79 to 261.60 h: 559.10 -> 559.10 h, free 254.32, program 253.18, 0 of 7 exchanges"
+  "23:37:00 thiev99m   559.10 -> 559.10 h, 134 s | 8.79 to 261.60 h: 559.10 -> 559.10 h, free 254.32, program 253.18, 0 of 7 exchanges",
+  "23:44:47 all99      1611.12 -> 1606.38 h, 466 s | 518.38 to 1230.39 h: 1611.12 -> 1611.12 h, free 516.51, program 499.26, 0 of 0 exchanges",
+  "23:46:46 all80      558.07 -> 558.07 h, 118 s | 191.28 to 295.46 h: 558.07 -> 558.07 h, free 87.98, program 88.00, 0 of 0 exchanges",
+  "23:46:58 astro99m   510.54 -> 510.54 h, 12 s | 156.91 to 258.59 h: 510.54 -> 510.54 h, free 115.75, program 115.75, 0 of 0 exchanges"
  ],
  "plans": [
-  "23:36:32 dung_Air_God_Dungeon 58.253 -> 57.618 h 234 blocks 224 | stretch 0.46/64 later 0.15/5 trim 0.03/4 kitchen 0.00/18 invest 0.00/16 looks 0.00/9 hoist 0.00/10 guards 0.00/3 forgo 0.00/7 coins 0.00/0",
-  "23:38:56 dung_Water_God_Dungeon 158.267 -> 158.222 h 383 blocks 82 | stretch 0.04/37 forgo 0.00/20 hoist 0.00/15 looks 0.00/15 kitchen 0.00/13 guards 0.00/1 trim 0.00/1 later 0.00/9 invest 0.00/24 coins 0.00/3",
-  "23:40:34 all80      558.840 -> 558.360 h 663 blocks 445 | later 0.24/158 stretch 0.19/214 trim 0.03/7 looks 0.02/75 invest 0.00/235 hoist 0.00/91 forgo 0.00/11 kitchen 0.00/10 coins 0.00/0 guards 0.00/14"
+  "23:46:04 dung_Fire_God_Dungeon 267.059 -> 264.311 h 519 blocks 155 | forgo 1.33/19 looks 1.15/15 stretch 0.11/21 trim 0.03/1 later 0.00/9 hoist 0.00/15 invest 0.00/39 guards 0.00/2 coins 0.00/1 kitchen 0.00/12",
+  "23:46:49 dung_Dragons_Den 10.792 -> 10.776 h 117 blocks 389",
+  "23:47:21 dung_Miolite_Caves 9.685 -> 9.685 h 68 blocks 105"
  ]
 }
