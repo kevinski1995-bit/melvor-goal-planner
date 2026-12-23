@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:33",
+ "time": "2026-12-23T22:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.1,
+ "load": 4.7,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "22:14:50 all99      1625.32 -> 1625.32 h, 134 s | 234.50 to 453.33 h: 1625.32 -> 1625.32 h, free 213.75, program 213.59, 0 of 0 exchanges",
-  "22:17:45 all90      947.97 -> 947.97 h, 174 s | 341.38 to 479.98 h: 947.97 -> 947.97 h, free 123.73, program 124.72, 0 of 0 exchanges",
-  "22:19:00 agi90      125.51 -> 125.51 h, 74 s | 0.30 to 60.30 h: 125.51 -> 125.51 h, free 11.81, program 10.62, 0 of 7 exchanges",
   "22:27:09 all99m_over 6090.37 -> 6087.31 h, 481 s | 3538.42 to 4834.51 h: 6090.37 -> 6087.31 h, free 1287.99, program 1273.40, 7 of 13 exchanges",
   "22:29:13 all99      1625.29 -> 1619.78 h, 124 s | 164.60 to 409.55 h: 1625.29 -> 1625.29 h, free 226.56, program 226.53, 0 of 0 exchanges",
-  "22:29:52 agi90      125.51 -> 125.51 h, 38 s | 1.56 to 61.56 h: 125.51 -> 125.51 h, free 10.65, program 9.83, 0 of 7 exchanges"
+  "22:29:52 agi90      125.51 -> 125.51 h, 38 s | 1.56 to 61.56 h: 125.51 -> 125.51 h, free 10.65, program 9.83, 0 of 7 exchanges",
+  "22:34:59 all99      1619.75 -> 1617.54 h, 306 s | 646.40 to 1056.98 h: 1619.75 -> 1619.75 h, free 336.67, program 333.59, 0 of 7 exchanges",
+  "22:36:09 all80      566.70 -> 566.70 h, 70 s | 24.12 to 153.04 h: 566.70 -> 566.70 h, free 119.17, program 117.64, 0 of 7 exchanges",
+  "22:36:23 cook99     182.96 -> 182.96 h, 14 s | 0.00 to 60.00 h: 182.96 -> 182.96 h, free 68.87, program 68.80, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:22:28 craft20    0.418 -> 0.418 h 7 blocks 7209 craft10@0.1 0.4",
-  "22:22:54 gp100k     1.896 -> 1.896 h 9 blocks 924",
-  "22:23:32 att10      0.255 -> 0.255 h 11 blocks 5510 near 0.3"
+  "22:36:27 att60      17.156 -> 17.156 h 64 blocks 256",
+  "22:37:21 att70      30.260 -> 30.257 h 111 blocks 191",
+  "22:37:27 all90      947.969 -> 945.578 h 957 blocks 165 | later 2.15/224 stretch 0.20/83 trim 0.02/3 hoist 0.02/68 looks 0.01/150 forgo 0.00/15 coins 0.00/0 guards 0.00/5 invest 0.00/157 kitchen 0.00/105"
  ]
 }
