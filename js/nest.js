@@ -1,32 +1,73 @@
 'use strict'
 /* A goal never takes longer than a plan for something else that reaches it on the way. Looks through the stored plans of all other goals for the ones that get there soon, cuts them off there and leaves out what this goal does not need.
-   node nest.js goal,goal.. [seconds per goal] [seed]      better plans go to runs/plans (env OUT: into that folder) */
-const fs = require('fs'), path = require('path'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), kept = new Map()      // name -> [seconds of the plan, its way]
-const names = () => fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)), read = g => { try { return JSON.parse(fs.readFileSync(path.join(D, g + '.json'))) } catch { return null } }, { LEVELS } = require('./convert.js')
+   node nest.js goal,goal.. [seconds per goal] [seed]      a goal can also be an item (melvorF:Diamond_Bolts); better plans of stored goals go to runs/plans (env OUT: into that folder) */
+const { LEVELS } = require('./convert.js'), kept = new Map()      // kept: name -> [seconds of the plan, its way]
+/* where the stored plans come from: { names(), read(name) -> plan, info(name) -> { seconds, model, way } }. On a disk: runs/plans (env PLANS); in the game: what comes with the mod */
+const disk = () => {
+  const fs = require('fs'), path = require('path'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), read = g => { try { return JSON.parse(fs.readFileSync(path.join(D, g + '.json'))) } catch { return null } }
+  const info = g => { let t; try { t = fs.statSync(path.join(D, g + '.json')).mtimeMs } catch { return null } const old = seen.get(D + g); if (old && old.t === t) return old; const d = read(g); if (!d) return null; const z = { t, seconds: d.seconds, model: d.model, way: d.way }; seen.set(D + g, z); return z }
+  return { D, read, info, names: () => fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)) }
+}, seen = new Map()
 const at = (w, G, P) => { let t = 0; if (G.mxp.length || G.gp || G.buy.length || G.lost.length) return Infinity; for (const [s, x] of G.xp) { const k = LEVELS.findIndex(L => P.X(L) >= x - 1); if (k < 0 || !(w.xp[s][k] >= 0)) return Infinity; t = Math.max(t, w.xp[s][k]) } for (const [i, q] of G.items) { if (q !== 1 || !(w.items[i] >= 0)) return Infinity; t = Math.max(t, w.items[i]) } return t }
-/* the plans that reach the goal within `far` times `T` seconds, soonest first: [[seconds, name, stored plan]] */
-function reach(P, T, C, g, limit, model) {
+/* the plans that reach the goal within `far` times `T` seconds, soonest first: [[seconds, name]] */
+function reach(P, T, C, g, limit, model, shelf) {
   const { Search } = require('./search.js'), G = T.goals[g], out = []
-  for (const h of names()) {
-    if (h === g || !T.goals[h]) continue; const d = read(h); if (!d || Math.floor(d.model) !== Math.floor(model)) continue; let w = d.way; if (!w) { const old = kept.get(h); if (old && old[0] === d.seconds) w = old[1]; else { try { const Q = new Search(T, T.goals[h], 1), q = Q.plan(d.genes.map(x => C.from(x))); Q.simulate(q); w = C.way(Q, q) } catch { w = { xp: T.skills.map(() => []), items: {} } } kept.set(h, [d.seconds, w]) } }
-    const t = at(w, G, P); if (t < limit) out.push([t, h, d])
+  for (const h of shelf.names()) {
+    if (h === g || !T.goals[h]) continue; const d = shelf.info(h); if (!d || Math.floor(d.model) !== Math.floor(model)) continue; let w = d.way; if (!w || !w.at) { const old = kept.get(h); if (old && old[0] === d.seconds) w = old[1]; else { try { const Q = new Search(T, T.goals[h], 1), q = Q.plan(shelf.read(h).genes.map(x => C.from(x))); Q.simulate(q); w = C.way(Q, q) } catch { w = { xp: T.skills.map(() => []), items: {} } } kept.set(h, [d.seconds, w]) } }
+    const t = at(w, G, P); if (t < limit) out.push([t, h])
   } return out.sort((a, b) => a[0] - b[0])
 }
-/* p = the plan so far (or null). Returns [plan or null, where it came from] */
-function nest(P, T, C, g, p, secs, log = 0) {
-  const { Chain } = require('./chain.js'), { modelOf } = require('./core.js'), t0 = Date.now(), l = reach(P, T, C, g, p ? 1.4 * p.T : Infinity, modelOf(T.goals[g])), ch = new Chain(T, T.goals[g], P.rng.int(1e9)); ch.S = P; if (log) console.log(l.length, 'plans get there', l.slice(0, 5).map(z => `${z[1]} ${(z[0] / 3600).toFixed(2)}`).join(', ')); if (!l.length) return [null, '']
-  const L = []; for (const [t, h, d] of l) { if (L.length > 5) break; let q = null; try { q = P.plan(d.genes.map(x => C.from(x))) } catch { continue } if (!P.repair(q, 1.2 * t + 600, 0, 40)) continue; const w = P.plan(P.clean(q)); L.push([P.repair(w, Infinity, 0, 60) ? w : q, h]) } let n = L.length, left = () => secs - (Date.now() - t0) / 1000
-  for (let r = 0; L.length && left() > 0; r++) {      // the half that gets shorter goes on
-    const each = Math.max(0.3, left() / Math.max(1, Math.ceil(Math.log2(n)) + 1 - r) / L.length); for (const z of L) { z[0] = ch.whole(z[0], each * 0.7, 0.85)[0]; const q = P.tighten(z[0]); if (P.score(q) < P.score(z[0])) z[0] = q; z[0] = P.anneal(z[0], each * 0.3, 0.01) } L.sort((a, b) => P.score(a[0]) - P.score(b[0])); if (log) console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s`, L.map(z => `${z[1]} ${(z[0].T / 3600).toFixed(2)}`).join(', ')); if (L.length > 1) L.length = Math.ceil(L.length / 2); else if (left() < 1) break
-  } return L[0] || [null, '']
+/* plans that do not get there but do much of the training on the way, for goals of any kind. p = some plan for the goal: its experience at the end tells what is needed, its blocks what every skill costs without help. A stored plan is followed until the moment
+   from which on the rest (at the costs of p) is shortest: [[seconds until then + rest, name, 0, seconds until then]], best first */
+function starts(P, T, g, p, limit, model, shelf) {
+  const N = p.genes.length, e = p.snap[N][1], b = P.start_, nS = T.skills.length, cost = new Float64Array(nS), out = [], X = LEVELS.map(L => P.X(L)); let all = 0
+  p.genes.forEach((x, k) => { if (x.k !== 'do') return; const s = x.a === 'AGI' ? P.AGI : P.act(x.a).skill, d = p.snap[k + 1][0] - p.snap[k][0], u = x.u[0]; if (u === 'xp' || u === 'goal' || p.snap[k + 1][1].xp[s] > 1.1 * p.snap[k][1].xp[s]) { cost[s] += d; all += d } }); if (!(all > 0)) return out
+  const some = b.xp.some((x, s) => x > 1 && s !== P.HP); const need = []; for (let s = 0; s < nS; s++) if (cost[s] > 0.002 * all && e.xp[s] > b.xp[s]) need.push([s, e.xp[s], cost[s] / (e.xp[s] - b.xp[s])])
+  for (const h of shelf.names()) {
+    if (h === g || !T.goals[h]) continue; const d = shelf.info(h); if (!d || !d.way || !d.way.at || Math.floor(d.model) !== Math.floor(model)) continue; const W = d.way.xp, times = new Set(); for (const [s, x] of need) for (let k = 0; k < W[s].length; k++) { times.add(W[s][k]); if (X[k] >= x) break }
+    let best = null; for (const t of times) { let r = 0, all = 1, had = 0; if (some) for (let s = 0; s < nS; s++) { let y = 0; for (let k = 0; k < W[s].length && W[s][k] <= t; k++) y = X[k]; all += y; had += Math.min(y, b.xp[s]) } const t1 = t * (1 - had / all); for (const [s, x, c] of need) { let y = b.xp[s]; for (let k = 0; k < W[s].length && W[s][k] <= t; k++) y = Math.max(y, X[k]); if (y < x) r += (x - y) * c } if (!best || t1 + r < best[0]) best = [t1 + r, h, 0, t] } if (best && best[0] < limit) out.push(best)
+  } return out.sort((x, y) => x[0] - y[0])
 }
-module.exports = { nest, reach }
+/* p = the plan so far. Returns [plan or null, where it came from] */
+function nest(P, T, C, g, p, secs, log = 0, shelf = disk()) {
+  const { modelOf } = require('./core.js'), t0 = Date.now(), M = modelOf(P.goal), known = !!T.goals[g], l = known ? reach(P, T, C, g, 1.4 * p.T, M, shelf) : [], b = starts(P, T, g, p, 1.3 * p.T, M, shelf), name = z => `${z[1]}${z[3] ? '@' + (z[3] / 3600).toFixed(1) : ''} ${(z[0] / 3600).toFixed(2)}`
+  if (log) console.log(l.length, 'plans get there', l.slice(0, 5).map(name).join(', '), '|', b.length, 'on the way', b.slice(0, 6).map(name).join(', '))
+  const L = [], seen = new Set(), add = (q, h) => { const w = P.plan(P.clean(q)); L.push([P.repair(w, Infinity, 0, 60) ? w : q, h]); seen.add(h) }, blocks = h => { try { return shelf.read(h).genes.map(x => C.from(x)) } catch { return null } }, left = () => secs - (Date.now() - t0) / 1000
+  for (const [t, h] of l) { if (L.length > 3) break; const x = blocks(h), q = x && P.plan(x); if (q && P.repair(q, 1.2 * t + 600, 0, 40)) add(q, h) }
+  const G = P.goal, rest = st => { P.estimate(st); let t = 0; for (const [i, q] of G.items) if (st.items[i] < q) t += P.now(st, i, q - st.items[i]); for (const [s, x] of G.xp) if (st.xp[s] < x) t += P.train_t(st, s, x); for (const [m, x] of G.mxp) if (st.mxp[m] < x) t += P.mastime(st, m, x); return t + Math.max(0, G.gp - st.gp) * P.cg }
+  let n = 0; const B = []; for (const [, h, , t] of b) {      // the rest once more, with the prices of that moment
+    if (B.length > 29 || left() < 0.8 * secs) break; if (seen.has(h)) continue; const x = blocks(h); if (!x) continue; const e = x.findIndex(y => y.k === 'do' && y.u[0] === 'goal'); if (e >= 0) x.length = e; const q = P.plan(x); P.upto = t - 1; try { P.simulate(q) } catch { } finally { P.upto = Infinity } let k = q.snap.findIndex(z => z[0] >= t - 1); if (k < 0) k = q.snap.length - 1; if (k > 0) B.push([q.snap[k][0] + rest(q.snap[k][1]), h, x.slice(0, k), t])
+  } P.estimate(); B.sort((x, y) => x[0] - y[0]); if (log) console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s, with the rest`, B.slice(0, 8).map(name).join(', '))
+  for (const [, h, x, t] of B) {      // then the blocks of p, which only do what is missing, or nothing but what the repair puts in
+    if (n > 5 || left() < 0.6 * secs) break; let w = null; for (const tail of [p.genes, []]) { const q = P.plan([...x, ...tail]); if (P.repair(q, w ? w.T : 1.7 * p.T, 0, 400) && (!w || q.T < w.T)) w = q } if (w) { add(w, h + '@' + (t / 3600).toFixed(1)); n++ }
+  }
+  if (!L.length) return [null, '']; n = L.length; L.sort((a, b) => P.score(a[0]) - P.score(b[0])); if (log) console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s`, L.map(z => `${z[1]} ${(z[0].T / 3600).toFixed(2)}`).join(', '))
+  for (let r = 0; left() > 0; r++) {      // the half that gets shorter goes on
+    const each = Math.max(0.3, left() / Math.max(1, Math.ceil(Math.log2(n)) + 1 - r) / L.length); for (const z of L) { z[0] = P.whole(z[0], each * 0.7, 0.85)[0]; const q = P.tighten(z[0]); if (P.score(q) < P.score(z[0])) z[0] = q; z[0] = P.anneal(z[0], each * 0.3, 0.01); if (L.length < 3) z[0] = P.hoist(z[0], each * 0.3) } L.sort((a, b) => P.score(a[0]) - P.score(b[0])); if (log) console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s`, L.map(z => `${z[1]} ${(z[0].T / 3600).toFixed(2)}`).join(', ')); if (L.length > 1) L.length = Math.ceil(L.length / 2); else if (left() < 1) break
+  } return L[0]
+}
+/* the last resort when nothing is found from the start: behind a stored plan that gets far (all skills to 90, 99, ..), where every fight can be won that can be won at all. Long, but a plan. Then behind shorter ones of the same kind, as long as there is time */
+function rescue(P, T, C, g, secs, model, shelf = disk(), must = true) {
+  const t0 = Date.now(), have = new Set(shelf.names()), open = new Map(); let best = null, from = '', n = 0, late = 0; const go = (h, most) => {      // most: seconds for this one; late: how many ran out of time; open: the plans that did, they go on from there
+    if (h === g || h === from || !have.has(h) || !T.goals[h]) return false; const d = shelf.info(h); if (!d || Math.floor(d.model) !== Math.floor(model) || best && d.seconds > 0.95 * best.T) return false; const was = open.get(h), x = was ? [] : shelf.read(h).genes.map(z => C.from(z)), e = x.findIndex(y => y.k === 'do' && y.u[0] === 'goal'); if (e >= 0) x.length = e
+    const p = was || P.plan(x), due = P.due, left = secs - (Date.now() - t0) / 1000; if ((n++ && (best || !must)) && left < 1) return false; P.due = Date.now() + 1000 * (best || !must ? Math.min(left, most) : most); try { if (P.repair(p, best ? 0.98 * best.T : Infinity, was ? Math.min(p.why.k, p.snap.length - 1) : 0, 3000, true)) { best = p; from = h; return true } open.delete(h); if (Date.now() > P.due && p.why) { late++; open.set(h, p) } return false } finally { P.due = due }      // (must: there is no plan at all, so the search for one may take as long as it needs)
+  }
+  for (let most = 30, r = 0; !best && r < 9; most *= 2, r++) { late = 0; for (const h of ['dung_Impending_Darkness', 'all99', 'dung_Into_the_Mist', 'all90']) if (go(h, most)) break; if (!late && r > 1) break }      // the one that has everything first: some plan as soon as possible. How long a repair takes differs a lot, by chance too: all of them for a short time, then once more for longer
+  if (best) { if (must) secs = Math.max(secs, 1.7 * (Date.now() - t0) / 1000); for (const h of ['all90', 'dung_Into_the_Mist', 'all99', 'all70', 'all50', 'all80', 'all60', 'all40']) go(h, 40) } return best
+}
+/* a plan for any goal in short time: a search from nothing, then with what the stored plans have for it, twice. g = name of the goal if it is a stored one */
+function quick(P, T, C, g, secs, log = 0, shelf = disk()) {
+  const t0 = Date.now(), left = () => secs - (Date.now() - t0) / 1000; const race = (s, n, late = 1) => { const due = P.due; P.due = late ? Date.now() + 1300 * s + 500 : 0; try { return P.race(s, n) } finally { P.due = due } }      // (a first plan that keeps growing is given up)
+  let p = race(secs * 0.2, 400) || race(secs * 0.15, 2000); const all = shelf.info('all90'); if (!p || all && p.T > 1.2 * all.seconds) { const r = rescue(P, T, C, g, left() * 0.6, require('./core.js').modelOf(P.goal), shelf, !p); if (!p && r) { const q = race(secs * 0.3, 2000); if (q && q.T < r.T) p = q } if (r && (!p || r.T < p.T)) p = P.forgo(r, Math.max(0.2 * left(), 0.15 * (Date.now() - t0) / 1000)).p } p ||= race(secs * 0.15, 2000, 0); if (!p) return null      // (a first plan that takes far longer than all skills to 90 is worth no more than none)
+  for (const f of [0.5, 0.7]) { if (left() < 1) break; const [q, from] = nest(P, T, C, g, p, left() * f, log > 1 ? log : 0, shelf); if (log) console.log(`  ${((Date.now() - t0) / 1000).toFixed(0)} s ${(p.T / 3600).toFixed(2)} -> ${q ? (q.T / 3600).toFixed(2) + ' ' + from : '-'}`); if (q && P.score(q) < P.score(p)) p = q; p = P.forgo(p, Math.max(0.1, left() * 0.4)).p } return P.hoist(p, Math.max(0.1, left()))
+}
+module.exports = { nest, reach, starts, quick, rescue }
 
 if (require.main === module) {
-  const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), [, , gs, secs, seed] = process.argv, out = process.env.OUT || D
+  const fs = require('fs'), path = require('path'), { D, read } = disk(), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), [, , gs, secs, seed] = process.argv, out = process.env.OUT || D
   for (const g of gs.split(',')) {
-    const P = new Search(T, T.goals[g], +seed || 1), d = read(g); let p = null; if (d) { p = P.plan(d.genes.map(x => C.from(x))); if (!P.repair(p, Infinity, 0, 300)) p = null }
-    const [q, from] = nest(P, T, C, g, p, +secs || 30, 1); console.log(g, p ? (p.T / 3600).toFixed(3) : '-', '->', q ? (q.T / 3600).toFixed(3) + ' h from ' + from : 'nothing'); if (!q || p && P.score(q) >= P.score(p)) continue
-    let chk = P.plan(q.genes); if (!P.repair(chk, Infinity, 0, 60)) continue; chk = P.strip(chk); fs.writeFileSync(path.join(out, g + '.json'), JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), way: C.way(P, chk), by: 'js', model: modelOf(T.goals[g]), time: new Date().toISOString() }))
+    const it = T.items.indexOf(g), G = T.goals[g] || (it < 0 ? null : { label: g, xp: [], items: [[it, 1]], gp: 0, mxp: [], buy: [], lost: [] }); if (!G) { console.log(g, 'is no goal'); continue } const P = new Search(T, G, +seed || 1), d = T.goals[g] && read(g); let p = null; if (d) { p = P.plan(d.genes.map(x => C.from(x))); if (!P.repair(p, Infinity, 0, 300)) p = null } if (!p) p = P.race((+secs || 30) * 0.25); if (!p) { console.log(g, 'no plan'); continue }
+    const [q, from] = nest(P, T, C, g, p, +secs || 30, +process.env.LOG || 1); console.log(g, p ? (p.T / 3600).toFixed(3) : '-', '->', q ? (q.T / 3600).toFixed(3) + ' h from ' + from : 'nothing'); if (!T.goals[g] || !q || P.score(q) >= P.score(p)) continue
+    let chk = P.plan(q.genes); if (!P.repair(chk, Infinity, 0, 60)) continue; chk = P.strip(chk); fs.writeFileSync(path.join(out, g + '.json'), JSON.stringify({ goal: g, seconds: chk.T, genes: chk.genes.map(x => C.to(x)), events: C.events(P, chk), way: C.way(P, chk), by: 'js', model: modelOf(G), time: new Date().toISOString() }))
   }
 }
