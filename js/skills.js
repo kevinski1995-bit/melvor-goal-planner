@@ -27,7 +27,7 @@ module.exports = Core => {
     if (n === 'Cooking') succ = Math.min(100 + S('cookingSuccessCap'), Math.max(0, 70 + S('successfulCookChance'))) / 100
     if (n === 'Thieving') { st = lvl + S('thievingStealth'); succ = Math.min(1, (100 + st) / (100 + a.perc)); cycle = I + (1 - succ) * r50(3000 * (1 + S('thievingStunInterval') / 100)); dbl += 25 * st / a.perc }
     if (n === 'Mining') {      // a rock wears down by one for every action that does not spare it, and gets one back every 10 s
-      const hp = Math.max(1, Math.max(1, a.hp || 5 + S('flatMiningNodeHP')) - 0.5 * I / 10000), loss = 1 - pc(S('noMiningNodeDamageChance')), net = loss - I / 10000, res = this.raw ? 0 : Math.max(250, a.respawn * (1 + S('miningNodeRespawnInterval') / 100)); gemdbl = pc(dbl - S('ownDoubling')); if (net > 1e-6) cycle = I + res * net / hp; rock = [I, hp, loss, res, Math.max(1, a.hp || 5 + S('flatMiningNodeHP'))]; if (!this.raw && loss === 1) cycle = I / (1 - this.shares('1|' + rock.join(), [{ rock }]).wait)      // (nothing spares the rock: counted exactly)
+      const hp = Math.max(1, Math.max(1, a.hp || 5 + S('flatMiningNodeHP')) - 0.5 * I / 10000), loss = 1 - pc(S('noMiningNodeDamageChance')), net = loss - I / 10000, res = this.raw ? 0 : Math.max(250, a.respawn * (1 + S('miningNodeRespawnInterval') / 100)); gemdbl = pc(dbl - S('ownDoubling')); if (this.raw || loss === 1) { if (net > 1e-6) cycle = I + res * net / hp } else if (loss > 0) cycle = I + res / this.wearout(I, Math.max(1, a.hp || 5 + S('flatMiningNodeHP')), loss); rock = [I, hp, loss, res, Math.max(1, a.hp || 5 + S('flatMiningNodeHP'))]; if (!this.raw && loss === 1) cycle = I / (1 - this.shares('1|' + rock.join(), [{ rock }]).wait)      // (nothing spares the rock: counted exactly)
     }
     dbl = pc(dbl); if (n === 'Woodcutting' && S('halveWoodcuttingDoubleChance') > 0) dbl /= 2
     const aps = 1000 / cycle, ok = aps * succ, items = new Map(), xp2 = [], marks = [], dyn = new Map(), add = (i, q) => { if (q) items.set(i, (items.get(i) || 0) + q) }, mult = (1 + dbl) * 2 ** S('doubleItemsSkill'); let prod = null, nest = 0, good = succ, hit = succ
@@ -36,7 +36,7 @@ module.exports = Core => {
     let xp = ok * a.xp * xpm, gp = 0; if (bf) xp *= 1 + bf[3] / 100; if (a.rune) xp *= 1 + S('runecraftingBaseXPForRunes') / 100
     if (n === 'Thieving') {
       const mn = Math.max(1, FL(a.gpmax * S('minThievingCurrencyGain') / 100)); gp = ok * (((mn + a.gpmax) / 2 + S('flatThievingCurrencyGain')) * cur - (cur % 1 ? 0.5 : 0))
-    } else if (a.alch) gp = ok * Math.max(1, FL(a.alch * cur)); else if (a.gp) gp = ok * FL(a.gp * cur); else if (a.log !== undefined) { const f = S('firemakingLogCurrencyGain'); if (f) gp = ok * FL(T.sell[a.log] * f / 100 * cur) }
+    } else if (a.alch) gp = ok * Math.max(1, FL(a.alch * cur)); else if (a.gp) gp = ok * Math.floor(a.gp * cur); else if (a.log !== undefined) { const f = S('firemakingLogCurrencyGain'); if (f) gp = ok * FL(T.sell[a.log] * f / 100 * cur) }
     // ---- products
     if (a.fish) {
       let { fc, jc, sc } = a.fish; let bon = S('bonusFishingSpecialChance') / 100; const j2 = Math.min(jc, bon); jc -= j2; sc += j2; bon = Math.min(fc, bon - j2); fc -= bon; sc += bon; const sh = Math.min(fc, S('fishingSpecialChance') / 100); fc -= sh; sc += sh; if (S('cannotFishJunk') > 0) { fc += jc; jc = 0 } good = fc + sc; hit = fc

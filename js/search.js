@@ -42,9 +42,11 @@ class Search extends Planner {
       case 'move': { let j = R.next() < 0.5 ? R.int(n) : Math.max(0, Math.min(n - 1, k + R.of([-3, -2, -1, 1, 2, 3]))); if (j === k) return null; const b = h.splice(k, R.of([1, 1, 2, 3])); j = Math.min(j, h.length); h.splice(j, 0, ...b); return ok(Math.min(j, k)) }
       case 'source': {
         if (isDo && (u[0] === 'mxp' || u[0] === 'pool') && u[1] !== this.AGI && x.a !== 'AGI') {
+          { const s = u[0] === 'pool' ? u[1] : a.skill, l = this.masteries(s), F = this.fill_ && this.fill_[s]; if (l && F && l.length < this.mOf[s].length && R.next() < 0.5) { const on = F.filter(z => z[2].every(q => this.has(st, q))), y = on.length ? this.do(R.of(on.slice(0, 4))[1], ['pool', s, 0], x) : x; if (y.a !== x.a || u[0] !== 'pool') { h[k] = y; return ok(k) } } }      // few masteries of the skill are asked for: another action fills the pool
+          if (u[0] === 'mxp' && R.next() < 0.5) { const f = this.filler(st, u[1], u[2]); if (f && f[1].key !== x.a) { h[k] = this.do(f[1], u, x); return ok(k) } }      // out of the pool, filled by another action
           if (u[0] === 'pool' && !this.masteries(u[1])) return null; const m = u[0] === 'mxp' ? u[1] : R.of(this.masteries(u[1])).m, y = R.next() < 0.7 || u[0] === 'pool' ? { ...this.mast(m, 1), u } : { ...x, u: ['pool', a.skill, 0] }; if (y.a === x.a && y.u === u) return null; h[k] = y; return ok(k)
         }
-        if (!isDo) return null; let l, amt; const gx = this.openXp(st)
+        if (!isDo) return null; if (u[0] === 'fill') { const l = this.brimful(st, u[1], u[2]); if (!l || l[0].a === x.a) return null; h[k] = l[0]; return ok(k) } let l, amt; const gx = this.openXp(st)
         switch (u[0]) { case 'have': if (R.next() < 0.1) { const w = this.hard(st, u[1]); if (w) { h.splice(k, 1, ...w[0], this.do(w[1], u, x)); return ok(k) } } l = this.src(st, 'item', u[1]); amt = u[2]; break; case 'xp': l = this.src(st, 'xp', u[1]); amt = u[2] - st.xp[u[1]]; break; case 'marks': l = this.src(st, 'marks', u[1]); amt = u[2]; break; case 'gp': l = this.src(st, 'gp'); amt = u[2]; break; case 'goal': if (this.goal.gp) { l = this.src(st, 'gp'); amt = this.goal.gp } else if (gx) { l = this.src(st, 'xp', gx[0]); amt = gx[1] - st.xp[gx[0]] } else return null; break; default: return null }
         const b = this.choose(st, l, amt, x.a); if (!b) return null; h[k] = this.do(b, u, x); return ok(k)
       }
