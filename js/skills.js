@@ -12,6 +12,12 @@ module.exports = Core => {
     const m = 1 + S('basePrimaryProductQuantity') / 100, f = S('flatBasePrimaryProductQuantity'), c = pc(S('flatBasePrimaryProductQuantityChance')), b = c ? FL((q + f) * m) * (1 - c) + FL((q + f + 1) * m) * c : FL((q + f) * m)
     return Math.max(1, b * (1 + dbl) * 2 ** S('doubleItemsSkill') + Math.max(0, S('flatAdditionalPrimaryProductQuantity')) + pc(S('additionalPrimaryProductChance')))
   }
+  /* the same as chances of every single amount: two trees at once give whole logs only */
+  P.amounts = (S, q, dbl) => {
+    const m = 1 + S('basePrimaryProductQuantity') / 100, f = q + S('flatBasePrimaryProductQuantity'), c = pc(S('flatBasePrimaryProductQuantityChance')), d = 2 ** S('doubleItemsSkill'), e = Math.max(0, S('flatAdditionalPrimaryProductQuantity')), g = pc(S('additionalPrimaryProductChance')), out = new Map()
+    for (const [b, p] of [[FL(f * m), 1 - c], [FL((f + 1) * m), c]]) for (const [z, y] of [[1, 1 - dbl], [2, dbl]]) for (const [u, x] of [[0, 1 - g], [1, g]]) { const w = p * y * x, n = Math.max(1, b * z * d + e + u); if (w) out.set(n, (out.get(n) || 0) + w) }
+    return [...out]
+  }
   P.rates = function (a, c, gear, own, ml, ps, lvl) {
     const T = this.T, [M, sp] = this.sums(a, c, gear, own, ml, ps), S = k => M[k] || 0, n = this.names[a.skill], off = 1 + S('offItemChance') / 100, magic = a.kind === 'altmagic'
     const bound = k => { let m = null; for (const z of sp) if (z[0] === k) (m ||= new Map()).set(z[2], (m.get(z[2]) || 0) + z[1]); return m || NO }, at = (k, i) => { let v = 0; for (const z of sp) if (z[0] === k && z[2] === i) v += z[1]; return v }
@@ -21,7 +27,7 @@ module.exports = Core => {
     if (n === 'Cooking') succ = Math.min(100 + S('cookingSuccessCap'), Math.max(0, 70 + S('successfulCookChance'))) / 100
     if (n === 'Thieving') { st = lvl + S('thievingStealth'); succ = Math.min(1, (100 + st) / (100 + a.perc)); cycle = I + (1 - succ) * r50(3000 * (1 + S('thievingStunInterval') / 100)); dbl += 25 * st / a.perc }
     if (n === 'Mining') {      // a rock wears down by one for every action that does not spare it, and gets one back every 10 s
-      const hp = Math.max(1, Math.max(1, a.hp || 5 + S('flatMiningNodeHP')) - 0.5 * I / 10000), loss = 1 - pc(S('noMiningNodeDamageChance')), net = loss - I / 10000, res = this.raw ? 0 : Math.max(250, a.respawn * (1 + S('miningNodeRespawnInterval') / 100)); gemdbl = pc(dbl - S('ownDoubling')); if (net > 1e-6) cycle = I + res * net / hp; rock = [I, hp, loss, res]
+      const hp = Math.max(1, Math.max(1, a.hp || 5 + S('flatMiningNodeHP')) - 0.5 * I / 10000), loss = 1 - pc(S('noMiningNodeDamageChance')), net = loss - I / 10000, res = this.raw ? 0 : Math.max(250, a.respawn * (1 + S('miningNodeRespawnInterval') / 100)); gemdbl = pc(dbl - S('ownDoubling')); if (net > 1e-6) cycle = I + res * net / hp; rock = [I, hp, loss, res, Math.max(1, a.hp || 5 + S('flatMiningNodeHP'))]; if (!this.raw && loss === 1) cycle = I / (1 - this.shares('1|' + rock.join(), [{ rock }]).wait)      // (nothing spares the rock: counted exactly)
     }
     dbl = pc(dbl); if (n === 'Woodcutting' && S('halveWoodcuttingDoubleChance') > 0) dbl /= 2
     const aps = 1000 / cycle, ok = aps * succ, items = new Map(), xp2 = [], marks = [], dyn = new Map(), add = (i, q) => { if (q) items.set(i, (items.get(i) || 0) + q) }, mult = (1 + dbl) * 2 ** S('doubleItemsSkill'); let prod = null, nest = 0, good = succ, hit = succ
@@ -36,13 +42,13 @@ module.exports = Core => {
       let { fc, jc, sc } = a.fish; let bon = S('bonusFishingSpecialChance') / 100; const j2 = Math.min(jc, bon); jc -= j2; sc += j2; bon = Math.min(fc, bon - j2); fc -= bon; sc += bon; const sh = Math.min(fc, S('fishingSpecialChance') / 100); fc -= sh; sc += sh; if (S('cannotFishJunk') > 0) { fc += jc; jc = 0 } good = fc + sc; hit = fc
       const own2 = pc(S('fishingMasteryDoublingChance')), m2 = mult * (1 + own2); xp = aps * (a.fish.bxp * (fc + sc) + jc) * xpm; add(a.out[0][0], aps * fc * this.product(S, 1, dbl + own2 + dbl * own2)); for (const [i, q] of a.fish.junk) add(i, aps * jc * q * m2)
       const more = pc(S('fishingAdditionalSpecialItemChance')), y = pc(S('summoningSynergy_4_5')); for (const [i, q, gem] of a.fish.special) { add(i, aps * sc * q * (m2 + more)); if (gem && y) for (const [g, x] of T.gems) add(g, aps * sc * q * y * x) }
-      const cook = pc(S('fishingCookedChance')); if (cook) for (const o of a.fish.cooked) add(o, aps * fc * cook); if (a.fish.str) xp2.push([this.STR, aps * (fc + sc) * a.fish.str * to('strXP')])
+      const cook = pc(S('fishingCookedChance')); if (cook) for (const o of a.fish.cooked) add(o, aps * fc * cook); if (a.fish.str) xp2.push([this.STR, aps * (fc + sc) * a.fish.str * (1 + S('strXP') / 100)])
     } else if (n === 'Firemaking') {
       for (const [i, p, q, one] of a.burn) { const p2 = Math.min(1, pc(p + at('randomProductChance', i)) * off), q2 = Math.max(1, q + at('flatBaseRandomProductQuantity', i)); add(i, aps * p2 * (one ? q2 * mult : this.product(S, q2, dbl))) }
     } else if (magic) for (const [i, q] of a.out) add(i, aps * q * (1 + dbl))
     else for (const [i, q] of a.out) {
       let x = this.product(S, q, dbl); if (n === 'Cooking' && a.perfect >= 0) { const p = pc(S('perfectCookChance')); add(a.perfect, ok * x * p); x *= 1 - p }
-      const l = [...bound('additionalItemBasedOnPrimaryQuantityChance')].map(z => [z[0], pc(z[1])]); if (n === 'Woodcutting') prod = [i, x, l]; add(i, ok * x); for (const [j, v] of l) add(j, ok * x * v)
+      const l = [...bound('additionalItemBasedOnPrimaryQuantityChance')].map(z => [z[0], pc(z[1])]); if (n === 'Woodcutting') prod = [i, this.amounts(S, q, dbl), l]; add(i, ok * x); for (const [j, v] of l) add(j, ok * x * v)
       if (n === 'Herblore' && a.tiers) { const p = pc(S('randomHerblorePotionChance')); if (p) for (const j of a.tiers) add(j, ok * x * p / a.tiers.length) }
     }
     if (n === 'Woodcutting') {
