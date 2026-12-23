@@ -63,7 +63,8 @@ export async function setup(ctx) {
       S.info = { ...S.info, stage: m.stage, elapsed: m.elapsed }; if (m.stage === 'done') S.state = 'ready'
       const b0 = m.blocks[0]; if (b0) { S.plan.base = G.baseline(b0); if (b0.skill && S.from) S.plan.base.xp = S.from[b0.skill] ?? S.plan.base.xp } advance(false)
       // the block that is running stays: a slightly better plan with another block (below 2 %) waits until it is finished and is then compared again
-      const b = S.plan.blocks[S.plan.ptr]; if (same && cur && m.seconds > old.seconds * 0.98 && !(b && b.act === cur.act && b.mon === cur.mon && b.dungeon === cur.dungeon && b.k === cur.k) && G.activity(cur).state === 'match') { S.pending = m; S.plan = old }
+      const b = S.plan.blocks[S.plan.ptr], other = cur && !(b && b.act === cur.act && b.mon === cur.mon && b.dungeon === cur.dungeon && b.k === cur.k), run = other && cur.dungeon && game.combat.areaProgress > 0 && m.blocks.some((x) => x.dungeon === cur.dungeon)      // an unfinished run through a dungeon that is needed anyway is never broken off, whatever the new plan would do before it
+      if (other && (run || same && m.seconds > old.seconds * 0.98) && G.activity(cur).state === 'match') { S.pending = m; S.plan = { ...old, id: m.id } }
       save(); ui.all()
     } else if (m.type === 'work') { S.info = { ...S.info, elapsed: m.elapsed }; ui.status() }
     else if (m.type === 'try') { S.info = { ...S.info, tries: m.n }; ui.status() }
