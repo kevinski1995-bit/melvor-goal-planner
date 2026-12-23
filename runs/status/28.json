@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:10",
+ "time": "2026-12-23T22:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 5.8,
+ "load": 5,
+ "free": 7.7,
  "lp": true,
  "trade": [
-  "21:58:52 all90      947.97 -> 947.97 h, 258 s | 229.35 to 472.98 h: 947.97 -> 947.97 h, free 217.16, program 213.55, 0 of 7 exchanges",
-  "21:59:10 astro99m_over 502.56 -> 502.56 h, 18 s | 282.63 to 370.13 h: 502.56 -> 502.56 h, free 95.64, program 95.64, 0 of 0 exchanges",
   "22:01:15 all80      569.75 -> 569.74 h, 124 s | 17.13 to 157.30 h: 569.74 -> 569.74 h, free 132.44, program 130.95, 0 of 7 exchanges",
   "22:03:38 all99      1625.48 -> 1625.48 h, 143 s | 106.87 to 538.57 h: 1625.48 -> 1625.48 h, free 383.29, program 382.19, 0 of 0 exchanges",
   "22:05:23 def90      133.65 -> 133.65 h, 104 s | 0.00 to 60.00 h: 133.65 -> 133.65 h, free 9.45, program 8.96, 0 of 7 exchanges",
-  "22:07:24 all70      275.85 -> 275.85 h, 121 s | 77.05 to 155.86 h: 275.85 -> 275.85 h, free 73.97, program 73.97, 0 of 0 exchanges"
+  "22:07:24 all70      275.85 -> 275.85 h, 121 s | 77.05 to 155.86 h: 275.85 -> 275.85 h, free 73.97, program 73.97, 0 of 0 exchanges",
+  "22:11:06 all90      947.97 -> 947.97 h, 222 s | 242.45 to 505.77 h: 947.97 -> 947.97 h, free 226.98, program 227.65, 0 of 0 exchanges",
+  "22:15:02 dung_Water_God_Dungeon 158.76 -> 158.76 h, 235 s | 0.00 to 60.00 h: 158.76 -> 158.76 h, free 54.00, program 49.47, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:09:01 wc10       0.092 -> 0.092 h 3 blocks 34270",
-  "22:09:43 wc30       0.838 -> 0.838 h 9 blocks 3885 wc50 0.8",
-  "22:09:54 all99m     6611.310 -> 6605.771 h 2618 blocks 0 | trim 4.03/77 spread 3.00/199 coins 0.49/75 rungs 0.38/152 looks 0.02/79 later 0.00/75 invest 0.00/78 hoist 0.00/77"
+  "22:11:02 wc60       11.344 -> 11.344 h 17 blocks 2185",
+  "22:11:45 wc70       21.086 -> 21.086 h 35 blocks 957 dung_StrongholdOfMagic@0.0 21.1",
+  "22:12:14 wc80       39.644 -> 39.644 h 50 blocks 829"
  ]
 }
