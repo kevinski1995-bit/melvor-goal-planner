@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:24",
+ "time": "2026-12-23T23:29",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 5.1,
+ "load": 5.1,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "23:01:17 all90      943.57 -> 943.57 h, 361 s | 367.61 to 535.13 h: 943.57 -> 943.57 h, free 144.05, program 142.92, 0 of 7 exchanges",
-  "23:01:21 hp99       389.29 -> 389.29 h, 3 s | 288.66 to 348.66 h: 389.29 -> 389.29 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "23:03:39 all80      561.36 -> 561.36 h, 138 s | 131.52 to 279.33 h: 561.36 -> 561.36 h, free 128.36, program 127.70, 0 of 7 exchanges",
   "23:08:35 all99m_over 6051.25 -> 6051.25 h, 266 s | 4518.38 to 5800.70 h: 6051.25 -> 6051.25 h, free 1018.76, program 994.22, 0 of 7 exchanges",
   "23:16:04 all99      1614.68 -> 1613.39 h, 448 s | 0.00 to 971.28 h: 1614.68 -> 1614.68 h, free 853.56, program 845.13, 0 of 4 exchanges",
-  "23:16:59 agi90      125.51 -> 125.51 h, 55 s | 0.00 to 60.00 h: 125.51 -> 125.51 h, free 12.21, program 11.25, 0 of 7 exchanges"
+  "23:16:59 agi90      125.51 -> 125.51 h, 55 s | 0.00 to 60.00 h: 125.51 -> 125.51 h, free 12.21, program 11.25, 0 of 7 exchanges",
+  "23:24:44 all99      1613.38 -> 1612.21 h, 464 s | 114.05 to 1005.07 h: 1613.38 -> 1613.38 h, free 767.27, program 747.59, 0 of 6 exchanges",
+  "23:27:39 all80      558.84 -> 558.72 h, 174 s | 0.00 to 110.53 h: 558.84 -> 558.84 h, free 112.28, program 111.70, 0 of 7 exchanges",
+  "23:27:56 cook99     182.94 -> 182.94 h, 17 s | 0.00 to 60.00 h: 182.94 -> 182.94 h, free 68.85, program 68.80, 0 of 0 exchanges"
  ],
  "plans": [
-  "23:21:46 att60      17.156 -> 17.156 h 63 blocks 134 att99@0.8 17.4",
-  "23:22:10 all90      943.566 -> 940.695 h 941 blocks 180 | later 2.26/315 stretch 0.34/80 trim 0.23/17 hoist 0.02/71 forgo 0.02/23 looks 0.00/150 invest 0.00/77 coins 0.00/0 guards 0.00/11 kitchen 0.00/65",
-  "23:22:39 att70      30.257 -> 30.256 h 110 blocks 368 near 36.7"
+  "23:26:28 str30      1.829 -> 1.825 h 18 blocks 1491 smith10@0.0 1.8",
+  "23:27:11 str40      4.117 -> 4.117 h 40 blocks 397",
+  "23:27:57 str50      8.267 -> 8.267 h 77 blocks 488 near 8.8"
  ]
 }
