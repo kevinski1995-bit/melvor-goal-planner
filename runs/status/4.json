@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T16:02",
+ "time": "2026-12-23T16:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 6.1,
+ "load": 5,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "15:51:19 all90      998.99 -> 998.99 h, 343 s | 355.78 to 668.94 h: 998.99 -> 998.99 h, free 267.43, program 256.62, 0 of 7 exchanges",
-  "15:53:40 all99m     6031.03 -> 6031.01 h, 140 s | 0.00 to 1089.82 h: 6031.01 -> 6031.01 h, free 1035.36, program 1387.19, 0 of 0 exchanges",
-  "15:53:46 wc99       138.53 -> 138.53 h, 5 s | 71.23 to 131.23 h: 138.53 -> 138.53 h, free 59.34, program 59.34, 0 of 0 exchanges",
   "15:56:05 all80      575.55 -> 575.49 h, 139 s | 478.57 to 574.28 h: 575.49 -> 575.49 h, free 67.24, program 67.25, 0 of 0 exchanges",
   "16:00:42 all99m     6031.01 -> 6029.94 h, 277 s | 3242.98 to 4299.62 h: 6031.01 -> 6031.01 h, free 1056.74, program 1049.37, 0 of 7 exchanges",
-  "16:00:58 cook99     183.21 -> 183.21 h, 15 s | 76.58 to 136.58 h: 183.21 -> 183.21 h, free 78.86, program 78.86, 0 of 0 exchanges"
+  "16:00:58 cook99     183.21 -> 183.21 h, 15 s | 76.58 to 136.58 h: 183.21 -> 183.21 h, free 78.86, program 78.86, 0 of 0 exchanges",
+  "16:02:23 all70      283.83 -> 283.83 h, 85 s | 98.24 to 182.91 h: 283.83 -> 283.83 h, free 56.41, program 56.41, 0 of 0 exchanges",
+  "16:07:20 all90      998.99 -> 998.76 h, 297 s | 271.13 to 517.94 h: 998.99 -> 998.99 h, free 222.15, program 220.50, 0 of 7 exchanges",
+  "16:08:54 dung_Infernal_Stronghold 168.43 -> 167.51 h, 93 s | 25.73 to 85.73 h: 168.43 -> 167.51 h, free 54.39, program 46.26, 7 of 14 exchanges"
  ],
  "plans": [
-  "15:55:40 pray90     207.640 -> 205.815 h 202 blocks 116 hp90 214.6",
-  "15:57:35 slay99     471.362 -> 470.936 h 216 blocks 236",
-  "16:01:23 all99      1782.525 -> 1782.525 h 1254 blocks 202"
+  "16:10:58 dung_Volcanic_Cave 19.234 -> 19.234 h 125 blocks 196",
+  "16:11:13 dung_Bandit_Base 2.853 -> 2.853 h 55 blocks 454",
+  "16:11:45 dung_Hall_of_Wizards 4.406 -> 4.406 h 88 blocks 269"
  ]
 }
