@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T14:01",
+ "time": "2026-12-23T14:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.3,
- "free": 6.3,
+ "free": 9.4,
  "lp": true,
  "trade": [
-  "13:41:45 all99      1815.33 -> 1815.26 h, 253 s | 647.89 to 1201.85 h: 1815.33 -> 1815.33 h, free 522.65, program 467.58, 0 of 7 exchanges",
   "13:44:29 all70      307.92 -> 300.06 h, 164 s | 216.66 to 276.66 h: 307.92 -> 307.92 h, free 48.57, program 48.70, 0 of 0 exchanges",
   "13:45:50 dung_StrongholdOfDragons 373.36 -> 373.36 h, 81 s | 57.42 to 167.70 h: 373.36 -> 373.36 h, free 36.22, program 35.91, 0 of 7 exchanges",
   "13:52:00 all99m     6117.89 -> 6115.92 h, 369 s | 3662.06 to 5427.38 h: 6117.89 -> 6117.89 h, free 1766.96, program 1719.47, 0 of 7 exchanges",
   "13:59:15 all99      1803.95 -> 1802.66 h, 435 s | 1124.97 to 1629.74 h: 1803.95 -> 1802.66 h, free 230.39, program 228.98, 7 of 14 exchanges",
-  "13:59:47 pray99     373.75 -> 373.75 h, 31 s | 87.61 to 181.32 h: 373.75 -> 373.75 h, free 17.90, program 17.88, 0 of 0 exchanges"
+  "13:59:47 pray99     373.75 -> 373.75 h, 31 s | 87.61 to 181.32 h: 373.75 -> 373.75 h, free 17.90, program 17.88, 0 of 0 exchanges",
+  "14:11:27 all99m     6093.99 -> 6091.64 h, 558 s | 654.85 to 1783.31 h: 6093.99 -> 6093.99 h, free 1013.28, program 983.88, 0 of 3 exchanges"
  ],
  "plans": [
-  "13:57:51 magic50    9.492 -> 9.492 h 44 blocks 259",
-  "13:58:21 magic60    18.146 -> 18.146 h 19 blocks 1016",
-  "13:58:53 magic70    36.647 -> 36.647 h 23 blocks 663"
+  "14:10:06 herb50     7.980 -> 7.980 h 37 blocks 487",
+  "14:10:55 herb60     10.434 -> 10.434 h 37 blocks 1068 near 10.4",
+  "14:11:28 herb70     16.997 -> 16.997 h 37 blocks 298"
  ]
 }
