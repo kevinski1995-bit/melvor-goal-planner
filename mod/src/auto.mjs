@@ -181,14 +181,17 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* sells what the plan does not need; without that it cuts normal trees until the few GP are there. True as long as it is busy with it */
   function bridge() {
     if (game.gp.amount >= earn) return false; for (const [i, q] of spare()) { sell(i, Math.min(q, Math.ceil((earn - game.gp.amount) / i.sellsFor.quantity))); if (game.gp.amount >= earn) return false }
-    if (bank().occupiedSlots >= bank().maximumSlots && !bank().items.has(G.item('melvorD:Normal_Logs'))) return steal()
+    if (earn - game.gp.amount > 100 && steal()) return true
     const w = game.woodcutting, a = w.actions.getObjectByID('melvorD:Normal'); if (!a) return false; if (!(game.activeAction === w && w.activeTrees.has(a))) { if (!free()) return false; for (const t of [...w.activeTrees]) w.selectTree(t); w.selectTree(a) } S.note = 'a_earn'; return true
   }
 
-  /* GP that need no place in the bank: the first victim of Thieving, with a break as soon as two hits could kill */
+  /* GP that need no place in the bank: the victim of Thieving with the most GP that cannot kill within three hits, with a break as soon as the next two could */
   function steal() {
-    const t = game.thieving, n = t && t.actions.getObjectByID('melvorF:MAN'), r = n && t.areas.find((x) => x.npcs.includes(n)), p = pl(); if (!r) return false; const low = p.hitpoints <= 2 * Math.floor(n.maxHit * numberMultiplier) && !(p.food.currentSlot.quantity > 0), at = game.activeAction === t && t.currentNPC === n
-    S.note = 'a_slot'; if (low) { if (at) free(); wait = Date.now() + 5000; return true } if (at) return true; if (!free()) return true; settings({ skill: t.id }); t.startThieving(r, n); return true
+    const t = game.thieving, p = pl(), hit = (n) => Math.floor(n.maxHit * numberMultiplier); if (!t) return false
+    const gp = (n) => { const c = Math.min(100, t.getNPCSuccessRate(n)) / 100, d = n.currencyDrops.find((z) => z.currency === game.gp); return d ? c * (d.quantity / 2) / (t.getNPCInterval(n) + (1 - c) * t.getStunInterval(n)) : 0 }
+    let n = null, r = null, most = 0; for (const a of t.areas.allObjects) if (!a.requiredItem && game.checkRequirements(a.entryRequirements || [])) for (const x of a.npcs) if (x.level <= t.level && hit(x) * 3 < p.stats.maxHitpoints && gp(x) > most) { n = x; r = a; most = gp(x) } if (!n) return false
+    const at = game.activeAction === t && t.currentNPC === n; S.note = 'a_slot'; if (p.hitpoints <= 2 * hit(n) && !(p.food.currentSlot.quantity > 0)) { if (free()) wait = Date.now() + 5000; return true }
+    if (at) return true; if (!free()) return true; settings({ skill: t.id }); t.startThieving(r, n); return true
   }
 
   /* ---- starting a block */
