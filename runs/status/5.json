@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:28",
+ "time": "2026-12-23T20:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 6.8,
+ "load": 4.7,
+ "free": 7.9,
  "lp": true,
  "trade": [
-  "20:16:39 agi90      125.70 -> 125.70 h, 39 s | 0.00 to 60.00 h: 125.70 -> 125.70 h, free 12.67, program 11.71, 0 of 7 exchanges",
-  "20:21:48 all99m_over 6208.86 -> 6203.74 h, 309 s | 396.53 to 1835.39 h: 6208.77 -> 6208.77 h, free 1286.94, program 1277.03, 0 of 7 exchanges",
   "20:24:40 all99      1675.61 -> 1675.61 h, 171 s | 919.55 to 1200.51 h: 1675.61 -> 1675.61 h, free 209.09, program 208.97, 0 of 0 exchanges",
   "20:24:56 cook99     183.40 -> 183.40 h, 16 s | 120.79 to 180.79 h: 183.40 -> 183.40 h, free 62.08, program 62.08, 0 of 0 exchanges",
   "20:26:16 all99      1675.61 -> 1675.61 h, 79 s | 373.03 to 695.23 h: 1675.61 -> 1675.61 h, free 303.05, program 302.78, 0 of 0 exchanges",
-  "20:27:23 all80      574.24 -> 574.24 h, 67 s | 152.38 to 299.36 h: 574.24 -> 574.24 h, free 129.24, program 129.03, 0 of 0 exchanges"
+  "20:27:23 all80      574.24 -> 574.24 h, 67 s | 152.38 to 299.36 h: 574.24 -> 574.24 h, free 129.24, program 129.03, 0 of 0 exchanges",
+  "20:28:43 dung_Fire_God_Dungeon 373.74 -> 370.87 h, 79 s | 199.12 to 270.65 h: 373.74 -> 370.88 h, free 48.31, program 45.34, 14 of 14 exchanges",
+  "20:33:11 all99m_over 6184.56 -> 6183.32 h, 267 s | 102.98 to 1030.20 h: 6183.32 -> 6183.32 h, free 889.64, program 869.64, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:25:39 thiev90    119.814 -> 119.741 h 189 blocks 1623 near 137.5 | stretch 0.07/72 looks 0.00/2 forgo 0.00/0 coins 0.00/0 later 0.00/1 hoist 0.00/1 kitchen 0.00/0 guards 0.00/2 trim 0.00/0 invest 0.00/58",
-  "20:26:03 wc10       0.092 -> 0.092 h 3 blocks 76430",
-  "20:26:45 wc30       0.838 -> 0.838 h 9 blocks 16717 fletch20@0.0 0.8"
+  "20:31:01 wc60       11.344 -> 11.344 h 17 blocks 2974",
+  "20:31:44 wc70       21.086 -> 21.086 h 36 blocks 3158 fire10@0.0 21.1",
+  "20:32:12 wc80       39.644 -> 39.644 h 50 blocks 889"
  ]
 }
