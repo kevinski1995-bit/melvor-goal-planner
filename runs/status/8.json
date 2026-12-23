@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:40",
+ "time": "2026-12-23T23:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4,
+ "load": 5.3,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "23:16:25 agi99m     941.17 -> 939.83 h, 53 s | 39.25 to 328.51 h: 939.83 -> 939.83 h, free 36.63, program 36.08, 0 of 7 exchanges",
   "23:24:42 all99m_over 6051.25 -> 6045.97 h, 496 s | 4046.57 to 5113.27 h: 6051.25 -> 6051.25 h, free 1040.44, program 973.67, 0 of 3 exchanges",
   "23:26:28 all70      273.40 -> 273.40 h, 105 s | 66.76 to 153.50 h: 273.40 -> 273.40 h, free 80.32, program 80.32, 0 of 0 exchanges",
   "23:28:24 cook99m_over 717.50 -> 716.47 h, 116 s | 74.86 to 534.04 h: 716.47 -> 716.47 h, free 398.20, program 395.59, 0 of 7 exchanges",
   "23:32:09 all99      1612.17 -> 1611.12 h, 224 s | 588.94 to 844.78 h: 1612.17 -> 1612.17 h, free 230.63, program 222.68, 0 of 7 exchanges",
-  "23:33:33 all60      141.94 -> 141.94 h, 84 s | 12.82 to 72.82 h: 141.94 -> 141.94 h, free 42.89, program 42.26, 0 of 7 exchanges"
+  "23:33:33 all60      141.94 -> 141.94 h, 84 s | 12.82 to 72.82 h: 141.94 -> 141.94 h, free 42.89, program 42.26, 0 of 7 exchanges",
+  "23:42:48 dung_Into_the_Mist 880.08 -> 879.96 h, 554 s | 139.15 to 339.82 h: 880.03 -> 879.96 h, free 135.07, program 134.14, 1 of 9 exchanges"
  ],
  "plans": [
-  "23:35:32 fletch99   179.586 -> 179.586 h 98 blocks 1441 | anneal 0.00/90 forgo 0.00/1 later 0.00/1 looks 0.00/0 coins 0.00/0 guards 0.00/4 invest 0.00/37 hoist 0.00/3 trim 0.00/0 kitchen 0.00/0",
-  "23:37:52 all90      940.742 -> 940.611 h 939 blocks 158 | later 0.07/301 trim 0.04/17 looks 0.02/100 hoist 0.00/77 stretch 0.00/76 invest 0.00/78 coins 0.00/0 guards 0.00/8 kitchen 0.00/102 forgo 0.00/51",
-  "23:38:12 craft99    105.912 -> 105.879 h 106 blocks 1728 mine60@1.7 106.4 | stretch 0.02/112 hoist 0.01/5 looks 0.00/0 guards 0.00/0 later 0.00/0 kitchen 0.00/0 forgo 0.00/3 coins 0.00/0 invest 0.00/15 trim 0.00/0"
+  "23:40:52 rune99     136.348 -> 136.343 h 30 blocks 2354 | anneal 0.01/68 coins 0.00/0 hoist 0.00/4 invest 0.00/60 later 0.00/2 trim 0.00/0 forgo 0.00/0 guards 0.00/0 kitchen 0.00/0 looks 0.00/0",
+  "23:43:08 herb99     84.054 -> 84.054 h 38 blocks 714 | coins 0.00/10 guards 0.00/0 invest 0.00/50 forgo 0.00/1 later 0.00/0 anneal 0.00/61 hoist 0.00/13 looks 0.00/0 trim 0.00/0 kitchen 0.00/0",
+  "23:45:22 all99m_over 6045.968 -> 6032.509 h 2850 blocks 4 | invest 15.61/76 later 4.34/78 rungs 0.68/79 forgo 0.38/76 coins 0.16/75 rotate 0.09/77 stretch 0.01/37 spread 0.00/78 kitchen 0.00/82 shift 0.00/81 guards 0.00/"
  ]
 }
