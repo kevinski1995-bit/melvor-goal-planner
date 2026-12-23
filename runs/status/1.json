@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:21",
+ "time": "2026-12-23T21:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.6,
+ "load": 6.2,
+ "free": 7.5,
  "lp": true,
  "trade": [
-  "20:58:17 all99m_over 6145.05 -> 6132.61 h, 525 s | 3773.00 to 5736.90 h: 6145.04 -> 6145.04 h, free 1760.08, program 1628.68, 0 of 5 exchanges",
-  "20:59:25 cook99m_over 725.38 -> 725.38 h, 67 s | 441.23 to 614.87 h: 725.38 -> 725.38 h, free 165.30, program 165.29, 0 of 0 exchanges",
   "21:05:25 all90      957.23 -> 957.23 h, 360 s | 0.00 to 516.51 h: 957.23 -> 957.23 h, free 455.52, program 449.42, 0 of 7 exchanges",
   "21:13:14 all99      1657.98 -> 1638.66 h, 468 s | 307.46 to 1321.13 h: 1657.98 -> 1657.98 h, free 754.92, program 749.40, 0 of 4 exchanges",
   "21:13:55 dung_Infernal_Stronghold 150.58 -> 150.58 h, 41 s | 89.70 to 149.70 h: 150.58 -> 150.58 h, free 8.08, program 8.08, 0 of 0 exchanges",
-  "21:19:12 all99m_over 6118.24 -> 6106.57 h, 317 s | 434.60 to 1510.05 h: 6118.24 -> 6118.24 h, free 969.40, program 948.76, 0 of 7 exchanges"
+  "21:19:12 all99m_over 6118.24 -> 6106.57 h, 317 s | 434.60 to 1510.05 h: 6118.24 -> 6118.24 h, free 969.40, program 948.76, 0 of 7 exchanges",
+  "21:25:59 all99      1638.57 -> 1638.57 h, 406 s | 598.71 to 1090.97 h: 1638.57 -> 1638.57 h, free 412.64, program 404.20, 0 of 7 exchanges",
+  "21:26:25 fletch90   95.37 -> 95.37 h, 25 s | 29.20 to 89.20 h: 95.37 -> 95.37 h, free 62.62, program 62.72, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:16:42 fletch70   20.672 -> 20.672 h 49 blocks 1086 near 23.0",
-  "21:18:23 all90      957.225 -> 951.105 h 941 blocks 404 | trim 4.13/46 stretch 1.86/239 looks 0.07/152 forgo 0.03/54 later 0.02/152 invest 0.00/77 coins 0.00/0 kitchen 0.00/16 hoist 0.00/61 guards 0.00/13",
-  "21:19:06 fletch80   46.236 -> 46.236 h 47 blocks 775 wc60@11.3 48.9"
+  "21:21:44 fletch90   95.379 -> 95.372 h 75 blocks 1294 | anneal 0.01/88 kitchen 0.00/0 coins 0.00/0 later 0.00/5 invest 0.00/32 hoist 0.00/2 trim 0.00/0 guards 0.00/6 looks 0.00/0 forgo 0.00/2",
+  "21:22:04 craft10    0.157 -> 0.157 h 3 blocks 9674",
+  "21:22:29 craft30    0.957 -> 0.957 h 7 blocks 1383"
  ]
 }
