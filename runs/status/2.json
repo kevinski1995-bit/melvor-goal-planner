@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:24",
+ "time": "2026-12-23T19:31",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 3.8,
+ "load": 5,
+ "free": 3.5,
  "lp": true,
  "trade": [
-  "19:00:07 all99m     7225.65 -> 7171.36 h, 559 s | 644.53 to 2090.68 h: 7225.65 -> 7225.65 h, free 1269.87, program 1261.22, 0 of 6 exchanges",
   "19:00:55 summ90     132.52 -> 132.46 h, 48 s | 49.40 to 109.40 h: 132.52 -> 132.46 h, free 75.49, program 73.04, 1 of 9 exchanges",
   "19:05:06 craft99m   994.79 -> 994.62 h, 15 s | 563.24 to 705.97 h: 994.62 -> 994.62 h, free 422.71, program 422.06, 0 of 0 exchanges",
   "19:13:24 all99m_over 6368.22 -> 6291.43 h, 497 s | 5173.09 to 6309.13 h: 6367.29 -> 6291.43 h, free 868.50, program 678.58, 9 of 13 exchanges",
   "19:17:46 all90      969.01 -> 968.93 h, 261 s | 306.00 to 527.33 h: 969.01 -> 969.01 h, free 218.65, program 217.75, 0 of 7 exchanges",
-  "19:19:35 dung_StrongholdOfDragons 367.02 -> 366.93 h, 109 s | 141.09 to 367.02 h: 367.02 -> 366.93 h, free 60.71, program 59.43, 1 of 14 exchanges"
+  "19:19:35 dung_StrongholdOfDragons 367.02 -> 366.93 h, 109 s | 141.09 to 367.02 h: 367.02 -> 366.93 h, free 60.71, program 59.43, 1 of 14 exchanges",
+  "19:27:25 craft99m   994.62 -> 990.27 h, 82 s | 280.02 to 715.31 h: 994.62 -> 990.27 h, free 706.32, program 686.79, 5 of 14 exchanges"
  ],
  "plans": [
-  "19:21:56 smith70    24.314 -> 23.928 h 29 blocks 1855 dung_StrongholdOfTheGods@5.3 24.0",
-  "19:22:57 all90      971.442 -> 968.679 h 941 blocks 75 | trim 1.22/60 later 1.18/226 stretch 0.25/76 looks 0.07/150 forgo 0.04/27 hoist 0.00/149 guards 0.00/28 kitchen 0.00/20 coins 0.00/0 invest 0.00/75",
-  "19:24:31 smith80    56.555 -> 55.898 h 43 blocks 1615 | anneal 0.56/70 hoist 0.09/6 trim 0.00/0 guards 0.00/0 kitchen 0.00/0 forgo 0.00/0 invest 0.00/61 later 0.00/0 coins 0.00/0 looks 0.00/0"
+  "19:29:10 smith30    1.006 -> 1.006 h 12 blocks 3589",
+  "19:29:53 smith40    2.001 -> 2.001 h 13 blocks 4589 mine80@0.9 2.0",
+  "19:30:19 smith50    4.522 -> 4.522 h 14 blocks 2019"
  ]
 }
