@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:01",
+ "time": "2026-12-23T22:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 6.8,
+ "load": 5.5,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "21:47:02 all99      1638.56 -> 1625.50 h, 114 s | 422.24 to 664.18 h: 1638.56 -> 1638.56 h, free 207.99, program 207.96, 0 of 0 exchanges",
-  "21:48:51 all60      142.37 -> 142.37 h, 109 s | 21.74 to 81.74 h: 142.37 -> 142.37 h, free 51.80, program 51.54, 0 of 7 exchanges",
-  "21:49:47 str90      101.52 -> 101.52 h, 55 s | 0.00 to 60.00 h: 101.52 -> 101.52 h, free 10.52, program 10.47, 0 of 7 exchanges",
   "21:54:08 all99      1625.50 -> 1625.50 h, 261 s | 120.56 to 362.02 h: 1625.50 -> 1625.50 h, free 203.75, program 200.21, 0 of 7 exchanges",
   "22:01:02 all90      947.97 -> 947.97 h, 413 s | 686.79 to 935.00 h: 947.97 -> 947.97 h, free 115.56, program 115.16, 0 of 7 exchanges",
-  "22:01:19 wc99       138.46 -> 138.46 h, 16 s | 27.82 to 87.82 h: 138.46 -> 138.46 h, free 101.28, program 101.28, 0 of 0 exchanges"
+  "22:01:19 wc99       138.46 -> 138.46 h, 16 s | 27.82 to 87.82 h: 138.46 -> 138.46 h, free 101.28, program 101.28, 0 of 0 exchanges",
+  "22:03:05 all80      571.89 -> 571.73 h, 105 s | 194.42 to 297.49 h: 571.73 -> 571.73 h, free 74.96, program 74.93, 0 of 0 exchanges",
+  "22:04:55 all99      1625.50 -> 1625.50 h, 110 s | 254.32 to 507.27 h: 1625.50 -> 1625.50 h, free 233.23, program 232.56, 0 of 0 exchanges",
+  "22:05:41 att90      113.25 -> 113.25 h, 45 s | 4.27 to 64.27 h: 113.25 -> 113.25 h, free 3.37, program 3.34, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:55:27 rune80     43.440 -> 43.440 h 18 blocks 1353",
-  "21:58:01 rune90     71.592 -> 71.330 h 30 blocks 1895 near 72.2 | invest 0.26/91 looks 0.00/0 later 0.00/1 trim 0.00/0 kitchen 0.00/0 guards 0.00/0 forgo 0.00/2 coins 0.00/0 hoist 0.00/4 anneal 0.00/37",
-  "21:58:27 herb10     1.674 -> 1.674 h 25 blocks 539"
+  "22:05:10 herb20     1.974 -> 1.974 h 23 blocks 471",
+  "22:05:50 herb30     3.144 -> 3.144 h 26 blocks 919 near 3.5",
+  "22:06:20 herb40     6.321 -> 6.318 h 38 blocks 201"
  ]
 }
