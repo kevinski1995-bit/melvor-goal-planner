@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:15",
+ "time": "2026-12-23T22:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 3.7,
+ "load": 6,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "21:54:10 mine99m_over 457.30 -> 457.30 h, 15 s | 64.59 to 163.69 h: 457.30 -> 457.30 h, free 113.10, program 113.10, 0 of 0 exchanges",
   "22:02:01 all99      1625.44 -> 1625.40 h, 470 s | 167.86 to 889.91 h: 1625.44 -> 1625.44 h, free 650.72, program 636.99, 0 of 5 exchanges",
   "22:03:56 all60      142.37 -> 142.37 h, 114 s | 14.75 to 74.75 h: 142.37 -> 142.37 h, free 46.00, program 45.74, 0 of 7 exchanges",
   "22:03:59 slay90     237.14 -> 237.14 h, 3 s | 145.57 to 205.57 h: 237.14 -> 237.14 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "22:09:03 all99      1625.40 -> 1625.40 h, 303 s | 717.27 to 1012.55 h: 1625.40 -> 1625.40 h, free 251.13, program 249.59, 0 of 7 exchanges",
-  "22:10:19 all90      947.24 -> 947.24 h, 75 s | 37.59 to 311.35 h: 947.24 -> 947.24 h, free 221.03, program 220.93, 0 of 0 exchanges"
+  "22:10:19 all90      947.24 -> 947.24 h, 75 s | 37.59 to 311.35 h: 947.24 -> 947.24 h, free 221.03, program 220.93, 0 of 0 exchanges",
+  "22:15:36 slay90     237.14 -> 237.14 h, 2 s | 76.50 to 136.50 h: 237.14 -> 237.14 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:07:53 att90      113.248 -> 113.212 h 141 blocks 375 near 121.8 | stretch 0.04/89 looks 0.00/2 hoist 0.00/16 forgo 0.00/8 kitchen 0.00/0 later 0.00/0 coins 0.00/2 trim 0.00/4 invest 0.00/15 guards 0.00/0",
-  "22:14:26 all80      571.886 -> 571.252 h 684 blocks 125 | coins 0.14/139 later 0.13/206 kitchen 0.07/19 stretch 0.06/76 invest 0.06/215 trim 0.03/18 looks 0.00/62 guards 0.00/23 forgo 0.00/30 hoist 0.00/28",
-  "22:15:08 str10      0.231 -> 0.231 h 11 blocks 6914 pray20@0.0 0.2"
+  "22:17:12 dung_StrongholdOfMagic 27.475 -> 27.473 h 147 blocks 133",
+  "22:18:00 dung_Infernal_Stronghold 150.578 -> 150.257 h 268 blocks 105 | stretch 0.26/37 trim 0.06/2 looks 0.00/15 invest 0.00/20 guards 0.00/5 kitchen 0.00/7 coins 0.00/16 later 0.00/4 forgo 0.00/6 hoist 0.00/23",
+  "22:18:21 dung_Into_the_Mist 995.569 -> 995.552 h 697 blocks 30 | later 0.01/16 stretch 0.01/21 guards 0.00/18 coins 0.00/28 hoist 0.00/17 invest 0.00/24 forgo 0.00/12"
  ]
 }
