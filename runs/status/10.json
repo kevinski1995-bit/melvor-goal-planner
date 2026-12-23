@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T16:52",
- "stage": "check",
+ "time": "2026-12-23T17:02",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 5.1,
- "free": 13.9,
- "lp": null,
+ "jobs": 2,
+ "load": 6.2,
+ "free": 10,
+ "lp": true,
  "trade": [
-  "16:10:12 craft99    106.41 -> 106.41 h, 20 s | 35.40 to 95.40 h: 106.41 -> 106.41 h, free 67.87, program 67.92, 0 of 0 exchanges",
-  "16:24:41 all99      1815.16 -> 1812.50 h, 314 s | 686.50 to 1169.82 h: 1814.57 -> 1813.58 h, free 468.91, program 423.97, 1 of 12 exchanges",
   "16:25:13 thiev99m   660.33 -> 660.33 h, 31 s | 142.53 to 223.16 h: 660.33 -> 660.33 h, free 146.81, program 137.25, 0 of 7 exchanges",
   "16:28:41 all99m_over 6831.72 -> 6828.17 h, 208 s | 591.95 to 1474.09 h: 6828.17 -> 6828.17 h, free 858.65, program 856.77, 0 of 0 exchanges",
   "16:31:00 all90      1007.02 -> 1006.31 h, 137 s | 254.65 to 404.60 h: 1007.02 -> 1007.02 h, free 143.28, program 143.11, 0 of 0 exchanges",
-  "16:37:45 dung_StrongholdOfTheGods 1172.04 -> 1170.01 h, 405 s | 112.52 to 446.51 h: 1172.04 -> 1170.01 h, free 209.40, program 204.30, 2 of 14 exchanges"
+  "16:37:45 dung_StrongholdOfTheGods 1172.04 -> 1170.01 h, 405 s | 112.52 to 446.51 h: 1172.04 -> 1170.01 h, free 209.40, program 204.30, 2 of 14 exchanges",
+  "17:00:17 all99      1815.15 -> 1813.26 h, 281 s | 506.93 to 882.02 h: 1814.56 -> 1813.60 h, free 327.58, program 315.27, 1 of 13 exchanges",
+  "17:01:58 thiev99m   660.33 -> 659.81 h, 100 s | 217.28 to 483.89 h: 660.33 -> 659.81 h, free 271.56, program 236.87, 3 of 14 exchanges"
  ],
  "plans": [
-  "16:40:34 all70      303.964 -> 300.071 h 547 blocks 249",
-  "16:40:49 agi10      0.560 -> 0.560 h 5 blocks 7013",
-  "16:41:12 agi20      0.971 -> 0.971 h 3 blocks 13397 near 1.0"
+  "16:59:02 craft70    14.821 -> 14.821 h 39 blocks 575",
+  "16:59:46 craft80    28.372 -> 28.372 h 33 blocks 757 thiev40@5.2 29.4",
+  "17:00:34 craft90    56.405 -> 56.405 h 61 blocks 179"
  ]
 }
