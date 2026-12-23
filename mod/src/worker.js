@@ -26,7 +26,16 @@ class GoalSearch extends Search {
   /* food for a dungeon with a reserve: the planner knows the average damage, and a run that ends without food is lost as a whole */
   delve(...l) { const o = super.delve(...l); if (o) o.need *= RESERVE; return o }
   /* one more change for the search: the same product by another of its recipes (other logs for a tablet), and what only served the old one goes at once. In two steps the plan would first get longer, which hardly ever is accepted */
-  mutate(p) {
+  mutate(p) { const z = this.change(p); if (z && this.memo && this.known(z[1].genes)) { this.skips++; return null } return z }
+  /* plans that have been tried before are left out (after a second try: the repair of a plan has a random part). A plan is known by a check sum of its steps; two halves, so that the older one can be dropped when it gets too much */
+  known(genes) {
+    let a = 7, b = 11; for (const x of genes) { let h = this.marked.get(x); if (h === undefined) { const t = JSON.stringify(x); h = 5381; for (let i = 0; i < t.length; i++) h = Math.imul(h, 33) ^ t.charCodeAt(i); this.marked.set(x, h) } a = Math.imul(a ^ h, 16777619); b = Math.imul(b, 31) + h | 0 }
+    const k = (a >>> 0) * 2097152 + (b >>> 11), n = (this.memo.get(k) || this.before.get(k) || 0) + 1; this.memo.set(k, n); if (this.memo.size > 150000) { this.before = this.memo; this.memo = new Map() } return n > 2
+  }
+  remember() { this.memo = new Map(); this.before = new Map(); this.marked = new WeakMap(); this.skips = 0 }
+  /* a plan some way off: changes in a row that may each make it longer, up to `slack` in all */
+  away(p, n, slack, secs) { const end = Date.now() + secs * 1000, lim = p.T * (1 + slack); let c = p; while (n > 0 && Date.now() < end) { const z = this.mutate(c); if (!z) continue; const [m, q, k] = z; if (this.repair(q, lim, Math.min(k, q.snap.length - 1), m === 'ruin' || m === 'style' ? 60 : 25)) { c = q; n-- } } return c }
+  change(p) {
     if (this.rng.next() > 0.06) return super.mutate(p); if (!this.kin) { this.kin = new Map(); for (const key in this.T.tiers) { const a = this.T.acts[this.T.tiers[key][0]]; if (a.kind !== 'artisan') continue; const l = this.kin.get(a.id); if (l) l.push(key); else this.kin.set(a.id, [key]) } }
     const g = p.genes, l = []; g.forEach((x, k) => { if (x.k === 'do' && x.a !== 'AGI') { const o = this.kin.get(this.act(x.a).id); if (o && o.length > 1) l.push(k) } }); if (!l.length) return super.mutate(p)
     const k = this.rng.of(l), x = g[k], a = this.act(x.a), one = this.rng.next() < 0.3, b = this.rng.of(this.kin.get(a.id).filter(y => y !== x.a)), q = this.clone(p), h = q.genes, was = new Set(a.inp.map(z => z[0])); this.act(b).inp.forEach(z => was.delete(z[0]))
@@ -183,7 +192,7 @@ function short(pl, g, k) { const dt = pl.snap[k + 1][0] - pl.snap[k][0]; return 
 /* a bank that is almost full at the start: where a long plan could not pay the slots it needs at once, it is made as if there were enough (`extra`, which leaves the price of slots alone). The page says so, and such a plan is kept for an hour before the real number is tried again */
 let roomy = 0, told = false
 async function plan(m) {
-  if (m.most) T.most = m.most; const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1 && !(T.most && T.most[ix.item.get(k)] <= 0)).length, grace = m.grace || Date.now() - roomy < 36e5 || vast && left < 20, again = () => { roomy = Date.now(); return plan({ ...m, grace: true }) }, el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
+  if (m.most) T.most = m.most; T.pools = m.pools; T.found = m.found; const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1 && !(T.most && T.most[ix.item.get(k)] <= 0)).length, grace = m.grace || Date.now() - roomy < 36e5 || vast && left < 20, again = () => { roomy = Date.now(); return plan({ ...m, grace: true }) }, el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
   const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: phases(show(P, chk)), genes: chk.genes.map((x, k) => C.to(short(chk, x, k))), masteries: P.goal.mxp.length ? Object.fromEntries(T.skills.map((s, n) => [s, (P.masteries(n) || []).map(z => [T.mids[z.m], z.x, z.need])]).filter(z => z[1].length)) : null, roomy: !!grace, elapsed: el() }) }
   try {
     const goal = goalOf(m.goals), core = new Core(T, goal); const make = spare => { reserve(spare); const p = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); if (grace) p.extra = 400; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; if (T.most) T.most.forEach((x, i) => { if (x > p.enough[i]) p.enough[i] = x }); for (const k of DUST) { const i = ix.item.get(k); if (i === undefined) continue; p.enough[i] = T.most ? T.most[i] : Infinity } return p }; P = make(1.4)      // items locked in the bank are never sold
@@ -211,9 +220,14 @@ async function plan(m) {
     if (!big && m.budget > 15) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; const f = P.race(Math.min(12, m.budget * 0.2), 400), g = torn && f ? P.anneal(f, Math.min(12, m.budget * 0.25), 0.03) : f; take(g); post(sent === Infinity ? 'first' : 'better') }
     for (let c = 3; el() < m.budget && me === run; c = Math.min(8, c + 1)) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; best = P.anneal(best, Math.min(c, Math.max(1, m.budget - el())), 0.015); post('better') }
     if (me === run) post('done')
-    /* after that the search goes on without an end (m.on): a piece of work, then a rest, so that the machine stays free for the game. The next plan that is asked for ends it. Now and then it moves further away, short plans also get new starts */
-    const share = (self.navigator && self.navigator.hardwareConcurrency || 4) > 2 ? 0.5 : 0.2; if (m.on) for (let n = 1; me === run; n++) {
-      const t = Date.now(); if (!big && n % 5 === 0) take(P.race(4, 400)); else best = P.anneal(best, 3, n % 4 ? 0.015 : 0.05); post('better'); send({ type: 'on', id: m.id, elapsed: el() })
+    /* after that the search goes on without an end (m.on): a piece of work, then a rest, so that the machine stays free for the game. The next plan that is asked for ends it. Now and then it moves further away, short plans also get new starts. What was tried is remembered (P.remember). Without a better plan for a while it starts again somewhere else: a line of its own gets time to become better than the best plan, then the next one follows, each further away */
+    const share = (self.navigator && self.navigator.hardwareConcurrency || 4) > 2 ? 0.5 : 0.2; if (m.on) P.remember(); let side = null, age = 0, far = 0, gain = Date.now() - (m.idle || 0) * 1000; const LONG = big ? 24 : 12; if (m.on) for (let n = 1; me === run; n++) {
+      const t = Date.now(), was = P.score(best), still = t - gain > 180000
+      if (still && n % 2) {      // the other line
+        if (!side) { far = far % 4 + 1; age = 0; side = !big && far % 2 ? P.race(4, 400) : P.away(best, 4 * far, 0.05 * far, 4) } else { side = P.anneal(side, 3, 0.03 * (1 - age / LONG) + 0.005); if (++age > LONG || age > LONG / 2 && P.score(side) > 1.2 * was) side = P.score(side) < was ? side : null }
+        if (side && P.score(side) < was) { take(side); side = null }
+      } else if (!big && n % 5 === 0) take(P.race(4, 400)); else best = P.anneal(best, 3, n % 4 ? 0.015 : 0.05)
+      if (P.score(best) < was * 0.9995) gain = Date.now(); post('better'); send({ type: 'on', id: m.id, elapsed: el(), idle: (Date.now() - gain) / 1000 })
       await new Promise(r => setTimeout(r, (Date.now() - t) * (1 / share - 1)))
     }
   } catch (e) { send({ type: 'fail', id: m.id, kind: e && e.kind || 'error', what: e && e.what !== undefined && typeof e.what === 'string' ? e.what : null, error: e && e.stack ? e.stack.split('\n').slice(0, 10).join(' ') : null }) }

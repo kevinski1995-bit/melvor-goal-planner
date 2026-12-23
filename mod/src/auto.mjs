@@ -3,6 +3,8 @@
 const REALM = 'melvorD:Melvor'
 export function createAuto({ S, G, ctx, recalc, changed }) {
   const bank = () => game.bank, pl = () => game.combat.player, qty = (i) => (i ? bank().getQty(i) : 0), on = () => S.auto && !!S.plan
+  /* a fight that the mod has started stays protected until it is over, also after a pause or when the plan is taken away in the middle of it */
+  let ours = false; const safely = () => { if (on()) return true; if (ours && game.activeAction !== game.combat && game.activeAction !== game.thieving) ours = false; return ours }
   let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, cleared = -1, pile = 0, full = 0
   const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
   const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; settings(null); changed() }
@@ -296,10 +298,12 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const HARMLESS = [6, 3, 9, 2, 10, 8, 11, 5, 12, 1, 7, 4], WAY = ['UnhallowedWasteland', 'Dark_Waters', 'Shrouded_Badlands', 'Perilous_Peaks']      // the offered passives from harmless to bad, as the planner takes them; the last area is done again when Bane has a kind of attack that the plan does not fight
   const place = (l, x) => { const n = l.indexOf(x); return n < 0 ? 99 : n }
   let step = '', dressed = ''
+  /* Auto Eat of the shop: food eaten by hand starts the own attack anew, against foes that hit faster than that no attack would ever come. All three tiers cost 26'000'000 GP */
+  function eater(b) { for (const n of ['I', 'II', 'III']) { const p = purchase('melvorD:Auto_Eat_Tier_' + n); if (!p || game.shop.getPurchaseCount(p) > 0) continue; raise(gpOf(p, 1), b); if (!(buy(p) > 0)) return false } return true }
   function event(b) {
     const c = game.combat, p = pl(), d = G.dungeon(b.dungeon), E = d && d.event; if (!E) return false
     const wear = (x) => dress({ ...x, tabs: b.tabs, cons: b.cons, pot: b.pot, meal: b.meal, food: b.food, needs: b.needs }), of = (m, boss) => { const l = b.sets.filter((x) => x.mon === m.id && (!x.at || x.at === c.enemy.attackType)), r = Math.max(0, c.eventProgress); return l.sort((x, y) => Math.abs(x.round - r) - Math.abs(y.round - r) || (y.boss === boss) - (x.boss === boss))[0] }
-    if (!c.isEventActive) { if (over(b)) return true; if (!game.checkRequirements(d.entryRequirements) || !free()) return false; if (!strong(b)) return null; c.startEvent(E) }
+    if (!c.isEventActive) { if (over(b)) return true; if (!game.checkRequirements(d.entryRequirements) || !free()) return false; if (!eater(b)) return pause('a_eat'), null; if (!strong(b)) return null; c.startEvent(E) }
     if (c.eventPassivesBeingSelected.size) {
       const l = [...c.eventPassivesBeingSelected].sort((x, y) => place(HARMLESS, +/\d+$/.exec(x.id)) - place(HARMLESS, +/\d+$/.exec(y.id))), title = getLangString('BANE_EVENT_3'); for (let n = modalQueue.length - 1; n >= 0; n--) if (modalQueue[n].title === title) modalQueue.splice(n, 1); c.onPassiveSelection(l[0])
     }
@@ -308,7 +312,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       const m = c.enemy.monster; if (!m) return true; const x = of(m, c.areaProgress === c.eventDungeonLength - (c.atLastEventDungeon ? 2 : 1)), k = `${m.id}|${c.enemy.attackType}|${s}|${c.areaProgress}`; if (c.paused && !x) { c.stop(); return null }
       if (x && dressed !== k) { dressed = k; wear(x) } else if (!(p.food.currentSlot.quantity > 0) || Date.now() - slow > 5000) food(b); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (c.paused) { c.resumeDungeon(); guard() } return true
     }
-    if (!free()) return false; if (!strong(b)) return null; const a = [...c.activeEventAreas.keys()].sort((x, y) => place(WAY, x.id.split(':').pop()) - place(WAY, y.id.split(':').pop()))[0]; if (!a) return false
+    if (!free()) return false; if (!eater(b)) return pause('a_eat'), null; if (!strong(b)) return null; const a = [...c.activeEventAreas.keys()].sort((x, y) => place(WAY, x.id.split(':').pop()) - place(WAY, y.id.split(':').pop()))[0]; if (!a) return false
     const x = b.sets.find((z) => a.monsters.some((m) => m.id === z.mon)); if (!x) return false; dressed = ''; mon = null; S.minFood = 0; wear(x); if (!c.selectedMonster) c.selectedMonster = a.monsters[0]; c.selectEventArea(a);      // (the game wants one to be set, although it picks another at random)
     return c.isActive ? true : false
   }
@@ -332,15 +336,14 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const [cr, ...two] = G.crown().map(G.item), up = cr && upgradeOf(cr); if (up && G.stock().get(cr.id) === undefined && two.every((i) => i && qty(i) > 0 && !S.goals.some((g) => g.t === 'item' && g.item === i.id)) && bank().getMaxUpgradeQuantity(up) >= 1) bank().upgradeItemOnClick(up, 1)      // the crown of its two parts
     for (const i of [...bank().items.keys()]) if (i instanceof MasteryTokenItem && !bank().lockedItems.has(i) && i.skill.hasMastery && i.skill.isUnlocked !== false && i.skill.getMasteryPoolXP(i.realm) < 0.98 * i.skill.getMasteryPoolCap(i.realm)) bank().claimMasteryTokenOnClick(i, qty(i))
   }
-  /* mastery pool, the same rules as in the planner: the running action up to its next useful level, or the masteries of the goal */
+  /* mastery pool, the same rules as in the planner. Only what is above the last checkpoint (95 % of the pool as it is without bonuses) is spent, so that no bonus is lost, and only for whole levels, as with the button of the game.
+     The masteries of the goal in their order: one that the pool can pay for later on is waited for, one that costs more than can ever be free is left out. Without such goals the running action up to its next useful level.
+     Everything is read from the game each time: other mods may spend the pool or let it grow beyond 100 % */
   function pool(b) {
-    const k = G.skill(b.skill); if (!k || !k.hasMastery || b.kind === 'altmagic') return; const r = realm(), cap = k.getMasteryPoolCap(r), get = () => k.getMasteryPoolXP(r), l = S.plan.masteries && S.plan.masteries[b.skill]
-    if (l) {
-      let R = 0; for (const [id, x, need] of l) { const a = k.actions.getObjectByID(id); if (!a) continue; const q = x - k.getMasteryXP(a); if (q > 0) R += k.xp < need ? Infinity : q } if (!(R > 0)) return; let P = get() >= R ? get() : get() - 0.95 * cap
-      for (const [id, x, need] of [...(b.ord || []), ...l]) { const a = k.actions.getObjectByID(id); if (!a || k.xp < need) continue; const q = Math.min(Math.floor(P), Math.ceil(x - k.getMasteryXP(a))); if (q < 1) continue; k.exchangePoolXPForActionXP(a, q); P -= q } return
-    }
-    if (!b.pool) return; const a = b.act && G.action(b.skill, b.act), mm = S.meta.mm[b.skill]; if (!a || !mm) return; const f = get() / cap + 1e-9, low = f >= 0.95 ? 0.95 : f >= 0.5 ? 0.5 : f >= 0.25 ? 0.25 : f >= 0.1 ? 0.1 : 0
-    for (let n = 0; n < 20; n++) { const nx = mm[k.getMasteryLevel(a)]; if (!nx) return; const q = Math.ceil(G.xpFor(nx) - k.getMasteryXP(a) + 1); if (get() - low * cap < q) return; k.exchangePoolXPForActionXP(a, q) }
+    const k = G.skill(b.skill); if (!k || !k.hasMastery || b.kind === 'altmagic') return; const r = realm(), low = 0.95 * k.getBaseMasteryPoolCap(r), get = () => k.getMasteryPoolXP(r) - low, top = Math.max(k.getMasteryPoolCap(r) - low, get()), l = S.plan.masteries && S.plan.masteries[b.skill]
+    const cost = (a) => { const n = k.getMasteryLevel(a); return n >= 99 ? Infinity : Math.ceil(G.xpFor(n + 1) + 1 - k.getMasteryXP(a)) }, pay = (a) => { const q = cost(a); if (!(q > 0 && q <= get())) return false; k.exchangePoolXPForActionXP(a, q); return true }
+    if (l && l.length) { for (const [id, x, need] of [...(b.ord || []), ...l]) { const a = k.actions.getObjectByID(id); if (!a || k.xp < need) continue; while (k.getMasteryXP(a) < x && pay(a)); if (k.getMasteryXP(a) < x && cost(a) <= top) return } return }
+    if (!b.pool) return; const a = b.act && G.action(b.skill, b.act), mm = S.meta.mm[b.skill]; if (!a || !mm) return; while (mm[k.getMasteryLevel(a)] && pay(a));
   }
 
   /* ---- staying alive */
@@ -358,17 +361,18 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* food in the hand: another kind that is carried, else (between fights) one from the bank */
   function armed(p) {
     if (p.food.currentSlot.quantity > 0) return true; if (fixed()) return p.modifiers.autoSwapFoodUnlocked > 0 && game.settings.enableAutoSwapFood && p.food.slots.some((s) => s.quantity > 0)
-    const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan.blocks[S.plan.ptr] || {}); return p.food.currentSlot.quantity > 0
+    const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan && S.plan.blocks[S.plan.ptr] || {}); return p.food.currentSlot.quantity > 0
   }
   function save(amount) {
-    if (meal || !on()) return; const p = pl(); for (let n = 0; n < 60 && p.hitpoints > 0 && p.hitpoints <= amount && p.hitpoints < p.stats.maxHitpoints && armed(p); n++) if (!bite(p)) break
+    if (meal || !safely()) return; const p = pl(), full = p.stats.maxHitpoints, m = p.hitpoints <= amount ? threat() : 0      // what comes in is never more than the hitpoints that are left. The own attack starts anew anyway, so it eats up: else the next hit is deadly again and the own attack never comes
+    for (let n = 0; n < 60 && p.hitpoints > 0 && p.hitpoints < full && (p.hitpoints <= amount || n > 0 && (p.hitpoints <= amount + 2 * m || p.hitpoints + p.getFoodHealing(p.food.currentSlot.item) <= full)) && armed(p); n++) if (!bite(p)) break
   }
   function snack() {
-    const p = pl(), c = game.combat; if (meal || !on() || game.activeAction !== c || c.paused || !c.fightInProgress || p.isAttacking) return; const m = threat(); if (!(m > 0) || p.hitpoints <= 0) return
+    const p = pl(), c = game.combat; if (meal || !safely() || game.activeAction !== c || c.paused || !c.fightInProgress || p.isAttacking) return; const m = threat(); if (!(m > 0) || p.hitpoints <= 0) return
     for (let n = 0; n < 60 && p.hitpoints < p.stats.maxHitpoints && (p.hitpoints <= m || p.hitpoints <= 2 * m && p.food.currentSlot.quantity > 0 && p.hitpoints + p.getFoodHealing(p.food.currentSlot.item) <= p.stats.maxHitpoints) && armed(p); n++) if (!bite(p)) break
   }
   function guard() {
-    if (meal || !on() || game.activeAction === game.combat && (game.combat.paused || !game.combat.fightInProgress)) return      // (no enemy yet: the last one is still known then. In a dungeon that waits, what is put on for the next enemy counts, not what was worn for the last one)
+    if (meal || !safely() || game.activeAction === game.combat && (game.combat.paused || !game.combat.fightInProgress)) return      // (no enemy yet: the last one is still known then. In a dungeon that waits, what is put on for the next enemy counts, not what was worn for the last one)
     const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0 || p.hitpoints > m) return; if (m >= p.stats.maxHitpoints || !armed(p)) flee = true
   }
   ctx.patch(Player, 'damage').before((amount) => { try { save(amount) } catch (e) { console.warn('[Goal Planner]', e) } })
@@ -376,13 +380,13 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   ctx.patch(Player, 'queueNextAction').before(() => { try { snack() } catch (e) { console.warn('[Goal Planner]', e) } })
   ctx.patch(Character, 'queueNextAction').after(function () { if (this === game.combat.enemy) try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
   const safe = (C, who) => ctx.patch(C, 'activeTick').replace(function (o, ...a) {
-    if (on()) { if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
+    if (on()) ours = true; if (safely()) { if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
   })
   safe(CombatManager, 'combat'); safe(Thieving, 'thieving')
 
   /* ---- once a second */
   function tick() {
-    if (!on() || loadingOfflineProgress || game.isGolbinRaid || Date.now() < wait) return; const p = S.plan, b = p.blocks[p.ptr]; if (!b) return
+    if (!on() || loadingOfflineProgress || game.isGolbinRaid || Date.now() < wait) return; const p = S.plan, b = p.blocks[p.ptr]; if (!b) { if (p.masteries) for (const s in p.masteries) pool({ skill: s }); if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return }      // all that is left is paid from the mastery pool
     if (S.state === 'work' && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
     const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0; settings(b) } S.note = ''
     if (Date.now() - slow > 10000) { slow = Date.now(); if (b.money) for (const [i, q] of spare()) sell(i, q); if (!room()) { S.note = 'a_full'; if (Date.now() - full > 600000) { full = Date.now(); recalc(); return } } open() }      // a full bank: the plan gets the chance to buy slots for what it needs
