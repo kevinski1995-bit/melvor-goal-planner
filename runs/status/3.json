@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:06",
+ "time": "2026-12-23T21:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 6.2,
+ "load": 4.7,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "20:50:47 all90      959.02 -> 959.02 h, 103 s | 38.39 to 201.34 h: 959.02 -> 959.02 h, free 157.10, program 156.50, 0 of 7 exchanges",
-  "20:55:26 all99      1660.41 -> 1660.41 h, 279 s | 130.27 to 610.69 h: 1660.41 -> 1660.41 h, free 425.54, program 423.40, 0 of 7 exchanges",
-  "20:56:00 astro99m_over 502.58 -> 502.58 h, 33 s | 10.55 to 286.32 h: 502.58 -> 502.58 h, free 311.29, program 307.11, 0 of 7 exchanges",
   "21:01:42 all99m_over 6132.49 -> 6131.34 h, 342 s | 3708.93 to 4595.74 h: 6132.49 -> 6132.22 h, free 881.18, program 831.47, 1 of 10 exchanges",
   "21:04:46 all99      1657.98 -> 1657.73 h, 183 s | 65.99 to 308.72 h: 1657.98 -> 1657.98 h, free 221.37, program 217.59, 0 of 7 exchanges",
-  "21:05:48 def90      133.82 -> 133.82 h, 62 s | 1.13 to 61.13 h: 133.82 -> 133.82 h, free 8.11, program 7.95, 0 of 7 exchanges"
+  "21:05:48 def90      133.82 -> 133.82 h, 62 s | 1.13 to 61.13 h: 133.82 -> 133.82 h, free 8.11, program 7.95, 0 of 7 exchanges",
+  "21:07:41 all99      1657.72 -> 1638.66 h, 113 s | 253.05 to 673.31 h: 1657.72 -> 1657.72 h, free 411.98, program 411.65, 0 of 0 exchanges",
+  "21:09:35 all80      572.89 -> 572.89 h, 114 s | 220.84 to 305.44 h: 572.89 -> 572.89 h, free 55.51, program 55.63, 0 of 0 exchanges",
+  "21:10:25 dung_Water_God_Dungeon 159.15 -> 159.15 h, 49 s | 68.26 to 128.26 h: 159.15 -> 159.15 h, free 29.35, program 30.64, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:03:23 summ50     11.744 -> 11.744 h 41 blocks 351",
   "21:04:05 summ60     23.976 -> 23.951 h 73 blocks 1868 near 24.4",
-  "21:04:35 summ70     42.195 -> 42.195 h 59 blocks 272"
+  "21:04:35 summ70     42.195 -> 42.195 h 59 blocks 272",
+  "21:09:30 all99m     6745.839 -> 6650.267 h 2604 blocks 0 | shift 55.98/208 spread 28.94/90 forgo 10.12/66 later 8.13/151 guards 1.10/77 trim 0.50/79 invest 0.04/76 rotate 0.00/77"
  ]
 }
