@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:58",
+ "time": "2026-12-23T23:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 3.5,
+ "load": 5.3,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "22:30:21 mine99m_over 457.30 -> 457.30 h, 11 s | 129.17 to 191.34 h: 457.30 -> 457.30 h, free 99.59, program 99.59, 0 of 0 exchanges",
-  "22:34:32 all90      945.87 -> 945.58 h, 250 s | 203.03 to 455.58 h: 945.87 -> 945.87 h, free 203.96, program 203.17, 0 of 7 exchanges",
   "22:38:43 all99      1617.56 -> 1617.56 h, 250 s | 633.82 to 1007.89 h: 1617.56 -> 1617.56 h, free 319.71, program 316.59, 0 of 7 exchanges",
   "22:38:46 slay90     237.03 -> 237.03 h, 3 s | 102.45 to 162.45 h: 237.03 -> 237.03 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "22:44:58 all99      1617.56 -> 1616.82 h, 372 s | 25.58 to 905.66 h: 1617.56 -> 1617.56 h, free 783.24, program 775.24, 0 of 7 exchanges",
-  "22:52:33 all99m_over 6067.50 -> 6066.97 h, 454 s | 2790.89 to 6013.78 h: 6067.50 -> 6067.50 h, free 2786.59, program 2684.74, 0 of 7 exchanges"
+  "22:52:33 all99m_over 6067.50 -> 6066.97 h, 454 s | 2790.89 to 6013.78 h: 6067.50 -> 6067.50 h, free 2786.59, program 2684.74, 0 of 7 exchanges",
+  "23:00:03 summ99m    2748.49 -> 2640.91 h, 450 s | 113.80 to 1994.47 h: 2748.49 -> 2748.49 h, free 1614.86, program 1245.46, 0 of 2 exchanges",
+  "23:02:47 all90      943.57 -> 943.57 h, 163 s | 235.07 to 442.01 h: 943.57 -> 943.57 h, free 183.32, program 182.91, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:56:45 thiev60    17.032 -> 17.032 h 49 blocks 2167 near 17.1",
-  "22:57:13 thiev70    29.138 -> 29.138 h 88 blocks 491",
-  "22:57:58 all99      1616.822 -> 1616.631 h 1263 blocks 158 | stretch 0.08/76 later 0.06/152 guards 0.02/31 trim 0.01/10 looks 0.01/153 hoist 0.00/75 forgo 0.00/23 coins 0.00/150 kitchen 0.00/63 invest 0.00/78"
+  "23:01:26 thiev90    118.700 -> 118.694 h 187 blocks 1402 near 134.8 | stretch 0.01/84 kitchen 0.00/0 invest 0.00/39 guards 0.00/3 trim 0.00/0 coins 0.00/0 forgo 0.00/0 looks 0.00/2 hoist 0.00/5 later 0.00/3",
+  "23:01:50 wc10       0.092 -> 0.092 h 3 blocks 64492",
+  "23:02:32 wc30       0.838 -> 0.838 h 9 blocks 24184 wc50 0.8"
  ]
 }
