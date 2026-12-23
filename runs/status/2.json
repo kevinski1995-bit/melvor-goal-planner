@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T18:44",
+ "time": "2026-12-23T18:54",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.8,
+ "load": 4.6,
+ "free": 5,
  "lp": true,
  "trade": [
-  "18:34:18 all99      1793.19 -> 1793.19 h, 83 s | 0.00 to 420.37 h: 1793.19 -> 1793.19 h, free 413.53, program 412.84, 0 of 0 exchanges",
   "18:36:11 all80      582.73 -> 582.73 h, 113 s | 212.28 to 381.28 h: 582.73 -> 582.73 h, free 111.17, program 110.55, 0 of 7 exchanges",
   "18:36:22 magic99    417.15 -> 417.15 h, 11 s | 46.37 to 152.01 h: 417.15 -> 417.15 h, free 361.03, program 361.03, 0 of 0 exchanges",
   "18:40:44 all99      1784.64 -> 1783.86 h, 262 s | 398.59 to 926.39 h: 1784.64 -> 1783.86 h, free 491.99, program 489.82, 2 of 14 exchanges",
   "18:42:13 all70      285.63 -> 285.60 h, 88 s | 9.72 to 69.72 h: 285.60 -> 285.60 h, free 60.54, program 58.59, 0 of 7 exchanges",
-  "18:43:23 rune99m_over 770.22 -> 770.22 h, 70 s | 42.10 to 563.68 h: 770.22 -> 770.22 h, free 527.29, program 526.08, 0 of 0 exchanges"
+  "18:43:23 rune99m_over 770.22 -> 770.22 h, 70 s | 42.10 to 563.68 h: 770.22 -> 770.22 h, free 527.29, program 526.08, 0 of 0 exchanges",
+  "18:50:47 all90      977.86 -> 977.86 h, 444 s | 482.16 to 929.02 h: 977.86 -> 977.86 h, free 209.97, program 206.46, 0 of 4 exchanges"
  ],
  "plans": [
-  "18:43:11 fletch90   95.547 -> 95.547 h 65 blocks 987",
-  "18:43:31 craft10    0.157 -> 0.157 h 3 blocks 16857",
-  "18:43:56 craft30    0.958 -> 0.958 h 7 blocks 3326"
+  "18:53:14 rune30     0.897 -> 0.897 h 9 blocks 13393",
+  "18:53:56 rune40     1.990 -> 1.987 h 16 blocks 5074 smith20@0.3 2.0",
+  "18:54:24 rune50     4.599 -> 4.599 h 23 blocks 3202"
  ]
 }
