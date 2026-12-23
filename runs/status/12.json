@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:03",
+ "time": "2026-12-23T21:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.6,
+ "load": 5.5,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "20:50:14 all99      1660.48 -> 1660.48 h, 84 s | 55.27 to 440.24 h: 1660.48 -> 1660.48 h, free 378.64, program 378.59, 0 of 0 exchanges",
-  "20:51:21 all80      573.12 -> 573.12 h, 67 s | 147.44 to 228.42 h: 573.12 -> 573.12 h, free 82.90, program 83.17, 0 of 0 exchanges",
-  "20:51:36 thiev99    228.38 -> 228.38 h, 15 s | 135.81 to 195.81 h: 228.38 -> 228.38 h, free 69.94, program 55.06, 0 of 7 exchanges",
   "20:57:02 all99m_over 6135.72 -> 6135.63 h, 326 s | 761.54 to 1799.61 h: 6135.72 -> 6135.72 h, free 933.45, program 909.39, 0 of 7 exchanges",
   "20:58:52 all70      276.77 -> 276.30 h, 110 s | 74.80 to 134.80 h: 276.77 -> 276.77 h, free 54.05, program 53.39, 0 of 7 exchanges",
-  "21:00:42 dung_StrongholdOfDragons 331.19 -> 331.19 h, 110 s | 51.04 to 121.22 h: 331.19 -> 331.19 h, free 27.01, program 25.97, 0 of 7 exchanges"
+  "21:00:42 dung_StrongholdOfDragons 331.19 -> 331.19 h, 110 s | 51.04 to 121.22 h: 331.19 -> 331.19 h, free 27.01, program 25.97, 0 of 7 exchanges",
+  "21:03:54 all99      1657.98 -> 1657.95 h, 192 s | 934.50 to 1148.87 h: 1657.98 -> 1657.98 h, free 161.84, program 161.47, 0 of 0 exchanges",
+  "21:05:36 all60      142.95 -> 142.95 h, 101 s | 33.28 to 93.28 h: 142.95 -> 142.95 h, free 48.24, program 47.15, 0 of 7 exchanges",
+  "21:06:00 rune99m_over 733.60 -> 733.60 h, 23 s | 497.79 to 683.92 h: 733.60 -> 733.60 h, free 186.26, program 186.18, 0 of 0 exchanges"
  ],
  "plans": [
-  "20:58:57 thiev30    3.121 -> 3.120 h 15 blocks 2591 range99@0.2 3.1",
-  "20:59:23 thiev40    4.869 -> 4.869 h 24 blocks 712",
-  "20:59:45 thiev60    17.032 -> 17.032 h 49 blocks 321"
+  "21:05:08 thiev80    55.277 -> 55.277 h 137 blocks 580",
+  "21:07:27 thiev90    119.741 -> 119.741 h 189 blocks 932 | looks 0.00/0 invest 0.00/61 forgo 0.00/2 hoist 0.00/4 coins 0.00/0 kitchen 0.00/1 guards 0.00/3 stretch 0.00/50 later 0.00/15 trim 0.00/0",
+  "21:07:51 wc10       0.092 -> 0.092 h 3 blocks 52488"
  ]
 }
