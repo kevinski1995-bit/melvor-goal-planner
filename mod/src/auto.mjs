@@ -84,7 +84,14 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   function room() {
     const b = bank(), free = () => b.maximumSlots - b.occupiedSlots; if (free() > 1) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() > 1) return true }
-    if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
+    if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
+  }
+  /* plain weapons and armour without any bonus go once a piece is there and can be worn that beats them in everything: the planner does not count them in the bank any more */
+  function outdone(free) {
+    const l = S.plan ? S.plan.blocks.slice(S.plan.ptr) : [], st = G.stock(); for (const [id, better] of G.better) {
+      if (free() > 0) return; const i = G.item(id); if (!i || !(qty(i) > 0) || worn(i) || !sellable(i) || S.goals.some((g) => g.item === id) || l.some((b) => (b.gear || []).includes(id) || (b.parts || []).some((x) => (x.gear || []).includes(id)) || (b.sets || []).some((x) => (x.gear || []).includes(id)) || (b.needs || []).concat(b.cost || []).some((z) => z[0] === id))) continue
+      if (!better.some(([j, reqs]) => st.get(j) >= 1 && reqs.every(([s, q]) => G.skill(s) && G.skill(s).level >= q))) continue; const q = qty(i); bank().processItemSale(i, q); if (S.loot[id]) S.loot[id] = Math.max(0, S.loot[id] - q); if (S.mark && S.mark.st[id]) S.mark.st[id] -= q
+    }
   }
   /* slots that the plan has not counted: n of them and SPARE more, those only with GP that the plan does not spend before its next step for GP (it has its own spare slots in the steps for slots) */
   const SPARE = 10
@@ -318,7 +325,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     for (let n = 0; n < 20; n++) { const nx = mm[k.getMasteryLevel(a)]; if (!nx) return; const q = Math.ceil(G.xpFor(nx) - k.getMasteryXP(a) + 1); if (get() - low * cap < q) return; k.exchangePoolXPForActionXP(a, q) }
   }
 
-  /* ---- staying alive: eats when the next hit could kill, leaves the fight without food */
+  /* ---- staying alive */
   function threat() {
     if (game.activeAction === game.combat) {      // the attack that comes next is known from the moment its timer starts (guard is asked again then). A tenth of the hitpoints is for damage over time
       const e = game.combat.enemy, p = pl(); if (e.hitpoints <= 0) return 0; const least = p.stats.maxHitpoints * 0.1; if (e.nextAction === 'Nothing') return least
@@ -326,26 +333,32 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     }
     const t = game.thieving; return t && game.activeAction === t && t.currentNPC ? Math.floor(t.currentNPC.maxHit * numberMultiplier) : 0
   }
-  /* Eating starts the own attack anew, as with the button of the game. So where the own attack still comes before the next one of the enemy, it is waited for: right after it nothing is lost (see `spare`) */
-  let due = false, meal = false
-  const patient = (p) => { if (game.activeAction !== game.combat) return false; const e = game.combat.enemy, a = p.timers.act.ticksLeft, b = e.timers.act.ticksLeft; return p.nextAction === 'Attack' && a > 0 && b > 1 && a < b }
-  function spare() {      // between two own attacks: also the next bit of food that would be needed soon, as long as nothing of it is wasted
-    const p = pl(); if (meal || !on() || game.activeAction !== game.combat || p.isAttacking) return
-    guard(true); const m = threat(); for (let n = 0; n < 20 && m > 0 && p.hitpoints > 0 && p.hitpoints <= 2 * m && p.food.currentSlot.quantity > 0 && p.hitpoints + p.getFoodHealing(p.food.currentSlot.item) <= p.stats.maxHitpoints; n++) { const h = p.hitpoints; meal = true; try { p.eatFood(1, true) } finally { meal = false } if (p.hitpoints <= h) break }
+  /* Eating starts the own attack anew, as with the button of the game. Right after the own attack nothing is lost by it, so there it eats ahead (`snack`). In between it eats only when a hit really is deadly, right before it (`save`, as the
+     auto eat mods do). Without food, or where not even all hitpoints are enough, the fight is left as soon as a hit could kill (`guard`) */
+  let meal = false
+  const bite = (p) => { const h = p.hitpoints; meal = true; try { p.eatFood(1, true) } finally { meal = false } return p.hitpoints > h }
+  /* food in the hand: another kind that is carried, else (between fights) one from the bank */
+  function armed(p) {
+    if (p.food.currentSlot.quantity > 0) return true; if (fixed()) return p.modifiers.autoSwapFoodUnlocked > 0 && game.settings.enableAutoSwapFood && p.food.slots.some((s) => s.quantity > 0)
+    const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan.blocks[S.plan.ptr] || {}); return p.food.currentSlot.quantity > 0
   }
-  function guard(now) {
-    if (meal || !on() || game.activeAction === game.combat && (game.combat.paused || !game.combat.fightInProgress)) return; due = false; const p = pl(), m = threat();      // (no enemy yet: the last one is still known then. In a dungeon that waits, what is put on for the next enemy counts, not what was worn for the last one)
-    if (!(m > 0) || p.hitpoints <= 0) return; if (!now && p.hitpoints <= m && patient(p)) { due = true; return }
-    for (let n = 0; n < 60 && p.hitpoints <= m && p.hitpoints < p.stats.maxHitpoints; n++) { if (!(p.food.currentSlot.quantity > 0) && !fixed()) { const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan.blocks[S.plan.ptr] || {}); if (!(p.food.currentSlot.quantity > 0)) break }      // the next kind of food from the bank
-      if (!(p.food.currentSlot.quantity > 0) && !(p.modifiers.autoSwapFoodUnlocked > 0 && game.settings.enableAutoSwapFood && p.food.slots.some((s) => s.quantity > 0))) break; const h = p.hitpoints; meal = true; try { p.eatFood(1, true) } finally { meal = false } if (p.hitpoints <= h) break }
-    if (p.hitpoints <= m) flee = true
+  function save(amount) {
+    if (meal || !on()) return; const p = pl(); for (let n = 0; n < 60 && p.hitpoints > 0 && p.hitpoints <= amount && p.hitpoints < p.stats.maxHitpoints && armed(p); n++) if (!bite(p)) break
   }
-  ctx.patch(Player, 'damage').after(() => { const e = game.combat.enemy; if (game.activeAction === game.combat && e.inAttack && e.nextAttack && !e.nextAttack.consumesEffect && e.attackCount + 1 >= e.nextAttack.attackCount) return      // that was the last hit of the attack, the next one is about to be drawn
-    try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
-  ctx.patch(Player, 'queueNextAction').before(() => { try { spare() } catch (e) { console.warn('[Goal Planner]', e) } })
+  function snack() {
+    const p = pl(), c = game.combat; if (meal || !on() || game.activeAction !== c || c.paused || !c.fightInProgress || p.isAttacking) return; const m = threat(); if (!(m > 0) || p.hitpoints <= 0) return
+    for (let n = 0; n < 60 && p.hitpoints < p.stats.maxHitpoints && (p.hitpoints <= m || p.hitpoints <= 2 * m && p.food.currentSlot.quantity > 0 && p.hitpoints + p.getFoodHealing(p.food.currentSlot.item) <= p.stats.maxHitpoints) && armed(p); n++) if (!bite(p)) break
+  }
+  function guard() {
+    if (meal || !on() || game.activeAction === game.combat && (game.combat.paused || !game.combat.fightInProgress)) return      // (no enemy yet: the last one is still known then. In a dungeon that waits, what is put on for the next enemy counts, not what was worn for the last one)
+    const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0 || p.hitpoints > m) return; if (m >= p.stats.maxHitpoints || !armed(p)) flee = true
+  }
+  ctx.patch(Player, 'damage').before((amount) => { try { save(amount) } catch (e) { console.warn('[Goal Planner]', e) } })
+  ctx.patch(Player, 'damage').after(() => { try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
+  ctx.patch(Player, 'queueNextAction').before(() => { try { snack() } catch (e) { console.warn('[Goal Planner]', e) } })
   ctx.patch(Character, 'queueNextAction').after(function () { if (this === game.combat.enemy) try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
   const safe = (C, who) => ctx.patch(C, 'activeTick').replace(function (o, ...a) {
-    if (on()) { if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (due && who === 'combat' && !(game.combat.enemy.timers.act.ticksLeft > 1)) try { guard(true) } catch { /* no enemy any more */ } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
+    if (on()) { if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
   })
   safe(CombatManager, 'combat'); safe(Thieving, 'thieving')
 

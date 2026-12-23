@@ -179,13 +179,14 @@ function phases(l) {
 function short(pl, g, k) { const dt = pl.snap[k + 1][0] - pl.snap[k][0]; return g.k === 'do' && g.u[0] === 'sec' && g.u[1] > dt * 1.1 + 5 ? { ...g, u: ['sec', dt * 1.1 + 5] } : g }
 
 /* a bank that is almost full at the start: where a long plan could not pay the slots it needs at once, it is made as if there were enough (`extra`, which leaves the price of slots alone). The page says so, and such a plan is kept for an hour before the real number is tried again */
-let roomy = 0
+let roomy = 0, told = false
 async function plan(m) {
   const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1 && !(T.most && T.most[ix.item.get(k)] <= 0)).length, grace = m.grace || Date.now() - roomy < 36e5 || vast && left < 20, again = () => { roomy = Date.now(); return plan({ ...m, grace: true }) }, el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
   const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: phases(show(P, chk)), genes: chk.genes.map((x, k) => C.to(short(chk, x, k))), masteries: P.goal.mxp.length ? Object.fromEntries(T.skills.map((s, n) => [s, (P.masteries(n) || []).map(z => [T.mids[z.m], z.x, z.need])]).filter(z => z[1].length)) : null, roomy: !!grace, elapsed: el() }) }
   try {
     const goal = goalOf(m.goals), core = new Core(T, goal); const make = spare => { reserve(spare); const p = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); if (grace) p.extra = 400; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; if (T.most) T.most.forEach((x, i) => { if (x > p.enough[i]) p.enough[i] = x }); return p }; P = make(1.4)      // items locked in the bank are never sold
     if (P.done(P.start_)) return send({ type: 'reached', id: m.id })
+    if (!told) { told = true; send({ type: 'better', id: m.id, list: [...P.better()].map(([i, l]) => [T.items[i], l.map(([j, reqs]) => [T.items[j], reqs.filter(z => z[0] >= 0).map(([s, q]) => [T.skills[s], q])])]) }) }
     const fit = l => { const p = P.plan(from(l)); P.until = Date.now() + 60000; const ok = P.repair(p, Infinity, 0, 2500); P.until = 0; if (!ok) return null; const q = P.plan(P.clean(p)); return P.repair(q, Infinity, 0, 50) && P.score(q) <= P.score(p) ? q : p }
     /* a long plan that is tight can fall apart with the reserve of food: then without it */
     const tried = l => { const p = fit(l); if (RESERVE === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l); if (q && (!p || P.score(q) < 0.95 * Q.score(p))) return q; P = Q; reserve(1.4); return p }

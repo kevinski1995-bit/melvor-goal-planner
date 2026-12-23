@@ -127,6 +127,7 @@ function uses() {
 export function funds(st) { let f = game.gp.amount; const locked = game.bank.lockedItems; for (const [id, q] of st) { const p = sell.get(id); if (!p || charges.has(id)) continue; const i = item(id); if (!i || locked.has(i)) continue; f += free(id, q) * p } return f }
 const mastery = (sk, id) => { const k = skill(sk), a = k && k.actions.getObjectByID(id); return a ? k.getMasteryXP(a) : 0 }
 /* mastery experience that the goals still want in a skill, less what is in the mastery pool */
+export let better = []; export const setBetter = (l) => { better = l || [] }      // see outdone() in auto.mjs
 let want = null; export const setWant = (m) => { want = m }
 function unpaid(s) { let r = 0; const l = want && want[s] || meta.mids.filter((z) => z[1] === s).map((z) => [z[0], xpFor(99)]); for (const [id, x] of l) r += Math.max(0, x - mastery(s, id)); return r - skill(s).getMasteryPoolXP(game.realms.getObjectByID(REALM)) }
 export function baseline(b) { const st = stock(); return { xp: b.skill ? skill(b.skill).xp : 0, cond: value(b, st), q: b.item ? st.get(b.item) || 0 : 0, time: Date.now() } }
