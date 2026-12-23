@@ -158,7 +158,7 @@ class Search extends Planner {
     const lv = rq => rq.reduce((t, q) => t + (q[0] === 0 && this.gXp[q[1]] >= q[2] - 1 ? 0.15 : 1) * this.ulock(s, [q]), 0), cand = [], seen = new Set()
     for (const b of B) { for (const o of b.on) if (!seen.has(o)) { seen.add(o); if (!s.own[o] && !(s.bt[o] & 128) && T.boosts[o].ok && !this.noBuy[o]) cand.push({ o, all: [...T.boosts[o].anc, o] }) } for (const q of b.a.gear || []) if (!seen.has('i' + q[0])) { seen.add('i' + q[0]); if (s.items[q[0]] < 1 - 1e-9) cand.push({ q }) } }
     const cost = z => { if (z.q) { const i = z.q[0]; return 5 + (this.shop.has(i) ? this.recipe(s, i) : this.unit(i)) + lv(z.q[3].filter(y => y[0] !== 2)) } let t = 5; for (const o of z.all) if (!s.own[o]) { const b = T.boosts[o], c = this.bill(s, o); t += c.gp * gpc + c.cost.reduce((y, [i, n]) => y + Math.max(0, n - s.items[i]) * (this.mat[i] ? this.mat[i] * gpc : this.unit(i)), 0) + lv(b.reqs) } return t }
-    const put = (z, st) => { if (z.q) { const o = st.items[z.q[0]]; st.items[z.q[0]] = 1; return () => { st.items[z.q[0]] = o } } const old = st.own.slice(), was = st.bt.slice(); if (T.boosts[z.o].kind === 'agility') this.build(st, z.o); else for (const o of z.all) st.own[o] = 1; this.sync(st); this.lapC = null; st.cm = undefined; return () => { st.own.set(old); st.bt.set(was); this.lapC = null; st.cm = undefined } }
+    const put = (z, st) => { if (z.q) { const o = st.items[z.q[0]]; st.items[z.q[0]] = 1; return () => { st.items[z.q[0]] = o } } const old = st.own.slice(), was = st.bt.slice(); if (T.boosts[z.o].kind === 'agility') this.build(st, z.o); else for (const o of z.all) st.own[o] = 1; this.sync(st); this.lapC = null; st.cm = undefined; st.ok = 0; return () => { st.own.set(old); st.bt.set(was); this.lapC = null; st.cm = undefined; st.ok = 0 } }
     const wear = (z, b) => { if (!z.q) return b.gear; if (!b.a.gear?.some(q => q[0] === z.q[0]) || b.a.combos[b.c].gl && z.q[1] === 'Gloves') return null; return [...b.gear.filter(q => q[1] !== z.q[1]), z.q] }, got = []; let l = cand
     for (let n = 0; n < most && l.length; n++) {
       let best = null, top = 0; const nx = []
@@ -179,7 +179,7 @@ class Search extends Planner {
   /* the state st with a bonus (z.o) or a thing (z.i) more; returns how to take it back */
   lend(st, z) {
     if (z.o === undefined) { const o = st.items[z.i]; st.items[z.i] = Math.max(1, o); return () => { st.items[z.i] = o } } const old = st.own.slice(), was = st.bt.slice(); if (this.T.boosts[z.o].kind === 'agility') this.build(st, z.o); else for (const o of [...this.T.boosts[z.o].anc, z.o]) st.own[o] = 1
-    this.sync(st); this.lapC = null; st.cm = undefined; return () => { st.own.set(old); st.bt.set(was); this.lapC = null; st.cm = undefined }
+    this.sync(st); this.lapC = null; st.cm = undefined; st.ok = 0; return () => { st.own.set(old); st.bt.set(was); this.lapC = null; st.cm = undefined; st.ok = 0 }
   }
   /* What is bought helps most when it comes early. What would every bonus save in the blocks where it is not there yet: { z, j: where the plan buys it (-1: never), at: [[block, seconds saved], ..], all }, the most first */
   tardy(p, few = 40) {
@@ -189,7 +189,7 @@ class Search extends Planner {
     for (const [d, k] of L) {
       const x = g[k], s0 = p.snap[k][1], st = this.copy(s0), a = x.a === 'AGI' ? this.course : this.tier(st, x.a), miss = o => !st.own[o] && !(st.bt[o] & 128) && T.boosts[o].ok && !this.noBuy[o]
       if (a.kind === 'combat') {      // fights: the block itself with and without
-        const u = x.u, now = u[0] === 'xp' ? st.xp[u[1]] : u[0] === 'have' ? st.items[u[1]] : u[0] === 'marks' ? st.marks[u[1]] : u[0] === 'gp' ? this.funds(st) : NaN, bit = now < u[2] ? { ...x, u: [u[0], u[1], now + 0.03 * (u[2] - now)] } : x, run = () => { const s = this.copy(st); s.cm = undefined; try { return this.play(s, 0, bit, k, Infinity, null) } catch (e) { if (e instanceof Short) return Infinity; throw e } }, base = run(); if (!(base < Infinity) || !(base > 1)) continue
+        const u = x.u, now = u[0] === 'xp' ? st.xp[u[1]] : u[0] === 'have' ? st.items[u[1]] : u[0] === 'marks' ? st.marks[u[1]] : u[0] === 'gp' ? this.funds(st) : NaN, bit = now < u[2] ? { ...x, u: [u[0], u[1], now + 0.03 * (u[2] - now)] } : x, run = () => { const s = this.copy(st); s.cm = undefined; s.ok = 0; try { return this.play(s, 0, bit, k, Infinity, null) } catch (e) { if (e instanceof Short) return Infinity; throw e } }, base = run(); if (!(base < Infinity) || !(base > 1)) continue
         for (const o of this.cboosts) if (miss(o) && !dear('o' + o, () => this.price(o, s0) + this.ulock(s0, T.boosts[o].reqs))) { const back = this.lend(st, { o }), t = run(); back(); add('o' + o, { o }, k, d * (1 - t / base)) } for (const [n, j] of got) if (n[0] === 'i' && j > k && this.eqItem[+n.slice(1)] && st.items[+n.slice(1)] < 1) { const z = { i: +n.slice(1) }, back = this.lend(st, z), t = run(); back(); add(n, z, k, d * (1 - t / base)) } continue
       }
       if (x.a === 'AGI' && !this.lap(st)) continue; const b = { u: x.u, a, c: x.c || 0 }, gear = this.gearFor(st, a, b.c, x.u), v0 = this.gain(b, st, gear); if (!(v0 > 0)) continue

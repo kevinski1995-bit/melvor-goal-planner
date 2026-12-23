@@ -62,7 +62,7 @@ const invest = (P, p, secs, found = p => P.publish?.(p)) => {
     const save = new Map(); let late = false
     S.forEach(([k, t, w], i) => {
       if (Date.now() > end) { late = true; return } const s0 = p.snap[k][1], play = g => { const s = P.copy(s0); if (g >= 0) { if (T.boosts[g].kind === 'agility') P.build(s, g); else s.own[g] = 1; P.sync(s) } try { return P.play(s, 0, p.genes[k], k, Infinity, null) } catch { return Infinity } }, base = play(-1); if (!(base < Infinity)) return
-      T.boosts.forEach((b, g) => { if (!b.ok || s0.own[g] || s0.bt[g] & 128 || P.noBuy?.[g]) return; const d = base - play(g); if (d > 1) { if (!save.has(g)) save.set(g, new Float64Array(S.length)); save.get(g)[i] = d * w } })
+      const key = p.genes[k].a, may = P.act(key).kind === 'combat' ? null : new Set(T.tiers[key].flatMap(n => P.boostList(T.acts[n]))); T.boosts.forEach((b, g) => { if (!b.ok || s0.own[g] || s0.bt[g] & 128 || P.noBuy?.[g] || (may ? !may.has(g) : !b.cm.length)) return; const d = base - play(g); if (d > 1) { if (!save.has(g)) save.set(g, new Float64Array(S.length)); save.get(g)[i] = d * w } })
       const x = p.genes[k], a = P.act(x.a).kind === 'combat' ? null : P.tier(s0, x.a); if (!a || !a.gear.length) return; P.garb = x.w || 1; const c = x.c || 0, b0 = P.rec(s0, a, c, []), fit = s => P.fit(a, P.rec(s, a, c, P.gearFor(s, a, c, x.u)), x.u, b0), v0 = fit(s0)      // clothes and capes: also what they save in materials
       if (v0 > 0) for (const j of new Set(a.gear.map(z => z[0]))) { if (s0.items[j] >= 1 - 1e-9) continue; const s = P.copy(s0); s.items[j] = 1; const v = fit(s), g = T.boosts.length + j; if (!(v > v0 * (1 + 1e-6))) continue; if (!save.has(g)) save.set(g, new Float64Array(S.length)); save.get(g)[i] = t * (1 - v0 / v) * w } P.garb = 0
     }); P.garb = 0; if (late) break
@@ -194,6 +194,32 @@ const shift = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) =
     if (ok && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p) }
   } return { p, stat }
 }
+/* What goes much faster later in the plan (tools, gear, levels, constellations) waits for it: the whole block or its last half goes to where it takes less time. The blocks in between keep their share of the pool, goods wait at most until
+   somebody needs them, and what else was needed in between is made anew */
+const later = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) => {
+  const end = Date.now() + secs * 1000, T = P.T, stat = { tried: 0, ok: 0, from: p.T }, done = new Map(), tag = x => x.a + '|' + x.u[0] + x.u[1]
+  const list = p => {      // [seconds saved, gene, part of it, gene it goes in front of]
+    const N = p.genes.length, at = [], out = []; let next = 0; for (let j = 1; j < N; j++) if (p.snap[j][0] >= next) { at.push([j, P.copy(p.snap[j][1])]); next = p.snap[j][0] + p.T / 50 }
+    p.genes.forEach((x, k) => {
+      const [t, st] = p.snap[k], D = p.snap[k + 1][0] - t; if (x.k !== 'do' || D < 1200 || x.h || x.a === 'AGI' || !['mxp', 'pool', 'have', 'xp'].includes(x.u[0])) return; const a0 = P.tier(st, x.a); if (a0.kind === 'combat' || a0.kind === 'agility') return
+      const val = s => { const a = P.tier(s, x.a); return P.worth(a, P.rec(s, a, x.c || 0, P.gearFor(s, a, x.c || 0, x.u)), x.u) }, v0 = val(p.snap[k + 1][1]); if (!(v0 > 0)) return      // (at the levels the block itself has reached: only what others bring counts)
+      for (const f of [1, 0.5]) {
+        let to = N; if (x.u[0] === 'have') { const i = x.u[1], q = f * (p.snap[k + 1][1].items[i] - st.items[i]); to = k + 1; while (to < N && p.snap[to + 1][1].items[i] >= q) to++ }
+        const g = at.filter(z => z[0] > k + 1 && z[0] <= to).map(z => [f * D * (1 - v0 / val(z[1])), z[0]]), top = g.reduce((s, z) => Math.max(s, z[0]), 0); if (top < 120) continue; const near = g.find(z => z[0] > 0.6 * top), best = g.find(z => z[0] > 0.97 * top); out.push([near[0], x, f, p.genes[near[1]]]); if (best !== near) out.push([best[0], x, f, p.genes[best[1]]])
+      }
+    }); return out.sort((a, b) => b[0] - a[0])
+  }
+  let l = list(p), n = 0; while (Date.now() < end) {
+    if (P.newest) { const q = P.newest(p); if (q !== p) { p = q; l = list(p); n = 0 } }
+    while (n < l.length && (done.get(tag(l[n][1]) + l[n][2]) || 0) > 1) n++; if (n >= l.length) break; const [w, x, f, y] = l[n++], k = p.genes.indexOf(x), j = p.genes.indexOf(y), id = tag(x) + f; if (k < 0 || j <= k + 1) continue; done.set(id, (done.get(id) || 0) + 1)
+    const q = P.clone(p), A = p.snap[k][1], B = p.snap[k + 1][1], J = p.snap[j][1], s = P.act(x.a).skill, u = x.u[0], own = P.masteries(s) ? f * (P.owed(A, s) - P.owed(B, s)) : 0, part = (a, b) => a + (b - a) * (1 - f); let z = x
+    if (u === 'pool') z = { ...x, u: ['pool', s, P.owed(J, s)] }; else if (u === 'have') z = { ...x, u: ['have', x.u[1], J.items[x.u[1]]] }
+    for (let i = k + 1; i < j; i++) { const o = q.genes[i]; if (own > 0 && o.k === 'do' && o.u[0] === 'pool' && o.u[1] === s) q.genes[i] = { ...o, u: ['pool', s, o.u[2] + own] } }
+    q.genes.splice(j, 0, z); if (f === 1) q.genes.splice(k, 1); else q.genes[k] = { ...x, u: [u, x.u[1], u === 'pool' ? part(P.owed(A, s), P.owed(B, s)) : u === 'mxp' ? part(A.mxp[x.u[1]], B.mxp[x.u[1]]) : u === 'xp' ? part(A.xp[x.u[1]], B.xp[x.u[1]]) : part(A.items[x.u[1]], B.items[x.u[1]])] }
+    stat.tried++; const c0 = Date.now(), due = P.due; P.due = Math.min(end + 2000, c0 + 4000); const ok = P.repair(q, p.T * 1.001, k, 60); P.due = due; if (log > 1 || log && ok && q.T < p.T - 60) console.log('later', k, '->', j, `(${(p.snap[k][0] / 3600).toFixed(0)} -> ${(p.snap[j][0] / 3600).toFixed(0)} h)`, x.a, u, f, `hoped ${(w / 3600).toFixed(1)} h`, ok ? ((q.T - p.T) / 3600).toFixed(2) + ' h' : q.why?.kind + ' ' + (T.items[q.why?.what] || q.why?.what), Date.now() - c0, 'ms')
+    if (ok && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; done.delete(id); found(p); l = list(p); n = 0 }
+  } return { p, stat }
+}
 /* slayer coins that nothing asks for any more buy bundles of supplies: first what the money blocks would have to earn (from the first one on), then what single blocks make or gather. All at once, and one by one where that does not fit */
 const coins = (P, p, secs, found = p => P.publish?.(p)) => {
   const end = Date.now() + secs * 1000, T = P.T, C = T.coins, stat = { tried: 0, ok: 0, from: p.T }; if (!P.wares.length) return { p, stat }
@@ -249,7 +275,7 @@ const forgo = (P, p, secs, found = p => P.publish?.(p)) => P.forgo(p, secs, foun
 const guards = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.hit > 0, (p, b) => P.guard(p, b))
 const kitchen = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.kind === 'cooking', (p, b) => { const w = P.aside(p, b), { sd, ...x } = p.genes[b]; return w && [...w.buy, w.sd ? { ...x, sd: w.sd } : x] })
 const SUP = P => P.sup_ ||= [...new Set([...P.T.acts, P.course].flatMap(a => a.kind === 'combat' || !a.combos ? [] : a.combos.flatMap(z => [...z.tabs.map(q => q[0]), ...z.cons.map(q => q[0]), ...(z.pot ? [z.pot[0]] : [])])))]
-module.exports = { shelves, aims, coins, guards, forgo, kitchen, looks, tighten, shift, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
+module.exports = { shelves, aims, coins, guards, forgo, kitchen, looks, tighten, shift, later, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
 if (require.main === module) {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))
