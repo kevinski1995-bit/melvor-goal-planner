@@ -222,6 +222,15 @@ export function goalPart(g, st) {
 }
 
 /* ---- what the character is doing: {state: 'match' | 'other' | 'idle', name, media} */
+/* what is running, as a text: skill and recipe */
+export function doing() {
+  const a = game.activeAction; if (!a) return ''; let x = null; try { x = a === game.combat ? a.selectedMonster || a.selectedArea : a === game.woodcutting ? null : a === game.mining ? a.selectedRock : a === game.thieving ? a.currentNPC : a === game.astrology ? a.studiedConstellation : a === game.altMagic ? a.selectedSpell : a === game.agility ? null : a.masteryAction } catch { /* without a selected recipe */ }
+  return [a.id, x ? x.id : a === game.woodcutting ? [...a.activeTrees].map((t) => t.id).join('&') : ''].join('|')
+}
+/* the item that a spell of Alternative Magic is cast on. The runes it costs are in the list of inputs as well, and some spells take any item: a rune is only meant when nothing else is there */
+export function target(b) {
+  const s = game.altMagic, a = s.actions.getObjectByID(b.act); if (!a) return null; const list = s.getSpellItemSelection(a), l = (b.inp || []).map(item).filter((x) => list.includes(x)), runes = new Set([...a.runesRequired || [], ...a.runesRequiredAlt || []].map((r) => r.item)); return l.find((x) => !runes.has(x)) || l[0] || null
+}
 export function activity(b) {
   const a = game.activeAction; if (!a) return { state: 'idle' }
   let name = a.name || '', m = a.media, match = false
@@ -232,7 +241,7 @@ export function activity(b) {
     } else if (a === game.agility) match = !!b && b.kind === 'course'
     else if (a === game.woodcutting) { const l = [...a.activeTrees], w = b && b.skill === a.id && b.act ? b.act.split('&') : []; match = w.length > 0 && w.length === l.length && l.every((t) => w.includes(t.id)); if (l[0]) { name = l.map((t) => t.name).join(' + '); m = l[0].media } }
     else if (a === game.mining && b && b.turns) { const r = a.selectedRock; if (r) { name = r.name; m = r.media; match = b.skill === a.id && (b.act.split('&').includes(r.id) || b.turns.includes(r.id)) } }
-    else { const x = a === game.thieving ? a.currentNPC : a === game.astrology ? a.studiedConstellation : a === game.altMagic ? a.selectedSpell : a.masteryAction; if (x) { name = x.name; m = x.media; match = !!b && b.act === x.id && (b.kind === 'altmagic') === (a === game.altMagic) && (b.kind === 'altmagic' || b.skill === a.id) } }
+    else { const x = a === game.thieving ? a.currentNPC : a === game.astrology ? a.studiedConstellation : a === game.altMagic ? a.selectedSpell : a.masteryAction; if (x) { name = x.name; m = x.media; match = !!b && b.act === x.id && (b.kind === 'altmagic') === (a === game.altMagic) && (b.kind === 'altmagic' ? !a.selectedConversionItem || (target(b) || a.selectedConversionItem) === a.selectedConversionItem : b.skill === a.id) } }
   } catch { /* an activity without a selected recipe */ }
   return { state: b && b.k === 'do' && match ? 'match' : 'other', name, media: m }
 }

@@ -246,8 +246,11 @@ function show(P, pl) {
     if (g.p && !P.goal.mxp.length && a.m >= 0 && !combat && !course) { const z = P.copy(s0); try { P.play(z, t0, { ...g, p: 0 }, k, Infinity, []); b.pool = z.pool[a0.skill] > s1.pool[a0.skill] + 1 } catch { b.pool = true } }      // the block spends mastery pool on its own action
     if (s0.ord && !course) { const l = P.order(s0, a0.skill), own = new Set((P.masteries(a0.skill) || []).map(z => z.m)), c = s0.ord.filter(m => own.has(m[0] ?? m)).length; if (l && c) b.ord = l.slice(0, c).map(z => [T.mids[z.m], z.x, z.need]) }      // the pool goes to these masteries first
     if (P.goal.mxp.length) { b.spend = []; for (const z of P.masteries(a0.skill) || []) if (z.m !== a.m && !course) { const L0 = P.level(s0.mxp[z.m]), L1 = P.level(s1.mxp[z.m]); if (L1 > L0) b.spend.push([T.mids[z.m], L1]) } }
-    out.push(b)
-  }); return out
+    if (a.inp && a.inp.length && !combat && !course) b.each = a.inp.map(z => [I(z[0]), Math.ceil(z[1] - 1e-9)]); out.push(b)
+  })
+  /* the plan counts in mean values, so a gathering step can stop short of what a single action really takes (some of it is only kept by chance): it goes on until one action is possible */
+  out.forEach((b, k) => { if (b.k !== 'do' || !b.cond || b.cond.t !== 'item') return; const n = out.findIndex((y, m) => m > k && y.each && y.each.some(z => z[0] === b.cond.item)); if (n > 0) b.cond.qty = Math.max(b.cond.qty, out[n].each.find(z => z[0] === b.cond.item)[1]) })
+  return out
 }
 
 /* Into the Mist is four actions of the planner (random monsters, boss 1, boss 2, Ahrenia) but one run in the game: one block with parts */
@@ -315,6 +318,19 @@ async function plan(m) {
       if (need.length > 1 && need.length < 7) { for (const g of need) { const Q = make(1, goalOf([g])), b = sure(Q, [g], 90); if (!b) break; l.push(b); await pause(); if (me !== run) return } reserve(1) }
       if (l.length === need.length && l.length > 1) { l.sort((x, y) => y.T - x.T); for (const o of [l, l.slice().reverse()]) { const p = go(P, o.flatMap(b => b.genes), 60); if (p) { take(neat(P, p)); whole = true } } }
     }
+    /* found nothing from the start: behind a shipped plan that gets far, where every fight can be won that can be won at all. All of them for a short time first; one that ran out of time goes on from there in the next round */
+    if (!best) {
+      const open = new Map(); let on = true; P = make(1)      // (without the reserve of food: a long plan holds together far more quickly)
+      for (let most = 30; !best && on && el() < 400; most *= 2) {
+        on = false
+        for (const k of ['dung_Impending_Darkness', 'all99', 'dung_Into_the_Mist', 'all90']) {
+          if (!seeds[k] || most > 30 && !open.has(k)) continue; send({ type: 'try', id: m.id, n: 1 }); await pause(); if (me !== run) return
+          const was = open.get(k), l = from(seeds[k]), e = l.findIndex(x => x.k === 'do' && x.u[0] === 'goal'); if (e >= 0) l.length = e; const p = was || P.plan(l); P.due = Date.now() + most * 1000
+          try { if (P.repair(p, Infinity, was ? Math.min(p.why.k, p.snap.length - 1) : 0, 3000, true)) { take(p); post('first'); break } if (Date.now() > P.due && p.why) { open.set(k, p); on = true } else { open.delete(k); P.why = p.why } } finally { P.due = 0 }
+        }
+      }
+      if (best) { await pause(); if (me !== run) return; take(neat(P, best)); best = P.forgo(best, 20).p; post('better') }
+    }
     if (!old && (!best || best.T > 360000)) {
       if (best && sent === Infinity) post('first'); await pause(); if (me !== run) return; if (!best) P = make(1)      // without the reserve of food: a long plan holds together far more quickly
       const spare = RESERVE, left = m.goals.length > 1 && m.goals.length < 9 ? m.goals : []; let l = []
@@ -322,19 +338,6 @@ async function plan(m) {
       l.sort((x, y) => y.T - x.T); if (l.length > 1) for (const o of [l, l.slice().reverse()]) { const p = go(P, o.flatMap(b => b.genes), 40); if (p) take(neat(P, p)) } if (best && sent === Infinity) post('first')
       if (!best && T.shop.some(y => goal.items.length && y[0] === goal.items[0][0] && y[4].length > 1)) await split(); if (me !== run) return
       if (!best || !left.length && best.T > 0 && !whole) take(sure(P, m.goals, 90)); if (!best) await split(); if (me !== run) return; if (best && sent < Infinity) post('better')
-    }
-    /* the last resort: behind a shipped plan that gets far, where every fight can be won that can be won at all. All of them for a short time first; one that ran out of time goes on from there in the next round */
-    if (!best) {
-      const open = new Map(); let on = true
-      for (let most = 20; !best && on && el() < 400; most *= 2) {
-        on = false
-        for (const k of ['dung_Impending_Darkness', 'all99', 'dung_Into_the_Mist', 'all90']) {
-          if (!seeds[k] || most > 20 && !open.has(k)) continue; send({ type: 'try', id: m.id, n: 1 }); await pause(); if (me !== run) return
-          const was = open.get(k), l = from(seeds[k]), e = l.findIndex(x => x.k === 'do' && x.u[0] === 'goal'); if (e >= 0) l.length = e; const p = was || P.plan(l); P.due = Date.now() + most * 1000
-          try { if (P.repair(p, Infinity, was ? Math.min(p.why.k, p.snap.length - 1) : 0, 3000, true)) { take(p); post('first'); break } if (Date.now() > P.due && p.why) { open.set(k, p); on = true } else { open.delete(k); P.why = p.why } } finally { P.due = 0 }
-        }
-      }
-      if (best) { await pause(); if (me !== run) return; take(neat(P, best)); best = P.forgo(best, 20).p; post('better') }
     }
     if (!best) for (let n = 0; n < 6 && !best && el() < 400; n++) { await pause(); if (me !== run) return; P.temp = [4, 2, 8][n % 3]; const p = P.plan(); P.until = Date.now() + 60000; if (P.repair(p, Infinity, 0, 3000)) take(p); else P.why = p.why; P.temp = 4; P.until = 0 }
     if (!best && !grace && left < 60) return again(); if (!best) { const w = P.why || {}; return send({ type: 'fail', id: m.id, kind: w.kind || '?', what: w.kind === 'item' || w.kind === 'glove' ? T.items[w.what] : w.kind === 'xp' ? T.skills[w.what] : null }) }

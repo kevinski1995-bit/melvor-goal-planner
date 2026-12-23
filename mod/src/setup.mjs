@@ -88,13 +88,15 @@ export async function setup(ctx) {
   function met() { if (!S.goals.length) return false; const st = G.stock(); return G.plain(S.goals).every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
   function tally() {
-    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', run = S.note === 'a_earn' || S.note === 'a_slot' || on && b.money ? 'loot' : on && b.stock ? 'gath' : '', m = S.mark, kind = m && (m.run === run || !run && !game.activeAction) ? m.run : ''      // only what comes in while the step goes on; what comes in once something else runs belongs to the stock. A step that has run out (nothing is active any more, for example after hours offline) counts to its end
+    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', m = S.mark, what = G.doing(), still = m && what && m.what === what      // still: the same action as at the last look
+    const run = S.note === 'a_earn' || S.note === 'a_slot' || on && b.money ? 'loot' : on ? b.stock ? 'gath' : '' : still ? m.run : ''      // a new plan can already show the next step while the action of the old one still goes on
+    const kind = m && (m.run === run || still || !run && !game.activeAction) ? m.run : ''      // only what comes in while the step goes on; what comes in once something else runs belongs to the stock. A step that has run out (nothing is active any more, for example after hours offline) counts to its end
     if (m) for (const id of new Set([...st.keys(), ...Object.keys(m.st)])) {
       if (id.startsWith('kills:')) continue
       let d = (st.get(id) || 0) - (m.st[id] || 0); if (d > 0 && kind && !(kind === 'loot' && G.grown(id) && !G.makes(b, id))) S[kind][id] = (S[kind][id] || 0) + d
       if (d < 0 && kind) for (const l of [S.gath, S.loot]) if (l[id]) { const q = Math.min(l[id], -d); l[id] -= q; d += q }
     }
-    S.mark = { run, st: Object.fromEntries(st) }; for (const l of [S.loot, S.gath]) for (const id in l) { const q = Math.min(l[id], (st.get(id) || 0) - (l === S.gath && S.loot[id] || 0));      // other steps use up the stock first, then what was gathered, the goods last
+    S.mark = { run, what, st: Object.fromEntries(st) }; for (const l of [S.loot, S.gath]) for (const id in l) { const q = Math.min(l[id], (st.get(id) || 0) - (l === S.gath && S.loot[id] || 0));      // other steps use up the stock first, then what was gathered, the goods last
       if (q > 0) l[id] = q; else delete l[id] }
   }
   let last = 0

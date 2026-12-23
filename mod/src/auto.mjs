@@ -5,7 +5,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const bank = () => game.bank, pl = () => game.combat.player, qty = (i) => (i ? bank().getQty(i) : 0), on = () => S.auto && !!S.plan
   /* a fight that the mod has started stays protected until it is over, also after a pause or when the plan is taken away in the middle of it */
   let ours = false; const safely = () => { if (on()) return true; if (ours && game.activeAction !== game.combat && game.activeAction !== game.thieving) ours = false; return ours }
-  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, cleared = -1, pile = 0, full = 0
+  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, want = null, cleared = -1, pile = 0, full = 0
   const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
   const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; settings(null); changed() }
   /* settings of the game that a block counts on: go on with a full bank (what the plan still needs has its slot, unless the plan was made as if there were enough), combination runes, perfect food, thieving that goes on after a stun. S.prefs keeps what the player had, for the end */
@@ -218,6 +218,20 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const w = game.woodcutting, a = w.actions.getObjectByID('melvorD:Normal'); if (!a) return false; if (!(game.activeAction === w && w.activeTrees.has(a))) { if (!free()) return false; for (const t of [...w.activeTrees]) w.selectTree(t); w.selectTree(a) } S.note = 'a_earn'; return true
   }
 
+  /* The planner counts in mean values: what is kept by chance can leave less than one action takes, although the plan is right. Then that little is gathered first. Returns the item that is missing, and how many of it one action takes */
+  function lacking(b) {
+    if (b.kind === 'combat' || b.k !== 'do' || !b.act) return null; const s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill), a = G.action(b.skill, b.act, b.kind); if (!s || !a || !s.getRecipeCosts) return null
+    try { const l = (s.getCurrentRecipeCosts && s.selectedRecipe === a ? s.getCurrentRecipeCosts() : s.getRecipeCosts(a)).getItemQuantityArray().find((z) => qty(z.item) < z.quantity); return l ? { item: l.item, n: l.quantity } : null } catch { return null }
+  }
+  function bring() {
+    const i = want.item; if (qty(i) >= want.n || !room() && !bank().hasItem(i)) return false; const of = (s) => s && s.isUnlocked !== false && s.actions.find((a) => a.product === i && a.level <= s.level && (!a.requirements || game.checkRequirements(a.requirements)))
+    const w = game.woodcutting, m = game.mining, f = game.fishing, t = of(w), r = of(m), q = of(f); S.note = 'a_bring'
+    if (t) { if (game.activeAction !== w || !w.activeTrees.has(t)) { if (!free()) return false; for (const x of [...w.activeTrees]) w.selectTree(x); w.selectTree(t) } return true }
+    if (r && m.canMineOre(r)) { if (game.activeAction !== m || m.selectedRock !== r) { if (r.isRespawning) return true; if (!free()) return false; m.onRockClick(r) } return true }
+    if (q) { const x = f.areas.find((y) => y.fish.includes(q)); if (!x || x.requiredItem && !pl().equipment.checkForItem(x.requiredItem)) return false; if (game.activeAction !== f || f.activeFish !== q) { if (!free()) return false; f.onAreaFishSelection(x, q); f.onAreaStartButtonClick(x) } return true }
+    return false
+  }
+
   /* GP that need no place in the bank: the victim of Thieving with the most GP that cannot kill within the next two hits, or cost the hitpoints a fight needs next. With too few hitpoints for all of them there is wood to cut meanwhile */
   function steal() {
     const t = game.thieving, p = pl(), hit = (n) => Math.floor(n.maxHit * numberMultiplier); if (!t) return false
@@ -241,7 +255,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       case 'melvorD:Cooking': s.onRecipeSelectionClick(a); s.onActiveCookButtonClick(a.category); beside(b); break
       case 'melvorD:Thieving': { food(b); thief(b); const r = s.areas.find((x) => x.npcs.includes(a)); if (!r) return false; s.startThieving(r, a); break }
       case 'melvorD:Astrology': s.studyConstellationOnClick(a); break
-      default: if (b.kind === 'altmagic') { s.selectSpellOnClick(a); const m = (b.inp || []).map(G.item), t = game.smithing.actions.find((r) => r.product.id === b.product && r.category.id === 'melvorD:Bars'); if (t) s.selectBarOnClick(t); else { const list = s.getSpellItemSelection(a), i = m.find((x) => list.includes(x)); if (i) s.selectItemOnClick(i) } s.castButtonOnClick(); break }
+      default: if (b.kind === 'altmagic') { s.selectSpellOnClick(a); const t = game.smithing.actions.find((r) => r.product.id === b.product && r.category.id === 'melvorD:Bars'), i = G.target(b); if (t) s.selectBarOnClick(t); else if (i) s.selectItemOnClick(i); s.castButtonOnClick(); break }
         if (!s.selectRecipeOnClick) return false; s.selectRecipeOnClick(a)
         if (a.alternativeCosts && s.selectAltRecipeOnClick) { const k = a.alternativeCosts.findIndex((c) => c.itemCosts.every((z) => (b.inp || []).includes(z.item.id))); if (k >= 0) s.selectAltRecipeOnClick(k) }
         if (a.nonShardItemCosts && a.nonShardItemCosts.length > 1) { const k = a.nonShardItemCosts.findIndex((i) => (b.inp || []).includes(i.id)); if (k >= 0) s.selectNonShardCostOnClick(k) }
@@ -413,20 +427,21 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function tick() {
     if (!on() || loadingOfflineProgress || game.isGolbinRaid || Date.now() < wait) return; const p = S.plan, b = p.blocks[p.ptr]; if (!b) { if (p.masteries) for (const s in p.masteries) pool({ skill: s }); if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return }      // all that is left is paid from the mastery pool
     if (S.state === 'work' && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
-    const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0; settings(b) } S.note = ''
+    const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0; want = null; settings(b) } S.note = ''
     if (Date.now() - slow > 10000) { slow = Date.now(); if (b.money) for (const [i, q] of spare()) sell(i, q); if (!room()) { S.note = 'a_full'; if (Date.now() - full > 600000) { full = Date.now(); recalc(); return } } open() }      // a full bank: the plan gets the chance to buy slots for what it needs
     if (b.dungeon) { const n = G.clears(b.dungeon); if (n !== cleared) { cleared = n; fled = 0; wentOut = 0 } }
     if (fled > 2) { fled = 0; if (wentOut++) return pause('a_danger'); recalc(); return }
     if (earn) { if (bridge()) return; earn = 0 }
+    if (want) { if (bring()) return; want = null }
     if (lost(b) && !room()) { const p = purchase(G.SLOT); earn = p ? gpOf(p, 1) : 0; if (earn && bridge()) { S.note = 'a_slot'; return } earn = 0; if (free()) S.note = 'a_full'; return }      // a slot is earned first
     if (b.k === 'buy') { if (!shop(b)) { earn = short(b); return failed(b) } fails = 0; return }
     if (b.dungeon === G.EVENT) { const r = event(b); if (r === false) failed(b); else if (r) fails = 0; return } if (b.kind === 'combat' && game.combat.isEventActive) return pause('a_event')      // the game allows no other fight as long as the event is on
     const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
     if ((out(b) || part < 0.98 && dips(b)) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
     if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }
-    const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else { earn = short(b); failed(b) }
+    const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else { earn = short(b); want = earn ? null : lacking(b); if (want && bring()) return; failed(b) }
   }
-  function failed(b) { fails++; if (fails === 4 || fails === 12) recalc(); if (fails > 20) pause('a_stuck', { b }) }
+  function failed(b) { fails++; if (fails === 4 || fails === 12) recalc(); if (fails > 20) { const m = b.k === 'do' && lacking(b); pause(m ? 'a_lack' : 'a_stuck', m ? { b, item: m.item.id, n: m.n } : { b }) } }
   return {
     tick() { try { tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) pause('a_error', { e: String(e.message || e) }) } },
     set(v) { if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,

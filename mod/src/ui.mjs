@@ -122,7 +122,7 @@ export function createUI({ S, G, X, act, showBar }) {
   }
 
   /* ---- working on its own */
-  const autoText = () => S.why ? t(S.why.why, { x: S.why.x.b ? label(S.why.x.b, G.look(S.why.x.b)) : S.why.x.e || '' }) : S.auto ? S.note ? t(S.note) : t('a_on') : t('a_off')
+  const autoText = () => S.why ? t(S.why.why, { x: S.why.x.b ? label(S.why.x.b, G.look(S.why.x.b)) : S.why.x.e || '', n: S.why.x.n, i: S.why.x.item && G.item(S.why.x.item) ? G.item(S.why.x.item).name : '' }) : S.auto ? S.note ? t(S.note) : t('a_on') : t('a_off')
   const autoBtn = () => btn(S.auto ? t('a_pause') : t('a_start'), S.auto ? 'btn-warning' : 'btn-success', (e) => { e.stopPropagation(); act.auto() })
   function autoRow() { live.auto = h('span', S.why ? 'gp-warn' : 'gp-dim'); live.auto.textContent = autoText(); return h('div', 'gp-auto', autoBtn(), live.auto) }
 
