@@ -1,0 +1,39 @@
+0 2026-12-23T16:17:17 machine 9
+   pot {"name":"melvorF:Mystic_Lore+melvorF:Augury|melvorF:Famished_Potion_III","pr":[10,22],"pot":46,"task":0,"fam":[],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"magicAccuracyRating":25,"magicEvasion":10,"magicMaxHit":15,"autoEatEfficiency":15,"foodPreservationChance":15,"flat_":[["magicAccuracyRating",25],["magicEvasion",10],["magicMaxHit",15],["autoEatEfficiency",15],["foodPreservationChance",15]]},"em":{},"ratio":3,"reqs":[[0,21,5902831]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[]}
+   mods flatMaxHitpoints 1/-3, flatHPRegen 1/0, hitpointRegeneration 50/0 
+melvorD:Tentacle:Defensive L 90  min 19.0/18.0 | Red_Wizard_Boots,Poison_Virulence_Ring,Natures_Wrath_Staff,Undead_Enhancement_1_Augmented,Gods_Enhancement_Superior | melvorF:Mystic_Lore+melvorF:Augury|melvorF:Famished_Potion_III | 0 18
+AVG magic ranged ratio 0.991 tri 1.1 redf 0.85 red 0.034 E undefined combat:melvorD:Skeleton:Magic
+RUNE melvorD:Skeleton:Magic melvorD:Body_Rune 439 376 melvorF:Burst_of_Strength+melvorF:Sharp_Eye|melvorF:Magic_Assistance_Potion_I#curse=BlindingI [[492,1],[499,1],[498,1]] cast [null,[[499,2],[502,1]]] kills 305 311 natt 0 iv 3000 Leather_Body,Fire_Cape,Green_Party_Hat,Warlock_Amulet,Staff_of_Air,Book_Of_Scholars,Magic_Enhancement_Superior
+   pot {"name":"melvorF:Burst_of_Strength+melvorF:Sharp_Eye|melvorF:Magic_Assistance_Potion_I#curse=BlindingI","pr":[1,3],"pot":16,"task":0,"fam":[],"aur":-1,"cur":0,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeMaxHit":5,"rangedAccuracyRating":10,"rangedEvasion":10,"magicAccuracyRating":4,"magicEvasion":4,"ign":1,"ignore:BurnDOT":10,"ignore:Frostburn":10,"flat_":[["meleeMaxHit",5],["rangedAccuracyRating",10],["rangedEvasion",10],["magicAccuracyRating",4],["magicEvasion",4],["ign",1],["ignore:BurnDOT",10],["ignore:Frostburn",10]]},"em":{},"ratio":0.6666666666666666,"reqs":[[0,21,1154],[0,8,1154]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":{"accuracyRating":-5},"casts":[null,{"id":"BlindingI","level":10,"runes":[[499,2],[502,1]],"mods":[["accuracyRating",-5]]},null],"items":[499,502]}
+   mods evasion 0/8 agi:melvorF:RopeClimb,agi:melvorF:RopeJump,agi:melvorF:PipeClimb,agi:melvorF:CoalStones,agi:melvorF:CliffClimb,agi:melvorF:LakeSwim
+melvorD:Skeleton:Magic L 15  ev 2516.0/2607.0 | Leather_Body,Fire_Cape,Green_Party_Hat,Warlock_Amulet,Staff_of_Air,Magic_Enhancement_Superior | melvorF:Burst_of_Strength+melvorF:Sharp_Eye|melvorF:Magic_Assistance_Potion_I#curse=BlindingI | 6 20
+AVG ranged melee ratio 0.992 tri 1.1 redf 0.95 red 0 E undefined combat:melvorF:Paladin:Accurate
+AVG melee melee ratio 0.999 tri 1 redf 1 red 0.01 E undefined combat:melvorD:HillGiant:Stab
+   USE melvorD:MithrilKnight:Rapid  food 1311/791 #fam=Witch+Unicorn iv 2200 kills 373.4 regen 2134 in 3007 att 796.7265657863315 802.2 hit 0.17459165154264972 0.16554475193218648 avg 22.643072289156624 L {"Attack":68,"Strength":81,"Defence":73,"Hitpoints":42,"Ranged":48,"Magic":76,"Prayer":77,"Slayer":62}
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.1 % max 1.1 % 
+minHit      12 mean    0.5 % max 5.6 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.3 % 
+evasion     12 mean   -0.3 % max 3.5 % 
+enemyAtt    12 mean   -0.3 % max 5.6 % 
+enemyHit    12 mean    3.1 % max 34.7 % 
+hit         12 mean    0.0 % max 0.5 % 
+kills       12 mean   -0.0 % max 1.9 % 
+gp          12 mean   -0.4 % max 1.3 % 
+xp          12 mean   -0.5 % max 2.0 % 
+hpxp        12 mean   -0.5 % max 2.0 % 
+prayxp       7 mean   -0.7 % max 2.0 % 
+marks       57 mean   -1.9 % max 7.1 % 
+pp           7 mean   -1.2 % max 10.1 % 
+use Prayer_Scroll    2 mean   -1.7 % max 3.4 % 
+runes       24 mean    1.0 % max 16.9 % 
+resist       9 mean   15.6 % max 70.0 % only model: 1
+summxp       6 mean   -0.7 % max 2.1 % 
+tablets      6 mean   -0.2 % max 1.4 % 
+use Wizards_Scroll    1 mean   -0.4 % max 0.4 % 
+potion       4 mean    0.1 % max 1.2 % 
+kills pair    2 mean    1.0 % max 1.2 % 
+ammo         3 mean   -0.3 % max 0.8 % 
+food         4 mean    8.3 % max 65.8 % 
+use Whetstone    2 mean   -0.2 % max 0.2 % 
