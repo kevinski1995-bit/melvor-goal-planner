@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:39",
+ "time": "2026-12-23T23:44",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.5,
+ "load": 4.7,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "23:16:29 all90      943.09 -> 943.09 h, 149 s | 413.70 to 653.60 h: 943.09 -> 943.09 h, free 142.05, program 142.01, 0 of 0 exchanges",
-  "23:16:33 hp80       106.88 -> 106.88 h, 4 s | 52.53 to 106.88 h: 106.88 -> 106.88 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "23:18:13 all60      142.18 -> 142.18 h, 99 s | 41.47 to 101.47 h: 142.18 -> 142.18 h, free 39.74, program 39.43, 0 of 7 exchanges",
   "23:27:13 all99m_over 6051.25 -> 6043.96 h, 540 s | 2565.46 to 5629.93 h: 6051.25 -> 6051.25 h, free 2662.14, program 2612.85, 0 of 2 exchanges",
   "23:27:17 pray99     291.18 -> 291.18 h, 3 s | 53.59 to 185.32 h: 291.18 -> 291.18 h, free 0.68, program 0.00, 0 of 0 exchanges",
-  "23:32:23 all90      940.72 -> 940.64 h, 306 s | 402.09 to 539.27 h: 940.72 -> 940.72 h, free 125.62, program 124.67, 0 of 7 exchanges"
+  "23:32:23 all90      940.72 -> 940.64 h, 306 s | 402.09 to 539.27 h: 940.72 -> 940.72 h, free 125.62, program 124.67, 0 of 7 exchanges",
+  "23:39:25 all99      1611.12 -> 1606.41 h, 422 s | 440.11 to 1486.95 h: 1611.12 -> 1611.12 h, free 610.54, program 594.65, 0 of 7 exchanges",
+  "23:39:38 smith99    177.64 -> 177.64 h, 12 s | 1.61 to 61.61 h: 177.64 -> 177.64 h, free 113.21, program 113.03, 0 of 0 exchanges",
+  "23:43:00 all99      1606.41 -> 1606.34 h, 202 s | 194.66 to 465.65 h: 1606.41 -> 1606.41 h, free 269.41, program 266.87, 0 of 7 exchanges"
  ],
  "plans": [
-  "23:37:51 astro70    13.374 -> 13.374 h 7 blocks 6890 near 13.4",
-  "23:38:17 astro80    30.429 -> 30.429 h 8 blocks 5506",
-  "23:38:47 all80      558.840 -> 558.507 h 659 blocks 1566 | stretch 0.27/421 later 0.05/62 looks 0.02/75 trim 0.00/3 hoist 0.00/76 kitchen 0.00/7 invest 0.00/156 forgo 0.00/8 guards 0.00/3 coins 0.00/0"
+  "23:42:50 summ30     3.482 -> 3.482 h 38 blocks 2300 fish40@0.7 3.6",
+  "23:43:11 summ40     6.111 -> 6.111 h 47 blocks 816",
+  "23:43:39 summ50     11.744 -> 11.744 h 41 blocks 258"
  ]
 }
