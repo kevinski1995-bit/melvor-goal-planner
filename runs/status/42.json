@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:35",
+ "time": "2026-12-23T21:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.8,
+ "load": 5.4,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "21:23:17 all99      1638.46 -> 1638.26 h, 212 s | 1069.76 to 1305.25 h: 1638.46 -> 1638.46 h, free 104.39, program 104.33, 0 of 0 exchanges",
-  "21:25:38 all80      572.80 -> 572.80 h, 140 s | 153.40 to 335.32 h: 572.80 -> 572.80 h, free 140.61, program 139.99, 0 of 7 exchanges",
-  "21:26:15 fire99m_over 799.76 -> 799.76 h, 37 s | 549.91 to 657.67 h: 799.76 -> 799.76 h, free 128.53, program 127.19, 0 of 7 exchanges",
   "21:30:44 all99m_over 6105.18 -> 6103.66 h, 268 s | 3341.28 to 4180.88 h: 6105.18 -> 6103.66 h, free 837.77, program 831.04, 3 of 14 exchanges",
   "21:32:33 all70      276.14 -> 276.14 h, 109 s | 22.92 to 101.98 h: 276.14 -> 276.14 h, free 69.70, program 68.21, 0 of 7 exchanges",
-  "21:33:36 hp80       107.35 -> 107.35 h, 63 s | 11.14 to 71.14 h: 107.35 -> 107.35 h, free 3.15, program 3.12, 0 of 7 exchanges"
+  "21:33:36 hp80       107.35 -> 107.35 h, 63 s | 11.14 to 71.14 h: 107.35 -> 107.35 h, free 3.15, program 3.12, 0 of 7 exchanges",
+  "21:36:23 all99      1638.21 -> 1638.00 h, 166 s | 123.28 to 408.38 h: 1638.20 -> 1638.20 h, free 253.60, program 251.39, 0 of 7 exchanges",
+  "21:38:26 all60      142.82 -> 142.80 h, 122 s | 39.32 to 99.32 h: 142.80 -> 142.80 h, free 43.90, program 43.61, 0 of 7 exchanges",
+  "21:39:11 pray99     331.44 -> 331.44 h, 45 s | 5.23 to 99.31 h: 331.44 -> 331.44 h, free 35.22, program 34.78, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:26:54 mine70     9.629 -> 9.629 h 19 blocks 1975",
-  "21:27:34 mine80     18.873 -> 18.873 h 22 blocks 3879 near 19.0",
-  "21:28:03 mine90     37.158 -> 37.158 h 41 blocks 701"
+  "21:38:45 all80      572.803 -> 571.886 h 662 blocks 564 | stretch 0.91/195 later 0.00/40 looks 0.00/342 coins 0.00/81 invest 0.00/80 hoist 0.00/59 kitchen 0.00/4 guards 0.00/4 forgo 0.00/7",
+  "21:39:05 smith50    4.512 -> 4.512 h 14 blocks 2714",
+  "21:39:32 smith60    10.530 -> 10.503 h 20 blocks 1190"
  ]
 }
