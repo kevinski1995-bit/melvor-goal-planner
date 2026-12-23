@@ -1,4 +1,6 @@
 for(const s of game.skills.allObjects) s.setUnlock(true);
+// the raid is not simulated: its player has no equipment set, and a pet that is found would compute its stats
+if(game.golbinRaid) { game.golbinRaid.computeAllStats=()=>{}; if(game.golbinRaid.player) for(const k of ['computeAllStats','computePreConditionalStats']) game.golbinRaid.player[k]=()=>{}; }
 var __sim=function(cfg){
   const C=game.combat;
   const lv=cfg.levels||{};
