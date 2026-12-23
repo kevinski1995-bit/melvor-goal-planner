@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T14:16",
+ "time": "2026-12-23T14:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 6.5,
+ "load": 5.8,
+ "free": 7.6,
  "lp": true,
  "trade": [
-  "14:02:50 all99      1799.20 -> 1798.96 h, 187 s | 774.10 to 1223.95 h: 1799.20 -> 1799.20 h, free 348.36, program 348.09, 0 of 0 exchanges",
-  "14:06:23 all90      1013.31 -> 1013.15 h, 212 s | 0.00 to 126.64 h: 1013.31 -> 1013.31 h, free 99.26, program 97.06, 0 of 7 exchanges",
-  "14:07:04 summ90     133.32 -> 133.21 h, 41 s | 42.22 to 102.22 h: 133.32 -> 133.21 h, free 90.53, program 89.71, 1 of 10 exchanges",
   "14:08:48 all99      1798.96 -> 1798.96 h, 103 s | 184.60 to 506.48 h: 1798.96 -> 1798.96 h, free 303.99, program 303.80, 0 of 0 exchanges",
   "14:11:18 all80      583.60 -> 583.60 h, 149 s | 0.00 to 355.93 h: 583.60 -> 583.60 h, free 314.49, program 307.45, 0 of 7 exchanges",
-  "14:12:34 dung_Water_God_Dungeon 155.96 -> 155.96 h, 76 s | 14.80 to 74.80 h: 155.96 -> 155.96 h, free 52.55, program 50.26, 0 of 7 exchanges"
+  "14:12:34 dung_Water_God_Dungeon 155.96 -> 155.96 h, 76 s | 14.80 to 74.80 h: 155.96 -> 155.96 h, free 52.55, program 50.26, 0 of 7 exchanges",
+  "14:20:25 all99      1798.96 -> 1794.25 h, 471 s | 41.62 to 1251.83 h: 1798.96 -> 1798.96 h, free 1067.41, program 1024.75, 0 of 7 exchanges",
+  "14:25:19 all70      293.46 -> 293.04 h, 294 s | 90.07 to 237.30 h: 293.46 -> 293.46 h, free 108.21, program 107.69, 0 of 7 exchanges",
+  "14:25:44 str99      214.04 -> 214.04 h, 24 s | 14.87 to 79.69 h: 214.04 -> 214.04 h, free 3.99, program 4.01, 0 of 0 exchanges"
  ],
  "plans": [
-  "14:14:02 all80      583.599 -> 583.554 h 622 blocks 753",
-  "14:15:16 agi80      64.589 -> 64.589 h 81 blocks 505 agi90 64.8",
-  "14:16:28 agi90      126.606 -> 126.606 h 53 blocks 1066"
+  "14:25:20 astro90    71.012 -> 71.012 h 9 blocks 1612 astro99 71.0",
+  "14:25:57 summ20     2.089 -> 2.089 h 21 blocks 1396",
+  "14:26:27 summ30     3.458 -> 3.458 h 58 blocks 910"
  ]
 }
