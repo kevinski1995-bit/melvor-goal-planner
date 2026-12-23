@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:03",
+ "time": "2026-12-23T23:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6.2,
+ "load": 4.9,
+ "free": 6,
  "lp": true,
  "trade": [
-  "22:49:24 astro99m   510.59 -> 510.59 h, 8 s | 67.50 to 188.33 h: 510.59 -> 510.59 h, free 131.74, program 131.74, 0 of 0 exchanges",
-  "22:53:00 all99      1616.58 -> 1616.57 h, 216 s | 375.67 to 838.23 h: 1616.58 -> 1616.58 h, free 426.95, program 424.11, 0 of 7 exchanges",
   "22:59:05 all99m_over 6067.85 -> 6060.15 h, 364 s | 3498.02 to 4714.58 h: 6067.56 -> 6066.89 h, free 1227.62, program 1215.66, 2 of 14 exchanges",
   "22:59:12 herb99     84.05 -> 84.05 h, 7 s | 0.00 to 60.00 h: 84.05 -> 84.05 h, free 81.50, program 81.49, 0 of 0 exchanges",
   "23:01:48 all90      943.57 -> 943.57 h, 155 s | 222.40 to 420.74 h: 943.57 -> 943.57 h, free 181.34, program 179.84, 0 of 7 exchanges",
-  "23:03:07 all99      1616.51 -> 1616.26 h, 79 s | 134.86 to 442.94 h: 1616.51 -> 1616.51 h, free 300.63, program 300.47, 0 of 0 exchanges"
+  "23:03:07 all99      1616.51 -> 1616.26 h, 79 s | 134.86 to 442.94 h: 1616.51 -> 1616.51 h, free 300.63, program 300.47, 0 of 0 exchanges",
+  "23:04:42 agi99m_over 940.64 -> 940.64 h, 46 s | 113.22 to 593.43 h: 940.64 -> 940.64 h, free 19.39, program 19.13, 0 of 7 exchanges",
+  "23:06:32 all99      1614.68 -> 1614.68 h, 109 s | 289.73 to 564.78 h: 1614.68 -> 1614.68 h, free 207.41, program 206.90, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:59:30 all99      1724.574 -> 1624.691 h 1257 blocks 6158 | trim 51.84/746 stretch 41.04/2812 later 3.36/774 coins 1.43/717 hoist 1.17/985 looks 0.46/611 guards 0.31/255 forgo 0.26/152 kitchen 0.01/423 invest 0.00/626",
   "21:59:57 all99m     6983.255 -> 6609.158 h 2616 blocks 126 | shift 110.91/1450 rungs 79.33/1156 later 67.01/996 trim 53.36/748 coins 26.01/418 spread 12.29/719 stretch 10.71/238 hoist 8.92/494 rotate 7.52/460 invest 4.45",
-  "22:18:55 round 0: 17 goals, 300 s each"
+  "22:18:55 round 0: 17 goals, 300 s each",
+  "23:03:56 round 0: 17 goals, 300 s each"
  ]
 }
