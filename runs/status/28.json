@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:20",
+ "time": "2026-12-23T22:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 9.1,
+ "load": 4.6,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "22:03:38 all99      1625.48 -> 1625.48 h, 143 s | 106.87 to 538.57 h: 1625.48 -> 1625.48 h, free 383.29, program 382.19, 0 of 0 exchanges",
-  "22:05:23 def90      133.65 -> 133.65 h, 104 s | 0.00 to 60.00 h: 133.65 -> 133.65 h, free 9.45, program 8.96, 0 of 7 exchanges",
   "22:07:24 all70      275.85 -> 275.85 h, 121 s | 77.05 to 155.86 h: 275.85 -> 275.85 h, free 73.97, program 73.97, 0 of 0 exchanges",
   "22:11:06 all90      947.97 -> 947.97 h, 222 s | 242.45 to 505.77 h: 947.97 -> 947.97 h, free 226.98, program 227.65, 0 of 0 exchanges",
   "22:15:02 dung_Water_God_Dungeon 158.76 -> 158.76 h, 235 s | 0.00 to 60.00 h: 158.76 -> 158.76 h, free 54.00, program 49.47, 0 of 7 exchanges",
-  "22:19:36 all90      947.97 -> 947.97 h, 251 s | 5.01 to 209.78 h: 947.97 -> 947.97 h, free 187.92, program 187.04, 0 of 7 exchanges"
+  "22:19:36 all90      947.97 -> 947.97 h, 251 s | 5.01 to 209.78 h: 947.97 -> 947.97 h, free 187.92, program 187.04, 0 of 7 exchanges",
+  "22:20:31 mine99m_over 457.30 -> 457.30 h, 54 s | 15.83 to 154.17 h: 457.30 -> 457.30 h, free 169.26, program 167.99, 0 of 7 exchanges",
+  "22:23:39 all80      569.74 -> 569.61 h, 187 s | 71.75 to 241.64 h: 569.74 -> 569.61 h, free 117.45, program 116.77, 1 of 8 exchanges"
  ],
  "plans": [
-  "22:18:53 fire90     69.502 -> 69.488 h 112 blocks 944 agi90@0.8 69.5 | stretch 0.01/74 hoist 0.00/7 guards 0.00/0 looks 0.00/0 kitchen 0.00/0 trim 0.00/0 later 0.00/2 invest 0.00/47 forgo 0.00/5 coins 0.00/2",
-  "22:19:21 fletch50   4.672 -> 4.672 h 42 blocks 931",
-  "22:20:01 fletch60   9.522 -> 9.522 h 41 blocks 1391 near 10.1"
+  "22:20:01 fletch60   9.522 -> 9.522 h 41 blocks 1391 near 10.1",
+  "22:20:28 fletch70   20.672 -> 20.672 h 49 blocks 1120",
+  "22:21:12 fletch80   46.236 -> 46.236 h 47 blocks 697 wc60@11.3 48.6"
  ]
 }
