@@ -88,7 +88,7 @@ export async function setup(ctx) {
   function met() { if (!S.goals.length) return false; const st = G.stock(); return G.plain(S.goals).every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
   function tally() {
-    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', run = S.note === 'a_earn' || S.note === 'a_slot' || on && b.money ? 'loot' : on && b.stock ? 'gath' : '', m = S.mark, kind = m && m.run === run ? run : ''      // only what comes in while the step goes on; the moment it ends belongs to the stock
+    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', run = S.note === 'a_earn' || S.note === 'a_slot' || on && b.money ? 'loot' : on && b.stock ? 'gath' : '', m = S.mark, kind = m && (m.run === run || !run && !game.activeAction) ? m.run : ''      // only what comes in while the step goes on; what comes in once something else runs belongs to the stock. A step that has run out (nothing is active any more, for example after hours offline) counts to its end
     if (m) for (const id of new Set([...st.keys(), ...Object.keys(m.st)])) {
       if (id.startsWith('kills:')) continue
       let d = (st.get(id) || 0) - (m.st[id] || 0); if (d > 0 && kind && !(kind === 'loot' && G.grown(id))) S[kind][id] = (S[kind][id] || 0) + d

@@ -187,7 +187,7 @@ export function parts(k, st = stock()) {
   const casual = game.township.casualTasks.currentCasualTasks.includes(k)
   return k.goals.allGoals.map((o) => {
     const need = o.quantity; if (o.item) { const have = game.bank.getQty(o.item); return { kind: 'item', id: o.item.id, obj: o.item, have, need, all: need + Math.max(0, (st.get(o.item.id) || 0) - have), can: meta.items.includes(o.item.id) } }
-    if (o.monster) { const n = kills(o.monster.id), own = casual || !!o.items, have = own ? o.progress : n; return { kind: 'kills', id: o.monster.id, obj: o.monster, have, need, all: own ? n + Math.max(0, need - have) : need, can: !o.items && meta.monsters.includes(o.monster.id), items: o.items } }
+    if (o.monster) { const n = kills(o.monster.id), own = casual || !!o.items, have = own ? o.progress : n; return { kind: 'kills', id: o.monster.id, obj: o.monster, have, need, all: own ? n + Math.max(0, need - have) : need, can: !o.items && meta.fights.includes(o.monster.id), items: o.items } }
     if (o.skill) { const have = casual ? o.progress : o.skill.xp, s = meta.skills.indexOf(o.skill.id); return { kind: 'xp', id: o.skill.id, obj: o.skill, have, need, all: casual ? o.skill.xp + Math.max(0, need - have) : need, can: s >= 0 && meta.levels[s] > 1 } }
     return { kind: 'other', id: '', obj: k, have: o.checkIfMet() ? 1 : 0, need: 1, all: 1, can: false }
   })
