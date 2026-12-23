@@ -68,7 +68,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     collect(); if (b.slots) { const p = purchase(G.SLOT), n = b.slots - G.slots(); if (!p) return false; raise(gpOf(p, n), b); return buy(p, n) > 0 }
     if (b.raze !== undefined) { const a = game.agility; if (a.isActive && !a.stop()) return false; a.destroyObstacle(b.raze); return true }
     if (b.own) return b.own.filter((k) => !G.owned(k)).every((k) => own(k, b))
-    if (b.item === CLUE) return clue(); const i = G.item(b.item), up = G.bought(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
+    if (b.item === CLUE) return clue(); const i = G.item(b.item), up = G.bought(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.item.startsWith('pack:')) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + got; if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
     if (b.charges) { const p = game.shop.purchases.find((p) => p.contains.itemCharges && p.contains.itemCharges.item === i); if (!p) return false; const n = Math.max(1, Math.round(b.qty / p.contains.itemCharges.quantity)); raise(gpOf(p, n), b); return buy(p, n) > 0 }
     const miss = Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6), p = seller(i); if (miss <= 0) return true
     if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); raise(gpOf(p, n), b); return buy(p, n) > 0 }
@@ -320,7 +320,10 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
 
   /* ---- staying alive: eats when the next hit could kill, leaves the fight without food */
   function threat() {
-    if (game.activeAction === game.combat) { const e = game.combat.enemy; if (e.hitpoints <= 0) return 0; let m = e.stats.maxHit * (1 - Math.min(95, pl().stats.getResistance(e.damageType)) / 100); for (const a of e.availableAttacks) try { m = Math.max(m, e.getAttackMaxDamage(a.attack)) } catch { /* attack without damage */ } return m }
+    if (game.activeAction === game.combat) {      // the attack that comes next is known from the moment its timer starts (guard is asked again then). A tenth of the hitpoints is for damage over time
+      const e = game.combat.enemy, p = pl(); if (e.hitpoints <= 0) return 0; const least = p.stats.maxHitpoints * 0.1; if (e.nextAction === 'Nothing') return least
+      const plain = e.stats.maxHit * (1 - Math.min(95, p.stats.getResistance(e.damageType)) / 100); if (!e.nextAttack || e.nextAttack === game.normalAttack) return Math.max(least, plain); try { return Math.max(least, e.getAttackMaxDamage(e.nextAttack)) } catch { return Math.max(least, plain) }
+    }
     const t = game.thieving; return t && game.activeAction === t && t.currentNPC ? Math.floor(t.currentNPC.maxHit * numberMultiplier) : 0
   }
   function guard() {
@@ -330,6 +333,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (p.hitpoints <= m) flee = true
   }
   ctx.patch(Player, 'damage').after(() => { try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
+  ctx.patch(Character, 'queueNextAction').after(function () { if (this === game.combat.enemy) try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
   const safe = (C, who) => ctx.patch(C, 'activeTick').replace(function (o, ...a) {
     if (on()) { if (who === 'combat' && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
   })

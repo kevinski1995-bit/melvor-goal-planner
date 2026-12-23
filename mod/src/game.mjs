@@ -70,7 +70,7 @@ export function stock() {
   m.set('currency:SlayerCoins', game.slayerCoins.amount)
   for (const o of runs()) { const n = clears(o.id); if (n) m.set('cleared:' + o.id, n) }
   for (const id of meta.items) {
-    const p = bought(id); if (p && game.shop.getPurchaseCount(p) > 0) m.set(id, id.startsWith('pack:') ? game.shop.getPurchaseCount(p) : 1)
+    if (id.startsWith('pack:')) { if (S.packs && S.packs[id]) m.set(id, S.packs[id]); continue } const p = bought(id); if (p && game.shop.getPurchaseCount(p) > 0) m.set(id, 1)      // the game does not count purchases that only bring items: the book of the mod does
     if (id.startsWith('pet:')) { const x = pet(id); if (x && game.petManager.isPetUnlocked(x)) m.set(id, 1) }
   }
   for (const [, z] of game.cooking.stockpileItems) add(z.item, z.quantity)      // cooked on the side, not collected yet
