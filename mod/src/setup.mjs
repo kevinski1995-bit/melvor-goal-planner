@@ -91,7 +91,7 @@ export async function setup(ctx) {
     const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', run = S.note === 'a_earn' || S.note === 'a_slot' || on && b.money ? 'loot' : on && b.stock ? 'gath' : '', m = S.mark, kind = m && (m.run === run || !run && !game.activeAction) ? m.run : ''      // only what comes in while the step goes on; what comes in once something else runs belongs to the stock. A step that has run out (nothing is active any more, for example after hours offline) counts to its end
     if (m) for (const id of new Set([...st.keys(), ...Object.keys(m.st)])) {
       if (id.startsWith('kills:')) continue
-      let d = (st.get(id) || 0) - (m.st[id] || 0); if (d > 0 && kind && !(kind === 'loot' && G.grown(id))) S[kind][id] = (S[kind][id] || 0) + d
+      let d = (st.get(id) || 0) - (m.st[id] || 0); if (d > 0 && kind && !(kind === 'loot' && G.grown(id) && !G.makes(b, id))) S[kind][id] = (S[kind][id] || 0) + d
       if (d < 0 && kind) for (const l of [S.gath, S.loot]) if (l[id]) { const q = Math.min(l[id], -d); l[id] -= q; d += q }
     }
     S.mark = { run, st: Object.fromEntries(st) }; for (const l of [S.loot, S.gath]) for (const id in l) { const q = Math.min(l[id], (st.get(id) || 0) - (l === S.gath && S.loot[id] || 0));      // other steps use up the stock first, then what was gathered, the goods last
