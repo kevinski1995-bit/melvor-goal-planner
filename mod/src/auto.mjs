@@ -102,9 +102,10 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       const want = Math.max(Math.ceil(per * 5), Math.ceil(all * (1 - part)) - have), n = Math.ceil(want / p.contains.items[0].quantity); raise(gpOf(p, n), b); buy(p, n)
     }
   }
+  const LOW = 5      // with fewer free slots than this, things without any use go and slots are bought with GP that the plan leaves over
   function room() {
-    const b = bank(), free = () => b.maximumSlots - b.occupiedSlots; if (free() > 1) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() > 1) return true }
-    if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
+    const b = bank(), free = () => b.maximumSlots - b.occupiedSlots, now = S.plan && S.plan.blocks[S.plan.ptr]; if (free() >= LOW) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() >= LOW) return true }
+    if (!(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0); if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
   }
   /* plain weapons and armour without any bonus go once a piece is there and can be worn that beats them in everything: the planner does not count them in the bank any more */
   function outdone(free) {
@@ -116,8 +117,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* slots that the plan has not counted: n of them and SPARE more, those only with GP that the plan does not spend before its next step for GP (it has its own spare slots in the steps for slots) */
   const SPARE = 10
   function slots(n) {
-    const p = purchase(G.SLOT); if (!p) return; let left = game.gp.amount; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { if (b.money) break; if (b.k === 'buy') left -= b.gp || 0 } for (const g of S.goals) if (g.t === 'gp') left -= g.qty
-    let q = n + SPARE; while (q > n && gpOf(p, q) > left) q--; buy(p, q)
+    const p = purchase(G.SLOT); if (!p) return; let left = game.gp.amount; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { if (b.money || b.cond && b.cond.t === 'gp') break; if (b.k === 'buy') left -= b.gp || 0 } for (const g of S.goals) if (g.t === 'gp') left -= g.qty
+    let q = n + SPARE; while (q > n && gpOf(p, q) > left) q--; if (q > 0) buy(p, q)
   }
   /* the plan counts single pieces of equipment as worn and up to three kinds of food as carried: with a full bank they go to places that are empty */
   function stow() {
