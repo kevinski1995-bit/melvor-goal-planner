@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:31",
+ "time": "2026-12-23T22:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.9,
+ "load": 4.9,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "22:05:44 all90      947.97 -> 947.97 h, 93 s | 90.06 to 317.15 h: 947.97 -> 947.97 h, free 168.96, program 168.81, 0 of 0 exchanges",
-  "22:09:40 all99      1625.08 -> 1625.08 h, 236 s | 324.75 to 654.45 h: 1625.08 -> 1625.08 h, free 300.15, program 297.90, 0 of 7 exchanges",
-  "22:13:15 dung_Impending_Darkness 3284.06 -> 3284.06 h, 215 s | 93.88 to 495.43 h: 3284.06 -> 3284.06 h, free 398.43, program 393.04, 0 of 7 exchanges",
   "22:21:24 all99      1625.08 -> 1625.08 h, 295 s | 663.74 to 1135.57 h: 1625.08 -> 1625.08 h, free 403.37, program 395.05, 0 of 7 exchanges",
   "22:29:08 all90      947.97 -> 945.87 h, 463 s | 0.00 to 649.27 h: 947.97 -> 947.97 h, free 502.15, program 500.35, 0 of 6 exchanges",
-  "22:30:26 dung_Infernal_Stronghold 150.08 -> 150.08 h, 77 s | 21.73 to 81.73 h: 150.08 -> 150.08 h, free 36.15, program 36.03, 0 of 7 exchanges"
+  "22:30:26 dung_Infernal_Stronghold 150.08 -> 150.08 h, 77 s | 21.73 to 81.73 h: 150.08 -> 150.08 h, free 36.15, program 36.03, 0 of 7 exchanges",
+  "22:31:59 all80      566.84 -> 566.84 h, 93 s | 126.76 to 250.19 h: 566.84 -> 566.84 h, free 109.03, program 108.91, 0 of 0 exchanges",
+  "22:35:38 all99      1619.59 -> 1619.59 h, 218 s | 23.08 to 975.53 h: 1619.59 -> 1619.59 h, free 828.22, program 825.75, 0 of 0 exchanges",
+  "22:35:53 fletch90   95.37 -> 95.37 h, 14 s | 6.04 to 66.04 h: 95.37 -> 95.37 h, free 67.40, program 67.40, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:21:12 fletch50   4.672 -> 4.672 h 42 blocks 1653",
-  "22:21:52 fletch60   9.522 -> 9.522 h 41 blocks 2347 near 10.1",
-  "22:22:19 fletch70   20.672 -> 20.672 h 49 blocks 1216"
+  "22:35:40 craft40    2.033 -> 2.033 h 16 blocks 2831 near 2.0",
+  "22:36:06 craft50    4.498 -> 4.498 h 17 blocks 1258",
+  "22:36:07 all90      947.965 -> 945.040 h 951 blocks 437 | trim 1.86/17 stretch 0.61/236 forgo 0.20/27 looks 0.18/151 later 0.07/58 invest 0.00/152 kitchen 0.00/23 guards 0.00/8 hoist 0.00/136 coins 0.00/0"
  ]
 }
