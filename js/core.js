@@ -103,7 +103,7 @@ class Core {
       if (s >= 0 && (k <= 1 + 1e-6 || this.stack[i])) { const d = Math.min(q, this.holds[s] * (s === this.meals ? 1 : sets) - W[s]); if (d > 0) { W[s] += d; n -= d } }
     } return n
   }
-  slots(st) { return 20 + st.bank + (this.tokenI >= 0 ? Math.floor(st.items[this.tokenI] + 1e-6) : 0) + (this.giver >= 0 && st.own[this.giver] ? 10 : 0) }
+  slots(st) { return 20 + (this.lease || 0) + st.bank + (this.tokenI >= 0 ? Math.floor(st.items[this.tokenI] + 1e-6) : 0) + (this.giver >= 0 && st.own[this.giver] ? 10 : 0) }
   root() {
     const z = n => dbls(null, n), s = { bank: 0, xp: z(this.nS), mxp: z(this.nM), pool: z(this.nS), items: z(this.nI), marks: z(this.nF), own: new Uint8Array(this.nB), bt: new Uint8Array(this.nB), free: z(this.nI), hold: z(this.nI), gp: 0, log: [] }
     for (const [k, x] of this.T.root.xp) s.xp[k] = x; return s
