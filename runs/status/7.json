@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:02",
+ "time": "2026-12-23T20:07",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 6.5,
+ "load": 4.6,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "19:33:38 all99m_over 6291.43 -> 6279.82 h, 486 s | 3891.99 to 5889.83 h: 6291.43 -> 6291.43 h, free 1828.02, program 1673.31, 0 of 6 exchanges",
-  "19:34:28 smith99    216.23 -> 216.23 h, 49 s | 17.74 to 83.80 h: 216.23 -> 216.23 h, free 115.97, program 115.50, 0 of 7 exchanges",
   "19:42:11 all99m     7014.54 -> 7014.54 h, 462 s | 0.00 to 1126.76 h: 7014.54 -> 7014.54 h, free 1078.02, program 1074.78, 0 of 7 exchanges",
   "19:51:22 all99m_over 6264.69 -> 6262.56 h, 517 s | 2972.67 to 4276.99 h: 6262.56 -> 6262.56 h, free 1130.60, program 1108.68, 0 of 7 exchanges",
   "19:51:26 pray99     343.12 -> 343.12 h, 4 s | 229.58 to 289.58 h: 343.12 -> 343.12 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "19:58:20 all90      965.27 -> 963.17 h, 413 s | 0.00 to 534.57 h: 965.27 -> 965.27 h, free 467.71, program 465.77, 0 of 7 exchanges"
+  "19:58:20 all90      965.27 -> 963.17 h, 413 s | 0.00 to 534.57 h: 965.27 -> 965.27 h, free 467.71, program 465.77, 0 of 7 exchanges",
+  "20:03:59 all99      1709.09 -> 1705.31 h, 338 s | 391.05 to 887.01 h: 1709.09 -> 1709.09 h, free 461.32, program 459.37, 0 of 7 exchanges",
+  "20:04:52 smith99    216.23 -> 216.23 h, 53 s | 6.40 to 66.40 h: 216.23 -> 216.23 h, free 127.10, program 126.68, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:01:44 slay99     467.874 -> 467.858 h 216 blocks 24 cook90@15.5 474.8 | forgo 0.00/17 later 0.00/0 kitchen 0.00/1 invest 0.00/28 stretch 0.00/37 coins 0.00/1 looks 0.00/12 guards 0.00/0 trim 0.00/7 hoist 0.00/34",
-  "20:02:05 dung_Chicken_Coop 0.449 -> 0.449 h 22 blocks 1003",
-  "20:02:33 dung_Undead_Graveyard 0.961 -> 0.960 h 37 blocks 353"
+  "20:05:46 dung_Frozen_Cove 3.837 -> 3.837 h 68 blocks 148",
+  "20:06:18 dung_Deep_Sea_Ship 4.260 -> 4.260 h 50 blocks 146",
+  "20:07:15 dung_Volcanic_Cave 19.632 -> 19.632 h 117 blocks 343 def90@0.0 19.6"
  ]
 }
