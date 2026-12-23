@@ -1,10 +1,10 @@
 {
- "time": "2026-12-23T20:21",
+ "time": "2026-12-23T20:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 6.2,
+ "load": 5,
+ "free": 4.2,
  "lp": true,
  "trade": [
   "20:09:07 all99      1709.09 -> 1680.38 h, 339 s | 882.08 to 1212.85 h: 1709.09 -> 1709.09 h, free 246.96, program 246.17, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "20:20:53 all60      144.57 -> 144.57 h, 122 s | 28.59 to 88.59 h: 144.57 -> 144.57 h, free 51.00, program 49.98, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:18:00 rune50     4.594 -> 4.594 h 26 blocks 2783",
-  "20:18:42 rune70     23.534 -> 23.534 h 21 blocks 2945 herb50@1.0 23.6",
-  "20:19:26 rune80     43.441 -> 43.441 h 18 blocks 1650"
+  "20:19:26 rune80     43.441 -> 43.441 h 18 blocks 1650",
+  "20:22:00 rune90     71.966 -> 71.883 h 29 blocks 5096 near 73.0 | anneal 0.06/96 later 0.03/2 hoist 0.00/4 trim 0.00/0 coins 0.00/0 looks 0.00/0 guards 0.00/1 forgo 0.00/1 kitchen 0.00/0 invest 0.00/30",
+  "20:22:26 herb10     1.674 -> 1.674 h 25 blocks 645"
  ]
 }
