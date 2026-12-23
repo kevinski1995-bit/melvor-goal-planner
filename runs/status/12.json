@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:13",
+ "time": "2026-12-23T21:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.5,
- "free": 4.9,
+ "free": 7.2,
  "lp": true,
  "trade": [
-  "20:58:52 all70      276.77 -> 276.30 h, 110 s | 74.80 to 134.80 h: 276.77 -> 276.77 h, free 54.05, program 53.39, 0 of 7 exchanges",
-  "21:00:42 dung_StrongholdOfDragons 331.19 -> 331.19 h, 110 s | 51.04 to 121.22 h: 331.19 -> 331.19 h, free 27.01, program 25.97, 0 of 7 exchanges",
-  "21:03:54 all99      1657.98 -> 1657.95 h, 192 s | 934.50 to 1148.87 h: 1657.98 -> 1657.98 h, free 161.84, program 161.47, 0 of 0 exchanges",
-  "21:05:36 all60      142.95 -> 142.95 h, 101 s | 33.28 to 93.28 h: 142.95 -> 142.95 h, free 48.24, program 47.15, 0 of 7 exchanges",
   "21:06:00 rune99m_over 733.60 -> 733.60 h, 23 s | 497.79 to 683.92 h: 733.60 -> 733.60 h, free 186.26, program 186.18, 0 of 0 exchanges",
-  "21:09:19 all99      1657.92 -> 1638.66 h, 198 s | 353.31 to 786.34 h: 1657.92 -> 1657.92 h, free 376.14, program 365.68, 0 of 7 exchanges"
+  "21:09:19 all99      1657.92 -> 1638.66 h, 198 s | 353.31 to 786.34 h: 1657.92 -> 1657.92 h, free 376.14, program 365.68, 0 of 7 exchanges",
+  "21:14:21 all90      953.14 -> 951.17 h, 302 s | 0.00 to 531.78 h: 953.14 -> 953.14 h, free 466.46, program 459.85, 0 of 7 exchanges",
+  "21:14:30 cook90     108.25 -> 108.25 h, 8 s | 35.25 to 95.25 h: 108.25 -> 108.25 h, free 52.16, program 52.15, 0 of 0 exchanges",
+  "21:16:33 all80      572.80 -> 572.80 h, 122 s | 205.00 to 324.32 h: 572.80 -> 572.80 h, free 89.21, program 88.64, 0 of 7 exchanges",
+  "21:17:57 all99      1638.57 -> 1638.57 h, 84 s | 1391.24 to 1592.73 h: 1638.57 -> 1638.57 h, free 45.55, program 45.55, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:11:52 wc30       0.838 -> 0.838 h 9 blocks 6773",
-  "21:12:31 wc50       4.842 -> 4.842 h 14 blocks 10332 near 5.0",
-  "21:12:57 wc60       11.344 -> 11.344 h 17 blocks 2436"
+  "21:13:42 all99      1657.985 -> 1638.567 h 1276 blocks 137 | later 19.11/225 stretch 0.13/83 hoist 0.06/152 trim 0.05/12 forgo 0.04/10 looks 0.03/157 kitchen 0.00/32 guards 0.00/16 coins 0.00/46 invest 0.00/78",
+  "21:14:23 wc80       39.644 -> 39.644 h 50 blocks 3088 near 40.2",
+  "21:16:56 wc90       79.100 -> 79.100 h 53 blocks 2881 | later 0.00/0 trim 0.00/0 forgo 0.00/0 anneal 0.00/76 guards 0.00/0 hoist 0.00/2 coins 0.00/0 invest 0.00/56 kitchen 0.00/0 looks 0.00/0"
  ]
 }
