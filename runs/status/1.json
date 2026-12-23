@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:46",
+ "time": "2026-12-23T22:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.7,
+ "load": 7,
+ "free": 7.7,
  "lp": true,
  "trade": [
-  "22:32:19 all99      1619.78 -> 1619.77 h, 192 s | 97.38 to 471.94 h: 1619.78 -> 1619.78 h, free 340.90, program 337.41, 0 of 7 exchanges",
-  "22:34:14 all60      142.27 -> 142.27 h, 114 s | 23.72 to 83.72 h: 142.27 -> 142.27 h, free 53.12, program 52.85, 0 of 7 exchanges",
-  "22:35:23 fire99m    827.36 -> 827.36 h, 69 s | 53.27 to 618.13 h: 827.36 -> 827.36 h, free 599.70, program 598.88, 0 of 0 exchanges",
-  "22:40:04 all99      1619.77 -> 1617.56 h, 280 s | 927.38 to 1324.32 h: 1619.77 -> 1619.77 h, free 194.79, program 193.58, 0 of 7 exchanges",
   "22:45:01 all90      945.56 -> 945.37 h, 297 s | 49.08 to 462.86 h: 945.56 -> 945.56 h, free 358.51, program 355.45, 0 of 7 exchanges",
-  "22:45:31 herb99m_over 1125.01 -> 1125.01 h, 29 s | 0.00 to 587.51 h: 1125.01 -> 1125.01 h, free 1122.19, program 1057.94, 0 of 7 exchanges"
+  "22:45:31 herb99m_over 1125.01 -> 1125.01 h, 29 s | 0.00 to 587.51 h: 1125.01 -> 1125.01 h, free 1122.19, program 1057.94, 0 of 7 exchanges",
+  "22:47:38 all80      560.93 -> 560.89 h, 127 s | 140.49 to 288.60 h: 560.89 -> 560.89 h, free 124.20, program 123.49, 0 of 7 exchanges",
+  "22:49:34 all99      1616.80 -> 1616.80 h, 115 s | 442.27 to 671.86 h: 1616.80 -> 1616.80 h, free 208.33, program 208.26, 0 of 0 exchanges",
+  "22:50:19 pray90     179.47 -> 179.47 h, 44 s | 0.00 to 60.00 h: 179.47 -> 179.47 h, free 27.76, program 27.37, 0 of 7 exchanges",
+  "22:51:28 all70      275.04 -> 275.04 h, 69 s | 38.68 to 122.08 h: 275.04 -> 275.04 h, free 79.03, program 78.81, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:41:34 range50    10.278 -> 10.273 h 83 blocks 247 all60@0.1 10.3",
   "22:42:43 range60    18.048 -> 18.007 h 123 blocks 288",
-  "22:43:36 range70    32.622 -> 32.600 h 127 blocks 325 near 35.5"
+  "22:43:36 range70    32.622 -> 32.600 h 127 blocks 325 near 35.5",
+  "22:51:00 all99m_over 6072.982 -> 6067.615 h 2819 blocks 48 | shift 5.58/76 rotate 1.88/76 kitchen 1.69/80 looks 0.25/85 forgo 0.17/63 stretch 0.07/87 guards 0.00/78 later 0.00/77 rungs 0.00/76 hoist 0.00/86 coins 0.00/28"
  ]
 }
