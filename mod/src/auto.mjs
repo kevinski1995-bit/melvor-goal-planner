@@ -326,16 +326,25 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     }
     const t = game.thieving; return t && game.activeAction === t && t.currentNPC ? Math.floor(t.currentNPC.maxHit * numberMultiplier) : 0
   }
-  function guard() {
-    if (!on()) return; const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0) return
+  /* Eating starts the own attack anew, as with the button of the game. So where the own attack still comes before the next one of the enemy, it is waited for: right after it nothing is lost (see `spare`) */
+  let due = false, meal = false
+  const patient = (p) => { if (game.activeAction !== game.combat) return false; const e = game.combat.enemy, a = p.timers.act.ticksLeft, b = e.timers.act.ticksLeft; return p.nextAction === 'Attack' && a > 0 && b > 1 && a < b }
+  function spare() {      // between two own attacks: also the next bit of food that would be needed soon, as long as nothing of it is wasted
+    const p = pl(); if (meal || !on() || game.activeAction !== game.combat || p.isAttacking) return
+    guard(true); const m = threat(); for (let n = 0; n < 20 && m > 0 && p.hitpoints > 0 && p.hitpoints <= 2 * m && p.food.currentSlot.quantity > 0 && p.hitpoints + p.getFoodHealing(p.food.currentSlot.item) <= p.stats.maxHitpoints; n++) { const h = p.hitpoints; meal = true; try { p.eatFood(1, true) } finally { meal = false } if (p.hitpoints <= h) break }
+  }
+  function guard(now) {
+    if (meal || !on()) return; due = false; const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0) return; if (!now && p.hitpoints <= m && patient(p)) { due = true; return }
     for (let n = 0; n < 60 && p.hitpoints <= m && p.hitpoints < p.stats.maxHitpoints; n++) { if (!(p.food.currentSlot.quantity > 0) && !fixed()) { const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan.blocks[S.plan.ptr] || {}); if (!(p.food.currentSlot.quantity > 0)) break }      // the next kind of food from the bank
-      if (!(p.food.currentSlot.quantity > 0) && !(p.modifiers.autoSwapFoodUnlocked > 0 && game.settings.enableAutoSwapFood && p.food.slots.some((s) => s.quantity > 0))) break; const h = p.hitpoints; p.eatFood(1, true); if (p.hitpoints <= h) break }
+      if (!(p.food.currentSlot.quantity > 0) && !(p.modifiers.autoSwapFoodUnlocked > 0 && game.settings.enableAutoSwapFood && p.food.slots.some((s) => s.quantity > 0))) break; const h = p.hitpoints; meal = true; try { p.eatFood(1, true) } finally { meal = false } if (p.hitpoints <= h) break }
     if (p.hitpoints <= m) flee = true
   }
-  ctx.patch(Player, 'damage').after(() => { try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
+  ctx.patch(Player, 'damage').after(() => { const e = game.combat.enemy; if (game.activeAction === game.combat && e.inAttack && e.nextAttack && !e.nextAttack.consumesEffect && e.attackCount + 1 >= e.nextAttack.attackCount) return      // that was the last hit of the attack, the next one is about to be drawn
+    try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
+  ctx.patch(Player, 'queueNextAction').before(() => { try { spare() } catch (e) { console.warn('[Goal Planner]', e) } })
   ctx.patch(Character, 'queueNextAction').after(function () { if (this === game.combat.enemy) try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
   const safe = (C, who) => ctx.patch(C, 'activeTick').replace(function (o, ...a) {
-    if (on()) { if (who === 'combat' && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
+    if (on()) { if (who === 'combat' && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (due && who === 'combat' && !(game.combat.enemy.timers.act.ticksLeft > 1)) try { guard(true) } catch { /* no enemy any more */ } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
   })
   safe(CombatManager, 'combat'); safe(Thieving, 'thieving')
 

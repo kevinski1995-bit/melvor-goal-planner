@@ -190,13 +190,15 @@ async function plan(m) {
     /* a long plan that is tight can fall apart with the reserve of food: then without it */
     const tried = l => { const p = fit(l); if (RESERVE === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l); if (q && (!p || P.score(q) < 0.95 * Q.score(p))) return q; P = Q; reserve(1.4); return p }
     const take = p => { if (p && (!best || P.score(p) < P.score(best))) best = p }
+    /* new starts from where the character is now: for one that already has nearly all it takes they are far shorter than what is left of the plan of a new character */
+    const own = (n, secs) => { const end = Date.now() + secs * 1000; while (n-- && Date.now() < end) { const p = P.plan(); P.until = end; if (P.repair(p, best ? 2 * best.T : Infinity, 0, 300)) take(p); P.until = 0 } }
     if (m.genes) take(tried(m.genes)); if (m.alt) take(tried(m.alt)); const old = !!best
     /* the rest of the plan can have become far longer than it was (`was`), when something it relied on is missing: then nothing is shown before a new start was tried as well */
     const torn = m.was > 0 && !(old && best.T <= 1.3 * m.was + 60), early = Object.values(m.state.xp).filter(x => x > P.X(10)).length < 2; if (old && !torn) { post('first'); await pause() }
     /* in the middle of a game: what the shipped plan trains although it is already there falls away step by step. Quicker than mending that plan as it is, which is only tried without a result here */
-    if (!old && !early) { const l = seedGenes(m.goals)[0]; if (l && l.length > 80) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); take(P.adopt(from(l), Math.min(60, m.budget * 0.3))); if (me !== run) return; if (best) post(sent === Infinity ? 'first' : 'better') } }
+    if (!old && !early) { const l = seedGenes(m.goals)[0]; if (l && l.length > 80) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); own(3, P.plan().genes.length <= 6 ? 90 : 6); const lean = best && best.genes.length <= 80; if (lean) { post('first'); await pause() } take(P.adopt(from(l), Math.min(lean ? 10 : 60, m.budget * 0.3))); if (me !== run) return; if (best) post(sent === Infinity ? 'first' : 'better') } }
     if (!best || old && m.fresh) { for (const l of seedGenes(m.goals)) {
-      const small = !early && l.length <= 80; if (small) { take(P.adopt(from(l), 3)); for (let n = 0; n < 3; n++) { const p = P.plan(); if (P.repair(p, best ? 2 * best.T : Infinity, 0, 300)) take(p) } }      // short goals of an advanced character: a start of its own is often far better than the plan of a new one
+      const small = !early && l.length <= 80; if (small) { take(P.adopt(from(l), 3)); own(3, 10) }      // short goals of an advanced character: a start of its own is often far better than the plan of a new one
       take(tried(l)); if (best && !torn && sent === Infinity) post('first'); await pause(); if (me !== run) return
     } }
     if (!best && !grace && vast) return again()
