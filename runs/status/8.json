@@ -1,10 +1,10 @@
 {
- "time": "2026-12-23T21:55",
+ "time": "2026-12-23T22:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 4.6,
+ "load": 5.3,
+ "free": 3.7,
  "lp": true,
  "trade": [
   "21:42:07 all99      1638.46 -> 1638.46 h, 452 s | 21.75 to 982.48 h: 1638.46 -> 1638.46 h, free 836.77, program 820.54, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "21:54:10 mine99m_over 457.30 -> 457.30 h, 15 s | 64.59 to 163.69 h: 457.30 -> 457.30 h, free 113.10, program 113.10, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:46:08 agi30      1.972 -> 1.972 h 4 blocks 4183",
-  "21:46:30 dragonaxe  53.772 -> 53.772 h 22 blocks 510",
-  "21:46:59 gp1m       7.707 -> 7.707 h 13 blocks 1041"
+  "21:58:31 all99      1638.457 -> 1625.403 h 1278 blocks 338 | later 12.96/229 stretch 0.04/308 guards 0.04/53 looks 0.01/153 forgo 0.00/42 hoist 0.00/25",
+  "21:59:10 att10      0.255 -> 0.255 h 11 blocks 6412 near 0.3",
+  "21:59:35 att20      0.876 -> 0.876 h 13 blocks 995"
  ]
 }
