@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T17:34",
+ "time": "2026-12-23T17:44",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 5.9,
+ "load": 5,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "17:08:57 craft99m   1084.24 -> 1084.24 h, 16 s | 509.57 to 790.45 h: 1084.24 -> 1084.24 h, free 564.74, program 441.89, 0 of 7 exchanges",
-  "17:17:40 all99m_over 6830.63 -> 6830.56 h, 522 s | 2975.16 to 4951.65 h: 6830.56 -> 6830.56 h, free 1764.23, program 1704.62, 0 of 4 exchanges",
-  "17:21:28 all90      990.81 -> 990.52 h, 228 s | 298.31 to 549.51 h: 990.52 -> 990.52 h, free 232.37, program 228.96, 0 of 7 exchanges",
-  "17:22:43 dung_StrongholdOfDragons 377.48 -> 377.48 h, 74 s | 8.87 to 129.35 h: 377.48 -> 377.48 h, free 50.59, program 49.72, 0 of 7 exchanges",
   "17:24:24 all99      1801.21 -> 1801.21 h, 101 s | 222.45 to 522.07 h: 1801.21 -> 1801.21 h, free 282.11, program 282.02, 0 of 0 exchanges",
-  "17:27:46 craft99m   1084.24 -> 1016.14 h, 66 s | 434.13 to 668.55 h: 1084.24 -> 1016.14 h, free 637.39, program 490.68, 10 of 14 exchanges"
+  "17:27:46 craft99m   1084.24 -> 1016.14 h, 66 s | 434.13 to 668.55 h: 1084.24 -> 1016.14 h, free 637.39, program 490.68, 10 of 14 exchanges",
+  "17:36:59 all99m_over 6830.56 -> 6830.56 h, 553 s | 3187.60 to 5229.10 h: 6830.56 -> 6830.56 h, free 1946.15, program 1817.55, 0 of 3 exchanges",
+  "17:40:33 all90      986.80 -> 986.77 h, 213 s | 331.53 to 460.74 h: 986.77 -> 986.77 h, free 126.19, program 123.99, 0 of 7 exchanges",
+  "17:41:33 dung_StrongholdOfDragons 377.48 -> 377.41 h, 60 s | 262.10 to 377.48 h: 377.48 -> 377.41 h, free 53.62, program 53.04, 1 of 8 exchanges",
+  "17:43:12 all99      1800.97 -> 1800.97 h, 98 s | 124.68 to 440.18 h: 1800.97 -> 1800.97 h, free 299.59, program 299.31, 0 of 0 exchanges"
  ],
  "plans": [
-  "17:29:56 smith30    1.006 -> 1.006 h 12 blocks 7550 near 1.0",
-  "17:30:22 smith40    2.013 -> 2.012 h 11 blocks 2047",
-  "17:31:03 smith50    4.526 -> 4.526 h 13 blocks 4246 mine70@1.7 4.5"
+  "17:40:13 cook20     1.279 -> 1.275 h 8 blocks 3577 all60@0.1 1.3",
+  "17:40:40 cook30     2.358 -> 2.352 h 15 blocks 799",
+  "17:41:02 cook40     3.375 -> 3.368 h 40 blocks 286"
  ]
 }
