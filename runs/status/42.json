@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:55",
+ "time": "2026-12-23T22:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.1,
+ "load": 4.9,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "21:44:28 all90      951.02 -> 951.02 h, 179 s | 49.72 to 346.16 h: 951.02 -> 951.02 h, free 250.24, program 249.34, 0 of 7 exchanges",
-  "21:44:40 smith99    213.79 -> 213.79 h, 12 s | 49.26 to 109.92 h: 213.79 -> 213.79 h, free 86.48, program 86.48, 0 of 0 exchanges",
-  "21:48:02 all80      571.89 -> 571.73 h, 202 s | 0.00 to 319.81 h: 571.73 -> 571.73 h, free 285.98, program 284.76, 0 of 7 exchanges",
   "21:49:43 all99      1625.50 -> 1625.50 h, 100 s | 105.56 to 588.38 h: 1625.50 -> 1625.50 h, free 434.19, program 433.34, 0 of 0 exchanges",
   "21:49:51 thiev99    228.30 -> 228.30 h, 8 s | 102.66 to 162.66 h: 228.30 -> 228.30 h, free 69.94, program 69.94, 0 of 0 exchanges",
-  "21:51:41 all70      275.83 -> 275.81 h, 109 s | 32.03 to 92.03 h: 275.83 -> 275.83 h, free 53.57, program 51.86, 0 of 7 exchanges"
+  "21:51:41 all70      275.83 -> 275.81 h, 109 s | 32.03 to 92.03 h: 275.83 -> 275.83 h, free 53.57, program 51.86, 0 of 7 exchanges",
+  "21:55:32 all90      947.97 -> 947.97 h, 231 s | 260.40 to 501.97 h: 947.97 -> 947.97 h, free 208.49, program 202.40, 0 of 7 exchanges",
+  "21:55:42 astro99    149.87 -> 149.87 h, 9 s | 0.00 to 60.00 h: 149.87 -> 149.87 h, free 71.01, program 71.01, 0 of 0 exchanges",
+  "21:57:36 all60      142.35 -> 142.35 h, 114 s | 33.29 to 93.29 h: 142.35 -> 142.35 h, free 47.91, program 47.41, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:53:09 cook50     5.658 -> 5.658 h 36 blocks 549",
-  "21:53:49 cook60     11.146 -> 11.146 h 36 blocks 1636 near 11.2",
-  "21:54:19 cook70     23.722 -> 23.722 h 48 blocks 385"
+  "21:58:52 fire10     0.084 -> 0.084 h 2 blocks 31844",
+  "21:59:33 all60      142.369 -> 142.353 h 411 blocks 1045 | invest 0.02/383 stretch 0.00/237 trim 0.00/0 hoist 0.00/32 coins 0.00/93 later 0.00/38 forgo 0.00/11 looks 0.00/17",
+  "21:59:35 fire20     0.244 -> 0.244 h 8 blocks 24227 fire10@0.0 0.2"
  ]
 }
