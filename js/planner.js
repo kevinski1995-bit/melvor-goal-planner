@@ -10,6 +10,7 @@ class Rng { constructor(s) { this.s = (s >>> 0) || 1 } next() { let t = this.s +
 const FEW = +process.env.FEW || 8      // fights of a style that are worked out as sources of experience or money
 const HORIZON = 72000                                 // supplies for a long fight are estimated for 20 h: later levels need less, repair adds what is missing
 const NOGEAR = [], NONE_ = []
+const PRICES = ['tab', 'ci', 'cm', 'mat', 'cg', 'cf', 'cb', 'src_', 'mway', 'mcost', 'finite', 'finiteOpen', 'byItem_', 'age_']      // what estimate() works out
 class Planner extends Core {
   constructor(T, goal, seed = 1, root = null) {
     super(T, goal); this.rng = new Rng(seed); this.start_ = root || this.root(); this.start_.free ||= new Float64Array(this.nI); this.start_.hold ||= null; this.start_.bt ||= this.standing(this.start_); this.sync(this.start_); this.start_.bank ??= Math.max(0, Math.ceil(this.filled(this.start_) - 1e-6) - this.slots({ ...this.start_, bank: 0 })); this.start_.log = []; this.temp = 4; this.thrift = 0.15; this.block = BLOCK_S; this.t0 = 0      // t0: what a part of a plan starts at, only for the length of the steps
@@ -65,7 +66,7 @@ class Planner extends Core {
       const l = ids.map(i => [...sl.values()].flat().find(g => g[0] === i)); if (l.some(g => !g)) continue; const o = [...best.filter(g => !l.some(h => h[1] === g[1])), ...l], w = fit(o); if (w > v * (1 + 1e-9)) { v = w; best = o }
     }
     if (st.items[this.T.mist] >= 1 - 1e-9) {      // passive slot
-      let b = null; for (const gs of [...sl.values(), more]) for (const g of gs) if (this.pas[g[0]] && !best.includes(g)) { const w = fit([...best, g]); if (w > v * (1 + 1e-9)) { v = w; b = g } } if (b) best = [...best, b]
+      let b = null; for (const gs of [...sl.values(), more]) for (const g of gs) if (this.pas[g[0]] && !best.some(z => z[0] === g[0])) { const w = fit([...best, g]); if (w > v * (1 + 1e-9)) { v = w; b = g } } if (b) best = [...best, b]
     }
     return best
   }
@@ -183,15 +184,45 @@ class Planner extends Core {
     const n = g.n - st.bank; if (!(n > 0)) return; const gp = this.slotp[g.n] - this.slotp[st.bank]; if (!this.sellTo(st, gp)) throw new Short(k, 'gp', 0, gp - this.funds(st)); st.gp -= gp; st.bank = g.n; st.log.push(['slot', n]); this.did = 1
   }
   /* slots that every block needs: for the kinds of items that are there at its start or end and that it or a later block uses. What no block uses any more is left behind when the bank is full, but
-     single pieces of equipment that were worn once and what was there at the start stay for good (not what no skill, recipe or fight has a use for: that can be sold when the place is needed) */
+     single pieces of equipment that were worn once stay as long as there is no better one (outdone), and what was there at the start stays for good (not what no skill, recipe or fight has a use for: that can be sold when the place is needed).
+     Nor does an amount need a place that is never drawn upon, because later blocks make all that is used after them */
   room(pl) {
     const g = pl.genes, U = pl.uses, N = g.length, last = this.usedAt_.fill(-1), out = new Float64Array(N); for (let k = 0; k < N; k++) for (const i of U[k]) last[i] = k; for (const [i] of this.goal.items) last[i] = N + 1
-    const A = this.lying.filter(i => { if (i === this.tokenI) return false; if (this.start_.items[i] > 1e-9 && (this.enough[i] > 0 || this.keep[i] > 0) || last[i] >= 0 && this.place[i] >= 0 && !this.stack[i]) last[i] = N + 1; return last[i] >= 0 }); pl.kinds = A
-    for (let k = 0; k < N; k++) if (g[k].k === 'do') out[k] = Math.ceil(this.taken(pl, k, A, last) - 1e-6); return out
+    const A = this.lying.filter(i => { if (i === this.tokenI) return false; if (this.start_.items[i] > 1e-9 && (this.enough[i] > 0 || this.keep[i] > 0) || last[i] >= 0 && this.place[i] >= 0 && !this.stack[i]) last[i] = this.start_.items[i] > 1e-9 ? N + 1 : this.outdone(pl, i, last[i]); return last[i] >= 0 }); pl.kinds = A
+    const L = this.floor_ = this.drawn(pl, A, last), low = L.map(x => x); for (let k = N - 1; k >= 0; k--) { this.lower(pl, k, A, low); if (g[k].k === 'do') out[k] = Math.ceil(this.taken(pl, k, A, last, 0, low) - 1e-6) } return out
   }
-  taken(pl, k, A, last, more = 0) {
+  /* what is left of each kind at the end; -1 where it is needed without being used up, or for good */
+  drawn(pl, A, last) {
+    const U = pl.uses, N = U.length, firm = new Uint8Array(this.nI), e = pl.snap[N][1].items; for (let k = 0; k < N; k++) { const [t, a] = pl.snap[k], [t2, b] = pl.snap[k + 1]; if (t2 > t || pl.genes[k].k !== 'do') for (const i of U[k]) if (!(b.items[i] < a.items[i] - 1e-12)) firm[i] = 1 }
+    return Float64Array.from(A, i => last[i] > N || firm[i] || this.place[i] >= 0 && !this.stack[i] ? -1 : e[i])
+  }
+  lower(pl, k, A, low) { const y = pl.snap[k + 1][1].items; for (let z = 0; z < A.length; z++) if (y[A[z]] < low[z]) low[z] = y[A[z]] }
+  /* the last block for which a piece that is worn for the last time in block k is kept: until a better one is there that can be worn, else for good */
+  outdone(pl, i, k) {
+    const l = this.better().get(i), N = pl.genes.length; let b = N + 1; if (l) for (const [j, reqs] of l) {
+      const ok = z => { const s = pl.snap[z][1]; return s.items[j] >= 1 - 1e-9 && reqs.every(([s_, q]) => s_ >= 0 && s.xp[s_] >= this.X(q) - 1e-6) }; if (!ok(N)) continue
+      let lo = 0, hi = N; while (lo < hi) { const m = lo + hi >> 1; if (ok(m)) hi = m; else lo = m + 1 } if (lo < b) b = lo
+    } return b > N ? N + 1 : Math.max(k, b - 1)
+  }
+  /* pieces of equipment that another one beats in everything: item -> [[better one, what it asks for], ..]. Not the ones that a skill, a set, an area or the passive slot has a use for, nor what an upgrade to
+     something that is not beaten itself asks for */
+  better() {
+    const T = this.T; if (T.reg.better) return T.reg.better; const M = T.reg.better = new Map(), own = new Set(T.gloves ? T.gloves.map(z => z[0]) : []), item = r => { if (r[0] === 2) own.add(r[1]) }, LOW = /Interval|Cost|cost|dragonBreath|^E\./
+    for (const a of T.acts) { for (const g of a.gear || []) own.add(g[0]); (a.reqs || []).forEach(item); for (const c of a.combos || []) (c.reqs || []).forEach(item) } for (const z of T.csets) for (const i of z[0]) own.add(i); for (const z of T.auto) if (z.k === 'item') own.add(z.i)
+    const odd = e => e.cond || e.hit || e.spec || e.prov || e.runes || e.only || e.slot === 'Quiver' || e.slot === 'Key' || e.slot.startsWith('Summon') || e.slot.startsWith('Consum'), num = v => typeof v === 'number'
+    const beats = (a, b) => {
+      if (a === b || a.slot !== b.slot || (a.atype || 'melee') !== (b.atype || 'melee') || a.two && !b.two || (a.needs || '') !== (b.needs || '') || !a.thrown !== !b.thrown || (a.ammo || '') !== (b.ammo || '')) return false; let more = false
+      for (const k of new Set([...Object.keys(a.stats), ...Object.keys(b.stats)])) { const x = a.stats[k] || 0, y = b.stats[k] || 0, d = k === 'attackSpeed' ? y - x : x - y; if (d < 0) return false; if (d > 0) more = true }
+      const A = new Map(a.mods), B = new Map(b.mods); for (const k of new Set([...A.keys(), ...B.keys()])) { const x = A.get(k) ?? 0, y = B.get(k) ?? 0; if (!num(x) || !num(y)) return false; const d = LOW.test(k) ? y - x : x - y; if (d < 0) return false; if (d > 0) more = true }
+      return more || a.i < b.i      // equal ones: only one of them is kept
+    }
+    for (const b of T.eq) if (!own.has(b.i) && !odd(b) && !(this.pas[b.i] && b.mods.length)) { const l = T.eq.filter(a => beats(a, b)).map(a => [a.i, a.reqs]); if (l.length) M.set(b.i, l) }
+    for (let more = true; more;) { more = false; for (const [i, , , , cost] of T.shop) if (!M.has(i)) for (const [j] of cost) if (M.delete(j)) more = true } return M
+  }
+  taken(pl, k, A, last, more = 0, low = null) {
+    if (!low) { low = this.floor_.map(x => x); for (let j = pl.genes.length - 1; j >= k; j--) this.lower(pl, j, A, low) }
     const a = pl.snap[k][1], x = a.items, y = pl.snap[k + 1][1].items, W = this.worn_.fill(0), sets = 1 + more + this.more.reduce((t, g) => t + a.own[g], 0); let n = 0
-    for (let z = 0; z < A.length; z++) { const i = A[z]; if (last[i] < k) continue; const h = x[i] > y[i] ? x[i] : y[i]; if (!(h > 1e-9)) continue; const q = h < 1 ? h : 1, s = this.place[i]; n += q; if (s >= 0 && (h <= 1 + 1e-6 || this.stack[i])) { const d = Math.min(q, this.holds[s] * (s === this.meals ? 1 : sets) - W[s]); if (d > 0) { W[s] += d; n -= d } } }
+    for (let z = 0; z < A.length; z++) { const i = A[z]; if (last[i] < k) continue; const h = x[i] > y[i] ? x[i] : y[i]; if (!(h > 1e-9) || h <= low[z] + 1e-9) continue; const q = h < 1 ? h : 1, s = this.place[i]; n += q; if (s >= 0 && (h <= 1 + 1e-6 || this.stack[i])) { const d = Math.min(q, this.holds[s] * (s === this.meals ? 1 : sets) - W[s]); if (d > 0) { W[s] += d; n -= d } } }
     return n
   }
   /* blocks before which slots are missing: [[block, slots bought until then, or a set of equipment], ..] or null */
@@ -230,7 +261,7 @@ class Planner extends Core {
   }
   /* what the order of spending goes by: prices at the start of the game, the same whatever was computed before, so that a plan always plays the same */
   fixedCost() {
-    if (this.T.mfix_) return this.T.mfix_; const k = ['tab', 'ci', 'cm', 'mat', 'cg', 'cf', 'cb', 'src_', 'mway', 'mcost', 'finite', 'finiteOpen', 'byItem_'], o = k.map(x => this[x]); this.estimate(this.root()); this.T.mfix_ = this.mcost; k.forEach((x, n) => { this[x] = o[n] }); this.live_.clear(); return this.T.mfix_
+    if (this.T.mfix_) return this.T.mfix_; const o = this.priced(); this.estimate(this.root()); this.T.mfix_ = this.mcost; this.priced(o); return this.T.mfix_
   }
   /* the same with those first that the plan puts first (gene 'ord'), with x only up to this amount: the first levels are the slowest ones */
   order(st, s) {
@@ -339,7 +370,7 @@ class Planner extends Core {
   unit(i) { return this.ci ? this.ci[i] : 1 }
   pick(l) { let m = Infinity; for (const z of l) if (z[0] < m) m = z[0]; m = Math.max(m, 1e-9); let s = 0; const w = l.map(z => { const x = (m / Math.max(z[0], m)) ** this.temp; s += x; return x }); let r = this.rng.next() * s; for (let n = 0; n < l.length; n++) { r -= w[n]; if (r <= 0) return l[n] } return l[l.length - 1] }
   estimate(st = this.start_) {
-    const T = this.T, nI = this.nI, lvA = this.levels(st), eq = this.worn(st), R = []
+    const T = this.T, nI = this.nI, lvA = this.levels(st), eq = this.worn(st), R = []; this.age_ = this.age(st)
     for (const key of this.keys) {
       const l = T.tiers[key], a = T.acts[l[0]]; if (a.reqs.some(q => q[0] === 9)) continue; const rq = a.reqs.filter(q => !this.has(st, q))
       if (a.kind === 'combat') { if (rq.length) continue; const r = this.fight(st, a, lvA, eq, undefined, () => true); if (typeof r !== 'string') R.push([a, rq, r, r.need]); continue }
@@ -534,8 +565,20 @@ class Planner extends Core {
   price(g, st = null) { const b = st ? this.bill(st, g) : this.T.boosts[g]; return b.gp * this.cg + b.cost.reduce((s, [i, q]) => s + this.unit(i) * q, 0) }
   // ---- repair
   repair(pl, limit = Infinity, from = 0, fixes = 80, fresh = false) {      // fresh: prices of the time where something is missing, not of the start (slower, for plans that were made under other rules); this.due: when to give up (Date.now), 0 = never
-    let k = from, at = 0; for (let n = 0; ; n++) { try { this.simulate(pl, k, limit); return true } catch (e) { if (!(e instanceof Short)) throw e; if (n >= fixes || this.due && Date.now() > this.due || e.kind === 'no' && !e.at && !(this.firm && this.beaten(pl, e.k)) || e.kind === 'late' || pl.genes.length > 6000) { pl.why = e; return false } if (e.kind === 'no' && !e.at) { k = e.k; continue } if (fresh) { const [t, s] = pl.snap[Math.min(e.k, pl.snap.length - 1)]; if (Math.abs(t - at) > 0.04 * Math.max(t, at)) { this.estimate(s); at = t } } k = this.fix(pl, e); if (k === null) { if (this.firm && e.kind === 'no' && this.beaten(pl, e.k)) { k = e.k; continue } pl.why = e; return false } } }
+    const age = this.age_; let k = from, at = 0, was = null; const end = ok => { if (was) this.priced(was); return ok }
+    for (let n = 0; ; n++) {
+      try { this.simulate(pl, k, limit); return end(true) } catch (e) {
+        if (!(e instanceof Short)) throw e; if (n >= fixes || this.due && Date.now() > this.due || e.kind === 'no' && !e.at && !(this.firm && this.beaten(pl, e.k)) || e.kind === 'late' || pl.genes.length > 6000) { pl.why = e; return end(false) } if (e.kind === 'no' && !e.at) { k = e.k; continue } const [t, s] = pl.snap[Math.min(e.k, pl.snap.length - 1)]
+        if (fresh) { if (Math.abs(t - at) > 0.04 * Math.max(t, at)) { this.estimate(s); at = t } }
+        else { const a = this.age(s); if (a >= 0.5 * age) { if (was && this.age_ !== age) this.priced(was) } else if (a < 0.5 * this.age_ || a > 2 * this.age_) { was ||= this.priced(); this.estimate(s) } }      // far before the time of the prices (a slot of the bank for something that is used much later): what is quick later cannot be done yet
+        k = this.fix(pl, e); if (k === null) { if (this.firm && e.kind === 'no' && this.beaten(pl, e.k)) { k = e.k; continue } pl.why = e; return end(false) }
+      }
+    }
   }
+  /* how far a state is: all its experience */
+  age(st) { let a = 0; const x = st.xp; for (let s = 0; s < x.length; s++) a += x[s]; return a }
+  /* the prices of estimate(), to keep them; or back to those that were kept */
+  priced(l) { if (!l) return PRICES.map(x => this[x]); PRICES.forEach((x, n) => { this[x] = l[n] }); this.live_.clear() }
   /* block k is a fight that is lost (a plan made under other rules, this.firm): training goes on in another way, what has to be won needs more levels or better gear first, and the rest is left out */
   beaten(pl, k) {
     const g = pl.genes, x = g[k], a = x && x.k === 'do' && x.a !== 'AGI' ? this.act(x.a) : null, st = pl.snap[k][1]; if (!a || a.kind !== 'combat') return false; const u = x.u, put = l => { g.splice(k, 1, ...l); return true }
@@ -549,7 +592,8 @@ class Planner extends Core {
   mend(pl, z) {
     const T = this.T, k = z.k, g = pl.genes, own = this.apart(g[k]), st = own ? this.seen(pl.snap[k][1]) : pl.snap[k][1], G = this.goal, ins = l => { if (!l || !l.length) return null; g.splice(k, 0, ...l); return k }; let { kind, what, amt } = z
     if (kind === 'goal') {
-      for (const [s, x] of G.xp) if (st.xp[s] < x) return ins(this.trainer(st, s, x)); let hit = false; for (const [i, q] of G.items) if (st.items[i] < q - 1e-6) { kind = 'item'; what = i; amt = q - st.items[i]; hit = true; break }
+      for (const [s, x] of G.xp) if (st.xp[s] < x) return ins(this.trainer(st, s, st.xp[s] > x - 0.01 ? x + 0.01 : x)); let hit = false;      // (a block that ran for a time may end a hair before its goal)
+      for (const [i, q] of G.items) if (st.items[i] < q - 1e-6) { kind = 'item'; what = i; amt = q - st.items[i]; hit = true; break }
       if (!hit) { for (const [m, x] of G.mxp) if (st.mxp[m] < x - 1e-6) return ins(this.master(st, T.mskill[m])); if (G.gp) { const a = this.choose(st, this.src(st, 'gp'), G.gp - this.funds(st)); return a ? ins([this.do(a, ['goal', 0, 0])]) : null } return null }
     }
     if (kind === 'item' && what === T.coins && g[k] && g[k].k === 'item' && g[k].s) { g.splice(k, 1); return k }      // bundles for sale are only worth it for coins that are left over
@@ -615,6 +659,14 @@ class Planner extends Core {
   strip(p) {
     const g = p.genes.filter((x, k) => { if (x.k === 'ord') return true; if (x.k === 'cut') return k > 0 && p.genes[k - 1].k !== 'cut'; const a = p.snap[k], b = p.snap[k + 1]; return b[0] !== a[0] || p.logs[k].length > 0 || !a[1].ab || !b[1].ab || !this.alike(a[1], b[1]) }); if (g.length === p.genes.length) return p
     const q = this.plan(g); try { this.simulate(q) } catch (e) { if (e instanceof Short) return p; throw e } return Math.abs(q.T - p.T) < 1e-3 ? q : p
+  }
+  /* Blocks that run for a time (weave.js, guide.js) get what they are for as their target again: what they have reached at their end. The plan plays the same, but later changes know what a block is good for. p (played) comes back where a block would play otherwise */
+  settle(p) {
+    const val = (s, u) => u[0] === 'xp' ? s.xp[u[1]] : u[0] === 'have' ? s.items[u[1]] : u[0] === 'mxp' ? s.mxp[u[1]] : u[0] === 'pool' ? s.pool[u[1]] : u[0] === 'marks' ? s.marks[u[1]] : u[0] === 'gp' ? this.funds(s) : NaN; let n = 0
+    const g = p.genes.map((x, k) => {
+      if (x.k !== 'do' || x.u[0] !== 'sec' || !(x.u.length === 5 || x.u.length === 3 && x.u[1] === 1)) return x; const [t0, a] = p.snap[k], [t1, b] = p.snap[k + 1], w = x.u.length === 5 ? x.u.slice(3) : ['gp', 0], v = val(b, w); if (!(t1 - t0 > 1) || !(v > val(a, w))) return x
+      const y = { ...x, u: [...w, v] }; if (x.u[1] === 1 && w[0] !== 'gp') y.h = 1; const st = this.copy(a); st.cm = a.cm; try { const t = this.play(st, t0, y, k, Infinity, null); if (Math.abs(t - t1) > 1e-4 || Math.abs(st.gp - b.gp) > 0.01) return x; for (let i = 0; i < this.nI; i++) if (Math.abs(st.items[i] - b.items[i]) > 0.001) return x } catch (e) { if (e instanceof Short) return x; throw e } n++; return y })
+    if (!n) return p; const q = this.plan(g); try { this.simulate(q) } catch (e) { if (e instanceof Short) return p; throw e } return Math.abs(q.T - p.T) < 1 ? q : p
   }
   clean(p) { const o = []; p.genes.forEach((x, k) => { if (x.k === 'buy' && this.passing(p, k)) return; if (x.k === 'cut') { if (o.length && o[o.length - 1].k !== 'cut') o.push(x); return } if (!p.n[k] && !p.logs[k].length) return; const y = o[o.length - 1]; if (y && x.k === 'do' && y.k === 'do' && y.a === x.a && y.c === x.c && x.u[0] !== 'sec' && y.u[0] !== 'sec' && ['e', 'h', 'f', 'd', 'sd'].every(i => String(x[i] || '') === String(y[i] || ''))) { o[o.length - 1] = x; return } o.push(x) }); return o }
   /* the plan without everything that hangs on a rare thing: the actions (no fights) that ask for item i, what only they can make and the blocks that use it, and i itself. The gaps are closed in other ways: while limit, fixes, these actions cannot be chosen.

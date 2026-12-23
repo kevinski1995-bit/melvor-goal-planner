@@ -21,6 +21,10 @@ def main(f, log=False):
     M.addCols(m, dear, np.zeros(m), np.full(m, inf), m, np.arange(m, dtype=np.int32), np.arange(m, dtype=np.int32), np.ones(m))
     S = S.tocsc(); S.sort_indices(); names = [d['rows'][i] for i in used]; us = np.where(up > 1e29, inf, up / q); M.addCols(n, c * q, lo / q, us, S.nnz, S.indptr[:-1].astype(np.int32), S.indices.astype(np.int32), S.data)
     free = np.flatnonzero(side); print('ready', m, n, int(own.sum()), int(new.sum()), '%.1f s' % (time.time() - t0), flush=True); idx = np.arange(m, m + n, dtype=np.int32)
+    # the plan as it is must do: what it lacks in some row (a part of a piece, by rounding) is not asked for
+    M.changeColsBounds(n, idx, np.where(own, us, lo / q), np.where(own, us, np.where(new, np.maximum(lo / q, 0), us))); M.changeRowBounds(m, -inf, inf); M.run(); v = np.array(M.getSolution().col_value)[:m]
+    for i in np.flatnonzero(v > 0): b[i] -= v[i] * (1 + 1e-7) + 1e-12; M.changeRowBounds(int(i), float(b[i]), inf)
+    M.clearSolver(); print('open rows', [(names[i], round(float(v[i] / r[i]), 3)) for i in np.flatnonzero(v > 0)[:8]], '%.1f s' % (time.time() - t0), file=sys.stderr, flush=True)
     for line in sys.stdin:
         j = json.loads(line); t1 = time.time(); g = np.random.default_rng(j['seed']); w = np.exp(g.normal(0, 0.6, n)) if j['seed'] else np.ones(n); care = j.get('care', 0.1); x0 = np.fromfile(j['base'])[js] / q if j.get('base') else np.where(own, us, 0.)
         l = np.where(new & (x0 > 0), x0, lo / q); u = np.where(own, np.minimum(us, x0), us); h = hours * w

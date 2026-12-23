@@ -37,14 +37,16 @@ const bestCourse = (P, st0, l, price, cost = () => 0, log = 0) => {
   return { course: courseOf(P, st), gain: now - first }
 }
 
+/* what a state has of an item, and its money. Goods that were made for money (st.free) count as money at once, even where recipes could use up any amount of them */
+const held = (P, st, i) => P.enough[i] < 1e12 ? st.items[i] : st.items[i] - Math.min(st.items[i], st.free[i]), purse = (P, st) => { let v = st.gp; for (const i of P.sellL) if (!(P.enough[i] < 1e12) && st.free[i] > 0) v += Math.min(st.items[i], st.free[i]) * P.sell[i]; return v }
 /* every block that stays, with what it uses (it < 0) and gives */
 const fixedBlocks = (P, p, k0) => {
   const T = P.T, out = []
   for (let k = k0; k < p.genes.length; k++) {
     const g = p.genes[k]; if (!isFixed(P, g)) continue
-    const a = p.snap[k][1], b = p.snap[k + 1][1], it = new Map(), pool = [], xp = []; let gp = b.gp - a.gp
-    for (let i = 0; i < P.nI; i++) { const q = b.items[i] - a.items[i]; if (q > 1e-9 || q < -1e-9) it.set(i, q) }
-    for (const [w, i, x] of p.logs[k]) if (w === 'sell') { it.set(i, (it.get(i) || 0) + x); gp -= x * P.sell[i] }
+    const a = p.snap[k][1], b = p.snap[k + 1][1], it = new Map(), pool = [], xp = []; let gp = purse(P, b) - purse(P, a)
+    for (let i = 0; i < P.nI; i++) { const q = held(P, b, i) - held(P, a, i); if (q > 1e-9 || q < -1e-9) it.set(i, q) }
+    for (const [w, i, x] of p.logs[k]) if (w === 'sell' && P.enough[i] < 1e12) { it.set(i, (it.get(i) || 0) + x); gp -= x * P.sell[i] }
     for (let s = 0; s < T.skills.length; s++) { if (b.pool[s] !== a.pool[s]) pool.push([s, b.pool[s] - a.pool[s]]); if (b.xp[s] > a.xp[s]) xp.push([s, b.xp[s] - a.xp[s]]) }
     const act = g.k === 'do' && g.a !== 'AGI' ? P.act(g.a) : null, m = act ? act.m : -1, r = { k, g, sec: p.snap[k + 1][0] - p.snap[k][0], t: p.snap[k + 1][0], it, gp, pool, xp, m, gain: m >= 0 ? Math.max(0, b.mxp[m] - a.mxp[m]) : 0 }
     r.chain = g.a === 'AGI' || g.k === 'raze' || g.k === 'buy' && T.boosts[g.g].kind === 'agility' ? 'A' : g.k === 'do' ? 'C' : 'B' + k      // blocks of one chain stay in their order
@@ -60,12 +62,12 @@ const model = (P, p, cuts, fixed, opt = {}) => {
   const cost = [], lo = [], up = [], meta = [], flow = [], I = [], J = [], V = [], rhs = [], rname = []
   const row = (n, r = 0) => { rhs.push(r); rname.push(n); return rhs.length - 1 }, put = (c, l, u, m) => { cost.push(c); lo.push(l); up.push(u); meta.push(m); return cost.length - 1 }, set = (j, r, v) => { if (v && r >= 0) { I.push(r); J.push(j); V.push(v) } }, col = (c, l, u, m, e) => { const j = put(c, l, u, m); for (const [r, v] of e) set(j, r, v); return j }
   // things in a flow: items, money, pools, experience, mastery (parts), mastery of a tree
-  const GP = nI, PO = nI + 1, XP = PO + nS, MA = XP + nS, TW = MA + nM * nP, HP = TW + nM, NK = HP + 1
+  const GP = nI, PO = nI + 1, XP = PO + nS, MA = XP + nS, TW = MA + nM * nP, HP = TW + nM, MK = HP + 1, NK = MK + T.fam.length
   // widths of the parts of every mastery that is still open
   const need = new Map(), goalM = new Set(P.goal.mxp.map(z => z[0])); T.mids.forEach((_, m) => { if (T.mskill[m] === P.AGI) return; const G = segOf(T, m); for (let j = 0; j < nP; j++) { const a = Math.max(st0.mxp[m], G[j] * X99), b = G[j + 1] * X99; if (b > a + 1) need.set(m * nP + j, [a, b]) } })
   const pred = opt.pred || cuts.slice(1).map((b, f) => ({ begin: p.snap[cuts[f]][1].mxp, mid: middle(P, p, cuts[f], b).mxp, end: p.snap[b][1].mxp }))
   const acc = new Float64Array(NK), hit = [], plus = (k, v) => { if (!v) return; if (acc[k] === 0) hit.push(k); acc[k] += v; if (acc[k] === 0) acc[k] = 1e-300 }
-  const flowOf = (r, w, s) => { for (let n = 0; n < r.n; n++) { if (r.hurt > 0 && (n === r.fd || n === r.wd)) continue; const i = r.it[n], q = r.iq[n] * w; if (q < 0 && P.mat[i]) plus(GP, q * P.mat[i]); else plus(i, q) } if (r.hurt > 0) plus(HP, -r.need * w); plus(GP, r.gp * w); if (isP(s)) plus(PO + s, r.pool * w); plus(XP + s, r.xp * w); for (const z of r.xp2) plus(XP + z[0], z[1] * w) }
+  const flowOf = (r, w, s) => { for (let n = 0; n < r.n; n++) { if (r.hurt > 0 && (n === r.fd || n === r.wd)) continue; const i = r.it[n], q = r.iq[n] * w; if (q < 0 && P.mat[i]) plus(GP, q * P.mat[i]); else plus(i, q) } if (r.hurt > 0) plus(HP, -r.need * w); plus(GP, r.gp * w); if (isP(s)) plus(PO + s, r.pool * w); plus(XP + s, r.xp * w); for (const z of r.xp2) plus(XP + z[0], z[1] * w); for (const z of r.marks) plus(MK + z[0], z[1] * w) }
   const take = n => { const k = Int32Array.from(hit), v = new Float64Array(k.length); for (let z = 0; z < k.length; z++) { v[z] = acc[k[z]] / n; acc[k[z]] = 0 } hit.length = 0; return [k, v] }
   // gates: a level that a block of the plan asks for, or a step of a pool, that the plan reaches inside a phase, at the end of block e. What the program moves must not come too late for the blocks behind it
   const gates = Array.from({ length: K }, () => []), asks = (x, st) => x.k === 'do' ? x.a === 'AGI' ? [] : (a => [...a.reqs, ...(a.kind === 'combat' ? P.vars[x.c || 0].reqs : a.combos[x.c || 0].reqs)])(T.tiers[x.a].length > 1 ? P.tier(st, x.a) : P.act(x.a)) : x.k === 'buy' ? T.boosts[x.g].reqs : x.k === 'item' && P.shop.has(x.i) ? P.shop.get(x.i)[3] : []
@@ -81,7 +83,7 @@ const model = (P, p, cuts, fixed, opt = {}) => {
     for (let m = 0; m < nM; m++) st.mxp[m] = Math.max(st0.mxp[m], T.mskill[m] === P.AGI ? M.mxp[m] : Q.mid[m])
     // a pool that has reached a step keeps it until its skill is finished
     for (let s = 0; s < nS; s++) if (isP(s)) { if (!openAt(Q.begin, s)) { st.pool[s] = Math.min(M.pool[s], st0.pool[s]); continue } let top = st0.pool[s] / P.cap[s]; for (let k = cuts[0]; k <= cuts[f + 1] && p.snap[k][1] !== mid; k += 5) top = Math.max(top, p.snap[k][1].pool[s] / P.cap[s]); st.pool[s] = Math.max(M.pool[s], Math.min(1, top) * P.cap[s] * 1.000001) }
-    const can = q => q[0] === 3 ? S0.marks[q[1]] >= Math.min(1, q[2]) : q[0] === 2 ? P.shop.has(q[1]) || P.glove.has(q[1]) || P.has(M, q) : P.has(q[0] === 0 ? st : M, q)
+    const can = q => q[0] === 3 ? P.has(M, q) : q[0] === 2 ? P.shop.has(q[1]) || P.glove.has(q[1]) || P.has(M, q) : P.has(q[0] === 0 ? st : M, q)
     states.push(st)
     for (const key of keys) {
       const l = T.tiers[key], a0 = T.acts[l[0]], s = a0.skill, m = a0.m, two = several(a0); if (!a0.reqs.every(q => q[0] === 1 || can(q))) continue
@@ -108,8 +110,8 @@ const model = (P, p, cuts, fixed, opt = {}) => {
   }
   // the blocks of the plan itself, with what they did there: so the program can always do at least what the plan does
   if (opt.own !== false) for (let f = 0; f < K; f++) for (let k = cuts[f]; k < cuts[f + 1]; k++) {
-    const g = p.genes[k], sec = p.snap[k + 1][0] - p.snap[k][0], left = sec - (opt.spent && opt.spent.get(k) || 0); if (g.k !== 'do' || g.a === 'AGI' || isFixed(P, g) || !(left > 1)) continue; const act = P.act(g.a), a = p.snap[k][1], b = p.snap[k + 1][1], s = act.skill, two = several(act), it = new Map(); let gp = b.gp - a.gp, pool = b.pool[s] - a.pool[s]
-    for (let i = 0; i < nI; i++) { const q = b.items[i] - a.items[i]; if (q > 1e-9 || q < -1e-9) it.set(i, q) } for (const [w, i, x] of p.logs[k]) if (w === 'sell') { it.set(i, (it.get(i) || 0) + x); gp -= x * P.sell[i] } for (const [i, q] of it) plus(i, q); plus(GP, gp); for (let z = 0; z < nS; z++) if (b.xp[z] > a.xp[z]) plus(XP + z, b.xp[z] - a.xp[z])
+    const g = p.genes[k], sec = p.snap[k + 1][0] - p.snap[k][0], left = sec - (opt.spent && opt.spent.get(k) || 0); if (g.k !== 'do' || g.a === 'AGI' || isFixed(P, g) || !(left > 1)) continue; const act = P.act(g.a), a = p.snap[k][1], b = p.snap[k + 1][1], s = act.skill, two = several(act), it = new Map(); let gp = purse(P, b) - purse(P, a), pool = b.pool[s] - a.pool[s]
+    for (let i = 0; i < nI; i++) { const q = held(P, b, i) - held(P, a, i); if (q > 1e-9 || q < -1e-9) it.set(i, q) } for (const [w, i, x] of p.logs[k]) if (w === 'sell' && P.enough[i] < 1e12) { it.set(i, (it.get(i) || 0) + x); gp -= x * P.sell[i] } for (const [i, q] of it) plus(i, q); plus(GP, gp); for (let z = 0; z < nS; z++) if (b.xp[z] > a.xp[z]) plus(XP + z, b.xp[z] - a.xp[z]); for (let z = 0; z < T.fam.length; z++) if (b.marks[z] > a.marks[z]) plus(MK + z, b.marks[z] - a.marks[z])
     for (const m of P.mOf[s] || []) { const d = b.mxp[m] - a.mxp[m]; if (!(d > 0)) continue; const tree = two && two.some(z => z.m === m); if (tree) { plus(TW + m, d); continue } if (m !== act.m) { pool += d; continue } for (let j = 0; j < nP; j++) { const w = need.get(m * nP + j); if (w) plus(MA + m * nP + j, Math.max(0, Math.min(w[1], b.mxp[m]) - Math.max(w[0], a.mxp[m]))) } } if (isP(s)) plus(PO + s, pool)
     raw.push([f, KIND.own, g.a, g.c || 0, k, ...take(sec), left])
   }
@@ -118,44 +120,82 @@ const model = (P, p, cuts, fixed, opt = {}) => {
   const stay = cuts.slice(1).map((b, f) => [...(f ? [] : opt.pend || []), ...fixed.filter(r => r.k >= cuts[f] && r.k < b && !(r.g.k === 'item' && used.has(r.g.i)))]), own = new Float64Array(nM)
   const fix = stay.map(l => { const d = { it: new Float64Array(nI), gp: 0, pool: new Float64Array(nS), xp: new Float64Array(nS), t: 0 }; for (const r of l) { d.t += r.sec; d.gp += r.gp; for (const [i, q] of r.it) d.it[i] += q; for (const [s, q] of r.pool) d.pool[s] += q; for (const [s, q] of r.xp) d.xp[s] += q; if (r.m >= 0) own[r.m] += r.gain } return d })
   for (const d of fix) for (let i = 0; i < nI; i++) if (d.it[i] < -1e-6) used.add(i)
+  // a program for a part of the plan: at its end there is at least what the plan has there and still uses up later
+  const E = cuts[K] < p.genes.length ? p.snap[cuts[K]][1] : null, rest = new Float64Array(NK); if (E) {
+    const min = Float64Array.from(E.items, (_, i) => held(P, E, i)); let low = Infinity; for (let k = cuts[K]; k < p.snap.length; k++) { const x = p.snap[k][1]; for (let i = 0; i < nI; i++) { const h = held(P, x, i); if (h < min[i]) min[i] = h } low = Math.min(low, purse(P, x)) }
+    for (let i = 0; i < nI; i++) { rest[i] = held(P, E, i) - min[i]; if (rest[i] > 1e-6) used.add(i); else rest[i] = 0 } rest[GP] = purse(P, E) - low
+  }
   const eats = raw.some(z => z[5].includes(HP)), made = new Set(); if (eats) { for (const z of raw) for (let n = 0; n < z[5].length; n++) if (z[5][n] < nI && z[6][n] > 0) made.add(z[5][n]); for (const [i] of T.food) if (made.has(i) || st0.items[i] > 1) used.add(i) }      // food for thieves: whatever can be made
   // rows of each phase: what comes from before, is made and is used
   const at = [], keepR = [], ord = Array.from({ length: K }, () => new Map())
   // least that stays in each pool at the end of a phase. Where a skill is finished it may be used up, but only at the very end: so it pays for the last part of masteries, not for their slow first levels (rows k)
-  const low = states.map((S, f) => T.skills.map((_, s) => { if (!isP(s) || f + 1 === K || !openAt(pred[f].end, s)) return 0; const x = STEP[P.poolStep(S, s)] * P.cap[s]; return p.snap[cuts[f + 1]][1].pool[s] >= x - 1 || st0.pool[s] >= x - 1 ? x : 0 }))
+  const low = states.map((S, f) => T.skills.map((_, s) => { if (isP(s) && f + 1 === K && E) return Math.min(P.cap[s], E.pool[s]) * (1 - 1e-9); if (!isP(s) || f + 1 === K || !openAt(pred[f].end, s)) return 0; const x = STEP[P.poolStep(S, s)] * P.cap[s]; return p.snap[cuts[f + 1]][1].pool[s] >= x - 1 || st0.pool[s] >= x - 1 ? x : 0 }))
   for (let f = 0; f < K; f++) {
-    const d = fix[f], r = new Int32Array(NK).fill(-1), kr = new Int32Array(nS).fill(-1); at.push(r); keepR.push(kr); let gp = d.gp + (f ? 0 : st0.gp); for (const i of used) r[i] = row('i' + i + '|' + f, -d.it[i] - (f ? 0 : st0.items[i])); for (let i = 0; i < nI; i++) if (r[i] < 0 && d.it[i] > 0 && P.enough[i] < 1e12) gp += Math.max(0, d.it[i] - 1) * P.sell[i]; r[GP] = row('gp|' + f, -gp)
+    const d = fix[f], r = new Int32Array(NK).fill(-1), kr = new Int32Array(nS).fill(-1); at.push(r); keepR.push(kr); let gp = d.gp + (f ? 0 : purse(P, st0)); const end = f + 1 === K; for (const i of used) r[i] = row('i' + i + '|' + f, -d.it[i] - (f ? 0 : held(P, st0, i)) + (end ? rest[i] : 0)); for (let i = 0; i < nI; i++) if (r[i] < 0 && d.it[i] > 0 && P.enough[i] < 1e12) gp += Math.max(0, d.it[i] - 1) * P.sell[i]; r[GP] = row('gp|' + f, -gp + (end ? rest[GP] : 0))
     for (let s = 0; s < nS; s++) { if (isP(s)) { r[PO + s] = row('p' + s + '|' + f, -d.pool[s] - (f ? 0 : st0.pool[s])); const n = P.poolStep(states[f], s); if (low[f][s] === 0 && n > 0) kr[s] = row('k' + s + '|' + f, STEP[n] * P.cap[s] - d.pool[s] - (f ? 0 : st0.pool[s])) } r[XP + s] = row('x' + s + '|' + f, -d.xp[s] - (f ? 0 : st0.xp[s])) }
     for (const s of PAIR) for (const m of P.mOf[s]) r[TW + m] = row('w' + m + '|' + f); if (eats) r[HP] = row('h|' + f)
   }
   // progress of every part of a mastery, phase by phase: a later part never gets ahead of an earlier one
-  for (const [k, w] of need) {
+  const doneC = new Map(); for (const [k, w] of need) {
     const m = Math.floor(k / nP), j = k % nP, W = w[1] - w[0], d = Math.min(own[m], W), nx = j + 1 < nP ? need.get(k + 1) : null; own[m] -= d; for (let f = 0; f < K; f++) at[f][MA + k] = row('m' + m + '.' + j + '|' + f, f ? 0 : -d)
-    for (let f = 0; f < K; f++) { const c = col(0, f + 1 === K && goalM.has(m) ? W : 0, W, [f, KIND.done, m, 0, j], [[at[f][MA + k], -1], [f + 1 < K ? at[f + 1][MA + k] : -1, 1]]); if (j) { const o = ord[f].get(k); if (o >= 0) set(c, o, -1 / W) } if (nx && f + 1 < K) { const o = row('o' + m + '.' + j + '|' + f); ord[f].set(k + 1, o); set(c, o, 1 / W) } }
+    for (let f = 0; f < K; f++) { const c = col(0, f + 1 < K ? 0 : E ? Math.max(0, Math.min(W, E.mxp[m] - w[0])) * (1 - 1e-9) : goalM.has(m) ? W : 0, W, [f, KIND.done, m, 0, j], [[at[f][MA + k], -1], [f + 1 < K ? at[f + 1][MA + k] : -1, 1]]); if (!f) doneC.set(k, []); doneC.get(k).push(c); if (j) { const o = ord[f].get(k); if (o >= 0) set(c, o, -1 / W) } if (nx && f + 1 < K) { const o = row('o' + m + '.' + j + '|' + f); ord[f].set(k + 1, o); set(c, o, 1 / W) } }
   }
   gates.forEach((l, f) => { for (const g of l) { let x = g.x - (f ? 0 : g.i >= XP ? st0.xp[g.s] : st0.pool[g.s]); for (const r of stay[f]) if (r.k <= g.e) for (const [s, q] of g.i >= XP ? r.xp : r.pool) if (s === g.s) x -= q; g.r = row('ogate' + g.i + '.' + g.e + '|' + f, x) } })
-  const gate = (c, f, kind, key, j, k, v, early) => { for (const g of gates[f]) { if (kind === KIND.own ? j > g.e : g.i >= XP ? P.act(key).reqs.some(q => q[0] === 0 && q[1] === g.s && q[2] >= g.x) : !early) continue; const n = k.indexOf(g.i); if (n >= 0) set(c, g.r, v[n]) } }
-  for (const [f, kind, key, ci, j, k, v, w, early = 0] of raw) {
-    const r = at[f], kr = keepR[f], c = put(1, 0, kind === KIND.own ? w : Infinity, [f, kind, key, ci, j, w, early]); flow[c] = [k, v]; gate(c, f, kind, key, j, k, v, early); let gp = 0, all = 0
-    for (let n = 0; n < k.length; n++) { const i = k[n], q = v[n]; if (i === GP) { gp += q; all += q } else if (i < nI) { if (q > 0) all += q * P.sell[i]; if (r[i] >= 0) set(c, r[i], q); else if (P.enough[i] < 1e12) gp += q * P.sell[i] } else { set(c, r[i], q); if (i < XP && kr[i - PO] >= 0) set(c, kr[i - PO], q) } }
-    set(c, r[GP], gp)
-    if (kind === KIND.P && all > 50 && all > gp * 1.0001) { const c = put(1, 0, Infinity, [f, KIND.G, key, ci, j, w, early]); flow[c] = [k, v]; gate(c, f, kind, key, j, k, v, early); for (let n = 0; n < k.length; n++) { const i = k[n], q = v[n]; if (i < nI && q < 0 || i > GP && i < MA) { set(c, r[i], q); if (i < XP && kr[i - PO] >= 0) set(c, kr[i - PO], q) } } set(c, r[GP], all) }
-  }
-  for (const [k] of need) { const m = Math.floor(k / nP), j = k % nP, s = T.mskill[m]; for (let f = 0; f < K; f++) { const r = at[f]; col(0, 0, Infinity, [f, KIND.pay, m, 0, j], [[r[MA + k], 1], [r[PO + s], -1], [j < nP - 1 ? keepR[f][s] : -1, -1]]); if (PAIR.includes(s)) col(0, 0, Infinity, [f, KIND.two, m, 0, j], [[r[MA + k], 1], [r[TW + m], -1]]) } }
-  for (let f = 0; f < K; f++) {
-    const r = at[f], n = at[f + 1], S1 = p.snap[cuts[f + 1]][1]
-    for (const i of used) { if (P.sell[i] > 0 && P.enough[i] < 1e12) col(0, 0, Infinity, [f, KIND.sell, i, 0, 0], [[r[i], -1], [r[GP], P.sell[i]]]); if (P.glove.has(i)) { const n = P.glove.get(i)[2], gp = P.glovePrice(states[f], i); col(0, 0, Infinity, [f, KIND.glove, i, 0, 0], [[r[i], n], [r[GP], -gp]]) } }
-    for (const [i, [, gp, q, rq, c]] of P.shop) if (used.has(i) && !P.mat[i] && rq.every(z => P.has(states[f], z)) && c.every(([j]) => P.mat[j] || used.has(j))) { const e = new Map([[r[i], q]]); let g = -gp; for (const [j, x] of c) if (P.mat[j]) g -= x * P.mat[j]; else e.set(r[j], (e.get(r[j]) || 0) - x); e.set(r[GP], g); col(1e-3, 0, Infinity, [f, KIND.shop, i, 0, 0], e) }
-    if (eats) { const big = 0.8 * P.level(states[f].xp[T.skills.indexOf('melvorD:Hitpoints')]); for (const [i] of T.food) if (r[i] >= 0) { const h = Math.max(1, Math.min(P.foodHeal[i], big)); col(0, 0, Infinity, [f, KIND.eat, i, 0, 0, h], [[r[i], -1], [r[HP], h]]) } }      // a meal gives at most what is missing
-    P.estimate(states[f]); for (const i of used) { const l = P.sources(P.live(states[f]), 'item', i); if (!l.length) continue; let b = null; for (const z of l) if (!z[2].length && (!b || z[1] < b[1])) b = z; if (b && b[1] < 1e7) col(b[1], 0, Infinity, [f, KIND.fight, i, 0, 0], [[r[i], 1]]) }
-    // what is left goes to the next phase
-    if (n) { for (const i of used) col(0, 0, Infinity, [f, KIND.stock, i, 0, 0], [[r[i], -1], [n[i], 1]]); col(0, 0, Infinity, [f, KIND.money, 0, 0, 0], [[r[GP], -1], [n[GP], 1]]) }
-    for (let s = 0; s < nS; s++) {
-      if (isP(s)) col(0, low[f][s], P.cap[s], [f, KIND.pool, s, 0, 0], [[r[PO + s], -1], ...(n ? [[n[PO + s], 1], [keepR[f + 1][s], 1], ...gates[f + 1].filter(g => g.i === PO + s).map(g => [g.r, 1])] : [])])
-      col(0, n ? Math.min(S1.xp[s], X99) * (1 - 1e-9) : P.gXp[s] || 0, Infinity, [f, KIND.xp, s, 0, 0], [[r[XP + s], -1], ...(n ? [[n[XP + s], 1], ...gates[f + 1].filter(g => g.i === XP + s).map(g => [g.r, 1])] : [])])
+  // the same for goods and money: where the plan has just used up what it had of something (block e) and makes more of it only later, the later blocks do not help what is before. New blocks can always come in time
+  const goods = Array.from({ length: K }, () => new Map()); if (opt.own !== false && opt.goods !== false) for (let f = 0; f < K; f++) {
+    const by = new Map(), note = (i, k, q, left) => { let l = by.get(i); if (!l) by.set(i, l = []); l.push([k, q, left]) }
+    for (let k = cuts[f]; k < cuts[f + 1]; k++) { const a = p.snap[k][1], b = p.snap[k + 1][1], sold = new Map(); let gp = purse(P, b) - purse(P, a); for (const [w, i, x] of p.logs[k]) if (w === 'sell' && P.enough[i] < 1e12) { sold.set(i, (sold.get(i) || 0) + x); gp -= x * P.sell[i] } if (gp > 1 || gp < -1) note(GP, k, gp, purse(P, b)); for (const i of used) { const q = held(P, b, i) - held(P, a, i) + (sold.get(i) || 0); if (q > 1e-9 || q < -1e-9) note(i, k, q, held(P, b, i)) } }
+    for (const [i, l] of by) {
+      let all = 0; for (const [, q] of l) if (q > 0) all += q; if (!(all > 0)) continue; let come = all, since = 0; const es = []
+      l.forEach(([k, q, left], n) => { if (q > 0) { come -= q; since += q } else if (n + 1 < l.length && l[n + 1][1] > 0 && left < 0.05 * come) { if (es.length && since < 0.05 * all) es.pop(); else since = 0; es.push(k) } }); if (!es.length) continue
+      goods[f].set(i, es.map(e => { let x = f ? 0 : i === GP ? purse(P, st0) : held(P, st0, i); for (const r of stay[f]) if (r.k <= e) { if (i !== GP) { for (const [z, q] of r.it) if (z === i) x += q } else { x += r.gp; for (const [z, q] of r.it) if (q > 0 && at[f][z] < 0 && P.enough[z] < 1e12) x += q * P.sell[z] } } return { e, r: row('og' + (i === GP ? 'p' : i) + '.' + e + '|' + f, -x) } }))
     }
   }
-  const name = k => k < nI ? 'i' + k : k === GP ? 'gp' : k < XP ? 'p' + (k - PO) : k < MA ? 'x' + (k - XP) : k < TW ? 'm' + Math.floor((k - MA) / nP) + '.' + (k - MA) % nP : k < HP ? 'w' + (k - TW) : 'h'
+  const good = (c, f, i, v, j = -1) => { const l = goods[f].get(i); if (l) for (const g of l) if (j <= g.e && (j >= 0 || v > 0)) set(c, g.r, v) }
+  /* What else ties blocks together: the level of a mastery or the marks that a block asks for, the first piece of something that is worn from then on, and for a block of the plan the mastery that the plan had gained for it before (the share of the block that stays needs that share of it).
+     Rows of a phase: what was done by the end of the phase before and what comes in this one up to block e; rows over all phases (all): marks and pieces */
+  const late = new Map(), tie = (i, o) => { let l = late.get(i); if (!l) late.set(i, l = []); l.push(o) }, ties = (c, f, i, v, j = -1) => { const l = late.get(i); if (l) for (const o of l) if (f === o.f ? j <= o.e : o.all && f < o.f) set(c, o.r, v) }
+  if (opt.own !== false && opt.ties !== false) {
+    const fixGain = (m, f, e) => { let x = 0; for (let g = 0; g <= f; g++) for (const r of stay[g]) if (r.m === m && r.k <= e) x += r.gain; return x }, mast = (m, x, f, e, name) => {      // row: mastery m has gained what it takes to be at x
+      let sum = -fixGain(m, f, e); const l = []; for (let j = 0; j < nP; j++) { const w = need.get(m * nP + j); if (w && x > w[0]) { sum += Math.min(x, w[1]) - w[0]; l.push(m * nP + j) } } if (!(sum > 1)) return -1
+      const r = row(name + m + '.' + e + '|' + f, sum); for (const k of l) { if (f) set(doneC.get(k)[f - 1], r, 1); tie(MA + k, { f, e, r }) } return r }
+    for (let f = 0; f < K; f++) {
+      const A = p.snap[cuts[f]][1], seen = new Set(), reach = get => { let e = cuts[f]; while (e < cuts[f + 1] && !get(p.snap[e + 1][1])) e++; return e }
+      for (let k = cuts[f]; k < cuts[f + 1]; k++) {
+        for (const [t, i, x] of asks(p.genes[k], p.snap[k][1])) {
+          if (t !== 1 && t !== 3 || seen.has(t + ' ' + i + ' ' + x)) continue; seen.add(t + ' ' + i + ' ' + x)
+          if (t === 1) { if (T.mskill[i] === P.AGI || !(A.mxp[i] < x - 1e-6)) continue; const e = reach(S => S.mxp[i] >= x - 1e-6); if (e < k) mast(i, x, f, e, 'om') }
+          else { if (!(A.marks[i] < x - 1e-6)) continue; const e = reach(S => S.marks[i] >= x - 1e-6); if (e < k) tie(MK + i, { f, e, all: 1, r: row('ok' + i + '.' + e + '|' + f, x - st0.marks[i]) }) }
+        }
+      }
+    }
+    if (E) for (let i = 0; i < T.fam.length; i++) if (E.marks[i] > st0.marks[i] + 1e-6) tie(MK + i, { f: K - 1, e: cuts[K], all: 1, r: row('ok' + i + '.' + cuts[K] + '|' + (K - 1), (E.marks[i] - st0.marks[i]) * (1 - 1e-9)) })
+    for (const [f, kind, key, , k, , , w] of raw) { if (kind !== KIND.own) continue; const a = P.act(key), m = a.m; if (m < 0 || several(a) || T.mskill[m] === P.AGI) continue; const x = p.snap[k][1].mxp[m]; if (P.level(x) < P.level(st0.mxp[m]) + 3) continue; const r = mast(m, x, f, k - 1, 'oh'); if (r >= 0) { raw.tie ||= new Map(); raw.tie.set(k, [r, rhs[r] / w]); rhs[r] = 0 } }
+    for (let i = 0; i < nI; i++) { if (!(P.eqItem[i] || T.auto.some(z => z.k === 'item' && z.i === i)) || st0.items[i] >= 1 - 1e-9) continue; let e = -1; for (let k = cuts[0]; k < cuts[K]; k++) { const q = p.snap[k + 1][1].items[i]; if (q >= 1 - 1e-9) { if (e < 0) e = k } else if (e >= 0) { e = -2; break } } if (e < 0) continue
+      let f = 0; while (cuts[f + 1] <= e) f++; let x = 1 - 1e-9 - st0.items[i], n = 0; for (let g = 0; g <= f; g++) for (const r of stay[g]) if (r.k <= e) for (const [z, q] of r.it) if (z === i) x -= q; for (const z of raw) if (z[1] === KIND.own && z[4] <= e && z[5].includes(i)) n++; if (x > 1e-9 && n) tie(i, { f, e, all: 1, r: row('of' + i + '.' + e + '|' + f, x) }) }
+  }
+  const gate = (c, f, kind, key, j, k, v, early) => { for (const g of gates[f]) { if (kind === KIND.own ? j > g.e : g.i >= XP ? P.act(key).reqs.some(q => q[0] === 0 && q[1] === g.s && q[2] >= g.x) : !early) continue; const n = k.indexOf(g.i); if (n >= 0) set(c, g.r, v[n]) } }
+  for (const [f, kind, key, ci, j, k, v, w, early = 0] of raw) {
+    const r = at[f], kr = keepR[f], c = put(1, 0, kind === KIND.own ? w : Infinity, [f, kind, key, ci, j, w, early]); flow[c] = [k, v]; gate(c, f, kind, key, j, k, v, early); let gp = 0, all = 0; if (late.size) for (let n = 0; n < k.length; n++) ties(c, f, k[n], v[n], kind === KIND.own ? j : -1); if (kind === KIND.own && raw.tie && raw.tie.has(j)) { const [z, q] = raw.tie.get(j); set(c, z, -q) }
+    for (let n = 0; n < k.length; n++) { const i = k[n], q = v[n]; if (i === GP) { gp += q; all += q } else if (i < nI) { if (q > 0) all += q * P.sell[i]; if (r[i] >= 0) { set(c, r[i], q); good(c, f, i, q, kind === KIND.own ? j : -1) } else if (P.enough[i] < 1e12) gp += q * P.sell[i] } else if (i < MK) { set(c, r[i], q); if (i < XP && kr[i - PO] >= 0) set(c, kr[i - PO], q) } }
+    set(c, r[GP], gp); good(c, f, GP, gp, kind === KIND.own ? j : -1)
+    if (kind === KIND.P && all > 50 && all > gp * 1.0001) { const c = put(1, 0, Infinity, [f, KIND.G, key, ci, j, w, early]); flow[c] = [k, v]; gate(c, f, kind, key, j, k, v, early); for (let n = 0; n < k.length; n++) { const i = k[n], q = v[n]; if (i < nI && q < 0 || i > GP && i < MA) { set(c, r[i], q); if (i < XP && kr[i - PO] >= 0) set(c, kr[i - PO], q) } } set(c, r[GP], all); good(c, f, GP, all) }
+  }
+  for (const [k] of need) { const m = Math.floor(k / nP), j = k % nP, s = T.mskill[m]; for (let f = 0; f < K; f++) { const r = at[f]; ties(col(0, 0, Infinity, [f, KIND.pay, m, 0, j], [[r[MA + k], 1], [r[PO + s], -1], [j < nP - 1 ? keepR[f][s] : -1, -1]]), f, MA + k, 1); if (PAIR.includes(s)) col(0, 0, Infinity, [f, KIND.two, m, 0, j], [[r[MA + k], 1], [r[TW + m], -1]]) } }
+  for (let f = 0; f < K; f++) {
+    const r = at[f], n = at[f + 1], S1 = p.snap[cuts[f + 1]][1]
+    for (const i of used) { if (P.sell[i] > 0 && P.enough[i] < 1e12) good(col(0, 0, Infinity, [f, KIND.sell, i, 0, 0], [[r[i], -1], [r[GP], P.sell[i]]]), f, GP, P.sell[i]); if (P.glove.has(i)) { const n = P.glove.get(i)[2], gp = P.glovePrice(states[f], i); good(col(0, 0, Infinity, [f, KIND.glove, i, 0, 0], [[r[i], n], [r[GP], -gp]]), f, i, n) } }
+    for (const [i, [, gp, q, rq, c]] of P.shop) if (used.has(i) && !P.mat[i] && rq.every(z => P.has(states[f], z)) && c.every(([j]) => P.mat[j] || used.has(j))) { const e = new Map([[r[i], q]]); let g = -gp; for (const [j, x] of c) if (P.mat[j]) g -= x * P.mat[j]; else e.set(r[j], (e.get(r[j]) || 0) - x); e.set(r[GP], g); good(col(1e-3, 0, Infinity, [f, KIND.shop, i, 0, 0], e), f, i, q) }
+    if (eats) { const big = 0.8 * P.level(states[f].xp[T.skills.indexOf('melvorD:Hitpoints')]); for (const [i] of T.food) if (r[i] >= 0) { const h = Math.max(1, Math.min(P.foodHeal[i], big)); col(0, 0, Infinity, [f, KIND.eat, i, 0, 0, h], [[r[i], -1], [r[HP], h]]) } }      // a meal gives at most what is missing
+    P.estimate(states[f]); for (const i of used) { const l = P.sources(P.live(states[f]), 'item', i); if (!l.length) continue; let b = null; for (const z of l) if (!z[2].length && (!b || z[1] < b[1])) b = z; if (b && b[1] < 1e7) good(col(b[1], 0, Infinity, [f, KIND.fight, i, 0, 0], [[r[i], 1]]), f, i, 1) }
+    // what is left goes to the next phase
+    if (n) { for (const i of used) good(col(0, 0, Infinity, [f, KIND.stock, i, 0, 0], [[r[i], -1], [n[i], 1]]), f + 1, i, 1); good(col(0, 0, Infinity, [f, KIND.money, 0, 0, 0], [[r[GP], -1], [n[GP], 1]]), f + 1, GP, 1) }
+    for (let s = 0; s < nS; s++) {
+      if (isP(s)) col(0, low[f][s], P.cap[s], [f, KIND.pool, s, 0, 0], [[r[PO + s], -1], ...(n ? [[n[PO + s], 1], [keepR[f + 1][s], 1], ...gates[f + 1].filter(g => g.i === PO + s).map(g => [g.r, 1])] : [])])
+      col(0, n || E ? Math.min(S1.xp[s], X99) * (1 - 1e-9) : P.gXp[s] || 0, Infinity, [f, KIND.xp, s, 0, 0], [[r[XP + s], -1], ...(n ? [[n[XP + s], 1], ...gates[f + 1].filter(g => g.i === XP + s).map(g => [g.r, 1])] : [])])
+    }
+  }
+  const name = k => k < nI ? 'i' + k : k === GP ? 'gp' : k < XP ? 'p' + (k - PO) : k < MA ? 'x' + (k - XP) : k < TW ? 'm' + Math.floor((k - MA) / nP) + '.' + (k - MA) % nP : k < HP ? 'w' + (k - TW) : k === HP ? 'h' : 'k' + (k - MK)
   return { K, cuts, cost, lo, up, meta, flowOf: j => flow[j] && [...flow[j][0]].map((k, n) => [name(k), flow[j][1][n]]), I, J, V, rhs, rname, stay, fix, states, used, gates: gates.map(l => l.map(g => ({ pool: g.i < XP ? 1 : 0, s: g.s, e: g.e, x: g.x, k: g.k }))), ms: Date.now() - w0 }
 }
 
@@ -246,10 +286,10 @@ const stage = (P, q, X, stay, tm, opt = {}) => {
   return { lp, done: now() - t0 - fixT, fixT, left, pend, lossT, more }
 }
 
-/* ends of the phases: about the same time of free blocks in each, but where obstacles change */
-const cutsOf = (P, p, k0, K) => {
-  const N = p.genes.length, T = P.T, sum = [0], at = []; let last = -1e9; for (let k = k0; k < N; k++) { const x = p.genes[k], d = p.snap[k + 1][0] - p.snap[k][0]; sum.push(sum[sum.length - 1] + (isFixed(P, x) ? 0.1 : 1) * d); if (x.k === 'buy' && T.boosts[x.g].kind === 'agility') { if (p.snap[k][0] - last > 36000) at.push(k); last = p.snap[k][0] } }
-  const c = [k0], all = sum[sum.length - 1]; for (let f = 1; f < K; f++) { let b = -1; for (const k of at) if (k > c[c.length - 1] && (b < 0 || Math.abs(sum[k - k0] - all * f / K) < Math.abs(sum[b - k0] - all * f / K))) b = k; if (b > 0 && sum[b - k0] > sum[c[c.length - 1] - k0] + 0.2 * all / K) c.push(b) } c.push(N); return c
+/* ends of the phases: about the same time of free blocks in each, and where obstacles change if that is near. k1: the program ends there, and the rest of the plan stays */
+const cutsOf = (P, p, k0, K, k1 = p.genes.length) => {
+  const N = k1, T = P.T, sum = [0], at = []; let last = -1e9; for (let k = k0; k < N; k++) { const x = p.genes[k], d = p.snap[k + 1][0] - p.snap[k][0]; sum.push(sum[sum.length - 1] + (isFixed(P, x) ? 0.1 : 1) * d); if (x.k === 'buy' && T.boosts[x.g].kind === 'agility') { if (p.snap[k][0] - last > 36000) at.push(k); last = p.snap[k][0] } }
+  const c = [k0], all = sum[sum.length - 1]; for (let f = 1; f < K; f++) { let b = -1, far = Infinity; const A = new Set(at); for (let k = c[c.length - 1] + 1; k < N; k++) { const d = Math.abs(sum[k - k0] - all * f / K) + (A.has(k) ? 0 : 0.25 * all / K); if (d < far) { far = d; b = k } } if (b > 0 && sum[b - k0] > sum[c[c.length - 1] - k0] + 0.2 * all / K) c.push(b) } c.push(N); return c
 }
 /* solve, play the first phase, solve again from there ... */
 const roll = (P, p, k0, K, opt = {}) => {
@@ -268,7 +308,7 @@ const roll = (P, p, k0, K, opt = {}) => {
   // what is still open, blocks that could not be done first
   P.exact = false; for (const r of pend) q.genes.push(r.g); q.snap.length = Math.min(q.snap.length, q.genes.length - pend.length + 1); P.estimate(S()); const at = q.genes.length - pend.length, ok = P.repair(q, Infinity, at, 600); if (log) console.log(ok ? 'whole plan ' + hrs(q.T) + ' h, before ' + hrs(p.T) : 'no goal: ' + q.why?.kind + ' ' + q.why?.what, q.genes.length, 'blocks'); return ok ? q : null
 }
-module.exports = { hrs, several, model, solve, stage, roll, bestCourse, courseOf, setCourse, worthOf, course, fixedBlocks, cutsOf, isFixed, middle, SEG, KIND, run }
+module.exports = { hrs, several, model, solve, parts, stage, roll, bestCourse, courseOf, setCourse, worthOf, course, fixedBlocks, cutsOf, isFixed, middle, SEG, KIND, run }
 if (require.main === module) {
   const { weave } = require('./weave.js'), WEAVE = process.argv[2] === 'weave'; if (WEAVE) process.argv.splice(2, 1); const { Search } = require('./search.js'), { Conv } = require('./convert.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), [, , g, file, out, K, H, N] = process.argv, d = JSON.parse(fs.readFileSync(file)), P = new Search(T, T.goals[g], 1); let p = P.plan(d.genes.map(x => C.from(x))); P.start_ = P.root(); P.repair(p, Infinity, 0, 60)
   if (WEAVE) {
@@ -277,8 +317,8 @@ if (require.main === module) {
     const diff = q => { const by = new Map(), add = (r, w) => r.genes.forEach((x, k) => { const n = x.k === 'do' ? x.a.replace(/melvor..?:/g, '') : x.k; by.set(n, (by.get(n) || 0) + w * (r.snap[k + 1][0] - r.snap[k][0]) / 3600) }); add(q, 1); add(p, -1); console.log('  differences (hours):', [...by].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 24).map(([n, v]) => n + ' ' + v.toFixed(1)).join(' | ')) }
     const best = X => { let b = null; for (const step of (process.env.STEP || '1').split(',').map(Number)) { const w = Date.now(), q = weave(P, p, X, { log, secs: 240, step }); console.log(`step ${step}: ${q ? hrs(q.T) + ' h, ' + (q.T < p.T ? 'shorter by ' : 'longer by ') + (Math.abs(q.T - p.T) / 3600).toFixed(2) + ' h' : 'no plan'}, ${((Date.now() - w) / 1000).toFixed(0)} s`); if (q && log > 1) diff(q); if (q && q.T < (b || p).T - 1) save(b = q) } return b }
     if (process.env.X) { const X = JSON.parse(fs.readFileSync(process.env.X)); X.own = new Set(X.ownl); X.price = X.price.map(z => new Map(Object.entries(z))); best(X); process.exit(0) }
-    for (let n = 0; n < (+N || 1); n++) {
-      const k0 = Math.max(0, p.snap.findIndex(z => z[0] >= (+H || 0) * 3600)), cuts = cutsOf(P, p, k0, +K || 8), M = model(P, p, cuts, fixedBlocks(P, p, k0)), cares = (process.env.CARE || '0').split(',').map(Number); let fr = 0, near = null, b = null; for (let k = k0; k < p.genes.length; k++) if (!isFixed(P, p.genes[k])) fr += p.snap[k + 1][0] - p.snap[k][0]
+    let near = null; for (let n = 0; n < (+N || 1); n++) {
+      const k0 = Math.max(0, p.snap.findIndex(z => z[0] >= (+H || 0) * 3600)), to = p.snap.findIndex(z => z[0] >= (+process.env.TO || Infinity) * 3600), cuts = cutsOf(P, p, k0, +K || 8, to > k0 ? to : p.genes.length), M = model(P, p, cuts, fixedBlocks(P, p, k0)), cares = (process.env.CARE || '0').split(',').map(Number); let fr = 0, b = null; if (log) console.log('phases from', cuts.map(k => hrs(p.snap[k][0])).join(' ')); for (let k = k0; k < cuts[cuts.length - 1]; k++) if (!isFixed(P, p.genes[k])) fr += p.snap[k + 1][0] - p.snap[k][0]
       for (const care of cares) {
         const t1 = Date.now(), X = solve(M, '/tmp/weave' + process.pid, 300, near, log, care), sum = (f, g) => X.used.reduce((s, u) => s + (f(u) ? g(u) : 0), 0); near = X.near
         console.log(`round ${n}, care ${care}: free ${hrs(fr)} h in the plan, ${hrs(X.value)} h in the program (${hrs(sum(u => u.kind === KIND.own, u => u.s))} h of them blocks of the plan), solved after ${((Date.now() - t1) / 1000).toFixed(0)} s, ${((Date.now() - t) / 1000).toFixed(0)} s in all`); if (process.env.KEEPX) fs.writeFileSync(process.env.KEEPX + care, JSON.stringify({ ...X, ownl: [...X.own], near: [], price: X.price.map(z => Object.fromEntries(z)) }))

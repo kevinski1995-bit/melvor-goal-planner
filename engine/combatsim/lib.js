@@ -27,7 +27,8 @@ var __sim=function(cfg){
   P.prayerPoints=1e9; P.addPrayerPoints?.(1e9);
   for(const pr of (cfg.prayers||[])) P.togglePrayer(game.prayers.getObjectByID(pr),false);
   // agility course, constellations (upgrades bought), potion
-  const crs=game.agility.courses.get(game.defaultRealm); if(crs){crs.builtObstacles.clear(); for(const id of (cfg.obstacles||[])){const o=game.agility.actions.getObjectByID(id); crs.builtObstacles.set(o.category,o);} game.agility.computeProvidedStats(false);}
+  const crs=game.agility.courses.get(game.defaultRealm); if(crs){crs.builtObstacles.clear(); crs.builtPillars.clear(); for(const id of (cfg.obstacles||[])){const o=game.agility.actions.getObjectByID(id); crs.builtObstacles.set(o.category,o);} if(cfg.pillar){const o=game.agility.pillars.getObjectByID(cfg.pillar); if(!o)throw new Error('pillar '+cfg.pillar); crs.builtPillars.set(o.category,o);} game.agility.computeProvidedStats(false);}
+  game.petManager.unlocked.clear(); for(const id of (cfg.pets||[])){const o=game.pets.getObjectByID(id); if(!o)throw new Error('pet '+id); game.petManager.unlocked.add(o);} game.petManager.computeProvidedStats(false);
   for(const r of game.astrology.actions.allObjects){r.standardModifiers.forEach(x=>x.timesBought=0);r.uniqueModifiers.forEach(x=>x.timesBought=0);}
   for(const [id,t,n,q] of (cfg.astro||[])){const r=game.astrology.actions.getObjectByID(id); r[t==='s'?'standardModifiers':'uniqueModifiers'][n].timesBought=q;} game.astrology.computeProvidedStats(false);
   for(const p of game.potions.activePotions.values()) game.events.unassignMatchers(p.unassigners); game.potions.activePotions.clear(); game.potions.computeProvidedStats(false); game.potions.autoReuseActions?.clear?.();
