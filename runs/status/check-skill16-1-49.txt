@@ -1,0 +1,40 @@
+0 2026-12-23T16:17:53 machine 13
+AVG ranged magic ratio 1.000 tri 0.85 redf 1.25 red 0 E undefined combat:melvorD:MasterWizard:Rapid
+   USE melvorD:Zombie:Slash  food 360/173 #use=Whetstone iv 3000 kills 238 regen 2980 in 3208 att 839.5895378947698 775 hit 0.17476543901414368 0.16232258064516128 avg 25.50079491255962 L {"Attack":54,"Strength":71,"Defence":52,"Hitpoints":45,"Ranged":81,"Magic":55,"Prayer":84,"Slayer":83}
+AVG ranged melee ratio 1.013 tri 1.1 redf 0.95 red 0.038 E undefined combat:melvorD:MossGiant:Accurate
+AVG ranged melee ratio 0.996 tri 1.1 redf 0.95 red 0.0095 E undefined combat:melvorD:Ghost:Rapid
+AVG melee melee ratio 1.008 tri 1 redf 1 red 0 E undefined combat:melvorD:MasterFarmer:Slash
+AVG ranged melee ratio 1.000 tri 1.1 redf 0.95 red 0 E undefined combat:melvorF:UndeadWerewolf:Rapid
+AVG melee melee ratio 0.998 tri 1 redf 1 red 0.01 E undefined combat:melvorF:ScatteredGooMonster:Stab
+AVG melee magic ratio 0.991 tri 1.1 redf 0.75 red 0.045 E undefined combat:melvorF:Druid:Block
+   pot {"name":"melvorF:Improved_Reflexes+melvorF:Rapid_Heal|melvorF:Melee_Accuracy_Potion_IV#fam=Centaur+Dragon#use=Prayer_Scroll","pr":[7,8],"pot":3,"task":0,"fam":[4,9],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeAccuracyRating":45,"flatHPRegen":1,"rangedMaxHit":3,"rangedAccuracyRating":3,"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["meleeAccuracyRating",45],["flatHPRegen",1],["rangedMaxHit",3],["rangedAccuracyRating",3],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5]]},"em":{},"ratio":0.6666666666666666,"reqs":[[0,21,7028],[3,7,31],[3,15,16]],"smax":289,"each":2,"tm":null,"tem":null,"vs":{},"hit":[[["melee","ranged","magic"],"post",["dotCurrentHP",0.1,15,2.5]],[["ranged"],"post",["dotCurrentHP",0.1,15,2.5]]],"curse":null,"casts":[null,null,null],"items":[709,718,776]}
+   mods maxHit 0/20 agi:melvorF:RopeClimb,agi:melvorF:RopeJump,agi:melvorF:PipeClimb,agi:melvorF:CoalStones,agi:melvorF:TreeClimb,agi:melvorF:RaftDrifting
+melvorF:Druid:Block L 50  mh 95.0/106.0 min 3.0/4.0 | Adamant_Helmet_T_S,Adamant_Platelegs_T_G,Amulet_of_Glory,Bronze_Sword,Gods_Enhancement_Superior,Prayer_Scroll | melvorF:Improved_Reflexes+melvorF:Rapid_Heal|melvorF:Melee_Accuracy_Potion_IV#fam=Centaur+Dragon#use=Prayer_Scroll | 6 18
+AVG magic melee ratio 0.995 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorD:ConfusedPirate:Magic
+AVG ranged melee ratio 1.011 tri 1.1 redf 0.95 red 0.038 E undefined combat:melvorF:ScatteredGooMonster:Longrange
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean   -0.9 % max 10.4 % 
+minHit      12 mean   -2.1 % max 25.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean    1.3 % max 8.3 % 
+enemyHit    12 mean    3.4 % max 19.0 % 
+hit         12 mean    0.0 % max 0.0 % 
+kills       12 mean    0.2 % max 2.2 % 
+kills pair    3 mean    0.1 % max 0.6 % 
+summxp       5 mean   -0.9 % max 1.7 % 
+tablets      5 mean   -0.1 % max 0.5 % 
+gp          12 mean   -0.6 % max 5.5 % 
+xp          12 mean   -0.0 % max 2.2 % 
+hpxp        12 mean   -0.0 % max 2.2 % 
+prayxp       9 mean    0.3 % max 2.2 % 
+marks       53 mean   -1.1 % max 11.2 % 
+pp           9 mean   -0.7 % max 3.5 % 
+food        10 mean   10.7 % max 108.0 % 
+ammo         5 mean   -0.1 % max 0.3 % 
+resist       9 mean   11.4 % max 26.7 % only model: 1
+use Whetstone    2 mean    0.5 % max 0.8 % 
+potion       3 mean    0.4 % max 1.1 % 
+runes        7 mean   -1.5 % max 5.9 % 
+use Prayer_Scroll    2 mean    0.2 % max 0.3 % 

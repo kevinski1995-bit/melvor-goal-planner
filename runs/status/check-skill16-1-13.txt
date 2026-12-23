@@ -1,0 +1,42 @@
+0 2026-12-23T16:17:53 machine 13
+AVG ranged ranged ratio 0.995 tri 1 redf 1 red 0.02 E undefined combat:melvorD:Bandit:Rapid
+AVG ranged melee ratio 1.009 tri 1.1 redf 0.95 red 0.019 E undefined combat:melvorD:SteelKnight:Rapid
+AVG ranged melee ratio 0.999 tri 1.1 redf 0.95 red 0.16149999999999998 E undefined combat:melvorF:ScatteredGooMonster:Rapid
+   USE melvorF:ScatteredGooMonster:Rapid  food 756/917 melvorF:Protect_from_Magic+melvorF:Mystic_Might#use=Prayer_Scroll iv 3100 kills 151 regen 6953 in 8006 att 1015.769836089482 1014.8 hit 0.1787269220170846 0.1807252660622783 avg 43.653217011995636 L {"Attack":50,"Strength":74,"Defence":79,"Hitpoints":84,"Ranged":84,"Magic":57,"Prayer":68,"Slayer":53}
+AVG magic melee ratio 0.997 tri 0.85 redf 1.25 red 0 E undefined combat:melvorD:ZombieHand:Magic
+   USE melvorD:ZombieHand:Magic  food 1367/2138 #fam=GolbinThief+Centaur#aura=SurgeI#curse=BlindingI iv 2900 kills 391.8 regen 2682 in 4861 att 570.9286376574245 604.6 hit 0.35996750609260764 0.37280846840886533 avg 21.566104702750664 L {"Attack":23,"Strength":29,"Defence":20,"Hitpoints":28,"Ranged":21,"Magic":22,"Prayer":19,"Slayer":20}
+   USE melvorD:BlackKnight:Slash  food 753/646 |melvorF:Magic_Assistance_Potion_III#use=Whetstone iv 3100 kills 205.2 regen 1075 in 1784 att 1032.1699651106258 1024.2 hit 0.08538235060077982 0.08123413395821129 avg 21.44230769230769 L {"Attack":30,"Strength":37,"Defence":54,"Hitpoints":38,"Ranged":54,"Magic":31,"Prayer":34,"Slayer":55}
+AVG melee melee ratio 0.997 tri 1 redf 1 red 0.01 E undefined combat:melvorD:AdamantKnight:Slash
+AVG magic melee ratio 1.003 tri 0.85 redf 1.25 red 0.075 E undefined combat:melvorF:ScatteredGooMonster:Defensive
+   mods maxHit 0/20, flatMaxHitpoints -3/0 agi:melvorF:RopeClimb,agi:melvorF:BalanceBeam,agi:melvorF:SteppingStones,agi:melvorF:MudCrawl
+melvorF:ScatteredGooMonster:Defensive L 5  mh 56.0/58.0 | Amulet_of_Calculated_Promotion,Gold_Topaz_Ring,Infernal_Cape,Staff_of_Air,Gods_Enhancement_Superior,Wizards_Scroll | melvorF:Thick_Skin+melvorF:Burst_of_Strength#fam=GolbinThief+Cyclops#use=Wizards_Scroll | 4 19
+AVG magic melee ratio 1.002 tri 0.85 redf 1.25 red 0.0125 E undefined combat:melvorD:Ghost:Magic
+AVG melee ranged ratio 0.995 tri 0.85 redf 1.25 red 0.0875 E undefined combat:melvorF:Thief:Block
+AVG magic ranged ratio 1.000 tri 1.1 redf 0.85 red 0 E undefined combat:melvorD:Bandit:Magic
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean   -0.3 % max 3.4 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean    0.2 % max 6.6 % 
+enemyHit    12 mean    3.1 % max 22.7 % 
+resist      10 mean   14.3 % max 90.0 % 
+hit         12 mean    0.0 % max 0.0 % 
+kills       12 mean   -0.2 % max 1.9 % 
+gp          12 mean   -0.2 % max 2.8 % 
+xp          12 mean   -0.2 % max 2.7 % 
+hpxp        12 mean   -0.2 % max 2.7 % 
+marks       53 mean   -0.9 % max 6.6 % 
+potion       5 mean    1.7 % max 7.2 % 
+food        10 mean   -3.2 % max 36.1 % 
+ammo         3 mean   -0.2 % max 0.6 % 
+prayxp       7 mean    0.1 % max 2.7 % 
+pp           7 mean    0.3 % max 0.6 % 
+use Prayer_Scroll    2 mean    0.0 % max 0.1 % 
+kills pair    4 mean    0.3 % max 1.0 % 
+summxp       5 mean   -0.2 % max 1.5 % 
+tablets      5 mean    0.8 % max 2.4 % 
+runes       26 mean    0.6 % max 7.6 % 
+use Whetstone    2 mean    0.5 % max 0.5 % 
+use Wizards_Scroll    1 mean    0.3 % max 0.3 % 
