@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:40",
+ "time": "2026-12-23T20:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6.9,
+ "load": 5.8,
+ "free": 5,
  "lp": true,
  "trade": [
-  "20:27:24 dung_Impending_Darkness 3496.12 -> 3467.87 h, 387 s | 2073.89 to 2691.37 h: 3496.03 -> 3467.87 h, free 226.01, program 172.68, 6 of 14 exchanges",
-  "20:31:38 all99      1675.67 -> 1675.67 h, 253 s | 3.22 to 380.17 h: 1675.67 -> 1675.67 h, free 332.15, program 315.60, 0 of 7 exchanges",
   "20:33:58 all90      960.05 -> 960.05 h, 140 s | 0.00 to 204.26 h: 960.05 -> 960.05 h, free 195.74, program 194.64, 0 of 7 exchanges",
   "20:34:10 fish99m_over 439.59 -> 439.59 h, 11 s | 245.97 to 341.28 h: 439.59 -> 439.59 h, free 107.66, program 107.66, 0 of 0 exchanges",
   "20:35:47 all80      574.06 -> 573.95 h, 96 s | 345.10 to 425.23 h: 574.06 -> 574.06 h, free 54.10, program 53.25, 0 of 7 exchanges",
-  "20:40:18 all99      1671.93 -> 1671.93 h, 270 s | 545.47 to 858.12 h: 1671.93 -> 1671.93 h, free 317.17, program 310.28, 0 of 7 exchanges"
+  "20:40:18 all99      1671.93 -> 1671.93 h, 270 s | 545.47 to 858.12 h: 1671.93 -> 1671.93 h, free 317.17, program 310.28, 0 of 7 exchanges",
+  "20:42:17 hp99       432.37 -> 430.15 h, 119 s | 0.00 to 276.08 h: 432.37 -> 432.19 h, free 28.56, program 28.11, 1 of 9 exchanges",
+  "20:44:40 all70      276.93 -> 276.93 h, 143 s | 5.59 to 94.08 h: 276.93 -> 276.93 h, free 80.43, program 79.70, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:37:45 fish99     76.552 -> 76.483 h 43 blocks 2838 summ99m_over@1.5 77.6 | later 0.04/4 hoist 0.02/19 trim 0.01/0 anneal 0.00/49 forgo 0.00/1 kitchen 0.00/0 invest 0.00/62 coins 0.00/0 guards 0.00/0 looks 0.00/0",
   "20:39:28 thiev99    231.953 -> 228.863 h 142 blocks 265 | looks 1.78/12 trim 0.73/1 forgo 0.47/2 invest 0.06/68 stretch 0.04/20 hoist 0.00/18 kitchen 0.00/0 guards 0.00/2 coins 0.00/0 later 0.00/11",
-  "20:40:00 wc99       138.464 -> 138.464 h 57 blocks 1387 | guards 0.00/2 forgo 0.00/0 hoist 0.00/10 kitchen 0.00/0 invest 0.00/47 anneal 0.00/74 looks 0.00/0 coins 0.00/0 trim 0.00/0 later 0.00/2"
+  "20:40:00 wc99       138.464 -> 138.464 h 57 blocks 1387 | guards 0.00/2 forgo 0.00/0 hoist 0.00/10 kitchen 0.00/0 invest 0.00/47 anneal 0.00/74 looks 0.00/0 coins 0.00/0 trim 0.00/0 later 0.00/2",
+  "20:42:40 mine99m    468.076 -> 468.076 h 126 blocks 436 astro50@2.9 468.1 | invest 1.05/15 hoist 0.12/23 spread 0.00/15 kitchen 0.00/0 forgo 0.00/2 coins 0.00/0 looks 0.00/0 rungs 0.00/40 rotate 0.00/0 shift 0.00/16 trim"
  ]
 }
