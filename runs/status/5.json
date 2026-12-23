@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:53",
+ "time": "2026-12-23T21:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6.1,
+ "load": 4.7,
+ "free": 4.2,
  "lp": true,
  "trade": [
-  "21:38:29 all99      1638.54 -> 1638.52 h, 110 s | 46.18 to 523.20 h: 1638.54 -> 1638.54 h, free 435.47, program 435.16, 0 of 0 exchanges",
-  "21:38:55 fletch99m_over 1013.20 -> 1013.20 h, 25 s | 531.53 to 820.22 h: 1013.20 -> 1013.20 h, free 428.56, program 386.13, 0 of 7 exchanges",
   "21:44:10 all99m_over 6101.20 -> 6101.14 h, 315 s | 3916.07 to 5259.50 h: 6101.14 -> 6101.14 h, free 1309.18, program 1250.06, 0 of 7 exchanges",
   "21:47:52 all99      1638.46 -> 1638.45 h, 222 s | 390.67 to 796.44 h: 1638.46 -> 1638.46 h, free 336.69, program 335.00, 0 of 7 exchanges",
   "21:48:29 mine99m    468.08 -> 468.08 h, 36 s | 29.64 to 159.84 h: 468.08 -> 468.08 h, free 157.49, program 154.85, 0 of 7 exchanges",
-  "21:52:10 all99      1625.50 -> 1625.50 h, 221 s | 310.96 to 744.33 h: 1625.50 -> 1625.50 h, free 411.62, program 401.16, 0 of 7 exchanges"
+  "21:52:10 all99      1625.50 -> 1625.50 h, 221 s | 310.96 to 744.33 h: 1625.50 -> 1625.50 h, free 411.62, program 401.16, 0 of 7 exchanges",
+  "21:53:37 all80      571.89 -> 571.75 h, 87 s | 228.99 to 358.18 h: 571.75 -> 571.75 h, free 78.58, program 78.40, 0 of 0 exchanges",
+  "21:54:32 slay80     120.96 -> 120.96 h, 55 s | 17.06 to 77.06 h: 120.96 -> 120.96 h, free 2.14, program 2.04, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:44:48 pray40     13.421 -> 13.399 h 75 blocks 296 dung_Earth_God_Dungeon@0.1 13.4",
-  "21:45:22 slay50     16.900 -> 16.892 h 88 blocks 157",
-  "21:45:55 pray50     19.822 -> 19.822 h 117 blocks 137"
+  "21:55:03 all99m     6634.944 -> 6598.932 h 2623 blocks 26 | rungs 22.99/76 trim 11.25/80 stretch 2.93/82 hoist 1.15/84 coins 0.92/75 invest 0.33/77 forgo 0.13/40 rotate 0.01/75 kitchen 0.00/73 guards 0.00/78 shift 0.00/7",
+  "21:56:02 slay60     30.544 -> 30.544 h 95 blocks 141 smith50@0.7 30.7",
+  "21:56:54 pray60     31.820 -> 31.301 h 132 blocks 148"
  ]
 }
