@@ -10,6 +10,7 @@ export const own = (id) => (most.get(id) === Infinity ? (S.loot[id] || 0) + (S.g
 export function free(id, q) {
   if (!sell.get(id) || charges.has(id)) return 0; let k = Math.max(keep.has(id) ? 1 : 0, Math.min(most.get(id) ?? Infinity, q - (S.loot[id] || 0))); for (const g of S.goals) if (g.t === 'item' && g.item === id) k = Math.max(k, g.qty); return Math.max(0, q - k)
 }
+export const charged = (id) => charges.has(id)
 export const useless = (id) => most.get(id) !== undefined && most.get(id) !== Infinity
 /* harvests come in on the side (from the player or another mod): they are never the product of a step for GP */
 let crops = null; export const grown = (id) => (crops ||= new Set(game.farming ? game.farming.actions.allObjects.map((a) => a.product && a.product.id) : [])).has(id)
@@ -100,7 +101,7 @@ export function snapshot(minFood, ch) {
   /* slots of the bank that do not come from the shop count as tokens; obstacles: how often they were built and which ones stand */
   const own = slots(), tok = game.bank.maximumSlots - 20 - own - (s.own.some((k) => /PillarofGenerosity/.test(k)) ? 10 : 0); s.bank = own; if (tok > 0 && meta.items.includes(TOKEN)) s.items[TOKEN] = (s.items[TOKEN] || 0) + tok
   s.built = meta.boosts.filter((b) => b[1] === 'agility').map(([k]) => { const u = upgrade(k), on = s.own.includes(k); return [k, u.obj && u.kind === 'agi' ? game.agility.getObstacleBuildCount(u.obj) : on ? 1 : 0, on] }).filter((z) => z[1] || z[2])
-  s.loot = { ...S.loot }; s.gath = { ...S.gath }
+  s.loot = { ...S.loot }; s.gath = { ...S.gath }; if (S.old) s.old = { ...S.old }
   return s
 }
 /* consumables that only the town gives: how many there are of each kind */
@@ -140,6 +141,8 @@ export const found = () => meta.marks.map((id) => { const a = game.summoning.act
 export function funds(st) { let f = game.gp.amount; const locked = game.bank.lockedItems; for (const [id, q] of st) { const p = sell.get(id); if (!p || charges.has(id)) continue; const i = item(id); if (!i || locked.has(i)) continue; f += free(id, q) * p } return f }
 const mastery = (sk, id) => { const k = skill(sk), a = k && k.actions.getObjectByID(id); return a ? k.getMasteryXP(a) : 0 }
 /* mastery experience that the goals still want in a skill, less what the mastery pool has above its last checkpoint (95 %) */
+/* loot that is quick to get again: item -> [the most that may be sold, seconds for a piece], see quick() in worker.js */
+export let quick = new Map(); export const setQuick = (l) => { quick = new Map((l || []).map(([i, q, s]) => [i, [q, s]])) }
 export let better = []; export const setBetter = (l) => { better = l || [] }      // see outdone() in auto.mjs
 let want = null; export const setWant = (m) => { want = m }
 function unpaid(s) { let r = 0; const l = want && want[s] || meta.mids.filter((z) => z[1] === s).map((z) => [z[0], xpFor(99)]); for (const [id, x] of l) r += Math.max(0, x - mastery(s, id)); const k = skill(s), m = game.realms.getObjectByID(REALM); return r - Math.max(0, k.getMasteryPoolXP(m) - 0.95 * k.getBaseMasteryPoolCap(m)) }

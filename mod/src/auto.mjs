@@ -102,16 +102,29 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       const want = Math.max(Math.ceil(per * 5), Math.ceil(all * (1 - part)) - have), n = Math.ceil(want / p.contains.items[0].quantity); raise(gpOf(p, n), b); buy(p, n)
     }
   }
+  /* every item that the plan still speaks of, in whatever role; what a step makes or sells does not count by itself */
+  let named = new Set(), of = null, at = -1
+  function wanted() {
+    const p = S.plan; if (!p) return new Set(); if (of === p && at === p.ptr) return named; of = p; at = p.ptr; named = new Set()
+    const walk = (x) => { if (typeof x === 'string') named.add(x); else if (x && typeof x === 'object') for (const k in x) if (k !== 'sells' && k !== 'product') walk(x[k]) }; for (const b of p.blocks.slice(p.ptr)) walk(b); return named
+  }
+  /* new loot that no later step needs and that is quick to get again, the quickest first: only whole stacks, because only those free a slot. The stock from before the plan stays (S.old), and so do the last piece of anything with a bonus, the goals and what the running step makes */
+  function loot() {
+    if (!S.plan || !S.old) return []; const now = S.plan.blocks[S.plan.ptr], need = wanted(), st = G.stock(), goals = new Set(G.plain(S.goals).map((g) => g.item))
+    return [...bank().items.keys()].filter((i) => { const q = G.quick.get(i.id); return q && qty(i) <= q[0] && !(S.old[i.id] > 0) && !G.keeps(i.id) && !G.charged(i.id) && !G.grown(i.id) && sellable(i) && !worn(i) && (st.get(i.id) || 0) >= qty(i) && !need.has(i.id) && !goals.has(i.id) && !(now && now.product === i.id) }).sort((a, b) => qty(a) * G.quick.get(a.id)[1] - qty(b) * G.quick.get(b.id)[1])
+  }
+  function away(i) { const q = qty(i); bank().processItemSale(i, q); if (S.loot[i.id]) S.loot[i.id] = Math.max(0, S.loot[i.id] - q); if (S.gath[i.id]) S.gath[i.id] = Math.max(0, S.gath[i.id] - q); if (S.mark && S.mark.st[i.id]) S.mark.st[i.id] -= q }
   const LOW = 5      // with fewer free slots than this, things without any use go and slots are bought with GP that the plan leaves over
   function room() {
     const b = bank(), free = () => b.maximumSlots - b.occupiedSlots, now = S.plan && S.plan.blocks[S.plan.ptr]; if (free() >= LOW) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() >= LOW) return true }
-    if (!(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0); if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
+    const l = loot(); while (l.length && free() < 2) away(l.shift()); if (free() >= LOW) return true      // a slot is short: first what is quick to get again goes, slots are bought when there is nothing of that kind left
+    if (!l.length && !(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0); if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
   }
   /* plain weapons and armour without any bonus go once a piece is there and can be worn that beats them in everything: the planner does not count them in the bank any more */
   function outdone(free) {
     const l = S.plan ? S.plan.blocks.slice(S.plan.ptr) : [], st = G.stock(); for (const [id, better] of G.better) {
       if (free() > 0) return; const i = G.item(id); if (!i || !(qty(i) > 0) || worn(i) || !sellable(i) || S.goals.some((g) => g.item === id) || l.some((b) => (b.gear || []).includes(id) || (b.parts || []).some((x) => (x.gear || []).includes(id)) || (b.sets || []).some((x) => (x.gear || []).includes(id)) || (b.needs || []).concat(b.cost || []).some((z) => z[0] === id))) continue
-      if (!better.some(([j, reqs]) => st.get(j) >= 1 && reqs.every(([s, q]) => G.skill(s) && G.skill(s).level >= q))) continue; const q = qty(i); bank().processItemSale(i, q); if (S.loot[id]) S.loot[id] = Math.max(0, S.loot[id] - q); if (S.mark && S.mark.st[id]) S.mark.st[id] -= q
+      if (!better.some(([j, reqs]) => st.get(j) >= 1 && reqs.every(([s, q]) => G.skill(s) && G.skill(s).level >= q))) continue; away(i)
     }
   }
   /* slots that the plan has not counted: n of them and SPARE more, those only with GP that the plan does not spend before its next step for GP (it has its own spare slots in the steps for slots) */

@@ -9,20 +9,21 @@ export async function setup(ctx) {
   sec.add([
     { type: 'dropdown', name: 'time', label: t('set_time'), default: '120', options: [['30', t('sec', { n: 30 })], ['120', t('min', { n: 2 })], ['300', t('min', { n: 5 })], ['900', t('min', { n: 15 })]].map(([value, display]) => ({ value, display })) },
     { type: 'switch', name: 'on', label: t('set_on'), default: true, onChange: () => setTimeout(() => S.state === 'ready' && calculate(false, true), 0) },
+    { type: 'dropdown', name: 'loot', label: t('set_loot'), default: '30', options: [['0', t('never')], ['10', t('min', { n: 10 })], ['30', t('min', { n: 30 })], ['60', t('min', { n: 60 })], ['120', t('min', { n: 120 })]].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => S.plan && calculate(false), 0) },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
   ])
 
   /* S: everything the screen shows. plan = {seconds, blocks, genes, ptr, base, firstSeconds, made}; blocks before ptr are done */
-  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '', loot: {}, gath: {}, packs: {}, mark: null, prefs: null }; G.setState(S)
+  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '', loot: {}, gath: {}, old: null, packs: {}, mark: null, prefs: null }; G.setState(S)
   let ready_ = false, lastStuck = 0, ui = null, worker = null, ready = null, id = 0, slot = 0
   const key = () => `goalPlanner:plan:${slot}:${game.characterName}`
   /* the game keeps characterStorage only for mods installed from mod.io, so the goals are in localStorage as well (local test of the ZIP) */
   const save = () => {
     try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e) }
-    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ v: VERSION, goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, gath: S.gath, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
+    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ v: VERSION, goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, gath: S.gath, old: S.old, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
   }
   const load = () => {
-    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.packs = d && d.packs || {}; S.mark = d && d.mark || null; S.better = d && d.better || 0; S.prefs = d && d.prefs || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
+    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.old = d && d.old || null; S.packs = d && d.packs || {}; S.mark = d && d.mark || null; S.better = d && d.better || 0; S.prefs = d && d.prefs || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
     if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.auto = !!d.auto; if (d.v !== VERSION) return true; S.plan = d.plan; if (S.plan) G.setWant(S.plan.masteries); S.done = d.done || 0 }      // a plan of another version is made anew
     return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
   }
@@ -53,10 +54,10 @@ export async function setup(ctx) {
   const EVERY = 600000
   async function calculate(fresh, soft = false) {
     const me = S.id = ++id, on = get('on', true) !== false, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
-    if (fresh) { S.better = 0; S.plan = null; S.done = 0; S.first = 0; S.packs = {}; S.loot = {}; S.gath = {} }      // with a new plan all that is there is stock
+    if (fresh) { S.better = 0; S.plan = null; S.done = 0; S.first = 0; S.packs = {}; S.loot = {}; S.gath = {}; S.old = null }      // with a new plan all that is there is stock
     S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return; if (sign(G.gifts(), hunted()) !== gifts) sync(worker)
     const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood, S.minCh), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
-    S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: G.plain(S.goals).map((g) => (g.t === 'pool' ? { ...g, xp: G.poolXP(g) } : g)), most: G.uses(), pools: G.pools(), found: G.found(), state, alt, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on, idle: fresh ? 0 : (Date.now() - (S.better || Date.now())) / 1000 }); S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
+    S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: G.plain(S.goals).map((g) => (g.t === 'pool' ? { ...g, xp: G.poolXP(g) } : g)), most: G.uses(), pools: G.pools(), found: G.found(), state, alt, loot: 60 * +get('loot', '30'), was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on, idle: fresh ? 0 : (Date.now() - (S.better || Date.now())) / 1000 }); S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
   }
   function receive(m) {
     if (m.type === 'plan') {
@@ -70,6 +71,7 @@ export async function setup(ctx) {
       if (other && (run || (same || S.soft) && m.seconds > (same ? old.seconds : old.seconds - cur.t - cur.dt * G.progress(cur, old.base || G.baseline(cur)).part) * 0.98) && G.activity(cur).state === 'match') { S.pending = m; S.plan = { ...old, id: m.id } }
       save(); ui.all()
     } else if (m.type === 'better') G.setBetter(m.list)
+    else if (m.type === 'quick') G.setQuick(m.list)
     else if (m.type === 'lack') { S.lack = m.list; ui.lack() }
     else if (m.type === 'work') { S.info = { ...S.info, elapsed: m.elapsed }; ui.status() }
     else if (m.type === 'on') { S.info = { ...S.info, on: m.elapsed }; ui.status() }
@@ -88,16 +90,19 @@ export async function setup(ctx) {
   /* all goals can be reached in the middle of a block, for example by a better drop than expected */
   function met() { if (!S.goals.length) return false; const st = G.stock(); return G.plain(S.goals).every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
+  /* old: what was there before the plan, or came in beside its steps (harvests, what the player does). It only shrinks when it is used up, and it is never sold as loot */
   function tally() {
     const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', m = S.mark, what = G.doing(), still = m && what && m.what === what      // still: the same action as at the last look
     const run = S.note === 'a_earn' || S.note === 'a_slot' || on && b.money ? 'loot' : on ? b.stock ? 'gath' : '' : still ? m.run : ''      // a new plan can already show the next step while the action of the old one still goes on
     const kind = m && (m.run === run || still || !run && !game.activeAction) ? m.run : ''      // only what comes in while the step goes on; what comes in once something else runs belongs to the stock. A step that has run out (nothing is active any more, for example after hours offline) counts to its end
+    if (!S.old && S.plan) S.old = Object.fromEntries(st); const mine = on || m && m.on && (still || !game.activeAction)
     if (m) for (const id of new Set([...st.keys(), ...Object.keys(m.st)])) {
       if (id.startsWith('kills:')) continue
       let d = (st.get(id) || 0) - (m.st[id] || 0); if (d > 0 && kind && !(kind === 'loot' && G.grown(id) && !G.makes(b, id))) S[kind][id] = (S[kind][id] || 0) + d
+      if (S.old) { if (d > 0 && (!mine || G.grown(id))) S.old[id] = (S.old[id] || 0) + d; if (S.old[id] > (st.get(id) || 0)) S.old[id] = st.get(id) || 0; if (!S.old[id]) delete S.old[id] }
       if (d < 0 && kind) for (const l of [S.gath, S.loot]) if (l[id]) { const q = Math.min(l[id], -d); l[id] -= q; d += q }
     }
-    S.mark = { run, what, st: Object.fromEntries(st) }; for (const l of [S.loot, S.gath]) for (const id in l) { const q = Math.min(l[id], (st.get(id) || 0) - (l === S.gath && S.loot[id] || 0));      // other steps use up the stock first, then what was gathered, the goods last
+    S.mark = { run, what, on: !!mine, st: Object.fromEntries(st) }; for (const l of [S.loot, S.gath]) for (const id in l) { const q = Math.min(l[id], (st.get(id) || 0) - (l === S.gath && S.loot[id] || 0));      // other steps use up the stock first, then what was gathered, the goods last
       if (q > 0) l[id] = q; else delete l[id] }
   }
   let last = 0

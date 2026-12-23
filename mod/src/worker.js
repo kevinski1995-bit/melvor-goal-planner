@@ -160,6 +160,7 @@ function root(P, s) {
   /* made for GP (loot) may be sold; steps for GP leave the rest of the stock alone, except what was gathered for them */
   st.free = new Array(P.nI).fill(0); st.hold = new Array(P.nI).fill(0); const loot = s.loot || {}, gath = s.gath || {}
   for (const k in s.items) { const i = ix.item.get(k); if (i !== undefined) { st.free[i] = Math.min(s.items[k], loot[k] || 0); st.hold[i] = Math.max(0, s.items[k] - (loot[k] || 0) - (gath[k] || 0)) } }
+  if (s.old) { st.old = new Array(P.nI).fill(0); for (const k in s.items) { const i = ix.item.get(k); if (i !== undefined) st.old[i] = Math.min(s.items[k], s.old[k] || 0) } }      // what was there before the plan keeps its slot, the rest is loot
   st.bank = s.bank || 0; st.bt = new Uint8Array(P.nB); for (const [k, n, on] of s.built || []) if (ix.boost.has(k)) st.bt[ix.boost.get(k)] = (on ? 128 : 0) | Math.min(127, n)
   st.ok = 0; P.relink(st); st.gp = s.gp; return st
 }
@@ -269,15 +270,20 @@ function phases(l) {
 function short(pl, g, k) { const dt = pl.snap[k + 1][0] - pl.snap[k][0]; return g.k === 'do' && g.u[0] === 'sec' && g.u[1] > dt * 1.1 + 5 ? { ...g, u: ['sec', dt * 1.1 + 5] } : g }
 
 /* the last way out with a bank that is almost full: where no plan at all could be found with the slots there are, it is made as if there were enough (`extra`, which leaves the price of slots alone). The page says so, and the next plan starts from the real number again */
-let told = false
+let told = false, quickly = null
+/* loot that is quick to get again (within T.loot seconds): the most of each item that may be sold, by the rule of the planner itself (stays), and the seconds for a piece */
+function quick(P) {
+  const out = []; if (!P.stays || !T.again) return out; for (let i = 0; i < P.nI; i++) { if (!(T.again[i] >= 0) || P.stays(i, 1)) continue; let lo = 1, hi = 2; while (hi < 1e8 && !P.stays(i, hi)) { lo = hi; hi *= 2 } while (hi - lo > 1) { const h = Math.floor((lo + hi) / 2); if (P.stays(i, h)) hi = h; else lo = h } out.push([T.items[i], lo, T.again[i]]) } return out
+}
 async function plan(m) {
-  if (m.most) T.most = m.most; T.pools = m.pools; T.found = m.found; const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1 && !(T.most && T.most[ix.item.get(k)] <= 0)).length, grace = !!m.grace, again = () => plan({ ...m, grace: true }), el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity, rough = false, marked = false      // rough: a long plan whose first steps are still being cleared up
+  if (m.loot >= 0) T.loot = m.loot; if (m.most) T.most = m.most; T.pools = m.pools; T.found = m.found; const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1 && !(T.most && T.most[ix.item.get(k)] <= 0)).length, grace = !!m.grace, again = () => plan({ ...m, grace: true }), el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity, rough = false, marked = false      // rough: a long plan whose first steps are still being cleared up
   const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = P.join(chk); if (stage === 'better' && best.T > sent * 0.9995 && rough === marked) return; marked = rough; const won = best; sent = won.T; send({ type: 'plan', id: m.id, stage, seconds: won.T, blocks: phases(show(P, won)), genes: won.genes.map((x, k) => C.to(short(won, x, k))), masteries: P.goal.mxp.length ? Object.fromEntries(T.skills.map((s, n) => [s, (P.masteries(n) || []).map(z => [T.mids[z.m], z.x, z.need])]).filter(z => z[1].length)) : null, roomy: !!grace, rough, elapsed: el() }) }
   try {
     const goal = goalOf(m.goals), core = new Core(T, goal); const make = (spare, aim = goal) => { reserve(spare); const p = new GoalSearch(T, aim, m.seed || (Date.now() & 0xffff), root(core, m.state)); if (grace) p.extra = 400; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; if (T.most) T.most.forEach((x, i) => { if (x > p.enough[i]) p.enough[i] = x }); for (const k of DUST) { const i = ix.item.get(k); if (i === undefined) continue; p.enough[i] = T.most ? T.most[i] : Infinity } return p }; P = make(1.4)      // items locked in the bank are never sold
     if (P.done(P.start_)) return send({ type: 'reached', id: m.id })
     if (!m.genes) { const w = P.lacks(P.start_); if (w) return send({ type: 'fail', id: m.id, kind: 'never', chain: w }) }
     if (!told) { told = true; send({ type: 'better', id: m.id, list: [...P.better()].map(([i, l]) => [T.items[i], l.map(([j, reqs]) => [T.items[j], reqs.filter(z => z[0] >= 0).map(([s, q]) => [T.skills[s], q])])]) }) }
+    if (quickly !== T.loot) { quickly = T.loot; send({ type: 'quick', id: m.id, list: quick(P) }) }
     const fit = l => { const p = P.plan(from(l)); P.until = Date.now() + 60000; const ok = P.repair(p, Infinity, 0, 2500); P.until = 0; if (!ok) return null; const q = P.plan(P.clean(p)); return P.repair(q, Infinity, 0, 50) && P.score(q) <= P.score(p) ? q : p }
     /* a long plan that is tight can fall apart with the reserve of food: then without it */
     const tried = l => { const p = fit(l); if (RESERVE === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l); if (q && (!p || P.score(q) < 0.95 * Q.score(p))) return q; P = Q; reserve(1.4); return p }
