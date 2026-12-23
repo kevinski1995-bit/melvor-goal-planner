@@ -26,7 +26,7 @@ const aims = (P, p) => {
   } return q
 }
 const loosen = (P, p) => {
-  if (!P.goal.mxp.length) return aims(P, p); const top = p.T * 1.01, turn = (x, k) => { if (x.k !== 'do' || x.u[0] !== 'xp' || x.u[1] === P.AGI || !(x.u[2] > X99) || !P.masteries(x.u[1])) return x; const s = p.snap[k + 1][1], R = P.unmastered(s, x.u[1]) - s.pool[x.u[1]]; return { ...x, u: ['pool', x.u[1], Math.max(0, R)] } }
+  if (!P.goal.mxp.length) return aims(P, p); const top = p.T * 1.01, turn = (x, k) => { if (x.k !== 'do' || x.u[0] !== 'xp' || x.u[1] === P.AGI || !(x.u[2] > X99) || !P.masteries(x.u[1])) return x; const s = p.snap[k + 1][1], R = P.owed(s, x.u[1]); return { ...x, u: ['pool', x.u[1], Math.max(0, R)] } }
   const q = P.plan(p.genes.map(turn)); if (P.repair(q, p.T * 1.002, 0, 60)) return q
   for (const x of p.genes.slice()) { const k = p.genes.indexOf(x); if (k < 0) continue; const y = turn(x, k); if (y === x) continue; const w = P.clone(p); w.genes[k] = y; const ok = P.repair(w, Math.min(top, p.T * 1.003), k, 30); if (process.env.LOG) console.log('loosen', k, x.a, ok ? ((w.T - p.T) / 3600).toFixed(2) + ' h' : 'no', y.u[2].toExponential(2)); if (ok) p = w }      // one by one where all at once do not fit
   return p
@@ -100,7 +100,7 @@ const steady = (P, p) => {
 /* Agility: only the obstacles that stand earn mastery themselves, and none once it is at 99, so a finished one should make room for another one that is still open */
 const rotate = (P, p, secs, found = p => P.publish?.(p)) => {
   const end = Date.now() + secs * 1000, T = P.T, R = P.rng, A = P.AGI, stat = { tried: 0, ok: 0, from: p.T }, dull = new Map(), mark = T.boosts.map(b => b.kind === 'agility' && b.group.startsWith('agi/') ? T.mids.indexOf(b.key.slice(4)) : -1), slot = g => +T.boosts[g].group.slice(4)
-  { const q = P.plan(p.genes.map((x, k) => { if (x.k !== 'do' || x.a !== 'AGI' || x.u[0] !== 'sec' || p.snap[k + 1][0] - p.snap[k][0] < 1e4) return x; const s = p.snap[k + 1][1]; return { ...x, u: ['pool', A, Math.max(0, P.unmastered(s, A) - s.pool[A])] } })); if (P.repair(q, p.T * 1.003, 0, 60)) p = q }
+  { const q = P.plan(p.genes.map((x, k) => { if (x.k !== 'do' || x.a !== 'AGI' || x.u[0] !== 'sec' || p.snap[k + 1][0] - p.snap[k][0] < 1e4) return x; const s = p.snap[k + 1][1]; return { ...x, u: ['pool', A, Math.max(0, P.owed(s, A))] } })); if (P.repair(q, p.T * 1.003, 0, 60)) p = q }
   let priced = null
   while (Date.now() < end) {
     if (P.newest) p = P.newest(p)
@@ -196,14 +196,14 @@ const shift = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) =
 }
 /* slayer coins that nothing asks for any more buy bundles of supplies: first what the money blocks would have to earn (from the first one on), then what single blocks make or gather. All at once, and one by one where that does not fit */
 const coins = (P, p, secs, found = p => P.publish?.(p)) => {
-  const end = Date.now() + secs * 1000, T = P.T, C = T.coins, stat = { tried: 0, ok: 0, from: p.T }; if (!P.packs.size) return { p, stat }
+  const end = Date.now() + secs * 1000, T = P.T, C = T.coins, stat = { tried: 0, ok: 0, from: p.T }; if (!P.wares.length) return { p, stat }
   const cost = i => P.shop.get(i)[4][0][1], worth = i => P.packs.get(i).reduce((s, [j, q]) => s + q * P.sell[j], 0), can = (st, i) => P.shop.get(i)[3].every(z => P.has(st, z))
   const list = (p, sale) => {      // [block, bundle, how many] for this plan
-    const n = p.genes.length, at = p.snap.map(z => z[1].items[C]), out = []; let min = at.slice(); for (let k = n - 1; k >= 0; k--) min[k] = Math.min(min[k], min[k + 1])
+    const n = p.genes.length, at = p.snap.map(z => z[1].items[C] - (sale ? z[1].hold[C] : 0)), out = []; let min = at.slice(); for (let k = n - 1; k >= 0; k--) min[k] = Math.min(min[k], min[k + 1])
     p.genes.forEach((x, k) => {
       if (x.k !== 'do' || min[k] < 1000) return; const s = p.snap[k][1]; let i = -1, m = 0
-      if (sale) { if (x.u[0] !== 'gp') return; for (const j of P.packs.keys()) if (can(s, j) && cost(j) <= min[k] && (i < 0 || worth(j) / cost(j) > worth(i) / cost(i))) i = j; if (i >= 0) m = Math.min(Math.floor(min[k] / cost(i)), Math.ceil((x.u[2] - P.funds(s)) / worth(i))) }
-      else { if (x.u[0] !== 'have') return; const l = P.bundles(x.u[1]).filter(z => can(s, z[0]) && cost(z[0]) <= min[k]).sort((a, b) => cost(a[0]) / a[1] - cost(b[0]) / b[1])[0]; if (!l) return; i = l[0]; m = Math.min(Math.floor(min[k] / cost(i)), Math.ceil((x.u[2] - s.items[x.u[1]]) / l[1])) }
+      if (sale) { if (x.u[0] !== 'gp') return; for (const j of P.wares) if (can(s, j) && cost(j) <= min[k] && (i < 0 || worth(j) / cost(j) > worth(i) / cost(i))) i = j; if (i >= 0) m = Math.min(Math.floor(min[k] / cost(i)), Math.ceil((x.u[2] - P.funds(s)) / worth(i))) }
+      else { if (x.u[0] !== 'have') return; const l = P.bundles(x.u[1]).filter(z => P.wares.includes(z[0]) && can(s, z[0]) && cost(z[0]) <= min[k]).sort((a, b) => cost(a[0]) / a[1] - cost(b[0]) / b[1])[0]; if (!l) return; i = l[0]; m = Math.min(Math.floor(min[k] / cost(i)), Math.ceil((x.u[2] - s.items[x.u[1]]) / l[1])) }
       if (i < 0 || !(m > 0)) return; out.push([k, i, m]); const c = m * cost(i); for (let j = k; j <= n; j++) min[j] -= c; for (let j = k - 1; j >= 0; j--) min[j] = Math.min(min[j], min[j + 1])
     }); return out
   }

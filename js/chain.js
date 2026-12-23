@@ -18,7 +18,7 @@ class Chain {
   }
   late(s) { const P = this.S, n = this.T.skills[s].slice(8); return P.cs.includes(s) ? s === P.STR || s === P.ATT ? 2 : s === P.PRAY || s === P.SLAY || s === P.HP ? 4 : 3 : n === 'Summoning' ? 1.5 : n === 'Township' ? 9 : ['Astrology', 'Agility', 'Thieving'].includes(n) ? 0 : 0.5 }      // fights with what the other skills can make
   piece(st, part, secs, seed, from = null) {      // best plan for one part from state st: [genes, end state, seconds]
-    const g = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [], ...part }; const Q = new Part(this.T, g, seed, st); Q.t0 = this.now || 0; if (this.goal.mxp.length) Q.mgoal = this.goal.mxp; Q.f0 = Q.funds(st); if (this.prices) Q.worth_ = { xp: this.goal.xp.filter(z => !part.xp?.some(y => y[0] === z[0]) && this.prices[this.T.skills[z[0]]]).map(z => [z[0], z[1], 0.8 * this.prices[this.T.skills[z[0]]]]), gp: this.rest > 3 ? 0.5 * Math.min(Q.cg, 1e-2) : 0 }; if (Q.done(st)) return [[], st, 0]
+    const g = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [], pools: this.goal.pools, ...part }; const Q = new Part(this.T, g, seed, st); Q.t0 = this.now || 0; if (this.goal.mxp.length) Q.mgoal = this.goal.mxp; Q.f0 = Q.funds(st); if (this.prices) Q.worth_ = { xp: this.goal.xp.filter(z => !part.xp?.some(y => y[0] === z[0]) && this.prices[this.T.skills[z[0]]]).map(z => [z[0], z[1], 0.8 * this.prices[this.T.skills[z[0]]]]), gp: this.rest > 3 ? 0.5 * Math.min(Q.cg, 1e-2) : 0 }; if (Q.done(st)) return [[], st, 0]
     for (const [i, q] of this.goal.items) Q.keep[i] = Math.max(q, Q.keep[i]); let p = null; if (from) { p = Q.plan(from); if (!Q.repair(p, Infinity, 0, 60)) return null; Q.last_ = 0; p = Q.anneal(p, secs, Q.rng.of([0.003, 0.02, 0.06])) } else p = Q.race(secs, 1500, 12); if (!p) return null; const e = p.snap.at(-1)[1]
     const n = p.genes.length - 1, z = g.xp.find(z => p.snap[n][1].xp[z[0]] < z[1] - 1e-6) || g.xp[0], u = z ? ['xp', z[0], z[1]] : ['sec', 0, p.snap[n + 1][0] - p.snap[n][0]]; return [p.genes.map((x, k) => x.k === 'do' && (x.u[0] === 'goal' || k === n) ? { ...x, u } : x), Q.copy(e), p.T, Q.score(p)]      // the last block stops as soon as the part is done, whatever it was meant for
   }
@@ -48,32 +48,14 @@ class Chain {
     const T_ = this.T, P = this.S, R = P.rng, G = p.genes, n = G.length, len = Math.min(n, R.of([8, 15, 25, 40, 60])); let k = P.byTime(p), i = Math.max(0, Math.min(n - len, k - R.int(len))), j = i + len; const st = p.snap[i][1], en = p.snap[j][1], T0 = p.snap[i][0], D = p.snap[j][0] - T0, later = P.later(G, j), end = j === n
     const goal = { xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [] }; for (let s = 0; s < P.nS; s++) { const want = end ? P.gXp[s] || 0 : Math.min(en.xp[s], Math.max(P.gXp[s] || 0, P.X(99) + 1e-6)); if (want > st.xp[s] * (1 + 1e-9) + 1) goal.xp.push([s, want * (1 - 1e-9)]) } if (end) { goal.items = this.goal.items; goal.gp = this.goal.gp } else { for (let x = 0; x < P.nI; x++) if (later[x] && en.items[x] > 1e-6) goal.items.push([x, en.items[x] * (1 - 1e-6)]); else if (this.gear[x] && en.items[x] >= 1 && st.items[x] < 1) goal.items.push([x, 1]); goal.gp = P.funds(en) * 0.999 }
     for (const [m, x] of this.goal.mxp) { const y = end ? x : Math.min(x, en.mxp[m]); if (y > st.mxp[m] + 1) goal.mxp.push([m, y * (1 - 1e-9)]) }
-    if (!goal.xp.length && !goal.items.length && !goal.mxp.length) return p; const Q = new Search(this.T, goal, R.int(1e9), P.copy(st)); Q.t0 = T0; if (this.goal.mxp.length) Q.mgoal = this.goal.mxp; let q = Q.plan(G.slice(i, j)); if (!Q.repair(q, Infinity, 0, 20)) return p
+    if (!goal.xp.length && !goal.items.length && !goal.mxp.length) return p; const Q = new Search(this.T, goal, R.int(1e9), P.copy(st)); Q.t0 = T0; Q.brim.set(this.S.brim); if (this.goal.mxp.length) Q.mgoal = this.goal.mxp; let q = Q.plan(G.slice(i, j)); if (!Q.repair(q, Infinity, 0, 20)) return p
     const t1 = q.T; q = Q.anneal(q, secs, R.of([0.002, 0.01, 0.04])); if (!(q.T < Math.min(t1, D) - 1)) return p; const m = q.genes.length - 1; if (m < 0) return p
     const new_ = q.genes.map((x, y) => { if (x.k !== 'do' || y < m && x.u[0] !== 'goal') return x; const a = q.snap[y][1], z = goal.xp.find(z => a.xp[z[0]] < z[1] - 1e-6 && (x.u[0] === 'goal' || y === m) && Q.act(x.a).skill === z[0]); return { ...x, u: z ? ['xp', z[0], z[1]] : Q.earns(x.u) ? ['gp', 0, Q.funds(q.snap[y + 1][1]) * (1 - 1e-9)] : ['sec', 0, q.snap[y + 1][0] - q.snap[y][0]] } })
     const e2 = q.snap[m + 1][1]; if (!end) for (let b = 0; b < P.nB; b++) if (en.own[b] && !e2.own[b] && T_.boosts[b].kind !== 'auto' && (T_.boosts[b].kind !== 'agility' || !T_.boosts[b].group)) new_.push({ k: 'buy', g: b })      // what was bought stays bought
     const w = P.clone(p); w.genes.splice(i, len, ...new_); if (!P.repair(w, p.T - 1, i, 12)) { if (log > 1) console.log('    stretch', i, len, (D / 3600).toFixed(1), (q.T / 3600).toFixed(1), 'rest', w.why?.kind, this.T.items[w.why?.what] || ''); return p }
     if (log) console.log(`    stretch ${i}+${len} ${(D / 3600).toFixed(1)} -> ${(q.T / 3600).toFixed(1)} h   plan ${(w.T / 3600).toFixed(1)}`); if (P.score(w) < P.score(p)) { this.swap = [G.slice(i, j), new_]; return w } return p
   }
-  /* single changes tried on the whole plan, only gains are kept: leave a block out, cut it short, or any move of the search. In long plans much is left over from earlier versions of the later parts. Returns [plan, changes made] */
-  /* blocks that run for a fixed time but train a skill of the goal: until the experience they reach, so that they end sooner when it comes from elsewhere */
-  aims(p) {
-    const P = this.S, q = P.clone(p); let c = 0; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.u[0] !== 'sec' || x.u[1] || x.a === 'AGI') return; const a = P.act(x.a), s = a.skill, y = p.snap[k + 1][1].xp[s]; if (a.kind !== 'combat' && P.gXp[s] > 0 && y > p.snap[k][1].xp[s] + 1) { q.genes[k] = { ...x, u: ['xp', s, y * (1 - 1e-9)] }; c++ } }); return c && P.repair(q, p.T + 60, 0, 15) ? q : p
-  }
-  /* what differs between two lists of blocks, as [[old part, new part]]; nothing if it is too long to be put into another plan */
-  diff(A, B) { let i = 0, a = A.length, b = B.length; while (i < a && i < b && A[i] === B[i]) i++; while (a > i && b > i && A[a - 1] === B[b - 1]) { a--; b-- } if (i === a) { if (a < A.length) { a++; b++ } else if (i) i-- } return a - i < 60 ? [[A.slice(i, a), B.slice(i, b)]] : [] }
-  whole(p, secs, share = 0.6, log = 0, near = 0.8) {
-    const P = this.S, R = P.rng, t0 = Date.now(), done = []; let n = 0; if (R.next() < 0.7) p = this.aims(p)
-    while (Date.now() - t0 < secs * 1000) {
-      if (n % 40 === 0) P.look(p, near && R.next() < near ? (R.next() < 0.5 ? R.int(p.genes.length) : P.byTime(p)) : null)
-      n++; let q, from, m = 'out'; if (R.next() < share) {
-        const w = P.win, k = R.next() < 0.7 ? w ? Math.min(p.genes.length - 1, w[0] + R.int(w[1] - w[0])) : R.int(p.genes.length) : Math.max(0, P.byTime(p)), x = p.genes[k], D = p.snap[k + 1][0] - p.snap[k][0]; q = P.clone(p); from = k; if (x.k === 'do' && D > 1800 && R.next() < 0.4) { q.genes[k] = P.bit(x, D * R.of([0.3, 0.5, 0.8, 0.9])); m = 'short' } else q.genes.splice(k, 1)
-      } else { const z = P.mutate(p); if (!z) continue; [m, q, from] = z }
-      const A = p.genes, B = q.genes.slice(); if (!P.repair(q, p.T - 1, Math.min(from, q.snap.length - 1), m === 'ruin' || m === 'style' ? 40 : 15)) continue; const g = P.clean(q); if (g.length < q.genes.length) { const r = P.plan(g); if (P.repair(r, p.T - 1, 0, 5) && P.score(r) <= P.score(q)) q = r } if (!(P.score(q) < P.score(p) - 1e-6)) continue
-      done.push(...this.diff(A, B))
-      if (log) console.log(`   ${((Date.now() - t0) / 1000).toFixed(0)} s ${m} ${((p.T - q.T) / 3600).toFixed(2)} -> ${(q.T / 3600).toFixed(1)}`); p = q
-    } P.look(p); this.S.tries += n; return [p, done]
-  }
+  whole(...a) { return this.S.whole(...a) }
   /* many workers on one plan: whoever finds a better stretch stores the plan at once, the others put their own finds into it. read() -> genes if the stored plan has changed since the last read, write(plan) -> stored? (only if better and nothing has changed) */
   together(p, secs, read, write, slice = 1, mix = [0.2, 0.6]) {      // slice: shorter turns when there is little time; mix: share of single blocks tuned, share of single changes in the rest
     const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u, g.m, g.x, g.l, g.e, g.f]); let mine = []
@@ -85,7 +67,7 @@ class Chain {
         }
       }
       if (mine.length && write(p)) mine = []; if (Date.now() - t0 > secs * 1000) return p
-      if (P.rng.next() < mix[0]) { this.S.look(p); const t1 = Date.now(); while (Date.now() - t1 < 6000 * slice) { const k = P.byTime(p, g => g.k === 'do'), q = k < 0 ? null : P.tune(p, k, (a, b) => mine.push(...this.diff(a, b))); if (q) p = q } continue }
+      if (P.rng.next() < mix[0]) { this.S.look(p); const t1 = Date.now(); while (Date.now() - t1 < 6000 * slice) { const k = P.byTime(p, g => g.k === 'do'), q = k < 0 ? null : P.tune(p, k, (a, b) => mine.push(...P.diff(a, b))); if (q) p = q } continue }
       if (P.rng.next() < mix[1]) { const [q, l] = this.whole(p, 6 * slice); p = q; mine.push(...l) } else { this.swap = null; const q = this.stretch(p, P.rng.of([2, 4, 8]) * slice); if (q !== p) { p = q; mine.push(this.swap) } }
     }
   }

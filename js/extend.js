@@ -40,10 +40,12 @@ const extend = (T, D) => {
 }
 /* level 99 of every single skill (the tables of the export end at 90, except for Slayer and Prayer), and with all its masteries */
 const singles = T => { for (const [g, z] of Object.entries(T.goals)) { const m = /^([a-z]+)90$/.exec(g); if (m && m[1] !== 'all') T.goals[m[1] + '99'] ||= { ...z, label: z.label.replace(/ 90$/, ' 99'), xp: [[z.xp[0][0], 13034431]] } }
-  for (const [g, z] of Object.entries(T.goals)) { const m = /^([a-z]+)99$/.exec(g), l = m && m[1] !== 'all' ? T.goals.all99m.mxp.filter(([q]) => T.mskill[q] === z.xp[0][0]) : []; if (l.length) T.goals[g + 'm'] ||= { ...z, label: z.label + ' + Masteries', mxp: l } } return T }
+  for (const [g, z] of Object.entries(T.goals)) { const m = /^([a-z]+)99$/.exec(g), l = m && m[1] !== 'all' ? T.goals.all99m.mxp.filter(([q]) => T.mskill[q] === z.xp[0][0]) : []; if (l.length) T.goals[g + 'm'] ||= { ...z, label: z.label + ' + Masteries', mxp: l } } return over(T) }
+/* the same goals for players with a mod that lets the mastery pool overflow (by +900 %): nothing of it gets lost, and the pool can pay every level */
+const over = T => { for (const [g, z] of Object.entries(T.goals)) if (/99m$/.test(g)) T.goals[g + '_over'] ||= { ...z, label: z.label + ' (Mastery Pool Can Overflow)', pools: 10 }; return T }
 /* what two trees share is not stored twice */
 const link = T => { if (!T.ext || T.linked) return T; for (const a of T.acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'side', 'fams', 'gear', 'combos', 'sets']) if (x[k]) a[k] = x[k]; a.two = [x, y] } Object.defineProperty(T, 'linked', { value: true, enumerable: false }); return T }
-module.exports = { extend, link, data, singles }
+module.exports = { extend, link, data, singles, over }
 if (require.main === module) {
   const T = JSON.parse(fs.readFileSync(FILE)), n = T.acts.length; extend(T, data(process.argv[2])); console.log(T.acts.length - n, 'pairs of trees,', T.acts.filter(a => a.rune).length, 'runes,', T.bonfire.length, 'bonfires,', T.agipot.map(p => p.name + ' ' + JSON.stringify(p.mods)).join(' '), '| agility gear', T.agigear.map(q => T.items[q[0]].split(':')[1] + ' ' + q[1] + ' ' + q[2].map(z => z.join(' ')).join(',')).join('; '))
   const s = JSON.stringify(T); fs.writeFileSync(FILE + '.tmp', s); fs.renameSync(FILE + '.tmp', FILE); fs.writeFileSync(FILE + '.gz', require('zlib').gzipSync(s, { level: 9 })); console.log((s.length / 1e6).toFixed(1), 'MB')

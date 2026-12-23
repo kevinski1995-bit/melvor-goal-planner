@@ -46,6 +46,7 @@ const fights = (T, D, { I, item, X, keep }) => {
   T.permit = I('melvorF:Merchants_Permit'); T.read = [I('melvorD:Message_In_A_Bottle'), T.permit]      // once read they have done their work for good: the secret fishing area, and gloves for 90 % of the price (shop.js, bank2.js of the game)
   T.packs = []; const buy = D.shopPurchases.filter(p => /:Slayer$/.test(p.category) && (p.contains.items || []).length > 1), needs = p => (p.purchaseRequirements || []).map(r => r.type === 'SkillLevel' ? [0, T.skills.indexOf(r.skillID), X(r.level)] : [9, 0, 1])
   for (const p of buy) { const i = I('pack:' + p.ns + ':' + p.id), c = p.cost.currencies[0]; if (p.cost.currencies.length > 1 || p.cost.items.length || c.type !== 'Fixed' || c.currency !== 'melvorD:SlayerCoins') throw new Error('price of ' + p.id); T.packs.push(i); T.open.push([i, p.contains.items.map(z => [I(z.id), z.quantity])]); T.shop.push([i, 0, 1, needs(p), [[T.coins, c.cost]]]) }
+  chests(T)
   for (const a of T.acts.filter(a => a.tiers && T.skills[a.skill] === 'melvorD:Herblore' && !a.reqs.some(q => q[0] === 1))) {      // three potions of a kind make one of the next tier, with the mastery that tier needs (herblore.js of the game: these upgrades are not in the data)
     const l = T.tiers[a.key].map(n => T.acts[n]); if (l.length !== 4 || l.some((b, k) => b.out[0][0] !== a.tiers[k])) throw new Error('tiers of ' + a.key); for (let k = 1; k < 4; k++) T.shop.push([a.tiers[k], 0, 1, [l[k].reqs.find(q => q[0] === 1)], [[a.tiers[k - 1], 3]]]) }
   { const b = T.boosts[T.cut.full]; if (b && !b.ok) { b.ok = 1; b.reqs.push([2, I('cleared:melvorF:Into_the_Mist'), 5]) } for (const p of D.shopPurchases) if (/GolbinRaid$/.test(p.category)) { const b = T.boosts.find(b => b.key === `shop:${p.ns}:${p.id}`); if (b) { b.mods = []; b.cm = [] } } }      // items for obstacles down to nothing instead of 5 %; what the shop of the Golbin Raid sells only counts in the raid (shop.js raidStats)
@@ -99,4 +100,8 @@ const special = (a, D) => {
   const dmg = a.damage.map(d => { if (d.damageType === 'Normal') return ['Normal', d.amplitude, 0]; if (d.maxRoll !== 'Fixed' && (d.maxRoll !== 'CurrentHP' || d.character !== 'Attacker')) throw new Error('unknown damage ' + a.id); return [d.maxRoll === 'Fixed' ? 'AFixed' : 'ACurrentHP', d.maxPercent, d.minPercent || 0] })
   return [{ p: a.defaultChance / 100, n: a.attackCount, d: a.attackInterval / 1000, cant: a.cantMiss, dmg, fx, life: a.lifesteal, normal: false, id: a.ns + ':' + a.id, ...a.minAccuracy ? { acc: a.minAccuracy } : {}, ...a.attackTypes ? { at: a.attackTypes } : {} }]      // acc: never misses only with this accuracy, at: only with these attacks
 }
-module.exports = { fights }
+/* the chests for a hundred shards of an element, opened at once: like the bundles, an entry of its own beside the closed chest */
+const chests = T => { for (const n of ['Fire', 'Water', 'Earth', 'Air']) {
+  const c = T.items.indexOf(`melvorF:${n}_Chest`), id = `pack:melvorF:${n}_Chest`, buy = T.shop.find(z => z[0] === c); if (T.items.includes(id)) continue; if (c < 0 || !buy || buy[2] !== 1 || buy[4].length !== 1) throw new Error('chest ' + n)
+  const i = T.items.push(id) - 1; T.sell.push(0); T.packs.push(i); T.open.push([i, T.open.find(z => z[0] === c)[1]]); T.shop.push([i, buy[1], 1, buy[3], buy[4]]) } }
+module.exports = { chests, fights }
