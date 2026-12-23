@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:12",
+ "time": "2026-12-23T20:17",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 5.7,
+ "load": 5,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "20:04:03 all90      963.09 -> 963.08 h, 175 s | 29.72 to 321.59 h: 963.09 -> 963.09 h, free 237.34, program 236.34, 0 of 7 exchanges",
-  "20:04:09 slay80     121.32 -> 121.32 h, 6 s | 39.58 to 99.58 h: 121.32 -> 121.32 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "20:05:08 all80      575.84 -> 575.38 h, 58 s | 7.12 to 95.78 h: 575.69 -> 575.69 h, free 92.37, program 91.99, 0 of 7 exchanges",
   "20:08:34 all99      1699.23 -> 1680.38 h, 206 s | 506.61 to 842.85 h: 1699.23 -> 1699.23 h, free 317.82, program 313.59, 0 of 7 exchanges",
   "20:08:48 cook99     184.29 -> 184.29 h, 13 s | 8.70 to 68.70 h: 184.29 -> 184.29 h, free 60.21, program 60.06, 0 of 0 exchanges",
-  "20:10:01 all70      277.87 -> 277.87 h, 72 s | 86.86 to 170.97 h: 277.87 -> 277.87 h, free 74.02, program 73.89, 0 of 0 exchanges"
+  "20:10:01 all70      277.87 -> 277.87 h, 72 s | 86.86 to 170.97 h: 277.87 -> 277.87 h, free 74.02, program 73.89, 0 of 0 exchanges",
+  "20:15:19 all90      962.41 -> 962.41 h, 318 s | 0.00 to 634.81 h: 962.41 -> 962.41 h, free 533.05, program 533.53, 0 of 0 exchanges",
+  "20:15:44 hp90       230.63 -> 230.63 h, 25 s | 43.18 to 113.15 h: 230.63 -> 230.63 h, free 2.38, program 2.38, 0 of 0 exchanges",
+  "20:17:15 all60      145.02 -> 145.02 h, 91 s | 27.72 to 87.72 h: 145.02 -> 145.02 h, free 52.37, program 52.08, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:07:34 herb10     1.674 -> 1.675 h 24 blocks 1595 pray10@0.1 1.7",
-  "20:07:59 herb20     1.983 -> 1.983 h 23 blocks 695",
-  "20:08:44 herb30     3.152 -> 3.152 h 23 blocks 1082 near 3.6"
+  "20:15:55 all80      575.844 -> 574.281 h 647 blocks 1126 | stretch 0.69/231 looks 0.40/198 hoist 0.24/64 later 0.22/97 coins 0.01/51 trim 0.00/1 guards 0.00/4 forgo 0.00/8 invest 0.00/152 kitchen 0.00/5",
+  "20:16:37 herb40     6.337 -> 6.337 h 32 blocks 566 str30@1.9 6.5",
+  "20:17:05 herb50     8.102 -> 8.102 h 34 blocks 337"
  ]
 }
