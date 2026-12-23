@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:59",
+ "time": "2026-12-23T21:04",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 7.8,
+ "load": 4.9,
+ "free": 7.7,
  "lp": true,
  "trade": [
-  "20:40:08 all90      960.05 -> 959.02 h, 337 s | 35.59 to 641.90 h: 960.05 -> 960.05 h, free 495.27, program 497.12, 0 of 0 exchanges",
   "20:47:47 all99      1661.41 -> 1659.99 h, 459 s | 848.30 to 1331.09 h: 1661.41 -> 1661.18 h, free 285.31, program 283.94, 1 of 14 exchanges",
   "20:49:11 summ90     130.87 -> 130.72 h, 83 s | 54.01 to 114.01 h: 130.87 -> 130.72 h, free 75.01, program 72.28, 3 of 14 exchanges",
   "20:55:25 all99      1659.95 -> 1659.95 h, 373 s | 565.90 to 996.40 h: 1659.95 -> 1659.95 h, free 387.35, program 385.45, 0 of 7 exchanges",
   "20:59:30 all99m_over 6135.90 -> 6133.57 h, 244 s | 3777.49 to 4865.25 h: 6135.90 -> 6135.90 h, free 1077.97, program 1071.44, 0 of 7 exchanges",
-  "20:59:49 wc99m_over 274.74 -> 274.74 h, 18 s | 178.92 to 244.41 h: 274.74 -> 274.74 h, free 65.31, program 64.64, 0 of 7 exchanges"
+  "20:59:49 wc99m_over 274.74 -> 274.74 h, 18 s | 178.92 to 244.41 h: 274.74 -> 274.74 h, free 65.31, program 64.64, 0 of 7 exchanges",
+  "21:04:52 all90      958.66 -> 957.23 h, 303 s | 549.78 to 672.71 h: 958.66 -> 958.66 h, free 50.91, program 50.48, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:55:43 def90      133.823 -> 133.709 h 198 blocks 33 | trim 0.06/7 hoist 0.03/55 kitchen 0.02/12 stretch 0.01/21 coins 0.00/0 later 0.00/0 guards 0.00/0 forgo 0.00/8 looks 0.00/17 invest 0.00/15",
-  "20:56:25 hp20       1.369 -> 1.364 h 17 blocks 1114 smith10@0.0 1.4",
-  "20:56:54 hp30       3.559 -> 3.559 h 40 blocks 253"
+  "21:01:33 hp60       27.774 -> 27.774 h 97 blocks 156",
+  "21:04:08 hp70       58.506 -> 58.401 h 100 blocks 310 near 64.5 | stretch 0.11/77 kitchen 0.00/0 trim 0.00/0 invest 0.00/40 looks 0.00/9 later 0.00/0 forgo 0.00/6 coins 0.00/0 guards 0.00/0 hoist 0.00/5",
+  "21:04:35 all99m_over 6137.468 -> 6131.167 h 2741 blocks 48 | rotate 4.76/152 trim 1.57/78 spread 1.55/86 later 1.52/151 stretch 0.86/76 coins 0.00/2 kitchen 0.00/81 guards 0.00/76 hoist 0.00/78 rungs 0.00/31"
  ]
 }
