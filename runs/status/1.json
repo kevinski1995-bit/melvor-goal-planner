@@ -1,10 +1,10 @@
 {
- "time": "2026-12-23T21:36",
+ "time": "2026-12-23T21:41",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 6.1,
+ "load": 5.5,
+ "free": 3.8,
  "lp": true,
  "trade": [
   "21:19:12 all99m_over 6118.24 -> 6106.57 h, 317 s | 434.60 to 1510.05 h: 6118.24 -> 6118.24 h, free 969.40, program 948.76, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "21:35:54 magic80    84.04 -> 84.04 h, 25 s | 0.85 to 60.85 h: 84.04 -> 84.04 h, free 82.88, program 82.23, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:33:14 craft60    10.500 -> 10.500 h 21 blocks 582",
-  "21:33:56 craft70    14.818 -> 14.818 h 38 blocks 1227 gp1m@3.4 14.8",
-  "21:36:12 all80      572.803 -> 572.713 h 660 blocks 904 | stretch 0.05/306 trim 0.04/11 later 0.00/218 forgo 0.00/27 invest 0.00/75 coins 0.00/27 looks 0.00/75 kitchen 0.00/37 hoist 0.00/26 guards 0.00/14"
+  "21:39:26 craft90    55.568 -> 55.568 h 40 blocks 1044 | guards 0.00/2 invest 0.00/64 trim 0.00/0 later 0.00/4 hoist 0.00/2 coins 0.00/0 looks 0.00/0 forgo 0.00/1 anneal 0.00/60 kitchen 0.00/1",
+  "21:40:07 rune10     0.167 -> 0.167 h 4 blocks 29664 dung_Bandit_Base@0.0 0.2",
+  "21:40:32 rune20     0.396 -> 0.396 h 10 blocks 11460"
  ]
 }
