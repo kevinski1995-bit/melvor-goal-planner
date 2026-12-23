@@ -58,16 +58,16 @@ class GoalSearch extends Search {
     }
     return this.realm_ = no
   }
-  /* dungeons that the goal leads through: they bring an item or are asked for by something on the way */
+  /* dungeons that the goal leads through: they bring an item or are asked for by something on the way. this.trades: skills that need a high level or mastery for it, the highest first */
   dungeons() {
-    const T = this.T, G = this.goal, o = new Set(), seen = new Set(), l = [...G.items.map(z => [2, z[0], 0]), ...G.own.map(g => [4, g, 0])]; this.realm(this.start_)
-    const add = (q, d) => { if ((q[0] === 2 || q[0] === 4) && !this.has(this.start_, [q[0], q[1], 1])) l.push([q[0], q[1], d]) }
+    const T = this.T, G = this.goal, o = new Set(), seen = new Set(), l = [...G.items.map(z => [2, z[0], 0]), ...G.own.map(g => [4, g, 0])]; this.realm(this.start_); const sk = new Map(), learn = (s, x) => { if (x >= this.X(70) && this.start_.xp[s] < x) sk.set(s, Math.max(sk.get(s) || 0, x)) }; for (const [m, x] of G.mxp) learn(T.mskill[m], x); for (const [s, x] of G.xp) learn(s, x)
+    const add = (q, d) => { if (q[0] === 0) learn(q[1], q[2]); else if (q[0] === 1) learn(T.mskill[q[1]], q[2]); if ((q[0] === 2 || q[0] === 4) && !this.has(this.start_, [q[0], q[1], 1])) l.push([q[0], q[1], d]) }
     for (let n = 0; n < l.length && n < 400; n++) {
       const [t, i, d] = l[n], id = t + '|' + i; if (seen.has(id) || d > 5) continue; seen.add(id)
       if (t === 4) { const b = T.boosts[i]; b.reqs.forEach(q => add(q, d + 1)); b.cost.forEach(z => add([2, z[0]], d + 1)); b.anc.forEach(g => add([4, g], d + 1)); continue }
-      const acts = [...this.makers(i), ...this.byItem.get(i) || []]; if (acts.length && acts.every(a => a.dung !== undefined)) for (const a of acts) o.add('dung_' + T.dung[a.dung].id.split(/[:/]/)[1]); const free = acts.some(a => a.dung === undefined && a.reqs.every(q => q[0] < 2)); if (free) continue      // a plain way is there
+      const acts = [...this.makers(i), ...this.byItem.get(i) || []]; if (acts.length && acts.every(a => a.dung !== undefined)) for (const a of acts) o.add('dung_' + T.dung[a.dung].id.split(/[:/]/)[1]); const free = acts.some(a => a.dung === undefined && a.tasks === undefined && a.reqs.every(q => q[0] < 2)); if (free) continue      // a plain way is there
       for (const a of acts) { a.reqs.forEach(q => add(q, d + 1)); (a.inp || []).forEach(z => add([2, z[0]], d + 1)) } for (const z of T.shop) if (z[0] === i) { z[3].forEach(q => add(q, d + 1)); z[4].forEach(y => add([2, y[0]], d + 1)) } for (const [c, m] of T.open) if (m.some(z => z[0] === i)) add([2, c], d + 1)
-    } return [...o]
+    } this.trades = [...sk].sort((x, y) => y[1] - x[1]).map(z => z[0]); return [...o]
   }
   /* tools, upgrades and constellations as early as they pay: each purchase is tried at the places from where its levels are reached on; what is missing for it (GP, material) is earned right before. The change stays when the whole plan gets shorter. In pieces: goes on where it stopped (this.turn) */
   early(p, secs) {
@@ -261,7 +261,7 @@ async function plan(m) {
   if (m.most) T.most = m.most; T.pools = m.pools; T.found = m.found; const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1 && !(T.most && T.most[ix.item.get(k)] <= 0)).length, grace = m.grace || Date.now() - roomy < 36e5 || vast && left < 20, again = () => { roomy = Date.now(); return plan({ ...m, grace: true }) }, el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
   const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = P.join(chk); if (stage === 'better' && best.T > sent * 0.9995) return; const won = best; sent = won.T; send({ type: 'plan', id: m.id, stage, seconds: won.T, blocks: phases(show(P, won)), genes: won.genes.map((x, k) => C.to(short(won, x, k))), masteries: P.goal.mxp.length ? Object.fromEntries(T.skills.map((s, n) => [s, (P.masteries(n) || []).map(z => [T.mids[z.m], z.x, z.need])]).filter(z => z[1].length)) : null, roomy: !!grace, elapsed: el() }) }
   try {
-    const goal = goalOf(m.goals), core = new Core(T, goal); const make = spare => { reserve(spare); const p = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); if (grace) p.extra = 400; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; if (T.most) T.most.forEach((x, i) => { if (x > p.enough[i]) p.enough[i] = x }); for (const k of DUST) { const i = ix.item.get(k); if (i === undefined) continue; p.enough[i] = T.most ? T.most[i] : Infinity } return p }; P = make(1.4)      // items locked in the bank are never sold
+    const goal = goalOf(m.goals), core = new Core(T, goal); const make = (spare, aim = goal) => { reserve(spare); const p = new GoalSearch(T, aim, m.seed || (Date.now() & 0xffff), root(core, m.state)); if (grace) p.extra = 400; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; if (T.most) T.most.forEach((x, i) => { if (x > p.enough[i]) p.enough[i] = x }); for (const k of DUST) { const i = ix.item.get(k); if (i === undefined) continue; p.enough[i] = T.most ? T.most[i] : Infinity } return p }; P = make(1.4)      // items locked in the bank are never sold
     if (P.done(P.start_)) return send({ type: 'reached', id: m.id })
     if (!m.genes) { const w = P.lacks(P.start_); if (w) return send({ type: 'fail', id: m.id, kind: 'never', chain: w }) }
     if (!told) { told = true; send({ type: 'better', id: m.id, list: [...P.better()].map(([i, l]) => [T.items[i], l.map(([j, reqs]) => [T.items[j], reqs.filter(z => z[0] >= 0).map(([s, q]) => [T.skills[s], q])])]) }) }
@@ -283,16 +283,29 @@ async function plan(m) {
     if (!best && !grace && vast) return again()
     /* the way that is always there: a shipped plan makes the character strong enough (dungeons first that bring what was missing), the goal follows from there. Half of that plan is tried next and so on, the search shortens the rest */
     const need = P.dungeons(), hard = need.some(k => seeds[k] && seeds[k].length > 250), rescue = () => {
-      const all = Object.keys(seeds).filter(k => /^dung_|^all99m?$/.test(k) && seeds[k].length > 100 && !need.includes(k)).sort((x, y) => (x === 'all99m') - (y === 'all99m') || seeds[x].length - seeds[y].length), l = need.filter(k => seeds[k]).sort((x, y) => seeds[y].length - seeds[x].length).slice(0, 4).concat(all), end = Date.now() + 100000
-      const go = (g, secs) => { P.until = Date.now() + secs * 1000; try { const p = P.plan(g); return P.repair(p, Infinity, 0, 2500) ? p : null } finally { P.until = 0 } }
+      const all = Object.keys(seeds).filter(k => /^dung_|^all99m?$/.test(k) && seeds[k].length > 100 && !need.includes(k)).sort((x, y) => (x === 'all99m') - (y === 'all99m') || seeds[x].length - seeds[y].length), l = need.filter(k => seeds[k]).sort((x, y) => seeds[y].length - seeds[x].length).slice(0, 4).concat(all), end = Date.now() + 100000; let lack = ''      // lack: the dungeon that was asked for when it failed
+      const go = (g, secs) => { P.until = Date.now() + secs * 1000; try { const p = P.plan(g); if (P.repair(p, Infinity, 0, 2500)) return p; lack = p.why && p.why.kind === 'item' && /^cleared:/.test(T.items[p.why.what]) ? 'dung_' + T.items[p.why.what].split(/[:/]/)[2] : ''; return null } finally { P.until = 0 } }
       const Q = P; P = make(1)      // without the reserve of food: such a long plan holds together far more quickly
-      for (const k of l) {
-        if (Date.now() > end) break; const g = from(seeds[k]), p = go(g.slice(), 60); if (!p) continue; take(p); post('first'); let lo = 0, hi = g.length
+      for (const k of l) {      // (l can grow in here)
+        if (Date.now() > end) break; const g = from(seeds[k]), p = go(g.slice(), 60); if (!p) { if (seeds[lack] && l.indexOf(lack) > l.indexOf(k)) { l.splice(l.indexOf(lack), 1); l.splice(l.indexOf(k) + 1, 0, lack) } continue } take(p); post('first'); let lo = 0, hi = g.length
         for (let n = 0; n < 5 && hi - lo > 4 && Date.now() < end; n++) { const mid = (lo + hi) >> 1, q = go(g.slice(0, mid), 10); if (q && P.score(q) < P.score(best)) { take(q); hi = mid } else lo = mid }
         const c = P.plan(P.clean(best)); if (P.repair(c, Infinity, 0, 50)) take(c); return
       } P = Q; reserve(1.4)
     }
     let saved = false; if (!best) for (let n = 0; n < 12 && !best; n++) { if (!saved && (n === (hard ? 1 : 4) || el() > 20)) { saved = true; rescue(); if (best) break } if (!saved) P.until = Date.now() + 12000; send({ type: 'try', id: m.id, n: n + 1 }); await pause(); P.temp = [4, 2, 8][n % 3]; const p = P.plan(); if (P.repair(p, Infinity, 0, n < 4 ? 600 : 3000)) take(p); else P.why = p.why; P.until = 0; P.temp = 4; if (me !== run) return; if (el() > 120) break }
+    /* a shipped plan for a skill that the goal needs far up is often a much better start than one made from nothing; several goals are also planned one by one and put together: that works whenever each of them can be reached */
+    const trades = (Q, take, until) => { Q.dungeons(); for (const n of Q.trades.slice(0, 3)) { const k = SEED[T.skills[n]] + '99', l = seeds[k]; if (!l || Date.now() > until) continue; const p = Q.plan(from(l)); Q.until = Math.min(until, Date.now() + 20000); if (Q.repair(p, Infinity, 0, 2500)) { const c = Q.plan(Q.clean(p)); take(Q.repair(c, Infinity, 0, 50) ? c : p) } Q.until = 0 } }
+    if (!old && (!best || best.T > 360000)) {
+      if (best && sent === Infinity) post('first'); await pause(); if (me !== run) return; trades(P, take, Date.now() + 45000)
+      if (m.goals.length > 1 && m.goals.length < 7) {
+        const spare = RESERVE, end = Date.now() + 90000, l = []; for (const g of m.goals) {
+          const Q = make(spare, goalOf([g])); let b = null; const keep = p => { if (!b || p.T < b.T) b = p }; if (Q.done(Q.start_)) continue
+          for (let n = 0; n < 3 && Date.now() < end; n++) { const p = Q.plan(); Q.until = Date.now() + 8000; if (Q.repair(p, b ? 2 * b.T : Infinity, 0, 1500)) keep(p); Q.until = 0 } for (const z of seedGenes([g]).slice(0, 1)) { const p = Q.plan(from(z)); Q.until = Date.now() + 20000; if (Q.repair(p, Infinity, 0, 2500)) keep(p); Q.until = 0 } if (!b || b.T > 360000) trades(Q, keep, end); if (b) l.push(b); await pause(); if (me !== run) return
+        }
+        reserve(spare); l.sort((x, y) => y.T - x.T); if (l.length) for (const o of [l, l.slice().reverse()]) { const p = P.plan(o.flatMap(b => b.genes)); P.until = Date.now() + 30000; if (P.repair(p, best ? best.T : Infinity, 0, 2500)) { const c = P.plan(P.clean(p)); take(P.repair(c, Infinity, 0, 50) ? c : p) } P.until = 0 }
+      }
+      if (best && sent < Infinity) post('better')
+    }
     if (!best && !grace) return again(); if (!best) { const w = P.why || {}; return send({ type: 'fail', id: m.id, kind: w.kind || '?', what: w.kind === 'item' || w.kind === 'glove' ? T.items[w.what] : w.kind === 'xp' ? T.skills[w.what] : null }) }
     const big = best.genes.length > 80; if (sent === Infinity && (!torn || big)) post('first')
     if (!big && m.budget > 15) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; const f = P.race(Math.min(12, m.budget * 0.2), 400), g = torn && f ? P.anneal(f, Math.min(12, m.budget * 0.25), 0.03) : f; take(g); post(sent === Infinity ? 'first' : 'better') }
