@@ -8,6 +8,7 @@ fs.writeFileSync(path.join(D, 'worker.js'), `/* built by mod/build.js, do not ed
 const T = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(J, 'tables.json.gz')))); T.goals = { all99: T.goals.all99, all99m: T.goals.all99m }
 fs.writeFileSync(path.join(D, 'tables.json'), JSON.stringify(T))
 const P = path.join(__dirname, '../runs/plans'), seeds = {}; for (const f of fs.readdirSync(P).filter(f => f.endsWith('.json'))) { const d = JSON.parse(fs.readFileSync(path.join(P, f))); if (d.genes) seeds[f.slice(0, -5)] = d.genes }
+for (const f of fs.readdirSync(path.join(__dirname, 'plans'))) seeds[f.slice(0, -5)] ||= JSON.parse(fs.readFileSync(path.join(__dirname, 'plans', f))).genes      // goals that runs/plans does not have
 fs.writeFileSync(path.join(D, 'seeds.json'), JSON.stringify(seeds, (k, v) => typeof v === 'number' ? +v.toPrecision(9) : v))
 for (const f of fs.readdirSync(S)) if (f !== 'worker.js') { let s = fs.readFileSync(path.join(S, f)); if (f === 'setup.mjs') s = s.toString().replace('__VERSION__', ver); fs.writeFileSync(path.join(D, f), s) }
 const zip = path.join(__dirname, `goal-planner-v${ver}.zip`); fs.rmSync(zip, { force: true }); execFileSync('zip', ['-9qr', zip, '.'], { cwd: D }); console.log(zip, (fs.statSync(zip).size / 1e3).toFixed(0), 'KB', Object.keys(seeds).length, 'seed plans')
