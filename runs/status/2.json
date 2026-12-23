@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:16",
+ "time": "2026-12-23T22:21",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 3.9,
+ "load": 5.2,
+ "free": 7.8,
  "lp": true,
  "trade": [
-  "21:58:09 all99m_over 6090.88 -> 6089.55 h, 334 s | 3515.76 to 4323.15 h: 6090.37 -> 6089.55 h, free 809.64, program 777.40, 1 of 9 exchanges",
-  "21:59:21 dung_StrongholdOfDragons 331.19 -> 331.19 h, 72 s | 88.91 to 263.28 h: 331.19 -> 331.19 h, free 47.60, program 47.64, 0 of 0 exchanges",
-  "22:01:53 all90      947.97 -> 947.97 h, 151 s | 357.14 to 488.15 h: 947.97 -> 947.97 h, free 125.52, program 125.38, 0 of 0 exchanges",
   "22:03:37 all99      1625.50 -> 1625.50 h, 104 s | 79.05 to 452.31 h: 1625.50 -> 1625.50 h, free 358.15, program 358.04, 0 of 0 exchanges",
   "22:04:48 fletch99m  1009.18 -> 1009.18 h, 70 s | 461.37 to 746.10 h: 1009.18 -> 1009.18 h, free 542.30, program 454.69, 0 of 7 exchanges",
-  "22:09:11 all99      1625.50 -> 1625.48 h, 262 s | 618.68 to 996.57 h: 1625.50 -> 1625.50 h, free 332.23, program 324.93, 0 of 7 exchanges"
+  "22:09:11 all99      1625.50 -> 1625.48 h, 262 s | 618.68 to 996.57 h: 1625.50 -> 1625.50 h, free 332.23, program 324.93, 0 of 7 exchanges",
+  "22:16:32 craft99m   943.30 -> 943.30 h, 18 s | 476.74 to 681.41 h: 943.30 -> 943.30 h, free 464.67, program 420.89, 0 of 7 exchanges",
+  "22:18:47 all99      1625.48 -> 1625.48 h, 134 s | 254.97 to 770.73 h: 1625.48 -> 1625.48 h, free 480.78, program 480.18, 0 of 0 exchanges",
+  "22:20:12 all60      142.32 -> 142.32 h, 85 s | 19.38 to 79.38 h: 142.32 -> 142.32 h, free 50.85, program 50.58, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:12:19 all99      1625.496 -> 1625.475 h 1272 blocks 0 | looks 0.01/152 trim 0.01/12 invest 0.00/187 later 0.00/152 kitchen 0.00/143 forgo 0.00/21 coins 0.00/150",
-  "22:13:02 magic70    37.717 -> 37.717 h 32 blocks 1342 rune99@3.6 37.9",
-  "22:15:58 magic80    84.040 -> 84.039 h 60 blocks 1889 | anneal 0.00/87 forgo 0.00/1 hoist 0.00/2 later 0.00/0 kitchen 0.00/0 coins 0.00/0 guards 0.00/0 invest 0.00/46 looks 0.00/0 trim 0.00/0"
+  "22:19:30 smith30    1.006 -> 1.006 h 12 blocks 10258 near 1.0",
+  "22:19:56 smith40    2.000 -> 2.000 h 11 blocks 3754",
+  "22:20:37 smith50    4.512 -> 4.500 h 12 blocks 4382 mine60@1.7 4.5"
  ]
 }
