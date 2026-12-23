@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:26",
+ "time": "2026-12-23T21:31",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 3.7,
+ "load": 4.7,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "21:07:41 all99m_over 6134.11 -> 6118.24 h, 507 s | 125.24 to 1831.49 h: 6134.11 -> 6134.11 h, free 1561.30, program 1526.01, 0 of 6 exchanges",
   "21:11:59 all99      1638.66 -> 1638.29 h, 257 s | 0.00 to 1030.26 h: 1638.66 -> 1638.66 h, free 910.46, program 908.04, 0 of 0 exchanges",
   "21:12:39 fire99m_over 799.76 -> 799.76 h, 40 s | 552.65 to 702.20 h: 799.76 -> 799.76 h, free 174.19, program 173.26, 0 of 7 exchanges",
   "21:20:23 all99      1638.29 -> 1638.29 h, 464 s | 116.61 to 997.86 h: 1638.29 -> 1638.29 h, free 756.70, program 750.84, 0 of 3 exchanges",
   "21:22:12 all80      572.80 -> 572.80 h, 109 s | 171.68 to 327.56 h: 572.80 -> 572.80 h, free 120.67, program 120.73, 0 of 0 exchanges",
-  "21:22:45 hp80       107.42 -> 107.42 h, 33 s | 17.50 to 77.50 h: 107.42 -> 107.42 h, free 2.26, program 2.26, 0 of 0 exchanges"
+  "21:22:45 hp80       107.42 -> 107.42 h, 33 s | 17.50 to 77.50 h: 107.42 -> 107.42 h, free 2.26, program 2.26, 0 of 0 exchanges",
+  "21:30:13 all99m_over 6105.24 -> 6101.43 h, 447 s | 2136.89 to 3831.59 h: 6105.24 -> 6105.24 h, free 1254.12, program 1234.36, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:24:56 all90      953.150 -> 949.411 h 956 blocks 624 | later 2.21/207 stretch 1.45/239 looks 0.05/75 trim 0.03/26 forgo 0.00/14 guards 0.00/7 invest 0.00/75 hoist 0.00/69 coins 0.00/75 kitchen 0.00/23",
-  "21:25:37 agi10      0.560 -> 0.560 h 4 blocks 19897 agi20 0.6",
-  "21:26:03 agi20      0.961 -> 0.961 h 4 blocks 8064"
+  "21:29:18 all99m_over 6118.242 -> 6101.426 h 2754 blocks 43 | later 19.99/79 stretch 3.10/77 looks 1.45/76 rungs 0.87/75 trim 0.72/55 forgo 0.46/50 kitchen 0.00/87 guards 0.00/79 hoist 0.00/76 coins 0.00/1 rotate 0.00/78 ",
+  "21:29:46 agi60      17.357 -> 17.357 h 24 blocks 476",
+  "21:30:27 agi70      35.056 -> 35.056 h 35 blocks 1162 near 37.3"
  ]
 }
