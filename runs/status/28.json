@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:15",
+ "time": "2026-12-23T20:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.6,
+ "load": 4.4,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "19:54:08 all99      1724.57 -> 1716.66 h, 484 s | 68.00 to 970.51 h: 1724.57 -> 1724.57 h, free 792.87, program 778.12, 0 of 2 exchanges",
-  "19:54:14 slay90     237.41 -> 237.41 h, 5 s | 30.06 to 90.06 h: 237.41 -> 237.41 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "19:57:32 all70      278.48 -> 278.48 h, 198 s | 30.74 to 117.96 h: 278.48 -> 278.48 h, free 87.59, program 86.32, 0 of 7 exchanges",
   "20:03:07 all90      963.24 -> 963.17 h, 334 s | 326.98 to 549.76 h: 963.24 -> 963.24 h, free 211.84, program 208.39, 0 of 7 exchanges",
   "20:10:55 summ99m    3603.69 -> 3532.37 h, 467 s | 1568.38 to 2568.14 h: 3603.67 -> 3532.37 h, free 1007.72, program 637.51, 3 of 7 exchanges",
-  "20:12:43 all60      145.02 -> 145.02 h, 107 s | 9.39 to 69.39 h: 145.02 -> 145.02 h, free 57.19, program 56.33, 0 of 7 exchanges"
+  "20:12:43 all60      145.02 -> 145.02 h, 107 s | 9.39 to 69.39 h: 145.02 -> 145.02 h, free 57.19, program 56.33, 0 of 7 exchanges",
+  "20:16:58 all99m_over 6205.79 -> 6203.74 h, 254 s | 3433.92 to 5345.96 h: 6205.79 -> 6205.79 h, free 1870.18, program 8312.92, 0 of 0 exchanges",
+  "20:17:01 agi99      247.81 -> 247.81 h, 2 s | 147.33 to 207.33 h: 247.81 -> 247.81 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "20:14:21 all80      575.844 -> 574.982 h 662 blocks 342 | looks 0.32/283 later 0.25/136 stretch 0.23/156 coins 0.06/28 trim 0.00/2 hoist 0.00/73 invest 0.00/82 guards 0.00/8 forgo 0.00/11 kitchen 0.00/30",
-  "20:14:31 rune50     4.599 -> 4.599 h 23 blocks 4388 near 4.9",
-  "20:14:51 rune60     10.334 -> 10.334 h 22 blocks 1374"
+  "20:19:12 herb10     1.674 -> 1.674 h 25 blocks 857 att30@0.0 1.7",
+  "20:19:37 herb20     1.983 -> 1.983 h 23 blocks 505",
+  "20:20:05 herb30     3.152 -> 3.144 h 26 blocks 312"
  ]
 }
