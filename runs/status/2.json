@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:31",
+ "time": "2026-12-23T20:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.1,
+ "load": 4.6,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "20:14:54 all90      962.21 -> 962.21 h, 212 s | 246.40 to 501.16 h: 962.21 -> 962.21 h, free 226.55, program 219.89, 0 of 7 exchanges",
-  "20:15:26 rune99m_over 735.04 -> 735.04 h, 32 s | 487.51 to 655.94 h: 735.04 -> 735.04 h, free 166.24, program 165.70, 0 of 7 exchanges",
   "20:17:12 all60      145.02 -> 144.57 h, 105 s | 22.32 to 82.32 h: 145.02 -> 145.02 h, free 53.59, program 52.77, 0 of 7 exchanges",
   "20:23:36 all99m_over 6203.74 -> 6202.48 h, 383 s | 3683.37 to 4597.64 h: 6203.74 -> 6202.48 h, free 909.48, program 901.36, 2 of 14 exchanges",
   "20:24:23 summ90     130.87 -> 130.87 h, 47 s | 14.65 to 74.65 h: 130.87 -> 130.87 h, free 73.44, program 73.56, 0 of 0 exchanges",
-  "20:28:17 all90      961.14 -> 960.05 h, 233 s | 165.91 to 455.56 h: 961.14 -> 961.14 h, free 203.23, program 200.21, 0 of 7 exchanges"
+  "20:28:17 all90      961.14 -> 960.05 h, 233 s | 165.91 to 455.56 h: 961.14 -> 961.14 h, free 203.23, program 200.21, 0 of 7 exchanges",
+  "20:34:31 all99      1675.67 -> 1671.88 h, 374 s | 467.07 to 683.78 h: 1675.67 -> 1675.50 h, free 208.67, program 205.82, 1 of 14 exchanges",
+  "20:34:48 wc99m_over 274.74 -> 274.74 h, 16 s | 16.09 to 76.09 h: 274.74 -> 274.74 h, free 79.95, program 79.95, 0 of 0 exchanges"
  ],
  "plans": [
-  "20:22:41 fletch20   0.732 -> 0.732 h 8 blocks 15164 near 0.7",
-  "20:29:56 all70      277.707 -> 277.462 h 512 blocks 1302 | stretch 0.20/420 coins 0.04/40 hoist 0.01/54 later 0.00/25 trim 0.00/7 invest 0.00/153 guards 0.00/7 forgo 0.00/29 looks 0.00/75 kitchen 0.00/3",
-  "20:30:37 fletch40   2.693 -> 2.691 h 16 blocks 6333 def90@0.0 2.7"
+  "20:33:01 all99m     6854.796 -> 6773.594 h 2595 blocks 34 | stretch 50.35/76 rungs 20.58/75 invest 10.05/83 later 3.51/76 forgo 3.12/72 rotate 1.43/79 looks 0.34/76 spread 0.25/78 coins 0.00/0 guards 0.00/76 hoist 0.00/7",
+  "20:33:28 fletch80   46.236 -> 46.236 h 47 blocks 831",
+  "20:36:03 fletch90   95.381 -> 95.379 h 73 blocks 2643 near 139.0 | anneal 0.00/81 guards 0.00/2 looks 0.00/0 invest 0.00/46 trim 0.00/0 later 0.00/5 forgo 0.00/1 hoist 0.00/0 kitchen 0.00/0 coins 0.00/0"
  ]
 }
