@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:42",
+ "time": "2026-12-23T23:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 4.3,
+ "load": 5,
+ "free": 5,
  "lp": true,
  "trade": [
-  "23:29:37 all99      1612.21 -> 1612.21 h, 80 s | 192.53 to 410.52 h: 1612.21 -> 1612.21 h, free 215.83, program 215.77, 0 of 0 exchanges",
-  "23:30:40 cook99m_over 717.50 -> 716.44 h, 62 s | 566.15 to 706.84 h: 716.44 -> 716.44 h, free 140.92, program 104.58, 0 of 7 exchanges",
-  "23:32:12 all70      273.40 -> 273.40 h, 91 s | 105.59 to 165.59 h: 273.40 -> 273.40 h, free 53.41, program 53.38, 0 of 0 exchanges",
   "23:34:57 all90      940.74 -> 940.64 h, 164 s | 329.27 to 480.44 h: 940.74 -> 940.74 h, free 129.53, program 130.31, 0 of 0 exchanges",
   "23:34:59 magic90    191.65 -> 191.65 h, 1 s | 125.37 to 185.37 h: 191.65 -> 191.65 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "23:37:15 all60      141.94 -> 141.94 h, 136 s | 24.59 to 84.59 h: 141.94 -> 141.94 h, free 52.03, program 51.08, 0 of 7 exchanges"
+  "23:37:15 all60      141.94 -> 141.94 h, 136 s | 24.59 to 84.59 h: 141.94 -> 141.94 h, free 52.03, program 51.08, 0 of 7 exchanges",
+  "23:45:21 all99m_over 6044.31 -> 6033.05 h, 485 s | 2849.30 to 6044.31 h: 6044.31 -> 6044.31 h, free 2798.48, program 2501.74, 0 of 6 exchanges",
+  "23:45:33 wc99m      283.21 -> 283.21 h, 12 s | 169.58 to 229.58 h: 283.21 -> 283.21 h, free 61.40, program 61.40, 0 of 0 exchanges",
+  "23:46:41 all90      939.47 -> 939.47 h, 67 s | 0.00 to 253.04 h: 939.47 -> 939.47 h, free 218.92, program 218.32, 0 of 0 exchanges"
  ],
  "plans": [
-  "23:38:44 agi10      0.560 -> 0.560 h 5 blocks 10006",
-  "23:39:22 agi20      0.961 -> 0.961 h 4 blocks 14201 near 1.0",
-  "23:42:05 all99      1612.211 -> 1611.115 h 1245 blocks 221 | invest 1.06/238 stretch 0.03/77 later 0.01/98 forgo 0.00/15 looks 0.00/76 kitchen 0.00/102 hoist 0.00/76 coins 0.00/80 trim 0.00/9 guards 0.00/39"
+  "23:43:13 agi50      9.750 -> 9.750 h 17 blocks 784",
+  "23:43:52 agi60      17.357 -> 17.357 h 24 blocks 1234 near 18.6",
+  "23:44:21 agi70      35.056 -> 35.056 h 35 blocks 260"
  ]
 }
