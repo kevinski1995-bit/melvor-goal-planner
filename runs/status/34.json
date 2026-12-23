@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T17:02",
+ "time": "2026-12-23T17:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 7.2,
- "free": 5.2,
+ "load": 6.4,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "16:26:47 craft99    108.08 -> 108.08 h, 20 s | 3.65 to 63.65 h: 108.08 -> 108.08 h, free 89.09, program 88.89, 0 of 0 exchanges",
-  "16:31:58 all99m     7910.63 -> 7820.33 h, 310 s | 4246.77 to 5784.24 h: 7910.63 -> 7910.63 h, free 1337.58, program 1191.57, 0 of 7 exchanges",
-  "16:38:58 all99      1807.98 -> 1807.90 h, 419 s | 0.00 to 558.76 h: 1807.98 -> 1807.90 h, free 528.38, program 522.43, 1 of 14 exchanges",
   "16:39:01 str99      214.12 -> 214.12 h, 3 s | 112.44 to 172.44 h: 214.12 -> 214.12 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "16:55:07 all99      1815.15 -> 1813.46 h, 285 s | 444.37 to 897.55 h: 1813.78 -> 1813.49 h, free 427.87, program 422.95, 1 of 11 exchanges",
-  "16:55:19 craft99    108.08 -> 108.08 h, 12 s | 19.35 to 79.35 h: 108.08 -> 108.08 h, free 72.58, program 72.62, 0 of 0 exchanges"
+  "16:55:19 craft99    108.08 -> 108.08 h, 12 s | 19.35 to 79.35 h: 108.08 -> 108.08 h, free 72.58, program 72.62, 0 of 0 exchanges",
+  "17:03:38 all99m     7795.45 -> 7628.13 h, 498 s | 4184.80 to 5959.06 h: 7795.45 -> 7795.45 h, free 1407.92, program 1256.49, 0 of 7 exchanges",
+  "17:10:20 all99      1809.75 -> 1809.73 h, 402 s | 2.15 to 467.52 h: 1809.75 -> 1809.75 h, free 477.51, program 471.39, 0 of 7 exchanges",
+  "17:10:47 str99      205.68 -> 205.68 h, 27 s | 30.21 to 90.21 h: 205.68 -> 205.68 h, free 2.35, program 2.47, 0 of 0 exchanges"
  ],
  "plans": [
-  "16:55:38 slay60     30.613 -> 30.613 h 98 blocks 108 smith20@0.5 31.3",
-  "16:56:29 pray60     33.054 -> 33.050 h 128 blocks 139",
-  "17:01:34 all90      1008.078 -> 1003.821 h 1041 blocks 155"
+  "17:10:22 dung_Undead_Graveyard 1.024 -> 1.014 h 41 blocks 386",
+  "17:11:15 dung_Spider_Forest 3.040 -> 2.927 h 84 blocks 591",
+  "17:12:07 dung_Frozen_Cove 3.899 -> 3.866 h 74 blocks 389 all99@0.0 3.9"
  ]
 }
