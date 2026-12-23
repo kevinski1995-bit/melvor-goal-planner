@@ -1,10 +1,10 @@
 {
- "time": "2026-12-23T21:13",
+ "time": "2026-12-23T21:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.4,
- "free": 4.7,
+ "load": 5.9,
+ "free": 4.3,
  "lp": true,
  "trade": [
   "21:02:00 all99m_over 6137.47 -> 6132.72 h, 256 s | 3718.69 to 5263.99 h: 6137.47 -> 6137.47 h, free 1483.27, program 1447.34, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "21:12:06 str99      199.29 -> 199.29 h, 3 s | 97.70 to 157.70 h: 199.29 -> 199.29 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:08:37 cook99     183.094 -> 182.961 h 110 blocks 4166 dung_StrongholdOfMagic@0.0 183.0 | stretch 0.06/91 trim 0.00/0 hoist 0.00/7 kitchen 0.00/4 invest 0.00/30 forgo 0.00/3 coins 0.00/0 looks 0.00/0 later 0.00/2 guard",
-  "21:10:46 all50      80.987 -> 73.028 h 309 blocks 2874 | stretch 7.76/551 coins 0.08/46 looks 0.05/65 trim 0.05/6 forgo 0.01/14 later 0.00/16 kitchen 0.00/11 hoist 0.00/19 guards 0.00/12 invest 0.00/75",
-  "21:11:20 fire99     140.493 -> 140.433 h 111 blocks 2709 | stretch 0.06/90 trim 0.00/0 forgo 0.00/3 hoist 0.00/8 invest 0.00/31 later 0.00/3 coins 0.00/1 looks 0.00/0 kitchen 0.00/0 guards 0.00/0"
+  "21:16:01 craft99    106.222 -> 105.954 h 108 blocks 1586 mine40@1.7 106.7 | stretch 0.20/100 trim 0.04/0 forgo 0.02/2 looks 0.01/2 later 0.00/0 hoist 0.00/3 kitchen 0.00/0 guards 0.00/0 coins 0.00/0 invest 0.00/30",
+  "21:16:38 all99m_over 6132.715 -> 6106.441 h 2742 blocks 145 | stretch 34.27/313 guards 0.00/166 invest 0.00/161 kitchen 0.00/78 hoist 0.00/75 shift 0.00/17",
+  "21:17:46 rune99     136.669 -> 136.367 h 38 blocks 2143 | invest 0.30/84 later 0.00/1 hoist 0.00/3 forgo 0.00/1 coins 0.00/0 kitchen 0.00/0 anneal 0.00/45 trim 0.00/0 looks 0.00/0 guards 0.00/0"
  ]
 }
