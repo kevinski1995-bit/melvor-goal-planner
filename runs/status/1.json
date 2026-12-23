@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T14:19",
+ "time": "2026-12-23T14:29",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.3,
- "free": 7.8,
+ "load": 4.8,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "13:58:06 dung_Infernal_Stronghold 168.65 -> 168.65 h, 91 s | 35.69 to 95.69 h: 168.65 -> 168.65 h, free 28.08, program 28.07, 0 of 0 exchanges",
   "13:59:46 all80      584.07 -> 584.07 h, 100 s | 496.03 to 584.07 h: 584.07 -> 584.07 h, free 57.14, program 57.11, 0 of 0 exchanges",
   "14:05:11 all99      1799.20 -> 1799.20 h, 312 s | 861.68 to 1122.80 h: 1799.20 -> 1799.20 h, free 214.34, program 210.75, 0 of 7 exchanges",
   "14:05:24 cook90     105.29 -> 105.29 h, 12 s | 23.63 to 83.63 h: 105.29 -> 105.29 h, free 68.44, program 68.44, 0 of 0 exchanges",
   "14:11:35 all99m     6090.47 -> 6090.22 h, 370 s | 4084.49 to 5360.79 h: 6090.47 -> 6090.47 h, free 1277.86, program 1217.77, 0 of 7 exchanges",
-  "14:18:34 all99      1798.74 -> 1798.74 h, 419 s | 626.20 to 994.01 h: 1798.74 -> 1798.74 h, free 318.77, program 309.32, 0 of 7 exchanges"
+  "14:18:34 all99      1798.74 -> 1798.74 h, 419 s | 626.20 to 994.01 h: 1798.74 -> 1798.74 h, free 318.77, program 309.32, 0 of 7 exchanges",
+  "14:27:22 dung_Impending_Darkness 4124.29 -> 4123.70 h, 528 s | 1602.61 to 2264.35 h: 4123.93 -> 4123.93 h, free 262.49, program 172.14, 0 of 7 exchanges"
  ],
  "plans": [
-  "14:18:28 range20    0.967 -> 0.967 h 14 blocks 853",
-  "14:19:02 range30    2.359 -> 2.359 h 19 blocks 582",
-  "14:19:33 range40    4.945 -> 4.944 h 57 blocks 333"
+  "14:27:12 mine30     0.895 -> 0.895 h 6 blocks 12451 mine40 0.9",
+  "14:27:49 mine40     1.605 -> 1.605 h 9 blocks 2743",
+  "14:29:33 all99      1794.301 -> 1794.198 h 1224 blocks 153"
  ]
 }
