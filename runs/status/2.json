@@ -1,10 +1,10 @@
 {
- "time": "2026-12-23T16:13",
+ "time": "2026-12-23T16:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 7,
+ "load": 6.3,
+ "free": 13.2,
  "lp": true,
  "trade": [
   "15:55:34 all70      283.83 -> 283.83 h, 46 s | 65.58 to 136.03 h: 283.83 -> 283.83 h, free 64.32, program 64.27, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "16:10:43 slay80     121.49 -> 121.49 h, 52 s | 12.73 to 72.73 h: 121.49 -> 121.49 h, free 4.83, program 4.76, 0 of 7 exchanges"
  ],
  "plans": [
-  "16:05:36 magic50    9.430 -> 9.430 h 91 blocks 360",
   "16:06:08 magic60    18.128 -> 18.128 h 18 blocks 1467",
-  "16:06:39 magic70    36.644 -> 36.644 h 21 blocks 300"
+  "16:06:39 magic70    36.644 -> 36.644 h 21 blocks 300",
+  "16:23:57 round 0: 352 goals, 30 s each"
  ]
 }
