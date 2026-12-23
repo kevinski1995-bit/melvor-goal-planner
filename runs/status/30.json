@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:31",
+ "time": "2026-12-23T21:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.4,
+ "load": 4.4,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "21:19:38 all99m_over 6118.24 -> 6106.57 h, 467 s | 4056.51 to 5939.73 h: 6118.24 -> 6114.87 h, free 1624.66, program 1485.19, 2 of 13 exchanges",
-  "21:20:42 dung_Fire_God_Dungeon 363.71 -> 363.71 h, 64 s | 116.91 to 176.91 h: 363.71 -> 363.71 h, free 87.03, program 87.03, 0 of 0 exchanges",
   "21:23:30 all90      951.03 -> 951.03 h, 168 s | 207.19 to 448.83 h: 951.03 -> 951.03 h, free 197.15, program 195.97, 0 of 7 exchanges",
   "21:26:46 all99      1637.70 -> 1637.55 h, 195 s | 349.13 to 842.85 h: 1637.70 -> 1637.70 h, free 441.47, program 435.77, 0 of 7 exchanges",
   "21:27:00 fish99m    437.70 -> 437.70 h, 13 s | 243.03 to 312.28 h: 437.70 -> 437.70 h, free 69.06, program 69.06, 0 of 0 exchanges",
-  "21:29:47 all99      1637.55 -> 1637.40 h, 167 s | 51.22 to 421.36 h: 1637.55 -> 1637.55 h, free 330.29, program 328.60, 0 of 7 exchanges"
+  "21:29:47 all99      1637.55 -> 1637.40 h, 167 s | 51.22 to 421.36 h: 1637.55 -> 1637.55 h, free 330.29, program 328.60, 0 of 7 exchanges",
+  "21:34:29 all99m_over 6106.57 -> 6103.63 h, 282 s | 3786.23 to 4813.61 h: 6106.36 -> 6103.63 h, free 1011.60, program 1005.02, 3 of 14 exchanges",
+  "21:34:52 hp90       230.05 -> 230.05 h, 22 s | 37.69 to 97.69 h: 230.05 -> 230.05 h, free 2.19, program 2.19, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:20:50 all90      953.150 -> 951.028 h 943 blocks 1014 | later 1.73/199 stretch 0.15/293 trim 0.14/22 looks 0.07/76 coins 0.03/61 forgo 0.00/11 hoist 0.00/59 kitchen 0.00/7 guards 0.00/9 invest 0.00/76",
-  "21:29:53 all99      1705.399 -> 1637.140 h 1271 blocks 293 | invest 66.87/231 stretch 1.28/117 hoist 0.05/75 trim 0.04/8 looks 0.01/75 forgo 0.01/20 kitchen 0.00/42 coins 0.00/126 guards 0.00/48 later 0.00/76",
-  "21:30:35 slay10     0.776 -> 0.775 h 18 blocks 1684 herb10@0.0 0.8"
+  "21:35:18 pray10     2.992 -> 2.991 h 36 blocks 816 near 3.6",
+  "21:35:45 slay20     2.214 -> 2.214 h 19 blocks 414",
+  "21:36:33 pray20     4.853 -> 4.840 h 44 blocks 418 range10@0.0 4.8"
  ]
 }
