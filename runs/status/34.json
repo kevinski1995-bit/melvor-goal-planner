@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T14:40",
+ "time": "2026-12-23T14:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.8,
+ "load": 5.7,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "14:27:37 all99      1794.22 -> 1793.70 h, 107 s | 263.17 to 618.14 h: 1794.21 -> 1794.21 h, free 264.20, program 264.18, 0 of 0 exchanges",
-  "14:28:36 all80      582.97 -> 582.97 h, 59 s | 116.31 to 255.27 h: 582.97 -> 582.97 h, free 124.24, program 123.88, 0 of 0 exchanges",
-  "14:29:50 dung_Water_God_Dungeon 155.96 -> 155.96 h, 73 s | 0.00 to 60.00 h: 155.96 -> 155.96 h, free 52.28, program 51.25, 0 of 7 exchanges",
   "14:33:50 all99      1793.69 -> 1793.69 h, 239 s | 988.24 to 1395.72 h: 1793.69 -> 1793.69 h, free 283.69, program 275.29, 0 of 7 exchanges",
   "14:35:19 all70      293.74 -> 293.74 h, 88 s | 201.53 to 261.53 h: 293.74 -> 293.74 h, free 34.48, program 34.40, 0 of 0 exchanges",
-  "14:36:06 craft99m   1354.98 -> 1354.98 h, 47 s | 34.82 to 234.66 h: 1354.98 -> 1354.98 h, free 214.34, program 214.39, 0 of 0 exchanges"
+  "14:36:06 craft99m   1354.98 -> 1354.98 h, 47 s | 34.82 to 234.66 h: 1354.98 -> 1354.98 h, free 214.34, program 214.39, 0 of 0 exchanges",
+  "14:40:45 all99m     6075.50 -> 6074.89 h, 278 s | 4046.48 to 5775.60 h: 6075.50 -> 6074.95 h, free 1642.18, program 1595.22, 1 of 10 exchanges",
+  "14:47:25 all99      1793.16 -> 1793.09 h, 399 s | 143.21 to 1170.62 h: 1793.16 -> 1793.16 h, free 943.68, program 859.19, 0 of 7 exchanges",
+  "14:47:58 agi90      126.61 -> 126.61 h, 33 s | 0.00 to 60.00 h: 126.61 -> 126.61 h, free 15.18, program 14.95, 0 of 7 exchanges"
  ],
  "plans": [
-  "14:36:03 pray80     141.567 -> 140.754 h 233 blocks 90 hp90 145.6",
-  "14:37:22 slay90     236.774 -> 236.773 h 163 blocks 131",
-  "14:37:58 pray90     213.212 -> 212.889 h 197 blocks 105"
+  "14:47:34 all99m     6074.820 -> 6072.852 h 2491 blocks 156",
+  "14:48:37 dung_Water_God_Dungeon 155.965 -> 154.233 h 317 blocks 50",
+  "14:49:45 dung_Earth_God_Dungeon 204.461 -> 204.012 h 414 blocks 46"
  ]
 }
