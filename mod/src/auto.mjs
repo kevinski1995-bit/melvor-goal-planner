@@ -298,6 +298,17 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const HARMLESS = [6, 3, 9, 2, 10, 8, 11, 5, 12, 1, 7, 4], WAY = ['UnhallowedWasteland', 'Dark_Waters', 'Shrouded_Badlands', 'Perilous_Peaks']      // the offered passives from harmless to bad, as the planner takes them; the last area is done again when Bane has a kind of attack that the plan does not fight
   const place = (l, x) => { const n = l.indexOf(x); return n < 0 ? 99 : n }
   let step = '', dressed = ''
+  /* the hardest hit of the foe, whatever attack comes next */
+  function worst(e) { let m = 0, all = 0; for (const a of e.availableAttacks) { all += a.chance; try { m = Math.max(m, e.getAttackMaxDamage(a.attack)) } catch { /* no such attack now */ } } return all >= 100 ? m : Math.max(m, e.stats.maxHit * (1 - Math.min(95, pl().stats.getResistance(e.damageType)) / 100)) }
+  /* Affliction takes up to half of the maximum hitpoints in the course of a fight. A foe that can then kill from full hitpoints has to be left before that, and the area starts anew: so pieces with more damage reduction are put on until its hardest hit is below that half. Pieces against the effect of the slayer area stay on: without them the foes heal faster than they can be hit */
+  function harden(e) {
+    const p = pl(), set = p.selectedEquipmentSet, red = (i) => (i.equipmentStats || []).reduce((s, z) => s + (z.key === 'resistance' && z.damageType === e.damageType ? z.value : 0), 0)
+    for (const s of ['Boots', 'Platelegs', 'Ring', 'Helmet', 'Gloves', 'Cape', 'Platebody', 'Amulet']) {
+      if (worst(e) < p.stats.maxHitpoints * 0.5) return; const slot = game.equipmentSlots.getObjectByID('melvorD:' + s), old = p.equipment.equippedItems[slot.id], now = old && old.quantity > 0 ? red(old.item) : 0; if (old && old.quantity > 0 && (old.item.modifiers || []).some((m) => /AreaEffectNegation/.test(m.modifier.localID))) continue; let best = null, x = now
+      for (const i of bank().items.keys()) if (i instanceof EquipmentItem && i.validSlots.includes(slot) && red(i) > x && game.checkRequirements(i.equipRequirements || [])) { best = i; x = red(i) }
+      if (best) p.equipItem(best, set, slot, 1)
+    }
+  }
   /* Auto Eat of the shop: food eaten by hand starts the own attack anew, against foes that hit faster than that no attack would ever come. All three tiers cost 26'000'000 GP */
   function eater(b) { for (const n of ['I', 'II', 'III']) { const p = purchase('melvorD:Auto_Eat_Tier_' + n); if (!p || game.shop.getPurchaseCount(p) > 0) continue; raise(gpOf(p, 1), b); if (!(buy(p) > 0)) return false } return true }
   function event(b) {
@@ -310,7 +321,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const s = `${c.eventProgress}|${c.activeEventAreas.size}`; if (s !== step) { step = s; fled = 0 }
     if (game.activeAction === c && c.isActive) {
       const m = c.enemy.monster; if (!m) return true; const x = of(m, c.areaProgress === c.eventDungeonLength - (c.atLastEventDungeon ? 2 : 1)), k = `${m.id}|${c.enemy.attackType}|${s}|${c.areaProgress}`; if (c.paused && !x) { c.stop(); return null }
-      if (x && dressed !== k) { dressed = k; wear(x) } else if (!(p.food.currentSlot.quantity > 0) || Date.now() - slow > 5000) food(b); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (c.paused) { c.resumeDungeon(); guard() } return true
+      if (x && dressed !== k) { dressed = k; wear(x); harden(c.enemy) } else if (!(p.food.currentSlot.quantity > 0) || Date.now() - slow > 5000) food(b); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (c.paused) { c.resumeDungeon(); guard() } return true
     }
     if (!free()) return false; if (!eater(b)) return pause('a_eat'), null; if (!strong(b)) return null; const a = [...c.activeEventAreas.keys()].sort((x, y) => place(WAY, x.id.split(':').pop()) - place(WAY, y.id.split(':').pop()))[0]; if (!a) return false
     const x = b.sets.find((z) => a.monsters.some((m) => m.id === z.mon)); if (!x) return false; dressed = ''; mon = null; S.minFood = 0; wear(x); if (!c.selectedMonster) c.selectedMonster = a.monsters[0]; c.selectEventArea(a);      // (the game wants one to be set, although it picks another at random)
