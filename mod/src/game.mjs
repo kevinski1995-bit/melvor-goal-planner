@@ -91,6 +91,7 @@ export const heal = (i, ch) => { const h = game.combat.player.getFoodHealing(i),
 /* minFood: food of which there is less than that many hitpoints is left out, because a dungeon has to be done with one kind */
 export function snapshot(minFood, ch) {
   const s = { xp: {}, mxp: {}, pool: {}, items: Object.fromEntries(stock()), marks: {}, own: [], gp: game.gp.amount, locked: [...game.bank.lockedItems].map((i) => i.id) }
+  for (const id in s.items) { const i = item(id), l = i && i.equipRequirements || []; if (l.some((r) => r.type !== 'SkillLevel' && r.type !== 'AllSkillLevels' && !game.checkRequirement(r))) delete s.items[id] }      // cannot be worn, for a reason that the planner does not know (the cape that asks for 100 % completion): as if it was not there
   if (minFood > 0) for (const id of meta.food) if (s.items[id] && s.items[id] * heal(item(id), ch) < minFood) delete s.items[id]
   for (const id of meta.skills) { const k = skill(id); if (!k) continue; s.xp[id] = k.xp; if (k.hasMastery) s.pool[id] = k.getMasteryPoolXP(game.realms.getObjectByID(REALM)) }
   for (const [id, sk] of meta.mids) { const k = skill(sk), a = k && k.actions.getObjectByID(id); if (a) { const x = k.getMasteryXP(a); if (x > 0) s.mxp[id] = x } }
