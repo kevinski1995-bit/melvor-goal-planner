@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:43",
+ "time": "2026-12-23T19:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 3.3,
+ "load": 6.5,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "19:16:46 craft99    106.68 -> 106.68 h, 39 s | 3.59 to 63.59 h: 106.68 -> 106.68 h, free 87.97, program 88.01, 0 of 0 exchanges",
-  "19:29:59 all99      1757.28 -> 1748.96 h, 407 s | 321.33 to 1474.62 h: 1757.28 -> 1756.30 h, free 872.42, program 844.84, 1 of 10 exchanges",
   "19:30:28 craft99    106.68 -> 106.68 h, 28 s | 5.51 to 65.51 h: 106.68 -> 106.68 h, free 85.94, program 85.95, 0 of 0 exchanges",
   "19:33:14 all99m     7066.66 -> 7066.66 h, 165 s | 3555.63 to 5152.97 h: 7066.66 -> 7066.66 h, free 1458.07, program 365242.91, 0 of 0 exchanges",
   "19:40:21 all99      1746.22 -> 1736.74 h, 427 s | 1.17 to 1131.02 h: 1746.22 -> 1746.22 h, free 985.00, program 942.83, 0 of 7 exchanges",
-  "19:40:46 str99      202.54 -> 202.54 h, 24 s | 0.00 to 60.00 h: 202.54 -> 202.54 h, free 12.41, program 464.56, 0 of 0 exchanges"
+  "19:40:46 str99      202.54 -> 202.54 h, 24 s | 0.00 to 60.00 h: 202.54 -> 202.54 h, free 12.41, program 464.56, 0 of 0 exchanges",
+  "19:46:53 all80      577.84 -> 577.31 h, 210 s | 479.99 to 555.17 h: 577.84 -> 577.31 h, free 64.24, program 63.71, 7 of 14 exchanges",
+  "19:47:16 craft99    106.68 -> 106.68 h, 23 s | 3.17 to 63.17 h: 106.68 -> 106.68 h, free 88.17, program 88.14, 0 of 0 exchanges"
  ],
  "plans": [
-  "19:41:16 slay70     62.666 -> 62.666 h 115 blocks 175 near 71.5 | hoist 0.00/47 kitchen 0.00/1 later 0.00/0 invest 0.00/45 guards 0.00/0 trim 0.00/3 stretch 0.00/21 looks 0.00/10 forgo 0.00/7 coins 0.00/0",
-  "19:42:10 pray70     62.569 -> 61.734 h 170 blocks 297 | stretch 0.60/72 trim 0.22/5 invest 0.01/32 hoist 0.00/10 later 0.00/0 looks 0.00/6 guards 0.00/0 coins 0.00/3 kitchen 0.00/0 forgo 0.00/9",
-  "19:42:33 all90      968.444 -> 965.485 h 904 blocks 577 | later 1.29/144 stretch 0.65/228 trim 0.44/25 forgo 0.35/46 looks 0.10/75 invest 0.01/150 guards 0.00/16 kitchen 0.00/55 coins 0.00/0 hoist 0.00/70"
+  "19:46:22 slay50     16.936 -> 16.936 h 83 blocks 174",
+  "19:47:19 pray50     19.853 -> 19.839 h 118 blocks 210 near 23.1",
+  "19:48:01 slay60     30.544 -> 30.544 h 95 blocks 134"
  ]
 }
