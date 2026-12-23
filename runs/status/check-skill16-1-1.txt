@@ -1,0 +1,48 @@
+0 2026-12-23T16:26:03 machine 1
+AVG ranged magic ratio 1.009 tri 0.85 redf 1.25 red 0.1 E undefined combat:melvorF:Angel:Rapid
+AVG melee melee ratio 1.004 tri 1 redf 1 red 0.04 E undefined combat:melvorD:AdamantKnight:Slash
+AVG magic melee ratio 1.000 tri 0.85 redf 1.25 red 0 E undefined combat:melvorF:GooMonster:Defensive
+RUNE melvorF:GooMonster:Defensive melvorD:Mind_Rune 1445 1129 |melvorF:Hinder_Potion_II#fam=Dragon#curse=BlindingI [[492,1],[499,1],[498,1]] cast [null,[[499,2],[502,1]]] kills 440 441 natt 0 iv 3300 Amulet_of_Fury,Gold_Topaz_Ring,Steel_Gloves,Air_Acolyte_Wizard_Robes,Staff_of_Water
+RUNE melvorF:GooMonster:Defensive melvorD:Body_Rune 498 342 |melvorF:Hinder_Potion_II#fam=Dragon#curse=BlindingI [[492,1],[499,1],[498,1]] cast [null,[[499,2],[502,1]]] kills 440 441 natt 0 iv 3300 Amulet_of_Fury,Gold_Topaz_Ring,Steel_Gloves,Air_Acolyte_Wizard_Robes,Staff_of_Water
+   USE melvorF:GooMonster:Defensive  food 2281/2680 |melvorF:Hinder_Potion_II#fam=Dragon#curse=BlindingI iv 3300 kills 440.8 regen 1007 in 3712 att 728.9000808653896 748.6 hit 0.27542495379942544 0.2834624632647609 avg 17.492931196983978 L {"Attack":10,"Strength":18,"Defence":11,"Hitpoints":15,"Ranged":13,"Magic":10,"Prayer":17,"Slayer":10}
+AVG melee melee ratio 1.001 tri 1 redf 1 red 0.03 E undefined combat:melvorF:PurpleGooMonster:Block
+GP melvorF:PurpleGooMonster:Block melvorF:Thick_Skin+melvorF:Burst_of_Strength|melvorF:Regeneration_Potion_II#fam=Witch#use=Prayer_Scroll gp 1239 1434 Iron_Shield_T_S,Bronze_Helmet_T_G,Leather_Vambraces,Knights_Cape,Spiked_Shell_Ring
+   pot {"name":"melvorF:Thick_Skin+melvorF:Burst_of_Strength|melvorF:Regeneration_Potion_II#fam=Witch#use=Prayer_Scroll","pr":[0,1],"pot":21,"task":0,"fam":[5],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeEvasion":10,"meleeMaxHit":5,"hitpointRegeneration":60,"magicMaxHit":3,"magicAccuracyRating":3,"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["meleeEvasion",10],["meleeMaxHit",5],["hitpointRegeneration",60],["magicMaxHit",3],["magicAccuracyRating",3],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5]]},"em":{},"ratio":0.6666666666666666,"reqs":[[0,21,276]],"smax":116,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[710,776]}
+   mods  agi:melvorF:RopeSwing,agi:melvorF:RopeJump,agi:melvorF:SteppingStones,agi:melvorF:GapJump,agi:melvorF:RockClimb,agi:melvorF:TreeHop,agi:melvorF:HeatTrap
+melvorF:PurpleGooMonster:Block L 5  kills 41/44 | Iron_Shield_T_S,Bronze_Helmet_T_G,Leather_Vambraces,Knights_Cape,Spiked_Shell_Ring,Prayer_Scroll | melvorF:Thick_Skin+melvorF:Burst_of_Strength|melvorF:Regeneration_Potion_II#fam=Witch#use=Prayer_Scroll | 7 18
+AVG melee magic ratio 0.992 tri 1.1 redf 0.75 red 0 E undefined combat:melvorD:DarkWizard:Stab
+AVG ranged melee ratio 0.999 tri 1.1 redf 0.95 red 0.0475 E undefined combat:melvorF:Statue:Longrange
+AVG ranged melee ratio 1.002 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorD:ZombieHand:Accurate
+AVG melee melee ratio 1.006 tri 1 redf 1 red 0.07 E undefined combat:melvorD:GiantCrab:Block
+AVG ranged melee ratio 1.024 tri 1.1 redf 0.95 red 0.0095 E undefined combat:melvorF:GooMonster:Longrange
+AVG magic melee ratio 0.990 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorD:MoistMonster:Magic
+   pot {"name":"|melvorF:Divine_Potion_II","pr":[],"pot":41,"task":0,"fam":[],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"prayerPointPreservationChance":15,"flat_":[["prayerPointPreservationChance",15]]},"em":{},"ratio":0,"reqs":[],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[]}
+   mods evasion 0/20 agi:melvorF:RopeSwing
+melvorD:MoistMonster:Magic L 5  ev 2126.0/2188.0 | Green_Wizard_Robes,Leather_Vambraces,Gold_Diamond_Necklace,Ring_Of_Wealth,Magic_Wand_Basic,Magic_Enhancement_Superior | |melvorF:Divine_Potion_II | 1 20
+AVG ranged ranged ratio 0.993 tri 1 redf 1 red 0 E undefined combat:melvorF:Thief:Longrange
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.0 % max 0.0 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean   -0.2 % max 2.8 % 
+enemyAtt    12 mean   -0.5 % max 2.8 % 
+enemyHit    12 mean    1.5 % max 6.2 % 
+resist       9 mean   10.8 % max 42.5 % only model: 1
+hit         12 mean    0.0 % max 0.0 % 
+kills       12 mean    0.0 % max 8.2 % 
+summxp       5 mean   -0.3 % max 0.9 % 
+tablets      5 mean    0.2 % max 1.0 % 
+gp          12 mean    0.0 % max 13.6 % 
+xp          12 mean    0.7 % max 5.6 % 
+hpxp        12 mean    0.7 % max 5.6 % 
+marks       58 mean   -0.6 % max 10.3 % 
+potion       5 mean    0.5 % max 1.1 % 
+food        11 mean   -1.7 % max 14.9 % 
+ammo         5 mean    0.2 % max 0.6 % 
+prayxp       7 mean    0.6 % max 5.6 % 
+pp           7 mean    0.2 % max 0.6 % 
+use Prayer_Scroll    3 mean    0.1 % max 0.3 % 
+runes        7 mean   10.7 % max 45.6 % 
+use Whetstone    1 mean    0.3 % max 0.3 % 
+kills pair    2 mean    0.5 % max 1.4 % 

@@ -1,0 +1,45 @@
+0 2026-12-23T16:26:01 machine 1
+AVG ranged magic ratio 0.995 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorD:DarkWizard:Longrange
+   USE melvorD:Golbin:Stab  food 8/156 |melvorF:Damage_Reduction_Potion_IV#use=Whetstone iv 2400 kills 381.2 regen 856 in 1028 att 652.3116727937318 637.2 hit 0.15444015444015444 0.1443816698053986 avg 11.173913043478262 L {"Attack":16,"Strength":10,"Defence":15,"Hitpoints":15,"Ranged":9,"Magic":10,"Prayer":15,"Slayer":12}
+   USE melvorD:MoistMonster:Block  food 436/308 |melvorF:Diamond_Luck_Potion_I#use=Whetstone iv 4000 kills 153.2 regen 2444 in 2780 att 1258.9834775017289 1252.4 hit 0.11247399756115056 0.10827211753433406 avg 20.50147492625369 L {"Attack":83,"Strength":64,"Defence":55,"Hitpoints":78,"Ranged":99,"Magic":65,"Prayer":99,"Slayer":96}
+AVG melee melee ratio 1.017 tri 1 redf 1 red 0.04 E undefined combat:melvorD:GiantCrab:Slash
+AVG melee magic ratio 1.006 tri 1.1 redf 0.75 red 0.0375 E undefined combat:melvorD:DarkWizard:Block
+   pot {"name":"melvorF:Rock_Skin+melvorF:Protect_from_Ranged|melvorF:Ranged_Assistance_Potion_I#fam=GolbinThief+Witch#use=Whetstone","pr":[5,15],"pot":12,"task":0,"fam":[0,5],"aur":-1,"cur":-1,"con":0,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeEvasion":20,"rangedProtection":80,"rangedAccuracyRating":4,"rangedEvasion":4,"ign":1,"ignore:PoisonDOT":10,"flatCurrencyGainOnEnemyHit":30,"magicMaxHit":3,"magicAccuracyRating":3,"gpPerDamage:magic":1500,"meleeAccuracyRating":5,"meleeMaxHit":5,"flat_":[["meleeEvasion",20],["rangedProtection",80],["rangedAccuracyRating",4],["rangedEvasion",4],["ign",1],["ignore:PoisonDOT",10],["flatCurrencyGainOnEnemyHit",30],["magicMaxHit",3],["magicAccuracyRating",3],["gpPerDamage:magic",1500],["meleeAccuracyRating",5],["meleeMaxHit",5]]},"em":{},"ratio":0.6666666666666666,"reqs":[[0,21,83014],[3,0,16],[3,8,6]],"smax":137,"each":2,"tm":null,"tem":null,"vs":{},"hit":[],"curse":null,"casts":[null,null,null],"items":[696,710,758]}
+   mods  agi:melvorF:CargoNet,agi:melvorF:RopeJump,agi:melvorF:PipeBalance,agi:melvorF:MudCrawl
+melvorD:MoistMonster:Slash L 90  mh 198.0/193.0 | Black_Helmet_T_S,Slayer_Wizard_Robes_Basic,Steel_Platelegs_T_S,Silver_Ruby_Necklace,Adamant_Sword,Gods_Enhancement_Superior,Whetstone | melvorF:Rock_Skin+melvorF:Protect_from_Ranged|melvorF:Ranged_Assistance_Potion_I#fam=GolbinThief+Witch#use=Whetstone | 4 19
+   USE melvorF:Mummy:Block  food 1245/1643 melvorF:Thick_Skin+melvorF:Clarity_of_Thought|melvorF:Hinder_Potion_IV#fam=GolbinThief+Dragon#use=Prayer_Scroll iv 3100 kills 282.4 regen 949 in 2621 att 872.828749406635 916 hit 0.11149825783972125 0.11506550218340612 avg 24.86717267552182 L {"Attack":25,"Strength":30,"Defence":34,"Hitpoints":22,"Ranged":30,"Magic":25,"Prayer":19,"Slayer":28}
+   pot {"name":"melvorF:Thick_Skin+melvorF:Clarity_of_Thought|melvorF:Hinder_Potion_IV#fam=GolbinThief+Dragon#use=Prayer_Scroll","pr":[0,2],"pot":51,"task":0,"fam":[0,9],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeEvasion":10,"meleeAccuracyRating":10,"flatCurrencyGainOnEnemyHit":30,"cnd":[["eBurn","gpDrops",200]],"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["meleeEvasion",10],["meleeAccuracyRating",10],["flatCurrencyGainOnEnemyHit",30],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5],["gpDrops@eBurn",200]]},"em":{},"ratio":0.6666666666666666,"reqs":[[0,21,650],[3,0,31],[3,15,6]],"smax":213,"each":2,"tm":null,"tem":null,"vs":{},"hit":[[["melee","ranged","magic"],"post",["dotCurrentHP",0.1,15,2.5]],[["melee","ranged","magic"],"out",["slow",1,15,2]]],"curse":null,"casts":[null,null,null],"items":[696,718,776]}
+   mods accuracyRating 22/32 agi:melvorF:RopeSwing,agi:melvorF:RopeJump,agi:melvorF:SteppingStones,agi:melvorF:MudCrawl,agi:melvorF:RockClimb,agi:melvorF:RockyWaters,agi:melvorF:FreezingTrap
+melvorF:Mummy:Block L 30  ev 8897.0/8651.0 | Adamant_Platebody_T_S,Leather_Chaps,Steel_Boots,Hunters_Ring,Mithril_Battleaxe,Magic_Enhancement_Superior,Prayer_Scroll | melvorF:Thick_Skin+melvorF:Clarity_of_Thought|melvorF:Hinder_Potion_IV#fam=GolbinThief+Dragon#use=Prayer_Scroll | 7 21
+AVG melee magic ratio 1.000 tri 1.1 redf 0.75 red 0.0975 E undefined combat:melvorF:Necromancer:Slash
+AVG magic melee ratio 0.979 tri 0.85 redf 1.25 red 0.075 E undefined combat:melvorD:MoistMonster:Defensive
+   USE melvorD:MoistMonster:Defensive  food 163/243 |melvorF:Ranged_Assistance_Potion_I#aura=ChargedI#use=Wizards_Scroll iv 3000 kills 359.6 regen 4614 in 4881 att 858.7821528622721 885.2 hit 0.29579324655725336 0.27135110709444193 avg 20.320566194837635 L {"Attack":45,"Strength":50,"Defence":80,"Hitpoints":64,"Ranged":55,"Magic":47,"Prayer":47,"Slayer":57}
+AVG melee melee ratio 0.980 tri 1 redf 1 red 0 E undefined combat:melvorD:HillGiant:Block
+AVG magic magic ratio 0.996 tri 1 redf 1 red 0 E undefined combat:melvorF:Shaman:Magic
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.2 % max 2.6 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.3 % max 2.8 % 
+enemyAtt    12 mean   -0.3 % max 4.7 % 
+enemyHit    12 mean    2.4 % max 9.0 % 
+resist       9 mean   15.1 % max 70.0 % 
+hit         12 mean    7.1 % max 60.2 % 
+kills       12 mean   -0.0 % max 1.5 % 
+kills pair    5 mean   -0.2 % max 0.9 % 
+summxp       5 mean   -0.5 % max 1.9 % 
+tablets      5 mean    0.2 % max 1.0 % 
+gp          12 mean    1.1 % max 5.5 % 
+xp          12 mean   -0.3 % max 2.0 % 
+hpxp        12 mean   -0.3 % max 2.0 % 
+marks       55 mean   -1.2 % max 10.0 % 
+potion      10 mean    0.5 % max 2.3 % 
+food        10 mean  -10.7 % max 95.0 % 
+ammo         1 mean   -0.1 % max 0.1 % 
+use Whetstone    4 mean   -0.1 % max 0.4 % 
+runes       17 mean   -0.8 % max 6.3 % 
+prayxp       5 mean   -0.8 % max 2.0 % 
+pp           5 mean   -0.0 % max 0.4 % 
+use Prayer_Scroll    1 mean    0.0 % max 0.0 % 
+use Wizards_Scroll    1 mean    0.0 % max 0.0 % 
