@@ -1,0 +1,41 @@
+0 2026-12-23T16:45:33 machine 3
+AVG melee magic ratio 0.997 tri 1.1 redf 0.75 red 0.06 E undefined combat:melvorF:Fairy:Slash
+AVG ranged melee ratio 1.002 tri 1.1 redf 0.95 red 0.0095 E undefined combat:melvorF:ScatteredGooMonster:Rapid
+AVG melee melee ratio 1.010 tri 1 redf 1 red 0.03 E undefined combat:melvorD:RuneKnight:Slash
+AVG melee melee ratio 0.995 tri 1 redf 1 red 0.08 E undefined combat:melvorD:Leech:Slash
+   USE melvorD:Leech:Slash  food 50/146 |melvorF:Damage_Reduction_Potion_I#fam=Unicorn iv 2500 kills 314.6 regen 3344 in 3503 att 833.9261489179011 846.8 hit 0.23015873015873015 0.20807746811525743 avg 19.880817253121453 L {"Attack":13,"Strength":12,"Defence":17,"Hitpoints":17,"Ranged":13,"Magic":15,"Prayer":11,"Slayer":14}
+   pot {"name":"|melvorF:Damage_Reduction_Potion_I#fam=Unicorn","pr":[],"pot":24,"task":0,"fam":[8],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"flatResistance":2,"hitpointRegeneration":50,"flat_":[["flatResistance",2],["hitpointRegeneration",50]]},"em":{},"ratio":0,"reqs":[],"smax":173,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[717]}
+   mods accuracyRating 33/41 agi:melvorF:CargoNet,agi:melvorF:BalanceBeam
+melvorD:Leech:Slash L 15  acc 2601.0/2676.0 | Gold_Crested_Shield,Elite_Amulet_of_Defence,Bronze_Platelegs,Steel_Boots,Elder_Crown,Spiked_Shell_Ring,Black_Sword,Undead_Enhancement_Superior | |melvorF:Damage_Reduction_Potion_I#fam=Unicorn | 2 20
+AVG melee ranged ratio 1.004 tri 0.85 redf 1.25 red 0.05 E undefined combat:melvorF:HolyArcher:Block
+AVG magic ranged ratio 0.999 tri 1.1 redf 0.85 red 0.085 E undefined combat:melvorD:Bandit:Magic
+AVG melee melee ratio 1.008 tri 1 redf 1 red 0 E undefined combat:melvorD:Ghost:Stab
+AVG ranged melee ratio 0.996 tri 1.1 redf 0.95 red 0.019 E undefined combat:melvorF:Statue:Longrange
+   mods maxHit 0/20 agi:melvorF:RopeSwing,agi:melvorF:RopeJump,agi:melvorF:PipeBalance
+melvorF:Statue:Longrange L 15  mh 97.0/103.0 min 3.0/4.0 | Elite_Amulet_of_Glory,Relentless_Fury_Ring,Oak_Shortbow,Ice_Arrows,Gods_Enhancement_Superior | #fam=Centaur | 3 18
+accuracy    12 mean   -0.2 % max 2.8 % 
+maxHit      12 mean   -0.5 % max 5.8 % 
+minHit      12 mean   -2.1 % max 25.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean   -0.5 % max 5.9 % 
+enemyHit    12 mean    2.3 % max 10.6 % 
+resist      10 mean   25.4 % max 90.0 % only model: 1
+hit         12 mean   -0.1 % max 0.8 % 
+kills       12 mean    0.2 % max 5.2 % 
+gp          12 mean    0.2 % max 4.5 % 
+xp          12 mean   -0.0 % max 6.4 % 
+hpxp        12 mean   -0.0 % max 6.4 % 
+marks       51 mean   -0.8 % max 6.5 % 
+use Whetstone    1 mean   -0.0 % max 0.0 % 
+potion       8 mean   -0.4 % max 2.8 % 
+summxp       6 mean   -0.5 % max 1.1 % 
+tablets      6 mean    0.2 % max 0.9 % 
+food         8 mean   -7.5 % max 65.7 % 
+kills pair    2 mean    0.1 % max 0.9 % 
+prayxp       4 mean    1.5 % max 4.4 % 
+pp           4 mean   -1.3 % max 4.7 % 
+use Prayer_Scroll    1 mean   -2.9 % max 2.9 % 
+ammo         4 mean   -0.3 % max 0.9 % 
+runes        3 mean   -0.2 % max 0.2 % 
