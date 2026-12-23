@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:22",
+ "time": "2026-12-23T21:27",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.7,
+ "load": 4.3,
+ "free": 7.9,
  "lp": true,
  "trade": [
-  "21:10:29 all99m_over 6129.11 -> 6118.24 h, 308 s | 3951.43 to 4805.85 h: 6129.11 -> 6127.52 h, free 855.12, program 847.86, 3 of 10 exchanges",
-  "21:11:46 all70      276.28 -> 276.28 h, 76 s | 37.28 to 121.51 h: 276.28 -> 276.28 h, free 81.02, program 80.79, 0 of 0 exchanges",
-  "21:15:38 dung_StrongholdOfTheGods 1095.98 -> 1095.68 h, 232 s | 117.53 to 258.08 h: 1095.98 -> 1095.68 h, free 82.42, program 80.53, 1 of 9 exchanges",
   "21:19:25 all99      1637.29 -> 1637.29 h, 227 s | 163.22 to 617.46 h: 1637.29 -> 1637.29 h, free 405.22, program 403.69, 0 of 7 exchanges",
   "21:21:32 all60      142.82 -> 142.80 h, 126 s | 32.10 to 92.10 h: 142.80 -> 142.80 h, free 48.98, program 48.02, 0 of 7 exchanges",
-  "21:21:36 slay80     121.01 -> 121.01 h, 3 s | 24.21 to 84.21 h: 121.01 -> 121.01 h, free 0.03, program 0.00, 0 of 0 exchanges"
+  "21:21:36 slay80     121.01 -> 121.01 h, 3 s | 24.21 to 84.21 h: 121.01 -> 121.01 h, free 0.03, program 0.00, 0 of 0 exchanges",
+  "21:24:21 all99      1637.29 -> 1637.29 h, 165 s | 375.16 to 784.36 h: 1637.29 -> 1637.29 h, free 363.22, program 362.31, 0 of 0 exchanges",
+  "21:27:15 all90      951.00 -> 951.00 h, 173 s | 300.12 to 466.68 h: 951.00 -> 951.00 h, free 161.69, program 161.62, 0 of 0 exchanges",
+  "21:27:36 cook99     182.99 -> 182.99 h, 20 s | 76.70 to 136.70 h: 182.99 -> 182.99 h, free 79.76, program 79.61, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:20:58 all90      957.225 -> 950.996 h 944 blocks 262 | later 4.12/202 stretch 1.82/156 trim 0.20/43 looks 0.09/153 forgo 0.00/18 guards 0.00/12 kitchen 0.00/32 coins 0.00/0 invest 0.00/75 hoist 0.00/119",
-  "21:21:42 fish90     43.672 -> 43.672 h 28 blocks 1828 craft10@0.1 44.8",
-  "21:22:07 thiev10    0.737 -> 0.737 h 7 blocks 2321"
+  "21:22:07 thiev10    0.737 -> 0.737 h 7 blocks 2321",
+  "21:22:47 thiev20    1.882 -> 1.882 h 15 blocks 3219 near 1.9",
+  "21:23:13 thiev30    3.120 -> 3.120 h 15 blocks 1036"
  ]
 }
