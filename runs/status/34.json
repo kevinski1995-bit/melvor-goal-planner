@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:02",
+ "time": "2026-12-23T19:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 6.3,
+ "load": 6.8,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "18:49:45 all99      1784.64 -> 1783.41 h, 254 s | 475.40 to 877.32 h: 1784.64 -> 1784.64 h, free 324.93, program 316.66, 0 of 7 exchanges",
-  "18:52:08 all80      582.05 -> 582.05 h, 142 s | 257.63 to 396.74 h: 582.05 -> 582.05 h, free 83.18, program 83.19, 0 of 0 exchanges",
-  "18:52:12 str99      204.26 -> 204.26 h, 4 s | 38.21 to 98.83 h: 204.26 -> 204.26 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "18:56:38 all99      1783.41 -> 1783.10 h, 266 s | 489.68 to 874.21 h: 1783.41 -> 1783.41 h, free 318.49, program 315.91, 0 of 7 exchanges",
   "18:58:40 all70      288.56 -> 288.56 h, 121 s | 21.06 to 81.06 h: 288.56 -> 288.56 h, free 55.99, program 53.74, 0 of 7 exchanges",
-  "18:59:36 herb99m_over 1137.79 -> 1137.79 h, 56 s | 628.03 to 987.20 h: 1137.79 -> 1137.79 h, free 485.89, program 439.90, 0 of 7 exchanges"
+  "18:59:36 herb99m_over 1137.79 -> 1137.79 h, 56 s | 628.03 to 987.20 h: 1137.79 -> 1137.79 h, free 485.89, program 439.90, 0 of 7 exchanges",
+  "19:02:42 all90      977.92 -> 977.92 h, 186 s | 328.98 to 450.88 h: 977.92 -> 977.92 h, free 111.39, program 109.91, 0 of 7 exchanges",
+  "19:05:02 all99m     7216.94 -> 7171.66 h, 139 s | 0.00 to 1101.60 h: 7216.94 -> 7216.94 h, free 1049.46, program 1048.05, 0 of 0 exchanges",
+  "19:05:13 craft99    106.82 -> 106.82 h, 11 s | 48.17 to 106.82 h: 106.82 -> 106.82 h, free 46.45, program 46.49, 0 of 0 exchanges",
+  "19:08:24 all90      976.04 -> 976.04 h, 190 s | 222.55 to 440.50 h: 976.04 -> 976.04 h, free 181.58, program 178.52, 0 of 7 exchanges"
  ],
  "plans": [
-  "19:01:13 fire99     142.705 -> 142.394 h 103 blocks 540",
-  "19:01:41 cook99     184.977 -> 184.291 h 117 blocks 469 near 207.1",
-  "19:02:30 fletch99   199.154 -> 197.899 h 133 blocks 441 dung_Infernal_Stronghold@0.6 198.3"
+  "19:07:29 summ99     260.266 -> 259.705 h 503 blocks 470 mine60@4.0 269.2",
+  "19:08:36 magic99    417.154 -> 417.154 h 82 blocks 189",
+  "19:09:35 fish99     77.557 -> 77.557 h 39 blocks 1434 near 79.4"
  ]
 }
