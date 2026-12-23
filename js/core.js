@@ -32,7 +32,7 @@ class Core {
     this.gearItem = new Uint8Array(nI); for (const i of T.gearitems) this.gearItem[i] = 1
     this.swp = T.items.indexOf('upgrade:Dungeon_Equipment_Swapping'); this.swpS = T.items.indexOf('upgrade:Stronghold_Equipment_Swapping'); this.packs = new Map((T.packs || []).map(i => [i, T.open.find(z => z[0] === i)[1]])); this.pas = new Uint8Array(nI); for (const i of T.pas) this.pas[i] = 1; this.twoH = new Set(T.twoH || []); this.eqItem = new Uint8Array(nI); for (const e of T.eq) this.eqItem[e.i] = 1
     this.foodHeal = new Float64Array(nI); for (const [i, h] of T.food) this.foodHeal[i] = h; this.foodM = new Int32Array(nI).fill(-1); T.food.forEach(([i], n) => { this.foodM[i] = T.foodM ? T.foodM[n] : -1 }); this.neck = T.items.indexOf('melvorD:Bone_Necklace')
-    this.glove = new Map(T.gloves.map(g => [g[0], g])); this.shop = new Map(T.shop.map(g => [g[0], g]))
+    this.glove = new Map(T.gloves.map(g => [g[0], g])); this.permit = T.permit ?? -1; this.shop = new Map(T.shop.map(g => [g[0], g]))
     this.ms = T.milestones.map(l => this.nextTable(l)); this.mm = T.mm.map(l => this.nextTable(l)); this.mtier = T.mm.map(l => { const t = new Uint8Array(100); for (let L = 1; L < 100; L++) t[L] = l.filter(x => x <= L).length; return t })
     this.unl = T.skills.map((_, s) => { const t = new Float64Array(100); for (let L = 1; L < 100; L++) t[L] = T.ulev[s].filter(x => x <= L).length; return t })
     this.cap = T.nm.map(n => n * 500000)
@@ -51,17 +51,18 @@ class Core {
   setGoal(g) {
     this.goal = g; this.gItem = new Float64Array(this.nI); for (const [i, q] of g.items) this.gItem[i] = q
     this.gXp = new Float64Array(this.nS); for (const [s, x] of g.xp) this.gXp[s] = x
-    this.keep = new Float64Array(this.nI); for (const i of this.T.keep) this.keep[i] = 1
+    this.keep = new Float64Array(this.nI); for (const i of [...this.T.keep, ...this.T.read || []]) this.keep[i] = 1
     for (const [i, q] of g.items) this.keep[i] = Math.max(q, this.keep[i]); for (const [i] of this.T.gloves) this.keep[i] = BIG
     this.noBuy = new Uint8Array(this.nB); for (const b of g.buy || []) this.noBuy[b] = 1
   }
+  glovePrice(st, i) { return this.glove.get(i)[1] * (this.permit >= 0 && st.items[this.permit] >= 1 ? 0.9 : 1) }
   nextTable(l) { const t = new Uint8Array(100); for (let L = 0; L < 100; L++) { const n = l.find(m => m > L); t[L] = n || 0 } return t }
   level(x) { const t = this.xpt; let lo = 0, hi = 99; while (lo < hi) { const m = (lo + hi) >> 1; if (t[m] <= x) lo = m + 1; else hi = m } return lo < 1 ? 1 : lo }
   X(L) { return this.xpt[L - 1] }
   /* bank: every kind of item takes a slot, whatever its number; the slots become dear quickly (5'000'000 GP each from the 139th on). What is worn is not in the bank, and every further set of equipment
      holds one more piece for each place */
   bankInit() {
-    const T = this.T, F = new Map(); this.lying = Int32Array.from(T.items.map((x, i) => /^(pet|cleared|upgrade|currency|tasks|pack|skill):/.test(x) ? -1 : i).filter(i => i >= 0)); this.place = new Int8Array(this.nI).fill(-1); const put = (i, s) => { if (!F.has(s)) F.set(s, F.size); this.place[i] = F.get(s) }
+    const T = this.T, F = new Map(); this.lying = Int32Array.from(T.items.map((x, i) => /^(pet|cleared|upgrade|currency|tasks|pack|skill):/.test(x) || T.read?.includes(i) ? -1 : i).filter(i => i >= 0)); this.place = new Int8Array(this.nI).fill(-1); const put = (i, s) => { if (!F.has(s)) F.set(s, F.size); this.place[i] = F.get(s) }
     for (const a of T.acts) for (const g of a.gear || []) put(g[0], g[1].startsWith('EnhancementS') ? 'Enhancement3' : g[1]); for (const e of T.eq) if (e.slot !== 'Key') put(e.i, e.slot === 'EnhancementS' ? 'Enhancement3' : e.slot); const TB = new Set(T.cfam.map(z => z.i)); for (const a of T.acts) for (const c of a.combos || []) for (const z of c.tabs) TB.add(z[0]); for (const i of TB) put(i, 'Summon'); for (const [i] of T.food) put(i, 'Food'); this.holds = new Uint8Array(F.size).fill(1); if (F.has('Summon')) this.holds[F.get('Summon')] = 2; this.meals = F.get('Food') ?? -1; if (this.meals >= 0) this.holds[this.meals] = 3      // three places for food, whatever the number of sets
     this.stack = new Uint8Array(this.nI); for (const e of T.eq) if (e.slot === 'Quiver' || e.thrown || e.slot === 'Consumable') this.stack[e.i] = 1; for (const i of TB) this.stack[i] = 1; for (const [i] of T.food) this.stack[i] = 1; for (const a of T.acts) for (const c of a.combos || []) for (const z of c.cons) { this.stack[z[0]] = 1; put(z[0], 'Consumable') } this.worn_ = new Float64Array(F.size); this.slotp = [0]; for (let b = 0; b < 2000; b++) this.slotp.push(this.slotp[b] + Math.min(5e6, Math.floor(2654570 * 50 * (b + 2) / Math.pow(142015, 163 / (122 + b)))))
     this.more = ['shop:melvorD:Extra_Equipment_Set_I', 'shop:melvorF:Extra_Equipment_Set_II', 'shop:melvorF:Extra_Equipment_Set_III'].map(k => T.boosts.findIndex(b => b.key === k)).filter(g => g >= 0); this.tokenI = T.items.indexOf('melvorF:Bank_Slot_Token'); this.giver = T.boosts.findIndex(b => /PillarofGenerosity/.test(b.key))
@@ -141,8 +142,8 @@ class Core {
   }
   unpack(items) { for (const [i, q] of [...items]) if (q > 0 && this.open.has(i)) { items.delete(i); for (const [o, x] of this.open.get(i)) items.set(o, (items.get(o) || 0) + q * x) } }
   pack(r, items, dyn) {
-    const m = items.size + (dyn ? dyn.size : 0) + (r.hurt > 0 ? 1 : 0); r.n = 0; r.it = new Int32Array(m); r.iq = new Float64Array(m); r.fr = 0; for (const [i, q] of items) if (q) { r.it[r.n] = i; r.iq[r.n++] = q } r.dy = null; if (dyn && dyn.size) { r.dy = []; for (const [i, z] of dyn) { r.dy.push([r.n, z]); r.it[r.n++] = i } }
-    r.neg = []; for (let n = 0; n < r.n; n++) if (r.iq[n] < 0) r.neg.push(n); if (r.hurt > 0) { r.uses = r.neg; r.fd = r.n++; r.eats = [...r.neg, r.fd] } return r
+    const m = items.size + (dyn ? dyn.size : 0) + (r.hurt > 0 ? 2 : 0); r.n = 0; r.it = new Int32Array(m); r.iq = new Float64Array(m); r.fr = 0; for (const [i, q] of items) if (q) { r.it[r.n] = i; r.iq[r.n++] = q } r.dy = null; if (dyn && dyn.size) { r.dy = []; for (const [i, z] of dyn) { r.dy.push([r.n, z]); r.it[r.n++] = i } }
+    r.neg = []; for (let n = 0; n < r.n; n++) if (r.iq[n] < 0) r.neg.push(n); if (r.hurt > 0) { r.uses = r.neg; r.fd = r.n++; r.wd = r.n++; r.e0 = r.eats = [...r.neg, r.fd]; r.e1 = [...r.eats, r.wd] } return r
   }
   item(r, i) { for (let n = 0; n < r.n; n++) if (r.it[n] === i) return r.iq[n]; return 0 }
   xpr(a, r, s) { let x = a.skill === s ? r.xp : 0; for (const z of r.xp2) if (z[0] === s) x += z[1]; return x }
@@ -164,18 +165,34 @@ class Core {
     } else { r.mxp = 0; r.pool = 0 }
     if (r.dy) this.chance(r, st, s, t); if (r.hurt > 0) this.caught(st, r, a, z.gear); return r
   }
+  /* dishes of other categories that cook on the side while a dish cooks (cooking.js: passiveCookingAction): five times as slow, never burnt, the plain dish in its basic amount, no experience; lower prices count, saving ingredients does not.
+     Only what is there or can be paid for goes in: without it the side stops, and the block goes on */
+  along(st, a, ci, gear, r, side) {
+    const T = this.T, name = a.combos[ci].name; let all = null
+    for (const n of side) {
+      const b = T.acts[n]; if (b.cat === a.cat || !b.reqs.every(q => this.has(st, q))) continue; const z = this.beside(st, b, name, gear), f = z.aps / 5
+      if (z.cin.some(([i, q]) => this.mat[i] && st.items[i] <= 1e-9 ? st.gp < 60 * f * q * this.mat[i] + 100 : !(st.items[i] > 3e-6 * f * q))) continue
+      if (!all) { all = new Map(); for (let k = 0; k < r.n; k++) all.set(r.it[k], (all.get(r.it[k]) || 0) + r.iq[k]) } for (const [i, q] of z.cin) all.set(i, (all.get(i) || 0) - f * q); all.set(b.out[0][0], (all.get(b.out[0][0]) || 0) + f * b.out[0][1])
+    } return all ? this.pack({ ...r }, all) : r
+  }
+  beside(st, b, name, gear) { return this.at(this.ctx(st, b, Math.max(0, b.combos.findIndex(c => c.name === name)), gear.map(x => b.gear.find(y => y[0] === x[0])).filter(y => y)), st) }
+  get dishes() { return this.dishes_ ||= this.T.acts.map((_, n) => n).filter(n => this.T.acts[n].kind === 'cooking') }
+  /* what helps a thief besides the clothes: prayers that only cost points when a monster attacks are free here, and one potion for fights works too (this.ward, chosen by the block): of damage reduction one bottle lasts for the whole block, because no monster attacks,
+     the others are used up with every regeneration or meal */
+  get shelter() { return this.shelter_ ||= this.T.prayers.filter(p => !p.pl && !p.re && p.mods.every(m => m[0] === 'flatResistance')).map(p => [p.level, p.mods.reduce((s, m) => s + m[1], 0), p.name]).sort((a, b) => b[1] - a[1]) }
+  get wards() { return this.wards_ ||= new Map(this.T.cpots.filter(p => p.mods.some(m => m[0] === 'flatResistance' || m[0] === 'hitpointRegeneration' || m[0] === 'foodPreservationChance')).map(p => [p.i, p])) }
   /* a thief who is caught is hit, and what does not grow back is eaten: r.need = hitpoints per second, r.fi = the food (the meal of the block, else the largest supply; -1: none there), r.die = Hitpoints experience
      that is missing to survive a hit. The places that the gear for thieving leaves free take what protects best */
   caught(st, r, a, gear) {
-    const T = this.T, lv = this.levels(st), eq = this.worn(st), om = this.ownMods(st), key = lv.join() + '|' + om.id + '|' + eq.join() + '|' + a.hit + '|' + gear.map(g => g[0]).join(); let z = (this.tc ||= new Map()).get(key)
+    const T = this.T, lv = this.levels(st), eq = this.worn(st), om = this.ownMods(st), pot = this.ward >= 0 ? this.wards.get(this.ward) : null, key = lv.join() + '|' + om.id + '|' + eq.join() + '|' + a.hit + '|' + gear.map(g => g[0]).join() + '|' + (pot ? pot.i : ''); let z = (this.tc ||= new Map()).get(key)
     if (!z) {
       const m = Object.assign(Object.create(null), om.m), on = new Set(gear.map(g => g[1])), b = new Map(), M = k => m[k] || 0, by = e => (e.stats.damageReduction || 0) + e.mods.reduce((t, [k, x]) => t + (k === 'flatResistance' ? x : 0), 0); let dr = 0; const wear = e => { dr += e.stats.damageReduction || 0; addm(m, e.mods) }
-      for (const n of eq) { const e = T.eq[n]; if (!e.reqs.every(([s, q]) => q <= (lv[this.cs.indexOf(s)] ?? 1))) continue; if (gear.some(g => g[0] === e.i)) { wear(e); continue } const v = by(e); if (v > 0 && /^(Helmet|Platebody|Platelegs|Shield|Boots|Gloves|Cape|Amulet|Ring)$/.test(e.slot) && !on.has(e.slot) && !(b.has(e.slot) && by(b.get(e.slot)) >= v)) b.set(e.slot, e) } for (const e of b.values()) wear(e)
+      for (const n of eq) { const e = T.eq[n]; if (!e.reqs.every(([s, q]) => q <= (lv[this.cs.indexOf(s)] ?? 1))) continue; if (gear.some(g => g[0] === e.i)) { wear(e); continue } const v = by(e); if (v > 0 && /^(Helmet|Platebody|Platelegs|Shield|Boots|Gloves|Cape|Amulet|Ring)$/.test(e.slot) && !on.has(e.slot) && !(b.has(e.slot) && by(b.get(e.slot)) >= v)) b.set(e.slot, e) } for (const e of b.values()) wear(e); if (pot) addm(m, pot.mods); const pray = this.shelter.filter(q => q[0] <= lv[this.cs.indexOf(this.PRAY)]).slice(0, 2); for (const q of pray) dr += q[1]
       const H = lv[this.cs.indexOf(this.HP)], f = 1 + M('maxHitpoints') / 100, hp = Math.floor(H * NUM * f) + NUM * M('flatMaxHitpoints'), q = 1 - Math.max(0, Math.min(95, Math.floor(dr + M('flatResistance')))) / 100; let s1 = 0, s2 = 0; for (let d = 1; d <= a.hit; d++) { const x = Math.floor(d * q + 1e-9); s1 += x / a.hit; s2 += x * x / a.hit } const big = Math.floor(a.hit * q + 1e-9), fh = 1 + M('foodHealingValue') / 100
-      z = { s1, s2, hp, regen: Math.max(0, Math.floor((hp / 100 + NUM * M('flatHPRegen')) * (1 + M('hitpointRegeneration') / 100))) / (Math.max(1000, 10000 + M('flatRegenerationInterval')) / 1000), fh, keep: 1 - Math.min(80, M('foodPreservationChance')) / 100, ch: Math.max(1, (hp - big / 2) / fh / NUM), die: big < hp ? 0 : this.X(Math.min(99, Math.ceil((big + 1 - NUM * M('flatMaxHitpoints')) / f / NUM))) }; if (this.tc.size > 20000) this.tc.clear(); this.tc.set(key, z)
+      const beat = Math.max(1000, 10000 + M('flatRegenerationInterval')) / 1000; z = { s1, s2, hp, beat, pray: pray.map(q => q[2]), sip: pot ? Math.max(1, Math.floor((pot.charges + M('flatPotionCharges')) * (1 + M('potionCharges') / 100))) / (1 - Math.min(80, M('potionChargePreservationChance')) / 100) : 0, regen: Math.max(0, Math.floor((hp / 100 + NUM * M('flatHPRegen')) * (1 + M('hitpointRegeneration') / 100))) / beat, fh, keep: 1 - Math.min(80, M('foodPreservationChance')) / 100, ch: Math.max(1, (hp - big / 2) / fh / NUM), die: big < hp ? 0 : this.X(Math.min(99, Math.ceil((big + 1 - NUM * M('flatMaxHitpoints')) / f / NUM))) }; if (this.tc.size > 20000) this.tc.clear(); this.tc.set(key, z)
     }
-    const d = r.hurt * z.s1, mu = d - z.regen, v = r.hurt * z.s2, y = v > 0 ? 2 * mu * z.hp / v : 0, life = y < -500 ? Infinity : Math.abs(y) < 1e-4 ? z.hp * z.hp / v : z.hp / mu - v / (2 * mu * mu) * (1 - Math.exp(-y)), n = Math.min(d, z.hp / life); r.need = n < 1e-3 ? 0 : n / z.fh * z.keep / NUM; r.ch = z.ch; r.die = z.die; r.fi = -1; r.neg = r.uses; r.iq[r.fd] = 0
-    if (r.need > 0) { let f = -1, b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q >= 0.5 && q * h >= b) { b = q * h; f = i } } if (this.meal >= 0 && st.items[this.meal] >= 0.5) f = this.meal; r.fi = f; if (f >= 0) { r.it[r.fd] = f; r.iq[r.fd] = -r.need / Math.min(this.foodHeal[f] * (this.tasty(st, f) ? (z.fh + 0.2) / z.fh : 1), z.ch); r.neg = r.eats } }
+    const d = r.hurt * z.s1, mu = d - z.regen, v = r.hurt * z.s2, y = v > 0 ? 2 * mu * z.hp / v : 0, life = y < -500 ? Infinity : Math.abs(y) < 1e-4 ? z.hp * z.hp / v : z.hp / mu - v / (2 * mu * mu) * (1 - Math.exp(-y)), n = Math.min(d, z.hp / life); r.need = n < 1e-3 ? 0 : n / z.fh * z.keep / NUM; r.ch = z.ch; r.die = z.die; r.pray = z.pray; r.fi = -1; r.eats = r.e0; r.neg = r.uses; r.iq[r.fd] = r.iq[r.wd] = 0
+    if (r.need > 0) { let f = -1, b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q >= 0.5 && q * h >= b) { b = q * h; f = i } } if (this.meal >= 0 && st.items[this.meal] >= 0.5) f = this.meal; r.fi = f; if (f >= 0) { r.it[r.fd] = f; r.iq[r.fd] = -r.need / Math.min(this.foodHeal[f] * (this.tasty(st, f) ? (z.fh + 0.2) / z.fh : 1), z.ch); r.neg = r.eats } const sip = pot && r.need > 0 ? pot.on === 'PlayerHitpointRegeneration' ? 1 / z.beat : pot.on === 'FoodEaten' ? (f >= 0 ? -r.iq[r.fd] : r.need / z.ch) : 0 : 0; if (sip) { r.it[r.wd] = pot.i; r.iq[r.wd] = -sip / z.sip; r.eats = r.e1; if (f >= 0) r.neg = r.eats } }
   }
   /* chances that follow the state: pets by the level of the skill, circlet and jewel by all mastery levels, stones once the crown was found. t = mastery levels of skill s */
   chance(r, st, s, t) {

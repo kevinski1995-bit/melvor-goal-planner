@@ -66,10 +66,10 @@ module.exports = Core => {
     for (const z of a.rare) if (z.p) { const i = z.alt >= 0 && S('allowSignetDrops') > 0 ? z.alt : z.i; if (z.need === undefined) add(i, ok * z.p * off); else dyn.set(this.open.has(i) ? this.open.get(i)[0][0] : i, { k: 'found', f: ok * z.p * off, i: z.need }) } else dyn.set(z.i, { k: 'mast', f: ok * off / 100, b: z.base, x: z.scale, m: z.max })
     const loc = ok * I / 1000 / 25e6 * (1 + S('skillPetLocationChance') / 100); for (const p of T.petOf[a.skill] || []) dyn.set(p.i, { k: 'pet', f: loc, s: a.skill, ty: p.pool })
     // ---- what it uses up
-    const pres = 1 - Math.min(PRES + S('skillPreservationCap'), Math.max(0, S('skillPreservationChance'))) / 100, red = S('skillCostReduction'), rp = 1 - Math.min(PRES, Math.min(PRES, Math.max(0, S('runePreservationChance'))) + S('altMagicRunePreservationChance')) / 100, prov = magic ? bound('runeProvided') : NO, twice = 2 ** S('doubleRuneProvision')
+    const pres = 1 - Math.min(PRES + S('skillPreservationCap'), Math.max(0, S('skillPreservationChance'))) / 100, red = S('skillCostReduction'), rp = 1 - Math.min(PRES, Math.min(PRES, Math.max(0, S('runePreservationChance'))) + S('altMagicRunePreservationChance')) / 100, prov = magic ? bound('runeProvided') : NO, twice = 2 ** S('doubleRuneProvision'), cin = n === 'Cooking' ? [] : null
     for (const [it, q, shard, rune, hide] of a.inp) {
       let r = red, f = 0; if (n === 'Smithing' && it === T.coal) { r -= S('smithingCoalCost'); f = S('flatSmithingCoalCost') } else if (n === 'Runecrafting') r += S('runecraftingRuneCostReduction') * (a.equip || this.runeSet.has(it) ? 1 : 0); else if (n === 'Crafting' && hide) f = S('flatCraftingDragonhideCost'); else if (n === 'Summoning') if (shard) f = S('flatSummoningShardCost') + S(`flatTier${a.tier}SummoningShardCost`); else r += S('nonShardSummoningCostReduction')
-      const x = magic ? Math.max(1, q - (prov.get(it) || 0) * twice) : Math.max(1, Math.ceil(q * (1 - Math.min(80, r) / 100) - 1e-9) + f); add(it, -aps * x * (magic ? rune ? rp : 1 : pres))
+      const x = magic ? Math.max(1, q - (prov.get(it) || 0) * twice) : Math.max(1, Math.ceil(q * (1 - Math.min(80, r) / 100) - 1e-9) + f); add(it, -aps * x * (magic ? rune ? rp : 1 : pres)); if (cin) cin.push([it, x])
     }
     if (a.pay) gp -= aps * pres * Math.max(1, Math.ceil(a.pay * (1 - Math.min(80, red + (n === 'Summoning' ? S('nonShardSummoningCostReduction') : 0)) / 100) - 1e-9))
     const times = l => (l[0] + (l[1] || 0) * hit + (l[2] || 0) * (1 - succ) + (l[3] || 0) * nest) * aps, on = new Set()
@@ -80,7 +80,7 @@ module.exports = Core => {
     }
     if (S('crownCharge') > 0) add(T.charge, -aps * S('crownCharge') / 100)
     for (const [f, d] of a.fams) marks.push([f, ok * Math.min(1, (on.has(f) ? a.m >= 0 ? 2.5 : 2 : 1) * (magic ? I : mi) / d / 100)])
-    this.unpack(items); return this.pack({ aps, xp, gp, xp2, marks, mk: a.m >= 0 ? ok * mi / 2000 * (1 + S('masteryXP') / 100) : 0, pcap: 1 + S('masteryPoolCap') / 100, tok: succ * off * (1 + S('flatMasteryTokens')), rock, prod, ok: succ, good, nest, hurt: a.hit && !(S('ignoreThievingDamage') > 0) ? aps * (1 - succ) * (1 - pc(S('ignoreThievingDamageChance'))) : 0 }, items, dyn)
+    this.unpack(items); return this.pack({ aps, xp, gp, xp2, marks, mk: a.m >= 0 ? ok * mi / 2000 * (1 + S('masteryXP') / 100) : 0, pcap: 1 + S('masteryPoolCap') / 100, tok: succ * off * (1 + S('flatMasteryTokens')), rock, cin, prod, ok: succ, good, nest, hurt: a.hit && !(S('ignoreThievingDamage') > 0) ? aps * (1 - succ) * (1 - pc(S('ignoreThievingDamageChance'))) : 0 }, items, dyn)
   }
 }
 const NO = new Map(), ONE = [1], r50 = x => Math.max(250, Math.floor(x / 50) * 50)

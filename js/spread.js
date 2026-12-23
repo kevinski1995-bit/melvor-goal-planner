@@ -52,6 +52,7 @@ const invest = (P, p, secs, found = p => P.publish?.(p)) => {
       if (Date.now() > end) { late = true; return } const s0 = p.snap[k][1], play = g => { const s = P.copy(s0); if (g >= 0) { if (T.boosts[g].kind === 'agility') P.build(s, g); else s.own[g] = 1; P.sync(s) } try { return P.play(s, 0, p.genes[k], k, Infinity, null) } catch { return Infinity } }, base = play(-1); if (!(base < Infinity)) return
       T.boosts.forEach((b, g) => { if (!b.ok || s0.own[g] || s0.bt[g] & 128 || P.noBuy?.[g]) return; const d = base - play(g); if (d > 1) { if (!save.has(g)) save.set(g, new Float64Array(S.length)); save.get(g)[i] = d * w } })
     }); if (late) break
+    if (P.permit >= 0 && !(p.snap[0][1].items[P.permit] >= 1)) { const a = new Float64Array(S.length); let i = 0; p.genes.forEach((x, k) => { if (x.k !== 'glove' || p.snap[k][1].items[P.permit] >= 1) return; while (i < S.length - 1 && S[i][0] < k) i++; P.estimate(p.snap[S[i - i % 12][0]][1]); a[i] += 0.1 * P.glove.get(x.i)[1] * P.cg }); save.set(T.boosts.length + P.permit, a) }      // gloves cost 10 % less once the permit is read
     let c = []; const prices = new Map(), price = (g, i) => { if (!prices.has(i)) { P.estimate(p.snap[S[i][0]][1]); prices.set(i, [...T.boosts.map((_, h) => P.price(h)), ...T.items.map((_, j) => P.unit(j))]) } return prices.get(i)[g] }
     for (const [g, a] of save) { let s = 0, best = 0, i0 = 0; for (let i = S.length - 1; i >= 0; i--) { s += a[i]; if (s > best) { best = s; i0 = i } } if (best > 300) c.push([best, g, i0]) }
     c = c.map(([d, g, i]) => [d - Math.min(1e12, price(g, i - i % 12)), d, g, i]).filter(z => (failed.get(z[2]) || 0) < 3).sort((x, y) => y[0] - x[0]).slice(0, 12); if (R.next() < 0.4) for (const g of P.more) if (!p.snap[p.genes.length][1].own[g] && (failed.get(g) || 0) < 3) c.push([0, 0, g, R.int(S.length)]); if (!c.length) break; let better = 0      // (more sets of equipment only save places in the bank, which no single block shows)
@@ -139,18 +140,7 @@ const outfit = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG, 
   } return { p, stat }
 }
 /* Blocks for things and money make as much as the plan needed when they were put in. After a bigger change much of it may be left over at the end: all of them at once make that much less, the last ones first */
-const tighten = (P, p, rounds = 3) => {
-  for (let r = 0; r < rounds; r++) {
-    const N = p.genes.length, by = new Map(), g = p.genes.slice(); let k0 = N, gain = 0; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.u[0] !== 'have' && x.u[0] !== 'gp') return; const i = x.u[0] === 'gp' ? -1 : x.u[1]; if (i >= 0 && P.gItem[i]) return; if (!by.has(i)) by.set(i, []); by.get(i).push(k) })
-    for (const [i, l] of by) {
-      const val = k => { const s = p.snap[k][1]; return i < 0 ? s.gp : s.items[i] - Math.max(P.keep[i] < 1e17 ? P.keep[i] : 0, P.eqItem[i] || P.gearItem[i] ? 1 : 0) }; let j = N, low = Infinity
-      for (let n = l.length - 1; n >= 0; n--) {
-        const k = l[n]; for (; j > k; j--) low = Math.min(low, val(j)); if (!(low > 1e-6)) break; const made = val(k + 1) - val(k), d = Math.min(low, made); if (!(d > 0) || d < 0.002 * made) continue; const x = p.genes[k], t = (p.snap[k + 1][0] - p.snap[k][0]) * d / made; if (t < 5) { low -= d; continue }
-        g[k] = d > made * 0.999 ? null : { ...x, u: [x.u[0], x.u[1], x.u[2] - d * 0.9999] }; low -= d; k0 = Math.min(k0, k); gain += t
-      }
-    } if (k0 === N || gain < 60) break; const q = P.clone(p); q.genes = g.filter(x => x); if (!P.repair(q, p.T, k0, 150) || !(P.score(q) < P.score(p) - 1e-3)) break; p = q
-  } return p
-}
+const tighten = (P, p, rounds = 3) => P.tighten(p, rounds)
 /* A stretch of the plan goes to another place: tablets, potions, money and upgrades help everything that comes after them. What is missing there is made first, what is done already falls away */
 const shift = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) => {
   const end = Date.now() + secs * 1000, T = P.T, R = P.rng, stat = { tried: 0, ok: 0, from: p.T }, HERB = T.skills.indexOf('melvorD:Herblore'), of = x => x.k !== 'do' ? -1 : x.a === 'AGI' ? P.AGI : P.act(x.a).kind === 'combat' ? -2 : P.act(x.a).skill
@@ -189,16 +179,31 @@ const coins = (P, p, secs, found = p => P.publish?.(p)) => {
     for (const z of l) { if (z[0].key === x.a && (z[3] || 0) === (x.c || 0) || Date.now() > end) continue; const q = P.clone(p); q.genes[b] = { ...P.do(z, x.u), ...(x.h ? { h: 1 } : {}) }; stat.tried++; if (P.repair(q, p.T, b, 60) && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p); break } }
   } return { p, stat }
 }
+/* Changes that spare food or make some on the side: the food is gathered long before, so what is spared only shows once less of it is gathered. The longest blocks first; change gives the blocks for block b, or null */
+const spare = (P, p, secs, found, is, change) => {
+  const end = Date.now() + secs * 1000, stat = { tried: 0, ok: 0, from: p.T }, seen = new Set(), key = x => x.a + '|' + (x.c || 0) + '|' + x.u
+  while (Date.now() < end) {
+    let b = -1, t0 = 600; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || !is(P.act(x.a)) || seen.has(key(x))) return; const t = p.snap[k + 1][0] - p.snap[k][0]; if (t > t0) { t0 = t; b = k } }); if (b < 0) break
+    seen.add(key(p.genes[b])); const w = change(p, b); if (!w) continue; const q = P.clone(p); q.genes.splice(b, 1, ...w); stat.tried++; if (!P.repair(q, p.T * 1.01 + 600, b, 60)) continue
+    const r = tighten(P, q); if (P.score(r) < P.score(p) - 1e-3) { stat.ok++; p = r; found(p) }
+  } return { p, stat }
+}
+/* armour, prayers and potions for thieves, and dishes for the other places of the kitchen */
+const guards = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.hit > 0, (p, b) => P.guard(p, b))
+const kitchen = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.kind === 'cooking', (p, b) => { const w = P.aside(p, b), { sd, ...x } = p.genes[b]; return w && [...w.buy, w.sd ? { ...x, sd: w.sd } : x] })
 const SUP = P => P.sup_ ||= [...new Set([...P.T.acts, P.course].flatMap(a => a.kind === 'combat' || !a.combos ? [] : a.combos.flatMap(z => [...z.tabs.map(q => q[0]), ...z.cons.map(q => q[0]), ...(z.pot ? [z.pot[0]] : [])])))]
-module.exports = { coins, tighten, shift, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
+module.exports = { coins, guards, kitchen, tighten, shift, outfit, share, trim, rotate, steady, spread, invest, loosen, equip }
 if (require.main === module) {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))
   P.start_ = P.root(); if (!P.repair(p, Infinity, 0, 60)) { console.log(g, 'not playable'); process.exit(1) }
-  share(P, C, g, D, modelOf(T.goals[g])); p = loosen(P, p); const v = process.env.INVEST === '0' ? { p, stat: { list: [], tried: 0 } } : invest(P, p, secs / 2), c = trim(P, v.p, secs / 4), o = rotate(P, c.p, secs / 4), e = process.env.EQUIP ? equip(P, o.p, secs / 4) : { p: o.p, stat: { list: [] } }, r = spread(P, e.p, secs / 2), q = P.plan(r.p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log(g, 'not repeatable'); process.exit(1) }
+  share(P, C, g, D, modelOf(T.goals[g])); p = loosen(P, p); const v = process.env.INVEST === '0' ? { p, stat: { list: [], tried: 0 } } : invest(P, p, secs / 2), c = trim(P, v.p, secs / 4), o = rotate(P, c.p, secs / 4), w = guards(P, o.p, secs / 6), z = kitchen(P, w.p, secs / 8), y = coins(P, z.p, secs / 4), e = process.env.EQUIP ? equip(P, y.p, secs / 4) : { p: y.p, stat: { list: [] } }, r = spread(P, e.p, secs / 2), q = P.plan(r.p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log(g, 'not repeatable'); process.exit(1) }
   P.publish(q)
   if (e.stat.list.length) console.log('   equipment', e.stat.list.join(', '), 'of', e.stat.tried)
   if (c.stat.ok) console.log('   less gathered', ((c.stat.from - c.p.T) / 3600).toFixed(1), 'h')
+  if (w.stat.ok) console.log('   thieves spare food', w.stat.ok, 'of', w.stat.tried, ((w.stat.from - w.p.T) / 3600).toFixed(1), 'h')
+  if (z.stat.ok) console.log('   dishes on the side', z.stat.ok, 'of', z.stat.tried, ((z.stat.from - z.p.T) / 3600).toFixed(1), 'h')
+  if (y.stat.ok) console.log('   slayer coins', y.stat.ok, 'of', y.stat.tried)
   if (o.stat.ok) console.log('   obstacles', o.stat.ok, 'of', o.stat.tried)
   if (v.stat.list.length) console.log('  ', v.stat.list.join(', '), 'of', v.stat.tried)
   console.log(new Date().toISOString().slice(11, 19), 'spread', g, `${(p.T / 3600).toFixed(1)} -> ${(r.stat.from / 3600).toFixed(1)} -> ${(q.T / 3600).toFixed(1)} h, ${r.stat.ok} of ${r.stat.tried} changes`, Object.entries(r.stat).filter(z => z[1].length).map(z => `${z[0]} ${z[1][0]}x ${z[1][1].toFixed(1)} h`).join(', '))
