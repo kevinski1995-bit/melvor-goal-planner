@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:28",
+ "time": "2026-12-23T23:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 7.1,
+ "load": 6.3,
+ "free": 6.9,
  "lp": true,
  "trade": [
-  "23:16:21 summ99m_over 1744.01 -> 1744.01 h, 78 s | 969.45 to 1520.96 h: 1744.01 -> 1744.01 h, free 761.64, program 707.58, 0 of 7 exchanges",
-  "23:20:23 all99      1613.32 -> 1612.20 h, 241 s | 309.98 to 795.34 h: 1613.32 -> 1613.32 h, free 426.64, program 417.32, 0 of 7 exchanges",
-  "23:21:48 all60      141.94 -> 141.94 h, 85 s | 23.25 to 83.25 h: 141.94 -> 141.94 h, free 52.39, program 51.35, 0 of 7 exchanges",
-  "23:22:06 magic90    191.65 -> 191.65 h, 17 s | 25.84 to 85.84 h: 191.65 -> 191.65 h, free 161.33, program 161.10, 0 of 0 exchanges",
   "23:25:27 all99      1612.20 -> 1612.20 h, 200 s | 517.11 to 779.69 h: 1612.20 -> 1612.20 h, free 218.48, program 213.90, 0 of 7 exchanges",
-  "23:27:41 all90      940.49 -> 940.49 h, 134 s | 347.15 to 462.69 h: 940.49 -> 940.49 h, free 114.48, program 113.08, 0 of 7 exchanges"
+  "23:27:41 all90      940.49 -> 940.49 h, 134 s | 347.15 to 462.69 h: 940.49 -> 940.49 h, free 114.48, program 113.08, 0 of 7 exchanges",
+  "23:29:14 dung_Earth_God_Dungeon 216.37 -> 216.37 h, 93 s | 17.33 to 77.33 h: 216.37 -> 216.37 h, free 48.83, program 46.79, 0 of 7 exchanges",
+  "23:30:38 all80      558.84 -> 558.84 h, 83 s | 211.44 to 292.21 h: 558.84 -> 558.84 h, free 60.44, program 60.33, 0 of 0 exchanges",
+  "23:32:03 all99      1612.20 -> 1612.20 h, 85 s | 68.65 to 440.50 h: 1612.20 -> 1612.20 h, free 363.52, program 363.25, 0 of 0 exchanges",
+  "23:32:14 thiev99    226.71 -> 226.71 h, 10 s | 98.40 to 158.40 h: 226.71 -> 226.71 h, free 60.33, program 60.33, 0 of 0 exchanges"
  ],
  "plans": [
-  "23:25:06 slay80     120.077 -> 119.194 h 175 blocks 376 | kitchen 0.74/6 stretch 0.10/36 hoist 0.02/26 trim 0.02/1 forgo 0.00/17 guards 0.00/0 coins 0.00/16 looks 0.00/0 later 0.00/0 invest 0.00/31",
-  "23:27:37 slay90     236.622 -> 236.596 h 189 blocks 110 fish70@3.3 237.7 | trim 0.02/9 stretch 0.00/20 hoist 0.00/31 guards 0.00/0 kitchen 0.00/3 invest 0.00/16 later 0.00/2 forgo 0.00/7 coins 0.00/46 looks 0.00/0",
-  "23:27:50 pray90     178.657 -> 178.035 h 222 blocks 98 | stretch 0.55/43 looks 0.03/7 invest 0.02/30 kitchen 0.02/6 later 0.00/2 forgo 0.00/18 guards 0.00/0 trim 0.00/1 hoist 0.00/25 coins 0.00/1"
+  "23:31:08 dung_Undead_Graveyard 0.955 -> 0.955 h 32 blocks 762",
+  "23:31:38 dung_Spider_Forest 2.613 -> 2.606 h 66 blocks 347",
+  "23:32:25 dung_Frozen_Cove 3.706 -> 3.702 h 62 blocks 638 fire10@0.0 3.7"
  ]
 }
