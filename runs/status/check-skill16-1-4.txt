@@ -1,0 +1,51 @@
+0 2026-12-23T16:19:43 machine 4
+   USE melvorD:Golbin:Accurate  food 540/840 melvorF:Burst_of_Strength+melvorF:Mystic_Will|melvorF:Hinder_Potion_III#fam=Minotaur+Centaur iv 2000 kills 552.2 regen 358 in 1219 att 466.5247624670089 566.8 hit 0.1893491124260355 0.18595624558927315 avg 11.565464895635673 L {"Attack":15,"Strength":12,"Defence":13,"Hitpoints":12,"Ranged":15,"Magic":14,"Prayer":16,"Slayer":18}
+AVG melee melee ratio 1.021 tri 1 redf 1 red 0.03 E undefined combat:melvorD:ConfusedPirate:Slash
+AVG magic melee ratio 1.005 tri 0.85 redf 1.25 red 0.2125 E undefined combat:melvorD:AdamantKnight:Defensive
+RUNE melvorD:AdamantKnight:Defensive melvorD:Mind_Rune 821 694 melvorF:Safeguard+melvorF:Rejuvenation|melvorF:Melee_Strength_Potion_III#curse=SoulSplitII#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,2],[502,2],[503,1]]] kills 294 291 natt 0 iv 3000 Black_Helmet_T_G,Black_Wizard_Robes,Elite_Amulet_of_Defence,Glacia_God_Boots,Gold_Sapphire_Ring,Mystic_Fire_Staff
+RUNE melvorD:AdamantKnight:Defensive melvorD:Body_Rune 821 694 melvorF:Safeguard+melvorF:Rejuvenation|melvorF:Melee_Strength_Potion_III#curse=SoulSplitII#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,2],[502,2],[503,1]]] kills 294 291 natt 0 iv 3000 Black_Helmet_T_G,Black_Wizard_Robes,Elite_Amulet_of_Defence,Glacia_God_Boots,Gold_Sapphire_Ring,Mystic_Fire_Staff
+RUNE melvorD:AdamantKnight:Defensive melvorD:Chaos_Rune 410 347 melvorF:Safeguard+melvorF:Rejuvenation|melvorF:Melee_Strength_Potion_III#curse=SoulSplitII#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,2],[502,2],[503,1]]] kills 294 291 natt 0 iv 3000 Black_Helmet_T_G,Black_Wizard_Robes,Elite_Amulet_of_Defence,Glacia_God_Boots,Gold_Sapphire_Ring,Mystic_Fire_Staff
+   USE melvorD:AdamantKnight:Defensive  food 1443/1848 melvorF:Safeguard+melvorF:Rejuvenation|melvorF:Melee_Strength_Potion_III#curse=SoulSplitII#use=Wizards_Scroll iv 3000 kills 291.2 regen 13840 in 15812 att 908.2086361961948 912.8 hit 0.37086280056577087 0.37160385626643294 avg 46.61556603773585 L {"Attack":62,"Strength":78,"Defence":82,"Hitpoints":76,"Ranged":91,"Magic":87,"Prayer":81,"Slayer":65}
+AVG magic melee ratio 0.970 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorD:BlackKnight:Magic
+AVG ranged melee ratio 1.005 tri 1.1 redf 0.95 red 0.0475 E undefined combat:melvorD:RuneKnight:Accurate
+   USE melvorD:RuneKnight:Accurate  pot* 51/0 |melvorF:Famished_Potion_III#fam=GolbinThief+Minotaur iv 3300 kills 70.2 regen 2160 in 97779 att 1277.2093504195786 1266.8 hit 0.7642396184062851 0.764603725923587 avg 100.94879207103035 L {"Attack":60,"Strength":50,"Defence":50,"Hitpoints":64,"Ranged":47,"Magic":51,"Prayer":59,"Slayer":53}
+   pot {"name":"|melvorF:Famished_Potion_III#fam=GolbinThief+Minotaur","pr":[],"pot":46,"task":0,"fam":[0,3],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"autoEatEfficiency":15,"foodPreservationChance":15,"flatCurrencyGainOnEnemyHit":30,"meleeMaxHit":3,"meleeAccuracyRating":3,"gpPerDamage:melee":2500,"flat_":[["autoEatEfficiency",15],["foodPreservationChance",15],["flatCurrencyGainOnEnemyHit",30],["meleeMaxHit",3],["meleeAccuracyRating",3],["gpPerDamage:melee",2500]]},"em":{},"ratio":0,"reqs":[[3,0,16],[3,6,6]],"smax":99,"each":2,"tm":null,"tem":null,"vs":{},"hit":[],"curse":null,"casts":[null,null,null],"items":[696,707]}
+   mods  agi:melvorF:RopeClimb,agi:melvorF:RopeJump,agi:melvorF:PipeClimb,agi:melvorF:MudDive
+melvorD:RuneKnight:Accurate L 70  kills 65/70 | Spiked_Shell_Ring,Red_Wizard_Robes,Black_Wizard_Hat,Willow_Longbow,Ice_Arrows,Dragon_Enhancement_Superior | |melvorF:Famished_Potion_III#fam=GolbinThief+Minotaur | 4 18
+AVG magic magic ratio 0.994 tri 1 redf 1 red 0.04 E undefined combat:melvorD:Wizard:Defensive
+RUNE melvorD:Wizard:Defensive melvorD:Mind_Rune 884 780 #curse=BlindingI#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,2],[502,1]]] kills 388 387 natt 0 iv 2900 Natures_Blessing_Ring,Red_Wizard_Bottoms,Sand_Treaders,Natures_Wrath_Staff,Magic_Enhancement_2
+RUNE melvorD:Wizard:Defensive melvorD:Body_Rune 442 390 #curse=BlindingI#use=Wizards_Scroll [[492,7],[506,1],[498,10]] cast [null,[[499,2],[502,1]]] kills 388 387 natt 0 iv 2900 Natures_Blessing_Ring,Red_Wizard_Bottoms,Sand_Treaders,Natures_Wrath_Staff,Magic_Enhancement_2
+   USE melvorD:Wizard:Defensive  food 487/899 #curse=BlindingI#use=Wizards_Scroll iv 2900 kills 387.4 regen 10104 in 11027 att 847.497578213675 855 hit 0.22792178622585482 0.22432748538011696 avg 57.49217935349322 L {"Attack":74,"Strength":68,"Defence":74,"Hitpoints":47,"Ranged":83,"Magic":75,"Prayer":54,"Slayer":53}
+AVG melee ranged ratio 1.002 tri 0.85 redf 1.25 red 0.0625 E undefined combat:melvorD:Skeleton:Slash
+   USE melvorD:Skeleton:Slash  food 10/160 |melvorF:Diamond_Luck_Potion_I#fam=Dragon#use=Whetstone iv 2300 kills 499.2 regen 2262 in 2435 att 573.6569073786327 660.8 hit 0.24358974358974358 0.23880145278450365 avg 15.430925221799745 L {"Attack":14,"Strength":11,"Defence":17,"Hitpoints":11,"Ranged":14,"Magic":9,"Prayer":15,"Slayer":16}
+AVG melee magic ratio 0.998 tri 1.1 redf 0.75 red 0 E undefined combat:melvorF:StoneSnake:Stab
+AVG melee magic ratio 0.994 tri 1.1 redf 0.75 red 0.06 E undefined combat:melvorD:DarkWizard:Slash
+AVG melee melee ratio 1.016 tri 1 redf 1 red 0.06 E undefined combat:melvorF:Mummy:Slash
+   USE melvorF:Mummy:Slash  food 193/319 #fam=Yak#use=Whetstone iv 2400 kills 253.4 regen 3207 in 3533 att 974.0078784102202 975.4 hit 0.16166883963494133 0.1566536805413164 avg 23.121727748691097 L {"Attack":25,"Strength":28,"Defence":35,"Hitpoints":24,"Ranged":26,"Magic":29,"Prayer":35,"Slayer":36}
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.0 % max 0.0 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean   -0.1 % max 1.2 % 
+enemyAtt    12 mean   -2.3 % max 17.7 % 
+enemyHit    12 mean    3.3 % max 21.0 % 
+resist      10 mean    5.5 % max 25.0 % only model: 1
+hit         12 mean    0.9 % max 11.1 % 
+kills       12 mean   -0.4 % max 6.8 % 
+kills pair    5 mean   -1.5 % max 6.8 % 
+summxp       8 mean   -0.8 % max 3.3 % 
+tablets      8 mean    0.1 % max 2.1 % 
+gp          12 mean    0.3 % max 4.6 % 
+xp          12 mean    0.5 % max 6.4 % 
+hpxp        12 mean    0.5 % max 6.4 % 
+prayxp       4 mean   -0.6 % max 1.2 % 
+marks       52 mean   -1.3 % max 10.7 % 
+pp           5 mean    0.6 % max 2.5 % 
+potion       6 mean    0.3 % max 1.4 % only model: 1
+food        10 mean  -23.7 % max 93.7 % 
+ammo         2 mean    0.7 % max 1.7 % 
+use Whetstone    6 mean   -0.1 % max 0.6 % 
+use Wizards_Scroll    2 mean    5.0 % max 5.6 % 
+runes       14 mean    5.0 % max 18.2 % 
+use Prayer_Scroll    1 mean    0.0 % max 0.0 % 
