@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:27",
+ "time": "2026-12-23T23:32",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 5.9,
+ "load": 5.1,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "23:15:19 all99      1614.68 -> 1613.20 h, 619 s | 685.54 to 882.94 h: 1614.68 -> 1614.68 h, free 162.38, program 160.65, 0 of 4 exchanges",
-  "23:17:21 all60      142.18 -> 142.18 h, 121 s | 45.80 to 105.80 h: 142.18 -> 142.18 h, free 36.91, program 36.67, 0 of 7 exchanges",
-  "23:17:35 fire99     140.43 -> 140.43 h, 13 s | 36.43 to 96.43 h: 140.43 -> 140.43 h, free 102.36, program 102.36, 0 of 0 exchanges",
-  "23:21:24 all99      1613.06 -> 1612.91 h, 228 s | 717.86 to 928.01 h: 1613.06 -> 1613.06 h, free 167.86, program 167.53, 0 of 0 exchanges",
   "23:25:49 all90      942.32 -> 940.74 h, 264 s | 286.97 to 561.62 h: 942.32 -> 942.32 h, free 250.85, program 250.33, 0 of 0 exchanges",
-  "23:25:55 slay99     443.42 -> 443.42 h, 5 s | 165.26 to 287.00 h: 443.42 -> 443.42 h, free 0.96, program 0.00, 0 of 0 exchanges"
+  "23:25:55 slay99     443.42 -> 443.42 h, 5 s | 165.26 to 287.00 h: 443.42 -> 443.42 h, free 0.96, program 0.00, 0 of 0 exchanges",
+  "23:28:17 all80      558.80 -> 558.76 h, 142 s | 402.32 to 523.56 h: 558.80 -> 558.80 h, free 77.49, program 77.98, 0 of 0 exchanges",
+  "23:29:37 all99      1612.21 -> 1612.21 h, 80 s | 192.53 to 410.52 h: 1612.21 -> 1612.21 h, free 215.83, program 215.77, 0 of 0 exchanges",
+  "23:30:40 cook99m_over 717.50 -> 716.44 h, 62 s | 566.15 to 706.84 h: 716.44 -> 716.44 h, free 140.92, program 104.58, 0 of 7 exchanges",
+  "23:32:12 all70      273.40 -> 273.40 h, 91 s | 105.59 to 165.59 h: 273.40 -> 273.40 h, free 53.41, program 53.38, 0 of 0 exchanges"
  ],
  "plans": [
-  "23:26:23 rune90     71.252 -> 71.251 h 25 blocks 3251 | anneal 0.00/107 looks 0.00/0 forgo 0.00/0 guards 0.00/0 coins 0.00/0 invest 0.00/15 kitchen 0.00/0 hoist 0.00/9 trim 0.00/0 later 0.00/1",
   "23:27:02 herb10     1.674 -> 1.664 h 19 blocks 1384 near 1.7",
-  "23:27:29 herb20     1.968 -> 1.968 h 22 blocks 491"
+  "23:27:29 herb20     1.968 -> 1.968 h 22 blocks 491",
+  "23:28:11 herb30     3.134 -> 3.130 h 26 blocks 1244 str20@0.8 3.2"
  ]
 }
