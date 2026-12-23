@@ -6,9 +6,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, cleared = -1, pile = 0, full = 0
   const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
   const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; settings(null); changed() }
-  /* settings of the game that a block counts on: go on with a full bank (what the plan still needs has its slot), combination runes, perfect food. S.prefs keeps what the player had, for the end */
+  /* settings of the game that a block counts on: go on with a full bank (what the plan still needs has its slot, unless the plan was made as if there were enough), combination runes, perfect food. S.prefs keeps what the player had, for the end */
   function settings(b) {
-    const g = game.settings, want = b ? { continueIfBankFull: true, ...(b.k === 'do' && (b.kind === 'altmagic' || b.spell) ? { useCombinationRunes: !!b.combo } : {}), ...(b.kind === 'cooking' ? { enablePerfectCooking: !b.plain } : {}) } : S.prefs || {}
+    const g = game.settings, want = b ? { ...(S.plan && S.plan.roomy ? {} : { continueIfBankFull: true }), ...(b.k === 'do' && (b.kind === 'altmagic' || b.spell) ? { useCombinationRunes: !!b.combo } : {}), ...(b.kind === 'cooking' ? { enablePerfectCooking: !b.plain } : {}) } : S.prefs || {}
     for (const k in want) if (typeof g[k] === 'boolean' && g[k] !== want[k]) { if (b && !(k in (S.prefs ||= {}))) S.prefs[k] = g[k]; g.toggleSetting(k) } if (!b) { S.prefs = null; collect() }
   }
 

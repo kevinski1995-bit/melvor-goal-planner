@@ -119,7 +119,7 @@ export function createUI({ S, G, X, act, showBar }) {
     const id = `${b.g0}`, show = (o) => { body.classList.toggle('d-none', !o); hd.setAttribute('aria-expanded', o); if (o && !body.childNodes.length) { const d = details(b); body.append(...d, btn(t('open'), 'btn-dark', () => G.open(l.page))) } }
     hd.addEventListener('click', () => { open.has(id) ? open.delete(id) : open.add(id); show(open.has(id)) }); if (open.has(id)) show(true); li.append(hd, body); return li
   }
-  function notes() { E.notes.replaceChildren(h('summary', '', t('notes')), h('ul', '', S.notes.map((n) => h('li', '', n)))); E.notes.classList.toggle('d-none', !S.notes.length) }
+  function notes() { E.notes.replaceChildren(h('summary', '', t('notes')), h('ul', '', [...(S.plan && S.plan.roomy ? [t('n_roomy')] : []), ...S.notes].map((n) => h('li', '', n)))); E.notes.classList.toggle('d-none', !S.notes.length) }
 
   /* ---- bar on the other pages */
   let barKey = ''
