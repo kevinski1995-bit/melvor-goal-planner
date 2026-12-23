@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:59",
+ "time": "2026-12-23T20:04",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.3,
+ "load": 5,
+ "free": 7.7,
  "lp": true,
  "trade": [
-  "19:42:44 all99      1724.57 -> 1724.57 h, 154 s | 27.01 to 327.20 h: 1724.57 -> 1724.57 h, free 263.45, program 255.26, 0 of 7 exchanges",
-  "19:45:02 all80      577.84 -> 577.83 h, 138 s | 158.26 to 302.27 h: 577.84 -> 577.83 h, free 119.89, program 119.11, 1 of 11 exchanges",
   "19:45:48 thiev99    231.95 -> 231.95 h, 46 s | 15.49 to 75.49 h: 231.95 -> 231.95 h, free 132.30, program 130.86, 0 of 7 exchanges",
   "19:54:01 all99m_over 6264.69 -> 6251.59 h, 492 s | 2165.94 to 5625.94 h: 6262.78 -> 6262.78 h, free 2798.51, program 2616.66, 0 of 1 exchanges",
   "19:55:53 all70      278.48 -> 278.48 h, 112 s | 60.87 to 120.87 h: 278.48 -> 278.48 h, free 60.16, program 59.90, 0 of 7 exchanges",
-  "19:56:02 astro99    149.87 -> 149.87 h, 8 s | 57.02 to 117.02 h: 149.87 -> 149.87 h, free 78.86, program 78.86, 0 of 0 exchanges"
+  "19:56:02 astro99    149.87 -> 149.87 h, 8 s | 57.02 to 117.02 h: 149.87 -> 149.87 h, free 78.86, program 78.86, 0 of 0 exchanges",
+  "20:02:44 all99      1722.81 -> 1705.43 h, 402 s | 183.69 to 878.51 h: 1722.81 -> 1722.81 h, free 644.07, program 628.94, 0 of 7 exchanges",
+  "20:04:40 all60      145.02 -> 145.02 h, 115 s | 61.96 to 121.96 h: 145.02 -> 145.02 h, free 33.96, program 33.17, 0 of 7 exchanges"
  ],
  "plans": [
-  "19:57:08 all99m     7017.404 -> 6899.678 h 2446 blocks 26 | stretch 81.61/75 hoist 13.14/83 coins 11.30/77 trim 7.24/76 forgo 4.41/68 spread 1.87/75 kitchen 0.00/81 rotate 0.00/76 looks 0.00/81 later 0.00/76 shift 0.00/5",
-  "19:57:32 fish99m_over 455.301 -> FAIL TypeError: Cannot read properties of undefined (reading 'k')     at Search.drawn (/home/user/gpw/js/planner.js:210:204)     at Search.room (/home/user/gpw/js/planner.js:206:34)",
-  "19:59:24 thiev99m_over 537.240 -> 529.305 h 218 blocks 406 | rungs 7.08/15 later 0.47/5 stretch 0.18/20 spread 0.12/2 shift 0.06/31 looks 0.02/3 hoist 0.01/7 kitchen 0.00/2 guards 0.00/5 trim 0.00/0 invest 0.00/15 rotate"
+  "20:03:30 thiev50    9.822 -> 9.822 h 36 blocks 1726 fish70@0.7 9.8",
+  "20:04:08 wc20       0.318 -> 0.318 h 6 blocks 29997 near 0.3",
+  "20:04:34 agi30      1.972 -> 1.972 h 4 blocks 4485"
  ]
 }
