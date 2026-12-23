@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:13",
+ "time": "2026-12-23T20:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.8,
+ "load": 4.8,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "19:55:07 all90      965.18 -> 963.24 h, 181 s | 6.00 to 181.11 h: 965.18 -> 965.18 h, free 188.06, program 187.11, 0 of 7 exchanges",
-  "19:55:31 hp80       107.80 -> 107.80 h, 24 s | 0.41 to 60.41 h: 107.80 -> 107.80 h, free 9.83, program 463.14, 0 of 0 exchanges",
   "19:56:53 all60      145.24 -> 145.24 h, 81 s | 17.12 to 77.12 h: 145.24 -> 145.24 h, free 50.60, program 49.92, 0 of 7 exchanges",
   "20:03:06 all99m_over 6251.59 -> 6224.32 h, 373 s | 566.00 to 2181.13 h: 6251.59 -> 6251.59 h, free 1366.49, program 1327.74, 0 of 7 exchanges",
   "20:04:13 thiev99    231.95 -> 231.95 h, 66 s | 0.00 to 62.29 h: 231.95 -> 231.95 h, free 148.01, program 146.40, 0 of 7 exchanges",
-  "20:10:39 all90      962.76 -> 962.41 h, 385 s | 173.00 to 685.82 h: 962.76 -> 962.76 h, free 340.07, program 335.30, 0 of 7 exchanges"
+  "20:10:39 all90      962.76 -> 962.41 h, 385 s | 173.00 to 685.82 h: 962.76 -> 962.76 h, free 340.07, program 335.30, 0 of 7 exchanges",
+  "20:13:51 all99      1680.38 -> 1678.57 h, 192 s | 657.98 to 961.36 h: 1680.38 -> 1680.38 h, free 262.61, program 260.74, 0 of 7 exchanges",
+  "20:15:30 dung_StrongholdOfDragons 344.28 -> 344.28 h, 99 s | 26.68 to 176.11 h: 344.28 -> 344.28 h, free 46.63, program 46.11, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:10:03 astro20    0.405 -> 0.405 h 2 blocks 50871",
-  "20:10:45 astro30    0.758 -> 0.758 h 3 blocks 42156 agi90 0.8",
-  "20:11:09 astro40    1.443 -> 1.443 h 4 blocks 28814"
+  "20:16:50 all99m_over 6224.316 -> 6203.275 h 2646 blocks 44 | invest 10.47/77 trim 5.66/76 rungs 4.79/76 stretch 3.69/85 later 2.20/77 coins 1.51/8 shift 1.49/81 looks 0.05/81 spread 0.01/76 kitchen 0.00/75 guards 0.00/85",
+  "20:17:15 astro50    2.887 -> 2.887 h 5 blocks 25864",
+  "20:17:56 astro60    6.080 -> 6.080 h 6 blocks 30086 astro70 6.1"
  ]
 }
