@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T18:32",
+ "time": "2026-12-23T18:42",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 6.5,
+ "load": 5.6,
+ "free": 6.9,
  "lp": true,
  "trade": [
-  "18:15:30 all99m_over 6488.98 -> 6480.81 h, 481 s | 159.20 to 1450.23 h: 6482.03 -> 6481.92 h, free 1261.85, program 1209.66, 1 of 10 exchanges",
-  "18:17:25 all90      978.88 -> 978.88 h, 114 s | 334.57 to 553.39 h: 978.88 -> 978.88 h, free 202.62, program 203.06, 0 of 0 exchanges",
-  "18:20:39 dung_StrongholdOfTheGods 1146.07 -> 1146.07 h, 194 s | 413.00 to 703.72 h: 1146.07 -> 1146.07 h, free 130.40, program 126.90, 0 of 7 exchanges",
-  "18:24:09 all99      1784.71 -> 1784.69 h, 209 s | 1139.11 to 1410.61 h: 1784.69 -> 1784.69 h, free 96.09, program 96.41, 0 of 0 exchanges",
-  "18:27:44 all90      978.88 -> 978.88 h, 214 s | 14.04 to 677.23 h: 978.88 -> 978.88 h, free 544.91, program 543.89, 0 of 0 exchanges",
-  "18:27:53 slay80     121.43 -> 121.43 h, 8 s | 24.47 to 84.47 h: 121.43 -> 121.43 h, free 0.03, program 0.00, 0 of 0 exchanges"
+  "18:27:53 slay80     121.43 -> 121.43 h, 8 s | 24.47 to 84.47 h: 121.43 -> 121.43 h, free 0.03, program 0.00, 0 of 0 exchanges",
+  "18:32:23 all99      1783.07 -> 1783.07 h, 269 s | 131.07 to 488.63 h: 1783.07 -> 1783.07 h, free 352.86, program 343.62, 0 of 7 exchanges",
+  "18:34:24 all80      583.02 -> 583.02 h, 120 s | 88.20 to 191.71 h: 583.02 -> 583.02 h, free 85.12, program 84.31, 0 of 7 exchanges",
+  "18:34:39 cook99     184.98 -> 184.98 h, 14 s | 0.00 to 60.00 h: 184.98 -> 184.98 h, free 69.48, program 69.48, 0 of 0 exchanges",
+  "18:39:22 all99      1783.07 -> 1783.07 h, 283 s | 199.01 to 987.32 h: 1783.07 -> 1783.07 h, free 713.48, program 712.23, 0 of 0 exchanges",
+  "18:41:22 all70      286.72 -> 286.63 h, 119 s | 40.17 to 100.17 h: 286.63 -> 286.63 h, free 54.70, program 52.94, 0 of 7 exchanges"
  ],
  "plans": [
-  "18:28:18 herb90     43.477 -> 43.477 h 55 blocks 403 herb99m 43.5",
-  "18:28:44 agi10      0.560 -> 0.560 h 5 blocks 4085",
-  "18:29:04 agi20      0.971 -> 0.971 h 3 blocks 6309"
+  "18:38:43 astro40    1.443 -> 1.443 h 4 blocks 18919",
+  "18:39:25 astro50    2.887 -> 2.887 h 5 blocks 22113 astro60 2.9",
+  "18:39:51 astro60    6.080 -> 6.080 h 6 blocks 11081"
  ]
 }
