@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:31",
+ "time": "2026-12-23T23:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.1,
+ "load": 4.6,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "23:12:11 all90      943.20 -> 943.18 h, 183 s | 353.22 to 646.27 h: 943.20 -> 943.20 h, free 197.90, program 198.20, 0 of 0 exchanges",
-  "23:14:15 dung_Infernal_Stronghold 150.00 -> 150.00 h, 123 s | 5.75 to 65.75 h: 150.00 -> 150.00 h, free 51.12, program 47.86, 0 of 7 exchanges",
-  "23:15:57 all80      558.99 -> 558.99 h, 101 s | 0.00 to 150.23 h: 558.99 -> 558.99 h, free 140.82, program 138.91, 0 of 7 exchanges",
   "23:23:42 all99      1612.99 -> 1612.21 h, 465 s | 184.63 to 894.51 h: 1612.99 -> 1612.99 h, free 648.19, program 645.23, 0 of 6 exchanges",
   "23:24:23 fletch90   95.36 -> 95.36 h, 41 s | 0.00 to 60.00 h: 95.36 -> 95.36 h, free 62.14, program 61.29, 0 of 7 exchanges",
-  "23:28:18 all70      273.40 -> 273.40 h, 234 s | 155.43 to 215.43 h: 273.40 -> 273.40 h, free 24.08, program 23.91, 0 of 7 exchanges"
+  "23:28:18 all70      273.40 -> 273.40 h, 234 s | 155.43 to 215.43 h: 273.40 -> 273.40 h, free 24.08, program 23.91, 0 of 7 exchanges",
+  "23:31:54 all90      940.74 -> 940.64 h, 215 s | 230.40 to 507.81 h: 940.74 -> 940.74 h, free 244.38, program 241.85, 0 of 7 exchanges",
+  "23:32:07 magic80    84.04 -> 84.04 h, 13 s | 8.52 to 68.52 h: 84.04 -> 84.04 h, free 75.17, program 75.17, 0 of 0 exchanges",
+  "23:33:54 all60      141.94 -> 141.94 h, 106 s | 21.40 to 81.40 h: 141.94 -> 141.94 h, free 50.57, program 50.29, 0 of 7 exchanges"
  ],
  "plans": [
-  "23:22:59 craft90    55.568 -> 55.300 h 47 blocks 1147 dung_Into_the_Mist@1.4 55.4",
-  "23:23:24 rune10     0.167 -> 0.167 h 4 blocks 42112",
-  "23:23:44 rune20     0.396 -> 0.396 h 10 blocks 17983"
+  "23:23:44 rune20     0.396 -> 0.396 h 10 blocks 17983",
+  "23:35:16 all80      558.840 -> 558.654 h 664 blocks 395 | later 0.05/81 looks 0.04/319 stretch 0.04/163 kitchen 0.02/6 trim 0.01/4 guards 0.00/17 coins 0.00/0 forgo 0.00/20 invest 0.00/152 hoist 0.00/48",
+  "23:35:57 rune30     0.893 -> 0.893 h 10 blocks 16121 mine99@0.3 0.9"
  ]
 }
