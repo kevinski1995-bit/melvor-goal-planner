@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:38",
+ "time": "2026-12-23T21:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 5.9,
+ "load": 4.6,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "21:23:41 all99      1638.57 -> 1638.57 h, 94 s | 183.01 to 473.13 h: 1638.57 -> 1638.57 h, free 273.21, program 273.02, 0 of 0 exchanges",
-  "21:24:10 craft99m_over 939.34 -> 939.34 h, 29 s | 307.32 to 424.72 h: 939.34 -> 939.34 h, free 130.21, program 141.29, 0 of 0 exchanges",
   "21:26:31 all99      1638.57 -> 1638.57 h, 140 s | 204.44 to 479.88 h: 1638.57 -> 1638.57 h, free 269.04, program 268.29, 0 of 0 exchanges",
   "21:29:24 all99m_over 6102.67 -> 6101.26 h, 172 s | 3174.29 to 4388.48 h: 6102.67 -> 6102.67 h, free 1184.67, program 9539.22, 0 of 0 exchanges",
   "21:32:41 dung_StrongholdOfTheGods 1095.98 -> 1095.98 h, 196 s | 328.55 to 556.71 h: 1095.98 -> 1095.98 h, free 179.75, program 175.86, 0 of 7 exchanges",
-  "21:36:39 all90      951.18 -> 951.18 h, 237 s | 308.77 to 563.77 h: 951.18 -> 951.18 h, free 241.72, program 240.82, 0 of 7 exchanges"
+  "21:36:39 all90      951.18 -> 951.18 h, 237 s | 308.77 to 563.77 h: 951.18 -> 951.18 h, free 241.72, program 240.82, 0 of 7 exchanges",
+  "21:38:29 all99      1638.54 -> 1638.52 h, 110 s | 46.18 to 523.20 h: 1638.54 -> 1638.54 h, free 435.47, program 435.16, 0 of 0 exchanges",
+  "21:38:55 fletch99m_over 1013.20 -> 1013.20 h, 25 s | 531.53 to 820.22 h: 1013.20 -> 1013.20 h, free 428.56, program 386.13, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:33:53 slay10     0.776 -> 0.774 h 17 blocks 564",
-  "21:34:47 pray10     2.992 -> 2.966 h 38 blocks 567 herb10@0.0 3.0",
-  "21:37:50 all40      46.986 -> 46.963 h 232 blocks 1276"
+  "21:38:59 pray20     4.853 -> 4.853 h 47 blocks 241",
+  "21:39:53 slay30     4.722 -> 4.722 h 41 blocks 262 fish20@0.2 4.7",
+  "21:40:22 pray30     7.223 -> 7.212 h 49 blocks 223"
  ]
 }
