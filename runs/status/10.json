@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:22",
+ "time": "2026-12-23T19:27",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 2.6,
+ "load": 5.4,
+ "free": 7,
  "lp": true,
  "trade": [
-  "18:56:20 all90      977.92 -> 977.92 h, 215 s | 195.86 to 497.38 h: 977.92 -> 977.92 h, free 244.43, program 240.95, 0 of 7 exchanges",
   "19:04:45 all99m_over 6439.20 -> 6404.03 h, 504 s | 3714.35 to 4971.60 h: 6438.71 -> 6434.60 h, free 1263.49, program 1233.34, 2 of 7 exchanges",
   "19:09:35 dung_StrongholdOfTheGods 1133.57 -> 1133.27 h, 290 s | 36.54 to 297.63 h: 1133.57 -> 1133.27 h, free 181.48, program 177.19, 1 of 12 exchanges",
   "19:11:53 all80      580.46 -> 580.45 h, 137 s | 250.64 to 388.18 h: 580.45 -> 580.45 h, free 88.10, program 88.15, 0 of 0 exchanges",
   "19:15:35 all99      1764.18 -> 1764.18 h, 200 s | 198.77 to 726.75 h: 1764.18 -> 1764.18 h, free 504.70, program 490.14, 0 of 7 exchanges",
-  "19:16:29 thiev99m   610.37 -> 609.92 h, 53 s | 0.00 to 194.86 h: 609.92 -> 609.92 h, free 256.01, program 244.74, 0 of 7 exchanges"
+  "19:16:29 thiev99m   610.37 -> 609.92 h, 53 s | 0.00 to 194.86 h: 609.92 -> 609.92 h, free 256.01, program 244.74, 0 of 7 exchanges",
+  "19:26:59 all99      1757.56 -> 1754.29 h, 260 s | 515.23 to 926.66 h: 1757.56 -> 1754.29 h, free 391.61, program 366.77, 4 of 14 exchanges"
  ],
  "plans": [
-  "19:16:32 craft70    14.818 -> 14.818 h 36 blocks 804",
-  "19:17:12 craft80    28.318 -> 28.288 h 35 blocks 2064 near 34.7",
-  "19:19:44 craft90    55.634 -> 55.607 h 43 blocks 1099 | invest 0.02/76 trim 0.01/0 forgo 0.00/1 guards 0.00/4 anneal 0.00/45 coins 0.00/0 kitchen 0.00/1 later 0.00/2 hoist 0.00/4 looks 0.00/0"
+  "19:26:10 craft60    10.504 -> 10.504 h 20 blocks 588",
+  "19:26:30 craft70    14.818 -> 14.818 h 38 blocks 517",
+  "19:26:57 craft80    28.288 -> 28.287 h 35 blocks 555"
  ]
 }
