@@ -1,6 +1,7 @@
 'use strict'
 /* genes of engine/improve.py (names) <-> genes of planner.js (indices), and plan -> events for engine/blocks.py */
 const act_ = (T, g) => g.a !== 'AGI' && T.acts[T.tiers[g.a][0]].m >= 0      // only actions with a mastery can use the pool
+const LEVELS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 99]
 class Conv {
   constructor(T) { this.T = require('./core.js').link(T); this.I = new Map(T.items.map((x, n) => [x, n])); this.S = new Map(T.skills.map((x, n) => [x, n])); this.M = new Map(T.mids.map((x, n) => [x, n])); this.F = new Map(T.marks.map((x, n) => [x, n])); this.B = new Map(T.boosts.map((x, n) => [x.key, n])) }
   /* the variant with this name; if there is none any more, the one with the most of its parts */
@@ -32,5 +33,12 @@ class Conv {
       })
     }); return out
   }
+  /* when a played plan reaches level 10, 20 .. 90, 99 in every skill and what the goals ask for otherwise: { xp: [[seconds per level] per skill], items: { item: seconds } }, whole seconds, only what is reached. Stored with the plan as `way`: a plan for less never has to take longer */
+  way(P, pl) {
+    const T = this.T, S = pl.snap, N = pl.genes.length, xp = [], items = {}, first = f => { if (!f(S[N][1])) return -1; let a = 0, b = N; while (a < b) { const m = (a + b) >> 1; f(S[m][1]) ? b = m : a = m + 1 } return a }
+    for (let s = 0; s < T.skills.length; s++) { const l = []; for (const L of LEVELS) { const x = P.X(L), k = first(z => z.xp[s] >= x - 1e-6); if (k < 0) break; const u = k ? S[k - 1][1].xp[s] : 0, v = S[k][1].xp[s]; l.push(Math.ceil(k ? S[k - 1][0] + (S[k][0] - S[k - 1][0]) * Math.max(0, x - u) / Math.max(1, v - u) : 0)) } xp.push(l) }
+    const I = new Set(); for (const g of Object.values(T.goals)) for (const [i, q] of g.items) if (q === 1) I.add(i); for (const i of I) for (let n = 0; n <= N; n++) if (S[n][1].items[i] >= 1) { items[i] = Math.ceil(S[n][0]); break }
+    return { xp, items }
+  }
 }
-module.exports = { Conv }
+module.exports = { Conv, LEVELS }

@@ -16,7 +16,7 @@ const sync = (other, code) => {
   const same = new Map(files('HEAD', 'runs/plans')), l = files(ref, 'runs/plans').filter(([f, sha]) => same.get(f) !== sha), B = blobs(l.map(z => z[1]))
   for (const [f, sha] of l) {
     const mine = path.join(R, f), d = B.get(sha); if (!d) continue; let o = null; try { o = JSON.parse(fs.readFileSync(mine)) } catch { }
-    if (!o || (d.model || 1) > (o.model || 1) || (d.model || 1) === (o.model || 1) && d.seconds < o.seconds - 1e-6) { fs.writeFileSync(mine + '.tmps', JSON.stringify(d)); fs.renameSync(mine + '.tmps', mine); out.plans++ }
+    if (!o || (d.model || 1) > (o.model || 1) || (d.model || 1) === (o.model || 1) && (d.seconds < o.seconds - 1e-6 || d.way && !o.way && d.seconds < o.seconds + 1e-6)) { fs.writeFileSync(mine + '.tmps', JSON.stringify(d)); fs.renameSync(mine + '.tmps', mine); out.plans++ }
   } return out
 }
 /* lower bounds of another branch: every bound is valid for itself, so the largest one counts */

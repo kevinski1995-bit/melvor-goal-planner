@@ -9,7 +9,7 @@ const share = (P, C, g, D, model) => {
   P.newest = p => { const t = when(); if (t === seen) return p; seen = t; const d = load(); if (!d || d.model !== model || d.seconds >= Math.min(p.T, base) - 1) return p; base = d.seconds; let q; try { q = P.plan(d.genes.map(x => C.from(x))) } catch { return p } return P.repair(q, Infinity, 0, 60) && q.T < p.T ? P.strip(q) : p }
   P.publish = p => {      // only what also holds when it is played from the start
     let q = P.plan(p.genes.slice()); if (!P.repair(q, Infinity, 0, 60)) return false; q = P.strip(q); const d = load(); if (d && d.model === model && q.T >= d.seconds - 1e-6) return false; const t = f + '.tmp' + process.pid
-    fs.writeFileSync(t, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), by: 'js', model, time: new Date().toISOString() })); for (let n = 0; ; n++) try { fs.renameSync(t, f); break } catch (e) { if (n > 20) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200) }; seen = when(); base = q.T; return true
+    fs.writeFileSync(t, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), way: C.way(P, q), by: 'js', model, time: new Date().toISOString() })); for (let n = 0; ; n++) try { fs.renameSync(t, f); break } catch (e) { if (n > 20) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200) }; seen = when(); base = q.T; return true
   }
 }
 /* blocks up to an amount of experience beyond level 99 become blocks up to what the masteries still need: then a change earlier in the plan (another mastery trained, a new upgrade) makes them shorter or longer as it should */
