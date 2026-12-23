@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:03",
+ "time": "2026-12-23T23:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 5.2,
+ "load": 6,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "22:51:18 thiev99    228.30 -> 228.30 h, 2 s | 88.23 to 148.23 h: 228.30 -> 228.30 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "22:52:48 all70      275.04 -> 275.04 h, 89 s | 52.35 to 120.93 h: 275.04 -> 275.04 h, free 66.61, program 66.40, 0 of 7 exchanges",
   "22:53:24 all90      945.37 -> 943.57 h, 36 s | 76.99 to 195.81 h: 945.37 -> 945.37 h, free 118.05, program 118.16, 0 of 0 exchanges",
   "22:53:52 mine99m    467.96 -> 467.96 h, 27 s | 14.81 to 143.10 h: 467.96 -> 467.96 h, free 126.67, program 125.28, 0 of 7 exchanges",
   "22:55:33 all60      142.18 -> 142.18 h, 100 s | 5.03 to 65.03 h: 142.18 -> 142.18 h, free 43.95, program 42.81, 0 of 7 exchanges",
-  "23:00:03 all99m_over 6060.15 -> 6059.68 h, 269 s | 3059.02 to 3970.02 h: 6059.68 -> 6059.68 h, free 889.42, program 875.57, 0 of 7 exchanges"
+  "23:00:03 all99m_over 6060.15 -> 6059.68 h, 269 s | 3059.02 to 3970.02 h: 6059.68 -> 6059.68 h, free 889.42, program 875.57, 0 of 7 exchanges",
+  "23:05:06 all80      559.82 -> 559.82 h, 102 s | 457.36 to 532.91 h: 559.82 -> 559.82 h, free 49.96, program 49.93, 0 of 0 exchanges",
+  "23:05:09 def90      133.63 -> 133.63 h, 3 s | 35.64 to 95.64 h: 133.63 -> 133.63 h, free 0.69, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "23:00:37 dung_Air_God_Dungeon 60.258 -> 59.723 h 230 blocks 209 | stretch 0.27/64 forgo 0.12/11 trim 0.07/3 looks 0.07/8 hoist 0.00/3 guards 0.00/7 invest 0.00/31 coins 0.00/0 kitchen 0.00/3 later 0.00/2",
-  "23:00:45 all99      1616.822 -> 1614.268 h 1269 blocks 484 | stretch 1.91/235 forgo 0.37/16 later 0.27/226 looks 0.00/153 invest 0.00/155 guards 0.00/25",
-  "23:03:01 dung_Water_God_Dungeon 158.270 -> 158.267 h 388 blocks 33 | trim 0.00/2 stretch 0.00/22 hoist 0.00/15 invest 0.00/19 later 0.00/9 looks 0.00/31 coins 0.00/2 kitchen 0.00/16 forgo 0.00/17 guards 0.00/1"
+  "23:05:46 pray40     12.727 -> 12.682 h 78 blocks 217 fire40@0.4 12.7",
+  "23:06:41 slay50     16.892 -> 16.889 h 93 blocks 181 near 17.7",
+  "23:07:33 pray50     19.796 -> 19.796 h 117 blocks 172"
  ]
 }
