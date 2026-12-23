@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:11",
+ "time": "2026-12-23T20:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 6.7,
+ "load": 4.8,
+ "free": 7,
  "lp": true,
  "trade": [
-  "19:54:48 all99      1721.01 -> 1702.65 h, 481 s | 352.56 to 1265.17 h: 1720.56 -> 1715.52 h, free 740.60, program 710.20, 3 of 7 exchanges",
-  "20:00:20 all90      962.54 -> 962.21 h, 332 s | 65.37 to 452.38 h: 962.54 -> 962.54 h, free 323.47, program 320.99, 0 of 7 exchanges",
-  "20:01:04 fletch99m  1020.28 -> 1020.22 h, 44 s | 564.92 to 809.81 h: 1020.28 -> 1020.22 h, free 402.46, program 362.46, 3 of 14 exchanges",
   "20:05:12 all80      577.05 -> 575.05 h, 248 s | 177.57 to 500.92 h: 577.05 -> 577.05 h, free 199.75, program 199.33, 0 of 0 exchanges",
   "20:09:30 all99      1690.18 -> 1680.37 h, 257 s | 502.95 to 805.03 h: 1690.18 -> 1690.18 h, free 273.88, program 270.09, 0 of 7 exchanges",
-  "20:09:32 magic99    417.15 -> 417.15 h, 1 s | 180.96 to 283.00 h: 417.15 -> 417.15 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "20:09:32 magic99    417.15 -> 417.15 h, 1 s | 180.96 to 283.00 h: 417.15 -> 417.15 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "20:11:21 all70      277.87 -> 277.87 h, 109 s | 82.69 to 142.69 h: 277.87 -> 277.87 h, free 57.20, program 57.15, 0 of 0 exchanges",
+  "20:14:54 all90      962.21 -> 962.21 h, 212 s | 246.40 to 501.16 h: 962.21 -> 962.21 h, free 226.55, program 219.89, 0 of 7 exchanges",
+  "20:15:26 rune99m_over 735.04 -> 735.04 h, 32 s | 487.51 to 655.94 h: 735.04 -> 735.04 h, free 166.24, program 165.70, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:02:46 cook60     11.146 -> 11.146 h 36 blocks 396",
-  "20:03:11 cook70     23.722 -> 23.722 h 48 blocks 313",
-  "20:03:43 cook80     55.354 -> 55.354 h 83 blocks 271"
+  "20:14:35 all80      577.049 -> 574.833 h 652 blocks 608 | later 1.48/204 looks 0.54/125 stretch 0.19/170 coins 0.00/17 trim 0.00/2 hoist 0.00/25 kitchen 0.00/6 invest 0.00/243 forgo 0.00/17 guards 0.00/7",
+  "20:15:13 fire10     0.084 -> 0.084 h 2 blocks 38073 near 0.1",
+  "20:15:38 fire20     0.245 -> 0.244 h 8 blocks 18669"
  ]
 }
