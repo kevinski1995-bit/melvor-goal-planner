@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T18:20",
+ "time": "2026-12-23T18:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 6.4,
+ "load": 4.7,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "17:57:23 all99      1801.37 -> 1801.37 h, 300 s | 382.40 to 950.27 h: 1801.37 -> 1801.37 h, free 520.91, program 518.80, 0 of 7 exchanges",
-  "17:58:45 all80      585.19 -> 584.84 h, 81 s | 147.13 to 223.46 h: 584.84 -> 584.84 h, free 77.32, program 77.51, 0 of 0 exchanges",
-  "17:58:56 fish99m_over 467.72 -> 467.72 h, 10 s | 69.47 to 138.26 h: 467.72 -> 467.72 h, free 75.35, program 75.35, 0 of 0 exchanges",
-  "18:04:32 all99      1793.58 -> 1793.58 h, 218 s | 785.77 to 1212.93 h: 1793.58 -> 1793.58 h, free 340.79, program 340.01, 0 of 0 exchanges",
   "18:09:25 all90      979.11 -> 978.54 h, 293 s | 329.53 to 609.55 h: 979.11 -> 979.11 h, free 268.98, program 264.43, 0 of 7 exchanges",
-  "18:15:19 dung_Impending_Darkness 3747.65 -> 3747.65 h, 353 s | 901.77 to 1634.99 h: 3747.65 -> 3747.65 h, free 864.41, program 603.63, 0 of 7 exchanges"
+  "18:15:19 dung_Impending_Darkness 3747.65 -> 3747.65 h, 353 s | 901.77 to 1634.99 h: 3747.65 -> 3747.65 h, free 864.41, program 603.63, 0 of 7 exchanges",
+  "18:23:03 all99      1792.78 -> 1792.78 h, 464 s | 68.00 to 1155.80 h: 1792.78 -> 1792.78 h, free 998.65, program 953.89, 0 of 3 exchanges",
+  "18:24:51 all80      580.85 -> 580.73 h, 107 s | 26.30 to 159.77 h: 580.73 -> 580.73 h, free 121.13, program 120.33, 0 of 7 exchanges",
+  "18:25:06 fish99m_over 459.92 -> 459.92 h, 15 s | 0.00 to 107.61 h: 459.92 -> 459.92 h, free 116.25, program 117.76, 0 of 0 exchanges",
+  "18:28:41 all99      1792.02 -> 1791.79 h, 214 s | 703.70 to 1017.45 h: 1792.02 -> 1792.02 h, free 231.69, program 231.57, 0 of 0 exchanges"
  ],
  "plans": [
-  "18:19:07 craft80    28.327 -> 28.327 h 34 blocks 991 thiev40@4.9 29.0",
-  "18:20:14 craft90    55.718 -> 55.657 h 40 blocks 212",
-  "18:20:34 rune10     0.167 -> 0.167 h 4 blocks 22106"
+  "18:27:16 herb10     1.695 -> 1.689 h 26 blocks 636",
+  "18:30:03 all99      1792.785 -> 1791.778 h 1291 blocks 147",
+  "18:30:36 herb20     1.997 -> 1.997 h 26 blocks 317"
  ]
 }
