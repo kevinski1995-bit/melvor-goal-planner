@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:01",
+ "time": "2026-12-23T23:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.1,
+ "load": 5.2,
+ "free": 6,
  "lp": true,
  "trade": [
-  "22:52:16 all99m_over 6067.85 -> 6066.62 h, 604 s | 239.32 to 4088.47 h: 6067.56 -> 6067.56 h, free 3041.33, program 2836.38, 0 of 0 exchanges",
   "22:52:31 summ99     254.12 -> 254.12 h, 15 s | 81.28 to 141.28 h: 254.12 -> 254.12 h, free 111.13, program 110.90, 0 of 0 exchanges",
   "22:54:23 all90      945.37 -> 945.37 h, 111 s | 235.63 to 349.45 h: 945.37 -> 945.37 h, free 94.42, program 94.22, 0 of 0 exchanges",
   "22:56:30 all99      1616.68 -> 1616.63 h, 127 s | 28.96 to 452.61 h: 1616.68 -> 1616.68 h, free 389.06, program 389.95, 0 of 0 exchanges",
   "22:57:20 agi90      125.51 -> 125.51 h, 50 s | 0.90 to 60.90 h: 125.51 -> 125.51 h, free 11.23, program 10.37, 0 of 7 exchanges",
-  "22:59:11 all99      1616.63 -> 1616.63 h, 111 s | 35.00 to 491.83 h: 1616.63 -> 1616.63 h, free 392.80, program 393.69, 0 of 0 exchanges"
+  "22:59:11 all99      1616.63 -> 1616.63 h, 111 s | 35.00 to 491.83 h: 1616.63 -> 1616.63 h, free 392.80, program 393.69, 0 of 0 exchanges",
+  "23:01:56 craft99m   940.87 -> 940.87 h, 38 s | 381.77 to 551.56 h: 940.87 -> 940.87 h, free 174.31, program 174.32, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:55:59 fire90     69.488 -> 69.482 h 113 blocks 3062 agi90@0.8 69.5 | stretch 0.00/97 hoist 0.00/4 looks 0.00/0 forgo 0.00/2 kitchen 0.00/0 coins 0.00/1 trim 0.00/0 later 0.00/1 guards 0.00/0 invest 0.00/30",
-  "22:56:25 fletch10   0.308 -> 0.308 h 4 blocks 14111",
-  "22:57:03 fletch20   0.732 -> 0.732 h 8 blocks 14327 near 0.7"
+  "23:04:33 smith30    1.006 -> 1.006 h 12 blocks 3197",
+  "23:05:12 smith40    2.000 -> 2.000 h 11 blocks 7079 near 2.0",
+  "23:05:38 smith50    4.500 -> 4.500 h 12 blocks 1805"
  ]
 }
