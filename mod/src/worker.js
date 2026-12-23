@@ -11,6 +11,8 @@ const SEED = { 'melvorD:Attack': 'att', 'melvorD:Strength': 'str', 'melvorD:Defe
 let RESERVE = 1.4
 const reserve = x => { if (x !== RESERVE && T.reg) T.reg.fights = {}; RESERVE = x }      // fights that were worked out with another one do not count any more
 const NEVER = { reqs: [[0, 0, Infinity]], out: [[-1, 0]] }
+/* what has any use is never sold, not even what a step for GP has made. Only things without a use go, and spare pieces of what is needed once. The page says when stardust has no use any more: when every star is bought */
+const DUST = ['melvorF:Stardust', 'melvorF:Golden_Stardust']
 class GoalSearch extends Search {
   slots(st) { return super.slots(st) + (this.extra || 0) }
   adopt(genes, secs) { this.until = Date.now() + Math.max(20, 2 * secs) * 1000; this.brisk = true; try { return super.adopt(genes, secs) } finally { this.until = 0; this.brisk = false } }
@@ -59,7 +61,7 @@ async function sync(m) {
   for (const a of acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); a.xp = x.xp + y.xp; a.ms = Math.max(x.ms, y.ms) }
   for (const a of acts) if (a.turns) a.turns = a.turns.filter(b => !no.act.has(k.get(b)))
   if (no.dung.size && [...no.dung].some(d => d.startsWith('melvorF:Impending_Darkness'))) for (const key in T.tiers) if (T.acts[T.tiers[key][0]].event) delete T.tiers[key]
-  const gone = a => no.skill.has(T.skills[a.skill]) || a.reqs.some(q => q[0] === 4 && no.boost.has(T.boosts[q[1]].key)) || (a.kind === 'combat' ? T.styles[a.style].gain.some(z => no.skill.has(T.skills[z[0]])) || (a.dung === undefined ? no.mon.has(a.mon) || a.slayer && no.skill.has('melvorD:Slayer') : no.dung.has(T.dung[a.dung].id)) : no.act.has(k.get(a)))
+  const gone = a => no.skill.has(T.skills[a.skill]) || a.reqs.some(q => q[0] === 4 && no.boost.has(T.boosts[q[1]].key)) || (a.kind === 'combat' ? T.styles[a.style].gain.some(z => no.skill.has(T.skills[z[0]])) || (a.event ? false : a.dung === undefined ? no.mon.has(a.mon) || a.slayer && no.skill.has('melvorD:Slayer') : no.dung.has(T.dung[a.dung].id)) : no.act.has(k.get(a)))
   for (const key in T.tiers) { const l = T.tiers[key].filter(x => !gone(T.acts[x])); if (l.length) T.tiers[key] = l; else delete T.tiers[key] }
   const train = new Set(Object.values(T.tiers).flat().map(x => T.acts[x].m)), never = q => q[0] === 0 && no.skill.has(T.skills[q[1]]) || q[0] === 1 && !train.has(q[1])
   T.boosts.forEach(b => { if (no.boost.has(b.key) || no.skill.size && b.reqs.some(never)) b.ok = 0 }); T.shop = T.shop.filter((z, x) => !no.shop.has(x)); if (T.packs) T.packs = T.packs.filter(i => T.shop.some(z => z[0] === i))
@@ -114,7 +116,7 @@ function show(P, pl) {
     if (g.k === 'slots') { if (g.n > s0.bank) out.push(Object.assign(b, { k: 'buy', slots: g.n, qty: g.n - s0.bank, gp: P.slotp[g.n] - P.slotp[s0.bank] })); return }
     if (g.k === 'raze') { out.push(Object.assign(b, { k: 'buy', raze: g.q, gp: 0 })); return }
     if (g.k !== 'do') {
-      const own = pl.logs[k].filter(l => l[0] === 'buy').map(l => T.boosts[l[1]].key); if (g.k === 'buy') { if (!own.length) return; Object.assign(b, { k: 'buy', own, gp: own.reduce((s, x) => s + P.bill(s0, ix.boost.get(x)).gp, 0) }) } else {
+      const own = pl.logs[k].filter(l => l[0] === 'buy').map(l => T.boosts[l[1]].key); if (g.k === 'buy') { if (!own.length) return; Object.assign(b, { k: 'buy', own, gp: own.reduce((s, x) => s + P.bill(s0, ix.boost.get(x)).gp, 0), cost: [...own.reduce((m, x) => { for (const [i, q] of P.bill(s0, ix.boost.get(x)).cost) m.set(I(i), (m.get(I(i)) || 0) + q); return m }, new Map())] }) } else {
         const q = s1.items[g.i] - s0.items[g.i]; if (!(q > 0)) return; const last = out[out.length - 1]; if (last && last.item === I(g.i) && !last.sale === !g.s) { last.qty += q; last.until = s1.items[g.i]; last.g1 = k + 1; last.sells.push(...sells); last.gp += P.glove.has(g.i) ? P.glovePrice(s0, g.i) : 0; return }
         const sh = P.shop.get(g.i); Object.assign(b, { k: 'buy', item: I(g.i), qty: q, until: s1.items[g.i], charges: g.k === 'glove', sale: !!g.s, gp: g.k === 'glove' ? P.glovePrice(s0, g.i) : sh[1] * Math.ceil(q / sh[2] - 1e-9), cost: g.k === 'glove' ? [] : sh[4].map(([j, x]) => [I(j), x * Math.ceil(q / sh[2] - 1e-9)]) })
       } out.push(b); return
@@ -181,10 +183,10 @@ function short(pl, g, k) { const dt = pl.snap[k + 1][0] - pl.snap[k][0]; return 
 /* a bank that is almost full at the start: where a long plan could not pay the slots it needs at once, it is made as if there were enough (`extra`, which leaves the price of slots alone). The page says so, and such a plan is kept for an hour before the real number is tried again */
 let roomy = 0, told = false
 async function plan(m) {
-  const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1 && !(T.most && T.most[ix.item.get(k)] <= 0)).length, grace = m.grace || Date.now() - roomy < 36e5 || vast && left < 20, again = () => { roomy = Date.now(); return plan({ ...m, grace: true }) }, el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
+  if (m.most) T.most = m.most; const me = ++run, t0 = Date.now(), vast = seedGenes(m.goals).some(l => l.length > 80), left = 20 + (m.state.bank || 0) + (m.state.items['melvorF:Bank_Slot_Token'] || 0) - Object.keys(m.state.items).filter(k => ix.item.has(k) && /^melvor[A-Z]\w*:/.test(k) && m.state.items[k] >= 1 && !(T.most && T.most[ix.item.get(k)] <= 0)).length, grace = m.grace || Date.now() - roomy < 36e5 || vast && left < 20, again = () => { roomy = Date.now(); return plan({ ...m, grace: true }) }, el = () => (Date.now() - t0) / 1000; let P, best = null, sent = Infinity
   const post = (stage) => { const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = chk; if (stage === 'better' && chk.T > sent * 0.9995) return; sent = chk.T; send({ type: 'plan', id: m.id, stage, seconds: chk.T, blocks: phases(show(P, chk)), genes: chk.genes.map((x, k) => C.to(short(chk, x, k))), masteries: P.goal.mxp.length ? Object.fromEntries(T.skills.map((s, n) => [s, (P.masteries(n) || []).map(z => [T.mids[z.m], z.x, z.need])]).filter(z => z[1].length)) : null, roomy: !!grace, elapsed: el() }) }
   try {
-    const goal = goalOf(m.goals), core = new Core(T, goal); const make = spare => { reserve(spare); const p = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); if (grace) p.extra = 400; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; if (T.most) T.most.forEach((x, i) => { if (x > p.enough[i]) p.enough[i] = x }); return p }; P = make(1.4)      // items locked in the bank are never sold
+    const goal = goalOf(m.goals), core = new Core(T, goal); const make = spare => { reserve(spare); const p = new GoalSearch(T, goal, m.seed || (Date.now() & 0xffff), root(core, m.state)); if (grace) p.extra = 400; for (const i of m.state.locked || []) if (ix.item.has(i)) p.keep[ix.item.get(i)] = 1e18; if (T.most) T.most.forEach((x, i) => { if (x > p.enough[i]) p.enough[i] = x }); for (const k of DUST) { const i = ix.item.get(k); if (i !== undefined) p.enough[i] = T.most ? T.most[i] : Infinity } p.enough.forEach((x, i) => { p.keep[i] = Math.max(p.keep[i], Math.min(1e18, x)) }); return p }; P = make(1.4)      // items locked in the bank are never sold
     if (P.done(P.start_)) return send({ type: 'reached', id: m.id })
     if (!told) { told = true; send({ type: 'better', id: m.id, list: [...P.better()].map(([i, l]) => [T.items[i], l.map(([j, reqs]) => [T.items[j], reqs.filter(z => z[0] >= 0).map(([s, q]) => [T.skills[s], q])])]) }) }
     const fit = l => { const p = P.plan(from(l)); P.until = Date.now() + 60000; const ok = P.repair(p, Infinity, 0, 2500); P.until = 0; if (!ok) return null; const q = P.plan(P.clean(p)); return P.repair(q, Infinity, 0, 50) && P.score(q) <= P.score(p) ? q : p }
@@ -196,8 +198,8 @@ async function plan(m) {
     if (m.genes) take(tried(m.genes)); if (m.alt) take(tried(m.alt)); const old = !!best
     /* the rest of the plan can have become far longer than it was (`was`), when something it relied on is missing: then nothing is shown before a new start was tried as well */
     const torn = m.was > 0 && !(old && best.T <= 1.3 * m.was + 60), early = Object.values(m.state.xp).filter(x => x > P.X(10)).length < 2; if (old && !torn) { post('first'); await pause() }
-    /* in the middle of a game: what the shipped plan trains although it is already there falls away step by step. Quicker than mending that plan as it is, which is only tried without a result here */
-    if (!old && !early) { const l = seedGenes(m.goals)[0]; if (l && l.length > 80) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); own(3, P.plan().genes.length <= 6 ? 90 : 6); const lean = best && best.genes.length <= 80; if (lean) { post('first'); await pause() } take(P.adopt(from(l), Math.min(lean ? 10 : 60, m.budget * 0.3))); if (me !== run) return; if (best) post(sent === Infinity ? 'first' : 'better') } }
+    /* in the middle of a game: what the shipped plan trains although it is already there falls away step by step. Quicker than mending that plan as it is, which is only tried without a result here. A very long plan gets its time whatever the budget is: cut short it can come out several times as long */
+    if (!old && !early) { const l = seedGenes(m.goals)[0]; if (l && l.length > 80) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); own(3, P.plan().genes.length <= 6 ? 90 : 6); const lean = best && best.genes.length <= 80; if (lean) { post('first'); await pause() } take(P.adopt(from(l), lean ? Math.min(10, m.budget * 0.3) : l.length > 300 ? 120 : Math.min(60, m.budget * 0.3))); if (me !== run) return; if (best) post(sent === Infinity ? 'first' : 'better') } }
     if (!best || old && m.fresh) { for (const l of seedGenes(m.goals)) {
       const small = !early && l.length <= 80; if (small) { take(P.adopt(from(l), 3)); own(3, 10) }      // short goals of an advanced character: a start of its own is often far better than the plan of a new one
       take(tried(l)); if (best && !torn && sent === Infinity) post('first'); await pause(); if (me !== run) return
@@ -209,6 +211,11 @@ async function plan(m) {
     if (!big && m.budget > 15) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; const f = P.race(Math.min(12, m.budget * 0.2), 400), g = torn && f ? P.anneal(f, Math.min(12, m.budget * 0.25), 0.03) : f; take(g); post(sent === Infinity ? 'first' : 'better') }
     for (let c = 3; el() < m.budget && me === run; c = Math.min(8, c + 1)) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; best = P.anneal(best, Math.min(c, Math.max(1, m.budget - el())), 0.015); post('better') }
     if (me === run) post('done')
+    /* after that the search goes on without an end (m.on): a piece of work, then a rest, so that the machine stays free for the game. The next plan that is asked for ends it. Now and then it moves further away, short plans also get new starts */
+    const share = (self.navigator && self.navigator.hardwareConcurrency || 4) > 2 ? 0.5 : 0.2; if (m.on) for (let n = 1; me === run; n++) {
+      const t = Date.now(); if (!big && n % 5 === 0) take(P.race(4, 400)); else best = P.anneal(best, 3, n % 4 ? 0.015 : 0.05); post('better'); send({ type: 'on', id: m.id, elapsed: el() })
+      await new Promise(r => setTimeout(r, (Date.now() - t) * (1 / share - 1)))
+    }
   } catch (e) { send({ type: 'fail', id: m.id, kind: e && e.kind || 'error', what: e && e.what !== undefined && typeof e.what === 'string' ? e.what : null, error: e && e.stack ? e.stack.split('\n').slice(0, 10).join(' ') : null }) }
 }
 setInterval(() => send({ type: 'beat' }), 1000)      // timers of the page are slowed down while its tab is hidden, those of a worker are not

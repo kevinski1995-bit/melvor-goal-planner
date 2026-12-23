@@ -45,12 +45,15 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   const seller = (i) => game.shop.purchases.filter((p) => p.contains.items.length === 1 && p.contains.items[0].item === i && !p.contains.itemCharges && game.checkRequirements(p.purchaseRequirements))[0]
   const gpOf = (p, n) => { const c = game.shop.getPurchaseCosts(p, n); return c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0) }
+  /* what a purchase costs in goods that the shop sells is bought first: the planner counts these with their price */
+  function fetch(l, b) { for (const { item: i, quantity: q } of l) { const f = pl().food, n0 = f.slots.findIndex((z) => z.item === i && z.quantity > 0); if (qty(i) < q && n0 >= 0 && game.activeAction !== game.combat) { const o = f.selectedSlot; pl().selectFood(n0); pl().unequipFood(); if (o !== n0) pl().selectFood(o) }      // (food that is carried lies in the bank again)
+    const m = q - qty(i), p = m > 0 && seller(i); if (!p) continue; const n = Math.ceil(m / p.contains.items[0].quantity); raise(gpOf(p, n), b); buy(p, n) } }
   function upgradeOf(i) { for (const l of bank().itemUpgrades.values()) for (const u of l) if (u.upgradedItem === i) return u; return null }
   function own(k, b) {
     const u = G.upgrade(k), o = u.obj; if (!o) return false
-    if (u.kind === 'shop') { raise(gpOf(o, 1), b); return buy(o) > 0 }
+    if (u.kind === 'shop') { fetch(game.shop.getPurchaseCosts(o, 1).getItemQuantityArray(), b); raise(gpOf(o, 1), b); return buy(o) > 0 }
     if (u.kind === 'agi' || u.kind === 'pillar') {
-      const a = game.agility, c = u.kind === 'agi' ? a.getObstacleBuildCosts(o) : a.getPillarBuildCosts(o); raise(c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
+      const a = game.agility, c = u.kind === 'agi' ? a.getObstacleBuildCosts(o) : a.getPillarBuildCosts(o); fetch(c.getItemQuantityArray(), b); raise(c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
       if (!c.checkIfOwned() || !a.isSlotUnlocked(o.slot) || u.kind === 'agi' && !game.checkRequirements(o.skillRequirements)) return false
       if (a.isActive && !a.stop()) return false; u.kind === 'agi' ? a.buildObstacle(o) : a.buildPillar(o); return true
     }
@@ -71,8 +74,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (b.item === CLUE) return clue(); const i = G.item(b.item), up = G.bought(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.item.startsWith('pack:')) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + got; if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
     if (b.charges) { const p = game.shop.purchases.find((p) => p.contains.itemCharges && p.contains.itemCharges.item === i); if (!p) return false; const n = Math.max(1, Math.round(b.qty / p.contains.itemCharges.quantity)); raise(gpOf(p, n), b); return buy(p, n) > 0 }
     const miss = Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6), p = seller(i); if (miss <= 0) return true
-    if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); raise(gpOf(p, n), b); return buy(p, n) > 0 }
-    const u = upgradeOf(i); if (!u) return false; const n = Math.ceil(miss / u.upgradedQuantity); raise(n * u.currencyCosts.filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
+    if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); fetch(game.shop.getPurchaseCosts(p, n).getItemQuantityArray(), b); raise(gpOf(p, n), b); return buy(p, n) > 0 }
+    const u = upgradeOf(i); if (!u) return false; const n = Math.ceil(miss / u.upgradedQuantity); fetch(u.itemCosts.map((z) => ({ item: z.item, quantity: z.quantity * n })), b); raise(n * u.currencyCosts.filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
     if (bank().getMaxUpgradeQuantity(u) < 1) return false; bank().upgradeItemOnClick(u, n); return true
   }
   /* materials that come from the shop, for the rest of the block */

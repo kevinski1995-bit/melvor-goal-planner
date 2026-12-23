@@ -8,6 +8,7 @@ export async function setup(ctx) {
   const sec = ctx.settings.section('Goal Planner'), get = (k, d) => sec.get(k) ?? d
   sec.add([
     { type: 'dropdown', name: 'time', label: t('set_time'), default: '120', options: [['30', t('sec', { n: 30 })], ['120', t('min', { n: 2 })], ['300', t('min', { n: 5 })], ['900', t('min', { n: 15 })]].map(([value, display]) => ({ value, display })) },
+    { type: 'switch', name: 'on', label: t('set_on'), default: true, onChange: () => setTimeout(() => S.state === 'ready' && calculate(false, true), 0) },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
   ])
 
@@ -46,26 +47,28 @@ export async function setup(ctx) {
   /* what this game has goes to the background thread; again when there is another kind of consumable that the planner cannot make itself */
   let gifts = ''
   function sync(w) { const l = S.live, own = G.gifts(); gifts = Object.keys(own).sort().join(); w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, no: l.no, most: l.most, own }) }
-  /* fresh: the goals have changed; otherwise the rest of the plan goes on from the real progress */
-  async function calculate(fresh) {
-    const me = S.id = ++id, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
+  /* fresh: the goals have changed; otherwise the rest of the plan goes on from the real progress. soft: nothing has happened, the search only starts again from what has been reached by now */
+  const EVERY = 600000
+  async function calculate(fresh, soft = false) {
+    const me = S.id = ++id, on = get('on', true) !== false, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
     if (fresh) { S.plan = null; S.done = 0; S.first = 0; S.packs = {} } S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return; if (Object.keys(G.gifts()).sort().join() !== gifts) sync(worker)
     const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood, S.minCh), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
-    S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: S.goals, state, alt, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45) }); S.budget = fresh ? full : Math.min(full, 45)
+    S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: S.goals, most: G.uses(), state, alt, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on }); S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
   }
   function receive(m) {
     if (m.type === 'plan') {
       if (!S.first) S.first = m.seconds
       const same = S.plan && S.plan.id === m.id, cur = S.plan && S.plan.blocks[S.plan.ptr], old = S.plan
       G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
-      S.info = { ...S.info, stage: m.stage, elapsed: m.elapsed }; if (m.stage === 'done') S.state = 'ready'
+      S.info = { ...S.info, stage: m.stage, elapsed: m.elapsed, on: 0 }; if (m.stage === 'done') S.state = 'ready'
       const b0 = m.blocks[0]; if (b0) { S.plan.base = G.baseline(b0); if (b0.skill && S.from) S.plan.base.xp = S.from[b0.skill] ?? S.plan.base.xp } advance(false)
       // the block that is running stays: a slightly better plan with another block (below 2 %) waits until it is finished and is then compared again
       const b = S.plan.blocks[S.plan.ptr], other = cur && !(b && b.act === cur.act && b.mon === cur.mon && b.dungeon === cur.dungeon && b.k === cur.k), run = other && cur.dungeon && (game.combat.areaProgress > 0 || game.combat.isEventActive) && m.blocks.some((x) => x.dungeon === cur.dungeon)      // an unfinished run through a dungeon that is needed anyway is never broken off, whatever the new plan would do before it
-      if (other && (run || same && m.seconds > old.seconds * 0.98) && G.activity(cur).state === 'match') { S.pending = m; S.plan = { ...old, id: m.id } }
+      if (other && (run || (same || S.soft) && m.seconds > (same ? old.seconds : old.seconds - cur.t - cur.dt * G.progress(cur, old.base || G.baseline(cur)).part) * 0.98) && G.activity(cur).state === 'match') { S.pending = m; S.plan = { ...old, id: m.id } }
       save(); ui.all()
     } else if (m.type === 'better') G.setBetter(m.list)
     else if (m.type === 'work') { S.info = { ...S.info, elapsed: m.elapsed }; ui.status() }
+    else if (m.type === 'on') { S.info = { ...S.info, on: m.elapsed }; ui.status() }
     else if (m.type === 'try') { S.info = { ...S.info, tries: m.n }; ui.status() }
     else if (m.type === 'reached') { if (S.auto) { for (const g of S.goals) if (g.t === 'gp') auto.cash(g.qty); auto.set(false) } S.plan = null; S.state = 'reached'; save(); ui.all() }
     else if (m.type === 'fail') { if (m.error) console.error('[Goal Planner]', m.error); if (S.plan) S.state = 'ready'; else { S.state = 'fail'; S.info = m; auto.set(false) } ui.all() }
@@ -93,7 +96,7 @@ export async function setup(ctx) {
   function beat() {
     if (!ui || !ready_ || Date.now() - last < 900) return; last = Date.now()
     if (!loadingOfflineProgress) tally()
-    if (S.plan && !loadingOfflineProgress) { if (met()) { id++; worker.postMessage({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); auto.tick() } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() }
+    if (S.plan && !loadingOfflineProgress) { if (met()) { id++; worker.postMessage({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); auto.tick(); if (S.state === 'ready' && S.info.on && Date.now() - S.began > EVERY) calculate(false, true) } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() }
   }
   const act = {
     auto(v = !S.auto) { if (v && !S.plan && S.goals.length) calculate(true); auto.set(v) },
