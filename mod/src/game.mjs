@@ -216,5 +216,5 @@ export function origin(kind, id) {
   const T = game.township, has = (l) => [...l || []].some((z) => (z.item || z) === it), f = game.farming
   if (f && f.actions.allObjects.some((a) => a.product === it || a.seedCost && a.seedCost.item === it)) return 'farm'
   if (T && ([...(T.itemConversions && T.itemConversions.fromTownship || new Map()).values()].some(has) || T.tasks && T.tasks.tasks.allObjects.some((x) => has(x.rewards.items))) || game.shop.purchases.allObjects.some((p) => /Township/.test(p.category.id) && has(p.contains.items))) return 'town'
-  if (it.golbinRaidExclusive) return 'raid'; return /^Events/.test(it.category) || /Birthday|Party|Christmas/.test(id) ? 'event' : 'none'
+  if (/:Township_Skillcape$/.test(id)) return 'town'; if (/:Cape_of_Completion$/.test(id)) return 'whole'; if (it.golbinRaidExclusive) return 'raid'; return /^Events/.test(it.category) || /Birthday|Party|Christmas/.test(id) ? 'event' : 'none'
 }

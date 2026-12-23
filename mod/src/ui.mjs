@@ -52,6 +52,12 @@ export function createUI({ S, G, X, act, showBar }) {
     for (const [k, on] of [['d_easy', b.easy && (b.pot || (b.tabs || []).length)], ['d_plain', b.plain && game.settings.enablePerfectCooking], ['d_combo', b.combo]]) if (on) r.push(h('div', 'gp-hint', t(k)))
     if (b.k === 'do' && b.n >= 1) r.push(h('div', 'gp-dim', t(b.dungeon ? 'd_runs' : b.kind === 'combat' ? 'd_kills' : 'd_acts', { n: num(Math.round(b.n)) }))); return r
   }
+  /* the same action as in the step before: what is different this time */
+  const apart = (b) => {
+    const l = S.plan.blocks, a = l[l.indexOf(b) - 1]; if (!a || b.k !== 'do' || a.k !== 'do' || a.act !== b.act || a.kind !== b.kind || b.kind === 'course' || (a.mon || a.dungeon) !== (b.mon || b.dungeon)) return null
+    const f = (x) => (x || []).slice().sort().join(), o = [['d_gear', f(a.gear) !== f(b.gear) || (a.passive || '') !== (b.passive || '')], ['d_pot', (a.pot || '') !== (b.pot || '')], ['d_tabs', f(a.tabs) !== f(b.tabs)], ['d_cons', f(a.cons) !== f(b.cons)], ['d_prayers', f(a.prayers) !== f(b.prayers)], ['d_style', (a.style || '') !== (b.style || '')], ['d_spell', [a.spell, a.aurora, a.curse].join() !== [b.spell, b.aurora, b.curse].join()], ['d_side', f(a.side) !== f(b.side)], ['d_food', f(a.food) !== f(b.food)]].filter((x) => x[1]).map((x) => t(x[0]))
+    return h('span', 'gp-dim', o.length ? t('apart', { x: o.join(', ') }) : t(b.money && !a.money ? 'apartGP' : a.money && !b.money ? 'apartKeep' : 'apartGoal'))
+  }
   const icon = (b, l, cls = '') => h('span', `gp-pic ${cls}`, img(l.media, 'gp-pic-m', l.name), l.badge && img(l.badge, 'gp-pic-b'))
 
   /* ---- goals */
@@ -121,7 +127,7 @@ export function createUI({ S, G, X, act, showBar }) {
     E.next.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', `${t('next')} (${num(l.length)})`)), !l.length && h('p', 'gp-dim mb-0', t('nothingNext')), h('ol', 'gp-list', l.slice(0, n).map((b, i) => step(b, from + i, S.done + i + 2, t0))), n < l.length && btn(t('showAll', { n: num(l.length) }), 'btn-secondary', () => { all = true; next() })))
   }
   function step(b, k, no, t0) {
-    const l = G.look(b), li = h('li', b.k === 'buy' ? 'gp-step gp-step-b' : 'gp-step'), body = h('div', 'gp-body d-none'), hd = h('button', 'gp-step-h', h('span', 'gp-no', no), icon(b, l), h('span', 'gp-step-t', h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('span', 'gp-dim', cond(b))), h('span', 'gp-time', h('span', '', b.k === 'buy' ? '' : dur(b.dt)), h('span', 'gp-dim', t('in', { x: dur(b.t - t0) })))); hd.type = 'button'; hd.setAttribute('aria-expanded', 'false')
+    const l = G.look(b), li = h('li', b.k === 'buy' ? 'gp-step gp-step-b' : 'gp-step'), body = h('div', 'gp-body d-none'), hd = h('button', 'gp-step-h', h('span', 'gp-no', no), icon(b, l), h('span', 'gp-step-t', h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('span', 'gp-dim', cond(b)), apart(b)), h('span', 'gp-time', h('span', '', b.k === 'buy' ? '' : dur(b.dt)), h('span', 'gp-dim', t('in', { x: dur(b.t - t0) })))); hd.type = 'button'; hd.setAttribute('aria-expanded', 'false')
     const id = `${b.g0}`, show = (o) => { body.classList.toggle('d-none', !o); hd.setAttribute('aria-expanded', o); if (o && !body.childNodes.length) { const d = details(b); body.append(...d, btn(t('open'), 'btn-dark', () => G.open(l.page))) } }
     hd.addEventListener('click', () => { open.has(id) ? open.delete(id) : open.add(id); show(open.has(id)) }); if (open.has(id)) show(true); li.append(hd, body); return li
   }
