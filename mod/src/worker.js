@@ -42,11 +42,13 @@ class GoalSearch extends Search {
     g.forEach((y, i) => { if (i === k || !one && y.k === 'do' && y.a === x.a) h[i] = { ...y, a: b } }); let f = h.findIndex((y, i) => y !== g[i] && y.a !== g[i].a); if (f < 0) f = k
     return ['recipe', q, Math.min(f, this.prune(p, h, i => was.has(i)))]
   }
+  most_(st) { const G = this.goal, gp = G.gp; G.gp = 0; try { return super.done(st) } finally { G.gp = gp } }      // everything but the GP and the purchases
   done(st) { for (const g of this.goal.own) if (!st.own[g]) return false; return super.done(st) }
   fix(pl, z) {
     if (this.until && Date.now() > this.until) return null      // mending a long plan stops after a while, then the best plan so far has to do
     if (z.kind === 'mxp' && !this.keys.some(k => this.T.acts[this.T.tiers[k][0]].m === z.what)) return null
-    if (z.kind === 'goal') { const st = pl.snap[z.k][1], g = this.goal.own.find(g => !st.own[g]); if (g !== undefined && super.done(st)) { pl.genes.splice(z.k, 0, { k: 'buy', g }); return z.k } }
+    /* what is to be owned is bought before the GP of the goal are earned: a step that runs until the goal is met never ends while a purchase is missing */
+    if (z.kind === 'goal' || z.kind === 'no' && pl.genes[z.k]?.u?.[0] === 'goal') { const st = pl.snap[z.k][1], g = this.goal.own.find(g => !st.own[g]); if (g !== undefined && (z.kind === 'no' || this.most_(st))) { pl.genes.splice(z.k, 0, { k: 'buy', g }); return z.k } }
     return super.fix(pl, z)
   }
 }

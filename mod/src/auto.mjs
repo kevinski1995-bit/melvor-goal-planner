@@ -308,6 +308,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       for (const i of bank().items.keys()) if (i instanceof EquipmentItem && i.validSlots.includes(slot) && red(i) > x && game.checkRequirements(i.equipRequirements || [])) { best = i; x = red(i) }
       if (best) p.equipItem(best, set, slot, 1)
     }
+    if (!(worst(e) < p.stats.maxHitpoints * 0.5)) for (const n of ['IV', 'III', 'II', 'I']) { const id = 'melvorF:Damage_Reduction_Potion_' + n; if (qty(G.item(id)) > 0) { potion(id, game.combat); break } }
   }
   /* Auto Eat of the shop: food eaten by hand starts the own attack anew, against foes that hit faster than that no attack would ever come. All three tiers cost 26'000'000 GP */
   function eater(b) { for (const n of ['I', 'II', 'III']) { const p = purchase('melvorD:Auto_Eat_Tier_' + n); if (!p || game.shop.getPurchaseCount(p) > 0) continue; raise(gpOf(p, 1), b); if (!(buy(p) > 0)) return false } return true }
