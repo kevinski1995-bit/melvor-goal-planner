@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:04",
+ "time": "2026-12-23T23:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.2,
- "free": 5.2,
+ "load": 5.2,
+ "free": 8,
  "lp": true,
  "trade": [
-  "22:39:53 all90      945.58 -> 945.58 h, 208 s | 321.67 to 602.91 h: 945.58 -> 945.58 h, free 237.25, program 237.31, 0 of 0 exchanges",
-  "22:44:20 all99      1617.26 -> 1616.82 h, 267 s | 354.62 to 834.47 h: 1617.26 -> 1617.26 h, free 439.08, program 435.85, 0 of 7 exchanges",
   "22:45:21 agi99m_over 940.77 -> 940.64 h, 61 s | 17.44 to 227.98 h: 940.64 -> 940.64 h, free 26.82, program 26.38, 0 of 7 exchanges",
   "22:48:48 all99      1616.82 -> 1616.81 h, 207 s | 126.55 to 463.32 h: 1616.82 -> 1616.82 h, free 310.41, program 309.93, 0 of 0 exchanges",
   "22:56:05 all99m_over 6067.85 -> 6060.15 h, 436 s | 3305.06 to 4353.00 h: 6067.56 -> 6066.84 h, free 1046.62, program 1042.85, 2 of 14 exchanges",
-  "22:59:03 fletch99m  1008.44 -> 1008.44 h, 177 s | 577.10 to 842.04 h: 1008.44 -> 1008.44 h, free 417.55, program 360.54, 0 of 7 exchanges"
+  "22:59:03 fletch99m  1008.44 -> 1008.44 h, 177 s | 577.10 to 842.04 h: 1008.44 -> 1008.44 h, free 417.55, program 360.54, 0 of 7 exchanges",
+  "23:07:23 all90      943.57 -> 943.57 h, 181 s | 273.42 to 486.05 h: 943.57 -> 943.57 h, free 194.31, program 194.14, 0 of 0 exchanges",
+  "23:08:27 def99      234.26 -> 234.26 h, 63 s | 37.51 to 97.51 h: 234.26 -> 234.26 h, free 2.25, program 2.06, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:00:21 all99      1724.574 -> 1625.283 h 1275 blocks 2881 | trim 44.87/917 stretch 35.56/1937 later 9.41/912 coins 4.62/957 invest 4.43/1112 looks 0.20/613 hoist 0.10/536 guards 0.06/322 forgo 0.04/224 kitchen 0.00/575",
   "22:01:01 all99m     7008.091 -> 6610.260 h 2608 blocks 158 | trim 166.17/1209 rungs 132.77/1278 rotate 24.67/460 spread 18.74/622 shift 16.47/811 forgo 10.22/614 stretch 9.41/399 hoist 9.28/462 later 7.91/471 coins 2.11/",
-  "22:19:20 round 0: 17 goals, 300 s each"
+  "22:19:20 round 0: 17 goals, 300 s each",
+  "23:04:22 round 0: 17 goals, 300 s each"
  ]
 }
