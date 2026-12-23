@@ -76,7 +76,7 @@ module.exports = Core => {
     if (c) {
       const keep = 1 - Math.min(80, Math.max(0, S('summoningChargePreservationChance'))) / 100, xs = to('sumXP'); for (const [it, n0, L, f, n1, n2, n3] of c.tabs) { on.add(f); const x = times([n0, n1, n2, n3]); if (x) { add(it, -x * keep); xp2.push([this.SUM, x * I / 1000 * L / ((L + 10) / 10) * xs]) } }      // tablets by their events: every time, when it works, when it fails, for a nest
       if (c.pot) { const ch = Math.max(1, FL((c.pot[1] + S('flatPotionCharges')) * (1 + S('potionCharges') / 100))) / (1 - Math.min(80, Math.max(0, S('potionChargePreservationChance'))) / 100), x = c.bf ? 1000 / bi : times(c.pn || ONE); add(c.pot[0], -x / ch) } if (bf && c.bf < 3) add(bf[0], -bf[4] * 1000 / bi)
-      for (const i of c.use) add(i, -aps); for (const [i, w] of c.cons) add(i, -aps * (w ? succ : 1))
+      for (const i of c.use) add(i, -aps); for (const [i, w] of c.cons) add(i, w > 1 ? -(c.bf ? 1000 / bi : times(c.pn || ONE)) : -aps * (w ? succ : 1))
     }
     if (S('crownCharge') > 0) add(T.charge, -aps * S('crownCharge') / 100)
     for (const [f, d] of a.fams) marks.push([f, ok * Math.min(1, (on.has(f) ? a.m >= 0 ? 2.5 : 2 : 1) * (magic ? I : mi) / d / 100)])
