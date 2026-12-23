@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:22",
+ "time": "2026-12-23T20:27",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 6.9,
+ "load": 4.8,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "19:58:20 all90      965.27 -> 963.17 h, 413 s | 0.00 to 534.57 h: 965.27 -> 965.27 h, free 467.71, program 465.77, 0 of 7 exchanges",
   "20:03:59 all99      1709.09 -> 1705.31 h, 338 s | 391.05 to 887.01 h: 1709.09 -> 1709.09 h, free 461.32, program 459.37, 0 of 7 exchanges",
   "20:04:52 smith99    216.23 -> 216.23 h, 53 s | 6.40 to 66.40 h: 216.23 -> 216.23 h, free 127.10, program 126.68, 0 of 7 exchanges",
   "20:12:22 all99m_over 6224.00 -> 6209.99 h, 449 s | 3795.67 to 5267.85 h: 6224.00 -> 6224.00 h, free 1444.00, program 1380.45, 0 of 7 exchanges",
   "20:20:24 all99      1680.38 -> 1675.54 h, 482 s | 15.95 to 756.91 h: 1680.38 -> 1680.38 h, free 685.78, program 670.25, 0 of 6 exchanges",
-  "20:21:55 thiev99    231.95 -> 231.95 h, 90 s | 0.00 to 64.39 h: 231.95 -> 231.95 h, free 148.01, program 146.40, 0 of 7 exchanges"
+  "20:21:55 thiev99    231.95 -> 231.95 h, 90 s | 0.00 to 64.39 h: 231.95 -> 231.95 h, free 148.01, program 146.40, 0 of 7 exchanges",
+  "20:23:43 all99      1675.54 -> 1675.54 h, 108 s | 79.42 to 296.92 h: 1675.54 -> 1675.54 h, free 215.36, program 215.17, 0 of 0 exchanges"
  ],
  "plans": [
-  "20:21:09 dung_Earth_God_Dungeon 224.643 -> 223.244 h 446 blocks 72 | stretch 0.60/30 trim 0.32/12 forgo 0.23/9 later 0.21/14 invest 0.03/32 hoist 0.01/15 kitchen 0.00/9 guards 0.00/2 looks 0.00/15 coins 0.00/0",
-  "20:22:05 dung_Dragons_Den 11.536 -> 10.887 h 113 blocks 387",
-  "20:22:33 dung_Miolite_Caves 9.812 -> 9.812 h 67 blocks 109"
+  "20:22:33 dung_Miolite_Caves 9.812 -> 9.812 h 67 blocks 109",
+  "20:23:33 dung_Fire_God_Dungeon 373.740 -> 363.714 h 559 blocks 79 fish70@11.4 378.1 | forgo 5.01/12 trim 2.63/12 hoist 1.58/30 later 0.51/11 stretch 0.29/27 kitchen 0.00/5 looks 0.00/15 coins 0.00/0 guards 0.00/5 invest ",
+  "20:26:20 dung_Infernal_Stronghold 152.596 -> 151.964 h 257 blocks 44 wc40@0.3 153.0 | coins 0.37/17 trim 0.26/9 stretch 0.00/18 later 0.00/3 kitchen 0.00/4 forgo 0.00/7 invest 0.00/18 guards 0.00/2 hoist 0.00/40 looks 0."
  ]
 }
