@@ -14,16 +14,16 @@ export async function setup(ctx) {
   ])
 
   /* S: everything the screen shows. plan = {seconds, blocks, genes, ptr, base, firstSeconds, made}; blocks before ptr are done */
-  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '', loot: {}, gath: {}, mark: null }; G.setState(S)
+  const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '', loot: {}, gath: {}, mark: null, prefs: null }; G.setState(S)
   let ready_ = false, lastStuck = 0, ui = null, worker = null, ready = null, id = 0, slot = 0
   const key = () => `goalPlanner:plan:${slot}:${game.characterName}`
   /* the game keeps characterStorage only for mods installed from mod.io, so the goals are in localStorage as well (local test of the ZIP) */
   const save = () => {
     try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e) }
-    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, gath: S.gath, mark: S.mark })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
+    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, gath: S.gath, mark: S.mark, prefs: S.prefs })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
   }
   const load = () => {
-    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.mark = d && d.mark || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
+    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.mark = d && d.mark || null; S.prefs = d && d.prefs || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
     if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.plan = d.plan; if (S.plan) G.setWant(S.plan.masteries); S.done = d.done || 0; S.auto = !!d.auto } return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
   }
 
@@ -41,7 +41,7 @@ export async function setup(ctx) {
   }
   function notes() {
     const l = [t('n_lucky'), t('n_farm'), t('n_eat'), t('n_sell')], v = typeof gameVersion === 'string' ? gameVersion.replace(/^v/, '') : (/v([\d.]+)/.exec(typeof gameTitle === 'string' ? gameTitle : '') || [])[1]
-    if (game.petManager && game.petManager.unlocked && game.petManager.unlocked.size) l.push(t('n_pets')); if (v && !v.startsWith(TABLES)) l.unshift(t('n_version', { a: TABLES, b: v })); if (S.changed) l.push(t('n_changed', { n: S.changed }))
+    if (v && !v.startsWith(TABLES)) l.unshift(t('n_version', { a: TABLES, b: v })); if (S.changed) l.push(t('n_changed', { n: S.changed }))
     const off = S.live.no.skills.map((s) => G.skill(s)).filter(Boolean).map((s) => s.name); if (off.length) l.push(t('n_off', { x: off.join(', ') }))
     for (const s in S.live.extra) { const e = S.live.extra[s]; l.push(t('n_extra', { s: G.skill(s).name, x: e.slice(0, 5).join(', ') + (e.length > 5 ? ' …' : '') })) } S.notes = l
   }
@@ -64,8 +64,8 @@ export async function setup(ctx) {
       save(); ui.all()
     } else if (m.type === 'work') { S.info = { ...S.info, elapsed: m.elapsed }; ui.status() }
     else if (m.type === 'try') { S.info = { ...S.info, tries: m.n }; ui.status() }
-    else if (m.type === 'reached') { if (S.auto) { for (const g of S.goals) if (g.t === 'gp') auto.cash(g.qty); S.auto = false } S.plan = null; S.state = 'reached'; save(); ui.all() }
-    else if (m.type === 'fail') { if (m.error) console.error('[Goal Planner]', m.error); if (S.plan) S.state = 'ready'; else { S.state = 'fail'; S.info = m; S.auto = false } ui.all() }
+    else if (m.type === 'reached') { if (S.auto) { for (const g of S.goals) if (g.t === 'gp') auto.cash(g.qty); auto.set(false) } S.plan = null; S.state = 'reached'; save(); ui.all() }
+    else if (m.type === 'fail') { if (m.error) console.error('[Goal Planner]', m.error); if (S.plan) S.state = 'ready'; else { S.state = 'fail'; S.info = m; auto.set(false) } ui.all() }
   }
   /* moves on while the current block is finished; returns the number of finished blocks */
   function advance(refine = true) {
@@ -96,7 +96,7 @@ export async function setup(ctx) {
     auto(v = !S.auto) { if (v && !S.plan && S.goals.length) calculate(true); auto.set(v) },
     add(g) { S.goals.push(g); save(); ui.all() }, remove(n) { S.goals.splice(n, 1); act.end() },
     plan() { if (S.goals.length) calculate(true) }, replan() { S.plan ? calculate(false) : calculate(true) },
-    end() { id++; if (S.state === 'work') start(); S.plan = null; S.auto = false; S.why = null; S.state = 'idle'; save(); ui.all() },
+    end() { id++; if (S.state === 'work') start(); auto.set(false); S.plan = null; S.why = null; S.state = 'idle'; save(); ui.all() },
     skip() { const p = S.plan; if (p && p.ptr < p.blocks.length - 1) { p.ptr++; p.base = null; S.done++; advance(false); save(); ui.all() } },
   }
 
