@@ -21,8 +21,9 @@ def solve(f, secs=600, log=True):
     st = np.flatnonzero(first); base = np.flatnonzero(act); M = highspy.Highs(); M.setOptionValue('output_flag', False); M.setOptionValue('threads', 1)
     dem = highspy.kHighsInf; n0 = len(rhs)
     for i in range(n0): M.addRow(float(b[i]), dem, 0, np.array([], dtype=np.int32), np.array([], dtype=float))
-    # a very dear way to fill every row keeps the program solvable
-    for i in range(n0): M.addCol(1e7, 0., dem, 1, np.array([i], dtype=np.int32), np.array([1.]))
+    # a very dear way to fill every row keeps the program solvable: a thousandth of what the plan moves in it costs as much as 1000 hours
+    own = kd == K['own']; big_ = np.maximum(np.abs(b), abs(S) @ np.where(own, np.where(up > 1e29, 0, up / q), 0)); dear = np.where(big_ > 1e-9, np.clip(3.6e9 / np.maximum(big_, 1e-9), 1e5, 1e10), 1e7)
+    for i in range(n0): M.addCol(float(dear[i]), 0., dem, 1, np.array([i], dtype=np.int32), np.array([1.]))
     ids = [-1] * n0; inn = np.zeros(A.shape[1], bool)
     def add(js):
         js = np.asarray(js); s = S[:, js]; M.addCols(len(js), cs[js], ls[js], us[js], s.nnz, s.indptr[:-1].astype(np.int32), s.indices.astype(np.int32), s.data); ids.extend(js.tolist()); inn[js] = True

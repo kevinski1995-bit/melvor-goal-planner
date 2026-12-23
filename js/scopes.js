@@ -110,6 +110,21 @@ const rebuild = (T, D, opt = {}) => {
     const l = combos(q); if (q.n === 'Agility') { a.kinds = l; continue } a.combos = q.n === 'Firemaking' ? bonfire(l) : l
   }
   { const M = [...Q].filter(z => z[0].kind === 'mining'), big = M.reduce((x, y) => y[0].combos.length > x[0].combos.length ? y : x); for (const [a, q] of M) { const has = new Set(a.combos.map(c => c.name)), l = combos(q, big[1]).filter(c => !has.has(c.name)); if (l.length) a.spare = l } }      // rocks in turns share potion, tablets and gloves, also where these do nothing for one of them
+  /* consumables no plan can get, because only the town gives them or because making them costs more than they bring. js/own.js adds them for a player who has some:
+     { id, sell, on: [[modifiers, use, actions]], agi: [modifiers, use], fight: { mods, emods, on, at, task } }, use: 0 = one for every action, 1 = only when it works, 2 = one whenever a potion loses a charge */
+  { const CON = { PlayerAttack: 'att', EnemyAttack: 'en', RuneConsumption: 'rune', PrayerPointConsumption: 'pray', PotionChargeUsed: 'pot' }, done = new Set([...CONS.map(c => c.id), ...T.ccons.map(c => 'melvorF:' + c.id)]); T.extras = []
+    for (const it of D.items) {
+      const id = it.ns + ':' + it.id; if (!(it.validSlots || []).includes('Consumable') || !it.consumesOn || it.golbinRaidExclusive) continue; const m = flat(it.modifiers), by = new Map(), left = new Set(m.map(z => z[0])), pot = it.consumesOn.some(c => c.type === 'PotionChargeUsed'), x = { id, sell: it.sellsFor || 0, on: [] }
+      if (!CONS.some(c => c.id === id)) for (const [a, q] of Q) {
+        const n = plus(it.consumesOn.map(c => event(c, q, null))), l = pick(m, q); if (!pot && !n.some(z => z) || !l.some(good)) continue; for (const z of l) left.delete(z[0]); const use = pot ? 2 : n[1] ? 1 : 0; if (q.n === 'Agility') { x.agi = [l, use]; continue }
+        const k = JSON.stringify([l, use]); if (!by.has(k)) x.on.push(by.set(k, [l, use, []]).get(k)); by.get(k)[2].push(T.acts.indexOf(a))
+      }
+      if (!done.has(id)) {
+        const c = it.consumesOn.find(c => CON[c.type]), own = m.slice(), foe = [], miss = new Set(); let task = 0; for (const z of it.conditionalModifiers || []) { const k = z.condition; if (k.type === 'FightingSlayerTask') task = 1; else if (!(k.type === 'DamageType' && k.damageType === 'melvorD:Normal')) { left.add(k.type); continue } own.push(...flat(z.modifiers)); foe.push(...flat(z.enemyModifiers)) }
+        const mods = c ? combat(T, own, miss) : [], emods = c ? combat(T, foe, miss) : []; if (mods.length || emods.length) { for (const z of m) if (!miss.has(z[0])) left.delete(z[0]); if (own.some(z => z[0] === 'flatResistanceAgainstSlayerTasks')) task = 1; x.fight = { mods, emods, on: CON[c.type], at: c.type === 'RuneConsumption' ? 'magic' : (c.attackTypes || [])[0] || null, task } } for (const z of miss) left.add(z)
+      }
+      if (left.size) x.left = [...left]; if (x.on.length || x.agi || x.fight) T.extras.push(x); else if (opt.log) opt.log(id, x.left)
+    } }
   return { Q, pick, flat, helps, boosts, raw, item, I, all, area, FAM, POT, query, good, event, X }
 }
 module.exports = { rebuild, combat, flat, fits, READ, ALL, LESS, TIER }

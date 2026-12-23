@@ -6,7 +6,7 @@ const SECS = +process.argv[4] || 0, L0 = process.argv[3]; const L = fs.readdirSy
 for (let k = i; k < L.length; k += n) {
   const g = L[k], f = path.join(D, g + '.json'), d = JSON.parse(fs.readFileSync(f)), M = modelOf(T.goals[g]); if (d.model >= M) continue
   let q = null, P = null; try { P = new Search(T, T.goals[g], 1), again = p => { const q = P.plan(p.genes.map(x => ({ ...x }))); return P.repair(q, Infinity, 0, 60) ? q : null }; const t0 = Date.now(); for (let z = 1; z <= 8 && (z < 3 || !q || Date.now() - t0 < 1000 * SECS); z++) {      // several ways to mend it, the best counts
-      const R = z > 1 ? new Search(T, T.goals[g], z) : P; const p = R.plan(d.genes.map(x => C.from(x))); if (!R.repair(p, q ? q.T : Infinity, 0, 2000, z % 3 !== 0)) continue; const w = again(p); if (w && (!q || w.T < q.T)) q = w; if (q && q.T < 1.0001 * d.seconds) break
+      const R = z > 1 ? new Search(T, T.goals[g], z) : P; R.firm = true; const p = R.plan(d.genes.map(x => C.from(x))); if (!R.repair(p, q ? q.T : Infinity, 0, 2000, z % 3 !== 0)) continue; const w = again(p); if (w && (!q || w.T < q.T)) q = w; if (q && q.T < 1.0001 * d.seconds) break
     }
     if (SECS && (!q || q.T > d.seconds * 1.02) && d.genes.length < 400) { const r = P.race(SECS, 1500, 12); if (r && (!q || r.T < q.T)) q = again(r) || q; if (q) { const w = P.anneal(q, SECS / 2, 0.01); if (w && w.T < q.T) q = again(w) || q } }      // the old plan is no good start any more: search anew for a moment
     if (q && q.T > 1.001 * d.seconds) for (const f of [p => P.shunned(p, Math.max(8, SECS)), p => P.leaner(p, Math.max(10, SECS))]) { const w = f(q), v = w !== q && again(w); if (v && v.T < q.T) q = v }      // blocks that only the new rules need, but that are not worth it
