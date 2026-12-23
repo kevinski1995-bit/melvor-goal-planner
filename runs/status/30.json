@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:01",
+ "time": "2026-12-23T22:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4,
+ "load": 5.3,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "21:46:32 all99m_over 6103.63 -> 6103.63 h, 264 s | 3133.99 to 5038.23 h: 6103.63 -> 6103.63 h, free 1900.06, program 1863.22, 0 of 7 exchanges",
-  "21:49:30 all99      1637.01 -> 1625.50 h, 177 s | 0.00 to 382.49 h: 1637.01 -> 1637.01 h, free 373.30, program 367.14, 0 of 7 exchanges",
-  "21:52:27 smith99m   861.82 -> 845.65 h, 177 s | 145.38 to 705.61 h: 861.82 -> 845.65 h, free 603.03, program 503.09, 6 of 14 exchanges",
-  "21:54:02 all99      1625.50 -> 1625.50 h, 95 s | 0.00 to 291.93 h: 1625.50 -> 1625.50 h, free 286.77, program 288.50, 0 of 0 exchanges",
   "21:56:55 all80      571.89 -> 571.68 h, 172 s | 389.20 to 559.66 h: 571.73 -> 571.68 h, free 105.20, program 104.81, 4 of 14 exchanges",
-  "21:57:35 thiev99m   563.20 -> 563.20 h, 40 s | 65.42 to 237.49 h: 563.20 -> 563.20 h, free 180.04, program 179.47, 0 of 7 exchanges"
+  "21:57:35 thiev99m   563.20 -> 563.20 h, 40 s | 65.42 to 237.49 h: 563.20 -> 563.20 h, free 180.04, program 179.47, 0 of 7 exchanges",
+  "22:02:19 all99m_over 6088.07 -> 6082.96 h, 283 s | 4335.28 to 5163.38 h: 6087.59 -> 6087.46 h, free 801.51, program 788.13, 1 of 12 exchanges",
+  "22:04:07 all70      275.86 -> 275.86 h, 107 s | 28.77 to 103.45 h: 275.86 -> 275.86 h, free 67.94, program 67.60, 0 of 7 exchanges",
+  "22:04:16 astro99m   511.09 -> 511.09 h, 9 s | 1.68 to 78.46 h: 511.09 -> 511.09 h, free 135.60, program 135.60, 0 of 0 exchanges",
+  "22:05:42 all99      1625.50 -> 1625.50 h, 85 s | 227.58 to 447.94 h: 1625.50 -> 1625.50 h, free 213.83, program 213.38, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:56:07 slay70     62.641 -> 62.641 h 115 blocks 287 | invest 0.00/59 trim 0.00/4 hoist 0.00/6 guards 0.00/0 kitchen 0.00/1 coins 0.00/0 stretch 0.00/59 forgo 0.00/2 looks 0.00/5 later 0.00/0",
-  "21:59:12 all40      46.956 -> 46.946 h 230 blocks 1428",
-  "22:01:21 all99m_over 6090.880 -> 6082.959 h 2771 blocks 52 | rotate 5.68/76 trim 3.84/75 later 2.77/76 coins 1.28/77 looks 1.13/76 hoist 0.30/78 stretch 0.04/76 shift 0.00/77 kitchen 0.00/79 rungs 0.00/76 forgo 0.00/31 s"
+  "22:03:55 slay80     120.964 -> 120.797 h 176 blocks 456 near 130.4 | stretch 0.15/56 trim 0.01/9 hoist 0.00/31 looks 0.00/0 guards 0.00/0 later 0.00/0 kitchen 0.00/3 forgo 0.00/7 invest 0.00/30 coins 0.00/1",
+  "22:04:01 pray80     110.990 -> 110.899 h 179 blocks 51 | invest 0.09/49 stretch 0.00/42 forgo 0.00/15 hoist 0.00/21 looks 0.00/1 later 0.00/0 coins 0.00/0 guards 0.00/0 kitchen 0.00/3 trim 0.00/0",
+  "22:06:34 slay90     237.145 -> 237.034 h 188 blocks 331 hp80@1.4 237.1 | stretch 0.10/56 guards 0.00/0 later 0.00/0 forgo 0.00/7 invest 0.00/15 kitchen 0.00/8 hoist 0.00/33 trim 0.00/2 coins 0.00/15 looks 0.00/0"
  ]
 }
