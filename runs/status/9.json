@@ -1,19 +1,21 @@
 {
- "time": "2026-12-23T13:31",
+ "time": "2026-12-23T13:41",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.8,
+ "load": 6.5,
+ "free": 6.9,
  "lp": true,
  "trade": [
   "13:20:08 all99m     6149.12 -> 6130.97 h, 495 s | 1700.65 to 3535.13 h: 6146.90 -> 6134.86 h, free 1057.82, program 996.79, 1 of 7 exchanges",
   "13:27:23 all99      1820.42 -> 1816.23 h, 435 s | 233.23 to 682.88 h: 1820.42 -> 1818.42 h, free 321.02, program 318.70, 5 of 14 exchanges",
-  "13:30:15 dung_Earth_God_Dungeon 209.86 -> 209.77 h, 172 s | 43.28 to 103.28 h: 209.86 -> 209.77 h, free 31.77, program 31.50, 1 of 9 exchanges"
+  "13:30:15 dung_Earth_God_Dungeon 209.86 -> 209.77 h, 172 s | 43.28 to 103.28 h: 209.86 -> 209.77 h, free 31.77, program 31.50, 1 of 9 exchanges",
+  "13:32:41 all90      1037.32 -> 1037.32 h, 145 s | 39.07 to 280.61 h: 1037.32 -> 1037.32 h, free 213.37, program 212.34, 0 of 7 exchanges",
+  "13:41:36 all99m     6127.37 -> 6125.93 h, 535 s | 619.05 to 1840.81 h: 6127.16 -> 6127.16 h, free 1092.61, program 1084.86, 0 of 4 exchanges"
  ],
  "plans": [
-  "13:27:43 dung_StrongholdOfTheUndead 8.150 -> 8.150 h 62 blocks 168",
-  "13:28:11 dung_StrongholdOfMagic 27.027 -> 27.018 h 112 blocks 215",
-  "13:29:16 dung_StrongholdOfDragons 373.360 -> 373.318 h 344 blocks 41"
+  "13:40:20 wc20       0.318 -> 0.318 h 6 blocks 21185",
+  "13:40:51 all99      1816.227 -> 1816.206 h 1193 blocks 152",
+  "13:41:41 agi30      1.976 -> 1.976 h 5 blocks 9754 near 2.0"
  ]
 }
