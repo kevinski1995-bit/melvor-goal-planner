@@ -1,10 +1,10 @@
 {
- "time": "2026-12-23T22:46",
+ "time": "2026-12-23T22:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 3.6,
+ "load": 4.3,
+ "free": 3.8,
  "lp": true,
  "trade": [
   "22:32:25 all99      1619.78 -> 1619.78 h, 220 s | 219.46 to 649.87 h: 1619.78 -> 1619.78 h, free 368.92, program 366.78, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "22:42:11 all60      142.21 -> 142.18 h, 89 s | 28.51 to 88.51 h: 142.18 -> 142.18 h, free 48.60, program 48.40, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:37:44 cook60     11.146 -> 11.146 h 36 blocks 417",
-  "22:38:07 cook70     23.722 -> 23.722 h 48 blocks 306",
-  "22:38:40 cook80     55.354 -> 55.354 h 83 blocks 230"
+  "22:50:13 fire10     0.084 -> 0.084 h 2 blocks 39382 near 0.1",
+  "22:50:38 fire20     0.244 -> 0.244 h 8 blocks 15191",
+  "22:50:46 cook90     108.130 -> 107.989 h 133 blocks 2996 | stretch 0.14/114 hoist 0.00/4 coins 0.00/0 later 0.00/1 invest 0.00/15 guards 0.00/0 trim 0.00/0 forgo 0.00/1 kitchen 0.00/3 looks 0.00/0"
  ]
 }
