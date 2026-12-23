@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:42",
+ "time": "2026-12-23T22:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.5,
+ "load": 5.3,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "22:14:31 hp80       107.35 -> 107.35 h, 5 s | 45.63 to 105.63 h: 107.35 -> 107.35 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "22:25:55 all99m_over 6089.14 -> 6089.14 h, 489 s | 3007.10 to 4686.09 h: 6089.14 -> 6089.14 h, free 1660.02, program 1642.33, 0 of 6 exchanges",
   "22:27:05 pray99     319.09 -> 319.08 h, 70 s | 57.46 to 156.62 h: 319.08 -> 319.08 h, free 3.04, program 2.93, 0 of 7 exchanges",
   "22:31:10 all90      947.56 -> 945.89 h, 244 s | 425.98 to 726.97 h: 947.56 -> 947.56 h, free 155.49, program 155.92, 0 of 0 exchanges",
   "22:34:22 all99      1618.97 -> 1616.83 h, 192 s | 256.68 to 733.81 h: 1618.97 -> 1618.97 h, free 479.85, program 479.30, 0 of 0 exchanges",
-  "22:36:37 smith99m   845.65 -> 844.37 h, 134 s | 487.81 to 676.30 h: 845.65 -> 844.37 h, free 212.12, program 179.14, 2 of 11 exchanges"
+  "22:36:37 smith99m   845.65 -> 844.37 h, 134 s | 487.81 to 676.30 h: 845.65 -> 844.37 h, free 212.12, program 179.14, 2 of 11 exchanges",
+  "22:46:47 all99m_over 6069.74 -> 6065.88 h, 610 s | 41.26 to 1639.27 h: 6069.31 -> 6069.31 h, free 1463.28, program 1448.41, 0 of 5 exchanges"
  ],
  "plans": [
-  "22:40:32 dung_Frozen_Cove 3.706 -> 3.706 h 63 blocks 237",
   "22:41:02 dung_Deep_Sea_Ship 4.237 -> 4.237 h 47 blocks 165",
-  "22:42:08 dung_Volcanic_Cave 19.584 -> 19.584 h 117 blocks 124"
+  "22:42:08 dung_Volcanic_Cave 19.584 -> 19.584 h 117 blocks 124",
+  "22:47:27 all90      945.578 -> 945.453 h 954 blocks 598 | stretch 0.11/316 trim 0.01/15 looks 0.00/75 forgo 0.00/45 invest 0.00/153 coins 0.00/0 later 0.00/77 guards 0.00/12 kitchen 0.00/40 hoist 0.00/75"
  ]
 }
