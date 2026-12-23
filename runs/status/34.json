@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T14:50",
+ "time": "2026-12-23T15:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 5.5,
+ "load": 4,
+ "free": 2.7,
  "lp": true,
  "trade": [
-  "14:33:50 all99      1793.69 -> 1793.69 h, 239 s | 988.24 to 1395.72 h: 1793.69 -> 1793.69 h, free 283.69, program 275.29, 0 of 7 exchanges",
-  "14:35:19 all70      293.74 -> 293.74 h, 88 s | 201.53 to 261.53 h: 293.74 -> 293.74 h, free 34.48, program 34.40, 0 of 0 exchanges",
-  "14:36:06 craft99m   1354.98 -> 1354.98 h, 47 s | 34.82 to 234.66 h: 1354.98 -> 1354.98 h, free 214.34, program 214.39, 0 of 0 exchanges",
   "14:40:45 all99m     6075.50 -> 6074.89 h, 278 s | 4046.48 to 5775.60 h: 6075.50 -> 6074.95 h, free 1642.18, program 1595.22, 1 of 10 exchanges",
   "14:47:25 all99      1793.16 -> 1793.09 h, 399 s | 143.21 to 1170.62 h: 1793.16 -> 1793.16 h, free 943.68, program 859.19, 0 of 7 exchanges",
-  "14:47:58 agi90      126.61 -> 126.61 h, 33 s | 0.00 to 60.00 h: 126.61 -> 126.61 h, free 15.18, program 14.95, 0 of 7 exchanges"
+  "14:47:58 agi90      126.61 -> 126.61 h, 33 s | 0.00 to 60.00 h: 126.61 -> 126.61 h, free 15.18, program 14.95, 0 of 7 exchanges",
+  "14:51:03 all99m     6072.85 -> 6072.85 h, 185 s | 402.70 to 1353.61 h: 6072.85 -> 6072.85 h, free 918.29, program 912.78, 0 of 7 exchanges",
+  "14:53:36 all99      1792.93 -> 1792.92 h, 152 s | 708.80 to 942.87 h: 1792.93 -> 1792.93 h, free 207.06, program 206.44, 0 of 0 exchanges",
+  "14:55:21 smith99m   1013.76 -> 986.29 h, 104 s | 528.27 to 845.11 h: 1013.76 -> 986.29 h, free 483.29, program 317.51, 7 of 14 exchanges"
  ],
  "plans": [
-  "14:47:34 all99m     6074.820 -> 6072.852 h 2491 blocks 156",
-  "14:48:37 dung_Water_God_Dungeon 155.965 -> 154.233 h 317 blocks 50",
-  "14:49:45 dung_Earth_God_Dungeon 204.461 -> 204.012 h 414 blocks 46"
+  "14:57:56 dung_StrongholdOfTheUndead 8.147 -> 8.147 h 60 blocks 424",
+  "14:58:53 dung_StrongholdOfMagic 26.995 -> 26.810 h 111 blocks 325",
+  "14:59:26 dung_Into_the_Mist 1155.217 -> 1139.290 h 592 blocks 37"
  ]
 }
