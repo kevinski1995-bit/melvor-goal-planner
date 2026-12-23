@@ -8,6 +8,9 @@ const SETS = {
   r_brew: ['herb', 'summ', 'astro'], r_melee: ['att', 'str', 'def'], r_shoot: ['range', 'magic', 'hp'], r_mixed: ['wc', 'mine', 'thiev', 'str'], r_craft: ['smith', 'cook', 'fire', 'fletch', 'craft', 'rune', 'herb'],
   r_combat: ['att', 'str', 'def', 'hp', 'range', 'magic', 'pray', 'slay'], r_peace: ['wc', 'fish', 'mine', 'smith', 'cook', 'fire', 'fletch', 'craft', 'rune', 'herb', 'agi', 'summ', 'astro', 'thiev']
 }
+/* pairs that share much (supplies, money, fights that train both): with them larger goals can be put together without losing what the skills do for each other */
+for (const [a, b] of [['magic', 'hp'], ['range', 'hp'], ['str', 'hp'], ['str', 'slay'], ['hp', 'slay'], ['pray', 'slay'], ['range', 'magic'], ['att', 'str'], ['herb', 'summ'], ['thiev', 'summ'], ['fish', 'summ'], ['herb', 'craft'], ['agi', 'thiev'], ['wc', 'fletch'], ['wc', 'fire'], ['mine', 'smith'], ['mine', 'rune'], ['rune', 'magic'],
+  ['att', 'hp'], ['def', 'hp'], ['att', 'def'], ['str', 'def'], ['att', 'slay'], ['def', 'slay'], ['range', 'slay'], ['magic', 'slay'], ['pray', 'hp'], ['pray', 'magic'], ['agi', 'astro'], ['thiev', 'astro'], ['fire', 'fletch'], ['cook', 'str'], ['smith', 'craft']]) SETS[`p_${a}_${b}`] = [a, b]
 /* goals that nothing is learned from: only to test the quick planner */
 const TEST = { t_two: ['wc', 'mine'], t_three: ['fish', 'fire', 'craft'], t_four: ['smith', 'thiev', 'range', 'herb'], t_five: ['cook', 'agi', 'str', 'rune', 'astro'] }
 const level = (T, L) => L >= 99 ? X99 : T.xpt[L - 1] + 1e-6

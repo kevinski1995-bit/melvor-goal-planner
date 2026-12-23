@@ -51,7 +51,7 @@ class Chain {
     if (!goal.xp.length && !goal.items.length && !goal.mxp.length) return p; const Q = new Search(this.T, goal, R.int(1e9), P.copy(st)); Q.t0 = T0; if (this.goal.mxp.length) Q.mgoal = this.goal.mxp; let q = Q.plan(G.slice(i, j)); if (!Q.repair(q, Infinity, 0, 20)) return p
     const t1 = q.T; q = Q.anneal(q, secs, R.of([0.002, 0.01, 0.04])); if (!(q.T < Math.min(t1, D) - 1)) return p; const m = q.genes.length - 1; if (m < 0) return p
     const new_ = q.genes.map((x, y) => { if (x.k !== 'do' || y < m && x.u[0] !== 'goal') return x; const a = q.snap[y][1], z = goal.xp.find(z => a.xp[z[0]] < z[1] - 1e-6 && (x.u[0] === 'goal' || y === m) && Q.act(x.a).skill === z[0]); return { ...x, u: z ? ['xp', z[0], z[1]] : Q.earns(x.u) ? ['gp', 0, Q.funds(q.snap[y + 1][1]) * (1 - 1e-9)] : ['sec', 0, q.snap[y + 1][0] - q.snap[y][0]] } })
-    const e2 = q.snap[m + 1][1]; if (!end) for (let b = 0; b < P.nB; b++) if (en.own[b] && !e2.own[b] && (T_.boosts[b].kind !== 'agility' || !T_.boosts[b].group)) new_.push({ k: 'buy', g: b })      // what was bought stays bought
+    const e2 = q.snap[m + 1][1]; if (!end) for (let b = 0; b < P.nB; b++) if (en.own[b] && !e2.own[b] && T_.boosts[b].kind !== 'auto' && (T_.boosts[b].kind !== 'agility' || !T_.boosts[b].group)) new_.push({ k: 'buy', g: b })      // what was bought stays bought
     const w = P.clone(p); w.genes.splice(i, len, ...new_); if (!P.repair(w, p.T - 1, i, 12)) { if (log > 1) console.log('    stretch', i, len, (D / 3600).toFixed(1), (q.T / 3600).toFixed(1), 'rest', w.why?.kind, this.T.items[w.why?.what] || ''); return p }
     if (log) console.log(`    stretch ${i}+${len} ${(D / 3600).toFixed(1)} -> ${(q.T / 3600).toFixed(1)} h   plan ${(w.T / 3600).toFixed(1)}`); if (P.score(w) < P.score(p)) { this.swap = [G.slice(i, j), new_]; return w } return p
   }
@@ -75,8 +75,8 @@ class Chain {
     } P.look(p); this.S.tries += n; return [p, done]
   }
   /* many workers on one plan: whoever finds a better stretch stores the plan at once, the others put their own finds into it. read() -> genes if the stored plan has changed since the last read, write(plan) -> stored? (only if better and nothing has changed) */
-  together(p, secs, read, write) {
-    const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u, g.m]); let mine = []
+  together(p, secs, read, write, slice = 1, mix = [0.2, 0.6]) {      // slice: shorter turns when there is little time; mix: share of single blocks tuned, share of single changes in the rest
+    const P = this.S, t0 = Date.now(), key = g => JSON.stringify([g.k, g.a, g.c, g.g, g.i, g.n, g.u, g.m, g.x, g.l, g.e, g.f]); let mine = []
     for (; ;) {
       const l = read(); if (l) {
         let q = P.plan(l); if (P.repair(q, Infinity, 0, 60)) {
@@ -85,8 +85,8 @@ class Chain {
         }
       }
       if (mine.length && write(p)) mine = []; if (Date.now() - t0 > secs * 1000) return p
-      if (P.rng.next() < 0.2) { this.S.look(p); const t1 = Date.now(); while (Date.now() - t1 < 6000) { const k = P.byTime(p, g => g.k === 'do'), q = k < 0 ? null : P.tune(p, k, (a, b) => mine.push(...this.diff(a, b))); if (q) p = q } continue }
-      if (P.rng.next() < 0.6) { const [q, l] = this.whole(p, 6); p = q; mine.push(...l) } else { this.swap = null; const q = this.stretch(p, P.rng.of([2, 4, 8])); if (q !== p) { p = q; mine.push(this.swap) } }
+      if (P.rng.next() < mix[0]) { this.S.look(p); const t1 = Date.now(); while (Date.now() - t1 < 6000 * slice) { const k = P.byTime(p, g => g.k === 'do'), q = k < 0 ? null : P.tune(p, k, (a, b) => mine.push(...this.diff(a, b))); if (q) p = q } continue }
+      if (P.rng.next() < mix[1]) { const [q, l] = this.whole(p, 6 * slice); p = q; mine.push(...l) } else { this.swap = null; const q = this.stretch(p, P.rng.of([2, 4, 8]) * slice); if (q !== p) { p = q; mine.push(this.swap) } }
     }
   }
   /* a finished plan, part by part: one to three neighbouring parts are searched again from the state they start in, the rest is played after them */
