@@ -1,18 +1,18 @@
 {
- "time": "2026-12-23T20:48",
+ "time": "2026-12-23T20:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 4.9,
+ "load": 4.5,
+ "free": 7,
  "lp": true,
  "trade": [
-  "20:35:05 all90      960.05 -> 959.06 h, 273 s | 429.21 to 563.82 h: 960.05 -> 960.05 h, free 140.41, program 140.54, 0 of 0 exchanges",
-  "20:36:23 hp90       230.33 -> 230.33 h, 77 s | 1.74 to 61.74 h: 230.33 -> 230.33 h, free 26.70, program 25.65, 0 of 7 exchanges",
   "20:38:22 all80      573.95 -> 573.95 h, 118 s | 173.03 to 277.03 h: 573.95 -> 573.95 h, free 88.04, program 87.88, 0 of 0 exchanges",
   "20:42:24 all99      1667.89 -> 1667.89 h, 242 s | 0.00 to 406.04 h: 1667.89 -> 1667.89 h, free 373.27, program 367.49, 0 of 7 exchanges",
   "20:42:31 range90    128.66 -> 128.66 h, 7 s | 49.86 to 109.86 h: 128.66 -> 128.66 h, free 0.06, program 0.00, 0 of 0 exchanges",
-  "20:45:10 all70      277.57 -> 276.97 h, 158 s | 82.05 to 157.33 h: 277.57 -> 277.57 h, free 70.57, program 70.56, 0 of 0 exchanges"
+  "20:45:10 all70      277.57 -> 276.97 h, 158 s | 82.05 to 157.33 h: 277.57 -> 277.57 h, free 70.57, program 70.56, 0 of 0 exchanges",
+  "20:51:29 all90      959.02 -> 958.66 h, 379 s | 200.27 to 750.53 h: 959.02 -> 959.02 h, free 351.39, program 350.36, 0 of 0 exchanges",
+  "20:53:21 smith99m   868.26 -> 863.06 h, 111 s | 271.47 to 455.18 h: 868.26 -> 863.06 h, free 221.19, program 209.79, 12 of 14 exchanges"
  ],
  "plans": [
   "20:47:31 range10    0.358 -> 0.358 h 10 blocks 3462 dung_Bandit_Base@0.0 0.4",
