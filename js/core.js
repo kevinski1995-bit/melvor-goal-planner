@@ -6,6 +6,9 @@ class Short { constructor(k, kind, what = 0, amt = 0) { this.k = k; this.kind = 
 const AGAINST = { melee: 'flatResistanceAgainstMelee', ranged: 'flatResistanceAgainstRanged', magic: 'flatResistanceAgainstMagic' }, REGEN = { melee: 'flatHPRegenBasedOnMeleeMaxHit', ranged: 'flatHPRegenBasedOnRangedMaxHit', magic: 'flatHPRegenBasedOnMagicMaxHit' }, SUMXP = L => L / ((L + 10) / 10)      // XP per second and tablet
 /* adds up modifiers. A name with @ counts only for a share of the fight and is kept apart as [share, name, value], E. in front marks those of the enemy */
 const addm = (m, l) => { for (const [k, x] of l) { const c = k.indexOf('@'); if (c > 0) { m.cnd = [...(m.cnd || []), [k.slice(c + 1), k.slice(0, c), x]]; continue } if (k[1] === '.') m.E = 1; else if (k.startsWith('ignore:')) m.ign = 1; m[k] = (m[k] || 0) + x } }
+/* n numbers (of x) in a plain array of doubles, the way a state keeps them. Typed arrays lie outside the heap of V8, which starts a full collection for every 64 MB of them: that was a third of the time of a long plan */
+const BLANK = new Map(), dbls = (x, n = x.length) => { let t = BLANK.get(n); if (!t) { t = []; for (let i = 0; i < n; i++) t.push(0.5); BLANK.set(n, t) } const a = t.slice(); for (let i = 0; i < n; i++) a[i] = x ? x[i] : 0; return a }, twin = x => Array.isArray(x) ? x.slice() : dbls(x)
+const TURNS = new Float64Array(302), HITP = new Float64Array(64), HITL = new Int32Array(64), HITH = new Int32Array(64)      // attacksMix: TURNS[1] stays 0
 const r50 = x => Math.max(250, Math.floor(x / 50) * 50)      // the game rounds down to ticks of 50 ms, also when the computer makes 6699.999 out of 6700
 
 /* what js/extend.js leaves out because it is the same in several places: two trees have the bonuses of their first one, obstacles the variants (potion) and the equipment of the course */
@@ -81,7 +84,9 @@ class Core {
   }
   glovePrice(st, i) { return this.glove.get(i)[1] * (this.permit >= 0 && st.items[this.permit] >= 1 ? 0.9 : 1) }
   nextTable(l) { const t = new Uint8Array(100); for (let L = 0; L < 100; L++) { const n = l.find(m => m > L); t[L] = n || 0 } return t }
-  level(x) { const t = this.xpt; let lo = 0, hi = 99; while (lo < hi) { const m = (lo + hi) >> 1; if (t[m] <= x) lo = m + 1; else hi = m } return lo < 1 ? 1 : lo }
+  /* from a table with the level of every 512th experience point: only the first levels are closer together */
+  level(x) { const t = this.xpt; if (x >= t[98]) return 99; if (!(x > 0)) return 1; let L = (this.lev_ ||= this.levels512())[x / 512 | 0]; while (t[L] <= x) L++; return L }
+  levels512() { const t = this.xpt, a = new Uint8Array((t[98] / 512 | 0) + 1); let L = 1; for (let i = 0; i < a.length; i++) { while (L < 99 && t[L] <= i * 512) L++; a[i] = L } return a }
   X(L) { return this.xpt[L - 1] }
   /* bank: every kind of item takes a slot, whatever its number; the slots become dear quickly (5'000'000 GP each from the 139th on). What is worn is not in the bank, and every further set of equipment
      holds one more piece for each place */
@@ -100,7 +105,7 @@ class Core {
   }
   slots(st) { return 20 + st.bank + (this.tokenI >= 0 ? Math.floor(st.items[this.tokenI] + 1e-6) : 0) + (this.giver >= 0 && st.own[this.giver] ? 10 : 0) }
   root() {
-    const s = { bank: 0, xp: new Float64Array(this.nS), mxp: new Float64Array(this.nM), pool: new Float64Array(this.nS), items: new Float64Array(this.nI), marks: new Float64Array(this.nF), own: new Uint8Array(this.nB), bt: new Uint8Array(this.nB), free: new Float64Array(this.nI), hold: new Float64Array(this.nI), gp: 0, log: [] }
+    const z = n => dbls(null, n), s = { bank: 0, xp: z(this.nS), mxp: z(this.nM), pool: z(this.nS), items: z(this.nI), marks: z(this.nF), own: new Uint8Array(this.nB), bt: new Uint8Array(this.nB), free: z(this.nI), hold: z(this.nI), gp: 0, log: [] }
     for (const [k, x] of this.T.root.xp) s.xp[k] = x; return s
   }
   /* the most of each item that any goal can still use: without limit what recipes, fights or other skills use up, one piece of equipment, and what all purchases and upgrades together cost. Only what is above that may be sold, or what a block for money has made */
@@ -115,12 +120,12 @@ class Core {
   }
   /* how much of item i may be sold: free = made by blocks for money */
   spare(st, i) { const h = st.items[i], f = st.free[i], m = h - this.enough[i]; return Math.max(0, Math.min(h - this.keep[i], f > m ? f : m)) }
-  /* copy of a state: all numbers in one piece of memory, which is much faster than nine arrays. free is shared until one of the two writes to it (see mine) */
+  /* copy of a state. free is shared until one of the two writes to it (see mine) */
   copy(s) {
-    const S = this.nS * 8, M = this.nM * 8, I = this.nI * 8, F = this.nF * 8, e = 2 * S + M + I + F; let b; if (s.ab) b = s.ab.slice(0); else { b = new ArrayBuffer(e + 2 * this.nB); let o = 0; for (const x of [s.xp, s.mxp, s.pool, s.items, s.marks]) { new Float64Array(b, o, x.length).set(x); o += x.length * 8 } new Uint8Array(b, e, this.nB).set(s.own); new Uint8Array(b, e + this.nB, this.nB).set(s.bt || this.standing(s)) }
-    s.sf = 1; return { bank: s.bank, free: s.free, sf: 1, hold: s.hold ? s.hold.slice() : new Float64Array(this.nI), ord: s.ord, xp: new Float64Array(b, 0, this.nS), mxp: new Float64Array(b, S, this.nM), pool: new Float64Array(b, S + M, this.nS), items: new Float64Array(b, 2 * S + M, this.nI), marks: new Float64Array(b, 2 * S + M + I, this.nF), own: new Uint8Array(b, e, this.nB), bt: new Uint8Array(b, e + this.nB, this.nB), mo: s.mo, gp: s.gp, cm: undefined, log: [], ab: b }
+    const B = this.nB; let b; if (s.ab) b = s.ab.slice(0); else { b = new ArrayBuffer(2 * B); new Uint8Array(b, 0, B).set(s.own); new Uint8Array(b, B, B).set(s.bt || this.standing(s)) }
+    s.sf = 1; return { bank: s.bank, free: s.free, sf: 1, hold: s.hold ? twin(s.hold) : dbls(null, this.nI), ord: s.ord, xp: twin(s.xp), mxp: twin(s.mxp), pool: twin(s.pool), items: twin(s.items), marks: twin(s.marks), own: new Uint8Array(b, 0, B), bt: new Uint8Array(b, B, B), mo: s.mo, gp: s.gp, cm: undefined, ok: 0, log: [], ab: b }
   }
-  mine(st, i, x) { if (st.free[i] === x) return; if (st.sf) { st.free = st.free.slice(); st.sf = 0 } st.free[i] = x }
+  mine(st, i, x) { if (st.free[i] === x) return; if (st.sf) { st.free = twin(st.free); st.sf = 0 } st.free[i] = x }
   has(st, r) { const [t, i, x] = r; return t === 0 ? st.xp[i] >= x : t === 1 ? st.mxp[i] >= x - 1e-6 : t === 2 ? st.items[i] >= x - 1e-9 : t === 3 ? st.marks[i] >= x : t === 4 ? st.own[i] > 0 : t === 5 ? this.total(st, i) >= x : false }      // 4: a purchase or constellation that is owned, 5: all mastery levels of a skill together
   total(st, s) { let t = 0; for (const m of this.mOf[s]) { const x = st.mxp[m]; t += x > 0 ? this.level(x) : 1 } return t }
   virtual(x) { const v = this.vx; let L = 1; if (x >= v[98]) L = 99; else return this.level(x); while (L < 199 && v[L] <= x) L++; return L }
@@ -128,7 +133,7 @@ class Core {
   /* obstacles: bt = how often one was built, 128 = it stands. It works (own) only while every slot before it is filled, a pillar behind all of them */
   standing(s) { const b = new Uint8Array(this.nB); for (let g = 0; g < this.nB; g++) if (s.own[g] && (this.obstSlot[g] >= 0 || this.pillars.includes(g))) b[g] = 129; return b }
   relink(st) {
-    const T = this.T, o = st.own, b = st.bt; let gap = false; for (let n = 0; n < this.course_; n++) { let any = 0; for (const g of T.obst[n]) { const on = b[g] & 128 ? 1 : 0; o[g] = on && !gap ? 1 : 0; any |= on } if (!any) gap = true } for (const g of this.pillars) o[g] = b[g] & 128 && !gap ? 1 : 0; st.cm = undefined; this.lapC = null
+    const T = this.T, o = st.own, b = st.bt; let gap = false; for (let n = 0; n < this.course_; n++) { let any = 0; for (const g of T.obst[n]) { const on = b[g] & 128 ? 1 : 0; o[g] = on && !gap ? 1 : 0; any |= on } if (!any) gap = true } for (const g of this.pillars) o[g] = b[g] & 128 && !gap ? 1 : 0; st.cm = undefined; st.ok = 0; this.lapC = null
   }
   /* obstacle or pillar g stands from now on, in the place of what stood in its slot */
   build(st, g) { const n = this.obstSlot[g]; for (const o of n < 0 ? this.pillars : this.T.obst[n]) st.bt[o] &= 127; st.bt[g] = 128 | Math.min(127, st.bt[g] + 1); this.relink(st) }
@@ -139,20 +144,21 @@ class Core {
     return { gp: Math.floor(b.gp * (1 + m / 100)), cost: b.cost.map(([j, q]) => [j, Math.floor(q * (1 + (j === T.coins ? m : i) / 100))]).filter(z => z[1] > 0) }
   }
   /* what comes by itself: pets that were found, masteries at level 99, steps of a pool, half of what is bad about an obstacle; and the crown out of its two parts. True when something changed */
-  sync(st) {
+  sync(st, s = -1) {      // s: only this skill has been trained since the last time
     const o = st.own, it = st.items, X = this.xpt[98], pm = this.T.petMark; let ch = false; if (pm >= 0 && it[pm] < 1 && st.marks.every(m => m >= 31 - 1e-9)) { it[pm] = 1; st.log.push(['item', pm]) }      // 31 of every mark bring a pet
-    for (const z of this.autos) {
-      let v = 0; if (z.k === 'item') v = it[z.i] >= 1 - 1e-9 ? 1 : 0; else if (z.k === 'half') v = o[z.o] && st.mxp[z.m] >= X ? 1 : 0; else if (z.k === 'pool') v = 100 * st.pool[z.s] / this.cap[z.s] >= z.p ? 1 : 0; else for (const m of z.ms) if (st.mxp[m] >= X) v++; if (o[z.g] !== v) { o[z.g] = v; ch = true }
+    const A = s < 0 ? this.autos : this.autosOf(s); for (let n = 0; n < A.length; n++) {
+      const z = A[n]; let v = 0; if (z.k === 'item') v = it[z.i] >= 1 - 1e-9 ? 1 : 0; else if (z.k === 'half') v = o[z.o] && st.mxp[z.m] >= X ? 1 : 0; else if (z.k === 'pool') v = 100 * st.pool[z.s] / this.cap[z.s] >= z.p ? 1 : 0; else for (const m of z.ms) if (st.mxp[m] >= X) v++; if (o[z.g] !== v) { o[z.g] = v; ch = true }
     }
     const C = this.T.crown; if (C && it[C[0]] < 1 - 1e-9 && it[C[1]] >= 1 - 1e-9 && it[C[2]] >= 1 - 1e-9 && !(this.gItem && (this.gItem[C[1]] || this.gItem[C[2]]))) { it[C[1]] -= 1; it[C[2]] -= 1; it[C[0]] = 1; st.log.push(['item', C[0]]); ch = true }
-    if (ch) { st.cm = undefined; this.lapC = null } return ch
+    if (ch) { st.cm = undefined; st.ok = 0; this.lapC = null } return ch
   }
+  autosOf(s) { const M = this.autoS_ ||= []; return M[s] ||= this.autos.filter(z => z.k === 'item' || (z.k === 'pool' ? z.s === s : z.k === 'half' ? this.T.mskill[z.m] === s : z.ms.some(m => this.T.mskill[m] === s))) }
   funds(st) { let f = st.gp; const l = this.sellL, it = st.items, k = this.keep, p = this.prices(st), fr = st.free, en = this.enough; for (let n = 0; n < l.length; n++) { const i = l[n], h = it[i]; if (h > k[i]) { const a = fr[i], m = h - en[i], x = a > m ? a : m, y = h - k[i], z = y < x ? y : x; if (z > 0) f += z * p[i] } } return f }
   done(st) {
-    const g = this.goal
-    for (const [s, x] of g.xp) if (st.xp[s] + 1e-6 < x) return false
-    for (const [i, q] of g.items) if (st.items[i] + 1e-6 < q) return false
-    for (const [m, x] of g.mxp) if (st.mxp[m] + 1e-6 < x) return false
+    const g = this.goal, X = g.xp, I = g.items, M = g.mxp
+    for (let n = 0; n < X.length; n++) { const z = X[n]; if (st.xp[z[0]] + 1e-6 < z[1]) return false }
+    for (let n = 0; n < I.length; n++) { const z = I[n]; if (st.items[z[0]] + 1e-6 < z[1]) return false }
+    for (let n = 0; n < M.length; n++) { const z = M[n]; if (st.mxp[z[0]] + 1e-6 < z[1]) return false }
     if (g.fill) for (const [s, x] of g.fill) if (st.pool[s] + 1e-3 < x) return false
     return !(g.gp && st.gp + 1e-6 < g.gp && this.funds(st) + 1e-6 < g.gp)
   }
@@ -176,9 +182,15 @@ class Core {
   value(r) { let f = r.gp; for (let n = 0; n < r.n; n++) if (r.iq[n] > 0) f += r.iq[n] * this.sell[r.it[n]]; return f }
   tier(st, key) { const l = this.T.tiers[key]; if (l.length > 1) for (let n = l.length - 1; n > 0; n--) { const a = this.T.acts[l[n]]; if (a.reqs.every(q => q[0] !== 1 || this.has(st, q))) return a } return this.T.acts[l[0]] }
   poolStep(st, s) { const l = this.T.pct[s]; if (!this.cap[s]) return 0; const f = 100 * st.pool[s] / this.cap[s]; let n = 0; for (const p of l) if (f >= p) n++; return n }
+  /* number of the set of boosts of a state (ok: forgotten wherever cm is), and of those among them that matter for action a: short keys, without going through the list every time */
+  ownId(st) { if (st.ok) return st.ok; const R = this.T.reg, M = R.owns ||= new Map(), k = String.fromCharCode.apply(null, st.own); let n = M.get(k); if (!n) { if (M.size > 40000) M.clear(); M.set(k, n = R.ownN = (R.ownN || 0) + 1) } return st.ok = n }
+  owned(st, a) {
+    const n = this.ownId(st), Q = a.owns_ ||= new Map(); let z = Q.get(n); if (z !== undefined) return z; const I = this.T.reg.ownK ||= new Map(); let k = ''; for (const b of a.boost) { const n = st.own[b[0]]; if (n) k += n > 1 ? b[0] + 'x' + n + ',' : b[0] + ',' }
+    z = I.get(k); if (z === undefined) I.set(k, z = I.size); if (Q.size > 3000) Q.clear(); Q.set(n, z); return z      // (the number belongs to the text: several actions may have the same key)
+  }
   /* context of a block: action, variant and worn gear are fixed, owned boosts too -> table of rate records */
   ctx(st, a, ci, gear) {
-    let k = `${a.key}|${a.idx}|${ci}|`; for (const g of gear) k += g[4] ? g[0] + '*,' : g[0] + ','; k += '|'; for (const b of a.boost) { const n = st.own[b[0]]; if (n) k += n > 1 ? b[0] + 'x' + n + ',' : b[0] + ',' }
+    let k = `${a.key}|${a.idx}|${ci}|${this.owned(st, a)}|`; for (let n = 0; n < gear.length; n++) { const g = gear[n]; k += g[4] ? g[0] + '*,' : g[0] + ',' }
     let z = this.ctxs.get(k); if (!z) { if (this.ctxs.size > 60000) this.ctxs.clear(); z = { a, ci, c: a.combos ? a.combos[ci] : null, gear, own: st.own, tab: new Map() }; this.ctxs.set(k, z) } return z
   }
   at(z, st) {
@@ -209,13 +221,13 @@ class Core {
   /* a thief who is caught is hit, and what does not grow back is eaten: r.need = hitpoints per second, r.fi = the food (the meal of the block, else the largest supply; -1: none there), r.die = Hitpoints experience
      that is missing to survive a hit. The places that the gear for thieving leaves free take what protects best */
   caught(st, r, a, gear) {
-    const T = this.T, lv = this.levels(st), eq = this.worn(st), om = this.ownMods(st), pot = this.ward >= 0 ? this.wards.get(this.ward) : null, key = lv.join() + '|' + om.id + '|' + eq.join() + '|' + a.hit + '|' + gear.map(g => g[0]).join() + '|' + (pot ? pot.i : ''); let z = (this.tc ||= new Map()).get(key)
+    const T = this.T, lv = this.levels(st), eq = this.worn(st), om = this.ownMods(st), pot = this.ward >= 0 ? this.wards.get(this.ward) : null, Q = this.tl_; let z; if (Q && Q[0] === lv && Q[1] === om && Q[2] === eq && Q[3] === a.hit && Q[4] === gear && Q[5] === pot) z = Q[6]; else { const key = lv.k + '|' + om.id + '|' + eq.k + '|' + a.hit + '|' + gear.map(g => g[0]).join() + '|' + (pot ? pot.i : ''); z = (this.tc ||= new Map()).get(key)
     if (!z) {
       const m = Object.assign(Object.create(null), om.m), on = new Set(gear.map(g => g[1])), b = new Map(), M = k => m[k] || 0, by = e => (e.stats.damageReduction || 0) + e.mods.reduce((t, [k, x]) => t + (k === 'flatResistance' ? x : 0), 0); let dr = 0; const wear = e => { dr += e.stats.damageReduction || 0; addm(m, e.mods) }
       for (const n of eq) { const e = T.eq[n]; if (!e.reqs.every(([s, q]) => q <= (lv[this.cs.indexOf(s)] ?? 1))) continue; if (gear.some(g => g[0] === e.i)) { wear(e); continue } const v = by(e); if (v > 0 && /^(Helmet|Platebody|Platelegs|Shield|Boots|Gloves|Cape|Amulet|Ring)$/.test(e.slot) && !on.has(e.slot) && !(b.has(e.slot) && by(b.get(e.slot)) >= v)) b.set(e.slot, e) } for (const e of b.values()) wear(e); if (pot) addm(m, pot.mods); const pray = this.shelter.filter(q => q[0] <= lv[this.cs.indexOf(this.PRAY)]).slice(0, 2); for (const q of pray) dr += q[1]
       const H = lv[this.cs.indexOf(this.HP)], f = 1 + M('maxHitpoints') / 100, hp = Math.floor(H * NUM * f) + NUM * M('flatMaxHitpoints'), q = 1 - Math.max(0, Math.min(95, Math.floor(dr + M('flatResistance')))) / 100; let s1 = 0, s2 = 0; for (let d = 1; d <= a.hit; d++) { const x = Math.floor(d * q + 1e-9); s1 += x / a.hit; s2 += x * x / a.hit } const big = Math.floor(a.hit * q + 1e-9), fh = 1 + M('foodHealingValue') / 100
       const beat = Math.max(1000, 10000 + M('flatRegenerationInterval')) / 1000; z = { s1, s2, hp, beat, pray: pray.map(q => q[2]), sip: pot ? Math.max(1, Math.floor((pot.charges + M('flatPotionCharges')) * (1 + M('potionCharges') / 100))) / (1 - Math.min(80, M('potionChargePreservationChance')) / 100) : 0, regen: Math.max(0, Math.floor((hp / 100 + NUM * M('flatHPRegen')) * (1 + M('hitpointRegeneration') / 100))) / beat, fh, keep: 1 - Math.min(80, M('foodPreservationChance')) / 100, ch: Math.max(1, (hp - big / 2) / fh / NUM), die: big < hp ? 0 : this.X(Math.min(99, Math.ceil((big + 1 - NUM * M('flatMaxHitpoints')) / f / NUM))) }; if (this.tc.size > 20000) this.tc.clear(); this.tc.set(key, z)
-    }
+    } this.tl_ = [lv, om, eq, a.hit, gear, pot, z] }
     const d = r.hurt * z.s1, mu = d - z.regen, v = r.hurt * z.s2, y = v > 0 ? 2 * mu * z.hp / v : 0, life = y < -500 ? Infinity : Math.abs(y) < 1e-4 ? z.hp * z.hp / v : z.hp / mu - v / (2 * mu * mu) * (1 - Math.exp(-y)), n = Math.min(d, z.hp / life); r.need = n < 1e-3 ? 0 : n / z.fh * z.keep / NUM; r.ch = z.ch; r.die = z.die; r.pray = z.pray; r.fi = -1; r.eats = r.e0; r.neg = r.uses; r.iq[r.fd] = r.iq[r.wd] = 0
     if (r.need > 0) { let f = -1, b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q >= 0.5 && q * h >= b) { b = q * h; f = i } } if (this.meal >= 0 && st.items[this.meal] >= 0.5) f = this.meal; r.fi = f; if (f >= 0) { r.it[r.fd] = f; r.iq[r.fd] = -r.need / Math.min(this.foodHeal[f] * (this.tasty(st, f) ? (z.fh + 0.2) / z.fh : 1), z.ch); r.neg = r.eats } const sip = pot && r.need > 0 ? pot.on === 'PlayerHitpointRegeneration' ? 1 / z.beat : pot.on === 'FoodEaten' ? (f >= 0 ? -r.iq[r.fd] : r.need / z.ch) : 0 : 0; if (sip) { r.it[r.wd] = pot.i; r.iq[r.wd] = -sip / z.sip; r.eats = r.e1; if (f >= 0) r.neg = r.eats } }
   }
@@ -325,8 +337,13 @@ class Core {
     const y = Math.max(0, Math.min(k - 0.5, k > 1 ? 9 : (at(U, hp, 1) - 1) * (1 - k) / 2)) * r      // what the monster throws back before the first attack of the player, and because its own attacks fall between the player's
     z = [Math.min(1, at(U, hp - y, 1) / this.attacks(hp, p, mn, mh)), Math.max(0.02, 1 - (at(D, hp - y, k * r) + Math.min(y, hp - 1)) / hp)]; C.set(key, z); return z
   }
-  levels(st) { return this.cs.map(s => this.level(st.xp[s])) }
-  worn(st) { const l = this.T.eq, o = []; for (let n = 0; n < l.length; n++) if (st.items[l[n].i] >= 1 - 1e-9 && !l[n].only) o.push(n); return o }
+  /* combat levels and the pieces that are there: as long as they are the same as in the last call, the same array comes back, with its text as k. So nobody may change these arrays */
+  levels(st) { const C = this.cs, x = st.xp, o = this.lv_; if (o) { let n = 0; while (n < C.length && this.level(x[C[n]]) === o[n]) n++; if (n === C.length) return o } const l = C.map(s => this.level(x[s])); l.k = l.join(); return this.lv_ = l }
+  worn(st) {
+    const E = this.eqs_ ||= this.T.eq.map((e, n) => [n, e.i]).filter(([n]) => !this.T.eq[n].only), I = this.eqi_ ||= Int32Array.from(E, z => z[1]), it = st.items, o = this.wo_; let k = 0, n = 0; const N = I.length, L = o ? o.length : 0
+    if (o) for (; n < N; n++) if (it[I[n]] >= 1 - 1e-9) { if (k < L && o[k] === E[n][0]) k++; else break } if (o && n === N && k === L) return o
+    const l = o ? o.slice(0, k) : []; for (; n < N; n++) if (it[I[n]] >= 1 - 1e-9) l.push(E[n][0]); l.k = l.join(); return this.wo_ = l
+  }
   /* modifiers of owned upgrades, obstacles and constellations that act in combat, as one interned record {id, m} per state */
   addm(m, l) { addm(m, l) }
   ownMods(st) {
@@ -580,9 +597,9 @@ class Core {
   }
   /* mean number of turns to take hp away; mix = [chance, least, most damage] of a turn, the rest misses */
   attacksMix(hp, mix) {
-    const N = 300, u = Math.max(1, hp / N), n = Math.ceil(hp / u - 1e-9), E = new Float64Array(n + 1), S = new Float64Array(n + 2); let P = 0; for (const z of mix) P += z[0]; if (!(P > 0)) return Infinity; let g0 = 0, g1 = 0; for (const [p, a, b] of mix) { const lo = Math.max(1, Math.round(a / u)); g0 += p * (a + b); g1 += p * u * (lo + Math.max(lo, Math.round(b / u))) }
-    for (let h = 1; h <= n; h++) { let s = 1; for (const [p, a, b] of mix) { const lo = Math.max(1, Math.round(a / u)), hi = Math.max(lo, Math.round(b / u)), t = h - lo; if (t >= 1) s += p * (S[t + 1] - S[Math.max(1, h - hi)]) / (hi - lo + 1) } E[h] = s / P; S[h + 1] = S[h] + E[h] }
-    return E[n] * g1 / g0      // the grid makes hits a little larger or smaller than they are
+    const N = 300, u = Math.max(1, hp / N), n = Math.ceil(hp / u - 1e-9), S = TURNS; let P = 0; for (const z of mix) P += z[0]; if (!(P > 0)) return Infinity; let g0 = 0, g1 = 0, m = 0, e = 0; for (const [p, a, b] of mix) { const lo = Math.max(1, Math.round(a / u)), hi = Math.max(lo, Math.round(b / u)); g0 += p * (a + b); g1 += p * u * (lo + hi); HITP[m] = p; HITL[m] = lo; HITH[m++] = hi }
+    for (let h = 1; h <= n; h++) { let s = 1; for (let k = 0; k < m; k++) { const t = h - HITL[k]; if (t >= 1) { const y = h - HITH[k]; s += HITP[k] * (S[t + 1] - S[y > 1 ? y : 1]) / (HITH[k] - HITL[k] + 1) } } e = s / P; S[h + 1] = S[h] + e }
+    return e * g1 / g0      // the grid makes hits a little larger or smaller than they are
   }
   /* Hitpoints healed by food per second: n attacks per second hit with chance p for 0 to M, d damage per second in all, r is healed in between and lost while the hitpoints are full.
      The mod eats up to full hitpoints when a hit would kill. Exact for a random walk with a floor, t = the exponent that keeps exp(-t * missing hitpoints) constant on average */
@@ -743,7 +760,7 @@ class Core {
   stock(st, s, any) { return s.runes.every(r => any ? any(r[0]) : st.items[r[0]] > 1e-9) }
   spellOf(st, n, any) { const T = this.T, s = T.spells[n], z = T.spells[n + 1]; return this.stock(st, s, any) ? s : z && z.id === s.id + '~' && this.stock(st, z, any) ? z : null }
   /* rate record of a fight at st, or a string saying what is missing. free: food, runes and ammunition are at hand (for estimates), free.open: also what the variant requires. c = variant */
-  fight(st, a, lvA = this.levels(st), eq = this.worn(st), ek = eq.join(','), free = null, c = 0, force = null) {      // force: [paid rolls for a task, longer]
+  fight(st, a, lvA = this.levels(st), eq = this.worn(st), ek = eq.k ?? eq.join(), free = null, c = 0, force = null) {      // force: [paid rolls for a task, longer]
     if (a.tasks !== undefined) return this.tasks(st, a, lvA, eq, ek, free, c); if (a.event) return this.round(st, a, lvA, eq, ek, free, c)
     if (this.T.mon[a.mon].stray && !this.vars[c].task) c = this.vars[c].t2 ??= this.vary(this.vars[c], { task: 1, acc: 0 })      // only a slayer task brings it
     const T = this.T, at = T.styles[a.style].at, v = this.vars[c], eq0 = eq; let sp = null, food = -1, bone = -1
@@ -777,7 +794,7 @@ class Core {
       if (v.casts[0] && v.casts[0].item >= 0 && !worn.some(e => e.i === v.casts[0].item)) { why ||= 'no'; continue }
       const ws = arms(worn); ml[0] = wm; const f = D ? this.delve(a, lvA, stats, sp, ml.slice(), v, ws) : this.duel(a, lvA, stats, sp, ml.slice(), v, ws, others); if (f && (!top || f.dmg * f.kps > top[0].dmg * top[0].kps)) top = [f, worn, am]
     }
-    if (!top) return swap ? why || 'no' : why || (tank > 2 ? 'no' : tank ? this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, rich, swap, tank + 1) : typeof this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, rich, swap, 3) === 'string' ? 'no' : this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, rich, swap, 1)); const [f, worn, am, outs] = top
+    if (!top) { if (swap || why || tank > 2) return why || 'no'; if (tank) return this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, rich, swap, tank + 1); const z = this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, rich, swap, 3); return z === 'food' ? z : typeof z === 'string' ? 'no' : this.fight_(a, lvA, eq, ek, sp, at, food, free, om, v, bone, others, rich, swap, 1) } const [f, worn, am, outs] = top      // food: it can be won, only there is nothing to eat
     if (f.need > 1e-12 && food < 0 && !free) return 'food'
     const it = new Map(f.items), eat = f.need > 1e-12, use = (i, q) => it.set(i, (it.get(i) || 0) - q), add = (i, q) => { if (q > 0) it.set(i, (it.get(i) || 0) + q) }
     if (v.wear.includes(this.neck)) for (const [i, h] of T.bonepts) { const q = it.get(i); if (q > 0 && i !== T.pp) { it.delete(i); add(T.pp, 2 * q * h) } }      // bones are buried at once, for twice the points
@@ -812,4 +829,4 @@ const IGN = { stun: 'StunLike', slow: 'Slow', frost: 'Frostburn', dotCurrentHP: 
 require('./skills.js')(Core); require('./arms.js')(Core)
 const MODEL = 16.6                                  // 16: blocks for money use up only what was gathered for them or made by them, never what was there before. 15: a cushion of ten slots in the bank. 14: an amulet for six things in the bank, a monster that only comes as a slayer task (one more in its tier), what Township sells, cheaper obstacles without a limit, auroras with a melee weapon. 13: every modifier of the game's data on every action (js/scopes.js), exact rates of all skills (js/skills.js), pets, rare finds, discounts and slayer coins for obstacles, what actions ask for besides levels; 12: upgrades for 50'000'000 GP behind the dungeons of the gods, better ammunition only in lots; 11: two trees at once, +150 % base experience for runes, bonfires, potions for agility, runes and bonfires, equipment for agility; 10: only what no goal can use is sold, money comes from blocks for money; 9.8: weapons with a combo get faster and less exact with every stack; 9.6: monsters that heal every few turns, shields, stuns start an attack over, items an area asks for take a slot; 9.4: food heals no more than what is missing; 9.2: strongholds, stacks of Ahrenia; 9: Slayer Crossbow, Stormsnap, familiar pairs with resistance; 8: familiars, auroras and curses in fights; 7: tablets are used up by their own and by their synergy's event; 6: Into the Mist, monsters that heal, combos; 4: slayer tasks, coins, upgrades, dungeons; 5: marks, armour for hard fights; rises when plans of an older model are no longer comparable (2: fights with all bonuses, prayers, potions; 3: special attacks of monsters and weapons)
 const modelOf = g => g.mxp.length ? MODEL + 0.1 : MODEL      // of a goal; +0.1: the pool is spent on masteries in an order that no longer changes with the search
-module.exports = { link, SUMXP, MODEL, modelOf, Core, Short, NUM, BIG }
+module.exports = { link, SUMXP, MODEL, modelOf, Core, Short, NUM, BIG, dbls, twin }
