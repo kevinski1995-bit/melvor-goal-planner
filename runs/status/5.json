@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:43",
+ "time": "2026-12-23T23:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 3.6,
+ "load": 4.7,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "23:20:51 all99      1612.21 -> 1612.21 h, 74 s | 79.17 to 520.49 h: 1612.21 -> 1612.21 h, free 405.39, program 405.18, 0 of 0 exchanges",
   "23:23:52 all99m_over 6045.97 -> 6045.46 h, 181 s | 2549.92 to 3619.89 h: 6045.97 -> 6045.97 h, free 853.58, program 851.86, 0 of 0 exchanges",
   "23:27:42 summ99m    2640.90 -> 2640.90 h, 229 s | 758.06 to 1458.16 h: 2640.90 -> 2640.90 h, free 676.07, program 541.21, 0 of 7 exchanges",
   "23:30:10 all90      940.13 -> 940.13 h, 147 s | 370.77 to 609.32 h: 940.13 -> 940.13 h, free 161.69, program 162.40, 0 of 0 exchanges",
   "23:35:43 all99      1612.09 -> 1611.07 h, 333 s | 873.31 to 1085.87 h: 1612.09 -> 1612.09 h, free 175.79, program 169.08, 0 of 7 exchanges",
-  "23:36:04 agi99      244.44 -> 244.44 h, 21 s | 22.60 to 82.60 h: 244.44 -> 244.44 h, free 26.08, program 26.03, 0 of 0 exchanges"
+  "23:36:04 agi99      244.44 -> 244.44 h, 21 s | 22.60 to 82.60 h: 244.44 -> 244.44 h, free 26.08, program 26.03, 0 of 0 exchanges",
+  "23:44:13 all99m_over 6037.71 -> 6033.05 h, 489 s | 2515.75 to 5410.46 h: 6037.71 -> 6037.71 h, free 2625.56, program 2578.66, 0 of 3 exchanges"
  ],
  "plans": [
-  "23:41:59 thiev70    29.108 -> 29.108 h 85 blocks 1514 near 32.5",
-  "23:42:14 all99      1612.211 -> 1606.403 h 1251 blocks 293 | stretch 5.33/87 invest 0.24/152 hoist 0.23/151 trim 0.02/10 looks 0.00/78 later 0.00/76 guards 0.00/56 kitchen 0.00/28 forgo 0.00/33 coins 0.00/141",
-  "23:43:08 thiev80    54.561 -> 54.512 h 144 blocks 1157 fish70@0.7 54.6"
+  "23:45:50 thiev90    117.071 -> 117.011 h 189 blocks 2678 | stretch 0.06/87 hoist 0.00/8 coins 0.00/0 guards 0.00/2 looks 0.00/2 trim 0.00/0 kitchen 0.00/1 later 0.00/6 invest 0.00/33 forgo 0.00/1",
+  "23:46:28 wc10       0.092 -> 0.092 h 3 blocks 64786 near 0.1",
+  "23:46:55 wc30       0.838 -> 0.838 h 9 blocks 10044"
  ]
 }
