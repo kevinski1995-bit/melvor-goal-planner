@@ -19,11 +19,12 @@ export async function setup(ctx) {
   /* the game keeps characterStorage only for mods installed from mod.io, so the goals are in localStorage as well (local test of the ZIP) */
   const save = () => {
     try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e) }
-    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, gath: S.gath, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
+    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ v: VERSION, goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, gath: S.gath, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
   }
   const load = () => {
     let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.packs = d && d.packs || {}; S.mark = d && d.mark || null; S.better = d && d.better || 0; S.prefs = d && d.prefs || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
-    if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.plan = d.plan; if (S.plan) G.setWant(S.plan.masteries); S.done = d.done || 0; S.auto = !!d.auto } return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
+    if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.auto = !!d.auto; if (d.v !== VERSION) return true; S.plan = d.plan; if (S.plan) G.setWant(S.plan.masteries); S.done = d.done || 0 }      // a plan of another version is made anew
+    return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
   }
 
   /* ---- background thread */
@@ -61,7 +62,7 @@ export async function setup(ctx) {
     if (m.type === 'plan') {
       if (!S.first) S.first = m.seconds; const left = S.plan && S.plan.seconds - (S.plan.blocks[S.plan.ptr] ? S.plan.blocks[S.plan.ptr].t : 0); if (!S.plan || !S.better || m.stage !== 'first' && m.seconds < (S.plan.id === m.id ? S.plan.seconds : left) * 0.9995) S.better = Date.now()      // when the last better plan was found
       const same = S.plan && S.plan.id === m.id, cur = S.plan && S.plan.blocks[S.plan.ptr], old = S.plan
-      G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
+      G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, rough: m.rough, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
       S.info = { ...S.info, stage: m.stage, elapsed: m.elapsed, on: 0 }; if (m.stage === 'done') S.state = 'ready'
       const b0 = m.blocks[0]; if (b0) { S.plan.base = G.baseline(b0); if (b0.skill && S.from) S.plan.base.xp = S.from[b0.skill] ?? S.plan.base.xp } advance(false)
       // the block that is running stays: a slightly better plan with another block (below 2 %) waits until it is finished and is then compared again
