@@ -36,11 +36,14 @@ const extend = (T, D) => {
   T.agipot = pot('Performance_Enhancing').map(p => ({ name: p.n, reqs: [], tabs: [], mods: p.d.modifiers.skillInterval.filter(z => z.skillID === 'melvorD:Agility').map(z => ['skillInterval', z.value]), use: [], cons: [], pot: [p.i, p.ch] }))
   const ALL = new Set(['skillXP', 'nonCombatSkillXP', 'masteryXP', 'skillInterval']), seen = new Map(); for (const a of T.acts) for (const q of a.gear || []) if (!seen.has(q[0])) seen.set(q[0], q)
   T.agigear = []; for (const [i, q] of seen) { const m = item.get(T.items[i])?.modifiers || {}, l = []; for (const [k, v] of Object.entries(m)) if (ALL.has(k)) for (const z of Array.isArray(v) ? v : [v]) { if (typeof z === 'number') l.push([k, z]); else if (!z.skillID && !z.actionID || z.skillID === 'melvorD:Agility') l.push([k, z.value]) } if (l.some(z => z[0] === 'skillInterval' ? z[1] < 0 : z[1] > 0)) T.agigear.push([i, q[1], l, q[3]]) }
-  T.ext = 1; return second(T, D)
+  T.ext = 1; return singles(second(T, D))
 }
+/* level 99 of every single skill (the tables of the export end at 90, except for Slayer and Prayer), and with all its masteries */
+const singles = T => { for (const [g, z] of Object.entries(T.goals)) { const m = /^([a-z]+)90$/.exec(g); if (m && m[1] !== 'all') T.goals[m[1] + '99'] ||= { ...z, label: z.label.replace(/ 90$/, ' 99'), xp: [[z.xp[0][0], 13034431]] } }
+  for (const [g, z] of Object.entries(T.goals)) { const m = /^([a-z]+)99$/.exec(g), l = m && m[1] !== 'all' ? T.goals.all99m.mxp.filter(([q]) => T.mskill[q] === z.xp[0][0]) : []; if (l.length) T.goals[g + 'm'] ||= { ...z, label: z.label + ' + Masteries', mxp: l } } return T }
 /* what two trees share is not stored twice */
 const link = T => { if (!T.ext || T.linked) return T; for (const a of T.acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'side', 'fams', 'gear', 'combos', 'sets']) if (x[k]) a[k] = x[k]; a.two = [x, y] } Object.defineProperty(T, 'linked', { value: true, enumerable: false }); return T }
-module.exports = { extend, link, data }
+module.exports = { extend, link, data, singles }
 if (require.main === module) {
   const T = JSON.parse(fs.readFileSync(FILE)), n = T.acts.length; extend(T, data(process.argv[2])); console.log(T.acts.length - n, 'pairs of trees,', T.acts.filter(a => a.rune).length, 'runes,', T.bonfire.length, 'bonfires,', T.agipot.map(p => p.name + ' ' + JSON.stringify(p.mods)).join(' '), '| agility gear', T.agigear.map(q => T.items[q[0]].split(':')[1] + ' ' + q[1] + ' ' + q[2].map(z => z.join(' ')).join(',')).join('; '))
   const s = JSON.stringify(T); fs.writeFileSync(FILE + '.tmp', s); fs.renameSync(FILE + '.tmp', FILE); fs.writeFileSync(FILE + '.gz', require('zlib').gzipSync(s, { level: 9 })); console.log((s.length / 1e6).toFixed(1), 'MB')

@@ -20,6 +20,11 @@ const trade = (P, p, opt) => {
     }
   } finally { for (const f of fs.readdirSync(path.dirname(file))) if (f.startsWith(path.basename(file) + '.')) try { fs.unlinkSync(path.join(path.dirname(file), f)) } catch { } } return { p: b, stat }
 }
+/* where a stretch of len seconds starts: at random, rather where many hours may be exchanged at all (the best of three) */
+const place = (P, p, len) => {
+  const { isFixed } = require('./flow.js'), R = P.rng, N = p.genes.length, sum = new Float64Array(N + 1), at = t => { const k = p.snap.findIndex(z => z[0] >= t); return k < 0 ? N : k }; for (let k = 0; k < N; k++) sum[k + 1] = sum[k] + (isFixed(P, p.genes[k]) ? 0 : p.snap[k + 1][0] - p.snap[k][0])
+  let b = 0, w = -1; for (let z = 0; z < 3; z++) { const s = Math.max(0, R.next() * (p.T - 0.7 * len) - 0.15 * len), f = sum[at(s + len)] - sum[at(s)]; if (f > w) { w = f; b = s } } return b
+}
 module.exports = { trade }
 
 if (require.main === module) {
@@ -34,8 +39,8 @@ if (require.main === module) {
     }
   }
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), { share, shelves } = require('./spread.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), P = new Search(T, T.goals[g], (+b || 1)), R = P.rng, log = +(process.env.LOG || 1), src = process.env.PLAN || path.join(D, g + '.json'), d = JSON.parse(fs.readFileSync(src)), MODEL = modelOf(T.goals[g]); if (d.model !== MODEL) { console.log('stored under other rules'); process.exit(0) }
-  let p = P.plan(d.genes.map(x => C.from(x))); P.start_ = P.root(); if (!P.repair(p, Infinity, 0, 60)) { console.log('does not play'); process.exit(1) } p = shelves(P, P.strip(p)); const T0 = p.T, H = 3600, len = Math.min(p.T, Math.max(60 * H, p.T * (0.12 + 0.2 * R.next()))), s = process.env.FROM !== undefined ? +process.env.FROM * H : Math.max(0, R.next() * (p.T - 0.7 * len) - 0.15 * len), e = process.env.TO ? +process.env.TO * H : process.env.FROM !== undefined ? Infinity : s + len
-  const out = process.env.OUT, save = q => { if (out) fs.writeFileSync(out, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), by: 'js', model: MODEL, time: new Date().toISOString() })); else P.publish(q) }; if (!out) { share(P, C, g, D, MODEL); if (p.T < d.seconds - 1) P.publish(p) }
-  const r = trade(P, p, { from: s, to: e, phases: +(process.env.PHASES || 4), tries: +(process.env.TRIES || 14), end: Date.now() + (+a || 420) * 1000, care: +(process.env.CARE || 0.2), least: +(process.env.LEAST || 0.15), log, found: save })
+  let p = P.plan(d.genes.map(x => C.from(x))); P.start_ = P.root(); if (!P.repair(p, Infinity, 0, 60)) { console.log('does not play'); process.exit(1) } p = shelves(P, P.strip(p)); const T0 = p.T, H = 3600, wide = p.T > 1e6 && R.next() < 0.2, len = Math.min(p.T, Math.max(60 * H, p.T * (wide ? 0.4 + 0.3 * R.next() : 0.12 + 0.2 * R.next()))), s = process.env.FROM !== undefined ? +process.env.FROM * H : place(P, p, len), e = process.env.TO ? +process.env.TO * H : process.env.FROM !== undefined ? Infinity : s + len
+  const out = process.env.OUT, save = q => { if (out) fs.writeFileSync(out, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), way: C.way(P, q), by: 'js', model: MODEL, time: new Date().toISOString() })); else P.publish(q) }; if (!out) { share(P, C, g, D, MODEL); if (p.T < d.seconds - 1) P.publish(p) }
+  const r = trade(P, p, { from: s, to: e, phases: +(process.env.PHASES || (wide ? 6 : 4)), tries: +(process.env.TRIES || 14), end: Date.now() + (+a || 420) * 1000, care: +(process.env.CARE || R.of([0.2, 0.2, 0.1, 0.05])), least: +(process.env.LEAST || R.of([0.15, 0.15, 0.08, 0.04])), log, found: save })
   console.log(`${hrs(s)} to ${hrs(Math.min(e, T0))} h: ${hrs(T0)} -> ${hrs(r.p.T)} h, free ${hrs(r.stat.free)}, program ${hrs(r.stat.lp)}, ${r.stat.ok} of ${r.stat.tried} exchanges`)
 }
