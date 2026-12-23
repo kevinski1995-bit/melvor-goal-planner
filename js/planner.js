@@ -384,7 +384,7 @@ class Planner extends Core {
   fightsOf(S, a, kind = '') {      // kind: only the variants that wear a certain piece (extraVars)
     let l = S.acts.get(kind + a.idx); if (l) return l; S.acts.set(kind + a.idx, l = []); const st = S.st; if (!a.reqs.every(q => this.has(st, q))) return l
     const tier = this.tierOf(this.T.mon[a.mon]), at = this.T.styles[a.style].at, kit = S.kits[at] ||= this.kits(st, S.lvA, S.eq, at)
-    const X = kind === 'coins' ? [] : (S.extra ||= {})[kind + at] ??= this.extraVars(st, at, kind), L = kind && kind !== 'coins' ? [] : kit.flatMap(k => [...this.pairs(st, at), ...(at === 'melee' ? S.money ??= this.money(st) : [])].map(c => [k, c])); if (X.length) { const k = [S.eq, S.ek ||= S.eq.join(','), []]; for (const c of X) L.push([k, c]) }
+    const X = kind === 'coins' ? [] : (S.extra ||= {})[kind + at] ??= this.extraVars(st, at, kind), L = kind && kind !== 'coins' ? [] : kit.flatMap(k => [...this.pairs(st, at), ...(at === 'melee' ? S.money ??= this.money(st) : [])].map(c => [k, c])); for (const c of X) L.push([[S.eq, S.ek ||= S.eq.join(','), this.vars[c].reqs.filter(q => !this.has(st, q))], c])
     const lam = this.cf < 0.1 ? 1 : this.cf > 0.7 ? 2 : 0; for (const [[e2, ek2, rq], c9] of L) { const c0 = lam ? this.vary(this.vars[c9], { lam }) : c9; for (const c of tier > 0 && this.level(st.xp[this.SLAY]) >= this.T.slay[tier].level ? [c0, this.onTask(c0)] : kind === 'coins' ? [this.vary(this.vars[c0], { acc: -1 })] : [c0]) {
       const r = this.fight(st, a, S.lvA, e2, ek2, this.finite, c); if (typeof r === 'string') continue
       let w = 1 + (r.need ? r.need * this.cf : 0) + r.pp * this.cb, f = r.gp; for (const n of r.neg) w += -r.iq[n] * Math.min(this.ci[r.it[n]], this.mat[r.it[n]] ? this.mat[r.it[n]] * this.cg : BIG); if (w > 1e15) continue
@@ -473,7 +473,7 @@ class Planner extends Core {
   pickLong(c) { const T0 = this.temp, m = Math.min(...c.map(z => z[0])); if (m > 7200) this.temp *= Math.min(6, 1 + Math.log2(m / 7200)); const r = this.pick(c); this.temp = T0; return r }
   /* seconds to get n of item i with what is there now */
   now(st, i, n) { let t = this.shop.has(i) ? this.recipe(st, i) * n : BIG; for (const z of this.src(st, 'item', i)) t = Math.min(t, z[1] * n + this.ulock(st, z[2])); return t }
-  do(z, u, x) { const g = Array.isArray(z) ? { k: 'do', a: z[0].key, c: z[3] || 0, u, p: 1 } : { k: 'do', a: z.key, c: 0, u, p: 1 }; if (x && x.h) g.h = 1; return g }   // z: action or source [action, cost, requirements, variant]
+  do(z, u, x) { const g = Array.isArray(z) ? { k: 'do', a: z[0].key, c: z[3] || 0, u, p: 1 } : { k: 'do', a: z.key, c: 0, u, p: 1 }; if (x && x.h) g.h = 1; const S = this.T.signet; if (S && u[0] === 'have' && u[1] === S[2] && this.act(g.a).kind === 'combat' && !this.vars[g.c].wear.includes(S[0])) g.c = this.vary(this.vars[g.c], { wear: [...this.vars[g.c].wear, S[0]] }); return g }   // z: action or source [action, cost, requirements, variant]
   trainer(st, s, x) {
     let x0 = st.xp[s]; const out = []; if (s === this.AGI) return this.train_agi(st, x); const s2 = this.copy(st), lv = new Set([x]); for (const [, , rq] of this.src_.xp.get(s) || []) for (const q of rq) if (q[0] === 0 && q[1] === s && q[2] > x0 && q[2] < x) lv.add(q[2])
     if (this.cs.includes(s)) { const L = this.level(x0); for (let l = L - L % 10 + 10; l < 99; l += 10) if (this.X(l) > x0 && this.X(l) < x) lv.add(this.X(l)) }
@@ -553,5 +553,14 @@ class Planner extends Core {
   /* true for an obstacle that is replaced before it has stood for a second */
   passing(p, k) { const n = this.obstSlot[p.genes[k].g]; if (!(n >= 0)) return false; for (let i = k + 1; i < p.genes.length && p.snap[i + 1] && p.snap[i + 1][0] - p.snap[k][0] < 1; i++) { const x = p.genes[i]; if (x.k === 'buy' && this.obstSlot[x.g] === n) return true } return false }
   clean(p) { const o = []; p.genes.forEach((x, k) => { if (x.k === 'buy' && this.passing(p, k)) return; if (x.k === 'cut') { if (o.length && o[o.length - 1].k !== 'cut') o.push(x); return } if (!p.n[k] && !p.logs[k].length) return; const y = o[o.length - 1]; if (y && x.k === 'do' && y.k === 'do' && y.a === x.a && y.c === x.c && x.u[0] !== 'sec' && y.u[0] !== 'sec') { o[o.length - 1] = x; return } o.push(x) }); return o }
+  /* leaves out the longest blocks one by one where the plan gets shorter without them: after a change of the rules, blocks that used to be reached on the side can come to life and cost far more than they are worth */
+  leaner(p, secs = 30, n = 25) {
+    const end = Date.now() + secs * 1000, no = new Set(), g0 = this.clean(p); if (g0.length < p.genes.length) { const q = this.plan(g0); if (this.repair(q, p.T + 1, 0, 40) && q.T <= p.T + 1) p = q }
+    for (let on = true; on && Date.now() < end;) {
+      on = false; const last = p.snap[p.genes.length][1].items, idle = (g, k) => g.u[0] === 'have' && last[g.u[1]] >= 0.5 * (p.snap[k + 1][1].items[g.u[1]] - p.snap[k][1].items[g.u[1]]) ? 1 : 0      // gathered for nothing
+      const l = p.genes.map((g, k) => [p.snap[k + 1][0] - p.snap[k][0], k, g]).filter(z => z[2].k === 'do' && z[0] > 0.0005 * p.T).map(z => [...z, idle(z[2], z[1])]).filter(z => z[3] || !no.has(z[2])).sort((x, y) => y[3] - x[3] || y[0] - x[0]).slice(0, n)
+      for (const [, k, g] of l) { if (Date.now() > end) break; if (no.has(g) && no.has(p)) continue; const q = this.clone(p); q.genes.splice(k, 1); if (this.repair(q, p.T - 1, k, 40) && q.T < p.T - 1) { p = q; on = true; break } no.add(g) }
+    } return p
+  }
 }
 module.exports = { Planner, Rng, BLOCK_S }
