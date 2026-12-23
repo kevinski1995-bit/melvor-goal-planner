@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:27",
+ "time": "2026-12-23T19:32",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 7,
+ "load": 4.8,
+ "free": 5,
  "lp": true,
  "trade": [
-  "19:04:45 all99m_over 6439.20 -> 6404.03 h, 504 s | 3714.35 to 4971.60 h: 6438.71 -> 6434.60 h, free 1263.49, program 1233.34, 2 of 7 exchanges",
-  "19:09:35 dung_StrongholdOfTheGods 1133.57 -> 1133.27 h, 290 s | 36.54 to 297.63 h: 1133.57 -> 1133.27 h, free 181.48, program 177.19, 1 of 12 exchanges",
-  "19:11:53 all80      580.46 -> 580.45 h, 137 s | 250.64 to 388.18 h: 580.45 -> 580.45 h, free 88.10, program 88.15, 0 of 0 exchanges",
   "19:15:35 all99      1764.18 -> 1764.18 h, 200 s | 198.77 to 726.75 h: 1764.18 -> 1764.18 h, free 504.70, program 490.14, 0 of 7 exchanges",
   "19:16:29 thiev99m   610.37 -> 609.92 h, 53 s | 0.00 to 194.86 h: 609.92 -> 609.92 h, free 256.01, program 244.74, 0 of 7 exchanges",
-  "19:26:59 all99      1757.56 -> 1754.29 h, 260 s | 515.23 to 926.66 h: 1757.56 -> 1754.29 h, free 391.61, program 366.77, 4 of 14 exchanges"
+  "19:26:59 all99      1757.56 -> 1754.29 h, 260 s | 515.23 to 926.66 h: 1757.56 -> 1754.29 h, free 391.61, program 366.77, 4 of 14 exchanges",
+  "19:27:57 thiev99m   590.62 -> 590.62 h, 57 s | 370.31 to 533.93 h: 590.62 -> 590.62 h, free 169.11, program 157.54, 0 of 7 exchanges",
+  "19:30:07 all99m_over 6279.82 -> 6279.77 h, 130 s | 0.00 to 1707.05 h: 6279.77 -> 6279.77 h, free 1639.72, program 1943.09, 0 of 0 exchanges",
+  "19:31:32 all90      968.66 -> 968.61 h, 84 s | 0.00 to 278.42 h: 968.66 -> 968.66 h, free 235.36, program 234.76, 0 of 0 exchanges"
  ],
  "plans": [
-  "19:26:10 craft60    10.504 -> 10.504 h 20 blocks 588",
   "19:26:30 craft70    14.818 -> 14.818 h 38 blocks 517",
-  "19:26:57 craft80    28.288 -> 28.287 h 35 blocks 555"
+  "19:26:57 craft80    28.288 -> 28.287 h 35 blocks 555",
+  "19:29:34 craft90    55.607 -> 55.605 h 43 blocks 2770 thiev50@9.8 57.3 | anneal 0.00/91 kitchen 0.00/0 forgo 0.00/1 later 0.00/2 trim 0.00/0 coins 0.00/0 invest 0.00/37 guards 0.00/3 looks 0.00/0 hoist 0.00/1"
  ]
 }
