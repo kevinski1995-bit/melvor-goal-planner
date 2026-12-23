@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T18:53",
+ "time": "2026-12-23T19:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 7.9,
+ "load": 5.1,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "18:30:34 agi99      254.24 -> 254.24 h, 2 s | 108.73 to 168.73 h: 254.24 -> 254.24 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "18:34:27 all80      583.34 -> 582.90 h, 232 s | 495.06 to 583.33 h: 583.33 -> 582.90 h, free 58.45, program 58.08, 7 of 14 exchanges",
-  "18:42:17 all99m     7179.25 -> 7177.54 h, 470 s | 2962.92 to 7179.25 h: 7179.25 -> 7179.25 h, free 3409.88, program 9106813.23, 0 of 0 exchanges",
-  "18:42:29 fish99m_over 459.92 -> 459.92 h, 12 s | 174.59 to 245.26 h: 459.92 -> 459.92 h, free 77.66, program 77.66, 0 of 0 exchanges",
   "18:44:48 all70      284.06 -> 284.06 h, 138 s | 162.80 to 238.44 h: 284.06 -> 284.06 h, free 42.18, program 42.28, 0 of 0 exchanges",
-  "18:52:41 all99m_over 6467.10 -> 6459.21 h, 473 s | 0.00 to 894.19 h: 6467.09 -> 6466.02 h, free 855.47, program 842.24, 2 of 14 exchanges"
+  "18:52:41 all99m_over 6467.10 -> 6459.21 h, 473 s | 0.00 to 894.19 h: 6467.09 -> 6466.02 h, free 855.47, program 842.24, 2 of 14 exchanges",
+  "18:54:43 smith99m_over 906.39 -> 898.83 h, 121 s | 464.49 to 685.44 h: 906.39 -> 898.83 h, free 271.02, program 251.80, 10 of 14 exchanges",
+  "18:58:46 all99m     7131.88 -> 7131.53 h, 242 s | 2998.63 to 4469.26 h: 7131.88 -> 7131.88 h, free 1282.09, program 18819.78, 0 of 0 exchanges",
+  "19:00:57 all99      1779.60 -> 1779.60 h, 131 s | 205.92 to 553.35 h: 1779.60 -> 1779.60 h, free 335.38, program 335.24, 0 of 0 exchanges",
+  "19:02:26 def90      137.49 -> 137.49 h, 88 s | 0.00 to 60.00 h: 137.49 -> 137.49 h, free 8.93, program 8.78, 0 of 7 exchanges"
  ],
  "plans": [
-  "17:26:20 round 0: 17 goals, 300 s each",
   "18:03:37 round 0: 17 goals, 300 s each",
-  "18:35:49 all70      290.471 -> 284.059 h 547 blocks 2715"
+  "18:35:49 all70      290.471 -> 284.059 h 547 blocks 2715",
+  "18:57:05 all99      1793.578 -> 1779.602 h 1391 blocks 799"
  ]
 }
