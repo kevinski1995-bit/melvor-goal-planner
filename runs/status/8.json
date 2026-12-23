@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:05",
+ "time": "2026-12-23T22:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 3.8,
+ "load": 4.7,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "21:52:41 all99m_over 6100.24 -> 6090.88 h, 523 s | 641.45 to 1762.87 h: 6099.70 -> 6099.70 h, free 999.76, program 985.22, 0 of 6 exchanges",
-  "21:53:55 all70      275.86 -> 275.86 h, 73 s | 93.55 to 153.55 h: 275.86 -> 275.86 h, free 52.58, program 52.58, 0 of 0 exchanges",
   "21:54:10 mine99m_over 457.30 -> 457.30 h, 15 s | 64.59 to 163.69 h: 457.30 -> 457.30 h, free 113.10, program 113.10, 0 of 0 exchanges",
   "22:02:01 all99      1625.44 -> 1625.40 h, 470 s | 167.86 to 889.91 h: 1625.44 -> 1625.44 h, free 650.72, program 636.99, 0 of 5 exchanges",
   "22:03:56 all60      142.37 -> 142.37 h, 114 s | 14.75 to 74.75 h: 142.37 -> 142.37 h, free 46.00, program 45.74, 0 of 7 exchanges",
-  "22:03:59 slay90     237.14 -> 237.14 h, 3 s | 145.57 to 205.57 h: 237.14 -> 237.14 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "22:03:59 slay90     237.14 -> 237.14 h, 3 s | 145.57 to 205.57 h: 237.14 -> 237.14 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "22:09:03 all99      1625.40 -> 1625.40 h, 303 s | 717.27 to 1012.55 h: 1625.40 -> 1625.40 h, free 251.13, program 249.59, 0 of 7 exchanges",
+  "22:10:19 all90      947.24 -> 947.24 h, 75 s | 37.59 to 311.35 h: 947.24 -> 947.24 h, free 221.03, program 220.93, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:01:30 att60      17.156 -> 17.156 h 64 blocks 166",
   "22:02:37 att70      30.262 -> 30.260 h 111 blocks 91 dung_StrongholdOfMagic@0.0 30.3",
-  "22:05:17 att80      60.301 -> 60.296 h 129 blocks 425 | stretch 0.01/92 coins 0.00/0 hoist 0.00/8 looks 0.00/10 kitchen 0.00/2 later 0.00/0 guards 0.00/0 invest 0.00/18 forgo 0.00/9 trim 0.00/1"
+  "22:05:17 att80      60.301 -> 60.296 h 129 blocks 425 | stretch 0.01/92 coins 0.00/0 hoist 0.00/8 looks 0.00/10 kitchen 0.00/2 later 0.00/0 guards 0.00/0 invest 0.00/18 forgo 0.00/9 trim 0.00/1",
+  "22:07:53 att90      113.248 -> 113.212 h 141 blocks 375 near 121.8 | stretch 0.04/89 looks 0.00/2 hoist 0.00/16 forgo 0.00/8 kitchen 0.00/0 later 0.00/0 coins 0.00/2 trim 0.00/4 invest 0.00/15 guards 0.00/0"
  ]
 }
