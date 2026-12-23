@@ -16,8 +16,8 @@ const isFixed = (P, x) => x.k === 'buy' || x.k === 'item' || x.k === 'do' && (x.
 const middle = (P, p, a, b) => { const t = (p.snap[a][0] + p.snap[b][0]) / 2; let k = a; while (k < b && p.snap[k + 1][0] <= t) k++; return p.snap[k][1] }
 
 /* obstacles of a state, and a state with other ones */
-const courseOf = (P, st) => P.T.boosts.map((b, n) => n).filter(n => st.own[n] && P.T.boosts[n].kind === 'agility')
-const setCourse = (P, st, l) => { P.T.boosts.forEach((b, n) => { if (b.kind === 'agility') st.own[n] = 0 }); for (const n of l) st.own[n] = 1; st.cm = undefined; return st }
+const courseOf = (P, st) => P.T.boosts.map((b, n) => n).filter(n => st.bt[n] & 128)
+const setCourse = (P, st, l) => { for (let n = 0; n < P.nB; n++) st.bt[n] &= 127; for (const n of l) st.bt[n] |= 128; P.relink(st); P.sync(st); return st }
 /* value of a second of a column by the prices of its phase, with the state st */
 const worthOf = (P, u, st, price) => {
   const T = P.T, a0 = P.act(u.what), m = a0.two ? -1 : a0.m, x0 = m >= 0 ? st.mxp[m] : 0; if (m >= 0) st.mxp[m] = u.kind === KIND.D ? (SEG[u.j] + SEG[u.j + 1]) / 2 * X99 : u.j ? X99 + 1 : x0
@@ -29,7 +29,7 @@ const worthOf = (P, u, st, price) => {
 /* the obstacles with which the work l of a phase is worth most, slot by slot; cost(n) = what it costs to build one. st: state of the phase */
 const bestCourse = (P, st0, l, price, cost = () => 0, log = 0) => {
   const T = P.T, st = P.copy(st0), slots = Object.values(T.obst).filter(z => z && z.length), sum = () => { let v = 0; for (const u of l) v += u.s * worthOf(P, u, st, price); return v }, had = new Set(courseOf(P, st0)); let now = sum(), first = now
-  for (let n = 0, more = true; more && n < 4; n++) { more = false; for (const z of slots) { const old = z.find(o => st.own[o]); let b = old, v = now - (old === undefined || had.has(old) ? 0 : cost(old)); for (const o of z) if (o !== old && T.boosts[o].ok && T.boosts[o].reqs.every(q => P.has(st, q))) { if (old !== undefined) st.own[old] = 0; st.own[o] = 1; st.cm = undefined; const w = sum() - (had.has(o) ? 0 : cost(o)); if (w > v + 1) { v = w; b = o } st.own[o] = 0; if (old !== undefined) st.own[old] = 1; st.cm = undefined } if (b !== old) { if (old !== undefined) st.own[old] = 0; st.own[b] = 1; st.cm = undefined; now = sum(); more = true; if (log) console.log('   slot', slots.indexOf(z), old === undefined ? '-' : T.boosts[old].key.slice(12), '->', T.boosts[b].key.slice(12), hrs(now - first), 'h') } } }
+  for (let n = 0, more = true; more && n < 4; n++) { more = false; for (const z of slots) { const old = z.find(o => st.bt[o] & 128), rest = courseOf(P, st).filter(o => o !== old), go = o => setCourse(P, st, o === undefined ? rest : [...rest, o]); let b = old, v = now - (old === undefined || had.has(old) ? 0 : cost(old)); for (const o of z) if (o !== old && T.boosts[o].ok && T.boosts[o].reqs.every(q => P.has(st, q))) { go(o); const w = sum() - (had.has(o) ? 0 : cost(o)); if (w > v + 1) { v = w; b = o } } go(b); if (b !== old) { now = sum(); more = true; if (log) console.log('   slot', slots.indexOf(z), old === undefined ? '-' : T.boosts[old].key.slice(12), '->', T.boosts[b].key.slice(12), hrs(now - first), 'h') } } }
   return { course: courseOf(P, st), gain: now - first }
 }
 
@@ -149,13 +149,13 @@ const course = (P, X, start) => { const V = start.mxp.slice(), out = [V.slice()]
 
 /* plays blocks from k on without asking for the goal and without repair */
 const run = (P, q, k, limit = Infinity) => {
-  try { for (; k < q.genes.length; k++) { const [t, s0] = q.snap[k], st = P.copy(s0); st.cm = s0.cm; P.did = 0; const t2 = P.play(st, t, q.genes[k], k, limit, null); q.snap.push([t2, st]); q.logs.push(st.log); q.n.push(P.did) } return true } catch (e) { if (!(e instanceof Short)) throw e; return e }
+  try { for (; k < q.genes.length; k++) { const [t, s0] = q.snap[k], st = P.copy(s0); st.cm = s0.cm; P.did = 0; const t2 = P.play(st, t, q.genes[k], k, limit, null); q.snap.push([t2, st]); q.logs.push(st.log); q.n.push(P.did); q.uses.push(P.usl) } return true } catch (e) { if (!(e instanceof Short)) throw e; return e }
 }
 
 /* plays what the solution X does in its first phase, at the end of the plan q. stay: blocks that stay as they are. Returns what could not be done */
 const stage = (P, q, X, stay, tm, opt = {}) => {
   const T = P.T, S = () => q.snap[q.genes.length][1], now = () => q.snap[q.genes.length][0], S0 = S(), t0 = now(), log = opt.log || 0, pr = X.price[0], price = k => pr.get(k) || 0
-  const add = (g, limit) => { const k = q.genes.length; q.genes.push(...(Array.isArray(g) ? g : [g])); const e = run(P, q, k, limit); if (e !== true) { q.genes.length = k; q.snap.length = k + 1; q.logs.length = q.n.length = k } return e }
+  const add = (g, limit) => { const k = q.genes.length; q.genes.push(...(Array.isArray(g) ? g : [g])); const e = run(P, q, k, limit); if (e !== true) { q.genes.length = k; q.snap.length = k + 1; q.logs.length = q.n.length = q.uses.length = k } return e }
   // what is to be done: amounts of the whole phase
   const tasks = new Map(), pay = Array.from({ length: X.K }, () => new Map()), inc = Array.from({ length: X.K }, () => new Map())
   for (const u of X.used) {
