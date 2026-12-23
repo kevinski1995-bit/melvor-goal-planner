@@ -82,7 +82,7 @@ export async function setup(ctx) {
   function met() { if (!S.goals.length) return false; const st = G.stock(); return S.goals.every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
   function tally() {
-    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', run = S.note === 'a_earn' || on && b.money ? 'loot' : on && b.stock ? 'gath' : '', m = S.mark, kind = run || m && m.run
+    const b = S.plan && S.plan.blocks[S.plan.ptr], st = G.stock(), on = b && G.activity(b).state === 'match', run = S.note === 'a_earn' || S.note === 'a_slot' || on && b.money ? 'loot' : on && b.stock ? 'gath' : '', m = S.mark, kind = run || m && m.run
     if (m) for (const id of new Set([...st.keys(), ...Object.keys(m.st)])) {
       let d = (st.get(id) || 0) - (m.st[id] || 0); if (d > 0 && kind) S[kind][id] = (S[kind][id] || 0) + d
       if (d < 0) for (const l of kind ? [S.gath, S.loot] : [S.loot, S.gath]) if (l[id]) { const q = Math.min(l[id], -d); l[id] -= q; d += q }

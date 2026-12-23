@@ -185,13 +185,13 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const w = game.woodcutting, a = w.actions.getObjectByID('melvorD:Normal'); if (!a) return false; if (!(game.activeAction === w && w.activeTrees.has(a))) { if (!free()) return false; for (const t of [...w.activeTrees]) w.selectTree(t); w.selectTree(a) } S.note = 'a_earn'; return true
   }
 
-  /* GP that need no place in the bank: the victim of Thieving with the most GP that cannot kill within three hits, with a break as soon as the next two could */
+  /* GP that need no place in the bank: the victim of Thieving with the most GP that cannot kill within the next two hits, or cost the hitpoints a fight needs next. With too few hitpoints for all of them there is wood to cut meanwhile */
   function steal() {
     const t = game.thieving, p = pl(), hit = (n) => Math.floor(n.maxHit * numberMultiplier); if (!t) return false
     const gp = (n) => { const c = Math.min(100, t.getNPCSuccessRate(n)) / 100, d = n.currencyDrops.find((z) => z.currency === game.gp); return d ? c * (d.quantity / 2) / (t.getNPCInterval(n) + (1 - c) * t.getStunInterval(n)) : 0 }
-    let n = null, r = null, most = 0; for (const a of t.areas.allObjects) if (!a.requiredItem && game.checkRequirements(a.entryRequirements || [])) for (const x of a.npcs) if (x.level <= t.level && hit(x) * 3 < p.stats.maxHitpoints && gp(x) > most) { n = x; r = a; most = gp(x) } if (!n) return false
-    const at = game.activeAction === t && t.currentNPC === n; S.note = 'a_slot'; if (p.hitpoints <= 2 * hit(n) && !(p.food.currentSlot.quantity > 0)) { if (free()) wait = Date.now() + 5000; return true }
-    if (at) return true; if (!free()) return true; settings({ skill: t.id }); t.startThieving(r, n); return true
+    const next = S.plan && S.plan.blocks[S.plan.ptr], least = next && next.kind === 'combat' ? p.stats.maxHitpoints * 0.5 : 0, safe = (x) => p.hitpoints - hit(x) * 2 > least; S.note = 'a_slot'; if (game.activeAction === t && t.currentNPC && safe(t.currentNPC)) return true; let n = null, r = null, most = 0
+    for (const a of t.areas.allObjects) if (!a.requiredItem && game.checkRequirements(a.entryRequirements || [])) for (const x of a.npcs) if (x.level <= t.level && safe(x) && gp(x) > most) { n = x; r = a; most = gp(x) }
+    if (!n) return false; if (free()) { settings({ skill: t.id }); t.startThieving(r, n) } return true
   }
 
   /* ---- starting a block */
