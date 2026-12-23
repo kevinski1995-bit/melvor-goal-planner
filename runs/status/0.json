@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:39",
+ "time": "2026-12-23T23:44",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.2,
- "free": 4.7,
+ "load": 5,
+ "free": 7.5,
  "lp": true,
  "trade": [
-  "23:16:59 agi90      125.51 -> 125.51 h, 55 s | 0.00 to 60.00 h: 125.51 -> 125.51 h, free 12.21, program 11.25, 0 of 7 exchanges",
   "23:24:44 all99      1613.38 -> 1612.21 h, 464 s | 114.05 to 1005.07 h: 1613.38 -> 1613.38 h, free 767.27, program 747.59, 0 of 6 exchanges",
   "23:27:39 all80      558.84 -> 558.72 h, 174 s | 0.00 to 110.53 h: 558.84 -> 558.84 h, free 112.28, program 111.70, 0 of 7 exchanges",
   "23:27:56 cook99     182.94 -> 182.94 h, 17 s | 0.00 to 60.00 h: 182.94 -> 182.94 h, free 68.85, program 68.80, 0 of 0 exchanges",
   "23:32:46 all99m_over 6045.97 -> 6045.97 h, 289 s | 0.00 to 1869.54 h: 6045.97 -> 6045.97 h, free 1704.83, program 2022.41, 0 of 0 exchanges",
-  "23:35:32 all70      273.40 -> 273.38 h, 165 s | 52.81 to 127.98 h: 273.40 -> 273.40 h, free 69.33, program 68.86, 0 of 7 exchanges"
+  "23:35:32 all70      273.40 -> 273.38 h, 165 s | 52.81 to 127.98 h: 273.40 -> 273.40 h, free 69.33, program 68.86, 0 of 7 exchanges",
+  "23:43:33 dung_Impending_Darkness 3081.77 -> 3081.77 h, 481 s | 319.54 to 2202.73 h: 3081.77 -> 3081.77 h, free 1130.89, program 964.89, 0 of 1 exchanges"
  ],
  "plans": [
-  "23:27:11 str40      4.117 -> 4.117 h 40 blocks 397",
-  "23:27:57 str50      8.267 -> 8.267 h 77 blocks 488 near 8.8",
-  "23:38:55 all80      558.840 -> 558.524 h 674 blocks 1036 | stretch 0.22/307 later 0.08/158 looks 0.02/127 guards 0.00/20 invest 0.00/116 hoist 0.00/63 coins 0.00/0 trim 0.00/2 forgo 0.00/17 kitchen 0.00/7"
+  "23:41:21 str80      54.257 -> 54.257 h 133 blocks 104 near 56.3",
+  "23:41:50 all99      1612.211 -> 1611.109 h 1244 blocks 0 | later 1.08/303 trim 0.02/16 forgo 0.00/30 hoist 0.00/75 kitchen 0.00/38 looks 0.00/153 coins 0.00/153 guards 0.00/42",
+  "23:43:38 str90      100.704 -> 100.550 h 159 blocks 34 | forgo 0.13/34 kitchen 0.02/6 stretch 0.00/21 coins 0.00/0 looks 0.00/6 later 0.00/0 guards 0.00/0 hoist 0.00/33 trim 0.00/0 invest 0.00/35"
  ]
 }
