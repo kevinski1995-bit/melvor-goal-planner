@@ -7,11 +7,11 @@ const N = 6.5      // monsters in an area, on average
 const PASSIVES = {
   1: { hit: 10, speed: -10, eva: -10 }, 2: { flat: 2000, hit: -10 }, 3: { hit: 20, hp: -10 }, 4: { least: 0.4, heal: [2, 4] }, 5: { speed: -5, imm: 'slow' }, 6: { imm: 'stun' }, 7: { leech: 15, sick: 0.15 }, 8: { res: 15, eva: 15 },
   9: { hit: 20, acc: 20 }, 10: { hp: 10, touch: [['dotMaxHP', 0.5, 10, 10]] }, 11: { touch: [['frost', 0.5, 3, 2], ['dotCurrentHP', 0.5, 15, 2.5]] }, 12: { area: 5 }
-}, BOSS = { hp: 20, res: 20, speed: -20, acc: 20, eva: 20 }, LIT = r => ({ flat: 500 * (r + 1), sick: 0.3 + 0.05 * r })
+}, BOSS = { hp: 20, res: 20, speed: -20, acc: 20, eva: 20 }, LIT = r => ({ flat: 500 * (r + 1), sick: 0.3 + 0.05 * r, each: 1 })
 const under = (m, l) => {
   const z = { hit: 0, speed: 0, eva: 0, hp: 0, acc: 0, flat: 0 }; m = { ...m, off: m.off.slice(), eva: { ...m.eva } }
   for (const p of l) for (const [k, x] of Object.entries(p)) {
-    if (k in z) z[k] += x; else if (k === 'res') m.res += x; else if (k === 'leech') m.leech = (m.leech || 0) + x; else if (k === 'sick') m.afflict = 1 - (1 - (m.afflict || 0)) * (1 - x); else if (k === 'least') m.least = x; else if (k === 'imm') m.imm = [...new Set([...m.imm || [], x])]
+    if (k in z) z[k] += x; else if (k === 'res') m.res += x; else if (k === 'leech') m.leech = (m.leech || 0) + x; else if (k === 'sick') m.afflict = 1 - (1 - (m.afflict || 0)) * (1 - x); else if (k === 'least') m.least = x; else if (k === 'each') m.each = 1; else if (k === 'imm') m.imm = [...new Set([...m.imm || [], x])]
     else if (k === 'touch') m.touch = [...m.touch || [], ...x]; else if (k === 'heal') m.regrow = x; else if (k === 'area' && m.area) m.area = { ...m.area, mag: m.area.mag + x }
   }
   m.hp = Math.floor((m.hp + z.flat) * (1 + z.hp / 100)); m.off[0] = Math.floor(m.off[0] * (1 + z.acc / 100)); m.off[1] = Math.floor(m.off[1] * (1 + z.hit / 100)); m.off[2] = Math.round(m.off[2] * (1 + z.speed / 100) / 50) * 50; for (const k in m.eva) m.eva[k] = Math.floor(m.eva[k] * (1 + z.eva / 100)); return m

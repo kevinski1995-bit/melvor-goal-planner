@@ -29,7 +29,7 @@ const grouped = (list, key) => { const by = new Map(); for (const z of list) { c
 /* what every block could do instead, by the prices of the plan. [block, new block, seconds] */
 const offers = (P, p, opt = {}) => {
   const T = P.T, N = p.genes.length, F = Math.max(1, opt.parts || Math.min(12, Math.ceil(N / 40))), by = new Map(), out = [], secs = k => p.snap[k + 1][0] - p.snap[k][0]
-  const amount = (w, A, B) => { const i = +w.slice(1); return w === 'gp' ? P.funds(B) - P.funds(A) : w[0] === 'i' ? B.items[i] - A.items[i] : w[0] === 'x' ? B.xp[i] - A.xp[i] : w[0] === 'm' ? B.mxp[i] - A.mxp[i] : w[0] === 'p' ? P.unmastered(A, i) - A.pool[i] - P.unmastered(B, i) + B.pool[i] : 0 }
+  const amount = (w, A, B) => { const i = +w.slice(1); return w === 'gp' ? P.funds(B) - P.funds(A) : w[0] === 'i' ? B.items[i] - A.items[i] : w[0] === 'x' ? B.xp[i] - A.xp[i] : w[0] === 'm' ? B.mxp[i] - A.mxp[i] : w[0] === 'p' ? P.owed(A, i) - P.owed(B, i) : 0 }
   p.genes.forEach((x, k) => { if (x.k !== 'do' || secs(k) < 5) return; const w = keyOf(P, x), a = amount(w, p.snap[k][1], p.snap[k + 1][1]); if (a > 1e-9) { if (!by.has(w)) by.set(w, []); by.get(w).push([k, secs(k), a]) } })
   const ahead = (w, k) => { let d = 0, a = 0; for (const [j, D, A] of by.get(w) || []) if (j >= k) { d += D; a += A } return [a > 0 ? d / a : 0, a] }      // seconds per unit in the blocks that still come, and how much of it they make: more than that is worth nothing
   for (let f = 0, k0 = 0; f < F && k0 < N; f++) {

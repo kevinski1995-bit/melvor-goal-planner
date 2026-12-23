@@ -3,7 +3,7 @@
    Some workers stay with the goals for all skills all the time: those need fast cores and more than 2 GB of memory each. The others take the remaining goals as far as memory allows, and start later, when it shows how much is left.
    Every 10 minutes: new code and better plans from cloud-runs, own plans to pc-runs. Log: pc_heavy.log; the workers write to pc_big.log and pc_small.log */
 const { spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), R = path.join(__dirname, '..'), { sync, push, unpack } = require('../js/sync.js')
-const big = +process.argv[2] || 8, small = +process.argv[3] || 12, BIG = ['all99m', 'all99', 'all90', 'all99m', 'all80', 'all99', 'all70', 'all99m', 'all60', 'all99', 'all90']
+const big = +process.argv[2] || 8, small = +process.argv[3] || 12, BIG = ['all99m', 'all99', 'all99m_over', 'all90', 'all80', 'all99m', 'all99', 'all99m_over', 'all70', 'all60', 'all90']
 const log = s => { const x = new Date().toISOString().slice(0, 19) + ' ' + s + '\n'; fs.appendFileSync(path.join(R, 'pc_heavy.log'), x); process.stdout.write(x) }
 let jobs = [], later = null, on = false
 const run = (name, secs, n, goals) => {
