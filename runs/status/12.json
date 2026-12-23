@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:03",
+ "time": "2026-12-23T20:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5,
- "free": 8.4,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "19:48:36 cook90     108.37 -> 108.37 h, 17 s | 12.49 to 72.49 h: 108.37 -> 108.37 h, free 92.95, program 92.77, 0 of 0 exchanges",
   "19:52:05 all70      278.96 -> 278.96 h, 209 s | 114.86 to 270.44 h: 278.96 -> 278.96 h, free 82.46, program 82.62, 0 of 0 exchanges",
   "19:55:07 all90      965.18 -> 963.24 h, 181 s | 6.00 to 181.11 h: 965.18 -> 965.18 h, free 188.06, program 187.11, 0 of 7 exchanges",
   "19:55:31 hp80       107.80 -> 107.80 h, 24 s | 0.41 to 60.41 h: 107.80 -> 107.80 h, free 9.83, program 463.14, 0 of 0 exchanges",
   "19:56:53 all60      145.24 -> 145.24 h, 81 s | 17.12 to 77.12 h: 145.24 -> 145.24 h, free 50.60, program 49.92, 0 of 7 exchanges",
-  "20:03:06 all99m_over 6251.59 -> 6224.32 h, 373 s | 566.00 to 2181.13 h: 6251.59 -> 6251.59 h, free 1366.49, program 1327.74, 0 of 7 exchanges"
+  "20:03:06 all99m_over 6251.59 -> 6224.32 h, 373 s | 566.00 to 2181.13 h: 6251.59 -> 6251.59 h, free 1366.49, program 1327.74, 0 of 7 exchanges",
+  "20:04:13 thiev99    231.95 -> 231.95 h, 66 s | 0.00 to 62.29 h: 231.95 -> 231.95 h, free 148.01, program 146.40, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:02:19 agi40      4.527 -> 4.527 h 5 blocks 6781 near 4.5",
-  "20:02:39 all90      965.516 -> 962.758 h 929 blocks 440 | trim 2.00/32 stretch 0.48/220 later 0.19/172 looks 0.09/75 forgo 0.00/33 guards 0.00/28 coins 0.00/0 invest 0.00/76 kitchen 0.00/28 hoist 0.00/149",
-  "20:02:45 agi50      9.754 -> 9.754 h 18 blocks 824"
+  "20:03:53 agi70      35.076 -> 35.076 h 36 blocks 1357 near 35.6",
+  "20:06:26 agi80      64.182 -> 64.182 h 55 blocks 1193 | invest 0.00/62 kitchen 0.00/0 looks 0.00/0 later 0.00/0 coins 0.00/0 anneal 0.00/65 forgo 0.00/1 hoist 0.00/6 trim 0.00/0 guards 0.00/1",
+  "20:07:59 all99m     7010.672 -> 6860.593 h 2452 blocks 44 | rotate 109.81/76 spread 20.41/77 trim 12.23/76 hoist 5.85/75 forgo 2.55/64 stretch 2.51/80 looks 0.34/78 guards 0.00/77 later 0.00/77 kitchen 0.00/78 invest 0.0"
  ]
 }
