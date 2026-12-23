@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T23:18",
+ "time": "2026-12-23T23:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.3,
+ "load": 4.5,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "23:02:47 all90      943.57 -> 943.57 h, 163 s | 235.07 to 442.01 h: 943.57 -> 943.57 h, free 183.32, program 182.91, 0 of 0 exchanges",
-  "23:03:42 herb99     84.05 -> 84.05 h, 13 s | 0.00 to 60.00 h: 84.05 -> 84.05 h, free 81.50, program 81.43, 0 of 0 exchanges",
-  "23:05:08 all60      142.18 -> 142.18 h, 86 s | 17.03 to 77.03 h: 142.18 -> 142.18 h, free 47.85, program 47.08, 0 of 7 exchanges",
   "23:13:45 all99m_over 6051.25 -> 6051.25 h, 517 s | 3735.55 to 5617.59 h: 6051.25 -> 6051.25 h, free 1690.79, program 1625.02, 0 of 3 exchanges",
   "23:13:55 mine99m_over 457.20 -> 457.20 h, 10 s | 167.92 to 259.76 h: 457.20 -> 457.20 h, free 83.15, program 83.15, 0 of 0 exchanges",
-  "23:15:36 all90      943.19 -> 943.17 h, 101 s | 4.57 to 252.61 h: 943.17 -> 943.17 h, free 216.23, program 215.96, 0 of 0 exchanges"
+  "23:15:36 all90      943.19 -> 943.17 h, 101 s | 4.57 to 252.61 h: 943.17 -> 943.17 h, free 216.23, program 215.96, 0 of 0 exchanges",
+  "23:19:33 all99      1613.36 -> 1612.21 h, 236 s | 553.35 to 980.13 h: 1613.36 -> 1613.36 h, free 378.71, program 368.83, 0 of 7 exchanges",
+  "23:19:36 slay90     236.62 -> 236.62 h, 3 s | 85.53 to 145.53 h: 236.62 -> 236.62 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "23:20:51 all99      1612.21 -> 1612.21 h, 74 s | 79.17 to 520.49 h: 1612.21 -> 1612.21 h, free 405.39, program 405.18, 0 of 0 exchanges"
  ],
  "plans": [
-  "23:10:42 magic10    0.533 -> 0.533 h 21 blocks 924",
-  "23:11:26 magic20    1.131 -> 1.130 h 30 blocks 2100 cook40@0.1 1.1",
-  "23:11:52 magic30    2.117 -> 2.117 h 32 blocks 426"
+  "23:19:36 magic50    9.842 -> 9.842 h 41 blocks 946 dung_Fire_God_Dungeon@1.0 9.9",
+  "23:20:14 magic70    37.717 -> 37.669 h 32 blocks 1950 near 37.9",
+  "23:22:48 magic80    84.039 -> 84.039 h 60 blocks 1897 rune70@23.4 84.6 | anneal 0.00/76 invest 0.00/45 forgo 0.00/0 guards 0.00/0 hoist 0.00/11 later 0.00/0 looks 0.00/0 trim 0.00/0 kitchen 0.00/0 coins 0.00/0"
  ]
 }
