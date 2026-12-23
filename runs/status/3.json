@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:06",
+ "time": "2026-12-23T20:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.1,
+ "load": 4.7,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "19:29:08 all90      969.00 -> 968.68 h, 198 s | 83.98 to 370.09 h: 969.00 -> 969.00 h, free 249.18, program 247.96, 0 of 7 exchanges",
-  "19:37:35 dung_Impending_Darkness 3714.56 -> 3666.08 h, 507 s | 1197.72 to 2028.74 h: 3714.56 -> 3666.08 h, free 789.98, program 461.14, 7 of 10 exchanges",
   "19:45:27 all99      1724.57 -> 1724.57 h, 239 s | 128.61 to 468.32 h: 1724.57 -> 1724.57 h, free 320.29, program 314.89, 0 of 7 exchanges",
   "19:53:04 all90      965.52 -> 963.24 h, 456 s | 249.90 to 836.21 h: 965.52 -> 965.52 h, free 360.26, program 359.07, 0 of 3 exchanges",
   "20:01:32 dung_Impending_Darkness 3563.56 -> 3505.51 h, 508 s | 369.53 to 1202.41 h: 3563.28 -> 3563.28 h, free 715.63, program 695.57, 0 of 2 exchanges",
-  "20:03:27 all80      575.84 -> 575.84 h, 114 s | 330.49 to 416.91 h: 575.84 -> 575.84 h, free 54.14, program 53.79, 0 of 7 exchanges"
+  "20:03:27 all80      575.84 -> 575.84 h, 114 s | 330.49 to 416.91 h: 575.84 -> 575.84 h, free 54.14, program 53.79, 0 of 7 exchanges",
+  "20:09:07 all99      1709.09 -> 1680.38 h, 339 s | 882.08 to 1212.85 h: 1709.09 -> 1709.09 h, free 246.96, program 246.17, 0 of 7 exchanges",
+  "20:09:22 fish99m_over 455.30 -> 455.30 h, 15 s | 204.22 to 288.89 h: 455.30 -> 455.30 h, free 98.09, program 97.91, 0 of 0 exchanges"
  ],
  "plans": [
-  "20:02:55 craft50    4.498 -> 4.498 h 17 blocks 2519 near 4.6",
-  "20:03:20 craft60    10.500 -> 10.500 h 21 blocks 796",
-  "20:04:02 craft70    14.818 -> 14.818 h 38 blocks 1044 gp1m@3.4 14.8"
+  "20:04:02 craft70    14.818 -> 14.818 h 38 blocks 1044 gp1m@3.4 14.8",
+  "20:10:03 all99m     7010.672 -> 6850.221 h 2488 blocks 40 | rotate 109.53/76 trim 22.38/79 spread 14.16/78 coins 8.60/77 hoist 3.34/49 forgo 2.31/61 rungs 2.20/75 stretch 1.27/81 looks 0.01/80 kitchen 0.00/76 shift 0.00/",
+  "20:10:25 craft80    28.285 -> 28.277 h 37 blocks 351"
  ]
 }
