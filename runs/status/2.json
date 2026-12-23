@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:16",
+ "time": "2026-12-23T20:21",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 7,
+ "load": 4.6,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "20:05:12 all80      577.05 -> 575.05 h, 248 s | 177.57 to 500.92 h: 577.05 -> 577.05 h, free 199.75, program 199.33, 0 of 0 exchanges",
   "20:09:30 all99      1690.18 -> 1680.37 h, 257 s | 502.95 to 805.03 h: 1690.18 -> 1690.18 h, free 273.88, program 270.09, 0 of 7 exchanges",
   "20:09:32 magic99    417.15 -> 417.15 h, 1 s | 180.96 to 283.00 h: 417.15 -> 417.15 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "20:11:21 all70      277.87 -> 277.87 h, 109 s | 82.69 to 142.69 h: 277.87 -> 277.87 h, free 57.20, program 57.15, 0 of 0 exchanges",
   "20:14:54 all90      962.21 -> 962.21 h, 212 s | 246.40 to 501.16 h: 962.21 -> 962.21 h, free 226.55, program 219.89, 0 of 7 exchanges",
-  "20:15:26 rune99m_over 735.04 -> 735.04 h, 32 s | 487.51 to 655.94 h: 735.04 -> 735.04 h, free 166.24, program 165.70, 0 of 7 exchanges"
+  "20:15:26 rune99m_over 735.04 -> 735.04 h, 32 s | 487.51 to 655.94 h: 735.04 -> 735.04 h, free 166.24, program 165.70, 0 of 7 exchanges",
+  "20:17:12 all60      145.02 -> 144.57 h, 105 s | 22.32 to 82.32 h: 145.02 -> 145.02 h, free 53.59, program 52.77, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:14:35 all80      577.049 -> 574.833 h 652 blocks 608 | later 1.48/204 looks 0.54/125 stretch 0.19/170 coins 0.00/17 trim 0.00/2 hoist 0.00/25 kitchen 0.00/6 invest 0.00/243 forgo 0.00/17 guards 0.00/7",
-  "20:15:13 fire10     0.084 -> 0.084 h 2 blocks 38073 near 0.1",
-  "20:15:38 fire20     0.245 -> 0.244 h 8 blocks 18669"
+  "20:18:28 fire70     17.850 -> 17.850 h 17 blocks 1863",
+  "20:18:28 fire60     7.896 -> 7.889 h 15 blocks 3983 dung_Earth_God_Dungeon@0.0 7.9",
+  "20:18:59 fire80     36.635 -> 36.483 h 86 blocks 1219"
  ]
 }
