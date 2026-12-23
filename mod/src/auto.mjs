@@ -351,8 +351,13 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* mastery pool, the same rules as in the planner. Only what is above the last checkpoint (95 % of the pool as it is without bonuses) is spent, so that no bonus is lost, and only for whole levels, as with the button of the game.
      The masteries of the goal in their order: one that the pool can pay for later on is waited for, one that costs more than can ever be free is left out. Without such goals the running action up to its next useful level.
      Everything is read from the game each time: other mods may spend the pool or let it grow beyond 100 % */
+  /* spending goes down to 95 %. A goal for the pool itself keeps more, once no mastery is waiting for it any more */
+  function lowest(b, k, r) {
+    const base = k.getBaseMasteryPoolCap(r), g = S.goals.filter((x) => x.t === 'pool' && x.skill === b.skill).map((x) => x.pct), l = S.plan.masteries && S.plan.masteries[b.skill] || []; if (!g.length) return 0.95 * base
+    return b.cond && b.cond.t === 'fill' || !l.some(([id, x]) => { const a = k.actions.getObjectByID(id); return a && k.getMasteryXP(a) < x }) ? Math.max(0.95, ...g.map((x) => x / 100)) * base : 0.95 * base
+  }
   function pool(b) {
-    const k = G.skill(b.skill); if (!k || !k.hasMastery || b.kind === 'altmagic') return; const r = realm(), low = 0.95 * k.getBaseMasteryPoolCap(r), get = () => k.getMasteryPoolXP(r) - low, top = Math.max(k.getMasteryPoolCap(r) - low, get()), l = S.plan.masteries && S.plan.masteries[b.skill]
+    const k = G.skill(b.skill); if (!k || !k.hasMastery || b.kind === 'altmagic') return; const r = realm(), low = lowest(b, k, r), get = () => k.getMasteryPoolXP(r) - low, top = Math.max(k.getMasteryPoolCap(r) - low, get()), l = S.plan.masteries && S.plan.masteries[b.skill]
     const cost = (a) => { const n = k.getMasteryLevel(a); return n >= 99 ? Infinity : Math.ceil(G.xpFor(n + 1) + 1 - k.getMasteryXP(a)) }, pay = (a) => { const q = cost(a); if (!(q > 0 && q <= get())) return false; k.exchangePoolXPForActionXP(a, q); return true }
     if (l && l.length && top < G.xpFor(99) - G.xpFor(98)) {      // skills with few masteries (`scarce` in planner.js): the high levels cost more than can ever be free, only the running action can be paid there shortly before each level. The cheap levels of the others wait for a full pool
       let L = 1; while (L < 99 && G.xpFor(L + 1) - G.xpFor(L) <= top) L++; const xl = G.xpFor(L), z = l.map(([id, x, need]) => [k.actions.getObjectByID(id), x, need]).filter((v) => v[0]); let cheap = 0, open = 0; for (const [a, x, need] of z) { const y = k.getMasteryXP(a); if (y < x) { open += x - y; if (y < xl && k.xp >= need) cheap += Math.min(xl, x) - y } }

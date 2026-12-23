@@ -83,6 +83,7 @@ export function stock() {
   const c = game.combat, a = c.selectedArea      // an unfinished run: every phase uses up the one before
   if (a && c.isActive && meta.dungeons.includes(a.id + '/mob')) { const k = c.areaProgress - (a.monsters.length - 3); if (k <= 0) { if (c.areaProgress > 0) m.set(`cleared:${a.id}/mob`, Math.min(20, c.areaProgress)) } else m.set(`cleared:${a.id}/${k}`, 1) }
   for (const id of meta.items) if (id.startsWith('tasks:')) { const c = loose(game.combat.slayerTask.categories, id.slice(6)); if (c && c.tasksCompleted) m.set(id, c.tasksCompleted) }
+  for (const id of hunted) m.set('kills:' + id, kills(id))
   return m
 }
 /* what a piece of food really heals: at most what is missing (ch of the block, in the unit of the tables), the same rule as in the planner */
@@ -169,8 +170,41 @@ export function stuck(b, st) {
   const easy = b.easy ? new Set([b.pot, ...(b.tabs || []), ...(b.cons || [])]) : null      // used only as long as there are some
   return b.needs.some(([id, q]) => !(easy && easy.has(id)) && (!shop.has(id) || poor) && b.kind !== 'combat' && q / b.n >= 0.5 && (st.get(id) || 0) < Math.round(q / b.n))
 }
+/* ---- goals from the town: tasks that are still open, and the casual tasks of this moment. A task that is gone has been handed in (or skipped) */
+const kills = (id) => { const m = game.monsters.getObjectByID(id); return m ? game.stats.monsterKillCount(m) : 0 }, realm = () => game.realms.getObjectByID(REALM)
+export const monster = (id) => game.monsters.getObjectByID(id)
+let hunted = []; export const setHunted = (l) => { hunted = l }      // monsters whose kills are a goal: counted like items under kills:<id>
+export function tasks() {
+  const t = game.township; if (!t || !t.tasks) return []; const c = t.casualTasks ? t.casualTasks.currentCasualTasks : []
+  return [...c.map((k) => ({ id: k.id, casual: true, task: k })), ...t.tasks.tasks.allObjects.filter((k) => !t.tasks.completedTasks.has(k) && k.goals.allGoals.length).map((k) => ({ id: k.id, casual: false, cat: k.category, task: k }))]
+}
+const task = (g) => { const t = game.township; if (!t || !t.tasks) return null; if (g.casual) return t.casualTasks.currentCasualTasks.find((k) => k.id === g.task); const k = t.tasks.tasks.getObjectByID(g.task); return k && !t.tasks.completedTasks.has(k) ? k : null }
+export const openTask = (g) => { const k = task(g); return k ? { id: k.id, casual: !!g.casual, cat: k.category, task: k } : null }
+/* what a task asks for: {kind, id, have, need, all: the same as a total of the character, can}. Casual tasks count from the moment they came up. Items have to lie in the bank, worn ones do not count */
+export function parts(k, st = stock()) {
+  const casual = game.township.casualTasks.currentCasualTasks.includes(k)
+  return k.goals.allGoals.map((o) => {
+    const need = o.quantity; if (o.item) { const have = game.bank.getQty(o.item); return { kind: 'item', id: o.item.id, obj: o.item, have, need, all: need + Math.max(0, (st.get(o.item.id) || 0) - have), can: meta.items.includes(o.item.id) } }
+    if (o.monster) { const n = kills(o.monster.id), own = casual || !!o.items, have = own ? o.progress : n; return { kind: 'kills', id: o.monster.id, obj: o.monster, have, need, all: own ? n + Math.max(0, need - have) : need, can: !o.items && meta.monsters.includes(o.monster.id), items: o.items } }
+    if (o.skill) { const have = casual ? o.progress : o.skill.xp, s = meta.skills.indexOf(o.skill.id); return { kind: 'xp', id: o.skill.id, obj: o.skill, have, need, all: casual ? o.skill.xp + Math.max(0, need - have) : need, can: s >= 0 && meta.levels[s] > 1 } }
+    return { kind: 'other', id: '', obj: k, have: o.checkIfMet() ? 1 : 0, need: 1, all: 1, can: false }
+  })
+}
+/* the pool of a skill: XP for so many percent, and how far the game lets it grow (mods can raise that) */
+export const poolXP = (g) => g.pct * skill(g.skill).getBaseMasteryPoolCap(realm()) / 100
+export const poolTop = (id) => { const k = skill(id), r = realm(); return Math.max(1, Math.floor(100 * k.getMasteryPoolCap(r) / k.getBaseMasteryPoolCap(r) + 1e-9)) }
+/* goals in the words of the planner: tasks fall apart into items, XP and kills. Every task takes its items away when it is handed in, so they are added up */
+export function plain(goals) {
+  const out = [], sum = new Map(), st = stock(), plus = (id, q) => sum.set(id, (sum.get(id) || 0) + q), most_ = new Map(), worn = new Map()
+  for (const g of goals) {
+    if (g.t === 'item') most_.set(g.item, Math.max(most_.get(g.item) || 0, g.qty)); else if (g.t !== 'task') { out.push(g); continue } else { const k = task(g); if (k) for (const p of parts(k, st)) { if (p.kind === 'item') { plus(p.id, p.need); worn.set(p.id, p.all - p.need) } else if (p.have < p.need && p.can) out.push(p.kind === 'xp' ? { t: 'xp', skill: p.id, xp: p.all } : { t: 'kills', monster: p.id, qty: p.all }) } }
+  }
+  for (const [id, q] of most_) if (!sum.has(id)) out.push({ t: 'item', item: id, qty: q }); for (const [id, q] of sum) out.push({ t: 'item', item: id, qty: q + Math.max(worn.get(id), most_.get(id) || 0) }); return out
+}
 export function goalPart(g, st) {
   switch (g.t) {
+    case 'xp': return [skill(g.skill).xp, g.xp]; case 'kills': return [kills(g.monster), g.qty]; case 'pool': return [skill(g.skill).getMasteryPoolXP(realm()), poolXP(g)]
+    case 'task': { const k = task(g); if (!k) return [1, 1]; const l = parts(k, st); let a = 0; for (const p of l) a += Math.min(1, p.have / p.need); return [l.every((p) => p.have >= p.need) ? 1 : Math.min(0.999, a / l.length), 1] }
     case 'level': return [skill(g.skill).xp, xpFor(g.level)]; case 'item': return [st.get(g.item) || 0, g.qty]; case 'gp': return [game.gp.amount, g.qty]; case 'mastery': return [mastery(g.skill, g.action), xpFor(g.level)]
     case 'dungeon': return [st.get('cleared:' + g.dungeon) || 0, g.qty]; case 'own': return [owned(g.key) ? 1 : 0, 1]
     case 'all': { let a = 0, b = 0; for (const s of meta.allSkills) { a += Math.min(level(skill(s).xp), g.level); b += g.level } if (g.mastery) for (const [id, sk] of meta.mids) { a += level(mastery(sk, id)); b += 99 } return [a, b] }

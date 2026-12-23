@@ -32,3 +32,4 @@
 
 .gp-part { display: flex; gap: .75rem; align-items: baseline; margin-top: .75rem; padding-top: .5rem; border-top: 1px solid rgba(255, 255, 255, .1); }
 .gp-auto { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: .25rem 0 .75rem; } .gp-warn { color: #ffb84d; }
+.gp-tasks { flex-basis: 100%; max-height: 380px; overflow-y: auto; } .gp-task { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px; border-bottom: 1px solid #2d3645; } .gp-task > .gp-dim { text-align: right; } .gp-task > .btn { flex-shrink: 0; }

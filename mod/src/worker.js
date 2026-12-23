@@ -2,7 +2,7 @@
 /* Background thread of the mod: takes a snapshot of the character and a list of goals, returns plans as display blocks.
    First a rough plan within seconds (from the shipped seed plans or a fresh start), then better ones until the time budget is used up.
    The planner itself is js/core.js, planner.js, search.js, convert.js of this repository, bundled by build.js; nothing of it is changed here. */
-const { Core, Short, MODEL } = require('./core.js'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { withOwn } = require('./own.js')
+const { Core, Short, MODEL } = require('./core.js'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { withOwn, withKills } = require('./own.js')
 let T = null, C = null, seeds = {}, ix = null, run = 0, fresh = null, mine = ''
 const pause = () => new Promise(r => setTimeout(r, 0)), send = m => self.postMessage(m)
 const SEED = { 'melvorD:Attack': 'att', 'melvorD:Strength': 'str', 'melvorD:Defence': 'def', 'melvorD:Hitpoints': 'hp', 'melvorD:Ranged': 'range', 'melvorD:Magic': 'magic', 'melvorD:Prayer': 'pray', 'melvorD:Slayer': 'slay', 'melvorD:Mining': 'mine', 'melvorD:Smithing': 'smith', 'melvorD:Cooking': 'cook', 'melvorD:Firemaking': 'fire', 'melvorD:Fletching': 'fletch', 'melvorD:Crafting': 'craft', 'melvorD:Runecrafting': 'rune', 'melvorD:Herblore': 'herb', 'melvorD:Agility': 'agi', 'melvorD:Astrology': 'astro', 'melvorD:Summoning': 'summ', 'melvorD:Fishing': 'fish', 'melvorD:Thieving': 'thiev', 'melvorD:Woodcutting': 'wc' }
@@ -56,6 +56,8 @@ class GoalSearch extends Search {
       for (const z of T.shop) if (!I.has(z[0]) && z[3].every(ok) && z[4].every(y => I.has(y[0]))) add(I, z[0]); for (const [i, l] of T.open) if (I.has(i)) for (const z of l) add(I, z[0]); for (const z of T.gloves) if ((z[3] || []).every?.(ok) ?? true) add(I, z[0])
       T.boosts.forEach((b, g) => { if (!B.has(g) && b.kind !== 'auto' && (b.ok || b.kind === 'astro') && b.reqs.every(ok) && b.cost.every(z => I.has(z[0])) && b.anc.every(x => B.has(x))) add(B, g) })
     }
+    /* goals: having a few pieces is no way to more of them */
+    no.more = i => this.keys.length > 0 && ([...on].some(a => (a.out || []).some(z => z[0] === i) || a.perfect === i) || [this.byItem, new Map([...this.src_.item].map(([k, l]) => [k, l.map(z => z[0])]))].some(m => (m.get(i) || []).some(a => on.has(a))) || !(st.items[i] > 0) || T.shop.some(z => z[0] === i && z[3].every(ok) && z[4].every(y => I.has(y[0]))) || T.open.some(([k, l]) => I.has(k) && l.some(z => z[0] === i)))
     return this.realm_ = no
   }
   /* dungeons that the goal leads through: they bring an item or are asked for by something on the way. this.trades: skills that need a high level or mastery for it, the highest first */
@@ -94,9 +96,9 @@ class GoalSearch extends Search {
     } return p
   }
   /* the reason why something is out of reach: the chain of what is missing, down to the thing that has no source at all. null: it can be reached */
-  lacks(st) {
+  lacks(st, only) {
     const R = this.realm(st), T = this.T, G = this.goal, name = q => q[0] === 2 ? ['item', T.items[q[1]]] : q[0] === 0 || q[0] === 5 ? ['skill', T.skills[q[1]]] : q[0] === 1 ? ['mastery', T.mids[q[1]]] : q[0] === 3 ? ['mark', T.marks[q[1]]] : q[0] === 4 ? ['own', T.boosts[q[1]].key] : ['never', '']
-    const w = [...G.items.map(z => [2, z[0], z[1]]), ...G.xp.map(z => [0, ...z]), ...G.mxp.map(z => [1, ...z]), ...G.own.map(g => [4, g])].find(q => !R.ok(q)); if (!w) return null
+    const w = only || [...G.items.map(z => [2, z[0], z[1]]), ...G.xp.map(z => [0, ...z]), ...G.mxp.map(z => [1, ...z]), ...G.own.map(g => [4, g])].find(q => !R.ok(q) || q[0] === 2 && !this.has(st, q) && !R.more(q[1])); if (!w) return null
     const seen = new Set(), down = q => {      // the shortest chain
       const id = q[0] + '|' + q[1]; if (seen.has(id)) return null; seen.add(id); const ways = []
       const act = a => ways.push([...a.reqs, ...(a.inp || []).map(z => [2, z[0], z[1]])]); if (q[0] === 2) { for (const a of new Set([...this.makers(q[1]), ...(this.byItem.get(q[1]) || [])])) act(a); for (const z of T.shop) if (z[0] === q[1]) ways.push([...z[3], ...z[4].map(y => [2, y[0], y[1]])]); for (const [i, l] of T.open) if (l.some(z => z[0] === q[1])) ways.push([[2, i, 1]]) } else if (q[0] === 1) for (const k of this.keys) for (const n of T.tiers[k]) { if (T.acts[n].m === q[1]) act(T.acts[n]) } else if (q[0] === 4) { const b = T.boosts[q[1]]; if (b.ok || b.kind === 'astro') ways.push([...b.reqs, ...b.cost.map(z => [2, z[0], z[1]]), ...b.anc.map(x => [4, x])]) }
@@ -121,12 +123,12 @@ class GoalSearch extends Search {
 function index() { C = new Conv(T); const map = l => new Map(l.map((x, n) => [x, n])); ix = { item: map(T.items), skill: map(T.skills), mast: map(T.mids), mark: map(T.marks), boost: map(T.boosts.map(b => b.key)) } }
 async function init(m) {
   fresh = async () => m.tables ? JSON.parse(JSON.stringify(m.tables)) : (await fetch(m.tablesUrl)).json(); T = await fresh(); seeds = m.seeds || (m.seedsUrl ? await (await fetch(m.seedsUrl)).json() : {}); index()
-  send({ type: 'meta', model: MODEL, extras: (T.extras || []).map(x => x.id), items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), shopItems: T.shop.map(z => T.items[z[0]]), food: T.food.map(f => T.items[f[0]]), bones: T.bonepts.slice().sort((a, b) => b[1] - a[1]).map(z => T.items[z[0]]), chests: T.open.map(z => T.items[z[0]]), mm: Object.fromEntries(new Core(T, { items: [], xp: [], mxp: [] }).mm.map((l, s) => [T.skills[s], l && [...l]])), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
+  send({ type: 'meta', model: MODEL, kills: !!withKills, extras: (T.extras || []).map(x => x.id), items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), shopItems: T.shop.map(z => T.items[z[0]]), food: T.food.map(f => T.items[f[0]]), bones: T.bonepts.slice().sort((a, b) => b[1] - a[1]).map(z => T.items[z[0]]), chests: T.open.map(z => T.items[z[0]]), mm: Object.fromEntries(new Core(T, { items: [], xp: [], mxp: [] }).mm.map((l, s) => [T.skills[s], l && [...l]])), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
     acts: T.acts.filter(a => a.kind !== 'combat').map(a => [T.skills[a.skill], a.kind, a.id, a.level, a.xp, a.ms]), sell: T.sell, keep: T.keep, most: [...new Core(T, { items: [], xp: [], mxp: [] }).enough], charges: T.gloves.map(g => T.items[g[0]]), read: T.read.map(i => T.items[i]), crown: T.crown.map(i => T.items[i]), xpt: T.xpt })
 }
 /* values read from the running game replace those of the tables; the differences are reported */
 async function sync(m) {
-  const own = Object.keys(m.own || {}).sort().join(); if (own !== mine) { T = await fresh(); if (own) withOwn(T, m.own); index(); mine = own }      // consumables from the town that the player has: choices of their own, which have to be in the tables from the start
+  const own = [Object.keys(m.own || {}).sort(), m.hunt || []].join('|'); if (own !== mine) { T = await fresh(); if (Object.keys(m.own || {}).length) withOwn(T, m.own); if (m.hunt && m.hunt.length) withKills(T, m.hunt); index(); mine = own }      // consumables from the town that the player has: choices of their own, which have to be in the tables from the start
   let n = 0; const acts = T.acts.filter(a => a.kind !== 'combat'); if (m.most) T.most = m.most
   m.acts.forEach((v, k) => { if (!v) return; const a = acts[k]; for (const [f, x] of [['xp', v[0]], ['ms', v[1]]]) if (x !== null && Math.abs(a[f] - x) > 1e-9) { a[f] = x; n++ } })
   m.sell.forEach((x, i) => { if (x !== null && T.sell[i] !== x) { T.sell[i] = x; n++ } })
@@ -141,6 +143,11 @@ async function sync(m) {
   const train = new Set(Object.values(T.tiers).flat().map(x => T.acts[x].m)), never = q => q[0] === 0 && no.skill.has(T.skills[q[1]]) || q[0] === 1 && !train.has(q[1])
   T.boosts.forEach(b => { if (no.boost.has(b.key) || no.skill.size && b.reqs.some(never)) b.ok = 0 }); T.shop = T.shop.filter((z, x) => !no.shop.has(x)); if (T.packs) T.packs = T.packs.filter(i => T.shop.some(z => z[0] === i))
   if (no.skill.has('melvorD:Summoning')) { T.cfam = []; T.csyn = [] } if (no.skill.has('melvorD:Magic')) { T.auras = []; T.curses = [] } if (no.skill.has('melvorD:Prayer')) T.prayers = []; return n
+}
+/* which of these items cannot be made from here at all: {id: chain of what is missing} */
+function ask(m) {
+  T.pools = m.pools; T.found = m.found; const p = new GoalSearch(T, goalOf([]), 1, root(new Core(T, goalOf([])), m.state)), st = p.start_, R = p.realm(st), out = {}
+  for (const [id, n] of m.items) { const i = ix.item.get(id), q = [2, i, n]; if (i === undefined || p.has(st, q) || R.ok(q) && R.more(i)) continue; out[id] = p.lacks(st, q) || [['item', id]] } send({ type: 'lack', list: out })
 }
 function root(P, s) {
   const st = P.root(); st.xp.fill(0)
@@ -157,25 +164,28 @@ function root(P, s) {
   P.relink(st); st.gp = s.gp; return st
 }
 function goalOf(goals) {
-  const X = L => T.xpt[L - 1], xp = new Map(), it = new Map(), mx = new Map(), own = []; let gp = 0; const up = (m, k, v) => m.set(k, Math.max(m.get(k) || 0, v)), miss = x => { throw { kind: 'unknown', what: x } }
+  const X = L => T.xpt[L - 1], xp = new Map(), it = new Map(), mx = new Map(), own = [], fill = new Map(); let gp = 0; const up = (m, k, v) => m.set(k, Math.max(m.get(k) || 0, v)), miss = x => { throw { kind: 'unknown', what: x } }
   const get = (m, k) => m.has(k) ? m.get(k) : miss(k)
   for (const g of goals) switch (g.t) {
     case 'level': up(xp, get(ix.skill, g.skill), X(g.level)); break
     case 'item': up(it, get(ix.item, g.item), g.qty); break
+    case 'xp': up(xp, get(ix.skill, g.skill), g.xp); break
+    case 'kills': up(it, get(ix.item, 'kills:' + g.monster), g.qty); break
+    case 'pool': up(fill, get(ix.skill, g.skill), g.xp); break
     case 'gp': gp = Math.max(gp, g.qty); break
     case 'mastery': up(mx, get(ix.mast, g.action), X(g.level)); break
     case 'dungeon': up(it, get(ix.item, 'cleared:' + g.dungeon), g.qty); break
     case 'own': own.push(get(ix.boost, g.key)); break
     case 'all': for (const [s] of T.goals.all99.xp) up(xp, s, X(g.level)); if (g.mastery) for (const [m, x] of T.goals.all99m.mxp) up(mx, m, x); break
   }
-  return { label: '', xp: [...xp], items: [...it], gp, mxp: [...mx], buy: [], lost: [], own }
+  return { label: '', xp: [...xp], items: [...it], gp, mxp: [...mx], buy: [], lost: [], own, ...(fill.size ? { fill: [...fill] } : {}) }
 }
 /* shipped plans that fit: exact ones, else the next higher and lower level */
 function seedGenes(goals) {
   const out = [[], []]; let any = false
   const near = (p, L) => { const l = Object.keys(seeds).filter(k => k.startsWith(p) && /^\d+$/.test(k.slice(p.length))).map(k => +k.slice(p.length)).sort((a, b) => a - b); return [l.find(x => x >= L), l.filter(x => x < L).pop()].map(x => x === undefined ? null : seeds[p + x]) }
   for (const g of goals) {
-    let s = [null, null]; if (g.t === 'level' && SEED[g.skill]) s = near(SEED[g.skill], g.level); else if (g.t === 'all') s = g.mastery ? [T.pools && Math.max(...T.pools) > 2 && seeds.all99m_over || seeds.all99m, seeds.all99] : near('all', g.level); else if (g.t === 'dungeon') s = [seeds['dung_' + g.dungeon.split(':')[1]], null]
+    let s = [null, null]; if ((g.t === 'level' || g.t === 'xp') && SEED[g.skill]) s = near(SEED[g.skill], g.level || Math.min(99, T.xpt.filter(x => x <= g.xp).length)); else if (g.t === 'all') s = g.mastery ? [T.pools && Math.max(...T.pools) > 2 && seeds.all99m_over || seeds.all99m, seeds.all99] : near('all', g.level); else if (g.t === 'dungeon') s = [seeds['dung_' + g.dungeon.split(':')[1]], null]
     for (const n of [0, 1]) if (s[n]) { out[n].push(...s[n]); any = true }
   }
   return any ? out.filter(l => l.length) : []
@@ -325,4 +335,4 @@ async function plan(m) {
 }
 setInterval(() => send({ type: 'beat' }), 1000)      // timers of the page are slowed down while its tab is hidden, those of a worker are not
 let synced = Promise.resolve()
-self.onmessage = e => { const m = e.data; if (m.type === 'init') init(m).catch(x => send({ type: 'fail', id: 0, kind: 'error', error: String(x) })); else if (m.type === 'sync') { run++; synced = sync(m).then(n => send({ type: 'ready', changed: n })).catch(x => send({ type: 'fail', id: 0, kind: 'error', error: String(x && x.stack || x) })) } else if (m.type === 'plan') { const me = ++run; synced.then(() => me === run && plan(m)) } else if (m.type === 'stop') run++ }
+self.onmessage = e => { const m = e.data; if (m.type === 'init') init(m).catch(x => send({ type: 'fail', id: 0, kind: 'error', error: String(x) })); else if (m.type === 'sync') { run++; synced = sync(m).then(n => send({ type: 'ready', changed: n })).catch(x => send({ type: 'fail', id: 0, kind: 'error', error: String(x && x.stack || x) })) } else if (m.type === 'plan') { const me = ++run; synced.then(() => me === run && plan(m)) } else if (m.type === 'ask') synced.then(() => ask(m)).catch(x => console.error(x)); else if (m.type === 'stop') run++ }
