@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:54",
+ "time": "2026-12-23T22:59",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.7,
- "free": 4,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "22:42:34 all99m_over 6069.74 -> 6068.36 h, 464 s | 2904.94 to 4267.70 h: 6069.26 -> 6069.26 h, free 1311.18, program 1301.61, 0 of 7 exchanges",
-  "22:42:37 pray99     291.21 -> 291.21 h, 3 s | 182.88 to 242.88 h: 291.21 -> 291.21 h, free 0.50, program 0.00, 0 of 0 exchanges",
   "22:45:41 all90      945.45 -> 945.37 h, 183 s | 288.45 to 499.38 h: 945.45 -> 945.45 h, free 194.92, program 195.99, 0 of 0 exchanges",
   "22:47:41 all99      1616.82 -> 1616.82 h, 120 s | 440.74 to 752.98 h: 1616.82 -> 1616.82 h, free 267.40, program 266.60, 0 of 0 exchanges",
   "22:48:54 smith99    199.36 -> 189.51 h, 72 s | 118.18 to 181.78 h: 199.36 -> 189.51 h, free 79.94, program 53.93, 10 of 14 exchanges",
-  "22:50:29 all99      1616.82 -> 1616.82 h, 94 s | 17.62 to 480.17 h: 1616.82 -> 1616.82 h, free 415.17, program 415.26, 0 of 0 exchanges"
+  "22:50:29 all99      1616.82 -> 1616.82 h, 94 s | 17.62 to 480.17 h: 1616.82 -> 1616.82 h, free 415.17, program 415.26, 0 of 0 exchanges",
+  "22:57:05 all99m_over 6065.60 -> 6060.15 h, 395 s | 4211.30 to 5799.26 h: 6065.50 -> 6065.50 h, free 1344.41, program 1236.05, 0 of 7 exchanges",
+  "22:57:35 thiev99    228.30 -> 226.71 h, 30 s | 111.34 to 173.06 h: 228.30 -> 226.71 h, free 69.94, program 55.06, 11 of 14 exchanges"
  ],
  "plans": [
-  "22:49:38 astro40    1.443 -> 1.443 h 4 blocks 33939",
-  "22:53:19 all99m_over 6069.258 -> 6065.452 h 2822 blocks 0 | rotate 3.75/81 spread 2.76/77 trim 0.84/79 forgo 0.15/54 later 0.00/75 kitchen 0.00/75 coins 0.00/0 invest 0.00/82 looks 0.00/80 hoist 0.00/76 guards 0.00/87 ru",
-  "22:53:44 astro50    2.887 -> 2.887 h 5 blocks 22528"
+  "22:54:51 astro70    13.374 -> 13.374 h 7 blocks 9870",
+  "22:55:29 astro80    30.429 -> 30.429 h 8 blocks 6946 near 30.4",
+  "22:58:54 all80      561.411 -> 561.024 h 650 blocks 810 | stretch 0.27/233 forgo 0.08/24 looks 0.02/181 later 0.02/40 trim 0.00/6 hoist 0.00/69 coins 0.00/0 kitchen 0.00/5 guards 0.00/18 invest 0.00/235"
  ]
 }
