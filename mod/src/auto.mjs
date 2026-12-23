@@ -84,7 +84,13 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   function room() {
     const b = bank(), free = () => b.maximumSlots - b.occupiedSlots; if (free() > 1) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() > 1) return true }
-    if (free() < 1) stow(); if (free() < 1) { const p = purchase(G.SLOT); if (p) buy(p) } return free() > 0
+    if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
+  }
+  /* slots that the plan has not counted: n of them and SPARE more, those only with GP that the plan does not spend before its next step for GP (it has its own spare slots in the steps for slots) */
+  const SPARE = 10
+  function slots(n) {
+    const p = purchase(G.SLOT); if (!p) return; let left = game.gp.amount; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { if (b.money) break; if (b.k === 'buy') left -= b.gp || 0 } for (const g of S.goals) if (g.t === 'gp') left -= g.qty
+    let q = n + SPARE; while (q > n && gpOf(p, q) > left) q--; buy(p, q)
   }
   /* the plan counts single pieces of equipment as worn and up to three kinds of food as carried: with a full bank they go to places that are empty */
   function stow() {
