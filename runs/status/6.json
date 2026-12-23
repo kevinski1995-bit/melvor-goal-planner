@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:07",
+ "time": "2026-12-23T22:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 5,
+ "load": 4.4,
+ "free": 3.2,
  "lp": true,
  "trade": [
-  "21:50:57 all99      1625.49 -> 1625.48 h, 93 s | 40.49 to 539.59 h: 1625.49 -> 1625.49 h, free 439.90, program 441.32, 0 of 0 exchanges",
   "21:53:03 all60      142.37 -> 142.37 h, 126 s | 4.34 to 64.34 h: 142.37 -> 142.37 h, free 45.93, program 44.35, 0 of 7 exchanges",
   "21:54:10 str90      101.52 -> 101.52 h, 66 s | 0.76 to 60.76 h: 101.52 -> 101.52 h, free 9.08, program 9.03, 0 of 7 exchanges",
   "22:00:16 all99      1625.40 -> 1625.40 h, 366 s | 765.72 to 1261.06 h: 1625.40 -> 1625.40 h, free 305.67, program 303.27, 0 of 7 exchanges",
   "22:06:17 all90      947.97 -> 947.97 h, 360 s | 234.02 to 722.02 h: 947.97 -> 947.97 h, free 319.93, program 317.89, 0 of 7 exchanges",
-  "22:06:44 wc99       138.46 -> 138.46 h, 27 s | 0.00 to 60.00 h: 138.46 -> 138.46 h, free 78.59, program 78.22, 0 of 7 exchanges"
+  "22:06:44 wc99       138.46 -> 138.46 h, 27 s | 0.00 to 60.00 h: 138.46 -> 138.46 h, free 78.59, program 78.22, 0 of 7 exchanges",
+  "22:08:25 all80      571.89 -> 571.76 h, 101 s | 12.85 to 184.45 h: 571.76 -> 571.76 h, free 155.33, program 153.84, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:55:24 dung_StrongholdOfTheGods 1095.682 -> 1088.782 h 793 blocks 20 mine70@9.6 1102.3 | forgo 4.85/15 stretch 1.93/18 trim 0.09/16 later 0.03/15 guards 0.01/12 looks 0.00/15 invest 0.00/16 hoist 0.00/20 kitchen 0.00/7",
-  "22:02:44 all99      1625.496 -> 1625.395 h 1273 blocks 299 | stretch 0.08/161 trim 0.02/43 invest 0.01/233 forgo 0.00/24 later 0.00/76 hoist 0.00/198 looks 0.00/76",
-  "22:05:39 dung_Impending_Darkness 3284.061 -> 3266.839 h 1436 blocks 21 | trim 15.53/15 later 1.27/16 stretch 0.42/17 hoist 0.00/17 invest 0.00/18 coins 0.00/15 forgo 0.00/15 guards 0.00/25"
+  "22:09:39 all99m     6611.310 -> 6610.604 h 2581 blocks 40 | shift 11.29/78 later 0.27/80 stretch 0.21/81 rotate 0.01/82 kitchen 0.00/75 hoist 0.00/80 invest 0.00/82 spread 0.00/81 looks 0.00/76 forgo 0.00/35 guards 0.00/",
+  "22:11:01 all99m     6633.549 -> 6609.992 h 2582 blocks 46 | stretch 27.55/79 shift 0.78/77 coins 0.14/76 spread 0.12/77 later 0.04/75 looks 0.00/78 forgo 0.00/40 invest 0.00/80 hoist 0.00/77 rotate 0.00/76 rungs 0.00/76",
+  "22:12:26 att99      205.411 -> 205.294 h 161 blocks 475 mine40@1.7 205.6 | stretch 0.05/100 kitchen 0.04/2 trim 0.02/0 looks 0.01/4 hoist 0.00/13 later 0.00/0 coins 0.00/0 forgo 0.00/9 guards 0.00/0 invest 0.00/16"
  ]
 }
