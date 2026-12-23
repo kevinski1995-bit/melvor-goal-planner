@@ -1,0 +1,37 @@
+0 2026-12-23T17:11:40 machine 5
+AVG ranged magic ratio 1.007 tri 0.85 redf 1.25 red 0.05 E undefined combat:melvorD:MasterWizard:Longrange
+AVG magic ranged ratio 1.040 tri 1.1 redf 0.85 red 0.017 E undefined combat:melvorD:BanditTrainee:Defensive
+   USE melvorD:BanditTrainee:Defensive  food 2358/1873 melvorF:Mystic_Will+melvorF:Incredible_Reflexes#aura=ChargedI iv 3000 kills 425.6 regen 2516 in 4443 att 1080.944985656849 1049.2 hit 0.21307663690476192 0.208349218452154 avg 20.324794144556268 L {"Attack":51,"Strength":61,"Defence":65,"Hitpoints":74,"Ranged":80,"Magic":68,"Prayer":43,"Slayer":67}
+AVG magic melee ratio 1.000 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorD:ZombieHand:Defensive
+AVG melee magic ratio 1.001 tri 1.1 redf 0.75 red 0.0675 E undefined combat:melvorF:Shaman:Block
+AVG ranged melee ratio 1.000 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorD:Ghost:Rapid
+   pot {"name":"melvorF:Clarity_of_Thought+melvorF:Rapid_Heal|melvorF:Lethal_Toxins_Potion_IV#fam=GolbinThief+Dragon#use=Prayer_Scroll","pr":[2,8],"pot":55,"task":0,"fam":[0,9],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeAccuracyRating":10,"flatHPRegen":1,"flatCurrencyGainOnEnemyHit":30,"cnd":[["eBurn","gpDrops",200]],"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["meleeAccuracyRating",10],["flatHPRegen",1],["flatCurrencyGainOnEnemyHit",30],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5],["gpDrops@eBurn",200]]},"em":{},"ratio":0.3333333333333333,"reqs":[[0,21,7028],[3,0,31],[3,15,6]],"smax":213,"each":2,"tm":null,"tem":null,"vs":{},"hit":[[["melee","ranged","magic"],"post",["dotCurrentHP",0.1,15,2.5]],[["melee","ranged"],"out",["dotMaxHP",0.15,10,10]]],"curse":null,"casts":[null,null,null],"items":[696,718,776]}
+   mods flatAttackInterval 0/-400 
+melvorD:Ghost:Rapid L 30  acc 4503.0/4203.0 | Amulet_of_Ranged,Mithril_Gloves,Relentless_Fury_Ring,Mithril_Shield_T_G,Bronze_Crossbow,Topaz_Bolts,Undead_Enhancement_Superior,Prayer_Scroll | melvorF:Clarity_of_Thought+melvorF:Rapid_Heal|melvorF:Lethal_Toxins_Potion_IV#fam=GolbinThief+Dragon#use=Prayer_Scroll | 0 18
+accuracy     6 mean    1.2 % max 7.1 % 
+maxHit       6 mean    0.0 % max 0.0 % 
+minHit       6 mean    0.0 % max 0.0 % 
+interval     6 mean    0.0 % max 0.0 % 
+maxHP        6 mean    0.0 % max 0.0 % 
+evasion      6 mean    0.0 % max 0.0 % 
+enemyAtt     6 mean    0.4 % max 3.0 % 
+enemyHit     6 mean    1.2 % max 4.5 % 
+resist       6 mean   25.3 % max 70.0 % 
+hit          6 mean    0.7 % max 4.0 % 
+kills        6 mean   -0.2 % max 1.0 % 
+gp           6 mean   -0.3 % max 1.0 % 
+xp           6 mean    0.1 % max 3.2 % 
+hpxp         6 mean    0.1 % max 3.2 % 
+prayxp       6 mean    0.1 % max 3.2 % 
+marks       36 mean   -1.0 % max 6.2 % 
+pp           6 mean    0.1 % max 0.5 % 
+use Prayer_Scroll    2 mean    0.2 % max 0.3 % 
+potion       4 mean    0.2 % max 0.6 % 
+food         5 mean    5.5 % max 25.9 % 
+ammo         2 mean    0.4 % max 0.4 % 
+runes       16 mean    0.2 % max 0.5 % 
+use Wizards_Scroll    1 mean    0.1 % max 0.1 % 
+kills pair    3 mean   -0.0 % max 1.0 % 
+summxp       3 mean   -0.7 % max 1.7 % 
+tablets      3 mean   -0.1 % max 0.4 % 
+use Whetstone    1 mean    0.4 % max 0.4 % 
