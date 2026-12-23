@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:13",
+ "time": "2026-12-23T22:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.3,
+ "load": 4.5,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "21:58:30 all99m_over 6090.88 -> 6090.37 h, 455 s | 3012.77 to 4881.00 h: 6090.37 -> 6090.37 h, free 1859.14, program 1791.31, 0 of 7 exchanges",
-  "22:01:00 all70      275.85 -> 275.85 h, 150 s | 0.00 to 60.00 h: 275.85 -> 275.85 h, free 55.27, program 54.11, 0 of 7 exchanges",
   "22:01:03 slay80     120.96 -> 120.96 h, 3 s | 65.52 to 120.96 h: 120.96 -> 120.96 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "22:09:20 all99      1625.34 -> 1625.32 h, 496 s | 0.00 to 1042.16 h: 1625.34 -> 1625.34 h, free 908.32, program 905.16, 0 of 4 exchanges",
   "22:12:20 all60      142.37 -> 142.37 h, 179 s | 44.90 to 104.90 h: 142.37 -> 142.37 h, free 38.00, program 37.79, 0 of 7 exchanges",
-  "22:12:36 summ99     254.12 -> 254.12 h, 16 s | 111.62 to 187.74 h: 254.12 -> 254.12 h, free 97.80, program 97.79, 0 of 0 exchanges"
+  "22:12:36 summ99     254.12 -> 254.12 h, 16 s | 111.62 to 187.74 h: 254.12 -> 254.12 h, free 97.80, program 97.79, 0 of 0 exchanges",
+  "22:14:50 all99      1625.32 -> 1625.32 h, 134 s | 234.50 to 453.33 h: 1625.32 -> 1625.32 h, free 213.75, program 213.59, 0 of 0 exchanges",
+  "22:17:45 all90      947.97 -> 947.97 h, 174 s | 341.38 to 479.98 h: 947.97 -> 947.97 h, free 123.73, program 124.72, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:12:18 fletch10   0.308 -> 0.308 h 4 blocks 22517 dung_StrongholdOfTheUndead@0.0 0.3",
-  "22:12:44 fletch20   0.732 -> 0.732 h 8 blocks 7169",
-  "22:13:50 all99m     6611.310 -> 6610.478 h 2587 blocks 63 | stretch 2.18/234 spread 0.42/152 rotate 0.14/199 coins 0.11/79 later 0.02/76 looks 0.02/75"
+  "22:15:02 fletch50   4.672 -> 4.667 h 43 blocks 1836 wc20@0.0 4.7",
+  "22:15:29 fletch60   9.522 -> 9.522 h 41 blocks 1516",
+  "22:16:08 fletch70   20.672 -> 20.672 h 49 blocks 1793 near 23.6"
  ]
 }
