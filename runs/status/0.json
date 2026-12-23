@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T18:08",
+ "time": "2026-12-23T18:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 8.8,
+ "load": 6.3,
+ "free": 8.9,
  "lp": true,
  "trade": [
-  "17:49:46 all99m_over 6830.56 -> 6830.56 h, 173 s | 0.00 to 1165.21 h: 6830.56 -> 6830.56 h, free 1166.24, program 1588.06, 0 of 0 exchanges",
   "17:53:04 all99      1801.09 -> 1801.09 h, 197 s | 724.50 to 946.04 h: 1801.09 -> 1801.09 h, free 189.07, program 188.02, 0 of 7 exchanges",
   "17:53:29 cook99     185.34 -> 185.34 h, 24 s | 82.27 to 142.27 h: 185.34 -> 185.34 h, free 80.01, program 80.02, 0 of 0 exchanges",
   "18:02:51 all99m     7292.16 -> 7292.16 h, 562 s | 4616.95 to 5990.44 h: 7292.16 -> 7292.16 h, free 1237.72, program 1007.73, 0 of 7 exchanges",
   "18:06:20 all99      1800.45 -> 1800.45 h, 209 s | 0.00 to 536.64 h: 1800.45 -> 1800.45 h, free 490.99, program 482.85, 0 of 7 exchanges",
-  "18:08:18 dung_Fire_God_Dungeon 585.23 -> 585.23 h, 117 s | 460.75 to 560.59 h: 585.23 -> 585.23 h, free 92.22, program 92.22, 0 of 0 exchanges"
+  "18:08:18 dung_Fire_God_Dungeon 585.23 -> 585.23 h, 117 s | 460.75 to 560.59 h: 585.23 -> 585.23 h, free 92.22, program 92.22, 0 of 0 exchanges",
+  "18:17:44 all99m     7233.12 -> 7232.08 h, 549 s | 0.00 to 1310.45 h: 7233.12 -> 7233.12 h, free 1268.71, program 1238.54, 0 of 4 exchanges"
  ],
  "plans": [
-  "18:05:01 def60      19.077 -> 19.074 h 88 blocks 209",
-  "18:06:06 def70      34.608 -> 34.603 h 119 blocks 210 fish40@0.5 35.0",
-  "18:07:22 def80      66.695 -> 66.436 h 154 blocks 195"
+  "18:16:39 att20      0.877 -> 0.877 h 13 blocks 945 near 1.0",
+  "18:17:22 att40      5.195 -> 5.120 h 28 blocks 151",
+  "18:18:13 att50      8.899 -> 8.899 h 61 blocks 176 mine40@0.4 9.1"
  ]
 }
