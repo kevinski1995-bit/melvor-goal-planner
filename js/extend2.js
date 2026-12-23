@@ -1,7 +1,7 @@
 'use strict'
 /* Stage 2 of extend.js (MODEL 13): what every modifier does to every action comes straight from the data of the game (scopes.js), and the rest of the rules that skills.js and core.js need:
    pets and bonuses that come by themselves (T.auto), slayer coins and discounts of obstacles, what an action asks for besides levels, rare finds, the rules of each skill, Alt. Magic with other runes and Item Alchemy */
-const { rebuild, combat, flat } = require('./scopes.js')
+const { rebuild, combat, flat } = require('./scopes.js'), { fights } = require('./extend3.js')
 const second = (T, D) => {
   if (T.ext > 1) return T; const item = new Map(D.items.map(i => [i.ns + ':' + i.id, i])), S = n => T.skills.indexOf('melvorD:' + n), X = L => T.xpt[L - 1], price = id => { const z = item.get(id); return z && (z.sellsForCurrency || 'melvorD:GP') === 'melvorD:GP' ? z.sellsFor || 0 : 0 }
   const I = id => { const i = T.items.indexOf(id); if (i >= 0) return i; T.items.push(id); T.sell.push(price(id)); return T.items.length - 1 }, skill = n => D.skillData.filter(z => z.skillID === 'melvorD:' + n), all = (n, k) => skill(n).flatMap(s => (s.data[k] || []).map(r => typeof r === 'object' ? { ...r, ns: s.ns } : r)), one = (n, k) => skill(n).map(s => s.data[k]).find(x => x !== undefined)
@@ -52,6 +52,6 @@ const second = (T, D) => {
   const O = T.acts.filter(a => a.kinds); if (O.length) { const c = O[0].kinds.filter(z => z.name).map(z => ({ ...z })); T.agipot = c; const seen = new Map(); for (const a of O) for (const g of a.gear) seen.set(g[0] + '|' + (g[4] || 0), g); T.agigear = [...seen.values()]; T.agisets = O[0].sets || []; for (const a of O) { delete a.kinds; delete a.gear; delete a.sets } }
   for (const a of T.acts) if (a.pair) for (const k of ['boost', 'mast', 'pool', 'side', 'fams', 'gear', 'combos', 'sets', 'rare']) delete a[k]
   T.twoH = D.items.filter(i => (i.occupiesSlots || []).some(s => /Shield$/.test(s))).map(i => T.items.indexOf(i.ns + ':' + i.id)).filter(i => i >= 0)      // leave no hand for a shield
-  T.ext = 2; return T
+  fights(T, D, { I, item, X, keep }); T.ext = 2; return T
 }
 module.exports = { second }

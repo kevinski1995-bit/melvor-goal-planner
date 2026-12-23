@@ -206,10 +206,10 @@ class Planner extends Core {
   lack(st, a, why, k, u, sec, vi = 0) {
     const T = this.T, lv = this.levels(st), l = s => lv[this.cs.indexOf(s)] ?? 1, can = e => e.reqs.every(([s, q]) => q <= l(s))
     if (why === 'no' && T.styles[a.style].at === 'magic') {      // runs out of runes for the only spell that is strong enough
-      const s = this.spell(st, l(this.MAG), () => true), i = s ? s.runes.map(z => z[0]).find(i => st.items[i] <= 1e-9) : undefined, r = i === undefined ? '' : this.fight(st, a, lv, this.worn(st), undefined, () => true, vi); if (i !== undefined && typeof r !== 'string') throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10, s.runes.map(z => z[0]), vi))
+      const s = this.vars[vi].spl >= 0 ? T.spells[this.vars[vi].spl] : this.spell(st, l(this.MAG), () => true), i = s ? s.runes.map(z => z[0]).find(i => st.items[i] <= 1e-9) : undefined, r = i === undefined ? '' : this.fight(st, a, lv, this.worn(st), undefined, () => true, vi); if (i !== undefined && typeof r !== 'string') throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10, s.runes.map(z => z[0]), vi))
     }
     if (why === 'no') throw new Short(k, 'no')
-    if (why === 'runes') { const c = T.spells.filter(s => s.level <= l(this.MAG)).map(s => [s.runes.reduce((x, [i, q]) => x + this.unit(i) * q, 0), s]); const s = c.reduce((a, b) => b[0] < a[0] ? b : a)[1]; for (const [i, q] of s.runes) if (st.items[i] <= 1e-9) throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10 * q, s.runes.map(r => r[0]), vi)); throw new Short(k, 'no') }
+    if (why === 'runes') { const own = this.vars[vi].spl, x = T.spells.filter((s, n) => own < 0 ? !s.staff && !s.book && s.level <= l(this.MAG) : s.id.replace('~', '') === T.spells[own].id); if (own >= 0) this.need(st, [0, this.MAG, this.X(x[0].level)], k); const c = x.map(s => [s.runes.reduce((x, [i, q]) => x + this.unit(i) * q, 0), s]); const s = c.reduce((a, b) => b[0] < a[0] ? b : a)[1]; for (const [i, q] of s.runes) if (st.items[i] <= 1e-9) throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10 * q, s.runes.map(r => r[0]), vi)); throw new Short(k, 'no') }
     if (why === 'bow') {
       const at = T.styles[a.style].at
       const own = T.eq.filter(e => st.items[e.i] >= 1 - 1e-9 && can(e)), w = own.filter(e => (e.slot === 'Weapon' || e.thrown) && e.atype === at)
@@ -220,7 +220,7 @@ class Planner extends Core {
     if (why === 'req') { for (const q of this.vars[vi].reqs) this.need(st, q, k); throw new Short(k, 'no') }
     const r = this.fight(st, a, lv, this.worn(st), undefined, i => st.items[i] > 1e-9, vi); if (typeof r === 'string') throw new Short(k, 'no')
     const long = this.left(st, a, r, u, sec), rest = Math.max(60, long < 1e17 ? Math.min(long, HORIZON) : 600)
-    const dear = (t, o) => { if (t > 0.5 * rest && this.rng.next() < 0.8) { const v = this.vars[vi], w = { pr: v.pr, pot: v.pot, fam: v.fam, aur: v.aur, cur: v.cur, con: v.con, ...o }, z = new Short(k, 'bare'); z.sec = sec; z.c = this.variant(w.pr, w.pot, v.task, w.fam, w.aur, w.cur, w.con); if (z.c !== vi) throw z } }      // costs more than half the fight: better without
+    const dear = (t, o) => { if (t > 0.5 * rest && this.rng.next() < 0.8) { const z = new Short(k, 'bare'); z.sec = sec; z.c = this.vary(this.vars[vi], o); if (z.c !== vi) throw z } }      // costs more than half the fight: better without
     if (why === 'bones') { const b = T.bonepts.map(([i, h]) => [this.now(st, i, Math.max(1, r.pp * rest / this.bonePt[i])), i]).filter(z => z[0] < 1e16); if (!b.length) throw new Short(k, 'no'); if (!(u[0] === 'xp' && u[1] === this.PRAY)) dear(Math.min(...b.map(z => z[0])), { pr: [] }); const i = this.pickLong(b)[1]; throw new Short(k, 'item', i, Math.max(1, r.pp * rest / this.bonePt[i] * 1.02)) }
     if (why === 'potion') { const i = T.cpots[this.vars[vi].pot].i, q = -this.item(r, i); dear(this.now(st, i, Math.max(1, q * rest)), { pot: -1 }); throw new Short(k, 'item', i, Math.max(1, q * rest * 1.02)) }
     if (why === 'extra') { const v = this.vars[vi], i = v.items.find(i => !(st.items[i] > 1e-9)), own = v.con >= 0 && T.ccons[v.con].i === i; if (own || v.fam.some(f => T.cfam[f].i === i)) dear(this.now(st, i, Math.max(1, -this.item(r, i) * rest)), own ? { con: -1 } : { fam: [] }); throw new Short(k, 'item', i, Math.max(1, -this.item(r, i) * rest * 1.02)) }
@@ -387,7 +387,7 @@ class Planner extends Core {
   reroute(pl, k, s2, i, sec) {
     const T = this.T, g = pl.genes, x = g[k]; let n = 0; const needs = a => (a.inp || []).some(z => z[0] === i)
     for (let p = k + 1; p < g.length; p++) {
-      const y = g[p]; if (y.k !== 'do') continue; const a = this.act(y.a); if (a.kind === 'combat') { const v = this.vars[y.c]; if (v.pot >= 0 && T.cpots[v.pot].i === i) { const f = n => T.items[n].replace(/_I*V?$/, ''), l = T.cpots.map((z, n) => [z.i, n]).filter(z => z[0] > i && f(z[0]) === f(i)); g[p] = { ...y, c: this.variant(v.pr, l.length ? l[l.length - 1][1] : -1, v.task, v.fam, v.aur, v.cur, v.con) }; n++ } continue } const c = a.combos[y.c]
+      const y = g[p]; if (y.k !== 'do') continue; const a = this.act(y.a); if (a.kind === 'combat') { const v = this.vars[y.c]; if (v.pot >= 0 && T.cpots[v.pot].i === i) { const f = n => T.items[n].replace(/_I*V?$/, ''), l = T.cpots.map((z, n) => [z.i, n]).filter(z => z[0] > i && f(z[0]) === f(i)); g[p] = { ...y, c: this.vary(v, { pot: l.length ? l[l.length - 1][1] : -1 }) }; n++ } continue } const c = a.combos[y.c]
       if (c && c.pot && c.pot[0] === i) {      // a potion of a tier that is only made as a better one now: that one, or none
         const rest = z => z.name.split('+').filter(w => !/_Potion_I*V?$/.test(w)).join('+'), l = a.combos.map((z, n) => [z.pot && this.unit(z.pot[0]) < 1e15 && z.pot[0] !== i && z.name.split('+')[0].replace(/_I*V?$/, '') === c.name.split('+')[0].replace(/_I*V?$/, '') ? 0 : z.pot ? 2 : 1, n]).filter(z => z[0] < 2 && rest(a.combos[z[1]]) === rest(c)).sort((x, y) => x[0] - y[0] || y[1] - x[1]); if (l.length) { g[p] = { ...y, c: l[0][1] }; n++; continue } return false
       }
@@ -397,7 +397,7 @@ class Planner extends Core {
   makers(i) { if (!this.makers_) { this.makers_ = new Map(); for (const k of this.keys) for (const n of this.T.tiers[k]) { const a = this.T.acts[n]; for (const [o] of a.perfect >= 0 ? [...a.out, [a.perfect]] : a.out || []) { if (!this.makers_.has(o)) this.makers_.set(o, []); this.makers_.get(o).push(a) } } } return this.makers_.get(i) || [] }      // actions that make it, also when an ingredient cannot be had yet
   spoil(i) { return !!this.byItem && this.byItem.has(i) && this.unit(i) >= 1e15 }      // drops from fights only, and none of them can be won now
   hard(st, i) { this.sources(this.live(st), 'gp', 0); return this.stronger(st, this.byItem.get(i) || []) }     // an item from fights that cannot be won or entered yet
-  onTask(c) { const v = this.vars[c]; return v.t1 ??= this.variant(v.pr, v.pot, 1, v.fam, v.aur, v.cur, v.con) }
+  onTask(c) { const v = this.vars[c]; return v.t1 ??= this.vary(v, { task: 1 }) }
   /* familiars that bring money in a fight, as far as they can be made now */
   money(st) {
     const f = this.T.cfam, L = this.level(st.xp[this.SUM]), ok = n => st.items[f[n].i] >= 1 || f[n].level <= L && st.marks[f[n].mark] >= 1, a = f.findIndex(z => z.id === 'GolbinThief'), b = f.findIndex(z => z.id === 'Minotaur'), o = []; if (a < 0 || b < 0 || !ok(a)) return o
