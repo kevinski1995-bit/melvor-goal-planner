@@ -1,0 +1,43 @@
+0 2026-12-23T16:24:34 machine 8
+   USE melvorD:Golbin:Accurate  food 56/0 melvorF:Mystic_Will+melvorF:Improved_Reflexes iv 3200 kills 481 regen 1036 in 1084 att 674.6296029155558 673.8 hit 0.13852813852813853 0.1442564559216385 avg 11.152263374485596 L {"Attack":30,"Strength":31,"Defence":18,"Hitpoints":34,"Ranged":27,"Magic":26,"Prayer":34,"Slayer":32}
+AVG magic ranged ratio 0.993 tri 1.1 redf 0.85 red 0 E undefined combat:melvorF:Vampire:Defensive
+AVG ranged melee ratio 1.014 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorD:AdultFarmer:Rapid
+AVG melee melee ratio 0.995 tri 1 redf 1 red 0.07 E undefined combat:melvorF:PurpleGooMonster:Block
+   pot {"name":"melvorF:Thick_Skin+melvorF:Burst_of_Strength|melvorF:Diamond_Luck_Potion_IV#fam=GolbinThief+Yak#use=Prayer_Scroll","pr":[0,1],"pot":39,"task":0,"fam":[0,7],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeEvasion":10,"meleeMaxHit":5,"attackRolls":1,"flatCurrencyGainOnEnemyHit":30,"flatResistance":1,"gpPerHitTaken":30,"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["meleeEvasion",10],["meleeMaxHit",5],["attackRolls",1],["flatCurrencyGainOnEnemyHit",30],["flatResistance",1],["gpPerHitTaken",30],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5]]},"em":{},"ratio":0.6666666666666666,"reqs":[[0,21,276],[3,0,31],[3,13,6]],"smax":175,"each":2,"tm":null,"tem":null,"vs":{},"hit":[],"curse":null,"casts":[null,null,null],"items":[696,715,776]}
+   mods maxHit 0/20 agi:melvorF:RopeSwing,agi:melvorF:BalanceBeam,agi:melvorF:BalanceSeesaw,agi:melvorF:CaveClimb,agi:melvorF:CliffBalance
+melvorF:PurpleGooMonster:Block L 5  mh 47.0/49.0 | Steel_Shield_T_G,Fire_Cape,Relentless_Fury_Ring,Green_Party_Hat,Iron_Scimitar,Gods_Enhancement_Superior,Prayer_Scroll | melvorF:Thick_Skin+melvorF:Burst_of_Strength|melvorF:Diamond_Luck_Potion_IV#fam=GolbinThief+Yak#use=Prayer_Scroll | 5 20
+AVG ranged melee ratio 0.992 tri 1.1 redf 0.95 red 0.019 E undefined combat:melvorD:HillGiant:Longrange
+AVG ranged ranged ratio 1.008 tri 1 redf 1 red 0.1 E undefined combat:melvorD:BanditTrainee:Accurate
+AVG ranged melee ratio 1.002 tri 1.1 redf 0.95 red 0.019 E undefined combat:melvorF:Mummy:Accurate
+AVG magic melee ratio 0.999 tri 0.85 redf 1.25 red 0.05 E undefined combat:melvorF:GreenGooMonster:Magic
+AVG ranged melee ratio 0.972 tri 1.1 redf 0.95 red 0 E undefined combat:melvorD:Zombie:Longrange
+AVG melee magic ratio 1.002 tri 1.1 redf 0.75 red 0.0225 E undefined combat:melvorF:Angel:Block
+AVG melee magic ratio 1.000 tri 1.1 redf 0.75 red 0.0225 E undefined combat:melvorD:DarkWizard:Slash
+AVG melee melee ratio 1.005 tri 1 redf 1 red 0.08 E undefined combat:melvorF:UndeadWerewolf:Slash
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean   -0.3 % max 4.1 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.1 % max 1.2 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean   -0.2 % max 4.3 % 
+enemyHit    12 mean    1.9 % max 6.2 % 
+resist      10 mean   33.8 % max 90.0 % 
+hit         12 mean   10.6 % max 79.0 % 
+kills       12 mean   -0.3 % max 5.7 % 
+gp          12 mean    0.1 % max 3.2 % 
+xp          12 mean    0.2 % max 1.9 % 
+hpxp        12 mean    0.2 % max 1.9 % 
+prayxp       9 mean    0.3 % max 1.9 % 
+marks       58 mean   -0.8 % max 7.0 % 
+pp           9 mean    0.2 % max 0.8 % 
+food        12 mean   -1.3 % max 10.2 % only model: 1
+ammo         6 mean    0.2 % max 0.8 % 
+use Wizards_Scroll    1 mean    0.0 % max 0.0 % 
+runes        7 mean   -0.6 % max 1.1 % 
+use Prayer_Scroll    4 mean   -0.1 % max 0.2 % 
+kills pair    5 mean   -1.2 % max 5.7 % 
+summxp       7 mean   -0.2 % max 0.7 % 
+tablets      7 mean    0.0 % max 0.6 % 
+potion       4 mean    0.2 % max 0.5 % 
+use Whetstone    2 mean    0.7 % max 1.4 % 

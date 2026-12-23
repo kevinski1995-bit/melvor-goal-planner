@@ -1,0 +1,44 @@
+0 2026-12-23T16:24:35 machine 8
+AVG ranged melee ratio 1.005 tri 1.1 redf 0.95 red 0.028499999999999998 E undefined combat:melvorD:GiantCrab:Rapid
+   USE melvorD:GiantCrab:Rapid  food 1093/1527 |melvorF:Melee_Evasion_Potion_IV iv 2600 kills 97.4 regen 3088 in 4635 att 1335.7554014975124 1338 hit 0.16627887651653647 0.16666666666666666 avg 20.7847533632287 L {"Attack":55,"Strength":48,"Defence":42,"Hitpoints":31,"Ranged":34,"Magic":30,"Prayer":51,"Slayer":39}
+AVG melee ranged ratio 0.990 tri 0.85 redf 1.25 red 0 E undefined combat:melvorD:BanditTrainee:Stab
+   pot {"name":"|melvorF:Magic_Assistance_Potion_II#fam=Minotaur+Dragon","pr":[],"pot":17,"task":0,"fam":[3,9],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"magicAccuracyRating":8,"magicEvasion":8,"ign":1,"ignore:BurnDOT":10,"ignore:Frostburn":10,"meleeMaxHit":3,"meleeAccuracyRating":3,"cnd":[["eBurn","meleeMaxHit",10],["eBurn","meleeAccuracyRating",10]],"flat_":[["magicAccuracyRating",8],["magicEvasion",8],["ign",1],["ignore:BurnDOT",10],["ignore:Frostburn",10],["meleeMaxHit",3],["meleeAccuracyRating",3],["meleeMaxHit@eBurn",10],["meleeAccuracyRating@eBurn",10]]},"em":{},"ratio":0,"reqs":[[3,6,31],[3,15,16]],"smax":270,"each":2,"tm":null,"tem":null,"vs":{},"hit":[[["melee","ranged","magic"],"post",["dotCurrentHP",0.1,15,2.5]]],"curse":null,"casts":[null,null,null],"items":[707,718]}
+   mods  agi:melvorF:CargoNet,agi:melvorF:RopeJump,agi:melvorF:SteppingStones
+melvorD:BanditTrainee:Stab L 5  mh 34.0/33.0 | Steel_Shield_T_S,Bronze_Gloves,Elite_Amulet_of_Glory,Iron_Platebody_T_G,Boots_Of_Stealth | |melvorF:Magic_Assistance_Potion_II#fam=Minotaur+Dragon | 3 17
+AVG melee magic ratio 0.995 tri 1.1 redf 0.75 red 0.0525 E undefined combat:melvorF:Priest:Block
+AVG ranged melee ratio 1.005 tri 1.1 redf 0.95 red 0.056999999999999995 E undefined combat:melvorF:GreenGooMonster:Longrange
+AVG magic melee ratio 1.006 tri 0.85 redf 1.25 red 0.0375 E undefined combat:melvorD:GiantCrab:Defensive
+RUNE melvorD:GiantCrab:Defensive melvorD:Mind_Rune 945 820 |melvorF:Diamond_Luck_Potion_I#fam=Yak#aura=FuryI#curse=BlindingI [[492,3],[503,1],[498,4]] cast [[[500,3],[507,1]],[[499,2],[502,1]]] kills 251 248 natt 0 iv 3000 Earth_Acolyte_Wizard_Hat,Leather_Chaps,Staff_of_Water,Book_Of_Scholars,Gods_Enhancement_Superior
+RUNE melvorD:GiantCrab:Defensive melvorD:Body_Rune 473 410 |melvorF:Diamond_Luck_Potion_I#fam=Yak#aura=FuryI#curse=BlindingI [[492,3],[503,1],[498,4]] cast [[[500,3],[507,1]],[[499,2],[502,1]]] kills 251 248 natt 0 iv 3000 Earth_Acolyte_Wizard_Hat,Leather_Chaps,Staff_of_Water,Book_Of_Scholars,Gods_Enhancement_Superior
+   pot {"name":"|melvorF:Diamond_Luck_Potion_I#fam=Yak#aura=FuryI#curse=BlindingI","pr":[],"pot":36,"task":0,"fam":[7],"aur":1,"cur":0,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"attackRolls":1,"flatResistance":1,"flatMaxHit":2.5,"magicEvasion":5,"flat_":[["attackRolls",1],["flatResistance",1],["flatMaxHit",2.5],["magicEvasion",5]]},"em":{},"ratio":0,"reqs":[[0,8,7842]],"smax":154,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":{"accuracyRating":-5},"casts":[{"id":"FuryI","level":25,"runes":[[500,3],[507,1]],"mods":[["flatMaxHit",2.5],["magicEvasion",5]],"item":-1},{"id":"BlindingI","level":10,"runes":[[499,2],[502,1]],"mods":[["accuracyRating",-5]]},null],"items":[715,500,507,499,502]}
+   mods maxHit 0/4 agi:melvorF:CargoNet,agi:melvorF:BalanceBeam,agi:melvorF:SteppingStones,agi:melvorF:GapJump,agi:melvorF:RockClimb
+melvorD:GiantCrab:Defensive L 30  min 11.0/10.0 | Earth_Acolyte_Wizard_Hat,Leather_Chaps,Staff_of_Water,Gods_Enhancement_Superior | |melvorF:Diamond_Luck_Potion_I#fam=Yak#aura=FuryI#curse=BlindingI | 5 20
+AVG melee magic ratio 0.986 tri 1.1 redf 0.75 red 0 E undefined combat:melvorD:Wizard:Block
+AVG melee ranged ratio 1.014 tri 0.85 redf 1.25 red 0 E undefined combat:melvorD:Bandit:Stab
+   USE melvorD:MithrilKnight:Accurate  food 138/262 melvorF:Thick_Skin+melvorF:Mystic_Will#use=Prayer_Scroll iv 3000 kills 249.4 regen 1885 in 2185 att 951.4086852195373 958.8 hit 0.09888980263157894 0.09532749269920736 avg 23.905908096280086 L {"Attack":31,"Strength":40,"Defence":50,"Hitpoints":35,"Ranged":44,"Magic":38,"Prayer":34,"Slayer":53}
+accuracy    12 mean    0.0 % max 0.4 % 
+maxHit      12 mean    0.4 % max 3.0 % 
+minHit      12 mean    0.8 % max 10.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.4 % 
+evasion     12 mean    0.0 % max 0.0 % 
+enemyAtt    12 mean   -1.8 % max 21.1 % 
+enemyHit    12 mean    1.7 % max 5.5 % 
+resist       9 mean   10.7 % max 42.5 % 
+hit         12 mean    1.1 % max 13.0 % 
+kills       12 mean    0.5 % max 2.9 % 
+kills pair    2 mean   -0.1 % max 0.2 % 
+summxp       6 mean   -0.8 % max 1.7 % 
+tablets      6 mean   -0.1 % max 0.8 % 
+gp          12 mean    0.2 % max 3.9 % 
+xp          12 mean    0.5 % max 3.2 % 
+hpxp        12 mean    0.5 % max 3.2 % 
+prayxp       6 mean    0.8 % max 3.2 % 
+marks       57 mean   -1.5 % max 13.9 % 
+pp           6 mean   -0.2 % max 1.1 % 
+use Whetstone    3 mean   -0.0 % max 0.2 % 
+use Prayer_Scroll    3 mean   -0.3 % max 1.0 % 
+potion       7 mean    0.2 % max 0.7 % 
+food         8 mean   -9.9 % max 47.3 % 
+ammo         3 mean    0.3 % max 0.7 % 
+runes        7 mean    4.2 % max 15.2 % 
