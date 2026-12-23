@@ -1,0 +1,42 @@
+0 2026-12-23T16:46:08 machine 1
+AVG ranged melee ratio 1.001 tri 1.1 redf 0.95 red 0.0475 E undefined combat:melvorD:SweatyMonster:Accurate
+AVG magic ranged ratio 1.004 tri 1.1 redf 0.85 red 0.0255 E undefined combat:melvorD:BanditTrainee:Magic
+   USE melvorD:BanditTrainee:Magic  food 66/109 #use=Wizards_Scroll iv 2600 kills 246 regen 6522 in 6648 att 1298.0153085781997 1299.2 hit 0.2523683630755673 0.24522783251231528 avg 20.86629001883239 L {"Attack":23,"Strength":29,"Defence":35,"Hitpoints":30,"Ranged":26,"Magic":21,"Prayer":29,"Slayer":28}
+   mods evasion 0/-10 
+melvorD:BanditTrainee:Magic L 30  ev 4539.0/4085.0 res 2.55/4.25 | Absorbing_Shield,Air_Acolyte_Wizard_Hat,Warlock_Amulet,Magic_Wand_Basic,Wizards_Scroll | #use=Wizards_Scroll | 0 20
+AVG ranged melee ratio 1.022 tri 1.1 redf 0.95 red 0.1235 E undefined combat:melvorD:MossGiant:Rapid
+   USE melvorD:MossGiant:Rapid  food 2598/3239 melvorF:Burst_of_Strength+melvorF:Protect_from_Melee#fam=Cyclops+Yak#use=Prayer_Scroll iv 2600 kills 261 regen 6612 in 10002 att 876.3837930164061 886.4 hit 0.19999999999999996 0.210514440433213 avg 53.60128617363344 L {"Attack":99,"Strength":72,"Defence":69,"Hitpoints":90,"Ranged":77,"Magic":99,"Prayer":78,"Slayer":85}
+AVG melee magic ratio 0.995 tri 1.1 redf 0.75 red 0.06 E undefined combat:melvorF:Angel:Slash
+   mods prayerPointCost 20/15 agi:melvorF:RopeClimb,agi:melvorF:RopeJump,agi:melvorF:PipeBalance,agi:melvorF:GapJump
+melvorF:Angel:Slash L 70  mh 213.0/195.0 min 7.0/6.0 | Amulet_of_Torture,Air_Acolyte_Wizard_Robes,Rune_Platelegs_T_G,Relentless_Fury_Ring,Slayer_Cowl_Basic,Iron_Scimitar,Undead_Enhancement_2,Gods_Enhancement_Superior | #fam=Cyclops+Dragon | 4 19
+AVG melee ranged ratio 0.998 tri 0.85 redf 1.25 red 0 E undefined combat:melvorD:RangedGolbin:Slash
+   USE melvorD:RangedGolbin:Slash  food 510/947 melvorF:Burst_of_Strength+melvorF:Clarity_of_Thought#use=Whetstone iv 2200 kills 261.4 regen 1153 in 2115 att 794.4558960441482 790.2 hit 0.19145299145299147 0.19083776259174892 avg 14.025198938992041 L {"Attack":12,"Strength":9,"Defence":17,"Hitpoints":15,"Ranged":18,"Magic":17,"Prayer":9,"Slayer":15}
+AVG ranged ranged ratio 0.999 tri 1 redf 1 red 0.11 E undefined combat:melvorF:Vampire:Longrange
+AVG melee melee ratio 1.007 tri 1 redf 1 red 0.05 E undefined combat:melvorF:ScatteredGooMonster:Stab
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.8 % max 9.2 % 
+minHit      12 mean    1.4 % max 16.7 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.9 % max 11.1 % 
+enemyAtt    12 mean    0.2 % max 2.1 % 
+enemyHit    12 mean    1.4 % max 7.5 % 
+resist      11 mean    4.1 % max 36.3 % only model: 1
+hit         12 mean    1.8 % max 18.8 % 
+kills       12 mean    0.3 % max 1.5 % 
+gp          12 mean    0.7 % max 3.2 % 
+xp          12 mean    0.6 % max 1.8 % 
+hpxp        12 mean    0.6 % max 1.8 % 
+prayxp       6 mean    0.6 % max 1.5 % 
+marks       58 mean   -0.9 % max 9.0 % 
+pp           6 mean   -0.1 % max 1.0 % 
+use Prayer_Scroll    3 mean   -0.0 % max 0.9 % 
+potion       6 mean    0.1 % max 1.0 % 
+ammo         5 mean    0.2 % max 1.1 % 
+food         7 mean  -15.2 % max 46.1 % 
+use Wizards_Scroll    2 mean    0.3 % max 0.8 % 
+runes       13 mean    0.1 % max 1.2 % 
+kills pair    5 mean    0.4 % max 1.0 % 
+summxp       5 mean   -0.6 % max 1.0 % 
+tablets      5 mean    0.0 % max 0.5 % 
+use Whetstone    1 mean   -0.4 % max 0.4 % 
