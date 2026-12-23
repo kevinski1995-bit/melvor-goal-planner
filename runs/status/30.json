@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:16",
+ "time": "2026-12-23T22:21",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 5.2,
+ "load": 5,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "22:04:07 all70      275.86 -> 275.86 h, 107 s | 28.77 to 103.45 h: 275.86 -> 275.86 h, free 67.94, program 67.60, 0 of 7 exchanges",
   "22:04:16 astro99m   511.09 -> 511.09 h, 9 s | 1.68 to 78.46 h: 511.09 -> 511.09 h, free 135.60, program 135.60, 0 of 0 exchanges",
   "22:05:42 all99      1625.50 -> 1625.50 h, 85 s | 227.58 to 447.94 h: 1625.50 -> 1625.50 h, free 213.83, program 213.38, 0 of 0 exchanges",
   "22:07:24 all60      142.37 -> 142.37 h, 102 s | 5.98 to 65.98 h: 142.37 -> 142.37 h, free 44.12, program 43.61, 0 of 7 exchanges",
   "22:07:53 craft99m_over 938.37 -> 938.37 h, 28 s | 265.82 to 428.75 h: 938.37 -> 938.37 h, free 170.19, program 182.98, 0 of 0 exchanges",
-  "22:13:55 all99      1625.50 -> 1625.50 h, 362 s | 436.54 to 1203.85 h: 1625.50 -> 1625.50 h, free 572.65, program 566.81, 0 of 7 exchanges"
+  "22:13:55 all99      1625.50 -> 1625.50 h, 362 s | 436.54 to 1203.85 h: 1625.50 -> 1625.50 h, free 572.65, program 566.81, 0 of 7 exchanges",
+  "22:18:31 all60      142.37 -> 142.37 h, 96 s | 28.33 to 88.33 h: 142.37 -> 142.37 h, free 49.15, program 48.50, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:11:28 slay99     455.879 -> 455.478 h 214 blocks 190 | stretch 0.39/78 trim 0.01/7 forgo 0.00/6 looks 0.00/5 hoist 0.00/16 kitchen 0.00/6 invest 0.00/16 coins 0.00/1 later 0.00/0 guards 0.00/0",
-  "22:14:09 pray99     319.088 -> 314.341 h 221 blocks 140 all70@2.9 319.3 | stretch 2.19/69 forgo 1.84/13 later 0.46/2 looks 0.14/5 hoist 0.11/17 trim 0.00/0 guards 0.00/0 coins 0.00/0 invest 0.00/30 kitchen 0.00/0",
-  "22:14:35 dung_Chicken_Coop 0.449 -> 0.449 h 22 blocks 2039"
+  "22:20:44 magic90    191.655 -> 191.655 h 71 blocks 1150 | looks 0.00/0 guards 0.00/0 anneal 0.00/77 later 0.00/0 invest 0.00/34 hoist 0.00/21 trim 0.00/0 coins 0.00/0 kitchen 0.00/0 forgo 0.00/0",
+  "22:20:58 fish10     0.293 -> 0.293 h 5 blocks 23971 near 0.3",
+  "22:21:41 fish20     0.700 -> 0.700 h 8 blocks 9871 fletch80@0.2 0.7"
  ]
 }
