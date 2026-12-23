@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T15:15",
+ "time": "2026-12-23T15:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 4.3,
+ "load": 4.6,
+ "free": 8.1,
  "lp": true,
  "trade": [
-  "14:53:20 all80      583.05 -> 583.05 h, 122 s | 128.50 to 242.50 h: 583.05 -> 583.05 h, free 110.62, program 110.10, 0 of 7 exchanges",
-  "14:57:49 all99m     6079.37 -> 6079.37 h, 268 s | 3427.65 to 4255.49 h: 6079.37 -> 6079.37 h, free 803.47, program 788.77, 0 of 7 exchanges",
-  "15:00:25 dung_Fire_God_Dungeon 599.59 -> 596.73 h, 156 s | 240.86 to 385.55 h: 599.51 -> 596.73 h, free 120.28, program 102.62, 2 of 10 exchanges",
-  "15:02:51 all70      292.18 -> 292.18 h, 145 s | 52.89 to 115.50 h: 292.18 -> 292.18 h, free 59.52, program 58.06, 0 of 7 exchanges",
-  "15:09:54 all90      1011.49 -> 1011.10 h, 423 s | 21.88 to 480.68 h: 1011.49 -> 1011.49 h, free 399.57, program 395.35, 0 of 7 exchanges",
-  "15:10:29 fish99m    465.66 -> 465.66 h, 34 s | 240.08 to 443.73 h: 465.66 -> 465.66 h, free 223.96, program 219.28, 0 of 7 exchanges"
+  "15:10:29 fish99m    465.66 -> 465.66 h, 34 s | 240.08 to 443.73 h: 465.66 -> 465.66 h, free 223.96, program 219.28, 0 of 7 exchanges",
+  "15:18:07 all99      1794.08 -> 1794.08 h, 457 s | 624.90 to 1376.27 h: 1794.08 -> 1794.08 h, free 602.10, program 538.96, 0 of 1 exchanges",
+  "15:18:59 all90      1009.42 -> 1009.42 h, 52 s | 0.00 to 212.59 h: 1009.42 -> 1009.42 h, free 208.41, program 207.92, 0 of 0 exchanges",
+  "15:19:04 magic99    419.17 -> 419.17 h, 5 s | 167.94 to 277.79 h: 419.17 -> 419.17 h, free 171.12, program 171.12, 0 of 0 exchanges",
+  "15:22:22 all99      1794.08 -> 1794.08 h, 198 s | 867.13 to 1140.62 h: 1794.08 -> 1794.08 h, free 284.06, program 273.92, 0 of 7 exchanges",
+  "15:25:05 all80      582.91 -> 582.91 h, 162 s | 15.01 to 342.15 h: 582.91 -> 582.91 h, free 296.50, program 289.16, 0 of 7 exchanges"
  ],
  "plans": [
-  "15:13:21 pray80     141.567 -> 141.128 h 231 blocks 16",
-  "15:13:53 slay90     236.774 -> 236.438 h 170 blocks 80",
-  "15:14:11 slay80     122.689 -> 122.664 h 168 blocks 290"
+  "15:22:49 dung_Spider_Forest 2.555 -> 2.557 h 91 blocks 355",
+  "15:23:20 dung_Frozen_Cove 3.792 -> 3.757 h 68 blocks 434",
+  "15:23:53 dung_Deep_Sea_Ship 4.307 -> 4.295 h 66 blocks 312"
  ]
 }
