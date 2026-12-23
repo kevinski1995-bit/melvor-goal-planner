@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T15:23",
+ "time": "2026-12-23T15:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.1,
+ "load": 4.4,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "15:06:38 all90      1012.41 -> 1012.41 h, 235 s | 334.79 to 494.80 h: 1012.41 -> 1012.41 h, free 155.26, program 152.15, 0 of 7 exchanges",
-  "15:12:33 all99m     6066.51 -> 6065.93 h, 355 s | 2380.99 to 4203.62 h: 6066.51 -> 6066.51 h, free 1444.35, program 1410.74, 0 of 7 exchanges",
-  "15:12:53 cook99     191.97 -> 191.97 h, 19 s | 79.05 to 140.10 h: 191.97 -> 191.97 h, free 79.91, program 79.91, 0 of 0 exchanges",
   "15:13:27 all80      583.09 -> 583.09 h, 33 s | 0.00 to 170.33 h: 583.09 -> 583.09 h, free 174.32, program 173.99, 0 of 0 exchanges",
   "15:21:46 all99m     6065.93 -> 6064.22 h, 499 s | 4444.80 to 5356.34 h: 6065.93 -> 6064.22 h, free 907.24, program 885.40, 1 of 7 exchanges",
-  "15:23:14 dung_Infernal_Stronghold 168.58 -> 168.52 h, 87 s | 13.36 to 73.36 h: 168.58 -> 168.52 h, free 49.83, program 49.01, 1 of 11 exchanges"
+  "15:23:14 dung_Infernal_Stronghold 168.58 -> 168.52 h, 87 s | 13.36 to 73.36 h: 168.58 -> 168.52 h, free 49.83, program 49.01, 1 of 11 exchanges",
+  "15:24:17 all70      291.61 -> 291.61 h, 62 s | 66.10 to 136.21 h: 291.61 -> 291.61 h, free 66.76, program 66.87, 0 of 0 exchanges",
+  "15:29:30 all90      1012.41 -> 1012.41 h, 313 s | 438.46 to 682.45 h: 1012.41 -> 1012.41 h, free 200.89, program 197.08, 0 of 7 exchanges",
+  "15:30:01 fletch99   205.33 -> 205.33 h, 31 s | 7.01 to 67.01 h: 205.33 -> 205.33 h, free 74.01, program 73.04, 0 of 7 exchanges"
  ],
  "plans": [
-  "15:22:02 all70      291.959 -> 291.606 h 486 blocks 323",
-  "15:22:38 smith60    9.997 -> 9.997 h 21 blocks 1814",
-  "15:23:11 smith70    23.325 -> 23.325 h 23 blocks 1472"
+  "15:31:12 cook40     3.257 -> 3.257 h 32 blocks 824",
+  "15:32:26 all99m     6064.223 -> 6063.669 h 2489 blocks 66",
+  "15:33:04 cook50     5.508 -> 5.508 h 35 blocks 394"
  ]
 }
