@@ -1,0 +1,48 @@
+0 2026-12-23T16:48:22 machine 9
+AVG magic melee ratio 1.016 tri 0.85 redf 1.25 red 0.05 E undefined combat:melvorF:UndeadWerewolf:Magic
+RUNE melvorF:UndeadWerewolf:Magic melvorD:Mind_Rune 1410 1138 melvorF:Rapid_Heal+melvorF:Hawk_Eye|melvorF:Diamond_Luck_Potion_I#fam=Occultist#aura=SurgeI#curse=BlindingII#use=Prayer_Scroll [[492,5],[505,1],[498,7]] cast [[[492,3],[507,1]],[[499,3],[502,1]]] kills 316 318 natt 0 iv 2900 Air_Acolyte_Wizard_Boots,Enchanted_Cape,Green_Dhide_Chaps_U,Slayer_Wizard_Hat_Strong,Fire_Battlestaff,Undead_Enhancement_Superior
+RUNE melvorF:UndeadWerewolf:Magic melvorD:Body_Rune 470 379 melvorF:Rapid_Heal+melvorF:Hawk_Eye|melvorF:Diamond_Luck_Potion_I#fam=Occultist#aura=SurgeI#curse=BlindingII#use=Prayer_Scroll [[492,5],[505,1],[498,7]] cast [[[492,3],[507,1]],[[499,3],[502,1]]] kills 316 318 natt 0 iv 2900 Air_Acolyte_Wizard_Boots,Enchanted_Cape,Green_Dhide_Chaps_U,Slayer_Wizard_Hat_Strong,Fire_Battlestaff,Undead_Enhancement_Superior
+   USE melvorF:UndeadWerewolf:Magic  food 369/614 melvorF:Rapid_Heal+melvorF:Hawk_Eye|melvorF:Diamond_Luck_Potion_I#fam=Occultist#aura=SurgeI#curse=BlindingII#use=Prayer_Scroll iv 2900 kills 318.4 regen 10081 in 10728 att 907.470063440376 910.2 hit 0.3117740876254808 0.3232256646890793 avg 36.4649898028552 L {"Attack":57,"Strength":44,"Defence":45,"Hitpoints":38,"Ranged":60,"Magic":57,"Prayer":57,"Slayer":33}
+   pot {"name":"melvorF:Rapid_Heal+melvorF:Hawk_Eye|melvorF:Diamond_Luck_Potion_I#fam=Occultist#aura=SurgeI#curse=BlindingII#use=Prayer_Scroll","pr":[8,9],"pot":36,"task":0,"fam":[1],"aur":0,"cur":4,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"flatHPRegen":1,"rangedAccuracyRating":15,"rangedEvasion":20,"rangedMaxHit":5,"attackRolls":1,"evasion":10,"flatAttackInterval":-100,"flatPrayerPointCost":-1,"prayerPointPreservationChance":5,"flat_":[["flatHPRegen",1],["rangedAccuracyRating",15],["rangedEvasion",20],["rangedMaxHit",5],["attackRolls",1],["evasion",10],["flatAttackInterval",-100],["flatPrayerPointCost",-1],["prayerPointPreservationChance",5]]},"em":{"evasion":-10},"ratio":0.6666666666666666,"reqs":[[0,21,13363],[0,8,13363]],"smax":40,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":{"accuracyRating":-10},"casts":[{"id":"SurgeI","level":15,"runes":[[492,3],[507,1]],"mods":[["flatAttackInterval",-100],["rangedEvasion",5]],"item":-1},{"id":"BlindingII","level":30,"runes":[[499,3],[502,1]],"mods":[["accuracyRating",-10]]},null],"items":[703,492,507,499,502,776]}
+   mods accuracyRating 8/26 agi:melvorF:CargoNet,agi:melvorF:BalanceBeam
+melvorF:UndeadWerewolf:Magic L 50  acc 7688.0/7955.0 | Air_Acolyte_Wizard_Boots,Enchanted_Cape,Green_Dhide_Chaps_U,Slayer_Wizard_Hat_Strong,Fire_Battlestaff,Undead_Enhancement_Superior,Prayer_Scroll | melvorF:Rapid_Heal+melvorF:Hawk_Eye|melvorF:Diamond_Luck_Potion_I#fam=Occultist#aura=SurgeI#curse=BlindingII#use=Prayer_Scroll | 2 16
+AVG ranged magic ratio 1.000 tri 0.85 redf 1.25 red 0.1 E undefined combat:melvorF:Druid:Longrange
+AVG magic ranged ratio 1.011 tri 1.1 redf 0.85 red 0.068 E undefined combat:melvorD:Bandit:Magic
+   USE melvorD:Bandit:Magic  food 33/0 melvorF:Protect_from_Ranged+melvorF:Rejuvenation#aura=FervorI#curse=BlindingII#use=Wizards_Scroll iv 3000 kills 245.4 regen 10388 in 10413 att 1376.8636586646219 1364.4 hit 0.19999999999999996 0.19950161243037232 avg 38.254959588537844 L {"Attack":79,"Strength":60,"Defence":63,"Hitpoints":45,"Ranged":56,"Magic":52,"Prayer":72,"Slayer":59}
+AVG magic magic ratio 1.002 tri 1 redf 1 red 0.04 E undefined combat:melvorF:StoneSnake:Magic
+AVG magic magic ratio 1.000 tri 1 redf 1 red 0.02 E undefined combat:melvorF:Shaman:Defensive
+AVG magic melee ratio 1.004 tri 0.85 redf 1.25 red 0.0375 E undefined combat:melvorF:UndeadWerewolf:Defensive
+   USE melvorF:UndeadWerewolf:Defensive  pp 4452/5239 melvorF:Rejuvenation+melvorF:Sharp_Vision#fam=Witch#aura=SurgeII#use=Wizards_Scroll iv 2800 kills 394.4 regen 9356 in 9356 att 856.0323585954087 852 hit 0.3018867924528302 0.2936619718309859 avg 37.39408473221423 L {"Attack":55,"Strength":68,"Defence":87,"Hitpoints":60,"Ranged":84,"Magic":80,"Prayer":84,"Slayer":80}
+AVG ranged ranged ratio 1.010 tri 1 redf 1 red 0.02 E undefined combat:melvorD:BanditTrainee:Accurate
+   USE melvorD:BanditTrainee:Accurate  food 422/751 melvorF:Sharp_Eye+melvorF:Protect_from_Magic|melvorF:Magic_Assistance_Potion_III#use=Prayer_Scroll iv 2000 kills 340.6 regen 3931 in 4816 att 1290.458284962723 1288.8 hit 0.18033690176322417 0.17908131595282434 avg 20.866551126516462 L {"Attack":49,"Strength":68,"Defence":68,"Hitpoints":77,"Ranged":77,"Magic":63,"Prayer":67,"Slayer":43}
+AVG magic melee ratio 1.009 tri 0.85 redf 1.25 red 0.025 E undefined combat:melvorD:Leech:Magic
+   pot {"name":"melvorF:Thick_Skin|melvorF:Ranged_Assistance_Potion_III#use=Wizards_Scroll","pr":[0],"pot":14,"task":0,"fam":[],"aur":-1,"cur":-1,"con":2,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"meleeEvasion":10,"rangedAccuracyRating":12,"rangedEvasion":12,"ign":1,"ignore:PoisonDOT":10,"runePreservationChance":10,"flat_":[["meleeEvasion",10],["rangedAccuracyRating",12],["rangedEvasion",12],["ign",1],["ignore:PoisonDOT",10],["runePreservationChance",10]]},"em":{},"ratio":0.3333333333333333,"reqs":[[0,21,0]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[775]}
+   mods evasion 0/20 agi:melvorF:RopeSwing
+melvorD:Leech:Magic L 5  ev 1330.0/1458.0 | Leather_Chaps,Slayer_Wizard_Hat_Basic,Burning_Madness_Ring,Magic_Wand_Basic,Magic_Enhancement_Superior,Wizards_Scroll | melvorF:Thick_Skin|melvorF:Ranged_Assistance_Potion_III#use=Wizards_Scroll | 1 18
+accuracy    12 mean   -0.3 % max 3.4 % 
+maxHit      12 mean    0.0 % max 0.0 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean   -0.7 % max 8.8 % 
+enemyAtt    12 mean    0.5 % max 6.3 % 
+enemyHit    12 mean    0.1 % max 10.2 % 
+resist      11 mean   14.3 % max 90.0 % 
+hit         12 mean    0.6 % max 8.6 % 
+kills       12 mean    0.2 % max 1.4 % 
+kills pair    4 mean    0.6 % max 1.4 % 
+summxp       8 mean   -2.0 % max 6.8 % 
+tablets      8 mean   -1.0 % max 6.6 % 
+gp          12 mean    0.4 % max 3.5 % 
+xp          12 mean    0.3 % max 3.5 % 
+hpxp        12 mean    0.3 % max 3.5 % 
+prayxp      10 mean    0.4 % max 3.5 % 
+marks       65 mean   -1.5 % max 23.4 % 
+pp          11 mean   -2.4 % max 15.0 % 
+runes       38 mean   -0.1 % max 29.6 % 
+use Prayer_Scroll    5 mean   -1.4 % max 4.7 % 
+potion       5 mean   -0.0 % max 0.3 % 
+food         7 mean  -11.6 % max 43.8 % only model: 1
+use Whetstone    1 mean   -0.6 % max 0.6 % 
+ammo         4 mean   -0.9 % max 2.7 % 
+use Wizards_Scroll    4 mean   -0.7 % max 2.3 % 

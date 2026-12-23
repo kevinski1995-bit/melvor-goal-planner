@@ -1,0 +1,44 @@
+0 2026-12-23T16:48:22 machine 9
+AVG ranged melee ratio 1.028 tri 1.1 redf 0.95 red 0.0095 E undefined combat:melvorD:SweatyMonster:Accurate
+AVG melee melee ratio 1.017 tri 1 redf 1 red 0.04 E undefined combat:melvorD:MossGiant:Stab
+AVG melee ranged ratio 0.994 tri 0.85 redf 1.25 red 0.1 E undefined combat:melvorF:Vampire:Stab
+AVG melee magic ratio 1.001 tri 1.1 redf 0.75 red 0.0075 E undefined combat:melvorD:DarkWizard:Slash
+AVG ranged melee ratio 1.030 tri 1.1 redf 0.95 red 0.0095 E undefined combat:melvorD:SteelKnight:Accurate
+AVG melee melee ratio 1.027 tri 1 redf 1 red 0.06 E undefined combat:melvorF:Valkyrie:Block
+   USE melvorF:Valkyrie:Block  food 4529/3915  iv 2400 kills 182.2 regen 7473 in 11422 att 1270.2960449567847 1272.2 hit 0.1804320987654321 0.16774092123879894 avg 53.52389878163074 L {"Attack":99,"Strength":91,"Defence":82,"Hitpoints":91,"Ranged":99,"Magic":80,"Prayer":61,"Slayer":94}
+AVG melee melee ratio 1.004 tri 1 redf 1 red 0.01 E undefined combat:melvorF:GreenGooMonster:Block
+   pot {"name":"melvorF:Sharp_Eye+melvorF:Improved_Reflexes|melvorF:Divine_Potion_III#use=Prayer_Scroll","pr":[3,7],"pot":42,"task":0,"fam":[],"aur":-1,"cur":-1,"con":1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"rangedAccuracyRating":10,"rangedEvasion":10,"meleeAccuracyRating":20,"prayerPointPreservationChance":25,"flatPrayerPointCost":-1,"flat_":[["rangedAccuracyRating",10],["rangedEvasion",10],["meleeAccuracyRating",20],["prayerPointPreservationChance",25],["flatPrayerPointCost",-1]]},"em":{},"ratio":1,"reqs":[[0,21,4470]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[776]}
+   mods evasion 0/20 agi:melvorF:RopeSwing,agi:melvorF:BalanceBeam,agi:melvorF:PipeBalance
+melvorF:GreenGooMonster:Block L 30  ev 7988.0/8290.0 | Adamant_Platebody,Amulet_of_Accuracy,Poison_Virulence_Ring,Black_Boots,Steel_Helmet_T_G,Mithril_Sword,Undead_Enhancement_1_Augmented,Magic_Enhancement_Superior,Prayer_Scroll | melvorF:Sharp_Eye+melvorF:Improved_Reflexes|melvorF:Divine_Potion_III#use=Prayer_Scroll | 3 18
+AVG ranged magic ratio 1.011 tri 0.85 redf 1.25 red 0.0125 E undefined combat:melvorD:MasterWizard:Accurate
+AVG magic melee ratio 1.008 tri 0.85 redf 1.25 red 0.1125 E undefined combat:melvorD:AdamantKnight:Magic
+AVG magic ranged ratio 1.012 tri 1.1 redf 0.85 red 0.017 E undefined combat:melvorF:HolyArcher:Magic
+AVG ranged magic ratio 1.004 tri 0.85 redf 1.25 red 0.0125 E undefined combat:melvorD:Wizard:Accurate
+AVG melee melee ratio 0.995 tri 1 redf 1 red 0 E undefined combat:melvorF:Valkyrie:Block
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.0 % max 0.0 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean   -0.0 % max 0.5 % 
+evasion     12 mean   -0.3 % max 3.6 % 
+enemyAtt    12 mean   -0.3 % max 2.3 % 
+enemyHit    12 mean    2.0 % max 7.6 % 
+resist      11 mean   15.3 % max 70.0 % only model: 3
+hit         12 mean    5.4 % max 41.4 % 
+kills       12 mean    0.7 % max 2.1 % 
+kills pair    4 mean    0.4 % max 0.8 % 
+summxp       6 mean   -0.5 % max 0.9 % 
+tablets      6 mean    0.0 % max 0.6 % 
+gp          12 mean    1.1 % max 3.8 % 
+xp          12 mean    0.1 % max 1.8 % 
+hpxp        12 mean    0.1 % max 1.8 % 
+marks       46 mean   -0.5 % max 8.0 % 
+food        11 mean    0.4 % max 15.7 % 
+ammo         4 mean    0.0 % max 0.4 % 
+potion       7 mean    0.1 % max 0.9 % 
+prayxp       6 mean    0.2 % max 1.7 % 
+pp           6 mean   -0.2 % max 1.9 % 
+use Prayer_Scroll    2 mean    0.5 % max 0.7 % 
+use Wizards_Scroll    1 mean   -0.1 % max 0.1 % 
+runes       11 mean   -0.5 % max 1.6 % 
+use Whetstone    1 mean   -0.5 % max 0.5 % 
