@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:04",
+ "time": "2026-12-23T19:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.4,
+ "load": 4.9,
+ "free": 3.4,
  "lp": true,
  "trade": [
-  "18:46:59 all90      977.92 -> 977.92 h, 200 s | 228.01 to 408.51 h: 977.92 -> 977.92 h, free 148.52, program 146.17, 0 of 7 exchanges",
-  "18:48:29 dung_StrongholdOfDragons 371.53 -> 371.53 h, 89 s | 9.27 to 122.21 h: 371.53 -> 371.53 h, free 50.16, program 47.19, 0 of 7 exchanges",
-  "18:54:02 all99      1784.46 -> 1783.20 h, 333 s | 618.59 to 1141.62 h: 1784.46 -> 1784.46 h, free 480.05, program 447.65, 0 of 7 exchanges",
   "18:55:17 all80      581.86 -> 580.46 h, 75 s | 151.82 to 244.13 h: 581.85 -> 581.85 h, free 90.24, program 90.06, 0 of 0 exchanges",
   "18:56:13 fletch99m  1085.37 -> 1085.37 h, 55 s | 268.01 to 501.53 h: 1085.37 -> 1085.37 h, free 239.43, program 239.41, 0 of 0 exchanges",
-  "19:03:53 all99      1782.01 -> 1780.71 h, 459 s | 586.09 to 1473.42 h: 1782.01 -> 1782.01 h, free 658.21, program 577.81, 0 of 5 exchanges"
+  "19:03:53 all99      1782.01 -> 1780.71 h, 459 s | 586.09 to 1473.42 h: 1782.01 -> 1782.01 h, free 658.21, program 577.81, 0 of 5 exchanges",
+  "19:09:25 all99m_over 6385.48 -> 6383.73 h, 288 s | phases 2108.07 2922.47 3465.71 3846.13 4289.53 4641.90 5034.64 free 2277.69",
+  "19:12:48 all99      1764.18 -> 1764.18 h, 203 s | 170.63 to 557.57 h: 1764.18 -> 1764.18 h, free 362.75, program 355.38, 0 of 7 exchanges",
+  "19:12:58 thiev99    232.51 -> 231.98 h, 10 s | 128.01 to 188.01 h: 231.98 -> 231.98 h, free 69.91, program 69.91, 0 of 0 exchanges"
  ],
  "plans": [
-  "19:03:13 all99m_over 6453.866 -> 6403.899 h 2496 blocks 29",
-  "19:03:41 hp30       3.607 -> 3.607 h 35 blocks 234",
-  "19:04:13 hp40       7.542 -> 7.542 h 42 blocks 140"
+  "19:09:54 fletch99m_over 1074.409 -> 1046.647 h 217 blocks 190 | hoist 10.42/15 later 7.10/24 looks 3.45/15 trim 3.27/7 invest 2.27/15 stretch 0.72/19 shift 0.29/15 spread 0.12/16 forgo 0.02/4 coins 0.00/3 guards 0.00/1 k",
+  "19:12:11 rune99m_over 754.666 -> 748.880 h 145 blocks 1509 mine80@18.9 760.5 | later 2.06/8 hoist 2.03/3 stretch 1.52/40 forgo 0.10/1 spread 0.04/30 shift 0.03/15 trim 0.01/0 invest 0.00/39 looks 0.00/1 coins 0.00/0 kitc",
+  "19:12:30 herb99m_over 1134.371 -> 1131.933 h 137 blocks 1074 | stretch 2.30/61 later 0.08/3 trim 0.05/1 shift 0.01/15 forgo 0.00/1 coins 0.00/4 hoist 0.00/9 guards 0.00/0 looks 0.00/8 kitchen 0.00/0 spread 0.00/15 invest"
  ]
 }
