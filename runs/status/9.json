@@ -1,10 +1,10 @@
 {
- "time": "2026-12-23T21:08",
+ "time": "2026-12-23T21:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6,
+ "load": 4.3,
+ "free": 4.5,
  "lp": true,
  "trade": [
   "20:50:42 all99      1661.00 -> 1661.00 h, 179 s | 403.66 to 813.79 h: 1661.00 -> 1661.00 h, free 360.05, program 359.34, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "21:07:35 agi99m_over 942.78 -> 942.78 h, 66 s | 14.73 to 276.02 h: 942.78 -> 942.78 h, free 29.56, program 29.00, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:04:10 att60      17.156 -> 17.156 h 64 blocks 162",
-  "21:05:03 att70      30.266 -> 30.262 h 111 blocks 216 near 34.0",
-  "21:07:37 att80      60.429 -> 60.390 h 134 blocks 260 | stretch 0.04/39 invest 0.00/39 forgo 0.00/15 guards 0.00/0 kitchen 0.00/7 coins 0.00/0 trim 0.00/0 later 0.00/0 looks 0.00/23 hoist 0.00/12"
+  "21:11:50 str20      0.757 -> 0.757 h 13 blocks 866",
+  "21:12:31 str30      1.864 -> 1.831 h 22 blocks 688 hp20@0.3 1.9",
+  "21:13:12 str40      4.159 -> 4.159 h 44 blocks 246"
  ]
 }
