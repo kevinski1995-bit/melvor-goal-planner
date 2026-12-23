@@ -12,6 +12,8 @@ const share = (P, C, g, D, model) => {
     fs.writeFileSync(t, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), way: C.way(P, q), by: 'js', model, time: new Date().toISOString() })); for (let n = 0; ; n++) try { fs.renameSync(t, f); break } catch (e) { if (n > 20) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200) }; seen = when(); base = q.T; return true
   }
 }
+/* several processes work on the same plan (P.newest): each one begins at another place, so that they don't all find the same */
+const luck = P => P.newest ? 0.15 + 0.85 * P.rng.next() : 1
 /* blocks up to an amount of experience beyond level 99 become blocks up to what the masteries still need: then a change earlier in the plan (another mastery trained, a new upgrade) makes them shorter or longer as it should */
 /* Goals that only ask for levels: a block that trains a skill beyond what is still asked of it is there for something else: the experience that its tablets give in Summoning, money, or goods. That becomes its target, so that it gets shorter
    as soon as the same comes from elsewhere. (74 hours of thieving in "all skills 99" only used up tablets, and no tablets in other blocks could ever make them shorter) */
@@ -120,7 +122,7 @@ const trim = (P, p, secs, found = p => P.publish?.(p)) => {
     if (P.newest) p = P.newest(p)
     let b = null; p.genes.forEach((x, k) => {
       if (x.k !== 'do' || x.u[0] !== 'have' || done.has(id(x))) return; const i = x.u[1], t = p.snap[k + 1][0] - p.snap[k][0], q = p.snap[k + 1][1].items[i], q0 = p.snap[k][1].items[i]; if (t < 600 || !(q > q0)) return
-      let low = Infinity; for (let j = k + 1; j < p.snap.length; j++) low = Math.min(low, p.snap[j][1].items[i]); const f = Math.min(1, (low - (P.goal.keep?.[i] || (P.keep?.[i] > 0 ? 1 : 0))) / (q - q0)); if (f > 0.01 && (!b || f * t > b[0])) b = [f * t, k, x, q - f * (q - q0)]
+      let low = Infinity; for (let j = k + 1; j < p.snap.length; j++) low = Math.min(low, p.snap[j][1].items[i]); const f = Math.min(1, (low - (P.goal.keep?.[i] || (P.keep?.[i] > 0 ? 1 : 0))) / (q - q0)); if (!(f > 0.01)) return; const z = f * t * luck(P); if (!b || z > b[4]) b = [f * t, k, x, q - f * (q - q0), z]
     }); if (!b) break; const [w, k, x, q1] = b, y = { ...x, u: ['have', x.u[1], q1 * (1 + 1e-9)] }; done.add(id(x)); let q = null, ok = false, top = p.T; for (const f of w > 36000 ? [1, 0.6, 0.3] : [1]) { const v = P.clone(p); v.genes[k] = f < 1 ? { ...x, u: ['have', x.u[1], q1 + (p.snap[k + 1][1].items[x.u[1]] - q1) * (1 - f)] } : y; stat.tried++; const o = P.repair(v, top, k, w > 36000 ? 400 : 40); if (o || !q) q = v; if (o) { ok = true; top = v.T } }
     if (process.env.LOG) console.log('trim', k, x.a, T.items[x.u[1]], (w / 3600).toFixed(1), 'h too much', ok ? ((q.T - p.T) / 3600).toFixed(1) + ' h' : q.why?.kind); if (ok && P.score(q) < P.score(p) - 1e-3) { stat.ok++; p = q; found(p) }
   }
@@ -207,7 +209,7 @@ const later = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) =
         let to = N; if (x.u[0] === 'have') { const i = x.u[1], q = f * (p.snap[k + 1][1].items[i] - st.items[i]); to = k + 1; while (to < N && p.snap[to + 1][1].items[i] >= q) to++ }
         const g = at.filter(z => z[0] > k + 1 && z[0] <= to).map(z => [f * D * (1 - v0 / val(z[1])), z[0]]), top = g.reduce((s, z) => Math.max(s, z[0]), 0); if (top < 120) continue; const near = g.find(z => z[0] > 0.6 * top), best = g.find(z => z[0] > 0.97 * top); out.push([near[0], x, f, p.genes[near[1]]]); if (best !== near) out.push([best[0], x, f, p.genes[best[1]]])
       }
-    }); return out.sort((a, b) => b[0] - a[0])
+    }); for (const z of out) z.push(z[0] * luck(P)); return out.sort((a, b) => b[4] - a[4])
   }
   let l = list(p), n = 0; while (Date.now() < end) {
     if (P.newest) { const q = P.newest(p); if (q !== p) { p = q; l = list(p); n = 0 } }
@@ -249,7 +251,7 @@ const coins = (P, p, secs, found = p => P.publish?.(p)) => {
 const spare = (P, p, secs, found, is, change) => {
   const end = Date.now() + secs * 1000, stat = { tried: 0, ok: 0, from: p.T }, seen = new Set(), key = x => x.a + '|' + (x.c || 0) + '|' + x.u
   while (Date.now() < end) {
-    let b = -1, t0 = 600; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || !is(P.act(x.a)) || seen.has(key(x))) return; const t = p.snap[k + 1][0] - p.snap[k][0]; if (t > t0) { t0 = t; b = k } }); if (b < 0) break
+    let b = -1, t0 = 0; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || !is(P.act(x.a)) || seen.has(key(x))) return; const t = p.snap[k + 1][0] - p.snap[k][0]; if (!(t > 600)) return; const z = t * luck(P); if (z > t0) { t0 = z; b = k } }); if (b < 0) break
     seen.add(key(p.genes[b])); const w = change(p, b); if (!w) continue; const q = P.clone(p); q.genes.splice(b, 1, ...w); stat.tried++; if (!P.repair(q, p.T * 1.01 + 600, b, 60)) continue
     const r = tighten(P, q); if (P.score(r) < P.score(p) - 1e-3) { stat.ok++; p = r; found(p) }
   } return { p, stat }
@@ -263,7 +265,7 @@ const looks = (P, p, secs, found = p => P.publish?.(p)) => {
       const b0 = P.rec(s, a, c, []), of = w => { P.garb = w; const g = P.gearFor(s, a, c, x.u); P.garb = 0; return g }, g0 = of(x.w || 0), i0 = g0.map(z => z[0]).join(), val = (g, w) => { P.garb = w; const v = P.fit(a, P.rec(s, a, c, g), x.u, b0); P.garb = 0; return v }
       for (const w of [0, 1, 2, 3]) { if (w === (x.w || 0) || w === 2 && !(x.u[0] === 'xp' && a.m >= 0)) continue; const n = name(x, w); if (seen.has(n)) continue; const g = of(w); if (g.map(z => z[0]).join() === i0) continue; const m = w === 2 ? 2 : 1, v0 = val(g0, m), v = val(g, m); let z = L.get(n); if (!z) L.set(n, z = [0, [], w]); z[1].push(k); if (v > 0) z[0] += t * (w === 2 ? 0.3 : 1) * (1 - v0 / v) }
     }
-    const l = [...L].sort((a, b) => b[1][0] - a[1][0]); if (!l.length) break; let better = false
+    for (const z of L.values()) z[3] = z[0] * luck(P); const l = [...L].sort((a, b) => b[1][3] - a[1][3]); if (!l.length) break; let better = false
     for (const [n, [d, ks, w]] of l) {
       if (Date.now() > end || better && P.rng.next() < 0.2) break; seen.add(n); const q = P.clone(p); let first = -1; for (const k of ks) { const { w: _, ...y } = q.genes[k] || {}; if (y.k !== 'do' || y !== y) continue; if (first < 0) first = k; q.genes[k] = w ? { ...y, w } : y }
       stat.tried++; if (!P.repair(q, p.T * 1.01 + 600, first, 60)) continue; const r = tighten(P, q); if (process.env.LOG) console.log(n, ks.length, 'blocks, hoped for', (d / 3600).toFixed(2), 'h, got', ((p.T - r.T) / 3600).toFixed(2)); if (P.score(r) < P.score(p) - 1e-3) { stat.ok++; p = r; found(p); better = true; break }
