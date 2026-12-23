@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:37",
+ "time": "2026-12-23T22:42",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.2,
+ "load": 4.9,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "22:25:56 all60      142.36 -> 142.36 h, 129 s | 44.13 to 104.13 h: 142.36 -> 142.36 h, free 39.49, program 38.78, 0 of 7 exchanges",
-  "22:27:29 dung_StrongholdOfTheGods 1095.68 -> 1095.68 h, 92 s | 463.32 to 695.82 h: 1095.68 -> 1095.68 h, free 38.41, program 38.29, 0 of 7 exchanges",
-  "22:28:50 all99      1624.52 -> 1619.78 h, 81 s | 146.16 to 472.41 h: 1624.52 -> 1624.52 h, free 299.07, program 298.91, 0 of 0 exchanges",
   "22:31:25 all90      945.89 -> 945.89 h, 154 s | 224.40 to 491.47 h: 945.89 -> 945.89 h, free 229.41, program 229.82, 0 of 0 exchanges",
   "22:32:15 slay99     443.91 -> 443.91 h, 49 s | 32.79 to 127.27 h: 443.91 -> 443.91 h, free 6.26, program 6.20, 0 of 7 exchanges",
-  "22:34:46 all80      566.84 -> 566.70 h, 151 s | 94.42 to 214.54 h: 566.84 -> 566.84 h, free 93.58, program 92.63, 0 of 7 exchanges"
+  "22:34:46 all80      566.84 -> 566.70 h, 151 s | 94.42 to 214.54 h: 566.84 -> 566.84 h, free 93.58, program 92.63, 0 of 7 exchanges",
+  "22:38:52 all99      1617.56 -> 1617.56 h, 245 s | 485.26 to 868.75 h: 1617.56 -> 1617.56 h, free 355.08, program 351.90, 0 of 7 exchanges",
+  "22:39:22 cook99m_over 719.95 -> 719.95 h, 30 s | 3.47 to 144.23 h: 719.95 -> 719.95 h, free 122.53, program 122.26, 0 of 0 exchanges",
+  "22:40:31 all70      275.54 -> 275.54 h, 68 s | 83.22 to 157.57 h: 275.54 -> 275.54 h, free 66.81, program 66.74, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:35:34 rune20     0.396 -> 0.396 h 10 blocks 15030",
-  "22:36:12 rune30     0.893 -> 0.893 h 10 blocks 13911 near 1.0",
-  "22:36:38 rune40     1.987 -> 1.987 h 15 blocks 5299"
+  "22:39:40 rune60     10.334 -> 10.334 h 22 blocks 4913 near 10.5",
+  "22:40:06 rune70     23.446 -> 23.446 h 22 blocks 1707",
+  "22:40:49 rune80     43.440 -> 43.440 h 18 blocks 2812 mine40@1.7 44.0"
  ]
 }
