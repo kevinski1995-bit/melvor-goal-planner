@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:48",
+ "time": "2026-12-23T21:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 6,
+ "load": 4.4,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "21:40:18 all99m_over 6101.59 -> 6100.93 h, 470 s | 997.94 to 1786.36 h: 6101.59 -> 6100.93 h, free 664.97, program 639.70, 1 of 10 exchanges",
   "21:42:07 all70      276.14 -> 276.14 h, 108 s | 54.43 to 121.51 h: 276.14 -> 276.14 h, free 65.20, program 64.66, 0 of 7 exchanges",
   "21:42:36 fletch99   181.83 -> 181.83 h, 29 s | 0.00 to 60.00 h: 181.83 -> 181.83 h, free 66.62, program 65.59, 0 of 7 exchanges",
   "21:45:10 all99      1638.50 -> 1625.50 h, 153 s | 368.43 to 662.25 h: 1638.50 -> 1638.50 h, free 250.19, program 249.96, 0 of 0 exchanges",
   "21:46:40 all60      142.37 -> 142.37 h, 90 s | 6.50 to 66.50 h: 142.37 -> 142.37 h, free 43.84, program 43.50, 0 of 7 exchanges",
-  "21:46:52 magic90    191.65 -> 191.65 h, 12 s | 25.75 to 85.75 h: 191.65 -> 191.65 h, free 161.33, program 161.10, 0 of 0 exchanges"
+  "21:46:52 magic90    191.65 -> 191.65 h, 12 s | 25.75 to 85.75 h: 191.65 -> 191.65 h, free 161.33, program 161.10, 0 of 0 exchanges",
+  "21:50:23 all99      1625.50 -> 1625.50 h, 210 s | 35.36 to 402.21 h: 1625.50 -> 1625.50 h, free 329.47, program 326.17, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:42:16 hp70       58.401 -> 58.401 h 100 blocks 450 near 58.9 | kitchen 0.00/1 invest 0.00/32 forgo 0.00/8 guards 0.00/0 trim 0.00/3 looks 0.00/6 hoist 0.00/8 anneal 0.00/77 later 0.00/0 coins 0.00/0",
-  "21:44:59 hp80       107.419 -> 107.157 h 171 blocks 162 def90@1.4 107.4 | stretch 0.19/64 trim 0.05/1 hoist 0.00/23 forgo 0.00/16 kitchen 0.00/3 coins 0.00/0 invest 0.00/15 later 0.00/0 looks 0.00/15 guards 0.00/0",
-  "21:48:30 hp90       229.920 -> 229.690 h 201 blocks 241 | stretch 0.16/20 trim 0.07/9 coins 0.00/30 hoist 0.00/20 forgo 0.00/9 invest 0.00/15 kitchen 0.00/2 later 0.00/0 guards 0.00/0 looks 0.00/38"
+  "21:52:15 range30    2.419 -> 2.363 h 26 blocks 580",
+  "21:52:56 range40    5.011 -> 4.992 h 54 blocks 1021 near 5.2",
+  "21:53:25 range50    10.294 -> 10.278 h 84 blocks 282"
  ]
 }
