@@ -36,6 +36,7 @@ const fights = (T, D, { I, item, X, keep }) => {
     for (const p of m.passive || []) for (const [n, x, sc] of flat(PAS.get(p)?.modifiers)) { if (n === 'effectImmunity' || n === 'effectIgnoreChance' && x >= 100) for (const e of KIND[short(sc.effectGroupID)] || []) imm.add(e); if (!k.startsWith('sh:')) { if (n === 'flatResistance') m.res += x; if (n === 'lifesteal') m.leech = x; if (n === 'reflectDamage') m.thorns = x; if (n === 'rebirthChance') m.again = 1 / (1 - x / 100); if (n === 'globalEvasionHPScaling') m.fleet = x } } if (imm.size) m.imm = [...imm]
   }
   for (const t of T.slay) { const c = D.slayerTaskCategories.find(c => c.id === t.id); t.ext = c.extensionCost[0].quantity; t.more = c.extensionMultiplier }
+  for (const [k, m] of Object.entries(T.mon)) if (m.afflict === true) m.afflict = /^sh:/.test(k) ? { Aug: 0.5, Sup: 1 }[k.split(':')[1].slice(-3)] ? 1 - (/Stronghold$/.test(k) ? 0.3 : 1) * (1 - { Aug: 0.5, Sup: 1 }[k.split(':')[1].slice(-3)]) : 0.7 : 0.7      // chance with every attack
   require('./event.js').event(T)
   T.slay.forEach((t, q) => {      // tasks of a whole tier, whatever monster comes next
     const id = 'tasks:melvorD:' + t.id, lv = [0, T.skills.indexOf('melvorD:Slayer'), T.xpt[t.level - 1]]; T.mon[id] = { name: 'Slayer tasks ' + t.id, tasks: q, hp: 1, res: 0, atype: 'melee', loot: [], lc: 0, bones: null, gp: 0, frost: false, special: false, off: [1, 1, 4000, 'melee'], eva: { melee: 1, ranged: 1, magic: 1 }, clv: 0, mlv: 0, canSlayer: false }
