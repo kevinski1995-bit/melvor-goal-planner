@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:25",
+ "time": "2026-12-23T21:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 6.6,
+ "load": 4.3,
+ "free": 3.3,
  "lp": true,
  "trade": [
-  "21:00:03 all99      1661.41 -> 1661.41 h, 258 s | 0.00 to 252.67 h: 1661.41 -> 1661.41 h, free 217.16, program 209.34, 0 of 7 exchanges",
-  "21:00:30 fish99m_over 439.59 -> 436.22 h, 26 s | 327.80 to 428.85 h: 439.59 -> 439.59 h, free 101.99, program 90.21, 0 of 7 exchanges",
   "21:08:32 all99m_over 6132.72 -> 6115.57 h, 481 s | 4138.64 to 5712.60 h: 6132.72 -> 6130.77 h, free 1376.04, program 1259.17, 1 of 11 exchanges",
   "21:16:21 all99      1638.66 -> 1638.39 h, 468 s | 0.00 to 942.22 h: 1638.66 -> 1638.66 h, free 838.41, program 835.22, 0 of 7 exchanges",
   "21:16:25 hp99       396.40 -> 396.40 h, 4 s | 221.63 to 341.42 h: 396.40 -> 396.40 h, free 0.27, program 0.00, 0 of 0 exchanges",
-  "21:23:54 all99      1638.39 -> 1638.35 h, 448 s | 226.89 to 987.65 h: 1638.39 -> 1638.39 h, free 649.09, program 639.19, 0 of 6 exchanges"
+  "21:23:54 all99      1638.39 -> 1638.35 h, 448 s | 226.89 to 987.65 h: 1638.39 -> 1638.39 h, free 649.09, program 639.19, 0 of 6 exchanges",
+  "21:26:10 all80      572.80 -> 572.80 h, 135 s | 105.72 to 205.26 h: 572.80 -> 572.80 h, free 83.73, program 82.87, 0 of 7 exchanges",
+  "21:26:41 range99    245.71 -> 245.71 h, 31 s | 28.94 to 106.62 h: 245.71 -> 245.71 h, free 6.74, program 6.74, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:20:12 summ70     42.195 -> 42.195 h 59 blocks 808 summ80 42.9",
-  "21:22:46 summ80     65.472 -> 65.395 h 132 blocks 1529 | stretch 0.08/73 trim 0.00/0 hoist 0.00/10 coins 0.00/0 forgo 0.00/3 invest 0.00/46 guards 0.00/0 looks 0.00/0 later 0.00/2 kitchen 0.00/2",
-  "21:23:38 all99      1638.659 -> 1638.354 h 1272 blocks 314 | stretch 0.20/158 trim 0.06/102 looks 0.03/76 later 0.01/191 guards 0.00/41 invest 0.00/83 coins 0.00/54 kitchen 0.00/94 forgo 0.00/12"
+  "21:26:35 magic10    0.533 -> 0.535 h 17 blocks 2547 range10@0.0 0.5",
+  "21:27:02 magic20    1.138 -> 1.135 h 36 blocks 343",
+  "21:27:23 magic30    2.117 -> 2.117 h 32 blocks 543"
  ]
 }
