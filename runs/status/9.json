@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:53",
+ "time": "2026-12-23T21:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 4.8,
+ "load": 5.2,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "21:42:07 all70      276.14 -> 276.14 h, 108 s | 54.43 to 121.51 h: 276.14 -> 276.14 h, free 65.20, program 64.66, 0 of 7 exchanges",
-  "21:42:36 fletch99   181.83 -> 181.83 h, 29 s | 0.00 to 60.00 h: 181.83 -> 181.83 h, free 66.62, program 65.59, 0 of 7 exchanges",
-  "21:45:10 all99      1638.50 -> 1625.50 h, 153 s | 368.43 to 662.25 h: 1638.50 -> 1638.50 h, free 250.19, program 249.96, 0 of 0 exchanges",
   "21:46:40 all60      142.37 -> 142.37 h, 90 s | 6.50 to 66.50 h: 142.37 -> 142.37 h, free 43.84, program 43.50, 0 of 7 exchanges",
   "21:46:52 magic90    191.65 -> 191.65 h, 12 s | 25.75 to 85.75 h: 191.65 -> 191.65 h, free 161.33, program 161.10, 0 of 0 exchanges",
-  "21:50:23 all99      1625.50 -> 1625.50 h, 210 s | 35.36 to 402.21 h: 1625.50 -> 1625.50 h, free 329.47, program 326.17, 0 of 7 exchanges"
+  "21:50:23 all99      1625.50 -> 1625.50 h, 210 s | 35.36 to 402.21 h: 1625.50 -> 1625.50 h, free 329.47, program 326.17, 0 of 7 exchanges",
+  "21:55:30 all90      947.97 -> 947.97 h, 307 s | 239.17 to 741.47 h: 947.97 -> 947.97 h, free 325.42, program 324.35, 0 of 7 exchanges",
+  "21:55:50 rune99m    736.78 -> 736.78 h, 19 s | 191.84 to 346.62 h: 736.78 -> 736.78 h, free 147.79, program 147.65, 0 of 0 exchanges",
+  "21:57:23 all80      569.41 -> 569.41 h, 93 s | 198.24 to 298.90 h: 569.41 -> 569.41 h, free 80.51, program 80.30, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:52:15 range30    2.419 -> 2.363 h 26 blocks 580",
-  "21:52:56 range40    5.011 -> 4.992 h 54 blocks 1021 near 5.2",
-  "21:53:25 range50    10.294 -> 10.278 h 84 blocks 282"
+  "21:54:26 range60    18.048 -> 18.048 h 121 blocks 136 dung_StrongholdOfMagic@0.0 18.0",
+  "21:55:07 all80      572.803 -> 569.412 h 666 blocks 600 | stretch 1.79/158 later 1.01/251 hoist 0.26/78 guards 0.21/9 coins 0.07/46 looks 0.03/149 trim 0.02/8 forgo 0.00/26 invest 0.00/79 kitchen 0.00/6",
+  "21:55:59 range70    32.689 -> 32.622 h 126 blocks 442 near 35.7"
  ]
 }
