@@ -1,6 +1,8 @@
-"""Solves the program of js/flow.js: starts with a few columns and adds those that the prices ask for.   python3 flow.py <file> [seconds]"""
-import json, sys, time, numpy as np, highspy
+"""Solves the program of js/flow.js: starts with a few columns and adds those that the prices ask for.   python3 flow.py <file> [seconds]     LPTHREADS = cores"""
+import json, os, sys, time, numpy as np, highspy
 from scipy.sparse import csc_matrix, diags
+
+THREADS = int(os.environ.get('LPTHREADS', '1'))
 
 def load(f):
     d = json.load(open(f + '.json')); b = open(f + '.bin', 'rb').read(); n, m, z = d['n'], d['m'], d['nnz']; o = 0; r = []
@@ -18,7 +20,7 @@ def solve(f, secs=600, log=True):
     S = (diags(r) @ A @ diags(q)).tocsc(); cs = c * q; ls = lo / q; us = np.where(up > 1e29, highspy.kHighsInf, up / q); b = rhs * r
     act = np.isin(kd, [K['P'], K['D'], K['W'], K['G']]); first = ~act; vi = d['v0']
     # start: everything without a variant (they come first of their action), then by price
-    st = np.flatnonzero(first); base = np.flatnonzero(act); M = highspy.Highs(); M.setOptionValue('output_flag', False); M.setOptionValue('threads', 1)
+    st = np.flatnonzero(first); base = np.flatnonzero(act); M = highspy.Highs(); M.setOptionValue('output_flag', False); M.setOptionValue('threads', THREADS)
     dem = highspy.kHighsInf; n0 = len(rhs)
     for i in range(n0): M.addRow(float(b[i]), dem, 0, np.array([], dtype=np.int32), np.array([], dtype=float))
     # a very dear way to fill every row keeps the program solvable: a thousandth of what the plan moves in it costs as much as 1000 hours

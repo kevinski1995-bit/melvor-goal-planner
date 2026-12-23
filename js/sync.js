@@ -16,7 +16,7 @@ const sync = (other, code) => {
   const same = new Map(files('HEAD', 'runs/plans')), l = files(ref, 'runs/plans').filter(([f, sha]) => same.get(f) !== sha), B = blobs(l.map(z => z[1]))
   for (const [f, sha] of l) {
     const mine = path.join(R, f), d = B.get(sha); if (!d) continue; let o = null; try { o = JSON.parse(fs.readFileSync(mine)) } catch { }
-    if (!o || (d.model || 1) > (o.model || 1) || (d.model || 1) === (o.model || 1) && d.seconds < o.seconds - 1e-6) { fs.writeFileSync(mine + '.tmps', JSON.stringify(d)); fs.renameSync(mine + '.tmps', mine); out.plans++ }
+    if (!o || (d.model || 1) > (o.model || 1) || (d.model || 1) === (o.model || 1) && (d.seconds < o.seconds - 1e-6 || d.way && !o.way && d.seconds < o.seconds + 1e-6)) { fs.writeFileSync(mine + '.tmps', JSON.stringify(d)); fs.renameSync(mine + '.tmps', mine); out.plans++ }
   } return out
 }
 /* lower bounds of another branch: every bound is valid for itself, so the largest one counts */
@@ -28,6 +28,6 @@ const bounds = other => {
     let p = null; try { p = JSON.parse(fs.readFileSync(path.join(D, m.goal + '.json'))).seconds } catch { } m.plan = p || d.plan; m.gap = m.plan ? 1 - m.bound / m.plan : 0; if (JSON.stringify(m) !== JSON.stringify(o)) { fs.writeFileSync(mine + '.tmps', JSON.stringify(m)); fs.renameSync(mine + '.tmps', mine); n++ }
   } return n
 }
-const push = (branch, text) => { unlock(); const dirs = ['runs/plans', ...(fs.existsSync(path.join(R, 'runs/bounds')) ? ['runs/bounds'] : [])]; git('add', '-f', ...dirs); try { git('commit', '-qm', text, '--', ...dirs) } catch { return false } for (let n = 0; n < 3; n++) try { git('push', '-q', '-u', 'origin', branch); return true } catch { } return false }
+const push = (branch, text) => { unlock(); const dirs = ['runs/plans', ...['runs/bounds', 'runs/status'].filter(d => fs.existsSync(path.join(R, d)))]; git('add', '-f', ...dirs); try { git('commit', '-qm', text, '--', ...dirs) } catch { return false } for (let n = 0; n < 3; n++) try { git('push', '-q', '-u', 'origin', branch); return true } catch { } return false }
 module.exports = { sync, push, unpack, bounds, git }
 if (require.main === module) for (const b of process.argv[2] === 'workers' ? git('ls-remote', '--heads', 'origin', 'cloud-w*', 'claude/project-thread-*').split('\n').filter(Boolean).map(l => l.split('refs/heads/')[1]) : [process.argv[2]]) try { console.log(new Date().toISOString().slice(11, 19), b, JSON.stringify(sync(b, process.argv[3] === 'code')), 'bounds', bounds(b)) } catch (e) { console.log(b, 'not readable', String(e.message).slice(0, 200)) }

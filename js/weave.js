@@ -32,7 +32,7 @@ const weave = (P, p, X, opt = {}) => {
   // what is known about the blocks of q: known = from the plan or the solution, mine = [number in the plan, part of it], made = [phase, id, part of the task, block that asked for it], want = time it should take
   const known = new WeakSet(), mine = new Map(), made = new Map(), want = new Map(), plan = new Map(), moves = new Map(), longer = new Map(), S = k => q.snap[Math.min(k, q.snap.length - 1)][1], stat = { put: 0, ext: 0, off: 0, bare: new Map(), note: new Map() }
   const proto = tasks.map(l => new Map([...l].map(([id, t]) => [id, { ...t, E: new Map(t.E) }])))      // what each task of the program was, also after it is used up
-  let f = 0, first = 0, ending = false, last = false, later = []; const m0 = P.mend, due = P.due, tag = new WeakMap()      // tag: what a block of a repair is for
+  let f = 0, first = 0, ending = false, last = false, later = []; const m0 = P.mend, due = P.due, rest = new Set(p.genes.slice(cuts[K]))      // rest: blocks of the plan behind the program
   const easy = x => x && known.has(x) && x.k === 'do' && x.a !== 'AGI' && !isFixed(P, x), swap = (k, y) => { const x = q.genes[k]; if (known.has(x)) known.add(y); for (const m of [mine, made, want, plan, moves, longer]) if (m.has(x)) m.set(y, m.get(x)); q.genes[k] = y }
   const ready = (t, st) => { if (t.kind === KIND.fight) return true; const a = P.act(t.a), c = a.combos[t.c]; return a.reqs.every(r => r[0] === 1 || P.has(st, r)) && c.reqs.every(r => r[0] === 1 || r[0] === 2 || P.has(st, r)) }
   const gain = (A, B, key) => key === 'gp' ? P.funds(B) - P.funds(A) : key[0] === 'i' ? B.items[+key.slice(1)] - A.items[+key.slice(1)] : B.xp[+key.slice(1)] - A.xp[+key.slice(1)], gives = (g, key) => { const o = mine.get(g); return o ? o[1] * gain(p.snap[o[0]][1], p.snap[o[0] + 1][1], key) : 0 }
@@ -60,14 +60,14 @@ const weave = (P, p, X, opt = {}) => {
       if (!last) for (let j = k + 1; j < g.length; j++) { const y = g[j]; if (!mine.has(y) || (moves.get(y) || 0) > 2 || !(gives(y, key) > 0.02 * lack) || !ready({ a: y.a, c: y.c || 0 }, st)) continue; moves.set(y, (moves.get(y) || 0) + 1); g.splice(j, 1); g.splice(k, 0, y); return k }
     }
     if (z.kind === 'item' && x && x.f === z.what) { swap(k, { ...x, f: undefined }); return k }      // the food of a fight: any other will do
-    if (!last && x && known.has(x)) {
+    const after = last && x && rest.has(x); if (x && (!last && known.has(x) || after)) {      // after: a block behind the program lacks something
       // what asks for a level that is not there yet waits for the next training of that skill, and if there is none in this phase for the end of it
-      if (z.kind === 'xp' && !(easy(x) && P.act(x.a).skill === z.what) && !(f === K - 1 && ending) && P.train_t(st, z.what, z.amt) > (x.k === 'do' ? 10800 : 1800)) {
+      if (!after && z.kind === 'xp' && !(easy(x) && P.act(x.a).skill === z.what) && !(f === K - 1 && ending) && P.train_t(st, z.what, z.amt) > (x.k === 'do' ? 10800 : 1800)) {
         const s = z.what, trains = y => y.k === 'do' && (y.a === 'AGI' ? s === P.AGI : P.act(y.a).skill === s && !isFixed(P, y) && P.act(y.a).reqs.every(r => r[0] !== 0 || P.has(st, r)) || P.act(y.a).kind === 'combat' && P.cs.includes(s)); let j = k + 1; while (j < g.length && !trains(g[j])) j++
         if (j < g.length || !ending) { g.splice(k, 1); if (j <= g.length) g.splice(j, 0, x); else later.push(x); return k }
       }
       // and so does what is made from a piece that waits
-      if (z.kind === 'item' && isFixed(P, x)) { const makes = y => y.k === 'item' && y.i === z.what || y.k === 'do' && y.u[0] === 'have' && y.u[1] === z.what && isFixed(P, y), j = g.findIndex((y, n) => n > k && makes(y)); if (j > 0 || later.some(makes) && !ending) { g.splice(k, 1); if (j > 0) g.splice(j, 0, x); else later.push(x); return k } }
+      if (!after && z.kind === 'item' && isFixed(P, x)) { const makes = y => y.k === 'item' && y.i === z.what || y.k === 'do' && y.u[0] === 'have' && y.u[1] === z.what && isFixed(P, y), j = g.findIndex((y, n) => n > k && makes(y)); if (j > 0 || later.some(makes) && !ending) { g.splice(k, 1); if (j > 0) g.splice(j, 0, x); else later.push(x); return k } }
       // a new block that cannot get what it needs comes later, or only as much of it as there is material for
       if (made.has(x) && !ending && !supply && ['item', 'xp', 'gp', 'mxp', 'boost', 'marks'].includes(z.kind)) { const all = -(plan.get(x).get(key) || 0), can = z.kind === 'item' && all > 0 ? 1 - z.amt / all : 0; back(k, can > 0.1 ? Math.min(0.9, 1.02 - can) : 1); return k }
       // a block of this phase that has made it already runs longer: rates in the plan differ a little from those of the program
@@ -88,7 +88,6 @@ const weave = (P, p, X, opt = {}) => {
       if (supply && !mine.has(x) && !x.e && !(P.unit[z.what] * z.amt < 0.3 * (want.get(x) || 0))) { stat.bare.set(z.what, (stat.bare.get(z.what) || 0) + (want.get(x) || 0)); swap(k, { ...x, e: 1 }); return k }
     }
     let r = m0.call(P, pl, z); if (r === null && x && x.k === 'do' && x.u[0] === 'sec' && g.includes(x)) { stat.lost = (stat.lost || 0) + (want.get(x) || 0); g.splice(g.indexOf(x), 1); r = k }
-    if (log && r !== null) { const n = `${z.kind} ${z.kind === 'item' ? short(T.items[z.what]) : z.kind === 'xp' ? short(T.skills[z.what]) : ''} for ${x ? short(x.a || (x.k === 'buy' ? T.boosts[x.g].key : x.k === 'item' ? T.items[x.i] : x.k)) + (mine.has(x) ? '' : made.has(x) ? ' (new)' : known.has(x) ? ' (fixed)' : ' (repair of ' + tag.get(x) + ')') : 'the goal'}`.slice(0, 200); for (const y of g) if (!known.has(y) && !tag.has(y)) tag.set(y, n) }
     const e = r === null || r >= first ? '' : ' EARLY at ' + hrs(q.snap[Math.min(r, q.snap.length - 1)][0]), what = short(z.kind === 'item' ? T.items[z.what] : z.kind === 'xp' ? T.skills[z.what] : ''); stat.note.set(z.kind + ' ' + what, (stat.note.get(z.kind + ' ' + what) || 0) + 1)
     if (log > 1 && z.amt > 1) console.log('     ', hrs(q.snap[Math.min(k, q.snap.length - 1)][0]), z.kind, what, Math.round(z.amt), 'for', x && short(x.a || x.k), x && x.u && x.u.join(), '->', r === null ? 'nothing' : g.slice(r, r + 1).map(y => short(y.a || y.k) + ' ' + (y.u || '')).join() + e); return r
   }
@@ -131,9 +130,9 @@ const weave = (P, p, X, opt = {}) => {
   }
 
   // where the time goes: blocks of repairs by what they are for, and what blocks of the program take longer or shorter than planned
-  const losses = r => {
-    const by = new Map(), off = new Map(), put = (m, n, t) => m.set(n, (m.get(n) || 0) + t); let all = 0; r.genes.forEach((x, k) => { const t = r.snap[k + 1][0] - r.snap[k][0]; if (k < cuts[0]) return; const w = want.get(x); if (w !== undefined) { if (Math.abs(t - w) > 60) put(off, short(x.a) + (mine.has(x) ? '' : ' (new)'), t - w); return } if (known.has(x)) return; const n = tag.get(x); if (n) { put(by, short(x.a || x.k) + ' <- ' + n, t); all += t } })
-    console.log('   repairs', hrs(all), 'h:', [...by].sort((a, b) => b[1] - a[1]).slice(0, 14).map(z => hrs(z[1]) + ' ' + z[0]).join(' | ')); console.log('   longer or shorter:', [...off].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 10).map(z => hrs(z[1]) + ' ' + z[0]).join(' | '))
+  const losses = r => {      // hours of every action before and now: in the stretch, and behind it
+    const part = (z, k0, k1) => { const m = new Map(); for (let k = k0; k < k1; k++) { const t = z.snap[k + 1][0] - z.snap[k][0]; if (t > 0) { const n = short(z.genes[k].a || z.genes[k].k); m.set(n, (m.get(n) || 0) + t) } } return m }, a = cuts[0], e = cuts[K], at = t => { const k = r.snap.findIndex(z => z[0] >= t - 1); return k < 0 ? r.genes.length : Math.min(k, r.genes.length) }, a2 = at(p.snap[a][0]), z = Math.max(a2, at(p.snap[e][0] + r.T - p.T))
+    for (const [n, x, y] of [['before it', part(p, 0, a), part(r, 0, a2)], ['in the stretch', part(p, a, e), part(r, a2, z)], ['behind it', part(p, e, p.genes.length), part(r, z, r.genes.length)]]) { const l = [...new Set([...x.keys(), ...y.keys()])].map(k => [k, (y.get(k) || 0) - (x.get(k) || 0)]).filter(q => Math.abs(q[1]) > 180); console.log('   ' + n, hrs(l.reduce((s, q) => s + q[1], 0)), 'h:', l.sort((q, w) => Math.abs(w[1]) - Math.abs(q[1])).slice(0, 14).map(q => (q[1] > 0 ? '+' : '') + hrs(q[1]) + ' ' + q[0]).join(' | ')) }
   }
 
   P.strict = known; P.due = Date.now() + (opt.secs || 120) * 1000
@@ -166,6 +165,6 @@ const weave = (P, p, X, opt = {}) => {
     if (f < K) { const w = q.why, x = w && q.genes[w.k]; if (log) console.log('   stopped in phase', f, 'at', hrs(q.snap[q.snap.length - 1][0]), w && w.kind + ' ' + (w.kind === 'item' ? T.items[w.what] : w.what) + ' ' + w.amt, x && JSON.stringify(x).slice(0, 160), 'blocks', q.genes.length); return null }
     last = true; const n = q.genes.length; q.genes.push(...p.genes.slice(cuts[K])); P.estimate(q.snap[n][1]); if (!P.repair(q, Infinity, Math.max(0, n - 1), 2000, true)) { if (log) { const E = q.snap[q.snap.length - 1][1]; console.log('   no goal', q.why.kind, q.why.what, P.goal.xp.filter(([s, x]) => E.xp[s] < x).map(([s, x]) => short(T.skills[s]) + ' ' + Math.round(x - E.xp[s])).join(), P.goal.items.filter(([i, n]) => E.items[i] < n).map(([i, n]) => short(T.items[i]) + ' ' + (n - E.items[i])).join()) } return null }
   } finally { P.mend = m0; if (Object.getPrototypeOf(P).mend === m0) delete P.mend; P.due = due; P.strict = null; P.floor = 0 }
-  let r = P.plan(q.genes.slice()); if (!P.repair(r, Infinity, 0, 200, true)) return null; if (log) losses(r); r = P.strip(P.settle(r)); if (log) console.log(`   woven: ${hrs(r.T)} h, before ${hrs(p.T)} h, ${r.genes.length} blocks`); return r
+  let r = P.plan(q.genes.slice()); if (!P.repair(r, Infinity, 0, 200, true)) return null; if (log > 1 || log && r.T > p.T) losses(r); r = P.strip(P.settle(r)); if (log) console.log(`   woven: ${hrs(r.T)} h, before ${hrs(p.T)} h, ${r.genes.length} blocks`); return r
 }
 module.exports = { weave, tasksOf }
