@@ -78,7 +78,7 @@ const model = (P, p, cuts, fixed, opt = {}) => {
   }
   const raw = [], states = [], w0 = Date.now(), keys = P.keys.filter(k => k !== 'AGI' && !['combat', 'agility', 'course'].includes(P.act(k).kind)), openAt = (v, s) => P.mOf[s].some(m => v[m] < X99 - 1)
   for (let f = 0; f < K; f++) {
-    const S0 = f ? p.snap[cuts[f]][1] : st0, M = opt.course && opt.course[f] ? setCourse(P, P.copy(middle(P, p, cuts[f], cuts[f + 1])), opt.course[f]) : middle(P, p, cuts[f], cuts[f + 1]), mid = middle(P, p, cuts[f], cuts[f + 1]), st = P.copy(M), Q = pred[f]; st.cm = undefined
+    const S0 = f ? p.snap[cuts[f]][1] : st0, M = opt.course && opt.course[f] ? setCourse(P, P.copy(middle(P, p, cuts[f], cuts[f + 1])), opt.course[f]) : middle(P, p, cuts[f], cuts[f + 1]), mid = middle(P, p, cuts[f], cuts[f + 1]), st = P.copy(M), Q = pred[f]; st.cm = undefined; st.ok = 0
     for (let s = 0; s < nS; s++) st.xp[s] = M.xp[s] >= X99 && S0.xp[s] < X99 ? M.xp[s] : Math.max(S0.xp[s], st0.xp[s])
     for (let m = 0; m < nM; m++) st.mxp[m] = Math.max(st0.mxp[m], T.mskill[m] === P.AGI ? M.mxp[m] : Q.mid[m])
     // a pool that has reached a step keeps it until its skill is finished
@@ -93,7 +93,7 @@ const model = (P, p, cuts, fixed, opt = {}) => {
       const pts = [[-1, full ? X99 + 1 : own, 1]]; if (two) pts[0][1] = 0; else if (m >= 0) for (let j = 0; j < nP; j++) { const w = need.get(m * nP + j); if (w && f === 0 && opt.strict && j && need.has(m * nP + j - 1)) break; if (w) for (let y = 0; y < 2; y++) pts.push([j, w[0] + (w[1] - w[0]) * (y + .5) / 2, (w[1] - w[0]) / 2]) }
       const sv = two ? two.map(b => [b.m, st.mxp[b.m]]) : null, open = two && two.some(b => st0.mxp[b.m] < X99 - 1); if (two) for (const b of two) if (st0.mxp[b.m] < X99 - 1) st.mxp[b.m] = goalM.size ? 0.5 * X99 : Q.mid[b.m]      // without a goal for masteries they are where the plan has them
       for (const early of step ? [1, 0] : [0]) {      // where a step of the pool is reached inside the phase, there are blocks before it, which help to reach it, and blocks behind it, which have its bonus
-      if (step) { st.pool[s] = early ? S0.pool[s] : high; st.cm = undefined; gears.clear() }
+      if (step) { st.pool[s] = early ? S0.pool[s] : high; st.cm = undefined; st.ok = 0; gears.clear() }
       a0.combos.forEach((c, ci) => {
         if (!c.reqs.every(can)) return; const give = c.use.filter(i => st.items[i] < 1); for (const i of give) st.items[i] += 1
         const both = gearOf(tier(), ci, 0).id_ === gearOf(tier(), ci, 1).id_ ? 1 : 2      // gear for the rate alone, and if it is another one also gear that spares materials
