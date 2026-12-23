@@ -1,0 +1,45 @@
+0 2026-12-23T16:40:51 machine 12
+AVG ranged magic ratio 0.978 tri 0.85 redf 1.25 red 0.1375 E undefined combat:melvorF:StoneSnake:Accurate
+   pot {"name":"melvorF:Stone_Skin+melvorF:Mystic_Mastery|melvorF:Melee_Evasion_Potion_I","pr":[23,27],"pot":8,"task":0,"fam":[],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"flatResistance":3,"magicAccuracyRating":20,"magicEvasion":20,"magicMaxHit":10,"meleeEvasion":8,"ign":1,"ignore:StunLike":10,"flat_":[["flatResistance",3],["magicAccuracyRating",20],["magicEvasion",20],["magicMaxHit",10],["meleeEvasion",8],["ign",1],["ignore:StunLike",10]]},"em":{},"ratio":1.6666666666666667,"reqs":[[0,21,1986068]],"smax":0,"each":1,"tm":null,"tem":null,"vs":null,"hit":[],"curse":null,"casts":[null,null,null],"items":[]}
+   mods  agi:melvorF:RopeSwing,agi:melvorF:MonkeyBars
+melvorF:StoneSnake:Accurate L 90  ev 12832.0/11952.0 | Blue_Wizard_Robes,Deadeye_Amulet,Infernal_Cape,Spiked_Shell_Ring,Magic_Longbow,Bronze_Arrows,Magic_Enhancement_Superior | melvorF:Stone_Skin+melvorF:Mystic_Mastery|melvorF:Melee_Evasion_Potion_I | 2 20
+AVG ranged melee ratio 0.984 tri 1.1 redf 0.95 red 0 E undefined combat:melvorD:MoistMonster:Longrange
+   USE melvorD:MoistMonster:Longrange  food 2047/2471 |melvorF:Famished_Potion_IV iv 3000 kills 190 regen 2947 in 5434 att 1187.354772510638 1196 hit 0.2149122807017544 0.20802675585284283 avg 21.840836012861736 L {"Attack":46,"Strength":39,"Defence":56,"Hitpoints":36,"Ranged":46,"Magic":50,"Prayer":39,"Slayer":43}
+AVG magic melee ratio 0.977 tri 0.85 redf 1.25 red 0.05 E undefined combat:melvorD:Tentacle:Defensive
+RUNE melvorD:Tentacle:Defensive melvorD:Body_Rune 496 444 #fam=Minotaur+Dragon#curse=BlindingI [[492,1],[499,1],[498,1]] cast [null,[[499,2],[502,1]]] kills 428 435 natt 0 iv 2600 Infernal_Cape,Leather_Body,Natures_Blessing_Ring,Magic_Wand_Basic,Gods_Enhancement_3_Augmented
+   USE melvorD:Tentacle:Defensive  food 50/127 #fam=Minotaur+Dragon#curse=BlindingI iv 2600 kills 435 regen 2912 in 3039 att 832.0415097772111 804.4 hit 0.22083225906254836 0.22202884137245152 avg 17.015677491601345 L {"Attack":10,"Strength":11,"Defence":13,"Hitpoints":14,"Ranged":13,"Magic":14,"Prayer":10,"Slayer":10}
+AVG magic melee ratio 0.995 tri 0.85 redf 1.25 red 0.0125 E undefined combat:melvorF:PurpleGooMonster:Magic
+RUNE melvorF:PurpleGooMonster:Magic melvorD:Mind_Rune 401 338 |melvorF:Hinder_Potion_I#fam=Wolf+Witch#aura=SurgeI#curse=SoulSplitI [[492,3],[503,1],[498,4]] cast [[[492,3],[507,1]],[[499,1],[502,1],[503,1]]] kills 248 249 natt 0 iv 3050 Fire_Acolyte_Wizard_Boots,Gold_Topaz_Ring,Slayer_Wizard_Robes_Basic,Staff_of_Fire,Magic_Enhancement_1,Magic_Enhancement_2_Augmented,Undead_Enhancement_3_Augmented
+RUNE melvorF:PurpleGooMonster:Magic melvorD:Body_Rune 401 338 |melvorF:Hinder_Potion_I#fam=Wolf+Witch#aura=SurgeI#curse=SoulSplitI [[492,3],[503,1],[498,4]] cast [[[492,3],[507,1]],[[499,1],[502,1],[503,1]]] kills 248 249 natt 0 iv 3050 Fire_Acolyte_Wizard_Boots,Gold_Topaz_Ring,Slayer_Wizard_Robes_Basic,Staff_of_Fire,Magic_Enhancement_1,Magic_Enhancement_2_Augmented,Undead_Enhancement_3_Augmented
+   USE melvorF:PurpleGooMonster:Magic  food 15057/13042 |melvorF:Hinder_Potion_I#fam=Wolf+Witch#aura=SurgeI#curse=SoulSplitI iv 3050 kills 248.6 regen 4234 in 17281 att 925.3298015764823 828.4 hit 0.6715686274509804 0.6571704490584259 avg 31.74320352681852 L {"Attack":23,"Strength":23,"Defence":33,"Hitpoints":26,"Ranged":19,"Magic":23,"Prayer":18,"Slayer":28}
+AVG magic melee ratio 0.999 tri 0.85 redf 1.25 red 0.0125 E undefined combat:melvorD:SweatyMonster:Defensive
+AVG melee melee ratio 0.987 tri 1 redf 1 red 0.1 E undefined combat:melvorD:AdamantKnight:Stab
+AVG melee ranged ratio 0.992 tri 0.85 redf 1.25 red 0.0375 E undefined combat:melvorD:Bandit:Stab
+AVG melee magic ratio 0.996 tri 1.1 redf 0.75 red 0.015 E undefined combat:melvorF:WanderingBard:Stab
+accuracy    12 mean    0.0 % max 0.0 % 
+maxHit      12 mean    0.0 % max 0.0 % 
+minHit      12 mean    0.0 % max 0.0 % 
+interval    12 mean    0.0 % max 0.0 % 
+maxHP       12 mean    0.0 % max 0.0 % 
+evasion     12 mean    0.6 % max 7.4 % 
+enemyAtt    12 mean   -0.6 % max 21.0 % 
+enemyHit    11 mean    3.1 % max 11.8 % 
+resist      11 mean   22.3 % max 90.0 % 
+hit         12 mean    0.9 % max 10.2 % 
+kills       12 mean   -0.0 % max 2.2 % 
+gp          12 mean   -0.2 % max 5.8 % 
+xp          12 mean   -0.1 % max 2.1 % 
+hpxp        12 mean   -0.1 % max 2.1 % 
+prayxp       5 mean    0.3 % max 2.1 % 
+marks       58 mean   -1.4 % max 10.7 % 
+pp           5 mean   -0.4 % max 2.4 % 
+potion       6 mean    0.5 % max 3.6 % only model: 1
+food         7 mean  -10.1 % max 60.6 % 
+ammo         3 mean    0.0 % max 0.4 % 
+summxp       7 mean   -1.4 % max 6.0 % 
+tablets      7 mean   -0.4 % max 4.7 % 
+use Wizards_Scroll    2 mean    0.6 % max 1.0 % 
+runes       16 mean    4.2 % max 18.8 % 
+kills pair    5 mean   -0.5 % max 1.5 % 
+use Prayer_Scroll    1 mean    0.0 % max 0.0 % 
+use Whetstone    1 mean    0.3 % max 0.3 % 
