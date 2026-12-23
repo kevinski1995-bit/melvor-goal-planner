@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:07",
+ "time": "2026-12-23T21:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.1,
+ "load": 4.3,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "20:53:49 all99      1661.41 -> 1661.41 h, 167 s | 401.17 to 611.37 h: 1661.41 -> 1661.41 h, free 174.99, program 174.75, 0 of 0 exchanges",
   "20:56:31 all90      958.66 -> 958.66 h, 162 s | 442.04 to 569.60 h: 958.66 -> 958.66 h, free 128.35, program 128.77, 0 of 0 exchanges",
   "20:57:47 fletch99m  1018.18 -> 1015.08 h, 76 s | 550.52 to 725.51 h: 1018.18 -> 1018.18 h, free 410.91, program 354.88, 0 of 7 exchanges",
   "21:00:04 all80      572.93 -> 572.93 h, 136 s | 191.63 to 304.22 h: 572.93 -> 572.93 h, free 81.47, program 81.55, 0 of 0 exchanges",
   "21:06:33 all99      1657.98 -> 1657.80 h, 389 s | 413.52 to 766.18 h: 1657.98 -> 1657.98 h, free 320.48, program 318.32, 0 of 7 exchanges",
-  "21:06:58 magic99    417.10 -> 417.10 h, 24 s | 107.58 to 181.12 h: 417.10 -> 417.10 h, free 307.74, program 307.74, 0 of 0 exchanges"
+  "21:06:58 magic99    417.10 -> 417.10 h, 24 s | 107.58 to 181.12 h: 417.10 -> 417.10 h, free 307.74, program 307.74, 0 of 0 exchanges",
+  "21:09:42 all70      276.30 -> 276.28 h, 164 s | 31.21 to 91.21 h: 276.30 -> 276.30 h, free 54.08, program 52.93, 0 of 7 exchanges"
  ],
  "plans": [
-  "21:02:31 fire99     140.493 -> 140.432 h 113 blocks 2044 agi90@0.8 140.5 | stretch 0.06/93 hoist 0.00/8 forgo 0.00/2 invest 0.00/30 kitchen 0.00/0 coins 0.00/0 guards 0.00/0 looks 0.00/0 later 0.00/1 trim 0.00/0",
-  "21:05:33 fletch99   181.832 -> 179.586 h 98 blocks 3158 | stretch 1.42/93 forgo 0.63/4 hoist 0.09/4 later 0.08/6 invest 0.02/31 guards 0.00/2 kitchen 0.00/0 coins 0.00/0 trim 0.00/0 looks 0.00/0",
-  "21:07:22 all99      1661.407 -> 1657.803 h 1290 blocks 337 | later 3.43/194 trim 0.15/17 stretch 0.03/156 looks 0.00/76 hoist 0.00/76 invest 0.00/84 coins 0.00/63 kitchen 0.00/114 guards 0.00/24 forgo 0.00/10"
+  "21:09:35 rune99     136.669 -> 136.348 h 32 blocks 710 | invest 0.31/76 later 0.01/4 anneal 0.00/45 looks 0.00/0 guards 0.00/0 coins 0.00/0 forgo 0.00/1 trim 0.00/0 hoist 0.00/6 kitchen 0.00/0",
+  "21:12:22 herb99     84.066 -> 84.066 h 39 blocks 658 | looks 0.00/0 trim 0.00/1 hoist 0.00/4 kitchen 0.00/0 coins 0.00/6 invest 0.00/61 later 0.00/0 forgo 0.00/1 anneal 0.00/62 guards 0.00/0",
+  "21:12:33 all50      79.995 -> 73.512 h 333 blocks 2111 | stretch 6.38/443 trim 0.08/8 invest 0.02/239 coins 0.00/25 hoist 0.00/9 forgo 0.00/24 looks 0.00/13 guards 0.00/3 later 0.00/31 kitchen 0.00/19"
  ]
 }
