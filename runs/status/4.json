@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T21:19",
+ "time": "2026-12-23T21:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 6.8,
+ "load": 4.6,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "21:03:04 all80      572.93 -> 572.93 h, 104 s | 129.56 to 210.96 h: 572.93 -> 572.93 h, free 80.29, program 80.13, 0 of 0 exchanges",
-  "21:05:39 dung_Into_the_Mist 995.57 -> 995.57 h, 154 s | 209.40 to 420.28 h: 995.57 -> 995.57 h, free 117.11, program 116.83, 0 of 0 exchanges",
   "21:12:40 all99m_over 6130.89 -> 6118.24 h, 421 s | 4029.05 to 5319.72 h: 6130.89 -> 6129.78 h, free 1238.68, program 1220.63, 2 of 12 exchanges",
   "21:14:22 all70      276.28 -> 276.28 h, 101 s | 42.32 to 117.44 h: 276.28 -> 276.28 h, free 77.85, program 76.72, 0 of 7 exchanges",
   "21:14:41 fletch99   181.83 -> 181.83 h, 19 s | 81.86 to 141.86 h: 181.83 -> 181.83 h, free 65.25, program 65.25, 0 of 0 exchanges",
-  "21:18:43 all99      1638.56 -> 1638.56 h, 241 s | 108.27 to 421.17 h: 1638.56 -> 1638.56 h, free 280.59, program 275.19, 0 of 7 exchanges"
+  "21:18:43 all99      1638.56 -> 1638.56 h, 241 s | 108.27 to 421.17 h: 1638.56 -> 1638.56 h, free 280.59, program 275.19, 0 of 7 exchanges",
+  "21:20:21 all60      142.82 -> 142.80 h, 98 s | 16.46 to 76.46 h: 142.80 -> 142.80 h, free 47.40, program 46.32, 0 of 7 exchanges",
+  "21:20:39 magic90    191.67 -> 191.67 h, 17 s | 20.77 to 80.77 h: 191.67 -> 191.67 h, free 161.33, program 161.10, 0 of 0 exchanges"
  ],
  "plans": [
-  "21:17:48 thiev90    119.741 -> 119.739 h 189 blocks 1629 astro40@0.5 119.7 | stretch 0.00/58 trim 0.00/0 guards 0.00/4 looks 0.00/1 kitchen 0.00/1 coins 0.00/0 forgo 0.00/0 invest 0.00/67 later 0.00/5 hoist 0.00/3",
-  "21:18:15 wc30       0.838 -> 0.838 h 9 blocks 7932",
-  "21:18:58 wc50       4.842 -> 4.842 h 14 blocks 7015 dung_StrongholdOfTheUndead@0.0 4.9"
+  "21:18:58 wc50       4.842 -> 4.842 h 14 blocks 7015 dung_StrongholdOfTheUndead@0.0 4.9",
+  "21:19:25 wc60       11.344 -> 11.344 h 17 blocks 2541",
+  "21:20:07 wc70       21.086 -> 21.086 h 36 blocks 3882 near 25.7"
  ]
 }
