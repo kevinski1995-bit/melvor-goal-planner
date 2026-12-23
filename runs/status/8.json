@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:20",
+ "time": "2026-12-23T22:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 4.5,
+ "load": 4.9,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "22:02:01 all99      1625.44 -> 1625.40 h, 470 s | 167.86 to 889.91 h: 1625.44 -> 1625.44 h, free 650.72, program 636.99, 0 of 5 exchanges",
   "22:03:56 all60      142.37 -> 142.37 h, 114 s | 14.75 to 74.75 h: 142.37 -> 142.37 h, free 46.00, program 45.74, 0 of 7 exchanges",
   "22:03:59 slay90     237.14 -> 237.14 h, 3 s | 145.57 to 205.57 h: 237.14 -> 237.14 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "22:09:03 all99      1625.40 -> 1625.40 h, 303 s | 717.27 to 1012.55 h: 1625.40 -> 1625.40 h, free 251.13, program 249.59, 0 of 7 exchanges",
   "22:10:19 all90      947.24 -> 947.24 h, 75 s | 37.59 to 311.35 h: 947.24 -> 947.24 h, free 221.03, program 220.93, 0 of 0 exchanges",
-  "22:15:36 slay90     237.14 -> 237.14 h, 2 s | 76.50 to 136.50 h: 237.14 -> 237.14 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "22:15:36 slay90     237.14 -> 237.14 h, 2 s | 76.50 to 136.50 h: 237.14 -> 237.14 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "22:23:39 all99m_over 6089.49 -> 6089.49 h, 483 s | 2920.68 to 3962.55 h: 6089.49 -> 6089.49 h, free 981.70, program 977.15, 0 of 6 exchanges"
  ],
  "plans": [
-  "22:17:12 dung_StrongholdOfMagic 27.475 -> 27.473 h 147 blocks 133",
-  "22:18:00 dung_Infernal_Stronghold 150.578 -> 150.257 h 268 blocks 105 | stretch 0.26/37 trim 0.06/2 looks 0.00/15 invest 0.00/20 guards 0.00/5 kitchen 0.00/7 coins 0.00/16 later 0.00/4 forgo 0.00/6 hoist 0.00/23",
-  "22:18:21 dung_Into_the_Mist 995.569 -> 995.552 h 697 blocks 30 | later 0.01/16 stretch 0.01/21 guards 0.00/18 coins 0.00/28 hoist 0.00/17 invest 0.00/24 forgo 0.00/12"
+  "22:20:29 dung_StrongholdOfDragons 331.190 -> 330.983 h 317 blocks 99 | stretch 0.21/40 looks 0.00/15 forgo 0.00/8 coins 0.00/0 kitchen 0.00/10 trim 0.00/1 invest 0.00/15 hoist 0.00/50 later 0.00/0 guards 0.00/1",
+  "22:21:30 dung_StrongholdOfTheGods 1095.682 -> 1093.009 h 795 blocks 26 mine70@9.6 1110.1 | stretch 1.98/18 forgo 0.60/15 trim 0.10/16 guards 0.00/8 hoist 0.00/15 looks 0.00/17 kitchen 0.00/6 coins 0.00/0 invest 0.00/30 l",
+  "22:24:18 dung_Impending_Darkness 3284.061 -> 3255.020 h 1435 blocks 0 | trim 27.78/16 kitchen 0.92/16 forgo 0.34/15 hoist 0.00/17 invest 0.00/19 later 0.00/15 coins 0.00/18 looks 0.00/21"
  ]
 }
