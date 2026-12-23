@@ -19,6 +19,7 @@ var __sim=function(cfg){
   (cfg.familiars||[]).forEach((id,n)=>{const it=game.items.getObjectByID(id); game.bank.addItem(it,1e7,false,false,true,false); P.equipItem(it,0,it.validSlots[n],1e7);});
   if(cfg.food){const f=game.items.getObjectByID(cfg.food); game.bank.addItem(f,1e7,false,false,true,false); P.equipFood(f,1e7);}
   for(const r of (cfg.runes||[])) game.bank.addItem(game.items.getObjectByID(r),1e8,false,false,true,false);
+  game.settings.boolData.useCombinationRunes.currentValue=!!cfg.combo;
   if(cfg.spell){P.selectAttackSpell(game.attackSpells.getObjectByID(cfg.spell),false);}
   P.spellSelection.aurora=undefined; P.spellSelection.curse=undefined;
   if(cfg.style){const st=game.attackStyles.getObjectByID(cfg.style); P.setAttackStyle(st.attackType,st);}
