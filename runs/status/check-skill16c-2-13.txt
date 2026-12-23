@@ -1,0 +1,40 @@
+0 2026-12-23T17:16:50 machine 13
+AVG melee melee ratio 1.023 tri 1 redf 1 red 0.03 E undefined combat:melvorD:MithrilKnight:Block
+AVG melee melee ratio 1.009 tri 1 redf 1 red 0.08 E undefined combat:melvorF:Valkyrie:Slash
+AVG ranged melee ratio 1.036 tri 1.1 redf 0.95 red 0.019 E undefined combat:melvorD:ZombieHand:Longrange
+   pot {"name":"|melvorF:Diamond_Luck_Potion_III#fam=Occultist+Wolf","pr":[],"pot":38,"task":0,"fam":[1,2],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"attackRolls":1,"evasion":10,"lifesteal":2,"flat_":[["attackRolls",1],["evasion",10],["lifesteal",2]]},"em":{"evasion":-10},"ratio":0,"reqs":[[3,1,6],[3,2,6]],"smax":99,"each":2,"tm":null,"tem":null,"vs":{},"hit":[],"curse":null,"casts":[null,null,null],"items":[703,704]}
+   mods evasion 10/30 agi:melvorF:RopeSwing,agi:melvorF:BalanceBeam,agi:melvorF:PipeClimb,agi:melvorF:CoalStones
+melvorD:ZombieHand:Longrange L 50  ev 4144.0/4865.0 | Blue_Dhide_Vambraces,Elder_Crown,Silver_Emerald_Ring,Rune_Crossbow,Topaz_Bolts,Gods_Enhancement_Superior | |melvorF:Diamond_Luck_Potion_III#fam=Occultist+Wolf | 4 17
+AVG melee magic ratio 0.989 tri 1.1 redf 0.75 red 0.0225 E undefined combat:melvorF:Shaman:Block
+AVG ranged melee ratio 0.992 tri 1.1 redf 0.95 red 0.038 E undefined combat:melvorF:Valkyrie:Rapid
+   pot {"name":"|melvorF:Famished_Potion_III#fam=Minotaur+Dragon","pr":[],"pot":46,"task":0,"fam":[3,9],"aur":-1,"cur":-1,"con":-1,"spl":-1,"wear":[],"acc":0,"lam":0,"m":{"autoEatEfficiency":15,"foodPreservationChance":15,"meleeMaxHit":3,"meleeAccuracyRating":3,"cnd":[["eBurn","meleeMaxHit",10],["eBurn","meleeAccuracyRating",10]],"flat_":[["autoEatEfficiency",15],["foodPreservationChance",15],["meleeMaxHit",3],["meleeAccuracyRating",3],["meleeMaxHit@eBurn",10],["meleeAccuracyRating@eBurn",10]]},"em":{},"ratio":0,"reqs":[[3,6,31],[3,15,16]],"smax":270,"each":2,"tm":null,"tem":null,"vs":{},"hit":[[["melee","ranged","magic"],"post",["dotCurrentHP",0.1,15,2.5]]],"curse":null,"casts":[null,null,null],"items":[707,718]}
+   mods flatAttackInterval 0/-400, prayerPointCost 20/5 agi:melvorF:CargoNet,agi:melvorF:MonkeyBars,agi:melvorF:BalanceSeesaw,agi:melvorF:GapJump,agi:melvorF:TreeClimb,agi:melvorF:RockyWaters
+melvorF:Valkyrie:Rapid L 90  ev 8342.0/7980.0 | Ancient_Dhide_Chaps,Silver_Emerald_Ring,Slayer_Wizard_Robes_Elite,Maple_Longbow,Mithril_Arrows,Magic_Enhancement_Superior | |melvorF:Famished_Potion_III#fam=Minotaur+Dragon | 6 19
+AVG ranged melee ratio 1.004 tri 1.1 redf 0.95 red 0 E undefined combat:melvorD:RuneKnight:Longrange
+   mods  agi:melvorF:RopeClimb,agi:melvorF:RopeJump,agi:melvorF:PipeBalance,agi:melvorF:MudDive,agi:melvorF:MountainClimb
+melvorD:RuneKnight:Longrange L 30  kills 16/15 | Fine_Coinpurse,Fury_of_the_Elemental_Zodiac,Leather_Chaps,Leather_Body,Hard_Leather_Gloves,Iron_Crossbow,Topaz_Bolts |  | 5 18
+accuracy     6 mean    0.0 % max 0.0 % 
+maxHit       6 mean    0.2 % max 1.2 % 
+minHit       6 mean    0.0 % max 0.0 % 
+interval     6 mean    0.0 % max 0.0 % 
+maxHP        6 mean    0.0 % max 0.1 % 
+evasion      6 mean   -1.7 % max 14.8 % 
+enemyAtt     6 mean    0.2 % max 1.6 % 
+enemyHit     6 mean    3.3 % max 13.0 % 
+resist       5 mean   25.8 % max 90.0 % 
+hit          6 mean    0.9 % max 5.3 % 
+kills        6 mean    1.4 % max 7.3 % 
+gp           6 mean    2.1 % max 6.3 % 
+xp           6 mean    1.2 % max 6.9 % 
+hpxp         6 mean    1.2 % max 6.9 % 
+prayxp       1 mean   -0.0 % max 0.0 % 
+marks       25 mean    0.7 % max 5.3 % 
+pp           1 mean    0.2 % max 0.2 % 
+use Prayer_Scroll    1 mean   -0.1 % max 0.1 % 
+potion       4 mean    0.5 % max 0.9 % only model: 1
+food         5 mean    1.0 % max 2.3 % 
+kills pair    3 mean   -0.4 % max 1.0 % 
+summxp       3 mean   -0.6 % max 1.0 % 
+tablets      3 mean    0.2 % max 0.4 % 
+use Whetstone    2 mean    0.1 % max 0.2 % 
+ammo         3 mean    0.5 % max 0.9 % 
