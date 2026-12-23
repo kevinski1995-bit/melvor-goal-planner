@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T15:26",
+ "time": "2026-12-23T15:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.9,
+ "load": 4.5,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "15:16:01 all99m     6068.86 -> 6066.56 h, 493 s | 588.41 to 1823.69 h: 6068.86 -> 6068.86 h, free 1120.62, program 1075.16, 0 of 2 exchanges",
-  "15:17:06 smith99m   1013.76 -> 968.00 h, 64 s | 682.81 to 860.00 h: 1013.76 -> 968.00 h, free 293.44, program 194.67, 10 of 14 exchanges",
-  "15:18:21 all90      1008.72 -> 1008.72 h, 74 s | 118.62 to 404.34 h: 1008.72 -> 1008.72 h, free 273.45, program 273.30, 0 of 0 exchanges",
-  "15:21:54 all99m     6066.00 -> 6065.99 h, 212 s | 3957.01 to 5737.21 h: 6065.99 -> 6065.99 h, free 1695.30, program 41151.51, 0 of 0 exchanges",
-  "15:24:21 dung_Into_the_Mist 1155.22 -> 1150.56 h, 147 s | 45.71 to 655.63 h: 1150.56 -> 1150.56 h, free 423.93, program 423.01, 0 of 0 exchanges",
-  "15:24:47 all80      583.25 -> 583.25 h, 25 s | 0.00 to 147.91 h: 583.25 -> 583.25 h, free 149.99, program 149.66, 0 of 0 exchanges"
+  "15:27:12 all99m     6065.99 -> 6065.99 h, 145 s | 440.83 to 1176.74 h: 6065.99 -> 6065.99 h, free 634.65, program 632.77, 0 of 0 exchanges",
+  "15:27:29 smith99    239.04 -> 239.04 h, 16 s | 34.81 to 94.81 h: 239.04 -> 239.04 h, free 93.07, program 92.83, 0 of 0 exchanges",
+  "15:29:48 all70      291.91 -> 291.91 h, 138 s | 27.25 to 87.25 h: 291.91 -> 291.91 h, free 53.38, program 52.20, 0 of 7 exchanges",
+  "15:32:18 all90      1005.95 -> 1005.95 h, 150 s | 0.00 to 194.95 h: 1005.95 -> 1005.95 h, free 206.52, program 205.73, 0 of 7 exchanges",
+  "15:33:09 dung_Infernal_Stronghold 168.58 -> 168.58 h, 51 s | 51.87 to 111.87 h: 168.58 -> 168.58 h, free 32.12, program 32.12, 0 of 0 exchanges",
+  "15:34:30 all99      1791.89 -> 1791.89 h, 80 s | 0.00 to 289.09 h: 1791.89 -> 1791.89 h, free 311.97, program 312.61, 0 of 0 exchanges"
  ],
  "plans": [
-  "15:25:34 all99      1791.952 -> 1791.893 h 1224 blocks 172",
-  "15:26:25 slay10     0.808 -> 0.808 h 11 blocks 2758 def20 0.8",
-  "15:26:33 all60      146.399 -> 146.313 h 376 blocks 466"
+  "15:35:05 all99      1791.893 -> FAIL Short item",
+  "15:35:39 slay80     122.689 -> 122.679 h 167 blocks 271",
+  "15:35:43 pray70     77.005 -> 69.841 h 175 blocks 202 str99 77.9"
  ]
 }
