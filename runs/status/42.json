@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T20:54",
+ "time": "2026-12-23T20:59",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.5,
+ "load": 5,
+ "free": 7.8,
  "lp": true,
  "trade": [
-  "20:25:30 all60      144.57 -> 144.26 h, 74 s | 0.00 to 60.00 h: 144.57 -> 144.57 h, free 58.00, program 57.14, 0 of 7 exchanges",
-  "20:33:58 all99m_over 6184.56 -> 6183.32 h, 508 s | 2529.62 to 6183.32 h: 6183.32 -> 6183.32 h, free 3148.05, program 2702.93, 0 of 0 exchanges",
-  "20:34:30 rune99m_over 735.04 -> 735.04 h, 31 s | 0.00 to 210.30 h: 735.04 -> 735.04 h, free 266.42, program 266.08, 0 of 0 exchanges",
   "20:40:08 all90      960.05 -> 959.02 h, 337 s | 35.59 to 641.90 h: 960.05 -> 960.05 h, free 495.27, program 497.12, 0 of 0 exchanges",
   "20:47:47 all99      1661.41 -> 1659.99 h, 459 s | 848.30 to 1331.09 h: 1661.41 -> 1661.18 h, free 285.31, program 283.94, 1 of 14 exchanges",
-  "20:49:11 summ90     130.87 -> 130.72 h, 83 s | 54.01 to 114.01 h: 130.87 -> 130.72 h, free 75.01, program 72.28, 3 of 14 exchanges"
+  "20:49:11 summ90     130.87 -> 130.72 h, 83 s | 54.01 to 114.01 h: 130.87 -> 130.72 h, free 75.01, program 72.28, 3 of 14 exchanges",
+  "20:55:25 all99      1659.95 -> 1659.95 h, 373 s | 565.90 to 996.40 h: 1659.95 -> 1659.95 h, free 387.35, program 385.45, 0 of 7 exchanges",
+  "20:59:30 all99m_over 6135.90 -> 6133.57 h, 244 s | 3777.49 to 4865.25 h: 6135.90 -> 6135.90 h, free 1077.97, program 1071.44, 0 of 7 exchanges",
+  "20:59:49 wc99m_over 274.74 -> 274.74 h, 18 s | 178.92 to 244.41 h: 274.74 -> 274.74 h, free 65.31, program 64.64, 0 of 7 exchanges"
  ],
  "plans": [
-  "20:50:18 def60      18.589 -> 18.589 h 92 blocks 127",
-  "20:50:55 def70      34.248 -> 34.248 h 111 blocks 85 herb50@1.1 34.6",
-  "20:53:27 def80      64.870 -> 64.856 h 135 blocks 245 near 71.1 | stretch 0.01/63 trim 0.00/1 hoist 0.00/7 looks 0.00/12 later 0.00/0 coins 0.00/0 guards 0.00/0 invest 0.00/32 kitchen 0.00/1 forgo 0.00/16"
+  "20:55:43 def90      133.823 -> 133.709 h 198 blocks 33 | trim 0.06/7 hoist 0.03/55 kitchen 0.02/12 stretch 0.01/21 coins 0.00/0 later 0.00/0 guards 0.00/0 forgo 0.00/8 looks 0.00/17 invest 0.00/15",
+  "20:56:25 hp20       1.369 -> 1.364 h 17 blocks 1114 smith10@0.0 1.4",
+  "20:56:54 hp30       3.559 -> 3.559 h 40 blocks 253"
  ]
 }
