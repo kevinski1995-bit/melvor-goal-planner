@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T14:18",
+ "time": "2026-12-23T14:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 6.3,
+ "load": 5.5,
+ "free": 9,
  "lp": true,
  "trade": [
-  "14:07:41 all99      1799.20 -> 1799.16 h, 226 s | 0.00 to 487.87 h: 1799.20 -> 1799.20 h, free 470.71, program 461.91, 0 of 7 exchanges",
-  "14:07:44 att90      114.27 -> 114.27 h, 3 s | 51.68 to 111.68 h: 114.27 -> 114.27 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "14:11:09 all99m     6090.92 -> 6090.67 h, 205 s | 3536.50 to 5474.01 h: 6090.90 -> 6090.90 h, free 1924.96, program 86208.10, 0 of 0 exchanges",
-  "14:13:50 all99      1799.16 -> 1799.16 h, 160 s | 0.00 to 428.11 h: 1799.16 -> 1799.16 h, free 410.97, program 411.07, 0 of 0 exchanges",
   "14:15:17 dung_Earth_God_Dungeon 204.05 -> 204.05 h, 87 s | 37.06 to 97.06 h: 204.05 -> 204.05 h, free 35.86, program 35.57, 0 of 7 exchanges",
-  "14:16:08 all90      1012.96 -> 1012.96 h, 51 s | 4.43 to 185.30 h: 1012.96 -> 1012.96 h, free 204.47, program 204.36, 0 of 0 exchanges"
+  "14:16:08 all90      1012.96 -> 1012.96 h, 51 s | 4.43 to 185.30 h: 1012.96 -> 1012.96 h, free 204.47, program 204.36, 0 of 0 exchanges",
+  "14:22:39 all99m     6089.69 -> 6076.33 h, 390 s | 3661.99 to 5294.80 h: 6086.59 -> 6086.59 h, free 1628.86, program 1606.81, 0 of 7 exchanges",
+  "14:23:02 fish99     87.66 -> 87.66 h, 23 s | 15.36 to 75.36 h: 87.66 -> 87.66 h, free 70.97, program 70.18, 0 of 7 exchanges",
+  "14:25:04 all90      1012.82 -> 1012.82 h, 121 s | 126.58 to 368.07 h: 1012.82 -> 1012.82 h, free 214.05, program 213.40, 0 of 7 exchanges",
+  "14:28:23 all99m     6075.87 -> 6075.84 h, 199 s | 3369.48 to 5001.87 h: 6075.87 -> 6075.87 h, free 1619.63, program 1689.56, 0 of 0 exchanges"
  ],
  "plans": [
-  "14:14:00 all90      1013.313 -> 1012.962 h 954 blocks 191",
-  "14:16:16 dung_StrongholdOfDragons 373.143 -> 372.357 h 350 blocks 87",
-  "14:17:38 dung_StrongholdOfTheGods 1176.110 -> 1169.213 h 825 blocks 12"
+  "14:26:59 att99      227.672 -> 226.885 h 128 blocks 124 near 229.6",
+  "14:28:00 str99      214.036 -> 205.932 h 158 blocks 52",
+  "14:28:10 all80      583.263 -> 583.173 h 617 blocks 309"
  ]
 }
