@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:58",
+ "time": "2026-12-23T20:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 7,
+ "load": 5.1,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "19:33:10 all99      1754.01 -> 1750.68 h, 411 s | 158.08 to 995.42 h: 1754.01 -> 1750.68 h, free 760.87, program 755.65, 2 of 12 exchanges",
-  "19:33:24 agi90      125.80 -> 125.80 h, 14 s | 19.26 to 79.26 h: 125.80 -> 125.80 h, free 1.46, program 1.46, 0 of 0 exchanges",
-  "19:38:17 all99m_over 6279.82 -> 6273.59 h, 292 s | 3369.40 to 5378.49 h: 6279.77 -> 6279.77 h, free 1945.00, program 3229.38, 0 of 0 exchanges",
   "19:52:14 all99m_over 6247.84 -> 6243.83 h, 488 s | 4195.61 to 5444.27 h: 6247.84 -> 6244.73 h, free 1206.05, program 1107.30, 3 of 11 exchanges",
   "19:56:21 all99      1718.40 -> 1705.54 h, 247 s | 827.24 to 1064.75 h: 1718.40 -> 1718.40 h, free 203.34, program 201.55, 0 of 7 exchanges",
-  "19:56:34 agi90      125.72 -> 125.72 h, 12 s | 16.93 to 76.93 h: 125.72 -> 125.72 h, free 1.46, program 1.46, 0 of 0 exchanges"
+  "19:56:34 agi90      125.72 -> 125.72 h, 12 s | 16.93 to 76.93 h: 125.72 -> 125.72 h, free 1.46, program 1.46, 0 of 0 exchanges",
+  "19:59:49 all99      1705.43 -> 1704.10 h, 194 s | 663.96 to 878.08 h: 1705.43 -> 1705.43 h, free 216.99, program 214.14, 0 of 7 exchanges",
+  "20:02:25 all80      575.84 -> 575.84 h, 156 s | 110.18 to 291.65 h: 575.84 -> 575.84 h, free 152.07, program 151.58, 0 of 7 exchanges",
+  "20:02:51 cook99     184.29 -> 184.29 h, 26 s | 86.87 to 146.87 h: 184.29 -> 184.29 h, free 75.54, program 75.48, 0 of 0 exchanges"
  ],
  "plans": [
-  "19:47:09 craft20    0.418 -> 0.418 h 7 blocks 5997",
-  "19:47:50 gp100k     1.897 -> 1.897 h 9 blocks 3996 fish20@0.3 1.9",
-  "19:48:15 att10      0.256 -> 0.256 h 11 blocks 4648"
+  "20:01:22 att60      17.156 -> 17.159 h 58 blocks 242 near 18.2",
+  "20:02:05 all90      965.516 -> 962.632 h 910 blocks 1182 | stretch 2.52/400 later 0.15/52 trim 0.07/7 looks 0.07/75 invest 0.07/151 hoist 0.01/81 forgo 0.00/14 kitchen 0.00/14 coins 0.00/0 guards 0.00/18",
+  "20:02:32 att70      30.318 -> 30.266 h 112 blocks 133 all99@0.0 30.3"
  ]
 }
