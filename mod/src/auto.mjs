@@ -226,13 +226,37 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function rare(b) { const t = game.combat.slayerTask; if (!b.mon || game.monsterAreas.has(game.monsters.getObjectByID(b.mon)) || t.active && t.monster && t.monster.id === b.mon) return false; return { task: G.category('Normal') } }
   function fight(b) {
     { const z = rare(b), t = game.combat.slayerTask; if (z) { if (t.taskTimer.isActive) return null; if (!z.task || !t.getRollCosts(z.task).checkIfOwned()) return false; t.selectTask(z.task, true, false, true); return null } }
-    if (b.dungeon === 'melvorF:Impending_Darkness') { pause('a_event'); return null } if (b.tasks) { S.minFood = 0; const ok = hunt(b); if (ok && G.activity(b).state !== 'match') { wait = Date.now() + 1200; return null } return ok }      // the event asks the player to choose, so it is left to them
+    if (b.tasks) { S.minFood = 0; const ok = hunt(b); if (ok && G.activity(b).state !== 'match') { wait = Date.now() + 1200; return null } return ok }
     if (b.dungeon && !b.parts && !free1(b) && free() && !provisions(b)) { S.minFood = perRun(b) * 0.95; S.minCh = b.ch; wait = Date.now() + 3000; if (Date.now() - dry > 20000) { dry = Date.now(); recalc() } return null }      // the new plan does not count kinds of which there is too little
     const c = game.combat, x = b.parts ? b.parts[0] : b, p = pl(); if (b.task) roll(b)
     if (!free()) return false; if (!dress(x)) return false
     if (p.hitpoints < p.stats.maxHitpoints * 0.5 && !(p.food.currentSlot.quantity > 0)) { wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return null }      // the new plan makes food if that is faster than waiting
     mon = null; S.minFood = 0; if (b.dungeon && G.stronghold(b.dungeon)) c.selectStronghold(G.stronghold(b.dungeon), G.tier(b.dungeon)); else if (b.dungeon) c.selectDungeon(G.dungeon(b.dungeon)); else { const m = game.monsters.getObjectByID(b.mon); if (!m) return false; c.selectMonster(m, game.getMonsterArea(m)) } return true
   }
+
+  /* ---- the event Impending Darkness: five rounds through four slayer areas, the last area of a round ends with Bane. Between the areas the game stops, and it waits before Bane */
+  const HARMLESS = [6, 3, 9, 2, 10, 8, 11, 5, 12, 1, 7, 4], WAY = ['UnhallowedWasteland', 'Dark_Waters', 'Shrouded_Badlands', 'Perilous_Peaks']      // the offered passives from harmless to bad, as the planner takes them; the last area is done again when Bane has a kind of attack that the plan does not fight
+  const place = (l, x) => { const n = l.indexOf(x); return n < 0 ? 99 : n }
+  let step = '', dressed = ''
+  function event(b) {
+    const c = game.combat, p = pl(), d = G.dungeon(b.dungeon), E = d && d.event; if (!E) return false
+    const wear = (x) => dress({ ...x, tabs: b.tabs, cons: b.cons, pot: b.pot, meal: b.meal, food: b.food, needs: b.needs }), of = (m, boss) => { const l = b.sets.filter((x) => x.mon === m.id && (!x.at || x.at === c.enemy.attackType)), r = Math.max(0, c.eventProgress); return l.sort((x, y) => Math.abs(x.round - r) - Math.abs(y.round - r) || (y.boss === boss) - (x.boss === boss))[0] }
+    if (!c.isEventActive) { if (over(b)) return true; if (!game.checkRequirements(d.entryRequirements) || !free()) return false; if (!strong(b)) return null; c.startEvent(E) }
+    if (c.eventPassivesBeingSelected.size) {
+      const l = [...c.eventPassivesBeingSelected].sort((x, y) => place(HARMLESS, +/\d+$/.exec(x.id)) - place(HARMLESS, +/\d+$/.exec(y.id))), title = getLangString('BANE_EVENT_3'); for (let n = modalQueue.length - 1; n >= 0; n--) if (modalQueue[n].title === title) modalQueue.splice(n, 1); c.onPassiveSelection(l[0])
+    }
+    const s = `${c.eventProgress}|${c.activeEventAreas.size}`; if (s !== step) { step = s; fled = 0 }
+    if (game.activeAction === c && c.isActive) {
+      const m = c.enemy.monster; if (!m) return true; const x = of(m, c.areaProgress === c.eventDungeonLength - (c.atLastEventDungeon ? 2 : 1)), k = `${m.id}|${c.enemy.attackType}|${s}|${c.areaProgress}`; if (c.paused && !x) { c.stop(); return null }
+      if (x && dressed !== k) { dressed = k; wear(x) } else if (!(p.food.currentSlot.quantity > 0) || Date.now() - slow > 5000) food(b); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (c.paused) c.resumeDungeon(); return true
+    }
+    if (!free()) return false; if (!strong(b)) return null; const a = [...c.activeEventAreas.keys()].sort((x, y) => place(WAY, x.id.split(':').pop()) - place(WAY, y.id.split(':').pop()))[0]; if (!a) return false
+    const x = b.sets.find((z) => a.monsters.some((m) => m.id === z.mon)); if (!x) return false; dressed = ''; mon = null; S.minFood = 0; wear(x); if (!c.selectedMonster) c.selectedMonster = a.monsters[0]; c.selectEventArea(a);      // (the game wants one to be set, although it picks another at random)
+    return c.isActive ? true : false
+  }
+  const over = (b) => G.progress(b, S.plan.base || (S.plan.base = G.baseline(b))).done      // not a second time while the plan moves on
+  /* enough hitpoints or food to go into a fight */
+  function strong(b) { const p = pl(); if (!fixed()) food(b); if (p.hitpoints >= p.stats.maxHitpoints * 0.5 || p.food.currentSlot.quantity > 0) return true; wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return false }
 
   /* ---- while it runs */
   function keep(b, part) {
@@ -288,6 +312,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (fled > 2) { fled = 0; if (wentOut++) return pause('a_danger'); recalc(); return }
     if (earn) { if (bridge()) return; earn = 0 }
     if (b.k === 'buy') { if (!shop(b)) { earn = short(b); return failed(b) } fails = 0; return }
+    if (b.dungeon === G.EVENT) { const r = event(b); if (r === false) failed(b); else if (r) fails = 0; return } if (b.kind === 'combat' && game.combat.isEventActive) return pause('a_event')      // the game allows no other fight as long as the event is on
     const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
     if ((out(b) || part < 0.98 && dips(b)) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
     if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }

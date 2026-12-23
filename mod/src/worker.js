@@ -134,7 +134,11 @@ function show(P, pl) {
       if (a0.tasks !== undefined) {      // tasks of a tier: each monster with its own gear, long = the task is made longer
         const one = a0.tasks ? v.t2 : v.t3, by = new Map(P.tierAct[a0.tasks][a0.style].filter(x => x).map(x => [x.key, x])); b.tasks = T.slay[a0.tasks].id; b.task = null
         b.sets = r.sets.map(([key, , long]) => { const x = by.get(key), f = P.fight(s0, x, undefined, undefined, undefined, null, one, [0, long]), ok = typeof f !== 'string'; return { mon: x.mon, long: !!long, gear: (ok ? f.worn : r.worn).map(I), passive: ok && f.pas >= 0 ? I(f.pas) : null } })
-      } else if (a0.event) b.sets = r.sets.map(([key, , , name]) => { const m = /\/dark:\d\+?:(.+):(\w+)$/.exec(key) || []; return { mon: m[1], style: way(m[2] || a0.style), prayers: names(P.vars[P.variantOf(name)].pr) } })
+      } else if (a0.event) b.sets = r.sets.map(([key, , , name]) => {      // the event: gear, kind of attack and prayers for every monster of every round; Bane comes with one of three kinds of attack
+        const [, id, n, plus, mon, at, s] = /\/(dark:(\d)(\+?):(.+?)(?::(melee|ranged|magic))?):(\w+)$/.exec(key), q = T.event.parts.find(z => key.startsWith(z[1].key + '/'))[1], c = P.variantOf(name), f = P.fight(s0, { ...q, by: undefined, dung: undefined, mon: id, key: `${q.key}/${id}:${s}`, style: s, skill: T.styles[s].gain[0][0], slayer: true, dun: 0 }, undefined, undefined, undefined, null, c), ok = typeof f !== 'string'
+        const z = T.styles[s].at === 'magic' ? P.spell(s0, P.levels(s0)[P.cs.indexOf(P.MAG)]) : null
+        return { mon: at ? 'melvorF:' + mon : mon, at: at || null, round: +n, boss: !!plus, style: way(s), prayers: names(P.vars[c].pr), gear: (ok ? f.worn : r.worn).map(I), passive: ok && f.pas >= 0 ? I(f.pas) : null, spell: z ? z.id.replace('~', '') : null }
+      })
       b.ch = r.stats && r.stats.ch      // the most that a piece of food heals in this fight, in the unit of the tables
       if (sp) { b.spell = sp.id.replace('~', ''); b.combo = sp.id.endsWith('~') } b.aurora = v.aur >= 0 ? T.auras[v.aur].id : null; b.curse = v.cur >= 0 ? T.curses[v.cur].id : null
     } else if (!course) { const c = a.combos[g.c], l = steps[steps.length - 1][2]; b.gear = [...new Set(l.map(z => z[0]).concat(c.use).map(I))]; b.cons = c.cons.map(z => I(z[0]))

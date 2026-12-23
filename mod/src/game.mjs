@@ -135,6 +135,7 @@ function value(b, st) {
   switch (c.t) { case 'xp': return skill(c.skill).xp; case 'item': return st.get(c.item) || 0; case 'gp': return funds(st); case 'mastery': return mastery(c.skill, c.action); case 'marks': { const a = game.summoning.actions.getObjectByID(c.mark); return a ? game.summoning.getMarkCount(a) : 0 } case 'pool': return unpaid(c.skill) }
   return 0
 }
+export const EVENT = 'melvorF:Impending_Darkness'
 /* {done, part 0..1, now, goal} */
 export function progress(b, base, st = stock()) {
   if (b.k === 'buy') {
@@ -171,7 +172,7 @@ export function activity(b) {
   try {
     if (a === game.combat) {
       const mon = game.combat.selectedMonster, area = game.combat.selectedArea; name = mon ? mon.name : ''; m = mon ? mon.media : pic('assets/media/skills/combat/combat.png')
-      if (area && b && b.dungeon) { match = area.id === b.dungeon.split('/')[0] && (!stronghold(b.dungeon) || game.combat.strongholdTier === tier(b.dungeon)); if (match) { name = area.name; m = area.media } } else match = !!(b && mon && (b.tasks ? b.sets.some((x) => x.mon === mon.id) || mon === game.combat.slayerTask.monster : b.mon && mon.id === b.mon))
+      if (b && b.dungeon === EVENT) match = !!game.combat.isEventActive; else if (area && b && b.dungeon) { match = area.id === b.dungeon.split('/')[0] && (!stronghold(b.dungeon) || game.combat.strongholdTier === tier(b.dungeon)); if (match) { name = area.name; m = area.media } } else match = !!(b && mon && (b.tasks ? b.sets.some((x) => x.mon === mon.id) || mon === game.combat.slayerTask.monster : b.mon && mon.id === b.mon))
     } else if (a === game.agility) match = !!b && b.kind === 'course'
     else if (a === game.woodcutting) { const l = [...a.activeTrees], w = b && b.skill === a.id && b.act ? b.act.split('&') : []; match = w.length > 0 && w.length === l.length && l.every((t) => w.includes(t.id)); if (l[0]) { name = l.map((t) => t.name).join(' + '); m = l[0].media } }
     else if (a === game.mining && b && b.turns) { const r = a.selectedRock; if (r) { name = r.name; m = r.media; match = b.skill === a.id && (b.act.split('&').includes(r.id) || b.turns.includes(r.id)) } }
