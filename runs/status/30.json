@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T16:05",
+ "time": "2026-12-23T16:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 2.6,
+ "load": 5.2,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "15:36:58 all99m     6065.38 -> 6065.38 h, 397 s | 2808.34 to 5925.13 h: 6065.38 -> 6065.38 h, free 2726.81, program 2632.50, 0 of 7 exchanges",
-  "15:43:50 all99      1793.85 -> 1790.97 h, 411 s | 810.95 to 1360.98 h: 1793.85 -> 1790.97 h, free 428.34, program 369.28, 2 of 14 exchanges",
-  "15:44:20 att90      114.26 -> 114.26 h, 29 s | 7.15 to 67.15 h: 114.26 -> 114.26 h, free 1.45, program 1.45, 0 of 0 exchanges",
   "15:52:24 all99m     6063.80 -> 6031.03 h, 484 s | 4227.55 to 5330.21 h: 6063.80 -> 6063.80 h, free 1105.70, program 1085.60, 0 of 7 exchanges",
   "15:53:58 all99      1782.58 -> 1782.58 h, 94 s | 228.06 to 511.44 h: 1782.58 -> 1782.58 h, free 161.66, program 161.70, 0 of 0 exchanges",
-  "15:54:43 dung_StrongholdOfDragons 372.36 -> 372.36 h, 44 s | 257.99 to 339.15 h: 372.36 -> 372.36 h, free 44.98, program 44.98, 0 of 0 exchanges"
+  "15:54:43 dung_StrongholdOfDragons 372.36 -> 372.36 h, 44 s | 257.99 to 339.15 h: 372.36 -> 372.36 h, free 44.98, program 44.98, 0 of 0 exchanges",
+  "16:05:38 all99m     6031.03 -> 6029.61 h, 654 s | 625.51 to 4797.68 h: 6031.01 -> 6031.01 h, free 3341.36, program 3014.05, 0 of 0 exchanges",
+  "16:13:30 all99      1782.58 -> 1782.58 h, 471 s | 49.75 to 929.16 h: 1782.58 -> 1782.58 h, free 814.12, program 797.52, 0 of 7 exchanges",
+  "16:13:33 herb99m    1114.81 -> 1114.81 h, 2 s | 634.69 to 786.57 h: 1114.81 -> 1114.81 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "16:04:03 all99m     6063.798 -> 6029.613 h 2426 blocks 72",
-  "16:04:09 hp99       449.712 -> 449.288 h 198 blocks 26",
-  "16:04:59 mine99     73.158 -> 72.875 h 41 blocks 3037 near 72.9"
+  "16:11:27 herb99     84.292 -> 84.292 h 58 blocks 446",
+  "16:12:36 agi99      256.760 -> 256.079 h 120 blocks 934 agi99m 273.9",
+  "16:14:49 astro99    149.874 -> 149.874 h 11 blocks 1324"
  ]
 }
