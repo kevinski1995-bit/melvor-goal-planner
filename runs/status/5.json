@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T19:43",
+ "time": "2026-12-23T19:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.5,
+ "load": 4.9,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "19:30:44 all99m     7080.17 -> 7018.11 h, 492 s | 0.00 to 1146.95 h: 7080.17 -> 7080.17 h, free 1088.57, program 1076.94, 0 of 4 exchanges",
-  "19:30:57 mine99m    468.25 -> 468.25 h, 13 s | 140.05 to 208.72 h: 468.25 -> 468.25 h, free 86.63, program 86.50, 0 of 0 exchanges",
   "19:33:28 all90      968.16 -> 967.63 h, 150 s | 124.26 to 415.12 h: 968.16 -> 968.16 h, free 251.52, program 246.58, 0 of 7 exchanges",
   "19:40:18 all99m_over 6279.82 -> 6255.74 h, 409 s | 666.84 to 2186.80 h: 6279.77 -> 6279.77 h, free 1248.03, program 1225.60, 0 of 7 exchanges",
   "19:40:24 slay80     121.34 -> 121.34 h, 6 s | 64.33 to 121.34 h: 121.34 -> 121.34 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "19:42:37 all80      577.84 -> 577.31 h, 132 s | 440.59 to 577.84 h: 577.84 -> 577.31 h, free 78.03, program 72.36, 3 of 12 exchanges"
+  "19:42:37 all80      577.84 -> 577.31 h, 132 s | 440.59 to 577.84 h: 577.84 -> 577.31 h, free 78.03, program 72.36, 3 of 12 exchanges",
+  "19:45:05 fletch99m_over 1036.44 -> 1036.44 h, 99 s | 0.00 to 720.54 h: 1036.44 -> 1036.44 h, free 1031.03, program 858.52, 0 of 7 exchanges",
+  "19:46:16 all60      145.25 -> 145.25 h, 71 s | 0.91 to 60.91 h: 145.25 -> 145.25 h, free 58.12, program 55.35, 0 of 7 exchanges"
  ],
  "plans": [
-  "19:41:48 fish40     3.280 -> 3.280 h 16 blocks 3215",
-  "19:42:30 fish50     5.887 -> 5.887 h 18 blocks 7504 fletch80@0.2 5.9",
-  "19:42:56 fish70     14.638 -> 14.638 h 24 blocks 5881"
+  "19:44:50 summ60     23.976 -> 23.976 h 63 blocks 535",
+  "19:45:15 summ70     42.195 -> 42.195 h 59 blocks 642 summ80 44.1",
+  "19:47:22 summ80     65.824 -> 65.608 h 139 blocks 4061 | stretch 0.19/92 hoist 0.02/8 later 0.00/1 coins 0.00/0 guards 0.00/0 trim 0.00/0 invest 0.00/31 forgo 0.00/1 looks 0.00/0 kitchen 0.00/0"
  ]
 }
