@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:23",
+ "time": "2026-12-24T07:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4,
+ "load": 4.8,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "07:07:04 all80      551.71 -> 551.68 h, 252 s | 159.57 to 456.65 h: 551.71 -> 551.71 h, free 179.54, program 179.56, 0 of 0 exchanges",
   "07:12:21 all99      1636.60 -> 1636.60 h, 316 s | 433.94 to 764.85 h: 1636.60 -> 1636.60 h, free 311.83, program 309.89, 0 of 7 exchanges",
   "07:14:22 item_Poison_Virulence_Gloves 1419.58 -> 1419.58 h, 120 s | 191.51 to 417.79 h: 1419.58 -> 1419.58 h, free 197.69, program 197.68, 0 of 0 exchanges",
   "07:15:26 all90      922.87 -> 922.87 h, 63 s | 2.62 to 160.52 h: 922.87 -> 922.87 h, free 207.67, program 207.43, 0 of 0 exchanges",
   "07:17:36 all99      1636.33 -> 1636.17 h, 130 s | 348.55 to 767.63 h: 1636.33 -> 1636.33 h, free 406.72, program 406.26, 0 of 0 exchanges",
-  "07:18:04 wc99m      283.01 -> 283.01 h, 27 s | 24.56 to 106.01 h: 283.01 -> 283.01 h, free 127.28, program 126.81, 0 of 7 exchanges"
+  "07:18:04 wc99m      283.01 -> 283.01 h, 27 s | 24.56 to 106.01 h: 283.01 -> 283.01 h, free 127.28, program 126.81, 0 of 7 exchanges",
+  "07:25:20 all99      1636.17 -> 1635.82 h, 436 s | 60.78 to 861.56 h: 1636.17 -> 1636.17 h, free 711.97, program 703.64, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:22:04 all80      551.678 -> 551.677 h 667 blocks 297 | invest 0.00/152 looks 0.00/100 omit 0.00/120 later 0.00/38 stretch 0.00/190 kitchen 0.00/8 trim 0.00/1 hoist 0.00/66 coins 0.00/0 guards 0.00/4 unload 0.00/110 fo",
-  "07:22:39 att10      0.255 -> 0.255 h 11 blocks 4905 near 0.3",
-  "07:23:04 att20      0.867 -> 0.867 h 18 blocks 816"
+  "07:24:53 all99      1636.596 -> 1635.817 h 1198 blocks 254 | stretch 0.59/479 trim 0.19/58 unload 0.00/112 coins 0.00/1 forgo 0.00/40 kitchen 0.00/89 guards 0.00/30",
+  "07:25:26 att60      16.914 -> 16.914 h 59 blocks 155",
+  "07:26:34 att70      30.233 -> 30.230 h 90 blocks 77 fletch20@0.0 30.2"
  ]
 }
