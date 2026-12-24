@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:23",
+ "time": "2026-12-24T00:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 7.5,
+ "load": 5.4,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "00:16:49 all99m_over 6019.80 -> 6017.48 h, 261 s | 3626.56 to 5082.59 h: 6019.80 -> 6019.80 h, free 1424.02, program 1415.29, 0 of 7 exchanges",
-  "00:18:51 all70      272.78 -> 272.78 h, 122 s | 99.37 to 175.49 h: 272.78 -> 272.78 h, free 58.25, program 58.20, 0 of 0 exchanges",
-  "00:19:51 fire99m_over 796.90 -> 796.90 h, 59 s | 0.00 to 412.83 h: 796.90 -> 796.90 h, free 427.31, program 421.56, 0 of 7 exchanges",
-  "00:21:22 all99      1600.30 -> 1600.29 h, 91 s | 251.23 to 627.32 h: 1600.30 -> 1600.30 h, free 349.20, program 348.83, 0 of 0 exchanges",
   "00:22:56 all60      141.50 -> 141.50 h, 93 s | 18.68 to 78.68 h: 141.50 -> 141.50 h, free 50.07, program 49.30, 0 of 7 exchanges",
-  "00:23:04 smith99    174.31 -> 174.31 h, 8 s | 16.29 to 76.29 h: 174.31 -> 174.31 h, free 93.66, program 93.66, 0 of 0 exchanges"
+  "00:23:04 smith99    174.31 -> 174.31 h, 8 s | 16.29 to 76.29 h: 174.31 -> 174.31 h, free 93.66, program 93.66, 0 of 0 exchanges",
+  "00:24:39 all99      1600.28 -> 1598.16 h, 94 s | 110.05 to 402.93 h: 1600.28 -> 1600.28 h, free 266.99, program 266.88, 0 of 0 exchanges",
+  "00:25:11 all90      936.91 -> 936.91 h, 32 s | 81.95 to 213.61 h: 936.91 -> 936.91 h, free 119.65, program 119.78, 0 of 0 exchanges",
+  "00:26:00 craft99m   938.46 -> 938.46 h, 48 s | 78.87 to 202.70 h: 938.46 -> 938.46 h, free 114.30, program 99.24, 0 of 7 exchanges",
+  "00:27:34 all80      557.58 -> 557.58 h, 94 s | 29.58 to 180.69 h: 557.58 -> 557.58 h, free 145.14, program 143.63, 0 of 7 exchanges"
  ],
  "plans": [
-  "00:19:43 all99m_over 6023.414 -> 6017.484 h 2868 blocks 0 | rungs 9.27/76 later 3.84/228 guards 1.44/161 looks 0.14/79 kitchen 0.00/82 hoist 0.00/75 shift 0.00/77 coins 0.00/36",
-  "00:20:11 thiev70    29.108 -> 29.108 h 85 blocks 293",
-  "00:21:04 thiev80    54.512 -> 54.512 h 144 blocks 630 fish30@0.7 54.9"
+  "00:21:04 thiev80    54.512 -> 54.512 h 144 blocks 630 fish30@0.7 54.9",
+  "00:24:23 thiev90    117.011 -> 117.011 h 189 blocks 1286 | looks 0.00/1 guards 0.00/5 forgo 0.00/1 later 0.00/15 hoist 0.00/15 coins 0.00/0 kitchen 0.00/0 invest 0.00/32 stretch 0.00/68 trim 0.00/0",
+  "00:25:01 wc10       0.092 -> 0.092 h 3 blocks 48790 near 0.1"
  ]
 }
