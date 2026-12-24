@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:13",
+ "time": "2026-12-24T04:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 8.8,
+ "load": 5.6,
+ "free": 8.3,
  "lp": true,
  "trade": [
-  "03:59:00 att99      200.44 -> 200.44 h, 65 s | 0.00 to 60.00 h: 200.44 -> 200.44 h, free 8.48, program 8.36, 0 of 7 exchanges",
-  "04:01:50 all90      936.23 -> 936.23 h, 169 s | 214.30 to 513.45 h: 936.23 -> 936.23 h, free 237.00, program 234.16, 0 of 7 exchanges",
-  "04:03:07 all99      1652.22 -> 1652.22 h, 77 s | 0.00 to 271.36 h: 1652.22 -> 1652.22 h, free 297.96, program 299.70, 0 of 0 exchanges",
   "04:04:37 dung_Earth_God_Dungeon 212.30 -> 212.22 h, 89 s | 90.35 to 150.35 h: 212.30 -> 212.22 h, free 32.16, program 31.85, 2 of 9 exchanges",
   "04:12:43 all99      1651.00 -> 1650.49 h, 245 s | 99.43 to 522.25 h: 1651.00 -> 1651.00 h, free 376.05, program 373.76, 0 of 7 exchanges",
-  "04:13:20 rune99m    730.85 -> 730.85 h, 36 s | 541.86 to 722.12 h: 730.85 -> 730.85 h, free 186.75, program 165.30, 0 of 7 exchanges"
+  "04:13:20 rune99m    730.85 -> 730.85 h, 36 s | 541.86 to 722.12 h: 730.85 -> 730.85 h, free 186.75, program 165.30, 0 of 7 exchanges",
+  "04:16:27 all90      932.32 -> 931.76 h, 187 s | 0.00 to 290.86 h: 931.88 -> 931.88 h, free 247.14, program 245.74, 0 of 7 exchanges",
+  "04:18:13 all99      1649.38 -> 1649.38 h, 105 s | 106.61 to 533.47 h: 1649.38 -> 1649.38 h, free 384.38, program 383.39, 0 of 0 exchanges",
+  "04:18:20 str99      194.22 -> 194.22 h, 7 s | 33.53 to 93.53 h: 194.22 -> 194.22 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:10:52 agi50      9.750 -> 9.750 h 17 blocks 1429 near 9.8",
-  "04:11:34 agi60      17.331 -> 17.331 h 24 blocks 1124 herb10@0.0 17.3",
-  "04:12:03 agi70      35.022 -> 35.022 h 35 blocks 335"
+  "04:12:03 agi70      35.022 -> 35.022 h 35 blocks 335",
+  "04:14:34 agi80      63.544 -> 63.544 h 48 blocks 1728 near 63.5 | trim 0.00/0 hoist 0.00/2 guards 0.00/1 kitchen 0.00/0 forgo 0.00/0 looks 0.00/0 omit 0.00/7 anneal 0.00/61 unload 0.00/0 later 0.00/1 coins 0.00/0 invest ",
+  "04:16:49 agi90      125.097 -> 125.097 h 50 blocks 767 | unload 0.00/0 hoist 0.00/2 coins 0.00/0 kitchen 0.00/0 looks 0.00/0 forgo 0.00/2 trim 0.00/0 invest 0.00/75 anneal 0.00/51 later 0.00/1 guards 0.00/1 omit 0.00/3"
  ]
 }
