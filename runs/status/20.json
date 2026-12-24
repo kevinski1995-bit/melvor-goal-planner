@@ -1,17 +1,18 @@
 {
- "time": "2026-12-24T11:20",
+ "time": "2026-12-24T11:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.5,
- "free": 5.8,
+ "load": 6.2,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "11:15:41 fletch99   177.97 -> 177.97 h, 17 s | 14.46 to 74.46 h: 177.97 -> 177.97 h, free 59.55, program 59.56, 0 of 0 exchanges"
+  "11:15:41 fletch99   177.97 -> 177.97 h, 17 s | 14.46 to 74.46 h: 177.97 -> 177.97 h, free 59.55, program 59.56, 0 of 0 exchanges",
+  "11:23:28 all99      1618.76 -> 1618.76 h, 467 s | 473.08 to 1156.99 h: 1618.76 -> 1618.76 h, free 556.18, program 516.14, 0 of 4 exchanges"
  ],
  "plans": [
-  "11:17:23 own_astro_Tellus_u0_3 - -> 30.647 h 16 blocks 22198  30.6",
-  "11:18:46 own_astro_Tellus_u1_1 - -> 33.438 h 20 blocks 19183",
-  "11:18:59 own_astro_Tellus_u0_5 - -> 62.166 h 15 blocks 23910 | coins 0.00/0 omit 0.00/1 looks 0.00/0 guards 0.00/0 hoist 0.00/1 later 0.00/0 forgo 0.00/0 anneal 0.00/103 kitchen 0.00/0 invest 0.00/31 trim 0.00/0 unload 0"
+  "11:20:36 own_astro_Tellus_u1_3 - -> 33.426 h 21 blocks 18122",
+  "11:22:07 own_astro_Tellus_u1_4 - -> 33.433 h 21 blocks 17111",
+  "11:24:32 own_astro_Tellus_u1_5 - -> 63.013 h 23 blocks 24268  63.0 | invest 0.00/46 forgo 0.00/0 kitchen 0.00/0 looks 0.00/0 coins 0.00/0 later 0.00/0 omit 0.00/0 guards 0.00/0 unload 0.00/0 hoist 0.00/0 trim 0.00/0 anne"
  ]
 }
