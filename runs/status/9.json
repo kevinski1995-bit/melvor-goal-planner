@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:23",
+ "time": "2026-12-24T00:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.3,
+ "load": 4.8,
+ "free": 7.4,
  "lp": true,
  "trade": [
-  "23:57:39 all99m_over 6030.36 -> 6027.30 h, 380 s | 3056.25 to 4026.36 h: 6030.36 -> 6030.36 h, free 954.52, program 915.44, 0 of 7 exchanges",
-  "23:58:11 range90    123.73 -> 123.73 h, 32 s | 17.81 to 77.81 h: 123.73 -> 123.73 h, free 8.86, program 8.86, 0 of 0 exchanges",
-  "00:04:44 all90      939.32 -> 939.21 h, 392 s | 8.30 to 546.33 h: 939.32 -> 939.32 h, free 469.46, program 466.25, 0 of 7 exchanges",
   "00:09:44 all99      1600.93 -> 1600.84 h, 299 s | 476.73 to 845.91 h: 1600.93 -> 1600.93 h, free 326.44, program 313.63, 0 of 7 exchanges",
   "00:12:08 smith99m   824.83 -> 823.42 h, 144 s | 189.51 to 688.98 h: 824.83 -> 823.42 h, free 498.09, program 464.60, 1 of 10 exchanges",
-  "00:15:10 all99      1600.83 -> 1600.30 h, 182 s | 139.90 to 547.06 h: 1600.57 -> 1600.57 h, free 349.33, program 346.36, 0 of 7 exchanges"
+  "00:15:10 all99      1600.83 -> 1600.30 h, 182 s | 139.90 to 547.06 h: 1600.57 -> 1600.57 h, free 349.33, program 346.36, 0 of 7 exchanges",
+  "00:23:40 all99m_over 6022.44 -> 6022.44 h, 509 s | 4318.10 to 5274.45 h: 6022.44 -> 6022.44 h, free 910.48, program 878.78, 0 of 7 exchanges",
+  "00:24:10 thiev99m   558.32 -> 558.32 h, 30 s | 99.98 to 230.07 h: 558.32 -> 558.32 h, free 144.11, program 144.14, 0 of 0 exchanges",
+  "00:28:30 all90      936.91 -> 936.91 h, 259 s | 152.22 to 381.49 h: 936.91 -> 936.91 h, free 124.99, program 124.38, 0 of 7 exchanges"
  ],
  "plans": [
-  "00:21:57 att10      0.255 -> 0.255 h 11 blocks 6400 near 0.3",
-  "00:22:23 att20      0.876 -> 0.876 h 13 blocks 810",
-  "00:23:08 att40      4.369 -> 4.325 h 27 blocks 584 att30@0.0 4.3"
+  "00:23:41 att50      8.892 -> 8.866 h 52 blocks 232",
+  "00:27:21 all60      141.504 -> 141.481 h 416 blocks 2078 | stretch 0.02/550 coins 0.00/9 trim 0.00/1 invest 0.00/140 later 0.00/24 guards 0.00/12 looks 0.00/16 hoist 0.00/50 kitchen 0.00/3 forgo 0.00/6",
+  "00:27:52 att60      17.156 -> 17.052 h 64 blocks 245"
  ]
 }
