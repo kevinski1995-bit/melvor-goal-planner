@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:53",
+ "time": "2026-12-24T05:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 3.5,
+ "load": 5,
+ "free": 3.8,
  "lp": true,
  "trade": [
-  "05:37:22 all80      551.89 -> 551.89 h, 83 s | 35.87 to 158.43 h: 551.89 -> 551.89 h, free 110.71, program 109.45, 0 of 7 exchanges",
   "05:38:48 all99      1643.80 -> 1643.80 h, 85 s | 69.66 to 377.74 h: 1643.80 -> 1643.80 h, free 299.69, program 299.28, 0 of 0 exchanges",
   "05:39:29 craft99    105.55 -> 105.55 h, 39 s | 0.00 to 60.00 h: 105.55 -> 105.55 h, free 90.43, program 94.20, 0 of 0 exchanges",
   "05:43:57 all90      925.03 -> 925.03 h, 268 s | 101.91 to 483.38 h: 925.03 -> 925.03 h, free 316.78, program 316.94, 0 of 0 exchanges",
   "05:45:48 all99      1643.80 -> 1643.80 h, 110 s | 522.72 to 749.11 h: 1643.80 -> 1643.80 h, free 203.95, program 203.71, 0 of 0 exchanges",
-  "05:46:26 dung_StrongholdOfDragons 308.96 -> 308.96 h, 37 s | 200.35 to 276.60 h: 308.96 -> 308.96 h, free 40.16, program 40.16, 0 of 0 exchanges"
+  "05:46:26 dung_StrongholdOfDragons 308.96 -> 308.96 h, 37 s | 200.35 to 276.60 h: 308.96 -> 308.96 h, free 40.16, program 40.16, 0 of 0 exchanges",
+  "05:53:51 all99      1643.80 -> 1642.61 h, 445 s | 223.54 to 1157.25 h: 1643.80 -> 1643.80 h, free 805.18, program 786.47, 0 of 5 exchanges"
  ],
  "plans": [
-  "05:48:55 thiev99m   552.773 -> 551.955 h 274 blocks 84 | rungs 0.73/15 ladder 0.06/16 shift 0.03/11 omit 0.00/8 stretch 0.00/19 unload 0.00/11 kitchen 0.00/0 forgo 0.00/1 later 0.00/7 trim 0.00/0 hoist 0.00/6 coins 0.00/",
   "05:49:07 fish99m    436.569 -> 434.438 h 95 blocks 1999 | stretch 1.38/53 shift 0.45/15 ladder 0.28/15 hoist 0.02/7 spread 0.00/15 omit 0.00/1 invest 0.00/15 trim 0.00/0 unload 0.00/0 guards 0.00/0 forgo 0.00/1 later 0.0",
-  "05:51:42 wc99m      283.073 -> 283.051 h 113 blocks 1103 cook99m@2.0 283.1 | ladder 0.02/30 trim 0.00/1 stretch 0.00/15 shift 0.00/15 omit 0.00/1 invest 0.00/32 spread 0.00/15 coins 0.00/0 later 0.00/2 rungs 0.00/15 guar"
+  "05:51:42 wc99m      283.073 -> 283.051 h 113 blocks 1103 cook99m@2.0 283.1 | ladder 0.02/30 trim 0.00/1 stretch 0.00/15 shift 0.00/15 omit 0.00/1 invest 0.00/32 spread 0.00/15 coins 0.00/0 later 0.00/2 rungs 0.00/15 guar",
+  "05:55:56 all99m     6388.764 -> 6383.314 h 2745 blocks 0 | ladder 10.71/163 shift 2.84/79 spread 2.09/79 trim 0.00/76 omit 0.00/76 forgo 0.00/60 looks 0.00/82 later 0.00/154 rungs 0.00/46"
  ]
 }
