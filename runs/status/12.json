@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:53",
+ "time": "2026-12-24T00:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
+ "load": 5.9,
  "free": 5.6,
  "lp": true,
  "trade": [
-  "00:40:26 all90      936.60 -> 936.60 h, 208 s | 281.97 to 493.39 h: 936.60 -> 936.60 h, free 185.88, program 185.26, 0 of 7 exchanges",
   "00:41:09 hp99       387.29 -> 387.29 h, 42 s | 22.85 to 128.54 h: 387.29 -> 387.29 h, free 4.94, program 4.70, 0 of 7 exchanges",
   "00:41:59 all60      141.48 -> 141.48 h, 49 s | 6.43 to 66.43 h: 141.48 -> 141.48 h, free 42.27, program 41.84, 0 of 7 exchanges",
   "00:49:43 all99m_over 6014.00 -> 6010.26 h, 463 s | 339.56 to 1520.50 h: 6013.69 -> 6013.69 h, free 1123.17, program 1067.83, 0 of 7 exchanges",
   "00:50:20 thiev99m_over 515.08 -> 515.08 h, 37 s | 15.10 to 120.03 h: 515.08 -> 515.08 h, free 106.51, program 103.83, 0 of 7 exchanges",
-  "00:52:26 all90      936.36 -> 936.31 h, 126 s | 305.25 to 567.05 h: 936.36 -> 936.36 h, free 238.44, program 238.32, 0 of 0 exchanges"
+  "00:52:26 all90      936.36 -> 936.31 h, 126 s | 305.25 to 567.05 h: 936.36 -> 936.36 h, free 238.44, program 238.32, 0 of 0 exchanges",
+  "00:53:27 all80      557.47 -> 557.47 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:51:11 agi60      17.357 -> 17.357 h 24 blocks 649",
-  "00:51:50 agi70      35.056 -> 35.056 h 35 blocks 1951 near 36.6",
-  "00:52:30 all90      936.597 -> 936.312 h 946 blocks 780 | stretch 0.23/287 forgo 0.03/39 invest 0.01/226 trim 0.00/3 later 0.00/75 looks 0.00/75 hoist 0.00/61 kitchen 0.00/38 guards 0.00/12 coins 0.00/0"
+  "00:57:48 agi90      - -> 125.505 h 54 blocks 1298 adopt 125.5 | hoist 0.00/24 kitchen 0.00/0 invest 0.00/30 anneal 0.00/76 looks 0.00/0 guards 0.00/3 forgo 0.00/3 trim 0.00/0 later 0.00/0 coins 0.00/0",
+  "00:58:04 astro10    - -> 0.192 h 1 blocks 66070 adopt 0.2 near 0.2",
+  "00:58:13 astro20    - -> 0.405 h 2 blocks 41300 adopt 0.4"
  ]
 }
