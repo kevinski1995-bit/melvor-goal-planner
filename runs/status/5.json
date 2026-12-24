@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:13",
+ "time": "2026-12-24T10:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 5.3,
+ "load": 5.2,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "09:50:36 item_Burning_Madness_Ring 1789.03 -> 1579.64 h, 269 s | 679.10 to 1242.00 h: 1789.03 -> 1777.91 h, free 34.58, program 32.74, 11 of 14 exchanges",
   "09:53:32 all90      920.56 -> 920.54 h, 175 s | 134.39 to 289.83 h: 920.56 -> 920.56 h, free 138.40, program 137.63, 0 of 7 exchanges",
   "10:00:05 all99      1626.21 -> 1626.20 h, 392 s | 288.63 to 1077.55 h: 1626.21 -> 1626.21 h, free 635.26, program 632.64, 0 of 7 exchanges",
   "10:04:23 item_Guardian_Amulet 676.52 -> 676.52 h, 258 s | 0.00 to 95.13 h: 676.52 -> 676.52 h, free 78.39, program 74.64, 0 of 7 exchanges",
   "10:08:18 all99      1625.05 -> 1625.05 h, 234 s | 194.25 to 632.54 h: 1625.05 -> 1625.05 h, free 401.82, program 399.22, 0 of 7 exchanges",
-  "10:12:22 all90      920.31 -> 920.06 h, 243 s | 330.97 to 458.36 h: 920.31 -> 920.31 h, free 106.95, program 106.31, 0 of 7 exchanges"
+  "10:12:22 all90      920.31 -> 920.06 h, 243 s | 330.97 to 458.36 h: 920.31 -> 920.31 h, free 106.95, program 106.31, 0 of 7 exchanges",
+  "10:17:14 item_Slayer_Leather_Body_Master 1051.15 -> 1051.15 h, 291 s | 0.00 to 582.57 h: 1051.15 -> 1051.15 h, free 126.04, program 123.11, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:04:25 range80    55.253 -> 55.253 h 178 blocks 132 all70@0.5 55.6",
-  "10:07:57 range90    123.029 -> 122.929 h 211 blocks 149 | stretch 0.06/31 trim 0.04/5 kitchen 0.00/11 coins 0.00/4 omit 0.00/15 invest 0.00/17 unload 0.00/12 looks 0.00/26 guards 0.00/0 hoist 0.00/15 forgo 0.00/3 later 0",
-  "10:08:32 mine10     0.132 -> 0.132 h 3 blocks 13196 near 0.1"
+  "10:16:23 mine30     0.912 -> 0.912 h 7 blocks 4087",
+  "10:17:00 mine40     1.650 -> 1.650 h 10 blocks 3816 near 1.7",
+  "10:17:27 mine50     3.244 -> 3.244 h 13 blocks 1022"
  ]
 }
