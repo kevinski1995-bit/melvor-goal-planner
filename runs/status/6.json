@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:38",
+ "time": "2026-12-24T09:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 5.4,
+ "load": 6.2,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "09:15:56 all99      1630.31 -> 1630.24 h, 379 s | 580.64 to 873.74 h: 1630.31 -> 1630.31 h, free 292.09, program 291.05, 0 of 7 exchanges",
   "09:20:50 all90      921.35 -> 921.34 h, 293 s | 60.38 to 631.09 h: 921.35 -> 921.35 h, free 434.64, program 433.42, 0 of 0 exchanges",
   "09:21:54 item_Gods_Enhancement_3_Augmented 837.33 -> 837.33 h, 63 s | 270.43 to 438.13 h: 837.33 -> 837.33 h, free 91.65, program 91.61, 0 of 0 exchanges",
   "09:25:14 all80      551.48 -> 551.48 h, 200 s | 19.16 to 302.31 h: 551.48 -> 551.48 h, free 256.28, program 253.93, 0 of 7 exchanges",
   "09:32:53 all99      1629.41 -> 1628.43 h, 458 s | 223.88 to 1224.34 h: 1629.41 -> 1629.41 h, free 818.83, program 788.51, 0 of 3 exchanges",
-  "09:36:19 item_Shield_Of_Magic_Power 1950.12 -> 1949.35 h, 205 s | 1373.80 to 1818.14 h: 1949.35 -> 1949.35 h, free 89.70, program 89.57, 0 of 0 exchanges"
+  "09:36:19 item_Shield_Of_Magic_Power 1950.12 -> 1949.35 h, 205 s | 1373.80 to 1818.14 h: 1949.35 -> 1949.35 h, free 89.70, program 89.57, 0 of 0 exchanges",
+  "09:38:23 all90      920.86 -> 920.79 h, 123 s | 328.67 to 451.20 h: 920.86 -> 920.86 h, free 124.62, program 124.35, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:37:32 all99m_over 5953.359 -> 5952.208 h 3083 blocks 57 | rungs 8.40/78 spread 0.60/91 trim 0.30/83 ladder 0.19/33 stretch 0.02/77 coins 0.00/75 unload 0.00/64 omit 0.00/76 kitchen 0.00/79 later 0.00/76 hoist 0.00/78",
-  "09:38:04 cook70     23.708 -> 23.708 h 46 blocks 242",
-  "09:38:07 cook60     11.130 -> 11.130 h 36 blocks 707 near 11.6"
+  "09:42:27 fire30     0.593 -> 0.593 h 9 blocks 5961",
+  "09:42:38 fire20     0.244 -> 0.244 h 8 blocks 13957 dung_Volcanic_Cave@0.0 0.2",
+  "09:42:45 fire40     1.476 -> 1.476 h 11 blocks 2092"
  ]
 }
