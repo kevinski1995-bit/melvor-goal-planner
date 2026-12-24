@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:31",
+ "time": "2026-12-24T10:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 5.5,
+ "load": 4.4,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "10:15:43 all90      920.31 -> 920.01 h, 397 s | 154.33 to 403.58 h: 920.31 -> 920.31 h, free 231.81, program 230.92, 0 of 7 exchanges",
   "10:16:15 item_Ancient_Platebody_T_G 163.98 -> 163.78 h, 31 s | 96.49 to 156.49 h: 163.78 -> 163.78 h, free 40.57, program 40.57, 0 of 0 exchanges",
   "10:17:57 all80      551.47 -> 551.46 h, 102 s | 8.23 to 111.02 h: 551.47 -> 551.47 h, free 95.52, program 95.13, 0 of 7 exchanges",
   "10:22:05 all99      1622.37 -> 1622.37 h, 247 s | 163.06 to 539.75 h: 1622.37 -> 1622.37 h, free 361.79, program 359.53, 0 of 7 exchanges",
   "10:26:45 item_Gods_Enhancement_2_Augmented 707.44 -> 707.44 h, 280 s | 84.49 to 530.11 h: 707.44 -> 707.44 h, free 137.57, program 136.43, 0 of 7 exchanges",
-  "10:29:14 all90      919.85 -> 919.85 h, 148 s | 349.51 to 477.51 h: 919.85 -> 919.85 h, free 118.67, program 121.65, 0 of 0 exchanges"
+  "10:29:14 all90      919.85 -> 919.85 h, 148 s | 349.51 to 477.51 h: 919.85 -> 919.85 h, free 118.67, program 121.65, 0 of 0 exchanges",
+  "10:33:29 all99      1621.59 -> 1621.19 h, 255 s | 161.34 to 417.63 h: 1621.59 -> 1621.59 h, free 253.49, program 252.00, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:27:26 wc20       0.318 -> 0.318 h 6 blocks 9751",
-  "10:28:01 agi30      1.972 -> 1.972 h 4 blocks 4383 near 2.0",
-  "10:28:28 dragonaxe  53.660 -> 53.660 h 30 blocks 481"
+  "10:33:37 att30      2.228 -> 2.228 h 18 blocks 584 near 2.4",
+  "10:34:03 fletch30   1.417 -> 1.417 h 16 blocks 1620",
+  "10:34:42 craft20    0.418 -> 0.418 h 7 blocks 5135 agi40@0.1 0.4"
  ]
 }
