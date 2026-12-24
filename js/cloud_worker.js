@@ -47,5 +47,5 @@ const turn = async first => {
     if (!first) log(`${s.plans} better plans taken, push ${up}`)
   } catch (e) { log('ERR ' + String(e.message).slice(0, 200)) }
 }
-const begin = () => { const g = gen; check().catch(e => log('ERR check ' + String(e.message).slice(0, 200))).then(() => { if (g === gen) work() }) }
+const begin = (tag = '') => { const g = gen, now = flags().check?.tag || ''; if (now === tag) return work(); check().catch(e => log('ERR check ' + String(e.message).slice(0, 200))).then(() => { if (g === gen) begin(now) }) }      // (the next shared job can have come while this one was running)
 turn(true).then(() => { begin(); setInterval(turn, +process.env.TURN || 300000, false) }); process.on('SIGTERM', () => { stop(); process.exit() })
