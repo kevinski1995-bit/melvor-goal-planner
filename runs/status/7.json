@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:22",
+ "time": "2026-12-24T10:27",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.8,
+ "load": 6.1,
+ "free": 7,
  "lp": true,
  "trade": [
-  "09:58:45 all99      1626.57 -> 1626.21 h, 494 s | 192.26 to 941.65 h: 1626.57 -> 1626.57 h, free 692.04, program 668.52, 0 of 5 exchanges",
-  "10:04:50 item_Relentless_Fury_Gloves 1968.51 -> 1956.93 h, 364 s | 68.37 to 534.11 h: 1968.51 -> 1956.93 h, free 298.72, program 297.60, 1 of 13 exchanges",
-  "10:08:46 all90      920.31 -> 920.06 h, 235 s | 0.00 to 289.64 h: 920.31 -> 920.31 h, free 247.91, program 246.87, 0 of 7 exchanges",
   "10:16:21 all99      1622.62 -> 1622.58 h, 455 s | 367.14 to 1218.74 h: 1622.62 -> 1622.62 h, free 683.48, program 633.01, 0 of 1 exchanges",
   "10:16:58 item_Spiked_Shell_Ring 1657.13 -> 1657.13 h, 36 s | 1190.49 to 1527.44 h: 1657.13 -> 1657.13 h, free 0.11, program 0.00, 0 of 0 exchanges",
-  "10:20:24 all99      1622.58 -> 1622.37 h, 206 s | 477.85 to 743.67 h: 1622.58 -> 1622.58 h, free 210.03, program 209.78, 0 of 0 exchanges"
+  "10:20:24 all99      1622.58 -> 1622.37 h, 206 s | 477.85 to 743.67 h: 1622.58 -> 1622.58 h, free 210.03, program 209.78, 0 of 0 exchanges",
+  "10:25:50 all90      919.92 -> 919.85 h, 325 s | 442.53 to 572.88 h: 919.92 -> 919.92 h, free 117.68, program 117.45, 0 of 0 exchanges",
+  "10:26:06 mine99m_over 456.06 -> 456.06 h, 15 s | 339.20 to 421.61 h: 456.06 -> 456.06 h, free 107.19, program 107.20, 0 of 0 exchanges",
+  "10:27:37 all80      551.46 -> 551.46 h, 91 s | 0.00 to 111.03 h: 551.46 -> 551.46 h, free 109.28, program 108.95, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:22:25 summ30     3.251 -> 3.237 h 24 blocks 1664 mine40@0.4 3.3",
-  "10:22:44 summ40     6.106 -> 6.106 h 41 blocks 444",
-  "10:22:47 summ50     11.331 -> 11.330 h 53 blocks 171"
+  "10:23:16 summ60     23.650 -> 23.650 h 55 blocks 339",
+  "10:23:47 summ70     41.421 -> 41.416 h 59 blocks 159",
+  "10:26:20 summ80     63.795 -> 63.769 h 130 blocks 1181 near 88.8 | hoist 0.03/46 trim 0.00/1 unload 0.00/0 coins 0.00/0 invest 0.00/30 later 0.00/2 guards 0.00/0 kitchen 0.00/1 looks 0.00/0 stretch 0.00/40 forgo 0.00/2 o"
  ]
 }
