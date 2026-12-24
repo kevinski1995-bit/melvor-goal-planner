@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:10",
+ "time": "2026-12-24T12:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 7.1,
- "free": 7.9,
+ "load": 6.1,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "10:44:41 hp80       106.57 -> 106.57 h, 48 s | 7.67 to 67.67 h: 106.57 -> 106.57 h, free 4.38, program 4.35, 0 of 7 exchanges",
   "11:57:31 item_Poison_Essence 1137.13 -> 1137.13 h, 190 s | 0.00 to 174.07 h: 1137.13 -> 1137.13 h, free 115.71, program 112.58, 0 of 7 exchanges",
   "12:01:00 all90      919.78 -> 919.78 h, 208 s | 63.95 to 356.25 h: 919.78 -> 919.78 h, free 240.76, program 238.77, 0 of 7 exchanges",
   "12:03:09 all99      1618.75 -> 1618.75 h, 128 s | 176.00 to 373.91 h: 1618.75 -> 1618.75 h, free 203.21, program 202.98, 0 of 0 exchanges",
   "12:04:58 item_Slayer_Upgrade_Kit_Master 1055.96 -> 1055.73 h, 108 s | 138.56 to 271.54 h: 1055.73 -> 1055.73 h, free 24.85, program 24.84, 0 of 0 exchanges",
-  "12:09:13 item_Poison_Essence 1137.13 -> 1137.13 h, 96 s | 836.82 to 1070.86 h: 1137.13 -> 1137.13 h, free 20.30, program 21.53, 0 of 0 exchanges"
+  "12:09:13 item_Poison_Essence 1137.13 -> 1137.13 h, 96 s | 836.82 to 1070.86 h: 1137.13 -> 1137.13 h, free 20.30, program 21.53, 0 of 0 exchanges",
+  "12:14:16 all90      919.78 -> 919.78 h, 302 s | 45.85 to 306.69 h: 919.78 -> 919.78 h, free 207.25, program 205.54, 0 of 7 exchanges"
  ],
  "plans": [
-  "12:09:25 own_agi_HeatTrap - -> 32.431 h 63 blocks 740",
-  "12:09:43 dung_Bandit_Base 2.754 -> 2.749 h 43 blocks 126",
-  "12:10:29 dung_Hall_of_Wizards 4.421 -> 4.421 h 74 blocks 637  4.4"
+  "12:11:48 mast_Melee_Strength_Potion99 556.835 -> 424.973 h 147 blocks 216 | anneal 57.12/45 guards 44.00/9 omit 16.01/15 forgo 10.23/9 looks 2.79/6 later 1.14/11 hoist 0.28/6 invest 0.21/17 trim 0.09/2 kitchen 0.00/5 unl",
+  "12:12:15 mast_Mind_Rune99 19.251 -> 19.251 h 17 blocks 3275",
+  "12:15:17 dung_Water_God_Dungeon 124.668 -> 104.745 h 258 blocks 58 item_Earth_Shard 118.4 | omit 5.22/17 stretch 3.91/26 trim 2.84/6 coins 1.47/17 forgo 0.24/8 invest 0.01/13 unload 0.01/11 hoist 0.00/19 kitchen 0.00/3 l"
  ]
 }
