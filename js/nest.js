@@ -9,11 +9,11 @@ const disk = () => {
   return { D, read, info, names: () => fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)) }
 }, seen = new Map()
 const at = (w, G, P) => { let t = 0; if (G.mxp.length || G.gp || G.buy.length || G.lost.length) return Infinity; for (const [s, x] of G.xp) { const k = LEVELS.findIndex(L => P.X(L) >= x - 1); if (k < 0 || !(w.xp[s][k] >= 0)) return Infinity; t = Math.max(t, w.xp[s][k]) } for (const [i, q] of G.items) { if (q !== 1 || !(w.items[i] >= 0)) return Infinity; t = Math.max(t, w.items[i]) } return t }
-/* the plans that reach the goal within `far` times `T` seconds, soonest first: [[seconds, name]] */
+/* the plans that reach the goal within `far` times `T` seconds, soonest first: [[seconds, name]] Plans of the model before count, too: right after a change most of them are not made over yet, and the repair makes them fit */
 function reach(P, T, C, g, limit, model, shelf) {
   const { Search } = require('./search.js'), G = T.goals[g], out = []
   for (const h of shelf.names()) {
-    if (h === g || !T.goals[h]) continue; const d = shelf.info(h); if (!d || Math.floor(d.model) !== Math.floor(model)) continue; let w = d.way; if (!w || !w.at) { const old = kept.get(h); if (old && old[0] === d.seconds) w = old[1]; else { try { const Q = new Search(T, T.goals[h], 1), q = Q.plan(shelf.read(h).genes.map(x => C.from(x))); Q.simulate(q); w = C.way(Q, q) } catch { w = { xp: T.skills.map(() => []), items: {} } } kept.set(h, [d.seconds, w]) } }
+    if (h === g || !T.goals[h]) continue; const d = shelf.info(h); if (!d || Math.floor(d.model) < Math.floor(model) - 1) continue; let w = d.way; if (!w || !w.at) { const old = kept.get(h); if (old && old[0] === d.seconds) w = old[1]; else { try { const Q = new Search(T, T.goals[h], 1), q = Q.plan(shelf.read(h).genes.map(x => C.from(x))); Q.simulate(q); w = C.way(Q, q) } catch { w = { xp: T.skills.map(() => []), items: {} } } kept.set(h, [d.seconds, w]) } }
     const t = at(w, G, P); if (t < limit) out.push([t, h])
   } return out.sort((a, b) => a[0] - b[0])
 }
@@ -24,7 +24,7 @@ function starts(P, T, g, p, limit, model, shelf) {
   p.genes.forEach((x, k) => { if (x.k !== 'do') return; const s = x.a === 'AGI' ? P.AGI : P.act(x.a).skill, d = p.snap[k + 1][0] - p.snap[k][0], u = x.u[0]; if (u === 'xp' || u === 'goal' || p.snap[k + 1][1].xp[s] > 1.1 * p.snap[k][1].xp[s]) { cost[s] += d; all += d } }); if (!(all > 0)) return out
   const some = b.xp.some((x, s) => x > 1 && s !== P.HP); const need = []; for (let s = 0; s < nS; s++) if (cost[s] > 0.002 * all && e.xp[s] > b.xp[s]) need.push([s, e.xp[s], cost[s] / (e.xp[s] - b.xp[s])])
   for (const h of shelf.names()) {
-    if (h === g || !T.goals[h]) continue; const d = shelf.info(h); if (!d || !d.way || !d.way.at || Math.floor(d.model) !== Math.floor(model)) continue; const W = d.way.xp, times = new Set(); for (const [s, x] of need) for (let k = 0; k < W[s].length; k++) { times.add(W[s][k]); if (X[k] >= x) break }
+    if (h === g || !T.goals[h]) continue; const d = shelf.info(h); if (!d || !d.way || !d.way.at || Math.floor(d.model) < Math.floor(model) - 1) continue; const W = d.way.xp, times = new Set(); for (const [s, x] of need) for (let k = 0; k < W[s].length; k++) { times.add(W[s][k]); if (X[k] >= x) break }
     let best = null; for (const t of times) { let r = 0, all = 1, had = 0; if (some) for (let s = 0; s < nS; s++) { let y = 0; for (let k = 0; k < W[s].length && W[s][k] <= t; k++) y = X[k]; all += y; had += Math.min(y, b.xp[s]) } const t1 = t * (1 - had / all); for (const [s, x, c] of need) { let y = b.xp[s]; for (let k = 0; k < W[s].length && W[s][k] <= t; k++) y = Math.max(y, X[k]); if (y < x) r += (x - y) * c } if (!best || t1 + r < best[0]) best = [t1 + r, h, 0, t] } if (best && best[0] < limit) out.push(best)
   } return out.sort((x, y) => x[0] - y[0])
 }
@@ -49,7 +49,7 @@ function nest(P, T, C, g, p, secs, log = 0, shelf = disk()) {
 /* the last resort when nothing is found from the start: behind a stored plan that gets far (all skills to 90, 99, ..), where every fight can be won that can be won at all. Long, but a plan. Then behind shorter ones of the same kind, as long as there is time */
 function rescue(P, T, C, g, secs, model, shelf = disk(), must = true) {
   const t0 = Date.now(), have = new Set(shelf.names()), open = new Map(); let best = null, from = '', n = 0, late = 0; const go = (h, most) => {      // most: seconds for this one; late: how many ran out of time; open: the plans that did, they go on from there
-    if (h === g || h === from || !have.has(h) || !T.goals[h]) return false; const d = shelf.info(h); if (!d || Math.floor(d.model) !== Math.floor(model) || best && d.seconds > 0.95 * best.T) return false; const was = open.get(h), x = was ? [] : shelf.read(h).genes.map(z => C.from(z)), e = x.findIndex(y => y.k === 'do' && y.u[0] === 'goal'); if (e >= 0) x.length = e
+    if (h === g || h === from || !have.has(h) || !T.goals[h]) return false; const d = shelf.info(h); if (!d || Math.floor(d.model) < Math.floor(model) - 1 || best && d.seconds > 0.95 * best.T) return false; const was = open.get(h), x = was ? [] : shelf.read(h).genes.map(z => C.from(z)), e = x.findIndex(y => y.k === 'do' && y.u[0] === 'goal'); if (e >= 0) x.length = e
     const p = was || P.plan(x), due = P.due, left = secs - (Date.now() - t0) / 1000; if ((n++ && (best || !must)) && left < 1) return false; P.due = Date.now() + 1000 * (best || !must ? Math.min(left, most) : most); try { if (P.repair(p, best ? 0.98 * best.T : Infinity, was ? Math.min(p.why.k, p.snap.length - 1) : 0, 3000, true)) { best = p; from = h; return true } open.delete(h); if (Date.now() > P.due && p.why) { late++; open.set(h, p) } return false } finally { P.due = due }      // (must: there is no plan at all, so the search for one may take as long as it needs)
   }
   for (let most = 30, r = 0; !best && r < 9; most *= 2, r++) { late = 0; for (const h of ['dung_Impending_Darkness', 'all99', 'dung_Into_the_Mist', 'all90']) if (go(h, most)) break; if (!late && r > 1) break }      // the one that has everything first: some plan as soon as possible. How long a repair takes differs a lot, by chance too: all of them for a short time, then once more for longer
