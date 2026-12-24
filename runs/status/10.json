@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:07",
+ "time": "2026-12-24T01:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 4.7,
+ "load": 6.1,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "00:52:13 all90      936.84 -> 936.84 h, 97 s | 28.25 to 294.71 h: 936.84 -> 936.84 h, free 212.37, program 212.01, 0 of 0 exchanges",
-  "00:52:57 all70      270.85 -> 270.85 h, 1 s | stored under other rules",
-  "00:52:59 thiev99m_over 515.08 -> 515.08 h, 1 s | stored under other rules",
-  "01:00:52 all99      1722.07 -> 1717.17 h, 473 s | 970.03 to 1338.73 h: 1722.07 -> 1721.98 h, free 193.73, program 175.97, 1 of 14 exchanges",
   "01:00:53 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "01:00:55 fire99     140.38 -> 140.38 h, 1 s | stored under other rules"
+  "01:00:55 fire99     140.38 -> 140.38 h, 1 s | stored under other rules",
+  "01:09:00 all99      1714.03 -> 1707.97 h, 485 s | 196.97 to 735.66 h: 1714.02 -> 1714.02 h, free 505.84, program 503.87, 0 of 5 exchanges",
+  "01:11:31 all90      982.88 -> 981.05 h, 150 s | 81.92 to 333.91 h: 982.88 -> 982.88 h, free 199.68, program 197.70, 0 of 7 exchanges",
+  "01:11:33 slay80     117.51 -> 117.51 h, 1 s | stored under other rules",
+  "01:11:34 all80      557.47 -> 557.47 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:59:27 rune90     - -> 71.226 h 23 blocks 1790 adopt 71.2 | later 0.01/4 hoist 0.00/12 forgo 0.00/0 looks 0.00/0 trim 0.00/0 anneal 0.00/43 kitchen 0.00/0 guards 0.00/0 coins 0.00/0 invest 0.00/76",
-  "01:00:14 herb10     - -> 1.655 h 17 blocks 1219 adopt 1.7 near 1.7",
-  "01:00:43 herb20     - -> 1.966 h 23 blocks 662 adopt 2.0"
+  "01:11:06 herb60     - -> 10.557 h 34 blocks 467 adopt 10.6 all60@0.1 10.6",
+  "01:11:47 herb70     17.051 -> 17.031 h 38 blocks 887 near 17.0",
+  "01:12:22 herb80     - -> 24.627 h 42 blocks 284 adopt 24.6"
  ]
 }
