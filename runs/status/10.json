@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:57",
+ "time": "2026-12-24T03:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 3.8,
+ "load": 5.5,
+ "free": 4,
  "lp": true,
  "trade": [
-  "02:32:05 agi99      243.96 -> 243.96 h, 34 s | 0.00 to 60.00 h: 243.96 -> 243.96 h, free 32.45, program 31.03, 0 of 7 exchanges",
-  "02:39:01 all99      1679.39 -> 1678.77 h, 415 s | 225.46 to 1157.38 h: 1679.39 -> 1679.39 h, free 831.30, program 819.25, 0 of 7 exchanges",
   "02:42:38 all90      946.94 -> 946.43 h, 216 s | 627.90 to 857.59 h: 946.94 -> 946.94 h, free 96.58, program 96.13, 0 of 7 exchanges",
   "02:42:57 fletch90   95.05 -> 95.05 h, 18 s | 15.50 to 75.50 h: 95.05 -> 95.05 h, free 67.74, program 67.73, 0 of 0 exchanges",
   "02:44:12 all80      555.04 -> 555.04 h, 75 s | 133.34 to 232.02 h: 555.04 -> 555.04 h, free 88.90, program 88.98, 0 of 0 exchanges",
-  "02:51:09 all99      1678.77 -> 1671.02 h, 416 s | 143.98 to 991.24 h: 1678.77 -> 1678.77 h, free 747.19, program 743.57, 0 of 7 exchanges"
+  "02:51:09 all99      1678.77 -> 1671.02 h, 416 s | 143.98 to 991.24 h: 1678.77 -> 1678.77 h, free 747.19, program 743.57, 0 of 7 exchanges",
+  "02:58:07 item_Gods_Enhancement_Superior 1826.46 -> 1823.55 h, 418 s | 0.00 to 1111.71 h: 1823.55 -> 1823.55 h, free 430.11, program 406.07, 0 of 7 exchanges",
+  "02:59:51 all70      269.51 -> 269.51 h, 103 s | 100.35 to 164.65 h: 269.51 -> 269.51 h, free 51.00, program 51.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:45:28 agi60      17.332 -> 17.332 h 24 blocks 1831 near 18.5",
-  "02:56:18 all80      555.038 -> 554.650 h 685 blocks 584 | stretch 0.38/234 trim 0.01/2 unload 0.00/153 looks 0.00/54 hoist 0.00/46 later 0.00/67 invest 0.00/228 forgo 0.00/7 kitchen 0.00/7 coins 0.00/0 guards 0.00/12",
-  "02:57:02 agi70      35.056 -> 35.022 h 35 blocks 1625 slay30@0.0 35.0"
+  "03:01:25 astro40    1.443 -> 1.443 h 4 blocks 27985",
+  "03:01:49 astro50    2.887 -> 2.887 h 5 blocks 23236 all70 2.9",
+  "03:02:27 astro60    6.080 -> 6.080 h 6 blocks 8963 near 6.1"
  ]
 }
