@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T09:50",
+ "time": "2026-12-24T09:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 5.7,
+ "load": 5.4,
+ "free": 8,
  "lp": true,
  "trade": [
-  "09:37:59 str99      193.89 -> 193.89 h, 8 s | 39.46 to 100.52 h: 193.89 -> 193.89 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "09:40:10 all99      1628.43 -> 1628.43 h, 131 s | 514.43 to 954.72 h: 1628.43 -> 1628.43 h, free 386.95, program 386.55, 0 of 0 exchanges",
-  "09:43:36 item_Poison_Essence 1174.59 -> 1174.33 h, 167 s | exchange of 0.5 h: program 33.43 -> 33.28 h; plan 1175.43 h, 1.10 h; 2 s FAIL 1 TypeError: U[k] is not iterable",
   "09:44:56 all90      920.79 -> 920.79 h, 78 s | 134.00 to 356.43 h: 920.79 -> 920.79 h, free 202.88, program 202.99, 0 of 0 exchanges",
   "09:47:31 all99      1627.95 -> 1627.95 h, 155 s | 0.34 to 825.05 h: 1627.95 -> 1627.95 h, free 744.69, program 742.51, 0 of 0 exchanges",
-  "09:49:15 item_Slayer_Upgrade_Kit_Master 1174.34 -> 1152.82 h, 104 s | 214.27 to 461.54 h: 1152.82 -> 1152.82 h, free 27.55, program 28.48, 0 of 0 exchanges"
+  "09:49:15 item_Slayer_Upgrade_Kit_Master 1174.34 -> 1152.82 h, 104 s | 214.27 to 461.54 h: 1152.82 -> 1152.82 h, free 27.55, program 28.48, 0 of 0 exchanges",
+  "09:51:43 all99      1627.95 -> 1626.21 h, 147 s | 349.45 to 814.56 h: 1627.95 -> 1627.95 h, free 436.14, program 435.22, 0 of 0 exchanges",
+  "09:55:27 all90      920.55 -> 920.54 h, 224 s | 220.84 to 417.18 h: 920.55 -> 920.55 h, free 149.43, program 147.92, 0 of 7 exchanges",
+  "09:55:36 magic90    167.34 -> 167.34 h, 9 s | 83.64 to 143.64 h: 167.34 -> 167.34 h, free 83.22, program 83.22, 0 of 0 exchanges"
  ],
  "plans": [
   "09:45:13 thiev10    0.737 -> 0.737 h 7 blocks 5864 fish50@0.2 0.7",
