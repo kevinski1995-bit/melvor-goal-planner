@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:23",
+ "time": "2026-12-24T05:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 6.4,
+ "load": 4.3,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "05:01:44 all99      1645.80 -> 1645.40 h, 450 s | 394.51 to 1204.46 h: 1645.80 -> 1645.80 h, free 659.35, program 634.73, 0 of 4 exchanges",
-  "05:05:20 item_Undead_Essence 1382.12 -> 1381.29 h, 216 s | 28.75 to 311.07 h: 1381.29 -> 1381.29 h, free 152.62, program 150.07, 0 of 7 exchanges",
   "05:07:52 all90      926.45 -> 926.45 h, 152 s | 348.28 to 469.84 h: 926.45 -> 926.45 h, free 118.95, program 118.97, 0 of 0 exchanges",
   "05:15:57 all99      1645.37 -> 1644.39 h, 485 s | 246.80 to 1207.76 h: 1645.37 -> 1645.37 h, free 726.14, program 697.65, 0 of 1 exchanges",
   "05:17:00 pray99     279.03 -> 279.03 h, 62 s | 0.00 to 76.65 h: 279.03 -> 279.03 h, free 14.76, program 14.64, 0 of 7 exchanges",
-  "05:22:06 all99      1644.39 -> 1643.98 h, 305 s | 816.10 to 1068.56 h: 1644.39 -> 1644.39 h, free 190.08, program 189.33, 0 of 7 exchanges"
+  "05:22:06 all99      1644.39 -> 1643.98 h, 305 s | 816.10 to 1068.56 h: 1644.39 -> 1644.39 h, free 190.08, program 189.33, 0 of 7 exchanges",
+  "05:26:25 all90      925.15 -> 925.09 h, 258 s | 52.66 to 304.37 h: 925.12 -> 925.12 h, free 198.41, program 197.70, 0 of 7 exchanges",
+  "05:26:34 smith99    168.98 -> 168.98 h, 8 s | 26.56 to 86.56 h: 168.98 -> 168.98 h, free 80.57, program 80.57, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:21:25 str90      99.967 -> 99.956 h 153 blocks 33 | invest 0.01/51 stretch 0.00/22 hoist 0.00/17 guards 0.00/0 omit 0.00/16 unload 0.00/14 later 0.00/0 coins 0.00/0 forgo 0.00/13 kitchen 0.00/1 trim 0.00/0 looks 0.00/",
-  "05:23:15 all99      1645.368 -> 1643.983 h 1223 blocks 73 | invest 0.98/182 stretch 0.41/79 kitchen 0.00/59 coins 0.00/75 unload 0.00/64 looks 0.00/77 later 0.00/77 hoist 0.00/78 trim 0.00/31 omit 0.00/75 guards 0.00/28 ",
-  "05:23:39 def10      0.288 -> 0.288 h 9 blocks 3304"
+  "05:24:15 def20      0.983 -> 0.983 h 11 blocks 2198 near 1.0",
+  "05:24:41 def30      2.412 -> 2.412 h 18 blocks 649",
+  "05:25:26 def40      4.588 -> 4.587 h 28 blocks 699 pray10@0.0 4.6"
  ]
 }
