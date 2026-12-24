@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:28",
+ "time": "2026-12-24T02:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.1,
+ "load": 5.1,
+ "free": 3.3,
  "lp": true,
  "trade": [
-  "01:49:03 item_Poison_Essence 3052.04 -> 3049.55 h, 334 s | 415.02 to 1187.13 h: 3051.20 -> 3049.55 h, free 705.38, program 699.10, 4 of 14 exchanges",
-  "01:56:43 all90      960.63 -> 960.14 h, 459 s | 0.00 to 477.21 h: 960.63 -> 960.63 h, free 417.54, program 412.51, 0 of 5 exchanges",
   "02:02:31 all99      1688.30 -> 1687.84 h, 347 s | 320.02 to 839.96 h: 1688.30 -> 1688.30 h, free 477.28, program 472.73, 0 of 7 exchanges",
   "02:14:07 all99      1683.10 -> 1683.10 h, 313 s | 505.42 to 892.41 h: 1683.10 -> 1683.10 h, free 334.61, program 322.18, 0 of 7 exchanges",
   "02:17:50 all80      555.30 -> 555.30 h, 223 s | 0.00 to 287.78 h: 555.30 -> 555.30 h, free 260.10, program 257.97, 0 of 7 exchanges",
-  "02:19:54 item_Spiked_Shell_Ring 3087.48 -> 3087.47 h, 123 s | 0.00 to 756.81 h: 3087.47 -> 3087.47 h, free 719.17, program 719.97, 0 of 0 exchanges"
+  "02:19:54 item_Spiked_Shell_Ring 3087.48 -> 3087.47 h, 123 s | 0.00 to 756.81 h: 3087.47 -> 3087.47 h, free 719.17, program 719.97, 0 of 0 exchanges",
+  "02:29:02 all99      1680.42 -> 1680.42 h, 307 s | 585.89 to 881.86 h: 1680.42 -> 1680.42 h, free 278.54, program 277.63, 0 of 7 exchanges",
+  "02:32:11 all80      555.04 -> 555.04 h, 189 s | 0.00 to 247.96 h: 555.04 -> 555.04 h, free 228.22, program 227.06, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:27:02 item_Burning_Madness_Gloves 3434.169 -> 3420.730 h 1369 blocks 2 | stretch 7.90/17 unload 2.24/13 kitchen 2.05/19 trim 0.98/15 later 0.28/15 coins 0.00/0 looks 0.00/17 forgo 0.00/16 hoist 0.00/17 invest 0.00/7",
-  "02:27:08 item_Gods_Enhancement_Superior 1841.587 -> 1826.457 h 802 blocks 0 | kitchen 8.07/12 guards 4.18/15 looks 2.62/15 later 0.27/15 forgo 0.00/15 hoist 0.00/40 invest 0.00/25",
-  "02:27:46 item_Dragon_Enhancement_Superior 2153.564 -> 2150.932 h 941 blocks 23 | kitchen 2.13/26 trim 0.36/15 stretch 0.10/28 looks 0.00/19 hoist 0.00/16 guards 0.00/19 invest 0.00/11"
+  "02:30:37 item_Relentless_Fury_Ring 2983.162 -> 2981.532 h 1361 blocks 0 | unload 0.93/14 guards 0.70/27 looks 0.00/17 forgo 0.00/15 coins 0.00/16 invest 0.00/15 kitchen 0.00/17 hoist 0.00/18",
+  "02:30:45 item_Relentless_Fury_Gloves 3040.857 -> 3016.240 h 1369 blocks 12 mine99@72.3 3095.5 | forgo 9.50/16 looks 6.64/17 stretch 5.88/23 later 2.60/16 kitchen 0.00/23 guards 0.00/23 invest 0.00/19",
+  "02:33:33 item_Poison_Virulence_Gloves 3149.541 -> 3137.993 h 1366 blocks 8 | stretch 4.70/18 trim 2.78/17 forgo 1.47/16 unload 1.46/14 later 1.13/15 kitchen 0.00/26 looks 0.00/17 guards 0.00/21 coins 0.00/0"
  ]
 }
