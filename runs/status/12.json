@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:08",
+ "time": "2026-12-24T06:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.6,
+ "load": 4.8,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "05:41:52 all80      551.89 -> 551.89 h, 120 s | 149.04 to 244.36 h: 551.89 -> 551.89 h, free 88.31, program 87.87, 0 of 7 exchanges",
-  "05:49:38 all99      1643.74 -> 1643.18 h, 466 s | 75.90 to 1023.07 h: 1643.74 -> 1643.74 h, free 833.00, program 827.52, 0 of 7 exchanges",
-  "05:50:03 fire99m    824.79 -> 824.79 h, 25 s | 262.80 to 489.86 h: 824.79 -> 824.79 h, free 258.12, program 258.22, 0 of 0 exchanges",
   "05:54:23 all90      925.03 -> 925.01 h, 260 s | 11.43 to 399.82 h: 925.03 -> 925.03 h, free 344.25, program 342.29, 0 of 7 exchanges",
   "05:58:45 all99      1642.61 -> 1642.54 h, 261 s | 230.97 to 956.12 h: 1642.61 -> 1642.61 h, free 651.64, program 651.05, 0 of 0 exchanges",
-  "06:03:56 item_Poison_Virulence_Gloves 1680.04 -> 1680.04 h, 310 s | 30.39 to 718.65 h: 1680.04 -> 1680.04 h, free 335.32, program 325.31, 0 of 7 exchanges"
+  "06:03:56 item_Poison_Virulence_Gloves 1680.04 -> 1680.04 h, 310 s | 30.39 to 718.65 h: 1680.04 -> 1680.04 h, free 335.32, program 325.31, 0 of 7 exchanges",
+  "06:09:04 all99      1642.53 -> 1642.25 h, 307 s | 611.90 to 1058.47 h: 1642.53 -> 1642.53 h, free 399.77, program 389.67, 0 of 7 exchanges",
+  "06:11:23 all90      924.56 -> 924.56 h, 138 s | 3.58 to 477.79 h: 924.56 -> 924.56 h, free 411.80, program 411.01, 0 of 0 exchanges",
+  "06:11:31 rune99m    718.03 -> 718.03 h, 8 s | 0.00 to 99.21 h: 718.03 -> 718.03 h, free 134.56, program 134.64, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:03:50 dung_Hall_of_Wizards 4.435 -> 4.429 h 82 blocks 1228 str70@0.0 4.4",
-  "06:04:43 dung_Air_God_Dungeon 53.903 -> 53.767 h 199 blocks 241",
-  "06:07:03 dung_Water_God_Dungeon 138.861 -> 138.758 h 275 blocks 81 | trim 0.06/1 stretch 0.05/21 later 0.00/1 forgo 0.00/6 coins 0.00/7 omit 0.00/25 guards 0.00/0 looks 0.00/11 invest 0.00/15 hoist 0.00/20 unload 0.00/11"
+  "06:07:03 dung_Water_God_Dungeon 138.861 -> 138.758 h 275 blocks 81 | trim 0.06/1 stretch 0.05/21 later 0.00/1 forgo 0.00/6 coins 0.00/7 omit 0.00/25 guards 0.00/0 looks 0.00/11 invest 0.00/15 hoist 0.00/20 unload 0.00/11",
+  "06:08:21 all99      1642.605 -> 1642.500 h 1228 blocks 95 | stretch 0.07/79 trim 0.03/20 later 0.00/75 omit 0.00/151 forgo 0.00/56 guards 0.00/68 coins 0.00/2 unload 0.00/56 hoist 0.00/226 invest 0.00/77",
+  "06:10:58 dung_Earth_God_Dungeon 207.158 -> 204.889 h 359 blocks 28 behind dung_Air_God_Dungeon 216.0 | stretch 2.14/21 forgo 0.13/6 hoist 0.00/10 unload 0.00/11 guards 0.00/2 later 0.00/8 looks 0.00/16 coins 0.00/0 inves"
  ]
 }
