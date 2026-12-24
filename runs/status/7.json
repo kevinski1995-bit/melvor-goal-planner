@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:22",
+ "time": "2026-12-24T07:27",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 6,
+ "load": 4.9,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "07:00:14 all99      1640.39 -> 1640.27 h, 286 s | 623.95 to 902.87 h: 1640.39 -> 1640.39 h, free 257.15, program 253.29, 0 of 7 exchanges",
   "07:04:18 all90      923.48 -> 923.21 h, 243 s | 150.52 to 445.49 h: 923.48 -> 923.48 h, free 265.20, program 264.13, 0 of 7 exchanges",
   "07:05:25 slay90     236.44 -> 236.44 h, 66 s | 19.62 to 79.62 h: 236.44 -> 236.44 h, free 2.47, program 2.33, 0 of 7 exchanges",
   "07:09:16 all80      551.68 -> 551.68 h, 231 s | 0.00 to 311.67 h: 551.68 -> 551.68 h, free 279.59, program 277.02, 0 of 7 exchanges",
   "07:16:10 all99      1640.23 -> 1636.23 h, 414 s | 440.20 to 821.43 h: 1640.23 -> 1640.23 h, free 344.87, program 342.68, 0 of 7 exchanges",
-  "07:21:47 summ99m    2194.80 -> 2194.80 h, 336 s | 1050.17 to 1731.48 h: 2194.80 -> 2194.80 h, free 682.48, program 544.08, 0 of 7 exchanges"
+  "07:21:47 summ99m    2194.80 -> 2194.80 h, 336 s | 1050.17 to 1731.48 h: 2194.80 -> 2194.80 h, free 682.48, program 544.08, 0 of 7 exchanges",
+  "07:25:06 all90      922.87 -> 922.86 h, 199 s | 22.80 to 200.17 h: 922.87 -> 922.87 h, free 187.54, program 186.10, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:18:34 att60      16.914 -> 16.914 h 59 blocks 208 item_Burning_Essence@0.4 17.1",
-  "07:19:09 att70      30.233 -> 30.233 h 89 blocks 60",
-  "07:21:41 att80      59.626 -> 59.626 h 129 blocks 74 near 76.0 | coins 0.00/0 hoist 0.00/4 forgo 0.00/6 kitchen 0.00/1 stretch 0.00/18 looks 0.00/18 later 0.00/0 unload 0.00/0 omit 0.00/46 trim 0.00/3 invest 0.00/36 guar"
+  "07:24:16 all99      1640.231 -> 1636.184 h 1199 blocks 30 | later 3.91/306 trim 0.14/49 looks 0.00/78 hoist 0.00/75 stretch 0.00/82 forgo 0.00/17 invest 0.00/173 guards 0.00/28",
+  "07:26:55 att90      113.186 -> 113.144 h 141 blocks 334 astro50@1.0 113.5 | stretch 0.04/62 kitchen 0.00/0 coins 0.00/2 omit 0.00/15 hoist 0.00/15 trim 0.00/1 later 0.00/0 unload 0.00/0 looks 0.00/1 forgo 0.00/6 invest 0",
+  "07:27:18 str10      0.231 -> 0.231 h 11 blocks 3943"
  ]
 }
