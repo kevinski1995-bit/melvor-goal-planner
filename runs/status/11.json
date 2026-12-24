@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T03:43",
+ "time": "2026-12-24T03:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 7.2,
+ "load": 5,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "03:33:13 all80      554.27 -> 554.27 h, 96 s | exchange of 0.5 h: program 77.12 -> 77.07 h; plan 554.55 h, 0.28 h; 2 s FAIL 1 TypeError: U[k] is not iterable",
   "03:35:40 dung_Impending_Darkness 3084.14 -> 3082.17 h, 146 s | 2000.01 to 2593.80 h: 3082.87 -> 3082.17 h, free 243.14, program 242.27, 2 of 9 exchanges",
   "03:39:20 magic90    191.51 -> 191.51 h, 16 s | 51.07 to 111.07 h: 191.51 -> 191.51 h, free 133.22, program 133.22, 0 of 0 exchanges",
   "03:41:01 all99      1656.71 -> 1656.58 h, 100 s | 178.15 to 606.63 h: 1656.71 -> 1656.71 h, free 374.44, program 373.64, 0 of 0 exchanges",
   "03:43:24 all90      938.33 -> 938.33 h, 143 s | 350.07 to 647.49 h: 938.33 -> 938.33 h, free 219.32, program 219.22, 0 of 0 exchanges",
-  "03:43:42 wc99m      283.21 -> 283.21 h, 17 s | 128.99 to 263.17 h: 283.21 -> 283.21 h, free 111.82, program 111.82, 0 of 0 exchanges"
+  "03:43:42 wc99m      283.21 -> 283.21 h, 17 s | 128.99 to 263.17 h: 283.21 -> 283.21 h, free 111.82, program 111.82, 0 of 0 exchanges",
+  "03:47:41 all80      553.68 -> 553.61 h, 238 s | 111.61 to 437.46 h: 553.68 -> 553.68 h, free 230.12, program 229.28, 0 of 7 exchanges"
  ],
  "plans": [
   "02:09:02 round 0: 17 goals, 300 s each",
