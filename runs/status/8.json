@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:05",
+ "time": "2026-12-24T12:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.9,
+ "load": 7.1,
+ "free": 7.9,
  "lp": true,
  "trade": [
-  "10:43:53 all99      1620.22 -> 1620.22 h, 165 s | 177.68 to 465.76 h: 1620.22 -> 1620.22 h, free 303.17, program 302.85, 0 of 0 exchanges",
   "10:44:41 hp80       106.57 -> 106.57 h, 48 s | 7.67 to 67.67 h: 106.57 -> 106.57 h, free 4.38, program 4.35, 0 of 7 exchanges",
   "11:57:31 item_Poison_Essence 1137.13 -> 1137.13 h, 190 s | 0.00 to 174.07 h: 1137.13 -> 1137.13 h, free 115.71, program 112.58, 0 of 7 exchanges",
   "12:01:00 all90      919.78 -> 919.78 h, 208 s | 63.95 to 356.25 h: 919.78 -> 919.78 h, free 240.76, program 238.77, 0 of 7 exchanges",
   "12:03:09 all99      1618.75 -> 1618.75 h, 128 s | 176.00 to 373.91 h: 1618.75 -> 1618.75 h, free 203.21, program 202.98, 0 of 0 exchanges",
-  "12:04:58 item_Slayer_Upgrade_Kit_Master 1055.96 -> 1055.73 h, 108 s | 138.56 to 271.54 h: 1055.73 -> 1055.73 h, free 24.85, program 24.84, 0 of 0 exchanges"
+  "12:04:58 item_Slayer_Upgrade_Kit_Master 1055.96 -> 1055.73 h, 108 s | 138.56 to 271.54 h: 1055.73 -> 1055.73 h, free 24.85, program 24.84, 0 of 0 exchanges",
+  "12:09:13 item_Poison_Essence 1137.13 -> 1137.13 h, 96 s | 836.82 to 1070.86 h: 1137.13 -> 1137.13 h, free 20.30, program 21.53, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:00:31 dung_Undead_Graveyard 0.941 -> 0.941 h 31 blocks 595",
-  "12:01:01 dung_Spider_Forest 2.400 -> 2.400 h 51 blocks 201",
-  "12:03:30 mast_Rune_2H_Sword99 - -> 102.584 h 81 blocks 3360 | invest 0.88/84 trim 0.04/1 anneal 0.00/30 hoist 0.00/5 unload 0.00/0 omit 0.00/13 forgo 0.00/0 later 0.00/2 looks 0.00/0 kitchen 0.00/0 guards 0.00/0 coins 0."
+  "12:09:25 own_agi_HeatTrap - -> 32.431 h 63 blocks 740",
+  "12:09:43 dung_Bandit_Base 2.754 -> 2.749 h 43 blocks 126",
+  "12:10:29 dung_Hall_of_Wizards 4.421 -> 4.421 h 74 blocks 637  4.4"
  ]
 }
