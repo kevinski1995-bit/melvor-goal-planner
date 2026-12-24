@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:54",
+ "time": "2026-12-24T08:59",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.9,
+ "load": 5.3,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "08:35:20 all90      921.78 -> 921.61 h, 401 s | 29.73 to 546.08 h: 921.78 -> 921.78 h, free 442.20, program 439.75, 0 of 7 exchanges",
-  "08:40:03 item_Relentless_Fury_Ring 1509.06 -> 1509.06 h, 283 s | 352.78 to 1146.61 h: 1509.06 -> 1509.06 h, free 139.68, program 122.54, 0 of 7 exchanges",
   "08:41:50 all80      551.52 -> 551.52 h, 106 s | 240.49 to 405.30 h: 551.52 -> 551.52 h, free 107.15, program 108.06, 0 of 0 exchanges",
   "08:44:13 all99      1628.75 -> 1628.75 h, 143 s | 169.52 to 659.69 h: 1628.75 -> 1628.75 h, free 441.14, program 440.77, 0 of 0 exchanges",
   "08:48:23 item_Stinging_Essence 1137.68 -> 1137.68 h, 249 s | 1.18 to 545.16 h: 1137.68 -> 1137.68 h, free 339.22, program 337.13, 0 of 7 exchanges",
-  "08:52:45 all90      921.46 -> 921.46 h, 261 s | 214.42 to 502.48 h: 921.46 -> 921.46 h, free 233.49, program 231.97, 0 of 7 exchanges"
+  "08:52:45 all90      921.46 -> 921.46 h, 261 s | 214.42 to 502.48 h: 921.46 -> 921.46 h, free 233.49, program 231.97, 0 of 7 exchanges",
+  "08:58:01 all99      1627.95 -> 1627.50 h, 315 s | 340.78 to 844.79 h: 1627.95 -> 1627.95 h, free 456.06, program 444.96, 0 of 7 exchanges",
+  "08:58:06 pray99     272.02 -> 272.02 h, 4 s | 83.72 to 143.72 h: 272.02 -> 272.02 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:46:26 item_Poison_Virulence_Ring 1353.405 -> 1283.244 h 609 blocks 8 behind item_Desecrated_Bones 1298.1 | stretch 5.90/18 guards 4.68/10 kitchen 2.47/6 trim 1.12/15 coins 0.64/15 later 0.02/18 invest 0.00/16 omit 0.0",
-  "08:47:43 item_Shield_Of_Magic_Power 1883.303 -> 1883.129 h 625 blocks 8 item_Shield_Of_Melee_Power 1890.5 | unload 0.17/12 omit 0.00/17 stretch 0.00/19 hoist 0.00/24 invest 0.00/15 kitchen 0.00/18 trim 0.00/16 guards 0.0",
-  "08:52:00 item_Shield_Of_Ranged_Power 1890.844 -> 1890.778 h 627 blocks 9 | stretch 0.07/17 later 0.00/16 guards 0.00/7 looks 0.00/16 coins 0.00/4 omit 0.00/16 forgo 0.00/39 unload 0.00/21"
+  "08:56:07 item_Ring_Of_Power 1890.417 -> 1690.496 h 605 blocks 3 | stretch 197.32/15 trim 2.60/16 later 0.00/16 unload 0.00/16 omit 0.00/16 invest 0.00/18 kitchen 0.00/15 coins 0.00/0 forgo 0.00/22",
+  "08:58:51 item_Shield_Of_Melee_Power 1685.611 -> 1682.582 h 607 blocks 18 item_Shield_Of_Magic_Power 1685.5 | trim 2.19/16 later 0.57/15 unload 0.14/14 stretch 0.03/16 guards 0.00/4 looks 0.00/16 hoist 0.00/17 coins 0.00/",
+  "08:59:13 item_Slayer_Upgrade_Kit_Master 1135.868 -> 1094.201 h 560 blocks 31 | looks 39.20/16 later 2.19/14 stretch 0.28/20 coins 0.00/15 forgo 0.00/15 omit 0.00/16 unload 0.00/16 kitchen 0.00/9 invest 0.00/16"
  ]
 }
