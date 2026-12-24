@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T11:50",
- "stage": "check",
+ "time": "2026-12-24T11:55",
+ "stage": "plans",
  "cores": 4,
- "jobs": 1,
- "load": 2,
- "free": 13.7,
+ "jobs": 2,
+ "load": 6.1,
+ "free": 9.8,
  "lp": true,
  "trade": [
   "11:21:31 wc99       138.24 -> 138.24 h, 41 s | 0.00 to 60.00 h: 138.24 -> 138.24 h, free 78.36, program 77.99, 0 of 7 exchanges",
@@ -15,6 +15,7 @@
   "11:30:28 all99      1618.76 -> 1618.76 h, 112 s | 12.10 to 330.32 h: 1618.76 -> 1618.76 h, free 273.01, program 273.33, 0 of 0 exchanges"
  ],
  "plans": [
-  "11:15:41 round 0: 17 goals, 300 s each"
+  "11:15:41 round 0: 17 goals, 300 s each",
+  "11:54:53 round 0: 17 goals, 300 s each"
  ]
 }
