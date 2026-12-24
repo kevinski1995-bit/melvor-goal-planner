@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:11",
+ "time": "2026-12-24T10:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 7,
+ "load": 4.5,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "09:59:07 all80      551.47 -> 551.47 h, 93 s | 235.53 to 347.27 h: 551.47 -> 551.47 h, free 70.46, program 70.45, 0 of 0 exchanges",
   "10:00:23 all99      1625.84 -> 1625.84 h, 76 s | 130.31 to 352.86 h: 1625.84 -> 1625.84 h, free 202.17, program 202.02, 0 of 0 exchanges",
   "10:01:02 herb99m_over 1095.84 -> 1095.84 h, 38 s | 62.83 to 572.20 h: 1095.84 -> 1095.84 h, free 1028.90, program 968.79, 0 of 7 exchanges",
   "10:03:50 all90      920.60 -> 920.31 h, 168 s | 290.91 to 548.30 h: 920.60 -> 920.60 h, free 224.07, program 224.31, 0 of 0 exchanges",
   "10:11:18 all99      1625.05 -> 1622.62 h, 447 s | 0.00 to 798.34 h: 1625.05 -> 1625.05 h, free 720.57, program 718.38, 0 of 5 exchanges",
-  "10:11:27 item_Deadeye_Amulet 479.59 -> 479.10 h, 9 s | 281.51 to 347.71 h: 479.10 -> 479.10 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "10:11:27 item_Deadeye_Amulet 479.59 -> 479.10 h, 9 s | 281.51 to 347.71 h: 479.10 -> 479.10 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "10:14:05 all99      1622.62 -> 1622.62 h, 157 s | 221.86 to 587.62 h: 1622.62 -> 1622.62 h, free 320.61, program 320.37, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:07:00 fish99m_over 432.999 -> 432.990 h 128 blocks 1912 all99m_over@0.1 433.0 | stretch 0.01/52 hoist 0.00/9 omit 0.00/3 kitchen 0.00/0 looks 0.00/0 rotate 0.00/0 trim 0.00/0 rungs 0.00/15 coins 0.00/0 unload 0.00/0 l",
-  "10:08:22 thiev99m_over 499.800 -> 499.550 h 351 blocks 145 | omit 0.15/5 spread 0.02/15 looks 0.01/6 shift 0.00/15 stretch 0.00/21 rotate 0.00/15 invest 0.00/15 rungs 0.00/15 guards 0.00/6 hoist 0.00/8 kitchen 0.00/1 lad",
-  "10:09:13 wc99m_over 273.369 -> 273.356 h 133 blocks 342 | ladder 0.01/30 shift 0.00/30 omit 0.00/2 coins 0.00/0 looks 0.00/0 forgo 0.00/2 spread 0.00/15 stretch 0.00/18 kitchen 0.00/0 guards 0.00/0 rotate 0.00/0 unload 0"
+  "10:12:10 item_Ancient_Platebody_T_G 163.985 -> 161.611 h 162 blocks 53 dung_Infernal_Stronghold@86.9 189.9 | stretch 2.14/57 invest 0.03/15 kitchen 0.00/4 hoist 0.00/12 trim 0.00/0 later 0.00/0 guards 0.00/0 forgo 0.00/9",
+  "10:15:09 item_Ancient_Platelegs_T_G 161.546 -> 161.486 h 154 blocks 104 | unload 0.00/45 guards 0.00/0 hoist 0.00/15 looks 0.00/0 kitchen 0.00/3 stretch 0.00/17 omit 0.00/15 invest 0.00/31 later 0.00/0 coins 0.00/0 forgo",
+  "10:15:13 all90      920.596 -> 919.956 h 906 blocks 169 | trim 0.29/13 invest 0.25/144 stretch 0.07/159 forgo 0.02/19 later 0.00/133 looks 0.00/75 coins 0.00/0 hoist 0.00/57 unload 0.00/58 kitchen 0.00/53 omit 0.00/75 gu"
  ]
 }
