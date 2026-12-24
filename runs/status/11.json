@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T09:08",
+ "time": "2026-12-24T09:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 9.1,
+ "load": 5,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "09:00:09 all90      921.57 -> 921.35 h, 443 s | 124.45 to 604.98 h: 921.57 -> 921.57 h, free 393.68, program 392.24, 0 of 7 exchanges",
-  "09:00:24 wc99m_over 273.39 -> 273.39 h, 15 s | 19.48 to 81.13 h: 273.39 -> 273.39 h, free 77.23, program 77.23, 0 of 0 exchanges",
-  "09:01:42 all80      551.48 -> 551.48 h, 77 s | 118.45 to 257.19 h: 551.48 -> 551.48 h, free 124.05, program 123.82, 0 of 0 exchanges",
-  "09:04:31 magic99    310.61 -> 310.61 h, 19 s | 64.19 to 141.18 h: 310.61 -> 310.61 h, free 89.08, program 88.82, 0 of 0 exchanges",
   "09:07:35 all99      1630.39 -> 1630.39 h, 184 s | 0.00 to 704.21 h: 1630.39 -> 1630.39 h, free 665.80, program 665.89, 0 of 0 exchanges",
-  "09:08:58 all90      921.35 -> 921.35 h, 83 s | 136.77 to 359.37 h: 921.35 -> 921.35 h, free 202.86, program 202.78, 0 of 0 exchanges"
+  "09:08:58 all90      921.35 -> 921.35 h, 83 s | 136.77 to 359.37 h: 921.35 -> 921.35 h, free 202.86, program 202.78, 0 of 0 exchanges",
+  "09:09:12 wc99m_over 273.37 -> 273.37 h, 13 s | 39.47 to 99.47 h: 273.37 -> 273.37 h, free 107.68, program 107.68, 0 of 0 exchanges",
+  "09:11:05 all80      551.48 -> 551.48 h, 113 s | 0.00 to 282.85 h: 551.48 -> 551.48 h, free 255.29, program 268.04, 0 of 0 exchanges",
+  "09:13:12 all99      1630.24 -> 1630.24 h, 126 s | 0.00 to 510.02 h: 1630.24 -> 1630.24 h, free 465.06, program 465.40, 0 of 0 exchanges",
+  "09:13:25 fish99m    433.88 -> 433.88 h, 12 s | 98.16 to 204.65 h: 433.88 -> 433.88 h, free 113.36, program 113.36, 0 of 0 exchanges"
  ],
  "plans": [
   "06:54:42 all99      1646.677 -> 1640.822 h 1185 blocks 3139 | stretch 3.34/2428 later 1.86/1740 trim 0.42/143 invest 0.16/770 looks 0.07/532 hoist 0.01/538 unload 0.00/490 kitchen 0.00/316 forgo 0.00/133 omit 0.00/377 co",
