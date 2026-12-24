@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:07",
+ "time": "2026-12-24T01:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 6.5,
+ "load": 6.1,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "01:04:55 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
-  "01:04:56 rune99m    732.22 -> 732.22 h, 1 s | stored under other rules",
   "01:04:58 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
   "01:07:18 all99      1702.56 -> 1702.01 h, 140 s | 99.71 to 637.58 h: 1702.56 -> 1702.56 h, free 471.07, program 470.25, 0 of 0 exchanges",
   "01:07:20 str99      194.36 -> 194.36 h, 1 s | stored under other rules",
-  "01:07:21 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
+  "01:07:21 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:12:14 all99      1702.01 -> 1701.98 h, 292 s | 119.97 to 399.22 h: 1702.01 -> 1702.01 h, free 247.82, program 246.80, 0 of 7 exchanges",
+  "01:12:16 wc99       138.46 -> 138.46 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:57:07 pray30     - -> 7.170 h 38 blocks 206 adopt 7.2",
-  "00:58:24 slay40     - -> 9.399 h 43 blocks 223 adopt 9.4 herb20@0.0 9.4",
-  "01:07:31 all99      1722.069 -> 1702.006 h 1273 blocks 33 | coins 7.94/77 stretch 6.10/79 later 2.41/76 forgo 1.65/72 looks 0.99/77 trim 0.96/66 hoist 0.02/76 guards 0.00/66 invest 0.00/79 kitchen 0.00/140"
+  "01:09:50 all99m     6596.324 -> 6477.868 h 2767 blocks 20 | trim 95.15/77 stretch 13.47/76 forgo 10.21/75 coins 2.09/76 spread 1.15/76 rungs 0.12/33 hoist 0.00/80 later 0.00/75 rotate 0.00/77 guards 0.00/77 shift 0.00/87",
+  "01:11:41 slay60     - -> 30.472 h 99 blocks 232 adopt 30.6",
+  "01:12:02 pray50     - -> 19.828 h 116 blocks 123 adopt 19.8 wc20@0.3 20.1"
  ]
 }
