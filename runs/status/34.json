@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:43",
+ "time": "2026-12-24T03:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.8,
- "free": 4.6,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "03:24:15 all60      142.21 -> 142.04 h, 84 s | 0.13 to 60.13 h: 142.21 -> 142.21 h, free 43.03, program 42.22, 0 of 7 exchanges",
   "03:26:37 all99m_over 6046.49 -> 6046.44 h, 142 s | phases 0.00 614.61 1206.57 2036.08 3033.84 3651.42 4235.47 free 3418.14",
   "03:27:26 thiev90    116.15 -> 116.15 h, 48 s | 0.00 to 60.00 h: 116.15 -> 116.15 h, free 74.69, program 73.49, 0 of 7 exchanges",
   "03:29:51 all90      938.84 -> 938.84 h, 144 s | 126.94 to 362.45 h: 938.84 -> 938.84 h, free 195.70, program 195.79, 0 of 0 exchanges",
   "03:35:10 all99      1657.50 -> 1657.05 h, 319 s | 478.20 to 941.22 h: 1657.50 -> 1657.50 h, free 391.28, program 383.91, 0 of 7 exchanges",
-  "03:39:29 all80      553.68 -> 553.68 h, 56 s | 0.00 to 99.09 h: 553.68 -> 553.68 h, free 109.34, program 108.94, 0 of 7 exchanges"
+  "03:39:29 all80      553.68 -> 553.68 h, 56 s | 0.00 to 99.09 h: 553.68 -> 553.68 h, free 109.34, program 108.94, 0 of 7 exchanges",
+  "03:47:30 dung_Impending_Darkness 3082.87 -> 3072.63 h, 481 s | 886.68 to 2382.07 h: 3082.87 -> 3072.63 h, free 769.26, program 642.37, 1 of 7 exchanges"
  ],
  "plans": [
-  "03:39:40 dung_Volcanic_Cave 19.438 -> 19.421 h 113 blocks 173",
-  "03:40:29 dung_Air_God_Dungeon 54.821 -> 54.755 h 197 blocks 85",
-  "03:42:05 dung_Water_God_Dungeon 139.140 -> 139.009 h 275 blocks 0 | trim 0.12/5 coins 0.01/5 invest 0.00/18 kitchen 0.00/13 stretch 0.00/20 unload 0.00/11 hoist 0.00/26 later 0.00/3 looks 0.00/15 guards 0.00/0 forgo 0.00"
+  "03:44:52 dung_Fire_God_Dungeon 255.237 -> 246.850 h 504 blocks 57 item_Gods_Enhancement_2_Augmented@6.9 262.5 | omit 6.55/20 forgo 1.16/5 unload 0.30/13 later 0.24/13 stretch 0.13/20 trim 0.00/0 hoist 0.00/10 guards 0.00",
+  "03:45:33 dung_Dragons_Den 10.629 -> 10.627 h 110 blocks 597",
+  "03:46:05 dung_Miolite_Caves 9.640 -> 9.640 h 63 blocks 169"
  ]
 }
