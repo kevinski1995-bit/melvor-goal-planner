@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:39",
+ "time": "2026-12-24T08:44",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 6.9,
+ "load": 4.7,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "08:20:31 all80      551.55 -> 551.55 h, 110 s | 66.31 to 192.30 h: 551.55 -> 551.55 h, free 79.62, program 79.43, 0 of 0 exchanges",
   "08:25:52 all99      1629.53 -> 1629.53 h, 320 s | 455.74 to 829.92 h: 1629.53 -> 1629.53 h, free 284.99, program 285.12, 0 of 0 exchanges",
   "08:26:39 pray80     103.89 -> 103.89 h, 46 s | 0.16 to 60.16 h: 103.89 -> 103.89 h, free 10.12, program 326.91, 0 of 0 exchanges",
   "08:30:17 all90      921.78 -> 921.61 h, 217 s | 320.14 to 588.54 h: 921.78 -> 921.78 h, free 238.66, program 240.30, 0 of 0 exchanges",
   "08:38:27 all99      1628.77 -> 1628.77 h, 489 s | 11.83 to 1033.32 h: 1628.77 -> 1628.77 h, free 895.03, program 891.27, 0 of 2 exchanges",
-  "08:38:52 slay99     442.13 -> 442.13 h, 24 s | 87.77 to 149.75 h: 442.13 -> 442.13 h, free 0.79, program 0.00, 0 of 0 exchanges"
+  "08:38:52 slay99     442.13 -> 442.13 h, 24 s | 87.77 to 149.75 h: 442.13 -> 442.13 h, free 0.79, program 0.00, 0 of 0 exchanges",
+  "08:42:02 all99      1628.77 -> 1628.75 h, 189 s | 365.40 to 690.53 h: 1628.77 -> 1628.77 h, free 287.52, program 287.38, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:37:15 all99      1629.527 -> 1628.766 h 1190 blocks 22 | stretch 0.74/81 trim 0.02/109 invest 0.00/96 looks 0.00/82 later 0.00/152 forgo 0.00/29 coins 0.00/75 unload 0.00/55 omit 0.00/77 guards 0.00/30 kitchen 0.00/27",
-  "08:38:08 all50      69.605 -> 69.605 h 302 blocks 627 | later 0.00/24 guards 0.00/12 kitchen 0.00/2 stretch 0.00/397 omit 0.00/152 coins 0.00/23 trim 0.00/4 forgo 0.00/11 hoist 0.00/22 unload 0.00/53 looks 0.00/109",
-  "08:38:10 pray60     30.054 -> 30.054 h 117 blocks 54"
+  "08:40:47 pray70     58.517 -> 58.517 h 166 blocks 37 | unload 0.00/0 kitchen 0.00/0 trim 0.00/0 hoist 0.00/11 looks 0.00/23 coins 0.00/1 omit 0.00/31 forgo 0.00/16 guards 0.00/0 stretch 0.00/17 invest 0.00/34 later 0.00/",
+  "08:40:57 slay70     61.602 -> 61.602 h 119 blocks 87 mine30@0.6 62.7 | hoist 0.00/19 coins 0.00/1 unload 0.00/0 looks 0.00/31 guards 0.00/0 later 0.00/0 stretch 0.00/21 invest 0.00/34 kitchen 0.00/0 omit 0.00/15 forgo 0.",
+  "08:43:33 slay80     116.337 -> 116.277 h 158 blocks 55 near 133.4 | stretch 0.06/48 forgo 0.00/4 later 0.00/0 omit 0.00/15 hoist 0.00/17 looks 0.00/0 coins 0.00/31 kitchen 0.00/1 guards 0.00/0 trim 0.00/1 unload 0.00/11 "
  ]
 }
