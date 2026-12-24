@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:18",
+ "time": "2026-12-24T07:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 3.9,
+ "load": 4.7,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "07:04:26 all99      1640.39 -> 1640.23 h, 94 s | 12.64 to 373.22 h: 1640.39 -> 1640.39 h, free 316.39, program 316.07, 0 of 0 exchanges",
-  "07:08:43 all90      923.21 -> 923.21 h, 257 s | 7.00 to 293.55 h: 923.21 -> 923.21 h, free 241.76, program 241.02, 0 of 7 exchanges",
   "07:09:16 craft99m   899.09 -> 899.09 h, 31 s | 294.98 to 692.87 h: 899.09 -> 899.09 h, free 593.41, program 550.03, 0 of 7 exchanges",
   "07:10:32 all80      551.68 -> 551.68 h, 76 s | 152.89 to 254.23 h: 551.68 -> 551.68 h, free 88.88, program 88.80, 0 of 0 exchanges",
   "07:13:16 all99      1640.23 -> 1636.33 h, 164 s | 582.42 to 828.90 h: 1640.23 -> 1640.23 h, free 235.18, program 235.12, 0 of 0 exchanges",
-  "07:14:26 dung_StrongholdOfTheGods 676.02 -> 676.02 h, 70 s | 185.69 to 362.47 h: 676.02 -> 676.02 h, free 71.27, program 70.29, 0 of 7 exchanges"
+  "07:14:26 dung_StrongholdOfTheGods 676.02 -> 676.02 h, 70 s | 185.69 to 362.47 h: 676.02 -> 676.02 h, free 71.27, program 70.29, 0 of 7 exchanges",
+  "07:19:21 all90      922.87 -> 922.87 h, 294 s | 282.64 to 572.91 h: 922.87 -> 922.87 h, free 240.71, program 238.74, 0 of 7 exchanges",
+  "07:22:46 all99      1636.33 -> 1636.33 h, 204 s | 489.75 to 940.76 h: 1636.33 -> 1636.33 h, free 391.00, program 390.72, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:14:45 all99m_over 5993.566 -> 5988.677 h 3048 blocks 0 | rungs 6.60/162 kitchen 0.95/107 ladder 0.24/70 later 0.14/75 forgo 0.00/77 trim 0.00/76 looks 0.00/168 omit 0.00/75",
-  "07:15:02 item_Poison_Virulence_Ring 1380.928 -> 1366.239 h 629 blocks 7 | kitchen 12.15/8 trim 2.35/8 later 0.19/12 invest 0.00/31 omit 0.00/15 stretch 0.00/16 coins 0.00/0 forgo 0.00/15 unload 0.00/11 hoist 0.00/18",
-  "07:17:32 item_Shield_Of_Magic_Power 1896.077 -> 1891.455 h 632 blocks 9 | forgo 2.09/15 trim 1.22/16 stretch 1.11/19 later 0.19/16 kitchen 0.00/35 guards 0.00/4 hoist 0.00/17 unload 0.00/17"
+  "07:19:19 item_Shield_Of_Ranged_Power 1896.077 -> 1894.249 h 630 blocks 0 | trim 1.59/20 kitchen 0.23/17 omit 0.00/17 looks 0.00/18 later 0.00/16 unload 0.00/15 hoist 0.00/15 invest 0.00/16",
+  "07:21:05 item_Ring_Of_Power 1896.077 -> 1890.844 h 628 blocks 24 item_Shield_Of_Magic_Power 1891.3 | trim 0.47/16 looks 0.00/17 later 0.00/15 stretch 0.00/18 omit 0.00/16 kitchen 0.00/24 unload 0.00/21 coins 0.00/3 guard",
+  "07:22:21 all80      551.678 -> 551.635 h 668 blocks 243 | stretch 0.04/152 omit 0.00/152 invest 0.00/151 looks 0.00/54 unload 0.00/106 later 0.00/105 hoist 0.00/26 trim 0.00/4 coins 0.00/0 kitchen 0.00/12 forgo 0.00/36 g"
  ]
 }
