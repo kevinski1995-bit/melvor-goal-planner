@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:58",
+ "time": "2026-12-24T02:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.4,
+ "load": 5.9,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "01:28:06 all99      1698.81 -> 1698.81 h, 131 s | 327.97 to 536.66 h: 1698.81 -> 1698.81 h, free 176.68, program 176.49, 0 of 0 exchanges",
   "01:35:44 item_Gods_Enhancement_3_Augmented 1567.72 -> 1567.72 h, 457 s | 162.93 to 922.31 h: 1567.72 -> 1567.72 h, free 275.01, program 261.57, 0 of 1 exchanges",
   "01:43:27 all99      1693.06 -> 1693.06 h, 462 s | 350.51 to 1349.49 h: 1693.06 -> 1693.06 h, free 796.16, program 769.42, 0 of 1 exchanges",
   "01:43:28 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:49:03 item_Poison_Essence 3052.04 -> 3049.55 h, 334 s | 415.02 to 1187.13 h: 3051.20 -> 3049.55 h, free 705.38, program 699.10, 4 of 14 exchanges",
-  "01:56:43 all90      960.63 -> 960.14 h, 459 s | 0.00 to 477.21 h: 960.63 -> 960.63 h, free 417.54, program 412.51, 0 of 5 exchanges"
+  "01:56:43 all90      960.63 -> 960.14 h, 459 s | 0.00 to 477.21 h: 960.63 -> 960.63 h, free 417.54, program 412.51, 0 of 5 exchanges",
+  "02:02:31 all99      1688.30 -> 1687.84 h, 347 s | 320.02 to 839.96 h: 1688.30 -> 1688.30 h, free 477.28, program 472.73, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:50:09 item_Shield_Of_Ranged_Power - -> 3241.988 h 1347 blocks 7 | stretch 0.23/22 trim 0.04/16 forgo 0.03/16 coins 0.00/15 guards 0.00/21 looks 0.00/21 hoist 0.00/19 invest 0.00/6",
-  "01:55:02 item_Ring_Of_Power - -> 3241.590 h 1359 blocks 21 | trim 2.85/16 hoist 0.00/23 forgo 0.00/17 invest 0.00/16 looks 0.00/18 later 0.00/15 kitchen 0.00/33",
-  "01:57:13 all80      559.890 -> 555.305 h 695 blocks 165 | later 4.15/151 hoist 0.22/155 trim 0.10/5 invest 0.09/163 stretch 0.01/78 looks 0.01/159 guards 0.00/33 coins 0.00/0 kitchen 0.00/26 forgo 0.00/41"
+  "01:59:08 item_Shield_Of_Melee_Power - -> 3263.737 h 1377 blocks 11 | guards 11.08/17 kitchen 3.68/30 stretch 0.07/20 forgo 0.00/16 later 0.00/16 looks 0.00/16 invest 0.00/17 coins 0.00/12",
+  "02:00:42 item_Slayer_Upgrade_Kit_Master - -> 1980.858 h 774 blocks 20 | kitchen 177.17/33 forgo 84.01/15 stretch 0.11/9 invest 0.00/23 guards 0.00/8 coins 0.00/18 later 0.00/16 looks 0.00/16",
+  "02:03:34 all99m_over - -> 6098.561 h 2916 blocks 0 adopt 8543.1 | rungs 1278.29/75 later 3.99/77 forgo 1.54/78 guards 0.12/100 kitchen 0.00/84 shift 0.00/80 invest 0.00/78 coins 0.00/76 looks 0.00/84 rotate 0.00/77"
  ]
 }
