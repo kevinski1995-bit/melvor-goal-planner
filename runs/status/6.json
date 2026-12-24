@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:18",
+ "time": "2026-12-24T03:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 4.4,
+ "load": 5.2,
+ "free": 3.8,
  "lp": true,
  "trade": [
-  "02:52:35 all90      943.36 -> 943.20 h, 284 s | 0.00 to 607.60 h: 943.36 -> 943.36 h, free 519.60, program 518.34, 0 of 0 exchanges",
   "02:58:08 all99      1671.02 -> 1666.82 h, 332 s | 310.36 to 841.20 h: 1670.77 -> 1670.77 h, free 472.01, program 461.74, 0 of 7 exchanges",
   "03:00:40 item_Shield_Of_Magic_Power 3108.55 -> 3107.41 h, 152 s | 441.99 to 1072.20 h: 3107.41 -> 3107.41 h, free 598.84, program 599.13, 0 of 0 exchanges",
   "03:07:51 all99m_over 6064.47 -> 6061.06 h, 430 s | 3126.71 to 4775.99 h: 6064.47 -> 6064.47 h, free 1623.12, program 1598.40, 0 of 7 exchanges",
   "03:10:47 all99      1663.01 -> 1663.01 h, 175 s | 162.65 to 469.71 h: 1663.01 -> 1663.01 h, free 324.90, program 324.44, 0 of 0 exchanges",
-  "03:16:21 item_Tough_Shell 1916.63 -> 1916.13 h, 334 s | 0.00 to 1157.57 h: 1916.13 -> 1916.13 h, free 372.44, program 352.25, 0 of 7 exchanges"
+  "03:16:21 item_Tough_Shell 1916.63 -> 1916.13 h, 334 s | 0.00 to 1157.57 h: 1916.13 -> 1916.13 h, free 372.44, program 352.25, 0 of 7 exchanges",
+  "03:19:27 all99      1660.78 -> 1660.78 h, 185 s | 693.69 to 962.56 h: 1660.78 -> 1660.78 h, free 235.70, program 235.42, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:13:17 dung_Water_God_Dungeon 139.697 -> 139.140 h 277 blocks 92 | kitchen 0.20/32 stretch 0.17/20 invest 0.11/15 forgo 0.07/11 trim 0.00/5 hoist 0.00/17 unload 0.00/11 later 0.00/2 coins 0.00/6 guards 0.00/1 looks 0.0",
-  "03:15:35 dung_Earth_God_Dungeon 214.764 -> 214.039 h 378 blocks 69 | stretch 0.43/44 forgo 0.21/8 trim 0.07/1 invest 0.01/17 later 0.00/13 guards 0.00/3 kitchen 0.00/6 looks 0.00/16 unload 0.00/11 hoist 0.00/15 coins 0.0",
-  "03:17:05 all70      269.500 -> 269.492 h 479 blocks 100 | invest 0.01/381 kitchen 0.00/9 trim 0.00/3 stretch 0.00/78 later 0.00/40 unload 0.00/53 guards 0.00/21 hoist 0.00/35 forgo 0.00/16 coins 0.00/37 looks 0.00/136"
+  "03:20:36 all99      1666.824 -> 1660.742 h 1250 blocks 108 chain 3043.6 -> 3043.6 | trim 2.52/27 stretch 1.75/117 unload 0.43/55 later 0.08/75 looks 0.00/155 invest 0.00/81 kitchen 0.00/60 coins 0.00/76 guards 0.00/75 fo",
+  "03:20:58 dung_Miolite_Caves 9.640 -> 9.640 h 63 blocks 206",
+  "03:22:53 dung_Infernal_Stronghold 147.173 -> 147.095 h 247 blocks 26 | trim 0.07/12 unload 0.01/22 looks 0.00/15 forgo 0.00/4 later 0.00/1 hoist 0.00/16 kitchen 0.00/9 guards 0.00/2 stretch 0.00/36 coins 0.00/0 invest 0."
  ]
 }
