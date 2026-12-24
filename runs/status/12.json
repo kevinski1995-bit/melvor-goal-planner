@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T01:08",
+ "time": "2026-12-24T01:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 6,
+ "load": 4.9,
+ "free": 4.5,
  "lp": true,
  "trade": [
   "01:00:10 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
@@ -15,8 +15,8 @@
   "01:07:37 dung_StrongholdOfTheGods 1008.58 -> 1008.58 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:59:20 astro40    - -> 1.443 h 4 blocks 32446 adopt 1.4 near 1.4",
-  "00:59:45 astro50    - -> 2.887 h 5 blocks 23208 adopt 2.9",
-  "01:00:31 astro60    - -> 6.080 h 6 blocks 17326 adopt 6.1 astro70 6.1"
+  "01:10:36 astro80    - -> 30.429 h 8 blocks 4500 adopt 30.4",
+  "01:12:45 all99      1722.069 -> 1702.173 h 1268 blocks 175 | stretch 13.05/164 trim 3.08/74 looks 2.23/77 hoist 1.22/152 forgo 0.20/45 invest 0.12/75 coins 0.00/77 later 0.00/75 kitchen 0.00/42 guards 0.00/32",
+  "01:13:12 summ10     - -> 0.974 h 7 blocks 3667 adopt 1.0"
  ]
 }
