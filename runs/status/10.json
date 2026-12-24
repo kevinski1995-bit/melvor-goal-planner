@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:17",
+ "time": "2026-12-24T05:22",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.3,
+ "load": 5.3,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "05:03:25 all80      552.41 -> 552.35 h, 108 s | 206.21 to 310.16 h: 552.41 -> 552.41 h, free 84.90, program 84.70, 0 of 0 exchanges",
   "05:07:23 all99      1645.37 -> 1645.24 h, 237 s | 65.74 to 412.79 h: 1645.37 -> 1645.37 h, free 340.16, program 338.01, 0 of 7 exchanges",
   "05:10:25 item_Gods_Enhancement_2_Augmented 875.84 -> 875.26 h, 181 s | 0.00 to 268.60 h: 875.26 -> 875.26 h, free 151.82, program 149.93, 0 of 7 exchanges",
   "05:12:30 all90      926.21 -> 926.21 h, 124 s | 305.02 to 526.37 h: 926.21 -> 926.21 h, free 211.27, program 212.43, 0 of 0 exchanges",
   "05:14:23 all99      1644.39 -> 1644.39 h, 113 s | 498.59 to 796.32 h: 1644.39 -> 1644.39 h, free 261.82, program 261.59, 0 of 0 exchanges",
-  "05:14:47 pray80     104.18 -> 104.18 h, 23 s | 12.31 to 72.31 h: 104.18 -> 104.18 h, free 1.89, program 1.91, 0 of 0 exchanges"
+  "05:14:47 pray80     104.18 -> 104.18 h, 23 s | 12.31 to 72.31 h: 104.18 -> 104.18 h, free 1.89, program 1.91, 0 of 0 exchanges",
+  "05:21:04 all99      1644.39 -> 1643.98 h, 376 s | 25.40 to 810.91 h: 1644.39 -> 1644.39 h, free 722.55, program 705.84, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:15:17 wc10       0.092 -> 0.092 h 3 blocks 31082",
-  "05:15:52 wc30       0.838 -> 0.838 h 9 blocks 9258 near 0.9",
-  "05:17:33 all99      1645.368 -> 1644.391 h 1209 blocks 50 | trim 0.85/14 stretch 0.13/84 forgo 0.00/15 later 0.00/76 unload 0.00/144 looks 0.00/75 kitchen 0.00/132 guards 0.00/28 omit 0.00/75 hoist 0.00/81 invest 0.00/84"
+  "05:19:21 wc70       21.059 -> 21.059 h 38 blocks 2407 near 22.3",
+  "05:19:50 wc80       39.630 -> 39.630 h 50 blocks 455",
+  "05:22:02 all80      552.409 -> 552.184 h 661 blocks 287 chain 779.8 -> 779.8 | invest 0.20/239 looks 0.02/133 stretch 0.00/152 omit 0.00/131 hoist 0.00/25 kitchen 0.00/16 guards 0.00/5 coins 0.00/0 forgo 0.00/8 later 0.0"
  ]
 }
