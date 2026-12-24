@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:43",
+ "time": "2026-12-24T10:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.3,
+ "load": 6,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "10:25:42 all80      551.46 -> 551.46 h, 38 s | 44.62 to 162.01 h: 551.46 -> 551.46 h, free 114.42, program 114.32, 0 of 0 exchanges",
-  "10:28:27 all99      1621.59 -> 1621.58 h, 164 s | 360.93 to 638.18 h: 1621.59 -> 1621.59 h, free 250.73, program 250.59, 0 of 0 exchanges",
-  "10:28:59 thiev99m   548.01 -> 548.01 h, 32 s | 357.91 to 445.52 h: 548.01 -> 548.01 h, free 87.64, program 87.64, 0 of 0 exchanges",
-  "10:34:20 all90      919.85 -> 919.81 h, 320 s | 55.11 to 643.59 h: 919.85 -> 919.85 h, free 453.28, program 452.76, 0 of 0 exchanges",
   "10:35:58 all99      1621.19 -> 1621.19 h, 97 s | 0.00 to 404.62 h: 1621.19 -> 1621.19 h, free 393.59, program 393.80, 0 of 0 exchanges",
-  "10:36:08 astro99m   507.63 -> 507.63 h, 9 s | 294.65 to 376.62 h: 507.63 -> 507.63 h, free 75.56, program 75.56, 0 of 0 exchanges"
+  "10:36:08 astro99m   507.63 -> 507.63 h, 9 s | 294.65 to 376.62 h: 507.63 -> 507.63 h, free 75.56, program 75.56, 0 of 0 exchanges",
+  "10:44:07 all99      1621.19 -> 1620.22 h, 478 s | 147.69 to 884.94 h: 1621.19 -> 1621.19 h, free 666.51, program 659.76, 0 of 7 exchanges",
+  "10:47:11 all90      919.79 -> 919.79 h, 184 s | 498.45 to 620.23 h: 919.79 -> 919.79 h, free 72.66, program 72.56, 0 of 0 exchanges",
+  "10:47:27 craft99m_over 898.62 -> 898.62 h, 15 s | 517.20 to 667.56 h: 898.62 -> 898.62 h, free 377.13, program 333.74, 0 of 7 exchanges",
+  "10:48:23 all80      551.45 -> 551.45 h, 56 s | 118.81 to 191.47 h: 551.45 -> 551.45 h, free 79.21, program 79.21, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:37:56 all70      268.839 -> 268.833 h 486 blocks 371 | stretch 0.01/311 invest 0.00/78 trim 0.00/10 omit 0.00/132 looks 0.00/76 coins 0.00/48 hoist 0.00/47 later 0.00/27 unload 0.00/53 forgo 0.00/8 guards 0.00/8 kitch",
-  "10:40:01 rune99     136.155 -> 136.155 h 31 blocks 948 | trim 0.00/0 unload 0.00/0 coins 0.00/0 hoist 0.00/14 guards 0.00/0 kitchen 0.00/0 later 0.00/0 anneal 0.00/30 invest 0.00/85 forgo 0.00/0 omit 0.00/5 looks 0.00/0",
-  "10:40:30 herb99     83.995 -> 83.995 h 38 blocks 1237 near 84.1 | hoist 0.00/9 forgo 0.00/0 anneal 0.00/33 later 0.00/1 unload 0.00/0 invest 0.00/60 trim 0.00/0 kitchen 0.00/0 looks 0.00/0 guards 0.00/0 coins 0.00/21 omi"
+  "10:40:30 herb99     83.995 -> 83.995 h 38 blocks 1237 near 84.1 | hoist 0.00/9 forgo 0.00/0 anneal 0.00/33 later 0.00/1 unload 0.00/0 invest 0.00/60 trim 0.00/0 kitchen 0.00/0 looks 0.00/0 guards 0.00/0 coins 0.00/21 omi",
+  "10:43:52 agi99      243.468 -> 243.443 h 111 blocks 1251 behind dung_Air_God_Dungeon 257.5 | stretch 0.03/56 guards 0.00/3 coins 0.00/4 trim 0.00/0 omit 0.00/10 forgo 0.00/3 looks 0.00/0 invest 0.00/46 hoist 0.00/9 unloa",
+  "10:46:50 astro99    149.874 -> 149.874 h 11 blocks 5009 | hoist 0.00/0 unload 0.00/0 anneal 0.00/45 trim 0.00/0 kitchen 0.00/0 invest 0.00/87 forgo 0.00/0 later 0.00/0 looks 0.00/0 coins 0.00/0 guards 0.00/0 omit 0.00/2"
  ]
 }
