@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:03",
+ "time": "2026-12-24T05:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 5.9,
+ "load": 4.6,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "04:32:41 all99      1648.72 -> 1648.72 h, 180 s | 382.19 to 816.11 h: 1648.72 -> 1648.72 h, free 384.22, program 383.68, 0 of 0 exchanges",
-  "04:46:59 all99      1647.04 -> 1646.03 h, 482 s | 0.00 to 935.11 h: 1647.04 -> 1647.04 h, free 854.44, program 850.62, 0 of 3 exchanges",
   "04:48:07 all90      928.83 -> 928.83 h, 67 s | 48.73 to 207.06 h: 928.83 -> 928.83 h, free 161.30, program 161.24, 0 of 0 exchanges",
   "04:52:32 item_Shield_Of_Melee_Power 2059.47 -> 2059.47 h, 264 s | 669.83 to 1962.89 h: 2059.47 -> 2059.47 h, free 172.45, program 172.45, 0 of 0 exchanges",
   "04:54:13 all80      552.69 -> 552.43 h, 100 s | 0.00 to 149.37 h: 552.69 -> 552.69 h, free 139.12, program 138.56, 0 of 7 exchanges",
-  "05:01:44 all99      1645.80 -> 1645.40 h, 450 s | 394.51 to 1204.46 h: 1645.80 -> 1645.80 h, free 659.35, program 634.73, 0 of 4 exchanges"
+  "05:01:44 all99      1645.80 -> 1645.40 h, 450 s | 394.51 to 1204.46 h: 1645.80 -> 1645.80 h, free 659.35, program 634.73, 0 of 4 exchanges",
+  "05:05:20 item_Undead_Essence 1382.12 -> 1381.29 h, 216 s | 28.75 to 311.07 h: 1381.29 -> 1381.29 h, free 152.62, program 150.07, 0 of 7 exchanges",
+  "05:07:52 all90      926.45 -> 926.45 h, 152 s | 348.28 to 469.84 h: 926.45 -> 926.45 h, free 118.95, program 118.97, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:01:38 att50      8.855 -> 8.850 h 50 blocks 170",
-  "05:02:05 att60      16.914 -> 16.914 h 59 blocks 143 mine70@0.4 17.1",
-  "05:03:00 att70      30.237 -> 30.233 h 89 blocks 155 near 33.6"
+  "05:05:35 att80      59.628 -> 59.626 h 129 blocks 200 | stretch 0.00/51 hoist 0.00/5 kitchen 0.00/4 unload 0.00/0 guards 0.00/0 looks 0.00/7 later 0.00/0 omit 0.00/31 coins 0.00/0 invest 0.00/29 trim 0.00/2 forgo 0.00/6",
+  "05:08:18 att90      113.189 -> 113.186 h 143 blocks 99 astro50@0.8 113.2 | trim 0.00/2 stretch 0.00/36 hoist 0.00/17 guards 0.00/0 coins 0.00/1 forgo 0.00/3 kitchen 0.00/0 omit 0.00/30 later 0.00/0 invest 0.00/46 looks 0",
+  "05:08:41 str10      0.231 -> 0.231 h 11 blocks 4420"
  ]
 }
