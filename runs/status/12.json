@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:28",
+ "time": "2026-12-24T01:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 3.6,
+ "load": 6,
+ "free": 7.8,
  "lp": true,
  "trade": [
-  "01:19:57 all90      973.25 -> 972.99 h, 207 s | 0.00 to 218.35 h: 973.25 -> 973.25 h, free 214.76, program 214.06, 0 of 7 exchanges",
   "01:21:56 all99      1701.06 -> 1701.06 h, 118 s | 487.31 to 786.45 h: 1701.06 -> 1701.06 h, free 263.44, program 263.32, 0 of 0 exchanges",
   "01:22:07 agi90      125.50 -> 125.50 h, 11 s | 22.69 to 82.69 h: 125.50 -> 125.50 h, free 1.02, program 1.02, 0 of 0 exchanges",
   "01:22:09 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:23:29 all99      1701.06 -> 1700.30 h, 80 s | 17.16 to 370.99 h: 1701.06 -> 1701.06 h, free 326.98, program 326.15, 0 of 0 exchanges",
-  "01:23:31 dung_StrongholdOfTheGods 1008.58 -> 1008.58 h, 1 s | stored under other rules"
+  "01:23:31 dung_StrongholdOfTheGods 1008.58 -> 1008.58 h, 1 s | stored under other rules",
+  "01:33:08 all99      1700.30 -> 1695.64 h, 576 s | 261.19 to 1403.75 h: 1700.30 -> 1700.30 h, free 877.58, program 804.93, 0 of 2 exchanges"
  ],
  "plans": [
-  "01:19:44 summ70     - -> 41.841 h 60 blocks 273 adopt 41.8",
-  "01:22:27 summ80     - -> 65.358 h 136 blocks 2133 adopt 65.4 | stretch 0.00/94 coins 0.00/0 looks 0.00/0 kitchen 0.00/1 hoist 0.00/5 guards 0.00/0 later 0.00/1 forgo 0.00/1 trim 0.00/0 invest 0.00/31",
-  "01:25:17 summ90     - -> 130.003 h 180 blocks 1268 adopt 130.0 | stretch 0.00/58 hoist 0.00/39 looks 0.00/0 later 0.00/1 trim 0.00/1 kitchen 0.00/3 invest 0.00/30 forgo 0.00/1 guards 0.00/0 coins 0.00/0"
+  "01:25:17 summ90     - -> 130.003 h 180 blocks 1268 adopt 130.0 | stretch 0.00/58 hoist 0.00/39 looks 0.00/0 later 0.00/1 trim 0.00/1 kitchen 0.00/3 invest 0.00/30 forgo 0.00/1 guards 0.00/0 coins 0.00/0",
+  "01:32:22 all80      - -> 557.945 h 693 blocks 909 adopt 570.9 | forgo 5.63/37 stretch 5.35/324 hoist 1.31/97 looks 0.64/185 trim 0.04/4 later 0.01/53 guards 0.00/23 kitchen 0.00/6 coins 0.00/0 invest 0.00/78",
+  "01:32:50 magic10    - -> 0.534 h 19 blocks 1285 adopt 0.6"
  ]
 }
