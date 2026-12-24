@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T01:11",
+ "time": "2026-12-24T01:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 5.8,
+ "load": 6,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "01:00:59 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
-  "01:01:00 fletch99m_over 993.63 -> 993.63 h, 1 s | stored under other rules",
-  "01:01:02 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
-  "01:07:16 all99      1722.07 -> 1707.98 h, 374 s | 1108.17 to 1344.45 h: 1722.07 -> 1721.95 h, free 97.24, program 90.70, 1 of 8 exchanges",
-  "01:07:17 magic99    417.08 -> 417.08 h, 1 s | stored under other rules",
-  "01:09:40 all70      276.72 -> 276.72 h, 142 s | 8.94 to 80.23 h: 276.72 -> 276.72 h, free 65.55, program 62.94, 0 of 7 exchanges"
+  "01:12:39 all90      988.50 -> 988.50 h, 179 s | 255.60 to 383.29 h: 988.50 -> 988.50 h, free 102.89, program 102.21, 0 of 7 exchanges",
+  "01:12:41 range99    239.91 -> 239.91 h, 1 s | stored under other rules",
+  "01:12:42 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "01:12:44 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:12:45 smith99m_over 804.12 -> 804.12 h, 1 s | stored under other rules",
+  "01:15:00 all90      988.43 -> 985.45 h, 135 s | 327.54 to 457.71 h: 988.43 -> 988.43 h, free 131.33, program 131.15, 0 of 0 exchanges"
  ],
  "plans": [
   "01:09:03 cook50     - -> 5.637 h 40 blocks 766 adopt 5.7 def80@0.6 5.7",
