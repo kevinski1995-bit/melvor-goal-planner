@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:18",
+ "time": "2026-12-24T09:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.1,
+ "load": 5.5,
+ "free": 6,
  "lp": true,
  "trade": [
-  "08:57:14 all90      921.57 -> 921.35 h, 470 s | 0.00 to 584.85 h: 921.57 -> 921.57 h, free 503.03, program 499.24, 0 of 6 exchanges",
-  "09:03:06 all99      1627.50 -> 1627.50 h, 352 s | 0.00 to 392.03 h: 1627.50 -> 1627.50 h, free 360.41, program 358.84, 0 of 7 exchanges",
   "09:06:48 all90      921.35 -> 921.35 h, 208 s | 178.19 to 327.64 h: 921.35 -> 921.35 h, free 63.38, program 63.11, 0 of 7 exchanges",
   "09:09:10 all99      1630.39 -> 1630.31 h, 142 s | 170.60 to 471.95 h: 1630.39 -> 1630.39 h, free 305.96, program 305.39, 0 of 0 exchanges",
   "09:09:37 item_Ancient_Platelegs_T_G 162.30 -> 162.30 h, 25 s | 86.56 to 146.56 h: 162.30 -> 162.30 h, free 40.28, program 40.28, 0 of 0 exchanges",
-  "09:15:56 all99      1630.31 -> 1630.24 h, 379 s | 580.64 to 873.74 h: 1630.31 -> 1630.31 h, free 292.09, program 291.05, 0 of 7 exchanges"
+  "09:15:56 all99      1630.31 -> 1630.24 h, 379 s | 580.64 to 873.74 h: 1630.31 -> 1630.31 h, free 292.09, program 291.05, 0 of 7 exchanges",
+  "09:20:50 all90      921.35 -> 921.34 h, 293 s | 60.38 to 631.09 h: 921.35 -> 921.35 h, free 434.64, program 433.42, 0 of 0 exchanges",
+  "09:21:54 item_Gods_Enhancement_3_Augmented 837.33 -> 837.33 h, 63 s | 270.43 to 438.13 h: 837.33 -> 837.33 h, free 91.65, program 91.61, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:07:51 mine90     37.144 -> 37.144 h 40 blocks 348",
-  "09:08:30 smith10    0.188 -> 0.188 h 6 blocks 10399 herb10@0.0 0.2",
-  "09:08:55 smith20    0.530 -> 0.530 h 13 blocks 5491"
+  "09:21:54 smith50    4.461 -> 4.461 h 21 blocks 963",
+  "09:22:29 smith60    10.474 -> 10.450 h 24 blocks 1329 near 10.5",
+  "09:22:52 all90      921.350 -> 921.325 h 913 blocks 310 | stretch 0.02/274 trim 0.01/14 guards 0.00/21 later 0.00/76 omit 0.00/75 forgo 0.00/37 coins 0.00/0 kitchen 0.00/60 looks 0.00/76 hoist 0.00/52 unload 0.00/56 inve"
  ]
 }
