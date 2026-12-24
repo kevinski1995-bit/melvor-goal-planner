@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:28",
+ "time": "2026-12-24T03:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 4.5,
+ "load": 6.1,
+ "free": 3.4,
  "lp": true,
  "trade": [
-  "03:15:52 all70      269.49 -> 269.49 h, 70 s | 75.38 to 135.38 h: 269.49 -> 269.49 h, free 58.88, program 58.78, 0 of 0 exchanges",
   "03:19:21 all90      938.95 -> 938.95 h, 208 s | 379.22 to 515.02 h: 938.95 -> 938.95 h, free 131.10, program 129.40, 0 of 7 exchanges",
   "03:22:50 item_Gods_Enhancement_3_Augmented 1542.75 -> 1542.41 h, 208 s | exchange of 0.5 h: program 216.31 -> 215.84 h; plan 1542.88 h, 0.47 h; 3 s FAIL 1 TypeError: U[k] is not iterable",
   "03:24:15 all60      142.21 -> 142.04 h, 84 s | 0.13 to 60.13 h: 142.21 -> 142.21 h, free 43.03, program 42.22, 0 of 7 exchanges",
   "03:26:37 all99m_over 6046.49 -> 6046.44 h, 142 s | phases 0.00 614.61 1206.57 2036.08 3033.84 3651.42 4235.47 free 3418.14",
-  "03:27:26 thiev90    116.15 -> 116.15 h, 48 s | 0.00 to 60.00 h: 116.15 -> 116.15 h, free 74.69, program 73.49, 0 of 7 exchanges"
+  "03:27:26 thiev90    116.15 -> 116.15 h, 48 s | 0.00 to 60.00 h: 116.15 -> 116.15 h, free 74.69, program 73.49, 0 of 7 exchanges",
+  "03:29:51 all90      938.84 -> 938.84 h, 144 s | 126.94 to 362.45 h: 938.84 -> 938.84 h, free 195.70, program 195.79, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:23:47 agi99      243.964 -> 243.964 h 108 blocks 2038 | kitchen 0.00/0 invest 0.00/45 later 0.00/1 looks 0.00/0 hoist 0.00/5 guards 0.00/3 trim 0.00/0 unload 0.00/0 coins 0.00/2 stretch 0.00/78 forgo 0.00/3",
-  "03:26:24 astro99    149.874 -> 149.874 h 11 blocks 2661 | trim 0.00/0 invest 0.00/76 coins 0.00/0 later 0.00/0 anneal 0.00/59 guards 0.00/0 looks 0.00/0 hoist 0.00/1 forgo 0.00/0 kitchen 0.00/0 unload 0.00/0",
-  "03:27:27 all70      269.492 -> 269.417 h 479 blocks 408 | trim 0.07/29 stretch 0.01/151 hoist 0.00/25 coins 0.00/29 later 0.00/34 forgo 0.00/11 unload 0.00/109 kitchen 0.00/10 invest 0.00/326 looks 0.00/75 guards 0.00/12"
+  "03:28:51 summ99     385.624 -> 325.047 h 261 blocks 235 | forgo 16.33/15 stretch 8.25/35 later 5.65/9 trim 5.24/5 hoist 3.75/15 unload 3.21/12 invest 0.98/15 looks 0.33/24 coins 0.18/4 guards 0.00/1 kitchen 0.00/5",
+  "03:30:08 magic99    - -> 330.352 h 120 blocks 814 adopt 416.1 | anneal 75.51/62 hoist 8.78/36 forgo 0.87/1 looks 0.39/1 trim 0.19/0 invest 0.01/35 later 0.00/1 guards 0.00/0 unload 0.00/0 coins 0.00/0 kitchen 0.00/0",
+  "03:31:48 fish99     - -> 76.344 h 41 blocks 5379 adopt 76.4 astro50@1.0 76.5 | anneal 0.00/100 unload 0.00/0 looks 0.00/0 guards 0.00/0 hoist 0.00/3 forgo 0.00/0 invest 0.00/30 kitchen 0.00/0 later 0.00/2 trim 0.00/0 coi"
  ]
 }
