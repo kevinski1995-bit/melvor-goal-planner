@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:30",
+ "time": "2026-12-24T01:35",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.2,
- "free": 4.1,
+ "load": 5.2,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "01:15:16 all99      1708.02 -> 1700.62 h, 381 s | 860.86 to 1070.50 h: 1706.92 -> 1706.92 h, free 177.97, program 176.82, 0 of 7 exchanges",
-  "01:15:18 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
-  "01:15:19 fletch99m_over 993.63 -> 993.63 h, 1 s | stored under other rules",
   "01:15:21 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:17:25 all70      275.92 -> 275.33 h, 124 s | 18.79 to 78.79 h: 275.33 -> 275.33 h, free 55.77, program 55.24, 0 of 7 exchanges",
-  "01:26:25 item_Relentless_Fury_Gloves 3068.15 -> 3047.95 h, 539 s | 525.80 to 1232.06 h: 3067.44 -> 3047.95 h, free 618.59, program 612.44, 1 of 12 exchanges"
+  "01:26:25 item_Relentless_Fury_Gloves 3068.15 -> 3047.95 h, 539 s | 525.80 to 1232.06 h: 3067.44 -> 3047.95 h, free 618.59, program 612.44, 1 of 12 exchanges",
+  "01:34:30 all99      1700.30 -> 1695.67 h, 485 s | 0.00 to 1047.61 h: 1700.30 -> 1700.30 h, free 941.33, program 925.68, 0 of 1 exchanges",
+  "01:34:32 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "01:34:33 cook90     107.98 -> 107.98 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:24:51 wc99m      - -> 283.207 h 103 blocks 2590 adopt 283.3 | stretch 0.00/42 invest 0.00/15 later 0.00/3 kitchen 0.00/0 shift 0.00/15 hoist 0.00/3 spread 0.00/38 coins 0.00/0 forgo 0.00/1 looks 0.00/0 trim 0.00/0 run",
   "01:27:34 mine99m_over - -> 456.820 h 199 blocks 159 adopt 456.9 | rungs 0.01/40 guards 0.00/0 spread 0.00/0 rotate 0.00/0 later 0.00/1 coins 0.00/0 trim 0.00/0 invest 0.00/46 hoist 0.00/12 looks 0.00/1 shift 0.00/15 kitc",
-  "01:30:23 all90      993.498 -> 962.816 h 937 blocks 228 | invest 24.82/354 looks 2.25/75 stretch 1.82/153 later 1.78/57 trim 0.01/7 forgo 0.00/45 hoist 0.00/74 kitchen 0.00/22 coins 0.00/0 guards 0.00/24"
+  "01:30:23 all90      993.498 -> 962.816 h 937 blocks 228 | invest 24.82/354 looks 2.25/75 stretch 1.82/153 later 1.78/57 trim 0.01/7 forgo 0.00/45 hoist 0.00/74 kitchen 0.00/22 coins 0.00/0 guards 0.00/24",
+  "01:33:51 smith99m_over - -> 801.497 h 440 blocks 994 adopt 803.7 | stretch 1.70/35 forgo 0.89/4 later 0.03/15 trim 0.03/0 shift 0.01/15 spread 0.00/16 coins 0.00/0 hoist 0.00/3 rungs 0.00/15 looks 0.00/15 rotate 0.00/0 i"
  ]
 }
