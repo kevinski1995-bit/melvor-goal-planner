@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:58",
+ "time": "2026-12-24T04:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.1,
+ "load": 4.9,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "03:34:33 smith90    114.26 -> 114.26 h, 42 s | 0.00 to 60.00 h: 114.26 -> 114.26 h, free 87.45, program 86.72, 0 of 7 exchanges",
   "03:37:27 all99      1656.83 -> 1656.75 h, 173 s | 503.82 to 801.93 h: 1656.83 -> 1656.83 h, free 262.23, program 261.98, 0 of 0 exchanges",
   "03:44:53 all90      938.33 -> 938.21 h, 399 s | 0.00 to 482.37 h: 938.33 -> 938.33 h, free 421.76, program 418.39, 0 of 7 exchanges",
   "03:52:12 all99      1654.89 -> 1654.86 h, 439 s | 0.00 to 905.89 h: 1654.89 -> 1654.89 h, free 823.61, program 815.41, 0 of 7 exchanges",
   "03:52:21 item_Ancient_Platelegs_T_G 414.75 -> 414.75 h, 8 s | 71.48 to 173.29 h: 414.75 -> 414.75 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "03:54:10 all99      1654.86 -> 1652.91 h, 109 s | 80.90 to 477.66 h: 1654.86 -> 1654.86 h, free 392.02, program 391.86, 0 of 0 exchanges"
+  "03:54:10 all99      1654.86 -> 1652.91 h, 109 s | 80.90 to 477.66 h: 1654.86 -> 1654.86 h, free 392.02, program 391.86, 0 of 0 exchanges",
+  "03:59:46 all99m_over 6037.50 -> 6037.21 h, 336 s | 4507.16 to 5268.99 h: 6037.21 -> 6037.21 h, free 692.56, program 651.00, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:54:37 all99m     6408.477 -> 6408.448 h 2765 blocks 6 | rotate 5.45/76 coins 1.05/76 stretch 0.00/84 shift 0.00/91 looks 0.00/78 unload 0.00/71 omit 0.00/75 rungs 0.00/77 spread 0.00/79 hoist 0.00/81 kitchen 0.00/31",
-  "03:55:15 slay60     30.472 -> 30.472 h 98 blocks 52",
-  "03:56:13 pray60     30.696 -> 30.696 h 115 blocks 71"
+  "03:58:56 slay70     62.197 -> 62.179 h 113 blocks 132 wc20@0.3 62.5 | stretch 0.01/39 trim 0.00/2 hoist 0.00/11 coins 0.00/33 looks 0.00/13 forgo 0.00/9 unload 0.00/0 kitchen 0.00/0 guards 0.00/0 later 0.00/0 invest 0.00",
+  "04:01:39 pray70     58.599 -> 58.593 h 164 blocks 113 | stretch 0.00/39 trim 0.00/1 guards 0.00/0 coins 0.00/1 kitchen 0.00/0 forgo 0.00/10 later 0.00/0 hoist 0.00/23 omit 0.00/15 invest 0.00/30 looks 0.00/15 unload 0.00",
+  "04:02:04 all99      1656.714 -> 1652.107 h 1220 blocks 95 chain 2994.8 -> 2994.8 | invest 1.99/81 stretch 1.94/127 trim 0.68/12 forgo 0.00/14 omit 0.00/75 unload 0.00/53 coins 0.00/77 later 0.00/77 guards 0.00/70 kitchen"
  ]
 }
