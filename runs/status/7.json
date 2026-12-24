@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:17",
+ "time": "2026-12-24T01:22",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
+ "load": 5.8,
  "free": 4.7,
  "lp": true,
  "trade": [
-  "01:04:55 all70      270.77 -> 270.77 h, 1 s | stored under other rules",
-  "01:04:57 craft99m_over 937.81 -> 937.81 h, 1 s | stored under other rules",
-  "01:07:34 all99      1712.05 -> 1711.50 h, 156 s | 698.60 to 905.68 h: 1712.05 -> 1712.05 h, free 197.16, program 196.87, 0 of 0 exchanges",
   "01:07:35 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
   "01:07:37 dung_Water_God_Dungeon 157.69 -> 157.69 h, 1 s | stored under other rules",
-  "01:13:36 all99      1711.50 -> 1700.97 h, 359 s | 575.62 to 947.40 h: 1709.85 -> 1709.85 h, free 355.50, program 352.88, 0 of 7 exchanges"
+  "01:13:36 all99      1711.50 -> 1700.97 h, 359 s | 575.62 to 947.40 h: 1709.85 -> 1709.85 h, free 355.50, program 352.88, 0 of 7 exchanges",
+  "01:18:17 all90      993.50 -> 993.50 h, 280 s | 228.36 to 428.90 h: 993.50 -> 993.50 h, free 155.90, program 151.29, 0 of 7 exchanges",
+  "01:19:05 fletch90   95.05 -> 95.05 h, 48 s | 0.00 to 60.00 h: 95.05 -> 95.05 h, free 61.83, program 61.04, 0 of 7 exchanges",
+  "01:19:07 all80      557.47 -> 557.47 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:08:47 dung_Into_the_Mist - -> 875.137 h 610 blocks 93 adopt 885.4 | trim 3.66/15 stretch 2.38/16 later 2.37/15 forgo 1.75/15 kitchen 0.12/20 guards 0.03/16 looks 0.00/15 coins 0.00/0 hoist 0.00/17 invest 0.00/8",
-  "01:10:53 all99m     6596.324 -> 6478.032 h 2762 blocks 0 | rungs 68.00/76 trim 44.96/18 forgo 3.62/79 guards 0.79/77 rotate 0.30/76 later 0.29/76 coins 0.27/75 hoist 0.21/79 looks 0.09/82 invest 0.05/79 kitchen 0.00/92",
-  "01:14:59 dung_StrongholdOfDragons - -> 348.050 h 312 blocks 126 adopt 369.4 | kitchen 7.86/29 looks 6.68/25 forgo 3.93/13 trim 2.89/4 stretch 0.02/18 invest 0.00/30 guards 0.00/2 coins 0.00/0 later 0.00/6 hoist 0.00/16"
+  "01:14:59 dung_StrongholdOfDragons - -> 348.050 h 312 blocks 126 adopt 369.4 | kitchen 7.86/29 looks 6.68/25 forgo 3.93/13 trim 2.89/4 stretch 0.02/18 invest 0.00/30 guards 0.00/2 coins 0.00/0 later 0.00/6 hoist 0.00/16",
+  "01:18:09 all99      1719.499 -> 1697.990 h 1269 blocks 135 | stretch 9.46/157 forgo 7.42/30 invest 3.30/95 later 0.57/150 trim 0.55/33 kitchen 0.17/75 coins 0.01/76 looks 0.00/76 hoist 0.00/82 guards 0.00/40",
+  "01:20:43 dung_StrongholdOfTheGods - -> 994.488 h 620 blocks 7 adopt 1033.0 | forgo 13.76/16 hoist 6.18/26 trim 2.47/15 stretch 0.95/18 looks 0.60/19 guards 0.36/16 kitchen 0.09/15 coins 0.00/0 invest 0.00/37"
  ]
 }
