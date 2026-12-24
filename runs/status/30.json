@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:05",
+ "time": "2026-12-24T04:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 3.4,
+ "load": 4.8,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "03:42:07 all60      141.97 -> 141.97 h, 94 s | 20.45 to 80.45 h: 141.97 -> 141.97 h, free 50.67, program 50.30, 0 of 7 exchanges",
   "03:47:05 all99m_over 6041.11 -> 6039.80 h, 297 s | 4028.70 to 4821.96 h: 6041.11 -> 6041.11 h, free 768.33, program 739.39, 0 of 7 exchanges",
   "03:48:05 summ99m_over 1596.27 -> 1596.27 h, 59 s | 897.51 to 1313.10 h: 1596.27 -> 1596.27 h, free 660.51, program 604.43, 0 of 7 exchanges",
   "03:54:46 all90      938.21 -> 937.98 h, 401 s | 72.33 to 727.80 h: 938.21 -> 938.21 h, free 467.64, program 463.16, 0 of 7 exchanges",
   "03:57:24 all99      1652.91 -> 1652.89 h, 157 s | 555.31 to 870.60 h: 1652.91 -> 1652.91 h, free 293.92, program 293.37, 0 of 0 exchanges",
-  "03:58:20 agi99m     931.78 -> 931.78 h, 55 s | 214.40 to 430.96 h: 931.78 -> 931.78 h, free 27.16, program 27.03, 0 of 7 exchanges"
+  "03:58:20 agi99m     931.78 -> 931.78 h, 55 s | 214.40 to 430.96 h: 931.78 -> 931.78 h, free 27.16, program 27.03, 0 of 7 exchanges",
+  "04:07:05 all80      553.23 -> 553.23 h, 92 s | 177.55 to 328.97 h: 553.23 -> 553.23 h, free 112.12, program 112.23, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:59:32 all30      30.158 -> 23.518 h 168 blocks 482",
   "04:00:13 all40      47.090 -> 47.057 h 209 blocks 779",
-  "04:04:14 all90      937.983 -> 933.363 h 937 blocks 293 | stretch 2.80/238 trim 1.81/11 looks 0.01/151 later 0.00/49 forgo 0.00/16 hoist 0.00/53 omit 0.00/76 coins 0.00/0 guards 0.00/27 invest 0.00/115 unload 0.00/62 kit"
+  "04:04:14 all90      937.983 -> 933.363 h 937 blocks 293 | stretch 2.80/238 trim 1.81/11 looks 0.01/151 later 0.00/49 forgo 0.00/16 hoist 0.00/53 omit 0.00/76 coins 0.00/0 guards 0.00/27 invest 0.00/115 unload 0.00/62 kit",
+  "04:05:32 round 0: 396 goals, 30 s each"
  ]
 }
