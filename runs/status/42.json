@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T04:50",
+ "time": "2026-12-24T04:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 5.9,
+ "load": 4.7,
+ "free": 3.9,
  "lp": true,
  "trade": [
   "04:33:28 all99      1648.78 -> 1648.50 h, 365 s | 390.60 to 858.92 h: 1648.78 -> 1648.78 h, free 411.29, program 406.76, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "04:50:11 all99      1646.03 -> 1646.03 h, 229 s | exchange of 0.5 h: program 41.74 -> 41.60 h; plan 1684.49 h, 38.46 h; 26 s FAIL 1 TypeError: U[k] is not iterable"
  ],
  "plans": [
-  "04:41:41 def30      2.413 -> 2.412 h 18 blocks 760 def40 2.6",
-  "04:42:12 def40      4.588 -> 4.588 h 27 blocks 368",
-  "04:42:59 def50      8.990 -> 8.990 h 31 blocks 544 near 9.2"
+  "04:52:52 all99      1647.036 -> 1645.798 h 1192 blocks 26 | later 1.00/75 invest 0.20/148 unload 0.04/57 stretch 0.01/81 guards 0.00/34 looks 0.00/83 hoist 0.00/77 omit 0.00/75 kitchen 0.00/80 trim 0.00/11 forgo 0.00/14 ",
+  "04:53:43 def60      18.316 -> 18.287 h 65 blocks 114 def70 20.2",
+  "04:53:45 def70      33.803 -> 33.767 h 110 blocks 232"
  ]
 }
