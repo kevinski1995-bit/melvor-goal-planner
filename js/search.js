@@ -359,6 +359,19 @@ class Search extends Planner {
       if (!ok || !(P.score(q) < P.score(p) - 1e-3)) continue; stat.ok++; stat.list.push(`${name(x)} (${gone.join(', ')}) ${((p.T - q.T) / 3600).toFixed(2)} h`); if (process.env.LOG) console.log('without', stat.list[stat.list.length - 1]); p = q; found(p)
     } return { p, stat }
   }
+  /* forgo with a second thought: a long block is taken out, and what fails then either gets what it lacks in another way, if that takes little of the time that was won, or goes as well (Planner.repair asks this.part). Finds what only one of many bonuses is asking for: a skill trained to 99 for its cape, food for a fight that something else can stand in for */
+  omit(p, secs, found = p => this.publish?.(p)) {
+    const P = this, end = Date.now() + secs * 1000, G = P.goal, stat = { tried: 0, ok: 0, from: p.T, list: [] }, seen = new Set(), key = x => x.a + '|' + x.u.slice(0, 2) + '|' + Math.round(x.u[2]), name = x => x.k === 'do' ? x.a + ' > ' + x.u[0] + ' ' + (x.u[0] === 'have' ? P.T.items[x.u[1]] : x.u[1]) : P.T.items[x.i] || (x.k === 'buy' ? P.T.boosts[x.g].id || x.g : x.k), tags = P.tags || { kept: [[0, P.priced()]], far: 0.25, least: 7200 }
+    const own = new Set(G.own || []), asked = x => x.k === 'item' ? G.items.some(z => z[0] === x.i) : x.k === 'buy' ? own.has(x.g) : x.k === 'do' && (x.u[0] === 'goal' || x.u[0] === 'mxp' && G.mxp.some(z => z[0] === x.u[1] && z[1] > x.u[2] - 1) || x.u[0] === 'have' && G.items.some(z => z[0] === x.u[1]) || x.u[0] === 'xp' && G.xp.some(z => z[0] === x.u[1] && z[1] <= x.u[2]))
+    while (Date.now() < end) {
+      let b = -1, t0 = 0; p.genes.forEach((x, k) => { if (x.k !== 'do' || asked(x) || seen.has(key(x))) return; const t = p.snap[k + 1][0] - p.snap[k][0]; if (!(t > Math.max(600, 1e-3 * p.T))) return; const z = t * (0.15 + 0.85 * P.rng.next()); if (z > t0) { b = k; t0 = z } }); if (b < 0) break
+      const x = p.genes[b], q = P.clone(p), gone = [], lost = new Map(), due = P.due; let left = 0.7 * (p.snap[b + 1][0] - p.snap[b][0]), ok = false; seen.add(key(x)); stat.tried++; q.genes.splice(b, 1); P.due = end
+      P.part = (pl, e, st) => { const y = pl.genes[e.k]; if (!y || y.k === 'slots' || e.kind === 'goal' || e.kind === 'bank' || asked(y)) return false; if (e.kind === 'no') { const n = (lost.get(y) || 0) + 1; lost.set(y, n); if (n < 3) return false } else { const c = P.toget(st, e); if (c < 0.5 * left) { left -= c; return false } } gone.push(name(y)); return true }
+      try { ok = P.repair(q, p.T, b, 300, tags) } finally { P.part = null; P.due = due }
+      if (process.env.LOG > 1) console.log('  try', name(x), ((p.snap[b + 1][0] - p.snap[b][0]) / 3600).toFixed(1), 'h:', ok ? ((q.T - p.T) / 3600).toFixed(2) + ' h' : 'no ' + (q.why && q.why.kind), '| gone', gone.slice(0, 6).join(', ')); if (!ok || !(P.score(q) < P.score(p) - 1e-3)) continue
+      stat.ok++; stat.list.push(`${name(x)} (${gone.join(', ')}) ${((p.T - q.T) / 3600).toFixed(2)} h`); if (process.env.LOG) console.log('without', stat.list[stat.list.length - 1].slice(0, 300)); p = q; found(p)
+    } return { p, stat }
+  }
   /* long plans: the changed genes g (from block i on) only as far as gene x: seconds won there against p; -Infinity: they do not play, Infinity: not worth looking at a part, the whole plan tells */
   ahead(p, g, i, x, kept) {
     const n = g.indexOf(x), m = p.genes.indexOf(x), e = p.genes.length; if (n < 0 || m < 0 || e < 150 || m - i > 0.6 * (e - i)) return Infinity; const G = this.goal, q = this.clone(p); q.genes = g.slice(0, n + 1); this.goal = { ...G, xp: [], items: [], gp: 0, mxp: [], buy: [], lost: [] }
