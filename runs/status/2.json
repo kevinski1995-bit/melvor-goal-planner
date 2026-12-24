@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:46",
+ "time": "2026-12-24T01:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 6.3,
- "free": 5.7,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "01:25:08 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
-  "01:25:10 astro99    149.87 -> 149.87 h, 1 s | stored under other rules",
   "01:26:34 all90      966.44 -> 966.44 h, 84 s | 62.61 to 201.46 h: 966.44 -> 966.44 h, free 143.62, program 143.57, 0 of 0 exchanges",
   "01:35:04 all99      1700.03 -> 1695.52 h, 510 s | 0.00 to 1132.83 h: 1700.03 -> 1700.03 h, free 982.78, program 976.10, 0 of 3 exchanges",
   "01:36:55 cook99m    665.44 -> 665.44 h, 110 s | 382.34 to 587.48 h: 665.44 -> 665.44 h, free 183.23, program 180.83, 0 of 7 exchanges",
-  "01:45:22 all99m_over 6324.47 -> 6308.15 h, 507 s | 3885.73 to 4816.10 h: 6324.47 -> 6324.47 h, free 921.04, program 917.60, 0 of 4 exchanges"
+  "01:45:22 all99m_over 6324.47 -> 6308.15 h, 507 s | 3885.73 to 4816.10 h: 6324.47 -> 6324.47 h, free 921.04, program 917.60, 0 of 4 exchanges",
+  "01:50:33 all99      1691.24 -> 1689.38 h, 310 s | 211.32 to 734.07 h: 1691.24 -> 1691.24 h, free 489.81, program 480.00, 0 of 7 exchanges",
+  "01:50:35 craft99m_over 937.81 -> 937.81 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:43:09 fire90     - -> 69.426 h 121 blocks 2171 adopt 69.5 astro30@0.8 69.4 | stretch 0.00/74 later 0.00/0 hoist 0.00/10 looks 0.00/0 coins 0.00/1 guards 0.00/0 trim 0.00/0 forgo 0.00/3 kitchen 0.00/0 invest 0.00/47",
-  "01:43:51 fletch70   20.668 -> 20.668 h 42 blocks 1078 fletch50@0.0 20.7",
-  "01:44:19 fletch80   46.192 -> 46.192 h 45 blocks 1099"
+  "01:44:19 fletch80   46.192 -> 46.192 h 45 blocks 1099",
+  "01:46:50 fletch90   95.046 -> 95.046 h 62 blocks 2415 near 106.5 | anneal 0.00/76 kitchen 0.00/1 guards 0.00/2 trim 0.00/0 later 0.00/3 coins 0.00/0 invest 0.00/46 forgo 0.00/1 looks 0.00/0 hoist 0.00/5",
+  "01:47:15 craft10    0.157 -> 0.157 h 3 blocks 8692"
  ]
 }
