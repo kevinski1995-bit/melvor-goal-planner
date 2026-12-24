@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:48",
+ "time": "2026-12-24T06:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.8,
+ "load": 4.4,
+ "free": 7.5,
  "lp": true,
  "trade": [
-  "06:29:59 item_Gods_Enhancement_Superior 1265.26 -> 1243.80 h, 354 s | 309.57 to 1090.61 h: 1248.80 -> 1243.80 h, free 177.63, program 160.09, 2 of 13 exchanges",
-  "06:32:24 all90      924.20 -> 924.20 h, 144 s | 313.99 to 429.77 h: 924.20 -> 924.20 h, free 115.26, program 115.16, 0 of 0 exchanges",
   "06:35:34 all99      1641.23 -> 1641.23 h, 190 s | 443.34 to 713.64 h: 1641.23 -> 1641.23 h, free 263.08, program 262.96, 0 of 0 exchanges",
   "06:37:49 item_Shield_Of_Ranged_Power 1972.04 -> 1965.31 h, 135 s | 614.36 to 1197.09 h: 1965.31 -> 1965.31 h, free 83.24, program 83.24, 0 of 0 exchanges",
   "06:43:31 all99      1641.23 -> 1641.17 h, 340 s | 0.00 to 418.87 h: 1641.23 -> 1641.23 h, free 403.64, program 401.82, 0 of 7 exchanges",
-  "06:47:17 all90      924.20 -> 924.20 h, 226 s | 421.84 to 578.96 h: 924.20 -> 924.20 h, free 139.64, program 139.36, 0 of 0 exchanges"
+  "06:47:17 all90      924.20 -> 924.20 h, 226 s | 421.84 to 578.96 h: 924.20 -> 924.20 h, free 139.64, program 139.36, 0 of 0 exchanges",
+  "06:48:50 item_Warlock_Amulet 608.04 -> 608.04 h, 93 s | 394.04 to 508.05 h: 608.04 -> 608.04 h, free 5.12, program 5.12, 0 of 0 exchanges",
+  "06:53:41 all80      551.71 -> 551.71 h, 289 s | 127.06 to 359.39 h: 551.71 -> 551.71 h, free 172.57, program 173.23, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:47:29 fire50     3.465 -> 3.465 h 17 blocks 3212 dung_StrongholdOfTheUndead@0.0 3.5",
-  "06:47:55 fire60     7.866 -> 7.866 h 18 blocks 1123",
-  "06:48:33 fire70     17.850 -> 17.850 h 17 blocks 1156 near 18.5"
+  "06:48:33 fire70     17.850 -> 17.850 h 17 blocks 1156 near 18.5",
+  "06:51:01 all99m     6376.615 -> 6376.258 h 2737 blocks 0 | trim 6.10/75 rotate 0.31/79 guards 0.00/81 kitchen 0.00/76 forgo 0.00/71 coins 0.00/75 invest 0.00/105 unload 0.00/87 hoist 0.00/81 later 0.00/77",
+  "06:51:47 fire80     36.174 -> 36.172 h 82 blocks 442 def50@0.0 36.2"
  ]
 }
