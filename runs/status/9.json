@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T11:58",
+ "time": "2026-12-24T12:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 7.8,
+ "load": 4.7,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "10:44:07 all99      1621.19 -> 1620.22 h, 478 s | 147.69 to 884.94 h: 1621.19 -> 1621.19 h, free 666.51, program 659.76, 0 of 7 exchanges",
-  "10:47:11 all90      919.79 -> 919.79 h, 184 s | 498.45 to 620.23 h: 919.79 -> 919.79 h, free 72.66, program 72.56, 0 of 0 exchanges",
   "10:47:27 craft99m_over 898.62 -> 898.62 h, 15 s | 517.20 to 667.56 h: 898.62 -> 898.62 h, free 377.13, program 333.74, 0 of 7 exchanges",
   "10:48:23 all80      551.45 -> 551.45 h, 56 s | 118.81 to 191.47 h: 551.45 -> 551.45 h, free 79.21, program 79.21, 0 of 0 exchanges",
   "11:56:10 all99      1618.75 -> 1618.75 h, 89 s | 176.99 to 476.93 h: 1618.75 -> 1618.75 h, free 302.35, program 302.08, 0 of 0 exchanges",
-  "11:58:07 all90      919.78 -> 919.78 h, 116 s | 270.19 to 453.11 h: 919.78 -> 919.78 h, free 163.33, program 163.07, 0 of 0 exchanges"
+  "11:58:07 all90      919.78 -> 919.78 h, 116 s | 270.19 to 453.11 h: 919.78 -> 919.78 h, free 163.33, program 163.07, 0 of 0 exchanges",
+  "12:00:19 item_Shield_Of_Melee_Power 1624.94 -> 1624.94 h, 131 s | 747.67 to 1202.27 h: 1624.94 -> 1624.94 h, free 145.13, program 145.13, 0 of 0 exchanges",
+  "12:02:33 all80      551.45 -> 551.45 h, 133 s | 43.64 to 388.68 h: 551.45 -> 551.45 h, free 255.20, program 268.44, 0 of 0 exchanges"
  ],
  "plans": [
-  "11:56:24 mast_Raw_Trout99 - -> 35.143 h 12 blocks 8514",
-  "11:57:16 magic99    307.680 -> 307.621 h 109 blocks 1561  307.7 | stretch 0.06/89 invest 0.00/15 omit 0.00/6 unload 0.00/0 forgo 0.00/2 kitchen 0.00/0 hoist 0.00/18 coins 0.00/0 later 0.00/3 trim 0.00/0 guards 0.00/0 loo",
-  "11:58:05 summ99     250.463 -> 250.400 h 210 blocks 73 | invest 0.05/64 trim 0.01/2 later 0.00/8 guards 0.00/0 coins 0.00/0 looks 0.00/0 unload 0.00/0 hoist 0.00/19 omit 0.00/20 kitchen 0.00/1 stretch 0.00/20 forgo 0.00/"
+  "12:00:47 thiev99    196.995 -> 196.768 h 169 blocks 1210 item_Thieving_Skillcape 196.9 | stretch 0.08/73 looks 0.02/1 kitchen 0.00/0 coins 0.00/0 later 0.00/1 forgo 0.00/2 trim 0.00/0 invest 0.00/26 omit 0.00/8 hoist 0.0",
+  "12:03:20 wc99       138.235 -> 138.132 h 52 blocks 3440 near 138.1 | hoist 0.00/15 anneal 0.00/64 unload 0.00/0 kitchen 0.00/0 invest 0.00/45 omit 0.00/5 looks 0.00/0 later 0.00/2 trim 0.00/0 guards 0.00/3 coins 0.00/0 f",
+  "12:03:33 mast_Redwood99 - -> 132.359 h 61 blocks 8381 | omit 0.00/2 looks 0.00/0 later 0.00/1 anneal 0.00/75 guards 0.00/1 invest 0.00/45 hoist 0.00/7 unload 0.00/0 coins 0.00/0 kitchen 0.00/0 trim 0.00/0 forgo 0.00/0"
  ]
 }
