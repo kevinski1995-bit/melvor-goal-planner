@@ -1,20 +1,22 @@
 {
- "time": "2026-12-24T11:50",
+ "time": "2026-12-24T11:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 12.8,
+ "load": 6,
+ "free": 5.9,
  "lp": true,
  "trade": [
   "11:15:53 summ99     250.46 -> 250.46 h, 23 s | 85.80 to 145.80 h: 250.46 -> 250.46 h, free 113.90, program 113.90, 0 of 0 exchanges",
   "11:18:03 all80      551.45 -> 551.45 h, 130 s | 27.24 to 192.56 h: 551.45 -> 551.45 h, free 159.82, program 158.72, 0 of 7 exchanges",
   "11:26:09 all99      1618.76 -> 1618.76 h, 485 s | 0.00 to 855.35 h: 1618.76 -> 1618.76 h, free 792.09, program 776.81, 0 of 2 exchanges",
-  "11:29:19 dung_Impending_Darkness 1627.00 -> 1626.51 h, 189 s | 1071.55 to 1396.76 h: 1626.51 -> 1626.51 h, free 219.39, program 219.34, 0 of 0 exchanges"
+  "11:29:19 dung_Impending_Darkness 1627.00 -> 1626.51 h, 189 s | 1071.55 to 1396.76 h: 1626.51 -> 1626.51 h, free 219.39, program 219.34, 0 of 0 exchanges",
+  "11:50:55 summ99     250.46 -> 250.22 h, 52 s | 70.30 to 130.30 h: 250.46 -> 250.22 h, free 135.84, program 134.65, 5 of 14 exchanges",
+  "11:52:31 all80      551.45 -> 551.45 h, 96 s | 395.06 to 551.45 h: 551.45 -> 551.45 h, free 93.56, program 93.55, 0 of 0 exchanges"
  ],
  "plans": [
-  "11:28:55 own_shop_Extra_Equipment_Set_III - -> 243.090 h 89 blocks 2252 behind item_Elite_Amulet_of_Accuracy 247.4 | anneal 0.15/30 hoist 0.13/18 omit 0.13/21 forgo 0.07/4 looks 0.06/4 invest 0.06/57 later 0.01/0 trim 0.",
-  "11:28:56 own_shop_Master_of_Nature - -> 198.814 h 240 blocks 60 craft80@28.3 301.5 | omit 74.31/16 forgo 13.70/12 trim 13.68/10 later 0.58/6 unload 0.43/11 stretch 0.02/18 looks 0.01/7 coins 0.00/18 kitchen 0.00/4 hoist ",
-  "11:50:01 round 0: 594 goals, 30 s each"
+  "11:53:52 own_agi_CaveMaze - -> 368.318 h 452 blocks 35 | hoist 39.17/15 forgo 26.89/15 omit 12.90/8 stretch 2.37/18 trim 2.24/3 coins 2.22/16 later 0.24/15 looks 0.05/15 unload 0.02/12 invest 0.00/15 kitchen 0.00/2 guard",
+  "11:53:58 agi30      1.972 -> 1.972 h 4 blocks 1616",
+  "11:54:32 dragonaxe  53.660 -> 53.654 h 29 blocks 1377  53.7"
  ]
 }
