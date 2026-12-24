@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:46",
+ "time": "2026-12-24T09:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.6,
+ "load": 4.9,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "09:17:28 all99      1630.29 -> 1630.29 h, 135 s | 197.81 to 588.36 h: 1630.29 -> 1630.29 h, free 362.27, program 361.88, 0 of 0 exchanges",
-  "09:24:09 item_Burning_Madness_Gloves 1819.86 -> 1812.51 h, 400 s | program 35.53 h 480773 columns FAIL 1 TypeError: U[k] is not iterable",
-  "09:26:18 all99      1629.37 -> 1629.37 h, 128 s | 160.73 to 672.96 h: 1629.37 -> 1629.37 h, free 469.56, program 469.20, 0 of 0 exchanges",
   "09:33:56 all90      921.16 -> 920.85 h, 457 s | 120.60 to 690.99 h: 921.16 -> 921.16 h, free 398.23, program 396.24, 0 of 2 exchanges",
   "09:39:38 item_Gods_Enhancement_Superior 1277.25 -> 1277.25 h, 341 s | 87.79 to 924.28 h: 1277.25 -> 1277.25 h, free 308.21, program 291.20, 0 of 7 exchanges",
-  "09:42:00 craft99m   898.80 -> 898.80 h, 27 s | 384.05 to 656.64 h: 898.80 -> 898.80 h, free 508.33, program 464.95, 0 of 7 exchanges"
+  "09:42:00 craft99m   898.80 -> 898.80 h, 27 s | 384.05 to 656.64 h: 898.80 -> 898.80 h, free 508.33, program 464.95, 0 of 7 exchanges",
+  "09:48:24 all99      1627.95 -> 1627.95 h, 384 s | 636.99 to 1132.47 h: 1627.95 -> 1627.95 h, free 416.12, program 396.60, 0 of 7 exchanges",
+  "09:49:32 all90      920.79 -> 920.79 h, 68 s | 123.75 to 302.61 h: 920.79 -> 920.79 h, free 140.42, program 140.58, 0 of 0 exchanges",
+  "09:50:28 dung_StrongholdOfTheGods 683.50 -> 683.50 h, 55 s | 349.24 to 544.34 h: 683.50 -> 683.50 h, free 76.72, program 76.72, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:44:29 item_Dragon_Enhancement_Superior 766.302 -> 763.367 h 317 blocks 0 | looks 1.62/16 stretch 0.63/19 forgo 0.55/25 trim 0.14/5 kitchen 0.00/1 omit 0.00/15 guards 0.00/0 coins 0.00/0 hoist 0.00/26 invest 0.00/16 la",
-  "09:45:11 item_Guardian_Amulet 676.517 -> 676.517 h 565 blocks 11 | kitchen 0.00/15 hoist 0.00/83 unload 0.00/12 guards 0.00/13 looks 0.00/13",
-  "09:45:49 item_Gods_Enhancement_Superior 1277.248 -> 1273.193 h 627 blocks 0 | trim 3.97/15 unload 0.08/14 kitchen 0.00/6 looks 0.00/15 forgo 0.00/15 guards 0.00/6 hoist 0.00/47 later 0.00/16"
+  "09:45:49 item_Gods_Enhancement_Superior 1277.248 -> 1273.193 h 627 blocks 0 | trim 3.97/15 unload 0.08/14 kitchen 0.00/6 looks 0.00/15 forgo 0.00/15 guards 0.00/6 hoist 0.00/47 later 0.00/16",
+  "09:48:26 item_Relentless_Fury_Gloves 1968.515 -> 1962.923 h 679 blocks 0 | forgo 3.80/16 trim 1.49/15 later 0.17/15 stretch 0.14/17 invest 0.00/15 guards 0.00/17 coins 0.00/26 unload 0.00/13",
+  "09:48:40 item_Burning_Madness_Gloves 1805.761 -> 1805.590 h 689 blocks 8 mine90@26.4 1831.7 | trim 0.17/15 kitchen 0.00/15 guards 0.00/27 omit 0.00/17 forgo 0.00/15 later 0.00/15 looks 0.00/19 invest 0.00/33"
  ]
 }
