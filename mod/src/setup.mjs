@@ -9,7 +9,7 @@ export async function setup(ctx) {
   sec.add([
     { type: 'dropdown', name: 'time', label: t('set_time'), default: '120', options: [['30', t('sec', { n: 30 })], ['120', t('min', { n: 2 })], ['300', t('min', { n: 5 })], ['900', t('min', { n: 15 })]].map(([value, display]) => ({ value, display })) },
     { type: 'switch', name: 'on', label: t('set_on'), default: true, onChange: () => setTimeout(() => S.state === 'ready' && calculate(false, true), 0) },
-    { type: 'dropdown', name: 'loot', label: t('set_loot'), default: '30', options: [['0', t('never')], ['10', t('min', { n: 10 })], ['30', t('min', { n: 30 })], ['60', t('min', { n: 60 })], ['120', t('min', { n: 120 })]].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => S.plan && calculate(false), 0) },
+    { type: 'dropdown', name: 'loot', label: t('set_loot'), default: '30', options: [['0', t('never')], ['10', t('min', { n: 10 })], ['30', t('min', { n: 30 })], ['60', t('min', { n: 60 })], ['120', t('min', { n: 120 })]].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => { if (S.plan) { delete S.plan.loot; calculate(false) } }, 0) },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
   ])
 
@@ -57,13 +57,13 @@ export async function setup(ctx) {
     if (fresh) { S.better = 0; S.plan = null; S.done = 0; S.first = 0; S.packs = {}; S.loot = {}; S.gath = {}; S.old = null }      // with a new plan all that is there is stock
     S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return; if (sign(G.gifts(), hunted()) !== gifts) sync(worker)
     const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood, S.minCh), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
-    S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: G.plain(S.goals).map((g) => (g.t === 'pool' ? { ...g, xp: G.poolXP(g) } : g)), most: G.uses(), pools: G.pools(), found: G.found(), state, alt, loot: 60 * +get('loot', '30'), was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on, idle: fresh ? 0 : (Date.now() - (S.better || Date.now())) / 1000 }); S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
+    S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: G.plain(S.goals).map((g) => (g.t === 'pool' ? { ...g, xp: G.poolXP(g) } : g)), most: G.uses(), pools: G.pools(), found: G.found(), state, alt, loot: 60 * +get('loot', '30'), limit: b && +get('loot', '30') > 0 ? p.loot : undefined, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on, idle: fresh ? 0 : (Date.now() - (S.better || Date.now())) / 1000 }); S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
   }
   function receive(m) {
     if (m.type === 'plan') {
       if (!S.first) S.first = m.seconds; const left = S.plan && S.plan.seconds - (S.plan.blocks[S.plan.ptr] ? S.plan.blocks[S.plan.ptr].t : 0); if (!S.plan || !S.better || m.stage !== 'first' && m.seconds < (S.plan.id === m.id ? S.plan.seconds : left) * 0.9995) S.better = Date.now()      // when the last better plan was found
       const same = S.plan && S.plan.id === m.id, cur = S.plan && S.plan.blocks[S.plan.ptr], old = S.plan
-      G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, rough: m.rough, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
+      G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, loot: m.loot, rough: m.rough, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
       S.info = { ...S.info, stage: m.stage, elapsed: m.elapsed, on: 0 }; if (m.stage === 'done') S.state = 'ready'
       const b0 = m.blocks[0]; if (b0) { S.plan.base = G.baseline(b0); if (b0.skill && S.from) S.plan.base.xp = S.from[b0.skill] ?? S.plan.base.xp } advance(false)
       // the block that is running stays: a slightly better plan with another block (below 2 %) waits until it is finished and is then compared again
