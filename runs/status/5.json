@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:58",
+ "time": "2026-12-24T10:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
+ "load": 5.5,
  "free": 5.1,
  "lp": true,
  "trade": [
-  "09:34:34 all80      551.48 -> 551.48 h, 100 s | 154.44 to 227.65 h: 551.48 -> 551.48 h, free 71.60, program 71.25, 0 of 7 exchanges",
   "09:38:50 herb99     84.00 -> 84.00 h, 5 s | 15.14 to 75.14 h: 84.00 -> 84.00 h, free 67.24, program 67.24, 0 of 0 exchanges",
   "09:40:43 all80      551.48 -> 551.48 h, 112 s | 0.00 to 130.42 h: 551.48 -> 551.48 h, free 120.20, program 119.33, 0 of 7 exchanges",
   "09:46:07 all99      1627.95 -> 1627.94 h, 324 s | 586.99 to 884.49 h: 1627.95 -> 1627.95 h, free 278.92, program 275.82, 0 of 7 exchanges",
   "09:50:36 item_Burning_Madness_Ring 1789.03 -> 1579.64 h, 269 s | 679.10 to 1242.00 h: 1789.03 -> 1777.91 h, free 34.58, program 32.74, 11 of 14 exchanges",
-  "09:53:32 all90      920.56 -> 920.54 h, 175 s | 134.39 to 289.83 h: 920.56 -> 920.56 h, free 138.40, program 137.63, 0 of 7 exchanges"
+  "09:53:32 all90      920.56 -> 920.54 h, 175 s | 134.39 to 289.83 h: 920.56 -> 920.56 h, free 138.40, program 137.63, 0 of 7 exchanges",
+  "10:00:05 all99      1626.21 -> 1626.20 h, 392 s | 288.63 to 1077.55 h: 1626.21 -> 1626.21 h, free 635.26, program 632.64, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:46:33 hp70       54.980 -> 54.975 h 139 blocks 82",
-  "09:56:25 all99m     6358.754 -> 6357.754 h 2677 blocks 10 | stretch 10.04/76 rungs 1.00/78 coins 0.00/75 invest 0.00/80 forgo 0.00/51 guards 0.00/95 ladder 0.00/75 hoist 0.00/87 looks 0.00/78 unload 0.00/72 rotate 0.00/4",
-  "09:57:12 all99      1627.950 -> 1626.200 h 1071 blocks 112 | stretch 0.64/158 looks 0.58/76 trim 0.53/10 hoist 0.01/136 invest 0.00/97 kitchen 0.00/66 forgo 0.00/13 guards 0.00/54 unload 0.00/54 omit 0.00/75 later 0.00/7"
+  "10:01:37 range50    10.172 -> 10.172 h 54 blocks 214 all40@0.1 10.2",
+  "10:02:02 range60    17.847 -> 17.847 h 121 blocks 340",
+  "10:03:10 range70    31.693 -> 31.668 h 169 blocks 139"
  ]
 }
