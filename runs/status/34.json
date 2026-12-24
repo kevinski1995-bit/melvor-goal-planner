@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:58",
+ "time": "2026-12-24T01:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 7.9,
+ "load": 5.6,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "00:53:34 summ99m_over 1628.91 -> 1628.91 h, 1 s | stored under other rules",
-  "00:54:57 all99      1722.07 -> 1722.07 h, 83 s | 330.02 to 701.76 h: 1722.07 -> 1722.07 h, free 362.46, program 361.60, 0 of 0 exchanges",
-  "00:54:59 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "00:55:01 magic90    191.65 -> 191.65 h, 2 s | stored under other rules",
-  "00:58:02 all99      1722.07 -> 1722.07 h, 181 s | 366.24 to 816.48 h: 1722.07 -> 1722.07 h, free 438.38, program 437.44, 0 of 0 exchanges",
-  "00:58:04 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
+  "01:00:53 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
+  "01:00:54 mine99m    467.95 -> 467.95 h, 1 s | stored under other rules",
+  "01:00:56 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "01:00:57 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:00:58 dung_Impending_Darkness 3041.41 -> 3041.41 h, 1 s | stored under other rules",
+  "01:00:59 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:54:34 dung_Bandit_Base - -> 2.849 h 37 blocks 858 adopt 2.9 range10@0.0 2.8",
-  "00:54:59 dung_Hall_of_Wizards - -> 4.441 h 89 blocks 246 adopt 4.4",
-  "00:55:10 dung_Volcanic_Cave - -> 19.563 h 103 blocks 227 adopt 19.6"
+  "00:59:22 dung_Air_God_Dungeon - -> 55.214 h 197 blocks 308 adopt 56.8 | stretch 1.35/74 trim 0.15/3 invest 0.07/32 kitchen 0.03/2 forgo 0.00/10 coins 0.00/0 looks 0.00/9 guards 0.00/1 hoist 0.00/6 later 0.00/3",
+  "01:01:24 dung_Water_God_Dungeon - -> 166.890 h 283 blocks 161 adopt 194.4 dung_Earth_God_Dungeon 216.0 | stretch 7.13/42 forgo 6.39/24 trim 2.07/8 coins 0.78/2 hoist 0.32/15 later 0.23/8 looks 0.05/15 invest 0.03/15 guar",
+  "01:02:35 dung_Earth_God_Dungeon 221.742 -> 216.934 h 388 blocks 643 | stretch 3.56/65 trim 0.74/5 later 0.49/19 hoist 0.01/13 looks 0.00/5 forgo 0.00/6 invest 0.00/15 kitchen 0.00/3 guards 0.00/1 coins 0.00/0"
  ]
 }
