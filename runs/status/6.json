@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:13",
+ "time": "2026-12-24T03:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.1,
+ "load": 5.7,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "02:47:50 item_Poison_Virulence_Gloves 3149.54 -> 3149.54 h, 418 s | 718.94 to 1388.85 h: 3149.54 -> 3149.54 h, free 592.57, program 534.47, 0 of 7 exchanges",
   "02:52:35 all90      943.36 -> 943.20 h, 284 s | 0.00 to 607.60 h: 943.36 -> 943.36 h, free 519.60, program 518.34, 0 of 0 exchanges",
   "02:58:08 all99      1671.02 -> 1666.82 h, 332 s | 310.36 to 841.20 h: 1670.77 -> 1670.77 h, free 472.01, program 461.74, 0 of 7 exchanges",
   "03:00:40 item_Shield_Of_Magic_Power 3108.55 -> 3107.41 h, 152 s | 441.99 to 1072.20 h: 3107.41 -> 3107.41 h, free 598.84, program 599.13, 0 of 0 exchanges",
   "03:07:51 all99m_over 6064.47 -> 6061.06 h, 430 s | 3126.71 to 4775.99 h: 6064.47 -> 6064.47 h, free 1623.12, program 1598.40, 0 of 7 exchanges",
-  "03:10:47 all99      1663.01 -> 1663.01 h, 175 s | 162.65 to 469.71 h: 1663.01 -> 1663.01 h, free 324.90, program 324.44, 0 of 0 exchanges"
+  "03:10:47 all99      1663.01 -> 1663.01 h, 175 s | 162.65 to 469.71 h: 1663.01 -> 1663.01 h, free 324.90, program 324.44, 0 of 0 exchanges",
+  "03:16:21 item_Tough_Shell 1916.63 -> 1916.13 h, 334 s | 0.00 to 1157.57 h: 1916.13 -> 1916.13 h, free 372.44, program 352.25, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:08:37 all80      555.038 -> 554.497 h 691 blocks 159 | later 0.39/185 looks 0.12/261 stretch 0.03/80 unload 0.00/113 invest 0.00/78 hoist 0.00/41 trim 0.00/2 guards 0.00/19 kitchen 0.00/9 coins 0.00/0 forgo 0.00/21",
-  "03:09:09 dung_Hall_of_Wizards 4.435 -> 4.435 h 85 blocks 206",
-  "03:10:09 dung_Air_God_Dungeon 54.877 -> 54.821 h 196 blocks 95 dung_Water_God_Dungeon@1.2 55.5"
+  "03:13:17 dung_Water_God_Dungeon 139.697 -> 139.140 h 277 blocks 92 | kitchen 0.20/32 stretch 0.17/20 invest 0.11/15 forgo 0.07/11 trim 0.00/5 hoist 0.00/17 unload 0.00/11 later 0.00/2 coins 0.00/6 guards 0.00/1 looks 0.0",
+  "03:15:35 dung_Earth_God_Dungeon 214.764 -> 214.039 h 378 blocks 69 | stretch 0.43/44 forgo 0.21/8 trim 0.07/1 invest 0.01/17 later 0.00/13 guards 0.00/3 kitchen 0.00/6 looks 0.00/16 unload 0.00/11 hoist 0.00/15 coins 0.0",
+  "03:17:05 all70      269.500 -> 269.492 h 479 blocks 100 | invest 0.01/381 kitchen 0.00/9 trim 0.00/3 stretch 0.00/78 later 0.00/40 unload 0.00/53 guards 0.00/21 hoist 0.00/35 forgo 0.00/16 coins 0.00/37 looks 0.00/136"
  ]
 }
