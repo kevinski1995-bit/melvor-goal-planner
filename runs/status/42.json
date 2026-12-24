@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:05",
+ "time": "2026-12-24T07:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 3.3,
+ "load": 5.5,
+ "free": 4.2,
  "lp": true,
  "trade": [
-  "06:43:42 all99      1641.30 -> 1641.17 h, 484 s | 216.38 to 1000.20 h: 1641.30 -> 1641.30 h, free 693.32, program 671.40, 0 of 5 exchanges",
-  "06:44:11 rune99m    713.88 -> 713.88 h, 29 s | 311.60 to 412.18 h: 713.88 -> 713.88 h, free 118.14, program 118.14, 0 of 0 exchanges",
   "06:50:26 all99      1641.17 -> 1641.12 h, 374 s | 439.10 to 889.31 h: 1641.17 -> 1641.17 h, free 402.00, program 395.11, 0 of 7 exchanges",
   "06:54:38 all90      924.20 -> 923.52 h, 251 s | 701.56 to 867.35 h: 924.20 -> 924.20 h, free 87.38, program 87.38, 0 of 0 exchanges",
   "06:55:21 str99      193.87 -> 193.87 h, 43 s | 23.00 to 83.48 h: 193.87 -> 193.87 h, free 2.60, program 2.58, 0 of 7 exchanges",
-  "06:58:38 all80      551.71 -> 551.71 h, 196 s | 144.25 to 295.67 h: 551.71 -> 551.71 h, free 133.96, program 133.53, 0 of 7 exchanges"
+  "06:58:38 all80      551.71 -> 551.71 h, 196 s | 144.25 to 295.67 h: 551.71 -> 551.71 h, free 133.96, program 133.53, 0 of 7 exchanges",
+  "07:06:37 all99      1640.39 -> 1640.23 h, 478 s | 0.00 to 1132.01 h: 1640.39 -> 1640.39 h, free 1003.46, program 949.61, 0 of 7 exchanges",
+  "07:06:47 wc99m      283.01 -> 283.01 h, 10 s | 181.69 to 255.00 h: 283.01 -> 283.01 h, free 58.05, program 58.05, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:05:05 all40      46.933 -> 46.933 h 200 blocks 342",
-  "07:05:13 agi50      9.750 -> 9.750 h 17 blocks 760",
-  "07:05:24 agi60      17.331 -> 17.331 h 24 blocks 397"
+  "07:08:39 agi80      63.364 -> 63.364 h 48 blocks 785 | kitchen 0.00/0 guards 0.00/1 omit 0.00/1 unload 0.00/0 looks 0.00/0 trim 0.00/0 invest 0.00/76 anneal 0.00/51 later 0.00/0 coins 0.00/0 hoist 0.00/5 forgo 0.00/0",
+  "07:09:12 all99m_over 5993.566 -> 5990.140 h 3059 blocks 0 | rotate 11.09/299 ladder 0.06/156 trim 0.00/77 looks 0.00/75 forgo 0.00/56 coins 0.00/77 hoist 0.00/75",
+  "07:09:37 astro10    0.192 -> 0.192 h 1 blocks 35096"
  ]
 }
