@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:53",
+ "time": "2026-12-24T04:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.9,
+ "load": 5,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "04:33:56 all90      931.32 -> 930.81 h, 192 s | 210.55 to 486.19 h: 931.32 -> 931.32 h, free 209.31, program 206.34, 0 of 7 exchanges",
-  "04:43:26 all99      1647.04 -> 1647.04 h, 286 s | 448.23 to 697.50 h: 1647.04 -> 1647.04 h, free 212.62, program 211.10, 0 of 7 exchanges",
-  "04:43:45 rune99m    730.85 -> 730.85 h, 18 s | 443.18 to 627.26 h: 730.85 -> 730.85 h, free 176.29, program 176.11, 0 of 0 exchanges",
   "04:47:36 all90      928.83 -> 928.80 h, 230 s | 0.00 to 267.53 h: 928.83 -> 928.83 h, free 231.01, program 228.88, 0 of 7 exchanges",
   "04:49:13 all99      1646.03 -> 1646.03 h, 96 s | 28.81 to 483.32 h: 1646.03 -> 1646.03 h, free 423.73, program 423.60, 0 of 0 exchanges",
-  "04:49:21 str99      194.20 -> 194.20 h, 8 s | 35.62 to 95.62 h: 194.20 -> 194.20 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "04:49:21 str99      194.20 -> 194.20 h, 8 s | 35.62 to 95.62 h: 194.20 -> 194.20 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "04:56:08 all99      1646.03 -> 1645.77 h, 406 s | 380.75 to 762.85 h: 1646.03 -> 1646.03 h, free 351.00, program 349.33, 0 of 7 exchanges",
+  "04:57:26 all90      927.72 -> 927.72 h, 78 s | 18.15 to 180.72 h: 927.72 -> 927.72 h, free 186.69, program 186.26, 0 of 0 exchanges",
+  "04:58:09 wc99m      283.14 -> 283.14 h, 42 s | 11.67 to 159.65 h: 283.14 -> 283.14 h, free 167.96, program 167.16, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:44:08 magic40    3.806 -> 3.806 h 41 blocks 409",
-  "04:44:29 magic50    9.819 -> 9.819 h 39 blocks 244",
-  "04:44:58 magic60    18.682 -> 18.682 h 25 blocks 316"
+  "04:55:33 magic70    37.465 -> 37.465 h 31 blocks 151",
+  "04:56:19 all99      1647.036 -> 1645.770 h 1195 blocks 58 | invest 1.00/165 stretch 0.13/80 trim 0.13/14 unload 0.00/53 looks 0.00/76 omit 0.00/75 guards 0.00/38 later 0.00/93 forgo 0.00/11 coins 0.00/76 hoist 0.00/75 ki",
+  "04:58:08 magic80    83.470 -> 83.464 h 37 blocks 2326 near 86.3 | anneal 0.01/92 trim 0.00/0 guards 0.00/0 unload 0.00/0 kitchen 0.00/0 hoist 0.00/7 forgo 0.00/0 coins 0.00/0 invest 0.00/27 looks 0.00/0 later 0.00/1 omit"
  ]
 }
