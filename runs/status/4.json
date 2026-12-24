@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:49",
+ "time": "2026-12-24T07:54",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.3,
+ "load": 5.7,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "07:35:52 all90      922.86 -> 922.66 h, 180 s | 314.25 to 560.20 h: 922.86 -> 922.86 h, free 214.24, program 215.77, 0 of 0 exchanges",
   "07:36:09 agi90      125.09 -> 125.09 h, 16 s | 10.69 to 70.69 h: 125.09 -> 125.09 h, free 2.64, program 2.64, 0 of 0 exchanges",
   "07:38:34 all80      551.66 -> 551.66 h, 145 s | 0.00 to 240.69 h: 551.66 -> 551.66 h, free 227.46, program 225.84, 0 of 7 exchanges",
   "07:41:19 all99      1635.70 -> 1635.57 h, 164 s | 203.57 to 643.89 h: 1635.70 -> 1635.70 h, free 415.35, program 415.11, 0 of 0 exchanges",
   "07:41:42 cook99     182.45 -> 182.45 h, 23 s | 117.63 to 177.63 h: 182.45 -> 182.45 h, free 60.98, program 60.97, 0 of 0 exchanges",
-  "07:45:33 all90      922.52 -> 922.52 h, 230 s | 0.00 to 286.61 h: 922.52 -> 922.52 h, free 245.77, program 244.56, 0 of 7 exchanges"
+  "07:45:33 all90      922.52 -> 922.52 h, 230 s | 0.00 to 286.61 h: 922.52 -> 922.52 h, free 245.77, program 244.56, 0 of 7 exchanges",
+  "07:53:02 all99      1635.57 -> 1635.14 h, 449 s | 787.84 to 1185.77 h: 1635.57 -> 1635.57 h, free 306.50, program 282.96, 0 of 4 exchanges"
  ],
  "plans": [
-  "07:45:43 rune99m_over 710.200 -> 709.731 h 179 blocks 49 rune99m@21.3 723.0 | omit 0.34/7 later 0.07/10 shift 0.03/16 trim 0.01/1 stretch 0.01/21 forgo 0.00/2 guards 0.00/0 looks 0.00/14 kitchen 0.00/0 spread 0.00/15 run",
-  "07:46:25 herb99m_over 1107.343 -> 1106.911 h 108 blocks 71 | shift 0.37/15 omit 0.03/1 later 0.02/1 ladder 0.01/15 stretch 0.00/37 trim 0.00/1 coins 0.00/1 rungs 0.00/16 spread 0.00/24 forgo 0.00/1 guards 0.00/0 hoist 0.",
-  "07:48:01 agi99m_over 923.354 -> 922.274 h 253 blocks 96 | stretch 1.07/33 later 0.01/8 looks 0.00/13 shift 0.00/9 unload 0.00/11 coins 0.00/0 invest 0.00/16 kitchen 0.00/1 hoist 0.00/17 rotate 0.00/16 spread 0.00/0 ladde"
+  "07:50:37 astro99m_over 502.195 -> 502.183 h 93 blocks 2770 craft30@0.1 503.2 | shift 0.01/41 rotate 0.00/0 omit 0.00/1 rungs 0.00/15 unload 0.00/0 ladder 0.00/15 guards 0.00/0 later 0.00/1 forgo 0.00/0 coins 0.00/0 annea",
+  "07:53:09 all99      1635.697 -> 1635.138 h 1199 blocks 158 | trim 0.35/70 later 0.12/152 stretch 0.09/239 looks 0.00/82 invest 0.00/176 kitchen 0.00/46 forgo 0.00/17 hoist 0.00/30",
+  "07:53:52 summ99m_over 1529.253 -> 1528.341 h 474 blocks 74 | looks 0.58/19 later 0.15/16 kitchen 0.12/15 trim 0.06/17 forgo 0.00/8 guards 0.00/4 stretch 0.00/17 omit 0.00/15 rotate 0.00/16 coins 0.00/0 unload 0.00/6"
  ]
 }
