@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:10",
+ "time": "2026-12-24T08:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 4.4,
+ "load": 5,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "07:55:26 all80      551.61 -> 551.61 h, 80 s | 231.19 to 306.44 h: 551.61 -> 551.61 h, free 58.61, program 58.60, 0 of 0 exchanges",
-  "08:00:47 all99      1635.23 -> 1630.32 h, 321 s | 790.16 to 1311.06 h: 1635.23 -> 1635.23 h, free 346.02, program 315.84, 0 of 7 exchanges",
-  "08:01:10 wc99m_over 273.40 -> 273.40 h, 23 s | 182.78 to 242.78 h: 273.40 -> 273.40 h, free 67.95, program 67.55, 0 of 7 exchanges",
   "08:03:06 all90      921.82 -> 921.82 h, 115 s | 381.38 to 556.20 h: 921.82 -> 921.82 h, free 144.24, program 145.96, 0 of 0 exchanges",
   "08:08:06 all99      1630.32 -> 1630.32 h, 299 s | 46.93 to 354.06 h: 1630.32 -> 1630.32 h, free 286.84, program 284.00, 0 of 7 exchanges",
-  "08:08:36 cook90     107.99 -> 107.99 h, 29 s | 2.85 to 62.85 h: 107.99 -> 107.99 h, free 62.93, program 62.61, 0 of 7 exchanges"
+  "08:08:36 cook90     107.99 -> 107.99 h, 29 s | 2.85 to 62.85 h: 107.99 -> 107.99 h, free 62.93, program 62.61, 0 of 7 exchanges",
+  "08:10:51 all99      1630.30 -> 1630.30 h, 135 s | 396.53 to 670.09 h: 1630.30 -> 1630.30 h, free 234.03, program 233.90, 0 of 0 exchanges",
+  "08:13:00 all90      921.79 -> 921.79 h, 128 s | 0.00 to 198.14 h: 921.79 -> 921.79 h, free 210.51, program 209.48, 0 of 7 exchanges",
+  "08:14:25 dung_Fire_God_Dungeon 235.31 -> 235.31 h, 85 s | 81.72 to 144.71 h: 235.31 -> 235.31 h, free 62.45, program 62.46, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:00:50 fire90     69.421 -> 69.420 h 119 blocks 2405 | stretch 0.00/91 hoist 0.00/8 omit 0.00/4 guards 0.00/0 trim 0.00/0 unload 0.00/0 kitchen 0.00/0 coins 0.00/0 later 0.00/0 invest 0.00/31 looks 0.00/0 forgo 0.00/1",
-  "08:01:25 fletch10   0.308 -> 0.308 h 4 blocks 12212 near 0.3",
-  "08:10:35 all80      551.608 -> 551.554 h 671 blocks 266 | stretch 0.03/156 later 0.02/286 trim 0.00/5 invest 0.00/76 coins 0.00/0 unload 0.00/106 kitchen 0.00/11 guards 0.00/11 forgo 0.00/19 looks 0.00/64 omit 0.00/76"
+  "08:12:53 fletch80   46.116 -> 46.116 h 49 blocks 1764 near 60.8",
+  "08:15:08 fletch90   95.036 -> 95.036 h 63 blocks 1255 | anneal 0.00/61 unload 0.00/0 invest 0.00/51 later 0.00/5 looks 0.00/0 forgo 0.00/0 trim 0.00/0 coins 0.00/0 omit 0.00/16 kitchen 0.00/0 guards 0.00/1 hoist 0.00/0",
+  "08:15:20 all99      1630.322 -> 1630.295 h 1207 blocks 158 | stretch 0.02/144 later 0.00/75 kitchen 0.00/50 trim 0.00/89 hoist 0.00/157 invest 0.00/169 looks 0.00/77 unload 0.00/55"
  ]
 }
