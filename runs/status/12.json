@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:43",
+ "time": "2026-12-24T06:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 5,
+ "load": 4.6,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "06:31:59 all99      1641.53 -> 1641.30 h, 399 s | 399.81 to 744.69 h: 1641.53 -> 1641.53 h, free 304.73, program 302.53, 0 of 7 exchanges",
-  "06:32:21 hp80       106.67 -> 106.67 h, 21 s | 16.22 to 76.22 h: 106.67 -> 106.67 h, free 2.20, program 2.20, 0 of 0 exchanges",
-  "06:34:47 all99      1641.30 -> 1641.30 h, 145 s | 481.18 to 762.66 h: 1641.30 -> 1641.30 h, free 252.18, program 251.97, 0 of 0 exchanges",
   "06:36:52 all90      924.20 -> 924.20 h, 124 s | 383.92 to 533.52 h: 924.20 -> 924.20 h, free 138.39, program 138.46, 0 of 0 exchanges",
   "06:40:22 item_Spiked_Shell_Gloves 1497.81 -> 1497.77 h, 209 s | exchange of 2.2 h: program 317.96 -> 317.09 h; plan 1531.82 h, 34.05 h; 19 s FAIL 1 TypeError: U[k] is not iterable",
-  "06:41:40 all80      551.71 -> 551.71 h, 78 s | 106.49 to 282.81 h: 551.71 -> 551.71 h, free 145.90, program 145.76, 0 of 0 exchanges"
+  "06:41:40 all80      551.71 -> 551.71 h, 78 s | 106.49 to 282.81 h: 551.71 -> 551.71 h, free 145.90, program 145.76, 0 of 0 exchanges",
+  "06:45:34 all99      1641.17 -> 1641.13 h, 233 s | 33.04 to 406.62 h: 1641.17 -> 1641.17 h, free 324.81, program 323.49, 0 of 7 exchanges",
+  "06:46:05 summ90     129.98 -> 129.98 h, 30 s | 55.85 to 115.85 h: 129.98 -> 129.98 h, free 73.11, program 72.92, 0 of 0 exchanges",
+  "06:48:14 all90      923.92 -> 923.91 h, 129 s | 413.70 to 537.66 h: 923.92 -> 923.92 h, free 112.49, program 114.50, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:40:43 smith99    168.945 -> 168.938 h 136 blocks 3068 | stretch 0.01/83 forgo 0.00/2 trim 0.00/0 hoist 0.00/10 later 0.00/3 kitchen 0.00/0 guards 0.00/0 looks 0.00/0 unload 0.00/0 invest 0.00/31 coins 0.00/0 omit 0.00",
-  "06:42:47 all99      1641.305 -> 1641.130 h 1192 blocks 55 | trim 0.16/18 stretch 0.01/80 hoist 0.00/75 coins 0.00/275 unload 0.00/109 kitchen 0.00/25 later 0.00/75 looks 0.00/153",
-  "06:43:21 cook99     182.467 -> 182.456 h 116 blocks 2534 near 263.3 | stretch 0.01/87 later 0.00/3 guards 0.00/0 coins 0.00/0 looks 0.00/0 hoist 0.00/6 omit 0.00/8 forgo 0.00/2 invest 0.00/30 kitchen 0.00/2 trim 0.00/0 u"
+  "06:45:05 fire99     133.730 -> 133.712 h 114 blocks 976 | stretch 0.02/92 hoist 0.00/7 kitchen 0.00/0 later 0.00/1 invest 0.00/31 forgo 0.00/3 unload 0.00/0 coins 0.00/1 guards 0.00/0 looks 0.00/0 trim 0.00/0 omit 0.00/4",
+  "06:45:58 fletch99   178.088 -> 178.039 h 110 blocks 5411 dung_Bandit_Base@0.0 178.1 | stretch 0.05/110 hoist 0.00/1 guards 0.00/2 coins 0.00/0 trim 0.00/0 kitchen 0.00/0 unload 0.00/0 omit 0.00/5 forgo 0.00/1 invest 0.00",
+  "06:48:16 craft99    105.539 -> 105.539 h 109 blocks 1573 | omit 0.00/7 invest 0.00/46 later 0.00/1 trim 0.00/0 forgo 0.00/1 hoist 0.00/7 stretch 0.00/75 unload 0.00/0 looks 0.00/1 coins 0.00/0 guards 0.00/0 kitchen 0.00/"
  ]
 }
