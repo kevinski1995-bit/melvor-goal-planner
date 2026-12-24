@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:14",
+ "time": "2026-12-24T03:19",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 2.3,
+ "load": 4.6,
+ "free": 4.2,
  "lp": true,
  "trade": [
-  "02:44:01 all99m_over 6074.62 -> 6074.36 h, 433 s | 2638.02 to 3503.52 h: 6074.36 -> 6074.36 h, free 686.99, program 684.33, 0 of 7 exchanges",
   "02:48:47 item_Gods_Enhancement_3_Augmented 1544.23 -> 1544.23 h, 286 s | 59.02 to 367.30 h: 1544.23 -> 1544.23 h, free 193.87, program 192.03, 0 of 7 exchanges",
   "02:54:13 all90      945.28 -> 944.98 h, 325 s | 337.96 to 545.21 h: 945.28 -> 945.28 h, free 179.55, program 176.56, 0 of 7 exchanges",
   "02:59:24 all99      1670.99 -> 1665.92 h, 311 s | 103.33 to 818.46 h: 1670.99 -> 1670.99 h, free 678.50, program 676.89, 0 of 0 exchanges",
   "03:04:56 item_Poison_Virulence_Ring 1934.18 -> 1919.28 h, 331 s | 838.00 to 1412.31 h: 1933.48 -> 1919.28 h, free 16.55, program 16.18, 2 of 14 exchanges",
-  "03:08:01 all99      1662.41 -> 1662.39 h, 184 s | 311.73 to 759.03 h: 1662.41 -> 1662.41 h, free 417.19, program 416.61, 0 of 0 exchanges"
+  "03:08:01 all99      1662.41 -> 1662.39 h, 184 s | 311.73 to 759.03 h: 1662.41 -> 1662.41 h, free 417.19, program 416.61, 0 of 0 exchanges",
+  "03:16:14 all99m_over 6061.06 -> 6057.97 h, 492 s | exchange of 4.3 h: program 2957.04 -> 2952.47 h; plan 6161.77 h, 100.75 h; 71 s"
  ],
  "plans": [
-  "03:09:45 fish30     1.722 -> 1.722 h 10 blocks 4968",
-  "03:13:30 all70      269.506 -> 269.499 h 480 blocks 396 | stretch 0.01/241 guards 0.00/6 invest 0.00/230 later 0.00/9 kitchen 0.00/15 unload 0.00/108 hoist 0.00/30 coins 0.00/33 forgo 0.00/6 looks 0.00/124 trim 0.00/9",
-  "03:13:57 fish40     3.280 -> 3.280 h 16 blocks 2682"
+  "03:15:08 fish70     14.636 -> 14.636 h 24 blocks 1178",
+  "03:15:48 fish80     25.919 -> 25.919 h 25 blocks 3179 near 26.1",
+  "03:19:21 all99m     6417.101 -> 6415.986 h 2775 blocks 0 | trim 10.73/79 looks 0.26/78 spread 0.15/77 rungs 0.02/76 unload 0.02/75 shift 0.00/83 later 0.00/75 coins 0.00/75 forgo 0.00/45 kitchen 0.00/77 hoist 0.00/70"
  ]
 }
