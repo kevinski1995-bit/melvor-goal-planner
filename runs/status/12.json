@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T04:23",
+ "time": "2026-12-24T04:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.4,
+ "load": 5.6,
+ "free": 4.1,
  "lp": true,
  "trade": [
   "04:10:10 all80      553.15 -> 553.15 h, 100 s | 147.35 to 268.88 h: 553.15 -> 553.15 h, free 104.68, program 104.69, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "04:21:14 astro99m   510.12 -> 510.12 h, 23 s | 73.12 to 339.00 h: 510.12 -> 510.12 h, free 282.47, program 282.47, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:15:35 magic80    83.473 -> 83.473 h 37 blocks 762 | later 0.00/2 looks 0.00/0 hoist 0.00/3 unload 0.00/0 invest 0.00/81 forgo 0.00/0 trim 0.00/0 anneal 0.00/45 kitchen 0.00/0 guards 0.00/0 omit 0.00/1 coins 0.00/0",
-  "04:18:09 magic90    191.508 -> 191.508 h 64 blocks 1194 near 221.1 | anneal 0.00/46 trim 0.00/0 omit 0.00/3 invest 0.00/64 guards 0.00/0 coins 0.00/0 later 0.00/2 forgo 0.00/1 looks 0.00/0 hoist 0.00/19 kitchen 0.00/0 un",
-  "04:18:33 fish10     0.293 -> 0.293 h 5 blocks 16740"
+  "04:26:44 fish50     5.887 -> 5.887 h 18 blocks 4305 fish30@0.2 5.9",
+  "04:27:22 fish70     14.634 -> 14.634 h 24 blocks 3824 near 15.7",
+  "04:27:50 fish80     25.919 -> 25.919 h 25 blocks 2056"
  ]
 }
