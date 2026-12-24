@@ -1,0 +1,12 @@
+0 2026-12-24T14:35:54 machine 11
+goal r14 1000000 GP | seeds 15
+goal r74 1 Onion_Seed + 100000 GP | seeds 31
+r14 1 mod | 5:6.06 10:6.06 15:6.06 20:6.06 30:6.06 | 8 
+r14 1 al4 | 5:6.07 10:6.07 15:6.06 20:6.06 30:6.06 | 8 | anneal 21s 0.1, tidy 0s 0.0, sooner 1s 0.0, line 2s 0.0, omit 0s 0.0
+r14 1 sl6 | 5:6.06 10:6.06 15:6.05 20:6.05 30:6.05 | 10 | anneal 19s 0.0, line 2s 0.1, tidy 0s 0.0, cross 1s 0.1, adopt 2s 0.0, press 0s 0.0
+r14 1 slo6 | 5:6.06 10:6.06 15:6.06 20:6.06 30:6.06 | 8 | line 2s 0.0, anneal 18s 0.0, press 0s 0.0, relay 0s 0.0, adopt 2s 0.0, forgo 0s 0.0, omit 0s 0.0
+r74 1 mod | 5:0.84 10:0.84 15:0.84 20:0.84 30:0.84 | 5 
+r74 1 al4 | 5:0.84 10:0.84 15:0.84 20:0.84 30:0.84 | 5 | line 2s 0.0, anneal 19s 0.0, sooner 2s 0.0, omit 0s 0.0, cut 0s 0.0, relay 0s 0.0, heat 3s 0.0
+r74 1 sl6 | 5:0.84 10:0.84 15:0.84 20:0.84 30:0.84 | 6 | anneal 15s 0.0, relay 0s 0.0, heat 3s 0.0, adopt 4s 0.0, line 2s 0.0, tidy 0s 0.0, press 0s 0.0
+r74 1 slo6 | 5:0.84 10:0.84 15:0.84 20:0.84 30:0.84 | 6 | anneal 16s 0.0, omit 0s 0.0, hoist 0s 0.0, line 1s 0.0, cut 0s 0.0, heat 6s 0.0
+done
