@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:38",
+ "time": "2026-12-24T04:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 4.2,
+ "load": 5.1,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "04:18:01 all99      1649.38 -> 1649.38 h, 96 s | 20.71 to 459.40 h: 1649.38 -> 1649.38 h, free 440.85, program 440.36, 0 of 0 exchanges",
-  "04:19:29 all90      931.76 -> 931.72 h, 87 s | 115.11 to 266.07 h: 931.76 -> 931.76 h, free 120.29, program 122.01, 0 of 0 exchanges",
-  "04:22:20 item_Gods_Enhancement_3_Augmented 984.28 -> 912.93 h, 171 s | 40.22 to 266.65 h: 917.82 -> 912.93 h, free 113.63, program 112.53, 3 of 11 exchanges",
   "04:23:55 all80      553.15 -> 552.99 h, 95 s | 88.44 to 249.82 h: 553.15 -> 553.15 h, free 121.47, program 121.17, 0 of 0 exchanges",
   "04:30:52 all99      1648.78 -> 1648.78 h, 416 s | 360.81 to 766.80 h: 1648.78 -> 1648.78 h, free 381.66, program 379.74, 0 of 7 exchanges",
-  "04:36:47 item_Shield_Of_Magic_Power 2078.56 -> 2078.56 h, 354 s | 12.61 to 1182.69 h: 2078.56 -> 2078.56 h, free 352.72, program 330.86, 0 of 7 exchanges"
+  "04:36:47 item_Shield_Of_Magic_Power 2078.56 -> 2078.56 h, 354 s | 12.61 to 1182.69 h: 2078.56 -> 2078.56 h, free 352.72, program 330.86, 0 of 7 exchanges",
+  "04:39:19 all90      930.55 -> 930.55 h, 64 s | 71.93 to 227.63 h: 930.55 -> 930.55 h, free 139.19, program 138.96, 0 of 0 exchanges",
+  "04:40:40 all99      1647.04 -> 1647.04 h, 81 s | 0.00 to 401.79 h: 1647.04 -> 1647.04 h, free 365.01, program 365.41, 0 of 0 exchanges",
+  "04:41:34 item_Ancient_Platelegs_T_G 414.75 -> 414.75 h, 53 s | 21.89 to 221.92 h: 414.75 -> 414.75 h, free 4.97, program 4.83, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:36:16 dung_Infernal_Stronghold 147.092 -> 117.512 h 190 blocks 73 behind hp70 125.0 | looks 2.89/20 coins 2.32/13 stretch 2.11/36 invest 0.11/15 trim 0.05/0 forgo 0.00/9 kitchen 0.00/4 unload 0.00/14 later 0.00/0 hois",
-  "04:36:38 dung_Into_the_Mist 737.778 -> 737.257 h 573 blocks 22 dung_StrongholdOfTheGods 819.7 | kitchen 0.15/17 forgo 0.08/15 stretch 0.01/19 hoist 0.00/10 coins 0.00/0 later 0.00/15 guards 0.00/14 invest 0.00/16 looks 0",
-  "04:37:03 dung_StrongholdOfTheUndead 8.195 -> 8.195 h 50 blocks 153"
+  "04:38:14 round 0: 396 goals, 30 s each",
+  "04:42:16 dung_StrongholdOfDragons 309.599 -> 308.956 h 300 blocks 65 behind dung_Infernal_Stronghold 315.5 | forgo 0.24/10 trim 0.18/4 stretch 0.04/21 unload 0.02/11 kitchen 0.00/3 omit 0.00/15 coins 0.00/15 later 0.00/1",
+  "04:42:36 dung_StrongholdOfTheGods 861.941 -> 855.449 h 581 blocks 20 item_Gods_Enhancement_2_Augmented 860.2 | looks 3.17/18 trim 0.99/33 stretch 0.56/19 invest 0.00/16 coins 0.00/2 later 0.00/16 kitchen 0.00/11 hoist 0."
  ]
 }
