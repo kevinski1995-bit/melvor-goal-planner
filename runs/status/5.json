@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:33",
+ "time": "2026-12-24T06:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.1,
+ "load": 5.3,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "06:17:33 all99      1642.25 -> 1641.98 h, 463 s | 401.50 to 1155.10 h: 1642.25 -> 1642.25 h, free 639.54, program 615.52, 0 of 4 exchanges",
-  "06:19:02 herb99m    1852.63 -> 1852.09 h, 88 s | 0.00 to 495.01 h: 1852.09 -> 1852.09 h, free 482.46, program 484.74, 0 of 0 exchanges",
   "06:20:29 all99      1641.53 -> 1641.53 h, 87 s | 0.00 to 355.88 h: 1641.53 -> 1641.53 h, free 334.36, program 334.78, 0 of 0 exchanges",
   "06:28:08 all90      924.46 -> 924.20 h, 458 s | 177.18 to 732.24 h: 924.46 -> 924.46 h, free 329.96, program 326.53, 0 of 7 exchanges",
   "06:30:41 item_Cursed_Hands 1252.09 -> 1252.09 h, 152 s | 645.86 to 1023.87 h: 1252.09 -> 1252.09 h, free 24.08, program 24.07, 0 of 0 exchanges",
-  "06:32:14 all80      551.71 -> 551.71 h, 92 s | 6.80 to 142.54 h: 551.71 -> 551.71 h, free 126.91, program 126.37, 0 of 7 exchanges"
+  "06:32:14 all80      551.71 -> 551.71 h, 92 s | 6.80 to 142.54 h: 551.71 -> 551.71 h, free 126.91, program 126.37, 0 of 7 exchanges",
+  "06:34:13 all99      1641.30 -> 1641.30 h, 119 s | 574.68 to 788.01 h: 1641.30 -> 1641.30 h, free 202.24, program 202.12, 0 of 0 exchanges",
+  "06:37:41 item_Poison_Essence 1172.55 -> 1171.28 h, 208 s | 276.56 to 513.35 h: 1171.89 -> 1171.28 h, free 134.35, program 133.47, 3 of 14 exchanges"
  ],
  "plans": [
-  "06:29:27 summ99     253.887 -> 253.887 h 229 blocks 453 behind dung_Air_God_Dungeon 288.2 | invest 0.00/15 omit 0.00/42 looks 0.00/0 later 0.00/3 unload 0.00/0 coins 0.00/0 kitchen 0.00/5 trim 0.00/0 guards 0.00/0 hoist ",
-  "06:30:47 magic99    314.718 -> 312.537 h 115 blocks 496 mine40@1.7 314.8 | omit 1.09/29 stretch 0.37/57 forgo 0.24/3 invest 0.22/30 trim 0.16/0 hoist 0.10/14 guards 0.00/0 later 0.00/2 coins 0.00/0 looks 0.00/0 unload 0.",
-  "06:32:01 fish99     76.344 -> 76.344 h 40 blocks 2971 | trim 0.00/0 coins 0.00/0 guards 0.00/0 anneal 0.00/42 invest 0.00/76 looks 0.00/0 hoist 0.00/10 omit 0.00/6 kitchen 0.00/0 forgo 0.00/1 unload 0.00/0 later 0.00/0"
+  "06:32:01 fish99     76.344 -> 76.344 h 40 blocks 2971 | trim 0.00/0 coins 0.00/0 guards 0.00/0 anneal 0.00/42 invest 0.00/76 looks 0.00/0 hoist 0.00/10 omit 0.00/6 kitchen 0.00/0 forgo 0.00/1 unload 0.00/0 later 0.00/0",
+  "06:35:25 thiev99    200.892 -> 200.478 h 143 blocks 432 behind dung_Air_God_Dungeon 210.0 | stretch 0.36/60 looks 0.03/1 forgo 0.02/3 unload 0.00/32 omit 0.00/6 hoist 0.00/8 guards 0.00/8 coins 0.00/0 trim 0.00/0 later 0",
+  "06:38:02 wc99       138.235 -> 138.235 h 50 blocks 1729 all70@1.0 138.2 | unload 0.00/0 invest 0.00/74 trim 0.00/0 guards 0.00/1 coins 0.00/0 omit 0.00/3 later 0.00/1 forgo 0.00/1 looks 0.00/0 kitchen 0.00/0 hoist 0.00/1"
  ]
 }
