@@ -1,14 +1,18 @@
 {
- "time": "2026-12-24T11:25",
+ "time": "2026-12-24T11:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.8,
+ "load": 4.9,
+ "free": 8.4,
  "lp": true,
  "trade": [
-  "11:17:10 cook99m    663.49 -> 663.49 h, 71 s | 256.12 to 368.59 h: 663.49 -> 663.49 h, free 113.10, program 113.00, 0 of 0 exchanges",
-  "11:20:16 all90      919.79 -> 919.79 h, 185 s | 351.74 to 528.84 h: 919.79 -> 919.79 h, free 167.52, program 168.89, 0 of 0 exchanges"
+  "11:20:16 all90      919.79 -> 919.79 h, 185 s | 351.74 to 528.84 h: 919.79 -> 919.79 h, free 167.52, program 168.89, 0 of 0 exchanges",
+  "11:26:33 all99      1618.76 -> 1618.76 h, 376 s | 622.27 to 909.76 h: 1618.76 -> 1618.76 h, free 274.47, program 269.63, 0 of 7 exchanges",
+  "11:27:09 item_Ancient_Platebody_T_G 161.61 -> 161.61 h, 35 s | 89.25 to 149.25 h: 161.61 -> 161.61 h, free 40.99, program 40.99, 0 of 0 exchanges",
+  "11:28:36 all99      1618.76 -> 1618.76 h, 86 s | 0.00 to 297.91 h: 1618.76 -> 1618.76 h, free 290.83, program 292.58, 0 of 0 exchanges",
+  "11:30:35 all90      919.79 -> 919.79 h, 119 s | 320.74 to 487.46 h: 919.79 -> 919.79 h, free 156.52, program 158.11, 0 of 0 exchanges",
+  "11:30:57 item_Tormented_Ring 287.60 -> 287.60 h, 21 s | 207.01 to 276.21 h: 287.60 -> 287.60 h, free 2.00, program 2.00, 0 of 0 exchanges"
  ],
  "plans": [
   "11:15:58 round 0: 17 goals, 300 s each"
