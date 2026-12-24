@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:41",
+ "time": "2026-12-24T10:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 4.8,
+ "load": 4.8,
+ "free": 6,
  "lp": true,
  "trade": [
-  "10:17:57 all80      551.47 -> 551.46 h, 102 s | 8.23 to 111.02 h: 551.47 -> 551.47 h, free 95.52, program 95.13, 0 of 7 exchanges",
-  "10:22:05 all99      1622.37 -> 1622.37 h, 247 s | 163.06 to 539.75 h: 1622.37 -> 1622.37 h, free 361.79, program 359.53, 0 of 7 exchanges",
-  "10:26:45 item_Gods_Enhancement_2_Augmented 707.44 -> 707.44 h, 280 s | 84.49 to 530.11 h: 707.44 -> 707.44 h, free 137.57, program 136.43, 0 of 7 exchanges",
-  "10:29:14 all90      919.85 -> 919.85 h, 148 s | 349.51 to 477.51 h: 919.85 -> 919.85 h, free 118.67, program 121.65, 0 of 0 exchanges",
   "10:33:29 all99      1621.59 -> 1621.19 h, 255 s | 161.34 to 417.63 h: 1621.59 -> 1621.59 h, free 253.49, program 252.00, 0 of 7 exchanges",
-  "10:38:07 item_Ring_Of_Power 1935.34 -> 1935.34 h, 277 s | 66.58 to 539.39 h: 1935.34 -> 1935.34 h, free 103.36, program 102.34, 0 of 7 exchanges"
+  "10:38:07 item_Ring_Of_Power 1935.34 -> 1935.34 h, 277 s | 66.58 to 539.39 h: 1935.34 -> 1935.34 h, free 103.36, program 102.34, 0 of 7 exchanges",
+  "10:41:51 all99      1620.22 -> 1620.22 h, 224 s | 673.23 to 912.23 h: 1620.22 -> 1620.22 h, free 227.47, program 227.12, 0 of 0 exchanges",
+  "10:43:42 all90      919.79 -> 919.79 h, 110 s | 125.96 to 257.33 h: 919.79 -> 919.79 h, free 118.07, program 118.06, 0 of 0 exchanges",
+  "10:44:05 item_Tormented_Ring 287.60 -> 287.60 h, 22 s | 155.24 to 215.24 h: 287.60 -> 287.60 h, free 61.99, program 62.08, 0 of 0 exchanges",
+  "10:45:37 all80      551.45 -> 551.45 h, 91 s | 39.59 to 172.38 h: 551.45 -> 551.45 h, free 122.75, program 121.85, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:40:09 att10      0.255 -> 0.255 h 11 blocks 2025",
-  "10:40:49 att20      0.867 -> 0.867 h 18 blocks 957 att10@0.1 0.9",
-  "10:41:24 att40      4.277 -> 4.277 h 27 blocks 344"
+  "10:43:32 att50      8.778 -> 8.778 h 52 blocks 219",
+  "10:44:24 att60      16.838 -> 16.838 h 52 blocks 155 mine50@0.4 16.9",
+  "10:45:00 att70      30.230 -> 30.230 h 89 blocks 128"
  ]
 }
