@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:31",
+ "time": "2026-12-24T03:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 3.7,
+ "load": 7,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "03:05:38 all90      941.22 -> 941.22 h, 267 s | 718.57 to 895.05 h: 941.22 -> 941.22 h, free 92.44, program 92.48, 0 of 0 exchanges",
   "03:12:49 item_Gods_Enhancement_Superior 1826.46 -> 1823.55 h, 430 s | 0.00 to 1023.62 h: 1823.55 -> 1823.55 h, free 403.23, program 400.75, 0 of 7 exchanges",
   "03:14:46 all60      142.15 -> 142.15 h, 116 s | 31.31 to 91.31 h: 142.15 -> 142.15 h, free 47.16, program 46.99, 0 of 7 exchanges",
   "03:17:45 all99m_over 6061.06 -> 6057.97 h, 178 s | 3240.25 to 4107.45 h: 6061.02 -> 6061.02 h, free 866.75, program 864.35, 0 of 0 exchanges",
   "03:23:20 item_Shield_Of_Ranged_Power 3241.99 -> 3234.23 h, 334 s | 690.59 to 1316.64 h: 3241.89 -> 3234.23 h, free 572.75, program 540.31, 1 of 9 exchanges",
-  "03:26:11 all90      938.95 -> 938.95 h, 170 s | 0.00 to 239.26 h: 938.95 -> 938.95 h, free 215.02, program 213.80, 0 of 7 exchanges"
+  "03:26:11 all90      938.95 -> 938.95 h, 170 s | 0.00 to 239.26 h: 938.95 -> 938.95 h, free 215.02, program 213.80, 0 of 7 exchanges",
+  "03:33:59 all99      1660.78 -> 1656.85 h, 468 s | 220.16 to 1054.28 h: 1660.78 -> 1660.78 h, free 733.31, program 729.14, 0 of 5 exchanges"
  ],
  "plans": [
-  "03:23:32 rune30     0.893 -> 0.893 h 10 blocks 14253 mine20@0.3 0.9",
   "03:23:57 rune40     1.985 -> 1.985 h 15 blocks 8470",
-  "03:24:36 rune50     4.594 -> 4.594 h 26 blocks 8209 near 4.8"
+  "03:24:36 rune50     4.594 -> 4.594 h 26 blocks 8209 near 4.8",
+  "03:35:57 all50      70.556 -> 70.504 h 316 blocks 80 | later 0.02/27 unload 0.00/264 stretch 0.00/81 forgo 0.00/11 kitchen 0.00/4 coins 0.00/40 invest 0.00/227 guards 0.00/15 trim 0.00/1 looks 0.00/108 hoist 0.00/32"
  ]
 }
