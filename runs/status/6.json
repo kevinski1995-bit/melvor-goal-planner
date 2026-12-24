@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:58",
+ "time": "2026-12-24T10:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6,
+ "load": 5.4,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "09:36:19 item_Shield_Of_Magic_Power 1950.12 -> 1949.35 h, 205 s | 1373.80 to 1818.14 h: 1949.35 -> 1949.35 h, free 89.70, program 89.57, 0 of 0 exchanges",
-  "09:38:23 all90      920.86 -> 920.79 h, 123 s | 328.67 to 451.20 h: 920.86 -> 920.86 h, free 124.62, program 124.35, 0 of 0 exchanges",
-  "09:46:20 all90      920.79 -> 920.79 h, 182 s | 144.08 to 386.50 h: 920.79 -> 920.79 h, free 218.51, program 218.25, 0 of 0 exchanges",
   "09:49:11 all99      1626.91 -> 1626.21 h, 171 s | 568.10 to 771.34 h: 1626.91 -> 1626.91 h, free 202.25, program 202.14, 0 of 0 exchanges",
   "09:49:42 item_Ancient_Platelegs_T_G 162.23 -> 162.23 h, 30 s | 84.93 to 144.93 h: 162.23 -> 162.23 h, free 40.28, program 40.28, 0 of 0 exchanges",
-  "09:56:54 all99      1626.21 -> 1626.20 h, 432 s | 426.74 to 765.89 h: 1626.21 -> 1626.21 h, free 312.49, program 310.85, 0 of 7 exchanges"
+  "09:56:54 all99      1626.21 -> 1626.20 h, 432 s | 426.74 to 765.89 h: 1626.21 -> 1626.21 h, free 312.49, program 310.85, 0 of 7 exchanges",
+  "09:59:27 all90      920.58 -> 920.58 h, 153 s | 294.52 to 555.68 h: 920.58 -> 920.58 h, free 223.37, program 224.86, 0 of 0 exchanges",
+  "10:00:25 item_Gods_Enhancement_3_Augmented 828.35 -> 828.35 h, 57 s | 291.52 to 515.08 h: 828.35 -> 828.35 h, free 79.91, program 79.81, 0 of 0 exchanges",
+  "10:01:47 all80      551.47 -> 551.47 h, 81 s | 27.99 to 159.22 h: 551.47 -> 551.47 h, free 130.48, program 129.03, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:47:45 fletch60   9.456 -> 9.456 h 46 blocks 622",
-  "09:48:29 fletch70   20.657 -> 20.657 h 43 blocks 793 fire10@0.0 20.7",
-  "09:48:59 fletch80   46.116 -> 46.116 h 49 blocks 651"
+  "10:02:39 fletch90   95.036 -> 95.036 h 63 blocks 1679 | coins 0.00/0 omit 0.00/9 hoist 0.00/4 forgo 0.00/1 invest 0.00/45 later 0.00/3 unload 0.00/0 looks 0.00/0 guards 0.00/3 trim 0.00/0 kitchen 0.00/0 anneal 0.00/69",
+  "10:02:55 all90      920.596 -> 920.583 h 904 blocks 213 | stretch 0.01/175 invest 0.00/154 looks 0.00/154 omit 0.00/75 kitchen 0.00/22 forgo 0.00/12 coins 0.00/0 hoist 0.00/99 later 0.00/39 guards 0.00/20 trim 0.00/6 unl",
+  "10:03:08 craft40    2.033 -> 2.033 h 15 blocks 2300 near 2.0"
  ]
 }
