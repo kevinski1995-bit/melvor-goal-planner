@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:14",
+ "time": "2026-12-24T05:19",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6,
+ "load": 4.6,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "05:03:24 all90      927.72 -> 927.56 h, 491 s | 65.26 to 601.35 h: 927.72 -> 927.72 h, free 434.76, program 433.11, 0 of 2 exchanges",
   "05:06:33 all99      1645.64 -> 1645.37 h, 188 s | 201.14 to 705.60 h: 1645.64 -> 1645.64 h, free 502.14, program 501.95, 0 of 0 exchanges",
   "05:09:19 dung_Impending_Darkness 1997.20 -> 1997.20 h, 166 s | 235.26 to 507.01 h: 1997.20 -> 1997.20 h, free 55.34, program 55.81, 0 of 0 exchanges",
   "05:11:31 all99      1644.39 -> 1644.39 h, 132 s | 62.77 to 570.79 h: 1644.39 -> 1644.39 h, free 449.88, program 449.63, 0 of 0 exchanges",
   "05:12:52 all90      926.21 -> 926.21 h, 80 s | 66.26 to 189.13 h: 926.21 -> 926.21 h, free 138.59, program 138.49, 0 of 0 exchanges",
-  "05:13:14 fish99m_over 433.89 -> 433.89 h, 21 s | 127.22 to 416.93 h: 433.89 -> 433.89 h, free 292.23, program 292.23, 0 of 0 exchanges"
+  "05:13:14 fish99m_over 433.89 -> 433.89 h, 21 s | 127.22 to 416.93 h: 433.89 -> 433.89 h, free 292.23, program 292.23, 0 of 0 exchanges",
+  "05:15:05 all80      552.33 -> 552.33 h, 110 s | 200.28 to 292.02 h: 552.33 -> 552.33 h, free 74.29, program 74.27, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:04:41 smith90    114.256 -> 114.255 h 79 blocks 857 | anneal 0.00/76 unload 0.00/0 looks 0.00/0 guards 0.00/3 kitchen 0.00/0 later 0.00/1 trim 0.00/0 forgo 0.00/2 invest 0.00/40 omit 0.00/12 hoist 0.00/2 coins 0.00/0",
-  "05:13:38 all80      552.409 -> 552.326 h 658 blocks 342 | stretch 0.04/204 looks 0.02/205 trim 0.01/5 invest 0.01/150 forgo 0.00/11 unload 0.00/55 later 0.00/26 hoist 0.00/56 coins 0.00/0 kitchen 0.00/14 omit 0.00/75 gua",
-  "05:14:02 cook10     0.541 -> 0.541 h 6 blocks 1729"
+  "05:16:57 cook70     23.708 -> 23.708 h 46 blocks 198",
+  "05:17:30 cook80     55.201 -> 55.201 h 60 blocks 291",
+  "05:19:05 all99      1645.368 -> 1644.390 h 1209 blocks 76 | later 0.98/75 stretch 0.00/158 unload 0.00/60 guards 0.00/62 trim 0.00/19 forgo 0.00/19 omit 0.00/75 kitchen 0.00/97 looks 0.00/76 coins 0.00/3 invest 0.00/91 h"
  ]
 }
