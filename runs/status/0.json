@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:59",
+ "time": "2026-12-24T03:04",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 3.3,
+ "load": 5.7,
+ "free": 4.1,
  "lp": true,
  "trade": [
-  "02:34:38 all99m_over 6076.84 -> 6074.62 h, 622 s | 3894.42 to 5611.15 h: 6076.46 -> 6076.46 h, free 1458.17, program 1360.48, 0 of 5 exchanges",
-  "02:41:15 all99      1678.77 -> 1678.73 h, 396 s | 453.34 to 963.63 h: 1678.77 -> 1678.77 h, free 458.16, program 452.14, 0 of 7 exchanges",
   "02:41:18 agi90      125.14 -> 125.14 h, 2 s | 16.90 to 76.90 h: 125.14 -> 125.14 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "02:43:39 all99      1678.73 -> 1678.73 h, 141 s | 456.40 to 800.89 h: 1678.73 -> 1678.73 h, free 306.56, program 306.30, 0 of 0 exchanges",
   "02:50:12 all80      555.04 -> 555.04 h, 392 s | 31.44 to 411.42 h: 555.04 -> 555.04 h, free 295.21, program 292.55, 0 of 7 exchanges",
-  "02:50:45 cook99     182.90 -> 182.90 h, 32 s | 107.32 to 167.32 h: 182.90 -> 182.90 h, free 74.10, program 74.10, 0 of 0 exchanges"
+  "02:50:45 cook99     182.90 -> 182.90 h, 32 s | 107.32 to 167.32 h: 182.90 -> 182.90 h, free 74.10, program 74.10, 0 of 0 exchanges",
+  "02:59:35 all99m_over 6074.37 -> 6070.81 h, 530 s | 3500.79 to 4964.86 h: 6074.36 -> 6074.36 h, free 1439.07, program 1067.89, 0 of 5 exchanges",
+  "03:02:53 all70      269.51 -> 269.51 h, 197 s | 44.47 to 104.47 h: 269.51 -> 269.51 h, free 54.07, program 53.40, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:47:54 str40      4.117 -> 4.117 h 40 blocks 373",
-  "02:48:44 str50      8.264 -> 8.256 h 74 blocks 444 near 9.3",
-  "02:58:18 all99m_over 6074.624 -> 6070.806 h 2920 blocks 10 | rotate 2.37/77 shift 1.88/84 trim 1.66/81 rungs 0.25/76 stretch 0.02/85 guards 0.00/94 coins 0.00/77 looks 0.00/78 hoist 0.00/77 unload 0.00/75 invest 0.00/6"
+  "03:03:08 all99      1678.733 -> 1665.063 h 1251 blocks 60 | later 6.73/77 unload 5.87/73 trim 1.01/41 stretch 0.05/77 forgo 0.00/24 hoist 0.00/78 coins 0.00/76 looks 0.00/93 guards 0.00/45 invest 0.00/78 kitchen 0.00/149",
+  "03:03:15 def20      0.983 -> 0.983 h 11 blocks 2397 near 1.1",
+  "03:03:35 def30      2.413 -> 2.413 h 18 blocks 486"
  ]
 }
