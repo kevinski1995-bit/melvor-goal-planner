@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T15:23",
- "stage": "check",
+ "time": "2026-12-24T15:28",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.9,
- "free": 14.5,
+ "jobs": 2,
+ "load": 7.9,
+ "free": 8.6,
  "lp": true,
  "trade": [
   "13:14:41 all99      1618.11 -> 1618.04 h, 318 s | 137.09 to 544.04 h: 1618.11 -> 1618.11 h, free 372.81, program 371.11, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "14:59:44 all99      1617.87 -> 1617.87 h, 138 s | 200.28 to 489.09 h: 1617.87 -> 1617.87 h, free 288.22, program 287.59, 0 of 0 exchanges"
  ],
  "plans": [
-  "15:01:52 item_Undead_Essence 1105.836 -> 1105.290 h 576 blocks 17 | stretch 0.55/17 coins 0.00/0 kitchen 0.00/12 forgo 0.00/16 guards 0.00/8 omit 0.00/15 invest 0.00/17 later 0.00/16 looks 0.00/18 hoist 0.00/17",
-  "15:01:57 item_Gods_Enhancement_1_Augmented 693.648 -> 691.914 h 340 blocks 32 | trim 1.37/5 stretch 0.26/16 later 0.11/14 looks 0.00/15 kitchen 0.00/1 hoist 0.00/20 guards 0.00/0 unload 0.00/18 forgo 0.00/16 omit 0.00/15",
-  "15:02:40 item_Adamant_Gloves 11.449 -> 11.405 h 37 blocks 751  11.4"
+  "15:02:40 item_Adamant_Gloves 11.449 -> 11.405 h 37 blocks 751  11.4",
+  "15:27:11 round 0: 594 goals, 30 s each",
+  "15:28:05 item_Adamant_Helmet 5.993 -> 5.978 h 60 blocks 255 item_Adamant_Platebody 6.0"
  ]
 }
