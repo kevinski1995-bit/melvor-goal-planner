@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:34",
+ "time": "2026-12-24T07:39",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 5.6,
+ "load": 4.2,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "07:19:10 all90      922.87 -> 922.87 h, 230 s | 340.68 to 597.12 h: 922.87 -> 922.87 h, free 208.03, program 208.29, 0 of 0 exchanges",
   "07:23:46 all99      1636.18 -> 1636.18 h, 275 s | 331.38 to 769.31 h: 1636.18 -> 1636.18 h, free 417.76, program 417.25, 0 of 0 exchanges",
   "07:24:08 fletch90   95.04 -> 95.04 h, 21 s | 18.76 to 78.76 h: 95.04 -> 95.04 h, free 63.73, program 64.17, 0 of 0 exchanges",
   "07:27:08 all99      1636.18 -> 1635.83 h, 179 s | 136.52 to 620.68 h: 1636.18 -> 1636.18 h, free 433.78, program 433.14, 0 of 0 exchanges",
   "07:31:13 all90      922.86 -> 922.86 h, 244 s | 150.45 to 409.68 h: 922.86 -> 922.86 h, free 232.10, program 230.51, 0 of 7 exchanges",
-  "07:31:45 item_Ancient_Platebody_T_G 186.07 -> 186.07 h, 31 s | 91.76 to 151.76 h: 186.07 -> 186.07 h, free 18.99, program 18.99, 0 of 0 exchanges"
+  "07:31:45 item_Ancient_Platebody_T_G 186.07 -> 186.07 h, 31 s | 91.76 to 151.76 h: 186.07 -> 186.07 h, free 18.99, program 18.99, 0 of 0 exchanges",
+  "07:35:24 all80      551.66 -> 551.66 h, 218 s | 465.22 to 545.27 h: 551.66 -> 551.66 h, free 48.39, program 48.38, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:27:09 thiev40    4.865 -> 4.865 h 25 blocks 344",
-  "07:27:49 thiev60    16.979 -> 16.979 h 43 blocks 1170 near 17.1",
-  "07:33:32 all90      923.210 -> 922.857 h 912 blocks 85 chain 1424.7 -> 1424.7 | invest 0.35/238 later 0.00/75 stretch 0.00/82 hoist 0.00/79 guards 0.00/12 coins 0.00/0 looks 0.00/76 unload 0.00/127 omit 0.00/75 kitchen 0"
+  "07:35:08 thiev80    54.452 -> 54.452 h 143 blocks 266",
+  "07:37:43 thiev90    106.136 -> 105.609 h 269 blocks 802 near 117.9 | stretch 0.53/59 guards 0.00/6 hoist 0.00/13 omit 0.00/9 trim 0.00/0 forgo 0.00/1 coins 0.00/0 looks 0.00/0 unload 0.00/11 invest 0.00/35 kitchen 0.00/0",
+  "07:38:06 wc10       0.092 -> 0.092 h 3 blocks 15570"
  ]
 }
