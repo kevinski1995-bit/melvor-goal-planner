@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:57",
+ "time": "2026-12-24T07:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.7,
+ "load": 5.1,
+ "free": 6,
  "lp": true,
  "trade": [
-  "06:40:56 all80      551.71 -> 551.71 h, 299 s | 118.35 to 434.77 h: 551.71 -> 551.71 h, free 229.11, program 228.70, 0 of 0 exchanges",
   "06:49:09 all99      1641.17 -> 1641.15 h, 492 s | 0.00 to 1102.82 h: 1641.17 -> 1641.17 h, free 953.67, program 936.59, 0 of 7 exchanges",
   "06:51:39 item_Stinging_Essence 1174.44 -> 1174.44 h, 149 s | 463.12 to 624.40 h: 1174.44 -> 1174.44 h, free 11.13, program 11.13, 0 of 0 exchanges",
   "06:52:33 all90      924.20 -> 924.20 h, 54 s | 135.94 to 247.39 h: 924.20 -> 924.20 h, free 104.40, program 105.61, 0 of 0 exchanges",
   "06:55:11 all99      1641.14 -> 1640.39 h, 158 s | 135.75 to 460.51 h: 1641.14 -> 1641.14 h, free 333.55, program 332.92, 0 of 0 exchanges",
-  "06:55:28 mine99m_over 456.28 -> 456.28 h, 16 s | 251.11 to 311.11 h: 456.28 -> 456.28 h, free 77.65, program 77.22, 0 of 7 exchanges"
+  "06:55:28 mine99m_over 456.28 -> 456.28 h, 16 s | 251.11 to 311.11 h: 456.28 -> 456.28 h, free 77.65, program 77.22, 0 of 7 exchanges",
+  "07:00:14 all99      1640.39 -> 1640.27 h, 286 s | 623.95 to 902.87 h: 1640.39 -> 1640.39 h, free 257.15, program 253.29, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:51:14 all99m     6376.615 -> 6375.917 h 2737 blocks 11 | later 10.02/154 trim 0.20/75 stretch 0.14/76 kitchen 0.00/78 omit 0.00/76 unload 0.00/75 invest 0.00/79 rungs 0.00/82 coins 0.00/75 spread 0.00/40",
-  "06:54:19 item_Tough_Shell 1226.085 -> 1223.080 h 618 blocks 13 fire99@14.0 1234.9 | trim 1.75/9 looks 0.92/15 unload 0.30/11 kitchen 0.03/6 stretch 0.00/16 invest 0.00/16 hoist 0.00/19 later 0.00/16 coins 0.00/0 omit 0.0",
-  "06:54:59 item_Worm_Spike 1232.189 -> 1230.952 h 584 blocks 26 | stretch 0.60/19 trim 0.58/8 later 0.05/16 hoist 0.00/18 forgo 0.00/15 guards 0.00/4 omit 0.00/17 invest 0.00/15 unload 0.00/13 kitchen 0.00/19"
+  "07:01:24 item_Warlock_Amulet 608.042 -> 603.286 h 546 blocks 21 def70@0.0 607.5 | stretch 2.98/20 trim 1.06/16 unload 0.18/12 kitchen 0.00/13 hoist 0.00/16 invest 0.00/20 later 0.00/15 coins 0.00/19 guards 0.00/7",
+  "07:02:06 thiev50    9.813 -> 9.814 h 32 blocks 1239 agi70@0.2 9.8",
+  "07:02:30 wc20       0.318 -> 0.318 h 6 blocks 13438"
  ]
 }
