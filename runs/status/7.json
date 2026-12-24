@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:42",
+ "time": "2026-12-24T03:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 2.4,
+ "load": 5.5,
+ "free": 6.9,
  "lp": true,
  "trade": [
-  "03:28:50 all99      1660.26 -> 1657.50 h, 104 s | 60.60 to 320.95 h: 1660.26 -> 1660.26 h, free 234.72, program 234.58, 0 of 0 exchanges",
-  "03:31:08 all60      142.04 -> 142.04 h, 137 s | 35.34 to 95.34 h: 142.04 -> 142.04 h, free 44.05, program 43.58, 0 of 7 exchanges",
   "03:32:07 summ99     346.37 -> 345.84 h, 58 s | 195.63 to 280.98 h: 346.37 -> 345.84 h, free 145.66, program 140.49, 2 of 14 exchanges",
   "03:33:41 all99      1657.50 -> 1657.50 h, 93 s | 0.00 to 524.16 h: 1657.50 -> 1657.50 h, free 468.80, program 469.10, 0 of 0 exchanges",
   "03:37:41 all90      938.84 -> 938.84 h, 239 s | 141.72 to 423.12 h: 938.84 -> 938.84 h, free 252.73, program 251.60, 0 of 7 exchanges",
-  "03:37:43 agi90      125.13 -> 125.13 h, 1 s | 71.74 to 125.13 h: 125.13 -> 125.13 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "03:37:43 agi90      125.13 -> 125.13 h, 1 s | 71.74 to 125.13 h: 125.13 -> 125.13 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "03:46:42 all99m_over 6041.11 -> 6039.80 h, 527 s | phases 1152.71 1986.86 2804.10 3484.65 4008.59 4634.98 5143.33 free 3173.57",
+  "03:47:21 item_Dragon_Enhancement_Superior 1931.72 -> 1904.56 h, 38 s | 947.24 to 1429.47 h: 1904.56 -> 1904.56 h, free 245.33, program 245.33, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:39:07 dung_Miolite_Caves 9.640 -> 9.640 h 63 blocks 131",
-  "03:40:56 dung_Earth_God_Dungeon 214.039 -> 214.029 h 376 blocks 121 dung_Fire_God_Dungeon 252.4 | stretch 0.01/37 trim 0.00/1 unload 0.00/13 later 0.00/7 looks 0.00/14 guards 0.00/2 kitchen 0.00/7 coins 0.00/2 invest 0.0",
-  "03:41:26 dung_Fire_God_Dungeon 255.237 -> 241.567 h 487 blocks 52 | omit 7.34/31 stretch 5.04/16 forgo 1.17/7 trim 0.09/1 kitchen 0.04/5 later 0.01/5 hoist 0.00/14 looks 0.00/15 invest 0.00/24 guards 0.00/2 coins 0.00/0 "
+  "03:44:34 dung_Infernal_Stronghold 147.095 -> 147.095 h 246 blocks 158 | later 0.00/0 omit 0.00/21 forgo 0.00/8 kitchen 0.00/8 invest 0.00/15 coins 0.00/0 trim 0.00/9 stretch 0.00/23 looks 0.00/15 guards 0.00/4 unload 0.0",
+  "03:44:37 dung_StrongholdOfTheUndead 8.195 -> 8.195 h 50 blocks 213",
+  "03:46:43 dung_StrongholdOfMagic 27.159 -> 27.159 h 114 blocks 27 fish10@0.2 27.2"
  ]
 }
