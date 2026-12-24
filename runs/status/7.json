@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:57",
+ "time": "2026-12-24T01:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.7,
+ "load": 5.1,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "00:40:07 all99m_over 6014.00 -> 6013.69 h, 437 s | 2369.69 to 3422.56 h: 6013.69 -> 6013.69 h, free 842.88, program 817.98, 0 of 7 exchanges",
-  "00:42:07 range90    123.65 -> 123.65 h, 119 s | 5.54 to 65.54 h: 123.65 -> 123.65 h, free 15.81, program 15.47, 0 of 7 exchanges",
-  "00:45:30 all90      936.91 -> 936.91 h, 203 s | 257.13 to 399.95 h: 936.91 -> 936.91 h, free 138.06, program 137.77, 0 of 0 exchanges",
-  "00:52:53 all99m_over 6009.99 -> 6009.99 h, 1 s | stored under other rules",
-  "00:52:55 range90    123.56 -> 123.56 h, 1 s | stored under other rules",
-  "00:52:56 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
+  "00:52:56 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
+  "00:57:56 all99      1722.07 -> 1722.07 h, 299 s | 109.20 to 511.99 h: 1722.07 -> 1722.07 h, free 366.31, program 361.39, 0 of 7 exchanges",
+  "00:57:58 smith99m   803.05 -> 803.05 h, 1 s | stored under other rules",
+  "00:58:00 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:00:19 all99      1722.07 -> 1722.07 h, 139 s | 188.47 to 559.83 h: 1722.07 -> 1722.07 h, free 349.75, program 349.46, 0 of 0 exchanges",
+  "01:00:21 thiev99m   557.92 -> 557.92 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:54:45 dung_Dragons_Den - -> 10.740 h 114 blocks 367 adopt 10.8",
-  "00:55:24 dung_Earth_God_Dungeon 221.742 -> 217.112 h 381 blocks 0 | forgo 4.09/22 hoist 0.45/19 later 0.07/30 stretch 0.01/18 invest 0.01/30 trim 0.00/3 guards 0.00/6 kitchen 0.00/3 coins 0.00/0 looks 0.00/5",
-  "00:55:43 dung_Miolite_Caves - -> 9.685 h 69 blocks 110 adopt 9.8"
+  "01:00:20 dung_Fire_God_Dungeon - -> 264.952 h 500 blocks 107 adopt 267.6 fish60@9.2 274.3 | forgo 1.09/26 later 0.57/17 stretch 0.48/21 looks 0.36/17 trim 0.13/2 hoist 0.00/16 guards 0.00/8 coins 0.00/1 invest 0.00/16 ki",
+  "01:00:58 dung_Infernal_Stronghold - -> 148.148 h 248 blocks 61 adopt 148.4 fish40@3.3 154.9 | forgo 0.26/15 hoist 0.02/16 stretch 0.00/16 trim 0.00/7 kitchen 0.00/10 guards 0.00/3 invest 0.00/15 later 0.00/10 coins 0.00/",
+  "01:01:42 dung_StrongholdOfTheUndead - -> 8.304 h 50 blocks 185 adopt 8.3"
  ]
 }
