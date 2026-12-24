@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:53",
+ "time": "2026-12-24T06:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.1,
- "free": 2.6,
+ "load": 4.4,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "06:33:47 all99      1641.30 -> 1641.25 h, 290 s | 644.24 to 915.89 h: 1641.29 -> 1641.29 h, free 244.69, program 243.41, 0 of 7 exchanges",
   "06:34:48 all90      924.20 -> 924.20 h, 61 s | 61.58 to 188.48 h: 924.20 -> 924.20 h, free 138.96, program 138.88, 0 of 0 exchanges",
   "06:35:05 cook90     108.00 -> 108.00 h, 16 s | 18.69 to 78.69 h: 108.00 -> 108.00 h, free 86.71, program 86.71, 0 of 0 exchanges",
   "06:39:03 all80      551.71 -> 551.68 h, 237 s | 291.66 to 551.71 h: 551.71 -> 551.68 h, free 128.78, program 127.06, 1 of 13 exchanges",
   "06:46:51 all99      1641.17 -> 1641.17 h, 467 s | 431.01 to 920.53 h: 1641.17 -> 1641.17 h, free 430.50, program 417.47, 0 of 7 exchanges",
-  "06:49:26 dung_Fire_God_Dungeon 235.74 -> 235.74 h, 154 s | 59.55 to 119.55 h: 235.74 -> 235.74 h, free 60.43, program 60.35, 0 of 0 exchanges"
+  "06:49:26 dung_Fire_God_Dungeon 235.74 -> 235.74 h, 154 s | 59.55 to 119.55 h: 235.74 -> 235.74 h, free 60.43, program 60.35, 0 of 0 exchanges",
+  "06:55:25 all90      923.94 -> 923.52 h, 359 s | 303.72 to 829.07 h: 923.94 -> 923.94 h, free 344.15, program 343.61, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:51:47 dung_Dragons_Den 10.558 -> 10.558 h 111 blocks 189",
-  "06:52:21 dung_Miolite_Caves 9.629 -> 9.629 h 62 blocks 106",
-  "06:53:18 dung_Fire_God_Dungeon 235.743 -> 235.315 h 483 blocks 67 | stretch 0.43/31 trim 0.00/1 looks 0.00/15 coins 0.00/0 forgo 0.00/5 invest 0.00/17 omit 0.00/15 hoist 0.00/14 unload 0.00/25 later 0.00/5 guards 0.00/5 "
+  "06:55:11 dung_Infernal_Stronghold 116.179 -> 115.920 h 187 blocks 55 all70@1.4 116.2 | looks 0.13/2 unload 0.08/23 kitchen 0.02/5 trim 0.00/0 forgo 0.00/18 guards 0.00/0 omit 0.00/32 later 0.00/0 hoist 0.00/11 coins 0.00",
+  "06:57:35 dung_Into_the_Mist 675.667 -> 667.673 h 320 blocks 14 | stretch 7.99/41 forgo 0.01/15 hoist 0.00/17 trim 0.00/0 later 0.00/2 looks 0.00/12 kitchen 0.00/0 guards 0.00/0 unload 0.00/16 coins 0.00/0 invest 0.00/16 ",
+  "06:58:08 dung_StrongholdOfTheUndead 8.189 -> 8.189 h 51 blocks 140"
  ]
 }
