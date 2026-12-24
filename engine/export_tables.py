@@ -120,6 +120,7 @@ for g in G_:
         p=SHOP[b['pid']]; z=[]
         for u in p.get('unlockRequirements',[])+p.get('purchaseRequirements',[]):
             if u['type']=='SkillLevel': z.append([0,SI[u['skillID']],X(u['level'])])
+            elif u['type']=='DungeonCompletion' and 'skillInterval' in p['contains'].get('modifiers',{}): z.append([2,I('cleared:'+u['dungeonID']),u['count']])
             elif u['type']!='ShopPurchase' or 'shop:'+u['purchaseID'] not in GI: d['ok']=0
         pr=gprice(g)
         if pr is None: d['ok']=0
