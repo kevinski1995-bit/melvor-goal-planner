@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:56",
+ "time": "2026-12-24T07:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 5.2,
+ "load": 5.4,
+ "free": 4.2,
  "lp": true,
  "trade": [
-  "06:37:19 herb99     84.00 -> 84.00 h, 10 s | 6.80 to 66.80 h: 84.00 -> 84.00 h, free 76.85, program 76.85, 0 of 0 exchanges",
   "06:39:05 all80      551.71 -> 551.71 h, 105 s | 0.00 to 272.41 h: 551.71 -> 551.71 h, free 244.82, program 258.41, 0 of 0 exchanges",
   "06:41:51 all99      1641.30 -> 1641.17 h, 166 s | 327.89 to 836.85 h: 1641.30 -> 1641.30 h, free 453.59, program 453.33, 0 of 0 exchanges",
   "06:49:21 item_Burning_Madness_Ring 1717.04 -> 1717.04 h, 449 s | 0.00 to 1103.00 h: 1717.04 -> 1717.04 h, free 382.08, program 355.69, 0 of 7 exchanges",
   "06:52:18 all90      924.20 -> 923.52 h, 176 s | 0.00 to 278.35 h: 924.20 -> 924.20 h, free 241.60, program 238.41, 0 of 7 exchanges",
-  "06:54:25 all99      1640.39 -> 1640.39 h, 127 s | 368.65 to 592.93 h: 1640.39 -> 1640.39 h, free 192.40, program 192.05, 0 of 0 exchanges"
+  "06:54:25 all99      1640.39 -> 1640.39 h, 127 s | 368.65 to 592.93 h: 1640.39 -> 1640.39 h, free 192.40, program 192.05, 0 of 0 exchanges",
+  "06:56:19 item_Guardian_Amulet 658.58 -> 658.58 h, 114 s | 68.14 to 245.50 h: 658.58 -> 658.58 h, free 71.28, program 72.08, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:54:53 all70      269.222 -> 269.206 h 486 blocks 165 | invest 0.02/311 forgo 0.00/25 omit 0.00/150 unload 0.00/54 coins 0.00/36 trim 0.00/9 looks 0.00/76 guards 0.00/4 stretch 0.00/76 hoist 0.00/31 kitchen 0.00/5 late",
-  "06:55:34 slay20     2.185 -> 2.185 h 24 blocks 722 smith10@0.0 2.2",
-  "06:56:05 pray20     4.617 -> 4.615 h 38 blocks 181"
+  "06:59:21 all80      551.713 -> 551.713 h 658 blocks 158 | forgo 0.00/40 guards 0.00/21 looks 0.00/285 omit 0.00/225 stretch 0.00/77 later 0.00/39 coins 0.00/0 kitchen 0.00/17 trim 0.00/2 unload 0.00/103",
+  "06:59:54 slay40     9.274 -> 9.274 h 42 blocks 201",
+  "07:00:42 pray40     12.597 -> 12.597 h 62 blocks 317 near 16.1"
  ]
 }
