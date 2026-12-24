@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T17:32",
+ "time": "2026-12-24T17:37",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 14,
+ "load": 5.8,
+ "free": 6,
  "lp": true,
  "trade": [
-  "15:02:21 all90      918.62 -> 918.62 h, 150 s | 262.03 to 430.75 h: 918.62 -> 918.62 h, free 146.13, program 145.09, 0 of 7 exchanges",
-  "15:25:17 magic99    307.62 -> 307.62 h, 6 s | 145.69 to 205.69 h: 307.62 -> 307.62 h, free 155.74, program 155.74, 0 of 0 exchanges",
-  "15:32:01 all99      1617.87 -> 1617.87 h, 403 s | 338.43 to 1049.52 h: 1617.87 -> 1617.87 h, free 617.12, program 596.95, 0 of 7 exchanges",
-  "15:44:33 magic99    307.62 -> 307.62 h, 1 s | 194.45 to 255.35 h: 307.62 -> 307.62 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "15:49:53 all99      1617.87 -> 1617.87 h, 319 s | 809.14 to 1252.71 h: 1617.87 -> 1617.87 h, free 273.84, program 272.38, 0 of 7 exchanges",
-  "16:43:08 magic99    307.62 -> 307.62 h, 10 s | 117.73 to 177.73 h: 307.62 -> 307.62 h, free 174.69, program 174.68, 0 of 0 exchanges"
+  "16:43:08 magic99    307.62 -> 307.62 h, 10 s | 117.73 to 177.73 h: 307.62 -> 307.62 h, free 174.69, program 174.68, 0 of 0 exchanges",
+  "17:32:42 magic99    307.62 -> 307.62 h, 19 s | 0.00 to 177.78 h: 307.62 -> 307.62 h, free 306.84, program 306.50, 0 of 0 exchanges",
+  "17:34:21 all99      1617.87 -> 1617.87 h, 98 s | 310.29 to 765.30 h: 1617.87 -> 1617.87 h, free 413.43, program 412.90, 0 of 0 exchanges",
+  "17:36:35 all90      918.62 -> 918.62 h, 133 s | 14.68 to 239.22 h: 918.62 -> 918.62 h, free 197.49, program 195.82, 0 of 7 exchanges",
+  "17:36:45 wc99m_over 273.36 -> 273.36 h, 9 s | 38.57 to 101.34 h: 273.36 -> 273.36 h, free 112.31, program 112.31, 0 of 0 exchanges"
  ],
  "plans": [
-  "15:44:54 all99      1617.872 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:670:91)",
   "16:42:57 round 0: 17 goals, 300 s each",
-  "17:32:22 round 0: 17 goals, 300 s each"
+  "17:32:22 round 0: 17 goals, 300 s each",
+  "17:32:35 all70      268.737 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:684:91)"
  ]
 }
