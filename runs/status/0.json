@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:34",
+ "time": "2026-12-24T08:39",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 4.1,
+ "load": 5.2,
+ "free": 6.9,
  "lp": true,
  "trade": [
-  "08:17:46 all90      921.79 -> 921.79 h, 234 s | 273.46 to 438.30 h: 921.79 -> 921.79 h, free 140.87, program 140.19, 0 of 7 exchanges",
-  "08:18:40 item_Tormented_Ring 288.68 -> 288.68 h, 53 s | 25.08 to 85.08 h: 288.68 -> 288.68 h, free 6.56, program 6.51, 0 of 7 exchanges",
   "08:20:31 all80      551.55 -> 551.55 h, 110 s | 66.31 to 192.30 h: 551.55 -> 551.55 h, free 79.62, program 79.43, 0 of 0 exchanges",
   "08:25:52 all99      1629.53 -> 1629.53 h, 320 s | 455.74 to 829.92 h: 1629.53 -> 1629.53 h, free 284.99, program 285.12, 0 of 0 exchanges",
   "08:26:39 pray80     103.89 -> 103.89 h, 46 s | 0.16 to 60.16 h: 103.89 -> 103.89 h, free 10.12, program 326.91, 0 of 0 exchanges",
-  "08:30:17 all90      921.78 -> 921.61 h, 217 s | 320.14 to 588.54 h: 921.78 -> 921.78 h, free 238.66, program 240.30, 0 of 0 exchanges"
+  "08:30:17 all90      921.78 -> 921.61 h, 217 s | 320.14 to 588.54 h: 921.78 -> 921.78 h, free 238.66, program 240.30, 0 of 0 exchanges",
+  "08:38:27 all99      1628.77 -> 1628.77 h, 489 s | 11.83 to 1033.32 h: 1628.77 -> 1628.77 h, free 895.03, program 891.27, 0 of 2 exchanges",
+  "08:38:52 slay99     442.13 -> 442.13 h, 24 s | 87.77 to 149.75 h: 442.13 -> 442.13 h, free 0.79, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:26:44 slay50     16.679 -> 16.679 h 72 blocks 67",
-  "08:27:42 pray50     19.757 -> 19.757 h 117 blocks 71 agi99m@0.1 19.8",
-  "08:28:46 slay60     30.416 -> 30.412 h 102 blocks 162"
+  "08:37:15 all99      1629.527 -> 1628.766 h 1190 blocks 22 | stretch 0.74/81 trim 0.02/109 invest 0.00/96 looks 0.00/82 later 0.00/152 forgo 0.00/29 coins 0.00/75 unload 0.00/55 omit 0.00/77 guards 0.00/30 kitchen 0.00/27",
+  "08:38:08 all50      69.605 -> 69.605 h 302 blocks 627 | later 0.00/24 guards 0.00/12 kitchen 0.00/2 stretch 0.00/397 omit 0.00/152 coins 0.00/23 trim 0.00/4 forgo 0.00/11 hoist 0.00/22 unload 0.00/53 looks 0.00/109",
+  "08:38:10 pray60     30.054 -> 30.054 h 117 blocks 54"
  ]
 }
