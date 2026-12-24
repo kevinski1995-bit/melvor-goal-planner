@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:04",
+ "time": "2026-12-24T06:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 4.4,
+ "load": 4.9,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "05:51:09 all99      1643.84 -> 1643.18 h, 499 s | 0.00 to 1128.08 h: 1643.84 -> 1643.84 h, free 1005.47, program 961.26, 0 of 5 exchanges",
   "05:54:00 all90      925.03 -> 925.03 h, 171 s | 285.04 to 580.26 h: 925.03 -> 925.03 h, free 263.96, program 263.46, 0 of 0 exchanges",
   "05:54:40 summ90     129.98 -> 129.98 h, 38 s | 52.96 to 112.96 h: 129.98 -> 129.98 h, free 74.44, program 74.44, 0 of 0 exchanges",
   "05:56:11 all80      551.88 -> 551.88 h, 91 s | 131.03 to 231.28 h: 551.88 -> 551.88 h, free 87.17, program 87.24, 0 of 0 exchanges",
   "05:58:11 all99      1642.61 -> 1642.61 h, 119 s | 223.19 to 420.61 h: 1642.61 -> 1642.61 h, free 199.39, program 199.29, 0 of 0 exchanges",
-  "05:58:41 wc99m_over 273.54 -> 273.54 h, 30 s | 154.45 to 240.60 h: 273.54 -> 273.54 h, free 92.66, program 92.14, 0 of 7 exchanges"
+  "05:58:41 wc99m_over 273.54 -> 273.54 h, 30 s | 154.45 to 240.60 h: 273.54 -> 273.54 h, free 92.66, program 92.14, 0 of 7 exchanges",
+  "06:05:25 all90      925.01 -> 924.56 h, 403 s | 0.00 to 524.90 h: 925.01 -> 925.01 h, free 459.59, program 453.93, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:00:59 dung_Earth_God_Dungeon 207.158 -> 206.889 h 365 blocks 51 fire99@8.0 218.3 | kitchen 0.18/12 stretch 0.09/27 later 0.00/13 forgo 0.00/9 coins 0.00/0 invest 0.00/16 guards 0.00/1 trim 0.00/4 unload 0.00/11 omit 0",
-  "06:02:58 dung_Fire_God_Dungeon 236.749 -> 235.743 h 477 blocks 128 | trim 0.73/4 stretch 0.27/21 omit 0.00/16 invest 0.00/15 later 0.00/13 looks 0.00/15 guards 0.00/2 coins 0.00/0 forgo 0.00/11 kitchen 0.00/9 unload 0.00",
-  "06:03:51 dung_Dragons_Den 10.621 -> 10.618 h 111 blocks 379"
+  "06:03:51 dung_Dragons_Den 10.621 -> 10.618 h 111 blocks 379",
+  "06:04:38 dung_Miolite_Caves 9.640 -> 9.629 h 62 blocks 323 fire10@0.0 9.6",
+  "06:07:41 dung_Infernal_Stronghold 116.609 -> 116.514 h 184 blocks 38 | stretch 0.09/47 hoist 0.00/12 coins 0.00/7 omit 0.00/31 kitchen 0.00/1 invest 0.00/15 trim 0.00/0 forgo 0.00/6 unload 0.00/15 guards 0.00/0 later 0.0"
  ]
 }
