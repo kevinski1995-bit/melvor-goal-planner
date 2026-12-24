@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:24",
+ "time": "2026-12-24T01:29",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 6.3,
+ "load": 5.3,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "01:18:09 all99      1701.06 -> 1701.06 h, 161 s | 377.87 to 742.97 h: 1701.06 -> 1701.06 h, free 324.55, program 324.20, 0 of 0 exchanges",
-  "01:18:11 cook99     182.90 -> 182.90 h, 1 s | stored under other rules",
-  "01:20:30 all99      1701.06 -> 1700.30 h, 139 s | 77.72 to 571.92 h: 1701.06 -> 1701.06 h, free 444.03, program 443.82, 0 of 0 exchanges",
-  "01:22:01 all80      571.67 -> 571.67 h, 90 s | 0.00 to 114.81 h: 571.67 -> 571.67 h, free 111.99, program 111.60, 0 of 7 exchanges",
-  "01:23:34 dung_Earth_God_Dungeon 216.93 -> 216.93 h, 92 s | 7.33 to 67.33 h: 216.93 -> 216.93 h, free 47.80, program 45.85, 0 of 7 exchanges",
-  "01:23:35 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
+  "01:23:35 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:24:51 all70      273.21 -> 273.21 h, 75 s | 64.76 to 124.76 h: 273.21 -> 273.21 h, free 58.87, program 58.85, 0 of 0 exchanges",
+  "01:24:53 fire99m_over 796.13 -> 796.13 h, 1 s | stored under other rules",
+  "01:27:19 all99      1700.30 -> 1700.30 h, 146 s | 375.50 to 673.42 h: 1700.30 -> 1700.30 h, free 255.97, program 255.86, 0 of 0 exchanges",
+  "01:27:21 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "01:28:07 hp80       106.79 -> 106.79 h, 46 s | 11.05 to 71.05 h: 106.79 -> 106.79 h, free 3.18, program 3.13, 1 of 8 exchanges"
  ],
  "plans": [
-  "01:20:17 summ60     - -> 23.725 h 58 blocks 602 adopt 23.8",
   "01:21:19 summ70     - -> 41.852 h 58 blocks 507 adopt 41.9 summ80 44.5",
-  "01:24:04 summ80     - -> 65.361 h 135 blocks 1657 adopt 65.4 | stretch 0.00/78 hoist 0.00/6 forgo 0.00/2 guards 0.00/0 invest 0.00/46 kitchen 0.00/2 coins 0.00/0 looks 0.00/0 later 0.00/2 trim 0.00/0"
+  "01:24:04 summ80     - -> 65.361 h 135 blocks 1657 adopt 65.4 | stretch 0.00/78 hoist 0.00/6 forgo 0.00/2 guards 0.00/0 invest 0.00/46 kitchen 0.00/2 coins 0.00/0 looks 0.00/0 later 0.00/2 trim 0.00/0",
+  "01:27:05 summ90     - -> 129.982 h 176 blocks 366 adopt 130.0 | stretch 0.02/36 trim 0.00/2 later 0.00/3 invest 0.00/57 guards 0.00/0 kitchen 0.00/4 looks 0.00/0 hoist 0.00/30 forgo 0.00/3 coins 0.00/0"
  ]
 }
