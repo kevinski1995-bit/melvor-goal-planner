@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:11",
+ "time": "2026-12-24T06:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 3.9,
+ "load": 5.5,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "05:56:05 all99      1643.18 -> 1643.06 h, 310 s | 1042.61 to 1292.27 h: 1643.06 -> 1643.06 h, free 99.83, program 99.72, 0 of 0 exchanges",
-  "05:56:30 magic90    170.29 -> 170.29 h, 24 s | 65.42 to 125.42 h: 170.29 -> 170.29 h, free 102.18, program 102.15, 0 of 0 exchanges",
   "06:01:14 all99      1643.06 -> 1642.57 h, 284 s | 69.61 to 445.17 h: 1643.06 -> 1643.06 h, free 345.08, program 343.72, 0 of 7 exchanges",
   "06:06:02 all90      924.58 -> 924.52 h, 287 s | 146.23 to 354.25 h: 924.58 -> 924.58 h, free 184.76, program 183.39, 0 of 7 exchanges",
   "06:07:02 rune99m    718.03 -> 717.38 h, 59 s | 465.91 to 654.80 h: 718.03 -> 717.38 h, free 191.24, program 189.25, 5 of 14 exchanges",
-  "06:08:39 all80      551.74 -> 551.74 h, 97 s | 5.07 to 116.71 h: 551.74 -> 551.74 h, free 103.13, program 102.76, 0 of 7 exchanges"
+  "06:08:39 all80      551.74 -> 551.74 h, 97 s | 5.07 to 116.71 h: 551.74 -> 551.74 h, free 103.13, program 102.76, 0 of 7 exchanges",
+  "06:14:49 all99      1642.25 -> 1641.98 h, 369 s | 703.86 to 1162.35 h: 1642.25 -> 1642.25 h, free 345.50, program 320.67, 0 of 7 exchanges",
+  "06:15:21 str99      193.87 -> 193.87 h, 31 s | 13.34 to 73.34 h: 193.87 -> 193.87 h, free 3.13, program 3.13, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:09:13 summ70     41.580 -> 41.580 h 59 blocks 247",
-  "06:10:38 all90      925.029 -> 924.485 h 926 blocks 103 | forgo 0.45/105 stretch 0.08/154 trim 0.01/45 looks 0.00/87 omit 0.00/75 kitchen 0.00/17 coins 0.00/0 unload 0.00/72 later 0.00/77 invest 0.00/76 guards 0.00/24 ho",
-  "06:11:28 summ80     64.321 -> 64.321 h 130 blocks 560 | hoist 0.00/12 later 0.00/1 omit 0.00/8 trim 0.00/0 invest 0.00/76 forgo 0.00/2 coins 0.00/0 stretch 0.00/36 kitchen 0.00/1 guards 0.00/0 looks 0.00/0 unload 0.00/0"
+  "06:14:03 magic20    1.106 -> 1.106 h 27 blocks 1288 near 1.4",
+  "06:14:31 magic30    2.112 -> 2.112 h 35 blocks 259",
+  "06:15:16 magic40    3.806 -> 3.806 h 41 blocks 390 dung_Water_God_Dungeon@0.4 4.1"
  ]
 }
