@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:43",
+ "time": "2026-12-24T04:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6.3,
+ "load": 5.7,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "04:20:48 all99      1649.38 -> 1649.38 h, 250 s | 593.42 to 894.23 h: 1649.38 -> 1649.38 h, free 279.91, program 276.73, 0 of 7 exchanges",
-  "04:23:41 item_Stinging_Essence 1527.32 -> 1520.20 h, 173 s | 177.41 to 631.50 h: 1527.32 -> 1520.20 h, free 206.67, program 204.50, 9 of 14 exchanges",
   "04:29:51 all90      931.34 -> 931.34 h, 369 s | 263.12 to 757.30 h: 931.34 -> 931.34 h, free 318.27, program 316.19, 0 of 7 exchanges",
   "04:34:34 all99      1648.51 -> 1648.50 h, 283 s | 776.46 to 1023.97 h: 1648.51 -> 1648.51 h, free 187.74, program 185.42, 0 of 7 exchanges",
   "04:35:06 cook99m    664.90 -> 664.90 h, 32 s | 268.85 to 419.83 h: 664.90 -> 664.90 h, free 147.42, program 147.11, 0 of 0 exchanges",
-  "04:41:30 all90      930.55 -> 930.55 h, 176 s | 0.00 to 271.83 h: 930.55 -> 930.55 h, free 239.00, program 238.20, 0 of 7 exchanges"
+  "04:41:30 all90      930.55 -> 930.55 h, 176 s | 0.00 to 271.83 h: 930.55 -> 930.55 h, free 239.00, program 238.20, 0 of 7 exchanges",
+  "04:46:16 dung_Impending_Darkness 2083.26 -> 2056.84 h, 286 s | 0.00 to 546.49 h: 2083.26 -> 2081.82 h, free 327.81, program 322.59, 1 of 8 exchanges",
+  "04:47:31 all80      552.69 -> 552.69 h, 74 s | 34.21 to 159.59 h: 552.69 -> 552.69 h, free 120.91, program 120.03, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:40:59 summ99     253.922 -> 253.892 h 224 blocks 722 | stretch 0.03/86 forgo 0.00/2 invest 0.00/17 kitchen 0.00/11 hoist 0.00/15 unload 0.00/0 looks 0.00/0 guards 0.00/0 trim 0.00/0 coins 0.00/0 omit 0.00/7 later 0.00",
-  "04:41:12 fish99     76.344 -> 76.344 h 40 blocks 3356 cook99 81.1 | unload 0.00/0 kitchen 0.00/0 anneal 0.00/58 omit 0.00/1 later 0.00/1 coins 0.00/0 hoist 0.00/14 guards 0.00/0 trim 0.00/0 forgo 0.00/0 invest 0.00/60 lo",
-  "04:42:33 magic99    330.352 -> 327.788 h 113 blocks 235 behind all50 347.2 | omit 1.31/34 stretch 0.57/51 trim 0.31/0 forgo 0.24/2 hoist 0.09/6 looks 0.03/4 unload 0.01/1 coins 0.00/0 later 0.00/3 kitchen 0.00/0 invest 0"
+  "04:44:49 wc99       138.462 -> 138.462 h 56 blocks 1532 | looks 0.00/0 kitchen 0.00/0 invest 0.00/56 unload 0.00/0 guards 0.00/1 forgo 0.00/0 coins 0.00/0 trim 0.00/0 omit 0.00/4 hoist 0.00/13 anneal 0.00/60 later 0.00/1",
+  "04:46:12 mine99m    466.321 -> 466.183 h 131 blocks 188 | hoist 0.05/16 later 0.04/3 ladder 0.03/15 stretch 0.02/20 coins 0.00/0 guards 0.00/0 rotate 0.00/0 spread 0.00/30 omit 0.00/3 shift 0.00/16 looks 0.00/0 invest 0.",
+  "04:48:02 smith99m   790.480 -> 787.089 h 636 blocks 304 | trim 1.50/7 stretch 0.93/19 later 0.62/17 spread 0.23/15 ladder 0.04/15 hoist 0.03/15 guards 0.00/1 invest 0.00/29 forgo 0.00/4 unload 0.00/10 omit 0.00/4"
  ]
 }
