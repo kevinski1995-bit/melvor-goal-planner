@@ -1,17 +1,18 @@
 {
- "time": "2026-12-24T11:20",
+ "time": "2026-12-24T11:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 7.3,
+ "load": 5,
+ "free": 7.5,
  "lp": true,
  "trade": [
-  "11:17:23 all99      1618.76 -> 1618.76 h, 100 s | 55.42 to 421.81 h: 1618.76 -> 1618.76 h, free 338.15, program 338.00, 0 of 0 exchanges"
+  "11:17:23 all99      1618.76 -> 1618.76 h, 100 s | 55.42 to 421.81 h: 1618.76 -> 1618.76 h, free 338.15, program 338.00, 0 of 0 exchanges",
+  "11:24:51 all90      919.79 -> 919.79 h, 448 s | 0.70 to 393.10 h: 919.79 -> 919.79 h, free 337.68, program 336.53, 0 of 7 exchanges"
  ],
  "plans": [
-  "11:17:52 mast_Raw_Carp99 - -> 44.835 h 23 blocks 6364  44.8",
-  "11:19:11 mast_Raw_Cave_Fish99 - -> 53.035 h 25 blocks 7177",
-  "11:19:38 mast_Raw_Crab99 - -> 42.821 h 24 blocks 8376"
+  "11:21:14 mast_Raw_Fanfish99 - -> 41.182 h 21 blocks 11395  41.2",
+  "11:21:21 mast_Raw_Herring99 - -> 34.791 h 10 blocks 8979",
+  "11:22:53 mast_Raw_Lobster99 - -> 37.402 h 17 blocks 7422"
  ]
 }
