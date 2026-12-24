@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T04:45",
+ "time": "2026-12-24T04:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 8.3,
+ "load": 6.1,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "04:25:36 rune99     136.27 -> 136.27 h, 22 s | 17.16 to 77.16 h: 136.27 -> 136.27 h, free 117.66, program 117.66, 0 of 0 exchanges",
-  "04:27:22 all80      553.15 -> 552.99 h, 106 s | 42.48 to 194.66 h: 553.15 -> 553.15 h, free 147.93, program 147.26, 0 of 7 exchanges",
   "04:33:28 all99      1648.78 -> 1648.50 h, 365 s | 390.60 to 858.92 h: 1648.78 -> 1648.78 h, free 411.29, program 406.76, 0 of 7 exchanges",
   "04:34:07 str90      99.97 -> 99.97 h, 39 s | 25.95 to 85.95 h: 99.97 -> 99.97 h, free 1.91, program 1.91, 0 of 0 exchanges",
   "04:43:51 all90      930.55 -> 928.83 h, 468 s | 0.00 to 547.84 h: 930.55 -> 930.55 h, free 472.58, program 470.45, 0 of 7 exchanges",
-  "04:45:48 all99      1646.03 -> 1646.03 h, 116 s | 0.00 to 478.48 h: 1646.03 -> 1646.03 h, free 463.66, program 463.22, 0 of 0 exchanges"
+  "04:45:48 all99      1646.03 -> 1646.03 h, 116 s | 0.00 to 478.48 h: 1646.03 -> 1646.03 h, free 463.66, program 463.22, 0 of 0 exchanges",
+  "04:46:21 magic80    83.47 -> 83.47 h, 32 s | 1.92 to 61.92 h: 83.47 -> 83.47 h, free 80.31, program 79.58, 0 of 7 exchanges",
+  "04:50:11 all99      1646.03 -> 1646.03 h, 229 s | exchange of 0.5 h: program 41.74 -> 41.60 h; plan 1684.49 h, 38.46 h; 26 s FAIL 1 TypeError: U[k] is not iterable"
  ],
  "plans": [
   "04:41:41 def30      2.413 -> 2.412 h 18 blocks 760 def40 2.6",
