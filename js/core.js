@@ -123,7 +123,7 @@ class Core {
   /* copy of a state. free is shared until one of the two writes to it (see mine) */
   copy(s) {
     const B = this.nB; let b; if (s.ab) b = s.ab.slice(0); else { b = new ArrayBuffer(2 * B); new Uint8Array(b, 0, B).set(s.own); new Uint8Array(b, B, B).set(s.bt || this.standing(s)) }
-    s.sf = 1; return { bank: s.bank, free: s.free, sf: 1, hold: s.hold ? twin(s.hold) : dbls(null, this.nI), ord: s.ord, xp: twin(s.xp), mxp: twin(s.mxp), pool: twin(s.pool), items: twin(s.items), marks: twin(s.marks), own: new Uint8Array(b, 0, B), bt: new Uint8Array(b, B, B), mo: s.mo, gp: s.gp, cm: undefined, ok: 0, log: [], ab: b }
+    s.sf = 1; return { bank: s.bank, free: s.free, sf: 1, hold: s.hold ? twin(s.hold) : dbls(null, this.nI), ord: s.ord, xp: twin(s.xp), mxp: twin(s.mxp), pool: twin(s.pool), items: twin(s.items), marks: twin(s.marks), own: new Uint8Array(b, 0, B), bt: new Uint8Array(b, B, B), mo: s.mo, gp: s.gp, cm: undefined, ok: 0, log: [], ab: b, old: s.old }
   }
   mine(st, i, x) { if (st.free[i] === x) return; if (st.sf) { st.free = twin(st.free); st.sf = 0 } st.free[i] = x }
   has(st, r) { const [t, i, x] = r; return t === 0 ? st.xp[i] >= x : t === 1 ? st.mxp[i] >= x - 1e-6 : t === 2 ? st.items[i] >= x - 1e-9 : t === 3 ? st.marks[i] >= x : t === 4 ? st.own[i] > 0 : t === 5 ? this.total(st, i) >= x : false }      // 4: a purchase or constellation that is owned, 5: all mastery levels of a skill together
