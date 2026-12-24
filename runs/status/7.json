@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:42",
+ "time": "2026-12-24T05:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.2,
+ "load": 5.3,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "05:21:40 all99      1643.98 -> 1643.98 h, 98 s | 41.70 to 524.95 h: 1643.98 -> 1643.98 h, free 427.24, program 427.54, 0 of 0 exchanges",
-  "05:22:53 slay80     116.69 -> 116.69 h, 72 s | 0.00 to 60.00 h: 116.69 -> 116.69 h, free 10.65, program 10.18, 0 of 7 exchanges",
-  "05:24:33 all90      925.09 -> 925.05 h, 99 s | 3.30 to 209.27 h: 925.05 -> 925.05 h, free 206.76, program 206.46, 0 of 0 exchanges",
   "05:31:48 all99      1643.90 -> 1643.78 h, 434 s | 210.18 to 661.13 h: 1643.90 -> 1643.90 h, free 410.97, program 404.48, 0 of 7 exchanges",
   "05:32:45 summ99     253.89 -> 253.89 h, 57 s | 31.33 to 95.98 h: 253.89 -> 253.89 h, free 64.92, program 64.86, 0 of 0 exchanges",
-  "05:40:23 all99      1643.78 -> 1643.77 h, 457 s | 6.82 to 1116.13 h: 1643.78 -> 1643.78 h, free 964.80, program 949.78, 0 of 4 exchanges"
+  "05:40:23 all99      1643.78 -> 1643.77 h, 457 s | 6.82 to 1116.13 h: 1643.78 -> 1643.78 h, free 964.80, program 949.78, 0 of 4 exchanges",
+  "05:44:16 all90      925.03 -> 925.03 h, 232 s | 387.25 to 629.84 h: 925.03 -> 925.03 h, free 177.56, program 177.22, 0 of 0 exchanges",
+  "05:44:55 agi90      125.09 -> 125.09 h, 38 s | 1.64 to 61.64 h: 125.09 -> 125.09 h, free 9.00, program 8.39, 0 of 7 exchanges",
+  "05:46:45 all80      551.89 -> 551.89 h, 109 s | 1.39 to 150.49 h: 551.89 -> 551.89 h, free 139.07, program 137.51, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:37:44 all99      1643.902 -> 1643.773 h 1233 blocks 68 | stretch 0.08/159 trim 0.05/13 coins 0.00/59 invest 0.00/82 later 0.00/76 omit 0.00/75 guards 0.00/41 looks 0.00/77 hoist 0.00/83 unload 0.00/53 forgo 0.00/20 ki",
-  "05:39:32 thiev99m_over 502.635 -> 502.583 h 267 blocks 112 | invest 0.02/16 later 0.01/7 stretch 0.01/18 shift 0.01/16 ladder 0.00/19 hoist 0.00/4 kitchen 0.00/1 spread 0.00/0 guards 0.00/4 looks 0.00/3 unload 0.00/11 ru",
-  "05:40:19 wc99m_over 273.543 -> 273.543 h 113 blocks 641 cook20@0.9 273.6 | shift 0.00/47 hoist 0.00/2 rungs 0.00/0 unload 0.00/0 trim 0.00/0 ladder 0.00/15 later 0.00/1 stretch 0.00/15 invest 0.00/30 looks 0.00/0 forgo 0"
+  "05:43:15 item_Ancient_Platebody_T_G 191.914 -> 188.485 h 179 blocks 202 | trim 2.94/10 hoist 0.35/16 forgo 0.13/11 stretch 0.00/17 guards 0.00/0 looks 0.00/6 kitchen 0.00/5 invest 0.00/19 coins 0.00/15 omit 0.00/15 later",
+  "05:46:45 item_Ancient_Platelegs_T_G 183.387 -> 182.410 h 176 blocks 89 behind dung_Infernal_Stronghold 192.0 | trim 0.29/3 stretch 0.28/21 forgo 0.15/12 hoist 0.13/15 unload 0.07/45 invest 0.05/21 kitchen 0.00/1 looks 0.",
+  "05:46:46 all70      269.333 -> 269.333 h 484 blocks 212 | invest 0.00/151 later 0.00/28 looks 0.00/151 forgo 0.00/8 trim 0.00/4 guards 0.00/4 omit 0.00/150 stretch 0.00/158 hoist 0.00/71 unload 0.00/54 kitchen 0.00/7 coi"
  ]
 }
