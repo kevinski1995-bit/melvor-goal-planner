@@ -523,7 +523,7 @@ class Search extends Planner {
   /* dishes for the other places of the kitchen while block j cooks: worth their hitpoints as food, or what they would cost if a later block needs them */
   /* f() with the prices of about the time of state s (from a state with nearly the same experience, if they were worked out lately), and then those from before again */
   during(s, f) {
-    const was = this.priced(), a = this.age(s), L = this.tariffs_ ||= [], z = L.find(y => Math.abs(y[0] - a) <= 0.08 * Math.max(a, y[0])); if (z) { L.splice(L.indexOf(z), 1); L.unshift(z); this.priced(z[1]) } else { this.estimate(s); L.unshift([a, this.priced()]); L.length = Math.min(L.length, 8) }
+    const was = this.priced(), a = this.age(s), L = this.tariffs_ ||= [], z = L.find(y => Math.abs(y[0] - a) <= 0.08 * Math.max(a, y[0])); if (z) { L.splice(L.indexOf(z), 1); L.unshift(z); this.priced(z[1]) } else { const t = Date.now(); this.estimate(s); this.dear_ = Date.now() - t; L.unshift([a, this.priced()]); L.length = Math.min(L.length, 8) }
     try { return f() } finally { this.priced(was) }
   }
   aside(p, j) { return this.during(p.snap[j][1], () => this.aside_(p, j)) }
@@ -714,7 +714,43 @@ class Search extends Planner {
     } P.look(p); this.tries += n; return [p, done]
   }
   /* a plan that has just been changed a lot: what it no longer needs goes, then its longest blocks get what they lack */
-  brush(p, secs) { return this.anneal(this.press(this.tidy(this.cutback(p, secs * 0.15, 0.03), secs * 0.2), secs * 0.3), secs * 0.35, 0.03) }
+  brush(p, secs) {
+    const due = this.due; this.due = Math.min(due || Infinity, Date.now() + 1500 * secs); try {
+      p = this.tidy(this.cutback(p, secs * 0.15, 0.03), secs * 0.15); let d = 0; p.genes.forEach((x, i) => { if (x.k === 'do' && ['have', 'gp', 'xp'].includes(x.u[0])) d = Math.max(d, p.snap[i + 1][0] - p.snap[i][0]) })      // one block is most of the plan: a better way for it is worth more than anything else
+      return this.anneal(this.press(this.relay(p, secs * (d > 0.5 * p.T ? 1 : 0.2)), secs * 0.25), secs * 0.25, 0.03)
+    } finally { this.due = due }
+  }
+  /* A long block is not the best way all the time it runs: the junk of a fish gets rare with its mastery, a better target opens its door meanwhile. The longest blocks are cut at a few places (by what they bring, not by time), and where the estimate says that another way is quicker for the
+     rest from there on, that is tried. The rest is looked at again, as long as it helps */
+  relay(p, secs) {
+    const end = Date.now() + 1000 * secs - (this.dear_ || 0), tried = new Set(); while (Date.now() < end) {
+      let k = -1, d = Math.max(300, 0.04 * p.T); p.genes.forEach((x, i) => { if (x.k !== 'do' || x.a === 'AGI' || tried.has(x) || !['have', 'gp', 'xp'].includes(x.u[0])) return; const z = p.snap[i + 1][0] - p.snap[i][0]; if (z > d) { d = z; k = i } }); if (k < 0) break; const x = p.genes[k], u = x.u, a0 = this.held(p.snap[k][1], u); let b = p; tried.add(x); if (!(u[2] > a0)) continue
+      if (u[0] === 'have' && d > 3600) { const g = this.stages(p, k); if (g) { const c = this.clone(p); c.genes.splice(k, 1, ...g); if (this.repair(c, p.T - 1, k, 40) && this.score(c) < this.score(p) - 1e-6) { for (const y of g) tried.add(y); p = c; continue } } }
+      for (const f of [0, 0.2, 0.5, 0.8]) {
+        if (Date.now() > end) break; let q = p, j = k; if (f) { q = this.clone(p); j = k + 1; q.genes.splice(k, 1, { ...x, u: [...u.slice(0, 2), a0 + f * (u[2] - a0), ...u.slice(3)] }, { ...x }); if (!this.repair(q, 1.02 * p.T + 60, k, 5) || !(q.snap.length > j + 1)) continue } const s = q.snap[j][1], rest = q.snap[j + 1][0] - q.snap[j][0], n = u[2] - this.held(s, u); if (!(rest > 60 && n > 0)) continue
+        for (const z of this.rivals(s, u, n, x, 1.1 * rest, 3)) { if (Date.now() > end) break; const c = this.clone(q), y = this.do(z, u); if (x.h) y.h = 1; c.genes[j] = y; if (this.repair(c, b.T - 1, j, 25) && this.score(c) < this.score(b) - 1e-6) b = c }
+      } p = b
+    } return p
+  }
+  /* how much of what a block runs for is there */
+  held(st, u) { return u[0] === 'have' ? st.items[u[1]] : u[0] === 'gp' ? this.funds(st) : st.xp[u[1]] }
+  /* other ways for n more of the same, with the prices of state s, quickest first: one variant of each, none that takes longer than most seconds */
+  rivals(s, u, n, x, most, max) {
+    const seen = new Set(), out = []; for (const [, z] of this.during(s, () => this.src(s, u[0] === 'have' ? 'item' : u[0], u[1]).map(z => [z[1] * n + this.ulock(s, z[2]), z]).filter(z => z[0] < most && (z[1][0].key !== x.a || (z[1][3] || 0) !== (x.c || 0))).sort((a, b) => a[0] - b[0]))) { const a = this.named(z[0]); if (seen.has(a)) continue; seen.add(a); out.push(z); if (out.length >= max) break } return out
+  }
+  /* Block k collects something whose source runs dry (junk of a fish: less and less with its mastery): the same amount from several sources in turn, each until it brings clearly less than at its best. null where the yield does not fall */
+  stages(p, k) {
+    const x = p.genes[k], u = x.u, D = p.snap[k + 1][0] - p.snap[k][0], out = [], used = new Set(), q = this.clone(p); q.genes = p.genes.slice(0, k); q.snap = p.snap.slice(0, k + 1); if (p.uses) q.uses = p.uses.slice(0, k); if (p.logs) q.logs = p.logs.slice(0, k)
+    const run = (y, long) => {      // [best rate on average, how long it holds, what is there then]
+      const c = this.clone(q), at = q.genes.length, [t0, s0] = q.snap[at], a = this.held(s0, u); let was = 0; const cuts = [...Array(9).keys()].map(i => long * 2 ** (i - 6)); for (const t of cuts) { c.genes.push(this.bit(y, t - was)); was = t } try { this.simulate(c, at) } catch (e) { if (!(e instanceof Short)) throw e }
+      let b = null, top = 0; const l = []; for (let n = at + 1; n < c.snap.length; n++) { const [t, s] = c.snap[n], h = this.held(s, u) - a; if (t - t0 < 1) continue; l.push([h / (t - t0), t - t0, h + a]); top = Math.max(top, h / (t - t0)) } for (const z of l) if (z[0] >= 0.75 * top) b = z; return b && b[0] > 0 ? [top, b[1], b[2]] : null
+    }
+    for (let step = 0; step < 24; step++) {
+      const at = q.genes.length, s = q.snap[at][1], n = u[2] - this.held(s, u); if (!(n > 1e-6)) break; const l = (step ? [] : [{ ...x }]).concat(this.rivals(s, u, n, { a: '' }, D, 40).filter(z => !used.has(this.named(z[0])) && z[2].every(r => this.has(s, r))).slice(0, 6).map(z => { const y = this.do(z, u); if (x.h) y.h = 1; return y })); let b = null
+      for (const y of l) { const r = run(y, Math.max(300, Math.min(D, b ? n / b[0] : 7200))); if (!r) { used.add(this.named(this.act(y.a))); continue } if (!step && !(r[1] < 0.5 * D && r[2] < u[2] - 1e-6)) return null; if (!b || r[0] > b[0]) b = [...r, y] }
+      if (!b) return null; const y = { ...b[3], u: [u[0], u[1], Math.min(u[2], b[2])] }; used.add(this.named(this.act(y.a))); q.genes.push(y); try { this.simulate(q, at) } catch (e) { if (!(e instanceof Short)) throw e } if (!(q.snap.length > at + 1)) return null; out.push(y)      // (a plan that ends here does not reach the goal: that error does not count)
+    } return out.length > 1 && !(this.held(q.snap[q.genes.length][1], u) < u[2] - 1e-6) ? out : null
+  }
   /* what the plan spends its time on, one of the three longest things: [item, -1 for GP or -2 - skill, how much of it, seconds, its longest block] */
   mainly(p) {
     const D = new Map(); p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || !['have', 'gp', 'xp'].includes(x.u[0])) return; const i = x.u[0] === 'gp' ? -1 : x.u[0] === 'xp' ? -2 - x.u[1] : x.u[1], d = p.snap[k + 1][0] - p.snap[k][0], y = D.get(i) || [i, 0, 0, k, 0]; y[2] += d; y[1] = Math.max(y[1], x.u[2]); if (d > y[4]) { y[4] = d; y[3] = k } D.set(i, y) })
@@ -755,24 +791,37 @@ class Search extends Planner {
       }
     } return p
   }
-  /* several first plans, each brushed for a moment; the best one is returned, the others stay as lines for strive. seeds: lists of blocks from plans made for something like this (a new character on the same way); they are made to fit first */
+  /* several first plans, each brushed for a moment; the best one is returned, the others stay as lines for strive. seeds: lists of blocks from plans made for something like this (a new character on the same way); one is made to fit first, strive takes them over in the thorough way, too */
   launch(secs, tries = 400, seeds = []) {
-    const t0 = Date.now(), el = () => (Date.now() - t0) / 1000, l = [], each = Math.max(0.4, secs * 0.1), S = this.lines ||= { jobs: new Map(), side: [], past: [], dry: 0, count: {} }, least = () => Math.min(...l.map(z => z.p.T)), todo = seeds.slice()
-    for (let n = 0, bad = 0; n < 24 && (el() < secs * 0.7 || n < 2 || !l.length && n < 8 || todo.length && el() < secs);) {
-      const g = n > bad ? todo.shift() : null, p = this.plan(g ? g.map(x => ({ ...x })) : []), t = Date.now(); let ok = false; if (g) { this.due = t + 1000 * Math.max(1, secs * 0.3); try { ok = this.repair(p, 2 * least(), 0, 800, true) } finally { this.due = 0 } } else { this.temp = [4, 2, 8][n++ % 3]; ok = this.repair(p, l.length > 1 ? 4 * least() : Infinity, 0, tries); this.temp = 4 }
-      if (!ok) { if (!g) { bad++; this.why = p.why; if (!l.length) tries = Math.min(3000, tries * 1.5) } continue } l.push({ p: this.brush(p, each), n: g ? 'seed' : 'start', t: (Date.now() - t) / 1000 })
+    const t0 = Date.now(), el = () => (Date.now() - t0) / 1000, l = [], each = Math.max(0.4, secs * 0.1), S = this.lines ||= { jobs: new Map(), side: [], past: [], open: [], wait: [], dry: 0, count: {} }, least = () => Math.min(...l.map(z => z.p.T)); S.open = seeds.map(g => ({ g, p: this.plan(g.map(x => ({ ...x }))), k: 0, t: 0 }))
+    for (let n = 0, r = 0; n < 24 && (el() < secs * 0.7 || n + l.length < 2 || !l.length && n < 8 || S.open.length && el() < secs); r++) {
+      const t = Date.now(), z = r < seeds.length || r % 2 ? S.open.shift() : null; let p = null; if (z) { const ok = this.resume(z, Math.max(3, secs * 0.6), 2 * least()); if (ok) p = z.p; else if (ok === null) S.open.push(z) } else { p = this.plan(); this.temp = [4, 2, 8][n++ % 3]; if (!this.repair(p, l.length > 1 ? 4 * least() : Infinity, 0, tries)) { this.why = p.why; if (!l.length) tries = Math.min(3000, tries * 1.5); p = null } this.temp = 4 }
+      if (p) l.push({ p: this.brush(p, each), n: z ? 'seed' : 'start', t: (Date.now() - t) / 1000, g: z && z.g })
     }
     if (!l.length) return null; for (const z of l) z.s = this.score(z.p); l.sort((a, b) => a.s - b.s); while (el() < secs * 0.95 && l.length > 1) { for (const z of l.slice(0, 2)) { const w = Math.max(0.2, Math.min(each * 1.5, secs - el())); z.p = this.brush(z.p, w); z.t += w; z.s = this.score(z.p) } l.sort((a, b) => a.s - b.s) }
-    S.side.push(...l.slice(1)); return l[0].p
+    if (this.under) S.wait = l.filter(z => z.g && z.s < 1.4 * l[0].s).map(z => z.g); S.side.push(...l.slice(1)); return l[0].p
+  }
+  /* a plan made for something else is made to fit, for secs seconds at a time: true = it does, null = not yet (it goes on from there the next time), false = it does not work, or takes too long */
+  resume(z, secs, limit) {
+    const t = Date.now(); this.due = t + 1000 * secs; try {
+      if (this.repair(z.p, limit, z.k, 800, z.fresh || false)) return true; if (Date.now() < this.due && !z.fresh && z.p.why.kind !== 'late') { z.fresh = { kept: [], far: 0.3, least: 7200 }; z.p = this.plan(z.g.map(x => ({ ...x }))); z.k = 0; return this.repair(z.p, limit, 0, 800, z.fresh) ? true : Date.now() < this.due ? false : (z.k = Math.min(z.p.why.k, z.p.snap.length - 1), null) }
+      if (Date.now() < this.due || z.t > 15) return false; z.k = Math.min(z.p.why.k, z.p.snap.length - 1); return null
+    } finally { this.due = 0; z.t += (Date.now() - t) / 1000 }
   }
   /* The search goes on for secs seconds from plan p. Two kinds of work: on the best plan, always what gained the most per second lately (now and then something else), and on lines of their own (branch), which get time as long as they come closer; the longer
      nothing is gained on the best plan, the more. Called again, it goes on where it stopped. Returns the best plan */
   strive(best, secs, log = 0) {
-    const end = Date.now() + 1000 * secs, R = this.rng, now = () => Date.now(), S = this.lines ||= { jobs: new Map(), side: [], past: [], dry: 0, count: {} }, J = { anneal: [3, (p, s) => this.anneal(p, s, 0.015)], heat: [3, (p, s) => this.anneal(p, s, 0.04)], press: [1.5, (p, s) => this.press(p, s)], tidy: [1.2, (p, s) => this.tidy(p, s)], cut: [0.8, (p, s) => this.cutback(p, s, 0.005)], hoist: [1.5, (p, s) => this.hoist(p, s)], sooner: [1.5, (p, s) => this.sooner(p, s)], forgo: [1, (p, s) => this.forgo(p, s, () => {}).p], omit: [1.5, (p, s) => this.omit(p, s, () => {}).p], cross: [1, (p, s) => this.cross(p, [...S.side.map(z => z.p), ...S.past], s)] }
-    if (!S.jobs.size) for (const [m, g] of [['anneal', 0.02], ['heat', 0.015], ['press', 0.03], ['tidy', 0.015], ['cut', 0.015], ['hoist', 0.015], ['sooner', 0.015], ['forgo', 0.015], ['omit', 0.01], ['cross', 0.015]]) S.jobs.set(m, [g * 2, 2])      // what each job gained (share of the plan) in how many seconds, older ones count less and less
+    const end = Date.now() + 1000 * secs, R = this.rng, now = () => Date.now(), S = this.lines ||= { jobs: new Map(), side: [], past: [], open: [], wait: [], dry: 0, count: {} }, J = { anneal: [3, (p, s) => this.anneal(p, s, 0.015)], heat: [3, (p, s) => this.anneal(p, s, 0.04)], press: [1.5, (p, s) => this.press(p, s)], tidy: [1.2, (p, s) => this.tidy(p, s)], relay: [1.2, (p, s) => this.relay(p, s)], cut: [0.8, (p, s) => this.cutback(p, s, 0.005)], hoist: [1.5, (p, s) => this.hoist(p, s)], sooner: [1.5, (p, s) => this.sooner(p, s)], forgo: [1, (p, s) => this.forgo(p, s, () => {}).p], omit: [1.5, (p, s) => this.omit(p, s, () => {}).p], cross: [1, (p, s) => this.cross(p, [...S.side.map(z => z.p), ...S.past], s)] }
+    if (!S.jobs.size) for (const [m, g] of [['anneal', 0.02], ['heat', 0.015], ['press', 0.03], ['tidy', 0.015], ['relay', 0.015], ['cut', 0.015], ['hoist', 0.015], ['sooner', 0.015], ['forgo', 0.015], ['omit', 0.01], ['cross', 0.015]]) S.jobs.set(m, [g * 2, 2])      // what each job gained (share of the plan) in how many seconds, older ones count less and less
     const note = (m, was, q, t) => { const c = S.count[m] ||= [0, 0, 0]; c[0]++; c[1] += (now() - t) / 1000; if (q < was) c[2] += Math.log(was / q) }
     for (let left = secs; left > 0.05; left = (end - now()) / 1000) {
       const t = now(), was = this.score(best)
+      if (S.open.length && left > 0.5 && (S.dry > 1 || R.next() < 0.3)) {      // a stored plan that is not made to fit yet
+        const z = S.open.shift(), ok = this.resume(z, Math.min(left, 2.5), 2 * best.T); if (ok === null) S.open.push(z); else if (ok) { const y = { p: this.brush(z.p, 1), n: 'seed', t: 1 }; y.s = this.score(y.p); if (this.under && y.s < 1.4 * was) S.wait.push(z.g); if (y.s < was - 1e-6) { Object.assign(y, { p: best, s: was, n: 'was' }); best = z.p = this.score(z.p) < y.s ? z.p : best } S.side.push(y) } note('seed', was, this.score(best), t); continue
+      }
+      if (S.wait.length && S.dry > 3 && left > 1.5) {      // the plans it was given, taken over in the thorough way (adopt): often better than just made to fit, but slow: when nothing else gains
+        const g = S.wait.shift(), p = this.adopt(g.map(x => ({ ...x })), Math.min(left, 5)); this.look(best); if (p) { const y = { p, n: 'adopt', t: (now() - t) / 1000, s: this.score(p) }; if (y.s < was - 1e-6) { Object.assign(y, { p: best, s: was, n: 'was' }); best = p; S.dry = 0 } S.side.push(y) } note('adopt', was, this.score(best), t); continue
+      }
       const X = this.mix || MIX; if (R.next() < Math.min(X[1], X[0] + X[2] * S.dry)) {      // a line of its own
         let y; const all = S.side; S.side = S.side.filter(z => z.s < was * (z.t < 0.7 ? 4 : z.t < 2 ? 1.6 : z.t < 5 ? 1.25 : z.t < 11 ? 1.1 : z.t < 23 ? 1.04 : 1.01)).sort((a, b) => a.s - b.s).slice(0, 6); for (const z of all) if (!S.side.includes(z) && z.s < 1.6 * was) S.past.push(z.p); if (S.past.length > 8) S.past.splice(0, S.past.length - 8); if (S.side.length < 2 || S.side.length < 6 && R.next() < 0.35) { const b = this.branch(best); if (!b) { S.dry += 0.2; continue } y = { p: b[0], n: b[1], t: 0, s: this.score(b[0]) }; S.side.push(y) } else y = S.side.reduce((a, b) => b.s * (1 + 0.02 * b.t) < a.s * (1 + 0.02 * a.t) ? b : a)
         const w = Math.min(y.t < 0.7 ? 0.8 : y.t < 2 ? 1.5 : 3, Math.max(0.1, (end - now()) / 1000)); y.p = y.t < 8 ? this.brush(y.p, w) : R.next() < 0.7 ? this.anneal(y.p, w, 0.02) : this.brush(y.p, w); y.t += w; y.s = this.score(y.p); if (y.s < was - 1e-6) { if (log) console.log('  line', y.n, y.t.toFixed(0) + ' s', (was / 3600).toFixed(2), '->', (y.s / 3600).toFixed(2)); const p = y.p; Object.assign(y, { p: best, s: was, n: 'was', t: 8 }); best = p; S.dry = 0 } note('line', was, this.score(best), t); continue
