@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:26",
+ "time": "2026-12-24T02:31",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.7,
+ "load": 5.5,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "02:04:13 def90      133.61 -> 133.61 h, 59 s | 2.78 to 62.78 h: 133.61 -> 133.61 h, free 6.67, program 6.55, 0 of 7 exchanges",
-  "02:12:39 all80      555.30 -> 555.30 h, 44 s | 0.00 to 168.68 h: 555.30 -> 555.30 h, free 158.25, program 157.98, 0 of 0 exchanges",
   "02:13:04 att90      113.19 -> 113.19 h, 24 s | 7.30 to 67.30 h: 113.19 -> 113.19 h, free 1.28, program 1.28, 0 of 0 exchanges",
   "02:21:38 all99m_over 6084.87 -> 6084.19 h, 513 s | 3892.33 to 5718.80 h: 6084.19 -> 6084.19 h, free 1574.57, program 1464.55, 0 of 5 exchanges",
   "02:23:24 all70      269.90 -> 269.90 h, 105 s | exchange of 0.5 h: program 73.96 -> 73.86 h; plan 275.29 h, 5.39 h; 5 s FAIL 1 TypeError: U[k] is not iterable",
-  "02:24:09 def99      217.89 -> 217.89 h, 44 s | 17.44 to 77.44 h: 217.89 -> 217.89 h, free 5.65, program 5.59, 0 of 7 exchanges"
+  "02:24:09 def99      217.89 -> 217.89 h, 44 s | 17.44 to 77.44 h: 217.89 -> 217.89 h, free 5.65, program 5.59, 0 of 7 exchanges",
+  "02:28:42 all80      555.04 -> 555.04 h, 110 s | 127.91 to 227.68 h: 555.04 -> 555.04 h, free 96.87, program 96.46, 0 of 7 exchanges",
+  "02:28:46 att90      113.19 -> 113.19 h, 3 s | 11.89 to 71.89 h: 113.19 -> 113.19 h, free 0.18, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:18:10 hp50       14.826 -> 14.826 h 60 blocks 360 near 16.0",
-  "02:18:42 hp60       27.682 -> 27.682 h 77 blocks 167",
-  "02:21:30 hp70       58.341 -> 57.164 h 134 blocks 330 str90 58.1 | stretch 0.68/90 invest 0.12/15 trim 0.07/0 hoist 0.03/28 forgo 0.02/5 later 0.00/0 kitchen 0.00/1 unload 0.00/0 coins 0.00/0 looks 0.00/2 guards 0.00/0"
+  "02:30:56 hp20       1.363 -> 1.363 h 15 blocks 492",
+  "02:31:26 hp30       3.528 -> 3.528 h 28 blocks 340",
+  "02:31:35 def90      133.602 -> 133.597 h 199 blocks 279 | stretch 0.00/71 hoist 0.00/31 coins 0.00/0 forgo 0.00/10 looks 0.00/2 guards 0.00/0 later 0.00/0 unload 0.00/0 invest 0.00/15 kitchen 0.00/4 trim 0.00/3"
  ]
 }
