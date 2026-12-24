@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:33",
+ "time": "2026-12-24T10:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 6.4,
+ "load": 5.4,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "10:18:02 all99      1622.62 -> 1621.98 h, 407 s | 499.83 to 1006.43 h: 1622.62 -> 1622.62 h, free 434.76, program 420.16, 0 of 7 exchanges",
-  "10:20:52 item_Slayer_Upgrade_Kit_Master 1128.54 -> 1124.67 h, 169 s | 59.85 to 338.43 h: 1128.54 -> 1128.54 h, free 64.97, program 63.61, 0 of 7 exchanges",
   "10:23:23 all90      919.92 -> 919.92 h, 150 s | 34.53 to 184.98 h: 919.92 -> 919.92 h, free 176.27, program 175.38, 0 of 7 exchanges",
   "10:31:09 all99      1621.80 -> 1621.59 h, 465 s | 0.00 to 1102.66 h: 1621.80 -> 1621.80 h, free 957.47, program 938.32, 0 of 6 exchanges",
   "10:31:16 str99      193.89 -> 193.89 h, 7 s | 49.03 to 109.03 h: 193.89 -> 193.89 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "10:32:58 all99      1621.59 -> 1621.59 h, 102 s | 49.19 to 452.40 h: 1621.59 -> 1621.59 h, free 406.31, program 406.65, 0 of 0 exchanges"
+  "10:32:58 all99      1621.59 -> 1621.59 h, 102 s | 49.19 to 452.40 h: 1621.59 -> 1621.59 h, free 406.31, program 406.65, 0 of 0 exchanges",
+  "10:35:49 all90      919.85 -> 919.81 h, 170 s | 11.09 to 150.48 h: 919.85 -> 919.85 h, free 112.78, program 112.00, 0 of 7 exchanges",
+  "10:37:37 dung_Earth_God_Dungeon 152.46 -> 149.31 h, 108 s | 62.90 to 122.90 h: 149.31 -> 149.31 h, free 39.21, program 38.73, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:28:28 range10    0.355 -> 0.355 h 10 blocks 1018",
-  "10:29:07 range20    0.998 -> 0.998 h 16 blocks 1650 smith10@0.0 1.0",
-  "10:29:32 range30    2.330 -> 2.330 h 17 blocks 629"
+  "10:35:09 range50    10.172 -> 10.172 h 54 blocks 257 all99m_over@0.1 10.2",
+  "10:36:01 range60    17.847 -> 17.847 h 121 blocks 228",
+  "10:37:12 range70    31.668 -> 31.519 h 164 blocks 173 near 31.6"
  ]
 }
