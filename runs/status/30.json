@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:30",
+ "time": "2026-12-24T07:35",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 3.9,
+ "load": 5.3,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "07:03:35 item_Burning_Essence 1189.34 -> 1188.16 h, 236 s | 164.70 to 457.96 h: 1188.98 -> 1188.16 h, free 202.49, program 201.71, 5 of 14 exchanges",
   "07:06:59 all99      1640.35 -> 1640.20 h, 203 s | 420.89 to 908.46 h: 1640.35 -> 1640.35 h, free 417.83, program 416.61, 0 of 0 exchanges",
   "07:14:31 all90      923.21 -> 923.21 h, 451 s | 0.00 to 557.66 h: 923.21 -> 923.21 h, free 473.31, program 471.49, 0 of 5 exchanges",
   "07:22:10 item_Gods_Enhancement_Scroll_Augmented 970.15 -> 927.81 h, 458 s | 158.24 to 815.36 h: 970.15 -> 970.15 h, free 236.43, program 227.40, 0 of 4 exchanges",
   "07:24:40 all80      551.68 -> 551.68 h, 149 s | 103.88 to 250.65 h: 551.68 -> 551.68 h, free 121.41, program 120.86, 0 of 7 exchanges",
-  "07:29:09 all99      1636.33 -> 1635.83 h, 268 s | 34.54 to 402.74 h: 1636.33 -> 1636.33 h, free 322.97, program 320.83, 0 of 7 exchanges"
+  "07:29:09 all99      1636.33 -> 1635.83 h, 268 s | 34.54 to 402.74 h: 1636.33 -> 1636.33 h, free 322.97, program 320.83, 0 of 7 exchanges",
+  "07:35:16 item_Shield_Of_Melee_Power 1896.08 -> 1891.32 h, 366 s | 0.00 to 1279.48 h: 1896.07 -> 1896.07 h, free 252.17, program 249.57, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:24:46 item_Dragon_Enhancement_Superior 827.261 -> 748.669 h 326 blocks 46 | omit 67.22/40 forgo 7.08/15 looks 2.49/17 stretch 1.51/18 trim 0.29/4 later 0.00/1 guards 0.00/0 invest 0.00/15 kitchen 0.00/0 hoist 0.00/16 ",
-  "07:25:12 item_Guardian_Amulet 658.585 -> 657.072 h 559 blocks 26 item_Burning_Essence@5.3 726.5 | stretch 0.81/16 forgo 0.46/15 later 0.20/12 trim 0.02/2 kitchen 0.01/19 omit 0.00/16 guards 0.00/10 unload 0.00/11 coins 0",
-  "07:27:38 item_Gods_Enhancement_Superior 1241.653 -> 1241.481 h 617 blocks 0 | forgo 0.17/15 unload 0.00/11 invest 0.00/15 omit 0.00/15 looks 0.00/16 kitchen 0.00/10 hoist 0.00/22 coins 0.00/33"
+  "07:30:59 all99m     6369.116 -> 6364.720 h 2728 blocks 0 | shift 8.85/89 ladder 3.11/31 trim 1.29/78 omit 0.00/75 later 0.00/76 spread 0.00/91 coins 0.00/0 forgo 0.00/62 invest 0.00/75 kitchen 0.00/75 rungs 0.00/82 hoist",
+  "07:31:31 item_Burning_Madness_Gloves 1797.169 -> 1783.588 h 710 blocks 12 mine99m_over@24.1 1789.7 | later 5.04/16 stretch 0.97/20 kitchen 0.06/17 omit 0.00/15 coins 0.00/0 looks 0.00/31 invest 0.00/16 guards 0.00/15 hoi",
+  "07:34:06 item_Relentless_Fury_Ring 1564.573 -> 1528.841 h 623 blocks 20 | stretch 32.50/17 later 1.11/16 looks 1.01/15 trim 0.68/7 kitchen 0.42/10 forgo 0.00/15 hoist 0.00/17 guards 0.00/10 omit 0.00/15 unload 0.00/14"
  ]
 }
