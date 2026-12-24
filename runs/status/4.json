@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:09",
+ "time": "2026-12-24T04:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 6.1,
+ "load": 5.4,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "03:50:26 all90      938.21 -> 937.98 h, 230 s | 324.08 to 574.30 h: 938.21 -> 938.21 h, free 221.55, program 217.42, 0 of 7 exchanges",
   "03:50:56 hp80       106.77 -> 106.77 h, 29 s | 0.00 to 60.00 h: 106.77 -> 106.77 h, free 10.14, program 350.60, 0 of 0 exchanges",
   "03:53:32 all60      141.91 -> 141.91 h, 155 s | 41.59 to 101.59 h: 141.91 -> 141.91 h, free 39.70, program 39.41, 0 of 7 exchanges",
   "03:56:50 all99m_over 6037.50 -> 6037.21 h, 198 s | 3458.89 to 4391.69 h: 6037.21 -> 6037.21 h, free 910.42, program 908.38, 0 of 0 exchanges",
   "04:06:58 all99      1651.08 -> 1651.08 h, 142 s | 0.00 to 773.29 h: 1651.08 -> 1651.08 h, free 717.23, program 717.54, 0 of 0 exchanges",
-  "04:07:53 fire99m_over 788.98 -> 788.98 h, 55 s | 130.73 to 373.64 h: 788.98 -> 788.98 h, free 291.94, program 289.61, 0 of 7 exchanges"
+  "04:07:53 fire99m_over 788.98 -> 788.98 h, 55 s | 130.73 to 373.64 h: 788.98 -> 788.98 h, free 291.94, program 289.61, 0 of 7 exchanges",
+  "04:12:54 all99      1651.08 -> 1650.38 h, 300 s | 735.94 to 980.62 h: 1651.08 -> 1651.08 h, free 209.42, program 201.77, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:06:55 summ90     129.982 -> 129.982 h 176 blocks 209 | stretch 0.00/42 trim 0.00/2 later 0.00/4 forgo 0.00/3 hoist 0.00/16 coins 0.00/0 looks 0.00/0 invest 0.00/31 guards 0.00/0 kitchen 0.00/2 omit 0.00/14 unload 0.00",
-  "04:07:25 magic70    37.487 -> 37.487 h 31 blocks 188",
-  "04:07:34 magic60    18.682 -> 18.682 h 26 blocks 808 near 19.3"
+  "04:13:20 magic90    191.508 -> 191.508 h 64 blocks 843 near 212.3 | anneal 0.00/46 invest 0.00/64 kitchen 0.00/0 later 0.00/2 omit 0.00/17 coins 0.00/0 forgo 0.00/1 hoist 0.00/6 guards 0.00/0 unload 0.00/0 looks 0.00/0 t",
+  "04:13:43 fish10     0.293 -> 0.293 h 5 blocks 15677",
+  "04:14:22 fish20     0.700 -> 0.700 h 8 blocks 5323 fish10@0.2 0.7"
  ]
 }
