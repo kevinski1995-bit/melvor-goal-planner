@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:30",
+ "time": "2026-12-24T10:35",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 4.7,
+ "load": 6.1,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "10:08:40 wc99m      282.71 -> 282.71 h, 14 s | 30.74 to 105.83 h: 282.71 -> 282.71 h, free 118.90, program 118.68, 0 of 0 exchanges",
-  "10:10:58 all80      551.47 -> 551.47 h, 137 s | 215.71 to 320.42 h: 551.47 -> 551.47 h, free 68.72, program 68.70, 0 of 0 exchanges",
   "10:18:31 all99      1622.62 -> 1622.36 h, 453 s | 0.00 to 897.61 h: 1622.62 -> 1622.62 h, free 809.87, program 799.90, 0 of 6 exchanges",
   "10:18:40 att99      200.28 -> 200.28 h, 8 s | 143.68 to 200.28 h: 200.28 -> 200.28 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "10:21:47 all90      919.92 -> 919.92 h, 186 s | 325.74 to 606.31 h: 919.92 -> 919.92 h, free 229.93, program 230.29, 0 of 0 exchanges",
-  "10:29:03 all99      1622.36 -> 1621.59 h, 436 s | 1085.25 to 1412.61 h: 1622.36 -> 1622.36 h, free 119.82, program 119.05, 0 of 7 exchanges"
+  "10:29:03 all99      1622.36 -> 1621.59 h, 436 s | 1085.25 to 1412.61 h: 1622.36 -> 1622.36 h, free 119.82, program 119.05, 0 of 7 exchanges",
+  "10:30:42 dung_Earth_God_Dungeon 152.46 -> 149.59 h, 98 s | 19.04 to 79.04 h: 149.59 -> 149.59 h, free 49.25, program 47.85, 0 of 7 exchanges",
+  "10:35:22 all99      1621.59 -> 1621.19 h, 279 s | 35.07 to 512.36 h: 1621.59 -> 1621.59 h, free 419.13, program 415.82, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:24:12 pray40     12.605 -> 12.605 h 62 blocks 255 near 16.1",
-  "10:24:46 slay50     16.682 -> 16.682 h 72 blocks 174",
-  "10:25:45 pray50     19.754 -> 19.753 h 117 blocks 196 all99m_over@0.1 19.8"
+  "10:33:07 all70      268.839 -> 268.833 h 486 blocks 338 | stretch 0.01/219 forgo 0.00/8 invest 0.00/156 later 0.00/24 guards 0.00/3 kitchen 0.00/7 trim 0.00/4 hoist 0.00/41 coins 0.00/16 unload 0.00/108 omit 0.00/75 look",
+  "10:34:07 slay60     30.406 -> 30.406 h 100 blocks 123 near 41.5",
+  "10:35:00 pray60     29.822 -> 29.822 h 117 blocks 112"
  ]
 }
