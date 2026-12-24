@@ -316,6 +316,7 @@ async function plan(m) {
     }
     /* the ways that are always there. A shipped plan for a skill that the goal needs far up, or for a dungeon on the way, makes the character strong enough, and the goal follows from there; for a long one half of it is tried next and so on. Several goals are planned one by one and put together: that works whenever each of them can be reached. The search shortens the rest */
     const go = (Q, g, secs, fixes = 2500) => { Q.until = Date.now() + secs * 1000; try { const p = Q.plan(g); if (Q.repair(p, Infinity, 0, fixes)) return p; Q.why = p.why; return null } finally { Q.until = 0 } }, neat = (Q, p) => { const c = Q.plan(Q.clean(p)); return Q.repair(c, Infinity, 0, 50) && c.T <= p.T ? c : p }
+    const fought = p => p.genes.reduce((s, g, k) => s + (g.k === 'do' && /^(combat|dungeon):/.test(g.a) ? p.snap[k + 1][0] - p.snap[k][0] : 0), 0)
     const sure = (Q, goals, secs) => {
       const end = Date.now() + secs * 1000, need = Q.dungeons(); let b = null; const keep = p => { if (p && (!b || p.T < b.T)) b = p; return p }
       if (Q !== P) for (let n = 0; n < 3 && Date.now() < end && !(n && b && b.T < 36000); n++) keep(go(Q, [], 6, 600)); for (const l of Q !== P ? seedGenes(goals).slice(0, 1) : []) keep(go(Q, from(l), 20))
@@ -357,6 +358,15 @@ async function plan(m) {
       l.sort((x, y) => y.T - x.T); if (l.length > 1) for (const o of [l, l.slice().reverse()]) { const p = go(P, o.flatMap(b => b.genes), 40); if (p) take(neat(P, p)) } if (best && sent === Infinity) post('first')
       if (!best && T.shop.some(y => goal.items.length && y[0] === goal.items[0][0] && y[4].length > 1)) await split(); if (me !== run) return
       if (!best || !left.length && best.T > 0 && !whole) take(sure(P, m.goals, 90)); if (!best) await split(); if (me !== run) return; if (best && sent < Infinity) post('better')
+    }
+    /* a goal that is fought for: how the character fights is settled by the ground it starts from, and the search hardly ever gets from one style to another. So the beginnings of several plans are compared, each cut to the length that suits the goal */
+    if (!old && best && best.T > 36000 && !(m.goals.length > 1) && fought(best) > 0.2 * best.T) {
+      if (sent === Infinity) post('first'); const end = Date.now() + 45000
+      for (const k of ['dung_StrongholdOfMagic', 'range70', 'att70', 'range99', 'dung_Volcanic_Cave']) {
+        if (Date.now() > end) break; if (!seeds[k]) continue; await pause(); if (me !== run) return
+        const g = from(seeds[k]); let c = go(P, g.slice(), 15), lo = 0, hi = g.length; for (let n = 0; n < 5 && hi - lo > 4 && Date.now() < end; n++) { const mid = (lo + hi) >> 1, q = go(P, g.slice(0, mid), 6); if (q && (!c || q.T < c.T)) { c = q; hi = mid } else lo = mid }
+        if (c && c.T < 1.2 * best.T) take(neat(P, c))
+      } if (sent < Infinity) post('better')
     }
     if (!best) for (let n = 0; n < 6 && !best && el() < 400; n++) { await pause(); if (me !== run) return; P.temp = [4, 2, 8][n % 3]; const p = P.plan(); P.until = Date.now() + 60000; if (P.repair(p, Infinity, 0, 3000)) take(p); else P.why = p.why; P.temp = 4; P.until = 0 }
     if (!best && !grace && left < 60) return again(); if (!best) { const w = P.why || {}; return send({ type: 'fail', id: m.id, kind: w.kind || '?', what: w.kind === 'item' || w.kind === 'glove' ? T.items[w.what] : w.kind === 'xp' ? T.skills[w.what] : null }) }
