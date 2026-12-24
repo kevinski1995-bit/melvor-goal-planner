@@ -75,13 +75,14 @@ function behind(P, T, C, g, p, secs, log = 0, shelf = disk()) {
     const e = last(h, d.seconds); if (!e.xp) continue; let r = d.seconds; for (let s = 0; s < nS; s++) if (cost[s] > 0 && e.xp[s] < end.xp[s]) r += cost[s] * Math.min(1, (end.xp[s] - e.xp[s]) / Math.max(1, gain[s])); for (const [d, i, q] of other) r += d * (i < 0 ? 0.5 : 1 - Math.min(1, e.items[i] / Math.max(1, q))); if (r < 1.2 * p.T) l.push([r, h, t, d.seconds, Math.min(t < Infinity ? t - d.seconds : 0.5 * d.seconds, d.seconds)])
   } l.sort((a, b) => b[4] - a[4]); if (log) console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s,`, l.length, 'plans to build on:', l.slice(0, 8).map(z => `${z[1]} ${(z[3] / H).toFixed(0)}${z[2] < Infinity ? ' instead of ' + (z[2] / H).toFixed(0) : ''}, in all ${(z[0] / H).toFixed(0)}`).join('; '))
   for (const [, h, t, s] of l) {
-    if (left() < 0.25 * secs) break; tried.add(key(h, s)); n++; let x; try { x = blocks(h) } catch { continue } const k = t < Infinity ? p.snap.findIndex(z => z[0] >= t - 1) : 0, say = []
+    if (left() < (n ? 0.45 : 0.25) * secs) break; tried.add(key(h, s)); n++; let mine = null; const t1 = Date.now(), all = Math.min(left(), Math.max(60, 0.55 * secs)), rest = () => Math.min(left(), all - (Date.now() - t1) / 1000); let x; try { x = blocks(h) } catch { continue } const k = t < Infinity ? p.snap.findIndex(z => z[0] >= t - 1) : 0, say = []
     for (const tail of [p.genes.slice(Math.max(0, k)), []]) {
-      const q = P.plan([...x.map(y => ({ ...y })), ...tail.map(y => ({ ...y }))]), due = P.due; P.due = Date.now() + 1000 * Math.max(5, Math.min(left(), 0.4 * secs)); let ok = false; try { ok = P.repair(q, 1.1 * (best || p).T, 0, 3000, !tail.length) } finally { P.due = due }
-      let z = null; if (ok) { const c = P.plan(P.clean(q)); z = P.repair(c, Infinity, 0, 60) && c.T <= q.T ? c : q; if (!best || z.T < best.T) { best = z; from = h } } say.push(z ? (z.T / H).toFixed(1) : 'no ' + (q.why ? q.why.kind : '?'))
-    } if (log) console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s, behind ${h}:`, say.join(', '))
-  }
-  if (best && left() > 1) best = P.forgo(best, left() * 0.5).p; if (best && left() > 5) best = P.omit(best, left()).p; return [best, from, n]
+      const q = P.plan([...x.map(y => ({ ...y })), ...tail.map(y => ({ ...y }))]), due = P.due; P.due = Date.now() + 1000 * Math.max(5, 0.3 * all); let ok = false; try { ok = P.repair(q, 1.3 * p.T, 0, 3000, !tail.length) } finally { P.due = due }
+      let z = null; if (ok) { const c = P.plan(P.clean(q)); z = P.repair(c, Infinity, 0, 60) && c.T <= q.T ? c : q; if (!mine || z.T < mine.T) mine = z } say.push(z ? (z.T / H).toFixed(1) : 'no ' + (q.why ? q.why.kind : '?'))
+    }
+    if (mine) { mine = P.forgo(mine, rest() * 0.4).p; mine = P.omit(mine, rest() * 0.5).p; if (P.loot < Infinity) mine = P.unload(mine, rest() * 0.2); if (rest() > 2) mine = P.forgo(mine, rest()).p; say.push('then ' + (mine.T / H).toFixed(1)); if (!best || mine.T < best.T) { best = mine; from = h } }      // the hours that a base saves show only then: what comes out longer at first is often the shorter one in the end
+    if (log) console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s, behind ${h}:`, say.join(', '))
+  } return [best, from, n]
 }
 module.exports = { nest, reach, starts, quick, rescue, behind }
 

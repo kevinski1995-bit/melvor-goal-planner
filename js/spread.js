@@ -8,7 +8,7 @@ const share = (P, C, g, D, model) => {
   const f = path.join(D, g + '.json'), load = () => { try { return JSON.parse(fs.readFileSync(f)) } catch { return null } }, when = () => { try { return fs.statSync(f).mtimeMs } catch { return 0 } }; let seen = 0, base = Infinity
   P.newest = p => { const t = when(); if (t === seen) return p; seen = t; const d = load(); if (!d || d.model !== model || d.seconds >= Math.min(p.T, base) - 1) return p; base = d.seconds; let q; try { q = P.plan(d.genes.map(x => C.from(x))) } catch { return p } return P.repair(q, Infinity, 0, 60) && q.T < p.T ? P.strip(q) : p }
   P.publish = p => {      // only what also holds when it is played from the start
-    let q = P.plan(p.genes.slice()); if (!P.repair(q, Infinity, 0, 60)) return false; q = P.strip(q); const d = load(); if (d && d.model === model && q.T >= d.seconds - 1e-6) return false; const t = f + '.tmp' + process.pid
+    let q = P.plan(p.genes.slice()); if (!P.repair(q, Infinity, 0, 60)) return false; q = P.strip(q); const d = load(); if (d && (d.model > model || d.model === model && q.T >= d.seconds - 1e-6)) return false; const t = f + '.tmp' + process.pid
     fs.writeFileSync(t, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), way: C.way(P, q), by: 'js', model, time: new Date().toISOString() })); for (let n = 0; ; n++) try { fs.renameSync(t, f); break } catch (e) { if (n > 20) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200) }; seen = when(); base = q.T; return true
   }
 }
@@ -71,6 +71,27 @@ const rungs = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) =
     stat.tried++; const c0 = Date.now(); let ok = P.repair(q, S.length > 2 ? p.T : p.T * (1 + Math.min(0.02, 0.002 * one.length)), i, 80), r = q; const t1 = ok ? q.T : 0; if (ok && S.length < 3 && P.score(q) >= P.score(p) - 1e-3) { const beat = P.beat; P.beat = p.T; r = spread(P, q, Math.min(8, Math.max(1, (end - Date.now()) / 1000)), () => { }).p; P.beat = beat }
     if (log) console.log('rungs', P.names[s], 'level', X, one.length, 'masteries', more.length ? 'with ' + more.map(m => T.mids[m].split(':')[1]).join('+') : '', ok ? ((t1 - p.T) / 3600).toFixed(2) + ' -> ' + ((r.T - p.T) / 3600).toFixed(2) + ' h' : q.why?.kind, Date.now() - c0, 'ms'); if (ok && P.score(r) < P.score(p) - 1) { stat.ok++; p = r; dull.delete(s); found(p) }
   } return { p, stat }
+}
+/* The order in which the pool pays the masteries, as one list (gene 'ord' with a list of [mastery, up to this amount]), all of them in stages: the first levels are the slowest ones to train, and every level adds to what all actions of the skill
+   earn. Without it the pool pays one mastery after the other, the slowest one first. The list is changed step by step (annealing): how far all, some or one of them are paid, their order, one more stage, a new list from a later block on */
+const ladder = (P, p, secs, found = p => P.publish?.(p), log = process.env.LOG) => {
+  const t0 = Date.now(), T = P.T, R = P.rng, stat = { tried: 0, ok: 0, from: p.T }, S = [...new Set(P.goal.mxp.map(z => T.mskill[z[0]]))].filter(s => s !== P.AGI && P.cap[s] > 0), wide = S.length > 2; let cur = p; if (!S.length) return { p, stat }
+  const at = L => L >= 99 ? X99 : P.X(L) + 1, lv = x => P.level(x - 1), few = (n, w) => R.next() < n ? 1 : 1 + R.int(w)
+  while (Date.now() - t0 < 1000 * secs) {
+    if (P.newest) { const q = P.newest(p); if (q !== p) cur = p = q } const f = (Date.now() - t0) / 1000 / secs, cold = wide || f > 0.85; if (cold && cur.T > p.T) cur = p
+    const g = cur.genes, on = g.map((x, k) => x.k === 'ord' && x.l ? k : -1).filter(k => k >= 0), s = R.of(S), k0 = on.length ? R.of(on) : -1, old = k0 < 0 ? [] : g[k0].l, mine = old.filter(z => T.mskill[z[0]] === s), rest = old.filter(z => T.mskill[z[0]] !== s), all = (P.order(P.start_, s) || []).map(z => z.m); if (!all.length) continue
+    let l = null, h = null, from = Math.max(0, k0); const r = R.next(), n = mine.length
+    if (!n || r < 0.06) { const x = at(60 + R.int(40)); l = (n ? mine.map(z => z[0]) : all).map(m => [m, x]) }
+    else if (r < 0.12) { const one = g.map((x, k) => x.k === 'ord' && !x.l && T.mskill[x.m] === s ? k : -1).filter(k => k >= 0); if (!one.length) continue; const k = R.int(one.length), no = new Set(one.slice(k, k + few(0.6, 6))); h = g.filter((_, j) => !no.has(j)); from = one[k] }
+    else if (r < 0.42) { const i = R.int(n), w = few(0.4, 12), d = (R.next() < 0.5 ? -1 : 1) * (1 + R.int(12)); l = mine.map((z, j) => j >= i && j < i + w ? [z[0], at(Math.max(2, Math.min(99, lv(z[1]) + d)))] : z) }
+    else if (r < 0.62) { l = mine.slice(); const b = l.splice(R.int(n), few(0.5, 6)); l.splice(R.int(l.length + 1), 0, ...b) }
+    else if (r < 0.68) { const i = R.int(n); l = mine.map((z, j) => j === i ? [z[0], X99] : z) }
+    else if (r < 0.74) { const i = R.int(n), w = few(0.6, 6); l = mine.filter((_, j) => j < i || j >= i + w) }
+    else if (r < 0.9) { if (n > 12 * all.length) continue; const x = at(20 + R.int(75)), i = R.next() < 0.6 ? 0 : R.int(n); l = [...mine.slice(0, i), ...[...new Set(mine.slice(i).map(z => z[0]))].map(m => [m, x]), ...mine.slice(i)] }
+    else { if (on.length > 5) continue; const x = at(70 + R.int(30)); from = 1 + R.int(g.length - 1); h = g.slice(); h.splice(from, 0, { k: 'ord', l: [...rest, ...(n && R.next() < 0.5 ? mine : all.map(m => [m, x]))] }) }
+    if (!h) { const x = { k: 'ord', l: [...rest, ...l] }; h = g.slice(); if (k0 < 0) h.unshift(x); else h[k0] = x } const q = P.clone(cur); q.genes = h; stat.tried++
+    if (!P.repair(q, cur.T + (cold ? -1 : -0.002 * (1 - f) ** 2 * p.T * Math.log(1 - R.next())), from, 120)) continue; cur = q; if (P.score(q) < P.score(p) - 1) { p = q; stat.ok++; found(p) }
+  } if (log) console.log('ladder', stat.tried, 'tried', stat.ok, 'better', (stat.from / 3600).toFixed(2), '->', (p.T / 3600).toFixed(2), 'h'); return { p, stat }
 }
 /* upgrades that are missing or bought too late: what each one would save in the rest of the whole plan, measured on a sample of blocks (no block alone is long enough to pay for the dear ones) */
 const invest = (P, p, secs, found = p => P.publish?.(p)) => {
@@ -295,7 +316,7 @@ const forgo = (P, p, secs, found = p => P.publish?.(p)) => P.forgo(p, secs, foun
 const guards = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.hit > 0, (p, b) => P.guard(p, b))
 const kitchen = (P, p, secs, found = p => P.publish?.(p)) => spare(P, p, secs, found, a => a.kind === 'cooking', (p, b) => { const w = P.aside(p, b), { sd, ...x } = p.genes[b]; return w && [...w.buy, w.sd ? { ...x, sd: w.sd } : x] })
 const SUP = P => P.sup_ ||= [...new Set([...P.T.acts, P.course].flatMap(a => a.kind === 'combat' || !a.combos ? [] : a.combos.flatMap(z => [...z.tabs.map(q => q[0]), ...z.cons.map(q => q[0]), ...(z.pot ? [z.pot[0]] : [])])))]
-module.exports = { shelves, aims, coins, guards, forgo, kitchen, looks, tighten, shift, later, outfit, share, trim, rotate, steady, spread, rungs, invest, loosen, equip }
+module.exports = { shelves, aims, coins, guards, forgo, kitchen, looks, tighten, shift, later, outfit, share, trim, rotate, steady, spread, rungs, ladder, invest, loosen, equip }
 if (require.main === module) {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))
