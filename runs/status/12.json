@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:08",
+ "time": "2026-12-24T09:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 6.5,
+ "load": 4.8,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "08:58:07 all99      1627.49 -> 1627.49 h, 101 s | 517.97 to 793.52 h: 1627.49 -> 1627.49 h, free 258.64, program 258.39, 0 of 0 exchanges",
-  "08:58:33 thiev99    199.72 -> 199.72 h, 25 s | 8.93 to 68.93 h: 199.72 -> 199.72 h, free 116.63, program 115.63, 0 of 7 exchanges",
   "09:00:14 all90      921.35 -> 921.35 h, 100 s | 294.32 to 460.97 h: 921.35 -> 921.35 h, free 154.20, program 154.04, 0 of 0 exchanges",
   "09:01:58 all99      1627.49 -> 1627.37 h, 104 s | 65.53 to 354.88 h: 1627.49 -> 1627.49 h, free 267.97, program 267.26, 0 of 0 exchanges",
   "09:02:40 dung_StrongholdOfTheGods 657.00 -> 657.00 h, 41 s | 178.59 to 275.66 h: 657.00 -> 657.00 h, free 61.07, program 61.07, 0 of 0 exchanges",
-  "09:04:57 all80      551.48 -> 551.48 h, 80 s | 30.76 to 168.73 h: 551.48 -> 551.48 h, free 128.65, program 127.38, 0 of 7 exchanges"
+  "09:04:57 all80      551.48 -> 551.48 h, 80 s | 30.76 to 168.73 h: 551.48 -> 551.48 h, free 128.65, program 127.38, 0 of 7 exchanges",
+  "09:10:52 all99      1630.39 -> 1630.39 h, 354 s | 127.13 to 820.53 h: 1630.39 -> 1630.39 h, free 628.59, program 622.71, 0 of 7 exchanges",
+  "09:12:18 range99    221.82 -> 221.82 h, 85 s | 0.00 to 66.61 h: 221.82 -> 221.82 h, free 25.34, program 24.10, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:03:36 round 0: 396 goals, 30 s each",
-  "09:06:43 item_Slayer_Upgrade_Kit_Master 1437.031 -> 1174.340 h 529 blocks 0 item_Slayer_Leather_Body_Master 1239.5 | forgo 38.67/16 kitchen 26.30/20 later 0.14/18 stretch 0.08/17 looks 0.00/21 invest 0.00/17 hoist 0.00/2",
-  "09:08:13 item_Ring_Of_Power 1965.672 -> 1965.672 h 634 blocks 2 | omit 0.00/18 coins 0.00/22 looks 0.00/29 stretch 0.00/15 hoist 0.00/46 kitchen 0.00/34"
+  "09:08:13 item_Ring_Of_Power 1965.672 -> 1965.672 h 634 blocks 2 | omit 0.00/18 coins 0.00/22 looks 0.00/29 stretch 0.00/15 hoist 0.00/46 kitchen 0.00/34",
+  "09:09:05 item_Shield_Of_Melee_Power 1971.798 -> 1950.118 h 644 blocks 0 | later 14.34/19 trim 6.58/15 coins 0.74/25 kitchen 0.00/37 looks 0.00/35 unload 0.00/5",
+  "09:10:13 item_Cursed_Hands 1247.366 -> 1243.948 h 582 blocks 52 | trim 3.42/7 invest 0.00/16 hoist 0.00/29 coins 0.00/0 stretch 0.00/18 kitchen 0.00/15 looks 0.00/16 unload 0.00/13 guards 0.00/2 omit 0.00/16 later 0.00/4"
  ]
 }
