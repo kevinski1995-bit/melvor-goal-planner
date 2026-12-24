@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T16:38",
- "stage": "check",
+ "time": "2026-12-24T16:43",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 7.4,
- "free": 14.6,
+ "jobs": 2,
+ "load": 6,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "13:17:57 all90      918.62 -> 918.62 h, 195 s | 156.70 to 386.94 h: 918.62 -> 918.62 h, free 204.95, program 204.71, 0 of 0 exchanges",
   "13:18:52 agi90      125.09 -> 125.09 h, 53 s | 0.00 to 60.00 h: 125.09 -> 125.09 h, free 11.15, program 10.20, 0 of 7 exchanges",
   "13:20:37 all80      551.45 -> 551.45 h, 104 s | 16.07 to 116.84 h: 551.45 -> 551.45 h, free 90.19, program 89.85, 0 of 7 exchanges",
   "13:56:26 all99      1617.87 -> 1617.87 h, 454 s | 235.34 to 914.10 h: 1617.87 -> 1617.87 h, free 630.35, program 628.00, 0 of 6 exchanges",
   "14:59:44 all99      1617.87 -> 1617.87 h, 138 s | 200.28 to 489.09 h: 1617.87 -> 1617.87 h, free 288.22, program 287.59, 0 of 0 exchanges",
-  "15:32:25 all99      1617.87 -> 1617.87 h, 314 s | 0.00 to 789.44 h: 1617.87 -> 1617.87 h, free 713.72, program 712.88, 0 of 0 exchanges"
+  "15:32:25 all99      1617.87 -> 1617.87 h, 314 s | 0.00 to 789.44 h: 1617.87 -> 1617.87 h, free 713.72, program 712.88, 0 of 0 exchanges",
+  "16:41:14 all99      1617.87 -> 1617.87 h, 91 s | 0.00 to 378.56 h: 1617.87 -> 1617.87 h, free 353.64, program 352.80, 0 of 0 exchanges"
  ],
  "plans": [
-  "15:33:28 item_Poison_Essence 1137.117 -> 1136.181 h 531 blocks 35 | coins 0.50/6 trim 0.40/8 stretch 0.04/24 hoist 0.00/15 omit 0.00/15 invest 0.00/16 unload 0.00/14 kitchen 0.00/16 looks 0.00/16 guards 0.00/2 later 0.00",
-  "15:46:47 round 0: 594 goals, 30 s each",
-  "15:47:22 item_Adamant_Helmet_T_G 18.405 -> 18.405 h 39 blocks 103"
+  "16:40:17 item_Adamant_Helmet_T_S 15.592 -> 15.592 h 38 blocks 259",
+  "16:42:28 item_Tormented_Ring 240.385 -> 236.075 h 174 blocks 4 | relay 2.22/6 forgo 0.83/16 strive 0.52/15 sooner 0.46/15 trim 0.14/3 tidy 0.13/15 hoist 0.00/16 coins 0.00/15 kitchen 0.00/6 unload 0.00/11 invest 0.00/17 ",
+  "16:43:44 item_Poison_Virulence_Ring 1344.301 -> 1344.275 h 599 blocks 0 | trim 0.02/4 tidy 0.01/15 later 0.00/15 looks 0.00/16 omit 0.00/15 kitchen 0.00/32 hoist 0.00/21 guards 0.00/3 coins 0.00/0 sooner 0.00/13"
  ]
 }
