@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T15:29",
+ "time": "2026-12-24T15:34",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 7,
- "free": 8.2,
+ "load": 4.9,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "13:15:24 def99      213.72 -> 213.72 h, 7 s | 54.60 to 114.60 h: 213.72 -> 213.72 h, free 0.02, program 0.00, 0 of 0 exchanges",
-  "13:16:37 all99      1618.04 -> 1618.04 h, 72 s | 0.00 to 289.38 h: 1618.04 -> 1618.04 h, free 290.77, program 292.28, 0 of 0 exchanges",
   "13:19:34 all90      918.62 -> 918.62 h, 176 s | 304.20 to 419.32 h: 918.62 -> 918.62 h, free 110.24, program 110.26, 0 of 0 exchanges",
   "13:20:08 fire99m    817.46 -> 817.46 h, 33 s | 606.97 to 735.85 h: 817.46 -> 817.46 h, free 162.32, program 162.32, 0 of 0 exchanges",
   "13:55:26 all99      1617.87 -> 1617.87 h, 351 s | 551.33 to 845.47 h: 1617.87 -> 1617.87 h, free 260.32, program 258.91, 0 of 7 exchanges",
-  "13:55:53 att90      113.11 -> 113.11 h, 26 s | 5.46 to 65.46 h: 113.11 -> 113.11 h, free 2.31, program 2.31, 0 of 0 exchanges"
+  "13:55:53 att90      113.11 -> 113.11 h, 26 s | 5.46 to 65.46 h: 113.11 -> 113.11 h, free 2.31, program 2.31, 0 of 0 exchanges",
+  "15:31:02 all99      1617.87 -> 1617.87 h, 183 s | 148.88 to 455.07 h: 1617.87 -> 1617.87 h, free 321.80, program 320.75, 0 of 7 exchanges",
+  "15:31:46 att90      113.11 -> 113.11 h, 43 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.29, 0 of 7 exchanges"
  ],
  "plans": [
-  "15:27:58 round 0: 594 goals, 30 s each",
-  "15:29:04 item_Adamant_Platebody_T_S 10.248 -> 9.287 h 102 blocks 242 item_Adamant_Platebody_T_G 10.0 | on top of it: own_astro_Qimican_s1_1 108.8 stays, own_astro_Qimican_s1_2 108.8 stays",
-  "15:29:28 str10      0.231 -> 0.231 h 11 blocks 4643"
+  "15:33:01 str50      7.680 -> 7.538 h 38 blocks 367",
+  "15:33:42 str60      14.700 -> 14.700 h 56 blocks 1012 near 15.7",
+  "15:34:14 item_Adamant_Platelegs_T_S 11.785 -> 11.642 h 102 blocks 665"
  ]
 }
