@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:13",
+ "time": "2026-12-24T12:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 4.7,
+ "load": 5.2,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "10:48:36 str90      99.77 -> 99.77 h, 27 s | 12.54 to 72.54 h: 99.77 -> 99.77 h, free 2.37, program 2.37, 0 of 0 exchanges",
-  "11:57:57 herb99     84.00 -> 84.00 h, 11 s | 0.00 to 60.00 h: 84.00 -> 84.00 h, free 81.45, program 81.45, 0 of 0 exchanges",
   "11:59:05 all80      551.45 -> 551.45 h, 68 s | 114.41 to 198.05 h: 551.45 -> 551.45 h, free 79.21, program 79.21, 0 of 0 exchanges",
   "12:01:03 all99      1618.75 -> 1618.75 h, 118 s | 504.53 to 714.63 h: 1618.75 -> 1618.75 h, free 200.74, program 200.69, 0 of 0 exchanges",
   "12:05:11 herb99     84.00 -> 84.00 h, 12 s | 3.80 to 63.80 h: 84.00 -> 84.00 h, free 79.17, program 79.08, 0 of 0 exchanges",
-  "12:06:31 all80      551.45 -> 551.45 h, 79 s | 33.33 to 142.37 h: 551.45 -> 551.45 h, free 96.11, program 95.44, 0 of 7 exchanges"
+  "12:06:31 all80      551.45 -> 551.45 h, 79 s | 33.33 to 142.37 h: 551.45 -> 551.45 h, free 96.11, program 95.44, 0 of 7 exchanges",
+  "12:14:35 all99      1618.75 -> 1618.58 h, 483 s | 53.59 to 1034.27 h: 1618.75 -> 1618.75 h, free 864.64, program 845.74, 0 of 6 exchanges",
+  "12:16:41 item_Burning_Madness_Ring 1482.96 -> 1482.96 h, 126 s | 596.40 to 898.01 h: 1482.96 -> 1482.96 h, free 38.38, program 38.38, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:09:24 fletch10   0.308 -> 0.308 h 4 blocks 14775 near 0.3",
-  "12:09:48 fletch20   0.732 -> 0.732 h 8 blocks 5465",
-  "12:12:12 mast_Rune_Gloves99 105.286 -> 104.391 h 142 blocks 2860 | stretch 0.84/100 forgo 0.03/1 trim 0.02/0 omit 0.00/7 hoist 0.00/6 later 0.00/0 unload 0.00/0 invest 0.00/22 guards 0.00/0 kitchen 0.00/0 looks 0.00/0 co"
+  "12:15:06 fletch40   2.688 -> 2.688 h 19 blocks 4189 near 2.7",
+  "12:15:32 fletch50   4.664 -> 4.664 h 43 blocks 1459",
+  "12:18:09 mast_Rune_Platebody99 112.906 -> 112.864 h 79 blocks 2376  112.9 | anneal 0.00/75 trim 0.00/0 hoist 0.00/7 omit 0.00/6 kitchen 0.00/0 forgo 0.00/1 unload 0.00/0 looks 0.00/0 guards 0.00/1 coins 0.00/0 later 0.00"
  ]
 }
