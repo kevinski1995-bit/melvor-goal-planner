@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:46",
+ "time": "2026-12-24T08:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.1,
+ "load": 5.8,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "08:27:46 all99      1629.50 -> 1629.50 h, 80 s | 0.00 to 260.92 h: 1629.50 -> 1629.50 h, free 296.32, program 298.05, 0 of 0 exchanges",
-  "08:28:35 hp90       208.21 -> 208.21 h, 48 s | 14.34 to 74.34 h: 208.21 -> 208.21 h, free 7.10, program 6.82, 0 of 7 exchanges",
   "08:36:04 all99      1629.50 -> 1628.77 h, 449 s | 0.00 to 946.56 h: 1629.50 -> 1629.50 h, free 854.15, program 850.60, 0 of 6 exchanges",
   "08:38:34 all90      921.61 -> 921.58 h, 149 s | 292.22 to 548.79 h: 921.61 -> 921.61 h, free 223.30, program 224.69, 0 of 0 exchanges",
   "08:39:41 item_Dragon_Enhancement_Superior 742.37 -> 742.37 h, 67 s | 53.78 to 283.62 h: 742.37 -> 742.37 h, free 28.97, program 28.74, 0 of 7 exchanges",
-  "08:41:15 all80      551.52 -> 551.52 h, 94 s | 36.88 to 171.95 h: 551.52 -> 551.52 h, free 124.66, program 123.38, 0 of 7 exchanges"
+  "08:41:15 all80      551.52 -> 551.52 h, 94 s | 36.88 to 171.95 h: 551.52 -> 551.52 h, free 124.66, program 123.38, 0 of 7 exchanges",
+  "08:49:31 all99      1628.74 -> 1627.95 h, 495 s | 241.78 to 1208.79 h: 1628.74 -> 1628.74 h, free 724.00, program 660.79, 0 of 4 exchanges",
+  "08:50:49 item_Ring_Of_Power 1890.42 -> 1890.42 h, 77 s | 673.30 to 905.16 h: 1890.42 -> 1890.42 h, free 79.66, program 79.66, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:43:12 all50      69.605 -> 69.599 h 304 blocks 1000 | trim 0.00/5 stretch 0.00/294 later 0.00/15 coins 0.00/8 kitchen 0.00/10 unload 0.00/264 omit 0.00/110 forgo 0.00/14 invest 0.00/78 guards 0.00/2 hoist 0.00/11",
-  "08:44:57 att99      200.286 -> 200.282 h 153 blocks 125 | invest 0.00/31 later 0.00/0 stretch 0.00/17 coins 0.00/0 looks 0.00/11 trim 0.00/1 kitchen 0.00/1 omit 0.00/30 forgo 0.00/5 guards 0.00/0 unload 0.00/23 hoist 0.0",
-  "08:45:49 str99      193.866 -> 193.866 h 187 blocks 60 near 204.7 | hoist 0.00/30 later 0.00/0 forgo 0.00/11 kitchen 0.00/1 unload 0.00/14 stretch 0.00/38 guards 0.00/0 trim 0.00/0 omit 0.00/15 invest 0.00/17 looks 0.00/"
+  "08:48:35 hp99       386.650 -> 386.650 h 228 blocks 61 item_Gods_Enhancement_Scroll_Augmented 388.0 | looks 0.00/24 omit 0.00/15 trim 0.00/0 stretch 0.00/33 later 0.00/1 invest 0.00/16 coins 0.00/0 hoist 0.00/16 unload 0",
+  "08:50:58 range99    221.824 -> 221.824 h 196 blocks 22 | guards 0.00/0 coins 0.00/0 later 0.00/0 trim 0.00/1 unload 0.00/12 stretch 0.00/19 invest 0.00/30 hoist 0.00/28 omit 0.00/16 looks 0.00/15 kitchen 0.00/11 forgo 0.",
+  "08:51:45 all40      46.816 -> 46.815 h 198 blocks 448"
  ]
 }
