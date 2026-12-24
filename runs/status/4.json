@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:14",
+ "time": "2026-12-24T09:19",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.5,
+ "load": 5,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "08:59:36 all99      1627.50 -> 1627.50 h, 90 s | 0.00 to 387.52 h: 1627.50 -> 1627.50 h, free 360.41, program 360.67, 0 of 0 exchanges",
-  "08:59:38 all90      921.35 -> 921.35 h, 1 s | stored under other rules",
   "08:59:40 smith99    168.01 -> 168.01 h, 1 s | stored under other rules",
   "09:06:58 all99      1630.39 -> 1630.39 h, 433 s | 173.57 to 856.66 h: 1630.39 -> 1630.39 h, free 618.60, program 614.16, 0 of 7 exchanges",
   "09:07:18 fire99m_over 779.95 -> 779.92 h, 20 s | 288.16 to 481.59 h: 779.92 -> 779.92 h, free 205.79, program 205.84, 0 of 0 exchanges",
-  "09:14:04 all99      1630.39 -> 1630.39 h, 405 s | 428.90 to 1123.69 h: 1630.39 -> 1630.39 h, free 599.45, program 568.18, 0 of 7 exchanges"
+  "09:14:04 all99      1630.39 -> 1630.39 h, 405 s | 428.90 to 1123.69 h: 1630.39 -> 1630.39 h, free 599.45, program 568.18, 0 of 7 exchanges",
+  "09:17:51 all90      921.35 -> 921.35 h, 226 s | 0.00 to 263.39 h: 921.35 -> 921.35 h, free 228.99, program 227.10, 0 of 7 exchanges",
+  "09:18:47 hp80       106.66 -> 106.66 h, 55 s | 11.60 to 71.60 h: 106.66 -> 106.66 h, free 2.60, program 2.57, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:10:45 item_Tough_Shell 1235.552 -> 1208.423 h 557 blocks 25 behind item_Burning_Essence 1218.3 | trim 9.44/11 forgo 0.48/16 later 0.00/15 kitchen 0.00/11 omit 0.00/17 guards 0.00/2 unload 0.00/21 invest 0.00/20 coins ",
-  "09:11:40 item_Worm_Spike 1264.994 -> 1259.444 h 571 blocks 25 item_Poison_Virulence_Ring 1303.6 | looks 3.47/15 trim 0.84/15 unload 0.60/12 hoist 0.46/27 kitchen 0.13/21 stretch 0.05/10 invest 0.00/16 forgo 0.00/16 guard",
-  "09:13:53 item_Deadeye_Amulet 495.298 -> 479.594 h 183 blocks 55 | trim 10.05/2 forgo 5.04/23 stretch 0.20/18 looks 0.00/2 omit 0.00/15 coins 0.00/0 invest 0.00/36 later 0.00/1 unload 0.00/14 guards 0.00/0 hoist 0.00/21 k"
+  "09:18:09 wc40       1.991 -> 1.990 h 13 blocks 5459 wc50 2.0",
+  "09:18:37 fish60     9.238 -> 9.238 h 21 blocks 2877",
+  "09:19:15 thiev50    9.809 -> 9.410 h 41 blocks 1852 near 9.6"
  ]
 }
