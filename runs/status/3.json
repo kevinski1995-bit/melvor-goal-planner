@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:16",
+ "time": "2026-12-24T05:21",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.3,
+ "load": 6.6,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "04:56:07 all99      1645.74 -> 1645.71 h, 192 s | 603.04 to 875.89 h: 1645.74 -> 1645.74 h, free 278.51, program 277.78, 0 of 0 exchanges",
   "05:00:16 all90      927.63 -> 927.44 h, 248 s | 130.12 to 379.14 h: 927.63 -> 927.63 h, free 215.69, program 214.84, 0 of 7 exchanges",
   "05:01:20 item_Ancient_Platebody_T_G 191.91 -> 191.91 h, 63 s | 0.00 to 60.00 h: 191.91 -> 191.91 h, free 20.09, program 20.01, 0 of 7 exchanges",
   "05:03:20 all80      552.40 -> 552.34 h, 120 s | 125.97 to 204.05 h: 552.40 -> 552.40 h, free 73.18, program 72.95, 0 of 7 exchanges",
   "05:10:27 all99      1645.37 -> 1645.34 h, 426 s | 520.16 to 994.52 h: 1645.37 -> 1645.37 h, free 410.29, program 408.25, 0 of 7 exchanges",
-  "05:14:58 item_Gods_Enhancement_2_Augmented 875.84 -> 875.26 h, 271 s | 39.15 to 264.72 h: 875.26 -> 875.26 h, free 111.36, program 108.67, 0 of 7 exchanges"
+  "05:14:58 item_Gods_Enhancement_2_Augmented 875.84 -> 875.26 h, 271 s | 39.15 to 264.72 h: 875.26 -> 875.26 h, free 111.36, program 108.67, 0 of 7 exchanges",
+  "05:20:44 all90      926.21 -> 925.15 h, 345 s | 140.23 to 683.53 h: 926.21 -> 926.21 h, free 399.51, program 398.39, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:14:43 thiev60    16.991 -> 16.991 h 43 blocks 516",
-  "05:15:11 thiev70    28.813 -> 28.813 h 81 blocks 166",
-  "05:16:09 thiev80    54.453 -> 54.452 h 143 blocks 555 agi99m@0.1 54.5"
+  "05:20:11 wc10       0.092 -> 0.092 h 3 blocks 12019",
+  "05:20:50 wc30       0.838 -> 0.838 h 9 blocks 1989 wc50 0.8",
+  "05:21:19 wc50       4.839 -> 4.839 h 13 blocks 1491"
  ]
 }
