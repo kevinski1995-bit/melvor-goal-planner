@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:07",
+ "time": "2026-12-24T07:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 5.9,
+ "load": 4.6,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "06:52:33 all90      924.20 -> 924.20 h, 54 s | 135.94 to 247.39 h: 924.20 -> 924.20 h, free 104.40, program 105.61, 0 of 0 exchanges",
   "06:55:11 all99      1641.14 -> 1640.39 h, 158 s | 135.75 to 460.51 h: 1641.14 -> 1641.14 h, free 333.55, program 332.92, 0 of 0 exchanges",
   "06:55:28 mine99m_over 456.28 -> 456.28 h, 16 s | 251.11 to 311.11 h: 456.28 -> 456.28 h, free 77.65, program 77.22, 0 of 7 exchanges",
   "07:00:14 all99      1640.39 -> 1640.27 h, 286 s | 623.95 to 902.87 h: 1640.39 -> 1640.39 h, free 257.15, program 253.29, 0 of 7 exchanges",
   "07:04:18 all90      923.48 -> 923.21 h, 243 s | 150.52 to 445.49 h: 923.48 -> 923.48 h, free 265.20, program 264.13, 0 of 7 exchanges",
-  "07:05:25 slay90     236.44 -> 236.44 h, 66 s | 19.62 to 79.62 h: 236.44 -> 236.44 h, free 2.47, program 2.33, 0 of 7 exchanges"
+  "07:05:25 slay90     236.44 -> 236.44 h, 66 s | 19.62 to 79.62 h: 236.44 -> 236.44 h, free 2.47, program 2.33, 0 of 7 exchanges",
+  "07:09:16 all80      551.68 -> 551.68 h, 231 s | 0.00 to 311.67 h: 551.68 -> 551.68 h, free 279.59, program 277.02, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:02:30 wc20       0.318 -> 0.318 h 6 blocks 13438",
-  "07:03:06 agi30      1.972 -> 1.972 h 4 blocks 4284 near 2.0",
-  "07:03:32 dragonaxe  53.712 -> 53.712 h 29 blocks 714"
+  "07:09:11 att30      2.229 -> 2.229 h 18 blocks 794 near 2.3",
+  "07:09:37 fletch30   1.417 -> 1.417 h 16 blocks 1650",
+  "07:10:16 craft20    0.418 -> 0.418 h 7 blocks 5614 craft10@0.1 0.4"
  ]
 }
