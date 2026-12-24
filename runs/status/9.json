@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:13",
+ "time": "2026-12-24T08:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.5,
+ "load": 5,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "07:50:24 herb99     83.99 -> 83.99 h, 4 s | 11.61 to 71.61 h: 83.99 -> 83.99 h, free 67.24, program 67.24, 0 of 0 exchanges",
-  "07:54:47 all90      922.52 -> 922.34 h, 263 s | 278.77 to 459.83 h: 922.52 -> 922.52 h, free 160.14, program 158.76, 0 of 7 exchanges",
   "07:58:27 all99      1630.34 -> 1630.34 h, 219 s | 552.02 to 931.36 h: 1630.34 -> 1630.34 h, free 340.45, program 339.93, 0 of 0 exchanges",
   "08:01:37 item_Burning_Madness_Ring 1714.07 -> 1714.07 h, 190 s | 298.62 to 511.73 h: 1714.07 -> 1714.07 h, free 172.55, program 172.51, 0 of 0 exchanges",
   "08:05:35 all99      1630.34 -> 1630.32 h, 237 s | 164.12 to 594.51 h: 1630.34 -> 1630.34 h, free 381.62, program 380.28, 0 of 7 exchanges",
-  "08:06:49 all90      921.82 -> 921.82 h, 73 s | 153.94 to 309.48 h: 921.82 -> 921.82 h, free 133.97, program 133.77, 0 of 0 exchanges"
+  "08:06:49 all90      921.82 -> 921.82 h, 73 s | 153.94 to 309.48 h: 921.82 -> 921.82 h, free 133.97, program 133.77, 0 of 0 exchanges",
+  "08:13:49 item_Guardian_Amulet 656.94 -> 656.94 h, 419 s | 85.22 to 445.87 h: 656.94 -> 656.94 h, free 115.81, program 114.73, 0 of 7 exchanges",
+  "08:15:14 all80      551.55 -> 551.55 h, 84 s | 121.47 to 198.34 h: 551.55 -> 551.55 h, free 75.94, program 75.99, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:11:12 summ50     11.341 -> 11.331 h 53 blocks 692",
-  "08:11:56 summ60     23.650 -> 23.650 h 55 blocks 1200 mine40@1.7 24.0",
-  "08:12:26 summ70     41.421 -> 41.421 h 59 blocks 397"
+  "08:12:26 summ70     41.421 -> 41.421 h 59 blocks 397",
+  "08:15:49 all99      1630.337 -> 1630.146 h 1205 blocks 188 | stretch 0.18/234 invest 0.01/242 coins 0.00/152 guards 0.00/61 looks 0.00/78 kitchen 0.00/50",
+  "08:18:21 summ80     64.321 -> 64.321 h 130 blocks 1092 | hoist 0.00/6 looks 0.00/0 invest 0.00/60 coins 0.00/0 stretch 0.00/37 guards 0.00/0 forgo 0.00/3 later 0.00/6 omit 0.00/22 kitchen 0.00/0 unload 0.00/0 trim 0.00/0"
  ]
 }
