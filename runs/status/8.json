@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:10",
+ "time": "2026-12-24T05:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 2.9,
+ "load": 4.7,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "05:00:18 all99      1645.80 -> 1645.80 h, 129 s | 10.39 to 343.92 h: 1645.80 -> 1645.80 h, free 293.76, program 294.70, 0 of 0 exchanges",
-  "05:00:43 rune99     136.23 -> 136.23 h, 24 s | 23.08 to 83.08 h: 136.23 -> 136.23 h, free 109.92, program 109.92, 0 of 0 exchanges",
   "05:03:04 all90      927.56 -> 927.56 h, 140 s | 291.55 to 514.26 h: 927.56 -> 927.56 h, free 201.11, program 201.47, 0 of 0 exchanges",
   "05:04:38 all99      1645.64 -> 1645.64 h, 94 s | 15.99 to 335.34 h: 1645.64 -> 1645.64 h, free 280.16, program 281.33, 0 of 0 exchanges",
   "05:05:29 str90      99.97 -> 99.97 h, 51 s | 0.00 to 60.00 h: 99.97 -> 99.97 h, free 9.26, program 9.23, 0 of 7 exchanges",
-  "05:08:01 all99      1645.64 -> 1645.37 h, 151 s | 233.06 to 571.03 h: 1645.64 -> 1645.64 h, free 309.08, program 308.69, 0 of 0 exchanges"
+  "05:08:01 all99      1645.64 -> 1645.37 h, 151 s | 233.06 to 571.03 h: 1645.64 -> 1645.64 h, free 309.08, program 308.69, 0 of 0 exchanges",
+  "05:13:53 all90      926.45 -> 926.05 h, 352 s | 457.30 to 662.78 h: 926.45 -> 926.45 h, free 109.64, program 109.25, 0 of 7 exchanges",
+  "05:14:13 wc99       138.46 -> 138.46 h, 19 s | 5.13 to 65.13 h: 138.46 -> 138.46 h, free 73.31, program 73.27, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:04:55 item_Gods_Enhancement_Scroll_Augmented 1036.447 -> 992.108 h 641 blocks 32 mine70@9.6 1041.2 | omit 35.33/15 trim 8.19/19 unload 0.59/14 later 0.06/14 hoist 0.00/19 guards 0.00/24 invest 0.00/15 looks 0.00/15",
-  "05:09:02 item_Gods_Enhancement_2_Augmented 875.840 -> 858.853 h 606 blocks 77 | omit 13.39/17 trim 2.97/14 guards 0.05/19 invest 0.00/16 unload 0.00/15 stretch 0.00/16 hoist 0.00/15 kitchen 0.00/24 coins 0.00/0",
-  "05:10:27 all90      927.717 -> 926.050 h 925 blocks 204 | later 1.05/228 trim 0.34/10 stretch 0.18/159 forgo 0.09/23 hoist 0.00/71 guards 0.00/9 omit 0.00/76 unload 0.00/62 invest 0.00/79 kitchen 0.00/14 looks 0.00/78 co"
+  "05:12:01 all99      1646.034 -> 1645.320 h 1234 blocks 19 chain 2876.1 -> 2876.1 | invest 0.39/89 later 0.27/75 stretch 0.05/83 omit 0.00/75 forgo 0.00/18 looks 0.00/115 guards 0.00/44 coins 0.00/75 kitchen 0.00/76 unloa",
+  "05:15:21 item_Desecrated_Bones 1337.685 -> 1303.577 h 616 blocks 21 | trim 23.30/19 kitchen 8.14/7 stretch 2.63/17 later 0.03/15 hoist 0.00/19 guards 0.00/5 looks 0.00/15 omit 0.00/15 unload 0.00/13 coins 0.00/0 forgo 0.",
+  "05:15:31 item_Gods_Enhancement_1_Augmented 872.604 -> 848.495 h 603 blocks 19 item_Gods_Enhancement_2_Augmented 853.5 | trim 2.87/16 later 2.15/11 stretch 0.01/18 unload 0.00/16 coins 0.00/0 hoist 0.00/24 forgo 0.00/15 i"
  ]
 }
