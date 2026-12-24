@@ -115,6 +115,46 @@ class Search extends Planner {
       if (ok && w.T < (best === p ? p.T + more + mite * Math.max(0, p.genes.length - w.genes.length) : best.T)) best = w
     } stat.ok = best !== p; return best
   }
+  /* What a state at block j of the plan p is worth for the rest of it, in seconds against the state that p has there: f(st). For what is short the price is that of the next block that works for the same thing, for what is more it is what the next such blocks take for it, as far as they go; upgrades and slots count as the money they cost.
+     The rest of a long plan itself can not tell: whatever changes before it, the repairs and the purchases of slots in a thousand blocks fall out differently by an hour or two */
+  gauge(p, j) {
+    const T = this.T, N = p.genes.length, en = p.snap[j][1], X = new Map(), I = new Map(), M = new Map(), L = [], buys = new Set(), put = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v) }
+    for (let k = j; k < N; k++) {
+      const x = p.genes[k], d = p.snap[k + 1][0] - p.snap[k][0], a = p.snap[k][1], b = p.snap[k + 1][1], u = x.u; if (x.k === 'buy') { buys.add(x.g); for (const o of T.boosts[x.g].anc) buys.add(o) } if (x.k !== 'do' || !(d > 1)) continue
+      const g = u[0] === 'xp' ? b.xp[u[1]] - a.xp[u[1]] : u[0] === 'mxp' ? b.mxp[u[1]] - a.mxp[u[1]] : u[0] === 'have' ? b.items[u[1]] - a.items[u[1]] : u[0] === 'gp' ? this.funds(b) - this.funds(a) : 0; if (!(g > 1e-9)) continue
+      if (u[0] === 'xp') put(X, u[1], [a.xp[u[1]], b.xp[u[1]], d / g]); else if (u[0] === 'mxp') put(M, u[1], [a.mxp[u[1]], b.mxp[u[1]], d / g]); else if (u[0] === 'have') put(I, u[1], [g, d / g]); else L.push([g, d / g])
+    }
+    const was = this.priced(); this.estimate(en); const need = this.leg(p, 0, j).items.map(([i, q]) => [i, Math.min(q, en.items[i]), I.has(i) ? I.get(i)[0][1] : Math.min(this.unit(i), 36000)]), coin = L.length ? L[0][1] : this.cg; this.priced(was)
+    const rich = this.funds(en), left = this.slots(en) - en.bank, lead = (l, a, b) => { if (b < a) return (b - a) * l[0][2]; let v = 0; for (const [x, y, r] of l) v += Math.max(0, Math.min(b, y) - Math.max(a, x)) * r; return v }, stock = (l, q) => { let v = 0; for (const [g, r] of l) { const z = Math.min(q, g); v += z * r; q -= z; if (q <= 0) break } return v }, B = T.boosts
+    return st => {
+      let v = 0, gp = this.funds(st) - rich; for (const [s, l] of X) v += lead(l, en.xp[s], st.xp[s]); for (const [m, l] of M) v += lead(l, en.mxp[m], st.mxp[m]); for (const [i, q, r] of need) if (st.items[i] < q) v -= (q - st.items[i]) * r; for (const [i, l] of I) if (st.items[i] > en.items[i]) v += stock(l, st.items[i] - en.items[i])
+      for (let o = 0; o < this.nB; o++) if (en.own[o] !== st.own[o] && B[o].kind !== 'auto') gp += en.own[o] ? -(B[o].gp || 0) : buys.has(o) ? B[o].gp || 0 : 0
+      if (st.bank !== en.bank) gp += (this.slotp[st.bank] ?? 0) - (this.slotp[en.bank] ?? 0); return v + (gp < 0 ? gp * coin : stock(L, gp))
+    }
+  }
+  /* The first hours of a long plan searched on their own, the state at their end valued by gauge: what the player sees and does next gets as many tries here as a short plan. The best ways are put before the rest of the plan, with a higher bound of the loot rule too (a kind more or less in the bank moves every purchase of slots behind it); regain counts then */
+  outset(p, secs = 8, hours = 12, mite = 30) {
+    const t0 = Date.now(), el = () => (Date.now() - t0) / 1000, G = p.genes, stat = this.outs = { from: p.T, tries: 0 }; let j = 0; while (j < G.length && p.snap[j][0] < 3600 * hours) j++; if (j < 1 || j > G.length - 2) return p; const st = p.snap[j][1], worth = this.gauge(p, j), end = q => q.snap[q.genes.length][1]
+    const make = () => {      // a search without a goal: a plan is done when its last block is
+      const Q = new this.constructor(this.T, { label: 'outset', xp: [], items: [], gp: 0, mxp: [], buy: this.goal.buy, lost: [], own: [], pools: this.goal.pools }, this.rng.int(1e9), this.copy(p.snap[0][1])); Q.brim.set(this.brim); Q.enough = this.enough; Q.keep = this.keep.slice(); Q.guests = this.guests; Q.loot = this.loot; Q.cushion = this.cushion; Q.occ = this.occ; Q.slims = false; Q.block = mite; Q.due = this.due; if (this.slotsBy) Q.slotsBy = this.slotsBy.filter(z => z[0] <= p.snap[j][0])
+      const play = Q.simulate; let cur = null; Q.simulate = function (pl, from, limit) { const was = cur; cur = pl; try { return play.call(this, pl, from, limit) } finally { cur = was } }; Q.done = s => !!cur && cur.snap.length > cur.genes.length && s === cur.snap[cur.genes.length][1]; Q.score = q => q.T + Q.fuss(q) - worth(end(q)); return Q
+    }, Q = make(), q = Q.plan(G.slice(0, j)); Q.estimate(); if (!Q.repair(q, Infinity, 0, 60)) { stat.why = q.why; return p }
+    const s0 = Q.score(q), ways = []; stat.alone = [p.snap[j][0], j, s0]; for (const heat of [0.05, 0.02]) { let w = q; const each = 0.25 * secs, t1 = Date.now(); for (let c = 0; c < 3 && Date.now() - t1 < 1000 * each; c++) w = Q.anneal(w, each / 3, [heat, 0.4 * heat, 0.2 * heat][c]); w = Q.rungs(w); if (Q.score(w) < s0 - 2 * mite && !ways.some(z => Math.abs(Q.score(z) - Q.score(w)) < 1)) ways.push(w) }
+    stat.tries = Q.tries; ways.sort((a, b) => Q.score(a) - Q.score(b)); stat.ways = ways.map(w => [w.T, w.genes.length, s0 - Q.score(w)]); if (!ways.length) return p
+    const own = this.loot, all = w => w.T + (this.loot < Infinity ? this.regain(w) : 0), low = all(p), many = this.slotsBy; let best = null, top = Infinity, limit = own; stat.to = []
+    const won = s0 - Q.score(ways[0]); for (const f of own < Infinity && this.goal.loot === undefined && this.T.loot > 0 ? [1, 1.25, 1.1] : [1]) for (const w of ways) {
+      if (top < low || best && el() > secs && top < low + won || el() > 1.5 * secs) break; const e = end(w), g = w.genes.map(x => ({ ...x })); for (let b = 0; b < this.nB; b++) if (st.own[b] && !e.own[b] && this.T.boosts[b].kind !== 'auto' && (this.T.boosts[b].kind !== 'agility' || !this.T.boosts[b].group)) g.push({ k: 'buy', g: b })      // what was bought stays bought
+      this.loot = own * f; const r = this.plan([...g, ...G.slice(j)]), ok = this.repair(r, p.T + 3 * won + 7200, 0, 300), z = ok ? all(r) : Infinity; stat.to.push([f, ok ? r.T : r.why && r.why.kind, z - low]); if (z < top) { top = z; best = r; limit = own * f }
+    } if (best && top < low + won) { this.loot = limit; stat.ok = true; return best } this.loot = own; this.slotsBy = many; return p      // (the rest of p was made for its own beginning in many tries. What it gets longer by now, up to what the first hours gain, the search takes back later)
+  }
+  /* another bound of the loot rule for the same plan, higher and lower: fewer slots to buy, or less to collect again. Both count (regain) */
+  bounded(p, secs = 6) {
+    const end = Date.now() + 1000 * secs, own = this.loot, all = w => w.T + this.regain(w), slims = this.slims, tried = this.limits_ ||= new Map(); if (!(own < Infinity) || this.goal.loot !== undefined || !(this.T.loot > 0)) return p; let low = all(p), limit = own, best = p
+    for (const f of this.rng.next() < 0.7 ? [1.35, 0.75, 1.8] : [0.75, 1.35, 1.8]) {
+      const l = Math.max(this.T.loot, own * f), id = Math.round(20 * Math.log(l)); if (Date.now() > end || Math.abs(l - own) < 1 || tried.get(id) < 1.003 * p.T && tried.get(id) > 0.997 * p.T) continue; tried.set(id, p.T); this.loot = l; this.fresh_ = true; this.slims = true
+      try { let q = this.plan(p.genes); if (!this.repair(q, p.T * 1.005 + 3600, 0, 200)) continue; const c = this.plan(this.clean(q)); if (this.repair(c, q.T + 1, 0, 30) && c.T <= q.T) q = c; const z = all(q); if (z < low - 60) { low = z; best = q; limit = l } } finally { this.fresh_ = false; this.slims = slims; this.loot = own }
+    } this.loot = limit; return best
+  }
   /* blocks that the goal itself asks for */
   asks() { const G = this.goal; return x => x.k === 'do' && (x.u[0] === 'goal' || x.u[0] === 'mxp' && G.mxp.some(z => z[0] === x.u[1] && z[1] > x.u[2] - 1) || x.u[0] === 'have' && G.items.some(z => z[0] === x.u[1]) || x.u[0] === 'xp' && G.xp.some(z => z[0] === x.u[1] && z[1] <= x.u[2])) }
   /* blocks for things or money that make more than anything after them uses: [[gene, what is left of it (null: nothing)], ..], in the order of the plan */
@@ -430,12 +470,24 @@ class Search extends Planner {
   tooled(p, secs = 8, hours = 48) {
     const end = Date.now() + 1000 * secs, dull = new Map(), stat = this.tools = { from: p.T, tried: 0, list: [] }, tags = { kept: [[0, this.priced()]], far: 0.25, least: 3600 }, temp = this.temp; let l = null
     while (Date.now() < end) {
-      this.estimate(p.snap[0][1]); l ||= this.tardy(p, 60, hours); let b = null; const paid = o => { let k = p.genes.findIndex(x => x.k === 'buy' && x.g === o), t = 0; if (k < 0 || p.snap[k][0] > 3600 * hours) return 0; while (--k >= 0 && (p.genes[k].k !== 'do' || p.genes[k].u[0] === 'gp')) if (p.genes[k].k === 'do') t += p.snap[k + 1][0] - p.snap[k][0]; return t }      // what it is worked for until now, when it comes later
+      this.estimate(p.snap[0][1]); l ||= this.tardy(p, 60, hours, Date.now() + 500 * secs); let b = null; const paid = o => { let k = p.genes.findIndex(x => x.k === 'buy' && x.g === o), t = 0; if (k < 0 || p.snap[k][0] > 3600 * hours) return 0; while (--k >= 0 && (p.genes[k].k !== 'do' || p.genes[k].u[0] === 'gp')) if (p.genes[k].k === 'do') t += p.snap[k + 1][0] - p.snap[k][0]; return t }      // what it is worked for until now, when it comes later
       for (const e of l) { const o = e.z.o; if (o === undefined || dull.get(e.n) > 1 || this.T.boosts[o].kind === 'agility') continue; let all = e.all + paid(o); for (const [k, s] of e.at) { const st = p.snap[k][1], net = all - this.price(o, st) - this.ulock(st, this.T.boosts[o].reqs); if (net > 60 && (!b || net > b.net)) b = { e, k, net, o }; all -= s } }
       if (!b) break; dull.set(b.e.n, (dull.get(b.e.n) || 0) + 1); stat.tried++; const q = this.clone(p); const has = new Set([b.o, ...this.T.boosts[b.o].anc]), tail = p.genes.slice(b.k), rest = []; for (const x of tail) if (x.k === 'buy' && has.has(x.g)) { while (rest.length && rest[rest.length - 1].k === 'do' && rest[rest.length - 1].u[0] === 'gp') rest.pop() } else rest.push(x)      // (what was bought later until now goes, and the money for it with it)
       q.genes = [...p.genes.slice(0, b.k), { k: 'buy', g: b.o }, ...rest]; let ok = false; this.tags = tags; this.fresh_ = true; try { ok = this.repair(q, p.T * 1.002, b.k, 40) } finally { this.tags = null; this.fresh_ = false; this.temp = temp; this.priced(tags.kept[0][1]) }
       if (process.env.LOG) console.log('tool', this.T.boosts[b.o].key, 'before block', b.k, 'should save', (b.net / 60).toFixed(0), 'min', ok ? 'plan ' + ((q.T - p.T) / 60).toFixed(0) + ' min' : q.why && q.why.kind); if (ok && q.T < p.T + 1) { p = q; l = null; stat.list.push(this.T.boosts[b.o].key) }
     } stat.to = p.T; return p
+  }
+  /* A purchase that brings cheaper ones along (the Adamant rod: Iron, Steel, Black and Mithril) while money is earned for it: one after the other, each as soon as there is money for it, as far as the score gets better by that. The money for the last one gets less by what the others cost */
+  rungs(p, hours = 48) {
+    const B = this.T.boosts, seen = new Set()
+    for (let k = 1; k < p.genes.length && p.snap[k][0] < 3600 * hours; k++) {
+      const x = p.genes[k], st = p.snap[k][1], y = p.genes[k - 1]; if (x.k !== 'buy' || seen.has(x.g) || y.k !== 'do' || y.u[0] !== 'gp' || p.snap[k][0] - p.snap[k - 1][0] < 120) continue; seen.add(x.g)
+      const L = B[x.g].anc.filter(a => !st.own[a] && !B[a].cost.length && B[a].reqs.every(r => this.has(p.snap[k - 1][1], r))).sort((a, b) => B[a].gp - B[b].gp); let best = null
+      for (let n = 0; n < L.length; n++) {
+        const l = L.slice(n), less = l.reduce((t, a) => t + B[a].gp, 0), q = this.clone(p); q.genes = [...p.genes.slice(0, k - 1), ...l.flatMap(g => [{ ...y, u: ['gp', 0, B[g].gp * 1.0001 + 1] }, { k: 'buy', g }]), { ...y, u: ['gp', 0, Math.max(1, y.u[2] - less)] }, ...p.genes.slice(k)]
+        if (this.repair(q, p.T, k - 1, 20) && this.score(q) < this.score(best || p) - 1) best = q
+      } if (best) { p = best; k = 0 }
+    } return p
   }
   /* blocks that follow each other and do the same become one, as many as go without a longer plan: all at once, else in halves */
   joined(p, secs = 10) {
@@ -847,6 +899,35 @@ class Search extends Planner {
       }
       let m, sum = 0; const l = [...S.jobs]; for (const [, [g, c]] of l) sum += g / c; let x = R.next() * sum; if (S.rest !== false) m = 'forgo'; else if (X[3] && (S.turn = (S.turn || 0) + 1) % 2) m = 'anneal'; else if (S.todo.length) m = S.todo.shift(); else if (R.next() < 0.2) m = R.of(l)[0]; else for (const [n, [g, c]] of l) if ((x -= g / c) <= 0 || !m) { m = n; if (x <= 0) break }
       const [d, f] = J[m], p = f(best, Math.min(X[3] && m === 'anneal' ? S.cool = Math.min(8, (S.cool || 0.7) * 1.5) : d, left)), s = this.score(p), e = S.jobs.get(m), gain = s < was ? Math.log(was / s) : 0; if (s < was - 1e-6) best = p; e[0] = e[0] * 0.6 + gain + 2e-6; e[1] = e[1] * 0.6 + Math.max(0.05, (now() - t) / 1000); S.dry = gain > 0.002 ? 0 : S.dry + 1; if (gain > 0.01 && m !== 'anneal') S.todo.unshift(m); note(m, was, s, t); if (log && gain > 0.001) console.log('  ', m, (was / 3600).toFixed(2), '->', (s / 3600).toFixed(2))      // (what brought a lot is done once more)
+    } return best
+  }
+  /* A stored plan of some hundred blocks (genes) for a running game: made to fit again and again for secs seconds, the best one counts. First with the prices of the start: that is quick, but what has to be made up for later on then comes from where the character
+     could get it today. After that with the prices of the time where it is missing (they are kept, so each further attempt takes a few seconds), with other limits of the loot rule (one more slot soon costs an hour, so what is quicker to get again than that may go) and with other picks.
+     Attempts under different limits are compared together with the time to collect again what they sell (regain). say(plan) hears of every better one. Afterwards this.loot is the limit of the best plan. Null: it does not work this way */
+  refit(genes, secs, say = null) {
+    const end = Date.now() + 1000 * secs, base = this.T.loot > 0 ? this.T.loot : 0, own = this.loot, free = base > 0 && this.goal.loot === undefined, near = { kept: [], far: 0.1, least: 3600 }, log = this.fits_ = []; let best = null, low = Infinity, limit = own, tight = 1.15
+    const attempt = (l, fresh, temp) => {
+      this.loot = l; this.temp = temp; this.slotsBy = null; const t = Date.now(), p = this.plan(genes.map(x => ({ ...x }))), ok = this.repair(p, best ? tight * best.T : Infinity, 0, 1500, fresh), w = ok ? p.T + (l < Infinity ? this.regain(p) : 0) : Infinity; this.temp = 4; log.push([l, fresh ? 1 : 0, temp, ok ? p.T : p.why.kind, w, (Date.now() - t) / 1000])      // (fits_: what was tried, for the bench)
+      if (w < low - 1e-6) { low = w; best = p; limit = l; if (say) say(p) } this.loot = limit; return w
+    }
+    attempt(own, false, 4); attempt(own, near, 4); const on = () => Date.now() < end
+    if (free) { const L = [1, 1.5, 2, 3, 4, 6].map(f => base * f), i = L.findIndex(l => l >= own - 1); if (i >= 0) { for (let n = i + 1; n < L.length && on(); n++) if (!(attempt(L[n], near, 4) < 1.01 * low)) break; if (limit === own) for (let n = i - 1; n >= 0 && on(); n--) if (!(attempt(L[n], near, 4) < 1.01 * low)) break } }
+    const mean = [false, near].map(f => { const l = log.filter(z => z[1] === (f ? 1 : 0) && z[0] === limit && z[4] < Infinity).map(z => z[4]); return l.length ? [l.reduce((a, b) => a + b), l.length] : [1.2 * low, 1] }), of = i => mean[i][0] / mean[i][1]; tight = 1.03
+    let vain = 0; for (let n = 0; n < 80 && vain < 8 && on(); n++) { const i = n < 4 ? n % 2 : (of(1) < of(0) ? 1 : 0) ^ (n % 4 === 3 ? 1 : 0), was = low, w = attempt(limit, i ? near : false, [4, 16, 8][n % 3]); vain = low < 0.999 * was ? 0 : vain + 1; mean[i][0] += Math.min(w, 1.2 * low); mean[i][1]++ } this.slotsBy = null; this.loot = limit; return best      // the picks are left to chance (temp): both kinds of prices, the one that does better more often
+  }
+  /* A long plan (some hundred blocks) goes on for secs seconds: single kinds of work, each in pieces of some seconds. First what brings something most of the time (tools and small steps of the first hours, steps that can be done without), then whatever gained the most per second lately, now and then something else.
+     A kind that looked at everything without finding anything waits until the plan has changed. more: further kinds {name: [seconds, (plan, seconds) => plan]}. Called again, it goes on where it stopped. Returns the best plan */
+  grind(best, secs, more = {}, log = 0) {
+    const end = Date.now() + 1000 * secs, R = this.rng, S = this.mill ||= { jobs: new Map(), vain: new Map(), out: new Map(), first: ['forgo', 'outset', 'lazy', 'bounded', 'sift', 'forgo', ...(best.genes.length < 700 ? ['omit'] : []), ...Object.keys(more), 'tidy', 'sooner', 'front', 'tooled', 'anneal'], n: 0, count: {}, still: new Map() }
+    const J = { forgo: [8, (p, s) => { const z = this.forgo(p, s, () => {}, 1e-4, S.vain); S.rest = z.stat.rest; return z.p }], tooled: [6, (p, s) => this.tooled(p, s)], lazy: [4, (p, s) => this.lazy(p, s)], sift: [6, (p, s) => this.sift(p, s)], tidy: [6, (p, s) => this.tidy(p, s)], omit: [6, (p, s) => this.omit(p, s).p], sooner: [6, (p, s) => this.sooner(p, s)], front: [6, (p, s) => this.front(p, s, S.n % 2 ? 48 : 12)], bounded: [6, (p, s) => this.bounded(p, s)], outset: [7, (p, s) => this.outset(p, s, [12, 4, 24, 48][(S.turn = (S.turn || 0) + 1) - 1 & 3])], anneal: [4, (p, s) => this.anneal(p, s, R.next() < 0.25 ? 0.05 : 0.015)], ...more }
+    const C = ({ f, w, ...x }) => x; for (const m of Object.keys(J)) if (m !== 'outset' && !S.jobs.has(m)) S.jobs.set(m, [0.002, 8])      // what each kind gained (share of the plan) in how many seconds, older pieces count less and less
+    for (let left = secs; left > 0.3; left = (end - Date.now()) / 1000) {
+      const was = this.score(best), t = Date.now(), l = [...S.jobs].filter(([m]) => J[m] && !(S.out.get(m) <= was * (1 + 1e-6))); let m = S.rest && S.pure < 60 ? 'forgo' : null
+      const dawn = () => { let c = ''; for (let k = 0; k < best.genes.length && best.snap[k][0] < 43200; k++) c += JSON.stringify(C(best.genes[k])); return c }; let sig = null; if (S.n % 5 === 4 && !((S.still.get(sig = dawn()) || 0) > 3)) m = 'outset'      // a fifth of the pieces for the first hours, until four tries (another length each) found nothing for them
+      while (!m && S.first.length) { const x = S.first.shift(); if (x === 'outset' || l.some(y => y[0] === x)) m = x } if (!m) { if (!l.length) m = 'anneal'; else if (R.next() < 0.2) m = R.of(l)[0]; else { let x = R.next() * l.reduce((s, [, [g, c]]) => s + g / c, 0); for (const [n, [g, c]] of l) if ((x -= g / c) <= 0 || !m) { m = n; if (x <= 0) break } } }
+      const d = Math.min(J[m][0], left), due = this.due; let p; this.due = Math.min(due || Infinity, t + 3000 * d + 2000); try { p = J[m][1](best, d) } finally { this.due = due } const w = this.score(p), u = (Date.now() - t) / 1000, e = S.jobs.get(m) || [0, 1], gain = w < was - 1e-6 ? Math.log(was / w) : 0, c = S.count[m] ||= [0, 0, 0]; S.n++
+      if (m === 'bounded') { if (p !== best) { best = p; c[2] += 1e-9 } } else if (m === 'outset') { if (this.outs.ok && p !== best) { best = p; S.led = true } else { sig ??= dawn(); S.still.set(sig, (S.still.get(sig) || 0) + 1); if (S.still.size > 40) S.still.delete(S.still.keys().next().value) } } else if (gain) best = p;  e[0] = e[0] * 0.6 + gain + 2e-6; e[1] = e[1] * 0.6 + Math.max(0.1, u); c[0]++; c[1] += u; c[2] += gain; if (m === 'forgo') S.pure = (S.pure || 0) + u
+      if (!gain && (m === 'forgo' ? !S.rest : m !== 'anneal' && m !== 'front' && m !== 'outset' && u < 0.8 * d)) S.out.set(m, was); if (log && gain) console.log('  ', m, (was / 3600).toFixed(2), '->', (w / 3600).toFixed(2), u.toFixed(1) + ' s')
     } return best
   }
   /* many different starts, short annealing, the better half goes on with twice the time (successive halving) */

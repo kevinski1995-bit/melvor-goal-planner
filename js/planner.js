@@ -221,14 +221,16 @@ class Planner extends Core {
      the money of all slots that are bought then, and the time to collect once more everything that went; the best one counts, and what is asked for (T.loot) if that is hardly worse. kept: prices by time, see repair.
      A limit that has been raised already (by an adopt before, or by the plan that a running game goes on with) stays */
   patience(pl, kept) {
-    if (this.goal.loot !== undefined) return this.goal.loot; const base = this.T.loot ?? Infinity; if (!(base > 0 && base < Infinity)) return base; if (this.loot > base && this.loot < Infinity) return this.loot; const N = pl.genes.length, S = this.start_, old = S.old || S.items, e = pl.snap[N][1].items, A = this.T.again || [], p = this.slotp, lease = this.lease, was = this.priced(), rates = []
+    if (this.goal.loot !== undefined) return this.goal.loot; const base = this.T.loot ?? Infinity; if (!(base > 0 && base < Infinity)) return base; if (this.loot > base && this.loot < Infinity) return this.loot; const N = pl.genes.length, p = this.slotp, lease = this.lease, was = this.priced(), rates = []
     for (let k = 0, top = 0; k <= N; k++) { const [t, st] = pl.snap[k]; if (k && t < Math.max(3600, 1.6 * rates[rates.length - 1][0])) continue; let l = kept.find(z => Math.abs(t - z[0]) <= 0.25 * Math.max(t, z[0]) || Math.max(t, z[0]) < 3600); if (l) this.priced(l[1]); else { this.estimate(st); kept.push(l = [t, this.priced()]) } for (const z of this.src(st, 'gp')) if (z[1] > 0 && 1 / z[1] > top && z[2].every(q => this.has(st, q))) top = 1 / z[1]; rates.push([t, top]) } this.priced(was)
     const all = [], own = this.loot; try {
       this.lease = 0; for (const f of [1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24]) {
         this.loot = base * f; const R = this.room(pl); let b = pl.snap[0][1].bank, x = 0, n = 0; for (let k = 0; k < N; k++) { const [t, st] = pl.snap[k], ask = R[k] - this.slots(st) + st.bank; if (!(R[k] > 0) || ask <= b) continue; while (n + 1 < rates.length && rates[n + 1][0] <= t) n++; const m = Math.min(p.length - 1, ask + this.cushion); x += (p[m] - p[b]) / rates[n][1]; b = m }
-        for (const i of this.lying) if (!(old[i] > 1e-9) && this.enough[i] > 0 && A[i] > 0 && e[i] > 1e-9 && !this.stays(i, e[i])) x += Math.min(e[i], this.enough[i]) * A[i]; all.push([base * f, x, b]) }
+        all.push([base * f, x + this.regain(pl), b]) }
     } finally { this.lease = lease; this.loot = own } const m = Math.min(...all.map(z => z[1])); this.worths = all; return all.find(z => z[1] <= 1.03 * m)[0]
   }
+  /* seconds to collect once more what the plan pl sells as loot under the limit that is set (this.loot), of each kind up to what can ever be of use */
+  regain(pl) { const S = this.start_, old = S.old || S.items, e = pl.snap[pl.genes.length][1].items, A = this.T.again || []; let x = 0; for (const i of this.lying) if (!(old[i] > 1e-9) && this.enough[i] > 0 && A[i] > 0 && e[i] > 1e-9 && !this.stays(i, e[i])) x += Math.min(e[i], this.enough[i]) * A[i]; return x }
   /* What else comes in and has a use somewhere in the game is kept, too, in the first `near` seconds of a running game: in a full bank nothing new has a place, and early slots are cheap. That is counted once in a plan that has slots
      enough, [[time, kinds that nothing in the plan uses, slots bought up to which a purchase (one and the cushion) costs at most `patience` seconds of the best way to money for each slot], ..]: counted anew in every plan it would never come to rest */
   lodgers(pl, patience, near) {
