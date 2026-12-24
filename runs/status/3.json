@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:26",
+ "time": "2026-12-24T09:31",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 6.4,
+ "load": 5.6,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "09:12:06 fletch90   95.04 -> 95.04 h, 49 s | 0.00 to 60.00 h: 95.04 -> 95.04 h, free 61.82, program 60.88, 0 of 7 exchanges",
-  "09:13:55 all99      1630.39 -> 1630.39 h, 108 s | 25.77 to 469.43 h: 1630.39 -> 1630.39 h, free 436.15, program 435.57, 0 of 0 exchanges",
   "09:16:03 all90      921.35 -> 921.35 h, 128 s | 229.14 to 353.35 h: 921.35 -> 921.35 h, free 87.06, program 86.81, 0 of 0 exchanges",
   "09:16:37 item_Ancient_Platebody_T_G 166.08 -> 166.08 h, 33 s | 97.95 to 157.95 h: 166.08 -> 166.08 h, free 40.08, program 40.08, 0 of 0 exchanges",
   "09:23:03 all80      551.48 -> 551.48 h, 385 s | 113.02 to 475.78 h: 551.48 -> 551.48 h, free 239.22, program 237.56, 0 of 7 exchanges",
-  "09:25:06 all99      1629.41 -> 1629.41 h, 122 s | 436.26 to 647.17 h: 1629.41 -> 1629.41 h, free 184.05, program 183.92, 0 of 0 exchanges"
+  "09:25:06 all99      1629.41 -> 1629.41 h, 122 s | 436.26 to 647.17 h: 1629.41 -> 1629.41 h, free 184.05, program 183.92, 0 of 0 exchanges",
+  "09:26:49 item_Gods_Enhancement_2_Augmented 754.40 -> 753.38 h, 102 s | 318.64 to 541.76 h: 753.38 -> 753.38 h, free 81.14, program 81.14, 0 of 0 exchanges",
+  "09:30:20 all90      921.35 -> 921.35 h, 210 s | 0.00 to 193.80 h: 921.35 -> 921.35 h, free 210.51, program 209.07, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:23:24 all99m     6364.993 -> 6361.624 h 2678 blocks 15 | ladder 1.46/77 trim 0.92/75 stretch 0.58/83 rungs 0.39/78 spread 0.22/80 omit 0.00/75 hoist 0.00/75 shift 0.00/88 looks 0.00/89 forgo 0.00/67 guards 0.00/33",
-  "09:23:58 item_Spiked_Shell_Gloves 1536.415 -> 1523.547 h 616 blocks 35 | invest 12.15/15 stretch 0.72/19 omit 0.00/16 guards 0.00/5 hoist 0.00/37 forgo 0.00/15 kitchen 0.00/4 later 0.00/14 looks 0.00/11",
-  "09:26:05 item_Gods_Enhancement_3_Augmented 830.409 -> 828.354 h 357 blocks 0 | trim 0.99/5 looks 0.00/15 omit 0.00/17 guards 0.00/0 stretch 0.00/19 forgo 0.00/15 later 0.00/2 hoist 0.00/25 unload 0.00/20 coins 0.00/0 kit"
+  "09:28:07 item_Gods_Enhancement_Scroll_Augmented 960.008 -> 763.860 h 329 blocks 0 behind item_Gods_Enhancement_3_Augmented 781.2 | trim 13.51/10 forgo 3.00/15 later 0.70/3 stretch 0.13/22 omit 0.00/16 invest 0.00/21 unlo",
+  "09:29:27 item_Gods_Enhancement_2_Augmented 753.377 -> 748.952 h 327 blocks 23 item_Gods_Enhancement_3_Augmented 802.6 | trim 2.36/2 stretch 0.57/18 looks 0.56/15 forgo 0.48/27 later 0.45/1 hoist 0.00/27 omit 0.00/16 inve",
+  "09:30:54 all99      1630.392 -> 1629.261 h 1071 blocks 27 | invest 0.79/171 trim 0.21/28 stretch 0.13/83 kitchen 0.00/48 later 0.00/76 omit 0.00/75 coins 0.00/75 looks 0.00/77 guards 0.00/46 forgo 0.00/18 hoist 0.00/79 u"
  ]
 }
