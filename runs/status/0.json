@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:19",
+ "time": "2026-12-24T09:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 5.9,
+ "load": 4.9,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "08:59:21 craft99m   899.00 -> 899.00 h, 32 s | 433.41 to 572.12 h: 899.00 -> 899.00 h, free 453.01, program 409.62, 0 of 7 exchanges",
-  "09:00:56 all99      1627.47 -> 1627.47 h, 94 s | 188.35 to 428.94 h: 1627.47 -> 1627.47 h, free 243.29, program 243.17, 0 of 0 exchanges",
-  "09:04:07 all90      921.35 -> 921.35 h, 190 s | 215.48 to 503.82 h: 921.35 -> 921.35 h, free 233.90, program 234.42, 0 of 0 exchanges",
   "09:09:20 all99      1630.39 -> 1630.39 h, 296 s | 509.12 to 941.71 h: 1630.39 -> 1630.39 h, free 388.07, program 381.70, 0 of 7 exchanges",
   "09:15:43 all90      921.35 -> 921.35 h, 383 s | 314.37 to 591.48 h: 921.35 -> 921.35 h, free 242.35, program 241.48, 0 of 7 exchanges",
-  "09:16:38 agi90      125.09 -> 125.09 h, 54 s | 0.00 to 60.00 h: 125.09 -> 125.09 h, free 11.15, program 10.06, 0 of 7 exchanges"
+  "09:16:38 agi90      125.09 -> 125.09 h, 54 s | 0.00 to 60.00 h: 125.09 -> 125.09 h, free 11.15, program 10.06, 0 of 7 exchanges",
+  "09:19:31 all80      551.48 -> 551.48 h, 172 s | 1.67 to 279.83 h: 551.48 -> 551.48 h, free 250.13, program 263.67, 0 of 0 exchanges",
+  "09:21:49 all99      1629.41 -> 1629.41 h, 137 s | 0.00 to 453.99 h: 1629.41 -> 1629.41 h, free 460.78, program 461.35, 0 of 0 exchanges",
+  "09:22:28 cook99     182.45 -> 182.45 h, 39 s | 0.00 to 60.00 h: 182.45 -> 182.45 h, free 64.55, program 64.12, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:13:25 dung_StrongholdOfTheUndead 8.189 -> 8.189 h 50 blocks 108",
-  "09:14:15 dung_StrongholdOfMagic 26.931 -> 26.930 h 118 blocks 99",
-  "09:17:13 dung_StrongholdOfDragons 304.338 -> 304.313 h 285 blocks 107 fish60@7.5 313.0 | stretch 0.03/36 trim 0.00/1 later 0.00/1 invest 0.00/15 hoist 0.00/15 unload 0.00/24 forgo 0.00/9 kitchen 0.00/3 omit 0.00/16 looks"
+  "09:17:13 dung_StrongholdOfDragons 304.338 -> 304.313 h 285 blocks 107 fish60@7.5 313.0 | stretch 0.03/36 trim 0.00/1 later 0.00/1 invest 0.00/15 hoist 0.00/15 unload 0.00/24 forgo 0.00/9 kitchen 0.00/3 omit 0.00/16 looks",
+  "09:20:42 dung_StrongholdOfTheGods 685.505 -> 683.498 h 324 blocks 20 | stretch 1.45/28 trim 0.15/4 unload 0.03/13 hoist 0.00/29 later 0.00/1 coins 0.00/0 forgo 0.00/15 looks 0.00/16 kitchen 0.00/1 invest 0.00/15 omit 0.0",
+  "09:23:09 all99m     6364.993 -> 6361.640 h 2678 blocks 9 | rungs 17.53/75 stretch 1.66/78 trim 1.59/86 ladder 0.04/78 kitchen 0.00/81 hoist 0.00/99 forgo 0.00/54 coins 0.00/0 rotate 0.00/75 guards 0.00/77 invest 0.00/76 "
  ]
 }
