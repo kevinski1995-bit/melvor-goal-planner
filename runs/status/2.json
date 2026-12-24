@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:26",
+ "time": "2026-12-24T07:31",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5,
+ "load": 6,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "07:02:20 all99      1640.39 -> 1640.39 h, 360 s | 526.12 to 767.01 h: 1640.39 -> 1640.39 h, free 243.89, program 242.20, 0 of 7 exchanges",
-  "07:09:58 all90      923.52 -> 923.21 h, 458 s | 0.00 to 604.58 h: 923.52 -> 923.52 h, free 504.31, program 502.73, 0 of 5 exchanges",
-  "07:13:43 item_Slayer_Leather_Body_Master 1351.26 -> 1351.21 h, 225 s | 667.56 to 909.06 h: 1351.26 -> 1351.21 h, free 20.49, program 20.12, 1 of 13 exchanges",
   "07:16:09 all80      551.68 -> 551.68 h, 146 s | 103.47 to 272.29 h: 551.68 -> 551.68 h, free 135.50, program 134.25, 0 of 7 exchanges",
   "07:19:29 all99      1640.23 -> 1636.33 h, 199 s | 856.64 to 1275.64 h: 1640.23 -> 1640.23 h, free 246.18, program 245.99, 0 of 0 exchanges",
-  "07:25:12 item_Worm_Spike 1217.76 -> 1217.76 h, 343 s | exchange of 0.5 h: program 238.45 -> 238.31 h; plan 1218.02 h, 0.26 h; 3 s FAIL 1 TypeError: U[k] is not iterable"
+  "07:25:12 item_Worm_Spike 1217.76 -> 1217.76 h, 343 s | exchange of 0.5 h: program 238.45 -> 238.31 h; plan 1218.02 h, 0.26 h; 3 s FAIL 1 TypeError: U[k] is not iterable",
+  "07:28:26 all90      922.86 -> 922.86 h, 193 s | 184.95 to 425.16 h: 922.86 -> 922.86 h, free 157.78, program 156.54, 0 of 7 exchanges",
+  "07:30:04 all99      1635.83 -> 1635.83 h, 98 s | 221.58 to 495.81 h: 1635.83 -> 1635.83 h, free 259.22, program 258.87, 0 of 0 exchanges",
+  "07:30:12 range99    222.07 -> 222.07 h, 7 s | 91.32 to 151.32 h: 222.07 -> 222.07 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:22:48 all99      1640.393 -> 1636.328 h 1197 blocks 32 chain 2897.6 -> 2897.6 | stretch 3.90/80 later 0.16/75 trim 0.00/13 hoist 0.00/95 unload 0.00/92 kitchen 0.00/67 invest 0.00/100 omit 0.00/75 forgo 0.00/16 guards",
-  "07:24:10 all50      69.615 -> 69.613 h 304 blocks 336 | invest 0.00/152 stretch 0.00/153 looks 0.00/75 later 0.00/3 omit 0.00/216 unload 0.00/161 kitchen 0.00/6 hoist 0.00/18 coins 0.00/6 forgo 0.00/13 trim 0.00/1 guards",
-  "07:26:15 slay99     442.137 -> 442.136 h 220 blocks 33 mine70@2.3 443.0 | stretch 0.00/18 omit 0.00/15 forgo 0.00/7 kitchen 0.00/15 unload 0.00/11 invest 0.00/23 guards 0.00/0 looks 0.00/17 hoist 0.00/17 later 0.00/3 coi"
+  "07:30:05 all40      46.927 -> 46.920 h 200 blocks 553",
+  "07:30:30 dung_Bandit_Base 2.809 -> 2.809 h 39 blocks 203",
+  "07:31:01 dung_Hall_of_Wizards 4.421 -> 4.421 h 75 blocks 206"
  ]
 }
