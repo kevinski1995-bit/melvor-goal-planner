@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:24",
+ "time": "2026-12-24T09:29",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.8,
+ "load": 4.6,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "09:14:04 all99      1630.39 -> 1630.39 h, 405 s | 428.90 to 1123.69 h: 1630.39 -> 1630.39 h, free 599.45, program 568.18, 0 of 7 exchanges",
-  "09:17:51 all90      921.35 -> 921.35 h, 226 s | 0.00 to 263.39 h: 921.35 -> 921.35 h, free 228.99, program 227.10, 0 of 7 exchanges",
   "09:18:47 hp80       106.66 -> 106.66 h, 55 s | 11.60 to 71.60 h: 106.66 -> 106.66 h, free 2.60, program 2.57, 0 of 7 exchanges",
   "09:20:47 all80      551.48 -> 551.48 h, 119 s | 251.60 to 420.49 h: 551.48 -> 551.48 h, free 99.05, program 101.44, 0 of 0 exchanges",
   "09:21:47 all99      1629.41 -> 1629.41 h, 60 s | 98.23 to 296.72 h: 1629.41 -> 1629.41 h, free 203.79, program 203.72, 0 of 0 exchanges",
-  "09:23:44 item_Desecrated_Bones 1360.55 -> 1360.55 h, 116 s | 173.81 to 597.85 h: 1360.55 -> 1360.55 h, free 204.55, program 204.37, 0 of 0 exchanges"
+  "09:23:44 item_Desecrated_Bones 1360.55 -> 1360.55 h, 116 s | 173.81 to 597.85 h: 1360.55 -> 1360.55 h, free 204.55, program 204.37, 0 of 0 exchanges",
+  "09:25:43 all90      921.35 -> 921.34 h, 119 s | 109.14 to 343.30 h: 921.35 -> 921.35 h, free 193.01, program 192.52, 0 of 0 exchanges",
+  "09:27:24 all99      1629.41 -> 1629.41 h, 100 s | 433.70 to 639.12 h: 1629.41 -> 1629.41 h, free 184.05, program 183.92, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:20:45 agi30      1.972 -> 1.972 h 4 blocks 2833",
-  "09:21:04 dragonaxe  53.711 -> 53.660 h 30 blocks 486",
-  "09:21:30 gp1m       7.707 -> 7.707 h 13 blocks 557"
+  "09:26:49 fletch30   1.417 -> 1.417 h 16 blocks 9135 near 1.4",
+  "09:27:13 craft20    0.418 -> 0.418 h 7 blocks 5481",
+  "09:27:51 gp100k     1.894 -> 1.894 h 10 blocks 2714 fish70@0.3 1.9"
  ]
 }
