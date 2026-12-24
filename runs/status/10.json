@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:37",
+ "time": "2026-12-24T00:42",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 7.5,
+ "load": 5.4,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "00:23:35 agi90      125.51 -> 125.51 h, 13 s | 12.97 to 72.97 h: 125.51 -> 125.51 h, free 1.04, program 1.44, 0 of 0 exchanges",
-  "00:28:36 all99m_over 6020.02 -> 6020.02 h, 301 s | 372.15 to 1865.17 h: 6020.02 -> 6020.02 h, free 1336.71, program 1344.16, 0 of 0 exchanges",
-  "00:30:09 all70      272.33 -> 272.33 h, 92 s | 81.00 to 141.00 h: 272.33 -> 272.33 h, free 49.41, program 49.39, 0 of 0 exchanges",
   "00:30:32 fish99m_over 434.23 -> 434.23 h, 23 s | 156.04 to 384.02 h: 434.23 -> 434.23 h, free 225.44, program 225.44, 0 of 0 exchanges",
   "00:35:41 all70      272.33 -> 272.33 h, 167 s | 120.67 to 205.11 h: 272.33 -> 272.33 h, free 46.39, program 46.03, 0 of 7 exchanges",
-  "00:36:19 thiev99m_over 515.08 -> 515.08 h, 38 s | 339.58 to 502.70 h: 515.08 -> 515.08 h, free 168.62, program 153.45, 0 of 7 exchanges"
+  "00:36:19 thiev99m_over 515.08 -> 515.08 h, 38 s | 339.58 to 502.70 h: 515.08 -> 515.08 h, free 168.62, program 153.45, 0 of 7 exchanges",
+  "00:39:51 all99      1598.11 -> 1597.99 h, 212 s | 0.00 to 383.98 h: 1598.11 -> 1598.11 h, free 368.68, program 363.71, 0 of 7 exchanges",
+  "00:41:43 all60      141.48 -> 141.48 h, 111 s | 0.00 to 60.00 h: 141.48 -> 141.48 h, free 42.24, program 40.97, 0 of 7 exchanges",
+  "00:41:56 fire99     140.41 -> 140.41 h, 13 s | 70.97 to 130.97 h: 140.41 -> 140.41 h, free 63.04, program 63.04, 0 of 0 exchanges"
  ],
  "plans": [
-  "00:36:23 craft60    10.497 -> 10.497 h 23 blocks 694",
   "00:37:02 craft70    14.818 -> 14.818 h 35 blocks 1281 near 20.8",
-  "00:37:31 craft80    28.277 -> 28.277 h 37 blocks 470"
+  "00:37:31 craft80    28.277 -> 28.277 h 37 blocks 470",
+  "00:38:17 craft90    55.144 -> 55.131 h 41 blocks 1157 thiev40@4.9 56.9"
  ]
 }
