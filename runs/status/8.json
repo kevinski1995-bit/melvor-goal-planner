@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:00",
+ "time": "2026-12-24T12:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.8,
+ "load": 5.3,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "10:38:19 all90      919.81 -> 919.81 h, 177 s | 150.64 to 354.66 h: 919.81 -> 919.81 h, free 176.72, program 175.42, 0 of 7 exchanges",
-  "10:39:27 fire99m_over 779.72 -> 779.72 h, 67 s | 7.55 to 404.20 h: 779.72 -> 779.72 h, free 423.32, program 422.84, 0 of 0 exchanges",
-  "10:41:08 all80      551.46 -> 551.45 h, 100 s | 278.21 to 404.13 h: 551.46 -> 551.46 h, free 80.64, program 82.88, 0 of 0 exchanges",
   "10:43:53 all99      1620.22 -> 1620.22 h, 165 s | 177.68 to 465.76 h: 1620.22 -> 1620.22 h, free 303.17, program 302.85, 0 of 0 exchanges",
   "10:44:41 hp80       106.57 -> 106.57 h, 48 s | 7.67 to 67.67 h: 106.57 -> 106.57 h, free 4.38, program 4.35, 0 of 7 exchanges",
-  "11:57:31 item_Poison_Essence 1137.13 -> 1137.13 h, 190 s | 0.00 to 174.07 h: 1137.13 -> 1137.13 h, free 115.71, program 112.58, 0 of 7 exchanges"
+  "11:57:31 item_Poison_Essence 1137.13 -> 1137.13 h, 190 s | 0.00 to 174.07 h: 1137.13 -> 1137.13 h, free 115.71, program 112.58, 0 of 7 exchanges",
+  "12:01:00 all90      919.78 -> 919.78 h, 208 s | 63.95 to 356.25 h: 919.78 -> 919.78 h, free 240.76, program 238.77, 0 of 7 exchanges",
+  "12:03:09 all99      1618.75 -> 1618.75 h, 128 s | 176.00 to 373.91 h: 1618.75 -> 1618.75 h, free 203.21, program 202.98, 0 of 0 exchanges",
+  "12:04:58 item_Slayer_Upgrade_Kit_Master 1055.96 -> 1055.73 h, 108 s | 138.56 to 271.54 h: 1055.73 -> 1055.73 h, free 24.85, program 24.84, 0 of 0 exchanges"
  ],
  "plans": [
-  "11:59:45 dung_Chicken_Coop 0.446 -> 0.446 h 22 blocks 4546  0.4",
-  "12:00:14 pray99     271.294 -> 271.128 h 184 blocks 109 | stretch 0.16/73 kitchen 0.00/1 looks 0.00/3 later 0.00/0 trim 0.00/0 forgo 0.00/15 guards 0.00/0 unload 0.00/0 coins 0.00/0 invest 0.00/15 hoist 0.00/16 omit 0.00",
-  "12:00:31 dung_Undead_Graveyard 0.941 -> 0.941 h 31 blocks 595"
+  "12:00:31 dung_Undead_Graveyard 0.941 -> 0.941 h 31 blocks 595",
+  "12:01:01 dung_Spider_Forest 2.400 -> 2.400 h 51 blocks 201",
+  "12:03:30 mast_Rune_2H_Sword99 - -> 102.584 h 81 blocks 3360 | invest 0.88/84 trim 0.04/1 anneal 0.00/30 hoist 0.00/5 unload 0.00/0 omit 0.00/13 forgo 0.00/0 later 0.00/2 looks 0.00/0 kitchen 0.00/0 guards 0.00/0 coins 0."
  ]
 }
