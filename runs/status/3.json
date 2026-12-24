@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:01",
+ "time": "2026-12-24T12:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
+ "load": 5.1,
  "free": 5.5,
  "lp": true,
  "trade": [
-  "10:43:42 all90      919.79 -> 919.79 h, 110 s | 125.96 to 257.33 h: 919.79 -> 919.79 h, free 118.07, program 118.06, 0 of 0 exchanges",
   "10:44:05 item_Tormented_Ring 287.60 -> 287.60 h, 22 s | 155.24 to 215.24 h: 287.60 -> 287.60 h, free 61.99, program 62.08, 0 of 0 exchanges",
   "10:45:37 all80      551.45 -> 551.45 h, 91 s | 39.59 to 172.38 h: 551.45 -> 551.45 h, free 122.75, program 121.85, 0 of 7 exchanges",
   "11:52:48 all80      551.45 -> 551.45 h, 89 s | 0.00 to 90.29 h: 551.45 -> 551.45 h, free 109.28, program 108.95, 0 of 7 exchanges",
   "11:55:50 all99      1618.75 -> 1618.75 h, 182 s | 180.60 to 696.24 h: 1618.75 -> 1618.75 h, free 503.78, program 503.52, 0 of 0 exchanges",
-  "11:57:33 dung_Infernal_Stronghold 106.29 -> 106.27 h, 102 s | 0.00 to 60.00 h: 106.27 -> 106.27 h, free 10.30, program 10.01, 0 of 7 exchanges"
+  "11:57:33 dung_Infernal_Stronghold 106.29 -> 106.27 h, 102 s | 0.00 to 60.00 h: 106.27 -> 106.27 h, free 10.30, program 10.01, 0 of 7 exchanges",
+  "12:05:10 all90      919.78 -> 919.78 h, 456 s | 221.88 to 812.46 h: 919.78 -> 919.78 h, free 371.64, program 370.25, 0 of 2 exchanges"
  ],
  "plans": [
-  "11:59:30 own_agi_RockyWaters - -> 43.326 h 119 blocks 292 mast_Salmon99@3.3 43.9",
   "12:00:01 str50      7.718 -> 7.680 h 37 blocks 238",
-  "12:00:52 str60      15.107 -> 15.107 h 71 blocks 165 near 16.4"
+  "12:00:52 str60      15.107 -> 15.107 h 71 blocks 165 near 16.4",
+  "12:06:26 own_agi_RunicTrail - -> 189.542 h 332 blocks 92 behind all60 202.3 | trim 3.89/4 coins 3.16/4 looks 2.21/16 later 1.40/11 hoist 0.99/20 forgo 0.70/8 omit 0.22/19 stretch 0.20/16 unload 0.00/15 invest 0.00/16 gua"
  ]
 }
