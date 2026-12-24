@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:41",
+ "time": "2026-12-24T06:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 5.3,
+ "load": 4.6,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "06:27:12 all80      551.72 -> 551.72 h, 21 s | 25.74 to 103.89 h: 551.72 -> 551.72 h, free 80.65, program 80.44, 0 of 0 exchanges",
   "06:32:42 all99      1641.53 -> 1641.30 h, 330 s | 654.39 to 870.22 h: 1641.53 -> 1641.53 h, free 218.55, program 214.35, 0 of 7 exchanges",
   "06:33:14 agi99m     924.29 -> 924.29 h, 31 s | 196.11 to 317.37 h: 924.29 -> 924.29 h, free 13.31, program 13.29, 0 of 0 exchanges",
   "06:35:22 all90      924.20 -> 923.86 h, 128 s | 282.92 to 456.44 h: 924.20 -> 924.20 h, free 156.82, program 156.84, 0 of 0 exchanges",
   "06:38:00 all99      1641.30 -> 1641.30 h, 157 s | 414.33 to 643.30 h: 1641.30 -> 1641.30 h, free 183.45, program 183.32, 0 of 0 exchanges",
-  "06:40:17 cook99m_over 705.84 -> 705.42 h, 137 s | 354.73 to 684.99 h: 705.42 -> 705.42 h, free 306.62, program 273.30, 0 of 7 exchanges"
+  "06:40:17 cook99m_over 705.84 -> 705.42 h, 137 s | 354.73 to 684.99 h: 705.42 -> 705.42 h, free 306.62, program 273.30, 0 of 7 exchanges",
+  "06:43:33 all99      1641.30 -> 1641.17 h, 195 s | 464.54 to 965.27 h: 1641.30 -> 1641.30 h, free 392.14, program 391.69, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:40:18 all90      924.198 -> 923.684 h 923 blocks 74 | forgo 0.27/86 trim 0.19/40 unload 0.03/126 stretch 0.03/78 invest 0.00/76 later 0.00/75 looks 0.00/77 omit 0.00/127 coins 0.00/0 hoist 0.00/76 guards 0.00/23 kitch",
-  "06:40:51 dung_Bandit_Base 2.809 -> 2.809 h 39 blocks 162",
-  "06:41:16 dung_Hall_of_Wizards 4.427 -> 4.427 h 78 blocks 175"
+  "06:41:16 dung_Hall_of_Wizards 4.427 -> 4.427 h 78 blocks 175",
+  "06:42:11 dung_Air_God_Dungeon 53.767 -> 53.581 h 196 blocks 98",
+  "06:45:03 dung_Water_God_Dungeon 138.758 -> 138.758 h 275 blocks 33 mine60@4.0 142.0 | looks 0.00/15 invest 0.00/16 guards 0.00/1 forgo 0.00/15 hoist 0.00/17 coins 0.00/4 kitchen 0.00/15 later 0.00/4 unload 0.00/15 omit 0"
  ]
 }
