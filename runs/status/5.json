@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:58",
+ "time": "2026-12-24T01:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 7,
- "free": 5.6,
+ "load": 6,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "00:53:35 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "00:53:37 all99m_over 6009.99 -> 6009.99 h, 1 s | stored under other rules",
-  "00:53:38 mine99m_over 456.83 -> 456.83 h, 1 s | stored under other rules",
-  "00:53:39 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
   "00:55:11 all99      1722.07 -> 1722.07 h, 91 s | 148.02 to 417.56 h: 1722.07 -> 1722.07 h, free 267.48, program 267.24, 0 of 0 exchanges",
-  "00:55:12 slay90     236.55 -> 236.55 h, 1 s | stored under other rules"
+  "00:55:12 slay90     236.55 -> 236.55 h, 1 s | stored under other rules",
+  "00:58:46 all99      1722.07 -> 1722.07 h, 214 s | 430.48 to 973.05 h: 1722.07 -> 1722.07 h, free 484.85, program 481.28, 0 of 7 exchanges",
+  "00:58:48 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "00:58:49 summ99m    2212.09 -> 2212.09 h, 1 s | stored under other rules",
+  "00:58:51 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:56:58 fish80     - -> 25.919 h 25 blocks 1817 adopt 25.9",
-  "00:57:32 fish90     - -> 43.672 h 27 blocks 1073 adopt 43.7",
-  "00:58:17 thiev10    - -> 0.737 h 7 blocks 6700 adopt 0.7 near 0.7"
+  "00:58:17 thiev10    - -> 0.737 h 7 blocks 6700 adopt 0.7 near 0.7",
+  "00:58:44 thiev20    - -> 1.882 h 15 blocks 1191 adopt 1.9",
+  "00:59:35 thiev30    - -> 3.118 h 15 blocks 2132 adopt 3.1 range99@0.2 3.1"
  ]
 }
