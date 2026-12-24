@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:06",
+ "time": "2026-12-24T06:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 6.7,
+ "load": 5.3,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "05:45:01 item_Slayer_Wizard_Robes_Master 1422.14 -> 1422.14 h, 229 s | 0.00 to 442.78 h: 1422.14 -> 1422.14 h, free 319.97, program 316.98, 0 of 7 exchanges",
-  "05:50:54 all90      925.03 -> 925.03 h, 353 s | 405.89 to 608.13 h: 925.03 -> 925.03 h, free 149.07, program 148.83, 0 of 0 exchanges",
   "05:56:05 all99      1643.18 -> 1643.06 h, 310 s | 1042.61 to 1292.27 h: 1643.06 -> 1643.06 h, free 99.83, program 99.72, 0 of 0 exchanges",
   "05:56:30 magic90    170.29 -> 170.29 h, 24 s | 65.42 to 125.42 h: 170.29 -> 170.29 h, free 102.18, program 102.15, 0 of 0 exchanges",
   "06:01:14 all99      1643.06 -> 1642.57 h, 284 s | 69.61 to 445.17 h: 1643.06 -> 1643.06 h, free 345.08, program 343.72, 0 of 7 exchanges",
-  "06:06:02 all90      924.58 -> 924.52 h, 287 s | 146.23 to 354.25 h: 924.58 -> 924.58 h, free 184.76, program 183.39, 0 of 7 exchanges"
+  "06:06:02 all90      924.58 -> 924.52 h, 287 s | 146.23 to 354.25 h: 924.58 -> 924.58 h, free 184.76, program 183.39, 0 of 7 exchanges",
+  "06:07:02 rune99m    718.03 -> 717.38 h, 59 s | 465.91 to 654.80 h: 718.03 -> 717.38 h, free 191.24, program 189.25, 5 of 14 exchanges",
+  "06:08:39 all80      551.74 -> 551.74 h, 97 s | 5.07 to 116.71 h: 551.74 -> 551.74 h, free 103.13, program 102.76, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:56:24 astro90    71.012 -> 71.012 h 9 blocks 7551 astro99 71.0 | guards 0.00/0 kitchen 0.00/0 later 0.00/0 omit 0.00/3 anneal 0.00/61 looks 0.00/0 coins 0.00/0 invest 0.00/72 trim 0.00/0 unload 0.00/0 hoist 0.00/0 for",
-  "05:56:49 summ10     0.972 -> 0.972 h 8 blocks 1214",
-  "06:06:25 all99      1643.065 -> 1642.537 h 1203 blocks 29 | trim 0.50/38 later 0.03/78 unload 0.00/54 kitchen 0.00/54 omit 0.00/151 hoist 0.00/75 stretch 0.00/79 forgo 0.00/16 coins 0.00/4 guards 0.00/77 invest 0.00/111 "
+  "06:09:13 summ70     41.580 -> 41.580 h 59 blocks 247",
+  "06:10:38 all90      925.029 -> 924.485 h 926 blocks 103 | forgo 0.45/105 stretch 0.08/154 trim 0.01/45 looks 0.00/87 omit 0.00/75 kitchen 0.00/17 coins 0.00/0 unload 0.00/72 later 0.00/77 invest 0.00/76 guards 0.00/24 ho",
+  "06:11:28 summ80     64.321 -> 64.321 h 130 blocks 560 | hoist 0.00/12 later 0.00/1 omit 0.00/8 trim 0.00/0 invest 0.00/76 forgo 0.00/2 coins 0.00/0 stretch 0.00/36 kitchen 0.00/1 guards 0.00/0 looks 0.00/0 unload 0.00/0"
  ]
 }
