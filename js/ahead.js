@@ -11,7 +11,10 @@ const met = (G, s) => G.xp.every(([i, x]) => s.xp[i] + 1e-6 >= x) && G.items.eve
 const names = fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).filter(g => T.goals[g]), goals = names.filter(g => !T.goals[g].gp && !T.goals[g].fill), plans = {}, t0 = Date.now()
 for (const h of names) {      // what each plan reaches: { goal: [seconds, blocks] }
   const d = load(h); if (!d || !d.genes || d.model !== modelOf(T.goals[h])) continue; plans[h] = d.seconds; if (known[h] && known[h].seconds === d.seconds) continue
-  const P = new Search(T, T.goals[h], 1), p = P.plan(d.genes.map(x => C.from(x))), reach = {}; try { P.simulate(p) } catch { known[h] = { seconds: d.seconds, reach }; continue } const S = p.snap, N = p.genes.length
+  const P = new Search(T, T.goals[h], 1), p = P.plan(d.genes.map(x => C.from(x))), reach = {}; try { P.simulate(p) } catch { known[h] = { seconds: d.seconds, reach }; continue }
+  if (Math.abs(p.T - d.seconds) > 0.5) {      // the time that is written down is not what the plan plays: put right
+    const now = load(h); if (now && now.seconds === d.seconds) { fs.writeFileSync(path.join(D, h + '.json.tmpa'), JSON.stringify({ ...d, seconds: p.T, events: C.events(P, p), way: C.way(P, p) })); fs.renameSync(path.join(D, h + '.json.tmpa'), path.join(D, h + '.json')); console.log(h, 'plays', p.T.toFixed(1), 's, not', d.seconds.toFixed(1)); plans[h] = d.seconds = p.T }
+  } const S = p.snap, N = p.genes.length
   for (const g of goals) { const G = T.goals[g]; if (g === h || !met(G, S[N][1])) continue; let a = 0, b = N; while (a < b) { const m = a + b >> 1; if (met(G, S[m][1])) b = m; else a = m + 1 } reach[g] = [S[a][0], a] } known[h] = { seconds: d.seconds, reach }
 }
 fs.writeFileSync(memo + '.tmp', JSON.stringify(known)); fs.renameSync(memo + '.tmp', memo); const list = []
