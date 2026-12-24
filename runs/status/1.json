@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:56",
+ "time": "2026-12-24T01:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 5.1,
+ "load": 5.8,
+ "free": 6,
  "lp": true,
  "trade": [
-  "00:51:07 all99      1597.82 -> 1597.82 h, 472 s | 182.56 to 1138.38 h: 1597.82 -> 1597.82 h, free 825.16, program 821.44, 0 of 1 exchanges",
-  "00:51:53 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
-  "00:51:54 att90      113.21 -> 113.21 h, 1 s | stored under other rules",
   "00:51:56 all99m_over 6009.99 -> 6009.99 h, 1 s | stored under other rules",
   "00:51:58 all70      270.85 -> 270.85 h, 1 s | stored under other rules",
-  "00:51:59 def99      220.07 -> 220.07 h, 1 s | stored under other rules"
+  "00:51:59 def99      220.07 -> 220.07 h, 1 s | stored under other rules",
+  "00:59:45 all99      1722.07 -> 1721.08 h, 466 s | 514.22 to 1227.46 h: 1722.07 -> 1722.07 h, free 611.47, program 577.42, 0 of 2 exchanges",
+  "00:59:47 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "00:59:48 fire99m    826.61 -> 826.61 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:53:02 def50      - -> 8.996 h 30 blocks 267 adopt 9.0 near 10.8",
-  "00:53:03 def60      - -> 18.473 h 65 blocks 194 adopt 18.5",
-  "00:55:03 def70      - -> 34.076 h 117 blocks 205 adopt 34.1 fish40@0.5 34.5"
+  "00:59:00 def90      - -> 133.614 h 199 blocks 149 adopt 133.6 | looks 0.00/17 trim 0.00/2 invest 0.00/31 coins 0.00/0 later 0.00/0 stretch 0.00/41 guards 0.00/0 hoist 0.00/33 forgo 0.00/12 kitchen 0.00/5",
+  "00:59:46 hp40       - -> 7.528 h 31 blocks 151 adopt 7.5",
+  "01:01:06 hp50       - -> 14.826 h 61 blocks 163 adopt 14.9 mine70@0.6 14.8"
  ]
 }
