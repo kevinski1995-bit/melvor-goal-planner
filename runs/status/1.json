@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:21",
+ "time": "2026-12-24T08:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 5.6,
+ "load": 5.4,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "08:11:47 all90      921.79 -> 921.79 h, 129 s | 325.29 to 471.85 h: 921.79 -> 921.79 h, free 137.70, program 139.43, 0 of 0 exchanges",
-  "08:14:22 all99      1630.22 -> 1630.15 h, 154 s | 593.75 to 824.04 h: 1630.22 -> 1630.22 h, free 221.61, program 221.03, 0 of 0 exchanges",
-  "08:14:37 cook90     107.99 -> 107.99 h, 15 s | 23.93 to 83.93 h: 107.99 -> 107.99 h, free 82.73, program 82.71, 0 of 0 exchanges",
-  "08:16:16 all99      1630.15 -> 1630.15 h, 97 s | 261.71 to 462.06 h: 1630.15 -> 1630.15 h, free 165.53, program 165.35, 0 of 0 exchanges",
   "08:18:23 all90      921.79 -> 921.79 h, 127 s | 247.66 to 471.78 h: 921.79 -> 921.79 h, free 196.06, program 196.39, 0 of 0 exchanges",
-  "08:21:02 dung_Fire_God_Dungeon 235.31 -> 235.31 h, 158 s | 33.21 to 93.21 h: 235.31 -> 235.31 h, free 51.28, program 50.99, 0 of 7 exchanges"
+  "08:21:02 dung_Fire_God_Dungeon 235.31 -> 235.31 h, 158 s | 33.21 to 93.21 h: 235.31 -> 235.31 h, free 51.28, program 50.99, 0 of 7 exchanges",
+  "08:22:15 all80      551.55 -> 551.55 h, 72 s | 28.10 to 135.75 h: 551.55 -> 551.55 h, free 105.17, program 104.64, 0 of 7 exchanges",
+  "08:24:00 all99      1629.53 -> 1629.53 h, 105 s | 142.75 to 504.81 h: 1629.53 -> 1629.53 h, free 331.26, program 330.68, 0 of 0 exchanges",
+  "08:24:11 fish99m    434.13 -> 434.13 h, 11 s | 134.50 to 213.29 h: 434.13 -> 434.13 h, free 84.68, program 84.68, 0 of 0 exchanges",
+  "08:26:25 all90      921.78 -> 921.78 h, 133 s | 311.53 to 427.62 h: 921.78 -> 921.78 h, free 111.78, program 112.02, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:13:39 dung_Air_God_Dungeon 53.438 -> 53.438 h 196 blocks 55 pray50@0.6 53.5",
-  "08:17:36 all70      268.991 -> 268.974 h 489 blocks 631 | stretch 0.02/315 hoist 0.00/26 invest 0.00/152 omit 0.00/151 kitchen 0.00/19 unload 0.00/53 looks 0.00/76 guards 0.00/8 forgo 0.00/10",
-  "08:20:01 dung_Water_God_Dungeon 138.758 -> 138.722 h 274 blocks 71 | stretch 0.04/28 invest 0.00/15 forgo 0.00/9 guards 0.00/0 kitchen 0.00/17 omit 0.00/16 coins 0.00/6 unload 0.00/11 looks 0.00/16 hoist 0.00/14 trim 0.0"
+  "08:24:19 dung_Dragons_Den 10.550 -> 10.549 h 112 blocks 423",
+  "08:25:56 dung_Fire_God_Dungeon 235.311 -> 235.276 h 486 blocks 102 astro60@4.1 236.9 | stretch 0.03/31 kitchen 0.00/7 trim 0.00/1 hoist 0.00/21 unload 0.00/11 omit 0.00/15 later 0.00/13 invest 0.00/17 coins 0.00/0 looks ",
+  "08:26:28 dung_Miolite_Caves 9.629 -> 9.629 h 61 blocks 165"
  ]
 }
