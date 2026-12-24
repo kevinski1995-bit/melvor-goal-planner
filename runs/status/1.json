@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:31",
+ "time": "2026-12-24T03:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 3.2,
+ "load": 5,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "03:07:52 all70      269.50 -> 269.50 h, 157 s | 0.47 to 60.47 h: 269.50 -> 269.50 h, free 56.33, program 55.42, 0 of 7 exchanges",
   "03:11:35 all90      940.71 -> 940.71 h, 222 s | 0.09 to 252.52 h: 940.71 -> 940.71 h, free 220.05, program 219.17, 0 of 7 exchanges",
   "03:15:07 item_Poison_Virulence_Gloves 1986.09 -> 1985.09 h, 211 s | 133.53 to 481.70 h: 1985.09 -> 1985.09 h, free 246.15, program 242.00, 0 of 7 exchanges",
   "03:17:21 all60      142.21 -> 142.21 h, 134 s | 32.51 to 92.51 h: 142.21 -> 142.21 h, free 47.63, program 47.40, 0 of 7 exchanges",
   "03:23:54 all99m_over 6057.97 -> 6057.97 h, 392 s | exchange of 24.0 h: program 2449.52 -> 2369.37 h; plan 6172.98 h, 115.01 h; 28 s",
-  "03:30:17 item_Slayer_Wizard_Robes_Master 1718.54 -> 1718.09 h, 382 s | 122.83 to 935.40 h: 1718.39 -> 1718.09 h, free 247.25, program 246.50, 1 of 10 exchanges"
+  "03:30:17 item_Slayer_Wizard_Robes_Master 1718.54 -> 1718.09 h, 382 s | 122.83 to 935.40 h: 1718.39 -> 1718.09 h, free 247.25, program 246.50, 1 of 10 exchanges",
+  "03:36:41 all90      938.84 -> 938.84 h, 383 s | 173.75 to 659.89 h: 938.84 -> 938.84 h, free 307.90, program 306.98, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:26:13 cook20     1.275 -> 1.275 h 8 blocks 1289",
-  "03:26:55 cook30     2.351 -> 2.351 h 16 blocks 3619 thiev80@0.2 2.4",
-  "03:31:17 all60      142.212 -> 142.030 h 398 blocks 701 | stretch 0.12/309 coins 0.06/150 forgo 0.01/8 trim 0.00/1 later 0.00/17 guards 0.00/2 hoist 0.00/21 kitchen 0.00/7 looks 0.00/15 unload 0.00/204 invest 0.00/76"
+  "03:33:39 cook70     23.708 -> 23.708 h 46 blocks 320",
+  "03:34:18 all99      1660.784 -> 1657.244 h 1238 blocks 318 | stretch 3.38/335 invest 0.16/171 kitchen 0.00/74 hoist 0.00/81 coins 0.00/75 later 0.00/76",
+  "03:34:50 cook80     55.263 -> 55.263 h 59 blocks 302"
  ]
 }
