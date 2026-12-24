@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:40",
+ "time": "2026-12-24T03:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 5,
+ "load": 5.4,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "22:26:44 all99m_over 6086.37 -> 6072.98 h, 276 s | 3281.06 to 4665.48 h: 6086.37 -> 6086.37 h, free 1381.86, program 1364.17, 0 of 7 exchanges",
   "22:28:46 all70      275.55 -> 275.55 h, 121 s | 56.70 to 116.70 h: 275.55 -> 275.55 h, free 62.99, program 61.82, 0 of 7 exchanges",
   "22:28:49 att99      205.29 -> 205.29 h, 3 s | 24.70 to 84.70 h: 205.29 -> 205.29 h, free 0.04, program 0.00, 0 of 0 exchanges",
   "22:32:46 all99      1619.69 -> 1618.97 h, 237 s | 340.34 to 812.19 h: 1619.69 -> 1619.69 h, free 434.83, program 420.45, 0 of 7 exchanges",
   "22:34:23 all60      142.27 -> 142.27 h, 96 s | 18.87 to 78.87 h: 142.27 -> 142.27 h, free 49.83, program 49.49, 0 of 7 exchanges",
-  "22:35:58 dung_Earth_God_Dungeon 218.73 -> 218.73 h, 95 s | 15.38 to 75.38 h: 218.73 -> 218.73 h, free 60.05, program 58.43, 0 of 7 exchanges"
+  "22:35:58 dung_Earth_God_Dungeon 218.73 -> 218.73 h, 95 s | 15.38 to 75.38 h: 218.73 -> 218.73 h, free 60.05, program 58.43, 0 of 7 exchanges",
+  "22:40:25 all99      1617.56 -> 1617.56 h, 266 s | 480.40 to 841.83 h: 1617.56 -> 1617.56 h, free 328.93, program 315.23, 0 of 7 exchanges"
  ],
  "plans": [
-  "22:38:36 wc20       0.318 -> 0.318 h 6 blocks 26931",
-  "22:39:14 agi30      1.972 -> 1.972 h 4 blocks 5415 near 2.0",
-  "22:39:43 dragonaxe  53.772 -> 53.772 h 22 blocks 882"
+  "03:39:08 item_Ring_Of_Power 3080.081 -> 3071.795 h 1383 blocks 4 | trim 8.26/16 stretch 0.02/16 looks 0.00/16 kitchen 0.00/21 hoist 0.00/16 invest 0.00/21 later 0.00/15 coins 0.00/17",
+  "03:40:03 item_Shield_Of_Ranged_Power 3088.982 -> 3088.807 h 1334 blocks 36 | later 0.14/17 trim 0.00/15 coins 0.00/16 guards 0.00/33 unload 0.00/14 forgo 0.00/16 hoist 0.00/17 invest 0.00/8",
+  "03:40:19 item_Shield_Of_Magic_Power 3100.375 -> 3062.331 h 1385 blocks 12 dung_Impending_Darkness 3069.8 | later 6.26/15 unload 1.03/16 coins 0.13/18 looks 0.01/21 kitchen 0.00/16 forgo 0.00/15 guards 0.00/19 trim 0.00/1"
  ]
 }
