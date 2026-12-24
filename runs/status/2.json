@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:11",
+ "time": "2026-12-24T05:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 6.7,
+ "load": 5.4,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "04:50:13 all80      552.69 -> 552.69 h, 90 s | 162.22 to 285.01 h: 552.69 -> 552.69 h, free 98.38, program 98.70, 0 of 0 exchanges",
   "04:56:16 all99      1646.03 -> 1645.76 h, 362 s | 417.56 to 926.91 h: 1646.03 -> 1646.03 h, free 441.22, program 422.82, 0 of 7 exchanges",
   "04:56:45 fletch99m_over 968.49 -> 968.49 h, 29 s | 610.53 to 831.67 h: 968.49 -> 968.49 h, free 352.65, program 315.28, 0 of 7 exchanges",
   "05:01:09 all90      927.52 -> 927.52 h, 263 s | 62.50 to 344.57 h: 927.52 -> 927.52 h, free 221.24, program 219.82, 0 of 7 exchanges",
   "05:09:11 all99      1645.64 -> 1645.10 h, 482 s | 25.37 to 878.07 h: 1645.64 -> 1645.64 h, free 779.97, program 767.31, 0 of 6 exchanges",
-  "05:10:53 item_Burning_Madness_Gloves 1798.05 -> 1798.05 h, 101 s | 383.65 to 630.96 h: 1798.05 -> 1798.05 h, free 96.51, program 96.40, 0 of 0 exchanges"
+  "05:10:53 item_Burning_Madness_Gloves 1798.05 -> 1798.05 h, 101 s | 383.65 to 630.96 h: 1798.05 -> 1798.05 h, free 96.51, program 96.40, 0 of 0 exchanges",
+  "05:15:29 all99      1645.10 -> 1644.39 h, 275 s | 39.53 to 375.62 h: 1645.10 -> 1645.10 h, free 325.11, program 323.41, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:10:06 astro10    0.192 -> 0.192 h 1 blocks 34171 near 0.2",
-  "05:10:29 astro20    0.405 -> 0.405 h 2 blocks 35866",
-  "05:11:08 astro30    0.758 -> 0.758 h 3 blocks 22491 all70 0.8"
+  "05:14:14 astro70    13.374 -> 13.374 h 7 blocks 5828",
+  "05:15:35 all99      1645.639 -> 1644.391 h 1209 blocks 63 | invest 0.71/162 stretch 0.53/79 coins 0.00/75 hoist 0.00/77 looks 0.00/77 kitchen 0.00/78 later 0.00/76 guards 0.00/45 omit 0.00/75 unload 0.00/54 forgo 0.00/16",
+  "05:16:01 astro80    30.429 -> 30.429 h 8 blocks 3631"
  ]
 }
