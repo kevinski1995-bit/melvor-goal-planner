@@ -63,7 +63,7 @@ class Search extends Planner {
     if (this.loot < Infinity) q = this.unload(this.devour(q, 0.12 * left()), 0.2 * left())
     q = this.tooled(q, Math.max(3, 0.25 * left())); q = this.sift(q, Math.max(0.05 * secs, 0.6 * left()), 48, 60); q = this.tooled(q, Math.max(0.03 * secs, 0.4 * left())); q = this.lazy(this.neat(q, 48, 60), Math.max(0.05 * secs, left()))
     for (let m = 0; m < 6 && left() > 0.15 * secs + 1.5 * took; m++) { const w = once(), T = q.T; if (w) { if (of.get(w) === own) join({ T: w.T, genes: w.genes, o: own }, left() - 0.1 * secs); else if (w.T < q.T) { q = w; own = of.get(w) } if (q.T < T) q = this.lazy(this.neat(this.sift(q, 0.5 * left(), 48, 60), 48, 60), Math.max(0.05 * secs, left())) } }      // whatever time is left
-    return this.strip(this.roomy(this.strip(q), Math.max(2, 0.12 * secs)))
+    q = this.roomy(this.strip(q), Math.max(2, 0.12 * secs)); if (this.early_.bought.some(z => z[0] > 0.1)) q = this.tooled(q, Math.max(1, 0.05 * secs)); return this.strip(q)      // (the money for the first slots is made faster with better tools)
   }
   /* The next steps are what a player sees, and what is left of a plan for a new character stands there. From the first one on every block goes that the goal does not ask for, together with what cannot be done without it (or that is done in another way), when the plan gets no longer.
      `mite`: seconds that a step is worth that falls away. Each step that brings something new also takes a place in the bank */
@@ -445,19 +445,28 @@ class Search extends Planner {
     } stat.to = p.T; return p
   }
   /* A running game gets its slots early (kko, 23.12. 12:52 and 21:08, 24.12. 11:34 CET). Where fewer than LOW will be free within the next `hours`, counted as the player sees them with everything that lies around, slots are bought as soon as the
-     money is there: so many that the cushion is free again, on top of what the hours after that bring if that is not too expensive. What is quick to collect again is sold for a place only where slots cost too much: more than `each` seconds of
-     the plan for a slot, or `share` of the plan in all. The purchases stay from then on (this.slotsBy, see fits). this.occ: the slots that are taken now, as the game counts them. Returns the plan */
-  roomy(p, secs = 5, each = 600, share = 0.03, hours = 48) {
-    const LOW = 5, end = Date.now() + 1000 * secs, pr = this.slotp, T0 = p.T, stat = this.early_ = { from: T0, to: T0, tried: 0, bought: [] }; this.slotsBy = null; if (!this.under || this.loot === Infinity || this.lease || !(p.snap.length > p.genes.length)) return p
-    const off = Math.max(0, (this.occ || 0) - this.filled(this.start_)), full = k => this.filled(p.snap[k][1]) + off, by = [], money = k => this.funds(p.snap[k][1])
-    const put = (j, n, more) => { const q = this.clone(p), e = new Short(j, 'bank'), stuck = this.stuck_, back = this.back_; e.list = [[j, n, -1, true]]; q.genes = p.genes.slice(); stat.tried++; let k; this.again_ = 0; this.stuck_ = new Map(); this.back_ = new Set(); try { k = this.mend(q, e) } finally { this.stuck_ = stuck; this.back_ = back } if (k === null || !this.repair(q, p.T + more, k, 120)) return null; const s = q.genes.findIndex((x, i) => x.k === 'slots' && q.snap[i + 1][1].bank >= n); return s < 0 ? null : [q, q.snap[s][0], n, s] }
-    for (let turn = 0, k0 = 0; turn < 5 && Date.now() < end; turn++) {
-      const g = p.genes, N = g.length; let k = k0; while (k < N && p.snap[k][0] < 3600 * hours && !(g[k].k === 'do' && this.slots(p.snap[k][1]) - Math.max(full(k), full(k + 1)) < LOW)) k++; if (k >= N || !(p.snap[k][0] < 3600 * hours)) break
-      const [t, st] = p.snap[k], fix = this.slots(st) - st.bank, sizes = []; let top = full(k), j = k; for (const h of [0, 1, 3, 6, 12, 24]) { while (j <= N && p.snap[j][0] <= t + 3600 * h) top = Math.max(top, full(j++)); const n = Math.ceil(top - 1e-6) + this.cushion - fix; if (n > st.bank && n < pr.length && !(n <= sizes[sizes.length - 1] + 1)) sizes.push(n) }
-      let best = null; for (const n of sizes) {      // from the smallest one on, as long as they are cheap enough
-        if (Date.now() > end) break; const c = pr[n] - pr[st.bank], more = Math.min(each * (n - st.bank), share * T0 - (p.T - T0)), late = i => { for (; i < N && p.snap[i][0] < 3600 * hours; i++) if (g[i].k === 'do' && money(i) >= c) return i; return -1 }; let i = k; while (i > 0 && money(k) >= c && g[i - 1].k !== 'do' && g[i - 1].k !== 'slots' && money(i - 1) >= c) i--
-        const l = late(k), L = l === k ? [i] : l > 0 && p.snap[l][0] < t + 7200 ? [l] : [k, l]; let z = null; for (const y of L) if (!z && y >= 0) z = put(y, n, more); if (!z) break; best = z
-      } if (!best) break; const [q, a, n, s] = best; p = q; by.push([a, n]); this.slotsBy = by.slice(); stat.bought.push([+(a / 3600).toFixed(2), n, +((q.T - T0) / 60).toFixed(1)]); k0 = s + 1
+     money is there: so many that the cushion is free again, and with what the hours after that bring on top if that is cheap. What is quick to collect again is sold for a place only where slots cost too much: more than `each` seconds of the
+     plan for a slot (in very long plans 0.4 % of them), or `share` of the plan in all. The purchases stay from then on (this.slotsBy, see fits); called again, it looks at everything anew. this.occ: the slots that are taken now, as the game counts them. Returns the plan */
+  roomy(p, secs = 5, each = 900, share = 0.04, hours = 48) {
+    const LOW = 5, end = Date.now() + 1000 * secs, pr = this.slotp, near = 3600 * hours, by = [], stat = this.early_ = { from: p.T, to: p.T, tried: 0, bought: [] }; this.slotsBy = null; if (!this.under || this.loot === Infinity || this.lease || !(p.snap.length > p.genes.length)) return p
+    if (p.genes.some(x => x.k === 'slots' && x.q)) { const q = this.plan(p.genes.filter(x => !(x.k === 'slots' && x.q))); if (this.repair(q, p.T + 60, 0, 60)) p = q }      // (those of the last time)
+    const T0 = p.T, off = Math.max(0, (this.occ || 0) - this.filled(this.start_)), full = k => this.filled(p.snap[k][1]) + off, money = k => this.funds(p.snap[k][1])
+    const put = (j, n, more) => { const q = this.clone(p), e = new Short(j, 'bank'), stuck = this.stuck_, back = this.back_; e.list = [[j, n, -1, true]]; q.genes = p.genes.slice(); stat.tried++; let k; this.again_ = 0; this.stuck_ = new Map(); this.back_ = new Set(); try { k = this.mend(q, e) } finally { this.stuck_ = stuck; this.back_ = back } if (k === null || !this.repair(q, p.T + more, k, 120)) return null; const s = q.genes.findIndex((x, i) => x.k === 'slots' && q.snap[i + 1][1].bank >= n); return s < 0 ? null : [q, q.snap[s][0], n, s, j] }
+    for (let turn = 0, k = 0; turn < 5 && Date.now() < end; turn++) {
+      const g = p.genes, N = g.length; for (; k < N && p.snap[k][0] < near; k++) {
+        const st = p.snap[k][1]; if (g[k].k === 'do' && this.slots(st) - Math.max(full(k), full(k + 1)) < LOW) break
+        if (g[k].k === 'slots' && p.snap[k + 1][1].bank > st.bank && this.slots(st) - Math.max(full(k), full(Math.min(N, k + 2))) < LOW) { by.push([p.snap[k][0], Math.min(p.snap[k + 1][1].bank, Math.ceil(full(k)) + this.cushion - this.slots(st) + st.bank)]); this.slotsBy = by.slice() }      // one that the plan has there anyhow
+      } if (k >= N || !(p.snap[k][0] < near)) break
+      const [t, st] = p.snap[k], fix = this.slots(st) - st.bank, sizes = []; let top = full(k + 1), j = k; for (const h of [0, 1, 3, 6, 12, 24]) { while (j <= N && p.snap[j][0] <= t + 3600 * h) top = Math.max(top, full(j++)); const n = Math.ceil(top - 1e-6) + this.cushion - fix; if (n > st.bank && n < pr.length && !(n <= sizes[sizes.length - 1] + 1)) sizes.push(n) }
+      const c = n => pr[n] - pr[st.bank], late = (n, i) => { for (; i < N && p.snap[i][0] < near; i++) if (g[i].k === 'do' && money(i) >= c(n)) return i; return -1 }, first = n => { let i = k; while (i > 0 && money(k) >= c(n) && g[i - 1].k !== 'do' && g[i - 1].k !== 'slots' && money(i - 1) >= c(n)) i--; return i }
+      const get = (n, last, f = 1) => {      // when: right away, or some hours later where the money is made faster (an hour of waiting counts as much as 20 minutes of the plan), or when it is there anyway
+        const l = late(n, k), most = f * Math.min(share * T0, Math.max(each * (n - st.bank), 0.004 * T0)) - (p.T - T0); if (last) { const z = put(l === k ? first(n) : last[4], n, most); return z && !(z[1] > last[1] + 7200) ? z : null } if (l === k) return put(first(n), n, most)
+        const L = [k, ...[2, 4, 8, 16].map(h => p.snap.findIndex((z, i) => i < N && g[i].k === 'do' && z[0] >= t + 3600 * h)), l].filter((y, i, a) => y >= k && a.indexOf(y) === i).sort((a, b) => a - b); let b = null, v = Infinity
+        for (const y of L) { const w = (p.snap[y][0] - t) / 3; if (w > v || Date.now() > end) break; const z = put(y, n, Math.min(most, v - w)), x = z ? z[0].T - p.T + (z[1] - t) / 3 : Infinity; if (x < v) { v = x; b = z } } return b
+      }
+      let best = get(sizes[0]); if (best) for (const n of sizes.slice(1)) { const z = Date.now() < end ? get(n, best, 0.33) : null; if (!z) break; best = z }      // more than the cushion only as long as that is cheap
+      else if (!turn) for (const n of [Math.ceil(full(k) - 1e-6) + LOW - fix, st.bank + 1 + pr.slice(st.bank + 2).findIndex(x => x - pr[st.bank] > money(k))]) if (!best && n > st.bank && n < sizes[0]) best = get(n)      // fewer, or what the money of now is enough for
+      if (!best) break; const [q, a, n, s] = best; p = q; by.push([a, n]); this.slotsBy = by.slice(); stat.bought.push([+(a / 3600).toFixed(2), n, +((q.T - T0) / 60).toFixed(1)]); k = s + 1
     } stat.to = p.T; return p
   }
   hoist(p, secs = 2) {
