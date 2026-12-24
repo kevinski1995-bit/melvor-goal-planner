@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:09",
+ "time": "2026-12-24T08:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4,
+ "load": 5.3,
+ "free": 7,
  "lp": true,
  "trade": [
-  "07:35:24 all80      551.66 -> 551.66 h, 218 s | 465.22 to 545.27 h: 551.66 -> 551.66 h, free 48.39, program 48.38, 0 of 0 exchanges",
   "07:42:54 all99      1635.70 -> 1635.66 h, 450 s | 745.72 to 1074.87 h: 1635.70 -> 1635.70 h, free 267.10, program 259.21, 0 of 7 exchanges",
   "07:43:36 item_Gods_Enhancement_2_Augmented 690.06 -> 689.80 h, 41 s | 312.09 to 406.73 h: 689.80 -> 689.80 h, free 76.89, program 76.89, 0 of 0 exchanges",
   "07:49:17 all90      922.66 -> 922.52 h, 340 s | 63.51 to 549.07 h: 922.66 -> 922.66 h, free 400.64, program 400.39, 0 of 0 exchanges",
   "07:57:23 all99      1635.23 -> 1630.34 h, 486 s | 10.64 to 1129.47 h: 1635.23 -> 1635.23 h, free 991.36, program 964.13, 0 of 2 exchanges",
-  "08:05:37 item_Ring_Of_Power 1890.84 -> 1890.84 h, 493 s | 62.09 to 907.59 h: 1890.84 -> 1890.84 h, free 192.96, program 192.27, 0 of 7 exchanges"
+  "08:05:37 item_Ring_Of_Power 1890.84 -> 1890.84 h, 493 s | 62.09 to 907.59 h: 1890.84 -> 1890.84 h, free 192.96, program 192.27, 0 of 7 exchanges",
+  "08:13:52 all99      1630.32 -> 1630.32 h, 494 s | 57.31 to 1195.39 h: 1630.32 -> 1630.32 h, free 966.39, program 932.41, 0 of 2 exchanges"
  ],
  "plans": [
-  "07:55:55 all40      46.920 -> 46.918 h 198 blocks 342",
-  "07:56:08 all70      269.115 -> 268.997 h 489 blocks 388 | stretch 0.11/306 trim 0.01/32 omit 0.00/76 hoist 0.00/32 coins 0.00/21 later 0.00/35 kitchen 0.00/11 invest 0.00/152 looks 0.00/145",
-  "08:08:28 all99m     6364.322 -> 6361.652 h 2724 blocks 0 | ladder 7.50/309 rungs 1.04/75 omit 0.00/151 hoist 0.00/83 forgo 0.00/59 coins 0.00/85 unload 0.00/57"
+  "08:08:28 all99m     6364.322 -> 6361.652 h 2724 blocks 0 | ladder 7.50/309 rungs 1.04/75 omit 0.00/151 hoist 0.00/83 forgo 0.00/59 coins 0.00/85 unload 0.00/57",
+  "08:09:29 all50      69.610 -> 69.607 h 303 blocks 1184 | stretch 0.00/546 omit 0.00/138 later 0.00/11 coins 0.00/3 kitchen 0.00/3 hoist 0.00/24 trim 0.00/1 looks 0.00/33 guards 0.00/4 invest 0.00/48",
+  "08:09:41 all60      141.234 -> 141.217 h 401 blocks 378 | stretch 0.02/382 later 0.00/21 looks 0.00/15 trim 0.00/1 invest 0.00/81 forgo 0.00/14 coins 0.00/55 unload 0.00/149 guards 0.00/3 omit 0.00/75 kitchen 0.00/12"
  ]
 }
