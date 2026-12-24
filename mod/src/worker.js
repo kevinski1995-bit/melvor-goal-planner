@@ -380,7 +380,7 @@ async function plan(m) {
         for (const L of ['50', '70']) { const l = seeds[SEED[T.skills[w[0]]] + L]; if (!l || +L <= w[1][1] || Date.now() > end) continue; await pause(); if (me !== run) return; const p = go(P, from(l).concat(light(best)), 12); if (p && p.T < 1.1 * best.T) take(neat(P, p)) }
       }
       /* the same thing made of something else: a familiar takes any fish, a million shrimps or a few thousand crabs */
-      const forms = [...new Set(best.genes.filter(g => g.k === 'do' && g.a !== 'AGI' && P.act(g.a).m >= 0 && P.act(g.a).inp).map(g => P.act(g.a).m))].map(m => T.acts.filter(a => a.m === m && a.inp && a.inp.every(([i]) => P.shop.has(i) || P.makers(i).length))).filter(l => l.length > 3)
+      const forms = [...new Set(best.genes.filter(g => g.k === 'do' && g.a !== 'AGI' && P.act(g.a).m >= 0 && P.act(g.a).inp).map(g => P.act(g.a).m))].map(m => T.acts.filter(a => a.m === m && a.inp && a.inp.length && a.inp.every(([i]) => P.shop.has(i) || P.makers(i).length))).filter(l => l.length > 3)
       const till = Date.now() + 30000; for (const l of forms) for (const a of l) {
         if (Date.now() > till) break; const b = best.genes.filter((g, k) => g.k === 'do' && P.act(g.a).m === a.m); if (!b.length || b.every(g => g.a === a.key) || heaps(best) < 0.1 * best.T) continue; await pause(); if (me !== run) return
         const p = go(P, light(best).map(g => g.k === 'do' && g.a !== 'AGI' && P.act(g.a).m === a.m ? { ...g, a: a.key } : g), 5); if (p && p.T < best.T) take(neat(P, p))
