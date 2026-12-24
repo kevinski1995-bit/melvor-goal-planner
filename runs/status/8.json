@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:25",
+ "time": "2026-12-24T09:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 4.2,
+ "load": 5.1,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "09:12:25 all99      1630.24 -> 1630.24 h, 103 s | 224.70 to 508.66 h: 1630.24 -> 1630.24 h, free 261.91, program 261.56, 0 of 0 exchanges",
-  "09:15:54 item_Slayer_Upgrade_Kit_Master 1437.03 -> 1435.87 h, 208 s | 204.15 to 399.57 h: 1436.14 -> 1435.87 h, free 154.23, program 153.52, 2 of 14 exchanges",
   "09:17:18 all99      1630.22 -> 1630.20 h, 83 s | 19.75 to 430.98 h: 1630.22 -> 1630.22 h, free 376.24, program 375.61, 0 of 0 exchanges",
   "09:18:15 all90      921.31 -> 921.31 h, 57 s | 143.73 to 263.31 h: 921.31 -> 921.31 h, free 116.96, program 117.49, 0 of 0 exchanges",
   "09:18:35 magic90    167.76 -> 167.76 h, 19 s | 68.21 to 128.21 h: 167.76 -> 167.76 h, free 99.23, program 99.23, 0 of 0 exchanges",
-  "09:20:25 all80      551.48 -> 551.48 h, 110 s | 230.98 to 326.92 h: 551.48 -> 551.48 h, free 63.03, program 62.89, 0 of 0 exchanges"
+  "09:20:25 all80      551.48 -> 551.48 h, 110 s | 230.98 to 326.92 h: 551.48 -> 551.48 h, free 63.03, program 62.89, 0 of 0 exchanges",
+  "09:28:03 all99      1630.20 -> 1629.41 h, 457 s | 0.00 to 925.77 h: 1630.20 -> 1630.20 h, free 842.96, program 826.03, 0 of 7 exchanges",
+  "09:28:20 rune99m    705.76 -> 705.76 h, 16 s | 414.00 to 630.74 h: 705.76 -> 705.76 h, free 211.35, program 211.35, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:19:07 summ70     41.421 -> 41.421 h 59 blocks 243",
-  "09:21:44 summ80     64.321 -> 63.795 h 131 blocks 1823 astro50@1.4 64.2 | stretch 0.21/56 omit 0.15/27 trim 0.04/1 forgo 0.04/3 hoist 0.00/13 looks 0.00/0 later 0.00/5 guards 0.00/0 unload 0.00/0 coins 0.00/0 kitchen 0.0",
-  "09:25:30 summ90     129.982 -> 129.982 h 170 blocks 789 | invest 0.00/31 forgo 0.00/0 later 0.00/1 kitchen 0.00/1 unload 0.00/11 guards 0.00/0 hoist 0.00/31 looks 0.00/0 omit 0.00/6 trim 0.00/1 stretch 0.00/58 coins 0.00"
+  "09:26:05 magic10    0.531 -> 0.531 h 22 blocks 3467 near 0.6",
+  "09:29:46 all90      921.350 -> 920.878 h 918 blocks 193 chain 1493.9 -> 1493.9 | stretch 0.37/227 trim 0.10/10 invest 0.00/151 omit 0.00/75 looks 0.00/76 unload 0.00/121 hoist 0.00/45 guards 0.00/6 later 0.00/69 kitchen ",
+  "09:30:25 magic20    1.104 -> 1.104 h 27 blocks 2562 str99@0.1 1.1"
  ]
 }
