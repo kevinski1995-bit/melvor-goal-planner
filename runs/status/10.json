@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:52",
+ "time": "2026-12-24T00:57",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 7.7,
+ "load": 6,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "00:36:19 thiev99m_over 515.08 -> 515.08 h, 38 s | 339.58 to 502.70 h: 515.08 -> 515.08 h, free 168.62, program 153.45, 0 of 7 exchanges",
-  "00:39:51 all99      1598.11 -> 1597.99 h, 212 s | 0.00 to 383.98 h: 1598.11 -> 1598.11 h, free 368.68, program 363.71, 0 of 7 exchanges",
   "00:41:43 all60      141.48 -> 141.48 h, 111 s | 0.00 to 60.00 h: 141.48 -> 141.48 h, free 42.24, program 40.97, 0 of 7 exchanges",
   "00:41:56 fire99     140.41 -> 140.41 h, 13 s | 70.97 to 130.97 h: 140.41 -> 140.41 h, free 63.04, program 63.04, 0 of 0 exchanges",
   "00:50:36 all99      1597.99 -> 1593.43 h, 519 s | 489.95 to 874.43 h: 1597.99 -> 1597.99 h, free 360.55, program 351.76, 0 of 4 exchanges",
-  "00:52:13 all90      936.84 -> 936.84 h, 97 s | 28.25 to 294.71 h: 936.84 -> 936.84 h, free 212.37, program 212.01, 0 of 0 exchanges"
+  "00:52:13 all90      936.84 -> 936.84 h, 97 s | 28.25 to 294.71 h: 936.84 -> 936.84 h, free 212.37, program 212.01, 0 of 0 exchanges",
+  "00:52:57 all70      270.85 -> 270.85 h, 1 s | stored under other rules",
+  "00:52:59 thiev99m_over 515.08 -> 515.08 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:51:43 rune70     23.446 -> 23.446 h 22 blocks 2311",
-  "00:52:05 all90      936.908 -> 936.840 h 947 blocks 143 | invest 0.03/249 trim 0.02/6 later 0.01/112 stretch 0.01/77 hoist 0.00/150 coins 0.00/0 guards 0.00/16 forgo 0.00/21 kitchen 0.00/29 looks 0.00/151",
-  "00:52:22 rune80     43.439 -> 43.399 h 32 blocks 3848 near 43.4"
+  "00:54:46 rune60     - -> 10.327 h 15 blocks 1866 adopt 10.3",
+  "00:55:33 rune70     - -> 23.446 h 22 blocks 3509 adopt 23.4 near 25.2",
+  "00:56:51 rune80     - -> 42.531 h 29 blocks 2959 adopt 42.5 mine40@1.7 43.1"
  ]
 }
