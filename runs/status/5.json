@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:48",
+ "time": "2026-12-24T08:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.6,
+ "load": 6,
+ "free": 5,
  "lp": true,
  "trade": [
-  "08:26:55 all80      551.55 -> 551.55 h, 84 s | 156.22 to 240.86 h: 551.55 -> 551.55 h, free 79.28, program 79.27, 0 of 0 exchanges",
-  "08:32:24 all99      1629.53 -> 1628.77 h, 328 s | 6.77 to 297.50 h: 1629.53 -> 1629.53 h, free 289.25, program 288.07, 0 of 7 exchanges",
-  "08:32:30 str99      193.87 -> 193.87 h, 5 s | 133.11 to 193.11 h: 193.87 -> 193.87 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "08:36:35 all90      921.61 -> 921.61 h, 245 s | 184.58 to 418.56 h: 921.61 -> 921.61 h, free 149.82, program 149.09, 0 of 7 exchanges",
   "08:44:15 all99      1628.77 -> 1627.95 h, 459 s | 0.00 to 808.30 h: 1628.77 -> 1628.77 h, free 745.58, program 728.39, 0 of 6 exchanges",
-  "08:44:59 agi99      243.53 -> 243.53 h, 44 s | 16.06 to 77.58 h: 243.53 -> 243.53 h, free 31.12, program 30.50, 0 of 7 exchanges"
+  "08:44:59 agi99      243.53 -> 243.53 h, 44 s | 16.06 to 77.58 h: 243.53 -> 243.53 h, free 31.12, program 30.50, 0 of 7 exchanges",
+  "08:49:21 all99      1627.95 -> 1627.95 h, 261 s | 14.31 to 482.64 h: 1627.95 -> 1627.95 h, free 442.00, program 440.15, 0 of 7 exchanges",
+  "08:52:03 all90      921.52 -> 921.52 h, 162 s | 357.52 to 555.39 h: 921.52 -> 921.52 h, free 159.67, program 161.18, 0 of 0 exchanges",
+  "08:52:29 cook99m    663.53 -> 663.53 h, 26 s | 19.76 to 150.39 h: 663.53 -> 663.53 h, free 132.25, program 132.17, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:44:03 item_Slayer_Leather_Body_Master 1131.308 -> 1106.171 h 571 blocks 20 fish50@5.9 1122.9 | kitchen 11.53/17 trim 4.15/16 stretch 1.05/22 looks 0.00/15 guards 0.00/4 omit 0.00/16 hoist 0.00/17 coins 0.00/0 invest 0",
-  "08:44:36 item_Slayer_Wizard_Robes_Master 1354.972 -> 1354.899 h 631 blocks 0 behind dung_Into_the_Mist 1535.4 | stretch 0.07/16 later 0.00/16 looks 0.00/17 hoist 0.00/16 omit 0.00/15 invest 0.00/16 coins 0.00/0 kitchen 0",
-  "08:47:10 item_Stinging_Essence 1137.680 -> 1133.569 h 569 blocks 13 | trim 1.95/15 unload 1.53/12 later 0.46/15 stretch 0.12/17 kitchen 0.06/15 omit 0.00/18 hoist 0.00/19 guards 0.00/3 invest 0.00/16 looks 0.00/6"
+  "08:49:00 all90      921.608 -> 921.522 h 915 blocks 198 | stretch 0.09/266 invest 0.00/75 looks 0.00/75 omit 0.00/151 kitchen 0.00/20 forgo 0.00/26 unload 0.00/57 trim 0.00/6 guards 0.00/8 later 0.00/64 coins 0.00/0 hois",
+  "08:51:25 item_Burning_Essence 1132.505 -> 1131.723 h 563 blocks 30 | trim 0.68/16 guards 0.05/17 stretch 0.05/19 forgo 0.00/16 kitchen 0.00/15 coins 0.00/0 looks 0.00/17 omit 0.00/15 unload 0.00/13 later 0.00/10",
+  "08:52:23 item_Tough_Shell 1195.581 -> 1191.677 h 585 blocks 8 mine70@9.6 1201.1 | omit 3.90/16 unload 0.00/11 looks 0.00/16 stretch 0.00/17 invest 0.00/15 later 0.00/16 trim 0.00/2 forgo 0.00/15 guards 0.00/3 hoist 0.00/"
  ]
 }
