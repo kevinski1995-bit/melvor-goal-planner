@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T11:24",
+ "time": "2026-12-24T11:29",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6,
+ "load": 6,
+ "free": 8.2,
  "lp": true,
  "trade": [
-  "08:38:46 all90      921.61 -> 921.58 h, 225 s | 356.38 to 611.22 h: 921.61 -> 921.61 h, free 190.66, program 193.36, 0 of 0 exchanges",
-  "08:44:06 all99      1628.75 -> 1627.95 h, 320 s | 597.98 to 818.50 h: 1628.75 -> 1628.75 h, free 221.52, program 213.21, 0 of 7 exchanges",
   "08:49:36 item_Burning_Madness_Gloves 1760.79 -> 1760.79 h, 329 s | 0.00 to 961.86 h: 1760.79 -> 1760.79 h, free 392.59, program 391.20, 0 of 7 exchanges",
   "11:16:33 all99      1618.76 -> 1618.76 h, 138 s | 183.00 to 663.84 h: 1618.76 -> 1618.76 h, free 435.75, program 434.96, 0 of 0 exchanges",
   "11:17:36 slay80     116.22 -> 116.22 h, 63 s | 0.00 to 60.00 h: 116.22 -> 116.22 h, free 10.63, program 10.43, 0 of 7 exchanges",
-  "11:20:01 all90      919.79 -> 919.79 h, 144 s | 308.46 to 421.70 h: 919.79 -> 919.79 h, free 113.39, program 113.75, 0 of 0 exchanges"
+  "11:20:01 all90      919.79 -> 919.79 h, 144 s | 308.46 to 421.70 h: 919.79 -> 919.79 h, free 113.39, program 113.75, 0 of 0 exchanges",
+  "11:27:50 all99      1618.76 -> 1618.76 h, 468 s | 225.22 to 995.24 h: 1618.76 -> 1618.76 h, free 687.27, program 665.24, 0 of 7 exchanges",
+  "11:29:05 summ99     250.46 -> 250.46 h, 75 s | 0.00 to 60.00 h: 250.46 -> 250.46 h, free 60.13, program 59.86, 0 of 7 exchanges"
  ],
  "plans": [
-  "11:20:38 mast_Red_Dhide_Chaps50 - -> 24.529 h 35 blocks 3245",
   "11:21:43 mast_Red_Dhide_Shield50 - -> 24.377 h 36 blocks 3210",
-  "11:22:40 mast_Red_Dhide_Vambraces50 - -> 23.272 h 35 blocks 3967  23.3"
+  "11:22:40 mast_Red_Dhide_Vambraces50 - -> 23.272 h 35 blocks 3967  23.3",
+  "11:26:16 mast_Redwood_Longbow50 - -> 160.419 h 102 blocks 5569 | stretch 0.38/78 later 0.03/3 forgo 0.02/5 trim 0.00/0 hoist 0.00/4 kitchen 0.00/0 coins 0.00/0 looks 0.00/0 guards 0.00/1 invest 0.00/30 unload 0.00/0 omit"
  ]
 }
