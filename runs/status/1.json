@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:01",
+ "time": "2026-12-24T04:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.2,
+ "load": 5.3,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "03:44:09 all70      269.39 -> 269.38 h, 190 s | 8.44 to 70.14 h: 269.39 -> 269.39 h, free 53.45, program 52.53, 0 of 7 exchanges",
-  "03:44:16 def99      217.69 -> 217.69 h, 6 s | 28.13 to 97.48 h: 217.69 -> 217.69 h, free 0.66, program 0.00, 0 of 0 exchanges",
   "03:51:34 all99      1654.88 -> 1654.88 h, 437 s | 770.02 to 969.83 h: 1654.88 -> 1654.88 h, free 140.82, program 132.93, 0 of 7 exchanges",
   "03:54:09 all60      141.91 -> 141.91 h, 155 s | 24.29 to 84.29 h: 141.91 -> 141.91 h, free 51.42, program 51.19, 0 of 7 exchanges",
   "03:55:09 fire99m    825.77 -> 825.77 h, 59 s | 567.92 to 777.95 h: 825.77 -> 825.77 h, free 218.19, program 195.00, 1 of 13 exchanges",
-  "04:00:35 all99      1652.90 -> 1652.22 h, 326 s | 312.68 to 819.92 h: 1652.90 -> 1652.90 h, free 452.08, program 446.97, 0 of 7 exchanges"
+  "04:00:35 all99      1652.90 -> 1652.22 h, 326 s | 312.68 to 819.92 h: 1652.90 -> 1652.90 h, free 452.08, program 446.97, 0 of 7 exchanges",
+  "04:04:34 all90      935.28 -> 935.28 h, 239 s | 122.39 to 351.25 h: 935.28 -> 935.28 h, free 191.27, program 188.22, 0 of 7 exchanges",
+  "04:05:00 herb99m_over 1124.89 -> 1124.89 h, 25 s | 37.63 to 376.93 h: 1124.89 -> 1124.89 h, free 1052.10, program 992.05, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:59:13 range50    10.220 -> 10.219 h 56 blocks 228 agi90@0.1 10.2",
-  "04:00:02 range60    17.878 -> 17.875 h 125 blocks 286",
-  "04:00:55 range70    32.416 -> 32.402 h 133 blocks 173"
+  "04:00:55 range70    32.416 -> 32.402 h 133 blocks 173",
+  "04:03:38 range80    56.076 -> 55.981 h 179 blocks 80 all70@0.5 56.4 | coins 0.07/9 stretch 0.02/36 looks 0.00/17 unload 0.00/0 trim 0.00/4 kitchen 0.00/1 hoist 0.00/17 invest 0.00/32 forgo 0.00/3 guards 0.00/0 later 0.00",
+  "04:06:21 range90    123.085 -> 123.071 h 212 blocks 83 | trim 0.01/11 kitchen 0.00/13 hoist 0.00/22 invest 0.00/20 forgo 0.00/3 guards 0.00/0 stretch 0.00/16 later 0.00/0 unload 0.00/11 coins 0.00/6 omit 0.00/16 looks 0."
  ]
 }
