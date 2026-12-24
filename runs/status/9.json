@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:03",
+ "time": "2026-12-24T07:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6.5,
+ "load": 4.8,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "06:43:31 all99      1641.23 -> 1641.17 h, 340 s | 0.00 to 418.87 h: 1641.23 -> 1641.23 h, free 403.64, program 401.82, 0 of 7 exchanges",
   "06:47:17 all90      924.20 -> 924.20 h, 226 s | 421.84 to 578.96 h: 924.20 -> 924.20 h, free 139.64, program 139.36, 0 of 0 exchanges",
   "06:48:50 item_Warlock_Amulet 608.04 -> 608.04 h, 93 s | 394.04 to 508.05 h: 608.04 -> 608.04 h, free 5.12, program 5.12, 0 of 0 exchanges",
   "06:53:41 all80      551.71 -> 551.71 h, 289 s | 127.06 to 359.39 h: 551.71 -> 551.71 h, free 172.57, program 173.23, 0 of 0 exchanges",
   "07:01:59 all99      1641.16 -> 1640.39 h, 497 s | 210.98 to 1290.69 h: 1641.16 -> 1641.16 h, free 847.10, program 790.02, 0 of 2 exchanges",
-  "07:02:43 range90    123.07 -> 123.07 h, 44 s | 10.94 to 70.94 h: 123.07 -> 123.07 h, free 11.29, program 11.28, 0 of 0 exchanges"
+  "07:02:43 range90    123.07 -> 123.07 h, 44 s | 10.94 to 70.94 h: 123.07 -> 123.07 h, free 11.29, program 11.28, 0 of 0 exchanges",
+  "07:04:34 all90      923.52 -> 923.21 h, 110 s | 136.36 to 257.30 h: 923.52 -> 923.52 h, free 117.95, program 119.17, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:57:48 fletch70   20.657 -> 20.657 h 43 blocks 1267 str70@0.0 20.7",
-  "07:02:30 all99      1641.169 -> 1640.386 h 1187 blocks 145 | later 0.77/150 stretch 0.01/193 hoist 0.00/76 forgo 0.00/17 kitchen 0.00/39 looks 0.00/78 coins 0.00/76 omit 0.00/76 invest 0.00/78 trim 0.00/30",
-  "07:03:11 fletch80   46.116 -> 46.116 h 49 blocks 1051 near 60.2"
+  "07:05:28 fletch90   95.036 -> 95.036 h 63 blocks 967 | hoist 0.00/5 looks 0.00/0 trim 0.00/0 invest 0.00/37 coins 0.00/0 later 0.00/4 anneal 0.00/61 forgo 0.00/1 kitchen 0.00/0 unload 0.00/0 omit 0.00/24 guards 0.00/2",
+  "07:06:06 craft10    0.157 -> 0.157 h 3 blocks 9957 agi40@0.1 0.2",
+  "07:06:30 craft30    0.957 -> 0.957 h 7 blocks 2340"
  ]
 }
