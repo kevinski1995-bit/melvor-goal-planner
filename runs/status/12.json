@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:18",
+ "time": "2026-12-24T03:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.7,
+ "load": 5.2,
+ "free": 3,
  "lp": true,
  "trade": [
-  "02:57:43 item_Slayer_Leather_Body_Master 1720.92 -> 1720.92 h, 235 s | 1.51 to 534.56 h: 1720.92 -> 1720.92 h, free 374.11, program 368.30, 0 of 7 exchanges",
   "03:00:16 all99      1666.82 -> 1664.01 h, 152 s | 514.90 to 944.18 h: 1665.53 -> 1665.53 h, free 391.48, program 390.75, 0 of 0 exchanges",
   "03:05:51 all99m_over 6071.20 -> 6061.06 h, 335 s | 492.05 to 1263.46 h: 6071.20 -> 6071.20 h, free 762.51, program 755.44, 0 of 7 exchanges",
   "03:08:12 smith99m_over 801.50 -> 801.50 h, 140 s | 0.00 to 557.87 h: 801.50 -> 801.50 h, free 553.31, program 535.21, 0 of 7 exchanges",
   "03:11:10 all90      940.71 -> 940.71 h, 178 s | 0.00 to 257.44 h: 940.71 -> 940.71 h, free 224.25, program 223.37, 0 of 7 exchanges",
-  "03:17:28 all99      1662.12 -> 1660.78 h, 377 s | 0.00 to 1132.74 h: 1662.12 -> 1662.12 h, free 983.74, program 974.93, 0 of 7 exchanges"
+  "03:17:28 all99      1662.12 -> 1660.78 h, 377 s | 0.00 to 1132.74 h: 1662.12 -> 1662.12 h, free 983.74, program 974.93, 0 of 7 exchanges",
+  "03:18:39 def90      133.60 -> 133.60 h, 70 s | 0.00 to 60.00 h: 133.60 -> 133.60 h, free 9.42, program 9.13, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:14:00 fish80     25.919 -> 25.919 h 25 blocks 1953",
-  "03:17:25 all99m     6417.101 -> 6416.371 h 2771 blocks 41 | stretch 17.33/76 unload 1.27/79 rotate 0.08/77 trim 0.02/67 forgo 0.01/53 kitchen 0.00/80 looks 0.00/75 coins 0.00/75 spread 0.00/77 invest 0.00/78 later 0.00/7",
-  "03:17:55 fish90     43.672 -> 43.672 h 27 blocks 1592"
+  "03:18:36 thiev10    0.737 -> 0.737 h 7 blocks 5785 fish10@0.2 0.7",
+  "03:19:02 thiev20    1.882 -> 1.882 h 15 blocks 1229",
+  "03:19:41 thiev30    3.118 -> 3.118 h 15 blocks 2090 near 3.9"
  ]
 }
