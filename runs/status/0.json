@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:09",
+ "time": "2026-12-24T06:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 3.4,
+ "load": 5.1,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "05:42:30 all80      551.89 -> 551.89 h, 152 s | 245.17 to 325.18 h: 551.89 -> 551.89 h, free 52.37, program 52.34, 0 of 0 exchanges",
   "05:49:41 all99      1643.84 -> 1643.18 h, 430 s | 602.98 to 1115.97 h: 1643.84 -> 1643.84 h, free 444.26, program 440.16, 0 of 7 exchanges",
   "05:52:48 item_Stinging_Essence 1184.63 -> 1184.63 h, 187 s | exchange of 0.5 h: program 11.44 -> 11.38 h; plan 1188.25 h, 3.62 h; 12 s FAIL 1 TypeError: U[k] is not iterable",
   "05:56:50 all90      925.03 -> 925.01 h, 241 s | 0.00 to 536.17 h: 925.03 -> 925.03 h, free 468.01, program 466.63, 0 of 0 exchanges",
   "06:04:41 all99      1642.61 -> 1642.25 h, 471 s | 377.11 to 781.31 h: 1642.61 -> 1642.61 h, free 350.94, program 349.29, 0 of 4 exchanges",
-  "06:04:52 mine99m_over 456.28 -> 456.28 h, 10 s | 178.78 to 256.91 h: 456.28 -> 456.28 h, free 80.92, program 80.92, 0 of 0 exchanges"
+  "06:04:52 mine99m_over 456.28 -> 456.28 h, 10 s | 178.78 to 256.91 h: 456.28 -> 456.28 h, free 80.92, program 80.92, 0 of 0 exchanges",
+  "06:13:05 all99      1642.25 -> 1642.25 h, 492 s | 483.70 to 1247.84 h: 1642.25 -> 1642.25 h, free 559.74, program 524.83, 0 of 1 exchanges"
  ],
  "plans": [
-  "05:56:31 rune40     1.985 -> 1.985 h 15 blocks 1888",
-  "05:56:51 rune50     4.594 -> 4.594 h 26 blocks 171",
-  "05:57:22 rune60     10.325 -> 10.325 h 12 blocks 1597"
+  "06:13:05 herb50     8.056 -> 8.052 h 34 blocks 150",
+  "06:13:12 herb40     6.241 -> 6.241 h 34 blocks 136 slay10@0.1 6.3",
+  "06:13:42 herb60     10.557 -> 10.557 h 32 blocks 158"
  ]
 }
