@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:51",
+ "time": "2026-12-24T00:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 5.1,
+ "load": 6.1,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "00:33:32 all99      1598.19 -> 1598.19 h, 75 s | 29.17 to 513.80 h: 1598.19 -> 1598.19 h, free 437.69, program 437.51, 0 of 0 exchanges",
   "00:34:49 all60      141.48 -> 141.48 h, 76 s | 0.00 to 60.00 h: 141.48 -> 141.48 h, free 42.24, program 41.40, 0 of 7 exchanges",
   "00:36:50 craft99m   938.46 -> 938.46 h, 32 s | 279.32 to 446.79 h: 938.46 -> 938.46 h, free 161.06, program 163.35, 0 of 0 exchanges",
   "00:38:14 all99      1598.06 -> 1598.06 h, 83 s | 223.23 to 427.81 h: 1598.06 -> 1598.06 h, free 213.34, program 213.11, 0 of 0 exchanges",
   "00:39:39 all60      141.48 -> 141.48 h, 84 s | 16.84 to 76.84 h: 141.48 -> 141.48 h, free 47.38, program 47.06, 0 of 7 exchanges",
-  "00:44:02 dung_StrongholdOfTheGods 1009.50 -> 1009.50 h, 263 s | 37.31 to 296.00 h: 1009.50 -> 1009.50 h, free 148.34, program 141.02, 0 of 7 exchanges"
+  "00:44:02 dung_StrongholdOfTheGods 1009.50 -> 1009.50 h, 263 s | 37.31 to 296.00 h: 1009.50 -> 1009.50 h, free 148.34, program 141.02, 0 of 7 exchanges",
+  "00:51:21 craft99m   938.46 -> 938.46 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:39:39 smith30    1.006 -> 1.002 h 12 blocks 9348 dung_Fire_God_Dungeon@0.0 1.0",
-  "00:40:05 smith40    2.000 -> 2.000 h 11 blocks 2446",
-  "00:40:26 smith50    4.500 -> 4.500 h 12 blocks 1945"
+  "00:52:50 smith60    - -> 10.503 h 20 blocks 1132 adopt 10.5",
+  "00:53:11 smith70    - -> 23.907 h 25 blocks 1021 adopt 23.9",
+  "00:53:46 smith80    - -> 55.362 h 46 blocks 1385 adopt 55.5 mine70@6.9 58.1"
  ]
 }
