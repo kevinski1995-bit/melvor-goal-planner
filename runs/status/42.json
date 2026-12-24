@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:00",
+ "time": "2026-12-24T08:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 6.4,
+ "load": 5.5,
+ "free": 3.8,
  "lp": true,
  "trade": [
-  "07:37:12 all90      922.53 -> 922.53 h, 214 s | 141.55 to 422.27 h: 922.53 -> 922.53 h, free 254.53, program 253.51, 0 of 7 exchanges",
   "07:41:11 all99      1635.70 -> 1635.58 h, 239 s | 209.12 to 564.83 h: 1635.70 -> 1635.70 h, free 336.75, program 332.78, 0 of 7 exchanges",
   "07:41:40 hp80       106.66 -> 106.66 h, 28 s | 25.86 to 85.86 h: 106.66 -> 106.66 h, free 2.24, program 2.24, 0 of 0 exchanges",
   "07:49:39 all99      1635.57 -> 1635.57 h, 478 s | 63.54 to 891.34 h: 1635.57 -> 1635.57 h, free 741.41, program 737.55, 0 of 7 exchanges",
   "07:56:36 all90      922.52 -> 922.34 h, 417 s | 209.42 to 594.64 h: 922.52 -> 922.52 h, free 292.71, program 292.81, 0 of 0 exchanges",
-  "08:00:49 item_Desecrated_Bones 1295.46 -> 1295.05 h, 252 s | 82.63 to 363.07 h: 1295.46 -> 1295.05 h, free 201.07, program 200.23, 5 of 14 exchanges"
+  "08:00:49 item_Desecrated_Bones 1295.46 -> 1295.05 h, 252 s | 82.63 to 363.07 h: 1295.46 -> 1295.05 h, free 201.07, program 200.23, 5 of 14 exchanges",
+  "08:02:09 all80      551.61 -> 551.60 h, 80 s | 127.34 to 297.18 h: 551.61 -> 551.61 h, free 148.94, program 148.82, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:57:43 fish70     14.634 -> 14.634 h 24 blocks 1275",
-  "08:00:22 all99m     6364.581 -> 6363.682 h 2719 blocks 7 | shift 1.89/79 invest 0.39/89 spread 0.26/78 forgo 0.24/68 stretch 0.00/47 coins 0.00/0 hoist 0.00/82 rotate 0.00/79 looks 0.00/79 kitchen 0.00/76 guards 0.00/76 ",
-  "08:00:50 fish80     25.919 -> 25.919 h 25 blocks 1357"
+  "08:02:34 thiev20    1.882 -> 1.882 h 15 blocks 2695 thiev10@0.2 1.9",
+  "08:05:02 all60      141.429 -> 141.230 h 407 blocks 51 | invest 0.19/297 kitchen 0.00/6 stretch 0.00/75 hoist 0.00/9 trim 0.00/5 guards 0.00/4 forgo 0.00/27 later 0.00/9 omit 0.00/151 coins 0.00/39 looks 0.00/137 unload ",
+  "08:05:39 thiev30    3.118 -> 3.118 h 15 blocks 1451 near 3.4"
  ]
 }
