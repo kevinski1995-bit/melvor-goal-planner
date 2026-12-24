@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:27",
+ "time": "2026-12-24T07:32",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 4.3,
+ "load": 5.3,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "07:11:08 all99      1640.23 -> 1640.23 h, 479 s | 353.55 to 1138.95 h: 1640.23 -> 1640.23 h, free 689.68, program 630.57, 0 of 4 exchanges",
   "07:13:38 smith99m_over 774.25 -> 772.27 h, 149 s | 380.75 to 720.05 h: 774.25 -> 772.58 h, free 339.70, program 314.81, 2 of 13 exchanges",
   "07:16:53 all99      1636.33 -> 1636.33 h, 195 s | 477.03 to 726.43 h: 1636.33 -> 1636.33 h, free 203.24, program 203.21, 0 of 0 exchanges",
   "07:20:37 all90      922.87 -> 922.87 h, 224 s | 23.91 to 286.17 h: 922.87 -> 922.87 h, free 221.54, program 218.21, 0 of 7 exchanges",
   "07:21:07 def90      129.48 -> 129.48 h, 30 s | 10.97 to 70.97 h: 129.48 -> 129.48 h, free 5.95, program 5.94, 0 of 0 exchanges",
-  "07:22:28 all80      551.68 -> 551.68 h, 80 s | 135.46 to 238.78 h: 551.68 -> 551.68 h, free 91.16, program 91.20, 0 of 0 exchanges"
+  "07:22:28 all80      551.68 -> 551.68 h, 80 s | 135.46 to 238.78 h: 551.68 -> 551.68 h, free 91.16, program 91.20, 0 of 0 exchanges",
+  "07:30:40 all99      1636.33 -> 1635.73 h, 491 s | 0.00 to 870.80 h: 1636.33 -> 1636.33 h, free 805.09, program 788.38, 0 of 3 exchanges"
  ],
  "plans": [
-  "07:20:08 cook99     182.456 -> 182.454 h 117 blocks 980 behind dung_Volcanic_Cave 183.0 | stretch 0.00/59 unload 0.00/0 kitchen 0.00/1 later 0.00/3 forgo 0.00/5 invest 0.00/46 coins 0.00/0 trim 0.00/0 omit 0.00/13 hoist ",
-  "07:22:48 fire99     133.712 -> 133.587 h 118 blocks 1625 astro80@1.0 134.0 | stretch 0.12/76 trim 0.01/0 hoist 0.00/7 omit 0.00/2 invest 0.00/46 coins 0.00/0 guards 0.00/0 looks 0.00/0 forgo 0.00/3 kitchen 0.00/0 later 0",
-  "07:26:09 fletch99   178.039 -> 178.029 h 109 blocks 2845 | stretch 0.01/109 looks 0.00/0 hoist 0.00/4 coins 0.00/0 kitchen 0.00/0 invest 0.00/15 later 0.00/3 unload 0.00/0 omit 0.00/3 guards 0.00/2 forgo 0.00/1 trim 0.00"
+  "07:28:59 all99m     6369.116 -> 6367.754 h 2744 blocks 0 | ladder 19.46/150 rungs 0.11/153 trim 0.00/78 looks 0.00/77 guards 0.00/86 spread 0.00/134 later 0.00/75 forgo 0.00/69",
+  "07:31:02 rune99     136.155 -> 136.155 h 31 blocks 2991 mine30@0.9 136.5 | guards 0.00/0 forgo 0.00/0 looks 0.00/0 omit 0.00/2 later 0.00/1 invest 0.00/47 kitchen 0.00/0 trim 0.00/0 coins 0.00/0 unload 0.00/0 hoist 0.00/",
+  "07:32:00 herb99     83.995 -> 83.995 h 38 blocks 909 | anneal 0.00/61 guards 0.00/0 unload 0.00/0 hoist 0.00/6 trim 0.00/0 later 0.00/1 kitchen 0.00/0 looks 0.00/0 omit 0.00/9 invest 0.00/55 forgo 0.00/0 coins 0.00/5"
  ]
 }
