@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:29",
+ "time": "2026-12-24T04:34",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 5.3,
+ "load": 5.3,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "04:20:24 all90      932.32 -> 931.72 h, 449 s | 76.33 to 670.54 h: 932.32 -> 932.32 h, free 436.53, program 434.89, 0 of 5 exchanges",
   "04:20:51 hp80       106.77 -> 106.77 h, 26 s | 26.62 to 86.62 h: 106.77 -> 106.77 h, free 2.26, program 2.26, 0 of 0 exchanges",
   "04:23:04 all80      553.15 -> 553.15 h, 132 s | 46.99 to 297.96 h: 553.15 -> 553.15 h, free 223.20, program 223.27, 0 of 0 exchanges",
   "04:24:19 all99      1649.38 -> 1649.38 h, 75 s | 7.85 to 264.25 h: 1649.38 -> 1649.38 h, free 288.67, program 289.45, 0 of 0 exchanges",
   "04:26:31 item_Desecrated_Bones 1708.73 -> 1708.73 h, 132 s | 631.72 to 910.28 h: 1708.73 -> 1708.73 h, free 15.74, program 15.71, 0 of 0 exchanges",
-  "04:28:24 all90      931.34 -> 931.34 h, 112 s | 121.97 to 249.13 h: 931.34 -> 931.34 h, free 106.70, program 106.18, 0 of 7 exchanges"
+  "04:28:24 all90      931.34 -> 931.34 h, 112 s | 121.97 to 249.13 h: 931.34 -> 931.34 h, free 106.70, program 106.18, 0 of 7 exchanges",
+  "04:29:50 all99      1648.78 -> 1648.78 h, 85 s | 88.08 to 462.72 h: 1648.78 -> 1648.78 h, free 372.09, program 371.92, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:28:10 all90      932.318 -> 931.341 h 934 blocks 71 | later 0.58/75 invest 0.38/135 looks 0.01/151 stretch 0.00/76 omit 0.00/150 guards 0.00/26 kitchen 0.00/31 forgo 0.00/37 coins 0.00/0 unload 0.00/57 hoist 0.00/70 t",
-  "04:28:50 thiev30    3.118 -> 3.118 h 15 blocks 1798 all50@0.2 3.1",
-  "04:29:16 thiev40    4.865 -> 4.865 h 25 blocks 449"
+  "04:29:16 thiev40    4.865 -> 4.865 h 25 blocks 449",
+  "04:29:54 thiev60    16.991 -> 16.991 h 43 blocks 1382 near 19.6",
+  "04:30:23 thiev70    28.813 -> 28.813 h 81 blocks 314"
  ]
 }
