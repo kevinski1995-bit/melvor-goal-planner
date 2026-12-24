@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:28",
+ "time": "2026-12-24T04:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 4.5,
+ "load": 4.6,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "04:15:02 all99      1651.08 -> 1649.38 h, 232 s | 94.07 to 551.13 h: 1651.08 -> 1651.08 h, free 422.52, program 420.33, 0 of 7 exchanges",
   "04:16:24 item_Ancient_Platelegs_T_G 414.75 -> 414.75 h, 82 s | 0.00 to 191.98 h: 414.75 -> 414.75 h, free 24.28, program 23.76, 0 of 7 exchanges",
   "04:18:01 all99      1649.38 -> 1649.38 h, 96 s | 20.71 to 459.40 h: 1649.38 -> 1649.38 h, free 440.85, program 440.36, 0 of 0 exchanges",
   "04:19:29 all90      931.76 -> 931.72 h, 87 s | 115.11 to 266.07 h: 931.76 -> 931.76 h, free 120.29, program 122.01, 0 of 0 exchanges",
   "04:22:20 item_Gods_Enhancement_3_Augmented 984.28 -> 912.93 h, 171 s | 40.22 to 266.65 h: 917.82 -> 912.93 h, free 113.63, program 112.53, 3 of 11 exchanges",
-  "04:23:55 all80      553.15 -> 552.99 h, 95 s | 88.44 to 249.82 h: 553.15 -> 553.15 h, free 121.47, program 121.17, 0 of 0 exchanges"
+  "04:23:55 all80      553.15 -> 552.99 h, 95 s | 88.44 to 249.82 h: 553.15 -> 553.15 h, free 121.47, program 121.17, 0 of 0 exchanges",
+  "04:30:52 all99      1648.78 -> 1648.78 h, 416 s | 360.81 to 766.80 h: 1648.78 -> 1648.78 h, free 381.66, program 379.74, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:16:07 dung_Hall_of_Wizards 4.435 -> 4.435 h 85 blocks 273",
-  "04:26:58 all99m     6403.022 -> 6401.499 h 2758 blocks 22 | rungs 9.34/76 spread 1.09/75 stretch 0.13/78 kitchen 0.00/78 invest 0.00/77 guards 0.00/86 shift 0.00/91 looks 0.00/80 unload 0.00/76 later 0.00/76 forgo 0.00/1",
-  "04:27:53 all99      1649.381 -> 1648.783 h 1219 blocks 48 | invest 0.41/154 unload 0.19/53 stretch 0.00/83 coins 0.00/75 guards 0.00/44 omit 0.00/75 looks 0.00/82 hoist 0.00/77 trim 0.00/10 later 0.00/75 forgo 0.00/15 ki"
+  "04:30:27 dung_Earth_God_Dungeon 212.221 -> 211.533 h 369 blocks 101 | stretch 0.56/38 forgo 0.05/9 later 0.04/10 trim 0.02/1 hoist 0.02/15 coins 0.00/2 guards 0.00/1 unload 0.00/11 kitchen 0.00/2 invest 0.00/17 omit 0.00",
+  "04:31:45 dung_Water_God_Dungeon 139.009 -> 139.008 h 274 blocks 219 | stretch 0.00/35 unload 0.00/11 kitchen 0.00/10 invest 0.00/17 coins 0.00/4 omit 0.00/15 looks 0.00/15 hoist 0.00/15 forgo 0.00/10 later 0.00/2 trim 0.",
+  "04:32:42 dung_Dragons_Den 10.626 -> 10.624 h 110 blocks 470"
  ]
 }
