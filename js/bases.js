@@ -11,8 +11,16 @@ if (what === 'join') {
   const out = {}; for (const g of Object.keys(B).sort()) out[g] = B[g].sort((a, b) => a[0] - b[0]).slice(0, 8); fs.writeFileSync(arg[0], JSON.stringify(out)); console.log(Object.keys(out).length, 'goals'); process.exit()
 }
 const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { stand } = require('./nest.js'), { modelOf } = require('./core.js'), T = read(path.join(__dirname, 'tables.json')), C = new Conv(T), [i, n] = (arg[0] || '0/1').split('/').map(Number), log = (...l) => console.log(new Date().toISOString().slice(11, 19), ...l)
+/* seconds that goal G still takes from the state st, by the prices of that moment; more than `top` does not matter */
+const rest = (P, st, G, top = Infinity) => {
+  const need = P.mneed(); let r = Math.max(0, (G.gp || 0) - st.gp) * P.cg; for (const [s, x] of G.xp) if (r < top && st.xp[s] < x) r += P.train_t(st, s, x)
+  for (const [m, x] of G.mxp) if (r < top && st.mxp[m] < x) { const s = T.mskill[m], z = P.owntime(st, m, x) + (st.xp[s] < need[m] ? P.train_t(st, s, need[m]) : 0), f = z > 60 ? P.filler(st, m, x) : null; r += Math.min(z, f ? f[0] : z) }
+  for (const o of G.own || []) if (r < top && !st.own[o]) r += P.price(o, st) + P.ulock(st, T.boosts[o].reqs); for (const [i, q] of G.items) if (r < top && st.items[i] < q) r += P.now(st, i, q - st.items[i]); return r
+}
 if (what === 'find') {
+  T.play = true      // (every point gets its own prices)
   const has = new Map(); for (const f of fs.readdirSync(D)) if (f.endsWith('.json')) { const g = f.slice(0, -5), G = T.goals[g], s = G && /"seconds":([\d.e+]+)/.exec(fs.readFileSync(path.join(D, f), 'utf8')); if (s) has.set(g, +s[1]) }
+  const P0 = new Search(T, T.goals.all50, 1), trust = new Map(); P0.estimate(); for (const [g, s] of has) trust.set(g, Math.max(1, Math.min(20, s / Math.max(60, rest(P0, P0.start_, T.goals[g])))))      // where the estimate from the start is far below the plan there is, it knows too little about that goal: what it says is taken that many times
   const names = Object.keys(T.goals).sort(), mine = arg[1] ? arg[1].split(',') : names.filter((_, k) => k % n === i), B = new Map(), t0 = Date.now()
   for (const h of mine) {
     const d = read(path.join(D, h + '.json')), G0 = T.goals[h]; if (!d || Math.floor(d.model) < Math.floor(modelOf(G0))) continue; const P = new Search(T, G0, 1); if (T.loot === undefined) P.loot = G0.loot ?? 1800; let p; try { p = P.plan(d.genes.map(x => C.from(x))); P.simulate(p) } catch (e) { log(h, 'does not play', e.kind || e); continue }
@@ -20,8 +28,7 @@ if (what === 'find') {
     for (const k of [...at].sort((a, b) => a - b)) {
       const [t, st] = p.snap[k]; P.estimate(st)
       for (const [g, s] of has) {
-        const G = T.goals[g], top = LEAST * s - t; if (g === h || !(top > 0) || (G0.pools || 1) > (G.pools || 1) || G.buy.length || G.lost?.length) continue; let r = Math.max(0, (G.gp || 0) - st.gp) * P.cg
-        for (const [s, x] of G.xp) if (r < top && st.xp[s] < x) r += P.train_t(st, s, x); for (const [m, x] of G.mxp) if (r < top && st.mxp[m] < x) { const z = P.owntime(st, m, x), f = z > 60 ? P.filler(st, m, x) : null; r += Math.min(z, f ? f[0] : z) } for (const o of G.own || []) if (r < top && !st.own[o]) r += P.price(o, st) + P.ulock(st, T.boosts[o].reqs); for (const [i, q] of G.items) if (r < top && st.items[i] < q) r += P.now(st, i, q - st.items[i]); if (!(r < top)) continue; if (!B.has(g)) B.set(g, []); const l = B.get(g), o = l.find(z => z[1] === h); if (!o) l.push([t + r, h, k]); else if (t + r < o[0]) { o[0] = t + r; o[2] = k }
+        const G = T.goals[g], top = LEAST * s - t; if (g === h || !(top > 0) || (G0.pools || 1) > (G.pools || 1) || G.buy.length || G.lost?.length) continue; const f = trust.get(g), r = f * rest(P, st, G, top / f); if (!(r < top)) continue; if (!B.has(g)) B.set(g, []); const l = B.get(g), o = l.find(z => z[1] === h); if (!o) l.push([t + r, h, k]); else if (t + r < o[0]) { o[0] = t + r; o[2] = k }
       }
     } log(h, (p.T / H).toFixed(1), at.size, 'points', ((Date.now() - t0) / 1000).toFixed(0) + ' s')
   } const out = [...B].map(([g, l]) => l.sort((a, b) => a[0] - b[0]).slice(0, 2).map(([t, h, k]) => `= ${g} ${(t / H).toFixed(1)} ${h} ${k}\n`).join('')).join(''); if (process.env.OUT) fs.writeFileSync(process.env.OUT, out); else process.stdout.write(out); log('done,', B.size, 'goals')
