@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T00:47",
+ "time": "2026-12-24T00:52",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 5.1,
+ "load": 6.7,
+ "free": 4.8,
  "lp": true,
  "trade": [
   "00:24:32 all90      937.18 -> 936.91 h, 211 s | 255.36 to 368.21 h: 937.18 -> 937.18 h, free 93.22, program 92.58, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "00:45:30 all90      936.91 -> 936.91 h, 203 s | 257.13 to 399.95 h: 936.91 -> 936.91 h, free 138.06, program 137.77, 0 of 0 exchanges"
  ],
  "plans": [
-  "00:40:23 slay80     117.821 -> 117.506 h 171 blocks 90 | trim 0.20/4 stretch 0.07/43 invest 0.04/46 kitchen 0.00/1 coins 0.00/16 forgo 0.00/9 looks 0.00/0 later 0.00/0 guards 0.00/0 hoist 0.00/12",
-  "00:42:37 pray80     109.480 -> 109.464 h 182 blocks 16 | stretch 0.01/40 invest 0.01/31 looks 0.00/2 later 0.00/0 kitchen 0.00/2 hoist 0.00/41 coins 0.00/0 guards 0.00/0 trim 0.00/0 forgo 0.00/16",
-  "00:45:21 slay90     236.554 -> 236.554 h 189 blocks 60 fish60@3.3 237.5 | invest 0.00/29 kitchen 0.00/2 stretch 0.00/19 hoist 0.00/48 forgo 0.00/13 coins 0.00/13 guards 0.00/0 trim 0.00/5 looks 0.00/0 later 0.00/7"
+  "00:51:28 all99      1597.916 -> 1597.773 h 1246 blocks 126 | coins 0.14/126 stretch 0.01/83 kitchen 0.00/52 forgo 0.00/48 invest 0.00/89 guards 0.00/21 trim 0.00/12 looks 0.00/78 hoist 0.00/76 later 0.00/226",
+  "00:51:53 dung_Chicken_Coop 0.447 -> 0.447 h 24 blocks 1016",
+  "00:52:14 dung_Undead_Graveyard 0.947 -> 0.947 h 33 blocks 565"
  ]
 }
