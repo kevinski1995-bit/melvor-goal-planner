@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T13:06",
+ "time": "2026-12-24T13:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.4,
- "free": 8,
+ "load": 5.1,
+ "free": 6.4,
  "lp": true,
  "trade": [
-  "11:57:34 att90      113.11 -> 113.11 h, 4 s | 11.02 to 71.02 h: 113.11 -> 113.11 h, free 0.49, program 0.00, 0 of 0 exchanges",
-  "12:05:18 all90      919.78 -> 919.78 h, 463 s | 0.00 to 599.42 h: 919.78 -> 919.78 h, free 503.29, program 501.75, 0 of 2 exchanges",
-  "12:06:39 all99      1618.75 -> 1618.75 h, 80 s | 17.62 to 324.56 h: 1618.75 -> 1618.75 h, free 272.88, program 273.93, 0 of 0 exchanges",
   "12:13:19 all99      1618.75 -> 1618.75 h, 296 s | 615.77 to 887.18 h: 1618.75 -> 1618.75 h, free 252.96, program 247.48, 0 of 7 exchanges",
   "12:13:23 att90      113.11 -> 113.11 h, 3 s | 13.59 to 73.59 h: 113.11 -> 113.11 h, free 0.01, program 0.00, 0 of 0 exchanges",
-  "12:15:15 all90      919.78 -> 919.78 h, 111 s | 366.50 to 533.95 h: 919.78 -> 919.78 h, free 155.56, program 155.78, 0 of 0 exchanges"
+  "12:15:15 all90      919.78 -> 919.78 h, 111 s | 366.50 to 533.95 h: 919.78 -> 919.78 h, free 155.56, program 155.78, 0 of 0 exchanges",
+  "13:06:57 all99      1618.11 -> 1618.11 h, 95 s | 194.26 to 560.98 h: 1618.11 -> 1618.11 h, free 345.19, program 344.98, 0 of 0 exchanges",
+  "13:07:24 att90      113.11 -> 113.11 h, 26 s | 4.19 to 64.19 h: 113.11 -> 113.11 h, free 2.87, program 2.86, 0 of 0 exchanges",
+  "13:10:23 all90      918.62 -> 918.62 h, 179 s | 343.12 to 572.20 h: 918.62 -> 918.62 h, free 184.57, program 186.13, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:21:22 item_Adamant_Arrowtips 15.888 -> 9.709 h 51 blocks 599",
-  "13:05:22 round 0: 594 goals, 30 s each",
-  "13:06:15 item_Adamant_Battleaxe 4.548 -> 4.428 h 69 blocks 194  4.5"
+  "13:09:53 item_Cursed_Hands 1141.176 -> 1137.608 h 551 blocks 0 | looks 1.34/17 kitchen 1.27/32 trim 0.59/10 later 0.36/15 forgo 0.00/16 guards 0.00/2 hoist 0.00/20 invest 0.00/15 coins 0.00/10",
+  "13:10:27 item_Slayer_Wizard_Robes_Master 1055.725 -> 1053.269 h 530 blocks 20 | trim 1.70/16 stretch 0.76/18 guards 0.00/3 omit 0.00/16 invest 0.00/16 unload 0.00/13 forgo 0.00/15 looks 0.00/18 kitchen 0.00/4 coins 0.00/",
+  "13:11:22 item_Adamant_Boots 6.710 -> 6.018 h 65 blocks 649 item_Adamant_Scimitar 6.0 | on top of it: own_astro_Qimican_s1_1 108.8 stays, own_astro_Qimican_s1_2 108.8 stays"
  ]
 }
