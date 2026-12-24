@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:00",
+ "time": "2026-12-24T09:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4,
+ "load": 6.6,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "08:50:12 all90      921.57 -> 921.57 h, 140 s | 0.00 to 167.21 h: 921.57 -> 921.57 h, free 210.51, program 209.55, 0 of 7 exchanges",
   "08:50:57 pray99     272.02 -> 272.02 h, 44 s | 0.00 to 75.17 h: 272.02 -> 272.02 h, free 14.20, program 13.94, 0 of 7 exchanges",
   "08:52:21 all80      551.52 -> 551.52 h, 83 s | 277.11 to 380.56 h: 551.52 -> 551.52 h, free 46.73, program 47.99, 0 of 0 exchanges",
   "08:54:37 all99      1627.95 -> 1627.93 h, 136 s | 92.10 to 296.33 h: 1627.95 -> 1627.95 h, free 204.39, program 203.68, 0 of 7 exchanges",
   "08:54:49 smith99    168.01 -> 168.01 h, 12 s | 15.55 to 75.55 h: 168.01 -> 168.01 h, free 91.02, program 91.02, 0 of 0 exchanges",
-  "08:57:23 all90      921.57 -> 921.35 h, 153 s | 369.14 to 524.16 h: 921.57 -> 921.57 h, free 141.61, program 141.63, 0 of 0 exchanges"
+  "08:57:23 all90      921.57 -> 921.35 h, 153 s | 369.14 to 524.16 h: 921.57 -> 921.57 h, free 141.61, program 141.63, 0 of 0 exchanges",
+  "09:03:21 item_Poison_Essence 1182.08 -> 1178.88 h, 150 s | 223.89 to 591.27 h: 1181.89 -> 1178.88 h, free 203.06, program 202.01, 1 of 8 exchanges"
  ],
  "plans": [
-  "08:53:55 agi60      17.331 -> 17.331 h 24 blocks 1827 near 18.4",
-  "08:54:22 agi70      34.953 -> 34.953 h 35 blocks 372",
-  "08:56:56 agi80      63.364 -> 63.360 h 51 blocks 2709 all70@0.3 63.4 | forgo 0.00/1 coins 0.00/0 invest 0.00/15 anneal 0.00/106 looks 0.00/0 trim 0.00/0 omit 0.00/1 guards 0.00/2 unload 0.00/0 later 0.00/1 hoist 0.00/6 k"
+  "09:03:28 astro60    6.080 -> 6.080 h 6 blocks 16769 near 6.1",
+  "09:03:32 astro70    13.374 -> 13.374 h 7 blocks 6172",
+  "09:03:59 astro80    30.429 -> 30.429 h 8 blocks 6717"
  ]
 }
