@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:21",
+ "time": "2026-12-24T10:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.7,
- "free": 5,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "10:00:19 all99      1626.21 -> 1626.21 h, 145 s | 156.54 to 627.73 h: 1626.21 -> 1626.21 h, free 421.80, program 421.33, 0 of 0 exchanges",
   "10:01:17 fletch90   95.04 -> 95.04 h, 57 s | 0.00 to 60.00 h: 95.04 -> 95.04 h, free 61.82, program 60.88, 0 of 7 exchanges",
   "10:09:06 all99      1626.21 -> 1623.69 h, 468 s | 646.98 to 917.92 h: 1626.21 -> 1626.21 h, free 254.89, program 251.51, 0 of 6 exchanges",
   "10:15:43 all90      920.31 -> 920.01 h, 397 s | 154.33 to 403.58 h: 920.31 -> 920.31 h, free 231.81, program 230.92, 0 of 7 exchanges",
   "10:16:15 item_Ancient_Platebody_T_G 163.98 -> 163.78 h, 31 s | 96.49 to 156.49 h: 163.78 -> 163.78 h, free 40.57, program 40.57, 0 of 0 exchanges",
-  "10:17:57 all80      551.47 -> 551.46 h, 102 s | 8.23 to 111.02 h: 551.47 -> 551.47 h, free 95.52, program 95.13, 0 of 7 exchanges"
+  "10:17:57 all80      551.47 -> 551.46 h, 102 s | 8.23 to 111.02 h: 551.47 -> 551.47 h, free 95.52, program 95.13, 0 of 7 exchanges",
+  "10:22:05 all99      1622.37 -> 1622.37 h, 247 s | 163.06 to 539.75 h: 1622.37 -> 1622.37 h, free 361.79, program 359.53, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:16:01 item_Tough_Shell 1208.423 -> 1208.327 h 560 blocks 13 item_Spiked_Shell_Gloves 1355.6 | looks 0.05/15 later 0.04/15 forgo 0.00/15 unload 0.00/11 guards 0.00/4 omit 0.00/17 invest 0.00/18 kitchen 0.00/6 hoist 0.0",
-  "10:16:57 item_Worm_Spike 1259.444 -> 1258.534 h 572 blocks 19 | trim 0.84/14 stretch 0.07/15 omit 0.00/16 forgo 0.00/16 unload 0.00/11 guards 0.00/5 coins 0.00/0 kitchen 0.00/9 invest 0.00/16 later 0.00/15 hoist 0.00/34",
-  "10:20:59 item_Deadeye_Amulet 479.337 -> 479.305 h 181 blocks 14 behind pray90 592.4 | forgo 0.01/26 stretch 0.00/24 later 0.00/0 omit 0.00/17 unload 0.00/27 invest 0.00/15 kitchen 0.00/1 coins 0.00/0 trim 0.00/0 guards 0"
+  "10:25:03 wc40       1.990 -> 1.990 h 13 blocks 2406",
+  "10:25:44 fish60     9.238 -> 9.238 h 21 blocks 3666 near 9.2",
+  "10:26:18 all90      920.315 -> 919.878 h 901 blocks 141 chain 1690.9 -> 1690.9 | later 0.26/219 stretch 0.13/153 trim 0.05/12 omit 0.00/75 guards 0.00/16 unload 0.00/60 coins 0.00/0 looks 0.00/76 invest 0.00/75 hoist 0.0"
  ]
 }
