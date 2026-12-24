@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:35",
+ "time": "2026-12-24T05:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 5,
+ "load": 5.5,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "05:24:14 all99      1643.98 -> 1643.98 h, 192 s | 175.85 to 382.37 h: 1643.98 -> 1643.98 h, free 206.88, program 206.60, 0 of 0 exchanges",
   "05:27:19 all90      925.15 -> 925.09 h, 185 s | 285.28 to 493.34 h: 925.12 -> 925.12 h, free 180.88, program 182.77, 0 of 0 exchanges",
   "05:27:45 att90      113.19 -> 113.19 h, 25 s | 0.00 to 60.00 h: 113.19 -> 113.19 h, free 6.35, program 6.33, 0 of 0 exchanges",
   "05:31:49 all80      552.11 -> 552.11 h, 244 s | 52.78 to 379.53 h: 552.11 -> 552.11 h, free 251.91, program 250.17, 0 of 7 exchanges",
   "05:34:08 all99      1643.90 -> 1643.90 h, 139 s | 203.29 to 558.61 h: 1643.90 -> 1643.90 h, free 346.67, program 346.04, 0 of 0 exchanges",
-  "05:34:59 def99      215.75 -> 215.70 h, 50 s | 17.49 to 77.49 h: 215.70 -> 215.70 h, free 7.07, program 6.94, 0 of 7 exchanges"
+  "05:34:59 def99      215.75 -> 215.70 h, 50 s | 17.49 to 77.49 h: 215.70 -> 215.70 h, free 7.07, program 6.94, 0 of 7 exchanges",
+  "05:38:08 all90      925.09 -> 925.03 h, 188 s | 143.34 to 273.77 h: 925.05 -> 925.05 h, free 131.45, program 130.05, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:28:52 mine50     3.244 -> 3.244 h 13 blocks 1381",
-  "05:29:34 mine60     5.163 -> 5.163 h 18 blocks 3257 dung_Water_God_Dungeon@0.0 5.2",
-  "05:30:03 mine70     9.599 -> 9.599 h 17 blocks 1181"
+  "05:38:19 smith10    0.188 -> 0.188 h 6 blocks 10485",
+  "05:38:37 smith20    0.530 -> 0.530 h 13 blocks 5047",
+  "05:40:53 all60      141.697 -> 141.697 h 403 blocks 258 | invest 0.00/303 kitchen 0.00/2 later 0.00/32 guards 0.00/2 omit 0.00/135 trim 0.00/0 hoist 0.00/27 unload 0.00/58 stretch 0.00/83 forgo 0.00/12 coins 0.00/118 loo"
  ]
 }
