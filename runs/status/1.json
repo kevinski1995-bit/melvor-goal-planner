@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:21",
+ "time": "2026-12-24T00:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.5,
- "free": 5.1,
+ "load": 6.3,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "00:01:10 all99      1602.05 -> 1602.05 h, 330 s | 806.75 to 1294.20 h: 1602.05 -> 1602.05 h, free 282.01, program 280.86, 0 of 7 exchanges",
-  "00:01:45 agi99m_over 940.64 -> 940.64 h, 35 s | 331.94 to 562.49 h: 940.64 -> 940.64 h, free 7.99, program 7.80, 0 of 7 exchanges",
   "00:06:07 all99      1600.93 -> 1600.88 h, 261 s | 450.29 to 724.87 h: 1600.93 -> 1600.93 h, free 215.49, program 209.54, 0 of 7 exchanges",
   "00:14:50 all99m_over 6023.41 -> 6022.44 h, 522 s | 1306.58 to 5181.20 h: 6023.41 -> 6023.41 h, free 3079.52, program 2982.04, 0 of 3 exchanges",
   "00:15:24 craft99    105.88 -> 105.88 h, 33 s | 0.00 to 60.00 h: 105.88 -> 105.88 h, free 90.59, program 93.64, 0 of 0 exchanges",
-  "00:18:49 all90      937.18 -> 937.18 h, 204 s | 472.44 to 697.06 h: 937.18 -> 937.18 h, free 95.79, program 95.61, 0 of 0 exchanges"
+  "00:18:49 all90      937.18 -> 937.18 h, 204 s | 472.44 to 697.06 h: 937.18 -> 937.18 h, free 95.79, program 95.61, 0 of 0 exchanges",
+  "00:22:44 all99      1600.30 -> 1600.30 h, 235 s | 516.82 to 788.72 h: 1600.30 -> 1600.30 h, free 223.82, program 221.81, 0 of 7 exchanges",
+  "00:24:23 dung_StrongholdOfDragons 324.29 -> 324.29 h, 98 s | 0.00 to 60.00 h: 324.29 -> 324.29 h, free 39.49, program 38.66, 0 of 7 exchanges"
  ],
  "plans": [
-  "00:20:43 fire40     1.476 -> 1.476 h 12 blocks 3375",
-  "00:21:04 fire50     3.465 -> 3.465 h 17 blocks 4878",
-  "00:21:31 fire60     7.876 -> 7.876 h 16 blocks 2427"
+  "00:22:13 fire70     17.850 -> 17.850 h 17 blocks 3173 craft10@0.1 17.9",
+  "00:24:59 all99m_over 6023.414 -> 6020.600 h 2825 blocks 122 | shift 5.14/85 stretch 1.08/236 rungs 0.58/75 looks 0.19/159 hoist 0.00/77 spread 0.00/77 rotate 0.00/103",
+  "00:25:41 fire80     36.311 -> 36.311 h 86 blocks 992 near 42.4"
  ]
 }
