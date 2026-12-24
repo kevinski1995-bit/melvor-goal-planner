@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:24",
+ "time": "2026-12-24T03:29",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.3,
+ "load": 5,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "03:02:53 all70      269.51 -> 269.51 h, 197 s | 44.47 to 104.47 h: 269.51 -> 269.51 h, free 54.07, program 53.40, 0 of 7 exchanges",
-  "03:05:02 dung_Impending_Darkness 3100.59 -> 3092.08 h, 128 s | 259.83 to 687.15 h: 3099.26 -> 3099.26 h, free 387.53, program 386.95, 0 of 0 exchanges",
   "03:13:12 all99      1663.01 -> 1663.01 h, 489 s | 530.77 to 1016.92 h: 1663.01 -> 1663.01 h, free 429.56, program 418.42, 0 of 7 exchanges",
   "03:15:58 all60      142.15 -> 142.14 h, 165 s | 22.44 to 82.44 h: 142.14 -> 142.14 h, free 50.72, program 50.34, 0 of 7 exchanges",
   "03:16:18 fish99m_over 434.20 -> 434.20 h, 19 s | 213.13 to 299.43 h: 434.20 -> 434.20 h, free 103.45, program 103.45, 0 of 0 exchanges",
-  "03:19:10 all99      1660.78 -> 1660.78 h, 171 s | 385.28 to 679.31 h: 1660.78 -> 1660.78 h, free 249.37, program 248.67, 0 of 0 exchanges"
+  "03:19:10 all99      1660.78 -> 1660.78 h, 171 s | 385.28 to 679.31 h: 1660.78 -> 1660.78 h, free 249.37, program 248.67, 0 of 0 exchanges",
+  "03:25:47 all90      938.95 -> 938.84 h, 396 s | 290.97 to 590.70 h: 938.95 -> 938.95 h, free 271.00, program 270.09, 0 of 7 exchanges",
+  "03:25:56 hp99       387.16 -> 387.16 h, 8 s | 112.55 to 199.83 h: 387.16 -> 387.16 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:20:49 hp60       27.682 -> 27.677 h 79 blocks 155",
-  "03:22:01 hp70       55.460 -> 55.264 h 137 blocks 112 near 66.7",
-  "03:22:34 all60      142.212 -> 142.134 h 396 blocks 113 | coins 0.06/200 trim 0.02/1 kitchen 0.00/12 guards 0.00/7 hoist 0.00/20 forgo 0.00/17 later 0.00/24 invest 0.00/230 looks 0.00/53 unload 0.00/163 stretch 0.00/80"
+  "03:27:22 hp90       229.031 -> 229.023 h 195 blocks 58 | trim 0.01/11 stretch 0.00/22 unload 0.00/13 later 0.00/1 hoist 0.00/24 guards 0.00/0 coins 0.00/22 kitchen 0.00/7 forgo 0.00/7 looks 0.00/15 invest 0.00/15",
+  "03:28:00 range10    0.355 -> 0.355 h 10 blocks 3134 near 0.4",
+  "03:28:26 range20    0.999 -> 0.999 h 16 blocks 713"
  ]
 }
