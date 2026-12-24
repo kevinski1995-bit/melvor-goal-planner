@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:09",
+ "time": "2026-12-24T03:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 3.6,
+ "load": 5.4,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "02:43:39 all99      1678.73 -> 1678.73 h, 141 s | 456.40 to 800.89 h: 1678.73 -> 1678.73 h, free 306.56, program 306.30, 0 of 0 exchanges",
   "02:50:12 all80      555.04 -> 555.04 h, 392 s | 31.44 to 411.42 h: 555.04 -> 555.04 h, free 295.21, program 292.55, 0 of 7 exchanges",
   "02:50:45 cook99     182.90 -> 182.90 h, 32 s | 107.32 to 167.32 h: 182.90 -> 182.90 h, free 74.10, program 74.10, 0 of 0 exchanges",
   "02:59:35 all99m_over 6074.37 -> 6070.81 h, 530 s | 3500.79 to 4964.86 h: 6074.36 -> 6074.36 h, free 1439.07, program 1067.89, 0 of 5 exchanges",
   "03:02:53 all70      269.51 -> 269.51 h, 197 s | 44.47 to 104.47 h: 269.51 -> 269.51 h, free 54.07, program 53.40, 0 of 7 exchanges",
-  "03:05:02 dung_Impending_Darkness 3100.59 -> 3092.08 h, 128 s | 259.83 to 687.15 h: 3099.26 -> 3099.26 h, free 387.53, program 386.95, 0 of 0 exchanges"
+  "03:05:02 dung_Impending_Darkness 3100.59 -> 3092.08 h, 128 s | 259.83 to 687.15 h: 3099.26 -> 3099.26 h, free 387.53, program 386.95, 0 of 0 exchanges",
+  "03:13:12 all99      1663.01 -> 1663.01 h, 489 s | 530.77 to 1016.92 h: 1663.01 -> 1663.01 h, free 429.56, program 418.42, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:05:27 def60      18.447 -> 18.447 h 65 blocks 106",
   "03:06:22 def70      34.069 -> 34.062 h 115 blocks 92 fish70@0.4 34.1",
-  "03:09:00 def80      64.294 -> 64.294 h 139 blocks 52 | kitchen 0.00/4 coins 0.00/0 stretch 0.00/19 looks 0.00/16 guards 0.00/0 hoist 0.00/56 invest 0.00/31 forgo 0.00/7 unload 0.00/0 trim 0.00/0 later 0.00/0"
+  "03:09:00 def80      64.294 -> 64.294 h 139 blocks 52 | kitchen 0.00/4 coins 0.00/0 stretch 0.00/19 looks 0.00/16 guards 0.00/0 hoist 0.00/56 invest 0.00/31 forgo 0.00/7 unload 0.00/0 trim 0.00/0 later 0.00/0",
+  "03:14:03 all70      269.506 -> 269.495 h 480 blocks 509 | stretch 0.01/338 trim 0.00/7 unload 0.00/106 later 0.00/37 looks 0.00/150 guards 0.00/5 invest 0.00/75 coins 0.00/21 hoist 0.00/23 kitchen 0.00/28 forgo 0.00/20"
  ]
 }
