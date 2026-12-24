@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:08",
+ "time": "2026-12-24T01:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.9,
- "free": 3.9,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "01:01:29 all99      1722.07 -> 1722.07 h, 458 s | 181.46 to 1197.51 h: 1722.07 -> 1722.07 h, free 896.27, program 866.70, 0 of 7 exchanges",
-  "01:01:31 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
-  "01:01:32 smith99m   803.05 -> 803.05 h, 1 s | stored under other rules",
-  "01:01:33 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
-  "01:01:35 all70      270.85 -> 270.85 h, 1 s | stored under other rules",
-  "01:01:36 thiev99m   557.92 -> 557.92 h, 1 s | stored under other rules"
+  "01:09:14 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "01:09:15 agi99m_over 940.12 -> 940.12 h, 1 s | stored under other rules",
+  "01:11:56 all99      1708.02 -> 1706.87 h, 161 s | 255.71 to 631.70 h: 1706.92 -> 1706.92 h, free 326.39, program 326.06, 0 of 0 exchanges",
+  "01:11:58 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
+  "01:12:26 cook99m    665.44 -> 665.44 h, 27 s | 0.00 to 144.54 h: 665.44 -> 665.44 h, free 153.62, program 153.52, 0 of 0 exchanges",
+  "01:12:27 all80      557.47 -> 557.47 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:03:11 item_Relentless_Fury_Gloves - -> 3068.149 h 1371 blocks 22 | later 38.26/18 stretch 26.97/16 guards 12.35/19 coins 0.00/15 invest 0.00/18 hoist 0.00/16 forgo 0.00/15 kitchen 0.00/20",
-  "01:07:33 item_Poison_Virulence_Gloves - -> 3166.872 h 1378 blocks 28 | stretch 17.44/17 trim 10.28/16 forgo 5.90/15 kitchen 3.14/17 coins 0.00/0 later 0.00/15 looks 0.00/19 hoist 0.00/15 guards 0.00/15 invest 0.00/15",
-  "01:08:36 item_Relentless_Fury_Ring - -> 2989.693 h 1360 blocks 49 | forgo 51.31/17 trim 8.10/15 stretch 6.50/19 looks 0.54/18 kitchen 0.00/18 invest 0.00/17 hoist 0.00/15 guards 0.00/22"
+  "01:08:36 item_Relentless_Fury_Ring - -> 2989.693 h 1360 blocks 49 | forgo 51.31/17 trim 8.10/15 stretch 6.50/19 looks 0.54/18 kitchen 0.00/18 invest 0.00/17 hoist 0.00/15 guards 0.00/22",
+  "01:11:26 item_Spiked_Shell_Gloves - -> 3109.299 h 1375 blocks 11 | later 1.55/16 looks 1.36/17 stretch 0.80/17 coins 0.24/16 guards 0.18/23 kitchen 0.00/24 invest 0.00/16 hoist 0.00/17",
+  "01:13:37 item_Gods_Enhancement_3_Augmented - -> 1567.721 h 819 blocks 38 mine70@9.6 1674.7 | trim 47.92/15 forgo 43.22/15 later 14.15/15 stretch 1.61/17 looks 0.08/15 hoist 0.00/21 invest 0.00/22 coins 0.00/0 guards 0.00"
  ]
 }
