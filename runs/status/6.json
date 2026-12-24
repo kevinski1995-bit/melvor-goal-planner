@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:08",
+ "time": "2026-12-24T12:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 7.1,
- "free": 6.4,
+ "load": 5.2,
+ "free": 5,
  "lp": true,
  "trade": [
-  "10:34:36 all99      1621.59 -> 1621.19 h, 104 s | 61.43 to 560.55 h: 1621.59 -> 1621.59 h, free 440.89, program 439.75, 0 of 0 exchanges",
   "10:34:55 smith99    168.01 -> 168.01 h, 18 s | 77.90 to 137.90 h: 168.01 -> 168.01 h, free 45.90, program 45.87, 0 of 0 exchanges",
   "10:41:04 all90      919.81 -> 919.79 h, 369 s | 5.60 to 439.47 h: 919.81 -> 919.81 h, free 376.83, program 372.24, 0 of 7 exchanges",
   "10:48:14 all99      1620.14 -> 1620.04 h, 429 s | 0.00 to 1122.15 h: 1620.14 -> 1620.14 h, free 991.38, program 966.02, 0 of 7 exchanges",
   "12:01:12 all90      919.78 -> 919.78 h, 127 s | 282.43 to 532.31 h: 919.78 -> 919.78 h, free 222.92, program 225.92, 0 of 0 exchanges",
-  "12:03:10 all99      1618.75 -> 1618.75 h, 117 s | 4.35 to 473.71 h: 1618.75 -> 1618.75 h, free 447.07, program 445.92, 0 of 0 exchanges"
+  "12:03:10 all99      1618.75 -> 1618.75 h, 117 s | 4.35 to 473.71 h: 1618.75 -> 1618.75 h, free 447.07, program 445.92, 0 of 0 exchanges",
+  "12:08:22 all90      919.78 -> 919.78 h, 221 s | 278.83 to 440.21 h: 919.78 -> 919.78 h, free 143.04, program 142.16, 0 of 7 exchanges"
  ],
  "plans": [
-  "12:07:34 summ10     0.972 -> 0.972 h 8 blocks 1511",
-  "12:07:44 astro90    71.012 -> 71.012 h 9 blocks 6417 | invest 0.00/43 forgo 0.00/0 omit 0.00/1 anneal 0.00/91 kitchen 0.00/0 coins 0.00/0 trim 0.00/0 later 0.00/0 hoist 0.00/0 looks 0.00/0 guards 0.00/0 unload 0.00/0",
-  "12:08:10 summ20     1.841 -> 1.841 h 16 blocks 604"
+  "12:08:48 summ30     3.237 -> 3.239 h 20 blocks 1863 near 3.5",
+  "12:12:10 own_agi_DragonFight - -> 1016.424 h 879 blocks 23 dung_Dragons_Den@0.0 1575.3 | later 536.22/16 coins 10.15/4 forgo 6.15/15 looks 3.82/19 trim 2.51/16 kitchen 0.00/15 invest 0.00/17 guards 0.00/10 stretch 0.00/1",
+  "12:12:54 own_agi_FreezingTrap 32.391 -> 32.391 h 64 blocks 376  32.4"
  ]
 }
