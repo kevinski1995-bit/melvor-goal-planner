@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:03",
+ "time": "2026-12-24T04:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.4,
+ "load": 5,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "03:47:09 all70      269.38 -> 269.38 h, 76 s | 143.08 to 211.33 h: 269.38 -> 269.38 h, free 31.69, program 33.62, 0 of 0 exchanges",
-  "03:50:45 all90      938.21 -> 937.98 h, 215 s | 0.00 to 274.24 h: 938.21 -> 938.21 h, free 247.18, program 244.83, 0 of 7 exchanges",
-  "03:50:55 astro99m   510.19 -> 510.19 h, 9 s | 11.40 to 110.49 h: 510.19 -> 510.19 h, free 123.76, program 123.76, 0 of 0 exchanges",
   "03:52:40 all60      141.91 -> 141.91 h, 104 s | 21.18 to 81.18 h: 141.91 -> 141.91 h, free 50.53, program 49.55, 0 of 7 exchanges",
   "04:01:14 all99m_over 6037.50 -> 6037.21 h, 514 s | 10.92 to 1652.04 h: 6037.21 -> 6037.21 h, free 1486.43, program 1400.60, 0 of 4 exchanges",
-  "04:01:24 herb99     84.03 -> 84.03 h, 9 s | 7.36 to 67.36 h: 84.03 -> 84.03 h, free 76.56, program 76.56, 0 of 0 exchanges"
+  "04:01:24 herb99     84.03 -> 84.03 h, 9 s | 7.36 to 67.36 h: 84.03 -> 84.03 h, free 76.56, program 76.56, 0 of 0 exchanges",
+  "04:03:21 all90      934.18 -> 933.84 h, 116 s | 299.55 to 555.28 h: 934.18 -> 934.18 h, free 230.32, program 231.96, 0 of 0 exchanges",
+  "04:04:40 all99      1651.97 -> 1651.08 h, 78 s | 0.00 to 387.39 h: 1651.97 -> 1651.97 h, free 365.85, program 366.22, 0 of 0 exchanges",
+  "04:07:11 item_Slayer_Leather_Body_Master 1648.02 -> 1648.02 h, 150 s | 1180.02 to 1648.02 h: 1648.02 -> 1648.02 h, free 25.38, program 20.21, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:58:45 summ30     3.479 -> 3.397 h 44 blocks 2316 fish50@0.7 3.4",
-  "03:59:11 summ40     6.107 -> 6.107 h 41 blocks 791",
-  "03:59:31 summ50     11.738 -> 11.738 h 43 blocks 392"
+  "04:06:15 all90      938.207 -> 932.270 h 934 blocks 96 chain 1542.5 -> 1542.5 | trim 3.61/32 invest 1.71/150 looks 0.33/192 later 0.23/65 stretch 0.03/81 unload 0.02/121 omit 0.01/75 coins 0.00/0 guards 0.00/11 forgo 0.0",
+  "04:07:00 summ60     23.725 -> 23.658 h 56 blocks 1049 mine30@0.9 24.0",
+  "04:07:32 summ70     41.835 -> 41.671 h 58 blocks 401"
  ]
 }
