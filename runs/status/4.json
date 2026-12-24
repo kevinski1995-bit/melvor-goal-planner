@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:04",
+ "time": "2026-12-24T04:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 3.8,
+ "load": 6.2,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "03:44:28 fire99m_over 788.98 -> 788.98 h, 70 s | 125.11 to 664.20 h: 788.98 -> 788.98 h, free 551.14, program 548.67, 0 of 7 exchanges",
-  "03:46:36 all70      269.38 -> 269.38 h, 127 s | 13.70 to 73.70 h: 269.38 -> 269.38 h, free 50.75, program 50.21, 0 of 7 exchanges",
   "03:50:26 all90      938.21 -> 937.98 h, 230 s | 324.08 to 574.30 h: 938.21 -> 938.21 h, free 221.55, program 217.42, 0 of 7 exchanges",
   "03:50:56 hp80       106.77 -> 106.77 h, 29 s | 0.00 to 60.00 h: 106.77 -> 106.77 h, free 10.14, program 350.60, 0 of 0 exchanges",
   "03:53:32 all60      141.91 -> 141.91 h, 155 s | 41.59 to 101.59 h: 141.91 -> 141.91 h, free 39.70, program 39.41, 0 of 7 exchanges",
-  "03:56:50 all99m_over 6037.50 -> 6037.21 h, 198 s | 3458.89 to 4391.69 h: 6037.21 -> 6037.21 h, free 910.42, program 908.38, 0 of 0 exchanges"
+  "03:56:50 all99m_over 6037.50 -> 6037.21 h, 198 s | 3458.89 to 4391.69 h: 6037.21 -> 6037.21 h, free 910.42, program 908.38, 0 of 0 exchanges",
+  "04:06:58 all99      1651.08 -> 1651.08 h, 142 s | 0.00 to 773.29 h: 1651.08 -> 1651.08 h, free 717.23, program 717.54, 0 of 0 exchanges",
+  "04:07:53 fire99m_over 788.98 -> 788.98 h, 55 s | 130.73 to 373.64 h: 788.98 -> 788.98 h, free 291.94, program 289.61, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:01:09 summ60     23.725 -> 23.655 h 56 blocks 1193 item_Gods_Enhancement_2_Augmented@1.7 24.1",
-  "04:01:40 summ70     41.835 -> 41.830 h 60 blocks 316",
-  "04:04:16 summ80     65.358 -> 65.358 h 136 blocks 1340 near 77.2 | guards 0.00/0 looks 0.00/0 omit 0.00/9 kitchen 0.00/1 stretch 0.00/67 unload 0.00/0 invest 0.00/46 later 0.00/4 coins 0.00/0 forgo 0.00/4 trim 0.00/0 hoi"
+  "04:06:55 summ90     129.982 -> 129.982 h 176 blocks 209 | stretch 0.00/42 trim 0.00/2 later 0.00/4 forgo 0.00/3 hoist 0.00/16 coins 0.00/0 looks 0.00/0 invest 0.00/31 guards 0.00/0 kitchen 0.00/2 omit 0.00/14 unload 0.00",
+  "04:07:25 magic70    37.487 -> 37.487 h 31 blocks 188",
+  "04:07:34 magic60    18.682 -> 18.682 h 26 blocks 808 near 19.3"
  ]
 }
