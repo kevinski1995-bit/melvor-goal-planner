@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:51",
+ "time": "2026-12-24T04:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 5.7,
+ "load": 5.2,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "04:31:34 all80      552.97 -> 552.97 h, 112 s | 103.44 to 213.69 h: 552.97 -> 552.97 h, free 101.14, program 100.94, 0 of 0 exchanges",
-  "04:33:36 all99      1648.50 -> 1648.50 h, 121 s | 186.83 to 532.29 h: 1648.50 -> 1648.50 h, free 323.09, program 322.93, 0 of 0 exchanges",
-  "04:39:33 all80      552.69 -> 552.69 h, 172 s | 113.83 to 289.25 h: 552.69 -> 552.69 h, free 154.49, program 153.11, 0 of 7 exchanges",
   "04:43:45 all99      1647.04 -> 1646.03 h, 251 s | 178.26 to 515.88 h: 1647.04 -> 1647.04 h, free 308.42, program 305.87, 0 of 7 exchanges",
   "04:45:00 dung_Infernal_Stronghold 147.09 -> 147.09 h, 75 s | 0.00 to 60.00 h: 147.09 -> 147.09 h, free 54.00, program 51.99, 0 of 7 exchanges",
-  "04:48:52 all90      928.83 -> 928.83 h, 231 s | 20.16 to 214.98 h: 928.83 -> 928.83 h, free 187.18, program 186.00, 0 of 7 exchanges"
+  "04:48:52 all90      928.83 -> 928.83 h, 231 s | 20.16 to 214.98 h: 928.83 -> 928.83 h, free 187.18, program 186.00, 0 of 7 exchanges",
+  "04:52:08 all99      1646.03 -> 1645.74 h, 195 s | 0.00 to 731.02 h: 1646.03 -> 1646.03 h, free 667.00, program 666.48, 0 of 0 exchanges",
+  "04:52:55 fletch90   95.05 -> 95.05 h, 46 s | 2.80 to 62.80 h: 95.05 -> 95.05 h, free 71.38, program 70.40, 0 of 7 exchanges",
+  "04:56:07 all99      1645.74 -> 1645.71 h, 192 s | 603.04 to 875.89 h: 1645.74 -> 1645.74 h, free 278.51, program 277.78, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:42:05 magic30    2.112 -> 2.112 h 35 blocks 930 near 2.2",
-  "04:42:34 magic40    3.806 -> 3.806 h 41 blocks 296",
-  "04:43:16 magic50    9.819 -> 9.819 h 39 blocks 614 magic70 10.1"
+  "04:53:48 magic60    18.682 -> 18.682 h 26 blocks 549 near 20.0",
+  "04:54:17 magic70    37.465 -> 37.465 h 31 blocks 152",
+  "04:54:57 all99      1647.036 -> 1645.714 h 1191 blocks 46 | later 0.93/76 trim 0.24/25 unload 0.08/56 stretch 0.07/96 coins 0.00/78 hoist 0.00/75 looks 0.00/78 invest 0.00/88 omit 0.00/75 guards 0.00/69 forgo 0.00/18 kit"
  ]
 }
