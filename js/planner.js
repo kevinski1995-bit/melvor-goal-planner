@@ -18,7 +18,7 @@ class Planner extends Core {
     this.stings = T.boosts.map((b, g) => g).filter(g => T.boosts[g].kind === 'agility' && (T.boosts[g].cm || []).some(m => m[0] === 'flatSlayerAreaEffectNegation' && m[1] < 0)); this.thorns = T.boosts.map((b, g) => g).filter(g => T.boosts[g].kind === 'agility' && (T.boosts[g].cm || []).some(m => m[1] < 0 && /^(damageDealtToAllMonsters|flatMaxHitpoints|flatResistance|flatSlayerAreaEffectNegation|.*AccuracyRating)$/.test(m[0])))      // obstacles that can make a fight impossible
     this.boostsOf = new Map(); this.agiB = T.boosts.map((b, g) => g).filter(g => T.boosts[g].kind === 'agility' || T.boosts[g].general); this.tries = 0; this.stat_ = {}
     this.usesOf = new Map(); this.food = new Set(T.food.map(f => f[0])); this.stamp = new Float64Array(this.nI); this.usl = []; this.usedAt_ = new Int32Array(this.nI)
-    this.loot = goal.loot ?? T.loot ?? Infinity; this.won = new Map(); this.prize = new Uint8Array(this.nI); { const kinds = new Map(); for (const e of T.eq) kinds.set(e.i, kinds.get(e.i) || e.mods.length > 0 || !!(e.spec || e.cond || e.hit)); for (const i of T.keep) if (!this.stack[i] && !this.glove.has(i) && (this.gearItem[i] || kinds.get(i) !== false)) this.prize[i] = 1 }
+    this.loot = goal.loot ?? T.loot ?? Infinity; this.won = new Map(); this.prize = new Uint8Array(this.nI); { const kinds = new Map(); for (const e of T.eq) kinds.set(e.i, kinds.get(e.i) || e.mods.length > 0 || !!(e.spec || e.cond || e.hit)); for (const i of T.keep) if (!this.stack[i] && !this.glove.has(i) && (this.gearItem[i] || kinds.get(i) !== false)) this.prize[i] = 1; if (T.prizes > 0 && T.again) for (let i = 0; i < this.nI; i++) if (this.prize[i] && this.gearItem[i] && T.again[i] > 0 && T.again[i] <= T.prizes) this.prize[i] = 0 }      // T.prizes: a bonus piece that can be made again within this time (seconds) need not stay
   }
   get mg() { return this.mgoal || this.goal.mxp }      // masteries the pool is spent on; a part of a plan has those of the whole goal
   act(key) { return key === 'AGI' ? this.course : this.T.acts[this.T.tiers[key][0]] }
@@ -114,7 +114,7 @@ class Planner extends Core {
         r = this.fight(st, a, undefined, eq, undefined, null, ci); if (typeof r === 'string') try { this.lack(st, a, r, k, u, sec, ci) } catch (e) { if (e.kind === 'no') { e.at = st; e.sec = sec } throw e } else if (a.dung !== undefined || a.event) this.won.set(g.a + '|' + ci, r.wear || r.worn)      // (what it was won with: `mend` looks for that where the same fight is lost)
         if (shot >= 0 && st.items[shot] < 1 - 1e-9) {   // ammunition used up: get more instead of living on what the monster drops
           if (u[0] === 'empty' || u[0] === 'sec') break; const i2 = r.neg.map(z => r.it[z]).find(i => this.eqItem[i]) ?? -1, q = i2 < 0 ? 0 : -this.item(r, i2) * this.left(st, a, r, u, sec), kind = this.quiver(shot)      // or there is enough of other kinds; no estimates here, so that a plan always plays the same
-          if (!kind.some(i => i === i2) || !(kind.reduce((s, i) => s + (st.items[i] >= 1 ? st.items[i] : 0), 0) >= 0.97 * q)) { const [s2, n] = this.shots(st, a, shot, u, sec, ci), h = s2 === shot ? 0 : st.items[s2]; if (n > h) throw new Short(k, 'item', s2, n - h); throw new Short(k, 'item', i2 < 0 ? shot : i2, Math.max(10, q * 1.02)) }
+          if (i2 < 0 || !((kind.some(i => i === i2) ? kind.reduce((s, i) => s + (st.items[i] >= 1 ? st.items[i] : 0), 0) : st.items[i2]) >= 0.97 * q)) { const [s2, n] = this.shots(st, a, shot, u, sec, ci), h = s2 === shot ? 0 : st.items[s2]; if (n > h) throw new Short(k, 'item', s2, n - h) }      // (else there is enough of another kind)
         }
         shot = -1; if (this.T.styles[a.style].at === 'ranged') for (let z = 0; z < r.neg.length; z++) { const i = r.it[r.neg[z]]; if (this.eqItem[i]) shot = i }
       }
@@ -205,7 +205,7 @@ class Planner extends Core {
     const g = pl.genes, U = pl.uses, N = g.length, last = this.usedAt_.fill(-1), out = new Float64Array(N); for (let k = 0; k < N; k++) for (const i of U[k]) last[i] = k; for (const [i] of this.goal.items) last[i] = N + 1
     const e = pl.snap[N][1].items, more = this.loot < Infinity, old = this.start_.old || this.start_.items, A = this.lying.filter(i => {      // old: how much of the stock is from before the plan (a game that is planned again in the middle of it says so)
       if (i === this.tokenI) return false; const gear = this.place[i] >= 0 && !this.stack[i]
-      const left = more && this.stays(i, e[i]); if (old[i] > 1e-9 && (this.enough[i] > 0 || this.keep[i] > 0) || last[i] >= 0 && gear || left && (gear || this.prize[i])) last[i] = gear ? this.outdone(pl, i, last[i]) : N + 1; return left || last[i] >= 0
+      const left = more && this.stays(i, e[i]); if (old[i] > 1e-9 && (this.enough[i] > 0 || this.keep[i] > 0) && !this.small(i, old[i]) || last[i] >= 0 && gear || left && (gear || this.prize[i])) last[i] = gear ? this.outdone(pl, i, last[i]) : N + 1; return left || last[i] >= 0
     }); pl.kinds = A
     const L = this.floor_ = this.drawn(pl, A, last), low = L.map(x => x); for (let k = N - 1; k >= 0; k--) { this.lower(pl, k, A, low); if (g[k].k === 'do') out[k] = Math.ceil(this.taken(pl, k, A, last, 0, low) - 1e-6) } return out
   }
@@ -213,6 +213,8 @@ class Planner extends Core {
      may be sold when a place is needed. So it has a place from the moment on when it would take more than this.loot seconds to collect it again with the levels of later on (T.again, js/again.js), and the last piece of what has a bonus always.
      T.loot is the limit that is asked for: 0 = everything with a use stays, not set = loot is not counted (plans made before that) */
   stays(i, h) { const n = this.enough[i]; if (!(h > 1e-9) || !(n > 0)) return false; if (this.prize[i]) return true; const s = this.T.again ? this.T.again[i] : -1; return !(s > 0) || Math.min(h, n) * s > this.loot }
+  /* stock from before the plan stays for good, unless it can be collected again within T.stock seconds (not set: all of it stays). What kko named stays in any case (23.12. 15:06 CET) */
+  small(i, h) { const T = this.T, s = T.stock > 0 && !this.prize[i] && T.again ? T.again[i] : -1; if (!(s > 0)) return false; const firm = this.firm_ ||= new Set(['melvorF:Stardust', 'melvorF:Golden_Stardust', 'melvorD:Raw_Poison_Fish'].map(n => T.items.indexOf(n))); return !firm.has(i) && Math.min(h, this.enough[i] > 0 ? this.enough[i] : h) * s <= T.stock }
   /* The limit for the plan pl (played as if there were slots enough, this.lease). In a short plan one more slot soon costs hours of work, far more than it takes to get most things again later. For some limits from T.loot on: the time for
      the money of all slots that are bought then, and the time to collect once more everything that went; the best one counts, and what is asked for (T.loot) if that is hardly worse. kept: prices by time, see repair.
      A limit that has been raised already (by an adopt before, or by the plan that a running game goes on with) stays */
@@ -422,16 +424,23 @@ class Planner extends Core {
   }
   unmastered(st, s) { let R = 0; for (const z of this.masteries(s) || []) R += Math.max(0, z.x - st.mxp[z.m]); return R }
   needs(st, a, i, u, sec, least, set = null, c = 0) {             // how much of i (ammunition, rune) the rest of the block uses
-    const T = this.T, n = T.eq.findIndex(e => e.i === i), arrow = z => T.eq[z].slot === 'Quiver' && !T.eq[z].thrown, own = n >= 0 && arrow(n) ? this.worn(st).filter(z => z === n || !arrow(z)) : this.worn(st), eq = n >= 0 && !own.includes(n) ? [...own, n].sort((x, y) => x - y) : own      // (a few better arrows from loot are not shot, see few: with them it would look as if none of this kind were needed)
+    const T = this.T, n = T.eq.findIndex(e => e.i === i), shot = z => T.eq[z].slot === 'Quiver' || T.eq[z].thrown, own = n >= 0 && shot(n) ? this.worn(st).filter(z => z === n || !shot(z) && !(T.eq[n].thrown && T.eq[z].slot === 'Weapon')) : this.worn(st), eq = n >= 0 && !own.includes(n) ? [...own, n].sort((x, y) => x - y) : own      // (other ammunition that is worn, too, would make it look as if none of this kind were needed: then 10 pieces were asked for again and again)
     const free = set ? j => set.includes(j) : j => j === i || st.items[j] > 1e-9 || this.ci[j] < 1e15; if (this.vars[c].reqs.some(q => q[0] === 2 && q[1] === i)) free.open = true; const r = this.fight(st, a, this.levels(st), eq, undefined, free, c); if (typeof r === 'string') return least
     const q = -this.item(r, i); if (!(q > 0)) return least; const x = this.left(st, a, r, u, sec); return Math.max(least, q * (x < 1e17 ? x : 600) * 1.02)
   }
   quiver(i) { const T = this.T, e0 = T.eq.find(e => e.i === i); return e0 && !e0.thrown ? T.eq.filter(e => e.slot === 'Quiver' && !e.thrown && e.ammo === e0.ammo).map(e => e.i) : [] }
-  /* which ammunition to get for the rest of a fight: time to make it and time to fight with it */
+  /* which ammunition to get for the rest of a fight: time to make it and time to fight with it. Of any kind, for every weapon that is there: what is thrown now may be the last bad knives, with which it would take millions of them */
   shots(st, a, i0, u, sec, c) {
-    const T = this.T, e0 = T.eq.find(e => e.i === i0); const n0 = this.needs(st, a, i0, u, sec, 10, null, c); if (!e0 || e0.thrown) return [i0, n0]; const lv = this.levels(st), eq = this.worn(st).filter(n => T.eq[n].slot !== 'Quiver'), l = []; if (this.now(st, i0, n0) < 1800) return [i0, n0]
-    T.eq.forEach((e, n) => { if (e.slot !== 'Quiver' || e.thrown || e.ammo !== e0.ammo || !e.reqs.every(([s, q]) => q <= (lv[this.cs.indexOf(s)] ?? 1))) return; const r = this.fight(st, a, lv, [...eq, n].sort((x, y) => x - y), undefined, j => j === e.i || st.items[j] > 1e-9, c); if (typeof r === 'string') return; const x = this.left(st, a, r, u, sec), q = -this.item(r, e.i); if (!(q > 0) || !(x < 1e17)) return; const m = Math.max(10, q * x * 1.02), t = x + (st.items[e.i] >= m ? 0 : this.now(st, e.i, m - st.items[e.i])); if (t < 1e16) l.push([t, e.i, m]) })
+    const T = this.T, e0 = T.eq.find(e => e.i === i0), n0 = this.needs(st, a, i0, u, sec, 10, null, c); if (!e0) return [i0, n0]; const lv = this.levels(st), eq = this.worn(st).filter(n => T.eq[n].slot !== 'Quiver' && !T.eq[n].thrown), bare = eq.filter(n => T.eq[n].slot !== 'Weapon'), l = []; if (this.now(st, i0, n0) < 1800) return [i0, n0]
+    T.eq.forEach((e, n) => { if (e.slot !== 'Quiver' && !e.thrown || !e.reqs.every(([s, q]) => q <= (lv[this.cs.indexOf(s)] ?? 1))) return; const r = this.fight(st, a, lv, [...(e.thrown ? bare : eq), n].sort((x, y) => x - y), undefined, j => j === e.i || st.items[j] > 1e-9, c); if (typeof r === 'string') return; const x = this.left(st, a, r, u, sec), q = -this.item(r, e.i); if (!(q > 0) || !(x < 1e17)) return; const m = Math.max(10, q * x * 1.02), t = x + (st.items[e.i] >= m ? 0 : this.now(st, e.i, m - st.items[e.i])); if (t < 1e16) l.push([t, e.i, m]) })
     return l.length ? this.pickLong(l).slice(1) : [i0, n0]
+  }
+  /* for which spell to get runes: time to make them and time to fight with it. The cheapest one is often too weak to win, then a few runes were asked for again and again. [rune, how many] or null */
+  chants(st, a, spells, u, sec, vi) {
+    const lv = this.levels(st), eq = this.worn(st), l = []; for (const s of spells) {
+      const own = new Set(s.runes.map(z => z[0])), r = this.fight(st, a, lv, eq, undefined, j => own.has(j) || st.items[j] > 1e-9, vi); if (typeof r === 'string') continue; const x = this.left(st, a, r, u, sec); if (!(x < 1e17)) continue; let t = x, most = null
+      for (const [i] of s.runes) { const q = -this.item(r, i) * x * 1.02, n = q - st.items[i]; if (!(q > 0) || !(n > 0)) continue; const y = this.now(st, i, n); t += y; if (!most || y > most[2]) most = [i, Math.max(10, n), y] } if (most && t < 1e16) l.push([t, most[0], most[1]])
+    } return l.length ? this.pickLong(l).slice(1) : null
   }
   lack(st, a, why, k, u, sec, vi = 0) {
     const T = this.T, lv = this.levels(st), l = s => lv[this.cs.indexOf(s)] ?? 1, can = e => e.reqs.every(([s, q]) => q <= l(s))
@@ -444,7 +453,7 @@ class Planner extends Core {
       let top = null, tries = 0; for (const [t0, i, n] of c.sort((x, y) => x[0] - y[0])) { if (!(t0 < 1e16) || tries > 4 || top && t0 >= top[0]) break; if (typeof this.fight(st, a, lv, [...eq, n].sort((x, y) => x - y), undefined, () => true, vi) === 'string') continue; tries++; const q = this.needs(st, a, i, u, sec, 10, null, vi), t = this.now(st, i, q); if (!top || t < top[0]) top = [t, i, q] } if (top) throw new Short(k, 'item', top[1], top[2])      // what is there soonest, with the levels it takes to make it
     }
     if (why === 'no') throw new Short(k, 'no')
-    if (why === 'runes') { const own = this.vars[vi].spl, x = T.spells.filter((s, n) => own < 0 ? !s.staff && !s.book && s.level <= l(this.MAG) : s.id.replace('~', '') === T.spells[own].id); if (own >= 0) this.need(st, [0, this.MAG, this.X(x[0].level)], k); const c = x.map(s => [s.runes.reduce((x, [i, q]) => x + this.unit(i) * q, 0), s]); const s = c.reduce((a, b) => b[0] < a[0] ? b : a)[1]; for (const [i, q] of s.runes) if (st.items[i] <= 1e-9) throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10 * q, s.runes.map(r => r[0]), vi)); throw new Short(k, 'no') }
+    if (why === 'runes') { const own = this.vars[vi].spl, x = T.spells.filter((s, n) => own < 0 ? !s.staff && !s.book && s.level <= l(this.MAG) : s.id.replace('~', '') === T.spells[own].id); if (own >= 0) this.need(st, [0, this.MAG, this.X(x[0].level)], k); const c = x.map(s => [s.runes.reduce((x, [i, q]) => x + this.unit(i) * q, 0), s]); const w = this.chants(st, a, x, u, sec, vi); if (w) throw new Short(k, 'item', w[0], w[1]); const s = c.reduce((a, b) => b[0] < a[0] ? b : a)[1]; for (const [i, q] of s.runes) if (st.items[i] <= 1e-9) throw new Short(k, 'item', i, this.needs(st, a, i, u, sec, 10 * q, s.runes.map(r => r[0]), vi)); throw new Short(k, 'no') }
     if (why === 'bow') {
       const at = T.styles[a.style].at
       const own = T.eq.filter(e => st.items[e.i] >= 1 - 1e-9 && can(e)), w = own.filter(e => (e.slot === 'Weapon' || e.thrown) && e.atype === at)
