@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:03",
+ "time": "2026-12-24T09:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.2,
- "free": 5.4,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "08:56:26 all80      551.48 -> 551.48 h, 111 s | 452.71 to 548.00 h: 551.48 -> 551.48 h, free 53.35, program 53.36, 0 of 0 exchanges",
   "08:58:07 all99      1627.49 -> 1627.49 h, 101 s | 517.97 to 793.52 h: 1627.49 -> 1627.49 h, free 258.64, program 258.39, 0 of 0 exchanges",
   "08:58:33 thiev99    199.72 -> 199.72 h, 25 s | 8.93 to 68.93 h: 199.72 -> 199.72 h, free 116.63, program 115.63, 0 of 7 exchanges",
   "09:00:14 all90      921.35 -> 921.35 h, 100 s | 294.32 to 460.97 h: 921.35 -> 921.35 h, free 154.20, program 154.04, 0 of 0 exchanges",
   "09:01:58 all99      1627.49 -> 1627.37 h, 104 s | 65.53 to 354.88 h: 1627.49 -> 1627.49 h, free 267.97, program 267.26, 0 of 0 exchanges",
-  "09:02:40 dung_StrongholdOfTheGods 657.00 -> 657.00 h, 41 s | 178.59 to 275.66 h: 657.00 -> 657.00 h, free 61.07, program 61.07, 0 of 0 exchanges"
+  "09:02:40 dung_StrongholdOfTheGods 657.00 -> 657.00 h, 41 s | 178.59 to 275.66 h: 657.00 -> 657.00 h, free 61.07, program 61.07, 0 of 0 exchanges",
+  "09:04:57 all80      551.48 -> 551.48 h, 80 s | 30.76 to 168.73 h: 551.48 -> 551.48 h, free 128.65, program 127.38, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:00:07 all80      551.519 -> 551.481 h 671 blocks 101 | invest 0.04/151 looks 0.00/70 coins 0.00/0 guards 0.00/20 unload 0.00/106 kitchen 0.00/11 trim 0.00/7 later 0.00/198 forgo 0.00/19 omit 0.00/150 stretch 0.00/78",
-  "09:02:43 item_Shield_Of_Magic_Power 1685.515 -> 1682.659 h 608 blocks 37 | trim 2.20/11 later 0.60/15 unload 0.06/12 stretch 0.00/17 forgo 0.00/21 invest 0.00/15 omit 0.00/15 coins 0.00/0 looks 0.00/16 guards 0.00/5 hois",
-  "09:02:50 item_Shield_Of_Ranged_Power 1686.776 -> 1684.156 h 611 blocks 20 | later 0.56/15 stretch 0.05/26 hoist 0.00/17 forgo 0.00/21 omit 0.00/16 looks 0.00/17 coins 0.00/0 guards 0.00/3 kitchen 0.00/19"
+  "09:03:36 round 0: 396 goals, 30 s each",
+  "09:06:43 item_Slayer_Upgrade_Kit_Master 1437.031 -> 1174.340 h 529 blocks 0 item_Slayer_Leather_Body_Master 1239.5 | forgo 38.67/16 kitchen 26.30/20 later 0.14/18 stretch 0.08/17 looks 0.00/21 invest 0.00/17 hoist 0.00/2",
+  "09:08:13 item_Ring_Of_Power 1965.672 -> 1965.672 h 634 blocks 2 | omit 0.00/18 coins 0.00/22 looks 0.00/29 stretch 0.00/15 hoist 0.00/46 kitchen 0.00/34"
  ]
 }
