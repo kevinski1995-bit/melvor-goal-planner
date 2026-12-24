@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:50",
+ "time": "2026-12-24T03:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 3,
+ "load": 5.1,
+ "free": 3.5,
  "lp": true,
  "trade": [
-  "22:34:23 all60      142.27 -> 142.27 h, 96 s | 18.87 to 78.87 h: 142.27 -> 142.27 h, free 49.83, program 49.49, 0 of 7 exchanges",
   "22:35:58 dung_Earth_God_Dungeon 218.73 -> 218.73 h, 95 s | 15.38 to 75.38 h: 218.73 -> 218.73 h, free 60.05, program 58.43, 0 of 7 exchanges",
   "22:40:25 all99      1617.56 -> 1617.56 h, 266 s | 480.40 to 841.83 h: 1617.56 -> 1617.56 h, free 328.93, program 315.23, 0 of 7 exchanges",
   "03:43:12 all99      1656.71 -> 1656.71 h, 126 s | 373.32 to 669.99 h: 1656.71 -> 1656.71 h, free 267.26, program 267.12, 0 of 0 exchanges",
   "03:44:50 all80      553.68 -> 553.68 h, 98 s | 130.72 to 255.55 h: 553.68 -> 553.68 h, free 101.46, program 101.54, 0 of 0 exchanges",
-  "03:45:10 magic80    83.47 -> 83.47 h, 19 s | 14.51 to 74.51 h: 83.47 -> 83.47 h, free 67.30, program 67.29, 0 of 0 exchanges"
+  "03:45:10 magic80    83.47 -> 83.47 h, 19 s | 14.51 to 74.51 h: 83.47 -> 83.47 h, free 67.30, program 67.29, 0 of 0 exchanges",
+  "03:53:36 all99m_over 6041.11 -> 6037.50 h, 506 s | 2049.22 to 3906.03 h: 6041.11 -> 6041.11 h, free 1400.13, program 1328.93, 0 of 3 exchanges"
  ],
  "plans": [
-  "03:46:17 item_Shield_Of_Magic_Power 3061.981 -> 3058.231 h 1337 blocks 33 | unload 3.08/16 kitchen 0.66/23 stretch 0.00/20 forgo 0.00/28 omit 0.00/15 guards 0.00/15 later 0.00/16",
-  "03:48:21 item_Shield_Of_Melee_Power 3213.396 -> 3056.438 h 1337 blocks 21 item_Shield_Of_Magic_Power 3061.3 | stretch 2.02/21 later 1.53/15 trim 1.33/15 hoist 0.00/21 forgo 0.00/16 coins 0.00/16 omit 0.00/16 guards 0.00/",
-  "03:48:53 item_Slayer_Upgrade_Kit_Master 1469.743 -> 1468.263 h 597 blocks 0 | trim 1.47/23 invest 0.00/29 hoist 0.00/18 guards 0.00/15 omit 0.00/15 later 0.00/15 unload 0.00/12 coins 0.00/11"
+  "03:48:53 item_Slayer_Upgrade_Kit_Master 1469.743 -> 1468.263 h 597 blocks 0 | trim 1.47/23 invest 0.00/29 hoist 0.00/18 guards 0.00/15 omit 0.00/15 later 0.00/15 unload 0.00/12 coins 0.00/11",
+  "03:52:06 item_Cursed_Hands 1888.631 -> 1704.803 h 787 blocks 6 behind item_Gods_Enhancement_Superior 1722.1 | trim 12.36/15 stretch 4.70/19 unload 0.21/22 coins 0.00/0 hoist 0.00/21 later 0.00/15 kitchen 0.00/7 invest 0.",
+  "03:53:00 item_Slayer_Wizard_Robes_Master 1622.033 -> 1613.759 h 647 blocks 7 mine80@18.8 1624.0 | forgo 5.37/15 trim 1.11/16 later 1.04/16 kitchen 0.75/18 unload 0.00/11 hoist 0.00/19 looks 0.00/15 coins 0.00/0 invest 0."
  ]
 }
