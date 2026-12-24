@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:55",
+ "time": "2026-12-24T04:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6,
+ "load": 5.1,
+ "free": 4.1,
  "lp": true,
  "trade": [
-  "03:32:18 all99      1657.50 -> 1657.50 h, 382 s | 0.00 to 667.76 h: 1657.50 -> 1657.50 h, free 603.04, program 598.71, 0 of 7 exchanges",
-  "03:35:35 dung_Into_the_Mist 867.39 -> 867.32 h, 196 s | 192.73 to 396.04 h: 867.39 -> 867.32 h, free 158.60, program 157.95, 1 of 14 exchanges",
   "03:42:07 all60      141.97 -> 141.97 h, 94 s | 20.45 to 80.45 h: 141.97 -> 141.97 h, free 50.67, program 50.30, 0 of 7 exchanges",
   "03:47:05 all99m_over 6041.11 -> 6039.80 h, 297 s | 4028.70 to 4821.96 h: 6041.11 -> 6041.11 h, free 768.33, program 739.39, 0 of 7 exchanges",
   "03:48:05 summ99m_over 1596.27 -> 1596.27 h, 59 s | 897.51 to 1313.10 h: 1596.27 -> 1596.27 h, free 660.51, program 604.43, 0 of 7 exchanges",
-  "03:54:46 all90      938.21 -> 937.98 h, 401 s | 72.33 to 727.80 h: 938.21 -> 938.21 h, free 467.64, program 463.16, 0 of 7 exchanges"
+  "03:54:46 all90      938.21 -> 937.98 h, 401 s | 72.33 to 727.80 h: 938.21 -> 938.21 h, free 467.64, program 463.16, 0 of 7 exchanges",
+  "03:57:24 all99      1652.91 -> 1652.89 h, 157 s | 555.31 to 870.60 h: 1652.91 -> 1652.91 h, free 293.92, program 293.37, 0 of 0 exchanges",
+  "03:58:20 agi99m     931.78 -> 931.78 h, 55 s | 214.40 to 430.96 h: 931.78 -> 931.78 h, free 27.16, program 27.03, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:44:46 wc80       39.630 -> 39.630 h 50 blocks 508",
-  "03:47:24 wc90       78.895 -> 78.894 h 52 blocks 3007 all70@1.0 78.9 | guards 0.00/1 unload 0.00/0 coins 0.00/0 hoist 0.00/4 anneal 0.00/75 trim 0.00/0 invest 0.00/53 forgo 0.00/0 kitchen 0.00/0 later 0.00/0 looks 0.00/0",
-  "03:50:28 all20      13.650 -> 12.313 h 157 blocks 988"
+  "03:57:12 all99      1656.714 -> 1652.889 h 1215 blocks 53 | later 1.82/75 invest 1.28/75 hoist 0.66/106 coins 0.05/75 stretch 0.01/80 looks 0.01/152 forgo 0.00/12 kitchen 0.00/66 unload 0.00/56 guards 0.00/32 trim 0.00/1",
+  "03:59:32 all30      30.158 -> 23.518 h 168 blocks 482",
+  "04:00:13 all40      47.090 -> 47.057 h 209 blocks 779"
  ]
 }
