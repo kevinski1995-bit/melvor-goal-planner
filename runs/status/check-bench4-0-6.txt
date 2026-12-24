@@ -1,0 +1,12 @@
+0 2026-12-24T14:33:15 machine 0
+goal r6 own Teak_Cooking_Fire + 8 Steel_Javelin_Heads + 20 Raw_Herring | seeds 74
+goal r66 Defence 50 + 100000 GP | seeds 29
+r6 1 mod | 5:5.12 10:5.12 15:5.09 20:5.09 30:5.04 | 22 
+r6 1 al4 | 5:5.08 10:5.01 15:5.01 20:4.99 30:4.99 | 25 | anneal 22s 0.3, tidy 0s 1.0, sooner 0s 0.0, line 2s 0.0, cut 0s 0.3, forgo 0s 0.0
+r6 1 sl6 | 5:5.04 10:5.04 15:5.00 20:5.00 30:4.99 | 26 | anneal 19s 0.0, forgo 0s 0.2, line 0s 0.0, cut 0s 0.7, cross 1s 0.0, hoist 1s 0.1, relay 0s 0.0
+r6 1 slo6 | 5:7.43 10:5.94 15:5.09 20:5.08 30:5.06 | 38 | line 2s 15.3, anneal 13s 22.6, relay 0s 0.0, sooner 2s 0.1, adopt 5s 0.0, cut 1s 0.4
+r66 1 mod | 5:6.84 10:6.84 15:6.79 20:6.53 30:6.53 | 11 
+r66 1 al4 | 5:7.09 10:7.01 15:6.60 20:6.60 30:6.55 | 12 | line 5s 0.0, anneal 18s 1.9, relay 1s 0.0, tidy 0s 6.0, omit 1s 0.0
+r66 1 sl6 | 5:7.18 10:7.09 15:6.74 20:6.66 30:6.59 | 12 | anneal 16s 5.1, cut 1s 2.5, heat 3s 1.1, press 2s 0.0
+r66 1 slo6 | 5:7.18 10:6.80 15:6.58 20:6.56 30:6.55 | 10 | anneal 15s 7.8, forgo 0s 0.5, cut 1s 0.9, press 1s 0.0, heat 3s 0.0, line 3s 0.0, tidy 0s 0.0
+done
