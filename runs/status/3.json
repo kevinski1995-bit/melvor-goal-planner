@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T01:01",
+ "time": "2026-12-24T01:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.9,
+ "load": 4.8,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "00:47:26 dung_Infernal_Stronghold 148.71 -> 148.68 h, 107 s | 0.00 to 60.00 h: 148.68 -> 148.68 h, free 55.20, program 51.59, 0 of 7 exchanges",
-  "00:50:29 all80      557.58 -> 557.58 h, 183 s | 39.79 to 329.53 h: 557.58 -> 557.58 h, free 247.86, program 246.90, 0 of 7 exchanges",
-  "00:56:12 all99      1722.07 -> 1722.07 h, 278 s | 93.46 to 496.10 h: 1722.07 -> 1722.07 h, free 372.13, program 370.78, 0 of 7 exchanges",
   "00:56:13 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
   "00:56:14 dung_Infernal_Stronghold 148.52 -> 148.52 h, 1 s | stored under other rules",
-  "00:56:15 all80      557.47 -> 557.47 h, 1 s | stored under other rules"
+  "00:56:15 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
+  "01:03:38 all99      1722.07 -> 1716.18 h, 442 s | 9.01 to 247.83 h: 1722.07 -> 1722.07 h, free 229.75, program 226.98, 0 of 7 exchanges",
+  "01:04:20 fletch90   95.05 -> 95.05 h, 42 s | 36.22 to 95.05 h: 95.05 -> 95.05 h, free 48.92, program 49.38, 0 of 0 exchanges",
+  "01:04:22 all70      270.77 -> 270.77 h, 1 s | stored under other rules"
  ],
  "plans": [
   "00:56:24 craft80    - -> 28.277 h 37 blocks 1533 adopt 28.3 thiev40@4.9 28.4",
