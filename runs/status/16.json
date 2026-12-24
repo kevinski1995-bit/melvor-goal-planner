@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:05",
+ "time": "2026-12-24T12:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 7.6,
+ "load": 7,
+ "free": 8.4,
  "lp": true,
  "trade": [
-  "11:28:22 all99      1618.76 -> 1618.76 h, 463 s | 211.53 to 989.09 h: 1618.76 -> 1618.76 h, free 687.27, program 665.24, 0 of 6 exchanges",
-  "11:29:25 fletch99m_over 943.51 -> 943.51 h, 63 s | 451.81 to 594.77 h: 943.51 -> 943.51 h, free 151.79, program 149.79, 0 of 7 exchanges",
   "11:56:07 all90      919.78 -> 919.78 h, 100 s | 82.02 to 254.99 h: 919.78 -> 919.78 h, free 146.62, program 146.72, 0 of 0 exchanges",
   "11:56:14 astro99    149.87 -> 149.87 h, 6 s | 58.27 to 118.27 h: 149.87 -> 149.87 h, free 78.86, program 78.86, 0 of 0 exchanges",
   "11:57:34 all80      551.45 -> 551.45 h, 80 s | 150.25 to 305.36 h: 551.45 -> 551.45 h, free 139.79, program 155.89, 0 of 0 exchanges",
-  "12:05:19 all99      1618.75 -> 1618.73 h, 464 s | 158.38 to 1020.87 h: 1618.75 -> 1618.75 h, free 762.01, program 754.06, 0 of 5 exchanges"
+  "12:05:19 all99      1618.75 -> 1618.73 h, 464 s | 158.38 to 1020.87 h: 1618.75 -> 1618.75 h, free 762.01, program 754.06, 0 of 5 exchanges",
+  "12:10:05 all90      919.78 -> 919.78 h, 196 s | 141.50 to 406.60 h: 919.78 -> 919.78 h, free 244.38, program 243.30, 0 of 7 exchanges",
+  "12:10:12 astro99    149.87 -> 149.87 h, 6 s | 18.83 to 78.83 h: 149.87 -> 149.87 h, free 77.65, program 77.65, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:01:08 gp1m       7.701 -> 7.701 h 15 blocks 908",
-  "12:01:44 att30      2.228 -> 2.228 h 18 blocks 1070 near 2.2",
-  "12:03:30 mast_Yew_Logs50 - -> 21.278 h 33 blocks 6638"
+  "12:08:37 own_agi_HeatTrap - -> 32.407 h 67 blocks 422",
+  "12:08:57 att20      0.867 -> 0.867 h 18 blocks 731",
+  "12:09:27 att40      4.277 -> 4.277 h 27 blocks 329  4.3"
  ]
 }
