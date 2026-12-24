@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:27",
+ "time": "2026-12-24T10:32",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.5,
+ "load": 4.6,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "10:09:14 all90      920.31 -> 920.03 h, 154 s | 210.82 to 390.52 h: 920.31 -> 920.31 h, free 128.66, program 126.35, 0 of 7 exchanges",
-  "10:09:59 dung_Into_the_Mist 640.38 -> 640.38 h, 45 s | 137.60 to 263.54 h: 640.38 -> 640.38 h, free 54.15, program 54.05, 0 of 0 exchanges",
   "10:14:20 all80      551.47 -> 551.47 h, 260 s | 0.00 to 365.69 h: 551.47 -> 551.47 h, free 298.47, program 297.28, 0 of 7 exchanges",
   "10:18:59 all99      1622.62 -> 1622.37 h, 278 s | 0.00 to 973.38 h: 1622.62 -> 1622.62 h, free 865.35, program 862.89, 0 of 0 exchanges",
   "10:21:00 item_Gods_Enhancement_3_Augmented 825.77 -> 820.85 h, 121 s | 212.33 to 316.94 h: 825.77 -> 820.85 h, free 66.09, program 65.45, 2 of 10 exchanges",
-  "10:24:16 all90      919.92 -> 919.85 h, 195 s | 109.14 to 344.94 h: 919.92 -> 919.92 h, free 185.68, program 184.78, 0 of 7 exchanges"
+  "10:24:16 all90      919.92 -> 919.85 h, 195 s | 109.14 to 344.94 h: 919.92 -> 919.92 h, free 185.68, program 184.78, 0 of 7 exchanges",
+  "10:29:36 all99      1621.59 -> 1621.47 h, 320 s | 858.09 to 1075.01 h: 1621.59 -> 1621.59 h, free 129.98, program 124.84, 0 of 7 exchanges",
+  "10:30:33 pray99     271.29 -> 271.29 h, 56 s | 9.38 to 93.97 h: 271.29 -> 271.29 h, free 4.68, program 4.45, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:27:05 att10      0.255 -> 0.255 h 11 blocks 6313 hp40@0.0 0.3",
-  "10:27:17 all80      551.471 -> 551.450 h 672 blocks 536 | stretch 0.02/232 guards 0.00/4 trim 0.00/2 coins 0.00/0 invest 0.00/76 looks 0.00/124 kitchen 0.00/10 forgo 0.00/7 later 0.00/72 hoist 0.00/40 omit 0.00/191 unloa",
-  "10:27:30 att20      0.867 -> 0.867 h 18 blocks 1364"
+  "10:28:00 att50      8.778 -> 8.778 h 52 blocks 199",
+  "10:29:43 att60      16.838 -> 16.838 h 52 blocks 124",
+  "10:30:38 att70      30.230 -> 30.230 h 90 blocks 91 near 33.6"
  ]
 }
