@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:13",
+ "time": "2026-12-24T01:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.5,
+ "load": 5,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "01:00:10 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "01:00:11 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
-  "01:00:13 thiev99m_over 515.08 -> 515.08 h, 1 s | stored under other rules",
   "01:00:14 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
   "01:07:36 all99      1722.07 -> 1705.27 h, 441 s | 323.57 to 1355.51 h: 1722.07 -> 1722.07 h, free 807.64, program 759.27, 0 of 7 exchanges",
-  "01:07:37 dung_StrongholdOfTheGods 1008.58 -> 1008.58 h, 1 s | stored under other rules"
+  "01:07:37 dung_StrongholdOfTheGods 1008.58 -> 1008.58 h, 1 s | stored under other rules",
+  "01:16:06 all99      1705.03 -> 1701.06 h, 509 s | 1050.22 to 1265.47 h: 1704.55 -> 1703.35 h, free 134.79, program 129.90, 1 of 5 exchanges",
+  "01:16:07 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:16:29 mine99m    467.15 -> 467.15 h, 22 s | 0.00 to 234.58 h: 467.15 -> 467.15 h, free 260.64, program 260.24, 0 of 0 exchanges"
  ],
  "plans": [
-  "01:10:36 astro80    - -> 30.429 h 8 blocks 4500 adopt 30.4",
-  "01:12:45 all99      1722.069 -> 1702.173 h 1268 blocks 175 | stretch 13.05/164 trim 3.08/74 looks 2.23/77 hoist 1.22/152 forgo 0.20/45 invest 0.12/75 coins 0.00/77 later 0.00/75 kitchen 0.00/42 guards 0.00/32",
-  "01:13:12 summ10     - -> 0.974 h 7 blocks 3667 adopt 1.0"
+  "01:15:18 summ40     - -> 6.107 h 41 blocks 615 adopt 6.1",
+  "01:15:49 summ50     - -> 11.741 h 41 blocks 339 adopt 11.8",
+  "01:18:10 all90      - -> 972.990 h 914 blocks 341 adopt 1003.1 | forgo 15.75/33 stretch 7.56/236 hoist 2.73/124 looks 1.97/75 later 1.66/75 trim 0.25/34 invest 0.18/211 guards 0.00/6 coins 0.00/0 kitchen 0.00/15"
  ]
 }
