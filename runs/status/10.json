@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:07",
+ "time": "2026-12-24T05:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6.9,
+ "load": 5.9,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "04:56:00 summ99m    2235.02 -> 2235.02 h, 223 s | 0.00 to 294.56 h: 2235.02 -> 2235.02 h, free 258.62, program 257.25, 0 of 7 exchanges",
-  "04:57:26 all99      1645.66 -> 1645.66 h, 86 s | 14.62 to 257.77 h: 1645.66 -> 1645.66 h, free 280.16, program 280.87, 0 of 0 exchanges",
   "05:00:59 all90      927.72 -> 927.56 h, 212 s | 120.45 to 371.63 h: 927.72 -> 927.72 h, free 207.42, program 203.38, 0 of 7 exchanges",
   "05:01:37 dung_Infernal_Stronghold 117.51 -> 117.51 h, 37 s | 19.47 to 79.47 h: 117.51 -> 117.51 h, free 5.41, program 5.41, 0 of 0 exchanges",
   "05:03:25 all80      552.41 -> 552.35 h, 108 s | 206.21 to 310.16 h: 552.41 -> 552.41 h, free 84.90, program 84.70, 0 of 0 exchanges",
-  "05:07:23 all99      1645.37 -> 1645.24 h, 237 s | 65.74 to 412.79 h: 1645.37 -> 1645.37 h, free 340.16, program 338.01, 0 of 7 exchanges"
+  "05:07:23 all99      1645.37 -> 1645.24 h, 237 s | 65.74 to 412.79 h: 1645.37 -> 1645.37 h, free 340.16, program 338.01, 0 of 7 exchanges",
+  "05:10:25 item_Gods_Enhancement_2_Augmented 875.84 -> 875.26 h, 181 s | 0.00 to 268.60 h: 875.26 -> 875.26 h, free 151.82, program 149.93, 0 of 7 exchanges",
+  "05:12:30 all90      926.21 -> 926.21 h, 124 s | 305.02 to 526.37 h: 926.21 -> 926.21 h, free 211.27, program 212.43, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:02:18 thiev40    4.865 -> 4.865 h 25 blocks 623",
-  "05:02:59 thiev60    16.991 -> 16.979 h 43 blocks 1991 agi70@0.2 17.0",
-  "05:03:27 thiev70    28.813 -> 28.813 h 81 blocks 269"
+  "05:03:27 thiev70    28.813 -> 28.813 h 81 blocks 269",
+  "05:11:19 all99m_over 6027.303 -> 6023.380 h 3040 blocks 32 | trim 2.49/82 ladder 0.78/80 forgo 0.21/66 later 0.04/75 stretch 0.01/91 rungs 0.00/75 rotate 0.00/77 omit 0.00/75 shift 0.00/79 guards 0.00/81 invest 0.00/29",
+  "05:12:10 thiev80    54.453 -> 54.453 h 147 blocks 273"
  ]
 }
