@@ -453,7 +453,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   let took = '', seen = '', since = 0, began = 0, ran = null, okay = new Set()
   const mark = (b) => `${b.k}|${b.kind === 'combat' ? b.mon || b.dungeon || (b.tasks ? 'tasks' : '') : b.act || b.item || (b.own || []).join() || (b.slots ? 'slots' : b.raze)}`, final = (b) => b.k === 'buy' || (b.mats || []).length > 0 || (b.sells || []).length > 0
   function settled(b, p) {
-    const s = mark(b), now = Date.now(); if (s !== seen) { seen = s; since = now }
+    const s = mark(b), now = Date.now(), l = p.blocks.slice(p.ptr), n = l.findIndex((x) => x.k !== 'buy'), all = n === 0 ? s : l.slice(0, n < 0 ? l.length : n).map(mark).sort().join() + (n < 0 ? '' : mark(l[n])); if (all !== seen) { seen = all; since = now }      // several purchases in a row can change places
     if (s === took) { began = 0; ran = b; return true } if (okay.delete(s)) { took = s; ran = b; return true }
     if (b.k !== 'buy' && G.activity(b).state === 'match' && (S.firm || !final(b))) { took = s; began = 0; ran = b; return true }      // it runs already, for example after loading the game
     if (!began) { began = Math.max(since, now - 1000); okay.clear() } const span = 1000 * S.settle, left = Math.min(since + span, began + 4 * span) - now, draft = !S.firm && final(b)
