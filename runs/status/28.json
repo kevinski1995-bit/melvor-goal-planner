@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:43",
+ "time": "2026-12-24T03:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 7.6,
+ "load": 5.3,
+ "free": 7.3,
  "lp": true,
  "trade": [
-  "03:28:45 all99      1660.58 -> 1657.50 h, 360 s | 344.53 to 872.52 h: 1660.58 -> 1660.58 h, free 481.11, program 473.16, 0 of 7 exchanges",
-  "03:37:24 all99m_over 6046.49 -> 6042.90 h, 518 s | 2394.08 to 5778.52 h: 6046.44 -> 6046.44 h, free 2925.62, program 2741.51, 0 of 0 exchanges",
-  "03:37:52 fire99m_over 788.98 -> 788.98 h, 27 s | 18.73 to 215.81 h: 788.98 -> 788.98 h, free 234.83, program 234.64, 0 of 0 exchanges",
-  "03:41:34 all90      938.33 -> 938.33 h, 176 s | 0.00 to 232.57 h: 938.33 -> 938.33 h, free 214.57, program 212.65, 0 of 7 exchanges",
   "03:42:41 rune99m    731.70 -> 731.70 h, 66 s | 0.00 to 492.97 h: 731.70 -> 731.70 h, free 496.89, program 493.89, 0 of 7 exchanges",
-  "03:43:10 all80      553.68 -> 553.68 h, 28 s | 52.19 to 186.20 h: 553.68 -> 553.68 h, free 128.66, program 128.53, 0 of 0 exchanges"
+  "03:43:10 all80      553.68 -> 553.68 h, 28 s | 52.19 to 186.20 h: 553.68 -> 553.68 h, free 128.66, program 128.53, 0 of 0 exchanges",
+  "03:44:26 all99      1656.58 -> 1654.90 h, 76 s | 210.58 to 501.22 h: 1656.58 -> 1656.58 h, free 288.14, program 287.78, 0 of 0 exchanges",
+  "03:45:44 str99      194.22 -> 194.22 h, 77 s | 10.64 to 70.64 h: 194.22 -> 194.22 h, free 3.66, program 3.58, 0 of 7 exchanges",
+  "03:47:09 all70      269.38 -> 269.38 h, 84 s | 54.14 to 114.14 h: 269.38 -> 269.38 h, free 53.71, program 54.34, 0 of 0 exchanges",
+  "03:48:04 all90      938.01 -> 938.01 h, 55 s | 72.83 to 191.13 h: 938.01 -> 938.01 h, free 141.53, program 141.29, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:41:57 craft80    28.277 -> 28.277 h 37 blocks 285",
   "03:42:40 craft90    55.063 -> 55.042 h 48 blocks 912 item_Tormented_Ring@0.6 55.0",
-  "03:43:03 rune10     0.167 -> 0.167 h 4 blocks 20667"
+  "03:43:03 rune10     0.167 -> 0.167 h 4 blocks 20667",
+  "03:43:38 rune20     0.395 -> 0.395 h 10 blocks 8569 near 0.5"
  ]
 }
