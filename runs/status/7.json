@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:27",
+ "time": "2026-12-24T06:32",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 5.6,
+ "load": 5.2,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "06:14:01 all80      551.74 -> 551.74 h, 175 s | 10.00 to 308.05 h: 551.74 -> 551.74 h, free 265.98, program 264.08, 0 of 7 exchanges",
   "06:19:38 all99      1641.98 -> 1641.53 h, 336 s | 503.40 to 1003.47 h: 1641.98 -> 1641.98 h, free 434.24, program 432.39, 0 of 7 exchanges",
   "06:19:46 hp99       387.13 -> 387.13 h, 7 s | 49.28 to 116.23 h: 387.13 -> 387.13 h, free 0.01, program 0.00, 0 of 0 exchanges",
   "06:23:23 all90      924.46 -> 924.20 h, 216 s | 157.02 to 379.51 h: 924.46 -> 924.46 h, free 199.41, program 198.23, 0 of 7 exchanges",
   "06:25:44 all99      1641.53 -> 1641.53 h, 141 s | 246.47 to 615.57 h: 1641.53 -> 1641.53 h, free 243.41, program 243.16, 0 of 0 exchanges",
-  "06:27:03 item_Gods_Enhancement_1_Augmented 821.83 -> 821.83 h, 78 s | 173.86 to 644.62 h: 821.83 -> 821.83 h, free 152.85, program 152.69, 0 of 0 exchanges"
+  "06:27:03 item_Gods_Enhancement_1_Augmented 821.83 -> 821.83 h, 78 s | 173.86 to 644.62 h: 821.83 -> 821.83 h, free 152.85, program 152.69, 0 of 0 exchanges",
+  "06:32:13 all99      1641.53 -> 1641.30 h, 310 s | 198.79 to 648.06 h: 1641.53 -> 1641.53 h, free 422.48, program 415.67, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:20:07 item_Spiked_Shell_Ring 1630.797 -> 1545.032 h 601 blocks 29 | omit 48.67/19 stretch 29.55/17 coins 4.34/17 trim 2.37/10 unload 0.80/12 kitchen 0.04/11 looks 0.00/15 hoist 0.00/15 guards 0.00/11 invest 0.00/7",
-  "06:24:15 item_Poison_Essence 1172.549 -> 1170.565 h 600 blocks 0 behind item_Gods_Enhancement_Scroll_Augmented 1442.3 | stretch 0.92/21 trim 0.37/17 unload 0.05/11 hoist 0.00/17 coins 0.00/0 kitchen 0.00/16 guards 0.00/2",
-  "06:27:46 item_Burning_Madness_Ring 1717.629 -> 1717.043 h 671 blocks 9 mine80@18.8 1729.4 | trim 0.39/13 later 0.12/15 kitchen 0.07/20 unload 0.00/26 omit 0.00/15 forgo 0.00/15 guards 0.00/14 hoist 0.00/18"
+  "06:30:48 item_Poison_Virulence_Ring 1443.392 -> 1423.723 h 625 blocks 5 | trim 16.56/15 looks 2.41/19 coins 0.45/1 kitchen 0.11/3 stretch 0.01/25 later 0.00/15 hoist 0.00/16 guards 0.00/8 invest 0.00/16 omit 0.00/16 unlo",
+  "06:30:53 item_Tormented_Ring 294.737 -> 294.199 h 210 blocks 97 | stretch 0.51/48 unload 0.03/11 trim 0.00/3 kitchen 0.00/1 invest 0.00/16 omit 0.00/15 guards 0.00/0 looks 0.00/1 hoist 0.00/16 forgo 0.00/6 coins 0.00/21 ",
+  "06:32:41 all99m_over 6002.673 -> 5995.426 h 3057 blocks 0 | spread 6.32/164 ladder 0.66/150 shift 0.32/85 hoist 0.00/155 looks 0.00/76 omit 0.00/75 coins 0.00/75 invest 0.00/54"
  ]
 }
