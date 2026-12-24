@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:36",
+ "time": "2026-12-24T03:41",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6.6,
+ "load": 5.6,
+ "free": 7.2,
  "lp": true,
  "trade": [
-  "03:11:35 all90      940.71 -> 940.71 h, 222 s | 0.09 to 252.52 h: 940.71 -> 940.71 h, free 220.05, program 219.17, 0 of 7 exchanges",
-  "03:15:07 item_Poison_Virulence_Gloves 1986.09 -> 1985.09 h, 211 s | 133.53 to 481.70 h: 1985.09 -> 1985.09 h, free 246.15, program 242.00, 0 of 7 exchanges",
-  "03:17:21 all60      142.21 -> 142.21 h, 134 s | 32.51 to 92.51 h: 142.21 -> 142.21 h, free 47.63, program 47.40, 0 of 7 exchanges",
   "03:23:54 all99m_over 6057.97 -> 6057.97 h, 392 s | exchange of 24.0 h: program 2449.52 -> 2369.37 h; plan 6172.98 h, 115.01 h; 28 s",
   "03:30:17 item_Slayer_Wizard_Robes_Master 1718.54 -> 1718.09 h, 382 s | 122.83 to 935.40 h: 1718.39 -> 1718.09 h, free 247.25, program 246.50, 1 of 10 exchanges",
-  "03:36:41 all90      938.84 -> 938.84 h, 383 s | 173.75 to 659.89 h: 938.84 -> 938.84 h, free 307.90, program 306.98, 0 of 0 exchanges"
+  "03:36:41 all90      938.84 -> 938.84 h, 383 s | 173.75 to 659.89 h: 938.84 -> 938.84 h, free 307.90, program 306.98, 0 of 0 exchanges",
+  "03:39:08 all80      553.68 -> 553.68 h, 132 s | 95.87 to 222.94 h: 553.68 -> 553.68 h, free 102.06, program 101.58, 0 of 7 exchanges",
+  "03:39:12 att90      113.19 -> 113.19 h, 3 s | 29.44 to 89.44 h: 113.19 -> 113.19 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "03:40:59 all99m_over 6041.11 -> 6041.11 h, 106 s | 0.00 to 1424.65 h: 6041.11 -> 6041.11 h, free 1348.47, program 1854.61, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:33:39 cook70     23.708 -> 23.708 h 46 blocks 320",
-  "03:34:18 all99      1660.784 -> 1657.244 h 1238 blocks 318 | stretch 3.38/335 invest 0.16/171 kitchen 0.00/74 hoist 0.00/81 coins 0.00/75 later 0.00/76",
-  "03:34:50 cook80     55.263 -> 55.263 h 59 blocks 302"
+  "03:40:57 hp20       1.363 -> 1.363 h 15 blocks 622",
+  "03:41:08 def90      133.325 -> 129.902 h 146 blocks 100 def99 133.3 | coins 2.13/6 trim 0.46/1 stretch 0.42/37 forgo 0.42/11 omit 0.00/15 guards 0.00/0 later 0.00/0 looks 0.00/4 invest 0.00/15 hoist 0.00/32 kitchen 0.00/",
+  "03:41:37 hp30       3.525 -> 3.525 h 28 blocks 636 near 3.9"
  ]
 }
