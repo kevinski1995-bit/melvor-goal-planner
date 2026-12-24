@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:51",
+ "time": "2026-12-24T06:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 4.3,
+ "load": 5.3,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "06:38:00 all99      1641.30 -> 1641.30 h, 157 s | 414.33 to 643.30 h: 1641.30 -> 1641.30 h, free 183.45, program 183.32, 0 of 0 exchanges",
-  "06:40:17 cook99m_over 705.84 -> 705.42 h, 137 s | 354.73 to 684.99 h: 705.42 -> 705.42 h, free 306.62, program 273.30, 0 of 7 exchanges",
-  "06:43:33 all99      1641.30 -> 1641.17 h, 195 s | 464.54 to 965.27 h: 1641.30 -> 1641.30 h, free 392.14, program 391.69, 0 of 0 exchanges",
   "06:46:50 all90      923.68 -> 923.65 h, 196 s | 313.98 to 583.67 h: 923.65 -> 923.65 h, free 245.81, program 247.32, 0 of 0 exchanges",
   "06:47:45 dung_Into_the_Mist 675.67 -> 675.67 h, 54 s | 201.45 to 326.53 h: 675.67 -> 675.67 h, free 65.08, program 65.04, 0 of 0 exchanges",
-  "06:48:46 all80      551.71 -> 551.71 h, 60 s | 103.46 to 172.10 h: 551.71 -> 551.71 h, free 52.74, program 52.71, 0 of 0 exchanges"
+  "06:48:46 all80      551.71 -> 551.71 h, 60 s | 103.46 to 172.10 h: 551.71 -> 551.71 h, free 52.74, program 52.71, 0 of 0 exchanges",
+  "06:54:14 all99      1641.17 -> 1640.39 h, 328 s | 801.39 to 1003.92 h: 1641.17 -> 1641.17 h, free 172.54, program 171.28, 0 of 7 exchanges",
+  "06:54:32 fletch99   178.09 -> 178.09 h, 18 s | 20.45 to 80.45 h: 178.09 -> 178.09 h, free 77.44, program 77.44, 0 of 0 exchanges",
+  "06:55:52 all90      923.52 -> 923.52 h, 79 s | 7.81 to 184.55 h: 923.52 -> 923.52 h, free 202.32, program 201.94, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:45:03 dung_Water_God_Dungeon 138.758 -> 138.758 h 275 blocks 33 mine60@4.0 142.0 | looks 0.00/15 invest 0.00/16 guards 0.00/1 forgo 0.00/15 hoist 0.00/17 coins 0.00/4 kitchen 0.00/15 later 0.00/4 unload 0.00/15 omit 0",
-  "06:49:29 all99m_over 5995.935 -> 5993.923 h 3062 blocks 45 | shift 2.38/176 rungs 0.80/210 stretch 0.27/82 trim 0.24/76 unload 0.00/58 forgo 0.00/55 rotate 0.00/76 invest 0.00/76",
-  "06:51:06 all80      551.713 -> 551.711 h 655 blocks 216 | stretch 0.00/164 looks 0.00/56 forgo 0.00/23 guards 0.00/5 omit 0.00/225 invest 0.00/76 kitchen 0.00/5 trim 0.00/3 hoist 0.00/28 coins 0.00/0 unload 0.00/53 later"
+  "06:52:54 dung_Dragons_Den 10.558 -> 10.550 h 112 blocks 207 pray50@0.8 11.1",
+  "06:53:25 dung_Miolite_Caves 9.629 -> 9.629 h 61 blocks 131",
+  "06:54:44 dung_Fire_God_Dungeon 235.743 -> 235.610 h 478 blocks 17 | unload 0.11/20 stretch 0.02/26 later 0.00/6 hoist 0.00/15 kitchen 0.00/9 guards 0.00/2 omit 0.00/16 forgo 0.00/6 looks 0.00/16 coins 0.00/0 invest 0.00/"
  ]
 }
