@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:10",
+ "time": "2026-12-24T08:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5,
- "free": 3.3,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "08:00:41 all99      1630.34 -> 1630.32 h, 175 s | 200.14 to 636.68 h: 1630.34 -> 1630.34 h, free 399.47, program 399.22, 0 of 0 exchanges",
-  "08:00:54 thiev99    199.78 -> 199.78 h, 12 s | 133.70 to 193.70 h: 199.78 -> 199.78 h, free 65.40, program 65.40, 0 of 0 exchanges",
-  "08:02:56 all99      1630.32 -> 1630.32 h, 121 s | 327.85 to 555.07 h: 1630.32 -> 1630.32 h, free 215.08, program 214.88, 0 of 0 exchanges",
   "08:05:35 all90      921.82 -> 921.82 h, 159 s | 92.47 to 280.68 h: 921.82 -> 921.82 h, free 149.02, program 147.77, 0 of 7 exchanges",
   "08:05:46 astro99    149.87 -> 149.87 h, 10 s | 0.00 to 60.00 h: 149.87 -> 149.87 h, free 71.01, program 71.01, 0 of 0 exchanges",
-  "08:07:48 all80      551.60 -> 551.60 h, 122 s | 0.00 to 176.46 h: 551.60 -> 551.60 h, free 169.20, program 168.40, 0 of 7 exchanges"
+  "08:07:48 all80      551.60 -> 551.60 h, 122 s | 0.00 to 176.46 h: 551.60 -> 551.60 h, free 169.20, program 168.40, 0 of 7 exchanges",
+  "08:10:50 all99      1630.32 -> 1630.32 h, 181 s | 682.51 to 940.85 h: 1630.32 -> 1630.32 h, free 242.52, program 242.11, 0 of 0 exchanges",
+  "08:12:27 craft99m   899.02 -> 899.02 h, 96 s | 82.18 to 310.95 h: 899.02 -> 899.02 h, free 236.24, program 234.40, 0 of 7 exchanges",
+  "08:15:09 all90      921.79 -> 921.79 h, 162 s | 332.39 to 540.91 h: 921.79 -> 921.79 h, free 176.46, program 178.06, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:07:05 all40      46.883 -> 46.882 h 200 blocks 622",
-  "08:08:22 item_Shield_Of_Magic_Power 1891.455 -> 1890.426 h 638 blocks 11 item_Shield_Of_Melee_Power 1890.6 | kitchen 0.06/19 trim 0.04/12 later 0.03/15 looks 0.00/15 invest 0.00/15 omit 0.00/15 guards 0.00/5 unload 0.00/",
-  "08:09:37 all99m_over 5978.519 -> 5972.211 h 3066 blocks 0 | rungs 4.14/158 ladder 1.10/150 shift 1.10/175 forgo 0.01/72 looks 0.00/85 later 0.00/77 omit 0.00/75 unload 0.00/14 hoist 0.00/8"
+  "08:11:10 item_Ring_Of_Power 1890.844 -> 1890.834 h 628 blocks 0 | trim 0.01/10 looks 0.00/16 omit 0.00/16 invest 0.00/18 hoist 0.00/17 coins 0.00/3 later 0.00/16 guards 0.00/3 unload 0.00/13 forgo 0.00/23",
+  "08:13:49 item_Shield_Of_Melee_Power 1890.554 -> 1890.491 h 641 blocks 3 | stretch 0.03/16 later 0.03/15 guards 0.00/4 omit 0.00/16 forgo 0.00/15 coins 0.00/8 kitchen 0.00/31 unload 0.00/19 looks 0.00/12",
+  "08:14:32 item_Slayer_Upgrade_Kit_Master 1379.709 -> 1379.654 h 621 blocks 29 | stretch 0.04/20 trim 0.02/16 coins 0.00/0 later 0.00/15 guards 0.00/14 hoist 0.00/18 forgo 0.00/15 kitchen 0.00/18 unload 0.00/13 invest 0.00"
  ]
 }
