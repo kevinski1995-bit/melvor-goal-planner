@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:54",
+ "time": "2026-12-24T04:59",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.9,
+ "load": 4.3,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "04:34:45 dung_Impending_Darkness 2083.26 -> 2083.26 h, 296 s | 185.52 to 551.73 h: 2083.26 -> 2083.26 h, free 208.85, program 205.61, 0 of 7 exchanges",
-  "04:36:21 all99      1648.50 -> 1648.50 h, 95 s | 0.00 to 476.82 h: 1648.50 -> 1648.50 h, free 463.70, program 463.55, 0 of 0 exchanges",
   "04:42:14 all99      1647.04 -> 1647.04 h, 176 s | 507.86 to 954.37 h: 1647.04 -> 1647.04 h, free 392.28, program 392.01, 0 of 0 exchanges",
   "04:49:01 all90      930.55 -> 928.80 h, 406 s | 67.50 to 674.39 h: 930.55 -> 930.55 h, free 433.97, program 433.22, 0 of 0 exchanges",
   "04:49:04 agi90      125.10 -> 125.10 h, 2 s | 28.86 to 88.86 h: 125.10 -> 125.10 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "04:51:19 all80      552.69 -> 552.69 h, 135 s | 186.61 to 344.17 h: 552.69 -> 552.69 h, free 104.92, program 105.16, 0 of 0 exchanges"
+  "04:51:19 all80      552.69 -> 552.69 h, 135 s | 186.61 to 344.17 h: 552.69 -> 552.69 h, free 104.92, program 105.16, 0 of 0 exchanges",
+  "04:54:49 all99      1645.99 -> 1645.80 h, 209 s | 574.37 to 778.36 h: 1645.99 -> 1645.99 h, free 202.34, program 197.99, 0 of 7 exchanges",
+  "04:55:12 cook99     182.50 -> 182.50 h, 23 s | 78.35 to 138.35 h: 182.50 -> 182.50 h, free 77.49, program 77.52, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:45:01 mine40     1.652 -> 1.652 h 9 blocks 4356 dung_Bandit_Base@0.0 1.7",
-  "04:45:29 mine50     3.244 -> 3.244 h 13 blocks 1502",
-  "04:46:08 mine60     5.163 -> 5.163 h 18 blocks 2221 near 5.2"
+  "04:58:11 smith10    0.188 -> 0.188 h 6 blocks 11364",
+  "04:58:35 smith20    0.530 -> 0.530 h 13 blocks 4459",
+  "04:58:53 smith30    1.002 -> 1.002 h 12 blocks 3186"
  ]
 }
