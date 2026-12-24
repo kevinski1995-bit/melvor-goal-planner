@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:57",
+ "time": "2026-12-24T09:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6.1,
+ "load": 4.8,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "08:38:18 all90      921.61 -> 921.58 h, 229 s | 274.82 to 542.05 h: 921.61 -> 921.61 h, free 230.81, program 233.85, 0 of 0 exchanges",
   "08:46:06 all99      1628.75 -> 1627.95 h, 467 s | 220.10 to 1020.03 h: 1628.75 -> 1628.75 h, free 697.68, program 676.68, 0 of 4 exchanges",
   "08:47:32 smith99m   758.73 -> 758.73 h, 86 s | 16.82 to 221.94 h: 758.73 -> 758.73 h, free 218.60, program 217.15, 0 of 7 exchanges",
   "08:50:12 all99      1627.95 -> 1627.95 h, 160 s | 556.93 to 882.04 h: 1627.95 -> 1627.95 h, free 292.70, program 292.02, 0 of 0 exchanges",
   "08:55:45 all90      921.57 -> 921.35 h, 332 s | 244.65 to 845.43 h: 921.57 -> 921.57 h, free 380.44, program 379.44, 0 of 0 exchanges",
-  "08:56:42 thiev99m   548.04 -> 548.04 h, 57 s | 421.06 to 534.85 h: 548.04 -> 548.04 h, free 121.46, program 95.01, 0 of 7 exchanges"
+  "08:56:42 thiev99m   548.04 -> 548.04 h, 57 s | 421.06 to 534.85 h: 548.04 -> 548.04 h, free 121.46, program 95.01, 0 of 7 exchanges",
+  "08:58:49 all80      551.48 -> 551.48 h, 126 s | 165.54 to 271.49 h: 551.48 -> 551.48 h, free 85.89, program 86.20, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:55:43 cook80     55.201 -> 55.183 h 64 blocks 224 dung_Miolite_Caves@8.5 60.1",
-  "08:56:40 all60      141.216 -> 141.197 h 405 blocks 501 | stretch 0.02/399 hoist 0.00/21 guards 0.00/13 kitchen 0.00/20 trim 0.00/5 unload 0.00/106 forgo 0.00/20 invest 0.00/133 coins 0.00/46 later 0.00/48",
-  "08:57:18 fire10     0.084 -> 0.084 h 2 blocks 17951 near 0.1"
+  "08:59:47 fire30     0.593 -> 0.593 h 9 blocks 8005",
+  "09:00:23 fire40     1.476 -> 1.476 h 11 blocks 5673 near 1.5",
+  "09:00:49 fire50     3.465 -> 3.465 h 17 blocks 2048"
  ]
 }
