@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:30",
+ "time": "2026-12-24T06:35",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 3.4,
+ "load": 5.7,
+ "free": 6,
  "lp": true,
  "trade": [
-  "06:03:49 all99      1642.53 -> 1642.53 h, 87 s | 9.38 to 479.37 h: 1642.53 -> 1642.53 h, free 454.13, program 453.57, 0 of 0 exchanges",
-  "06:10:37 item_Poison_Virulence_Gloves 1680.04 -> 1680.04 h, 407 s | 0.00 to 1053.36 h: 1680.04 -> 1680.04 h, free 385.29, program 382.92, 0 of 7 exchanges",
-  "06:18:27 all99      1642.25 -> 1641.53 h, 469 s | 388.65 to 1173.56 h: 1642.25 -> 1642.25 h, free 658.38, program 634.22, 0 of 7 exchanges",
   "06:21:16 all90      924.22 -> 924.20 h, 169 s | 22.66 to 203.00 h: 924.22 -> 924.22 h, free 187.56, program 186.40, 0 of 7 exchanges",
   "06:24:28 item_Slayer_Wizard_Robes_Master 1380.28 -> 1380.28 h, 191 s | 0.00 to 175.79 h: 1380.28 -> 1380.28 h, free 116.46, program 111.29, 0 of 7 exchanges",
-  "06:26:20 all80      551.72 -> 551.72 h, 111 s | 14.95 to 188.65 h: 551.72 -> 551.72 h, free 173.21, program 172.23, 0 of 7 exchanges"
+  "06:26:20 all80      551.72 -> 551.72 h, 111 s | 14.95 to 188.65 h: 551.72 -> 551.72 h, free 173.21, program 172.23, 0 of 7 exchanges",
+  "06:33:17 all99      1641.52 -> 1641.30 h, 417 s | 574.07 to 937.77 h: 1641.52 -> 1641.52 h, free 340.04, program 336.01, 0 of 7 exchanges",
+  "06:33:42 magic90    168.39 -> 168.39 h, 24 s | 78.72 to 138.72 h: 168.39 -> 168.39 h, free 89.56, program 89.56, 0 of 0 exchanges",
+  "06:35:37 all90      924.20 -> 924.20 h, 114 s | 122.27 to 414.15 h: 924.20 -> 924.20 h, free 247.37, program 247.14, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:29:46 fletch90   95.046 -> 95.036 h 63 blocks 1355 gp1m@0.7 95.4 | anneal 0.01/45 hoist 0.00/3 coins 0.00/0 omit 0.00/14 forgo 0.00/0 looks 0.00/0 guards 0.00/3 invest 0.00/60 later 0.00/6 kitchen 0.00/0 trim 0.00/0 u",
-  "06:30:10 craft50    4.496 -> 4.496 h 16 blocks 753",
-  "06:30:47 craft60    10.497 -> 10.497 h 23 blocks 1702 near 10.6"
+  "06:32:51 rune10     0.167 -> 0.167 h 4 blocks 19879",
+  "06:33:29 rune20     0.395 -> 0.395 h 10 blocks 13213 cook40@0.1 0.4",
+  "06:33:53 rune30     0.893 -> 0.894 h 9 blocks 6926"
  ]
 }
