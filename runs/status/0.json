@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:54",
+ "time": "2026-12-24T00:59",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 4.3,
+ "load": 5.9,
+ "free": 7.9,
  "lp": true,
  "trade": [
-  "00:20:03 all99m_over 6023.41 -> 6020.33 h, 522 s | 0.00 to 2758.12 h: 6023.41 -> 6023.41 h, free 2088.39, program 2421.06, 0 of 0 exchanges",
-  "00:21:13 thiev99m_over 518.26 -> 518.26 h, 69 s | 104.11 to 454.61 h: 518.26 -> 518.26 h, free 362.12, program 354.41, 0 of 7 exchanges",
-  "00:26:47 all90      937.18 -> 936.91 h, 333 s | 0.00 to 409.45 h: 937.18 -> 937.18 h, free 358.55, program 356.42, 0 of 7 exchanges",
   "00:42:23 all99m_over 6012.69 -> 6012.69 h, 491 s | 393.97 to 2021.44 h: 6012.69 -> 6012.69 h, free 1316.38, program 1273.00, 0 of 7 exchanges",
   "00:44:33 all99      1598.08 -> 1597.82 h, 129 s | 161.90 to 381.65 h: 1598.08 -> 1598.08 h, free 225.46, program 224.98, 0 of 0 exchanges",
-  "00:44:34 agi90      125.51 -> 125.51 h, 1 s | 36.89 to 96.89 h: 125.51 -> 125.51 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "00:44:34 agi90      125.51 -> 125.51 h, 1 s | 36.89 to 96.89 h: 125.51 -> 125.51 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "00:54:16 all99m_over 6009.77 -> 6009.77 h, 2 s | stored under other rules",
+  "00:58:30 all99      1722.07 -> 1719.10 h, 254 s | 312.77 to 820.90 h: 1722.07 -> 1722.07 h, free 475.16, program 467.78, 0 of 7 exchanges",
+  "00:58:31 agi90      125.51 -> 125.51 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:51:35 att60      17.052 -> 16.944 h 65 blocks 200 near 18.1",
-  "00:52:10 all90      936.908 -> 936.666 h 947 blocks 517 | stretch 0.18/159 trim 0.05/6 later 0.01/80 looks 0.00/151 forgo 0.00/47 hoist 0.00/129 kitchen 0.00/66 invest 0.00/151 guards 0.00/22 coins 0.00/0",
-  "00:52:46 att70      30.241 -> 30.241 h 112 blocks 99 mine30@0.9 30.5"
+  "00:57:09 fletch30   - -> 1.417 h 16 blocks 2744 adopt 1.4",
+  "00:57:56 craft20    - -> 0.418 h 7 blocks 10007 adopt 0.4 all70@0.1 0.4",
+  "00:58:23 gp100k     - -> 1.894 h 10 blocks 1271 adopt 1.9"
  ]
 }
