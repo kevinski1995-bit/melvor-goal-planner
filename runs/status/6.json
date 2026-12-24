@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:47",
+ "time": "2026-12-24T01:52",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.5,
- "free": 5.1,
+ "free": 4.2,
  "lp": true,
  "trade": [
-  "01:39:42 all90      965.49 -> 960.78 h, 246 s | 0.00 to 285.56 h: 965.49 -> 965.49 h, free 248.78, program 247.06, 0 of 7 exchanges",
   "01:40:50 dung_Water_God_Dungeon 166.89 -> 166.89 h, 68 s | 1.24 to 61.24 h: 166.89 -> 166.89 h, free 53.67, program 50.81, 0 of 7 exchanges",
   "01:41:46 all80      559.89 -> 559.89 h, 56 s | 106.04 to 177.29 h: 559.89 -> 559.89 h, free 61.59, program 61.50, 0 of 0 exchanges",
   "01:43:22 all99      1693.06 -> 1689.38 h, 96 s | 69.82 to 323.46 h: 1693.06 -> 1693.06 h, free 236.72, program 236.56, 0 of 0 exchanges",
   "01:44:17 fletch99m  998.48 -> 998.48 h, 54 s | 333.69 to 525.52 h: 998.48 -> 998.48 h, free 243.93, program 236.13, 0 of 7 exchanges",
-  "01:46:14 all70      272.03 -> 272.03 h, 116 s | 0.88 to 60.88 h: 272.03 -> 272.03 h, free 55.94, program 54.35, 0 of 7 exchanges"
+  "01:46:14 all70      272.03 -> 272.03 h, 116 s | 0.88 to 60.88 h: 272.03 -> 272.03 h, free 55.94, program 54.35, 0 of 7 exchanges",
+  "01:48:42 all90      960.63 -> 960.63 h, 148 s | 320.52 to 465.41 h: 960.63 -> 960.63 h, free 142.37, program 143.83, 0 of 0 exchanges"
  ],
  "plans": [
-  "01:43:34 dung_Undead_Graveyard - -> 0.947 h 31 blocks 629 adopt 1.0",
-  "01:44:39 dung_Spider_Forest - -> 2.515 h 52 blocks 594 adopt 2.6 mine30@0.3 2.6",
-  "01:47:58 all99m_over - -> 6104.323 h 2918 blocks 14 adopt 6812.8 | shift 655.22/96 trim 35.51/76 forgo 7.95/75 rungs 3.32/79 stretch 0.31/77 looks 0.12/77 hoist 0.00/75 invest 0.00/92 rotate 0.00/76 guards 0.00/75 coins "
+  "01:50:39 dung_Bandit_Base 2.849 -> 2.849 h 37 blocks 260",
+  "01:52:12 all80      - -> 555.957 h 689 blocks 551 adopt 567.0 | stretch 7.30/238 later 3.66/173 trim 0.03/6 looks 0.01/225 coins 0.00/0 forgo 0.00/13 invest 0.00/75 kitchen 0.00/24 guards 0.00/21 hoist 0.00/32",
+  "01:52:44 dung_Hall_of_Wizards 4.441 -> 4.441 h 89 blocks 221"
  ]
 }
