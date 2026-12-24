@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:55",
+ "time": "2026-12-24T05:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 3.9,
+ "load": 5.6,
+ "free": 4.2,
  "lp": true,
  "trade": [
-  "04:33:28 all99      1648.78 -> 1648.50 h, 365 s | 390.60 to 858.92 h: 1648.78 -> 1648.78 h, free 411.29, program 406.76, 0 of 7 exchanges",
-  "04:34:07 str90      99.97 -> 99.97 h, 39 s | 25.95 to 85.95 h: 99.97 -> 99.97 h, free 1.91, program 1.91, 0 of 0 exchanges",
-  "04:43:51 all90      930.55 -> 928.83 h, 468 s | 0.00 to 547.84 h: 930.55 -> 930.55 h, free 472.58, program 470.45, 0 of 7 exchanges",
   "04:45:48 all99      1646.03 -> 1646.03 h, 116 s | 0.00 to 478.48 h: 1646.03 -> 1646.03 h, free 463.66, program 463.22, 0 of 0 exchanges",
   "04:46:21 magic80    83.47 -> 83.47 h, 32 s | 1.92 to 61.92 h: 83.47 -> 83.47 h, free 80.31, program 79.58, 0 of 7 exchanges",
-  "04:50:11 all99      1646.03 -> 1646.03 h, 229 s | exchange of 0.5 h: program 41.74 -> 41.60 h; plan 1684.49 h, 38.46 h; 26 s FAIL 1 TypeError: U[k] is not iterable"
+  "04:50:11 all99      1646.03 -> 1646.03 h, 229 s | exchange of 0.5 h: program 41.74 -> 41.60 h; plan 1684.49 h, 38.46 h; 26 s FAIL 1 TypeError: U[k] is not iterable",
+  "04:57:43 all90      928.76 -> 926.42 h, 452 s | 324.65 to 824.58 h: 928.76 -> 928.76 h, free 312.33, program 307.11, 0 of 2 exchanges",
+  "04:58:00 rune99     136.23 -> 136.23 h, 16 s | 18.31 to 78.31 h: 136.23 -> 136.23 h, free 117.66, program 117.66, 0 of 0 exchanges",
+  "04:59:47 all80      552.41 -> 552.40 h, 107 s | 391.23 to 508.13 h: 552.41 -> 552.40 h, free 69.22, program 68.92, 1 of 8 exchanges"
  ],
  "plans": [
-  "04:52:52 all99      1647.036 -> 1645.798 h 1192 blocks 26 | later 1.00/75 invest 0.20/148 unload 0.04/57 stretch 0.01/81 guards 0.00/34 looks 0.00/83 hoist 0.00/77 omit 0.00/75 kitchen 0.00/80 trim 0.00/11 forgo 0.00/14 ",
-  "04:53:43 def60      18.316 -> 18.287 h 65 blocks 114 def70 20.2",
-  "04:53:45 def70      33.803 -> 33.767 h 110 blocks 232"
+  "04:58:11 hp50       14.514 -> 14.443 h 49 blocks 123 agi99@0.2 14.6",
+  "04:58:59 hp60       27.668 -> 27.668 h 78 blocks 119 near 31.5",
+  "05:00:00 hp70       55.006 -> 55.005 h 137 blocks 90"
  ]
 }
