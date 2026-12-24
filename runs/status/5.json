@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:28",
+ "time": "2026-12-24T09:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 4.9,
+ "load": 5.8,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "09:12:55 all99      1630.39 -> 1630.28 h, 420 s | 146.30 to 1167.59 h: 1630.39 -> 1630.39 h, free 884.39, program 864.72, 0 of 7 exchanges",
-  "09:15:06 item_Burning_Madness_Ring 1789.03 -> 1789.03 h, 131 s | 43.52 to 588.22 h: 1789.03 -> 1789.03 h, free 316.52, program 315.68, 0 of 0 exchanges",
   "09:18:15 all90      921.00 -> 920.99 h, 189 s | 400.66 to 630.68 h: 921.00 -> 921.00 h, free 150.56, program 150.56, 0 of 0 exchanges",
   "09:20:36 all99      1630.20 -> 1630.20 h, 140 s | 74.67 to 478.24 h: 1630.20 -> 1630.20 h, free 392.96, program 392.25, 0 of 0 exchanges",
   "09:24:22 item_Guardian_Amulet 676.55 -> 676.52 h, 226 s | 0.00 to 117.05 h: 676.55 -> 676.55 h, free 84.73, program 78.17, 0 of 7 exchanges",
-  "09:26:26 all99      1629.41 -> 1629.41 h, 123 s | 99.61 to 449.12 h: 1629.41 -> 1629.41 h, free 367.61, program 367.38, 0 of 0 exchanges"
+  "09:26:26 all99      1629.41 -> 1629.41 h, 123 s | 99.61 to 449.12 h: 1629.41 -> 1629.41 h, free 367.61, program 367.38, 0 of 0 exchanges",
+  "09:29:24 all90      920.86 -> 920.86 h, 177 s | 15.11 to 229.83 h: 920.86 -> 920.86 h, free 195.10, program 193.91, 0 of 7 exchanges",
+  "09:32:53 item_Slayer_Leather_Body_Master 1053.34 -> 1053.34 h, 208 s | 19.34 to 505.77 h: 1053.34 -> 1053.34 h, free 108.63, program 106.68, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:25:14 str70      26.836 -> 26.836 h 79 blocks 196 near 30.9",
-  "09:26:23 all90      921.350 -> 920.861 h 917 blocks 269 | stretch 0.38/238 trim 0.10/20 invest 0.02/76 looks 0.00/75 coins 0.00/0 hoist 0.00/60 unload 0.00/54 kitchen 0.00/14 guards 0.00/13 later 0.00/150 forgo 0.00/40 o",
-  "09:27:28 str80      54.233 -> 54.233 h 122 blocks 143 agi99m@0.3 54.2"
+  "09:30:15 str90      99.883 -> 99.873 h 148 blocks 32 | kitchen 0.01/11 stretch 0.00/39 omit 0.00/27 coins 0.00/0 unload 0.00/0 trim 0.00/0 invest 0.00/32 forgo 0.00/4 guards 0.00/0 looks 0.00/4 later 0.00/0 hoist 0.00/18",
+  "09:30:51 def10      0.288 -> 0.288 h 9 blocks 5944 near 0.3",
+  "09:31:15 def20      0.983 -> 0.983 h 11 blocks 1214"
  ]
 }
