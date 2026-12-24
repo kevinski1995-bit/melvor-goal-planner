@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:22",
+ "time": "2026-12-24T06:27",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.5,
- "free": 6.3,
+ "load": 6.2,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "06:06:27 thiev99    215.19 -> 215.19 h, 14 s | 41.49 to 101.49 h: 215.19 -> 215.19 h, free 100.23, program 100.23, 0 of 0 exchanges",
-  "06:08:56 all90      925.01 -> 924.56 h, 148 s | 362.15 to 491.45 h: 925.01 -> 925.01 h, free 111.99, program 113.76, 0 of 0 exchanges",
   "06:10:32 all99      1642.25 -> 1642.25 h, 95 s | 234.34 to 451.13 h: 1642.25 -> 1642.25 h, free 206.39, program 206.00, 0 of 0 exchanges",
   "06:12:59 dung_StrongholdOfTheGods 733.99 -> 733.99 h, 146 s | 0.00 to 367.95 h: 733.99 -> 733.99 h, free 90.62, program 89.96, 0 of 7 exchanges",
   "06:19:26 all99      1641.98 -> 1641.53 h, 386 s | 854.74 to 1110.24 h: 1641.98 -> 1641.98 h, free 182.52, program 174.60, 0 of 7 exchanges",
-  "06:22:19 all90      924.46 -> 924.46 h, 173 s | 0.00 to 251.96 h: 924.46 -> 924.46 h, free 219.37, program 217.00, 0 of 7 exchanges"
+  "06:22:19 all90      924.46 -> 924.46 h, 173 s | 0.00 to 251.96 h: 924.46 -> 924.46 h, free 219.37, program 217.00, 0 of 7 exchanges",
+  "06:24:46 item_Gods_Enhancement_Superior 1265.26 -> 1253.21 h, 146 s | 0.00 to 393.44 h: 1254.52 -> 1254.52 h, free 282.94, program 280.08, 0 of 7 exchanges",
+  "06:26:23 all80      551.72 -> 551.72 h, 97 s | 133.93 to 212.61 h: 551.72 -> 551.72 h, free 77.02, program 76.79, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:18:21 all99m_over 6007.670 -> 6001.893 h 3059 blocks 30 | rotate 5.07/80 trim 1.37/81 spread 0.65/77 stretch 0.11/94 omit 0.10/76 unload 0.03/73 ladder 0.00/25 kitchen 0.00/82 looks 0.00/86 invest 0.00/91 forgo 0.00/5",
-  "06:21:07 pray90     159.902 -> 159.886 h 186 blocks 54 astro99m_over@4.8 159.9 | stretch 0.02/23 looks 0.00/41 omit 0.00/16 hoist 0.00/15 unload 0.00/11 kitchen 0.00/1 invest 0.00/15 later 0.00/0 trim 0.00/0 coins 0.00/9",
-  "06:21:47 slay90     236.517 -> 236.515 h 166 blocks 139 behind dung_Infernal_Stronghold 271.4 | stretch 0.00/49 invest 0.00/15 looks 0.00/0 later 0.00/5 unload 0.00/11 hoist 0.00/16 kitchen 0.00/1 omit 0.00/15 trim 0.00/"
+  "06:25:50 dung_Undead_Graveyard 0.941 -> 0.941 h 31 blocks 657",
+  "06:26:13 dung_Spider_Forest 2.418 -> 2.408 h 53 blocks 256",
+  "06:26:43 dung_Frozen_Cove 3.682 -> 3.682 h 66 blocks 145"
  ]
 }
