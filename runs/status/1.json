@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:11",
+ "time": "2026-12-24T12:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 6.1,
+ "load": 5.1,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "10:39:33 all99      1620.22 -> 1620.22 h, 77 s | 0.00 to 438.73 h: 1620.22 -> 1620.22 h, free 399.89, program 400.09, 0 of 0 exchanges",
-  "10:39:55 magic99    307.68 -> 307.68 h, 21 s | 3.80 to 63.80 h: 307.68 -> 307.68 h, free 73.51, program 73.48, 0 of 0 exchanges",
-  "11:57:30 all99      1618.75 -> 1618.75 h, 252 s | 52.42 to 294.14 h: 1618.75 -> 1618.75 h, free 240.91, program 238.94, 0 of 7 exchanges",
   "11:57:34 att90      113.11 -> 113.11 h, 4 s | 11.02 to 71.02 h: 113.11 -> 113.11 h, free 0.49, program 0.00, 0 of 0 exchanges",
   "12:05:18 all90      919.78 -> 919.78 h, 463 s | 0.00 to 599.42 h: 919.78 -> 919.78 h, free 503.29, program 501.75, 0 of 2 exchanges",
-  "12:06:39 all99      1618.75 -> 1618.75 h, 80 s | 17.62 to 324.56 h: 1618.75 -> 1618.75 h, free 272.88, program 273.93, 0 of 0 exchanges"
+  "12:06:39 all99      1618.75 -> 1618.75 h, 80 s | 17.62 to 324.56 h: 1618.75 -> 1618.75 h, free 272.88, program 273.93, 0 of 0 exchanges",
+  "12:13:19 all99      1618.75 -> 1618.75 h, 296 s | 615.77 to 887.18 h: 1618.75 -> 1618.75 h, free 252.96, program 247.48, 0 of 7 exchanges",
+  "12:13:23 att90      113.11 -> 113.11 h, 3 s | 13.59 to 73.59 h: 113.11 -> 113.11 h, free 0.01, program 0.00, 0 of 0 exchanges",
+  "12:15:15 all90      919.78 -> 919.78 h, 111 s | 366.50 to 533.95 h: 919.78 -> 919.78 h, free 155.56, program 155.78, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:06:08 item_Burning_Madness_Ring 1482.961 -> 1466.323 h 606 blocks 0 behind item_Desecrated_Bones 1471.2 | trim 2.78/8 stretch 2.12/15 kitchen 0.00/12 invest 0.00/17 unload 0.00/11 guards 0.00/3 hoist 0.00/37 forgo 0.0",
-  "12:08:22 round 0: 594 goals, 30 s each",
-  "12:10:12 own_agi_HeatTrap - -> 32.248 h 64 blocks 980"
+  "12:13:38 item_Shield_Of_Magic_Power 1622.437 -> 1619.826 h 589 blocks 0 | trim 2.61/15 invest 0.00/16 kitchen 0.00/17 unload 0.00/17 forgo 0.00/15 hoist 0.00/24 omit 0.00/16 coins 0.00/15",
+  "12:14:09 item_Adamant_2H_Sword 21.796 -> 21.796 h 47 blocks 1010",
+  "12:16:21 item_Shield_Of_Ranged_Power 1624.940 -> 1590.549 h 651 blocks 16 agi99@243.4 1601.3 | later 6.57/15 trim 4.16/16 kitchen 0.00/17 forgo 0.00/39 hoist 0.00/28 invest 0.00/18"
  ]
 }
