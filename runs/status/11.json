@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T01:13",
+ "time": "2026-12-24T01:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.9,
- "free": 4.9,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "01:04:09 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "01:04:10 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
-  "01:04:11 pray80     109.45 -> 109.45 h, 1 s | stored under other rules",
   "01:04:12 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
   "01:10:19 all99      1708.02 -> 1703.31 h, 367 s | 137.61 to 903.17 h: 1706.92 -> 1706.92 h, free 690.81, program 685.86, 0 of 7 exchanges",
-  "01:10:21 agi99m     933.79 -> 933.79 h, 1 s | stored under other rules"
+  "01:10:21 agi99m     933.79 -> 933.79 h, 1 s | stored under other rules",
+  "01:14:03 all99      1703.31 -> 1696.99 h, 222 s | 577.00 to 842.40 h: 1703.31 -> 1703.31 h, free 262.38, program 259.09, 0 of 7 exchanges",
+  "01:14:05 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:14:06 dung_StrongholdOfDragons 323.69 -> 323.69 h, 1 s | stored under other rules"
  ],
  "plans": [
   "23:03:56 round 0: 17 goals, 300 s each",
