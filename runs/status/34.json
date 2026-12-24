@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:43",
+ "time": "2026-12-24T07:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.3,
+ "load": 4.7,
+ "free": 5,
  "lp": true,
  "trade": [
-  "07:17:36 all99      1636.33 -> 1636.17 h, 130 s | 348.55 to 767.63 h: 1636.33 -> 1636.33 h, free 406.72, program 406.26, 0 of 0 exchanges",
-  "07:18:04 wc99m      283.01 -> 283.01 h, 27 s | 24.56 to 106.01 h: 283.01 -> 283.01 h, free 127.28, program 126.81, 0 of 7 exchanges",
   "07:25:20 all99      1636.17 -> 1635.82 h, 436 s | 60.78 to 861.56 h: 1636.17 -> 1636.17 h, free 711.97, program 703.64, 0 of 7 exchanges",
   "07:32:48 all90      922.86 -> 922.86 h, 447 s | 51.80 to 533.55 h: 922.86 -> 922.86 h, free 414.88, program 412.66, 0 of 6 exchanges",
   "07:35:46 item_Desecrated_Bones 1295.72 -> 1295.46 h, 178 s | 358.26 to 755.41 h: 1295.72 -> 1295.72 h, free 57.66, program 57.61, 0 of 0 exchanges",
-  "07:36:49 all80      551.66 -> 551.66 h, 62 s | 103.84 to 190.20 h: 551.66 -> 551.66 h, free 79.36, program 79.18, 0 of 0 exchanges"
+  "07:36:49 all80      551.66 -> 551.66 h, 62 s | 103.84 to 190.20 h: 551.66 -> 551.66 h, free 79.36, program 79.18, 0 of 0 exchanges",
+  "07:44:35 all99      1635.70 -> 1635.58 h, 466 s | 81.14 to 1160.93 h: 1635.70 -> 1635.70 h, free 934.31, program 912.98, 0 of 5 exchanges",
+  "07:45:04 summ90     129.98 -> 129.98 h, 28 s | 52.23 to 112.23 h: 129.98 -> 129.98 h, free 74.44, program 74.40, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:41:45 str60      15.093 -> 15.093 h 71 blocks 165 near 15.5",
-  "07:42:18 str70      26.838 -> 26.838 h 80 blocks 250",
-  "07:43:20 str80      54.227 -> 54.225 h 122 blocks 97 astro20@0.3 54.2"
+  "07:45:15 all60      141.471 -> 141.442 h 409 blocks 565 | stretch 0.03/378 hoist 0.00/30 later 0.00/18 guards 0.00/3 forgo 0.00/9 coins 0.00/44 trim 0.00/1 kitchen 0.00/10 unload 0.00/106 invest 0.00/75 looks 0.00/64 omi",
+  "07:47:51 str90      99.881 -> 99.880 h 150 blocks 67 near 104.9 | stretch 0.00/34 omit 0.00/31 unload 0.00/0 forgo 0.00/8 looks 0.00/8 guards 0.00/0 later 0.00/0 invest 0.00/16 hoist 0.00/32 kitchen 0.00/3 trim 0.00/0 co",
+  "07:48:15 def10      0.288 -> 0.288 h 9 blocks 2855"
  ]
 }
