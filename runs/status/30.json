@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:08",
+ "time": "2026-12-24T12:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 9.3,
+ "load": 5.2,
+ "free": 7.9,
  "lp": true,
  "trade": [
-  "11:56:38 all80      551.45 -> 551.45 h, 60 s | 112.26 to 218.32 h: 551.45 -> 551.45 h, free 101.79, program 101.64, 0 of 0 exchanges",
-  "11:58:27 all99      1618.75 -> 1618.75 h, 108 s | 168.61 to 682.16 h: 1618.75 -> 1618.75 h, free 464.07, program 463.63, 0 of 0 exchanges",
   "11:58:38 thiev99    196.99 -> 196.99 h, 11 s | 10.75 to 70.75 h: 196.99 -> 196.99 h, free 111.47, program 111.46, 0 of 0 exchanges",
   "12:01:45 all90      919.78 -> 919.78 h, 186 s | 221.04 to 509.30 h: 919.78 -> 919.78 h, free 233.37, program 235.46, 0 of 0 exchanges",
   "12:06:12 all80      551.45 -> 551.45 h, 38 s | 51.95 to 170.14 h: 551.45 -> 551.45 h, free 113.83, program 113.82, 0 of 0 exchanges",
-  "12:08:34 all99      1618.75 -> 1618.75 h, 141 s | 97.96 to 456.86 h: 1618.75 -> 1618.75 h, free 362.48, program 362.20, 0 of 0 exchanges"
+  "12:08:34 all99      1618.75 -> 1618.75 h, 141 s | 97.96 to 456.86 h: 1618.75 -> 1618.75 h, free 362.48, program 362.20, 0 of 0 exchanges",
+  "12:08:48 thiev99    196.99 -> 196.99 h, 13 s | 27.16 to 87.16 h: 196.99 -> 196.99 h, free 97.63, program 97.57, 0 of 0 exchanges",
+  "12:13:30 all90      919.78 -> 919.78 h, 281 s | 497.74 to 773.42 h: 919.78 -> 919.78 h, free 124.07, program 123.75, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:05:33 round 0: 594 goals, 30 s each",
-  "12:08:14 att90      113.111 -> 113.111 h 134 blocks 129 near 120.2 | stretch 0.00/21 trim 0.00/3 guards 0.00/0 hoist 0.00/32 kitchen 0.00/0 invest 0.00/15 coins 0.00/5 forgo 0.00/8 unload 0.00/0 looks 0.00/5 omit 0.00/46",
-  "12:08:14 att80      59.545 -> 59.545 h 129 blocks 68 | forgo 0.00/10 looks 0.00/11 stretch 0.00/39 unload 0.00/0 trim 0.00/1 omit 0.00/30 guards 0.00/0 later 0.00/0 hoist 0.00/11 invest 0.00/31 kitchen 0.00/2 coins 0.00/"
+  "12:10:44 mast_Air_Expert_Wizard_Robes50 42.326 -> 42.326 h 30 blocks 844",
+  "12:11:32 str50      7.718 -> 7.696 h 33 blocks 240  7.7",
+  "12:12:03 str60      15.107 -> 15.098 h 71 blocks 181"
  ]
 }
