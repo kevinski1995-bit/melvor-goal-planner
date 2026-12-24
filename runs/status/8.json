@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T01:10",
+ "time": "2026-12-24T01:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.4,
+ "load": 4.5,
+ "free": 7.2,
  "lp": true,
  "trade": [
-  "01:00:00 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
-  "01:02:54 all99      1722.07 -> 1719.50 h, 173 s | 213.87 to 556.05 h: 1722.07 -> 1722.07 h, free 330.47, program 330.21, 0 of 0 exchanges",
-  "01:02:56 range99    239.91 -> 239.91 h, 1 s | stored under other rules",
-  "01:02:57 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:08:53 all99      1719.50 -> 1708.02 h, 355 s | 743.28 to 1022.76 h: 1719.47 -> 1719.47 h, free 236.70, program 233.82, 0 of 7 exchanges",
-  "01:08:55 range99    239.91 -> 239.91 h, 1 s | stored under other rules"
+  "01:08:55 range99    239.91 -> 239.91 h, 1 s | stored under other rules",
+  "01:15:16 all99      1708.02 -> 1700.62 h, 381 s | 860.86 to 1070.50 h: 1706.92 -> 1706.92 h, free 177.97, program 176.82, 0 of 7 exchanges",
+  "01:15:18 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
+  "01:15:19 fletch99m_over 993.63 -> 993.63 h, 1 s | stored under other rules",
+  "01:15:21 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
  ],
  "plans": [
   "01:03:38 worker died all99m null",
