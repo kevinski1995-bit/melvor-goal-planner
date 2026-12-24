@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:59",
+ "time": "2026-12-24T10:04",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 5.2,
+ "load": 5.2,
+ "free": 6,
  "lp": true,
  "trade": [
-  "09:45:22 all99      1627.95 -> 1627.95 h, 339 s | 632.99 to 1054.26 h: 1627.95 -> 1627.95 h, free 372.53, program 362.70, 0 of 7 exchanges",
-  "09:45:56 fire99m_over 779.74 -> 779.74 h, 33 s | 435.80 to 621.95 h: 779.74 -> 779.74 h, free 189.41, program 189.30, 0 of 0 exchanges",
   "09:53:27 all99      1627.95 -> 1626.21 h, 450 s | 792.35 to 1627.95 h: 1627.95 -> 1627.95 h, free 360.72, program 328.75, 0 of 1 exchanges",
   "09:56:15 all90      920.60 -> 920.60 h, 168 s | 142.64 to 372.02 h: 920.60 -> 920.60 h, free 204.27, program 204.10, 0 of 0 exchanges",
   "09:56:43 hp80       106.66 -> 106.66 h, 27 s | 23.89 to 83.89 h: 106.66 -> 106.66 h, free 2.25, program 2.25, 0 of 0 exchanges",
-  "09:58:32 all80      551.47 -> 551.47 h, 108 s | 0.00 to 273.04 h: 551.47 -> 551.47 h, free 246.57, program 258.10, 0 of 0 exchanges"
+  "09:58:32 all80      551.47 -> 551.47 h, 108 s | 0.00 to 273.04 h: 551.47 -> 551.47 h, free 246.57, program 258.10, 0 of 0 exchanges",
+  "10:00:28 all99      1625.65 -> 1625.05 h, 115 s | 118.14 to 467.90 h: 1625.65 -> 1625.65 h, free 339.97, program 339.60, 0 of 0 exchanges",
+  "10:03:22 item_Desecrated_Bones 1236.11 -> 1236.11 h, 174 s | 278.93 to 505.56 h: 1236.11 -> 1236.11 h, free 185.78, program 185.65, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:58:14 def30      2.411 -> 2.390 h 18 blocks 1000 str30@0.3 2.4",
-  "09:59:00 def50      8.984 -> 8.984 h 29 blocks 365 near 10.8",
-  "09:59:27 def40      4.587 -> 4.587 h 28 blocks 376"
+  "10:01:11 def70      33.734 -> 33.734 h 108 blocks 184",
+  "10:03:09 all90      920.791 -> 920.284 h 914 blocks 187 | stretch 0.30/177 later 0.20/232 trim 0.01/9 looks 0.00/75 forgo 0.00/17 kitchen 0.00/21 coins 0.00/0 unload 0.00/57 hoist 0.00/67 guards 0.00/6 omit 0.00/75 inves",
+  "10:03:51 def80      63.556 -> 63.522 h 130 blocks 200 near 73.1 | stretch 0.03/57 kitchen 0.00/1 trim 0.00/0 guards 0.00/0 later 0.00/0 forgo 0.00/7 unload 0.00/11 invest 0.00/15 hoist 0.00/9 looks 0.00/8 omit 0.00/30 co"
  ]
 }
