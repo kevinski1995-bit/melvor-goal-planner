@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T11:28",
+ "time": "2026-12-24T11:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 5.7,
+ "load": 4.9,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "08:40:42 all90      921.56 -> 921.56 h, 77 s | 15.42 to 251.63 h: 921.56 -> 921.56 h, free 203.49, program 203.10, 0 of 0 exchanges",
-  "08:46:19 all99      1628.75 -> 1627.95 h, 336 s | 832.44 to 1337.33 h: 1628.75 -> 1628.75 h, free 315.47, program 309.59, 0 of 7 exchanges",
   "11:18:53 all80      551.45 -> 551.45 h, 305 s | 109.67 to 428.23 h: 551.45 -> 551.45 h, free 223.08, program 225.24, 0 of 0 exchanges",
   "11:20:43 all99      1618.76 -> 1618.76 h, 109 s | 361.11 to 628.69 h: 1618.76 -> 1618.76 h, free 225.96, program 225.82, 0 of 0 exchanges",
   "11:20:54 thiev99    197.14 -> 196.99 h, 10 s | 39.71 to 99.71 h: 196.99 -> 196.99 h, free 89.79, program 89.79, 0 of 0 exchanges",
-  "11:21:56 all90      919.79 -> 919.79 h, 61 s | 61.16 to 187.75 h: 919.79 -> 919.79 h, free 139.04, program 138.88, 0 of 0 exchanges"
+  "11:21:56 all90      919.79 -> 919.79 h, 61 s | 61.16 to 187.75 h: 919.79 -> 919.79 h, free 139.04, program 138.88, 0 of 0 exchanges",
+  "11:29:41 all99      1618.76 -> 1618.76 h, 465 s | 0.00 to 795.37 h: 1618.76 -> 1618.76 h, free 734.86, program 723.56, 0 of 6 exchanges",
+  "11:29:48 astro99    149.87 -> 149.87 h, 7 s | 66.38 to 126.38 h: 149.87 -> 149.87 h, free 78.86, program 78.86, 0 of 0 exchanges"
  ],
  "plans": [
-  "11:20:46 own_astro_Terra_u0_4 - -> 31.250 h 3 blocks 21932",
-  "11:24:36 own_astro_Terra_u0_5 - -> 62.110 h 7 blocks 28805 | trim 0.00/0 unload 0.00/0 coins 0.00/0 later 0.00/0 anneal 0.00/90 forgo 0.00/0 invest 0.00/41 omit 0.00/0 hoist 0.00/1 looks 0.00/0 kitchen 0.00/0 guards 0.00",
-  "11:26:13 own_astro_Terra_u1_4 - -> 31.250 h 3 blocks 20059"
+  "11:30:04 own_astro_Terra_u1_5 - -> 62.173 h 10 blocks 19202 | guards 0.00/0 anneal 0.00/56 forgo 0.00/1 omit 0.00/0 unload 0.00/0 later 0.00/0 looks 0.00/0 kitchen 0.00/0 invest 0.00/76 coins 0.00/0 hoist 0.00/1 trim 0.0",
+  "11:32:08 all99m     6338.512 -> 6337.958 h 2678 blocks 11 | stretch 9.29/77 ladder 0.40/75 trim 0.02/75 omit 0.00/76 unload 0.00/73 shift 0.00/81 coins 0.00/75 hoist 0.00/79 rungs 0.00/75 kitchen 0.00/84 invest 0.00/46",
+  "11:33:29 own_astro_Terra_u2_1 - -> 73.728 h 10 blocks 14521 | anneal 0.00/72 kitchen 0.00/0 hoist 0.00/0 invest 0.00/62 trim 0.00/0 omit 0.00/0 guards 0.00/0 unload 0.00/0 forgo 0.00/0 coins 0.00/0 looks 0.00/0 later 0.0"
  ]
 }
