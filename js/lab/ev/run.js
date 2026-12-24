@@ -1,8 +1,8 @@
 'use strict'
-/* node js/lab/ev/run.js <part/parts> <variants> <seeds> <secs> [regex]: the worker of the mod itself plans the goals of goals.json from the rebuilt running game (kko.js), one variant (worker_<name>.js.gz) after the other in turning order.
+/* node js/lab/ev/run.js <part/parts> <variants> <seeds> <secs> [regex] [goals]: the worker of the mod itself plans the goals of goals.json (or goals_long.json: the ones that take hundreds of hours) from the rebuilt running game (kko.js), one variant (worker_<name>.js.gz) after the other in turning order.
    A line for each run: goal seed variant | second:hours .. | hours at the end, blocks, second of the end. Evaluation: evsum.py */
 const fs = require('fs'), path = require('path'), os = require('os'), zlib = require('zlib'), { spawnSync } = require('child_process')
-const [i, n] = (process.argv[2] || '0/1').split('/').map(Number), V = (process.argv[3] || 'A').split(','), S = (process.argv[4] || '1').split(','), secs = +process.argv[5] || 60, re = new RegExp(process.argv[6] || '.'), G = JSON.parse(fs.readFileSync(path.join(__dirname, 'goals.json')))
+const [i, n] = (process.argv[2] || '0/1').split('/').map(Number), V = (process.argv[3] || 'A').split(','), S = (process.argv[4] || '1').split(','), secs = +process.argv[5] || 60, re = new RegExp(process.argv[6] || '.'), G = JSON.parse(fs.readFileSync(path.join(__dirname, process.argv[7] || 'goals.json')))
 const read = f => zlib.gunzipSync(fs.readFileSync(path.join(__dirname, f + '.gz'))), dir = v => {      // what the worker needs, unpacked once for all processes of this computer
   const id = ['worker_' + v + '.js', 'tables.json', 'seeds.json'].map(f => fs.statSync(path.join(__dirname, f + '.gz')).size).join('_'), d = path.join(os.tmpdir(), `gpev_${v}_${id}`); if (fs.existsSync(d)) return d + '/'
   const t = d + '.tmp' + process.pid; fs.mkdirSync(t); fs.writeFileSync(t + '/worker.js', read('worker_' + v + '.js')); fs.writeFileSync(t + '/tables.json', read('tables.json')); fs.writeFileSync(t + '/seeds.json', read('seeds.json')); try { fs.renameSync(t, d) } catch { fs.rmSync(t, { recursive: true, force: true }) } return d + '/'
