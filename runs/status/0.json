@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T01:04",
+ "time": "2026-12-24T01:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.8,
+ "load": 5.7,
+ "free": 8.1,
  "lp": true,
  "trade": [
-  "00:42:23 all99m_over 6012.69 -> 6012.69 h, 491 s | 393.97 to 2021.44 h: 6012.69 -> 6012.69 h, free 1316.38, program 1273.00, 0 of 7 exchanges",
-  "00:44:33 all99      1598.08 -> 1597.82 h, 129 s | 161.90 to 381.65 h: 1598.08 -> 1598.08 h, free 225.46, program 224.98, 0 of 0 exchanges",
-  "00:44:34 agi90      125.51 -> 125.51 h, 1 s | 36.89 to 96.89 h: 125.51 -> 125.51 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "00:54:16 all99m_over 6009.77 -> 6009.77 h, 2 s | stored under other rules",
-  "00:58:30 all99      1722.07 -> 1719.10 h, 254 s | 312.77 to 820.90 h: 1722.07 -> 1722.07 h, free 475.16, program 467.78, 0 of 7 exchanges",
-  "00:58:31 agi90      125.51 -> 125.51 h, 1 s | stored under other rules"
+  "01:06:31 all99      1719.10 -> 1707.22 h, 479 s | 1043.00 to 1366.25 h: 1718.44 -> 1718.44 h, free 172.70, program 167.65, 0 of 2 exchanges",
+  "01:06:32 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
+  "01:06:34 cook99     182.90 -> 182.90 h, 1 s | stored under other rules",
+  "01:06:35 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:08:56 all70      276.72 -> 276.34 h, 140 s | 0.00 to 84.30 h: 276.34 -> 276.34 h, free 80.37, program 79.18, 0 of 7 exchanges",
+  "01:08:57 dung_Impending_Darkness 3041.41 -> 3041.41 h, 1 s | stored under other rules"
  ],
  "plans": [
   "00:57:56 craft20    - -> 0.418 h 7 blocks 10007 adopt 0.4 all70@0.1 0.4",
