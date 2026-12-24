@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:06",
+ "time": "2026-12-24T09:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 6.4,
+ "load": 5,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "08:55:20 mine99m    465.98 -> 465.98 h, 10 s | 9.73 to 110.27 h: 465.98 -> 465.98 h, free 115.21, program 114.88, 0 of 0 exchanges",
-  "08:57:01 all80      551.52 -> 551.48 h, 99 s | 0.00 to 173.71 h: 551.52 -> 551.52 h, free 169.36, program 167.79, 0 of 7 exchanges",
-  "08:59:03 all99      1627.50 -> 1627.50 h, 122 s | 178.51 to 400.57 h: 1627.50 -> 1627.50 h, free 206.47, program 205.93, 0 of 0 exchanges",
   "08:59:10 slay80     116.34 -> 116.34 h, 6 s | 22.84 to 82.84 h: 116.34 -> 116.34 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "09:02:11 craft99m   899.00 -> 899.00 h, 38 s | 261.32 to 434.80 h: 899.00 -> 899.00 h, free 181.04, program 181.08, 0 of 0 exchanges",
-  "09:04:25 all99      1630.39 -> 1630.39 h, 133 s | 204.19 to 688.18 h: 1630.39 -> 1630.39 h, free 450.84, program 450.60, 0 of 0 exchanges"
+  "09:04:25 all99      1630.39 -> 1630.39 h, 133 s | 204.19 to 688.18 h: 1630.39 -> 1630.39 h, free 450.84, program 450.60, 0 of 0 exchanges",
+  "09:07:47 all90      921.35 -> 921.35 h, 202 s | 338.82 to 521.64 h: 921.35 -> 921.35 h, free 160.07, program 161.54, 0 of 0 exchanges",
+  "09:08:27 dung_StrongholdOfTheGods 685.51 -> 683.68 h, 39 s | 144.38 to 243.07 h: 683.68 -> 683.68 h, free 33.61, program 33.59, 0 of 0 exchanges",
+  "09:10:19 all80      551.48 -> 551.48 h, 111 s | 51.01 to 192.45 h: 551.48 -> 551.48 h, free 142.25, program 141.76, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:03:49 astro99m   507.736 -> 507.736 h 50 blocks 140 | coins 0.00/0 anneal 0.00/15 guards 0.00/0 ladder 0.00/15 forgo 0.00/0 kitchen 0.00/0 rungs 0.00/15 later 0.00/0 hoist 0.00/2 omit 0.00/1 invest 0.00/32 trim 0.00/0",
-  "09:04:15 fish99m    433.877 -> 433.837 h 105 blocks 981 astro60@6.1 433.9 | invest 0.03/31 stretch 0.01/39 ladder 0.00/15 shift 0.00/17 omit 0.00/1 coins 0.00/0 kitchen 0.00/0 unload 0.00/0 forgo 0.00/0 rungs 0.00/15 rot",
-  "09:04:31 summ99m    2187.029 -> 2183.777 h 1160 blocks 0 | ladder 2.93/15 trim 0.00/15 unload 0.00/17 coins 0.00/1 guards 0.00/15 kitchen 0.00/15 rotate 0.00/15 spread 0.00/17 looks 0.00/15 invest 0.00/10"
+  "09:07:25 thiev99m   548.035 -> 548.033 h 326 blocks 275 | stretch 0.00/20 coins 0.00/2 omit 0.00/8 ladder 0.00/15 rungs 0.00/15 looks 0.00/10 later 0.00/11 forgo 0.00/4 kitchen 0.00/1 unload 0.00/12 spread 0.00/16 hoist ",
+  "09:09:24 mine99m_over 456.073 -> 456.073 h 193 blocks 932 smith99@2.0 456.1 | invest 0.00/15 rungs 0.00/45 coins 0.00/0 later 0.00/3 trim 0.00/0 hoist 0.00/6 stretch 0.00/16 guards 0.00/0 unload 0.00/0 shift 0.00/15 spre",
+  "09:10:10 smith99m_over 755.910 -> 755.892 h 751 blocks 76 | stretch 0.01/21 ladder 0.01/15 coins 0.00/2 kitchen 0.00/0 rungs 0.00/15 forgo 0.00/8 invest 0.00/42 shift 0.00/15 omit 0.00/15"
  ]
 }
