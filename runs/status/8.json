@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:00",
+ "time": "2026-12-24T10:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 5.3,
+ "load": 6.1,
+ "free": 7,
  "lp": true,
  "trade": [
-  "09:51:43 all99      1627.95 -> 1626.21 h, 147 s | 349.45 to 814.56 h: 1627.95 -> 1627.95 h, free 436.14, program 435.22, 0 of 0 exchanges",
-  "09:55:27 all90      920.55 -> 920.54 h, 224 s | 220.84 to 417.18 h: 920.55 -> 920.55 h, free 149.43, program 147.92, 0 of 7 exchanges",
   "09:55:36 magic90    167.34 -> 167.34 h, 9 s | 83.64 to 143.64 h: 167.34 -> 167.34 h, free 83.22, program 83.22, 0 of 0 exchanges",
   "09:56:50 all80      551.47 -> 551.47 h, 73 s | 17.41 to 142.67 h: 551.47 -> 551.47 h, free 114.72, program 114.35, 0 of 7 exchanges",
   "09:58:20 all99      1626.21 -> 1626.21 h, 89 s | 13.72 to 408.31 h: 1626.21 -> 1626.21 h, free 380.61, program 380.03, 0 of 0 exchanges",
-  "09:58:39 rune99m    705.51 -> 705.50 h, 19 s | 168.54 to 303.97 h: 705.50 -> 705.50 h, free 140.47, program 140.31, 0 of 0 exchanges"
+  "09:58:39 rune99m    705.51 -> 705.50 h, 19 s | 168.54 to 303.97 h: 705.50 -> 705.50 h, free 140.47, program 140.31, 0 of 0 exchanges",
+  "10:01:18 all90      920.54 -> 920.31 h, 158 s | 0.00 to 229.07 h: 920.54 -> 920.54 h, free 210.28, program 209.23, 0 of 7 exchanges",
+  "10:05:15 all99      1625.05 -> 1625.05 h, 236 s | 562.67 to 829.56 h: 1625.05 -> 1625.05 h, free 234.25, program 232.56, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:59:58 all90      920.791 -> 920.536 h 907 blocks 90 | later 0.24/274 trim 0.01/9 stretch 0.01/76 omit 0.00/75 guards 0.00/10 hoist 0.00/50 coins 0.00/0 forgo 0.00/15 invest 0.00/151 kitchen 0.00/18 looks 0.00/76 unloa",
-  "10:00:00 all99m     6358.754 -> 6358.531 h 2686 blocks 14 | rotate 2.61/78 stretch 0.03/76 shift 0.00/85 invest 0.00/83 rungs 0.00/75 later 0.00/75 hoist 0.00/86 guards 0.00/80 unload 0.00/81 looks 0.00/92",
-  "10:00:36 thiev80    53.957 -> 53.845 h 212 blocks 729"
+  "10:04:01 thiev90    105.180 -> 105.073 h 277 blocks 2143 | stretch 0.11/58 kitchen 0.00/0 hoist 0.00/5 guards 0.00/2 forgo 0.00/1 coins 0.00/0 unload 0.00/0 invest 0.00/57 looks 0.00/0 trim 0.00/0 later 0.00/2 omit 0.00/",
+  "10:04:38 wc60       11.344 -> 11.344 h 17 blocks 2341 near 13.7",
+  "10:05:08 wc70       21.059 -> 21.059 h 38 blocks 876"
  ]
 }
