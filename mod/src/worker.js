@@ -292,12 +292,13 @@ async function plan(m) {
     if (!told) { told = true; send({ type: 'better', id: m.id, list: [...P.better()].map(([i, l]) => [T.items[i], l.map(([j, reqs]) => [T.items[j], reqs.filter(z => z[0] >= 0).map(([s, q]) => [T.skills[s], q])])]) }) }
     const fit = l => { const p = P.plan(from(l)); P.until = Date.now() + 60000; const ok = P.repair(p, Infinity, 0, 2500); P.until = 0; if (!ok) return null; const q = P.plan(P.clean(p)); return P.repair(q, Infinity, 0, 50) && P.score(q) <= P.score(p) ? q : p }
     /* a long plan that is tight can fall apart with the reserve of food: then without it */
-    const tried = l => { const p = fit(l); if (RESERVE === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l); if (q && (!p || P.score(q) < 0.95 * Q.score(p))) return q; P = Q; reserve(1.4); return p }
+    const tried = (l, near = 0.95) => { const p = fit(l); if (RESERVE === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l); if (q && (!p || P.score(q) < near * Q.score(p))) return q; P = Q; reserve(1.4); return p }
     const adopt = (g, secs, alt) => { const p = P.adopt(g, secs, undefined, alt || undefined); limit = P.loot; return p }
     const take = p => { if (p && (!best || P.score(p) < P.score(best))) best = p }
     /* new starts from where the character is now: for one that already has nearly all it takes they are far shorter than what is left of the plan of a new character */
     const own = (n, secs) => { const end = Date.now() + secs * 1000; while (n-- && Date.now() < end) { const p = P.plan(); P.until = end; if (P.repair(p, best ? 2 * best.T : Infinity, 0, 300)) take(p); P.until = 0 } }
-    if (m.genes) take(tried(m.genes)); if (m.alt) take(tried(m.alt)); const old = !!best
+    if (m.genes) take(tried(m.genes, 0.997));      // (the running plan may have been made without the reserve: it does not get longer for its sake)
+    if (m.alt) take(tried(m.alt)); const old = !!best
     /* the rest of the plan can have become far longer than it was (`was`), when something it relied on is missing: then nothing is shown before a new start was tried as well */
     const torn = m.was > 0 && !(old && best.T <= 1.3 * m.was + 60), early = Object.values(m.state.xp).filter(x => x > P.X(10)).length < 2; if (old && !torn) { post('first'); await pause() }
     /* in the middle of a game: what the shipped plan trains although it is already there falls away step by step. Quicker than mending that plan as it is, which is only tried without a result here. A very long plan gets its time whatever the budget is: cut short it can come out several times as long */
