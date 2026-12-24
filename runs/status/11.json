@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T02:18",
+ "time": "2026-12-24T02:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.8,
+ "load": 4.7,
+ "free": 4,
  "lp": true,
  "trade": [
-  "02:07:04 wc99       138.46 -> 138.46 h, 1 s | stored under other rules",
-  "02:09:30 rune99m_over 732.61 -> 732.61 h, 27 s | 595.85 to 685.31 h: 732.61 -> 732.61 h, free 94.71, program 94.48, 0 of 0 exchanges",
-  "02:14:15 all99      1682.73 -> 1681.46 h, 284 s | 626.30 to 1069.95 h: 1682.73 -> 1682.73 h, free 376.20, program 374.73, 0 of 7 exchanges",
   "02:15:11 all90      958.81 -> 958.81 h, 56 s | 38.66 to 277.24 h: 958.81 -> 958.81 h, free 210.45, program 209.83, 0 of 0 exchanges",
   "02:15:27 cook90     108.01 -> 108.01 h, 15 s | 12.35 to 72.35 h: 108.01 -> 108.01 h, free 94.31, program 94.30, 0 of 0 exchanges",
-  "02:17:13 all80      555.30 -> 555.30 h, 106 s | 186.25 to 317.27 h: 555.30 -> 555.30 h, free 105.11, program 104.89, 0 of 0 exchanges"
+  "02:17:13 all80      555.30 -> 555.30 h, 106 s | 186.25 to 317.27 h: 555.30 -> 555.30 h, free 105.11, program 104.89, 0 of 0 exchanges",
+  "02:20:01 all99      1681.46 -> 1679.11 h, 168 s | 427.45 to 777.21 h: 1681.46 -> 1681.46 h, free 313.66, program 313.38, 0 of 0 exchanges",
+  "02:20:59 hp90       229.07 -> 229.07 h, 57 s | 12.15 to 72.15 h: 229.07 -> 229.07 h, free 12.16, program 10.75, 0 of 7 exchanges",
+  "02:22:38 all70      269.69 -> 269.69 h, 98 s | 72.94 to 138.70 h: 269.69 -> 269.69 h, free 60.33, program 60.32, 0 of 0 exchanges"
  ],
  "plans": [
   "00:33:59 round 0: 17 goals, 300 s each",
