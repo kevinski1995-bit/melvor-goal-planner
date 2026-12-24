@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:51",
+ "time": "2026-12-24T03:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 4.5,
+ "load": 5.5,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "03:33:59 all99      1660.78 -> 1656.85 h, 468 s | 220.16 to 1054.28 h: 1660.78 -> 1660.78 h, free 733.31, program 729.14, 0 of 5 exchanges",
-  "03:36:46 craft99m   933.96 -> 933.96 h, 22 s | 395.90 to 613.65 h: 933.96 -> 933.96 h, free 528.90, program 485.23, 0 of 7 exchanges",
-  "03:42:06 all99      1656.71 -> 1656.70 h, 320 s | 639.55 to 1012.67 h: 1656.71 -> 1656.71 h, free 335.02, program 333.87, 0 of 7 exchanges",
   "03:43:55 all60      141.97 -> 141.97 h, 108 s | 52.21 to 112.21 h: 141.97 -> 141.97 h, free 35.26, program 34.86, 0 of 7 exchanges",
   "03:46:15 dung_StrongholdOfTheGods 868.97 -> 868.94 h, 139 s | 326.03 to 515.09 h: 868.97 -> 868.94 h, free 18.07, program 17.83, 1 of 8 exchanges",
-  "03:48:22 all99      1656.60 -> 1654.90 h, 126 s | 125.24 to 590.95 h: 1654.90 -> 1654.90 h, free 408.48, program 408.29, 0 of 0 exchanges"
+  "03:48:22 all99      1656.60 -> 1654.90 h, 126 s | 125.24 to 590.95 h: 1654.90 -> 1654.90 h, free 408.48, program 408.29, 0 of 0 exchanges",
+  "03:51:51 all90      938.21 -> 937.98 h, 208 s | 317.03 to 477.95 h: 938.21 -> 938.21 h, free 156.16, program 154.21, 0 of 7 exchanges",
+  "03:53:32 fletch99m_over 970.05 -> 970.05 h, 100 s | 458.65 to 695.19 h: 970.05 -> 970.05 h, free 510.85, program 471.41, 0 of 7 exchanges",
+  "03:55:01 all80      553.23 -> 553.23 h, 88 s | 0.00 to 174.14 h: 553.23 -> 553.23 h, free 168.71, program 167.04, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:41:14 cook10     0.541 -> 0.541 h 6 blocks 5082 agi50@0.2 0.5",
-  "03:41:39 cook20     1.275 -> 1.275 h 8 blocks 1476",
-  "03:42:15 cook30     2.351 -> 2.351 h 16 blocks 3965 near 2.4"
+  "03:53:15 cook70     23.708 -> 23.708 h 46 blocks 262",
+  "03:53:51 cook80     55.263 -> 55.206 h 61 blocks 269",
+  "03:56:02 all90      938.329 -> 937.983 h 930 blocks 151 | invest 0.34/230 stretch 0.01/155 later 0.00/58 unload 0.00/59 trim 0.00/2 coins 0.00/0 omit 0.00/75 kitchen 0.00/18 looks 0.00/76 hoist 0.00/102 forgo 0.00/26 gua"
  ]
 }
