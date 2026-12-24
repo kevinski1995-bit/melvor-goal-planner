@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:53",
+ "time": "2026-12-24T03:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4,
+ "load": 5.4,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "03:44:26 all99      1656.58 -> 1654.90 h, 76 s | 210.58 to 501.22 h: 1656.58 -> 1656.58 h, free 288.14, program 287.78, 0 of 0 exchanges",
   "03:45:44 str99      194.22 -> 194.22 h, 77 s | 10.64 to 70.64 h: 194.22 -> 194.22 h, free 3.66, program 3.58, 0 of 7 exchanges",
   "03:47:09 all70      269.38 -> 269.38 h, 84 s | 54.14 to 114.14 h: 269.38 -> 269.38 h, free 53.71, program 54.34, 0 of 0 exchanges",
   "03:48:04 all90      938.01 -> 938.01 h, 55 s | 72.83 to 191.13 h: 938.01 -> 938.01 h, free 141.53, program 141.29, 0 of 0 exchanges",
   "03:48:43 wc99m      283.21 -> 283.21 h, 37 s | 0.00 to 60.00 h: 283.21 -> 283.21 h, free 94.66, program 94.19, 0 of 7 exchanges",
-  "03:50:10 all60      141.91 -> 141.91 h, 86 s | 0.00 to 60.00 h: 141.91 -> 141.91 h, free 44.11, program 42.73, 0 of 7 exchanges"
+  "03:50:10 all60      141.91 -> 141.91 h, 86 s | 0.00 to 60.00 h: 141.91 -> 141.91 h, free 44.11, program 42.73, 0 of 7 exchanges",
+  "03:57:54 all99m_over 6037.50 -> 6037.21 h, 464 s | 3656.67 to 4590.20 h: 6037.21 -> 6037.21 h, free 896.57, program 885.95, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:42:40 craft90    55.063 -> 55.042 h 48 blocks 912 item_Tormented_Ring@0.6 55.0",
-  "03:43:03 rune10     0.167 -> 0.167 h 4 blocks 20667",
-  "03:43:38 rune20     0.395 -> 0.395 h 10 blocks 8569 near 0.5"
+  "03:56:32 rune80     42.531 -> 42.531 h 29 blocks 399",
+  "03:57:28 all90      938.207 -> 937.901 h 928 blocks 76 | later 0.20/130 forgo 0.07/48 unload 0.02/56 stretch 0.02/108 looks 0.00/76 trim 0.00/5 hoist 0.00/142 invest 0.00/151 coins 0.00/0 guards 0.00/7 kitchen 0.00/16 om",
+  "03:58:07 herb10     1.655 -> 1.655 h 17 blocks 1147 att30@0.0 1.7"
  ]
 }
