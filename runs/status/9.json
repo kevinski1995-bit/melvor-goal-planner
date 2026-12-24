@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:58",
+ "time": "2026-12-24T01:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.7,
- "free": 5.7,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "00:38:38 all99      1598.03 -> 1598.03 h, 289 s | 881.54 to 1107.13 h: 1598.03 -> 1598.03 h, free 152.90, program 151.53, 0 of 7 exchanges",
-  "00:40:03 all80      557.58 -> 557.58 h, 85 s | 146.25 to 218.11 h: 557.58 -> 557.58 h, free 77.64, program 77.82, 0 of 0 exchanges",
-  "00:40:31 summ90     130.01 -> 130.01 h, 27 s | 53.40 to 113.40 h: 130.01 -> 130.01 h, free 74.44, program 74.37, 0 of 0 exchanges",
-  "00:50:02 all99m_over 6014.00 -> 6010.26 h, 570 s | 2386.26 to 4881.32 h: 6013.69 -> 6013.69 h, free 2298.11, program 2213.87, 0 of 1 exchanges",
-  "00:51:16 all70      270.99 -> 270.99 h, 73 s | 74.68 to 134.68 h: 270.99 -> 270.99 h, free 60.29, program 60.21, 0 of 0 exchanges",
-  "00:51:31 wc99m_over 273.67 -> 273.67 h, 15 s | 18.82 to 101.02 h: 273.67 -> 273.67 h, free 138.98, program 138.98, 0 of 0 exchanges"
+  "01:01:29 all99      1722.07 -> 1722.07 h, 458 s | 181.46 to 1197.51 h: 1722.07 -> 1722.07 h, free 896.27, program 866.70, 0 of 7 exchanges",
+  "01:01:31 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
+  "01:01:32 smith99m   803.05 -> 803.05 h, 1 s | stored under other rules",
+  "01:01:33 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:01:35 all70      270.85 -> 270.85 h, 1 s | stored under other rules",
+  "01:01:36 thiev99m   557.92 -> 557.92 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:51:14 all99m     6397.665 -> 6375.373 h 2694 blocks 28 | stretch 20.30/78 trim 3.90/77 forgo 1.22/43 coins 0.00/77 guards 0.00/81 hoist 0.00/76 invest 0.00/77 looks 0.00/76 shift 0.00/77 rotate 0.00/75 later 0.00/74",
-  "00:51:25 summ99m    2216.303 -> 2212.092 h 1218 blocks 20 | trim 2.39/16 stretch 1.79/22 later 0.01/16 rungs 0.00/16 hoist 0.00/15 rotate 0.00/17 kitchen 0.00/17 forgo 0.00/15",
-  "00:53:50 round 0: 396 goals, 30 s each"
+  "01:01:33 item_Burning_Madness_Gloves - -> 3447.638 h 1377 blocks 35 | guards 1.66/17 trim 1.33/17 forgo 0.35/15 stretch 0.15/23 looks 0.00/16 later 0.00/15 coins 0.00/0 kitchen 0.00/15 invest 0.00/17",
+  "01:02:49 item_Gods_Enhancement_Superior - -> 2484.773 h 881 blocks 69 | stretch 32.46/19 later 0.92/15 looks 0.07/22 trim 0.04/16 guards 0.01/21 hoist 0.00/27 kitchen 0.00/16 invest 0.00/17",
+  "01:03:11 item_Relentless_Fury_Gloves - -> 3068.149 h 1371 blocks 22 | later 38.26/18 stretch 26.97/16 guards 12.35/19 coins 0.00/15 invest 0.00/18 hoist 0.00/16 forgo 0.00/15 kitchen 0.00/20"
  ]
 }
