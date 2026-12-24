@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:26",
+ "time": "2026-12-24T05:31",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.1,
+ "load": 4.8,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "05:00:16 all90      927.63 -> 927.44 h, 248 s | 130.12 to 379.14 h: 927.63 -> 927.63 h, free 215.69, program 214.84, 0 of 7 exchanges",
   "05:01:20 item_Ancient_Platebody_T_G 191.91 -> 191.91 h, 63 s | 0.00 to 60.00 h: 191.91 -> 191.91 h, free 20.09, program 20.01, 0 of 7 exchanges",
   "05:03:20 all80      552.40 -> 552.34 h, 120 s | 125.97 to 204.05 h: 552.40 -> 552.40 h, free 73.18, program 72.95, 0 of 7 exchanges",
   "05:10:27 all99      1645.37 -> 1645.34 h, 426 s | 520.16 to 994.52 h: 1645.37 -> 1645.37 h, free 410.29, program 408.25, 0 of 7 exchanges",
   "05:14:58 item_Gods_Enhancement_2_Augmented 875.84 -> 875.26 h, 271 s | 39.15 to 264.72 h: 875.26 -> 875.26 h, free 111.36, program 108.67, 0 of 7 exchanges",
-  "05:20:44 all90      926.21 -> 925.15 h, 345 s | 140.23 to 683.53 h: 926.21 -> 926.21 h, free 399.51, program 398.39, 0 of 0 exchanges"
+  "05:20:44 all90      926.21 -> 925.15 h, 345 s | 140.23 to 683.53 h: 926.21 -> 926.21 h, free 399.51, program 398.39, 0 of 0 exchanges",
+  "05:27:06 all99      1643.98 -> 1643.90 h, 381 s | 117.11 to 418.59 h: 1643.98 -> 1643.98 h, free 297.65, program 293.56, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:20:50 wc30       0.838 -> 0.838 h 9 blocks 1989 wc50 0.8",
-  "05:21:19 wc50       4.839 -> 4.839 h 13 blocks 1491",
-  "05:21:58 wc60       11.344 -> 11.344 h 17 blocks 2101 near 13.7"
+  "05:28:19 wc70       21.059 -> 21.059 h 37 blocks 1082 fire10@0.0 21.1",
+  "05:28:49 wc80       39.630 -> 39.630 h 50 blocks 769",
+  "05:31:24 wc90       78.891 -> 78.891 h 51 blocks 1739 near 82.5 | trim 0.00/0 later 0.00/0 kitchen 0.00/1 omit 0.00/5 guards 0.00/1 coins 0.00/0 hoist 0.00/6 forgo 0.00/0 anneal 0.00/30 unload 0.00/0 invest 0.00/91 looks"
  ]
 }
