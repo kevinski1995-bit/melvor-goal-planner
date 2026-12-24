@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:34",
+ "time": "2026-12-24T10:39",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 4.8,
+ "load": 4.8,
+ "free": 7.3,
  "lp": true,
  "trade": [
-  "10:14:12 all99      1622.62 -> 1622.62 h, 146 s | 365.42 to 561.29 h: 1622.62 -> 1622.62 h, free 176.20, program 176.08, 0 of 0 exchanges",
-  "10:21:02 all90      920.06 -> 919.92 h, 410 s | 12.61 to 432.52 h: 920.06 -> 920.06 h, free 363.46, program 361.54, 0 of 7 exchanges",
   "10:28:48 item_Spiked_Shell_Gloves 1521.87 -> 1521.87 h, 465 s | 8.65 to 979.10 h: 1521.87 -> 1521.87 h, free 343.41, program 321.61, 0 of 7 exchanges",
   "10:30:17 all80      551.46 -> 551.46 h, 89 s | 143.17 to 318.01 h: 551.46 -> 551.46 h, free 145.98, program 161.99, 0 of 0 exchanges",
   "10:31:43 all99      1621.36 -> 1621.36 h, 85 s | 9.95 to 267.95 h: 1621.36 -> 1621.36 h, free 280.48, program 281.57, 0 of 0 exchanges",
-  "10:32:12 mine99m    465.98 -> 465.98 h, 28 s | 223.21 to 430.13 h: 465.98 -> 465.98 h, free 209.07, program 209.07, 0 of 0 exchanges"
+  "10:32:12 mine99m    465.98 -> 465.98 h, 28 s | 223.21 to 430.13 h: 465.98 -> 465.98 h, free 209.07, program 209.07, 0 of 0 exchanges",
+  "10:37:07 all90      919.85 -> 919.81 h, 294 s | 44.83 to 310.15 h: 919.85 -> 919.85 h, free 214.28, program 213.37, 0 of 7 exchanges",
+  "10:39:24 all99      1621.19 -> 1621.19 h, 137 s | 228.94 to 627.50 h: 1621.19 -> 1621.19 h, free 357.85, program 356.98, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:30:39 range70    31.668 -> 31.615 h 168 blocks 117 near 31.6",
-  "10:31:34 range80    55.253 -> 55.253 h 178 blocks 97",
-  "10:32:58 all70      268.839 -> 268.832 h 486 blocks 288 | stretch 0.01/235 invest 0.00/78 omit 0.00/75 unload 0.00/106 kitchen 0.00/19 later 0.00/29 forgo 0.00/8 looks 0.00/171 guards 0.00/4 trim 0.00/10 coins 0.00/53 ho"
+  "10:38:09 all99m     6354.990 -> 6354.418 h 2672 blocks 4 | rungs 11.37/152 ladder 0.03/80 stretch 0.02/84 unload 0.01/75 hoist 0.01/89 invest 0.00/94 rotate 0.00/76 coins 0.00/76 looks 0.00/79 later 0.00/7",
+  "10:38:46 mine40     1.650 -> 1.650 h 10 blocks 5967 near 1.7",
+  "10:39:12 mine50     3.244 -> 3.244 h 13 blocks 1781"
  ]
 }
