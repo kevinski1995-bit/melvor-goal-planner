@@ -1,22 +1,22 @@
 {
- "time": "2026-12-23T22:35",
+ "time": "2026-12-24T02:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 7,
+ "load": 5.8,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "22:26:26 all99      1625.48 -> 1619.78 h, 167 s | 319.62 to 559.13 h: 1625.48 -> 1625.48 h, free 208.19, program 207.96, 0 of 0 exchanges",
-  "22:26:43 smith99    213.75 -> 213.75 h, 16 s | 39.96 to 99.96 h: 213.75 -> 213.75 h, free 93.65, program 93.65, 0 of 0 exchanges",
-  "22:29:09 all70      275.55 -> 275.55 h, 146 s | 20.39 to 98.61 h: 275.55 -> 275.55 h, free 70.67, program 70.13, 0 of 7 exchanges",
   "22:32:19 all90      945.89 -> 945.89 h, 189 s | 220.07 to 391.70 h: 945.89 -> 945.89 h, free 141.54, program 141.22, 0 of 0 exchanges",
   "22:32:22 thiev99    228.30 -> 228.30 h, 2 s | 76.60 to 136.60 h: 228.30 -> 228.30 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "22:34:30 all60      142.27 -> 142.27 h, 128 s | 22.45 to 82.45 h: 142.27 -> 142.27 h, free 53.53, program 53.19, 0 of 7 exchanges"
+  "22:34:30 all60      142.27 -> 142.27 h, 128 s | 22.45 to 82.45 h: 142.27 -> 142.27 h, free 53.53, program 53.19, 0 of 7 exchanges",
+  "02:47:02 all90      946.94 -> 946.94 h, 215 s | 18.65 to 165.57 h: 946.94 -> 946.94 h, free 191.86, program 190.47, 0 of 7 exchanges",
+  "02:47:15 wc99m      283.21 -> 283.21 h, 12 s | 29.04 to 93.24 h: 283.21 -> 283.21 h, free 65.48, program 65.48, 0 of 0 exchanges",
+  "02:47:48 all80      555.04 -> 555.04 h, 33 s | 0.00 to 152.66 h: 555.04 -> 555.04 h, free 146.21, program 145.96, 0 of 0 exchanges"
  ],
  "plans": [
-  "22:34:19 craft40    2.033 -> 2.033 h 16 blocks 908",
-  "22:34:21 fletch90   95.372 -> 95.372 h 75 blocks 2050 near 106.5 | anneal 0.00/60 invest 0.00/61 kitchen 0.00/1 later 0.00/3 hoist 0.00/4 looks 0.00/0 guards 0.00/3 forgo 0.00/2 coins 0.00/0 trim 0.00/0",
-  "22:34:49 craft50    4.498 -> 4.498 h 17 blocks 657"
+  "02:47:12 fletch90   95.046 -> 95.046 h 62 blocks 1311 | guards 0.00/3 coins 0.00/0 invest 0.00/45 hoist 0.00/3 anneal 0.00/81 forgo 0.00/1 kitchen 0.00/0 later 0.00/2 looks 0.00/0 trim 0.00/0 unload 0.00/0",
+  "02:47:54 craft80    28.277 -> 28.277 h 37 blocks 1436 near 34.6",
+  "02:48:22 craft90    55.065 -> 55.065 h 42 blocks 222"
  ]
 }
