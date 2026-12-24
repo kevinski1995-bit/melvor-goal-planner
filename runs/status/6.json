@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:13",
+ "time": "2026-12-24T04:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 6.9,
+ "load": 5.2,
+ "free": 8.7,
  "lp": true,
  "trade": [
-  "03:52:12 all99      1654.89 -> 1654.86 h, 439 s | 0.00 to 905.89 h: 1654.89 -> 1654.89 h, free 823.61, program 815.41, 0 of 7 exchanges",
-  "03:52:21 item_Ancient_Platelegs_T_G 414.75 -> 414.75 h, 8 s | 71.48 to 173.29 h: 414.75 -> 414.75 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "03:54:10 all99      1654.86 -> 1652.91 h, 109 s | 80.90 to 477.66 h: 1654.86 -> 1654.86 h, free 392.02, program 391.86, 0 of 0 exchanges",
   "03:59:46 all99m_over 6037.50 -> 6037.21 h, 336 s | 4507.16 to 5268.99 h: 6037.21 -> 6037.21 h, free 692.56, program 651.00, 0 of 7 exchanges",
   "04:07:24 item_Gods_Enhancement_3_Augmented 1542.41 -> 984.28 h, 457 s | 69.32 to 817.90 h: 1542.41 -> 1542.26 h, free 332.66, program 320.63, 1 of 8 exchanges",
-  "04:11:10 all90      932.11 -> 932.11 h, 177 s | 297.59 to 591.07 h: 932.11 -> 932.11 h, free 258.48, program 258.64, 0 of 0 exchanges"
+  "04:11:10 all90      932.11 -> 932.11 h, 177 s | 297.59 to 591.07 h: 932.11 -> 932.11 h, free 258.48, program 258.64, 0 of 0 exchanges",
+  "04:15:02 all99      1651.08 -> 1649.38 h, 232 s | 94.07 to 551.13 h: 1651.08 -> 1651.08 h, free 422.52, program 420.33, 0 of 7 exchanges",
+  "04:16:24 item_Ancient_Platelegs_T_G 414.75 -> 414.75 h, 82 s | 0.00 to 191.98 h: 414.75 -> 414.75 h, free 24.28, program 23.76, 0 of 7 exchanges",
+  "04:18:01 all99      1649.38 -> 1649.38 h, 96 s | 20.71 to 459.40 h: 1649.38 -> 1649.38 h, free 440.85, program 440.36, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:11:52 slay99     442.248 -> 442.248 h 215 blocks 13 | coins 0.00/1 invest 0.00/22 stretch 0.00/24 later 0.00/8 trim 0.00/2 looks 0.00/3 unload 0.00/12 kitchen 0.00/18 guards 0.00/0 forgo 0.00/9 hoist 0.00/20 omit 0.00",
-  "04:12:09 dung_Chicken_Coop 0.446 -> 0.446 h 22 blocks 705",
-  "04:12:35 dung_Undead_Graveyard 0.947 -> 0.947 h 31 blocks 547"
+  "04:15:13 dung_Volcanic_Cave 19.421 -> 19.415 h 115 blocks 90",
+  "04:15:45 dung_Bandit_Base 2.848 -> 2.846 h 38 blocks 154",
+  "04:16:07 dung_Hall_of_Wizards 4.435 -> 4.435 h 85 blocks 273"
  ]
 }
