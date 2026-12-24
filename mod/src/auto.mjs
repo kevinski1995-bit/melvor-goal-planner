@@ -5,7 +5,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const bank = () => game.bank, pl = () => game.combat.player, qty = (i) => (i ? bank().getQty(i) : 0), on = () => S.auto && !!S.plan
   /* a fight that the mod has started stays protected until it is over, also after a pause or when the plan is taken away in the middle of it */
   let ours = false; const safely = () => { if (on()) return true; if (ours && game.activeAction !== game.combat && game.activeAction !== game.thieving) ours = false; return ours }
-  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, want = null, cleared = -1, pile = 0, full = 0
+  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, want = null, cause = null, cleared = -1, pile = 0, full = 0
   const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
   const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; settings(null); changed() }
   /* settings of the game that a block counts on: go on with a full bank (what the plan still needs has its slot, unless the plan was made as if there were enough), combination runes, perfect food, thieving that goes on after a stun. S.prefs keeps what the player had, for the end */
@@ -161,7 +161,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     for (const i of l) {
       let at = p.equipment.getSlotOfItem(i); if (at && at.id === PASSIVE) at = p.unequipItem(set, at) ? undefined : at
       if (at) { used.add(at.id); if (max && at.allowQuantity && qty(i) > 0) p.equipItem(i, set, at, qty(i)); continue }
-      if (qty(i) < 1) { ok = false; continue } const slot = i.validSlots.find((s) => !used.has(s.id)) || i.validSlots[0]; if (p.equipItem(i, set, slot, slot.allowQuantity ? qty(i) : 1)) used.add(slot.id); else ok = false
+      if (qty(i) < 1) { ok = false; cause = { why: 'y_gear', i: i.id }; continue } const slot = i.validSlots.find((s) => !used.has(s.id)) || i.validSlots[0]; if (p.equipItem(i, set, slot, slot.allowQuantity ? qty(i) : 1)) used.add(slot.id); else { ok = false; cause = { why: 'y_gear', i: i.id } }
     } return ok
   }
   /* familiars and consumables that the block does not count on go back to the bank, they would be used up */
@@ -315,12 +315,13 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   ctx.patch(SlayerTask, 'setTask').after(() => { try { const b = on() && S.plan && S.plan.blocks[S.plan.ptr]; if (b && (b.task || b.tasks && !loadingOfflineProgress) && game.activeAction === game.combat && G.activity(b).state === 'match') b.task ? roll(b) : hunt(b) } catch (e) { console.warn('[Goal Planner]', e) } })
   /* a monster without an area comes only as a Slayer task: new tasks until it is the one */
   function rare(b) { const t = game.combat.slayerTask; if (!b.mon || game.monsterAreas.has(game.monsters.getObjectByID(b.mon)) || t.active && t.monster && t.monster.id === b.mon) return false; return { task: G.category('Normal') } }
+  const fits = (x) => { const s = game.attackStyles.getObjectByID(x.style); return !s || pl().attackType === (s.attackType.id || s.attackType) }
   function fight(b) {
-    { const z = rare(b), t = game.combat.slayerTask; if (z) { if (t.taskTimer.isActive) return null; if (!z.task || !t.getRollCosts(z.task).checkIfOwned()) return false; t.selectTask(z.task, true, false, true); return null } }
+    { const z = rare(b), t = game.combat.slayerTask; if (z) { if (t.taskTimer.isActive) return null; if (!z.task || !t.getRollCosts(z.task).checkIfOwned()) { cause = { why: 'y_coins' }; return false } t.selectTask(z.task, true, false, true); return null } }
     if (b.tasks) { S.minFood = 0; const ok = hunt(b); if (ok && G.activity(b).state !== 'match') { wait = Date.now() + 1200; return null } return ok }
     if (b.dungeon && !b.parts && !free1(b) && free() && !provisions(b)) { S.minFood = perRun(b) * 0.95; S.minCh = b.ch; wait = Date.now() + 3000; if (Date.now() - dry > 20000) { dry = Date.now(); recalc() } return null }      // the new plan does not count kinds of which there is too little
     const c = game.combat, x = b.parts ? b.parts[0] : b, p = pl(); if (b.task) roll(b)
-    if (!free()) return false; if (!dress(x)) return false
+    if (!free()) { cause = { why: 'y_full' }; return false } if (!dress(x) && (fails < 5 || !fits(x))) return false      // a piece that is missing holds the fight up only for a moment: it goes on without, and is left before a hit that could kill
     if (p.hitpoints < p.stats.maxHitpoints * 0.5 && !(p.food.currentSlot.quantity > 0)) { wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return null }      // the new plan makes food if that is faster than waiting
     mon = null; S.minFood = 0; if (b.dungeon && G.stronghold(b.dungeon)) c.selectStronghold(G.stronghold(b.dungeon), G.tier(b.dungeon)); else if (b.dungeon) c.selectDungeon(G.dungeon(b.dungeon)); else { const m = game.monsters.getObjectByID(b.mon); if (!m) return false; c.selectMonster(m, game.getMonsterArea(m)) } return true
   }
@@ -469,13 +470,14 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* ---- once a second */
   function tick() {
     if (!on() || loadingOfflineProgress || game.isGolbinRaid || Date.now() < wait) return; const p = S.plan, b = p.blocks[p.ptr]; if (!b) { if (p.masteries) for (const s in p.masteries) pool({ skill: s }); if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return }      // all that is left is paid from the mastery pool
+    if (barred(b)) { const i = around(p); if (i < 0) { S.note = 'a_retry'; if (Date.now() - dry > 120000) { dry = Date.now(); recalc() } return } p.ptr = i; p.base = null; changed(); return } if (S.skip && !barred(S.skip.b)) S.skip = null
     if (!settled(b, p)) return
     if (S.state === 'work' && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
     if (p.rough && S.state === 'work' && Date.now() - S.began < 300000) { S.note = 'a_sort'; return }      // what the plan starts with is about to change
     const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0; want = null; settings(b) } S.note = ''
     if (Date.now() - slow > 10000) { slow = Date.now(); if (b.money) for (const [i, q] of spare()) sell(i, q); if (!room()) { S.note = 'a_full'; if (Date.now() - full > 600000) { full = Date.now(); recalc(); return } } open() }      // a full bank: the plan gets the chance to buy slots for what it needs
     if (b.dungeon) { const n = G.clears(b.dungeon); if (n !== cleared) { cleared = n; fled = 0; wentOut = 0 } }
-    if (fled > 2) { fled = 0; if (wentOut++) return pause('a_danger'); recalc(); return }
+    if (fled > 2) { fled = 0; if (wentOut++) { wentOut = 0; return detour(b, { why: 'y_danger' }) } recalc(); return }
     if (earn) { if (bridge()) return; earn = 0 }
     if (want) { if (bring()) return; want = null }
     if (lost(b) && !room()) { const p = purchase(G.SLOT); earn = p ? gpOf(p, 1) : 0; if (earn && bridge()) { S.note = 'a_slot'; return } earn = 0; if (free()) S.note = 'a_full'; return }      // a slot is earned first
@@ -486,9 +488,19 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }
     const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else { earn = short(b); want = earn ? null : lacking(b); if (want && bring()) return; failed(b) }
   }
-  function failed(b) { fails++; if (fails === 4 || fails === 12) recalc(); if (fails > 20) { const m = b.k === 'do' && lacking(b); pause(m ? 'a_lack' : 'a_stuck', m ? { b, item: m.item.id, n: m.n } : { b }) } }
+  function failed(b) { fails++; if (fails === 4 || fails === 12) recalc(); if (fails > 20) { const m = b.k === 'do' && lacking(b); detour(b, m ? { why: 'y_lack', i: m.item.id, n: m.n } : cause || { why: 'y_other' }) } }
+  /* a step that cannot be done is put off for ten minutes, and the first later one that can be done goes ahead: it never stands still for want of the player. S.skip: which one, and why */
+  const off = new Map(), barred = (b) => (off.get(mark(b)) || 0) > Date.now()
+  function detour(b, x) { off.set(mark(b), Date.now() + 600000); S.skip = { ...x, b }; fails = 0; fled = 0; earn = 0; want = null; cause = null; dry = 0; changed() }
+  function can(b) {
+    if (b.k !== 'do' || barred(b) || b.dungeon === G.EVENT) return false; if (G.activity(b).state === 'match') return true
+    if ((b.needs || []).some(([id, q]) => q >= 1 && !(b.easy && [b.pot, ...stacks(b)].includes(id)) && !(b.mats || []).some((m) => m[0] === id) && G.item(id) && qty(G.item(id)) < Math.max(1, Math.min(q, q / Math.max(1, b.n))))) return false
+    if (b.kind === 'combat') return !b.dungeon && !b.tasks && (b.gear || []).every((id) => { const i = G.item(id); return i && (qty(i) > 0 || pl().equipment.checkForItem(i)) }) && game.checkRequirements(game.getMonsterArea(game.monsters.getObjectByID(b.mon))?.entryRequirements || [])
+    if (b.kind === 'course') return true; const a = G.action(b.skill, b.act.split('&')[0], b.kind), s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill); return !!a && a.level <= s.level && !lacking(b)
+  }
+  function around(p) { const l = p.blocks.map((b, i) => [b, i]).slice(p.ptr + 1).filter((z) => can(z[0])), z = l.find((z) => G.activity(z[0]).state === 'match') || l.find((z) => z[0].kind !== 'combat') || l[0]; return z ? z[1] : -1 }
   return {
-    tick() { try { tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) pause('a_error', { e: String(e.message || e) }) } },
-    set(v) { took = ''; began = 0; ran = null; okay.clear(); if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
+    tick() { try { tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
+    set(v) { off.clear(); S.skip = null; took = ''; began = 0; ran = null; okay.clear(); if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
   }
 }

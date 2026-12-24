@@ -1,0 +1,13 @@
+'use strict'
+/* node mod/test/stuck.js: a fight that the game does not start is put off, another step of the plan goes ahead, and the mod never pauses by itself; a missing piece of gear does not keep a fight from starting. Demo, fresh character */
+const { open, start } = require('./game.js'), { loadMod, S, wait, ok, zip, result } = require('./live.js')
+;(async () => {
+  const { browser, page, errors } = await open(); await loadMod(page, process.env.ZIP || zip); await start(page); await wait(page, 'S => S.state === "idle"')
+  await page.evaluate(() => { game.bank.addItem(game.items.getObjectByID('melvorD:Shrimp'), 500, true, true, true); for (const s of ['Hitpoints', 'Attack', 'Strength', 'Defence']) game.skills.getObjectByID('melvorD:' + s).addXP(20000); window.o = CombatManager.prototype.selectMonster; CombatManager.prototype.selectMonster = function () {}
+    const g = mod.api.goalPlanner; g.state().goals.push({ t: 'item', item: 'melvorD:Raw_Beef', qty: 100 }, { t: 'level', skill: 'melvorD:Woodcutting', level: 20 }); g.act.auto(true) })
+  const show = () => S(page, 'S => JSON.stringify({ auto: S.auto, why: S.why, note: S.note, skip: S.skip && [S.skip.why, S.skip.b.act || S.skip.b.mon], b: S.plan && S.plan.blocks[S.plan.ptr] && S.plan.blocks[S.plan.ptr].act, act: game.activeAction && game.activeAction.localID, t: [...document.querySelectorAll(".gp-auto span")].map((x) => x.textContent) })')
+  await wait(page, 'S => S.skip', 200000); console.log(await show()); await wait(page, 'S => game.activeAction && game.activeAction !== game.combat', 60000).catch(() => {}); console.log(await show()); ok(await S(page, 'S => S.auto && S.skip && game.activeAction && game.activeAction !== game.combat'), 'another step goes ahead')
+  await page.evaluate(() => { CombatManager.prototype.selectMonster = window.o; const g = mod.api.goalPlanner; g.act.auto(false); g.state().goals.length = 0; g.state().goals.push({ t: 'item', item: 'melvorD:Raw_Beef', qty: 200 }); g.act.plan(); g.act.auto(true); window.iv = setInterval(() => { const p = g.state().plan; if (p) for (const b of p.blocks) if (b.kind === 'combat') { b.gear = [...new Set([...b.gear, 'melvorD:Mirror_Shield'])]; b.late = [] } }, 50) })
+  await wait(page, 'S => game.activeAction === game.combat && game.combat.fightInProgress', 150000).catch(() => {}); console.log(await show()); ok(await S(page, 'S => S.auto && game.activeAction === game.combat'), 'the fight starts without the missing piece')
+  ok(!errors.length, 'no errors ' + errors.join(' | ')); await browser.close(); process.exit(result() ? 1 : 0)
+})().catch((e) => { console.log(e); process.exit(1) })
