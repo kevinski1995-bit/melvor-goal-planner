@@ -14,7 +14,7 @@ const PRICES = ['tab', 'ci', 'cm', 'mat', 'cg', 'cf', 'cb', 'src_', 'mway', 'fil
 class Planner extends Core {
   constructor(T, goal, seed = 1, root = null) {
     super(T, goal); this.under = !!root; this.lent = new Uint8Array(this.nI); this.rng = new Rng(seed); this.start_ = root || this.root(); if (!root) this.start_.old = this.start_.items.slice(); this.start_.free ||= dbls(null, this.nI); this.start_.hold ||= this.start_.items.map((x, i) => Math.max(0, x - this.start_.free[i])); for (const k of ['xp', 'mxp', 'pool', 'items', 'marks', 'free', 'hold']) if (!Array.isArray(this.start_[k])) this.start_[k] = dbls(this.start_[k]); this.start_.bt ||= this.standing(this.start_); this.sync(this.start_); this.start_.bank ??= Math.max(0, Math.ceil(this.filled(this.start_) - 1e-6) - this.slots({ ...this.start_, bank: 0 })); this.start_.log = []; this.temp = 4; this.thrift = 0.15; this.asked_ = new WeakSet(); this.slims = true; this.beat = Infinity; this.cushion = 10; this.block = BLOCK_S; this.t0 = 0      // t0: what a part of a plan starts at, only for the length of the steps
-    T.acts.forEach((a, n) => { a.idx = n }); this.keys = Object.keys(T.tiers); this.src_ = null; this.live_ = new Map(); this.gearC = new Map(); this.garb = 0; this.due = 0; this.upto = Infinity; this.estimate()
+    T.acts.forEach((a, n) => { a.idx = n }); this.keys = Object.keys(T.tiers); this.src_ = null; this.live_ = new Map(); this.gearC = new Map(); this.garb = 0; this.due = 0; this.upto = Infinity; if (!T.play) this.estimate()      // T.play: plans are only played, which needs no prices
     this.stings = T.boosts.map((b, g) => g).filter(g => T.boosts[g].kind === 'agility' && (T.boosts[g].cm || []).some(m => m[0] === 'flatSlayerAreaEffectNegation' && m[1] < 0)); this.thorns = T.boosts.map((b, g) => g).filter(g => T.boosts[g].kind === 'agility' && (T.boosts[g].cm || []).some(m => m[1] < 0 && /^(damageDealtToAllMonsters|flatMaxHitpoints|flatResistance|flatSlayerAreaEffectNegation|.*AccuracyRating)$/.test(m[0])))      // obstacles that can make a fight impossible
     this.boostsOf = new Map(); this.agiB = T.boosts.map((b, g) => g).filter(g => T.boosts[g].kind === 'agility' || T.boosts[g].general); this.tries = 0; this.stat_ = {}
     this.usesOf = new Map(); this.food = new Set(T.food.map(f => f[0])); this.stamp = new Float64Array(this.nI); this.usl = []; this.usedAt_ = new Int32Array(this.nI)
@@ -541,7 +541,11 @@ class Planner extends Core {
   }
   plan(genes = []) { return { genes: genes.slice(), snap: [[0, this.start_]], logs: [], n: [], uses: [], T: Infinity } }
   clone(p) { const from = p.snap.length > p.genes.length ? p : p.from; if (from === p) p.from = null; return { genes: p.genes.slice(), snap: p.snap.slice(), logs: p.logs.slice(), n: p.n.slice(), uses: p.uses.slice(), T: p.T, from } }      // from: the plan it is changed from, see makeup
-  score(p) { return p.T + this.block * p.genes.length }
+  score(p) { return p.T + this.fuss(p) }
+  fuss(p) { return this.T.step && this.block === BLOCK_S ? this.T.step * this.turns(p) : this.block * p.genes.length }
+  /* how often the player (or the mod) changes over: every block with another action or variant than the one before it, together with the purchases right before it. T.step: seconds that each change costs in the game (the mod waits that long before it
+     takes up a new step); without it a block counts BLOCK_S, only so that the shorter list wins */
+  turns(p) { let n = 0, was = null; for (const x of p.genes) if (x.k !== 'do') was = null; else { if (!was || was.a !== x.a || was.c !== x.c) n++; was = x } return was ? n : n + 1 }
   // ---- estimates (only to choose sources)
   unit(i) { return this.ci ? this.ci[i] : 1 }
   pick(l) { let m = Infinity; for (const z of l) if (z[0] < m) m = z[0]; m = Math.max(m, 1e-9); let s = 0; const w = l.map(z => { const x = (m / Math.max(z[0], m)) ** this.temp; s += x; return x }); let r = this.rng.next() * s; for (let n = 0; n < l.length; n++) { r -= w[n]; if (r <= 0) return l[n] } return l[l.length - 1] }
@@ -619,9 +623,9 @@ class Planner extends Core {
     const coin = t === 'item' && (w === T.coins || T.slay.some(z => z.done === w)), kind = t !== 'item' ? '' : T.killw?.[w] !== undefined ? 'w' + T.killw[w] : w === T.pp ? 'neck' : T.signet && w === T.signet[2] ? 'half' : '', ps = t === 'item' && this.byItem.get(w) === undefined ? this.cs.find(k => T.petOf[k].some(z => z.i === w)) : undefined, put = a => { let n = 0; for (const [r, c, rq, v, f] of this.fightsOf(S, a, coin && a.tasks !== undefined ? 'coins' : kind)) {
       const y = t === 'gp' ? f : t === 'item' ? this.item(r, w) : t === 'marks' ? this.mark(r, w) : this.xpr(a, r, w); if (y > 0) { l.push([a, c / y, rq, v]); n = 1 }
     } return n }
-    const L = (t === 'gp' ? this.fights_ : t === 'item' ? ps === undefined ? this.byItem.get(w) : this.byXp.get(ps) : t === 'xp' ? this.byXp.get(w) : t === 'marks' ? [...new Set(T.fam[w].skills.flatMap(s => this.byXp.get(s) || []))] : null) || []; if (coin || L.length < 24) { for (const a of L) put(a); return l }
-    // of the many fights for experience or money only the best of every style by a quick estimate are worked out
-    const by = new Map(), one = t === 'item' || t === 'gp' || t === 'xp' && (w === this.HP || w === this.SLAY || w === this.PRAY), few = one ? 1.5 * FEW : FEW; for (const a of L) { const v = this.quick(S, a, t === 'gp', t === 'item' && ps === undefined ? w : -1); const k = one ? 0 : a.style; if (v > 0) { if (!by.has(k)) by.set(k, []); by.get(k).push([v, a]) } } for (const z of by.values()) { z.sort((x, y) => y[0] - x[0]); let n = 0; for (const [, a] of z) if ((n += put(a)) >= few) break } return l
+    const L = (t === 'gp' ? this.fights_ : t === 'item' ? ps === undefined ? this.byItem.get(w) : this.byXp.get(ps) : t === 'xp' ? this.byXp.get(w) : t === 'marks' ? [...new Set(T.fam[w].skills.flatMap(s => this.byXp.get(s) || []))] : null) || []; if (L.length < 24) { for (const a of L) put(a); return l }
+    // of the many fights for experience, money or slayer coins (hitpoints of the enemies) only the best of every style by a quick estimate are worked out
+    const by = new Map(), one = t === 'item' || t === 'gp' || t === 'xp' && (w === this.HP || w === this.SLAY || w === this.PRAY), few = coin ? 0.75 * FEW : one ? 1.5 * FEW : FEW; for (const a of L) { const v = this.quick(S, a, t === 'gp', t === 'item' && ps === undefined && !coin ? w : -1); const k = coin ? a.tasks !== undefined ? 1 : 0 : one ? 0 : a.style; if (v > 0) { if (!by.has(k)) by.set(k, []); by.get(k).push([v, a]) } } for (const z of by.values()) { z.sort((x, y) => y[0] - x[0]); let n = 0; for (const [, a] of z) if ((n += put(a)) >= few) break } return l
   }
   /* hitpoints (or money) per second of a fight, from accuracy, strength and speed against its defences; less the food, runes and ammunition it costs; no familiars, prayers or special attacks of our own */
   quick(S, a, money, item = -1) {
@@ -667,24 +671,24 @@ class Planner extends Core {
   /* seconds that the fights r take to give n pieces of item i, with their food and what else they use up */
   effort(r, [i, n]) { const q = this.item(r, i); if (!(q > 0)) return 0; let w = 1 + (r.need ? r.need * Math.min(this.cf, 0.5) : 0) + r.pp * this.cb; for (const z of r.neg) w -= r.iq[z] * Math.min(this.ci[r.it[z]], this.mat[r.it[z]] ? this.mat[r.it[z]] * this.cg : BIG); return Math.min(1e9, w * n / q) }      // (0.5 s for a hitpoint: what food costs at the most by the time that such fights are won)
   /* what it takes to win a fight that is lost now: [estimated seconds, blocks to insert, action], one entry per style and level */
-  chances(st, a0, wide = false, piece = -1, want = null) {      // wide: with more levels in every combat skill, not only in those the style trains (asked for when nothing else wins). piece: has to be worn. want: [item, how many]: then what the fights for it take counts, too, and higher levels are looked at as long as that saves more than they take
+  chances(st, a0, wide = false, piece = -1, want = null) {      // this.hasty: only one style, levels and prices in big steps (a try of the search, hundreds of fights would be worked out otherwise). wide: with more levels in every combat skill, not only in those the style trains (asked for when nothing else wins). piece: has to be worn. want: [item, how many]: then what the fights for it take counts, too, and higher levels are looked at as long as that saves more than they take
     if (a0.event) return this.siege(st, a0)
     const vi = piece < 0 ? undefined : this.variant([], -1, 0, [], -1, -1, -1, -1, [piece]), type = piece < 0 ? '' : this.T.eq.find(e => e.i === piece).atype || ''
     const T = this.T, lv0 = this.levels(st).slice(), own = this.worn(st), out = [], [c, mod, mon] = a0.key.split(':'); if (this.cs.length !== lv0.length) return out; const far = a0.event ? 1 : 0, st_ = far ? { ...st, own: st.own.map((x, g) => this.thorns.includes(g) ? 0 : a0.reqs.some(q => q[0] === 4 && q[1] === g) ? 1 : x), cm: undefined, ok: 0 } : st      // an event asks for a pillar: seen as if it stood already, and only with the levels of now and 99, each look takes seconds
     const rq = a0.reqs.filter(q => !this.has(st, q)), won = q => q[0] === 2 && (T.items[q[1]].startsWith('cleared:') || !(this.unit(q[1]) < 1e16) && (this.shop.has(q[1]) ? this.shop.get(q[1])[3].some(won) : this.byItem?.has(q[1]))), top = wide || this.rng.next() < 0.03 ? Infinity : this.tall(a0), base = 4e5 * rq.filter(q => won(q) && !T.items[q[1]].startsWith('cleared:')).length + this.ulock(st, rq.map(q => won(q) ? [2, q[1], 0] : q))      // base: what the place asks for; what fights give that cannot be won yet counts little more than training
     for (const [t, s, x] of rq) { const n = t === 0 ? this.cs.indexOf(s) : -1; if (n >= 0) lv0[n] = Math.max(lv0[n], this.level(x)) }      // the levels the place itself asks for have to be there anyway, and with them more can be worn
-    for (const sid of Object.keys(T.styles)) {
+    const haste = this.hasty && !far, late = () => this.due && Date.now() > this.due; for (const sid of haste ? [this.rng.of(Object.keys(T.styles).filter(z => T.tiers[[c, mod, mon, z].join(':')] && !(type && T.styles[z].at !== type)))].filter(z => z) : Object.keys(T.styles)) {
       const l = T.tiers[[c, mod, mon, sid].join(':')]; if (!l || type && T.styles[sid].at !== type) continue; let low = BIG, worse = 0; const a = T.acts[l[0]], grow = new Set(wide ? this.cs : [a.skill, ...T.styles[sid].gain.map(z => z[0]), ...(T.styles[sid].at === 'melee' ? this.cs.filter(s => /Attack|Strength/.test(T.skills[s])) : []), this.HP, ...this.cs.filter(s => /Defence/.test(T.skills[s]))]); let hits = 0
-      for (let L = wide ? 70 : 1; L <= 99 && (hits < 3 || want && worse < 2); L += far ? 98 : L < 10 ? 9 : L < 95 ? 5 : 4) {
+      for (let L = wide ? 70 : 1; L <= 99 && (hits < 3 || want && worse < 2) && !late(); L += far ? 98 : haste ? (L < 10 ? 19 : L < 80 ? 20 : 19) : L < 10 ? 9 : L < 95 ? 5 : 4) {
         const lvA = lv0.map((x, n) => grow.has(this.cs[n]) ? Math.max(x, L) : x), can = e => e.reqs.every(([s, q]) => q <= (lvA[this.cs.indexOf(s)] ?? 1)); if (L > (wide ? 70 : 1) && lvA.every((x, n) => x === lv0[n])) continue; const high = lvA.every((x, n) => x >= 90 || !grow.has(this.cs[n]))
         const up = grow_ => { let t = 0; lvA.forEach((x, n) => { if (x > lv0[n]) t += this.train_t(st, this.cs[n], this.X(x)) }); return Math.max(0, t) }, tl = up(); if (!(tl < 1e16)) break
         const train = this.cs.flatMap((s, n) => lvA[n] > lv0[n] ? [[s, this.X(lvA[n]) + 1e-6]] : []); let any = false
-        for (const price of far ? [0, 1e15, 1e18, 1e19] : high ? [0, 1800, 36000, 3e5, 1e15, 1e16] : [0, 1800, 36000, 3e5, 1e15]) {      // with what is there, with pieces up to a price, and last with some pieces from fights that are lost now themselves
+        for (const price of far ? [0, 1e15, 1e18, 1e19] : haste ? [0, 1800, 1e5, 1e15] : high ? [0, 1800, 36000, 3e5, 1e15, 1e16] : [0, 1800, 36000, 3e5, 1e15]) {      // with what is there, with pieces up to a price, and last with some pieces from fights that are lost now themselves
           const eq = price ? T.eq.map((_, n) => n).filter(n => own.includes(n) || can(T.eq[n]) && ((this.shop.has(T.eq[n].i) ? this.recipe(st, T.eq[n].i) : this.unit(T.eq[n].i)) < Math.min(price, 1e16) && price < 1e19 || price > 1e15 && (price < 1e18 ? (wide || this.rng.next() < 0.7) && !this.shut_?.has(T.eq[n].i) && this.deep(T.eq[n].i) <= top : (price > 1e18 || (T.eq[n].mods || []).some(m => m[0] === 'flatSlayerAreaEffectNegation' && m[1] > 0)) && !T.eq[n].only && !T.event.loot.some(z => z[0] === T.eq[n].i) && (this.shop.has(T.eq[n].i) || this.byItem?.has(T.eq[n].i) || this.unit(T.eq[n].i) < 1e16)))) : own; const f = this.fight(st_, a, lvA, eq, undefined, vi === undefined ? this.finite : this.finiteOpen, vi); if (typeof f === 'string') continue
           const get = price ? (f.wear || f.worn).filter(i => st.items[i] < 1 - 1e-9) : []; get.n = get.map(i => { let q = 0; if (this.stack[i]) for (let z = 0; z < f.n; z++) if (f.it[z] === i) q += f.iq[z]; return Math.max(1, Math.ceil(-1.1 * q / f.aps)) }); const all = 1 + base + tl + get.reduce((t, i) => t + Math.min(this.shop.has(i) ? this.recipe(st, i) : this.unit(i), 4e5), 0) + (want ? this.effort(f, want) : 0); out.push([all, train, get, a]); if (!any) worse++; if (all < 0.99 * low) { low = all; worse = 0 } any = true; if (!price || far) break
         } if (any) hits++
       }
-    } return out.length || wide || far ? out : this.chances(st, a0, true, piece, want)
+    } return out.length || wide || far || haste || late() ? out : this.chances(st, a0, true, piece, want)
   }
   /* the same for an event: its rounds with every level at 99 and all that can be worn. Of these pieces the ones that are hardest to get go first, each one that is not missed, then every level comes down as far as it can, the slowest one first */
   siege(st, a) {
@@ -730,7 +734,7 @@ class Planner extends Core {
     if (this.spoil(i)) return this.lowest(i); const s = this.shop.get(i); if (!s || d > 4 || this.unit(i) < 1e15) return Infinity; let v = -1
     for (const [q] of [...s[3].filter(q => q[0] === 2).map(q => [q[1]]), ...s[4]]) if (!(this.unit(q) < 1e15)) v = Math.max(v, this.deep(q, d + 1)); return v < 0 ? Infinity : v
   }
-  hard(st, i, n = 1) { this.sources(this.live(st), 'gp', 0); return this.stronger(st, this.byItem.get(i) || [], this.T.killw?.[i], [i, n]) }     // an item from fights that cannot be won or entered yet
+  hard(st, i, n = 1) { this.sources(this.live(st), 'gp', 0); let l = this.byItem.get(i) || []; if (this.hasty) { const m = [...new Set(l.map(a => a.mon))]; if (m.length > 2) { const on = new Set([this.rng.of(m), this.rng.of(m)]); l = l.filter(a => on.has(a.mon)) } } return this.stronger(st, l, this.T.killw?.[i], [i, n]) }     // an item from fights that cannot be won or entered yet
   /* familiars that bring money in a fight, as far as they can be made now */
   money(st) {
     const f = this.T.cfam, L = this.level(st.xp[this.SUM]), ok = n => st.items[f[n].i] >= 1 || f[n].level <= L && st.marks[f[n].mark] >= 1, a = f.findIndex(z => z.id === 'GolbinThief'), b = f.findIndex(z => z.id === 'Minotaur'), o = []; if (a < 0 || b < 0 || !ok(a)) return o
@@ -753,6 +757,8 @@ class Planner extends Core {
     return out.sort((a, b) => a[0] - b[0]).slice(0, 4).map(([, l, rq]) => [l, l.join(','), rq])
   }
   src(st, t, w) { const S = this.src_, l = this.sources(this.live(st), t, w); if (t === 'item' && this.brew(st, w) >= 0) return l; return t === 'gp' ? S.gp.concat(l, this.earners(st)) : (S[t].get(w) || []).concat(l) }
+  /* the fights of the wanted kinds (ok) that give piece i, like src(): only they are worked out */
+  prey(st, i, ok) { const S = this.live(st), l = [], kind = this.T.signet && i === this.T.signet[2] ? 'half' : ''; if (!this.byItem) this.sources(S, 'gp', 0); for (const a of this.byItem.get(i) || []) if (ok(a)) for (const [r, c, rq, v] of this.fightsOf(S, a, kind)) { const y = this.item(r, i); if (y > 0) l.push([a, c / y, rq, v]) } return l }
   /* the potion that is brewed now instead of potion i: with more mastery a recipe only gives the next tier. -1: i itself, or no potion */
   brew(st, i) { const B = this.brews ||= new Map(this.T.acts.flatMap(a => a.tiers ? a.tiers.map((p, n) => [p, [a.key, n]]) : [])), z = B.get(i); if (!z) return -1; const p = this.tier(st, z[0]).out[0][0], n = B.get(p); return n && n[1] > z[1] ? p : -1 }
   /* a block that asks for a potion of a higher tier than the mastery allows: the variant with the tier that is brewed now (or without a potion), when to get the better one takes longer than it can save. -1: it is worth it */
@@ -853,8 +859,9 @@ class Planner extends Core {
     if (money) {
       const F = B.funds ||= B.snap.map(x => this.funds(x[1])), paid = new Set(g.slice(0, z.k)); let done = 0; now = this.funds(s)      // done: purchases that come earlier now
       for (let m = j; m < N; m++) { const x = B.genes[m]; if (x.k === 'do' && x.u[0] === 'gp') break; if (paid.has(x)) done += Math.max(0, F[m] - F[m + 1]); need = Math.max(need, F[j] - F[m + 1] - done) }
-    } else { const own = this.apart(g[k]), v = x => own ? Math.max(0, x.items[i] - x.hold[i]) : x.items[i], U = B.uses, w = this.now(s, i, 1e3) / 1e3; now = v(s); let left = 0      // left: what the blocks since then have used up (not what was sold, nor what was made to be sold). A block that needs hours of it is left out: it asks for itself then, and may be done in another way
-      for (let m = j; m < N; m++) { const x = B.genes[m]; if (x.k === 'do' && x.u[0] === 'have' && x.u[1] === i) break; const d = v(B.snap[m + 1][1]) - v(B.snap[m][1]); if (-d * w > 7200) continue; if (d > 0 ? x.k !== 'do' || x.u[0] !== 'gp' : !U || [...U[m]].includes(i)) left += d; if (-left > need) need = -left } }
+    } else { const own = this.apart(g[k]), v = x => own ? Math.max(0, x.items[i] - x.hold[i]) : x.items[i], U = B.uses, dear = d => d * this.unit(i) > 7200 && d * (w ??= this.now(s, i, 1e3) / 1e3) > 7200; now = v(s); let left = 0, w      // dear: the price of today is only looked for where the usual one says that it matters
+           // left: what the blocks since then have used up (not what was sold, nor what was made to be sold). A block that needs hours of it is left out: it asks for itself then, and may be done in another way
+      for (let m = j; m < N; m++) { const x = B.genes[m]; if (x.k === 'do' && x.u[0] === 'have' && x.u[1] === i) break; const d = v(B.snap[m + 1][1]) - v(B.snap[m][1]); if (d < 0 && dear(-d)) continue; if (d > 0 ? x.k !== 'do' || x.u[0] !== 'gp' : !U || [...U[m]].includes(i)) left += d; if (-left > need) need = -left } }
     z.amt = k > z.k ? z.amt + need : Math.max(z.amt, need - now)
   }
   /* how far a state is: all its experience */

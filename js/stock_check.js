@@ -3,7 +3,7 @@
    1. a block for money, and one that gathers for it, takes nothing of an item that can still be used but what such blocks have brought before
    2. what is sold was made by a block for money, or is more than anything in the game can still use
    3. the last piece of equipment with a bonus and of the rare finds stays */
-const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
+const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T); T.play = true      // (only played, nothing is searched)
 const [i, n] = (process.argv[2] || '0/1').split('/').map(Number), only = process.argv[3] ? new Set(process.argv[3].split(',')) : null; let ok = 0, bad = 0, sales = 0, blocks = 0
 for (const [z, f] of fs.readdirSync(D).filter(f => f.endsWith('.json')).sort().entries()) {
   if (z % n !== i || only && !only.has(f.slice(0, -5))) continue; const d = JSON.parse(fs.readFileSync(path.join(D, f))); if (!d.genes || !T.goals[d.goal]) continue
