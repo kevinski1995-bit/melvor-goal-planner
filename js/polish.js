@@ -19,7 +19,10 @@ for (const g of mine) {
     const fresh = process.argv[5] === 'new', secs = long ? each : each * Math.min(1.6, Math.max(0.2, d.genes.length / 100)), left = () => secs - (Date.now() - t0) / 1000; let p = null; if (fresh) { P.estimate(); p = P.race(secs / 4, 400) } else if (long) {
       P.estimate(); for (const s of seeds) { const q = P.plan(from(s)); if (P.repair(q, p ? p.T : Infinity, 0, 200)) p = q }
       if (p && L.length) { const old = p.T, [q, h] = stand(P, T, C, g, p, L.slice(0, 6).map(([t, b, k]) => [t * H, b, k]), secs * 0.35, 0, { read: h => read(file(h)) }); if (q && q.T < p.T) { p = q; log(g, (old / H).toFixed(1), 'behind', h, (q.T / H).toFixed(1)) } P.estimate() }
-    } else p = P.launch(secs * 0.25, 400, seeds.map(from))
+    } else {
+      const l = seeds.map(from); if (L.length && d.seconds > 2e5 && L[0][0] * H < 0.9 * d.seconds) { P.estimate(); const c = P.plan(from(d.genes)); if (P.repair(c, Infinity, 0, 200)) { const [q, h] = stand(P, T, C, g, c, L.slice(0, 6).map(([t, b, k]) => [t * H, b, k]), secs * 0.3, 0, { read: h => read(file(h)) }); if (q) { l.unshift(q.genes); log(g, (c.T / H).toFixed(1), 'behind', h, (q.T / H).toFixed(1)) } } }
+      p = P.launch(secs * (l.length > seeds.length ? 0.15 : 0.25), 400, l)
+    }
     if (!p) { log(g, 'no plan', P.why && P.why.kind); continue } const one = p.T; let low = p; while (left() > 0) { P.look(p); p = p.genes.length > LONG || p.T > 1.5e6 ? P.grind(p, Math.min(8, Math.max(0.3, left())), { strive: [6, (q, s) => P.strive(q, s)] }) : P.strive(p, Math.min(5, Math.max(0.2, left()))); if (p.T < low.T) low = p }
     let c = P.plan(low.genes.slice()); if (!P.repair(c, Infinity, 0, 60)) { log(g, 'does not play'); continue } c = P.strip(c); const now = read(file(g)); sum[0]++; sum[1] += now.seconds; sum[2] += Math.min(now.seconds, c.T); if (!(c.T < now.seconds - 1)) { log(g, (now.seconds / H).toFixed(2), 'stays', (c.T / H).toFixed(2)); continue }
     sum[3]++; log(g, (now.seconds / H).toFixed(2), '->', (c.T / H).toFixed(2), 'h,', c.genes.length, 'blocks, at the start', (one / H).toFixed(2), P.mill ? Object.entries(P.mill.count).filter(z => z[1][2] > 1e-3).sort((a, b) => b[1][2] - a[1][2]).map(([m, [k, s, x]]) => m + ' ' + k + 'x ' + s.toFixed(0) + 's ' + (100 * x).toFixed(1) + '%').join(', ') : ''); if (process.env.DRY) continue
