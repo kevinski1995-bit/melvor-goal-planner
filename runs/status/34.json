@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:23",
+ "time": "2026-12-24T08:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 6.6,
+ "load": 4.6,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "08:06:44 fish99m_over 433.03 -> 433.03 h, 14 s | 240.04 to 355.73 h: 433.03 -> 433.03 h, free 113.72, program 113.72, 0 of 0 exchanges",
-  "08:11:34 all90      921.82 -> 921.79 h, 289 s | 0.00 to 472.07 h: 921.82 -> 921.82 h, free 412.29, program 409.97, 0 of 7 exchanges",
   "08:13:35 all99      1630.32 -> 1630.15 h, 121 s | 23.86 to 407.72 h: 1630.32 -> 1630.32 h, free 341.84, program 340.87, 0 of 0 exchanges",
   "08:13:57 mine99m_over 456.16 -> 456.16 h, 21 s | 123.78 to 348.11 h: 456.16 -> 456.16 h, free 249.01, program 248.48, 0 of 0 exchanges",
   "08:21:34 all99      1630.15 -> 1629.53 h, 457 s | 576.06 to 958.01 h: 1630.15 -> 1630.15 h, free 342.04, program 340.67, 0 of 7 exchanges",
-  "08:22:55 all90      921.72 -> 921.72 h, 80 s | 13.93 to 259.01 h: 921.72 -> 921.72 h, free 213.29, program 212.85, 0 of 0 exchanges"
+  "08:22:55 all90      921.72 -> 921.72 h, 80 s | 13.93 to 259.01 h: 921.72 -> 921.72 h, free 213.29, program 212.85, 0 of 0 exchanges",
+  "08:23:41 dung_Infernal_Stronghold 115.69 -> 115.69 h, 45 s | 14.33 to 74.33 h: 115.69 -> 115.69 h, free 5.77, program 5.77, 0 of 0 exchanges",
+  "08:26:00 all80      551.55 -> 551.55 h, 139 s | 433.45 to 526.59 h: 551.55 -> 551.55 h, free 54.35, program 54.35, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:19:16 range60    17.851 -> 17.849 h 122 blocks 359 near 22.7",
-  "08:20:27 range70    32.345 -> 31.693 h 167 blocks 47 range80 31.7",
-  "08:21:38 range80    55.253 -> 55.253 h 180 blocks 73"
+  "08:26:18 mine30     0.912 -> 0.912 h 7 blocks 5860 near 0.9",
+  "08:26:44 mine40     1.652 -> 1.652 h 9 blocks 2926",
+  "08:27:27 mine50     3.244 -> 3.244 h 13 blocks 3724 pray30@0.0 3.2"
  ]
 }
