@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:18",
+ "time": "2026-12-24T01:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.1,
+ "load": 6.4,
+ "free": 7.4,
  "lp": true,
  "trade": [
-  "00:58:51 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
-  "01:06:09 all99      1722.07 -> 1708.02 h, 438 s | 93.69 to 1146.01 h: 1722.07 -> 1722.07 h, free 906.30, program 860.31, 0 of 7 exchanges",
-  "01:06:19 agi90      125.50 -> 125.50 h, 10 s | 18.33 to 78.33 h: 125.50 -> 125.50 h, free 1.02, program 1.02, 0 of 0 exchanges",
-  "01:06:20 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:12:47 all99      1707.76 -> 1704.31 h, 386 s | 581.58 to 958.99 h: 1705.31 -> 1705.31 h, free 362.29, program 360.14, 0 of 7 exchanges",
-  "01:12:48 cook99     182.90 -> 182.90 h, 1 s | stored under other rules"
+  "01:12:48 cook99     182.90 -> 182.90 h, 1 s | stored under other rules",
+  "01:20:27 all99      1704.31 -> 1701.06 h, 458 s | 644.57 to 1446.72 h: 1704.31 -> 1704.31 h, free 537.24, program 491.45, 0 of 2 exchanges",
+  "01:23:08 all80      571.65 -> 570.49 h, 160 s | 7.21 to 267.02 h: 571.65 -> 571.65 h, free 243.30, program 241.56, 0 of 7 exchanges",
+  "01:23:09 def99      220.07 -> 220.07 h, 1 s | stored under other rules",
+  "01:23:10 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:16:10 wc10       - -> 0.092 h 3 blocks 65101 adopt 0.1 wc70 0.1",
-  "01:16:36 wc30       - -> 0.838 h 9 blocks 9256 adopt 0.9",
-  "01:17:22 wc50       - -> 4.839 h 13 blocks 7045 adopt 4.8 near 4.9"
+  "01:20:16 wc60       - -> 11.344 h 17 blocks 5750 adopt 11.3 craft10@0.1 11.3",
+  "01:20:48 wc70       - -> 21.059 h 38 blocks 1664 adopt 21.1",
+  "01:21:37 wc80       - -> 39.630 h 50 blocks 2903 adopt 39.7 near 40.1"
  ]
 }
