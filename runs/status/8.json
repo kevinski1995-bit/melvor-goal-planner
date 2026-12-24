@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:00",
+ "time": "2026-12-24T01:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 6.6,
+ "load": 4.9,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "00:57:37 all99      1722.07 -> 1722.07 h, 113 s | 234.42 to 580.74 h: 1722.07 -> 1722.07 h, free 276.14, program 275.87, 0 of 0 exchanges",
-  "00:57:38 fish99m_over 434.23 -> 434.23 h, 1 s | stored under other rules",
-  "00:59:55 all99      1722.07 -> 1722.07 h, 137 s | 205.04 to 566.76 h: 1722.07 -> 1722.07 h, free 342.34, program 342.08, 0 of 0 exchanges",
   "00:59:57 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "00:59:59 hp99       387.29 -> 387.29 h, 1 s | stored under other rules",
-  "01:00:00 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
+  "01:00:00 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
+  "01:02:54 all99      1722.07 -> 1719.50 h, 173 s | 213.87 to 556.05 h: 1722.07 -> 1722.07 h, free 330.47, program 330.21, 0 of 0 exchanges",
+  "01:02:56 range99    239.91 -> 239.91 h, 1 s | stored under other rules",
+  "01:02:57 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:54:24 smith99m   - -> 800.961 h 688 blocks 102 adopt 802.0 | rungs 0.42/16 forgo 0.30/5 hoist 0.15/9 stretch 0.14/21 spread 0.04/15 rotate 0.00/0 looks 0.00/15 coins 0.00/1 kitchen 0.00/0 later 0.00/15 guards 0.00/1 i",
-  "00:57:35 fire99m    - -> 826.124 h 136 blocks 668 adopt 826.4 wc10@0.0 826.2 | trim 0.02/0 looks 0.01/2 later 0.00/13 shift 0.00/31 coins 0.00/1 hoist 0.00/14 rungs 0.00/15 invest 0.00/15 guards 0.00/1 spread 0.00/21 str",
-  "00:58:08 fletch99m  - -> 998.483 h 195 blocks 233 adopt 1004.7 | hoist 3.07/12 trim 0.56/2 forgo 0.44/3 later 0.34/15 stretch 0.25/21 invest 0.07/15 shift 0.00/16 looks 0.00/10 rungs 0.00/15 rotate 0.00/0 spread 0.00/29 "
+  " 5: 0x467f845  [/opt/node22/bin/node]",
+  " 6: 0x42cbf07  [/opt/node22/bin/node]",
+  "01:03:38 worker died all99m null"
  ]
 }
