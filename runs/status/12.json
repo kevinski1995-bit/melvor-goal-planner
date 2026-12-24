@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:43",
+ "time": "2026-12-24T10:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.1,
- "free": 3.9,
+ "free": 7.4,
  "lp": true,
  "trade": [
-  "10:32:58 all99      1621.59 -> 1621.59 h, 102 s | 49.19 to 452.40 h: 1621.59 -> 1621.59 h, free 406.31, program 406.65, 0 of 0 exchanges",
   "10:35:49 all90      919.85 -> 919.81 h, 170 s | 11.09 to 150.48 h: 919.85 -> 919.85 h, free 112.78, program 112.00, 0 of 7 exchanges",
   "10:37:37 dung_Earth_God_Dungeon 152.46 -> 149.31 h, 108 s | 62.90 to 122.90 h: 149.31 -> 149.31 h, free 39.21, program 38.73, 0 of 7 exchanges",
   "10:38:57 all80      551.46 -> 551.45 h, 79 s | 140.37 to 220.02 h: 551.46 -> 551.46 h, free 77.27, program 77.24, 0 of 0 exchanges",
   "10:40:21 all99      1620.22 -> 1620.22 h, 84 s | 66.34 to 270.07 h: 1620.22 -> 1620.22 h, free 227.68, program 227.61, 0 of 0 exchanges",
-  "10:42:09 item_Desecrated_Bones 1226.22 -> 1226.22 h, 107 s | 369.61 to 642.06 h: 1226.22 -> 1226.22 h, free 62.23, program 62.10, 0 of 0 exchanges"
+  "10:42:09 item_Desecrated_Bones 1226.22 -> 1226.22 h, 107 s | 369.61 to 642.06 h: 1226.22 -> 1226.22 h, free 62.23, program 62.10, 0 of 0 exchanges",
+  "10:48:15 all90      919.79 -> 919.79 h, 365 s | 79.72 to 580.24 h: 919.79 -> 919.79 h, free 425.22, program 424.30, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:39:41 all99m     6354.527 -> 6353.902 h 2674 blocks 13 | ladder 21.26/75 coins 1.57/76 stretch 0.27/81 trim 0.17/78 guards 0.00/87 shift 0.00/82 kitchen 0.00/90 unload 0.00/75 rotate 0.00/76 spread 0.00/75 omit 0.00/1",
-  "10:40:55 range80    55.253 -> 55.225 h 177 blocks 82 mine30@0.9 55.7",
-  "10:43:06 all60      141.153 -> 141.153 h 401 blocks 301 | stretch 0.00/159 unload 0.00/55 later 0.00/40 kitchen 0.00/22 coins 0.00/74 trim 0.00/3 guards 0.00/7 invest 0.00/231 hoist 0.00/20 forgo 0.00/10 looks 0.00/36 om"
+  "10:45:04 mine40     1.650 -> 1.650 h 10 blocks 4969 near 1.7",
+  "10:45:30 mine50     3.244 -> 3.244 h 13 blocks 2219",
+  "10:46:11 mine60     5.161 -> 5.153 h 17 blocks 3484 item_Burning_Madness_Gloves@0.0 5.2"
  ]
 }
