@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:07",
+ "time": "2026-12-24T05:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 5.5,
+ "load": 5.3,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "04:43:32 item_Dragon_Enhancement_Superior 1725.53 -> 1725.53 h, 42 s | 539.91 to 1075.84 h: 1725.53 -> 1725.53 h, free 529.96, program 529.10, 0 of 0 exchanges",
   "04:46:41 all80      552.69 -> 552.69 h, 189 s | 30.65 to 279.62 h: 552.69 -> 552.69 h, free 221.77, program 220.51, 0 of 7 exchanges",
   "04:54:08 all99      1646.03 -> 1645.77 h, 447 s | 543.11 to 955.78 h: 1646.03 -> 1646.03 h, free 343.36, program 337.91, 0 of 7 exchanges",
   "04:57:10 item_Relentless_Fury_Gloves 1848.98 -> 1848.98 h, 181 s | program 20.97 h 312774 columns FAIL 1 TypeError: U[k] is not iterable",
   "04:58:19 all90      927.72 -> 927.56 h, 68 s | 96.18 to 301.90 h: 927.70 -> 927.70 h, free 146.73, program 147.74, 0 of 0 exchanges",
-  "05:04:27 all99      1645.64 -> 1645.37 h, 367 s | 431.97 to 755.37 h: 1645.64 -> 1645.64 h, free 272.09, program 269.25, 0 of 7 exchanges"
+  "05:04:27 all99      1645.64 -> 1645.37 h, 367 s | 431.97 to 755.37 h: 1645.64 -> 1645.64 h, free 272.09, program 269.25, 0 of 7 exchanges",
+  "05:08:31 item_Spiked_Shell_Ring 1792.47 -> 1792.04 h, 243 s | 361.08 to 681.64 h: 1792.47 -> 1792.04 h, free 56.55, program 55.86, 5 of 14 exchanges"
  ],
  "plans": [
-  "05:02:22 fish99m    436.606 -> 436.604 h 144 blocks 361 | shift 0.00/30 omit 0.00/1 later 0.00/1 forgo 0.00/3 kitchen 0.00/0 invest 0.00/30 stretch 0.00/18 rotate 0.00/0 spread 0.00/15 looks 0.00/0 coins 0.00/0 unload 0.",
   "05:03:21 thiev99m   554.433 -> 554.286 h 283 blocks 77 fish70@7.5 558.4 | invest 0.13/15 stretch 0.01/19 rotate 0.00/16 rungs 0.00/16 later 0.00/15 looks 0.00/16 guards 0.00/4 forgo 0.00/3 unload 0.00/11 kitchen 0.00/1 s",
-  "05:05:04 wc99m      283.136 -> 283.115 h 107 blocks 1259 | stretch 0.02/42 spread 0.01/20 ladder 0.00/15 guards 0.00/1 hoist 0.00/6 rotate 0.00/0 rungs 0.00/15 forgo 0.00/0 trim 0.00/0 later 0.00/2 shift 0.00/15 kitchen "
+  "05:05:04 wc99m      283.136 -> 283.115 h 107 blocks 1259 | stretch 0.02/42 spread 0.01/20 ladder 0.00/15 guards 0.00/1 hoist 0.00/6 rotate 0.00/0 rungs 0.00/15 forgo 0.00/0 trim 0.00/0 later 0.00/2 shift 0.00/15 kitchen ",
+  "05:10:33 all90      927.717 -> 926.212 h 915 blocks 126 | invest 1.10/164 trim 0.21/16 stretch 0.09/151 forgo 0.09/54 unload 0.01/60 looks 0.00/76 coins 0.00/0 guards 0.00/26 omit 0.00/75 hoist 0.00/70 later 0.00/76 kitc"
  ]
 }
