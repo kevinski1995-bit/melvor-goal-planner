@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:00",
+ "time": "2026-12-24T08:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 3.2,
+ "load": 4.9,
+ "free": 3.7,
  "lp": true,
  "trade": [
-  "07:49:33 all99      1635.58 -> 1635.58 h, 73 s | 44.12 to 324.41 h: 1635.58 -> 1635.58 h, free 254.41, program 253.77, 0 of 0 exchanges",
-  "07:49:53 rune99m_over 710.20 -> 710.20 h, 20 s | 0.00 to 203.80 h: 710.20 -> 710.20 h, free 212.88, program 212.68, 0 of 0 exchanges",
-  "07:51:17 all99      1635.58 -> 1635.23 h, 83 s | 75.10 to 285.85 h: 1635.58 -> 1635.58 h, free 227.41, program 226.97, 0 of 0 exchanges",
   "07:53:23 all90      922.28 -> 922.28 h, 125 s | 295.07 to 526.51 h: 922.28 -> 922.28 h, free 210.52, program 212.17, 0 of 0 exchanges",
   "07:54:05 summ90     129.98 -> 129.98 h, 42 s | 15.06 to 75.06 h: 129.98 -> 129.98 h, free 73.18, program 73.29, 0 of 0 exchanges",
-  "07:55:26 all80      551.61 -> 551.61 h, 80 s | 231.19 to 306.44 h: 551.61 -> 551.61 h, free 58.61, program 58.60, 0 of 0 exchanges"
+  "07:55:26 all80      551.61 -> 551.61 h, 80 s | 231.19 to 306.44 h: 551.61 -> 551.61 h, free 58.61, program 58.60, 0 of 0 exchanges",
+  "08:00:47 all99      1635.23 -> 1630.32 h, 321 s | 790.16 to 1311.06 h: 1635.23 -> 1635.23 h, free 346.02, program 315.84, 0 of 7 exchanges",
+  "08:01:10 wc99m_over 273.40 -> 273.40 h, 23 s | 182.78 to 242.78 h: 273.40 -> 273.40 h, free 67.95, program 67.55, 0 of 7 exchanges",
+  "08:03:06 all90      921.82 -> 921.82 h, 115 s | 381.38 to 556.20 h: 921.82 -> 921.82 h, free 144.24, program 145.96, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:57:06 fire50     3.465 -> 3.465 h 17 blocks 5628 dung_StrongholdOfTheUndead@0.0 3.5",
-  "07:57:31 fire70     17.850 -> 17.850 h 17 blocks 1571",
-  "07:58:15 fire80     36.172 -> 36.172 h 82 blocks 815 agi99@0.0 36.2"
+  "07:58:15 fire80     36.172 -> 36.172 h 82 blocks 815 agi99@0.0 36.2",
+  "08:00:50 fire90     69.421 -> 69.420 h 119 blocks 2405 | stretch 0.00/91 hoist 0.00/8 omit 0.00/4 guards 0.00/0 trim 0.00/0 unload 0.00/0 kitchen 0.00/0 coins 0.00/0 later 0.00/0 invest 0.00/31 looks 0.00/0 forgo 0.00/1",
+  "08:01:25 fletch10   0.308 -> 0.308 h 4 blocks 12212 near 0.3"
  ]
 }
