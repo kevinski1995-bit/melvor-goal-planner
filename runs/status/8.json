@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:35",
+ "time": "2026-12-24T06:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.1,
+ "load": 5.2,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "06:20:16 all99      1641.53 -> 1641.53 h, 119 s | 200.41 to 488.31 h: 1641.53 -> 1641.53 h, free 298.79, program 298.45, 0 of 0 exchanges",
-  "06:23:19 all90      924.46 -> 924.20 h, 183 s | 0.00 to 188.42 h: 924.46 -> 924.46 h, free 210.71, program 209.77, 0 of 7 exchanges",
-  "06:24:00 rune99m    717.38 -> 717.25 h, 40 s | 188.17 to 297.26 h: 717.38 -> 717.25 h, free 121.07, program 119.33, 1 of 14 exchanges",
-  "06:25:37 all80      551.72 -> 551.72 h, 97 s | 260.17 to 359.29 h: 551.72 -> 551.72 h, free 58.17, program 59.34, 0 of 0 exchanges",
   "06:31:57 all99      1641.53 -> 1641.30 h, 379 s | 411.03 to 1173.69 h: 1641.53 -> 1641.53 h, free 651.92, program 627.78, 0 of 7 exchanges",
-  "06:32:56 str99      193.87 -> 193.87 h, 58 s | 8.12 to 68.12 h: 193.87 -> 193.87 h, free 4.86, program 4.77, 1 of 8 exchanges"
+  "06:32:56 str99      193.87 -> 193.87 h, 58 s | 8.12 to 68.12 h: 193.87 -> 193.87 h, free 4.86, program 4.77, 1 of 8 exchanges",
+  "06:35:56 all90      924.08 -> 923.62 h, 180 s | exchange of 0.5 h: program 237.58 -> 237.41 h; plan 955.10 h, 31.02 h; 19 s FAIL 1 TypeError: U[k] is not iterable",
+  "06:38:09 all99      1641.30 -> 1641.28 h, 132 s | 151.67 to 496.91 h: 1641.30 -> 1641.30 h, free 331.69, program 331.07, 0 of 0 exchanges",
+  "06:38:23 wc99m      283.05 -> 283.05 h, 14 s | 146.88 to 206.88 h: 283.05 -> 283.05 h, free 89.08, program 89.08, 0 of 0 exchanges",
+  "06:39:52 all99      1641.28 -> 1641.28 h, 89 s | 69.86 to 310.96 h: 1641.28 -> 1641.28 h, free 232.52, program 231.91, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:26:24 str60      15.094 -> 15.093 h 71 blocks 161 fletch20@0.0 15.1",
-  "06:26:58 str70      26.838 -> 26.838 h 80 blocks 314",
-  "06:27:49 str80      54.227 -> 54.227 h 122 blocks 208 near 56.0"
+  "06:39:23 def20      0.983 -> 0.983 h 11 blocks 2331 near 1.0",
+  "06:39:48 def30      2.412 -> 2.412 h 18 blocks 570",
+  "06:40:11 str90      99.956 -> 99.881 h 151 blocks 143 fletch20@0.0 100.0 | stretch 0.07/36 later 0.00/0 coins 0.00/0 hoist 0.00/24 looks 0.00/5 forgo 0.00/4 invest 0.00/31 kitchen 0.00/3 omit 0.00/15 trim 0.00/0 unload 0"
  ]
 }
