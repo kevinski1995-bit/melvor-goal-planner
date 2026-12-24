@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:53",
+ "time": "2026-12-24T00:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 5.5,
+ "load": 6,
+ "free": 7.9,
  "lp": true,
  "trade": [
-  "00:47:46 all60      141.45 -> 141.45 h, 92 s | 21.15 to 81.15 h: 141.45 -> 141.45 h, free 51.05, program 50.42, 0 of 7 exchanges",
-  "00:47:51 magic90    191.65 -> 191.65 h, 4 s | 68.85 to 128.85 h: 191.65 -> 191.65 h, free 113.89, program 113.89, 0 of 0 exchanges",
-  "00:49:07 all99      1583.81 -> 1583.81 h, 75 s | 0.00 to 447.60 h: 1583.81 -> 1583.81 h, free 428.47, program 429.19, 0 of 0 exchanges",
-  "00:49:49 all90      936.81 -> 936.81 h, 42 s | 32.67 to 224.54 h: 936.81 -> 936.81 h, free 166.59, program 166.38, 0 of 0 exchanges",
-  "00:51:16 dung_Earth_God_Dungeon 215.02 -> 215.02 h, 86 s | 0.00 to 60.00 h: 215.02 -> 215.02 h, free 56.77, program 54.78, 0 of 7 exchanges",
-  "00:52:21 all80      557.58 -> 557.58 h, 65 s | 149.12 to 264.23 h: 557.58 -> 557.58 h, free 100.10, program 99.97, 0 of 0 exchanges"
+  "00:53:34 summ99m_over 1628.91 -> 1628.91 h, 1 s | stored under other rules",
+  "00:54:57 all99      1722.07 -> 1722.07 h, 83 s | 330.02 to 701.76 h: 1722.07 -> 1722.07 h, free 362.46, program 361.60, 0 of 0 exchanges",
+  "00:54:59 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "00:55:01 magic90    191.65 -> 191.65 h, 2 s | stored under other rules",
+  "00:58:02 all99      1722.07 -> 1722.07 h, 181 s | 366.24 to 816.48 h: 1722.07 -> 1722.07 h, free 438.38, program 437.44, 0 of 0 exchanges",
+  "00:58:04 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:49:24 all99      1598.205 -> 1583.815 h 1231 blocks 201 | coins 13.76/55 later 0.41/150 stretch 0.18/157 trim 0.04/17 looks 0.00/76 forgo 0.00/39 invest 0.00/143 kitchen 0.00/84 guards 0.00/22 hoist 0.00/75",
-  "00:51:36 slay70     62.250 -> 62.221 h 116 blocks 296 | stretch 0.03/76 later 0.00/0 coins 0.00/15 hoist 0.00/9 looks 0.00/5 guards 0.00/0 trim 0.00/1 forgo 0.00/4 invest 0.00/27 kitchen 0.00/0",
-  "00:51:47 pray70     58.699 -> 58.617 h 164 blocks 39 | stretch 0.08/43 hoist 0.00/20 trim 0.00/1 later 0.00/0 coins 0.00/4 invest 0.00/50 looks 0.00/15 guards 0.00/0 forgo 0.00/9 kitchen 0.00/0"
+  "00:54:34 dung_Bandit_Base - -> 2.849 h 37 blocks 858 adopt 2.9 range10@0.0 2.8",
+  "00:54:59 dung_Hall_of_Wizards - -> 4.441 h 89 blocks 246 adopt 4.4",
+  "00:55:10 dung_Volcanic_Cave - -> 19.563 h 103 blocks 227 adopt 19.6"
  ]
 }
