@@ -36,7 +36,7 @@ const extend = (T, D) => {
   T.agipot = pot('Performance_Enhancing').map(p => ({ name: p.n, reqs: [], tabs: [], mods: p.d.modifiers.skillInterval.filter(z => z.skillID === 'melvorD:Agility').map(z => ['skillInterval', z.value]), use: [], cons: [], pot: [p.i, p.ch] }))
   const ALL = new Set(['skillXP', 'nonCombatSkillXP', 'masteryXP', 'skillInterval']), seen = new Map(); for (const a of T.acts) for (const q of a.gear || []) if (!seen.has(q[0])) seen.set(q[0], q)
   T.agigear = []; for (const [i, q] of seen) { const m = item.get(T.items[i])?.modifiers || {}, l = []; for (const [k, v] of Object.entries(m)) if (ALL.has(k)) for (const z of Array.isArray(v) ? v : [v]) { if (typeof z === 'number') l.push([k, z]); else if (!z.skillID && !z.actionID || z.skillID === 'melvorD:Agility') l.push([k, z.value]) } if (l.some(z => z[0] === 'skillInterval' ? z[1] < 0 : z[1] > 0)) T.agigear.push([i, q[1], l, q[3]]) }
-  T.ext = 1; return hard(singles(second(T, D)))
+  T.ext = 1; return library(hard(singles(second(T, D))))
 }
 /* level 99 of every single skill (the tables of the export end at 90, except for Slayer and Prayer), and with all its masteries */
 const singles = T => { for (const [g, z] of Object.entries(T.goals)) { const m = /^([a-z]+)90$/.exec(g); if (m && m[1] !== 'all') T.goals[m[1] + '99'] ||= { ...z, label: z.label.replace(/ 90$/, ' 99'), xp: [[z.xp[0][0], 13034431]] } }
@@ -46,9 +46,16 @@ const over = T => { for (const [g, z] of Object.entries(T.goals)) if (/99m$/.tes
 /* single items that take months: a short search gets them far too late (over 3'000 hours in the mod), so they have a stored plan, too. The goal is called item_<name without namespace> */
 const HARD = 'Ancient_Platebody_T_G Ancient_Platelegs_T_G Guardian_Amulet Dragon_Enhancement_Superior Gods_Enhancement_Superior Burning_Madness_Gloves Relentless_Fury_Gloves Relentless_Fury_Ring Poison_Virulence_Gloves Spiked_Shell_Gloves Gods_Enhancement_3_Augmented Gods_Enhancement_Scroll_Augmented Gods_Enhancement_2_Augmented Undead_Essence Gods_Enhancement_1_Augmented Desecrated_Bones Spiked_Shell_Ring Poison_Essence Burning_Madness_Ring Tormented_Ring Poison_Virulence_Ring Shield_Of_Magic_Power Shield_Of_Ranged_Power Ring_Of_Power Shield_Of_Melee_Power Slayer_Upgrade_Kit_Master Cursed_Hands Slayer_Wizard_Robes_Master Slayer_Leather_Body_Master Stinging_Essence Burning_Essence Tough_Shell Worm_Spike Deadeye_Amulet Warlock_Amulet'.split(' ')
 const hard = T => { for (const n of HARD) { const i = T.items.findIndex(x => x.split(':')[1] === n); if (i >= 0) T.goals['item_' + n] ||= { label: n.replace(/_/g, ' '), xp: [], items: [[i, 1]], gp: 0, mxp: [], buy: [], lost: [] } } return T }
+/* the library: single things that a player may want and that a short search gets too late (js/lib.json, over 20 hours in the mod): a piece of an item, a mastery at 50 and 99, an upgrade. Goals with lib: 1, their stored plans (js/lib.js) have no list
+   of events. The names: item_<name>, mast_<name>50, mast_<name>99, own_<key of the upgrade> */
+const library = T => {
+  const f = path.join(__dirname, 'lib.json'); if (!fs.existsSync(f)) return T; const L = JSON.parse(fs.readFileSync(f)), put = (g, z) => { T.goals[g] ||= { label: g.replace(/^[a-z]+_/, '').replace(/_/g, ' '), xp: [], items: [], gp: 0, mxp: [], buy: [], lost: [], loot: 1800, lib: 1, ...z } }, nick = x => x.split(':').slice(1).join('_')
+  for (const x of L.items) { const i = T.items.indexOf(x); if (i >= 0) put('item_' + nick(x), { items: [[i, 1]] }) } for (const [l, at] of [[L.mast50, 50], [L.mast99, 99]]) for (const x of l) { const m = T.mids.indexOf(x); if (m >= 0) put('mast_' + nick(x) + at, { mxp: [[m, T.xpt[at - 1]]], lib: at }) }
+  for (const x of L.own) { const b = T.boosts.findIndex(b => b.key === x); if (b >= 0) put('own_' + x.replace(/melvor[A-Z]\w*:/g, '').replace(/:/g, '_'), { own: [b] }) } return T
+}
 /* what two trees share is not stored twice */
 const link = T => { if (!T.ext || T.linked) return T; for (const a of T.acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'side', 'fams', 'gear', 'combos', 'sets']) if (x[k]) a[k] = x[k]; a.two = [x, y] } Object.defineProperty(T, 'linked', { value: true, enumerable: false }); return T }
-module.exports = { extend, link, data, singles, over, hard }
+module.exports = { extend, link, data, singles, over, hard, library }
 if (require.main === module) {
   const T = JSON.parse(fs.readFileSync(FILE)), n = T.acts.length; extend(T, data(process.argv[2])); console.log(T.acts.length - n, 'pairs of trees,', T.acts.filter(a => a.rune).length, 'runes,', T.bonfire.length, 'bonfires,', T.agipot.map(p => p.name + ' ' + JSON.stringify(p.mods)).join(' '), '| agility gear', T.agigear.map(q => T.items[q[0]].split(':')[1] + ' ' + q[1] + ' ' + q[2].map(z => z.join(' ')).join(',')).join('; '))
   const s = JSON.stringify(T); fs.writeFileSync(FILE + '.tmp', s); fs.renameSync(FILE + '.tmp', FILE); fs.writeFileSync(FILE + '.gz', require('zlib').gzipSync(s, { level: 9 })); console.log((s.length / 1e6).toFixed(1), 'MB')
