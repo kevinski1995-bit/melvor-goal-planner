@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:40",
+ "time": "2026-12-24T04:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.8,
+ "load": 4.9,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "04:29:28 all90      931.76 -> 931.34 h, 453 s | 239.34 to 795.33 h: 931.76 -> 931.76 h, free 354.49, program 352.57, 0 of 7 exchanges",
-  "04:29:57 magic80    83.47 -> 83.47 h, 28 s | 3.28 to 63.28 h: 83.47 -> 83.47 h, free 78.32, program 77.85, 0 of 7 exchanges",
   "04:31:19 all80      552.99 -> 552.99 h, 81 s | 152.72 to 280.29 h: 552.99 -> 552.99 h, free 108.68, program 108.64, 0 of 0 exchanges",
   "04:32:34 all99      1648.50 -> 1648.50 h, 75 s | 4.67 to 306.72 h: 1648.50 -> 1648.50 h, free 292.32, program 291.60, 0 of 0 exchanges",
   "04:32:51 rune99     136.27 -> 136.27 h, 16 s | 0.00 to 60.00 h: 136.27 -> 136.27 h, free 69.49, program 69.40, 0 of 0 exchanges",
-  "04:35:08 all90      930.80 -> 930.80 h, 137 s | 119.78 to 379.58 h: 930.80 -> 930.80 h, free 212.33, program 212.02, 0 of 0 exchanges"
+  "04:35:08 all90      930.80 -> 930.80 h, 137 s | 119.78 to 379.58 h: 930.80 -> 930.80 h, free 212.33, program 212.02, 0 of 0 exchanges",
+  "04:40:33 item_Poison_Essence 1245.66 -> 1220.53 h, 289 s | 0.00 to 689.37 h: 1220.53 -> 1220.53 h, free 344.98, program 339.43, 0 of 7 exchanges",
+  "04:43:10 all90      930.55 -> 928.83 h, 157 s | 562.56 to 831.57 h: 930.55 -> 930.55 h, free 123.21, program 123.18, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:38:23 thiev99m_over 504.688 -> 502.635 h 267 blocks 428 | omit 1.50/4 ladder 0.49/15 stretch 0.05/19 shift 0.01/15 later 0.00/6 unload 0.00/8 trim 0.00/1 rungs 0.00/16 coins 0.00/0 spread 0.00/0 kitchen 0.00/1 forgo 0",
-  "04:38:26 item_Ancient_Platebody_T_G 200.843 -> 191.951 h 179 blocks 4 | omit 4.55/45 forgo 1.49/9 trim 1.20/7 unload 0.82/13 hoist 0.63/15 stretch 0.21/22 later 0.00/2 coins 0.00/0 invest 0.00/15 kitchen 0.00/0 guards 0.",
-  "04:39:08 wc99m_over 273.546 -> 273.543 h 113 blocks 636 | ladder 0.00/30 stretch 0.00/27 later 0.00/1 looks 0.00/0 hoist 0.00/3 trim 0.00/0 kitchen 0.00/0 spread 0.00/31 rungs 0.00/0 forgo 0.00/0 rotate 0.00/0 invest 0.0"
+  "04:42:02 item_Guardian_Amulet 905.732 -> 878.626 h 565 blocks 41 | forgo 20.25/15 stretch 6.49/19 later 0.27/15 kitchen 0.10/16 unload 0.00/12 omit 0.00/17 invest 0.00/16 coins 0.00/18 guards 0.00/8",
+  "04:42:45 item_Ancient_Platelegs_T_G 414.752 -> 183.387 h 179 blocks 39 behind item_Ancient_Platebody_T_G 197.3 | hoist 9.61/32 omit 2.67/30 kitchen 0.70/5 forgo 0.43/12 looks 0.30/1 stretch 0.10/23 later 0.08/1 invest 0.",
+  "04:44:25 item_Dragon_Enhancement_Superior 1725.527 -> 1524.508 h 266 blocks 17 | omit 141.78/16 later 31.59/1 looks 9.51/27 stretch 8.57/22 trim 5.83/3 unload 2.72/17 coins 1.02/2 hoist 0.00/15 guards 0.00/0 kitchen 0.00"
  ]
 }
