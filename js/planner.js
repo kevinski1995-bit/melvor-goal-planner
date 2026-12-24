@@ -81,13 +81,13 @@ class Planner extends Core {
   apart(g) { return !!g && (g.h === 1 || g.s === 1 || g.k === 'do' && this.earns(g.u)) }
   /* the state as a block for money sees it: without the stock that is held back */
   seen(st) { const s = this.copy(st); this.hide(s); this.lent.fill(0); s.hold.fill(0); return s }
-  hide(s) { const o = new Float64Array(this.nI), L = this.lent.fill(0); for (let i = 0; i < this.nI; i++) if (s.hold[i] > 0 && this.enough[i] === Infinity) { let q = Math.min(s.hold[i], s.items[i]); if (this.place[i] >= 0 && !this.stack[i] && q >= 1 - 1e-9 && s.items[i] - q < 1) { q -= 1; L[i] = 1 } o[i] = q; s.items[i] -= q } return o }      // a ring from the stock may be worn (lent), not used up
+  hide(s, end = false) { const o = new Float64Array(this.nI), L = this.lent.fill(0); for (let i = 0; i < this.nI; i++) if (s.hold[i] > 0 && this.enough[i] === Infinity && !(end && this.gItem[i])) { let q = Math.min(s.hold[i], s.items[i]); if (this.place[i] >= 0 && !this.stack[i] && q >= 1 - 1e-9 && s.items[i] - q < 1) { q -= 1; L[i] = 1 } o[i] = q; s.items[i] -= q } return o }      // a ring from the stock may be worn (lent), not used up. end: the last block sees what the goal asks for, or it would never end (they are not sold: keep)
   play(st, t, g, k, limit, out) {
     if (g.f >= 0 && this.meal !== g.f) { this.meal = g.f; try { return this.play(st, t, g, k, limit, out) } finally { this.meal = -1 } }      // food that this fight eats
     if (g.d >= 0 && this.ward !== g.d && this.act(g.a).hit) { this.ward = g.d; try { return this.play(st, t, g, k, limit, out) } finally { this.ward = -1 } }      // a potion for fights that helps a thief
     if (g.w && this.garb !== g.w) { this.garb = g.w; try { return this.play(st, t, g, k, limit, out) } finally { this.garb = 0 } }      // what the gear is chosen for
     if (g.sd && this.side !== g.sd) { this.side = g.sd; try { return this.play(st, t, g, k, limit, out) } finally { this.side = null } }      // dishes on the side
-    const it = st.items, H = st.hold, E = this.enough, N = this.nI; if (this.apart(g)) { const o = this.hide(st); try { t = this.perform(st, t, g, k, limit, out) } finally { this.lent.fill(0) } for (let i = 0; i < N; i++) if (o[i]) it[i] += o[i]; return t }
+    const it = st.items, H = st.hold, E = this.enough, N = this.nI; if (this.apart(g)) { const o = this.hide(st, g.k === 'do' && g.u[0] === 'goal'); try { t = this.perform(st, t, g, k, limit, out) } finally { this.lent.fill(0) } for (let i = 0; i < N; i++) if (o[i]) it[i] += o[i]; return t }
     const s0 = this.pre_; this.pre_ = null; if (s0) {      // the state this one is a copy of: what has not changed since then is most of it
       t = this.perform(st, t, g, k, limit, out); const f = st.free, a = s0.items, b = s0.free; for (let i = 0; i < N; i++) { const h = it[i], x = f[i]; if (h !== a[i] || x !== b[i]) { const d = h - x - (a[i] - b[i]); if (d > 0) { if (E[i] === Infinity) H[i] += d } else if (d < 0) H[i] = Math.max(0, H[i] + d) } if (H[i] > h) H[i] = h } return t
     }

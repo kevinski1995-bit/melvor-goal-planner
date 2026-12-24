@@ -7,7 +7,7 @@ let jobs = [], code = '', gen = 0, stage = '', used = ''
 /* js/flags.json steers all machines from cloud-runs: { "bounds": 0 } = no lower bounds for now, all cores look for plans (before a new MODEL, which makes the bounds void) */
 const flags = () => { try { return JSON.parse(fs.readFileSync(path.join(R, 'js/flags.json'))) } catch { return {} } }
 /* what the lower bounds depend on: only a change there starts them again, a big goal takes 10 minutes */
-const basis = () => ['js/early.js', 'js/window.js', 'js/bound.js', 'js/core.js', 'js/tables.json.gz', 'engine/window.py'].map(f => git('rev-parse', 'origin/cloud-runs:' + f).trim()).join()
+const basis = () => ['js/early.js', 'js/window.js', 'js/bound.js', 'js/core.js', 'js/tables.json.gz', 'js/flags.json', 'engine/window.py'].map(f => git('rev-parse', 'origin/cloud-runs:' + f).trim()).join()
 const run = (cmd, args, tag, env = {}) => new Promise(r => { const f = fs.openSync(`/tmp/worker_${tag}.log`, 'a'), p = spawn(cmd, args, { cwd: R, detached: true, stdio: ['ignore', f, f], env: { ...process.env, ...env } }); fs.closeSync(f); jobs.push(p); p.on('exit', c => { jobs = jobs.filter(q => q !== p); r(c) }) })
 const stop = () => { gen++; for (const p of jobs) try { process.kill(-p.pid) } catch { } }
 /* what the linear program of js/trade.js needs; asked for once */
