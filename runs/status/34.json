@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:03",
+ "time": "2026-12-24T09:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 5.3,
+ "load": 6.2,
+ "free": 7.6,
  "lp": true,
  "trade": [
-  "08:44:53 all90      921.58 -> 921.57 h, 82 s | 62.47 to 213.89 h: 921.58 -> 921.58 h, free 138.71, program 138.64, 0 of 0 exchanges",
-  "08:45:14 magic90    167.76 -> 167.76 h, 21 s | 57.34 to 117.34 h: 167.76 -> 167.76 h, free 106.78, program 106.78, 0 of 0 exchanges",
   "08:48:58 all80      551.52 -> 551.52 h, 223 s | 49.23 to 434.49 h: 551.52 -> 551.52 h, free 292.01, program 291.44, 0 of 0 exchanges",
   "08:53:23 all99      1627.95 -> 1627.95 h, 264 s | 1101.15 to 1297.02 h: 1627.95 -> 1627.95 h, free 109.51, program 109.47, 0 of 0 exchanges",
   "08:55:14 dung_Earth_God_Dungeon 203.86 -> 203.86 h, 110 s | 0.00 to 60.00 h: 203.86 -> 203.86 h, free 53.43, program 50.94, 0 of 7 exchanges",
-  "08:58:57 all90      921.35 -> 921.35 h, 222 s | 133.50 to 339.83 h: 921.35 -> 921.35 h, free 185.83, program 184.41, 0 of 7 exchanges"
+  "08:58:57 all90      921.35 -> 921.35 h, 222 s | 133.50 to 339.83 h: 921.35 -> 921.35 h, free 185.83, program 184.41, 0 of 7 exchanges",
+  "09:04:58 all90      921.35 -> 921.35 h, 78 s | 3.67 to 162.36 h: 921.35 -> 921.35 h, free 206.57, program 206.24, 0 of 0 exchanges",
+  "09:07:06 dung_Into_the_Mist 662.41 -> 661.56 h, 127 s | 236.00 to 444.77 h: 661.56 -> 661.56 h, free 54.24, program 53.63, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:01:03 cook90     107.990 -> 107.986 h 136 blocks 1335 herb50@0.7 108.1 | stretch 0.00/73 forgo 0.00/2 kitchen 0.00/1 coins 0.00/0 guards 0.00/0 looks 0.00/0 later 0.00/1 unload 0.00/21 trim 0.00/0 invest 0.00/31 omit ",
-  "09:01:29 fire10     0.084 -> 0.084 h 2 blocks 19645",
-  "09:02:05 fire20     0.244 -> 0.244 h 8 blocks 10359 near 0.3"
+  "09:05:47 fletch10   0.308 -> 0.308 h 4 blocks 5311",
+  "09:07:36 fire90     69.420 -> 69.420 h 119 blocks 405 astro30@0.8 69.4 | stretch 0.00/47 hoist 0.00/9 kitchen 0.00/0 trim 0.00/0 invest 0.00/60 coins 0.00/1 omit 0.00/13 guards 0.00/0 later 0.00/1 unload 0.00/0 forgo 0.0",
+  "09:08:01 fletch20   0.732 -> 0.732 h 8 blocks 2785"
  ]
 }
