@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:51",
+ "time": "2026-12-24T00:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.6,
- "free": 7.5,
+ "load": 5,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "00:33:31 all80      557.58 -> 557.58 h, 99 s | 0.59 to 174.67 h: 557.58 -> 557.58 h, free 166.98, program 165.91, 0 of 7 exchanges",
-  "00:34:23 att90      113.21 -> 113.21 h, 52 s | 0.00 to 60.00 h: 113.21 -> 113.21 h, free 6.36, program 6.32, 0 of 7 exchanges",
-  "00:41:19 all99m_over 6014.00 -> 6013.69 h, 415 s | 162.45 to 1477.21 h: 6013.69 -> 6013.69 h, free 1270.71, program 1247.08, 0 of 7 exchanges",
-  "00:43:11 all70      272.33 -> 270.99 h, 112 s | 41.73 to 120.47 h: 272.33 -> 272.33 h, free 75.15, program 74.18, 0 of 7 exchanges",
-  "00:43:15 def99      220.07 -> 220.07 h, 3 s | 56.08 to 116.08 h: 220.07 -> 220.07 h, free 0.27, program 0.00, 0 of 0 exchanges",
-  "00:51:07 all99      1597.82 -> 1597.82 h, 472 s | 182.56 to 1138.38 h: 1597.82 -> 1597.82 h, free 825.16, program 821.44, 0 of 1 exchanges"
+  "00:51:07 all99      1597.82 -> 1597.82 h, 472 s | 182.56 to 1138.38 h: 1597.82 -> 1597.82 h, free 825.16, program 821.44, 0 of 1 exchanges",
+  "00:51:53 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
+  "00:51:54 att90      113.21 -> 113.21 h, 1 s | stored under other rules",
+  "00:51:56 all99m_over 6009.99 -> 6009.99 h, 1 s | stored under other rules",
+  "00:51:58 all70      270.85 -> 270.85 h, 1 s | stored under other rules",
+  "00:51:59 def99      220.07 -> 220.07 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:48:35 hp50       14.880 -> 14.880 h 89 blocks 160",
-  "00:49:19 all99m     6397.665 -> 6375.768 h 2690 blocks 46 | rotate 21.15/78 spread 1.29/75 trim 0.35/77 shift 0.19/78 hoist 0.14/75 stretch 0.06/80 later 0.00/77 rungs 0.00/76 looks 0.00/79 coins 0.00/76 invest 0.00/46",
-  "00:49:28 hp60       27.732 -> 27.732 h 97 blocks 210 near 29.0"
+  "00:53:02 def50      - -> 8.996 h 30 blocks 267 adopt 9.0 near 10.8",
+  "00:53:03 def60      - -> 18.473 h 65 blocks 194 adopt 18.5",
+  "00:55:03 def70      - -> 34.076 h 117 blocks 205 adopt 34.1 fish40@0.5 34.5"
  ]
 }
