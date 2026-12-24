@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:39",
+ "time": "2026-12-24T01:44",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.5,
+ "load": 5.8,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "01:26:22 all90      966.44 -> 966.44 h, 258 s | 272.57 to 427.49 h: 966.44 -> 966.44 h, free 133.57, program 132.15, 0 of 7 exchanges",
-  "01:26:24 hp99       387.29 -> 387.29 h, 1 s | stored under other rules",
-  "01:31:21 all80      565.16 -> 563.95 h, 297 s | 173.58 to 497.11 h: 563.98 -> 563.98 h, free 198.39, program 198.18, 0 of 0 exchanges",
   "01:33:22 all99      1695.67 -> 1695.65 h, 121 s | 37.93 to 250.32 h: 1695.67 -> 1695.67 h, free 198.50, program 199.47, 0 of 0 exchanges",
   "01:33:24 magic80    83.47 -> 83.47 h, 1 s | stored under other rules",
-  "01:35:24 all70      272.54 -> 272.45 h, 119 s | 90.07 to 154.42 h: 272.54 -> 272.54 h, free 57.89, program 57.87, 0 of 0 exchanges"
+  "01:35:24 all70      272.54 -> 272.45 h, 119 s | 90.07 to 154.42 h: 272.54 -> 272.54 h, free 57.89, program 57.87, 0 of 0 exchanges",
+  "01:42:55 all90      960.78 -> 960.78 h, 450 s | 142.98 to 752.14 h: 960.78 -> 960.78 h, free 445.90, program 440.92, 0 of 1 exchanges",
+  "01:42:57 pray90     175.17 -> 175.17 h, 1 s | stored under other rules",
+  "01:42:59 all60      141.45 -> 141.45 h, 2 s | stored under other rules"
  ],
  "plans": [
-  "01:37:20 all80      - -> 559.757 h 657 blocks 477 adopt 565.2 | invest 4.17/308 stretch 1.21/158 trim 0.04/7 later 0.01/45 coins 0.00/0 hoist 0.00/79 kitchen 0.00/8 guards 0.00/19 forgo 0.00/28 looks 0.00/163",
-  "01:38:10 all99      1700.303 -> 1695.561 h 1288 blocks 297 | stretch 3.44/240 invest 0.70/162 forgo 0.57/27 trim 0.02/34 later 0.00/77 coins 0.00/3 hoist 0.00/80 looks 0.00/78 kitchen 0.00/73 guards 0.00/38",
-  "01:38:28 str60      - -> 15.094 h 70 blocks 131 adopt 15.1"
+  "01:42:50 def10      - -> 0.288 h 9 blocks 3558 adopt 0.3 smith10@0.0 0.3",
+  "01:43:18 def20      - -> 0.983 h 11 blocks 509 adopt 1.0",
+  "01:44:00 str90      - -> 100.115 h 149 blocks 97 adopt 100.2 near 116.1 | stretch 0.03/34 looks 0.03/10 hoist 0.00/53 kitchen 0.00/10 forgo 0.00/10 invest 0.00/18 coins 0.00/0 guards 0.00/0 trim 0.00/0 later 0.00/0"
  ]
 }
