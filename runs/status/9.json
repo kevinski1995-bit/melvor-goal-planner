@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:38",
+ "time": "2026-12-24T08:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 7.2,
+ "load": 4.8,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "08:23:14 item_Slayer_Leather_Body_Master 1211.49 -> 1151.39 h, 186 s | 29.35 to 278.23 h: 1151.39 -> 1151.39 h, free 128.30, program 125.98, 0 of 7 exchanges",
-  "08:25:36 all90      921.78 -> 921.78 h, 141 s | 12.45 to 188.85 h: 921.78 -> 921.78 h, free 197.58, program 196.38, 0 of 7 exchanges",
   "08:32:43 all99      1629.53 -> 1628.75 h, 427 s | 526.27 to 1046.49 h: 1629.53 -> 1629.53 h, free 458.44, program 445.98, 0 of 7 exchanges",
   "08:33:05 magic99    310.83 -> 310.83 h, 21 s | 38.52 to 98.52 h: 310.83 -> 310.83 h, free 57.06, program 56.93, 0 of 0 exchanges",
   "08:35:14 all99      1628.75 -> 1628.73 h, 128 s | 26.43 to 487.85 h: 1628.75 -> 1628.75 h, free 434.19, program 433.87, 0 of 0 exchanges",
-  "08:37:39 all90      921.61 -> 921.60 h, 144 s | 341.41 to 573.40 h: 921.61 -> 921.61 h, free 207.77, program 207.56, 0 of 0 exchanges"
+  "08:37:39 all90      921.61 -> 921.60 h, 144 s | 341.41 to 573.40 h: 921.61 -> 921.61 h, free 207.77, program 207.56, 0 of 0 exchanges",
+  "08:38:54 rune99m_over 706.02 -> 706.02 h, 75 s | 442.09 to 625.90 h: 706.02 -> 706.02 h, free 184.23, program 184.19, 0 of 0 exchanges",
+  "08:40:39 all80      551.52 -> 551.52 h, 104 s | 37.75 to 167.47 h: 551.52 -> 551.52 h, free 121.52, program 120.07, 0 of 7 exchanges"
  ],
  "plans": [
-  "08:33:00 fish30     1.722 -> 1.722 h 10 blocks 3179",
-  "08:33:40 fish40     3.279 -> 3.279 h 15 blocks 4212 fish30@0.2 3.3",
-  "08:34:06 fish50     5.887 -> 5.887 h 18 blocks 1903"
+  "08:42:17 fish90     43.641 -> 43.641 h 27 blocks 1726",
+  "08:42:52 thiev10    0.737 -> 0.737 h 7 blocks 5085 near 0.7",
+  "08:43:34 all99      1628.772 -> 1628.673 h 1191 blocks 152 | stretch 0.10/241 unload 0.00/55 looks 0.00/157 invest 0.00/160 guards 0.00/29 later 0.00/151 kitchen 0.00/21"
  ]
 }
