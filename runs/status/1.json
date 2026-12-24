@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:26",
+ "time": "2026-12-24T07:31",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 6.2,
+ "load": 5.2,
+ "free": 7.3,
  "lp": true,
  "trade": [
-  "07:05:53 all99      1640.39 -> 1640.39 h, 354 s | 510.36 to 1016.11 h: 1640.39 -> 1640.39 h, free 434.00, program 422.88, 0 of 7 exchanges",
   "07:08:37 item_Desecrated_Bones 1295.73 -> 1295.46 h, 164 s | exchange of 0.5 h: program 145.35 -> 145.08 h; plan 1295.46 h, -0.28 h; 9 s FAIL 1 TypeError: U[k] is not iterable",
   "07:12:48 all90      923.21 -> 922.87 h, 250 s | 420.84 to 578.38 h: 923.21 -> 923.21 h, free 139.16, program 138.95, 0 of 0 exchanges",
   "07:20:44 all99      1636.33 -> 1636.33 h, 475 s | 109.40 to 1170.25 h: 1636.33 -> 1636.33 h, free 919.97, program 897.19, 0 of 3 exchanges",
   "07:22:45 item_Poison_Virulence_Ring 1380.93 -> 1366.93 h, 120 s | 329.30 to 588.25 h: 1366.93 -> 1366.93 h, free 127.57, program 126.06, 0 of 7 exchanges",
-  "07:26:15 all99      1635.83 -> 1635.83 h, 209 s | 0.00 to 823.18 h: 1635.83 -> 1635.83 h, free 747.85, program 746.41, 0 of 0 exchanges"
+  "07:26:15 all99      1635.83 -> 1635.83 h, 209 s | 0.00 to 823.18 h: 1635.83 -> 1635.83 h, free 747.85, program 746.41, 0 of 0 exchanges",
+  "07:31:42 all90      922.86 -> 922.86 h, 326 s | 244.12 to 734.38 h: 922.86 -> 922.86 h, free 326.50, program 325.88, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:19:45 all50      69.615 -> 69.614 h 304 blocks 421 | later 0.00/45 stretch 0.00/236 trim 0.00/1 kitchen 0.00/10 hoist 0.00/36 unload 0.00/107 guards 0.00/6 coins 0.00/7 forgo 0.00/21 omit 0.00/63 looks 0.00/117 invest",
   "07:21:59 all60      141.490 -> 141.469 h 406 blocks 377 | stretch 0.02/236 trim 0.00/2 hoist 0.00/17 omit 0.00/151 kitchen 0.00/13 unload 0.00/107 forgo 0.00/7 later 0.00/7 coins 0.00/79 looks 0.00/50 guards 0.00/8 inves",
-  "07:26:37 all99m     6369.116 -> 6367.828 h 2744 blocks 0 | spread 11.25/82 rotate 1.29/98 trim 0.00/84 guards 0.00/94 omit 0.00/75 kitchen 0.00/78 forgo 0.00/75 looks 0.00/82 later 0.00/77 shift 0.00/78"
+  "07:26:37 all99m     6369.116 -> 6367.828 h 2744 blocks 0 | spread 11.25/82 rotate 1.29/98 trim 0.00/84 guards 0.00/94 omit 0.00/75 kitchen 0.00/78 forgo 0.00/75 looks 0.00/82 later 0.00/77 shift 0.00/78",
+  "07:27:02 slay10     0.774 -> 0.774 h 17 blocks 679"
  ]
 }
