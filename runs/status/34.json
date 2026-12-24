@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:08",
+ "time": "2026-12-24T04:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 3.6,
+ "load": 5.2,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "03:54:36 all70      269.37 -> 269.37 h, 122 s | 70.72 to 142.32 h: 269.37 -> 269.37 h, free 70.65, program 70.64, 0 of 0 exchanges",
   "03:58:34 item_Stinging_Essence 1911.33 -> 1911.33 h, 237 s | 159.83 to 934.85 h: 1911.33 -> 1911.33 h, free 232.02, program 231.38, 0 of 0 exchanges",
   "04:01:34 all99      1652.22 -> 1652.22 h, 179 s | 642.31 to 873.70 h: 1652.22 -> 1652.22 h, free 219.14, program 218.07, 0 of 7 exchanges",
   "04:02:47 all60      141.91 -> 141.91 h, 73 s | 3.62 to 63.62 h: 141.91 -> 141.91 h, free 44.69, program 43.55, 0 of 7 exchanges",
   "04:04:26 cook99m    664.99 -> 664.90 h, 98 s | 182.01 to 272.21 h: 664.99 -> 664.90 h, free 89.07, program 88.42, 4 of 14 exchanges",
-  "04:06:30 all99      1651.08 -> 1651.08 h, 124 s | 452.34 to 909.17 h: 1651.08 -> 1651.08 h, free 411.27, program 410.19, 0 of 0 exchanges"
+  "04:06:30 all99      1651.08 -> 1651.08 h, 124 s | 452.34 to 909.17 h: 1651.08 -> 1651.08 h, free 411.27, program 410.19, 0 of 0 exchanges",
+  "04:11:39 all90      932.12 -> 932.12 h, 186 s | 199.07 to 456.88 h: 932.12 -> 932.12 h, free 189.92, program 188.84, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:59:41 dung_StrongholdOfDragons 316.298 -> 310.623 h 303 blocks 235 | trim 2.61/3 coins 1.85/17 omit 0.67/15 unload 0.23/14 forgo 0.22/8 stretch 0.09/20 looks 0.01/15 invest 0.00/16 later 0.00/1 hoist 0.00/24 kitchen 0",
-  "04:00:22 dung_StrongholdOfTheGods 866.216 -> 861.941 h 579 blocks 14 | stretch 2.04/19 unload 0.76/11 forgo 0.69/15 trim 0.62/5 later 0.18/16 looks 0.00/15 coins 0.00/0 guards 0.00/8 invest 0.00/15 omit 0.00/16 hoist 0.0",
-  "04:06:12 all90      937.983 -> 932.131 h 935 blocks 444 | stretch 5.54/240 later 0.13/88 looks 0.11/150 hoist 0.06/88 forgo 0.01/9 unload 0.00/57 omit 0.00/75 invest 0.00/78 trim 0.00/5 guards 0.00/7 coins 0.00/0 kitchen"
+  "04:11:22 str99      194.216 -> 194.202 h 187 blocks 137 near 205.4 | invest 0.01/43 hoist 0.00/12 forgo 0.00/12 unload 0.00/12 omit 0.00/15 stretch 0.00/38 later 0.00/0 kitchen 0.00/2 coins 0.00/0 looks 0.00/1 trim 0.00/",
+  "04:11:55 att99      200.438 -> 200.430 h 152 blocks 84 | unload 0.01/47 stretch 0.00/20 looks 0.00/9 kitchen 0.00/0 trim 0.00/1 later 0.00/0 coins 0.00/0 guards 0.00/0 hoist 0.00/20 omit 0.00/15 invest 0.00/16 forgo 0.00",
+  "04:12:40 dung_Impending_Darkness 2091.963 -> 2083.263 h 657 blocks 14 item_Shield_Of_Ranged_Power 2091.7 | trim 4.67/16 coins 3.72/17 looks 0.01/16 invest 0.00/17 kitchen 0.00/21 unload 0.00/14 stretch 0.00/23 hoist 0.00"
  ]
 }
