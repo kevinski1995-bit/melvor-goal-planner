@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:09",
+ "time": "2026-12-24T12:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 7,
- "free": 6.7,
+ "load": 6.5,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "10:41:33 all99      1621.19 -> 1620.22 h, 121 s | 76.74 to 473.07 h: 1621.19 -> 1621.19 h, free 383.04, program 382.80, 0 of 0 exchanges",
-  "10:44:53 all90      919.79 -> 919.79 h, 199 s | 320.00 to 608.10 h: 919.79 -> 919.79 h, free 238.04, program 238.40, 0 of 0 exchanges",
   "10:46:21 summ99     250.46 -> 250.46 h, 87 s | 4.21 to 64.21 h: 250.46 -> 250.46 h, free 59.00, program 58.79, 0 of 7 exchanges",
   "10:47:50 all80      551.45 -> 551.45 h, 89 s | 4.09 to 100.64 h: 551.45 -> 551.45 h, free 103.11, program 102.80, 0 of 7 exchanges",
   "12:03:27 all99      1618.75 -> 1618.75 h, 471 s | 559.36 to 1398.28 h: 1618.75 -> 1618.75 h, free 548.96, program 515.26, 0 of 1 exchanges",
-  "12:03:45 fire99m_over 779.53 -> 779.53 h, 18 s | 436.44 to 586.50 h: 779.53 -> 779.53 h, free 189.41, program 189.30, 0 of 0 exchanges"
+  "12:03:45 fire99m_over 779.53 -> 779.53 h, 18 s | 436.44 to 586.50 h: 779.53 -> 779.53 h, free 189.41, program 189.30, 0 of 0 exchanges",
+  "12:13:01 all99      1618.75 -> 1618.75 h, 407 s | 585.96 to 858.21 h: 1618.75 -> 1618.75 h, free 275.81, program 272.15, 0 of 7 exchanges",
+  "12:13:32 fire99m_over 779.53 -> 779.53 h, 29 s | 212.28 to 447.94 h: 779.53 -> 779.53 h, free 247.48, program 247.40, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:08:50 smith90    114.254 -> 114.254 h 79 blocks 766 near 129.6 | invest 0.00/43 kitchen 0.00/0 anneal 0.00/61 looks 0.00/0 later 0.00/3 unload 0.00/0 hoist 0.00/10 guards 0.00/1 omit 0.00/16 coins 0.00/0 forgo 0.00/1 ",
-  "12:08:52 cook30     2.351 -> 2.351 h 16 blocks 884",
-  "12:09:20 cook40     3.348 -> 3.348 h 33 blocks 384"
+  "12:09:20 cook40     3.348 -> 3.348 h 33 blocks 384",
+  "12:09:59 cook50     5.589 -> 5.589 h 35 blocks 1166 near 6.2",
+  "12:11:39 item_Slayer_Platebody_Elite 589.795 -> 581.112 h 212 blocks 15  589.8 | forgo 3.98/13 coins 3.43/18 stretch 0.95/20 later 0.31/16 unload 0.00/12 guards 0.00/0 hoist 0.00/18 looks 0.00/1 invest 0.00/36"
  ]
 }
