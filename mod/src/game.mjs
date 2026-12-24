@@ -99,7 +99,7 @@ export function snapshot(minFood, ch) {
   for (const id of meta.marks) { const a = game.summoning.actions.getObjectByID(id), n = a ? game.summoning.getMarkCount(a) : 0; if (n) s.marks[id] = n }
   for (const [k] of meta.boosts) if (owned(k)) s.own.push(k)
   /* slots of the bank that do not come from the shop count as tokens; obstacles: how often they were built and which ones stand */
-  const own = slots(), tok = game.bank.maximumSlots - 20 - own - (s.own.some((k) => /PillarofGenerosity/.test(k)) ? 10 : 0); s.bank = own; if (tok > 0 && meta.items.includes(TOKEN)) s.items[TOKEN] = (s.items[TOKEN] || 0) + tok
+  const own = slots(), tok = game.bank.maximumSlots - 20 - own - (s.own.some((k) => /PillarofGenerosity/.test(k)) ? 10 : 0); s.bank = own; s.occ = game.bank.occupiedSlots; if (tok > 0 && meta.items.includes(TOKEN)) s.items[TOKEN] = (s.items[TOKEN] || 0) + tok
   s.built = meta.boosts.filter((b) => b[1] === 'agility').map(([k]) => { const u = upgrade(k), on = s.own.includes(k); return [k, u.obj && u.kind === 'agi' ? game.agility.getObstacleBuildCount(u.obj) : on ? 1 : 0, on] }).filter((z) => z[1] || z[2])
   s.loot = { ...S.loot }; s.gath = { ...S.gath }; if (S.old) s.old = { ...S.old }
   return s

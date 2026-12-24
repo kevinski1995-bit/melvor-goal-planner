@@ -117,8 +117,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const LOW = 5      // with fewer free slots than this, things without any use go and slots are bought with GP that the plan leaves over
   function room() {
     const b = bank(), free = () => b.maximumSlots - b.occupiedSlots, now = S.plan && S.plan.blocks[S.plan.ptr]; if (free() >= LOW) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() >= LOW) return true }
-    const l = loot(); while (l.length && free() < 2) away(l.shift()); if (free() >= LOW) return true      // a slot is short: first what is quick to get again goes, slots are bought when there is nothing of that kind left
-    if (!l.length && !(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0); if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
+    if (!(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0); if (free() >= LOW) return true      // slots first, with GP that the plan leaves over; only without those does something go that is quick to get again
+    const l = loot(); while (l.length && free() < 2) away(l.shift()); if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
   }
   /* plain weapons and armour without any bonus go once a piece is there and can be worn that beats them in everything: the planner does not count them in the bank any more */
   function outdone(free) {
@@ -218,7 +218,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function phase(b) { const c = game.combat, a = c.selectedArea; if (!b.parts) return b; const n = a && a.monsters ? c.areaProgress - (a.monsters.length - 3) : -1; return b.parts.find((y) => y.phase === (n < 0 ? 'mob' : n === 0 ? '1' : n === 1 ? '2' : 'end')) }
   /* x: block or phase of a dungeon */
   function dress(x) {
-    dismiss(stacks(x)); const z = x.outs && x.outs.length ? suit(x) || x.outs[0] : null, ok = equip((z ? z[1] : x.gear || []).concat(stacks(x)), true, z ? z[2] : x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
+    dismiss(stacks(x)); const z = x.outs && x.outs.length ? suit(x) || x.outs[0] : null, there = (id) => { const i = G.item(id); return !(x.late || []).includes(id) || i && (qty(i) > 0 || pl().equipment.checkForItem(i)) }, ok = equip((z ? z[1] : (x.gear || []).filter(there)).concat(stacks(x)), true, z ? z[2] : x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
   }
 
   /* the planner counts in fractions, so a purchase can be a few GP short although the plan is right. Returns the GP that are needed, 0 if money is not the problem */
