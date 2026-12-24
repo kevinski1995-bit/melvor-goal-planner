@@ -388,6 +388,14 @@ class Search extends Planner {
       if (process.env.LOG) console.log('tool', this.T.boosts[b.o].key, 'before block', b.k, 'should save', (b.net / 60).toFixed(0), 'min', ok ? 'plan ' + ((q.T - p.T) / 60).toFixed(0) + ' min' : q.why && q.why.kind); if (ok && q.T < p.T + 1) { p = q; l = null; stat.list.push(this.T.boosts[b.o].key) }
     } stat.to = p.T; return p
   }
+  /* blocks that follow each other and do the same become one, as many as go without a longer plan: all at once, else in halves */
+  joined(p, secs = 10) {
+    const end = Date.now() + 1000 * secs, G = p.genes, L = G.filter((x, k) => k && this.join(G[k - 1], x)); let cur = p
+    const go = l => {
+      if (!l.length || Date.now() > end) return; const some = new Set(l), o = []; for (const x of cur.genes) { const y = o[o.length - 1], z = y && some.has(x) && this.join(y, x); if (z) o[o.length - 1] = z; else o.push(x) }
+      if (o.length < cur.genes.length) { const q = this.plan(o); if (this.repair(q, cur.T + 1, 0, 0) && q.T <= cur.T + 0.5) { cur = q; return } } if (l.length > 1) { const h = l.length >> 1; go(l.slice(h)); go(l.slice(0, h)) } else l[0].apart = 1
+    }; go(L); return cur
+  }
   /* Fewer steps in the first hours: those with the same action and the same kind of end that follow each other become one (only the one that goes further is left), and what several purchases in a row cost is earned at once before the first of them.
      `mite`: seconds that a step is worth that falls away */
   neat(p, hours = 48, mite = 20) {

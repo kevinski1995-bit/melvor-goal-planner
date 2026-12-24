@@ -13,8 +13,11 @@ var __sim=function(cfg){
   // reset equipment
   try{C.stop(true,true)}catch(e){} P.equipment.unequipAll(); P.unequipFoodAll?.(); P.food.slots?.forEach(s=>{s.item=game.emptyFoodItem;s.quantity=0;});
   game.bank.items.clear?.();
-  const many=id=>game.items.getObjectByID(id)?.validSlots.length>1&&/Enhancement/.test(id); for(const id of [...(cfg.equip||[]).filter(i=>!many(i)),...(cfg.equip||[]).filter(many)]){const it=game.items.getObjectByID(id); if(!it)throw new Error('item '+id); const q=it.validSlots[0].allowQuantity?1e7:1; game.bank.addItem(it,q,false,false,true,false); P.equipItem(it,0,many(id)?it.validSlots.find(s=>P.equipment.getItemInSlot(s.id)===game.emptyEquipmentItem)??it.validSlots[0]:it.validSlots[0],q);}
-  if(cfg.passive){const it=game.items.getObjectByID(cfg.passive),sl=game.equipmentSlots.getObjectByID('melvorD:Passive'); sl.requirements=[]; game.bank.addItem(it,1,false,false,true,false); P.equipItem(it,0,sl,1); if(!P.equipment.equippedArray.some(e=>e.slot===sl&&e.item===it))throw new Error('passive '+cfg.passive);}
+  const many=id=>game.items.getObjectByID(id)?.validSlots.length>1&&/Enhancement/.test(id), wear=(list,passive)=>{ for(const id of [...list.filter(i=>!many(i)),...list.filter(many)]){const it=game.items.getObjectByID(id); if(!it)throw new Error('item '+id); const q=it.validSlots[0].allowQuantity?1e7:1; game.bank.addItem(it,q,false,false,true,false); P.equipItem(it,0,many(id)?it.validSlots.find(s=>P.equipment.getItemInSlot(s.id)===game.emptyEquipmentItem)??it.validSlots[0]:it.validSlots[0],q);}
+    if(passive){const it=game.items.getObjectByID(passive),sl=game.equipmentSlots.getObjectByID('melvorD:Passive'); sl.requirements=[]; game.bank.addItem(it,1,false,false,true,false); P.equipItem(it,0,sl,1); if(!P.equipment.equippedArray.some(e=>e.slot===sl&&e.item===it))throw new Error('passive '+passive);} };
+  wear(cfg.equip||[],cfg.passive);
+  // cfg.outs: other equipment for some monsters of a dungeon, put on before each of them
+  const outs=new Map((cfg.outs||[]).map(o=>[o.mon,o])), oNew=C.createNewEnemy; let dressed=null; if(outs.size) C.createNewEnemy=function(){ const o=outs.get(this.selectedMonster.id); if(o&&o!==dressed){ dressed=o; for(const e of [...P.equipment.equippedArray]) if(!/Summon/.test(e.slot.localID)&&e.item!==game.emptyEquipmentItem) P.unequipItem(0,e.slot); wear(o.equip,o.passive); } return oNew.apply(this,arguments); };
   game.summoning.actions.forEach(r=>game.summoning.marksUnlocked.set(r,cfg.marks??61));      // familiars worn, every synergy unlocked
   (cfg.familiars||[]).forEach((id,n)=>{const it=game.items.getObjectByID(id); game.bank.addItem(it,1e7,false,false,true,false); P.equipItem(it,0,it.validSlots[n],1e7);});
   if(cfg.food){const f=game.items.getObjectByID(cfg.food); game.bank.addItem(f,1e7,false,false,true,false); P.equipFood(f,1e7);}
@@ -64,7 +67,7 @@ var __sim=function(cfg){
   for(let i=0;i<400&&!(C.fightInProgress&&C.isActive);i++)game.tick(); C.computeAllStats(); const mm={}; for(const k of (cfg.mods||[])){try{const v=P.modifiers[k]; if(v)mm[k]=v}catch(e){}} const st2={mods:mm,maxHit:P.stats.maxHit,minHit:P.stats.minHit,accuracy:P.stats.accuracy,interval:P.stats.attackInterval,maxHP:P.stats.maxHitpoints,hit:P.stats.hitChance,evasion:{...P.stats.evasion},res:P.stats.getResistance(game.normalDamage)};
   P.consumePrayerPoints=oPP; E0.clampDamageValue=oC; E0.attack=oA; const used={cons:(u0-cons())/(N*TICK_INTERVAL/3.6e6),tabs:(game.stats.Summoning.get(SummoningStats.TabletsUsed)-tab0)/(N*TICK_INTERVAL/3.6e6),eAtt:eAtt/(N*TICK_INTERVAL/3.6e6),eHit:eHit/(N*TICK_INTERVAL/3.6e6),charges:(game.stats.Herblore.get(HerbloreStats.ChargesUsed)-pc0)/(N*TICK_INTERVAL/3.6e6),pu:game.stats.Herblore.get(HerbloreStats.PotionsUsed)-pu0,reuse:game.potions.autoReuseActions.size,pp:pp/(N*TICK_INTERVAL/3.6e6),potions:cfg.potion?(pot0-game.bank.getQty(game.items.getObjectByID(cfg.potion)))/(N*TICK_INTERVAL/3.6e6):0,ammo:(q0-quiver())/(N*TICK_INTERVAL/3.6e6),runes:(cfg.runes||[]).map((r,i)=>(runes0[i]-game.bank.getQty(game.items.getObjectByID(r)))/(N*TICK_INTERVAL/3.6e6))};
   P.damage=oD;P.heal=oH;P.eatFood=oEat;
-  C.onEnemyDeath=oE;C.onSelection=oS;C.onPlayerDeath=oP;C.loot.add=oL; delete game.summoning.rollForMark;
+  if(outs.size)delete C.createNewEnemy; C.onEnemyDeath=oE;C.onSelection=oS;C.onPlayerDeath=oP;C.loot.add=oL; delete game.summoning.rollForMark;
   try{C.stop(true,true)}catch(e){}
   const h=N*TICK_INTERVAL/3.6e6, xp={};
   for(const s of game.skills.allObjects){const d=s.xp-xp0[s.localID]; if(d>0.001)xp[s.localID]=+(d/h).toFixed(1);}

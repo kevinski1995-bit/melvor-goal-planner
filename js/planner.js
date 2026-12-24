@@ -969,7 +969,12 @@ class Planner extends Core {
       const y = { ...x, u: [...w, v] }; if (x.u[1] === 1 && w[0] !== 'gp') y.h = 1; const st = this.copy(a); st.cm = a.cm; try { const t = this.play(st, t0, y, k, Infinity, null); if (Math.abs(t - t1) > 1e-4 || Math.abs(st.gp - b.gp) > 0.01) return x; for (let i = 0; i < this.nI; i++) if (Math.abs(st.items[i] - b.items[i]) > 0.001) return x } catch (e) { if (e instanceof Short) return x; throw e } n++; return y })
     if (!n) return p; const q = this.plan(g); try { this.simulate(q) } catch (e) { if (e instanceof Short) return p; throw e } return Math.abs(q.T - p.T) < 1 ? q : p
   }
-  clean(p) { const o = []; p.genes.forEach((x, k) => { if (x.k === 'buy' && this.passing(p, k)) return; if (x.k === 'cut') { if (o.length && o[o.length - 1].k !== 'cut') o.push(x); return } if (!p.n[k] && !p.logs[k].length) return; const y = o[o.length - 1]; if (y && x.k === 'do' && y.k === 'do' && y.a === x.a && y.c === x.c && x.u[0] !== 'sec' && y.u[0] !== 'sec' && ['e', 'h', 'f', 'd', 'sd'].every(i => String(x[i] || '') === String(y[i] || ''))) { o[o.length - 1] = x; return } o.push(x) }); return o }
+  /* two blocks that do the same, the second right after the first, as one block; null where that would be something else: a block for money sells what it makes, and what the second one asks for may only be there because of the first */
+  join(y, x) {
+    if (x.k !== 'do' || y.k !== 'do' || x.apart || y.a !== x.a || (y.c || 0) !== (x.c || 0) || !['e', 'h', 'f', 'd', 'sd'].every(i => String(x[i] || '') === String(y[i] || '')) || this.earns(x.u) !== this.earns(y.u)) return null
+    const [k, i, n] = x.u, [q, j, m] = y.u; if (k === 'sec') return q === 'sec' ? { ...x, u: [k, i, m + n, ...x.u.slice(3)] } : null; return q !== 'sec' && (k === q && i === j || k === 'xp' || k === 'mxp') ? x : null
+  }
+  clean(p) { const o = []; p.genes.forEach((x, k) => { if (x.k === 'buy' && this.passing(p, k)) return; if (x.k === 'cut') { if (o.length && o[o.length - 1].k !== 'cut') o.push(x); return } if (!p.n[k] && !p.logs[k].length) return; const y = o[o.length - 1]; const z = y && this.join(y, x); if (z) { o[o.length - 1] = z; return } o.push(x) }); return o }
   /* the plan without everything that hangs on a rare thing: the actions (no fights) that ask for item i, what only they can make and the blocks that use it, and i itself. The gaps are closed in other ways: while limit, fixes, these actions cannot be chosen.
      One by one these blocks never go, because the way to i is paid as long as one of them is left */
   shun(p, i, limit = Infinity, fixes = 200) {
