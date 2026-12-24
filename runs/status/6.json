@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:03",
+ "time": "2026-12-24T10:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.8,
+ "load": 5.1,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "09:49:11 all99      1626.91 -> 1626.21 h, 171 s | 568.10 to 771.34 h: 1626.91 -> 1626.91 h, free 202.25, program 202.14, 0 of 0 exchanges",
   "09:49:42 item_Ancient_Platelegs_T_G 162.23 -> 162.23 h, 30 s | 84.93 to 144.93 h: 162.23 -> 162.23 h, free 40.28, program 40.28, 0 of 0 exchanges",
   "09:56:54 all99      1626.21 -> 1626.20 h, 432 s | 426.74 to 765.89 h: 1626.21 -> 1626.21 h, free 312.49, program 310.85, 0 of 7 exchanges",
   "09:59:27 all90      920.58 -> 920.58 h, 153 s | 294.52 to 555.68 h: 920.58 -> 920.58 h, free 223.37, program 224.86, 0 of 0 exchanges",
   "10:00:25 item_Gods_Enhancement_3_Augmented 828.35 -> 828.35 h, 57 s | 291.52 to 515.08 h: 828.35 -> 828.35 h, free 79.91, program 79.81, 0 of 0 exchanges",
-  "10:01:47 all80      551.47 -> 551.47 h, 81 s | 27.99 to 159.22 h: 551.47 -> 551.47 h, free 130.48, program 129.03, 0 of 7 exchanges"
+  "10:01:47 all80      551.47 -> 551.47 h, 81 s | 27.99 to 159.22 h: 551.47 -> 551.47 h, free 130.48, program 129.03, 0 of 7 exchanges",
+  "10:06:51 all99      1626.20 -> 1625.05 h, 303 s | 28.80 to 520.21 h: 1626.20 -> 1626.20 h, free 425.78, program 424.02, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:02:39 fletch90   95.036 -> 95.036 h 63 blocks 1679 | coins 0.00/0 omit 0.00/9 hoist 0.00/4 forgo 0.00/1 invest 0.00/45 later 0.00/3 unload 0.00/0 looks 0.00/0 guards 0.00/3 trim 0.00/0 kitchen 0.00/0 anneal 0.00/69",
-  "10:02:55 all90      920.596 -> 920.583 h 904 blocks 213 | stretch 0.01/175 invest 0.00/154 looks 0.00/154 omit 0.00/75 kitchen 0.00/22 forgo 0.00/12 coins 0.00/0 hoist 0.00/99 later 0.00/39 guards 0.00/20 trim 0.00/6 unl",
-  "10:03:08 craft40    2.033 -> 2.033 h 15 blocks 2300 near 2.0"
+  "10:04:47 rune10     0.167 -> 0.167 h 4 blocks 18021",
+  "10:05:12 rune20     0.395 -> 0.395 h 10 blocks 11293",
+  "10:05:51 rune30     0.889 -> 0.890 h 11 blocks 12606 mine60@0.3 0.9"
  ]
 }
