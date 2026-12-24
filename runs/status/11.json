@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T14:52",
- "stage": "check",
+ "time": "2026-12-24T14:57",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.9,
- "free": 12.5,
+ "jobs": 2,
+ "load": 5.7,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "13:23:39 all99      1617.88 -> 1617.88 h, 66 s | 208.91 to 458.73 h: 1617.88 -> 1617.88 h, free 255.51, program 255.14, 0 of 0 exchanges",
   "13:51:07 magic99    307.62 -> 307.62 h, 1 s | 155.17 to 225.30 h: 307.62 -> 307.62 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "13:54:20 all99      1617.87 -> 1617.87 h, 193 s | 587.10 to 888.25 h: 1617.87 -> 1617.87 h, free 290.09, program 284.22, 0 of 7 exchanges",
   "13:56:43 all90      918.62 -> 918.62 h, 143 s | 143.31 to 433.75 h: 918.62 -> 918.62 h, free 262.32, program 261.34, 0 of 7 exchanges",
   "13:56:53 wc99m_over 273.36 -> 273.36 h, 9 s | 197.20 to 272.16 h: 273.36 -> 273.36 h, free 72.64, program 72.64, 0 of 0 exchanges",
-  "14:27:23 magic99    307.62 -> 307.62 h, 17 s | 94.04 to 163.28 h: 307.62 -> 307.62 h, free 205.43, program 205.43, 0 of 0 exchanges"
+  "14:27:23 magic99    307.62 -> 307.62 h, 17 s | 94.04 to 163.28 h: 307.62 -> 307.62 h, free 205.43, program 205.43, 0 of 0 exchanges",
+  "14:55:25 magic99    307.62 -> 307.62 h, 10 s | 125.21 to 185.21 h: 307.62 -> 307.62 h, free 174.69, program 174.68, 0 of 0 exchanges"
  ],
  "plans": [
-  "13:00:34 round 0: 17 goals, 300 s each",
-  "13:51:05 round 0: 17 goals, 300 s each",
-  "14:27:05 round 0: 17 goals, 300 s each"
+  "14:27:05 round 0: 17 goals, 300 s each",
+  "14:55:14 round 0: 17 goals, 300 s each",
+  "14:55:27 all70      268.737 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:670:91)"
  ]
 }
