@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:00",
+ "time": "2026-12-24T07:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 2.9,
+ "load": 5.4,
+ "free": 3.8,
  "lp": true,
  "trade": [
-  "06:45:28 all90      923.61 -> 923.56 h, 335 s | 244.12 to 847.89 h: 923.61 -> 923.61 h, free 381.92, program 380.93, 0 of 0 exchanges",
-  "06:46:54 att99      200.31 -> 200.31 h, 85 s | 0.00 to 60.00 h: 200.31 -> 200.31 h, free 8.46, program 8.35, 0 of 7 exchanges",
-  "06:47:56 all80      551.71 -> 551.71 h, 61 s | 128.97 to 266.64 h: 551.71 -> 551.71 h, free 120.36, program 120.45, 0 of 0 exchanges",
   "06:53:15 all99      1641.17 -> 1640.39 h, 319 s | 435.25 to 936.77 h: 1641.17 -> 1641.17 h, free 449.80, program 436.65, 0 of 7 exchanges",
   "06:55:10 dung_Earth_God_Dungeon 204.89 -> 204.89 h, 114 s | 45.68 to 105.68 h: 204.89 -> 204.89 h, free 35.75, program 34.49, 0 of 7 exchanges",
-  "06:57:53 all90      923.52 -> 923.52 h, 162 s | 15.17 to 189.31 h: 923.52 -> 923.52 h, free 194.86, program 193.81, 0 of 7 exchanges"
+  "06:57:53 all90      923.52 -> 923.52 h, 162 s | 15.17 to 189.31 h: 923.52 -> 923.52 h, free 194.86, program 193.81, 0 of 7 exchanges",
+  "07:01:50 all99      1640.39 -> 1640.38 h, 237 s | 1070.87 to 1360.99 h: 1640.39 -> 1640.39 h, free 126.03, program 125.90, 0 of 0 exchanges",
+  "07:02:05 fire99m_over 785.08 -> 785.08 h, 15 s | 321.21 to 445.77 h: 785.08 -> 785.08 h, free 152.42, program 152.23, 0 of 0 exchanges",
+  "07:03:31 all99      1640.38 -> 1640.38 h, 85 s | 1217.35 to 1455.58 h: 1640.38 -> 1640.38 h, free 42.10, program 42.03, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:56:01 hp50       14.443 -> 14.443 h 49 blocks 216 def70@0.0 14.5",
-  "06:56:33 hp60       27.668 -> 27.668 h 78 blocks 90",
-  "06:57:28 hp70       55.004 -> 54.970 h 139 blocks 251 near 57.5"
+  "07:04:23 range10    0.355 -> 0.355 h 10 blocks 3605 near 0.4",
+  "07:04:47 range20    0.998 -> 0.998 h 16 blocks 1332",
+  "07:05:33 hp90       208.217 -> 208.211 h 177 blocks 37 | unload 0.01/45 guards 0.00/0 trim 0.00/0 looks 0.00/2 forgo 0.00/7 invest 0.00/16 later 0.00/0 hoist 0.00/7 omit 0.00/15 coins 0.00/19 stretch 0.00/22 kitchen 0.00"
  ]
 }
