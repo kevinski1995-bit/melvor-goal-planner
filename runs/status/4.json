@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T03:09",
+ "time": "2026-12-24T03:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.8,
+ "load": 4.8,
+ "free": 2.3,
  "lp": true,
  "trade": [
   "02:44:01 all99m_over 6074.62 -> 6074.36 h, 433 s | 2638.02 to 3503.52 h: 6074.36 -> 6074.36 h, free 686.99, program 684.33, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "03:08:01 all99      1662.41 -> 1662.39 h, 184 s | 311.73 to 759.03 h: 1662.41 -> 1662.41 h, free 417.19, program 416.61, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:08:12 magic90    191.510 -> 191.510 h 63 blocks 467 | hoist 0.00/12 invest 0.00/61 kitchen 0.00/0 trim 0.00/0 forgo 0.00/1 looks 0.00/0 guards 0.00/0 coins 0.00/0 unload 0.00/0 later 0.00/1 anneal 0.00/60",
-  "03:08:37 fish10     0.293 -> 0.293 h 5 blocks 22444",
-  "03:09:19 fish20     0.700 -> 0.700 h 8 blocks 13962 thiev10@0.2 0.7"
+  "03:09:45 fish30     1.722 -> 1.722 h 10 blocks 4968",
+  "03:13:30 all70      269.506 -> 269.499 h 480 blocks 396 | stretch 0.01/241 guards 0.00/6 invest 0.00/230 later 0.00/9 kitchen 0.00/15 unload 0.00/108 hoist 0.00/30 coins 0.00/33 forgo 0.00/6 looks 0.00/124 trim 0.00/9",
+  "03:13:57 fish40     3.280 -> 3.280 h 16 blocks 2682"
  ]
 }
