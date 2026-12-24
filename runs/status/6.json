@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:22",
+ "time": "2026-12-24T01:27",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 6.1,
+ "load": 5.4,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "01:12:14 all99      1702.01 -> 1701.98 h, 292 s | 119.97 to 399.22 h: 1702.01 -> 1702.01 h, free 247.82, program 246.80, 0 of 7 exchanges",
-  "01:12:16 wc99       138.46 -> 138.46 h, 1 s | stored under other rules",
   "01:22:09 all99      1701.98 -> 1701.06 h, 593 s | 370.62 to 779.38 h: 1701.98 -> 1701.98 h, free 382.27, program 371.71, 0 of 7 exchanges",
   "01:22:11 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
   "01:22:12 astro99    149.87 -> 149.87 h, 1 s | stored under other rules",
-  "01:22:13 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
+  "01:22:13 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:24:51 all70      275.92 -> 273.21 h, 158 s | 6.16 to 66.16 h: 275.33 -> 275.33 h, free 55.14, program 53.82, 0 of 7 exchanges",
+  "01:24:52 cook99m_over 714.70 -> 714.70 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:17:16 slay70     - -> 62.217 h 111 blocks 101 adopt 62.2 slay80 68.8 | trim 0.01/14 hoist 0.00/24 stretch 0.00/38 invest 0.00/25 guards 0.00/0 later 0.00/0 forgo 0.00/14 coins 0.00/0 kitchen 0.00/1 looks 0.00/19",
   "01:17:58 pray70     - -> 58.600 h 164 blocks 26 adopt 58.6 | invest 0.03/49 stretch 0.00/18 hoist 0.00/26 forgo 0.00/6 looks 0.00/32 coins 0.00/3 guards 0.00/0 trim 0.00/0 later 0.00/0 kitchen 0.00/0",
-  "01:21:27 slay80     - -> 116.874 h 161 blocks 190 adopt 117.1 near 161.0 | stretch 0.18/62 trim 0.03/3 coins 0.00/17 later 0.00/0 invest 0.00/31 hoist 0.00/15 guards 0.00/1 forgo 0.00/11 looks 0.00/0 kitchen 0.00/1"
+  "01:21:27 slay80     - -> 116.874 h 161 blocks 190 adopt 117.1 near 161.0 | stretch 0.18/62 trim 0.03/3 coins 0.00/17 later 0.00/0 invest 0.00/31 hoist 0.00/15 guards 0.00/1 forgo 0.00/11 looks 0.00/0 kitchen 0.00/1",
+  "01:25:40 pray80     - -> 109.452 h 179 blocks 142 adopt 109.5 cook99m@2.0 109.5 | forgo 0.00/21 later 0.00/0 looks 0.00/3 invest 0.00/46 guards 0.00/0 coins 0.00/0 kitchen 0.00/10 stretch 0.00/39 hoist 0.00/14 trim 0.00/"
  ]
 }
