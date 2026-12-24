@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T13:19",
+ "time": "2026-12-24T13:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 7.3,
+ "load": 4.7,
+ "free": 5,
  "lp": true,
  "trade": [
-  "12:16:29 all90      919.78 -> 919.71 h, 142 s | 294.14 to 481.07 h: 919.78 -> 919.78 h, free 165.23, program 166.61, 0 of 0 exchanges",
   "12:17:22 agi90      125.09 -> 125.09 h, 52 s | 0.00 to 60.00 h: 125.09 -> 125.09 h, free 11.15, program 10.06, 0 of 7 exchanges",
   "12:21:11 all80      551.45 -> 551.45 h, 228 s | 7.34 to 248.47 h: 551.45 -> 551.45 h, free 215.30, program 214.42, 0 of 7 exchanges",
   "13:14:41 all99      1618.11 -> 1618.04 h, 318 s | 137.09 to 544.04 h: 1618.11 -> 1618.11 h, free 372.81, program 371.11, 0 of 7 exchanges",
   "13:17:57 all90      918.62 -> 918.62 h, 195 s | 156.70 to 386.94 h: 918.62 -> 918.62 h, free 204.95, program 204.71, 0 of 0 exchanges",
-  "13:18:52 agi90      125.09 -> 125.09 h, 53 s | 0.00 to 60.00 h: 125.09 -> 125.09 h, free 11.15, program 10.20, 0 of 7 exchanges"
+  "13:18:52 agi90      125.09 -> 125.09 h, 53 s | 0.00 to 60.00 h: 125.09 -> 125.09 h, free 11.15, program 10.20, 0 of 7 exchanges",
+  "13:20:37 all80      551.45 -> 551.45 h, 104 s | 16.07 to 116.84 h: 551.45 -> 551.45 h, free 90.19, program 89.85, 0 of 7 exchanges"
  ],
  "plans": [
-  "13:14:50 item_Ancient_Platelegs_T_G 161.486 -> 161.400 h 152 blocks 213  161.5 | stretch 0.07/66 invest 0.01/31 forgo 0.00/7 omit 0.00/15 looks 0.00/0 hoist 0.00/6 unload 0.00/12 guards 0.00/0 coins 0.00/0 kitchen 0.00/1",
-  "13:15:41 item_Guardian_Amulet 676.517 -> 676.266 h 574 blocks 0 | trim 0.19/12 later 0.06/15 hoist 0.00/17 coins 0.00/0 forgo 0.00/16 looks 0.00/16 kitchen 0.00/13 omit 0.00/15 invest 0.00/15 unload 0.00/14",
-  "13:19:12 item_Dragon_Enhancement_Superior 759.291 -> 759.275 h 316 blocks 6 behind item_Big_Ron 901.1 | stretch 0.02/23 invest 0.00/15 forgo 0.00/15 hoist 0.00/16 unload 0.00/23 coins 0.00/0 guards 0.00/0 trim 0.00/1 kit"
+  "13:19:12 item_Dragon_Enhancement_Superior 759.291 -> 759.275 h 316 blocks 6 behind item_Big_Ron 901.1 | stretch 0.02/23 invest 0.00/15 forgo 0.00/15 hoist 0.00/16 unload 0.00/23 coins 0.00/0 guards 0.00/0 trim 0.00/1 kit",
+  "13:19:44 item_Adamant_Battleaxe 4.548 -> 4.543 h 69 blocks 490",
+  "13:22:32 item_Gods_Enhancement_Superior 1273.184 -> 1262.537 h 623 blocks 12 | stretch 4.92/19 trim 4.74/15 guards 0.98/9 later 0.01/16 forgo 0.00/22 invest 0.00/16 omit 0.00/15 coins 0.00/0 kitchen 0.00/15 unload 0.00/8"
  ]
 }
