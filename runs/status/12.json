@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:18",
+ "time": "2026-12-24T06:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.6,
+ "load": 6,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "05:58:45 all99      1642.61 -> 1642.54 h, 261 s | 230.97 to 956.12 h: 1642.61 -> 1642.61 h, free 651.64, program 651.05, 0 of 0 exchanges",
-  "06:03:56 item_Poison_Virulence_Gloves 1680.04 -> 1680.04 h, 310 s | 30.39 to 718.65 h: 1680.04 -> 1680.04 h, free 335.32, program 325.31, 0 of 7 exchanges",
   "06:09:04 all99      1642.53 -> 1642.25 h, 307 s | 611.90 to 1058.47 h: 1642.53 -> 1642.53 h, free 399.77, program 389.67, 0 of 7 exchanges",
   "06:11:23 all90      924.56 -> 924.56 h, 138 s | 3.58 to 477.79 h: 924.56 -> 924.56 h, free 411.80, program 411.01, 0 of 0 exchanges",
   "06:11:31 rune99m    718.03 -> 718.03 h, 8 s | 0.00 to 99.21 h: 718.03 -> 718.03 h, free 134.56, program 134.64, 0 of 0 exchanges",
-  "06:15:33 all80      551.74 -> 551.74 h, 242 s | 198.67 to 521.31 h: 551.74 -> 551.74 h, free 198.25, program 198.06, 0 of 0 exchanges"
+  "06:15:33 all80      551.74 -> 551.74 h, 242 s | 198.67 to 521.31 h: 551.74 -> 551.74 h, free 198.25, program 198.06, 0 of 0 exchanges",
+  "06:22:53 all99      1641.98 -> 1641.53 h, 439 s | 0.00 to 991.49 h: 1641.98 -> 1641.98 h, free 875.13, program 863.21, 0 of 7 exchanges",
+  "06:22:59 att99      200.31 -> 200.31 h, 6 s | 62.44 to 122.44 h: 200.31 -> 200.31 h, free 0.03, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:14:48 dung_Miolite_Caves 9.640 -> 9.634 h 65 blocks 175",
-  "06:17:13 dung_Infernal_Stronghold 116.609 -> 116.179 h 186 blocks 94 astro60@1.4 116.4 | stretch 0.16/46 kitchen 0.08/7 unload 0.02/11 looks 0.00/7 hoist 0.00/7 forgo 0.00/14 trim 0.00/0 later 0.00/0 invest 0.00/15 coins",
-  "06:17:56 all40      47.025 -> 46.969 h 204 blocks 595"
+  "06:19:38 dung_Into_the_Mist 694.627 -> 675.667 h 325 blocks 17 | trim 8.51/3 unload 6.17/22 looks 1.02/10 invest 1.01/26 forgo 0.70/9 stretch 0.13/16 later 0.05/1 coins 0.00/0 omit 0.00/16 guards 0.00/0 hoist 0.00/32 kit",
+  "06:22:30 dung_StrongholdOfDragons 306.622 -> 301.973 h 292 blocks 185 | stretch 4.25/21 coins 0.16/17 forgo 0.14/14 trim 0.09/2 hoist 0.00/16 omit 0.00/15 invest 0.00/18 guards 0.00/0 looks 0.00/15 kitchen 0.00/1 unload ",
+  "06:22:48 all99m_over 6004.246 -> 6002.006 h 3058 blocks 52 | stretch 5.56/161 ladder 0.35/77 rotate 0.09/77 looks 0.00/80 rungs 0.00/138 hoist 0.00/80 coins 0.00/75 forgo 0.00/48 later 0.00/76"
  ]
 }
