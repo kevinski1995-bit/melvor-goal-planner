@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:38",
+ "time": "2026-12-24T03:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 3.9,
+ "load": 5.6,
+ "free": 5,
  "lp": true,
  "trade": [
-  "03:26:46 all99m_over 6057.97 -> 6046.49 h, 487 s | 3543.17 to 5201.45 h: 6057.97 -> 6057.97 h, free 1590.11, program 1506.30, 0 of 7 exchanges",
   "03:30:34 all99      1657.45 -> 1657.36 h, 227 s | 903.97 to 1121.85 h: 1657.45 -> 1657.45 h, free 151.81, program 152.15, 0 of 0 exchanges",
   "03:31:02 item_Cursed_Hands 1888.63 -> 1888.63 h, 28 s | 946.14 to 1540.75 h: 1888.63 -> 1888.63 h, free 0.38, program 0.00, 0 of 0 exchanges",
   "03:35:18 all99      1657.36 -> 1657.05 h, 255 s | 702.29 to 932.97 h: 1657.36 -> 1657.36 h, free 178.73, program 176.75, 0 of 7 exchanges",
   "03:36:29 all80      554.19 -> 554.19 h, 71 s | 136.39 to 210.44 h: 554.19 -> 554.19 h, free 76.95, program 77.07, 0 of 0 exchanges",
-  "03:36:53 magic80    83.47 -> 83.47 h, 23 s | 19.56 to 79.56 h: 83.47 -> 83.47 h, free 61.90, program 61.90, 0 of 0 exchanges"
+  "03:36:53 magic80    83.47 -> 83.47 h, 23 s | 19.56 to 79.56 h: 83.47 -> 83.47 h, free 61.90, program 61.90, 0 of 0 exchanges",
+  "03:39:24 all80      553.68 -> 553.68 h, 55 s | 1.88 to 112.38 h: 553.68 -> 553.68 h, free 106.73, program 106.32, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:35:18 wc80       39.630 -> 39.630 h 50 blocks 1892 agi80@0.1 39.6",
-  "03:37:51 wc90       78.895 -> 78.892 h 51 blocks 2672 | anneal 0.00/91 unload 0.00/0 coins 0.00/0 kitchen 0.00/0 trim 0.00/0 guards 0.00/1 later 0.00/4 forgo 0.00/1 invest 0.00/37 looks 0.00/0 hoist 0.00/1",
-  "03:37:56 all40      47.138 -> 47.099 h 208 blocks 655 chain 134.2 -> 134.2"
+  "03:42:24 astro10    0.192 -> 0.192 h 1 blocks 42929 near 0.2",
+  "03:42:47 astro20    0.405 -> 0.405 h 2 blocks 42778",
+  "03:43:06 agi90      125.097 -> 125.097 h 50 blocks 974 | omit 0.00/25 coins 0.00/0 kitchen 0.00/0 later 0.00/1 unload 0.00/0 hoist 0.00/12 trim 0.00/0 invest 0.00/30 anneal 0.00/61 looks 0.00/0 forgo 0.00/2 guards 0.00/3"
  ]
 }
