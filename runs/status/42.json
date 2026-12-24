@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:20",
+ "time": "2026-12-24T05:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 6.7,
+ "load": 5.5,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "04:58:00 rune99     136.23 -> 136.23 h, 16 s | 18.31 to 78.31 h: 136.23 -> 136.23 h, free 117.66, program 117.66, 0 of 0 exchanges",
-  "04:59:47 all80      552.41 -> 552.40 h, 107 s | 391.23 to 508.13 h: 552.41 -> 552.40 h, free 69.22, program 68.92, 1 of 8 exchanges",
   "05:05:48 all99      1645.64 -> 1645.64 h, 360 s | 918.30 to 1163.32 h: 1645.64 -> 1645.64 h, free 180.85, program 175.41, 0 of 7 exchanges",
   "05:06:15 str90      99.97 -> 99.97 h, 27 s | 7.08 to 67.08 h: 99.97 -> 99.97 h, free 3.57, program 3.57, 0 of 0 exchanges",
   "05:12:16 all90      926.42 -> 926.21 h, 360 s | 376.05 to 578.48 h: 926.42 -> 926.42 h, free 180.74, program 178.92, 0 of 7 exchanges",
-  "05:20:20 all99      1644.39 -> 1643.98 h, 483 s | 617.59 to 1305.49 h: 1644.39 -> 1644.39 h, free 499.98, program 461.51, 0 of 1 exchanges"
+  "05:20:20 all99      1644.39 -> 1643.98 h, 483 s | 617.59 to 1305.49 h: 1644.39 -> 1644.39 h, free 499.98, program 461.51, 0 of 1 exchanges",
+  "05:21:02 wc99       138.46 -> 138.46 h, 41 s | 0.00 to 60.00 h: 138.46 -> 138.46 h, free 78.59, program 78.22, 0 of 7 exchanges",
+  "05:24:14 all99      1643.98 -> 1643.98 h, 192 s | 175.85 to 382.37 h: 1643.98 -> 1643.98 h, free 206.88, program 206.60, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:19:25 range60    17.873 -> 17.857 h 123 blocks 342",
   "05:20:04 all99      1645.639 -> 1644.391 h 1209 blocks 25 | invest 0.96/81 later 0.27/75 stretch 0.02/79 omit 0.00/75 kitchen 0.00/78 forgo 0.00/18 unload 0.00/54 coins 0.00/75 trim 0.00/16 guards 0.00/103 looks 0.00/82 ",
-  "05:20:19 range70    32.397 -> 32.355 h 134 blocks 75 near 45.0"
+  "05:20:19 range70    32.397 -> 32.355 h 134 blocks 75 near 45.0",
+  "05:22:39 range80    55.865 -> 55.828 h 178 blocks 61 | stretch 0.02/16 trim 0.02/16 later 0.00/0 omit 0.00/30 forgo 0.00/5 coins 0.00/0 guards 0.00/0 unload 0.00/0 kitchen 0.00/1 looks 0.00/35 hoist 0.00/15 invest 0.00/1"
  ]
 }
