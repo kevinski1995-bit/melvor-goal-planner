@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:54",
+ "time": "2026-12-24T05:59",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 7.2,
+ "load": 5.8,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "05:30:48 magic99    321.08 -> 321.08 h, 24 s | 9.44 to 112.00 h: 321.08 -> 321.08 h, free 103.69, program 103.63, 0 of 0 exchanges",
-  "05:36:13 all90      925.09 -> 925.03 h, 324 s | 377.97 to 564.38 h: 925.09 -> 925.09 h, free 151.23, program 149.38, 0 of 7 exchanges",
-  "05:42:11 all99      1643.84 -> 1643.84 h, 358 s | 798.35 to 1175.90 h: 1643.84 -> 1643.84 h, free 298.77, program 270.64, 0 of 7 exchanges",
-  "05:42:49 rune99m_over 720.47 -> 720.47 h, 37 s | 104.39 to 263.30 h: 720.47 -> 720.47 h, free 182.90, program 181.15, 0 of 7 exchanges",
   "05:51:09 all99      1643.84 -> 1643.18 h, 499 s | 0.00 to 1128.08 h: 1643.84 -> 1643.84 h, free 1005.47, program 961.26, 0 of 5 exchanges",
-  "05:54:00 all90      925.03 -> 925.03 h, 171 s | 285.04 to 580.26 h: 925.03 -> 925.03 h, free 263.96, program 263.46, 0 of 0 exchanges"
+  "05:54:00 all90      925.03 -> 925.03 h, 171 s | 285.04 to 580.26 h: 925.03 -> 925.03 h, free 263.96, program 263.46, 0 of 0 exchanges",
+  "05:54:40 summ90     129.98 -> 129.98 h, 38 s | 52.96 to 112.96 h: 129.98 -> 129.98 h, free 74.44, program 74.44, 0 of 0 exchanges",
+  "05:56:11 all80      551.88 -> 551.88 h, 91 s | 131.03 to 231.28 h: 551.88 -> 551.88 h, free 87.17, program 87.24, 0 of 0 exchanges",
+  "05:58:11 all99      1642.61 -> 1642.61 h, 119 s | 223.19 to 420.61 h: 1642.61 -> 1642.61 h, free 199.39, program 199.29, 0 of 0 exchanges",
+  "05:58:41 wc99m_over 273.54 -> 273.54 h, 30 s | 154.45 to 240.60 h: 273.54 -> 273.54 h, free 92.66, program 92.14, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:47:04 dung_Volcanic_Cave 19.411 -> 19.398 h 115 blocks 244",
-  "05:47:37 dung_Bandit_Base 2.809 -> 2.809 h 39 blocks 164",
-  "05:48:23 dung_Hall_of_Wizards 4.435 -> 4.427 h 78 blocks 565 str70@0.0 4.4"
+  "05:57:22 all60      141.697 -> 141.639 h 405 blocks 536 | stretch 0.06/313 kitchen 0.00/8 later 0.00/33 coins 0.00/63 invest 0.00/75 guards 0.00/15 looks 0.00/46 forgo 0.00/33 unload 0.00/53 hoist 0.00/20 trim 0.00/0 omi",
+  "05:57:38 all99m     6388.764 -> 6383.294 h 2744 blocks 21 | trim 22.26/153 stretch 0.08/83 forgo 0.00/59 guards 0.00/88 spread 0.00/76 rungs 0.00/76 unload 0.00/161 invest 0.00/82 kitchen 0.00/40",
+  "05:58:05 dung_Air_God_Dungeon 53.903 -> 53.903 h 197 blocks 100"
  ]
 }
