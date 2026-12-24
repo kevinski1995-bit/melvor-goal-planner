@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T03:58",
+ "time": "2026-12-24T04:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5,
+ "load": 4.9,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "03:47:41 all80      553.68 -> 553.61 h, 238 s | 111.61 to 437.46 h: 553.68 -> 553.68 h, free 230.12, program 229.28, 0 of 7 exchanges",
-  "03:49:00 all99      1654.90 -> 1652.91 h, 79 s | 29.68 to 521.89 h: 1654.90 -> 1654.90 h, free 427.63, program 427.01, 0 of 0 exchanges",
   "03:49:29 fire99m_over 788.98 -> 788.98 h, 28 s | 238.09 to 355.24 h: 788.98 -> 788.98 h, free 170.65, program 169.05, 0 of 7 exchanges",
   "03:51:56 all70      269.37 -> 269.36 h, 147 s | 140.60 to 210.15 h: 269.37 -> 269.37 h, free 34.11, program 34.65, 0 of 0 exchanges",
   "03:55:45 all90      937.98 -> 937.98 h, 229 s | 274.59 to 562.32 h: 937.98 -> 937.98 h, free 241.12, program 235.75, 0 of 7 exchanges",
-  "03:57:41 item_Poison_Virulence_Ring 1919.28 -> 1919.28 h, 116 s | 0.00 to 455.23 h: 1919.28 -> 1919.28 h, free 344.68, program 344.70, 0 of 0 exchanges"
+  "03:57:41 item_Poison_Virulence_Ring 1919.28 -> 1919.28 h, 116 s | 0.00 to 455.23 h: 1919.28 -> 1919.28 h, free 344.68, program 344.70, 0 of 0 exchanges",
+  "03:59:13 all60      141.91 -> 141.91 h, 91 s | 41.96 to 101.96 h: 141.91 -> 141.91 h, free 39.46, program 39.17, 0 of 7 exchanges",
+  "04:03:33 all99m_over 6037.50 -> 6037.21 h, 259 s | 4702.82 to 5616.40 h: 6037.21 -> 6037.21 h, free 674.15, program 665.59, 0 of 7 exchanges"
  ],
  "plans": [
   "02:09:02 round 0: 17 goals, 300 s each",
