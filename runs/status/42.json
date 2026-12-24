@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:08",
+ "time": "2026-12-24T12:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 9,
+ "load": 5.1,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "11:29:44 slay80     116.22 -> 116.22 h, 7 s | 40.08 to 100.08 h: 116.22 -> 116.22 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "11:33:16 all80      551.45 -> 551.45 h, 210 s | 99.25 to 184.17 h: 551.45 -> 551.45 h, free 63.50, program 62.85, 0 of 7 exchanges",
   "11:56:14 all90      919.78 -> 919.78 h, 51 s | 148.33 to 273.25 h: 919.78 -> 919.78 h, free 118.52, program 118.65, 0 of 0 exchanges",
   "12:01:40 all99      1618.75 -> 1618.75 h, 325 s | 478.15 to 701.53 h: 1618.75 -> 1618.75 h, free 203.60, program 202.78, 0 of 7 exchanges",
   "12:02:12 mine99m    465.98 -> 465.98 h, 31 s | 93.82 to 228.08 h: 465.98 -> 465.98 h, free 134.60, program 133.78, 0 of 7 exchanges",
-  "12:08:30 all90      919.78 -> 919.78 h, 184 s | 295.13 to 532.11 h: 919.78 -> 919.78 h, free 215.71, program 218.83, 0 of 0 exchanges"
+  "12:08:30 all90      919.78 -> 919.78 h, 184 s | 295.13 to 532.11 h: 919.78 -> 919.78 h, free 215.71, program 218.83, 0 of 0 exchanges",
+  "12:10:55 all99      1618.75 -> 1618.75 h, 145 s | 226.31 to 504.07 h: 1618.75 -> 1618.75 h, free 258.41, program 257.85, 0 of 0 exchanges",
+  "12:11:29 mine99m    465.98 -> 465.98 h, 33 s | 110.71 to 227.70 h: 465.98 -> 465.98 h, free 134.60, program 132.29, 0 of 7 exchanges"
  ],
  "plans": [
-  "12:06:06 slay50     16.682 -> 16.682 h 72 blocks 56",
-  "12:07:12 pray50     19.753 -> 19.750 h 116 blocks 152",
-  "12:07:58 slay60     30.406 -> 30.406 h 99 blocks 54"
+  "12:10:32 pray60     29.822 -> 29.811 h 115 blocks 83",
+  "12:12:45 slay70     60.726 -> 60.726 h 114 blocks 34 near 86.2 | omit 0.00/20 guards 0.00/0 trim 0.00/3 kitchen 0.00/0 looks 0.00/22 stretch 0.00/18 invest 0.00/33 coins 0.00/1 later 0.00/0 unload 0.00/0 hoist 0.00/32 fo",
+  "12:13:39 own_agi_CaveClimb 21.337 -> 12.140 h 72 blocks 433 own_shop_Rune_Pickaxe@6.9 17.9"
  ]
 }
