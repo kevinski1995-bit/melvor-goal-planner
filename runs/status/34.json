@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:43",
+ "time": "2026-12-24T02:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 4.2,
+ "load": 6.3,
+ "free": 3.8,
  "lp": true,
  "trade": [
-  "02:21:58 all99      1682.78 -> 1682.78 h, 183 s | 262.41 to 577.20 h: 1682.78 -> 1682.78 h, free 220.91, program 220.18, 0 of 7 exchanges",
-  "02:24:50 all80      555.04 -> 555.04 h, 79 s | 119.74 to 283.60 h: 555.04 -> 555.04 h, free 146.24, program 146.11, 0 of 0 exchanges",
   "02:25:47 hp99       387.16 -> 387.16 h, 57 s | 23.50 to 84.68 h: 387.16 -> 387.16 h, free 4.88, program 4.82, 0 of 7 exchanges",
   "02:34:34 all99m_over 6083.73 -> 6074.62 h, 526 s | 755.93 to 4731.90 h: 6083.64 -> 6083.64 h, free 3156.66, program 3089.67, 0 of 1 exchanges",
   "02:36:20 all70      269.65 -> 269.65 h, 106 s | 85.26 to 154.16 h: 269.65 -> 269.65 h, free 62.93, program 62.93, 0 of 0 exchanges",
-  "02:39:41 summ99m    2336.12 -> 2336.12 h, 200 s | 241.01 to 571.07 h: 2336.12 -> 2336.12 h, free 274.20, program 268.92, 0 of 7 exchanges"
+  "02:39:41 summ99m    2336.12 -> 2336.12 h, 200 s | 241.01 to 571.07 h: 2336.12 -> 2336.12 h, free 274.20, program 268.92, 0 of 7 exchanges",
+  "02:43:22 all99      1674.32 -> 1672.75 h, 220 s | 66.29 to 523.67 h: 1673.33 -> 1673.33 h, free 410.33, program 408.48, 0 of 7 exchanges",
+  "02:44:57 all60      142.21 -> 142.21 h, 95 s | 19.32 to 79.32 h: 142.21 -> 142.21 h, free 48.80, program 48.40, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:40:13 dung_StrongholdOfTheUndead 8.303 -> 8.195 h 50 blocks 500 item_Shield_Of_Melee_Power@0.0 8.2",
-  "02:41:04 dung_StrongholdOfMagic 27.188 -> 27.188 h 113 blocks 104",
-  "02:41:22 all99      1680.423 -> 1672.749 h 1255 blocks 49 | unload 4.22/117 trim 1.77/26 later 1.15/76 stretch 0.30/75 coins 0.23/110 hoist 0.00/76 kitchen 0.00/115 looks 0.00/76 guards 0.00/27 invest 0.00/75 forgo 0.00/"
+  "02:41:22 all99      1680.423 -> 1672.749 h 1255 blocks 49 | unload 4.22/117 trim 1.77/26 later 1.15/76 stretch 0.30/75 coins 0.23/110 hoist 0.00/76 kitchen 0.00/115 looks 0.00/76 guards 0.00/27 invest 0.00/75 forgo 0.00/",
+  "02:43:23 dung_StrongholdOfDragons 318.120 -> 317.090 h 310 blocks 27 | looks 0.75/30 forgo 0.20/7 stretch 0.06/18 trim 0.01/1 invest 0.01/45 unload 0.00/11 later 0.00/1 guards 0.00/1 hoist 0.00/16 kitchen 0.00/6 coins 0.",
+  "02:43:52 dung_StrongholdOfTheGods 990.958 -> 885.847 h 632 blocks 5 | stretch 61.05/22 forgo 41.27/15 kitchen 1.72/19 unload 0.90/12 later 0.13/15 trim 0.04/4 looks 0.00/15 coins 0.00/0 hoist 0.00/22 invest 0.00/12"
  ]
 }
