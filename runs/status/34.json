@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:53",
+ "time": "2026-12-24T08:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 7.4,
+ "load": 4.8,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "08:41:06 cook99m_over 702.68 -> 702.68 h, 120 s | 51.61 to 454.90 h: 702.68 -> 702.68 h, free 367.05, program 365.21, 0 of 7 exchanges",
   "08:43:30 all99      1628.70 -> 1628.70 h, 144 s | 174.36 to 654.59 h: 1628.70 -> 1628.70 h, free 429.45, program 428.17, 0 of 0 exchanges",
   "08:44:53 all90      921.58 -> 921.57 h, 82 s | 62.47 to 213.89 h: 921.58 -> 921.58 h, free 138.71, program 138.64, 0 of 0 exchanges",
   "08:45:14 magic90    167.76 -> 167.76 h, 21 s | 57.34 to 117.34 h: 167.76 -> 167.76 h, free 106.78, program 106.78, 0 of 0 exchanges",
   "08:48:58 all80      551.52 -> 551.52 h, 223 s | 49.23 to 434.49 h: 551.52 -> 551.52 h, free 292.01, program 291.44, 0 of 0 exchanges",
-  "08:53:23 all99      1627.95 -> 1627.95 h, 264 s | 1101.15 to 1297.02 h: 1627.95 -> 1627.95 h, free 109.51, program 109.47, 0 of 0 exchanges"
+  "08:53:23 all99      1627.95 -> 1627.95 h, 264 s | 1101.15 to 1297.02 h: 1627.95 -> 1627.95 h, free 109.51, program 109.47, 0 of 0 exchanges",
+  "08:55:14 dung_Earth_God_Dungeon 203.86 -> 203.86 h, 110 s | 0.00 to 60.00 h: 203.86 -> 203.86 h, free 53.43, program 50.94, 0 of 7 exchanges"
  ],
  "plans": [
-  "08:50:12 all70      268.972 -> 268.955 h 491 blocks 569 | stretch 0.02/313 coins 0.00/26 trim 0.00/20 omit 0.00/75 kitchen 0.00/23 later 0.00/32 looks 0.00/75 hoist 0.00/28 unload 0.00/53 invest 0.00/148 forgo 0.00/11 gu",
-  "08:53:07 smith90    114.255 -> 114.254 h 79 blocks 1233 | anneal 0.00/61 later 0.00/0 invest 0.00/64 kitchen 0.00/0 unload 0.00/0 coins 0.00/0 trim 0.00/0 looks 0.00/0 guards 0.00/0 hoist 0.00/3 forgo 0.00/1 omit 0.00/4",
-  "08:53:24 cook10     0.541 -> 0.541 h 6 blocks 1036"
+  "08:57:47 cook60     11.139 -> 11.107 h 34 blocks 793 mine30@0.9 11.1",
+  "08:57:50 cook70     23.708 -> 23.708 h 46 blocks 190",
+  "08:58:24 cook80     55.201 -> 55.151 h 63 blocks 225"
  ]
 }
