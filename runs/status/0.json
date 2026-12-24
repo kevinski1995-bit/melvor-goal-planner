@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:09",
+ "time": "2026-12-24T00:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.4,
- "free": 6.7,
+ "free": 4,
  "lp": true,
  "trade": [
-  "23:54:31 hp99       388.93 -> 388.93 h, 4 s | 49.39 to 109.39 h: 388.93 -> 388.93 h, free 0.01, program 0.00, 0 of 0 exchanges",
-  "23:56:29 all80      557.78 -> 557.78 h, 117 s | 0.00 to 165.68 h: 557.78 -> 557.78 h, free 163.78, program 162.77, 0 of 7 exchanges",
   "00:04:27 all99      1602.05 -> 1600.92 h, 478 s | 697.16 to 940.13 h: 1602.05 -> 1602.05 h, free 188.08, program 182.36, 0 of 1 exchanges",
   "00:04:31 range99    244.36 -> 244.36 h, 3 s | 73.37 to 133.37 h: 244.36 -> 244.36 h, free 0.10, program 0.00, 0 of 0 exchanges",
   "00:06:45 all70      272.89 -> 272.89 h, 134 s | 50.13 to 110.13 h: 272.89 -> 272.89 h, free 55.32, program 54.58, 0 of 7 exchanges",
-  "00:08:00 all90      939.21 -> 939.21 h, 74 s | 74.67 to 192.23 h: 939.21 -> 939.21 h, free 124.82, program 124.79, 0 of 0 exchanges"
+  "00:08:00 all90      939.21 -> 939.21 h, 74 s | 74.67 to 192.23 h: 939.21 -> 939.21 h, free 124.82, program 124.79, 0 of 0 exchanges",
+  "00:09:05 smith99m_over 808.91 -> 808.91 h, 64 s | 373.87 to 618.30 h: 808.91 -> 808.91 h, free 244.23, program 241.40, 0 of 7 exchanges",
+  "00:11:21 all60      141.67 -> 141.67 h, 135 s | 40.79 to 100.79 h: 141.67 -> 141.67 h, free 39.26, program 38.55, 0 of 7 exchanges"
  ],
  "plans": [
-  "00:02:42 hp60       27.738 -> 27.732 h 97 blocks 120",
-  "00:05:19 hp70       58.390 -> 58.383 h 100 blocks 602 near 58.8 | stretch 0.01/78 later 0.00/0 guards 0.00/0 hoist 0.00/17 forgo 0.00/9 kitchen 0.00/0 trim 0.00/0 invest 0.00/30 coins 0.00/0 looks 0.00/4",
-  "00:07:35 hp80       106.794 -> 106.794 h 176 blocks 12 | hoist 0.00/71 trim 0.00/0 looks 0.00/1 guards 0.00/0 invest 0.00/30 forgo 0.00/11 stretch 0.00/19 kitchen 0.00/4 coins 0.00/0 later 0.00/0"
+  "00:12:31 hp90       229.621 -> 229.621 h 200 blocks 312 | looks 0.00/15 trim 0.00/7 hoist 0.00/23 later 0.00/0 forgo 0.00/14 guards 0.00/1 stretch 0.00/21 coins 0.00/31 kitchen 0.00/6 invest 0.00/19",
+  "00:13:10 range10    0.358 -> 0.358 h 9 blocks 2670 near 0.4",
+  "00:13:36 range20    0.999 -> 0.999 h 16 blocks 611"
  ]
 }
