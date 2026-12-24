@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:17",
+ "time": "2026-12-24T10:22",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 5.3,
+ "load": 5.5,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "09:50:31 all80      551.48 -> 551.48 h, 208 s | 37.67 to 178.69 h: 551.48 -> 551.48 h, free 131.63, program 130.39, 0 of 7 exchanges",
   "09:58:45 all99      1626.57 -> 1626.21 h, 494 s | 192.26 to 941.65 h: 1626.57 -> 1626.57 h, free 692.04, program 668.52, 0 of 5 exchanges",
   "10:04:50 item_Relentless_Fury_Gloves 1968.51 -> 1956.93 h, 364 s | 68.37 to 534.11 h: 1968.51 -> 1956.93 h, free 298.72, program 297.60, 1 of 13 exchanges",
   "10:08:46 all90      920.31 -> 920.06 h, 235 s | 0.00 to 289.64 h: 920.31 -> 920.31 h, free 247.91, program 246.87, 0 of 7 exchanges",
   "10:16:21 all99      1622.62 -> 1622.58 h, 455 s | 367.14 to 1218.74 h: 1622.62 -> 1622.62 h, free 683.48, program 633.01, 0 of 1 exchanges",
-  "10:16:58 item_Spiked_Shell_Ring 1657.13 -> 1657.13 h, 36 s | 1190.49 to 1527.44 h: 1657.13 -> 1657.13 h, free 0.11, program 0.00, 0 of 0 exchanges"
+  "10:16:58 item_Spiked_Shell_Ring 1657.13 -> 1657.13 h, 36 s | 1190.49 to 1527.44 h: 1657.13 -> 1657.13 h, free 0.11, program 0.00, 0 of 0 exchanges",
+  "10:20:24 all99      1622.58 -> 1622.37 h, 206 s | 477.85 to 743.67 h: 1622.58 -> 1622.58 h, free 210.03, program 209.78, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:07:23 astro50    2.887 -> 2.887 h 5 blocks 14935",
-  "10:08:01 astro60    6.080 -> 6.080 h 6 blocks 11943 astro70 6.1",
-  "10:08:24 astro70    13.374 -> 13.374 h 7 blocks 8068"
+  "10:22:25 summ30     3.251 -> 3.237 h 24 blocks 1664 mine40@0.4 3.3",
+  "10:22:44 summ40     6.106 -> 6.106 h 41 blocks 444",
+  "10:22:47 summ50     11.331 -> 11.330 h 53 blocks 171"
  ]
 }
