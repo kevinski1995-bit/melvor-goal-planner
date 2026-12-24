@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:06",
+ "time": "2026-12-24T01:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 4.9,
+ "load": 5.9,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "00:58:12 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "00:58:14 dung_StrongholdOfTheGods 1008.58 -> 1008.58 h, 1 s | stored under other rules",
-  "01:00:57 all99      1722.07 -> 1722.07 h, 162 s | 193.74 to 605.45 h: 1722.07 -> 1722.07 h, free 366.27, program 366.02, 0 of 0 exchanges",
   "01:00:59 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
   "01:01:00 fletch99m_over 993.63 -> 993.63 h, 1 s | stored under other rules",
-  "01:01:02 all80      557.47 -> 557.47 h, 1 s | stored under other rules"
+  "01:01:02 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
+  "01:07:16 all99      1722.07 -> 1707.98 h, 374 s | 1108.17 to 1344.45 h: 1722.07 -> 1721.95 h, free 97.24, program 90.70, 1 of 8 exchanges",
+  "01:07:17 magic99    417.08 -> 417.08 h, 1 s | stored under other rules",
+  "01:09:40 all70      276.72 -> 276.72 h, 142 s | 8.94 to 80.23 h: 276.72 -> 276.72 h, free 65.55, program 62.94, 0 of 7 exchanges"
  ],
  "plans": [
-  "00:57:13 cook10     - -> 0.541 h 6 blocks 2380 adopt 0.6",
-  "00:58:01 cook20     - -> 1.275 h 8 blocks 3151 adopt 1.3 all60@0.1 1.3",
-  "00:58:29 cook30     - -> 2.351 h 16 blocks 794 adopt 2.4"
+  "01:09:03 cook50     - -> 5.637 h 40 blocks 766 adopt 5.7 def80@0.6 5.7",
+  "01:09:35 cook60     - -> 11.146 h 36 blocks 356 adopt 11.2",
+  "01:10:32 cook70     - -> 23.708 h 46 blocks 1050 adopt 23.7 near 24.4"
  ]
 }
