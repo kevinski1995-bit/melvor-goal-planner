@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:29",
+ "time": "2026-12-24T05:34",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.9,
+ "load": 5,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "05:09:12 all99      1645.37 -> 1645.37 h, 76 s | 0.00 to 509.63 h: 1645.37 -> 1645.37 h, free 466.09, program 465.75, 0 of 0 exchanges",
-  "05:16:40 item_Poison_Virulence_Ring 1669.20 -> 1669.09 h, 447 s | 190.74 to 1053.86 h: 1669.20 -> 1669.09 h, free 249.63, program 233.88, 2 of 6 exchanges",
   "05:18:01 all99      1643.98 -> 1643.98 h, 81 s | 0.00 to 270.54 h: 1643.98 -> 1643.98 h, free 297.94, program 299.45, 0 of 0 exchanges",
   "05:20:14 all90      925.15 -> 925.11 h, 132 s | 123.46 to 310.41 h: 925.11 -> 925.11 h, free 149.04, program 148.99, 0 of 0 exchanges",
   "05:24:58 item_Spiked_Shell_Gloves 1832.33 -> 1832.22 h, 283 s | 0.00 to 846.06 h: 1832.22 -> 1832.22 h, free 324.59, program 319.16, 0 of 7 exchanges",
-  "05:26:10 all80      552.11 -> 552.08 h, 72 s | 97.22 to 233.40 h: 552.11 -> 552.11 h, free 112.18, program 111.99, 0 of 0 exchanges"
+  "05:26:10 all80      552.11 -> 552.08 h, 72 s | 97.22 to 233.40 h: 552.11 -> 552.11 h, free 112.18, program 111.99, 0 of 0 exchanges",
+  "05:30:24 all99      1643.88 -> 1643.88 h, 253 s | 658.54 to 1096.36 h: 1643.88 -> 1643.88 h, free 357.85, program 351.86, 0 of 7 exchanges",
+  "05:30:48 magic99    321.08 -> 321.08 h, 24 s | 9.44 to 112.00 h: 321.08 -> 321.08 h, free 103.69, program 103.63, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:20:56 pray60     30.696 -> 30.696 h 115 blocks 80 agi99m@0.1 30.7",
-  "05:26:33 all99m_over 6023.439 -> 6015.035 h 3038 blocks 22 | ladder 7.03/77 trim 5.25/78 stretch 0.57/83 looks 0.31/77 shift 0.24/91 unload 0.00/68 omit 0.00/75 guards 0.00/94 coins 0.00/0 hoist 0.00/76 rungs 0.00/76 for",
-  "05:29:09 slay70     62.173 -> 62.173 h 114 blocks 130 near 87.9 | later 0.00/0 coins 0.00/32 kitchen 0.00/0 trim 0.00/1 hoist 0.00/10 stretch 0.00/19 invest 0.00/15 unload 0.00/0 forgo 0.00/5 omit 0.00/24 looks 0.00/30 g"
+  "05:29:42 all80      552.184 -> 552.037 h 657 blocks 577 | stretch 0.15/235 looks 0.00/148 coins 0.00/0 forgo 0.00/19 guards 0.00/15 hoist 0.00/37 later 0.00/59 invest 0.00/158 kitchen 0.00/10 omit 0.00/75 unload 0.00/53 ",
+  "05:31:46 pray70     58.579 -> 58.579 h 165 blocks 38 | hoist 0.00/8 looks 0.00/25 invest 0.00/31 later 0.00/0 unload 0.00/0 trim 0.00/0 coins 0.00/1 stretch 0.00/16 omit 0.00/46 guards 0.00/0 kitchen 0.00/0 forgo 0.00/9",
+  "05:32:26 slay80     116.686 -> 116.526 h 156 blocks 50 astro60@2.9 117.5 | forgo 0.16/9 stretch 0.00/17 looks 0.00/2 invest 0.00/31 omit 0.00/30 trim 0.00/1 kitchen 0.00/1 hoist 0.00/16 later 0.00/0 guards 0.00/0 unload "
  ]
 }
