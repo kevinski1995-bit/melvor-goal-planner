@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:28",
+ "time": "2026-12-24T05:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.5,
+ "load": 4.4,
+ "free": 3.7,
  "lp": true,
  "trade": [
-  "05:15:06 fire99m_over 787.89 -> 787.89 h, 31 s | 42.10 to 180.04 h: 787.89 -> 787.89 h, free 217.97, program 217.97, 0 of 0 exchanges",
   "05:18:42 all80      552.33 -> 552.18 h, 215 s | 0.00 to 300.16 h: 552.33 -> 552.33 h, free 275.66, program 273.17, 0 of 7 exchanges",
   "05:21:04 all99      1643.98 -> 1643.98 h, 141 s | 349.52 to 832.43 h: 1643.98 -> 1643.98 h, free 439.39, program 439.35, 0 of 0 exchanges",
   "05:21:36 hp80       106.72 -> 106.72 h, 31 s | 0.00 to 60.00 h: 106.72 -> 106.72 h, free 10.09, program 350.67, 0 of 0 exchanges",
   "05:24:48 all90      925.15 -> 925.09 h, 191 s | 33.97 to 158.13 h: 925.12 -> 925.12 h, free 177.30, program 176.76, 0 of 7 exchanges",
-  "05:27:04 all99      1643.90 -> 1643.90 h, 136 s | 301.13 to 562.76 h: 1643.90 -> 1643.90 h, free 215.00, program 214.78, 0 of 0 exchanges"
+  "05:27:04 all99      1643.90 -> 1643.90 h, 136 s | 301.13 to 562.76 h: 1643.90 -> 1643.90 h, free 215.00, program 214.78, 0 of 0 exchanges",
+  "05:29:24 item_Desecrated_Bones 1303.58 -> 1303.58 h, 138 s | 740.81 to 976.00 h: 1303.58 -> 1303.58 h, free 26.50, program 26.50, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:19:48 wc50       4.839 -> 4.839 h 13 blocks 1766",
-  "05:20:29 wc60       11.344 -> 11.344 h 17 blocks 2316 craft10@0.1 11.3",
-  "05:20:58 wc70       21.059 -> 21.059 h 38 blocks 921"
+  "05:28:39 all70      269.355 -> 269.341 h 484 blocks 58 | invest 0.01/238 omit 0.01/150 hoist 0.00/24 kitchen 0.00/14 looks 0.00/151 unload 0.00/105 trim 0.00/4 coins 0.00/19 guards 0.00/3 forgo 0.00/10 stretch 0.00/81 la",
+  "05:29:09 wc80       39.630 -> 39.630 h 50 blocks 468",
+  "05:31:46 wc90       78.891 -> 78.891 h 51 blocks 1933 fletch99m@0.8 78.9 | hoist 0.00/6 forgo 0.00/1 omit 0.00/9 anneal 0.00/46 later 0.00/2 trim 0.00/0 kitchen 0.00/0 looks 0.00/0 unload 0.00/0 invest 0.00/70 coins 0.00"
  ]
 }
