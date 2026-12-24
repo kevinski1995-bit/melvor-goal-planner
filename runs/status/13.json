@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T10:19",
+ "time": "2026-12-24T10:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.7,
+ "load": 4.9,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "09:53:00 craft99    105.53 -> 105.53 h, 42 s | 2.54 to 62.54 h: 105.53 -> 105.53 h, free 87.81, program 87.92, 0 of 0 exchanges",
-  "09:58:34 all80      551.47 -> 551.47 h, 333 s | 107.96 to 447.96 h: 551.47 -> 551.47 h, free 229.39, program 227.44, 0 of 7 exchanges",
   "10:05:33 all99      1625.79 -> 1625.01 h, 418 s | 412.64 to 794.96 h: 1625.79 -> 1625.79 h, free 322.01, program 318.32, 0 of 7 exchanges",
   "10:08:38 item_Burning_Essence 1185.45 -> 1185.45 h, 185 s | program 157.62 h 288829 columns FAIL 1 TypeError: U[k] is not iterable",
   "10:11:21 all90      920.31 -> 920.06 h, 162 s | 347.10 to 475.87 h: 920.31 -> 920.31 h, free 119.72, program 120.37, 0 of 0 exchanges",
-  "10:13:30 all99      1622.56 -> 1622.40 h, 128 s | 341.66 to 555.80 h: 1622.56 -> 1622.56 h, free 203.93, program 203.79, 0 of 0 exchanges"
+  "10:13:30 all99      1622.56 -> 1622.40 h, 128 s | 341.66 to 555.80 h: 1622.56 -> 1622.56 h, free 203.93, program 203.79, 0 of 0 exchanges",
+  "10:20:37 item_Undead_Essence 1228.17 -> 1115.27 h, 426 s | 43.82 to 787.72 h: 1228.17 -> 1226.74 h, free 298.39, program 290.92, 4 of 14 exchanges",
+  "10:22:28 all99      1622.34 -> 1621.49 h, 111 s | 195.84 to 488.50 h: 1622.34 -> 1622.34 h, free 296.80, program 296.10, 0 of 0 exchanges"
  ],
  "plans": [
   "07:06:18 all99      1647.036 -> 1640.214 h 1186 blocks 1615 chain 2682.1 -> 2682.1 | stretch 3.86/2462 trim 1.48/413 later 1.33/1137 invest 0.15/808 unload 0.00/449 forgo 0.00/132 guards 0.00/338 coins 0.00/460 kitchen 0",
