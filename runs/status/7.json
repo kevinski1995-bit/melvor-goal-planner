@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:07",
+ "time": "2026-12-24T09:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.1,
+ "load": 4.9,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "08:46:06 all99      1628.75 -> 1627.95 h, 467 s | 220.10 to 1020.03 h: 1628.75 -> 1628.75 h, free 697.68, program 676.68, 0 of 4 exchanges",
-  "08:47:32 smith99m   758.73 -> 758.73 h, 86 s | 16.82 to 221.94 h: 758.73 -> 758.73 h, free 218.60, program 217.15, 0 of 7 exchanges",
-  "08:50:12 all99      1627.95 -> 1627.95 h, 160 s | 556.93 to 882.04 h: 1627.95 -> 1627.95 h, free 292.70, program 292.02, 0 of 0 exchanges",
   "08:55:45 all90      921.57 -> 921.35 h, 332 s | 244.65 to 845.43 h: 921.57 -> 921.57 h, free 380.44, program 379.44, 0 of 0 exchanges",
   "08:56:42 thiev99m   548.04 -> 548.04 h, 57 s | 421.06 to 534.85 h: 548.04 -> 548.04 h, free 121.46, program 95.01, 0 of 7 exchanges",
-  "08:58:49 all80      551.48 -> 551.48 h, 126 s | 165.54 to 271.49 h: 551.48 -> 551.48 h, free 85.89, program 86.20, 0 of 0 exchanges"
+  "08:58:49 all80      551.48 -> 551.48 h, 126 s | 165.54 to 271.49 h: 551.48 -> 551.48 h, free 85.89, program 86.20, 0 of 0 exchanges",
+  "09:08:23 all90      921.35 -> 921.35 h, 320 s | 315.19 to 593.23 h: 921.35 -> 921.35 h, free 242.35, program 243.96, 0 of 0 exchanges",
+  "09:08:45 item_Dragon_Enhancement_Superior 767.05 -> 767.05 h, 22 s | 386.48 to 598.52 h: 767.05 -> 767.05 h, free 0.01, program 0.00, 0 of 0 exchanges",
+  "09:10:42 all80      551.48 -> 551.48 h, 117 s | 0.00 to 118.75 h: 551.48 -> 551.48 h, free 109.29, program 108.88, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:06:15 fire90     69.420 -> 69.420 h 119 blocks 613 all80@0.8 69.4 | guards 0.00/0 unload 0.00/0 invest 0.00/47 looks 0.00/0 omit 0.00/16 trim 0.00/0 kitchen 0.00/0 coins 0.00/1 later 0.00/6 stretch 0.00/47 forgo 0.00/",
-  "09:06:43 fletch60   9.456 -> 9.456 h 46 blocks 563",
-  "09:07:26 fletch70   20.657 -> 20.657 h 43 blocks 1145 fire10@0.0 20.7"
+  "09:07:26 fletch70   20.657 -> 20.657 h 43 blocks 1145 fire10@0.0 20.7",
+  "09:07:54 fletch80   46.116 -> 46.116 h 49 blocks 622",
+  "09:10:28 fletch90   95.036 -> 95.036 h 63 blocks 1595 near 138.7 | guards 0.00/3 coins 0.00/0 trim 0.00/0 omit 0.00/6 later 0.00/4 forgo 0.00/0 invest 0.00/62 looks 0.00/0 anneal 0.00/55 unload 0.00/0 hoist 0.00/4 kitche"
  ]
 }
