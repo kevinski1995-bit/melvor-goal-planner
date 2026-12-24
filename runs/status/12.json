@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:38",
+ "time": "2026-12-24T06:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.6,
+ "load": 4.7,
+ "free": 5,
  "lp": true,
  "trade": [
-  "06:22:59 att99      200.31 -> 200.31 h, 6 s | 62.44 to 122.44 h: 200.31 -> 200.31 h, free 0.03, program 0.00, 0 of 0 exchanges",
-  "06:25:20 all90      924.46 -> 924.20 h, 140 s | 300.38 to 587.26 h: 924.46 -> 924.46 h, free 255.90, program 256.05, 0 of 0 exchanges",
   "06:31:59 all99      1641.53 -> 1641.30 h, 399 s | 399.81 to 744.69 h: 1641.53 -> 1641.53 h, free 304.73, program 302.53, 0 of 7 exchanges",
   "06:32:21 hp80       106.67 -> 106.67 h, 21 s | 16.22 to 76.22 h: 106.67 -> 106.67 h, free 2.20, program 2.20, 0 of 0 exchanges",
   "06:34:47 all99      1641.30 -> 1641.30 h, 145 s | 481.18 to 762.66 h: 1641.30 -> 1641.30 h, free 252.18, program 251.97, 0 of 0 exchanges",
-  "06:36:52 all90      924.20 -> 924.20 h, 124 s | 383.92 to 533.52 h: 924.20 -> 924.20 h, free 138.39, program 138.46, 0 of 0 exchanges"
+  "06:36:52 all90      924.20 -> 924.20 h, 124 s | 383.92 to 533.52 h: 924.20 -> 924.20 h, free 138.39, program 138.46, 0 of 0 exchanges",
+  "06:40:22 item_Spiked_Shell_Gloves 1497.81 -> 1497.77 h, 209 s | exchange of 2.2 h: program 317.96 -> 317.09 h; plan 1531.82 h, 34.05 h; 19 s FAIL 1 TypeError: U[k] is not iterable",
+  "06:41:40 all80      551.71 -> 551.71 h, 78 s | 106.49 to 282.81 h: 551.71 -> 551.71 h, free 145.90, program 145.76, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:34:44 all99m     6377.926 -> 6376.615 h 2745 blocks 21 | stretch 9.36/79 rungs 0.86/78 hoist 0.00/82 guards 0.00/84 later 0.00/76 looks 0.00/82 omit 0.00/75 shift 0.00/87 kitchen 0.00/89 unload 0.00/76",
-  "06:37:17 range99    222.073 -> 222.073 h 196 blocks 118 near 306.1 | stretch 0.00/36 invest 0.00/15 trim 0.00/1 kitchen 0.00/6 later 0.00/0 coins 0.00/12 hoist 0.00/11 unload 0.00/11 looks 0.00/12 forgo 0.00/12 omit 0.00",
-  "06:37:20 mine99     72.293 -> 72.292 h 49 blocks 681 | hoist 0.00/45 invest 0.00/47 later 0.00/2 kitchen 0.00/0 unload 0.00/0 coins 0.00/0 looks 0.00/0 omit 0.00/8 guards 0.00/0 forgo 0.00/2 anneal 0.00/30 trim 0.00/0"
+  "06:40:43 smith99    168.945 -> 168.938 h 136 blocks 3068 | stretch 0.01/83 forgo 0.00/2 trim 0.00/0 hoist 0.00/10 later 0.00/3 kitchen 0.00/0 guards 0.00/0 looks 0.00/0 unload 0.00/0 invest 0.00/31 coins 0.00/0 omit 0.00",
+  "06:42:47 all99      1641.305 -> 1641.130 h 1192 blocks 55 | trim 0.16/18 stretch 0.01/80 hoist 0.00/75 coins 0.00/275 unload 0.00/109 kitchen 0.00/25 later 0.00/75 looks 0.00/153",
+  "06:43:21 cook99     182.467 -> 182.456 h 116 blocks 2534 near 263.3 | stretch 0.01/87 later 0.00/3 guards 0.00/0 coins 0.00/0 looks 0.00/0 hoist 0.00/6 omit 0.00/8 forgo 0.00/2 invest 0.00/30 kitchen 0.00/2 trim 0.00/0 u"
  ]
 }
