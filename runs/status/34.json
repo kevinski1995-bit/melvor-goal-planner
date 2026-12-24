@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:33",
+ "time": "2026-12-24T08:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6.5,
+ "load": 4.6,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "08:21:34 all99      1630.15 -> 1629.53 h, 457 s | 576.06 to 958.01 h: 1630.15 -> 1630.15 h, free 342.04, program 340.67, 0 of 7 exchanges",
   "08:22:55 all90      921.72 -> 921.72 h, 80 s | 13.93 to 259.01 h: 921.72 -> 921.72 h, free 213.29, program 212.85, 0 of 0 exchanges",
   "08:23:41 dung_Infernal_Stronghold 115.69 -> 115.69 h, 45 s | 14.33 to 74.33 h: 115.69 -> 115.69 h, free 5.77, program 5.77, 0 of 0 exchanges",
   "08:26:00 all80      551.55 -> 551.55 h, 139 s | 433.45 to 526.59 h: 551.55 -> 551.55 h, free 54.35, program 54.35, 0 of 0 exchanges",
   "08:32:41 all99      1629.53 -> 1628.75 h, 400 s | 562.20 to 772.97 h: 1629.53 -> 1629.53 h, free 202.68, program 201.01, 0 of 7 exchanges",
-  "08:33:04 item_Tormented_Ring 288.68 -> 288.68 h, 22 s | 132.30 to 192.30 h: 288.68 -> 288.68 h, free 61.99, program 62.45, 0 of 0 exchanges"
+  "08:33:04 item_Tormented_Ring 288.68 -> 288.68 h, 22 s | 132.30 to 192.30 h: 288.68 -> 288.68 h, free 61.99, program 62.45, 0 of 0 exchanges",
+  "08:36:04 all90      921.61 -> 921.61 h, 180 s | 280.70 to 547.79 h: 921.61 -> 921.61 h, free 230.66, program 232.05, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:26:18 mine30     0.912 -> 0.912 h 7 blocks 5860 near 0.9",
-  "08:26:44 mine40     1.652 -> 1.652 h 9 blocks 2926",
-  "08:27:27 mine50     3.244 -> 3.244 h 13 blocks 3724 pray30@0.0 3.2"
+  "08:36:01 mine80     18.811 -> 18.811 h 24 blocks 1931 pray30@0.0 18.8",
+  "08:36:32 mine90     37.144 -> 37.144 h 40 blocks 660",
+  "08:38:16 all80      551.552 -> 551.519 h 670 blocks 0 | invest 0.03/540 guards 0.00/14 unload 0.00/55 coins 0.00/0 forgo 0.00/26 looks 0.00/76 hoist 0.00/46 kitchen 0.00/7 trim 0.00/2 omit 0.00/46"
  ]
 }
