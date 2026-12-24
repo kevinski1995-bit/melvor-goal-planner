@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:44",
+ "time": "2026-12-24T09:49",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 7,
- "free": 6.4,
+ "load": 5.2,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "09:21:47 all99      1629.41 -> 1629.41 h, 60 s | 98.23 to 296.72 h: 1629.41 -> 1629.41 h, free 203.79, program 203.72, 0 of 0 exchanges",
-  "09:23:44 item_Desecrated_Bones 1360.55 -> 1360.55 h, 116 s | 173.81 to 597.85 h: 1360.55 -> 1360.55 h, free 204.55, program 204.37, 0 of 0 exchanges",
   "09:25:43 all90      921.35 -> 921.34 h, 119 s | 109.14 to 343.30 h: 921.35 -> 921.35 h, free 193.01, program 192.52, 0 of 0 exchanges",
   "09:27:24 all99      1629.41 -> 1629.41 h, 100 s | 433.70 to 639.12 h: 1629.41 -> 1629.41 h, free 184.05, program 183.92, 0 of 0 exchanges",
   "09:31:12 item_Poison_Virulence_Ring 1394.82 -> 1394.01 h, 227 s | 260.56 to 478.26 h: 1394.01 -> 1394.01 h, free 195.90, program 194.26, 0 of 7 exchanges",
-  "09:38:49 all99      1628.43 -> 1628.43 h, 457 s | 510.45 to 1185.29 h: 1628.43 -> 1628.43 h, free 555.89, program 519.10, 0 of 3 exchanges"
+  "09:38:49 all99      1628.43 -> 1628.43 h, 457 s | 510.45 to 1185.29 h: 1628.43 -> 1628.43 h, free 555.89, program 519.10, 0 of 3 exchanges",
+  "09:45:22 all99      1627.95 -> 1627.95 h, 339 s | 632.99 to 1054.26 h: 1627.95 -> 1627.95 h, free 372.53, program 362.70, 0 of 7 exchanges",
+  "09:45:56 fire99m_over 779.74 -> 779.74 h, 33 s | 435.80 to 621.95 h: 779.74 -> 779.74 h, free 189.41, program 189.30, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:43:10 str50      7.718 -> 7.718 h 35 blocks 194",
-  "09:43:19 str40      4.116 -> 4.081 h 45 blocks 520 near 5.6",
-  "09:44:03 str60      15.107 -> 15.107 h 71 blocks 86 hp60 15.5"
+  "09:45:48 str80      54.233 -> 54.229 h 122 blocks 321",
+  "09:48:56 str90      99.883 -> 99.774 h 148 blocks 259 wc20@0.3 100.1 | stretch 0.10/72 kitchen 0.00/5 unload 0.00/0 guards 0.00/0 omit 0.00/16 later 0.00/0 trim 0.00/0 looks 0.00/5 invest 0.00/16 coins 0.00/0 hoist 0.00/",
+  "09:49:21 def10      0.288 -> 0.288 h 9 blocks 2868"
  ]
 }
