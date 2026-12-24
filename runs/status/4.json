@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:54",
+ "time": "2026-12-24T09:59",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.3,
+ "load": 6.1,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "09:27:24 all99      1629.41 -> 1629.41 h, 100 s | 433.70 to 639.12 h: 1629.41 -> 1629.41 h, free 184.05, program 183.92, 0 of 0 exchanges",
-  "09:31:12 item_Poison_Virulence_Ring 1394.82 -> 1394.01 h, 227 s | 260.56 to 478.26 h: 1394.01 -> 1394.01 h, free 195.90, program 194.26, 0 of 7 exchanges",
-  "09:38:49 all99      1628.43 -> 1628.43 h, 457 s | 510.45 to 1185.29 h: 1628.43 -> 1628.43 h, free 555.89, program 519.10, 0 of 3 exchanges",
   "09:45:22 all99      1627.95 -> 1627.95 h, 339 s | 632.99 to 1054.26 h: 1627.95 -> 1627.95 h, free 372.53, program 362.70, 0 of 7 exchanges",
   "09:45:56 fire99m_over 779.74 -> 779.74 h, 33 s | 435.80 to 621.95 h: 779.74 -> 779.74 h, free 189.41, program 189.30, 0 of 0 exchanges",
-  "09:53:27 all99      1627.95 -> 1626.21 h, 450 s | 792.35 to 1627.95 h: 1627.95 -> 1627.95 h, free 360.72, program 328.75, 0 of 1 exchanges"
+  "09:53:27 all99      1627.95 -> 1626.21 h, 450 s | 792.35 to 1627.95 h: 1627.95 -> 1627.95 h, free 360.72, program 328.75, 0 of 1 exchanges",
+  "09:56:15 all90      920.60 -> 920.60 h, 168 s | 142.64 to 372.02 h: 920.60 -> 920.60 h, free 204.27, program 204.10, 0 of 0 exchanges",
+  "09:56:43 hp80       106.66 -> 106.66 h, 27 s | 23.89 to 83.89 h: 106.66 -> 106.66 h, free 2.25, program 2.25, 0 of 0 exchanges",
+  "09:58:32 all80      551.47 -> 551.47 h, 108 s | 0.00 to 273.04 h: 551.47 -> 551.47 h, free 246.57, program 258.10, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:45:48 str80      54.233 -> 54.229 h 122 blocks 321",
-  "09:48:56 str90      99.883 -> 99.774 h 148 blocks 259 wc20@0.3 100.1 | stretch 0.10/72 kitchen 0.00/5 unload 0.00/0 guards 0.00/0 omit 0.00/16 later 0.00/0 trim 0.00/0 looks 0.00/5 invest 0.00/16 coins 0.00/0 hoist 0.00/",
-  "09:49:21 def10      0.288 -> 0.288 h 9 blocks 2868"
+  "09:58:14 def30      2.411 -> 2.390 h 18 blocks 1000 str30@0.3 2.4",
+  "09:59:00 def50      8.984 -> 8.984 h 29 blocks 365 near 10.8",
+  "09:59:27 def40      4.587 -> 4.587 h 28 blocks 376"
  ]
 }
