@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:36",
+ "time": "2026-12-24T04:41",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6,
+ "load": 6.5,
+ "free": 8.6,
  "lp": true,
  "trade": [
-  "04:16:57 all80      553.17 -> 553.15 h, 61 s | 16.34 to 83.46 h: 553.17 -> 553.17 h, free 90.41, program 89.97, 0 of 7 exchanges",
-  "04:21:46 all99      1649.38 -> 1648.78 h, 288 s | 0.00 to 248.04 h: 1649.38 -> 1649.38 h, free 298.08, program 296.63, 0 of 7 exchanges",
   "04:22:17 fletch99m_over 970.05 -> 970.05 h, 30 s | 569.07 to 775.56 h: 970.05 -> 970.05 h, free 396.84, program 359.22, 0 of 7 exchanges",
   "04:23:49 all90      931.34 -> 931.34 h, 91 s | 128.30 to 247.62 h: 931.34 -> 931.34 h, free 105.07, program 104.87, 0 of 0 exchanges",
   "04:27:54 all99      1648.60 -> 1648.60 h, 245 s | 530.36 to 931.83 h: 1648.60 -> 1648.60 h, free 362.21, program 359.23, 0 of 7 exchanges",
-  "04:34:46 item_Burning_Madness_Gloves 2087.30 -> 1816.98 h, 411 s | 435.97 to 1812.93 h: 2082.14 -> 2082.14 h, free 71.32, program 68.27, 0 of 7 exchanges"
+  "04:34:46 item_Burning_Madness_Gloves 2087.30 -> 1816.98 h, 411 s | 435.97 to 1812.93 h: 2082.14 -> 2082.14 h, free 71.32, program 68.27, 0 of 7 exchanges",
+  "04:36:48 craft99m   923.97 -> 923.97 h, 24 s | 497.96 to 657.37 h: 923.97 -> 923.97 h, free 418.33, program 374.92, 0 of 7 exchanges",
+  "04:41:06 all99      1647.04 -> 1647.04 h, 257 s | 725.70 to 1088.93 h: 1647.04 -> 1647.04 h, free 273.12, program 272.11, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:24:58 craft80    28.277 -> 28.277 h 37 blocks 1590 thiev10@0.2 28.3",
-  "04:25:25 craft90    55.042 -> 55.042 h 48 blocks 158",
-  "04:25:42 rune10     0.167 -> 0.167 h 4 blocks 18823"
+  "04:38:16 rune80     42.531 -> 42.531 h 29 blocks 1511 near 43.4",
+  "04:40:29 rune90     71.226 -> 71.226 h 23 blocks 2148 | kitchen 0.00/0 coins 0.00/0 trim 0.00/0 looks 0.00/0 hoist 0.00/8 guards 0.00/0 forgo 0.00/0 invest 0.00/61 omit 0.00/2 anneal 0.00/60 later 0.00/2 unload 0.00/0",
+  "04:40:55 herb10     1.655 -> 1.655 h 17 blocks 479"
  ]
 }
