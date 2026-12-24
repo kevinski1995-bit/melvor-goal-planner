@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:55",
+ "time": "2026-12-24T04:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.2,
+ "load": 4.3,
+ "free": 3.6,
  "lp": true,
  "trade": [
-  "03:29:01 all60      142.04 -> 142.04 h, 82 s | 10.40 to 70.40 h: 142.04 -> 142.04 h, free 41.32, program 40.71, 0 of 7 exchanges",
   "03:35:54 all99m_over 6046.49 -> 6042.90 h, 412 s | exchange of 1.0 h: program 1809.13 -> 1808.31 h; plan 6052.79 h, 6.35 h; 10 s",
   "03:36:27 fire99m    825.86 -> 825.86 h, 32 s | 173.41 to 411.07 h: 825.86 -> 825.86 h, free 282.59, program 282.52, 0 of 0 exchanges",
   "03:44:51 item_Poison_Essence 1832.89 -> 1817.38 h, 248 s | 163.20 to 388.99 h: 1831.98 -> 1817.38 h, free 160.74, program 159.04, 11 of 14 exchanges",
   "03:47:47 all99m_over 6041.11 -> 6039.80 h, 175 s | phases 1272.66 2034.05 3011.82 3484.65 4130.78 4634.98 5292.28 free 3192.69",
-  "03:52:21 all99      1654.90 -> 1652.91 h, 273 s | 647.55 to 885.08 h: 1654.90 -> 1654.90 h, free 219.48, program 218.49, 0 of 7 exchanges"
+  "03:52:21 all99      1654.90 -> 1652.91 h, 273 s | 647.55 to 885.08 h: 1654.90 -> 1654.90 h, free 219.48, program 218.49, 0 of 7 exchanges",
+  "03:57:18 item_Slayer_Upgrade_Kit_Master 1469.74 -> 1469.73 h, 297 s | 0.00 to 991.21 h: 1469.73 -> 1469.73 h, free 342.07, program 335.25, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:48:48 rune99m    731.702 -> 730.852 h 176 blocks 1250 mine99m_over@24.2 788.6 | stretch 0.82/36 hoist 0.03/6 unload 0.00/11 forgo 0.00/1 guards 0.00/0 coins 0.00/0 rungs 0.00/15 trim 0.00/0 kitchen 0.00/0 later 0.00/7",
-  "03:51:36 herb99m    1964.738 -> 1964.299 h 561 blocks 42 | stretch 0.21/16 forgo 0.21/9 rungs 0.03/16 looks 0.00/15 spread 0.00/15 hoist 0.00/17 rotate 0.00/0 coins 0.00/27 guards 0.00/9 omit 0.00/9",
-  "03:53:55 agi99m     931.784 -> 924.343 h 246 blocks 150 | rotate 6.71/17 shift 0.42/16 stretch 0.16/17 looks 0.06/20 later 0.06/8 omit 0.03/10 trim 0.01/1 hoist 0.00/15 kitchen 0.00/2 unload 0.00/11 coins 0.00/0 invest 0"
+  "03:56:32 astro99m   510.189 -> 510.124 h 59 blocks 3256 agi30@0.1 510.2 | shift 0.04/71 rungs 0.00/15 hoist 0.00/1 anneal 0.00/16 looks 0.00/0 forgo 0.00/0 rotate 0.00/0 later 0.00/0 kitchen 0.00/0 unload 0.00/0 invest 0",
+  "03:58:22 all99m     6408.662 -> 6407.477 h 2762 blocks 0 | trim 9.25/77 spread 0.76/75 coins 0.39/75 rungs 0.00/75 looks 0.00/75 shift 0.00/82 omit 0.00/79 guards 0.00/75 forgo 0.00/39 rotate 0.00/85 hoist 0.00/72",
+  "04:00:19 summ99m    2284.391 -> 2235.024 h 1182 blocks 23 | trim 16.13/15 looks 12.51/17 forgo 11.04/16 later 9.68/15 kitchen 0.00/20 guards 0.00/20 coins 0.00/18 invest 0.00/14"
  ]
 }
