@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:59",
+ "time": "2026-12-24T01:04",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 5.4,
+ "load": 5.1,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "00:56:17 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
-  "00:56:18 hp80       106.79 -> 106.79 h, 1 s | stored under other rules",
   "00:56:20 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
   "00:56:21 all99m_over 6009.82 -> 6009.82 h, 1 s | stored under other rules",
   "00:56:22 pray99     289.16 -> 289.16 h, 1 s | stored under other rules",
-  "00:56:24 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
+  "00:56:24 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
+  "01:01:59 all99      1722.07 -> 1719.50 h, 335 s | 147.52 to 1165.93 h: 1722.07 -> 1722.07 h, free 885.05, program 875.66, 0 of 7 exchanges",
+  "01:02:00 smith99    170.16 -> 170.16 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:58:28 astro10    - -> 0.192 h 1 blocks 53027 adopt 0.2",
-  "00:58:32 agi90      - -> 125.503 h 58 blocks 1289 adopt 125.5 all80@0.5 125.5 | anneal 0.00/61 invest 0.00/54 hoist 0.00/16 forgo 0.00/2 guards 0.00/2 looks 0.00/0 kitchen 0.00/0 trim 0.00/0 coins 0.00/0 later 0.00/0",
-  "00:59:12 astro20    - -> 0.405 h 2 blocks 41567 adopt 0.4 near 0.4"
+  "01:00:23 astro40    - -> 1.443 h 4 blocks 26909 adopt 1.4",
+  "01:01:07 astro50    - -> 2.887 h 5 blocks 26410 adopt 2.9 near 2.9",
+  "01:01:32 astro60    - -> 6.080 h 6 blocks 17358 adopt 6.1"
  ]
 }
