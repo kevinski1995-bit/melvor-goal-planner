@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:50",
+ "time": "2026-12-24T06:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.4,
+ "load": 5.1,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "06:38:09 all99      1641.30 -> 1641.28 h, 132 s | 151.67 to 496.91 h: 1641.30 -> 1641.30 h, free 331.69, program 331.07, 0 of 0 exchanges",
-  "06:38:23 wc99m      283.05 -> 283.05 h, 14 s | 146.88 to 206.88 h: 283.05 -> 283.05 h, free 89.08, program 89.08, 0 of 0 exchanges",
   "06:39:52 all99      1641.28 -> 1641.28 h, 89 s | 69.86 to 310.96 h: 1641.28 -> 1641.28 h, free 232.52, program 231.91, 0 of 0 exchanges",
   "06:45:28 all90      923.61 -> 923.56 h, 335 s | 244.12 to 847.89 h: 923.61 -> 923.61 h, free 381.92, program 380.93, 0 of 0 exchanges",
   "06:46:54 att99      200.31 -> 200.31 h, 85 s | 0.00 to 60.00 h: 200.31 -> 200.31 h, free 8.46, program 8.35, 0 of 7 exchanges",
-  "06:47:56 all80      551.71 -> 551.71 h, 61 s | 128.97 to 266.64 h: 551.71 -> 551.71 h, free 120.36, program 120.45, 0 of 0 exchanges"
+  "06:47:56 all80      551.71 -> 551.71 h, 61 s | 128.97 to 266.64 h: 551.71 -> 551.71 h, free 120.36, program 120.45, 0 of 0 exchanges",
+  "06:53:15 all99      1641.17 -> 1640.39 h, 319 s | 435.25 to 936.77 h: 1641.17 -> 1641.17 h, free 449.80, program 436.65, 0 of 7 exchanges",
+  "06:55:10 dung_Earth_God_Dungeon 204.89 -> 204.89 h, 114 s | 45.68 to 105.68 h: 204.89 -> 204.89 h, free 35.75, program 34.49, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:47:43 def90      129.522 -> 129.479 h 148 blocks 67 | stretch 0.04/36 invest 0.00/47 looks 0.00/11 forgo 0.00/5 kitchen 0.00/1 hoist 0.00/15 guards 0.00/0 later 0.00/0 trim 0.00/0 coins 0.00/2 omit 0.00/15 unload 0.00",
-  "06:48:22 hp20       1.363 -> 1.362 h 15 blocks 1337 str20@0.1 1.4",
-  "06:48:51 hp30       3.475 -> 3.475 h 46 blocks 425"
+  "06:48:51 hp30       3.475 -> 3.475 h 46 blocks 425",
+  "06:54:40 all99m_over 5995.935 -> 5993.068 h 3047 blocks 15 | rotate 1.37/76 shift 0.78/170 stretch 0.29/80 ladder 0.20/75 forgo 0.14/68 trim 0.00/112 rungs 0.00/76 omit 0.00/75 kitchen 0.00/82",
+  "06:55:12 hp40       7.411 -> 7.411 h 38 blocks 215"
  ]
 }
