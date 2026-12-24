@@ -15,8 +15,9 @@ const NEVER = { reqs: [[0, 0, Infinity]], out: [[-1, 0]] }
 const DUST = ['melvorF:Stardust', 'melvorF:Golden_Stardust']
 class GoalSearch extends Search {
   slots(st) { return super.slots(st) + (this.extra || 0) }
-  adopt(genes, secs) { this.until = Date.now() + Math.max(20, 2 * secs) * 1000; this.brisk = true; this.home = this.start_; try { return super.adopt(genes, secs) } finally { this.until = 0; this.brisk = false } }
-  repair(pl, limit, from, fixes, fresh = false) { const ok = super.repair(pl, limit, from, fixes, fresh && !this.brisk); const f = this.show; if (ok && f && this.start_ === this.home) { this.show = null; try { f(pl) } finally { this.show = f } } return ok }      // show: what adopt has so far, for the display
+  adopt(genes, secs) { this.until = Date.now() + Math.max(20, 3 * secs) * 1000; this.brisk = true; this.most_ = Math.max(8, 0.75 * secs) * 1000; this.home = this.start_; try { return super.adopt(genes, secs) } finally { this.until = 0; this.brisk = false } }
+  repair(pl, limit, from, fixes, fresh = false) { if (this.brisk && !this.lease && limit === Infinity && this.due) this.due = Math.min(this.due, Date.now() + this.most_)      // a try of adopt that keeps mending without an end leaves time for the next one
+    const ok = super.repair(pl, limit, from, fixes, fresh && !this.brisk); const f = this.show; if (ok && f && this.start_ === this.home) { this.show = null; try { f(pl) } finally { this.show = f } } return ok }      // show: what adopt has so far, for the display
   fightsOf(S, a) { return this.T.tiers[a.key] ? super.fightsOf(S, a) : [] }      // fights that the running game does not have
   tier(st, key) { return this.T.tiers[key] ? super.tier(st, key) : NEVER }      // an action that the running game does not have
   /* only GP are wanted: then every step is one for GP and leaves the stock alone */
@@ -349,6 +350,8 @@ async function plan(m) {
     }
     if (!best) for (let n = 0; n < 6 && !best && el() < 400; n++) { await pause(); if (me !== run) return; P.temp = [4, 2, 8][n % 3]; const p = P.plan(); P.until = Date.now() + 60000; if (P.repair(p, Infinity, 0, 3000)) take(p); else P.why = p.why; P.temp = 4; P.until = 0 }
     if (!best && !grace && left < 60) return again(); if (!best) { const w = P.why || {}; return send({ type: 'fail', id: m.id, kind: w.kind || '?', what: w.kind === 'item' || w.kind === 'glove' ? T.items[w.what] : w.kind === 'xp' ? T.skills[w.what] : null }) }
+    /* a plan that adopt had no part in: the bound of the loot rule that suits it. In a short plan one more slot costs hours, far more than most things take to be collected again. With the higher bound the slots that were bought for loot fall away */
+    if (limit === undefined && T.loot > 0 && P.patience) { const l = P.patience(best, []); if (l > P.loot) { P.loot = l; const p = P.plan(best.genes.filter(g => g.k !== 'slots')); P.until = Date.now() + 15000; const ok = P.repair(p, Infinity, 0, 1500); P.until = 0; if (ok) { take(p); take(neat(P, p)) } } limit = P.loot }
     const big = best.genes.length > 80; if (sent === Infinity && (!torn || big)) post('first')
     if (!big && m.budget > 15) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; const secs = Math.min(12, m.budget * 0.2); P.due = Date.now() + 1300 * secs + 500; let f; try { f = P.race(secs, 400) } finally { P.due = 0 } const g = torn && f ? P.anneal(f, Math.min(12, m.budget * 0.25), 0.03) : f; take(g); post(sent === Infinity ? 'first' : 'better') }
     if (m.budget > 15) { best = P.forgo(P.early(best, Math.min(big ? 20 : 8, m.budget * 0.2)), m.budget * 0.1).p; post('better') }
