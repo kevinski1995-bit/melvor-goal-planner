@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:08",
+ "time": "2026-12-24T06:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 4.5,
+ "load": 5.1,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "05:48:19 all99      1643.82 -> 1643.82 h, 82 s | 0.00 to 307.04 h: 1643.82 -> 1643.82 h, free 297.94, program 299.69, 0 of 0 exchanges",
   "05:52:25 all90      925.03 -> 925.03 h, 245 s | 58.66 to 348.69 h: 925.03 -> 925.03 h, free 238.93, program 237.55, 0 of 7 exchanges",
   "05:52:32 def90      129.52 -> 129.52 h, 7 s | 31.17 to 91.17 h: 129.52 -> 129.52 h, free 0.03, program 0.00, 0 of 0 exchanges",
   "05:55:05 all80      551.88 -> 551.88 h, 153 s | 0.00 to 379.19 h: 551.88 -> 551.88 h, free 298.28, program 308.37, 0 of 0 exchanges",
   "06:01:52 all99      1642.61 -> 1642.57 h, 406 s | 589.49 to 869.26 h: 1642.61 -> 1642.61 h, free 279.22, program 273.31, 0 of 7 exchanges",
-  "06:02:16 fire99     133.77 -> 133.77 h, 23 s | 29.46 to 89.46 h: 133.77 -> 133.77 h, free 82.75, program 82.75, 0 of 0 exchanges"
+  "06:02:16 fire99     133.77 -> 133.77 h, 23 s | 29.46 to 89.46 h: 133.77 -> 133.77 h, free 82.75, program 82.75, 0 of 0 exchanges",
+  "06:09:49 all90      925.01 -> 924.56 h, 453 s | 0.00 to 581.41 h: 925.01 -> 925.01 h, free 506.06, program 501.97, 0 of 6 exchanges"
  ],
  "plans": [
-  "06:05:04 all99      1643.182 -> 1642.537 h 1203 blocks 58 | later 0.46/229 trim 0.06/63 stretch 0.00/79 unload 0.00/54 invest 0.00/186 guards 0.00/73 forgo 0.00/45 coins 0.00/2 omit 0.00/75",
-  "06:07:34 def99      215.170 -> 214.981 h 171 blocks 70 behind dung_Air_God_Dungeon 240.1 | stretch 0.14/37 looks 0.02/9 invest 0.00/16 forgo 0.00/8 trim 0.00/0 guards 0.00/0 unload 0.00/12 later 0.00/0 kitchen 0.00/0 hoi",
-  "06:07:55 hp99       387.127 -> 387.127 h 212 blocks 19 item_Gods_Enhancement_3_Augmented 500.6 | later 0.00/3 unload 0.00/13 kitchen 0.00/1 omit 0.00/58 guards 0.00/0 invest 0.00/16 forgo 0.00/8 stretch 0.00/16 hoist 0.0"
+  "06:07:55 hp99       387.127 -> 387.127 h 212 blocks 19 item_Gods_Enhancement_3_Augmented 500.6 | later 0.00/3 unload 0.00/13 kitchen 0.00/1 omit 0.00/58 guards 0.00/0 invest 0.00/16 forgo 0.00/8 stretch 0.00/16 hoist 0.0",
+  "06:10:26 mine99     72.293 -> 72.293 h 49 blocks 1831 near 72.7 | anneal 0.00/61 later 0.00/1 unload 0.00/0 forgo 0.00/3 kitchen 0.00/0 guards 0.00/0 omit 0.00/5 coins 0.00/0 hoist 0.00/33 invest 0.00/31 trim 0.00/0 look",
+  "06:10:55 range99    222.100 -> 222.073 h 197 blocks 105 | hoist 0.03/20 stretch 0.00/36 kitchen 0.00/1 forgo 0.00/11 later 0.00/0 coins 0.00/8 trim 0.00/1 invest 0.00/17 looks 0.00/13 guards 0.00/0 unload 0.00/13 omit 0."
  ]
 }
