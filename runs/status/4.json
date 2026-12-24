@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:19",
+ "time": "2026-12-24T01:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 5.9,
+ "load": 5.2,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "01:05:59 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
-  "01:14:44 all99      1706.99 -> 1701.06 h, 525 s | 630.39 to 1128.69 h: 1704.42 -> 1704.42 h, free 421.55, program 408.00, 0 of 7 exchanges",
-  "01:15:26 agi90      125.50 -> 125.50 h, 41 s | 0.00 to 60.00 h: 125.50 -> 125.50 h, free 12.21, program 11.26, 0 of 7 exchanges",
-  "01:15:28 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:18:09 all99      1701.06 -> 1701.06 h, 161 s | 377.87 to 742.97 h: 1701.06 -> 1701.06 h, free 324.55, program 324.20, 0 of 0 exchanges",
-  "01:18:11 cook99     182.90 -> 182.90 h, 1 s | stored under other rules"
+  "01:18:11 cook99     182.90 -> 182.90 h, 1 s | stored under other rules",
+  "01:20:30 all99      1701.06 -> 1700.30 h, 139 s | 77.72 to 571.92 h: 1701.06 -> 1701.06 h, free 444.03, program 443.82, 0 of 0 exchanges",
+  "01:22:01 all80      571.67 -> 571.67 h, 90 s | 0.00 to 114.81 h: 571.67 -> 571.67 h, free 111.99, program 111.60, 0 of 7 exchanges",
+  "01:23:34 dung_Earth_God_Dungeon 216.93 -> 216.93 h, 92 s | 7.33 to 67.33 h: 216.93 -> 216.93 h, free 47.80, program 45.85, 0 of 7 exchanges",
+  "01:23:35 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:15:17 summ30     - -> 3.479 h 38 blocks 803 adopt 3.5",
-  "01:16:09 summ40     - -> 6.107 h 41 blocks 1069 adopt 6.1 fish40@2.5 6.9",
-  "01:16:41 summ50     - -> 11.741 h 41 blocks 324 adopt 11.8"
+  "01:20:17 summ60     - -> 23.725 h 58 blocks 602 adopt 23.8",
+  "01:21:19 summ70     - -> 41.852 h 58 blocks 507 adopt 41.9 summ80 44.5",
+  "01:24:04 summ80     - -> 65.361 h 135 blocks 1657 adopt 65.4 | stretch 0.00/78 hoist 0.00/6 forgo 0.00/2 guards 0.00/0 invest 0.00/46 kitchen 0.00/2 coins 0.00/0 looks 0.00/0 later 0.00/2 trim 0.00/0"
  ]
 }
