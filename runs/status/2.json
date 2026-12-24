@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:06",
+ "time": "2026-12-24T05:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 4.7,
+ "load": 5.9,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "04:44:02 all90      930.55 -> 928.82 h, 176 s | 292.48 to 573.24 h: 930.55 -> 930.55 h, free 254.42, program 253.95, 0 of 0 exchanges",
-  "04:48:42 dung_StrongholdOfTheGods 861.94 -> 861.94 h, 279 s | 0.00 to 603.02 h: 861.94 -> 861.94 h, free 203.14, program 196.57, 0 of 7 exchanges",
   "04:50:13 all80      552.69 -> 552.69 h, 90 s | 162.22 to 285.01 h: 552.69 -> 552.69 h, free 98.38, program 98.70, 0 of 0 exchanges",
   "04:56:16 all99      1646.03 -> 1645.76 h, 362 s | 417.56 to 926.91 h: 1646.03 -> 1646.03 h, free 441.22, program 422.82, 0 of 7 exchanges",
   "04:56:45 fletch99m_over 968.49 -> 968.49 h, 29 s | 610.53 to 831.67 h: 968.49 -> 968.49 h, free 352.65, program 315.28, 0 of 7 exchanges",
-  "05:01:09 all90      927.52 -> 927.52 h, 263 s | 62.50 to 344.57 h: 927.52 -> 927.52 h, free 221.24, program 219.82, 0 of 7 exchanges"
+  "05:01:09 all90      927.52 -> 927.52 h, 263 s | 62.50 to 344.57 h: 927.52 -> 927.52 h, free 221.24, program 219.82, 0 of 7 exchanges",
+  "05:09:11 all99      1645.64 -> 1645.10 h, 482 s | 25.37 to 878.07 h: 1645.64 -> 1645.64 h, free 779.97, program 767.31, 0 of 6 exchanges",
+  "05:10:53 item_Burning_Madness_Gloves 1798.05 -> 1798.05 h, 101 s | 383.65 to 630.96 h: 1798.05 -> 1798.05 h, free 96.51, program 96.40, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:57:49 agi60      17.331 -> 17.331 h 24 blocks 361",
-  "04:58:28 agi70      35.022 -> 35.022 h 35 blocks 1062 near 36.6",
-  "05:01:01 agi80      63.364 -> 63.364 h 48 blocks 415 | hoist 0.00/13 invest 0.00/84 unload 0.00/0 guards 0.00/2 forgo 0.00/2 anneal 0.00/30 omit 0.00/4 trim 0.00/0 coins 0.00/0 kitchen 0.00/0 looks 0.00/0 later 0.00/1"
+  "05:10:06 astro10    0.192 -> 0.192 h 1 blocks 34171 near 0.2",
+  "05:10:29 astro20    0.405 -> 0.405 h 2 blocks 35866",
+  "05:11:08 astro30    0.758 -> 0.758 h 3 blocks 22491 all70 0.8"
  ]
 }
