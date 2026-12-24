@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:38",
+ "time": "2026-12-24T01:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.3,
- "free": 3.7,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "01:21:28 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "01:21:29 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:21:31 hp80       106.79 -> 106.79 h, 1 s | stored under other rules",
   "01:25:54 all90      993.50 -> 966.42 h, 263 s | 398.56 to 688.10 h: 993.50 -> 993.50 h, free 211.75, program 211.89, 0 of 0 exchanges",
   "01:28:06 all99      1698.81 -> 1698.81 h, 131 s | 327.97 to 536.66 h: 1698.81 -> 1698.81 h, free 176.68, program 176.49, 0 of 0 exchanges",
-  "01:35:44 item_Gods_Enhancement_3_Augmented 1567.72 -> 1567.72 h, 457 s | 162.93 to 922.31 h: 1567.72 -> 1567.72 h, free 275.01, program 261.57, 0 of 1 exchanges"
+  "01:35:44 item_Gods_Enhancement_3_Augmented 1567.72 -> 1567.72 h, 457 s | 162.93 to 922.31 h: 1567.72 -> 1567.72 h, free 275.01, program 261.57, 0 of 1 exchanges",
+  "01:43:27 all99      1693.06 -> 1693.06 h, 462 s | 350.51 to 1349.49 h: 1693.06 -> 1693.06 h, free 796.16, program 769.42, 0 of 1 exchanges",
+  "01:43:28 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:33:34 item_Poison_Essence - -> 3052.042 h 1357 blocks 23 | trim 2.90/16 later 0.80/16 stretch 0.64/12 forgo 0.06/17 hoist 0.00/18 guards 0.00/15 kitchen 0.00/17 looks 0.00/27",
-  "01:35:55 all90      993.497 -> 960.769 h 944 blocks 101 | trim 26.94/40 later 4.42/203 stretch 0.85/76 looks 0.52/226 forgo 0.00/33 guards 0.00/26 hoist 0.00/75 invest 0.00/113 coins 0.00/0 kitchen 0.00/22",
-  "01:36:43 item_Burning_Madness_Ring - -> 3222.839 h 1362 blocks 0 | forgo 45.95/15 trim 32.34/16 looks 0.53/26 coins 0.00/17 invest 0.00/17 hoist 0.00/22 later 0.00/16 kitchen 0.00/26"
+  "01:39:41 item_Tormented_Ring - -> 337.619 h 225 blocks 124 craft90@55.1 550.7 | forgo 104.63/18 kitchen 65.86/8 stretch 32.67/18 hoist 9.32/38 later 0.48/7 trim 0.11/1 looks 0.05/8 guards 0.00/3 invest 0.00/15 coins 0.00",
+  "01:42:17 item_Poison_Virulence_Ring - -> 2976.057 h 1376 blocks 49 | trim 30.34/16 stretch 27.69/22 later 11.88/19 looks 0.00/15 hoist 0.00/16 invest 0.00/16 kitchen 0.00/18 guards 0.00/21",
+  "01:43:33 item_Shield_Of_Magic_Power - -> 3108.555 h 1390 blocks 0 | trim 4.03/16 later 3.78/15 looks 0.93/15 hoist 0.00/15 invest 0.00/17 kitchen 0.00/22 forgo 0.00/17 coins 0.00/17"
  ]
 }
