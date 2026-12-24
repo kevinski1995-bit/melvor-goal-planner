@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:10",
+ "time": "2026-12-24T05:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.6,
+ "load": 5.1,
+ "free": 3.4,
  "lp": true,
  "trade": [
-  "04:50:11 all99      1646.03 -> 1646.03 h, 229 s | exchange of 0.5 h: program 41.74 -> 41.60 h; plan 1684.49 h, 38.46 h; 26 s FAIL 1 TypeError: U[k] is not iterable",
   "04:57:43 all90      928.76 -> 926.42 h, 452 s | 324.65 to 824.58 h: 928.76 -> 928.76 h, free 312.33, program 307.11, 0 of 2 exchanges",
   "04:58:00 rune99     136.23 -> 136.23 h, 16 s | 18.31 to 78.31 h: 136.23 -> 136.23 h, free 117.66, program 117.66, 0 of 0 exchanges",
   "04:59:47 all80      552.41 -> 552.40 h, 107 s | 391.23 to 508.13 h: 552.41 -> 552.40 h, free 69.22, program 68.92, 1 of 8 exchanges",
   "05:05:48 all99      1645.64 -> 1645.64 h, 360 s | 918.30 to 1163.32 h: 1645.64 -> 1645.64 h, free 180.85, program 175.41, 0 of 7 exchanges",
-  "05:06:15 str90      99.97 -> 99.97 h, 27 s | 7.08 to 67.08 h: 99.97 -> 99.97 h, free 3.57, program 3.57, 0 of 0 exchanges"
+  "05:06:15 str90      99.97 -> 99.97 h, 27 s | 7.08 to 67.08 h: 99.97 -> 99.97 h, free 3.57, program 3.57, 0 of 0 exchanges",
+  "05:12:16 all90      926.42 -> 926.21 h, 360 s | 376.05 to 578.48 h: 926.42 -> 926.42 h, free 180.74, program 178.92, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:00:00 hp70       55.006 -> 55.005 h 137 blocks 90",
-  "05:02:49 hp80       106.723 -> 106.723 h 167 blocks 50 all70@1.4 106.7 | invest 0.00/54 stretch 0.00/16 omit 0.00/16 coins 0.00/0 hoist 0.00/24 unload 0.00/11 forgo 0.00/12 later 0.00/0 guards 0.00/0 kitchen 0.00/2 trim ",
-  "05:05:57 hp90       208.500 -> 208.228 h 180 blocks 101 | trim 0.27/6 kitchen 0.00/1 stretch 0.00/16 forgo 0.00/12 looks 0.00/4 omit 0.00/15 invest 0.00/15 later 0.00/0 unload 0.00/11 hoist 0.00/34 guards 0.00/0 coins 0."
+  "05:12:30 range20    0.998 -> 0.998 h 16 blocks 1249 slay30@0.0 1.0",
+  "05:12:56 range30    2.335 -> 2.335 h 16 blocks 541",
+  "05:13:37 range40    4.972 -> 4.966 h 45 blocks 782 near 6.2"
  ]
 }
