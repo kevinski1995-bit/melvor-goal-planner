@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:42",
+ "time": "2026-12-24T09:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6.2,
+ "load": 5.5,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "09:29:11 all90      921.35 -> 920.85 h, 133 s | 353.58 to 470.95 h: 921.35 -> 921.35 h, free 111.04, program 112.96, 0 of 0 exchanges",
   "09:30:53 dung_Into_the_Mist 655.63 -> 655.63 h, 102 s | 126.95 to 224.84 h: 655.63 -> 655.63 h, free 29.01, program 28.91, 0 of 7 exchanges",
   "09:32:25 all80      551.48 -> 551.48 h, 92 s | 149.74 to 310.10 h: 551.48 -> 551.48 h, free 140.31, program 156.51, 0 of 0 exchanges",
   "09:34:01 all99      1628.43 -> 1627.66 h, 95 s | 0.00 to 432.49 h: 1628.43 -> 1628.43 h, free 400.54, program 400.72, 0 of 0 exchanges",
   "09:35:13 item_Gods_Enhancement_3_Augmented 830.41 -> 829.65 h, 71 s | 23.08 to 275.32 h: 829.65 -> 829.65 h, free 72.70, program 72.49, 0 of 0 exchanges",
-  "09:42:20 all90      920.85 -> 920.78 h, 427 s | 99.03 to 686.21 h: 920.85 -> 920.85 h, free 408.22, program 406.20, 0 of 7 exchanges"
+  "09:42:20 all90      920.85 -> 920.78 h, 427 s | 99.03 to 686.21 h: 920.85 -> 920.85 h, free 408.22, program 406.20, 0 of 7 exchanges",
+  "09:45:53 all99      1627.66 -> 1627.66 h, 169 s | 125.29 to 575.85 h: 1627.66 -> 1627.66 h, free 391.24, program 389.58, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:37:40 item_Poison_Virulence_Ring 1394.823 -> 1379.421 h 613 blocks 60 | later 8.85/14 looks 5.20/15 trim 0.53/5 stretch 0.00/17 omit 0.00/15 forgo 0.00/15 kitchen 0.00/12 hoist 0.00/27 guards 0.00/2 unload 0.00/11",
-  "09:39:00 item_Shield_Of_Magic_Power 1950.118 -> 1942.314 h 640 blocks 0 | forgo 7.04/19 coins 0.00/27 guards 0.00/3 hoist 0.00/37 looks 0.00/17 omit 0.00/15 invest 0.00/17",
-  "09:40:55 all90      921.347 -> 920.780 h 906 blocks 271 | stretch 0.51/231 trim 0.06/15 coins 0.00/0 forgo 0.00/14 omit 0.00/150 guards 0.00/13 looks 0.00/76 kitchen 0.00/14 unload 0.00/57 invest 0.00/77 later 0.00/117 h"
+  "09:43:04 round 0: 396 goals, 30 s each",
+  "09:46:54 item_Shield_Of_Ranged_Power 1935.339 -> 1935.339 h 635 blocks 0 | invest 0.00/15 looks 0.00/21 unload 0.00/20 coins 0.00/22 guards 0.00/4 kitchen 0.00/22 trim 0.00/16 forgo 0.00/36",
+  "09:47:08 item_Shield_Of_Melee_Power 1950.118 -> 1941.203 h 639 blocks 0 item_Shield_Of_Magic_Power 1942.3 | unload 1.10/22 later 0.01/16 coins 0.00/37 looks 0.00/40 trim 0.00/18"
  ]
 }
