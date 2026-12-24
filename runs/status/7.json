@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:37",
+ "time": "2026-12-24T01:42",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.1,
- "free": 4.3,
+ "load": 4.4,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "01:19:05 fletch90   95.05 -> 95.05 h, 48 s | 0.00 to 60.00 h: 95.05 -> 95.05 h, free 61.83, program 61.04, 0 of 7 exchanges",
-  "01:19:07 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
-  "01:24:18 all99      1697.99 -> 1697.99 h, 311 s | 140.58 to 456.10 h: 1697.99 -> 1697.99 h, free 336.13, program 334.63, 0 of 7 exchanges",
   "01:24:20 hp90       229.62 -> 229.62 h, 1 s | stored under other rules",
   "01:25:46 all70      273.21 -> 273.21 h, 85 s | 60.43 to 143.27 h: 273.21 -> 273.21 h, free 77.90, program 77.74, 0 of 0 exchanges",
-  "01:33:30 all90      966.42 -> 965.67 h, 464 s | 0.00 to 496.91 h: 966.42 -> 966.42 h, free 436.23, program 434.01, 0 of 5 exchanges"
+  "01:33:30 all90      966.42 -> 965.67 h, 464 s | 0.00 to 496.91 h: 966.42 -> 966.42 h, free 436.23, program 434.01, 0 of 5 exchanges",
+  "01:40:44 item_Poison_Virulence_Gloves 3166.87 -> 3164.90 h, 433 s | 465.87 to 1227.71 h: 3164.90 -> 3164.90 h, free 667.05, program 578.28, 0 of 7 exchanges",
+  "01:40:46 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "01:40:47 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:34:33 all90      993.497 -> 965.671 h 927 blocks 320 | trim 27.09/48 stretch 0.41/281 later 0.16/71 forgo 0.16/61 looks 0.00/76 hoist 0.00/145 kitchen 0.00/36 guards 0.00/24 coins 0.00/0 invest 0.00/76",
-  "01:34:45 str99      - -> 194.252 h 182 blocks 136 adopt 194.3 | looks 0.02/18 stretch 0.00/22 forgo 0.00/28 hoist 0.00/31 later 0.00/0 kitchen 0.00/5 coins 0.00/0 guards 0.00/0 trim 0.00/0 invest 0.00/31",
-  "01:34:52 att99      - -> 200.617 h 155 blocks 275 adopt 200.6 near 224.7 | invest 0.01/59 trim 0.00/0 stretch 0.00/18 hoist 0.00/39 guards 0.00/0 later 0.00/0 forgo 0.00/5 looks 0.00/12 kitchen 0.00/1 coins 0.00/0"
+  "01:38:45 def99      - -> 219.093 h 156 blocks 178 adopt 219.4 item_Burning_Madness_Gloves@4.3 220.1 | looks 0.26/23 stretch 0.05/40 hoist 0.00/33 coins 0.00/0 guards 0.00/0 kitchen 0.00/4 forgo 0.00/20 later 0.00/1 trim ",
+  "01:39:22 hp99       - -> 387.160 h 208 blocks 65 adopt 387.2 | looks 0.05/6 later 0.00/0 stretch 0.00/18 invest 0.00/48 kitchen 0.00/3 forgo 0.00/26 guards 0.00/0 hoist 0.00/31 trim 0.00/0 coins 0.00/0",
+  "01:42:22 mine99     - -> 72.309 h 49 blocks 1332 adopt 72.3 mine30@0.0 72.3 | hoist 0.03/27 trim 0.00/0 anneal 0.00/30 kitchen 0.00/0 forgo 0.00/1 guards 0.00/0 later 0.00/3 invest 0.00/73 looks 0.00/0 coins 0.00/0"
  ]
 }
