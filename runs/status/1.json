@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:31",
+ "time": "2026-12-24T08:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.4,
+ "load": 5.9,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "08:22:15 all80      551.55 -> 551.55 h, 72 s | 28.10 to 135.75 h: 551.55 -> 551.55 h, free 105.17, program 104.64, 0 of 7 exchanges",
   "08:24:00 all99      1629.53 -> 1629.53 h, 105 s | 142.75 to 504.81 h: 1629.53 -> 1629.53 h, free 331.26, program 330.68, 0 of 0 exchanges",
   "08:24:11 fish99m    434.13 -> 434.13 h, 11 s | 134.50 to 213.29 h: 434.13 -> 434.13 h, free 84.68, program 84.68, 0 of 0 exchanges",
   "08:26:25 all90      921.78 -> 921.78 h, 133 s | 311.53 to 427.62 h: 921.78 -> 921.78 h, free 111.78, program 112.02, 0 of 0 exchanges",
   "08:27:46 all99      1629.50 -> 1629.50 h, 80 s | 0.00 to 260.92 h: 1629.50 -> 1629.50 h, free 296.32, program 298.05, 0 of 0 exchanges",
-  "08:28:35 hp90       208.21 -> 208.21 h, 48 s | 14.34 to 74.34 h: 208.21 -> 208.21 h, free 7.10, program 6.82, 0 of 7 exchanges"
+  "08:28:35 hp90       208.21 -> 208.21 h, 48 s | 14.34 to 74.34 h: 208.21 -> 208.21 h, free 7.10, program 6.82, 0 of 7 exchanges",
+  "08:36:04 all99      1629.50 -> 1628.77 h, 449 s | 0.00 to 946.56 h: 1629.50 -> 1629.50 h, free 854.15, program 850.60, 0 of 6 exchanges"
  ],
  "plans": [
-  "08:29:38 dung_StrongholdOfTheUndead 8.189 -> 8.189 h 51 blocks 123",
   "08:30:36 dung_Into_the_Mist 634.528 -> 627.803 h 335 blocks 17 | forgo 3.27/15 trim 2.61/3 stretch 0.63/17 coins 0.12/15 unload 0.00/12 omit 0.00/15 guards 0.00/0 invest 0.00/15 later 0.00/2 kitchen 0.00/1 looks 0.00/16 ",
-  "08:31:35 dung_StrongholdOfMagic 27.013 -> 26.931 h 118 blocks 142 mine30@0.9 27.2"
+  "08:31:35 dung_StrongholdOfMagic 27.013 -> 26.931 h 118 blocks 142 mine30@0.9 27.2",
+  "08:34:28 dung_StrongholdOfDragons 301.973 -> 301.973 h 292 blocks 53 | forgo 0.00/10 looks 0.00/15 guards 0.00/0 stretch 0.00/35 unload 0.00/11 invest 0.00/15 kitchen 0.00/3 trim 0.00/1 omit 0.00/16 later 0.00/1 hoist 0."
  ]
 }
