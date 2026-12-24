@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:38",
+ "time": "2026-12-24T10:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6.3,
+ "load": 5.1,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "10:23:23 all90      919.92 -> 919.92 h, 150 s | 34.53 to 184.98 h: 919.92 -> 919.92 h, free 176.27, program 175.38, 0 of 7 exchanges",
-  "10:31:09 all99      1621.80 -> 1621.59 h, 465 s | 0.00 to 1102.66 h: 1621.80 -> 1621.80 h, free 957.47, program 938.32, 0 of 6 exchanges",
-  "10:31:16 str99      193.89 -> 193.89 h, 7 s | 49.03 to 109.03 h: 193.89 -> 193.89 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "10:32:58 all99      1621.59 -> 1621.59 h, 102 s | 49.19 to 452.40 h: 1621.59 -> 1621.59 h, free 406.31, program 406.65, 0 of 0 exchanges",
   "10:35:49 all90      919.85 -> 919.81 h, 170 s | 11.09 to 150.48 h: 919.85 -> 919.85 h, free 112.78, program 112.00, 0 of 7 exchanges",
-  "10:37:37 dung_Earth_God_Dungeon 152.46 -> 149.31 h, 108 s | 62.90 to 122.90 h: 149.31 -> 149.31 h, free 39.21, program 38.73, 0 of 7 exchanges"
+  "10:37:37 dung_Earth_God_Dungeon 152.46 -> 149.31 h, 108 s | 62.90 to 122.90 h: 149.31 -> 149.31 h, free 39.21, program 38.73, 0 of 7 exchanges",
+  "10:38:57 all80      551.46 -> 551.45 h, 79 s | 140.37 to 220.02 h: 551.46 -> 551.46 h, free 77.27, program 77.24, 0 of 0 exchanges",
+  "10:40:21 all99      1620.22 -> 1620.22 h, 84 s | 66.34 to 270.07 h: 1620.22 -> 1620.22 h, free 227.68, program 227.61, 0 of 0 exchanges",
+  "10:42:09 item_Desecrated_Bones 1226.22 -> 1226.22 h, 107 s | 369.61 to 642.06 h: 1226.22 -> 1226.22 h, free 62.23, program 62.10, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:35:09 range50    10.172 -> 10.172 h 54 blocks 257 all99m_over@0.1 10.2",
-  "10:36:01 range60    17.847 -> 17.847 h 121 blocks 228",
-  "10:37:12 range70    31.668 -> 31.519 h 164 blocks 173 near 31.6"
+  "10:39:41 all99m     6354.527 -> 6353.902 h 2674 blocks 13 | ladder 21.26/75 coins 1.57/76 stretch 0.27/81 trim 0.17/78 guards 0.00/87 shift 0.00/82 kitchen 0.00/90 unload 0.00/75 rotate 0.00/76 spread 0.00/75 omit 0.00/1",
+  "10:40:55 range80    55.253 -> 55.225 h 177 blocks 82 mine30@0.9 55.7",
+  "10:43:06 all60      141.153 -> 141.153 h 401 blocks 301 | stretch 0.00/159 unload 0.00/55 later 0.00/40 kitchen 0.00/22 coins 0.00/74 trim 0.00/3 guards 0.00/7 invest 0.00/231 hoist 0.00/20 forgo 0.00/10 looks 0.00/36 om"
  ]
 }
