@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:45",
+ "time": "2026-12-24T05:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 5.4,
+ "load": 6.4,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "05:31:49 all80      552.11 -> 552.11 h, 244 s | 52.78 to 379.53 h: 552.11 -> 552.11 h, free 251.91, program 250.17, 0 of 7 exchanges",
-  "05:34:08 all99      1643.90 -> 1643.90 h, 139 s | 203.29 to 558.61 h: 1643.90 -> 1643.90 h, free 346.67, program 346.04, 0 of 0 exchanges",
-  "05:34:59 def99      215.75 -> 215.70 h, 50 s | 17.49 to 77.49 h: 215.70 -> 215.70 h, free 7.07, program 6.94, 0 of 7 exchanges",
   "05:38:08 all90      925.09 -> 925.03 h, 188 s | 143.34 to 273.77 h: 925.05 -> 925.05 h, free 131.45, program 130.05, 0 of 7 exchanges",
   "05:44:25 all99      1643.84 -> 1643.84 h, 376 s | 592.77 to 935.48 h: 1643.84 -> 1643.84 h, free 327.08, program 321.27, 0 of 7 exchanges",
-  "05:44:48 fire99m    824.79 -> 824.79 h, 22 s | 326.14 to 584.51 h: 824.79 -> 824.79 h, free 270.04, program 269.93, 0 of 0 exchanges"
+  "05:44:48 fire99m    824.79 -> 824.79 h, 22 s | 326.14 to 584.51 h: 824.79 -> 824.79 h, free 270.04, program 269.93, 0 of 0 exchanges",
+  "05:48:28 all99      1643.84 -> 1643.18 h, 220 s | 13.80 to 258.35 h: 1643.84 -> 1643.84 h, free 280.03, program 276.76, 0 of 7 exchanges",
+  "05:50:23 all90      925.03 -> 925.03 h, 114 s | 230.05 to 487.43 h: 925.03 -> 925.03 h, free 210.19, program 209.81, 0 of 0 exchanges",
+  "05:50:43 herb99m_over 1107.81 -> 1107.81 h, 20 s | 227.04 to 912.94 h: 1107.81 -> 1107.81 h, free 860.97, program 815.22, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:43:58 all99      1643.902 -> 1643.842 h 1227 blocks 0 | invest 0.06/617 coins 0.00/2 trim 0.00/21 omit 0.00/76 forgo 0.00/16 later 0.00/78",
-  "05:44:28 smith70    20.879 -> 20.879 h 37 blocks 729",
-  "05:44:50 smith80    54.918 -> 54.918 h 38 blocks 567"
+  "05:44:50 smith80    54.918 -> 54.918 h 38 blocks 567",
+  "05:47:15 smith90    114.255 -> 114.255 h 79 blocks 1485 | trim 0.00/0 invest 0.00/31 unload 0.00/0 looks 0.00/0 later 0.00/3 omit 0.00/5 kitchen 0.00/0 anneal 0.00/98 guards 0.00/0 hoist 0.00/6 coins 0.00/0 forgo 0.00/2",
+  "05:47:54 cook10     0.541 -> 0.541 h 6 blocks 5148 fish10@0.3 0.5"
  ]
 }
