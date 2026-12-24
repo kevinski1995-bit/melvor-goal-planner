@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:59",
+ "time": "2026-12-24T09:04",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.5,
+ "load": 4.6,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "08:41:50 all80      551.52 -> 551.52 h, 106 s | 240.49 to 405.30 h: 551.52 -> 551.52 h, free 107.15, program 108.06, 0 of 0 exchanges",
-  "08:44:13 all99      1628.75 -> 1628.75 h, 143 s | 169.52 to 659.69 h: 1628.75 -> 1628.75 h, free 441.14, program 440.77, 0 of 0 exchanges",
-  "08:48:23 item_Stinging_Essence 1137.68 -> 1137.68 h, 249 s | 1.18 to 545.16 h: 1137.68 -> 1137.68 h, free 339.22, program 337.13, 0 of 7 exchanges",
   "08:52:45 all90      921.46 -> 921.46 h, 261 s | 214.42 to 502.48 h: 921.46 -> 921.46 h, free 233.49, program 231.97, 0 of 7 exchanges",
   "08:58:01 all99      1627.95 -> 1627.50 h, 315 s | 340.78 to 844.79 h: 1627.95 -> 1627.95 h, free 456.06, program 444.96, 0 of 7 exchanges",
-  "08:58:06 pray99     272.02 -> 272.02 h, 4 s | 83.72 to 143.72 h: 272.02 -> 272.02 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "08:58:06 pray99     272.02 -> 272.02 h, 4 s | 83.72 to 143.72 h: 272.02 -> 272.02 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "08:59:36 all99      1627.50 -> 1627.50 h, 90 s | 0.00 to 387.52 h: 1627.50 -> 1627.50 h, free 360.41, program 360.67, 0 of 0 exchanges",
+  "08:59:38 all90      921.35 -> 921.35 h, 1 s | stored under other rules",
+  "08:59:40 smith99    168.01 -> 168.01 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "08:56:07 item_Ring_Of_Power 1890.417 -> 1690.496 h 605 blocks 3 | stretch 197.32/15 trim 2.60/16 later 0.00/16 unload 0.00/16 omit 0.00/16 invest 0.00/18 kitchen 0.00/15 coins 0.00/0 forgo 0.00/22",
-  "08:58:51 item_Shield_Of_Melee_Power 1685.611 -> 1682.582 h 607 blocks 18 item_Shield_Of_Magic_Power 1685.5 | trim 2.19/16 later 0.57/15 unload 0.14/14 stretch 0.03/16 guards 0.00/4 looks 0.00/16 hoist 0.00/17 coins 0.00/",
-  "08:59:13 item_Slayer_Upgrade_Kit_Master 1135.868 -> 1094.201 h 560 blocks 31 | looks 39.20/16 later 2.19/14 stretch 0.28/20 coins 0.00/15 forgo 0.00/15 omit 0.00/16 unload 0.00/16 kitchen 0.00/9 invest 0.00/16"
+  "09:02:39 item_Slayer_Wizard_Robes_Master 1437.042 -> 1434.150 h 613 blocks 6 | stretch 1.98/16 trim 0.02/15 forgo 0.00/17 unload 0.00/24 hoist 0.00/33 guards 0.00/15 invest 0.00/16",
+  "09:03:55 item_Cursed_Hands 1247.366 -> 1234.991 h 580 blocks 48 | kitchen 12.29/16 later 0.06/13 stretch 0.03/20 forgo 0.00/15 hoist 0.00/36 omit 0.00/16 looks 0.00/16 unload 0.00/4",
+  "09:04:20 item_Slayer_Leather_Body_Master 1239.531 -> 1053.342 h 534 blocks 0 | forgo 44.08/16 trim 36.48/8 kitchen 29.55/17 unload 13.83/11 stretch 13.22/16 later 0.19/15 invest 0.00/17 coins 0.00/0 omit 0.00/15 guards 0"
  ]
 }
