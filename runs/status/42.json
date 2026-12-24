@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T11:28",
+ "time": "2026-12-24T11:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 6,
+ "load": 5.6,
+ "free": 7.3,
  "lp": true,
  "trade": [
-  "08:47:48 thiev99    199.76 -> 199.76 h, 9 s | 41.68 to 101.68 h: 199.76 -> 199.76 h, free 91.19, program 91.19, 0 of 0 exchanges",
-  "08:49:41 all99      1627.95 -> 1627.95 h, 113 s | 149.17 to 518.98 h: 1627.95 -> 1627.95 h, free 332.51, program 332.17, 0 of 0 exchanges",
-  "11:16:47 all90      919.79 -> 919.79 h, 180 s | 381.52 to 562.96 h: 919.79 -> 919.79 h, free 146.53, program 148.46, 0 of 0 exchanges",
   "11:24:15 all99      1618.76 -> 1618.76 h, 447 s | 145.56 to 913.07 h: 1618.76 -> 1618.76 h, free 696.88, program 694.17, 0 of 7 exchanges",
   "11:24:29 mine99m    465.98 -> 465.98 h, 14 s | 384.80 to 448.96 h: 465.98 -> 465.98 h, free 64.67, program 64.67, 0 of 0 exchanges",
-  "11:25:54 all99      1618.76 -> 1618.76 h, 84 s | 2.97 to 443.03 h: 1618.76 -> 1618.76 h, free 447.07, program 446.73, 0 of 0 exchanges"
+  "11:25:54 all99      1618.76 -> 1618.76 h, 84 s | 2.97 to 443.03 h: 1618.76 -> 1618.76 h, free 447.07, program 446.73, 0 of 0 exchanges",
+  "11:29:36 all90      919.79 -> 919.79 h, 221 s | 230.20 to 440.45 h: 919.79 -> 919.79 h, free 175.27, program 174.25, 0 of 7 exchanges",
+  "11:29:44 slay80     116.22 -> 116.22 h, 7 s | 40.08 to 100.08 h: 116.22 -> 116.22 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "11:33:16 all80      551.45 -> 551.45 h, 210 s | 99.25 to 184.17 h: 551.45 -> 551.45 h, free 63.50, program 62.85, 0 of 7 exchanges"
  ],
  "plans": [
-  "11:25:41 own_astro_Ko_u0_5 - -> 62.064 h 11 blocks 22717 | invest 0.00/74 guards 0.00/0 looks 0.00/0 anneal 0.00/60 kitchen 0.00/0 later 0.00/0 trim 0.00/0 forgo 0.00/0 omit 0.00/0 unload 0.00/0 hoist 0.00/0 coins 0.00/0",
   "11:26:06 own_astro_Ko_u1_4 31.250 -> 31.250 h 5 blocks 4263",
-  "11:28:43 own_astro_Ko_u1_5 63.192 -> 63.192 h 10 blocks 6634  63.2 | forgo 0.00/1 unload 0.00/0 anneal 0.00/60 invest 0.00/69 omit 0.00/4 later 0.00/0 trim 0.00/0 guards 0.00/0 looks 0.00/0 coins 0.00/0 kitchen 0.00/0 ho"
+  "11:28:43 own_astro_Ko_u1_5 63.192 -> 63.192 h 10 blocks 6634  63.2 | forgo 0.00/1 unload 0.00/0 anneal 0.00/60 invest 0.00/69 omit 0.00/4 later 0.00/0 trim 0.00/0 guards 0.00/0 looks 0.00/0 coins 0.00/0 kitchen 0.00/0 ho",
+  "11:32:12 all99m     6338.512 -> 6338.469 h 2678 blocks 14 | trim 8.63/75 stretch 0.04/84 looks 0.00/84 hoist 0.00/75 omit 0.00/76 kitchen 0.00/95 coins 0.00/75 forgo 0.00/51 later 0.00/77 guards 0.00/81 shift 0.00/47"
  ]
 }
