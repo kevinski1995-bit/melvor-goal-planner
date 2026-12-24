@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:23",
+ "time": "2026-12-24T10:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.8,
+ "load": 5.3,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "10:00:25 item_Gods_Enhancement_3_Augmented 828.35 -> 828.35 h, 57 s | 291.52 to 515.08 h: 828.35 -> 828.35 h, free 79.91, program 79.81, 0 of 0 exchanges",
-  "10:01:47 all80      551.47 -> 551.47 h, 81 s | 27.99 to 159.22 h: 551.47 -> 551.47 h, free 130.48, program 129.03, 0 of 7 exchanges",
   "10:06:51 all99      1626.20 -> 1625.05 h, 303 s | 28.80 to 520.21 h: 1626.20 -> 1626.20 h, free 425.78, program 424.02, 0 of 7 exchanges",
   "10:11:00 item_Shield_Of_Magic_Power 1935.34 -> 1935.34 h, 249 s | 0.00 to 506.00 h: 1935.34 -> 1935.34 h, free 168.14, program 166.73, 0 of 7 exchanges",
   "10:18:35 all90      920.06 -> 919.92 h, 454 s | 0.00 to 605.13 h: 920.06 -> 920.06 h, free 503.56, program 499.99, 0 of 6 exchanges",
-  "10:20:57 all99      1622.37 -> 1622.37 h, 142 s | 585.74 to 858.51 h: 1622.37 -> 1622.37 h, free 276.66, program 275.84, 0 of 0 exchanges"
+  "10:20:57 all99      1622.37 -> 1622.37 h, 142 s | 585.74 to 858.51 h: 1622.37 -> 1622.37 h, free 276.66, program 275.84, 0 of 0 exchanges",
+  "10:24:04 item_Tough_Shell 1193.50 -> 1193.50 h, 186 s | 0.00 to 349.08 h: 1193.50 -> 1193.50 h, free 214.93, program 211.74, 0 of 7 exchanges",
+  "10:27:32 all99      1621.59 -> 1621.59 h, 207 s | 401.44 to 828.72 h: 1621.59 -> 1621.59 h, free 380.51, program 380.60, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:21:56 rune90     71.215 -> 71.183 h 25 blocks 1905 mine10@0.0 71.2 | trim 0.00/0 unload 0.00/0 anneal 0.00/30 guards 0.00/0 kitchen 0.00/0 hoist 0.00/10 forgo 0.00/0 coins 0.00/0 omit 0.00/5 later 0.00/1 invest 0.00/8",
-  "10:22:38 herb30     3.075 -> 3.075 h 26 blocks 902 def10@0.1 3.1",
-  "10:23:06 herb40     6.240 -> 6.240 h 32 blocks 311"
+  "10:23:06 herb40     6.240 -> 6.240 h 32 blocks 311",
+  "10:23:29 herb50     8.052 -> 8.052 h 34 blocks 257",
+  "10:23:58 herb60     10.557 -> 10.557 h 34 blocks 193"
  ]
 }
