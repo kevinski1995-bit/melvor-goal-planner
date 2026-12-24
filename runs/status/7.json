@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:27",
+ "time": "2026-12-24T10:32",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 7,
+ "load": 5.6,
+ "free": 6.9,
  "lp": true,
  "trade": [
-  "10:16:21 all99      1622.62 -> 1622.58 h, 455 s | 367.14 to 1218.74 h: 1622.62 -> 1622.62 h, free 683.48, program 633.01, 0 of 1 exchanges",
   "10:16:58 item_Spiked_Shell_Ring 1657.13 -> 1657.13 h, 36 s | 1190.49 to 1527.44 h: 1657.13 -> 1657.13 h, free 0.11, program 0.00, 0 of 0 exchanges",
   "10:20:24 all99      1622.58 -> 1622.37 h, 206 s | 477.85 to 743.67 h: 1622.58 -> 1622.58 h, free 210.03, program 209.78, 0 of 0 exchanges",
   "10:25:50 all90      919.92 -> 919.85 h, 325 s | 442.53 to 572.88 h: 919.92 -> 919.92 h, free 117.68, program 117.45, 0 of 0 exchanges",
   "10:26:06 mine99m_over 456.06 -> 456.06 h, 15 s | 339.20 to 421.61 h: 456.06 -> 456.06 h, free 107.19, program 107.20, 0 of 0 exchanges",
-  "10:27:37 all80      551.46 -> 551.46 h, 91 s | 0.00 to 111.03 h: 551.46 -> 551.46 h, free 109.28, program 108.95, 0 of 7 exchanges"
+  "10:27:37 all80      551.46 -> 551.46 h, 91 s | 0.00 to 111.03 h: 551.46 -> 551.46 h, free 109.28, program 108.95, 0 of 7 exchanges",
+  "10:32:25 all99      1621.59 -> 1621.59 h, 287 s | 812.88 to 1022.92 h: 1621.59 -> 1621.59 h, free 164.31, program 159.50, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:23:16 summ60     23.650 -> 23.650 h 55 blocks 339",
-  "10:23:47 summ70     41.421 -> 41.416 h 59 blocks 159",
-  "10:26:20 summ80     63.795 -> 63.769 h 130 blocks 1181 near 88.8 | hoist 0.03/46 trim 0.00/1 unload 0.00/0 coins 0.00/0 invest 0.00/30 later 0.00/2 guards 0.00/0 kitchen 0.00/1 looks 0.00/0 stretch 0.00/40 forgo 0.00/2 o"
+  "10:26:20 summ80     63.795 -> 63.769 h 130 blocks 1181 near 88.8 | hoist 0.03/46 trim 0.00/1 unload 0.00/0 coins 0.00/0 invest 0.00/30 later 0.00/2 guards 0.00/0 kitchen 0.00/1 looks 0.00/0 stretch 0.00/40 forgo 0.00/2 o",
+  "10:28:41 summ90     129.982 -> 129.982 h 170 blocks 108 | omit 0.00/21 later 0.00/5 stretch 0.00/26 hoist 0.00/15 coins 0.00/0 forgo 0.00/1 looks 0.00/0 invest 0.00/46 trim 0.00/1 kitchen 0.00/3 unload 0.00/21 guards 0.0",
+  "10:29:20 magic10    0.531 -> 0.532 h 20 blocks 2006 herb10@0.0 0.5"
  ]
 }
