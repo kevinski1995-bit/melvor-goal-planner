@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:29",
+ "time": "2026-12-24T01:34",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.6,
+ "load": 5.7,
+ "free": 7.4,
  "lp": true,
  "trade": [
-  "01:23:35 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
-  "01:24:51 all70      273.21 -> 273.21 h, 75 s | 64.76 to 124.76 h: 273.21 -> 273.21 h, free 58.87, program 58.85, 0 of 0 exchanges",
   "01:24:53 fire99m_over 796.13 -> 796.13 h, 1 s | stored under other rules",
   "01:27:19 all99      1700.30 -> 1700.30 h, 146 s | 375.50 to 673.42 h: 1700.30 -> 1700.30 h, free 255.97, program 255.86, 0 of 0 exchanges",
   "01:27:21 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "01:28:07 hp80       106.79 -> 106.79 h, 46 s | 11.05 to 71.05 h: 106.79 -> 106.79 h, free 3.18, program 3.13, 1 of 8 exchanges"
+  "01:28:07 hp80       106.79 -> 106.79 h, 46 s | 11.05 to 71.05 h: 106.79 -> 106.79 h, free 3.18, program 3.13, 1 of 8 exchanges",
+  "01:29:40 all99      1700.30 -> 1695.67 h, 92 s | 81.54 to 399.05 h: 1700.30 -> 1700.30 h, free 290.99, program 290.74, 0 of 0 exchanges",
+  "01:34:05 all90      966.08 -> 966.08 h, 264 s | 223.90 to 393.59 h: 966.08 -> 966.08 h, free 119.40, program 117.35, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:21:19 summ70     - -> 41.852 h 58 blocks 507 adopt 41.9 summ80 44.5",
-  "01:24:04 summ80     - -> 65.361 h 135 blocks 1657 adopt 65.4 | stretch 0.00/78 hoist 0.00/6 forgo 0.00/2 guards 0.00/0 invest 0.00/46 kitchen 0.00/2 coins 0.00/0 looks 0.00/0 later 0.00/2 trim 0.00/0",
-  "01:27:05 summ90     - -> 129.982 h 176 blocks 366 adopt 130.0 | stretch 0.02/36 trim 0.00/2 later 0.00/3 invest 0.00/57 guards 0.00/0 kitchen 0.00/4 looks 0.00/0 hoist 0.00/30 forgo 0.00/3 coins 0.00/0"
+  "01:27:05 summ90     - -> 129.982 h 176 blocks 366 adopt 130.0 | stretch 0.02/36 trim 0.00/2 later 0.00/3 invest 0.00/57 guards 0.00/0 kitchen 0.00/4 looks 0.00/0 hoist 0.00/30 forgo 0.00/3 coins 0.00/0",
+  "01:33:20 all80      - -> 564.982 h 666 blocks 782 adopt 571.7 | forgo 5.86/76 stretch 0.33/242 trim 0.18/14 hoist 0.15/92 looks 0.10/159 later 0.10/133 invest 0.00/80 coins 0.00/0 kitchen 0.00/6 guards 0.00/10",
+  "01:34:09 magic10    - -> 0.533 h 21 blocks 3209 adopt 0.6 herb20@0.0 0.5"
  ]
 }
