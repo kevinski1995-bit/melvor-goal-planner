@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:03",
+ "time": "2026-12-24T09:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.6,
+ "load": 4.8,
+ "free": 9.1,
  "lp": true,
  "trade": [
-  "08:46:08 all99      1628.67 -> 1627.95 h, 240 s | 677.86 to 876.45 h: 1628.67 -> 1628.67 h, free 193.73, program 191.09, 0 of 7 exchanges",
-  "08:46:17 magic99    310.61 -> 310.61 h, 8 s | 110.69 to 170.93 h: 310.61 -> 310.61 h, free 193.86, program 193.86, 0 of 0 exchanges",
-  "08:52:45 all99      1627.95 -> 1627.75 h, 388 s | 0.00 to 1136.98 h: 1627.95 -> 1627.95 h, free 999.87, program 964.49, 0 of 7 exchanges",
   "09:00:09 all90      921.57 -> 921.35 h, 443 s | 124.45 to 604.98 h: 921.57 -> 921.57 h, free 393.68, program 392.24, 0 of 7 exchanges",
   "09:00:24 wc99m_over 273.39 -> 273.39 h, 15 s | 19.48 to 81.13 h: 273.39 -> 273.39 h, free 77.23, program 77.23, 0 of 0 exchanges",
-  "09:01:42 all80      551.48 -> 551.48 h, 77 s | 118.45 to 257.19 h: 551.48 -> 551.48 h, free 124.05, program 123.82, 0 of 0 exchanges"
+  "09:01:42 all80      551.48 -> 551.48 h, 77 s | 118.45 to 257.19 h: 551.48 -> 551.48 h, free 124.05, program 123.82, 0 of 0 exchanges",
+  "09:04:31 magic99    310.61 -> 310.61 h, 19 s | 64.19 to 141.18 h: 310.61 -> 310.61 h, free 89.08, program 88.82, 0 of 0 exchanges",
+  "09:07:35 all99      1630.39 -> 1630.39 h, 184 s | 0.00 to 704.21 h: 1630.39 -> 1630.39 h, free 665.80, program 665.89, 0 of 0 exchanges",
+  "09:08:58 all90      921.35 -> 921.35 h, 83 s | 136.77 to 359.37 h: 921.35 -> 921.35 h, free 202.86, program 202.78, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:54:16 all70      269.360 -> 269.200 h 483 blocks 9387 | stretch 0.14/3450 trim 0.01/95 omit 0.00/941 invest 0.00/1138 forgo 0.00/135 hoist 0.00/319 guards 0.00/56 unload 0.00/693 looks 0.00/785 coins 0.00/266 kitchen ",
   "06:54:42 all99      1646.677 -> 1640.822 h 1185 blocks 3139 | stretch 3.34/2428 later 1.86/1740 trim 0.42/143 invest 0.16/770 looks 0.07/532 hoist 0.01/538 unload 0.00/490 kitchen 0.00/316 forgo 0.00/133 omit 0.00/377 co",
-  "06:55:45 all99m     6400.699 -> 6372.309 h 2734 blocks 494 | ladder 26.42/1850 stretch 6.46/877 trim 3.24/770 forgo 2.16/409 kitchen 0.71/553 coins 0.34/311 unload 0.04/296 rungs 0.01/227 shift 0.00/312 spread 0.00/463 i"
+  "06:55:45 all99m     6400.699 -> 6372.309 h 2734 blocks 494 | ladder 26.42/1850 stretch 6.46/877 trim 3.24/770 forgo 2.16/409 kitchen 0.71/553 coins 0.34/311 unload 0.04/296 rungs 0.01/227 shift 0.00/312 spread 0.00/463 i",
+  "09:04:11 round 0: 17 goals, 300 s each"
  ]
 }
