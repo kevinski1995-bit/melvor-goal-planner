@@ -30,7 +30,7 @@ if (process.argv[2] === 'worker') {
           } P.firm = false; if (!T.goals[g].mxp.length && !q.genes.some(x => x.p)) { const w = P.plan(q.genes.map(x => x.k === 'do' ? { ...x, p: 1 } : x)); if (P.repair(w, Infinity, 0, 300) && (!p || w.T < p.T)) p = w }
         }
         if (stale && p) { const q = P.shunned(p, secs / 3); if (P.score(q) < P.score(p)) p = q; if (p.T > 1.001 * old.seconds) { const w = P.leaner(p, secs / 3); if (P.score(w) < P.score(p)) p = w } } if (!stale) { r.before = old.seconds; if (p) p = require('./spread.js').shelves(P, P.strip(p)); if (p && seed % 8 === 0) p = P.joined(p, secs / 6) } }
-      if (!p && /^item_/.test(g)) p = require('./nest.js').quick(P, T, C, g, Math.max(60, secs))      // a single item that takes months: behind what a stored plan has reached, a race from nothing gets it far too late
+      if (!p && (/^item_/.test(g) || T.goals[g].lib)) p = require('./nest.js').quick(P, T, C, g, Math.max(90, secs))      // a single item that takes months: behind what a stored plan has reached, a race from nothing gets it far too late
       const big = /^all/.test(g), fresh = !p || (seed % 2 && (p.T < 3e5 || seed % 8 === 1) || stale) && !big; if (fresh) { const n = secs * (p ? 0.6 : 0.8), f = P.race(n, big ? 3000 : 400); if (f) r.fresh = [Math.round(f.T), Math.round(n), modelOf(T.goals[g])]; if (f && (!p || P.score(f) < P.score(p))) p = f }
       const build = p ? seed % 16 === 1 : seed % 2      // from nothing: rarely better than what is stored once that has been worked on
       const low = T.goals[g].mxp.length && big && build && load(g.replace(/m(_over)?$/, ''))      // masteries: on top of the best plan for the levels alone
@@ -81,7 +81,7 @@ if (process.argv[2] === 'worker') {
   if (!process.argv[4]) {
     const { MODEL } = require('./core.js'), late = new Map(all.map(g => { let m = 0; try { const f = fs.openSync(file(g)), n = fs.fstatSync(f).size, b = Buffer.alloc(Math.min(n, 3000)); fs.readSync(f, b, 0, b.length, n - b.length); fs.closeSync(f); m = +(/"model":\s*([\d.]+)/.exec(b.toString()) || [0, 0])[1] } catch { } return [g, Math.floor(m) < Math.floor(MODEL) ? 1 : 0] }))
     all.sort((a, b) => late.get(b) - late.get(a) || (done[a] || 0) - (done[b] || 0))
-    const n = all.filter(g => late.get(g)).length, k = n ? parseInt(process.env.SLOT || '0') * 5 % n : 0, l = all.splice(0, n); all.unshift(...l.slice(k), ...l.slice(0, k))      // (each machine begins with another one of them)
+    const n = all.filter(g => late.get(g)).length, slot = parseInt(process.env.SLOT || '0'), k = n > 150 ? Math.floor(n * (slot * 0.618034 % 1)) : n ? slot * 5 % n : 0, l = all.splice(0, n); all.unshift(...l.slice(k), ...l.slice(0, k))      // (each machine begins with another one of them)
   }
   let round = 0, q = [], busy = 0, seed = Date.now() % 1e6 | 0
   const log = s => console.log(new Date().toISOString().slice(11, 19), s)
