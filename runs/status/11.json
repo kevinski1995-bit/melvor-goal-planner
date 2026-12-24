@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T01:43",
+ "time": "2026-12-24T01:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.2,
+ "load": 4.5,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "01:29:01 all99      1694.77 -> 1693.74 h, 469 s | 0.00 to 1073.98 h: 1694.77 -> 1694.77 h, free 956.88, program 942.07, 0 of 7 exchanges",
-  "01:29:53 smith99m   800.96 -> 800.96 h, 52 s | 27.79 to 229.90 h: 800.96 -> 800.96 h, free 202.72, program 200.33, 0 of 7 exchanges",
   "01:37:15 all99      1693.67 -> 1692.91 h, 442 s | 0.00 to 1047.54 h: 1693.67 -> 1693.67 h, free 938.76, program 934.72, 0 of 7 exchanges",
   "01:43:32 all80      559.89 -> 559.89 h, 376 s | 130.04 to 466.51 h: 559.89 -> 559.89 h, free 220.78, program 219.62, 0 of 7 exchanges",
   "01:43:33 wc99m_over 273.67 -> 273.67 h, 1 s | stored under other rules",
-  "01:43:34 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
+  "01:43:34 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:45:09 all70      271.54 -> 271.47 h, 95 s | 56.37 to 116.37 h: 271.54 -> 271.54 h, free 58.72, program 58.15, 0 of 7 exchanges",
+  "01:45:51 dung_Infernal_Stronghold 148.15 -> 148.15 h, 42 s | 42.63 to 102.63 h: 148.15 -> 148.15 h, free 14.53, program 14.52, 0 of 0 exchanges"
  ],
  "plans": [
   "23:03:56 round 0: 17 goals, 300 s each",
