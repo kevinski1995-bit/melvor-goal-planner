@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:02",
+ "time": "2026-12-24T01:07",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.3,
+ "load": 4.8,
+ "free": 7.9,
  "lp": true,
  "trade": [
-  "00:52:56 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
-  "00:57:56 all99      1722.07 -> 1722.07 h, 299 s | 109.20 to 511.99 h: 1722.07 -> 1722.07 h, free 366.31, program 361.39, 0 of 7 exchanges",
-  "00:57:58 smith99m   803.05 -> 803.05 h, 1 s | stored under other rules",
-  "00:58:00 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
-  "01:00:19 all99      1722.07 -> 1722.07 h, 139 s | 188.47 to 559.83 h: 1722.07 -> 1722.07 h, free 349.75, program 349.46, 0 of 0 exchanges",
-  "01:00:21 thiev99m   557.92 -> 557.92 h, 1 s | stored under other rules"
+  "01:04:53 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:04:55 all70      270.77 -> 270.77 h, 1 s | stored under other rules",
+  "01:04:57 craft99m_over 937.81 -> 937.81 h, 1 s | stored under other rules",
+  "01:07:34 all99      1712.05 -> 1711.50 h, 156 s | 698.60 to 905.68 h: 1712.05 -> 1712.05 h, free 197.16, program 196.87, 0 of 0 exchanges",
+  "01:07:35 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "01:07:37 dung_Water_God_Dungeon 157.69 -> 157.69 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:00:20 dung_Fire_God_Dungeon - -> 264.952 h 500 blocks 107 adopt 267.6 fish60@9.2 274.3 | forgo 1.09/26 later 0.57/17 stretch 0.48/21 looks 0.36/17 trim 0.13/2 hoist 0.00/16 guards 0.00/8 coins 0.00/1 invest 0.00/16 ki",
   "01:00:58 dung_Infernal_Stronghold - -> 148.148 h 248 blocks 61 adopt 148.4 fish40@3.3 154.9 | forgo 0.26/15 hoist 0.02/16 stretch 0.00/16 trim 0.00/7 kitchen 0.00/10 guards 0.00/3 invest 0.00/15 later 0.00/10 coins 0.00/",
-  "01:01:42 dung_StrongholdOfTheUndead - -> 8.304 h 50 blocks 185 adopt 8.3"
+  "01:01:42 dung_StrongholdOfTheUndead - -> 8.304 h 50 blocks 185 adopt 8.3",
+  "01:03:37 dung_StrongholdOfMagic - -> 27.188 h 113 blocks 266 adopt 27.5"
  ]
 }
