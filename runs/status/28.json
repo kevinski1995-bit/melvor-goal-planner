@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:28",
+ "time": "2026-12-24T03:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 3.6,
+ "load": 5.1,
+ "free": 2.3,
  "lp": true,
  "trade": [
-  "03:01:52 all60      142.21 -> 142.21 h, 120 s | 46.67 to 106.67 h: 142.21 -> 142.21 h, free 34.55, program 34.22, 0 of 7 exchanges",
   "03:09:44 all99m_over 6072.47 -> 6060.55 h, 472 s | 360.95 to 1437.35 h: 6072.47 -> 6072.47 h, free 1045.11, program 1034.81, 0 of 7 exchanges",
   "03:10:17 att99      200.44 -> 200.44 h, 32 s | 11.66 to 71.66 h: 200.44 -> 200.44 h, free 1.81, program 1.98, 0 of 0 exchanges",
   "03:15:00 all90      940.05 -> 938.95 h, 282 s | 489.56 to 787.17 h: 940.05 -> 940.05 h, free 148.03, program 147.04, 0 of 7 exchanges",
   "03:21:03 all99      1660.58 -> 1660.58 h, 363 s | 8.99 to 526.64 h: 1660.58 -> 1660.58 h, free 461.40, program 457.50, 0 of 7 exchanges",
-  "03:22:44 dung_Earth_God_Dungeon 214.76 -> 214.76 h, 100 s | 17.16 to 77.16 h: 214.76 -> 214.76 h, free 53.38, program 52.01, 0 of 7 exchanges"
+  "03:22:44 dung_Earth_God_Dungeon 214.76 -> 214.76 h, 100 s | 17.16 to 77.16 h: 214.76 -> 214.76 h, free 53.38, program 52.01, 0 of 7 exchanges",
+  "03:28:45 all99      1660.58 -> 1657.50 h, 360 s | 344.53 to 872.52 h: 1660.58 -> 1660.58 h, free 481.11, program 473.16, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:23:25 agi70      35.022 -> 35.022 h 35 blocks 340",
-  "03:25:59 agi80      63.549 -> 63.548 h 50 blocks 1275 near 70.0 | invest 0.00/102 later 0.00/1 coins 0.00/0 guards 0.00/0 forgo 0.00/1 trim 0.00/0 looks 0.00/0 unload 0.00/0 anneal 0.00/30 kitchen 0.00/0 hoist 0.00/1",
-  "03:28:15 agi90      125.134 -> 125.134 h 50 blocks 181 | forgo 0.00/1 unload 0.00/0 later 0.00/0 kitchen 0.00/0 guards 0.00/2 hoist 0.00/6 trim 0.00/0 invest 0.00/111 coins 0.00/0 looks 0.00/0 anneal 0.00/15"
+  "03:32:05 astro10    0.192 -> 0.192 h 1 blocks 81707",
+  "03:32:43 astro20    0.405 -> 0.405 h 2 blocks 59320 near 0.4",
+  "03:33:07 astro30    0.758 -> 0.758 h 3 blocks 53177"
  ]
 }
