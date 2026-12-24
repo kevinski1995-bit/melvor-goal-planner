@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:06",
+ "time": "2026-12-24T04:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 3.7,
+ "load": 5.8,
+ "free": 9.4,
  "lp": true,
  "trade": [
-  "03:54:07 all99      1654.86 -> 1652.91 h, 160 s | 233.84 to 694.68 h: 1654.86 -> 1654.86 h, free 419.17, program 418.74, 0 of 0 exchanges",
-  "03:54:56 fletch90   95.05 -> 95.05 h, 49 s | 0.00 to 60.00 h: 95.05 -> 95.05 h, free 61.83, program 61.04, 0 of 7 exchanges",
   "03:56:48 all70      269.37 -> 269.37 h, 111 s | 83.34 to 143.34 h: 269.37 -> 269.37 h, free 58.60, program 58.59, 0 of 0 exchanges",
   "04:01:05 all90      936.23 -> 936.23 h, 256 s | 296.06 to 469.96 h: 936.23 -> 936.23 h, free 158.31, program 157.69, 0 of 7 exchanges",
   "04:01:33 item_Ancient_Platebody_T_G 200.84 -> 200.84 h, 27 s | 126.05 to 186.05 h: 200.84 -> 200.84 h, free 13.26, program 13.26, 0 of 0 exchanges",
-  "04:03:38 all60      141.91 -> 141.91 h, 123 s | 0.00 to 60.00 h: 141.91 -> 141.91 h, free 44.11, program 42.94, 0 of 7 exchanges"
+  "04:03:38 all60      141.91 -> 141.91 h, 123 s | 0.00 to 60.00 h: 141.91 -> 141.91 h, free 44.11, program 42.94, 0 of 7 exchanges",
+  "04:09:34 all80      553.17 -> 553.17 h, 175 s | 179.87 to 326.44 h: 553.17 -> 553.17 h, free 111.73, program 112.06, 0 of 0 exchanges",
+  "04:11:24 all99      1651.08 -> 1651.08 h, 109 s | 42.52 to 491.15 h: 1651.08 -> 1651.08 h, free 422.09, program 422.05, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:58:55 herb20     1.966 -> 1.966 h 23 blocks 394",
-  "03:59:35 herb30     3.075 -> 3.075 h 26 blocks 770 near 3.3",
-  "04:00:05 herb40     6.241 -> 6.241 h 34 blocks 194"
+  "04:09:23 agi50      9.750 -> 9.750 h 17 blocks 279",
+  "04:09:45 agi60      17.331 -> 17.331 h 24 blocks 346",
+  "04:10:15 agi70      35.022 -> 35.022 h 35 blocks 302"
  ]
 }
