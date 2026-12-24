@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:52",
+ "time": "2026-12-24T08:57",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.2,
- "free": 4,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "08:34:04 all99      1628.77 -> 1628.77 h, 151 s | 174.59 to 642.75 h: 1628.77 -> 1628.77 h, free 429.46, program 428.63, 0 of 0 exchanges",
-  "08:34:35 hp80       106.12 -> 106.12 h, 31 s | 1.28 to 61.28 h: 106.12 -> 106.12 h, free 8.37, program 347.20, 0 of 0 exchanges",
   "08:42:32 all99      1628.77 -> 1628.75 h, 476 s | 224.53 to 1276.81 h: 1628.77 -> 1628.77 h, free 817.56, program 798.92, 0 of 4 exchanges",
   "08:44:43 all90      921.58 -> 921.57 h, 130 s | 124.50 to 394.50 h: 921.58 -> 921.58 h, free 229.78, program 229.18, 0 of 0 exchanges",
   "08:45:18 magic90    167.76 -> 167.76 h, 34 s | 43.90 to 103.90 h: 167.76 -> 167.76 h, free 69.30, program 69.29, 0 of 0 exchanges",
-  "08:47:14 all80      551.48 -> 551.48 h, 115 s | 118.23 to 266.81 h: 551.48 -> 551.48 h, free 131.44, program 147.49, 0 of 0 exchanges"
+  "08:47:14 all80      551.48 -> 551.48 h, 115 s | 118.23 to 266.81 h: 551.48 -> 551.48 h, free 131.44, program 147.49, 0 of 0 exchanges",
+  "08:54:15 all99      1627.93 -> 1627.50 h, 420 s | 596.56 to 950.21 h: 1627.93 -> 1627.93 h, free 328.61, program 327.46, 0 of 7 exchanges",
+  "08:54:27 wc99m      282.73 -> 282.73 h, 12 s | 159.94 to 219.94 h: 282.73 -> 282.73 h, free 61.24, program 61.24, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:49:14 wc99m_over 273.388 -> 273.370 h 132 blocks 2115 | stretch 0.02/58 hoist 0.00/5 forgo 0.00/1 invest 0.00/15 guards 0.00/2 rotate 0.00/0 unload 0.00/0 coins 0.00/0 shift 0.00/15 trim 0.00/0 looks 0.00/0 later 0.00",
-  "08:52:06 item_Ancient_Platebody_T_G 177.063 -> 166.076 h 156 blocks 49 behind item_Ancient_Platelegs_T_G 174.4 | hoist 6.03/26 forgo 1.66/18 kitchen 0.42/3 stretch 0.19/21 later 0.00/0 coins 0.00/0 trim 0.00/0 omit 0.00/",
-  "08:52:13 item_Ancient_Platelegs_T_G 162.307 -> 162.297 h 153 blocks 46 str90@56.0 185.0 | invest 0.01/39 omit 0.00/15 unload 0.00/11 stretch 0.00/22 guards 0.00/0 trim 0.00/0 coins 0.00/16 later 0.00/0 looks 0.00/3 forgo"
+  "08:52:13 item_Ancient_Platelegs_T_G 162.307 -> 162.297 h 153 blocks 46 str90@56.0 185.0 | invest 0.01/39 omit 0.00/15 unload 0.00/11 stretch 0.00/22 guards 0.00/0 trim 0.00/0 coins 0.00/16 later 0.00/0 looks 0.00/3 forgo",
+  "08:55:21 item_Guardian_Amulet 653.270 -> 651.869 h 534 blocks 18 | kitchen 0.18/23 stretch 0.05/21 trim 0.00/6 hoist 0.00/24 unload 0.00/22 guards 0.00/15 looks 0.00/16 omit 0.00/10",
+  "08:57:52 all99      1627.955 -> 1627.501 h 1179 blocks 40 | trim 0.45/69 stretch 0.00/78 unload 0.00/198 forgo 0.00/49 kitchen 0.00/109 later 0.00/75 looks 0.00/75 invest 0.00/76 hoist 0.00/81 coins 0.00/0"
  ]
 }
