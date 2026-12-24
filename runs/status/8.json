@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:05",
+ "time": "2026-12-24T01:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 5.3,
+ "load": 5.4,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "00:59:57 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
-  "00:59:59 hp99       387.29 -> 387.29 h, 1 s | stored under other rules",
   "01:00:00 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
   "01:02:54 all99      1722.07 -> 1719.50 h, 173 s | 213.87 to 556.05 h: 1722.07 -> 1722.07 h, free 330.47, program 330.21, 0 of 0 exchanges",
   "01:02:56 range99    239.91 -> 239.91 h, 1 s | stored under other rules",
-  "01:02:57 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
+  "01:02:57 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:08:53 all99      1719.50 -> 1708.02 h, 355 s | 743.28 to 1022.76 h: 1719.47 -> 1719.47 h, free 236.70, program 233.82, 0 of 7 exchanges",
+  "01:08:55 range99    239.91 -> 239.91 h, 1 s | stored under other rules"
  ],
  "plans": [
-  " 5: 0x467f845  [/opt/node22/bin/node]",
-  " 6: 0x42cbf07  [/opt/node22/bin/node]",
-  "01:03:38 worker died all99m null"
+  "01:03:38 worker died all99m null",
+  "01:06:56 agi99m     - -> 932.248 h 235 blocks 81 adopt 933.8 | stretch 0.82/30 rotate 0.72/34 trim 0.01/0 looks 0.00/15 later 0.00/6 hoist 0.00/12 invest 0.00/15 forgo 0.00/7 rungs 0.00/0 spread 0.00/0 coins 0.00/0 guard",
+  "01:09:53 astro99m   - -> 510.267 h 70 blocks 2783 adopt 510.3 all99@0.1 510.3 | forgo 0.00/0 kitchen 0.00/0 anneal 0.00/30 guards 0.00/0 looks 0.00/2 rungs 0.00/30 spread 0.00/30 hoist 0.00/0 invest 0.00/26 shift 0.00/15"
  ]
 }
