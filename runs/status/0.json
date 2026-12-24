@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:19",
+ "time": "2026-12-24T08:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 6.1,
+ "load": 4.1,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "07:49:17 all90      922.66 -> 922.52 h, 340 s | 63.51 to 549.07 h: 922.66 -> 922.66 h, free 400.64, program 400.39, 0 of 0 exchanges",
   "07:57:23 all99      1635.23 -> 1630.34 h, 486 s | 10.64 to 1129.47 h: 1635.23 -> 1635.23 h, free 991.36, program 964.13, 0 of 2 exchanges",
   "08:05:37 item_Ring_Of_Power 1890.84 -> 1890.84 h, 493 s | 62.09 to 907.59 h: 1890.84 -> 1890.84 h, free 192.96, program 192.27, 0 of 7 exchanges",
   "08:13:52 all99      1630.32 -> 1630.32 h, 494 s | 57.31 to 1195.39 h: 1630.32 -> 1630.32 h, free 966.39, program 932.41, 0 of 2 exchanges",
   "08:17:46 all90      921.79 -> 921.79 h, 234 s | 273.46 to 438.30 h: 921.79 -> 921.79 h, free 140.87, program 140.19, 0 of 7 exchanges",
-  "08:18:40 item_Tormented_Ring 288.68 -> 288.68 h, 53 s | 25.08 to 85.08 h: 288.68 -> 288.68 h, free 6.56, program 6.51, 0 of 7 exchanges"
+  "08:18:40 item_Tormented_Ring 288.68 -> 288.68 h, 53 s | 25.08 to 85.08 h: 288.68 -> 288.68 h, free 6.56, program 6.51, 0 of 7 exchanges",
+  "08:20:31 all80      551.55 -> 551.55 h, 110 s | 66.31 to 192.30 h: 551.55 -> 551.55 h, free 79.62, program 79.43, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:08:28 all99m     6364.322 -> 6361.652 h 2724 blocks 0 | ladder 7.50/309 rungs 1.04/75 omit 0.00/151 hoist 0.00/83 forgo 0.00/59 coins 0.00/85 unload 0.00/57",
-  "08:09:29 all50      69.610 -> 69.607 h 303 blocks 1184 | stretch 0.00/546 omit 0.00/138 later 0.00/11 coins 0.00/3 kitchen 0.00/3 hoist 0.00/24 trim 0.00/1 looks 0.00/33 guards 0.00/4 invest 0.00/48",
-  "08:09:41 all60      141.234 -> 141.217 h 401 blocks 378 | stretch 0.02/382 later 0.00/21 looks 0.00/15 trim 0.00/1 invest 0.00/81 forgo 0.00/14 coins 0.00/55 unload 0.00/149 guards 0.00/3 omit 0.00/75 kitchen 0.00/12"
+  "08:23:21 pray10     2.949 -> 2.949 h 36 blocks 502 near 3.3",
+  "08:23:36 slay20     2.177 -> 2.176 h 25 blocks 384",
+  "08:23:52 pray20     4.613 -> 4.613 h 38 blocks 190"
  ]
 }
