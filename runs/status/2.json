@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:16",
+ "time": "2026-12-24T01:21",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 5.5,
+ "load": 6.3,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "01:12:39 all90      988.50 -> 988.50 h, 179 s | 255.60 to 383.29 h: 988.50 -> 988.50 h, free 102.89, program 102.21, 0 of 7 exchanges",
-  "01:12:41 range99    239.91 -> 239.91 h, 1 s | stored under other rules",
   "01:12:42 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
   "01:12:44 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:12:45 smith99m_over 804.12 -> 804.12 h, 1 s | stored under other rules",
-  "01:15:00 all90      988.43 -> 985.45 h, 135 s | 327.54 to 457.71 h: 988.43 -> 988.43 h, free 131.33, program 131.15, 0 of 0 exchanges"
+  "01:15:00 all90      988.43 -> 985.45 h, 135 s | 327.54 to 457.71 h: 988.43 -> 988.43 h, free 131.33, program 131.15, 0 of 0 exchanges",
+  "01:19:57 all99      1700.91 -> 1700.03 h, 297 s | 404.71 to 769.12 h: 1700.91 -> 1700.91 h, free 358.16, program 350.56, 0 of 7 exchanges",
+  "01:19:59 thiev99m_over 515.08 -> 515.08 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:09:03 cook50     - -> 5.637 h 40 blocks 766 adopt 5.7 def80@0.6 5.7",
-  "01:09:35 cook60     - -> 11.146 h 36 blocks 356 adopt 11.2",
-  "01:10:32 cook70     - -> 23.708 h 46 blocks 1050 adopt 23.7 near 24.4"
+  "01:19:44 all90      - -> 984.110 h 908 blocks 359 adopt 990.6 | stretch 3.37/243 looks 1.13/151 later 0.81/75 trim 0.67/30 forgo 0.51/109 guards 0.00/11 invest 0.00/75 hoist 0.00/75 kitchen 0.00/39 coins 0.00/0",
+  "01:20:13 cook80     - -> 55.331 h 59 blocks 338 adopt 55.4 hp50@10.4 60.9",
+  "01:20:56 fire10     - -> 0.084 h 2 blocks 33660 adopt 0.1 near 0.1"
  ]
 }
