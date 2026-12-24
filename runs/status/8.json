@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:25",
+ "time": "2026-12-24T02:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.1,
+ "load": 4.7,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "02:10:03 all99m_over 6096.61 -> 6092.17 h, 538 s | 55.91 to 1701.79 h: 6096.61 -> 6096.61 h, free 1495.40, program 1469.43, 0 of 5 exchanges",
   "02:15:17 item_Ring_Of_Power 3241.59 -> 3238.73 h, 274 s | 308.57 to 1168.22 h: 3241.55 -> 3238.73 h, free 711.98, program 709.14, 2 of 13 exchanges",
   "02:22:32 all99m_over 6084.87 -> 6084.19 h, 434 s | 197.32 to 1407.65 h: 6084.19 -> 6084.19 h, free 1150.52, program 1123.24, 0 of 7 exchanges",
   "02:23:50 all99      1682.93 -> 1682.93 h, 77 s | 178.39 to 384.12 h: 1682.93 -> 1682.93 h, free 218.52, program 218.16, 0 of 0 exchanges",
   "02:23:55 magic90    191.52 -> 191.52 h, 4 s | 66.13 to 126.13 h: 191.52 -> 191.52 h, free 113.89, program 113.89, 0 of 0 exchanges",
-  "02:25:24 all99      1681.86 -> 1681.57 h, 89 s | 0.00 to 423.07 h: 1681.86 -> 1681.86 h, free 412.42, program 412.29, 0 of 0 exchanges"
+  "02:25:24 all99      1681.86 -> 1681.57 h, 89 s | 0.00 to 423.07 h: 1681.86 -> 1681.86 h, free 412.42, program 412.29, 0 of 0 exchanges",
+  "02:27:17 item_Ring_Of_Power 3238.73 -> 3238.73 h, 97 s | 205.90 to 656.24 h: 3238.73 -> 3238.73 h, free 453.97, program 453.77, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:18:27 rune99m    732.205 -> 732.000 h 163 blocks 825 rune99m_over@30.0 743.9 | stretch 0.12/34 unload 0.06/14 later 0.02/5 spread 0.00/15 hoist 0.00/2 rotate 0.00/0 forgo 0.00/0 shift 0.00/15 coins 0.00/0 looks 0.00/2",
-  "02:21:01 herb99m    1984.135 -> 1981.440 h 554 blocks 60 | forgo 1.21/6 looks 0.49/15 stretch 0.17/17 spread 0.08/16 trim 0.00/1 shift 0.00/15 invest 0.00/21 rotate 0.00/0 coins 0.00/15 hoist 0.00/12 later 0.00/15 kitche",
-  "02:23:23 agi99m     932.248 -> 931.944 h 229 blocks 567 | stretch 0.12/55 rotate 0.06/18 unload 0.01/11 trim 0.00/1 looks 0.00/9 rungs 0.00/0 invest 0.00/17 guards 0.00/1 kitchen 0.00/1 spread 0.00/0 hoist 0.00/10 shift "
+  "02:28:05 cook99m    665.170 -> 665.092 h 278 blocks 117 | stretch 0.07/21 hoist 0.00/9 trim 0.00/0 shift 0.00/15 coins 0.00/2 looks 0.00/7 later 0.00/10 invest 0.00/15 forgo 0.00/2 rungs 0.00/15 rotate 0.00/0 kitchen 0.0",
+  "02:28:24 mine99m    466.935 -> 466.646 h 122 blocks 780 | stretch 0.29/38 shift 0.00/15 guards 0.00/0 forgo 0.00/1 trim 0.00/0 coins 0.00/0 unload 0.00/0 later 0.00/2 hoist 0.00/11 looks 0.00/0 invest 0.00/15 kitchen 0.0",
+  "02:28:28 smith99m   800.693 -> 800.468 h 682 blocks 0 | forgo 0.13/8 trim 0.09/4 spread 0.00/16 stretch 0.00/20 rotate 0.00/0 shift 0.00/16 looks 0.00/16 guards 0.00/1 later 0.00/16 kitchen 0.00/0 coins 0.00/0 unload 0.0"
  ]
 }
