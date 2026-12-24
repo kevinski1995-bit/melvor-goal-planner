@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:02",
+ "time": "2026-12-24T06:07",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 6.2,
+ "load": 5,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "05:47:01 craft99    105.55 -> 105.55 h, 21 s | 34.11 to 94.11 h: 105.55 -> 105.55 h, free 66.72, program 66.72, 0 of 0 exchanges",
-  "05:50:13 all90      925.03 -> 925.03 h, 191 s | 140.60 to 354.69 h: 925.03 -> 925.03 h, free 189.98, program 187.62, 0 of 7 exchanges",
-  "05:51:38 all99      1643.18 -> 1643.06 h, 84 s | 0.00 to 297.91 h: 1643.06 -> 1643.06 h, free 297.94, program 298.61, 0 of 0 exchanges",
-  "05:54:01 item_Burning_Essence 1229.35 -> 1220.74 h, 142 s | 396.40 to 709.18 h: 1220.74 -> 1220.74 h, free 63.19, program 63.01, 0 of 0 exchanges",
   "05:58:14 all99      1642.60 -> 1642.56 h, 253 s | 688.93 to 1029.62 h: 1642.60 -> 1642.60 h, free 289.85, program 285.41, 0 of 7 exchanges",
-  "06:01:34 all90      925.01 -> 925.01 h, 199 s | 194.97 to 327.42 h: 925.01 -> 925.01 h, free 63.80, program 62.70, 0 of 7 exchanges"
+  "06:01:34 all90      925.01 -> 925.01 h, 199 s | 194.97 to 327.42 h: 925.01 -> 925.01 h, free 63.80, program 62.70, 0 of 7 exchanges",
+  "06:03:52 item_Undead_Essence 1298.21 -> 1296.07 h, 138 s | 290.67 to 514.02 h: 1298.21 -> 1296.07 h, free 132.89, program 132.46, 3 of 12 exchanges",
+  "06:05:01 all80      551.88 -> 551.88 h, 68 s | 141.48 to 229.83 h: 551.88 -> 551.88 h, free 82.33, program 82.50, 0 of 0 exchanges",
+  "06:06:12 all99      1642.51 -> 1642.51 h, 70 s | 60.14 to 481.73 h: 1642.51 -> 1642.51 h, free 399.76, program 399.43, 0 of 0 exchanges",
+  "06:06:27 thiev99    215.19 -> 215.19 h, 14 s | 41.49 to 101.49 h: 215.19 -> 215.19 h, free 100.23, program 100.23, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:01:08 pray30     7.165 -> 7.164 h 39 blocks 133",
-  "06:01:55 slay40     9.274 -> 9.274 h 42 blocks 381 near 10.0",
-  "06:02:27 pray40     12.597 -> 12.597 h 62 blocks 92"
+  "06:04:44 pray50     19.811 -> 19.758 h 117 blocks 47 near 24.0",
+  "06:05:26 slay60     30.469 -> 30.469 h 97 blocks 135",
+  "06:06:24 pray60     30.346 -> 30.341 h 116 blocks 153 agi99m@0.1 30.3"
  ]
 }
