@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:31",
+ "time": "2026-12-24T02:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 6.2,
+ "load": 5.2,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "02:05:08 agi90      125.50 -> 125.50 h, 50 s | 2.72 to 62.72 h: 125.50 -> 125.50 h, free 9.28, program 8.92, 0 of 7 exchanges",
-  "02:20:10 all99      1683.10 -> 1682.89 h, 512 s | 0.00 to 1163.36 h: 1683.10 -> 1683.10 h, free 1040.23, program 1006.12, 0 of 3 exchanges",
   "02:23:48 all90      951.54 -> 949.82 h, 217 s | 332.08 to 621.98 h: 951.54 -> 951.54 h, free 239.76, program 240.04, 0 of 0 exchanges",
   "02:24:38 dung_Infernal_Stronghold 148.15 -> 148.15 h, 50 s | 74.19 to 134.19 h: 148.15 -> 148.15 h, free 9.69, program 9.90, 0 of 0 exchanges",
   "02:26:09 all80      555.04 -> 555.04 h, 91 s | 15.32 to 112.83 h: 555.04 -> 555.04 h, free 93.35, program 92.88, 0 of 7 exchanges",
-  "02:29:00 all99      1680.42 -> 1680.42 h, 144 s | 544.05 to 829.46 h: 1680.42 -> 1680.42 h, free 281.68, program 281.43, 0 of 0 exchanges"
+  "02:29:00 all99      1680.42 -> 1680.42 h, 144 s | 544.05 to 829.46 h: 1680.42 -> 1680.42 h, free 281.68, program 281.43, 0 of 0 exchanges",
+  "02:32:55 all90      948.71 -> 948.71 h, 234 s | 204.97 to 419.38 h: 948.71 -> 948.71 h, free 153.16, program 151.67, 0 of 7 exchanges",
+  "02:34:33 dung_Infernal_Stronghold 147.85 -> 147.85 h, 97 s | 0.00 to 60.00 h: 147.85 -> 147.85 h, free 54.26, program 48.21, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:30:01 craft70    14.818 -> 14.818 h 35 blocks 630",
   "02:30:44 craft80    28.277 -> 28.277 h 37 blocks 780 thiev50@7.9 32.4",
-  "02:31:12 craft90    55.065 -> 55.065 h 42 blocks 273"
+  "02:31:12 craft90    55.065 -> 55.065 h 42 blocks 273",
+  "02:31:32 rune10     0.167 -> 0.167 h 4 blocks 22162"
  ]
 }
