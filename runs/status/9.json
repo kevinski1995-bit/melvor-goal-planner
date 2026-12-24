@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:13",
+ "time": "2026-12-24T00:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 5.6,
+ "load": 5.3,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "23:51:18 all60      141.87 -> 141.87 h, 136 s | 39.83 to 99.83 h: 141.87 -> 141.87 h, free 42.08, program 41.84, 0 of 7 exchanges",
   "23:57:39 all99m_over 6030.36 -> 6027.30 h, 380 s | 3056.25 to 4026.36 h: 6030.36 -> 6030.36 h, free 954.52, program 915.44, 0 of 7 exchanges",
   "23:58:11 range90    123.73 -> 123.73 h, 32 s | 17.81 to 77.81 h: 123.73 -> 123.73 h, free 8.86, program 8.86, 0 of 0 exchanges",
   "00:04:44 all90      939.32 -> 939.21 h, 392 s | 8.30 to 546.33 h: 939.32 -> 939.32 h, free 469.46, program 466.25, 0 of 7 exchanges",
   "00:09:44 all99      1600.93 -> 1600.84 h, 299 s | 476.73 to 845.91 h: 1600.93 -> 1600.93 h, free 326.44, program 313.63, 0 of 7 exchanges",
-  "00:12:08 smith99m   824.83 -> 823.42 h, 144 s | 189.51 to 688.98 h: 824.83 -> 823.42 h, free 498.09, program 464.60, 1 of 10 exchanges"
+  "00:12:08 smith99m   824.83 -> 823.42 h, 144 s | 189.51 to 688.98 h: 824.83 -> 823.42 h, free 498.09, program 464.60, 1 of 10 exchanges",
+  "00:15:10 all99      1600.83 -> 1600.30 h, 182 s | 139.90 to 547.06 h: 1600.57 -> 1600.57 h, free 349.33, program 346.36, 0 of 7 exchanges"
  ],
  "plans": [
-  "00:12:35 wc20       0.318 -> 0.318 h 6 blocks 25239 wc30 0.3",
   "00:13:00 agi30      1.972 -> 1.972 h 4 blocks 2850",
-  "00:13:21 dragonaxe  53.713 -> 53.713 h 30 blocks 744"
+  "00:13:21 dragonaxe  53.713 -> 53.713 h 30 blocks 744",
+  "00:13:48 gp1m       7.707 -> 7.707 h 13 blocks 1182"
  ]
 }
