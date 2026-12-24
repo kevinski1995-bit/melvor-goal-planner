@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:46",
+ "time": "2026-12-24T02:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 3.8,
+ "load": 5.1,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "02:24:38 dung_Infernal_Stronghold 148.15 -> 148.15 h, 50 s | 74.19 to 134.19 h: 148.15 -> 148.15 h, free 9.69, program 9.90, 0 of 0 exchanges",
-  "02:26:09 all80      555.04 -> 555.04 h, 91 s | 15.32 to 112.83 h: 555.04 -> 555.04 h, free 93.35, program 92.88, 0 of 7 exchanges",
-  "02:29:00 all99      1680.42 -> 1680.42 h, 144 s | 544.05 to 829.46 h: 1680.42 -> 1680.42 h, free 281.68, program 281.43, 0 of 0 exchanges",
-  "02:32:55 all90      948.71 -> 948.71 h, 234 s | 204.97 to 419.38 h: 948.71 -> 948.71 h, free 153.16, program 151.67, 0 of 7 exchanges",
-  "02:34:33 dung_Infernal_Stronghold 147.85 -> 147.85 h, 97 s | 0.00 to 60.00 h: 147.85 -> 147.85 h, free 54.26, program 48.21, 0 of 7 exchanges",
-  "02:39:05 all80      555.04 -> 555.04 h, 272 s | 29.18 to 169.15 h: 555.04 -> 555.04 h, free 130.29, program 129.34, 0 of 7 exchanges"
+  "02:39:05 all80      555.04 -> 555.04 h, 272 s | 29.18 to 169.15 h: 555.04 -> 555.04 h, free 130.29, program 129.34, 0 of 7 exchanges",
+  "02:46:53 all99      1678.77 -> 1671.02 h, 467 s | 0.00 to 876.76 h: 1678.77 -> 1678.77 h, free 799.32, program 794.13, 0 of 4 exchanges",
+  "02:47:13 fletch90   95.05 -> 95.05 h, 19 s | 17.00 to 77.00 h: 95.05 -> 95.05 h, free 65.07, program 65.50, 0 of 0 exchanges",
+  "02:49:01 all70      269.51 -> 269.51 h, 107 s | 72.76 to 132.76 h: 269.51 -> 269.51 h, free 58.79, program 58.79, 0 of 0 exchanges",
+  "02:51:01 all90      942.94 -> 942.94 h, 120 s | 324.77 to 458.31 h: 942.94 -> 942.94 h, free 132.87, program 133.07, 0 of 0 exchanges",
+  "02:51:19 item_Ancient_Platebody_T_G 429.48 -> 429.42 h, 17 s | 142.60 to 202.60 h: 429.42 -> 429.42 h, free 0.38, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:45:35 all90      948.712 -> 942.936 h 931 blocks 152 | trim 4.24/45 later 0.54/75 stretch 0.48/123 forgo 0.40/40 invest 0.06/151 looks 0.03/76 hoist 0.02/202 guards 0.00/25 kitchen 0.00/16 coins 0.00/0 unload 0.00/65",
-  "02:45:41 rune50     4.594 -> 4.594 h 26 blocks 2611",
-  "02:46:08 rune60     10.327 -> 10.327 h 15 blocks 1897"
+  "02:49:57 rune90     71.226 -> 71.226 h 23 blocks 1588 rune99 71.4 | kitchen 0.00/0 looks 0.00/0 coins 0.00/0 hoist 0.00/4 trim 0.00/0 guards 0.00/0 unload 0.00/0 invest 0.00/116 later 0.00/0 forgo 0.00/0 anneal 0.00/15",
+  "02:50:36 herb10     1.655 -> 1.655 h 17 blocks 1252 near 1.7",
+  "02:51:04 herb20     1.966 -> 1.966 h 23 blocks 440"
  ]
 }
