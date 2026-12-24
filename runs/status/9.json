@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:23",
+ "time": "2026-12-24T10:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 6.4,
+ "load": 4.9,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "10:05:14 item_Undead_Essence 1228.17 -> 1228.17 h, 399 s | 0.00 to 829.38 h: 1228.17 -> 1228.17 h, free 342.54, program 331.65, 0 of 7 exchanges",
-  "10:08:25 all90      920.31 -> 920.31 h, 190 s | 0.00 to 215.46 h: 920.31 -> 920.31 h, free 210.27, program 208.94, 0 of 7 exchanges",
-  "10:15:14 all99      1625.05 -> 1622.62 h, 408 s | exchange of 1.9 h: program 629.58 -> 628.84 h; plan 1639.13 h, 14.08 h; 17 s FAIL 1 TypeError: U[k] is not iterable",
   "10:15:54 range90    123.03 -> 123.03 h, 39 s | 6.55 to 66.55 h: 123.03 -> 123.03 h, free 12.52, program 12.50, 0 of 0 exchanges",
   "10:17:12 all99      1622.62 -> 1622.62 h, 78 s | 7.87 to 294.21 h: 1622.62 -> 1622.62 h, free 282.15, program 282.91, 0 of 0 exchanges",
-  "10:22:49 all90      920.06 -> 919.92 h, 336 s | 74.36 to 460.72 h: 920.06 -> 920.06 h, free 330.98, program 329.70, 0 of 7 exchanges"
+  "10:22:49 all90      920.06 -> 919.92 h, 336 s | 74.36 to 460.72 h: 920.06 -> 920.06 h, free 330.98, program 329.70, 0 of 7 exchanges",
+  "10:25:03 smith99m   755.72 -> 755.69 h, 133 s | 0.00 to 400.18 h: 755.72 -> 755.72 h, free 425.56, program 404.27, 0 of 7 exchanges",
+  "10:25:42 all80      551.46 -> 551.46 h, 38 s | 44.62 to 162.01 h: 551.46 -> 551.46 h, free 114.42, program 114.32, 0 of 0 exchanges",
+  "10:28:27 all99      1621.59 -> 1621.58 h, 164 s | 360.93 to 638.18 h: 1621.59 -> 1621.59 h, free 250.73, program 250.59, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:19:05 att99      200.282 -> 200.282 h 153 blocks 35 behind dung_Air_God_Dungeon 224.7 | coins 0.00/0 guards 0.00/0 later 0.00/0 invest 0.00/28 omit 0.00/31 trim 0.00/1 forgo 0.00/11 hoist 0.00/15 unload 0.00/11 kitche",
-  "10:21:30 def99      213.722 -> 213.722 h 175 blocks 93 near 225.3 | forgo 0.00/11 looks 0.00/4 guards 0.00/0 stretch 0.00/37 invest 0.00/31 omit 0.00/16 kitchen 0.00/1 trim 0.00/0 later 0.00/0 unload 0.00/13 coins 0.00/0",
-  "10:22:45 hp99       382.278 -> 382.278 h 179 blocks 15 behind slay80 475.8 | forgo 0.00/7 stretch 0.00/19 trim 0.00/1 omit 0.00/55 looks 0.00/5 later 0.00/0 guards 0.00/0 kitchen 0.00/1 coins 0.00/0 hoist 0.00/22 invest "
+  "10:24:18 range99    221.762 -> 221.755 h 196 blocks 110 mine50@1.7 222.6 | stretch 0.00/37 kitchen 0.00/11 later 0.00/0 unload 0.00/11 omit 0.00/28 hoist 0.00/14 trim 0.00/1 guards 0.00/0 coins 0.00/0 forgo 0.00/4 looks ",
+  "10:25:19 mine99     72.283 -> 72.283 h 50 blocks 826 | invest 0.00/80 coins 0.00/0 trim 0.00/0 unload 0.00/0 anneal 0.00/38 kitchen 0.00/0 looks 0.00/0 hoist 0.00/8 omit 0.00/4 later 0.00/4 forgo 0.00/1 guards 0.00/0",
+  "10:28:48 smith99    168.010 -> 168.009 h 132 blocks 1170 behind dung_Volcanic_Cave 170.0 | stretch 0.00/72 forgo 0.00/1 trim 0.00/0 guards 0.00/0 hoist 0.00/21 omit 0.00/13 invest 0.00/28 looks 0.00/0 later 0.00/4 coins "
  ]
 }
