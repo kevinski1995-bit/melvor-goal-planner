@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:09",
+ "time": "2026-12-24T02:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.2,
+ "load": 5.7,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "01:47:29 all99      1691.24 -> 1689.38 h, 445 s | 0.00 to 814.20 h: 1691.24 -> 1691.24 h, free 778.26, program 768.42, 0 of 7 exchanges",
-  "01:55:35 item_Poison_Essence 3052.04 -> 3051.20 h, 485 s | 0.00 to 1941.19 h: 3051.20 -> 3051.20 h, free 1541.54, program 1346.38, 0 of 5 exchanges",
   "01:57:38 all70      271.75 -> 271.75 h, 122 s | 14.45 to 74.45 h: 271.75 -> 271.75 h, free 54.10, program 53.48, 0 of 7 exchanges",
   "01:58:55 all90      960.14 -> 960.14 h, 76 s | 49.48 to 281.12 h: 960.14 -> 960.14 h, free 199.77, program 199.51, 0 of 0 exchanges",
   "02:03:10 item_Undead_Essence 2912.55 -> 2911.51 h, 254 s | 577.32 to 1139.42 h: 2911.51 -> 2911.51 h, free 455.85, program 442.55, 0 of 7 exchanges",
-  "02:05:35 all60      143.85 -> 143.64 h, 145 s | 43.86 to 103.86 h: 143.85 -> 143.85 h, free 39.39, program 39.17, 0 of 7 exchanges"
+  "02:05:35 all60      143.85 -> 143.64 h, 145 s | 43.86 to 103.86 h: 143.85 -> 143.85 h, free 39.39, program 39.17, 0 of 7 exchanges",
+  "02:12:12 all99      1683.10 -> 1683.10 h, 159 s | 476.63 to 975.99 h: 1683.10 -> 1683.10 h, free 411.15, program 410.39, 0 of 0 exchanges",
+  "02:12:35 fire99m_over 790.69 -> 790.69 h, 22 s | 49.71 to 202.04 h: 790.69 -> 790.69 h, free 197.38, program 197.38, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:07:35 thiev60    17.030 -> 17.030 h 48 blocks 2666 near 17.1",
-  "02:07:36 thiev70    28.828 -> 28.828 h 93 blocks 290",
-  "02:08:27 thiev80    54.484 -> 54.481 h 151 blocks 1707 fish60@0.7 54.6"
+  "02:13:05 agi90      125.503 -> 125.135 h 50 blocks 1729 near 125.1 | anneal 0.00/81 forgo 0.00/8 invest 0.00/30 guards 0.00/1 trim 0.00/0 later 0.00/1 coins 0.00/0 looks 0.00/0 unload 0.00/0 hoist 0.00/14 kitchen 0.00/0",
+  "02:13:11 astro10    0.192 -> 0.192 h 1 blocks 69541",
+  "02:13:46 astro20    0.405 -> 0.405 h 2 blocks 49544 agi80 0.4"
  ]
 }
