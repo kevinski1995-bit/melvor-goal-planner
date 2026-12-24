@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T15:44",
- "stage": "check",
+ "time": "2026-12-24T15:49",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.9,
- "free": 12.6,
+ "jobs": 2,
+ "load": 7,
+ "free": 6.3,
  "lp": true,
  "trade": [
   "13:19:34 all90      918.62 -> 918.62 h, 176 s | 304.20 to 419.32 h: 918.62 -> 918.62 h, free 110.24, program 110.26, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "15:31:46 att90      113.11 -> 113.11 h, 43 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.29, 0 of 7 exchanges"
  ],
  "plans": [
-  "15:33:01 str50      7.680 -> 7.538 h 38 blocks 367",
-  "15:33:42 str60      14.700 -> 14.700 h 56 blocks 1012 near 15.7",
-  "15:34:14 item_Adamant_Platelegs_T_S 11.785 -> 11.642 h 102 blocks 665"
+  "15:48:24 str80      54.180 -> 54.179 h 123 blocks 254",
+  "15:48:48 def10      0.288 -> 0.288 h 9 blocks 2931",
+  "15:49:36 item_Adamant_Shield 5.993 -> 5.939 h 61 blocks 721 item_Adamant_Platelegs 5.9"
  ]
 }
