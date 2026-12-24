@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:02",
+ "time": "2026-12-24T12:07",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.5,
- "free": 5.5,
+ "free": 8.5,
  "lp": true,
  "trade": [
-  "10:38:33 all80      551.45 -> 551.45 h, 127 s | 240.89 to 373.33 h: 551.45 -> 551.45 h, free 70.79, program 71.34, 0 of 0 exchanges",
-  "10:40:05 all99      1620.22 -> 1620.22 h, 92 s | 175.83 to 408.68 h: 1620.22 -> 1620.22 h, free 242.91, program 242.52, 0 of 0 exchanges",
   "10:41:17 fletch99m_over 943.69 -> 943.69 h, 71 s | 207.23 to 463.37 h: 943.69 -> 943.69 h, free 258.22, program 251.43, 0 of 7 exchanges",
   "10:44:16 all90      919.79 -> 919.79 h, 178 s | 264.02 to 548.08 h: 919.79 -> 919.79 h, free 242.69, program 243.98, 0 of 0 exchanges",
   "11:56:47 all99      1618.75 -> 1618.75 h, 244 s | 616.51 to 1021.43 h: 1618.75 -> 1618.75 h, free 346.89, program 334.61, 0 of 7 exchanges",
-  "12:00:39 item_Stinging_Essence 1165.18 -> 1165.07 h, 231 s | 0.00 to 299.69 h: 1165.07 -> 1165.07 h, free 175.99, program 172.97, 0 of 7 exchanges"
+  "12:00:39 item_Stinging_Essence 1165.18 -> 1165.07 h, 231 s | 0.00 to 299.69 h: 1165.07 -> 1165.07 h, free 175.99, program 172.97, 0 of 7 exchanges",
+  "12:06:11 all99      1618.75 -> 1618.75 h, 112 s | 176.90 to 664.46 h: 1618.75 -> 1618.75 h, free 451.05, program 450.79, 0 of 0 exchanges",
+  "12:07:50 item_Stinging_Essence 1165.07 -> 1165.07 h, 98 s | 256.77 to 415.16 h: 1165.07 -> 1165.07 h, free 175.99, program 175.67, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:00:06 mast_Yew50 - -> 13.149 h 30 blocks 15125  13.1",
-  "12:00:39 def60      18.230 -> 18.230 h 65 blocks 256",
-  "12:01:31 def70      33.734 -> 33.734 h 108 blocks 218 near 35.4"
+  "12:06:42 def90      128.708 -> 128.676 h 162 blocks 73 | looks 0.02/8 stretch 0.01/40 unload 0.00/11 guards 0.00/0 omit 0.00/30 kitchen 0.00/1 trim 0.00/1 invest 0.00/16 coins 0.00/0 hoist 0.00/24 forgo 0.00/3 later 0.00",
+  "12:06:59 def80      63.522 -> 63.522 h 130 blocks 41 near 80.1 | stretch 0.00/55 kitchen 0.00/2 looks 0.00/7 forgo 0.00/7 trim 0.00/0 invest 0.00/33 later 0.00/0 coins 0.00/0 hoist 0.00/7 guards 0.00/0 unload 0.00/11 omi",
+  "12:07:07 hp20       1.362 -> 1.362 h 15 blocks 607"
  ]
 }
