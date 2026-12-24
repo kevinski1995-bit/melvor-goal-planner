@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:45",
+ "time": "2026-12-24T06:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 6.6,
+ "load": 5,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "06:32:56 str99      193.87 -> 193.87 h, 58 s | 8.12 to 68.12 h: 193.87 -> 193.87 h, free 4.86, program 4.77, 1 of 8 exchanges",
-  "06:35:56 all90      924.08 -> 923.62 h, 180 s | exchange of 0.5 h: program 237.58 -> 237.41 h; plan 955.10 h, 31.02 h; 19 s FAIL 1 TypeError: U[k] is not iterable",
   "06:38:09 all99      1641.30 -> 1641.28 h, 132 s | 151.67 to 496.91 h: 1641.30 -> 1641.30 h, free 331.69, program 331.07, 0 of 0 exchanges",
   "06:38:23 wc99m      283.05 -> 283.05 h, 14 s | 146.88 to 206.88 h: 283.05 -> 283.05 h, free 89.08, program 89.08, 0 of 0 exchanges",
   "06:39:52 all99      1641.28 -> 1641.28 h, 89 s | 69.86 to 310.96 h: 1641.28 -> 1641.28 h, free 232.52, program 231.91, 0 of 0 exchanges",
-  "06:45:28 all90      923.61 -> 923.56 h, 335 s | 244.12 to 847.89 h: 923.61 -> 923.61 h, free 381.92, program 380.93, 0 of 0 exchanges"
+  "06:45:28 all90      923.61 -> 923.56 h, 335 s | 244.12 to 847.89 h: 923.61 -> 923.61 h, free 381.92, program 380.93, 0 of 0 exchanges",
+  "06:46:54 att99      200.31 -> 200.31 h, 85 s | 0.00 to 60.00 h: 200.31 -> 200.31 h, free 8.46, program 8.35, 0 of 7 exchanges",
+  "06:47:56 all80      551.71 -> 551.71 h, 61 s | 128.97 to 266.64 h: 551.71 -> 551.71 h, free 120.36, program 120.45, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:42:00 def60      18.287 -> 18.280 h 67 blocks 223",
-  "06:42:42 def70      33.746 -> 33.744 h 107 blocks 103 str70@0.0 33.7",
-  "06:45:19 def80      63.595 -> 63.583 h 129 blocks 107 near 78.1 | stretch 0.01/55 guards 0.00/0 coins 0.00/0 omit 0.00/15 hoist 0.00/4 kitchen 0.00/0 forgo 0.00/5 invest 0.00/16 unload 0.00/22 looks 0.00/19 later 0.00/0 "
+  "06:47:43 def90      129.522 -> 129.479 h 148 blocks 67 | stretch 0.04/36 invest 0.00/47 looks 0.00/11 forgo 0.00/5 kitchen 0.00/1 hoist 0.00/15 guards 0.00/0 later 0.00/0 trim 0.00/0 coins 0.00/2 omit 0.00/15 unload 0.00",
+  "06:48:22 hp20       1.363 -> 1.362 h 15 blocks 1337 str20@0.1 1.4",
+  "06:48:51 hp30       3.475 -> 3.475 h 46 blocks 425"
  ]
 }
