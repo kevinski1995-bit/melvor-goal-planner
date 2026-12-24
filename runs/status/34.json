@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:53",
+ "time": "2026-12-24T07:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.2,
+ "load": 5.3,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "07:35:46 item_Desecrated_Bones 1295.72 -> 1295.46 h, 178 s | 358.26 to 755.41 h: 1295.72 -> 1295.72 h, free 57.66, program 57.61, 0 of 0 exchanges",
-  "07:36:49 all80      551.66 -> 551.66 h, 62 s | 103.84 to 190.20 h: 551.66 -> 551.66 h, free 79.36, program 79.18, 0 of 0 exchanges",
-  "07:44:35 all99      1635.70 -> 1635.58 h, 466 s | 81.14 to 1160.93 h: 1635.70 -> 1635.70 h, free 934.31, program 912.98, 0 of 5 exchanges",
-  "07:45:04 summ90     129.98 -> 129.98 h, 28 s | 52.23 to 112.23 h: 129.98 -> 129.98 h, free 74.44, program 74.40, 0 of 0 exchanges",
   "07:49:28 all90      922.52 -> 922.52 h, 263 s | 47.94 to 294.68 h: 922.52 -> 922.52 h, free 200.39, program 199.08, 0 of 7 exchanges",
-  "07:52:32 all99      1635.23 -> 1635.23 h, 184 s | 743.31 to 1057.93 h: 1635.23 -> 1635.23 h, free 267.71, program 267.08, 0 of 0 exchanges"
+  "07:52:32 all99      1635.23 -> 1635.23 h, 184 s | 743.31 to 1057.93 h: 1635.23 -> 1635.23 h, free 267.71, program 267.08, 0 of 0 exchanges",
+  "07:53:32 hp90       208.21 -> 208.21 h, 60 s | 21.35 to 81.35 h: 208.21 -> 208.21 h, free 5.97, program 5.88, 0 of 7 exchanges",
+  "07:55:41 all99      1635.23 -> 1630.34 h, 128 s | 620.37 to 914.58 h: 1630.34 -> 1630.34 h, free 267.66, program 267.57, 0 of 0 exchanges",
+  "07:56:48 all90      922.34 -> 922.34 h, 67 s | 149.59 to 302.91 h: 922.34 -> 922.34 h, free 126.07, program 126.16, 0 of 0 exchanges",
+  "07:57:58 slay80     116.36 -> 116.36 h, 69 s | 1.48 to 61.48 h: 116.36 -> 116.36 h, free 8.94, program 8.80, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:50:27 def50      8.990 -> 8.984 h 29 blocks 234 herb10@0.0 9.0",
-  "07:51:00 def60      18.280 -> 18.272 h 66 blocks 165",
-  "07:51:56 def70      33.744 -> 33.741 h 107 blocks 117 near 35.3"
+  "07:51:56 def70      33.744 -> 33.741 h 107 blocks 117 near 35.3",
+  "07:54:58 all40      46.920 -> 46.920 h 199 blocks 513",
+  "07:57:41 def80      63.583 -> 63.580 h 129 blocks 90 astro40@0.5 63.7 | kitchen 0.00/3 unload 0.00/20 coins 0.00/0 looks 0.00/19 hoist 0.00/24 later 0.00/0 invest 0.00/15 guards 0.00/0 omit 0.00/30 trim 0.00/0 stretch 0."
  ]
 }
