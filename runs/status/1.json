@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:41",
+ "time": "2026-12-24T05:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 6.6,
+ "load": 5.4,
+ "free": 5,
  "lp": true,
  "trade": [
-  "05:23:32 item_Deadeye_Amulet 586.54 -> 586.52 h, 27 s | 308.34 to 419.73 h: 586.52 -> 586.52 h, free 125.85, program 125.85, 0 of 0 exchanges",
   "05:28:35 all99      1643.98 -> 1643.90 h, 302 s | 442.53 to 837.42 h: 1643.98 -> 1643.98 h, free 347.87, program 345.89, 0 of 7 exchanges",
   "05:32:17 all90      925.09 -> 925.03 h, 221 s | 373.52 to 596.84 h: 925.09 -> 925.09 h, free 188.67, program 188.44, 0 of 0 exchanges",
   "05:36:06 item_Poison_Virulence_Gloves 1680.04 -> 1680.04 h, 229 s | 859.01 to 1107.64 h: 1680.04 -> 1680.04 h, free 19.31, program 19.31, 0 of 0 exchanges",
   "05:37:43 all80      551.89 -> 551.89 h, 97 s | 18.53 to 162.27 h: 551.89 -> 551.89 h, free 139.84, program 139.23, 0 of 7 exchanges",
-  "05:41:11 all99      1643.82 -> 1643.82 h, 207 s | 0.00 to 735.18 h: 1643.82 -> 1643.82 h, free 666.90, program 666.99, 0 of 0 exchanges"
+  "05:41:11 all99      1643.82 -> 1643.82 h, 207 s | 0.00 to 735.18 h: 1643.82 -> 1643.82 h, free 666.90, program 666.99, 0 of 0 exchanges",
+  "05:45:01 item_Slayer_Wizard_Robes_Master 1422.14 -> 1422.14 h, 229 s | 0.00 to 442.78 h: 1422.14 -> 1422.14 h, free 319.97, program 316.98, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:33:16 herb90     43.054 -> 43.054 h 37 blocks 200",
-  "05:33:57 agi10      0.560 -> 0.560 h 4 blocks 10625 agi20 0.6",
-  "05:34:22 agi20      0.961 -> 0.961 h 4 blocks 3236"
+  "05:45:04 agi50      9.750 -> 9.750 h 17 blocks 1210 thiev10@0.2 9.7",
+  "05:45:33 agi60      17.331 -> 17.331 h 24 blocks 371",
+  "05:45:54 agi70      35.022 -> 35.022 h 35 blocks 194"
  ]
 }
