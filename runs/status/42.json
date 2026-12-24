@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T08:40",
+ "time": "2026-12-24T08:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 3.7,
+ "load": 5.8,
+ "free": 3.3,
  "lp": true,
  "trade": [
   "08:26:26 all90      921.78 -> 921.78 h, 197 s | 370.82 to 660.67 h: 921.78 -> 921.78 h, free 191.90, program 191.34, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "08:39:46 all90      921.61 -> 921.58 h, 346 s | 675.83 to 844.41 h: 921.61 -> 921.61 h, free 85.73, program 85.74, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:27:09 all30      22.869 -> 22.862 h 173 blocks 308",
-  "08:29:39 all40      46.816 -> 46.816 h 198 blocks 457",
-  "08:36:31 all99m     6361.849 -> 6360.267 h 2723 blocks 0 | rungs 5.99/154 ladder 0.58/162 trim 0.09/76 invest 0.04/100 omit 0.00/75 unload 0.00/85 coins 0.00/75 forgo 0.00/42 kitchen 0.00/51"
+  "08:36:31 all99m     6361.849 -> 6360.267 h 2723 blocks 0 | rungs 5.99/154 ladder 0.58/162 trim 0.09/76 invest 0.04/100 omit 0.00/75 unload 0.00/85 coins 0.00/75 forgo 0.00/42 kitchen 0.00/51",
+  "08:41:04 all99      1629.527 -> 1628.749 h 1191 blocks 0 | trim 0.78/94 invest 0.00/331 forgo 0.00/26 coins 0.00/151 guards 0.00/50 omit 0.00/75 later 0.00/75 unload 0.00/8",
+  "08:43:14 all50      69.605 -> 69.605 h 303 blocks 1249 | guards 0.00/7 hoist 0.00/19 stretch 0.00/554 kitchen 0.00/7 unload 0.00/53 invest 0.00/77 looks 0.00/35 forgo 0.00/16 later 0.00/5 coins 0.00/7 trim 0.00/0 omit 0."
  ]
 }
