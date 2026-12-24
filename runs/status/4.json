@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:39",
+ "time": "2026-12-24T04:44",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.9,
+ "load": 6.1,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "04:23:04 all80      553.15 -> 553.15 h, 132 s | 46.99 to 297.96 h: 553.15 -> 553.15 h, free 223.20, program 223.27, 0 of 0 exchanges",
-  "04:24:19 all99      1649.38 -> 1649.38 h, 75 s | 7.85 to 264.25 h: 1649.38 -> 1649.38 h, free 288.67, program 289.45, 0 of 0 exchanges",
   "04:26:31 item_Desecrated_Bones 1708.73 -> 1708.73 h, 132 s | 631.72 to 910.28 h: 1708.73 -> 1708.73 h, free 15.74, program 15.71, 0 of 0 exchanges",
   "04:28:24 all90      931.34 -> 931.34 h, 112 s | 121.97 to 249.13 h: 931.34 -> 931.34 h, free 106.70, program 106.18, 0 of 7 exchanges",
   "04:29:50 all99      1648.78 -> 1648.78 h, 85 s | 88.08 to 462.72 h: 1648.78 -> 1648.78 h, free 372.09, program 371.92, 0 of 0 exchanges",
-  "04:35:26 item_Poison_Virulence_Ring 1888.20 -> 1723.13 h, 336 s | 168.20 to 1161.23 h: 1888.20 -> 1888.20 h, free 264.38, program 263.66, 0 of 0 exchanges"
+  "04:35:26 item_Poison_Virulence_Ring 1888.20 -> 1723.13 h, 336 s | 168.20 to 1161.23 h: 1888.20 -> 1888.20 h, free 264.38, program 263.66, 0 of 0 exchanges",
+  "04:41:23 all99      1647.04 -> 1647.04 h, 107 s | 74.71 to 541.65 h: 1647.04 -> 1647.04 h, free 444.02, program 443.83, 0 of 0 exchanges",
+  "04:42:14 fire99m_over 787.93 -> 787.89 h, 51 s | 125.91 to 357.94 h: 787.89 -> 787.89 h, free 287.89, program 286.82, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:38:17 all80      552.987 -> 552.862 h 666 blocks 239 | stretch 0.13/160 trim 0.00/1 invest 0.00/151 coins 0.00/23 hoist 0.00/26 later 0.00/79 looks 0.00/150 guards 0.00/20 forgo 0.00/24 kitchen 0.00/8 omit 0.00/69 unl",
-  "04:38:41 wc10       0.092 -> 0.092 h 3 blocks 19529",
-  "04:39:20 wc30       0.838 -> 0.838 h 9 blocks 9682 range60@0.0 0.8"
+  "04:41:14 wc80       39.630 -> 39.630 h 50 blocks 519",
+  "04:42:17 thiev90    112.326 -> 110.936 h 265 blocks 1022 thiev99 135.1 | stretch 1.39/52 invest 0.00/42 coins 0.00/0 looks 0.00/3 later 0.00/5 guards 0.00/4 hoist 0.00/13 unload 0.00/11 kitchen 0.00/0 omit 0.00/4 forgo 0",
+  "04:43:48 wc90       78.892 -> 78.891 h 51 blocks 2996 near 79.1 | anneal 0.00/91 trim 0.00/0 coins 0.00/0 unload 0.00/0 guards 0.00/1 kitchen 0.00/1 omit 0.00/5 looks 0.00/0 later 0.00/1 forgo 0.00/1 hoist 0.00/4 invest "
  ]
 }
