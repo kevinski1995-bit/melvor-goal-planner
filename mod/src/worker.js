@@ -316,6 +316,9 @@ async function plan(m) {
     }
     /* the ways that are always there. A shipped plan for a skill that the goal needs far up, or for a dungeon on the way, makes the character strong enough, and the goal follows from there; for a long one half of it is tried next and so on. Several goals are planned one by one and put together: that works whenever each of them can be reached. The search shortens the rest */
     const go = (Q, g, secs, fixes = 2500) => { Q.until = Date.now() + secs * 1000; try { const p = Q.plan(g); if (Q.repair(p, Infinity, 0, fixes)) return p; Q.why = p.why; return null } finally { Q.until = 0 } }, neat = (Q, p) => { const c = Q.plan(Q.clean(p)); return Q.repair(c, Infinity, 0, 50) && c.T <= p.T ? c : p }
+    /* what is made in big heaps, and a plan without them: they are asked for anew, and with the level there is by then it is often another thing that is made */
+    const heap = (p, k) => { const g = p.genes[k], t = p.snap[k + 1][0] - p.snap[k][0]; return g.k === 'do' && g.u[0] === 'have' && !/^(combat|dungeon):/.test(g.a) && t > 0.03 * p.T ? t : 0 }
+    const heaps = p => p.genes.reduce((s, _, k) => s + heap(p, k), 0), light = p => p.genes.filter((_, k) => !heap(p, k)).map(g => { const c = { ...g }; delete c.f; return c })
     const fought = p => p.genes.reduce((s, g, k) => s + (g.k === 'do' && /^(combat|dungeon):/.test(g.a) ? p.snap[k + 1][0] - p.snap[k][0] : 0), 0)
     const sure = (Q, goals, secs) => {
       const end = Date.now() + secs * 1000, need = Q.dungeons(); let b = null; const keep = p => { if (p && (!b || p.T < b.T)) b = p; return p }
@@ -366,6 +369,21 @@ async function plan(m) {
         if (Date.now() > end) break; if (!seeds[k]) continue; await pause(); if (me !== run) return
         const g = from(seeds[k]); let c = go(P, g.slice(), 15), lo = 0, hi = g.length; for (let n = 0; n < 5 && hi - lo > 4 && Date.now() < end; n++) { const mid = (lo + hi) >> 1, q = go(P, g.slice(0, mid), 6); if (q && (!c || q.T < c.T)) { c = q; hi = mid } else lo = mid }
         if (c && c.T < 1.2 * best.T) take(neat(P, c))
+      } if (sent < Infinity) post('better')
+    }
+    /* one thing that takes a big part of the whole time, done by a skill that was never trained (a thousand hours of sardines for a hard fight): the shipped plan for that skill goes in front */
+    if (!old && best && best.T > 36000) {
+      if (sent === Infinity) post('first'); const end = Date.now() + 40000, seen = new Set()
+      for (let n = 0; n < 6 && Date.now() < end; n++) {
+        const h = new Map(); best.genes.forEach((g, k) => { if (g.k !== 'do' || g.a === 'AGI' || /^(combat|dungeon):/.test(g.a)) return; const s = P.act(g.a).skill, x = h.get(s) || [0, 100]; x[0] += best.snap[k + 1][0] - best.snap[k][0]; x[1] = Math.min(x[1], P.levels(best.snap[k][1])[s]); h.set(s, x) })
+        const w = [...h].filter(([s, x]) => x[0] > 0.12 * best.T && SEED[T.skills[s]] && !seen.has(s)).sort((x, y) => y[1][0] - x[1][0])[0]; if (!w) break; seen.add(w[0])
+        for (const L of ['50', '70']) { const l = seeds[SEED[T.skills[w[0]]] + L]; if (!l || +L <= w[1][1] || Date.now() > end) continue; await pause(); if (me !== run) return; const p = go(P, from(l).concat(light(best)), 12); if (p && p.T < 1.1 * best.T) take(neat(P, p)) }
+      }
+      /* the same thing made of something else: a familiar takes any fish, a million shrimps or a few thousand crabs */
+      const forms = [...new Set(best.genes.filter(g => g.k === 'do' && g.a !== 'AGI' && P.act(g.a).m >= 0 && P.act(g.a).inp).map(g => P.act(g.a).m))].map(m => T.acts.filter(a => a.m === m && a.inp && a.inp.every(([i]) => P.shop.has(i) || P.makers(i).length))).filter(l => l.length > 3)
+      const till = Date.now() + 30000; for (const l of forms) for (const a of l) {
+        if (Date.now() > till) break; const b = best.genes.filter((g, k) => g.k === 'do' && P.act(g.a).m === a.m); if (!b.length || b.every(g => g.a === a.key) || heaps(best) < 0.1 * best.T) continue; await pause(); if (me !== run) return
+        const p = go(P, light(best).map(g => g.k === 'do' && g.a !== 'AGI' && P.act(g.a).m === a.m ? { ...g, a: a.key } : g), 5); if (p && p.T < best.T) take(neat(P, p))
       } if (sent < Infinity) post('better')
     }
     if (!best) for (let n = 0; n < 6 && !best && el() < 400; n++) { await pause(); if (me !== run) return; P.temp = [4, 2, 8][n % 3]; const p = P.plan(); P.until = Date.now() + 60000; if (P.repair(p, Infinity, 0, 3000)) take(p); else P.why = p.why; P.temp = 4; P.until = 0 }
