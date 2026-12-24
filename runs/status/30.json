@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:50",
+ "time": "2026-12-24T07:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 3.2,
+ "load": 5.2,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "07:29:09 all99      1636.33 -> 1635.83 h, 268 s | 34.54 to 402.74 h: 1636.33 -> 1636.33 h, free 322.97, program 320.83, 0 of 7 exchanges",
-  "07:35:16 item_Shield_Of_Melee_Power 1896.08 -> 1891.32 h, 366 s | 0.00 to 1279.48 h: 1896.07 -> 1896.07 h, free 252.17, program 249.57, 0 of 7 exchanges",
-  "07:36:50 all90      922.66 -> 922.66 h, 94 s | 17.68 to 198.12 h: 922.66 -> 922.66 h, free 187.54, program 187.11, 0 of 0 exchanges",
-  "07:39:39 all99      1635.66 -> 1635.62 h, 169 s | 532.43 to 876.72 h: 1635.66 -> 1635.66 h, free 322.60, program 321.96, 0 of 0 exchanges",
-  "07:41:49 item_Undead_Essence 1280.24 -> 1280.24 h, 130 s | exchange of 0.5 h: program 24.04 -> 24.00 h; plan 1280.41 h, 0.17 h; 12 s FAIL 1 TypeError: U[k] is not iterable",
-  "07:43:17 all99      1635.58 -> 1635.58 h, 87 s | 0.00 to 330.38 h: 1635.58 -> 1635.58 h, free 297.14, program 297.34, 0 of 0 exchanges"
+  "07:43:17 all99      1635.58 -> 1635.58 h, 87 s | 0.00 to 330.38 h: 1635.58 -> 1635.58 h, free 297.14, program 297.34, 0 of 0 exchanges",
+  "07:50:54 all90      922.52 -> 922.52 h, 456 s | 307.01 to 854.19 h: 922.52 -> 922.52 h, free 341.81, program 340.60, 0 of 7 exchanges",
+  "07:50:58 pray99     272.04 -> 272.04 h, 4 s | 36.53 to 96.53 h: 272.04 -> 272.04 h, free 0.75, program 0.00, 0 of 0 exchanges",
+  "07:52:41 all80      551.61 -> 551.61 h, 102 s | 166.30 to 250.81 h: 551.61 -> 551.61 h, free 71.80, program 72.17, 0 of 0 exchanges",
+  "07:54:12 all99      1635.23 -> 1635.23 h, 90 s | 17.96 to 288.66 h: 1635.23 -> 1635.23 h, free 277.99, program 279.07, 0 of 0 exchanges",
+  "07:54:27 smith99    168.94 -> 168.94 h, 14 s | 0.00 to 60.00 h: 168.94 -> 168.94 h, free 107.24, program 107.24, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:45:18 item_Gods_Enhancement_Scroll_Augmented 927.815 -> 918.263 h 626 blocks 23 behind hp99 998.4 | forgo 3.74/15 stretch 3.46/19 trim 2.18/18 unload 0.17/14 later 0.00/15 kitchen 0.00/10 invest 0.00/15 coins 0.00/5 h",
-  "07:47:45 item_Undead_Essence 1280.237 -> 1270.268 h 619 blocks 7 | stretch 9.63/20 trim 0.32/9 kitchen 0.02/11 hoist 0.00/16 invest 0.00/16 forgo 0.00/16 unload 0.00/13 guards 0.00/3 later 0.00/15 looks 0.00/15",
-  "07:49:49 all99      1635.697 -> 1635.567 h 1182 blocks 140 | stretch 0.08/249 trim 0.05/46 omit 0.00/75 hoist 0.00/153 kitchen 0.00/96 coins 0.00/104 invest 0.00/76 forgo 0.00/22"
+  "07:51:20 item_Gods_Enhancement_1_Augmented 686.685 -> 684.451 h 333 blocks 19 | trim 2.21/17 stretch 0.03/21 forgo 0.00/15 coins 0.00/0 omit 0.00/15 kitchen 0.00/0 later 0.00/1 invest 0.00/15 hoist 0.00/22 guards 0.00/0 ",
+  "07:53:48 item_Desecrated_Bones 1295.455 -> 1278.239 h 617 blocks 22 item_Relentless_Fury_Ring 1445.4 | stretch 7.76/18 trim 7.23/5 forgo 1.29/15 looks 0.93/15 hoist 0.00/17 coins 0.00/0 guards 0.00/4 kitchen 0.00/4 unloa",
+  "07:54:31 item_Spiked_Shell_Ring 1544.979 -> 1544.972 h 602 blocks 66 | unload 0.00/12 stretch 0.00/17 omit 0.00/17 invest 0.00/22 looks 0.00/15 coins 0.00/2 trim 0.00/15 later 0.00/15 kitchen 0.00/14 hoist 0.00/17"
  ]
 }
