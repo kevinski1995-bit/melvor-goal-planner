@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:21",
+ "time": "2026-12-24T06:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 7.6,
+ "load": 4.8,
+ "free": 5,
  "lp": true,
  "trade": [
-  "06:14:49 all99      1642.25 -> 1641.98 h, 369 s | 703.86 to 1162.35 h: 1642.25 -> 1642.25 h, free 345.50, program 320.67, 0 of 7 exchanges",
-  "06:15:21 str99      193.87 -> 193.87 h, 31 s | 13.34 to 73.34 h: 193.87 -> 193.87 h, free 3.13, program 3.13, 0 of 0 exchanges",
   "06:17:34 all90      924.49 -> 924.46 h, 132 s | 121.72 to 400.66 h: 924.49 -> 924.49 h, free 247.28, program 246.84, 0 of 0 exchanges",
   "06:19:10 all99      1641.53 -> 1641.53 h, 95 s | 0.00 to 292.82 h: 1641.53 -> 1641.53 h, free 297.77, program 298.03, 0 of 0 exchanges",
   "06:19:35 wc99m      283.05 -> 283.05 h, 24 s | 142.99 to 202.99 h: 283.05 -> 283.05 h, free 89.08, program 88.41, 0 of 7 exchanges",
-  "06:21:36 all99      1641.53 -> 1641.53 h, 121 s | 75.65 to 458.15 h: 1641.53 -> 1641.53 h, free 392.85, program 392.52, 0 of 0 exchanges"
+  "06:21:36 all99      1641.53 -> 1641.53 h, 121 s | 75.65 to 458.15 h: 1641.53 -> 1641.53 h, free 392.85, program 392.52, 0 of 0 exchanges",
+  "06:23:03 all90      924.46 -> 924.20 h, 86 s | 78.48 to 223.11 h: 924.46 -> 924.46 h, free 134.65, program 134.59, 0 of 0 exchanges",
+  "06:23:18 att99      200.31 -> 200.31 h, 15 s | 68.17 to 132.00 h: 200.31 -> 200.31 h, free 0.03, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:14:03 magic20    1.106 -> 1.106 h 27 blocks 1288 near 1.4",
-  "06:14:31 magic30    2.112 -> 2.112 h 35 blocks 259",
-  "06:15:16 magic40    3.806 -> 3.806 h 41 blocks 390 dung_Water_God_Dungeon@0.4 4.1"
+  "06:24:32 magic60    18.682 -> 18.682 h 26 blocks 177",
+  "06:25:07 all80      551.743 -> 551.720 h 658 blocks 451 | invest 0.01/151 stretch 0.01/318 trim 0.00/2 hoist 0.00/62 looks 0.00/75 omit 0.00/150 forgo 0.00/38 coins 0.00/0 later 0.00/15",
+  "06:25:17 magic70    37.465 -> 37.465 h 31 blocks 688 dung_Water_God_Dungeon@1.2 38.4"
  ]
 }
