@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:50",
+ "time": "2026-12-24T07:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.8,
+ "load": 5.4,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "07:38:42 all80      551.66 -> 551.66 h, 90 s | 193.81 to 313.46 h: 551.66 -> 551.66 h, free 90.90, program 90.89, 0 of 0 exchanges",
-  "07:45:58 all99      1635.70 -> 1635.58 h, 436 s | 248.88 to 946.40 h: 1635.70 -> 1635.70 h, free 557.70, program 549.95, 0 of 7 exchanges",
-  "07:46:14 magic99    311.19 -> 311.19 h, 16 s | 79.85 to 164.32 h: 311.19 -> 311.19 h, free 230.23, program 229.84, 0 of 0 exchanges",
-  "07:48:19 all90      922.29 -> 922.29 h, 124 s | 390.99 to 503.49 h: 922.29 -> 922.29 h, free 104.70, program 106.04, 0 of 0 exchanges",
   "07:49:33 all99      1635.58 -> 1635.58 h, 73 s | 44.12 to 324.41 h: 1635.58 -> 1635.58 h, free 254.41, program 253.77, 0 of 0 exchanges",
-  "07:49:53 rune99m_over 710.20 -> 710.20 h, 20 s | 0.00 to 203.80 h: 710.20 -> 710.20 h, free 212.88, program 212.68, 0 of 0 exchanges"
+  "07:49:53 rune99m_over 710.20 -> 710.20 h, 20 s | 0.00 to 203.80 h: 710.20 -> 710.20 h, free 212.88, program 212.68, 0 of 0 exchanges",
+  "07:51:17 all99      1635.58 -> 1635.23 h, 83 s | 75.10 to 285.85 h: 1635.58 -> 1635.58 h, free 227.41, program 226.97, 0 of 0 exchanges",
+  "07:53:23 all90      922.28 -> 922.28 h, 125 s | 295.07 to 526.51 h: 922.28 -> 922.28 h, free 210.52, program 212.17, 0 of 0 exchanges",
+  "07:54:05 summ90     129.98 -> 129.98 h, 42 s | 15.06 to 75.06 h: 129.98 -> 129.98 h, free 73.18, program 73.29, 0 of 0 exchanges",
+  "07:55:26 all80      551.61 -> 551.61 h, 80 s | 231.19 to 306.44 h: 551.61 -> 551.61 h, free 58.61, program 58.60, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:41:47 cook50     5.617 -> 5.617 h 38 blocks 493",
-  "07:42:24 cook60     11.139 -> 11.139 h 35 blocks 1045 near 11.5",
-  "07:42:54 cook70     23.708 -> 23.708 h 46 blocks 373"
+  "07:54:06 all99      1635.697 -> 1635.226 h 1199 blocks 0 | trim 0.35/14 later 0.12/381 coins 0.00/76 kitchen 0.00/40 forgo 0.00/15 unload 0.00/223 omit 0.00/61",
+  "07:54:30 fire10     0.084 -> 0.084 h 2 blocks 18529",
+  "07:55:08 fire20     0.244 -> 0.244 h 8 blocks 19207 dung_Dragons_Den@0.0 0.2"
  ]
 }
