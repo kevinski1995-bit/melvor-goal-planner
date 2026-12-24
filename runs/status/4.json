@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:39",
+ "time": "2026-12-24T05:44",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.8,
+ "load": 5.4,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "05:20:14 all90      925.15 -> 925.11 h, 132 s | 123.46 to 310.41 h: 925.11 -> 925.11 h, free 149.04, program 148.99, 0 of 0 exchanges",
-  "05:24:58 item_Spiked_Shell_Gloves 1832.33 -> 1832.22 h, 283 s | 0.00 to 846.06 h: 1832.22 -> 1832.22 h, free 324.59, program 319.16, 0 of 7 exchanges",
   "05:26:10 all80      552.11 -> 552.08 h, 72 s | 97.22 to 233.40 h: 552.11 -> 552.11 h, free 112.18, program 111.99, 0 of 0 exchanges",
   "05:30:24 all99      1643.88 -> 1643.88 h, 253 s | 658.54 to 1096.36 h: 1643.88 -> 1643.88 h, free 357.85, program 351.86, 0 of 7 exchanges",
   "05:30:48 magic99    321.08 -> 321.08 h, 24 s | 9.44 to 112.00 h: 321.08 -> 321.08 h, free 103.69, program 103.63, 0 of 0 exchanges",
-  "05:36:13 all90      925.09 -> 925.03 h, 324 s | 377.97 to 564.38 h: 925.09 -> 925.09 h, free 151.23, program 149.38, 0 of 7 exchanges"
+  "05:36:13 all90      925.09 -> 925.03 h, 324 s | 377.97 to 564.38 h: 925.09 -> 925.09 h, free 151.23, program 149.38, 0 of 7 exchanges",
+  "05:42:11 all99      1643.84 -> 1643.84 h, 358 s | 798.35 to 1175.90 h: 1643.84 -> 1643.84 h, free 298.77, program 270.64, 0 of 7 exchanges",
+  "05:42:49 rune99m_over 720.47 -> 720.47 h, 37 s | 104.39 to 263.30 h: 720.47 -> 720.47 h, free 182.90, program 181.15, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:35:10 pray80     104.057 -> 104.006 h 170 blocks 245 | later 0.05/0 forgo 0.00/18 kitchen 0.00/1 coins 0.00/0 looks 0.00/6 invest 0.00/26 omit 0.00/16 unload 0.00/36 guards 0.00/0 hoist 0.00/15 stretch 0.00/20 trim 0.",
-  "05:37:57 pray90     159.928 -> 159.902 h 186 blocks 21 astro60@6.1 159.9 | stretch 0.02/28 looks 0.01/25 trim 0.00/2 hoist 0.00/21 guards 0.00/0 forgo 0.00/6 omit 0.00/15 coins 0.00/14 unload 0.00/11 kitchen 0.00/3 inves",
-  "05:39:06 slay90     236.517 -> 236.517 h 166 blocks 52 behind dung_Infernal_Stronghold 253.6 | looks 0.00/0 kitchen 0.00/2 guards 0.00/0 coins 0.00/24 later 0.00/6 forgo 0.00/11 hoist 0.00/31 omit 0.00/15 invest 0.00/15 "
+  "05:42:52 dung_Undead_Graveyard 0.941 -> 0.941 h 31 blocks 423",
+  "05:43:16 dung_Spider_Forest 2.419 -> 2.419 h 54 blocks 117",
+  "05:43:46 dung_Frozen_Cove 3.682 -> 3.682 h 67 blocks 307"
  ]
 }
