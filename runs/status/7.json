@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T05:52",
+ "time": "2026-12-24T05:57",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5,
- "free": 5.2,
+ "free": 4.4,
  "lp": true,
  "trade": [
   "05:40:23 all99      1643.78 -> 1643.77 h, 457 s | 6.82 to 1116.13 h: 1643.78 -> 1643.78 h, free 964.80, program 949.78, 0 of 4 exchanges",
@@ -15,8 +15,8 @@
   "05:51:17 cook99     182.47 -> 182.47 h, 15 s | 115.14 to 175.14 h: 182.47 -> 182.47 h, free 60.97, program 60.97, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:50:06 item_Guardian_Amulet 878.626 -> 809.861 h 579 blocks 12 astro80@13.4 862.5 | omit 49.09/15 forgo 1.81/15 trim 1.63/15 guards 0.05/22 later 0.03/17 kitchen 0.02/17 coins 0.00/27 invest 0.00/9",
-  "05:51:21 item_Dragon_Enhancement_Superior 1248.805 -> 1174.625 h 577 blocks 76 | forgo 43.67/17 coins 6.21/29 later 0.92/16 stretch 0.16/16 looks 0.00/16 omit 0.00/16 guards 0.00/2 invest 0.00/58",
-  "05:52:43 item_Gods_Enhancement_Superior 1512.745 -> 1343.738 h 619 blocks 0 | trim 88.37/15 coins 80.25/17 stretch 0.36/19 later 0.03/16 forgo 0.00/15 hoist 0.00/18 guards 0.00/5 unload 0.00/13 kitchen 0.00/10 omit 0.00/"
+  "05:52:43 item_Gods_Enhancement_Superior 1512.745 -> 1343.738 h 619 blocks 0 | trim 88.37/15 coins 80.25/17 stretch 0.36/19 later 0.03/16 forgo 0.00/15 hoist 0.00/18 guards 0.00/5 unload 0.00/13 kitchen 0.00/10 omit 0.00/",
+  "05:56:00 all99m     6388.764 -> 6383.286 h 2745 blocks 0 | ladder 16.78/75 spread 2.90/78 rungs 1.40/73 forgo 0.83/75 coins 0.30/92 hoist 0.00/79 looks 0.00/77 shift 0.00/97 rotate 0.00/84 guards 0.00/82",
+  "05:56:04 item_Burning_Madness_Gloves 1798.053 -> 1797.349 h 667 blocks 17 mine99m_over@24.2 1901.8 | forgo 0.38/19 later 0.33/16 stretch 0.00/16 trim 0.00/3 omit 0.00/16 looks 0.00/20 unload 0.00/18 coins 0.00/0 hoist 0."
  ]
 }
