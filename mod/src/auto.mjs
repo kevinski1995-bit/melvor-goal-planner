@@ -209,13 +209,16 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
     if (x.spell) { const q = game.attackSpells.getObjectByID(x.spell); if (q && p.spellSelection.attack !== q) p.selectAttackSpell(q) } casts(x)      // with a Miolite Sceptre they go with a blade, too
   }
-  /* monsters of a dungeon with their own gear, as soon as the game allows to change it there */
-  function outfit(b) {
-    if (!b.outs || !free1(b)) return false; const m = game.combat.enemy.monster || game.combat.selectedMonster, z = m && b.outs.find((x) => x[0] === m.id); if (!z) return false; equip(z[1].concat(stacks(b)), true, z[2]); return true
+  /* monsters of a dungeon with their own gear, as soon as the game allows to change it there. The gear of such a block as a whole is what all of them need together, so it cannot be put on at once */
+  const suit = (x) => { const m = game.combat.enemy.monster || game.combat.selectedMonster; return m && x.outs && x.outs.find((z) => z[0] === m.id) }
+  function outfit(b, x = b) {
+    if (!x || !x.outs || !free1(b)) return false; const z = suit(x); if (!z) return false; equip(z[1].concat(stacks(x)), true, z[2]); return true
   }
+  /* the part of Into the Mist that is on: random monsters, two bosses, Ahrenia */
+  function phase(b) { const c = game.combat, a = c.selectedArea; if (!b.parts) return b; const n = a && a.monsters ? c.areaProgress - (a.monsters.length - 3) : -1; return b.parts.find((y) => y.phase === (n < 0 ? 'mob' : n === 0 ? '1' : n === 1 ? '2' : 'end')) }
   /* x: block or phase of a dungeon */
   function dress(x) {
-    dismiss(stacks(x)); const ok = equip((x.gear || []).concat(stacks(x)), true, x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
+    dismiss(stacks(x)); const z = x.outs && x.outs.length ? suit(x) || x.outs[0] : null, ok = equip((z ? z[1] : x.gear || []).concat(stacks(x)), true, z ? z[2] : x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
   }
 
   /* the planner counts in fractions, so a purchase can be a few GP short although the plan is right. Returns the GP that are needed, 0 if money is not the problem */
@@ -364,8 +367,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function keep(b, part) {
     const k = G.skill(b.skill); if (b.kind === 'combat') {
       const c = game.combat, p0 = pl(); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b); if (b.tasks) { hunt(b); const z = c.selectedMonster && same(b, c.selectedMonster); if (z) b = { ...b, ...z } }
-      if (c.paused) { const n = c.areaProgress - (c.selectedArea.monsters.length - 3), x = b.parts && b.parts.find((y) => y.phase === (n === 0 ? '1' : n === 1 ? '2' : 'end')); if (!x || dress(x)) { c.resumeDungeon(); guard() } }
-      else if (!b.dungeon) { equip((b.gear || []).concat(stacks(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) { outfit(b); prayers(b.prayers) } if (!b.parts) stance(b)
+      if (c.paused) { const x = b.parts && phase(b); if (!x || dress(x)) { c.resumeDungeon(); guard() } }
+      else if (!b.dungeon) { equip((b.gear || []).concat(stacks(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) { outfit(b); prayers(b.prayers) } else outfit(b, phase(b)); if (!b.parts) stance(b)
       if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item, b) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
     } else { supply(b, part); equip((b.gear || []).concat(stacks(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
   }
@@ -429,10 +432,11 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0 || p.hitpoints > m) return; if (m >= p.stats.maxHitpoints || !armed(p)) flee = true
   }
   /* A foe that takes hitpoints away for good in the course of a fight (Affliction): the plan counts on leaving it once so many percent are gone (b.flee) and on starting anew, long before a hit could kill. That is part of the step and no danger */
-  let most = 0, planned = false
+  let most = 0, planned = false, clad = ''
   function wane() {
-    const b = S.plan && S.plan.blocks[S.plan.ptr], h = pl().stats.maxHitpoints; most = Math.max(most, h)
-    if (b && b.flee > 0 && b.kind === 'combat' && h < most * (1 - (b.flee + 0.5) / 100)) flee = planned = true
+    const b = S.plan && S.plan.blocks[S.plan.ptr]; if (!b || b.kind !== 'combat') return; const x = phase(b), h = pl().stats.maxHitpoints; if (!x || !(x.flee > 0)) return
+    const k = pl().equipment.equippedArray.map((e) => (e.quantity > 0 ? e.item.id : '')).join(); if (k !== clad) { clad = k; most = 0 }      // other gear can bring other hitpoints
+    most = Math.max(most, h); if (h < most * (1 - (x.flee + 0.5) / 100)) flee = planned = true
   }
   ctx.patch(CombatManager, 'onEnemyDeath').after((r) => { const b = S.plan && S.plan.blocks[S.plan.ptr]; if (b && !b.dungeon && pl().food.currentSlot.quantity > 0) fled = wentOut = 0; return r })      // a long step leaves a fight now and then: only several times in a row, without a kill, is a danger
   ctx.patch(Player, 'damage').before((amount) => { try { save(amount) } catch (e) { console.warn('[Goal Planner]', e) } })

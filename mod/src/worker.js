@@ -233,7 +233,7 @@ function show(P, pl) {
       const v = P.vars[g.c], names = l => l.map(p => T.prayers[p].id), sp = T.styles[a0.style].at === 'magic' ? v.spl >= 0 ? P.spellOf(s0, v.spl) : P.spell(s0, P.levels(s0)[P.cs.indexOf(P.MAG)]) : null, way = z => (T.styles[z].ns || 'melvorD:') + z, eats = P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I)
       Object.assign(b, { mon: a0.dung === undefined && !r.sets ? a0.mon : null, dungeon: a0.event ? a0.mon.slice(8) : a0.dung === undefined ? null : T.dung[a0.dung].id, style: way(a0.style), gear: r.worn.map(I), prayers: names(v.pr), pot: v.pot >= 0 ? I(T.cpots[v.pot].i) : null, tabs: v.fam.map(f => I(T.cfam[f].i)), cons: v.con >= 0 ? [I(T.ccons[v.con].i)] : [], passive: r.pas >= 0 ? I(r.pas) : null, task: v.task || r.task ? T.slay[P.tierOf(T.mon[a0.mon] || {})]?.id || null : null, food: eats })
       if (r.stats && r.stats.flee) b.flee = r.stats.flee      // the fight starts anew once so many percent of the hitpoints are gone
-      if (r.outs) b.outs = r.outs.map(([m, l, p]) => [m, l.map(I), p >= 0 ? I(p) : null])      // gear for every monster of a dungeon
+      if (r.outs) b.outs = r.outs.map(([m, l, p]) => [m.replace(/^mist:|^sh:\w+:/, ''), l.map(I), p >= 0 ? I(p) : null])      // gear for every monster of a dungeon
       if (a0.tasks !== undefined) {      // tasks of a tier: each monster with its own gear, long = the task is made longer
         const one = a0.tasks ? v.t2 : v.t3, by = new Map(P.tierAct[a0.tasks][a0.style].filter(x => x).map(x => [x.key, x])); b.tasks = T.slay[a0.tasks].id; b.task = null
         b.sets = r.sets.map(([key, , long]) => { const x = by.get(key), f = P.fight(s0, x, undefined, undefined, undefined, null, one, [0, long]), ok = typeof f !== 'string'; return { mon: x.mon, long: !!long, gear: (ok ? f.worn : r.worn).map(I), passive: ok && f.pas >= 0 ? I(f.pas) : null } })
@@ -266,7 +266,7 @@ const PHASE = /^(.*:Into_the_Mist)(?:\/(.*))?$/
 function phases(l) {
   const out = []; for (const b of l) {
     const m = PHASE.exec(b.dungeon || ''); if (!m) { out.push(b); continue }
-    const part = { phase: m[2] || 'end', dt: b.dt, style: b.style, gear: b.gear, prayers: b.prayers, pot: b.pot, tabs: b.tabs, cons: b.cons, outs: b.outs, combo: b.combo, passive: b.passive, spell: b.spell, aurora: b.aurora, curse: b.curse, food: b.food }, last = out[out.length - 1], needs = b.needs.filter(z => !z[0].startsWith('cleared:'))
+    const part = { phase: m[2] || 'end', dt: b.dt, style: b.style, gear: b.gear, prayers: b.prayers, pot: b.pot, tabs: b.tabs, cons: b.cons, outs: b.outs, combo: b.combo, passive: b.passive, spell: b.spell, aurora: b.aurora, curse: b.curse, food: b.food, flee: b.flee }, last = out[out.length - 1], needs = b.needs.filter(z => !z[0].startsWith('cleared:'))
     if (!last || !last.parts || last.closed) { out.push({ ...b, dungeon: m[1], needs, parts: [part], closed: !m[2] }); continue }
     const sum = new Map(last.needs); for (const [i, q] of needs) sum.set(i, (sum.get(i) || 0) + q)
     Object.assign(last, { ...b, dungeon: m[1], g0: last.g0, t: last.t, dt: last.dt + b.dt, sells: last.sells.concat(b.sells), needs: [...sum], parts: last.parts.concat(part), closed: !m[2] })
