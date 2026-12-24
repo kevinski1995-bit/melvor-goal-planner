@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:36",
+ "time": "2026-12-24T01:41",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 7.4,
+ "load": 6.3,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "01:19:59 thiev99m_over 515.08 -> 515.08 h, 1 s | stored under other rules",
   "01:25:07 all99      1700.03 -> 1700.03 h, 308 s | 635.63 to 986.45 h: 1700.03 -> 1700.03 h, free 330.79, program 324.66, 0 of 7 exchanges",
   "01:25:08 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:25:10 astro99    149.87 -> 149.87 h, 1 s | stored under other rules",
   "01:26:34 all90      966.44 -> 966.44 h, 84 s | 62.61 to 201.46 h: 966.44 -> 966.44 h, free 143.62, program 143.57, 0 of 0 exchanges",
-  "01:35:04 all99      1700.03 -> 1695.52 h, 510 s | 0.00 to 1132.83 h: 1700.03 -> 1700.03 h, free 982.78, program 976.10, 0 of 3 exchanges"
+  "01:35:04 all99      1700.03 -> 1695.52 h, 510 s | 0.00 to 1132.83 h: 1700.03 -> 1700.03 h, free 982.78, program 976.10, 0 of 3 exchanges",
+  "01:36:55 cook99m    665.44 -> 665.44 h, 110 s | 382.34 to 587.48 h: 665.44 -> 665.44 h, free 183.23, program 180.83, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:24:03 fire40     - -> 1.476 h 11 blocks 3317 adopt 1.5",
-  "01:24:31 fire50     - -> 3.465 h 17 blocks 3201 adopt 3.5",
-  "01:25:22 fire60     - -> 7.866 h 18 blocks 4761 adopt 7.9 fire40@0.0 7.9"
+  "01:40:28 fletch10   - -> 0.308 h 4 blocks 8159 adopt 0.3",
+  "01:40:30 fire80     - -> 36.175 h 85 blocks 1348 adopt 36.3",
+  "01:40:56 fletch20   - -> 0.732 h 8 blocks 9580 adopt 0.7"
  ]
 }
