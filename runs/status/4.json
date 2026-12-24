@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:29",
+ "time": "2026-12-24T00:34",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.9,
+ "load": 5.4,
+ "free": 6,
  "lp": true,
  "trade": [
-  "00:06:59 all99      1602.05 -> 1600.63 h, 447 s | 538.40 to 904.04 h: 1602.05 -> 1602.05 h, free 325.82, program 322.92, 0 of 4 exchanges",
   "00:07:21 craft99m   940.30 -> 940.30 h, 21 s | 560.10 to 759.20 h: 940.30 -> 940.30 h, free 372.14, program 328.30, 0 of 7 exchanges",
   "00:16:40 all99      1600.60 -> 1600.30 h, 558 s | 599.98 to 1089.35 h: 1600.60 -> 1600.60 h, free 425.95, program 418.23, 0 of 5 exchanges",
   "00:17:40 all80      557.63 -> 557.63 h, 60 s | 96.52 to 168.51 h: 557.63 -> 557.63 h, free 52.09, program 51.99, 0 of 0 exchanges",
   "00:20:02 dung_StrongholdOfTheGods 1009.55 -> 1009.55 h, 141 s | 376.36 to 552.93 h: 1009.55 -> 1009.55 h, free 136.03, program 135.44, 0 of 7 exchanges",
-  "00:27:23 all99m_over 6021.98 -> 6020.02 h, 441 s | 2578.72 to 3906.60 h: 6021.93 -> 6021.93 h, free 1154.66, program 1131.50, 0 of 7 exchanges"
+  "00:27:23 all99m_over 6021.98 -> 6020.02 h, 441 s | 2578.72 to 3906.60 h: 6021.93 -> 6021.93 h, free 1154.66, program 1131.50, 0 of 7 exchanges",
+  "00:29:22 all70      272.33 -> 272.33 h, 118 s | 14.17 to 74.17 h: 272.33 -> 272.33 h, free 48.38, program 47.72, 0 of 7 exchanges"
  ],
  "plans": [
-  "00:21:58 thiev80    54.512 -> 54.508 h 144 blocks 1332 near 56.0",
-  "00:24:23 thiev90    117.011 -> 117.011 h 189 blocks 1532 | invest 0.00/46 guards 0.00/3 kitchen 0.00/1 trim 0.00/0 stretch 0.00/74 later 0.00/11 forgo 0.00/1 hoist 0.00/10 coins 0.00/0 looks 0.00/0",
-  "00:25:04 wc10       0.092 -> 0.092 h 3 blocks 53381 wc70 0.1"
+  "00:32:42 herb40     6.243 -> 6.243 h 33 blocks 643 near 6.9",
+  "00:33:10 herb60     10.557 -> 10.557 h 34 blocks 401",
+  "00:33:51 herb70     17.051 -> 17.051 h 38 blocks 765 near 20.8"
  ]
 }
