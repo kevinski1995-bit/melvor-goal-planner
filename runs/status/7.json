@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:22",
+ "time": "2026-12-24T06:27",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 5,
+ "load": 5.6,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "06:06:39 all99      1642.53 -> 1642.53 h, 105 s | 230.97 to 575.18 h: 1642.53 -> 1642.53 h, free 309.08, program 308.69, 0 of 0 exchanges",
-  "06:10:52 all90      925.01 -> 924.56 h, 253 s | 235.18 to 414.64 h: 925.01 -> 925.01 h, free 146.49, program 143.88, 0 of 7 exchanges",
-  "06:11:06 fish99m_over 433.60 -> 433.60 h, 13 s | 71.80 to 189.30 h: 433.60 -> 433.60 h, free 124.16, program 124.16, 0 of 0 exchanges",
   "06:14:01 all80      551.74 -> 551.74 h, 175 s | 10.00 to 308.05 h: 551.74 -> 551.74 h, free 265.98, program 264.08, 0 of 7 exchanges",
   "06:19:38 all99      1641.98 -> 1641.53 h, 336 s | 503.40 to 1003.47 h: 1641.98 -> 1641.98 h, free 434.24, program 432.39, 0 of 7 exchanges",
-  "06:19:46 hp99       387.13 -> 387.13 h, 7 s | 49.28 to 116.23 h: 387.13 -> 387.13 h, free 0.01, program 0.00, 0 of 0 exchanges"
+  "06:19:46 hp99       387.13 -> 387.13 h, 7 s | 49.28 to 116.23 h: 387.13 -> 387.13 h, free 0.01, program 0.00, 0 of 0 exchanges",
+  "06:23:23 all90      924.46 -> 924.20 h, 216 s | 157.02 to 379.51 h: 924.46 -> 924.46 h, free 199.41, program 198.23, 0 of 7 exchanges",
+  "06:25:44 all99      1641.53 -> 1641.53 h, 141 s | 246.47 to 615.57 h: 1641.53 -> 1641.53 h, free 243.41, program 243.16, 0 of 0 exchanges",
+  "06:27:03 item_Gods_Enhancement_1_Augmented 821.83 -> 821.83 h, 78 s | 173.86 to 644.62 h: 821.83 -> 821.83 h, free 152.85, program 152.69, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:17:01 item_Desecrated_Bones 1303.577 -> 1295.734 h 615 blocks 18 mine70@9.6 1326.1 | forgo 3.32/15 trim 2.44/5 later 1.26/15 stretch 0.77/15 kitchen 0.04/5 looks 0.00/15 omit 0.00/17 hoist 0.00/18 invest 0.00/16 coins",
-  "06:17:11 item_Gods_Enhancement_1_Augmented 848.495 -> 847.356 h 594 blocks 0 | trim 1.14/11 guards 0.00/8 stretch 0.00/23 hoist 0.00/24 coins 0.00/0 kitchen 0.00/20 invest 0.00/18 looks 0.00/16 omit 0.00/16",
-  "06:20:07 item_Spiked_Shell_Ring 1630.797 -> 1545.032 h 601 blocks 29 | omit 48.67/19 stretch 29.55/17 coins 4.34/17 trim 2.37/10 unload 0.80/12 kitchen 0.04/11 looks 0.00/15 hoist 0.00/15 guards 0.00/11 invest 0.00/7"
+  "06:20:07 item_Spiked_Shell_Ring 1630.797 -> 1545.032 h 601 blocks 29 | omit 48.67/19 stretch 29.55/17 coins 4.34/17 trim 2.37/10 unload 0.80/12 kitchen 0.04/11 looks 0.00/15 hoist 0.00/15 guards 0.00/11 invest 0.00/7",
+  "06:24:15 item_Poison_Essence 1172.549 -> 1170.565 h 600 blocks 0 behind item_Gods_Enhancement_Scroll_Augmented 1442.3 | stretch 0.92/21 trim 0.37/17 unload 0.05/11 hoist 0.00/17 coins 0.00/0 kitchen 0.00/16 guards 0.00/2",
+  "06:27:46 item_Burning_Madness_Ring 1717.629 -> 1717.043 h 671 blocks 9 mine80@18.8 1729.4 | trim 0.39/13 later 0.12/15 kitchen 0.07/20 unload 0.00/26 omit 0.00/15 forgo 0.00/15 guards 0.00/14 hoist 0.00/18"
  ]
 }
