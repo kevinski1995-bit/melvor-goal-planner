@@ -1,0 +1,8 @@
+0 2026-12-24T14:47:58 machine 0
+goal r39 1 Bronze_Gloves + own Black_Fishing_Rod | seeds 19
+goal r99 Slayer 50 | seeds 72
+r39 1 mod | 5:0.07 10:0.07 15:0.07 20:0.07 30:0.07 | 4  | top 0.1 melvorD:Raw_Shark gp,0,6000; 0.0 melvorD:Bronze_Gloves have,319,1.25; 0.0 buy; 0.0 buy
+r39 1 sm6 | 5:0.07 10:0.07 15:0.07 20:0.07 30:0.07 | 4 | line 5s 0.0, forgo 0s 0.0, anneal 17s 0.0, cut 0s 0.0, tidy 0s 0.0, press 0s 0.0, hoist 1s 0.0, relay 0s 0.0, omit 0s 0.0 | top 0.1 melvorD:Raw_Shark gp,0,6000; 0.0 melvorD:Bronze_Gloves have,319,1; 0.0 buy; 0.0 buy
+r99 1 mod | 5:15.66 10:15.66 15:15.66 20:15.17 30:14.69 | 17  | top 7.3 Easy:Slash xp,22,8770000; 3.2 Tentacle:Slash sec,0,11400; 1.1 Cow:Stab sec,0,4030; 0.6 ElerineWarrior:Stab have,285,1; 0.4 melvorD:Beef_Pie have,203,161
+r99 1 sm6 | 5:15.28 10:15.28 15:15.18 20:15.16 30:14.91 | 45 | forgo 1s 0.0, anneal 7s 0.1, line 11s 1.6, cut 1s 0.6, tidy 1s 0.1, press 2s 0.0 | top 2.6 Mummy:Slash sec,0,9310; 2.4 Easy:Slash xp,22,101000; 1.7 Mummy:Block have,983,80; 1.4 Tentacle:Stab sec,0,4950; 0.9 Valkyrie:Slash have,284,1
+done
