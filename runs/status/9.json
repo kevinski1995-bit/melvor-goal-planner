@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T06:08",
+ "time": "2026-12-24T06:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 7.4,
+ "load": 5,
+ "free": 5.1,
  "lp": true,
  "trade": [
   "05:55:43 all99      1642.61 -> 1642.61 h, 101 s | 0.00 to 483.97 h: 1642.61 -> 1642.61 h, free 463.56, program 462.88, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "06:08:40 all99      1642.53 -> 1642.53 h, 189 s | 295.53 to 810.87 h: 1642.53 -> 1642.53 h, free 450.90, program 450.24, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:04:34 mine40     1.652 -> 1.652 h 9 blocks 3184",
   "06:05:11 mine50     3.244 -> 3.244 h 13 blocks 3751 near 3.3",
-  "06:05:40 mine60     5.163 -> 5.161 h 18 blocks 1281"
+  "06:05:40 mine60     5.163 -> 5.161 h 18 blocks 1281",
+  "06:13:40 all99m     6383.315 -> 6379.136 h 2746 blocks 4 | ladder 28.07/75 stretch 1.09/80 looks 0.11/94 trim 0.02/83 coins 0.00/77 shift 0.00/77 unload 0.00/73 omit 0.00/78 rotate 0.00/76 spread 0.00/78 invest 0.00/28"
  ]
 }
