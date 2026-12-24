@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:57",
+ "time": "2026-12-24T01:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
+ "load": 5.9,
  "free": 6.2,
  "lp": true,
  "trade": [
-  "00:31:37 all70      272.33 -> 272.33 h, 132 s | 17.27 to 77.27 h: 272.33 -> 272.33 h, free 54.65, program 54.21, 0 of 7 exchanges",
-  "00:40:49 all90      936.91 -> 936.91 h, 462 s | 0.00 to 448.47 h: 936.91 -> 936.91 h, free 394.34, program 392.33, 0 of 7 exchanges",
   "00:43:10 all99      1598.17 -> 1597.82 h, 141 s | 163.28 to 483.70 h: 1598.17 -> 1598.17 h, free 287.44, program 286.81, 0 of 0 exchanges",
   "00:43:17 magic90    191.65 -> 191.65 h, 6 s | 61.44 to 121.44 h: 191.65 -> 191.65 h, free 127.45, program 127.45, 0 of 0 exchanges",
   "00:48:31 all99      1597.82 -> 1597.75 h, 314 s | 25.12 to 352.82 h: 1597.82 -> 1597.82 h, free 295.55, program 292.25, 0 of 7 exchanges",
-  "00:53:10 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
+  "00:53:10 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
+  "01:02:19 all99      1722.07 -> 1708.66 h, 549 s | 0.00 to 875.14 h: 1722.07 -> 1722.07 h, free 792.22, program 784.14, 0 of 3 exchanges",
+  "01:02:21 magic90    191.65 -> 191.65 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:55:10 pray20     - -> 4.644 h 33 blocks 246 adopt 4.6",
   "00:56:19 slay30     - -> 4.552 h 32 blocks 366 adopt 4.6 near 4.8",
-  "00:57:07 pray30     - -> 7.170 h 38 blocks 206 adopt 7.2"
+  "00:57:07 pray30     - -> 7.170 h 38 blocks 206 adopt 7.2",
+  "00:58:24 slay40     - -> 9.399 h 43 blocks 223 adopt 9.4 herb20@0.0 9.4"
  ]
 }
