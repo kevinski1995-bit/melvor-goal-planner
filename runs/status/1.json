@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:31",
+ "time": "2026-12-24T00:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 4.2,
+ "load": 5.9,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "00:06:07 all99      1600.93 -> 1600.88 h, 261 s | 450.29 to 724.87 h: 1600.93 -> 1600.93 h, free 215.49, program 209.54, 0 of 7 exchanges",
-  "00:14:50 all99m_over 6023.41 -> 6022.44 h, 522 s | 1306.58 to 5181.20 h: 6023.41 -> 6023.41 h, free 3079.52, program 2982.04, 0 of 3 exchanges",
   "00:15:24 craft99    105.88 -> 105.88 h, 33 s | 0.00 to 60.00 h: 105.88 -> 105.88 h, free 90.59, program 93.64, 0 of 0 exchanges",
   "00:18:49 all90      937.18 -> 937.18 h, 204 s | 472.44 to 697.06 h: 937.18 -> 937.18 h, free 95.79, program 95.61, 0 of 0 exchanges",
   "00:22:44 all99      1600.30 -> 1600.30 h, 235 s | 516.82 to 788.72 h: 1600.30 -> 1600.30 h, free 223.82, program 221.81, 0 of 7 exchanges",
-  "00:24:23 dung_StrongholdOfDragons 324.29 -> 324.29 h, 98 s | 0.00 to 60.00 h: 324.29 -> 324.29 h, free 39.49, program 38.66, 0 of 7 exchanges"
+  "00:24:23 dung_StrongholdOfDragons 324.29 -> 324.29 h, 98 s | 0.00 to 60.00 h: 324.29 -> 324.29 h, free 39.49, program 38.66, 0 of 7 exchanges",
+  "00:33:31 all80      557.58 -> 557.58 h, 99 s | 0.59 to 174.67 h: 557.58 -> 557.58 h, free 166.98, program 165.91, 0 of 7 exchanges",
+  "00:34:23 att90      113.21 -> 113.21 h, 52 s | 0.00 to 60.00 h: 113.21 -> 113.21 h, free 6.36, program 6.32, 0 of 7 exchanges"
  ],
  "plans": [
-  "00:28:18 fire90     69.458 -> 69.439 h 115 blocks 2401 | stretch 0.02/91 forgo 0.00/4 hoist 0.00/11 later 0.00/1 kitchen 0.00/0 coins 0.00/1 invest 0.00/30 looks 0.00/0 trim 0.00/0 guards 0.00/0",
-  "00:29:00 fletch10   0.308 -> 0.308 h 4 blocks 20441 att70@0.0 0.3",
-  "00:29:26 fletch20   0.732 -> 0.732 h 8 blocks 3737"
+  "00:33:46 def60      18.571 -> 18.571 h 89 blocks 116 pray50@0.8 18.8",
+  "00:33:58 def70      34.087 -> 34.087 h 113 blocks 83",
+  "00:36:22 def80      64.410 -> 64.410 h 142 blocks 199 near 74.3 | hoist 0.00/20 later 0.00/0 guards 0.00/0 looks 0.00/31 coins 0.00/0 forgo 0.00/13 trim 0.00/0 invest 0.00/30 stretch 0.00/40 kitchen 0.00/0"
  ]
 }
