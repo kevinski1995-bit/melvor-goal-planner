@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:58",
+ "time": "2026-12-24T03:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.1,
+ "load": 5.7,
+ "free": 3.1,
  "lp": true,
  "trade": [
-  "02:30:53 all99      1680.42 -> 1678.97 h, 404 s | 1038.51 to 1538.98 h: 1680.42 -> 1680.42 h, free 181.90, program 174.76, 0 of 7 exchanges",
-  "02:33:04 item_Burning_Madness_Ring 3222.84 -> 3222.84 h, 130 s | 298.15 to 693.55 h: 3222.84 -> 3222.84 h, free 390.51, program 390.45, 0 of 0 exchanges",
   "02:35:05 all99      1678.97 -> 1678.96 h, 120 s | 0.00 to 510.81 h: 1678.97 -> 1678.97 h, free 473.13, program 472.76, 0 of 0 exchanges",
   "02:40:51 all99m_over 6083.73 -> 6074.62 h, 346 s | 3684.36 to 5000.90 h: 6083.64 -> 6083.64 h, free 1311.12, program 1297.95, 0 of 7 exchanges",
   "02:47:50 item_Poison_Virulence_Gloves 3149.54 -> 3149.54 h, 418 s | 718.94 to 1388.85 h: 3149.54 -> 3149.54 h, free 592.57, program 534.47, 0 of 7 exchanges",
-  "02:52:35 all90      943.36 -> 943.20 h, 284 s | 0.00 to 607.60 h: 943.36 -> 943.36 h, free 519.60, program 518.34, 0 of 0 exchanges"
+  "02:52:35 all90      943.36 -> 943.20 h, 284 s | 0.00 to 607.60 h: 943.36 -> 943.36 h, free 519.60, program 518.34, 0 of 0 exchanges",
+  "02:58:08 all99      1671.02 -> 1666.82 h, 332 s | 310.36 to 841.20 h: 1670.77 -> 1670.77 h, free 472.01, program 461.74, 0 of 7 exchanges",
+  "03:00:40 item_Shield_Of_Magic_Power 3108.55 -> 3107.41 h, 152 s | 441.99 to 1072.20 h: 3107.41 -> 3107.41 h, free 598.84, program 599.13, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:53:51 all90      946.939 -> 943.197 h 929 blocks 80 | trim 2.74/36 later 0.50/151 forgo 0.42/82 stretch 0.07/75 looks 0.01/76 hoist 0.00/76 kitchen 0.00/38 invest 0.00/137 unload 0.00/123 guards 0.00/17 coins 0.00/0",
-  "02:54:57 pray90     174.225 -> 174.199 h 196 blocks 10 | invest 0.02/52 trim 0.00/2 stretch 0.00/35 unload 0.00/12 kitchen 0.00/2 hoist 0.00/15 forgo 0.00/13 guards 0.00/0 looks 0.00/5 coins 0.00/1 later 0.00/1",
-  "02:56:23 slay99     442.373 -> 442.277 h 215 blocks 14 | unload 0.07/21 forgo 0.03/13 kitchen 0.00/22 later 0.00/5 trim 0.00/2 looks 0.00/10 invest 0.00/25 guards 0.00/0 hoist 0.00/18 coins 0.00/0 stretch 0.00/16"
+  "03:01:07 dung_Spider_Forest 2.515 -> 2.513 h 52 blocks 567 item_Deadeye_Amulet@0.3 2.6",
+  "03:01:31 dung_Frozen_Cove 3.682 -> 3.682 h 67 blocks 210",
+  "03:02:03 dung_Deep_Sea_Ship 4.237 -> 4.237 h 47 blocks 253"
  ]
 }
