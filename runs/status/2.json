@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:21",
+ "time": "2026-12-24T08:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.5,
- "free": 6.9,
+ "load": 5,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "08:04:26 fire99     133.59 -> 133.59 h, 19 s | 20.47 to 80.47 h: 133.59 -> 133.59 h, free 94.59, program 94.59, 0 of 0 exchanges",
   "08:07:25 all90      921.82 -> 921.79 h, 179 s | 369.03 to 505.51 h: 921.82 -> 921.82 h, free 128.84, program 132.10, 0 of 0 exchanges",
   "08:10:56 all99      1630.32 -> 1630.32 h, 210 s | 553.59 to 879.33 h: 1630.32 -> 1630.32 h, free 292.69, program 292.05, 0 of 0 exchanges",
   "08:12:38 herb99m    1798.43 -> 1798.43 h, 102 s | 1135.98 to 1371.63 h: 1798.43 -> 1798.43 h, free 159.14, program 144.46, 0 of 7 exchanges",
   "08:14:30 all99      1630.32 -> 1630.32 h, 111 s | 209.88 to 446.52 h: 1630.32 -> 1630.32 h, free 234.12, program 233.84, 0 of 0 exchanges",
-  "08:21:03 all90      921.79 -> 921.79 h, 392 s | 20.06 to 478.43 h: 921.79 -> 921.79 h, free 391.59, program 389.56, 0 of 7 exchanges"
+  "08:21:03 all90      921.79 -> 921.79 h, 392 s | 20.06 to 478.43 h: 921.79 -> 921.79 h, free 391.59, program 389.56, 0 of 7 exchanges",
+  "08:23:40 item_Cursed_Hands 1187.14 -> 1187.14 h, 157 s | 30.85 to 274.33 h: 1187.14 -> 1187.14 h, free 151.21, program 147.43, 0 of 7 exchanges"
  ],
  "plans": [
-  "08:16:05 smith99    168.936 -> 168.010 h 132 blocks 756 slay99@2.9 168.3 | stretch 0.27/44 later 0.05/20 forgo 0.00/7 invest 0.00/31 unload 0.00/0 hoist 0.00/25 kitchen 0.00/0 omit 0.00/12 guards 0.00/0 coins 0.00/0 look",
-  "08:18:21 fire99     133.587 -> 133.408 h 119 blocks 1373 | stretch 0.18/77 omit 0.00/6 invest 0.00/44 later 0.00/4 coins 0.00/0 forgo 0.00/2 hoist 0.00/3 guards 0.00/0 looks 0.00/0 kitchen 0.00/0 unload 0.00/0 trim 0.00/",
-  "08:19:27 cook99     182.454 -> 182.454 h 117 blocks 2025 | looks 0.00/0 hoist 0.00/10 forgo 0.00/2 stretch 0.00/104 unload 0.00/0 guards 0.00/0 later 0.00/1 trim 0.00/0 coins 0.00/0 invest 0.00/15 kitchen 0.00/1 omit 0.0"
+  "08:22:10 fletch99   178.029 -> 178.023 h 111 blocks 2197 fish60@0.5 178.5 | stretch 0.01/74 omit 0.00/12 unload 0.00/0 forgo 0.00/1 hoist 0.00/1 invest 0.00/46 looks 0.00/0 later 0.00/4 kitchen 0.00/0 guards 0.00/2 trim ",
+  "08:23:52 all99      1630.318 -> 1629.429 h 1204 blocks 162 | stretch 0.70/195 invest 0.16/251 trim 0.02/35 kitchen 0.00/58 guards 0.00/67 unload 0.00/53 hoist 0.00/153",
+  "08:24:55 craft99    105.532 -> 105.532 h 110 blocks 938 | hoist 0.00/4 unload 0.00/0 omit 0.00/17 guards 0.00/0 looks 0.00/1 stretch 0.00/56 coins 0.00/0 forgo 0.00/1 later 0.00/0 kitchen 0.00/0 invest 0.00/56 trim 0.00/"
  ]
 }
