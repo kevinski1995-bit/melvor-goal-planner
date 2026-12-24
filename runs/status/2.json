@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:16",
+ "time": "2026-12-24T02:21",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 6,
+ "load": 7,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "01:54:35 dung_Water_God_Dungeon 166.89 -> 166.89 h, 88 s | 18.13 to 78.13 h: 166.89 -> 166.89 h, free 51.53, program 50.95, 0 of 7 exchanges",
-  "02:06:59 all99m_over 6104.32 -> 6092.17 h, 743 s | 4236.65 to 5523.89 h: 6104.31 -> 6100.51 h, free 1130.12, program 1065.95, 2 of 4 exchanges",
-  "02:09:28 all70      270.20 -> 270.20 h, 148 s | 57.02 to 126.73 h: 270.20 -> 270.20 h, free 63.79, program 62.64, 0 of 7 exchanges",
   "02:09:30 fish99m_over 434.23 -> 434.23 h, 1 s | stored under other rules",
   "02:11:18 all99      1684.35 -> 1683.10 h, 108 s | 226.99 to 563.74 h: 1684.35 -> 1684.35 h, free 314.46, program 314.23, 0 of 0 exchanges",
-  "02:12:14 craft99m   936.73 -> 936.73 h, 51 s | 388.97 to 619.89 h: 936.73 -> 936.73 h, free 536.76, program 493.08, 0 of 7 exchanges"
+  "02:12:14 craft99m   936.73 -> 936.73 h, 51 s | 388.97 to 619.89 h: 936.73 -> 936.73 h, free 536.76, program 493.08, 0 of 7 exchanges",
+  "02:16:27 all99      1683.10 -> 1682.93 h, 252 s | 23.96 to 523.33 h: 1683.10 -> 1683.10 h, free 449.38, program 447.97, 0 of 7 exchanges",
+  "02:18:26 all60      142.37 -> 142.37 h, 118 s | 29.91 to 89.91 h: 142.37 -> 142.37 h, free 47.28, program 46.99, 0 of 7 exchanges",
+  "02:20:21 dung_StrongholdOfTheGods 991.87 -> 990.96 h, 114 s | 296.88 to 526.41 h: 990.96 -> 990.96 h, free 186.08, program 185.99, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:13:04 smith70    21.907 -> 21.374 h 45 blocks 735",
-  "02:13:22 smith80    55.229 -> 55.229 h 38 blocks 1217 mine70@6.8 57.9",
-  "02:15:55 smith90    114.264 -> 114.256 h 80 blocks 1529 near 123.0 | invest 0.01/77 trim 0.00/0 later 0.00/1 forgo 0.00/3 coins 0.00/0 unload 0.00/0 looks 0.00/0 hoist 0.00/7 anneal 0.00/45 guards 0.00/1 kitchen 0.00/0"
+  "02:16:20 cook10     0.541 -> 0.541 h 6 blocks 1767",
+  "02:17:02 cook20     1.275 -> 1.275 h 8 blocks 3115 agi80@0.1 1.3",
+  "02:17:28 cook30     2.351 -> 2.351 h 16 blocks 862"
  ]
 }
