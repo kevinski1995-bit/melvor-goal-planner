@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:21",
+ "time": "2026-12-24T09:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 4.9,
+ "load": 4.7,
+ "free": 6.4,
  "lp": true,
  "trade": [
-  "09:08:08 all90      921.35 -> 921.35 h, 46 s | 88.86 to 204.49 h: 921.35 -> 921.35 h, free 117.93, program 119.34, 0 of 0 exchanges",
-  "09:11:16 all99      1630.39 -> 1630.39 h, 187 s | 482.15 to 820.31 h: 1630.39 -> 1630.39 h, free 284.98, program 284.52, 0 of 0 exchanges",
   "09:12:06 fletch90   95.04 -> 95.04 h, 49 s | 0.00 to 60.00 h: 95.04 -> 95.04 h, free 61.82, program 60.88, 0 of 7 exchanges",
   "09:13:55 all99      1630.39 -> 1630.39 h, 108 s | 25.77 to 469.43 h: 1630.39 -> 1630.39 h, free 436.15, program 435.57, 0 of 0 exchanges",
   "09:16:03 all90      921.35 -> 921.35 h, 128 s | 229.14 to 353.35 h: 921.35 -> 921.35 h, free 87.06, program 86.81, 0 of 0 exchanges",
-  "09:16:37 item_Ancient_Platebody_T_G 166.08 -> 166.08 h, 33 s | 97.95 to 157.95 h: 166.08 -> 166.08 h, free 40.08, program 40.08, 0 of 0 exchanges"
+  "09:16:37 item_Ancient_Platebody_T_G 166.08 -> 166.08 h, 33 s | 97.95 to 157.95 h: 166.08 -> 166.08 h, free 40.08, program 40.08, 0 of 0 exchanges",
+  "09:23:03 all80      551.48 -> 551.48 h, 385 s | 113.02 to 475.78 h: 551.48 -> 551.48 h, free 239.22, program 237.56, 0 of 7 exchanges",
+  "09:25:06 all99      1629.41 -> 1629.41 h, 122 s | 436.26 to 647.17 h: 1629.41 -> 1629.41 h, free 184.05, program 183.92, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:14:09 item_Relentless_Fury_Gloves 1984.051 -> 1983.822 h 675 blocks 4 | later 0.22/15 guards 0.00/33 invest 0.00/17 omit 0.00/16 hoist 0.00/45 coins 0.00/14",
-  "09:16:05 item_Relentless_Fury_Ring 1560.839 -> 1555.483 h 609 blocks 3 | trim 0.17/7 later 0.09/16 looks 0.02/15 guards 0.00/9 omit 0.00/23 coins 0.00/0 forgo 0.00/18 invest 0.00/17 unload 0.00/17 stretch 0.00/27",
-  "09:19:47 item_Poison_Virulence_Gloves 1433.366 -> 1397.358 h 616 blocks 3 behind item_Desecrated_Bones 1525.2 | stretch 22.84/18 trim 12.19/16 looks 0.86/18 later 0.00/17 coins 0.00/7 kitchen 0.00/6 omit 0.00/17 forgo 0."
+  "09:23:24 all99m     6364.993 -> 6361.624 h 2678 blocks 15 | ladder 1.46/77 trim 0.92/75 stretch 0.58/83 rungs 0.39/78 spread 0.22/80 omit 0.00/75 hoist 0.00/75 shift 0.00/88 looks 0.00/89 forgo 0.00/67 guards 0.00/33",
+  "09:23:58 item_Spiked_Shell_Gloves 1536.415 -> 1523.547 h 616 blocks 35 | invest 12.15/15 stretch 0.72/19 omit 0.00/16 guards 0.00/5 hoist 0.00/37 forgo 0.00/15 kitchen 0.00/4 later 0.00/14 looks 0.00/11",
+  "09:26:05 item_Gods_Enhancement_3_Augmented 830.409 -> 828.354 h 357 blocks 0 | trim 0.99/5 looks 0.00/15 omit 0.00/17 guards 0.00/0 stretch 0.00/19 forgo 0.00/15 later 0.00/2 hoist 0.00/25 unload 0.00/20 coins 0.00/0 kit"
  ]
 }
