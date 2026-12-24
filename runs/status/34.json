@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:43",
+ "time": "2026-12-24T05:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 4.7,
+ "load": 4.6,
+ "free": 7.7,
  "lp": true,
  "trade": [
-  "05:25:03 all99      1643.98 -> 1643.90 h, 369 s | 0.00 to 960.83 h: 1643.98 -> 1643.98 h, free 856.27, program 844.29, 0 of 7 exchanges",
-  "05:25:22 agi99m     924.29 -> 924.29 h, 18 s | 382.99 to 584.73 h: 924.29 -> 924.29 h, free 6.58, program 6.57, 0 of 0 exchanges",
   "05:28:59 all90      925.09 -> 925.05 h, 216 s | exchange of 0.5 h: program 112.54 -> 112.43 h; plan 969.44 h, 44.38 h; 13 s FAIL 1 TypeError: U[k] is not iterable",
   "05:34:25 all99      1643.87 -> 1643.78 h, 326 s | 189.11 to 709.25 h: 1643.87 -> 1643.87 h, free 506.49, program 500.66, 0 of 7 exchanges",
   "05:36:05 item_Gods_Enhancement_3_Augmented 872.64 -> 871.44 h, 99 s | 84.17 to 320.16 h: 871.66 -> 871.44 h, free 87.18, program 86.04, 1 of 10 exchanges",
-  "05:41:25 all99      1643.74 -> 1643.11 h, 320 s | 213.69 to 706.72 h: 1643.74 -> 1643.74 h, free 490.64, program 485.21, 0 of 7 exchanges"
+  "05:41:25 all99      1643.74 -> 1643.11 h, 320 s | 213.69 to 706.72 h: 1643.74 -> 1643.74 h, free 490.64, program 485.21, 0 of 7 exchanges",
+  "05:47:37 all90      925.03 -> 925.03 h, 372 s | 0.00 to 619.64 h: 925.03 -> 925.03 h, free 506.57, program 504.73, 0 of 7 exchanges",
+  "05:48:22 thiev90    108.16 -> 108.16 h, 44 s | 0.00 to 60.00 h: 108.16 -> 108.16 h, free 103.85, program 100.81, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:40:04 astro99m_over 502.555 -> 502.540 h 88 blocks 734 | anneal 0.02/28 invest 0.00/16 later 0.00/0 kitchen 0.00/0 rungs 0.00/45 rotate 0.00/0 shift 0.00/30 ladder 0.00/15 omit 0.00/0 hoist 0.00/0 guards 0.00/0 coins ",
-  "05:41:02 all99      1643.902 -> 1643.115 h 1207 blocks 427 | stretch 0.64/464 coins 0.08/77 trim 0.07/12 hoist 0.00/78 looks 0.00/153 guards 0.00/28",
-  "05:42:30 summ99m_over 1579.219 -> 1551.792 h 498 blocks 20 | trim 12.20/12 forgo 7.43/8 invest 3.42/15 coins 1.46/10 later 1.16/16 hoist 0.99/16 stretch 0.45/16 shift 0.31/15 unload 0.01/11 spread 0.00/0 rungs 0.00/0 kit"
+  "05:45:56 thiev99m_over 502.635 -> 502.492 h 271 blocks 173 | stretch 0.06/20 ladder 0.04/15 invest 0.02/15 later 0.01/13 shift 0.01/16 forgo 0.00/1 looks 0.00/2 rotate 0.00/15 spread 0.00/0 coins 0.00/0 rungs 0.00/15 omi",
+  "05:47:49 all70      269.333 -> 269.325 h 484 blocks 261 | stretch 0.01/161 omit 0.00/105 later 0.00/17 unload 0.00/106 looks 0.00/150 forgo 0.00/16 trim 0.00/12 guards 0.00/2 kitchen 0.00/9 invest 0.00/153 hoist 0.00/37 ",
+  "05:48:15 wc99m_over 273.543 -> 273.466 h 121 blocks 2819 | stretch 0.07/53 hoist 0.01/3 spread 0.00/30 ladder 0.00/15 unload 0.00/0 guards 0.00/1 omit 0.00/2 coins 0.00/0 forgo 0.00/1 rotate 0.00/0 later 0.00/3 shift 0.0"
  ]
 }
