@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:41",
+ "time": "2026-12-24T03:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 7.2,
+ "load": 4.8,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "03:23:54 all99m_over 6057.97 -> 6057.97 h, 392 s | exchange of 24.0 h: program 2449.52 -> 2369.37 h; plan 6172.98 h, 115.01 h; 28 s",
-  "03:30:17 item_Slayer_Wizard_Robes_Master 1718.54 -> 1718.09 h, 382 s | 122.83 to 935.40 h: 1718.39 -> 1718.09 h, free 247.25, program 246.50, 1 of 10 exchanges",
   "03:36:41 all90      938.84 -> 938.84 h, 383 s | 173.75 to 659.89 h: 938.84 -> 938.84 h, free 307.90, program 306.98, 0 of 0 exchanges",
   "03:39:08 all80      553.68 -> 553.68 h, 132 s | 95.87 to 222.94 h: 553.68 -> 553.68 h, free 102.06, program 101.58, 0 of 7 exchanges",
   "03:39:12 att90      113.19 -> 113.19 h, 3 s | 29.44 to 89.44 h: 113.19 -> 113.19 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "03:40:59 all99m_over 6041.11 -> 6041.11 h, 106 s | 0.00 to 1424.65 h: 6041.11 -> 6041.11 h, free 1348.47, program 1854.61, 0 of 0 exchanges"
+  "03:40:59 all99m_over 6041.11 -> 6041.11 h, 106 s | 0.00 to 1424.65 h: 6041.11 -> 6041.11 h, free 1348.47, program 1854.61, 0 of 0 exchanges",
+  "03:44:09 all70      269.39 -> 269.38 h, 190 s | 8.44 to 70.14 h: 269.39 -> 269.39 h, free 53.45, program 52.53, 0 of 7 exchanges",
+  "03:44:16 def99      217.69 -> 217.69 h, 6 s | 28.13 to 97.48 h: 217.69 -> 217.69 h, free 0.66, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:40:57 hp20       1.363 -> 1.363 h 15 blocks 622",
-  "03:41:08 def90      133.325 -> 129.902 h 146 blocks 100 def99 133.3 | coins 2.13/6 trim 0.46/1 stretch 0.42/37 forgo 0.42/11 omit 0.00/15 guards 0.00/0 later 0.00/0 looks 0.00/4 invest 0.00/15 hoist 0.00/32 kitchen 0.00/",
-  "03:41:37 hp30       3.525 -> 3.525 h 28 blocks 636 near 3.9"
+  "03:42:57 hp50       14.687 -> 14.670 h 55 blocks 89",
+  "03:43:44 hp60       27.677 -> 27.668 h 78 blocks 163 near 31.7",
+  "03:44:35 hp70       55.264 -> 55.067 h 137 blocks 95"
  ]
 }
