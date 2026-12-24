@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:06",
+ "time": "2026-12-24T07:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 5.7,
+ "load": 5.2,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "06:47:11 fire99m_over 785.08 -> 785.08 h, 42 s | 196.82 to 347.83 h: 785.08 -> 785.08 h, free 166.07, program 165.49, 0 of 7 exchanges",
   "06:50:08 all99      1641.13 -> 1641.12 h, 177 s | 356.35 to 561.63 h: 1641.13 -> 1641.13 h, free 178.39, program 178.16, 0 of 0 exchanges",
   "06:57:14 all90      924.20 -> 923.52 h, 425 s | 51.11 to 467.40 h: 924.20 -> 924.20 h, free 360.12, program 355.89, 0 of 7 exchanges",
   "06:57:48 hp80       106.67 -> 106.67 h, 33 s | 0.00 to 60.00 h: 106.67 -> 106.67 h, free 10.04, program 350.42, 0 of 0 exchanges",
   "06:59:58 all80      551.71 -> 551.71 h, 130 s | 114.32 to 257.61 h: 551.71 -> 551.71 h, free 123.78, program 123.24, 0 of 7 exchanges",
-  "07:05:53 all99      1640.39 -> 1640.39 h, 354 s | 510.36 to 1016.11 h: 1640.39 -> 1640.39 h, free 434.00, program 422.88, 0 of 7 exchanges"
+  "07:05:53 all99      1640.39 -> 1640.39 h, 354 s | 510.36 to 1016.11 h: 1640.39 -> 1640.39 h, free 434.00, program 422.88, 0 of 7 exchanges",
+  "07:08:37 item_Desecrated_Bones 1295.73 -> 1295.46 h, 164 s | exchange of 0.5 h: program 145.35 -> 145.08 h; plan 1295.46 h, -0.28 h; 9 s FAIL 1 TypeError: U[k] is not iterable"
  ],
  "plans": [
-  "07:02:49 all40      46.933 -> 46.933 h 200 blocks 495",
-  "07:04:42 all20      12.185 -> 12.183 h 160 blocks 862",
-  "07:06:07 all30      22.899 -> 22.874 h 173 blocks 275"
+  "07:06:07 all30      22.899 -> 22.874 h 173 blocks 275",
+  "07:07:50 all40      46.933 -> 46.933 h 200 blocks 363",
+  "07:08:22 all99m_over 5993.566 -> 5991.761 h 3050 blocks 8 | invest 1.10/89 later 1.00/77 forgo 0.50/75 unload 0.12/63 ladder 0.05/75 stretch 0.02/86 coins 0.00/75 trim 0.00/76 spread 0.00/75 kitchen 0.00/76 omit 0.00/43"
  ]
 }
