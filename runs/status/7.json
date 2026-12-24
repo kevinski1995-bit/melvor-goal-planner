@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:12",
+ "time": "2026-12-24T05:17",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 4.5,
+ "load": 5.5,
+ "free": 7.6,
  "lp": true,
  "trade": [
-  "04:46:41 all80      552.69 -> 552.69 h, 189 s | 30.65 to 279.62 h: 552.69 -> 552.69 h, free 221.77, program 220.51, 0 of 7 exchanges",
-  "04:54:08 all99      1646.03 -> 1645.77 h, 447 s | 543.11 to 955.78 h: 1646.03 -> 1646.03 h, free 343.36, program 337.91, 0 of 7 exchanges",
   "04:57:10 item_Relentless_Fury_Gloves 1848.98 -> 1848.98 h, 181 s | program 20.97 h 312774 columns FAIL 1 TypeError: U[k] is not iterable",
   "04:58:19 all90      927.72 -> 927.56 h, 68 s | 96.18 to 301.90 h: 927.70 -> 927.70 h, free 146.73, program 147.74, 0 of 0 exchanges",
   "05:04:27 all99      1645.64 -> 1645.37 h, 367 s | 431.97 to 755.37 h: 1645.64 -> 1645.64 h, free 272.09, program 269.25, 0 of 7 exchanges",
-  "05:08:31 item_Spiked_Shell_Ring 1792.47 -> 1792.04 h, 243 s | 361.08 to 681.64 h: 1792.47 -> 1792.04 h, free 56.55, program 55.86, 5 of 14 exchanges"
+  "05:08:31 item_Spiked_Shell_Ring 1792.47 -> 1792.04 h, 243 s | 361.08 to 681.64 h: 1792.47 -> 1792.04 h, free 56.55, program 55.86, 5 of 14 exchanges",
+  "05:16:07 all99      1644.39 -> 1644.39 h, 455 s | 0.00 to 903.78 h: 1644.39 -> 1644.39 h, free 821.93, program 819.13, 0 of 7 exchanges",
+  "05:17:28 all90      926.21 -> 926.21 h, 81 s | 3.66 to 192.20 h: 926.21 -> 926.21 h, free 206.59, program 206.26, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:03:21 thiev99m   554.433 -> 554.286 h 283 blocks 77 fish70@7.5 558.4 | invest 0.13/15 stretch 0.01/19 rotate 0.00/16 rungs 0.00/16 later 0.00/15 looks 0.00/16 guards 0.00/4 forgo 0.00/3 unload 0.00/11 kitchen 0.00/1 s",
-  "05:05:04 wc99m      283.136 -> 283.115 h 107 blocks 1259 | stretch 0.02/42 spread 0.01/20 ladder 0.00/15 guards 0.00/1 hoist 0.00/6 rotate 0.00/0 rungs 0.00/15 forgo 0.00/0 trim 0.00/0 later 0.00/2 shift 0.00/15 kitchen ",
-  "05:10:33 all90      927.717 -> 926.212 h 915 blocks 126 | invest 1.10/164 trim 0.21/16 stretch 0.09/151 forgo 0.09/54 unload 0.01/60 looks 0.00/76 coins 0.00/0 guards 0.00/26 omit 0.00/75 hoist 0.00/70 later 0.00/76 kitc"
+  "05:10:33 all90      927.717 -> 926.212 h 915 blocks 126 | invest 1.10/164 trim 0.21/16 stretch 0.09/151 forgo 0.09/54 unload 0.01/60 looks 0.00/76 coins 0.00/0 guards 0.00/26 omit 0.00/75 hoist 0.00/70 later 0.00/76 kitc",
+  "05:13:11 mine99m_over 456.816 -> 456.776 h 195 blocks 926 def50@0.0 456.8 | ladder 0.04/15 unload 0.00/0 shift 0.00/18 coins 0.00/0 guards 0.00/0 looks 0.00/0 stretch 0.00/17 spread 0.00/0 omit 0.00/2 kitchen 0.00/0 inve",
+  "05:16:12 smith99m_over 786.814 -> 786.120 h 627 blocks 219 | ladder 0.48/16 forgo 0.19/8 spread 0.01/15 later 0.01/9 shift 0.00/16 guards 0.00/2 rotate 0.00/0 invest 0.00/44 coins 0.00/0 unload 0.00/11 rungs 0.00/15 kitc"
  ]
 }
