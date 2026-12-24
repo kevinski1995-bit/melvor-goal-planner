@@ -1,1 +1,1 @@
-{"bounds": 0, "check": {"tag": "bench9", "parts": 120, "machines": [0, 1, 11], "cmds": [["--max-old-space-size=2400","js/lab/bench.js","$p/$n","sm6,sr6","1","30","rand120"],["--max-old-space-size=2400","js/lab/bench.js","$p/$n","sm6,sr6","1,2","60"]]}}
+{"bounds": 0, "check": {"tag": "pol1", "parts": 240, "machines": [0, 1, 11], "cmds": [["--max-old-space-size=2400", "js/polish.js", "$p/$n", "40"], ["--max-old-space-size=2400", "js/lab/bench.js", "$p/$n", "sm6", "1,2,3", "60"]]}}
