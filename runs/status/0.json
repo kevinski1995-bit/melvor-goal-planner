@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T00:59",
+ "time": "2026-12-24T01:04",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 7.9,
+ "load": 5.2,
+ "free": 4.8,
  "lp": true,
  "trade": [
   "00:42:23 all99m_over 6012.69 -> 6012.69 h, 491 s | 393.97 to 2021.44 h: 6012.69 -> 6012.69 h, free 1316.38, program 1273.00, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "00:58:31 agi90      125.51 -> 125.51 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:57:09 fletch30   - -> 1.417 h 16 blocks 2744 adopt 1.4",
   "00:57:56 craft20    - -> 0.418 h 7 blocks 10007 adopt 0.4 all70@0.1 0.4",
-  "00:58:23 gp100k     - -> 1.894 h 10 blocks 1271 adopt 1.9"
+  "00:58:23 gp100k     - -> 1.894 h 10 blocks 1271 adopt 1.9",
+  "00:59:07 att10      - -> 0.255 h 11 blocks 7588 adopt 0.3 near 0.3"
  ]
 }
