@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:50",
+ "time": "2026-12-24T04:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.8,
+ "load": 5,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "04:28:46 cook99m_over 713.25 -> 713.25 h, 35 s | 50.24 to 203.55 h: 713.25 -> 713.25 h, free 164.76, program 164.45, 0 of 0 exchanges",
-  "04:29:57 all80      552.77 -> 552.69 h, 70 s | 146.87 to 306.44 h: 552.77 -> 552.77 h, free 144.02, program 160.01, 0 of 0 exchanges",
   "04:37:16 all80      552.69 -> 552.69 h, 102 s | 115.32 to 207.16 h: 552.69 -> 552.69 h, free 86.50, program 86.10, 0 of 7 exchanges",
   "04:39:05 all99      1647.04 -> 1647.04 h, 109 s | 241.40 to 617.09 h: 1647.04 -> 1647.04 h, free 359.92, program 359.05, 0 of 0 exchanges",
   "04:41:14 summ99m_over 1592.82 -> 1591.47 h, 128 s | 752.02 to 1198.66 h: 1592.72 -> 1591.47 h, free 806.56, program 659.28, 1 of 10 exchanges",
-  "04:47:36 all90      928.83 -> 928.83 h, 382 s | 93.57 to 694.07 h: 928.83 -> 928.83 h, free 415.71, program 414.23, 0 of 7 exchanges"
+  "04:47:36 all90      928.83 -> 928.83 h, 382 s | 93.57 to 694.07 h: 928.83 -> 928.83 h, free 415.71, program 414.23, 0 of 7 exchanges",
+  "04:51:32 all99      1645.95 -> 1645.73 h, 235 s | 260.09 to 594.28 h: 1645.95 -> 1645.95 h, free 229.00, program 228.18, 0 of 7 exchanges",
+  "04:52:26 agi99m     924.34 -> 924.34 h, 53 s | 221.41 to 514.20 h: 924.34 -> 924.34 h, free 27.16, program 26.58, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:44:48 pray80     104.255 -> 104.178 h 169 blocks 81 pray90 112.9 | looks 0.03/2 trim 0.02/1 stretch 0.02/38 kitchen 0.01/1 hoist 0.00/10 later 0.00/0 invest 0.00/39 forgo 0.00/6 unload 0.00/24 omit 0.00/16 guards 0.00",
-  "04:47:50 slay90     236.517 -> 236.517 h 166 blocks 288 | forgo 0.00/12 later 0.00/5 invest 0.00/30 omit 0.00/15 unload 0.00/11 trim 0.00/2 guards 0.00/0 kitchen 0.00/2 coins 0.00/24 stretch 0.00/19 looks 0.00/0 hoist 0.",
-  "04:50:07 pray90     166.501 -> 162.503 h 190 blocks 9 | forgo 2.60/19 later 0.79/1 coins 0.23/2 invest 0.19/30 omit 0.17/16 stretch 0.01/22 trim 0.01/2 hoist 0.00/16 unload 0.00/11 looks 0.00/15 guards 0.00/0 kitchen 0.0"
+  "04:54:11 all99      1647.036 -> 1645.730 h 1184 blocks 105 | stretch 1.09/97 trim 0.22/17 hoist 0.00/80 kitchen 0.00/60 coins 0.00/69 later 0.00/75 omit 0.00/75 unload 0.00/58 invest 0.00/167 looks 0.00/78 guards 0.00/25",
+  "04:54:29 dung_Chicken_Coop 0.446 -> 0.446 h 22 blocks 1042",
+  "04:54:54 dung_Undead_Graveyard 0.947 -> 0.943 h 31 blocks 449"
  ]
 }
