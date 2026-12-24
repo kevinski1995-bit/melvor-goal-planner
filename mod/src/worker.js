@@ -363,7 +363,7 @@ async function plan(m) {
       if (!best || !left.length && best.T > 0 && !whole) take(sure(P, m.goals, 90)); if (!best) await split(); if (me !== run) return; if (best && sent < Infinity) post('better')
     }
     /* a goal that is fought for: how the character fights is settled by the ground it starts from, and the search hardly ever gets from one style to another. So the beginnings of several plans are compared, each cut to the length that suits the goal */
-    if (!old && best && best.T > 36000 && !(m.goals.length > 1) && fought(best) > 0.2 * best.T) {
+    if (!old && best && best.T > 36000 && best.genes.length < 500 && !(m.goals.length > 1) && fought(best) > 0.2 * best.T) {
       if (sent === Infinity) post('first'); const end = Date.now() + 45000
       for (const k of ['dung_StrongholdOfMagic', 'range70', 'att70', 'range99', 'dung_Volcanic_Cave']) {
         if (Date.now() > end) break; if (!seeds[k]) continue; await pause(); if (me !== run) return
@@ -372,7 +372,7 @@ async function plan(m) {
       } if (sent < Infinity) post('better')
     }
     /* one thing that takes a big part of the whole time, done by a skill that was never trained (a thousand hours of sardines for a hard fight): the shipped plan for that skill goes in front */
-    if (!old && best && best.T > 36000) {
+    if (!old && best && best.T > 36000 && best.genes.length < 500) {
       if (sent === Infinity) post('first'); const end = Date.now() + 40000, seen = new Set()
       for (let n = 0; n < 6 && Date.now() < end; n++) {
         const h = new Map(); best.genes.forEach((g, k) => { if (g.k !== 'do' || g.a === 'AGI' || /^(combat|dungeon):/.test(g.a)) return; const s = P.act(g.a).skill, x = h.get(s) || [0, 100]; x[0] += best.snap[k + 1][0] - best.snap[k][0]; x[1] = Math.min(x[1], P.levels(best.snap[k][1])[s]); h.set(s, x) })
