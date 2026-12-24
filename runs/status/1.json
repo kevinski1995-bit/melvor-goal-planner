@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:21",
+ "time": "2026-12-24T10:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6.5,
+ "load": 4.8,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "10:03:50 all90      920.60 -> 920.31 h, 168 s | 290.91 to 548.30 h: 920.60 -> 920.60 h, free 224.07, program 224.31, 0 of 0 exchanges",
   "10:11:18 all99      1625.05 -> 1622.62 h, 447 s | 0.00 to 798.34 h: 1625.05 -> 1625.05 h, free 720.57, program 718.38, 0 of 5 exchanges",
   "10:11:27 item_Deadeye_Amulet 479.59 -> 479.10 h, 9 s | 281.51 to 347.71 h: 479.10 -> 479.10 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "10:14:05 all99      1622.62 -> 1622.62 h, 157 s | 221.86 to 587.62 h: 1622.62 -> 1622.62 h, free 320.61, program 320.37, 0 of 0 exchanges",
   "10:18:01 all90      919.96 -> 919.92 h, 235 s | 790.17 to 919.49 h: 919.96 -> 919.96 h, free 45.08, program 45.08, 0 of 0 exchanges",
-  "10:21:30 item_Poison_Virulence_Gloves 1391.40 -> 1391.40 h, 208 s | 160.78 to 475.87 h: 1391.40 -> 1391.40 h, free 209.74, program 208.17, 0 of 7 exchanges"
+  "10:21:30 item_Poison_Virulence_Gloves 1391.40 -> 1391.40 h, 208 s | 160.78 to 475.87 h: 1391.40 -> 1391.40 h, free 209.74, program 208.17, 0 of 7 exchanges",
+  "10:23:37 all80      551.46 -> 551.46 h, 127 s | 117.63 to 200.37 h: 551.46 -> 551.46 h, free 79.62, program 79.08, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:15:13 all90      920.596 -> 919.956 h 906 blocks 169 | trim 0.29/13 invest 0.25/144 stretch 0.07/159 forgo 0.02/19 later 0.00/133 looks 0.00/75 coins 0.00/0 hoist 0.00/57 unload 0.00/58 kitchen 0.00/53 omit 0.00/75 gu",
-  "10:18:11 item_Guardian_Amulet 676.517 -> 676.517 h 565 blocks 0 | invest 0.00/17 omit 0.00/17 hoist 0.00/97 kitchen 0.00/11",
-  "10:19:01 item_Dragon_Enhancement_Superior 763.367 -> 759.291 h 317 blocks 9 | omit 4.06/26 stretch 0.02/16 trim 0.00/2 forgo 0.00/14 guards 0.00/0 kitchen 0.00/0 invest 0.00/15 coins 0.00/0 unload 0.00/18 hoist 0.00/27 l"
+  "10:22:27 item_Gods_Enhancement_Superior 1273.193 -> 1273.184 h 626 blocks 2 | trim 0.01/15 stretch 0.00/18 guards 0.00/11 later 0.00/18 coins 0.00/0 kitchen 0.00/11 forgo 0.00/18 invest 0.00/19 hoist 0.00/50",
+  "10:25:11 all99m_over 5948.774 -> 5948.297 h 3049 blocks 0 | ladder 4.28/75 rungs 0.34/77 unload 0.09/62 invest 0.00/111 shift 0.00/99 looks 0.00/83 kitchen 0.00/82 spread 0.00/76 trim 0.00/92 omit 0.00/53",
+  "10:25:48 item_Burning_Madness_Gloves 1805.590 -> 1805.582 h 690 blocks 7 | later 0.01/16 forgo 0.00/15 stretch 0.00/18 guards 0.00/15 unload 0.00/13 looks 0.00/20 omit 0.00/15 hoist 0.00/39"
  ]
 }
