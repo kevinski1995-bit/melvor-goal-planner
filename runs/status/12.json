@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:28",
+ "time": "2026-12-24T10:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.6,
+ "load": 5.3,
+ "free": 6.4,
  "lp": true,
  "trade": [
-  "10:06:39 all90      920.57 -> 920.31 h, 207 s | 318.06 to 593.59 h: 920.57 -> 920.57 h, free 238.75, program 239.45, 0 of 0 exchanges",
-  "10:09:14 herb99m    1768.10 -> 1768.10 h, 153 s | 437.73 to 920.30 h: 1768.10 -> 1768.10 h, free 482.70, program 446.57, 0 of 7 exchanges",
-  "10:11:14 all80      551.47 -> 551.47 h, 120 s | 0.00 to 129.63 h: 551.47 -> 551.47 h, free 120.10, program 119.23, 0 of 7 exchanges",
   "10:18:02 all99      1622.62 -> 1621.98 h, 407 s | 499.83 to 1006.43 h: 1622.62 -> 1622.62 h, free 434.76, program 420.16, 0 of 7 exchanges",
   "10:20:52 item_Slayer_Upgrade_Kit_Master 1128.54 -> 1124.67 h, 169 s | 59.85 to 338.43 h: 1128.54 -> 1128.54 h, free 64.97, program 63.61, 0 of 7 exchanges",
-  "10:23:23 all90      919.92 -> 919.92 h, 150 s | 34.53 to 184.98 h: 919.92 -> 919.92 h, free 176.27, program 175.38, 0 of 7 exchanges"
+  "10:23:23 all90      919.92 -> 919.92 h, 150 s | 34.53 to 184.98 h: 919.92 -> 919.92 h, free 176.27, program 175.38, 0 of 7 exchanges",
+  "10:31:09 all99      1621.80 -> 1621.59 h, 465 s | 0.00 to 1102.66 h: 1621.80 -> 1621.80 h, free 957.47, program 938.32, 0 of 6 exchanges",
+  "10:31:16 str99      193.89 -> 193.89 h, 7 s | 49.03 to 109.03 h: 193.89 -> 193.89 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "10:32:58 all99      1621.59 -> 1621.59 h, 102 s | 49.19 to 452.40 h: 1621.59 -> 1621.59 h, free 406.31, program 406.65, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:24:09 all99      1622.616 -> 1621.589 h 1075 blocks 79 | unload 0.66/279 later 0.21/225 stretch 0.09/79 trim 0.07/23 omit 0.00/150 guards 0.00/54",
-  "10:25:28 hp80       106.632 -> 106.566 h 175 blocks 120 all70@1.4 106.6 | stretch 0.07/49 invest 0.00/16 looks 0.00/11 kitchen 0.00/4 forgo 0.00/4 omit 0.00/16 guards 0.00/0 unload 0.00/25 hoist 0.00/15 later 0.00/0 trim",
-  "10:28:03 hp90       206.410 -> 206.105 h 184 blocks 148 near 241.0 | stretch 0.30/70 looks 0.01/2 guards 0.00/0 trim 0.00/0 coins 0.00/0 later 0.00/0 forgo 0.00/6 omit 0.00/15 hoist 0.00/9 unload 0.00/15 invest 0.00/15 k"
+  "10:28:28 range10    0.355 -> 0.355 h 10 blocks 1018",
+  "10:29:07 range20    0.998 -> 0.998 h 16 blocks 1650 smith10@0.0 1.0",
+  "10:29:32 range30    2.330 -> 2.330 h 17 blocks 629"
  ]
 }
