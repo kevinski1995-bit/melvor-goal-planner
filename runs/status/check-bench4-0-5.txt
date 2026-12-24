@@ -1,0 +1,12 @@
+0 2026-12-24T14:31:48 machine 11
+goal r5 Defence 40 | seeds 28
+goal r65 20000000 GP + Attack 60 | seeds 145
+r5 1 mod | 5:2.20 10:2.20 15:2.18 20:2.18 30:2.18 | 2 
+r5 1 al4 | 5:2.24 10:2.18 15:2.18 20:2.18 30:2.18 | 2 | anneal 20s 2.4, hoist 0s 0.0, cross 1s 0.0, relay 0s 0.0, forgo 0s 0.0, line 4s 0.0, tidy 0s 0.0
+r5 1 sl6 | 5:2.24 10:2.18 15:2.13 20:2.13 30:2.13 | 4 | anneal 13s 5.0, sooner 1s 0.0, relay 0s 0.0, cross 1s 0.0, adopt 3s 0.0, line 2s 0.0, heat 3s 0.0
+r5 1 slo6 | 5:2.24 10:2.24 15:2.18 20:2.18 30:2.18 | 4 | anneal 21s 2.6, line 1s 0.0, omit 0s 0.0, relay 0s 0.0, adopt 2s 0.0, tidy 0s 0.0, press 0s 0.0, hoist 0s 0.0
+r65 1 mod | 5:57.05 10:57.05 15:56.28 20:55.28 30:54.79 | 48 
+r65 1 al4 | 5:58.51 10:58.39 15:57.60 20:52.27 30:51.00 | 62 | anneal 16s 15.8, sooner 3s 0.4, relay 1s 0.0, omit 2s 0.0, line 1s 0.0, cross 1s 0.0
+r65 1 sl6 | 5:59.40 10:59.17 15:56.76 20:56.27 30:54.99 | 58 | anneal 17s 6.6, line 2s 0.0, relay 1s 0.0, cut 2s 1.1, cross 1s 0.0
+r65 1 slo6 | 5:52.95 10:52.38 15:51.87 20:51.28 30:50.90 | 38 | anneal 14s 1.7, line 2s 1.1, cross 1s 0.0, heat 3s 0.4, hoist 1s 0.4, tidy 1s 0.4
+done

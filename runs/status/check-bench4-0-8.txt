@@ -1,0 +1,12 @@
+0 2026-12-24T14:31:44 machine 11
+goal r8 mastery Leather_Cowl 40 | seeds 
+goal r68 20000000 GP + Fletching 40 + 1 Onion_Seed | seeds 139
+r8 1 mod | 5:0.34 10:0.34 15:0.34 20:0.34 30:0.34 | 6 
+r8 1 al4 | 5:0.35 10:0.34 15:0.34 20:0.34 30:0.34 | 5 | anneal 24s 1.0, tidy 0s 0.0, line 1s 0.0, omit 0s 0.0, cross 1s 0.0
+r8 1 sl6 | 5:0.34 10:0.34 15:0.34 20:0.34 30:0.34 | 3 | line 1s 0.0, anneal 21s 0.0, sooner 1s 0.0, cut 0s 0.0, tidy 0s 0.0
+r8 1 slo6 | 5:0.34 10:0.34 15:0.34 20:0.34 30:0.34 | 3 | anneal 22s 0.0, relay 0s 0.0, line 2s 0.0, press 0s 0.0
+r68 1 mod | 5:46.00 10:46.00 15:45.84 20:45.81 30:40.35 | 44 
+r68 1 al4 | 5:46.58 10:46.31 15:46.30 20:46.30 30:40.70 | 38 | anneal 19s 0.1, sooner 2s 0.5, line 3s 12.7, hoist 0s 0.0, press 0s 0.0, omit 1s 0.2
+r68 1 sl6 | 5:43.82 10:43.17 15:43.16 20:43.15 30:41.66 | 64 | anneal 10s 1.5, line 6s 0.0, hoist 2s 0.0, adopt 5s 0.5, cut 1s 3.1
+r68 1 slo6 | 5:41.02 10:40.89 15:40.78 20:40.78 30:40.78 | 45 | anneal 12s 0.0, forgo 0s 0.3, line 1s 0.0, tidy 1s 0.3, press 1s 0.0, adopt 7s 0.0
+done
