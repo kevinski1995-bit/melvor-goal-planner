@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:31",
+ "time": "2026-12-24T10:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 4.7,
+ "load": 4.5,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "10:06:24 all90      920.60 -> 920.31 h, 467 s | 121.98 to 617.86 h: 920.60 -> 920.60 h, free 396.08, program 394.44, 0 of 2 exchanges",
   "10:14:23 all99      1625.05 -> 1622.62 h, 479 s | 179.29 to 910.78 h: 1625.05 -> 1625.05 h, free 672.37, program 668.57, 0 of 4 exchanges",
   "10:18:21 item_Burning_Madness_Gloves 1805.59 -> 1805.59 h, 237 s | program 34.02 h 320954 columns FAIL 1 TypeError: U[k] is not iterable",
   "10:20:54 all99      1622.37 -> 1622.37 h, 153 s | 158.60 to 420.39 h: 1622.37 -> 1622.37 h, free 257.06, program 256.84, 0 of 0 exchanges",
   "10:23:57 all90      919.92 -> 919.92 h, 183 s | 108.18 to 259.54 h: 919.92 -> 919.92 h, free 125.31, program 124.79, 0 of 7 exchanges",
-  "10:30:25 item_Gods_Enhancement_Superior 1273.19 -> 1273.19 h, 388 s | 0.00 to 818.19 h: 1273.19 -> 1273.19 h, free 341.63, program 330.82, 0 of 7 exchanges"
+  "10:30:25 item_Gods_Enhancement_Superior 1273.19 -> 1273.19 h, 388 s | 0.00 to 818.19 h: 1273.19 -> 1273.19 h, free 341.63, program 330.82, 0 of 7 exchanges",
+  "10:34:30 all80      551.45 -> 551.45 h, 244 s | 146.52 to 523.88 h: 551.45 -> 551.45 h, free 250.18, program 249.57, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:24:32 item_Shield_Of_Magic_Power 1935.339 -> 1934.287 h 635 blocks 14 dung_Impending_Darkness 1970.9 | trim 1.05/16 stretch 0.00/22 kitchen 0.00/32 looks 0.00/16 forgo 0.00/15 coins 0.00/18 unload 0.00/32",
-  "10:27:52 item_Shield_Of_Ranged_Power 1935.339 -> 1931.579 h 633 blocks 2 | stretch 2.09/21 trim 1.15/16 unload 0.52/22 looks 0.00/15 coins 0.00/21 guards 0.00/3 invest 0.00/19 kitchen 0.00/32",
-  "10:28:03 all99m_over 5948.774 -> 5946.837 h 3059 blocks 18 | invest 4.70/76 stretch 1.46/91 kitchen 0.19/93 spread 0.00/77 omit 0.00/77 hoist 0.00/79 unload 0.00/58 shift 0.00/91 looks 0.00/85 trim 0.00/75 guards 0.00/19"
+  "10:28:03 all99m_over 5948.774 -> 5946.837 h 3059 blocks 18 | invest 4.70/76 stretch 1.46/91 kitchen 0.19/93 spread 0.00/77 omit 0.00/77 hoist 0.00/79 unload 0.00/58 shift 0.00/91 looks 0.00/85 trim 0.00/75 guards 0.00/19",
+  "10:33:16 item_Shield_Of_Melee_Power 1935.339 -> 1928.812 h 638 blocks 6 item_Shield_Of_Ranged_Power 1931.6 | stretch 2.73/28 later 0.03/12 hoist 0.00/40 invest 0.00/17 kitchen 0.00/38",
+  "10:33:17 item_Ring_Of_Power 1935.339 -> 1624.940 h 601 blocks 0 behind item_Slayer_Leather_Body_Master 1768.4 | later 68.12/16 forgo 56.24/16 trim 19.12/16 coins 0.00/15 looks 0.00/49 invest 0.00/16 guards 0.00/3 hoist 0"
  ]
 }
