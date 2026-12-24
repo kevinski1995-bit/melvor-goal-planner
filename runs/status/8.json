@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:55",
+ "time": "2026-12-24T06:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.3,
+ "load": 5.2,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "05:35:27 herb99m_over 1108.49 -> 1108.49 h, 24 s | 190.03 to 522.85 h: 1108.49 -> 1108.49 h, free 918.10, program 868.81, 0 of 7 exchanges",
-  "05:42:07 all90      925.05 -> 925.03 h, 399 s | 7.64 to 600.62 h: 925.05 -> 925.05 h, free 498.53, program 495.87, 0 of 7 exchanges",
   "05:44:02 all99      1643.84 -> 1643.84 h, 115 s | 153.53 to 581.37 h: 1643.84 -> 1643.84 h, free 380.54, program 380.24, 0 of 0 exchanges",
   "05:45:06 item_Deadeye_Amulet 586.54 -> 586.54 h, 64 s | 3.58 to 182.90 h: 586.54 -> 586.54 h, free 8.78, program 8.69, 0 of 7 exchanges",
   "05:49:44 all99      1643.84 -> 1643.18 h, 277 s | 314.07 to 516.18 h: 1643.84 -> 1643.84 h, free 168.61, program 167.96, 0 of 7 exchanges",
-  "05:54:28 all90      925.03 -> 925.03 h, 283 s | 139.92 to 433.62 h: 925.03 -> 925.03 h, free 267.38, program 264.18, 0 of 7 exchanges"
+  "05:54:28 all90      925.03 -> 925.03 h, 283 s | 139.92 to 433.62 h: 925.03 -> 925.03 h, free 267.38, program 264.18, 0 of 7 exchanges",
+  "05:58:43 item_Poison_Virulence_Gloves 1680.04 -> 1680.04 h, 254 s | 62.67 to 443.93 h: 1680.04 -> 1680.04 h, free 245.59, program 244.66, 0 of 7 exchanges",
+  "05:59:51 all80      551.88 -> 551.88 h, 67 s | 29.54 to 111.67 h: 551.88 -> 551.88 h, free 79.76, program 79.29, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:51:25 item_Burning_Essence 1229.349 -> 1189.335 h 580 blocks 10 mine70@9.6 1200.5 | unload 4.18/12 later 3.78/16 trim 3.08/10 kitchen 0.14/20 omit 0.00/15 looks 0.00/16 coins 0.00/0 stretch 0.00/20 invest 0.00/16 guar",
-  "05:52:46 item_Tough_Shell 1227.875 -> 1227.019 h 617 blocks 25 | forgo 0.61/15 unload 0.19/13 looks 0.05/17 coins 0.00/0 later 0.00/16 omit 0.00/16 invest 0.00/17 kitchen 0.00/22 guards 0.00/15 hoist 0.00/18",
-  "05:53:58 item_Worm_Spike 1235.537 -> 1232.189 h 580 blocks 6 | trim 3.35/15 hoist 0.00/18 forgo 0.00/15 unload 0.00/11 guards 0.00/6 kitchen 0.00/21 invest 0.00/15 looks 0.00/17 stretch 0.00/20"
+  "05:59:16 item_Warlock_Amulet 619.956 -> 608.042 h 559 blocks 56 | looks 5.69/16 forgo 1.94/15 stretch 1.74/16 later 1.26/15 trim 0.91/15 kitchen 0.24/15 unload 0.14/8 omit 0.00/15 guards 0.00/2 coins 0.00/16",
+  "05:59:54 wc40       1.991 -> 1.991 h 13 blocks 8198 near 2.0",
+  "06:00:21 fish60     9.241 -> 9.241 h 21 blocks 1939"
  ]
 }
