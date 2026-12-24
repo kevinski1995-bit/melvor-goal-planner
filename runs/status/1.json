@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:36",
+ "time": "2026-12-24T07:41",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.2,
+ "load": 5.7,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "07:08:37 item_Desecrated_Bones 1295.73 -> 1295.46 h, 164 s | exchange of 0.5 h: program 145.35 -> 145.08 h; plan 1295.46 h, -0.28 h; 9 s FAIL 1 TypeError: U[k] is not iterable",
-  "07:12:48 all90      923.21 -> 922.87 h, 250 s | 420.84 to 578.38 h: 923.21 -> 923.21 h, free 139.16, program 138.95, 0 of 0 exchanges",
   "07:20:44 all99      1636.33 -> 1636.33 h, 475 s | 109.40 to 1170.25 h: 1636.33 -> 1636.33 h, free 919.97, program 897.19, 0 of 3 exchanges",
   "07:22:45 item_Poison_Virulence_Ring 1380.93 -> 1366.93 h, 120 s | 329.30 to 588.25 h: 1366.93 -> 1366.93 h, free 127.57, program 126.06, 0 of 7 exchanges",
   "07:26:15 all99      1635.83 -> 1635.83 h, 209 s | 0.00 to 823.18 h: 1635.83 -> 1635.83 h, free 747.85, program 746.41, 0 of 0 exchanges",
-  "07:31:42 all90      922.86 -> 922.86 h, 326 s | 244.12 to 734.38 h: 922.86 -> 922.86 h, free 326.50, program 325.88, 0 of 0 exchanges"
+  "07:31:42 all90      922.86 -> 922.86 h, 326 s | 244.12 to 734.38 h: 922.86 -> 922.86 h, free 326.50, program 325.88, 0 of 0 exchanges",
+  "07:38:22 item_Spiked_Shell_Gloves 1481.27 -> 1481.27 h, 399 s | 0.00 to 834.95 h: 1481.27 -> 1481.27 h, free 349.64, program 329.24, 0 of 7 exchanges",
+  "07:40:00 all80      551.64 -> 551.64 h, 98 s | 91.88 to 213.90 h: 551.64 -> 551.64 h, free 101.55, program 100.73, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:35:37 all80      551.660 -> 551.640 h 660 blocks 420 | stretch 0.02/232 trim 0.00/11 guards 0.00/22 later 0.00/87 invest 0.00/152 hoist 0.00/77 kitchen 0.00/14 forgo 0.00/11 looks 0.00/152 coins 0.00/0 unload 0.00/54",
-  "07:35:37 slay30     4.504 -> 4.504 h 35 blocks 99",
-  "07:36:25 pray30     7.164 -> 7.153 h 40 blocks 80 mine80@0.0 7.2"
+  "07:37:47 pray40     12.597 -> 12.597 h 62 blocks 162 near 16.1",
+  "07:38:21 slay50     16.682 -> 16.679 h 72 blocks 148",
+  "07:41:01 all99      1635.829 -> 1635.565 h 1190 blocks 106 | stretch 0.15/244 trim 0.12/57 later 0.00/96 kitchen 0.00/57 guards 0.00/37 invest 0.00/118 forgo 0.00/40 looks 0.00/86 omit 0.00/75"
  ]
 }
