@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T00:21",
+ "time": "2026-12-24T00:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 4.7,
+ "load": 5.1,
+ "free": 4.2,
  "lp": true,
  "trade": [
   "23:56:26 agi90      125.51 -> 125.51 h, 54 s | 0.00 to 60.00 h: 125.51 -> 125.51 h, free 12.21, program 11.25, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "00:18:59 all99      1600.30 -> 1600.30 h, 94 s | 9.83 to 354.18 h: 1600.30 -> 1600.30 h, free 311.14, program 311.52, 0 of 0 exchanges"
  ],
  "plans": [
-  "00:16:38 herb30     3.094 -> 3.094 h 22 blocks 489 near 4.0",
   "00:17:06 herb40     6.243 -> 6.243 h 33 blocks 370",
-  "00:17:49 herb50     8.101 -> 8.101 h 33 blocks 584 craft10@0.1 8.1"
+  "00:17:49 herb50     8.101 -> 8.101 h 33 blocks 584 craft10@0.1 8.1",
+  "00:25:40 all99m     6442.480 -> FAIL Short item"
  ]
 }
