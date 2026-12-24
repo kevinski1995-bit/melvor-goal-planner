@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:33",
+ "time": "2026-12-24T08:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 5.8,
+ "load": 4.5,
+ "free": 7.2,
  "lp": true,
  "trade": [
-  "08:15:14 all80      551.55 -> 551.55 h, 84 s | 121.47 to 198.34 h: 551.55 -> 551.55 h, free 75.94, program 75.99, 0 of 0 exchanges",
-  "08:20:07 all99      1630.15 -> 1629.53 h, 293 s | 115.90 to 461.13 h: 1630.15 -> 1630.15 h, free 356.78, program 355.30, 0 of 7 exchanges",
   "08:23:14 item_Slayer_Leather_Body_Master 1211.49 -> 1151.39 h, 186 s | 29.35 to 278.23 h: 1151.39 -> 1151.39 h, free 128.30, program 125.98, 0 of 7 exchanges",
   "08:25:36 all90      921.78 -> 921.78 h, 141 s | 12.45 to 188.85 h: 921.78 -> 921.78 h, free 197.58, program 196.38, 0 of 7 exchanges",
   "08:32:43 all99      1629.53 -> 1628.75 h, 427 s | 526.27 to 1046.49 h: 1629.53 -> 1629.53 h, free 458.44, program 445.98, 0 of 7 exchanges",
-  "08:33:05 magic99    310.83 -> 310.83 h, 21 s | 38.52 to 98.52 h: 310.83 -> 310.83 h, free 57.06, program 56.93, 0 of 0 exchanges"
+  "08:33:05 magic99    310.83 -> 310.83 h, 21 s | 38.52 to 98.52 h: 310.83 -> 310.83 h, free 57.06, program 56.93, 0 of 0 exchanges",
+  "08:35:14 all99      1628.75 -> 1628.73 h, 128 s | 26.43 to 487.85 h: 1628.75 -> 1628.75 h, free 434.19, program 433.87, 0 of 0 exchanges",
+  "08:37:39 all90      921.61 -> 921.60 h, 144 s | 341.41 to 573.40 h: 921.61 -> 921.61 h, free 207.77, program 207.56, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:32:35 fish20     0.700 -> 0.700 h 8 blocks 9077 near 0.7",
   "08:33:00 fish30     1.722 -> 1.722 h 10 blocks 3179",
-  "08:33:40 fish40     3.279 -> 3.279 h 15 blocks 4212 fish30@0.2 3.3"
+  "08:33:40 fish40     3.279 -> 3.279 h 15 blocks 4212 fish30@0.2 3.3",
+  "08:34:06 fish50     5.887 -> 5.887 h 18 blocks 1903"
  ]
 }
