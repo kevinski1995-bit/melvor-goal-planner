@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:33",
+ "time": "2026-12-24T06:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 3.8,
+ "load": 4.8,
+ "free": 3.6,
  "lp": true,
  "trade": [
-  "06:16:40 all80      551.74 -> 551.74 h, 113 s | 159.66 to 319.33 h: 551.74 -> 551.74 h, free 120.81, program 120.50, 0 of 0 exchanges",
-  "06:23:01 all99      1641.98 -> 1641.51 h, 381 s | 353.67 to 840.91 h: 1641.98 -> 1641.98 h, free 442.18, program 428.49, 0 of 7 exchanges",
-  "06:23:35 summ90     129.98 -> 129.98 h, 33 s | 56.13 to 116.13 h: 129.98 -> 129.98 h, free 73.11, program 72.92, 0 of 0 exchanges",
   "06:27:07 all90      924.46 -> 924.20 h, 211 s | 141.33 to 411.21 h: 924.46 -> 924.46 h, free 246.43, program 245.12, 0 of 7 exchanges",
   "06:28:43 all99      1641.34 -> 1641.30 h, 96 s | 181.67 to 626.49 h: 1641.34 -> 1641.34 h, free 405.91, program 405.59, 0 of 0 exchanges",
-  "06:28:56 wc99m_over 273.47 -> 273.47 h, 12 s | 49.37 to 134.12 h: 273.47 -> 273.47 h, free 100.15, program 100.15, 0 of 0 exchanges"
+  "06:28:56 wc99m_over 273.47 -> 273.47 h, 12 s | 49.37 to 134.12 h: 273.47 -> 273.47 h, free 100.15, program 100.15, 0 of 0 exchanges",
+  "06:33:47 all99      1641.30 -> 1641.25 h, 290 s | 644.24 to 915.89 h: 1641.29 -> 1641.29 h, free 244.69, program 243.41, 0 of 7 exchanges",
+  "06:34:48 all90      924.20 -> 924.20 h, 61 s | 61.58 to 188.48 h: 924.20 -> 924.20 h, free 138.96, program 138.88, 0 of 0 exchanges",
+  "06:35:05 cook90     108.00 -> 108.00 h, 16 s | 18.69 to 78.69 h: 108.00 -> 108.00 h, free 86.71, program 86.71, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:32:43 all99      1641.527 -> 1641.252 h 1182 blocks 468 | stretch 0.28/482 unload 0.00/54 invest 0.00/87 trim 0.00/9 forgo 0.00/31 coins 0.00/77 later 0.00/75",
-  "06:33:03 dung_Chicken_Coop 0.446 -> 0.446 h 22 blocks 2000",
-  "06:33:23 dung_Undead_Graveyard 0.941 -> 0.941 h 31 blocks 2193 mine10@0.1 0.9"
+  "06:34:55 dung_Deep_Sea_Ship 4.185 -> 4.171 h 50 blocks 579 slay40@0.0 4.2",
+  "06:35:50 dung_Volcanic_Cave 19.394 -> 19.394 h 114 blocks 268",
+  "06:36:12 dung_Bandit_Base 2.809 -> 2.809 h 39 blocks 254"
  ]
 }
