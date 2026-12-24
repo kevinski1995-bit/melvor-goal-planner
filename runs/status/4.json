@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:19",
+ "time": "2026-12-24T10:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.9,
+ "load": 4.6,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "10:00:28 all99      1625.65 -> 1625.05 h, 115 s | 118.14 to 467.90 h: 1625.65 -> 1625.65 h, free 339.97, program 339.60, 0 of 0 exchanges",
   "10:03:22 item_Desecrated_Bones 1236.11 -> 1236.11 h, 174 s | 278.93 to 505.56 h: 1236.11 -> 1236.11 h, free 185.78, program 185.65, 0 of 0 exchanges",
   "10:04:55 all90      920.28 -> 920.28 h, 92 s | 19.88 to 263.62 h: 920.28 -> 920.28 h, free 206.41, program 206.38, 0 of 0 exchanges",
   "10:07:05 all99      1625.05 -> 1625.05 h, 130 s | 69.89 to 497.46 h: 1625.05 -> 1625.05 h, free 394.06, program 393.76, 0 of 0 exchanges",
   "10:11:45 item_Poison_Virulence_Ring 1379.42 -> 1355.38 h, 279 s | 0.00 to 220.38 h: 1379.31 -> 1379.31 h, free 120.40, program 115.23, 0 of 7 exchanges",
-  "10:14:12 all99      1622.62 -> 1622.62 h, 146 s | 365.42 to 561.29 h: 1622.62 -> 1622.62 h, free 176.20, program 176.08, 0 of 0 exchanges"
+  "10:14:12 all99      1622.62 -> 1622.62 h, 146 s | 365.42 to 561.29 h: 1622.62 -> 1622.62 h, free 176.20, program 176.08, 0 of 0 exchanges",
+  "10:21:02 all90      920.06 -> 919.92 h, 410 s | 12.61 to 432.52 h: 920.06 -> 920.06 h, free 363.46, program 361.54, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:16:29 hp70       54.975 -> 54.975 h 139 blocks 111",
-  "10:17:34 all80      551.471 -> 551.467 h 671 blocks 389 | stretch 0.00/214 guards 0.00/10 omit 0.00/151 looks 0.00/142 coins 0.00/0 kitchen 0.00/7 invest 0.00/78 forgo 0.00/9 later 0.00/44 trim 0.00/1 unload 0.00/106 hoi",
-  "10:19:21 hp80       106.660 -> 106.655 h 170 blocks 48 astro40@1.4 106.7 | forgo 0.00/11 stretch 0.00/17 looks 0.00/1 guards 0.00/0 kitchen 0.00/3 omit 0.00/15 later 0.00/0 trim 0.00/0 hoist 0.00/28 unload 0.00/23 coins "
+  "10:21:07 range20    0.998 -> 0.997 h 16 blocks 2211 hp40@0.0 1.0",
+  "10:21:33 range30    2.330 -> 2.330 h 17 blocks 502",
+  "10:22:13 range40    4.966 -> 4.966 h 45 blocks 1047 near 6.2"
  ]
 }
