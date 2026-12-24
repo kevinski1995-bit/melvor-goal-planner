@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:01",
+ "time": "2026-12-24T12:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.5,
- "free": 7.1,
+ "load": 5.9,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "10:34:30 all80      551.45 -> 551.45 h, 244 s | 146.52 to 523.88 h: 551.45 -> 551.45 h, free 250.18, program 249.57, 0 of 0 exchanges",
-  "10:39:33 all99      1621.19 -> 1620.22 h, 303 s | 421.33 to 924.52 h: 1621.19 -> 1621.19 h, free 448.61, program 446.46, 0 of 7 exchanges",
-  "10:41:30 item_Shield_Of_Ranged_Power 1931.58 -> 1931.58 h, 116 s | 788.58 to 1192.53 h: 1931.58 -> 1931.58 h, free 81.49, program 81.49, 0 of 0 exchanges",
   "10:44:31 all90      919.79 -> 919.79 h, 181 s | 289.61 to 531.11 h: 919.79 -> 919.79 h, free 218.79, program 221.80, 0 of 0 exchanges",
   "11:54:21 craft99m   898.79 -> 898.79 h, 31 s | 324.67 to 600.60 h: 898.79 -> 898.79 h, free 558.25, program 514.87, 0 of 7 exchanges",
-  "12:00:47 all99      1618.75 -> 1618.75 h, 385 s | 732.46 to 944.33 h: 1618.75 -> 1618.75 h, free 186.24, program 184.27, 0 of 7 exchanges"
+  "12:00:47 all99      1618.75 -> 1618.75 h, 385 s | 732.46 to 944.33 h: 1618.75 -> 1618.75 h, free 186.24, program 184.27, 0 of 7 exchanges",
+  "12:02:50 all90      919.78 -> 919.78 h, 122 s | 310.88 to 504.89 h: 919.78 -> 919.78 h, free 184.73, program 187.93, 0 of 0 exchanges",
+  "12:03:51 dung_StrongholdOfTheGods 682.47 -> 682.47 h, 61 s | 18.08 to 158.70 h: 682.47 -> 682.47 h, free 7.65, program 7.57, 0 of 7 exchanges",
+  "12:05:08 all80      551.45 -> 551.45 h, 76 s | 152.80 to 268.48 h: 551.45 -> 551.45 h, free 99.16, program 98.92, 0 of 0 exchanges"
  ],
  "plans": [
-  "11:56:51 dragonaxe  53.660 -> 53.660 h 30 blocks 265",
-  "11:59:17 mast_Whale50 - -> 153.124 h 98 blocks 2419 | trim 0.00/0 looks 0.00/0 kitchen 0.00/6 invest 0.00/15 coins 0.00/0 hoist 0.00/11 guards 0.00/0 omit 0.00/33 unload 0.00/0 later 0.00/13 anneal 0.00/55 forgo 0.00/2",
-  "12:00:58 mast_Willow_Logs50 - -> 7.317 h 14 blocks 10678"
+  "12:01:39 gp1m       7.701 -> 7.701 h 15 blocks 1498  7.7",
+  "12:02:05 att30      2.228 -> 2.220 h 17 blocks 751",
+  "12:03:44 mast_Yew50 - -> 13.624 h 24 blocks 9553"
  ]
 }
