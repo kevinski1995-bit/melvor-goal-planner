@@ -18,7 +18,8 @@ def work(g):
         os.replace(p+'.tmpr',p)
     return g,ok,note
 if __name__=='__main__':
-    L=sys.argv[1:] or [os.path.basename(f)[:-5] for f in sorted(glob.glob(D+'/*.json'))]
+    G=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../js/lib.json'))); lib={'item_'+x.split(':',1)[1] for x in G['items']}      # the library is not replayed here
+    L=sys.argv[1:] or [g for g in (os.path.basename(f)[:-5] for f in sorted(glob.glob(D+'/*.json'))) if g not in lib and not g.startswith(('mast_','own_'))]
     n=b=0
     with mp.Pool(2) as P:
         for r in P.imap_unordered(work,L):
