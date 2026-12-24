@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T00:45",
+ "time": "2026-12-24T00:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.4,
+ "load": 5,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "00:26:16 all99m_over 6022.44 -> 6020.02 h, 211 s | 3116.96 to 4818.18 h: 6022.44 -> 6022.44 h, free 1685.60, program 1621912.57, 0 of 0 exchanges",
-  "00:26:21 att99      201.08 -> 201.08 h, 4 s | 70.65 to 130.65 h: 201.08 -> 201.08 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "00:30:41 slay99     443.42 -> 443.42 h, 3 s | 303.57 to 403.13 h: 443.42 -> 443.42 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "00:36:22 slay99     443.42 -> 443.42 h, 44 s | 20.79 to 80.79 h: 443.42 -> 443.42 h, free 11.29, program 11.14, 0 of 7 exchanges",
   "00:38:52 all99m_over 6013.69 -> 6013.69 h, 150 s | 3399.42 to 4152.91 h: 6013.69 -> 6013.69 h, free 755.48, program 170512.57, 0 of 0 exchanges",
-  "00:41:04 all99      1598.15 -> 1597.82 h, 132 s | 543.62 to 795.49 h: 1598.15 -> 1598.15 h, free 231.82, program 231.63, 0 of 0 exchanges"
+  "00:41:04 all99      1598.15 -> 1597.82 h, 132 s | 543.62 to 795.49 h: 1598.15 -> 1598.15 h, free 231.82, program 231.63, 0 of 0 exchanges",
+  "00:46:18 summ99m_over 1663.45 -> 1628.91 h, 313 s | 0.00 to 1079.15 h: 1663.45 -> 1628.91 h, free 1068.36, program 945.26, 4 of 14 exchanges",
+  "00:48:27 all99      1597.82 -> 1597.82 h, 128 s | 0.00 to 400.27 h: 1597.82 -> 1597.82 h, free 368.70, program 370.09, 0 of 0 exchanges"
  ],
  "plans": [
   "00:40:34 dung_StrongholdOfDragons 323.837 -> 323.692 h 305 blocks 32 | forgo 0.09/18 trim 0.04/3 stretch 0.01/21 hoist 0.00/51 coins 0.00/0 guards 0.00/1 later 0.00/1 looks 0.00/15 invest 0.00/18 kitchen 0.00/6",
