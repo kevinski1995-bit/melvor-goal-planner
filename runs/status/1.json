@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T07:31",
+ "time": "2026-12-24T07:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.2,
- "free": 7.3,
+ "free": 4.2,
  "lp": true,
  "trade": [
   "07:08:37 item_Desecrated_Bones 1295.73 -> 1295.46 h, 164 s | exchange of 0.5 h: program 145.35 -> 145.08 h; plan 1295.46 h, -0.28 h; 9 s FAIL 1 TypeError: U[k] is not iterable",
@@ -15,8 +15,8 @@
   "07:31:42 all90      922.86 -> 922.86 h, 326 s | 244.12 to 734.38 h: 922.86 -> 922.86 h, free 326.50, program 325.88, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:21:59 all60      141.490 -> 141.469 h 406 blocks 377 | stretch 0.02/236 trim 0.00/2 hoist 0.00/17 omit 0.00/151 kitchen 0.00/13 unload 0.00/107 forgo 0.00/7 later 0.00/7 coins 0.00/79 looks 0.00/50 guards 0.00/8 inves",
-  "07:26:37 all99m     6369.116 -> 6367.828 h 2744 blocks 0 | spread 11.25/82 rotate 1.29/98 trim 0.00/84 guards 0.00/94 omit 0.00/75 kitchen 0.00/78 forgo 0.00/75 looks 0.00/82 later 0.00/77 shift 0.00/78",
-  "07:27:02 slay10     0.774 -> 0.774 h 17 blocks 679"
+  "07:35:37 all80      551.660 -> 551.640 h 660 blocks 420 | stretch 0.02/232 trim 0.00/11 guards 0.00/22 later 0.00/87 invest 0.00/152 hoist 0.00/77 kitchen 0.00/14 forgo 0.00/11 looks 0.00/152 coins 0.00/0 unload 0.00/54",
+  "07:35:37 slay30     4.504 -> 4.504 h 35 blocks 99",
+  "07:36:25 pray30     7.164 -> 7.153 h 40 blocks 80 mine80@0.0 7.2"
  ]
 }
