@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:38",
+ "time": "2026-12-24T02:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 3.2,
+ "load": 4.4,
+ "free": 3.4,
  "lp": true,
  "trade": [
-  "02:02:31 all99      1688.30 -> 1687.84 h, 347 s | 320.02 to 839.96 h: 1688.30 -> 1688.30 h, free 477.28, program 472.73, 0 of 7 exchanges",
   "02:14:07 all99      1683.10 -> 1683.10 h, 313 s | 505.42 to 892.41 h: 1683.10 -> 1683.10 h, free 334.61, program 322.18, 0 of 7 exchanges",
   "02:17:50 all80      555.30 -> 555.30 h, 223 s | 0.00 to 287.78 h: 555.30 -> 555.30 h, free 260.10, program 257.97, 0 of 7 exchanges",
   "02:19:54 item_Spiked_Shell_Ring 3087.48 -> 3087.47 h, 123 s | 0.00 to 756.81 h: 3087.47 -> 3087.47 h, free 719.17, program 719.97, 0 of 0 exchanges",
   "02:29:02 all99      1680.42 -> 1680.42 h, 307 s | 585.89 to 881.86 h: 1680.42 -> 1680.42 h, free 278.54, program 277.63, 0 of 7 exchanges",
-  "02:32:11 all80      555.04 -> 555.04 h, 189 s | 0.00 to 247.96 h: 555.04 -> 555.04 h, free 228.22, program 227.06, 0 of 7 exchanges"
+  "02:32:11 all80      555.04 -> 555.04 h, 189 s | 0.00 to 247.96 h: 555.04 -> 555.04 h, free 228.22, program 227.06, 0 of 7 exchanges",
+  "02:39:31 item_Spiked_Shell_Ring 3087.47 -> 3081.98 h, 439 s | 891.21 to 1627.36 h: 3087.47 -> 3081.98 h, free 609.89, program 460.96, 1 of 9 exchanges"
  ],
  "plans": [
-  "02:33:33 item_Poison_Virulence_Gloves 3149.541 -> 3137.993 h 1366 blocks 8 | stretch 4.70/18 trim 2.78/17 forgo 1.47/16 unload 1.46/14 later 1.13/15 kitchen 0.00/26 looks 0.00/17 guards 0.00/21 coins 0.00/0",
-  "02:34:03 item_Spiked_Shell_Gloves 3087.850 -> 3086.724 h 1368 blocks 9 mine99@72.3 3151.8 | trim 0.92/15 forgo 0.21/15 hoist 0.00/21 unload 0.00/15 coins 0.00/17 invest 0.00/18 looks 0.00/23 later 0.00/11",
-  "02:37:10 item_Gods_Enhancement_3_Augmented 1544.231 -> 1542.754 h 754 blocks 17 | forgo 1.06/15 trim 0.41/6 coins 0.00/0 guards 0.00/7 hoist 0.00/21 stretch 0.00/16 unload 0.00/13 kitchen 0.00/16 looks 0.00/18 invest 0.0"
+  "02:39:54 item_Gods_Enhancement_Scroll_Augmented 3076.995 -> 3065.495 h 1356 blocks 18 | unload 9.13/18 trim 2.08/15 later 0.25/15 stretch 0.03/20 invest 0.00/17 guards 0.00/18 hoist 0.00/16 coins 0.00/16",
+  "02:42:54 all99m     6432.589 -> 6429.304 h 2781 blocks 0 | later 4.29/76 rungs 3.04/77 coins 0.34/89 spread 0.17/76 trim 0.07/80 forgo 0.00/67 guards 0.00/78 kitchen 0.00/83 hoist 0.00/77 invest 0.00/80 rotate 0.00/36",
+  "02:43:10 item_Gods_Enhancement_2_Augmented 1908.064 -> 1189.583 h 751 blocks 15 item_Gods_Enhancement_3_Augmented 1529.4 | stretch 318.63/26 coins 17.17/15 trim 3.18/15 kitchen 0.80/13 guards 0.00/15 later 0.00/15 unload"
  ]
 }
