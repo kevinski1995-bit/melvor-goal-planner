@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:48",
+ "time": "2026-12-24T02:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 6.7,
+ "load": 5.2,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "22:32:19 all90      945.89 -> 945.89 h, 189 s | 220.07 to 391.70 h: 945.89 -> 945.89 h, free 141.54, program 141.22, 0 of 0 exchanges",
   "22:32:22 thiev99    228.30 -> 228.30 h, 2 s | 76.60 to 136.60 h: 228.30 -> 228.30 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "22:34:30 all60      142.27 -> 142.27 h, 128 s | 22.45 to 82.45 h: 142.27 -> 142.27 h, free 53.53, program 53.19, 0 of 7 exchanges",
   "02:47:02 all90      946.94 -> 946.94 h, 215 s | 18.65 to 165.57 h: 946.94 -> 946.94 h, free 191.86, program 190.47, 0 of 7 exchanges",
   "02:47:15 wc99m      283.21 -> 283.21 h, 12 s | 29.04 to 93.24 h: 283.21 -> 283.21 h, free 65.48, program 65.48, 0 of 0 exchanges",
-  "02:47:48 all80      555.04 -> 555.04 h, 33 s | 0.00 to 152.66 h: 555.04 -> 555.04 h, free 146.21, program 145.96, 0 of 0 exchanges"
+  "02:47:48 all80      555.04 -> 555.04 h, 33 s | 0.00 to 152.66 h: 555.04 -> 555.04 h, free 146.21, program 145.96, 0 of 0 exchanges",
+  "02:52:00 all99      1678.77 -> 1670.98 h, 251 s | 0.00 to 263.36 h: 1678.77 -> 1678.77 h, free 301.70, program 300.35, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:47:12 fletch90   95.046 -> 95.046 h 62 blocks 1311 | guards 0.00/3 coins 0.00/0 invest 0.00/45 hoist 0.00/3 anneal 0.00/81 forgo 0.00/1 kitchen 0.00/0 later 0.00/2 looks 0.00/0 trim 0.00/0 unload 0.00/0",
-  "02:47:54 craft80    28.277 -> 28.277 h 37 blocks 1436 near 34.6",
-  "02:48:22 craft90    55.065 -> 55.065 h 42 blocks 222"
+  "02:48:22 craft90    55.065 -> 55.065 h 42 blocks 222",
+  "02:49:03 rune10     0.167 -> 0.167 h 4 blocks 36798 att30@0.0 0.2",
+  "02:49:28 rune20     0.395 -> 0.395 h 10 blocks 17670"
  ]
 }
