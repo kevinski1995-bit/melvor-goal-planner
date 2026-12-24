@@ -1,0 +1,8 @@
+0 2026-12-24T14:42:11 machine 1
+goal r1 100000 GP | seeds 
+goal r61 20000000 GP | seeds 89
+r1 1 mod | 5:0.82 10:0.82 15:0.82 20:0.82 30:0.82 | 4  | top 0.8 melvorD:Raw_Shark goal,0,0; 0.1 melvorD:Raw_Shark gp,0,6000; 0.0 buy; 0.0 buy
+r1 1 sm6 | 5:0.82 10:0.82 15:0.82 20:0.82 30:0.82 | 4 | forgo 0s 0.0, anneal 18s 0.0, line 4s 0.0, cut 0s 0.0, tidy 0s 0.0, press 0s 0.0, hoist 0s 0.0, relay 0s 0.0, omit 0s 0.0 | top 0.8 melvorD:Raw_Shark goal,0,0; 0.1 melvorD:Raw_Shark gp,0,6000; 0.0 buy; 0.0 buy
+r61 1 mod | 5:43.73 10:43.73 15:43.56 20:43.53 30:43.25 | 21  | top 21.6 melvorF:Herblore_Potion goal,0,0; 11.0 melvorF:Fletching_Potion xp,7,814000; 4.8 melvorD:Raw_Shark gp,0,822000; 1.4 Cow:Slash sec,0,5130; 0.9 melvorF:Ranged_Assistance_Potion xp,7,24800
+r61 1 sm6 | 5:40.74 10:40.73 15:40.47 20:40.46 30:40.46 | 47 | forgo 1s 0.0, line 5s 0.0, anneal 14s 0.2, cut 1s 0.0, tidy 1s 0.5, press 1s 0.0, hoist 1s 0.0 | top 20.9 melvorF:Herblore_Potion goal,0,0; 4.5 melvorF:Fletching_Potion gp,0,381000; 2.4 melvorF:Elemental_Potion gp,0,734000; 1.7 melvorF:Melee_Accuracy_Potion xp,7,24800; 1.6 melvorF:Leather_Chaps xp,3,55600
+done
