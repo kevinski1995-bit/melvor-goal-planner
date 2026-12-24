@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:03",
+ "time": "2026-12-24T08:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 3.1,
+ "load": 5.2,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "07:43:39 all99      1635.70 -> 1635.58 h, 99 s | 10.69 to 310.09 h: 1635.70 -> 1635.70 h, free 286.38, program 286.42, 0 of 0 exchanges",
-  "07:46:44 item_Shield_Of_Ranged_Power 1891.32 -> 1891.32 h, 184 s | 0.00 to 388.75 h: 1891.32 -> 1891.32 h, free 144.30, program 141.80, 0 of 7 exchanges",
   "07:52:16 all99      1635.58 -> 1635.23 h, 332 s | 161.11 to 632.05 h: 1635.58 -> 1635.58 h, free 422.28, program 420.11, 0 of 7 exchanges",
   "07:55:22 all90      922.52 -> 922.34 h, 185 s | 19.11 to 202.90 h: 922.52 -> 922.52 h, free 187.53, program 186.05, 0 of 7 exchanges",
   "07:55:29 item_Warlock_Amulet 476.43 -> 476.43 h, 7 s | 96.69 to 196.75 h: 476.43 -> 476.43 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "07:56:58 all80      551.61 -> 551.61 h, 88 s | 184.48 to 322.13 h: 551.61 -> 551.61 h, free 106.61, program 106.54, 0 of 0 exchanges"
+  "07:56:58 all80      551.61 -> 551.61 h, 88 s | 184.48 to 322.13 h: 551.61 -> 551.61 h, free 106.61, program 106.54, 0 of 0 exchanges",
+  "08:04:35 all99      1630.32 -> 1630.15 h, 457 s | 220.25 to 1067.13 h: 1630.32 -> 1630.32 h, free 732.82, program 719.43, 0 of 3 exchanges",
+  "08:04:40 range90    123.07 -> 123.07 h, 4 s | 41.30 to 101.30 h: 123.07 -> 123.07 h, free 0.27, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:01:10 all99      1635.577 -> 1630.149 h 1208 blocks 50 | trim 5.30/166 forgo 0.11/44 stretch 0.02/158 invest 0.00/82 kitchen 0.00/99 unload 0.00/109 omit 0.00/75 hoist 0.00/76",
-  "08:02:00 att40      4.297 -> 4.297 h 26 blocks 351 smith10@0.0 4.3",
-  "08:02:34 att50      8.823 -> 8.823 h 50 blocks 232"
+  "08:03:18 att60      16.914 -> 16.914 h 59 blocks 198 near 17.2",
+  "08:03:56 att70      30.230 -> 30.230 h 90 blocks 174",
+  "08:07:02 all40      46.883 -> 46.883 h 199 blocks 421"
  ]
 }
