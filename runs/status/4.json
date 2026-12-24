@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T05:59",
+ "time": "2026-12-24T06:04",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 5.2,
+ "load": 5.3,
+ "free": 4.4,
  "lp": true,
  "trade": [
   "05:51:09 all99      1643.84 -> 1643.18 h, 499 s | 0.00 to 1128.08 h: 1643.84 -> 1643.84 h, free 1005.47, program 961.26, 0 of 5 exchanges",
@@ -15,8 +15,8 @@
   "05:58:41 wc99m_over 273.54 -> 273.54 h, 30 s | 154.45 to 240.60 h: 273.54 -> 273.54 h, free 92.66, program 92.14, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:57:22 all60      141.697 -> 141.639 h 405 blocks 536 | stretch 0.06/313 kitchen 0.00/8 later 0.00/33 coins 0.00/63 invest 0.00/75 guards 0.00/15 looks 0.00/46 forgo 0.00/33 unload 0.00/53 hoist 0.00/20 trim 0.00/0 omi",
-  "05:57:38 all99m     6388.764 -> 6383.294 h 2744 blocks 21 | trim 22.26/153 stretch 0.08/83 forgo 0.00/59 guards 0.00/88 spread 0.00/76 rungs 0.00/76 unload 0.00/161 invest 0.00/82 kitchen 0.00/40",
-  "05:58:05 dung_Air_God_Dungeon 53.903 -> 53.903 h 197 blocks 100"
+  "06:00:59 dung_Earth_God_Dungeon 207.158 -> 206.889 h 365 blocks 51 fire99@8.0 218.3 | kitchen 0.18/12 stretch 0.09/27 later 0.00/13 forgo 0.00/9 coins 0.00/0 invest 0.00/16 guards 0.00/1 trim 0.00/4 unload 0.00/11 omit 0",
+  "06:02:58 dung_Fire_God_Dungeon 236.749 -> 235.743 h 477 blocks 128 | trim 0.73/4 stretch 0.27/21 omit 0.00/16 invest 0.00/15 later 0.00/13 looks 0.00/15 guards 0.00/2 coins 0.00/0 forgo 0.00/11 kitchen 0.00/9 unload 0.00",
+  "06:03:51 dung_Dragons_Den 10.621 -> 10.618 h 111 blocks 379"
  ]
 }
