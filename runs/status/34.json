@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:58",
+ "time": "2026-12-24T07:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.5,
+ "load": 4.5,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "06:41:56 all80      551.71 -> 551.71 h, 238 s | 11.40 to 235.49 h: 551.71 -> 551.71 h, free 208.36, program 207.47, 0 of 7 exchanges",
-  "06:43:30 all99      1641.17 -> 1641.17 h, 93 s | 0.00 to 396.96 h: 1641.17 -> 1641.17 h, free 364.67, program 364.87, 0 of 0 exchanges",
-  "06:44:31 def90      129.52 -> 129.52 h, 60 s | 0.00 to 60.00 h: 129.52 -> 129.52 h, free 13.40, program 13.33, 0 of 7 exchanges",
   "06:45:27 all90      924.20 -> 924.20 h, 56 s | 41.11 to 190.40 h: 924.20 -> 924.20 h, free 169.92, program 169.64, 0 of 0 exchanges",
   "06:47:23 all99      1641.17 -> 1641.13 h, 116 s | 319.89 to 581.74 h: 1641.17 -> 1641.17 h, free 215.55, program 215.36, 0 of 0 exchanges",
-  "06:55:08 item_Slayer_Upgrade_Kit_Master 1433.68 -> 1433.68 h, 464 s | 0.00 to 796.82 h: 1433.68 -> 1433.68 h, free 334.87, program 323.98, 0 of 5 exchanges"
+  "06:55:08 item_Slayer_Upgrade_Kit_Master 1433.68 -> 1433.68 h, 464 s | 0.00 to 796.82 h: 1433.68 -> 1433.68 h, free 334.87, program 323.98, 0 of 5 exchanges",
+  "06:59:03 all99      1636.66 -> 1636.60 h, 234 s | 537.68 to 881.67 h: 1636.66 -> 1636.66 h, free 322.63, program 316.63, 0 of 7 exchanges",
+  "07:02:49 all90      923.46 -> 923.39 h, 225 s | 293.37 to 580.63 h: 923.46 -> 923.46 h, free 254.59, program 253.35, 0 of 7 exchanges",
+  "07:02:52 att90      113.19 -> 113.19 h, 3 s | 18.11 to 78.11 h: 113.19 -> 113.19 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:55:20 item_Slayer_Leather_Body_Master 1351.965 -> 1238.575 h 591 blocks 2 behind item_Desecrated_Bones 1338.7 | trim 99.78/15 stretch 0.39/17 hoist 0.00/17 unload 0.00/11 guards 0.00/3 later 0.00/14 forgo 0.00/15 inve",
-  "06:56:51 all99      1641.169 -> 1636.596 h 1205 blocks 118 | stretch 4.28/235 unload 0.25/56 trim 0.04/17 looks 0.00/75 hoist 0.00/75 forgo 0.00/18 coins 0.00/80 kitchen 0.00/30 invest 0.00/76 later 0.00/75 omit 0.00/74",
-  "06:57:56 item_Burning_Essence 1189.335 -> 1183.137 h 569 blocks 14 | omit 5.66/17 stretch 0.13/21 forgo 0.04/15 later 0.01/15 hoist 0.00/21 invest 0.00/16 trim 0.00/3 guards 0.00/2 looks 0.00/16 kitchen 0.00/12 coins 0.0"
+  "07:00:36 item_Tough_Shell 1226.085 -> 1207.394 h 577 blocks 12 behind item_Burning_Essence 1219.4 | trim 12.00/5 stretch 0.05/19 invest 0.00/16 omit 0.00/16 looks 0.00/17 kitchen 0.00/6 forgo 0.00/15 coins 0.00/0 later 0",
+  "07:01:31 item_Worm_Spike 1232.189 -> 1217.765 h 588 blocks 13 item_Poison_Virulence_Ring 1325.5 | stretch 13.05/17 unload 1.00/13 trim 0.29/16 kitchen 0.09/23 coins 0.00/0 forgo 0.00/15 later 0.00/15 invest 0.00/16 omit ",
+  "07:03:16 item_Deadeye_Amulet 576.633 -> 529.703 h 245 blocks 57 | stretch 18.67/35 omit 15.31/15 trim 7.07/0 coins 2.74/16 forgo 2.36/6 unload 0.79/13 invest 0.00/31 looks 0.00/1 hoist 0.00/15 later 0.00/0 kitchen 0.00/1"
  ]
 }
