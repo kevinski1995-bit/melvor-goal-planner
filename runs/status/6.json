@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T11:58",
- "stage": "check",
+ "time": "2026-12-24T12:03",
+ "stage": "plans",
  "cores": 4,
- "jobs": 1,
- "load": 1.9,
- "free": 13.2,
+ "jobs": 2,
+ "load": 6.2,
+ "free": 9.4,
  "lp": true,
  "trade": [
-  "10:30:48 pray99     271.29 -> 271.29 h, 5 s | 125.72 to 194.56 h: 271.29 -> 271.29 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "10:32:51 all80      551.46 -> 551.46 h, 123 s | 224.05 to 378.96 h: 551.46 -> 551.46 h, free 86.30, program 87.44, 0 of 0 exchanges",
   "10:34:36 all99      1621.59 -> 1621.19 h, 104 s | 61.43 to 560.55 h: 1621.59 -> 1621.59 h, free 440.89, program 439.75, 0 of 0 exchanges",
   "10:34:55 smith99    168.01 -> 168.01 h, 18 s | 77.90 to 137.90 h: 168.01 -> 168.01 h, free 45.90, program 45.87, 0 of 0 exchanges",
   "10:41:04 all90      919.81 -> 919.79 h, 369 s | 5.60 to 439.47 h: 919.81 -> 919.81 h, free 376.83, program 372.24, 0 of 7 exchanges",
-  "10:48:14 all99      1620.14 -> 1620.04 h, 429 s | 0.00 to 1122.15 h: 1620.14 -> 1620.14 h, free 991.38, program 966.02, 0 of 7 exchanges"
+  "10:48:14 all99      1620.14 -> 1620.04 h, 429 s | 0.00 to 1122.15 h: 1620.14 -> 1620.14 h, free 991.38, program 966.02, 0 of 7 exchanges",
+  "12:01:12 all90      919.78 -> 919.78 h, 127 s | 282.43 to 532.31 h: 919.78 -> 919.78 h, free 222.92, program 225.92, 0 of 0 exchanges",
+  "12:03:10 all99      1618.75 -> 1618.75 h, 117 s | 4.35 to 473.71 h: 1618.75 -> 1618.75 h, free 447.07, program 445.92, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:41:08 agi80      63.364 -> 63.338 h 48 blocks 1312 astro30@0.3 63.3 | later 0.00/1 kitchen 0.00/0 anneal 0.00/61 trim 0.00/0 invest 0.00/61 unload 0.00/0 guards 0.00/1 omit 0.00/4 forgo 0.00/1 looks 0.00/0 coins 0.00/",
-  "10:44:15 agi90      125.092 -> 125.092 h 48 blocks 785 | later 0.00/3 unload 0.00/0 invest 0.00/62 kitchen 0.00/0 hoist 0.00/9 forgo 0.00/3 trim 0.00/0 coins 0.00/0 guards 0.00/3 omit 0.00/8 looks 0.00/0 anneal 0.00/49",
-  "10:44:50 astro10    0.192 -> 0.192 h 1 blocks 36405 near 0.2"
+  "12:00:45 astro50    2.887 -> 2.887 h 5 blocks 19169 astro60 2.9",
+  "12:02:45 own_agi_CliffBalance - -> 28.377 h 78 blocks 315",
+  "12:03:02 astro60    6.080 -> 6.080 h 6 blocks 6173"
  ]
 }
