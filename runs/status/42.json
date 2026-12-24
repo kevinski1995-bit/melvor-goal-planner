@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:05",
+ "time": "2026-12-24T04:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.3,
- "free": 4.9,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "03:53:36 all99m_over 6041.11 -> 6037.50 h, 506 s | 2049.22 to 3906.03 h: 6041.11 -> 6041.11 h, free 1400.13, program 1328.93, 0 of 3 exchanges",
   "03:55:54 all70      269.37 -> 269.37 h, 138 s | 28.94 to 88.94 h: 269.37 -> 269.37 h, free 61.23, program 60.72, 0 of 7 exchanges",
   "03:56:08 rune99     136.27 -> 136.27 h, 13 s | 47.78 to 107.78 h: 136.27 -> 136.27 h, free 66.77, program 66.77, 0 of 0 exchanges",
   "04:02:29 all99      1652.22 -> 1652.22 h, 381 s | 181.91 to 683.72 h: 1652.22 -> 1652.22 h, free 456.41, program 455.00, 0 of 7 exchanges",
   "04:04:52 all60      141.91 -> 141.91 h, 142 s | 16.61 to 76.61 h: 141.91 -> 141.91 h, free 46.44, program 45.47, 0 of 7 exchanges",
-  "04:05:24 str90      100.02 -> 100.02 h, 31 s | 9.35 to 69.35 h: 100.02 -> 100.02 h, free 2.50, program 2.50, 0 of 0 exchanges"
+  "04:05:24 str90      100.02 -> 100.02 h, 31 s | 9.35 to 69.35 h: 100.02 -> 100.02 h, free 2.50, program 2.50, 0 of 0 exchanges",
+  "04:09:25 all90      932.32 -> 932.32 h, 203 s | 194.96 to 373.74 h: 932.32 -> 932.32 h, free 105.31, program 104.51, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:00:43 all99m     6408.662 -> 6404.322 h 2758 blocks 0 | rotate 4.24/77 trim 0.69/77 kitchen 0.00/86 spread 0.00/79 guards 0.00/79 hoist 0.00/78 looks 0.00/76 omit 0.00/77 coins 0.00/75 shift 0.00/80 unload 0.00/29",
-  "04:03:33 item_Burning_Essence 1916.512 -> 1686.762 h 789 blocks 25 item_Cursed_Hands 1701.6 | unload 14.82/13 hoist 0.00/20 invest 0.00/17 omit 0.00/15 kitchen 0.00/4 coins 0.00/0 looks 0.00/16 stretch 0.00/26 later 0.00",
-  "04:04:02 item_Tough_Shell 1830.208 -> 1826.097 h 635 blocks 31 | unload 2.46/12 stretch 1.43/16 trim 0.15/15 later 0.04/10 kitchen 0.03/14 forgo 0.00/15 omit 0.00/16 hoist 0.00/17 guards 0.00/15 coins 0.00/0 looks 0.00/8"
+  "04:10:22 item_Worm_Spike 1522.566 -> 1285.102 h 623 blocks 8 item_Relentless_Fury_Ring 1525.0 | stretch 213.11/21 trim 10.87/15 looks 9.74/15 forgo 3.59/15 kitchen 0.00/20 guards 0.00/5 omit 0.00/16 coins 0.00/0 invest 0",
+  "04:10:31 fish60     9.241 -> 9.241 h 21 blocks 1459",
+  "04:10:44 thiev50    9.813 -> 9.813 h 35 blocks 502"
  ]
 }
