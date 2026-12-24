@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:04",
+ "time": "2026-12-24T03:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4,
+ "load": 5.1,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "02:34:16 hp80       106.79 -> 106.79 h, 30 s | 0.00 to 60.00 h: 106.79 -> 106.79 h, free 10.14, program 350.48, 0 of 0 exchanges",
-  "02:36:47 all60      142.21 -> 142.21 h, 150 s | 53.26 to 113.26 h: 142.21 -> 142.21 h, free 30.63, program 30.20, 0 of 7 exchanges",
   "02:44:01 all99m_over 6074.62 -> 6074.36 h, 433 s | 2638.02 to 3503.52 h: 6074.36 -> 6074.36 h, free 686.99, program 684.33, 0 of 7 exchanges",
   "02:48:47 item_Gods_Enhancement_3_Augmented 1544.23 -> 1544.23 h, 286 s | 59.02 to 367.30 h: 1544.23 -> 1544.23 h, free 193.87, program 192.03, 0 of 7 exchanges",
   "02:54:13 all90      945.28 -> 944.98 h, 325 s | 337.96 to 545.21 h: 945.28 -> 945.28 h, free 179.55, program 176.56, 0 of 7 exchanges",
-  "02:59:24 all99      1670.99 -> 1665.92 h, 311 s | 103.33 to 818.46 h: 1670.99 -> 1670.99 h, free 678.50, program 676.89, 0 of 0 exchanges"
+  "02:59:24 all99      1670.99 -> 1665.92 h, 311 s | 103.33 to 818.46 h: 1670.99 -> 1670.99 h, free 678.50, program 676.89, 0 of 0 exchanges",
+  "03:04:56 item_Poison_Virulence_Ring 1934.18 -> 1919.28 h, 331 s | 838.00 to 1412.31 h: 1933.48 -> 1919.28 h, free 16.55, program 16.18, 2 of 14 exchanges",
+  "03:08:01 all99      1662.41 -> 1662.39 h, 184 s | 311.73 to 759.03 h: 1662.41 -> 1662.41 h, free 417.19, program 416.61, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:01:12 magic60    18.686 -> 18.682 h 26 blocks 2588 near 18.7",
-  "03:01:41 magic70    37.543 -> 37.543 h 25 blocks 559",
-  "03:04:18 magic80    83.473 -> 83.473 h 37 blocks 2340 rune90@4.9 84.9 | guards 0.00/0 looks 0.00/0 invest 0.00/69 coins 0.00/0 forgo 0.00/0 trim 0.00/0 hoist 0.00/5 anneal 0.00/60 kitchen 0.00/0 unload 0.00/0 later 0.00/"
+  "03:08:12 magic90    191.510 -> 191.510 h 63 blocks 467 | hoist 0.00/12 invest 0.00/61 kitchen 0.00/0 trim 0.00/0 forgo 0.00/1 looks 0.00/0 guards 0.00/0 coins 0.00/0 unload 0.00/0 later 0.00/1 anneal 0.00/60",
+  "03:08:37 fish10     0.293 -> 0.293 h 5 blocks 22444",
+  "03:09:19 fish20     0.700 -> 0.700 h 8 blocks 13962 thiev10@0.2 0.7"
  ]
 }
