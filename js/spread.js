@@ -299,7 +299,7 @@ module.exports = { shelves, aims, coins, guards, forgo, kitchen, looks, tighten,
 if (require.main === module) {
   const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), D = process.env.PLANS || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
   const g = process.argv[2] || 'all99m', secs = +process.argv[3] || 60, P = new Search(T, T.goals[g], +process.argv[4] || 1 + Date.now() % 1e6), f = path.join(D, g + '.json'), load = () => JSON.parse(fs.readFileSync(f)), d = load(); let p = P.plan(d.genes.map(x => C.from(x)))
-  P.start_ = P.root(); if (!P.repair(p, Infinity, 0, 60)) { console.log(g, 'not playable'); process.exit(1) }
+  P.start_ = P.root(); P.start_.old = P.start_.items.slice(); if (!P.repair(p, Infinity, 0, 60)) { console.log(g, 'not playable'); process.exit(1) }
   share(P, C, g, D, modelOf(T.goals[g])); p = loosen(P, p); const v = process.env.INVEST === '0' ? { p, stat: { list: [], tried: 0 } } : invest(P, p, secs / 2), c = trim(P, v.p, secs / 4), o = rotate(P, c.p, secs / 4), w = guards(P, o.p, secs / 6), z = kitchen(P, w.p, secs / 8), y = coins(P, z.p, secs / 4), e = process.env.EQUIP ? equip(P, y.p, secs / 4) : { p: y.p, stat: { list: [] } }, r = spread(P, e.p, secs / 2), q = P.plan(r.p.genes); if (!P.repair(q, Infinity, 0, 60)) { console.log(g, 'not repeatable'); process.exit(1) }
   P.publish(q)
   if (e.stat.list.length) console.log('   equipment', e.stat.list.join(', '), 'of', e.stat.tried)
