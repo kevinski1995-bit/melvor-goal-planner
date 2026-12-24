@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:56",
+ "time": "2026-12-24T05:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 7.1,
+ "load": 5.1,
+ "free": 7.6,
  "lp": true,
  "trade": [
-  "04:43:45 all99      1647.04 -> 1646.03 h, 251 s | 178.26 to 515.88 h: 1647.04 -> 1647.04 h, free 308.42, program 305.87, 0 of 7 exchanges",
-  "04:45:00 dung_Infernal_Stronghold 147.09 -> 147.09 h, 75 s | 0.00 to 60.00 h: 147.09 -> 147.09 h, free 54.00, program 51.99, 0 of 7 exchanges",
   "04:48:52 all90      928.83 -> 928.83 h, 231 s | 20.16 to 214.98 h: 928.83 -> 928.83 h, free 187.18, program 186.00, 0 of 7 exchanges",
   "04:52:08 all99      1646.03 -> 1645.74 h, 195 s | 0.00 to 731.02 h: 1646.03 -> 1646.03 h, free 667.00, program 666.48, 0 of 0 exchanges",
   "04:52:55 fletch90   95.05 -> 95.05 h, 46 s | 2.80 to 62.80 h: 95.05 -> 95.05 h, free 71.38, program 70.40, 0 of 7 exchanges",
-  "04:56:07 all99      1645.74 -> 1645.71 h, 192 s | 603.04 to 875.89 h: 1645.74 -> 1645.74 h, free 278.51, program 277.78, 0 of 0 exchanges"
+  "04:56:07 all99      1645.74 -> 1645.71 h, 192 s | 603.04 to 875.89 h: 1645.74 -> 1645.74 h, free 278.51, program 277.78, 0 of 0 exchanges",
+  "05:00:16 all90      927.63 -> 927.44 h, 248 s | 130.12 to 379.14 h: 927.63 -> 927.63 h, free 215.69, program 214.84, 0 of 7 exchanges",
+  "05:01:20 item_Ancient_Platebody_T_G 191.91 -> 191.91 h, 63 s | 0.00 to 60.00 h: 191.91 -> 191.91 h, free 20.09, program 20.01, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:53:48 magic60    18.682 -> 18.682 h 26 blocks 549 near 20.0",
-  "04:54:17 magic70    37.465 -> 37.465 h 31 blocks 152",
-  "04:54:57 all99      1647.036 -> 1645.714 h 1191 blocks 46 | later 0.93/76 trim 0.24/25 unload 0.08/56 stretch 0.07/96 coins 0.00/78 hoist 0.00/75 looks 0.00/78 invest 0.00/88 omit 0.00/75 guards 0.00/69 forgo 0.00/18 kit"
+  "04:59:00 fish20     0.700 -> 0.700 h 8 blocks 6774 summ99@0.2 0.7",
+  "04:59:26 fish30     1.722 -> 1.722 h 10 blocks 3328",
+  "05:00:03 fish40     3.279 -> 3.279 h 15 blocks 4306 near 3.3"
  ]
 }
