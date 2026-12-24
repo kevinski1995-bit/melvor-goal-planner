@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:19",
+ "time": "2026-12-24T05:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.2,
+ "load": 5.4,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "04:58:24 all99      1646.03 -> 1645.70 h, 334 s | 330.55 to 763.25 h: 1646.03 -> 1646.03 h, free 417.94, program 413.42, 0 of 7 exchanges",
   "05:02:56 item_Desecrated_Bones 1383.41 -> 1337.69 h, 272 s | 0.00 to 695.16 h: 1337.69 -> 1337.69 h, free 334.81, program 328.47, 0 of 7 exchanges",
   "05:07:55 all90      927.56 -> 926.44 h, 299 s | 0.00 to 418.67 h: 927.56 -> 927.56 h, free 362.09, program 358.85, 0 of 7 exchanges",
   "05:09:12 all99      1645.37 -> 1645.37 h, 76 s | 0.00 to 509.63 h: 1645.37 -> 1645.37 h, free 466.09, program 465.75, 0 of 0 exchanges",
   "05:16:40 item_Poison_Virulence_Ring 1669.20 -> 1669.09 h, 447 s | 190.74 to 1053.86 h: 1669.20 -> 1669.09 h, free 249.63, program 233.88, 2 of 6 exchanges",
-  "05:18:01 all99      1643.98 -> 1643.98 h, 81 s | 0.00 to 270.54 h: 1643.98 -> 1643.98 h, free 297.94, program 299.45, 0 of 0 exchanges"
+  "05:18:01 all99      1643.98 -> 1643.98 h, 81 s | 0.00 to 270.54 h: 1643.98 -> 1643.98 h, free 297.94, program 299.45, 0 of 0 exchanges",
+  "05:20:14 all90      925.15 -> 925.11 h, 132 s | 123.46 to 310.41 h: 925.11 -> 925.11 h, free 149.04, program 148.99, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:17:35 all90      927.563 -> 925.151 h 919 blocks 126 | later 1.29/153 stretch 1.12/130 trim 0.00/11 looks 0.00/77 forgo 0.00/35 omit 0.00/150 hoist 0.00/68 coins 0.00/0 invest 0.00/79 unload 0.00/65 kitchen 0.00/27 gu",
-  "05:18:10 slay50     16.762 -> 16.754 h 73 blocks 110",
-  "05:19:19 pray50     19.825 -> 19.811 h 118 blocks 323 near 21.3"
+  "05:19:19 pray50     19.825 -> 19.811 h 118 blocks 323 near 21.3",
+  "05:20:00 slay60     30.469 -> 30.469 h 97 blocks 143",
+  "05:20:56 pray60     30.696 -> 30.696 h 115 blocks 80 agi99m@0.1 30.7"
  ]
 }
