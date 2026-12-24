@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:03",
+ "time": "2026-12-24T07:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.8,
+ "load": 5.1,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "06:45:27 all90      924.20 -> 924.20 h, 56 s | 41.11 to 190.40 h: 924.20 -> 924.20 h, free 169.92, program 169.64, 0 of 0 exchanges",
   "06:47:23 all99      1641.17 -> 1641.13 h, 116 s | 319.89 to 581.74 h: 1641.17 -> 1641.17 h, free 215.55, program 215.36, 0 of 0 exchanges",
   "06:55:08 item_Slayer_Upgrade_Kit_Master 1433.68 -> 1433.68 h, 464 s | 0.00 to 796.82 h: 1433.68 -> 1433.68 h, free 334.87, program 323.98, 0 of 5 exchanges",
   "06:59:03 all99      1636.66 -> 1636.60 h, 234 s | 537.68 to 881.67 h: 1636.66 -> 1636.66 h, free 322.63, program 316.63, 0 of 7 exchanges",
   "07:02:49 all90      923.46 -> 923.39 h, 225 s | 293.37 to 580.63 h: 923.46 -> 923.46 h, free 254.59, program 253.35, 0 of 7 exchanges",
-  "07:02:52 att90      113.19 -> 113.19 h, 3 s | 18.11 to 78.11 h: 113.19 -> 113.19 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "07:02:52 att90      113.19 -> 113.19 h, 3 s | 18.11 to 78.11 h: 113.19 -> 113.19 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "07:07:04 all80      551.71 -> 551.68 h, 252 s | 159.57 to 456.65 h: 551.71 -> 551.71 h, free 179.54, program 179.56, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:00:36 item_Tough_Shell 1226.085 -> 1207.394 h 577 blocks 12 behind item_Burning_Essence 1219.4 | trim 12.00/5 stretch 0.05/19 invest 0.00/16 omit 0.00/16 looks 0.00/17 kitchen 0.00/6 forgo 0.00/15 coins 0.00/0 later 0",
-  "07:01:31 item_Worm_Spike 1232.189 -> 1217.765 h 588 blocks 13 item_Poison_Virulence_Ring 1325.5 | stretch 13.05/17 unload 1.00/13 trim 0.29/16 kitchen 0.09/23 coins 0.00/0 forgo 0.00/15 later 0.00/15 invest 0.00/16 omit ",
-  "07:03:16 item_Deadeye_Amulet 576.633 -> 529.703 h 245 blocks 57 | stretch 18.67/35 omit 15.31/15 trim 7.07/0 coins 2.74/16 forgo 2.36/6 unload 0.79/13 invest 0.00/31 looks 0.00/1 hoist 0.00/15 later 0.00/0 kitchen 0.00/1"
+  "07:07:12 item_Warlock_Amulet 608.042 -> 484.146 h 206 blocks 50 behind hp99 492.6 | unload 6.47/25 looks 0.73/6 omit 0.72/15 forgo 0.44/13 stretch 0.07/37 trim 0.06/2 kitchen 0.00/3 later 0.00/1 coins 0.00/0 hoist 0.00/1",
+  "07:07:53 wc40       1.991 -> 1.991 h 13 blocks 5022 wc50 2.0",
+  "07:08:21 fish60     9.241 -> 9.241 h 21 blocks 1625"
  ]
 }
