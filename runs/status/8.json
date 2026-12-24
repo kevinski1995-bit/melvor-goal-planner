@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:15",
+ "time": "2026-12-24T09:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 5.1,
+ "load": 5.8,
+ "free": 7.4,
  "lp": true,
  "trade": [
-  "08:54:37 all99      1627.95 -> 1627.93 h, 136 s | 92.10 to 296.33 h: 1627.95 -> 1627.95 h, free 204.39, program 203.68, 0 of 7 exchanges",
-  "08:54:49 smith99    168.01 -> 168.01 h, 12 s | 15.55 to 75.55 h: 168.01 -> 168.01 h, free 91.02, program 91.02, 0 of 0 exchanges",
-  "08:57:23 all90      921.57 -> 921.35 h, 153 s | 369.14 to 524.16 h: 921.57 -> 921.57 h, free 141.61, program 141.63, 0 of 0 exchanges",
-  "09:03:21 item_Poison_Essence 1182.08 -> 1178.88 h, 150 s | 223.89 to 591.27 h: 1181.89 -> 1178.88 h, free 203.06, program 202.01, 1 of 8 exchanges",
-  "09:10:41 all90      921.35 -> 921.35 h, 439 s | 311.57 to 761.05 h: 921.35 -> 921.35 h, free 300.03, program 297.69, 0 of 5 exchanges",
-  "09:12:25 all99      1630.24 -> 1630.24 h, 103 s | 224.70 to 508.66 h: 1630.24 -> 1630.24 h, free 261.91, program 261.56, 0 of 0 exchanges"
+  "09:12:25 all99      1630.24 -> 1630.24 h, 103 s | 224.70 to 508.66 h: 1630.24 -> 1630.24 h, free 261.91, program 261.56, 0 of 0 exchanges",
+  "09:15:54 item_Slayer_Upgrade_Kit_Master 1437.03 -> 1435.87 h, 208 s | 204.15 to 399.57 h: 1436.14 -> 1435.87 h, free 154.23, program 153.52, 2 of 14 exchanges",
+  "09:17:18 all99      1630.22 -> 1630.20 h, 83 s | 19.75 to 430.98 h: 1630.22 -> 1630.22 h, free 376.24, program 375.61, 0 of 0 exchanges",
+  "09:18:15 all90      921.31 -> 921.31 h, 57 s | 143.73 to 263.31 h: 921.31 -> 921.31 h, free 116.96, program 117.49, 0 of 0 exchanges",
+  "09:18:35 magic90    167.76 -> 167.76 h, 19 s | 68.21 to 128.21 h: 167.76 -> 167.76 h, free 99.23, program 99.23, 0 of 0 exchanges",
+  "09:20:25 all80      551.48 -> 551.48 h, 110 s | 230.98 to 326.92 h: 551.48 -> 551.48 h, free 63.03, program 62.89, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:06:33 astro90    71.012 -> 71.012 h 9 blocks 10540 near 71.0 | guards 0.00/0 unload 0.00/0 trim 0.00/0 kitchen 0.00/0 omit 0.00/1 invest 0.00/46 anneal 0.00/88 hoist 0.00/0 coins 0.00/0 forgo 0.00/0 looks 0.00/0 later",
-  "09:06:58 summ10     0.972 -> 0.972 h 8 blocks 2839",
-  "09:07:37 summ20     1.846 -> 1.841 h 16 blocks 3424 fish70@0.3 1.8"
+  "09:18:30 summ50     11.331 -> 11.331 h 53 blocks 1438 smith70@1.0 11.4",
+  "09:18:36 summ60     23.650 -> 23.650 h 55 blocks 466",
+  "09:19:07 summ70     41.421 -> 41.421 h 59 blocks 243"
  ]
 }
