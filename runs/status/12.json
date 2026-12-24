@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:13",
+ "time": "2026-12-24T07:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.3,
+ "load": 5.1,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "07:01:14 all90      923.52 -> 923.52 h, 70 s | 15.12 to 177.90 h: 923.52 -> 923.52 h, free 194.86, program 194.45, 0 of 0 exchanges",
-  "07:02:28 item_Dragon_Enhancement_Superior 844.49 -> 827.26 h, 74 s | 9.70 to 266.84 h: 827.26 -> 827.26 h, free 39.18, program 38.25, 0 of 7 exchanges",
-  "07:04:20 all80      551.71 -> 551.68 h, 111 s | 230.31 to 353.45 h: 551.71 -> 551.71 h, free 75.66, program 75.64, 0 of 0 exchanges",
   "07:10:17 all99      1640.23 -> 1640.21 h, 356 s | 507.18 to 972.59 h: 1640.23 -> 1640.23 h, free 392.40, program 385.72, 0 of 7 exchanges",
   "07:10:48 mine99m    465.98 -> 465.98 h, 30 s | 58.07 to 157.18 h: 465.98 -> 465.98 h, free 109.89, program 109.07, 0 of 7 exchanges",
-  "07:12:49 all90      923.21 -> 923.21 h, 121 s | 291.86 to 490.31 h: 923.21 -> 923.21 h, free 175.83, program 179.05, 0 of 0 exchanges"
+  "07:12:49 all90      923.21 -> 923.21 h, 121 s | 291.86 to 490.31 h: 923.21 -> 923.21 h, free 175.83, program 179.05, 0 of 0 exchanges",
+  "07:14:51 all99      1640.20 -> 1636.33 h, 121 s | 209.98 to 572.99 h: 1640.20 -> 1640.20 h, free 337.21, program 337.03, 0 of 0 exchanges",
+  "07:14:54 agi90      125.09 -> 125.09 h, 2 s | 57.66 to 117.66 h: 125.09 -> 125.09 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "07:17:53 all99      1636.33 -> 1636.33 h, 179 s | 741.64 to 1073.29 h: 1636.33 -> 1636.33 h, free 270.76, program 270.01, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:08:53 wc99       138.235 -> 138.235 h 53 blocks 1199 | unload 0.00/0 invest 0.00/81 later 0.00/3 guards 0.00/1 hoist 0.00/3 omit 0.00/6 anneal 0.00/41 kitchen 0.00/0 coins 0.00/0 forgo 0.00/1 looks 0.00/0 trim 0.00/0",
-  "07:09:01 mine99m    465.995 -> 465.979 h 123 blocks 0 | ladder 0.01/39 later 0.00/3 forgo 0.00/1 rungs 0.00/15 rotate 0.00/0 looks 0.00/0 spread 0.00/15 hoist 0.00/11 kitchen 0.00/0 guards 0.00/0 omit 0.00/4 coins 0.00/0",
-  "07:11:11 smith99m   774.384 -> 772.601 h 667 blocks 61 | ladder 0.97/15 trim 0.46/4 stretch 0.21/19 spread 0.07/15 looks 0.06/15 later 0.00/15 shift 0.00/16 kitchen 0.00/0 omit 0.00/15 rotate 0.00/0 unload 0.00/12 coins "
+  "07:16:01 all99      1640.393 -> 1640.203 h 1191 blocks 56 | trim 0.16/23 stretch 0.02/78 later 0.00/75 forgo 0.00/41 invest 0.00/75 omit 0.00/76 guards 0.00/103 coins 0.00/76 kitchen 0.00/48 unload 0.00/55 looks 0.00/78 ",
+  "07:16:29 fire99m    817.762 -> 817.712 h 151 blocks 0 | later 0.03/4 trim 0.02/0 stretch 0.00/33 hoist 0.00/15 forgo 0.00/2 invest 0.00/16 rungs 0.00/15 looks 0.00/7 coins 0.00/0 spread 0.00/0 omit 0.00/4 kitchen 0.00/0 ",
+  "07:18:20 fletch99m  965.928 -> 964.310 h 213 blocks 67 | looks 0.45/15 omit 0.39/7 trim 0.31/3 forgo 0.18/2 shift 0.17/16 hoist 0.08/8 stretch 0.03/15 kitchen 0.00/0 ladder 0.00/15 rotate 0.00/0 rungs 0.00/15 invest 0.00"
  ]
 }
