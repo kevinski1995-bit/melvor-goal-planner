@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:41",
+ "time": "2026-12-24T10:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 5.7,
+ "load": 4.8,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "10:18:21 item_Burning_Madness_Gloves 1805.59 -> 1805.59 h, 237 s | program 34.02 h 320954 columns FAIL 1 TypeError: U[k] is not iterable",
-  "10:20:54 all99      1622.37 -> 1622.37 h, 153 s | 158.60 to 420.39 h: 1622.37 -> 1622.37 h, free 257.06, program 256.84, 0 of 0 exchanges",
   "10:23:57 all90      919.92 -> 919.92 h, 183 s | 108.18 to 259.54 h: 919.92 -> 919.92 h, free 125.31, program 124.79, 0 of 7 exchanges",
   "10:30:25 item_Gods_Enhancement_Superior 1273.19 -> 1273.19 h, 388 s | 0.00 to 818.19 h: 1273.19 -> 1273.19 h, free 341.63, program 330.82, 0 of 7 exchanges",
   "10:34:30 all80      551.45 -> 551.45 h, 244 s | 146.52 to 523.88 h: 551.45 -> 551.45 h, free 250.18, program 249.57, 0 of 0 exchanges",
-  "10:39:33 all99      1621.19 -> 1620.22 h, 303 s | 421.33 to 924.52 h: 1621.19 -> 1621.19 h, free 448.61, program 446.46, 0 of 7 exchanges"
+  "10:39:33 all99      1621.19 -> 1620.22 h, 303 s | 421.33 to 924.52 h: 1621.19 -> 1621.19 h, free 448.61, program 446.46, 0 of 7 exchanges",
+  "10:41:30 item_Shield_Of_Ranged_Power 1931.58 -> 1931.58 h, 116 s | 788.58 to 1192.53 h: 1931.58 -> 1931.58 h, free 81.49, program 81.49, 0 of 0 exchanges",
+  "10:44:31 all90      919.79 -> 919.79 h, 181 s | 289.61 to 531.11 h: 919.79 -> 919.79 h, free 218.79, program 221.80, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:37:37 item_Slayer_Upgrade_Kit_Master 1124.671 -> 1116.067 h 533 blocks 17 | trim 8.42/14 kitchen 0.18/16 invest 0.00/18 later 0.00/15 hoist 0.00/27 omit 0.00/15 looks 0.00/18 coins 0.00/26",
-  "10:40:53 item_Slayer_Wizard_Robes_Master 1270.230 -> 1259.941 h 576 blocks 31 mine70@9.6 1289.8 | forgo 10.26/15 trim 0.03/18 stretch 0.00/20 unload 0.00/12 looks 0.00/21 coins 0.00/0 hoist 0.00/22 kitchen 0.00/7 guards ",
-  "10:41:09 item_Cursed_Hands 1207.306 -> 1141.412 h 538 blocks 17 behind item_Slayer_Leather_Body_Master 1141.6 | kitchen 0.10/22 stretch 0.08/17 looks 0.03/21 hoist 0.00/26 invest 0.00/18 coins 0.00/29"
+  "10:41:09 item_Cursed_Hands 1207.306 -> 1141.412 h 538 blocks 17 behind item_Slayer_Leather_Body_Master 1141.6 | kitchen 0.10/22 stretch 0.08/17 looks 0.03/21 hoist 0.00/26 invest 0.00/18 coins 0.00/29",
+  "10:43:46 item_Stinging_Essence 1171.236 -> 1165.177 h 586 blocks 0 | stretch 5.86/21 later 0.20/15 invest 0.00/17 looks 0.00/15 hoist 0.00/21 kitchen 0.00/20 omit 0.00/15 forgo 0.00/11",
+  "10:43:49 item_Slayer_Leather_Body_Master 1050.839 -> 1044.120 h 525 blocks 65 | looks 3.51/17 later 1.90/15 stretch 0.65/24 trim 0.60/4 kitchen 0.05/8 hoist 0.00/26 guards 0.00/2 unload 0.00/11 coins 0.00/0 omit 0.00/15 "
  ]
 }
