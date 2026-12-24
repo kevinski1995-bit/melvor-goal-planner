@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:32",
+ "time": "2026-12-24T10:37",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
+ "load": 4.7,
  "free": 5.5,
  "lp": true,
  "trade": [
-  "10:14:20 all80      551.47 -> 551.47 h, 260 s | 0.00 to 365.69 h: 551.47 -> 551.47 h, free 298.47, program 297.28, 0 of 7 exchanges",
-  "10:18:59 all99      1622.62 -> 1622.37 h, 278 s | 0.00 to 973.38 h: 1622.62 -> 1622.62 h, free 865.35, program 862.89, 0 of 0 exchanges",
-  "10:21:00 item_Gods_Enhancement_3_Augmented 825.77 -> 820.85 h, 121 s | 212.33 to 316.94 h: 825.77 -> 820.85 h, free 66.09, program 65.45, 2 of 10 exchanges",
   "10:24:16 all90      919.92 -> 919.85 h, 195 s | 109.14 to 344.94 h: 919.92 -> 919.92 h, free 185.68, program 184.78, 0 of 7 exchanges",
   "10:29:36 all99      1621.59 -> 1621.47 h, 320 s | 858.09 to 1075.01 h: 1621.59 -> 1621.59 h, free 129.98, program 124.84, 0 of 7 exchanges",
-  "10:30:33 pray99     271.29 -> 271.29 h, 56 s | 9.38 to 93.97 h: 271.29 -> 271.29 h, free 4.68, program 4.45, 0 of 7 exchanges"
+  "10:30:33 pray99     271.29 -> 271.29 h, 56 s | 9.38 to 93.97 h: 271.29 -> 271.29 h, free 4.68, program 4.45, 0 of 7 exchanges",
+  "10:35:08 all99      1621.47 -> 1621.19 h, 274 s | 437.29 to 844.97 h: 1621.47 -> 1621.47 h, free 364.45, program 356.28, 0 of 7 exchanges",
+  "10:36:10 all90      919.81 -> 919.81 h, 61 s | 123.06 to 272.69 h: 919.81 -> 919.81 h, free 133.25, program 132.89, 0 of 0 exchanges",
+  "10:36:25 astro99    149.87 -> 149.87 h, 15 s | 11.66 to 71.66 h: 149.87 -> 149.87 h, free 94.71, program 94.71, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:28:00 att50      8.778 -> 8.778 h 52 blocks 199",
-  "10:29:43 att60      16.838 -> 16.838 h 52 blocks 124",
-  "10:30:38 att70      30.230 -> 30.230 h 90 blocks 91 near 33.6"
+  "10:36:37 str10      0.231 -> 0.231 h 11 blocks 6162 near 0.2",
+  "10:37:02 str20      0.752 -> 0.752 h 16 blocks 1476",
+  "10:37:40 str30      1.825 -> 1.825 h 18 blocks 944 str10@0.1 1.8"
  ]
 }
