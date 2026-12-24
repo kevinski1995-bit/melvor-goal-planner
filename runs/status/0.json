@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:39",
+ "time": "2026-12-24T02:44",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.5,
- "free": 5.4,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "01:42:59 all60      141.45 -> 141.45 h, 2 s | stored under other rules",
-  "01:55:31 all99m_over 6177.52 -> 6100.23 h, 752 s | 2674.88 to 3775.93 h: 6177.50 -> 6176.83 h, free 912.26, program 869.36, 1 of 4 exchanges",
-  "01:55:33 rune99m_over 732.62 -> 732.62 h, 2 s | stored under other rules",
   "02:02:45 all90      960.14 -> 960.14 h, 431 s | 395.14 to 529.71 h: 960.14 -> 960.14 h, free 127.50, program 125.33, 0 of 7 exchanges",
   "02:18:26 all99m_over 6084.87 -> 6076.84 h, 549 s | 4494.38 to 5770.99 h: 6084.19 -> 6076.84 h, free 1042.44, program 964.54, 4 of 9 exchanges",
-  "02:34:38 all99m_over 6076.84 -> 6074.62 h, 622 s | 3894.42 to 5611.15 h: 6076.46 -> 6076.46 h, free 1458.17, program 1360.48, 0 of 5 exchanges"
+  "02:34:38 all99m_over 6076.84 -> 6074.62 h, 622 s | 3894.42 to 5611.15 h: 6076.46 -> 6076.46 h, free 1458.17, program 1360.48, 0 of 5 exchanges",
+  "02:41:15 all99      1678.77 -> 1678.73 h, 396 s | 453.34 to 963.63 h: 1678.77 -> 1678.77 h, free 458.16, program 452.14, 0 of 7 exchanges",
+  "02:41:18 agi90      125.14 -> 125.14 h, 2 s | 16.90 to 76.90 h: 125.14 -> 125.14 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "02:43:39 all99      1678.73 -> 1678.73 h, 141 s | 456.40 to 800.89 h: 1678.73 -> 1678.73 h, free 306.56, program 306.30, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:27:45 craft20    0.418 -> 0.418 h 7 blocks 2242",
-  "02:28:05 gp100k     1.894 -> 1.894 h 10 blocks 1548",
-  "02:28:45 att10      0.255 -> 0.255 h 11 blocks 3158"
+  "02:42:38 all90      954.858 -> 946.930 h 943 blocks 107 | later 3.69/76 unload 2.60/186 stretch 1.41/160 trim 0.13/18 forgo 0.09/28 looks 0.00/75 hoist 0.00/153 coins 0.00/0 guards 0.00/24 kitchen 0.00/14 invest 0.00/75",
+  "02:42:49 att60      16.944 -> 16.944 h 64 blocks 195 att99@0.8 17.2",
+  "02:43:32 att70      30.237 -> 30.237 h 89 blocks 131 near 41.1"
  ]
 }
