@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T11:50",
- "stage": "check",
+ "time": "2026-12-24T11:55",
+ "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 2.6,
- "free": 9.7,
+ "load": 5.6,
+ "free": 8.5,
  "lp": true,
  "trade": [
   "10:35:22 all99      1621.59 -> 1621.19 h, 279 s | 35.07 to 512.36 h: 1621.59 -> 1621.59 h, free 419.13, program 415.82, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "10:44:41 hp80       106.57 -> 106.57 h, 48 s | 7.67 to 67.67 h: 106.57 -> 106.57 h, free 4.38, program 4.35, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:41:42 slay80     116.217 -> 116.217 h 156 blocks 35 | coins 0.00/18 guards 0.00/0 omit 0.00/18 invest 0.00/32 hoist 0.00/30 trim 0.00/3 forgo 0.00/7 later 0.00/0 unload 0.00/12 kitchen 0.00/0 looks 0.00/0 stretch 0.00",
   "10:43:13 pray80     103.649 -> 103.636 h 168 blocks 36 smith99@2.0 103.6 | omit 0.01/39 hoist 0.00/18 unload 0.00/21 guards 0.00/0 stretch 0.00/16 kitchen 0.00/1 later 0.00/0 forgo 0.00/15 invest 0.00/15 looks 0.00/10 tr",
-  "10:45:10 slay90     236.406 -> 236.389 h 172 blocks 303 | stretch 0.02/31 guards 0.00/0 later 0.00/5 trim 0.00/3 hoist 0.00/31 kitchen 0.00/2 omit 0.00/15 unload 0.00/11 invest 0.00/15 forgo 0.00/5 coins 0.00/18 looks 0."
+  "10:45:10 slay90     236.406 -> 236.389 h 172 blocks 303 | stretch 0.02/31 guards 0.00/0 later 0.00/5 trim 0.00/3 hoist 0.00/31 kitchen 0.00/2 omit 0.00/15 unload 0.00/11 invest 0.00/15 forgo 0.00/5 coins 0.00/18 looks 0.",
+  "11:54:21 round 0: 594 goals, 30 s each"
  ]
 }
