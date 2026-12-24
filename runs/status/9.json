@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:33",
+ "time": "2026-12-24T00:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.7,
+ "load": 5,
+ "free": 9.2,
  "lp": true,
  "trade": [
-  "00:09:44 all99      1600.93 -> 1600.84 h, 299 s | 476.73 to 845.91 h: 1600.93 -> 1600.93 h, free 326.44, program 313.63, 0 of 7 exchanges",
   "00:12:08 smith99m   824.83 -> 823.42 h, 144 s | 189.51 to 688.98 h: 824.83 -> 823.42 h, free 498.09, program 464.60, 1 of 10 exchanges",
   "00:15:10 all99      1600.83 -> 1600.30 h, 182 s | 139.90 to 547.06 h: 1600.57 -> 1600.57 h, free 349.33, program 346.36, 0 of 7 exchanges",
   "00:23:40 all99m_over 6022.44 -> 6022.44 h, 509 s | 4318.10 to 5274.45 h: 6022.44 -> 6022.44 h, free 910.48, program 878.78, 0 of 7 exchanges",
   "00:24:10 thiev99m   558.32 -> 558.32 h, 30 s | 99.98 to 230.07 h: 558.32 -> 558.32 h, free 144.11, program 144.14, 0 of 0 exchanges",
-  "00:28:30 all90      936.91 -> 936.91 h, 259 s | 152.22 to 381.49 h: 936.91 -> 936.91 h, free 124.99, program 124.38, 0 of 7 exchanges"
+  "00:28:30 all90      936.91 -> 936.91 h, 259 s | 152.22 to 381.49 h: 936.91 -> 936.91 h, free 124.99, program 124.38, 0 of 7 exchanges",
+  "00:38:38 all99      1598.03 -> 1598.03 h, 289 s | 881.54 to 1107.13 h: 1598.03 -> 1598.03 h, free 152.90, program 151.53, 0 of 7 exchanges"
  ],
  "plans": [
-  "00:27:52 att60      17.156 -> 17.052 h 64 blocks 245",
-  "00:29:00 att70      30.241 -> 30.241 h 112 blocks 290 dung_StrongholdOfMagic@0.0 30.2",
-  "00:31:40 att80      60.079 -> 59.970 h 133 blocks 393 | stretch 0.08/60 looks 0.03/25 hoist 0.00/8 coins 0.00/0 trim 0.00/1 invest 0.00/31 guards 0.00/0 later 0.00/0 kitchen 0.00/3 forgo 0.00/7"
+  "00:36:31 smith99m   810.156 -> 803.045 h 685 blocks 150 mine99m_over@77.9 870.4 | hoist 2.65/13 spread 2.12/15 trim 0.85/4 forgo 0.76/7 stretch 0.27/21 rungs 0.22/15 looks 0.21/12 later 0.03/15 guards 0.00/1 invest 0.00/",
+  "00:36:55 cook99m    665.181 -> 664.570 h 300 blocks 185 | stretch 0.52/20 invest 0.08/31 kitchen 0.01/10 hoist 0.00/10 shift 0.00/15 looks 0.00/3 forgo 0.00/3 later 0.00/8 spread 0.00/15 coins 0.00/5 guards 0.00/0 rotate",
+  "00:38:23 fire99m    826.655 -> 826.609 h 161 blocks 367 | shift 0.04/37 hoist 0.00/8 stretch 0.00/22 looks 0.00/7 coins 0.00/0 spread 0.00/15 guards 0.00/2 forgo 0.00/3 kitchen 0.00/0 invest 0.00/15 rotate 0.00/0 trim 0."
  ]
 }
