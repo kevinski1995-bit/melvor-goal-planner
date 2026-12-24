@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:23",
+ "time": "2026-12-24T05:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 7.4,
+ "load": 4.7,
+ "free": 6.4,
  "lp": true,
  "trade": [
-  "05:08:44 all80      552.35 -> 552.33 h, 84 s | 153.88 to 274.44 h: 552.35 -> 552.35 h, free 103.17, program 103.10, 0 of 0 exchanges",
-  "05:14:25 all99      1644.39 -> 1644.39 h, 341 s | 696.78 to 1180.61 h: 1644.39 -> 1644.39 h, free 401.50, program 387.14, 0 of 7 exchanges",
   "05:18:28 item_Worm_Spike 1235.75 -> 1235.54 h, 243 s | 95.02 to 384.69 h: 1235.75 -> 1235.54 h, free 197.82, program 197.11, 1 of 11 exchanges",
   "05:20:47 all90      925.62 -> 925.15 h, 138 s | 126.22 to 314.95 h: 925.62 -> 925.62 h, free 151.68, program 152.61, 0 of 0 exchanges",
   "05:23:07 all99      1643.98 -> 1643.98 h, 139 s | 566.70 to 764.32 h: 1643.98 -> 1643.98 h, free 202.93, program 202.82, 0 of 0 exchanges",
-  "05:23:21 range99    223.44 -> 223.10 h, 14 s | 83.71 to 143.71 h: 223.10 -> 223.10 h, free 0.00, program 0.00, 0 of 0 exchanges"
+  "05:23:21 range99    223.44 -> 223.10 h, 14 s | 83.71 to 143.71 h: 223.10 -> 223.10 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "05:25:09 all99      1643.98 -> 1643.90 h, 108 s | 241.90 to 723.85 h: 1643.98 -> 1643.98 h, free 462.46, program 461.09, 0 of 0 exchanges",
+  "05:27:47 all90      925.09 -> 925.05 h, 158 s | 319.88 to 558.24 h: 925.05 -> 925.05 h, free 210.21, program 209.81, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:21:26 dung_Frozen_Cove 3.682 -> 3.682 h 67 blocks 255",
-  "05:21:58 dung_Deep_Sea_Ship 4.237 -> 4.203 h 50 blocks 234",
-  "05:22:59 dung_Volcanic_Cave 19.415 -> 19.411 h 114 blocks 248 fire10@0.0 19.4"
+  "05:26:47 all80      552.331 -> 552.089 h 656 blocks 298 | stretch 0.18/213 invest 0.07/227 hoist 0.00/21 guards 0.00/17 trim 0.00/3 omit 0.00/75 later 0.00/75 looks 0.00/61 coins 0.00/0 unload 0.00/109 forgo 0.00/9 kitch",
+  "05:27:18 dung_Hall_of_Wizards 4.435 -> 4.436 h 83 blocks 218",
+  "05:28:14 dung_Air_God_Dungeon 53.926 -> 53.903 h 198 blocks 173 dung_StrongholdOfTheUndead@1.0 54.1"
  ]
 }
