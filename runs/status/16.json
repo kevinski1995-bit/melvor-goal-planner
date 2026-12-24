@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:10",
+ "time": "2026-12-24T12:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 7,
- "free": 8.4,
+ "load": 5.7,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "11:56:07 all90      919.78 -> 919.78 h, 100 s | 82.02 to 254.99 h: 919.78 -> 919.78 h, free 146.62, program 146.72, 0 of 0 exchanges",
   "11:56:14 astro99    149.87 -> 149.87 h, 6 s | 58.27 to 118.27 h: 149.87 -> 149.87 h, free 78.86, program 78.86, 0 of 0 exchanges",
   "11:57:34 all80      551.45 -> 551.45 h, 80 s | 150.25 to 305.36 h: 551.45 -> 551.45 h, free 139.79, program 155.89, 0 of 0 exchanges",
   "12:05:19 all99      1618.75 -> 1618.73 h, 464 s | 158.38 to 1020.87 h: 1618.75 -> 1618.75 h, free 762.01, program 754.06, 0 of 5 exchanges",
   "12:10:05 all90      919.78 -> 919.78 h, 196 s | 141.50 to 406.60 h: 919.78 -> 919.78 h, free 244.38, program 243.30, 0 of 7 exchanges",
-  "12:10:12 astro99    149.87 -> 149.87 h, 6 s | 18.83 to 78.83 h: 149.87 -> 149.87 h, free 77.65, program 77.65, 0 of 0 exchanges"
+  "12:10:12 astro99    149.87 -> 149.87 h, 6 s | 18.83 to 78.83 h: 149.87 -> 149.87 h, free 77.65, program 77.65, 0 of 0 exchanges",
+  "12:13:58 all80      551.45 -> 551.45 h, 226 s | 0.00 to 312.28 h: 551.45 -> 551.45 h, free 279.79, program 278.85, 0 of 7 exchanges"
  ],
  "plans": [
-  "12:08:37 own_agi_HeatTrap - -> 32.407 h 67 blocks 422",
-  "12:08:57 att20      0.867 -> 0.867 h 18 blocks 731",
-  "12:09:27 att40      4.277 -> 4.277 h 27 blocks 329  4.3"
+  "12:12:15 att50      8.778 -> 8.777 h 52 blocks 197",
+  "12:13:15 att60      16.838 -> 16.827 h 52 blocks 140  16.8",
+  "12:13:44 mast_Ent50 24.126 -> 24.110 h 54 blocks 648"
  ]
 }
