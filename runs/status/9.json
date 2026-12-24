@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:03",
+ "time": "2026-12-24T10:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 4.6,
+ "load": 6.5,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "09:36:10 smith99m   755.82 -> 755.72 h, 104 s | 156.13 to 308.99 h: 755.82 -> 755.72 h, free 153.36, program 151.12, 1 of 12 exchanges",
-  "09:41:42 all99      1627.95 -> 1627.95 h, 159 s | 478.23 to 764.16 h: 1627.95 -> 1627.95 h, free 252.21, program 251.95, 0 of 0 exchanges",
   "09:49:13 all90      920.79 -> 920.60 h, 450 s | 277.17 to 820.50 h: 920.79 -> 920.79 h, free 341.52, program 338.22, 0 of 1 exchanges",
   "09:54:31 item_Shield_Of_Melee_Power 1942.31 -> 1942.31 h, 318 s | 153.91 to 986.87 h: 1942.31 -> 1942.31 h, free 148.21, program 147.80, 0 of 0 exchanges",
   "09:55:44 all80      551.47 -> 551.47 h, 72 s | 0.00 to 221.93 h: 551.47 -> 551.47 h, free 211.09, program 245.76, 0 of 0 exchanges",
-  "09:58:35 all99      1626.11 -> 1625.66 h, 170 s | 742.02 to 1043.15 h: 1626.11 -> 1626.11 h, free 257.80, program 257.16, 0 of 0 exchanges"
+  "09:58:35 all99      1626.11 -> 1625.66 h, 170 s | 742.02 to 1043.15 h: 1626.11 -> 1626.11 h, free 257.80, program 257.16, 0 of 0 exchanges",
+  "10:05:14 item_Undead_Essence 1228.17 -> 1228.17 h, 399 s | 0.00 to 829.38 h: 1228.17 -> 1228.17 h, free 342.54, program 331.65, 0 of 7 exchanges",
+  "10:08:25 all90      920.31 -> 920.31 h, 190 s | 0.00 to 215.46 h: 920.31 -> 920.31 h, free 210.27, program 208.94, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:58:27 dung_Miolite_Caves 9.626 -> 9.621 h 57 blocks 145",
-  "10:00:21 dung_Fire_God_Dungeon 190.389 -> 185.618 h 303 blocks 0 behind all50 206.5 | omit 3.28/31 trim 1.12/11 forgo 0.24/8 stretch 0.08/16 kitchen 0.02/9 looks 0.02/15 hoist 0.01/15 coins 0.00/3 later 0.00/0 unload 0.0",
-  "10:00:47 dung_Infernal_Stronghold 112.915 -> 108.646 h 172 blocks 33 | hoist 1.77/25 stretch 1.07/19 trim 0.75/3 omit 0.34/47 coins 0.25/5 forgo 0.09/7 looks 0.00/3 guards 0.00/0 kitchen 0.00/1 unload 0.00/14 invest 0.00"
+  "10:04:24 all90      920.596 -> 920.315 h 911 blocks 156 | stretch 0.28/135 coins 0.00/0 trim 0.00/3 unload 0.00/57 kitchen 0.00/24 later 0.00/123 guards 0.00/7 looks 0.00/75 forgo 0.00/15 invest 0.00/156 omit 0.00/75 hoi",
+  "10:04:57 dung_StrongholdOfMagic 26.854 -> 26.850 h 118 blocks 113",
+  "10:08:05 dung_StrongholdOfDragons 299.276 -> 299.029 h 280 blocks 0 behind slay80 313.3 | unload 0.05/39 stretch 0.04/17 trim 0.04/8 later 0.00/0 kitchen 0.00/2 looks 0.00/11 invest 0.00/17 coins 0.00/0 forgo 0.00/8 hois"
  ]
 }
