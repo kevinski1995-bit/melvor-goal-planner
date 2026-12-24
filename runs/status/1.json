@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:11",
+ "time": "2026-12-24T08:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 7.8,
+ "load": 5.6,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "07:59:43 all90      922.14 -> 922.14 h, 335 s | 103.01 to 476.73 h: 922.14 -> 922.14 h, free 314.41, program 313.45, 0 of 7 exchanges",
-  "08:00:19 summ90     129.98 -> 129.98 h, 36 s | 15.33 to 75.33 h: 129.98 -> 129.98 h, free 73.18, program 73.34, 0 of 0 exchanges",
-  "08:01:40 all80      551.55 -> 551.55 h, 80 s | 108.94 to 176.41 h: 551.55 -> 551.55 h, free 60.04, program 59.55, 0 of 7 exchanges",
   "08:09:29 all99      1630.23 -> 1630.22 h, 469 s | 0.00 to 876.08 h: 1630.23 -> 1630.23 h, free 804.45, program 800.65, 0 of 7 exchanges",
   "08:09:37 wc99m_over 273.39 -> 273.39 h, 7 s | 89.79 to 149.79 h: 273.39 -> 273.39 h, free 54.15, program 54.15, 0 of 0 exchanges",
-  "08:11:47 all90      921.79 -> 921.79 h, 129 s | 325.29 to 471.85 h: 921.79 -> 921.79 h, free 137.70, program 139.43, 0 of 0 exchanges"
+  "08:11:47 all90      921.79 -> 921.79 h, 129 s | 325.29 to 471.85 h: 921.79 -> 921.79 h, free 137.70, program 139.43, 0 of 0 exchanges",
+  "08:14:22 all99      1630.22 -> 1630.15 h, 154 s | 593.75 to 824.04 h: 1630.22 -> 1630.22 h, free 221.61, program 221.03, 0 of 0 exchanges",
+  "08:14:37 cook90     107.99 -> 107.99 h, 15 s | 23.93 to 83.93 h: 107.99 -> 107.99 h, free 82.73, program 82.71, 0 of 0 exchanges",
+  "08:16:16 all99      1630.15 -> 1630.15 h, 97 s | 261.71 to 462.06 h: 1630.15 -> 1630.15 h, free 165.53, program 165.35, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:07:18 dung_Deep_Sea_Ship 4.171 -> 4.171 h 50 blocks 167",
-  "08:10:38 all99      1635.226 -> 1630.217 h 1207 blocks 73 | later 4.90/456 forgo 0.10/18 stretch 0.01/79 invest 0.00/84 looks 0.00/87 guards 0.00/91",
-  "08:11:34 dung_Volcanic_Cave 19.392 -> 19.387 h 115 blocks 122"
+  "08:11:59 dung_Bandit_Base 2.809 -> 2.809 h 39 blocks 253",
+  "08:12:30 dung_Hall_of_Wizards 4.421 -> 4.421 h 75 blocks 274",
+  "08:13:39 dung_Air_God_Dungeon 53.438 -> 53.438 h 196 blocks 55 pray50@0.6 53.5"
  ]
 }
