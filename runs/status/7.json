@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:37",
+ "time": "2026-12-24T07:42",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 5,
+ "load": 5.3,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "07:28:02 all99      1635.83 -> 1635.83 h, 175 s | 572.48 to 808.04 h: 1635.83 -> 1635.83 h, free 235.05, program 234.41, 0 of 0 exchanges",
-  "07:28:45 agi99      243.54 -> 243.54 h, 43 s | 0.00 to 60.00 h: 243.54 -> 243.54 h, free 32.36, program 31.73, 0 of 7 exchanges",
   "07:31:10 all99      1635.83 -> 1635.83 h, 144 s | 627.00 to 846.95 h: 1635.83 -> 1635.83 h, free 196.44, program 196.05, 0 of 0 exchanges",
   "07:34:33 all90      922.86 -> 922.66 h, 202 s | 0.00 to 172.50 h: 922.86 -> 922.86 h, free 210.53, program 209.17, 0 of 7 exchanges",
   "07:35:17 cook99m    663.58 -> 663.58 h, 44 s | 477.89 to 635.62 h: 663.58 -> 663.58 h, free 156.78, program 156.68, 0 of 0 exchanges",
-  "07:36:19 all80      551.66 -> 551.66 h, 61 s | 51.74 to 199.39 h: 551.66 -> 551.66 h, free 141.99, program 142.04, 0 of 0 exchanges"
+  "07:36:19 all80      551.66 -> 551.66 h, 61 s | 51.74 to 199.39 h: 551.66 -> 551.66 h, free 141.99, program 142.04, 0 of 0 exchanges",
+  "07:41:15 all99      1635.70 -> 1635.65 h, 295 s | 506.10 to 896.08 h: 1635.70 -> 1635.70 h, free 357.69, program 355.04, 0 of 7 exchanges",
+  "07:42:27 dung_Infernal_Stronghold 115.83 -> 115.83 h, 71 s | 0.00 to 60.00 h: 115.83 -> 115.83 h, free 11.35, program 11.28, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:31:57 str50      7.782 -> 7.782 h 41 blocks 259 near 8.3",
-  "07:32:39 str60      15.093 -> 15.093 h 71 blocks 266",
-  "07:33:38 str70      26.838 -> 26.838 h 79 blocks 147 fire10@0.0 26.8"
+  "07:42:04 all60      141.471 -> 141.448 h 407 blocks 499 | stretch 0.02/348 hoist 0.00/31 forgo 0.00/35 trim 0.00/2 coins 0.00/105 looks 0.00/93 omit 0.00/150 guards 0.00/7 kitchen 0.00/15 later 0.00/32",
+  "07:42:29 def20      0.983 -> 0.983 h 11 blocks 654",
+  "07:42:32 def10      0.288 -> 0.288 h 9 blocks 4084 def50@0.0 0.3"
  ]
 }
