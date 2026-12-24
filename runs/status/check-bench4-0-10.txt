@@ -1,0 +1,16 @@
+0 2026-12-24T14:34:17 machine 1
+goal r10 own Rune_Fishing_Rod | seeds 20
+goal r70 1 Summoning_Familiar_Octopus + mastery Magic_Assistance_Potion 60 + Agility 80 | seeds 103
+r10 1 mod | 5:2.60 10:2.60 15:2.60 20:2.60 30:2.60 | 7 
+r10 1 al4 | 5:3.08 10:2.59 15:2.59 20:2.59 30:2.59 | 7 | anneal 20s 17.3, forgo 0s 0.0, line 1s 0.0
+r10 1 sl6 | 5:2.59 10:2.59 15:2.59 20:2.59 30:2.59 | 8 | line 4s 0.0, anneal 12s 0.0, forgo 0s 0.0, adopt 4s 0.0, heat 3s 0.0, cut 0s 0.0
+r10 1 slo6 | 5:2.60 10:2.60 15:2.60 20:2.60 30:2.59 | 7 | anneal 16s 0.2, cut 0s 0.0, line 3s 0.1, relay 0s 0.0, forgo 0s 0.0, adopt 4s 0.0, hoist 1s 0.1
+r70 1 mod | error TypeError: Cannot read properties of undefined (reading 'k')
+    at Search.drawn (/home/user/gpw/js/lab/planner.js:284:204)
+    at Search.room (/home/user/gpw/js/lab/planner.js:212:34)
+    at Search.fits (/home/user/gpw/js/lab/planner.js:326:20)
+    at Search.simulate (/home/user/gpw/js/lab/planner.
+r70 1 al4 | 5:129.22 10:120.61 15:98.93 20:98.34 30:92.19 | 145 | anneal 19s 29.3, hoist 1s 4.4, omit 1s 0.0, press 2s 0.0
+r70 1 sl6 | 5:80.77 10:80.64 15:80.57 20:80.50 30:80.50 | 88 | line 4s 0.1, anneal 8s 0.0, tidy 2s 0.1, sooner 2s 0.1, adopt 7s 0.0
+r70 1 slo6 | 5:80.65 10:80.50 15:80.04 20:80.01 30:80.00 | 82 | anneal 11s 0.2, tidy 1s 0.6, press 2s 0.0, hoist 2s 0.0, adopt 6s 0.0
+done

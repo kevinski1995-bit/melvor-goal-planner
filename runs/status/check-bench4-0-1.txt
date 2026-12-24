@@ -1,0 +1,12 @@
+0 2026-12-24T14:34:17 machine 1
+goal r1 100000 GP | seeds 
+goal r61 20000000 GP | seeds 89
+r1 1 mod | 5:0.82 10:0.82 15:0.82 20:0.82 30:0.82 | 4 
+r1 1 al4 | 5:0.82 10:0.82 15:0.82 20:0.82 30:0.82 | 4 | anneal 18s 0.0, tidy 0s 0.0, line 3s 0.0, cross 1s 0.0, sooner 3s 0.0, press 0s 0.0
+r1 1 sl6 | 5:0.82 10:0.82 15:0.82 20:0.82 30:0.82 | 5 | anneal 19s 0.3, omit 0s 0.0, line 1s 0.0, cross 1s 0.0, sooner 2s 0.0, hoist 0s 0.0
+r1 1 slo6 | 5:0.82 10:0.82 15:0.82 20:0.82 30:0.82 | 4 | anneal 20s 0.0, relay 0s 0.0, tidy 0s 0.0, line 3s 0.0, forgo 0s 0.0, press 0s 0.0
+r61 1 mod | 5:37.60 10:37.60 15:37.60 20:37.47 30:37.47 | 23 
+r61 1 al4 | 5:45.35 10:40.82 15:38.14 20:37.60 30:37.21 | 52 | anneal 18s 16.5, cut 2s 2.0, relay 1s 1.2, line 1s 0.0, heat 3s 0.0
+r61 1 sl6 | 5:41.17 10:40.57 15:39.83 20:38.84 30:38.15 | 64 | anneal 20s 4.0, tidy 1s 1.9, forgo 0s 1.7, press 0s 0.0
+r61 1 slo6 | 5:41.03 10:41.03 15:40.96 20:40.96 30:40.83 | 76 | anneal 13s 0.5, press 1s 0.0, line 0s 0.0, omit 1s 0.0, adopt 7s 0.0, hoist 1s 0.0
+done

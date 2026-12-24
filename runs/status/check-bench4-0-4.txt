@@ -1,0 +1,12 @@
+0 2026-12-24T14:34:18 machine 1
+goal r4 379 Water_Acolyte_Wizard_Hat | seeds 7
+goal r64 Woodcutting 60 + 100000 GP | seeds 17
+r4 1 mod | 5:2.14 10:2.14 15:2.14 20:2.13 30:2.13 | 9 
+r4 1 al4 | 5:2.21 10:2.13 15:2.13 20:2.13 30:2.12 | 12 | anneal 14s 4.0, cut 0s 0.0, press 0s 0.0, sooner 2s 0.0, tidy 0s 0.0, line 4s 0.4, heat 3s 0.0
+r4 1 sl6 | 5:2.15 10:2.15 15:2.15 20:2.15 30:2.14 | 13 | anneal 17s 0.4, press 0s 0.0, tidy 0s 0.0, adopt 3s 0.0, line 3s 0.0, cut 0s 0.0, hoist 0s 0.0
+r4 1 slo6 | 5:2.15 10:2.15 15:2.15 20:2.14 30:2.14 | 10 | anneal 17s 0.7, forgo 0s 0.0, relay 0s 0.0, adopt 1s 0.2, line 2s 0.0, press 0s 0.0, heat 4s 0.0
+r64 1 mod | 5:12.45 10:12.45 15:12.44 20:12.44 30:12.44 | 14 
+r64 1 al4 | 5:12.77 10:12.37 15:12.37 20:12.37 30:12.37 | 18 | anneal 21s 4.6, press 1s 0.5, sooner 0s 0.1, line 3s 0.0, cross 1s 0.0
+r64 1 sl6 | 5:12.06 10:12.06 15:11.66 20:11.65 30:11.65 | 19 | line 1s 0.0, anneal 17s 3.4, cross 1s 0.0, cut 0s 0.0, hoist 1s 0.0, adopt 2s 0.0, sooner 2s 0.0
+r64 1 slo6 | 5:12.29 10:11.67 15:11.67 20:11.63 30:11.63 | 14 | anneal 18s 5.2, press 0s 0.0, forgo 0s 0.0, cut 0s 0.3, line 2s 0.0, relay 0s 0.0, adopt 3s 0.0
+done
