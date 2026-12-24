@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:14",
+ "time": "2026-12-24T02:19",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.7,
- "free": 6.6,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "01:57:38 all70      271.75 -> 271.75 h, 122 s | 14.45 to 74.45 h: 271.75 -> 271.75 h, free 54.10, program 53.48, 0 of 7 exchanges",
-  "01:58:55 all90      960.14 -> 960.14 h, 76 s | 49.48 to 281.12 h: 960.14 -> 960.14 h, free 199.77, program 199.51, 0 of 0 exchanges",
-  "02:03:10 item_Undead_Essence 2912.55 -> 2911.51 h, 254 s | 577.32 to 1139.42 h: 2911.51 -> 2911.51 h, free 455.85, program 442.55, 0 of 7 exchanges",
-  "02:05:35 all60      143.85 -> 143.64 h, 145 s | 43.86 to 103.86 h: 143.85 -> 143.85 h, free 39.39, program 39.17, 0 of 7 exchanges",
   "02:12:12 all99      1683.10 -> 1683.10 h, 159 s | 476.63 to 975.99 h: 1683.10 -> 1683.10 h, free 411.15, program 410.39, 0 of 0 exchanges",
-  "02:12:35 fire99m_over 790.69 -> 790.69 h, 22 s | 49.71 to 202.04 h: 790.69 -> 790.69 h, free 197.38, program 197.38, 0 of 0 exchanges"
+  "02:12:35 fire99m_over 790.69 -> 790.69 h, 22 s | 49.71 to 202.04 h: 790.69 -> 790.69 h, free 197.38, program 197.38, 0 of 0 exchanges",
+  "02:14:31 all70      270.20 -> 270.20 h, 116 s | 67.82 to 149.64 h: 270.20 -> 270.20 h, free 78.20, program 78.16, 0 of 0 exchanges",
+  "02:15:18 all90      958.81 -> 958.81 h, 46 s | 49.16 to 234.01 h: 958.81 -> 958.81 h, free 167.24, program 167.23, 0 of 0 exchanges",
+  "02:15:24 hp80       106.79 -> 106.79 h, 5 s | 42.27 to 102.27 h: 106.79 -> 106.79 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "02:17:08 all60      142.47 -> 142.47 h, 103 s | 19.60 to 79.60 h: 142.47 -> 142.47 h, free 48.94, program 48.09, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:13:05 agi90      125.503 -> 125.135 h 50 blocks 1729 near 125.1 | anneal 0.00/81 forgo 0.00/8 invest 0.00/30 guards 0.00/1 trim 0.00/0 later 0.00/1 coins 0.00/0 looks 0.00/0 unload 0.00/0 hoist 0.00/14 kitchen 0.00/0",
-  "02:13:11 astro10    0.192 -> 0.192 h 1 blocks 69541",
-  "02:13:46 astro20    0.405 -> 0.405 h 2 blocks 49544 agi80 0.4"
+  "02:14:48 astro40    1.443 -> 1.443 h 4 blocks 28365",
+  "02:15:29 astro50    2.887 -> 2.887 h 5 blocks 34788 all70 2.9",
+  "02:15:54 astro60    6.080 -> 6.080 h 6 blocks 23862"
  ]
 }
