@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:41",
+ "time": "2026-12-24T04:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 7.2,
+ "load": 5,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "04:21:47 all99      1649.38 -> 1648.78 h, 115 s | 163.17 to 390.05 h: 1649.38 -> 1649.38 h, free 220.86, program 220.26, 0 of 0 exchanges",
-  "04:29:09 all90      931.34 -> 931.34 h, 441 s | 73.49 to 705.10 h: 931.34 -> 931.34 h, free 436.78, program 429.90, 0 of 3 exchanges",
   "04:29:41 item_Ancient_Platebody_T_G 200.84 -> 200.84 h, 32 s | 129.55 to 189.55 h: 200.84 -> 200.84 h, free 13.26, program 13.26, 0 of 0 exchanges",
   "04:31:34 all80      552.97 -> 552.97 h, 112 s | 103.44 to 213.69 h: 552.97 -> 552.97 h, free 101.14, program 100.94, 0 of 0 exchanges",
   "04:33:36 all99      1648.50 -> 1648.50 h, 121 s | 186.83 to 532.29 h: 1648.50 -> 1648.50 h, free 323.09, program 322.93, 0 of 0 exchanges",
-  "04:39:33 all80      552.69 -> 552.69 h, 172 s | 113.83 to 289.25 h: 552.69 -> 552.69 h, free 154.49, program 153.11, 0 of 7 exchanges"
+  "04:39:33 all80      552.69 -> 552.69 h, 172 s | 113.83 to 289.25 h: 552.69 -> 552.69 h, free 154.49, program 153.11, 0 of 7 exchanges",
+  "04:43:45 all99      1647.04 -> 1646.03 h, 251 s | 178.26 to 515.88 h: 1647.04 -> 1647.04 h, free 308.42, program 305.87, 0 of 7 exchanges",
+  "04:45:00 dung_Infernal_Stronghold 147.09 -> 147.09 h, 75 s | 0.00 to 60.00 h: 147.09 -> 147.09 h, free 54.00, program 51.99, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:40:53 summ90     129.982 -> 129.982 h 176 blocks 524 near 140.5 | coins 0.00/0 omit 0.00/16 later 0.00/5 stretch 0.00/59 forgo 0.00/2 guards 0.00/0 looks 0.00/0 trim 0.00/1 invest 0.00/15 hoist 0.00/30 unload 0.00/11 ",
-  "04:41:00 magic10    0.532 -> 0.532 h 22 blocks 500",
-  "04:41:27 magic20    1.108 -> 1.108 h 27 blocks 467"
+  "04:42:05 magic30    2.112 -> 2.112 h 35 blocks 930 near 2.2",
+  "04:42:34 magic40    3.806 -> 3.806 h 41 blocks 296",
+  "04:43:16 magic50    9.819 -> 9.819 h 39 blocks 614 magic70 10.1"
  ]
 }
