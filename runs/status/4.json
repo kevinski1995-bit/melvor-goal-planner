@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:54",
+ "time": "2026-12-24T00:59",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.7,
+ "load": 6,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "00:38:04 all70      272.33 -> 272.33 h, 56 s | 73.30 to 133.30 h: 272.33 -> 272.33 h, free 56.38, program 56.36, 0 of 0 exchanges",
-  "00:40:21 all90      936.91 -> 936.91 h, 137 s | 256.16 to 405.42 h: 936.91 -> 936.91 h, free 138.06, program 137.77, 0 of 0 exchanges",
-  "00:40:25 hp80       106.79 -> 106.79 h, 3 s | 55.35 to 106.79 h: 106.79 -> 106.79 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "00:41:40 all60      141.48 -> 141.48 h, 75 s | 7.80 to 67.80 h: 141.48 -> 141.48 h, free 40.84, program 39.97, 0 of 7 exchanges",
-  "00:49:58 all99m_over 6014.00 -> 6010.26 h, 497 s | 350.65 to 1819.89 h: 6013.69 -> 6013.69 h, free 1345.77, program 1310.97, 0 of 2 exchanges",
-  "00:50:02 pray99     289.16 -> 289.16 h, 3 s | 34.97 to 94.97 h: 289.16 -> 289.16 h, free 0.71, program 0.00, 0 of 0 exchanges"
+  "00:56:17 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
+  "00:56:18 hp80       106.79 -> 106.79 h, 1 s | stored under other rules",
+  "00:56:20 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "00:56:21 all99m_over 6009.82 -> 6009.82 h, 1 s | stored under other rules",
+  "00:56:22 pray99     289.16 -> 289.16 h, 1 s | stored under other rules",
+  "00:56:24 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:52:34 agi60      17.357 -> 17.336 h 23 blocks 1544 near 17.3",
-  "00:53:03 agi70      35.056 -> 35.056 h 35 blocks 366",
-  "00:53:58 all90      936.908 -> 936.772 h 952 blocks 94 | later 0.13/280 stretch 0.01/75 looks 0.00/76 hoist 0.00/149 trim 0.00/4 coins 0.00/0 invest 0.00/76 forgo 0.00/53 kitchen 0.00/93 guards 0.00/5"
+  "00:58:28 astro10    - -> 0.192 h 1 blocks 53027 adopt 0.2",
+  "00:58:32 agi90      - -> 125.503 h 58 blocks 1289 adopt 125.5 all80@0.5 125.5 | anneal 0.00/61 invest 0.00/54 hoist 0.00/16 forgo 0.00/2 guards 0.00/2 looks 0.00/0 kitchen 0.00/0 trim 0.00/0 coins 0.00/0 later 0.00/0",
+  "00:59:12 astro20    - -> 0.405 h 2 blocks 41567 adopt 0.4 near 0.4"
  ]
 }
