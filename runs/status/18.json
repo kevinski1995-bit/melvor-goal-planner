@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T11:30",
- "stage": "plans",
+ "time": "2026-12-24T11:35",
+ "stage": "check",
  "cores": 4,
- "jobs": 2,
- "load": 4.8,
- "free": 5.2,
+ "jobs": 4,
+ "load": 7.1,
+ "free": 5.3,
  "lp": true,
  "trade": [
   "11:17:23 all99      1618.76 -> 1618.76 h, 100 s | 55.42 to 421.81 h: 1618.76 -> 1618.76 h, free 338.15, program 338.00, 0 of 0 exchanges",
@@ -13,8 +13,8 @@
   "11:28:42 all80      551.45 -> 551.45 h, 104 s | 3.24 to 160.35 h: 551.45 -> 551.45 h, free 152.98, program 152.21, 0 of 7 exchanges"
  ],
  "plans": [
-  "11:21:21 mast_Raw_Herring99 - -> 34.791 h 10 blocks 8979",
   "11:22:53 mast_Raw_Lobster99 - -> 37.402 h 17 blocks 7422",
-  "11:26:51 mast_Raw_Magic_Fish99 - -> 58.844 h 25 blocks 10339  58.8 | kitchen 0.00/0 forgo 0.00/0 coins 0.00/0 guards 0.00/0 omit 0.00/3 trim 0.00/0 unload 0.00/0 looks 0.00/0 hoist 0.00/7 anneal 0.00/30 later 0.00/2 inve"
+  "11:26:51 mast_Raw_Magic_Fish99 - -> 58.844 h 25 blocks 10339  58.8 | kitchen 0.00/0 forgo 0.00/0 coins 0.00/0 guards 0.00/0 omit 0.00/3 trim 0.00/0 unload 0.00/0 looks 0.00/0 hoist 0.00/7 anneal 0.00/30 later 0.00/2 inve",
+  "11:30:47 mast_Raw_Manta_Ray99 - -> 65.906 h 30 blocks 9379 | later 0.07/8 invest 0.06/107 looks 0.00/0 coins 0.00/0 kitchen 0.00/0 guards 0.00/0 omit 0.00/1 trim 0.00/0 hoist 0.00/3 forgo 0.00/0 unload 0.00/0 anneal 0.00"
  ]
 }
