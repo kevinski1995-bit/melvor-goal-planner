@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:33",
+ "time": "2026-12-24T03:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
+ "load": 4.9,
  "free": 3.9,
  "lp": true,
  "trade": [
-  "03:11:10 all90      940.71 -> 940.71 h, 178 s | 0.00 to 257.44 h: 940.71 -> 940.71 h, free 224.25, program 223.37, 0 of 7 exchanges",
-  "03:17:28 all99      1662.12 -> 1660.78 h, 377 s | 0.00 to 1132.74 h: 1662.12 -> 1662.12 h, free 983.74, program 974.93, 0 of 7 exchanges",
-  "03:18:39 def90      133.60 -> 133.60 h, 70 s | 0.00 to 60.00 h: 133.60 -> 133.60 h, free 9.42, program 9.13, 0 of 7 exchanges",
   "03:26:46 all99m_over 6057.97 -> 6046.49 h, 487 s | 3543.17 to 5201.45 h: 6057.97 -> 6057.97 h, free 1590.11, program 1506.30, 0 of 7 exchanges",
   "03:30:34 all99      1657.45 -> 1657.36 h, 227 s | 903.97 to 1121.85 h: 1657.45 -> 1657.45 h, free 151.81, program 152.15, 0 of 0 exchanges",
-  "03:31:02 item_Cursed_Hands 1888.63 -> 1888.63 h, 28 s | 946.14 to 1540.75 h: 1888.63 -> 1888.63 h, free 0.38, program 0.00, 0 of 0 exchanges"
+  "03:31:02 item_Cursed_Hands 1888.63 -> 1888.63 h, 28 s | 946.14 to 1540.75 h: 1888.63 -> 1888.63 h, free 0.38, program 0.00, 0 of 0 exchanges",
+  "03:35:18 all99      1657.36 -> 1657.05 h, 255 s | 702.29 to 932.97 h: 1657.36 -> 1657.36 h, free 178.73, program 176.75, 0 of 7 exchanges",
+  "03:36:29 all80      554.19 -> 554.19 h, 71 s | 136.39 to 210.44 h: 554.19 -> 554.19 h, free 76.95, program 77.07, 0 of 0 exchanges",
+  "03:36:53 magic80    83.47 -> 83.47 h, 23 s | 19.56 to 79.56 h: 83.47 -> 83.47 h, free 61.90, program 61.90, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:31:19 wc10       0.092 -> 0.092 h 3 blocks 35089 near 0.1",
-  "03:31:44 wc30       0.838 -> 0.838 h 9 blocks 7599",
-  "03:32:27 wc50       4.839 -> 4.839 h 13 blocks 7043 item_Relentless_Fury_Ring@0.0 4.8"
+  "03:35:18 wc80       39.630 -> 39.630 h 50 blocks 1892 agi80@0.1 39.6",
+  "03:37:51 wc90       78.895 -> 78.892 h 51 blocks 2672 | anneal 0.00/91 unload 0.00/0 coins 0.00/0 kitchen 0.00/0 trim 0.00/0 guards 0.00/1 later 0.00/4 forgo 0.00/1 invest 0.00/37 looks 0.00/0 hoist 0.00/1",
+  "03:37:56 all40      47.138 -> 47.099 h 208 blocks 655 chain 134.2 -> 134.2"
  ]
 }
