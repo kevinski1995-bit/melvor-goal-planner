@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:53",
+ "time": "2026-12-24T01:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 7.4,
+ "load": 5.7,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "01:38:13 all80      559.89 -> 559.89 h, 81 s | 91.21 to 244.49 h: 559.89 -> 559.89 h, free 120.13, program 120.11, 0 of 0 exchanges",
   "01:45:57 all99      1691.93 -> 1689.38 h, 463 s | 494.89 to 910.09 h: 1691.93 -> 1691.93 h, free 378.06, program 366.64, 0 of 7 exchanges",
   "01:48:51 item_Gods_Enhancement_3_Augmented 1567.72 -> 1567.72 h, 173 s | 534.26 to 869.58 h: 1567.72 -> 1567.72 h, free 24.94, program 24.47, 0 of 7 exchanges",
   "01:49:52 all70      271.98 -> 271.98 h, 60 s | 65.26 to 125.26 h: 271.98 -> 271.98 h, free 59.12, program 59.11, 0 of 0 exchanges",
   "01:53:16 all90      960.63 -> 960.63 h, 203 s | 280.14 to 490.41 h: 960.63 -> 960.63 h, free 182.06, program 176.67, 0 of 7 exchanges",
-  "01:53:17 magic80    83.47 -> 83.47 h, 1 s | stored under other rules"
+  "01:53:17 magic80    83.47 -> 83.47 h, 1 s | stored under other rules",
+  "01:54:22 all60      143.49 -> 143.48 h, 64 s | 0.00 to 60.00 h: 143.49 -> 143.49 h, free 42.48, program 41.56, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:41:02 all30      - -> 30.189 h 154 blocks 603 adopt 30.2",
-  "01:41:27 all99m_over - -> 6095.742 h 2963 blocks 0 adopt 6132.6 | coins 16.59/79 trim 6.17/78 hoist 2.24/92 forgo 2.24/76 rungs 1.81/76 rotate 0.18/75 later 0.16/76 looks 0.00/79 invest 0.00/139 shift 0.00/45",
-  "01:43:36 all40      - -> 47.485 h 203 blocks 490 adopt 47.6"
+  "01:43:36 all40      - -> 47.485 h 203 blocks 490 adopt 47.6",
+  "01:54:40 all50      70.895 -> 70.628 h 309 blocks 1766 | stretch 0.23/458 trim 0.02/3 looks 0.00/61 invest 0.00/150 hoist 0.00/35 guards 0.00/6 later 0.00/12 coins 0.00/47 forgo 0.00/23 kitchen 0.00/19",
+  "01:55:04 all70      272.451 -> 271.792 h 481 blocks 620 | trim 0.42/22 stretch 0.23/228 forgo 0.01/33 later 0.00/22 looks 0.00/340 coins 0.00/19 hoist 0.00/55 invest 0.00/75 guards 0.00/7 kitchen 0.00/7"
  ]
 }
