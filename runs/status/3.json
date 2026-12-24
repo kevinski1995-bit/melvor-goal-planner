@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:06",
+ "time": "2026-12-24T07:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.7,
+ "load": 6,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "06:48:46 all80      551.71 -> 551.71 h, 60 s | 103.46 to 172.10 h: 551.71 -> 551.71 h, free 52.74, program 52.71, 0 of 0 exchanges",
   "06:54:14 all99      1641.17 -> 1640.39 h, 328 s | 801.39 to 1003.92 h: 1641.17 -> 1641.17 h, free 172.54, program 171.28, 0 of 7 exchanges",
   "06:54:32 fletch99   178.09 -> 178.09 h, 18 s | 20.45 to 80.45 h: 178.09 -> 178.09 h, free 77.44, program 77.44, 0 of 0 exchanges",
   "06:55:52 all90      923.52 -> 923.52 h, 79 s | 7.81 to 184.55 h: 923.52 -> 923.52 h, free 202.32, program 201.94, 0 of 0 exchanges",
   "07:02:38 all99      1640.39 -> 1640.39 h, 405 s | 662.69 to 913.54 h: 1640.39 -> 1640.39 h, free 232.88, program 231.53, 0 of 7 exchanges",
-  "07:02:53 item_Ancient_Platelegs_T_G 166.34 -> 166.34 h, 14 s | 64.04 to 124.04 h: 166.34 -> 166.34 h, free 42.23, program 42.23, 0 of 0 exchanges"
+  "07:02:53 item_Ancient_Platelegs_T_G 166.34 -> 166.34 h, 14 s | 64.04 to 124.04 h: 166.34 -> 166.34 h, free 42.23, program 42.23, 0 of 0 exchanges",
+  "07:10:55 all99      1640.39 -> 1640.23 h, 482 s | 0.00 to 1011.88 h: 1640.39 -> 1640.39 h, free 897.47, program 880.01, 0 of 3 exchanges"
  ],
  "plans": [
-  "07:00:18 dung_Into_the_Mist 675.667 -> 651.928 h 335 blocks 21 dung_StrongholdOfTheGods 680.8 | trim 8.87/3 coins 7.63/15 stretch 6.42/22 forgo 0.52/15 unload 0.31/16 later 0.00/2 guards 0.00/0 looks 0.00/13 invest 0.00/",
-  "07:00:50 dung_StrongholdOfTheUndead 8.189 -> 8.189 h 51 blocks 169",
-  "07:01:26 dung_StrongholdOfMagic 27.021 -> 27.021 h 119 blocks 64"
+  "07:07:08 all70      269.206 -> 269.133 h 488 blocks 538 | stretch 0.07/345 omit 0.00/75 unload 0.00/106 invest 0.00/78 trim 0.00/17 hoist 0.00/97 coins 0.00/81 forgo 0.00/19",
+  "07:10:07 dung_StrongholdOfDragons 301.973 -> 301.973 h 292 blocks 50 item_Burning_Essence@2.3 304.0 | invest 0.00/16 stretch 0.00/20 coins 0.00/15 guards 0.00/0 trim 0.00/0 looks 0.00/19 hoist 0.00/15 omit 0.00/15 forgo ",
+  "07:11:09 all99      1641.169 -> 1640.231 h 1183 blocks 38 chain 2725.4 -> 2725.4 | later 0.78/77 trim 0.12/39 stretch 0.04/78 looks 0.00/78 guards 0.00/46 coins 0.00/76 hoist 0.00/176 invest 0.00/91 omit 0.00/75 unload 0"
  ]
 }
