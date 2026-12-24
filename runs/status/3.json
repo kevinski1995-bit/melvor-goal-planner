@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T11:51",
+ "time": "2026-12-24T11:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 13.4,
+ "load": 5.8,
+ "free": 8.6,
  "lp": true,
  "trade": [
-  "10:33:29 all99      1621.59 -> 1621.19 h, 255 s | 161.34 to 417.63 h: 1621.59 -> 1621.59 h, free 253.49, program 252.00, 0 of 7 exchanges",
-  "10:38:07 item_Ring_Of_Power 1935.34 -> 1935.34 h, 277 s | 66.58 to 539.39 h: 1935.34 -> 1935.34 h, free 103.36, program 102.34, 0 of 7 exchanges",
   "10:41:51 all99      1620.22 -> 1620.22 h, 224 s | 673.23 to 912.23 h: 1620.22 -> 1620.22 h, free 227.47, program 227.12, 0 of 0 exchanges",
   "10:43:42 all90      919.79 -> 919.79 h, 110 s | 125.96 to 257.33 h: 919.79 -> 919.79 h, free 118.07, program 118.06, 0 of 0 exchanges",
   "10:44:05 item_Tormented_Ring 287.60 -> 287.60 h, 22 s | 155.24 to 215.24 h: 287.60 -> 287.60 h, free 61.99, program 62.08, 0 of 0 exchanges",
-  "10:45:37 all80      551.45 -> 551.45 h, 91 s | 39.59 to 172.38 h: 551.45 -> 551.45 h, free 122.75, program 121.85, 0 of 7 exchanges"
+  "10:45:37 all80      551.45 -> 551.45 h, 91 s | 39.59 to 172.38 h: 551.45 -> 551.45 h, free 122.75, program 121.85, 0 of 7 exchanges",
+  "11:52:48 all80      551.45 -> 551.45 h, 89 s | 0.00 to 90.29 h: 551.45 -> 551.45 h, free 109.28, program 108.95, 0 of 7 exchanges",
+  "11:55:50 all99      1618.75 -> 1618.75 h, 182 s | 180.60 to 696.24 h: 1618.75 -> 1618.75 h, free 503.78, program 503.52, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:44:24 att60      16.838 -> 16.838 h 52 blocks 155 mine50@0.4 16.9",
-  "10:45:00 att70      30.230 -> 30.230 h 89 blocks 128",
-  "11:51:18 round 0: 594 goals, 30 s each"
+  "11:54:33 str20      0.752 -> 0.752 h 16 blocks 1060",
+  "11:55:43 own_agi_RaftBuilding - -> 98.969 h 185 blocks 72  102.4 | stretch 0.93/36 later 0.59/1 forgo 0.59/5 invest 0.49/15 kitchen 0.29/3 hoist 0.20/17 omit 0.15/15 coins 0.13/20 unload 0.04/11 guards 0.00/0 looks 0.00/",
+  "11:56:09 str30      1.825 -> 1.825 h 18 blocks 310"
  ]
 }
