@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:09",
+ "time": "2026-12-24T05:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.7,
+ "load": 5,
+ "free": 6,
  "lp": true,
  "trade": [
-  "04:49:04 agi90      125.10 -> 125.10 h, 2 s | 28.86 to 88.86 h: 125.10 -> 125.10 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "04:51:19 all80      552.69 -> 552.69 h, 135 s | 186.61 to 344.17 h: 552.69 -> 552.69 h, free 104.92, program 105.16, 0 of 0 exchanges",
-  "04:54:49 all99      1645.99 -> 1645.80 h, 209 s | 574.37 to 778.36 h: 1645.99 -> 1645.99 h, free 202.34, program 197.99, 0 of 7 exchanges",
-  "04:55:12 cook99     182.50 -> 182.50 h, 23 s | 78.35 to 138.35 h: 182.50 -> 182.50 h, free 77.49, program 77.52, 0 of 0 exchanges",
   "05:03:24 all90      927.72 -> 927.56 h, 491 s | 65.26 to 601.35 h: 927.72 -> 927.72 h, free 434.76, program 433.11, 0 of 2 exchanges",
-  "05:06:33 all99      1645.64 -> 1645.37 h, 188 s | 201.14 to 705.60 h: 1645.64 -> 1645.64 h, free 502.14, program 501.95, 0 of 0 exchanges"
+  "05:06:33 all99      1645.64 -> 1645.37 h, 188 s | 201.14 to 705.60 h: 1645.64 -> 1645.64 h, free 502.14, program 501.95, 0 of 0 exchanges",
+  "05:09:19 dung_Impending_Darkness 1997.20 -> 1997.20 h, 166 s | 235.26 to 507.01 h: 1997.20 -> 1997.20 h, free 55.34, program 55.81, 0 of 0 exchanges",
+  "05:11:31 all99      1644.39 -> 1644.39 h, 132 s | 62.77 to 570.79 h: 1644.39 -> 1644.39 h, free 449.88, program 449.63, 0 of 0 exchanges",
+  "05:12:52 all90      926.21 -> 926.21 h, 80 s | 66.26 to 189.13 h: 926.21 -> 926.21 h, free 138.59, program 138.49, 0 of 0 exchanges",
+  "05:13:14 fish99m_over 433.89 -> 433.89 h, 21 s | 127.22 to 416.93 h: 433.89 -> 433.89 h, free 292.23, program 292.23, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:01:06 smith70    20.879 -> 20.879 h 37 blocks 661",
-  "05:01:51 smith80    55.092 -> 54.918 h 48 blocks 896 astro70@1.0 54.9",
-  "05:04:41 smith90    114.256 -> 114.255 h 79 blocks 857 | anneal 0.00/76 unload 0.00/0 looks 0.00/0 guards 0.00/3 kitchen 0.00/0 later 0.00/1 trim 0.00/0 forgo 0.00/2 invest 0.00/40 omit 0.00/12 hoist 0.00/2 coins 0.00/0"
+  "05:04:41 smith90    114.256 -> 114.255 h 79 blocks 857 | anneal 0.00/76 unload 0.00/0 looks 0.00/0 guards 0.00/3 kitchen 0.00/0 later 0.00/1 trim 0.00/0 forgo 0.00/2 invest 0.00/40 omit 0.00/12 hoist 0.00/2 coins 0.00/0",
+  "05:13:38 all80      552.409 -> 552.326 h 658 blocks 342 | stretch 0.04/204 looks 0.02/205 trim 0.01/5 invest 0.01/150 forgo 0.00/11 unload 0.00/55 later 0.00/26 hoist 0.00/56 coins 0.00/0 kitchen 0.00/14 omit 0.00/75 gua",
+  "05:14:02 cook10     0.541 -> 0.541 h 6 blocks 1729"
  ]
 }
