@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:12",
+ "time": "2026-12-24T09:17",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 7.9,
+ "load": 4.7,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "08:54:27 wc99m      282.73 -> 282.73 h, 12 s | 159.94 to 219.94 h: 282.73 -> 282.73 h, free 61.24, program 61.24, 0 of 0 exchanges",
   "08:58:07 all90      921.35 -> 921.35 h, 219 s | 136.84 to 406.71 h: 921.35 -> 921.35 h, free 246.42, program 244.93, 0 of 7 exchanges",
   "09:01:25 all99      1627.50 -> 1627.50 h, 197 s | 334.19 to 776.90 h: 1627.50 -> 1627.50 h, free 417.79, program 417.28, 0 of 0 exchanges",
   "09:01:53 fire99m_over 779.95 -> 779.92 h, 28 s | 537.85 to 738.88 h: 779.92 -> 779.92 h, free 196.86, program 196.35, 0 of 0 exchanges",
   "09:11:10 all99      1630.39 -> 1630.39 h, 484 s | 2.43 to 1043.28 h: 1630.39 -> 1630.39 h, free 917.14, program 913.12, 0 of 5 exchanges",
-  "09:12:50 item_Stinging_Essence 1174.05 -> 1174.05 h, 99 s | 80.11 to 398.77 h: 1174.05 -> 1174.05 h, free 198.69, program 198.35, 0 of 0 exchanges"
+  "09:12:50 item_Stinging_Essence 1174.05 -> 1174.05 h, 99 s | 80.11 to 398.77 h: 1174.05 -> 1174.05 h, free 198.69, program 198.35, 0 of 0 exchanges",
+  "09:15:48 all90      921.35 -> 921.35 h, 177 s | 0.00 to 242.18 h: 921.35 -> 921.35 h, free 210.51, program 209.07, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:08:54 item_Relentless_Fury_Gloves 1984.051 -> 1969.568 h 672 blocks 22 item_Burning_Madness_Gloves@24.5 1999.0 | stretch 14.46/16 guards 0.02/17 forgo 0.00/15 invest 0.00/15 unload 0.00/16 kitchen 0.00/23 coins 0.00/2",
-  "09:11:17 item_Spiked_Shell_Gloves 1536.415 -> 1524.268 h 615 blocks 16 behind item_Desecrated_Bones 1560.7 | later 10.51/12 trim 0.35/5 forgo 0.00/19 invest 0.00/16 kitchen 0.00/6 looks 0.00/16 coins 0.00/15 stretch 0.00",
-  "09:12:11 item_Gods_Enhancement_3_Augmented 837.334 -> 830.409 h 357 blocks 16 | unload 2.69/12 trim 2.47/12 forgo 1.11/16 stretch 0.25/21 omit 0.00/15 hoist 0.00/22 kitchen 0.00/0 later 0.00/1 invest 0.00/18 guards 0.00/"
+  "09:14:04 item_Gods_Enhancement_Scroll_Augmented 960.008 -> 954.138 h 635 blocks 0 | trim 5.52/15 later 0.35/15 coins 0.00/10 omit 0.00/15 kitchen 0.00/18 guards 0.00/17 looks 0.00/18 unload 0.00/13 invest 0.00/16",
+  "09:15:55 item_Gods_Enhancement_2_Augmented 754.398 -> 746.448 h 330 blocks 15 | stretch 2.33/33 later 1.27/2 forgo 0.99/15 looks 0.09/15 trim 0.01/1 hoist 0.00/21 guards 0.00/0 coins 0.00/0 kitchen 0.00/0 invest 0.00/20 ",
+  "09:17:31 item_Undead_Essence 1305.527 -> 1228.194 h 589 blocks 38 item_Relentless_Fury_Ring 1258.5 | looks 18.89/15 forgo 8.85/15 trim 2.09/15 stretch 0.21/23 later 0.15/17 guards 0.13/7 invest 0.00/15 coins 0.00/0 unloa"
  ]
 }
