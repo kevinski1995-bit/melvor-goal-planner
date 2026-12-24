@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:32",
+ "time": "2026-12-24T01:37",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 3.9,
+ "load": 4.1,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "01:18:17 all90      993.50 -> 993.50 h, 280 s | 228.36 to 428.90 h: 993.50 -> 993.50 h, free 155.90, program 151.29, 0 of 7 exchanges",
   "01:19:05 fletch90   95.05 -> 95.05 h, 48 s | 0.00 to 60.00 h: 95.05 -> 95.05 h, free 61.83, program 61.04, 0 of 7 exchanges",
   "01:19:07 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
   "01:24:18 all99      1697.99 -> 1697.99 h, 311 s | 140.58 to 456.10 h: 1697.99 -> 1697.99 h, free 336.13, program 334.63, 0 of 7 exchanges",
   "01:24:20 hp90       229.62 -> 229.62 h, 1 s | stored under other rules",
-  "01:25:46 all70      273.21 -> 273.21 h, 85 s | 60.43 to 143.27 h: 273.21 -> 273.21 h, free 77.90, program 77.74, 0 of 0 exchanges"
+  "01:25:46 all70      273.21 -> 273.21 h, 85 s | 60.43 to 143.27 h: 273.21 -> 273.21 h, free 77.90, program 77.74, 0 of 0 exchanges",
+  "01:33:30 all90      966.42 -> 965.67 h, 464 s | 0.00 to 496.91 h: 966.42 -> 966.42 h, free 436.23, program 434.01, 0 of 5 exchanges"
  ],
  "plans": [
-  "01:20:43 dung_StrongholdOfTheGods - -> 994.488 h 620 blocks 7 adopt 1033.0 | forgo 13.76/16 hoist 6.18/26 trim 2.47/15 stretch 0.95/18 looks 0.60/19 guards 0.36/16 kitchen 0.09/15 coins 0.00/0 invest 0.00/37",
-  "01:30:43 all99m     6475.293 -> 6458.517 h 2765 blocks 43 | shift 14.36/84 hoist 1.70/76 invest 0.73/87 stretch 0.33/80 trim 0.26/75 forgo 0.12/75 spread 0.12/75 looks 0.00/80 kitchen 0.00/82 coins 0.00/76 later 0.00/20",
-  "01:30:53 dung_Impending_Darkness - -> 3132.780 h 1346 blocks 27 adopt 3151.3 fire10@0.0 3133.8 | trim 0.58/16 stretch 0.39/24 forgo 0.00/15 later 0.00/15 invest 0.00/18 kitchen 0.00/15 coins 0.00/15 looks 0.00/17"
+  "01:34:33 all90      993.497 -> 965.671 h 927 blocks 320 | trim 27.09/48 stretch 0.41/281 later 0.16/71 forgo 0.16/61 looks 0.00/76 hoist 0.00/145 kitchen 0.00/36 guards 0.00/24 coins 0.00/0 invest 0.00/76",
+  "01:34:45 str99      - -> 194.252 h 182 blocks 136 adopt 194.3 | looks 0.02/18 stretch 0.00/22 forgo 0.00/28 hoist 0.00/31 later 0.00/0 kitchen 0.00/5 coins 0.00/0 guards 0.00/0 trim 0.00/0 invest 0.00/31",
+  "01:34:52 att99      - -> 200.617 h 155 blocks 275 adopt 200.6 near 224.7 | invest 0.01/59 trim 0.00/0 stretch 0.00/18 hoist 0.00/39 guards 0.00/0 later 0.00/0 forgo 0.00/5 looks 0.00/12 kitchen 0.00/1 coins 0.00/0"
  ]
 }
