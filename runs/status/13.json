@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T00:59",
+ "time": "2026-12-24T01:04",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6,
+ "load": 4.9,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "00:54:28 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
-  "00:54:30 def99      220.07 -> 220.07 h, 1 s | stored under other rules",
   "00:54:31 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
   "00:54:33 all99m_over 6009.99 -> 6009.99 h, 1 s | stored under other rules",
   "00:54:34 pray90     176.36 -> 176.36 h, 1 s | stored under other rules",
-  "00:54:36 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
+  "00:54:36 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
+  "01:00:33 all99      1722.07 -> 1719.50 h, 357 s | 317.78 to 774.35 h: 1722.07 -> 1722.07 h, free 421.29, program 414.67, 0 of 7 exchanges",
+  "01:00:35 agi99m_over 940.12 -> 940.12 h, 1 s | stored under other rules"
  ],
  "plans": [
   "00:29:26 round 0: 17 goals, 300 s each",
