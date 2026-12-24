@@ -14,7 +14,7 @@ for b in ['cloud-w0','claude/project-thread-l3877d','claude/project-thread-u9xje
                 continue
             R[(m[1],int(m[2]),m[3])]={int(x.split(':')[0]):float(x.split(':')[1]) for x in m[4].split()}
             if m[6]:
-                for z in m[6].split(', '):
+                for z in [y for y in m[6].split(' | ')[0].split(', ') if re.match(r'^\w+ [\d.]+s [\d.]+$', y.strip())]:
                     k,s,g=z.split(' '); e=J[m[3]][k]; e[0]+=float(s[:-1]); e[1]+=float(g)
 M=sorted({k[2] for k in R}); T=sorted({t for v in R.values() for t in v}); print(done,'parts',len(R),'runs',M)
 best={}
