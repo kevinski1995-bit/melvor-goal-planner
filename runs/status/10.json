@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:02",
+ "time": "2026-12-24T10:07",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 5.4,
+ "load": 4.9,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "09:42:20 all90      920.85 -> 920.78 h, 427 s | 99.03 to 686.21 h: 920.85 -> 920.85 h, free 408.22, program 406.20, 0 of 7 exchanges",
   "09:45:53 all99      1627.66 -> 1627.66 h, 169 s | 125.29 to 575.85 h: 1627.66 -> 1627.66 h, free 391.24, program 389.58, 0 of 7 exchanges",
   "09:49:10 item_Stinging_Essence 1173.42 -> 1173.42 h, 196 s | 16.36 to 221.57 h: 1173.42 -> 1173.42 h, free 95.66, program 92.76, 0 of 7 exchanges",
   "09:56:11 all90      920.78 -> 920.60 h, 421 s | 0.00 to 635.29 h: 920.78 -> 920.78 h, free 506.36, program 504.24, 0 of 7 exchanges",
   "10:01:05 all99      1626.21 -> 1626.21 h, 293 s | 412.31 to 859.87 h: 1626.21 -> 1626.21 h, free 375.09, program 373.66, 0 of 7 exchanges",
-  "10:02:14 summ99m_over 1519.23 -> 1518.49 h, 69 s | 922.92 to 1289.63 h: 1519.23 -> 1518.49 h, free 560.89, program 536.28, 2 of 9 exchanges"
+  "10:02:14 summ99m_over 1519.23 -> 1518.49 h, 69 s | 922.92 to 1289.63 h: 1519.23 -> 1518.49 h, free 560.89, program 536.28, 2 of 9 exchanges",
+  "10:06:39 all99      1626.21 -> 1624.89 h, 264 s | 343.17 to 557.96 h: 1626.21 -> 1626.21 h, free 205.40, program 204.74, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:56:34 item_Stinging_Essence 1173.416 -> 1171.236 h 585 blocks 3 | trim 0.88/16 stretch 0.87/21 kitchen 0.43/18 looks 0.00/16 unload 0.00/11 invest 0.00/17 later 0.00/15 hoist 0.00/24",
-  "10:00:15 item_Burning_Essence 1185.454 -> 1183.850 h 556 blocks 29 item_Cursed_Hands 1204.7 | trim 1.05/9 stretch 0.56/17 later 0.00/17 omit 0.00/15 guards 0.00/13 unload 0.00/11 hoist 0.00/22 looks 0.00/16 coins 0.00/0 ",
-  "10:02:30 all99m     6358.754 -> 6357.625 h 2677 blocks 27 | invest 11.67/76 shift 0.99/76 forgo 0.07/43 stretch 0.06/73 unload 0.01/73 spread 0.00/78 hoist 0.00/77 coins 0.00/75 guards 0.00/84 rungs 0.00/75 looks 0.00/81"
+  "10:02:58 item_Tough_Shell 1208.423 -> 1193.505 h 553 blocks 13 | stretch 7.14/20 forgo 4.06/15 trim 3.48/15 kitchen 0.23/7 omit 0.00/16 unload 0.00/12 invest 0.00/15 coins 0.00/0 hoist 0.00/23 later 0.00/12",
+  "10:05:03 item_Worm_Spike 1259.444 -> 1257.452 h 572 blocks 0 | looks 1.40/15 trim 0.48/14 stretch 0.11/18 kitchen 0.00/12 hoist 0.00/25 guards 0.00/2 forgo 0.00/15 coins 0.00/0 unload 0.00/13 invest 0.00/15 later 0.00/7",
+  "10:06:53 item_Deadeye_Amulet 479.594 -> 479.337 h 183 blocks 75 behind pray90 601.6 | looks 0.18/8 stretch 0.05/55 trim 0.00/0 forgo 0.00/9 hoist 0.00/23 unload 0.00/13 kitchen 0.00/1 coins 0.00/0 later 0.00/0 guards 0.0"
  ]
 }
