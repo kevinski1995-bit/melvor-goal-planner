@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T08:47",
+ "time": "2026-12-24T08:52",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 6.2,
+ "load": 5.2,
+ "free": 4,
  "lp": true,
  "trade": [
   "08:34:04 all99      1628.77 -> 1628.77 h, 151 s | 174.59 to 642.75 h: 1628.77 -> 1628.77 h, free 429.46, program 428.63, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "08:47:14 all80      551.48 -> 551.48 h, 115 s | 118.23 to 266.81 h: 551.48 -> 551.48 h, free 131.44, program 147.49, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:44:41 all99m_over 5964.988 -> 5959.110 h 3076 blocks 0 | rungs 3.05/75 later 1.74/10 trim 1.02/232 unload 0.07/56 forgo 0.00/108 hoist 0.00/76 coins 0.00/0 spread 0.00/81 guards 0.00/91 kitchen 0.00/85",
-  "08:47:01 all80      551.519 -> 551.481 h 671 blocks 382 | stretch 0.04/315 unload 0.00/53 trim 0.00/5 forgo 0.00/29 kitchen 0.00/21 hoist 0.00/82 later 0.00/65 invest 0.00/235 guards 0.00/5",
-  "08:47:53 thiev99m_over 500.465 -> 500.251 h 346 blocks 411 | stretch 0.10/19 looks 0.02/4 unload 0.00/11 trim 0.00/0 spread 0.00/15 shift 0.00/15 hoist 0.00/4 later 0.00/6 coins 0.00/0 kitchen 0.00/1 invest 0.00/15 rotat"
+  "08:49:14 wc99m_over 273.388 -> 273.370 h 132 blocks 2115 | stretch 0.02/58 hoist 0.00/5 forgo 0.00/1 invest 0.00/15 guards 0.00/2 rotate 0.00/0 unload 0.00/0 coins 0.00/0 shift 0.00/15 trim 0.00/0 looks 0.00/0 later 0.00",
+  "08:52:06 item_Ancient_Platebody_T_G 177.063 -> 166.076 h 156 blocks 49 behind item_Ancient_Platelegs_T_G 174.4 | hoist 6.03/26 forgo 1.66/18 kitchen 0.42/3 stretch 0.19/21 later 0.00/0 coins 0.00/0 trim 0.00/0 omit 0.00/",
+  "08:52:13 item_Ancient_Platelegs_T_G 162.307 -> 162.297 h 153 blocks 46 str90@56.0 185.0 | invest 0.01/39 omit 0.00/15 unload 0.00/11 stretch 0.00/22 guards 0.00/0 trim 0.00/0 coins 0.00/16 later 0.00/0 looks 0.00/3 forgo"
  ]
 }
