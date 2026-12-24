@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:31",
+ "time": "2026-12-24T09:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.7,
+ "load": 4.9,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "09:12:36 all99      1630.39 -> 1630.39 h, 136 s | 314.18 to 679.39 h: 1630.39 -> 1630.39 h, free 314.08, program 313.82, 0 of 0 exchanges",
   "09:13:52 fletch99m_over 946.17 -> 946.17 h, 75 s | 512.51 to 699.99 h: 946.17 -> 946.17 h, free 425.70, program 385.73, 0 of 7 exchanges",
   "09:15:12 all90      921.35 -> 921.35 h, 80 s | 21.83 to 208.49 h: 921.35 -> 921.35 h, free 187.53, program 187.09, 0 of 0 exchanges",
   "09:17:28 all99      1630.29 -> 1630.29 h, 135 s | 197.81 to 588.36 h: 1630.29 -> 1630.29 h, free 362.27, program 361.88, 0 of 0 exchanges",
   "09:24:09 item_Burning_Madness_Gloves 1819.86 -> 1812.51 h, 400 s | program 35.53 h 480773 columns FAIL 1 TypeError: U[k] is not iterable",
-  "09:26:18 all99      1629.37 -> 1629.37 h, 128 s | 160.73 to 672.96 h: 1629.37 -> 1629.37 h, free 469.56, program 469.20, 0 of 0 exchanges"
+  "09:26:18 all99      1629.37 -> 1629.37 h, 128 s | 160.73 to 672.96 h: 1629.37 -> 1629.37 h, free 469.56, program 469.20, 0 of 0 exchanges",
+  "09:33:56 all90      921.16 -> 920.85 h, 457 s | 120.60 to 690.99 h: 921.16 -> 921.16 h, free 398.23, program 396.24, 0 of 2 exchanges"
  ],
  "plans": [
-  "09:26:39 agi99m_over 921.820 -> 921.713 h 249 blocks 220 | stretch 0.10/19 later 0.00/9 trim 0.00/0 shift 0.00/16 forgo 0.00/2 spread 0.00/0 looks 0.00/6 guards 0.00/2 invest 0.00/17 omit 0.00/6 rotate 0.00/32 hoist 0.00",
-  "09:27:09 astro99m_over 502.162 -> 502.162 h 84 blocks 682 | hoist 0.00/1 spread 0.00/15 ladder 0.00/15 coins 0.00/0 trim 0.00/0 later 0.00/1 forgo 0.00/0 shift 0.00/15 unload 0.00/0 anneal 0.00/30 kitchen 0.00/0 looks 0.",
-  "09:29:29 summ99m_over 1522.577 -> 1519.226 h 469 blocks 81 fire99m@129.5 1599.8 | invest 2.27/19 later 0.80/15 forgo 0.12/6 ladder 0.10/16 stretch 0.03/21 looks 0.03/16 spread 0.00/0 unload 0.00/11 kitchen 0.00/15 rungs "
+  "09:31:45 fish99m_over 433.000 -> 432.999 h 128 blocks 660 | shift 0.00/42 omit 0.00/1 invest 0.00/15 unload 0.00/0 later 0.00/2 forgo 0.00/1 coins 0.00/0 ladder 0.00/15 trim 0.00/0 looks 0.00/1 spread 0.00/15 hoist 0.00/",
+  "09:34:02 thiev99m_over 500.086 -> 499.800 h 352 blocks 160 | later 0.28/15 hoist 0.00/11 stretch 0.00/21 spread 0.00/15 invest 0.00/15 forgo 0.00/2 rotate 0.00/15 rungs 0.00/15 omit 0.00/4 looks 0.00/5 trim 0.00/0 ladder",
+  "09:34:13 all90      921.350 -> 920.846 h 904 blocks 229 | stretch 0.49/180 trim 0.01/6 later 0.00/54 kitchen 0.00/51 unload 0.00/57 coins 0.00/0 hoist 0.00/48 invest 0.00/153 looks 0.00/157 guards 0.00/15 forgo 0.00/16 o"
  ]
 }
