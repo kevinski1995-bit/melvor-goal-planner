@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:45",
+ "time": "2026-12-24T11:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 3.3,
+ "load": 6.5,
+ "free": 7,
  "lp": true,
  "trade": [
-  "08:26:26 all90      921.78 -> 921.78 h, 197 s | 370.82 to 660.67 h: 921.78 -> 921.78 h, free 191.90, program 191.34, 0 of 0 exchanges",
-  "08:26:54 magic99    310.83 -> 310.83 h, 28 s | 31.02 to 201.47 h: 310.83 -> 310.83 h, free 277.49, program 277.49, 0 of 0 exchanges",
-  "08:31:17 all80      551.55 -> 551.52 h, 262 s | 176.86 to 401.61 h: 551.55 -> 551.55 h, free 163.06, program 161.73, 0 of 7 exchanges",
-  "08:32:48 all99      1628.77 -> 1628.77 h, 91 s | 211.45 to 476.44 h: 1628.77 -> 1628.77 h, free 258.79, program 258.45, 0 of 0 exchanges",
   "08:33:59 rune99m_over 706.02 -> 706.02 h, 71 s | 153.35 to 548.93 h: 706.02 -> 706.02 h, free 395.80, program 395.04, 0 of 0 exchanges",
-  "08:39:46 all90      921.61 -> 921.58 h, 346 s | 675.83 to 844.41 h: 921.61 -> 921.61 h, free 85.73, program 85.74, 0 of 0 exchanges"
+  "08:39:46 all90      921.61 -> 921.58 h, 346 s | 675.83 to 844.41 h: 921.61 -> 921.61 h, free 85.73, program 85.74, 0 of 0 exchanges",
+  "08:47:38 all99      1628.75 -> 1627.95 h, 471 s | 0.00 to 1125.80 h: 1628.75 -> 1628.75 h, free 1000.57, program 948.92, 0 of 4 exchanges",
+  "08:47:48 thiev99    199.76 -> 199.76 h, 9 s | 41.68 to 101.68 h: 199.76 -> 199.76 h, free 91.19, program 91.19, 0 of 0 exchanges",
+  "08:49:41 all99      1627.95 -> 1627.95 h, 113 s | 149.17 to 518.98 h: 1627.95 -> 1627.95 h, free 332.51, program 332.17, 0 of 0 exchanges",
+  "11:16:47 all90      919.79 -> 919.79 h, 180 s | 381.52 to 562.96 h: 919.79 -> 919.79 h, free 146.53, program 148.46, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:36:31 all99m     6361.849 -> 6360.267 h 2723 blocks 0 | rungs 5.99/154 ladder 0.58/162 trim 0.09/76 invest 0.04/100 omit 0.00/75 unload 0.00/85 coins 0.00/75 forgo 0.00/42 kitchen 0.00/51",
-  "08:41:04 all99      1629.527 -> 1628.749 h 1191 blocks 0 | trim 0.78/94 invest 0.00/331 forgo 0.00/26 coins 0.00/151 guards 0.00/50 omit 0.00/75 later 0.00/75 unload 0.00/8",
-  "08:43:14 all50      69.605 -> 69.605 h 303 blocks 1249 | guards 0.00/7 hoist 0.00/19 stretch 0.00/554 kitchen 0.00/7 unload 0.00/53 invest 0.00/77 looks 0.00/35 forgo 0.00/16 later 0.00/5 coins 0.00/7 trim 0.00/0 omit 0."
+  "11:17:06 own_astro_Ko_s2_4 - -> 27.928 h 19 blocks 13724",
+  "11:17:46 own_astro_Ko_s2_5 - -> 27.937 h 18 blocks 16608  27.9",
+  "11:18:46 own_astro_Ko_s2_6 - -> 27.937 h 18 blocks 20366"
  ]
 }
