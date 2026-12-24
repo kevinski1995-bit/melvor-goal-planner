@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T07:13",
+ "time": "2026-12-24T07:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 6.5,
+ "load": 5.8,
+ "free": 4.2,
  "lp": true,
  "trade": [
   "06:56:40 all99      1640.39 -> 1640.39 h, 75 s | 0.00 to 218.31 h: 1640.39 -> 1640.39 h, free 204.25, program 204.14, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "07:13:06 all99      1640.23 -> 1640.23 h, 425 s | 168.17 to 1184.10 h: 1640.23 -> 1640.23 h, free 873.00, program 847.98, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:05:45 wc99m      283.051 -> 282.977 h 113 blocks 1027 | rungs 0.04/30 stretch 0.03/19 shift 0.00/28 omit 0.00/1 forgo 0.00/2 ladder 0.00/15 later 0.00/3 rotate 0.00/0 looks 0.00/0 trim 0.00/0 unload 0.00/0 spread 0.00",
-  "07:10:37 all80      551.713 -> 551.678 h 668 blocks 804 | stretch 0.03/477 guards 0.00/8 invest 0.00/76 coins 0.00/0 later 0.00/37 looks 0.00/91 kitchen 0.00/12 hoist 0.00/22 trim 0.00/3 forgo 0.00/8 omit 0.00/77",
-  "07:13:14 mine99m_over 456.208 -> 456.167 h 197 blocks 587 mine30@0.0 456.2 | hoist 0.03/31 ladder 0.00/15 coins 0.00/0 shift 0.00/15 later 0.00/1 guards 0.00/0 stretch 0.00/18 rotate 0.00/0 unload 0.00/0 forgo 0.00/2 inv"
+  "07:13:14 mine99m_over 456.208 -> 456.167 h 197 blocks 587 mine30@0.0 456.2 | hoist 0.03/31 ladder 0.00/15 coins 0.00/0 shift 0.00/15 later 0.00/1 guards 0.00/0 stretch 0.00/18 rotate 0.00/0 unload 0.00/0 forgo 0.00/2 inv",
+  "07:16:00 smith99m_over 774.246 -> 769.956 h 665 blocks 99 | invest 1.93/34 forgo 1.58/9 later 0.70/15 looks 0.05/16 ladder 0.04/15 guards 0.00/1 shift 0.00/17 omit 0.00/15 unload 0.00/10",
+  "07:18:19 cook99m_over 704.319 -> 702.912 h 308 blocks 130 | trim 1.40/0 stretch 0.81/21 shift 0.28/15 looks 0.22/7 unload 0.15/11 kitchen 0.06/10 spread 0.02/15 invest 0.02/16 hoist 0.00/8 omit 0.00/9 rotate 0.00/0 forgo"
  ]
 }
