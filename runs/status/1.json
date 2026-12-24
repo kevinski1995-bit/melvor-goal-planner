@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T02:21",
+ "time": "2026-12-24T02:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.1,
- "free": 8,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "01:59:21 all99m_over 6104.32 -> 6100.23 h, 538 s | 2695.85 to 5235.49 h: 6104.31 -> 6104.31 h, free 2283.40, program 2251.34, 0 of 2 exchanges",
-  "02:03:13 all99      1688.30 -> 1687.77 h, 232 s | 18.84 to 310.40 h: 1688.30 -> 1688.30 h, free 282.13, program 280.36, 0 of 7 exchanges",
   "02:04:13 def90      133.61 -> 133.61 h, 59 s | 2.78 to 62.78 h: 133.61 -> 133.61 h, free 6.67, program 6.55, 0 of 7 exchanges",
   "02:12:39 all80      555.30 -> 555.30 h, 44 s | 0.00 to 168.68 h: 555.30 -> 555.30 h, free 158.25, program 157.98, 0 of 0 exchanges",
   "02:13:04 att90      113.19 -> 113.19 h, 24 s | 7.30 to 67.30 h: 113.19 -> 113.19 h, free 1.28, program 1.28, 0 of 0 exchanges",
-  "02:21:38 all99m_over 6084.87 -> 6084.19 h, 513 s | 3892.33 to 5718.80 h: 6084.19 -> 6084.19 h, free 1574.57, program 1464.55, 0 of 5 exchanges"
+  "02:21:38 all99m_over 6084.87 -> 6084.19 h, 513 s | 3892.33 to 5718.80 h: 6084.19 -> 6084.19 h, free 1574.57, program 1464.55, 0 of 5 exchanges",
+  "02:23:24 all70      269.90 -> 269.90 h, 105 s | exchange of 0.5 h: program 73.96 -> 73.86 h; plan 275.29 h, 5.39 h; 5 s FAIL 1 TypeError: U[k] is not iterable",
+  "02:24:09 def99      217.89 -> 217.89 h, 44 s | 17.44 to 77.44 h: 217.89 -> 217.89 h, free 5.65, program 5.59, 0 of 7 exchanges"
  ],
  "plans": [
   "02:18:10 hp50       14.826 -> 14.826 h 60 blocks 360 near 16.0",
