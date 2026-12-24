@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:05",
+ "time": "2026-12-24T10:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 7,
+ "load": 5.2,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "09:55:36 magic90    167.34 -> 167.34 h, 9 s | 83.64 to 143.64 h: 167.34 -> 167.34 h, free 83.22, program 83.22, 0 of 0 exchanges",
-  "09:56:50 all80      551.47 -> 551.47 h, 73 s | 17.41 to 142.67 h: 551.47 -> 551.47 h, free 114.72, program 114.35, 0 of 7 exchanges",
-  "09:58:20 all99      1626.21 -> 1626.21 h, 89 s | 13.72 to 408.31 h: 1626.21 -> 1626.21 h, free 380.61, program 380.03, 0 of 0 exchanges",
-  "09:58:39 rune99m    705.51 -> 705.50 h, 19 s | 168.54 to 303.97 h: 705.50 -> 705.50 h, free 140.47, program 140.31, 0 of 0 exchanges",
   "10:01:18 all90      920.54 -> 920.31 h, 158 s | 0.00 to 229.07 h: 920.54 -> 920.54 h, free 210.28, program 209.23, 0 of 7 exchanges",
-  "10:05:15 all99      1625.05 -> 1625.05 h, 236 s | 562.67 to 829.56 h: 1625.05 -> 1625.05 h, free 234.25, program 232.56, 0 of 7 exchanges"
+  "10:05:15 all99      1625.05 -> 1625.05 h, 236 s | 562.67 to 829.56 h: 1625.05 -> 1625.05 h, free 234.25, program 232.56, 0 of 7 exchanges",
+  "10:05:41 str99      193.89 -> 193.89 h, 25 s | 3.75 to 63.75 h: 193.89 -> 193.89 h, free 8.59, program 325.90, 0 of 0 exchanges",
+  "10:07:17 all99      1625.05 -> 1625.05 h, 96 s | 171.04 to 490.40 h: 1625.05 -> 1625.05 h, free 308.51, program 308.23, 0 of 0 exchanges",
+  "10:08:26 all90      920.31 -> 920.31 h, 68 s | 79.71 to 298.55 h: 920.31 -> 920.31 h, free 170.16, program 170.30, 0 of 0 exchanges",
+  "10:08:40 wc99m      282.71 -> 282.71 h, 14 s | 30.74 to 105.83 h: 282.71 -> 282.71 h, free 118.90, program 118.68, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:04:01 thiev90    105.180 -> 105.073 h 277 blocks 2143 | stretch 0.11/58 kitchen 0.00/0 hoist 0.00/5 guards 0.00/2 forgo 0.00/1 coins 0.00/0 unload 0.00/0 invest 0.00/57 looks 0.00/0 trim 0.00/0 later 0.00/2 omit 0.00/",
-  "10:04:38 wc60       11.344 -> 11.344 h 17 blocks 2341 near 13.7",
-  "10:05:08 wc70       21.059 -> 21.059 h 38 blocks 876"
+  "10:05:08 wc70       21.059 -> 21.059 h 38 blocks 876",
+  "10:05:53 wc80       39.630 -> 39.630 h 50 blocks 1355 agi99m@0.1 39.6",
+  "10:08:27 wc90       78.772 -> 78.772 h 50 blocks 2222 | anneal 0.00/61 invest 0.00/59 guards 0.00/2 later 0.00/1 looks 0.00/0 hoist 0.00/7 omit 0.00/6 forgo 0.00/1 unload 0.00/0 coins 0.00/0 trim 0.00/0 kitchen 0.00/1"
  ]
 }
