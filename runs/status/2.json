@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:56",
+ "time": "2026-12-24T05:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 4.4,
+ "load": 6.3,
+ "free": 7.7,
  "lp": true,
  "trade": [
-  "04:34:46 item_Burning_Madness_Gloves 2087.30 -> 1816.98 h, 411 s | 435.97 to 1812.93 h: 2082.14 -> 2082.14 h, free 71.32, program 68.27, 0 of 7 exchanges",
-  "04:36:48 craft99m   923.97 -> 923.97 h, 24 s | 497.96 to 657.37 h: 923.97 -> 923.97 h, free 418.33, program 374.92, 0 of 7 exchanges",
-  "04:41:06 all99      1647.04 -> 1647.04 h, 257 s | 725.70 to 1088.93 h: 1647.04 -> 1647.04 h, free 273.12, program 272.11, 0 of 7 exchanges",
   "04:44:02 all90      930.55 -> 928.82 h, 176 s | 292.48 to 573.24 h: 930.55 -> 930.55 h, free 254.42, program 253.95, 0 of 0 exchanges",
   "04:48:42 dung_StrongholdOfTheGods 861.94 -> 861.94 h, 279 s | 0.00 to 603.02 h: 861.94 -> 861.94 h, free 203.14, program 196.57, 0 of 7 exchanges",
-  "04:50:13 all80      552.69 -> 552.69 h, 90 s | 162.22 to 285.01 h: 552.69 -> 552.69 h, free 98.38, program 98.70, 0 of 0 exchanges"
+  "04:50:13 all80      552.69 -> 552.69 h, 90 s | 162.22 to 285.01 h: 552.69 -> 552.69 h, free 98.38, program 98.70, 0 of 0 exchanges",
+  "04:56:16 all99      1646.03 -> 1645.76 h, 362 s | 417.56 to 926.91 h: 1646.03 -> 1646.03 h, free 441.22, program 422.82, 0 of 7 exchanges",
+  "04:56:45 fletch99m_over 968.49 -> 968.49 h, 29 s | 610.53 to 831.67 h: 968.49 -> 968.49 h, free 352.65, program 315.28, 0 of 7 exchanges",
+  "05:01:09 all90      927.52 -> 927.52 h, 263 s | 62.50 to 344.57 h: 927.52 -> 927.52 h, free 221.24, program 219.82, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:54:55 agi10      0.560 -> 0.560 h 4 blocks 6372 agi20 0.6",
-  "04:55:18 agi20      0.961 -> 0.961 h 4 blocks 4016",
-  "04:55:55 agi40      4.527 -> 4.527 h 5 blocks 3860 near 4.5"
+  "04:57:49 agi60      17.331 -> 17.331 h 24 blocks 361",
+  "04:58:28 agi70      35.022 -> 35.022 h 35 blocks 1062 near 36.6",
+  "05:01:01 agi80      63.364 -> 63.364 h 48 blocks 415 | hoist 0.00/13 invest 0.00/84 unload 0.00/0 guards 0.00/2 forgo 0.00/2 anneal 0.00/30 omit 0.00/4 trim 0.00/0 coins 0.00/0 kitchen 0.00/0 looks 0.00/0 later 0.00/1"
  ]
 }
