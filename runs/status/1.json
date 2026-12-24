@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:06",
+ "time": "2026-12-24T01:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.5,
- "free": 5.6,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "00:59:47 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "00:59:48 fire99m    826.61 -> 826.61 h, 1 s | stored under other rules",
   "01:03:50 all99      1721.08 -> 1712.72 h, 241 s | 0.00 to 690.75 h: 1721.08 -> 1721.08 h, free 626.28, program 626.74, 0 of 0 exchanges",
   "01:03:52 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
   "01:03:53 herb99m_over 1124.92 -> 1124.92 h, 1 s | stored under other rules",
-  "01:03:54 all80      557.47 -> 557.47 h, 1 s | stored under other rules"
+  "01:03:54 all80      557.47 -> 557.47 h, 1 s | stored under other rules",
+  "01:09:35 all99      1712.72 -> 1707.15 h, 341 s | 195.77 to 702.10 h: 1708.54 -> 1708.54 h, free 503.91, program 497.99, 0 of 7 exchanges",
+  "01:09:37 pray80     109.45 -> 109.45 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:01:06 hp50       - -> 14.826 h 61 blocks 163 adopt 14.9 mine70@0.6 14.8",
   "01:02:17 hp60       - -> 27.682 h 77 blocks 119 adopt 27.7",
-  "01:05:47 hp70       - -> 58.341 h 102 blocks 334 adopt 58.4 near 61.3 | kitchen 0.03/5 looks 0.01/16 invest 0.00/36 guards 0.00/0 forgo 0.00/15 coins 0.00/0 hoist 0.00/17 anneal 0.00/46 trim 0.00/0 later 0.00/0"
+  "01:05:47 hp70       - -> 58.341 h 102 blocks 334 adopt 58.4 near 61.3 | kitchen 0.03/5 looks 0.01/16 invest 0.00/36 guards 0.00/0 forgo 0.00/15 coins 0.00/0 hoist 0.00/17 anneal 0.00/46 trim 0.00/0 later 0.00/0",
+  "01:08:20 all99m     6596.324 -> 6478.032 h 2762 blocks 28 | rotate 61.11/77 spread 32.95/75 trim 14.36/76 forgo 3.94/82 coins 2.66/75 stretch 2.31/78 guards 0.99/80 shift 0.75/84 hoist 0.50/77 kitchen 0.00/76 later 0.00/"
  ]
 }
