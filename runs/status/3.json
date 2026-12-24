@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:01",
+ "time": "2026-12-24T03:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 3,
+ "load": 4.7,
+ "free": 4,
  "lp": true,
  "trade": [
-  "02:46:53 all99      1678.77 -> 1671.02 h, 467 s | 0.00 to 876.76 h: 1678.77 -> 1678.77 h, free 799.32, program 794.13, 0 of 4 exchanges",
   "02:47:13 fletch90   95.05 -> 95.05 h, 19 s | 17.00 to 77.00 h: 95.05 -> 95.05 h, free 65.07, program 65.50, 0 of 0 exchanges",
   "02:49:01 all70      269.51 -> 269.51 h, 107 s | 72.76 to 132.76 h: 269.51 -> 269.51 h, free 58.79, program 58.79, 0 of 0 exchanges",
   "02:51:01 all90      942.94 -> 942.94 h, 120 s | 324.77 to 458.31 h: 942.94 -> 942.94 h, free 132.87, program 133.07, 0 of 0 exchanges",
   "02:51:19 item_Ancient_Platebody_T_G 429.48 -> 429.42 h, 17 s | 142.60 to 202.60 h: 429.42 -> 429.42 h, free 0.38, program 0.00, 0 of 0 exchanges",
-  "02:53:17 all60      142.21 -> 142.21 h, 118 s | 0.00 to 60.00 h: 142.21 -> 142.21 h, free 43.23, program 42.39, 0 of 7 exchanges"
+  "02:53:17 all60      142.21 -> 142.21 h, 118 s | 0.00 to 60.00 h: 142.21 -> 142.21 h, free 43.23, program 42.39, 0 of 7 exchanges",
+  "03:01:47 all99m_over 6069.95 -> 6066.62 h, 509 s | 3357.97 to 4505.54 h: 6069.95 -> 6069.95 h, free 1122.99, program 1090.36, 0 of 3 exchanges"
  ],
  "plans": [
-  "02:51:48 herb30     3.076 -> 3.075 h 26 blocks 492 att20@0.3 3.2",
-  "02:52:17 herb40     6.241 -> 6.241 h 34 blocks 448",
-  "03:01:25 all99m_over 6074.624 -> 6066.623 h 2950 blocks 0 | rungs 3.72/79 trim 3.21/81 forgo 2.64/78 spread 0.69/83 guards 0.00/79 kitchen 0.00/80 rotate 0.00/81 unload 0.00/85 invest 0.00/79 looks 0.00/76 hoist 0.00/12"
+  "03:04:40 agi20      0.961 -> 0.961 h 4 blocks 12679 near 1.0",
+  "03:05:05 agi40      4.527 -> 4.527 h 5 blocks 4052",
+  "03:06:21 all99      1671.023 -> 1662.238 h 1251 blocks 28 | later 5.38/150 unload 1.55/53 forgo 1.06/37 hoist 0.43/126 looks 0.11/228 stretch 0.02/76 invest 0.00/76 guards 0.00/65"
  ]
 }
