@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:44",
+ "time": "2026-12-24T10:49",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.8,
+ "load": 5.8,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "10:31:43 all99      1621.36 -> 1621.36 h, 85 s | 9.95 to 267.95 h: 1621.36 -> 1621.36 h, free 280.48, program 281.57, 0 of 0 exchanges",
-  "10:32:12 mine99m    465.98 -> 465.98 h, 28 s | 223.21 to 430.13 h: 465.98 -> 465.98 h, free 209.07, program 209.07, 0 of 0 exchanges",
-  "10:37:07 all90      919.85 -> 919.81 h, 294 s | 44.83 to 310.15 h: 919.85 -> 919.85 h, free 214.28, program 213.37, 0 of 7 exchanges",
   "10:39:24 all99      1621.19 -> 1621.19 h, 137 s | 228.94 to 627.50 h: 1621.19 -> 1621.19 h, free 357.85, program 356.98, 0 of 0 exchanges",
   "10:39:32 slay80     116.22 -> 116.22 h, 7 s | 58.55 to 116.22 h: 116.22 -> 116.22 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "10:41:33 all99      1621.19 -> 1620.22 h, 121 s | 76.74 to 473.07 h: 1621.19 -> 1621.19 h, free 383.04, program 382.80, 0 of 0 exchanges"
+  "10:41:33 all99      1621.19 -> 1620.22 h, 121 s | 76.74 to 473.07 h: 1621.19 -> 1621.19 h, free 383.04, program 382.80, 0 of 0 exchanges",
+  "10:44:53 all90      919.79 -> 919.79 h, 199 s | 320.00 to 608.10 h: 919.79 -> 919.79 h, free 238.04, program 238.40, 0 of 0 exchanges",
+  "10:46:21 summ99     250.46 -> 250.46 h, 87 s | 4.21 to 64.21 h: 250.46 -> 250.46 h, free 59.00, program 58.79, 0 of 7 exchanges",
+  "10:47:50 all80      551.45 -> 551.45 h, 89 s | 4.09 to 100.64 h: 551.45 -> 551.45 h, free 103.11, program 102.80, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:39:12 mine50     3.244 -> 3.244 h 13 blocks 1781",
-  "10:39:54 mine60     5.161 -> 5.154 h 18 blocks 2408 item_Burning_Madness_Gloves@0.0 5.2",
-  "10:40:22 mine70     9.599 -> 9.599 h 17 blocks 1262"
+  "10:46:32 mine90     37.144 -> 37.144 h 39 blocks 1233 mine80@0.0 37.1",
+  "10:46:57 smith10    0.188 -> 0.188 h 6 blocks 12848",
+  "10:47:15 smith20    0.530 -> 0.530 h 13 blocks 4175"
  ]
 }
