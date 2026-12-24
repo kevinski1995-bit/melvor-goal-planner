@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T11:58",
+ "time": "2026-12-24T12:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.6,
- "free": 9,
+ "load": 5,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "11:21:56 all90      919.79 -> 919.79 h, 61 s | 61.16 to 187.75 h: 919.79 -> 919.79 h, free 139.04, program 138.88, 0 of 0 exchanges",
   "11:29:41 all99      1618.76 -> 1618.76 h, 465 s | 0.00 to 795.37 h: 1618.76 -> 1618.76 h, free 734.86, program 723.56, 0 of 6 exchanges",
   "11:29:48 astro99    149.87 -> 149.87 h, 7 s | 66.38 to 126.38 h: 149.87 -> 149.87 h, free 78.86, program 78.86, 0 of 0 exchanges",
   "11:56:38 all80      551.45 -> 551.45 h, 60 s | 112.26 to 218.32 h: 551.45 -> 551.45 h, free 101.79, program 101.64, 0 of 0 exchanges",
   "11:58:27 all99      1618.75 -> 1618.75 h, 108 s | 168.61 to 682.16 h: 1618.75 -> 1618.75 h, free 464.07, program 463.63, 0 of 0 exchanges",
-  "11:58:38 thiev99    196.99 -> 196.99 h, 11 s | 10.75 to 70.75 h: 196.99 -> 196.99 h, free 111.47, program 111.46, 0 of 0 exchanges"
+  "11:58:38 thiev99    196.99 -> 196.99 h, 11 s | 10.75 to 70.75 h: 196.99 -> 196.99 h, free 111.47, program 111.46, 0 of 0 exchanges",
+  "12:01:45 all90      919.78 -> 919.78 h, 186 s | 221.04 to 509.30 h: 919.78 -> 919.78 h, free 233.37, program 235.46, 0 of 0 exchanges"
  ],
  "plans": [
-  "11:57:28 att40      4.277 -> 4.275 h 25 blocks 297 dung_Bandit_Base@0.0 4.3",
-  "11:57:39 own_agi_CliffClimb - -> 28.540 h 90 blocks 270",
-  "11:58:26 att50      8.778 -> 8.778 h 52 blocks 194 near 9.3"
+  "12:02:07 own_agi_DragonFight - -> 1616.719 h 614 blocks 52 | stretch 61.05/19 kitchen 36.84/28 trim 2.60/12 unload 2.16/13 looks 0.01/15 guards 0.00/3 hoist 0.00/20 invest 0.00/16 coins 0.00/15",
+  "12:02:37 own_agi_ForestTrail 31.066 -> 31.066 h 66 blocks 275",
+  "12:03:31 att70      30.230 -> 30.230 h 89 blocks 290 near 33.6"
  ]
 }
