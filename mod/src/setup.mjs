@@ -10,12 +10,13 @@ export async function setup(ctx) {
     { type: 'dropdown', name: 'time', label: t('set_time'), default: '120', options: [['30', t('sec', { n: 30 })], ['120', t('min', { n: 2 })], ['300', t('min', { n: 5 })], ['900', t('min', { n: 15 })]].map(([value, display]) => ({ value, display })) },
     { type: 'switch', name: 'on', label: t('set_on'), default: true, onChange: () => setTimeout(() => S.state === 'ready' && calculate(false, true), 0) },
     { type: 'dropdown', name: 'loot', label: t('set_loot'), default: '30', options: [['0', t('never')], ['10', t('min', { n: 10 })], ['30', t('min', { n: 30 })], ['60', t('min', { n: 60 })], ['120', t('min', { n: 120 })]].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => { if (S.plan) { delete S.plan.loot; calculate(false) } }, 0) },
+    { type: 'dropdown', name: 'threads', label: t('set_threads'), default: '0', options: [['0', t('auto_n')], ...['1', '2', '3', '4'].map((n) => [n, n])].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => ready_ && help(), 0) },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
   ])
 
   /* S: everything the screen shows. plan = {seconds, blocks, genes, ptr, base, firstSeconds, made}; blocks before ptr are done */
   const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '', loot: {}, gath: {}, old: null, packs: {}, mark: null, prefs: null, steps: {}, settle: 30, firm: false, heard: 0 }; G.setState(S)      // settle: seconds that a step has to stay the next one before it is taken up. firm: the plan is no first draft any more
-  let ready_ = false, lastStuck = 0, ui = null, worker = null, ready = null, id = 0, slot = 0
+  let ready_ = false, lastStuck = 0, ui = null, worker = null, mates = [], ready = null, id = 0, slot = 0
   const key = () => `goalPlanner:plan:${slot}:${game.characterName}`
   /* the game keeps characterStorage only for mods installed from mod.io, so the goals are in localStorage as well (local test of the ZIP) */
   const save = () => {
@@ -29,17 +30,34 @@ export async function setup(ctx) {
   }
 
   /* ---- background thread */
-  function start() {
-    if (worker) worker.terminate(); let ok; ready = new Promise((r) => { ok = r })
+  function start(clean = true) {
+    if (worker) worker.terminate(); if (clean) { for (const h of mates) h.w.terminate(); mates = [] } let ok; ready = new Promise((r) => { ok = r })
     const w = worker = new Worker(ctx.getResourceUrl('worker.js'))
     w.onerror = (e) => { console.error('[Goal Planner] worker', e.message); S.state = 'fail'; S.info = { kind: 'error' }; ui && ui.all() }
     w.onmessage = ({ data: m }) => {
       if (w !== worker) return
       if (m.type === 'beat') return beat(); if (m.type === 'meta') { S.meta = m; G.setMeta(m); S.live = G.live(); sync(w) }
-      else if (m.type === 'ready') { S.changed = m.changed; notes(); ok() } else if (m.type === 'fail' && !m.id) { console.error('[Goal Planner]', m.error); S.state = 'fail'; S.info = m; ui && ui.all() } else if (m.id === id || m.type === 'lack') receive(m)
+      else if (m.type === 'ready') { S.changed = m.changed; notes(); ok(); help() } else if (m.type === 'fail' && !m.id) { console.error('[Goal Planner]', m.error); S.state = 'fail'; S.info = m; ui && ui.all() } else if (m.id === id || m.type === 'lack') receive(m)
     }
     w.postMessage({ type: 'init', tablesUrl: ctx.getResourceUrl('tables.json'), seedsUrl: ctx.getResourceUrl('seeds.json') })
   }
+  /* more threads search for the same plan, each with chances of its own: the better of two searches is much closer to the best than one alone. Only the plans of the first thread are shown; what another one finds goes to it, and once the first round is over its best goes to the others. Browsers may name fewer processors than there are, so the number can be set */
+  const many = () => { const n = +get('threads', '0'), c = navigator.hardwareConcurrency || 2, gb = navigator.deviceMemory || 8; return n || (gb < 8 ? 1 : c >= 8 ? 3 : c >= 4 ? 2 : 1) }      // each takes about 0.8 GB
+  function help() {
+    while (mates.length > many() - 1) mates.pop().w.terminate()
+    while (mates.length < many() - 1) {
+      const h = { n: mates.length + 1, up: false, w: new Worker(ctx.getResourceUrl('worker.js')) }; mates.push(h); const off = () => { h.w.terminate(); mates = mates.filter((x) => x !== h) }
+      h.w.onerror = (e) => { console.warn('[Goal Planner] another search ended', e.message); off() }
+      h.w.onmessage = ({ data: m }) => {
+        if (!mates.includes(h)) return
+        if (m.type === 'meta') { sync(h.w); h.g = gifts; h.up = true; if (job && job.id === id) h.w.postMessage({ ...job, mate: h.n }) } else if (m.type === 'fail' && !m.id) off()
+        else if (m.type === 'plan' && m.id === id && !m.rough && !m.roomy && m.seconds < top * 0.9995) { top = m.seconds; S.mated = (S.mated || 0) + 1; worker.postMessage({ type: 'mate', id, genes: m.genes, loot: m.loot, seconds: m.seconds }) }
+      }
+      h.w.postMessage({ type: 'init', tablesUrl: ctx.getResourceUrl('tables.json'), seedsUrl: ctx.getResourceUrl('seeds.json') })
+    }
+  }
+  let job = null, top = Infinity
+  const all = (m) => { worker.postMessage(m); for (const h of mates) if (h.up) h.w.postMessage(m) }
   function notes() {
     const l = [t('n_lucky'), t('n_farm'), t('n_eat'), t('n_sell')], v = typeof gameVersion === 'string' ? gameVersion.replace(/^v/, '') : (/v([\d.]+)/.exec(typeof gameTitle === 'string' ? gameTitle : '') || [])[1]
     if (v && !v.startsWith(TABLES)) l.unshift(t('n_version', { a: TABLES, b: v })); if (S.changed) l.push(t('n_changed', { n: S.changed }))
@@ -53,15 +71,16 @@ export async function setup(ctx) {
   /* fresh: the goals have changed; otherwise the rest of the plan goes on from the real progress. soft: nothing has happened, the search only starts again from what has been reached by now */
   const EVERY = 600000
   async function calculate(fresh, soft = false) {
-    news = false; const me = S.id = ++id, on = get('on', true) !== false, full = +get('time', '120'); if (fresh || S.state === 'work') start(); else worker.postMessage({ type: 'stop' })
+    news = false; const me = S.id = ++id, on = get('on', true) !== false, full = +get('time', '120'); if (fresh || S.state === 'work') start(fresh); else all({ type: 'stop' })
     if (fresh) { S.better = 0; S.plan = null; S.done = 0; S.first = 0; S.packs = {}; S.loot = {}; S.gath = {}; S.old = null; S.steps = {}; S.firm = false; S.drafted = 0 }      // with a new plan all that is there is stock
     S.drafted ||= Date.now(); S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return; if (sign(G.gifts(), hunted()) !== gifts) sync(worker)
     const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood, S.minCh), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
-    S.began = Date.now(); worker.postMessage({ type: 'plan', id: me, goals: G.plain(S.goals).map((g) => (g.t === 'pool' ? { ...g, xp: G.poolXP(g) } : g)), most: G.uses(), pools: G.pools(), found: G.found(), state, alt, loot: 60 * +get('loot', '30'), limit: b && +get('loot', '30') > 0 ? p.loot : undefined, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on, idle: fresh ? 0 : (Date.now() - (S.better || Date.now())) / 1000 }); S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
+    S.began = Date.now(); top = Infinity; job = { type: 'plan', id: me, goals: G.plain(S.goals).map((g) => (g.t === 'pool' ? { ...g, xp: G.poolXP(g) } : g)), most: G.uses(), pools: G.pools(), found: G.found(), state, alt, loot: 60 * +get('loot', '30'), limit: b && +get('loot', '30') > 0 ? p.loot : undefined, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on, idle: fresh ? 0 : (Date.now() - (S.better || Date.now())) / 1000 }; worker.postMessage(job); help(); for (const h of mates) if (h.up) { if (h.g !== gifts) { sync(h.w); h.g = gifts } h.w.postMessage({ ...job, mate: h.n }) } S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
   }
   function receive(m) {
     if (m.type === 'plan' || m.type === 'on' || m.type === 'work') S.heard = Date.now()
     if (m.type === 'plan') {
+      if (m.id === id && m.seconds < top) top = m.seconds; if (m.id === id && (S.state === 'ready' || m.stage === 'done') && !m.rough) for (const h of mates) if (h.up) h.w.postMessage({ type: 'mate', id, genes: m.genes, loot: m.loot, seconds: m.seconds })
       if (!S.first) S.first = m.seconds; const left = S.plan && S.plan.seconds - (S.plan.blocks[S.plan.ptr] ? S.plan.blocks[S.plan.ptr].t : 0); if (!S.plan || !S.better || m.stage !== 'first' && m.seconds < (S.plan.id === m.id ? S.plan.seconds * 0.9995 : left * 0.99)) S.better = Date.now()      // when the last better plan was found
       const same = S.plan && S.plan.id === m.id, cur = S.plan && S.plan.blocks[S.plan.ptr], old = S.plan
       G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, loot: m.loot, rough: m.rough, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
@@ -111,7 +130,7 @@ export async function setup(ctx) {
     if (!ui || !ready_ || Date.now() - last < 900) return; last = Date.now()
     if (!loadingOfflineProgress) tally()
     if (S.plan && !loadingOfflineProgress) { const f = G.luck(); if (seen && [...f].some((x) => !seen.has(x))) news = true; seen = f }
-    if (S.plan && !loadingOfflineProgress) { if (met()) { id++; worker.postMessage({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); if (!S.firm && !S.plan.rough && Date.now() - S.drafted > 2000 * S.settle) S.firm = true; auto.tick(); if (S.state === 'ready' && S.info.on && Date.now() - S.began > (news ? 60000 : EVERY)) calculate(false, true) } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() } else if (S.state === 'ready') ui.status()
+    if (S.plan && !loadingOfflineProgress) { if (met()) { id++; all({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); if (!S.firm && !S.plan.rough && Date.now() - S.drafted > 2000 * S.settle) S.firm = true; auto.tick(); if (S.state === 'ready' && S.info.on && Date.now() - S.began > (news ? 60000 : EVERY)) calculate(false, true) } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() } else if (S.state === 'ready') ui.status()
   }
   ctx.patch(Skill, 'addXP').after(function (r, n, a) { try { if (ready_) G.count(this.id, a) } catch (e) { console.warn('[Goal Planner]', e) } return r })
   const act = {
