@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:46",
+ "time": "2026-12-24T07:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.4,
+ "load": 5.4,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "07:26:15 all99      1635.83 -> 1635.83 h, 209 s | 0.00 to 823.18 h: 1635.83 -> 1635.83 h, free 747.85, program 746.41, 0 of 0 exchanges",
-  "07:31:42 all90      922.86 -> 922.86 h, 326 s | 244.12 to 734.38 h: 922.86 -> 922.86 h, free 326.50, program 325.88, 0 of 0 exchanges",
   "07:38:22 item_Spiked_Shell_Gloves 1481.27 -> 1481.27 h, 399 s | 0.00 to 834.95 h: 1481.27 -> 1481.27 h, free 349.64, program 329.24, 0 of 7 exchanges",
   "07:40:00 all80      551.64 -> 551.64 h, 98 s | 91.88 to 213.90 h: 551.64 -> 551.64 h, free 101.55, program 100.73, 0 of 7 exchanges",
   "07:42:51 all99      1635.57 -> 1635.57 h, 170 s | 434.54 to 795.11 h: 1635.57 -> 1635.57 h, free 321.35, program 321.00, 0 of 0 exchanges",
-  "07:43:10 magic99    311.19 -> 311.19 h, 18 s | 7.85 to 93.18 h: 311.19 -> 311.19 h, free 90.97, program 90.91, 0 of 0 exchanges"
+  "07:43:10 magic99    311.19 -> 311.19 h, 18 s | 7.85 to 93.18 h: 311.19 -> 311.19 h, free 90.97, program 90.91, 0 of 0 exchanges",
+  "07:47:25 all90      922.37 -> 922.34 h, 255 s | 199.90 to 454.32 h: 922.34 -> 922.34 h, free 187.62, program 186.58, 0 of 7 exchanges",
+  "07:50:38 all99      1635.23 -> 1635.23 h, 192 s | 370.09 to 707.74 h: 1635.23 -> 1635.23 h, free 332.43, program 332.30, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:41:59 pray50     19.757 -> 19.757 h 117 blocks 89",
-  "07:42:55 slay60     30.432 -> 30.416 h 101 blocks 286 near 36.5",
-  "07:44:05 pray60     30.096 -> 30.054 h 117 blocks 69"
+  "07:44:05 pray60     30.096 -> 30.054 h 117 blocks 69",
+  "07:46:53 slay70     61.706 -> 61.602 h 119 blocks 128 pray50@0.6 62.5 | coins 0.10/2 invest 0.00/31 stretch 0.00/29 unload 0.00/0 trim 0.00/5 guards 0.00/0 later 0.00/0 looks 0.00/5 forgo 0.00/17 kitchen 0.00/0 hoist 0.0",
+  "07:49:26 all90      922.659 -> 922.138 h 918 blocks 263 | stretch 0.40/304 trim 0.10/27 forgo 0.03/47 later 0.00/341 guards 0.00/17 coins 0.00/0 omit 0.00/75"
  ]
 }
