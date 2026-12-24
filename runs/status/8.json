@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:55",
+ "time": "2026-12-24T01:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 8.8,
+ "load": 5.8,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "00:55:03 all70      270.85 -> 270.85 h, 1 s | stored under other rules",
-  "00:55:20 mine99m    467.15 -> 467.15 h, 17 s | 240.48 to 370.55 h: 467.15 -> 467.15 h, free 138.89, program 138.89, 0 of 0 exchanges",
-  "00:55:22 all99      1597.39 -> 1597.39 h, 1 s | stored under other rules",
-  "00:55:23 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "00:55:25 slay80     117.63 -> 117.63 h, 1 s | stored under other rules",
-  "00:55:26 all99      1597.39 -> 1597.39 h, 1 s | stored under other rules"
+  "00:57:37 all99      1722.07 -> 1722.07 h, 113 s | 234.42 to 580.74 h: 1722.07 -> 1722.07 h, free 276.14, program 275.87, 0 of 0 exchanges",
+  "00:57:38 fish99m_over 434.23 -> 434.23 h, 1 s | stored under other rules",
+  "00:59:55 all99      1722.07 -> 1722.07 h, 137 s | 205.04 to 566.76 h: 1722.07 -> 1722.07 h, free 342.34, program 342.08, 0 of 0 exchanges",
+  "00:59:57 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "00:59:59 hp99       387.29 -> 387.29 h, 1 s | stored under other rules",
+  "01:00:00 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:53:55 cook99m    - -> 665.440 h 293 blocks 200 adopt 665.4 | stretch 0.00/22 shift 0.00/29 trim 0.00/0 forgo 0.00/3 looks 0.00/3 coins 0.00/3 later 0.00/13 rungs 0.00/15 spread 0.00/15 rotate 0.00/0 kitchen 0.00/9 gua",
-  "00:54:16 mine99m    - -> 467.149 h 131 blocks 654 adopt 467.9 | rungs 1.32/30 shift 0.58/15 later 0.03/5 forgo 0.02/2 stretch 0.01/19 hoist 0.01/15 invest 0.00/31 spread 0.00/15 looks 0.00/0 coins 0.00/0 kitchen 0.00/0 r",
-  "00:54:24 smith99m   - -> 800.961 h 688 blocks 102 adopt 802.0 | rungs 0.42/16 forgo 0.30/5 hoist 0.15/9 stretch 0.14/21 spread 0.04/15 rotate 0.00/0 looks 0.00/15 coins 0.00/1 kitchen 0.00/0 later 0.00/15 guards 0.00/1 i"
+  "00:54:24 smith99m   - -> 800.961 h 688 blocks 102 adopt 802.0 | rungs 0.42/16 forgo 0.30/5 hoist 0.15/9 stretch 0.14/21 spread 0.04/15 rotate 0.00/0 looks 0.00/15 coins 0.00/1 kitchen 0.00/0 later 0.00/15 guards 0.00/1 i",
+  "00:57:35 fire99m    - -> 826.124 h 136 blocks 668 adopt 826.4 wc10@0.0 826.2 | trim 0.02/0 looks 0.01/2 later 0.00/13 shift 0.00/31 coins 0.00/1 hoist 0.00/14 rungs 0.00/15 invest 0.00/15 guards 0.00/1 spread 0.00/21 str",
+  "00:58:08 fletch99m  - -> 998.483 h 195 blocks 233 adopt 1004.7 | hoist 3.07/12 trim 0.56/2 forgo 0.44/3 later 0.34/15 stretch 0.25/21 invest 0.07/15 shift 0.00/16 looks 0.00/10 rungs 0.00/15 rotate 0.00/0 spread 0.00/29 "
  ]
 }
