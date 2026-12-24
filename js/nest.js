@@ -41,7 +41,7 @@ function able(P, T, model, shelf) {
   return out.sort((a, b) => a[2] - b[2])
 }
 /* the goal behind blocks x (a whole stored plan or its beginning), what is missing put in with the prices of that time; null if that is not done within s seconds or gets longer than `most` */
-const onto = (P, x, s, most = Infinity, fresh = true) => { const e = x.findIndex(y => y.k === 'do' && y.u[0] === 'goal'), q = P.plan(e < 0 ? x : x.slice(0, e)), due = P.due; P.due = Date.now() + 1000 * s; try { return P.repair(q, most, 0, 3000, fresh) ? q : null } finally { P.due = due } }
+const onto = (P, x, s, most = Infinity, fresh = true) => { const e = x.findIndex(y => y.k === 'do' && y.u[0] === 'goal'), q = P.plan(e < 0 ? x : x.slice(0, e)), due = P.due; P.due = Date.now() + 1000 * s; try { if (P.repair(q, most, 0, 3000, fresh)) return q; P.why = q.why; return null } finally { P.due = due } }
 /* p = the plan so far; more: other plans for the goal that run with it, [[plan, name]]. Returns [plan or null, where it came from] */
 function nest(P, T, C, g, p, secs, log = 0, shelf = disk(), more = []) {
   const { modelOf } = require('./core.js'), t0 = Date.now(), M = modelOf(P.goal), known = !!T.goals[g], l = known ? reach(P, T, C, g, 1.4 * p.T, M, shelf) : [], b = starts(P, T, g, p, 1.3 * p.T, M, shelf), name = z => `${z[1]}${z[3] ? '@' + (z[3] / 3600).toFixed(1) : ''} ${(z[0] / 3600).toFixed(2)}`
@@ -103,7 +103,18 @@ function behind(P, T, C, g, p, secs, log = 0, shelf = disk()) {
     if (log) console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s, behind ${h}:`, say.join(', '))
   } return [best, from, n]
 }
-module.exports = { nest, reach, starts, asks, able, quick, rescue, behind }
+/* The goal behind other stored plans or their beginnings: l = [[seconds in all by the estimate, name, blocks]], best first (js/bases.js). What is missing is put in with the prices of that time; a second version has the steps of p (the plan so
+   far, if any) behind it, which only do what is left. Then what nobody needs for this goal goes. Returns [plan or null, name] */
+function stand(P, T, C, g, p, l, secs, log = 0, shelf = disk()) {
+  const plain = (x, G) => { if (x.k !== 'do' || x.u[0] !== 'goal') return x; const u = G.xp.length + G.mxp.length + G.items.length !== 1 || G.gp ? null : G.xp.length ? ['xp', ...G.xp[0]] : G.mxp.length ? ['mxp', ...G.mxp[0]] : ['have', ...G.items[0]]; return u && { ...x, u } }      // the last block runs until the goal of that plan is there
+  const t0 = Date.now(), left = () => secs - (Date.now() - t0) / 1000, H = 3600, L = [], neat = q => { const c = P.plan(P.clean(q)); return P.repair(c, Infinity, 0, 60) && c.T <= q.T ? c : q }, lean = (q, s) => { q = P.forgo(q, s * 0.35).p; q = P.omit(q, s * 0.35).p; if (P.loot < Infinity) q = P.unload(q, s * 0.1); return P.forgo(q, s * 0.2).p }
+  for (const [est, h, k] of l) {
+    if (L.length && left() < 0.55 * secs) break; const d = shelf.read(h); if (!d) continue; const x = d.genes.slice(0, k).map(z => plain(C.from(z), T.goals[h])).filter(z => z), say = []
+    for (const tail of p && p.genes.length < 500 ? [[], p.genes] : [[]]) { const q = onto(P, [...x.map(y => ({ ...y })), ...tail.map(y => ({ ...y }))], Math.max(5, 0.12 * secs), p ? 1.6 * p.T : Infinity, !tail.length); if (q) L.push([neat(q), h]); say.push(q ? (L[L.length - 1][0].T / H).toFixed(1) : `no ${P.why ? `${P.why.kind} ${P.why.kind === 'item' ? T.items[P.why.what] : ''} at ${P.why.k}` : ''}`) } if (log) console.log(`  ${((Date.now() - t0) / 1000).toFixed(0)} s behind ${h}@${k} (${(est / H).toFixed(1)}):`, say.join(', '))
+  } if (!L.length) return [null, '']; L.sort((a, b) => a[0].T - b[0].T); L.length = Math.min(L.length, 4)
+  for (let r = 0; ; r++) { const each = left() * (L.length > 1 ? 0.5 : 0.9) / L.length; for (const z of L) z[0] = lean(z[0], Math.max(0.5, each)); L.sort((a, b) => a[0].T - b[0].T); if (log) console.log(`  ${((Date.now() - t0) / 1000).toFixed(0)} s leaner`, L.map(z => `${z[1]} ${(z[0].T / H).toFixed(1)}`).join(', ')); if (L.length < 2) break; L.length = Math.ceil(L.length / 2) } return L[0]
+}
+module.exports = { nest, reach, starts, asks, able, quick, rescue, behind, stand }
 
 if (require.main === module) {
   const fs = require('fs'), path = require('path'), { D, read } = disk(), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), [, , gs, secs, seed] = process.argv, out = process.env.OUT || D
