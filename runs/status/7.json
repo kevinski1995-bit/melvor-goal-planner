@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:42",
+ "time": "2026-12-24T08:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 3.5,
+ "load": 5.4,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "08:28:51 all90      921.70 -> 921.61 h, 280 s | 64.70 to 333.61 h: 921.70 -> 921.70 h, free 223.51, program 222.52, 0 of 7 exchanges",
-  "08:29:15 item_Tormented_Ring 288.68 -> 288.68 h, 23 s | 101.17 to 182.04 h: 288.68 -> 288.68 h, free 62.13, program 62.55, 0 of 0 exchanges",
   "08:31:47 all80      551.52 -> 551.52 h, 151 s | 187.20 to 276.62 h: 551.52 -> 551.52 h, free 62.84, program 62.82, 0 of 0 exchanges",
   "08:33:56 all99      1628.77 -> 1628.77 h, 129 s | 231.88 to 581.05 h: 1628.77 -> 1628.77 h, free 308.76, program 307.96, 0 of 0 exchanges",
   "08:34:29 pray80     103.89 -> 103.89 h, 32 s | 7.89 to 67.89 h: 103.89 -> 103.89 h, free 3.52, program 321.01, 0 of 0 exchanges",
-  "08:38:18 all90      921.61 -> 921.58 h, 229 s | 274.82 to 542.05 h: 921.61 -> 921.61 h, free 230.81, program 233.85, 0 of 0 exchanges"
+  "08:38:18 all90      921.61 -> 921.58 h, 229 s | 274.82 to 542.05 h: 921.61 -> 921.61 h, free 230.81, program 233.85, 0 of 0 exchanges",
+  "08:46:06 all99      1628.75 -> 1627.95 h, 467 s | 220.10 to 1020.03 h: 1628.75 -> 1628.75 h, free 697.68, program 676.68, 0 of 4 exchanges",
+  "08:47:32 smith99m   758.73 -> 758.73 h, 86 s | 16.82 to 221.94 h: 758.73 -> 758.73 h, free 218.60, program 217.15, 0 of 7 exchanges"
  ],
  "plans": [
-  "08:39:24 smith80    54.849 -> 54.849 h 40 blocks 503",
   "08:41:58 smith90    114.255 -> 114.255 h 79 blocks 1091 near 121.7 | hoist 0.00/6 invest 0.00/76 later 0.00/2 unload 0.00/0 coins 0.00/0 looks 0.00/0 anneal 0.00/30 forgo 0.00/2 trim 0.00/0 omit 0.00/17 kitchen 0.00/0 gu",
-  "08:42:23 cook10     0.541 -> 0.541 h 6 blocks 2177"
+  "08:42:23 cook10     0.541 -> 0.541 h 6 blocks 2177",
+  "08:43:04 cook20     1.275 -> 1.275 h 8 blocks 2656 agi99m@0.1 1.3"
  ]
 }
