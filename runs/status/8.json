@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:50",
+ "time": "2026-12-24T04:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.7,
+ "load": 4.6,
+ "free": 4.1,
  "lp": true,
  "trade": [
-  "04:32:34 all99      1648.50 -> 1648.50 h, 75 s | 4.67 to 306.72 h: 1648.50 -> 1648.50 h, free 292.32, program 291.60, 0 of 0 exchanges",
-  "04:32:51 rune99     136.27 -> 136.27 h, 16 s | 0.00 to 60.00 h: 136.27 -> 136.27 h, free 69.49, program 69.40, 0 of 0 exchanges",
   "04:35:08 all90      930.80 -> 930.80 h, 137 s | 119.78 to 379.58 h: 930.80 -> 930.80 h, free 212.33, program 212.02, 0 of 0 exchanges",
   "04:40:33 item_Poison_Essence 1245.66 -> 1220.53 h, 289 s | 0.00 to 689.37 h: 1220.53 -> 1220.53 h, free 344.98, program 339.43, 0 of 7 exchanges",
   "04:43:10 all90      930.55 -> 928.83 h, 157 s | 562.56 to 831.57 h: 930.55 -> 930.55 h, free 123.21, program 123.18, 0 of 0 exchanges",
-  "04:48:35 all99      1646.03 -> 1646.03 h, 324 s | 1206.76 to 1421.99 h: 1646.03 -> 1646.03 h, free 41.74, program 41.24, 0 of 7 exchanges"
+  "04:48:35 all99      1646.03 -> 1646.03 h, 324 s | 1206.76 to 1421.99 h: 1646.03 -> 1646.03 h, free 41.74, program 41.24, 0 of 7 exchanges",
+  "04:50:46 item_Slayer_Upgrade_Kit_Master 1468.26 -> 1468.26 h, 130 s | 996.68 to 1275.44 h: 1468.26 -> 1468.26 h, free 28.98, program 28.98, 0 of 0 exchanges",
+  "04:53:40 all99      1645.80 -> 1645.80 h, 173 s | 240.32 to 708.06 h: 1645.80 -> 1645.80 h, free 462.45, program 462.01, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:46:46 item_Gods_Enhancement_Superior 1567.610 -> 1549.196 h 597 blocks 1 behind item_Gods_Enhancement_Scroll_Augmented 1699.7 | forgo 10.00/15 looks 5.16/16 stretch 2.25/19 trim 0.78/8 later 0.23/11 kitchen 0.00/6 unl",
-  "04:47:03 item_Burning_Madness_Gloves 1808.937 -> 1798.053 h 668 blocks 13 | stretch 8.00/24 trim 2.89/11 forgo 0.00/15 unload 0.00/16 looks 0.00/17 invest 0.00/15 coins 0.00/0 guards 0.00/30 later 0.00/7",
-  "04:49:33 item_Relentless_Fury_Gloves 1848.978 -> 1845.672 h 671 blocks 19 | coins 2.37/18 later 0.54/15 stretch 0.29/24 guards 0.06/21 kitchen 0.05/16 looks 0.00/17 invest 0.00/15 omit 0.00/8"
+  "04:49:33 item_Relentless_Fury_Gloves 1848.978 -> 1845.672 h 671 blocks 19 | coins 2.37/18 later 0.54/15 stretch 0.29/24 guards 0.06/21 kitchen 0.05/16 looks 0.00/17 invest 0.00/15 omit 0.00/8",
+  "04:53:47 all99m     6400.699 -> 6398.798 h 2769 blocks 27 | spread 7.81/78 ladder 1.58/80 coins 0.77/75 rungs 0.32/76 stretch 0.00/82 omit 0.00/76 kitchen 0.00/75 unload 0.00/75 forgo 0.00/53 invest 0.00/80 looks 0.00/63",
+  "04:53:53 item_Relentless_Fury_Ring 1785.202 -> 1590.003 h 612 blocks 6 behind item_Burning_Madness_Ring 1705.2 | later 79.15/15 trim 20.19/15 stretch 15.90/19 looks 0.00/27 hoist 0.00/18 coins 0.00/0 omit 0.00/16 kitchen"
  ]
 }
