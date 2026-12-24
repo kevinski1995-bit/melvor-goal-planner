@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:51",
+ "time": "2026-12-24T05:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.7,
+ "load": 5.7,
+ "free": 6.9,
  "lp": true,
  "trade": [
-  "05:24:19 all80      552.18 -> 552.18 h, 122 s | 394.90 to 531.98 h: 552.18 -> 552.18 h, free 88.53, program 88.77, 0 of 0 exchanges",
-  "05:31:52 all99      1643.98 -> 1643.84 h, 452 s | 286.27 to 992.64 h: 1643.98 -> 1643.98 h, free 578.34, program 567.52, 0 of 2 exchanges",
   "05:33:21 item_Shield_Of_Ranged_Power 1995.02 -> 1995.02 h, 88 s | 710.40 to 1224.33 h: 1995.03 -> 1995.03 h, free 80.52, program 80.52, 0 of 0 exchanges",
   "05:40:53 all90      925.03 -> 925.03 h, 452 s | 133.77 to 621.49 h: 925.03 -> 925.03 h, free 398.80, program 393.51, 0 of 5 exchanges",
   "05:45:53 all99      1643.84 -> 1643.83 h, 300 s | 782.15 to 1025.53 h: 1643.84 -> 1643.84 h, free 197.13, program 195.64, 0 of 7 exchanges",
-  "05:48:22 item_Warlock_Amulet 619.96 -> 619.16 h, 149 s | 222.20 to 409.54 h: 619.96 -> 619.16 h, free 9.35, program 8.62, 6 of 14 exchanges"
+  "05:48:22 item_Warlock_Amulet 619.96 -> 619.16 h, 149 s | 222.20 to 409.54 h: 619.96 -> 619.16 h, free 9.35, program 8.62, 6 of 14 exchanges",
+  "05:53:11 all99      1643.18 -> 1643.06 h, 289 s | 0.00 to 416.34 h: 1643.06 -> 1643.06 h, free 403.81, program 402.57, 0 of 7 exchanges",
+  "05:56:00 all90      925.03 -> 925.03 h, 168 s | 376.89 to 522.71 h: 925.03 -> 925.03 h, free 132.60, program 132.64, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:48:31 all50      69.746 -> 69.744 h 307 blocks 796 | stretch 0.00/232 looks 0.00/24 kitchen 0.00/2 forgo 0.00/27 later 0.00/7 hoist 0.00/17 trim 0.00/3 guards 0.00/22 omit 0.00/127 coins 0.00/47 unload 0.00/152 invest",
-  "05:49:05 magic80    83.464 -> 83.364 h 36 blocks 1114 | forgo 0.07/2 anneal 0.03/65 omit 0.00/19 trim 0.00/0 looks 0.00/0 later 0.00/1 coins 0.00/0 kitchen 0.00/0 invest 0.00/30 unload 0.00/0 guards 0.00/0 hoist 0.00/19",
-  "05:51:06 magic90    170.290 -> 168.387 h 145 blocks 1820 near 191.3 | stretch 1.47/45 trim 0.33/0 hoist 0.07/24 invest 0.02/45 forgo 0.01/2 omit 0.00/7 kitchen 0.00/0 guards 0.00/0 looks 0.00/12 coins 0.00/0 later 0.00/1"
+  "05:54:45 thiev10    0.737 -> 0.737 h 7 blocks 7034 near 0.7",
+  "05:55:09 thiev20    1.882 -> 1.882 h 15 blocks 1603",
+  "05:55:48 thiev30    3.118 -> 3.118 h 15 blocks 2800 agi60@0.2 3.1"
  ]
 }
