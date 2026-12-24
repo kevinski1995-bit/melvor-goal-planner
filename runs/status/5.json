@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:43",
+ "time": "2026-12-24T10:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.5,
+ "load": 5,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "10:19:20 all80      551.47 -> 551.46 h, 125 s | 142.45 to 292.43 h: 551.47 -> 551.47 h, free 129.89, program 129.91, 0 of 0 exchanges",
-  "10:21:01 all99      1622.32 -> 1622.32 h, 100 s | 0.00 to 358.29 h: 1622.32 -> 1622.32 h, free 328.47, program 329.26, 0 of 0 exchanges",
   "10:25:18 item_Worm_Spike 1257.45 -> 1257.45 h, 256 s | 3.01 to 221.99 h: 1257.45 -> 1257.45 h, free 115.27, program 110.26, 0 of 7 exchanges",
   "10:29:01 all90      919.85 -> 919.85 h, 222 s | 348.54 to 505.34 h: 919.85 -> 919.85 h, free 147.61, program 150.12, 0 of 0 exchanges",
   "10:36:51 all99      1621.59 -> 1621.19 h, 469 s | 100.56 to 950.37 h: 1621.59 -> 1621.59 h, free 752.19, program 749.78, 0 of 5 exchanges",
-  "10:37:25 rune99     136.16 -> 136.16 h, 34 s | 21.49 to 81.49 h: 136.16 -> 136.16 h, free 109.91, program 109.91, 0 of 0 exchanges"
+  "10:37:25 rune99     136.16 -> 136.16 h, 34 s | 21.49 to 81.49 h: 136.16 -> 136.16 h, free 109.91, program 109.91, 0 of 0 exchanges",
+  "10:45:25 all99      1621.14 -> 1620.22 h, 478 s | 169.98 to 1183.78 h: 1621.14 -> 1621.14 h, free 860.73, program 837.39, 0 of 4 exchanges",
+  "10:48:09 all90      919.79 -> 919.79 h, 164 s | 264.31 to 538.99 h: 919.79 -> 919.79 h, free 241.98, program 243.46, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:41:28 cook50     5.612 -> 5.589 h 35 blocks 1470 near 5.6",
-  "10:41:59 cook60     11.130 -> 11.116 h 37 blocks 417",
-  "10:42:47 cook70     23.708 -> 23.708 h 46 blocks 468 str40@4.0 24.8"
+  "10:42:47 cook70     23.708 -> 23.708 h 46 blocks 468 str40@4.0 24.8",
+  "10:47:33 all99      1621.589 -> 1620.221 h 1074 blocks 150 | trim 0.91/38 stretch 0.34/153 looks 0.11/78 hoist 0.00/75 forgo 0.00/30 omit 0.00/76 invest 0.00/81 coins 0.00/73 unload 0.00/56 later 0.00/75 kitchen 0.00/43 ",
+  "10:48:21 cook80     55.201 -> 55.200 h 60 blocks 626 near 57.2"
  ]
 }
