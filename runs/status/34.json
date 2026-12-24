@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:58",
+ "time": "2026-12-24T03:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 3.6,
+ "load": 5.4,
+ "free": 3.4,
  "lp": true,
  "trade": [
-  "02:36:20 all70      269.65 -> 269.65 h, 106 s | 85.26 to 154.16 h: 269.65 -> 269.65 h, free 62.93, program 62.93, 0 of 0 exchanges",
   "02:39:41 summ99m    2336.12 -> 2336.12 h, 200 s | 241.01 to 571.07 h: 2336.12 -> 2336.12 h, free 274.20, program 268.92, 0 of 7 exchanges",
   "02:43:22 all99      1674.32 -> 1672.75 h, 220 s | 66.29 to 523.67 h: 1673.33 -> 1673.33 h, free 410.33, program 408.48, 0 of 7 exchanges",
   "02:44:57 all60      142.21 -> 142.21 h, 95 s | 19.32 to 79.32 h: 142.21 -> 142.21 h, free 48.80, program 48.40, 0 of 7 exchanges",
   "02:48:55 item_Burning_Madness_Gloves 3434.17 -> 2392.23 h, 237 s | 780.62 to 1485.05 h: 3434.17 -> 3434.17 h, free 645.20, program 538.77, 0 of 7 exchanges",
-  "02:53:49 all99      1671.02 -> 1666.82 h, 294 s | 418.84 to 933.80 h: 1671.02 -> 1671.02 h, free 468.31, program 463.34, 0 of 7 exchanges"
+  "02:53:49 all99      1671.02 -> 1666.82 h, 294 s | 418.84 to 933.80 h: 1671.02 -> 1671.02 h, free 468.31, program 463.34, 0 of 7 exchanges",
+  "02:58:43 all90      941.22 -> 941.22 h, 293 s | 252.10 to 549.78 h: 941.22 -> 941.22 h, free 264.37, program 256.21, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:51:32 all90      946.939 -> 943.849 h 938 blocks 232 | trim 1.67/12 later 0.68/100 forgo 0.41/34 stretch 0.18/153 invest 0.07/76 looks 0.07/214 hoist 0.01/77 unload 0.00/116 guards 0.00/6 coins 0.00/0 kitchen 0.00/21",
-  "02:54:37 dung_Impending_Darkness 3100.668 -> 3084.144 h 1327 blocks 4 | stretch 14.80/14 kitchen 1.70/21 unload 0.02/12 looks 0.00/20 invest 0.00/18 trim 0.00/8 hoist 0.00/20 guards 0.00/15 forgo 0.00/15",
-  "02:56:58 att99      200.477 -> 200.476 h 151 blocks 32 | unload 0.00/54 stretch 0.00/32 coins 0.00/0 later 0.00/0 hoist 0.00/23 trim 0.00/0 invest 0.00/15 looks 0.00/10 forgo 0.00/5 kitchen 0.00/0 guards 0.00/0"
+  "02:59:56 str99      194.252 -> 194.216 h 185 blocks 52 astro70@1.4 194.3 | looks 0.02/5 invest 0.02/60 hoist 0.00/15 trim 0.00/0 coins 0.00/0 kitchen 0.00/1 forgo 0.00/11 unload 0.00/24 stretch 0.00/24 guards 0.00/0 late",
+  "03:01:46 def99      217.895 -> 217.870 h 160 blocks 69 near 298.9 | stretch 0.01/20 invest 0.01/61 later 0.00/0 kitchen 0.00/0 guards 0.00/0 hoist 0.00/13 looks 0.00/14 trim 0.00/1 unload 0.00/12 forgo 0.00/14 coins 0.00",
+  "03:02:16 hp99       387.160 -> 387.160 h 208 blocks 0 | hoist 0.00/32 invest 0.00/32 trim 0.00/0 guards 0.00/0 kitchen 0.00/2 forgo 0.00/17 later 0.00/0 stretch 0.00/27 unload 0.00/23 looks 0.00/3 coins 0.00/0"
  ]
 }
