@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:21",
+ "time": "2026-12-24T09:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 4.9,
+ "load": 4.7,
+ "free": 8.2,
  "lp": true,
  "trade": [
-  "09:08:27 dung_StrongholdOfTheGods 685.51 -> 683.68 h, 39 s | 144.38 to 243.07 h: 683.68 -> 683.68 h, free 33.61, program 33.59, 0 of 0 exchanges",
-  "09:10:19 all80      551.48 -> 551.48 h, 111 s | 51.01 to 192.45 h: 551.48 -> 551.48 h, free 142.25, program 141.76, 0 of 7 exchanges",
   "09:12:36 all99      1630.39 -> 1630.39 h, 136 s | 314.18 to 679.39 h: 1630.39 -> 1630.39 h, free 314.08, program 313.82, 0 of 0 exchanges",
   "09:13:52 fletch99m_over 946.17 -> 946.17 h, 75 s | 512.51 to 699.99 h: 946.17 -> 946.17 h, free 425.70, program 385.73, 0 of 7 exchanges",
   "09:15:12 all90      921.35 -> 921.35 h, 80 s | 21.83 to 208.49 h: 921.35 -> 921.35 h, free 187.53, program 187.09, 0 of 0 exchanges",
-  "09:17:28 all99      1630.29 -> 1630.29 h, 135 s | 197.81 to 588.36 h: 1630.29 -> 1630.29 h, free 362.27, program 361.88, 0 of 0 exchanges"
+  "09:17:28 all99      1630.29 -> 1630.29 h, 135 s | 197.81 to 588.36 h: 1630.29 -> 1630.29 h, free 362.27, program 361.88, 0 of 0 exchanges",
+  "09:24:09 item_Burning_Madness_Gloves 1819.86 -> 1812.51 h, 400 s | program 35.53 h 480773 columns FAIL 1 TypeError: U[k] is not iterable",
+  "09:26:18 all99      1629.37 -> 1629.37 h, 128 s | 160.73 to 672.96 h: 1629.37 -> 1629.37 h, free 469.56, program 469.20, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:17:35 fletch99m_over 946.170 -> 943.780 h 231 blocks 242 | later 0.94/15 omit 0.79/9 stretch 0.36/21 forgo 0.14/4 looks 0.12/8 shift 0.02/18 coins 0.01/3 trim 0.00/4 rungs 0.00/15 rotate 0.00/0 hoist 0.00/4 kitchen 0.",
-  "09:19:48 craft99m_over 898.734 -> 898.643 h 173 blocks 146 | ladder 0.07/15 later 0.02/5 shift 0.00/16 rotate 0.00/0 trim 0.00/0 guards 0.00/0 omit 0.00/7 hoist 0.00/6 forgo 0.00/1 rungs 0.00/15 spread 0.00/30 invest 0.0",
-  "09:20:25 all99m     6364.993 -> 6363.308 h 2726 blocks 6 | trim 1.35/80 unload 0.46/76 later 0.41/75 shift 0.00/76 omit 0.00/77 forgo 0.00/41 stretch 0.00/76 rungs 0.00/76 invest 0.00/83 spread 0.00/82 kitchen 0.00/76"
+  "09:22:05 rune99m_over 705.740 -> 705.316 h 181 blocks 237 | shift 0.27/16 spread 0.05/15 later 0.05/12 trim 0.03/1 omit 0.01/7 stretch 0.01/20 ladder 0.00/15 coins 0.00/0 unload 0.00/11 invest 0.00/15 rotate 0.00/0 rungs",
+  "09:24:19 all99      1630.392 -> 1629.368 h 1073 blocks 76 | stretch 0.95/156 forgo 0.08/17 kitchen 0.00/36 later 0.00/75 omit 0.00/75 looks 0.00/76 coins 0.00/75 unload 0.00/54 invest 0.00/98 trim 0.00/13 guards 0.00/26 ",
+  "09:24:54 herb99m_over 1106.237 -> 1097.805 h 121 blocks 350 | stretch 7.62/32 rungs 0.76/15 ladder 0.41/15 omit 0.27/2 hoist 0.03/6 shift 0.01/17 trim 0.00/0 spread 0.00/15 forgo 0.00/1 kitchen 0.00/0 coins 0.00/3 invest"
  ]
 }
