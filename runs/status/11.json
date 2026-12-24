@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T17:27",
- "stage": "check",
+ "time": "2026-12-24T17:32",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7,
- "free": 9.3,
+ "jobs": 2,
+ "load": 5,
+ "free": 14,
  "lp": true,
  "trade": [
   "15:02:21 all90      918.62 -> 918.62 h, 150 s | 262.03 to 430.75 h: 918.62 -> 918.62 h, free 146.13, program 145.09, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "16:43:08 magic99    307.62 -> 307.62 h, 10 s | 117.73 to 177.73 h: 307.62 -> 307.62 h, free 174.69, program 174.68, 0 of 0 exchanges"
  ],
  "plans": [
-  "15:44:31 round 0: 17 goals, 300 s each",
   "15:44:54 all99      1617.872 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:670:91)",
-  "16:42:57 round 0: 17 goals, 300 s each"
+  "16:42:57 round 0: 17 goals, 300 s each",
+  "17:32:22 round 0: 17 goals, 300 s each"
  ]
 }
