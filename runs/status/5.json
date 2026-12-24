@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:23",
+ "time": "2026-12-24T02:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.1,
+ "load": 5.4,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "02:08:40 herb99     84.03 -> 84.03 h, 5 s | 12.74 to 72.74 h: 84.03 -> 84.03 h, free 67.18, program 67.18, 0 of 0 exchanges",
-  "02:10:32 all60      142.47 -> 142.47 h, 111 s | 30.16 to 90.16 h: 142.47 -> 142.47 h, free 46.80, program 46.46, 0 of 7 exchanges",
   "02:13:54 all99m_over 6084.87 -> 6084.19 h, 202 s | 3037.72 to 4410.49 h: 6084.19 -> 6084.19 h, free 1338.94, program 1522860.24, 0 of 0 exchanges",
   "02:15:57 item_Dragon_Enhancement_Superior 2173.24 -> 2173.24 h, 122 s | 375.99 to 696.29 h: 2173.24 -> 2173.24 h, free 319.85, program 319.74, 0 of 0 exchanges",
   "02:19:20 all90      955.74 -> 954.89 h, 202 s | 245.82 to 500.08 h: 955.74 -> 955.74 h, free 218.26, program 215.83, 0 of 7 exchanges",
-  "02:20:30 all99      1682.73 -> 1682.73 h, 69 s | 0.00 to 370.35 h: 1682.73 -> 1682.73 h, free 337.92, program 338.49, 0 of 0 exchanges"
+  "02:20:30 all99      1682.73 -> 1682.73 h, 69 s | 0.00 to 370.35 h: 1682.73 -> 1682.73 h, free 337.92, program 338.49, 0 of 0 exchanges",
+  "02:23:49 herb99     84.03 -> 84.03 h, 14 s | 0.00 to 60.00 h: 84.03 -> 84.03 h, free 81.49, program 81.48, 0 of 0 exchanges",
+  "02:25:28 all60      142.21 -> 142.21 h, 99 s | 4.92 to 64.92 h: 142.21 -> 142.21 h, free 42.91, program 42.08, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:13:03 thiev10    0.737 -> 0.737 h 7 blocks 7961 thiev90@0.2 0.7",
-  "02:13:28 thiev20    1.882 -> 1.882 h 15 blocks 1095",
-  "02:14:07 thiev30    3.118 -> 3.118 h 15 blocks 2438 near 3.9"
+  "02:27:04 fish80     25.919 -> 25.919 h 25 blocks 1483",
+  "02:27:33 fish90     43.672 -> 43.672 h 27 blocks 1524",
+  "02:28:14 thiev10    0.737 -> 0.737 h 7 blocks 6125 thiev90@0.2 0.7"
  ]
 }
