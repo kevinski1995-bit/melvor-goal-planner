@@ -1,0 +1,12 @@
+0 2026-12-24T14:37:40 machine 0
+goal r12 89 Gold_Bar | seeds 18
+goal r72 200 Thieving_Gloves | seeds 23
+r12 1 mod | 5:2.29 10:2.29 15:2.29 20:2.29 30:2.26 | 10 
+r12 1 al4 | 5:2.28 10:2.25 15:2.25 20:2.24 30:2.24 | 11 | anneal 16s 1.7, sooner 2s 0.0, heat 3s 0.0, cut 0s 0.0, omit 1s 0.0, line 3s 0.0, hoist 1s 0.0
+r12 1 sl6 | 5:2.27 10:2.27 15:2.26 20:2.24 30:2.21 | 14 | anneal 12s 2.4, sooner 4s 0.0, forgo 0s 0.0, line 3s 0.0, cross 1s 0.0, heat 3s 0.0
+r12 1 slo6 | 5:2.35 10:2.26 15:2.26 20:2.25 30:2.24 | 11 | anneal 17s 4.9, line 1s 0.0, heat 3s 0.0, forgo 0s 0.0, cross 1s 0.0
+r72 1 mod | 5:0.83 10:0.83 15:0.83 20:0.83 30:0.83 | 5 
+r72 1 al4 | 5:0.83 10:0.83 15:0.83 20:0.83 30:0.83 | 5 | line 2s 0.0, anneal 15s 0.0, cut 0s 0.0, relay 0s 0.0, heat 3s 0.0, sooner 8s 0.0
+r72 1 sl6 | 5:0.83 10:0.83 15:0.83 20:0.83 30:0.83 | 7 | anneal 15s 0.0, omit 0s 0.0, press 0s 0.0, adopt 3s 0.0, line 4s 0.0, hoist 0s 0.0
+r72 1 slo6 | 5:0.83 10:0.83 15:0.83 20:0.83 30:0.83 | 6 | line 3s 0.0, anneal 14s 0.0, omit 0s 0.0, sooner 3s 0.0, adopt 3s 0.0, relay 0s 0.0
+done

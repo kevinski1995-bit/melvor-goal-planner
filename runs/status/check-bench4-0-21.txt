@@ -1,0 +1,12 @@
+0 2026-12-24T14:37:41 machine 0
+goal r21 1 Water_Adept_Wizard_Robes | seeds 17
+goal r81 Prayer 80 + 1 Adamant_Javelin_Heads | seeds 203
+r21 1 mod | 5:5.92 10:5.92 15:5.91 20:5.90 30:5.90 | 11 
+r21 1 al4 | 5:6.04 10:6.00 15:5.75 20:5.61 30:5.20 | 15 | anneal 19s 15.6, press 0s 0.0, hoist 1s 0.6, cross 1s 0.0, cut 0s 0.1, line 3s 0.1, relay 0s 0.0
+r21 1 sl6 | 5:6.07 10:6.06 15:6.06 20:6.05 30:6.02 | 16 | anneal 17s 0.8, hoist 0s 0.0, cross 1s 0.0, adopt 3s 0.0, cut 0s 0.2, press 1s 0.0, relay 0s 0.0, line 0s 0.0
+r21 1 slo6 | 5:5.38 10:5.10 15:5.10 20:5.10 30:5.10 | 15 | line 4s 3.2, anneal 16s 1.9, heat 0s 0.1, sooner 1s 0.0, adopt 2s 0.0, press 0s 0.0, omit 0s 0.0
+r81 1 mod | 5:187.12 10:187.12 15:187.12 20:181.53 30:177.52 | 80 
+r81 1 al4 | 5:373.45 10:335.78 15:290.67 20:235.48 30:189.57 | 77 | anneal 17s 56.0, cross 1s 4.8, relay 1s 0.0, press 2s 7.0, line 2s 0.0, forgo 1s 0.0
+r81 1 sl6 | 5:117.94 10:117.94 15:117.94 20:116.90 30:111.23 | 151 | anneal 9s 0.9, heat 2s 0.0, forgo 1s 5.0, line 3s 0.0
+r81 1 slo6 | 5:117.56 10:117.56 15:117.56 20:117.56 30:116.01 | 157 | anneal 9s 1.1, omit 1s 0.0, line 5s 0.0, cut 2s 0.0, hoist 2s 0.2
+done

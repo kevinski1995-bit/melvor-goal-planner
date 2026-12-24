@@ -1,0 +1,12 @@
+0 2026-12-24T14:37:41 machine 0
+goal r18 20 Normal_Shortbow | seeds 11
+goal r78 2000 Summoning_Familiar_Mole | seeds 17
+r18 1 mod | 5:0.04 10:0.04 15:0.04 20:0.04 30:0.04 | 2 
+r18 1 al4 | 5:0.04 10:0.04 15:0.04 20:0.04 30:0.04 | 3 | anneal 22s 0.0, omit 0s 0.0, cross 2s 0.0, relay 0s 0.0, line 0s 0.0, tidy 0s 0.0
+r18 1 sl6 | 5:0.04 10:0.04 15:0.04 20:0.04 30:0.04 | 2 | anneal 18s 0.0, press 0s 0.0, line 1s 0.0, tidy 0s 0.0, adopt 2s 0.0, heat 3s 0.0, forgo 0s 0.0, hoist 0s 0.0
+r18 1 slo6 | 5:0.04 10:0.04 15:0.04 20:0.04 30:0.04 | 2 | anneal 18s 0.0, tidy 0s 0.0, line 1s 0.0, cross 1s 0.0, adopt 2s 0.0, relay 0s 0.0, cut 0s 0.0, sooner 2s 0.0
+r78 1 mod | 5:4.14 10:4.14 15:4.14 20:4.14 30:4.14 | 13 
+r78 1 al4 | 5:4.18 10:4.15 15:4.14 20:4.14 30:4.14 | 14 | anneal 19s 3.7, press 1s 0.0, omit 1s 0.0, relay 0s 0.0, line 1s 0.0, heat 3s 0.0
+r78 1 sl6 | 5:4.41 10:4.15 15:4.14 20:4.13 30:4.13 | 13 | anneal 16s 6.5, cross 1s 0.0, sooner 2s 0.0, line 3s 0.0
+r78 1 slo6 | 5:4.33 10:4.15 15:4.14 20:4.14 30:4.14 | 11 | anneal 19s 4.4, line 3s 0.0, omit 0s 0.0, press 0s 0.0, cut 1s 0.0, forgo 0s 0.0
+done
