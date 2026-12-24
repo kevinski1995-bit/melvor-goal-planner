@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:08",
+ "time": "2026-12-24T07:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.7,
+ "load": 4.9,
+ "free": 7.6,
  "lp": true,
  "trade": [
-  "06:47:17 all90      924.20 -> 924.20 h, 226 s | 421.84 to 578.96 h: 924.20 -> 924.20 h, free 139.64, program 139.36, 0 of 0 exchanges",
-  "06:48:50 item_Warlock_Amulet 608.04 -> 608.04 h, 93 s | 394.04 to 508.05 h: 608.04 -> 608.04 h, free 5.12, program 5.12, 0 of 0 exchanges",
   "06:53:41 all80      551.71 -> 551.71 h, 289 s | 127.06 to 359.39 h: 551.71 -> 551.71 h, free 172.57, program 173.23, 0 of 0 exchanges",
   "07:01:59 all99      1641.16 -> 1640.39 h, 497 s | 210.98 to 1290.69 h: 1641.16 -> 1641.16 h, free 847.10, program 790.02, 0 of 2 exchanges",
   "07:02:43 range90    123.07 -> 123.07 h, 44 s | 10.94 to 70.94 h: 123.07 -> 123.07 h, free 11.29, program 11.28, 0 of 0 exchanges",
-  "07:04:34 all90      923.52 -> 923.21 h, 110 s | 136.36 to 257.30 h: 923.52 -> 923.52 h, free 117.95, program 119.17, 0 of 0 exchanges"
+  "07:04:34 all90      923.52 -> 923.21 h, 110 s | 136.36 to 257.30 h: 923.52 -> 923.52 h, free 117.95, program 119.17, 0 of 0 exchanges",
+  "07:10:47 all99      1640.23 -> 1640.23 h, 373 s | 213.13 to 591.24 h: 1640.23 -> 1640.23 h, free 350.61, program 344.01, 0 of 7 exchanges",
+  "07:13:40 smith99m   774.38 -> 774.38 h, 172 s | 0.00 to 535.51 h: 774.38 -> 774.38 h, free 537.96, program 517.74, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:05:28 fletch90   95.036 -> 95.036 h 63 blocks 967 | hoist 0.00/5 looks 0.00/0 trim 0.00/0 invest 0.00/37 coins 0.00/0 later 0.00/4 anneal 0.00/61 forgo 0.00/1 kitchen 0.00/0 unload 0.00/0 omit 0.00/24 guards 0.00/2",
-  "07:06:06 craft10    0.157 -> 0.157 h 3 blocks 9957 agi40@0.1 0.2",
-  "07:06:30 craft30    0.957 -> 0.957 h 7 blocks 2340"
+  "07:11:48 rune10     0.167 -> 0.167 h 4 blocks 11212",
+  "07:12:13 rune20     0.395 -> 0.395 h 10 blocks 8848",
+  "07:13:41 all99m_over 5993.566 -> 5988.808 h 3064 blocks 0 | trim 4.55/156 shift 3.40/81 kitchen 0.99/82 spread 0.35/76 rungs 0.02/26 guards 0.00/77 omit 0.00/76 looks 0.00/89 later 0.00/151"
  ]
 }
