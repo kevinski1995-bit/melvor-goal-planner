@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:00",
+ "time": "2026-12-24T05:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.2,
+ "load": 5.8,
+ "free": 7.5,
  "lp": true,
  "trade": [
-  "04:45:48 all99      1646.03 -> 1646.03 h, 116 s | 0.00 to 478.48 h: 1646.03 -> 1646.03 h, free 463.66, program 463.22, 0 of 0 exchanges",
   "04:46:21 magic80    83.47 -> 83.47 h, 32 s | 1.92 to 61.92 h: 83.47 -> 83.47 h, free 80.31, program 79.58, 0 of 7 exchanges",
   "04:50:11 all99      1646.03 -> 1646.03 h, 229 s | exchange of 0.5 h: program 41.74 -> 41.60 h; plan 1684.49 h, 38.46 h; 26 s FAIL 1 TypeError: U[k] is not iterable",
   "04:57:43 all90      928.76 -> 926.42 h, 452 s | 324.65 to 824.58 h: 928.76 -> 928.76 h, free 312.33, program 307.11, 0 of 2 exchanges",
   "04:58:00 rune99     136.23 -> 136.23 h, 16 s | 18.31 to 78.31 h: 136.23 -> 136.23 h, free 117.66, program 117.66, 0 of 0 exchanges",
-  "04:59:47 all80      552.41 -> 552.40 h, 107 s | 391.23 to 508.13 h: 552.41 -> 552.40 h, free 69.22, program 68.92, 1 of 8 exchanges"
+  "04:59:47 all80      552.41 -> 552.40 h, 107 s | 391.23 to 508.13 h: 552.41 -> 552.40 h, free 69.22, program 68.92, 1 of 8 exchanges",
+  "05:05:48 all99      1645.64 -> 1645.64 h, 360 s | 918.30 to 1163.32 h: 1645.64 -> 1645.64 h, free 180.85, program 175.41, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:58:11 hp50       14.514 -> 14.443 h 49 blocks 123 agi99@0.2 14.6",
   "04:58:59 hp60       27.668 -> 27.668 h 78 blocks 119 near 31.5",
-  "05:00:00 hp70       55.006 -> 55.005 h 137 blocks 90"
+  "05:00:00 hp70       55.006 -> 55.005 h 137 blocks 90",
+  "05:02:49 hp80       106.723 -> 106.723 h 167 blocks 50 all70@1.4 106.7 | invest 0.00/54 stretch 0.00/16 omit 0.00/16 coins 0.00/0 hoist 0.00/24 unload 0.00/11 forgo 0.00/12 later 0.00/0 guards 0.00/0 kitchen 0.00/2 trim "
  ]
 }
