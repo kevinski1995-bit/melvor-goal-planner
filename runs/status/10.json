@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:07",
+ "time": "2026-12-24T02:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.1,
+ "load": 5.8,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "01:44:42 all99m_over 8073.26 -> 6104.32 h, 496 s | 26.16 to 1745.03 h: 8073.26 -> 8073.26 h, free 1529.04, program 1504.33, 0 of 4 exchanges",
   "01:44:44 craft99    105.88 -> 105.88 h, 1 s | stored under other rules",
   "01:49:39 all90      960.63 -> 960.63 h, 295 s | 99.24 to 606.78 h: 960.63 -> 960.63 h, free 430.40, program 429.16, 0 of 0 exchanges",
   "01:51:22 all99      1689.38 -> 1689.38 h, 103 s | 0.00 to 386.86 h: 1689.38 -> 1689.38 h, free 367.24, program 367.45, 0 of 0 exchanges",
   "01:58:59 item_Dragon_Enhancement_Superior 2173.25 -> 2173.24 h, 456 s | 0.00 to 970.31 h: 2173.24 -> 2173.24 h, free 876.85, program 870.11, 0 of 7 exchanges",
-  "02:02:13 all99m_over 6100.23 -> 6099.91 h, 193 s | 0.00 to 1733.62 h: 6099.91 -> 6099.91 h, free 1544.51, program 1776.36, 0 of 0 exchanges"
+  "02:02:13 all99m_over 6100.23 -> 6099.91 h, 193 s | 0.00 to 1733.62 h: 6099.91 -> 6099.91 h, free 1544.51, program 1776.36, 0 of 0 exchanges",
+  "02:11:54 all99      1687.93 -> 1684.38 h, 581 s | 0.00 to 1057.05 h: 1687.93 -> 1687.93 h, free 937.07, program 933.89, 0 of 6 exchanges"
  ],
  "plans": [
-  "02:06:50 magic10    0.533 -> 0.532 h 22 blocks 3637 near 0.6",
-  "02:07:15 magic20    1.117 -> 1.111 h 27 blocks 640",
-  "02:07:31 all99      1688.301 -> 1684.376 h 1277 blocks 261 | trim 3.59/157 stretch 0.33/318 forgo 0.01/32 hoist 0.00/78 looks 0.00/76 invest 0.00/77 guards 0.00/33 kitchen 0.00/39 coins 0.00/7"
+  "02:08:46 magic50    9.836 -> 9.822 h 38 blocks 358",
+  "02:09:31 magic60    18.686 -> 18.686 h 27 blocks 1224 rune99@2.4 19.0",
+  "02:10:00 magic70    37.543 -> 37.543 h 25 blocks 394"
  ]
 }
