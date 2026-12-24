@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:53",
+ "time": "2026-12-24T03:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.7,
+ "load": 5.9,
+ "free": 3.8,
  "lp": true,
  "trade": [
-  "03:35:52 astro99m_over 502.55 -> 502.55 h, 13 s | 0.00 to 160.29 h: 502.55 -> 502.55 h, free 175.87, program 175.87, 0 of 0 exchanges",
-  "03:38:45 herb99     84.03 -> 84.03 h, 7 s | 5.34 to 65.34 h: 84.03 -> 84.03 h, free 78.39, program 78.39, 0 of 0 exchanges",
   "03:40:09 all60      141.97 -> 141.97 h, 84 s | 0.00 to 60.00 h: 141.97 -> 141.97 h, free 42.69, program 41.87, 0 of 7 exchanges",
   "03:48:11 all99m_over 6041.11 -> 6039.80 h, 481 s | 3082.36 to 6040.52 h: 6040.52 -> 6040.52 h, free 2651.43, program 2419.71, 0 of 6 exchanges",
   "03:49:17 item_Burning_Madness_Ring 2134.71 -> 2134.28 h, 65 s | 1378.29 to 1935.64 h: 2134.28 -> 2134.28 h, free 179.55, program 179.55, 0 of 0 exchanges",
-  "03:51:43 all90      937.90 -> 937.68 h, 146 s | 373.48 to 558.43 h: 937.90 -> 937.90 h, free 168.93, program 168.88, 0 of 0 exchanges"
+  "03:51:43 all90      937.90 -> 937.68 h, 146 s | 373.48 to 558.43 h: 937.90 -> 937.90 h, free 168.93, program 168.88, 0 of 0 exchanges",
+  "03:54:42 all99      1652.90 -> 1652.90 h, 179 s | 350.81 to 815.60 h: 1652.90 -> 1652.90 h, free 439.53, program 438.95, 0 of 0 exchanges",
+  "03:55:26 item_Guardian_Amulet 905.74 -> 905.73 h, 43 s | 391.67 to 518.92 h: 905.73 -> 905.73 h, free 41.28, program 41.25, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:42:57 thiev10    0.737 -> 0.737 h 7 blocks 6802 near 0.7",
-  "03:43:21 thiev20    1.882 -> 1.882 h 15 blocks 1356",
-  "03:44:00 thiev30    3.118 -> 3.118 h 15 blocks 2541 agi70@0.2 3.1"
+  "03:57:11 thiev80    54.453 -> 54.453 h 147 blocks 662",
+  "03:57:46 all90      938.207 -> 937.255 h 943 blocks 91 | stretch 0.31/82 trim 0.25/23 later 0.21/75 looks 0.10/226 forgo 0.07/31 unload 0.01/54 omit 0.00/75 kitchen 0.00/30 invest 0.00/128 coins 0.00/0 guards 0.00/16 hoi",
+  "03:58:24 wc10       0.092 -> 0.092 h 3 blocks 29697 wc70 0.1"
  ]
 }
