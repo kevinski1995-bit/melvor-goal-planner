@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:11",
+ "time": "2026-12-24T08:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 6.5,
+ "load": 5.8,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "07:58:37 def90      129.48 -> 129.48 h, 61 s | 15.44 to 75.44 h: 129.48 -> 129.48 h, free 5.95, program 5.75, 0 of 7 exchanges",
-  "08:02:17 all80      551.61 -> 551.60 h, 219 s | 1.89 to 289.59 h: 551.61 -> 551.61 h, free 260.99, program 258.33, 0 of 7 exchanges",
   "08:04:07 all99      1630.32 -> 1630.32 h, 109 s | 0.00 to 241.85 h: 1630.32 -> 1630.32 h, free 296.83, program 297.44, 0 of 0 exchanges",
   "08:04:26 fire99     133.59 -> 133.59 h, 19 s | 20.47 to 80.47 h: 133.59 -> 133.59 h, free 94.59, program 94.59, 0 of 0 exchanges",
   "08:07:25 all90      921.82 -> 921.79 h, 179 s | 369.03 to 505.51 h: 921.82 -> 921.82 h, free 128.84, program 132.10, 0 of 0 exchanges",
-  "08:10:56 all99      1630.32 -> 1630.32 h, 210 s | 553.59 to 879.33 h: 1630.32 -> 1630.32 h, free 292.69, program 292.05, 0 of 0 exchanges"
+  "08:10:56 all99      1630.32 -> 1630.32 h, 210 s | 553.59 to 879.33 h: 1630.32 -> 1630.32 h, free 292.69, program 292.05, 0 of 0 exchanges",
+  "08:12:38 herb99m    1798.43 -> 1798.43 h, 102 s | 1135.98 to 1371.63 h: 1798.43 -> 1798.43 h, free 159.14, program 144.46, 0 of 7 exchanges",
+  "08:14:30 all99      1630.32 -> 1630.32 h, 111 s | 209.88 to 446.52 h: 1630.32 -> 1630.32 h, free 234.12, program 233.84, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:08:04 def99      213.780 -> 213.759 h 175 blocks 26 behind def70 263.6 | looks 0.02/35 omit 0.00/15 hoist 0.00/16 forgo 0.00/19 trim 0.00/0 coins 0.00/0 kitchen 0.00/1 stretch 0.00/18 unload 0.00/12 guards 0.00/0 late",
-  "08:09:46 hp99       387.080 -> 386.650 h 231 blocks 34 item_Warlock_Amulet 390.5 | stretch 0.35/38 unload 0.05/18 forgo 0.03/10 trim 0.00/1 kitchen 0.00/1 guards 0.00/0 coins 0.00/0 hoist 0.00/43 looks 0.00/4 later 0.00/",
-  "08:10:52 range99    221.824 -> 221.824 h 196 blocks 46 | omit 0.00/15 invest 0.00/19 looks 0.00/41 stretch 0.00/21 kitchen 0.00/4 trim 0.00/1 coins 0.00/0 hoist 0.00/16 later 0.00/0 unload 0.00/12 forgo 0.00/7 guards 0.0"
+  "08:13:24 mine99     72.283 -> 72.283 h 50 blocks 979 | guards 0.00/0 trim 0.00/0 coins 0.00/0 anneal 0.00/45 later 0.00/3 forgo 0.00/4 kitchen 0.00/0 looks 0.00/0 invest 0.00/48 unload 0.00/0 omit 0.00/8 hoist 0.00/25",
+  "08:15:35 all80      551.604 -> 551.519 h 670 blocks 436 | stretch 0.09/257 looks 0.00/140 coins 0.00/0 later 0.00/37 guards 0.00/29 hoist 0.00/52 forgo 0.00/32 omit 0.00/75 trim 0.00/2 unload 0.00/108 kitchen 0.00/9 inve",
+  "08:16:05 smith99    168.936 -> 168.010 h 132 blocks 756 slay99@2.9 168.3 | stretch 0.27/44 later 0.05/20 forgo 0.00/7 invest 0.00/31 unload 0.00/0 hoist 0.00/25 kitchen 0.00/0 omit 0.00/12 guards 0.00/0 coins 0.00/0 look"
  ]
 }
