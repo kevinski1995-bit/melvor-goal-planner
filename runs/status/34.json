@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:38",
+ "time": "2026-12-24T09:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.7,
+ "load": 6.3,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "09:20:25 all99      1630.22 -> 1630.22 h, 104 s | 46.08 to 528.10 h: 1630.22 -> 1630.22 h, free 435.32, program 434.86, 0 of 0 exchanges",
-  "09:21:12 craft99m   899.00 -> 899.00 h, 46 s | 305.58 to 673.17 h: 899.00 -> 899.00 h, free 588.92, program 545.55, 0 of 7 exchanges",
   "09:23:01 all99      1630.22 -> 1630.22 h, 109 s | 160.54 to 499.12 h: 1630.22 -> 1630.22 h, free 321.85, program 321.28, 0 of 0 exchanges",
   "09:29:39 all90      921.34 -> 920.86 h, 397 s | 144.20 to 652.03 h: 921.34 -> 921.34 h, free 395.32, program 390.30, 0 of 7 exchanges",
   "09:33:04 item_Shield_Of_Ranged_Power 1950.12 -> 1949.35 h, 204 s | 1428.19 to 1727.43 h: 1949.35 -> 1949.35 h, free 82.31, program 82.17, 0 of 0 exchanges",
-  "09:34:56 all80      551.48 -> 551.48 h, 112 s | 0.00 to 156.87 h: 551.48 -> 551.48 h, free 148.22, program 146.58, 0 of 7 exchanges"
+  "09:34:56 all80      551.48 -> 551.48 h, 112 s | 0.00 to 156.87 h: 551.48 -> 551.48 h, free 148.22, program 146.58, 0 of 7 exchanges",
+  "09:42:37 all99      1626.61 -> 1626.61 h, 460 s | 128.12 to 1097.51 h: 1626.61 -> 1626.61 h, free 827.79, program 798.67, 0 of 5 exchanges",
+  "09:42:47 astro99m_over 502.16 -> 502.16 h, 9 s | 371.07 to 454.23 h: 502.16 -> 502.16 h, free 99.86, program 99.86, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:26:28 craft90    55.042 -> 55.042 h 47 blocks 968 smith99m_over@0.6 55.1",
-  "09:26:51 rune10     0.167 -> 0.167 h 4 blocks 20546",
-  "09:38:12 all80      551.481 -> 551.481 h 671 blocks 245 | looks 0.00/196 later 0.00/64 kitchen 0.00/7 hoist 0.00/48 forgo 0.00/8 unload 0.00/106 omit 0.00/75 coins 0.00/0 invest 0.00/147 guards 0.00/3 trim 0.00/3 stretch"
+  "09:40:52 rune60     10.325 -> 10.325 h 12 blocks 3176 range50@1.0 10.3",
+  "09:41:20 rune70     23.293 -> 23.293 h 27 blocks 1541",
+  "09:41:30 rune80     42.528 -> 42.528 h 29 blocks 1910 near 44.8"
  ]
 }
