@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T08:28",
+ "time": "2026-12-24T08:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.8,
+ "load": 5.4,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "08:13:35 all99      1630.32 -> 1630.15 h, 121 s | 23.86 to 407.72 h: 1630.32 -> 1630.32 h, free 341.84, program 340.87, 0 of 0 exchanges",
-  "08:13:57 mine99m_over 456.16 -> 456.16 h, 21 s | 123.78 to 348.11 h: 456.16 -> 456.16 h, free 249.01, program 248.48, 0 of 0 exchanges",
   "08:21:34 all99      1630.15 -> 1629.53 h, 457 s | 576.06 to 958.01 h: 1630.15 -> 1630.15 h, free 342.04, program 340.67, 0 of 7 exchanges",
   "08:22:55 all90      921.72 -> 921.72 h, 80 s | 13.93 to 259.01 h: 921.72 -> 921.72 h, free 213.29, program 212.85, 0 of 0 exchanges",
   "08:23:41 dung_Infernal_Stronghold 115.69 -> 115.69 h, 45 s | 14.33 to 74.33 h: 115.69 -> 115.69 h, free 5.77, program 5.77, 0 of 0 exchanges",
-  "08:26:00 all80      551.55 -> 551.55 h, 139 s | 433.45 to 526.59 h: 551.55 -> 551.55 h, free 54.35, program 54.35, 0 of 0 exchanges"
+  "08:26:00 all80      551.55 -> 551.55 h, 139 s | 433.45 to 526.59 h: 551.55 -> 551.55 h, free 54.35, program 54.35, 0 of 0 exchanges",
+  "08:32:41 all99      1629.53 -> 1628.75 h, 400 s | 562.20 to 772.97 h: 1629.53 -> 1629.53 h, free 202.68, program 201.01, 0 of 7 exchanges",
+  "08:33:04 item_Tormented_Ring 288.68 -> 288.68 h, 22 s | 132.30 to 192.30 h: 288.68 -> 288.68 h, free 61.99, program 62.45, 0 of 0 exchanges"
  ],
  "plans": [
   "08:26:18 mine30     0.912 -> 0.912 h 7 blocks 5860 near 0.9",
