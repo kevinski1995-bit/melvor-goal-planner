@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:28",
+ "time": "2026-12-24T06:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.4,
+ "load": 5.7,
+ "free": 5,
  "lp": true,
  "trade": [
-  "06:05:49 item_Burning_Essence 1197.30 -> 1197.30 h, 95 s | exchange of 0.5 h: program 123.14 -> 122.66 h; plan 1199.73 h, 2.43 h; 10 s FAIL 1 TypeError: U[k] is not iterable",
-  "06:08:29 all90      925.01 -> 924.56 h, 160 s | 344.99 to 503.02 h: 925.01 -> 925.01 h, free 149.78, program 151.04, 0 of 0 exchanges",
   "06:13:53 all99      1642.11 -> 1641.98 h, 323 s | 503.16 to 830.57 h: 1642.11 -> 1642.11 h, free 285.27, program 283.42, 0 of 7 exchanges",
   "06:16:18 item_Gods_Enhancement_Scroll_Augmented 988.81 -> 988.63 h, 145 s | 141.13 to 440.65 h: 988.63 -> 988.63 h, free 203.87, program 203.81, 0 of 0 exchanges",
   "06:22:36 all99      1641.98 -> 1641.53 h, 377 s | 427.95 to 941.32 h: 1641.98 -> 1641.98 h, free 450.88, program 440.11, 0 of 7 exchanges",
-  "06:23:52 all90      924.46 -> 924.20 h, 75 s | 72.58 to 214.59 h: 924.46 -> 924.46 h, free 139.00, program 138.94, 0 of 0 exchanges"
+  "06:23:52 all90      924.46 -> 924.20 h, 75 s | 72.58 to 214.59 h: 924.46 -> 924.46 h, free 139.00, program 138.94, 0 of 0 exchanges",
+  "06:29:24 item_Shield_Of_Melee_Power 1975.27 -> 1975.27 h, 331 s | 0.00 to 1149.80 h: 1975.27 -> 1975.27 h, free 247.06, program 243.84, 0 of 7 exchanges",
+  "06:32:29 all80      551.71 -> 551.71 h, 185 s | 0.00 to 361.26 h: 551.71 -> 551.71 h, free 294.65, program 292.42, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:25:46 thiev99m_over 502.492 -> 502.238 h 289 blocks 292 | later 0.16/6 rungs 0.08/15 ladder 0.01/16 looks 0.00/3 rotate 0.00/16 trim 0.00/0 shift 0.00/15 forgo 0.00/2 unload 0.00/11 stretch 0.00/21 spread 0.00/0 kitch",
-  "06:26:28 all50      69.671 -> 69.617 h 305 blocks 746 chain 99.0 -> 99.0 | stretch 0.05/469 later 0.00/11 unload 0.00/106 invest 0.00/77 looks 0.00/37 omit 0.00/45 hoist 0.00/6 forgo 0.00/18 trim 0.00/0 coins 0.00/30 kit",
-  "06:28:02 wc99m_over 273.466 -> 273.435 h 126 blocks 1450 | stretch 0.03/54 coins 0.00/0 spread 0.00/15 ladder 0.00/31 rotate 0.00/0 unload 0.00/0 forgo 0.00/1 later 0.00/1 omit 0.00/2 rungs 0.00/0 trim 0.00/0 looks 0.00/"
+  "06:30:49 item_Ancient_Platebody_T_G 187.962 -> 186.067 h 179 blocks 90 fish70@4.3 188.6 | trim 1.00/12 stretch 0.41/38 hoist 0.32/15 forgo 0.14/7 unload 0.01/11 kitchen 0.00/3 omit 0.00/16 looks 0.00/2 invest 0.00/17 gua",
+  "06:32:21 item_Ancient_Platelegs_T_G 176.942 -> 166.344 h 157 blocks 59 | forgo 7.01/12 omit 1.93/24 coins 0.71/33 stretch 0.70/20 hoist 0.25/17 trim 0.00/1 guards 0.00/0 kitchen 0.00/0 unload 0.00/11 later 0.00/0 invest ",
+  "06:32:53 all99m_over 6002.673 -> 5995.861 h 3055 blocks 10 | stretch 4.05/79 invest 3.43/85 shift 2.65/80 trim 0.07/79 coins 0.00/81 forgo 0.00/67 omit 0.00/75 rotate 0.00/81 later 0.00/76 looks 0.00/82 hoist 0.00/25"
  ]
 }
