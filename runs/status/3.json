@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:06",
+ "time": "2026-12-24T03:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 4,
+ "load": 4.4,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "02:47:13 fletch90   95.05 -> 95.05 h, 19 s | 17.00 to 77.00 h: 95.05 -> 95.05 h, free 65.07, program 65.50, 0 of 0 exchanges",
   "02:49:01 all70      269.51 -> 269.51 h, 107 s | 72.76 to 132.76 h: 269.51 -> 269.51 h, free 58.79, program 58.79, 0 of 0 exchanges",
   "02:51:01 all90      942.94 -> 942.94 h, 120 s | 324.77 to 458.31 h: 942.94 -> 942.94 h, free 132.87, program 133.07, 0 of 0 exchanges",
   "02:51:19 item_Ancient_Platebody_T_G 429.48 -> 429.42 h, 17 s | 142.60 to 202.60 h: 429.42 -> 429.42 h, free 0.38, program 0.00, 0 of 0 exchanges",
   "02:53:17 all60      142.21 -> 142.21 h, 118 s | 0.00 to 60.00 h: 142.21 -> 142.21 h, free 43.23, program 42.39, 0 of 7 exchanges",
-  "03:01:47 all99m_over 6069.95 -> 6066.62 h, 509 s | 3357.97 to 4505.54 h: 6069.95 -> 6069.95 h, free 1122.99, program 1090.36, 0 of 3 exchanges"
+  "03:01:47 all99m_over 6069.95 -> 6066.62 h, 509 s | 3357.97 to 4505.54 h: 6069.95 -> 6069.95 h, free 1122.99, program 1090.36, 0 of 3 exchanges",
+  "03:07:06 item_Gods_Enhancement_2_Augmented 1189.58 -> 1189.09 h, 318 s | 228.72 to 538.30 h: 1189.58 -> 1189.09 h, free 220.11, program 219.28, 3 of 11 exchanges"
  ],
  "plans": [
-  "03:04:40 agi20      0.961 -> 0.961 h 4 blocks 12679 near 1.0",
-  "03:05:05 agi40      4.527 -> 4.527 h 5 blocks 4052",
-  "03:06:21 all99      1671.023 -> 1662.238 h 1251 blocks 28 | later 5.38/150 unload 1.55/53 forgo 1.06/37 hoist 0.43/126 looks 0.11/228 stretch 0.02/76 invest 0.00/76 guards 0.00/65"
+  "03:07:28 agi60      17.332 -> 17.331 h 24 blocks 1573 near 18.6",
+  "03:07:57 agi70      35.056 -> 35.056 h 35 blocks 463",
+  "03:10:34 agi80      63.549 -> 63.548 h 51 blocks 1379 all70@0.5 63.5 | unload 0.00/0 later 0.00/0 guards 0.00/3 forgo 0.00/1 anneal 0.00/76 kitchen 0.00/0 looks 0.00/0 coins 0.00/0 invest 0.00/49 trim 0.00/0 hoist 0.00/5"
  ]
 }
