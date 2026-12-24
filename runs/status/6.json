@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:13",
+ "time": "2026-12-24T12:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 5,
+ "load": 5.4,
+ "free": 8.1,
  "lp": true,
  "trade": [
-  "10:34:55 smith99    168.01 -> 168.01 h, 18 s | 77.90 to 137.90 h: 168.01 -> 168.01 h, free 45.90, program 45.87, 0 of 0 exchanges",
-  "10:41:04 all90      919.81 -> 919.79 h, 369 s | 5.60 to 439.47 h: 919.81 -> 919.81 h, free 376.83, program 372.24, 0 of 7 exchanges",
-  "10:48:14 all99      1620.14 -> 1620.04 h, 429 s | 0.00 to 1122.15 h: 1620.14 -> 1620.14 h, free 991.38, program 966.02, 0 of 7 exchanges",
   "12:01:12 all90      919.78 -> 919.78 h, 127 s | 282.43 to 532.31 h: 919.78 -> 919.78 h, free 222.92, program 225.92, 0 of 0 exchanges",
   "12:03:10 all99      1618.75 -> 1618.75 h, 117 s | 4.35 to 473.71 h: 1618.75 -> 1618.75 h, free 447.07, program 445.92, 0 of 0 exchanges",
-  "12:08:22 all90      919.78 -> 919.78 h, 221 s | 278.83 to 440.21 h: 919.78 -> 919.78 h, free 143.04, program 142.16, 0 of 7 exchanges"
+  "12:08:22 all90      919.78 -> 919.78 h, 221 s | 278.83 to 440.21 h: 919.78 -> 919.78 h, free 143.04, program 142.16, 0 of 7 exchanges",
+  "12:15:59 all99      1618.75 -> 1618.52 h, 456 s | 388.47 to 1090.02 h: 1618.75 -> 1618.75 h, free 590.96, program 583.74, 0 of 3 exchanges",
+  "12:16:17 item_Ancient_Platelegs_T_G 161.49 -> 161.49 h, 17 s | 46.91 to 106.91 h: 161.49 -> 161.49 h, free 33.74, program 33.74, 0 of 0 exchanges",
+  "12:18:09 all99      1618.52 -> 1618.52 h, 112 s | 290.15 to 609.40 h: 1618.52 -> 1618.52 h, free 262.62, program 262.17, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:08:48 summ30     3.237 -> 3.239 h 20 blocks 1863 near 3.5",
-  "12:12:10 own_agi_DragonFight - -> 1016.424 h 879 blocks 23 dung_Dragons_Den@0.0 1575.3 | later 536.22/16 coins 10.15/4 forgo 6.15/15 looks 3.82/19 trim 2.51/16 kitchen 0.00/15 invest 0.00/17 guards 0.00/10 stretch 0.00/1",
-  "12:12:54 own_agi_FreezingTrap 32.391 -> 32.391 h 64 blocks 376  32.4"
+  "12:13:21 summ40     6.030 -> 6.030 h 42 blocks 525",
+  "12:14:02 summ50     11.330 -> 11.330 h 53 blocks 1443 near 12.9",
+  "12:17:35 own_agi_FrozenLakeCrossing 173.358 -> 159.969 h 168 blocks 101 | stretch 6.19/41 omit 2.84/15 trim 1.39/1 looks 0.99/2 coins 0.73/15 unload 0.42/13 invest 0.23/15 later 0.22/4 hoist 0.17/24 forgo 0.09/6 kitchen "
  ]
 }
