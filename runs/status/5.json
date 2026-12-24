@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:18",
+ "time": "2026-12-24T05:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.7,
+ "load": 5.3,
+ "free": 7.4,
  "lp": true,
  "trade": [
-  "04:55:56 item_Guardian_Amulet 879.19 -> 879.19 h, 114 s | 525.43 to 659.12 h: 879.19 -> 879.19 h, free 4.58, program 4.58, 0 of 0 exchanges",
-  "04:57:32 all99      1645.73 -> 1644.71 h, 95 s | 287.08 to 806.31 h: 1645.73 -> 1645.73 h, free 450.88, program 450.37, 0 of 0 exchanges",
-  "05:04:01 all90      927.72 -> 926.43 h, 389 s | 0.00 to 615.60 h: 927.72 -> 927.72 h, free 506.57, program 502.69, 0 of 7 exchanges",
-  "05:07:19 item_Slayer_Leather_Body_Master 1385.07 -> 1384.65 h, 197 s | 109.78 to 489.17 h: 1385.07 -> 1384.65 h, free 236.47, program 235.75, 1 of 8 exchanges",
   "05:08:44 all80      552.35 -> 552.33 h, 84 s | 153.88 to 274.44 h: 552.35 -> 552.35 h, free 103.17, program 103.10, 0 of 0 exchanges",
-  "05:14:25 all99      1644.39 -> 1644.39 h, 341 s | 696.78 to 1180.61 h: 1644.39 -> 1644.39 h, free 401.50, program 387.14, 0 of 7 exchanges"
+  "05:14:25 all99      1644.39 -> 1644.39 h, 341 s | 696.78 to 1180.61 h: 1644.39 -> 1644.39 h, free 401.50, program 387.14, 0 of 7 exchanges",
+  "05:18:28 item_Worm_Spike 1235.75 -> 1235.54 h, 243 s | 95.02 to 384.69 h: 1235.75 -> 1235.54 h, free 197.82, program 197.11, 1 of 11 exchanges",
+  "05:20:47 all90      925.62 -> 925.15 h, 138 s | 126.22 to 314.95 h: 925.62 -> 925.62 h, free 151.68, program 152.61, 0 of 0 exchanges",
+  "05:23:07 all99      1643.98 -> 1643.98 h, 139 s | 566.70 to 764.32 h: 1643.98 -> 1643.98 h, free 202.93, program 202.82, 0 of 0 exchanges",
+  "05:23:21 range99    223.44 -> 223.10 h, 14 s | 83.71 to 143.71 h: 223.10 -> 223.10 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:12:44 pray90     162.503 -> 159.928 h 186 blocks 110 near 185.6 | coins 1.33/9 stretch 1.11/41 hoist 0.14/15 invest 0.00/23 unload 0.00/11 trim 0.00/1 looks 0.00/15 kitchen 0.00/0 guards 0.00/0 later 0.00/0 forgo 0.00",
-  "05:13:10 slay90     236.517 -> 236.517 h 166 blocks 206 | omit 0.00/15 looks 0.00/0 hoist 0.00/16 kitchen 0.00/1 trim 0.00/1 coins 0.00/10 guards 0.00/1 later 0.00/4 stretch 0.00/19 invest 0.00/22 unload 0.00/37 forgo 0.",
-  "05:16:32 slay99     442.248 -> 442.248 h 215 blocks 0 behind item_Ancient_Platebody_T_G 447.2 | kitchen 0.00/19 hoist 0.00/19 guards 0.00/0 invest 0.00/19 looks 0.00/9 stretch 0.00/30 trim 0.00/4 forgo 0.00/7 coins 0.00/"
+  "05:21:26 dung_Frozen_Cove 3.682 -> 3.682 h 67 blocks 255",
+  "05:21:58 dung_Deep_Sea_Ship 4.237 -> 4.203 h 50 blocks 234",
+  "05:22:59 dung_Volcanic_Cave 19.415 -> 19.411 h 114 blocks 248 fire10@0.0 19.4"
  ]
 }
