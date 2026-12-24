@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:53",
+ "time": "2026-12-24T02:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.7,
- "free": 3.9,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "02:33:39 all90      953.71 -> 946.94 h, 164 s | 297.20 to 495.49 h: 953.71 -> 953.71 h, free 179.31, program 179.97, 0 of 0 exchanges",
-  "02:33:53 craft99m_over 937.78 -> 937.78 h, 13 s | 546.01 to 700.93 h: 937.78 -> 937.78 h, free 387.28, program 343.53, 0 of 7 exchanges",
   "02:35:08 all60      142.21 -> 142.21 h, 75 s | 0.00 to 60.00 h: 142.21 -> 142.21 h, free 43.23, program 42.39, 0 of 7 exchanges",
   "02:44:18 all99m_over 6074.62 -> 6074.36 h, 549 s | 399.83 to 1738.08 h: 6074.36 -> 6074.36 h, free 1225.09, program 1194.96, 0 of 7 exchanges",
   "02:45:44 item_Dragon_Enhancement_Superior 2153.56 -> 2152.54 h, 86 s | 12.21 to 438.42 h: 2152.54 -> 2152.54 h, free 383.10, program 382.65, 0 of 0 exchanges",
-  "02:49:49 all90      943.73 -> 943.73 h, 244 s | 267.35 to 508.45 h: 943.73 -> 943.73 h, free 207.58, program 200.10, 0 of 7 exchanges"
+  "02:49:49 all90      943.73 -> 943.73 h, 244 s | 267.35 to 508.45 h: 943.73 -> 943.73 h, free 207.58, program 200.10, 0 of 7 exchanges",
+  "02:53:48 all99      1671.02 -> 1666.82 h, 238 s | 52.30 to 498.78 h: 1671.02 -> 1671.02 h, free 421.91, program 420.62, 0 of 7 exchanges",
+  "02:57:43 item_Slayer_Leather_Body_Master 1720.92 -> 1720.92 h, 235 s | 1.51 to 534.56 h: 1720.92 -> 1720.92 h, free 374.11, program 368.30, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:45:48 summ70     41.835 -> 41.835 h 60 blocks 270",
-  "02:48:30 summ80     65.358 -> 65.358 h 136 blocks 2702 def90@1.5 65.4 | looks 0.00/0 forgo 0.00/1 coins 0.00/0 hoist 0.00/7 kitchen 0.00/0 later 0.00/3 unload 0.00/0 invest 0.00/76 trim 0.00/0 stretch 0.00/52 guards 0.00",
-  "02:51:15 summ90     129.982 -> 129.982 h 176 blocks 181 | guards 0.00/0 looks 0.00/0 later 0.00/0 coins 0.00/0 hoist 0.00/40 forgo 0.00/1 stretch 0.00/17 invest 0.00/40 kitchen 0.00/3 unload 0.00/32 trim 0.00/3"
+  "02:57:35 all80      555.038 -> 554.690 h 685 blocks 516 | later 0.28/171 stretch 0.06/155 trim 0.01/2 invest 0.00/164 hoist 0.00/38 looks 0.00/137 guards 0.00/13 coins 0.00/0 unload 0.00/109 kitchen 0.00/5 forgo 0.00/16",
+  "02:57:57 magic20    1.111 -> 1.108 h 28 blocks 2057 smith40@0.1 1.1",
+  "02:58:02 magic30    2.113 -> 2.113 h 35 blocks 477"
  ]
 }
