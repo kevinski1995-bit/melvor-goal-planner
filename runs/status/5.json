@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:38",
+ "time": "2026-12-24T04:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 8,
+ "load": 5.1,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "04:20:17 all90      931.76 -> 931.76 h, 244 s | 521.37 to 638.09 h: 931.76 -> 931.76 h, free 56.58, program 56.14, 0 of 7 exchanges",
-  "04:24:15 all99      1649.38 -> 1648.78 h, 238 s | 45.50 to 246.97 h: 1649.38 -> 1649.38 h, free 251.51, program 249.41, 0 of 7 exchanges",
   "04:25:21 item_Guardian_Amulet 905.73 -> 905.73 h, 65 s | 295.96 to 550.11 h: 905.73 -> 905.73 h, free 127.37, program 127.34, 0 of 0 exchanges",
   "04:30:18 all99      1648.78 -> 1648.45 h, 296 s | 708.56 to 1122.13 h: 1648.78 -> 1648.78 h, free 306.14, program 298.20, 0 of 7 exchanges",
   "04:33:30 all90      931.34 -> 931.34 h, 192 s | 0.00 to 181.15 h: 931.34 -> 931.34 h, free 210.85, program 210.05, 0 of 7 exchanges",
-  "04:38:25 item_Slayer_Leather_Body_Master 1635.57 -> 1635.57 h, 294 s | 61.38 to 531.87 h: 1635.57 -> 1635.57 h, free 312.54, program 311.00, 0 of 7 exchanges"
+  "04:38:25 item_Slayer_Leather_Body_Master 1635.57 -> 1635.57 h, 294 s | 61.38 to 531.87 h: 1635.57 -> 1635.57 h, free 312.54, program 311.00, 0 of 7 exchanges",
+  "04:38:49 herb99     84.02 -> 84.02 h, 10 s | 0.00 to 60.00 h: 84.02 -> 84.02 h, free 81.48, program 81.48, 0 of 0 exchanges",
+  "04:40:14 all80      552.69 -> 552.66 h, 84 s | 18.58 to 171.91 h: 552.69 -> 552.69 h, free 142.62, program 142.02, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:25:35 all60      141.914 -> 141.701 h 404 blocks 1109 | stretch 0.16/387 trim 0.05/0 invest 0.00/150 guards 0.00/2 omit 0.00/75 looks 0.00/26 unload 0.00/53 kitchen 0.00/3 forgo 0.00/13 later 0.00/23 coins 0.00/55 hoi",
-  "04:27:03 all99m     6403.022 -> 6401.447 h 2759 blocks 37 | shift 11.31/75 stretch 1.17/78 looks 0.11/78 unload 0.00/74 hoist 0.00/82 omit 0.00/76 coins 0.00/75 spread 0.00/75 later 0.00/77 kitchen 0.00/87 trim 0.00/33",
-  "04:27:28 slay10     0.774 -> 0.774 h 17 blocks 677"
+  "04:38:38 round 0: 396 goals, 30 s each",
+  "04:39:22 pray10     2.964 -> 2.965 h 30 blocks 318 near 3.5",
+  "04:39:50 slay20     2.186 -> 2.186 h 25 blocks 406"
  ]
 }
