@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:42",
+ "time": "2026-12-24T05:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.9,
+ "load": 6,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "05:26:32 all99      1643.90 -> 1643.90 h, 67 s | 87.29 to 349.89 h: 1643.90 -> 1643.90 h, free 217.90, program 217.27, 0 of 0 exchanges",
-  "05:26:50 fletch99   178.40 -> 178.40 h, 17 s | 94.08 to 154.08 h: 178.40 -> 178.40 h, free 73.01, program 73.01, 0 of 0 exchanges",
-  "05:31:17 all90      925.09 -> 925.05 h, 266 s | 321.83 to 569.97 h: 925.05 -> 925.05 h, free 205.12, program 203.16, 0 of 7 exchanges",
-  "05:37:41 all99      1643.90 -> 1643.84 h, 384 s | 185.97 to 1008.05 h: 1643.90 -> 1643.90 h, free 739.56, program 726.97, 0 of 7 exchanges",
-  "05:40:06 item_Shield_Of_Magic_Power 1995.33 -> 1995.33 h, 144 s | 132.06 to 706.50 h: 1995.33 -> 1995.33 h, free 81.79, program 81.62, 0 of 0 exchanges",
-  "05:41:40 all99      1643.84 -> 1643.84 h, 94 s | 235.76 to 542.99 h: 1643.84 -> 1643.84 h, free 308.50, program 308.12, 0 of 0 exchanges"
+  "05:41:40 all99      1643.84 -> 1643.84 h, 94 s | 235.76 to 542.99 h: 1643.84 -> 1643.84 h, free 308.50, program 308.12, 0 of 0 exchanges",
+  "05:43:36 all90      925.03 -> 925.03 h, 116 s | 344.29 to 526.46 h: 925.03 -> 925.03 h, free 163.68, program 163.46, 0 of 0 exchanges",
+  "05:43:47 smith90    114.25 -> 114.25 h, 10 s | 25.12 to 85.12 h: 114.25 -> 114.25 h, free 54.78, program 54.78, 0 of 0 exchanges",
+  "05:45:05 all80      551.89 -> 551.89 h, 77 s | 35.59 to 178.56 h: 551.89 -> 551.89 h, free 131.43, program 129.96, 0 of 7 exchanges",
+  "05:46:39 all99      1643.84 -> 1643.84 h, 94 s | 218.47 to 567.53 h: 1643.84 -> 1643.84 h, free 308.50, program 308.12, 0 of 0 exchanges",
+  "05:47:01 craft99    105.55 -> 105.55 h, 21 s | 34.11 to 94.11 h: 105.55 -> 105.55 h, free 66.72, program 66.72, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:30:37 all30      23.047 -> 23.015 h 173 blocks 239",
-  "05:32:36 all40      47.052 -> 47.050 h 207 blocks 622",
-  "05:35:19 all99m     6392.308 -> 6392.308 h 2755 blocks 32 | shift 1.91/84 rotate 1.57/77 coins 0.00/75 kitchen 0.00/76 later 0.00/76 invest 0.00/81 omit 0.00/76 hoist 0.00/75 unload 0.00/72 stretch 0.00/79 forgo 0.00/39"
+  "05:35:19 all99m     6392.308 -> 6392.308 h 2755 blocks 32 | shift 1.91/84 rotate 1.57/77 coins 0.00/75 kitchen 0.00/76 later 0.00/76 invest 0.00/81 omit 0.00/76 hoist 0.00/75 unload 0.00/72 stretch 0.00/79 forgo 0.00/39",
+  "05:44:09 all60      141.697 -> 141.642 h 406 blocks 515 | stretch 0.05/237 omit 0.00/150 coins 0.00/63 unload 0.00/160 kitchen 0.00/1 guards 0.00/2 forgo 0.00/5 later 0.00/10 looks 0.00/82 hoist 0.00/22 trim 0.00/0 inves",
+  "05:46:10 all50      69.746 -> 69.746 h 307 blocks 229 | stretch 0.00/75 guards 0.00/5 coins 0.00/35 unload 0.00/107 omit 0.00/145 forgo 0.00/4 later 0.00/10 looks 0.00/48 hoist 0.00/18 invest 0.00/359 kitchen 0.00/3 trim"
  ]
 }
