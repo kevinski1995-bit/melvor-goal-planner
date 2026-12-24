@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:37",
+ "time": "2026-12-24T01:42",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.6,
+ "load": 5.7,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "01:24:51 all70      275.92 -> 273.21 h, 158 s | 6.16 to 66.16 h: 275.33 -> 275.33 h, free 55.14, program 53.82, 0 of 7 exchanges",
-  "01:24:52 cook99m_over 714.70 -> 714.70 h, 1 s | stored under other rules",
-  "01:30:17 all99      1700.30 -> 1695.67 h, 324 s | 526.98 to 775.77 h: 1700.30 -> 1700.30 h, free 256.14, program 253.57, 0 of 7 exchanges",
   "01:30:19 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
   "01:32:28 dung_Fire_God_Dungeon 256.98 -> 256.78 h, 129 s | 60.31 to 120.53 h: 256.98 -> 256.78 h, free 63.91, program 63.25, 2 of 10 exchanges",
-  "01:35:36 all99      1695.67 -> 1695.67 h, 186 s | 452.55 to 919.44 h: 1695.67 -> 1695.67 h, free 431.39, program 430.85, 0 of 0 exchanges"
+  "01:35:36 all99      1695.67 -> 1695.67 h, 186 s | 452.55 to 919.44 h: 1695.67 -> 1695.67 h, free 431.39, program 430.85, 0 of 0 exchanges",
+  "01:39:42 all90      965.49 -> 960.78 h, 246 s | 0.00 to 285.56 h: 965.49 -> 965.49 h, free 248.78, program 247.06, 0 of 7 exchanges",
+  "01:40:50 dung_Water_God_Dungeon 166.89 -> 166.89 h, 68 s | 1.24 to 61.24 h: 166.89 -> 166.89 h, free 53.67, program 50.81, 0 of 7 exchanges",
+  "01:41:46 all80      559.89 -> 559.89 h, 56 s | 106.04 to 177.29 h: 559.89 -> 559.89 h, free 61.59, program 61.50, 0 of 0 exchanges"
  ],
  "plans": [
-  "01:32:24 all90      - -> 965.493 h 928 blocks 219 adopt 989.9 | stretch 9.85/153 later 9.30/75 looks 3.23/226 hoist 0.91/149 forgo 0.19/54 invest 0.01/124 trim 0.01/5 coins 0.00/0 guards 0.00/10 kitchen 0.00/16",
   "01:35:06 pray90     - -> 174.225 h 197 blocks 27 adopt 174.4 | coins 0.10/3 stretch 0.04/47 invest 0.01/52 trim 0.01/2 looks 0.00/11 hoist 0.00/15 forgo 0.00/9 guards 0.00/0 kitchen 0.00/1 later 0.00/1",
-  "01:37:29 slay99     - -> 442.373 h 214 blocks 38 adopt 445.0 | later 1.41/4 stretch 0.51/20 hoist 0.40/43 trim 0.18/9 forgo 0.16/12 looks 0.00/30 invest 0.00/16 coins 0.00/1 kitchen 0.00/15 guards 0.00/0"
+  "01:37:29 slay99     - -> 442.373 h 214 blocks 38 adopt 445.0 | later 1.41/4 stretch 0.51/20 hoist 0.40/43 trim 0.18/9 forgo 0.16/12 looks 0.00/30 invest 0.00/16 coins 0.00/1 kitchen 0.00/15 guards 0.00/0",
+  "01:42:36 pray99     - -> 288.958 h 213 blocks 171 adopt 289.0 | trim 0.03/1 looks 0.01/8 stretch 0.00/55 invest 0.00/30 guards 0.00/0 coins 0.00/0 later 0.00/2 hoist 0.00/17 forgo 0.00/19 kitchen 0.00/1"
  ]
 }
