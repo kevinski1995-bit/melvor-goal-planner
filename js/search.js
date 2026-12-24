@@ -445,6 +445,17 @@ class Search extends Planner {
       const need = z.u[2] + this.funds(p.snap[k + 1][1]) - this.funds(p.snap[m][1]), put = w => ({ ...w, u: [w.u[0], w.u[1], need, ...w.u.slice(3)] }); if (go(k, m, put(x)) || like(x) !== like(z) && go(k, m, put(z))) k = Math.max(-1, k - 2)
     } return p
   }
+  /* The same thing done twice with something else in between becomes one step: the first one goes as far as the second one did. `mite`: seconds that a step is worth that falls away */
+  gather(p, secs = 3, hours = 1e9, mite = this.T.step || 20) {
+    const end = Date.now() + 1000 * secs, stat = this.gathered = { from: p.T, tried: 0, ok: 0 }, mine = (x, y) => y.k === 'do' && y.a === x.a && y.u[0] === x.u[0] && y.u[1] === x.u[1]
+    for (let k = 0; k < p.genes.length && p.snap[k][0] < 3600 * hours && Date.now() < end; k++) {
+      const x = p.genes[k]; if (x.k !== 'do' || x.a === 'AGI' || !['have', 'xp', 'mxp'].includes(x.u[0])) continue; let from = p.snap[k + 1][1], add = 0
+      for (let m = k + 1, n = 0; m < p.genes.length && n < 3 && Date.now() < end; m++) {
+        const y = p.genes[m]; if (!mine(x, y)) continue; n++; add += Math.max(0, x.u[0] === 'have' ? y.u[2] - p.snap[m][1].items[x.u[1]] : 0); if (m === k + 1) continue; const q = this.clone(p), u = x.u.slice(); u[2] = x.u[0] === 'have' ? from.items[x.u[1]] + add : Math.max(x.u[2], y.u[2]); q.genes[k] = { ...x, u }; q.genes = q.genes.filter(z => z !== y); stat.tried++
+        if (this.repair(q, p.T + 2 * mite, k, 8) && q.T + mite * q.genes.length < p.T + mite * p.genes.length - 1e-3) { p = q; stat.ok++; k--; break }
+      }
+    } stat.to = p.T; return p
+  }
   /* Small steps at the start (shorter than `small` seconds, within the first `hours`) wait until a block asks for what they bring: until then it would only lie in the bank. One that nothing asks for goes. From the last one to the first: what a step needs itself then follows it */
   lazy(p, secs = 5, hours = 48, small = 1800) {
     const end = Date.now() + 1000 * secs, asked = this.asks(), stat = this.waited = { from: p.T, tried: 0, moved: 0, gone: 0 }, l = p.genes.filter((x, k) => p.snap[k][0] < 3600 * hours && x.k === 'do' && x.a !== 'AGI' && !x.h && ['have', 'xp', 'mxp'].includes(x.u[0]) && !asked(x) && p.snap[k + 1][0] - p.snap[k][0] < small)
@@ -453,6 +464,11 @@ class Search extends Planner {
       for (let n = 0; n < 3; n++) { try { this.simulate(q, i, p.T + 60); ok = true } catch (e) { if (!(e instanceof Short)) throw e; if (at < 0 && own(e)) { if (e.k === k) break; q.genes.splice(at = e.k, 0, x); i = e.k; continue } if (e.kind === 'goal' && at < 0) break; ok = this.repair(q, p.T + 60, e.k, 6) } break }
       if (ok && q.T < p.T + 5 && q.genes.length <= p.genes.length) { p = q; if (at < 0) stat.gone++; else stat.moved++ }
     } stat.to = p.T; return p
+  }
+  /* What the search leaves behind in a short plan: small steps that bring next to nothing, the same thing done twice, things made long before they are needed. A few percent shorter in seconds, where changes by chance take minutes */
+  tidy(p, secs = 3, hours = 1e9) {
+    const t0 = Date.now(), mite = this.T.step || 20, left = () => secs - (Date.now() - t0) / 1000, stat = this.tidied = { from: p.T, n: p.genes.length }; let q = this.sift(p, 0.6 * secs, hours, mite); if (left() > 0) q = this.gather(q, 0.5 * left(), hours, mite); if (left() > 0) q = this.neat(q, hours, mite); if (left() > 0) q = this.lazy(q, left(), hours)
+    stat.to = q.T; stat.left = q.genes.length; return this.score(q) < this.score(p) + 1 ? q : p
   }
   /* A running game gets its slots early (kko, 23.12. 12:52 and 21:08, 24.12. 11:34 CET). Where fewer than LOW will be free within the next `hours`, counted as the player sees them with everything that lies around, slots are bought as soon as the
      money is there: so many that the cushion is free again, and with what the hours after that bring on top if that is cheap. What is quick to collect again is sold for a place only where slots cost too much: more than `each` seconds of the
@@ -701,7 +717,7 @@ class Search extends Planner {
     if (!this.noPress) L.sort((a, b) => this.score(a) - this.score(b)).slice(0, 2).forEach((p, i) => { L[i] = this.press(p, secs * 0.12) })
     let l = L; const mid = l.reduce((s, p) => s + p.genes.length, 0) / l.length, rounds = Math.max(1, Math.ceil(Math.log2(l.length)) + 1), rest = (secs - (Date.now() - t0) / 1000) * (this.noHoist ? 1 : Math.min(0.85, Math.max(0.6, 0.45 + mid / 250))), each = Math.max(0.5, rest) / rounds
     for (let r = 0; r < rounds; r++) { l = l.map(p => this.anneal(p, each / l.length, r === rounds - 1 ? 0.02 : 0.04)).sort((a, b) => this.score(a) - this.score(b)); if (l.length > 1) l = l.slice(0, Math.ceil(l.length / 2)) }
-    if (this.noHoist) return l[0]; const left = () => Math.max(0.05, secs - (Date.now() - t0) / 1000); return this.hoist(this.anneal(this.hoist(l[0], left() * 0.5), left() * 0.7, 0.01), left())      // the bonuses of the best one as early as they pay (noHoist: without that, to compare)
+    if (this.noHoist) return l[0]; const left = () => Math.max(0.05, secs - (Date.now() - t0) / 1000); if (!this.noTidy) l[0] = this.tidy(l[0], left() * 0.4); return this.hoist(this.anneal(this.hoist(l[0], left() * 0.5), left() * 0.7, 0.01), left())      // the bonuses of the best one as early as they pay (noHoist: without that, to compare)
   }
 }
 module.exports = { Search, edits, gist }
