@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:23",
+ "time": "2026-12-24T01:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.4,
- "free": 7.4,
+ "load": 5.3,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "01:12:47 all99      1707.76 -> 1704.31 h, 386 s | 581.58 to 958.99 h: 1705.31 -> 1705.31 h, free 362.29, program 360.14, 0 of 7 exchanges",
-  "01:12:48 cook99     182.90 -> 182.90 h, 1 s | stored under other rules",
-  "01:20:27 all99      1704.31 -> 1701.06 h, 458 s | 644.57 to 1446.72 h: 1704.31 -> 1704.31 h, free 537.24, program 491.45, 0 of 2 exchanges",
-  "01:23:08 all80      571.65 -> 570.49 h, 160 s | 7.21 to 267.02 h: 571.65 -> 571.65 h, free 243.30, program 241.56, 0 of 7 exchanges",
-  "01:23:09 def99      220.07 -> 220.07 h, 1 s | stored under other rules",
-  "01:23:10 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules"
+  "01:23:10 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:24:19 all70      275.92 -> 273.21 h, 68 s | 90.52 to 153.50 h: 275.33 -> 275.33 h, free 62.14, program 62.14, 0 of 0 exchanges",
+  "01:25:10 dung_Water_God_Dungeon 166.89 -> 166.89 h, 51 s | 0.00 to 60.00 h: 166.89 -> 166.89 h, free 55.14, program 53.56, 0 of 7 exchanges",
+  "01:26:31 all99      1700.25 -> 1697.20 h, 81 s | 16.92 to 430.75 h: 1700.25 -> 1700.25 h, free 386.59, program 385.84, 0 of 0 exchanges",
+  "01:26:33 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "01:26:34 herb99     84.04 -> 84.04 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:20:16 wc60       - -> 11.344 h 17 blocks 5750 adopt 11.3 craft10@0.1 11.3",
   "01:20:48 wc70       - -> 21.059 h 38 blocks 1664 adopt 21.1",
-  "01:21:37 wc80       - -> 39.630 h 50 blocks 2903 adopt 39.7 near 40.1"
+  "01:21:37 wc80       - -> 39.630 h 50 blocks 2903 adopt 39.7 near 40.1",
+  "01:24:09 wc90       - -> 78.895 h 51 blocks 1902 adopt 78.9 | later 0.00/2 looks 0.00/0 trim 0.00/0 hoist 0.00/8 coins 0.00/0 anneal 0.00/46 invest 0.00/76 guards 0.00/1 forgo 0.00/0 kitchen 0.00/0"
  ]
 }
