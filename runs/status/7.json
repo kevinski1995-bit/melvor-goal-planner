@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:02",
+ "time": "2026-12-24T07:07",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 6,
+ "load": 5,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "06:49:09 all99      1641.17 -> 1641.15 h, 492 s | 0.00 to 1102.82 h: 1641.17 -> 1641.17 h, free 953.67, program 936.59, 0 of 7 exchanges",
-  "06:51:39 item_Stinging_Essence 1174.44 -> 1174.44 h, 149 s | 463.12 to 624.40 h: 1174.44 -> 1174.44 h, free 11.13, program 11.13, 0 of 0 exchanges",
   "06:52:33 all90      924.20 -> 924.20 h, 54 s | 135.94 to 247.39 h: 924.20 -> 924.20 h, free 104.40, program 105.61, 0 of 0 exchanges",
   "06:55:11 all99      1641.14 -> 1640.39 h, 158 s | 135.75 to 460.51 h: 1641.14 -> 1641.14 h, free 333.55, program 332.92, 0 of 0 exchanges",
   "06:55:28 mine99m_over 456.28 -> 456.28 h, 16 s | 251.11 to 311.11 h: 456.28 -> 456.28 h, free 77.65, program 77.22, 0 of 7 exchanges",
-  "07:00:14 all99      1640.39 -> 1640.27 h, 286 s | 623.95 to 902.87 h: 1640.39 -> 1640.39 h, free 257.15, program 253.29, 0 of 7 exchanges"
+  "07:00:14 all99      1640.39 -> 1640.27 h, 286 s | 623.95 to 902.87 h: 1640.39 -> 1640.39 h, free 257.15, program 253.29, 0 of 7 exchanges",
+  "07:04:18 all90      923.48 -> 923.21 h, 243 s | 150.52 to 445.49 h: 923.48 -> 923.48 h, free 265.20, program 264.13, 0 of 7 exchanges",
+  "07:05:25 slay90     236.44 -> 236.44 h, 66 s | 19.62 to 79.62 h: 236.44 -> 236.44 h, free 2.47, program 2.33, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:01:24 item_Warlock_Amulet 608.042 -> 603.286 h 546 blocks 21 def70@0.0 607.5 | stretch 2.98/20 trim 1.06/16 unload 0.18/12 kitchen 0.00/13 hoist 0.00/16 invest 0.00/20 later 0.00/15 coins 0.00/19 guards 0.00/7",
-  "07:02:06 thiev50    9.813 -> 9.814 h 32 blocks 1239 agi70@0.2 9.8",
-  "07:02:30 wc20       0.318 -> 0.318 h 6 blocks 13438"
+  "07:02:30 wc20       0.318 -> 0.318 h 6 blocks 13438",
+  "07:03:06 agi30      1.972 -> 1.972 h 4 blocks 4284 near 2.0",
+  "07:03:32 dragonaxe  53.712 -> 53.712 h 29 blocks 714"
  ]
 }
