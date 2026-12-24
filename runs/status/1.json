@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:06",
+ "time": "2026-12-24T08:11",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.4,
+ "load": 5.3,
+ "free": 7.8,
  "lp": true,
  "trade": [
-  "07:50:38 all99      1635.23 -> 1635.23 h, 192 s | 370.09 to 707.74 h: 1635.23 -> 1635.23 h, free 332.43, program 332.30, 0 of 0 exchanges",
-  "07:52:00 rune99m_over 710.20 -> 710.20 h, 82 s | 0.00 to 288.79 h: 710.20 -> 710.20 h, free 328.13, program 315.45, 0 of 7 exchanges",
-  "07:54:07 all99      1635.23 -> 1635.23 h, 126 s | 385.98 to 607.30 h: 1635.23 -> 1635.23 h, free 169.54, program 169.27, 0 of 0 exchanges",
   "07:59:43 all90      922.14 -> 922.14 h, 335 s | 103.01 to 476.73 h: 922.14 -> 922.14 h, free 314.41, program 313.45, 0 of 7 exchanges",
   "08:00:19 summ90     129.98 -> 129.98 h, 36 s | 15.33 to 75.33 h: 129.98 -> 129.98 h, free 73.18, program 73.34, 0 of 0 exchanges",
-  "08:01:40 all80      551.55 -> 551.55 h, 80 s | 108.94 to 176.41 h: 551.55 -> 551.55 h, free 60.04, program 59.55, 0 of 7 exchanges"
+  "08:01:40 all80      551.55 -> 551.55 h, 80 s | 108.94 to 176.41 h: 551.55 -> 551.55 h, free 60.04, program 59.55, 0 of 7 exchanges",
+  "08:09:29 all99      1630.23 -> 1630.22 h, 469 s | 0.00 to 876.08 h: 1630.23 -> 1630.23 h, free 804.45, program 800.65, 0 of 7 exchanges",
+  "08:09:37 wc99m_over 273.39 -> 273.39 h, 7 s | 89.79 to 149.79 h: 273.39 -> 273.39 h, free 54.15, program 54.15, 0 of 0 exchanges",
+  "08:11:47 all90      921.79 -> 921.79 h, 129 s | 325.29 to 471.85 h: 921.79 -> 921.79 h, free 137.70, program 139.43, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:05:49 dung_Undead_Graveyard 0.941 -> 0.941 h 31 blocks 1562 smith40@0.1 0.9",
-  "08:06:19 dung_Spider_Forest 2.406 -> 2.402 h 52 blocks 260",
-  "08:06:44 dung_Frozen_Cove 3.680 -> 3.671 h 66 blocks 197"
+  "08:07:18 dung_Deep_Sea_Ship 4.171 -> 4.171 h 50 blocks 167",
+  "08:10:38 all99      1635.226 -> 1630.217 h 1207 blocks 73 | later 4.90/456 forgo 0.10/18 stretch 0.01/79 invest 0.00/84 looks 0.00/87 guards 0.00/91",
+  "08:11:34 dung_Volcanic_Cave 19.392 -> 19.387 h 115 blocks 122"
  ]
 }
