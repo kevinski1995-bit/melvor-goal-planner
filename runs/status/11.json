@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T00:28",
+ "time": "2026-12-24T00:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6,
+ "load": 4.7,
+ "free": 4.1,
  "lp": true,
  "trade": [
-  "00:02:29 all90      939.32 -> 939.32 h, 136 s | 287.91 to 427.06 h: 939.32 -> 939.32 h, free 138.62, program 138.37, 0 of 0 exchanges",
-  "00:07:49 all99      1601.63 -> 1600.85 h, 319 s | 592.17 to 996.74 h: 1601.63 -> 1601.63 h, free 344.47, program 338.30, 0 of 7 exchanges",
-  "00:15:26 summ99m    2602.49 -> 2433.79 h, 456 s | 351.66 to 1104.84 h: 2602.46 -> 2590.20 h, free 561.61, program 480.15, 2 of 6 exchanges",
   "00:19:07 all99m_over 6022.44 -> 6022.44 h, 221 s | 3472.68 to 4821.90 h: 6022.44 -> 6022.44 h, free 1344.29, program 1323.36, 0 of 7 exchanges",
   "00:27:23 all99      1600.29 -> 1598.11 h, 496 s | 614.19 to 887.24 h: 1600.29 -> 1600.29 h, free 259.17, program 257.45, 0 of 6 exchanges",
-  "00:28:09 dung_Infernal_Stronghold 148.71 -> 148.71 h, 45 s | 55.88 to 115.88 h: 148.71 -> 148.71 h, free 7.87, program 7.96, 0 of 0 exchanges"
+  "00:28:09 dung_Infernal_Stronghold 148.71 -> 148.71 h, 45 s | 55.88 to 115.88 h: 148.71 -> 148.71 h, free 7.87, program 7.96, 0 of 0 exchanges",
+  "00:29:15 all99      1598.11 -> 1598.11 h, 66 s | 0.00 to 283.74 h: 1598.11 -> 1598.11 h, free 285.31, program 285.61, 0 of 0 exchanges",
+  "00:29:30 all80      557.58 -> 557.58 h, 15 s | 24.03 to 99.06 h: 557.58 -> 557.58 h, free 83.54, program 83.55, 0 of 0 exchanges",
+  "00:29:46 rune99     136.34 -> 136.34 h, 15 s | 0.00 to 60.00 h: 136.34 -> 136.34 h, free 69.57, program 69.48, 0 of 0 exchanges"
  ],
  "plans": [
   "21:59:57 all99m     6983.255 -> 6609.158 h 2616 blocks 126 | shift 110.91/1450 rungs 79.33/1156 later 67.01/996 trim 53.36/748 coins 26.01/418 spread 12.29/719 stretch 10.71/238 hoist 8.92/494 rotate 7.52/460 invest 4.45",
