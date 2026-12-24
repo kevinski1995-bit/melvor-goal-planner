@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:57",
+ "time": "2026-12-24T02:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 4.3,
+ "load": 5.3,
+ "free": 7,
  "lp": true,
  "trade": [
-  "01:33:30 all90      966.42 -> 965.67 h, 464 s | 0.00 to 496.91 h: 966.42 -> 966.42 h, free 436.23, program 434.01, 0 of 5 exchanges",
-  "01:40:44 item_Poison_Virulence_Gloves 3166.87 -> 3164.90 h, 433 s | 465.87 to 1227.71 h: 3164.90 -> 3164.90 h, free 667.05, program 578.28, 0 of 7 exchanges",
   "01:40:46 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
   "01:40:47 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
   "01:47:10 item_Spiked_Shell_Gloves 3109.30 -> 3095.96 h, 382 s | 434.35 to 1311.29 h: 3109.30 -> 3095.96 h, free 803.24, program 714.76, 2 of 13 exchanges",
-  "01:54:45 all90      960.63 -> 960.14 h, 455 s | 223.33 to 717.59 h: 960.63 -> 960.63 h, free 315.01, program 311.64, 0 of 6 exchanges"
+  "01:54:45 all90      960.63 -> 960.14 h, 455 s | 223.33 to 717.59 h: 960.63 -> 960.63 h, free 315.01, program 311.64, 0 of 6 exchanges",
+  "02:02:29 all99      1688.30 -> 1688.21 h, 464 s | 0.00 to 843.07 h: 1688.30 -> 1688.30 h, free 778.61, program 773.30, 0 of 7 exchanges",
+  "02:02:31 magic80    83.47 -> 83.47 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:49:18 fire99     - -> 140.368 h 118 blocks 1817 adopt 140.4 all70@0.8 142.0 | invest 0.01/83 trim 0.00/0 guards 0.00/0 kitchen 0.00/0 forgo 0.00/1 stretch 0.00/36 later 0.00/2 looks 0.00/0 hoist 0.00/12 coins 0.00/1",
-  "01:52:34 fletch99   - -> 179.582 h 100 blocks 2176 adopt 179.6 | forgo 0.00/0 hoist 0.00/4 kitchen 0.00/0 invest 0.00/61 guards 0.00/3 coins 0.00/0 anneal 0.00/61 later 0.00/3 trim 0.00/0 looks 0.00/0",
-  "01:55:20 craft99    - -> 105.835 h 111 blocks 2088 adopt 105.9 | stretch 0.04/96 guards 0.00/0 kitchen 0.00/0 invest 0.00/35 later 0.00/0 hoist 0.00/2 coins 0.00/0 looks 0.00/1 trim 0.00/0 forgo 0.00/1"
+  "01:57:54 rune99     - -> 136.311 h 29 blocks 1982 adopt 136.4 | hoist 0.03/23 later 0.00/2 anneal 0.00/46 trim 0.00/0 invest 0.00/61 guards 0.00/0 forgo 0.00/1 looks 0.00/0 kitchen 0.00/0 coins 0.00/0",
+  "01:59:07 all80      557.197 -> 555.708 h 699 blocks 363 | later 0.96/188 looks 0.35/76 invest 0.09/288 stretch 0.07/161 trim 0.01/3 hoist 0.00/54 kitchen 0.00/6 guards 0.00/17 coins 0.00/0 forgo 0.00/20",
+  "02:02:06 herb99     - -> 84.035 h 36 blocks 953 adopt 84.0 | trim 0.00/0 looks 0.00/0 anneal 0.00/45 guards 0.00/0 later 0.00/0 hoist 0.00/10 forgo 0.00/1 coins 0.00/6 invest 0.00/73 kitchen 0.00/0"
  ]
 }
