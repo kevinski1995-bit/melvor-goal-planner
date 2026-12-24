@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:08",
+ "time": "2026-12-24T01:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.3,
- "free": 5.7,
+ "load": 5.1,
+ "free": 3.5,
  "lp": true,
  "trade": [
-  "01:00:56 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "01:00:57 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
-  "01:00:58 dung_Impending_Darkness 3041.41 -> 3041.41 h, 1 s | stored under other rules",
-  "01:00:59 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
   "01:07:39 all99      1722.07 -> 1704.89 h, 400 s | 619.75 to 1121.41 h: 1722.07 -> 1722.07 h, free 421.26, program 417.02, 0 of 7 exchanges",
-  "01:07:41 str99      194.36 -> 194.36 h, 1 s | stored under other rules"
+  "01:07:41 str99      194.36 -> 194.36 h, 1 s | stored under other rules",
+  "01:09:19 all99      1704.89 -> 1703.83 h, 98 s | 108.54 to 417.33 h: 1704.89 -> 1704.89 h, free 303.20, program 302.45, 0 of 0 exchanges",
+  "01:09:20 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
+  "01:09:22 hp80       106.79 -> 106.79 h, 1 s | stored under other rules",
+  "01:09:23 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:01:24 dung_Water_God_Dungeon - -> 166.890 h 283 blocks 161 adopt 194.4 dung_Earth_God_Dungeon 216.0 | stretch 7.13/42 forgo 6.39/24 trim 2.07/8 coins 0.78/2 hoist 0.32/15 later 0.23/8 looks 0.05/15 invest 0.03/15 guar",
-  "01:02:35 dung_Earth_God_Dungeon 221.742 -> 216.934 h 388 blocks 643 | stretch 3.56/65 trim 0.74/5 later 0.49/19 hoist 0.01/13 looks 0.00/5 forgo 0.00/6 invest 0.00/15 kitchen 0.00/3 guards 0.00/1 coins 0.00/0",
-  "01:08:06 dung_Fire_God_Dungeon - -> 256.977 h 480 blocks 166 adopt 261.0 | forgo 2.40/13 stretch 1.57/42 trim 0.03/1 later 0.01/4 kitchen 0.01/6 hoist 0.00/13 guards 0.00/3 invest 0.00/33 looks 0.00/20 coins 0.00/1"
+  "01:09:36 dung_Miolite_Caves 9.685 -> 9.685 h 69 blocks 201",
+  "01:10:22 all99m     6596.324 -> 6473.024 h 2753 blocks 12 | later 116.99/75 forgo 4.81/66 coins 2.64/75 rungs 1.30/75 stretch 0.20/81 shift 0.01/80 invest 0.00/78 rotate 0.00/76 kitchen 0.00/78 looks 0.00/79 hoist 0.00/4",
+  "01:13:14 dung_Infernal_Stronghold - -> 148.485 h 277 blocks 69 adopt 148.9 | hoist 0.02/44 stretch 0.01/17 forgo 0.00/8 later 0.00/2 guards 0.00/1 invest 0.00/15 looks 0.00/31 trim 0.00/3 coins 0.00/2 kitchen 0.00/15"
  ]
 }
