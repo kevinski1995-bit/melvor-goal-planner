@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T05:53",
+ "time": "2026-12-24T05:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5,
- "free": 3.3,
+ "free": 4.1,
  "lp": true,
  "trade": [
-  "05:27:04 all99      1643.90 -> 1643.90 h, 136 s | 301.13 to 562.76 h: 1643.90 -> 1643.90 h, free 215.00, program 214.78, 0 of 0 exchanges",
   "05:29:24 item_Desecrated_Bones 1303.58 -> 1303.58 h, 138 s | 740.81 to 976.00 h: 1303.58 -> 1303.58 h, free 26.50, program 26.50, 0 of 0 exchanges",
   "05:37:33 all99      1643.90 -> 1643.79 h, 489 s | 27.34 to 868.74 h: 1643.90 -> 1643.90 h, free 741.58, program 738.73, 0 of 3 exchanges",
   "05:40:07 all90      925.03 -> 925.03 h, 153 s | 294.29 to 464.82 h: 925.03 -> 925.03 h, free 157.42, program 157.08, 0 of 0 exchanges",
   "05:44:24 item_Poison_Virulence_Ring 1669.09 -> 1668.95 h, 256 s | exchange of 0.5 h: program 135.92 -> 135.55 h; plan 1672.02 h, 3.07 h; 5 s FAIL 1 TypeError: U[k] is not iterable",
-  "05:48:26 all80      551.89 -> 551.89 h, 241 s | 147.48 to 445.22 h: 551.89 -> 551.89 h, free 201.25, program 217.04, 0 of 0 exchanges"
+  "05:48:26 all80      551.89 -> 551.89 h, 241 s | 147.48 to 445.22 h: 551.89 -> 551.89 h, free 201.25, program 217.04, 0 of 0 exchanges",
+  "05:56:02 all99      1643.78 -> 1642.61 h, 456 s | 594.12 to 910.95 h: 1643.78 -> 1643.78 h, free 305.26, program 299.54, 0 of 7 exchanges"
  ],
  "plans": [
   "05:48:49 all99      1643.842 -> 1643.778 h 1227 blocks 140 | stretch 0.06/164 omit 0.00/148 trim 0.00/19 looks 0.00/90 forgo 0.00/19 unload 0.00/55 kitchen 0.00/46 invest 0.00/93 later 0.00/75 hoist 0.00/76 coins 0.00/1 ",
