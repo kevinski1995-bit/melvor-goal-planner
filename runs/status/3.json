@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:01",
+ "time": "2026-12-24T06:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 5.7,
+ "load": 4.8,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "05:42:40 all99      1643.84 -> 1643.84 h, 456 s | 0.00 to 1114.56 h: 1643.84 -> 1643.84 h, free 971.96, program 967.68, 0 of 1 exchanges",
   "05:47:39 all90      925.03 -> 925.03 h, 298 s | 149.57 to 394.67 h: 925.03 -> 925.03 h, free 215.44, program 214.26, 0 of 7 exchanges",
   "05:48:06 item_Tormented_Ring 294.74 -> 294.74 h, 27 s | 27.85 to 203.34 h: 294.74 -> 294.74 h, free 69.59, program 70.17, 0 of 0 exchanges",
   "05:51:50 all80      551.88 -> 551.88 h, 223 s | 0.00 to 310.36 h: 551.88 -> 551.88 h, free 279.74, program 277.90, 0 of 7 exchanges",
   "05:58:20 all99      1643.18 -> 1642.61 h, 389 s | 696.69 to 1148.67 h: 1643.06 -> 1643.06 h, free 381.98, program 345.99, 0 of 7 exchanges",
-  "05:58:51 pray80     104.01 -> 104.01 h, 31 s | 0.00 to 60.00 h: 104.01 -> 104.01 h, free 10.31, program 348.86, 0 of 0 exchanges"
+  "05:58:51 pray80     104.01 -> 104.01 h, 31 s | 0.00 to 60.00 h: 104.01 -> 104.01 h, free 10.31, program 348.86, 0 of 0 exchanges",
+  "06:04:05 all90      925.01 -> 925.01 h, 313 s | 0.00 to 253.10 h: 925.01 -> 925.01 h, free 227.75, program 226.67, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:48:29 all99      1643.842 -> 1643.182 h 1227 blocks 56 | invest 0.66/237 unload 0.00/54 trim 0.00/10 kitchen 0.00/70 stretch 0.00/82 hoist 0.00/76 coins 0.00/2 guards 0.00/33 looks 0.00/80 omit 0.00/75 later 0.00/77 f",
-  "05:52:14 all50      69.746 -> 69.742 h 308 blocks 116 | later 0.00/19 trim 0.00/0 coins 0.00/42 hoist 0.00/11 guards 0.00/6 looks 0.00/16 kitchen 0.00/6 unload 0.00/127 omit 0.00/268 invest 0.00/228 forgo 0.00/6 stretch ",
-  "05:52:40 all60      141.692 -> 141.653 h 405 blocks 576 | trim 0.02/1 stretch 0.02/312 omit 0.00/75 unload 0.00/160 looks 0.00/47 coins 0.00/67 hoist 0.00/30 guards 0.00/3 forgo 0.00/28 invest 0.00/76 later 0.00/11 kitch"
+  "06:05:55 all70      269.302 -> 269.230 h 485 blocks 199 | stretch 0.07/161 hoist 0.00/65 forgo 0.00/22 unload 0.00/109 guards 0.00/10 later 0.00/14 omit 0.00/75 invest 0.00/200 kitchen 0.00/5 trim 0.00/4 looks 0.00/75 co",
+  "06:06:24 all80      551.883 -> 551.724 h 662 blocks 784 | stretch 0.16/497 trim 0.00/10 forgo 0.00/43 coins 0.00/0 omit 0.00/76 invest 0.00/77 unload 0.00/106 kitchen 0.00/8",
+  "06:06:26 slay20     2.185 -> 2.185 h 25 blocks 323"
  ]
 }
