@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:40",
+ "time": "2026-12-24T06:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.6,
+ "load": 4.6,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "06:31:57 all99      1641.53 -> 1641.30 h, 379 s | 411.03 to 1173.69 h: 1641.53 -> 1641.53 h, free 651.92, program 627.78, 0 of 7 exchanges",
   "06:32:56 str99      193.87 -> 193.87 h, 58 s | 8.12 to 68.12 h: 193.87 -> 193.87 h, free 4.86, program 4.77, 1 of 8 exchanges",
   "06:35:56 all90      924.08 -> 923.62 h, 180 s | exchange of 0.5 h: program 237.58 -> 237.41 h; plan 955.10 h, 31.02 h; 19 s FAIL 1 TypeError: U[k] is not iterable",
   "06:38:09 all99      1641.30 -> 1641.28 h, 132 s | 151.67 to 496.91 h: 1641.30 -> 1641.30 h, free 331.69, program 331.07, 0 of 0 exchanges",
   "06:38:23 wc99m      283.05 -> 283.05 h, 14 s | 146.88 to 206.88 h: 283.05 -> 283.05 h, free 89.08, program 89.08, 0 of 0 exchanges",
-  "06:39:52 all99      1641.28 -> 1641.28 h, 89 s | 69.86 to 310.96 h: 1641.28 -> 1641.28 h, free 232.52, program 231.91, 0 of 0 exchanges"
+  "06:39:52 all99      1641.28 -> 1641.28 h, 89 s | 69.86 to 310.96 h: 1641.28 -> 1641.28 h, free 232.52, program 231.91, 0 of 0 exchanges",
+  "06:45:28 all90      923.61 -> 923.56 h, 335 s | 244.12 to 847.89 h: 923.61 -> 923.61 h, free 381.92, program 380.93, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:39:23 def20      0.983 -> 0.983 h 11 blocks 2331 near 1.0",
-  "06:39:48 def30      2.412 -> 2.412 h 18 blocks 570",
-  "06:40:11 str90      99.956 -> 99.881 h 151 blocks 143 fletch20@0.0 100.0 | stretch 0.07/36 later 0.00/0 coins 0.00/0 hoist 0.00/24 looks 0.00/5 forgo 0.00/4 invest 0.00/31 kitchen 0.00/3 omit 0.00/15 trim 0.00/0 unload 0"
+  "06:42:00 def60      18.287 -> 18.280 h 67 blocks 223",
+  "06:42:42 def70      33.746 -> 33.744 h 107 blocks 103 str70@0.0 33.7",
+  "06:45:19 def80      63.595 -> 63.583 h 129 blocks 107 near 78.1 | stretch 0.01/55 guards 0.00/0 coins 0.00/0 omit 0.00/15 hoist 0.00/4 kitchen 0.00/0 forgo 0.00/5 invest 0.00/16 unload 0.00/22 looks 0.00/19 later 0.00/0 "
  ]
 }
