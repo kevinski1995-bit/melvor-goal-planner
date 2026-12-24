@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:25",
+ "time": "2026-12-24T08:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4,
+ "load": 5.5,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "08:06:51 all99      1630.32 -> 1630.32 h, 281 s | 437.99 to 664.53 h: 1630.32 -> 1630.32 h, free 195.15, program 194.06, 0 of 7 exchanges",
-  "08:10:06 item_Poison_Virulence_Ring 1366.24 -> 1366.24 h, 194 s | 0.00 to 326.85 h: 1366.24 -> 1366.24 h, free 190.51, program 186.02, 0 of 7 exchanges",
   "08:13:45 all90      921.79 -> 921.79 h, 218 s | 144.00 to 352.49 h: 921.79 -> 921.79 h, free 185.33, program 183.02, 0 of 7 exchanges",
   "08:16:33 all99      1630.32 -> 1630.15 h, 168 s | 655.16 to 867.34 h: 1630.32 -> 1630.32 h, free 193.72, program 193.46, 0 of 0 exchanges",
   "08:21:26 item_Spiked_Shell_Gloves 1469.48 -> 1469.45 h, 293 s | 283.15 to 945.09 h: 1469.48 -> 1469.48 h, free 172.37, program 155.70, 0 of 7 exchanges",
-  "08:23:08 all99      1629.53 -> 1629.53 h, 102 s | 0.00 to 275.74 h: 1629.53 -> 1629.53 h, free 296.32, program 298.05, 0 of 0 exchanges"
+  "08:23:08 all99      1629.53 -> 1629.53 h, 102 s | 0.00 to 275.74 h: 1629.53 -> 1629.53 h, free 296.32, program 298.05, 0 of 0 exchanges",
+  "08:26:26 all90      921.78 -> 921.78 h, 197 s | 370.82 to 660.67 h: 921.78 -> 921.78 h, free 191.90, program 191.34, 0 of 0 exchanges",
+  "08:26:54 magic99    310.83 -> 310.83 h, 28 s | 31.02 to 201.47 h: 310.83 -> 310.83 h, free 277.49, program 277.49, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:20:47 wc70       21.059 -> 21.059 h 37 blocks 1491 near 22.3",
-  "08:23:19 wc90       78.891 -> 78.891 h 51 blocks 788 | coins 0.00/0 anneal 0.00/15 trim 0.00/0 guards 0.00/2 later 0.00/3 looks 0.00/0 omit 0.00/2 invest 0.00/106 unload 0.00/0 kitchen 0.00/0 forgo 0.00/0 hoist 0.00/5",
-  "08:24:04 all99m_over 5972.022 -> 5966.705 h 3079 blocks 10 | rotate 4.00/75 stretch 0.97/76 ladder 0.26/75 spread 0.07/79 forgo 0.01/76 rungs 0.00/76 invest 0.00/97 kitchen 0.00/92 hoist 0.00/81 guards 0.00/85"
+  "08:26:22 all20      12.183 -> 12.093 h 167 blocks 793",
+  "08:27:09 all30      22.869 -> 22.862 h 173 blocks 308",
+  "08:29:39 all40      46.816 -> 46.816 h 198 blocks 457"
  ]
 }
