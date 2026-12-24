@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:45",
+ "time": "2026-12-24T03:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.9,
+ "load": 4.8,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "03:17:39 all99m_over 6061.06 -> 6057.97 h, 514 s | 3246.97 to 4468.06 h: 6061.02 -> 6061.02 h, free 1192.28, program 1155.94, 0 of 5 exchanges",
-  "03:18:30 cook99m_over 713.38 -> 713.38 h, 50 s | 501.67 to 643.24 h: 713.38 -> 713.38 h, free 134.92, program 134.91, 0 of 0 exchanges",
   "03:25:55 all90      938.95 -> 938.75 h, 445 s | 187.25 to 614.25 h: 938.95 -> 938.95 h, free 304.10, program 302.72, 0 of 4 exchanges",
   "03:32:18 all99      1657.50 -> 1657.50 h, 382 s | 0.00 to 667.76 h: 1657.50 -> 1657.50 h, free 603.04, program 598.71, 0 of 7 exchanges",
   "03:35:35 dung_Into_the_Mist 867.39 -> 867.32 h, 196 s | 192.73 to 396.04 h: 867.39 -> 867.32 h, free 158.60, program 157.95, 1 of 14 exchanges",
-  "03:42:07 all60      141.97 -> 141.97 h, 94 s | 20.45 to 80.45 h: 141.97 -> 141.97 h, free 50.67, program 50.30, 0 of 7 exchanges"
+  "03:42:07 all60      141.97 -> 141.97 h, 94 s | 20.45 to 80.45 h: 141.97 -> 141.97 h, free 50.67, program 50.30, 0 of 7 exchanges",
+  "03:47:05 all99m_over 6041.11 -> 6039.80 h, 297 s | 4028.70 to 4821.96 h: 6041.11 -> 6041.11 h, free 768.33, program 739.39, 0 of 7 exchanges",
+  "03:48:05 summ99m_over 1596.27 -> 1596.27 h, 59 s | 897.51 to 1313.10 h: 1596.27 -> 1596.27 h, free 660.51, program 604.43, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:43:39 wc60       11.344 -> 11.344 h 17 blocks 4071 craft10@0.1 11.3",
   "03:44:17 wc70       21.059 -> 21.059 h 38 blocks 1716 near 22.3",
-  "03:44:46 wc80       39.630 -> 39.630 h 50 blocks 508"
+  "03:44:46 wc80       39.630 -> 39.630 h 50 blocks 508",
+  "03:47:24 wc90       78.895 -> 78.894 h 52 blocks 3007 all70@1.0 78.9 | guards 0.00/1 unload 0.00/0 coins 0.00/0 hoist 0.00/4 anneal 0.00/75 trim 0.00/0 invest 0.00/53 forgo 0.00/0 kitchen 0.00/0 later 0.00/0 looks 0.00/0"
  ]
 }
