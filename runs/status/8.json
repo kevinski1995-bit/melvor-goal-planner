@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:40",
+ "time": "2026-12-24T05:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 3.7,
+ "load": 5.3,
+ "free": 5,
  "lp": true,
  "trade": [
-  "05:26:22 all99      1643.98 -> 1643.90 h, 76 s | 0.00 to 417.42 h: 1643.98 -> 1643.98 h, free 403.81, program 403.79, 0 of 0 exchanges",
-  "05:29:24 all90      925.09 -> 925.05 h, 182 s | 0.00 to 253.60 h: 925.05 -> 925.05 h, free 227.76, program 225.51, 0 of 7 exchanges",
-  "05:29:50 fire99m    824.79 -> 824.79 h, 26 s | 306.00 to 472.74 h: 824.79 -> 824.79 h, free 205.11, program 205.29, 0 of 0 exchanges",
   "05:31:38 all80      552.11 -> 552.11 h, 107 s | 109.75 to 192.61 h: 552.11 -> 552.11 h, free 79.40, program 78.86, 0 of 7 exchanges",
   "05:35:03 all99      1643.90 -> 1643.90 h, 204 s | 545.05 to 776.30 h: 1643.90 -> 1643.90 h, free 202.93, program 202.82, 0 of 0 exchanges",
-  "05:35:27 herb99m_over 1108.49 -> 1108.49 h, 24 s | 190.03 to 522.85 h: 1108.49 -> 1108.49 h, free 918.10, program 868.81, 0 of 7 exchanges"
+  "05:35:27 herb99m_over 1108.49 -> 1108.49 h, 24 s | 190.03 to 522.85 h: 1108.49 -> 1108.49 h, free 918.10, program 868.81, 0 of 7 exchanges",
+  "05:42:07 all90      925.05 -> 925.03 h, 399 s | 7.64 to 600.62 h: 925.05 -> 925.05 h, free 498.53, program 495.87, 0 of 7 exchanges",
+  "05:44:02 all99      1643.84 -> 1643.84 h, 115 s | 153.53 to 581.37 h: 1643.84 -> 1643.84 h, free 380.54, program 380.24, 0 of 0 exchanges",
+  "05:45:06 item_Deadeye_Amulet 586.54 -> 586.54 h, 64 s | 3.58 to 182.90 h: 586.54 -> 586.54 h, free 8.78, program 8.69, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:35:20 item_Shield_Of_Melee_Power 1995.025 -> 1975.267 h 663 blocks 43 item_Shield_Of_Magic_Power 1980.4 | later 3.80/15 stretch 0.48/24 guards 0.42/12 trim 0.26/9 unload 0.22/22 coins 0.00/5 omit 0.00/15 hoist 0.00/17",
-  "05:35:41 item_Ring_Of_Power 1995.025 -> 1982.058 h 650 blocks 0 | coins 7.73/8 kitchen 2.64/23 trim 1.42/21 later 1.17/16 invest 0.00/21 hoist 0.00/19 omit 0.00/15 unload 0.00/19",
-  "05:39:01 item_Slayer_Upgrade_Kit_Master 1468.263 -> 1468.263 h 596 blocks 30 | looks 0.00/16 coins 0.00/19 trim 0.00/20 guards 0.00/18 forgo 0.00/16 kitchen 0.00/7 hoist 0.00/15 unload 0.00/12 omit 0.00/16"
+  "05:39:01 item_Slayer_Upgrade_Kit_Master 1468.263 -> 1468.263 h 596 blocks 30 | looks 0.00/16 coins 0.00/19 trim 0.00/20 guards 0.00/18 forgo 0.00/16 kitchen 0.00/7 hoist 0.00/15 unload 0.00/12 omit 0.00/16",
+  "05:42:55 item_Cursed_Hands 1398.543 -> 1252.091 h 603 blocks 13 behind item_Desecrated_Bones 1285.9 | trim 20.46/17 stretch 13.33/26 kitchen 0.02/4 invest 0.00/24 omit 0.00/17 guards 0.00/3 forgo 0.00/15 coins 0.00/4 loo",
+  "05:43:19 all99      1643.902 -> 1643.842 h 1227 blocks 99 | later 0.06/163 stretch 0.00/81 guards 0.00/77 looks 0.00/78 unload 0.00/55 coins 0.00/3 forgo 0.00/39 kitchen 0.00/75 invest 0.00/77 omit 0.00/75 trim 0.00/11 h"
  ]
 }
