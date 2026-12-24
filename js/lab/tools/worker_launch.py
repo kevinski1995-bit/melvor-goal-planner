@@ -12,10 +12,12 @@ r("if (old && !torn) { post('first'); await pause() }\n","""if (old && !torn) { 
     if (brisk && (!old || torn)) { P.until = Date.now() + 40000; try { take(m.mate > 1 && scratch(10) || P.launch(6, 400, (m.mate ? like.slice().reverse() : like).map(from), p => { take(p); if (sent === Infinity) { rough = true; post('first'); rough = false } else if (best.T < 0.97 * sent) post('better') })) } finally { P.until = 0 } if (best) { post(sent === Infinity ? 'first' : 'better'); await pause(); if (me !== run) return } }
     if (brisk && best && (old && !torn || m.mate > 1)) P.offer(like.map(from)); brisk = brisk && !!best && best.T < 1.5e6
     /* a long plan: the shipped one is made to fit again and again for a while, with other limits of the loot rule and other picks, the best one counts (refit). The first one is there after some seconds (all99 about twenty). As good as what adopt makes of it in minutes, or better (all99 1'605 instead of 1'651 h, with the masteries 6'340 instead of 6'485 h) */
-    const more = { early: [6, (p, s) => P.early(p, s)], ...(m.goals.length === 1 && m.goals[0].t !== 'all' ? { afresh: [8, (p, s) => P.afresh(p, s), m.mate > 1 ? 1 : 3], strive: [6, (p, s) => P.strive(p, s)] } : {}) }; if (!brisk && !old && !early && !best && like[0] && like[0].length > 80) {
+    let tuned = false; const more = { early: [6, (p, s) => P.early(p, s)], ...(m.goals.length === 1 && m.goals[0].t !== 'all' ? { afresh: [8, (p, s) => P.afresh(p, s), m.mate > 1 ? 1 : 3], strive: [6, (p, s) => P.strive(p, s)] } : {}) }; if (!brisk && !old && !early && !best && like[0] && like[0].length > 80) {
       const far = long = like[0].length > 300; if (far) P = make(1); P.until = Date.now() + (far ? 300000 : 120000); try { take(P.refit(from(like[0]), far ? Math.max(20, Math.min(0.4 * m.budget, like[0].length / (like[0].length > 700 ? 15 : 25))) : 5, p => { best = p; rough = true; post(sent === Infinity ? 'first' : 'better'); rough = false })) } finally { P.until = 0 }
-      if (best) { limit = P.loot; if (sent === Infinity) { rough = true; post('first'); rough = false } await pause(); if (me !== run) return } else long = false
+      if (best) { limit = P.loot; tuned = !torn; if (sent === Infinity) { rough = true; post('first'); rough = false } await pause(); if (me !== run) return } else long = false
     } if (!brisk && best && (best.genes.length > 300 || best.T >= 1.5e6) && !torn) long = true      // from here on a long plan gets its time in pieces, each kind of work as much as it gains (grind)
+    if (!brisk && best && !torn && best.genes.length <= 300 && best.T < 1.5e6) { long = false; brisk = true; P.offer(like.map(from)) }      // a shipped plan of many steps that came out short for this game
+    if (best && !torn && m.goals.length === 1 && seedGenes(m.goals)[0]) tuned = true      // there is a shipped plan for this very goal, and a plan was made of it
     const key = JSON.stringify(m.goals); if (long && milled && milled.key === key) { P.mill = milled.mill; if (milled.done) P.fresher = { out: true } }      // (a plan of its own from the start: once for each goal)
 """)
 r("if (!old && !early) { const l = seedGenes(m.goals)[0]; if (l && l.length > 80) {","if (!old && !early && !brisk && !long) { const l = seedGenes(m.goals)[0]; if (l && l.length > 80) {")
@@ -36,7 +38,7 @@ r("if (ok) { take(p); take(neat(P, p)) } } limit = P.loot }\n","if (ok) { take(p
 r("if (brisk) { best = P.strive(best, Math.min(4,","if (brisk) { if (el() > 0.4 * m.budget) ease(); best = P.strive(best, Math.min(4,")
 # joining equal steps: only a moment for a draft
 r("if (stage === 'better' && best.T > sent * 0.9995 && rough === marked) return;","const led = P.led; if (stage === 'better' && best.T > sent * 0.9995 && rough === marked && !led) return; P.led = false;")      # another beginning is shown at once, however little the whole plan gets shorter by it
-r("const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = P.glue(chk);","const chk = P.plan(P.secure(best)), slims = P.slims; if (long) P.slims = false; const plays = P.repair(chk, Infinity, 0, 60); P.slims = slims; if (!plays) return; best = P.glue(chk, !(brisk || long) || stage === 'done' ? 2 : stage === 'first' ? 0.3 : 0.8);")
+r("const chk = P.plan(best.genes); if (!P.repair(chk, Infinity, 0, 60)) return; best = P.glue(chk);","const chk = P.plan(P.secure(best)), slims = P.slims; if (long) P.slims = false; const plays = P.repair(chk, Infinity, 0, 60); P.slims = slims; if (!plays) return; best = long ? stage === 'done' && P.knit ? P.knit(chk, 3) : chk : P.glue(chk, !brisk || stage === 'done' ? 2 : stage === 'first' ? 0.3 : 0.8);")
 r("  glue(p, secs = 2) {\n","  glue(p, secs = 2) { const due = this.due; this.due = Math.min(due || Infinity, Date.now() + 1000 * secs); try { return this.glue_(p, secs) } finally { this.due = due } }\n  glue_(p, secs) {\n")
 # a quiet plan (quiet: true, a short budget): nothing is told. For the time after loading in which there is no goal yet: the first goal then finds the program warm, otherwise its first ten seconds bring half of what they could
 r("async function plan(m) {\n","let milled = null      // what the search learned about a long plan (grind), for the next time the same goals are asked for\nasync function plan(m) {\n  const send = x => { if (!m.quiet) self.postMessage(x) }\n")
@@ -67,5 +69,39 @@ r("if (old && !torn) { long = best.genes.length > 300; post('first'); await paus
 
 # a running plan: right behind the first answer what it gathers without need is cut
 r("if (late) { take(fit(m.genes, m.was, 2)); await pause() } }","if (late) { take(fit(m.genes, m.was, 2)); await pause() } if (long) { best = P.excess(best, 4); await pause() } }")
+
+# the same action with the same gear right after the step before it is one step on the screen and in the game. The planner keeps two where something changes in between that only it knows of (the mastery pool pays in the middle, the gear is looked at again)
+r("function show(P, pl) {\n","""const OPEN = new Set(['g0', 'g1', 't', 'dt', 'sells', 'n', 'xp', 'xp1', 'needs', 'mats', 'price', 'cond', 'luck', 'spend', 'pool', 'late']), plain = b => JSON.stringify(b, (k, v) => OPEN.has(k) ? undefined : v)      // what may differ
+/* is step b only the rest of step x, the one before it? Then x goes on until the end of b, and b is dropped. Not where x asks for a number of items or marks that b does not ask for too, and not where b sells something first */
+function alike(x, b) {
+  const c = x && x.cond, d = b.cond; if (!c || x.k !== 'do' || x.act !== b.act || !d || b.sells.length || plain(x) !== plain(b)) return false
+  const luck = z => z.t === 'item' || z.t === 'marks', same = c.t === d.t && c.item === d.item && c.mark === d.mark && c.skill === d.skill && c.action === d.action
+  if (c.t === 'pool' || d.t === 'pool' || c.t === 'fill' || luck(c) && !(same && d.qty >= c.qty) || (c.t === 'gp') !== (d.t === 'gp') || luck(d) && !luck(c) && c.t !== 'time' && b.dt < 0.1 * x.dt) return false      // (a level before a number of items: with good luck the items are there too early)
+  const sum = (l, m) => { const o = new Map(l); for (const [i, q] of m) o.set(i, (o.get(i) || 0) + q); return [...o] }
+  Object.assign(x, { g1: b.g1, dt: x.dt + b.dt, n: x.n + b.n, xp: x.xp + b.xp, xp1: b.xp1, needs: sum(x.needs, b.needs), mats: sum(x.mats, b.mats), price: Math.max(x.price, b.price), cond: d }); if (b.pool) x.pool = true
+  for (const k of ['luck', 'late']) if (b[k] && b[k].length) x[k] = [...new Set([...(x[k] || []), ...b[k]])]; if (b.spend && b.spend.length) x.spend = [...new Map([...(x.spend || []), ...b.spend])]; return true
+}
+function show(P, pl) {
+""")
+r("b.each = a.inp.map(z => [I(z[0]), Math.ceil(z[1] - 1e-9)]); out.push(b)\n","b.each = a.inp.map(z => [I(z[0]), Math.ceil(z[1] - 1e-9)]); if (!alike(out[out.length - 1], b)) out.push(b)\n")
+
+# a goal with a shipped plan of its own, which was made to fit (refit): the ways that are there for goals without one took up to three minutes, and the search that knows better (strive, grind) got no time at all
+r("if (F && seeds[F[0]] && (!best ||","if (F && !tuned && seeds[F[0]] && (!best ||")
+r("    if (!old && (!best || best.T > 360000)) {","    if (!old && !tuned && (!best || best.T > 360000)) {")
+r("best.T > 36000 && best.genes.length < 500 && !(m.goals.length > 1) && fought(best) > 0.2 * best.T) {","best.T > 36000 && !tuned && best.genes.length < 500 && !(m.goals.length > 1) && fought(best) > 0.2 * best.T) {")
+r("best.T > 36000 && best.genes.length < 500) {","best.T > 36000 && !tuned && best.genes.length < 500) {")
+
+# a step by time (a third of the hours of a long plan) was done anew from its beginning whenever the rest of the plan was worked out in the middle of it: every ten minutes, and after every start of the page. It never came to its end. In the plan that goes to the game such steps of the next two days go on until what will be there at their end
+r("function short(pl, g, k) { const dt = pl.snap[k + 1][0] - pl.snap[k][0]; return g.k === 'do' && g.u[0] === 'sec' && g.u[1] > dt * 1.1 + 5 ? { ...g, u: ['sec', dt * 1.1 + 5] } : g }\n","""function short(pl, g, k) { const dt = pl.snap[k + 1][0] - pl.snap[k][0]; return g.k === 'do' && g.u[0] === 'sec' && g.u[2] > dt * 1.1 + 5 ? { ...g, u: ['sec', g.u[1], dt * 1.1 + 5, ...g.u.slice(3)] } : g }
+/* a step by time in the next two days, as one that goes on until there is what will be there at its end. The game asks for the rest of the plan again and again while a step is running, and a step by time would begin anew every time */
+function fixed(P, pl) {
+  const genes = pl.genes.map((g, k) => {
+    if (g.k !== 'do' || g.u[0] !== 'sec' || g.pin || pl.snap[k][0] > 172800 || !(pl.snap[k + 1][0] - pl.snap[k][0] > 1)) return g; const a = pl.snap[k][1], b = pl.snap[k + 1][1], [, own, , kind, what] = g.u
+    if (own === 1) { const x = P.funds(b); return x > P.funds(a) + 1 ? { ...g, u: ['gp', 0, x + 1e-3] } : g }
+    const t = kind || 'xp', w = kind ? what : P.act(g.a).skill, l = { xp: 'xp', mxp: 'mxp', have: 'items', marks: 'marks' }[t]; return l && b[l][w] > a[l][w] + 1e-3 ? { ...g, u: [t, w, b[l][w] * (1 + 1e-9) + 1e-6] } : g
+  }); return { ...pl, genes }
+}
+""")
+r("const won = best; sent = won.T;","const won = fixed(P, best); sent = won.T;")
 
 open(p,'w').write(s); print('ok')
