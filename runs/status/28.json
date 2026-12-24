@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:38",
+ "time": "2026-12-24T03:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.2,
+ "load": 5.9,
+ "free": 7.6,
  "lp": true,
  "trade": [
-  "03:15:00 all90      940.05 -> 938.95 h, 282 s | 489.56 to 787.17 h: 940.05 -> 940.05 h, free 148.03, program 147.04, 0 of 7 exchanges",
-  "03:21:03 all99      1660.58 -> 1660.58 h, 363 s | 8.99 to 526.64 h: 1660.58 -> 1660.58 h, free 461.40, program 457.50, 0 of 7 exchanges",
-  "03:22:44 dung_Earth_God_Dungeon 214.76 -> 214.76 h, 100 s | 17.16 to 77.16 h: 214.76 -> 214.76 h, free 53.38, program 52.01, 0 of 7 exchanges",
   "03:28:45 all99      1660.58 -> 1657.50 h, 360 s | 344.53 to 872.52 h: 1660.58 -> 1660.58 h, free 481.11, program 473.16, 0 of 7 exchanges",
   "03:37:24 all99m_over 6046.49 -> 6042.90 h, 518 s | 2394.08 to 5778.52 h: 6046.44 -> 6046.44 h, free 2925.62, program 2741.51, 0 of 0 exchanges",
-  "03:37:52 fire99m_over 788.98 -> 788.98 h, 27 s | 18.73 to 215.81 h: 788.98 -> 788.98 h, free 234.83, program 234.64, 0 of 0 exchanges"
+  "03:37:52 fire99m_over 788.98 -> 788.98 h, 27 s | 18.73 to 215.81 h: 788.98 -> 788.98 h, free 234.83, program 234.64, 0 of 0 exchanges",
+  "03:41:34 all90      938.33 -> 938.33 h, 176 s | 0.00 to 232.57 h: 938.33 -> 938.33 h, free 214.57, program 212.65, 0 of 7 exchanges",
+  "03:42:41 rune99m    731.70 -> 731.70 h, 66 s | 0.00 to 492.97 h: 731.70 -> 731.70 h, free 496.89, program 493.89, 0 of 7 exchanges",
+  "03:43:10 all80      553.68 -> 553.68 h, 28 s | 52.19 to 186.20 h: 553.68 -> 553.68 h, free 128.66, program 128.53, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:36:44 astro60    6.080 -> 6.080 h 6 blocks 18186",
-  "03:37:25 astro70    13.374 -> 13.374 h 7 blocks 8844 astro80 13.4",
-  "03:37:50 astro80    30.429 -> 30.429 h 8 blocks 8119"
+  "03:41:57 craft80    28.277 -> 28.277 h 37 blocks 285",
+  "03:42:40 craft90    55.063 -> 55.042 h 48 blocks 912 item_Tormented_Ring@0.6 55.0",
+  "03:43:03 rune10     0.167 -> 0.167 h 4 blocks 20667"
  ]
 }
