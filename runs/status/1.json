@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:56",
+ "time": "2026-12-24T07:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.3,
+ "load": 5.3,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "06:34:49 all99      1641.51 -> 1641.30 h, 469 s | 208.07 to 1056.59 h: 1641.51 -> 1641.51 h, free 765.29, program 756.33, 0 of 4 exchanges",
-  "06:36:31 dung_Earth_God_Dungeon 204.89 -> 204.89 h, 101 s | 37.92 to 97.92 h: 204.89 -> 204.89 h, free 36.89, program 36.10, 0 of 7 exchanges",
-  "06:38:29 all90      924.20 -> 924.20 h, 118 s | program 180.70 h 167281 columns FAIL 1 TypeError: U[k] is not iterable",
   "06:46:28 all99      1641.30 -> 1641.17 h, 478 s | 370.97 to 797.61 h: 1641.30 -> 1641.30 h, free 390.75, program 381.46, 0 of 7 exchanges",
   "06:47:11 fire99m_over 785.08 -> 785.08 h, 42 s | 196.82 to 347.83 h: 785.08 -> 785.08 h, free 166.07, program 165.49, 0 of 7 exchanges",
-  "06:50:08 all99      1641.13 -> 1641.12 h, 177 s | 356.35 to 561.63 h: 1641.13 -> 1641.13 h, free 178.39, program 178.16, 0 of 0 exchanges"
+  "06:50:08 all99      1641.13 -> 1641.12 h, 177 s | 356.35 to 561.63 h: 1641.13 -> 1641.13 h, free 178.39, program 178.16, 0 of 0 exchanges",
+  "06:57:14 all90      924.20 -> 923.52 h, 425 s | 51.11 to 467.40 h: 924.20 -> 924.20 h, free 360.12, program 355.89, 0 of 7 exchanges",
+  "06:57:48 hp80       106.67 -> 106.67 h, 33 s | 0.00 to 60.00 h: 106.67 -> 106.67 h, free 10.04, program 350.42, 0 of 0 exchanges",
+  "06:59:58 all80      551.71 -> 551.71 h, 130 s | 114.32 to 257.61 h: 551.71 -> 551.71 h, free 123.78, program 123.24, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:55:16 all99      1641.305 -> 1640.393 h 1186 blocks 41 | later 0.81/303 forgo 0.05/70 trim 0.04/21 stretch 0.01/87 kitchen 0.00/49 looks 0.00/77 hoist 0.00/77 invest 0.00/97 unload 0.00/32",
-  "06:55:57 wc60       11.344 -> 11.344 h 17 blocks 3243 craft10@0.1 11.3",
-  "06:56:29 wc70       21.059 -> 21.059 h 38 blocks 1068"
+  "06:57:11 wc80       39.630 -> 39.630 h 50 blocks 1781 near 40.1",
+  "06:59:44 wc90       78.891 -> 78.891 h 51 blocks 1339 | omit 0.00/5 coins 0.00/0 anneal 0.00/34 unload 0.00/0 guards 0.00/5 invest 0.00/78 later 0.00/6 looks 0.00/0 hoist 0.00/6 trim 0.00/0 forgo 0.00/1 kitchen 0.00/0",
+  "07:01:39 all50      69.615 -> 69.615 h 305 blocks 324 | invest 0.00/178 kitchen 0.00/6 forgo 0.00/4 looks 0.00/81 unload 0.00/107 trim 0.00/2 guards 0.00/12 omit 0.00/254 stretch 0.00/152 coins 0.00/3 hoist 0.00/9 later "
  ]
 }
