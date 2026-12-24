@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:36",
+ "time": "2026-12-24T10:41",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 5.3,
+ "load": 4.7,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "10:14:05 all99      1622.62 -> 1622.62 h, 157 s | 221.86 to 587.62 h: 1622.62 -> 1622.62 h, free 320.61, program 320.37, 0 of 0 exchanges",
-  "10:18:01 all90      919.96 -> 919.92 h, 235 s | 790.17 to 919.49 h: 919.96 -> 919.96 h, free 45.08, program 45.08, 0 of 0 exchanges",
-  "10:21:30 item_Poison_Virulence_Gloves 1391.40 -> 1391.40 h, 208 s | 160.78 to 475.87 h: 1391.40 -> 1391.40 h, free 209.74, program 208.17, 0 of 7 exchanges",
   "10:23:37 all80      551.46 -> 551.46 h, 127 s | 117.63 to 200.37 h: 551.46 -> 551.46 h, free 79.62, program 79.08, 0 of 7 exchanges",
   "10:27:28 all99      1622.37 -> 1621.59 h, 230 s | 70.69 to 275.14 h: 1622.37 -> 1622.37 h, free 226.15, program 224.66, 0 of 7 exchanges",
-  "10:32:01 item_Slayer_Wizard_Robes_Master 1270.23 -> 1270.23 h, 273 s | 104.78 to 493.40 h: 1270.23 -> 1270.23 h, free 237.78, program 235.71, 0 of 7 exchanges"
+  "10:32:01 item_Slayer_Wizard_Robes_Master 1270.23 -> 1270.23 h, 273 s | 104.78 to 493.40 h: 1270.23 -> 1270.23 h, free 237.78, program 235.71, 0 of 7 exchanges",
+  "10:38:15 all90      919.81 -> 919.79 h, 373 s | 139.09 to 553.13 h: 919.81 -> 919.81 h, free 362.46, program 362.85, 0 of 0 exchanges",
+  "10:39:33 all99      1620.22 -> 1620.22 h, 77 s | 0.00 to 438.73 h: 1620.22 -> 1620.22 h, free 399.89, program 400.09, 0 of 0 exchanges",
+  "10:39:55 magic99    307.68 -> 307.68 h, 21 s | 3.80 to 63.80 h: 307.68 -> 307.68 h, free 73.51, program 73.48, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:32:39 item_Poison_Virulence_Gloves 1391.395 -> 1390.174 h 611 blocks 24 | trim 1.16/11 stretch 0.06/18 kitchen 0.00/11 hoist 0.00/38 omit 0.00/15 guards 0.00/4 coins 0.00/7 looks 0.00/18 later 0.00/12",
   "10:36:03 item_Gods_Enhancement_3_Augmented 820.855 -> 806.633 h 367 blocks 28 mine50@3.2 814.9 | trim 3.56/5 omit 3.36/18 forgo 1.26/23 stretch 0.05/19 later 0.00/1 invest 0.00/23 looks 0.00/15 guards 0.00/0 coins 0.00/0",
-  "10:36:40 item_Spiked_Shell_Gloves 1521.872 -> 1506.230 h 612 blocks 0 behind item_Poison_Virulence_Gloves 1507.6 | trim 1.34/9 looks 0.00/17 hoist 0.00/38 invest 0.00/16 later 0.00/15 unload 0.00/11 kitchen 0.00/10 forgo"
+  "10:36:40 item_Spiked_Shell_Gloves 1521.872 -> 1506.230 h 612 blocks 0 behind item_Poison_Virulence_Gloves 1507.6 | trim 1.34/9 looks 0.00/17 hoist 0.00/38 invest 0.00/16 later 0.00/15 unload 0.00/11 kitchen 0.00/10 forgo",
+  "10:39:29 item_Gods_Enhancement_Scroll_Augmented 763.841 -> 763.714 h 327 blocks 26 | forgo 0.13/15 omit 0.00/16 guards 0.00/0 hoist 0.00/20 later 0.00/1 kitchen 0.00/0 unload 0.00/16 trim 0.00/0 stretch 0.00/26 coins 0.0"
  ]
 }
