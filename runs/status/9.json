@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:58",
+ "time": "2026-12-24T06:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.7,
- "free": 5.3,
+ "load": 5.8,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "05:46:28 all99      1643.74 -> 1643.74 h, 149 s | 190.00 to 665.45 h: 1643.74 -> 1643.74 h, free 440.16, program 439.92, 0 of 0 exchanges",
   "05:51:47 all90      925.01 -> 925.01 h, 319 s | 262.65 to 492.97 h: 925.01 -> 925.01 h, free 197.79, program 196.60, 0 of 7 exchanges",
   "05:52:09 craft99m   923.42 -> 923.42 h, 21 s | 451.43 to 585.83 h: 923.42 -> 923.42 h, free 462.86, program 419.47, 0 of 7 exchanges",
   "05:54:01 all80      551.88 -> 551.88 h, 111 s | 157.34 to 232.81 h: 551.88 -> 551.88 h, free 72.63, program 72.95, 0 of 0 exchanges",
   "05:55:43 all99      1642.61 -> 1642.61 h, 101 s | 0.00 to 483.97 h: 1642.61 -> 1642.61 h, free 463.56, program 462.88, 0 of 0 exchanges",
-  "05:57:48 dung_StrongholdOfTheGods 753.58 -> 749.96 h, 124 s | 187.12 to 390.48 h: 750.08 -> 749.96 h, free 80.86, program 79.77, 1 of 8 exchanges"
+  "05:57:48 dung_StrongholdOfTheGods 753.58 -> 749.96 h, 124 s | 187.12 to 390.48 h: 750.08 -> 749.96 h, free 80.86, program 79.77, 1 of 8 exchanges",
+  "05:59:43 all90      925.01 -> 925.01 h, 114 s | 57.78 to 323.54 h: 925.01 -> 925.01 h, free 218.24, program 217.62, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:54:22 range50    10.172 -> 10.172 h 54 blocks 114",
-  "05:55:38 range60    17.857 -> 17.857 h 123 blocks 32 range80 18.9",
-  "05:56:58 range70    32.355 -> 32.355 h 134 blocks 64"
+  "06:02:03 mine10     0.132 -> 0.132 h 3 blocks 19722",
+  "06:02:39 mine20     0.412 -> 0.407 h 7 blocks 12914 near 0.4",
+  "06:03:27 range90    123.071 -> 123.071 h 212 blocks 83 range50@1.0 124.0 | omit 0.00/15 unload 0.00/12 forgo 0.00/4 kitchen 0.00/8 guards 0.00/0 invest 0.00/17 coins 0.00/3 later 0.00/0 stretch 0.00/27 looks 0.00/31 hois"
  ]
 }
