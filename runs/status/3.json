@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:26",
+ "time": "2026-12-24T04:31",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.8,
+ "load": 5.5,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "04:11:24 all99      1651.08 -> 1651.08 h, 109 s | 42.52 to 491.15 h: 1651.08 -> 1651.08 h, free 422.09, program 422.05, 0 of 0 exchanges",
-  "04:13:32 dung_Infernal_Stronghold 147.09 -> 147.09 h, 127 s | 6.06 to 66.06 h: 147.09 -> 147.09 h, free 49.27, program 48.57, 0 of 7 exchanges",
   "04:16:34 all90      932.32 -> 931.90 h, 181 s | 294.60 to 540.34 h: 932.32 -> 932.32 h, free 222.88, program 224.38, 0 of 0 exchanges",
   "04:19:24 all99      1649.38 -> 1649.38 h, 169 s | 25.14 to 254.87 h: 1649.38 -> 1649.38 h, free 271.64, program 272.29, 0 of 0 exchanges",
   "04:19:51 fletch90   95.05 -> 95.05 h, 27 s | 5.65 to 65.65 h: 95.05 -> 95.05 h, free 68.70, program 68.59, 0 of 0 exchanges",
-  "04:21:47 all99      1649.38 -> 1648.78 h, 115 s | 163.17 to 390.05 h: 1649.38 -> 1649.38 h, free 220.86, program 220.26, 0 of 0 exchanges"
+  "04:21:47 all99      1649.38 -> 1648.78 h, 115 s | 163.17 to 390.05 h: 1649.38 -> 1649.38 h, free 220.86, program 220.26, 0 of 0 exchanges",
+  "04:29:09 all90      931.34 -> 931.34 h, 441 s | 73.49 to 705.10 h: 931.34 -> 931.34 h, free 436.78, program 429.90, 0 of 3 exchanges",
+  "04:29:41 item_Ancient_Platebody_T_G 200.84 -> 200.84 h, 32 s | 129.55 to 189.55 h: 200.84 -> 200.84 h, free 13.26, program 13.26, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:25:14 astro30    0.758 -> 0.758 h 3 blocks 24294",
-  "04:25:47 agi90      125.097 -> 125.097 h 48 blocks 1206 near 125.5 | invest 0.00/67 later 0.00/1 omit 0.00/9 trim 0.00/0 coins 0.00/0 anneal 0.00/46 forgo 0.00/1 guards 0.00/3 hoist 0.00/8 unload 0.00/0 kitchen 0.00/0 lo",
-  "04:26:12 astro40    1.443 -> 1.443 h 4 blocks 13470"
+  "04:28:11 astro80    30.429 -> 30.429 h 8 blocks 2962 astro90 30.4",
+  "04:30:43 astro90    71.012 -> 71.012 h 9 blocks 6826 | looks 0.00/0 kitchen 0.00/0 anneal 0.00/45 unload 0.00/0 invest 0.00/89 guards 0.00/0 forgo 0.00/0 trim 0.00/0 later 0.00/0 omit 0.00/1 hoist 0.00/1 coins 0.00/0",
+  "04:31:19 summ10     0.972 -> 0.972 h 8 blocks 2773 near 1.0"
  ]
 }
