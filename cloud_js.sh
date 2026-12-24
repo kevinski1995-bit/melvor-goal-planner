@@ -9,6 +9,7 @@ B=$!; trap 'kill $B' EXIT; N=0; CHECK=
 while kill -0 $B; do
   sleep 100 9>&-; node js/sync.js workers 9>&-
   nice timeout 420 node js/merge.js 150 all99m_over,all99m 9>&-; nice timeout 420 node js/merge.js 60 all99,all90,all80,all70,all60,all50,all40,all30,all20 9>&-      # one after the other: each takes up to 3 GB
+  nice timeout 420 node --max-old-space-size=2600 js/ahead.js 20 10 9>&-      # goals that another plan reaches earlier take the beginning of that plan
   git add -f runs/plans runs/bounds; git commit -qm "plans $(date -u +%H:%M)" -- runs/plans runs/bounds && for i in 1 2 3; do git push -q -u origin cloud-runs && break; sleep 5; done
   N=$((N + 1)); if [ $((N % 4)) = 0 ] && { [ -z "$CHECK" ] || ! kill -0 "$CHECK" 2> /dev/null; }; then (nice timeout 900 node js/plan_check.js; cd engine && nice timeout 600 python3 replay.py) 9>&- & CHECK=$!; fi
 done
