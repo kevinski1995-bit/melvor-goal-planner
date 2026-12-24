@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:41",
+ "time": "2026-12-24T09:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 5.8,
+ "load": 5.1,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "09:15:12 all90      921.35 -> 921.35 h, 80 s | 21.83 to 208.49 h: 921.35 -> 921.35 h, free 187.53, program 187.09, 0 of 0 exchanges",
   "09:17:28 all99      1630.29 -> 1630.29 h, 135 s | 197.81 to 588.36 h: 1630.29 -> 1630.29 h, free 362.27, program 361.88, 0 of 0 exchanges",
   "09:24:09 item_Burning_Madness_Gloves 1819.86 -> 1812.51 h, 400 s | program 35.53 h 480773 columns FAIL 1 TypeError: U[k] is not iterable",
   "09:26:18 all99      1629.37 -> 1629.37 h, 128 s | 160.73 to 672.96 h: 1629.37 -> 1629.37 h, free 469.56, program 469.20, 0 of 0 exchanges",
   "09:33:56 all90      921.16 -> 920.85 h, 457 s | 120.60 to 690.99 h: 921.16 -> 921.16 h, free 398.23, program 396.24, 0 of 2 exchanges",
-  "09:39:38 item_Gods_Enhancement_Superior 1277.25 -> 1277.25 h, 341 s | 87.79 to 924.28 h: 1277.25 -> 1277.25 h, free 308.21, program 291.20, 0 of 7 exchanges"
+  "09:39:38 item_Gods_Enhancement_Superior 1277.25 -> 1277.25 h, 341 s | 87.79 to 924.28 h: 1277.25 -> 1277.25 h, free 308.21, program 291.20, 0 of 7 exchanges",
+  "09:42:00 craft99m   898.80 -> 898.80 h, 27 s | 384.05 to 656.64 h: 898.80 -> 898.80 h, free 508.33, program 464.95, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:36:41 wc99m_over 273.370 -> 273.369 h 133 blocks 1495 cook20@0.9 273.5 | stretch 0.00/52 coins 0.00/0 unload 0.00/0 rotate 0.00/0 hoist 0.00/3 kitchen 0.00/0 forgo 0.00/2 ladder 0.00/15 spread 0.00/30 rungs 0.00/0 loo",
-  "09:36:55 item_Ancient_Platebody_T_G 166.076 -> 163.985 h 160 blocks 76 | hoist 1.46/47 invest 0.42/31 stretch 0.21/20 guards 0.00/0 kitchen 0.00/2 trim 0.00/0 omit 0.00/15 unload 0.00/12 looks 0.00/0 forgo 0.00/6 later 0",
-  "09:40:28 item_Ancient_Platelegs_T_G 162.234 -> 161.546 h 154 blocks 79 behind dung_Infernal_Stronghold 168.0 | stretch 0.40/36 trim 0.14/1 forgo 0.11/10 kitchen 0.03/2 looks 0.02/0 coins 0.00/18 hoist 0.00/25 guards 0.00"
+  "09:44:29 item_Dragon_Enhancement_Superior 766.302 -> 763.367 h 317 blocks 0 | looks 1.62/16 stretch 0.63/19 forgo 0.55/25 trim 0.14/5 kitchen 0.00/1 omit 0.00/15 guards 0.00/0 coins 0.00/0 hoist 0.00/26 invest 0.00/16 la",
+  "09:45:11 item_Guardian_Amulet 676.517 -> 676.517 h 565 blocks 11 | kitchen 0.00/15 hoist 0.00/83 unload 0.00/12 guards 0.00/13 looks 0.00/13",
+  "09:45:49 item_Gods_Enhancement_Superior 1277.248 -> 1273.193 h 627 blocks 0 | trim 3.97/15 unload 0.08/14 kitchen 0.00/6 looks 0.00/15 forgo 0.00/15 guards 0.00/6 hoist 0.00/47 later 0.00/16"
  ]
 }
