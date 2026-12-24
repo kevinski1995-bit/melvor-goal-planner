@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:40",
+ "time": "2026-12-24T05:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 3.1,
+ "load": 4.2,
+ "free": 4,
  "lp": true,
  "trade": [
-  "05:19:04 all99      1644.39 -> 1643.89 h, 348 s | 568.72 to 1031.24 h: 1644.39 -> 1644.39 h, free 400.12, program 398.24, 0 of 7 exchanges",
-  "05:19:45 fletch99   178.40 -> 178.40 h, 40 s | 0.00 to 60.00 h: 178.40 -> 178.40 h, free 68.39, program 67.90, 0 of 7 exchanges",
   "05:27:18 all99      1643.89 -> 1643.86 h, 452 s | 0.00 to 1002.35 h: 1643.89 -> 1643.89 h, free 898.53, program 878.86, 0 of 5 exchanges",
   "05:30:51 all90      925.09 -> 925.09 h, 213 s | 290.11 to 433.83 h: 925.09 -> 925.09 h, free 129.17, program 128.21, 0 of 7 exchanges",
   "05:31:48 item_Ancient_Platelegs_T_G 183.39 -> 183.38 h, 56 s | 5.54 to 65.54 h: 183.38 -> 183.38 h, free 6.47, program 6.32, 0 of 7 exchanges",
-  "05:32:56 all80      552.11 -> 552.11 h, 68 s | 312.67 to 407.14 h: 552.11 -> 552.11 h, free 53.73, program 54.47, 0 of 0 exchanges"
+  "05:32:56 all80      552.11 -> 552.11 h, 68 s | 312.67 to 407.14 h: 552.11 -> 552.11 h, free 53.73, program 54.47, 0 of 0 exchanges",
+  "05:40:38 all99      1643.86 -> 1643.84 h, 461 s | 1019.03 to 1389.06 h: 1643.86 -> 1643.86 h, free 164.49, program 162.46, 0 of 7 exchanges",
+  "05:42:57 item_Gods_Enhancement_3_Augmented 872.64 -> 871.92 h, 139 s | 215.82 to 453.24 h: 872.33 -> 871.92 h, free 90.62, program 89.83, 2 of 14 exchanges"
  ],
  "plans": [
-  "05:31:46 att99      200.417 -> 200.319 h 151 blocks 62 wc20@0.3 200.7 | stretch 0.10/31 hoist 0.00/11 later 0.00/0 guards 0.00/0 looks 0.00/11 coins 0.00/0 kitchen 0.00/2 omit 0.00/31 forgo 0.00/8 unload 0.00/11 invest 0",
-  "05:34:23 str99      194.108 -> 193.902 h 188 blocks 148 | stretch 0.19/66 trim 0.01/1 kitchen 0.00/1 forgo 0.00/7 omit 0.00/15 looks 0.00/6 coins 0.00/1 unload 0.00/11 invest 0.00/16 hoist 0.00/13 later 0.00/0 guards 0.0",
-  "05:38:00 def99      215.745 -> 215.170 h 170 blocks 19 behind dung_Air_God_Dungeon 236.6 | unload 0.40/20 looks 0.07/29 trim 0.06/1 invest 0.01/16 hoist 0.01/14 stretch 0.01/17 omit 0.00/30 guards 0.00/0 later 0.00/0 coi"
+  "05:40:46 hp99       387.136 -> 387.127 h 212 blocks 64 astro60@6.1 387.1 | coins 0.00/0 stretch 0.00/19 invest 0.00/29 guards 0.00/0 kitchen 0.00/3 forgo 0.00/6 looks 0.00/8 omit 0.00/30 later 0.00/2 trim 0.00/0 hoist 0.",
+  "05:43:03 all99m     6392.308 -> 6388.764 h 2747 blocks 13 chain 8946.8 -> 8946.8 | rungs 2.04/77 later 1.32/77 stretch 0.15/78 guards 0.11/81 forgo 0.00/60 coins 0.00/77 unload 0.00/74 looks 0.00/79 invest 0.00/81 omit 0",
+  "05:44:10 range99    223.098 -> 222.100 h 195 blocks 144 | stretch 0.98/35 hoist 0.02/16 trim 0.00/4 omit 0.00/15 invest 0.00/16 forgo 0.00/8 kitchen 0.00/1 coins 0.00/3 looks 0.00/23 guards 0.00/0 later 0.00/0 unload 0.0"
  ]
 }
