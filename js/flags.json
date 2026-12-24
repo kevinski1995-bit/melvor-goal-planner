@@ -1,1 +1,1 @@
-{"bounds": 0, "check": {"tag": "pol2", "parts": 240, "machines": [0, 1, 11], "cmds": [["js/lab/ev/run.js", "$p/$n", "F", "1,2", "60"], ["--max-old-space-size=2400", "js/polish.js", "$p/$n", "40"], ["--max-old-space-size=2400", "js/lab/bench.js", "$p/$n", "sm6", "1,2,3", "60"]]}}
+{"bounds":0,"check":{"tag":"bas2","parts":110,"machines":[0,1,11],"cmds":[["--max-old-space-size=2400","js/bases.js","find","$p/$n"],["js/lab/ev/run.js","$p/$n","N","1","150",".","goals_long.json"]]}}
