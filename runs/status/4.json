@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:29",
+ "time": "2026-12-24T09:34",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 5.2,
+ "load": 4.3,
+ "free": 3.6,
  "lp": true,
  "trade": [
-  "09:18:47 hp80       106.66 -> 106.66 h, 55 s | 11.60 to 71.60 h: 106.66 -> 106.66 h, free 2.60, program 2.57, 0 of 7 exchanges",
   "09:20:47 all80      551.48 -> 551.48 h, 119 s | 251.60 to 420.49 h: 551.48 -> 551.48 h, free 99.05, program 101.44, 0 of 0 exchanges",
   "09:21:47 all99      1629.41 -> 1629.41 h, 60 s | 98.23 to 296.72 h: 1629.41 -> 1629.41 h, free 203.79, program 203.72, 0 of 0 exchanges",
   "09:23:44 item_Desecrated_Bones 1360.55 -> 1360.55 h, 116 s | 173.81 to 597.85 h: 1360.55 -> 1360.55 h, free 204.55, program 204.37, 0 of 0 exchanges",
   "09:25:43 all90      921.35 -> 921.34 h, 119 s | 109.14 to 343.30 h: 921.35 -> 921.35 h, free 193.01, program 192.52, 0 of 0 exchanges",
-  "09:27:24 all99      1629.41 -> 1629.41 h, 100 s | 433.70 to 639.12 h: 1629.41 -> 1629.41 h, free 184.05, program 183.92, 0 of 0 exchanges"
+  "09:27:24 all99      1629.41 -> 1629.41 h, 100 s | 433.70 to 639.12 h: 1629.41 -> 1629.41 h, free 184.05, program 183.92, 0 of 0 exchanges",
+  "09:31:12 item_Poison_Virulence_Ring 1394.82 -> 1394.01 h, 227 s | 260.56 to 478.26 h: 1394.01 -> 1394.01 h, free 195.90, program 194.26, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:26:49 fletch30   1.417 -> 1.417 h 16 blocks 9135 near 1.4",
-  "09:27:13 craft20    0.418 -> 0.418 h 7 blocks 5481",
-  "09:27:51 gp100k     1.894 -> 1.894 h 10 blocks 2714 fish70@0.3 1.9"
+  "09:32:59 all90      921.350 -> 920.840 h 905 blocks 160 | stretch 0.51/165 later 0.00/52 hoist 0.00/93 coins 0.00/0 unload 0.00/100 invest 0.00/154 forgo 0.00/50 trim 0.00/6 looks 0.00/75 guards 0.00/18 omit 0.00/75 kitc",
+  "09:33:35 att10      0.255 -> 0.255 h 11 blocks 4913 near 0.3",
+  "09:34:00 att20      0.867 -> 0.867 h 18 blocks 930"
  ]
 }
