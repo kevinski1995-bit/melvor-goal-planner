@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:28",
+ "time": "2026-12-24T06:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.4,
- "free": 5,
+ "load": 4.8,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "06:11:23 all90      924.56 -> 924.56 h, 138 s | 3.58 to 477.79 h: 924.56 -> 924.56 h, free 411.80, program 411.01, 0 of 0 exchanges",
-  "06:11:31 rune99m    718.03 -> 718.03 h, 8 s | 0.00 to 99.21 h: 718.03 -> 718.03 h, free 134.56, program 134.64, 0 of 0 exchanges",
   "06:15:33 all80      551.74 -> 551.74 h, 242 s | 198.67 to 521.31 h: 551.74 -> 551.74 h, free 198.25, program 198.06, 0 of 0 exchanges",
   "06:22:53 all99      1641.98 -> 1641.53 h, 439 s | 0.00 to 991.49 h: 1641.98 -> 1641.98 h, free 875.13, program 863.21, 0 of 7 exchanges",
   "06:22:59 att99      200.31 -> 200.31 h, 6 s | 62.44 to 122.44 h: 200.31 -> 200.31 h, free 0.03, program 0.00, 0 of 0 exchanges",
-  "06:25:20 all90      924.46 -> 924.20 h, 140 s | 300.38 to 587.26 h: 924.46 -> 924.46 h, free 255.90, program 256.05, 0 of 0 exchanges"
+  "06:25:20 all90      924.46 -> 924.20 h, 140 s | 300.38 to 587.26 h: 924.46 -> 924.46 h, free 255.90, program 256.05, 0 of 0 exchanges",
+  "06:31:59 all99      1641.53 -> 1641.30 h, 399 s | 399.81 to 744.69 h: 1641.53 -> 1641.53 h, free 304.73, program 302.53, 0 of 7 exchanges",
+  "06:32:21 hp80       106.67 -> 106.67 h, 21 s | 16.22 to 76.22 h: 106.67 -> 106.67 h, free 2.20, program 2.20, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:22:48 all99m_over 6004.246 -> 6002.006 h 3058 blocks 52 | stretch 5.56/161 ladder 0.35/77 rotate 0.09/77 looks 0.00/80 rungs 0.00/138 hoist 0.00/80 coins 0.00/75 forgo 0.00/48 later 0.00/76",
-  "06:26:02 dung_StrongholdOfTheGods 733.985 -> 707.707 h 371 blocks 0 | looks 13.21/28 forgo 9.34/18 omit 1.50/16 invest 1.03/19 later 0.79/1 trim 0.37/8 unload 0.05/11 coins 0.00/1 stretch 0.00/16 kitchen 0.00/0 guards 0.",
-  "06:26:18 dung_Impending_Darkness 1972.047 -> 1952.991 h 667 blocks 12 item_Shield_Of_Ranged_Power 1972.3 | trim 3.09/15 coins 2.10/5 later 1.20/15 looks 0.88/15 stretch 0.08/17 kitchen 0.08/18 omit 0.00/16 guards 0.00/14"
+  "06:28:58 str99      193.867 -> 193.866 h 189 blocks 175 near 203.6 | unload 0.00/18 coins 0.00/0 omit 0.00/15 invest 0.00/30 kitchen 0.00/1 forgo 0.00/4 guards 0.00/0 looks 0.00/5 stretch 0.00/51 later 0.00/0 trim 0.00/0",
+  "06:29:08 att99      200.308 -> 200.308 h 151 blocks 213 | later 0.00/0 unload 0.00/24 hoist 0.00/11 guards 0.00/0 kitchen 0.00/0 looks 0.00/5 invest 0.00/40 trim 0.00/1 stretch 0.00/20 coins 0.00/0 omit 0.00/30 forgo 0.0",
+  "06:31:47 def99      214.981 -> 214.289 h 181 blocks 89 astro60@2.9 214.4 | looks 0.04/15 unload 0.02/12 forgo 0.01/11 invest 0.01/30 omit 0.00/30 coins 0.00/0 kitchen 0.00/0 guards 0.00/0 stretch 0.00/20 hoist 0.00/13 la"
  ]
 }
