@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:38",
+ "time": "2026-12-24T06:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
+ "load": 4.8,
  "free": 5.8,
  "lp": true,
  "trade": [
-  "06:21:32 all90      924.46 -> 924.46 h, 126 s | 260.25 to 449.98 h: 924.46 -> 924.46 h, free 164.45, program 164.10, 0 of 0 exchanges",
   "06:25:22 all99      1641.53 -> 1641.53 h, 230 s | 713.90 to 1043.18 h: 1641.53 -> 1641.53 h, free 257.77, program 256.66, 0 of 7 exchanges",
   "06:26:48 dung_Water_God_Dungeon 138.76 -> 138.76 h, 85 s | 0.00 to 60.00 h: 138.76 -> 138.76 h, free 54.06, program 50.56, 0 of 7 exchanges",
   "06:31:24 all99      1641.53 -> 1641.30 h, 275 s | 683.76 to 1035.92 h: 1641.53 -> 1641.53 h, free 304.53, program 303.43, 0 of 7 exchanges",
   "06:32:09 all90      924.20 -> 924.20 h, 44 s | 52.15 to 172.80 h: 924.20 -> 924.20 h, free 158.85, program 158.80, 0 of 0 exchanges",
-  "06:37:58 item_Worm_Spike 1232.19 -> 1232.19 h, 349 s | 44.66 to 872.63 h: 1232.19 -> 1232.19 h, free 323.60, program 302.77, 0 of 7 exchanges"
+  "06:37:58 item_Worm_Spike 1232.19 -> 1232.19 h, 349 s | 44.66 to 872.63 h: 1232.19 -> 1232.19 h, free 323.60, program 302.77, 0 of 7 exchanges",
+  "06:41:56 all80      551.71 -> 551.71 h, 238 s | 11.40 to 235.49 h: 551.71 -> 551.71 h, free 208.36, program 207.47, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:36:23 all99m_over 6002.404 -> 5994.637 h 3058 blocks 0 | ladder 5.05/151 invest 4.01/298 spread 1.93/80 unload 0.00/75 later 0.00/77 kitchen 0.00/89 looks 0.00/79",
-  "06:36:43 item_Shield_Of_Magic_Power 1975.264 -> 1973.192 h 645 blocks 0 | trim 1.76/13 looks 0.32/15 omit 0.00/15 coins 0.00/5 invest 0.00/15 hoist 0.00/16 unload 0.00/15 kitchen 0.00/23 forgo 0.00/15 guards 0.00/3",
-  "06:36:50 item_Poison_Virulence_Ring 1443.392 -> 1380.928 h 625 blocks 45 | stretch 48.07/24 trim 13.32/6 guards 0.95/15 kitchen 0.00/16 invest 0.00/16 coins 0.00/15 unload 0.00/17 forgo 0.00/20 later 0.00/4"
+  "06:40:02 item_Shield_Of_Ranged_Power 1972.040 -> 1943.670 h 669 blocks 14 item_Shield_Of_Melee_Power 1968.5 | later 13.78/15 trim 7.86/15 invest 0.00/15 forgo 0.00/28 coins 0.00/3 omit 0.00/18 kitchen 0.00/17 guards 0.00",
+  "06:41:09 item_Ring_Of_Power 1975.267 -> 1945.925 h 744 blocks 19 | later 0.23/10 kitchen 0.00/19 hoist 0.00/18 forgo 0.00/29 invest 0.00/21 omit 0.00/15 stretch 0.00/23",
+  "06:42:53 item_Shield_Of_Melee_Power 1949.121 -> 1947.394 h 663 blocks 0 | trim 0.17/16 kitchen 0.15/17 forgo 0.00/22 hoist 0.00/20 unload 0.00/13 guards 0.00/27 invest 0.00/16 stretch 0.00/10"
  ]
 }
