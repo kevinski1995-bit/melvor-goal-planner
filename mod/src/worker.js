@@ -309,6 +309,10 @@ async function plan(m) {
     } }
     if (!best && !grace && vast) return again()
     if (!best) for (let n = 0; n < 4 && !best && (n < 1 || el() < 15); n++) { send({ type: 'try', id: m.id, n: n + 1 }); await pause(); if (me !== run) return; P.temp = [4, 2, 8, 4][n]; P.until = Date.now() + 10000; const p = P.plan(); if (P.repair(p, Infinity, 0, 600)) take(p); else P.why = p.why; P.temp = 4; P.until = 0 }
+    /* a thing without a plan of its own: one of the shipped plans has it on the way (T.firsts: plan, steps, seconds). Its beginning gets there, and what only served the rest of that plan falls away */
+    const F = !old && m.goals.length === 1 && T.firsts && (m.goals[0].t === 'item' ? T.firsts.items[m.goals[0].item] : m.goals[0].t === 'own' ? T.firsts.own[m.goals[0].key] : null); if (F && seeds[F[0]] && (!best || F[2] < (early ? 1.3 : 4) * best.T && best.T > 7200)) {
+      if (best && !torn && sent === Infinity) post('first'); await pause(); if (me !== run) return; const l = seeds[F[0]].slice(0, F[1]), p = early || l.length < 40 ? fit(l) : adopt(from(l), 15); if (p) { const q = P.forgo(p, 4).p; take(q); if (q.T > 36000) take(P.omit(q, 6).p) }
+    }
     /* the ways that are always there. A shipped plan for a skill that the goal needs far up, or for a dungeon on the way, makes the character strong enough, and the goal follows from there; for a long one half of it is tried next and so on. Several goals are planned one by one and put together: that works whenever each of them can be reached. The search shortens the rest */
     const go = (Q, g, secs, fixes = 2500) => { Q.until = Date.now() + secs * 1000; try { const p = Q.plan(g); if (Q.repair(p, Infinity, 0, fixes)) return p; Q.why = p.why; return null } finally { Q.until = 0 } }, neat = (Q, p) => { const c = Q.plan(Q.clean(p)); return Q.repair(c, Infinity, 0, 50) && c.T <= p.T ? c : p }
     const sure = (Q, goals, secs) => {
@@ -359,7 +363,7 @@ async function plan(m) {
     if (limit === undefined && T.loot > 0 && P.patience) { const l = P.patience(best, []); if (l > P.loot) { P.loot = l; const p = P.plan(best.genes.filter(g => g.k !== 'slots')); P.until = Date.now() + 15000; const ok = P.repair(p, Infinity, 0, 1500); P.until = 0; if (ok) { take(p); take(neat(P, p)) } } limit = P.loot }
     const big = best.genes.length > 80; if (sent === Infinity && (!torn || big)) post('first')
     if (!big && m.budget > 15) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; const secs = Math.min(12, m.budget * 0.2); P.due = Date.now() + 1300 * secs + 500; let f; try { f = P.race(secs, 400) } finally { P.due = 0 } const g = torn && f ? P.anneal(f, Math.min(12, m.budget * 0.25), 0.03) : f; take(g); post(sent === Infinity ? 'first' : 'better') }
-    if (m.budget > 15) { best = P.forgo(P.early(best, Math.min(big ? 20 : 8, m.budget * 0.2)), m.budget * 0.1).p; post('better') }
+    if (m.budget > 15) { best = P.forgo(P.early(best, Math.min(big ? 20 : 8, m.budget * 0.2)), m.budget * 0.1).p; if (best.T > 360000) best = P.omit(best, m.budget * 0.1).p; post('better') }
     for (let c = 3; el() < m.budget && me === run; c = Math.min(8, c + 1)) { send({ type: 'work', id: m.id, elapsed: el(), budget: m.budget }); await pause(); if (me !== run) return; best = P.anneal(best, Math.min(c, Math.max(1, m.budget - el())), 0.015); if (c % 2) best = P.early(best, Math.min(c, Math.max(0.1, m.budget - el())) / 2); post('better') }
     if (me === run) post('done')
     /* after that the search goes on without an end (m.on): a piece of work, then a rest, so that the machine stays free for the game. The next plan that is asked for ends it. Now and then it moves further away, short plans also get new starts. What was tried is remembered (P.remember). Without a better plan for a while it starts again somewhere else: a line of its own gets time to become better than the best plan, then the next one follows, each further away */
