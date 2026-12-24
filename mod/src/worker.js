@@ -321,10 +321,10 @@ async function plan(m) {
       if (!b || b.T > 360000) for (const n of Q.trades.slice(0, 3)) { const l = seeds[SEED[T.skills[n]] + '99']; if (l && Date.now() < end) { const p = go(Q, from(l), 20); if (p) keep(neat(Q, p)) } }
       if (!b || b.T > 7200000) {
         const all = Object.keys(seeds).filter(k => /^dung_|^all99m?$/.test(k) && seeds[k].length > 100 && !need.includes(k)).sort((x, y) => (x === 'all99m') - (y === 'all99m') || seeds[x].length - seeds[y].length), l = need.filter(k => seeds[k]).sort((x, y) => seeds[y].length - seeds[x].length).slice(0, 4).concat(b ? [] : all)
-        for (const k of l) {      // (l changes in here)
-          if (b && Date.now() > end || Date.now() > end + 60000) break; const g = from(seeds[k]), p = go(Q, g.slice(), 45)
+        let n = 0; for (const k of l) {      // (l changes in here). Which of them is good ground differs by a factor of six: a goal that takes long gets several
+          if (b && (Date.now() > end || n > 3 || b.T < 360000) || Date.now() > end + 60000) break; const g = from(seeds[k]), p = go(Q, g.slice(), 45)
           if (!p) { const w = Q.why, lack = w && w.kind === 'item' && /^cleared:/.test(T.items[w.what]) ? 'dung_' + T.items[w.what].split(/[:/]/)[2] : ''; if (seeds[lack] && l.indexOf(lack) > l.indexOf(k)) { l.splice(l.indexOf(lack), 1); l.splice(l.indexOf(k) + 1, 0, lack) } continue }      // the dungeon that was asked for comes next
-          keep(p); if (Q === P && !best) { best = p; post('first'); b = best } let lo = 0, hi = g.length; for (let n = 0; n < 5 && hi - lo > 4 && Date.now() < end; n++) { const mid = (lo + hi) >> 1, q = go(Q, g.slice(0, mid), 8); if (q && q.T < b.T) { b = q; hi = mid } else lo = mid } b = neat(Q, b); break
+          n++; let c = p; if (Q === P && !best) { best = p; post('first'); c = best } let lo = 0, hi = g.length; for (let n = 0; n < 5 && hi - lo > 4 && Date.now() < end; n++) { const mid = (lo + hi) >> 1, q = go(Q, g.slice(0, mid), 8); if (q && q.T < c.T) { c = q; hi = mid } else lo = mid } keep(neat(Q, c))
         }
       } return b
     }
