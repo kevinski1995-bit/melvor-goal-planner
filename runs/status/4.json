@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T05:49",
+ "time": "2026-12-24T05:54",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.3,
+ "load": 5.5,
+ "free": 7.2,
  "lp": true,
  "trade": [
-  "05:26:10 all80      552.11 -> 552.08 h, 72 s | 97.22 to 233.40 h: 552.11 -> 552.11 h, free 112.18, program 111.99, 0 of 0 exchanges",
-  "05:30:24 all99      1643.88 -> 1643.88 h, 253 s | 658.54 to 1096.36 h: 1643.88 -> 1643.88 h, free 357.85, program 351.86, 0 of 7 exchanges",
   "05:30:48 magic99    321.08 -> 321.08 h, 24 s | 9.44 to 112.00 h: 321.08 -> 321.08 h, free 103.69, program 103.63, 0 of 0 exchanges",
   "05:36:13 all90      925.09 -> 925.03 h, 324 s | 377.97 to 564.38 h: 925.09 -> 925.09 h, free 151.23, program 149.38, 0 of 7 exchanges",
   "05:42:11 all99      1643.84 -> 1643.84 h, 358 s | 798.35 to 1175.90 h: 1643.84 -> 1643.84 h, free 298.77, program 270.64, 0 of 7 exchanges",
-  "05:42:49 rune99m_over 720.47 -> 720.47 h, 37 s | 104.39 to 263.30 h: 720.47 -> 720.47 h, free 182.90, program 181.15, 0 of 7 exchanges"
+  "05:42:49 rune99m_over 720.47 -> 720.47 h, 37 s | 104.39 to 263.30 h: 720.47 -> 720.47 h, free 182.90, program 181.15, 0 of 7 exchanges",
+  "05:51:09 all99      1643.84 -> 1643.18 h, 499 s | 0.00 to 1128.08 h: 1643.84 -> 1643.84 h, free 1005.47, program 961.26, 0 of 5 exchanges",
+  "05:54:00 all90      925.03 -> 925.03 h, 171 s | 285.04 to 580.26 h: 925.03 -> 925.03 h, free 263.96, program 263.46, 0 of 0 exchanges"
  ],
  "plans": [
   "05:47:04 dung_Volcanic_Cave 19.411 -> 19.398 h 115 blocks 244",
