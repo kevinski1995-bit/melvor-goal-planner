@@ -1,9 +1,9 @@
 {
- "time": "2026-12-24T03:08",
+ "time": "2026-12-24T03:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
+ "load": 5.2,
  "free": 3,
  "lp": true,
  "trade": [
@@ -15,8 +15,8 @@
   "03:05:39 all80      554.54 -> 554.54 h, 74 s | 1.72 to 93.95 h: 554.54 -> 554.54 h, free 106.22, program 105.33, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:04:39 range99    237.880 -> 226.240 h 215 blocks 61 smith40@2.0 238.1 | coins 7.66/19 stretch 2.10/20 trim 0.59/8 hoist 0.13/46 forgo 0.12/7 guards 0.00/0 unload 0.00/11 invest 0.00/22 kitchen 0.00/0 later 0.00/0 look",
-  "03:04:50 mine99     72.307 -> 72.307 h 47 blocks 2055 | anneal 0.00/65 guards 0.00/0 hoist 0.00/23 later 0.00/0 trim 0.00/0 kitchen 0.00/0 looks 0.00/0 coins 0.00/0 invest 0.00/45 forgo 0.00/1 unload 0.00/0",
-  "03:07:08 smith99    169.745 -> 169.607 h 137 blocks 1774 | stretch 0.14/85 invest 0.00/33 guards 0.00/0 kitchen 0.00/0 coins 0.00/0 trim 0.00/0 unload 0.00/0 later 0.00/3 looks 0.00/0 hoist 0.00/15 forgo 0.00/1"
+  "03:07:08 smith99    169.745 -> 169.607 h 137 blocks 1774 | stretch 0.14/85 invest 0.00/33 guards 0.00/0 kitchen 0.00/0 coins 0.00/0 trim 0.00/0 unload 0.00/0 later 0.00/3 looks 0.00/0 hoist 0.00/15 forgo 0.00/1",
+  "03:09:52 cook99     182.903 -> 182.901 h 113 blocks 3026 fire10@0.0 182.9 | stretch 0.00/84 unload 0.00/0 trim 0.00/0 hoist 0.00/6 forgo 0.00/1 later 0.00/1 coins 0.00/0 kitchen 0.00/2 looks 0.00/0 guards 0.00/0 invest 0",
+  "03:12:41 all80      554.983 -> 554.480 h 685 blocks 205 | trim 0.29/9 hoist 0.09/101 stretch 0.07/155 looks 0.05/150 later 0.00/40 invest 0.00/151 kitchen 0.00/11 coins 0.00/0 guards 0.00/10 unload 0.00/168 forgo 0.00/21"
  ]
 }
