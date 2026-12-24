@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:21",
+ "time": "2026-12-24T04:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.8,
+ "load": 4.3,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "04:01:56 all70      269.37 -> 269.37 h, 126 s | 14.23 to 97.26 h: 269.37 -> 269.37 h, free 72.63, program 71.10, 0 of 7 exchanges",
-  "04:07:11 craft99m   933.73 -> 933.73 h, 47 s | 17.21 to 187.30 h: 933.73 -> 933.73 h, free 183.86, program 170.17, 0 of 7 exchanges",
-  "04:12:09 all99      1651.08 -> 1651.08 h, 297 s | 546.78 to 904.79 h: 1651.08 -> 1651.08 h, free 309.06, program 304.36, 0 of 7 exchanges",
   "04:14:34 all90      932.32 -> 932.32 h, 144 s | 234.06 to 505.01 h: 932.32 -> 932.32 h, free 233.22, program 235.36, 0 of 0 exchanges",
   "04:15:56 dung_StrongholdOfTheGods 863.93 -> 863.93 h, 82 s | 603.01 to 707.55 h: 863.93 -> 863.93 h, free 54.81, program 54.81, 0 of 0 exchanges",
-  "04:16:57 all80      553.17 -> 553.15 h, 61 s | 16.34 to 83.46 h: 553.17 -> 553.17 h, free 90.41, program 89.97, 0 of 7 exchanges"
+  "04:16:57 all80      553.17 -> 553.15 h, 61 s | 16.34 to 83.46 h: 553.17 -> 553.17 h, free 90.41, program 89.97, 0 of 7 exchanges",
+  "04:21:46 all99      1649.38 -> 1648.78 h, 288 s | 0.00 to 248.04 h: 1649.38 -> 1649.38 h, free 298.08, program 296.63, 0 of 7 exchanges",
+  "04:22:17 fletch99m_over 970.05 -> 970.05 h, 30 s | 569.07 to 775.56 h: 970.05 -> 970.05 h, free 396.84, program 359.22, 0 of 7 exchanges",
+  "04:23:49 all90      931.34 -> 931.34 h, 91 s | 128.30 to 247.62 h: 931.34 -> 931.34 h, free 105.07, program 104.87, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:10:14 fletch80   46.123 -> 46.123 h 47 blocks 285",
-  "04:12:28 fletch90   95.046 -> 95.046 h 62 blocks 800 | forgo 0.00/1 guards 0.00/1 anneal 0.00/45 unload 0.00/0 coins 0.00/0 omit 0.00/20 hoist 0.00/1 later 0.00/4 trim 0.00/0 looks 0.00/0 invest 0.00/60 kitchen 0.00/0",
-  "04:13:06 craft10    0.157 -> 0.157 h 3 blocks 15450 agi40@0.1 0.2"
+  "04:24:58 craft80    28.277 -> 28.277 h 37 blocks 1590 thiev10@0.2 28.3",
+  "04:25:25 craft90    55.042 -> 55.042 h 48 blocks 158",
+  "04:25:42 rune10     0.167 -> 0.167 h 4 blocks 18823"
  ]
 }
