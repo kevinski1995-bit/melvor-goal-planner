@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T01:27",
+ "time": "2026-12-24T01:32",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 4.8,
+ "load": 5.9,
+ "free": 4,
  "lp": true,
  "trade": [
   "01:22:02 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
@@ -15,8 +15,8 @@
   "01:26:13 cook99     182.90 -> 182.90 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "01:22:48 agi40      4.527 -> 4.527 h 5 blocks 5544 agi99m_over@0.3 4.5",
   "01:23:15 agi50      9.750 -> 9.750 h 17 blocks 821",
-  "01:23:54 agi60      17.332 -> 17.332 h 24 blocks 1322 near 18.6"
+  "01:23:54 agi60      17.332 -> 17.332 h 24 blocks 1322 near 18.6",
+  "01:32:06 all80      - -> 565.675 h 656 blocks 362 adopt 565.8 | looks 0.03/225 stretch 0.03/155 trim 0.01/4 later 0.01/164 hoist 0.00/50 forgo 0.00/23 coins 0.00/0 invest 0.00/152 kitchen 0.00/22 guards 0.00/15"
  ]
 }
