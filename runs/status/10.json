@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:12",
+ "time": "2026-12-24T04:17",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
+ "load": 4.7,
  "free": 6.2,
  "lp": true,
  "trade": [
-  "03:50:44 summ99m    2284.39 -> 2284.39 h, 278 s | 1485.52 to 1940.70 h: 2284.39 -> 2284.39 h, free 385.28, program 279.80, 0 of 7 exchanges",
   "03:53:44 all99      1654.85 -> 1652.91 h, 179 s | 446.62 to 800.41 h: 1654.85 -> 1654.85 h, free 315.34, program 315.00, 0 of 0 exchanges",
   "04:01:04 all90      936.91 -> 936.23 h, 440 s | 315.09 to 902.53 h: 936.91 -> 936.91 h, free 361.47, program 357.07, 0 of 1 exchanges",
   "04:02:13 dung_Infernal_Stronghold 147.09 -> 147.09 h, 69 s | 0.00 to 60.00 h: 147.09 -> 147.09 h, free 54.00, program 51.99, 0 of 7 exchanges",
   "04:04:22 all80      553.17 -> 553.17 h, 128 s | 163.42 to 332.87 h: 553.17 -> 553.17 h, free 122.29, program 122.32, 0 of 0 exchanges",
-  "04:10:03 all99      1651.08 -> 1651.08 h, 124 s | 215.68 to 569.08 h: 1651.08 -> 1651.08 h, free 309.46, program 308.65, 0 of 0 exchanges"
+  "04:10:03 all99      1651.08 -> 1651.08 h, 124 s | 215.68 to 569.08 h: 1651.08 -> 1651.08 h, free 309.46, program 308.65, 0 of 0 exchanges",
+  "04:13:31 item_Stinging_Essence 1544.85 -> 1527.32 h, 208 s | 926.95 to 1250.46 h: 1537.51 -> 1537.51 h, free 30.25, program 30.25, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:11:23 astro40    1.443 -> 1.443 h 4 blocks 26657",
-  "04:11:51 astro50    2.887 -> 2.887 h 5 blocks 16608 all70 2.9",
-  "04:12:26 astro60    6.080 -> 6.080 h 6 blocks 12338 near 6.1"
+  "04:12:50 astro70    13.374 -> 13.374 h 7 blocks 10911",
+  "04:13:29 astro80    30.429 -> 30.429 h 8 blocks 4802 astro90 30.4",
+  "04:16:03 astro90    71.012 -> 71.012 h 9 blocks 4479 | kitchen 0.00/0 forgo 0.00/0 coins 0.00/0 guards 0.00/0 invest 0.00/75 unload 0.00/0 later 0.00/0 omit 0.00/1 looks 0.00/0 hoist 0.00/0 trim 0.00/0 anneal 0.00/59"
  ]
 }
