@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:18",
+ "time": "2026-12-24T10:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.1,
+ "load": 5.1,
+ "free": 6.4,
  "lp": true,
  "trade": [
-  "09:58:35 all99      1626.11 -> 1625.66 h, 170 s | 742.02 to 1043.15 h: 1626.11 -> 1626.11 h, free 257.80, program 257.16, 0 of 0 exchanges",
   "10:05:14 item_Undead_Essence 1228.17 -> 1228.17 h, 399 s | 0.00 to 829.38 h: 1228.17 -> 1228.17 h, free 342.54, program 331.65, 0 of 7 exchanges",
   "10:08:25 all90      920.31 -> 920.31 h, 190 s | 0.00 to 215.46 h: 920.31 -> 920.31 h, free 210.27, program 208.94, 0 of 7 exchanges",
   "10:15:14 all99      1625.05 -> 1622.62 h, 408 s | exchange of 1.9 h: program 629.58 -> 628.84 h; plan 1639.13 h, 14.08 h; 17 s FAIL 1 TypeError: U[k] is not iterable",
   "10:15:54 range90    123.03 -> 123.03 h, 39 s | 6.55 to 66.55 h: 123.03 -> 123.03 h, free 12.52, program 12.50, 0 of 0 exchanges",
-  "10:17:12 all99      1622.62 -> 1622.62 h, 78 s | 7.87 to 294.21 h: 1622.62 -> 1622.62 h, free 282.15, program 282.91, 0 of 0 exchanges"
+  "10:17:12 all99      1622.62 -> 1622.62 h, 78 s | 7.87 to 294.21 h: 1622.62 -> 1622.62 h, free 282.15, program 282.91, 0 of 0 exchanges",
+  "10:22:49 all90      920.06 -> 919.92 h, 336 s | 74.36 to 460.72 h: 920.06 -> 920.06 h, free 330.98, program 329.70, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:14:47 dung_Impending_Darkness 1976.967 -> 1967.127 h 655 blocks 20 | coins 3.85/14 stretch 2.70/28 trim 2.08/16 later 1.09/15 invest 0.00/18 looks 0.00/15 forgo 0.00/52",
-  "10:15:41 all99m_over 5950.127 -> 5947.821 h 3055 blocks 23 | stretch 1.39/76 later 0.42/75 rungs 0.31/75 trim 0.11/75 omit 0.04/82 forgo 0.00/41 coins 0.00/76 looks 0.00/78 guards 0.00/80 unload 0.00/54 kitchen 0.00/81 i",
-  "10:18:34 all80      551.471 -> 551.460 h 671 blocks 315 | stretch 0.01/229 coins 0.00/0 kitchen 0.00/9 unload 0.00/56 looks 0.00/134 invest 0.00/153 hoist 0.00/46 forgo 0.00/17 guards 0.00/13 later 0.00/76 trim 0.00/2 om"
+  "10:19:05 att99      200.282 -> 200.282 h 153 blocks 35 behind dung_Air_God_Dungeon 224.7 | coins 0.00/0 guards 0.00/0 later 0.00/0 invest 0.00/28 omit 0.00/31 trim 0.00/1 forgo 0.00/11 hoist 0.00/15 unload 0.00/11 kitche",
+  "10:21:30 def99      213.722 -> 213.722 h 175 blocks 93 near 225.3 | forgo 0.00/11 looks 0.00/4 guards 0.00/0 stretch 0.00/37 invest 0.00/31 omit 0.00/16 kitchen 0.00/1 trim 0.00/0 later 0.00/0 unload 0.00/13 coins 0.00/0",
+  "10:22:45 hp99       382.278 -> 382.278 h 179 blocks 15 behind slay80 475.8 | forgo 0.00/7 stretch 0.00/19 trim 0.00/1 omit 0.00/55 looks 0.00/5 later 0.00/0 guards 0.00/0 kitchen 0.00/1 coins 0.00/0 hoist 0.00/22 invest "
  ]
 }
