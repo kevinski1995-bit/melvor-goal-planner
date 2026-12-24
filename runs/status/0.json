@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:49",
+ "time": "2026-12-24T06:54",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 4.1,
+ "load": 5.1,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "06:21:33 all90      924.49 -> 924.46 h, 507 s | 57.22 to 604.08 h: 924.49 -> 924.49 h, free 448.95, program 439.97, 0 of 1 exchanges",
-  "06:22:59 slay90     236.52 -> 236.52 h, 85 s | 15.30 to 75.30 h: 236.52 -> 236.52 h, free 3.81, program 3.48, 0 of 7 exchanges",
-  "06:26:53 all80      551.72 -> 551.72 h, 232 s | 34.60 to 377.59 h: 551.72 -> 551.72 h, free 260.60, program 273.89, 0 of 0 exchanges",
   "06:34:59 all99      1641.42 -> 1641.30 h, 486 s | 719.89 to 936.86 h: 1641.42 -> 1641.42 h, free 186.67, program 185.49, 0 of 7 exchanges",
   "06:41:35 summ99m    2208.64 -> 2208.64 h, 395 s | 192.25 to 760.53 h: 2208.64 -> 2208.64 h, free 476.75, program 464.04, 0 of 7 exchanges",
-  "06:43:02 all90      924.20 -> 924.20 h, 86 s | 138.15 to 272.62 h: 924.20 -> 924.20 h, free 131.83, program 132.96, 0 of 0 exchanges"
+  "06:43:02 all90      924.20 -> 924.20 h, 86 s | 138.15 to 272.62 h: 924.20 -> 924.20 h, free 131.83, program 132.96, 0 of 0 exchanges",
+  "06:50:39 all99      1641.17 -> 1641.17 h, 456 s | 771.08 to 978.37 h: 1641.17 -> 1641.17 h, free 159.54, program 154.47, 0 of 7 exchanges",
+  "06:50:41 agi99      243.55 -> 243.55 h, 2 s | 85.39 to 145.39 h: 243.55 -> 243.55 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "06:53:42 all99      1641.17 -> 1641.17 h, 180 s | 119.29 to 466.27 h: 1641.17 -> 1641.17 h, free 343.99, program 343.65, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:48:04 all60      141.604 -> 141.505 h 405 blocks 749 | stretch 0.10/392 unload 0.00/65 invest 0.00/75 hoist 0.00/16 omit 0.00/80 forgo 0.00/7 coins 0.00/47 trim 0.00/0 kitchen 0.00/2 looks 0.00/102 guards 0.00/2 later",
-  "06:48:30 summ10     0.972 -> 0.972 h 8 blocks 1984",
-  "06:49:06 summ20     1.850 -> 1.850 h 16 blocks 2174 near 1.9"
+  "06:51:04 summ50     11.545 -> 11.387 h 52 blocks 301",
+  "06:51:35 summ60     23.650 -> 23.650 h 55 blocks 308",
+  "06:52:25 summ70     41.580 -> 41.421 h 59 blocks 435 item_Burning_Essence@2.3 43.4"
  ]
 }
