@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:03",
+ "time": "2026-12-24T12:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 6.5,
+ "load": 6.2,
+ "free": 9,
  "lp": true,
  "trade": [
-  "11:29:36 all90      919.79 -> 919.79 h, 221 s | 230.20 to 440.45 h: 919.79 -> 919.79 h, free 175.27, program 174.25, 0 of 7 exchanges",
   "11:29:44 slay80     116.22 -> 116.22 h, 7 s | 40.08 to 100.08 h: 116.22 -> 116.22 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "11:33:16 all80      551.45 -> 551.45 h, 210 s | 99.25 to 184.17 h: 551.45 -> 551.45 h, free 63.50, program 62.85, 0 of 7 exchanges",
   "11:56:14 all90      919.78 -> 919.78 h, 51 s | 148.33 to 273.25 h: 919.78 -> 919.78 h, free 118.52, program 118.65, 0 of 0 exchanges",
   "12:01:40 all99      1618.75 -> 1618.75 h, 325 s | 478.15 to 701.53 h: 1618.75 -> 1618.75 h, free 203.60, program 202.78, 0 of 7 exchanges",
-  "12:02:12 mine99m    465.98 -> 465.98 h, 31 s | 93.82 to 228.08 h: 465.98 -> 465.98 h, free 134.60, program 133.78, 0 of 7 exchanges"
+  "12:02:12 mine99m    465.98 -> 465.98 h, 31 s | 93.82 to 228.08 h: 465.98 -> 465.98 h, free 134.60, program 133.78, 0 of 7 exchanges",
+  "12:08:30 all90      919.78 -> 919.78 h, 184 s | 295.13 to 532.11 h: 919.78 -> 919.78 h, free 215.71, program 218.83, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:00:01 pray30     7.151 -> 7.151 h 39 blocks 68",
-  "12:02:40 own_agi_RockyWaters - -> 40.675 h 128 blocks 364  45.5",
-  "12:03:14 slay40     9.256 -> 9.256 h 41 blocks 88"
+  "12:06:06 slay50     16.682 -> 16.682 h 72 blocks 56",
+  "12:07:12 pray50     19.753 -> 19.750 h 116 blocks 152",
+  "12:07:58 slay60     30.406 -> 30.406 h 99 blocks 54"
  ]
 }
