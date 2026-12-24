@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:34",
+ "time": "2026-12-24T04:39",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 5.7,
+ "load": 4.5,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "04:12:05 agi90      125.10 -> 125.10 h, 1 s | 44.58 to 104.58 h: 125.10 -> 125.10 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "04:14:47 all80      553.23 -> 553.15 h, 161 s | 0.00 to 281.05 h: 553.23 -> 553.23 h, free 253.18, program 266.13, 0 of 0 exchanges",
   "04:17:02 all99      1649.38 -> 1649.38 h, 135 s | 215.91 to 651.92 h: 1649.38 -> 1649.38 h, free 382.99, program 382.15, 0 of 0 exchanges",
   "04:17:21 cook99     182.69 -> 182.69 h, 18 s | 41.63 to 101.63 h: 182.69 -> 182.69 h, free 58.95, program 58.87, 0 of 0 exchanges",
   "04:22:01 all90      931.71 -> 931.62 h, 278 s | 0.00 to 163.90 h: 931.71 -> 931.71 h, free 210.36, program 209.57, 0 of 7 exchanges",
-  "04:29:49 all99      1648.99 -> 1648.78 h, 467 s | 716.59 to 989.30 h: 1648.99 -> 1648.99 h, free 209.42, program 207.71, 0 of 7 exchanges"
+  "04:29:49 all99      1648.99 -> 1648.78 h, 467 s | 716.59 to 989.30 h: 1648.99 -> 1648.99 h, free 209.42, program 207.71, 0 of 7 exchanges",
+  "04:34:45 dung_Impending_Darkness 2083.26 -> 2083.26 h, 296 s | 185.52 to 551.73 h: 2083.26 -> 2083.26 h, free 208.85, program 205.61, 0 of 7 exchanges",
+  "04:36:21 all99      1648.50 -> 1648.50 h, 95 s | 0.00 to 476.82 h: 1648.50 -> 1648.50 h, free 463.70, program 463.55, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:27:53 hp70       55.067 -> 55.006 h 139 blocks 48 str90 58.0",
-  "04:30:40 hp80       106.774 -> 106.723 h 167 blocks 138 | stretch 0.04/20 forgo 0.01/15 looks 0.00/10 hoist 0.00/30 trim 0.00/0 guards 0.00/0 coins 0.00/0 later 0.00/0 kitchen 0.00/1 invest 0.00/15 unload 0.00/25 omit 0.",
-  "04:34:00 hp90       218.934 -> 208.500 h 182 blocks 12 behind slay80 233.4 | omit 8.53/31 coins 1.29/16 trim 0.30/1 looks 0.06/2 stretch 0.03/17 forgo 0.01/11 unload 0.00/18 hoist 0.00/17 invest 0.00/17 kitchen 0.00/3 gu"
+  "04:35:04 range20    0.998 -> 0.998 h 16 blocks 918",
+  "04:35:23 range30    2.335 -> 2.335 h 16 blocks 455",
+  "04:39:00 all99m_over 6035.974 -> 6030.225 h 3006 blocks 31 | shift 5.02/84 stretch 0.40/78 looks 0.32/83 forgo 0.02/42 rungs 0.02/76 guards 0.00/40 spread 0.00/78 rotate 0.00/78 unload 0.00/69 invest 0.00/118 coins 0.00/"
  ]
 }
