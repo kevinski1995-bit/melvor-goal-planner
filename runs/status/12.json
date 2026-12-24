@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:28",
+ "time": "2026-12-24T00:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.9,
+ "load": 4.9,
+ "free": 5,
  "lp": true,
  "trade": [
-  "00:22:56 all60      141.50 -> 141.50 h, 93 s | 18.68 to 78.68 h: 141.50 -> 141.50 h, free 50.07, program 49.30, 0 of 7 exchanges",
-  "00:23:04 smith99    174.31 -> 174.31 h, 8 s | 16.29 to 76.29 h: 174.31 -> 174.31 h, free 93.66, program 93.66, 0 of 0 exchanges",
-  "00:24:39 all99      1600.28 -> 1598.16 h, 94 s | 110.05 to 402.93 h: 1600.28 -> 1600.28 h, free 266.99, program 266.88, 0 of 0 exchanges",
   "00:25:11 all90      936.91 -> 936.91 h, 32 s | 81.95 to 213.61 h: 936.91 -> 936.91 h, free 119.65, program 119.78, 0 of 0 exchanges",
   "00:26:00 craft99m   938.46 -> 938.46 h, 48 s | 78.87 to 202.70 h: 938.46 -> 938.46 h, free 114.30, program 99.24, 0 of 7 exchanges",
-  "00:27:34 all80      557.58 -> 557.58 h, 94 s | 29.58 to 180.69 h: 557.58 -> 557.58 h, free 145.14, program 143.63, 0 of 7 exchanges"
+  "00:27:34 all80      557.58 -> 557.58 h, 94 s | 29.58 to 180.69 h: 557.58 -> 557.58 h, free 145.14, program 143.63, 0 of 7 exchanges",
+  "00:28:45 all99      1598.15 -> 1598.15 h, 70 s | 25.71 to 537.08 h: 1598.15 -> 1598.15 h, free 452.50, program 452.44, 0 of 0 exchanges",
+  "00:28:57 mine99m    467.95 -> 467.95 h, 12 s | 357.89 to 442.71 h: 467.95 -> 467.95 h, free 100.01, program 100.01, 0 of 0 exchanges",
+  "00:29:55 all70      272.33 -> 272.33 h, 57 s | 73.93 to 133.93 h: 272.33 -> 272.33 h, free 58.58, program 58.56, 0 of 0 exchanges"
  ],
  "plans": [
-  "00:21:04 thiev80    54.512 -> 54.512 h 144 blocks 630 fish30@0.7 54.9",
-  "00:24:23 thiev90    117.011 -> 117.011 h 189 blocks 1286 | looks 0.00/1 guards 0.00/5 forgo 0.00/1 later 0.00/15 hoist 0.00/15 coins 0.00/0 kitchen 0.00/0 invest 0.00/32 stretch 0.00/68 trim 0.00/0",
-  "00:25:01 wc10       0.092 -> 0.092 h 3 blocks 48790 near 0.1"
+  "00:31:44 wc50       4.839 -> 4.839 h 13 blocks 4765",
+  "00:32:23 wc60       11.344 -> 11.344 h 17 blocks 5529 near 13.7",
+  "00:32:51 wc70       21.079 -> 21.059 h 38 blocks 1600"
  ]
 }
