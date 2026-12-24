@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T10:38",
+ "time": "2026-12-24T10:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 4.4,
+ "load": 6,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "10:17:23 all80      551.47 -> 551.47 h, 87 s | 169.76 to 252.16 h: 551.47 -> 551.47 h, free 73.77, program 74.09, 0 of 0 exchanges",
-  "10:19:10 all99      1621.93 -> 1621.93 h, 107 s | 199.64 to 585.20 h: 1621.93 -> 1621.93 h, free 352.39, program 352.21, 0 of 0 exchanges",
-  "10:19:24 astro99m_over 502.15 -> 502.15 h, 14 s | 338.61 to 465.72 h: 502.15 -> 502.15 h, free 140.91, program 140.91, 0 of 0 exchanges",
-  "10:25:19 all90      919.92 -> 919.85 h, 354 s | 38.40 to 532.53 h: 919.92 -> 919.92 h, free 427.66, program 425.38, 0 of 7 exchanges",
   "10:33:00 all99      1621.59 -> 1621.59 h, 460 s | 214.07 to 1025.20 h: 1621.59 -> 1621.59 h, free 708.23, program 705.69, 0 of 6 exchanges",
-  "10:35:24 item_Poison_Essence 1139.21 -> 1137.13 h, 144 s | 0.00 to 340.25 h: 1139.21 -> 1139.21 h, free 123.39, program 119.64, 0 of 7 exchanges"
+  "10:35:24 item_Poison_Essence 1139.21 -> 1137.13 h, 144 s | 0.00 to 340.25 h: 1139.21 -> 1139.21 h, free 123.39, program 119.64, 0 of 7 exchanges",
+  "10:39:05 all99      1621.19 -> 1620.22 h, 220 s | 73.51 to 361.66 h: 1621.19 -> 1621.19 h, free 258.78, program 257.85, 0 of 7 exchanges",
+  "10:41:37 all90      919.79 -> 919.79 h, 151 s | 364.14 to 612.11 h: 919.79 -> 919.79 h, free 191.34, program 191.96, 0 of 0 exchanges",
+  "10:41:57 wc99m      282.71 -> 282.71 h, 19 s | 143.73 to 203.73 h: 282.71 -> 282.71 h, free 89.02, program 88.34, 0 of 7 exchanges",
+  "10:42:57 all80      551.45 -> 551.45 h, 60 s | 344.27 to 417.59 h: 551.45 -> 551.45 h, free 52.24, program 53.43, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:34:56 magic20    1.104 -> 1.104 h 27 blocks 809",
-  "10:35:15 magic30    2.112 -> 2.112 h 35 blocks 452",
-  "10:35:43 magic40    3.806 -> 3.806 h 41 blocks 280"
+  "10:40:36 magic60    18.680 -> 18.680 h 26 blocks 1673 near 18.8",
+  "10:41:07 magic70    37.465 -> 37.465 h 31 blocks 448",
+  "10:43:00 all60      141.153 -> 141.153 h 401 blocks 81 | stretch 0.00/77 kitchen 0.00/13 hoist 0.00/11 trim 0.00/2 later 0.00/34 omit 0.00/127 coins 0.00/53 looks 0.00/83 guards 0.00/7 unload 0.00/160 invest 0.00/226 for"
  ]
 }
