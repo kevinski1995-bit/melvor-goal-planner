@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:04",
+ "time": "2026-12-24T00:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 4.5,
+ "load": 5,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "23:45:55 all99m_over 6033.05 -> 6033.05 h, 175 s | 0.00 to 1664.93 h: 6033.05 -> 6033.05 h, free 1511.21, program 1965.79, 0 of 0 exchanges",
-  "23:46:08 thiev99    226.71 -> 226.71 h, 12 s | 98.44 to 160.41 h: 226.71 -> 226.71 h, free 60.33, program 60.33, 0 of 0 exchanges",
   "23:48:49 all90      939.47 -> 939.47 h, 161 s | 286.14 to 534.25 h: 939.47 -> 939.47 h, free 229.58, program 230.39, 0 of 0 exchanges",
   "23:50:55 all99      1606.34 -> 1602.05 h, 126 s | 527.40 to 794.42 h: 1606.34 -> 1606.34 h, free 233.44, program 233.08, 0 of 0 exchanges",
   "23:51:05 astro99    149.87 -> 149.87 h, 10 s | 21.87 to 81.87 h: 149.87 -> 149.87 h, free 77.65, program 77.65, 0 of 0 exchanges",
-  "23:59:32 all99m_over 6027.30 -> 6027.30 h, 506 s | 407.42 to 4218.50 h: 6027.30 -> 6027.30 h, free 3027.41, program 2838.53, 0 of 0 exchanges"
+  "23:59:32 all99m_over 6027.30 -> 6027.30 h, 506 s | 407.42 to 4218.50 h: 6027.30 -> 6027.30 h, free 3027.41, program 2838.53, 0 of 0 exchanges",
+  "00:06:59 all99      1602.05 -> 1600.63 h, 447 s | 538.40 to 904.04 h: 1602.05 -> 1602.05 h, free 325.82, program 322.92, 0 of 4 exchanges",
+  "00:07:21 craft99m   940.30 -> 940.30 h, 21 s | 560.10 to 759.20 h: 940.30 -> 940.30 h, free 372.14, program 328.30, 0 of 7 exchanges"
  ],
  "plans": [
-  "23:59:42 magic60    18.730 -> 18.730 h 19 blocks 352",
-  "00:00:12 magic70    37.653 -> 37.653 h 30 blocks 535",
-  "00:02:44 magic80    84.039 -> 83.473 h 37 blocks 4580 near 83.5 | anneal 0.00/93 coins 0.00/0 hoist 0.00/8 later 0.00/1 forgo 0.00/0 kitchen 0.00/0 looks 0.00/0 trim 0.00/0 guards 0.00/0 invest 0.00/31"
+  "00:02:44 magic80    84.039 -> 83.473 h 37 blocks 4580 near 83.5 | anneal 0.00/93 coins 0.00/0 hoist 0.00/8 later 0.00/1 forgo 0.00/0 kitchen 0.00/0 looks 0.00/0 trim 0.00/0 guards 0.00/0 invest 0.00/31",
+  "00:05:00 magic90    191.654 -> 191.654 h 71 blocks 1067 | looks 0.00/0 later 0.00/1 anneal 0.00/101 trim 0.00/0 coins 0.00/0 hoist 0.00/18 guards 0.00/0 forgo 0.00/1 invest 0.00/15 kitchen 0.00/0",
+  "00:05:41 fish10     0.293 -> 0.293 h 5 blocks 33189 fish60 0.3"
  ]
 }
