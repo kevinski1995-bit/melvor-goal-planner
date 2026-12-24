@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:44",
+ "time": "2026-12-24T02:49",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 6.8,
+ "load": 6,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "02:27:02 fire99m_over 790.69 -> 790.69 h, 19 s | 238.11 to 374.31 h: 790.69 -> 790.69 h, free 169.51, program 169.37, 0 of 0 exchanges",
   "02:28:40 all70      269.73 -> 269.73 h, 97 s | 86.13 to 146.13 h: 269.73 -> 269.73 h, free 61.31, program 61.19, 0 of 0 exchanges",
   "02:33:45 all90      950.30 -> 950.23 h, 305 s | 0.00 to 424.07 h: 950.30 -> 950.30 h, free 368.72, program 366.61, 0 of 7 exchanges",
   "02:34:16 hp80       106.79 -> 106.79 h, 30 s | 0.00 to 60.00 h: 106.79 -> 106.79 h, free 10.14, program 350.48, 0 of 0 exchanges",
   "02:36:47 all60      142.21 -> 142.21 h, 150 s | 53.26 to 113.26 h: 142.21 -> 142.21 h, free 30.63, program 30.20, 0 of 7 exchanges",
-  "02:44:01 all99m_over 6074.62 -> 6074.36 h, 433 s | 2638.02 to 3503.52 h: 6074.36 -> 6074.36 h, free 686.99, program 684.33, 0 of 7 exchanges"
+  "02:44:01 all99m_over 6074.62 -> 6074.36 h, 433 s | 2638.02 to 3503.52 h: 6074.36 -> 6074.36 h, free 686.99, program 684.33, 0 of 7 exchanges",
+  "02:48:47 item_Gods_Enhancement_3_Augmented 1544.23 -> 1544.23 h, 286 s | 59.02 to 367.30 h: 1544.23 -> 1544.23 h, free 193.87, program 192.03, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:42:14 all99      1680.423 -> 1678.739 h 1251 blocks 91 | trim 1.46/36 forgo 0.18/20 stretch 0.03/110 unload 0.01/72 hoist 0.00/155 invest 0.00/80 guards 0.00/23 later 0.00/75 looks 0.00/77 kitchen 0.00/78 coins 0.00/8",
-  "02:42:56 summ10     0.974 -> 0.974 h 8 blocks 10218 fish99m@0.3 1.0",
-  "02:44:20 astro90    71.012 -> 71.012 h 9 blocks 15254 | later 0.00/0 guards 0.00/0 anneal 0.00/60 unload 0.00/0 hoist 0.00/0 trim 0.00/0 invest 0.00/75 coins 0.00/0 forgo 0.00/0 looks 0.00/0 kitchen 0.00/0"
+  "02:45:45 summ50     11.741 -> 11.741 h 41 blocks 373",
+  "02:46:16 summ60     23.725 -> 23.725 h 57 blocks 394",
+  "02:47:03 summ70     41.835 -> 41.835 h 60 blocks 775 summ80 44.2"
  ]
 }
