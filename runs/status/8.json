@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:55",
+ "time": "2026-12-24T02:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.5,
+ "load": 4.5,
+ "free": 3.9,
  "lp": true,
  "trade": [
-  "01:41:06 all99      1695.67 -> 1693.06 h, 393 s | 665.86 to 997.32 h: 1695.67 -> 1695.67 h, free 291.63, program 287.64, 0 of 7 exchanges",
   "01:42:00 all90      960.78 -> 960.78 h, 53 s | 43.60 to 173.36 h: 960.78 -> 960.78 h, free 169.19, program 169.09, 0 of 0 exchanges",
   "01:42:18 smith90    114.26 -> 114.26 h, 18 s | 8.44 to 68.44 h: 114.26 -> 114.26 h, free 77.51, program 77.64, 0 of 0 exchanges",
   "01:47:35 all80      559.89 -> 556.22 h, 316 s | 37.55 to 429.41 h: 559.89 -> 559.89 h, free 300.49, program 298.66, 0 of 7 exchanges",
   "01:52:53 all99      1689.38 -> 1689.38 h, 317 s | 774.28 to 1280.29 h: 1689.38 -> 1689.38 h, free 351.35, program 329.04, 0 of 7 exchanges",
-  "01:52:54 range90    123.56 -> 123.56 h, 1 s | stored under other rules"
+  "01:52:54 range90    123.56 -> 123.56 h, 1 s | stored under other rules",
+  "01:55:29 all70      272.03 -> 272.03 h, 154 s | 8.32 to 68.32 h: 272.03 -> 272.03 h, free 51.38, program 50.51, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:44:07 fletch99m_over - -> 972.871 h 203 blocks 907 adopt 993.6 fish90@6.2 990.1 | shift 8.21/15 hoist 2.75/7 later 2.48/16 forgo 2.24/2 stretch 0.62/19 invest 0.43/15 trim 0.27/1 looks 0.15/13 spread 0.09/15 coins 0.0",
-  "01:52:00 all99m_over - -> 6102.072 h 2919 blocks 28 adopt 6337.9 | rotate 198.02/76 trim 21.01/81 coins 8.17/76 stretch 6.53/81 rungs 4.81/76 invest 0.18/81 shift 0.00/96 kitchen 0.00/90 guards 0.00/84 hoist 0.00/78",
-  "01:54:53 craft99m_over - -> 937.781 h 191 blocks 114 adopt 937.8 | shift 0.03/44 later 0.00/8 hoist 0.00/15 guards 0.00/0 rotate 0.00/0 looks 0.00/1 forgo 0.00/0 stretch 0.00/21 trim 0.00/0 spread 0.00/16 invest 0.00/15 "
+  "01:57:36 rune99m_over - -> 732.612 h 190 blocks 263 adopt 732.6 | spread 0.00/46 guards 0.00/0 looks 0.00/2 later 0.00/5 forgo 0.00/3 shift 0.00/15 coins 0.00/0 kitchen 0.00/0 rotate 0.00/0 hoist 0.00/4 invest 0.00/28 ru",
+  "01:57:46 all80      559.890 -> 555.780 h 681 blocks 928 | stretch 3.92/321 looks 0.18/178 later 0.01/44 trim 0.00/3 forgo 0.00/20 guards 0.00/26 hoist 0.00/48 invest 0.00/152 kitchen 0.00/18 coins 0.00/0",
+  "01:58:08 all99m_over - -> 6096.613 h 2929 blocks 0 adopt 6498.7 | shift 387.64/89 trim 2.88/78 later 2.22/75 forgo 2.22/75 rungs 0.32/76 looks 0.03/82 coins 0.03/84 guards 0.00/82 kitchen 0.00/92 rotate 0.00/76"
  ]
 }
