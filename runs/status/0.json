@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:04",
+ "time": "2026-12-24T00:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.6,
+ "load": 4.4,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "23:48:59 all60      141.87 -> 141.87 h, 149 s | 31.72 to 91.72 h: 141.87 -> 141.87 h, free 48.50, program 47.34, 0 of 7 exchanges",
-  "23:49:15 fish99m_over 434.27 -> 434.27 h, 15 s | 219.51 to 321.65 h: 434.27 -> 434.27 h, free 107.07, program 107.07, 0 of 0 exchanges",
-  "23:51:15 all99      1606.41 -> 1606.41 h, 120 s | 46.44 to 526.57 h: 1606.41 -> 1606.41 h, free 432.02, program 432.54, 0 of 0 exchanges",
-  "23:54:27 all90      939.47 -> 939.32 h, 191 s | 301.30 to 483.91 h: 939.47 -> 939.47 h, free 178.22, program 179.01, 0 of 0 exchanges",
   "23:54:31 hp99       388.93 -> 388.93 h, 4 s | 49.39 to 109.39 h: 388.93 -> 388.93 h, free 0.01, program 0.00, 0 of 0 exchanges",
-  "23:56:29 all80      557.78 -> 557.78 h, 117 s | 0.00 to 165.68 h: 557.78 -> 557.78 h, free 163.78, program 162.77, 0 of 7 exchanges"
+  "23:56:29 all80      557.78 -> 557.78 h, 117 s | 0.00 to 165.68 h: 557.78 -> 557.78 h, free 163.78, program 162.77, 0 of 7 exchanges",
+  "00:04:27 all99      1602.05 -> 1600.92 h, 478 s | 697.16 to 940.13 h: 1602.05 -> 1602.05 h, free 188.08, program 182.36, 0 of 1 exchanges",
+  "00:04:31 range99    244.36 -> 244.36 h, 3 s | 73.37 to 133.37 h: 244.36 -> 244.36 h, free 0.10, program 0.00, 0 of 0 exchanges",
+  "00:06:45 all70      272.89 -> 272.89 h, 134 s | 50.13 to 110.13 h: 272.89 -> 272.89 h, free 55.32, program 54.58, 0 of 7 exchanges",
+  "00:08:00 all90      939.21 -> 939.21 h, 74 s | 74.67 to 192.23 h: 939.21 -> 939.21 h, free 124.82, program 124.79, 0 of 0 exchanges"
  ],
  "plans": [
-  "00:01:14 hp40       7.533 -> 7.533 h 41 blocks 401 near 9.6",
-  "00:02:08 hp50       14.880 -> 14.880 h 90 blocks 150 str60 14.9",
-  "00:02:42 hp60       27.738 -> 27.732 h 97 blocks 120"
+  "00:02:42 hp60       27.738 -> 27.732 h 97 blocks 120",
+  "00:05:19 hp70       58.390 -> 58.383 h 100 blocks 602 near 58.8 | stretch 0.01/78 later 0.00/0 guards 0.00/0 hoist 0.00/17 forgo 0.00/9 kitchen 0.00/0 trim 0.00/0 invest 0.00/30 coins 0.00/0 looks 0.00/4",
+  "00:07:35 hp80       106.794 -> 106.794 h 176 blocks 12 | hoist 0.00/71 trim 0.00/0 looks 0.00/1 guards 0.00/0 invest 0.00/30 forgo 0.00/11 stretch 0.00/19 kitchen 0.00/4 coins 0.00/0 later 0.00/0"
  ]
 }
