@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:08",
+ "time": "2026-12-24T02:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 6.5,
+ "load": 5.8,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "01:51:07 all99      1689.38 -> 1689.38 h, 268 s | 392.16 to 850.65 h: 1689.38 -> 1689.38 h, free 412.74, program 410.50, 0 of 7 exchanges",
-  "01:53:41 all90      960.63 -> 960.14 h, 154 s | 29.60 to 161.00 h: 960.63 -> 960.63 h, free 100.18, program 98.75, 0 of 7 exchanges",
-  "01:58:05 dung_Impending_Darkness 3132.78 -> 3132.78 h, 263 s | 350.79 to 1299.65 h: 3132.78 -> 3132.78 h, free 816.38, program 801.21, 0 of 7 exchanges",
   "01:59:33 all80      557.08 -> 557.08 h, 88 s | 35.53 to 160.09 h: 557.08 -> 557.08 h, free 120.67, program 119.35, 0 of 7 exchanges",
   "02:07:37 all99      1688.30 -> 1686.28 h, 483 s | 317.92 to 1007.97 h: 1688.30 -> 1688.30 h, free 590.72, program 588.52, 0 of 4 exchanges",
-  "02:07:58 hp80       106.79 -> 106.79 h, 20 s | 0.00 to 60.00 h: 106.79 -> 106.79 h, free 10.14, program 350.48, 0 of 0 exchanges"
+  "02:07:58 hp80       106.79 -> 106.79 h, 20 s | 0.00 to 60.00 h: 106.79 -> 106.79 h, free 10.14, program 350.48, 0 of 0 exchanges",
+  "02:09:56 all80      555.30 -> 555.30 h, 88 s | 0.00 to 122.13 h: 555.30 -> 555.30 h, free 111.83, program 110.54, 0 of 7 exchanges",
+  "02:11:29 all99      1683.10 -> 1683.10 h, 92 s | 208.73 to 479.25 h: 1683.10 -> 1683.10 h, free 297.72, program 297.37, 0 of 0 exchanges",
+  "02:12:24 smith99m_over 801.50 -> 801.50 h, 54 s | 31.71 to 211.06 h: 801.50 -> 801.50 h, free 186.63, program 183.72, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:06:31 thiev60    17.030 -> 17.029 h 48 blocks 598",
-  "02:07:13 thiev70    28.828 -> 28.828 h 93 blocks 1738 fish50@0.7 28.8",
-  "02:08:09 thiev80    54.484 -> 54.484 h 148 blocks 742"
+  "02:12:07 astro10    0.192 -> 0.192 h 1 blocks 60842",
+  "02:12:38 astro20    0.405 -> 0.405 h 2 blocks 54626 agi80 0.4",
+  "02:13:16 astro30    0.758 -> 0.758 h 3 blocks 52445 near 0.8"
  ]
 }
