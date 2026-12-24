@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:21",
+ "time": "2026-12-24T03:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 2.4,
+ "load": 4.4,
+ "free": 3.8,
  "lp": true,
  "trade": [
-  "03:03:06 all99      1666.82 -> 1665.24 h, 304 s | 369.42 to 765.60 h: 1665.53 -> 1665.53 h, free 385.04, program 377.72, 0 of 7 exchanges",
   "03:05:14 item_Deadeye_Amulet 940.00 -> 939.29 h, 127 s | 261.57 to 374.51 h: 940.00 -> 939.29 h, free 141.54, program 140.02, 1 of 8 exchanges",
   "03:07:52 all70      269.50 -> 269.50 h, 157 s | 0.47 to 60.47 h: 269.50 -> 269.50 h, free 56.33, program 55.42, 0 of 7 exchanges",
   "03:11:35 all90      940.71 -> 940.71 h, 222 s | 0.09 to 252.52 h: 940.71 -> 940.71 h, free 220.05, program 219.17, 0 of 7 exchanges",
   "03:15:07 item_Poison_Virulence_Gloves 1986.09 -> 1985.09 h, 211 s | 133.53 to 481.70 h: 1985.09 -> 1985.09 h, free 246.15, program 242.00, 0 of 7 exchanges",
-  "03:17:21 all60      142.21 -> 142.21 h, 134 s | 32.51 to 92.51 h: 142.21 -> 142.21 h, free 47.63, program 47.40, 0 of 7 exchanges"
+  "03:17:21 all60      142.21 -> 142.21 h, 134 s | 32.51 to 92.51 h: 142.21 -> 142.21 h, free 47.63, program 47.40, 0 of 7 exchanges",
+  "03:23:54 all99m_over 6057.97 -> 6057.97 h, 392 s | exchange of 24.0 h: program 2449.52 -> 2369.37 h; plan 6172.98 h, 115.01 h; 28 s"
  ],
  "plans": [
-  "03:19:14 smith60    10.503 -> 10.488 h 21 blocks 2168",
-  "03:19:55 smith70    21.195 -> 21.188 h 44 blocks 2631 near 25.1",
-  "03:20:24 smith80    55.229 -> 55.172 h 45 blocks 722"
+  "03:25:28 smith90    114.256 -> 114.256 h 80 blocks 1112 | forgo 0.00/2 later 0.00/2 trim 0.00/0 invest 0.00/46 kitchen 0.00/0 guards 0.00/3 unload 0.00/0 coins 0.00/0 hoist 0.00/6 looks 0.00/0 anneal 0.00/77",
+  "03:25:48 cook10     0.541 -> 0.541 h 6 blocks 1641",
+  "03:26:13 cook20     1.275 -> 1.275 h 8 blocks 1289"
  ]
 }
