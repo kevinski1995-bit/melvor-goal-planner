@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:53",
+ "time": "2026-12-24T09:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 5.5,
+ "load": 5.1,
+ "free": 7.5,
  "lp": true,
  "trade": [
-  "09:25:12 range90    123.03 -> 123.03 h, 72 s | 8.78 to 68.78 h: 123.03 -> 123.03 h, free 12.52, program 12.10, 0 of 7 exchanges",
-  "09:30:53 all99      1629.41 -> 1628.43 h, 340 s | 776.47 to 1057.92 h: 1629.41 -> 1629.41 h, free 221.58, program 220.49, 0 of 7 exchanges",
-  "09:34:25 all90      920.86 -> 920.86 h, 211 s | 0.00 to 190.41 h: 920.86 -> 920.86 h, free 210.30, program 209.32, 0 of 7 exchanges",
   "09:36:10 smith99m   755.82 -> 755.72 h, 104 s | 156.13 to 308.99 h: 755.82 -> 755.72 h, free 153.36, program 151.12, 1 of 12 exchanges",
   "09:41:42 all99      1627.95 -> 1627.95 h, 159 s | 478.23 to 764.16 h: 1627.95 -> 1627.95 h, free 252.21, program 251.95, 0 of 0 exchanges",
-  "09:49:13 all90      920.79 -> 920.60 h, 450 s | 277.17 to 820.50 h: 920.79 -> 920.79 h, free 341.52, program 338.22, 0 of 1 exchanges"
+  "09:49:13 all90      920.79 -> 920.60 h, 450 s | 277.17 to 820.50 h: 920.79 -> 920.79 h, free 341.52, program 338.22, 0 of 1 exchanges",
+  "09:54:31 item_Shield_Of_Melee_Power 1942.31 -> 1942.31 h, 318 s | 153.91 to 986.87 h: 1942.31 -> 1942.31 h, free 148.21, program 147.80, 0 of 0 exchanges",
+  "09:55:44 all80      551.47 -> 551.47 h, 72 s | 0.00 to 221.93 h: 551.47 -> 551.47 h, free 211.09, program 245.76, 0 of 0 exchanges",
+  "09:58:35 all99      1626.11 -> 1625.66 h, 170 s | 742.02 to 1043.15 h: 1626.11 -> 1626.11 h, free 257.80, program 257.16, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:43:58 dung_Air_God_Dungeon 53.532 -> 53.532 h 198 blocks 73",
-  "09:46:46 dung_Water_God_Dungeon 139.375 -> 138.352 h 265 blocks 24 mine50@3.2 141.1 | coins 1.02/15 trim 0.00/2 forgo 0.00/7 hoist 0.00/16 invest 0.00/19 guards 0.00/1 stretch 0.00/19 looks 0.00/15 unload 0.00/11 omit 0.",
-  "09:50:28 dung_Earth_God_Dungeon 173.828 -> 170.820 h 350 blocks 226 | stretch 1.24/37 trim 0.98/4 forgo 0.79/12 looks 0.00/0 omit 0.00/15 unload 0.00/14 invest 0.00/16 later 0.00/14 kitchen 0.00/9 guards 0.00/2 hoist 0.0"
+  "09:56:57 all99m     6358.754 -> 6357.709 h 2679 blocks 6 | rungs 12.20/75 ladder 1.00/80 stretch 0.04/77 forgo 0.00/46 unload 0.00/73 omit 0.00/75 coins 0.00/75 later 0.00/77 rotate 0.00/86 hoist 0.00/76 spread 0.00/79",
+  "09:57:55 dung_Dragons_Den 10.549 -> 10.545 h 111 blocks 352 herb50@0.7 10.8",
+  "09:58:27 dung_Miolite_Caves 9.626 -> 9.621 h 57 blocks 145"
  ]
 }
