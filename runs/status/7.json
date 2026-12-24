@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:52",
+ "time": "2026-12-24T00:57",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.7,
- "free": 4.8,
+ "load": 5.3,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "00:24:32 all90      937.18 -> 936.91 h, 211 s | 255.36 to 368.21 h: 937.18 -> 937.18 h, free 93.22, program 92.58, 0 of 7 exchanges",
-  "00:24:36 slay90     236.55 -> 236.55 h, 4 s | 25.17 to 85.17 h: 236.55 -> 236.55 h, free 0.60, program 0.00, 0 of 0 exchanges",
-  "00:28:04 all60      141.48 -> 141.48 h, 207 s | 32.98 to 92.98 h: 141.48 -> 141.48 h, free 46.97, program 46.83, 0 of 7 exchanges",
   "00:40:07 all99m_over 6014.00 -> 6013.69 h, 437 s | 2369.69 to 3422.56 h: 6013.69 -> 6013.69 h, free 842.88, program 817.98, 0 of 7 exchanges",
   "00:42:07 range90    123.65 -> 123.65 h, 119 s | 5.54 to 65.54 h: 123.65 -> 123.65 h, free 15.81, program 15.47, 0 of 7 exchanges",
-  "00:45:30 all90      936.91 -> 936.91 h, 203 s | 257.13 to 399.95 h: 936.91 -> 936.91 h, free 138.06, program 137.77, 0 of 0 exchanges"
+  "00:45:30 all90      936.91 -> 936.91 h, 203 s | 257.13 to 399.95 h: 936.91 -> 936.91 h, free 138.06, program 137.77, 0 of 0 exchanges",
+  "00:52:53 all99m_over 6009.99 -> 6009.99 h, 1 s | stored under other rules",
+  "00:52:55 range90    123.56 -> 123.56 h, 1 s | stored under other rules",
+  "00:52:56 all90      936.29 -> 936.29 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:51:28 all99      1597.916 -> 1597.773 h 1246 blocks 126 | coins 0.14/126 stretch 0.01/83 kitchen 0.00/52 forgo 0.00/48 invest 0.00/89 guards 0.00/21 trim 0.00/12 looks 0.00/78 hoist 0.00/76 later 0.00/226",
-  "00:51:53 dung_Chicken_Coop 0.447 -> 0.447 h 24 blocks 1016",
-  "00:52:14 dung_Undead_Graveyard 0.947 -> 0.947 h 33 blocks 565"
+  "00:54:45 dung_Dragons_Den - -> 10.740 h 114 blocks 367 adopt 10.8",
+  "00:55:24 dung_Earth_God_Dungeon 221.742 -> 217.112 h 381 blocks 0 | forgo 4.09/22 hoist 0.45/19 later 0.07/30 stretch 0.01/18 invest 0.01/30 trim 0.00/3 guards 0.00/6 kitchen 0.00/3 coins 0.00/0 looks 0.00/5",
+  "00:55:43 dung_Miolite_Caves - -> 9.685 h 69 blocks 110 adopt 9.8"
  ]
 }
