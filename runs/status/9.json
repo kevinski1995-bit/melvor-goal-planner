@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:28",
+ "time": "2026-12-24T06:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.2,
+ "load": 5,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "06:05:30 fletch99m_over 960.20 -> 960.20 h, 30 s | 576.59 to 692.72 h: 960.20 -> 960.20 h, free 372.46, program 334.89, 0 of 7 exchanges",
-  "06:08:40 all99      1642.53 -> 1642.53 h, 189 s | 295.53 to 810.87 h: 1642.53 -> 1642.53 h, free 450.90, program 450.24, 0 of 0 exchanges",
   "06:15:57 all90      924.56 -> 924.51 h, 436 s | 385.25 to 544.41 h: 924.56 -> 924.56 h, free 146.09, program 144.43, 0 of 7 exchanges",
   "06:20:24 item_Burning_Madness_Gloves 1797.26 -> 1797.26 h, 267 s | 19.81 to 308.30 h: 1797.26 -> 1797.26 h, free 148.87, program 147.30, 0 of 7 exchanges",
   "06:22:38 all80      551.72 -> 551.72 h, 133 s | 145.74 to 256.05 h: 551.72 -> 551.72 h, free 96.58, program 96.07, 0 of 7 exchanges",
-  "06:24:05 all99      1641.53 -> 1641.53 h, 87 s | 0.00 to 489.15 h: 1641.53 -> 1641.53 h, free 463.40, program 463.65, 0 of 0 exchanges"
+  "06:24:05 all99      1641.53 -> 1641.53 h, 87 s | 0.00 to 489.15 h: 1641.53 -> 1641.53 h, free 463.40, program 463.65, 0 of 0 exchanges",
+  "06:29:59 item_Gods_Enhancement_Superior 1265.26 -> 1243.80 h, 354 s | 309.57 to 1090.61 h: 1248.80 -> 1243.80 h, free 177.63, program 160.09, 2 of 13 exchanges",
+  "06:32:24 all90      924.20 -> 924.20 h, 144 s | 313.99 to 429.77 h: 924.20 -> 924.20 h, free 115.26, program 115.16, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:20:39 smith70    20.879 -> 20.879 h 36 blocks 1756 all70@0.1 20.9",
-  "06:21:11 smith80    54.918 -> 54.849 h 40 blocks 581",
-  "06:23:45 smith90    114.255 -> 114.255 h 79 blocks 1802 near 119.0 | anneal 0.00/61 forgo 0.00/2 hoist 0.00/5 omit 0.00/9 trim 0.00/0 guards 0.00/1 invest 0.00/56 kitchen 0.00/0 unload 0.00/0 coins 0.00/0 looks 0.00/0 la"
+  "06:32:45 cook30     2.351 -> 2.351 h 16 blocks 3209 near 2.4",
+  "06:32:47 cook40     3.348 -> 3.348 h 34 blocks 295",
+  "06:33:17 cook50     5.617 -> 5.617 h 39 blocks 320"
  ]
 }
