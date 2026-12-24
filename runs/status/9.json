@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:18",
+ "time": "2026-12-24T09:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 6,
+ "load": 4.5,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "09:06:20 all99      1630.39 -> 1630.39 h, 138 s | 436.40 to 696.73 h: 1630.39 -> 1630.39 h, free 218.81, program 218.68, 0 of 0 exchanges",
   "09:08:07 all90      921.35 -> 921.35 h, 106 s | 322.62 to 481.07 h: 921.35 -> 921.35 h, free 141.46, program 143.76, 0 of 0 exchanges",
   "09:10:10 item_Shield_Of_Melee_Power 1971.80 -> 1956.70 h, 122 s | 841.03 to 1313.55 h: 1971.78 -> 1971.78 h, free 81.95, program 81.95, 0 of 0 exchanges",
   "09:11:03 all80      551.48 -> 551.48 h, 52 s | 51.15 to 126.01 h: 551.48 -> 551.48 h, free 73.45, program 73.01, 0 of 7 exchanges",
   "09:13:41 all99      1630.39 -> 1630.39 h, 157 s | 523.44 to 927.55 h: 1630.39 -> 1630.39 h, free 375.24, program 374.82, 0 of 0 exchanges",
-  "09:17:41 item_Undead_Essence 1305.53 -> 1305.53 h, 239 s | 0.00 to 381.82 h: 1305.53 -> 1305.53 h, free 270.80, program 268.85, 0 of 7 exchanges"
+  "09:17:41 item_Undead_Essence 1305.53 -> 1305.53 h, 239 s | 0.00 to 381.82 h: 1305.53 -> 1305.53 h, free 270.80, program 268.85, 0 of 7 exchanges",
+  "09:21:05 all90      921.35 -> 921.35 h, 204 s | 10.57 to 272.08 h: 921.35 -> 921.35 h, free 230.27, program 227.43, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:10:18 pray40     12.605 -> 12.605 h 62 blocks 94",
-  "09:11:12 slay50     16.682 -> 16.682 h 72 blocks 153 near 21.1",
-  "09:12:18 pray50     19.757 -> 19.754 h 117 blocks 134"
+  "09:21:37 all99m     6364.993 -> 6363.014 h 2672 blocks 11 | stretch 1.52/78 trim 0.21/76 unload 0.20/81 rotate 0.13/77 ladder 0.05/82 shift 0.00/94 rungs 0.00/81 invest 0.00/79 looks 0.00/81 coins 0.00/0 kitchen 0.00/78 ",
+  "09:22:30 slay60     30.445 -> 30.415 h 100 blocks 104",
+  "09:22:46 all99      1630.392 -> 1630.226 h 1073 blocks 34 | later 0.07/75 trim 0.06/17 kitchen 0.03/83 stretch 0.01/75 invest 0.00/156 guards 0.00/31 omit 0.00/76 looks 0.00/75 hoist 0.00/76 forgo 0.00/19 coins 0.00/75 u"
  ]
 }
