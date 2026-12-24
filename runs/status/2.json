@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:31",
+ "time": "2026-12-24T05:36",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
+ "load": 5.5,
  "free": 4.7,
  "lp": true,
  "trade": [
-  "05:09:11 all99      1645.64 -> 1645.10 h, 482 s | 25.37 to 878.07 h: 1645.64 -> 1645.64 h, free 779.97, program 767.31, 0 of 6 exchanges",
-  "05:10:53 item_Burning_Madness_Gloves 1798.05 -> 1798.05 h, 101 s | 383.65 to 630.96 h: 1798.05 -> 1798.05 h, free 96.51, program 96.40, 0 of 0 exchanges",
   "05:15:29 all99      1645.10 -> 1644.39 h, 275 s | 39.53 to 375.62 h: 1645.10 -> 1645.10 h, free 325.11, program 323.41, 0 of 7 exchanges",
   "05:18:20 all90      926.21 -> 925.15 h, 170 s | 233.44 to 497.35 h: 926.21 -> 926.21 h, free 220.57, program 220.92, 0 of 0 exchanges",
   "05:22:16 item_Gods_Enhancement_Superior 1513.02 -> 1512.75 h, 236 s | 207.02 to 539.11 h: 1512.75 -> 1512.75 h, free 202.52, program 200.17, 0 of 7 exchanges",
-  "05:24:19 all80      552.18 -> 552.18 h, 122 s | 394.90 to 531.98 h: 552.18 -> 552.18 h, free 88.53, program 88.77, 0 of 0 exchanges"
+  "05:24:19 all80      552.18 -> 552.18 h, 122 s | 394.90 to 531.98 h: 552.18 -> 552.18 h, free 88.53, program 88.77, 0 of 0 exchanges",
+  "05:31:52 all99      1643.98 -> 1643.84 h, 452 s | 286.27 to 992.64 h: 1643.98 -> 1643.98 h, free 578.34, program 567.52, 0 of 2 exchanges",
+  "05:33:21 item_Shield_Of_Ranged_Power 1995.02 -> 1995.02 h, 88 s | 710.40 to 1224.33 h: 1995.03 -> 1995.03 h, free 80.52, program 80.52, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:30:34 summ30     3.251 -> 3.251 h 16 blocks 1962 mine30@0.4 3.3",
-  "05:30:52 summ40     6.106 -> 6.106 h 41 blocks 466",
-  "05:31:13 summ50     11.738 -> 11.545 h 44 blocks 1040 near 12.5"
+  "05:34:55 magic10    0.531 -> 0.531 h 22 blocks 2195 slay40@0.0 0.5",
+  "05:35:27 summ90     129.982 -> 129.982 h 176 blocks 58 | hoist 0.00/31 guards 0.00/0 invest 0.00/31 looks 0.00/0 trim 0.00/3 stretch 0.00/19 omit 0.00/14 coins 0.00/0 unload 0.00/28 later 0.00/2 kitchen 0.00/1 forgo 0.00",
+  "05:36:03 magic20    1.106 -> 1.106 h 27 blocks 1386 near 1.3"
  ]
 }
