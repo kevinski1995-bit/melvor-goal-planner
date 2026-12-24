@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:41",
+ "time": "2026-12-24T03:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 4.6,
+ "load": 5.8,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "03:14:46 all60      142.15 -> 142.15 h, 116 s | 31.31 to 91.31 h: 142.15 -> 142.15 h, free 47.16, program 46.99, 0 of 7 exchanges",
-  "03:17:45 all99m_over 6061.06 -> 6057.97 h, 178 s | 3240.25 to 4107.45 h: 6061.02 -> 6061.02 h, free 866.75, program 864.35, 0 of 0 exchanges",
   "03:23:20 item_Shield_Of_Ranged_Power 3241.99 -> 3234.23 h, 334 s | 690.59 to 1316.64 h: 3241.89 -> 3234.23 h, free 572.75, program 540.31, 1 of 9 exchanges",
   "03:26:11 all90      938.95 -> 938.95 h, 170 s | 0.00 to 239.26 h: 938.95 -> 938.95 h, free 215.02, program 213.80, 0 of 7 exchanges",
   "03:33:59 all99      1660.78 -> 1656.85 h, 468 s | 220.16 to 1054.28 h: 1660.78 -> 1660.78 h, free 733.31, program 729.14, 0 of 5 exchanges",
-  "03:36:46 craft99m   933.96 -> 933.96 h, 22 s | 395.90 to 613.65 h: 933.96 -> 933.96 h, free 528.90, program 485.23, 0 of 7 exchanges"
+  "03:36:46 craft99m   933.96 -> 933.96 h, 22 s | 395.90 to 613.65 h: 933.96 -> 933.96 h, free 528.90, program 485.23, 0 of 7 exchanges",
+  "03:42:06 all99      1656.71 -> 1656.70 h, 320 s | 639.55 to 1012.67 h: 1656.71 -> 1656.71 h, free 335.02, program 333.87, 0 of 7 exchanges",
+  "03:43:55 all60      141.97 -> 141.97 h, 108 s | 52.21 to 112.21 h: 141.97 -> 141.97 h, free 35.26, program 34.86, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:38:11 smith70    21.188 -> 20.880 h 39 blocks 1328 agi40@0.1 20.9",
-  "03:38:22 smith80    55.172 -> 55.095 h 43 blocks 510",
-  "03:40:36 smith90    114.256 -> 114.256 h 80 blocks 701 | anneal 0.00/45 trim 0.00/0 unload 0.00/0 forgo 0.00/1 hoist 0.00/3 omit 0.00/6 invest 0.00/77 guards 0.00/1 later 0.00/0 kitchen 0.00/0 coins 0.00/0 looks 0.00/0"
+  "03:41:14 cook10     0.541 -> 0.541 h 6 blocks 5082 agi50@0.2 0.5",
+  "03:41:39 cook20     1.275 -> 1.275 h 8 blocks 1476",
+  "03:42:15 cook30     2.351 -> 2.351 h 16 blocks 3965 near 2.4"
  ]
 }
