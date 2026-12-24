@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T00:53",
+ "time": "2026-12-24T00:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 4.8,
+ "load": 7,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "00:40:35 all99m_over 6014.00 -> 6013.69 h, 367 s | 3307.67 to 4964.94 h: 6013.69 -> 6013.69 h, free 1663.58, program 1595.58, 0 of 7 exchanges",
-  "00:40:45 mine99m_over 456.95 -> 456.95 h, 9 s | 182.24 to 250.15 h: 456.95 -> 456.95 h, free 80.95, program 80.95, 0 of 0 exchanges",
-  "00:44:33 all90      936.91 -> 936.84 h, 228 s | 325.76 to 617.16 h: 936.91 -> 936.91 h, free 223.74, program 222.95, 0 of 7 exchanges",
-  "00:45:52 all99      1597.82 -> 1597.82 h, 78 s | 228.18 to 545.14 h: 1597.82 -> 1597.82 h, free 263.89, program 263.60, 0 of 0 exchanges",
-  "00:46:50 slay90     236.55 -> 236.55 h, 58 s | 4.56 to 66.82 h: 236.55 -> 236.55 h, free 12.24, program 11.32, 0 of 7 exchanges",
-  "00:48:11 all99      1597.82 -> 1597.82 h, 80 s | 74.06 to 494.86 h: 1597.82 -> 1597.82 h, free 368.96, program 368.65, 0 of 0 exchanges"
+  "00:53:35 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
+  "00:53:37 all99m_over 6009.99 -> 6009.99 h, 1 s | stored under other rules",
+  "00:53:38 mine99m_over 456.83 -> 456.83 h, 1 s | stored under other rules",
+  "00:53:39 all90      936.29 -> 936.29 h, 1 s | stored under other rules",
+  "00:55:11 all99      1722.07 -> 1722.07 h, 91 s | 148.02 to 417.56 h: 1722.07 -> 1722.07 h, free 267.48, program 267.24, 0 of 0 exchanges",
+  "00:55:12 slay90     236.55 -> 236.55 h, 1 s | stored under other rules"
  ],
  "plans": [
-  "00:49:36 magic60    18.730 -> 18.730 h 19 blocks 546",
-  "00:50:12 magic70    37.641 -> 37.641 h 31 blocks 1419 rune90@3.7 37.7",
-  "00:52:45 magic80    83.473 -> 83.473 h 37 blocks 3734 near 85.7 | anneal 0.00/97 trim 0.00/0 kitchen 0.00/0 hoist 0.00/5 forgo 0.00/0 invest 0.00/32 looks 0.00/0 later 0.00/1 coins 0.00/0 guards 0.00/0"
+  "00:56:58 fish80     - -> 25.919 h 25 blocks 1817 adopt 25.9",
+  "00:57:32 fish90     - -> 43.672 h 27 blocks 1073 adopt 43.7",
+  "00:58:17 thiev10    - -> 0.737 h 7 blocks 6700 adopt 0.7 near 0.7"
  ]
 }
