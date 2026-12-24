@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:11",
+ "time": "2026-12-24T02:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 5.5,
+ "load": 5.6,
+ "free": 6,
  "lp": true,
  "trade": [
-  "01:52:13 all99      1689.38 -> 1689.38 h, 98 s | 0.00 to 489.38 h: 1689.38 -> 1689.38 h, free 462.01, program 461.85, 0 of 0 exchanges",
-  "01:53:07 all80      557.20 -> 557.20 h, 53 s | 104.53 to 184.30 h: 557.20 -> 557.20 h, free 68.82, program 68.72, 0 of 0 exchanges",
   "01:54:35 dung_Water_God_Dungeon 166.89 -> 166.89 h, 88 s | 18.13 to 78.13 h: 166.89 -> 166.89 h, free 51.53, program 50.95, 0 of 7 exchanges",
   "02:06:59 all99m_over 6104.32 -> 6092.17 h, 743 s | 4236.65 to 5523.89 h: 6104.31 -> 6100.51 h, free 1130.12, program 1065.95, 2 of 4 exchanges",
   "02:09:28 all70      270.20 -> 270.20 h, 148 s | 57.02 to 126.73 h: 270.20 -> 270.20 h, free 63.79, program 62.64, 0 of 7 exchanges",
-  "02:09:30 fish99m_over 434.23 -> 434.23 h, 1 s | stored under other rules"
+  "02:09:30 fish99m_over 434.23 -> 434.23 h, 1 s | stored under other rules",
+  "02:11:18 all99      1684.35 -> 1683.10 h, 108 s | 226.99 to 563.74 h: 1684.35 -> 1684.35 h, free 314.46, program 314.23, 0 of 0 exchanges",
+  "02:12:14 craft99m   936.73 -> 936.73 h, 51 s | 388.97 to 619.89 h: 936.73 -> 936.73 h, free 536.76, program 493.08, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:06:25 rune50     4.594 -> 4.594 h 26 blocks 5546 near 4.8",
-  "02:10:19 all99      1688.301 -> 1684.346 h 1281 blocks 61 | trim 3.92/107 invest 0.03/229 stretch 0.01/82 forgo 0.00/23 coins 0.00/7 hoist 0.00/76 later 0.00/117 guards 0.00/43 kitchen 0.00/53 looks 0.00/76",
-  "02:11:01 rune60     10.327 -> 10.327 h 15 blocks 2868 str80@1.3 10.3"
+  "02:13:04 smith70    21.907 -> 21.374 h 45 blocks 735",
+  "02:13:22 smith80    55.229 -> 55.229 h 38 blocks 1217 mine70@6.8 57.9",
+  "02:15:55 smith90    114.264 -> 114.256 h 80 blocks 1529 near 123.0 | invest 0.01/77 trim 0.00/0 later 0.00/1 forgo 0.00/3 coins 0.00/0 unload 0.00/0 looks 0.00/0 hoist 0.00/7 anneal 0.00/45 guards 0.00/1 kitchen 0.00/0"
  ]
 }
