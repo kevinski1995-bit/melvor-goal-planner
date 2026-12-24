@@ -449,9 +449,27 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   })
   safe(CombatManager, 'combat'); safe(Thieving, 'thieving')
 
+  /* ---- a change of the step. Whatever is to be started or bought has to be the next step of the plan for S.settle seconds without a break, after a new plan just as after a finished step; while plans keep changing it is no longer than four times that. What cannot be taken back also waits until the plan is no first draft any more. Purchases in a row and the step after them count as one change */
+  let took = '', seen = '', since = 0, began = 0, ran = null, okay = new Set()
+  const mark = (b) => `${b.k}|${b.kind === 'combat' ? b.mon || b.dungeon || (b.tasks ? 'tasks' : '') : b.act || b.item || (b.own || []).join() || (b.slots ? 'slots' : b.raze)}`, final = (b) => b.k === 'buy' || (b.mats || []).length > 0 || (b.sells || []).length > 0
+  function settled(b, p) {
+    const s = mark(b), now = Date.now(); if (s !== seen) { seen = s; since = now }
+    if (s === took) { began = 0; ran = b; return true } if (okay.delete(s)) { took = s; ran = b; return true }
+    if (b.k !== 'buy' && G.activity(b).state === 'match' && (S.firm || !final(b))) { took = s; began = 0; ran = b; return true }      // it runs already, for example after loading the game
+    if (!began) { began = Math.max(since, now - 1000); okay.clear() } const span = 1000 * S.settle, left = Math.min(since + span, began + 4 * span) - now, draft = !S.firm && final(b)
+    if (left > 0 || draft) { S.note = left > 0 ? 'a_wait' : 'a_firm'; S.hold = Math.ceil(left / 1000); rest(p); return false }
+    took = s; began = 0; ran = b; okay = new Set(); if (b.k === 'buy') for (const x of p.blocks.slice(p.ptr + 1)) { okay.add(mark(x)); if (x.k !== 'buy') break } return true
+  }
+  /* until then the activity of the step before goes on, unless it uses up what the plan still needs or is a fight that only its own step makes safe */
+  function rest(p) {
+    const a = game.activeAction; if (!a || !ran || G.activity(ran).state !== 'match') return; const need = new Set(p.blocks.slice(p.ptr).flatMap((x) => (x.needs || []).map((z) => z[0])))
+    if (ran.kind === 'combat' && (ran.flee || ran.dungeon) || (ran.needs || []).some((z) => need.has(z[0])) || stacks(ran).some((i) => need.has(i))) a.stop()
+  }
+
   /* ---- once a second */
   function tick() {
     if (!on() || loadingOfflineProgress || game.isGolbinRaid || Date.now() < wait) return; const p = S.plan, b = p.blocks[p.ptr]; if (!b) { if (p.masteries) for (const s in p.masteries) pool({ skill: s }); if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return }      // all that is left is paid from the mastery pool
+    if (!settled(b, p)) return
     if (S.state === 'work' && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
     if (p.rough && S.state === 'work' && Date.now() - S.began < 300000) { S.note = 'a_sort'; return }      // what the plan starts with is about to change
     const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0; want = null; settings(b) } S.note = ''
@@ -471,6 +489,6 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function failed(b) { fails++; if (fails === 4 || fails === 12) recalc(); if (fails > 20) { const m = b.k === 'do' && lacking(b); pause(m ? 'a_lack' : 'a_stuck', m ? { b, item: m.item.id, n: m.n } : { b }) } }
   return {
     tick() { try { tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) pause('a_error', { e: String(e.message || e) }) } },
-    set(v) { if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
+    set(v) { took = ''; began = 0; ran = null; okay.clear(); if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
   }
 }

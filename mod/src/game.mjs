@@ -135,6 +135,11 @@ export function uses() {
 
 /* how far the mastery pool of each skill can be filled (1 = 100 %), with the bonuses and mods of this game; for each familiar whether its tablet was ever made or found */
 export const pools = () => meta.skills.map((id) => { const k = skill(id); if (!k || !k.hasMastery) return 1; const r = game.realms.getObjectByID(REALM), c = k.getBaseMasteryPoolCap(r); return c > 0 ? Math.max(k.getMasteryPoolCap(r), k.getMasteryPoolXP(r)) / c : 1 })
+/* finds that make another plan worth while: new levels of the marks, pets, and the first piece of gear with a bonus that the running step does not make itself */
+export function luck() {
+  const b = S.plan && S.plan.blocks[S.plan.ptr], l = new Set([...game.petManager.unlocked].map((p) => p.id)); for (const id of meta.marks) { const a = game.summoning.actions.getObjectByID(id); for (let n = a ? game.summoning.getMarkLevel(a) : 0; n > 0; n--) l.add(`${id} ${n}`) }
+  for (const id of stock().keys()) if (keep.has(id) && !(b && b.k === 'do' && b.kind !== 'combat' && makes(b, id))) l.add(id); return l
+}
 export const found = () => meta.marks.map((id) => { const a = game.summoning.actions.getObjectByID(id); return a && a.product && game.stats.itemFindCount(a.product) >= 1 ? 1 : 0 })
 
 /* ---- progress of a block. base = values when the block became the current one */
@@ -172,6 +177,25 @@ export function progress(b, base, st = stock()) {
   if (c.t === 'time') { const x = skill(b.skill).xp - base.xp; return { done: x >= b.xp * 0.999, part: Math.max(0, Math.min(1, b.xp > 0 ? x / b.xp : 1)), now: x, goal: b.xp } }
   if (c.t === 'pool') { const v = value(b, st), goal = Math.max(c.rest || 0, 0.5), done = v <= goal; return { done, part: done ? 1 : Math.max(0, Math.min(1, (base.cond - v) / Math.max(1e-9, base.cond - goal))), now: v, goal } }
   const v = value(b, st), goal = c.t === 'fill' ? c.xp - 0.5 : c.t === 'xp' || c.t === 'mastery' ? Math.max(c.xp - 0.01, Math.min(c.xp, xpFor(level(c.xp)))) : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
+}
+/* what the screen shows of a step. A new plan starts to count at the moment it was made for, but the same step goes on: S.steps remembers when each one began, whatever plan it is in, until it is finished */
+const stepKey = (b) => { const c = b.cond || {}; return [b.kind, b.mon || b.dungeon || b.act, c.t, c.item || c.action || c.mark || c.skill || ''].join('|') }
+const runs_ = (b) => (b.dungeon ? clears(b.dungeon) : b.mon ? kills(b.mon) : 0)
+export function begun(b) {
+  const l = S.steps ||= {}, k = stepKey(b); if (!l[k]) { const old = Object.keys(l); if (old.length > 7) delete l[old[0]]; l[k] = { v: value(b, stock()), n: 0, runs: runs_(b) } } return l[k]
+}
+export const finished = (b) => { if (b.k !== 'buy' && S.steps) delete S.steps[stepKey(b)] }
+/* one action of a skill is over; two trees or rocks at once count by the first tree and by every rock */
+export function count(skillId, a) {
+  const b = S.plan && S.plan.blocks[S.plan.ptr]; if (!b || b.k === 'buy' || b.kind === 'combat' || b.kind === 'course' || b.skill !== skillId || activity(b).state !== 'match') return
+  if (b.kind === 'altmagic' || a && (b.turns ? true : a.id === b.act.split('&')[0])) begun(b).n++
+}
+/* {part, have, goal, what} for steps that end with a number of things, otherwise {part, acts, all}: actions, kills or runs since the step began and how many there will be */
+export function shown(b, g) {
+  if (b.k === 'buy') return { part: g.part }; const c = b.cond, s = begun(b), clip = (x) => (g.done ? 1 : Math.max(0, Math.min(1, x || 0)))
+  if (c.t === 'item' || c.t === 'gp' || c.t === 'marks') return { part: clip(g.now / Math.max(1e-9, g.goal)), have: Math.min(Math.floor(g.now + 1e-6), Math.ceil(g.goal)), goal: Math.ceil(g.goal), what: c }
+  const n = b.kind === 'combat' ? runs_(b) - s.runs : s.n, rest = (b.n || 0) * (1 - g.part), part = c.t === 'time' ? n / Math.max(1e-9, n + rest) : (g.now - s.v) / (g.goal - s.v || 1e-9)
+  return b.kind === 'course' || b.tasks || b.parts ? { part: clip(part) } : { part: clip(part), acts: n, all: Math.round(n + rest) }
 }
 /* the block cannot be finished any more: too little GP for the purchase, or the materials are used up before the condition is met (less luck than on average) */
 export function stuck(b, st) {

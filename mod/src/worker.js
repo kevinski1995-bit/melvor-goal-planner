@@ -122,7 +122,7 @@ class GoalSearch extends Search {
 /* the names of everything in the tables, for look-ups */
 function index() { C = new Conv(T); const map = l => new Map(l.map((x, n) => [x, n])); ix = { item: map(T.items), skill: map(T.skills), mast: map(T.mids), mark: map(T.marks), boost: map(T.boosts.map(b => b.key)) } }
 async function init(m) {
-  fresh = async () => m.tables ? JSON.parse(JSON.stringify(m.tables)) : (await fetch(m.tablesUrl)).json(); T = await fresh(); seeds = m.seeds || (m.seedsUrl ? await (await fetch(m.seedsUrl)).json() : {}); index()
+  fresh = async () => m.tables ? JSON.parse(JSON.stringify(m.tables)) : (await fetch(m.tablesUrl)).json(); T = await fresh(); seeds = unpack(m.seeds || (m.seedsUrl ? await (await fetch(m.seedsUrl)).json() : {})); index()
   send({ type: 'meta', model: MODEL, kills: !!withKills, extras: (T.extras || []).map(x => x.id), items: T.items, skills: T.skills, marks: T.marks, mids: T.mids.map((id, n) => [id, T.skills[T.mskill[n]]]), boosts: T.boosts.map(b => [b.key, b.kind, b.ok, b.gp]), dungeons: T.dung.map(d => d.id), monsters: Object.keys(T.mon), fights: [...new Set([...T.acts.filter(a => a.kind === 'combat' && T.mon[a.mon] && a.dung === undefined).map(a => a.mon), ...Object.values(T.dung).flatMap(d => d.mons.map(z => z[0]))])], shopItems: T.shop.map(z => T.items[z[0]]), food: T.food.map(f => T.items[f[0]]), bones: T.bonepts.slice().sort((a, b) => b[1] - a[1]).map(z => T.items[z[0]]), chests: T.open.map(z => T.items[z[0]]), mm: Object.fromEntries(new Core(T, { items: [], xp: [], mxp: [] }).mm.map((l, s) => [T.skills[s], l && [...l]])), allSkills: T.goals.all99.xp.map(z => T.skills[z[0]]), levels: T.unlocks.map(l => l.length),
     acts: T.acts.filter(a => a.kind !== 'combat').map(a => [T.skills[a.skill], a.kind, a.id, a.level, a.xp, a.ms]), sell: T.sell, keep: T.keep, most: [...new Core(T, { items: [], xp: [], mxp: [] }).enough], charges: T.gloves.map(g => T.items[g[0]]), read: T.read.map(i => T.items[i]), crown: T.crown.map(i => T.items[i]), xpt: T.xpt })
 }
@@ -181,12 +181,17 @@ function goalOf(goals) {
   }
   return { label: '', xp: [...xp], items: [...it], gp, mxp: [...mx], buy: [], lost: [], own, ...(fill.size ? { fill: [...fill] } : {}) }
 }
+/* the shipped plans are packed as text and read only when one is asked for: all of them as objects would take several hundred MB */
+function unpack(l) {
+  const kept = new Map(), get = k => { const x = l[k]; if (typeof x !== 'string') return x; let g = kept.get(k); if (!g) { g = JSON.parse(x); if (kept.size > 30) kept.delete(kept.keys().next().value); kept.set(k, g) } return g }
+  return new Proxy(l, { get: (_, k) => typeof k === 'string' && Object.hasOwn(l, k) ? get(k) : undefined })
+}
 /* shipped plans that fit: exact ones, else the next higher and lower level */
 function seedKeys(goals) {
   const out = [[], []]
   const near = (p, L) => { const l = Object.keys(seeds).filter(k => k.startsWith(p) && /^\d+$/.test(k.slice(p.length))).map(k => +k.slice(p.length)).sort((a, b) => a - b); return [l.find(x => x >= L), l.filter(x => x < L).pop()].map(x => x === undefined ? null : p + x) }
   for (const g of goals) {
-    let s = [null, null]; if ((g.t === 'level' || g.t === 'xp') && SEED[g.skill]) s = near(SEED[g.skill], g.level || Math.min(99, T.xpt.filter(x => x <= g.xp).length)); else if (g.t === 'all') s = g.mastery ? [T.pools && Math.max(...T.pools) > 2 && seeds.all99m_over ? 'all99m_over' : 'all99m', 'all99'] : near('all', g.level); else if (g.t === 'dungeon') s = ['dung_' + g.dungeon.split(':')[1], null]; else if (g.t === 'item') s = ['item_' + g.item.split(':')[1], null]
+    let s = [null, null]; if ((g.t === 'level' || g.t === 'xp') && SEED[g.skill]) s = near(SEED[g.skill], g.level || Math.min(99, T.xpt.filter(x => x <= g.xp).length)); else if (g.t === 'all') s = g.mastery ? [T.pools && Math.max(...T.pools) > 2 && seeds.all99m_over ? 'all99m_over' : 'all99m', 'all99'] : near('all', g.level); else if (g.t === 'dungeon') s = ['dung_' + g.dungeon.split(':')[1], null]; else if (g.t === 'item') s = ['item_' + g.item.split(':')[1], null]; else if (g.t === 'mastery') s = near('mast_' + g.action.split(':').slice(1).join('_'), g.level); else if (g.t === 'own') s = ['own_' + g.key.replace(/melvor[A-Z]\w*:/g, '').replace(/:/g, '_'), null]
     for (const n of [0, 1]) if (s[n] && seeds[s[n]]) out[n].push(s[n])
   }
   return out.filter(l => l.length)
@@ -251,6 +256,7 @@ function show(P, pl) {
       if (a.turns) b.turns = a.turns.map(x => x.id); if (g.e) b.easy = true; if (a.kind === 'altmagic') b.combo = a.key.endsWith('~'); if (a.kind === 'cooking') { b.plain = u[0] === 'have' && u[1] === a.out[0][0]; if (g.sd) b.side = g.sd.map(x => T.acts[x].id) }
       if (a.hit) { b.food = P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I); b.ward = g.d >= 0 ? I(g.d) : null; b.prayers = (r.pray || []).map(x => T.prayers.find(p => p.name === x)?.id).filter(x => x) } }
     if (g.f >= 0) b.meal = I(g.f)
+    if (s0.marks && s1.marks) b.luck = T.marks.filter((_, f) => s0.marks[f] < 1 && s1.marks[f] >= 1 && !(u[0] === 'marks' && u[1] === f))      // first marks that come on the side
     if (course) b.course = T.boosts.filter((x, n) => s0.own[n] && x.kind === 'agility').map(x => x.key)
     if (g.p && !P.goal.mxp.length && a.m >= 0 && !combat && !course) { const z = P.copy(s0); try { P.play(z, t0, { ...g, p: 0 }, k, Infinity, []); b.pool = z.pool[a0.skill] > s1.pool[a0.skill] + 1 } catch { b.pool = true } }      // the block spends mastery pool on its own action
     if (s0.ord && !course) { const l = P.order(s0, a0.skill), own = new Set((P.masteries(a0.skill) || []).map(z => z.m)), c = s0.ord.filter(m => own.has(m[0] ?? m)).length; if (l && c) b.ord = l.slice(0, c).map(z => [T.mids[z.m], z.x, z.need]) }      // the pool goes to these masteries first

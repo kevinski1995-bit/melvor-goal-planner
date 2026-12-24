@@ -2,7 +2,7 @@
 /* node mod/test/live.js [folder for pictures]: loads the ZIP with the real mod loader into the real game and plays through the screen */
 const fs = require('fs'), path = require('path'), { open, start } = require('./game.js'), OUT = process.argv[2] || '/tmp/gp', ver = fs.readFileSync(path.join(__dirname, '../VERSION'), 'utf8').trim(); fs.mkdirSync(OUT, { recursive: true })
 let bad = 0; const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) bad++ }
-const loadMod = (page, zip) => page.evaluate(async (b64) => { const f = new File([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], 'gp.zip'); const m = await __gp.parser.parseLocal('Goal Planner', f); m.id ??= 1; __gp.modStore.cacheLoadedMods([m]); __gp.modStore.loaded.push(m.id); await __gp.loader.load(m) }, fs.readFileSync(zip).toString('base64'))
+const loadMod = (page, zip, hold = 1) => page.evaluate(async ([b64, hold]) => { const f = new File([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], 'gp.zip'); const m = await __gp.parser.parseLocal('Goal Planner', f); m.id ??= 1; __gp.modStore.cacheLoadedMods([m]); __gp.modStore.loaded.push(m.id); await __gp.loader.load(m); if (hold) mod.api.goalPlanner.state().settle = hold }, [fs.readFileSync(zip).toString('base64'), hold])
 const S = (page, f) => page.evaluate(`(() => { const S = mod.api.goalPlanner.state(); return (${f})(S) })()`)
 const wait = (page, f, ms = 60000) => page.waitForFunction(`(() => { const S = mod.api.goalPlanner.state(); return (${f})(S) })()`, null, { timeout: ms })
 module.exports = { loadMod, S, wait, ok, OUT, zip: path.join(__dirname, `../goal-planner-v${ver}.zip`), result: () => bad }

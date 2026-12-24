@@ -39,7 +39,7 @@ export function createUI({ S, G, X, act, showBar }) {
   const itemName = (id) => id.startsWith('kills:') ? t('killed', { s: (G.monster(id.slice(6)) || { name: id }).name }) + (id.includes('@') ? t('wearing', { x: itemName(id.split('@')[1]) }) : '') : id === 'currency:SlayerCoins' ? game.slayerCoins.name : id.startsWith('cleared:') ? G.dungeon(id.slice(8)).name : id === 'currency:PrayerPoints' ? 'Prayer Points' : id.startsWith('pet:') ? (game.pets.getObjectByID(id.slice(4)) || { name: id }).name : id.startsWith('tasks:') ? 'Slayer Tasks' : (G.item(id) || G.bought(id) || G.chest(id) || { name: id.split(':').pop() }).name
   const itemPic = (id) => id.startsWith('kills:') ? (G.monster(id.slice(6)) || { media: G.pic('assets/media/main/question.png') }).media : id === 'currency:SlayerCoins' ? game.slayerCoins.media : id.startsWith('cleared:') ? G.dungeon(id.slice(8)).media : (G.item(id) || G.bought(id) || G.chest(id) || (id.startsWith('pet:') && game.pets.getObjectByID(id.slice(4))) || { media: G.pic('assets/media/main/question.png') }).media
   const chips = (l, max = 24) => [l.slice(0, max).map(([id, q]) => h('span', 'gp-chip', img(itemPic(id), 'gp-i-s'), q ? `${num(q)}× ` : '', itemName(id))), l.length > max ? h('span', 'gp-dim', t('more', { n: l.length - max })) : null]
-  function details(b) {
+  function details(b, live_) {
     const r = [], row = (k, ...v) => { if (v.flat(9).filter(Boolean).length) r.push(h('div', 'gp-row', h('span', 'gp-k', t(k)), h('span', 'gp-v', ...v))) }, ids = (l) => chips((l || []).map((i) => [i, 0]))
     if (b.k === 'buy') row('d_cost', b.gp >= 1 && h('span', 'gp-chip', img(G.GP(), 'gp-i-s'), num(b.gp)), chips((b.cost || []).filter((c) => c[1] > 0))); if (b.sale) r.push(h('div', 'gp-hint', t('d_sale'))); if (b.item === 'melvorD:Clue_Chasers_Insignia') r.push(h('div', 'gp-hint', t('d_clue')))
     if (b.sets && b.tasks) row('d_kill', b.sets.filter((x, n) => b.sets.findIndex((y) => y.mon === x.mon) === n).slice(0, 40).map((x) => { const m = game.monsters.getObjectByID(x.mon); return m && h('span', 'gp-chip', img(m.media, 'gp-i-s'), m.name, x.long ? ` (${t('d_long')})` : '') }))
@@ -54,8 +54,9 @@ export function createUI({ S, G, X, act, showBar }) {
     if (b.sets && !b.tasks) { const seen = new Set(); row('d_outs', b.sets.filter((x) => { const k = x.mon + x.at; return !seen.has(k) && seen.add(k) }).map((z) => { const x = game.monsters.getObjectByID(z.mon), s = game.attackStyles.getObjectByID(z.style); return x && h('div', '', h('b', '', `${x.name}${z.at ? ` (${z.at})` : ''}${s ? `, ${s.name}` : ''}: `), ids(z.gear)) })) }
     if (b.outs) row('d_outs', b.outs.map(([m, l]) => { const x = game.monsters.getObjectByID(m); return x && h('div', '', h('b', '', `${x.name}: `), ids(l)) }))
     for (const [k, on] of [['d_easy', b.easy && (b.pot || (b.tabs || []).length)], ['d_plain', b.plain && game.settings.enablePerfectCooking], ['d_combo', b.combo]]) if (on) r.push(h('div', 'gp-hint', t(k)))
+    if (b.luck && b.luck.length) row('d_luck', b.luck.map((i) => game.summoning.actions.getObjectByID(i)).filter(Boolean).map((a) => h('span', 'gp-chip', img(a.media, 'gp-i-s'), t('mark1', { x: a.name }))))
     if (b.flee) r.push(h('div', 'gp-hint', t('d_flee', { x: b.flee })))
-    if (b.k === 'do' && b.n >= 1) r.push(h('div', 'gp-dim', t(b.dungeon ? 'd_runs' : b.kind === 'combat' ? 'd_kills' : 'd_acts', { n: num(Math.round(b.n)) }))); return r
+    if (b.k === 'do' && b.n >= 1 && !live_) r.push(h('div', 'gp-dim', t(b.dungeon ? 'd_runs' : b.kind === 'combat' ? 'd_kills' : 'd_acts', { n: num(Math.round(b.n)) }))); return r
   }
   /* the same action as in the step before: what is different this time */
   const apart = (b) => {
@@ -109,9 +110,14 @@ export function createUI({ S, G, X, act, showBar }) {
   }
 
   /* ---- calculation */
+  /* S.heard: last sign of the search. It works in pieces of a few seconds with a rest after each, so a longer silence means that it does not run */
+  function search(i) {
+    const now = Date.now(), again = dur(Math.max(1, (S.began + act.every - now) / 1000)); if (!i.on) return [t('calcDone')]
+    return now - S.heard < 45000 ? [t('calcOn'), ' ', t('calcFound', { x: dur(Math.max(1, (now - S.better) / 1000)) }), ' ', t('calcAgain', { x: again })] : [t('calcRest', { x: again })]
+  }
   function status() {
     const p = S.meta && S.plan, i = S.info, l = []; if (S.state === 'work') l.push(h('span', 'spinner-border spinner-border-sm text-info mr-2'), p ? t('calcMore', { x: dur(i.elapsed || 0), y: dur(S.budget || 0) }) : t('calcFirst') + (i.tries > 1 ? ` (${i.tries})` : ''))
-    else if (S.state === 'ready' && p) l.push(i.on ? t('calcOn', { x: dur(Math.max(1, (Date.now() - S.better) / 1000)) }) : t('calcDone'), '. ', t('noProof')); if (p && S.first > p.seconds * 1.005 && !S.done) l.push(` ${t('better', { x: dur(S.first - p.seconds) })}.`)
+    else if (S.state === 'ready' && p) l.push(...search(i), ' ', t('noProof')); if (p && S.first > p.seconds * 1.005 && !S.done) l.push(` ${t('better', { x: dur(S.first - p.seconds) })}.`)
     if (S.state === 'reached') l.push(h('div', 'gp-box gp-good', img(G.pic('assets/media/main/completion_log.png'), 'gp-i-l'), h('div', '', h('b', '', t('reached')), h('div', '', t('reachedText')), S.goals.some((g) => g.t === 'task' && G.openTask(g)) ? h('div', '', t('handIn')) : null)))
     if (S.state === 'fail') l.push(h('div', 'gp-box gp-bad', h('b', '', t('fail')), h('div', '', i.kind === 'never' ? never(i.chain) : i.kind === 'unknown' ? t('unknown', { x: i.what }) : i.what && i.kind === 'item' ? t('failItem', { x: itemName(i.what) }) : t('failOther'))))
     E.status.replaceChildren(...l)
@@ -123,7 +129,7 @@ export function createUI({ S, G, X, act, showBar }) {
   }
 
   /* ---- working on its own */
-  const autoText = () => S.why ? t(S.why.why, { x: S.why.x.b ? label(S.why.x.b, G.look(S.why.x.b)) : S.why.x.e || '', n: S.why.x.n, i: S.why.x.item && G.item(S.why.x.item) ? G.item(S.why.x.item).name : '' }) : S.auto ? S.note ? t(S.note) : t('a_on') : t('a_off')
+  const autoText = () => S.why ? t(S.why.why, { x: S.why.x.b ? label(S.why.x.b, G.look(S.why.x.b)) : S.why.x.e || '', n: S.why.x.n, i: S.why.x.item && G.item(S.why.x.item) ? G.item(S.why.x.item).name : '' }) : S.auto ? S.note ? t(S.note, { n: S.hold }) : t('a_on') : t('a_off')
   const autoBtn = () => btn(S.auto ? t('a_pause') : t('a_start'), S.auto ? 'btn-warning' : 'btn-success', (e) => { e.stopPropagation(); act.auto() })
   function autoRow() { live.auto = h('span', S.why ? 'gp-warn' : 'gp-dim'); live.auto.textContent = autoText(); return h('div', 'gp-auto', autoBtn(), live.auto) }
 
@@ -133,11 +139,16 @@ export function createUI({ S, G, X, act, showBar }) {
     const l = G.look(b), part = h('div'), row = autoRow(), txt = h('span', 'gp-left'), dot = h('span', 'gp-dot'), stt = h('span'), tot = h('span'), at = h('span'); live = { b, part, txt, dot, stt, tot, at, auto: live.auto }
     E.now.replaceChildren(h('div', 'gp-box gp-now', h('div', 'gp-h', h('h3', '', t('now')), h('span', 'gp-dim', t('stepOf', { a: S.done + 1, b: S.done + p.blocks.length - p.ptr }))), row,
       h('div', 'gp-now-m', icon(b, l, 'gp-pic-l'), h('div', 'gp-now-t', h('div', 'gp-title', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('div', '', cond(b)), h('div', 'gp-state', dot, stt)), h('div', 'gp-btns', btn(t('open'), 'btn-info', () => G.open(l.page)), p.ptr < p.blocks.length - 1 && btn(t('skip'), 'btn-dark', act.skip))),
-      part, txt, ...details(b), h('div', 'gp-sum', h('div', '', h('span', 'gp-dim', t('leftAll')), tot), h('div', '', h('span', 'gp-dim', t('doneAt')), at)))); tickNow()
+      part, txt, ...details(b, true), h('div', 'gp-sum', h('div', '', h('span', 'gp-dim', t('leftAll')), tot), h('div', '', h('span', 'gp-dim', t('doneAt')), at)))); tickNow()
+  }
+  /* how far a step is: the number of things, or the actions since it began */
+  function reach(b, z) {
+    if (z.what) { const c = z.what, i = c.item || ''; return t('have', { a: num(z.have), b: num(z.goal), x: c.t === 'gp' ? 'GP' : c.t === 'marks' ? t('marks') : i.startsWith('kills:') ? t('kills') : i.startsWith('cleared:') ? t('runs') : itemName(i) }) }
+    return z.acts === undefined ? `${Math.floor(100 * z.part)} %` : t(b.dungeon ? 'r_runs' : b.kind === 'combat' ? 'r_kills' : 'r_acts', { a: num(z.acts), b: num(z.all) })
   }
   function tickNow() {
     const p = S.meta && S.plan, b = live.b; if (!b) return; const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), w = left(p, g.part); live.dot.className = `gp-dot gp-${k}`; live.stt.textContent = s; live.auto.textContent = autoText()
-    live.part.replaceChildren(meter(g.part, 'gp-meter-l')); live.txt.textContent = b.k === 'buy' ? '' : `${Math.floor(100 * g.part)} %, ${t('left', { x: dur(b.dt * (1 - g.part)) })}`; live.tot.textContent = dur(w); live.at.textContent = clock(Date.now() + w * 1000)
+    const z = G.shown(b, g); live.part.replaceChildren(meter(z.part, 'gp-meter-l')); live.txt.textContent = b.k === 'buy' ? '' : `${reach(b, z)}, ${t('left', { x: dur(b.dt * (1 - g.part)) })}`; live.tot.textContent = dur(w); live.at.textContent = clock(Date.now() + w * 1000)
   }
   function next() {
     const p = S.meta && S.plan; if (!p) { E.next.replaceChildren(); return } const from = p.ptr + 1, l = p.blocks.slice(from), n = all ? l.length : Math.min(25, l.length), t0 = p.blocks[p.ptr] ? p.blocks[p.ptr].t : 0
@@ -159,7 +170,7 @@ export function createUI({ S, G, X, act, showBar }) {
       barKey = key; const l = G.look(b), [gm, gs] = goalLook(S.goals[0]), nx = p.blocks.slice(p.ptr + 1, p.ptr + 6), all_ = h('span', 'gp-dim'), st = h('span', 'gp-dim'), dot = h('span'), m = h('div', 'gp-bar-m'), lf = h('span', 'gp-bar-l'); bar._ = { all_, st, dot, m, lf }
       bar.replaceChildren(h('div', 'gp-bar-g', img(gm, 'gp-i', gs), h('div', '', h('b', '', gs + (S.goals.length > 1 ? ` +${S.goals.length - 1}` : '')), all_)), h('div', 'gp-bar-c', icon(b, l), h('div', 'gp-bar-t', h('div', '', dot, h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), ' ', h('span', 'gp-dim', cond(b))), m, st), lf), nx.length > 0 && h('div', 'gp-bar-n', h('span', 'gp-dim', t('after')), nx.map((x) => { const q = G.look(x); return img(q.media, 'gp-i', `${label(x, q)} ${cond(x)}`) })), autoBtn())
     }
-    const _ = bar._; _.dot.className = `gp-dot gp-${k}`; _.st.textContent = S.why ? autoText() : k === 'match' ? '' : s; _.m.replaceChildren(meter(g.part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
+    const _ = bar._; _.dot.className = `gp-dot gp-${k}`; _.st.textContent = S.why ? autoText() : k === 'match' ? '' : s; _.m.replaceChildren(meter(G.shown(b, g).part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
   }
   const visible = () => !page.classList.contains('d-none')
   const ui = { all() { goals(); status(); now(); next(); notes(); drawBar() }, status, bar: drawBar, tick() { if (visible()) tickNow(); drawBar() }, lack() { if (form && form.t === 'task') goals() } }
