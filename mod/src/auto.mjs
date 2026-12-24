@@ -108,10 +108,10 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const p = S.plan; if (!p) return new Set(); if (of === p && at === p.ptr) return named; of = p; at = p.ptr; named = new Set()
     const walk = (x) => { if (typeof x === 'string') named.add(x); else if (x && typeof x === 'object') for (const k in x) if (k !== 'sells' && k !== 'product') walk(x[k]) }; for (const b of p.blocks.slice(p.ptr)) walk(b); return named
   }
-  /* new loot that no later step needs and that is quick to get again, the quickest first: only whole stacks, because only those free a slot. The stock from before the plan stays (S.old), and so do the last piece of anything with a bonus, the goals and what the running step makes */
+  /* new loot that no later step needs and that is quick to get again, the quickest first: only whole stacks, because only those free a slot. Of the stock from before the plan (S.old) only small amounts go that are quick to get again as well (kko 24.12. 9:50 CET), never dust, Raw Poison Fish and bonus pieces, see small in planner.js. What also stays: the last piece of anything with a bonus, the goals and what the running step makes */
   function loot() {
     if (!S.plan || !S.old) return []; const now = S.plan.blocks[S.plan.ptr], need = wanted(), st = G.stock(), goals = new Set(G.plain(S.goals).map((g) => g.item))
-    return [...bank().items.keys()].filter((i) => { const q = G.quick.get(i.id); return q && qty(i) <= q[0] && !(S.old[i.id] > 0) && !G.keeps(i.id) && !G.charged(i.id) && !G.grown(i.id) && sellable(i) && !worn(i) && (st.get(i.id) || 0) >= qty(i) && !need.has(i.id) && !goals.has(i.id) && !(now && now.product === i.id) }).sort((a, b) => qty(a) * G.quick.get(a.id)[1] - qty(b) * G.quick.get(b.id)[1])
+    return [...bank().items.keys()].filter((i) => { const q = G.quick.get(i.id); return q && qty(i) <= q[0] && !(S.old[i.id] > q[2]) && !G.keeps(i.id) && !G.charged(i.id) && !G.grown(i.id) && sellable(i) && !worn(i) && (st.get(i.id) || 0) >= qty(i) && !need.has(i.id) && !goals.has(i.id) && !(now && now.product === i.id) }).sort((a, b) => qty(a) * G.quick.get(a.id)[1] - qty(b) * G.quick.get(b.id)[1])
   }
   function away(i) { const q = qty(i); bank().processItemSale(i, q); if (S.loot[i.id]) S.loot[i.id] = Math.max(0, S.loot[i.id] - q); if (S.gath[i.id]) S.gath[i.id] = Math.max(0, S.gath[i.id] - q); if (S.mark && S.mark.st[i.id]) S.mark.st[i.id] -= q }
   const LOW = 5      // with fewer free slots than this, things without any use go and slots are bought with GP that the plan leaves over
@@ -403,7 +403,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function threat() {
     if (game.activeAction === game.combat) {      // the attack that comes next is known from the moment its timer starts (guard is asked again then). A tenth of the hitpoints is for damage over time
       const e = game.combat.enemy, p = pl(); if (e.hitpoints <= 0) return 0; const least = p.stats.maxHitpoints * 0.1; if (e.nextAction === 'Nothing') return least
-      const plain = e.stats.maxHit * (1 - Math.min(95, p.stats.getResistance(e.damageType)) / 100); if (!e.nextAttack || e.nextAttack === game.normalAttack) return Math.max(least, plain); try { return Math.max(least, e.getAttackMaxDamage(e.nextAttack)) } catch { return Math.max(least, plain) }
+      const plain = e.stats.maxHit * (1 - Math.min(95, p.stats.getResistance(e.damageType)) / 100); try { const m = e.getAttackMaxDamage(e.nextAttack || game.normalAttack); return Math.max(least, e.nextAttack && e.nextAttack !== game.normalAttack ? m : Math.max(m, plain)) } catch { return Math.max(least, plain) }
     }
     const t = game.thieving; return t && game.activeAction === t && t.currentNPC ? Math.floor(t.currentNPC.maxHit * numberMultiplier) : 0
   }
@@ -428,12 +428,20 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (meal || !safely() || game.activeAction === game.combat && (game.combat.paused || !game.combat.fightInProgress)) return      // (no enemy yet: the last one is still known then. In a dungeon that waits, what is put on for the next enemy counts, not what was worn for the last one)
     const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0 || p.hitpoints > m) return; if (m >= p.stats.maxHitpoints || !armed(p)) flee = true
   }
+  /* A foe that takes hitpoints away for good in the course of a fight (Affliction): the plan counts on leaving it once so many percent are gone (b.flee) and on starting anew, long before a hit could kill. That is part of the step and no danger */
+  let most = 0, planned = false
+  function wane() {
+    const b = S.plan && S.plan.blocks[S.plan.ptr], h = pl().stats.maxHitpoints; most = Math.max(most, h)
+    if (b && b.flee > 0 && b.kind === 'combat' && h < most * (1 - (b.flee + 0.5) / 100)) flee = planned = true
+  }
+  ctx.patch(CombatManager, 'onEnemyDeath').after((r) => { const b = S.plan && S.plan.blocks[S.plan.ptr]; if (b && !b.dungeon && pl().food.currentSlot.quantity > 0) fled = wentOut = 0; return r })      // a long step leaves a fight now and then: only several times in a row, without a kill, is a danger
   ctx.patch(Player, 'damage').before((amount) => { try { save(amount) } catch (e) { console.warn('[Goal Planner]', e) } })
   ctx.patch(Player, 'damage').after(() => { try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
   ctx.patch(Player, 'queueNextAction').before(() => { try { snack() } catch (e) { console.warn('[Goal Planner]', e) } })
   ctx.patch(Character, 'queueNextAction').after(function () { if (this === game.combat.enemy) try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
   const safe = (C, who) => ctx.patch(C, 'activeTick').replace(function (o, ...a) {
-    if (on()) ours = true; if (safely()) { if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } if (flee) { flee = false; if (this.stop() !== false) { fled++; return } flee = true } } return o(...a)
+    if (on()) ours = true; if (safely()) { if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } else if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && !flee) try { wane(); if (!flee) guard() } catch { /* no enemy now */ }      // at every tick: a stun, a slow or lost hitpoints can make the hit deadly that is already on its way
+      if (flee) { flee = false; if (this.stop() !== false) { if (planned) { planned = false; most = 0 } else fled++; return } flee = true } } return o(...a)
   })
   safe(CombatManager, 'combat'); safe(Thieving, 'thieving')
 

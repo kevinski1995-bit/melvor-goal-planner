@@ -141,8 +141,8 @@ export const found = () => meta.marks.map((id) => { const a = game.summoning.act
 export function funds(st) { let f = game.gp.amount; const locked = game.bank.lockedItems; for (const [id, q] of st) { const p = sell.get(id); if (!p || charges.has(id)) continue; const i = item(id); if (!i || locked.has(i)) continue; f += free(id, q) * p } return f }
 const mastery = (sk, id) => { const k = skill(sk), a = k && k.actions.getObjectByID(id); return a ? k.getMasteryXP(a) : 0 }
 /* mastery experience that the goals still want in a skill, less what the mastery pool has above its last checkpoint (95 %) */
-/* loot that is quick to get again: item -> [the most that may be sold, seconds for a piece], see quick() in worker.js */
-export let quick = new Map(); export const setQuick = (l) => { quick = new Map((l || []).map(([i, q, s]) => [i, [q, s]])) }
+/* loot that is quick to get again: item -> [the most that may be sold, seconds for a piece, the most of old stock], see quick() in worker.js */
+export let quick = new Map(); export const setQuick = (l) => { quick = new Map((l || []).map(([i, q, s, o]) => [i, [q, s, o || 0]])) }
 export let better = []; export const setBetter = (l) => { better = l || [] }      // see outdone() in auto.mjs
 let want = null; export const setWant = (m) => { want = m }
 function unpaid(s) { let r = 0; const l = want && want[s] || meta.mids.filter((z) => z[1] === s).map((z) => [z[0], xpFor(99)]); for (const [id, x] of l) r += Math.max(0, x - mastery(s, id)); const k = skill(s), m = game.realms.getObjectByID(REALM); return r - Math.max(0, k.getMasteryPoolXP(m) - 0.95 * k.getBaseMasteryPoolCap(m)) }

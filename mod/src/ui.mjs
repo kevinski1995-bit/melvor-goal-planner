@@ -54,6 +54,7 @@ export function createUI({ S, G, X, act, showBar }) {
     if (b.sets && !b.tasks) { const seen = new Set(); row('d_outs', b.sets.filter((x) => { const k = x.mon + x.at; return !seen.has(k) && seen.add(k) }).map((z) => { const x = game.monsters.getObjectByID(z.mon), s = game.attackStyles.getObjectByID(z.style); return x && h('div', '', h('b', '', `${x.name}${z.at ? ` (${z.at})` : ''}${s ? `, ${s.name}` : ''}: `), ids(z.gear)) })) }
     if (b.outs) row('d_outs', b.outs.map(([m, l]) => { const x = game.monsters.getObjectByID(m); return x && h('div', '', h('b', '', `${x.name}: `), ids(l)) }))
     for (const [k, on] of [['d_easy', b.easy && (b.pot || (b.tabs || []).length)], ['d_plain', b.plain && game.settings.enablePerfectCooking], ['d_combo', b.combo]]) if (on) r.push(h('div', 'gp-hint', t(k)))
+    if (b.flee) r.push(h('div', 'gp-hint', t('d_flee', { x: b.flee })))
     if (b.k === 'do' && b.n >= 1) r.push(h('div', 'gp-dim', t(b.dungeon ? 'd_runs' : b.kind === 'combat' ? 'd_kills' : 'd_acts', { n: num(Math.round(b.n)) }))); return r
   }
   /* the same action as in the step before: what is different this time */
