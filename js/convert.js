@@ -22,6 +22,7 @@ class Conv {
     const u = g.u, w = { xp: () => ['xp', T.skills[u[1]], u[2]], have: () => ['have', T.items[u[1]], u[2]], gp: () => ['gp', u[2]], mxp: () => ['mxp', T.mids[u[1]], u[2]], marks: () => ['marks', T.marks[u[1]], u[2]], sec: () => u.length > 3 ? ['sec', u[2], u[1] ? 1 : 0, u[3], u[3] === 'have' ? T.items[u[4]] : u[3] === 'mxp' ? T.mids[u[4]] : u[3] === 'marks' ? T.marks[u[4]] : T.skills[u[4]]] : u[1] ? ['sec', u[2], 1] : ['sec', u[2]], empty: () => ['empty'], pool: () => u[2] ? ['pool', T.skills[u[1]], u[2]] : ['pool', T.skills[u[1]]], fill: () => ['fill', T.skills[u[1]], u[2]], goal: () => ['goal'] }[u[0]](); const f = (g.p && act_(T, g) ? 1 : 0) + (g.h ? 2 : 0) + (g.e ? 4 : 0) + 8 * (g.w || 0); const l = ['do', g.a, this.cname(g), w, f, g.f >= 0 ? T.items[g.f] : '', g.d >= 0 ? T.items[g.d] : '', g.sd ? g.sd.map(n => T.acts[n].key) : 0]; while (l.length > 4 && !l[l.length - 1]) l.pop(); return l
   }
   events(P, pl) {
+    if (P.goal.lib) return undefined      // (the plans of the library are stored without them: nine tenths of the file)
     const T = this.T, out = []
     pl.genes.forEach((g, k) => {
       let [t, s0] = pl.snap[k]; if (g.k === 'ord') { if (g.l) for (const [m, x] of g.l) out.push([t, 'poolfirst', T.mids[m], P.level(x)]); else out.push(g.x ? [t, 'poolfirst', T.mids[g.m], P.level(g.x)] : [t, 'poolfirst', T.mids[g.m]]); return } const st = P.copy(s0), steps = []; P.play(st, t, g, k, Infinity, steps)

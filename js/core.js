@@ -204,6 +204,7 @@ class Core {
     for (let n = 0; n < X.length; n++) { const z = X[n]; if (st.xp[z[0]] + 1e-6 < z[1]) return false }
     for (let n = 0; n < I.length; n++) { const z = I[n]; if (st.items[z[0]] + 1e-6 < z[1]) return false }
     for (let n = 0; n < M.length; n++) { const z = M[n]; if (st.mxp[z[0]] + 1e-6 < z[1]) return false }
+    if (g.own) for (const b of g.own) if (!st.own[b]) return false      // upgrades (their numbers in T.boosts)
     if (g.fill) for (const [s, x] of g.fill) if (st.pool[s] + 1e-3 < x) return false
     return !(g.gp && st.gp + 1e-6 < g.gp && this.funds(st) + 1e-6 < g.gp)
   }
@@ -246,6 +247,18 @@ class Core {
       r.mxp = r.mk * (U * t / (99 * N) + ml * N / 10); r.pool = (L >= 99 ? 0.5 : 0.25) * r.mxp + r.aps * (U / 18500) * Math.floor(this.cap[s] * 0.001) * r.tok
     } else { r.mxp = 0; r.pool = 0 }
     if (r.dy) this.chance(r, st, s, t); if (r.hurt > 0) this.caught(st, r, a, z.gear); return r
+  }
+  /* Seconds until the mastery m of skill s, which gets v XP a second now, is at x. What an action brings grows with the level of its mastery, from 1 to 50 some twentyfold: with the pace of the first level a plan got together twenty times the material that it needs */
+  matures(st, s, m, v, x) {
+    let y = st.mxp[m]; if (y >= x) return 0; if (!(v > 0)) return BIG; const N = this.T.nm[s], b = N / 10, l0 = this.level(y), l1 = this.level(x); if (l1 === l0) return (x - y) / v
+    let t = N; for (const q of this.mOf[s]) { const z = st.mxp[q]; if (z > 0) t += this.level(z) - 1 }
+    const a = this.unl[s][this.level(st.xp[s])] / (99 * N), c = a * t + b * l0; let T = 0; for (let l = l0; y < x; l++) { const e = l < 99 ? Math.min(x, this.X(l + 1)) : x; T += (e - y) * c / (a * (t + l - l0) + b * l); y = e } return T / v
+  }
+  /* The same for n XP more in the mastery pool, for action a with the rates r of now */
+  brims(st, a, r, n) {
+    if (!(n > 0)) return 0; if (!(r.pool > 0)) return BIG; if (r.per || a.m < 0 || !(r.mxp > 0)) return n / r.pool; const s = a.skill, N = this.T.nm[s], b = N / 10, h = this.level(st.xp[s]) >= 99 ? 0.5 : 0.25, more = Math.max(0, r.pool - h * r.mxp)
+    let y = st.mxp[a.m], l = this.level(y), t = N, T = 0; for (const q of this.mOf[s]) { const z = st.mxp[q]; if (z > 0) t += this.level(z) - 1 }
+    const f = this.unl[s][this.level(st.xp[s])] / (99 * N), c = r.mxp / (f * t + b * l); for (;; l++, t++) { const v = c * (f * t + b * l), p = h * v + more, d = l < 99 ? (this.X(l + 1) - y) / v : BIG; if (n <= d * p) return T + n / p; T += d; n -= d * p; y = this.X(l + 1) }
   }
   /* dishes of other categories that cook on the side while a dish cooks (cooking.js: passiveCookingAction): five times as slow, never burnt, the plain dish in its basic amount, no experience; lower prices count, saving ingredients does not.
      Only what is there or can be paid for goes in: without it the side stops, and the block goes on */
@@ -334,7 +347,11 @@ class Core {
     }
     if (o === undefined) {
       let v = new Float64Array(H + 1); o = 0; for (const z of first) { o += z.c(H) / 8; for (let b = 0; b <= z.n && b < H; b++) v[Math.min(H, H - b + 1)] += z.B[b] / 8 }
-      for (let n = 0, m = 1; m > 1e-9 && n < 1e5; n++) { const w = new Float64Array(H + 1); m = 0; for (let h = 1; h <= H; h++) { const x = v[h]; if (!x) continue; m += x; o += x * S.c(h); for (let b = 0; b <= S.n && b < h; b++) w[Math.min(H, h - b + 1)] += x * S.B[b] } v = w }
+      for (let n = 0, m = 1; m > 1e-9 && n < 1e5; n++) {
+        const w = new Float64Array(H + 1); let d = 0; m = 0; for (let h = 1; h <= H; h++) { const x = v[h]; if (!x) continue; m += x; d += x * S.c(h); for (let b = 0; b <= S.n && b < h; b++) w[Math.min(H, h - b + 1)] += x * S.B[b] } o += d
+        let m1 = 0, off = 0; for (let h = 1; h <= H; h++) m1 += w[h]; const r = m1 / m; for (let h = 1; h <= H; h++) off = Math.max(off, Math.abs(w[h] - r * v[h])); v = w; if (off > 1e-13 * m1) continue
+        const q = (m - m1) / m, k = Math.min(99999 - n, q > 0 ? Math.max(0, Math.ceil(Math.log(1e-9 / m) / Math.log1p(-q))) : Infinity); o += q > 1e-15 ? d * (1 - q) * -Math.expm1(k * Math.log1p(-q)) / q : d * k; break      // the hitpoints are spread alike after every beat from now on: the rest (up to the same end) is a geometric series
+      }
     }
     if (M.size > 50000) M.clear(); M.set(key, o); return o
   }
