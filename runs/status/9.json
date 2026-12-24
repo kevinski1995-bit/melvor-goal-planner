@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:03",
+ "time": "2026-12-24T03:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.8,
+ "load": 4.3,
+ "free": 2.9,
  "lp": true,
  "trade": [
-  "02:54:07 all99      1671.02 -> 1666.82 h, 243 s | 518.68 to 837.72 h: 1670.78 -> 1670.78 h, free 298.47, program 298.19, 0 of 0 exchanges",
   "02:55:58 all60      142.21 -> 142.21 h, 110 s | 31.09 to 91.09 h: 142.21 -> 142.21 h, free 47.51, program 46.31, 0 of 7 exchanges",
   "02:57:06 pray99     288.96 -> 288.96 h, 68 s | 0.00 to 165.83 h: 288.96 -> 288.96 h, free 26.08, program 25.99, 0 of 7 exchanges",
   "02:58:52 all99      1666.82 -> 1665.53 h, 105 s | 108.44 to 426.77 h: 1665.53 -> 1665.53 h, free 308.39, program 307.78, 0 of 0 exchanges",
   "03:02:46 all90      940.98 -> 940.98 h, 234 s | 736.68 to 929.93 h: 940.98 -> 940.98 h, free 81.89, program 81.90, 0 of 0 exchanges",
-  "03:03:00 smith99    169.75 -> 169.75 h, 13 s | 6.69 to 66.69 h: 169.75 -> 169.75 h, free 97.36, program 97.36, 0 of 0 exchanges"
+  "03:03:00 smith99    169.75 -> 169.75 h, 13 s | 6.69 to 66.69 h: 169.75 -> 169.75 h, free 97.36, program 97.36, 0 of 0 exchanges",
+  "03:04:28 all80      554.98 -> 554.53 h, 87 s | 124.18 to 212.22 h: 554.98 -> 554.98 h, free 90.63, program 90.52, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:59:37 all90      946.939 -> 940.979 h 927 blocks 290 | later 3.72/140 stretch 1.59/277 forgo 0.41/23 trim 0.22/13 hoist 0.02/68 looks 0.00/75 invest 0.00/75 coins 0.00/0 guards 0.00/10 unload 0.00/117 kitchen 0.00/13",
-  "03:00:51 item_Poison_Virulence_Ring 1934.181 -> 1924.337 h 635 blocks 12 | stretch 8.13/19 unload 0.16/11 later 0.02/16 kitchen 0.00/20 invest 0.00/18 hoist 0.00/17 looks 0.00/18 coins 0.00/4 guards 0.00/19",
-  "03:02:19 item_Shield_Of_Magic_Power 3108.555 -> 3100.375 h 1390 blocks 0 | unload 6.25/15 guards 0.76/26 later 0.03/16 invest 0.00/15 coins 0.00/15 hoist 0.00/17 kitchen 0.00/23 forgo 0.00/8"
+  "03:04:24 item_Shield_Of_Ranged_Power 3241.988 -> 3088.982 h 1331 blocks 14 dung_Impending_Darkness 3089.7 | trim 0.76/15 forgo 0.00/16 unload 0.00/13 guards 0.00/20 looks 0.00/18 coins 0.00/16 later 0.00/16 hoist 0.00/20",
+  "03:07:06 item_Ring_Of_Power 3238.730 -> 3234.349 h 1359 blocks 22 | trim 3.18/15 kitchen 1.20/21 stretch 0.00/19 invest 0.00/18 looks 0.00/18 later 0.00/16 guards 0.00/15 coins 0.00/16",
+  "03:08:13 all99m_over 6074.355 -> 6060.794 h 2944 blocks 18 | shift 10.35/77 invest 1.81/81 stretch 0.89/86 trim 0.26/79 guards 0.17/75 looks 0.01/75 unload 0.00/72 kitchen 0.00/75 later 0.00/75 rotate 0.00/83 coins 0.00/"
  ]
 }
