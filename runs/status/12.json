@@ -1,10 +1,10 @@
 {
- "time": "2026-12-24T01:38",
+ "time": "2026-12-24T01:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.4,
- "free": 5.5,
+ "load": 5.5,
+ "free": 4,
  "lp": true,
  "trade": [
   "01:22:09 all99m_over 6009.77 -> 6009.77 h, 1 s | stored under other rules",
@@ -15,8 +15,8 @@
   "01:37:30 fletch99m  998.48 -> 998.48 h, 84 s | 216.49 to 478.32 h: 998.48 -> 998.48 h, free 355.33, program 342.74, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:33:38 magic20    - -> 1.117 h 26 blocks 2487 adopt 1.1 near 1.4",
-  "01:34:06 magic30    - -> 2.117 h 32 blocks 600 adopt 2.1",
-  "01:35:02 magic40    - -> 3.810 h 42 blocks 980 adopt 3.8 mine99@0.4 3.8"
+  "01:40:23 magic60    - -> 18.730 h 19 blocks 306 adopt 18.7",
+  "01:41:14 magic70    - -> 37.561 h 26 blocks 1375 adopt 37.6 rune70@2.5 37.8",
+  "01:42:35 all99m_over - -> 6431.028 h 2940 blocks 26 adopt 6753.3 | forgo 153.09/78 invest 92.06/84 stretch 44.92/82 rungs 10.60/76 spread 6.08/75 hoist 1.37/78 kitchen 0.00/83 coins 0.00/0 rotate 0.00/76 shift 0.00/93 lo"
  ]
 }
