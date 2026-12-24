@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T01:48",
+ "time": "2026-12-24T01:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.8,
+ "load": 5.3,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "01:43:34 all99m_over 6483.40 -> 6104.32 h, 363 s | 0.00 to 1508.23 h: 6477.08 -> 6477.08 h, free 1421.66, program 1389.61, 0 of 7 exchanges",
   "01:44:52 all70      272.03 -> 272.03 h, 77 s | 99.15 to 159.15 h: 272.03 -> 272.03 h, free 49.95, program 49.95, 0 of 0 exchanges",
   "01:45:04 magic90    191.53 -> 191.53 h, 12 s | 57.53 to 117.53 h: 191.53 -> 191.53 h, free 133.22, program 133.22, 0 of 0 exchanges",
   "01:46:25 all99      1689.38 -> 1689.38 h, 81 s | 214.18 to 488.14 h: 1689.38 -> 1689.38 h, free 281.20, program 280.99, 0 of 0 exchanges",
   "01:46:27 all60      141.45 -> 141.45 h, 1 s | stored under other rules",
-  "01:46:38 wc99m      283.21 -> 283.21 h, 11 s | 23.29 to 83.72 h: 283.21 -> 283.21 h, free 66.78, program 66.78, 0 of 0 exchanges"
+  "01:46:38 wc99m      283.21 -> 283.21 h, 11 s | 23.29 to 83.72 h: 283.21 -> 283.21 h, free 66.78, program 66.78, 0 of 0 exchanges",
+  "01:51:07 all99      1689.38 -> 1689.38 h, 268 s | 392.16 to 850.65 h: 1689.38 -> 1689.38 h, free 412.74, program 410.50, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:47:09 fish10     0.293 -> 0.293 h 5 blocks 24449 fish70 0.3",
-  "01:47:35 fish20     0.700 -> 0.700 h 8 blocks 8032",
-  "01:48:13 fish30     1.722 -> 1.722 h 10 blocks 6894 near 1.7"
+  "01:48:13 fish30     1.722 -> 1.722 h 10 blocks 6894 near 1.7",
+  "01:52:08 all70      272.451 -> 271.935 h 480 blocks 752 chain 544.9 -> 544.9 | invest 0.37/302 stretch 0.08/159 kitchen 0.05/8 looks 0.01/265 trim 0.00/9 forgo 0.00/13 coins 0.00/14 later 0.00/20 hoist 0.00/9 guards 0.00",
+  "01:52:51 fish40     3.280 -> 3.280 h 16 blocks 6666 fish10@0.2 3.3"
  ]
 }
