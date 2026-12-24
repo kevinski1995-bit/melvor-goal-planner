@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:25",
+ "time": "2026-12-24T05:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.2,
+ "load": 4.8,
+ "free": 4.1,
  "lp": true,
  "trade": [
-  "05:04:15 all80      552.41 -> 552.41 h, 153 s | 363.25 to 499.33 h: 552.41 -> 552.41 h, free 61.59, program 61.25, 0 of 7 exchanges",
   "05:08:33 all99      1645.64 -> 1645.37 h, 258 s | 866.50 to 1210.82 h: 1645.64 -> 1645.64 h, free 245.21, program 244.84, 0 of 0 exchanges",
   "05:10:49 dung_Into_the_Mist 737.26 -> 737.26 h, 135 s | 249.64 to 344.33 h: 737.26 -> 737.26 h, free 30.64, program 30.64, 0 of 0 exchanges",
   "05:13:16 all90      926.12 -> 926.12 h, 146 s | 10.53 to 218.89 h: 926.12 -> 926.12 h, free 199.09, program 197.85, 0 of 7 exchanges",
   "05:19:04 all99      1644.39 -> 1643.89 h, 348 s | 568.72 to 1031.24 h: 1644.39 -> 1644.39 h, free 400.12, program 398.24, 0 of 7 exchanges",
-  "05:19:45 fletch99   178.40 -> 178.40 h, 40 s | 0.00 to 60.00 h: 178.40 -> 178.40 h, free 68.39, program 67.90, 0 of 7 exchanges"
+  "05:19:45 fletch99   178.40 -> 178.40 h, 40 s | 0.00 to 60.00 h: 178.40 -> 178.40 h, free 68.39, program 67.90, 0 of 7 exchanges",
+  "05:27:18 all99      1643.89 -> 1643.86 h, 452 s | 0.00 to 1002.35 h: 1643.89 -> 1643.89 h, free 898.53, program 878.86, 0 of 5 exchanges"
  ],
  "plans": [
-  "05:21:55 dung_StrongholdOfMagic 27.109 -> 27.072 h 115 blocks 247",
-  "05:24:49 dung_StrongholdOfDragons 308.956 -> 306.928 h 298 blocks 35 mine50@2.3 315.6 | omit 1.84/31 stretch 0.15/19 kitchen 0.03/7 later 0.01/5 unload 0.00/11 coins 0.00/0 invest 0.00/24 trim 0.00/1 looks 0.00/15 forgo ",
-  "05:24:55 all99      1644.391 -> 1643.864 h 1226 blocks 269 | later 0.39/151 trim 0.10/59 stretch 0.04/346 coins 0.00/2 unload 0.00/106 forgo 0.00/14 guards 0.00/63 omit 0.00/75"
+  "05:24:55 all99      1644.391 -> 1643.864 h 1226 blocks 269 | later 0.39/151 trim 0.10/59 stretch 0.04/346 coins 0.00/2 unload 0.00/106 forgo 0.00/14 guards 0.00/63 omit 0.00/75",
+  "05:27:33 dung_StrongholdOfTheGods 835.784 -> 753.583 h 375 blocks 0 | coins 29.69/25 omit 15.01/16 trim 8.30/7 later 5.99/14 forgo 3.08/8 looks 0.82/15 unload 0.39/13 guards 0.00/0 kitchen 0.00/0 hoist 0.00/22 invest 0.0",
+  "05:29:00 all70      269.355 -> 269.341 h 484 blocks 331 | omit 0.01/225 later 0.01/7 stretch 0.00/156 invest 0.00/154 guards 0.00/13 unload 0.00/53 hoist 0.00/19 forgo 0.00/9 trim 0.00/1 coins 0.00/15 looks 0.00/150 kitc"
  ]
 }
