@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:48",
+ "time": "2026-12-24T08:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.2,
+ "load": 4.3,
+ "free": 3.3,
  "lp": true,
  "trade": [
-  "08:37:56 all99      1628.77 -> 1628.77 h, 166 s | 0.00 to 797.29 h: 1628.77 -> 1628.77 h, free 722.21, program 722.39, 0 of 0 exchanges",
-  "08:38:59 craft99m_over 899.04 -> 899.04 h, 62 s | 271.70 to 672.10 h: 899.04 -> 899.04 h, free 618.28, program 574.90, 0 of 7 exchanges",
   "08:41:04 all99      1628.75 -> 1628.75 h, 124 s | 16.38 to 308.07 h: 1628.75 -> 1628.75 h, free 277.32, program 278.43, 0 of 0 exchanges",
   "08:44:08 all90      921.58 -> 921.57 h, 184 s | 192.61 to 324.33 h: 921.58 -> 921.58 h, free 63.42, program 62.55, 0 of 7 exchanges",
   "08:45:04 fire99m_over 780.26 -> 780.26 h, 55 s | 148.83 to 363.37 h: 780.26 -> 780.26 h, free 284.62, program 280.89, 0 of 7 exchanges",
-  "08:46:56 all80      551.52 -> 551.52 h, 111 s | 44.47 to 194.61 h: 551.52 -> 551.52 h, free 144.17, program 143.61, 0 of 7 exchanges"
+  "08:46:56 all80      551.52 -> 551.52 h, 111 s | 44.47 to 194.61 h: 551.52 -> 551.52 h, free 144.17, program 143.61, 0 of 7 exchanges",
+  "08:48:44 all99      1627.93 -> 1627.93 h, 108 s | 0.00 to 513.09 h: 1627.93 -> 1627.93 h, free 462.81, program 462.44, 0 of 0 exchanges",
+  "08:49:23 hp80       106.12 -> 106.12 h, 38 s | 24.28 to 84.28 h: 106.12 -> 106.12 h, free 1.97, program 1.97, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:39:11 hp50       14.436 -> 14.436 h 51 blocks 129",
-  "08:46:28 all99m_over 5965.164 -> 5960.855 h 3078 blocks 0 | trim 9.70/237 forgo 1.03/186 ladder 0.06/75 hoist 0.00/80 unload 0.00/69 omit 0.00/77 kitchen 0.00/90",
-  "08:47:03 hp60       27.644 -> 27.644 h 78 blocks 151"
+  "08:51:44 hp90       207.590 -> 207.590 h 175 blocks 72 near 240.0 | guards 0.00/0 invest 0.00/26 hoist 0.00/13 trim 0.00/4 unload 0.00/12 later 0.00/0 stretch 0.00/18 omit 0.00/15 looks 0.00/6 kitchen 0.00/0 forgo 0.00/5",
+  "08:52:25 range10    0.355 -> 0.355 h 10 blocks 2621 smith10@0.0 0.4",
+  "08:52:50 range20    0.998 -> 0.998 h 16 blocks 780"
  ]
 }
