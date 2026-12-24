@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:55",
+ "time": "2026-12-24T05:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.6,
+ "load": 4.7,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "04:37:16 all80      552.69 -> 552.69 h, 102 s | 115.32 to 207.16 h: 552.69 -> 552.69 h, free 86.50, program 86.10, 0 of 7 exchanges",
   "04:39:05 all99      1647.04 -> 1647.04 h, 109 s | 241.40 to 617.09 h: 1647.04 -> 1647.04 h, free 359.92, program 359.05, 0 of 0 exchanges",
   "04:41:14 summ99m_over 1592.82 -> 1591.47 h, 128 s | 752.02 to 1198.66 h: 1592.72 -> 1591.47 h, free 806.56, program 659.28, 1 of 10 exchanges",
   "04:47:36 all90      928.83 -> 928.83 h, 382 s | 93.57 to 694.07 h: 928.83 -> 928.83 h, free 415.71, program 414.23, 0 of 7 exchanges",
   "04:51:32 all99      1645.95 -> 1645.73 h, 235 s | 260.09 to 594.28 h: 1645.95 -> 1645.95 h, free 229.00, program 228.18, 0 of 7 exchanges",
-  "04:52:26 agi99m     924.34 -> 924.34 h, 53 s | 221.41 to 514.20 h: 924.34 -> 924.34 h, free 27.16, program 26.58, 0 of 7 exchanges"
+  "04:52:26 agi99m     924.34 -> 924.34 h, 53 s | 221.41 to 514.20 h: 924.34 -> 924.34 h, free 27.16, program 26.58, 0 of 7 exchanges",
+  "04:56:54 all99      1645.73 -> 1645.73 h, 268 s | 90.91 to 406.37 h: 1645.73 -> 1645.73 h, free 275.00, program 269.71, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:54:11 all99      1647.036 -> 1645.730 h 1184 blocks 105 | stretch 1.09/97 trim 0.22/17 hoist 0.00/80 kitchen 0.00/60 coins 0.00/69 later 0.00/75 omit 0.00/75 unload 0.00/58 invest 0.00/167 looks 0.00/78 guards 0.00/25",
-  "04:54:29 dung_Chicken_Coop 0.446 -> 0.446 h 22 blocks 1042",
-  "04:54:54 dung_Undead_Graveyard 0.947 -> 0.943 h 31 blocks 449"
+  "04:57:48 dung_Deep_Sea_Ship 4.237 -> 4.237 h 47 blocks 203",
+  "04:58:31 dung_Volcanic_Cave 19.415 -> 19.415 h 115 blocks 70",
+  "04:59:02 dung_Bandit_Base 2.846 -> 2.809 h 39 blocks 339"
  ]
 }
