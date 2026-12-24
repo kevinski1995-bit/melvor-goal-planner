@@ -1,21 +1,22 @@
 {
- "time": "2026-12-24T11:55",
+ "time": "2026-12-24T12:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.9,
- "free": 9.7,
+ "load": 5.7,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "11:19:17 all90      919.79 -> 919.79 h, 222 s | 330.43 to 597.26 h: 919.79 -> 919.79 h, free 207.24, program 207.71, 0 of 0 exchanges",
-  "11:19:20 astro99    149.87 -> 149.87 h, 3 s | 89.57 to 149.57 h: 149.87 -> 149.87 h, free 41.79, program 41.79, 0 of 0 exchanges",
   "11:20:38 all80      551.45 -> 551.45 h, 77 s | 25.04 to 133.11 h: 551.45 -> 551.45 h, free 105.13, program 103.97, 0 of 7 exchanges",
   "11:28:22 all99      1618.76 -> 1618.76 h, 463 s | 211.53 to 989.09 h: 1618.76 -> 1618.76 h, free 687.27, program 665.24, 0 of 6 exchanges",
-  "11:29:25 fletch99m_over 943.51 -> 943.51 h, 63 s | 451.81 to 594.77 h: 943.51 -> 943.51 h, free 151.79, program 149.79, 0 of 7 exchanges"
+  "11:29:25 fletch99m_over 943.51 -> 943.51 h, 63 s | 451.81 to 594.77 h: 943.51 -> 943.51 h, free 151.79, program 149.79, 0 of 7 exchanges",
+  "11:56:07 all90      919.78 -> 919.78 h, 100 s | 82.02 to 254.99 h: 919.78 -> 919.78 h, free 146.62, program 146.72, 0 of 0 exchanges",
+  "11:56:14 astro99    149.87 -> 149.87 h, 6 s | 58.27 to 118.27 h: 149.87 -> 149.87 h, free 78.86, program 78.86, 0 of 0 exchanges",
+  "11:57:34 all80      551.45 -> 551.45 h, 80 s | 150.25 to 305.36 h: 551.45 -> 551.45 h, free 139.79, program 155.89, 0 of 0 exchanges"
  ],
  "plans": [
-  "11:54:57 fish60     9.238 -> 9.238 h 21 blocks 828",
-  "11:55:07 wc40       1.990 -> 1.990 h 13 blocks 2566 near 2.0",
-  "11:55:28 thiev50    9.067 -> 9.055 h 34 blocks 360"
+  "11:58:15 agi30      1.972 -> 1.972 h 4 blocks 1971",
+  "11:58:27 mast_Whale50 - -> 153.099 h 96 blocks 2825 item_Whale_Perfect@0.0 153.1 | omit 0.00/45 forgo 0.00/2 unload 0.00/0 hoist 0.00/17 looks 0.00/0 trim 0.00/0 invest 0.00/15 kitchen 0.00/4 anneal 0.00/45 coins 0.00/0 ",
+  "11:58:34 dragonaxe  53.660 -> 53.660 h 30 blocks 241"
  ]
 }
