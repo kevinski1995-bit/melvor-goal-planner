@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T05:40",
+ "time": "2026-12-24T05:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.9,
+ "load": 6,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "05:27:19 all90      925.15 -> 925.09 h, 185 s | 285.28 to 493.34 h: 925.12 -> 925.12 h, free 180.88, program 182.77, 0 of 0 exchanges",
-  "05:27:45 att90      113.19 -> 113.19 h, 25 s | 0.00 to 60.00 h: 113.19 -> 113.19 h, free 6.35, program 6.33, 0 of 0 exchanges",
   "05:31:49 all80      552.11 -> 552.11 h, 244 s | 52.78 to 379.53 h: 552.11 -> 552.11 h, free 251.91, program 250.17, 0 of 7 exchanges",
   "05:34:08 all99      1643.90 -> 1643.90 h, 139 s | 203.29 to 558.61 h: 1643.90 -> 1643.90 h, free 346.67, program 346.04, 0 of 0 exchanges",
   "05:34:59 def99      215.75 -> 215.70 h, 50 s | 17.49 to 77.49 h: 215.70 -> 215.70 h, free 7.07, program 6.94, 0 of 7 exchanges",
-  "05:38:08 all90      925.09 -> 925.03 h, 188 s | 143.34 to 273.77 h: 925.05 -> 925.05 h, free 131.45, program 130.05, 0 of 7 exchanges"
+  "05:38:08 all90      925.09 -> 925.03 h, 188 s | 143.34 to 273.77 h: 925.05 -> 925.05 h, free 131.45, program 130.05, 0 of 7 exchanges",
+  "05:44:25 all99      1643.84 -> 1643.84 h, 376 s | 592.77 to 935.48 h: 1643.84 -> 1643.84 h, free 327.08, program 321.27, 0 of 7 exchanges",
+  "05:44:48 fire99m    824.79 -> 824.79 h, 22 s | 326.14 to 584.51 h: 824.79 -> 824.79 h, free 270.04, program 269.93, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:38:19 smith10    0.188 -> 0.188 h 6 blocks 10485",
-  "05:38:37 smith20    0.530 -> 0.530 h 13 blocks 5047",
-  "05:40:53 all60      141.697 -> 141.697 h 403 blocks 258 | invest 0.00/303 kitchen 0.00/2 later 0.00/32 guards 0.00/2 omit 0.00/135 trim 0.00/0 hoist 0.00/27 unload 0.00/58 stretch 0.00/83 forgo 0.00/12 coins 0.00/118 loo"
+  "05:43:58 all99      1643.902 -> 1643.842 h 1227 blocks 0 | invest 0.06/617 coins 0.00/2 trim 0.00/21 omit 0.00/76 forgo 0.00/16 later 0.00/78",
+  "05:44:28 smith70    20.879 -> 20.879 h 37 blocks 729",
+  "05:44:50 smith80    54.918 -> 54.918 h 38 blocks 567"
  ]
 }
