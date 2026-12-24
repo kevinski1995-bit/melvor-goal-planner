@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:51",
+ "time": "2026-12-24T03:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.3,
- "free": 7.7,
+ "load": 4.5,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "03:31:08 all99m_over 6057.97 -> 6046.49 h, 542 s | 4247.97 to 5078.26 h: 6057.97 -> 6057.62 h, free 778.85, program 768.74, 2 of 9 exchanges",
-  "03:31:14 item_Tormented_Ring 321.69 -> 321.69 h, 5 s | 124.12 to 184.15 h: 321.69 -> 321.69 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "03:43:02 all99      1656.71 -> 1656.71 h, 383 s | 568.49 to 881.85 h: 1656.71 -> 1656.71 h, free 294.03, program 286.20, 0 of 7 exchanges",
   "03:47:54 all90      938.33 -> 938.20 h, 292 s | 257.15 to 498.22 h: 938.33 -> 938.33 h, free 199.49, program 197.70, 0 of 7 exchanges",
   "03:49:07 dung_Infernal_Stronghold 147.09 -> 147.09 h, 72 s | 34.37 to 94.37 h: 147.09 -> 147.09 h, free 13.17, program 13.17, 0 of 0 exchanges",
-  "03:51:26 all80      553.61 -> 553.61 h, 138 s | 164.08 to 292.12 h: 553.61 -> 553.61 h, free 105.85, program 106.19, 0 of 0 exchanges"
+  "03:51:26 all80      553.61 -> 553.61 h, 138 s | 164.08 to 292.12 h: 553.61 -> 553.61 h, free 105.85, program 106.19, 0 of 0 exchanges",
+  "03:54:07 all99      1654.86 -> 1652.91 h, 160 s | 233.84 to 694.68 h: 1654.86 -> 1654.86 h, free 419.17, program 418.74, 0 of 0 exchanges",
+  "03:54:56 fletch90   95.05 -> 95.05 h, 49 s | 0.00 to 60.00 h: 95.05 -> 95.05 h, free 61.83, program 61.04, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:40:19 craft80    28.277 -> 28.277 h 37 blocks 208",
-  "03:40:47 craft90    55.063 -> 55.063 h 42 blocks 162",
-  "03:41:26 rune10     0.167 -> 0.167 h 4 blocks 18342 att30@0.0 0.2"
+  "03:55:12 rune70     23.305 -> 23.305 h 27 blocks 1783 magic99@1.8 23.6",
+  "03:55:19 all90      938.329 -> 937.489 h 937 blocks 70 | unload 0.61/111 later 0.14/153 stretch 0.07/79 trim 0.02/12 forgo 0.00/30 coins 0.00/0 guards 0.00/14 kitchen 0.00/30 invest 0.00/76 looks 0.00/76 omit 0.00/150 ho",
+  "03:55:47 rune80     42.531 -> 42.531 h 29 blocks 782"
  ]
 }
