@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T02:53",
+ "time": "2026-12-24T02:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 6.2,
+ "load": 5,
+ "free": 5,
  "lp": true,
  "trade": [
-  "22:32:22 thiev99    228.30 -> 228.30 h, 2 s | 76.60 to 136.60 h: 228.30 -> 228.30 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "22:34:30 all60      142.27 -> 142.27 h, 128 s | 22.45 to 82.45 h: 142.27 -> 142.27 h, free 53.53, program 53.19, 0 of 7 exchanges",
   "02:47:02 all90      946.94 -> 946.94 h, 215 s | 18.65 to 165.57 h: 946.94 -> 946.94 h, free 191.86, program 190.47, 0 of 7 exchanges",
   "02:47:15 wc99m      283.21 -> 283.21 h, 12 s | 29.04 to 93.24 h: 283.21 -> 283.21 h, free 65.48, program 65.48, 0 of 0 exchanges",
   "02:47:48 all80      555.04 -> 555.04 h, 33 s | 0.00 to 152.66 h: 555.04 -> 555.04 h, free 146.21, program 145.96, 0 of 0 exchanges",
-  "02:52:00 all99      1678.77 -> 1670.98 h, 251 s | 0.00 to 263.36 h: 1678.77 -> 1678.77 h, free 301.70, program 300.35, 0 of 7 exchanges"
+  "02:52:00 all99      1678.77 -> 1670.98 h, 251 s | 0.00 to 263.36 h: 1678.77 -> 1678.77 h, free 301.70, program 300.35, 0 of 7 exchanges",
+  "02:54:29 summ99m_over 1612.41 -> 1602.44 h, 148 s | exchange of 8.8 h: program 755.13 -> 736.61 h; plan 1620.74 h, 18.19 h; 5 s FAIL 1 TypeError: Cannot read properties of undefined (reading '0')",
+  "02:56:31 all70      269.51 -> 269.51 h, 121 s | 30.93 to 90.93 h: 269.51 -> 269.51 h, free 58.51, program 58.01, 0 of 7 exchanges"
  ],
  "plans": [
   "02:48:22 craft90    55.065 -> 55.065 h 42 blocks 222",
