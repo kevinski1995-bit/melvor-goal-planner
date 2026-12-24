@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:56",
+ "time": "2026-12-24T05:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 4.3,
+ "load": 6.4,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "04:32:35 all80      552.99 -> 552.98 h, 121 s | 66.49 to 215.77 h: 552.99 -> 552.99 h, free 101.16, program 100.71, 0 of 7 exchanges",
-  "04:39:33 all99      1647.04 -> 1647.04 h, 156 s | 186.90 to 605.76 h: 1647.04 -> 1647.04 h, free 371.26, program 370.78, 0 of 0 exchanges",
-  "04:39:37 att90      113.19 -> 113.19 h, 4 s | 38.68 to 98.68 h: 113.19 -> 113.19 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "04:42:21 all90      930.55 -> 928.83 h, 163 s | 95.13 to 380.09 h: 930.55 -> 930.55 h, free 227.43, program 227.43, 0 of 0 exchanges",
   "04:49:03 all99      1646.03 -> 1645.97 h, 402 s | 0.00 to 355.21 h: 1646.03 -> 1646.03 h, free 334.62, program 333.38, 0 of 7 exchanges",
-  "04:50:03 def99      216.31 -> 216.29 h, 59 s | 28.05 to 88.05 h: 216.31 -> 216.29 h, free 1.10, program 1.03, 1 of 8 exchanges"
+  "04:50:03 def99      216.31 -> 216.29 h, 59 s | 28.05 to 88.05 h: 216.31 -> 216.29 h, free 1.10, program 1.03, 1 of 8 exchanges",
+  "04:58:06 all99      1645.97 -> 1645.64 h, 483 s | 172.40 to 1215.83 h: 1645.97 -> 1645.97 h, free 866.29, program 840.74, 0 of 2 exchanges",
+  "04:59:30 all90      927.53 -> 927.53 h, 83 s | 145.03 to 264.74 h: 927.53 -> 927.53 h, free 117.38, program 117.36, 0 of 0 exchanges",
+  "04:59:58 fire99m    825.76 -> 825.76 h, 27 s | 314.47 to 438.10 h: 825.76 -> 825.76 h, free 146.20, program 146.43, 0 of 0 exchanges",
+  "05:00:44 all80      552.41 -> 552.40 h, 46 s | 73.11 to 169.77 h: 552.41 -> 552.41 h, free 50.59, program 50.56, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:55:08 fletch40   2.690 -> 2.690 h 17 blocks 1669 fletch50 2.7",
-  "04:55:35 fletch60   9.469 -> 9.469 h 42 blocks 1178",
-  "04:56:18 fletch70   20.668 -> 20.657 h 43 blocks 1064 dung_StrongholdOfTheUndead@0.0 20.7"
+  "05:00:24 craft30    0.957 -> 0.957 h 7 blocks 2092",
+  "05:00:42 craft40    2.033 -> 2.033 h 15 blocks 1219",
+  "05:01:07 craft50    4.496 -> 4.496 h 16 blocks 581"
  ]
 }
