@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T06:04",
+ "time": "2026-12-24T06:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.8,
+ "load": 4.7,
+ "free": 3.4,
  "lp": true,
  "trade": [
-  "05:36:38 all90      925.09 -> 925.03 h, 260 s | 241.32 to 460.87 h: 925.05 -> 925.05 h, free 192.28, program 189.32, 0 of 7 exchanges",
-  "05:39:58 item_Relentless_Fury_Ring 1590.00 -> 1588.67 h, 199 s | 288.78 to 507.90 h: 1590.00 -> 1588.67 h, free 133.70, program 131.88, 4 of 12 exchanges",
   "05:42:30 all80      551.89 -> 551.89 h, 152 s | 245.17 to 325.18 h: 551.89 -> 551.89 h, free 52.37, program 52.34, 0 of 0 exchanges",
   "05:49:41 all99      1643.84 -> 1643.18 h, 430 s | 602.98 to 1115.97 h: 1643.84 -> 1643.84 h, free 444.26, program 440.16, 0 of 7 exchanges",
   "05:52:48 item_Stinging_Essence 1184.63 -> 1184.63 h, 187 s | exchange of 0.5 h: program 11.44 -> 11.38 h; plan 1188.25 h, 3.62 h; 12 s FAIL 1 TypeError: U[k] is not iterable",
-  "05:56:50 all90      925.03 -> 925.01 h, 241 s | 0.00 to 536.17 h: 925.03 -> 925.03 h, free 468.01, program 466.63, 0 of 0 exchanges"
+  "05:56:50 all90      925.03 -> 925.01 h, 241 s | 0.00 to 536.17 h: 925.03 -> 925.03 h, free 468.01, program 466.63, 0 of 0 exchanges",
+  "06:04:41 all99      1642.61 -> 1642.25 h, 471 s | 377.11 to 781.31 h: 1642.61 -> 1642.61 h, free 350.94, program 349.29, 0 of 4 exchanges",
+  "06:04:52 mine99m_over 456.28 -> 456.28 h, 10 s | 178.78 to 256.91 h: 456.28 -> 456.28 h, free 80.92, program 80.92, 0 of 0 exchanges"
  ],
  "plans": [
   "05:56:31 rune40     1.985 -> 1.985 h 15 blocks 1888",
