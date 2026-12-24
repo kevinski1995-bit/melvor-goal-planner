@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:19",
+ "time": "2026-12-24T12:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 5.8,
+ "load": 6,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "11:58:38 all90      919.78 -> 919.78 h, 71 s | 128.67 to 289.62 h: 919.78 -> 919.78 h, free 137.55, program 137.64, 0 of 0 exchanges",
-  "12:03:57 all99      1618.75 -> 1618.75 h, 319 s | 732.33 to 998.18 h: 1618.75 -> 1618.75 h, free 228.11, program 227.14, 0 of 7 exchanges",
   "12:04:10 summ99     250.46 -> 250.46 h, 11 s | 97.45 to 177.02 h: 250.46 -> 250.46 h, free 109.75, program 109.75, 0 of 0 exchanges",
   "12:11:40 all99      1618.75 -> 1618.75 h, 333 s | 625.99 to 1076.53 h: 1618.75 -> 1618.75 h, free 376.27, program 366.84, 0 of 7 exchanges",
   "12:12:45 slay80     116.22 -> 116.22 h, 63 s | 0.00 to 60.00 h: 116.22 -> 116.22 h, free 10.63, program 10.43, 0 of 7 exchanges",
-  "12:15:54 all90      919.71 -> 919.71 h, 188 s | 286.20 to 534.20 h: 919.71 -> 919.71 h, free 222.65, program 225.67, 0 of 0 exchanges"
+  "12:15:54 all90      919.71 -> 919.71 h, 188 s | 286.20 to 534.20 h: 919.71 -> 919.71 h, free 222.65, program 225.67, 0 of 0 exchanges",
+  "12:21:08 all99      1618.58 -> 1618.52 h, 313 s | 485.14 to 872.96 h: 1618.58 -> 1618.58 h, free 339.19, program 326.30, 0 of 7 exchanges",
+  "12:21:33 summ99     250.22 -> 250.22 h, 24 s | 61.95 to 121.95 h: 250.22 -> 250.22 h, free 64.04, program 63.88, 0 of 0 exchanges"
  ],
  "plans": [
-  "12:13:51 att50      8.778 -> 8.778 h 52 blocks 67 near 10.4",
-  "12:14:24 att60      16.838 -> 16.823 h 54 blocks 201",
-  "12:17:01 mast_Yew_Longbow99 105.802 -> 105.705 h 101 blocks 2273  105.8 | invest 0.05/61 later 0.04/2 anneal 0.00/64 coins 0.00/0 guards 0.00/3 unload 0.00/0 hoist 0.00/3 omit 0.00/2 trim 0.00/0 forgo 0.00/1 looks 0.00/0"
+  "12:17:01 mast_Yew_Longbow99 105.802 -> 105.705 h 101 blocks 2273  105.8 | invest 0.05/61 later 0.04/2 anneal 0.00/64 coins 0.00/0 guards 0.00/3 unload 0.00/0 hoist 0.00/3 omit 0.00/2 trim 0.00/0 forgo 0.00/1 looks 0.00/0",
+  "12:23:18 all99m     6337.172 -> 6333.482 h 2678 blocks 51 | ladder 8.72/75 shift 3.41/76 trim 0.23/75 stretch 0.00/85 omit 0.00/76 kitchen 0.00/78 rotate 0.00/78 later 0.00/76 hoist 0.00/80 coins 0.00/76 forgo 0.00/41",
+  "12:24:12 att70      30.230 -> 30.230 h 89 blocks 127 near 37.2"
  ]
 }
