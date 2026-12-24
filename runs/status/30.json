@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:40",
+ "time": "2026-12-24T07:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 4.5,
+ "load": 4.8,
+ "free": 2.8,
  "lp": true,
  "trade": [
-  "07:22:10 item_Gods_Enhancement_Scroll_Augmented 970.15 -> 927.81 h, 458 s | 158.24 to 815.36 h: 970.15 -> 970.15 h, free 236.43, program 227.40, 0 of 4 exchanges",
-  "07:24:40 all80      551.68 -> 551.68 h, 149 s | 103.88 to 250.65 h: 551.68 -> 551.68 h, free 121.41, program 120.86, 0 of 7 exchanges",
   "07:29:09 all99      1636.33 -> 1635.83 h, 268 s | 34.54 to 402.74 h: 1636.33 -> 1636.33 h, free 322.97, program 320.83, 0 of 7 exchanges",
   "07:35:16 item_Shield_Of_Melee_Power 1896.08 -> 1891.32 h, 366 s | 0.00 to 1279.48 h: 1896.07 -> 1896.07 h, free 252.17, program 249.57, 0 of 7 exchanges",
   "07:36:50 all90      922.66 -> 922.66 h, 94 s | 17.68 to 198.12 h: 922.66 -> 922.66 h, free 187.54, program 187.11, 0 of 0 exchanges",
-  "07:39:39 all99      1635.66 -> 1635.62 h, 169 s | 532.43 to 876.72 h: 1635.66 -> 1635.66 h, free 322.60, program 321.96, 0 of 0 exchanges"
+  "07:39:39 all99      1635.66 -> 1635.62 h, 169 s | 532.43 to 876.72 h: 1635.66 -> 1635.66 h, free 322.60, program 321.96, 0 of 0 exchanges",
+  "07:41:49 item_Undead_Essence 1280.24 -> 1280.24 h, 130 s | exchange of 0.5 h: program 24.04 -> 24.00 h; plan 1280.41 h, 0.17 h; 12 s FAIL 1 TypeError: U[k] is not iterable",
+  "07:43:17 all99      1635.58 -> 1635.58 h, 87 s | 0.00 to 330.38 h: 1635.58 -> 1635.58 h, free 297.14, program 297.34, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:35:35 item_Relentless_Fury_Gloves 1761.792 -> 1758.625 h 670 blocks 6 | forgo 2.83/33 later 0.34/15 guards 0.00/14 invest 0.00/16 hoist 0.00/22 omit 0.00/16 coins 0.00/0 trim 0.00/18 unload 0.00/18",
-  "07:38:16 item_Poison_Virulence_Gloves 1419.579 -> 1406.192 h 627 blocks 0 behind item_Poison_Virulence_Ring 1415.7 | looks 9.35/16 trim 0.16/7 unload 0.01/16 omit 0.00/15 kitchen 0.00/4 forgo 0.00/21 hoist 0.00/20 guards",
-  "07:38:54 all60      141.490 -> 141.439 h 406 blocks 345 | later 0.04/106 stretch 0.01/230 trim 0.00/1 forgo 0.00/15 unload 0.00/107 looks 0.00/94 kitchen 0.00/11 omit 0.00/75 coins 0.00/170 guards 0.00/8"
+  "07:41:39 item_Spiked_Shell_Gloves 1481.265 -> 1469.477 h 630 blocks 21 | trim 6.84/12 coins 4.82/16 stretch 0.13/16 looks 0.00/15 hoist 0.00/17 kitchen 0.00/3 unload 0.00/13 later 0.00/15 omit 0.00/16 forgo 0.00/12",
+  "07:44:55 item_Gods_Enhancement_2_Augmented 690.060 -> 679.804 h 328 blocks 47 item_Burning_Essence@5.3 694.9 | stretch 4.63/29 trim 3.51/12 unload 1.71/11 forgo 0.13/15 looks 0.02/15 hoist 0.00/24 later 0.00/1 coins 0.00",
+  "07:45:18 item_Gods_Enhancement_Scroll_Augmented 927.815 -> 918.263 h 626 blocks 23 behind hp99 998.4 | forgo 3.74/15 stretch 3.46/19 trim 2.18/18 unload 0.17/14 later 0.00/15 kitchen 0.00/10 invest 0.00/15 coins 0.00/5 h"
  ]
 }
