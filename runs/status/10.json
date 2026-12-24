@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T09:27",
+ "time": "2026-12-24T09:32",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 5,
+ "load": 5.5,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "09:11:10 all99      1630.39 -> 1630.39 h, 484 s | 2.43 to 1043.28 h: 1630.39 -> 1630.39 h, free 917.14, program 913.12, 0 of 5 exchanges",
-  "09:12:50 item_Stinging_Essence 1174.05 -> 1174.05 h, 99 s | 80.11 to 398.77 h: 1174.05 -> 1174.05 h, free 198.69, program 198.35, 0 of 0 exchanges",
-  "09:15:48 all90      921.35 -> 921.35 h, 177 s | 0.00 to 242.18 h: 921.35 -> 921.35 h, free 210.51, program 209.07, 0 of 7 exchanges",
   "09:23:23 all99      1630.31 -> 1629.41 h, 454 s | 31.16 to 1125.24 h: 1630.31 -> 1630.31 h, free 960.72, program 934.19, 0 of 7 exchanges",
   "09:25:23 summ99m_over 1522.58 -> 1522.58 h, 120 s | 1.14 to 277.05 h: 1522.58 -> 1522.58 h, free 380.44, program 378.28, 0 of 7 exchanges",
-  "09:26:57 all99      1629.41 -> 1629.41 h, 93 s | 73.43 to 515.15 h: 1629.41 -> 1629.41 h, free 396.47, program 396.27, 0 of 0 exchanges"
+  "09:26:57 all99      1629.41 -> 1629.41 h, 93 s | 73.43 to 515.15 h: 1629.41 -> 1629.41 h, free 396.47, program 396.27, 0 of 0 exchanges",
+  "09:29:11 all90      921.35 -> 920.85 h, 133 s | 353.58 to 470.95 h: 921.35 -> 921.35 h, free 111.04, program 112.96, 0 of 0 exchanges",
+  "09:30:53 dung_Into_the_Mist 655.63 -> 655.63 h, 102 s | 126.95 to 224.84 h: 655.63 -> 655.63 h, free 29.01, program 28.91, 0 of 7 exchanges",
+  "09:32:25 all80      551.48 -> 551.48 h, 92 s | 149.74 to 310.10 h: 551.48 -> 551.48 h, free 140.31, program 156.51, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:23:48 item_Desecrated_Bones 1360.551 -> 1357.191 h 605 blocks 31 | forgo 1.14/15 trim 0.86/10 later 0.58/17 stretch 0.43/19 unload 0.35/9 omit 0.00/15 hoist 0.00/41 kitchen 0.00/7 coins 0.00/0",
   "09:27:13 item_Poison_Essence 1178.881 -> 1174.587 h 593 blocks 19 | stretch 3.65/14 trim 0.64/15 later 0.01/13 invest 0.00/17 looks 0.00/15 guards 0.00/4 forgo 0.00/15 omit 0.00/15 coins 0.00/0 hoist 0.00/22 unload 0.00/",
-  "09:27:46 item_Spiked_Shell_Ring 1665.790 -> 1660.623 h 588 blocks 16 mine80@18.8 1682.5 | trim 4.89/17 later 0.27/15 omit 0.00/15 coins 0.00/3 stretch 0.00/16 invest 0.00/20 forgo 0.00/15 hoist 0.00/35"
+  "09:27:46 item_Spiked_Shell_Ring 1665.790 -> 1660.623 h 588 blocks 16 mine80@18.8 1682.5 | trim 4.89/17 later 0.27/15 omit 0.00/15 coins 0.00/3 stretch 0.00/16 invest 0.00/20 forgo 0.00/15 hoist 0.00/35",
+  "09:32:30 item_Burning_Madness_Ring 1789.026 -> 1579.638 h 614 blocks 16 behind item_Poison_Virulence_Gloves 1658.5 | trim 56.05/7 stretch 22.78/21 invest 0.00/18 unload 0.00/17 omit 0.00/17 coins 0.00/13 later 0.00/15 ki"
  ]
 }
