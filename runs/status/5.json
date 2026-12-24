@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:23",
+ "time": "2026-12-24T04:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.8,
- "free": 5.1,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "04:08:22 all99m_over 6036.71 -> 6034.53 h, 451 s | exchange of 2.9 h: program 2819.83 -> 2816.48 h; plan 6083.33 h, 46.62 h; 42 s",
-  "04:08:49 herb99     84.03 -> 84.03 h, 11 s | 1.62 to 61.62 h: 84.03 -> 84.03 h, free 79.86, program 79.71, 0 of 0 exchanges",
   "04:09:54 all80      553.17 -> 553.14 h, 65 s | 0.00 to 91.13 h: 553.14 -> 553.14 h, free 109.82, program 109.15, 0 of 7 exchanges",
   "04:14:46 all99      1650.37 -> 1649.38 h, 291 s | 595.95 to 854.24 h: 1650.37 -> 1650.37 h, free 240.16, program 232.57, 0 of 7 exchanges",
   "04:16:12 item_Burning_Madness_Ring 2134.28 -> 2134.28 h, 86 s | 790.47 to 1203.74 h: 2134.28 -> 2134.28 h, free 29.18, program 29.18, 0 of 0 exchanges",
-  "04:20:17 all90      931.76 -> 931.76 h, 244 s | 521.37 to 638.09 h: 931.76 -> 931.76 h, free 56.58, program 56.14, 0 of 7 exchanges"
+  "04:20:17 all90      931.76 -> 931.76 h, 244 s | 521.37 to 638.09 h: 931.76 -> 931.76 h, free 56.58, program 56.14, 0 of 7 exchanges",
+  "04:24:15 all99      1649.38 -> 1648.78 h, 238 s | 45.50 to 246.97 h: 1649.38 -> 1649.38 h, free 251.51, program 249.41, 0 of 7 exchanges",
+  "04:25:21 item_Guardian_Amulet 905.73 -> 905.73 h, 65 s | 295.96 to 550.11 h: 905.73 -> 905.73 h, free 127.37, program 127.34, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:11:43 all20      12.313 -> 12.255 h 160 blocks 619",
-  "04:11:45 all30      30.158 -> 26.942 h 172 blocks 366",
-  "04:12:02 all40      47.090 -> 47.090 h 207 blocks 593"
+  "04:25:35 all60      141.914 -> 141.701 h 404 blocks 1109 | stretch 0.16/387 trim 0.05/0 invest 0.00/150 guards 0.00/2 omit 0.00/75 looks 0.00/26 unload 0.00/53 kitchen 0.00/3 forgo 0.00/13 later 0.00/23 coins 0.00/55 hoi",
+  "04:27:03 all99m     6403.022 -> 6401.447 h 2759 blocks 37 | shift 11.31/75 stretch 1.17/78 looks 0.11/78 unload 0.00/74 hoist 0.00/82 omit 0.00/76 coins 0.00/75 spread 0.00/75 later 0.00/77 kitchen 0.00/87 trim 0.00/33",
+  "04:27:28 slay10     0.774 -> 0.774 h 17 blocks 677"
  ]
 }
