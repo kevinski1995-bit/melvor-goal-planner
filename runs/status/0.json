@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T07:04",
+ "time": "2026-12-24T07:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 6.2,
+ "load": 4.8,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "06:43:02 all90      924.20 -> 924.20 h, 86 s | 138.15 to 272.62 h: 924.20 -> 924.20 h, free 131.83, program 132.96, 0 of 0 exchanges",
   "06:50:39 all99      1641.17 -> 1641.17 h, 456 s | 771.08 to 978.37 h: 1641.17 -> 1641.17 h, free 159.54, program 154.47, 0 of 7 exchanges",
   "06:50:41 agi99      243.55 -> 243.55 h, 2 s | 85.39 to 145.39 h: 243.55 -> 243.55 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "06:53:42 all99      1641.17 -> 1641.17 h, 180 s | 119.29 to 466.27 h: 1641.17 -> 1641.17 h, free 343.99, program 343.65, 0 of 0 exchanges",
   "06:58:30 all90      924.20 -> 923.52 h, 287 s | 0.00 to 270.46 h: 924.20 -> 924.20 h, free 235.37, program 233.46, 0 of 7 exchanges",
-  "07:02:04 cook99m    663.79 -> 663.79 h, 213 s | 280.13 to 600.78 h: 663.79 -> 663.79 h, free 305.80, program 304.74, 0 of 7 exchanges"
+  "07:02:04 cook99m    663.79 -> 663.79 h, 213 s | 280.13 to 600.78 h: 663.79 -> 663.79 h, free 305.80, program 304.74, 0 of 7 exchanges",
+  "07:05:39 all80      551.71 -> 551.68 h, 214 s | 138.12 to 278.38 h: 551.71 -> 551.71 h, free 117.67, program 117.23, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:03:35 magic20    1.106 -> 1.104 h 27 blocks 252",
-  "07:03:36 magic10    0.531 -> 0.531 h 22 blocks 1001 pray10@0.0 0.5",
-  "07:04:04 magic30    2.112 -> 2.112 h 35 blocks 317"
+  "07:06:49 all40      46.933 -> 46.928 h 201 blocks 409",
+  "07:07:37 magic70    37.465 -> 37.465 h 31 blocks 695 magic90@1.8 38.4",
+  "07:08:52 all99m_over 5995.079 -> 5989.815 h 3052 blocks 44 | ladder 2.74/76 stretch 2.29/191 rotate 0.28/91 trim 0.00/76 guards 0.00/77 shift 0.00/82 looks 0.00/80 omit 0.00/75 unload 0.00/66"
  ]
 }
