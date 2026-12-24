@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T08:23",
+ "time": "2026-12-24T08:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.9,
+ "load": 4.6,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "08:05:35 all99      1630.34 -> 1630.32 h, 237 s | 164.12 to 594.51 h: 1630.34 -> 1630.34 h, free 381.62, program 380.28, 0 of 7 exchanges",
   "08:06:49 all90      921.82 -> 921.82 h, 73 s | 153.94 to 309.48 h: 921.82 -> 921.82 h, free 133.97, program 133.77, 0 of 0 exchanges",
   "08:13:49 item_Guardian_Amulet 656.94 -> 656.94 h, 419 s | 85.22 to 445.87 h: 656.94 -> 656.94 h, free 115.81, program 114.73, 0 of 7 exchanges",
   "08:15:14 all80      551.55 -> 551.55 h, 84 s | 121.47 to 198.34 h: 551.55 -> 551.55 h, free 75.94, program 75.99, 0 of 0 exchanges",
   "08:20:07 all99      1630.15 -> 1629.53 h, 293 s | 115.90 to 461.13 h: 1630.15 -> 1630.15 h, free 356.78, program 355.30, 0 of 7 exchanges",
-  "08:23:14 item_Slayer_Leather_Body_Master 1211.49 -> 1151.39 h, 186 s | 29.35 to 278.23 h: 1151.39 -> 1151.39 h, free 128.30, program 125.98, 0 of 7 exchanges"
+  "08:23:14 item_Slayer_Leather_Body_Master 1211.49 -> 1151.39 h, 186 s | 29.35 to 278.23 h: 1151.39 -> 1151.39 h, free 128.30, program 125.98, 0 of 7 exchanges",
+  "08:25:36 all90      921.78 -> 921.78 h, 141 s | 12.45 to 188.85 h: 921.78 -> 921.78 h, free 197.58, program 196.38, 0 of 7 exchanges"
  ],
  "plans": [
-  "08:21:26 magic10    0.531 -> 0.531 h 22 blocks 844",
-  "08:22:02 magic20    1.104 -> 1.104 h 27 blocks 1759 near 1.5",
-  "08:23:31 all50      69.607 -> 69.605 h 302 blocks 21 | trim 0.00/7 guards 0.00/5 coins 0.00/3 later 0.00/11 stretch 0.00/75 invest 0.00/152 kitchen 0.00/15 unload 0.00/177 hoist 0.00/27 looks 0.00/70 forgo 0.00/24 omit 0"
+  "08:25:48 magic60    18.682 -> 18.682 h 26 blocks 331",
+  "08:26:19 magic70    37.465 -> 37.465 h 31 blocks 177",
+  "08:27:56 all99m_over 5972.022 -> 5965.850 h 3081 blocks 34 | ladder 4.67/77 trim 0.54/76 stretch 0.35/80 rungs 0.34/152 unload 0.23/112 forgo 0.04/64 rotate 0.00/79 invest 0.00/81 coins 0.00/75 hoist 0.00/20"
  ]
 }
