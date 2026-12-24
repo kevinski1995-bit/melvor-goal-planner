@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T02:56",
+ "time": "2026-12-24T03:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 4.2,
+ "load": 5.5,
+ "free": 7.5,
  "lp": true,
  "trade": [
-  "02:31:49 all60      142.21 -> 142.21 h, 135 s | 32.08 to 92.08 h: 142.21 -> 142.21 h, free 47.09, program 46.08, 0 of 7 exchanges",
-  "02:37:04 dung_StrongholdOfTheGods 990.96 -> 990.96 h, 313 s | 0.00 to 413.80 h: 990.96 -> 990.96 h, free 319.32, program 317.17, 0 of 7 exchanges",
-  "02:41:18 all99      1678.77 -> 1678.61 h, 254 s | 532.90 to 937.55 h: 1678.77 -> 1678.61 h, free 378.18, program 371.95, 1 of 9 exchanges",
   "02:45:40 all90      946.35 -> 943.30 h, 261 s | 0.00 to 606.24 h: 946.35 -> 946.35 h, free 519.77, program 518.40, 0 of 0 exchanges",
   "02:50:07 fletch99m_over 972.87 -> 972.82 h, 266 s | 575.43 to 820.42 h: 972.82 -> 972.82 h, free 394.37, program 356.83, 0 of 7 exchanges",
-  "02:50:38 all80      555.04 -> 555.04 h, 30 s | 43.85 to 175.24 h: 555.04 -> 555.04 h, free 123.63, program 123.55, 0 of 0 exchanges"
+  "02:50:38 all80      555.04 -> 555.04 h, 30 s | 43.85 to 175.24 h: 555.04 -> 555.04 h, free 123.63, program 123.55, 0 of 0 exchanges",
+  "02:57:58 all99      1670.10 -> 1666.82 h, 439 s | 30.26 to 960.71 h: 1668.78 -> 1668.78 h, free 826.65, program 815.35, 0 of 6 exchanges",
+  "02:59:53 item_Burning_Madness_Gloves 2392.23 -> 2392.23 h, 115 s | 965.51 to 1400.17 h: 2392.23 -> 2392.23 h, free 30.09, program 29.91, 0 of 7 exchanges",
+  "03:01:10 all70      269.51 -> 269.51 h, 77 s | 159.31 to 219.31 h: 269.51 -> 269.51 h, free 32.03, program 33.82, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:48:50 fire40     1.476 -> 1.476 h 11 blocks 9791 near 1.5",
-  "02:49:16 fire50     3.465 -> 3.465 h 17 blocks 3664",
-  "02:49:58 fire60     7.866 -> 7.866 h 18 blocks 4785 item_Desecrated_Bones@0.0 7.9"
+  "02:59:10 all99m_over 6074.624 -> 6068.305 h 2931 blocks 42 | trim 3.00/79 shift 2.52/76 rungs 1.52/82 forgo 0.76/80 stretch 0.60/77 spread 0.12/75 later 0.07/76 guards 0.00/75 looks 0.00/86 hoist 0.00/77 invest 0.00/31",
+  "02:59:49 fire70     17.850 -> 17.850 h 17 blocks 2119 near 19.4",
+  "03:00:18 fire80     36.175 -> 36.175 h 85 blocks 1278"
  ]
 }
