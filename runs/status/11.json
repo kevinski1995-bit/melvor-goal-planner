@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:38",
+ "time": "2026-12-24T03:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.2,
- "free": 4,
+ "load": 4.5,
+ "free": 7.2,
  "lp": true,
  "trade": [
-  "03:27:21 all99m_over 6057.97 -> 6046.49 h, 345 s | 2218.21 to 3928.80 h: 6057.97 -> 6057.97 h, free 1360.19, program 1321.95, 0 of 7 exchanges",
-  "03:29:12 all99      1657.39 -> 1657.14 h, 111 s | 293.41 to 562.67 h: 1657.39 -> 1657.39 h, free 216.69, program 216.49, 0 of 0 exchanges",
-  "03:30:39 summ99     385.62 -> 371.65 h, 86 s | 196.34 to 259.17 h: 385.41 -> 371.65 h, free 177.83, program 143.37, 7 of 14 exchanges",
-  "03:31:37 all99      1657.13 -> 1657.13 h, 58 s | 0.00 to 273.76 h: 1657.13 -> 1657.13 h, free 298.63, program 298.91, 0 of 0 exchanges",
   "03:33:13 all80      554.27 -> 554.27 h, 96 s | exchange of 0.5 h: program 77.12 -> 77.07 h; plan 554.55 h, 0.28 h; 2 s FAIL 1 TypeError: U[k] is not iterable",
-  "03:35:40 dung_Impending_Darkness 3084.14 -> 3082.17 h, 146 s | 2000.01 to 2593.80 h: 3082.87 -> 3082.17 h, free 243.14, program 242.27, 2 of 9 exchanges"
+  "03:35:40 dung_Impending_Darkness 3084.14 -> 3082.17 h, 146 s | 2000.01 to 2593.80 h: 3082.87 -> 3082.17 h, free 243.14, program 242.27, 2 of 9 exchanges",
+  "03:39:20 magic90    191.51 -> 191.51 h, 16 s | 51.07 to 111.07 h: 191.51 -> 191.51 h, free 133.22, program 133.22, 0 of 0 exchanges",
+  "03:41:01 all99      1656.71 -> 1656.58 h, 100 s | 178.15 to 606.63 h: 1656.71 -> 1656.71 h, free 374.44, program 373.64, 0 of 0 exchanges",
+  "03:43:24 all90      938.33 -> 938.33 h, 143 s | 350.07 to 647.49 h: 938.33 -> 938.33 h, free 219.32, program 219.22, 0 of 0 exchanges",
+  "03:43:42 wc99m      283.21 -> 283.21 h, 17 s | 128.99 to 263.17 h: 283.21 -> 283.21 h, free 111.82, program 111.82, 0 of 0 exchanges"
  ],
  "plans": [
-  "00:53:59 round 0: 17 goals, 300 s each",
   "02:09:02 round 0: 17 goals, 300 s each",
-  "02:24:01 round 0: 17 goals, 300 s each"
+  "02:24:01 round 0: 17 goals, 300 s each",
+  "03:39:03 round 0: 17 goals, 300 s each"
  ]
 }
