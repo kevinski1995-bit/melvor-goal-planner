@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T06:15",
+ "time": "2026-12-24T06:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.4,
- "free": 3.7,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "05:54:28 all90      925.03 -> 925.03 h, 283 s | 139.92 to 433.62 h: 925.03 -> 925.03 h, free 267.38, program 264.18, 0 of 7 exchanges",
-  "05:58:43 item_Poison_Virulence_Gloves 1680.04 -> 1680.04 h, 254 s | 62.67 to 443.93 h: 1680.04 -> 1680.04 h, free 245.59, program 244.66, 0 of 7 exchanges",
-  "05:59:51 all80      551.88 -> 551.88 h, 67 s | 29.54 to 111.67 h: 551.88 -> 551.88 h, free 79.76, program 79.29, 0 of 7 exchanges",
   "06:03:47 all99      1642.61 -> 1642.54 h, 236 s | 627.61 to 890.70 h: 1642.61 -> 1642.61 h, free 241.95, program 236.17, 0 of 7 exchanges",
   "06:07:09 item_Slayer_Wizard_Robes_Master 1380.47 -> 1380.28 h, 202 s | 364.09 to 750.13 h: 1380.47 -> 1380.28 h, free 61.00, program 60.80, 2 of 14 exchanges",
-  "06:11:54 all90      924.56 -> 924.51 h, 284 s | 139.26 to 308.66 h: 924.56 -> 924.56 h, free 143.86, program 143.30, 0 of 7 exchanges"
+  "06:11:54 all90      924.56 -> 924.51 h, 284 s | 139.26 to 308.66 h: 924.56 -> 924.56 h, free 143.86, program 143.30, 0 of 7 exchanges",
+  "06:17:52 all99      1641.98 -> 1641.53 h, 358 s | 326.75 to 810.99 h: 1641.98 -> 1641.98 h, free 450.80, program 446.62, 0 of 7 exchanges",
+  "06:18:16 magic90    168.39 -> 168.39 h, 24 s | 55.21 to 115.21 h: 168.39 -> 168.39 h, free 106.92, program 106.91, 0 of 0 exchanges",
+  "06:20:16 all99      1641.53 -> 1641.53 h, 119 s | 200.41 to 488.31 h: 1641.53 -> 1641.53 h, free 298.79, program 298.45, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:09:20 gp100k     1.894 -> 1.895 h 8 blocks 1461",
-  "06:14:53 all99      1642.537 -> 1641.979 h 1204 blocks 98 | later 0.28/430 stretch 0.27/76 unload 0.00/54 kitchen 0.00/35 omit 0.00/75 invest 0.00/97 guards 0.00/25 forgo 0.00/21",
-  "06:15:33 att10      0.255 -> 0.255 h 11 blocks 4399 herb20@0.0 0.3"
+  "06:18:44 att60      16.914 -> 16.914 h 59 blocks 78",
+  "06:19:38 att70      30.233 -> 30.233 h 89 blocks 185 near 39.8",
+  "06:20:14 all40      46.949 -> 46.943 h 200 blocks 470"
  ]
 }
