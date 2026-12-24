@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T04:42",
+ "time": "2026-12-24T04:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.2,
+ "load": 5.5,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "04:13:31 item_Stinging_Essence 1544.85 -> 1527.32 h, 208 s | 926.95 to 1250.46 h: 1537.51 -> 1537.51 h, free 30.25, program 30.25, 0 of 0 exchanges",
-  "04:20:20 all90      931.76 -> 931.76 h, 408 s | 50.90 to 644.68 h: 931.76 -> 931.76 h, free 458.73, program 454.46, 0 of 7 exchanges",
   "04:25:40 all99      1649.38 -> 1648.78 h, 319 s | 417.07 to 770.51 h: 1649.38 -> 1649.38 h, free 312.39, program 307.22, 0 of 7 exchanges",
   "04:29:45 summ99m    2235.02 -> 2235.02 h, 245 s | 1911.37 to 2185.30 h: 2235.02 -> 2235.02 h, free 228.44, program 212.37, 0 of 7 exchanges",
   "04:33:21 all99      1648.78 -> 1648.50 h, 216 s | 890.22 to 1321.33 h: 1648.78 -> 1648.78 h, free 257.74, program 257.37, 0 of 0 exchanges",
-  "04:36:48 all90      930.81 -> 930.81 h, 206 s | 176.86 to 334.26 h: 930.81 -> 930.81 h, free 84.49, program 83.20, 0 of 7 exchanges"
+  "04:36:48 all90      930.81 -> 930.81 h, 206 s | 176.86 to 334.26 h: 930.81 -> 930.81 h, free 84.49, program 83.20, 0 of 7 exchanges",
+  "04:42:50 all99      1647.04 -> 1647.04 h, 290 s | 846.83 to 1138.37 h: 1647.04 -> 1647.04 h, free 246.52, program 244.49, 0 of 7 exchanges",
+  "04:47:02 item_Stinging_Essence 1196.95 -> 1186.47 h, 251 s | 0.00 to 790.38 h: 1186.47 -> 1186.47 h, free 322.29, program 313.60, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:40:45 magic60    18.682 -> 18.682 h 26 blocks 857 range50@1.0 19.0",
-  "04:41:15 magic70    37.465 -> 37.465 h 31 blocks 208",
-  "04:41:34 summ90     129.982 -> 129.982 h 176 blocks 374 | omit 0.00/20 kitchen 0.00/2 trim 0.00/3 coins 0.00/0 unload 0.00/11 stretch 0.00/54 later 0.00/3 forgo 0.00/1 guards 0.00/0 hoist 0.00/16 looks 0.00/0 invest 0.00"
+  "04:46:28 magic90    191.508 -> 172.070 h 152 blocks 669 magic99 182.4 | stretch 7.49/73 omit 1.48/10 hoist 1.28/14 later 0.04/1 trim 0.03/0 forgo 0.02/2 invest 0.01/33 unload 0.00/0 looks 0.00/0 coins 0.00/0 kitchen 0.00",
+  "04:46:52 fish10     0.293 -> 0.293 h 5 blocks 14870",
+  "04:47:29 fish20     0.700 -> 0.700 h 8 blocks 11735 near 0.7"
  ]
 }
