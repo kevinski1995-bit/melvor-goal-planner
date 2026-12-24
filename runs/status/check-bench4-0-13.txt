@@ -1,0 +1,12 @@
+0 2026-12-24T14:38:30 machine 1
+goal r13 own Multi_Tree + 1000000 GP + Summoning 60 | seeds 89
+goal r73 own Black_Axe | seeds 8
+r13 1 mod | 5:23.64 10:23.64 15:23.39 20:22.92 30:22.30 | 29 
+r13 1 al4 | 5:25.59 10:23.86 15:23.71 20:22.95 30:22.33 | 30 | anneal 16s 5.9, press 1s 5.7, heat 3s 0.5, line 2s 0.0, sooner 2s 0.2, tidy 1s 2.5
+r13 1 sl6 | 5:26.36 10:26.34 15:24.90 20:24.61 30:23.87 | 30 | line 4s 5.4, anneal 14s 0.3, sooner 2s 0.7, heat 3s 0.4, forgo 0s 1.8, cut 1s 1.2
+r13 1 slo6 | 5:36.86 10:31.08 15:27.22 20:25.11 30:24.83 | 55 | anneal 13s 30.4, sooner 2s 3.2, cut 1s 4.9, press 1s 0.0, line 5s 1.0
+r73 1 mod | 5:0.15 10:0.15 15:0.15 20:0.15 30:0.15 | 5 
+r73 1 al4 | 5:0.15 10:0.15 15:0.15 20:0.15 30:0.15 | 6 | line 2s 0.0, anneal 21s 0.0, cross 1s 0.0, tidy 0s 0.0, hoist 0s 0.0
+r73 1 sl6 | 5:0.15 10:0.15 15:0.15 20:0.15 30:0.15 | 6 | anneal 20s 0.0, press 0s 0.0, sooner 2s 0.0, adopt 1s 0.0, line 1s 0.0
+r73 1 slo6 | 5:0.15 10:0.15 15:0.15 20:0.15 30:0.15 | 5 | anneal 18s 0.0, press 0s 0.0, relay 0s 0.0, adopt 1s 0.0, line 0s 0.0, heat 3s 0.0, hoist 0s 0.0, cross 1s 0.0
+done

@@ -1,0 +1,12 @@
+0 2026-12-24T14:38:36 machine 1
+goal r22 5000000 GP | seeds 89
+goal r82 17 Lava_Rune + Herblore 30 | seeds 52
+r22 1 mod | 5:21.75 10:21.75 15:21.72 20:21.25 30:21.16 | 17 
+r22 1 al4 | 5:28.15 10:22.68 15:22.68 20:21.85 30:21.44 | 24 | line 8s 1.5, anneal 14s 27.2, sooner 2s 0.3, omit 2s 0.0, tidy 1s 0.5
+r22 1 sl6 | 5:25.01 10:23.80 15:23.30 20:22.99 30:22.05 | 60 | anneal 18s 6.4, cross 1s 0.0, tidy 1s 2.1, heat 3s 0.0, forgo 0s 4.1
+r22 1 slo6 | 5:23.11 10:22.76 15:21.53 20:21.50 30:21.50 | 41 | anneal 14s 6.2, press 1s 0.9, cut 1s 0.0, line 4s 0.0, heat 3s 0.1, relay 1s 0.0
+r82 1 mod | 5:15.57 10:15.57 15:15.57 20:15.56 30:15.56 | 20 
+r82 1 al4 | 5:15.68 10:15.68 15:15.58 20:15.58 30:15.57 | 20 | anneal 20s 0.0, omit 1s 0.0, tidy 0s 0.6, cross 1s 0.0, line 1s 0.0, cut 0s 0.0, sooner 2s 0.0
+r82 1 sl6 | 5:15.57 10:15.57 15:15.09 20:13.48 30:12.89 | 21 | anneal 17s 7.2, hoist 0s 0.0, line 6s 11.0, forgo 0s 0.6, press 0s 0.0
+r82 1 slo6 | 5:12.90 10:12.90 15:12.89 20:12.89 30:12.88 | 18 | anneal 15s 0.0, forgo 0s 0.0, line 2s 0.0, cut 0s 0.1, sooner 4s 0.0, relay 0s 0.0
+done
