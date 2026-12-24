@@ -214,7 +214,8 @@ function show(P, pl) {
     }
     const steps = [], u = g.u, st = P.copy(s0), used = new Map(), a0 = P.act(g.a), combat = a0.kind === 'combat', course = a0.kind === 'course'; let n = 0, r = null, long = -1
     P.watch = (s, x, dt) => { if (!course) n += x.aps * dt; for (const z of x.neg) if (x.iq[z] < 0) used.set(x.it[z], (used.get(x.it[z]) || 0) - x.iq[z] * dt); if (dt > long) { long = dt; r = x } }      // r: what holds for the longest time
-    try { P.play(st, t0, g, k, Infinity, steps) } finally { P.watch = null } if (!steps.length || b.dt < 0.5) return
+    st.cm = s0.cm; st.ok = s0.ok; P.did = 0; P.pre_ = s0      // (exactly as the planner itself plays it: simulate)
+    try { P.play(st, t0, g, k, Infinity, steps) } catch (e) { if (!(e instanceof Short) || !steps.length) throw e } finally { P.watch = null; P.pre_ = null } if (!steps.length || b.dt < 0.5) return
     const a = steps[steps.length - 1][0]
     if (!combat && n > 0.001 && n < 1) { for (const [i, q] of used) used.set(i, q / n); n = 1 }      // less than one action: it has to be done as a whole
     Object.assign(b, { k: 'do', kind: a0.kind, act: course ? null : a.id, skill: S(a0.skill), n, xp: s1.xp[a0.skill] - s0.xp[a0.skill], xp1: s1.xp[a0.skill], needs: [...used].filter(z => z[1] >= 0.02).map(([i, q]) => [I(i), Math.ceil(q)]), mats: [...used].filter(([i, q]) => P.mat[i] && q - s0.items[i] >= 0.02).map(([i, q]) => [I(i), Math.ceil(q - s0.items[i])]) })
@@ -376,7 +377,9 @@ async function plan(m) {
       if (P.score(best) < was * 0.9995) gain = Date.now(); post('better'); send({ type: 'on', id: m.id, elapsed: el(), idle: (Date.now() - gain) / 1000 })
       await new Promise(r => setTimeout(r, (Date.now() - t) * (1 / share - 1)))
     }
-  } catch (e) { send({ type: 'fail', id: m.id, kind: e && e.kind || 'error', what: e && e.what !== undefined && typeof e.what === 'string' ? e.what : null, error: e && e.stack ? e.stack.split('\n').slice(0, 10).join(' ') : null }) }
+  } catch (e) {
+    if (e instanceof Short && best && sent < Infinity) { console.warn('[Goal Planner] search ended early', e.kind); return send({ type: 'fail', id: m.id, kind: e.kind, over: true }) }      // the plan that is shown stays
+    send({ type: 'fail', id: m.id, kind: e && e.kind || 'error', what: e && e.what !== undefined && typeof e.what === 'string' ? e.what : null, error: e && e.stack ? e.stack.split('\n').slice(0, 10).join(' ') : null }) }
 }
 setInterval(() => send({ type: 'beat' }), 1000)      // timers of the page are slowed down while its tab is hidden, those of a worker are not
 let synced = Promise.resolve()
