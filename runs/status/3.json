@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T03:21",
+ "time": "2026-12-24T03:26",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.3,
+ "load": 4.5,
+ "free": 3.3,
  "lp": true,
  "trade": [
-  "02:53:17 all60      142.21 -> 142.21 h, 118 s | 0.00 to 60.00 h: 142.21 -> 142.21 h, free 43.23, program 42.39, 0 of 7 exchanges",
   "03:01:47 all99m_over 6069.95 -> 6066.62 h, 509 s | 3357.97 to 4505.54 h: 6069.95 -> 6069.95 h, free 1122.99, program 1090.36, 0 of 3 exchanges",
   "03:07:06 item_Gods_Enhancement_2_Augmented 1189.58 -> 1189.09 h, 318 s | 228.72 to 538.30 h: 1189.58 -> 1189.09 h, free 220.11, program 219.28, 3 of 11 exchanges",
   "03:13:25 all90      940.71 -> 940.71 h, 379 s | 77.68 to 472.96 h: 940.71 -> 940.71 h, free 338.84, program 337.59, 0 of 7 exchanges",
   "03:15:29 all99      1662.24 -> 1662.24 h, 124 s | 288.29 to 542.99 h: 1662.24 -> 1662.24 h, free 217.94, program 217.74, 0 of 0 exchanges",
-  "03:19:45 item_Ring_Of_Power 3238.73 -> 3080.08 h, 255 s | 359.18 to 1123.31 h: 3238.73 -> 3238.73 h, free 668.44, program 646.07, 0 of 7 exchanges"
+  "03:19:45 item_Ring_Of_Power 3238.73 -> 3080.08 h, 255 s | 359.18 to 1123.31 h: 3238.73 -> 3238.73 h, free 668.44, program 646.07, 0 of 7 exchanges",
+  "03:22:05 all99      1660.78 -> 1660.78 h, 140 s | 370.74 to 608.69 h: 1660.78 -> 1660.78 h, free 205.60, program 205.35, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:20:06 astro30    0.758 -> 0.758 h 3 blocks 30346",
-  "03:20:29 all99m     6417.101 -> 6416.102 h 2772 blocks 0 | rotate 6.52/154 shift 0.29/129 later 0.04/231 rungs 0.03/76 unload 0.01/74 guards 0.00/80 coins 0.00/76",
-  "03:20:53 astro40    1.443 -> 1.443 h 4 blocks 27151"
+  "03:22:37 astro70    13.374 -> 13.374 h 7 blocks 17980 near 13.4",
+  "03:24:11 all60      142.212 -> 142.879 h 399 blocks 342 | coins 0.06/129 later 0.02/18 stretch 0.01/235 trim 0.00/0 guards 0.00/12 hoist 0.00/23 forgo 0.00/19 looks 0.00/58 invest 0.00/96 kitchen 0.00/7 unload 0.00/214",
+  "03:24:52 astro80    30.429 -> 30.429 h 8 blocks 5407 astro90 30.4"
  ]
 }
