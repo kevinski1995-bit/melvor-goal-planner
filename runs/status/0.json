@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T07:01",
+ "time": "2026-12-25T07:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 4.8,
+ "load": 5.1,
+ "free": 3.7,
  "lp": true,
  "trade": [
-  "06:34:25 all80      548.85 -> 548.85 h, 145 s | 383.53 to 455.54 h: 548.85 -> 548.85 h, free 40.22, program 39.84, 0 of 7 exchanges",
   "06:37:54 all99      1607.35 -> 1607.00 h, 207 s | 390.65 to 707.11 h: 1607.33 -> 1607.33 h, free 302.92, program 302.82, 0 of 0 exchanges",
   "06:38:33 cook99     182.42 -> 182.42 h, 38 s | 103.72 to 163.72 h: 182.42 -> 182.42 h, free 76.70, program 76.70, 0 of 0 exchanges",
   "06:40:24 all90      912.34 -> 912.34 h, 110 s | 10.99 to 239.75 h: 912.34 -> 912.34 h, free 208.10, program 207.75, 0 of 0 exchanges",
   "06:47:44 all99      1607.00 -> 1606.82 h, 438 s | 603.24 to 890.44 h: 1607.00 -> 1607.00 h, free 260.25, program 254.91, 0 of 7 exchanges",
-  "06:53:29 dung_Impending_Darkness 1314.86 -> 1314.82 h, 344 s | 526.43 to 1312.74 h: 1314.86 -> 1314.82 h, free 35.19, program 32.88, 2 of 11 exchanges"
+  "06:53:29 dung_Impending_Darkness 1314.86 -> 1314.82 h, 344 s | 526.43 to 1312.74 h: 1314.86 -> 1314.82 h, free 35.19, program 32.88, 2 of 11 exchanges",
+  "07:01:25 all99      1606.80 -> 1606.13 h, 474 s | 967.08 to 1365.25 h: 1606.80 -> 1606.80 h, free 188.20, program 186.97, 0 of 1 exchanges"
  ],
  "plans": [
-  "06:56:46 agi90      125.063 -> 124.981 h 48 blocks 488 | sooner 0.08/61 trim 0.00/0 tidy 0.00/11 later 0.00/0 relay 0.00/0 guards 0.00/1 kitchen 0.00/0 looks 0.00/0 strive 0.00/22 hoist 0.00/7 omit 0.00/2 anneal 0.00/15 ",
-  "06:57:37 astro10    0.192 -> 0.192 h 1 blocks 28892 near 0.2",
-  "07:00:21 item_Book_of_Eli 55.606 -> 55.577 h 102 blocks 267 | stretch 0.03/32 sooner 0.00/30 later 0.00/0 unload 0.00/0 kitchen 0.00/2 trim 0.00/0 hoist 0.00/10 relay 0.00/2 guards 0.00/0 coins 0.00/0 looks 0.00/0 forgo "
+  "07:03:45 all80      548.669 -> 548.636 h 600 blocks 221 | stretch 0.03/152 trim 0.00/7 tidy 0.00/70 unload 0.00/181 omit 0.00/51 kitchen 0.00/9 later 0.00/21 coins 0.00/0 forgo 0.00/51 looks 0.00/58 hoist 0.00/43 invest ",
+  "07:04:37 astro40    1.443 -> 1.443 h 4 blocks 19450 all70 1.4",
+  "07:05:34 item_Cape_Of_Prat 83.258 -> 82.487 h 147 blocks 65 | relay 0.35/7 hoist 0.19/18 forgo 0.14/14 stretch 0.05/21 sooner 0.03/15 tidy 0.01/15 unload 0.00/11 omit 0.00/15 invest 0.00/17 looks 0.00/2 trim 0.00/0 kitch"
  ]
 }
