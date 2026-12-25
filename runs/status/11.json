@@ -1,18 +1,18 @@
 {
- "time": "2026-12-25T05:52",
+ "time": "2026-12-25T05:57",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.4,
- "free": 7.3,
+ "free": 6.2,
  "lp": true,
  "trade": [
-  "05:36:12 range90    122.61 -> 122.61 h, 25 s | 25.39 to 85.39 h: 122.61 -> 122.61 h, free 4.95, program 4.95, 0 of 0 exchanges",
-  "05:42:11 all99      1608.21 -> 1608.16 h, 358 s | exchange of 2.1 h: program 593.92 -> 593.21 h; plan 1618.19 h, 9.98 h; 9 s FAIL 1 TypeError: U[k] is not iterable",
-  "05:44:47 all90      912.73 -> 912.73 h, 155 s | 0.00 to 238.28 h: 912.73 -> 912.73 h, free 216.92, program 215.43, 0 of 7 exchanges",
   "05:44:53 astro99m   507.61 -> 507.61 h, 6 s | 131.34 to 204.99 h: 507.61 -> 507.61 h, free 103.43, program 103.43, 0 of 0 exchanges",
   "05:49:10 all80      548.85 -> 548.85 h, 257 s | 202.71 to 481.32 h: 548.85 -> 548.85 h, free 162.26, program 162.80, 0 of 0 exchanges",
-  "05:52:37 all99      1608.15 -> 1608.15 h, 206 s | 0.00 to 407.33 h: 1608.15 -> 1608.15 h, free 389.65, program 388.04, 0 of 7 exchanges"
+  "05:52:37 all99      1608.15 -> 1608.15 h, 206 s | 0.00 to 407.33 h: 1608.15 -> 1608.15 h, free 389.65, program 388.04, 0 of 7 exchanges",
+  "05:53:51 herb99m    1757.68 -> 1757.59 h, 73 s | 995.95 to 1506.98 h: 1757.59 -> 1757.59 h, free 461.26, program 388.70, 0 of 7 exchanges",
+  "05:54:53 all90      912.73 -> 912.73 h, 62 s | 92.90 to 303.29 h: 912.73 -> 912.73 h, free 159.90, program 161.16, 0 of 0 exchanges",
+  "05:57:19 all99      1608.14 -> 1608.14 h, 145 s | 122.54 to 492.63 h: 1608.14 -> 1608.14 h, free 331.24, program 328.62, 0 of 7 exchanges"
  ],
  "plans": [
   "05:48:03 all70      267.914 -> 267.792 h 445 blocks 9358 | stretch 0.08/2655 unload 0.02/866 trim 0.01/129 later 0.01/236 tidy 0.00/955 sooner 0.00/753 kitchen 0.00/48 hoist 0.00/180 relay 0.00/4 guards 0.00/12 looks 0.0",
