@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:53",
+ "time": "2026-12-25T03:58",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 5.9,
+ "load": 5,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "03:41:43 agi90      125.07 -> 125.07 h, 1 s | 61.58 to 121.58 h: 125.07 -> 125.07 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "03:43:59 all80      549.10 -> 549.10 h, 135 s | 19.32 to 182.78 h: 549.10 -> 549.10 h, free 152.35, program 151.65, 0 of 7 exchanges",
   "03:49:23 all99      1610.76 -> 1610.71 h, 323 s | 798.61 to 1086.92 h: 1610.76 -> 1610.76 h, free 206.23, program 204.78, 0 of 7 exchanges",
   "03:49:45 cook99     182.42 -> 182.42 h, 20 s | 108.15 to 168.15 h: 182.42 -> 182.42 h, free 73.79, program 73.79, 0 of 0 exchanges",
   "03:50:39 all90      915.80 -> 915.80 h, 54 s | 51.12 to 214.03 h: 915.80 -> 915.80 h, free 162.80, program 162.73, 0 of 0 exchanges",
-  "03:52:21 all99      1610.71 -> 1610.71 h, 100 s | 63.91 to 443.00 h: 1610.71 -> 1610.71 h, free 388.29, program 388.09, 0 of 0 exchanges"
+  "03:52:21 all99      1610.71 -> 1610.71 h, 100 s | 63.91 to 443.00 h: 1610.71 -> 1610.71 h, free 388.29, program 388.09, 0 of 0 exchanges",
+  "03:54:48 dung_Impending_Darkness 1314.86 -> 1314.86 h, 147 s | 157.40 to 513.37 h: 1314.86 -> 1314.86 h, free 54.62, program 53.25, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:52:11 range30    2.322 -> 2.322 h 14 blocks 1521",
-  "03:53:00 range40    4.963 -> 4.961 h 40 blocks 1513 near 6.1",
-  "03:53:30 item_Ancient_Rune 31.582 -> 31.576 h 114 blocks 1505"
+  "03:55:12 range60    17.844 -> 17.844 h 118 blocks 344 near 19.8",
+  "03:57:27 item_Ancient_Shield 125.627 -> 124.229 h 144 blocks 98 | stretch 1.36/18 looks 0.01/0 omit 0.01/27 sooner 0.00/15 unload 0.00/11 relay 0.00/2 guards 0.00/0 invest 0.00/16 later 0.00/0 trim 0.00/0 coins 0.00/0 ki",
+  "03:58:22 range70    30.790 -> 30.790 h 146 blocks 140  30.8"
  ]
 }
