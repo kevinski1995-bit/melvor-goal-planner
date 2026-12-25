@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T05:15",
+ "time": "2026-12-25T05:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 5.2,
+ "load": 5.4,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "04:57:25 all99      1609.93 -> 1609.30 h, 250 s | 348.13 to 677.76 h: 1609.93 -> 1609.93 h, free 284.47, program 282.54, 0 of 7 exchanges",
   "05:02:43 all90      913.20 -> 913.07 h, 317 s | 0.00 to 447.41 h: 913.20 -> 913.20 h, free 390.84, program 389.10, 0 of 7 exchanges",
   "05:03:07 cook99     182.42 -> 182.42 h, 23 s | 85.93 to 145.93 h: 182.42 -> 182.42 h, free 74.65, program 74.62, 0 of 0 exchanges",
   "05:06:48 all80      549.03 -> 549.03 h, 221 s | 0.00 to 309.35 h: 549.03 -> 549.03 h, free 280.33, program 278.02, 0 of 7 exchanges",
   "05:09:51 all99      1609.22 -> 1609.22 h, 182 s | 55.58 to 317.01 h: 1609.22 -> 1609.22 h, free 235.12, program 233.24, 0 of 7 exchanges",
-  "05:12:54 dung_Impending_Darkness 1314.86 -> 1314.86 h, 182 s | 955.25 to 1218.14 h: 1314.86 -> 1314.86 h, free 25.89, program 27.26, 0 of 0 exchanges"
+  "05:12:54 dung_Impending_Darkness 1314.86 -> 1314.86 h, 182 s | 955.25 to 1218.14 h: 1314.86 -> 1314.86 h, free 25.89, program 27.26, 0 of 0 exchanges",
+  "05:19:25 all90      913.03 -> 913.03 h, 390 s | 81.56 to 533.36 h: 913.03 -> 913.03 h, free 385.54, program 383.60, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:10:41 magic30    2.101 -> 2.101 h 39 blocks 1201",
-  "05:11:13 item_Blue_Wizard_Bottoms 8.439 -> 8.407 h 62 blocks 550",
-  "05:11:43 magic40    3.802 -> 3.801 h 42 blocks 1215"
+  "05:11:43 magic40    3.802 -> 3.801 h 42 blocks 1215",
+  "05:19:15 all99m_over 5932.210 -> 5931.246 h 3045 blocks 10 | trim 8.79/78 omit 0.53/75 rotate 0.37/75 sooner 0.20/76 stretch 0.00/81 looks 0.00/83 hoist 0.00/76 shift 0.00/80 later 0.00/76 unload 0.00/56 forgo 0.00/53",
+  "05:19:45 magic50    9.813 -> 9.794 h 32 blocks 629"
  ]
 }
