@@ -147,4 +147,6 @@ r("stage, seconds: won.T, loot: P.loot,","stage, seconds: won.T, begun: P.t0, lo
 r("    if (s0.ord && !course) { const l = P.order(s0, a0.skill),","    if (s0.ord && !course && t0 < 259200) { const l = P.order(s0, a0.skill),")
 r("if (l && c) b.ord = l.slice(0, c).map(z => [T.mids[z.m], z.x, z.need]) }","const o = l && c ? l.slice(0, c).filter(z => s0.mxp[z.m] < z.x - 1e-3) : []; if (o.length) b.ord = o.map(z => [T.mids[z.m], z.x, z.need]) }")
 
+# 0.5.14: what the player has bought by hand meanwhile is not worked for any more
+r("const p = P.plan(from(l)), over = P.fresh_;", "const p = P.plan(P.stale(from(l), P.start_, false)), over = P.fresh_;")
 open(p,'w').write(s); print('ok')

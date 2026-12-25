@@ -529,7 +529,7 @@ class Planner extends Core {
     if (u[0] === 'goal') { for (const [s, x] of this.goal.xp) { const v = this.xpr(a, r, s); if (v > 0 && st.xp[s] < x) m = Math.max(m, (x - st.xp[s]) / v) } for (const [i, q] of this.goal.items) { const v = this.item(r, i); if (v > 0 && st.items[i] < q) m = Math.max(m, (q - st.items[i]) / v) } } return m || BIG
   }
   sellTo(st, gp, part) {
-    if (st.gp >= gp) return true; const h = this.funds(st); if (h < gp - 1e-9 && !part || h <= st.gp + 1) return false
+    if (st.gp >= gp - 1e-3) return true; const h = this.funds(st); if (part ? h <= st.gp + 1 : h < gp - 1e-9) return false      // (a thousandth of a GP short is not short: the purchase before may have left that much, and no money step would ever make up for it)
     for (const i of this.sellable) { if (st.gp >= gp) break; if (!(st.items[i] > this.keep[i])) continue; const x = Math.min(this.spare(st, i), (gp - st.gp) / this.sell[i] + 1e-9); if (!(x > 0)) continue; st.items[i] = Math.max(0, st.items[i] - x); this.mine(st, i, Math.max(0, st.free[i] - x)); st.gp += x * this.sell[i]; st.log.push(['sell', i, x]) } return true
   }
   /* money missing for what a block of l seconds buys while it runs: less what is sold of its products, but enough until the first of them may go */
@@ -573,13 +573,15 @@ class Planner extends Core {
   plan(genes = []) { return { genes: genes.slice(), snap: [[0, this.start_]], logs: [], n: [], uses: [], T: Infinity } }
   clone(p) { const from = p.snap.length > p.genes.length ? p : p.from; if (from === p) p.from = null; return { genes: p.genes.slice(), snap: p.snap.slice(), logs: p.logs.slice(), n: p.n.slice(), uses: p.uses.slice(), T: p.T, from } }      // from: the plan it is changed from, see makeup
   score(p) { return p.T + this.fuss(p) }
-  /* small steps of the first two days that only collect something for much later: they fill the bank, and to the player they look pointless (kko 23.12. 21:08 CET). In the game each counts as ten changes of the action (5 min), so the search does them where they are used (defer) */
+  /* small steps of the first two days that only collect something for much later: they fill the bank, and to the player they look pointless (kko 23.12. 21:08 CET). In the game each counts as ten changes of the action (mess: 5 min; more in very long plans, whose rest comes out that much different after any change), so the search does them where they are used (defer) */
+  isgear(i) { return this.place[i] >= 0 && !this.stack[i] }
+  mess(p) { return Math.max(10 * this.T.step || 0, 5e-5 * p.T) }
   litter(p) {
     const S = p.snap, G = p.genes; let n = 0; for (let k = 0; k < G.length && S[k + 1] && S[k][0] < 172800; k++) {
-      const x = G[k], d = S[k + 1][0] - S[k][0]; if (x.k !== 'do' || x.u[0] !== 'have' || x.h || x.pin || !(d > 1) || d >= 1800) continue; let j = k + 1; while (j < G.length && !(p.uses[j] && p.uses[j].includes(x.u[1]))) j++; if (j < G.length && S[j] && S[j][0] - S[k + 1][0] > 7200) n++
+      const x = G[k], d = S[k + 1][0] - S[k][0]; if (x.k !== 'do' || x.u[0] !== 'have' || x.h || x.pin || !(d > 1) || d >= 1800 || this.isgear(x.u[1])) continue; let j = k + 1; while (j < G.length && !(p.uses[j] && p.uses[j].includes(x.u[1]))) j++; if (j < G.length && S[j] && S[j][0] - S[k + 1][0] > 7200) n++
     } return n
   }
-  fuss(p) { if (this.T.step && this.block === BLOCK_S) return this.T.step * (this.turns(p) + 10 * this.litter(p)); let n = 0; for (const x of p.genes) if (!x.pin) n++; return this.block * n }      // (a block that only makes sure of something, see lucky, does not count)
+  fuss(p) { if (this.T.step && this.block === BLOCK_S) return this.T.step * this.turns(p) + this.mess(p) * this.litter(p); let n = 0; for (const x of p.genes) if (!x.pin) n++; return this.block * n }      // (a block that only makes sure of something, see lucky, does not count)
   /* how often the player (or the mod) changes over: every block with another action or variant than the one before it, together with the purchases right before it. T.step: seconds that each change costs in the game (the mod waits that long before it
      takes up a new step); without it a block counts BLOCK_S, only so that the shorter list wins */
   turns(p) { let n = 0, was = null; for (const x of p.genes) if (x.k !== 'do') was = null; else { if (!was || was.a !== x.a || was.c !== x.c) n++; was = x } return was ? n : n + 1 }
@@ -818,6 +820,14 @@ class Planner extends Core {
       const z = a.combos[x.c || 0]; if (!z || !z.pot || z.pot[0] !== i) return -1; const rest = q => q.name.split('+').filter(w => !/_Potion_I*V?$/.test(w)).join('+'); l = [q => q.pot && q.pot[0] === low, q => !q.pot].map(f => a.combos.findIndex(q => f(q) && rest(q) === rest(z))) }
     const c = l.find(n => n >= 0); if (c === undefined) return -1; const r = fight ? this.fight(st, a, this.levels(st), this.worn(st), undefined, this.finite, c) : this.at(this.ctx(st, a, c, []), st); if (typeof r === 'string') return t > 7200 ? c : -1; const n = this.left(st, a, r, x.u, 0); return t > 0.3 * n ? c : -1
   }
+  /* a small money step (under an hour) done with the action of the same skill that brings most at st, where that one brings more experience, too. For lists of blocks that were made for a new character, who can not do better there */
+  abler(x, st) {
+    const a = this.act(x.a); if (!this.under || x.k !== 'do' || x.u[0] !== 'gp' || x.h || x.c || !a || a.kind !== 'gather' || (a.inp || []).length) return x; if (!this.able_ || this.able_.st !== st) this.able_ = { st, of: new Map() }
+    const one = z => { let v = this.able_.of.get(z.key); if (!v) { const q = this.rec(st, z, 0, NOGEAR); this.able_.of.set(z.key, v = q && !(q.hurt > 0) ? [this.value(q), q.xp] : [0, 0]) } return v }, [g, e] = one(a); let b = null, top = 1.2 * g
+    for (const z of this.T.acts) if (z.skill === a.skill && z.kind === a.kind && z.key !== a.key && !(z.inp || []).length && !z.key.includes('&') && z.reqs.every(q => q[0] !== 9 && this.has(st, q))) { const [v, w] = one(this.act(z.key)); if (v > top && w > e) { top = v; b = z } }
+    return b && x.u[2] < 3600 * top ? { ...x, a: b.key } : x
+  }
+
   /* money with what is there at st: the best variants (potion, tablets, gear) of the skill actions. [action, seconds per GP, requirements, variant]
      What a variant uses up costs time and money of its own, worked out here from what can be done at st (the prices of estimate() are those of the start) */
   earners(st) {

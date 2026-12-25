@@ -1,6 +1,12 @@
 
 # Neue Suche
 
+## Kern für Mod 0.5.14 (8df3fc863, 25.12.2026 3:48 CET)
+
+- Enthält alles, was unten für 0.5.14 beschrieben ist: neue Suche für kurze (`launch`, `strive`) und lange Ziele (`refit`, `grind`), laufende Pläne (`fit`), `shed`, `belate`/`stale`/`abler`, die Korrektur an der Schrittgrenze (`sellTo`) und 2'185 Pläne nach zwei Runden in der Cloud (236'811 -> 221'674 h).
+- Geprüft: 318 Hauptpläne spielen gleich und halten die Verkaufsregel, 410 zufällige Ziele ohne Fehler, 14 Starts im echten Worker, Dauertests (16 Tage mit Zufall, 8 Neuplanungen alle 10 min: Ende bleibt bei 1'597.5 h).
+- Für den Mod: `worker_launch.py` auf worker.js anwenden (passt zur Fassung 934204dd3), js/firsts.json nach mod/firsts.json kopieren.
+
 ## Kern für Mod 0.5.13 (9d698599a, 24.12.2026 14:21 CET)
 
 - `P.tidy(plan, sek)`: räumt Mini-Schritte weg (kleine und unnütze Blöcke, gleiche Aktion zweimal kurz hintereinander, zu früh Hergestelltes). Gibt nur einen Plan zurück, dessen `score` nicht schlechter ist. In `race` eingebaut (`P.noTidy = true` schaltet es ab).
@@ -22,6 +28,7 @@ Für alle Ziele, deren gespeicherte Pläne höchstens 300 Blöcke haben (nicht a
 ## Lange Ziele und laufende Pläne (24.12.2026 abends, für Mod 0.5.14)
 
 - `P.refit(genes, sek, say)`: macht einen gespeicherten langen Plan für den Spielstand passend. Der erste Versuch läuft mit den Preisen vom Anfang (`P.firstly()`), dann wird der Anfang (Ruten, frühe Plätze) für sich gesucht (`P.outset`), danach folgen weitere Versuche mit nahen Preisen und anderen Beute-Grenzen. `say` hört vom ersten Plan, bevor die Platzkäufe darin verkleinert werden (`P.hail`); bei "+ Masteries 99" mit Overflow (3'100 Schritte) kommt die erste Antwort so nach rund 45 bis 70 s statt 120 s.
+- Neuer Anfang trotz Pech (`outs.near`, 25.12. 3:35 CET): Wie lang der Rest nach einer Änderung wird, ist bei Plänen mit 2'000 Schritten um 10 bis 25 h Glückssache, und für `outset` reicht die Zeit dort nur für EINE Reparatur. In der Hälfte der Läufe von "+ Masteries 99" fiel der neue Anfang darum durch, und der Plan begann mit der Iron Fishing Rod, 11 min Raw Herring und 13 h Raw Blowfish statt mit 3 min Raw Shark und drei Ruten. Jetzt gehen alle weiteren Versuche von `refit` auch dann mit dem neuen Anfang weiter. Kommt keiner davon bis auf `cap` an den ersten Plan heran, bleibt der erste. Gemeldet wird ein solcher Plan erst, wenn er diese Grenze einhält.
 - `P.grind(plan, sek, mehr)`: sucht in kleinen Stücken weiter und gibt nie einen Plan zurück, der länger ist als der beste (Plandauer + `P.regain`).
 - Ein LAUFENDER Plan (`genes`, `was`) bekommt im Worker nur eine Reparatur mit `temp` 16 und wird sofort gemeldet. Ist er mehr als 0.05 % + 10 min länger als erwartet, folgt danach eine zweite mit nahen Preisen.
 - `P.each`: so viele Sekunden Plan darf ein früherer Bankplatz höchstens kosten (900).
@@ -55,9 +62,16 @@ Manche Ausrüstung kommt nebenbei und nur knapp: die War Axe mit 1.07 Stück im 
 ## Kleine Schritte am Anfang, die erst viel später gebraucht werden (`litter`, `defer`, 25.12.2026 nachts)
 
 - Anlass (kko 23.12. 21:08 CET: "macht zu viele kleinere Sachen, die die Bank am Anfang schnell füllen"): Die gespeicherten Pläne sind für einen neuen Charakter gerechnet. Der fängt am ersten Tag Shrimps, Sardinen und Heringe, weil sie dort XP bringen. Für einen laufenden Spielstand mit Fishing 73 bleiben davon nur die Stückzahlen übrig: 6 min Raw Shrimp, die der Plan erst nach 196 h braucht, 6 min Raw Sardine für Stunde 896.
-- `P.litter(plan)` zählt solche Schritte: in den ersten 48 h, kürzer als 30 min, sammeln nur ein Item, das erst über 2 h später gebraucht wird. Im Mod (`T.step` gesetzt) kostet jeder in `score` so viel wie zehn Aktionswechsel (5 min).
-- `P.defer(plan, sek)` verschiebt sie alle auf einmal vor ihre erste Verwendung (vom letzten zum ersten, damit Erz mit seinem Barren mitwandert); sammelt dort schon ein Schritt dasselbe, fallen sie weg. Eine Reparatur, 2 bis 10 s; klappt es nicht oder kostet es Zeit, in Hälften. Läuft am Ende von `refit` und als erste Arbeit in `grind`.
-- Gemessen mit dem nachgebauten Spielstand: "Alle Skills 99" 12 Schritte weniger am ersten Tag (+20 min auf 1'615 h), "+ Masteries 99" 9 Schritte weniger (+17 min auf 6'359 h).
+- `P.litter(plan)` zählt solche Schritte: in den ersten 48 h, kürzer als 30 min, sammeln nur ein Item, das erst über 2 h später gebraucht wird. Ausrüstung zählt nicht, ein Bonus soll so früh wie möglich da sein. Im Mod (`T.step` gesetzt) kostet jeder in `score` so viel wie zehn Aktionswechsel (`P.mess`: 5 min, bei sehr langen Plänen 0.005 % der Dauer, denn um so viel schwankt der Rest nach jeder Änderung).
+- `P.defer(plan, sek)` verschiebt sie alle auf einmal vor ihre erste Verwendung (vom letzten zum ersten, damit Erz mit seinem Barren mitwandert); sammelt dort schon ein Schritt dasselbe, fallen sie weg. Eine Reparatur, 2 bis 20 s; klappt es nicht oder kostet es Zeit, in Hälften. Läuft am Ende von `refit`, als erste Arbeit in `grind` und nach jedem neuen Anfang (`outset`).
+- Das allein reichte nicht (25.12. 3:06 CET, in einem von drei Läufen standen Sardine, Herring und Shrimp noch in den ersten 9 h): Der Rest eines Plans über 1'600 h kommt nach JEDER Änderung um 45 bis 100 min anders heraus, ein Gewinn von wenigen Minuten setzt sich nachträglich nicht durch. Darum wird jetzt schon die Liste bereinigt, aus der alle weiteren Versuche entstehen, dann trifft das Rauschen alle gleich:
+  - `P.belated(plan, schritte)` = die Schritte an den Ort ihrer ersten Verwendung, `P.belate(liste, plan)` = dasselbe in der Liste, aus der der Plan entstand (nach dem ersten Versuch von `refit`). `outset` sucht die ersten Stunden ohne sie, sie stehen dann im Rest.
+  - `P.stale(liste, stand)`: Geldschritte für etwas, das im Spiel (oder nach dem neuen Anfang) schon da ist, fallen weg oder werden um den Preis kürzer. Vorher: 9 min Raw Blowfish für 5'005 GP, obwohl die Black Fishing Rod seit Stunde 0.05 gekauft war. Gilt auch für laufende Pläne (`fit` in der Worker-Vorlage) und für Starts kurzer Ziele (`offer`).
+  - `P.bettered(plan)`: Geldschritte der ersten 48 h, die ein früherer desselben Skills in GP und XP schlägt, nehmen dessen Methode (Raw Shark statt Raw Blowfish, 200K statt 31K GP/h).
+  - `P.abler(schritt, stand)` (nur im laufenden Spiel, `P.under`): Ein Geldschritt unter 1 h, der nur sammelt, nimmt die Aktion desselben Skills, die im Spielstand offen ist und über 1.2-mal so viel GP und mehr XP bringt. Nötig, weil `bettered` nichts findet, solange kein besserer Schritt davor steht: Der gespeicherte Plan verdient die ersten Ruten mit Raw Blowfish, mit Fishing 73 ist aber Raw Shark offen (1.5 statt 9 min). `stale` wendet es auf jede Liste an, ausser bei laufenden Plänen (`stale(liste, stand, false)`), dort bleibt die Methode, die im Spiel angezeigt wird.
+  - `strive` und `grind` rufen `defer` auf, sobald ein neuer bester Plan mehr solche Schritte hat als der letzte (`crumbs`). Kurze Ziele: halb so viele kleine Schritte, Dauer gleich (30 Paare, 0.6 gegen 0.8 % über dem besten Ende ohne einen Ausreisser).
+- Gemessen mit dem nachgebauten Spielstand: "Alle Skills 99" 12 Schritte weniger am ersten Tag (+20 min auf 1'615 h, nach 2 min Suche im Worker 1'608 h statt 1'615 h), "+ Masteries 99" 9 Schritte weniger (56 min kürzer, 6'355 h).
+- Mit allen Regeln zusammen (25.12. 3:20 CET, nachgebauter Spielstand mit Fishing 73): Die ersten 7 h von "Alle Skills 99" sind 9 Schritte und 6 Käufe (vorher 17 kurze Schritte in 16 h), die von "+ Masteries 99" 8 Schritte. Erster Plan für "+ Masteries 99" 6'355 statt 6'388 h, nach 3 min 6'352 h. Übrig bleibt manchmal ein einzelner kleiner Schritt, dessen Verschieben im Rauschen untergeht.
 
 ## Was beim Schneiden eines laufenden Plans verloren geht (`ord`, `t0`, 25.12.2026 nachts)
 
@@ -68,6 +82,13 @@ Manche Ausrüstung kommt nebenbei und nur knapp: die War Axe mit 1.07 Stück im 
 - Gemessen, "+ Masteries 99" mit Overflow, alle 40 h neu geplant, mit Zufall: nach 280 h Ende bei 5'962 h (Start 6'004 h), vorher 6'004 bis 6'009 h.
 - Zehnmal feinere Zeitschritte ändern "Alle Skills 99" um +0.6 h und "+ Masteries 99" um -4.2 h (0.07 %). Die groben Schritte sind also genau genug.
 - Offen: Ganze Pläne halten für einfache Rüstung ohne Bonus (Leather, Green Wizard, Adamant) für immer Plätze frei, bis zu 17 Sorten. Der Rest eines laufenden Plans tut das nicht mehr. Eine andere Regel in `room` bringt "Alle Skills 99" nichts (1'616.4 statt 1'615.9 h) und braucht bei "+ Masteries 99" eine neue lange Suche (die blosse Reparatur endet bei 6'638 statt 6'328 h).
+
+## Neuplanung genau an der Schrittgrenze (`sellTo`, edges.js, 25.12.2026 3:35 CET)
+
+- Der Mod plant nach JEDEM Schritt neu, der Spielstand liegt also fast immer genau an einer Schrittgrenze. Im Dauertest N17 (alle 10 min) sprang das Ende beim vierten Mal um 8 h, und die ersten Schritte wechselten.
+- Ursache: Ein Geldziel war 249'607.99995 statt 249'608 GP. Nach dem Platzkauf blieben -0.00005 GP, der nächste Kauf (ein Sternbild ohne GP-Preis) meldete "zu wenig GP", und kein Geldschritt konnte das beheben, weil Verkäufliches unter 1 GP nicht verkauft wird. Die Reparatur gab auf, der Worker nahm einen neuen Plan aus der Sammlung.
+- Jetzt gilt in `sellTo` (planner.js): Ein Tausendstel GP zu wenig ist genug, und für einen Kauf wird auch Ware unter 1 GP verkauft. Gespeicherte Pläne spielen gleich.
+- Prüfung: `node js/lab/tools/edges.js <js> <Plan .json> <Zustand .json> <Ziel> <Teil/Teile> [erste] [weitere]` schneidet den Plan dort, wo ein Schritt endet (die ersten 60, dann 40 über den Rest verteilt), und repariert den Rest einmal wie `fit`. `WHOLE=1` rundet Stückzahlen und GP auf ganze Zahlen, `BACK=1` lässt den eben beendeten Schritt vorn stehen. `staleat.js` zeigt einen einzelnen Fall.
 
 ## Prüfstand für laufende Pläne (js/lab/tools)
 
