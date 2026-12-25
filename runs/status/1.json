@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T08:05",
+ "time": "2026-12-25T08:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 4.5,
+ "load": 4.5,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "07:51:41 all99      1603.33 -> 1603.33 h, 468 s | 56.84 to 1018.25 h: 1603.33 -> 1603.33 h, free 841.08, program 836.07, 0 of 3 exchanges",
-  "07:52:09 fire99m    817.26 -> 817.26 h, 27 s | 394.18 to 634.00 h: 817.26 -> 817.26 h, free 243.36, program 243.35, 0 of 0 exchanges",
   "07:57:15 all99      1603.33 -> 1603.32 h, 305 s | 600.02 to 926.92 h: 1603.33 -> 1603.33 h, free 287.47, program 276.59, 0 of 7 exchanges",
   "07:59:56 all90      910.42 -> 910.38 h, 160 s | 0.00 to 236.66 h: 910.42 -> 910.42 h, free 220.56, program 219.55, 0 of 7 exchanges",
   "08:01:08 herb99m_over 1095.02 -> 1095.02 h, 71 s | 267.20 to 730.85 h: 1095.02 -> 1095.02 h, free 823.67, program 763.34, 0 of 7 exchanges",
-  "08:02:30 all80      548.63 -> 548.63 h, 81 s | 122.14 to 240.06 h: 548.63 -> 548.63 h, free 111.71, program 111.47, 0 of 0 exchanges"
+  "08:02:30 all80      548.63 -> 548.63 h, 81 s | 122.14 to 240.06 h: 548.63 -> 548.63 h, free 111.71, program 111.47, 0 of 0 exchanges",
+  "08:05:50 all99      1603.32 -> 1603.32 h, 199 s | 105.52 to 607.89 h: 1603.32 -> 1603.32 h, free 452.83, program 450.39, 0 of 7 exchanges",
+  "08:06:00 item_Deadeye_Amulet 441.05 -> 441.03 h, 9 s | 325.07 to 419.73 h: 441.03 -> 441.03 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:59:35 all90      910.770 -> 910.379 h 879 blocks 165 | stretch 0.20/160 sooner 0.15/225 trim 0.03/53 later 0.00/120 unload 0.00/56 relay 0.00/1 guards 0.00/14 invest 0.00/76 omit 0.00/49 hoist 0.00/56",
-  "08:02:11 item_Dragon_Gloves 116.905 -> 111.267 h 122 blocks 1295 | stretch 3.02/54 trim 1.90/1 looks 0.25/1 strive 0.21/15 tidy 0.12/17 invest 0.07/15 forgo 0.06/7 sooner 0.01/16 omit 0.00/3 later 0.00/0 unload 0.00/0 co",
-  "08:04:29 dung_Infernal_Stronghold 102.297 -> 101.368 h 178 blocks 6 | strive 0.34/15 relay 0.18/4 hoist 0.10/15 forgo 0.09/10 unload 0.09/11 omit 0.07/15 coins 0.02/6 sooner 0.01/15 tidy 0.01/8 kitchen 0.00/1 invest 0.00"
+  "08:07:42 all99m_over 5919.554 -> 5917.534 h 3035 blocks 0 | spread 1.60/102 ladder 0.15/75 tidy 0.08/78 kitchen 0.00/84 guards 0.00/87 relay 0.00/0 invest 0.00/153 rungs 0.00/77 coins 0.00/0 looks 0.00/81 hoist 0.00/75",
+  "08:08:40 item_Dragon_Helmet 93.628 -> 93.539 h 274 blocks 389 | stretch 0.05/33 sooner 0.03/15 trim 0.01/0 strive 0.00/15 later 0.00/1 forgo 0.00/2 guards 0.00/2 kitchen 0.00/0 looks 0.00/0 relay 0.00/3 hoist 0.00/7 omit",
+  "08:09:31 dung_StrongholdOfMagic 25.396 -> 24.955 h 72 blocks 487 item_Magic_Enhancement_1 25.2"
  ]
 }
