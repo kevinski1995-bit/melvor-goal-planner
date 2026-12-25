@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T07:35",
+ "time": "2026-12-25T07:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 6.3,
+ "load": 5,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "07:28:31 all90      910.77 -> 910.77 h, 171 s | 418.71 to 584.98 h: 910.77 -> 910.77 h, free 127.37, program 128.21, 0 of 0 exchanges",
   "07:30:15 all99      1604.33 -> 1603.76 h, 103 s | 168.36 to 508.42 h: 1604.33 -> 1604.33 h, free 303.53, program 302.85, 0 of 0 exchanges",
   "07:30:42 thiev99m_over 499.06 -> 499.06 h, 26 s | 407.53 to 483.09 h: 499.06 -> 499.06 h, free 78.67, program 78.34, 0 of 7 exchanges",
   "07:32:26 all99      1603.76 -> 1603.76 h, 103 s | 325.85 to 693.16 h: 1603.76 -> 1603.76 h, free 364.05, program 363.84, 0 of 0 exchanges",
   "07:34:22 all90      910.77 -> 910.77 h, 115 s | 107.20 to 376.85 h: 910.77 -> 910.77 h, free 225.68, program 226.11, 0 of 0 exchanges",
-  "07:34:48 astro99m_over 501.96 -> 501.96 h, 25 s | 22.91 to 183.53 h: 501.96 -> 501.96 h, free 197.01, program 194.53, 0 of 7 exchanges"
+  "07:34:48 astro99m_over 501.96 -> 501.96 h, 25 s | 22.91 to 183.53 h: 501.96 -> 501.96 h, free 197.01, program 194.53, 0 of 7 exchanges",
+  "07:36:47 all80      548.64 -> 548.64 h, 118 s | 122.33 to 245.46 h: 548.64 -> 548.64 h, free 111.71, program 111.32, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:29:08 dung_Bandit_Base 2.746 -> 2.685 h 47 blocks 1098",
-  "07:33:51 item_Dragon_Boots_T_G 189.120 -> 137.598 h 159 blocks 488 behind item_Dragon_Platelegs_T_G 146.5 | strive 3.90/32 trim 1.83/0 stretch 1.71/29 tidy 1.37/10 relay 0.05/8 later 0.03/3 omit 0.03/5 hoist 0.02/13 forg",
-  "07:34:44 dung_Hall_of_Wizards 4.415 -> 4.412 h 63 blocks 1229  4.4"
+  "07:34:44 dung_Hall_of_Wizards 4.415 -> 4.412 h 63 blocks 1229  4.4",
+  "07:35:17 dung_Air_God_Dungeon 39.469 -> 39.404 h 129 blocks 33",
+  "07:37:21 all99m_over 5923.088 -> 5920.116 h 3050 blocks 0 | invest 7.07/81 ladder 2.16/231 omit 0.80/83 rungs 0.02/76 relay 0.00/0 forgo 0.00/75 later 0.00/151 coins 0.00/0 looks 0.00/79 hoist 0.00/33"
  ]
 }
