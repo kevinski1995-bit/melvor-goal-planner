@@ -1,18 +1,18 @@
 {
- "time": "2026-12-25T03:47",
+ "time": "2026-12-25T03:52",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 3.6,
+ "load": 5,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "03:32:24 all90      915.84 -> 915.80 h, 166 s | exchange of 0.5 h: program 102.10 -> 101.69 h; plan 915.82 h, 0.01 h; 4 s FAIL 1 TypeError: U[k] is not iterable",
-  "03:33:08 mine99m    465.96 -> 465.96 h, 22 s | 74.53 to 309.20 h: 465.96 -> 465.96 h, free 242.91, program 242.91, 0 of 0 exchanges",
-  "03:37:54 all99      1610.76 -> 1610.75 h, 285 s | 470.56 to 871.40 h: 1610.76 -> 1610.76 h, free 338.82, program 335.73, 0 of 7 exchanges",
-  "03:40:31 all90      915.80 -> 915.80 h, 156 s | 396.12 to 579.57 h: 915.80 -> 915.80 h, free 158.48, program 158.36, 0 of 0 exchanges",
   "03:40:33 agi90      125.07 -> 125.07 h, 1 s | 13.15 to 73.15 h: 125.07 -> 125.07 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "03:42:01 all80      549.11 -> 549.11 h, 88 s | 9.73 to 164.85 h: 549.11 -> 549.11 h, free 144.56, program 143.01, 0 of 7 exchanges"
+  "03:42:01 all80      549.11 -> 549.11 h, 88 s | 9.73 to 164.85 h: 549.11 -> 549.11 h, free 144.56, program 143.01, 0 of 7 exchanges",
+  "03:48:28 all99      1610.75 -> 1610.75 h, 387 s | 475.58 to 1298.86 h: 1610.75 -> 1610.75 h, free 594.70, program 568.40, 0 of 7 exchanges",
+  "03:48:42 fletch90   94.93 -> 94.93 h, 13 s | 8.62 to 68.62 h: 94.93 -> 94.93 h, free 61.54, program 62.16, 0 of 0 exchanges",
+  "03:50:37 all90      915.80 -> 915.80 h, 114 s | 18.74 to 167.52 h: 915.80 -> 915.80 h, free 190.17, program 188.86, 0 of 7 exchanges",
+  "03:52:00 all99      1610.64 -> 1610.64 h, 82 s | 378.66 to 622.52 h: 1610.64 -> 1610.64 h, free 200.14, program 200.03, 0 of 0 exchanges"
  ],
  "plans": [
   "02:52:46 round 0: 17 goals, 300 s each",
