@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T02:13",
+ "time": "2026-12-25T02:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 6.3,
+ "load": 4.9,
+ "free": 5,
  "lp": true,
  "trade": [
-  "15:32:25 all99      1617.87 -> 1617.87 h, 314 s | 0.00 to 789.44 h: 1617.87 -> 1617.87 h, free 713.72, program 712.88, 0 of 0 exchanges",
-  "16:41:14 all99      1617.87 -> 1617.87 h, 91 s | 0.00 to 378.56 h: 1617.87 -> 1617.87 h, free 353.64, program 352.80, 0 of 0 exchanges",
-  "17:46:26 all99      1617.87 -> 1617.87 h, 167 s | 219.86 to 455.72 h: 1617.87 -> 1617.87 h, free 255.51, program 255.29, 0 of 0 exchanges",
   "18:55:51 all99      1617.71 -> 1617.71 h, 151 s | 323.36 to 670.80 h: 1617.71 -> 1617.71 h, free 310.70, program 310.46, 0 of 0 exchanges",
   "01:27:19 all99      1615.86 -> 1615.86 h, 318 s | 383.46 to 861.22 h: 1615.86 -> 1615.86 h, free 437.97, program 436.46, 0 of 7 exchanges",
-  "02:11:11 all99      1615.86 -> 1615.86 h, 192 s | 343.98 to 781.95 h: 1615.86 -> 1615.86 h, free 400.64, program 400.14, 0 of 0 exchanges"
+  "02:11:11 all99      1615.86 -> 1615.86 h, 192 s | 343.98 to 781.95 h: 1615.86 -> 1615.86 h, free 400.64, program 400.14, 0 of 0 exchanges",
+  "02:14:19 all90      918.61 -> 918.61 h, 186 s | 280.69 to 462.49 h: 918.61 -> 918.61 h, free 162.48, program 162.47, 0 of 0 exchanges",
+  "02:14:22 agi90      125.07 -> 125.07 h, 2 s | 26.40 to 86.40 h: 125.07 -> 125.07 h, free 0.00, program 0.00, 0 of 0 exchanges",
+  "02:16:54 all80      551.45 -> 551.45 h, 151 s | 251.90 to 324.28 h: 551.45 -> 551.45 h, free 46.81, program 47.04, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:11:49 item_Worm_Spike 1126.015 -> 1121.883 h 525 blocks 4 | looks 3.95/15 trim 0.10/6 tidy 0.08/15 sooner 0.01/15 later 0.00/15 stretch 0.00/29 relay 0.00/15 unload 0.00/13 guards 0.00/3 omit 0.00/8",
-  "02:12:53 item_Burning_Essence 1049.965 -> 1044.192 h 540 blocks 22 | looks 3.54/15 later 1.69/15 kitchen 0.31/3 stretch 0.23/17 hoist 0.00/17 forgo 0.00/15 relay 0.00/15 trim 0.00/3 coins 0.00/0 unload 0.00/11 omit 0.00/",
-  "02:13:24 item_Adamant_Platelegs_T_S 7.463 -> 7.462 h 74 blocks 590"
+  "02:17:05 wc40       1.990 -> 1.990 h 13 blocks 6385 near 2.0",
+  "02:17:35 fish60     9.230 -> 9.230 h 23 blocks 3057",
+  "02:18:27 item_Adamant_Shield 5.936 -> 5.929 h 54 blocks 864 item_Adamant_Scimitar 5.9"
  ]
 }
