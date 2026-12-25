@@ -834,7 +834,7 @@ class Core {
      A finished task gives the next one free, at random among the others, every further roll costs coins and a second in which the last fight goes on: (N - k) / k paid rolls for a task */
   tasks(st, a, lvA, eq, ek, free, c) {
     const T = this.T, q = a.tasks, v = this.vars[c], S = T.slay[q], slv = lvA[this.cs.indexOf(this.SLAY)]; if (v.task) return 'no'; if (slv < S.level) return 'slayer'; if (!this.wide) [lvA, eq, ek] = this.narrow(a, T.styles[a.style].at, lvA, eq, ek, v.wear, true)
-    const one = q ? v.t2 ??= this.vary(v, { task: 1, acc: 0 }) : v.t3 ??= this.vary(v, { acc: 0 }), [mask, N, open] = this.assign(st, q), acts = this.tierAct[q][a.style], l = this.rank(st, a, lvA, eq, ek, one, mask, open), k0 = this.places(l, N, S, slv, v.acc); let best = null, why = ''
+    const pair = v => q ? v.t2 ??= this.vary(v, { task: 1, acc: 0 }) : v.t3 ??= this.vary(v, { acc: 0 }), one = pair(v), [mask, N, open] = this.assign(st, q), acts = this.tierAct[q][a.style], l = this.rank(st, a, lvA, eq, ek, this.blur ? pair(this.vars[0]) : one, mask, open), k0 = this.places(l, N, S, slv, v.acc); let best = null, why = ''
     for (let n = 0; n < k0.length && n < 5; n++) {      // the order is worked out with rounded levels: whether the coins last is seen in the real fights
       const [, , k, long] = k0[n], set = []; let ids = `${a.key}|${v.acc}`; for (let j = 0; j < k; j++) { const r = this.fight(st, acts[l[j].n], lvA, eq, ek, free, one, [(N - k) / k, long[j]]); if (typeof r === 'string') { why = r; break } set.push([acts[l[j].n], r, long[j]]); ids += '|' + (r.id ||= ++RID) }
       if (set.length < k) { if (why === 'no') { why = ''; continue } return why } let r = this.fights.set.get(ids); if (!r) { this.fights.set.set(ids, r = this.merge(set, set.map(([, r]) => 1 / this.item(r, S.done)))) }
@@ -855,9 +855,10 @@ class Core {
     L.forEach((l, k) => { for (const [o, x] of l) { set.push([o[0], o[1], 0, this.vars[o[2][1]].name]); w.push(E.parts[k][0] * x); ids += '|' + (o[1].id ||= ++RID) } })
     let r = this.fights.set.get(ids); if (!r) { this.fights.set.set(ids, r = this.merge(set, w, [...E.loot, [E.done, 1]], E.pet >= 0 ? [[E.pet, 1]] : [])); r.sets.forEach((z, n) => z.push(set[n][3])) } return this.current(st, a, r)
   }
-  /* the monsters of a tier by experience (or coins) per second of a task, from levels rounded down: [{ n: place, x, c: experience and coins per second, t: seconds of a task }] */
+  /* the monsters of a tier by experience (or coins) per second of a task, from levels rounded down: [{ n: place, x, c: experience and coins per second, t: seconds of a task }]. For an estimate (blur) the order without prayers and with
+     the first gear at about these levels will do: working it out anew for every prayer and every piece took more than half of all the time that went into estimates of fights */
   rank(st, a, lvA, eq, ek, one, mask, open) {
-    const T = this.T, q = a.tasks, lv = lvA.map(l => l < 10 || l > 98 ? l : l - l % 4), acts = this.tierAct[q][a.style], key = `${a.key}|${lv.join()}|${ek}|${one}|${mask}|${this.ownMods(st).id}|${lvA[this.cs.indexOf(this.SLAY)] >= T.slay[q].level ? 1 : 0}`; const Q = this.fights ||= this.shared(); let l = Q.set.get(key); if (l) return l; l = []; const sl = this.cs.indexOf(this.SLAY); lv[sl] = Math.max(lv[sl], T.slay[q].level)
+    const T = this.T, q = a.tasks, B = this.blur, lv = lvA.map((l, n) => l < 10 || l > 98 ? l : B ? this.cs[n] === this.DEF || this.cs[n] === this.HP ? l - l % 10 : l - l % 6 : l - l % 4), acts = this.tierAct[q][a.style], on = lvA[this.cs.indexOf(this.SLAY)] >= T.slay[q].level ? 1 : 0, key = B ? `~${a.key}|${lv.map((l, n) => this.cs[n] === this.SLAY ? 0 : l).join()}|${mask}|${on}` : `${a.key}|${lv.join()}|${ek}|${one}|${mask}|${this.ownMods(st).id}|${on}`; const Q = this.fights ||= this.shared(); let l = Q.set.get(key); if (l) return l; l = []; const sl = this.cs.indexOf(this.SLAY); lv[sl] = Math.max(lv[sl], T.slay[q].level)
     for (const n of open) { const r = this.fight(st, acts[n], lv, eq, ek, ALL, one, [0, 0]); if (typeof r !== 'string') l.push({ n, x: this.xpr(acts[n], r, this.SLAY), c: this.item(r, T.coins), t: 1 / this.item(r, T.slay[q].done) }) } Q.set.set(key, l); return l
   }
   /* how many of them, and which tasks are made longer: [experience, coins per second, how many, [1 = longer, ..]], the best choice first */
@@ -891,6 +892,7 @@ class Core {
     const tier = this.tierOf(T.mon[a.mon]), others = tier === 0 || tier > 0 && v.task ? force || this.rolls(st, tier) : 0; if (v.acc) return 'no'; if (v.task && (tier < 0 || lvA[this.cs.indexOf(this.SLAY)] < T.slay[tier].level)) return tier < 0 ? 'no' : 'slayer'; if (tier === 0 && v.task) return 'no'
     if (v.wear.length) { const l = v.wear.map(i => T.eq.findIndex(e => e.i === i)); if (l.some(n => n < 0)) return 'no'; const x = l.filter(n => !eq.includes(n)); if (x.length) { eq = [...eq, ...x]; ek = eq.join(',') } }
     if (!this.wide) [lvA, eq, ek] = this.narrow(a, at, lvA, eq, ek, v.wear, others !== 0 || v.task || a.dung !== undefined)
+    if (this.blur > 1 && free) lvA = lvA.map((l, n) => l > 97 ? l : Math.max(1, this.cs[n] === this.SLAY ? l - l % 5 : this.cs[n] === this.DEF || this.cs[n] === this.HP ? 8 * Math.round(l / 8) : 5 * Math.round(l / 5)))      // only an estimate: about these levels, so it is found again more often
     if (!free) {
       const L = this.lent; let b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q >= 0.5 && q * h >= b) { b = q * h; food = i } } if (this.meal >= 0 && st.items[this.meal] >= 0.5) food = this.meal
       if (v.pr.length) { b = 0; for (const [i, h] of T.bonepts) { const m = L ? L[i] : 0, q = st.items[i] - m; if (q > (m ? 1e-4 : 1e-9) && q * h > b) { b = q * h; bone = i } } if (bone < 0) return 'bones' }      // (lent: what this fight leaves for a recipe)

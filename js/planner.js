@@ -759,8 +759,9 @@ class Planner extends Core {
     let o = null; const def = {}; for (const a of easy) { const k = T.mon[a.mon].off[3]; if (def[k]) continue; const r = this.fight(S.st, a, S.lvA, kit[0], kit[1], this.finite, 0); if (typeof r === 'string') continue; if (!o) { o = { ...r.stats, def, use: 0 }; for (const n of r.neg) if (!this.foodHeal[r.it[n]]) o.use -= r.iq[n] * Math.min(this.ci[r.it[n]], this.mat[r.it[n]] ? this.mat[r.it[n]] * this.cg : BIG) }      // use: runes and ammunition
       def[k] = r.stats; if (Object.keys(def).length > 2) break } return o
   }
-  fightsOf(S, a, kind = '') {      // kind: only the variants that wear a certain piece (extraVars)
-    let l = S.acts.get(kind + a.idx); if (l) return l; S.acts.set(kind + a.idx, l = []); const st = S.st; if (!a.reqs.every(q => this.has(st, q))) return l
+  fightsOf(S, a, kind = '') { const l = S.acts.get(kind + a.idx); if (l) return l; const b = this.blur; this.blur = 2; try { return this.fightsOf_(S, a, kind) } finally { this.blur = b } }
+  fightsOf_(S, a, kind) {      // kind: only the variants that wear a certain piece (extraVars)
+    const l = []; S.acts.set(kind + a.idx, l); const st = S.st; if (!a.reqs.every(q => this.has(st, q))) return l
     const tier = this.tierOf(this.T.mon[a.mon]), at = this.T.styles[a.style].at, kit = S.kits[at] ||= this.kits(st, S.lvA, S.eq, at)
     const X = kind === 'coins' ? [] : (S.extra ||= {})[kind + at] ??= this.extraVars(st, at, kind), L = kind && kind !== 'coins' ? [] : kit.flatMap(k => [...this.pairs(st, at), ...(at === 'melee' ? S.money ??= this.money(st) : [])].map(c => [k, c])); for (const c of X) L.push([[S.eq, S.ek ||= S.eq.join(','), this.vars[c].reqs.filter(q => !this.has(st, q))], c])
     const lam = this.cf < 0.1 ? 1 : this.cf > 0.7 ? 2 : 0; for (const [[e2, ek2, rq], c9] of L) { const c0 = lam ? this.vary(this.vars[c9], { lam }) : c9; for (const c of tier > 0 && this.level(st.xp[this.SLAY]) >= this.T.slay[tier].level ? [c0, this.onTask(c0)] : kind === 'coins' ? [this.vary(this.vars[c0], { acc: -1 })] : [c0]) {

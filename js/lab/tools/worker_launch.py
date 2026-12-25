@@ -204,4 +204,14 @@ r("[...new Map([...orders, heads.map((l, i) => i)].map(o => [o.join(), o])).valu
 r("P.fitout(from(l))), 6 + 4 * duel.length, says)", "P.fitout(from(l))), [0, 0, 18, 30, 35, 55, 60][Math.min(6, duel.length)], says)")
 r(".map(l => P.fitout(from(l)))", ".map(l => () => P.fitout(from(l)))")      # pmc49: each list when its turn comes
 r("P.until = Date.now() + (heads.flat().length > 300 ? 70000 : 40000); try { const says", "P.until = Date.now() + (orders.length > 1 ? 90000 : 40000); try { const says")
+# pmc50: several goals: searches side by side (m.mates of them, from setup.mjs) share the beginnings out instead of all comparing the same ones; every = all orders, orders = those of this search. The others are only tried when nothing else gains
+r("N = 6; return (m.mate === 1 && d.length > N ?", "N = 6; return (m.mates > 1 ? d : m.mate === 1 && d.length > N ?")
+r("orders = m.goals.length > 1 ? ordered() : [], ways", "every = m.goals.length > 1 ? ordered() : [], orders = m.mates > 1 && every.length > 1 ? every.filter((_, i) => !i || i % m.mates === (m.mate || 0)) : every, ways")
+r("[...orders, heads.map((l, i) => i)]", "[...orders, ...every, heads.map((l, i) => i)]")
+r("duel = orders.length > 1 ? ways.slice(0, orders.length) : []; take(m.mate > 1 && scratch(10) || duel.length > 1 && P.derby(", "duel = every.length > 1 ? ways.slice(0, orders.length) : []; take(m.mate > 1 && !(m.mates > 1 && duel.length) && scratch(10) || duel.length && P.derby(")
+r("[0, 0, 18, 30, 35, 55, 60]", "[0, 4, 18, 30, 35, 55, 60]")
+r("if (duel.length > 1) P.offer(like.slice(duel.length).filter(l => !duel.some", "if (duel.length) P.offer(like.slice(duel.length).filter(l => !heads.includes(l) && !duel.some")
+r("orders.length > 1 && heads.flat().length <= 700", "every.length > 1 && heads.flat().length <= 700")
+r("(orders.length < 2 || best.genes.length <= 300)", "(every.length < 2 || best.genes.length <= 300)")
+r("(orders.length > 1 ? 90000 : 40000)", "(every.length > 1 ? 90000 : 40000)")
 open(p,'w').write(s); print('ok')
