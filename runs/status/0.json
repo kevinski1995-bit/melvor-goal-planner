@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:33",
+ "time": "2026-12-25T03:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 7.9,
+ "load": 6.1,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "03:23:30 all80      549.17 -> 549.13 h, 169 s | 172.94 to 311.42 h: 549.17 -> 549.17 h, free 110.25, program 110.53, 0 of 0 exchanges",
   "03:25:24 all99      1612.62 -> 1611.36 h, 113 s | 249.96 to 583.30 h: 1612.62 -> 1612.62 h, free 225.39, program 225.22, 0 of 0 exchanges",
   "03:25:57 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 32 s | 79.26 to 139.26 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges",
   "03:31:42 all90      916.22 -> 915.84 h, 344 s | 0.00 to 407.70 h: 916.22 -> 916.22 h, free 354.14, program 349.83, 0 of 7 exchanges",
   "03:33:11 all99      1610.81 -> 1610.81 h, 89 s | 0.00 to 354.53 h: 1610.81 -> 1610.81 h, free 326.88, program 327.42, 0 of 0 exchanges",
-  "03:33:52 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 40 s | 316.10 to 465.92 h: 672.80 -> 672.80 h, free 70.03, program 70.03, 0 of 0 exchanges"
+  "03:33:52 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 40 s | 316.10 to 465.92 h: 672.80 -> 672.80 h, free 70.03, program 70.03, 0 of 0 exchanges",
+  "03:38:10 all99      1610.81 -> 1610.81 h, 243 s | 574.77 to 789.05 h: 1610.81 -> 1610.81 h, free 210.87, program 208.89, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:31:39 item_Ancient_Platebody_T_S 158.815 -> 156.652 h 152 blocks 57 item_Ancient_Platebody_T_G 157.9 | kitchen 0.30/6 hoist 0.22/10 omit 0.16/15 sooner 0.14/16 trim 0.13/1 looks 0.09/6 unload 0.07/11 tidy 0.05/12 forg",
-  "03:32:10 hp30       3.474 -> 3.474 h 46 blocks 634",
-  "03:32:59 hp40       7.225 -> 7.179 h 36 blocks 1205 near 8.8"
+  "03:36:56 item_Ancient_Platelegs 156.010 -> 154.791 h 156 blocks 56 item_Ancient_Platebody 155.7 | strive 0.55/17 sooner 0.24/16 stretch 0.13/16 trim 0.01/1 kitchen 0.00/2 tidy 0.00/12 later 0.00/0 invest 0.00/16 guards 0",
+  "03:36:56 def90      126.720 -> 126.273 h 146 blocks 201 near 130.7 | hoist 0.39/16 sooner 0.06/15 strive 0.00/15 stretch 0.00/20 omit 0.00/15 forgo 0.00/12 unload 0.00/11 kitchen 0.00/0 guards 0.00/0 coins 0.00/3 later 0",
+  "03:37:32 hp70       54.556 -> 54.556 h 139 blocks 136"
  ]
 }
