@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T05:33",
+ "time": "2026-12-25T05:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 5.4,
+ "load": 4.7,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "05:17:32 all80      549.03 -> 549.03 h, 78 s | 147.45 to 223.63 h: 549.03 -> 549.03 h, free 79.84, program 79.68, 0 of 0 exchanges",
   "05:23:47 all99      1608.42 -> 1608.42 h, 374 s | 100.36 to 824.09 h: 1608.42 -> 1608.42 h, free 642.48, program 628.97, 0 of 7 exchanges",
   "05:24:17 dung_StrongholdOfDragons 250.12 -> 250.12 h, 29 s | 181.37 to 241.37 h: 250.12 -> 250.12 h, free 17.60, program 17.60, 0 of 0 exchanges",
   "05:28:05 all90      912.73 -> 912.73 h, 228 s | 672.59 to 822.19 h: 912.73 -> 912.73 h, free 84.62, program 84.62, 0 of 0 exchanges",
   "05:31:39 all99      1608.27 -> 1608.20 h, 213 s | 371.23 to 686.05 h: 1608.27 -> 1608.27 h, free 302.89, program 300.01, 0 of 7 exchanges",
-  "05:32:54 fletch99m_over 943.23 -> 943.23 h, 74 s | 288.95 to 582.74 h: 943.23 -> 943.23 h, free 311.23, program 302.12, 0 of 7 exchanges"
+  "05:32:54 fletch99m_over 943.23 -> 943.23 h, 74 s | 288.95 to 582.74 h: 943.23 -> 943.23 h, free 311.23, program 302.12, 0 of 7 exchanges",
+  "05:34:55 all99      1608.20 -> 1608.19 h, 120 s | 294.96 to 611.28 h: 1608.20 -> 1608.20 h, free 261.60, program 261.29, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:31:20 fletch50   4.664 -> 4.664 h 43 blocks 2994",
   "05:32:13 fletch60   9.403 -> 9.397 h 42 blocks 3799  9.4",
-  "05:32:58 item_Black_Platelegs_T_G 9.401 -> 9.108 h 71 blocks 678 | on top of it: own_astro_Qimican_s1_1 108.8 stays, own_astro_Qimican_s1_2 108.8 stays"
+  "05:32:58 item_Black_Platelegs_T_G 9.401 -> 9.108 h 71 blocks 678 | on top of it: own_astro_Qimican_s1_1 108.8 stays, own_astro_Qimican_s1_2 108.8 stays",
+  "05:38:33 all99      1608.274 -> 1608.178 h 951 blocks 258 | tidy 0.05/75 hoist 0.02/76 stretch 0.02/159 trim 0.00/5 looks 0.00/76 forgo 0.00/208 relay 0.00/2 coins 0.00/0 invest 0.00/108 guards 0.00/6 unload 0.00/53 omit"
  ]
 }
