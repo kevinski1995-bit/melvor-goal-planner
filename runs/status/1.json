@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T06:20",
+ "time": "2026-12-25T06:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.2,
- "free": 5.5,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "06:09:28 all90      912.73 -> 912.73 h, 125 s | 335.95 to 518.16 h: 912.73 -> 912.73 h, free 155.46, program 155.46, 0 of 0 exchanges",
-  "06:10:15 thiev90    104.96 -> 104.96 h, 46 s | 0.00 to 60.00 h: 104.96 -> 104.96 h, free 99.14, program 97.98, 0 of 7 exchanges",
   "06:12:10 all80      548.85 -> 548.85 h, 114 s | 7.20 to 121.68 h: 548.85 -> 548.85 h, free 99.73, program 99.15, 0 of 7 exchanges",
   "06:13:14 all99      1607.94 -> 1607.94 h, 63 s | 0.00 to 288.24 h: 1607.94 -> 1607.94 h, free 289.16, program 290.96, 0 of 0 exchanges",
   "06:14:53 agi99m_over 921.42 -> 921.41 h, 98 s | 175.61 to 732.96 h: 921.41 -> 921.41 h, free 23.96, program 23.25, 0 of 7 exchanges",
-  "06:18:13 all90      912.59 -> 912.59 h, 199 s | 394.20 to 672.77 h: 912.59 -> 912.59 h, free 157.93, program 157.79, 0 of 0 exchanges"
+  "06:18:13 all90      912.59 -> 912.59 h, 199 s | 394.20 to 672.77 h: 912.59 -> 912.59 h, free 157.93, program 157.79, 0 of 0 exchanges",
+  "06:23:09 all99      1607.93 -> 1607.92 h, 295 s | 648.57 to 906.03 h: 1607.93 -> 1607.93 h, free 249.64, program 244.37, 0 of 7 exchanges",
+  "06:23:47 craft99    105.52 -> 105.52 h, 37 s | 2.97 to 62.97 h: 105.52 -> 105.52 h, free 87.35, program 87.34, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:09:21 wc70       21.059 -> 21.059 h 32 blocks 2973  21.1",
-  "06:09:52 wc80       39.630 -> 39.630 h 47 blocks 1459",
-  "06:19:02 all99m     6320.619 -> 6318.570 h 2627 blocks 0 | invest 12.87/182 omit 2.05/156 tidy 0.00/77 forgo 0.00/75 trim 0.00/64 relay 0.00/0 guards 0.00/80 hoist 0.00/76 later 0.00/76 rungs 0.00/25"
+  "06:22:42 wc90       78.757 -> 78.757 h 46 blocks 3364 wc99 78.8 | tidy 0.00/27 later 0.00/0 relay 0.00/3 omit 0.00/5 trim 0.00/0 guards 0.00/0 sooner 0.00/15 invest 0.00/30 looks 0.00/0 unload 0.00/0 forgo 0.00/4 hoist 0",
+  "06:23:36 all90      912.732 -> 912.335 h 866 blocks 117 | sooner 0.31/143 trim 0.07/14 stretch 0.01/84 later 0.00/75 omit 0.00/48 hoist 0.00/51 looks 0.00/75 coins 0.00/0 guards 0.00/7 invest 0.00/76 kitchen 0.00/25 rela",
+  "06:24:57 item_Chicken_Soup_Perfect 76.754 -> 76.263 h 62 blocks 879 | tidy 0.25/27 strive 0.14/42 sooner 0.04/15 unload 0.04/11 forgo 0.02/1 coins 0.00/2 relay 0.00/1 omit 0.00/2 hoist 0.00/3 trim 0.00/0 looks 0.00/0 inv"
  ]
 }
