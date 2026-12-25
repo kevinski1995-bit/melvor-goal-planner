@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T06:30",
+ "time": "2026-12-25T06:35",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.9,
+ "load": 4.7,
+ "free": 3.8,
  "lp": true,
  "trade": [
-  "06:13:14 all99      1607.94 -> 1607.94 h, 63 s | 0.00 to 288.24 h: 1607.94 -> 1607.94 h, free 289.16, program 290.96, 0 of 0 exchanges",
-  "06:14:53 agi99m_over 921.42 -> 921.41 h, 98 s | 175.61 to 732.96 h: 921.41 -> 921.41 h, free 23.96, program 23.25, 0 of 7 exchanges",
-  "06:18:13 all90      912.59 -> 912.59 h, 199 s | 394.20 to 672.77 h: 912.59 -> 912.59 h, free 157.93, program 157.79, 0 of 0 exchanges",
   "06:23:09 all99      1607.93 -> 1607.92 h, 295 s | 648.57 to 906.03 h: 1607.93 -> 1607.93 h, free 249.64, program 244.37, 0 of 7 exchanges",
   "06:23:47 craft99    105.52 -> 105.52 h, 37 s | 2.97 to 62.97 h: 105.52 -> 105.52 h, free 87.35, program 87.34, 0 of 0 exchanges",
-  "06:29:15 all99      1607.92 -> 1607.92 h, 327 s | 600.86 to 1050.52 h: 1607.92 -> 1607.92 h, free 383.45, program 372.52, 0 of 7 exchanges"
+  "06:29:15 all99      1607.92 -> 1607.92 h, 327 s | 600.86 to 1050.52 h: 1607.92 -> 1607.92 h, free 383.45, program 372.52, 0 of 7 exchanges",
+  "06:31:56 all90      912.34 -> 912.34 h, 161 s | 152.53 to 307.37 h: 912.34 -> 912.34 h, free 134.46, program 133.87, 0 of 7 exchanges",
+  "06:32:25 dung_StrongholdOfDragons 250.12 -> 250.09 h, 28 s | 185.23 to 245.23 h: 250.09 -> 250.09 h, free 17.60, program 17.60, 0 of 0 exchanges",
+  "06:32:53 all80      548.73 -> 548.73 h, 27 s | 0.00 to 99.04 h: 548.73 -> 548.73 h, free 113.82, program 113.84, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:28:29 pray10     2.872 -> 2.857 h 34 blocks 923",
-  "06:29:31 item_Circlet_of_Rhaelyx 270.234 -> 264.258 h 284 blocks 78 | later 2.41/7 stretch 1.09/16 omit 0.65/11 strive 0.65/15 invest 0.62/15 sooner 0.25/15 tidy 0.19/15 unload 0.07/11 relay 0.02/6 looks 0.00/15 hoist 0.",
-  "06:30:01 slay20     2.175 -> 2.175 h 23 blocks 827"
+  "06:30:33 item_Clue_Chasers_Insignia 18.986 -> 18.976 h 55 blocks 659",
+  "06:31:04 pray20     4.611 -> 4.611 h 33 blocks 419",
+  "06:31:55 slay30     4.493 -> 4.493 h 31 blocks 1199  4.5"
  ]
 }
