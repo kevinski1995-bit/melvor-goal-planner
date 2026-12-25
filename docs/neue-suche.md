@@ -178,6 +178,48 @@ Ein eingesetzter Kampf von 100 Stunden ass der Reihe nach auf, was am meisten he
 - Derselbe Umbau kann an zwei ähnlichen Stellen um 15 h verschieden ausgehen. Grosse Angebote werden darum an bis zu fünf Zeitpunkten probiert, kleine an zwei.
 - Die erste Reparatur sagt wenig: 28 h länger und nach `excess` 17 h kürzer kam mehrmals vor. `quest` räumt deshalb weiter auf, solange jeder Abschnitt mindestens 12 % der Lücke schliesst.
 
+## Herausnehmen und neu aufbauen (`remade`, 25.12.2026 mittags)
+
+Alle bisherigen Züge ändern einen Schritt und reparieren den Rest. Ein langer Plan, bei dem keine einzelne Änderung mehr hilft, wird trotzdem noch kürzer, wenn mehrere zusammengehörige Schritte gleichzeitig verschwinden: alle Quellen eines Items in einem Abschnitt, alle Schritte einer Aktion, alle kleinen Schritte, oder ein ganzer Geldschritt.
+
+- Der Rest wird zuerst auf Kredit gespielt (`loan`): Alles, was fehlt, ist geliehen. Dieser Plan ist die Vorlage (`pl.from`), die Reparatur weiss damit, worauf jeder spätere Schritt zählt und was die Dinge an dieser Stelle kosten.
+- `loan(genes, most, old, from)` übernimmt die Stände von `old` bis zum ersten geänderten Schritt und spielt nur den Rest.
+- "Alle Skills 99", an dem die anderen Züge in 400 s noch 0.5 h fanden: 1'546.4 -> 1'543.8 h in 240 s. Am häufigsten half das Herausnehmen eines Geldschritts. "+ Masteries 99" 6'171.6 -> 6'170.9 h, mit Overflow-Mod 5'884.7 -> 5'882.7 h (je 240 s).
+- Arten: alle Schritte für ein Item, alle Schritte einer Aktion, alle kleinen, ein Geldschritt (doppelt so oft), Training eines Skills innert 10 h. Zeit in `grind`: 12 s im Mod, sonst je nach Länge des Plans bis 60 s.
+- Dasselbe Verfahren passt gespeicherte Pläne nach einer Regeländerung an (`mendall.js`): summ99m wurde dabei 7 h kürzer.
+
+### Schritte mit fester Dauer, denen das Material fehlt (`starved`)
+
+Ein Schritt mit fester Dauer hört still auf, wenn sein Material aufgebraucht ist. Verkauft die Reparatur dieses Material vorher (Raw Whale für einen Kauf bei Stunde 1'071), fehlte später die ganze Erfahrung, und nichts meldete es. `starved` vergleicht mit dem alten Plan und verlangt den Rest, wenn er billiger ist als das spätere Nachtrainieren.
+
+### Pool-Reihenfolge und Materialbedarf (`helped`, p30g)
+
+`ord` stellt eine Mastery bis zu einem Zielwert an die Spitze der Pool-Reihenfolge. War dieser Wert erreicht, hielt `helped` die Mastery weiterhin für die nächste und meinte, der Pool zahle gleich alles. Ein Schritt, dem das Material ausging, verlangte darum immer wieder ein Millionstel Stück. Jetzt gilt ein erreichter Eintrag nicht mehr, und der Pool zählt nur bis zum Zielwert des Eintrags. `loan` verdoppelt ausserdem die Menge, wenn derselbe Schritt dasselbe noch einmal verlangt.
+
+### Alles aus einem Zeitraum (`remade`, Sorte `span`)
+
+Zusätzlich nimmt `remade` alles heraus, was in einem zufälligen Zeitraum von 1, 3, 8 oder 20 Stunden beginnt (höchstens 24 Schritte, ohne Agility und ohne Schritte, die das Ziel selbst verlangt). Das ist die ergiebigste Sorte: 46 Versuche brachten bei "Alle Skills 99" 3 Treffer mit zusammen 3.6 h. In 240 s wurden aus 1'540.2 h so 1'538.1 h. Schlechtere Pläne zeitweise zu behalten (Abkühlung mit 0.3 h oder 1 h) brachte nichts.
+
+### Aufräumen fing jedes Mal vorne an (p30h)
+
+`sift`, `lazy` und `gather` probieren einen Schritt nach dem anderen. Bei langen Plänen reicht ein Arbeitsstück der Suche nur für rund zehn Versuche, und der nächste Aufruf begann wieder vorne. Jetzt merken sie sich, was schon vergeblich probiert wurde (`sifts`, `lazes`, `twins_`), bis einmal alles durch ist. `sift` sieht ausserdem auch Schritte mit fester Dauer an, die für Geld arbeiten oder trainieren.
+
+### Laufendes Spiel: was der Spielstand schon hinter sich hat (p30i)
+
+- `outrun`: Ein gespeicherter Plan beginnt mit einem neuen Charakter. Seine Schritte mit fester Dauer (Geld oder Training) werden zuerst von dort aus gespielt. Was dabei an Training herauskommt und im laufenden Spiel schon da ist, fällt weg, der angebrochene Schritt wird kürzer. Vorher begann der Plan bei Fishing 74 mit 7 min Raw Shrimp für 809 GP.
+- `leftover`: dasselbe für Geldschritte, deren Training schon erreicht ist.
+- `regain` (Zeit, um Verkauftes wieder zu sammeln) zählte Kräuter mit, die aus dem Farming kommen und nie knapp sind: 1'434 bis 1'629 h bei "+ Masteries 99", jetzt 40 h. Die Dauersuche vergleicht Pläne mit dieser Zahl.
+
+### Bankplätze zählen in Plan und Rest gleich (p30j, p30k)
+
+- `outdone` sagt, bis wann ein einfaches Ausrüstungsstück einen Platz braucht: bis ein besseres da ist, das man tragen kann. Die Stelle wurde durch Halbieren gesucht. Das stimmt nur, wenn das bessere Stück bleibt. Ein Dragon Dagger wird aber für ein Upgrade verbraucht und später noch einmal gemacht, und der ganze Plan und sein Rest fanden verschiedene Stellen. Jetzt gilt das erste Mal (je Stück einmal bestimmt, `dawn_`).
+- Ein Kauf muss den Bedarf plus 10 decken. Geprüft wird am ersten Schritt, der ohne ihn keinen Platz hätte, zuerst mit der vollen Zählung, dann mit einem halben Platz Nachsicht. Mit Nachsicht war manchmal ein anderer Schritt der erste, der einen Platz mehr braucht, und derselbe Kauf galt plötzlich als zu klein. Ein Rest, der weniger Plätze braucht als der ganze Plan, kaufte darum 11 Plätze mehr (90 min). Jetzt gilt: Was der vollen Zählung genügt, genügt auch der nachsichtigen.
+- Geprüft mit `cuts.js`: 94 von 94 Schnitten durch zwei Pläne spielen sich genau gleich weiter, `edges.js`: 41 von 41 Schrittgrenzen ohne Verlust.
+
+### Die ersten zwei Tage aufräumen (`clearing`, p31a)
+
+Der gespeicherte Plan "+ Masteries 99" begann im laufenden Spiel mit 15 kleinen Sammelschritten (Shrimps, Kupfer, Zinn, Bronze, 359 Wurfmesser, Kühe für 84 Fleisch). Jeder hängt am nächsten, darum fand das Verschieben einzelner Schritte (`defer`) nichts. `clearing` nimmt alle auf einmal heraus, spielt den Rest auf Kredit und repariert. Was wirklich nötig ist, kommt dort wieder, wo es gebraucht wird. Kosten in diesem Fall: 22 min auf 6'167 h. Ein weggefallener Schritt darf höchstens 0.0025 % der Plandauer kosten. Nur im laufenden Spiel (`T.step`), einmal am Anfang der langen Suche.
+
 ## Prüfstand für laufende Pläne (js/lab/tools)
 
 - `roll.sh`: spielt einen Plan einige Stunden, plant im echten Worker neu, spielt weiter. Mit `mid16.js` und `LUCK=<Zahl>` fallen Drops und Marks zufällig statt im Mittel. Mit `mid17.js` und `PART=1` wird mitten in einem Schritt neu geplant, wie es das Spiel alle 10 min tut. Was ein Schritt ausdrücklich gesucht hat, ist danach sicher da, nur Nebenbei-Funde würfelt das Programm.
