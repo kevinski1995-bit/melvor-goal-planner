@@ -25,7 +25,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* what may be sold and is not needed by the rest of the plan */
   function spare() {
     if (S.plan && S.plan.part) return []; wanted(); const need = new Map(), add = (i, q) => need.set(i, (need.get(i) || 0) + q), st = G.stock()
-    if (S.plan) for (const b of S.plan.blocks.slice(S.plan.ptr)) { for (const [i, q] of (b.needs || []).concat(b.cost || [])) add(i, q); if (b.cond && b.cond.t === 'item') need.set(b.cond.item, Math.max(need.get(b.cond.item) || 0, b.cond.qty)) }
+    if (S.plan) for (const b of S.plan.blocks.slice(S.plan.ptr)) { for (const [i, q] of (b.needs || []).concat(b.cost || [], b.herbs || [])) add(i, q); if (b.cond && b.cond.t === 'item') need.set(b.cond.item, Math.max(need.get(b.cond.item) || 0, b.cond.qty)) }
     return [...bank().items.keys()].filter(sellable).map((i) => { const q = st.get(i.id) || 0; return [i, Math.floor(Math.min(G.free(i.id, q), q - (anew.has(i.id) ? 0 : need.get(i.id) || 0)) + 1e-6)] }).filter((z) => z[1] > 0).sort((a, b) => a[0].sellsFor.quantity - b[0].sellsFor.quantity)
   }
   /* brings the GP up to x with the sales of the block, then with other sales of the plan */
@@ -489,7 +489,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (earn) { if (bridge()) return; earn = 0 }
     if (want) { if (bring()) return; want = null }
     if (lost(b) && !room()) { const p = purchase(G.SLOT); earn = p ? gpOf(p, 1) : 0; if (earn && bridge()) { S.note = 'a_slot'; return } earn = 0; if (free()) S.note = 'a_full'; return }      // a slot is earned first
-    if (b.k === 'buy') { if (!shop(b)) { earn = short(b); return failed(b) } fails = 0; return }
+    if (b.k === 'buy') { const z = (b.herbs || []).find(([i, q]) => G.item(i) && qty(G.item(i)) < q); if (z) return detour(b, { why: 'y_herb', i: z[0], n: Math.ceil(z[1] - qty(G.item(z[0]))) }); if (!shop(b)) { earn = short(b); return failed(b) } fails = 0; return }
     if (b.dungeon === G.EVENT) { const r = event(b); if (r === false) failed(b); else if (r) fails = 0; return } if (b.kind === 'combat' && game.combat.isEventActive) return pause('a_event')      // the game allows no other fight as long as the event is on
     const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
     if ((out(b) || part < 0.98 && dips(b)) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
