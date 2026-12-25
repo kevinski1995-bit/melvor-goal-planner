@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T06:15",
+ "time": "2026-12-25T06:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.8,
+ "load": 5.2,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "06:07:22 all99      1607.94 -> 1607.94 h, 200 s | 181.73 to 677.63 h: 1607.94 -> 1607.94 h, free 458.13, program 453.64, 0 of 7 exchanges",
   "06:09:28 all90      912.73 -> 912.73 h, 125 s | 335.95 to 518.16 h: 912.73 -> 912.73 h, free 155.46, program 155.46, 0 of 0 exchanges",
   "06:10:15 thiev90    104.96 -> 104.96 h, 46 s | 0.00 to 60.00 h: 104.96 -> 104.96 h, free 99.14, program 97.98, 0 of 7 exchanges",
   "06:12:10 all80      548.85 -> 548.85 h, 114 s | 7.20 to 121.68 h: 548.85 -> 548.85 h, free 99.73, program 99.15, 0 of 7 exchanges",
   "06:13:14 all99      1607.94 -> 1607.94 h, 63 s | 0.00 to 288.24 h: 1607.94 -> 1607.94 h, free 289.16, program 290.96, 0 of 0 exchanges",
-  "06:14:53 agi99m_over 921.42 -> 921.41 h, 98 s | 175.61 to 732.96 h: 921.41 -> 921.41 h, free 23.96, program 23.25, 0 of 7 exchanges"
+  "06:14:53 agi99m_over 921.42 -> 921.41 h, 98 s | 175.61 to 732.96 h: 921.41 -> 921.41 h, free 23.96, program 23.25, 0 of 7 exchanges",
+  "06:18:13 all90      912.59 -> 912.59 h, 199 s | 394.20 to 672.77 h: 912.59 -> 912.59 h, free 157.93, program 157.79, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:08:29 item_Cherry_Cupcake_Perfect 24.954 -> 24.540 h 54 blocks 615",
   "06:09:21 wc70       21.059 -> 21.059 h 32 blocks 2973  21.1",
-  "06:09:52 wc80       39.630 -> 39.630 h 47 blocks 1459"
+  "06:09:52 wc80       39.630 -> 39.630 h 47 blocks 1459",
+  "06:19:02 all99m     6320.619 -> 6318.570 h 2627 blocks 0 | invest 12.87/182 omit 2.05/156 tidy 0.00/77 forgo 0.00/75 trim 0.00/64 relay 0.00/0 guards 0.00/80 hoist 0.00/76 later 0.00/76 rungs 0.00/25"
  ]
 }
