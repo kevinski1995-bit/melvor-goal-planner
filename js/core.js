@@ -98,7 +98,7 @@ class Core {
     this.sellable = []; for (let i = 0; i < nI; i++) if (T.sell[i] > 0) this.sellable.push(i)
     this.enough = this.demand(); const E = this.enough.slice(); this.sellable.sort((a, b) => (E[a] === Infinity) - (E[b] === Infinity) || T.sell[a] - T.sell[b]); if (most) for (let i = 0; i < nI; i++) if (most[i] >= 0) this.enough[i] = Math.max(this.enough[i], most[i]); for (const i of dust) this.enough[i] = most && most[i] >= 0 ? most[i] : Infinity      // both kinds of stardust stay until no star of any constellation is missing
     this.sellL = Int32Array.from(this.sellable)
-    this.open = new Map(T.open); for (const [i] of goal?.items || []) this.open.delete(i);      // chests are opened at once, but not those that are the goal
+    this.open = new Map(T.open); for (const [i] of goal?.items || []) this.open.delete(i); this.chests = T.open.map(z => z[0]).filter(i => !this.open.has(i)).join();      // chests are opened at once, but not those that are the goal
     this.mat = new Float64Array(nI); for (const [i, p] of T.mat) this.mat[i] = p
     this.gearItem = new Uint8Array(nI); for (const i of T.gearitems) this.gearItem[i] = 1
     this.swp = T.items.indexOf('upgrade:Dungeon_Equipment_Swapping'); this.swpS = T.items.indexOf('upgrade:Stronghold_Equipment_Swapping'); this.packs = new Map((T.packs || []).map(i => [i, T.open.find(z => z[0] === i)[1]])); this.wares = (T.packs || []).filter(i => T.shop.find(z => z[0] === i)[4][0][0] === T.coins); this.pas = new Uint8Array(nI); for (const i of T.pas) this.pas[i] = 1; this.twoH = new Set(T.twoH || []); this.eqItem = new Uint8Array(nI); for (const e of T.eq) this.eqItem[e.i] = 1
@@ -459,7 +459,7 @@ class Core {
     return C[at] = L.map((e, x) => e.spec || e.hit || e.prov || e.runes || e.thrown || e.slot === 'Quiver' || e.slot === 'Key' || e.slot.startsWith('Enh') || must.has(e.i) ? NONE : by.get(e.slot).filter(y => y !== x && !L[y].thrown && over(y, x)))
   }
   /* what was worked out for fights, common to everything in this process that counts in the same way */
-  shared() { const n = +process.env.FC || 30000, k = `${this.raw ? 'raw' : ''}${this.wide ? 'wide' : ''}`, R = this.T.reg.fights ||= {}; return R[k] ||= { one: new Store(n), set: new Store(n / 4), gear: new Store(n), lists: new Store(1500), near: new Map() } }
+  shared() { const n = +process.env.FC || 30000, k = `${this.raw ? 'raw' : ''}${this.wide ? 'wide' : ''}${this.chests}`, R = this.T.reg.fights ||= {}; return R[k] ||= { one: new Store(n), set: new Store(n / 4), gear: new Store(n), lists: new Store(1500), near: new Map() } }
   /* levels and pieces as far as they matter for the fight a: without what cannot be worn, what is for another kind of attack and what is worse in everything than another piece at hand; levels that change nothing count as 99. So a fight is found again when something else has changed. [levels, pieces, key of the pieces] */
   narrow(a, at, lvA, eq, ek, wear, task) {
     const T = this.T, N = (this.fights ||= this.shared()).near; let C = N.get(ek); if (!C) { if (N.size > 3000) N.clear(); N.set(ek, C = new Map()) } const k = `${at}${lvA.join()}|${wear.join()}`; let z = C.get(k); if (!z) {
@@ -892,8 +892,8 @@ class Core {
     if (v.wear.length) { const l = v.wear.map(i => T.eq.findIndex(e => e.i === i)); if (l.some(n => n < 0)) return 'no'; const x = l.filter(n => !eq.includes(n)); if (x.length) { eq = [...eq, ...x]; ek = eq.join(',') } }
     if (!this.wide) [lvA, eq, ek] = this.narrow(a, at, lvA, eq, ek, v.wear, others !== 0 || v.task || a.dung !== undefined)
     if (!free) {
-      let b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q >= 0.5 && q * h >= b) { b = q * h; food = i } } if (this.meal >= 0 && st.items[this.meal] >= 0.5) food = this.meal
-      if (v.pr.length) { b = 0; for (const [i, h] of T.bonepts) { const q = st.items[i]; if (q > 1e-9 && q * h > b) { b = q * h; bone = i } } if (bone < 0) return 'bones' }
+      const L = this.lent; let b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q >= 0.5 && q * h >= b) { b = q * h; food = i } } if (this.meal >= 0 && st.items[this.meal] >= 0.5) food = this.meal
+      if (v.pr.length) { b = 0; for (const [i, h] of T.bonepts) { const m = L ? L[i] : 0, q = st.items[i] - m; if (q > (m ? 1e-4 : 1e-9) && q * h > b) { b = q * h; bone = i } } if (bone < 0) return 'bones' }      // (lent: what this fight leaves for a recipe)
       if (v.pot >= 0 && !(st.items[T.cpots[v.pot].i] > 1e-9)) return 'potion'; for (const i of v.items) if (!(st.items[i] > 1e-9)) return 'extra'
     }
     const om = this.ownMods(st), swap = a.dung !== undefined && (a.swap || this.swaps(st, a)) ? 1 : 0, rich = food >= 0 && this.tasty(st, food), k = `${a.key}|${swap}|${lvA.join()}|${ek}|${sp ? sp.id : ''}|${free ? 'F' : food}${rich ? 'm' : ''}|${om.id}|${c}|${bone}|${others}`; const Q = this.fights ||= this.shared(); let r = Q.one.get(k); if (r) return this.current(st, a, r, eq0)
