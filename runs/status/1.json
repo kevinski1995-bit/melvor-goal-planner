@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:10",
+ "time": "2026-12-25T04:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 5.6,
+ "load": 4.5,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "03:58:57 fire99m_over 779.53 -> 779.53 h, 15 s | 305.34 to 422.55 h: 779.53 -> 779.53 h, free 130.33, program 130.30, 0 of 0 exchanges",
-  "04:00:42 all80      549.08 -> 549.07 h, 105 s | 171.21 to 336.11 h: 549.08 -> 549.08 h, free 120.09, program 120.33, 0 of 0 exchanges",
   "04:04:32 all99      1610.63 -> 1610.63 h, 229 s | 912.31 to 1113.93 h: 1610.63 -> 1610.63 h, free 161.42, program 160.95, 0 of 0 exchanges",
   "04:04:40 hp80       105.16 -> 105.13 h, 6 s | 39.08 to 99.08 h: 105.13 -> 105.13 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "04:05:59 all90      914.50 -> 913.71 h, 79 s | 9.20 to 219.07 h: 914.50 -> 914.50 h, free 203.75, program 203.45, 0 of 0 exchanges",
-  "04:09:20 all99      1610.62 -> 1610.62 h, 200 s | 608.05 to 820.10 h: 1610.62 -> 1610.62 h, free 181.55, program 178.54, 0 of 7 exchanges"
+  "04:09:20 all99      1610.62 -> 1610.62 h, 200 s | 608.05 to 820.10 h: 1610.62 -> 1610.62 h, free 181.55, program 178.54, 0 of 7 exchanges",
+  "04:10:37 item_Desecrated_Bones 1036.77 -> 1036.77 h, 76 s | 406.26 to 604.17 h: 1036.77 -> 1036.77 h, free 10.12, program 10.12, 0 of 0 exchanges",
+  "04:12:25 all99      1610.56 -> 1610.56 h, 107 s | 193.26 to 602.27 h: 1610.56 -> 1610.56 h, free 395.20, program 394.95, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:09:21 all80      549.103 -> 549.049 h 602 blocks 73 | tidy 0.03/243 later 0.01/64 looks 0.01/93 stretch 0.00/81 omit 0.00/37 hoist 0.00/30 relay 0.00/4 forgo 0.00/39 coins 0.00/0 guards 0.00/7 invest 0.00/76 sooner 0.",
-  "04:09:51 herb50     8.052 -> 8.052 h 34 blocks 610",
-  "04:09:59 herb60     10.508 -> 10.482 h 30 blocks 1211 item_Lucky_Herb_Potion_IV 10.5"
+  "04:13:24 item_Black_Platelegs_T_G 9.461 -> 9.401 h 51 blocks 750",
+  "04:13:54 agi20      0.959 -> 0.959 h 5 blocks 8128",
+  "04:14:45 agi40      4.509 -> 4.509 h 5 blocks 9113  4.5"
  ]
 }
