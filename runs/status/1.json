@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T05:00",
+ "time": "2026-12-25T05:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 5.5,
+ "load": 4.8,
+ "free": 6,
  "lp": true,
  "trade": [
-  "04:46:11 all99      1610.00 -> 1609.93 h, 261 s | 861.76 to 1341.19 h: 1610.00 -> 1610.00 h, free 257.14, program 256.50, 0 of 0 exchanges",
-  "04:46:35 summ99     250.05 -> 250.05 h, 24 s | 66.25 to 134.43 h: 250.05 -> 250.05 h, free 115.53, program 115.42, 0 of 0 exchanges",
   "04:49:33 all90      913.22 -> 913.22 h, 177 s | 143.93 to 383.00 h: 913.22 -> 913.22 h, free 211.72, program 210.22, 0 of 7 exchanges",
   "04:53:00 all99      1609.93 -> 1609.93 h, 207 s | 78.36 to 434.30 h: 1609.93 -> 1609.93 h, free 325.55, program 322.88, 0 of 7 exchanges",
   "04:53:14 agi90      125.06 -> 125.06 h, 12 s | 10.25 to 70.25 h: 125.06 -> 125.06 h, free 2.64, program 2.64, 0 of 0 exchanges",
-  "04:57:25 all99      1609.93 -> 1609.30 h, 250 s | 348.13 to 677.76 h: 1609.93 -> 1609.93 h, free 284.47, program 282.54, 0 of 7 exchanges"
+  "04:57:25 all99      1609.93 -> 1609.30 h, 250 s | 348.13 to 677.76 h: 1609.93 -> 1609.93 h, free 284.47, program 282.54, 0 of 7 exchanges",
+  "05:02:43 all90      913.20 -> 913.07 h, 317 s | 0.00 to 447.41 h: 913.20 -> 913.20 h, free 390.84, program 389.10, 0 of 7 exchanges",
+  "05:03:07 cook99     182.42 -> 182.42 h, 23 s | 85.93 to 145.93 h: 182.42 -> 182.42 h, free 74.65, program 74.62, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:51:32 summ40     6.018 -> 5.965 h 39 blocks 4587 near 6.6",
-  "04:52:03 item_Blue_Dhide_Chaps_U 14.068 -> 14.068 h 36 blocks 1896",
-  "04:52:55 summ50     11.323 -> 11.316 h 48 blocks 2496  11.3"
+  "05:03:33 item_Blue_Dhide_Vambraces 11.484 -> 11.476 h 54 blocks 1241",
+  "05:03:53 all99      1609.931 -> 1609.224 h 968 blocks 0 | trim 0.54/25 coins 0.09/77 hoist 0.08/77 sooner 0.00/220 looks 0.00/75 later 0.00/75 forgo 0.00/83 omit 0.00/38 tidy 0.00/75 kitchen 0.00/35 guards 0.00/30",
+  "05:04:25 summ70     41.258 -> 41.144 h 55 blocks 2119  41.2"
  ]
 }
