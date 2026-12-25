@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:03",
+ "time": "2026-12-25T04:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.4,
+ "load": 4.8,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "03:49:23 all99      1610.76 -> 1610.71 h, 323 s | 798.61 to 1086.92 h: 1610.76 -> 1610.76 h, free 206.23, program 204.78, 0 of 7 exchanges",
-  "03:49:45 cook99     182.42 -> 182.42 h, 20 s | 108.15 to 168.15 h: 182.42 -> 182.42 h, free 73.79, program 73.79, 0 of 0 exchanges",
   "03:50:39 all90      915.80 -> 915.80 h, 54 s | 51.12 to 214.03 h: 915.80 -> 915.80 h, free 162.80, program 162.73, 0 of 0 exchanges",
   "03:52:21 all99      1610.71 -> 1610.71 h, 100 s | 63.91 to 443.00 h: 1610.71 -> 1610.71 h, free 388.29, program 388.09, 0 of 0 exchanges",
   "03:54:48 dung_Impending_Darkness 1314.86 -> 1314.86 h, 147 s | 157.40 to 513.37 h: 1314.86 -> 1314.86 h, free 54.62, program 53.25, 0 of 7 exchanges",
-  "04:00:05 all99      1610.66 -> 1610.63 h, 316 s | 422.67 to 912.52 h: 1610.66 -> 1610.66 h, free 434.50, program 424.20, 0 of 7 exchanges"
+  "04:00:05 all99      1610.66 -> 1610.63 h, 316 s | 422.67 to 912.52 h: 1610.66 -> 1610.66 h, free 434.50, program 424.20, 0 of 7 exchanges",
+  "04:07:32 all90      913.85 -> 913.60 h, 446 s | 139.70 to 640.13 h: 913.85 -> 913.85 h, free 392.22, program 387.29, 0 of 3 exchanges",
+  "04:07:51 fletch90   94.93 -> 94.93 h, 18 s | 12.69 to 72.69 h: 94.93 -> 94.93 h, free 61.54, program 62.16, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:58:22 range70    30.790 -> 30.790 h 146 blocks 140  30.8",
-  "04:01:07 range90    122.624 -> 122.615 h 191 blocks 93 | tidy 0.01/9 stretch 0.00/23 relay 0.00/5 omit 0.00/15 kitchen 0.00/4 unload 0.00/11 guards 0.00/0 looks 0.00/10 hoist 0.00/15 later 0.00/0 forgo 0.00/10 invest 0.0",
-  "04:02:31 all90      915.804 -> 913.603 h 879 blocks 66 | tidy 0.67/143 trim 0.60/22 looks 0.33/76 sooner 0.28/75 stretch 0.26/76 hoist 0.03/59 unload 0.02/59 later 0.01/77 forgo 0.01/76 relay 0.00/2 guards 0.00/5 invest "
+  "04:05:50 range80    55.072 -> 55.070 h 172 blocks 103  55.1",
+  "04:06:20 mine20     0.407 -> 0.407 h 7 blocks 17634",
+  "04:08:38 item_Ancient_Shield_T_S 126.093 -> 125.850 h 152 blocks 84 | stretch 0.10/18 forgo 0.03/10 looks 0.02/4 hoist 0.02/9 omit 0.01/12 sooner 0.01/15 tidy 0.00/15 invest 0.00/15 strive 0.00/15 coins 0.00/2 trim 0.00/"
  ]
 }
