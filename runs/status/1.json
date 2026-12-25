@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T01:09",
+ "time": "2026-12-25T01:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.8,
- "free": 6.9,
+ "load": 5.4,
+ "free": 5.6,
  "lp": true,
  "trade": [
-  "15:31:02 all99      1617.87 -> 1617.87 h, 183 s | 148.88 to 455.07 h: 1617.87 -> 1617.87 h, free 321.80, program 320.75, 0 of 7 exchanges",
-  "15:31:46 att90      113.11 -> 113.11 h, 43 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.29, 0 of 7 exchanges",
   "16:42:12 all99      1617.87 -> 1617.87 h, 96 s | 0.00 to 509.81 h: 1617.87 -> 1617.87 h, free 455.76, program 456.25, 0 of 0 exchanges",
   "16:42:45 att90      113.11 -> 113.11 h, 32 s | 9.77 to 69.77 h: 113.11 -> 113.11 h, free 1.07, program 1.07, 0 of 7 exchanges",
   "17:47:39 all99      1617.87 -> 1617.83 h, 319 s | 292.53 to 680.16 h: 1617.87 -> 1617.87 h, free 321.43, program 319.31, 0 of 7 exchanges",
-  "17:48:53 att90      113.11 -> 113.11 h, 74 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.21, 0 of 7 exchanges"
+  "17:48:53 att90      113.11 -> 113.11 h, 74 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.21, 0 of 7 exchanges",
+  "01:12:56 all99      1617.70 -> 1617.68 h, 364 s | 0.00 to 991.80 h: 1617.70 -> 1617.70 h, free 884.23, program 874.04, 0 of 7 exchanges",
+  "01:13:00 att90      113.11 -> 113.11 h, 3 s | 10.36 to 70.36 h: 113.11 -> 113.11 h, free 0.52, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "01:09:05 item_Amulet_of_Magic 4.648 -> 4.428 h 34 blocks 1045 | on top of it: own_astro_Qimican_s1_1 108.8 stays, own_astro_Qimican_s1_2 108.8 stays",
-  "01:09:39 range60    17.845 -> 17.844 h 118 blocks 247",
-  "01:09:39 hp90       202.365 -> 201.108 h 154 blocks 73  202.3 | forgo 0.95/9 sooner 0.11/15 omit 0.09/15 looks 0.05/3 relay 0.02/11 tidy 0.02/14 trim 0.00/0 hoist 0.00/6 invest 0.00/17 strive 0.00/15 later 0.00/0 stretch"
+  "01:11:12 item_Amulet_of_Torture 27.428 -> 27.236 h 109 blocks 229",
+  "01:11:45 range80    55.188 -> 55.189 h 174 blocks 89",
+  "01:14:27 range90    122.778 -> 122.624 h 193 blocks 125  122.8 | tidy 0.10/14 sooner 0.06/15 omit 0.00/16 relay 0.00/3 hoist 0.00/15 unload 0.00/11 stretch 0.00/21 trim 0.00/2 forgo 0.00/7 kitchen 0.00/2 coins 0.00/0 loo"
  ]
 }
