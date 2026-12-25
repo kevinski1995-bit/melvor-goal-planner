@@ -573,7 +573,13 @@ class Planner extends Core {
   plan(genes = []) { return { genes: genes.slice(), snap: [[0, this.start_]], logs: [], n: [], uses: [], T: Infinity } }
   clone(p) { const from = p.snap.length > p.genes.length ? p : p.from; if (from === p) p.from = null; return { genes: p.genes.slice(), snap: p.snap.slice(), logs: p.logs.slice(), n: p.n.slice(), uses: p.uses.slice(), T: p.T, from } }      // from: the plan it is changed from, see makeup
   score(p) { return p.T + this.fuss(p) }
-  fuss(p) { if (this.T.step && this.block === BLOCK_S) return this.T.step * this.turns(p); let n = 0; for (const x of p.genes) if (!x.pin) n++; return this.block * n }      // (a block that only makes sure of something, see lucky, does not count)
+  /* small steps of the first two days that only collect something for much later: they fill the bank, and to the player they look pointless (kko 23.12. 21:08 CET). In the game each counts as ten changes of the action (5 min), so the search does them where they are used (defer) */
+  litter(p) {
+    const S = p.snap, G = p.genes; let n = 0; for (let k = 0; k < G.length && S[k + 1] && S[k][0] < 172800; k++) {
+      const x = G[k], d = S[k + 1][0] - S[k][0]; if (x.k !== 'do' || x.u[0] !== 'have' || x.h || x.pin || !(d > 1) || d >= 1800) continue; let j = k + 1; while (j < G.length && !(p.uses[j] && p.uses[j].includes(x.u[1]))) j++; if (j < G.length && S[j] && S[j][0] - S[k + 1][0] > 7200) n++
+    } return n
+  }
+  fuss(p) { if (this.T.step && this.block === BLOCK_S) return this.T.step * (this.turns(p) + 10 * this.litter(p)); let n = 0; for (const x of p.genes) if (!x.pin) n++; return this.block * n }      // (a block that only makes sure of something, see lucky, does not count)
   /* how often the player (or the mod) changes over: every block with another action or variant than the one before it, together with the purchases right before it. T.step: seconds that each change costs in the game (the mod waits that long before it
      takes up a new step); without it a block counts BLOCK_S, only so that the shorter list wins */
   turns(p) { let n = 0, was = null; for (const x of p.genes) if (x.k !== 'do') was = null; else { if (!was || was.a !== x.a || was.c !== x.c) n++; was = x } return was ? n : n + 1 }
