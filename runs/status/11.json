@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T01:57",
- "stage": "check",
+ "time": "2026-12-25T02:02",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.7,
- "free": 13.1,
+ "jobs": 2,
+ "load": 6.4,
+ "free": 8.1,
  "lp": true,
  "trade": [
-  "01:10:06 all99      1616.44 -> 1615.86 h, 241 s | exchange of 0.9 h: program 385.07 -> 384.44 h; plan none; 14 s FAIL 1 TypeError: U[k] is not iterable",
   "01:10:38 fletch90   94.95 -> 94.95 h, 31 s | 2.38 to 62.38 h: 94.95 -> 94.95 h, free 71.90, program 70.88, 0 of 7 exchanges",
   "01:15:01 all90      918.62 -> 918.61 h, 262 s | 466.36 to 734.92 h: 918.62 -> 918.62 h, free 128.06, program 128.09, 0 of 0 exchanges",
   "01:17:52 all99      1615.86 -> 1615.44 h, 171 s | 172.64 to 620.83 h: 1615.86 -> 1615.86 h, free 402.96, program 401.54, 0 of 7 exchanges",
   "01:20:16 item_Ring_Of_Power 1314.59 -> 1314.42 h, 143 s | 0.00 to 380.93 h: 1314.42 -> 1314.42 h, free 122.81, program 119.42, 0 of 7 exchanges",
-  "01:26:40 all99      1615.15 -> 1615.12 h, 383 s | 0.00 to 1049.57 h: 1615.15 -> 1615.15 h, free 915.36, program 910.64, 0 of 7 exchanges"
+  "01:26:40 all99      1615.15 -> 1615.12 h, 383 s | 0.00 to 1049.57 h: 1615.15 -> 1615.15 h, free 915.36, program 910.64, 0 of 7 exchanges",
+  "02:01:29 mine99m    465.96 -> 465.96 h, 9 s | 23.07 to 96.85 h: 465.96 -> 465.96 h, free 102.28, program 102.06, 0 of 0 exchanges"
  ],
  "plans": [
-  "18:46:36 round 0: 17 goals, 300 s each",
   "00:59:27 round 0: 17 goals, 300 s each",
-  "00:59:56 all99      1617.700 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:772:91)"
+  "00:59:56 all99      1617.700 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:772:91)",
+  "02:01:20 round 0: 17 goals, 300 s each"
  ]
 }
