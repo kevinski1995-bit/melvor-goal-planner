@@ -158,7 +158,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const p = pl(), old = p.selectedEquipmentSet, s = p.equipmentSets.findIndex((x, n) => n !== old && x.equipment.checkForItem(i)); if (s < 0 || fixed()) return
     try { p.changeEquipmentSet(s); const at = p.equipment.getSlotOfItem(i); if (at) p.unequipItem(s, at) } finally { if (p.selectedEquipmentSet !== old) p.changeEquipmentSet(old) }
   }
-  const PASSIVE = 'melvorD:Passive', stacks = (x) => [...(x.tabs || []), ...(x.cons || [])]      // familiars and consumables are worn in stacks
+  const PASSIVE = 'melvorD:Passive', stacks = (x) => [...(x.tabs || []), ...(x.cons || [])], there = (i) => i && (qty(i) > 0 || worn(i))      // familiars and consumables are worn in stacks
+  const piles = (x) => (x.easy ? stacks(x).filter((id) => there(G.item(id))) : stacks(x))      // an easy block uses them only as long as there are some
   function equip(ids, max, passive) {
     const p = pl(), set = p.selectedEquipmentSet, l = ids.filter((id) => id !== passive).map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length || a.validSlots.length - b.validSlots.length); let ok = true; const used = new Set([PASSIVE])
     const slot = passive && game.equipmentSlots.getObjectByID(PASSIVE), own = passive && G.item(passive)      // the piece for the passive slot first: it can come from the slot of another piece
@@ -176,10 +177,11 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function dismiss(ids) { const p = pl(), want = ids || []; for (const e of p.equipment.equippedArray) if ((e.slot.id.startsWith('melvorD:Summon') || e.slot.id === 'melvorD:Consumable') && e.quantity > 0 && !want.includes(e.item.id)) p.unequipItem(p.selectedEquipmentSet, e.slot) }
   function food(b) {
     const p = pl(), f = p.food, held = b.money || b.stock, worn = (i) => f.slots.reduce((n, z) => n + (z.item === i ? z.quantity : 0), 0), may = (i) => (held ? Math.floor(G.own(i.id) + 1e-6) - worn(i) : Infinity)      // a step for GP eats only what was made for it
-    if (held && !fixed()) f.slots.forEach((z, k) => { if (z.quantity > 0 && may(z.item) < 0) { p.selectFood(k); p.unequipFood() } }); const cur = f.currentSlot; if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1) return
+    if (held && !fixed()) f.slots.forEach((z, k) => { if (z.quantity > 0 && may(z.item) < 0) { p.selectFood(k); p.unequipFood() } }); const cur = f.currentSlot, other = cur.quantity > 0 && !b.meal && (b.food || []).length > 0 && !b.food.includes(cur.item.id); if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1 && !other) return      // other: left from the step before, the plan wants another kind now
     if (b.meal) { const i = G.item(b.meal), k = f.slots.findIndex((s) => s.item === i && s.quantity > 0); if (k >= 0 && cur.item !== i) p.selectFood(k); if (i && Math.min(qty(i), may(i)) >= 1) { if (cur.item !== i && k < 0 && !f.slots.some((s) => s.quantity === 0)) p.unequipFood(); if (p.equipFood(i, Math.min(qty(i), may(i)))) { const n = f.slots.findIndex((s) => s.item === i); if (n >= 0) p.selectFood(n) } return } if (k >= 0) return }
     const best = (b.food && b.food.length ? b.food : G.foods()).map(G.item).filter((i) => i && Math.min(qty(i), may(i)) >= 1).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0]; if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
-    if (cur.quantity > 0 && cur.item !== best && !f.slots.some((s) => s.item === best || s.quantity === 0)) return; if (p.equipFood(best, Math.min(qty(best), may(best)))) { const k = f.slots.findIndex((s) => s.item === best); if (k >= 0 && !(f.currentSlot.quantity > 0)) p.selectFood(k) }
+    if (other && !f.slots.some((s) => s.item === best || s.quantity === 0)) p.unequipFood()
+    if (cur.quantity > 0 && cur.item !== best && !f.slots.some((s) => s.item === best || s.quantity === 0)) return; if (p.equipFood(best, Math.min(qty(best), may(best)))) { const k = f.slots.findIndex((s) => s.item === best); if (k >= 0 && (other || !(f.currentSlot.quantity > 0))) p.selectFood(k) }
   }
   /* in a dungeon or stronghold the game allows no other equipment and food until the upgrade for it is bought */
   const fixed = () => { const c = game.combat, m = pl().modifiers; return c.selectedArea !== undefined && (c.areaType === CombatAreaType.Dungeon && !(m.dungeonEquipmentSwapping > 0) || c.areaType === CombatAreaType.Stronghold && !(m.strongholdEquipmentSwapping > 0)) }
@@ -208,10 +210,10 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const p = pl(), s = p.spellSelection, a = G.aurora(x.aurora) || undefined, c = G.curse(x.curse) || undefined
     if (s.aurora !== a) p.toggleAurora(a || s.aurora); if (s.curse !== c) p.toggleCurse(c || s.curse)
   }
-  /* tablets or consumables that are used up: the block is over, like without food */
+  /* tablets or consumables that are used up: the block is over, like without food. An easy block goes on without them */
   /* a step for GP has used up what was made for it and would go on with the stock of the bank */
-  const dips = (b) => (b.money || b.stock) && (b.needs || []).some(([id, q]) => q >= 1 && !(b.mats || []).some((m) => m[0] === id) && G.item(id) && G.own(id) < Math.min(1, q))
-  const out = (b) => b.kind === 'combat' && !b.dungeon && stacks(b).some((id) => { const i = G.item(id); return i && qty(i) < 1 && !pl().equipment.checkForItem(i) })
+  const dips = (b) => (b.money || b.stock) && (b.needs || []).some(([id, q]) => q >= 1 && !(b.easy && [b.pot, ...stacks(b)].includes(id)) && !(b.mats || []).some((m) => m[0] === id) && G.item(id) && G.own(id) < Math.min(1, q))
+  const out = (b) => b.kind === 'combat' && !b.dungeon && !b.easy && stacks(b).some((id) => { const i = G.item(id); return i && qty(i) < 1 && !pl().equipment.checkForItem(i) })
   /* attack style and spells: two blocks in a row can fight the same monster in different ways */
   function stance(x) {
     const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
@@ -220,13 +222,13 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* monsters of a dungeon with their own gear, as soon as the game allows to change it there. The gear of such a block as a whole is what all of them need together, so it cannot be put on at once */
   const suit = (x) => { const m = game.combat.enemy.monster || game.combat.selectedMonster; return m && x.outs && x.outs.find((z) => z[0] === m.id) }
   function outfit(b, x = b) {
-    if (!x || !x.outs || !free1(b)) return false; const z = suit(x); if (!z) return false; equip(z[1].concat(stacks(x)), true, z[2]); return true
+    if (!x || !x.outs || !free1(b)) return false; const z = suit(x); if (!z) return false; equip(z[1].concat(piles(x)), true, z[2]); return true
   }
   /* the part of Into the Mist that is on: random monsters, two bosses, Ahrenia */
   function phase(b) { const c = game.combat, a = c.selectedArea; if (!b.parts) return b; const n = a && a.monsters ? c.areaProgress - (a.monsters.length - 3) : -1; return b.parts.find((y) => y.phase === (n < 0 ? 'mob' : n === 0 ? '1' : n === 1 ? '2' : 'end')) }
   /* x: block or phase of a dungeon */
   function dress(x) {
-    dismiss(stacks(x)); const z = x.outs && x.outs.length ? suit(x) || x.outs[0] : null, there = (id) => { const i = G.item(id); return !(x.late || []).includes(id) || i && (qty(i) > 0 || worn(i)) }, ok = equip((z ? z[1] : (x.gear || []).filter(there)).concat(stacks(x)), true, z ? z[2] : x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
+    dismiss(stacks(x)); const z = x.outs && x.outs.length ? suit(x) || x.outs[0] : null, here = (id) => !(x.late || []).includes(id) || there(G.item(id)), ok = equip((z ? z[1] : (x.gear || []).filter(here)).concat(piles(x)), true, z ? z[2] : x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
   }
 
   /* the planner counts in fractions, so a purchase can be a few GP short although the plan is right. Returns the GP that are needed, 0 if money is not the problem */
@@ -270,7 +272,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const free = () => { const a = game.activeAction; return !a || !a.isActive || a.stop() !== false }
   function start(b) {
     if (b.kind === 'combat') return fight(b); const s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill), a = b.act && G.action(b.skill, b.act, b.kind); if (!free()) return false
-    collect(); dismiss(stacks(b)); equip((b.gear || []).concat(stacks(b)), true, b.passive); potion(b.pot, s); supply(b, 0)
+    collect(); dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); potion(b.pot, s); supply(b, 0)
     if (b.kind === 'course') { s.startAgilityOnClick(); return true } if (!a) return false; if (a.level > s.level) return false
     switch (b.skill) {
       case 'melvorD:Woodcutting': for (const t of [...s.activeTrees]) s.selectTree(t); for (const t of G.trees(b)) s.selectTree(t); break
@@ -377,9 +379,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const k = G.skill(b.skill); if (b.kind === 'combat') {
       const c = game.combat, p0 = pl(); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b); if (b.tasks) { hunt(b); const z = c.selectedMonster && same(b, c.selectedMonster); if (z) b = { ...b, ...z } }
       if (c.paused) { const x = b.parts && phase(b); if (!x || dress(x)) { c.resumeDungeon(); guard() } }
-      else if (!b.dungeon) { equip((b.gear || []).concat(stacks(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) { outfit(b); prayers(b.prayers) } else outfit(b, phase(b)); if (!b.parts) stance(b)
+      else if (!b.dungeon) { equip((b.gear || []).concat(piles(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) { outfit(b); prayers(b.prayers) } else outfit(b, phase(b)); if (!b.parts) stance(b)
       if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item, b) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
-    } else { supply(b, part); equip((b.gear || []).concat(stacks(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
+    } else { supply(b, part); equip((b.gear || []).concat(piles(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
   }
   /* chests and tokens count at once in the plan, but not a chest that is the goal itself */
   function open() {
