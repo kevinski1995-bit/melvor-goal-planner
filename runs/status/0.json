@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T05:08",
+ "time": "2026-12-25T05:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6,
+ "load": 5.1,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "04:53:51 all80      549.03 -> 549.03 h, 201 s | 27.09 to 375.00 h: 549.03 -> 549.03 h, free 267.22, program 281.60, 0 of 0 exchanges",
   "04:59:29 all99      1609.69 -> 1609.30 h, 338 s | 559.01 to 1021.40 h: 1609.69 -> 1609.69 h, free 400.11, program 386.52, 0 of 7 exchanges",
   "05:00:16 thiev90    104.97 -> 104.97 h, 46 s | 0.00 to 60.00 h: 104.97 -> 104.97 h, free 99.92, program 99.14, 0 of 7 exchanges",
   "05:01:55 all90      913.22 -> 913.22 h, 99 s | 188.01 to 475.80 h: 913.22 -> 913.22 h, free 197.69, program 197.42, 0 of 0 exchanges",
   "05:06:44 all99      1609.30 -> 1609.08 h, 288 s | 484.77 to 982.61 h: 1609.30 -> 1609.30 h, free 430.12, program 415.54, 0 of 7 exchanges",
-  "05:07:42 agi99m_over 921.42 -> 921.42 h, 58 s | 41.62 to 217.96 h: 921.42 -> 921.42 h, free 20.62, program 20.31, 1 of 10 exchanges"
+  "05:07:42 agi99m_over 921.42 -> 921.42 h, 58 s | 41.62 to 217.96 h: 921.42 -> 921.42 h, free 20.62, program 20.31, 1 of 10 exchanges",
+  "05:11:38 all99      1609.08 -> 1608.74 h, 235 s | 32.17 to 443.71 h: 1609.08 -> 1609.08 h, free 412.04, program 410.38, 0 of 7 exchanges"
  ],
  "plans": [
-  "05:05:16 cook90     107.164 -> 107.127 h 109 blocks 1252 near 122.1 | stretch 0.04/21 sooner 0.00/15 tidy 0.00/11 hoist 0.00/1 unload 0.00/11 later 0.00/1 relay 0.00/2 guards 0.00/0 forgo 0.00/2 invest 0.00/31 kitchen 0.",
-  "05:05:48 item_Black_Dhide_Chaps_U 17.475 -> 17.466 h 58 blocks 415",
-  "05:06:39 fire10     0.084 -> 0.084 h 2 blocks 39482  0.1"
+  "05:13:08 fire40     1.455 -> 1.455 h 13 blocks 6585",
+  "05:13:21 fire30     0.593 -> 0.593 h 9 blocks 19538  0.6",
+  "05:13:52 item_Black_Dhide_Vambraces_U 17.436 -> 17.418 h 64 blocks 202"
  ]
 }
