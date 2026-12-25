@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T02:23",
+ "time": "2026-12-25T02:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 6.2,
+ "load": 5.9,
+ "free": 7.2,
  "lp": true,
  "trade": [
-  "02:14:19 all90      918.61 -> 918.61 h, 186 s | 280.69 to 462.49 h: 918.61 -> 918.61 h, free 162.48, program 162.47, 0 of 0 exchanges",
-  "02:14:22 agi90      125.07 -> 125.07 h, 2 s | 26.40 to 86.40 h: 125.07 -> 125.07 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "02:16:54 all80      551.45 -> 551.45 h, 151 s | 251.90 to 324.28 h: 551.45 -> 551.45 h, free 46.81, program 47.04, 0 of 0 exchanges",
   "02:19:45 all99      1615.86 -> 1615.85 h, 170 s | 508.62 to 923.78 h: 1615.86 -> 1615.86 h, free 384.41, program 383.71, 0 of 0 exchanges",
   "02:20:28 cook99     182.42 -> 182.42 h, 43 s | 13.45 to 73.45 h: 182.42 -> 182.42 h, free 62.70, program 62.39, 0 of 7 exchanges",
-  "02:23:18 all90      918.61 -> 918.61 h, 169 s | 399.94 to 511.85 h: 918.61 -> 918.61 h, free 96.52, program 97.49, 0 of 0 exchanges"
+  "02:23:18 all90      918.61 -> 918.61 h, 169 s | 399.94 to 511.85 h: 918.61 -> 918.61 h, free 96.52, program 97.49, 0 of 0 exchanges",
+  "02:28:08 all99      1615.66 -> 1615.66 h, 288 s | 543.57 to 865.32 h: 1615.66 -> 1615.66 h, free 304.15, program 298.47, 0 of 7 exchanges",
+  "02:28:47 dung_Impending_Darkness 1314.92 -> 1314.86 h, 38 s | 922.16 to 1166.31 h: 1314.86 -> 1314.86 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:17:05 wc40       1.990 -> 1.990 h 13 blocks 6385 near 2.0",
-  "02:17:35 fish60     9.230 -> 9.230 h 23 blocks 3057",
-  "02:18:27 item_Adamant_Shield 5.936 -> 5.929 h 54 blocks 864 item_Adamant_Scimitar 5.9"
+  "02:18:27 item_Adamant_Shield 5.936 -> 5.929 h 54 blocks 864 item_Adamant_Scimitar 5.9",
+  "02:27:40 all99m     6327.843 -> 6327.681 h 2661 blocks 0 | rungs 12.93/77 trim 0.07/76 tidy 0.05/76 unload 0.03/63 shift 0.01/75 later 0.00/76 looks 0.00/78 hoist 0.00/78 invest 0.00/83 relay 0.00/0 kitchen 0.00/77 soone",
+  "02:28:30 wc20       0.318 -> 0.318 h 6 blocks 14588 near 0.3"
  ]
 }
