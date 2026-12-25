@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T01:14",
+ "time": "2026-12-25T01:19",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.6,
+ "load": 5.3,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "16:42:12 all99      1617.87 -> 1617.87 h, 96 s | 0.00 to 509.81 h: 1617.87 -> 1617.87 h, free 455.76, program 456.25, 0 of 0 exchanges",
-  "16:42:45 att90      113.11 -> 113.11 h, 32 s | 9.77 to 69.77 h: 113.11 -> 113.11 h, free 1.07, program 1.07, 0 of 7 exchanges",
-  "17:47:39 all99      1617.87 -> 1617.83 h, 319 s | 292.53 to 680.16 h: 1617.87 -> 1617.87 h, free 321.43, program 319.31, 0 of 7 exchanges",
   "17:48:53 att90      113.11 -> 113.11 h, 74 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.21, 0 of 7 exchanges",
   "01:12:56 all99      1617.70 -> 1617.68 h, 364 s | 0.00 to 991.80 h: 1617.70 -> 1617.70 h, free 884.23, program 874.04, 0 of 7 exchanges",
-  "01:13:00 att90      113.11 -> 113.11 h, 3 s | 10.36 to 70.36 h: 113.11 -> 113.11 h, free 0.52, program 0.00, 0 of 0 exchanges"
+  "01:13:00 att90      113.11 -> 113.11 h, 3 s | 10.36 to 70.36 h: 113.11 -> 113.11 h, free 0.52, program 0.00, 0 of 0 exchanges",
+  "01:15:45 all90      918.61 -> 918.61 h, 165 s | 245.66 to 447.30 h: 918.61 -> 918.61 h, free 176.44, program 174.97, 0 of 7 exchanges",
+  "01:17:07 all99      1616.07 -> 1616.06 h, 81 s | 55.19 to 535.12 h: 1616.07 -> 1616.07 h, free 447.60, program 447.44, 0 of 0 exchanges",
+  "01:18:10 def99      213.51 -> 213.51 h, 62 s | 5.35 to 65.35 h: 213.51 -> 213.51 h, free 7.95, program 7.77, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:11:12 item_Amulet_of_Torture 27.428 -> 27.236 h 109 blocks 229",
   "01:11:45 range80    55.188 -> 55.189 h 174 blocks 89",
-  "01:14:27 range90    122.778 -> 122.624 h 193 blocks 125  122.8 | tidy 0.10/14 sooner 0.06/15 omit 0.00/16 relay 0.00/3 hoist 0.00/15 unload 0.00/11 stretch 0.00/21 trim 0.00/2 forgo 0.00/7 kitchen 0.00/2 coins 0.00/0 loo"
+  "01:14:27 range90    122.778 -> 122.624 h 193 blocks 125  122.8 | tidy 0.10/14 sooner 0.06/15 omit 0.00/16 relay 0.00/3 hoist 0.00/15 unload 0.00/11 stretch 0.00/21 trim 0.00/2 forgo 0.00/7 kitchen 0.00/2 coins 0.00/0 loo",
+  "01:17:12 item_Ancient_Helmet 126.779 -> 126.647 h 138 blocks 270 | stretch 0.05/29 tidy 0.05/12 sooner 0.02/15 unload 0.01/11 forgo 0.00/9 trim 0.00/0 hoist 0.00/8 coins 0.00/0 omit 0.00/15 kitchen 0.00/3 looks 0.00/0 gu"
  ]
 }
