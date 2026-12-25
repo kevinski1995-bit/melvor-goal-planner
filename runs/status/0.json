@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T08:56",
+ "time": "2026-12-25T09:01",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 3.8,
+ "load": 5.1,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "08:28:28 all99      1581.74 -> 1581.03 h, 303 s | 0.00 to 428.39 h: 1581.74 -> 1581.74 h, free 392.31, program 390.30, 0 of 7 exchanges",
-  "08:28:55 cook99     182.42 -> 182.42 h, 26 s | 72.28 to 132.28 h: 182.42 -> 182.42 h, free 87.85, program 88.00, 0 of 0 exchanges",
   "08:36:30 all90      908.26 -> 908.13 h, 454 s | 0.00 to 606.40 h: 908.26 -> 908.26 h, free 489.77, program 482.76, 0 of 6 exchanges",
   "08:43:07 all99      1577.46 -> 1577.45 h, 396 s | 307.74 to 750.45 h: 1577.45 -> 1577.45 h, free 402.31, program 398.26, 0 of 7 exchanges",
   "08:44:48 dung_Impending_Darkness 1301.26 -> 1300.51 h, 100 s | 64.11 to 310.44 h: 1300.51 -> 1300.51 h, free 52.01, program 50.65, 0 of 7 exchanges",
-  "08:51:59 all99      1577.27 -> 1575.35 h, 431 s | 623.33 to 1125.82 h: 1577.27 -> 1577.27 h, free 407.74, program 399.68, 0 of 7 exchanges"
+  "08:51:59 all99      1577.27 -> 1575.35 h, 431 s | 623.33 to 1125.82 h: 1577.27 -> 1577.27 h, free 407.74, program 399.68, 0 of 7 exchanges",
+  "08:59:42 all90      907.93 -> 907.93 h, 462 s | 202.77 to 621.06 h: 907.93 -> 907.93 h, free 269.69, program 268.46, 0 of 1 exchanges",
+  "09:00:37 fletch90   94.93 -> 94.93 h, 54 s | 0.00 to 60.00 h: 94.93 -> 94.93 h, free 61.72, program 60.84, 0 of 7 exchanges"
  ],
  "plans": [
-  "08:52:55 wc90       78.757 -> 78.643 h 47 blocks 2551 near 85.7 | strive 0.11/54 hoist 0.00/4 kitchen 0.00/0 forgo 0.00/1 looks 0.00/0 relay 0.00/9 unload 0.00/0 later 0.00/1 anneal 0.00/30 trim 0.00/0 invest 0.00/15 coi",
-  "08:54:12 all20      11.759 -> 11.266 h 155 blocks 1189 | on top of it: own_astro_Qimican_s1_1 108.8 -> 108.7, own_astro_Qimican_s1_2 108.8 -> 108.7",
-  "08:55:14 all99      1577.453 -> 1575.099 h 1162 blocks 31 | later 1.39/77 tidy 0.27/75 trim 0.25/14 hoist 0.23/77 omit 0.18/51 stretch 0.02/66 unload 0.00/61 invest 0.00/79 kitchen 0.00/46 looks 0.00/75 guards 0.00/35 fo"
+  "08:59:51 item_Dragon_Boots_T_S 124.932 -> 123.618 h 149 blocks 492  124.6 | forgo 0.74/7 tidy 0.19/15 stretch 0.06/36 trim 0.01/0 strive 0.00/15 kitchen 0.00/0 unload 0.00/0 relay 0.00/2 omit 0.00/6 guards 0.00/0 looks 0",
+  "08:59:59 pray10     2.857 -> 2.843 h 37 blocks 648",
+  "09:00:40 slay20     2.175 -> 2.174 h 22 blocks 1074 near 2.3"
  ]
 }
