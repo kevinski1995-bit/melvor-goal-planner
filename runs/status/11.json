@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:32",
+ "time": "2026-12-25T03:37",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 6.9,
+ "load": 4.7,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "03:19:42 all90      918.38 -> 918.38 h, 118 s | 413.57 to 549.94 h: 918.38 -> 918.38 h, free 114.38, program 116.56, 0 of 0 exchanges",
   "03:19:53 smith90    93.31 -> 93.31 h, 9 s | 0.00 to 60.00 h: 93.31 -> 93.31 h, free 62.48, program 62.35, 0 of 0 exchanges",
   "03:21:54 all80      549.36 -> 549.36 h, 121 s | 143.82 to 269.76 h: 549.36 -> 549.36 h, free 111.23, program 111.26, 0 of 0 exchanges",
   "03:29:16 all99      1610.81 -> 1610.76 h, 441 s | 241.22 to 1363.67 h: 1610.81 -> 1610.81 h, free 757.74, program 731.93, 0 of 5 exchanges",
   "03:29:37 craft99    105.52 -> 105.52 h, 20 s | 15.50 to 75.50 h: 105.52 -> 105.52 h, free 74.99, program 75.03, 0 of 0 exchanges",
-  "03:32:24 all90      915.84 -> 915.80 h, 166 s | exchange of 0.5 h: program 102.10 -> 101.69 h; plan 915.82 h, 0.01 h; 4 s FAIL 1 TypeError: U[k] is not iterable"
+  "03:32:24 all90      915.84 -> 915.80 h, 166 s | exchange of 0.5 h: program 102.10 -> 101.69 h; plan 915.82 h, 0.01 h; 4 s FAIL 1 TypeError: U[k] is not iterable",
+  "03:33:08 mine99m    465.96 -> 465.96 h, 22 s | 74.53 to 309.20 h: 465.96 -> 465.96 h, free 242.91, program 242.91, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:01:20 round 0: 17 goals, 300 s each",
   "02:52:46 round 0: 17 goals, 300 s each",
-  "02:53:21 all99      1613.107 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:921:91)"
+  "02:53:21 all99      1613.107 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:921:91)",
+  "03:32:45 round 0: 17 goals, 300 s each"
  ]
 }
