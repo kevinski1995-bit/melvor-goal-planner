@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:38",
+ "time": "2026-12-25T04:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 5.5,
+ "load": 4.7,
+ "free": 5.1,
  "lp": true,
  "trade": [
-  "04:26:19 all99      1610.25 -> 1610.25 h, 228 s | 106.04 to 460.56 h: 1610.25 -> 1610.25 h, free 353.17, program 351.20, 0 of 7 exchanges",
-  "04:29:14 all90      913.22 -> 913.22 h, 174 s | 308.95 to 522.43 h: 913.22 -> 913.22 h, free 200.81, program 200.37, 0 of 0 exchanges",
-  "04:31:21 item_Ring_Of_Power 1314.39 -> 1314.39 h, 126 s | 11.57 to 314.88 h: 1314.39 -> 1314.39 h, free 68.37, program 64.46, 0 of 7 exchanges",
   "04:33:29 all80      549.03 -> 549.03 h, 127 s | 110.32 to 211.45 h: 549.03 -> 549.03 h, free 102.34, program 102.10, 0 of 0 exchanges",
   "04:35:29 all99      1610.24 -> 1610.04 h, 119 s | 519.40 to 753.88 h: 1610.24 -> 1610.24 h, free 231.75, program 231.57, 0 of 0 exchanges",
-  "04:36:03 item_Tormented_Ring 209.29 -> 209.29 h, 34 s | 84.26 to 144.26 h: 209.29 -> 209.29 h, free 26.20, program 25.98, 0 of 7 exchanges"
+  "04:36:03 item_Tormented_Ring 209.29 -> 209.29 h, 34 s | 84.26 to 144.26 h: 209.29 -> 209.29 h, free 26.20, program 25.98, 0 of 7 exchanges",
+  "04:39:52 all90      913.22 -> 913.22 h, 228 s | 246.46 to 431.25 h: 913.22 -> 913.22 h, free 158.62, program 157.72, 0 of 7 exchanges",
+  "04:41:39 all99      1610.02 -> 1610.02 h, 106 s | 212.84 to 663.71 h: 1610.02 -> 1610.02 h, free 403.69, program 403.41, 0 of 0 exchanges",
+  "04:41:45 pray90     154.06 -> 154.03 h, 5 s | 99.32 to 154.03 h: 154.03 -> 154.03 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:37:19 item_Anglerfish_Perfect 9.680 -> 9.574 h 23 blocks 1140",
   "04:37:51 smith50    4.460 -> 4.445 h 16 blocks 3571",
-  "04:38:21 smith60    10.410 -> 10.410 h 19 blocks 2275"
+  "04:38:21 smith60    10.410 -> 10.410 h 19 blocks 2275",
+  "04:42:16 all60      141.141 -> 141.141 h 402 blocks 475 | unload 0.00/139 omit 0.00/72 relay 0.00/2 forgo 0.00/71 looks 0.00/53 invest 0.00/152 coins 0.00/14 hoist 0.00/8 later 0.00/5 tidy 0.00/77 trim 0.00/1 stretch 0.0"
  ]
 }
