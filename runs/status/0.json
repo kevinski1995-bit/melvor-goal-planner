@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:38",
+ "time": "2026-12-25T03:43",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 7.1,
+ "load": 5,
+ "free": 5,
  "lp": true,
  "trade": [
-  "03:25:24 all99      1612.62 -> 1611.36 h, 113 s | 249.96 to 583.30 h: 1612.62 -> 1612.62 h, free 225.39, program 225.22, 0 of 0 exchanges",
-  "03:25:57 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 32 s | 79.26 to 139.26 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges",
   "03:31:42 all90      916.22 -> 915.84 h, 344 s | 0.00 to 407.70 h: 916.22 -> 916.22 h, free 354.14, program 349.83, 0 of 7 exchanges",
   "03:33:11 all99      1610.81 -> 1610.81 h, 89 s | 0.00 to 354.53 h: 1610.81 -> 1610.81 h, free 326.88, program 327.42, 0 of 0 exchanges",
   "03:33:52 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 40 s | 316.10 to 465.92 h: 672.80 -> 672.80 h, free 70.03, program 70.03, 0 of 0 exchanges",
-  "03:38:10 all99      1610.81 -> 1610.81 h, 243 s | 574.77 to 789.05 h: 1610.81 -> 1610.81 h, free 210.87, program 208.89, 0 of 7 exchanges"
+  "03:38:10 all99      1610.81 -> 1610.81 h, 243 s | 574.77 to 789.05 h: 1610.81 -> 1610.81 h, free 210.87, program 208.89, 0 of 7 exchanges",
+  "03:41:41 all90      915.84 -> 915.80 h, 210 s | 43.98 to 201.05 h: 915.84 -> 915.84 h, free 168.80, program 168.09, 0 of 7 exchanges",
+  "03:41:43 agi90      125.07 -> 125.07 h, 1 s | 61.58 to 121.58 h: 125.07 -> 125.07 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:36:56 item_Ancient_Platelegs 156.010 -> 154.791 h 156 blocks 56 item_Ancient_Platebody 155.7 | strive 0.55/17 sooner 0.24/16 stretch 0.13/16 trim 0.01/1 kitchen 0.00/2 tidy 0.00/12 later 0.00/0 invest 0.00/16 guards 0",
-  "03:36:56 def90      126.720 -> 126.273 h 146 blocks 201 near 130.7 | hoist 0.39/16 sooner 0.06/15 strive 0.00/15 stretch 0.00/20 omit 0.00/15 forgo 0.00/12 unload 0.00/11 kitchen 0.00/0 guards 0.00/0 coins 0.00/3 later 0",
-  "03:37:32 hp70       54.556 -> 54.556 h 139 blocks 136"
+  "03:39:37 item_Ancient_Platelegs_T_S 158.459 -> 157.857 h 155 blocks 110  158.5 | trim 0.34/3 unload 0.11/11 stretch 0.07/18 omit 0.06/15 forgo 0.02/14 tidy 0.00/12 coins 0.00/0 later 0.00/0 relay 0.00/12 strive 0.00/15 s",
+  "03:40:15 hp80       105.351 -> 105.155 h 162 blocks 126 | strive 0.10/16 omit 0.04/15 sooner 0.02/15 trim 0.01/1 looks 0.01/11 stretch 0.01/18 unload 0.00/0 guards 0.00/0 later 0.00/0 hoist 0.00/17 coins 0.00/0 kitchen 0",
+  "03:42:17 hp90       201.108 -> 200.514 h 157 blocks 308 near 217.7 | stretch 0.21/19 omit 0.19/15 looks 0.06/9 kitchen 0.06/2 tidy 0.04/13 hoist 0.02/13 sooner 0.01/15 strive 0.01/15 relay 0.00/12 forgo 0.00/10 trim 0.00"
  ]
 }
