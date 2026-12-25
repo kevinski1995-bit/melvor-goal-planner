@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T15:19",
- "stage": "check",
+ "time": "2026-12-25T15:24",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.6,
- "free": 14.1,
+ "load": 4,
+ "free": 10.3,
  "lp": true,
  "trade": [
-  "10:12:52 all80      548.36 -> 548.36 h, 91 s | 147.01 to 259.24 h: 548.36 -> 548.36 h, free 99.81, program 99.43, 0 of 7 exchanges",
-  "10:15:00 all99      1568.69 -> 1568.24 h, 127 s | 448.92 to 784.73 h: 1568.69 -> 1568.69 h, free 268.02, program 267.65, 0 of 0 exchanges",
-  "10:15:42 herb99m    1748.34 -> 1748.34 h, 41 s | 1176.75 to 1529.24 h: 1748.34 -> 1748.34 h, free 352.71, program 294.85, 0 of 7 exchanges",
-  "10:17:14 all90      907.92 -> 907.92 h, 92 s | 270.07 to 445.99 h: 907.92 -> 907.92 h, free 153.18, program 152.91, 0 of 0 exchanges",
-  "12:45:14 mine99m    465.74 -> 465.74 h, 15 s | 319.61 to 444.91 h: 465.74 -> 465.74 h, free 142.37, program 142.37, 0 of 0 exchanges",
-  "12:46:25 all99      1538.05 -> 1538.04 h, 70 s | 46.41 to 483.69 h: 1538.05 -> 1538.05 h, free 391.74, program 391.15, 0 of 0 exchanges"
+  "  code: 'ENOENT',",
+  "  syscall: 'open',",
+  "  path: '11/30'",
+  "}",
+  "",
+  "Node.js v22.24.0"
  ],
  "plans": [
-  "08:04:25 all99m_over 5929.764 -> 5916.439 h 3044 blocks 230 | later 3.06/992 ladder 3.01/914 rungs 2.97/1129 sooner 2.50/610 stretch 1.22/633 tidy 0.62/680 omit 0.47/227 looks 0.47/474 spread 0.13/307 trim 0.07/151 shift",
   "08:12:50 round 0: 17 goals, 300 s each",
-  "12:44:56 round 0: 17 goals, 300 s each"
+  "12:44:56 round 0: 17 goals, 300 s each",
+  "15:22:21 round 0: 17 goals, 300 s each"
  ]
 }
