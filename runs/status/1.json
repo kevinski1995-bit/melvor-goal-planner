@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T02:09",
+ "time": "2026-12-25T02:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.8,
- "free": 5.3,
+ "load": 6.5,
+ "free": 6,
  "lp": true,
  "trade": [
-  "01:20:02 all99      1616.06 -> 1616.06 h, 111 s | 187.51 to 482.86 h: 1616.06 -> 1616.06 h, free 300.12, program 299.89, 0 of 0 exchanges",
-  "01:22:20 all90      918.61 -> 918.59 h, 137 s | 441.44 to 706.75 h: 918.61 -> 918.61 h, free 128.40, program 128.42, 0 of 0 exchanges",
   "01:22:40 fire99m_over 779.53 -> 779.53 h, 19 s | 322.88 to 447.91 h: 779.53 -> 779.53 h, free 178.91, program 178.75, 0 of 0 exchanges",
   "02:03:46 all99      1615.84 -> 1615.84 h, 118 s | 163.61 to 503.34 h: 1615.84 -> 1615.84 h, free 312.25, program 311.98, 0 of 0 exchanges",
   "02:04:24 att90      113.11 -> 113.11 h, 37 s | 8.18 to 68.18 h: 113.11 -> 113.11 h, free 1.21, program 1.12, 0 of 7 exchanges",
-  "02:06:42 all90      918.59 -> 918.59 h, 137 s | 321.71 to 436.99 h: 918.59 -> 918.59 h, free 114.92, program 114.82, 0 of 0 exchanges"
+  "02:06:42 all90      918.59 -> 918.59 h, 137 s | 321.71 to 436.99 h: 918.59 -> 918.59 h, free 114.92, program 114.82, 0 of 0 exchanges",
+  "02:13:27 all99      1615.84 -> 1615.57 h, 404 s | 34.43 to 901.38 h: 1615.84 -> 1615.84 h, free 775.85, program 768.54, 0 of 7 exchanges",
+  "02:14:27 def99      213.51 -> 213.51 h, 59 s | 4.31 to 64.31 h: 213.51 -> 213.51 h, free 7.95, program 7.56, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:06:53 smith10    0.188 -> 0.188 h 6 blocks 19832",
-  "02:06:57 mine90     37.142 -> 36.927 h 40 blocks 1527 mast_Dragonite_Ore50 36.9",
-  "02:09:13 item_Ancient_Platebody 156.519 -> 156.032 h 163 blocks 3 | kitchen 0.20/3 tidy 0.16/15 coins 0.07/1 trim 0.02/0 sooner 0.02/15 forgo 0.01/8 stretch 0.01/16 strive 0.00/15 invest 0.00/15 unload 0.00/12 later 0.00"
+  "02:10:35 smith30    0.999 -> 0.999 h 12 blocks 5318",
+  "02:12:54 item_Ancient_Platebody_T_S 159.933 -> 158.815 h 154 blocks 42 | omit 0.30/15 sooner 0.29/15 strive 0.19/15 tidy 0.10/12 unload 0.09/11 forgo 0.06/8 looks 0.03/4 kitchen 0.03/2 stretch 0.01/15 hoist 0.01/8 trim 0",
+  "02:13:24 smith40    1.984 -> 1.984 h 17 blocks 3470"
  ]
 }
