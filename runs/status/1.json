@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T09:25",
+ "time": "2026-12-25T09:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.3,
+ "load": 4.6,
+ "free": 6.5,
  "lp": true,
  "trade": [
-  "08:57:49 all99      1575.35 -> 1575.35 h, 285 s | 583.40 to 863.17 h: 1575.35 -> 1575.35 h, free 263.29, program 262.64, 0 of 0 exchanges",
-  "09:03:41 item_Desecrated_Bones 1036.77 -> 1034.72 h, 351 s | 33.26 to 560.09 h: 1036.62 -> 1034.89 h, free 115.84, program 113.96, 10 of 14 exchanges",
   "09:11:36 all99      1575.19 -> 1573.91 h, 474 s | 727.66 to 1196.67 h: 1575.19 -> 1575.06 h, free 313.97, program 307.81, 1 of 10 exchanges",
   "09:14:37 all90      907.92 -> 907.92 h, 180 s | 286.16 to 516.96 h: 907.92 -> 907.92 h, free 203.08, program 202.84, 0 of 0 exchanges",
   "09:16:35 item_Poison_Virulence_Ring 1141.10 -> 1141.10 h, 117 s | 544.99 to 860.19 h: 1141.10 -> 1141.10 h, free 61.93, program 61.76, 0 of 0 exchanges",
-  "09:18:45 all80      548.36 -> 548.36 h, 129 s | 192.96 to 286.01 h: 548.36 -> 548.36 h, free 70.99, program 70.93, 0 of 0 exchanges"
+  "09:18:45 all80      548.36 -> 548.36 h, 129 s | 192.96 to 286.01 h: 548.36 -> 548.36 h, free 70.99, program 70.93, 0 of 0 exchanges",
+  "09:25:41 all99      1572.87 -> 1570.33 h, 415 s | 326.98 to 817.07 h: 1572.87 -> 1572.87 h, free 445.33, program 436.09, 0 of 7 exchanges",
+  "09:28:20 item_Spiked_Shell_Gloves 1174.82 -> 1174.61 h, 157 s | 223.95 to 586.38 h: 1174.80 -> 1174.61 h, free 12.49, program 12.18, 3 of 10 exchanges"
  ],
  "plans": [
-  "09:20:23 thiev99    196.439 -> 184.172 h 333 blocks 483 near 219.5 | strive 8.22/15 stretch 2.48/18 hoist 0.67/14 forgo 0.48/16 looks 0.33/3 tidy 0.07/11 unload 0.02/11 sooner 0.00/15 later 0.00/3 trim 0.00/0 guards 0.00",
-  "09:22:00 wc99       138.118 -> 138.012 h 48 blocks 1948 | strive 0.11/50 hoist 0.00/2 sooner 0.00/15 later 0.00/0 relay 0.00/1 coins 0.00/0 looks 0.00/0 invest 0.00/30 unload 0.00/0 guards 0.00/0 forgo 0.00/0 trim 0.00/0",
-  "09:23:41 item_Dragon_Shield_T_G 143.574 -> 139.193 h 126 blocks 948  143.6 | strive 2.74/38 stretch 1.55/36 hoist 0.05/10 omit 0.03/4 kitchen 0.00/0 later 0.00/0 relay 0.00/5 forgo 0.00/3 guards 0.00/0 looks 0.00/0 trim "
+  "09:25:57 mine99m    465.957 -> 465.878 h 110 blocks 166 | later 0.04/2 stretch 0.02/19 tidy 0.02/9 strive 0.00/16 sooner 0.00/15 rotate 0.00/0 forgo 0.00/1 unload 0.00/0 invest 0.00/16 coins 0.00/0 spread 0.00/15 omit 0.",
+  "09:28:30 smith99m   750.909 -> 750.628 h 741 blocks 53 | trim 0.11/13 stretch 0.09/20 later 0.01/7 ladder 0.00/16 tidy 0.00/15 forgo 0.00/15 sooner 0.00/15 looks 0.00/16 spread 0.00/0 rotate 0.00/2 kitchen 0.00/0 guards ",
+  "09:30:01 all99m     6237.945 -> 6235.339 h 2663 blocks 7 | stretch 4.09/75 spread 1.13/80 guards 1.07/102 omit 0.34/76 coins 0.06/82 later 0.00/76 relay 0.00/0 rotate 0.00/79 hoist 0.00/76 unload 0.00/100 forgo 0.00/65"
  ]
 }
