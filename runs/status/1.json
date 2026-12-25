@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T09:00",
+ "time": "2026-12-25T09:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.9,
+ "load": 5.1,
+ "free": 3.7,
  "lp": true,
  "trade": [
-  "08:40:54 fire99m_over 779.53 -> 779.53 h, 19 s | 259.05 to 365.39 h: 779.53 -> 779.53 h, free 139.63, program 139.75, 0 of 0 exchanges",
   "08:43:31 all80      548.63 -> 548.63 h, 157 s | 385.66 to 505.30 h: 548.63 -> 548.63 h, free 65.82, program 65.90, 0 of 0 exchanges",
   "08:45:43 all99      1577.46 -> 1576.90 h, 130 s | 251.63 to 627.85 h: 1577.45 -> 1577.45 h, free 271.04, program 270.86, 0 of 0 exchanges",
   "08:45:50 hp80       105.13 -> 105.13 h, 6 s | 54.00 to 105.13 h: 105.13 -> 105.13 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "08:53:03 all90      908.24 -> 907.93 h, 433 s | 208.17 to 707.39 h: 908.24 -> 908.24 h, free 301.21, program 296.68, 0 of 7 exchanges",
-  "08:57:49 all99      1575.35 -> 1575.35 h, 285 s | 583.40 to 863.17 h: 1575.35 -> 1575.35 h, free 263.29, program 262.64, 0 of 0 exchanges"
+  "08:57:49 all99      1575.35 -> 1575.35 h, 285 s | 583.40 to 863.17 h: 1575.35 -> 1575.35 h, free 263.29, program 262.64, 0 of 0 exchanges",
+  "09:03:41 item_Desecrated_Bones 1036.77 -> 1034.72 h, 351 s | 33.26 to 560.09 h: 1036.62 -> 1034.89 h, free 115.84, program 113.96, 10 of 14 exchanges"
  ],
  "plans": [
-  "08:56:01 all99m_over 5912.362 -> 5912.918 h 3062 blocks 19 | stretch 7.20/79 omit 0.84/77 kitchen 0.66/86 tidy 0.41/75 ladder 0.23/82 looks 0.00/78 coins 0.00/0 guards 0.00/97 hoist 0.00/80 unload 0.00/64 invest 0.00/89",
-  "08:56:46 rune99     136.155 -> 132.637 h 31 blocks 3487 item_Runecrafting_Skillcape 133.2 | omit 0.36/3 tidy 0.11/12 forgo 0.07/1 strive 0.04/47 hoist 0.00/7 guards 0.00/0 coins 0.00/0 unload 0.00/0 kitchen 0.00/0 trim 0",
-  "08:59:09 item_Dragon_Platelegs_T_G 165.692 -> 160.659 h 196 blocks 287 | stretch 2.79/34 strive 0.82/15 trim 0.81/1 later 0.50/9 tidy 0.10/11 hoist 0.00/26 invest 0.00/15 relay 0.00/1 kitchen 0.00/0 sooner 0.00/15 forgo "
+  "09:01:26 herb99     83.981 -> 83.979 h 39 blocks 835 | strive 0.00/39 sooner 0.00/22 unload 0.00/0 later 0.00/0 invest 0.00/17 guards 0.00/0 forgo 0.00/3 omit 0.00/7 coins 0.00/4 looks 0.00/0 kitchen 0.00/0 anneal 0.00/3",
+  "09:02:23 all80      548.628 -> 548.358 h 613 blocks 287 | hoist 0.12/45 tidy 0.05/75 guards 0.03/6 stretch 0.03/157 trim 0.02/2 unload 0.02/53 sooner 0.00/141 invest 0.00/78 kitchen 0.00/8 omit 0.00/27 relay 0.00/14 forg",
+  "09:04:04 agi99      243.434 -> 243.433 h 102 blocks 459  243.4 | sooner 0.00/31 stretch 0.00/17 coins 0.00/1 unload 0.00/0 guards 0.00/1 looks 0.00/0 hoist 0.00/3 trim 0.00/0 forgo 0.00/11 omit 0.00/5 invest 0.00/29 late"
  ]
 }
