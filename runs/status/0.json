@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T06:51",
+ "time": "2026-12-25T06:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.6,
- "free": 5.5,
+ "free": 3.5,
  "lp": true,
  "trade": [
-  "06:32:00 agi90      125.06 -> 125.06 h, 1 s | 29.54 to 89.54 h: 125.06 -> 125.06 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "06:34:25 all80      548.85 -> 548.85 h, 145 s | 383.53 to 455.54 h: 548.85 -> 548.85 h, free 40.22, program 39.84, 0 of 7 exchanges",
   "06:37:54 all99      1607.35 -> 1607.00 h, 207 s | 390.65 to 707.11 h: 1607.33 -> 1607.33 h, free 302.92, program 302.82, 0 of 0 exchanges",
   "06:38:33 cook99     182.42 -> 182.42 h, 38 s | 103.72 to 163.72 h: 182.42 -> 182.42 h, free 76.70, program 76.70, 0 of 0 exchanges",
   "06:40:24 all90      912.34 -> 912.34 h, 110 s | 10.99 to 239.75 h: 912.34 -> 912.34 h, free 208.10, program 207.75, 0 of 0 exchanges",
-  "06:47:44 all99      1607.00 -> 1606.82 h, 438 s | 603.24 to 890.44 h: 1607.00 -> 1607.00 h, free 260.25, program 254.91, 0 of 7 exchanges"
+  "06:47:44 all99      1607.00 -> 1606.82 h, 438 s | 603.24 to 890.44 h: 1607.00 -> 1607.00 h, free 260.25, program 254.91, 0 of 7 exchanges",
+  "06:53:29 dung_Impending_Darkness 1314.86 -> 1314.82 h, 344 s | 526.43 to 1312.74 h: 1314.86 -> 1314.82 h, free 35.19, program 32.88, 2 of 11 exchanges"
  ],
  "plans": [
-  "06:46:59 item_Bobs_Rake 9.826 -> 9.600 h 56 blocks 585  9.8",
-  "06:47:32 agi70      34.906 -> 34.906 h 34 blocks 425",
-  "06:50:06 agi80      63.329 -> 63.314 h 52 blocks 1652 near 71.2 | strive 0.02/61 tidy 0.00/3 trim 0.00/0 coins 0.00/0 forgo 0.00/1 unload 0.00/0 relay 0.00/0 sooner 0.00/30 kitchen 0.00/0 guards 0.00/1 omit 0.00/4 later "
+  "06:50:06 agi80      63.329 -> 63.314 h 52 blocks 1652 near 71.2 | strive 0.02/61 tidy 0.00/3 trim 0.00/0 coins 0.00/0 forgo 0.00/1 unload 0.00/0 relay 0.00/0 sooner 0.00/30 kitchen 0.00/0 guards 0.00/1 omit 0.00/4 later ",
+  "06:53:16 all90      912.494 -> 910.770 h 880 blocks 5 chain 1323.9 -> 1323.9 | stretch 1.54/128 trim 0.16/7 tidy 0.01/75 later 0.01/75 sooner 0.00/75 omit 0.00/75 hoist 0.00/55 looks 0.00/75 unload 0.00/65 kitchen 0.00/2",
+  "06:54:09 item_Bone_Necklace 34.337 -> 34.334 h 118 blocks 82  34.3"
  ]
 }
