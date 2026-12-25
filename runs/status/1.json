@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T05:30",
+ "time": "2026-12-25T05:35",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 5.5,
+ "load": 4.5,
+ "free": 4.8,
  "lp": true,
  "trade": [
-  "05:22:48 all99      1608.48 -> 1608.39 h, 202 s | 14.08 to 774.44 h: 1608.48 -> 1608.48 h, free 683.44, program 681.77, 0 of 0 exchanges",
-  "05:23:02 fletch90   94.93 -> 94.93 h, 14 s | 18.16 to 78.16 h: 94.93 -> 94.93 h, free 63.72, program 63.68, 0 of 0 exchanges",
   "05:24:36 all99      1608.39 -> 1608.39 h, 93 s | 197.56 to 517.55 h: 1608.39 -> 1608.39 h, free 306.71, program 306.13, 0 of 0 exchanges",
   "05:27:30 all90      913.02 -> 913.01 h, 173 s | 4.74 to 176.54 h: 913.02 -> 913.02 h, free 211.60, program 210.94, 0 of 7 exchanges",
   "05:28:03 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 32 s | 89.18 to 149.18 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges",
-  "05:29:30 all80      548.91 -> 548.91 h, 85 s | 139.84 to 230.05 h: 548.91 -> 548.91 h, free 86.75, program 86.83, 0 of 0 exchanges"
+  "05:29:30 all80      548.91 -> 548.91 h, 85 s | 139.84 to 230.05 h: 548.91 -> 548.91 h, free 86.75, program 86.83, 0 of 0 exchanges",
+  "05:31:57 all99      1608.27 -> 1608.26 h, 146 s | 366.32 to 579.11 h: 1608.27 -> 1608.27 h, free 187.82, program 187.71, 0 of 0 exchanges",
+  "05:32:26 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 28 s | 315.32 to 458.60 h: 672.80 -> 672.80 h, free 70.03, program 70.03, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:26:32 fish20     0.700 -> 0.700 h 8 blocks 14379",
   "05:29:08 magic90    166.597 -> 166.371 h 81 blocks 1063  166.6 | tidy 0.15/19 stretch 0.06/40 strive 0.00/15 looks 0.00/0 omit 0.00/6 trim 0.00/0 coins 0.00/0 invest 0.00/15 kitchen 0.00/0 unload 0.00/0 hoist 0.00/14 soo",
-  "05:29:39 item_Bone_Necklace 34.373 -> 34.337 h 120 blocks 182"
+  "05:29:39 item_Bone_Necklace 34.373 -> 34.337 h 120 blocks 182",
+  "05:30:30 fish30     1.713 -> 1.713 h 12 blocks 12705 near 1.7"
  ]
 }
