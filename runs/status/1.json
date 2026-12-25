@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T02:35",
+ "time": "2026-12-25T02:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 5.7,
+ "load": 5.7,
+ "free": 5.8,
  "lp": true,
  "trade": [
-  "02:19:24 all99      1615.56 -> 1615.45 h, 296 s | 757.01 to 1133.85 h: 1615.56 -> 1615.56 h, free 285.56, program 271.64, 0 of 7 exchanges",
-  "02:23:55 all90      918.44 -> 918.44 h, 270 s | 450.65 to 603.46 h: 918.44 -> 918.44 h, free 104.94, program 104.89, 0 of 0 exchanges",
   "02:25:06 fire99m_over 779.53 -> 779.53 h, 70 s | 235.13 to 595.32 h: 779.53 -> 779.53 h, free 370.88, program 370.75, 0 of 0 exchanges",
   "02:26:34 all80      550.41 -> 550.41 h, 87 s | 0.00 to 161.75 h: 550.41 -> 550.41 h, free 158.90, program 157.29, 0 of 7 exchanges",
   "02:33:53 all99      1615.45 -> 1615.25 h, 438 s | 223.62 to 1273.43 h: 1615.45 -> 1615.45 h, free 811.19, program 766.54, 0 of 7 exchanges",
-  "02:34:15 hp80       105.35 -> 105.35 h, 21 s | 0.00 to 60.00 h: 105.35 -> 105.35 h, free 9.43, program 350.41, 0 of 0 exchanges"
+  "02:34:15 hp80       105.35 -> 105.35 h, 21 s | 0.00 to 60.00 h: 105.35 -> 105.35 h, free 9.43, program 350.41, 0 of 0 exchanges",
+  "02:37:55 all90      918.44 -> 918.44 h, 219 s | 235.83 to 372.89 h: 918.44 -> 918.44 h, free 110.24, program 109.32, 0 of 7 exchanges",
+  "02:38:45 all99      1614.55 -> 1614.55 h, 49 s | 73.17 to 271.56 h: 1614.55 -> 1614.55 h, free 221.10, program 220.96, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:29:19 cook20     1.275 -> 1.275 h 8 blocks 5652",
-  "02:31:55 smith90    93.590 -> 93.305 h 98 blocks 1803  93.5 | sooner 0.08/33 strive 0.04/31 tidy 0.03/5 later 0.00/3 trim 0.00/0 forgo 0.00/2 guards 0.00/0 looks 0.00/0 omit 0.00/3 coins 0.00/0 invest 0.00/15 relay 0.00/",
-  "02:34:29 item_Ancient_Ring_Of_Skills 59.796 -> 59.796 h 32 blocks 3402 | strive 0.00/30 omit 0.00/3 unload 0.00/0 sooner 0.00/37 hoist 0.00/3 invest 0.00/32 trim 0.00/0 coins 0.00/0 guards 0.00/0 later 0.00/1 relay 0.00/"
+  "02:36:57 item_Ancient_Rune 31.598 -> 31.582 h 114 blocks 1232",
+  "02:37:47 cook50     5.568 -> 5.568 h 33 blocks 2084 near 5.6",
+  "02:38:18 cook60     11.064 -> 11.064 h 33 blocks 809"
  ]
 }
