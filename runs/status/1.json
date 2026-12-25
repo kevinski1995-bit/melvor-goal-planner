@@ -1,10 +1,10 @@
 {
- "time": "2026-12-25T01:04",
- "stage": "check",
+ "time": "2026-12-25T01:09",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 11.2,
- "free": 14.4,
+ "jobs": 2,
+ "load": 6.8,
+ "free": 6.9,
  "lp": true,
  "trade": [
   "15:31:02 all99      1617.87 -> 1617.87 h, 183 s | 148.88 to 455.07 h: 1617.87 -> 1617.87 h, free 321.80, program 320.75, 0 of 7 exchanges",
@@ -15,8 +15,8 @@
   "17:48:53 att90      113.11 -> 113.11 h, 74 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.21, 0 of 7 exchanges"
  ],
  "plans": [
-  "18:57:53 range20    0.997 -> 0.994 h 17 blocks 4680  1.0",
-  "18:58:44 item_Amulet_of_Glory 7.238 -> 6.066 h 42 blocks 1220 | on top of it: own_astro_Qimican_s1_1 108.8 stays, own_astro_Qimican_s1_2 108.8 stays",
-  "18:59:34 item_Amulet_of_Fury 87.828 -> 85.144 h 138 blocks 813 | stretch 1.23/19 coins 0.75/4 trim 0.43/0 hoist 0.09/12 forgo 0.07/7 tidy 0.05/13 sooner 0.03/15 omit 0.03/15 unload 0.01/11 relay 0.00/3 guards 0.00/0 stri"
+  "01:09:05 item_Amulet_of_Magic 4.648 -> 4.428 h 34 blocks 1045 | on top of it: own_astro_Qimican_s1_1 108.8 stays, own_astro_Qimican_s1_2 108.8 stays",
+  "01:09:39 range60    17.845 -> 17.844 h 118 blocks 247",
+  "01:09:39 hp90       202.365 -> 201.108 h 154 blocks 73  202.3 | forgo 0.95/9 sooner 0.11/15 omit 0.09/15 looks 0.05/3 relay 0.02/11 tidy 0.02/14 trim 0.00/0 hoist 0.00/6 invest 0.00/17 strive 0.00/15 later 0.00/0 stretch"
  ]
 }
