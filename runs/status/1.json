@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T01:59",
- "stage": "check",
+ "time": "2026-12-25T02:04",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 10.1,
- "free": 11.1,
+ "jobs": 2,
+ "load": 7.1,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "01:15:45 all90      918.61 -> 918.61 h, 165 s | 245.66 to 447.30 h: 918.61 -> 918.61 h, free 176.44, program 174.97, 0 of 7 exchanges",
-  "01:17:07 all99      1616.07 -> 1616.06 h, 81 s | 55.19 to 535.12 h: 1616.07 -> 1616.07 h, free 447.60, program 447.44, 0 of 0 exchanges",
   "01:18:10 def99      213.51 -> 213.51 h, 62 s | 5.35 to 65.35 h: 213.51 -> 213.51 h, free 7.95, program 7.77, 0 of 7 exchanges",
   "01:20:02 all99      1616.06 -> 1616.06 h, 111 s | 187.51 to 482.86 h: 1616.06 -> 1616.06 h, free 300.12, program 299.89, 0 of 0 exchanges",
   "01:22:20 all90      918.61 -> 918.59 h, 137 s | 441.44 to 706.75 h: 918.61 -> 918.61 h, free 128.40, program 128.42, 0 of 0 exchanges",
-  "01:22:40 fire99m_over 779.53 -> 779.53 h, 19 s | 322.88 to 447.91 h: 779.53 -> 779.53 h, free 178.91, program 178.75, 0 of 0 exchanges"
+  "01:22:40 fire99m_over 779.53 -> 779.53 h, 19 s | 322.88 to 447.91 h: 779.53 -> 779.53 h, free 178.91, program 178.75, 0 of 0 exchanges",
+  "02:03:46 all99      1615.84 -> 1615.84 h, 118 s | 163.61 to 503.34 h: 1615.84 -> 1615.84 h, free 312.25, program 311.98, 0 of 0 exchanges",
+  "02:04:24 att90      113.11 -> 113.11 h, 37 s | 8.18 to 68.18 h: 113.11 -> 113.11 h, free 1.21, program 1.12, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:23:39 all99      1617.700 -> 1615.843 h 976 blocks 126 | invest 1.63/77 later 0.20/75 stretch 0.02/106 forgo 0.01/76 unload 0.00/54 omit 0.00/63 coins 0.00/31 guards 0.00/9 hoist 0.00/75 relay 0.00/6 kitchen 0.00/12 t",
-  "01:23:50 mine10     0.132 -> 0.132 h 3 blocks 25657",
-  "01:24:30 mine30     0.912 -> 0.912 h 7 blocks 11967 mine60 0.9"
+  "02:03:13 mine50     3.236 -> 3.234 h 14 blocks 4865  3.2",
+  "02:04:02 mine60     5.153 -> 5.151 h 17 blocks 4007 near 5.2",
+  "02:04:13 item_Ancient_Helmet_T_G 130.458 -> 130.147 h 152 blocks 0 | unload 0.09/12 strive 0.08/15 sooner 0.04/15 tidy 0.04/15 hoist 0.03/8 looks 0.02/1 omit 0.01/11 stretch 0.01/17 trim 0.00/0 relay 0.00/2 kitchen 0.00/"
  ]
 }
