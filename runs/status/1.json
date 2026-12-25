@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T07:40",
+ "time": "2026-12-25T07:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.6,
+ "load": 5.4,
+ "free": 4,
  "lp": true,
  "trade": [
-  "07:30:15 all99      1604.33 -> 1603.76 h, 103 s | 168.36 to 508.42 h: 1604.33 -> 1604.33 h, free 303.53, program 302.85, 0 of 0 exchanges",
-  "07:30:42 thiev99m_over 499.06 -> 499.06 h, 26 s | 407.53 to 483.09 h: 499.06 -> 499.06 h, free 78.67, program 78.34, 0 of 7 exchanges",
-  "07:32:26 all99      1603.76 -> 1603.76 h, 103 s | 325.85 to 693.16 h: 1603.76 -> 1603.76 h, free 364.05, program 363.84, 0 of 0 exchanges",
   "07:34:22 all90      910.77 -> 910.77 h, 115 s | 107.20 to 376.85 h: 910.77 -> 910.77 h, free 225.68, program 226.11, 0 of 0 exchanges",
   "07:34:48 astro99m_over 501.96 -> 501.96 h, 25 s | 22.91 to 183.53 h: 501.96 -> 501.96 h, free 197.01, program 194.53, 0 of 7 exchanges",
-  "07:36:47 all80      548.64 -> 548.64 h, 118 s | 122.33 to 245.46 h: 548.64 -> 548.64 h, free 111.71, program 111.32, 0 of 7 exchanges"
+  "07:36:47 all80      548.64 -> 548.64 h, 118 s | 122.33 to 245.46 h: 548.64 -> 548.64 h, free 111.71, program 111.32, 0 of 7 exchanges",
+  "07:41:04 all99      1603.58 -> 1603.33 h, 255 s | 802.53 to 1182.79 h: 1603.58 -> 1603.58 h, free 270.06, program 261.93, 0 of 7 exchanges",
+  "07:41:26 def90      126.27 -> 126.27 h, 22 s | 0.00 to 60.00 h: 126.27 -> 126.27 h, free 13.07, program 13.04, 0 of 0 exchanges",
+  "07:43:52 all90      910.77 -> 910.77 h, 145 s | 0.00 to 235.86 h: 910.77 -> 910.77 h, free 220.32, program 218.25, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:34:44 dung_Hall_of_Wizards 4.415 -> 4.412 h 63 blocks 1229  4.4",
-  "07:35:17 dung_Air_God_Dungeon 39.469 -> 39.404 h 129 blocks 33",
-  "07:37:21 all99m_over 5923.088 -> 5920.116 h 3050 blocks 0 | invest 7.07/81 ladder 2.16/231 omit 0.80/83 rungs 0.02/76 relay 0.00/0 forgo 0.00/75 later 0.00/151 coins 0.00/0 looks 0.00/79 hoist 0.00/33"
+  "07:40:46 item_Dragon_Boots_T_S 135.635 -> 124.932 h 158 blocks 1104 | stretch 4.95/50 hoist 2.83/23 strive 2.51/15 tidy 0.32/7 forgo 0.09/4 later 0.01/1 kitchen 0.00/0 guards 0.00/0 invest 0.00/15 relay 0.00/1 unload 0.0",
+  "07:43:19 all99m     6307.728 -> 6304.849 h 2626 blocks 0 | ladder 14.43/128 tidy 2.81/306 forgo 1.29/150 rungs 0.01/76 unload 0.00/72 hoist 0.00/77",
+  "07:43:30 dung_Water_God_Dungeon 81.221 -> 80.483 h 226 blocks 105  81.2 | stretch 0.33/21 tidy 0.13/15 forgo 0.12/10 strive 0.06/16 sooner 0.05/15 hoist 0.03/14 invest 0.02/16 unload 0.00/11 kitchen 0.00/2 trim 0.00/0 om"
  ]
 }
