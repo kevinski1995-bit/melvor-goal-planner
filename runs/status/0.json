@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T06:08",
+ "time": "2026-12-25T06:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 6.1,
+ "load": 5.2,
+ "free": 7.8,
  "lp": true,
  "trade": [
-  "05:52:16 all90      912.73 -> 912.73 h, 64 s | 86.01 to 224.15 h: 912.73 -> 912.73 h, free 132.93, program 134.56, 0 of 0 exchanges",
-  "05:56:00 all99      1608.15 -> 1608.15 h, 223 s | 251.61 to 758.95 h: 1608.15 -> 1608.15 h, free 412.39, program 408.57, 0 of 7 exchanges",
-  "05:58:34 item_Shield_Of_Ranged_Power 1314.91 -> 1314.88 h, 154 s | 241.92 to 662.56 h: 1314.88 -> 1314.88 h, free 57.15, program 54.51, 0 of 7 exchanges",
   "06:01:05 all99      1608.15 -> 1608.15 h, 149 s | 182.47 to 676.44 h: 1608.15 -> 1608.15 h, free 458.13, program 457.89, 0 of 0 exchanges",
   "06:08:24 all90      912.73 -> 912.73 h, 439 s | 55.93 to 514.85 h: 912.73 -> 912.73 h, free 396.25, program 394.90, 0 of 4 exchanges",
-  "06:08:41 item_Warlock_Amulet 496.79 -> 496.79 h, 16 s | 363.57 to 478.15 h: 496.79 -> 496.79 h, free 46.88, program 46.88, 0 of 0 exchanges"
+  "06:08:41 item_Warlock_Amulet 496.79 -> 496.79 h, 16 s | 363.57 to 478.15 h: 496.79 -> 496.79 h, free 46.88, program 46.88, 0 of 0 exchanges",
+  "06:11:02 all80      548.85 -> 548.85 h, 141 s | 462.45 to 535.36 h: 548.85 -> 548.85 h, free 47.41, program 47.41, 0 of 0 exchanges",
+  "06:13:49 all99      1608.15 -> 1608.15 h, 166 s | 342.39 to 774.20 h: 1608.15 -> 1608.15 h, free 400.22, program 399.88, 0 of 0 exchanges",
+  "06:13:57 range99    221.37 -> 221.37 h, 7 s | 146.15 to 206.15 h: 221.37 -> 221.37 h, free 0.74, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:07:29 item_Blue_Dhide_Body_U 15.251 -> 15.251 h 36 blocks 1281",
-  "06:07:59 rune60     10.323 -> 10.323 h 11 blocks 3046",
-  "06:08:48 rune70     23.268 -> 23.256 h 26 blocks 3967 near 23.3"
+  "06:09:18 item_Blue_Dhide_Chaps 11.497 -> 11.481 h 58 blocks 1231",
+  "06:10:10 rune80     42.466 -> 42.466 h 27 blocks 3563  42.5",
+  "06:13:54 all99m_over 5929.764 -> 5927.965 h 3041 blocks 0 | omit 1.80/151 invest 0.07/88 trim 0.01/79 shift 0.00/77 unload 0.00/93 rotate 0.00/76 relay 0.00/0 forgo 0.00/76 later 0.00/76 guards 0.00/87 sooner 0.00/9"
  ]
 }
