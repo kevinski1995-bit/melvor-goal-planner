@@ -1,13 +1,13 @@
 {
- "time": "2026-12-25T17:15",
+ "time": "2026-12-25T17:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.9,
- "free": 5.7,
+ "load": 4.8,
+ "free": 5.5,
  "plans": [
-  "17:14:25 all99m_over 5879.766 -> 5879.378 h 3088 blocks 1 | rungs 1.62/80 tidy 0.06/246 stretch 0.03/110 shift 0.01/121 relay 0.00/0 guards 0.00/75 later 0.00/77 sooner 0.00/76 hoist 0.00/81",
-  "17:15:08 all99      1523.071 -> 1521.310 h 1133 blocks 39 | invest 1.67/97 trim 0.05/7 forgo 0.03/75 stretch 0.02/76 kitchen 0.00/36 relay 0.00/6 looks 0.00/77 omit 0.00/75 unload 0.00/54 sooner 0.00/76 hoist 0.00/78 gua",
-  "17:15:17 gp100k     1.892 -> 1.892 h 10 blocks 2587  1.9"
+  "17:19:23 att40      4.258 -> 4.258 h 25 blocks 447",
+  "17:19:31 item_Magic_Wand_Elite 152.260 -> 151.476 h 156 blocks 186 | forgo 0.60/13 trim 0.09/2 relay 0.04/4 invest 0.02/16 unload 0.01/11 looks 0.01/3 sooner 0.01/16 hoist 0.00/8 omit 0.00/15 stretch 0.00/16 guards 0.00/",
+  "17:20:29 all99m     6109.537 -> 6102.432 h 2658 blocks 0 | rotate 8.82/80 hoist 1.42/78 shift 1.15/115 omit 0.52/76 sooner 0.15/81 ladder 0.03/75 tidy 0.01/81 later 0.00/76 coins 0.00/77 forgo 0.00/75"
  ]
 }
