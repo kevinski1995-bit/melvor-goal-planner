@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T05:43",
+ "time": "2026-12-25T05:48",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.8,
- "free": 7.1,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "05:28:05 all90      912.73 -> 912.73 h, 228 s | 672.59 to 822.19 h: 912.73 -> 912.73 h, free 84.62, program 84.62, 0 of 0 exchanges",
   "05:31:39 all99      1608.27 -> 1608.20 h, 213 s | 371.23 to 686.05 h: 1608.27 -> 1608.27 h, free 302.89, program 300.01, 0 of 7 exchanges",
   "05:32:54 fletch99m_over 943.23 -> 943.23 h, 74 s | 288.95 to 582.74 h: 943.23 -> 943.23 h, free 311.23, program 302.12, 0 of 7 exchanges",
   "05:34:55 all99      1608.20 -> 1608.19 h, 120 s | 294.96 to 611.28 h: 1608.20 -> 1608.20 h, free 261.60, program 261.29, 0 of 0 exchanges",
   "05:41:24 all90      912.73 -> 912.73 h, 389 s | 0.00 to 600.35 h: 912.73 -> 912.73 h, free 494.36, program 492.42, 0 of 7 exchanges",
-  "05:43:52 item_Burning_Madness_Gloves 1612.78 -> 1612.78 h, 147 s | 0.00 to 282.45 h: 1612.78 -> 1612.78 h, free 149.70, program 145.88, 0 of 7 exchanges"
+  "05:43:52 item_Burning_Madness_Gloves 1612.78 -> 1612.78 h, 147 s | 0.00 to 282.45 h: 1612.78 -> 1612.78 h, free 149.70, program 145.88, 0 of 7 exchanges",
+  "05:45:40 all80      548.85 -> 548.85 h, 107 s | 34.17 to 284.98 h: 548.85 -> 548.85 h, free 222.29, program 221.70, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:39:55 fletch80   45.926 -> 45.913 h 43 blocks 2459  45.9",
-  "05:40:26 item_Black_Platelegs_T_S 7.104 -> 7.012 h 93 blocks 537",
-  "05:43:00 fletch90   94.935 -> 94.935 h 72 blocks 2554 near 104.9 | forgo 0.00/18 coins 0.00/0 later 0.00/4 sooner 0.00/22 relay 0.00/2 guards 0.00/1 hoist 0.00/1 kitchen 0.00/0 tidy 0.00/22 looks 0.00/0 omit 0.00/4 striv"
+  "05:47:31 craft40    2.033 -> 2.033 h 15 blocks 2207",
+  "05:48:22 all99m     6321.018 -> 6318.921 h 2627 blocks 0 | omit 1.70/151 ladder 0.31/151 trim 0.05/80 rungs 0.03/75 forgo 0.00/75 kitchen 0.00/79 relay 0.00/0 invest 0.00/78 shift 0.00/83 looks 0.00/42",
+  "05:48:53 item_Black_Wizard_Bottoms 23.330 -> 23.307 h 65 blocks 323"
  ]
 }
