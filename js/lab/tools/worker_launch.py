@@ -149,4 +149,16 @@ r("if (l && c) b.ord = l.slice(0, c).map(z => [T.mids[z.m], z.x, z.need]) }","co
 
 # 0.5.14: what the player has bought by hand meanwhile is not worked for any more
 r("const p = P.plan(from(l)), over = P.fresh_;", "const p = P.plan(P.stale(from(l), P.start_, false)), over = P.fresh_;")
+# 0.5.15: herbs that an obstacle costs come from Farming (T.boosts[].herbs): no work in the plan, but the step names them
+r("return m }, new Map())] }) } else {","return m }, new Map())] }); const hs = new Map(); for (const x of own) for (const [i, q] of P.bill(s0, ix.boost.get(x)).herbs || []) hs.set(I(i), (hs.get(I(i)) || 0) + q); if (hs.size) b.herbs = [...hs] } else {")
+# a fight, too, can go on without its potion, its tablets or its prayers when they run out
+r("    if (combat) {\n      const v = P.vars[g.c],","    if (combat) {\n      if (g.e) b.easy = true; const v = P.vars[g.c],")
+# the last step ends with the goal, not with the sum the plan counted
+r("else if (i) b.cond.qty = i[1]\n","else if (i) b.cond.qty = i[1]; else if (u[0] === 'gp' && G.gp) b.cond.qty = G.gp\n")
+# an error in the endless search costs one piece of work, not the search
+r("const LONG = big ? 24 : 12; if (m.on) for (let n = 1; me === run; n++) {\n      join()\n      const t = Date.now(), was = P.score(best), still = t - gain > 180000\n","const LONG = big ? 24 : 12; let broken = 0; if (m.on) for (let n = 1; me === run; n++) {\n      const t = Date.now(); try {\n      join()\n      const was = P.score(best), still = t - gain > 180000\n")
+r("gain = Date.now(); post('better'); send({ type: 'on', id: m.id, elapsed: el(), idle: (Date.now() - gain) / 1000 })\n","gain = Date.now(); post('better')\n      } catch (x) { if (!(best && sent < Infinity) || ++broken > 30) throw x; P.due = P.until = 0; side = null; console.warn('[Goal Planner] a piece of the search failed', x && (x.stack || x.kind) || x) }\n      send({ type: 'on', id: m.id, elapsed: el(), idle: (Date.now() - gain) / 1000 })\n")
+r("if (e instanceof Short && best && sent < Infinity) { console.warn('[Goal Planner] search ended early', e.kind); return","if (best && sent < Infinity) { console.warn('[Goal Planner] search ended early', e && (e.stack || e.kind) || e); return")
+# the rest of a running plan: all that has gone otherwise than planned is lent first where it is missing (P.loan), then made up for piece by piece at what it is worth in that plan. The old way (prices of the start) only when that fails
+r("P.temp = 4; return ok ? p : null }; let p = turn === 2 ? null : go(far && P.firstly(), far ? 16 : 4, Infinity);", "P.temp = 4; return ok ? p : null }, lent = () => { const over = P.fresh_; P.fresh_ = true; P.temp = 16; P.until = Date.now() + 60000; let p = null; try { p = P.loan(P.stale(from(l), P.start_, false)); if (!P.repair(p, Infinity, 0, 2500)) p = null } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] loan', e && e.stack || e); p = null } P.fresh_ = over; P.until = 0; P.temp = 4; return p }; let p = turn === 2 ? null : was > 0 && lent() || go(far && P.firstly(), far ? 16 : 4, Infinity);")
 open(p,'w').write(s); print('ok')

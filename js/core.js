@@ -87,6 +87,7 @@ class Core {
     this.brim = Float64Array.from({ length: T.skills.length }, (_, i) => T.pools ? Math.max(0, +T.pools[i] || 0) : goal && goal.pools || 0)      // goal.pools: plans that are stored for players with such a mod
     /* crops of the fields: they come from Farming, which is not planned, and otherwise only a few an hour from pickpocketing (apples not at all). The pool may pay the masteries of the dishes made of them only up to a level (planner.js: spendPool, about 94 in Cooking).
        For the levels after that, and for nothing else, the crops count as there, like the herbs; the dishes made of them are not counted */
+    this.leaf = Uint8Array.from(T.items, id => /_Herb$/.test(id) ? 1 : 0)      // herbs: Farming brings them without end, so nobody has to keep the ones that fall on the side (planner.js: stays)
     this.crop = Uint8Array.from(T.items, id => ['melvorD:Tomatoes', 'melvorD:Strawberries', 'melvorD:Onions', 'melvorD:Cherry', 'melvorD:Sweetcorn', 'melvorD:Carrot', 'melvorF:Apple'].includes(id) ? 1 : 0)
     this.found = Uint8Array.from({ length: this.nF }, (_, f) => T.found && T.found[f] > 0 ? 1 : 0)
     this.sell = this.sellA = Float64Array.from(T.sell); this.xpt = Float64Array.from(T.xpt); this.names = T.skills.map(s => s.split(':')[1]); this.runeSet = new Set(T.items.flatMap((x, i) => /_Rune$/.test(x) ? [i] : []))
@@ -158,7 +159,7 @@ class Core {
     const T = this.T, n = new Float64Array(T.items.length), all = i => { if (i >= 0) n[i] = Infinity }
     for (const a of T.acts) { if (a.alch) continue; for (const [i] of a.inp || []) all(i); for (const c of a.combos || []) { for (const z of [...c.tabs, ...c.cons]) all(z[0]); if (c.pot) all(c.pot[0]) } }
     for (const l of [T.food, T.bonepts, T.open, T.mat]) for (const z of l) all(z[0]); for (const l of [T.cpots, T.ccons, T.cfam]) for (const z of l) all(z.i); for (const s of T.spells) for (const z of s.runes) all(z[0]); for (const l of [T.auras, T.curses]) for (const z of l) for (const r of z.runes || []) all(r[0])
-    for (const e of T.eq) if (e.slot === 'Quiver' || e.thrown || e.slot === 'Consumable') all(e.i); for (const [i, q] of T.useful || []) n[i] += q < 0 ? Infinity : q
+    all(T.charge); for (const e of T.eq) if (e.slot === 'Quiver' || e.thrown || e.slot === 'Consumable') all(e.i); for (const [i, q] of T.useful || []) n[i] += q < 0 ? Infinity : q
     for (const i of [...T.keep, ...T.gearitems, ...T.eq.map(e => e.i)]) n[i] = Math.max(1, n[i])
     for (const b of T.boosts) for (const [i, q] of b.cost) n[i] += q
     const own = n.slice(); for (let k = 0; k < 12; k++) { const m = own.slice(); for (const [i, , q, , cost] of T.shop) if (n[i] > 0) for (const [j, x] of cost) m[j] += x * Math.ceil(n[i] / q); let same = true; for (let i = 0; i < n.length; i++) if (n[i] !== m[i]) { n[i] = m[i]; same = false } if (same) break } return n      // upgrades of upgrades
@@ -186,7 +187,7 @@ class Core {
   bill(st, g) {
     const T = this.T, b = T.boosts[g], C = T.cut, n = this.obstSlot[g]; if (!C || n < 0) return b; const s = this.AGI, a = T.acts[T.obs[g]], L = this.level(st.mxp[a.m]), f = 100 * st.pool[s] / this.cap[s]; let m = 0, i = 0, w = 0
     for (const [l, x] of C.mast) if (L >= l) m += x; for (const [p, x, y] of C.pool) if (f >= p) { m += x; i += y } for (const [j, x, rq] of C.gear) if (x < w && st.items[j] >= 1 - 1e-9 && rq.every(q => this.has(st, q))) w = x; m += w; const cap = C.full >= 0 && st.own[C.full] ? 100 : C.cap; i = Math.max(-cap, m + i + C.build * Math.min(C.builds, st.bt[g] & 127)); m = Math.max(-cap, m)
-    return { gp: Math.floor(b.gp * (1 + m / 100)), cost: b.cost.map(([j, q]) => [j, Math.floor(q * (1 + (j === T.coins ? m : i) / 100))]).filter(z => z[1] > 0) }
+    const less = l => l.map(([j, q]) => [j, Math.floor(q * (1 + (j === T.coins ? m : i) / 100))]).filter(z => z[1] > 0); return { gp: Math.floor(b.gp * (1 + m / 100)), cost: less(b.cost), ...b.herbs && { herbs: less(b.herbs) } }
   }
   /* what comes by itself: pets that were found, masteries at level 99, steps of a pool, half of what is bad about an obstacle; and the crown out of its two parts. True when something changed */
   sync(st, s = -1) {      // s: only this skill has been trained since the last time
@@ -194,7 +195,7 @@ class Core {
     const A = s < 0 ? this.autos : this.autosOf(s); for (let n = 0; n < A.length; n++) {
       const z = A[n]; let v = 0; if (z.k === 'item') v = it[z.i] >= 1 - 1e-9 ? 1 : 0; else if (z.k === 'half') v = o[z.o] && st.mxp[z.m] >= X ? 1 : 0; else if (z.k === 'pool') v = 100 * st.pool[z.s] / this.cap[z.s] >= z.p ? 1 : 0; else for (const m of z.ms) if (st.mxp[m] >= X) v++; if (o[z.g] !== v) { o[z.g] = v; ch = true }
     }
-    const C = this.T.crown; if (C && it[C[0]] < 1 - 1e-9 && it[C[1]] >= 1 - 1e-9 && it[C[2]] >= 1 - 1e-9 && !(this.gItem && (this.gItem[C[1]] || this.gItem[C[2]]))) { it[C[1]] -= 1; it[C[2]] -= 1; it[C[0]] = 1; st.log.push(['item', C[0]]); ch = true }
+    const C = this.T.crown; if (C && it[C[0]] < 1 - 1e-9 && it[C[1]] >= 1 - 1e-9 && it[C[2]] >= 1 - 1e-9 && !(this.gItem && (this.gItem[C[1]] || this.gItem[C[2]]))) { it[C[1]] -= 1; it[C[2]] -= 1; it[C[0]] = 1; if (st.free) for (const j of [C[1], C[2]]) this.mine(st, j, Math.min(st.free[j], it[j])); st.log.push(['item', C[0]]); ch = true }
     if (ch) { st.cm = undefined; st.ok = 0; this.lapC = null } return ch
   }
   autosOf(s) { const M = this.autoS_ ||= []; return M[s] ||= this.autos.filter(z => z.k === 'item' || (z.k === 'pool' ? z.s === s : z.k === 'half' ? this.T.mskill[z.m] === s : z.ms.some(m => this.T.mskill[m] === s))) }
