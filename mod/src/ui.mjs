@@ -119,7 +119,7 @@ export function createUI({ S, G, X, act, showBar }) {
     const p = S.meta && S.plan, i = S.info, l = []; if (S.state === 'work') l.push(h('span', 'spinner-border spinner-border-sm text-info mr-2'), p ? t('calcMore', { x: dur(i.elapsed || 0), y: dur(S.budget || 0) }) : t('calcFirst') + (i.tries > 1 ? ` (${i.tries})` : ''))
     else if (S.state === 'ready' && p) l.push(...search(i), ' ', t('noProof')); if (p && S.first > p.seconds * 1.005 && !S.done) l.push(` ${t('better', { x: dur(S.first - p.seconds) })}.`)
     if (S.state === 'reached') l.push(h('div', 'gp-box gp-good', img(G.pic('assets/media/main/completion_log.png'), 'gp-i-l'), h('div', '', h('b', '', t('reached')), h('div', '', t('reachedText')), S.goals.some((g) => g.t === 'task' && G.openTask(g)) ? h('div', '', t('handIn')) : null)))
-    if (S.state === 'fail') l.push(h('div', 'gp-box gp-bad', h('b', '', t('fail')), h('div', '', i.kind === 'never' ? never(i.chain) : i.kind === 'unknown' ? t('unknown', { x: i.what }) : i.what && i.kind === 'item' ? t('failItem', { x: itemName(i.what) }) : t('failOther'))))
+    if (S.state === 'fail') l.push(h('div', 'gp-box gp-bad', h('b', '', t('fail')), h('div', '', i.kind === 'never' ? never(i.chain) : i.kind === 'potion' ? t('failPotion', { x: itemName(i.what), y: itemName(i.now) }) : i.kind === 'unknown' ? t('unknown', { x: i.what }) : i.what && i.kind === 'item' ? t('failItem', { x: itemName(i.what) }) : t('failOther'))))
     E.status.replaceChildren(...l)
   }
   const left = (p, part) => { const b = p.blocks[p.ptr]; return b ? p.seconds - b.t - b.dt * part : 0 }

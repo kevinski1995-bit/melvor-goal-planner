@@ -53,12 +53,12 @@ export async function setup(ctx) {
       h.w.onmessage = ({ data: m }) => {
         if (!mates.includes(h)) return
         if (m.type === 'meta') { sync(h.w); h.g = gifts; h.up = true; if (job && job.id === id) h.w.postMessage({ ...job, mate: h.n }) } else if (m.type === 'fail' && !m.id) off()
-        else if (m.type === 'plan' && m.id === id && !m.rough && !m.roomy && m.seconds < top * 0.9995) { top = m.seconds; S.mated = (S.mated || 0) + 1; worker.postMessage({ type: 'mate', id, genes: m.genes, loot: m.loot, seconds: m.seconds }) }
+        else if (m.type === 'plan' && m.id === id && !m.rough && !m.roomy && whole(m) < top * 0.9995) { top = whole(m); S.mated = (S.mated || 0) + 1; worker.postMessage({ type: 'mate', id, genes: m.genes, loot: m.loot, seconds: m.seconds }) }
       }
       h.w.postMessage({ type: 'init', tablesUrl: ctx.getResourceUrl('tables.json'), seedsUrl: ctx.getResourceUrl('seeds.json') })
     }
   }
-  let job = null, top = Infinity
+  let job = null, top = Infinity; const whole = (p) => p.seconds + (p.sold || 0)      // sold: the seconds to collect again what the plan sells for the room, plans are compared with them
   const all = (m) => { worker.postMessage(m); for (const h of mates) if (h.up) h.w.postMessage(m) }
   function notes() {
     const l = [t('n_lucky'), t('n_farm'), t('n_eat'), t('n_sell')], v = typeof gameVersion === 'string' ? gameVersion.replace(/^v/, '') : (/v([\d.]+)/.exec(typeof gameTitle === 'string' ? gameTitle : '') || [])[1]
@@ -82,15 +82,15 @@ export async function setup(ctx) {
   function receive(m) {
     if (m.type === 'plan' || m.type === 'on' || m.type === 'work') S.heard = Date.now()
     if (m.type === 'plan') {
-      if (m.id === id && m.seconds < top) top = m.seconds; if (m.id === id && (S.state === 'ready' || m.stage === 'done') && !m.rough) for (const h of mates) if (h.up) h.w.postMessage({ type: 'mate', id, genes: m.genes, loot: m.loot, seconds: m.seconds })
-      if (!S.first) S.first = m.seconds; const left = S.plan && S.plan.seconds - (S.plan.blocks[S.plan.ptr] ? S.plan.blocks[S.plan.ptr].t : 0); if (!S.plan || !S.better || m.stage !== 'first' && m.seconds < (S.plan.id === m.id ? S.plan.seconds * 0.9995 : left * 0.99)) S.better = Date.now()      // when the last better plan was found
+      if (m.id === id && whole(m) < top) top = whole(m); if (m.id === id && (S.state === 'ready' || m.stage === 'done') && !m.rough) for (const h of mates) if (h.up) h.w.postMessage({ type: 'mate', id, genes: m.genes, loot: m.loot, seconds: m.seconds })
+      if (!S.first) S.first = m.seconds; const left = S.plan && whole(S.plan) - (S.plan.blocks[S.plan.ptr] ? S.plan.blocks[S.plan.ptr].t : 0); if (!S.plan || !S.better || m.stage !== 'first' && whole(m) < (S.plan.id === m.id ? whole(S.plan) * 0.9995 : left * 0.99)) S.better = Date.now()      // when the last better plan was found
       const same = S.plan && S.plan.id === m.id, cur = S.plan && S.plan.blocks[S.plan.ptr], old = S.plan
-      G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, loot: m.loot, rough: m.rough, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
+      G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, sold: m.sold, begun: m.begun, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, loot: m.loot, rough: m.rough, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
       S.info = { ...S.info, stage: m.stage, elapsed: m.elapsed, on: 0 }; if (m.stage === 'done') { S.state = 'ready'; S.firm = true }
       const b0 = m.blocks[0]; if (b0) { S.plan.base = G.baseline(b0); if (b0.skill && S.from) S.plan.base.xp = S.from[b0.skill] ?? S.plan.base.xp } advance(false)
       // the block that is running stays: a slightly better plan with another block (below 2 %) waits until it is finished and is then compared again
       const b = S.plan.blocks[S.plan.ptr], other = cur && !(b && b.act === cur.act && b.mon === cur.mon && b.dungeon === cur.dungeon && b.k === cur.k), run = other && cur.dungeon && (game.combat.areaProgress > 0 || game.combat.isEventActive) && m.blocks.some((x) => x.dungeon === cur.dungeon)      // an unfinished run through a dungeon that is needed anyway is never broken off, whatever the new plan would do before it
-      if (other && (run || (same || S.soft) && m.seconds > (same ? old.seconds : old.seconds - cur.t - cur.dt * G.progress(cur, old.base || G.baseline(cur)).part) * 0.98) && G.activity(cur).state === 'match') { S.pending = m; S.plan = { ...old, id: m.id } }
+      if (other && (run || (same || S.soft) && whole(m) > (same ? whole(old) : whole(old) - cur.t - cur.dt * G.progress(cur, old.base || G.baseline(cur)).part) * 0.98) && G.activity(cur).state === 'match') { S.pending = m; S.plan = { ...old, id: m.id } }
       save(); ui.all()
     } else if (m.type === 'better') G.setBetter(m.list)
     else if (m.type === 'quick') G.setQuick(m.list)
