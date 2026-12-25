@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T12:40",
+ "time": "2026-12-25T12:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 7.2,
+ "load": 5.4,
+ "free": 8,
  "lp": true,
  "trade": [
-  "09:57:16 all80      548.36 -> 548.36 h, 136 s | 154.56 to 221.92 h: 548.36 -> 548.36 h, free 63.42, program 63.67, 0 of 0 exchanges",
   "10:05:56 all99      1569.84 -> 1569.84 h, 519 s | 467.82 to 1184.45 h: 1569.84 -> 1569.84 h, free 520.70, program 496.91, 0 of 1 exchanges",
   "10:06:44 summ99     249.40 -> 249.40 h, 47 s | 90.41 to 154.20 h: 249.40 -> 249.40 h, free 88.63, program 87.72, 1 of 8 exchanges",
   "10:09:30 all90      907.92 -> 907.92 h, 165 s | 378.41 to 519.78 h: 907.92 -> 907.92 h, free 126.84, program 126.85, 0 of 0 exchanges",
   "10:17:10 all99      1569.84 -> 1569.13 h, 459 s | 627.53 to 1569.84 h: 1569.84 -> 1569.84 h, free 471.07, program 455.66, 0 of 1 exchanges",
-  "10:17:55 agi90      124.98 -> 124.98 h, 44 s | 0.00 to 60.00 h: 124.98 -> 124.98 h, free 11.06, program 10.30, 0 of 7 exchanges"
+  "10:17:55 agi90      124.98 -> 124.98 h, 44 s | 0.00 to 60.00 h: 124.98 -> 124.98 h, free 11.06, program 10.30, 0 of 7 exchanges",
+  "12:44:52 all99      1538.05 -> 1538.05 h, 401 s | 649.58 to 920.40 h: 1538.05 -> 1538.05 h, free 240.67, program 238.11, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:17:51 fletch99m_over 939.570 -> 936.509 h 190 blocks 5 | shift 0.53/17 spread 0.26/15 forgo 0.13/8 omit 0.06/9 sooner 0.02/15 ladder 0.00/15 hoist 0.00/6 unload 0.00/11 coins 0.00/0 rotate 0.00/0 kitchen 0.00/0 strive",
-  "12:38:10 round 0: 594 goals, 30 s each",
-  "12:38:43 item_Elite_Amulet_of_Defence 34.368 -> 34.368 h 117 blocks 61"
+  "12:41:02 herb99m_over 1095.022 -> 1091.012 h 135 blocks 120 | strive 2.08/16 omit 0.96/6 sooner 0.54/16 trim 0.43/0 shift 0.37/15 stretch 0.04/20 tidy 0.02/5 ladder 0.00/15 hoist 0.00/6 forgo 0.00/1 later 0.00/3 invest 0",
+  "12:43:37 item_Elite_Amulet_of_Glory 62.059 -> 61.359 h 114 blocks 368 | stretch 0.51/36 omit 0.10/11 coins 0.03/5 sooner 0.03/15 forgo 0.03/5 hoist 0.01/7 tidy 0.00/12 looks 0.00/3 relay 0.00/2 trim 0.00/0 strive 0.00/15",
+  "12:43:38 agi99m_over 914.978 -> 914.570 h 223 blocks 68  914.9 | omit 0.15/8 stretch 0.10/16 tidy 0.05/13 unload 0.01/11 later 0.00/7 trim 0.00/1 sooner 0.00/15 shift 0.00/15 coins 0.00/4 strive 0.00/15 guards 0.00/2 lad"
  ]
 }
