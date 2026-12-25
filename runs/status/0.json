@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:18",
+ "time": "2026-12-25T03:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 6.1,
+ "load": 5.2,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "03:02:12 all99      1614.95 -> 1614.93 h, 128 s | 330.61 to 620.98 h: 1614.95 -> 1614.95 h, free 262.33, program 262.11, 0 of 0 exchanges",
-  "03:02:33 cook99     182.42 -> 182.42 h, 21 s | 118.30 to 178.30 h: 182.42 -> 182.42 h, free 60.97, program 60.97, 0 of 0 exchanges",
-  "03:06:47 all90      918.40 -> 918.39 h, 253 s | 417.70 to 563.84 h: 918.40 -> 918.40 h, free 111.65, program 113.01, 0 of 0 exchanges",
   "03:10:07 all99      1612.87 -> 1612.87 h, 199 s | 481.65 to 719.05 h: 1612.87 -> 1612.87 h, free 203.21, program 203.16, 0 of 0 exchanges",
   "03:12:46 dung_Impending_Darkness 1314.86 -> 1314.86 h, 159 s | exchange of 0.5 h: program 52.05 -> 51.77 h; plan 1319.68 h, 4.82 h; 12 s FAIL 1 TypeError: U[k] is not iterable",
-  "03:17:13 all99      1612.87 -> 1612.62 h, 266 s | 417.82 to 776.98 h: 1612.87 -> 1612.87 h, free 311.21, program 309.55, 0 of 7 exchanges"
+  "03:17:13 all99      1612.87 -> 1612.62 h, 266 s | 417.82 to 776.98 h: 1612.87 -> 1612.87 h, free 311.21, program 309.55, 0 of 7 exchanges",
+  "03:20:14 all90      916.22 -> 916.22 h, 180 s | 0.00 to 189.07 h: 916.22 -> 916.22 h, free 212.65, program 211.61, 0 of 7 exchanges",
+  "03:20:40 fletch90   94.95 -> 94.95 h, 25 s | 10.73 to 70.73 h: 94.95 -> 94.95 h, free 61.54, program 61.96, 0 of 0 exchanges",
+  "03:23:30 all80      549.17 -> 549.13 h, 169 s | 172.94 to 311.42 h: 549.17 -> 549.17 h, free 110.25, program 110.53, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:13:52 item_Ancient_Helmet 125.915 -> 125.627 h 131 blocks 692 | relay 0.06/3 tidy 0.02/14 omit 0.00/15 later 0.00/0 trim 0.00/0 unload 0.00/11 kitchen 0.00/1 sooner 0.00/15 looks 0.00/2 strive 0.00/15 invest 0.00/18 h",
-  "03:17:37 item_Ancient_Helmet_T_G 130.147 -> 130.008 h 145 blocks 259 | tidy 0.05/14 stretch 0.04/17 sooner 0.03/15 kitchen 0.02/3 later 0.00/0 trim 0.00/0 invest 0.00/15 coins 0.00/9 forgo 0.00/13 relay 0.00/2 omit 0.00/",
-  "03:18:26 def30      2.381 -> 2.381 h 18 blocks 1524 near 2.5"
+  "03:22:05 all99      1612.617 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:921:91)",
+  "03:23:12 all99m_over 5939.188 -> 5938.909 h 3068 blocks 44 | ladder 0.16/75 stretch 0.10/81 tidy 0.01/75 spread 0.01/76 hoist 0.00/75 guards 0.00/79 rotate 0.00/92 looks 0.00/83 coins 0.00/76 kitchen 0.00/78 unload 0.00/",
+  "03:23:43 def50      8.976 -> 8.976 h 36 blocks 430"
  ]
 }
