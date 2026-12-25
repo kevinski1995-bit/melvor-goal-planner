@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T08:01",
+ "time": "2026-12-25T08:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5.9,
- "free": 5.5,
+ "free": 3.7,
  "lp": true,
  "trade": [
-  "07:50:40 all90      910.77 -> 910.77 h, 230 s | 0.00 to 269.03 h: 910.77 -> 910.77 h, free 237.32, program 235.53, 0 of 7 exchanges",
   "07:52:22 all99      1603.33 -> 1603.33 h, 100 s | 0.00 to 491.57 h: 1603.33 -> 1603.33 h, free 446.35, program 445.05, 0 of 0 exchanges",
   "07:53:30 pray90     152.93 -> 152.93 h, 67 s | 0.00 to 60.00 h: 152.93 -> 152.93 h, free 12.00, program 11.44, 0 of 7 exchanges",
   "07:57:29 all99      1603.33 -> 1603.32 h, 239 s | 204.46 to 678.26 h: 1603.33 -> 1603.33 h, free 413.24, program 410.72, 0 of 7 exchanges",
   "08:00:21 all90      910.77 -> 910.77 h, 171 s | 381.55 to 522.58 h: 910.77 -> 910.77 h, free 130.62, program 132.59, 0 of 0 exchanges",
-  "08:00:40 smith90    91.86 -> 91.86 h, 18 s | 0.00 to 60.00 h: 91.86 -> 91.86 h, free 65.24, program 65.09, 0 of 0 exchanges"
+  "08:00:40 smith90    91.86 -> 91.86 h, 18 s | 0.00 to 60.00 h: 91.86 -> 91.86 h, free 65.24, program 65.09, 0 of 0 exchanges",
+  "08:02:18 all80      548.63 -> 548.63 h, 97 s | 12.14 to 154.11 h: 548.63 -> 548.63 h, free 139.37, program 138.42, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:55:13 magic80    83.278 -> 83.278 h 40 blocks 1193 near 101.4 | forgo 0.00/3 invest 0.00/29 anneal 0.00/15 sooner 0.00/31 relay 0.00/3 unload 0.00/0 kitchen 0.00/0 tidy 0.00/18 coins 0.00/0 guards 0.00/0 later 0.00/0 ",
-  "07:55:43 fish10     0.293 -> 0.293 h 5 blocks 14531",
-  "07:58:26 item_Cooking_Skillcape 186.805 -> 185.917 h 122 blocks 881  186.8 | stretch 0.76/28 tidy 0.12/18 sooner 0.00/15 trim 0.00/0 omit 0.00/6 forgo 0.00/2 guards 0.00/0 coins 0.00/0 relay 0.00/2 looks 0.00/0 later 0.0"
+  "08:04:19 item_Cream_Corn_Soup 19.985 -> 19.728 h 68 blocks 1191  20.0",
+  "08:04:49 fish30     1.713 -> 1.713 h 12 blocks 5838",
+  "08:05:38 fish40     3.270 -> 3.270 h 15 blocks 7539 near 3.3"
  ]
 }
