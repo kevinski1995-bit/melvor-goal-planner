@@ -159,7 +159,7 @@ class Core {
     const T = this.T, n = new Float64Array(T.items.length), all = i => { if (i >= 0) n[i] = Infinity }
     for (const a of T.acts) { if (a.alch) continue; for (const [i] of a.inp || []) all(i); for (const c of a.combos || []) { for (const z of [...c.tabs, ...c.cons]) all(z[0]); if (c.pot) all(c.pot[0]) } }
     for (const l of [T.food, T.bonepts, T.open, T.mat]) for (const z of l) all(z[0]); for (const l of [T.cpots, T.ccons, T.cfam]) for (const z of l) all(z.i); for (const s of T.spells) for (const z of s.runes) all(z[0]); for (const l of [T.auras, T.curses]) for (const z of l) for (const r of z.runes || []) all(r[0])
-    for (const e of T.eq) if (e.slot === 'Quiver' || e.thrown || e.slot === 'Consumable') all(e.i); for (const [i, q] of T.useful || []) n[i] += q < 0 ? Infinity : q
+    all(T.charge); for (const e of T.eq) if (e.slot === 'Quiver' || e.thrown || e.slot === 'Consumable') all(e.i); for (const [i, q] of T.useful || []) n[i] += q < 0 ? Infinity : q
     for (const i of [...T.keep, ...T.gearitems, ...T.eq.map(e => e.i)]) n[i] = Math.max(1, n[i])
     for (const b of T.boosts) for (const [i, q] of b.cost) n[i] += q
     const own = n.slice(); for (let k = 0; k < 12; k++) { const m = own.slice(); for (const [i, , q, , cost] of T.shop) if (n[i] > 0) for (const [j, x] of cost) m[j] += x * Math.ceil(n[i] / q); let same = true; for (let i = 0; i < n.length; i++) if (n[i] !== m[i]) { n[i] = m[i]; same = false } if (same) break } return n      // upgrades of upgrades
@@ -195,7 +195,7 @@ class Core {
     const A = s < 0 ? this.autos : this.autosOf(s); for (let n = 0; n < A.length; n++) {
       const z = A[n]; let v = 0; if (z.k === 'item') v = it[z.i] >= 1 - 1e-9 ? 1 : 0; else if (z.k === 'half') v = o[z.o] && st.mxp[z.m] >= X ? 1 : 0; else if (z.k === 'pool') v = 100 * st.pool[z.s] / this.cap[z.s] >= z.p ? 1 : 0; else for (const m of z.ms) if (st.mxp[m] >= X) v++; if (o[z.g] !== v) { o[z.g] = v; ch = true }
     }
-    const C = this.T.crown; if (C && it[C[0]] < 1 - 1e-9 && it[C[1]] >= 1 - 1e-9 && it[C[2]] >= 1 - 1e-9 && !(this.gItem && (this.gItem[C[1]] || this.gItem[C[2]]))) { it[C[1]] -= 1; it[C[2]] -= 1; it[C[0]] = 1; st.log.push(['item', C[0]]); ch = true }
+    const C = this.T.crown; if (C && it[C[0]] < 1 - 1e-9 && it[C[1]] >= 1 - 1e-9 && it[C[2]] >= 1 - 1e-9 && !(this.gItem && (this.gItem[C[1]] || this.gItem[C[2]]))) { it[C[1]] -= 1; it[C[2]] -= 1; it[C[0]] = 1; if (st.free) for (const j of [C[1], C[2]]) this.mine(st, j, Math.min(st.free[j], it[j])); st.log.push(['item', C[0]]); ch = true }
     if (ch) { st.cm = undefined; st.ok = 0; this.lapC = null } return ch
   }
   autosOf(s) { const M = this.autoS_ ||= []; return M[s] ||= this.autos.filter(z => z.k === 'item' || (z.k === 'pool' ? z.s === s : z.k === 'half' ? this.T.mskill[z.m] === s : z.ms.some(m => this.T.mskill[m] === s))) }

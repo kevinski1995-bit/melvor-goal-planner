@@ -111,6 +111,73 @@ Manche Ausrüstung kommt nebenbei und nur knapp: die War Axe mit 1.07 Stück im 
 - `doles(p)`: ohne mehr Platz im Mastery-Pool kosten die letzten Level (ab etwa 80 bis 94) mehr, als über 95 % in den Pool passt, also hilft der Pool dort nur der laufenden Aktion. Eine teure Aktion geht dann Level für Level, dazwischen füllt eine schnelle Aktion des Skills den Pool (`['fill', skill, xp]`, währenddessen nichts ausgeben). "+ Masteries 99" ohne Overflow-Mod: 6'328 h auf 6'256 h, fast alles davon Snape Grass für die Farming Potion.
 - Kräuter, die ein Hindernis kostet, kommen aus Farming (`T.boosts[].herbs`), sie brauchen weder Zeit noch Bankplatz.
 
+## Preise am Ort des Mangels (25.12.2026 vormittags, für Mod 0.5.15)
+
+Die Reparatur rechnete überall mit den Preisen vom Spielbeginn. Dort kostet ein GP 0.0738 s, spät im Spiel 0.0007 s. Fehlte spät etwas Crafting-XP, nahm sie deshalb 6.3 h `Leather_Chaps` (kaum Material) statt 1 h `Red_Dhide_Body` (teures Leder), und wegen 0.03 GP zu wenig strich sie ganze Zeitblöcke. Im Modus `close` (Plan aus einem alten Plan B entstanden) gilt jetzt:
+
+- `gpnow(pl)`: Sekunden je GP an dieser Stelle = beste Geldrate, die Plan B bis dahin hatte. `cg_` ist dieser Preis, solange `repair` einen Mangel behebt.
+- `lately(pl, st, i, n, g)`: Preis eines Items an dieser Stelle: Laden (`bargain`), der letzte Block von B, der es bis dahin (+ 1 h) machte, samt Material, sonst der schnellste Block, bei dem es nebenbei anfiel. NIE ein Preis aus einem späteren Teil des Plans: das kostete in einem Fall 18 h (Saphire).
+- `justly(pl, st, l, y, per, u, own)`: alle Quellen mit eigener Zeit + fehlendem Material neu bewertet (`trainer`, `gp`, `item`). Ein Geldblock zählt nur, was für ihn gemacht wurde (`own`). Abgebrochene Schätzungen zählen die 9-fache eigene Zeit, sonst sehen halb gerechnete Wege billig aus.
+- `keen`: Wahl der Quelle im Modus `close` mit höherer Temperatur (greedier), siehe Messung.
+
+Gemessen mit 48 kleinen Änderungen je Startwert (`nb2.sh`): "Alle Skills 99" kostet eine Änderung im Mittel 0.32 h statt 0.39 h, mit `keen = 12` 0.28 h (144 Proben); "+ Masteries 99" 0.59 h statt 0.71 h, und keine Probe scheitert mehr.
+
+## Grosse Käufe in Teilen (`thrifty`)
+
+- `p`: Ein grosser Materialkauf (über 1M GP) mit dem Block, der mehr als die Hälfte davon verbraucht, wird in 2, 3, 4, 6 oder 8 Teile zerlegt. Jeder Teil bezahlt den nächsten mit seiner Ware, dafür werden die Geldblöcke davor gekürzt. "Alle Skills 99": die 133'016 Red Dragonhide (73.2M GP) in 4 Teilen, 1'587.9 h auf 1'582.7 h.
+- `l`: Ein Kauf samt Verbraucher wartet, bis das Geld ohnehin da ist.
+- Gekürzt werden höchstens 3 Geldblöcke, und zwar die mit den höchsten NETTO-Kosten (Zeit minus Nachholen der Erfahrung, die sie brachten). Blöcke, deren eigene Mastery noch ein Ziel ist, bringen nichts.
+- Damit `makeup` bei geteilten Blöcken richtig rechnet, kennt Plan B auch die neuen Teile (`p.at`).
+
+## Krone aus zwei Teilen
+
+`sync` baut die Crown of Rhaelyx von selbst zusammen. Dabei blieb der Merker "zum Verkauf gemacht" (`free`) der Teile stehen, und bis zu 0.2 eines später gefundenen Jewel wurden verkauft. Seit js28i höchstens so viel, wie noch da ist (Fund von `stock_check.js`).
+
+## Was noch nicht offen ist, hatte keinen Preis (`quest`, 25.12.2026 vormittags, für Mod 0.5.15)
+
+Ein Kampf, dessen Gebiet, Slayer-Level oder Dungeon-Clears fehlen, liefert keine Quelle (`fightsOf`), also hiess der Preis seiner Beute "nie". Darum probierte kein Suchzug (`invest`, `arm`, `tardy`) je die Enhancements der Strongholds, Handschuhe der Gott-Dungeons und ähnliche Stücke. Betroffen war fast jeder lange Plan: Undead Enhancement 3 (Augmented) gibt +4 % XP auf alle Skills und kostet rund 21 h Kampf, der ohnehin trainiert, Dragon Enhancement 2 (Augmented) +4 % Mastery-XP für rund 32 h.
+
+- `quest(p, secs)` (search.js, Arbeit in `grind`, setzt fort, wo es aufhörte): (1) `bouts` gibt Kämpfen mit fester Zeit ihr XP-Ziel zurück, sonst werden sie durch bessere Ausrüstung nie kürzer. (2) `lacking` rechnet für die 320 längsten Blöcke, was jedes fehlende Stück und jedes fehlende Upgrade sparen würde. (3) An 13 Stellen des Plans suchen `route`/`uproute`/`askings` den schnellsten Weg auch durch verschlossene Orte; Kampf-XP wird gutgeschrieben, soweit später noch trainiert werden muss (`credits`). (4) Die besten Angebote werden eingesetzt (`errands`), repariert, aufgeräumt (`excess`) und behalten, wenn der Plan kürzer ist.
+- Was im Lager liegt, ist nur frei, soweit es bis zum Schluss niemand braucht (`W.low`). Slayer Coins sind in "Alle Skills 99" ganz für Gebetsknochen verplant: Die Necromancer Boots (250'000 Coins) kosten darum 25 h und sparen 1 h.
+- Superior-Stücke fallen nur mit 1 % je Clear. Undead Superior lohnt sich in keinem der langen Pläne.
+
+## Was die Reparatur bei grossen Umbauten falsch machte (25.12.2026, p29a bis p29q)
+
+Gefunden mit `late.js` (Liste von Schritten einsetzen, reparieren, zeigen wo die Zeit verloren geht) und `why2.js` (jeder Reparaturschritt).
+
+- `bygone`: Ein Rezept gibt das gesuchte Ding nicht mehr her (Mastery 99 macht aus Kochen perfekte Gerichte): Das Ziel des Blocks wird durch einen anderen Weg ersetzt statt der ganze Plan verworfen.
+- Der Geldteil eines Zeitblocks, der früher endet, weil sein Material ausgeht, wurde immer wieder verlängert.
+- `makeup` hob bei einem Geldblock mit Tablets den kleinen Betrag für die Tablets auf den Bedarf aller späteren Blöcke, was den nächsten Geldblock verlangte, und so fort.
+- `forfeit`: `tap` verkaufte Nebenprodukte (440 Magic Logs), deren Nachholen länger dauert als die gewonnene Zeit.
+- `recast` gilt auch für Blöcke mit fester Zeit und für Mastery-XP.
+- `there`: Eine Quelle, die weit vor dem Mangel liegt, wird nur vergrössert, wenn sie deutlich schneller ist. Sonst liegt die Ware Hunderte Stunden in der Bank, nimmt einen Platz mehr und löst 20 bis 60 weitere Schritte aus.
+- Fehlen wenige Slayer Coins, wird ein grosser Paketkauf kleiner statt ganz gestrichen.
+- Gehen einem Kampf die Gebetsknochen aus, verlangte die Reparatur die Sorte, die er zufällig selbst aufgesammelt hatte (116'000 gewöhnliche Knochen). Jetzt fragt er nach Gebetspunkten, und `marrow` nimmt die Sorte, die sie an dieser Stelle am schnellsten bringt.
+- `inways`: Auch fehlende Mastery wird mit den Preisen am Ort des Mangels bewertet, nicht mit denen vom Spielbeginn.
+- `scraps`: Fehlt etwas in grosser Menge, werden zuerst die Zutaten aufgebraucht, die für andere Rezepte desselben Dings herumliegen, erst der Rest kommt aus einem einzigen Rezept.
+- Der Pool zahlt nur GANZE Mastery-Level. Endet das Ziel eines Blocks mitten in einem Level, rechnete `helped` mit Hilfe, die es nie gibt, und der Block verlangte endlos 0.000001 Stück mehr.
+- `recast` zählt beim anderen Weg mit, was er NICHT mitbringt: Mastery, Pool und Skill-XP. Ein Bronze-Bar-Block von 65 h (Smithing-Mastery) wurde sonst durch einen Zauber von 35 h ersetzt, und 33 h Pool-Füllen kamen später dazu.
+
+- `forgone` verglich beim Wechsel auf eine andere AKTION deren Haupt-XP mit der des alten Skills (Fischen statt Holzfällen "verlor" keine Holzfäller-XP). Bei einem laufenden Plan machte das einen Umweg von 15 h nach einem einzigen Schritt (p29r).
+
+### Verkaufsregel: Charge Stones of Rhaelyx (p30e)
+
+`demand()` in core.js zählt, wie viel von jedem Item das Spiel noch gebrauchen kann. Die Charge Stones standen dort mit 1 (wie ein Ausrüstungsstück), dabei verbraucht die Crown of Rhaelyx sie (25 % Preservation, ein Stein hält 1'000 Aktionen). Alles über dem ersten wurde verkauft. Jetzt ohne Grenze. Gefunden von stock_check.js, weil ein Verkauf in die Zeit fiel, in der die Krone gerade Steine verbrauchte. Gespeicherte Pläne passt `mendall.js` an: Es spielt die Liste zuerst auf Kredit (`loan`), dieser Plan ist die Vorlage für die Reparatur ("Alle Skills 99" 1'546.5 -> 1'546.4 h statt 1'633 h mit der alten Reparatur).
+
+### Essen langer neuer Kämpfe (`dine`, `larder`, Gen-Feld `fed`)
+
+Ein eingesetzter Kampf von 100 Stunden ass der Reihe nach auf, was am meisten heilte: Haie für die Wolf-Tablets, Snape Grass für Tränke. Beides wurde danach teuer nachgeholt (bis 70 h).
+
+- `dine` teilt den Kampf in bis zu fünf Schritte. Jeder isst eine Sorte, die am Ende des Plans ohnehin übrig bleibt, und nur so viel davon.
+- Reicht das nicht, sucht `larder` die billigste Sorte je Lebenspunkt. Kocht oder fischt der alte Plan später mehr davon, als er je braucht, wird genau dieser Schritt vorgezogen (`sooner_`), und nur ein Fünftel der Zeit zählt als Preis, weil der spätere Schritt kürzer wird.
+- Eine Sorte, die niemand mehr herstellen kann (Mastery 99 gibt nur noch perfekte Gerichte), scheidet aus.
+- Beispiel "+ Masteries 99" ohne Overflow-Mod, 200 Clears von Volcanic Cave und Infernal Stronghold ab Stunde 2'300: Umweg vorher 54 h, danach 3 h. Nach 150 s `excess` ist der Plan 17 h kürzer als ohne die Dragon Enhancements.
+
+### Mehrere Zeitpunkte und genug Aufräumen (`quest`)
+
+- Derselbe Umbau kann an zwei ähnlichen Stellen um 15 h verschieden ausgehen. Grosse Angebote werden darum an bis zu fünf Zeitpunkten probiert, kleine an zwei.
+- Die erste Reparatur sagt wenig: 28 h länger und nach `excess` 17 h kürzer kam mehrmals vor. `quest` räumt deshalb weiter auf, solange jeder Abschnitt mindestens 12 % der Lücke schliesst.
+
 ## Prüfstand für laufende Pläne (js/lab/tools)
 
 - `roll.sh`: spielt einen Plan einige Stunden, plant im echten Worker neu, spielt weiter. Mit `mid16.js` und `LUCK=<Zahl>` fallen Drops und Marks zufällig statt im Mittel. Mit `mid17.js` und `PART=1` wird mitten in einem Schritt neu geplant, wie es das Spiel alle 10 min tut. Was ein Schritt ausdrücklich gesucht hat, ist danach sicher da, nur Nebenbei-Funde würfelt das Programm.
