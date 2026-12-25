@@ -1,18 +1,18 @@
 {
- "time": "2026-12-25T09:42",
+ "time": "2026-12-25T09:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 5,
+ "load": 5.2,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "09:28:49 all90      907.92 -> 907.92 h, 277 s | 15.00 to 510.86 h: 907.92 -> 907.92 h, free 431.27, program 425.64, 0 of 7 exchanges",
-  "09:33:56 all99      1570.16 -> 1570.14 h, 306 s | 699.37 to 913.41 h: 1570.16 -> 1570.16 h, free 159.67, program 158.64, 0 of 7 exchanges",
-  "09:34:13 cook90     107.13 -> 107.13 h, 16 s | 18.80 to 78.80 h: 107.13 -> 107.13 h, free 85.46, program 85.46, 0 of 0 exchanges",
   "09:38:23 all99      1570.10 -> 1570.05 h, 250 s | 478.76 to 802.56 h: 1570.10 -> 1570.10 h, free 280.28, program 278.03, 0 of 7 exchanges",
   "09:40:51 all90      907.92 -> 907.92 h, 147 s | 455.68 to 599.39 h: 907.92 -> 907.92 h, free 89.58, program 89.36, 0 of 0 exchanges",
-  "09:41:58 hp99       366.36 -> 366.36 h, 66 s | 16.40 to 249.75 h: 366.36 -> 366.36 h, free 9.66, program 9.57, 0 of 7 exchanges"
+  "09:41:58 hp99       366.36 -> 366.36 h, 66 s | 16.40 to 249.75 h: 366.36 -> 366.36 h, free 9.66, program 9.57, 0 of 7 exchanges",
+  "09:43:18 all80      548.36 -> 548.36 h, 80 s | 0.00 to 158.97 h: 548.36 -> 548.36 h, free 153.98, program 153.20, 0 of 7 exchanges",
+  "09:44:51 all99      1570.05 -> 1569.98 h, 92 s | 317.26 to 618.42 h: 1570.05 -> 1570.05 h, free 270.07, program 269.87, 0 of 0 exchanges",
+  "09:47:06 item_Stinging_Essence 1020.73 -> 1020.66 h, 135 s | 301.20 to 742.78 h: 1020.66 -> 1020.66 h, free 95.23, program 95.23, 0 of 0 exchanges"
  ],
  "plans": [
   "08:04:21 all60      141.141 -> 141.009 h 400 blocks 13475 | stretch 0.11/3549 omit 0.01/743 trim 0.01/29 hoist 0.00/170 relay 0.00/17 invest 0.00/910 coins 0.00/176 looks 0.00/303 forgo 0.00/280 kitchen 0.00/50 later 0.0",
