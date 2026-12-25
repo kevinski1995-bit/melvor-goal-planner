@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T00:57",
- "stage": "check",
+ "time": "2026-12-25T01:02",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 10.3,
- "free": 13.5,
+ "jobs": 2,
+ "load": 5.4,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "18:48:22 all99      1617.71 -> 1617.71 h, 88 s | 404.51 to 613.88 h: 1617.71 -> 1617.71 h, free 160.85, program 160.57, 0 of 0 exchanges",
   "18:52:43 all90      918.62 -> 918.62 h, 260 s | 255.72 to 760.07 h: 918.62 -> 918.62 h, free 327.90, program 327.02, 0 of 0 exchanges",
   "18:52:56 wc99m_over 273.36 -> 273.36 h, 13 s | 160.19 to 220.19 h: 273.36 -> 273.36 h, free 65.99, program 65.91, 0 of 0 exchanges",
   "18:54:03 all80      551.45 -> 551.45 h, 66 s | 291.34 to 369.37 h: 551.45 -> 551.45 h, free 34.77, program 36.30, 0 of 0 exchanges",
   "18:56:06 all99      1617.70 -> 1617.70 h, 122 s | 340.07 to 798.53 h: 1617.70 -> 1617.70 h, free 435.05, program 434.15, 0 of 0 exchanges",
-  "18:56:15 fish99m    433.76 -> 433.76 h, 8 s | 210.90 to 287.36 h: 433.76 -> 433.76 h, free 79.46, program 79.46, 0 of 0 exchanges"
+  "18:56:15 fish99m    433.76 -> 433.76 h, 8 s | 210.90 to 287.36 h: 433.76 -> 433.76 h, free 79.46, program 79.46, 0 of 0 exchanges",
+  "00:59:54 mine99m    465.96 -> 465.96 h, 26 s | 132.84 to 192.84 h: 465.96 -> 465.96 h, free 93.41, program 91.89, 0 of 7 exchanges"
  ],
  "plans": [
-  "17:32:22 round 0: 17 goals, 300 s each",
-  "17:32:35 all70      268.737 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:684:91)",
-  "18:46:36 round 0: 17 goals, 300 s each"
+  "18:46:36 round 0: 17 goals, 300 s each",
+  "00:59:27 round 0: 17 goals, 300 s each",
+  "00:59:56 all99      1617.700 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:772:91)"
  ]
 }
