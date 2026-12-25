@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T09:35",
+ "time": "2026-12-25T09:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.4,
+ "load": 5.1,
+ "free": 4.7,
  "lp": true,
  "trade": [
-  "09:14:37 all90      907.92 -> 907.92 h, 180 s | 286.16 to 516.96 h: 907.92 -> 907.92 h, free 203.08, program 202.84, 0 of 0 exchanges",
-  "09:16:35 item_Poison_Virulence_Ring 1141.10 -> 1141.10 h, 117 s | 544.99 to 860.19 h: 1141.10 -> 1141.10 h, free 61.93, program 61.76, 0 of 0 exchanges",
   "09:18:45 all80      548.36 -> 548.36 h, 129 s | 192.96 to 286.01 h: 548.36 -> 548.36 h, free 70.99, program 70.93, 0 of 0 exchanges",
   "09:25:41 all99      1572.87 -> 1570.33 h, 415 s | 326.98 to 817.07 h: 1572.87 -> 1572.87 h, free 445.33, program 436.09, 0 of 7 exchanges",
   "09:28:20 item_Spiked_Shell_Gloves 1174.82 -> 1174.61 h, 157 s | 223.95 to 586.38 h: 1174.80 -> 1174.61 h, free 12.49, program 12.18, 3 of 10 exchanges",
-  "09:31:08 all90      907.92 -> 907.92 h, 167 s | 197.05 to 320.54 h: 907.92 -> 907.92 h, free 47.66, program 47.41, 0 of 7 exchanges"
+  "09:31:08 all90      907.92 -> 907.92 h, 167 s | 197.05 to 320.54 h: 907.92 -> 907.92 h, free 47.66, program 47.41, 0 of 7 exchanges",
+  "09:38:04 all99      1570.33 -> 1570.27 h, 416 s | 668.65 to 873.26 h: 1570.33 -> 1570.33 h, free 187.90, program 185.88, 0 of 7 exchanges",
+  "09:38:17 mine99m    465.88 -> 465.88 h, 12 s | 308.93 to 390.60 h: 465.88 -> 465.88 h, free 77.89, program 77.89, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:31:44 item_Dragon_Shield_T_S 142.404 -> 137.851 h 119 blocks 432 item_Dragon_Shield_T_G 138.3 | strive 0.37/46 tidy 0.07/7 invest 0.04/30 stretch 0.01/19 forgo 0.00/3 hoist 0.00/7 looks 0.00/0 relay 0.00/2 guards 0.00",
-  "09:32:50 cook99m    663.386 -> 663.289 h 274 blocks 102 | tidy 0.08/11 trim 0.02/1 hoist 0.00/15 stretch 0.00/21 shift 0.00/15 forgo 0.00/15 looks 0.00/7 later 0.00/11 relay 0.00/0 guards 0.00/0 omit 0.00/15 unload 0.00/",
-  "09:35:06 fire99m    817.255 -> 815.923 h 149 blocks 29 | omit 0.91/4 sooner 0.18/15 strive 0.11/17 later 0.07/4 tidy 0.05/11 stretch 0.01/20 trim 0.00/0 hoist 0.00/7 ladder 0.00/15 coins 0.00/0 shift 0.00/15 relay 0.00/1"
+  "09:37:45 item_Dragon_Sword 64.235 -> 64.013 h 110 blocks 166  64.2 | strive 0.18/15 tidy 0.03/15 sooner 0.01/15 unload 0.01/9 stretch 0.00/21 trim 0.00/0 hoist 0.00/2 kitchen 0.00/0 omit 0.00/15 later 0.00/0 coins 0.00/2",
+  "09:38:40 fletch99m  941.390 -> 939.858 h 189 blocks 176 | stretch 1.29/17 tidy 0.16/15 forgo 0.07/14 unload 0.01/11 rungs 0.00/15 looks 0.00/15 ladder 0.00/15 invest 0.00/15 rotate 0.00/0 hoist 0.00/10 relay 0.00/0 later",
+  "09:40:00 craft99m   898.774 -> 898.744 h 172 blocks 93 | later 0.03/11 ladder 0.00/15 stretch 0.00/18 strive 0.00/15 coins 0.00/0 shift 0.00/16 tidy 0.00/14 spread 0.00/15 relay 0.00/1 guards 0.00/0 trim 0.00/0 kitchen 0"
  ]
 }
