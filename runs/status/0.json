@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T05:23",
+ "time": "2026-12-25T05:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 6.9,
+ "load": 4.5,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "05:07:42 agi99m_over 921.42 -> 921.42 h, 58 s | 41.62 to 217.96 h: 921.42 -> 921.42 h, free 20.62, program 20.31, 1 of 10 exchanges",
-  "05:11:38 all99      1609.08 -> 1608.74 h, 235 s | 32.17 to 443.71 h: 1609.08 -> 1609.08 h, free 412.04, program 410.38, 0 of 7 exchanges",
   "05:15:31 all90      913.07 -> 912.74 h, 232 s | 170.64 to 449.49 h: 913.07 -> 913.07 h, free 180.58, program 179.72, 0 of 7 exchanges",
   "05:16:14 craft99    105.52 -> 105.52 h, 41 s | 0.00 to 60.00 h: 105.52 -> 105.52 h, free 90.40, program 93.97, 0 of 0 exchanges",
   "05:17:32 all80      549.03 -> 549.03 h, 78 s | 147.45 to 223.63 h: 549.03 -> 549.03 h, free 79.84, program 79.68, 0 of 0 exchanges",
-  "05:23:47 all99      1608.42 -> 1608.42 h, 374 s | 100.36 to 824.09 h: 1608.42 -> 1608.42 h, free 642.48, program 628.97, 0 of 7 exchanges"
+  "05:23:47 all99      1608.42 -> 1608.42 h, 374 s | 100.36 to 824.09 h: 1608.42 -> 1608.42 h, free 642.48, program 628.97, 0 of 7 exchanges",
+  "05:24:17 dung_StrongholdOfDragons 250.12 -> 250.12 h, 29 s | 181.37 to 241.37 h: 250.12 -> 250.12 h, free 17.60, program 17.60, 0 of 0 exchanges",
+  "05:28:05 all90      912.73 -> 912.73 h, 228 s | 672.59 to 822.19 h: 912.73 -> 912.73 h, free 84.62, program 84.62, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:21:10 fire70     17.840 -> 17.835 h 19 blocks 5617  17.8",
-  "05:21:42 fire80     36.084 -> 36.084 h 73 blocks 1716",
-  "05:22:12 item_Black_Platebody_T_G 16.347 -> 16.334 h 82 blocks 384"
+  "05:24:48 fire90     69.420 -> 69.394 h 124 blocks 2535 | sooner 0.02/30 stretch 0.01/31 unload 0.00/0 invest 0.00/15 forgo 0.00/4 strive 0.00/15 guards 0.00/0 omit 0.00/6 kitchen 0.00/0 later 0.00/1 looks 0.00/0 hoist 0.",
+  "05:28:06 all99m_over 5931.434 -> 5929.764 h 3037 blocks 37 | omit 0.85/85 stretch 0.43/81 invest 0.26/83 shift 0.06/81 tidy 0.05/75 spread 0.00/36 kitchen 0.00/78 hoist 0.00/77 forgo 0.00/76 unload 0.00/57 relay 0.00/0 g",
+  "05:28:37 fletch10   0.308 -> 0.308 h 4 blocks 13202"
  ]
 }
