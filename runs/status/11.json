@@ -1,18 +1,18 @@
 {
- "time": "2026-12-25T06:37",
+ "time": "2026-12-25T06:42",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.8,
+ "load": 5,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "06:31:56 all99      1607.00 -> 1607.00 h, 297 s | 1068.83 to 1421.00 h: 1607.00 -> 1607.00 h, free 128.64, program 128.02, 0 of 7 exchanges",
-  "06:32:27 agi99      243.43 -> 243.43 h, 30 s | 8.41 to 68.41 h: 243.43 -> 243.43 h, free 26.11, program 25.77, 0 of 7 exchanges",
-  "06:34:30 all90      912.73 -> 912.49 h, 122 s | 321.72 to 528.20 h: 912.73 -> 912.73 h, free 186.71, program 188.69, 0 of 0 exchanges",
   "06:35:55 all99      1606.87 -> 1606.87 h, 85 s | 207.85 to 545.65 h: 1606.87 -> 1606.87 h, free 304.45, program 304.15, 0 of 0 exchanges",
   "06:36:18 fletch99   177.97 -> 177.97 h, 22 s | 1.62 to 61.62 h: 177.97 -> 177.97 h, free 66.01, program 65.72, 0 of 7 exchanges",
-  "06:37:14 all99      1606.87 -> 1606.85 h, 55 s | 45.99 to 471.50 h: 1606.85 -> 1606.85 h, free 400.31, program 399.76, 0 of 0 exchanges"
+  "06:37:14 all99      1606.87 -> 1606.85 h, 55 s | 45.99 to 471.50 h: 1606.85 -> 1606.85 h, free 400.31, program 399.76, 0 of 0 exchanges",
+  "06:39:18 all90      912.49 -> 912.34 h, 123 s | 389.53 to 602.95 h: 912.49 -> 912.49 h, free 154.36, program 154.62, 0 of 0 exchanges",
+  "06:40:40 item_Shield_Of_Magic_Power 1314.89 -> 1314.84 h, 81 s | 319.17 to 507.61 h: 1314.84 -> 1314.84 h, free 23.07, program 23.07, 0 of 0 exchanges",
+  "06:42:00 all80      548.85 -> 548.85 h, 79 s | 36.86 to 211.54 h: 548.85 -> 548.85 h, free 160.23, program 159.68, 0 of 7 exchanges"
  ],
  "plans": [
   "05:48:03 all70      267.914 -> 267.792 h 445 blocks 9358 | stretch 0.08/2655 unload 0.02/866 trim 0.01/129 later 0.01/236 tidy 0.00/955 sooner 0.00/753 kitchen 0.00/48 hoist 0.00/180 relay 0.00/4 guards 0.00/12 looks 0.0",
