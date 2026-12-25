@@ -214,4 +214,11 @@ r("if (duel.length > 1) P.offer(like.slice(duel.length).filter(l => !duel.some",
 r("orders.length > 1 && heads.flat().length <= 700", "every.length > 1 && heads.flat().length <= 700")
 r("(orders.length < 2 || best.genes.length <= 300)", "(every.length < 2 || best.genes.length <= 300)")
 r("(orders.length > 1 ? 90000 : 40000)", "(every.length > 1 ? 90000 : 40000)")
+# pmc52: the favourite comes first in every search: what is far behind it gets no turn (p39c.py)
+r("(m.mate ? duel.slice().reverse() : duel)", "(m.mate && !(m.mates > 1) ? duel.slice().reverse() : duel)")
+# pmc53: every list also as it is (raw), for the first look (p39e.py); six lists for all searches together
+r(".map(l => () => P.fitout(from(l)))", ".map(l => Object.assign(() => P.fitout(from(l)), { raw: () => from(l) }))")
+r("return (m.mates > 1 ? d : m.mate === 1 && d.length > N ?", "return (!(m.mates > 1) && m.mate === 1 && d.length > N ?")
+# pmc54: the core knows which of the searches it is (p39f.py)
+r("p.occ = m.state.occ || 0;", "p.occ = m.state.occ || 0; p.mate = m.mate || 0;")
 open(p,'w').write(s); print('ok')
