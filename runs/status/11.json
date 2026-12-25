@@ -1,13 +1,13 @@
 {
- "time": "2026-12-25T20:14",
+ "time": "2026-12-25T20:19",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
  "load": 5,
- "free": 5.6,
+ "free": 5.4,
  "plans": [
-  "17:59:53 all99      1533.625 -> 1511.903 h 1098 blocks 1654 | stretch 11.15/2315 later 3.91/837 tidy 3.32/1049 omit 0.74/516 sooner 0.64/456 hoist 0.50/531 invest 0.41/338 trim 0.32/49 forgo 0.27/606 guards 0.22/234 unlo",
-  "18:00:33 all99      1533.625 -> 1512.068 h 1103 blocks 695 | stretch 6.50/1035 trim 6.07/326 later 4.88/1285 tidy 0.99/755 forgo 0.76/756 coins 0.73/242 sooner 0.67/520 omit 0.65/458 hoist 0.14/456 looks 0.13/531 invest ",
-  "18:01:48 all99m     6145.750 -> 6097.353 h 2655 blocks 187 | trim 23.85/936 stretch 16.76/1086 coins 7.11/565 forgo 4.48/687 ladder 2.90/695 tidy 0.81/303 sooner 0.64/303 guards 0.49/323 invest 0.49/589 unload 0.36/227 s"
+  "20:17:12 all60      140.888 -> 139.559 h 370 blocks 6817 chain 207.9 -> 207.9 | stretch 1.02/2988 trim 0.18/58 tidy 0.08/1106 omit 0.04/401 invest 0.01/610 looks 0.00/625 forgo 0.00/470 hoist 0.00/63 kitchen 0.00/88 soon",
+  "20:17:26 all99      1511.903 -> 1502.387 h 1023 blocks 576 | tidy 5.50/1876 omit 1.74/778 stretch 1.10/945 later 0.67/835 sooner 0.31/781 forgo 0.12/377 invest 0.05/487 looks 0.00/387 trim 0.00/53 unload 0.00/393 kitchen",
+  "20:18:39 all99m_over 5872.111 -> 5833.669 h 3078 blocks 39 | invest 14.07/1133 later 5.01/679 ladder 4.33/480 stretch 4.11/634 coins 3.36/511 trim 2.28/347 sooner 2.27/484 spread 2.20/336 omit 1.74/468 rungs 0.54/391 loo"
  ]
 }
