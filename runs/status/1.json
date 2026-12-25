@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:55",
+ "time": "2026-12-25T04:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4.2,
+ "load": 5.1,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "03:38:58 all99      1610.76 -> 1610.75 h, 225 s | 459.21 to 729.89 h: 1610.76 -> 1610.76 h, free 203.45, program 203.45, 0 of 0 exchanges",
-  "03:40:21 att90      113.11 -> 113.11 h, 82 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.21, 0 of 7 exchanges",
   "03:48:07 all90      915.80 -> 914.99 h, 465 s | 0.00 to 595.70 h: 915.80 -> 915.80 h, free 499.84, program 496.62, 0 of 6 exchanges",
   "03:49:22 all99      1610.74 -> 1610.70 h, 74 s | 55.66 to 474.59 h: 1610.74 -> 1610.74 h, free 396.97, program 396.72, 0 of 0 exchanges",
   "03:50:17 def99      213.51 -> 213.51 h, 54 s | 0.00 to 60.00 h: 213.51 -> 213.51 h, free 14.16, program 13.91, 0 of 7 exchanges",
-  "03:51:43 all99      1610.70 -> 1610.70 h, 85 s | 185.40 to 429.89 h: 1610.70 -> 1610.70 h, free 238.96, program 238.82, 0 of 0 exchanges"
+  "03:51:43 all99      1610.70 -> 1610.70 h, 85 s | 185.40 to 429.89 h: 1610.70 -> 1610.70 h, free 238.96, program 238.82, 0 of 0 exchanges",
+  "03:58:41 all90      914.83 -> 914.50 h, 417 s | 73.23 to 656.33 h: 914.83 -> 914.83 h, free 431.10, program 425.19, 0 of 7 exchanges",
+  "03:58:57 fire99m_over 779.53 -> 779.53 h, 15 s | 305.34 to 422.55 h: 779.53 -> 779.53 h, free 130.33, program 130.30, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:52:56 rune80     42.489 -> 42.466 h 27 blocks 4878 mast_Spirit_Rune50 42.5",
-  "03:54:23 all90      915.804 -> 914.500 h 891 blocks 61 | stretch 0.38/80 tidy 0.33/76 trim 0.23/25 looks 0.17/130 coins 0.08/3 sooner 0.07/75 forgo 0.03/75 omit 0.03/46 later 0.00/76 relay 0.00/2 hoist 0.00/51 invest 0.0",
-  "03:54:54 item_Black_Dhide_Vambraces_U 17.678 -> 17.436 h 62 blocks 271"
+  "03:57:24 herb30     3.074 -> 3.074 h 25 blocks 2496  3.1",
+  "03:57:54 herb40     6.239 -> 6.239 h 30 blocks 1009",
+  "03:58:26 item_Black_Platebody_T_G 16.773 -> 16.347 h 80 blocks 535"
  ]
 }
