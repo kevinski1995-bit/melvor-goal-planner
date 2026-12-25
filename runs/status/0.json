@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:13",
+ "time": "2026-12-25T04:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 6.1,
+ "load": 4.6,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "04:00:05 all99      1610.66 -> 1610.63 h, 316 s | 422.67 to 912.52 h: 1610.66 -> 1610.66 h, free 434.50, program 424.20, 0 of 7 exchanges",
   "04:07:32 all90      913.85 -> 913.60 h, 446 s | 139.70 to 640.13 h: 913.85 -> 913.85 h, free 392.22, program 387.29, 0 of 3 exchanges",
   "04:07:51 fletch90   94.93 -> 94.93 h, 18 s | 12.69 to 72.69 h: 94.93 -> 94.93 h, free 61.54, program 62.16, 0 of 0 exchanges",
   "04:10:07 all80      549.06 -> 549.06 h, 136 s | 119.22 to 288.93 h: 549.06 -> 549.06 h, free 154.40, program 153.80, 0 of 7 exchanges",
   "04:12:58 all99      1610.56 -> 1610.56 h, 171 s | 310.60 to 701.13 h: 1610.56 -> 1610.56 h, free 365.19, program 365.02, 0 of 0 exchanges",
-  "04:13:19 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 20 s | 92.85 to 152.85 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges"
+  "04:13:19 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 20 s | 92.85 to 152.85 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges",
+  "04:14:04 all90      913.56 -> 913.22 h, 45 s | 105.69 to 215.82 h: 913.56 -> 913.56 h, free 111.35, program 111.29, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:06:20 mine20     0.407 -> 0.407 h 7 blocks 17634",
-  "04:08:38 item_Ancient_Shield_T_S 126.093 -> 125.850 h 152 blocks 84 | stretch 0.10/18 forgo 0.03/10 looks 0.02/4 hoist 0.02/9 omit 0.01/12 sooner 0.01/15 tidy 0.00/15 invest 0.00/15 strive 0.00/15 coins 0.00/2 trim 0.00/",
-  "04:13:12 all99m_over 5935.982 -> 5935.374 h 3060 blocks 9 chain 10892.5 -> 10892.5 | sooner 0.33/77 omit 0.10/75 looks 0.07/80 ladder 0.06/76 stretch 0.05/94 rotate 0.04/75 guards 0.00/82 unload 0.00/56 coins 0.00/0 hois"
+  "04:15:14 mine40     1.645 -> 1.645 h 10 blocks 5857",
+  "04:16:51 item_Ancient_Sword 115.226 -> 115.190 h 106 blocks 40 | stretch 0.02/19 tidy 0.01/36 forgo 0.01/2 sooner 0.00/15 trim 0.00/0 looks 0.00/0 relay 0.00/2 unload 0.00/11 invest 0.00/15 guards 0.00/0 kitchen 0.00/1 h",
+  "04:17:21 mine50     3.234 -> 3.234 h 14 blocks 3904"
  ]
 }
