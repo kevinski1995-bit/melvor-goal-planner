@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T09:15",
+ "time": "2026-12-25T09:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.7,
+ "load": 5.1,
+ "free": 4.4,
  "lp": true,
  "trade": [
-  "08:45:50 hp80       105.13 -> 105.13 h, 6 s | 54.00 to 105.13 h: 105.13 -> 105.13 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "08:53:03 all90      908.24 -> 907.93 h, 433 s | 208.17 to 707.39 h: 908.24 -> 908.24 h, free 301.21, program 296.68, 0 of 7 exchanges",
   "08:57:49 all99      1575.35 -> 1575.35 h, 285 s | 583.40 to 863.17 h: 1575.35 -> 1575.35 h, free 263.29, program 262.64, 0 of 0 exchanges",
   "09:03:41 item_Desecrated_Bones 1036.77 -> 1034.72 h, 351 s | 33.26 to 560.09 h: 1036.62 -> 1034.89 h, free 115.84, program 113.96, 10 of 14 exchanges",
   "09:11:36 all99      1575.19 -> 1573.91 h, 474 s | 727.66 to 1196.67 h: 1575.19 -> 1575.06 h, free 313.97, program 307.81, 1 of 10 exchanges",
-  "09:14:37 all90      907.92 -> 907.92 h, 180 s | 286.16 to 516.96 h: 907.92 -> 907.92 h, free 203.08, program 202.84, 0 of 0 exchanges"
+  "09:14:37 all90      907.92 -> 907.92 h, 180 s | 286.16 to 516.96 h: 907.92 -> 907.92 h, free 203.08, program 202.84, 0 of 0 exchanges",
+  "09:16:35 item_Poison_Virulence_Ring 1141.10 -> 1141.10 h, 117 s | 544.99 to 860.19 h: 1141.10 -> 1141.10 h, free 61.93, program 61.76, 0 of 0 exchanges",
+  "09:18:45 all80      548.36 -> 548.36 h, 129 s | 192.96 to 286.01 h: 548.36 -> 548.36 h, free 70.99, program 70.93, 0 of 0 exchanges"
  ],
  "plans": [
-  "09:11:04 all99      1575.347 -> 1573.906 h 1172 blocks 59 | invest 1.12/79 hoist 0.13/79 looks 0.11/76 later 0.04/76 forgo 0.02/75 trim 0.01/18 stretch 0.01/79 sooner 0.00/76 tidy 0.00/77 omit 0.00/52 unload 0.00/56 kitc",
-  "09:12:25 magic99    307.457 -> 307.266 h 83 blocks 640 near 362.4 | tidy 0.12/14 hoist 0.03/20 sooner 0.02/35 invest 0.01/15 strive 0.00/15 later 0.00/3 coins 0.00/0 unload 0.00/0 omit 0.00/11 guards 0.00/0 relay 0.00/3 ",
-  "09:13:37 fish99     76.300 -> 76.045 h 38 blocks 1763 | hoist 0.18/23 sooner 0.03/28 strive 0.03/15 tidy 0.02/3 later 0.00/0 looks 0.00/0 trim 0.00/0 unload 0.00/0 omit 0.00/2 invest 0.00/28 guards 0.00/0 forgo 0.00/2 an"
+  "09:13:37 fish99     76.300 -> 76.045 h 38 blocks 1763 | hoist 0.18/23 sooner 0.03/28 strive 0.03/15 tidy 0.02/3 later 0.00/0 looks 0.00/0 trim 0.00/0 unload 0.00/0 omit 0.00/2 invest 0.00/28 guards 0.00/0 forgo 0.00/2 an",
+  "09:17:50 item_Dragon_Shield 142.164 -> 136.427 h 129 blocks 609 | strive 5.55/41 sooner 0.06/15 omit 0.04/6 stretch 0.03/21 tidy 0.03/7 later 0.03/3 hoist 0.00/7 forgo 0.00/3 relay 0.00/2 looks 0.00/0 kitchen 0.00/0 unlo",
+  "09:19:43 all70      267.748 -> 267.706 h 450 blocks 212 | stretch 0.04/190 tidy 0.00/123 trim 0.00/1 looks 0.00/75 kitchen 0.00/4 omit 0.00/80 invest 0.00/75 forgo 0.00/88 relay 0.00/3 unload 0.00/53 guards 0.00/2 coins "
  ]
 }
