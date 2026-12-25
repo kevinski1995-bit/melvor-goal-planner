@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T02:55",
+ "time": "2026-12-25T03:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 6.9,
+ "load": 5.4,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "02:42:13 all99      1614.53 -> 1614.53 h, 105 s | 0.00 to 483.58 h: 1614.53 -> 1614.53 h, free 450.83, program 449.88, 0 of 0 exchanges",
   "02:45:23 all90      918.44 -> 918.44 h, 190 s | 0.00 to 247.92 h: 918.44 -> 918.44 h, free 215.33, program 214.28, 0 of 7 exchanges",
   "02:47:34 item_Poison_Virulence_Ring 1148.89 -> 1148.89 h, 130 s | 81.89 to 277.97 h: 1148.89 -> 1148.89 h, free 71.29, program 71.20, 0 of 0 exchanges",
   "02:48:39 all80      549.50 -> 549.50 h, 64 s | 397.50 to 474.82 h: 549.50 -> 549.50 h, free 49.83, program 49.69, 0 of 0 exchanges",
   "02:53:24 all99      1614.53 -> 1614.53 h, 192 s | 3.13 to 371.62 h: 1614.53 -> 1614.53 h, free 345.88, program 342.07, 0 of 7 exchanges",
-  "02:53:49 att90      113.11 -> 113.11 h, 24 s | 9.14 to 69.14 h: 113.11 -> 113.11 h, free 1.21, program 1.21, 0 of 0 exchanges"
+  "02:53:49 att90      113.11 -> 113.11 h, 24 s | 9.14 to 69.14 h: 113.11 -> 113.11 h, free 1.21, program 1.21, 0 of 0 exchanges",
+  "02:56:23 all90      918.44 -> 918.44 h, 154 s | 395.40 to 519.08 h: 918.44 -> 918.44 h, free 115.32, program 117.72, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:53:55 cook90     107.347 -> 107.164 h 111 blocks 774 | stretch 0.07/36 tidy 0.05/10 omit 0.04/3 invest 0.02/15 later 0.01/3 strive 0.00/30 hoist 0.00/3 forgo 0.00/2 unload 0.00/11 relay 0.00/2 sooner 0.00/17 looks 0.0",
-  "02:54:25 fire50     3.463 -> 3.463 h 18 blocks 5334",
-  "02:54:51 item_Ancient_Sword 116.213 -> 115.226 h 112 blocks 41 | invest 0.73/28 hoist 0.11/5 tidy 0.10/15 forgo 0.02/5 later 0.01/0 strive 0.01/15 stretch 0.00/17 guards 0.00/0 kitchen 0.00/1 looks 0.00/0 coins 0.00/4 re"
+  "02:57:33 item_Ancient_Wizard_Boots 56.942 -> 55.946 h 106 blocks 175 | unload 0.41/8 hoist 0.15/2 forgo 0.12/10 strive 0.11/30 kitchen 0.09/1 sooner 0.04/16 coins 0.04/8 omit 0.03/11 tidy 0.01/15 stretch 0.00/17 trim 0.0",
+  "02:58:04 fire70     17.840 -> 17.840 h 20 blocks 2648",
+  "02:58:56 fire80     36.123 -> 36.084 h 72 blocks 1376  36.1"
  ]
 }
