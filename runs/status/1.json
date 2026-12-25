@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T09:45",
+ "time": "2026-12-25T09:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 4,
+ "load": 4.3,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "09:18:45 all80      548.36 -> 548.36 h, 129 s | 192.96 to 286.01 h: 548.36 -> 548.36 h, free 70.99, program 70.93, 0 of 0 exchanges",
   "09:25:41 all99      1572.87 -> 1570.33 h, 415 s | 326.98 to 817.07 h: 1572.87 -> 1572.87 h, free 445.33, program 436.09, 0 of 7 exchanges",
   "09:28:20 item_Spiked_Shell_Gloves 1174.82 -> 1174.61 h, 157 s | 223.95 to 586.38 h: 1174.80 -> 1174.61 h, free 12.49, program 12.18, 3 of 10 exchanges",
   "09:31:08 all90      907.92 -> 907.92 h, 167 s | 197.05 to 320.54 h: 907.92 -> 907.92 h, free 47.66, program 47.41, 0 of 7 exchanges",
   "09:38:04 all99      1570.33 -> 1570.27 h, 416 s | 668.65 to 873.26 h: 1570.33 -> 1570.33 h, free 187.90, program 185.88, 0 of 7 exchanges",
-  "09:38:17 mine99m    465.88 -> 465.88 h, 12 s | 308.93 to 390.60 h: 465.88 -> 465.88 h, free 77.89, program 77.89, 0 of 0 exchanges"
+  "09:38:17 mine99m    465.88 -> 465.88 h, 12 s | 308.93 to 390.60 h: 465.88 -> 465.88 h, free 77.89, program 77.89, 0 of 0 exchanges",
+  "09:45:52 all99      1570.27 -> 1570.16 h, 454 s | 576.09 to 924.71 h: 1570.27 -> 1570.27 h, free 319.10, program 314.93, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:38:40 fletch99m  941.390 -> 939.858 h 189 blocks 176 | stretch 1.29/17 tidy 0.16/15 forgo 0.07/14 unload 0.01/11 rungs 0.00/15 looks 0.00/15 ladder 0.00/15 invest 0.00/15 rotate 0.00/0 hoist 0.00/10 relay 0.00/0 later",
-  "09:40:00 craft99m   898.774 -> 898.744 h 172 blocks 93 | later 0.03/11 ladder 0.00/15 stretch 0.00/18 strive 0.00/15 coins 0.00/0 shift 0.00/16 tidy 0.00/14 spread 0.00/15 relay 0.00/1 guards 0.00/0 trim 0.00/0 kitchen 0",
-  "09:42:39 item_Dragon_Throwing_Knife 94.346 -> 93.521 h 79 blocks 1243  94.1 | trim 0.33/0 forgo 0.11/5 tidy 0.09/9 strive 0.05/45 sooner 0.02/15 anneal 0.01/30 omit 0.01/7 hoist 0.00/3 guards 0.00/0 looks 0.00/0 unload 0"
+  "09:45:57 all99      1570.332 -> 1570.161 h 1140 blocks 0 | invest 0.11/397 later 0.06/76 hoist 0.00/158 coins 0.00/0 trim 0.00/9 guards 0.00/82 relay 0.00/10 sooner 0.00/75",
+  "09:48:01 herb99m    1757.591 -> 1748.336 h 555 blocks 43 | stretch 6.49/21 ladder 2.61/16 tidy 0.11/15 forgo 0.05/16 hoist 0.00/15 kitchen 0.00/3 rotate 0.00/15 rungs 0.00/16 unload 0.00/13 relay 0.00/1 omit 0.00/3",
+  "09:50:03 item_Dragonfire_Shield 180.604 -> 180.399 h 152 blocks 0 behind item_Ancient_Platelegs_T_G 181.3 | stretch 0.12/17 kitchen 0.03/0 sooner 0.02/16 unload 0.00/11 omit 0.00/15 invest 0.00/16 relay 0.00/4 tidy 0.00/"
  ]
 }
