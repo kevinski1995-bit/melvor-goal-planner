@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T06:35",
+ "time": "2026-12-25T06:40",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 3.8,
+ "load": 4.9,
+ "free": 4.3,
  "lp": true,
  "trade": [
-  "06:23:09 all99      1607.93 -> 1607.92 h, 295 s | 648.57 to 906.03 h: 1607.93 -> 1607.93 h, free 249.64, program 244.37, 0 of 7 exchanges",
-  "06:23:47 craft99    105.52 -> 105.52 h, 37 s | 2.97 to 62.97 h: 105.52 -> 105.52 h, free 87.35, program 87.34, 0 of 0 exchanges",
   "06:29:15 all99      1607.92 -> 1607.92 h, 327 s | 600.86 to 1050.52 h: 1607.92 -> 1607.92 h, free 383.45, program 372.52, 0 of 7 exchanges",
   "06:31:56 all90      912.34 -> 912.34 h, 161 s | 152.53 to 307.37 h: 912.34 -> 912.34 h, free 134.46, program 133.87, 0 of 7 exchanges",
   "06:32:25 dung_StrongholdOfDragons 250.12 -> 250.09 h, 28 s | 185.23 to 245.23 h: 250.09 -> 250.09 h, free 17.60, program 17.60, 0 of 0 exchanges",
-  "06:32:53 all80      548.73 -> 548.73 h, 27 s | 0.00 to 99.04 h: 548.73 -> 548.73 h, free 113.82, program 113.84, 0 of 0 exchanges"
+  "06:32:53 all80      548.73 -> 548.73 h, 27 s | 0.00 to 99.04 h: 548.73 -> 548.73 h, free 113.82, program 113.84, 0 of 0 exchanges",
+  "06:36:33 all99      1607.33 -> 1607.00 h, 220 s | 841.89 to 1170.31 h: 1607.33 -> 1607.33 h, free 243.33, program 242.67, 0 of 0 exchanges",
+  "06:37:54 fletch99m_over 943.23 -> 943.23 h, 79 s | 101.82 to 312.01 h: 943.23 -> 943.23 h, free 217.75, program 212.23, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:30:33 item_Clue_Chasers_Insignia 18.986 -> 18.976 h 55 blocks 659",
   "06:31:04 pray20     4.611 -> 4.611 h 33 blocks 419",
-  "06:31:55 slay30     4.493 -> 4.493 h 31 blocks 1199  4.5"
+  "06:31:55 slay30     4.493 -> 4.493 h 31 blocks 1199  4.5",
+  "06:38:53 all99m_over 5928.779 -> 5925.583 h 3053 blocks 0 | rungs 2.59/156 rotate 0.85/129 ladder 0.61/151 shift 0.00/84 relay 0.00/0 hoist 0.00/76 coins 0.00/0 guards 0.00/80 omit 0.00/76 forgo 0.00/75"
  ]
 }
