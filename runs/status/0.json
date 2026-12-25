@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:23",
+ "time": "2026-12-25T04:28",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.3,
+ "load": 5,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "04:10:07 all80      549.06 -> 549.06 h, 136 s | 119.22 to 288.93 h: 549.06 -> 549.06 h, free 154.40, program 153.80, 0 of 7 exchanges",
   "04:12:58 all99      1610.56 -> 1610.56 h, 171 s | 310.60 to 701.13 h: 1610.56 -> 1610.56 h, free 365.19, program 365.02, 0 of 0 exchanges",
   "04:13:19 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 20 s | 92.85 to 152.85 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges",
   "04:14:04 all90      913.56 -> 913.22 h, 45 s | 105.69 to 215.82 h: 913.56 -> 913.56 h, free 111.35, program 111.29, 0 of 0 exchanges",
   "04:21:31 all99      1610.27 -> 1610.25 h, 446 s | 0.00 to 872.09 h: 1610.27 -> 1610.27 h, free 790.31, program 785.80, 0 of 7 exchanges",
-  "04:22:31 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 59 s | 24.37 to 143.12 h: 672.80 -> 672.80 h, free 27.25, program 27.15, 0 of 7 exchanges"
+  "04:22:31 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 59 s | 24.37 to 143.12 h: 672.80 -> 672.80 h, free 27.25, program 27.15, 0 of 7 exchanges",
+  "04:26:19 all99      1610.25 -> 1610.25 h, 228 s | 106.04 to 460.56 h: 1610.25 -> 1610.25 h, free 353.17, program 351.20, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:20:09 mine60     5.151 -> 5.151 h 17 blocks 2035",
-  "04:21:01 mine70     9.588 -> 9.586 h 17 blocks 4328  9.6",
-  "04:22:24 all99      1610.617 -> 1610.255 h 979 blocks 95 | trim 0.28/24 stretch 0.05/77 later 0.02/100 hoist 0.00/75 forgo 0.00/67 looks 0.00/75 invest 0.00/78 sooner 0.00/76 coins 0.00/0 guards 0.00/40 kitchen 0.00/21 t"
+  "04:26:04 mine90     36.927 -> 36.917 h 38 blocks 1441 dung_Bandit_Base@0.0 36.9",
+  "04:28:37 item_Ancient_Wizard_Hat 65.605 -> 64.536 h 131 blocks 325 | stretch 0.94/34 strive 0.03/18 omit 0.03/8 trim 0.02/0 hoist 0.02/2 tidy 0.01/12 unload 0.01/16 coins 0.00/0 forgo 0.00/8 looks 0.00/1 sooner 0.00/16 r",
+  "04:28:51 all70      267.908 -> 267.900 h 451 blocks 503 | stretch 0.01/230 later 0.00/10 relay 0.00/1 invest 0.00/152 sooner 0.00/76 omit 0.00/24 coins 0.00/8 guards 0.00/1 unload 0.00/55 tidy 0.00/66 looks 0.00/134 hois"
  ]
 }
