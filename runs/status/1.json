@@ -1,22 +1,13 @@
 {
- "time": "2026-12-25T15:40",
+ "time": "2026-12-25T15:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.1,
- "free": 8.7,
- "lp": true,
- "trade": [
-  "  code: 'ENOENT',",
-  "  syscall: 'open',",
-  "  path: '1/10'",
-  "}",
-  "",
-  "Node.js v22.24.0"
- ],
+ "load": 5.7,
+ "free": 8.4,
  "plans": [
-  "15:36:37 item_Elite_Amulet_of_Strength 11.652 -> 11.522 h 51 blocks 127",
-  "15:38:09 item_Ancient_Platebody_T_G 155.854 -> 155.631 h 160 blocks 97 | sooner 0.13/15 hoist 0.03/12 stretch 0.02/20 omit 0.02/14 forgo 0.01/11 tidy 0.01/15 unload 0.00/11 trim 0.00/0 coins 0.00/0 invest 0.00/16 looks 0",
-  "15:39:24 item_Ancient_Platelegs_T_G 160.094 -> 159.433 h 145 blocks 52  160.1 | kitchen 0.34/3 omit 0.19/15 stretch 0.12/20 tidy 0.01/13 unload 0.00/11 hoist 0.00/8 looks 0.00/0 invest 0.00/17 forgo 0.00/10 guards 0.00/0"
+  "15:44:04 item_Guardian_Amulet 361.200 -> 349.318 h 205 blocks 44 item_Astrology_Skillcape@8.8 349.9 | stretch 0.21/19 later 0.19/1 looks 0.17/4 unload 0.04/11 sooner 0.01/15 tidy 0.00/7 forgo 0.00/15 invest 0.00/17 striv",
+  "15:44:19 item_Dragon_Enhancement_Superior 739.602 -> 739.545 h 298 blocks 13 | stretch 0.04/23 kitchen 0.02/3 later 0.00/1 guards 0.00/0 sooner 0.00/15 hoist 0.00/16 omit 0.00/15 unload 0.00/14 looks 0.00/15 forgo 0.00/1",
+  "15:44:50 item_Enchanted_Cape 6.281 -> 6.275 h 77 blocks 151"
  ]
 }
