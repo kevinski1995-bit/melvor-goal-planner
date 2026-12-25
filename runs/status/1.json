@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:20",
+ "time": "2026-12-25T03:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6,
- "free": 4.9,
+ "load": 5.7,
+ "free": 6,
  "lp": true,
  "trade": [
-  "03:05:43 all99      1614.41 -> 1612.87 h, 114 s | 291.98 to 547.05 h: 1614.41 -> 1614.41 h, free 211.32, program 211.17, 0 of 0 exchanges",
   "03:13:07 all90      918.39 -> 918.39 h, 444 s | 0.00 to 574.71 h: 918.39 -> 918.39 h, free 503.25, program 500.11, 0 of 5 exchanges",
   "03:14:32 fire99m_over 779.53 -> 779.53 h, 83 s | 20.98 to 451.39 h: 779.53 -> 779.53 h, free 479.63, program 458.81, 0 of 7 exchanges",
   "03:15:40 all80      549.36 -> 549.36 h, 68 s | 13.75 to 93.95 h: 549.36 -> 549.36 h, free 95.74, program 95.38, 0 of 7 exchanges",
   "03:18:47 all99      1612.62 -> 1612.62 h, 186 s | 21.80 to 466.12 h: 1612.62 -> 1612.62 h, free 425.87, program 421.90, 0 of 7 exchanges",
-  "03:19:12 hp80       105.35 -> 105.35 h, 25 s | 13.18 to 73.18 h: 105.35 -> 105.35 h, free 2.44, program 2.44, 0 of 0 exchanges"
+  "03:19:12 hp80       105.35 -> 105.35 h, 25 s | 13.18 to 73.18 h: 105.35 -> 105.35 h, free 2.44, program 2.44, 0 of 0 exchanges",
+  "03:23:50 all90      918.35 -> 918.35 h, 277 s | 496.46 to 746.82 h: 918.35 -> 918.35 h, free 109.54, program 109.35, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:16:56 item_Anglerfish_Perfect 9.680 -> 9.680 h 21 blocks 965",
   "03:17:26 fletch70   20.643 -> 20.644 h 42 blocks 1614",
-  "03:17:56 fletch80   45.960 -> 45.926 h 49 blocks 1497"
+  "03:17:56 fletch80   45.960 -> 45.926 h 49 blocks 1497",
+  "03:20:32 item_Aorpheats_Signet_Ring 198.053 -> 197.007 h 128 blocks 370 all80@2.0 198.0 | looks 0.52/3 stretch 0.42/17 sooner 0.07/15 tidy 0.00/15 strive 0.00/15 unload 0.00/11 coins 0.00/0 hoist 0.00/6 later 0.00/0 guar"
  ]
 }
