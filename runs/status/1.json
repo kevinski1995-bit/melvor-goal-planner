@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T07:20",
+ "time": "2026-12-25T07:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.9,
+ "load": 5.5,
+ "free": 6.6,
  "lp": true,
  "trade": [
-  "07:09:41 all99      1605.16 -> 1605.16 h, 102 s | 329.05 to 739.89 h: 1605.16 -> 1605.16 h, free 372.84, program 372.22, 0 of 0 exchanges",
   "07:10:01 item_Warlock_Amulet 496.79 -> 496.79 h, 20 s | 127.70 to 433.26 h: 496.79 -> 496.79 h, free 46.88, program 46.88, 0 of 0 exchanges",
   "07:14:24 all99      1605.16 -> 1604.35 h, 262 s | 604.26 to 799.28 h: 1605.16 -> 1605.16 h, free 181.52, program 177.50, 0 of 7 exchanges",
   "07:17:48 all90      910.77 -> 910.77 h, 203 s | 493.39 to 647.56 h: 910.77 -> 910.77 h, free 57.60, program 57.48, 0 of 0 exchanges",
   "07:17:57 range99    221.37 -> 221.37 h, 8 s | 107.40 to 167.40 h: 221.37 -> 221.37 h, free 0.74, program 0.00, 0 of 0 exchanges",
-  "07:19:36 all80      548.64 -> 548.64 h, 98 s | 396.55 to 481.77 h: 548.64 -> 548.64 h, free 52.65, program 52.26, 0 of 7 exchanges"
+  "07:19:36 all80      548.64 -> 548.64 h, 98 s | 396.55 to 481.77 h: 548.64 -> 548.64 h, free 52.65, program 52.26, 0 of 7 exchanges",
+  "07:24:40 all99      1604.34 -> 1604.34 h, 303 s | 657.44 to 913.22 h: 1604.34 -> 1604.34 h, free 249.94, program 249.10, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:16:24 slay99     429.765 -> 420.831 h 194 blocks 27 behind item_Dragon_Enhancement_2 451.1 | stretch 8.06/18 omit 0.44/15 trim 0.28/7 tidy 0.10/15 unload 0.03/11 sooner 0.01/16 guards 0.00/0 coins 0.00/0 later 0.00/0 ",
-  "07:19:00 item_Dragon_Arrowtips 106.682 -> 106.131 h 43 blocks 1721  106.7 | tidy 0.17/23 hoist 0.17/9 invest 0.16/30 strive 0.05/15 guards 0.00/0 forgo 0.00/0 later 0.00/1 relay 0.00/5 trim 0.00/0 unload 0.00/0 sooner 0.",
-  "07:19:30 dung_Chicken_Coop 0.446 -> 0.446 h 21 blocks 4145"
+  "07:24:21 dung_Spider_Forest 2.400 -> 2.397 h 48 blocks 583",
+  "07:24:43 item_Dragon_Battleaxe 113.636 -> 113.151 h 146 blocks 954  113.6 | hoist 0.19/22 stretch 0.17/36 strive 0.05/15 later 0.05/0 tidy 0.02/10 forgo 0.01/4 trim 0.00/0 sooner 0.00/15 invest 0.00/15 kitchen 0.00/0 coi",
+  "07:25:01 item_Dragon_Bones 1.874 -> 1.720 h 21 blocks 1724 | on top of it: own_astro_Qimican_s1_1 108.8 stays, own_astro_Qimican_s1_2 108.8 stays"
  ]
 }
