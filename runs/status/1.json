@@ -1,10 +1,10 @@
 {
- "time": "2026-12-25T12:35",
- "stage": "check",
+ "time": "2026-12-25T12:40",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 6.5,
- "free": 10.8,
+ "jobs": 2,
+ "load": 5.7,
+ "free": 7.2,
  "lp": true,
  "trade": [
   "09:57:16 all80      548.36 -> 548.36 h, 136 s | 154.56 to 221.92 h: 548.36 -> 548.36 h, free 63.42, program 63.67, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "10:17:55 agi90      124.98 -> 124.98 h, 44 s | 0.00 to 60.00 h: 124.98 -> 124.98 h, free 11.06, program 10.30, 0 of 7 exchanges"
  ],
  "plans": [
-  "10:15:01 cook99m_over 702.132 -> 701.905 h 290 blocks 280 | rotate 0.86/0 sooner 0.29/15 trim 0.13/1 shift 0.07/50 looks 0.02/7 strive 0.00/16 forgo 0.00/12 relay 0.00/1 stretch 0.00/19 hoist 0.00/14",
-  "10:15:31 item_Elite_Amulet_of_Accuracy 42.689 -> 41.697 h 95 blocks 116",
-  "10:17:51 fletch99m_over 939.570 -> 936.509 h 190 blocks 5 | shift 0.53/17 spread 0.26/15 forgo 0.13/8 omit 0.06/9 sooner 0.02/15 ladder 0.00/15 hoist 0.00/6 unload 0.00/11 coins 0.00/0 rotate 0.00/0 kitchen 0.00/0 strive"
+  "10:17:51 fletch99m_over 939.570 -> 936.509 h 190 blocks 5 | shift 0.53/17 spread 0.26/15 forgo 0.13/8 omit 0.06/9 sooner 0.02/15 ladder 0.00/15 hoist 0.00/6 unload 0.00/11 coins 0.00/0 rotate 0.00/0 kitchen 0.00/0 strive",
+  "12:38:10 round 0: 594 goals, 30 s each",
+  "12:38:43 item_Elite_Amulet_of_Defence 34.368 -> 34.368 h 117 blocks 61"
  ]
 }
