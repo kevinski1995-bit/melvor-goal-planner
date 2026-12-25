@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T15:36",
- "stage": "check",
+ "time": "2026-12-25T15:41",
+ "stage": "plans",
  "cores": 4,
- "jobs": 1,
- "load": 1.2,
- "free": 14.1,
+ "jobs": 2,
+ "load": 5,
+ "free": 9.8,
  "lp": true,
  "trade": [
-  "10:00:55 smith90    91.86 -> 91.86 h, 17 s | 11.96 to 71.96 h: 91.86 -> 91.86 h, free 73.08, program 73.05, 0 of 0 exchanges",
-  "10:04:49 all80      548.36 -> 548.36 h, 232 s | 151.65 to 411.34 h: 548.36 -> 548.36 h, free 190.15, program 204.27, 0 of 0 exchanges",
-  "10:12:59 all99      1569.84 -> 1569.55 h, 489 s | 0.00 to 1008.17 h: 1569.84 -> 1569.84 h, free 867.04, program 857.66, 0 of 2 exchanges",
-  "10:14:13 thiev90    104.96 -> 104.96 h, 73 s | 1.95 to 61.95 h: 104.96 -> 104.96 h, free 96.29, program 95.65, 0 of 7 exchanges",
-  "10:15:04 all90      905.76 -> 905.74 h, 50 s | 129.43 to 247.70 h: 905.76 -> 905.76 h, free 112.33, program 112.34, 0 of 0 exchanges",
-  "10:20:52 all99      1569.55 -> 1569.26 h, 347 s | 17.28 to 443.77 h: 1569.55 -> 1569.55 h, free 419.89, program 417.35, 0 of 7 exchanges"
+  "  code: 'ENOENT',",
+  "  syscall: 'open',",
+  "  path: '0/10'",
+  "}",
+  "",
+  "Node.js v22.24.0"
  ],
  "plans": [
-  "12:48:03 dung_Miolite_Caves 9.571 -> 9.548 h 53 blocks 283  9.6",
-  "12:50:14 item_Dragon_Shield_T_G 139.193 -> 137.055 h 121 blocks 717 | stretch 0.86/43 tidy 0.44/14 later 0.29/1 hoist 0.22/16 strive 0.19/15 forgo 0.14/8 omit 0.01/6 relay 0.00/3 invest 0.00/15 kitchen 0.00/0 coins 0.00/",
-  "12:50:18 dung_Fire_God_Dungeon 108.155 -> 107.645 h 206 blocks 22 | strive 0.32/16 stretch 0.14/15 unload 0.05/12 sooner 0.01/15 hoist 0.00/13 looks 0.00/15 guards 0.00/1 coins 0.00/0 omit 0.00/15 invest 0.00/18 relay 0."
+  "15:40:27 item_Dragon_Shield_T_S 131.342 -> 130.861 h 210 blocks 212  131.3 | stretch 0.28/40 sooner 0.09/15 strive 0.04/15 tidy 0.03/10 hoist 0.03/16 omit 0.00/7 later 0.00/3 kitchen 0.00/0 unload 0.00/0 trim 0.00/0 guar",
+  "15:40:42 dung_StrongholdOfTheUndead 7.443 -> 7.424 h 40 blocks 377",
+  "15:41:13 dung_StrongholdOfMagic 24.955 -> 24.887 h 72 blocks 84"
  ]
 }
