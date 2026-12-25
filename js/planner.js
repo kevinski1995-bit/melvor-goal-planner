@@ -980,11 +980,11 @@ class Planner extends Core {
   }
   /* The plan of a running game never meets the state that it was made for: some things came sooner, others are missing. This is the same list with all that is missing on loan, right where it is needed (blocks of the kind loan, of no use to a player). A repair of the real list with this one as the plan it comes
      from (pl.from) knows what its blocks count on, and what things cost there. Returns the plan to be repaired, null: that does not work */
-  loan(genes, most = 1500) {
-    const B = this.plan(genes), close = this.close, due = this.due; let k = 0, ok = false; this.close = false; this.lends = true
+  loan(genes, most = 1500, old = null, from = 0) {      // old: a plan that begins with the same blocks, up to block `from`
+    const same = p => { if (old) { p.snap = old.snap.slice(0, from + 1); p.logs = old.logs.slice(0, from); p.n = old.n.slice(0, from); p.uses = old.uses.slice(0, from) } return p }, B = same(this.plan(genes)), close = this.close, due = this.due; let k = old ? from : 0, ok = false; this.close = false; this.lends = true
     try { for (let n = 0; n < most && !(due && Date.now() > due); n++) { try { this.simulate(B, k); ok = true; break } catch (e) {
       if (!(e instanceof Short)) throw e; k = Math.min(e.k, B.genes.length); if (e.kind === 'glove') B.genes.splice(k, 0, { k: 'loan', t: 'item', i: e.what, n: this.glove.get(e.what)[2], own: this.apart(B.genes[k]) }); else if (/^(item|xp|mxp|marks|gp|boost)$/.test(e.kind)) B.genes.splice(k, 0, { k: 'loan', t: e.kind, i: e.what, n: (e.amt || 1) * (e.kind === 'item' || e.kind === 'gp' ? 1.02 : 1) + 1e-6, own: e.kind === 'item' && k < B.genes.length && this.apart(B.genes[k]) }); else if (k < B.genes.length) B.genes.splice(k, 1); else break } } } finally { this.close = close; this.lends = false }
-    if (!ok || !(B.snap.length > B.genes.length)) return null; const p = this.plan(genes); p.from = B; return p
+    if (!ok || !(B.snap.length > B.genes.length)) return null; const p = same(this.plan(genes)); p.from = B; return p
   }
   /* what every block of plan p makes that is left over at its end, in GP: [left over, all that it makes] by block. Only goods that are held back because they have a use somewhere in the game, the others are for sale anyway */
   goods(p) {
