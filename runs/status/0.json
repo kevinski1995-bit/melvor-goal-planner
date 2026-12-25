@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T08:16",
+ "time": "2026-12-25T08:21",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.5,
- "free": 5.8,
+ "load": 4.8,
+ "free": 7.4,
  "lp": true,
  "trade": [
-  "08:00:21 all90      910.77 -> 910.77 h, 171 s | 381.55 to 522.58 h: 910.77 -> 910.77 h, free 130.62, program 132.59, 0 of 0 exchanges",
-  "08:00:40 smith90    91.86 -> 91.86 h, 18 s | 0.00 to 60.00 h: 91.86 -> 91.86 h, free 65.24, program 65.09, 0 of 0 exchanges",
   "08:02:18 all80      548.63 -> 548.63 h, 97 s | 12.14 to 154.11 h: 548.63 -> 548.63 h, free 139.37, program 138.42, 0 of 7 exchanges",
   "08:08:03 all99      1603.32 -> 1603.32 h, 344 s | 485.59 to 890.18 h: 1603.32 -> 1603.32 h, free 360.58, program 356.84, 0 of 7 exchanges",
   "08:08:41 thiev90    104.96 -> 104.96 h, 37 s | 2.97 to 62.97 h: 104.96 -> 104.96 h, free 96.29, program 95.88, 0 of 7 exchanges",
-  "08:14:33 all99      1582.66 -> 1582.54 h, 183 s | 224.59 to 599.79 h: 1582.54 -> 1582.54 h, free 353.38, program 353.06, 0 of 0 exchanges"
+  "08:14:33 all99      1582.66 -> 1582.54 h, 183 s | 224.59 to 599.79 h: 1582.54 -> 1582.54 h, free 353.38, program 353.06, 0 of 0 exchanges",
+  "08:20:54 all90      910.42 -> 910.42 h, 380 s | 91.72 to 620.06 h: 910.42 -> 910.42 h, free 402.33, program 401.80, 0 of 0 exchanges",
+  "08:20:56 agi90      124.98 -> 124.98 h, 1 s | 29.72 to 89.72 h: 124.98 -> 124.98 h, free 0.00, program 0.00, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:14:18 thiev30    3.118 -> 3.118 h 15 blocks 1160",
-  "08:14:22 item_Crown_of_Rhaelyx 458.393 -> 448.957 h 552 blocks 19 | omit 5.07/15 later 2.64/17 tidy 0.36/12 unload 0.31/11 hoist 0.24/16 forgo 0.22/15 relay 0.19/1 stretch 0.16/19 kitchen 0.05/10 invest 0.00/18 guards 0.",
-  "08:15:10 thiev40    4.863 -> 4.863 h 23 blocks 999  4.9"
+  "08:17:33 item_Defence_Skillcape 219.136 -> 211.811 h 165 blocks 27 | strive 3.64/15 coins 2.04/7 tidy 0.69/11 relay 0.36/7 unload 0.25/11 stretch 0.14/17 kitchen 0.07/1 looks 0.04/3 omit 0.01/15 hoist 0.00/13 guards 0.00",
+  "08:18:04 thiev60    16.674 -> 16.589 h 59 blocks 706",
+  "08:18:56 thiev70    28.802 -> 28.789 h 80 blocks 1127  28.8"
  ]
 }
