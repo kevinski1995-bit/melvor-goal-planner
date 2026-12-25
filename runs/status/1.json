@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T07:30",
+ "time": "2026-12-25T07:35",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 5.2,
+ "load": 5.3,
+ "free": 6.3,
  "lp": true,
  "trade": [
-  "07:17:48 all90      910.77 -> 910.77 h, 203 s | 493.39 to 647.56 h: 910.77 -> 910.77 h, free 57.60, program 57.48, 0 of 0 exchanges",
-  "07:17:57 range99    221.37 -> 221.37 h, 8 s | 107.40 to 167.40 h: 221.37 -> 221.37 h, free 0.74, program 0.00, 0 of 0 exchanges",
-  "07:19:36 all80      548.64 -> 548.64 h, 98 s | 396.55 to 481.77 h: 548.64 -> 548.64 h, free 52.65, program 52.26, 0 of 7 exchanges",
-  "07:24:40 all99      1604.34 -> 1604.34 h, 303 s | 657.44 to 913.22 h: 1604.34 -> 1604.34 h, free 249.94, program 249.10, 0 of 7 exchanges",
-  "07:25:39 smith99m_over 750.91 -> 750.84 h, 59 s | 362.97 to 494.87 h: 750.84 -> 750.84 h, free 129.86, program 123.96, 0 of 7 exchanges",
-  "07:28:31 all90      910.77 -> 910.77 h, 171 s | 418.71 to 584.98 h: 910.77 -> 910.77 h, free 127.37, program 128.21, 0 of 0 exchanges"
+  "07:28:31 all90      910.77 -> 910.77 h, 171 s | 418.71 to 584.98 h: 910.77 -> 910.77 h, free 127.37, program 128.21, 0 of 0 exchanges",
+  "07:30:15 all99      1604.33 -> 1603.76 h, 103 s | 168.36 to 508.42 h: 1604.33 -> 1604.33 h, free 303.53, program 302.85, 0 of 0 exchanges",
+  "07:30:42 thiev99m_over 499.06 -> 499.06 h, 26 s | 407.53 to 483.09 h: 499.06 -> 499.06 h, free 78.67, program 78.34, 0 of 7 exchanges",
+  "07:32:26 all99      1603.76 -> 1603.76 h, 103 s | 325.85 to 693.16 h: 1603.76 -> 1603.76 h, free 364.05, program 363.84, 0 of 0 exchanges",
+  "07:34:22 all90      910.77 -> 910.77 h, 115 s | 107.20 to 376.85 h: 910.77 -> 910.77 h, free 225.68, program 226.11, 0 of 0 exchanges",
+  "07:34:48 astro99m_over 501.96 -> 501.96 h, 25 s | 22.91 to 183.53 h: 501.96 -> 501.96 h, free 197.01, program 194.53, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:28:22 item_Dragon_Boots 121.914 -> 120.277 h 144 blocks 797 | strive 1.08/15 stretch 0.34/41 omit 0.17/9 tidy 0.04/10 sooner 0.01/16 trim 0.00/0 hoist 0.00/8 coins 0.00/0 later 0.00/2 guards 0.00/0 invest 0.00/31 forg",
-  "07:28:37 dung_Volcanic_Cave 17.878 -> 17.795 h 80 blocks 615  17.9",
-  "07:29:08 dung_Bandit_Base 2.746 -> 2.685 h 47 blocks 1098"
+  "07:29:08 dung_Bandit_Base 2.746 -> 2.685 h 47 blocks 1098",
+  "07:33:51 item_Dragon_Boots_T_G 189.120 -> 137.598 h 159 blocks 488 behind item_Dragon_Platelegs_T_G 146.5 | strive 3.90/32 trim 1.83/0 stretch 1.71/29 tidy 1.37/10 relay 0.05/8 later 0.03/3 omit 0.03/5 hoist 0.02/13 forg",
+  "07:34:44 dung_Hall_of_Wizards 4.415 -> 4.412 h 63 blocks 1229  4.4"
  ]
 }
