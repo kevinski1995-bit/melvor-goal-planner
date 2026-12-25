@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T05:47",
+ "time": "2026-12-25T05:52",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.9,
+ "load": 5.4,
+ "free": 7.3,
  "lp": true,
  "trade": [
-  "05:34:07 all90      912.74 -> 912.74 h, 242 s | 416.70 to 666.06 h: 912.74 -> 912.74 h, free 135.60, program 134.65, 0 of 7 exchanges",
-  "05:35:47 all99      1608.21 -> 1608.21 h, 99 s | 310.38 to 711.72 h: 1608.21 -> 1608.21 h, free 364.41, program 364.25, 0 of 0 exchanges",
   "05:36:12 range90    122.61 -> 122.61 h, 25 s | 25.39 to 85.39 h: 122.61 -> 122.61 h, free 4.95, program 4.95, 0 of 0 exchanges",
   "05:42:11 all99      1608.21 -> 1608.16 h, 358 s | exchange of 2.1 h: program 593.92 -> 593.21 h; plan 1618.19 h, 9.98 h; 9 s FAIL 1 TypeError: U[k] is not iterable",
   "05:44:47 all90      912.73 -> 912.73 h, 155 s | 0.00 to 238.28 h: 912.73 -> 912.73 h, free 216.92, program 215.43, 0 of 7 exchanges",
-  "05:44:53 astro99m   507.61 -> 507.61 h, 6 s | 131.34 to 204.99 h: 507.61 -> 507.61 h, free 103.43, program 103.43, 0 of 0 exchanges"
+  "05:44:53 astro99m   507.61 -> 507.61 h, 6 s | 131.34 to 204.99 h: 507.61 -> 507.61 h, free 103.43, program 103.43, 0 of 0 exchanges",
+  "05:49:10 all80      548.85 -> 548.85 h, 257 s | 202.71 to 481.32 h: 548.85 -> 548.85 h, free 162.26, program 162.80, 0 of 0 exchanges",
+  "05:52:37 all99      1608.15 -> 1608.15 h, 206 s | 0.00 to 407.33 h: 1608.15 -> 1608.15 h, free 389.65, program 388.04, 0 of 7 exchanges"
  ],
  "plans": [
-  "02:52:46 round 0: 17 goals, 300 s each",
-  "02:53:21 all99      1613.107 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:921:91)",
-  "03:32:45 round 0: 17 goals, 300 s each"
+  "05:48:03 all70      267.914 -> 267.792 h 445 blocks 9358 | stretch 0.08/2655 unload 0.02/866 trim 0.01/129 later 0.01/236 tidy 0.00/955 sooner 0.00/753 kitchen 0.00/48 hoist 0.00/180 relay 0.00/4 guards 0.00/12 looks 0.0",
+  "05:48:10 all99      1610.758 -> 1608.147 h 961 blocks 3515 | stretch 1.23/1957 trim 0.60/208 tidy 0.39/983 sooner 0.30/1362 forgo 0.04/493 invest 0.03/552 later 0.01/361 hoist 0.00/604 looks 0.00/529 omit 0.00/203 coins ",
+  "05:49:16 all99m     6325.435 -> 6320.619 h 2630 blocks 583 | later 4.87/1369 stretch 1.73/967 unload 1.15/624 trim 0.71/527 ladder 0.59/612 tidy 0.37/529 looks 0.14/383 rungs 0.02/383 rotate 0.01/463 sooner 0.01/152 kitc"
  ]
 }
