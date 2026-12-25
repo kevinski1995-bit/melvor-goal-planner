@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T07:00",
+ "time": "2026-12-25T07:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 7.8,
+ "load": 4.7,
+ "free": 7.3,
  "lp": true,
  "trade": [
-  "06:44:33 all90      912.34 -> 912.34 h, 399 s | 293.87 to 671.69 h: 912.34 -> 912.34 h, free 244.43, program 244.02, 0 of 0 exchanges",
-  "06:49:54 all99      1606.83 -> 1606.17 h, 320 s | 358.56 to 769.79 h: 1606.81 -> 1606.81 h, free 376.04, program 374.19, 0 of 7 exchanges",
-  "06:53:35 item_Burning_Madness_Gloves 1612.78 -> 1612.51 h, 221 s | 262.98 to 776.63 h: 1612.78 -> 1612.51 h, free 130.16, program 129.69, 2 of 12 exchanges",
   "06:55:46 all99      1606.17 -> 1606.13 h, 130 s | 182.51 to 581.59 h: 1606.13 -> 1606.13 h, free 361.65, program 361.41, 0 of 0 exchanges",
   "06:58:26 all90      910.77 -> 910.77 h, 158 s | 246.85 to 520.06 h: 910.77 -> 910.77 h, free 237.52, program 237.07, 0 of 0 exchanges",
-  "07:00:01 item_Gods_Enhancement_Superior 1108.16 -> 1107.94 h, 95 s | 463.65 to 760.37 h: 1107.94 -> 1107.94 h, free 86.06, program 86.07, 0 of 0 exchanges"
+  "07:00:01 item_Gods_Enhancement_Superior 1108.16 -> 1107.94 h, 95 s | 463.65 to 760.37 h: 1107.94 -> 1107.94 h, free 86.06, program 86.07, 0 of 0 exchanges",
+  "07:01:20 all80      548.64 -> 548.64 h, 78 s | 118.48 to 256.98 h: 548.64 -> 548.64 h, free 120.82, program 120.60, 0 of 0 exchanges",
+  "07:03:00 all99      1606.13 -> 1606.13 h, 99 s | 433.72 to 635.50 h: 1606.13 -> 1606.13 h, free 177.95, program 177.75, 0 of 0 exchanges",
+  "07:05:00 item_Shield_Of_Ranged_Power 1314.88 -> 1314.86 h, 120 s | 405.83 to 663.82 h: 1314.86 -> 1314.86 h, free 5.05, program 5.05, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:56:12 all70      267.792 -> 267.775 h 454 blocks 506 | stretch 0.02/163 unload 0.00/109 trim 0.00/21 hoist 0.00/35 tidy 0.00/59 guards 0.00/3 sooner 0.00/122 relay 0.00/2 later 0.00/4 forgo 0.00/97 coins 0.00/16 kitch",
-  "06:56:42 item_Death_Rune 1.373 -> 1.350 h 20 blocks 2268",
-  "06:59:18 pray70     58.482 -> 57.841 h 157 blocks 324 near 63.7 | strive 0.17/15 omit 0.14/10 stretch 0.11/17 tidy 0.10/15 sooner 0.06/15 unload 0.04/11 looks 0.01/13 forgo 0.00/8 trim 0.00/0 guards 0.00/0 invest 0.00/21"
+  "07:00:37 all99m     6309.485 -> 6307.728 h 2633 blocks 0 | rungs 4.03/75 coins 2.58/76 shift 1.76/78 ladder 0.00/79 hoist 0.00/77 looks 0.00/86 guards 0.00/76 kitchen 0.00/77 rotate 0.00/81 later 0.00/75 omit 0.00/30",
+  "07:01:36 slay80     116.210 -> 116.072 h 157 blocks 35 | sooner 0.10/25 trim 0.02/1 stretch 0.01/23 hoist 0.00/3 looks 0.00/0 tidy 0.00/11 coins 0.00/9 later 0.00/0 kitchen 0.00/0 unload 0.00/11 omit 0.00/10 relay 0.00/5",
+  "07:03:23 item_Defence_Skillcape 220.053 -> 219.136 h 160 blocks 153  220.1 | coins 0.67/3 sooner 0.16/15 unload 0.06/11 stretch 0.02/29 tidy 0.00/11 forgo 0.00/7 invest 0.00/16 guards 0.00/0 omit 0.00/15 hoist 0.00/9 tri"
  ]
 }
