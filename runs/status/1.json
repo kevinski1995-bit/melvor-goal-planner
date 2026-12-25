@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T05:20",
+ "time": "2026-12-25T05:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 5.3,
+ "load": 5.3,
+ "free": 6,
  "lp": true,
  "trade": [
-  "05:02:43 all90      913.20 -> 913.07 h, 317 s | 0.00 to 447.41 h: 913.20 -> 913.20 h, free 390.84, program 389.10, 0 of 7 exchanges",
-  "05:03:07 cook99     182.42 -> 182.42 h, 23 s | 85.93 to 145.93 h: 182.42 -> 182.42 h, free 74.65, program 74.62, 0 of 0 exchanges",
-  "05:06:48 all80      549.03 -> 549.03 h, 221 s | 0.00 to 309.35 h: 549.03 -> 549.03 h, free 280.33, program 278.02, 0 of 7 exchanges",
   "05:09:51 all99      1609.22 -> 1609.22 h, 182 s | 55.58 to 317.01 h: 1609.22 -> 1609.22 h, free 235.12, program 233.24, 0 of 7 exchanges",
   "05:12:54 dung_Impending_Darkness 1314.86 -> 1314.86 h, 182 s | 955.25 to 1218.14 h: 1314.86 -> 1314.86 h, free 25.89, program 27.26, 0 of 0 exchanges",
-  "05:19:25 all90      913.03 -> 913.03 h, 390 s | 81.56 to 533.36 h: 913.03 -> 913.03 h, free 385.54, program 383.60, 0 of 7 exchanges"
+  "05:19:25 all90      913.03 -> 913.03 h, 390 s | 81.56 to 533.36 h: 913.03 -> 913.03 h, free 385.54, program 383.60, 0 of 7 exchanges",
+  "05:22:48 all99      1608.48 -> 1608.39 h, 202 s | 14.08 to 774.44 h: 1608.48 -> 1608.48 h, free 683.44, program 681.77, 0 of 0 exchanges",
+  "05:23:02 fletch90   94.93 -> 94.93 h, 14 s | 18.16 to 78.16 h: 94.93 -> 94.93 h, free 63.72, program 63.68, 0 of 0 exchanges",
+  "05:24:36 all99      1608.39 -> 1608.39 h, 93 s | 197.56 to 517.55 h: 1608.39 -> 1608.39 h, free 306.71, program 306.13, 0 of 0 exchanges"
  ],
  "plans": [
-  "05:11:43 magic40    3.802 -> 3.801 h 42 blocks 1215",
-  "05:19:15 all99m_over 5932.210 -> 5931.246 h 3045 blocks 10 | trim 8.79/78 omit 0.53/75 rotate 0.37/75 sooner 0.20/76 stretch 0.00/81 looks 0.00/83 hoist 0.00/76 shift 0.00/80 later 0.00/76 unload 0.00/56 forgo 0.00/53",
-  "05:19:45 magic50    9.813 -> 9.794 h 32 blocks 629"
+  "05:21:38 magic70    37.464 -> 37.470 h 24 blocks 1946  37.5",
+  "05:22:10 item_Blue_Wizard_Robes 8.443 -> 8.409 h 55 blocks 619",
+  "05:24:43 magic80    83.282 -> 83.278 h 42 blocks 1959 | sooner 0.00/42 kitchen 0.00/0 tidy 0.00/2 guards 0.00/0 anneal 0.00/15 coins 0.00/0 later 0.00/0 strive 0.00/16 omit 0.00/4 hoist 0.00/5 trim 0.00/0 invest 0.00/45 "
  ]
 }
