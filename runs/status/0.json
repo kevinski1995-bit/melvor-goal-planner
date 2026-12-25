@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:48",
+ "time": "2026-12-25T04:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.7,
- "free": 4,
+ "load": 4.8,
+ "free": 7.1,
  "lp": true,
  "trade": [
-  "04:35:29 all99      1610.24 -> 1610.04 h, 119 s | 519.40 to 753.88 h: 1610.24 -> 1610.24 h, free 231.75, program 231.57, 0 of 0 exchanges",
-  "04:36:03 item_Tormented_Ring 209.29 -> 209.29 h, 34 s | 84.26 to 144.26 h: 209.29 -> 209.29 h, free 26.20, program 25.98, 0 of 7 exchanges",
-  "04:39:52 all90      913.22 -> 913.22 h, 228 s | 246.46 to 431.25 h: 913.22 -> 913.22 h, free 158.62, program 157.72, 0 of 7 exchanges",
   "04:41:39 all99      1610.02 -> 1610.02 h, 106 s | 212.84 to 663.71 h: 1610.02 -> 1610.02 h, free 403.69, program 403.41, 0 of 0 exchanges",
   "04:41:45 pray90     154.06 -> 154.03 h, 5 s | 99.32 to 154.03 h: 154.03 -> 154.03 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "04:46:15 all99      1610.02 -> 1609.69 h, 270 s | 496.55 to 803.38 h: 1610.02 -> 1610.02 h, free 280.71, program 277.76, 0 of 7 exchanges"
+  "04:46:15 all99      1610.02 -> 1609.69 h, 270 s | 496.55 to 803.38 h: 1610.02 -> 1610.02 h, free 280.71, program 277.76, 0 of 7 exchanges",
+  "04:50:17 all90      913.22 -> 913.22 h, 241 s | 144.87 to 600.57 h: 913.22 -> 913.22 h, free 378.43, program 377.71, 0 of 0 exchanges",
+  "04:50:29 smith90    93.31 -> 92.14 h, 12 s | 0.00 to 60.00 h: 93.31 -> 93.31 h, free 62.48, program 62.48, 0 of 0 exchanges",
+  "04:53:51 all80      549.03 -> 549.03 h, 201 s | 27.09 to 375.00 h: 549.03 -> 549.03 h, free 267.22, program 281.60, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:45:52 smith70    20.879 -> 20.879 h 34 blocks 1387",
-  "04:46:23 smith80    52.857 -> 52.830 h 88 blocks 1677",
-  "04:47:20 all99      1610.239 -> 1609.694 h 969 blocks 152 | stretch 0.20/78 coins 0.17/55 forgo 0.15/74 unload 0.01/54 trim 0.00/8 looks 0.00/75 relay 0.00/6 later 0.00/76 omit 0.00/38 tidy 0.00/75 guards 0.00/23 invest "
+  "04:52:38 cook30     2.351 -> 2.351 h 15 blocks 5176",
+  "04:52:59 item_Bandit_Chest 3.590 -> 3.448 h 30 blocks 2220  3.5 | on top of it: own_astro_Qimican_s1_1 108.8 stays, own_astro_Qimican_s1_2 108.8 stays",
+  "04:53:29 cook20     1.275 -> 1.275 h 8 blocks 5280"
  ]
 }
