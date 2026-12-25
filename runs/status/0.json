@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T09:41",
+ "time": "2026-12-25T09:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 4.1,
+ "load": 5.5,
+ "free": 3.7,
  "lp": true,
  "trade": [
-  "09:22:55 all99      1572.87 -> 1572.27 h, 491 s | 145.64 to 833.24 h: 1572.87 -> 1572.87 h, free 633.73, program 630.57, 0 of 5 exchanges",
-  "09:23:54 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 58 s | 307.89 to 505.85 h: 672.80 -> 672.80 h, free 74.68, program 74.68, 0 of 0 exchanges",
-  "09:29:45 all99      1572.27 -> 1570.33 h, 350 s | 109.44 to 438.97 h: 1572.27 -> 1572.27 h, free 337.65, program 333.06, 0 of 7 exchanges",
   "09:34:16 all90      907.92 -> 907.92 h, 270 s | 306.84 to 521.66 h: 907.92 -> 907.92 h, free 198.44, program 198.06, 0 of 0 exchanges",
   "09:36:22 item_Ring_Of_Power 1300.33 -> 1300.33 h, 126 s | 56.32 to 304.85 h: 1300.33 -> 1300.33 h, free 49.33, program 47.20, 0 of 7 exchanges",
-  "09:39:09 all80      548.36 -> 548.36 h, 166 s | 66.02 to 212.43 h: 548.36 -> 548.36 h, free 103.70, program 102.97, 0 of 7 exchanges"
+  "09:39:09 all80      548.36 -> 548.36 h, 166 s | 66.02 to 212.43 h: 548.36 -> 548.36 h, free 103.70, program 102.97, 0 of 7 exchanges",
+  "09:41:28 all99      1570.16 -> 1570.16 h, 138 s | 203.47 to 679.37 h: 1570.16 -> 1570.16 h, free 470.16, program 470.10, 0 of 0 exchanges",
+  "09:42:06 item_Tormented_Ring 209.29 -> 209.29 h, 38 s | 103.08 to 163.08 h: 209.29 -> 209.29 h, free 26.20, program 26.09, 0 of 7 exchanges",
+  "09:45:08 all90      907.92 -> 907.92 h, 181 s | 0.00 to 266.30 h: 907.92 -> 907.92 h, free 237.88, program 235.99, 0 of 7 exchanges"
  ],
  "plans": [
-  "09:35:14 all50      68.820 -> 68.799 h 268 blocks 524 | forgo 0.02/76 strive 0.00/151 stretch 0.00/77 tidy 0.00/66 hoist 0.00/2 relay 0.00/1 coins 0.00/7 guards 0.00/2 looks 0.00/24 unload 0.00/55 sooner 0.00/237 omit 0.",
-  "09:37:50 slay70     60.337 -> 60.329 h 102 blocks 86  60.3 | tidy 0.00/12 later 0.00/0 relay 0.00/3 omit 0.00/8 strive 0.00/15 invest 0.00/18 sooner 0.00/15 stretch 0.00/16 trim 0.00/0 unload 0.00/18 kitchen 0.00/0 coins",
-  "09:40:29 slay80     116.072 -> 116.014 h 157 blocks 88 | strive 0.03/16 trim 0.01/2 hoist 0.01/15 stretch 0.00/22 invest 0.00/18 unload 0.00/11 tidy 0.00/13 kitchen 0.00/1 later 0.00/0 looks 0.00/0 sooner 0.00/15 relay 0"
+  "09:42:44 all99      1572.874 -> 1570.161 h 1140 blocks 0 chain 2328.4 -> 2328.4 | later 2.68/379 trim 0.03/14 guards 0.00/47 omit 0.00/59 invest 0.00/83 forgo 0.00/76 unload 0.00/69 tidy 0.00/92",
+  "09:44:57 pray80     95.685 -> 95.637 h 131 blocks 70 | trim 0.03/2 forgo 0.01/8 tidy 0.00/15 stretch 0.00/21 invest 0.00/15 sooner 0.00/15 kitchen 0.00/1 looks 0.00/12 unload 0.00/11 coins 0.00/0 strive 0.00/15 later 0.0",
+  "09:45:47 all40      46.801 -> 46.766 h 201 blocks 665"
  ]
 }
