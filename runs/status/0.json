@@ -1,13 +1,13 @@
 {
- "time": "2026-12-25T19:51",
+ "time": "2026-12-25T19:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.3,
- "free": 5.2,
+ "load": 4.8,
+ "free": 5.5,
  "plans": [
-  "19:50:21 all99      1508.757 -> 1508.717 h 1072 blocks 68 | trim 0.02/53 tidy 0.01/75 stretch 0.01/223 hoist 0.00/78 unload 0.00/116 omit 0.00/76 looks 0.00/80 sooner 0.00/75 guards 0.00/41",
-  "19:50:40 def10      0.288 -> 0.288 h 9 blocks 3420 near 0.3",
-  "19:51:32 def20      0.981 -> 0.980 h 12 blocks 2020  1.0"
+  "19:55:00 item_Red_Wizard_Hat 19.972 -> 19.808 h 95 blocks 133 item_Red_Wizard_Boots 19.8",
+  "19:55:33 str90      99.566 -> 99.556 h 147 blocks 82 | sooner 0.01/15 strive 0.00/15 kitchen 0.00/1 guards 0.00/0 later 0.00/0 unload 0.00/11 trim 0.00/0 stretch 0.00/19 omit 0.00/15 forgo 0.00/15 relay 0.00/3 tidy 0.00/",
+  "19:56:22 def60      18.189 -> 18.179 h 62 blocks 460 near 19.4"
  ]
 }
