@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T08:00",
+ "time": "2026-12-25T08:05",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 6.8,
+ "load": 5.2,
+ "free": 4.5,
  "lp": true,
  "trade": [
-  "07:41:26 def90      126.27 -> 126.27 h, 22 s | 0.00 to 60.00 h: 126.27 -> 126.27 h, free 13.07, program 13.04, 0 of 0 exchanges",
-  "07:43:52 all90      910.77 -> 910.77 h, 145 s | 0.00 to 235.86 h: 910.77 -> 910.77 h, free 220.32, program 218.25, 0 of 7 exchanges",
   "07:51:41 all99      1603.33 -> 1603.33 h, 468 s | 56.84 to 1018.25 h: 1603.33 -> 1603.33 h, free 841.08, program 836.07, 0 of 3 exchanges",
   "07:52:09 fire99m    817.26 -> 817.26 h, 27 s | 394.18 to 634.00 h: 817.26 -> 817.26 h, free 243.36, program 243.35, 0 of 0 exchanges",
   "07:57:15 all99      1603.33 -> 1603.32 h, 305 s | 600.02 to 926.92 h: 1603.33 -> 1603.33 h, free 287.47, program 276.59, 0 of 7 exchanges",
-  "07:59:56 all90      910.42 -> 910.38 h, 160 s | 0.00 to 236.66 h: 910.42 -> 910.42 h, free 220.56, program 219.55, 0 of 7 exchanges"
+  "07:59:56 all90      910.42 -> 910.38 h, 160 s | 0.00 to 236.66 h: 910.42 -> 910.42 h, free 220.56, program 219.55, 0 of 7 exchanges",
+  "08:01:08 herb99m_over 1095.02 -> 1095.02 h, 71 s | 267.20 to 730.85 h: 1095.02 -> 1095.02 h, free 823.67, program 763.34, 0 of 7 exchanges",
+  "08:02:30 all80      548.63 -> 548.63 h, 81 s | 122.14 to 240.06 h: 548.63 -> 548.63 h, free 111.71, program 111.47, 0 of 0 exchanges"
  ],
  "plans": [
-  "07:51:48 dung_Miolite_Caves 9.608 -> 9.571 h 51 blocks 401",
-  "07:52:45 dung_Fire_God_Dungeon 108.645 -> 108.155 h 204 blocks 556 | tidy 0.23/16 stretch 0.11/16 forgo 0.11/16 trim 0.03/3 kitchen 0.01/3 omit 0.00/15 looks 0.00/17 sooner 0.00/15 strive 0.00/16 relay 0.00/14 coins 0.00",
-  "07:59:35 all90      910.770 -> 910.379 h 879 blocks 165 | stretch 0.20/160 sooner 0.15/225 trim 0.03/53 later 0.00/120 unload 0.00/56 relay 0.00/1 guards 0.00/14 invest 0.00/76 omit 0.00/49 hoist 0.00/56"
+  "07:59:35 all90      910.770 -> 910.379 h 879 blocks 165 | stretch 0.20/160 sooner 0.15/225 trim 0.03/53 later 0.00/120 unload 0.00/56 relay 0.00/1 guards 0.00/14 invest 0.00/76 omit 0.00/49 hoist 0.00/56",
+  "08:02:11 item_Dragon_Gloves 116.905 -> 111.267 h 122 blocks 1295 | stretch 3.02/54 trim 1.90/1 looks 0.25/1 strive 0.21/15 tidy 0.12/17 invest 0.07/15 forgo 0.06/7 sooner 0.01/16 omit 0.00/3 later 0.00/0 unload 0.00/0 co",
+  "08:04:29 dung_Infernal_Stronghold 102.297 -> 101.368 h 178 blocks 6 | strive 0.34/15 relay 0.18/4 hoist 0.10/15 forgo 0.09/10 unload 0.09/11 omit 0.07/15 coins 0.02/6 sooner 0.01/15 tidy 0.01/8 kitchen 0.00/1 invest 0.00"
  ]
 }
