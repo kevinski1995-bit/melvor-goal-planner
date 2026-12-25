@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:03",
+ "time": "2026-12-25T03:08",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 5.1,
+ "load": 4.8,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "02:52:44 all99      1615.05 -> 1615.05 h, 215 s | 625.18 to 853.30 h: 1615.05 -> 1615.05 h, free 213.24, program 212.93, 0 of 0 exchanges",
   "02:56:31 all90      918.42 -> 918.42 h, 225 s | 0.00 to 163.54 h: 918.42 -> 918.42 h, free 212.66, program 211.70, 0 of 7 exchanges",
   "02:57:25 agi90      125.07 -> 125.07 h, 53 s | 0.00 to 60.00 h: 125.07 -> 125.07 h, free 11.15, program 10.20, 0 of 7 exchanges",
   "03:00:03 all80      551.41 -> 551.41 h, 157 s | 32.43 to 192.23 h: 551.41 -> 551.41 h, free 150.91, program 149.53, 0 of 7 exchanges",
   "03:02:12 all99      1614.95 -> 1614.93 h, 128 s | 330.61 to 620.98 h: 1614.95 -> 1614.95 h, free 262.33, program 262.11, 0 of 0 exchanges",
-  "03:02:33 cook99     182.42 -> 182.42 h, 21 s | 118.30 to 178.30 h: 182.42 -> 182.42 h, free 60.97, program 60.97, 0 of 0 exchanges"
+  "03:02:33 cook99     182.42 -> 182.42 h, 21 s | 118.30 to 178.30 h: 182.42 -> 182.42 h, free 60.97, program 60.97, 0 of 0 exchanges",
+  "03:06:47 all90      918.40 -> 918.39 h, 253 s | 417.70 to 563.84 h: 918.40 -> 918.40 h, free 111.65, program 113.01, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:55:16 str30      1.825 -> 1.824 h 17 blocks 932",
-  "02:56:09 str40      3.831 -> 3.825 h 24 blocks 1336 fish40@0.2 3.8",
-  "02:56:39 item_Amulet_of_Magic 4.428 -> 4.417 h 27 blocks 686"
+  "03:07:51 all99      1615.051 -> 1612.870 h 975 blocks 95 | trim 2.06/19 forgo 0.10/75 stretch 0.02/82 tidy 0.00/75 kitchen 0.00/16 invest 0.00/84 later 0.00/77 coins 0.00/44 relay 0.00/4 guards 0.00/14 looks 0.00/75 soon",
+  "03:08:25 item_Amulet_of_Torture 27.236 -> 27.236 h 109 blocks 96",
+  "03:08:41 str70      26.709 -> 26.708 h 76 blocks 390  26.7"
  ]
 }
