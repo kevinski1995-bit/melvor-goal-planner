@@ -1,10 +1,10 @@
 {
- "time": "2026-12-25T01:18",
- "stage": "check",
+ "time": "2026-12-25T01:23",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 9.5,
- "free": 13.6,
+ "jobs": 2,
+ "load": 6.7,
+ "free": 7.6,
  "lp": true,
  "trade": [
   "13:56:26 all99      1617.87 -> 1617.87 h, 454 s | 235.34 to 914.10 h: 1617.87 -> 1617.87 h, free 630.35, program 628.00, 0 of 6 exchanges",
@@ -15,8 +15,8 @@
   "18:55:51 all99      1617.71 -> 1617.71 h, 151 s | 323.36 to 670.80 h: 1617.71 -> 1617.71 h, free 310.70, program 310.46, 0 of 0 exchanges"
  ],
  "plans": [
-  "18:57:34 item_Slayer_Upgrade_Kit_Master 1043.350 -> 1033.900 h 513 blocks 28 item_Slayer_Leather_Body_Master 1035.3 | trim 0.95/15 later 0.26/16 stretch 0.16/17 sooner 0.03/15 invest 0.00/18 hoist 0.00/20 forgo 0.00/15 o",
-  "18:57:38 item_Ring_Of_Power 1457.730 -> 1450.511 h 617 blocks 24 | trim 6.42/22 guards 0.53/14 tidy 0.20/28 later 0.07/15 invest 0.00/16 relay 0.00/16 sooner 0.00/15 coins 0.00/16",
-  "18:58:11 item_Adamant_Platebody_T_G 10.184 -> 10.165 h 100 blocks 462"
+  "18:58:11 item_Adamant_Platebody_T_G 10.184 -> 10.165 h 100 blocks 462",
+  "01:21:59 round 0: 594 goals, 30 s each",
+  "01:22:32 item_Adamant_Platebody_T_S 7.434 -> 7.434 h 66 blocks 287"
  ]
 }
