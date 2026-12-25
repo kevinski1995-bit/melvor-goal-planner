@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T02:40",
+ "time": "2026-12-25T02:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.7,
- "free": 5.8,
+ "load": 5.6,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "02:25:06 fire99m_over 779.53 -> 779.53 h, 70 s | 235.13 to 595.32 h: 779.53 -> 779.53 h, free 370.88, program 370.75, 0 of 0 exchanges",
-  "02:26:34 all80      550.41 -> 550.41 h, 87 s | 0.00 to 161.75 h: 550.41 -> 550.41 h, free 158.90, program 157.29, 0 of 7 exchanges",
   "02:33:53 all99      1615.45 -> 1615.25 h, 438 s | 223.62 to 1273.43 h: 1615.45 -> 1615.45 h, free 811.19, program 766.54, 0 of 7 exchanges",
   "02:34:15 hp80       105.35 -> 105.35 h, 21 s | 0.00 to 60.00 h: 105.35 -> 105.35 h, free 9.43, program 350.41, 0 of 0 exchanges",
   "02:37:55 all90      918.44 -> 918.44 h, 219 s | 235.83 to 372.89 h: 918.44 -> 918.44 h, free 110.24, program 109.32, 0 of 7 exchanges",
-  "02:38:45 all99      1614.55 -> 1614.55 h, 49 s | 73.17 to 271.56 h: 1614.55 -> 1614.55 h, free 221.10, program 220.96, 0 of 0 exchanges"
+  "02:38:45 all99      1614.55 -> 1614.55 h, 49 s | 73.17 to 271.56 h: 1614.55 -> 1614.55 h, free 221.10, program 220.96, 0 of 0 exchanges",
+  "02:40:27 item_Desecrated_Bones 1040.07 -> 1036.77 h, 101 s | 94.50 to 297.08 h: 1036.77 -> 1036.77 h, free 62.84, program 62.84, 0 of 0 exchanges",
+  "02:42:13 all99      1614.53 -> 1614.53 h, 105 s | 0.00 to 483.58 h: 1614.53 -> 1614.53 h, free 450.83, program 449.88, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:36:57 item_Ancient_Rune 31.598 -> 31.582 h 114 blocks 1232",
-  "02:37:47 cook50     5.568 -> 5.568 h 33 blocks 2084 near 5.6",
-  "02:38:18 cook60     11.064 -> 11.064 h 33 blocks 809"
+  "02:42:04 all99      1615.452 -> 1614.525 h 994 blocks 141 | sooner 0.36/75 stretch 0.25/77 omit 0.18/52 later 0.07/77 trim 0.03/9 forgo 0.02/76 unload 0.02/54 looks 0.00/75 tidy 0.00/75 kitchen 0.00/16 guards 0.00/16 rel",
+  "02:44:26 item_Ancient_Shield 126.926 -> 125.915 h 142 blocks 133 | hoist 0.27/13 unload 0.25/11 trim 0.15/3 stretch 0.14/15 strive 0.08/15 coins 0.08/4 kitchen 0.05/1 guards 0.00/0 looks 0.00/6 invest 0.00/15 tidy 0.00/1",
+  "02:44:56 cook70     23.676 -> 23.676 h 47 blocks 779"
  ]
 }
