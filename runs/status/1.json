@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:50",
+ "time": "2026-12-25T03:55",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.9,
- "free": 6.5,
+ "load": 4.5,
+ "free": 4.2,
  "lp": true,
  "trade": [
-  "03:30:26 all90      916.22 -> 915.84 h, 133 s | 321.62 to 459.12 h: 916.22 -> 916.22 h, free 136.12, program 136.15, 0 of 0 exchanges",
-  "03:34:58 item_Poison_Virulence_Ring 1148.89 -> 1141.10 h, 271 s | 432.70 to 776.63 h: 1148.89 -> 1141.10 h, free 78.02, program 77.70, 3 of 14 exchanges",
   "03:38:58 all99      1610.76 -> 1610.75 h, 225 s | 459.21 to 729.89 h: 1610.76 -> 1610.76 h, free 203.45, program 203.45, 0 of 0 exchanges",
   "03:40:21 att90      113.11 -> 113.11 h, 82 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.21, 0 of 7 exchanges",
   "03:48:07 all90      915.80 -> 914.99 h, 465 s | 0.00 to 595.70 h: 915.80 -> 915.80 h, free 499.84, program 496.62, 0 of 6 exchanges",
-  "03:49:22 all99      1610.74 -> 1610.70 h, 74 s | 55.66 to 474.59 h: 1610.74 -> 1610.74 h, free 396.97, program 396.72, 0 of 0 exchanges"
+  "03:49:22 all99      1610.74 -> 1610.70 h, 74 s | 55.66 to 474.59 h: 1610.74 -> 1610.74 h, free 396.97, program 396.72, 0 of 0 exchanges",
+  "03:50:17 def99      213.51 -> 213.51 h, 54 s | 0.00 to 60.00 h: 213.51 -> 213.51 h, free 14.16, program 13.91, 0 of 7 exchanges",
+  "03:51:43 all99      1610.70 -> 1610.70 h, 85 s | 185.40 to 429.89 h: 1610.70 -> 1610.70 h, free 238.96, program 238.82, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:39:30 rune40     1.977 -> 1.977 h 12 blocks 7689",
-  "03:40:00 rune50     4.593 -> 4.593 h 20 blocks 4863",
-  "03:40:32 item_Black_Dhide_Chaps_U 17.484 -> 17.475 h 59 blocks 181"
+  "03:52:56 rune80     42.489 -> 42.466 h 27 blocks 4878 mast_Spirit_Rune50 42.5",
+  "03:54:23 all90      915.804 -> 914.500 h 891 blocks 61 | stretch 0.38/80 tidy 0.33/76 trim 0.23/25 looks 0.17/130 coins 0.08/3 sooner 0.07/75 forgo 0.03/75 omit 0.03/46 later 0.00/76 relay 0.00/2 hoist 0.00/51 invest 0.0",
+  "03:54:54 item_Black_Dhide_Vambraces_U 17.678 -> 17.436 h 62 blocks 271"
  ]
 }
