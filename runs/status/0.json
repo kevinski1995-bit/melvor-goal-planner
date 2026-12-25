@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T09:51",
+ "time": "2026-12-25T09:56",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 3.5,
+ "load": 5.3,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "09:39:09 all80      548.36 -> 548.36 h, 166 s | 66.02 to 212.43 h: 548.36 -> 548.36 h, free 103.70, program 102.97, 0 of 7 exchanges",
   "09:41:28 all99      1570.16 -> 1570.16 h, 138 s | 203.47 to 679.37 h: 1570.16 -> 1570.16 h, free 470.16, program 470.10, 0 of 0 exchanges",
   "09:42:06 item_Tormented_Ring 209.29 -> 209.29 h, 38 s | 103.08 to 163.08 h: 209.29 -> 209.29 h, free 26.20, program 26.09, 0 of 7 exchanges",
   "09:45:08 all90      907.92 -> 907.92 h, 181 s | 0.00 to 266.30 h: 907.92 -> 907.92 h, free 237.88, program 235.99, 0 of 7 exchanges",
   "09:47:24 all99      1570.16 -> 1570.16 h, 135 s | 95.13 to 425.89 h: 1570.16 -> 1570.16 h, free 294.57, program 293.86, 0 of 0 exchanges",
-  "09:47:30 pray90     152.93 -> 152.93 h, 5 s | 20.59 to 80.59 h: 152.93 -> 152.93 h, free 0.79, program 0.00, 0 of 0 exchanges"
+  "09:47:30 pray90     152.93 -> 152.93 h, 5 s | 20.59 to 80.59 h: 152.93 -> 152.93 h, free 0.79, program 0.00, 0 of 0 exchanges",
+  "09:55:59 all99      1570.16 -> 1570.05 h, 509 s | 122.65 to 1002.20 h: 1570.16 -> 1570.16 h, free 749.87, program 740.90, 0 of 4 exchanges"
  ],
  "plans": [
-  "09:48:04 item_Dragon_Platebody 109.174 -> 108.537 h 150 blocks 29 | stretch 0.23/19 kitchen 0.15/1 hoist 0.13/4 sooner 0.12/15 tidy 0.00/15 omit 0.00/15 unload 0.00/12 relay 0.00/7 strive 0.00/15 invest 0.00/17 looks 0.0",
-  "09:48:07 all99m_over 5911.632 -> 5910.412 h 3056 blocks 0 | trim 0.68/95 shift 0.37/89 tidy 0.27/90 ladder 0.18/164 rungs 0.09/77 forgo 0.00/75 invest 0.00/79 kitchen 0.00/95 hoist 0.00/48",
-  "09:50:54 slay99     420.831 -> 418.831 h 189 blocks 18  420.8 | omit 0.85/15 coins 0.43/15 trim 0.33/3 strive 0.22/15 tidy 0.14/15 unload 0.00/11 kitchen 0.00/1 later 0.00/0 relay 0.00/4 looks 0.00/7 invest 0.00/32 guard"
+  "09:53:07 item_Dragon_Platebody_T_G 153.836 -> 153.002 h 188 blocks 438 | hoist 0.46/15 stretch 0.21/21 forgo 0.13/10 omit 0.02/8 strive 0.01/15 tidy 0.01/10 trim 0.00/0 guards 0.00/0 sooner 0.00/32 looks 0.00/0 kitchen 0",
+  "09:53:37 dung_Undead_Graveyard 0.940 -> 0.939 h 32 blocks 1921  0.9",
+  "09:56:15 item_Dragon_Platebody_T_S 115.495 -> 115.057 h 120 blocks 243 | tidy 0.17/11 looks 0.12/1 stretch 0.08/16 omit 0.02/15 sooner 0.02/15 forgo 0.01/10 strive 0.01/15 later 0.00/0 coins 0.00/3 trim 0.00/0 invest 0.0"
  ]
 }
