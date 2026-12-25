@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:10",
+ "time": "2026-12-25T03:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.9,
+ "load": 6.1,
+ "free": 6.7,
  "lp": true,
  "trade": [
-  "02:53:24 all99      1614.53 -> 1614.53 h, 192 s | 3.13 to 371.62 h: 1614.53 -> 1614.53 h, free 345.88, program 342.07, 0 of 7 exchanges",
-  "02:53:49 att90      113.11 -> 113.11 h, 24 s | 9.14 to 69.14 h: 113.11 -> 113.11 h, free 1.21, program 1.21, 0 of 0 exchanges",
   "02:56:23 all90      918.44 -> 918.44 h, 154 s | 395.40 to 519.08 h: 918.44 -> 918.44 h, free 115.32, program 117.72, 0 of 0 exchanges",
   "03:03:39 all99      1614.53 -> 1614.41 h, 435 s | 0.00 to 899.99 h: 1614.53 -> 1614.53 h, free 811.96, program 805.29, 0 of 7 exchanges",
   "03:03:48 def99      213.51 -> 213.51 h, 8 s | 36.13 to 96.13 h: 213.51 -> 213.51 h, free 0.04, program 0.00, 0 of 0 exchanges",
-  "03:05:43 all99      1614.41 -> 1612.87 h, 114 s | 291.98 to 547.05 h: 1614.41 -> 1614.41 h, free 211.32, program 211.17, 0 of 0 exchanges"
+  "03:05:43 all99      1614.41 -> 1612.87 h, 114 s | 291.98 to 547.05 h: 1614.41 -> 1614.41 h, free 211.32, program 211.17, 0 of 0 exchanges",
+  "03:13:07 all90      918.39 -> 918.39 h, 444 s | 0.00 to 574.71 h: 918.39 -> 918.39 h, free 503.25, program 500.11, 0 of 5 exchanges",
+  "03:14:32 fire99m_over 779.53 -> 779.53 h, 83 s | 20.98 to 451.39 h: 779.53 -> 779.53 h, free 479.63, program 458.81, 0 of 7 exchanges"
  ],
  "plans": [
-  "03:08:46 all99      1614.525 -> 1614.325 h 980 blocks 181 | stretch 0.11/80 sooner 0.08/75 hoist 0.00/77 tidy 0.00/75 looks 0.00/134 trim 0.00/4 unload 0.00/53 omit 0.00/56 kitchen 0.00/27 relay 0.00/6 forgo 0.00/60 guar",
-  "03:09:05 fire90     69.420 -> 69.420 h 119 blocks 2224 | relay 0.00/6 hoist 0.00/2 strive 0.00/30 trim 0.00/0 later 0.00/1 invest 0.00/27 forgo 0.00/8 stretch 0.00/32 sooner 0.00/15 unload 0.00/0 coins 0.00/0 kitchen 0.0",
-  "03:09:38 fletch20   0.732 -> 0.732 h 8 blocks 13414  0.7"
+  "03:10:26 fletch10   0.308 -> 0.308 h 4 blocks 22041 near 0.3",
+  "03:13:07 item_Ancient_Wizard_Hat 69.149 -> 65.605 h 128 blocks 832 | stretch 1.54/36 kitchen 0.72/3 omit 0.70/11 strive 0.27/15 hoist 0.16/8 sooner 0.06/15 forgo 0.04/5 tidy 0.04/12 unload 0.01/11 trim 0.00/0 looks 0.00/",
+  "03:13:58 fletch50   4.664 -> 4.666 h 37 blocks 3667  4.7"
  ]
 }
