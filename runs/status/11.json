@@ -1,18 +1,18 @@
 {
- "time": "2026-12-25T07:42",
+ "time": "2026-12-25T07:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.1,
+ "load": 5,
+ "free": 7.3,
  "lp": true,
  "trade": [
-  "07:35:47 all99      1603.58 -> 1603.57 h, 163 s | 231.02 to 674.73 h: 1603.58 -> 1603.58 h, free 413.25, program 410.52, 0 of 7 exchanges",
-  "07:36:40 all90      910.77 -> 910.77 h, 53 s | 83.33 to 213.34 h: 910.77 -> 910.77 h, free 138.91, program 138.88, 0 of 0 exchanges",
   "07:36:57 cook99     182.42 -> 182.42 h, 16 s | 116.64 to 176.64 h: 182.42 -> 182.42 h, free 60.97, program 60.97, 0 of 0 exchanges",
   "07:37:24 all80      548.64 -> 548.64 h, 27 s | 34.84 to 143.39 h: 548.64 -> 548.64 h, free 99.18, program 99.16, 0 of 0 exchanges",
   "07:40:11 all99      1603.57 -> 1603.33 h, 166 s | 535.65 to 771.27 h: 1603.57 -> 1603.57 h, free 220.94, program 217.90, 0 of 7 exchanges",
-  "07:40:35 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 24 s | 87.46 to 147.46 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges"
+  "07:40:35 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 24 s | 87.46 to 147.46 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges",
+  "07:44:59 all90      910.77 -> 910.77 h, 262 s | 77.56 to 599.56 h: 910.77 -> 910.77 h, free 417.11, program 416.12, 0 of 0 exchanges",
+  "07:47:39 all99      1603.33 -> 1603.32 h, 160 s | 739.27 to 1097.90 h: 1603.33 -> 1603.33 h, free 288.65, program 283.64, 0 of 7 exchanges"
  ],
  "plans": [
   "05:48:03 all70      267.914 -> 267.792 h 445 blocks 9358 | stretch 0.08/2655 unload 0.02/866 trim 0.01/129 later 0.01/236 tidy 0.00/955 sooner 0.00/753 kitchen 0.00/48 hoist 0.00/180 relay 0.00/4 guards 0.00/12 looks 0.0",
