@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T06:46",
+ "time": "2026-12-25T06:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.4,
- "free": 4.7,
+ "load": 5.6,
+ "free": 5.5,
  "lp": true,
  "trade": [
-  "06:31:57 all90      912.70 -> 912.49 h, 229 s | 220.60 to 496.16 h: 912.70 -> 912.70 h, free 222.74, program 223.63, 0 of 0 exchanges",
   "06:32:00 agi90      125.06 -> 125.06 h, 1 s | 29.54 to 89.54 h: 125.06 -> 125.06 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "06:34:25 all80      548.85 -> 548.85 h, 145 s | 383.53 to 455.54 h: 548.85 -> 548.85 h, free 40.22, program 39.84, 0 of 7 exchanges",
   "06:37:54 all99      1607.35 -> 1607.00 h, 207 s | 390.65 to 707.11 h: 1607.33 -> 1607.33 h, free 302.92, program 302.82, 0 of 0 exchanges",
   "06:38:33 cook99     182.42 -> 182.42 h, 38 s | 103.72 to 163.72 h: 182.42 -> 182.42 h, free 76.70, program 76.70, 0 of 0 exchanges",
-  "06:40:24 all90      912.34 -> 912.34 h, 110 s | 10.99 to 239.75 h: 912.34 -> 912.34 h, free 208.10, program 207.75, 0 of 0 exchanges"
+  "06:40:24 all90      912.34 -> 912.34 h, 110 s | 10.99 to 239.75 h: 912.34 -> 912.34 h, free 208.10, program 207.75, 0 of 0 exchanges",
+  "06:47:44 all99      1607.00 -> 1606.82 h, 438 s | 603.24 to 890.44 h: 1607.00 -> 1607.00 h, free 260.25, program 254.91, 0 of 7 exchanges"
  ],
  "plans": [
-  "06:45:25 agi50      9.743 -> 9.743 h 16 blocks 497",
-  "06:45:36 item_Blue_Wizard_Robes 8.407 -> 8.401 h 50 blocks 321 item_Blue_Wizard_Hat 8.4",
-  "06:46:06 agi60      17.307 -> 17.307 h 24 blocks 756"
+  "06:46:59 item_Bobs_Rake 9.826 -> 9.600 h 56 blocks 585  9.8",
+  "06:47:32 agi70      34.906 -> 34.906 h 34 blocks 425",
+  "06:50:06 agi80      63.329 -> 63.314 h 52 blocks 1652 near 71.2 | strive 0.02/61 tidy 0.00/3 trim 0.00/0 coins 0.00/0 forgo 0.00/1 unload 0.00/0 relay 0.00/0 sooner 0.00/30 kitchen 0.00/0 guards 0.00/1 omit 0.00/4 later "
  ]
 }
