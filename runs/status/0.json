@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T08:36",
+ "time": "2026-12-25T08:41",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 3.8,
+ "load": 4.9,
+ "free": 3.7,
  "lp": true,
  "trade": [
-  "08:14:33 all99      1582.66 -> 1582.54 h, 183 s | 224.59 to 599.79 h: 1582.54 -> 1582.54 h, free 353.38, program 353.06, 0 of 0 exchanges",
   "08:20:54 all90      910.42 -> 910.42 h, 380 s | 91.72 to 620.06 h: 910.42 -> 910.42 h, free 402.33, program 401.80, 0 of 0 exchanges",
   "08:20:56 agi90      124.98 -> 124.98 h, 1 s | 29.72 to 89.72 h: 124.98 -> 124.98 h, free 0.00, program 0.00, 0 of 0 exchanges",
   "08:23:25 all80      548.63 -> 548.63 h, 148 s | 8.07 to 164.86 h: 548.63 -> 548.63 h, free 150.21, program 149.72, 0 of 7 exchanges",
   "08:28:28 all99      1581.74 -> 1581.03 h, 303 s | 0.00 to 428.39 h: 1581.74 -> 1581.74 h, free 392.31, program 390.30, 0 of 7 exchanges",
-  "08:28:55 cook99     182.42 -> 182.42 h, 26 s | 72.28 to 132.28 h: 182.42 -> 182.42 h, free 87.85, program 88.00, 0 of 0 exchanges"
+  "08:28:55 cook99     182.42 -> 182.42 h, 26 s | 72.28 to 132.28 h: 182.42 -> 182.42 h, free 87.85, program 88.00, 0 of 0 exchanges",
+  "08:36:30 all90      908.26 -> 908.13 h, 454 s | 0.00 to 606.40 h: 908.26 -> 908.26 h, free 489.77, program 482.76, 0 of 6 exchanges"
  ],
  "plans": [
-  "08:33:52 wc30       0.838 -> 0.838 h 9 blocks 5799 mast_Maple50 0.8",
-  "08:35:20 all90      910.415 -> 908.127 h 872 blocks 65 | stretch 2.05/80 tidy 0.11/77 omit 0.10/82 later 0.02/75 hoist 0.01/53 trim 0.01/22 looks 0.00/75 forgo 0.00/69 unload 0.00/81 sooner 0.00/76 invest 0.00/76 coins 0",
-  "08:36:09 wc60       11.344 -> 11.309 h 19 blocks 3510 near 13.7"
+  "08:38:03 wc70       21.059 -> 20.877 h 33 blocks 1796 near 25.7",
+  "08:38:35 wc80       39.630 -> 39.505 h 49 blocks 1345",
+  "08:41:15 item_Dragon_Boots 120.277 -> 119.637 h 144 blocks 845  120.2 | stretch 0.37/28 hoist 0.17/20 tidy 0.05/10 strive 0.00/31 coins 0.00/0 forgo 0.00/4 looks 0.00/0 omit 0.00/8 invest 0.00/15 unload 0.00/0 sooner 0.0"
  ]
 }
