@@ -24,9 +24,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const worn = (i) => pl().equipmentSets.some((s) => s.equipment.checkForItem(i))
   /* what may be sold and is not needed by the rest of the plan */
   function spare() {
-    const need = new Map(), add = (i, q) => need.set(i, (need.get(i) || 0) + q), st = G.stock()
+    if (S.plan && S.plan.part) return []; wanted(); const need = new Map(), add = (i, q) => need.set(i, (need.get(i) || 0) + q), st = G.stock()
     if (S.plan) for (const b of S.plan.blocks.slice(S.plan.ptr)) { for (const [i, q] of (b.needs || []).concat(b.cost || [])) add(i, q); if (b.cond && b.cond.t === 'item') need.set(b.cond.item, Math.max(need.get(b.cond.item) || 0, b.cond.qty)) }
-    return [...bank().items.keys()].filter(sellable).map((i) => { const q = st.get(i.id) || 0; return [i, Math.floor(Math.min(G.free(i.id, q), q - (need.get(i.id) || 0)) + 1e-6)] }).filter((z) => z[1] > 0).sort((a, b) => a[0].sellsFor.quantity - b[0].sellsFor.quantity)
+    return [...bank().items.keys()].filter(sellable).map((i) => { const q = st.get(i.id) || 0; return [i, Math.floor(Math.min(G.free(i.id, q), q - (anew.has(i.id) ? 0 : need.get(i.id) || 0)) + 1e-6)] }).filter((z) => z[1] > 0).sort((a, b) => a[0].sellsFor.quantity - b[0].sellsFor.quantity)
   }
   /* brings the GP up to x with the sales of the block, then with other sales of the plan */
   function raise(x, b) {
@@ -103,26 +103,28 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     }
   }
   /* every item that the plan still speaks of, in whatever role; what a step makes or sells does not count by itself */
-  let named = new Set(), of = null, at = -1
+  /* anew: what a later step collects again, and no step until then uses: the plan counts no slot for it any more */
+  let named = new Set(), anew = new Set(), of = null, at = -1
   function wanted() {
-    const p = S.plan; if (!p) return new Set(); if (of === p && at === p.ptr) return named; of = p; at = p.ptr; named = new Set()
-    const walk = (x) => { if (typeof x === 'string') named.add(x); else if (x && typeof x === 'object') for (const k in x) if (k !== 'sells' && k !== 'product') walk(x[k]) }; for (const b of p.blocks.slice(p.ptr)) walk(b); return named
+    const p = S.plan; if (!p) return new Set(); if (of === p && at === p.ptr) return named; of = p; at = p.ptr; named = new Set(); anew = new Set()
+    const walk = (x) => { if (typeof x === 'string') { if (!anew.has(x)) named.add(x) } else if (x && typeof x === 'object') for (const k in x) if (k !== 'sells' && k !== 'product' && k !== 'anew') walk(x[k]) }; p.blocks.slice(p.ptr).forEach((b, n) => { if (n) for (const i of b.anew || []) if (!named.has(i)) anew.add(i); walk(b) }); return named
   }
   /* new loot that no later step needs and that is quick to get again, the quickest first: only whole stacks, because only those free a slot. Of the stock from before the plan (S.old) only small amounts go that are quick to get again as well (kko 24.12. 9:50 CET), never dust, Raw Poison Fish and bonus pieces, see small in planner.js. What also stays: the last piece of anything with a bonus, the goals and what the running step makes */
   function loot() {
-    if (!S.plan || !S.old) return []; const now = S.plan.blocks[S.plan.ptr], need = wanted(), st = G.stock(), goals = new Set(G.plain(S.goals).map((g) => g.item))
+    if (!S.plan || !S.old || S.plan.part) return []; const now = S.plan.blocks[S.plan.ptr], need = wanted(), st = G.stock(), goals = new Set(G.plain(S.goals).map((g) => g.item))
     return [...bank().items.keys()].filter((i) => { const q = G.quick.get(i.id); return q && qty(i) <= q[0] && !(S.old[i.id] > q[2]) && !G.keeps(i.id) && !G.charged(i.id) && !G.grown(i.id) && sellable(i) && !worn(i) && (st.get(i.id) || 0) >= qty(i) && !need.has(i.id) && !goals.has(i.id) && !(now && now.product === i.id) }).sort((a, b) => qty(a) * G.quick.get(a.id)[1] - qty(b) * G.quick.get(b.id)[1])
   }
   function away(i) { const q = qty(i); bank().processItemSale(i, q); if (S.loot[i.id]) S.loot[i.id] = Math.max(0, S.loot[i.id] - q); if (S.gath[i.id]) S.gath[i.id] = Math.max(0, S.gath[i.id] - q); if (S.mark && S.mark.st[i.id]) S.mark.st[i.id] -= q }
   const LOW = 5      // with fewer free slots than this, things without any use go and slots are bought with GP that the plan leaves over
   function room() {
     const b = bank(), free = () => b.maximumSlots - b.occupiedSlots, now = S.plan && S.plan.blocks[S.plan.ptr]; if (free() >= LOW) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() >= LOW) return true }
+    for (const i of loot()) if (anew.has(i.id)) { away(i); if (free() >= LOW) return true }
     if (!(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0); if (free() >= LOW) return true      // slots first, with GP that the plan leaves over; only without those does something go that is quick to get again
     const l = loot(); while (l.length && free() < 2) away(l.shift()); if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
   }
   /* plain weapons and armour without any bonus go once a piece is there and can be worn that beats them in everything: the planner does not count them in the bank any more */
   function outdone(free) {
-    const l = S.plan ? S.plan.blocks.slice(S.plan.ptr) : [], st = G.stock(); for (const [id, better] of G.better) {
+    if (S.plan && S.plan.part) return; const l = S.plan ? S.plan.blocks.slice(S.plan.ptr) : [], st = G.stock(); for (const [id, better] of G.better) {
       if (free() > 0) return; const i = G.item(id); if (!i || !(qty(i) > 0) || worn(i) || !sellable(i) || S.goals.some((g) => g.item === id) || l.some((b) => (b.gear || []).includes(id) || (b.parts || []).some((x) => (x.gear || []).includes(id)) || (b.sets || []).some((x) => (x.gear || []).includes(id)) || (b.needs || []).concat(b.cost || []).some((z) => z[0] === id))) continue
       if (!better.some(([j, reqs]) => st.get(j) >= 1 && reqs.every(([s, q]) => G.skill(s) && G.skill(s).level >= q))) continue; away(i)
     }
@@ -139,8 +141,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     for (const i of [...b.items.keys()]) {
       if (b.occupiedSlots < b.maximumSlots) return; if (used.has(i.id) || b.lockedItems.has(i)) continue
       if (i instanceof FoodItem) { const f = p.food, o = f.selectedSlot; if (held || !f.slots.some((z) => !(z.quantity > 0))) continue; p.equipFood(i, qty(i)); if (f.selectedSlot !== o && f.slots[o].quantity > 0) p.selectFood(o); continue }
-      if (!(i instanceof EquipmentItem) || qty(i) > 1 || !i.validSlots) continue; const e = p.equipment, open = (z) => { const x = e.equippedItems[z.id]; return x && x.isEmpty && !x.occupiedBy }
-      const z = i.validSlots.find((z) => !z.allowQuantity && z.id !== PASSIVE && open(z)); if (z && (i.occupiesSlots || []).every(open) && !e.equippedArray.some((x) => x.quantity > 0 && ((i.cantEquipWith || []).includes(x.item) || (x.item.cantEquipWith || []).includes(i)))) p.equipItem(i, set, z, 1)
+      if (!(i instanceof EquipmentItem) || qty(i) > 1 || !i.validSlots) continue; for (const s of [set, ...p.equipmentSets.keys()]) {      // the other sets as well: the plan counts a piece for each place in them
+      const e = p.equipmentSets[s].equipment, open = (z) => { const x = e.equippedItems[z.id]; return x && x.isEmpty && !x.occupiedBy }
+      const z = i.validSlots.find((z) => !z.allowQuantity && z.id !== PASSIVE && open(z)); if (z && (i.occupiesSlots || []).every(open) && !e.equippedArray.some((x) => x.quantity > 0 && ((i.cantEquipWith || []).includes(x.item) || (x.item.cantEquipWith || []).includes(i)))) p.equipItem(i, s, z, 1); if (qty(i) < 1) break }
     }
   }
   /* what the block makes has no place in the bank: the game would use up the materials all the same */
@@ -150,18 +153,23 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
 
   /* ---- equipment */
+  /* a piece that is worn in another set comes back to the bank: the game takes a piece off in the chosen set only */
+  function bring_(i) {
+    const p = pl(), old = p.selectedEquipmentSet, s = p.equipmentSets.findIndex((x, n) => n !== old && x.equipment.checkForItem(i)); if (s < 0 || fixed()) return
+    try { p.changeEquipmentSet(s); const at = p.equipment.getSlotOfItem(i); if (at) p.unequipItem(s, at) } finally { if (p.selectedEquipmentSet !== old) p.changeEquipmentSet(old) }
+  }
   const PASSIVE = 'melvorD:Passive', stacks = (x) => [...(x.tabs || []), ...(x.cons || [])]      // familiars and consumables are worn in stacks
   function equip(ids, max, passive) {
     const p = pl(), set = p.selectedEquipmentSet, l = ids.filter((id) => id !== passive).map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length || a.validSlots.length - b.validSlots.length); let ok = true; const used = new Set([PASSIVE])
     const slot = passive && game.equipmentSlots.getObjectByID(PASSIVE), own = passive && G.item(passive)      // the piece for the passive slot first: it can come from the slot of another piece
     if (own && slot && p.equipment.getSlotOfItem(own) !== slot) {
-      const at = p.equipment.getSlotOfItem(own); if (at) p.unequipItem(set, at); if (qty(own) < 1 || !game.checkRequirements(slot.requirements) || !p.equipItem(own, set, slot, 1)) ok = false
+      const at = p.equipment.getSlotOfItem(own); if (at) p.unequipItem(set, at); if (qty(own) < 1) bring_(own); if (qty(own) < 1 || !game.checkRequirements(slot.requirements) || !p.equipItem(own, set, slot, 1)) ok = false
     }
     for (const e of p.equipment.equippedArray) if (e.quantity > 0 && !l.includes(e.item) && e.item !== own && l.some((i) => (i.cantEquipWith || []).includes(e.item) || (e.item.cantEquipWith || []).includes(i))) p.unequipItem(set, e.slot)      // pieces that exclude each other
     for (const i of l) {
       let at = p.equipment.getSlotOfItem(i); if (at && at.id === PASSIVE) at = p.unequipItem(set, at) ? undefined : at
       if (at) { used.add(at.id); if (max && at.allowQuantity && qty(i) > 0) p.equipItem(i, set, at, qty(i)); continue }
-      if (qty(i) < 1) { ok = false; cause = { why: 'y_gear', i: i.id }; continue } const slot = i.validSlots.find((s) => !used.has(s.id)) || i.validSlots[0]; if (p.equipItem(i, set, slot, slot.allowQuantity ? qty(i) : 1)) used.add(slot.id); else { ok = false; cause = { why: 'y_gear', i: i.id } }
+      if (qty(i) < 1) bring_(i); if (qty(i) < 1) { ok = false; cause = { why: 'y_gear', i: i.id }; continue } const slot = i.validSlots.find((s) => !used.has(s.id)) || i.validSlots[0]; if (p.equipItem(i, set, slot, slot.allowQuantity ? qty(i) : 1)) used.add(slot.id); else { ok = false; cause = { why: 'y_gear', i: i.id } }
     } return ok
   }
   /* familiars and consumables that the block does not count on go back to the bank, they would be used up */
@@ -218,7 +226,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function phase(b) { const c = game.combat, a = c.selectedArea; if (!b.parts) return b; const n = a && a.monsters ? c.areaProgress - (a.monsters.length - 3) : -1; return b.parts.find((y) => y.phase === (n < 0 ? 'mob' : n === 0 ? '1' : n === 1 ? '2' : 'end')) }
   /* x: block or phase of a dungeon */
   function dress(x) {
-    dismiss(stacks(x)); const z = x.outs && x.outs.length ? suit(x) || x.outs[0] : null, there = (id) => { const i = G.item(id); return !(x.late || []).includes(id) || i && (qty(i) > 0 || pl().equipment.checkForItem(i)) }, ok = equip((z ? z[1] : (x.gear || []).filter(there)).concat(stacks(x)), true, z ? z[2] : x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
+    dismiss(stacks(x)); const z = x.outs && x.outs.length ? suit(x) || x.outs[0] : null, there = (id) => { const i = G.item(id); return !(x.late || []).includes(id) || i && (qty(i) > 0 || worn(i)) }, ok = equip((z ? z[1] : (x.gear || []).filter(there)).concat(stacks(x)), true, z ? z[2] : x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
   }
 
   /* the planner counts in fractions, so a purchase can be a few GP short although the plan is right. Returns the GP that are needed, 0 if money is not the problem */
@@ -495,7 +503,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function can(b) {
     if (b.k !== 'do' || barred(b) || b.dungeon === G.EVENT) return false; if (G.activity(b).state === 'match') return true
     if ((b.needs || []).some(([id, q]) => q >= 1 && !(b.easy && [b.pot, ...stacks(b)].includes(id)) && !(b.mats || []).some((m) => m[0] === id) && G.item(id) && qty(G.item(id)) < Math.max(1, Math.min(q, q / Math.max(1, b.n))))) return false
-    if (b.kind === 'combat') return !b.dungeon && !b.tasks && (b.gear || []).every((id) => { const i = G.item(id); return i && (qty(i) > 0 || pl().equipment.checkForItem(i)) }) && game.checkRequirements(game.getMonsterArea(game.monsters.getObjectByID(b.mon))?.entryRequirements || [])
+    if (b.kind === 'combat') return !b.dungeon && !b.tasks && (b.gear || []).every((id) => { const i = G.item(id); return i && (qty(i) > 0 || worn(i)) }) && game.checkRequirements(game.getMonsterArea(game.monsters.getObjectByID(b.mon))?.entryRequirements || [])
     if (b.kind === 'course') return true; const a = G.action(b.skill, b.act.split('&')[0], b.kind), s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill); return !!a && a.level <= s.level && !lacking(b)
   }
   function around(p) { const l = p.blocks.map((b, i) => [b, i]).slice(p.ptr + 1).filter((z) => can(z[0])), z = l.find((z) => G.activity(z[0]).state === 'match') || l.find((z) => z[0].kind !== 'combat') || l[0]; return z ? z[1] : -1 }

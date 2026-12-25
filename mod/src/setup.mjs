@@ -19,9 +19,11 @@ export async function setup(ctx) {
   let ready_ = false, lastStuck = 0, ui = null, worker = null, mates = [], ready = null, id = 0, slot = 0
   const key = () => `goalPlanner:plan:${slot}:${game.characterName}`
   /* the game keeps characterStorage only for mods installed from mod.io, so the goals are in localStorage as well (local test of the ZIP) */
-  const save = () => {
+  const NEAR = 200, save = () => {
     try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e) }
-    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify({ v: VERSION, goals: S.goals, done: S.done, plan: S.plan, auto: S.auto, loot: S.loot, gath: S.gath, old: S.old, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs, steps: S.steps })); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e) }
+    /* the browser gives a page about 5 million characters, and the saves of the game need them too. Of a long plan only the next steps are stored: the first answer of the planner after loading brings the others back */
+    const p = S.plan, cut = p && p.blocks.length > p.ptr + NEAR ? { ...p, part: true, blocks: p.blocks.slice(0, p.ptr + NEAR) } : p, all_ = { v: VERSION, goals: S.goals, done: S.done, plan: cut, auto: S.auto, loot: S.loot, gath: S.gath, old: S.old, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs, steps: S.steps }
+    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify(all_)); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e); try { localStorage.removeItem(key()); localStorage.setItem(key(), JSON.stringify({ ...all_, plan: null })) } catch { /* no room at all: the goals are in the save as well */ } }
   }
   const load = () => {
     let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.old = d && d.old || null; S.packs = d && d.packs || {}; S.mark = d && d.mark || null; S.better = d && d.better || 0; S.prefs = d && d.prefs || null; S.steps = d && d.steps || {}; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
