@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:18",
+ "time": "2026-12-25T04:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.6,
- "free": 4.9,
+ "load": 5.4,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "04:07:32 all90      913.85 -> 913.60 h, 446 s | 139.70 to 640.13 h: 913.85 -> 913.85 h, free 392.22, program 387.29, 0 of 3 exchanges",
-  "04:07:51 fletch90   94.93 -> 94.93 h, 18 s | 12.69 to 72.69 h: 94.93 -> 94.93 h, free 61.54, program 62.16, 0 of 0 exchanges",
   "04:10:07 all80      549.06 -> 549.06 h, 136 s | 119.22 to 288.93 h: 549.06 -> 549.06 h, free 154.40, program 153.80, 0 of 7 exchanges",
   "04:12:58 all99      1610.56 -> 1610.56 h, 171 s | 310.60 to 701.13 h: 1610.56 -> 1610.56 h, free 365.19, program 365.02, 0 of 0 exchanges",
   "04:13:19 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 20 s | 92.85 to 152.85 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges",
-  "04:14:04 all90      913.56 -> 913.22 h, 45 s | 105.69 to 215.82 h: 913.56 -> 913.56 h, free 111.35, program 111.29, 0 of 0 exchanges"
+  "04:14:04 all90      913.56 -> 913.22 h, 45 s | 105.69 to 215.82 h: 913.56 -> 913.56 h, free 111.35, program 111.29, 0 of 0 exchanges",
+  "04:21:31 all99      1610.27 -> 1610.25 h, 446 s | 0.00 to 872.09 h: 1610.27 -> 1610.27 h, free 790.31, program 785.80, 0 of 7 exchanges",
+  "04:22:31 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 59 s | 24.37 to 143.12 h: 672.80 -> 672.80 h, free 27.25, program 27.15, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:15:14 mine40     1.645 -> 1.645 h 10 blocks 5857",
-  "04:16:51 item_Ancient_Sword 115.226 -> 115.190 h 106 blocks 40 | stretch 0.02/19 tidy 0.01/36 forgo 0.01/2 sooner 0.00/15 trim 0.00/0 looks 0.00/0 relay 0.00/2 unload 0.00/11 invest 0.00/15 guards 0.00/0 kitchen 0.00/1 h",
-  "04:17:21 mine50     3.234 -> 3.234 h 14 blocks 3904"
+  "04:20:09 mine60     5.151 -> 5.151 h 17 blocks 2035",
+  "04:21:01 mine70     9.588 -> 9.586 h 17 blocks 4328  9.6",
+  "04:22:24 all99      1610.617 -> 1610.255 h 979 blocks 95 | trim 0.28/24 stretch 0.05/77 later 0.02/100 hoist 0.00/75 forgo 0.00/67 looks 0.00/75 invest 0.00/78 sooner 0.00/76 coins 0.00/0 guards 0.00/40 kitchen 0.00/21 t"
  ]
 }
