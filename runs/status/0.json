@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:58",
+ "time": "2026-12-25T05:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 4.1,
+ "load": 4.9,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "04:41:39 all99      1610.02 -> 1610.02 h, 106 s | 212.84 to 663.71 h: 1610.02 -> 1610.02 h, free 403.69, program 403.41, 0 of 0 exchanges",
-  "04:41:45 pray90     154.06 -> 154.03 h, 5 s | 99.32 to 154.03 h: 154.03 -> 154.03 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "04:46:15 all99      1610.02 -> 1609.69 h, 270 s | 496.55 to 803.38 h: 1610.02 -> 1610.02 h, free 280.71, program 277.76, 0 of 7 exchanges",
   "04:50:17 all90      913.22 -> 913.22 h, 241 s | 144.87 to 600.57 h: 913.22 -> 913.22 h, free 378.43, program 377.71, 0 of 0 exchanges",
   "04:50:29 smith90    93.31 -> 92.14 h, 12 s | 0.00 to 60.00 h: 93.31 -> 93.31 h, free 62.48, program 62.48, 0 of 0 exchanges",
-  "04:53:51 all80      549.03 -> 549.03 h, 201 s | 27.09 to 375.00 h: 549.03 -> 549.03 h, free 267.22, program 281.60, 0 of 0 exchanges"
+  "04:53:51 all80      549.03 -> 549.03 h, 201 s | 27.09 to 375.00 h: 549.03 -> 549.03 h, free 267.22, program 281.60, 0 of 0 exchanges",
+  "04:59:29 all99      1609.69 -> 1609.30 h, 338 s | 559.01 to 1021.40 h: 1609.69 -> 1609.69 h, free 400.11, program 386.52, 0 of 7 exchanges",
+  "05:00:16 thiev90    104.97 -> 104.97 h, 46 s | 0.00 to 60.00 h: 104.97 -> 104.97 h, free 99.92, program 99.14, 0 of 7 exchanges",
+  "05:01:55 all90      913.22 -> 913.22 h, 99 s | 188.01 to 475.80 h: 913.22 -> 913.22 h, free 197.69, program 197.42, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:57:19 cook60     11.064 -> 11.058 h 34 blocks 1326",
-  "04:58:09 cook70     23.676 -> 23.675 h 47 blocks 2862 near 24.3",
-  "04:58:39 item_Black_Dhide_Chaps 14.265 -> 14.212 h 60 blocks 352"
+  "04:58:39 item_Black_Dhide_Chaps 14.265 -> 14.212 h 60 blocks 352",
+  "05:02:14 all99m_over 5933.004 -> 5931.434 h 3044 blocks 37 | later 14.77/77 sooner 0.86/75 tidy 0.24/75 ladder 0.07/75 stretch 0.04/76 looks 0.02/83 spread 0.00/77 guards 0.00/85 coins 0.00/0 kitchen 0.00/82 rungs 0.00/7",
+  "05:02:45 cook80     53.254 -> 53.254 h 49 blocks 931"
  ]
 }
