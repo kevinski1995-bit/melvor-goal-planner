@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T01:19",
+ "time": "2026-12-25T01:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.1,
+ "load": 5.8,
+ "free": 5.3,
  "lp": true,
  "trade": [
-  "17:48:53 att90      113.11 -> 113.11 h, 74 s | 0.00 to 60.00 h: 113.11 -> 113.11 h, free 6.31, program 6.21, 0 of 7 exchanges",
-  "01:12:56 all99      1617.70 -> 1617.68 h, 364 s | 0.00 to 991.80 h: 1617.70 -> 1617.70 h, free 884.23, program 874.04, 0 of 7 exchanges",
-  "01:13:00 att90      113.11 -> 113.11 h, 3 s | 10.36 to 70.36 h: 113.11 -> 113.11 h, free 0.52, program 0.00, 0 of 0 exchanges",
   "01:15:45 all90      918.61 -> 918.61 h, 165 s | 245.66 to 447.30 h: 918.61 -> 918.61 h, free 176.44, program 174.97, 0 of 7 exchanges",
   "01:17:07 all99      1616.07 -> 1616.06 h, 81 s | 55.19 to 535.12 h: 1616.07 -> 1616.07 h, free 447.60, program 447.44, 0 of 0 exchanges",
-  "01:18:10 def99      213.51 -> 213.51 h, 62 s | 5.35 to 65.35 h: 213.51 -> 213.51 h, free 7.95, program 7.77, 0 of 7 exchanges"
+  "01:18:10 def99      213.51 -> 213.51 h, 62 s | 5.35 to 65.35 h: 213.51 -> 213.51 h, free 7.95, program 7.77, 0 of 7 exchanges",
+  "01:20:02 all99      1616.06 -> 1616.06 h, 111 s | 187.51 to 482.86 h: 1616.06 -> 1616.06 h, free 300.12, program 299.89, 0 of 0 exchanges",
+  "01:22:20 all90      918.61 -> 918.59 h, 137 s | 441.44 to 706.75 h: 918.61 -> 918.61 h, free 128.40, program 128.42, 0 of 0 exchanges",
+  "01:22:40 fire99m_over 779.53 -> 779.53 h, 19 s | 322.88 to 447.91 h: 779.53 -> 779.53 h, free 178.91, program 178.75, 0 of 0 exchanges"
  ],
  "plans": [
-  "01:11:45 range80    55.188 -> 55.189 h 174 blocks 89",
-  "01:14:27 range90    122.778 -> 122.624 h 193 blocks 125  122.8 | tidy 0.10/14 sooner 0.06/15 omit 0.00/16 relay 0.00/3 hoist 0.00/15 unload 0.00/11 stretch 0.00/21 trim 0.00/2 forgo 0.00/7 kitchen 0.00/2 coins 0.00/0 loo",
-  "01:17:12 item_Ancient_Helmet 126.779 -> 126.647 h 138 blocks 270 | stretch 0.05/29 tidy 0.05/12 sooner 0.02/15 unload 0.01/11 forgo 0.00/9 trim 0.00/0 hoist 0.00/8 coins 0.00/0 omit 0.00/15 kitchen 0.00/3 looks 0.00/0 gu"
+  "01:23:39 all99      1617.700 -> 1615.843 h 976 blocks 126 | invest 1.63/77 later 0.20/75 stretch 0.02/106 forgo 0.01/76 unload 0.00/54 omit 0.00/63 coins 0.00/31 guards 0.00/9 hoist 0.00/75 relay 0.00/6 kitchen 0.00/12 t",
+  "01:23:50 mine10     0.132 -> 0.132 h 3 blocks 25657",
+  "01:24:30 mine30     0.912 -> 0.912 h 7 blocks 11967 mine60 0.9"
  ]
 }
