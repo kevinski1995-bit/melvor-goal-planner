@@ -68,10 +68,10 @@ r("if (m.genes) take(tried(m.genes, 0.997, m.was));","let late = false; if (m.ge
 r("if (old && !torn) { long = best.genes.length > 300; post('first'); await pause() }","if (old && !torn) { long = best.genes.length > 300; post('first'); await pause(); if (late) { take(fit(m.genes, m.was, 2)); await pause() } }")
 
 # a running plan: right behind the first answer what it gathers without need is cut
-r("if (late) { take(fit(m.genes, m.was, 2)); await pause() } }","if (late) { take(fit(m.genes, m.was, 2)); await pause() } if (long) { best = P.excess(best, 4); await pause() } }")
+r("if (late) { take(fit(m.genes, m.was, 2)); await pause() } }","if (late) { take(fit(m.genes, m.was, 2)); await pause() } if (long) { best = P.shed(best, 10); post('better'); await pause(); best = P.excess(best, 4); await pause() } }")
 
 # the same action with the same gear right after the step before it is one step on the screen and in the game. The planner keeps two where something changes in between that only it knows of (the mastery pool pays in the middle, the gear is looked at again)
-r("function show(P, pl) {\n","""const OPEN = new Set(['g0', 'g1', 't', 'dt', 'sells', 'n', 'xp', 'xp1', 'needs', 'mats', 'price', 'cond', 'luck', 'spend', 'pool', 'late']), plain = b => JSON.stringify(b, (k, v) => OPEN.has(k) ? undefined : v)      // what may differ
+r("function show(P, pl) {\n","""const OPEN = new Set(['g0', 'g1', 't', 'dt', 'sells', 'n', 'xp', 'xp1', 'needs', 'mats', 'price', 'cond', 'luck', 'spend', 'pool', 'late', 'anew']), plain = b => JSON.stringify(b, (k, v) => OPEN.has(k) ? undefined : v)      // what may differ
 /* is step b only the rest of step x, the one before it? Then x goes on until the end of b, and b is dropped. Not where x asks for a number of items or marks that b does not ask for too, and not where b sells something first */
 function alike(x, b) {
   const c = x && x.cond, d = b.cond; if (!c || x.k !== 'do' || x.act !== b.act || !d || b.sells.length || plain(x) !== plain(b)) return false
@@ -79,7 +79,7 @@ function alike(x, b) {
   if (c.t === 'pool' || d.t === 'pool' || c.t === 'fill' || luck(c) && !(same && d.qty >= c.qty) || (c.t === 'gp') !== (d.t === 'gp') || luck(d) && !luck(c) && c.t !== 'time' && b.dt < 0.1 * x.dt) return false      // (a level before a number of items: with good luck the items are there too early)
   const sum = (l, m) => { const o = new Map(l); for (const [i, q] of m) o.set(i, (o.get(i) || 0) + q); return [...o] }
   Object.assign(x, { g1: b.g1, dt: x.dt + b.dt, n: x.n + b.n, xp: x.xp + b.xp, xp1: b.xp1, needs: sum(x.needs, b.needs), mats: sum(x.mats, b.mats), price: Math.max(x.price, b.price), cond: d }); if (b.pool) x.pool = true
-  for (const k of ['luck', 'late']) if (b[k] && b[k].length) x[k] = [...new Set([...(x[k] || []), ...b[k]])]; if (b.spend && b.spend.length) x.spend = [...new Map([...(x.spend || []), ...b.spend])]; return true
+  for (const k of ['luck', 'late', 'anew']) if (b[k] && b[k].length) x[k] = [...new Set([...(x[k] || []), ...b[k]])]; if (b.spend && b.spend.length) x.spend = [...new Map([...(x.spend || []), ...b.spend])]; return true
 }
 function show(P, pl) {
 """)
@@ -98,10 +98,53 @@ function fixed(P, pl) {
   const genes = pl.genes.map((g, k) => {
     if (g.k !== 'do' || g.u[0] !== 'sec' || g.pin || pl.snap[k][0] > 172800 || !(pl.snap[k + 1][0] - pl.snap[k][0] > 1)) return g; const a = pl.snap[k][1], b = pl.snap[k + 1][1], [, own, , kind, what] = g.u
     if (own === 1) { const x = P.funds(b); return x > P.funds(a) + 1 ? { ...g, u: ['gp', 0, x + 1e-3] } : g }
-    const t = kind || 'xp', w = kind ? what : P.act(g.a).skill, l = { xp: 'xp', mxp: 'mxp', have: 'items', marks: 'marks' }[t]; return l && b[l][w] > a[l][w] + 1e-3 ? { ...g, u: [t, w, b[l][w] * (1 + 1e-9) + 1e-6] } : g
+    const t = kind === 'mxp' || kind === 'have' && b.items[what] - a.items[what] >= 30 ? kind : 'xp', w = t === 'xp' ? P.act(g.a).skill : what, l = { xp: 'xp', mxp: 'mxp', have: 'items' }[t]; return b[l][w] > a[l][w] + 1e-3 ? { ...g, u: [t, w, b[l][w] * (1 + 1e-9) + 1e-6] } : g      // (a few finds are a matter of luck: there the experience says when the time is over)
   }); return { ...pl, genes }
+}
+/* what goes back to the game with a block of the next two days: the skill, its experience before and after the block, the time it takes and the time from the beginning of the whole plan on. The rest of the plan comes back with it (`going`) */
+function noted(P, pl, x, k) {
+  const g = pl.genes[k], a = pl.snap[k], b = pl.snap[k + 1]; if (g.k !== 'do' || a[0] > 172800 || !(b[0] - a[0] > 1)) return x; const s = P.act(g.a).skill; if (!(b[1].xp[s] > a[1].xp[s])) return x
+  return [...x, ...[0, '', '', 0].slice(x.length - 4), [T.skills[s], a[1].xp[s], b[1].xp[s], b[0] - a[0], P.t0 + a[0]]]
+}
+/* the masteries that the pool of a skill goes to first are said by entries of their own (`ord`), and those are gone from the rest of a plan once the game is past them: then the pool would go to others from there on. So the blocks of the
+   next two days, and the first one of every skill after them, name what is still open of it at their beginning: [skill, [mastery, up to], ..] */
+function sorted(P, pl) {
+  const seen = new Set(); return pl.genes.map((g, k) => {
+    const x = noted(P, pl, C.to(short(pl, g, k)), k), [t, st] = pl.snap[k]; if (g.k !== 'do' || !st.ord) return x; const s = P.act(g.a).skill; if (t > 172800 && seen.has(s)) return x; if (t > 172800) seen.add(s)
+    const all = P.masteries(s) || [], l = st.ord.map(o => [o[0] ?? o, o[1]]).filter(([m, q]) => { const z = all.find(z => z.m === m); return z && st.mxp[m] < Math.min(z.x, q ?? Infinity) - 1e-3 }); return l.length ? [...x, ...[0, '', '', 0, null].slice(x.length - 4), [T.skills[s], ...l.map(([m, q]) => q ? [T.mids[m], q] : [T.mids[m]])]] : x
+  })
+}
+/* the same as entries again, in front of the first block of each skill */
+function ranked(l) {
+  const seen = new Set(), of = m => T.skills[T.mskill[T.mids.indexOf(m)]]; let out = []; for (const x of l) {
+    if (x[0] !== 'do' || !x[9]) { out.push(x); continue } const [s, ...o] = x[9]; if (!seen.has(s)) { seen.add(s); out = out.filter(y => y[0] !== 'ord' || of(y[1]) !== s); out.push(...o.reverse().map(z => ['ord', ...z])) } out.push(x.slice(0, 9))
+  } return out
+}
+/* the rest of a plan as the game sends it back, from the beginning of the step that is running: a block by time goes on for what is left of it, by the experience that is there now, and one that is done falls away. Returns the blocks, the seconds of the plan that lie behind the player by now, and those from the beginning of the whole plan on: the steps of
+   time that a plan is played with grow with these (t0), and only with the same steps the rest takes to the second what it took in the whole plan. Otherwise a few logs are missing somewhere, and the repair moves whole purchases for them */
+function going(l, xp) {
+  let done = 0, at, open = true; const rest = l.flatMap(x => {
+    if (at === undefined && x[8] && x[8][4] >= 0) at = x[8][4]; const z = open && x[0] === 'do' && x[8]; if (!z) { if (x[0] === 'do') open = false; return [x] }
+    const f = z[2] > z[1] ? Math.min(1, Math.max(0, ((xp[z[0]] || 0) - z[1]) / (z[2] - z[1]))) : 1; done += f * z[3]; if (z[4] >= 0) at = z[4] + f * z[3]; if (f < 0.999) open = false; if (!f) return [x]; if (f >= 0.999 && x[3][0] === 'sec') return []
+    return [[...x.slice(0, 3), x[3][0] === 'sec' ? ['sec', x[3][1] * (1 - f), ...x[3].slice(2)] : x[3], ...x.slice(4, 8), [z[0], z[1] + f * (z[2] - z[1]), z[2], z[3] * (1 - f), ...(z[4] >= 0 ? [z[4] + f * z[3]] : [])]]]
+  }); return [rest, done, at || 0]
 }
 """)
 r("const won = best; sent = won.T;","const won = fixed(P, best); sent = won.T;")
+r("genes: won.genes.map((x, k) => C.to(short(won, x, k)))","genes: sorted(P, best)")
+r("    let limit = m.limit ?? undefined ","    if (m.genes) { const [l, done, at] = going(ranked(m.genes), m.state.xp); m.genes = l; m.at = at; if (m.was) m.was = Math.max(1, m.was - done) }\n    let limit = m.limit ?? undefined ")
+
+# items that are sold because of the bank and collected again later (gene 'anew'): no step of its own; the first step from which on they are kept again names them (anew), steps before it do not need them
+r("function show(P, pl) {\n  const out = [], I = i => T.items[i], S = s => T.skills[s]\n","function show(P, pl) {\n  const out = [], I = i => T.items[i], S = s => T.skills[s]; let gone = []      // gone: sold since they were used last, see `shed` in search.js\n")
+r("    if (g.k === 'cut' || g.k === 'ord') return      // marks for the planner, nothing to do\n","    if (gone.length && out.length && out[out.length - 1].anew === gone) gone = []; if (g.k === 'anew') { gone = [...gone, I(g.i)]; return } if (g.k === 'cut' || g.k === 'ord') return      // marks for the planner, nothing to do\n")
+r("b = { g0: k, g1: k + 1, t: t0, dt: t1 - t0, sells }","b = { g0: k, g1: k + 1, t: t0, dt: t1 - t0, sells, ...(gone.length ? { anew: gone } : {}) }")
+
+# the rest of a running plan goes on with the steps of time of the whole plan, see `going`
+r("p.occ = m.state.occ || 0; if (m.genes) p.each = 900;","p.occ = m.state.occ || 0; if (m.genes) { p.each = 900; p.t0 = m.at || 0 }")
+r("stage, seconds: won.T, loot: P.loot,","stage, seconds: won.T, begun: P.t0, loot: P.loot,")
+
+# the order in which the pool pays took half the size of a plan with all masteries (2 of 4 million characters, and the game shares the 5 million of localStorage with its own saves): it is told for the next three days, and without what is paid by then. The rest of the plan is made anew long before
+r("    if (s0.ord && !course) { const l = P.order(s0, a0.skill),","    if (s0.ord && !course && t0 < 259200) { const l = P.order(s0, a0.skill),")
+r("if (l && c) b.ord = l.slice(0, c).map(z => [T.mids[z.m], z.x, z.need]) }","const o = l && c ? l.slice(0, c).filter(z => s0.mxp[z.m] < z.x - 1e-3) : []; if (o.length) b.ord = o.map(z => [T.mids[z.m], z.x, z.need]) }")
 
 open(p,'w').write(s); print('ok')
