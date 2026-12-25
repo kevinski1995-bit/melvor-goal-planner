@@ -1,10 +1,10 @@
 {
- "time": "2026-12-25T01:27",
- "stage": "plans",
+ "time": "2026-12-25T01:32",
+ "stage": "check",
  "cores": 4,
- "jobs": 2,
- "load": 5,
- "free": 4.3,
+ "jobs": 4,
+ "load": 7.1,
+ "free": 9.9,
  "lp": true,
  "trade": [
   "01:10:06 all99      1616.44 -> 1615.86 h, 241 s | exchange of 0.9 h: program 385.07 -> 384.44 h; plan none; 14 s FAIL 1 TypeError: U[k] is not iterable",
