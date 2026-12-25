@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T08:12",
+ "time": "2026-12-25T08:17",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 7.6,
+ "load": 4.9,
+ "free": 5.4,
  "lp": true,
  "trade": [
-  "08:07:47 range99    221.37 -> 221.37 h, 5 s | 138.35 to 198.35 h: 221.37 -> 221.37 h, free 0.74, program 0.00, 0 of 0 exchanges",
-  "08:08:11 all80      548.63 -> 548.63 h, 23 s | 0.00 to 127.94 h: 548.63 -> 548.63 h, free 125.85, program 125.74, 0 of 0 exchanges",
   "08:09:43 all99      1603.28 -> 1603.28 h, 92 s | 195.96 to 695.55 h: 1603.28 -> 1603.28 h, free 490.16, program 489.88, 0 of 0 exchanges",
   "08:09:50 astro99m_over 501.96 -> 501.96 h, 6 s | 407.81 to 470.35 h: 501.96 -> 501.96 h, free 69.87, program 69.87, 0 of 0 exchanges",
   "08:11:45 all90      910.77 -> 910.77 h, 115 s | 0.00 to 225.76 h: 910.77 -> 910.77 h, free 220.32, program 219.32, 0 of 7 exchanges",
-  "08:12:36 all99      1603.28 -> 1603.28 h, 50 s | 0.00 to 482.87 h: 1603.28 -> 1603.28 h, free 446.34, program 445.08, 0 of 0 exchanges"
+  "08:12:36 all99      1603.28 -> 1603.28 h, 50 s | 0.00 to 482.87 h: 1603.28 -> 1603.28 h, free 446.34, program 445.08, 0 of 0 exchanges",
+  "08:13:01 mine99m    465.96 -> 465.96 h, 10 s | 335.98 to 445.66 h: 465.96 -> 465.96 h, free 114.98, program 114.98, 0 of 0 exchanges",
+  "08:14:29 all99      1582.66 -> 1582.46 h, 88 s | 227.80 to 459.04 h: 1582.54 -> 1582.54 h, free 252.59, program 252.38, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:03:24 all99      1608.147 -> 1603.283 h 964 blocks 3082 | stretch 3.23/1856 later 0.64/1133 trim 0.61/272 omit 0.19/438 tidy 0.13/1059 sooner 0.03/415 unload 0.03/431 looks 0.01/532 coins 0.01/137 kitchen 0.00/158 hoi",
   "08:04:21 all60      141.141 -> 141.009 h 400 blocks 13475 | stretch 0.11/3549 omit 0.01/743 trim 0.01/29 hoist 0.00/170 relay 0.00/17 invest 0.00/910 coins 0.00/176 looks 0.00/303 forgo 0.00/280 kitchen 0.00/50 later 0.0",
-  "08:04:25 all99m_over 5929.764 -> 5916.439 h 3044 blocks 230 | later 3.06/992 ladder 3.01/914 rungs 2.97/1129 sooner 2.50/610 stretch 1.22/633 tidy 0.62/680 omit 0.47/227 looks 0.47/474 spread 0.13/307 trim 0.07/151 shift"
+  "08:04:25 all99m_over 5929.764 -> 5916.439 h 3044 blocks 230 | later 3.06/992 ladder 3.01/914 rungs 2.97/1129 sooner 2.50/610 stretch 1.22/633 tidy 0.62/680 omit 0.47/227 looks 0.47/474 spread 0.13/307 trim 0.07/151 shift",
+  "08:12:50 round 0: 17 goals, 300 s each"
  ]
 }
