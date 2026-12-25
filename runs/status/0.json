@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T10:11",
+ "time": "2026-12-25T10:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.5,
- "free": 3.1,
+ "load": 5.7,
+ "free": 4,
  "lp": true,
  "trade": [
-  "09:47:24 all99      1570.16 -> 1570.16 h, 135 s | 95.13 to 425.89 h: 1570.16 -> 1570.16 h, free 294.57, program 293.86, 0 of 0 exchanges",
-  "09:47:30 pray90     152.93 -> 152.93 h, 5 s | 20.59 to 80.59 h: 152.93 -> 152.93 h, free 0.79, program 0.00, 0 of 0 exchanges",
-  "09:55:59 all99      1570.16 -> 1570.05 h, 509 s | 122.65 to 1002.20 h: 1570.16 -> 1570.16 h, free 749.87, program 740.90, 0 of 4 exchanges",
   "10:00:38 all90      907.92 -> 907.92 h, 277 s | 200.38 to 347.78 h: 907.92 -> 907.92 h, free 81.16, program 80.91, 0 of 7 exchanges",
   "10:00:55 smith90    91.86 -> 91.86 h, 17 s | 11.96 to 71.96 h: 91.86 -> 91.86 h, free 73.08, program 73.05, 0 of 0 exchanges",
-  "10:04:49 all80      548.36 -> 548.36 h, 232 s | 151.65 to 411.34 h: 548.36 -> 548.36 h, free 190.15, program 204.27, 0 of 0 exchanges"
+  "10:04:49 all80      548.36 -> 548.36 h, 232 s | 151.65 to 411.34 h: 548.36 -> 548.36 h, free 190.15, program 204.27, 0 of 0 exchanges",
+  "10:12:59 all99      1569.84 -> 1569.55 h, 489 s | 0.00 to 1008.17 h: 1569.84 -> 1569.84 h, free 867.04, program 857.66, 0 of 2 exchanges",
+  "10:14:13 thiev90    104.96 -> 104.96 h, 73 s | 1.95 to 61.95 h: 104.96 -> 104.96 h, free 96.29, program 95.65, 0 of 7 exchanges",
+  "10:15:04 all90      905.76 -> 905.74 h, 50 s | 129.43 to 247.70 h: 905.76 -> 905.76 h, free 112.33, program 112.34, 0 of 0 exchanges"
  ],
  "plans": [
-  "10:08:44 dung_Volcanic_Cave 17.795 -> 17.743 h 78 blocks 87",
-  "10:09:16 dung_Bandit_Base 2.685 -> 2.671 h 48 blocks 555",
-  "10:10:01 item_Dragon_Platelegs_T_G 112.981 -> 111.847 h 138 blocks 71 | strive 0.98/16 tidy 0.05/15 kitchen 0.03/4 stretch 0.02/18 coins 0.00/2 unload 0.00/12 hoist 0.00/11 trim 0.00/0 looks 0.00/0 sooner 0.00/15 relay 0"
+  "10:13:44 dung_Hall_of_Wizards 4.412 -> 4.411 h 62 blocks 302",
+  "10:14:18 dung_Air_God_Dungeon 39.404 -> 39.405 h 129 blocks 72",
+  "10:15:43 item_Dragon_Scimitar 22.155 -> 21.291 h 103 blocks 113  22.2 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays"
  ]
 }
