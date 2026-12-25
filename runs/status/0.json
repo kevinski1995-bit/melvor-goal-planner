@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T07:11",
+ "time": "2026-12-25T07:16",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.2,
- "free": 5.8,
+ "load": 5.5,
+ "free": 6.8,
  "lp": true,
  "trade": [
-  "06:47:44 all99      1607.00 -> 1606.82 h, 438 s | 603.24 to 890.44 h: 1607.00 -> 1607.00 h, free 260.25, program 254.91, 0 of 7 exchanges",
   "06:53:29 dung_Impending_Darkness 1314.86 -> 1314.82 h, 344 s | 526.43 to 1312.74 h: 1314.86 -> 1314.82 h, free 35.19, program 32.88, 2 of 11 exchanges",
   "07:01:25 all99      1606.80 -> 1606.13 h, 474 s | 967.08 to 1365.25 h: 1606.80 -> 1606.80 h, free 188.20, program 186.97, 0 of 1 exchanges",
   "07:08:03 all90      910.77 -> 910.77 h, 397 s | 416.97 to 594.07 h: 910.77 -> 910.77 h, free 132.06, program 131.70, 0 of 0 exchanges",
   "07:09:13 fletch90   94.93 -> 94.93 h, 69 s | 0.00 to 60.00 h: 94.93 -> 94.93 h, free 61.72, program 60.78, 0 of 7 exchanges",
-  "07:10:32 all80      548.64 -> 548.64 h, 78 s | 79.17 to 209.36 h: 548.64 -> 548.64 h, free 88.53, program 88.47, 0 of 0 exchanges"
+  "07:10:32 all80      548.64 -> 548.64 h, 78 s | 79.17 to 209.36 h: 548.64 -> 548.64 h, free 88.53, program 88.47, 0 of 0 exchanges",
+  "07:16:09 all99      1605.16 -> 1604.35 h, 336 s | 14.21 to 396.65 h: 1605.16 -> 1605.16 h, free 368.06, program 364.95, 0 of 7 exchanges"
  ],
  "plans": [
-  "07:06:53 item_Carp  20.421 -> 20.421 h 30 blocks 481",
-  "07:07:45 astro60    6.080 -> 6.080 h 6 blocks 10653 astro70 6.1",
-  "07:08:15 astro70    13.374 -> 13.374 h 7 blocks 4622"
+  "07:15:01 all99      1606.131 -> 1604.351 h 964 blocks 38 | invest 0.76/82 looks 0.51/78 stretch 0.41/77 sooner 0.05/76 unload 0.04/54 forgo 0.00/75 relay 0.00/6 coins 0.00/0 guards 0.00/20 omit 0.00/75 tidy 0.00/75 kitch",
+  "07:15:19 item_Carp_Perfect 20.556 -> 20.552 h 34 blocks 139",
+  "07:16:11 astro80    30.429 -> 30.429 h 8 blocks 7414 astro90 30.4"
  ]
 }
