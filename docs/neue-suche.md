@@ -90,6 +90,27 @@ Manche Ausrüstung kommt nebenbei und nur knapp: die War Axe mit 1.07 Stück im 
 - Jetzt gilt in `sellTo` (planner.js): Ein Tausendstel GP zu wenig ist genug, und für einen Kauf wird auch Ware unter 1 GP verkauft. Gespeicherte Pläne spielen gleich.
 - Prüfung: `node js/lab/tools/edges.js <js> <Plan .json> <Zustand .json> <Ziel> <Teil/Teile> [erste] [weitere]` schneidet den Plan dort, wo ein Schritt endet (die ersten 60, dann 40 über den Rest verteilt), und repariert den Rest einmal wie `fit`. `WHOLE=1` rundet Stückzahlen und GP auf ganze Zahlen, `BACK=1` lässt den eben beendeten Schritt vorn stehen. `staleat.js` zeigt einen einzelnen Fall.
 
+## Reparatur langer Pläne nach einer Änderung (`close`, 25.12.2026 morgens, für Mod 0.5.15)
+
+- Befund: Eine winzige Änderung (10 min mehr, zwei Nachbarn vertauscht, ein kurzer Block weg) machte "Alle Skills 99" im Mittel 13.1 h länger, 11 von 48 Proben gingen nicht auf. Jetzt sind es 0.4 h und 1 von 96, bei "+ Masteries 99" 0.4 h statt 2.3 h und 0 von 48.
+- Der Modus gilt, wenn ein Plan aus einem alten entstand (`pl.from`, hier Plan B) und keine eigenen Preise mitbekommt. Er kennt aus Plan B, was jedes Ding dort wirklich gekostet hat (`costof`), was die späteren Blöcke noch brauchen (`heldby`) und wie es hier gleich zu machen wäre (`atonce`). `fairly` nimmt das Günstigste davon statt der Schätzung vom Start.
+- Fehlt wenig, läuft der Block ohne Trank, Tablet oder Gebet weiter (`e: 1`), wenn das weniger kostet als der Nachschub samt dem, was sonst nebenbei anfiele (`sideloss`, `forgone`, `eased`). Verlorene Erfahrung zählt voll, auch über die späteren Blöcke hinaus.
+- `unfought`: Ein Kampf ist keine Quelle für etwas, das eine Aktion als eigenes Produkt herstellt, ausser Plan B hat dafür gekämpft. `recipe(st, i, n, free)`: Slayer Coins, auf die spätere Blöcke zählen, sind für Knochen-Pakete nicht gratis.
+- `undressed`: Trug Plan B in einem Kampf Ausrüstung ab einem Level, das hier knapp verpasst ist, kommt dieses Level zuerst. Ohne das kämpfte ein Plan 100 h ohne Dragon-Rüstung, weil Defence 59 statt 60 war (+32 h).
+- `makeroom`, `crowds`, `berth`: Neue Beutesorten zählen mit dem Bankplatz, den sie für den Rest des Plans kosten.
+
+## Der laufende Plan auf Kredit (`loan`)
+
+- `P.loan(genes)` spielt die Liste eines laufenden Spiels und leiht an Ort und Stelle, was fehlt (Blöcke `{k: 'loan', t, i, n, own}`, nur innerhalb einer Reparatur). Das Ergebnis ist Plan B für die eigentliche Reparatur, die danach wie oben arbeitet, ohne `fresh` und ohne `tags`.
+- `B.T` minus geplante Restdauer ist echtes Pech (ein seltener Fund fängt neu an). Was die Reparatur darüber hinaus kostet, lässt sich mit `js/lab/tools/loanrep.js` Block für Block ansehen.
+- Worker: `lent` in `fit` (Vorlage js/lab/tools/worker_launch.py), der alte Weg nur, wenn das scheitert. 13 Spielstände von "Alle Skills 99": 12 gleich gut oder besser, 2- bis 6-mal schneller.
+
+## Was ohnehin gemacht wird, bringt auch Geld (`vend`, `doles`)
+
+- `vends(p)`: (h) ein Trainingsblock, dessen Ware niemand braucht, arbeitet eine Zeit lang für Geld; (m) ein Geldblock weicht einer Aktion, deren Erfahrung später gebraucht wird; (g) Handschuhe mit Ladungen für lange Blöcke. `vend` probiert sie der Reihe nach, `grind` hat das als eigene Arbeitsart. "Alle Skills 99": 1'604 h auf 1'591 h.
+- `doles(p)`: ohne mehr Platz im Mastery-Pool kosten die letzten Level (ab etwa 80 bis 94) mehr, als über 95 % in den Pool passt, also hilft der Pool dort nur der laufenden Aktion. Eine teure Aktion geht dann Level für Level, dazwischen füllt eine schnelle Aktion des Skills den Pool (`['fill', skill, xp]`, währenddessen nichts ausgeben). "+ Masteries 99" ohne Overflow-Mod: 6'328 h auf 6'256 h, fast alles davon Snape Grass für die Farming Potion.
+- Kräuter, die ein Hindernis kostet, kommen aus Farming (`T.boosts[].herbs`), sie brauchen weder Zeit noch Bankplatz.
+
 ## Prüfstand für laufende Pläne (js/lab/tools)
 
 - `roll.sh`: spielt einen Plan einige Stunden, plant im echten Worker neu, spielt weiter. Mit `mid16.js` und `LUCK=<Zahl>` fallen Drops und Marks zufällig statt im Mittel. Mit `mid17.js` und `PART=1` wird mitten in einem Schritt neu geplant, wie es das Spiel alle 10 min tut. Was ein Schritt ausdrücklich gesucht hat, ist danach sicher da, nur Nebenbei-Funde würfelt das Programm.
