@@ -1,18 +1,18 @@
 {
- "time": "2026-12-25T05:42",
+ "time": "2026-12-25T05:47",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 5.9,
+ "load": 4.6,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "05:29:10 all99      1608.23 -> 1608.21 h, 266 s | 752.47 to 1126.90 h: 1608.23 -> 1608.23 h, free 282.69, program 267.56, 0 of 7 exchanges",
-  "05:30:05 item_Gods_Enhancement_Scroll_Augmented 700.70 -> 700.70 h, 54 s | 215.91 to 303.22 h: 700.70 -> 700.70 h, free 37.92, program 37.62, 0 of 7 exchanges",
   "05:34:07 all90      912.74 -> 912.74 h, 242 s | 416.70 to 666.06 h: 912.74 -> 912.74 h, free 135.60, program 134.65, 0 of 7 exchanges",
   "05:35:47 all99      1608.21 -> 1608.21 h, 99 s | 310.38 to 711.72 h: 1608.21 -> 1608.21 h, free 364.41, program 364.25, 0 of 0 exchanges",
   "05:36:12 range90    122.61 -> 122.61 h, 25 s | 25.39 to 85.39 h: 122.61 -> 122.61 h, free 4.95, program 4.95, 0 of 0 exchanges",
-  "05:42:11 all99      1608.21 -> 1608.16 h, 358 s | exchange of 2.1 h: program 593.92 -> 593.21 h; plan 1618.19 h, 9.98 h; 9 s FAIL 1 TypeError: U[k] is not iterable"
+  "05:42:11 all99      1608.21 -> 1608.16 h, 358 s | exchange of 2.1 h: program 593.92 -> 593.21 h; plan 1618.19 h, 9.98 h; 9 s FAIL 1 TypeError: U[k] is not iterable",
+  "05:44:47 all90      912.73 -> 912.73 h, 155 s | 0.00 to 238.28 h: 912.73 -> 912.73 h, free 216.92, program 215.43, 0 of 7 exchanges",
+  "05:44:53 astro99m   507.61 -> 507.61 h, 6 s | 131.34 to 204.99 h: 507.61 -> 507.61 h, free 103.43, program 103.43, 0 of 0 exchanges"
  ],
  "plans": [
   "02:52:46 round 0: 17 goals, 300 s each",
