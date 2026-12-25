@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T02:30",
+ "time": "2026-12-25T02:35",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.6,
- "free": 4.6,
+ "load": 6.1,
+ "free": 5.7,
  "lp": true,
  "trade": [
-  "02:13:27 all99      1615.84 -> 1615.57 h, 404 s | 34.43 to 901.38 h: 1615.84 -> 1615.84 h, free 775.85, program 768.54, 0 of 7 exchanges",
-  "02:14:27 def99      213.51 -> 213.51 h, 59 s | 4.31 to 64.31 h: 213.51 -> 213.51 h, free 7.95, program 7.56, 0 of 7 exchanges",
   "02:19:24 all99      1615.56 -> 1615.45 h, 296 s | 757.01 to 1133.85 h: 1615.56 -> 1615.56 h, free 285.56, program 271.64, 0 of 7 exchanges",
   "02:23:55 all90      918.44 -> 918.44 h, 270 s | 450.65 to 603.46 h: 918.44 -> 918.44 h, free 104.94, program 104.89, 0 of 0 exchanges",
   "02:25:06 fire99m_over 779.53 -> 779.53 h, 70 s | 235.13 to 595.32 h: 779.53 -> 779.53 h, free 370.88, program 370.75, 0 of 0 exchanges",
-  "02:26:34 all80      550.41 -> 550.41 h, 87 s | 0.00 to 161.75 h: 550.41 -> 550.41 h, free 158.90, program 157.29, 0 of 7 exchanges"
+  "02:26:34 all80      550.41 -> 550.41 h, 87 s | 0.00 to 161.75 h: 550.41 -> 550.41 h, free 158.90, program 157.29, 0 of 7 exchanges",
+  "02:33:53 all99      1615.45 -> 1615.25 h, 438 s | 223.62 to 1273.43 h: 1615.45 -> 1615.45 h, free 811.19, program 766.54, 0 of 7 exchanges",
+  "02:34:15 hp80       105.35 -> 105.35 h, 21 s | 0.00 to 60.00 h: 105.35 -> 105.35 h, free 9.43, program 350.41, 0 of 0 exchanges"
  ],
  "plans": [
-  "02:28:18 item_Ancient_Ring_Of_Mastery 59.723 -> 59.709 h 28 blocks 9348 | sooner 0.01/31 strive 0.00/45 anneal 0.00/30 unload 0.00/0 later 0.00/0 omit 0.00/1 trim 0.00/0 relay 0.00/4 guards 0.00/0 looks 0.00/0 kitchen 0.",
-  "02:28:49 all99m_over 5940.362 -> 5939.305 h 3076 blocks 7 | ladder 3.79/75 later 0.71/77 invest 0.13/128 stretch 0.08/65 trim 0.07/80 shift 0.00/78 rotate 0.00/82 rungs 0.00/76 kitchen 0.00/77 relay 0.00/0 hoist 0.00/76",
-  "02:29:19 cook20     1.275 -> 1.275 h 8 blocks 5652"
+  "02:29:19 cook20     1.275 -> 1.275 h 8 blocks 5652",
+  "02:31:55 smith90    93.590 -> 93.305 h 98 blocks 1803  93.5 | sooner 0.08/33 strive 0.04/31 tidy 0.03/5 later 0.00/3 trim 0.00/0 forgo 0.00/2 guards 0.00/0 looks 0.00/0 omit 0.00/3 coins 0.00/0 invest 0.00/15 relay 0.00/",
+  "02:34:29 item_Ancient_Ring_Of_Skills 59.796 -> 59.796 h 32 blocks 3402 | strive 0.00/30 omit 0.00/3 unload 0.00/0 sooner 0.00/37 hoist 0.00/3 invest 0.00/32 trim 0.00/0 coins 0.00/0 guards 0.00/0 later 0.00/1 relay 0.00/"
  ]
 }
