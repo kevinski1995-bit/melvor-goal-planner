@@ -1119,7 +1119,7 @@ class Search extends Planner {
     } return p
   }
   /* what the search keeps between its turns (see strive). seeds: lists of blocks from plans made for something like this, they are tried one after another */
-  offer(seeds = []) { const S = this.lines ||= { jobs: new Map(), side: [], past: [], open: [], wait: [], todo: [...this.stylish() ? ['style'] : [], 'left', 'tools', 'capes', 'forgo', 'cut', 'tidy', 'press', 'hoist', 'relay', 'omit', 'sooner'], turn: 1, dry: 0, begun: 0, count: {}, vain: new Map() }; for (const l of seeds) { const g = this.stale(l, this.start_); S.open.push({ g, p: this.plan(g.map(x => ({ ...x }))), k: 0, t: 0 }) } return S }
+  offer(seeds = []) { const S = this.lines ||= { jobs: new Map(), side: [], past: [], open: [], wait: [], todo: ['rival', 'style', 'zeal', 'ration', 'left', 'tools', 'capes', 'forgo', 'cut', 'tidy', 'press', 'hoist', 'relay', 'omit', 'sooner'], turn: 1, dry: 0, begun: 0, count: {}, vain: new Map() }; for (const l of seeds) { const g = this.stale(l, this.start_); S.open.push({ g, p: this.plan(g.map(x => ({ ...x }))), k: 0, t: 0 }) } return S }
   /* several first plans, each brushed for a moment; the best one is returned, the others stay as lines for strive. seeds: lists of blocks from plans made for something like this (a new character on the same way); one is made to fit first, strive takes them over in the thorough way, too */
   launch(secs, tries = 400, seeds = [], say = null) {
     this.slotsBy = null; let t0 = Date.now(), top = Infinity; const el = () => (Date.now() - t0) / 1000, l = [], fit = [], each = Math.max(0.4, secs * 0.1), S = this.offer(seeds), least = () => Math.min(...l.concat(fit).map(z => z.p.T))
@@ -1151,7 +1151,7 @@ class Search extends Planner {
     const on = (z, d, first) => { const t = Date.now(); this.lines = z.S; z.S.begun = 9; this.mix = [0, 0, 0, 1]; if (d > 0.1) { if (first) { z.S.todo = z.S.todo.filter(m => m !== 'left' && m !== 'tools'); z.p = this.forgo(this.outfitting(this.leavings(z.p, 0.15 * d), 0.2 * d), 0.25 * d, () => {}).p } z.p = this.strive(z.p, first ? 0.4 * d : d) } z.s = this.score(z.p); z.t += (Date.now() - t) / 1000; this.mix = mix; tell(z.p) }
     for (const f of lists) {
       this.lines = null; this.slotsBy = null; const t = Date.now(), g = typeof f === 'function' ? f() : f, z = { g, S: this.offer(), p: null, t: 0 }; this.due = t + 1000 * Math.max(3, 2 * each); try { z.p = this.fitted(this.stale(g, this.start_), l.length ? 3 * Math.min(...l.map(z => z.p.T)) : Infinity, 400, l.length ? null : tell) } finally { this.due = 0 } if (!z.p) continue
-      if (!l.length) tell(z.p); l.push(z); on(z, each - (Date.now() - t) / 1000, true)
+      if (!l.length) tell(z.p); l.push(z); on(z, Math.max(0.5 * each, each - (Date.now() - t) / 1000), true)
     } if (!l.length) { this.lines = was; return null }
     for (let r = l.slice(); r.length > 1;) { r.sort((a, b) => a.s - b.s); r = r.slice(0, Math.ceil(r.length / 2)); for (const z of r) on(z, each) }
     l.sort((a, b) => a.s - b.s); const S = this.lines = l[0].S; S.begun = 0; if (this.under) S.wait = l.filter(z => z.s < 1.4 * l[0].s).map(z => z.g); S.side.push(...l.slice(1).map(z => ({ p: z.p, n: 'seed', t: z.t, s: z.s, g: z.g, old: true }))); return l[0].p
@@ -1191,8 +1191,8 @@ class Search extends Planner {
   /* The search goes on for secs seconds from plan p. Two kinds of work: on the best plan, always what gained the most per second lately (now and then something else), and on lines of their own (branch), which get time as long as they come closer; the longer
      nothing is gained on the best plan, the more. Called again, it goes on where it stopped. Returns the best plan */
   strive(best, secs, log = 0) {
-    const end = Date.now() + 1000 * secs, R = this.rng, now = () => Date.now(), S = this.offer(), J = { capes: [3, (p, s) => this.capes(p, s)], left: [1.5, (p, s) => this.leavings(p, s)], tools: [1.5, (p, s) => this.outfitting(p, s)], anneal: [3, (p, s) => this.anneal(p, s, 0.015)], heat: [3, (p, s) => this.anneal(p, s, 0.04)], press: [1.5, (p, s) => this.press(p, s)], tidy: [1.2, (p, s) => this.tidy(p, s)], relay: [1.2, (p, s) => this.relay(p, s)], cut: [0.8, (p, s) => this.cutback(p, s, 0.005)], hoist: [1.5, (p, s) => this.hoist(p, s)], sooner: [1.5, (p, s) => this.sooner(p, s)], forgo: [S.rest === false ? 1 : 5, (p, s) => { const all = S.rest !== false, z = this.forgo(p, s, () => {}, all ? 0.01 : 1e-4, S.vain); if (all) { S.pure = (S.pure || 0) + s; S.rest = z.stat.rest && S.pure < 12 } return z.p }], omit: [Math.max(1.5, Math.min(7, best.genes.length / 40)), (p, s) => { const t = Date.now(), z = this.omit(p, s, () => {}, S.omits ||= new Map()); S.spare = z.stat.rest; S.spared = (S.spared || 0) + (Date.now() - t) / 1000; return z.p }], cross: [1, (p, s) => this.cross(p, [...S.side.map(z => z.p), ...S.past], s)], excess: [0.8, (p, s) => this.excess(p, s)], vend: [1.2, (p, s) => this.vend(p, s)], style: [3, (p, s) => this.restyle(p, s)] }
-    if (!S.jobs.size) for (const [m, g] of [...this.stylish() ? [['style', 0.03]] : [], ['anneal', 0.02], ['heat', 0.015], ['press', 0.03], ['tidy', 0.015], ['relay', 0.015], ['cut', 0.015], ['hoist', 0.015], ['sooner', 0.015], ['forgo', 0.015], ['omit', 0.01], ['cross', 0.015], ['excess', 0.02], ['vend', 0.03]]) S.jobs.set(m, [g * 2, 2])      // what each job gained (share of the plan) in how many seconds, older ones count less and less
+    const end = Date.now() + 1000 * secs, R = this.rng, now = () => Date.now(), S = this.offer(), J = { capes: [3, (p, s) => this.capes(p, s)], left: [1.5, (p, s) => this.leavings(p, s)], tools: [1.5, (p, s) => this.outfitting(p, s)], anneal: [3, (p, s) => this.anneal(p, s, 0.015)], heat: [3, (p, s) => this.anneal(p, s, 0.04)], press: [1.5, (p, s) => this.press(p, s)], tidy: [1.2, (p, s) => this.tidy(p, s)], relay: [1.2, (p, s) => this.relay(p, s)], cut: [0.8, (p, s) => this.cutback(p, s, 0.005)], hoist: [1.5, (p, s) => this.hoist(p, s)], sooner: [1.5, (p, s) => this.sooner(p, s)], forgo: [S.rest === false ? 1 : 5, (p, s) => { const all = S.rest !== false, z = this.forgo(p, s, () => {}, all ? 0.01 : 1e-4, S.vain); if (all) { S.pure = (S.pure || 0) + s; S.rest = z.stat.rest && S.pure < 12 } return z.p }], omit: [Math.max(1.5, Math.min(7, best.genes.length / 40)), (p, s) => { const t = Date.now(), z = this.omit(p, s, () => {}, S.omits ||= new Map()); S.spare = z.stat.rest; S.spared = (S.spared || 0) + (Date.now() - t) / 1000; return z.p }], cross: [1, (p, s) => this.cross(p, [...S.side.map(z => z.p), ...S.past], s)], excess: [0.8, (p, s) => this.excess(p, s)], vend: [1.2, (p, s) => this.vend(p, s)], style: [3, (p, s) => this.restyle(p, s)], zeal: [1.5, (p, s) => this.zeal(p, s)], ration: [1.5, (p, s) => this.ration(p, s)], rival: [2, (p, s) => this.rival(p, s)] }
+    if (!S.jobs.size) for (const [m, g] of [...this.stylish(best) ? [['style', 0.03]] : [], ...best.genes.some(x => x.k === 'do' && x.a !== 'AGI' && this.styleof(x) >= 0) ? [['zeal', 0.02], ['ration', 0.02], ['rival', 0.02]] : [], ['anneal', 0.02], ['heat', 0.015], ['press', 0.03], ['tidy', 0.015], ['relay', 0.015], ['cut', 0.015], ['hoist', 0.015], ['sooner', 0.015], ['forgo', 0.015], ['omit', 0.01], ['cross', 0.015], ['excess', 0.02], ['vend', 0.03]]) S.jobs.set(m, [g * 2, 2])      // what each job gained (share of the plan) in how many seconds, older ones count less and less
     const note = (m, was, q, t) => { const c = S.count[m] ||= [0, 0, 0]; c[0]++; c[1] += (now() - t) / 1000; if (q < was) c[2] += Math.log(was / q) }
     if (S.by !== this.slotsBy && (S.by = this.slotsBy)) for (const z of S.side) { const q = this.plan(z.p.genes), t = now(); z.s = Infinity; if (t > end - 700 * secs) continue; if (this.repair(q, 2 * best.T, 0, 60)) { z.p = q; z.s = this.score(q) } }      // early slots were bought in the best plan (roomy): the others have to buy them as well
     S.all = (S.all || 0) + secs; for (let left = secs; left > 0.05; left = (end - now()) / 1000) {
@@ -1202,6 +1202,9 @@ class Search extends Planner {
       }
       if (S.sold !== best && left > 0.2 && (S.count.vend || [0, 0])[1] < 0.2 * S.all) {      // what is made anyway pays for something
         S.sold = best; const p = this.vend(best, Math.min(1.5, left)), s = this.score(p); if (s < was - 1e-6) best = S.sold = p; note('vend', was, this.score(best), t); if (log && s < was - 1) console.log('   vend', (was / 3600).toFixed(2), '->', (s / 3600).toFixed(2)); continue
+      }
+      if (S.jobs.has('zeal') && S.pray !== best && left > 0.3 && !S.todo.includes('zeal') && (S.count.zeal || [0, 0])[1] < 0.1 * S.all) {      // the long fights of a new best plan
+        S.pray = best; let p = (S.vie = !S.vie) ? this.rival(best, Math.min(1, left)) : this.zeal(best, Math.min(1, left)); p = this.ration(p, Math.min(1, left)); const s = this.score(p); if (s < was - 1e-6) best = S.pray = p; note('zeal', was, this.score(best), t); if (log && s < was - 1) console.log('   zeal', (was / 3600).toFixed(2), '->', (s / 3600).toFixed(2)); if (s < was - 1e-6) continue
       }
       if (this.T.step && S.swept !== best && left > 0.2) {      // small steps that gather something for much later go to where it is used (defer)
         S.swept = best; const n = this.litter(best); if (n > (S.crumbs || 0)) { const p = this.defer(best, Math.min(1.5, left)), s = this.score(p); if (s < was - 1e-6) best = S.swept = p; S.crumbs = this.litter(best); note('defer', was, this.score(best), t); if (log) console.log('   defer', n, '->', S.crumbs, (was / 3600).toFixed(2), '->', (this.score(best) / 3600).toFixed(2)); continue } S.crumbs = n
@@ -1293,7 +1296,8 @@ class Search extends Planner {
     }
   }
   /* blocks that fight for a fixed time: until the experience they reach, or better gear would not make them any shorter */
-  bouts(p) {
+  bouts(p, share = 0) {      // share: only when they take more than that part of the plan
+    if (share && !(p.genes.reduce((t, x, k) => t + (x.k === 'do' && x.u[0] === 'sec' && x.u[1] !== 1 && x.a !== 'AGI' && this.act(x.a).kind === 'combat' ? p.snap[k + 1][0] - p.snap[k][0] : 0), 0) > share * p.T)) return p
     const q = this.plan(p.genes.map((x, k) => {
       if (x.k !== 'do' || x.u[0] !== 'sec' || x.u[1] === 1 || x.a === 'AGI') return x; const a = this.act(x.a); if (a.kind !== 'combat') return x; const A = p.snap[k][1].xp, B = p.snap[k + 1][1].xp; let s = -1, m = 1000
       for (const [y] of this.T.styles[a.style].gain) if (y !== this.HP && B[y] - A[y] > m && this.gXp[y] > A[y]) { m = B[y] - A[y]; s = y } return s < 0 ? x : { ...x, u: ['xp', s, B[s] >= this.gXp[s] - 0.01 ? this.gXp[s] : B[s] * (1 - 1e-10)] }
@@ -1385,23 +1389,83 @@ class Search extends Planner {
     } stat.to = p.T; return p
   }
   /* Attack, Strength and Defence are trained by the same fights, only the attack style differs, and the order matters: Strength first makes every later fight faster. No other move changes the style, because the levels asked for later have to
-     change with it. Here a long fight takes the style of a skill that is trained later, and the first later fight of that skill makes up for what is missing of the first one. The longest fights first */
+     change with it. Here a long fight takes the style of a skill that is trained later; what is then missing of the first skill comes from its last fight, from the same fight later or from the first later one of the other skill. The longest fights first */
   /* skill -> attack style that trains it */
   stances() { return this.stances_ ||= Object.fromEntries([['Attack', 'Stab'], ['Strength', 'Slash'], ['Defence', 'Block']].map(([s, a]) => [this.T.skills.indexOf('melvorD:' + s), a])) }
-  /* is it worth looking at the order? Goals with two or more of these skills */
-  stylish() { const M = this.stances(), l = this.goal.xp; return l.filter(z => M[z[0]]).length > 1 }
+  /* is it worth looking at the order? Goals with two or more of these skills, or a plan that fights for two of them for more than 1 % of its time each (Strength 99 trains Attack on the way) */
+  stylish(p = null) {
+    const M = this.stances(), t = {}; if (this.goal.xp.filter(z => M[z[0]]).length > 1) return true; if (!p || !p.snap || p.snap.length <= p.genes.length) return false
+    p.genes.forEach((x, k) => { const s = x.k === 'do' && x.a !== 'AGI' ? this.styleof(x) : -1; if (M[s]) t[s] = (t[s] || 0) + p.snap[k + 1][0] - p.snap[k][0] }); return Object.values(t).filter(d => d > 0.01 * p.T).length > 1
+  }
   restyle(p, secs = 8, stat = this.restyle_ = { from: p.T, tried: 0, ok: 0 }, vain = this.styled_ ||= new WeakMap()) {
     const end = Date.now() + secs * 1000, M = this.stances(), K = Object.keys(M).map(Number), of = x => { if (x.k !== 'do' || x.a === 'AGI') return -1; const s = x.a.slice(x.a.lastIndexOf(':') + 1), b = K.find(b => M[b] === s); return b === undefined ? -1 : b }, to = (x, b) => x.a.slice(0, x.a.lastIndexOf(':') + 1) + M[b]
+    const own = p; p = this.bouts(p, 0.002)      // a fight for a fixed time would not get shorter when another one takes over its XP
     for (let n = 0; n < 200 && Date.now() < end; n++) {
       const g = p.genes, N = g.length, last = p.snap[N][1].xp, dur = k => p.snap[k + 1][0] - p.snap[k][0], l = [], S = g.map(of)
-      for (let k = 0; k < N; k++) { const a = S[k], d = a < 0 ? 0 : dur(k); if (!(d > Math.max(300, 0.001 * p.T))) continue; for (const b of K) { if (b === a || !(last[b] > p.snap[k + 1][1].xp[b] + 1) || vain.get(g[k])?.has(b)) continue; const y = to(g[k], b); if (!this.act(y)) continue
+      for (let k = 0; k < N; k++) { const a = S[k], d = a < 0 ? 0 : dur(k); if (!(d > Math.max(300, 0.001 * p.T))) continue; for (const b of K) { if (b === a || !(last[b] > p.snap[k + 1][1].xp[b] + 1) || vain.get(g[k])?.has(b)) continue; const y = to(g[k], b); if (!this.T.tiers[y] || !this.act(y)) continue
         let h = 0, j = -1; for (let i = k + 1; i < N; i++) if (S[i] === b && dur(i) > 60) { h += dur(i); if (j < 0 && dur(i) > 0.05 * d) j = i } if (h > 120) l.push({ k, a, b, j, y, h: Math.min(d, h) }) } }
       if (!l.length) break; l.sort((x, y) => y.h - x.h); const z = l[0], { k, a, b, j, y } = z, x = g[k], s0 = p.snap[k][1], s1 = p.snap[k + 1][1]; if (!vain.has(x)) vain.set(x, new Set()); vain.get(x).add(b)
       const act = this.act(y), r = this.fight(s0, act, undefined, undefined, undefined, null, x.c || 0); if (!r || typeof r === 'string') continue
-      const got = this.xpr(act, r, b) * dur(k), u = x.u[0] === 'xp' && x.u[1] === a ? ['xp', b, Math.min(last[b], s0.xp[b] + got)] : x.u, q = this.clone(p), { slims } = this
-      q.genes = g.flatMap((v, i) => i === k ? [{ ...x, a: y, u }] : i === j ? [v, { ...this.do(this.act(to(v, a)) || this.act(x.a), ['xp', a, p.snap[j + 1][1].xp[a]]), c: v.c, h: v.h, e: v.e, w: v.w }] : [v]); stat.tried++; let ok
-      this.slims = false; try { ok = this.repair(q, stat.far || p.T, k, 80) } finally { this.slims = slims } stat.log && stat.log(ok ? q.T : 0, z, q, p); if (ok && q.T < p.T - 1) { p = q; stat.ok++ }
-    } stat.to = p.T; return p
+      const got = this.xpr(act, r, b) * dur(k), u = x.u[0] === 'xp' && x.u[1] === a ? ['xp', b, Math.min(last[b], s0.xp[b] + got)] : x.u, { slims } = this
+      /* what makes up for the missing XP: nothing of its own (the last fight of that skill gets longer, what a level is needed for before asks for it), the same fight later, or the later one in the other style */
+      const more = j < 0 ? [null] : [null, x.a, ...to(g[j], a) !== x.a && this.act(to(g[j], a)) ? [to(g[j], a)] : []]; let best = null; this.slims = false
+      try { for (const m of more) { const q = this.clone(p); q.genes = g.flatMap((v, i) => i === k ? [{ ...x, a: y, u }] : i === j && m ? [v, m === x.a ? { ...x, u: ['xp', a, p.snap[j + 1][1].xp[a]] } : { ...this.do(this.act(m), ['xp', a, p.snap[j + 1][1].xp[a]]), c: v.c, h: v.h, e: v.e, w: v.w }] : [v]); stat.tried++
+        const ok = this.repair(q, best ? best.T : stat.far || p.T, k, 80); stat.log && stat.log(ok ? q.T : 0, z, q, p, m); if (ok && q.T < (best ? best.T : p.T) - 1) best = q } } finally { this.slims = slims }
+      if (best) { p = best; stat.ok++ }
+    } if (!(this.score(p) < this.score(own))) p = own; stat.to = p.T; return p
+  }
+  /* the skill a fight trains by its style, -1: no fight */
+  styleof(x) { const n = x.a.slice(x.a.lastIndexOf(':') + 1), M = this.stances(); if (!/^(combat|dungeon|tasks):/.test(x.a)) return -1; for (const i of Object.keys(M)) if (M[i] === n) return +i; return 19 }
+  /* The long fights with other prayers, potions or tablets, most promising first: what the faster kills save, less what the prayer points cost (about 0.05 s each, late in a plan they come from the coins of the fights). One change of a variant at random finds them too rarely.
+     What did not help is remembered (this.zeal_) as long as the plan is about as long */
+  zeal(p, secs = 3, stat = null) {
+    const end = Date.now() + 1000 * secs, { slims, due } = this, old = this.zeal_ ||= new Set(); this.slims = false
+    try {
+      for (let more = true; more && Date.now() < end;) {
+        more = false; const l = [], e = Math.round(40 * Math.log(p.T)); p.genes.forEach((x, k) => {
+          const s = x.k === 'do' && x.a !== 'AGI' ? this.styleof(x) : -1, t = s < 0 ? 0 : p.snap[k + 1][0] - p.snap[k][0]; if (!(t > 0.01 * p.T)) return
+          const a = this.act(x.a), st = p.snap[k][1], f = c => { const r = this.fight(st, a, undefined, undefined, undefined, null, c); return !r || typeof r === 'string' ? null : r }, r0 = f(x.c || 0), q0 = r0 ? this.xpr(a, r0, s) : 0; if (!(q0 > 0)) return
+          for (let c = 0; c < this.vars.length; c++) if (c !== (x.c || 0)) { const r = f(c), q = r ? this.xpr(a, r, s) : 0; if (!(q > q0)) continue; const u = t * q0 / q, g = t - u - 0.05 * Math.max(0, (r.pp || 0) * u - (r0.pp || 0) * t); if (g > 30) l.push({ k, c, g, n: e + x.a + Math.round(st.xp[s] / 1000) + ' ' + (x.c || 0) + ' ' + c }) }
+        }); l.sort((x, y) => y.g - x.g)
+        for (const z of l) {
+          if (Date.now() > end) break; if (old.has(z.n)) continue; old.add(z.n); const q = this.clone(p); q.genes[z.k] = { ...p.genes[z.k], c: z.c }; this.due = Math.min(due || Infinity, end + 500, Date.now() + 1000); if (stat) stat.tried++
+          const ok = this.repair(q, p.T + 0.5 * z.g, z.k, 60); this.due = due; const r = ok && q.T > p.T ? this.excess(q, 0.2) : q; if (stat && stat.log) stat.log(z, p, ok ? r : null, q); if (ok && this.score(r) < this.score(p) - 1e-6) { if (stat) stat.ok++; p = r; more = true; break }
+        }
+      }
+    } finally { this.slims = slims; this.due = due }
+    return p
+  }
+  /* the fights of an attack style: [block key, ..] */
+  foes(style) { if (!this.foes_) { this.foes_ = {}; for (const k in this.T.tiers) if (/^(combat|dungeon|tasks):/.test(k)) (this.foes_[k.slice(k.lastIndexOf(':') + 1)] ||= []).push(k) } return this.foes_[style] || [] }
+  /* Long fights for experience against another monster. The search looks for a monster with the prices of the start, where food is dear, and so it stays with one that hardly hits although food for thousands of hours lies in the bank later on.
+     Here every long fight is held against all others of its style at that moment: food that nobody eats until the end costs nothing, slayer coins that stay until the end neither. The most promising first, each made to fit */
+  rival(p, secs = 4, stat = null) {
+    const T = this.T, H = 3600, end = Date.now() + 1000 * secs, { slims, due } = this, old = this.rival_ ||= new Set(), C = T.coins; this.slims = false
+    try {
+      p = this.bouts(p, 0.002)
+      for (let more = true; more && Date.now() < end;) {
+        more = false; const N = p.genes.length, l = [], e = Math.round(100 * Math.log(p.T)), food = new Float64Array(N + 1), coin = new Float64Array(N + 1); let a0 = Infinity, b0 = Infinity
+        for (let k = N; k >= 0; k--) { const it = p.snap[k][1].items; let s = 0; for (const [i] of T.food) s += it[i] * this.foodHeal[i]; food[k] = a0 = Math.min(a0, s); coin[k] = b0 = Math.min(b0, it[C] || 0) }
+        for (let k = 0; k < N; k++) {
+          const x = p.genes[k], s = x.k === 'do' && x.a !== 'AGI' && x.u[0] === 'xp' ? this.styleof(x) : -1, t = s < 0 ? 0 : p.snap[k + 1][0] - p.snap[k][0]; if (!(t > Math.max(300, 0.001 * p.T))) continue
+          const st = p.snap[k][1], lv = this.levels(st), eq = this.worn(st), ek = eq.k ?? eq.join(), f = (a, c) => { const r = this.fight(st, a, lv, eq, ek, null, c); return !r || typeof r === 'string' ? null : r }, sk = x.u[1], a = this.act(x.a), r0 = f(a, x.c || 0), q0 = (p.snap[k + 1][1].xp[sk] - st.xp[sk]) / t; if (!r0 || !(q0 > 0)) continue
+          const eats = Math.max(0, food[k + 1]), c0 = r0.n ? this.item(r0, C) : 0, z = []; let cf = -1
+          for (const y of this.foes(x.a.slice(x.a.lastIndexOf(':') + 1))) {
+            if (y === x.a) continue; const b = this.act(y); if (b.event || !(b.reqs || []).every(q => this.has(st, q))) continue; let best = null
+            for (const c of x.c ? [x.c, 0] : [0]) { const r = f(b, c), q = r ? this.xpr(b, r, sk) : 0; if (!(q > 1.02 * q0)) continue; const u = t * q0 / q, m = Math.max(0, r.need * u - eats - r0.need * t); if (cf < 0 && m > 0) { const was = this.priced(); this.quote(st); cf = this.cf; this.priced(was) } const w = Math.max(0, c0 * t - this.item(r, C) * u - coin[k + 1]), g = t - u - (m > 0 ? m * cf : 0) - 0.08 * w - 0.05 * Math.max(0, (r.pp || 0) * u - (r0.pp || 0) * t); if (g > 60 && (!best || g > best.g)) best = { k, y, c, g } }
+            if (best) z.push(best)
+          }
+          z.sort((u, v) => v.g - u.g); for (const b of z.slice(0, 4)) l.push(b)
+        }
+        l.sort((x, y) => y.g - x.g)
+        for (const z of l) {
+          if (Date.now() > end) break; const x = p.genes[z.k], n = e + x.a + Math.round(p.snap[z.k][1].xp[x.u[1]] / 1000) + z.y + z.c; if (old.has(n)) continue; old.add(n); const q = this.clone(p); q.genes = p.genes.slice(); q.genes.splice(z.k, 1, ...this.dine(p, p.snap[z.k][0], p.snap[z.k][1], { ...x, a: z.y, c: z.c, f: undefined, fed: undefined }))      // (it eats what would be left over)
+          this.due = Math.min(due || Infinity, end + 500, Date.now() + 1500); if (stat) stat.tried++; const ok = this.repair(q, p.T + 0.5 * z.g, z.k, 80); this.due = due; const r = ok && q.T > p.T - 0.5 * z.g ? this.excess(q, 0.3) : q; if (stat && stat.log) stat.log(z, p, ok ? r : null, q)
+          if (ok && this.score(r) < this.score(p) - 1e-6) { if (stat) stat.ok++; p = r; more = true; break }
+        }
+      }
+    } finally { this.slims = slims; this.due = due }
+    return p
   }
   /* What one part of a list for several goals opens for the others: a level that is reached there allows a cape, a tool or an upgrade that makes later steps faster, and no list made for one goal knows of it. Each is bought where its
      levels are reached, if it saves clearly more than it costs. The list is played on credit for that */
@@ -1581,8 +1645,8 @@ class Search extends Planner {
   /* A long plan (some hundred blocks) goes on for secs seconds: single kinds of work, each in pieces of some seconds. First what brings something most of the time (tools and small steps of the first hours, steps that can be done without), then whatever gained the most per second lately, now and then something else.
      A kind that looked at everything without finding anything waits until the plan has changed. more: further kinds {name: [seconds, (plan, seconds) => plan]}. Called again, it goes on where it stopped. Returns the best plan */
   grind(best, secs, more = {}, log = 0) {
-    const end = Date.now() + 1000 * secs, R = this.rng, few = this.goal.xp.length < 8, S = this.mill ||= { jobs: new Map(), vain: new Map(), out: new Map(), first: ['defer', ...this.T.step ? ['clearing'] : [], ...few ? [...this.stylish() ? ['style'] : [], 'omit', 'forgo', ...more.strive ? ['strive'] : []] : [], 'outset', 'excess', ...this.mg.length ? ['byhand'] : [], ...!few && this.stylish() ? ['style'] : [], 'ration', 'unspent', 'shed', 'vend', 'forgo', 'quest', 'remade', 'banks', 'lazy', 'bounded', 'outset', 'sift', 'forgo', ...best.genes.length < 700 ? ['omit'] : [], ...Object.keys(more).filter(m => m !== 'afresh'), 'tidy', 'sooner', 'front', 'tooled', 'anneal'], n: 0, count: {}, still: new Map() }
-    const J = { forgo: [8, (p, s) => { const z = this.forgo(p, s, () => {}, 1e-4, S.vain); S.rest = z.stat.rest; return z.p }], tooled: [6, (p, s) => this.tooled(p, s)], lazy: [4, (p, s) => this.lazy(p, s)], defer: [10, (p, s) => this.defer(p, s)], clearing: [20, p => this.clearing(p)], banks: [8, (p, s) => this.banks(p, s)], shed: [8, (p, s) => this.shed(p, s)], sift: [6, (p, s) => this.sift(p, s)], tidy: [6, (p, s) => this.tidy(p, s)], omit: [6, (p, s) => { const z = this.omit(p, s, undefined, S.omits ||= new Map()); S.spare = few && z.stat.rest; return z.p }], sooner: [6, (p, s) => this.sooner(p, s)], front: [6, (p, s) => this.front(p, s, S.n % 2 ? 48 : 12)], bounded: [6, (p, s) => this.bounded(p, s)], excess: [6, (p, s) => this.excess(p, s)], ration: [12, (p, s) => this.ration(p, s)], unspent: [12, (p, s) => this.unspent(p, s)], capes: [10, (p, s) => this.capes(p, s)], ...this.mg.length ? { byhand: [12, (p, s) => this.byhand(p, s)] } : {}, ...this.stylish() ? { style: [8, (p, s) => this.restyle(p, s)] } : {}, quest: [this.T.step ? 12 : Math.min(180, Math.max(30, 8e-6 * best.T)), (p, s) => this.quest(p, s)], remade: [this.T.step ? 12 : Math.min(60, Math.max(12, 3e-6 * best.T)), (p, s) => this.remade(p, s)], vend: [8, (p, s) => { const v = S.duds ||= new Set(); if (v.size > 5000) v.clear(); return this.vend(p, s, undefined, v) }], outset: [7, (p, s) => this.outset(p, s, [12, 4, 24, 48][(S.turn = (S.turn || 0) + 1) - 1 & 3])], anneal: [4, (p, s) => this.anneal(p, s, R.next() < 0.25 ? 0.05 : 0.015)], ...more }
+    const end = Date.now() + 1000 * secs, R = this.rng, few = this.goal.xp.length < 8, S = this.mill ||= { jobs: new Map(), vain: new Map(), out: new Map(), first: ['defer', ...this.T.step ? ['clearing'] : [], ...few ? [...this.stylish(best) ? ['style'] : [], 'rival', 'zeal', 'omit', 'forgo', ...more.strive ? ['strive'] : []] : [], 'outset', 'excess', ...this.mg.length ? ['byhand'] : [], ...!few && this.stylish(best) ? ['style'] : [], ...few ? [] : ['rival', 'zeal'], 'ration', 'unspent', 'shed', 'vend', 'forgo', 'quest', 'remade', 'banks', 'lazy', 'bounded', 'outset', 'sift', 'forgo', ...best.genes.length < 700 ? ['omit'] : [], ...Object.keys(more).filter(m => m !== 'afresh'), 'tidy', 'sooner', 'front', 'tooled', 'anneal'], n: 0, count: {}, still: new Map() }
+    const J = { forgo: [8, (p, s) => { const z = this.forgo(p, s, () => {}, 1e-4, S.vain); S.rest = z.stat.rest; return z.p }], tooled: [6, (p, s) => this.tooled(p, s)], lazy: [4, (p, s) => this.lazy(p, s)], defer: [10, (p, s) => this.defer(p, s)], clearing: [20, p => this.clearing(p)], banks: [8, (p, s) => this.banks(p, s)], shed: [8, (p, s) => this.shed(p, s)], sift: [6, (p, s) => this.sift(p, s)], tidy: [6, (p, s) => this.tidy(p, s)], omit: [6, (p, s) => { const z = this.omit(p, s, undefined, S.omits ||= new Map()); S.spare = few && z.stat.rest; return z.p }], sooner: [6, (p, s) => this.sooner(p, s)], front: [6, (p, s) => this.front(p, s, S.n % 2 ? 48 : 12)], bounded: [6, (p, s) => this.bounded(p, s)], excess: [6, (p, s) => this.excess(p, s)], ration: [12, (p, s) => this.ration(p, s)], unspent: [12, (p, s) => this.unspent(p, s)], capes: [10, (p, s) => this.capes(p, s)], ...this.mg.length ? { byhand: [12, (p, s) => this.byhand(p, s)] } : {}, ...this.stylish(best) ? { style: [8, (p, s) => this.restyle(p, s)] } : {}, ...best.genes.some(x => x.k === 'do' && x.a !== 'AGI' && this.styleof(x) >= 0) ? { zeal: [6, (p, s) => this.zeal(p, s)], rival: [8, (p, s) => this.rival(p, s)] } : {}, quest: [this.T.step ? 12 : Math.min(180, Math.max(30, 8e-6 * best.T)), (p, s) => this.quest(p, s)], remade: [this.T.step ? 12 : Math.min(60, Math.max(12, 3e-6 * best.T)), (p, s) => this.remade(p, s)], vend: [8, (p, s) => { const v = S.duds ||= new Set(); if (v.size > 5000) v.clear(); return this.vend(p, s, undefined, v) }], outset: [7, (p, s) => this.outset(p, s, [12, 4, 24, 48][(S.turn = (S.turn || 0) + 1) - 1 & 3])], anneal: [4, (p, s) => this.anneal(p, s, R.next() < 0.25 ? 0.05 : 0.015)], ...more }
     const C = ({ f, w, ...x }) => x; for (const m of Object.keys(J)) if (m !== 'outset' && m !== 'clearing' && m !== 'afresh' && !S.jobs.has(m)) S.jobs.set(m, [0.002, 8])      // what each kind gained (share of the plan) in how many seconds, older pieces count less and less
     const all = p => p.T + (this.loot < Infinity ? this.regain(p) : 0), here = (p, v = all(p)) => ({ p, T: p.T, v, loot: this.loot, by: this.slotsBy }), go = z => { this.loot = z.loot; this.slotsBy = z.by; return z.p }, same = z => z && Math.abs(z.T - best.T) < 60; if (S.of !== this) { S.of = this; S.base = S.line = null } let base = here(best); if (S.line && same(S.base)) { base.v = Math.min(base.v, S.base.v); best = go(S.line) } else S.debt = 0
     for (let left = secs; left > 0.3; left = (end - Date.now()) / 1000) {
