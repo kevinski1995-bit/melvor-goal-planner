@@ -356,21 +356,21 @@ class Core {
     if (M.size > 50000) M.clear(); M.set(key, o); return o
   }
   shares(k, R) {
-    let o = (this.turn_ ||= new Map()).get(k); if (o) return o; if (this.turn_.size > 20000) this.turn_.clear(); const n = R.length, l = R.map(r => r.rock)
+    const M = this.raw ? this.turn_ ||= new Map() : this.T.reg.turns ||= new Map(); let o = M.get(k); if (o) return o; if (M.size > 20000) M.clear(); const n = R.length, l = R.map(r => r.rock)
     if (!this.raw) {
       const H = l.map(r => r[4]), hp = H.slice(), back = new Float64Array(n), t = new Float64Array(n), sure = l.every(r => r[2] === 1), far = sure ? 0 : this.wearout(l[0][0], H[0], l[0][2]), rare = far > 200, from = rare ? 0 : 9e5, end = from + (sure ? 1.8e6 + 40 * Math.max(...l.map(r => r[3] + r[0] * r[4])) : 8000 * l[0][0]); let T = 0, wait = 0, beat = 1e4, x = 88172645, gone = 0
       const go = to => { for (; beat <= to; beat += 1e4) for (let j = 0; j < n; j++) { if (back[j] && back[j] <= beat) { back[j] = 0; hp[j] = H[j] } if (!back[j] && hp[j] < H[j]) hp[j]++ } for (let j = 0; j < n; j++) if (back[j] && back[j] <= to) { back[j] = 0; hp[j] = H[j] } }
       if (rare) {      // the first rock is hardly ever used up: 64 times what happens until it is back, all others are whole again by then
         while (gone < 64) { gone++; hp.fill(0); for (let j = 0; j < n; j++) { hp[j] = H[j]; back[j] = 0 } const until = T + Math.round(l[0][3] / 50) * 50; back[0] = until; while (back[0]) { let i = 0; while (i < n && back[i]) i++; const to = i < n ? T + l[i][0] : Math.min(...back), d = to - T; go(to); T = to; if (i === n) { wait += d; continue } t[i] += d; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; if ((x >>> 0) / 4294967296 < l[i][2] && --hp[i] <= 0) back[i] = T + Math.round(l[i][3] / 50) * 50 } T += 1e4 * ((x >>> 0) / 4294967296); while (beat <= T) beat += 1e4 }
       } else while (T < end) { let i = 0; while (i < n && back[i]) i++; const to = i < n ? T + l[i][0] : Math.min(...back), d = T >= from ? to - T : 0; go(to); T = to; if (i === n) { wait += d; continue } t[i] += d; if (!sure) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; if ((x >>> 0) / 4294967296 >= l[i][2]) continue } if (--hp[i] <= 0) { back[i] = T + Math.round(l[i][3] / 50) * 50; if (!i && T > from) gone++ } }
-      if (!sure && gone) t[0] = gone * far * l[0][0]; const all = t.reduce((x, y) => x + y, wait); o = [...t].map(x => x / all); o.wait = wait / all; this.turn_.set(k, o); return o
+      if (!sure && gone) t[0] = gone * far * l[0][0]; const all = t.reduce((x, y) => x + y, wait); o = [...t].map(x => x / all); o.wait = wait / all; M.set(k, o); return o
     }
     const away = new Float64Array(n), t = new Float64Array(n), turn = new Int32Array(n); let T = 0, wait = 0; const w = l.map(r => 1000 * r[2] / r[0] - 0.1), end = 60 * ((w[0] > 0 ? l[0][1] / w[0] : 0) + l[0][3] / 1000) + 3600
     const vary = l.map((r, j) => w[j] > 0 && r[2] < 1 ? Math.sqrt(r[2] * (1 - r[2]) / (r[1] * w[j] * r[0] / 1000)) : 0), full = j => l[j][1] * (vary[j] ? Math.max(0.1, 1 + vary[j] * SPREAD[(turn[j]++ * 27 + 11 * j) & 63]) : 1), hp = l.map((_, j) => full(j))
     while (T < end) {
       let i = 0; while (i < n && away[i] > 0) i++; let d = end - T + 1; const own = i < n ? l[i][0] / 1000 : 0; for (let j = 0; j < i && j < n; j++) d = Math.min(d, own ? Math.ceil(away[j] / own - 1e-6) * own : away[j]); if (i < n && w[i] > 0) d = Math.min(d, hp[i] / w[i]); T += d; if (i < n) t[i] += d; else wait += d
       for (let j = 0; j < n; j++) if (j === i) { hp[j] -= Math.max(0, w[j]) * d; if (hp[j] < 1e-9) { away[j] = l[j][3] / 1000; hp[j] = full(j); if (!(away[j] > 0)) away[j] = 0 } } else if (away[j] > 0) { away[j] = away[j] - d > 1e-6 ? away[j] - d : 0 } else hp[j] = Math.min(Math.max(hp[j], l[j][1]), hp[j] + 0.1 * d)
-    } o = [...t].map(x => x / T); o.wait = wait / T; this.turn_.set(k, o); return o
+    } o = [...t].map(x => x / T); o.wait = wait / T; M.set(k, o); return o
   }
   // ---- fights
   stat(lv, b) { return (lv + 9) * (b + 64) }
