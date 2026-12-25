@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:48",
+ "time": "2026-12-25T03:53",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
- "free": 4.3,
+ "load": 4.7,
+ "free": 5.9,
  "lp": true,
  "trade": [
-  "03:33:11 all99      1610.81 -> 1610.81 h, 89 s | 0.00 to 354.53 h: 1610.81 -> 1610.81 h, free 326.88, program 327.42, 0 of 0 exchanges",
-  "03:33:52 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 40 s | 316.10 to 465.92 h: 672.80 -> 672.80 h, free 70.03, program 70.03, 0 of 0 exchanges",
-  "03:38:10 all99      1610.81 -> 1610.81 h, 243 s | 574.77 to 789.05 h: 1610.81 -> 1610.81 h, free 210.87, program 208.89, 0 of 7 exchanges",
-  "03:41:41 all90      915.84 -> 915.80 h, 210 s | 43.98 to 201.05 h: 915.84 -> 915.84 h, free 168.80, program 168.09, 0 of 7 exchanges",
   "03:41:43 agi90      125.07 -> 125.07 h, 1 s | 61.58 to 121.58 h: 125.07 -> 125.07 h, free 0.00, program 0.00, 0 of 0 exchanges",
-  "03:43:59 all80      549.10 -> 549.10 h, 135 s | 19.32 to 182.78 h: 549.10 -> 549.10 h, free 152.35, program 151.65, 0 of 7 exchanges"
+  "03:43:59 all80      549.10 -> 549.10 h, 135 s | 19.32 to 182.78 h: 549.10 -> 549.10 h, free 152.35, program 151.65, 0 of 7 exchanges",
+  "03:49:23 all99      1610.76 -> 1610.71 h, 323 s | 798.61 to 1086.92 h: 1610.76 -> 1610.76 h, free 206.23, program 204.78, 0 of 7 exchanges",
+  "03:49:45 cook99     182.42 -> 182.42 h, 20 s | 108.15 to 168.15 h: 182.42 -> 182.42 h, free 73.79, program 73.79, 0 of 0 exchanges",
+  "03:50:39 all90      915.80 -> 915.80 h, 54 s | 51.12 to 214.03 h: 915.80 -> 915.80 h, free 162.80, program 162.73, 0 of 0 exchanges",
+  "03:52:21 all99      1610.71 -> 1610.71 h, 100 s | 63.91 to 443.00 h: 1610.71 -> 1610.71 h, free 388.29, program 388.09, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:45:24 range10    0.355 -> 0.355 h 10 blocks 4773",
-  "03:46:13 range20    0.994 -> 0.995 h 15 blocks 3185 near 1.1",
-  "03:48:46 item_Ancient_Ring_Of_Skills 59.796 -> 59.794 h 29 blocks 7186 | strive 0.00/46 relay 0.00/5 forgo 0.00/0 anneal 0.00/45 trim 0.00/0 looks 0.00/0 guards 0.00/0 kitchen 0.00/0 hoist 0.00/3 later 0.00/0 tidy 0.00/3"
+  "03:52:11 range30    2.322 -> 2.322 h 14 blocks 1521",
+  "03:53:00 range40    4.963 -> 4.961 h 40 blocks 1513 near 6.1",
+  "03:53:30 item_Ancient_Rune 31.582 -> 31.576 h 114 blocks 1505"
  ]
 }
