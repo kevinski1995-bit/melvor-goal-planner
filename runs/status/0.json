@@ -1,10 +1,10 @@
 {
- "time": "2026-12-25T02:03",
- "stage": "check",
+ "time": "2026-12-25T02:08",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.3,
- "free": 11.7,
+ "jobs": 2,
+ "load": 8.4,
+ "free": 10.5,
  "lp": true,
  "trade": [
   "14:59:44 all99      1617.87 -> 1617.87 h, 138 s | 200.28 to 489.09 h: 1617.87 -> 1617.87 h, free 288.22, program 287.59, 0 of 0 exchanges",
@@ -15,8 +15,8 @@
   "01:27:19 all99      1615.86 -> 1615.86 h, 318 s | 383.46 to 861.22 h: 1615.86 -> 1615.86 h, free 437.97, program 436.46, 0 of 7 exchanges"
  ],
  "plans": [
-  "01:26:57 item_Cursed_Hands 1085.087 -> 1084.217 h 521 blocks 62 | later 0.36/15 stretch 0.26/20 kitchen 0.14/5 sooner 0.06/15 looks 0.05/15 invest 0.00/19 forgo 0.00/15 relay 0.00/17 hoist 0.00/15",
-  "01:27:28 item_Adamant_Platelegs 5.945 -> 5.948 h 54 blocks 720",
-  "01:28:08 item_Stinging_Essence 1024.771 -> 1021.012 h 524 blocks 23 | forgo 1.66/15 relay 0.82/17 stretch 0.36/17 later 0.21/15 tidy 0.12/17 looks 0.01/16 trim 0.00/5 coins 0.00/0 unload 0.00/13 invest 0.00/17 guards 0.0"
+  "01:28:08 item_Stinging_Essence 1024.771 -> 1021.012 h 524 blocks 23 | forgo 1.66/15 relay 0.82/17 stretch 0.36/17 later 0.21/15 tidy 0.12/17 looks 0.01/16 trim 0.00/5 coins 0.00/0 unload 0.00/13 invest 0.00/17 guards 0.0",
+  "02:07:59 round 0: 594 goals, 30 s each",
+  "02:08:33 item_Adamant_Platelegs_T_G 25.204 -> 25.185 h 58 blocks 220"
  ]
 }
