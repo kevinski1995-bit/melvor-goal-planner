@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T06:05",
+ "time": "2026-12-25T06:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 4.8,
- "free": 5.1,
+ "free": 6,
  "lp": true,
  "trade": [
-  "05:56:14 all80      548.85 -> 548.85 h, 168 s | 127.47 to 350.22 h: 548.85 -> 548.85 h, free 173.50, program 173.30, 0 of 0 exchanges",
-  "06:00:26 all99      1607.94 -> 1607.94 h, 251 s | 540.67 to 896.85 h: 1607.94 -> 1607.94 h, free 311.04, program 303.32, 0 of 7 exchanges",
   "06:00:31 pray90     154.03 -> 154.03 h, 4 s | 18.58 to 78.58 h: 154.03 -> 154.03 h, free 0.94, program 0.00, 0 of 0 exchanges",
   "06:02:25 all90      912.73 -> 912.73 h, 113 s | 305.81 to 472.68 h: 912.73 -> 912.73 h, free 160.13, program 162.01, 0 of 0 exchanges",
   "06:03:44 all99      1607.94 -> 1607.94 h, 79 s | 39.10 to 511.51 h: 1607.94 -> 1607.94 h, free 414.23, program 413.61, 0 of 0 exchanges",
-  "06:04:01 smith90    91.86 -> 91.86 h, 16 s | 17.73 to 77.73 h: 91.86 -> 91.86 h, free 67.08, program 67.06, 0 of 0 exchanges"
+  "06:04:01 smith90    91.86 -> 91.86 h, 16 s | 17.73 to 77.73 h: 91.86 -> 91.86 h, free 67.08, program 67.06, 0 of 0 exchanges",
+  "06:07:22 all99      1607.94 -> 1607.94 h, 200 s | 181.73 to 677.63 h: 1607.94 -> 1607.94 h, free 458.13, program 453.64, 0 of 7 exchanges",
+  "06:09:28 all90      912.73 -> 912.73 h, 125 s | 335.95 to 518.16 h: 912.73 -> 912.73 h, free 155.46, program 155.46, 0 of 0 exchanges"
  ],
  "plans": [
-  "06:02:59 all40      46.806 -> 46.806 h 198 blocks 677",
-  "06:03:16 thiev80    53.491 -> 53.491 h 156 blocks 520",
-  "06:03:46 item_Cave_Fish 26.427 -> 26.427 h 74 blocks 872"
+  "06:08:29 item_Cherry_Cupcake_Perfect 24.954 -> 24.540 h 54 blocks 615",
+  "06:09:21 wc70       21.059 -> 21.059 h 32 blocks 2973  21.1",
+  "06:09:52 wc80       39.630 -> 39.630 h 47 blocks 1459"
  ]
 }
