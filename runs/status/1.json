@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:20",
+ "time": "2026-12-25T04:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.3,
- "free": 5.8,
+ "load": 5.4,
+ "free": 4.6,
  "lp": true,
  "trade": [
-  "04:09:20 all99      1610.62 -> 1610.62 h, 200 s | 608.05 to 820.10 h: 1610.62 -> 1610.62 h, free 181.55, program 178.54, 0 of 7 exchanges",
-  "04:10:37 item_Desecrated_Bones 1036.77 -> 1036.77 h, 76 s | 406.26 to 604.17 h: 1036.77 -> 1036.77 h, free 10.12, program 10.12, 0 of 0 exchanges",
   "04:12:25 all99      1610.56 -> 1610.56 h, 107 s | 193.26 to 602.27 h: 1610.56 -> 1610.56 h, free 395.20, program 394.95, 0 of 0 exchanges",
   "04:16:12 all90      913.56 -> 913.22 h, 226 s | 99.17 to 349.49 h: 913.56 -> 913.56 h, free 198.77, program 196.02, 0 of 7 exchanges",
   "04:17:59 item_Poison_Virulence_Ring 1141.10 -> 1141.10 h, 106 s | 634.25 to 945.77 h: 1141.10 -> 1141.10 h, free 61.90, program 61.73, 0 of 0 exchanges",
-  "04:19:23 all80      549.05 -> 549.05 h, 83 s | 135.42 to 283.33 h: 549.05 -> 549.05 h, free 125.71, program 125.51, 0 of 0 exchanges"
+  "04:19:23 all80      549.05 -> 549.05 h, 83 s | 135.42 to 283.33 h: 549.05 -> 549.05 h, free 125.71, program 125.51, 0 of 0 exchanges",
+  "04:21:05 all99      1610.27 -> 1610.25 h, 101 s | 63.90 to 448.43 h: 1610.27 -> 1610.27 h, free 387.76, program 387.49, 0 of 0 exchanges",
+  "04:23:42 item_Spiked_Shell_Gloves 1175.04 -> 1174.82 h, 157 s | 52.87 to 198.68 h: 1174.82 -> 1174.82 h, free 56.99, program 56.11, 0 of 7 exchanges"
  ],
  "plans": [
-  "04:13:54 agi20      0.959 -> 0.959 h 5 blocks 8128",
-  "04:14:45 agi40      4.509 -> 4.509 h 5 blocks 9113  4.5",
-  "04:15:18 item_Black_Platelegs_T_S 7.105 -> 7.104 h 91 blocks 650"
+  "04:15:18 item_Black_Platelegs_T_S 7.105 -> 7.104 h 91 blocks 650",
+  "04:23:59 all70      267.908 -> 267.901 h 444 blocks 270 | tidy 0.01/220 unload 0.00/107 guards 0.00/3 forgo 0.00/39 later 0.00/13 relay 0.00/1 sooner 0.00/74 kitchen 0.00/7 coins 0.00/8 trim 0.00/8 hoist 0.00/40 looks 0.",
+  "04:24:29 agi50      9.743 -> 9.743 h 16 blocks 2220"
  ]
 }
