@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T08:40",
+ "time": "2026-12-25T08:45",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.1,
+ "load": 4.8,
  "free": 4.7,
  "lp": true,
  "trade": [
-  "08:18:39 all99      1582.66 -> 1582.54 h, 501 s | 295.96 to 1024.06 h: 1582.54 -> 1582.54 h, free 589.05, program 583.40, 0 of 5 exchanges",
-  "08:18:43 att90      113.11 -> 113.11 h, 4 s | 19.03 to 79.03 h: 113.11 -> 113.11 h, free 0.03, program 0.00, 0 of 0 exchanges",
-  "08:21:37 all90      910.38 -> 910.38 h, 174 s | 236.83 to 497.54 h: 910.38 -> 910.38 h, free 217.30, program 217.01, 0 of 0 exchanges",
   "08:28:17 all99      1582.51 -> 1582.22 h, 399 s | 138.04 to 631.02 h: 1582.51 -> 1582.51 h, free 436.54, program 432.87, 0 of 7 exchanges",
   "08:29:15 def99      212.94 -> 212.94 h, 57 s | 20.77 to 80.77 h: 212.94 -> 212.94 h, free 4.02, program 3.92, 0 of 7 exchanges",
-  "08:32:53 all99      1582.22 -> 1580.00 h, 217 s | 347.24 to 551.04 h: 1582.22 -> 1582.22 h, free 170.81, program 170.61, 0 of 0 exchanges"
+  "08:32:53 all99      1582.22 -> 1580.00 h, 217 s | 347.24 to 551.04 h: 1582.22 -> 1582.22 h, free 170.81, program 170.61, 0 of 0 exchanges",
+  "08:40:33 all90      910.31 -> 910.20 h, 460 s | 266.06 to 699.16 h: 910.31 -> 910.31 h, free 276.36, program 275.34, 0 of 3 exchanges",
+  "08:40:54 fire99m_over 779.53 -> 779.53 h, 19 s | 259.05 to 365.39 h: 779.53 -> 779.53 h, free 139.63, program 139.75, 0 of 0 exchanges",
+  "08:43:31 all80      548.63 -> 548.63 h, 157 s | 385.66 to 505.30 h: 548.63 -> 548.63 h, free 65.82, program 65.90, 0 of 0 exchanges"
  ],
  "plans": [
-  "08:35:55 all99m     6256.361 -> 6252.043 h 2665 blocks 7 | omit 4.23/75 tidy 2.13/81 rungs 0.90/80 stretch 0.09/103 sooner 0.00/75 shift 0.00/82 rotate 0.00/77 relay 0.00/0 kitchen 0.00/76 hoist 0.00/77 looks 0.00/84",
-  "08:38:09 item_Dragon_Platebody_T_G 155.417 -> 153.836 h 198 blocks 289 | stretch 0.91/42 sooner 0.50/15 later 0.07/2 tidy 0.04/7 omit 0.03/9 hoist 0.03/15 relay 0.00/4 unload 0.00/0 strive 0.00/17 trim 0.00/0 coins 0.00/",
-  "08:38:28 mine99     72.280 -> 72.136 h 50 blocks 838 | invest 0.09/39 hoist 0.04/22 tidy 0.01/4 omit 0.01/5 strive 0.00/30 coins 0.00/0 guards 0.00/0 sooner 0.00/16 trim 0.00/0 looks 0.00/0 kitchen 0.00/0 later 0.00/0 fo"
+  "08:38:28 mine99     72.280 -> 72.136 h 50 blocks 838 | invest 0.09/39 hoist 0.04/22 tidy 0.01/4 omit 0.01/5 strive 0.00/30 coins 0.00/0 guards 0.00/0 sooner 0.00/16 trim 0.00/0 looks 0.00/0 kitchen 0.00/0 later 0.00/0 fo",
+  "08:41:47 smith99    153.729 -> 152.626 h 161 blocks 370 behind item_Bone_Necklace 159.3 | hoist 0.68/31 tidy 0.25/15 later 0.08/1 forgo 0.06/12 stretch 0.01/21 omit 0.01/6 looks 0.00/0 trim 0.00/0 sooner 0.00/15 invest 0",
+  "08:44:46 fire99     133.316 -> 133.252 h 114 blocks 1189 | strive 0.04/15 stretch 0.02/42 trim 0.01/0 sooner 0.00/30 hoist 0.00/5 unload 0.00/0 guards 0.00/0 omit 0.00/7 tidy 0.00/12 invest 0.00/16 looks 0.00/0 later 0.0"
  ]
 }
