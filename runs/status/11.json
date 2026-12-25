@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T02:52",
+ "time": "2026-12-25T02:57",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 4.8,
- "free": 6.9,
+ "load": 5.4,
+ "free": 5.2,
  "lp": true,
  "trade": [
-  "02:38:46 all99      1613.93 -> 1613.90 h, 137 s | 583.28 to 865.21 h: 1613.93 -> 1613.93 h, free 275.11, program 274.29, 0 of 0 exchanges",
   "02:38:55 craft99    105.52 -> 105.52 h, 8 s | 42.20 to 102.20 h: 105.52 -> 105.52 h, free 46.43, program 46.46, 0 of 0 exchanges",
   "02:45:19 all90      918.61 -> 918.61 h, 383 s | 93.73 to 628.63 h: 918.61 -> 918.61 h, free 413.79, program 413.48, 0 of 0 exchanges",
   "02:47:47 all99      1613.44 -> 1613.42 h, 147 s | 549.39 to 811.83 h: 1613.44 -> 1613.44 h, free 232.13, program 231.56, 0 of 0 exchanges",
   "02:51:04 item_Burning_Madness_Gloves 1650.41 -> 1612.78 h, 196 s | 104.52 to 510.40 h: 1613.27 -> 1612.78 h, free 123.78, program 122.21, 2 of 14 exchanges",
-  "02:52:28 all99      1613.11 -> 1613.11 h, 83 s | 243.72 to 617.89 h: 1613.11 -> 1613.11 h, free 262.43, program 261.98, 0 of 0 exchanges"
+  "02:52:28 all99      1613.11 -> 1613.11 h, 83 s | 243.72 to 617.89 h: 1613.11 -> 1613.11 h, free 262.43, program 261.98, 0 of 0 exchanges",
+  "02:52:59 mine99m    465.96 -> 465.96 h, 13 s | 22.16 to 149.99 h: 465.96 -> 465.96 h, free 164.10, program 164.10, 0 of 0 exchanges"
  ],
  "plans": [
-  "00:59:27 round 0: 17 goals, 300 s each",
-  "00:59:56 all99      1617.700 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:772:91)",
-  "02:01:20 round 0: 17 goals, 300 s each"
+  "02:01:20 round 0: 17 goals, 300 s each",
+  "02:52:46 round 0: 17 goals, 300 s each",
+  "02:53:21 all99      1613.107 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Part.credit (/home/user/gpw/js/chain.js:7:57)     at Part.anneal (/home/user/gpw/js/search.js:921:91)"
  ]
 }
