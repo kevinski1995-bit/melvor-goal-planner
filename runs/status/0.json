@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T04:28",
+ "time": "2026-12-25T04:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
  "load": 5,
- "free": 5.4,
+ "free": 6.1,
  "lp": true,
  "trade": [
-  "04:12:58 all99      1610.56 -> 1610.56 h, 171 s | 310.60 to 701.13 h: 1610.56 -> 1610.56 h, free 365.19, program 365.02, 0 of 0 exchanges",
-  "04:13:19 item_Ancient_Platebody_T_G 157.91 -> 157.91 h, 20 s | 92.85 to 152.85 h: 157.91 -> 157.91 h, free 41.11, program 41.11, 0 of 0 exchanges",
-  "04:14:04 all90      913.56 -> 913.22 h, 45 s | 105.69 to 215.82 h: 913.56 -> 913.56 h, free 111.35, program 111.29, 0 of 0 exchanges",
   "04:21:31 all99      1610.27 -> 1610.25 h, 446 s | 0.00 to 872.09 h: 1610.27 -> 1610.27 h, free 790.31, program 785.80, 0 of 7 exchanges",
   "04:22:31 item_Gods_Enhancement_2_Augmented 672.80 -> 672.80 h, 59 s | 24.37 to 143.12 h: 672.80 -> 672.80 h, free 27.25, program 27.15, 0 of 7 exchanges",
-  "04:26:19 all99      1610.25 -> 1610.25 h, 228 s | 106.04 to 460.56 h: 1610.25 -> 1610.25 h, free 353.17, program 351.20, 0 of 7 exchanges"
+  "04:26:19 all99      1610.25 -> 1610.25 h, 228 s | 106.04 to 460.56 h: 1610.25 -> 1610.25 h, free 353.17, program 351.20, 0 of 7 exchanges",
+  "04:29:14 all90      913.22 -> 913.22 h, 174 s | 308.95 to 522.43 h: 913.22 -> 913.22 h, free 200.81, program 200.37, 0 of 0 exchanges",
+  "04:31:21 item_Ring_Of_Power 1314.39 -> 1314.39 h, 126 s | 11.57 to 314.88 h: 1314.39 -> 1314.39 h, free 68.37, program 64.46, 0 of 7 exchanges",
+  "04:33:29 all80      549.03 -> 549.03 h, 127 s | 110.32 to 211.45 h: 549.03 -> 549.03 h, free 102.34, program 102.10, 0 of 0 exchanges"
  ],
  "plans": [
-  "04:26:04 mine90     36.927 -> 36.917 h 38 blocks 1441 dung_Bandit_Base@0.0 36.9",
-  "04:28:37 item_Ancient_Wizard_Hat 65.605 -> 64.536 h 131 blocks 325 | stretch 0.94/34 strive 0.03/18 omit 0.03/8 trim 0.02/0 hoist 0.02/2 tidy 0.01/12 unload 0.01/16 coins 0.00/0 forgo 0.00/8 looks 0.00/1 sooner 0.00/16 r",
-  "04:28:51 all70      267.908 -> 267.900 h 451 blocks 503 | stretch 0.01/230 later 0.00/10 relay 0.00/1 invest 0.00/152 sooner 0.00/76 omit 0.00/24 coins 0.00/8 guards 0.00/1 unload 0.00/55 tidy 0.00/66 looks 0.00/134 hois"
+  "04:30:13 smith20    0.530 -> 0.530 h 12 blocks 15704  0.5",
+  "04:32:49 item_Ancient_Wizard_Robes 76.929 -> 76.640 h 134 blocks 325 | strive 0.12/15 tidy 0.07/23 stretch 0.06/15 kitchen 0.04/2 sooner 0.00/15 hoist 0.00/9 unload 0.00/11 looks 0.00/0 omit 0.00/15 forgo 0.00/11 trim 0.",
+  "04:33:37 smith30    0.999 -> 0.999 h 12 blocks 9290 near 1.0"
  ]
 }
