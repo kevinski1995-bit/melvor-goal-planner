@@ -1,22 +1,22 @@
 {
- "time": "2026-12-25T03:15",
+ "time": "2026-12-25T03:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 6.1,
- "free": 6.7,
+ "load": 6,
+ "free": 4.9,
  "lp": true,
  "trade": [
-  "02:56:23 all90      918.44 -> 918.44 h, 154 s | 395.40 to 519.08 h: 918.44 -> 918.44 h, free 115.32, program 117.72, 0 of 0 exchanges",
-  "03:03:39 all99      1614.53 -> 1614.41 h, 435 s | 0.00 to 899.99 h: 1614.53 -> 1614.53 h, free 811.96, program 805.29, 0 of 7 exchanges",
-  "03:03:48 def99      213.51 -> 213.51 h, 8 s | 36.13 to 96.13 h: 213.51 -> 213.51 h, free 0.04, program 0.00, 0 of 0 exchanges",
   "03:05:43 all99      1614.41 -> 1612.87 h, 114 s | 291.98 to 547.05 h: 1614.41 -> 1614.41 h, free 211.32, program 211.17, 0 of 0 exchanges",
   "03:13:07 all90      918.39 -> 918.39 h, 444 s | 0.00 to 574.71 h: 918.39 -> 918.39 h, free 503.25, program 500.11, 0 of 5 exchanges",
-  "03:14:32 fire99m_over 779.53 -> 779.53 h, 83 s | 20.98 to 451.39 h: 779.53 -> 779.53 h, free 479.63, program 458.81, 0 of 7 exchanges"
+  "03:14:32 fire99m_over 779.53 -> 779.53 h, 83 s | 20.98 to 451.39 h: 779.53 -> 779.53 h, free 479.63, program 458.81, 0 of 7 exchanges",
+  "03:15:40 all80      549.36 -> 549.36 h, 68 s | 13.75 to 93.95 h: 549.36 -> 549.36 h, free 95.74, program 95.38, 0 of 7 exchanges",
+  "03:18:47 all99      1612.62 -> 1612.62 h, 186 s | 21.80 to 466.12 h: 1612.62 -> 1612.62 h, free 425.87, program 421.90, 0 of 7 exchanges",
+  "03:19:12 hp80       105.35 -> 105.35 h, 25 s | 13.18 to 73.18 h: 105.35 -> 105.35 h, free 2.44, program 2.44, 0 of 0 exchanges"
  ],
  "plans": [
-  "03:10:26 fletch10   0.308 -> 0.308 h 4 blocks 22041 near 0.3",
-  "03:13:07 item_Ancient_Wizard_Hat 69.149 -> 65.605 h 128 blocks 832 | stretch 1.54/36 kitchen 0.72/3 omit 0.70/11 strive 0.27/15 hoist 0.16/8 sooner 0.06/15 forgo 0.04/5 tidy 0.04/12 unload 0.01/11 trim 0.00/0 looks 0.00/",
-  "03:13:58 fletch50   4.664 -> 4.666 h 37 blocks 3667  4.7"
+  "03:16:56 item_Anglerfish_Perfect 9.680 -> 9.680 h 21 blocks 965",
+  "03:17:26 fletch70   20.643 -> 20.644 h 42 blocks 1614",
+  "03:17:56 fletch80   45.960 -> 45.926 h 49 blocks 1497"
  ]
 }
