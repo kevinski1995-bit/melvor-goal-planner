@@ -42,8 +42,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function buy(p, n = 1) {
     const s = game.shop, old = s.buyQuantity, before = game.gp.amount, c0 = s.getPurchaseCount(p); let done = 0
     if (!s.getPurchaseCosts(p, 1).checkIfOwned() || !game.checkRequirements(p.purchaseRequirements)) return 0
+    const goods = p.contains.items.map((z) => ({ item: z.item, quantity: z.quantity })), had = goods.map((z) => qty(z.item)); if (goods.length && !fit(goods)) { cause = { why: 'y_full' }; return 0 }
     if (p.allowQuantityPurchase) { let lo = 1, hi = Math.max(1, n); while (lo < hi) { const m = Math.ceil((lo + hi) / 2); if (s.getPurchaseCosts(p, m).checkIfOwned()) lo = m; else hi = m - 1 } s.buyQuantity = lo; try { s.buyItemOnClick(p, true) } finally { s.buyQuantity = old } done = lo } else for (; done < Math.min(n, 50) && s.getPurchaseCosts(p, 1).checkIfOwned() && !s.isPurchaseAtBuyLimit(p); done++) s.buyItemOnClick(p, true)
-    return done && (game.gp.amount !== before || s.getPurchaseCount(p) !== c0 || p.contains.items.length) ? done : 0
+    return done && (game.gp.amount !== before || s.getPurchaseCount(p) !== c0 || goods.some((z, k) => qty(z.item) > had[k]) || !goods.length && p.contains.itemCharges) ? done : 0
   }
   const seller = (i) => game.shop.purchases.filter((p) => p.contains.items.length === 1 && p.contains.items[0].item === i && !p.contains.itemCharges && game.checkRequirements(p.purchaseRequirements))[0]
   const gpOf = (p, n) => { const c = game.shop.getPurchaseCosts(p, n); return c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0) }
@@ -115,6 +116,12 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     return [...bank().items.keys()].filter((i) => { const q = G.quick.get(i.id); return q && qty(i) <= q[0] && !(S.old[i.id] > q[2]) && !G.keeps(i.id) && !G.charged(i.id) && !G.grown(i.id) && sellable(i) && !worn(i) && (st.get(i.id) || 0) >= qty(i) && !need.has(i.id) && !goals.has(i.id) && !(now && now.product === i.id) }).sort((a, b) => qty(a) * G.quick.get(a.id)[1] - qty(b) * G.quick.get(b.id)[1])
   }
   function away(i) { const q = qty(i); bank().processItemSale(i, q); if (S.loot[i.id]) S.loot[i.id] = Math.max(0, S.loot[i.id] - q); if (S.gath[i.id]) S.gath[i.id] = Math.max(0, S.gath[i.id] - q); if (S.mark && S.mark.st[i.id]) S.mark.st[i.id] -= q }
+  /* the game sells nothing whose goods find no place in the bank */
+  function fit(goods) {
+    const b = bank(), lack = () => goods.filter((z) => !b.hasItem(z.item)).length - (b.maximumSlots - b.occupiedSlots); if (lack() <= 0) return true
+    for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (lack() <= 0) return true } for (const i of loot()) if (!goods.some((z) => z.item === i)) { away(i); if (lack() <= 0) return true }
+    stow(); if (lack() > 0) slots(lack()); return lack() <= 0
+  }
   const LOW = 5      // with fewer free slots than this, things without any use go and slots are bought with GP that the plan leaves over
   function room() {
     const b = bank(), free = () => b.maximumSlots - b.occupiedSlots, now = S.plan && S.plan.blocks[S.plan.ptr]; if (free() >= LOW) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() >= LOW) return true }
