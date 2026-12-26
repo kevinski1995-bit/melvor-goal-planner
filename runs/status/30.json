@@ -1,10 +1,10 @@
 {
- "time": "2026-12-26T12:42",
- "stage": "check",
+ "time": "2026-12-26T12:47",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.6,
- "free": 9,
+ "jobs": 1,
+ "load": 4.5,
+ "free": 9.4,
  "lp": true,
  "trade": [
   "  code: 'ENOENT',",
@@ -15,8 +15,8 @@
   "Node.js v22.24.0"
  ],
  "plans": [
-  "11:01:10 def20      0.980 -> 0.979 h 12 blocks 5974  1.0",
-  "11:01:22 mast_Fire_Expert_Wizard_Robes50 73.503 -> 73.482 h 35 blocks 2040 | tidy 0.01/9 strive 0.01/39 omit 0.00/5 forgo 0.00/2 hoist 0.00/2 guards 0.00/0 coins 0.00/0 later 0.00/0 sooner 0.00/30 kitchen 0.00/0 anneal 0",
-  "11:01:40 def30      2.377 -> 2.377 h 17 blocks 1315"
+  "12:45:39 def70      33.016 -> 33.016 h 98 blocks 316",
+  "12:46:09 mast_Fishermans_Potion50 20.188 -> 20.180 h 65 blocks 661",
+  "12:46:39 mast_Fire_Imbued_Wand50 102.865 -> 99.404 h 50 blocks 2502 near 102.0 | sooner 1.22/33 strive 1.05/45 omit 0.16/10 forgo 0.11/12 tidy 0.01/1 hoist 0.00/1 looks 0.00/0 invest 0.00/15 trim 0.00/0 unload 0.00/0 ann"
  ]
 }
