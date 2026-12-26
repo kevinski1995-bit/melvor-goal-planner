@@ -497,6 +497,19 @@ Ergebnis: 12 Startzahlen, je 8 s, 38.2 bis 39.4 h (vorher 38.8 bis 44.0 h). Von 
 
 Gefunden durch einen Ausreisser: Zielpaare mit dem grössten Unterschied zwischen zwei Kernen ansehen, auch wenn der Unterschied Zufall ist. Der schlechte Lauf zeigt, welcher Zug fehlt.
 
+## Der letzte Schritt eines gespeicherten Plans (p46a, Vorlage pmc57, 26.12.2026)
+
+Ein Plan ist zu Ende, sobald sein Ziel erreicht ist. Der letzte Schritt darf darum mehr verlangen, ohne dass es etwas kostet, und die Suche verändert diese Zahl zufällig: "Agility 80" endete mit "Agility bis Level 90", "Slayer 10" mit dem 11'000-Fachen der nötigen Erfahrung. 240 der 2'185 Pläne waren so, 134 davon verlangten mehr als das 1.3-Fache.
+
+Steht ein solcher Plan vor den Schritten eines anderen Ziels, läuft er wirklich so weit. "Agility 80 + Mastery Magic Assistance Potion 60 + Octopus" begann mit 145 h, obwohl die Teile zusammen 80 h brauchen. Nach 60 s Suche waren es noch 82.7 bis 86.7 h.
+
+- `shut(p)` in planner.js: die Schritte eines gespielten Plans, der letzte endet dort, wo er wirklich endete. secure.js wendet es auf die Pläne für den Mod an, nest.js (`stand`, für js/bases.js) auf jeden ganzen Plan, der vor ein anderes Ziel gestellt wird.
+- `capped` in der Worker-Vorlage: Ein Plan für ein höheres Level als verlangt endet beim verlangten Level, wenn mehrere Ziele zusammen geplant werden. Dasselbe in js/lab/bench.js (`cap`).
+
+Ergebnis im echten Worker (60 s CPU, Startzahlen 5 und 6): Agility 80 + Mastery 60 + Octopus 78.1 und 78.2 h (vorher 86.7 und 82.7 h), Ranged 80 + 200 Body Rune + Teak Cooking Fire 56.4 h (vorher 65.2 und 59.3 h), Agility 90 + Mining 80 131.7 und 130.9 h (vorher 132.6 und 132.6 h).
+
+Prüfverfahren: comb.js (Pläne der Teile einfach hintereinander, im Spielstand der Tests), pairt.js (zufällige Paare gespeicherter Pläne, Zeit gegen die Summe), wcombo.sh und wcombo.py (zufällige Kombinationen und ihre Teile im echten Worker). Das Ganze darf nie länger dauern als die Summe der Teile. Wo doch, geht beim Zusammensetzen etwas kaputt.
+
 ## Rechentempo: Node übersetzt immer wieder neu (p44a bis p44g, 26.12.2026)
 
 V8 übersetzt oft gebrauchte Funktionen in schnellen Code. Dieser gilt nur, solange die Objekte immer gleich aufgebaut sind. Begegnet er einem anderen Aufbau, wird er verworfen und neu übersetzt. In 100 s Suche gingen so 60 bis 90 s Rechenzeit in den Übersetzer (auf einem anderen Kern). Beseitigt:
@@ -513,3 +526,14 @@ Regeln für neuen Code: Objekten alle Felder sofort und immer in derselben Reihe
 ## Verdienen lange Einzelziele zu viel Geld? (geprüft, nein)
 
 `own_agi_DragonFight` (778 h) stiehlt 87 h beim Merchant und nimmt dabei 115 Mio. GP ein, 42 Mio. davon gehen in Bankplätze, am Schluss bleiben 47 Mio. übrig. Das sah nach einem Kreislauf aus. Nachgerechnet (spentp.js, slotsp.js, cutx.js, job1.js): Ganz ohne Thieving dauert der Plan 1'102 h, mit halb so viel Thieving 790 h, mit einer höheren Grenze für neue Beute gleich lang. Das Thieving bringt auch Ausrüstung des Knight, die 9 h spart. Kein Handlungsbedarf, `renounce` braucht es in `grind` nicht.
+
+## Ausrüstung hinter verschlossenen Türen, auch für Einzelziele (p47a, p47b, 26.12.2026)
+
+`quest` sucht Ausrüstung und Upgrades, an die man heute noch nicht herankommt (fehlendes Slayer-Level, Dungeon-Clears, Laterne, Eintrittsmaterial). Bisher lief es nur in `grind`, also in langen Plänen, und hatte zwei Mängel:
+
+- `route` prüfte jeden Gegner nur ohne Gebete. Den Elder Vampire überlebt man ohne Gebete auch mit Level 99 nicht, der Weg zur Elder Crown hiess darum "keiner". Jetzt zählen auch die zwei besten Gebete, und wenn nichts anderes überlebt, die Kleidung, die Essen spart. Die Variante steht dann auch im neuen Schritt.
+- Dieselben Kämpfe und Wege wurden immer wieder nachgerechnet, eine Runde brauchte selbst in einem Plan mit 95 Schritten 29 s. Jetzt merkt sich `route` jeden Kampf eines Moments und jeden Weg, den keine Schleife abgeschnitten hat (`memo.hit` = woran ein Weg abbrach). Dieselbe Runde braucht 3 s und macht mehr Vorschläge.
+
+Damit ist `quest` auch ein Zug von `strive` (Pläne über 20 h). Probe an 53 gespeicherten Einzelzielen über 60 h, je höchstens 12 s: 17 kürzer, zusammen 10'847 -> 10'791 h. Am meisten: Elder Crown 205.2 -> 191.0 h (Adamant Helmet (T)(G): der Kampf gegen den Elder Vampire braucht 80 % weniger Essen), Earth Imbued Wand 212.8 -> 209.1 h, Glacia Godsword 339.0 -> 334.7 h. js/one.js macht eine einzelne Art von Zug an allen gespeicherten Plänen (`node js/one.js <teil/teile> <sekunden> quest`).
+
+Geprüft, ohne Fund: Ausrüstung, die nur in Truhen liegt oder hinter solchen Gegnern (chestgear.js). In "Alle Skills 99" spart die Elder Crown höchstens 45 h und kostet dort 68 h, Fighter Ring, Godswords und die Superior-Enhancements kosten ein Vielfaches ihrer Ersparnis.
