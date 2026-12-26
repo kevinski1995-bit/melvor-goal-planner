@@ -596,6 +596,13 @@ class Planner extends Core {
     if (why === 'extra') { const v = this.vars[vi], i = v.items.find(i => !(st.items[i] > 1e-9)), own = v.con >= 0 && T.ccons[v.con].i === i; if (!this.lends && (own || v.fam.some(f => T.cfam[f].i === i))) dear(now(i, Math.max(1, -this.item(r, i) * rest)), own ? { con: -1 } : { fam: [] }); throw spare(i, Math.max(1, -this.item(r, i) * rest * 1.02)) }
     this.hungry(st, a, r, k, u, sec)
   }
+  /* Block k is a fight for experience whose food takes longer to gather than what is left of the fight: another fight for the same that is clearly cheaper with its food counted in, or null */
+  famine(pl, k, st, z, what, amt) {
+    const x = pl.genes[k], u = x.u; if (u[0] !== 'xp' || !this.cs.includes(u[1]) || x.h) return null; const rest = Math.min(z.diet, HORIZON), t = this.now(st, what, amt), w = u[2] - st.xp[u[1]]; if (!(t > 3600 && t > 0.6 * rest && w > 0)) return null
+    const F = pl.fed_ ||= new Map(), id = u.join(); if (F.get(id) > 2) return null; const lv = this.levels(st), eq = this.worn(st), l = this.ready(st, this.src(st, 'xp', u[1])).filter(y => y[0].kind === 'combat' && !y[0].event && y[0].dung === undefined && !(y[0].key === x.a && (y[3] || 0) === (x.c || 0)) && y[2].every(q => this.has(st, q))).sort((a, b) => a[1] - b[1]).slice(0, 6)
+    let best = null, low = 0.8 * z.diet / w * (1 + t / rest); for (const y of l) { const r = this.fight(st, y[0], lv, eq, undefined, this.finite, y[3] || 0); if (typeof r === 'string') continue; const v = this.xpr(y[0], r, u[1]); if (!(v > 0)) continue; const T = Math.min(w / v, HORIZON), s = (1 + r.pp * this.cb + this.fodder(st, r.need * T, r.stats ? r.stats.ch : r.ch) / T) / v; if (s < low) { low = s; best = y } }
+    if (!best) return null; F.set(id, (F.get(id) || 0) + 1); return this.do(best, u, x)
+  }
   /* seconds it takes to gather the food for q hitpoints (a meal heals no more than ch) */
   fodder(st, q, ch) {
     if (!(q > 0)) return 0; let best = 1e18; const c = []; for (const [i, h] of this.T.food) { const x = this.unit(i); if (x < 1e16) c.push([x / Math.min(h, ch), i, Math.min(h, ch)]) } c.sort((x, y) => x[0] - y[0])
@@ -610,7 +617,7 @@ class Planner extends Core {
     let c = T.food.filter(f => this.unit(f[0]) < 1e16 && !(meat && (this.cooks_.get(f[0]) || NONE_).some(i => this.flesh_.has(i))))      // who fights for raw meat does not wait for a meal of meat
     c = c.map(([i, h]) => [this.unit(i) / Math.min(h, ch), i]); if (!c.length) throw new Short(k, 'no')
     if (!this.lends) for (const z of c) { const n = Math.max(1, hp(rest) / heal(z[1])), x = this.now(st, z[1], n) / n / heal(z[1]); z[0] = hp(rest) * z[0] > 1800 ? Math.min(z[0], x) : x }      // a few pieces are not worth a level for better food
-    const i = this.pick(c)[1], x = this.left(st, a, r, u, sec); throw new Short(k, 'item', i, Math.max(1, hp(Math.max(60, x < 1e17 ? Math.min(x, HORIZON) : 600)) / heal(i) * 1.02))
+    const i = this.pick(c)[1], x = this.left(st, a, r, u, sec), e = new Short(k, 'item', i, Math.max(1, hp(Math.max(60, x < 1e17 ? Math.min(x, HORIZON) : 600)) / heal(i) * 1.02)); if (a.kind === 'combat' && x < 1e17) e.diet = x; throw e
   }
   left(st, a, r, u, sec, pay = false) {
     const d = (n, x) => x > 0 ? n / x : BIG, G = this.goal, l = this.lasts(st, a, r, u, sec, pay); if (!(l > 60) || G.gp || G.mxp.length || !G.xp.length || !G.items.every(z => st.items[z[0]] >= z[1])) return l
@@ -1493,6 +1500,7 @@ class Planner extends Core {
         if (this.close && x.k === 'do' && this.apart(x)) { const f = l.filter(y => this.light(y) && y[2].every(q => this.has(st, q))); if (f.length) l = f }      // (tablets for a block that works for money: their price is not earned with tablets)
         if (pl.from && !this.fresh_) l = this.thanks(pl, k, st, l, amt - this.funds(st)); const a = this.choose(st, l, amt - this.funds(st), null, true), y = this.wares.length ? this.trade(st, amt - this.funds(st)) : null; if (y && (!a || y[0] < a[1] * (amt - this.funds(st)) * (0.3 + this.rng.next()))) return ins([y[1]]); return a ? ins([this.do(a, ['gp', 0, amt])]) : null }
       case 'item': {
+        if (z.diet > 1800 && g[k] && g[k].k === 'do') { const y = this.famine(pl, k, st, z, what, amt); if (y) { g[k] = y; return k } }
         if (g[k] && g[k].k === 'do' && g[k].a !== 'AGI' && amt * this.unit(what) > 1200) amt = this.really(st, pl.snap[k][0], g[k], what, amt)
         if (z.spare !== undefined && g[k].k === 'do' && !g[k].e && !(1.2 * this.fairly(pl, st, what, amt) + 60 < z.spare + this.sideloss(pl, z, st))) { g[k] = { ...g[k], e: 1 }; return k }      // (it goes on without: less is lost than it takes to get more of it)
         if (this.close && this.pulled_ && g[k] && this.fairly(pl, st, what, amt) > 600) { const e = this.scraps(pl, k, st, what, amt); if (e) return ins([e]); const y = this.recast(pl, k, st, what, amt); if (y) { g[k] = y; return k } }
