@@ -92,7 +92,7 @@ class Core {
   constructor(T, goal) {
     /* every property that a search ever gets, also those that are only worked out later: a new one changes the layout of the object, and all functions compiled so far are thrown away */
     this.T = this.nI = this.nS = this.nM = this.nF = this.nB = this.famOf = this.tabOf = this.brim = this.leaf = this.crop = this.found = this.sell = this.sellA = this.xpt = this.names = this.runeSet = this.LS = this.sellB = this.autos =
-      this.obstSlot = this.pillars = this.course_ = this.vx = this.sellable = this.enough = this.sellL = this.open = this.chests = this.mat = this.gearItem = this.swp = this.swpS = this.packs = this.wares = this.pas = this.twoH =
+      this.obstSlot = this.pillars = this.course_ = this.vx = this.sellable = this.enough = this.sellL = this.open = this.boxed = this.chests = this.mat = this.gearItem = this.swp = this.swpS = this.packs = this.wares = this.pas = this.twoH =
       this.eqItem = this.foodHeal = this.foodM = this.neck = this.glove = this.permit = this.shop = this.ms = this.mm = this.mtier = this.unl = this.cap = this.mOf = this.runes = this.ammo = this.cs = this.HP = this.MAG = this.AGI =
       this.SLAY = this.aug = this.THIEV = this.ATT = this.STR = this.DEF = this.RNG = this.SUM = this.PRAY = this.cboosts = this.om = this.vars = this.vn = this.bonePt = this.tierMon = this.tierAct = this.avm = this.boneList = this.ctxs =
       this.fights = this.sc = this.xc = this.gene = this.steps = this.course = this.FM = this.goal = this.gItem = this.gXp = this.keep = this.noBuy = this.lev_ = this.lying = this.place = this.holds = this.meals = this.stack = this.worn_ =
@@ -109,7 +109,7 @@ class Core {
       this.gone_ = this.weighed = this.unloaded = this.devoured = this.yield_ = this.kind_ = this.hasty = this.trainable = this.geared = this.tools = this.gathered = this.twins_ = this.banked_ = this.banked = this.sum_ = this.madeof_ =
       this.deferred = this.sheds = this.shunned_ = this.waited = this.lazes = this.tidied = this.early_ = this.prime_ = this.hoisted = this.usual_ = this.just_ = this.trod = this.queue_ = this.lines = this.mix = this.par = this.arranged =
       this.span_ = this.fits_ = this.led = this.remade_ = this.quest_ = this.bym_ = this.pb_ = this.paid = this.byhand_ = this.stances_ = this.restyle_ = this.styled_ = this.vied = this.zeal_ = this.barred = this.part = this.renounced =
-      this.armed = this.fought = this.near_ = this.worns_ = this.bones_ = this.foes_ = this.rival_ = this.wearq_ = this.mp_ = this.leavings_ = this.capes_ = this.capeoff = this.unspent_ = this.rationed = this.mill = this.fresher = undefined
+      this.armed = this.fought = this.vying = this.guides = this.near_ = this.worns_ = this.bones_ = this.foes_ = this.rival_ = this.wearq_ = this.mp_ = this.leavings_ = this.capes_ = this.capeoff = this.unspent_ = this.rationed = this.mill = this.fresher = undefined
     this.T = link(T); const nI = T.items.length, nS = T.skills.length
     this.nI = nI; this.nS = nS; this.nM = T.mids.length; this.nF = T.marks.length; this.nB = T.boosts.length
     /* summoning: a second mark can only be found once a tablet of the familiar was found. st.marks: up to 1 the first mark (1 = found, no tablet yet), more than 1 once a tablet was made. Mastery says nothing about it, the pool can pay for it before.
@@ -131,7 +131,7 @@ class Core {
     this.sellable = []; for (let i = 0; i < nI; i++) if (T.sell[i] > 0) this.sellable.push(i)
     this.enough = this.demand(); const E = this.enough.slice(); this.sellable.sort((a, b) => (E[a] === Infinity) - (E[b] === Infinity) || T.sell[a] - T.sell[b]); if (most) for (let i = 0; i < nI; i++) if (most[i] >= 0) this.enough[i] = Math.max(this.enough[i], most[i]); for (const i of dust) this.enough[i] = most && most[i] >= 0 ? most[i] : Infinity      // both kinds of stardust stay until no star of any constellation is missing
     this.sellL = Int32Array.from(this.sellable)
-    this.open = new Map(T.open); for (const [i] of goal?.items || []) this.open.delete(i); this.chests = T.open.map(z => z[0]).filter(i => !this.open.has(i)).join();      // chests are opened at once, but not those that are the goal
+    this.open = new Map(T.open); this.boxed = null; for (const [i] of goal?.items || []) if (this.open.has(i)) { (this.boxed ||= new Map()).set(i, this.open.get(i)); this.open.delete(i) } this.chests = T.open.map(z => z[0]).filter(i => !this.open.has(i)).join();      // chests are opened at once, but not those that are the goal: of these as many as it asks for stay closed (boxed: what lies in them; `unopened`)
     this.mat = new Float64Array(nI); for (const [i, p] of T.mat) this.mat[i] = p
     this.gearItem = new Uint8Array(nI); for (const i of T.gearitems) this.gearItem[i] = 1
     this.swp = T.items.indexOf('upgrade:Dungeon_Equipment_Swapping'); this.swpS = T.items.indexOf('upgrade:Stronghold_Equipment_Swapping'); this.packs = new Map((T.packs || []).map(i => [i, T.open.find(z => z[0] === i)[1]])); this.wares = (T.packs || []).filter(i => T.shop.find(z => z[0] === i)[4][0][0] === T.coins); this.pas = new Uint8Array(nI); for (const i of T.pas) this.pas[i] = 1; this.twoH = new Set(T.twoH || []); this.eqItem = new Uint8Array(nI); for (const e of T.eq) this.eqItem[e.i] = 1
@@ -233,12 +233,17 @@ class Core {
   }
   autosOf(s) { const M = this.autoS_ ||= this.T.skills.map((_, s) => { const l = [null]; l.pop(); for (const z of this.autos) if (z.k === 'item' || (z.k === 'pool' ? z.s === s : z.k === 'half' ? this.T.mskill[z.m] === s : z.ms.some(m => this.T.mskill[m] === s))) l.push(z); return l }); return M[s] }      // ([null], emptied: a list that starts as [] is of another kind as long as it is empty)
   funds(st) { let f = st.gp; const l = this.sellL, it = st.items, k = this.keep, p = this.prices(st), fr = st.free, en = this.enough; for (let n = 0; n < l.length; n++) { const i = l[n], h = it[i]; if (h > k[i]) { const a = fr[i], m = h - en[i], x = a > m ? a : m, y = h - k[i], z = y < x ? y : x; if (z > 0) f += z * p[i] } } return f }
+  /* the upgrade b of the goal is there. Two obstacles for the same place of the course (or two pillars) cannot stand at the same time: as goals together each has to be built once */
+  gained(st, b) {
+    if (st.own[b]) return true; let l = this.vying; if (!l) { const B = this.T.boosts, o = this.goal.own || []; l = this.vying = o.filter(x => B[x].kind === 'agility' && o.some(y => y !== x && B[y].group === B[x].group)) }
+    return l.length > 0 && l.includes(b) && (st.bt[b] & 127) > 0
+  }
   done(st) {
     const g = this.goal, X = g.xp, I = g.items, M = g.mxp
     for (let n = 0; n < X.length; n++) { const z = X[n]; if (st.xp[z[0]] + 1e-6 < z[1]) return false }
     for (let n = 0; n < I.length; n++) { const z = I[n]; if (st.items[z[0]] + 1e-6 < z[1]) return false }
     for (let n = 0; n < M.length; n++) { const z = M[n]; if (st.mxp[z[0]] + 1e-6 < z[1]) return false }
-    if (g.own) for (const b of g.own) if (!st.own[b]) return false      // upgrades (their numbers in T.boosts)
+    if (g.own) for (const b of g.own) if (!this.gained(st, b)) return false      // upgrades (their numbers in T.boosts)
     if (g.fill) for (const [s, x] of g.fill) if (st.pool[s] + 1e-3 < x) return false
     return !(g.gp && st.gp + 1e-6 < g.gp && this.funds(st) + 1e-6 < g.gp)
   }
@@ -251,7 +256,9 @@ class Core {
     for (let n = 0; n < a.pool.length; n++) if (n < ps) add(a.pool[n][1])
     const sets = a.sets || (a.kind === 'agility' ? this.T.agisets : null); if (c) add(c.mods); for (const g of gear) add(g[2]); if (sets && gear.length > 1) for (const [l, m] of sets) if (l.every(i => gear.some(g => g[0] === i))) add(m); return [S, sp]
   }
-  unpack(items) { let any = false; for (const i of items.keys()) if (this.open.has(i)) { any = true; break } if (any) for (const [i, q] of [...items]) if (q > 0 && this.open.has(i)) { items.delete(i); for (const [o, x] of this.open.get(i)) items.set(o, (items.get(o) || 0) + q * x) } }
+  unpack(items) { let any = false; for (const i of items.keys()) if (this.open.has(i) || this.boxed !== null && this.boxed.has(i)) { any = true; break } if (any) for (const [i, q] of [...items]) { const l = q > 0 ? this.open.get(i) || (this.boxed !== null ? this.boxed.get(i) : undefined) : undefined; if (!l) continue; if (this.open.has(i)) items.delete(i); for (const [o, x] of l) items.set(o, (items.get(o) || 0) + q * x) } }      // (chests of the goal: both count, the chest and what lies in it)
+  /* chests that are the goal: as long as there are not enough of them they stay closed. What the rates of r count too much per second at the state st (item -> amount), null: nothing */
+  unopened(st, r) { let m = null; for (const [i, l] of this.boxed) if (st.items[i] < this.gItem[i] - 1e-6) { const q = this.item(r, i); if (q > 0) for (const [o, x] of l) { if (m === null) m = new Map(); m.set(o, (m.get(o) || 0) + q * x) } } return m }
   pack(r, items, dyn) {
     const m = items.size + (dyn ? dyn.size : 0) + (r.hurt > 0 ? 2 : 0); r.n = 0; r.it = new Array(m).fill(0); r.iq = NODBL.slice(0, m); while (r.iq.length < m) r.iq.push(0.5); r.iq.fill(0); r.fr = 0; for (const [i, q] of items) if (q) { r.it[r.n] = i; r.iq[r.n++] = q } r.dy = null; if (dyn && dyn.size) { r.dy = []; for (const [i, z] of dyn) { r.dy.push([r.n, z]); r.it[r.n++] = i } }
     r.neg = []; for (let n = 0; n < r.n; n++) if (r.iq[n] < 0) r.neg.push(n); if (r.hurt > 0) { r.uses = r.neg; r.fd = r.n++; r.wd = r.n++; r.e0 = r.eats = [...r.neg, r.fd]; r.e1 = [...r.eats, r.wd] } return r

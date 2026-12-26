@@ -537,3 +537,35 @@ Regeln für neuen Code: Objekten alle Felder sofort und immer in derselben Reihe
 Damit ist `quest` auch ein Zug von `strive` (Pläne über 20 h). Probe an 60 gespeicherten Einzelzielen über 60 h, je höchstens 12 s: 19 kürzer, zusammen 7'816 -> 7'779 h. Am meisten: Elder Crown 205.2 -> 191.0 h (Adamant Helmet (T)(G): der Kampf gegen den Elder Vampire braucht 80 % weniger Essen), Earth Imbued Wand 212.8 -> 209.1 h, Deadeye Amulet 394.8 -> 389.4 h, Glacia Godsword 339.0 -> 334.7 h. js/one.js macht eine einzelne Art von Zug an allen gespeicherten Plänen (`node js/one.js <teil/teile> <sekunden> quest`).
 
 Geprüft, ohne Fund: Ausrüstung, die nur in Truhen liegt oder hinter solchen Gegnern (chestgear.js). In "Alle Skills 99" spart die Elder Crown höchstens 45 h und kostet dort 68 h, Fighter Ring, Godswords und die Superior-Enhancements kosten ein Vielfaches ihrer Ersparnis.
+
+## Viele Ziele auf einmal (p48a bis p49, Vorlagen pmc58 und pmc59, 26.12.2026)
+
+Bis hierher waren zwei bis fünf Ziele der Normalfall. Mit 22 einzelnen Skill-Zielen lief der Arbeitsspeicher voll, mit 200 Items kam gar kein Plan zustande.
+
+**Viele Skills (pmc58, `covers`).** Der Plan für alle Skills zusammen braucht nur ein Drittel bis die Hälfte der Summe der Einzelpläne (alle auf 99: 1'472 gegen rund 4'100 h). Ab vier Skill-Zielen spielt der Worker darum den Plan "alle Skills" des nächsthöheren Levels auf Kredit (`loan`) und vergleicht ihn mit den besten Reihenfolgen der Einzelpläne. Der kürzere gewinnt, bei kurzen Listen treten beide im Rennen (`derby`) an. Ist der grosse Plan der Anfang, steht zuerst Überflüssiges an (`this.beyond`: excess, forgo, omit). 22-mal Skill 99: nach 97 s 1'468 h statt 2'637 h. 11 Skills auf 70: 196 h aus den Einzelplänen, 235 h aus dem grossen Plan, darum der Vergleich statt einer Faustregel.
+
+**Mehr als 40 Ziele (pmc59, `amass`).** Alle Einzelpläne hintereinander sind für 200 Items 26'000 Schritte und 24'900 h. `amass` spielt sie der Reihe nach auf Kredit, die längsten zuerst, und lässt weg, was schon getan ist (`meets`: ein Ziel, das nebenbei erreicht wurde, braucht seinen Plan nicht mehr). Heraus kommt eine Liste mit 4'600 Schritten und 6'061 h in 15 s.
+
+- Dinge ohne Preis (die Quelle ist am Anfang verschlossen) oder einzelne Stücke aus Kämpfen kennt der Preis nicht. `guiding` merkt sich, welcher Plan sie wie herstellt, `hinted` und `guided` setzen diesen Schritt ein, statt den ersten besten Gegner zu nehmen.
+- Tränke tieferer Stufen gibt es nur, solange die Mastery tief ist. Ziele dieser Art kommen zuerst, und fehlt am Schluss doch einer, wird er dort gebraut, wo das Rezept ihn noch gab (`bygone`). Läuft ein Geldschritt in einem Zug durch die ganze Stufe, wird er geteilt. Der Mastery-Pool darf dabei nicht helfen, sonst ist die Stufe schon vorbei (p49h bis p49j).
+- Truhen und Schriftrollen, die selbst Ziel sind, blieben bisher alle für immer zu, ihr Inhalt war nie zu bekommen. Jetzt bleibt nur die verlangte Anzahl zu (`boxed`, `unopened`, p49c). Der Mod muss dasselbe tun: Truhen über die Zielmenge hinaus öffnen.
+- Zwei Agility-Hindernisse für denselben Platz (oder zwei Pillars) können nie zusammen stehen. Als gemeinsame Ziele zählt dort "einmal gebaut" (`gained`, p49l).
+
+**Was dabei an der Reparatur falsch war** (gilt auch für wenige Ziele):
+
+- Ein bestelltes Resupply-Paket für einen Geldschritt verlor seine Kennzeichnung "bestellt", wurde als zu teuer gestrichen und sofort wieder bestellt, ohne Ende (p49d).
+- Ein Kampf um Essen, der gar nicht zu gewinnen ist, galt als einer, der seine Beute aufisst. Er bekam 20, 40, … bis 130'000 Beef Pies (p49e, `lost`).
+- Ein einziger nutzloser Schritt ohne Fortschritt brach die ganze Reparatur ab. In zusammengesetzten Listen gibt er jetzt zuerst seine Untergrenzen auf und fällt dann weg (`barren`, p49f).
+- Ein Ausrüstungs-Set, das Bankplätze sparen soll, wurde vor dem Schritt bestellt, der sein Geld verdient und selbst einen Platz braucht: immer wieder, 2'000 Schritte lang. Nach zwei Versuchen werden Plätze gekauft (p49k).
+
+**Reihenfolge der Versuche (p49g, p49m).** Bei mehr als 40 Zielen spielt `refit` die Liste zuerst auf Kredit und repariert sie mit den wirklichen Preisen dieses Durchlaufs (200 Items: 50 s, mit den Preisen vom Start über 160 s). Bei weniger Zielen ist die gewohnte erste Reparatur besser (40 Items: 1'590 bis 1'700 h statt 1'886 h), der Kredit kommt dort nur dran, wenn sie scheitert.
+
+**Echter Worker, eine Suche (Rechenzeit in Sekunden):**
+
+| Ziele | Liste | erster Plan | später |
+|---|---|---|---|
+| 200 Items | 4'609 Schritte | 68 s, 6'259 h | 249 s, 5'730 h (alle Einzelpläne hintereinander: 24'857 h, vorher kein Plan) |
+| 300 gemischte | 5'237 Schritte | 95 s, 9'308 h | 352 s, 8'498 h |
+| 814 (664 Items, 100 Masteries, 50 Upgrades) | 11'431 Schritte | 231 s, 15'014 h | |
+
+Ein Plan mit 11'000 Schritten braucht im Worker rund 2.6 GB Speicher (je Schritt ein Zustand von 20 kB). Darum bekommen Reparaturen so langer Listen auch mehr Zeit (`P.until`: 0.1 s je Schritt, beim Weiterrechnen eines laufenden Plans 20 ms je Schritt, mindestens 60 s).
