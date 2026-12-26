@@ -662,3 +662,20 @@ Zusammen mit pmc74: 5x Into the Mist + 7 Prayer Scrolls 629 statt 774 h (erster 
 ### Hilfe, die es erst nach dem Sieg gibt (`walls`, p52i)
 
 Um einen verlorenen Kampf zu gewinnen, darf `chances` auch Ausrüstung vorschlagen, die heute noch niemand hergibt, solange ihr Gegner nicht stärker ist als der verlorene (`deep` <= `tall`). Ocean Song (100 Fragmente vom Kutul) war so ein Vorschlag für Into the Mist. Der Kutul ist schwächer, sein Gebiet öffnet sich aber erst, wenn Into the Mist einmal geschafft ist: Fragment, Dungeon, Waffe, Fragment, der Plan wuchs auf fast 4'000 Schritte und kostete 14 s. `walls(st, a)` liefert zu einem Kampf, was es erst nach dem Sieg gibt: was nur dort fällt, was nur an Orten fällt, die sich damit öffnen, und was daraus gekauft oder aufgewertet wird (Enhancements der eigenen Stufe, die Götter-Rüstungen hinter dem ersten Götter-Dungeon, die Infernal Claw hinter dem Griffin). Solche Stücke schlägt `chances` nicht mehr vor. Ist der Dungeon schon einmal geschafft, gilt die Sperre nicht.
+
+### Dungeon unter mehreren Zielen: schneller oder gründlicher Weg (pmc80)
+
+Zwei Wege führen zum ersten Plan. Der schnelle (`brisk`) lässt mehrere Reihenfolgen der gespeicherten Pläne gegeneinander antreten (`derby`) und geht dann in `strive`. Der gründliche passt den gespeicherten Plan als Ganzes an (`tried`, `refit`). Seit pmc74 ging ein Dungeon unter mehreren Zielen immer den schnellen Weg. 83 zufällige Partien mit je zwei Zufallszahlen (gleicher Spielstand, 40 s Rechenzeit, Werkzeug thresh.py) zeigen, dass die Länge entscheidet:
+
+| Schritte des fertigen Plans | schnell gegen gründlich, am Ende |
+|---|---|
+| bis 50 | -3.2 % |
+| 50 bis 100 | -4.2 % |
+| 100 bis 150 | -2.5 % |
+| 150 bis 200 | -15.0 % |
+| 200 bis 250 | -19.2 % (Mitte +0.5 %) |
+| 250 bis 300 | +9.7 % |
+| 300 bis 400 | +5.5 % |
+| darüber | gleich |
+
+Lange Listen haben Into the Mist (295 Schritte), Stronghold of the Gods (314), Impending Darkness (631) und "alle Skills auf 50" (276). Regel seit pmc80: Mit einem Dungeon unter den Zielen gilt der schnelle Weg nur, solange keine Liste über 250 Schritte hat.
