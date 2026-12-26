@@ -646,6 +646,10 @@ Der Test muss das Spiel genau nachahmen, sonst findet er Fehler, die es nicht gi
 
 Bei mehreren Zielen begann die Suche mit den gespeicherten Plänen der einzelnen Ziele. Die sind für einen neuen Charakter gemacht, und wo es für ein Ziel keinen gibt, für etwas anderes, das es unterwegs mitbringt. `alone` plant ein solches Ziel zuerst ein bis zwei Sekunden für sich, vom heutigen Spielstand aus: jedes Ziel ohne eigenen gespeicherten Plan, dazu Pool-Ziele und Ziele mit mehreren Stück (gespeichert ist nur der Plan für EIN Stück; Dungeons ausgenommen, dort verlängert die Reparatur den letzten Kampf). 1'000 Perfect Swing Potions II zusammen mit allen Skills auf 60 und Smithing 80 bekamen vorher gar keinen Plan. Seit pmc74 beginnt die Suche auch mit einem Dungeon unter mehreren Zielen auf dem schnellen Weg (`brisk`).
 
+Gemessen an 300 zufälligen Partien mit je zwei Zufallszahlen (Rechenzeit, gleicher Spielstand, ohne und mit `alone`): Der Plan nach 10 s ist im Schnitt 1.0 % kürzer, nach 20 s 0.4 %, nach 40 s gleich lang, am Ende 0.3 % kürzer; der erste Plan kommt nach 3.0 statt 2.1 s (Mitte), in 90 % der Fälle nach 8.8 statt 7.2 s. Mit längeren Plänen für die einzelnen Ziele (pmc71) wird es am Ende nicht besser, der erste Plan kommt noch später. Der Gewinn liegt also vor allem bei Zielen, für die es vorher keinen oder einen viel zu langen Plan gab. Grosse Unterschiede bei einzelnen Partien sind meist der Zeitpunkt, an dem `strive` beginnt: "1'000 Thieving Gloves + Alchemists Bag 60 + 1 Mio. GP" steht 35 s lang bei 120 h und fällt danach in 25 s auf 66 bis 82 h, mit und ohne `alone`.
+
+Handschuhe mit Ladungen und Skillcapes verkauft der Shop nur einmal (`isItemOwned`, `defaultBuyLimit`), zwei Stück davon kann niemand besitzen. Seit pmc77 meldet `lacks` solche Mengen sofort (`never`, `most` = 1).
+
 ### Kämpfe, die nur in der Schätzung gewonnen werden (p52g, p52h)
 
 "5x Into the Mist + 7 Prayer Scrolls" für einen neuen Charakter bekam erst nach 99 s einen Plan. Zwei Ursachen, beide nur bei Gegnern, deren Angriffe die maximalen Lebenspunkte senken (Into the Mist, Event):
