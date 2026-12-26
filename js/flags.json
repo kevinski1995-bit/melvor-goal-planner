@@ -1,7 +1,7 @@
 {
  "bounds": 0,
  "check": {
-  "tag": "pol16",
+  "tag": "pol17",
   "parts": 360,
   "machines": [
    0,
@@ -25,25 +25,47 @@
   ],
   "cmds": [
    [
-    "LEAST=40",
-    "--max-old-space-size=2400",
-    "js/one.js",
+    "js/lab/far.js",
     "$p/$n",
-    "60",
-    "quest,vista,menus"
+    "e45a1152bf7f0c7286964be713b62037201978dc",
+    "none.q"
    ],
    [
     "js/lab/far.js",
     "$p/$n",
-    "e59f5bacc639d1f20537967319282d6e7a2a7730",
-    "roam1.q"
+    "e45a1152bf7f0c7286964be713b62037201978dc",
+    "none.q"
    ],
    [
-    "--max-old-space-size=2400",
+    "js/lab/far.js",
+    "$p/$n",
+    "e45a1152bf7f0c7286964be713b62037201978dc",
+    "ab2b.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "e45a1152bf7f0c7286964be713b62037201978dc",
+    "roam5b.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "e45a1152bf7f0c7286964be713b62037201978dc",
+    "gap2.q"
+   ],
+   [
+    "--max-old-space-size=3000",
     "js/polish.js",
     "$p/$n",
-    "240",
-    "@lab/tasks.txt"
+    "900",
+    "@lab/mist.txt"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "cf42e873c714d19d9bde6addd123f2a8e94a8171",
+    "ab3.q"
    ],
    [
     "--max-old-space-size=2400",
@@ -51,6 +73,13 @@
     "$p/$n",
     "240",
     "@lab/h100.txt"
+   ],
+   [
+    "--max-old-space-size=2400",
+    "js/polish.js",
+    "$p/$n",
+    "240",
+    "@lab/tasks.txt"
    ],
    [
     "--max-old-space-size=3000",
