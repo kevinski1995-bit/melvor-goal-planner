@@ -1,62 +1,70 @@
 {
  "bounds": 0,
  "check": {
-  "tag": "pol15",
-  "parts": 110,
+  "tag": "pol16",
+  "parts": 360,
   "machines": [
    0,
    1,
-   11
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   28,
+   30,
+   34,
+   42
   ],
   "cmds": [
    [
+    "LEAST=40",
     "--max-old-space-size=2400",
     "js/one.js",
     "$p/$n",
-    "15",
-    "quest"
+    "60",
+    "quest,vista,menus"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "e59f5bacc639d1f20537967319282d6e7a2a7730",
+    "roam1.q"
    ],
    [
     "--max-old-space-size=2400",
     "js/polish.js",
     "$p/$n",
-    "120",
-    "@lab/fights.txt"
+    "240",
+    "@lab/tasks.txt"
    ],
    [
     "--max-old-space-size=2400",
     "js/polish.js",
     "$p/$n",
-    "600",
-    "@lab/h400.txt"
-   ],
-   [
-    "--max-old-space-size=2400",
-    "js/polish.js",
-    "$p/$n",
-    "300",
-    "@lab/h200.txt"
-   ],
-   [
-    "--max-old-space-size=2400",
-    "js/polish.js",
-    "$p/$n",
-    "120",
+    "240",
     "@lab/h100.txt"
-   ],
-   [
-    "--max-old-space-size=2400",
-    "js/polish.js",
-    "$p/$n",
-    "40",
-    "@lab/rest.txt"
    ],
    [
     "--max-old-space-size=3000",
     "js/polish.js",
     "$p/$n",
-    "600",
+    "900",
     "@lab/heads2.txt"
+   ],
+   [
+    "--max-old-space-size=2400",
+    "js/polish.js",
+    "$p/$n",
+    "90",
+    "@lab/rest.txt"
    ]
   ]
  },
