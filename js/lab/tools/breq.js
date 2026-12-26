@@ -1,0 +1,5 @@
+// breq.js <js/> <key part,..>: price, items and requirements of upgrades
+const J = process.argv[2], fs = require('fs'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), nm = i => (T.items[i] || '?').split(':').pop(), sk = s => T.skills[s].split(':').pop()
+const { levelOf } = (() => { const X = [0]; let s = 0; for (let l = 1; l < 120; l++) { s += Math.floor(l + 300 * 2 ** (l / 7)); X[l] = Math.floor(s / 4) } return { levelOf: x => { let l = 1; while (l < 120 && X[l] <= x + 0.5) l++; return l } } })()
+const rq = r => { const [t, i, x] = r; return t === 0 ? sk(i) + ' ' + levelOf(x) : t === 1 ? 'mastery ' + T.mids[i].split(':').pop() + ' ' + levelOf(x) : t === 2 ? 'item ' + nm(i) + ' x' + x : t === 3 ? 'marks ' + i + ' ' + x : t === 4 ? 'own ' + T.boosts[i].key.replace(/melvor[A-Za-z]*:/g, '') : t === 5 ? 'total mastery ' + sk(i) + ' ' + x : JSON.stringify(r) }
+for (const w of process.argv[3].split(',')) T.boosts.forEach((b, n) => { if (b.key.includes(w)) console.log(n, b.key.replace(/melvor[A-Za-z]*:/g, ''), b.kind, 'gp', b.gp, 'cost', (b.cost || []).map(([i, q]) => q + ' ' + nm(i)).join(', '), '| needs', (b.reqs || []).map(rq).join('; ')) })

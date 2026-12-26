@@ -1,0 +1,8 @@
+// node comb.js <dist/> <goal of goalsq> <plan,plan,..>: how good are finished library plans of the parts when they are simply put behind each other for a combined goal, in the state of the tests?
+const { load } = require('/tmp/m17/wk.js'), fs = require('fs'), H = 3600, all = JSON.parse(fs.readFileSync('/tmp/m17/ev/goalsq.json')), [, , D, name, plans] = process.argv
+;(async () => {
+  const W = await load(D, all[name], undefined, 1800, 5), { P, from, T, api, state } = W, L = plans.split(',').map(n => [n, JSON.parse(fs.readFileSync('/tmp/m17/pl41t/' + n + '.json')).genes]); P.estimate()
+  const mk = goals => { const goal = api.goalOf(goals), core = new api.Core(T, goal), Q = new api.GoalSearch(T, goal, 5, api.root(core, state)); Q.occ = state.occ || 0; Q.loot = 1800; Q.estimate(); return Q }
+  const parts = all[name].map(g => mk([g])); all[name].forEach((g, i) => { for (const [n, l] of L) { const Q = parts[i], p = Q.plan(from(l)); if (Q.repair(p, Infinity, 0, 300)) { const x = Q.excess(p, 2); console.log('part', JSON.stringify(g).slice(0, 90), 'from', n, (p.T / H).toFixed(2), '->', (x.T / H).toFixed(2)) } } })
+  const perm = l => l.length < 2 ? [l] : l.flatMap((x, i) => perm([...l.slice(0, i), ...l.slice(i + 1)]).map(y => [x, ...y])); for (const o of perm(L)) { const p = P.plan(o.flatMap(z => from(z[1]))); const t = Date.now(); if (!P.repair(p, Infinity, 0, 300)) { console.log(o.map(z => z[0]).join(' + '), 'does not play', P.why && P.why.kind); continue } const x = P.excess(p, 3); console.log(o.map(z => z[0]).join(' + '), (p.T / H).toFixed(2), '->', (x.T / H).toFixed(2), x.genes.length, 'blocks', Date.now() - t, 'ms') }
+  process.exit() })()

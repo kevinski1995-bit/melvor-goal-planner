@@ -1,0 +1,7 @@
+/* node zl1.js <js/> <plan file> <goal> : how long does the scan of zeal take, and what does it offer */
+const [, , J, F, G] = process.argv, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), H = 3600, T = JSON.parse(fs.readFileSync(J + 'tables.json')); T.step = 30
+const C = new Conv(T), d = JSON.parse(fs.readFileSync(F)), P = new Search(T, T.goals[G], 1); P.loot = d.loot ?? T.goals[G].loot ?? 1800; P.estimate(); let p = P.plan(d.genes.map(x => C.from(x))); P.repair(p, Infinity, 0, 60); P.offer && P.offer()
+const S = p.genes.filter(x => x.k === 'do' && P.styleof(x) >= 0).length; console.log('vars', P.vars.length, 'fights', S, 'T', (p.T / H).toFixed(2))
+const W = []; let t0 = Date.now(); const stat = { tried: 0, ok: 0, log: (z, p, r, q) => W.push([((Date.now() - t0) / 1000).toFixed(1), z.k, p.genes[z.k].a.slice(0, 40), P.vars[p.genes[z.k].c || 0].name.replace(/melvor[DF]:/g, ''), '->', P.vars[z.c].name.replace(/melvor[DF]:/g, ''), 'hope', (z.g / H).toFixed(2), 'got', r ? ((p.T - r.T) / H).toFixed(2) : 'no ' + (q.why && q.why.kind) + ' ' + (q.why && T.items[q.why.what])].join(' ')) }
+for (let n = 0; n < 5; n++) { const a = Date.now(), k = stat.tried; const q = P.zeal(p, 6, stat); console.log('call', n, ((Date.now() - a) / 1000).toFixed(1), 's', stat.tried - k, 'tried', (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2)); if (q === p) break; p = q }
+console.log(W.slice(0, 60).join('\n'))

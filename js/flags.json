@@ -1,1 +1,105 @@
-{"bounds": 0, "check": {"tag": "pol11", "parts": 110, "machines": [0, 1, 11], "cmds": [["--max-old-space-size=2400", "js/polish.js", "$p/$n", "150", "@lab/craft.txt"], ["--max-old-space-size=3000", "js/polish.js", "$p/$n", "600", "@lab/heads.txt"], ["--max-old-space-size=2400", "js/polish.js", "$p/$n", "300", "@lab/h200.txt"], ["--max-old-space-size=2400", "js/polish.js", "$p/$n", "120", "@lab/h100.txt"], ["--max-old-space-size=2400", "js/polish.js", "$p/$n", "120", "@lab/fights.txt"], ["--max-old-space-size=2400", "js/polish.js", "$p/$n", "600", "@lab/h400.txt"]]}, "least": {"dung_Hall_of_Wizards": 14300}}
+{
+ "bounds": 0,
+ "check": {
+  "tag": "rel17",
+  "parts": 360,
+  "machines": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   28,
+   30,
+   34,
+   42
+  ],
+  "cmds": [
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "ck53.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "ab6.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "roam5_r.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "gap2_u.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "ab3b.q"
+   ],
+   [
+    "--max-old-space-size=3000",
+    "js/polish.js",
+    "$p/$n",
+    "900",
+    "@lab/mist.txt"
+   ],
+   [
+    "--max-old-space-size=2400",
+    "js/polish.js",
+    "$p/$n",
+    "240",
+    "@lab/h100.txt"
+   ],
+   [
+    "--max-old-space-size=2400",
+    "js/polish.js",
+    "$p/$n",
+    "240",
+    "@lab/tasks.txt"
+   ],
+   [
+    "--max-old-space-size=3000",
+    "js/polish.js",
+    "$p/$n",
+    "900",
+    "@lab/heads2.txt"
+   ],
+   [
+    "--max-old-space-size=2400",
+    "js/polish.js",
+    "$p/$n",
+    "90",
+    "@lab/rest.txt"
+   ],
+   [
+    "LEAST=40",
+    "--max-old-space-size=2400",
+    "js/one.js",
+    "$p/$n",
+    "120",
+    "quest,vista,menus"
+   ]
+  ]
+ },
+ "least": {
+  "dung_Hall_of_Wizards": 14300
+ }
+}

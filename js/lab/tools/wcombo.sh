@@ -1,0 +1,3 @@
+#!/bin/bash
+# wcombo.sh <dist name> <tag> <lane> <lanes> <secs parts> <secs combo> <q_w goals..>: every combination and its parts one by one in the real worker, for the comparison of the whole with the sum of its parts
+D=$1; T=$2; I=$3; N=$4; SP=$5; SC=$6; shift 6; cd /tmp/m17; k=0; for g in "$@"; do if [ $((k % N)) = $I ]; then for j in 0 1 2; do grep -q "\"${g}_$j\"" ev/goalsq.json && [ ! -s ev/o_D_${T}_${g}_${j}_5.json ] && bash ev/dseeds5.sh $D ${g}_$j $SP ${T}_${g}_${j}_ 5; done; [ -s ev/o_D_${T}_${g}_5.json ] || bash ev/dseeds5.sh $D $g $SC ${T}_${g}_ 5; fi; k=$((k+1)); done; echo end > ev/wc_${T}_$I.done
