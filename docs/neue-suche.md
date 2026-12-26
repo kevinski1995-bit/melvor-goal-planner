@@ -606,3 +606,22 @@ Die Quellen für Geld und Training zeigen nur Varianten, deren Marks, Summoning-
 - Bei Schritten mit Material bleibt die Aktion, das Material liegt schon da.
 - Höhere Stufen eines Tranks brauchen ihre Mastery.
 - Es lohnt sich selten (Red Party Hat, Monkey 99), kostet aber wenig Rechenzeit.
+
+
+## Der letzte Kauf von Bankplätzen (`wider`, p51i)
+
+Jeder Kauf kommt mit einem Polster von +10. Kamen spät im Plan ein paar neue Item-Sorten dazu, kaufte die Reparatur noch einmal mit vollem Polster. In "Alle Skills 99" waren das für neun Sorten 18 Plätze zu je 5 Mio. GP, also 12 h. Das Polster des letzten Kaufs nützt niemandem mehr.
+
+- Folgt bis zum Ende kein weiterer Kauf, vergleicht `placing` zwei Wege: den Kauf davor um die fehlenden Plätze vergrössern oder neu kaufen. Es zählt die Zeit, die das Geld kostet, mit der GP-Rate des nächsten Geldschritts an der jeweiligen Stelle (`wider`).
+- Die Regel des Spielers bleibt: Jeder Kauf liegt um mindestens 10 über dem, was in dem Moment gebraucht wird.
+- Eine Änderung, die neun Sorten mehr mitbringt, kostet jetzt 9.5 statt 25.2 h.
+
+## Was Ausrüstung in einem Kampf spart (`lacking`, p51j)
+
+`lacking` schätzt mit der schnellen Kurzform des Kampfs. Meistens stimmt sie auf 1 %, in Einzelfällen wählt sie aber die falsche Waffe (Dragon Sword statt War Axe, 13 % weniger XP). Dann schien jedes Teil, das sie zufällig zur richtigen Waffe führte, Stunden zu sparen, und `quest` probierte es vergeblich. Jetzt rechnet `lacking` den Kampf einmal so, wie der Plan ihn spielt. Ist die Kurzform mehr als 1 % schlechter, werden in diesem Kampf alle Teile mit der genauen Rechnung verglichen.
+
+Teile, die ein höheres Level brauchen, wurden mit der heutigen Kleidung beim heutigen Level verglichen. Darum schien jedes von ihnen zu sparen, was schon das höhere Level allein bringt (in "Alle Skills 99" etwa 4 h). Jetzt steht auf beiden Seiten das gleiche Level (p51k).
+
+## Reihenfolge der Suchzüge für Kämpfe (`fray`, p51h)
+
+Sieben Züge kommen in `fray` reihum dran. Ein Zug, der gerade mindestens 0.2 % gewonnen hat und noch nicht fertig ist, darf jetzt weitermachen, bevor der nächste an der Reihe ist. Drei Nahkampf-Skills auf 90 (nachgebaute Partie, 100 s): im Schnitt 199.0 statt 206.4 h.
