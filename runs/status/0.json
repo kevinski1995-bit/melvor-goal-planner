@@ -1,13 +1,13 @@
 {
- "time": "2026-12-26T03:51",
- "stage": "check",
+ "time": "2026-12-26T03:56",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 11.2,
- "free": 14.7,
+ "jobs": 1,
+ "load": 5.6,
+ "free": 7.7,
  "plans": [
-  "20:20:18 item_Rune_Boots 15.931 -> 15.918 h 68 blocks 190",
-  "20:21:10 range10    0.355 -> 0.355 h 10 blocks 2727  0.4",
-  "20:21:41 range20    0.994 -> 0.993 h 18 blocks 1061"
+  "03:55:13 all99      1472.334 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Search.gearFor (/home/user/gpw/js/planner.js:51:17)     at aims (/home/user/gpw/js/spread.js:25:170)",
+  "03:56:17 range80    54.942 -> 54.516 h 180 blocks 54  54.9",
+  "03:56:47 mine20     0.407 -> 0.406 h 6 blocks 3615"
  ]
 }
