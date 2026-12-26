@@ -10,7 +10,8 @@ const fs = require('fs'), path = require('path'), H = 3600, D = process.env.PLAN
 const rest = (P, st, G, top = Infinity) => {
   const T = P.T, need = P.mneed(); let r = Math.max(0, (G.gp || 0) - (P.funds ? P.funds(st) : st.gp)) * P.cg; for (const [s, x] of G.xp) if (r < top && st.xp[s] < x) r += P.train_t(st, s, x)
   for (const [m, x] of G.mxp) if (r < top && st.mxp[m] < x) { const s = T.mskill[m], z = P.owntime(st, m, x) + (st.xp[s] < need[m] ? P.train_t(st, s, need[m]) : 0), f = z > 60 ? P.filler(st, m, x) : null; r += Math.min(z, f ? f[0] : z) }
-  for (const o of G.own || []) if (r < top && !st.own[o]) r += P.price(o, st) + P.ulock(st, T.boosts[o].reqs); for (const [i, q] of G.items) if (r < top && st.items[i] < q) r += P.now(st, i, q - st.items[i]); return r
+  for (const o of G.own || []) if (r < top && !st.own[o]) r += P.price(o, st) + P.ulock(st, T.boosts[o].reqs); for (const [i, q] of G.items) if (r < top && st.items[i] < q) r += P.now(st, i, q - st.items[i])
+  for (const [s, x] of G.fill || []) if (r < top && st.pool[s] < x) { let z = 1e15; for (const f of P.fill_ && P.fill_[s] || []) z = Math.min(z, f[0] * (x - st.pool[s]) + P.ulock(st, f[2])); r += z } return r
 }
 /* the goals that have a plan: goal -> seconds */
 const known = (T, dir = D) => {

@@ -786,3 +786,19 @@ Bisher standen in jeder Liste des Rennens die Pläne aller Ziele (oder aller bis
 ### Zwillinge: Ziele mit gleichem Aufbau (js/twins.js)
 
 Die Bibliothek hatte jeden Plan für sich gesucht. Mastery 99 von Earth Adept Wizard Bottoms brauchte 104 h (die Aktion selbst), die Robes mit demselben Rezept 128 h (alles aus dem Pool). `twins.js` überträgt die Pläne der ähnlichsten Ziele desselben Skills: Aktion, Produkt und (zweiter Versuch) Material samt dessen Aktion werden ausgetauscht, Mengen im Verhältnis, Levelschwelle angepasst; dann Reparatur, kurzes Aufräumen, die zwei besten je eine Weile `strive`. Probe: Robes 128.2 -> 103.5 h, Fire Adept Boots 128.5 -> 107.8 h; 6 zufällige Ziele: 4 kürzer, zusammen -1.2 %.
+
+### Mehrere Ziele: weglassen, was den Anfang nur länger macht (p52v bis p52y, Vorlage pmc92/pmc93)
+
+- Befund (fits.js mit SUBS=1, bisher 138 Partien): Bei 2 Zielen bringt es nichts, nur mit einem Teil der Zielpläne zu beginnen, bei 3 Zielen im Mittel 0.9 %, bei 5 Zielen 5.5 % (einzelne Fälle 15 bis 27 %). Ein Zielplan aus der Sammlung bringt Training und Käufe für eine neue Spielfigur mit, die der Plan eines anderen Ziels schon enthält.
+- `P.whittle(parts, order, secs, made)`: repariert die beste Reihenfolge und nimmt dann einen Zielplan nach dem anderen heraus (die teuersten zuerst), solange der Plan kürzer wird. Grenze ist immer der beste Plan bisher, darum kosten schlechte Versuche wenig. Zurück kommen die Blöcke, `null` heisst: nichts wegzulassen und nicht kürzer als `made`.
+- Der Worker stellt diesen Anfang an die zweite Stelle im Rennen (`derby`), wenn es mehrere Ziele gibt.
+- p52x: Derselbe Anfang gibt einfach repariert manchmal 222 h und sorgfältig repariert (Werkzeuge zuerst) 340 h, an anderer Stelle umgekehrt. Beides wurde schon gerechnet, jetzt gewinnt der kürzere.
+- p52y: Jede Liste hatte 3 s Zeit. Lange Listen (500 Blöcke) waren dann nicht fertig, alle fielen aus, der erste Plan war ein Notplan (Beispiel g294: 1'078 h statt 459 h). Die erste Liste bekommt jetzt Zeit nach ihrer Länge, die weiteren nach dem, was die erste brauchte.
+- Beispiele (Uhr = CPU-Zeit): g124 (5M GP, Magic 99, Mastery 99, 1M GP, Astrology) erster Plan 335.5/344.8 h statt 347.8/345.4, nach 40 s 335.4/335.5 statt 341.3/339.3. g138 (fünf Ziele, Summoning-Pool) nach dem Rennen 201.4/200.2 h statt 212.1/211.1.
+
+### Neue Pläne in der Sammlung: Mastery-Pools und mehrfach geschaffte Dungeons (lib.json `pools`, `clears`)
+
+- Mastery-Pool war die einzige Zielart ohne gespeicherte Pläne: `pool_<Skill>_<Prozent>` für 14 Skills mit 10, 25, 50 und 95 % der Obergrenze ohne andere Mods.
+- Dungeons gab es nur einmal geschafft. Für 5x Earth God Dungeon am nachgebauten Spielstand war der Plan daraus 443 h lang (75'000 Raw Beef für das Essen), mit dem Plan des Water God Dungeon davor 140 h: Die bessere Ausrüstung lohnt sich erst bei mehreren Durchgängen. Neu: `dung_<Name>_5`, `_20` und `_100` (ohne Impending Darkness, Into the Mist nur 5).
+- `node js/lib.js goals` trägt die Ziele in die Tabellen ein (steht in lib.json), `node js/lib.js <Teil/Teile> <Sek>` macht erste Pläne für alle, die noch keinen haben. js/bases.js kennt jetzt auch Pool-Ziele.
+- Vorlage pmc94: `seedKeys` findet zu einem Pool-Ziel die Pläne mit dem nächsthöheren und nächsttieferen Prozentsatz, `capped` kürzt den letzten Schritt auf die gewünschte Menge.
