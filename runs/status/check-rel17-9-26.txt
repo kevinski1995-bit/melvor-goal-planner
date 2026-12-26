@@ -1,0 +1,6 @@
+0 2026-12-26T17:48:15 machine 8
+BAD g386 kko | 20000000 GP + Herblore 99 + Fishing 99 + 1000 Mining_Gloves + own astro:Iridan:u1:2 | fail {"type":"fail","id":1,"kind":"never","chain":[["item","melvorD:Mining_Gloves"]],"most":1}
+QUICK g386 1 - - - - - 0.8 | g386 kko | 20000000 GP + Herblore 99 + Fishing 99 + 1000 Mining_Gloves + own astro:Iridan:u1:2
+FIT g746 lists 11 fail 2 | duel 11 021 021L 120 12 02 01 012L 012 0 1 2 214,46,179 | 0=437: NO gp 0 at 138 3.1s | 1=416: NO item melvorF:Summoning_Familiar_Octopus at 438 3.0s | 2=437: 166.4 3.2s | 3=225: 141.7 2.5s | 4=391: 169.9 3.0s | 5=258: 108.0 1.5s | 6=raw: >145.9 0.0s | 7=raw: >145.9 0.0s | 8=212: 136.3 3.1s | 9=46: 138.4 3.1s | 10=raw: >145.9 0.0s | first 11.2 s 166.4 h | g746 new | all 40 + mastery Adamant_2H_Sword 20 + mastery Gold_Diamond_Necklace 30
+QUICK g746 1 - 166.386 108.130 108.042 11.2 48.3 | g746 new | all 40 + mastery Adamant_2H_Sword 20 + mastery Gold_Diamond_Necklace 30 | 298 steps
+games 2 bad 1, 52 s of CPU
