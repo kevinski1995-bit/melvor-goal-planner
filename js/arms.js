@@ -43,9 +43,9 @@ module.exports = Core => Object.assign(Core.prototype, {
     const red = Math.max(0, Math.min(95, f[DR] * K.rt)) / 100, dl = K.mat === 'magic' ? Math.floor((K.ld + f[LD]) * 0.3 + K.lm * 0.7) : K.ld + f[LD], def = (dl + 9) * (Math.max(-60, f[DB]) + 64) * Math.max(0.01, 1 + (f[EP] + gE) / 100), ma = K.macc * Math.max(0, 1 - f[EA] / 100), h = f[PR] ? Math.max(0, 1 - f[PR] / 100) : ma < def ? 0.5 * ma / def : 1 - 0.5 * def / ma
     const mmh = K.mmh * Math.max(0, 1 - f[EH] / 100), top = NUM * (K.lh * (1 + f[MH] / 100) + f[MF]), hurt = (K.sure + (1 - K.sure) * h) * (K.dn * mmh / 2 + K.df + K.dh * top) * (K.deal ? 1 - K.deal : 1 - red) / (miv + K.long); if (K.back || K.life) { const y = (K.back / (miv + K.long) + K.life * hurt) / dps; if (y < 0.95) kill /= 1 - y; else { kill *= 20; lost += 5 + 3 * y } }
     const wait = Math.max(250, 3000 - f[WT]) / 1000, t = kill + wait, regen = (0.01 * top + NUM * f[RG]) * (1 + f[RP] / 100) / 10
-    const need = Math.max(0, (hurt * kill - f[LS] / 100 * dps * kill) / t - regen) / NUM; let big = 0; for (const z of K.big) { const b = (z[0] * mmh + z[1] + z[2] * top) * (K.deal ? 1 - K.deal : 1 - red); if (b > big) big = b } const lim = top * K.thin * (1 - 0.1 * K.tank); if (big >= lim) lost += 5 + 3 * big / lim
+    const need = Math.max(0, (hurt * kill - f[LS] / 100 * dps * kill) / t - regen) / NUM; let big = 0; for (const z of K.big) { const b = (z[0] * mmh + z[1] + z[2] * top) * (K.deal ? 1 - K.deal : 1 - red); if (b > big) big = b } let lim = top * K.thin * (1 - 0.1 * K.tank); if (K.tank > 3) { const n = K.m.afflict * kill / (miv + K.long) * (K.sure + (1 - K.sure) * h); lim = Math.max(0.01, 1 - (n + 2.3 * Math.sqrt(n)) / 100) * top } if (big >= lim) lost += 5 + 3 * big / lim
     let pay = 0; if (K.pay) { pay = Math.max(0, K.cast - f[AC]) * (1 - Math.min(80, f[AK]) / 100) / iv; if (K.pl.length || K.pe.length) { const c = n => Math.max(1, Math.floor((n - f[PF]) * (1 - f[PC] / 100))); let a = 0, b = 0; for (const n of K.pl) a += c(n); for (const n of K.pe) b += c(n); pay += this.T.price.pp * (a / iv + b / (miv + K.long)) * (1 - Math.min(80, f[PK]) / 100) } pay *= K.pay * kill / t }
-    return Math.log(K.hp / t * (1 + f[XP] / 100)) - Math.log(1 + K.lam * need + pay) + f[PT] - lost + K.tank * 0.01 * f[DR]
+    return Math.log(K.hp / t * (1 + f[XP] / 100)) - Math.log(1 + K.lam * need + pay) + f[PT] - lost + (K.tank > 3 ? 0 : K.tank * 0.01 * f[DR])
   },
   /* the fight in short: a = action (one monster, or a dungeon: the monster that takes longest), lv = levels to count with */
   foeOf(a, lv, sid, sp, tank, lam, task, pr = []) {
@@ -73,7 +73,7 @@ module.exports = Core => Object.assign(Core.prototype, {
       const W = [...prune(G.weapons.filter(w => w.two)), ...prune(G.weapons.filter(w => !w.two))]; for (const w of G.weapons) if (!W.includes(w) && sets.some(z => z[0].includes(w.e.i))) W.push(w); G.all = [...G.weapons, ...G.rest]; G.weapons = W; G.pas = open ? prune(c.filter(e => this.pas[e.i]).map(e => ({ e, f: bare(e) }))) : []; if (at === 'melee') G.weapons.push(FIST); lists.set(lk, G)
     }
     if (!G.all.length && at !== 'melee') { C.set(key, z = [{}, [], Object.create(null)]); return z }      // no bow, no staff
-    let best = null; const more = [], held = new Set(on.map(e => e.slot)), wl = arm || qv ? G.all.filter(w => (!arm || w.e === arm) && (!qv || w.am === qv)) : held.has('Shield') || me && me.slot === 'Shield' && !(open && this.pas[me.i]) ? G.weapons.filter(w => !w.two) : G.weapons
+    let best = null; const last = tank > 3, W0 = last ? G.all : G.weapons, more = [], held = new Set(on.map(e => e.slot)), wl = arm || qv ? G.all.filter(w => (!arm || w.e === arm) && (!qv || w.am === qv)) : held.has('Shield') || me && me.slot === 'Shield' && !(open && this.pas[me.i]) ? W0.filter(w => !w.two) : W0
     for (const own of clash ? [null] : me && open && this.pas[me.i] ? [me, null] : [me]) {
       const lock = new Map(on.map(e => [e.slot, { e, f: vec(e) }])); if (own) lock.set(own.slot, { e: own, f: vec(own) }); const p0 = me && !own && !on.includes(me) ? { e: me, f: bare(me) } : null
       const climb = (lock, extra, wl, from) => {      // from: outfit to start with
@@ -89,7 +89,7 @@ module.exports = Core => Object.assign(Core.prototype, {
         } return { v: v0, W, P, pas, tot }
       }
       const o = climb(lock, null, wl, null); if (!o) continue; more.push(o); if (!best || o.v > best.v) best = o
-      if (real) { const l = [], g = o.P.get('Shield'), f0 = sub(o.tot, o.W.f), f1 = g && !lock.has('Shield') ? sub(f0, g.f) : f0; for (const w of wl) if (w.e !== o.W.e && !(w.two && lock.has('Shield'))) { const s = this.tell(put(TRY, w.two ? f1 : f0, w.f), K), k = l.findIndex(z => z[1].e === w.e); if (k < 0) l.push([s, w]); else if (s > l[k][0]) l[k] = [s, w] } l.sort((x, y) => y[0] - x[0]); for (const [, w] of l.slice(0, 3)) { const q = climb(lock, null, [w], o); if (q) more.push(q) } }
+      if (real) { const l = [], g = o.P.get('Shield'), f0 = sub(o.tot, o.W.f), f1 = g && !lock.has('Shield') ? sub(f0, g.f) : f0; for (const w of wl) if (w.e !== o.W.e && !(w.two && lock.has('Shield'))) { const s = this.tell(put(TRY, w.two ? f1 : f0, w.f), K), k = l.findIndex(z => z[1].e === w.e); if (k < 0) l.push([s, w]); else if (s > l[k][0]) l[k] = [s, w] } l.sort((x, y) => y[0] - x[0]); for (const [, w] of last ? l.filter((z, n) => n < 3 || this.specials([z[1].e], at)) : l.slice(0, 3)) { const q = climb(lock, null, [w], o); if (q) more.push(q) } }
       for (const z of sets) {      // all pieces of a set together, with what they bring besides
         if (qv) break; const l = z[0].map(i => c.find(e => e.i === i)), w = l.find(e => e.slot === 'Weapon' || e.thrown), rest = l.filter(e => e !== w); if (l.some(e => e.slot === 'Quiver' && !e.thrown) || rest.some(e => lock.has(e.slot) && lock.get(e.slot).e !== e)) continue; const wz = w ? G.all.filter(x => x.e === w) : wl.filter(x => fits(z, x.e)), L = new Map(lock); if (arm && w && w !== arm) continue; for (const e of rest) L.set(e.slot, { e, f: vec(e) }); if (!wz.length) continue
         const x = this.numb(z[1], K, z[3] || {}); const q = climb(L, x, wz, o); if (q && q.v > best.v + 1e-9) best = q
@@ -99,7 +99,7 @@ module.exports = Core => Object.assign(Core.prototype, {
     if (enh.length) { const v0 = this.tell(best.tot, K); ch.push(...zone.length ? enh.filter(e => zone.includes(e.i)) : this.enhance(enh, e => this.tell(put(TRY, best.tot, vec(e)), K) - v0)) }
     const m = Object.create(null); for (const e of ch) { this.addm(m, this.em(e, at)); if (e.hit) for (const h of e.hit) if (h[0].includes(at)) (m.fx ||= []).push(h) } for (const z of sets) if (fits(z, W.e) && z[0].every(i => ch.some(e => e.i === i))) { this.addm(m, z[1]); for (const k in z[3]) st[k] = (st[k] || 0) + z[3][k] }
     const z = [st, ch, m]; z.v = best.v; return z }
-    more.sort((x, y) => y.v - x.v); const near = more.filter(o => o.v > more[0].v - 0.1).slice(0, 4);      // further behind than that the short form is hardly ever wrong (0.4 % lost)
+    more.sort((x, y) => y.v - x.v); const near = last ? more : more.filter(o => o.v > more[0].v - 0.1).slice(0, 4);      // further behind than that the short form is hardly ever wrong (0.4 % lost)
     if (!real || near.length < 2) z = made(best); else { let top = -Infinity; for (const o of near) { const q = made(o), r = real(q, lv, K); if (r > top) { top = r; z = q } } z ||= made(best) } C.set(key, z); return z
   },
   toll(i) { const z = this.T.price; if (!z) return 0; const m = this.priceM ||= new Map(z.items); return m.get(i) || 0 },
