@@ -1,0 +1,6 @@
+// kplay.js <js/> <PLAN json of tasksum.py>: a plan for kills played by the core: kills, seconds and the double chance of every block
+const J=process.argv[2], fs=require('fs'), {Search}=require(J+'search.js'), {Conv}=require(J+'convert.js'), O=require(J+'own.js'); const T=JSON.parse(fs.readFileSync(J+'tables.json')), d=JSON.parse(fs.readFileSync(process.argv[3]))
+T.loot=T.stock=1800; const hunt=[...new Set(d.goals.filter(g=>g.t==='kills').map(g=>g.monster))]; O.withKills(T,hunt)
+const G={label:'k',xp:[],items:d.goals.filter(g=>g.t==='kills').map(g=>[T.items.indexOf('kills:'+g.monster),g.qty]),gp:0,mxp:[],buy:[],lost:[],loot:1800}; T.goals={k:G}; const C=new Conv(T), P=new Search(T,G,1); P.loot=d.loot??1800; P.estimate()
+const p=P.plan(d.genes.map(x=>C.from(x))); const ok=P.repair(p,Infinity,0,60); console.log('plays',ok,(p.T/3600).toFixed(3),'h, stored',(d.seconds/3600).toFixed(3)); const K=G.items[0][0]
+p.genes.forEach((g,k)=>{ const a=p.snap[k][1].items[K]||0,b=p.snap[k+1][1].items[K]||0,dt=p.snap[k+1][0]-p.snap[k][0]; console.log(k,g.k,g.a||'',JSON.stringify(g.u||'').slice(0,60),'dt',dt.toFixed(0),'kills',a.toFixed(2),'->',b.toFixed(2),b>a?(dt/(b-a)).toFixed(2)+' s each':'', g.a&&T.vars?'':'' ) })

@@ -1,10 +1,12 @@
 # absum.py <folder> <tag-cmd> [names q,r,u] [lines]: several builds on the same random games (quick.js, one block "games ..." per build): each against the first, geometric mean of the time after 10/20/40 s and at the end, and the first plan
 import sys,glob,re,math
 d,tag=sys.argv[1:3]; names=(sys.argv[3] if len(sys.argv)>3 else 'q,r,u').split(','); show=int(sys.argv[4]) if len(sys.argv)>4 else 12
+import os; SKIP=os.environ.get('SKIP','')      # games whose line has this are left out, e.g. SKIP='Mist/|Standard|Augmented|Superior|Darkness/' (phases that no player can ask for)
 R={}; info={}; bad=[]
 for f in glob.glob(f'{d}/check-{tag}-*.txt'):
     k=0
     for l in open(f,errors='replace'):
+        if SKIP and re.search(SKIP,l): continue
         if l.startswith('QUICK'):
             a,b=l.split('|',1); w=a.split(); R[(w[1],w[2],k)]=[None if x in('-','null','NaN') else float(x) for x in w[3:9]]; info[w[1]]=b.strip()
         elif l.startswith('games'): k+=1

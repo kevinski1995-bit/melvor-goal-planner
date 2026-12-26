@@ -13,14 +13,18 @@ const withOwn = (T, have) => {
     if (x.fight) T.ccons.push({ id: x.id.split(':')[1], i, ...x.fight, mine: 1 })
   } return T
 }
+/* the monster of the game behind one of the tables: those of the mist, of the strongholds and of the event stand there once more with other stats, but every kill counts for the same one */
+const real = x => { if (x.startsWith('mist:')) return x.slice(5); if (!/^(sh|dark):/.test(x)) return x; const l = x.split(':'); return /^melvor/.test(l[2]) ? l[2] + ':' + l[3] : 'melvorF:' + l[2] }
 /* Kills as something that a goal can ask for: 'kills:<monster>' is a thing that every kill leaves behind, whatever the fight is (alone, as a slayer task, in a dungeon). It takes no place in the bank and cannot be sold. The first state
    holds the kills so far, the goal the number wanted in the end: { items: [[T.items.indexOf('kills:melvorD:Cow'), 100]] }. withKills(T, ['melvorD:Cow', ...]) also has to be called before anything else uses the tables. Gives back
    the monsters that no fight of the tables has. 'melvorD:Golbin@melvorD:Bronze_2H_Sword': only the kills with that piece worn */
 const withKills = (T, ids) => {
-  if (T.linked || T.reg) throw new Error('the tables are in use already'); const met = new Set(T.acts.filter(a => a.kind === 'combat' && T.mon[a.mon] && a.dung === undefined).map(a => a.mon)), un = []; for (const d of Object.values(T.dung)) for (const [m] of d.mons) met.add(m)
+  if (T.linked || T.reg) throw new Error('the tables are in use already'); const met = new Map(), un = [], all = new Set(T.acts.filter(a => a.kind === 'combat' && a.dung === undefined).map(a => a.mon)); for (const d of Object.values(T.dung)) for (const [m] of d.mons) all.add(m)
+  for (const x of all) if (T.mon[x]) { const m = real(x); if (!met.has(m)) met.set(m, []); met.get(m).push(T.mon[x]) }
   for (const id of new Set(ids)) {
-    const [mon, piece] = id.split('@'), m = T.mon[mon], i = piece ? T.items.indexOf(piece) : -1; if (!m || !met.has(mon) || piece && !T.eq.some(e => e.i === i)) { un.push(id); continue }
-    if (!piece) { if (m.kill === undefined) { m.kill = T.items.length; T.items.push('kills:' + id); T.sell.push(0) } } else if (!(m.killw ||= []).some(z => z[1] === i)) { m.killw.push([T.items.length, i]); (T.killw ||= {})[T.items.length] = i; T.items.push('kills:' + id); T.sell.push(0) }
+    const [mon, piece] = id.split('@'), l = met.get(mon), i = piece ? T.items.indexOf(piece) : -1; if (!l || piece && !T.eq.some(e => e.i === i)) { un.push(id); continue }
+    let k = T.items.indexOf('kills:' + id); if (k < 0) { k = T.items.length; T.items.push('kills:' + id); T.sell.push(0) } if (piece) (T.killw ||= {})[k] = i
+    for (const m of l) if (!piece) m.kill = k; else if (!(m.killw ||= []).some(z => z[1] === i)) m.killw.push([k, i])
   } return un
 }
-module.exports = { withOwn, withKills }
+module.exports = { withOwn, withKills, real }
