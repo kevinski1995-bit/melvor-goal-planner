@@ -1,0 +1,8 @@
+// node step1.js <js> <plan result .json> <raw state .json> <goal> <hour> [action regexp]: what one step of a plan brings, and what each other action of the skill would bring at that moment (XP/h, GP/h of what it sells)
+const src = require('fs').readFileSync('/tmp/m17/defer1.js', 'utf8'); const cut = src.indexOf('P.slims = true; T.step = 30;'); if (cut < 0) throw 'no'
+new Function('require', 'process', src.slice(0, cut) + `
+const S = p.snap, hh = +process.argv[6] * 3600, k = p.genes.findIndex((x, k) => x.k === 'do' && S[k + 1] && S[k][0] <= hh + 1 && S[k + 1][0] > hh + 1), x = p.genes[k], A = S[k][1], B = S[k + 1][1], dt = S[k + 1][0] - S[k][0], nm = a => String(a).split(':').pop()
+console.log('step', k, (S[k][0] / 3600).toFixed(2), (dt / 3600).toFixed(2) + ' h', JSON.stringify(C.to(x)).slice(0, 300), 'gp', A.gp.toFixed(0), '->', B.gp.toFixed(0))
+const it = []; for (let i = 0; i < P.nI; i++) { const d = B.items[i] - A.items[i]; if (Math.abs(d) > 0.5) it.push([nm(T.items[i]), d, (T.sell[i] || 0) * d]) } it.sort((a, b) => Math.abs(b[2]) - Math.abs(a[2])); console.log('items', it.slice(0, 16).map(z => z[0] + ' ' + z[1].toFixed(0) + ' (' + (z[2] / 1000).toFixed(0) + 'K)').join(', '))
+const xs = T.skills.map((s, i) => [nm(s), B.xp[i] - A.xp[i]]).filter(z => z[1] > 1); console.log('xp', xs.map(z => z[0] + ' ' + (z[1] / dt * 3.6).toFixed(1) + 'K/h').join(', ')); console.log('sell table', typeof T.sell, 'free funds', P.funds ? 'funds' : '')
+const later = p.genes.slice(k + 1, k + 400).filter(y => y.k === 'slots' || y.k === 'buy').slice(0, 30).map((y, n) => y.k === 'slots' ? 'S' + y.n : nm(y.g !== undefined ? T.boosts[y.g].key : '')).join(' '); console.log('later', later.slice(0, 600))`)(require, process)
