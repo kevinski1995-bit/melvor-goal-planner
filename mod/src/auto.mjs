@@ -91,7 +91,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (b.item === CLUE) return clue(); const up = G.bought(b.item), i = G.item(b.item) || !up && G.chest(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.item.startsWith('pack:')) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + got; if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
     if (b.charges) { const p = game.shop.purchases.find((p) => p.contains.itemCharges && p.contains.itemCharges.item === i); if (!p) return false; const n = Math.max(1, Math.round(b.qty / p.contains.itemCharges.quantity)); raise(gpOf(p, n), b); return buy(p, n) > 0 }
     const miss = Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6), p = seller(i); if (miss <= 0) return true
-    if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); fetch(game.shop.getPurchaseCosts(p, n).getItemQuantityArray(), b); raise(gpOf(p, n), b); const got = buy(p, n); if (got && b.stock) S.gath[i.id] = (S.gath[i.id] || 0) + got * p.contains.items[0].quantity; return got > 0 }      // bought for a step for GP
+    if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); fetch(game.shop.getPurchaseCosts(p, n).getItemQuantityArray(), b); raise(gpOf(p, n), b); const got = buy(p, n); if (got && b.stock) S.gath[i.id] = (S.gath[i.id] || 0) + got * p.contains.items[0].quantity; if (got && got < n && n - got <= n / 10) b.until = G.stock().get(b.item) || 0; return got > 0 }      // bought for a step for GP
     const u = upgradeOf(i); if (!u) return false; const n = Math.ceil(miss / u.upgradedQuantity); fetch(u.itemCosts.map((z) => ({ item: z.item, quantity: z.quantity * n })), b); raise(n * u.currencyCosts.filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
     if (bank().getMaxUpgradeQuantity(u) < 1) return false; const q0 = qty(i); bank().upgradeItemOnClick(u, n); if (b.item.startsWith('pack:')) { if (qty(i) > q0) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + qty(i) - q0 } else if (b.stock && qty(i) > q0) S.gath[i.id] = (S.gath[i.id] || 0) + qty(i) - q0; return true      // chests that the plan counts as opened
   }
@@ -159,7 +159,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     try { p.changeEquipmentSet(s); const at = p.equipment.getSlotOfItem(i); if (at) p.unequipItem(s, at) } finally { if (p.selectedEquipmentSet !== old) p.changeEquipmentSet(old) }
   }
   const PASSIVE = 'melvorD:Passive', stacks = (x) => [...(x.tabs || []), ...(x.cons || [])], there = (i) => i && (qty(i) > 0 || worn(i))      // familiars and consumables are worn in stacks
-  const piles = (x) => (x.easy ? stacks(x).filter((id) => there(G.item(id))) : stacks(x))      // an easy block uses them only as long as there are some
+  /* what later steps need of an item that the running step uses up (`leave`): that much stays in the bank */
+  const stay = (i) => { const b = S.plan && S.plan.blocks[S.plan.ptr], z = b && b.leave && i && b.leave.find((y) => y[0] === i.id); return z ? Math.ceil(z[1] - 1e-6) : 0 }, more = (i) => Math.max(0, qty(i) - stay(i))
+  const piles = (x) => stacks(x).filter((id) => { const i = G.item(id), n = i ? stay(i) : 0; return n > 0 ? more(i) > 0 || worn(i) : !x.easy || there(i) })      // an easy block uses them only as long as there are some
   function equip(ids, max, passive) {
     const p = pl(), set = p.selectedEquipmentSet, l = ids.filter((id) => id !== passive).map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length || a.validSlots.length - b.validSlots.length); let ok = true; const used = new Set([PASSIVE])
     const slot = passive && game.equipmentSlots.getObjectByID(PASSIVE), own = passive && G.item(passive)      // the piece for the passive slot first: it can come from the slot of another piece
@@ -169,8 +171,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     for (const e of p.equipment.equippedArray) if (e.quantity > 0 && !l.includes(e.item) && e.item !== own && l.some((i) => (i.cantEquipWith || []).includes(e.item) || (e.item.cantEquipWith || []).includes(i))) p.unequipItem(set, e.slot)      // pieces that exclude each other
     for (const i of l) {
       let at = p.equipment.getSlotOfItem(i); if (at && at.id === PASSIVE) at = p.unequipItem(set, at) ? undefined : at
-      if (at) { used.add(at.id); if (max && at.allowQuantity && qty(i) > 0) p.equipItem(i, set, at, qty(i)); continue }
-      if (qty(i) < 1) bring_(i); if (qty(i) < 1) { ok = false; cause = { why: 'y_gear', i: i.id }; continue } const slot = i.validSlots.find((s) => !used.has(s.id)) || i.validSlots[0]; if (p.equipItem(i, set, slot, slot.allowQuantity ? qty(i) : 1)) used.add(slot.id); else { ok = false; cause = { why: 'y_gear', i: i.id } }
+      if (at && at.allowQuantity && stay(i) > qty(i)) { p.unequipItem(set, at); at = undefined } if (at) { used.add(at.id); if (max && at.allowQuantity && more(i) > 0) p.equipItem(i, set, at, more(i)); continue }
+      if (qty(i) < 1) bring_(i); if (more(i) < 1) { ok = false; cause = { why: 'y_gear', i: i.id }; continue } const slot = i.validSlots.find((s) => !used.has(s.id)) || i.validSlots[0]; if (p.equipItem(i, set, slot, slot.allowQuantity ? more(i) : 1)) used.add(slot.id); else { ok = false; cause = { why: 'y_gear', i: i.id } }
     } return ok
   }
   /* familiars and consumables that the block does not count on go back to the bank, they would be used up */
@@ -198,11 +200,12 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const reuse = new Set()
   function potion(id, action) {
     const m = game.potions, i = id && G.item(id); if (!i) { for (const a of reuse) if (a === action && m.autoReuseActions.has(a)) { m.toggleAutoReusePotion(a); reuse.delete(a) } return }
+    if (stay(i) && !more(i)) { if (m.autoReusePotionsForAction(i.action)) { m.toggleAutoReusePotion(i.action); reuse.delete(i.action) } return }
     if (!m.isPotionActive(i) && qty(i) > 0) m.usePotion(i); if (!m.autoReusePotionsForAction(i.action)) { m.toggleAutoReusePotion(i.action); reuse.add(i.action) }
   }
   function prayers(ids) {
     const p = pl(), want = new Set((ids || []).map((i) => game.prayers.getObjectByID(i)).filter(Boolean)); for (const x of [...p.activePrayers]) if (!want.has(x)) p.togglePrayer(x)
-    if (!want.size) return; if (p.prayerPoints < 200) for (const i of G.bones().map(G.item).filter((i) => i && qty(i) > 0 && !bank().lockedItems.has(i))) { const per = bank().getPrayerPointsPerBone(i); bank().buryItemOnClick(i, Math.ceil((1000 - p.prayerPoints) / per)); if (p.prayerPoints >= 1000) break }
+    if (!want.size) return; if (p.prayerPoints < 200) for (const i of G.bones().map(G.item).filter((i) => i && more(i) > 0 && !bank().lockedItems.has(i)).sort((x, y) => bank().getPrayerPointsPerBone(y) - bank().getPrayerPointsPerBone(x))) { const per = bank().getPrayerPointsPerBone(i); bank().buryItemOnClick(i, Math.min(more(i), Math.ceil((1000 - p.prayerPoints) / per))); if (p.prayerPoints >= 1000) break }
     if (p.prayerPoints > 0) for (const x of want) if (!p.activePrayers.has(x)) p.togglePrayer(x)
   }
   /* aurora and curse; one that the plan does not want would only use up runes */
@@ -213,7 +216,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* tablets or consumables that are used up: the block is over, like without food. An easy block goes on without them */
   /* a step for GP has used up what was made for it and would go on with the stock of the bank */
   const dips = (b) => (b.money || b.stock) && (b.needs || []).some(([id, q]) => q >= 1 && !(b.easy && [b.pot, ...stacks(b)].includes(id)) && !(b.mats || []).some((m) => m[0] === id) && G.item(id) && G.own(id) < Math.min(1, q))
-  const out = (b) => b.kind === 'combat' && !b.dungeon && !b.easy && stacks(b).some((id) => { const i = G.item(id); return i && qty(i) < 1 && !pl().equipment.checkForItem(i) })
+  const out = (b) => b.kind === 'combat' && !b.dungeon && !b.easy && stacks(b).some((id) => { const i = G.item(id); return i && more(i) < 1 && !pl().equipment.checkForItem(i) })
   /* attack style and spells: two blocks in a row can fight the same monster in different ways */
   function stance(x) {
     const s = game.attackStyles.getObjectByID(x.style), p = pl(); if (s && p.attackStyles[s.attackType.id || s.attackType] !== s) p.setAttackStyle(s.attackType, s)
@@ -402,6 +405,11 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const k = G.skill(b.skill), c = b.cond || {}; if (!k || !k.hasMastery || b.kind === 'altmagic' || c.t === 'fill') return; const r = realm(), low = lowest(b, k, r), get = () => k.getMasteryPoolXP(r) - low, top = Math.max(k.getMasteryPoolCap(r) - low, get()), l = S.plan.masteries && S.plan.masteries[b.skill]
     const cost = (a) => { const n = k.getMasteryLevel(a); return n >= 99 ? Infinity : Math.ceil(G.xpFor(n + 1) + 1 - k.getMasteryXP(a)) }, pay = (a) => { const q = cost(a); if (!(q > 0 && q <= get())) return false; k.exchangePoolXPForActionXP(a, q); return true }
     if (G.feeds(b)) { const a = k.actions.getObjectByID(c.action); if (a) while (k.getMasteryXP(a) < c.xp - 0.01 && pay(a)); return }      // this action only fills the pool, for the mastery of another one
+    const run = b.act ? b.act.split('&').map((id) => G.action(b.skill, id)) : [], o = (b.ord || []).map(([id, x, need, h]) => [k.actions.getObjectByID(id), x, need, h]).filter((v) => v[0])
+    for (;;) {      // the pool waits for this mastery: nothing else gets any of it, only when it is quite full while another action runs the next one gets a single level
+      const w = o.find(([a, x, need]) => k.xp >= need && k.getMasteryXP(a) < x); if (!w || !w[3]) break; if (pay(w[0])) continue; if (get() < top - 2 || run.includes(w[0])) return
+      for (const [id, x, need] of [...b.ord, ...(l || [])]) { const a = k.actions.getObjectByID(id); if (a && a !== w[0] && k.xp >= need && k.getMasteryXP(a) < x && pay(a)) return } return
+    }
     if (l && l.length && top < G.xpFor(99) - G.xpFor(98)) {      // skills with few masteries (`scarce` in planner.js): the high levels cost more than can ever be free, only the running action can be paid there shortly before each level. The cheap levels of the others wait for a full pool
       let L = 1; while (L < 99 && G.xpFor(L + 1) - G.xpFor(L) <= top) L++; const xl = G.xpFor(L), z = l.map(([id, x, need]) => [k.actions.getObjectByID(id), x, need]).filter((v) => v[0]); let cheap = 0, open = 0; for (const [a, x, need] of z) { const y = k.getMasteryXP(a); if (y < x) { open += x - y; if (y < xl && k.xp >= need) cheap += Math.min(xl, x) - y } }
       if (cheap < open / 6) {
@@ -461,10 +469,11 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   safe(CombatManager, 'combat'); safe(Thieving, 'thieving')
 
   /* ---- a change of the step. Whatever is to be started or bought has to be the next step of the plan for S.settle seconds without a break, after a new plan just as after a finished step; while plans keep changing it is no longer than four times that. What cannot be taken back also waits until the plan is no first draft any more. Purchases in a row and the step after them count as one change */
-  let took = '', seen = '', since = 0, began = 0, ran = null, okay = new Set()
+  let took = '', seen = '', since = 0, began = 0, ran = null, okay = new Set(), work = ''
   const mark = (b) => `${b.k}|${b.kind === 'combat' ? b.mon || b.dungeon || (b.tasks ? 'tasks' : '') : b.act || b.item || (b.own || []).join() || (b.slots ? 'slots' : b.raze)}`, final = (b) => b.k === 'buy' || (b.mats || []).length > 0 || (b.sells || []).length > 0
   function settled(b, p) {
     const s = mark(b), now = Date.now(), l = p.blocks.slice(p.ptr), n = l.findIndex((x) => x.k !== 'buy'), all = n === 0 ? s : l.slice(0, n < 0 ? l.length : n).map(mark).sort().join() + (n < 0 ? '' : mark(l[n])); if (all !== seen) { seen = all; since = now }      // several purchases in a row can change places
+    if (b.k === 'buy' && S.firm && n > 0 && mark(l[n]) === work && l.slice(0, n).every((x) => x.item && !x.slots && (l[n].needs || []).some((z) => z[0] === x.item))) { took = s; began = 0; okay = new Set(l.slice(0, n + 1).map(mark)); return true }      // new material for the action that goes on afterwards: no change of the activity, so no pause
     if (s === took) { began = 0; ran = b; return true } if (okay.delete(s)) { took = s; ran = b; return true }
     if (b.k !== 'buy' && G.activity(b).state === 'match' && (S.firm || !final(b))) { took = s; began = 0; ran = b; return true }      // it runs already, for example after loading the game
     if (!began) { began = Math.max(since, now - 1000); okay.clear() } const span = 1000 * S.settle, left = Math.min(since + span, began + 4 * span) - now, draft = !S.firm && final(b)
@@ -481,7 +490,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function tick() {
     if (!on() || loadingOfflineProgress || game.isGolbinRaid || Date.now() < wait) return; const p = S.plan, b = p.blocks[p.ptr]; if (!b) { if (p.masteries) for (const s in p.masteries) pool({ skill: s }); if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return }      // all that is left is paid from the mastery pool
     if (barred(b)) { const i = around(p); if (i < 0) { S.note = 'a_retry'; if (Date.now() - dry > 120000) { dry = Date.now(); recalc() } return } p.ptr = i; p.base = null; changed(); return } if (S.skip && !barred(S.skip.b)) S.skip = null
-    if (!settled(b, p)) return
+    if (!settled(b, p)) return; if (b.k === 'do') work = mark(b)
     if (S.state === 'work' && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
     if (p.rough && S.state === 'work' && Date.now() - S.began < 300000) { S.note = 'a_sort'; return }      // what the plan starts with is about to change
     const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0; want = null; settings(b) } S.note = ''
@@ -511,6 +520,6 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function around(p) { const l = p.blocks.map((b, i) => [b, i]).slice(p.ptr + 1).filter((z) => can(z[0])), z = l.find((z) => G.activity(z[0]).state === 'match') || l.find((z) => z[0].kind !== 'combat') || l[0]; return z ? z[1] : -1 }
   return {
     tick() { try { tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
-    set(v) { off.clear(); S.skip = null; took = ''; began = 0; ran = null; okay.clear(); if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
+    set(v) { off.clear(); S.skip = null; took = ''; began = 0; ran = null; work = ''; okay.clear(); if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
   }
 }
