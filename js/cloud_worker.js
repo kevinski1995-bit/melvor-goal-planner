@@ -3,7 +3,7 @@
    Its share of the lower bounds first, then the search for plans with all cores. Every 5 minutes: new code and better plans from cloud-runs, own results to the own branch. */
 const { spawn, execFileSync } = require('child_process'), fs = require('fs'), path = require('path'), { sync, push, unpack, bounds, git } = require('./sync.js'), R = path.join(__dirname, '..'), [i, n] = process.argv.slice(2).map(Number), B = process.env.BRANCH || git('rev-parse', '--abbrev-ref', 'HEAD').trim(), os = require('os'), cores = os.cpus().length
 const log = s => console.log(new Date().toISOString().slice(0, 19), s), tree = () => ['js', 'engine'].map(d => git('rev-parse', 'origin/cloud-runs:' + d).trim()).join()
-let jobs = [], code = '', gen = 0, stage = '', used = ''
+let jobs = [], code = '', gen = 0, stage = '', used = '', doing = null
 /* js/flags.json steers all machines from cloud-runs: { "bounds": 0 } = no lower bounds for now, all cores look for plans (before a new MODEL, which makes the bounds void) */
 const flags = () => { try { return JSON.parse(fs.readFileSync(path.join(R, 'js/flags.json'))) } catch { return {} } }
 /* what the lower bounds depend on: only a change there starts them again, a big goal takes 10 minutes */
@@ -30,11 +30,14 @@ const game = () => {
   const G = '/tmp/melvor_game', J = path.join(G, 'js'), l = fs.readFileSync(path.join(R, 'engine/combatsim/script_order.txt'), 'utf8').trim().split('\n'), W = 'https://melvoridle.com/assets/', want = [...l.map(f => [path.join(J, f), W + 'js/built/' + f]), ...['melvorDemo.json', 'melvorFull.json'].map(f => [path.join(G, f), W + 'data/' + f])].filter(z => !fs.existsSync(z[0])); fs.mkdirSync(J, { recursive: true })
   if (want.length) { fs.writeFileSync(G + '/list', want.map(([f, u]) => `url = "${u}"\noutput = "${f}"\n`).join('')); execFileSync('curl', ['-sSf', '--retry', '4', '--parallel', '--parallel-max', '6', '-K', G + '/list'], { timeout: 300000, stdio: 'ignore' }) } return G
 }
+/* what of the shared job is running here: as long as this very command stays the same, a change of the code or of the other commands does not break it off */
+const trait = (c, m) => JSON.stringify([c.tag, c.parts, c.machines, c.cmds[m]]), intact = () => { const c = flags().check; return !!(doing && c && c.cmds[doing.m] && trait(c, doing.m) === doing.trait) }
 const check = async () => {
-  const c = flags().check, k = c ? c.machines.indexOf(i) : -1, d = path.join(R, 'runs/status'), out = (m, p) => path.join(d, `check-${c.tag}-${m}-${p}.txt`); if (k < 0) return; const todo = c.cmds.map((x, m) => [...Array(c.parts).keys()].filter(p => p % c.machines.length === k && !fs.existsSync(out(m, p))).map(p => [m, p])).filter(l => l.length); if (!todo.length) return
-  const g = gen; stage = 'check'; log('check ' + c.tag); fs.mkdirSync(d, { recursive: true }); const env = c.game ? { MELVOR_GAME_DIR: game() } : {}
-  for (const l of todo) {
-    await Promise.all([...Array(cores)].map(async () => { while (l.length && g === gen) { const [m, p] = l.shift(), t = `check-${c.tag}-${m}-${p}`, f = `/tmp/worker_${t}.log`; try { fs.unlinkSync(f) } catch { } const x = c.cmds[m].map(x => x.replace('$p', p).replace('$n', c.parts)), own = x.filter(z => /^[A-Z]+=/.test(z)), code = await run('node', x.slice(own.length), t, { ...env, ...Object.fromEntries(own.map(z => z.split('='))) }); if (g === gen) fs.writeFileSync(out(m, p), `${code} ${new Date().toISOString().slice(0, 19)} machine ${i}\n` + fs.readFileSync(f, 'utf8').slice(-20000)) } }))
+  const g = gen, tag = flags().check?.tag, d = path.join(R, 'runs/status'); doing = null
+  for (;;) {      // (the list of commands is read anew before each of them: later ones can have been put in or changed)
+    const c = flags().check, k = c && c.tag === tag ? c.machines.indexOf(i) : -1, out = (m, p) => path.join(d, `check-${c.tag}-${m}-${p}.txt`); if (k < 0) return; const todo = m => [...Array(c.parts).keys()].filter(p => p % c.machines.length === k && !fs.existsSync(out(m, p))), m = c.cmds.findIndex((_, m) => todo(m).length); if (m < 0) return
+    if (!doing) { log('check ' + c.tag); fs.mkdirSync(d, { recursive: true }) } stage = 'check'; doing = { m, trait: trait(c, m) }; const env = c.game ? { MELVOR_GAME_DIR: game() } : {}, l = todo(m), x = c.cmds[m]
+    await Promise.all([...Array(cores)].map(async () => { while (l.length && g === gen) { const p = l.shift(), t = `check-${c.tag}-${m}-${p}`, f = `/tmp/worker_${t}.log`; try { fs.unlinkSync(f) } catch { } const y = x.map(x => x.replace('$p', p).replace('$n', c.parts)), own = y.filter(z => /^[A-Z]+=/.test(z)), code = await run('node', y.slice(own.length), t, { ...env, ...Object.fromEntries(own.map(z => z.split('='))) }); if (g === gen) fs.writeFileSync(out(m, p), `${code} ${new Date().toISOString().slice(0, 19)} machine ${i}\n` + fs.readFileSync(f, 'utf8').slice(-20000)) } }))
     if (g !== gen) return; push(B, 'check ' + c.tag)
   }
 }
@@ -46,7 +49,7 @@ const take = () => { git('checkout', 'origin/cloud-runs', '--', 'js', 'engine', 
 const turn = async first => {
   try {
     if (!first) status(); const up = first || push(B, 'worker ' + i + ' ' + new Date().toISOString().slice(11, 16))      // own plans first: a better one from cloud-runs would replace them, and js/merge.js needs both
-    const s = sync('cloud-runs', false), t = tree(); bounds('cloud-runs'); if (self() !== me && process.env.TRIED !== self()) { const now = self(); take(); log('starts again with its own new code'); stop(); spawn('bash', ['-c', `sleep 3; ./cloud_worker.sh ${i} ${n}`], { cwd: R, detached: true, stdio: 'ignore', env: { ...process.env, BRANCH: B, TRIED: now } }).unref(); return process.exit() } if (t !== code) { take(); unpack(); code = t; const u = basis(); if (!first && (stage === 'plans' || u !== used)) { log('new code'); stop(); setTimeout(begin, 3000) } used = u }
+    const s = sync('cloud-runs', false), t = tree(); bounds('cloud-runs'); if (self() !== me && process.env.TRIED !== self()) { const now = self(); take(); log('starts again with its own new code'); stop(); spawn('bash', ['-c', `sleep 3; ./cloud_worker.sh ${i} ${n}`], { cwd: R, detached: true, stdio: 'ignore', env: { ...process.env, BRANCH: B, TRIED: now } }).unref(); return process.exit() } if (t !== code) { take(); unpack(); code = t; const u = basis(); if (!first && (stage === 'check' ? !intact() : stage === 'plans' || u !== used)) { log('new code'); stop(); setTimeout(begin, 3000) } used = u }
     if (!first) log(`${s.plans} better plans taken, push ${up}`)
   } catch (e) { log('ERR ' + String(e.message).slice(0, 200)) }
 }
