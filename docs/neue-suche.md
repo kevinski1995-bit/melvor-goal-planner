@@ -699,3 +699,28 @@ Bei 814 Zielen vergingen bis zum ersten Plan 230 bis 255 s (Uhr = CPU-Zeit). Gem
 ### Pech bei einem seltenen Fund (`jilt`, p52n, Vorlage pmc85)
 
 Der Plan rechnet mit Mittelwerten: Hat ein Plan nebenbei schon 93 % eines Chapeau Noir "gesammelt", kostet der Rest nur noch 0.75 h. Im Spiel gibt es das Stück oder es gibt es nicht. Wer Pech hatte, dessen Rest fing beim Neuplanen wieder bei null an: 11.3 h Golbin statt 0.75 h, "Alle Skills 60" 121.3 statt 112.6 h (Fund aus dem Dauertest, Partie g5). Dass es sich ohne das Stück mehr lohnt, fand die Suche in 20 s nicht, weil `omit` immer nur EINEN Schritt herausnimmt. `jilt(plan, sek)` nimmt alle Schritte für ein Ausrüstungsstück auf einmal heraus, dazu die Kämpfe, die es tragen müssen (über `P.part`), und flickt zweimal: nahe am alten Plan und frei (dabei darf der Plan zwischendurch 6 % länger sein). Beispiel: 119.7 -> 117.4 h in 4 s. Der Worker ruft es gleich nach dem ersten Plan auf, wenn der Rest über 0.2 % länger ist als erwartet, für höchstens 2.5 s.
+
+### Ein Schritt verkauft sein eigenes Material (p52o)
+
+Fund aus dem Dauertest (Partie g187, "Summoning 80"): Der Schritt "3'605 Octopus-Tablets" braucht Raw Fanfish und Shards. Fehlt GP, verkauft das Nachspielen frei verkäufliche Sachen in fester Reihenfolge, die billigen zuerst, und das waren gerade die Fische, die der Schritt selbst braucht. Der Mangel heisst dann "572 Raw Fanfish". `really` rechnet nach, wie viel der Schritt bei unbegrenztem GP wirklich verbraucht (weniger, als da ist), und stufte den Mangel auf 5 % zurück. Das Ausbessern hob das Ziel darum 6- bis 10-mal um je 2 % an. Jetzt gilt der volle Mangel, wenn der Schritt das Material verkauft hat: 14 statt 28 Reparaturen, gleiches Ergebnis. Offen für ein späteres Modell: Eigenes Material zuletzt verkaufen (ändert, wie gespeicherte Pläne ablaufen).
+
+### Strive bis 450 Schritte bringt nichts (ab6, 26.12.)
+
+pmc86 (= pmc85, aber `strive` statt `grind` bis 450 statt 300 Schritte) gegen pmc85 an Partien mit 300 bis 460 Schritten, 60 s CPU: 138 Läufe: am Ende Mitte 0.00 %, Mittel -0.05 %, erster Plan gleich schnell. Bleibt bei 300.
+
+### Was im Dauertest "ohne Zufall" noch länger wird
+
+Drei Fälle nachverfolgt (g187, g883, g50): Der Spielstand kennt nur ganze Stücke, der Plan rechnet mit Mittelwerten. 0.28 "Message In A Bottle" oder 0.93 Marks für GolbinThief werden im Spielstand 0, und der Rest muss sie neu holen. Das ist kein Fehler der Suche. Wer die Zahlen von roam vergleicht, soll das wissen: "wie erwartet weitergespielt" enthält dieses Pech.
+
+### Release 0.5.17 auf eigenem Branch
+
+`relcommit.sh <Ordner mit gesicherten Plänen> <Branch> <Text>` baut den Release-Commit mit eigenem Index (GIT_INDEX_FILE): cloud-runs, wie es steht, dazu alle Pläne des Ordners, die geänderten Dateien aus gpd und diese Beschreibung. Der Arbeitsordner und cloud-runs bleiben unberührt, die Rechen-Umgebungen starten also nicht neu, und die Pläne des Release vermischen sich nicht mit neueren. 0.5.17 = d3f6bd1c5 auf `release-0.5.17`. Prüfung danach: `git archive` in einen leeren Ordner, Pläne und Kern Byte für Byte vergleichen, Dist daraus bauen und mit der getesteten vergleichen (war gleich).
+
+### plan_check verglich Kämpfe mit Gebeten, die der Plan nicht mehr hatte (26.12.)
+
+Blöcke mit `e` ("nur solange der Vorrat reicht") kämpfen am Ende ohne Gebete, Trank oder Tablets weiter. `P.watch` liefert dafür den richtigen Kampf, `plan_check` gab der Spiel-Engine aber die Variante des Blocks MIT Gebeten. Dadurch schienen einzelne Kämpfe 8 bis 25 % falsch. `fought` leitet jetzt aus dem Kampf ab, was wirklich verbraucht wird. Danach: str90 +0.2 % (vorher -2.5 %), keine Bemerkung mehr bei fünf geprüften Plänen.
+
+### Ohne Gebete weiterkämpfen kostet auch Essen (p52p, für die Version nach 0.5.17)
+
+`dear` entschied "ohne Gebete weiter", sobald das Holen der Punkte mehr als die halbe Kampfzeit kostet, und `spare` rechnete im Modus "close" nur die längere Kampfzeit. Ohne Schutz-Gebete kann ein Kampf aber 7-mal so viel Essen brauchen (Partie g1319: erste Reparatur 343.6 statt 252.1 h). `fodder(st, q, ch)` = Sekunden, um Essen für q HP zu holen (die drei billigsten, zum Preis von jetzt). `loss(c)` = längere Kampfzeit + Essen der Variante ohne; ist das teurer als das Holen, geht der Kampf nicht ohne weiter. Von 39 gespeicherten Fällen ändert sich nur dieser eine.
+
