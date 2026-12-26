@@ -1,0 +1,11 @@
+// node diffr.js <js folder> <mid file> [prices first|near] : one repair of the rest of a plan for the state in the file; where do the hours differ from the rest as it was expected (hours per action), and what did the repair put in
+const fs = require('fs'), [, , JS, fe, how, goal] = process.argv, src = fs.readFileSync('/tmp/m17/mid14.js', 'utf8'), { Search } = require(JS + '/search.js'), { Core } = require(JS + '/core.js'), { Conv } = require(JS + '/convert.js'), T = JSON.parse(fs.readFileSync('/tmp/m17/dist_N/tables.json'))
+T.loot = T.stock = 1800
+const C = new Conv(T), map = l => new Map(l.map((x, n) => [x, n])), ix = { item: map(T.items), skill: map(T.skills), mast: map(T.mids), mark: map(T.marks), boost: map(T.boosts.map(b => b.key)) }
+const root = eval('(' + src.slice(src.indexOf('const root = ') + 13, src.indexOf('\nconst s0')).trim() + ')')
+const E = JSON.parse(fs.readFileSync(fe)), G = T.goals[goal || 'all99']; delete G.loot; const e = E.state, P = new Search(T, G, 1, root(new Core(T, G), e)); P.occ = e.occ; P.loot = E.loot; const h = x => (x / 3600).toFixed(2)
+const genes = E.genes.map(x => C.from(x)); genes.forEach((x, k) => { x.id = k }); const nm = x => x.k === 'do' ? (x.a === 'AGI' ? 'AGI' : P.act(x.a).key || T.acts && T.acts[x.a] && T.acts[x.a].key || String(x.a)) : x.k
+let p = P.plan(genes); P.estimate(); P.fresh_ = true; const ok = P.repair(p, Infinity, 0, 2500, how === 'near' ? { kept: [], far: 0.1, least: 3600 } : P.firstly()); P.fresh_ = false
+console.log('expected', h(E.seconds), 'fit', ok && h(p.T), 'regain', h(P.regain(p)), 'blocks', genes.length, '->', p.genes.length)
+const kept = new Set(p.genes.map(x => x.id).filter(x => x !== undefined)), gone = genes.filter(x => !kept.has(x.id) && x.k === 'do').length, add = []; p.genes.forEach((x, k) => { if (x.k === 'do') { const d = p.snap[k + 1][0] - p.snap[k][0]; if (x.id === undefined) add.push([d, k, x]) } })
+console.log('blocks gone', gone, 'new', add.length, 'hours of the new ones', h(add.reduce((s, z) => s + z[0], 0))); for (const [d, k, x] of add.sort((a, b) => b[0] - a[0]).slice(0, 14)) console.log('  +', h(d) + ' h at', h(p.snap[k][0]), nm(x), JSON.stringify(x.u), x.u[0] === 'have' ? T.items[x.u[1]] : x.u[0] === 'xp' ? T.skills[x.u[1]] : '')
