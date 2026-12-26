@@ -1,0 +1,6 @@
+0 2026-12-26T17:22:04 machine 0
+FIT g252 lists 6 fail 0 | duel 6 10 10L 1 0 01L 01 186,189 | 0=374: 237.2 3.0s | 1=raw: >320.2 0.0s | 2=raw: >320.2 0.0s | 3=raw: >320.2 0.0s | 4=338: 340.8 2.1s | 5=375: 270.7 3.0s | first 5 s 237.2 h | g252 kko | Prayer 90 + mastery Ring_Of_Spirit_Power 50
+QUICK g252 1 237.152 237.152 237.152 237.152 5 26.3 | g252 kko | Prayer 90 + mastery Ring_Of_Spirit_Power 50 | 281 steps
+BAD g612 item_Undead_Enhancement_Superior step 21 of 150 | own agi:RooftopRun + 100 Cooking_Gloves | fail {"type":"fail","id":2,"kind":"never","chain":[["item","melvorD:Cooking_Gloves"]],"most":1}
+QUICK g612 1 - - - - - 0.3 | g612 item_Undead_Enhancement_Superior step 21 of 150 | own agi:RooftopRun + 100 Cooking_Gloves
+games 2 bad 1, 29 s of CPU
