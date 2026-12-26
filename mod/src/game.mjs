@@ -52,6 +52,11 @@ export function owned(key) {
   if (u.kind === 'pillar') return [...courses()].some((c) => [...c.builtPillars.values()].includes(u.obj))
   return !!u.mod && u.mod.timesBought >= u.rank
 }
+/* obstacles (or pillars) that are goals and share a place cannot stand at the same time: each counts from the moment it was built once. The game counts that for obstacles, for pillars the goal remembers it (`had`) */
+const place = (g) => { const u = g.t === 'own' && /^(agi|pillar):/.test(g.key) ? upgrade(g.key) : null; return u && u.obj ? `${u.kind}|${u.obj.course ? u.obj.course.realm.id : ''}|${u.obj.category}` : '' }
+const shared = (g) => { const p = place(g); return !!p && S.goals.some((x) => x.t === 'own' && x.key !== g.key && place(x) === p) }
+export const built = (g) => shared(g) && (g.key.startsWith('agi:') ? game.agility.getObstacleBuildCount(upgrade(g.key).obj) > 0 : !!g.had)
+export function remember() { for (const g of S.goals) if (g.t === 'own' && !g.had && g.key.startsWith('pillar:') && shared(g) && owned(g.key)) g.had = true }
 /* the planner splits Into the Mist into phases "id/phase"; entries "upgrade:X" stand for a purchase in the shop */
 export const stronghold = (id) => game.strongholds && game.strongholds.getObjectByID(id.split('/')[0]), tier = (id) => id.split('/')[1]      // 'melvorF:StrongholdOfMagic/Augmented'
 export const dungeon = (id) => game.dungeons.getObjectByID(id.split('/')[0]) || stronghold(id)
@@ -244,7 +249,7 @@ export function goalPart(g, st) {
     case 'xp': return [skill(g.skill).xp, g.xp]; case 'kills': return [kills(g.monster), g.qty]; case 'pool': return [skill(g.skill).getMasteryPoolXP(realm()), poolXP(g)]
     case 'task': { const k = task(g); if (!k) return [1, 1]; const l = parts(k, st); let a = 0; for (const p of l) a += Math.min(1, p.have / p.need); return [l.every((p) => p.have >= p.need) ? 1 : Math.min(0.999, a / l.length), 1] }
     case 'level': return [skill(g.skill).xp, xpFor(g.level)]; case 'item': return [st.get(g.item) || 0, g.qty]; case 'gp': return [game.gp.amount, g.qty]; case 'mastery': return [mastery(g.skill, g.action), xpFor(g.level)]
-    case 'dungeon': return [st.get('cleared:' + g.dungeon) || 0, g.qty]; case 'own': return [owned(g.key) ? 1 : 0, 1]
+    case 'dungeon': return [st.get('cleared:' + g.dungeon) || 0, g.qty]; case 'own': return [owned(g.key) || built(g) ? 1 : 0, 1]
     case 'all': { let a = 0, b = 0; for (const s of meta.allSkills) { a += Math.min(level(skill(s).xp), g.level); b += g.level } if (g.mastery) for (const [id, sk] of meta.mids) { a += level(mastery(sk, id)); b += 99 } return [a, b] }
   } return [0, 1]
 }

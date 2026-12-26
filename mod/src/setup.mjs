@@ -20,7 +20,7 @@ export async function setup(ctx) {
   const key = () => `goalPlanner:plan:${slot}:${game.characterName}`
   /* the game keeps characterStorage only for mods installed from mod.io, so the goals are in localStorage as well (local test of the ZIP) */
   const NEAR = 200, save = () => {
-    try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e) }
+    try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e); try { ctx.characterStorage.removeItem('goals') } catch { /* nothing there */ } }      // too many goals for that store: no old list may stay there
     /* the browser gives a page about 5 million characters, and the saves of the game need them too. Of a long plan only the next steps are stored: the first answer of the planner after loading brings the others back */
     const p = S.plan, cut = p && p.blocks.length > p.ptr + NEAR ? { ...p, part: true, blocks: p.blocks.slice(0, p.ptr + NEAR) } : p, all_ = { v: VERSION, goals: S.goals, done: S.done, plan: cut, auto: S.auto, loot: S.loot, gath: S.gath, old: S.old, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs, steps: S.steps }
     try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify(all_)); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e); try { localStorage.removeItem(key()); localStorage.setItem(key(), JSON.stringify({ ...all_, plan: null })) } catch { /* no room at all: the goals are in the save as well */ } }
@@ -71,13 +71,13 @@ export async function setup(ctx) {
   function sync(w) { const l = S.live, own = G.gifts(), hunt = S.meta.kills ? hunted() : []; gifts = sign(own, hunt); G.setHunted(hunt); w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, no: l.no, most: l.most, own, hunt }) }
   const hunted = () => [...new Set(G.plain(S.goals).filter((g) => g.t === 'kills').map((g) => g.monster))].sort(), sign = (own, hunt) => [Object.keys(own).sort(), hunt].join('|')
   /* fresh: the goals have changed; otherwise the rest of the plan goes on from the real progress. soft: nothing has happened, the search only starts again from what has been reached by now */
-  const EVERY = 600000
+  const EVERY = 600000, open_ = (l) => { const o = l.filter((g) => !(g.t === 'own' && G.built(g) && !G.owned(g.key))); return o.length ? o : l }      // an obstacle that was built and made way for another goal is done
   async function calculate(fresh, soft = false) {
     news = false; const me = S.id = ++id, on = get('on', true) !== false, full = +get('time', '120'); if (fresh || S.state === 'work') start(fresh); else all({ type: 'stop' })
     if (fresh) { S.better = 0; S.plan = null; S.done = 0; S.first = 0; S.packs = {}; S.loot = {}; S.gath = {}; S.old = null; S.steps = {}; S.firm = false; S.drafted = 0 }      // with a new plan all that is there is stock
     S.drafted ||= Date.now(); S.state = 'work'; S.info = {}; ui.all(); await ready; if (me !== id) return; if (sign(G.gifts(), hunted()) !== gifts) sync(worker)
     const p = S.plan, b = p && p.blocks[p.ptr], state = G.snapshot(S.minFood, S.minCh), alt = S.pending && !fresh ? S.pending.genes : null; S.pending = null; S.from = state.xp
-    S.began = Date.now(); top = Infinity; job = { type: 'plan', id: me, mates: many(), goals: G.plain(S.goals).map((g) => (g.t === 'pool' ? { ...g, xp: G.poolXP(g) } : g)), most: G.uses(), pools: G.pools(), found: G.found(), state, alt, loot: 60 * +get('loot', '30'), limit: b && +get('loot', '30') > 0 ? p.loot : undefined, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on, idle: fresh ? 0 : (Date.now() - (S.better || Date.now())) / 1000 }; worker.postMessage(job); help(); for (const h of mates) if (h.up) { if (h.g !== gifts) { sync(h.w); h.g = gifts } h.w.postMessage({ ...job, mate: h.n }) } S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
+    S.began = Date.now(); top = Infinity; job = { type: 'plan', id: me, mates: many(), goals: G.plain(open_(S.goals)).map((g) => (g.t === 'pool' ? { ...g, xp: G.poolXP(g) } : g)), most: G.uses(), pools: G.pools(), found: G.found(), state, alt, loot: 60 * +get('loot', '30'), limit: b && +get('loot', '30') > 0 ? p.loot : undefined, was: b ? Math.max(1, p.seconds - b.t) : 0, genes: b ? p.genes.slice(0, b.g0).filter((g) => g[0] === 'ord').concat(p.genes.slice(b.g0)) : null, budget: fresh ? full : Math.min(full, 45), on, idle: fresh ? 0 : (Date.now() - (S.better || Date.now())) / 1000 }; worker.postMessage(job); help(); for (const h of mates) if (h.up) { if (h.g !== gifts) { sync(h.w); h.g = gifts } h.w.postMessage({ ...job, mate: h.n }) } S.soft = soft; S.budget = fresh ? full : Math.min(full, 45)
   }
   function receive(m) {
     if (m.type === 'plan' || m.type === 'on' || m.type === 'work') S.heard = Date.now()
@@ -130,7 +130,7 @@ export async function setup(ctx) {
   let last = 0, seen = null, news = false      // news: something was found that the plan did not count on yet
   function beat() {
     if (!ui || !ready_ || Date.now() - last < 900) return; last = Date.now()
-    if (!loadingOfflineProgress) tally()
+    if (!loadingOfflineProgress) { G.remember(); tally() }
     if (S.plan && !loadingOfflineProgress) { const f = G.luck(); if (seen && [...f].some((x) => !seen.has(x))) news = true; seen = f }
     if (S.plan && !loadingOfflineProgress) { if (met()) { id++; all({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); if (!S.firm && !S.plan.rough && Date.now() - S.drafted > 2000 * S.settle) S.firm = true; auto.tick(); if (S.state === 'ready' && S.info.on && Date.now() - S.began > (news ? 60000 : EVERY)) calculate(false, true) } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() } else if (S.state === 'ready') ui.status()
   }
