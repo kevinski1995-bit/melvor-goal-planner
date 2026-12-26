@@ -1,0 +1,10 @@
+// bankend.js <js/> <folder> <goal>: what lies in the bank where the plan needs the most places: kinds by group, amount, last use, why it stays
+const [, , J, D, g] = process.argv, H = 3600, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), nm = i => (T.items[i] || '?').split(':').pop()
+const d = JSON.parse(fs.readFileSync(`${D}/${g}.json`)), P = new Search(T, T.goals[g], 1); P.loot = d.loot ?? T.goals[g].loot ?? 1800; P.estimate(); const p = P.plan(d.genes.map(x => C.from(x))); P.slims = false; P.repair(p, Infinity, 0, 60)
+const sh = x => { try { return JSON.stringify(C.to(x)).replace(/melvor[A-Za-z]*:/g, '').slice(0, 80) } catch { return '?' } }
+const R = P.room(p), N = p.genes.length; let k = 0; for (let j = 0; j < N; j++) if (R[j] > R[k]) k = j; const st = p.snap[k][1]
+const A = p.kinds, last = P.usedAt_, low = P.floor_.map(x => x); for (let j = N - 1; j >= k; j--) P.lower(p, j, A, low)
+const x = p.snap[k][1].items, y = p.snap[k + 1][1].items, G = {}; for (let z = 0; z < A.length; z++) { const i = A[z], h = Math.max(x[i], y[i]), s = P.place[i]; if (!(h > 1e-9)) continue; const later = last[i] >= k && h > low[z] + 1e-9; if (!later && (P.loot === Infinity || s >= 0 && !P.stack[i] || !P.stays(i, h))) continue
+  const food = T.food && T.food[i] > 0, w = s >= 0 && !P.stack[i] ? 'gear' : P.prize[i] ? 'prize' : food ? 'food' : 'other', c = (last[i] > N ? 'for good' : later ? 'used later' : 'only stays') + ' | ' + w; (G[c] ||= []).push([nm(i), h, last[i], i]) }
+console.log(g, (p.T / H).toFixed(1), 'h; most places', R[k], 'of', P.slots(st), 'at h' + (p.snap[k][0] / H).toFixed(1), 'slots bought', p.snap[N][1].bank, 'price of the last', (P.slotp[p.snap[N][1].bank] - P.slotp[p.snap[N][1].bank - 1]) / 1e6 + 'M')
+for (const c of Object.keys(G).sort()) console.log(c, G[c].length + ':', G[c].map(([n, h, l, i]) => n + ' ' + (h >= 10 ? Math.round(h) : h.toFixed(1)) + (T.again && T.again[i] > 0 ? ' (' + Math.round(T.again[i] * Math.min(h, P.enough[i]) / 60) + ' min)' : '')).join(', ').slice(0, 2500))

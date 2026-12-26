@@ -172,9 +172,10 @@ def run(g,ratio=1.3,show=0):
     json.dump(old,open(q,'w')); print('%-22s window %12.0f best %12.0f plan %12.0f gap %5.1f %%  %d columns  %.0f + %.0f s%s'%(g,b,old['bound'],u,100*old['gap'],len(d['col']['n']),t1,time.time()-t-t1,'  ABOVE THE PLAN' if b>u else ''),flush=True)
 if __name__=='__main__':
     P=[z[:-5] for z in os.listdir(f'{R}/runs/plans') if z.endswith('.json')]; G=json.load(open(f'{R}/js/tables.json'))['goals']; P=[g for g in P if g in G and json.load(open(f'{R}/runs/plans/{g}.json'))['seconds']>0]
+    ver=subprocess.run(['git','-C',R,'log','-1','--format=%h','--','js','engine'],capture_output=True,text=True).stdout.strip()
     for g in (sorted(P,key=lambda g:json.load(open(f'{R}/runs/plans/{g}.json'))['seconds']) if sys.argv[1]=='all' else sys.argv[1].split(',')):
         if sys.argv[1]=='all' and stored(f'{R}/runs/bounds/{g}.json',g).get('wv')==WV or len(sys.argv)>4 and hash_(g)%int(sys.argv[4].split('/')[1])!=int(sys.argv[4].split('/')[0]): continue
-        tr=f'/tmp/wtry_{WV}_{g}'; n=int(open(tr).read()) if os.path.exists(tr) else 0      # a goal that ended the whole program twice (memory) is left out
+        tr=f'/tmp/wtry_{WV}_{ver}_{g}'; n=int(open(tr).read()) if os.path.exists(tr) else 0      # a goal that ended the whole program twice (memory) is left out. Counted for each version: new code restarts the program, too, and that is no failure
         if sys.argv[1]=='all' and n>=2: continue
         open(tr,'w').write(str(n+1))
         r=float(sys.argv[2]) if len(sys.argv)>2 else 1.3      # goals with many skills: one window for the whole plan, its time is the sum over the skills, bonuses free. With several windows the program gets too big
