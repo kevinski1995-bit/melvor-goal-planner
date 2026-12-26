@@ -1,22 +1,13 @@
 {
- "time": "2026-12-24T12:18",
- "stage": "plans",
+ "time": "2026-12-26T11:03",
+ "stage": "check",
  "cores": 4,
- "jobs": 2,
- "load": 5.4,
- "free": 7.8,
- "lp": true,
- "trade": [
-  "12:02:48 range99    221.75 -> 221.75 h, 10 s | 98.20 to 158.20 h: 221.75 -> 221.75 h, free 0.67, program 0.00, 0 of 0 exchanges",
-  "12:09:23 all80      551.45 -> 551.45 h, 272 s | 48.94 to 300.22 h: 551.45 -> 551.45 h, free 228.80, program 228.87, 0 of 0 exchanges",
-  "12:11:19 all99      1618.75 -> 1618.75 h, 114 s | 504.82 to 770.69 h: 1618.75 -> 1618.75 h, free 248.56, program 248.33, 0 of 0 exchanges",
-  "12:11:58 range99    221.75 -> 221.75 h, 38 s | 31.58 to 91.64 h: 221.75 -> 221.75 h, free 5.14, program 5.14, 0 of 0 exchanges",
-  "12:16:08 all90      919.78 -> 919.71 h, 249 s | 0.00 to 281.98 h: 919.78 -> 919.78 h, free 242.63, program 241.70, 0 of 7 exchanges",
-  "12:18:13 all99      1618.52 -> 1618.52 h, 125 s | 332.13 to 694.88 h: 1618.52 -> 1618.52 h, free 365.01, program 364.13, 0 of 0 exchanges"
- ],
+ "jobs": 4,
+ "load": 8,
+ "free": 13.2,
  "plans": [
-  "12:10:55 cook30     2.351 -> 2.351 h 16 blocks 2605  2.4",
-  "12:11:22 cook40     3.348 -> 3.348 h 33 blocks 550",
-  "12:13:44 own_agi_RunicTrail 208.904 -> 201.146 h 191 blocks 124 | looks 5.37/10 stretch 0.93/37 trim 0.41/1 omit 0.35/15 kitchen 0.27/4 coins 0.24/0 hoist 0.15/23 forgo 0.00/9 invest 0.00/15 guards 0.00/0 later 0.00/0 un"
+  "12:13:44 own_agi_RunicTrail 208.904 -> 201.146 h 191 blocks 124 | looks 5.37/10 stretch 0.93/37 trim 0.41/1 omit 0.35/15 kitchen 0.27/4 coins 0.24/0 hoist 0.15/23 forgo 0.00/9 invest 0.00/15 guards 0.00/0 later 0.00/0 un",
+  "12:22:00 all99m     6337.643 -> 6333.681 h 2677 blocks 33 | later 7.86/77 invest 3.74/85 unload 0.03/62 stretch 0.00/78 guards 0.00/91 rungs 0.00/75 hoist 0.00/78 forgo 0.00/45 kitchen 0.00/81 looks 0.00/78 rotate 0.00/7",
+  "12:22:41 cook50     5.589 -> 5.589 h 35 blocks 1216  5.6"
  ]
 }
