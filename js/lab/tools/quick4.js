@@ -2,7 +2,7 @@
 /* gap.js: made from roam.js by gap.py. How far is the quick search from a long one? For random games: two runs of S1 seconds and one of S2 seconds from the same state; PAIR = both plans, when they differ by more than 4 %
    node roam.js <dist folder/> <js folder/> <part/parts> <games per part> [secs first plan] [secs per later plan] [later plans] [seed]
    Random games in the real worker of the mod: a random running game (new, the player's rebuilt one, or somewhere in a stored plan), random goals, a first plan, then the game goes on (to the end of a step, or in the middle of one,
-   with or without chance) and is planned anew as the mod does it. Reports: no plan, crashes, plans that do not play from the state they were made for, plans that get longer. All on the clock of the CPU time. env ONLY=<game>: this one alone, SHOW=1; KINDS=kills,xp,..: only these kinds of goals; STATES=<dist folder/>: the running games come from the plans of that build (so that several builds get the same games) */
+   with or without chance) and is planned anew as the mod does it. Reports: no plan, crashes, plans that do not play from the state they were made for, plans that get longer. All on the clock of the CPU time. env ONLY=<game>: this one alone, SHOW=1; KINDS=kills,xp,..: only these kinds of goals; DUMPS=1: only the game and its DUMP line (trace2k.js); STATES=<dist folder/>: the running games come from the plans of that build (so that several builds get the same games) */
 const { performance: perf_ } = require('perf_hooks'), B0 = Date.now(), C0 = process.threadCpuUsage(), cpu = () => { const u = process.threadCpuUsage(); return (u.user - C0.user + u.system - C0.system) / 1000 }
 Date.now = () => B0 + Math.floor(cpu()); perf_.now = cpu; if (globalThis.performance !== perf_) globalThis.performance.now = cpu
 const fs = require('fs'), zlib = require('zlib'), [, , DD, JS, part = '0/1', games = 5, S1 = 12, S2 = 6, HOPS = 2, SEED = 1] = process.argv, [i0, n0] = part.split('/').map(Number), H = 3600
@@ -73,6 +73,7 @@ const main = async () => {
   const list = process.env.ONLY ? [+process.env.ONLY] : [...Array(+games).keys()].map(k => i0 + k * n0); let hops = 0, longer = 0, sum = 0, smalls = 0, twins = 0, mended = 0, firstly = 0, slowest = 0
   for (const g of list) {
     z = (g + 1) * 7919 + SEED * 104729; for (let k = 0; k < 5; k++) R(); const w = R(); const [name, s0] = w < 0.2 ? ['new', fresh()] : w < 0.45 ? ['kko', kko()] : between(), far = R() < 0.6, goals = [...Array(of([1, 1, 2, 2, 3, 5]))].map(() => goal(far)), pools = R() < 0.4 ? T.skills.map(() => 10) : undefined; now = `g${g} ${name}${pools ? ' pools' : ''} | ${named(goals)}`
+    if (process.env.DUMPS) { out(now); out(dump({ state: s0, goals, pools })); continue }
     const t0 = Date.now(), runs = []; let reached = false
     for (const seed of [1, 2]) {      // the quick search twice, what is there after 10, 20, 40 s of CPU and at its end
       const a = await ask({ type: 'plan', id: ++id, goals, budget: +S1, on: false, seed: g * 10 + seed, loot: 1800, state: s0, pools }, +S1); if (a.reached) { reached = true; break }

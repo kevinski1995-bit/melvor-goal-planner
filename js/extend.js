@@ -54,6 +54,10 @@ const library = T => {
   for (const x of L.items) { const i = T.items.indexOf(x); if (i >= 0) put('item_' + nick(x), { items: [[i, 1]] }) } for (const [l, at] of [[L.mast50, 50], [L.mast99, 99]]) for (const x of l) { const m = T.mids.indexOf(x); if (m >= 0) put('mast_' + nick(x) + at, { mxp: [[m, T.xpt[at - 1]]], lib: at }) }
   T.skills.forEach((x, s) => { if (T.nm[s] > 0 && s < 15) for (const q of L.pools || []) put('pool_' + nick(x) + '_' + q, { fill: [[s, q * 5000 * T.nm[s]]], lib: q, label: 'Mastery Pool ' + nick(x) + ' ' + q + ' %' }) })
   T.items.forEach((x, i) => { const n = x.startsWith('cleared:') && x.split(':')[2]; if (n && T.goals['dung_' + n]) for (const [q, not] of L.clears || []) if (!not.includes(n)) put('dung_' + n + '_' + q, { items: [[i, q]], lib: q, label: n.replace(/_/g, ' ') + ' ' + q + ' times' }) })
+  /* what the tasks of the town ask for (lab/tools/mktasks.py): many pieces of one item, a dungeon many times, several things at once (names that end with a letter: no levels of one thing) */
+  for (const [x, l] of L.many || []) { const i = T.items.indexOf(x); if (i >= 0) for (const q of l) put('many_' + nick(x) + '_' + q, { items: [[i, q]], lib: q, label: q + ' ' + nick(x).replace(/_/g, ' ') }) }
+  for (const [x, l] of L.times || []) { const i = T.items.indexOf('cleared:' + x); if (i >= 0) for (const q of l) put('dung_' + nick(x) + '_' + q, { items: [[i, q]], lib: q, label: nick(x).replace(/_/g, ' ') + ' ' + q + ' times' }) }
+  for (const [n, l] of L.tasks || []) { const items = [], xp = []; for (const [k, q] of l) if (k.startsWith('skill:')) xp.push([T.skills.indexOf(k.slice(6)), q]); else items.push([T.items.indexOf(k), q]); if ([...items, ...xp].every(z => z[0] >= 0)) put('task_' + n, { items, xp, label: 'Task ' + n }) }
   for (const x of L.own) { const b = T.boosts.findIndex(b => b.key === x); if (b >= 0) put('own_' + x.replace(/melvor[A-Z]\w*:/g, '').replace(/:/g, '_'), { own: [b] }) } return T
 }
 /* what two trees share is not stored twice */
