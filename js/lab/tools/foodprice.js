@@ -1,0 +1,8 @@
+/* node foodprice.js <js/> <file with DUMP lines> <n> <number of the lack> [fixes]: the prices of every food at that lack, and the block that asks */
+const [, , J, F, N, AT, X] = process.argv, L = require('/tmp/m17/gamelib.js'), D = L.dump(F, +N || 0), G = L.load(J, D), H = 3600, Q = G.Q, T = G.T, nm = w => String(T.items[w] || w).split(':').pop()
+const old = Q.fix.bind(Q); let n = 0; Q.fix = (pl, ...r) => { const w = (r.find(x => x && x.kind) || pl.why); if (++n === +AT) {
+  const [t, st] = pl.snap[pl.snap.length - 1], hp = w.amt * (Q.foodHeal[w.what] || 1), l = T.food.map(([i, h]) => { const q = Math.max(1, hp / h); return [i, h, st.items[i], Q.unit(i), Q.unit(i) < 1e16 ? Q.now(st, i, q) / q : 1e18] }).filter(z => z[4] < 1e15)
+  console.log('lack', n, 'at', (t / H).toFixed(2), 'gene', w.k, nm(w.what), w.amt.toFixed(0), 'heal', Q.foodHeal[w.what], 'diet', w.diet && (w.diet / H).toFixed(1), 'block', G.sh(G.C.to(pl.genes[w.k])).slice(0, 200), 'level fishing', Q.level(st.xp[5]), 'cooking', Q.level(st.xp[2]), 'GP', st.gp | 0, 'close', Q.close)
+  for (const z of l.sort((a, b) => a[4] / a[1] - b[4] / b[1]).slice(0, 14)) { const s = Q.src(st, 'item', z[0]).filter(y => y[2].every(q => Q.has(st, q))).sort((a, b) => a[1] - b[1])[0]; console.log(nm(z[0]).padEnd(22), 'heal', z[1], 'have', z[2].toFixed(0), 'unit', z[3].toFixed(2), 'now', z[4].toFixed(2), 's/HP*', (z[4] / z[1]).toFixed(3), 'hours for all', (z[4] * hp / z[1] / H).toFixed(1), 'by', s ? s[0].key.replace(/melvor\w:/g, '') + ' ' + s[1].toFixed(2) : '-') } process.exit() }
+  return old(pl, ...r) }
+G.plan(D.genes, +X || 60, Infinity)
