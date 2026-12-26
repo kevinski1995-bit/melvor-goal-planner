@@ -816,3 +816,4 @@ Die Bibliothek hatte jeden Plan für sich gesucht. Mastery 99 von Earth Adept Wi
 
 - 1'072 Ziele geprüft, 622 kürzer, zusammen 71'211 -> 67'968 h. Am stärksten bei Mastery 50 von Schmuck und Bolzen: Silver Topaz Necklace 32.3 -> 7.7 h, Gold Ruby Ring 42.6 -> 13.1 h, Ruby Bolts 45.8 -> 15.9 h.
 - prefix.py (js/lab/tools): Ziele, deren eigener Plan länger dauert als der Anfang eines anderen Plans, der dasselbe unterwegs hat.
+- Vorlage pmc96: Ein Monster, das es nur in einem Dungeon gibt (Ragnar: Fire God Dungeon), bekommt als Anfang die Pläne der Sammlung für so viele Durchgänge (`dung_<Name>_{5,20,100}`, `lair` in der Vorlage). Ihr letzter Schritt läuft weiter, bis die Kills da sind. Mit dem Plan für nur EINEN Durchgang kostet jeder weitere fast doppelt so viel Zeit (andere Ausrüstung lohnt sich erst bei vielen).
