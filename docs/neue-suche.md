@@ -817,3 +817,17 @@ Die Bibliothek hatte jeden Plan für sich gesucht. Mastery 99 von Earth Adept Wi
 - 1'072 Ziele geprüft, 622 kürzer, zusammen 71'211 -> 67'968 h. Am stärksten bei Mastery 50 von Schmuck und Bolzen: Silver Topaz Necklace 32.3 -> 7.7 h, Gold Ruby Ring 42.6 -> 13.1 h, Ruby Bolts 45.8 -> 15.9 h.
 - prefix.py (js/lab/tools): Ziele, deren eigener Plan länger dauert als der Anfang eines anderen Plans, der dasselbe unterwegs hat.
 - Vorlage pmc96: Ein Monster, das es nur in einem Dungeon gibt (Ragnar: Fire God Dungeon), bekommt als Anfang die Pläne der Sammlung für so viele Durchgänge (`dung_<Name>_{5,20,100}`, `lair` in der Vorlage). Ihr letzter Schritt läuft weiter, bis die Kills da sind. Mit dem Plan für nur EINEN Durchgang kostet jeder weitere fast doppelt so viel Zeit (andere Ausrüstung lohnt sich erst bei vielen).
+
+### Township-Tasks als Ziele (js/lab/tools/tasks.json, taskq.js, mktasks.py; Vorlage pmc97, Patch p53a, own.js `real`)
+
+- Das Spiel hat 110 Tasks und 170 Casual Tasks. Als Ziele in den Zufallstests fehlten sie bisher ganz: "500 x Aeris töten", "1'000 Adamant Arrows + 1'000 Adamantite Bar", "10 x Ragnar", "Kills mit einer bestimmten Waffe". tasks.json hält alle 280 im Zielformat des Workers.
+- Ahrenia (Into the Mist) und Bane (Impending Darkness) waren als Kill-Ziel unbekannt, weil die Tabellen sie nur als Varianten führen (`mist:`, `sh:`, `dark:`). `real(x)` in own.js nennt das Monster des Spiels, `withKills` zählt jede Variante dafür, und die Meldung `meta` nennt jetzt auch diese Monster in `fights` und `monsters`.
+- p53a: Im Event Impending Darkness fehlte die Verbindung "dieser Kampf bringt den Kill". Für ein Monster, das nur dort kommt, hiess es "never". `byItem` kennt das Event jetzt als Quelle.
+- Die Sammlung bekommt eigene Pläne: `many_<Item>_<Menge>` (142), `task_<Id>t` (54, mehrere Dinge auf einmal), `dung_<Name>_500` (3). lib.json: `many`, `times`, `tasks`. js/firsts.js schreibt dazu `tasks`: Plan -> was er bringt. Der Worker nimmt so einen Plan als Anfang, wenn seine Teile unter den Zielen sind (0.7 bis 1.5fache Menge, `several`), und bei einem Ziel "Item x Menge" den Plan mit der nächsten Menge (`near('many_…')`).
+- Kills im Freien und Kills mit getragenem Teil haben keine eigenen Pläne, sie beginnen mit firsts.json `kills`.
+
+### Ergebnisse der grossen Vergleiche vom 26.12. abends (Cloud, Tag rel17)
+
+- Kampf-Ziele (p52p, p52q; 180 Partien x 2): 20 s -1.22 %, Ende -0.40 %. Pool-Ziele (p52s; 171 x 2): 40 s -0.55 %, Ende -0.36 %. GP-Ziel + Mastery-Ziel (p52u; 39 x 2): Ende -0.47 %, erster Plan 6.9 -> 5.9 s. Mehrere Ziele (p52v bis p52x; 240 x 2): 20 s -1.59 %, Ende -0.18 %. Nie ein Fehler ("bad 0").
+- fits (629 Partien, nur das Anfangsrennen): einzelne Zielpläne weglassen -0.71 %, Paare -0.62 %, beides -1.08 %; bei 5 Zielen -3.5 %.
+- fr.q: Neben einem heilen laufenden Plan bringt eine frische Suche nicht mehr als eine zweite normale. Ab 1.1 x der alten Dauer 5 bis 7 % kürzer, darum `torn` ab 6 % + 5 min.
