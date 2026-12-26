@@ -1,0 +1,6 @@
+// sidw.js <js/> <folder> <@list|goals,..> [share]: side skills (nobody asks for them) of stored plans that take more than a share of the plan
+const path = require('path'), [, , JS, F, names, f = '0.03'] = process.argv, H = 3600, fs = require('fs'), { Search } = require(path.resolve(JS, 'search.js')), { Conv } = require(path.resolve(JS, 'convert.js')), T = JSON.parse(fs.readFileSync(path.resolve(JS, 'tables.json'))), C = new Conv(T)
+const l = names[0] === '@' ? fs.readFileSync(names.slice(1), 'utf8').trim().split(/\s+/) : names.split(','), sum = new Map(); let n = 0
+for (const g of l) { let d; try { d = JSON.parse(fs.readFileSync(F + '/' + g + '.json')) } catch { continue } if (!T.goals[g]) continue; const P = new Search(T, T.goals[g], 1); P.loot = d.loot ?? T.goals[g].loot ?? 1800; const p = P.plan(d.genes.map(x => C.from(x))); P.slims = false; if (!P.repair(p, Infinity, 0, 60)) { console.log(g, 'no'); continue } n++
+  const w = P.sidework(p, +f); if (w.length) { console.log(g.padEnd(34), (p.T / H).toFixed(1).padStart(8), 'h', p.genes.length, w.map(([s, t, m]) => T.skills[s].split(':')[1] + ' ' + (t / H).toFixed(1) + ' h (money ' + (m / H).toFixed(1) + ')').join(', ')); for (const [s, t] of w) sum.set(s, (sum.get(s) || 0) + t) } }
+console.log('plans', n, [...sum].map(([s, t]) => T.skills[s].split(':')[1] + ' ' + (t / H).toFixed(0)).join(', '))

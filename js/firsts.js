@@ -2,15 +2,27 @@
 'use strict'
 /* Which stored plan has a thing first, and after how many of its steps: a start for goals that have no plan of their own. The beginning of that plan gets there in `seconds`, so a search that needs longer can take it (made lean, it is
    shorter still).   node js/firsts.js <out.json> [folder with plans]
-   { items: { item: [plan, steps, seconds] }, own: { key of an upgrade: [plan, steps, seconds] }, mast: { mastery: { 50: [plan, steps, seconds], 99: .. } } }; steps counts the entries of `genes` as they are stored */
-const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), D = process.argv[3] || path.join(__dirname, '../runs/plans'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T)
-const items = {}, own = {}, mast = {}, put = (m, key, z) => { if (!m[key] || z[2] < m[key][2]) m[key] = z }; let n = 0, bad = 0
-for (const f of fs.readdirSync(D).filter(f => f.endsWith('.json') && !f.endsWith('_over.json')).sort()) {      // (a plan with a larger mastery pool is no beginning for others)
-  const d = JSON.parse(fs.readFileSync(path.join(D, f))), G = T.goals[d.goal]; if (!d.genes || !G) continue; const P = new Search(T, G, 1), p = P.plan(d.genes.map(x => C.from(x))); try { P.simulate(p) } catch (e) { bad++; continue } if (p.genes.length !== d.genes.length) { bad++; continue } n++
+   { items: { item: [plan, steps, seconds] }, own: { key of an upgrade: [plan, steps, seconds] }, mast: { mastery: { 50: [plan, steps, seconds], 99: .. } },
+     grounds: js/grounds.json with the steps counted in these plans: { items: { item: { pieces: [[plan, steps, seconds in all], ..] } }, gp: { coins: [..] } } }; steps counts the entries of `genes` as they are stored */
+const fs = require('fs'), path = require('path'), os = require('os'), D = process.argv[3] || path.join(__dirname, '../runs/plans'), put = (m, key, z) => { if (!m[key] || z[2] < m[key][2]) m[key] = z }
+let ground = null; try { ground = JSON.parse(fs.readFileSync(path.join(__dirname, 'grounds.json'))) } catch { }
+/* every core plays its share of the plans, then the results are put together (env PART: one share) */
+if (!process.env.PART) {
+  const n = Math.max(1, Math.min(8, os.cpus().length, Math.floor(os.freemem() / 1.5e9))), out = k => path.join(os.tmpdir(), `firsts_${process.pid}_${k}.json`), all = { items: {}, own: {}, mast: {} }, at = {}; let left = n, plans = 0, bad = 0
+  for (let k = 0; k < n; k++) require('child_process').spawn(process.execPath, ['--max-old-space-size=1800', __filename, out(k), D], { env: { ...process.env, PART: `${k}/${n}` }, stdio: ['ignore', 'ignore', 'inherit'] }).on('exit', c => {
+    if (c) { console.error('part', k, 'failed'); process.exit(1) } const d = JSON.parse(fs.readFileSync(out(k))); fs.unlinkSync(out(k)); plans += d.n; bad += d.bad; Object.assign(at, d.at); for (const x of ['items', 'own']) for (const i in d[x]) put(all[x], i, d[x][i]); for (const m in d.mast) for (const L in d.mast[m]) put(all.mast[m] ||= {}, L, d.mast[m][L])
+    if (!--left) { const sorted = m => Object.fromEntries(Object.entries(m).sort((a, b) => a[0] < b[0] ? -1 : 1)); const turn = o => { const r = {}; for (const q in o) { const l = o[q].filter(z => at[z[0]]).map(z => [z[0], at[z[0]][z[3]], z[2]]); if (l.length) r[q] = l } return r }, g = ground && { items: Object.fromEntries(Object.entries(ground.items).map(([i, o]) => [i, turn(o)]).filter(z => Object.keys(z[1]).length)), gp: turn(ground.gp) }
+      fs.writeFileSync(process.argv[2], JSON.stringify({ items: sorted(all.items), own: sorted(all.own), mast: sorted(all.mast), ...g ? { grounds: g } : {} })); console.log(`${plans} plans, ${Object.keys(all.items).length} items, ${Object.keys(all.own).length} upgrades, ${Object.keys(all.mast).length} masteries${bad ? `, ${bad} plans left out` : ''}`) }
+  }); return
+}
+const { Search } = require('./search.js'), { Conv } = require('./convert.js'), [part, parts] = process.env.PART.split('/').map(Number), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T); T.play = true
+const items = {}, own = {}, mast = {}, at = {}, asked = new Map(); let n = 0, bad = 0; if (ground) for (const o of [...Object.values(ground.items), ground.gp]) for (const l of Object.values(o)) for (const z of l) asked.set(z[0], (asked.get(z[0]) || new Set()).add(z[3]))
+for (const f of fs.readdirSync(D).filter(f => f.endsWith('.json') && !f.endsWith('_over.json')).sort().filter((_, k) => k % parts === part)) {      // (a plan with a larger mastery pool is no beginning for others)
+  const d = JSON.parse(fs.readFileSync(path.join(D, f))), G = T.goals[d.goal]; if (!d.genes || !G) continue; const P = new Search(T, G, 1), p = P.plan(d.genes.map(x => C.from(x))); try { P.simulate(p) } catch (e) { bad++; continue } if (p.genes.length !== d.genes.length) { bad++; continue } n++; for (const t of asked.get(d.goal) || []) { const k = p.snap.findIndex(z => z[0] >= t - 1); (at[d.goal] ||= {})[t] = k < 0 ? p.genes.length : k }
   for (let k = 0; k < p.genes.length; k++) {
     const a = p.snap[k][1], b = p.snap[k + 1][1], z = [d.goal, k + 1, Math.round(p.snap[k + 1][0])]; for (let i = 0; i < P.nI; i++) if (b.items[i] >= 1 - 1e-9 && a.items[i] < 1 - 1e-9) put(items, T.items[i], z)
     for (let g = 0; g < b.own.length; g++) if (b.own[g] && !a.own[g]) put(own, T.boosts[g].key, z)
     for (const L of [50, 99]) { const x = P.X(L) - 1e-6; for (let m = 0; m < b.mxp.length; m++) if (b.mxp[m] >= x && a.mxp[m] < x) put(mast[T.mids[m]] ||= {}, L, z) }
   }
 }
-fs.writeFileSync(process.argv[2], JSON.stringify({ items, own, mast })); console.log(`${n} plans, ${Object.keys(items).length} items, ${Object.keys(own).length} upgrades, ${Object.keys(mast).length} masteries${bad ? `, ${bad} plans left out` : ''}`)
+fs.writeFileSync(process.argv[2], JSON.stringify({ items, own, mast, at, n, bad }))
