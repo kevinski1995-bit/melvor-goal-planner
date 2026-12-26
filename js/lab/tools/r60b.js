@@ -1,0 +1,2 @@
+const { open, list } = require('/tmp/m17/rsh.js'), H = 3600, { P, T, p, C } = open(process.argv[2], process.argv[3]); process.env.VEND = '1'
+P.goods(p); const l = P.vends(p); console.log((p.T / H).toFixed(2), 'h', l.length, 'moves'); for (const z of l.slice(0, 8)) console.log(z[0].toFixed(0), z[1].slice(0, 120)); const q = P.vend(p, +(process.argv[4] || 5)); console.log('->', (q.T / H).toFixed(2), 'h'); if (process.argv[5]) for (const z of list(P, T, q, +process.argv[5])) console.log(z.slice(0, 180))
