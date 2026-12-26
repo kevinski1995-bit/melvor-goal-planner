@@ -1,0 +1,178 @@
+/* The screen: a page of its own (goals, current step, all further steps) and a bar on every other page. Pictures come from the game. */
+export function createUI({ S, G, X, act, showBar }) {
+  const { t, num, dur, clock } = X
+  const h = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; for (const k of kids.flat(9)) if (k !== null && k !== undefined && k !== false) e.append(k); return e }
+  const img = (src, cls = 'gp-i', title) => { const e = h('img', cls); e.src = src; e.alt = title || ''; if (title) e.title = title; return e }
+  const btn = (txt, cls, f) => { const b = h('button', `btn btn-sm ${cls}`, txt); b.type = 'button'; b.addEventListener('click', f); return b }
+  const page = h('div', 'content d-none'); page.id = 'goal-planner-container'; const bar = h('div', 'gp-bar d-none'); bar.setAttribute('role', 'button'); bar.tabIndex = 0
+  const main = document.getElementById('main-container'), head = document.getElementById('page-header'); main.append(page); head ? head.after(bar) : main.prepend(bar)
+  const toPage = () => G.open('goalPlanner:Planner'); bar.addEventListener('click', toPage); bar.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === bar) toPage() })
+  const E = { goals: h('div', 'gp-box'), status: h('div', 'gp-status'), now: h('div'), next: h('div'), notes: h('details', 'gp-notes') }; page.append(h('div', 'gp-page', E.goals, E.status, E.now, E.next, E.notes))
+  let form = null, all = false, open = new Set(), live = {}
+
+  /* ---- words for goals and blocks */
+  const goalLook = (g) => {
+    switch (g.t) {
+      case 'level': { const s = G.skill(g.skill); return [s.media, `${s.name} ${t('level')} ${g.level}`] } case 'item': { const i = G.item(g.item); return [i.media, `${num(g.qty)}× ${i.name}`] } case 'gp': return [G.GP(), `${num(g.qty)} GP`]
+      case 'mastery': { const a = G.action(g.skill, g.action); return [a.media, `${a.name}: Mastery ${g.level}`] } case 'dungeon': { const d = G.dungeon(g.dungeon); return [d.media, `${d.name}${g.qty > 1 ? ` ${num(g.qty)}×` : ''}`] }
+      case 'own': { const u = G.upgrade(g.key); return [u.media, upName(u)] } case 'all': return [G.pic('assets/media/main/completion_log.png'), `${t('t_all')} ${g.level}${g.mastery ? ` ${t('withMastery')}` : ''}`]
+      case 'pool': { const s = G.skill(g.skill); return [s.media, `${s.name}: ${t('t_pool')} ${num(g.pct)} %`] }
+      case 'task': { const k = G.openTask(g); return [G.skill('melvorD:Township').media, k ? `${taskKind(k)}: ${G.parts(k.task).map(partText).join(', ')}` : t('taskGone')] }
+    } return ['', '?']
+  }
+  const taskKind = (k) => k.casual ? t('casual') : k.cat.name, partText = (p) => p.kind === 'xp' ? `${num(p.need)} ${p.obj.name} XP` : p.kind === 'kills' ? t('kill', { n: num(p.need), s: p.obj.name }) + (p.items ? t('wearing', { x: p.items.map((i) => i.name).join(', ') }) : '') : p.kind === 'item' ? `${num(p.need)}× ${p.obj.name}` : t('taskOther')
+  const upName = (u) => u.kind === 'astro' ? `${u.name}: ${u.star === 'u' ? t('unique') : t('star')} ${u.n}, ${t('rank')} ${u.rank}` : u.name
+  /* why a goal is out of reach: what is missing for what, and where the last thing comes from in this game */
+  const never = (l) => {
+    const nm = ([k, id]) => k === 'item' ? id === 'skill:melvorD:Township' ? 'Township' : itemName(id) : k === 'skill' ? G.skill(id).name : k === 'own' ? upName(G.upgrade(id)) : k === 'mastery' ? `Mastery (${id.split(':')[1].replace(/_/g, ' ')})` : id.split(':').pop().replace(/_/g, ' '), end = l[l.length - 1], o = G.origin(...end)
+    return h('span', '', l.slice(1).map((x, n) => t('needs', { x: nm(l[n]), y: nm(x) })).join(' '), l.length > 1 ? ' ' : '', t(`n_${o}`, { x: nm(end) }))
+  }
+  const verb = (b, l) => b.k === 'buy' ? (l.up ? { shop: t('buy'), agi: t('build'), pillar: t('build'), astro: t('buy') }[l.up.kind] : t('buy')) : b.kind === 'course' ? '' : b.kind === 'combat' ? t(b.dungeon ? 'dungeon' : 'fight') : l.skill
+  const name = (b, l) => b.k !== 'buy' ? (b.kind === 'course' ? t('course') : l.name) : b.slots ? t('slots', { n: num(b.qty) }) : b.raze !== undefined ? t('raze', { n: b.raze + 1 }) : b.own ? upName(l.up) + (b.own.length > 1 ? ` (+${b.own.length - 1})` : '') : b.charges ? `${l.name} (${num(b.qty)} ${t('charges')})` : `${num(Math.ceil(b.qty))}× ${l.name}`
+  const label = (b, l) => { const v = verb(b, l), n = name(b, l); return b.k === 'buy' ? `${n}` : v && v !== n ? `${v}: ${n}` : n }
+  const cond = (b) => {
+    const c = b.cond; if (b.slots) return t('c_slots', { n: num(b.slots) }); if (!c) return b.gp >= 1 ? `${num(b.gp)} GP` : ''; switch (c.t) {
+      case 'xp': return t('c_xp', { s: G.skill(c.skill).name, n: c.level }); case 'item': return t(c.item.startsWith('cleared:') ? 'c_clear' : c.item.startsWith('kills:') ? 'c_kills' : 'c_item', { n: num(c.qty), s: itemName(c.item) }); case 'gp': return t('c_gp', { n: num(c.qty) }); case 'mastery': return G.feeds(b) ? t('c_feed', { n: c.level, s: (G.action(c.skill, c.action) || { name: c.action.split(':').pop() }).name }) : t('c_mastery', { n: c.level })
+      case 'marks': return t('c_marks', { n: num(c.qty), s: (game.summoning.actions.getObjectByID(c.mark) || { name: c.mark.split(':').pop() }).name }); case 'fill': return t('c_fill', { s: G.skill(c.skill).name, n: num(Math.round(1000 * c.xp / G.poolXP({ skill: c.skill, pct: 100 })) / 10) }); case 'pool': return c.rest >= 1 ? t('c_rest', { n: num(Math.round(c.rest)), s: G.skill(c.skill).name }) : t('c_pool')
+    } return t('c_time', { x: dur(b.dt) })
+  }
+  const itemName = (id) => id.startsWith('kills:') ? t('killed', { s: (G.monster(id.slice(6)) || { name: id }).name }) + (id.includes('@') ? t('wearing', { x: itemName(id.split('@')[1]) }) : '') : id === 'currency:SlayerCoins' ? game.slayerCoins.name : id.startsWith('cleared:') ? G.dungeon(id.slice(8)).name : id === 'currency:PrayerPoints' ? 'Prayer Points' : id.startsWith('pet:') ? (game.pets.getObjectByID(id.slice(4)) || { name: id }).name : id.startsWith('tasks:') ? 'Slayer Tasks' : (G.item(id) || G.bought(id) || G.chest(id) || { name: id.split(':').pop() }).name
+  const itemPic = (id) => id.startsWith('kills:') ? (G.monster(id.slice(6)) || { media: G.pic('assets/media/main/question.png') }).media : id === 'currency:SlayerCoins' ? game.slayerCoins.media : id.startsWith('cleared:') ? G.dungeon(id.slice(8)).media : (G.item(id) || G.bought(id) || G.chest(id) || (id.startsWith('pet:') && game.pets.getObjectByID(id.slice(4))) || { media: G.pic('assets/media/main/question.png') }).media
+  const chips = (l, max = 24) => [l.slice(0, max).map(([id, q]) => h('span', 'gp-chip', img(itemPic(id), 'gp-i-s'), q ? `${num(q)}× ` : '', itemName(id))), l.length > max ? h('span', 'gp-dim', t('more', { n: l.length - max })) : null]
+  function details(b, live_) {
+    const r = [], row = (k, ...v) => { if (v.flat(9).filter(Boolean).length) r.push(h('div', 'gp-row', h('span', 'gp-k', t(k)), h('span', 'gp-v', ...v))) }, ids = (l) => chips((l || []).map((i) => [i, 0]))
+    if (b.k === 'buy') row('d_cost', b.gp >= 1 && h('span', 'gp-chip', img(G.GP(), 'gp-i-s'), num(b.gp)), chips((b.cost || []).filter((c) => c[1] > 0))); if (b.sale) r.push(h('div', 'gp-hint', t('d_sale'))); if (b.item === 'melvorD:Clue_Chasers_Insignia') r.push(h('div', 'gp-hint', t('d_clue')))
+    if (b.sets && b.tasks) row('d_kill', b.sets.filter((x, n) => b.sets.findIndex((y) => y.mon === x.mon) === n).slice(0, 40).map((x) => { const m = game.monsters.getObjectByID(x.mon); return m && h('span', 'gp-chip', img(m.media, 'gp-i-s'), m.name, x.long ? ` (${t('d_long')})` : '') }))
+    if (b.turns) r.push(h('div', 'gp-hint', t('d_turns')))
+    if (b.parts) { for (const x of b.parts) r.push(h('div', 'gp-part', h('b', '', t(`p_${x.phase}`)), h('span', 'gp-dim', dur(x.dt))), ...details({ ...x, k: 'part' })); r.push(h('div', 'gp-hint', t('p_hint'))) } else if (b.style) { const s = game.attackStyles.getObjectByID(b.style); if (s) row('d_style', s.name) } if ((b.spell || b.aurora || b.curse) && !b.parts) row('d_spell', [b.spell && game.attackSpells.getObjectByID(b.spell), G.aurora(b.aurora), G.curse(b.curse)].filter(Boolean).map((s) => h('span', 'gp-chip', img(s.media, 'gp-i-s'), s.name)))
+    if (b.parts) b = { ...b, gear: null, pot: null, tabs: null, cons: null, passive: null, prayers: null, food: null, spell: null }
+    row('d_gear', ids((b.gear || []).filter((i) => i !== b.passive))); if (b.passive) row('d_pass', ids([b.passive])); if (b.pot) row('d_pot', ids([b.pot])); if (b.ward) row('d_ward', ids([b.ward])); if (b.side && b.side.length) row('d_side', b.side.map((i) => G.action(b.skill, i)).filter(Boolean).map((a) => h('span', 'gp-chip', img(a.media, 'gp-i-s'), a.name))); if (b.bf) { const f = G.bonfire(b); if (f) row('d_fire', ids([f.log.id]), b.bf === 3 && h('span', 'gp-dim', t('d_free'))) } row('d_tabs', ids(b.tabs)); row('d_cons', ids(b.cons)); if (b.prayers && b.prayers.length) row('d_prayers', b.prayers.map((p) => game.prayers.getObjectByID(p)).filter(Boolean).map((p) => h('span', 'gp-chip', img(p.media, 'gp-i-s'), p.name)))
+    row('d_food', ids(b.food)); if (b.task) row('d_task', t('yes')); row('d_mats', chips(b.mats || [])); row('d_needs', chips((b.needs || []).filter((n) => !(b.mats || []).some((m) => m[0] === n[0]) && n[0] !== b.pot))); row('d_herbs', chips(G.herbs(b))); const sells = b.sells || []; if (sells.length) row('d_sell', chips(sells, 12), sells.some((z) => !G.useless(z[0])) && h('span', 'gp-dim', t('d_new')))
+    if (b.spend && b.spend.length) row('d_spend', b.spend.slice(0, 12).map(([id, L]) => { const a = G.action(b.skill, id); return a && h('span', 'gp-chip', img(a.media, 'gp-i-s'), `${a.name} ${L}`) }), b.spend.length > 12 && h('span', 'gp-dim', t('more', { n: b.spend.length - 12 })))
+    if (G.feeds(b)) r.push(h('div', 'gp-hint', img(G.pic('assets/media/main/mastery_pool.png'), 'gp-i-s'), ' ', t('d_feed', { s: (G.action(b.cond.skill, b.cond.action) || { name: '?' }).name })))
+    else if (b.pool) r.push(h('div', 'gp-hint', img(G.pic('assets/media/main/mastery_pool.png'), 'gp-i-s'), ' ', t('d_pool')))
+    if (b.sets && !b.tasks) { const seen = new Set(); row('d_outs', b.sets.filter((x) => { const k = x.mon + x.at; return !seen.has(k) && seen.add(k) }).map((z) => { const x = game.monsters.getObjectByID(z.mon), s = game.attackStyles.getObjectByID(z.style); return x && h('div', '', h('b', '', `${x.name}${z.at ? ` (${z.at})` : ''}${s ? `, ${s.name}` : ''}: `), ids(z.gear)) })) }
+    if (b.outs) row('d_outs', b.outs.map(([m, l]) => { const x = game.monsters.getObjectByID(m); return x && h('div', '', h('b', '', `${x.name}: `), ids(l)) }))
+    for (const [k, on] of [['d_easy', b.easy && (b.pot || (b.tabs || []).length)], ['d_plain', b.plain && game.settings.enablePerfectCooking], ['d_combo', b.combo]]) if (on) r.push(h('div', 'gp-hint', t(k)))
+    if (b.luck && b.luck.length) row('d_luck', b.luck.map((i) => game.summoning.actions.getObjectByID(i)).filter(Boolean).map((a) => h('span', 'gp-chip', img(a.media, 'gp-i-s'), t('mark1', { x: a.name }))))
+    if (b.flee) r.push(h('div', 'gp-hint', t('d_flee', { x: b.flee })))
+    if (b.k === 'do' && b.n >= 1 && !live_) r.push(h('div', 'gp-dim', t(b.dungeon ? 'd_runs' : b.kind === 'combat' ? 'd_kills' : 'd_acts', { n: num(Math.round(b.n)) }))); return r
+  }
+  /* the same action as in the step before: what is different this time */
+  const apart = (b) => {
+    const l = S.plan.blocks, a = l[l.indexOf(b) - 1]; if (!a || b.k !== 'do' || a.k !== 'do' || a.act !== b.act || a.kind !== b.kind || b.kind === 'course' || (a.mon || a.dungeon) !== (b.mon || b.dungeon)) return null
+    const f = (x) => (x || []).slice().sort().join(), o = [['d_gear', f(a.gear) !== f(b.gear) || (a.passive || '') !== (b.passive || '')], ['d_pot', (a.pot || '') !== (b.pot || '')], ['d_tabs', f(a.tabs) !== f(b.tabs)], ['d_cons', f(a.cons) !== f(b.cons)], ['d_prayers', f(a.prayers) !== f(b.prayers)], ['d_style', (a.style || '') !== (b.style || '')], ['d_spell', [a.spell, a.aurora, a.curse].join() !== [b.spell, b.aurora, b.curse].join()], ['d_side', f(a.side) !== f(b.side)], ['d_food', f(a.food) !== f(b.food)]].filter((x) => x[1]).map((x) => t(x[0]))
+    return h('span', 'gp-dim', o.length ? t('apart', { x: o.join(', ') }) : t(b.money && !a.money ? 'apartGP' : a.money && !b.money ? 'apartKeep' : 'apartGoal'))
+  }
+  const icon = (b, l, cls = '') => h('span', `gp-pic ${cls}`, img(l.media, 'gp-pic-m', l.name), l.badge && img(l.badge, 'gp-pic-b'))
+
+  /* ---- goals */
+  function goals() {
+    const busy = S.state === 'loading', st = S.meta && G.stock(); E.goals.replaceChildren(h('div', 'gp-h', h('h3', '', t('goals')), h('div', 'gp-btns', !form && S.meta && btn(t('addGoal'), 'btn-secondary', () => { form = { t: 'level' }; goals() }), S.goals.length > 0 && !busy && (S.plan || S.state === 'work' ? [btn(t('replan'), 'btn-secondary', act.replan), btn(t('stop'), 'btn-danger', act.end)] : btn(t('plan'), 'btn-success', act.plan)))))
+    if (!S.goals.length) E.goals.append(h('p', 'gp-dim', busy ? t('loading') : t('noGoal'))); else E.goals.append(h('div', 'gp-goals', S.goals.map((g, n) => { const [m, s] = goalLook(g), [a, b] = st ? G.goalPart(g, st) : [0, 1], x = h('button', 'gp-x', '×'); x.type = 'button'; x.title = t('remove'); x.setAttribute('aria-label', `${t('remove')}: ${s}`); x.addEventListener('click', () => act.remove(n)); return h('div', 'gp-goal', img(m, 'gp-i-l'), h('div', 'gp-goal-t', h('b', '', s), meter(a / b)), x) })))
+    if (S.goals.length > 1) E.goals.append(h('p', 'gp-dim mb-0', t('several'))); if (form) { let f; try { f = formView() } catch (e) { console.error('[Goal Planner]', e); form = { t: 'level' }; f = formView() } E.goals.append(f) }
+  }
+  const meter = (p, cls = '') => { const i = h('i'), e = h('div', `gp-meter ${cls}`, i); i.style.width = `${100 * Math.max(0, Math.min(1, p))}%`; return e }
+  const sel = (l, v, f) => { const s = h('select', 'form-control form-control-sm'); for (const [k, x] of l) { const o = h('option', '', x); o.value = k; s.append(o) } s.value = v; s.addEventListener('change', () => f(s.value)); return s }
+  const inp = (v, max, f) => { const i = h('input', 'form-control form-control-sm'); i.type = 'number'; i.min = 1; i.max = max; i.value = v; i.addEventListener('input', () => f(Math.max(1, Math.min(max, Math.floor(+i.value || 1))))); return i }
+  /* search field with pictures; l = [[key, name, media]] */
+  function picker(l, cur, f) {
+    const box = h('div', 'gp-pick'), q = h('input', 'form-control form-control-sm'), res = h('div', 'gp-res'), now = l.find((x) => x[0] === cur); q.type = 'text'; q.placeholder = t('search'); if (now) q.value = now[1]
+    const show = () => { const w = q.value.toLowerCase(), hit = l.filter((x) => !w || x[1].toLowerCase().includes(w)).slice(0, 40); res.replaceChildren(...hit.map((x) => { const b = h('button', 'gp-opt', img(x[2](), 'gp-i'), x[1]); b.type = 'button'; b.addEventListener('click', () => f(x[0])); return b })) }
+    q.addEventListener('input', show); q.addEventListener('focus', () => { q.select(); const w = q.value; q.value = ''; show(); q.value = w }); box.append(q, res); return box
+  }
+  /* open tasks of the town by kind: what is asked for, how far it is, and a button of its own for each */
+  function taskList(f, up) {
+    const l = G.tasks(), kind = (k) => k.casual ? 'casual' : k.cat.id, kinds = new Map(); for (const k of l) { const q = kinds.get(kind(k)) || [taskKind(k), 0]; q[1]++; kinds.set(kind(k), q) } if (!l.length) return h('p', 'gp-dim', t('noTasks'))
+    if (!kinds.has(f.kind)) f.kind = [...kinds.keys()][0]; const st = G.stock(), has = (k) => S.goals.some((g) => g.t === 'task' && g.task === k.id && !!g.casual === k.casual), goal = (k) => ({ t: 'task', task: k.id, casual: k.casual })
+    if (f.asked !== f.kind) { f.asked = f.kind; act.ask(l.filter((k) => kind(k) === f.kind).flatMap((k) => G.parts(k.task, st)).filter((p) => p.kind === 'item' && p.can).map((p) => [p.id, p.all])) } const lack = S.lack || {}      // the planner looks which items are out of reach
+    const rows = l.filter((k) => kind(k) === f.kind).map((k) => [k, G.parts(k.task, st)]), why = (l) => l.filter((p) => (!p.can || lack[p.id]) && p.have < p.need).map((p) => p.can ? never(lack[p.id]) : t('noPart', { x: p.obj.name }))[0], can = rows.filter(([k, l]) => !why(l) && !has(k))
+    return [h('label', 'gp-f', h('span', '', t('t_task')), sel([...kinds].map(([k, [n, q]]) => [k, `${n} (${q})`]), f.kind, (v) => up({ kind: v }))), can.length > 1 ? btn(t('addAll', { n: can.length }), 'btn-secondary', () => act.add(...can.map(([k]) => goal(k)))) : null,
+      h('div', 'gp-tasks', rows.map(([k, l]) => { const no = why(l), b = has(k) ? h('span', 'gp-dim', t('added')) : no ? h('span', 'gp-dim', no) : btn(t('add'), 'btn-success', () => act.add(goal(k)))
+        return h('div', 'gp-task', h('div', 'gp-task-t', l.map((p) => h('div', '', p.obj.media ? img(p.obj.media, 'gp-i-s') : null, `${partText(p)} `, h('span', 'gp-dim', `(${num(Math.min(p.have, p.need))})`)))), b) }))]
+  }
+  function formView() {
+    const f = form, M = S.meta, up = (o) => { Object.assign(form, o); goals() }, fld = (k, e) => h('label', 'gp-f', h('span', '', k), e), out = [], skills = M.skills.filter((s, n) => M.levels[n] > 1 && G.skill(s)).map((s) => [s, G.skill(s).name]).sort((a, b) => a[1].localeCompare(b[1])); let ok = null
+    const lev = (d = 99) => fld(t('level'), inp(f.level ||= d, 99, (v) => { f.level = v }))
+    switch (f.t) {
+      case 'level': f.skill ||= 'melvorD:Woodcutting'; out.push(fld('Skill', sel(skills, f.skill, (v) => up({ skill: v }))), lev()); ok = () => ({ t: 'level', skill: f.skill, level: f.level }); break
+      case 'item': out.push(fld('Item', picker(M.items.map((i) => G.item(i)).filter(Boolean).map((i) => [i.id, i.name, () => i.media]).sort((a, b) => a[1].localeCompare(b[1])), f.item, (v) => up({ item: v }))), fld(`${t('qty')} (${t('total')})`, inp(f.qty ||= 1, 1e12, (v) => { f.qty = v }))); if (f.item) ok = () => ({ t: 'item', item: f.item, qty: f.qty }); break
+      case 'gp': out.push(fld('GP', inp(f.gp ||= 1000000, 1e13, (v) => { f.gp = v }))); ok = () => ({ t: 'gp', qty: f.gp }); break
+      case 'mastery': { const ms = [...new Set(M.mids.map((m) => m[1]))].filter((s) => s && G.skill(s)).map((s) => [s, G.skill(s).name]).sort((a, b) => a[1].localeCompare(b[1])); if (!ms.some((m) => m[0] === f.ms)) f.ms = 'melvorD:Woodcutting'; out.push(fld('Skill', sel(ms, f.ms, (v) => up({ ms: v, action: null }))), fld('Mastery', picker(M.mids.filter((m) => m[1] === f.ms).map(([i]) => G.action(f.ms, i)).filter(Boolean).map((a) => [a.id, a.name, () => a.media]), f.action, (v) => up({ action: v }))), lev()); if (f.action) ok = () => ({ t: 'mastery', skill: f.ms, action: f.action, level: f.level }); break }
+      case 'pool': { const ms = [...new Set(M.mids.map((m) => m[1]))].filter((s) => s && G.skill(s)).map((s) => [s, G.skill(s).name]).sort((a, b) => a[1].localeCompare(b[1])); f.ps ||= 'melvorD:Woodcutting'; const top = G.poolTop(f.ps); f.pct = Math.min(top, f.pct || 95); out.push(fld('Skill', sel(ms, f.ps, (v) => up({ ps: v }))), fld(t('percent', { n: num(top) }), inp(f.pct, top, (v) => { f.pct = v }))); ok = () => ({ t: 'pool', skill: f.ps, pct: f.pct }); break }
+      case 'task': out.push(taskList(f, up)); break
+      case 'dungeon': { const l = G.runs(); f.dungeon ||= l[0].id; f.runs ||= G.clears(f.dungeon) + 1; out.push(fld(t('t_dungeon'), sel(l.map((d) => [d.id, d.name]), f.dungeon, (v) => up({ dungeon: v, runs: 0 }))), fld(t('times'), inp(f.runs, 1e5, (v) => { f.runs = v }))); ok = () => ({ t: 'dungeon', dungeon: f.dungeon, qty: f.runs }); break }
+      case 'own': { const l = M.boosts.filter((b) => b[1] !== 'auto' && (b[2] || b[1] === 'astro')).map((b) => [b[0], G.upgrade(b[0])]).filter(([, u]) => u.obj).map(([k, u]) => [k, upName(u), () => u.media]); out.push(fld(t('t_own'), picker(l, f.key, (v) => up({ key: v })))); if (f.key) ok = () => ({ t: 'own', key: f.key }); break }
+      case 'all': { const c = h('input'); c.type = 'checkbox'; c.checked = !!f.mastery; c.addEventListener('change', () => up({ mastery: c.checked, ...(c.checked ? { level: 99 } : {}) })); out.push(lev(), h('label', 'gp-f gp-f-c', c, h('span', '', t('withMastery')))); ok = () => ({ t: 'all', level: f.mastery ? 99 : f.level, mastery: !!f.mastery }); break }
+    }
+    const add = btn(t('add'), 'btn-success', () => { if (!ok) return; const g = ok(); form = null; act.add(g) }); add.disabled = !ok
+    return h('div', 'gp-form', h('div', 'gp-tabs', ['level', 'item', 'gp', 'mastery', 'pool', 'dungeon', 'own', 'task', 'all'].map((k) => btn(t(`t_${k}`), f.t === k ? 'btn-info' : 'btn-dark', () => up({ t: k })))), h('div', 'gp-fields', out), h('div', 'gp-btns', f.t !== 'task' && add, btn(t(f.t === 'task' ? 'close' : 'cancel'), 'btn-dark', () => { form = null; goals() })))
+  }
+
+  /* ---- calculation */
+  /* S.heard: last sign of the search. It works in pieces of a few seconds with a rest after each, so a longer silence means that it does not run */
+  function search(i) {
+    const now = Date.now(), again = dur(Math.max(1, (S.began + act.every - now) / 1000)); if (!i.on) return [t('calcDone')]
+    return now - S.heard < 45000 ? [t('calcOn'), ' ', t('calcFound', { x: dur(Math.max(1, (now - S.better) / 1000)) }), ' ', t('calcAgain', { x: again })] : [t('calcRest', { x: again })]
+  }
+  function status() {
+    const p = S.meta && S.plan, i = S.info, l = []; if (S.state === 'work') l.push(h('span', 'spinner-border spinner-border-sm text-info mr-2'), p ? t('calcMore', { x: dur(i.elapsed || 0), y: dur(S.budget || 0) }) : t('calcFirst') + (i.tries > 1 ? ` (${i.tries})` : ''))
+    else if (S.state === 'ready' && p) l.push(...search(i), ' ', t('noProof')); if (p && S.first > p.seconds * 1.005 && !S.done) l.push(` ${t('better', { x: dur(S.first - p.seconds) })}.`)
+    if (S.state === 'reached') l.push(h('div', 'gp-box gp-good', img(G.pic('assets/media/main/completion_log.png'), 'gp-i-l'), h('div', '', h('b', '', t('reached')), h('div', '', t('reachedText')), S.goals.some((g) => g.t === 'task' && G.openTask(g)) ? h('div', '', t('handIn')) : null)))
+    if (S.state === 'fail') l.push(h('div', 'gp-box gp-bad', h('b', '', t('fail')), h('div', '', i.kind === 'never' ? never(i.chain) : i.kind === 'unknown' ? t('unknown', { x: i.what }) : i.what && i.kind === 'item' ? t('failItem', { x: itemName(i.what) }) : t('failOther'))))
+    E.status.replaceChildren(...l)
+  }
+  const left = (p, part) => { const b = p.blocks[p.ptr]; return b ? p.seconds - b.t - b.dt * part : 0 }
+  function state(b) {
+    if (b.k === 'buy') { const u = b.own && G.upgrade(b.own[0]); return ['buy', t(!u ? b.cost && b.cost.length && b.gp < 1 ? 's_make' : 's_buy' : u.kind === 'shop' ? 's_buy' : u.kind === 'astro' ? 's_star' : 's_build')] }
+    const a = G.activity(b); return [a.state, a.state === 'other' ? t('s_other', { x: a.name }) : t(`s_${a.state}`)]
+  }
+
+  /* ---- working on its own */
+  const autoText = () => S.why ? t(S.why.why, { x: S.why.x.b ? label(S.why.x.b, G.look(S.why.x.b)) : S.why.x.e || '', n: S.why.x.n, i: S.why.x.item && G.item(S.why.x.item) ? G.item(S.why.x.item).name : '' }) : S.auto ? (S.note ? t(S.note, { n: S.hold }) : t('a_on')) + (S.skip ? ` ${t('a_skip', { x: label(S.skip.b, G.look(S.skip.b)), y: t(S.skip.why, { x: S.skip.e || (S.skip.i && G.item(S.skip.i) || {}).name || '', n: S.skip.n }) })}` : '') : t('a_off')
+  const autoBtn = () => btn(S.auto ? t('a_pause') : t('a_start'), S.auto ? 'btn-warning' : 'btn-success', (e) => { e.stopPropagation(); act.auto() })
+  function autoRow() { live.auto = h('span', S.why ? 'gp-warn' : 'gp-dim'); live.auto.textContent = autoText(); return h('div', 'gp-auto', autoBtn(), live.auto) }
+
+  /* ---- current step and all further ones */
+  function now() {
+    const p = S.meta && S.plan, b = p && p.blocks[p.ptr]; live = {}; if (!b) { E.now.replaceChildren(); return }
+    const l = G.look(b), part = h('div'), row = autoRow(), txt = h('span', 'gp-left'), dot = h('span', 'gp-dot'), stt = h('span'), tot = h('span'), at = h('span'); live = { b, part, txt, dot, stt, tot, at, auto: live.auto }
+    E.now.replaceChildren(h('div', 'gp-box gp-now', h('div', 'gp-h', h('h3', '', t('now')), h('span', 'gp-dim', t('stepOf', { a: S.done + 1, b: S.done + p.blocks.length - p.ptr }))), row,
+      h('div', 'gp-now-m', icon(b, l, 'gp-pic-l'), h('div', 'gp-now-t', h('div', 'gp-title', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('div', '', cond(b)), h('div', 'gp-state', dot, stt)), h('div', 'gp-btns', btn(t('open'), 'btn-info', () => G.open(l.page)), p.ptr < p.blocks.length - 1 && btn(t('skip'), 'btn-dark', act.skip))),
+      part, txt, ...details(b, true), h('div', 'gp-sum', h('div', '', h('span', 'gp-dim', t('leftAll')), tot), h('div', '', h('span', 'gp-dim', t('doneAt')), at)))); tickNow()
+  }
+  /* how far a step is: the number of things, or the actions since it began */
+  function reach(b, z) {
+    if (z.what) { const c = z.what, i = c.item || ''; return t('have', { a: num(z.have), b: num(z.goal), x: c.t === 'gp' ? 'GP' : c.t === 'marks' ? t('marks') : i.startsWith('kills:') ? t('kills') : i.startsWith('cleared:') ? t('runs') : itemName(i) }) }
+    return z.acts === undefined ? `${Math.floor(100 * z.part)} %` : t(b.dungeon ? 'r_runs' : b.kind === 'combat' ? 'r_kills' : 'r_acts', { a: num(z.acts), b: num(z.all) })
+  }
+  function tickNow() {
+    const p = S.meta && S.plan, b = live.b; if (!b) return; const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), w = left(p, g.part); live.dot.className = `gp-dot gp-${k}`; live.stt.textContent = s; live.auto.textContent = autoText()
+    const z = G.shown(b, g); live.part.replaceChildren(meter(z.part, 'gp-meter-l')); live.txt.textContent = b.k === 'buy' ? '' : `${reach(b, z)}, ${t('left', { x: dur(b.dt * (1 - g.part)) })}`; live.tot.textContent = dur(w); live.at.textContent = clock(Date.now() + w * 1000)
+  }
+  function next() {
+    const p = S.meta && S.plan; if (!p) { E.next.replaceChildren(); return } const from = p.ptr + 1, l = p.blocks.slice(from), n = all ? l.length : Math.min(25, l.length), t0 = p.blocks[p.ptr] ? p.blocks[p.ptr].t : 0
+    E.next.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', `${t('next')} (${num(l.length)})`)), !l.length && h('p', 'gp-dim mb-0', t('nothingNext')), h('ol', 'gp-list', l.slice(0, n).map((b, i) => step(b, from + i, S.done + i + 2, t0))), n < l.length && btn(t('showAll', { n: num(l.length) }), 'btn-secondary', () => { all = true; next() })))
+  }
+  function step(b, k, no, t0) {
+    const l = G.look(b), li = h('li', b.k === 'buy' ? 'gp-step gp-step-b' : 'gp-step'), body = h('div', 'gp-body d-none'), hd = h('button', 'gp-step-h', h('span', 'gp-no', no), icon(b, l), h('span', 'gp-step-t', h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('span', 'gp-dim', cond(b)), apart(b)), h('span', 'gp-time', h('span', '', b.k === 'buy' ? '' : dur(b.dt)), h('span', 'gp-dim', t('in', { x: dur(b.t - t0) })))); hd.type = 'button'; hd.setAttribute('aria-expanded', 'false')
+    const id = `${b.g0}`, show = (o) => { body.classList.toggle('d-none', !o); hd.setAttribute('aria-expanded', o); if (o && !body.childNodes.length) { const d = details(b); body.append(...d, btn(t('open'), 'btn-dark', () => G.open(l.page))) } }
+    hd.addEventListener('click', () => { open.has(id) ? open.delete(id) : open.add(id); show(open.has(id)) }); if (open.has(id)) show(true); li.append(hd, body); return li
+  }
+  function notes() { E.notes.replaceChildren(h('summary', '', t('notes')), h('ul', '', [...(S.plan && S.plan.roomy ? [t('n_roomy')] : []), ...S.notes].map((n) => h('li', '', n)))); E.notes.classList.toggle('d-none', !S.notes.length) }
+
+  /* ---- bar on the other pages */
+  let barKey = ''
+  function drawBar() {
+    const p = S.meta && S.plan, b = p && p.blocks[p.ptr], here = game.openPage && game.openPage.id === 'goalPlanner:Planner', on = !!b && showBar() && !here && S.goals.length > 0; bar.classList.toggle('d-none', !on); if (!on) { barKey = ''; return }
+    const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), key = `${p.id}|${p.ptr}|${p.seconds}|${S.auto}|${t('now')}`
+    if (key !== barKey) {
+      barKey = key; const l = G.look(b), [gm, gs] = goalLook(S.goals[0]), nx = p.blocks.slice(p.ptr + 1, p.ptr + 6), all_ = h('span', 'gp-dim'), st = h('span', 'gp-dim'), dot = h('span'), m = h('div', 'gp-bar-m'), lf = h('span', 'gp-bar-l'); bar._ = { all_, st, dot, m, lf }
+      bar.replaceChildren(h('div', 'gp-bar-g', img(gm, 'gp-i', gs), h('div', '', h('b', '', gs + (S.goals.length > 1 ? ` +${S.goals.length - 1}` : '')), all_)), h('div', 'gp-bar-c', icon(b, l), h('div', 'gp-bar-t', h('div', '', dot, h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), ' ', h('span', 'gp-dim', cond(b))), m, st), lf), nx.length > 0 && h('div', 'gp-bar-n', h('span', 'gp-dim', t('after')), nx.map((x) => { const q = G.look(x); return img(q.media, 'gp-i', `${label(x, q)} ${cond(x)}`) })), autoBtn())
+    }
+    const _ = bar._; _.dot.className = `gp-dot gp-${k}`; _.st.textContent = S.why ? autoText() : k === 'match' ? '' : s; _.m.replaceChildren(meter(G.shown(b, g).part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
+  }
+  const visible = () => !page.classList.contains('d-none')
+  const ui = { all() { goals(); status(); now(); next(); notes(); drawBar() }, status, bar: drawBar, tick() { if (visible()) tickNow(); drawBar() }, lack() { if (form && form.t === 'task') goals() } }
+  return ui
+}
