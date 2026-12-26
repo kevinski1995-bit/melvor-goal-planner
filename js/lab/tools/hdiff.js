@@ -1,0 +1,7 @@
+// hdiff.js <js/> <plan A> <plan B> [n]: hours by action and purpose, what B does more or less than A
+const fs = require('fs'), D = process.argv[2]
+const load = f => { const d = JSON.parse(fs.readFileSync(f)), T = JSON.parse(fs.readFileSync(D + 'tables.json')), { Search } = require(D + 'search.js'), { Conv } = require(D + 'convert.js'); const goal = T.goals[d.goal]; const C = new Conv(T), P = new Search(T, goal, 1); P.loot = d.loot ?? goal.loot ?? 1800; const p = P.plan(d.genes.map(x => C.from(x))); P.repair(p, Infinity, 0, 60)
+  const m = new Map(); let slots = 0; p.genes.forEach((x, k) => { const t = p.snap[k + 1][0] - p.snap[k][0]; if (!(t > 0)) return; const key = x.k === 'do' ? x.a + (P.earns(x.u) ? ' MONEY' : ' ' + x.u[0]) : x.k; const y = m.get(key) || [0, 0]; y[0] += t; y[1]++; m.set(key, y) }); return [p, m, P.funds(p.snap[p.genes.length][1]), p.snap[p.genes.length][1].bank] }
+const [a, A, fa, sa] = load(process.argv[3]), [b, B, fb, sb] = load(process.argv[4]); console.log((a.T / 3600).toFixed(3), '->', (b.T / 3600).toFixed(3), 'funds at the end', (fa / 1e6).toFixed(1), (fb / 1e6).toFixed(1), 'slots', sa, sb)
+const l = [...new Set([...A.keys(), ...B.keys()])].map(k => [((B.get(k) || [0])[0] - (A.get(k) || [0])[0]) / 3600, k, (A.get(k) || [0, 0]), (B.get(k) || [0, 0])]).sort((x, y) => Math.abs(y[0]) - Math.abs(x[0]))
+for (const [d, k, x, y] of l.slice(0, +(process.argv[5] || 30))) console.log((d > 0 ? '+' : '') + d.toFixed(2).padStart(6), k.padEnd(44), (x[0] / 3600).toFixed(2), '->', (y[0] / 3600).toFixed(2), x[1], y[1])

@@ -1,0 +1,3 @@
+#!/bin/bash
+# machines.sh [tag]: which machines have pushed when (refs of gpn, fetched by the loop) and how many parts of the shared job they have
+cd /home/user/gpn; for b in $(git for-each-ref --format='%(refname:short) %(committerdate:unix)' refs/remotes/origin | awk -v t=$(($(date +%s) - 14400)) '$2 > t {print $1}' | grep "project-thread\|cloud-w"); do s=$(git log -1 --name-only --format='' $b -- 'runs/status/*.json' 2>/dev/null | grep -E "runs/status/[0-9]+\.json" | head -1); echo "$(basename ${s:-none} .json) $(git log -1 --format=%cd --date=format:%H:%M $b) $(git ls-tree -r --name-only $b -- runs/status | grep "check-${1:-pol16}-" | sed 's/.*check-[a-z0-9]*-//' | cut -d- -f1 | sort | uniq -c | awk '{printf "%s:%s ", $2, $1}')"; done | sort -n
