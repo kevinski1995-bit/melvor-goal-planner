@@ -1,0 +1,6 @@
+// node unused.js <js> <plan result .json> <raw state .json> <goal>: shop items and glove packs of a worker plan that nothing uses up later
+const fs = require('fs'), src = fs.readFileSync('/tmp/m17/cln.js', 'utf8').split('\n'), i = src.findIndex(l => l.startsWith('P.sure = new WeakSet()'))
+const tail = `
+const H = 3600, N = p.genes.length, sum = {}; let n = 0; for (let k = 0; k < N; k++) { const x = p.genes[k]; if (x.k !== 'item' && x.k !== 'glove') continue; const i = x.i, a = p.snap[k][1], b = p.snap[k + 1][1], got = b.items[i] - a.items[i], c = P.funds(a) - P.funds(b); if (!(c > 0 || got > 0)) continue; n++; let used = 0; for (let m = k + 1; m < N; m++) { const d = p.snap[m][1].items[i] - p.snap[m + 1][1].items[i]; if (d > 0) used += d } const left = p.snap[N][1].items[i]; const z = sum[T.items[i]] ||= [0, 0, 0, 0, P.isgear(i)]; z[0]++; z[1] += c; z[2] = Math.max(z[2], used); z[3] = left }
+console.log(n + ' purchases of items'); for (const [k, z] of Object.entries(sum)) if (!(z[2] > 0) || z[3] > 0.2 * z[2]) console.log('  ', k, z[0] + 'x', 'GP', z[1].toFixed(0), 'used later', z[2].toFixed(0), 'left at the end', z[3].toFixed(0), z[4] ? 'gear' : '')`
+new Function('require', 'process', src.slice(1, i).join('\n') + tail)(require, process)
