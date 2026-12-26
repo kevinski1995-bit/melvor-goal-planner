@@ -537,3 +537,72 @@ Regeln für neuen Code: Objekten alle Felder sofort und immer in derselben Reihe
 Damit ist `quest` auch ein Zug von `strive` (Pläne über 20 h). Probe an 60 gespeicherten Einzelzielen über 60 h, je höchstens 12 s: 19 kürzer, zusammen 7'816 -> 7'779 h. Am meisten: Elder Crown 205.2 -> 191.0 h (Adamant Helmet (T)(G): der Kampf gegen den Elder Vampire braucht 80 % weniger Essen), Earth Imbued Wand 212.8 -> 209.1 h, Deadeye Amulet 394.8 -> 389.4 h, Glacia Godsword 339.0 -> 334.7 h. js/one.js macht eine einzelne Art von Zug an allen gespeicherten Plänen (`node js/one.js <teil/teile> <sekunden> quest`).
 
 Geprüft, ohne Fund: Ausrüstung, die nur in Truhen liegt oder hinter solchen Gegnern (chestgear.js). In "Alle Skills 99" spart die Elder Crown höchstens 45 h und kostet dort 68 h, Fighter Ring, Godswords und die Superior-Enhancements kosten ein Vielfaches ihrer Ersparnis.
+
+## Viele Ziele auf einmal (p48a bis p49, Vorlagen pmc58 und pmc59, 26.12.2026)
+
+Bis hierher waren zwei bis fünf Ziele der Normalfall. Mit 22 einzelnen Skill-Zielen lief der Arbeitsspeicher voll, mit 200 Items kam gar kein Plan zustande.
+
+**Viele Skills (pmc58, `covers`).** Der Plan für alle Skills zusammen braucht nur ein Drittel bis die Hälfte der Summe der Einzelpläne (alle auf 99: 1'472 gegen rund 4'100 h). Ab vier Skill-Zielen spielt der Worker darum den Plan "alle Skills" des nächsthöheren Levels auf Kredit (`loan`) und vergleicht ihn mit den besten Reihenfolgen der Einzelpläne. Der kürzere gewinnt, bei kurzen Listen treten beide im Rennen (`derby`) an. Ist der grosse Plan der Anfang, steht zuerst Überflüssiges an (`this.beyond`: excess, forgo, omit). 22-mal Skill 99: nach 97 s 1'468 h statt 2'637 h. 11 Skills auf 70: 196 h aus den Einzelplänen, 235 h aus dem grossen Plan, darum der Vergleich statt einer Faustregel.
+
+**Mehr als 40 Ziele (pmc59, `amass`).** Alle Einzelpläne hintereinander sind für 200 Items 26'000 Schritte und 24'900 h. `amass` spielt sie der Reihe nach auf Kredit, die längsten zuerst, und lässt weg, was schon getan ist (`meets`: ein Ziel, das nebenbei erreicht wurde, braucht seinen Plan nicht mehr). Heraus kommt eine Liste mit 4'600 Schritten und 6'061 h in 15 s.
+
+- Dinge ohne Preis (die Quelle ist am Anfang verschlossen) oder einzelne Stücke aus Kämpfen kennt der Preis nicht. `guiding` merkt sich, welcher Plan sie wie herstellt, `hinted` und `guided` setzen diesen Schritt ein, statt den ersten besten Gegner zu nehmen.
+- Tränke tieferer Stufen gibt es nur, solange die Mastery tief ist. Ziele dieser Art kommen zuerst, und fehlt am Schluss doch einer, wird er dort gebraut, wo das Rezept ihn noch gab (`bygone`). Läuft ein Geldschritt in einem Zug durch die ganze Stufe, wird er geteilt. Der Mastery-Pool darf dabei nicht helfen, sonst ist die Stufe schon vorbei (p49h bis p49j).
+- Truhen und Schriftrollen, die selbst Ziel sind, blieben bisher alle für immer zu, ihr Inhalt war nie zu bekommen. Jetzt bleibt nur die verlangte Anzahl zu (`boxed`, `unopened`, p49c). Der Mod muss dasselbe tun: Truhen über die Zielmenge hinaus öffnen.
+- Zwei Agility-Hindernisse für denselben Platz (oder zwei Pillars) können nie zusammen stehen. Als gemeinsame Ziele zählt dort "einmal gebaut" (`gained`, p49l).
+
+**Was dabei an der Reparatur falsch war** (gilt auch für wenige Ziele):
+
+- Ein bestelltes Resupply-Paket für einen Geldschritt verlor seine Kennzeichnung "bestellt", wurde als zu teuer gestrichen und sofort wieder bestellt, ohne Ende (p49d).
+- Ein Kampf um Essen, der gar nicht zu gewinnen ist, galt als einer, der seine Beute aufisst. Er bekam 20, 40, … bis 130'000 Beef Pies (p49e, `lost`).
+- Ein einziger nutzloser Schritt ohne Fortschritt brach die ganze Reparatur ab. In zusammengesetzten Listen gibt er jetzt zuerst seine Untergrenzen auf und fällt dann weg (`barren`, p49f).
+- Ein Ausrüstungs-Set, das Bankplätze sparen soll, wurde vor dem Schritt bestellt, der sein Geld verdient und selbst einen Platz braucht: immer wieder, 2'000 Schritte lang. Nach zwei Versuchen werden Plätze gekauft (p49k).
+
+**Reihenfolge der Versuche (p49g, p49m).** Bei mehr als 40 Zielen spielt `refit` die Liste zuerst auf Kredit und repariert sie mit den wirklichen Preisen dieses Durchlaufs (200 Items: 50 s, mit den Preisen vom Start über 160 s). Bei weniger Zielen ist die gewohnte erste Reparatur besser (40 Items: 1'590 bis 1'700 h statt 1'886 h), der Kredit kommt dort nur dran, wenn sie scheitert.
+
+**Echter Worker, eine Suche (Rechenzeit in Sekunden):**
+
+| Ziele | Liste | erster Plan | später |
+|---|---|---|---|
+| 200 Items | 4'609 Schritte | 68 s, 6'259 h | 249 s, 5'730 h (alle Einzelpläne hintereinander: 24'857 h, vorher kein Plan) |
+| 300 gemischte | 5'237 Schritte | 95 s, 9'308 h | 352 s, 8'498 h |
+| 814 (664 Items, 100 Masteries, 50 Upgrades) | 11'431 Schritte | 231 s, 15'014 h | |
+
+Ein Plan mit 11'000 Schritten braucht im Worker rund 2.6 GB Speicher (je Schritt ein Zustand von 20 kB). Darum bekommen Reparaturen so langer Listen auch mehr Zeit (`P.until`: 0.1 s je Schritt, beim Weiterrechnen eines laufenden Plans 20 ms je Schritt, mindestens 60 s).
+
+## Schneller spielen und reparieren bei sehr langen Plänen (p50a bis p50e, 26.12.2026)
+
+Ein ganzer Plan "Alle Skills + Masteries 99" (3'194 Schritte) braucht 239 statt 365 ms, mit bitgleichem Ergebnis (`playx`, `csame`).
+
+- **Leine (`leash`, p50a).** Eine Reparatur bricht ab, sobald sie mehr als 4 h (oder 0.1 % des Plans) hinter dem Plan liegt, den sie schlagen soll (`pl.ref`). Auf all99m_over fallen so 16 bis 31 % der Versuche früh weg, kein einziger guter. Für Züge, die sich erst spät bezahlt machen (`quest`, `vista`), ist sie aus (`leash = 0`).
+- **Zurückgehaltener Bestand in Stücken (p50c).** `st.hold` ist eine Liste von 22 Stücken zu 64 Zahlen, die nie beschrieben werden. Zustände teilen sich, was gleich geblieben ist. Lesen nur mit `heldof(st, i)`. Die Vorlage des Workers liest seit pmc60 genauso.
+- **Gleiche Zustände wiederverwenden (p50d, p50e).** `again` und `reordered` übernehmen den Zustand davor, wenn ein Schritt nur die Reihenfolge des Pools ändert, `gearFor` merkt sich die Ausrüstung auch für Mastery- und Pool-Schritte.
+
+## Slayer: Monster mit dem Essen auswählen (`menus`, p51a, p51b, p51d)
+
+`places` wählte die Monster einer Task-Stufe nur nach XP je Kampfzeit. Das Essen fehlte in der Rechnung. Beispiel Slayer 99, Normal-Tasks: 0.68 Einheiten Essen je Sekunde, mit den Monstern der Variante `#food=2` nur 0.23, bei gleicher XP.
+
+- Neue Varianten `#food=n`: n Zehntelsekunden Arbeit je 10 Hitpoints Essen. Der Mod braucht dafür nichts Neues, die Liste der behaltenen Monster steht wie bisher in `b.sets`.
+- Der Tausch allein macht den Plan selten kürzer. Was er spart, bezahlt bessere Gebete und schnellere Gegner anderswo. Darum arbeitet `menus` die besten Vorschläge erst nach (`zeal`, `forgo`) und urteilt dann.
+
+## Was ein Weg wirklich kostet (`route`, p51e bis p51g)
+
+Slayer 99 dauerte 410 h, obwohl zwei Teile (Slayer Helmet und Platebody Strong, je +15 % Slayer-XP) den Plan auf 329 h bringen. `quest` kannte beide, rechnete aber die 25 Hard-Tasks für das Upgrade-Kit voll als Kosten (10.4 h je Kit). Diese Tasks geben selbst fast so viel XP wie das übrige Training.
+
+- `route` rechnet jetzt auch für Dinge mit einem gewöhnlichen Preis den Weg über die Kämpfe und zieht ab, was deren XP später erspart. Was schon da ist (15 von 25 Tasks), zählt nicht mehr mit.
+- Teile, für die noch Level fehlen (z. B. Defence 60), zählen in `lacking` mit, das Training kommt als Kosten dazu (`fitted_`).
+- Tempo: Kämpfe in zeitlicher Reihenfolge, und was in einem früheren Kampf nichts brachte, wird später nicht mehr geprüft. Zuerst fünf Zeitpunkte, dann nur die Nachbarn der besten. Erster Versuch nach 9 statt 21 s.
+- Elite-Teile (je +30 %) lohnen sich für Slayer 99 nicht: 30 Elite-Tasks brauchen rund 55 h und sehr viel Essen (bestenfalls 332 h).
+
+**Lehre:** Kosten immer netto rechnen. Ein Kampf oder eine Sammelaktion, die nebenbei trainiert, was das Ziel verlangt, kostet nur, was sie langsamer ist.
+
+## Tablets und Tränke, die noch verschlossen sind (`vista`, p51c)
+
+Die Quellen für Geld und Training zeigen nur Varianten, deren Marks, Summoning- und Herblore-Level schon da sind. Red Party Hat (2'147 Mio. GP) verdiente darum 4 bis 8 Mio. GP/h, obwohl Thieving mit Leprechaun + Monkey 15 bis 35 Mio. bringt (Synergie: gewöhnliche Beute wird zum 15-fachen Preis verkauft, gegen den Spielcode geprüft). 484.7 → 347.8 h.
+
+`vista` zählt über alle langen Schritte ausser Kämpfen zusammen, was eine verschlossene Variante sparen würde, rechnet dagegen, was sie zu öffnen kostet, stellt alle Schritte gemeinsam um, repariert und arbeitet nach. Regeln dabei:
+
+- Ein Geldschritt, der auch trainiert, zählt das ersparte spätere Training mit (`eased`).
+- Bei Schritten mit Material bleibt die Aktion, das Material liegt schon da.
+- Höhere Stufen eines Tranks brauchen ihre Mastery.
+- Es lohnt sich selten (Red Party Hat, Monkey 99), kostet aber wenig Rechenzeit.

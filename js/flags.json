@@ -45,11 +45,12 @@
     "@lab/h100.txt"
    ],
    [
+    "LEAST=40",
     "--max-old-space-size=2400",
-    "js/polish.js",
+    "js/one.js",
     "$p/$n",
-    "40",
-    "@lab/rest.txt"
+    "45",
+    "quest,vista,menus"
    ],
    [
     "--max-old-space-size=3000",
@@ -57,6 +58,13 @@
     "$p/$n",
     "600",
     "@lab/heads2.txt"
+   ],
+   [
+    "--max-old-space-size=2400",
+    "js/polish.js",
+    "$p/$n",
+    "40",
+    "@lab/rest.txt"
    ]
   ]
  },
