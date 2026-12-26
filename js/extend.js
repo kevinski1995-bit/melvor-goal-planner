@@ -58,6 +58,8 @@ const library = T => {
   for (const [x, l] of L.many || []) { const i = T.items.indexOf(x); if (i >= 0) for (const q of l) put('many_' + nick(x) + '_' + q, { items: [[i, q]], lib: q, label: q + ' ' + nick(x).replace(/_/g, ' ') }) }
   for (const [x, l] of L.times || []) { const i = T.items.indexOf('cleared:' + x); if (i >= 0) for (const q of l) put('dung_' + nick(x) + '_' + q, { items: [[i, q]], lib: q, label: nick(x).replace(/_/g, ' ') + ' ' + q + ' times' }) }
   for (const [n, l] of L.tasks || []) { const items = [], xp = []; for (const [k, q] of l) if (k.startsWith('skill:')) xp.push([T.skills.indexOf(k.slice(6)), q]); else items.push([T.items.indexOf(k), q]); if ([...items, ...xp].every(z => z[0] >= 0)) put('task_' + n, { items, xp, label: 'Task ' + n }) }
+  /* skills that are trained together, all of them to the same level: [names of their own goals, level] */
+  for (const [l, L99] of L.groups || []) { const xp = l.map(k => (T.goals[k + 99] || { xp: [] }).xp[0]).filter(z => z).map(z => [z[0], T.xpt[L99 - 1]]); if (xp.length === l.length) put('grp_' + l.join('_') + '_' + L99, { xp, label: l.join(' + ') + ' ' + L99 }) }
   for (const x of L.own) { const b = T.boosts.findIndex(b => b.key === x); if (b >= 0) put('own_' + x.replace(/melvor[A-Z]\w*:/g, '').replace(/:/g, '_'), { own: [b] }) } return T
 }
 /* what two trees share is not stored twice */

@@ -831,3 +831,43 @@ Die Bibliothek hatte jeden Plan für sich gesucht. Mastery 99 von Earth Adept Wi
 - Kampf-Ziele (p52p, p52q; 180 Partien x 2): 20 s -1.22 %, Ende -0.40 %. Pool-Ziele (p52s; 171 x 2): 40 s -0.55 %, Ende -0.36 %. GP-Ziel + Mastery-Ziel (p52u; 39 x 2): Ende -0.47 %, erster Plan 6.9 -> 5.9 s. Mehrere Ziele (p52v bis p52x; 240 x 2): 20 s -1.59 %, Ende -0.18 %. Nie ein Fehler ("bad 0").
 - fits (629 Partien, nur das Anfangsrennen): einzelne Zielpläne weglassen -0.71 %, Paare -0.62 %, beides -1.08 %; bei 5 Zielen -3.5 %.
 - fr.q: Neben einem heilen laufenden Plan bringt eine frische Suche nicht mehr als eine zweite normale. Ab 1.1 x der alten Dauer 5 bis 7 % kürzer, darum `torn` ab 6 % + 5 min.
+
+### Mehrere Skills auf 80/90/99: der Massstab "innert 5 %" (gap99.js, 60 Fälle, dist_55n)
+
+- Zwei schnelle Suchen (100 s) gegen eine lange (900 s) am selben Spielstand, Abstand zum besten bekannten Plan (Mitte / Durchschnitt): 2 bis 3 Skills 1.6 / 1.8 %, 4 bis 6 Skills 3.6 / 3.6 %, 7 bis 9 Skills 6.4 / 6.7 %, 10 und mehr 9.8 / 11.0 %. Nach 40 s: 2.8, 5.4, 10.4, 13.9 %.
+- tune.js (1'812 Läufe, 110 Einstellungen von `strive` zufällig verstellt): Nur die Zeit für `derby` wirkt messbar. Bessere Anfänge bringen mehr als jede Einstellung.
+- Einzelne Läufe schwanken bei 10 und mehr Skills um 2 bis 4 %, auch mit gleichem Startwert (die Uhr zählt CPU-Zeit). Vergleiche darum nur mit q99.js/q99sum.py in der Cloud (42 Fälle mit 4 bis 15 Skills, zwei Startwerte), nie an einem Fall.
+
+### Alte Blöcke, die Suchzeit fressen (Vorlage pmc98, pmc99)
+
+- Nach dem Anfangsrennen plante der Worker jedes von 2 bis 8 Zielen nochmals einzeln (`tuned`), bei Plänen über 100 h bis zu 3 min lang. Seit das Rennen selbst mit den Einzelplänen beginnt, bringt das nichts mehr. Es bleibt nur für einzelne Ziele. Dasselbe bei Kill-Zielen, die einen Anfang aus der Sammlung haben. pm98 (121 Partien x 2): im Durchschnitt gleich lang, kein neuer Fehler.
+- LEHRE: Nach jeder neuen Abkürzung den Zeitplan des Workers ansehen (trace11.js mit GLOG=1). Eine Einstellung am Such-Objekt geht verloren, wenn das Objekt neu angelegt wird (`make(1)` für Pläne über 300 Schritte): `beyond` war so seit pmc58 nie gesetzt.
+
+### Reihenfolge der Arbeiten bei zusammengesetzten Plänen (p53d, Vorlage pmc100)
+
+- `P.merged` = aus mehreren Plänen der Sammlung zusammengesetzt, `P.beyond` = aus dem Plan für alle Skills ausgeschnitten. `grind` beginnt dann mit dem, was pro Sekunde am meisten bringt: Kampfstil, Überschuss, `cutback`, Rüstung, Essen, Gegner, Gebete, Verzierungen. Eine Arbeit, die weit mehr als der Durchschnitt bringt, geht gleich nochmals dran (`S.onward`, höchstens viermal).
+
+### Endlose Reparatur und fehlende Erklärung (p53b, p53c)
+
+- `eaten`: Vor einem Magie-Kampf, der alle Runen aufbraucht, legte die Reparatur immer wieder neue Runen bereit (70 Reparaturen statt 56). Blöcke mit "weiter ohne, was ausgegangen ist" und Runen in Kämpfen gelten jetzt als aufgebraucht.
+- `brewable`: Ein Trank, den es auch in einer Potion Box gibt, galt als erhältlich, auch wenn die Box selbst keine Quelle hat (Potion Box II kommt nur aus Township). "1'000 Elemental Potion I" endete darum ohne Plan und ohne Erklärung. Jetzt `never` mit `most` 404.
+
+### Kill-Ziele: falscher Anfang (Vorlage pmc103, pmc104)
+
+- Gegner, die es nur in einem Dungeon gibt, beginnen mit dem Plan der Sammlung für diesen Dungeon, das Ende wird durch die Kills ersetzt. Ersetzt wurde der letzte Schritt mit "cleared:", beim Stronghold of the Gods war das ein Schritt in Into the Mist. Jetzt der letzte Schritt in einem Dungeon, in dem der Gegner vorkommt, und was danach kommt, fällt weg. "1 x Mysterious Figure + 4 Ziele": kein Plan nach 275 s -> 554 h nach 13 s. "50 x Turkul Giant + Agility 99 + 1 x Earth Golem": 472 h nach 154 s -> 332 h nach 10 s.
+- Kills mit einem getragenen Teil (`Monster@Item`): Der Plan für das Teil ist jetzt auch ein Anfang, allein und vor dem Anfang für den Gegner. "10 x Rancora Spider mit Ancient 2H Sword": 6'076 -> 323 h.
+
+### Gruppen von Skills mit gemeinsamem Plan (Vorlage pmc105, taskq2.js, groups99.json)
+
+- Beispiel 10 Skills auf 99 (neue Spielfigur): Vier Einzelpläne für Attack, Strength, Defence und Slayer durch einen gemeinsamen ersetzt: erster Plan 1'137 h nach 19 s statt 1'231 h nach 24 s, nach 40 s 1'132 statt 1'225 h, nach 100 s 1'119 statt 1'130 h (zwei Startwerte).
+- `grouped(goals, state)` im Worker wählt aus `firsts.json` `groups` (Plan -> [Skills, XP, gesparte Sekunden gegen die Einzelpläne]) die Aufteilung, die am meisten spart (dynamisches Programm je zusammenhängende Gruppe). Ein Skill, der fast am Ziel ist, zählt weniger.
+
+### Lange zusammengesetzte Pläne: drei Arbeiten fehlten in `grind` (p54a), Plan für alle Skills nur bei klarem Vorsprung (Vorlage pmc108)
+
+- `strive` (Pläne bis 300 Schritte) kennt `leavings` (was am Ende übrig bleibt, ersetzt das Material eines anderen Rezepts), `outfitting` (Werkzeuge und Boni vor die längsten Schritte) und `press` (gezielte Änderungen an den längsten Schritten). `grind` (darüber) hatte sie nie, weil sie an den gespeicherten Plänen nichts fanden. An frisch zusammengesetzten Plänen finden sie viel: 10 Skills auf 99, derselbe Anfang von 1'136.5 h: `leavings` 11.1 h in 0.4 s, `outfitting` bis 21.6 h in 1.2 s, `press` 22.4 h in 5 s, `capes` 5 bis 6 h in 6 s. Beispiel: Für die letzten Level Firemaking verbrennt der Plan jetzt die Magic Logs, die beim Lumberjack ohnehin anfallen, statt 20 h lang Oak zu fällen.
+- `press(p, secs, few, least, known)` geht mit `known` die Schritte der Länge nach durch, jeden einmal. `outfitting(p, secs, most, least)` mit kleinerer Schwelle. Werkzeuge: onejob.js (eine Arbeit allein an einem fertigen Plan), cmpgrind.js (derselbe Anfang, zwei Kerne).
+- `lead` (der Plan für ALLE Skills, zurechtgeschnitten) nur noch, wenn er auf Kredit unter 0.9 liegt. 15 Skills auf 90: 0.995 auf Kredit, aber nach 100 s 854 bis 875 h statt 786 bis 804 h mit den Einzelplänen.
+
+### q99: Reihenfolge der Arbeiten bei vielen Skills (Zwischenstand, 14 Läufe je Build)
+
+- p53d + pmc100 gegen pmc99: -1.98 %, dazu pmc101 (`refit` 1 s, `arrange` 8 s): -2.21 % nach 100 s. Abstand zum besten bekannten Plan ab 10 Skills 9.8 -> 6.2 %.
