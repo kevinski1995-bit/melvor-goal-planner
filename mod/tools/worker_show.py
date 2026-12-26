@@ -19,4 +19,6 @@ r("b.late = r.worn.filter(i => !(s0.items[i] >= 0.999)).map(I)","b.late = r.worn
 # other food is no reason for a step of its own, nor is a short rest of the same item
 r("const c = x && x.cond, d = b.cond; if (!c","const c = x && x.cond, d = b.cond, rest = c && d && c.t === 'item' && d.t === 'item' && c.item === d.item && x.k === 'do' && x.kind !== 'combat' && x.skill === b.skill && !b.sells.length && !(b.inp && b.inp.length) && b.product === d.item && d.qty >= c.qty && b.dt < 60 && b.dt < 0.1 * x.dt, meals = x && b.kind === 'combat' && !b.dungeon && !b.tasks && !b.meal && !x.meal\n  if (rest) { Object.assign(x, { g1: b.g1, dt: x.dt + b.dt, n: x.n + b.n, xp: x.xp + b.xp, xp1: b.xp1, cond: d }); return true }\n  const look = z => meals ? plain({ ...z, food: undefined, ch: undefined }) : plain(z); if (!c")
 r("|| plain(x) !== plain(b)) return false","|| look(x) !== look(b)) return false")
+# once more over the finished list: what stood between two equal steps can be gone by then
+r("Math.max(b.cond.qty, out[n].each.find(z => z[0] === b.cond.item)[1]) })\n  return out\n","Math.max(b.cond.qty, out[n].each.find(z => z[0] === b.cond.item)[1]) })\n  return out.reduce((l, b) => (alike(l[l.length - 1], b) || l.push(b), l), [])\n")
 open(p,'w').write(s); print('ok')

@@ -297,7 +297,7 @@ function show(P, pl) {
   })
   /* the plan counts in mean values, so a gathering step can stop short of what a single action really takes (some of it is only kept by chance): it goes on until one action is possible */
   out.forEach((b, k) => { if (b.k !== 'do' || !b.cond || b.cond.t !== 'item') return; const n = out.findIndex((y, m) => m > k && (y.each && y.each.some(z => z[0] === b.cond.item) || y.cond && y.cond.t === 'item' && y.cond.item === b.cond.item || b.act && y.act === b.act)); if (n > 0 && out[n].each && out[n].each.some(z => z[0] === b.cond.item)) b.cond.qty = Math.max(b.cond.qty, out[n].each.find(z => z[0] === b.cond.item)[1]) })
-  return out
+  return out.reduce((l, b) => (alike(l[l.length - 1], b) || l.push(b), l), [])
 }
 
 /* Into the Mist is four actions of the planner (random monsters, boss 1, boss 2, Ahrenia) but one run in the game: one block with parts */
