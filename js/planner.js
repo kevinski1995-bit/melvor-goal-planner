@@ -209,7 +209,7 @@ class Planner extends Core {
       if (!prog && u[0] === 'goal' && dt >= 0) break      // what the goal still lacks does not come from here: other blocks are put behind this one
       if (!prog && u[0] !== 'sec' && u[0] !== 'empty' || !(dt >= 0)) { const e = new Short(k, 'no'); if (u[0] === 'have' || u[0] === 'gp') { e.at = st; e.sec = sec } throw e }
       dt = Math.max(dt, 1e-4); this.steps++
-      if (this.watch) this.watch(st, r, dt)
+      if (this.watch) this.watch(st, r, dt, ci)
       // apply
       st.xp[a.skill] += r.xp * dt; for (const z of r.xp2) st.xp[z[0]] += z[1] * dt
       const X99 = this.xpt[98], full = x => x > X99 - 1e-3 ? X99 : x; if (r.per) { for (const z of r.per) st.mxp[z[0]] = full(st.mxp[z[0]] + z[1] * dt) } else if (a.m >= 0) st.mxp[a.m] = full(st.mxp[a.m] + r.mxp * dt)

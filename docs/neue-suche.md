@@ -871,3 +871,7 @@ Die Bibliothek hatte jeden Plan für sich gesucht. Mastery 99 von Earth Adept Wi
 ### q99: Reihenfolge der Arbeiten bei vielen Skills (Zwischenstand, 14 Läufe je Build)
 
 - p53d + pmc100 gegen pmc99: -1.98 %, dazu pmc101 (`refit` 1 s, `arrange` 8 s): -2.21 % nach 100 s. Abstand zum besten bekannten Plan ab 10 Skills 9.8 -> 6.2 %.
+
+## Version 0.5.18: Steps nennen nur noch, was wirklich da ist (26.12., pmc109)
+
+Fund von kko: "Es möchte mit Leprechaun ausgerüstet Thieving Man ausführen, habe es aber noch gar nicht freigeschaltet." Ursache: Ein Block mit dem Merkmal `e` ("easy") läuft auch ohne das weiter, was fehlt oder ausgeht. Der Kern rechnet ihn dann von Anfang an ohne Tablet, die Meldung des Workers (`show`) nannte aber weiter Tablet, Trank, Rolle und Gebete der ursprünglichen Variante. In 135 gespeicherten Testplänen betraf das 520 von 2'627 Steps mit solchen Dingen. Jetzt nimmt `show` die Variante, mit der der Kern den Block wirklich beginnt (`P.watch` bekommt sie als viertes Argument), und nennt in solchen Blöcken nur, wovon am Anfang mindestens ein ganzes Stück da ist. Pläne und Dauer bleiben gleich. Familiars haben im Spiel keine Level-Voraussetzung zum Ausrüsten (`equipRequirements` leer), Tablets aus dem Bestand dürfen also immer benutzt werden.
