@@ -1079,7 +1079,7 @@ class Planner extends Core {
   really(st, t, x, i, amt) {
     const a = this.act(x.a), u = x.u; if (a.kind === 'combat' || a.kind === 'course' || x.f >= 0 || !/^(xp|mxp|have|pool)$/.test(u[0]) || u[0] === 'have' && u[1] === i) return amt; const R = this.rec(st, a, x.c || 0, NOGEAR), J = new Set([...R.neg.map(n => R.it[n]), ...this.supplies(a, x.c || 0)]); if (!J.has(i)) return amt
     const s = this.copy(st), BIGQ = 1e11; for (const j of J) { s.items[j] += BIGQ } s.gp += BIGQ; const pre = this.pre_; this.pre_ = null; try { this.play(s, t, { ...x }, 0, Infinity, null) } catch (e) { if (!(e instanceof Short)) throw e; return amt } finally { this.pre_ = pre }
-    const used = BIGQ + st.items[i] - s.items[i]; let need = 1.01 * (used - Math.max(0, st.items[i])); if (!(used > 0)) return amt
+    const used = BIGQ + st.items[i] - s.items[i]; let need = 1.01 * (used - Math.max(0, st.items[i])); if (!(used > 0) || need <= 0 && st.free[i] > 0 && this.sell[i] > 0) return amt      // (there would be enough of it: the block has sold it for what else it buys)
     if (u[0] === 'xp') { let b = null; for (const z of this.src_.item.get(i) || []) if ((!b || z[1] < b[1]) && z[2].every(q => this.has(st, q))) b = z; if (b && b[0].skill === u[1] && b[0].kind !== 'combat') { const r = this.rec(st, b[0], 0, NOGEAR), q = this.item(r, i), f = this.xpr(b[0], r, u[1]), e = (s.xp[u[1]] - st.xp[u[1]]) / used; if (q > 0 && f > 0 && e > 0) need *= e / (e + f / q) } }
     return Math.min(amt, Math.max(0.05 * amt, need))
   }
