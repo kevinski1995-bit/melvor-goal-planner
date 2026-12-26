@@ -1,0 +1,5 @@
+#!/bin/bash
+# relcommit3.sh <branch> <parent> <message> <folder with changed plans> <files of gpd ..>: a further commit on a release branch (tree of the parent + these files + these plans in runs/plans)
+B=$1; H=$2; M=$3; PL=$4; shift 4; W=/tmp/m17/relw3; rm -rf $W; mkdir -p $W/runs/plans; cp $PL/*.json $W/runs/plans/; for f in "$@"; do mkdir -p $W/$(dirname $f); cp /home/user/gpd/$f $W/$f; done
+cd /home/user/gpn; export GIT_INDEX_FILE=/tmp/m17/rel3.idx; rm -f $GIT_INDEX_FILE; git read-tree $H; git --work-tree=$W add -f --ignore-removal -- $W 2>&1 | tail -2; T=$(git write-tree); C=$(printf '%s\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VAEDqkXBhEKicKKkTxtDhG\n' "$M" | git commit-tree $T -p $H)
+echo "base $H commit $C"; git diff --stat $H $C | tail -1; git diff --name-only $H $C | grep -v "^runs/plans" | tr '\n' ' '; echo; [ -n "$DRY" ] || { git push -q origin $C:refs/heads/$B 2>&1 | tail -2; git ls-remote origin refs/heads/$B; }; date -u
