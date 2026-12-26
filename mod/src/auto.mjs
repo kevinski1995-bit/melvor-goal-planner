@@ -164,6 +164,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const piles = (x) => stacks(x).filter((id) => { const i = G.item(id), n = i ? stay(i) : 0; return n > 0 ? more(i) > 0 || worn(i) : !x.easy || there(i) })      // an easy block uses them only as long as there are some
   /* the familiars and consumables of a block are there. Without them it is not begun: they are made first, in a new plan if need be */
   const stocked = (b) => !!b.easy || stacks(b).every((id) => there(G.item(id)))
+  const can1 = (id) => { const i = G.item(id); return there(i) && game.checkRequirements(i.equipRequirements || []) }      // gear for later in a step (`late`): there by now, and the level is reached
   function equip(ids, max, passive) {
     const p = pl(), set = p.selectedEquipmentSet, l = ids.filter((id) => id !== passive).map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length || a.validSlots.length - b.validSlots.length); let ok = true; const used = new Set([PASSIVE])
     const slot = passive && game.equipmentSlots.getObjectByID(PASSIVE), own = passive && G.item(passive)      // the piece for the passive slot first: it can come from the slot of another piece
@@ -233,7 +234,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function phase(b) { const c = game.combat, a = c.selectedArea; if (!b.parts) return b; const n = a && a.monsters ? c.areaProgress - (a.monsters.length - 3) : -1; return b.parts.find((y) => y.phase === (n < 0 ? 'mob' : n === 0 ? '1' : n === 1 ? '2' : 'end')) }
   /* x: block or phase of a dungeon */
   function dress(x) {
-    dismiss(stacks(x)); const z = x.outs && x.outs.length ? suit(x) || x.outs[0] : null, here = (id) => !(x.late || []).includes(id) || there(G.item(id)), ok = equip((z ? z[1] : (x.gear || []).filter(here)).concat(piles(x)), true, z ? z[2] : x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
+    dismiss(stacks(x)); const z = x.outs && x.outs.length ? suit(x) || x.outs[0] : null, here = (id) => !(x.late || []).includes(id) || can1(id), ok = equip((z ? z[1] : (x.gear || []).filter(here)).concat(piles(x)), true, z ? z[2] : x.passive); stance(x); prayers(x.prayers); potion(x.pot, game.combat); if (!x.dungeon || free1(x)) food(x); return ok
   }
 
   /* the planner counts in fractions, so a purchase can be a few GP short although the plan is right. Returns the GP that are needed, 0 if money is not the problem */
@@ -277,7 +278,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const free = () => { const a = game.activeAction; return !a || !a.isActive || a.stop() !== false }
   function start(b) {
     if (b.kind === 'combat') return fight(b); const s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill), a = b.act && G.action(b.skill, b.act, b.kind); if (!free()) return false
-    collect(); dismiss(stacks(b)); equip((b.gear || []).filter((id) => !(b.late || []).includes(id) || there(G.item(id))).concat(piles(b)), true, b.passive); if (!stocked(b) && fails < 6) { cause = { why: 'y_gear', i: stacks(b).find((i) => !there(G.item(i))) }; return false } potion(b.pot, s); supply(b, 0)
+    collect(); dismiss(stacks(b)); equip((b.gear || []).filter((id) => !(b.late || []).includes(id) || can1(id)).concat(piles(b)), true, b.passive); if (!stocked(b) && fails < 6) { cause = { why: 'y_gear', i: stacks(b).find((i) => !there(G.item(i))) }; return false } potion(b.pot, s); supply(b, 0)
     if (b.kind === 'course') { s.startAgilityOnClick(); return true } if (!a) return false; if (a.level > s.level) return false
     switch (b.skill) {
       case 'melvorD:Woodcutting': for (const t of [...s.activeTrees]) s.selectTree(t); for (const t of G.trees(b)) s.selectTree(t); break

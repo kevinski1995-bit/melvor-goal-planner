@@ -225,11 +225,13 @@ const from = l => { const o = []; for (const x of l) try { o.push(C.from(x)) } c
 const OPEN = new Set(['g0', 'g1', 't', 'dt', 'sells', 'n', 'xp', 'xp1', 'needs', 'mats', 'price', 'cond', 'luck', 'spend', 'pool', 'late', 'anew']), plain = b => JSON.stringify(b, (k, v) => OPEN.has(k) ? undefined : v)      // what may differ
 /* is step b only the rest of step x, the one before it? Then x goes on until the end of b, and b is dropped. Not where x asks for a number of items or marks that b does not ask for too, and not where b sells something first */
 function alike(x, b) {
-  const c = x && x.cond, d = b.cond; if (!c || x.k !== 'do' || x.act !== b.act || !d || b.sells.length && !(x.money && b.money && c.t === 'gp' && d.t === 'gp' && d.qty >= c.qty) || plain(x) !== plain(b)) return false
+  const c = x && x.cond, d = b.cond, rest = c && d && c.t === 'item' && d.t === 'item' && c.item === d.item && x.k === 'do' && x.kind !== 'combat' && x.skill === b.skill && !b.sells.length && !(b.inp && b.inp.length) && b.product === d.item && d.qty >= c.qty && b.dt < 60 && b.dt < 0.1 * x.dt, meals = x && b.kind === 'combat' && !b.dungeon && !b.tasks && !b.meal && !x.meal
+  if (rest) { Object.assign(x, { g1: b.g1, dt: x.dt + b.dt, n: x.n + b.n, xp: x.xp + b.xp, xp1: b.xp1, cond: d }); return true }
+  const look = z => meals ? plain({ ...z, food: undefined, ch: undefined }) : plain(z); if (!c || x.k !== 'do' || x.act !== b.act || !d || b.sells.length && !(x.money && b.money && c.t === 'gp' && d.t === 'gp' && d.qty >= c.qty) || look(x) !== look(b)) return false
   const luck = z => z.t === 'item' || z.t === 'marks', same = c.t === d.t && c.item === d.item && c.mark === d.mark && c.skill === d.skill && c.action === d.action
   if (c.t === 'pool' || d.t === 'pool' || c.t === 'fill' || luck(c) && !(same && d.qty >= c.qty) || (c.t === 'gp') !== (d.t === 'gp') || luck(d) && !luck(c) && c.t !== 'time' && b.dt < 0.1 * x.dt) return false      // (a level before a number of items: with good luck the items are there too early)
   const sum = (l, m) => { const o = new Map(l); for (const [i, q] of m) o.set(i, (o.get(i) || 0) + q); return [...o] }
-  Object.assign(x, { g1: b.g1, dt: x.dt + b.dt, n: x.n + b.n, xp: x.xp + b.xp, xp1: b.xp1, needs: sum(x.needs, b.needs), mats: sum(x.mats, b.mats), price: Math.max(x.price, b.price), cond: d, sells: sum(x.sells, b.sells) }); if (b.pool) x.pool = true
+  Object.assign(x, { g1: b.g1, dt: x.dt + b.dt, n: x.n + b.n, xp: x.xp + b.xp, xp1: b.xp1, needs: sum(x.needs, b.needs), mats: sum(x.mats, b.mats), price: Math.max(x.price, b.price), cond: d, sells: sum(x.sells, b.sells) }); if (meals) { x.food = [...new Set([...x.food, ...b.food])]; x.ch = Math.max(x.ch || 0, b.ch || 0) || undefined } if (b.pool) x.pool = true
   for (const k of ['luck', 'late', 'anew']) if (b[k] && b[k].length) x[k] = [...new Set([...(x[k] || []), ...b[k]])]; if (b.spend && b.spend.length) x.spend = [...new Map([...(x.spend || []), ...b.spend])]; return true
 }
 function show(P, pl) {
@@ -245,6 +247,7 @@ function show(P, pl) {
         const sh = P.shop.get(g.i), lie = g.k === 'glove' ? [] : sh[3].filter(z => z[0] === 2 && /^melvor/.test(I(z[1]))).map(z => [I(z[1]), z[2]]); if (lie.length) b.needs = lie; Object.assign(b, { k: 'buy', item: I(g.i), qty: q, until: s1.items[g.i], charges: g.k === 'glove', sale: !!g.s, gp: g.k === 'glove' ? P.glovePrice(s0, g.i) : sh[1] * Math.ceil(q / sh[2] - 1e-9), cost: g.k === 'glove' ? [] : sh[4].map(([j, x]) => [I(j), x * Math.ceil(q / sh[2] - 1e-9)]) })
       } out.push(b); return
     }
+    const wearable = i => s0.items[i] >= 0.999 && !T.eq.some(e => e.i === i && e.reqs.some(([z, q]) => P.level(s0.xp[z] + 1e-3) < q))
     const steps = [], u = g.u, st = P.copy(s0), used = new Map(), a0 = P.act(g.a), combat = a0.kind === 'combat', course = a0.kind === 'course', there = i => !g.e || s0.items[i] >= 0.999; let n = 0, r = null, long = -1, ci = -1      // ci: the variant the block starts with
     P.watch = (s, x, dt, c) => { if (ci < 0) ci = c; if (!course) n += x.aps * dt; for (const z of x.neg) if (x.iq[z] < 0) used.set(x.it[z], (used.get(x.it[z]) || 0) - x.iq[z] * dt); if (dt > long) { long = dt; r = x } }      // r: what holds for the longest time
     st.cm = s0.cm; st.ok = s0.ok; P.did = 0; P.pre_ = s0      // (exactly as the planner itself plays it: simulate)
@@ -266,7 +269,7 @@ function show(P, pl) {
     if (combat) {
       if (g.e) b.easy = true; const v = P.vars[ci], names = l => l.map(p => T.prayers[p].id), sp = T.styles[a0.style].at === 'magic' ? v.spl >= 0 ? P.spellOf(s0, v.spl) : P.spell(s0, P.levels(s0)[P.cs.indexOf(P.MAG)]) : null, way = z => (T.styles[z].ns || 'melvorD:') + z, eats = P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I)
       Object.assign(b, { mon: a0.dung === undefined && !r.sets ? a0.mon : null, dungeon: a0.event ? a0.mon.slice(8) : a0.dung === undefined ? null : T.dung[a0.dung].id, style: way(a0.style), gear: r.worn.map(I), prayers: names(v.pr), pot: v.pot >= 0 && there(T.cpots[v.pot].i) ? I(T.cpots[v.pot].i) : null, tabs: v.fam.map(f => T.cfam[f].i).filter(there).map(I), cons: v.con >= 0 && there(T.ccons[v.con].i) ? [I(T.ccons[v.con].i)] : [], passive: r.pas >= 0 ? I(r.pas) : null, task: v.task || r.task ? T.slay[P.tierOf(T.mon[a0.mon] || {})]?.id || null : null, food: eats })
-      if (!b.dungeon && !b.sets) b.late = r.worn.filter(i => !(s0.items[i] >= 0.999)).map(I)      // loot of this very fight that is worn from then on
+      if (!b.dungeon && !b.sets) b.late = r.worn.filter(i => !wearable(i)).map(I)      // loot of this very fight that is worn from then on
       if (r.stats && r.stats.flee) b.flee = r.stats.flee      // the fight starts anew once so many percent of the hitpoints are gone
       if (r.outs) b.outs = r.outs.map(([m, l, p]) => [m.replace(/^mist:|^sh:\w+:/, ''), l.map(I), p >= 0 ? I(p) : null])      // gear for every monster of a dungeon
       if (a0.tasks !== undefined) {      // tasks of a tier: each monster with its own gear, long = the task is made longer
@@ -279,7 +282,7 @@ function show(P, pl) {
       })
       b.ch = r.stats && r.stats.ch      // the most that a piece of food heals in this fight, in the unit of the tables
       if (sp) { b.spell = sp.id.replace('~', ''); b.combo = sp.id.endsWith('~') } b.aurora = v.aur >= 0 ? T.auras[v.aur].id : null; b.curse = v.cur >= 0 ? T.curses[v.cur].id : null
-    } else if (!course) { const c = a.combos[ci] || a.combos[g.c], l = steps[steps.length - 1][2]; b.gear = [...new Set(l.map(z => z[0]).concat(c.use).map(I))]; b.late = l.map(z => z[0]).filter(i => !(s0.items[i] >= 0.999)).map(I); b.cons = c.cons.map(z => z[0]).filter(there).map(I)
+    } else if (!course) { const c = a.combos[ci] || a.combos[g.c], l = steps[steps.length - 1][2]; b.gear = [...new Set(l.map(z => z[0]).concat(c.use).map(I))]; b.late = l.map(z => z[0]).filter(i => !wearable(i)).map(I); b.cons = c.cons.map(z => z[0]).filter(there).map(I)
       if (s0.items[T.mist] >= 1) { const seen = new Set(); for (const [i, s] of l) { if (seen.has(s) && T.pas.includes(i)) b.passive = I(i); seen.add(s) } }      // the second piece of a slot belongs in the passive slot
       b.bf = c.bf || 0; b.pot = c.pot && there(c.pot[0]) ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => f[0]).filter(there).map(I); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null
       if (a.turns) b.turns = a.turns.map(x => x.id); if (g.e) b.easy = true; if (a.kind === 'altmagic') b.combo = a.key.endsWith('~'); if (a.kind === 'cooking') { b.plain = u[0] === 'have' && u[1] === a.out[0][0]; if (g.sd) b.side = g.sd.map(x => T.acts[x].id) }
