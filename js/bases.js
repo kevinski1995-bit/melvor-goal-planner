@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), H = 3600, D = process.env.PLANS || path.join(__dirname, '../runs/plans'), read = f => { try { return JSON.parse(fs.readFileSync(f)) } catch { return null } }, LEAST = 0.93
 /* seconds that goal G still takes from the state st, by the prices of that moment; more than `top` does not matter */
 const rest = (P, st, G, top = Infinity) => {
-  const T = P.T, need = P.mneed(); let r = Math.max(0, (G.gp || 0) - st.gp) * P.cg; for (const [s, x] of G.xp) if (r < top && st.xp[s] < x) r += P.train_t(st, s, x)
+  const T = P.T, need = P.mneed(); let r = Math.max(0, (G.gp || 0) - (P.funds ? P.funds(st) : st.gp)) * P.cg; for (const [s, x] of G.xp) if (r < top && st.xp[s] < x) r += P.train_t(st, s, x)
   for (const [m, x] of G.mxp) if (r < top && st.mxp[m] < x) { const s = T.mskill[m], z = P.owntime(st, m, x) + (st.xp[s] < need[m] ? P.train_t(st, s, need[m]) : 0), f = z > 60 ? P.filler(st, m, x) : null; r += Math.min(z, f ? f[0] : z) }
   for (const o of G.own || []) if (r < top && !st.own[o]) r += P.price(o, st) + P.ulock(st, T.boosts[o].reqs); for (const [i, q] of G.items) if (r < top && st.items[i] < q) r += P.now(st, i, q - st.items[i]); return r
 }
@@ -22,7 +22,7 @@ const trusts = (P, T, has, keep = new Map()) => { const r = new Map(); if (!keep
 const offers = (P, T, h, p, has, trust, ends = false) => {
   const G0 = T.goals[h], at = new Set([p.genes.length]), out = new Map(); if (!ends && p.T > 50 * H) for (const f of G0.lib ? [0.3, 0.6, 0.85] : [0.1, 0.2, 0.3, 0.45, 0.6, 0.75, 0.9]) at.add(Math.max(1, p.snap.findIndex(z => z[0] >= f * p.T)))
   for (const k of [...at].sort((a, b) => a - b)) {
-    const [t, st] = p.snap[k]; P.estimate(st)
+    const [t, st] = p.snap[k]; P.estimate(st); { let c = P.cg; for (const z of P.earners(st)) c = Math.min(c, z[1]); P.cg = c }      // (the estimate leaves out what a thief wears: at Thieving 99 money is up to five times cheaper)
     for (const [g, s] of has) { const G = T.goals[g], top = LEAST * s - t; if (g === h || !(top > 0) || (G0.pools || 1) > (G.pools || 1) || G.buy.length || G.lost?.length) continue; const f = trust.get(g), r = f * rest(P, st, G, top / f), o = out.get(g); if (r < top && !(o && o[0] <= t + r)) out.set(g, [t + r, k === p.genes.length ? 9999 : k]) }
   } return out
 }
