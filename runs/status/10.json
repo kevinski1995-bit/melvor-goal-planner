@@ -1,19 +1,10 @@
 {
- "time": "2026-12-24T12:17",
- "stage": "plans",
+ "time": "2026-12-26T11:05",
+ "stage": "check",
  "cores": 4,
- "jobs": 2,
- "load": 4.3,
- "free": 4.4,
- "lp": true,
- "trade": [
-  "10:44:16 all90      919.79 -> 919.79 h, 178 s | 264.02 to 548.08 h: 919.79 -> 919.79 h, free 242.69, program 243.98, 0 of 0 exchanges",
-  "11:56:47 all99      1618.75 -> 1618.75 h, 244 s | 616.51 to 1021.43 h: 1618.75 -> 1618.75 h, free 346.89, program 334.61, 0 of 7 exchanges",
-  "12:00:39 item_Stinging_Essence 1165.18 -> 1165.07 h, 231 s | 0.00 to 299.69 h: 1165.07 -> 1165.07 h, free 175.99, program 172.97, 0 of 7 exchanges",
-  "12:06:11 all99      1618.75 -> 1618.75 h, 112 s | 176.90 to 664.46 h: 1618.75 -> 1618.75 h, free 451.05, program 450.79, 0 of 0 exchanges",
-  "12:07:50 item_Stinging_Essence 1165.07 -> 1165.07 h, 98 s | 256.77 to 415.16 h: 1165.07 -> 1165.07 h, free 175.99, program 175.67, 0 of 0 exchanges",
-  "12:13:14 all90      919.78 -> 919.78 h, 323 s | 66.42 to 436.22 h: 919.78 -> 919.78 h, free 310.29, program 303.54, 0 of 7 exchanges"
- ],
+ "jobs": 4,
+ "load": 7.6,
+ "free": 12.3,
  "plans": [
   "12:11:41 hp60       27.644 -> 27.629 h 80 blocks 115",
   "12:12:44 hp70       54.812 -> 54.694 h 137 blocks 145 near 58.6",
