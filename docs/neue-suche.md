@@ -724,3 +724,27 @@ Blöcke mit `e` ("nur solange der Vorrat reicht") kämpfen am Ende ohne Gebete, 
 
 `dear` entschied "ohne Gebete weiter", sobald das Holen der Punkte mehr als die halbe Kampfzeit kostet, und `spare` rechnete im Modus "close" nur die längere Kampfzeit. Ohne Schutz-Gebete kann ein Kampf aber 7-mal so viel Essen brauchen (Partie g1319: erste Reparatur 343.6 statt 252.1 h). `fodder(st, q, ch)` = Sekunden, um Essen für q HP zu holen (die drei billigsten, zum Preis von jetzt). `loss(c)` = längere Kampfzeit + Essen der Variante ohne; ist das teurer als das Holen, geht der Kampf nicht ohne weiter. Von 39 gespeicherten Fällen ändert sich nur dieser eine.
 
+
+### Essen, das länger gesammelt wird als gekämpft (p52q)
+
+Partie g1260 ("alle Skills 50 + Prayer 90 + Hitpoints 80"): Für einen Block "tasks:Elite:Slash" von 17.9 h holte die Reparatur 20'620 Trout (39.9 h). `hungry` gibt dem Mangel jetzt `diet` mit (Sekunden, die der Kampf noch dauert). Dauert das Essen über 1 h und mehr als 60 % davon, sucht `famine(pl, k, st, z, i, n)` einen anderen Kampf für dieselbe Erfahrung (die sechs billigsten Quellen, Kampf + Essen + Gebetspunkte zusammen, muss 20 % günstiger sein, höchstens dreimal je Ziel). Erster Plan 252 -> 223 h (Startwert 1261), am Ende 203.5 h. Bei Blöcken, die einen Gegenstand holen, gibt es keinen Ersatz-Kampf; dort hilft nur eine frische Suche (siehe unten).
+
+### Kauf, dem wenige GP fehlen (p52r)
+
+`parcel` schob einen Materialkauf, für den Geld fehlt, hinter alle Blöcke bis zum ersten, der das Material braucht. Zwei Fehler: (1) Stand ein Geldschritt dazwischen, hatte er sein Ziel ("so viel GP besitzen") jetzt ohne den Kauf fast erreicht und verdiente das Geld nie. Neu steigt sein Ziel um den Preis des Kaufs. (2) Sammelte ein Block dazwischen genau dieses Material, musste er plötzlich alles selbst holen. Dann bleibt der Kauf stehen. Fehlen höchstens 40 %, wird gekauft, was das Geld hergibt; der Rest meldet sich, wo er gebraucht wird. Anlass: g700, es fehlten 1'509 von 245'000 GP, Plan 23.4 statt 18.5 h, jetzt 18.7 h.
+
+### Laufender Plan, der zerfällt, wird auch gründlich neu gesucht (Vorlage pmc87)
+
+`torn` (der Rest ist nach dem Ausbessern über 30 % länger) bekam eine frische Suche nur auf dem schnellen Weg (`brisk`). Bei Listen über 300 Schritte oder einem Dungeon blieb es beim ausgebesserten Plan. Jetzt läuft dort auch `refit`. g1382 (Into the Mist, Essensvorrat weg): 510 -> 287 h nach 37 s, g1400: 395 -> 316 h nach 51 s.
+
+### Schnelle gegen lange Suche, 0.5.17 (gap2, 134 Partien)
+
+Eine Suche von 40 s gegen den besten bekannten Plan: Mitte 1.31 % (gap1: 1.89), Mittel 3.5 % (13.1), 90 % unter 10.0 % (15.8). Die bessere von zwei: Mitte 0.73 % (1.18), Mittel 2.5 % (6.8), 90 % unter 5.8 % (11.0).
+
+### Prüfaufbau: Ware mit Zielmenge nie verkaufen (roam_g, roam_h)
+
+`cut` verkaufte bei fast voller Bank liegende Ware, auch wenn sie das Ziel selbst war (g1797: 10 Dragonite_Ore). Der Mod tut das nie (`loot()` in auto.mjs nimmt Zielgegenstände aus). Behoben.
+
+### Mastery-Pool füllen: anderer Weg für die Hauptsache (p52s)
+
+`detour` in `strive` nimmt die längste Sache des Plans (`mainly`) und baut sie auf einem anderen Weg neu (`roads`, `graft`). Das galt für Gegenstände, GP und Erfahrung, nicht für Pool-Ziele. Ein einzelner Tausch der Aktion half dort nie: Der neue Weg braucht anderes Material, und das alte (52 h Kupfer und Zinn) blieb im Plan stehen, also war der Plan erst einmal länger. Jetzt gilt es auch für `fill` (Schlüssel -1000 - Skill), die heutige Aktion ist als Weg ausgeschlossen, und `excess` nimmt das alte Material sofort heraus. g7 (Smithing-Pool 54.6 Mio, vom schlechteren Plan aus, 60 s strive): 255.8 h ohne, 231.9 h mit (Silver statt Bronze Bars). Werkzeuge: pairby.js (Stunden je Tätigkeit im besseren und schlechteren Plan), pairstrive.js, ev/fillprice.js.

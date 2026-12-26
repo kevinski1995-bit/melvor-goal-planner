@@ -1,0 +1,3 @@
+// tkshow.js <take .json> <text> [around]: blocks of a plan that match, with neighbours
+const [, , f, txt, A = 2] = process.argv, d = JSON.parse(require('fs').readFileSync(f)), b = d.blocks, S = new Set(); b.forEach((x, k) => { if (x.act.includes(txt)) for (let j = k - +A; j <= k + +A; j++) S.add(j) })
+let last = -1; for (const k of [...S].sort((x, y) => x - y)) { const x = b[k]; if (!x) continue; if (k !== last + 1) console.log('..'); last = k; console.log(String(k).padStart(4), (x.t / 3600).toFixed(2).padStart(8) + 'h', (x.dt / 3600).toFixed(2).padStart(7) + 'h', JSON.stringify(x.full).replace(/melvor[A-Z]\w*:/g, '').slice(0, 230)) }
