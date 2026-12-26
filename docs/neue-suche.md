@@ -625,3 +625,23 @@ Teile, die ein höheres Level brauchen, wurden mit der heutigen Kleidung beim he
 ## Reihenfolge der Suchzüge für Kämpfe (`fray`, p51h)
 
 Sieben Züge kommen in `fray` reihum dran. Ein Zug, der gerade mindestens 0.2 % gewonnen hat und noch nicht fertig ist, darf jetzt weitermachen, bevor der nächste an der Reihe ist. Drei Nahkampf-Skills auf 90 (nachgebaute Partie, 100 s): im Schnitt 199.0 statt 206.4 h.
+
+## Dauertest mit zufälligen Partien (`roam.js`, `gap.js`, `quick.js`, 26.12.2026)
+
+Ein Plan ist im Spiel nie lange derselbe: Nach jedem Schritt wird der Rest neu geplant. `roam.js` spielt das in Tausenden Fällen nach: zufälliger Spielstand (neuer Charakter, nachgebaute Partie oder eine Stelle in einem gespeicherten Plan), ein bis fünf zufällige Ziele, erster Plan im echten Worker, danach weiterspielen (bis zum Ende eines Schritts oder mitten hinein, mit und ohne Zufall, mit Eingriffen des Spielers) und neu planen. Gemeldet werden fehlende Pläne, Abstürze, Pläne, die nicht laufen, und Pläne, die länger werden. `gap.js` vergleicht die schnelle Suche (40 s) mit einer langen (400 s), `quick.js` zwei Fassungen miteinander. Alle drei rechnen mit einer Uhr, die die Rechenzeit misst, und laufen über `js/lab/far.js` auf allen Umgebungen (Branch `lab`).
+
+Der Test muss das Spiel genau nachahmen, sonst findet er Fehler, die es nicht gibt: Verkauftes bringt GP, ein halb gespielter Schritt behält, wofür seine Ausrüstung gewählt wurde, Ziele, die man im Mod nicht wählen kann, gehören nicht hinein.
+
+### Was er gefunden hat
+
+- **Zweites Paar Handschuhe (p52a):** Fehlten für das zweite Paar 2'344 GP, sammelte der Plan 102'000. Jetzt zählt der Fehlbetrag ab dem laufenden Kauf.
+- **Reserve beim Essen (pmc63):** Pläne über 300 Schritte entstehen ohne die Reserve von 40 %. Fiel der Rest darunter, wurde er mit Reserve geprüft und bis zu 8 h länger. `spared` merkt sich, wie der gezeigte Plan entstand.
+- **Nur ein Weg beim Ausbessern (pmc63, pmc67):** Der Rest eines laufenden Plans wird jetzt auf Kredit, mit gierigen Preisen, mit den Preisen der jeweiligen Zeit und mit denen von heute ausgebessert. Der erste Weg, der nicht länger ist als erwartet, gilt. Jeder Versuch hat eine Zeitgrenze.
+- **Frühe Bankplätze (p52b, p52d, p52e, pmc64 bis pmc69):** `fuse` und `loose` strichen den letzten Kauf, wenn er nur für Beute war, die herumliegt. Von mehreren frühen Käufen blieb darum immer nur der erste. Jetzt bleiben sie, `roomy` schaut über den ganzen Plan statt 48 h, macht weiter, wo die Zeit aus war, und ein laufender Plan behält seine Käufe. Damit die Pläne nicht länger werden, kostet ein früher Platz höchstens 5 min Plan (vorher 15) und alle zusammen höchstens 2.5 %. Nahe und ferne Käufe müssen dieselbe Grenze haben, sonst wird der Rest bei jedem Neuplanen etwas länger.
+- **Tränke einer tieferen Stufe (p52c, pmc65):** Mit mehr Mastery gibt ein Rezept nur noch die nächste Stufe. `brewable(st, i)` sagt, wie viele es höchstens und wie viele es zu erwarten gibt (auch aus drei Tränken der Stufe davor). Mehr ist unmöglich und wird sofort gemeldet (`never` mit `most`).
+- **Mehrere Stück aus einer Kette von Aufwertungen (p52f):** Vier Mithril Platelegs (G) brauchen vier gewöhnliche. `demand` zählte für das ganze Spiel aber nur eines zum Tragen und eines zum Aufwerten, der Rest galt als überzähliges Duplikat und wurde verkauft, sobald GP fehlten. Die Reparatur lief im Kreis. Jetzt zählen die Mengen der Ziele mit, samt allem, woraus sie gemacht werden: 41 Iron Shields (G) 15.0 statt 1'163 h.
+- **Ganz neuer Charakter mit grossem Ziel (pmc61):** Nach dem ersten Plan lief die Suche ins Leere, weil jeder Neustart für einen Charakter ohne alles scheiterte.
+
+### Jedes Ziel zuerst für sich (pmc70 bis pmc73)
+
+Bei mehreren Zielen begann die Suche mit den gespeicherten Plänen der einzelnen Ziele. Die sind für einen neuen Charakter gemacht, und wo es für ein Ziel keinen gibt, für etwas anderes, das es unterwegs mitbringt. `alone` plant jedes Ziel zuerst ein bis zwei Sekunden für sich, vom heutigen Spielstand aus. 1'000 Perfect Swing Potions II zusammen mit allen Skills auf 60 und Smithing 80 bekamen vorher gar keinen Plan.

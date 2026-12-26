@@ -36,11 +36,13 @@ const check = async () => {
 }
 /* how this machine is doing, pushed with its plans: runs/status/<number>.json */
 const status = () => { try { const last = (f, n) => { try { return fs.readFileSync(`/tmp/worker_${f}.log`, 'utf8').trim().split('\n').slice(-n).map(x => x.slice(0, 220)) } catch { return [] } }, d = path.join(R, 'runs/status'); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, i + '.json'), JSON.stringify({ time: new Date().toISOString().slice(0, 16), stage, cores, jobs: jobs.length, load: +os.loadavg()[0].toFixed(1), free: +(os.freemem() / 1e9).toFixed(1), plans: last('plans', 3) }, null, 1)) } catch { } }
-const self = () => git('rev-parse', 'origin/cloud-runs:js/cloud_worker.js').trim(); let me = ''
+const self = () => git('rev-parse', 'origin/cloud-runs:js/cloud_worker.js').trim(); let me = git('hash-object', __filename).trim()      // the file this process was started from: after a new start of the machine that is the old one of its own branch
+/* the code of cloud-runs, also into the own branch: a machine that is set up anew begins with what lies there */
+const take = () => { git('checkout', 'origin/cloud-runs', '--', 'js', 'engine', 'cloud_worker.sh'); try { git('commit', '-qm', 'code of cloud-runs', '--', 'js', 'engine', 'cloud_worker.sh'); git('push', '-q', '-u', 'origin', B) } catch { } }
 const turn = async first => {
   try {
     if (!first) status(); const up = first || push(B, 'worker ' + i + ' ' + new Date().toISOString().slice(11, 16))      // own plans first: a better one from cloud-runs would replace them, and js/merge.js needs both
-    const s = sync('cloud-runs', false), t = tree(); bounds('cloud-runs'); if (!me) me = self(); else if (self() !== me) { git('checkout', 'origin/cloud-runs', '--', 'js', 'engine'); log('starts again with its own new code'); stop(); spawn('bash', ['-c', `sleep 3; ./cloud_worker.sh ${i} ${n}`], { cwd: R, detached: true, stdio: 'ignore', env: { ...process.env, BRANCH: B } }).unref(); return process.exit() } if (t !== code) { git('checkout', 'origin/cloud-runs', '--', 'js', 'engine'); unpack(); code = t; const u = basis(); if (!first && (stage === 'plans' || u !== used)) { log('new code'); stop(); setTimeout(begin, 3000) } used = u }
+    const s = sync('cloud-runs', false), t = tree(); bounds('cloud-runs'); if (self() !== me && process.env.TRIED !== self()) { const now = self(); take(); log('starts again with its own new code'); stop(); spawn('bash', ['-c', `sleep 3; ./cloud_worker.sh ${i} ${n}`], { cwd: R, detached: true, stdio: 'ignore', env: { ...process.env, BRANCH: B, TRIED: now } }).unref(); return process.exit() } if (t !== code) { take(); unpack(); code = t; const u = basis(); if (!first && (stage === 'plans' || u !== used)) { log('new code'); stop(); setTimeout(begin, 3000) } used = u }
     if (!first) log(`${s.plans} better plans taken, push ${up}`)
   } catch (e) { log('ERR ' + String(e.message).slice(0, 200)) }
 }
