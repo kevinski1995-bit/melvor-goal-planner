@@ -1,0 +1,17 @@
+0 2026-12-26T11:28:44 machine 7
+BAD g97 mast_Trout99 step 2 of 24 | all 60 | hop 1 at step 76 (in it) chance: longer 110.90 -> 119.13 h
+DUMP too long 9752
+g97 mast_Trout99 step 2 of 24 | all 60 | first 8.2 s 141.0 h, 2 plans, 141.0 h 348 steps (of the first 20: 1 under a minute, 2 twice) | in 76*: 110.9 -> 119.1 (2 s) | in 43*: 113.2 -> 113.3 (1.4 s) | 2*!: 113.2 -> 118.5 (1.5 s) | 113 s
+g457 kko pools | mastery Earth_Adept_Wizard_Bottoms 20 + mastery Fire_Acolyte_Wizard_Bottoms 10 + Magic 20 + Slayer 50 + pool Thieving 230000 | first 2.2 s 42.2 h, 7 plans, 27.8 h 75 steps (of the first 20: 5 under a minute, 0 twice) | 3*!: 27.8 -> 27.4 (1.7 s) | in 4*: 23.6 -> 23.7 (1.7 s) | in 41: 18.5 -> 18.7 (1.9 s) | 85 s
+g817 kko | Attack 90 + own astro:Ko:u1:2 | first 2 s 138.3 h, 5 plans, 118.9 h 117 steps (of the first 20: 2 under a minute, 0 twice) | 1*!: 117.4 -> 117.6 (2.8 s) | 13!: 117.0 -> 117.6 (2.9 s) | 1: 117.6 -> 117.2 (3 s) | 61 s
+g1177 slay50 step 16 of 75 | 2 Fire_Adept_Wizard_Robes | first 2.2 s 13.4 h, 5 plans, 11.2 h 20 steps (of the first 20: 4 under a minute, 0 twice) | in 0!: 11.2 -> 11.2 (0.6 s) | in 8!: 6.6 -> 10.5 (1.5 s) | in 4: 6.2 -> 6.2 (0.2 s) | 28 s
+g1537 new | 1 Chicken | first 1.1 s 1.6 h, 3 plans, 1.6 h 27 steps (of the first 20: 8 under a minute, 1 twice) | 1*!: 1.6 -> 1.4 (0.2 s) | 2: 1.3 -> 1.3 (0.3 s) | in 4*: 1.0 -> 1.0 (0.1 s) | 26 s
+games 5 plans anew 15 bad 1 longer 1 mean change 0.51 %, small steps 20, played after a repair 0, twice 3, slowest first plan 8.2 s, anew 3 s, 315 s of CPU
+[Goal Planner] loan TypeError: Cannot read properties of null (reading 'ban')
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/roam.js:1:1), <anonymous>:2452:796)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/roam.js:1:1), <anonymous>:5072:68)
+    at lent (eval at <anonymous> (/tmp/m17/roam.js:1:1), <anonymous>:5408:728)
+    at fit (eval at <anonymous> (/tmp/m17/roam.js:1:1), <anonymous>:5408:968)
+    at tried (eval at <anonymous> (/tmp/m17/roam.js:1:1), <anonymous>:5410:129)
+    at plan (eval at <anonymous> (/tmp/m17/roam.js:1:1), <anonymous>:5417:43)
+    at eval (eval at <anonymous> (/tmp/m17/roam.js:1:1), <anonymous>:5549:424)
