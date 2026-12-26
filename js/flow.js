@@ -6,10 +6,13 @@
    roll() builds a plan: solve, play the first phase, solve again from the state that is really reached, and so on. Nothing is repaired in a dear way: what cannot be done is left to the next program.
    node flow.js <goal> <plan.json> <out.json> <phases> [from hour] */
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { Short } = require('./core.js')
-const X99 = 13034431, SEG = [0, 547953, 1629200, 3972294, X99].map(x => x / X99), nP = SEG.length - 1, STEP = [0, 0.1, 0.25, 0.5, 0.95], NOGEAR = []      // parts of a mastery: up to the levels 66, 78, 87 and 99
+const X99 = 13034431, SEG = [0, 547953, 1629200, 3972294, 7195629, X99].map(x => x / X99), nP = SEG.length - 1, STEP = [0, 0.1, 0.25, 0.5, 0.95], NOGEAR = []      // parts of a mastery: up to the levels 66, 78, 87 and 99
 const KIND = { P: 0, D: 1, W: 2, G: 3, pay: 4, two: 5, sell: 6, shop: 7, fight: 8, stock: 9, glove: 10, money: 11, pool: 12, xp: 13, done: 14, eat: 15, own: 16 }      // P action, D action that trains a part of its mastery, W two trees or rocks in turns, G everything made is sold, eat: food for thieves
 const hrs = s => (s / 3600).toFixed(1)
-const BREW = [0, 4470, 101333, 5346332, X99].map(x => x / X99), segOf = (T, m) => T.skills[T.mskill[m]] === 'melvorD:Herblore' ? BREW : SEG      // potions change their tier at the masteries 20, 50 and 90
+const BREW = [4470, 101333, 5346332], ROOT = [547953, 1629200, 3972294], topOf = (P, s) => (Math.max(1, P.brim[s]) - 0.95) * P.cap[s], lastOf = (P, s) => { const t = topOf(P, s); let L = 99; while (L > 2 && P.X(L) - P.X(L - 1) > t) L--; return L }      // lastOf: up to this level the pool can pay any mastery of the skill, above it only a part of each level, to the running action
+const segOf = (P, m) => { const s = P.T.mskill[m], c = (P.segs_ ||= new Map()); let r = c.get(s); if (!r) { const L = lastOf(P, s), brew = P.T.skills[s] === 'melvorD:Herblore'; c.set(s, r = [0, ...[...(brew ? BREW : ROOT), L < 99 ? P.X(L) : 7195629].sort((x, y) => x - y), X99].map(x => x / X99)) } return r }
+const paysOf = (P, m, j) => { const s = P.T.mskill[m], G = segOf(P, m), a = G[j] * X99, b = G[j + 1] * X99, t = topOf(P, s); let q = 0; for (let L = 2; L <= 99; L++) { const u = Math.max(a, P.X(L - 1)), v = Math.min(b, P.X(L)); if (v > u + 1) q += Math.min(v - u, t) } return b > a ? Math.min(1, q / (b - a)) : 1 }      // share of this part of a mastery that the pool can pay
+      // potions change their tier at the masteries 20, 50 and 90
 
 /* blocks that stay as they are: purchases, fights, the course, marks, and single pieces of equipment that are made */
 const isFixed = (P, x) => x.k === 'buy' || x.k === 'item' || x.k === 'slots' || x.k === 'raze' || x.k === 'do' && (x.a === 'AGI' || P.act(x.a).kind === 'combat' || x.u[0] === 'marks' || x.u[0] === 'have' && x.u[2] <= 5 && (P.gearItem[x.u[1]] || P.eqItem[x.u[1]]) > 0)
@@ -24,7 +27,7 @@ const several = a => a.two || a.turns || null
 const wear = (P, st, a, c, u, w = 0) => { if (!a.gear.length) return NOGEAR; const o = P.garb; P.garb = w; try { return P.gearFor(st, a, c, u) } finally { P.garb = o } }
 /* value of a second of a column by the prices of its phase, with the state st */
 const worthOf = (P, u, st, price) => {
-  const T = P.T, a0 = P.act(u.what), m = several(a0) ? -1 : a0.m, x0 = m >= 0 ? st.mxp[m] : 0; if (m >= 0) st.mxp[m] = u.kind === KIND.D ? (segOf(T, m)[u.j] + segOf(T, m)[u.j + 1]) / 2 * X99 : u.j ? X99 + 1 : x0
+  const T = P.T, a0 = P.act(u.what), m = several(a0) ? -1 : a0.m, x0 = m >= 0 ? st.mxp[m] : 0; if (m >= 0) st.mxp[m] = u.kind === KIND.D ? (segOf(P, m)[u.j] + segOf(P, m)[u.j + 1]) / 2 * X99 : u.j ? X99 + 1 : x0
   const a = T.tiers[u.what].length < 2 || m < 0 ? a0 : P.tier(st, u.what), s = a.skill, y = k => price.get(k) || 0, give = a.combos[u.c].use.filter(i => st.items[i] < 1); for (const i of give) st.items[i] += 1
   const r = P.at(P.ctx(st, a, u.c, wear(P, st, a, u.c, m >= 0 ? ['mxp', m] : ['xp', s], u.w)), st), sold = u.kind === KIND.G; let v = r.gp * y('gp') + r.pool * (y('p' + s) + y('k' + s)) + r.xp * y('x' + s); for (const z of r.xp2) v += z[1] * y('x' + z[0])
   if (r.hurt > 0) v -= r.need * y('h'); for (let n = 0; n < r.n; n++) { if (r.hurt > 0 && (n === r.fd || n === r.wd)) continue; const i = r.it[n], q = r.iq[n]; v += q < 0 && P.mat[i] ? q * P.mat[i] * y('gp') : sold && q > 0 ? q * P.sell[i] * y('gp') : q * y('i' + i) } if (u.kind === KIND.D) v += r.mxp * y('m' + m + '.' + u.j); if (r.per) for (const [k, x] of r.per) v += x * y('w' + k)
@@ -64,7 +67,7 @@ const model = (P, p, cuts, fixed, opt = {}) => {
   // things in a flow: items, money, pools, experience, mastery (parts), mastery of a tree
   const GP = nI, PO = nI + 1, XP = PO + nS, MA = XP + nS, TW = MA + nM * nP, HP = TW + nM, MK = HP + 1, NK = MK + T.fam.length
   // widths of the parts of every mastery that is still open
-  const need = new Map(), goalM = new Set(P.goal.mxp.map(z => z[0])); T.mids.forEach((_, m) => { if (T.mskill[m] === P.AGI) return; const G = segOf(T, m); for (let j = 0; j < nP; j++) { const a = Math.max(st0.mxp[m], G[j] * X99), b = G[j + 1] * X99; if (b > a + 1) need.set(m * nP + j, [a, b]) } })
+  const need = new Map(), goalM = new Set(P.goal.mxp.map(z => z[0])); T.mids.forEach((_, m) => { if (T.mskill[m] === P.AGI) return; const G = segOf(P, m); for (let j = 0; j < nP; j++) { const a = Math.max(st0.mxp[m], G[j] * X99), b = G[j + 1] * X99; if (b > a + 1) need.set(m * nP + j, [a, b]) } })
   const pred = opt.pred || cuts.slice(1).map((b, f) => ({ begin: p.snap[cuts[f]][1].mxp, mid: middle(P, p, cuts[f], b).mxp, end: p.snap[b][1].mxp }))
   const acc = new Float64Array(NK), hit = [], plus = (k, v) => { if (!v) return; if (acc[k] === 0) hit.push(k); acc[k] += v; if (acc[k] === 0) acc[k] = 1e-300 }
   const flowOf = (r, w, s) => { for (let n = 0; n < r.n; n++) { if (r.hurt > 0 && (n === r.fd || n === r.wd)) continue; const i = r.it[n], q = r.iq[n] * w; if (q < 0 && P.mat[i]) plus(GP, q * P.mat[i]); else plus(i, q) } if (r.hurt > 0) plus(HP, -r.need * w); plus(GP, r.gp * w); if (isP(s)) plus(PO + s, r.pool * w); plus(XP + s, r.xp * w); for (const z of r.xp2) plus(XP + z[0], z[1] * w); for (const z of r.marks) plus(MK + z[0], z[1] * w) }
@@ -129,7 +132,8 @@ const model = (P, p, cuts, fixed, opt = {}) => {
   // rows of each phase: what comes from before, is made and is used
   const at = [], keepR = [], ord = Array.from({ length: K }, () => new Map())
   // least that stays in each pool at the end of a phase. Where a skill is finished it may be used up, but only at the very end: so it pays for the last part of masteries, not for their slow first levels (rows k)
-  const low = states.map((S, f) => T.skills.map((_, s) => { if (isP(s) && f + 1 === K && E) return Math.min(P.cap[s], E.pool[s]) * (1 - 1e-9); if (!isP(s) || f + 1 === K || !openAt(pred[f].end, s)) return 0; const x = STEP[P.poolStep(S, s)] * P.cap[s]; return p.snap[cuts[f + 1]][1].pool[s] >= x - 1 || st0.pool[s] >= x - 1 ? x : 0 }))
+  const over = (f, s) => isP(s) && p.snap[cuts[f + 1]][1].pool[s] >= 0.95 * P.cap[s] - 1      // rule of kko (23.12.): the pool pays only what is above 95 %, without exception
+  const low = states.map((S, f) => T.skills.map((_, s) => { if (isP(s) && f + 1 === K && E) return Math.min(P.cap[s], E.pool[s]) * (1 - 1e-9); if (over(f, s)) return 0.95 * P.cap[s] * (1 - 1e-9); if (!isP(s) || f + 1 === K || !openAt(pred[f].end, s)) return 0; const x = STEP[P.poolStep(S, s)] * P.cap[s]; return p.snap[cuts[f + 1]][1].pool[s] >= x - 1 || st0.pool[s] >= x - 1 ? x : 0 }))
   for (let f = 0; f < K; f++) {
     const d = fix[f], r = new Int32Array(NK).fill(-1), kr = new Int32Array(nS).fill(-1); at.push(r); keepR.push(kr); let gp = d.gp + (f ? 0 : purse(P, st0)); const end = f + 1 === K; for (const i of used) r[i] = row('i' + i + '|' + f, -d.it[i] - (f ? 0 : held(P, st0, i)) + (end ? rest[i] : 0)); for (let i = 0; i < nI; i++) if (r[i] < 0 && d.it[i] > 0 && P.enough[i] < 1e12) gp += Math.max(0, d.it[i] - 1) * P.sell[i]; r[GP] = row('gp|' + f, -gp + (end ? rest[GP] : 0))
     for (let s = 0; s < nS; s++) { if (isP(s)) { r[PO + s] = row('p' + s + '|' + f, -d.pool[s] - (f ? 0 : st0.pool[s])); const n = P.poolStep(states[f], s); if (low[f][s] === 0 && n > 0) kr[s] = row('k' + s + '|' + f, STEP[n] * P.cap[s] - d.pool[s] - (f ? 0 : st0.pool[s])) } r[XP + s] = row('x' + s + '|' + f, -d.xp[s] - (f ? 0 : st0.xp[s])) }
@@ -181,7 +185,7 @@ const model = (P, p, cuts, fixed, opt = {}) => {
     set(c, r[GP], gp); good(c, f, GP, gp, kind === KIND.own ? j : -1)
     if (kind === KIND.P && all > 50 && all > gp * 1.0001) { const c = put(1, 0, Infinity, [f, KIND.G, key, ci, j, w, early]); flow[c] = [k, v]; gate(c, f, kind, key, j, k, v, early); for (let n = 0; n < k.length; n++) { const i = k[n], q = v[n]; if (i < nI && q < 0 || i > GP && i < MA) { set(c, r[i], q); if (i < XP && kr[i - PO] >= 0) set(c, kr[i - PO], q) } } set(c, r[GP], all); good(c, f, GP, all) }
   }
-  for (const [k] of need) { const m = Math.floor(k / nP), j = k % nP, s = T.mskill[m]; for (let f = 0; f < K; f++) { const r = at[f]; ties(col(0, 0, Infinity, [f, KIND.pay, m, 0, j], [[r[MA + k], 1], [r[PO + s], -1], [j < nP - 1 ? keepR[f][s] : -1, -1]]), f, MA + k, 1); if (PAIR.includes(s)) col(0, 0, Infinity, [f, KIND.two, m, 0, j], [[r[MA + k], 1], [r[TW + m], -1]]) } }
+  for (const [k, w] of need) { const m = Math.floor(k / nP), j = k % nP, s = T.mskill[m], share = paysOf(P, m, j), most = share < 1 - 1e-9 ? row('q' + m + '.' + j, -share * (w[1] - w[0])) : -1; for (let f = 0; f < K; f++) { const r = at[f]; if (over(f, s)) ties(col(0, 0, Infinity, [f, KIND.pay, m, 0, j], [[r[MA + k], 1], [r[PO + s], -1], [j < nP - 1 ? keepR[f][s] : -1, -1], [most, -1]]), f, MA + k, 1); if (PAIR.includes(s)) col(0, 0, Infinity, [f, KIND.two, m, 0, j], [[r[MA + k], 1], [r[TW + m], -1]]) } }
   for (let f = 0; f < K; f++) {
     const r = at[f], n = at[f + 1], S1 = p.snap[cuts[f + 1]][1]
     for (const i of used) { if (P.sell[i] > 0 && P.enough[i] < 1e12) good(col(0, 0, Infinity, [f, KIND.sell, i, 0, 0], [[r[i], -1], [r[GP], P.sell[i]]]), f, GP, P.sell[i]); if (P.glove.has(i)) { const n = P.glove.get(i)[2], gp = P.glovePrice(states[f], i); good(col(0, 0, Infinity, [f, KIND.glove, i, 0, 0], [[r[i], n], [r[GP], -gp]]), f, i, n) } }
@@ -191,7 +195,7 @@ const model = (P, p, cuts, fixed, opt = {}) => {
     // what is left goes to the next phase
     if (n) { for (const i of used) good(col(0, 0, Infinity, [f, KIND.stock, i, 0, 0], [[r[i], -1], [n[i], 1]]), f + 1, i, 1); good(col(0, 0, Infinity, [f, KIND.money, 0, 0, 0], [[r[GP], -1], [n[GP], 1]]), f + 1, GP, 1) }
     for (let s = 0; s < nS; s++) {
-      if (isP(s)) col(0, low[f][s], P.cap[s], [f, KIND.pool, s, 0, 0], [[r[PO + s], -1], ...(n ? [[n[PO + s], 1], [keepR[f + 1][s], 1], ...gates[f + 1].filter(g => g.i === PO + s).map(g => [g.r, 1])] : [])])
+      if (isP(s)) col(0, Math.min(low[f][s], P.cap[s]), P.cap[s] * Math.max(1, P.brim[s]), [f, KIND.pool, s, 0, 0], [[r[PO + s], -1], ...(n ? [[n[PO + s], 1], [keepR[f + 1][s], 1], ...gates[f + 1].filter(g => g.i === PO + s).map(g => [g.r, 1])] : [])])
       col(0, n || E ? Math.min(S1.xp[s], X99) * (1 - 1e-9) : P.gXp[s] || 0, Infinity, [f, KIND.xp, s, 0, 0], [[r[XP + s], -1], ...(n ? [[n[XP + s], 1], ...gates[f + 1].filter(g => g.i === XP + s).map(g => [g.r, 1])] : [])])
     }
   }
@@ -213,7 +217,7 @@ const solve = (M, file, secs = 300, near = null, log = 0, care = 0) => {
 /* the columns that are used, with their amounts, and the prices */
 const solution = (M, x, y = null) => {
   const price = Array.from({ length: M.K }, () => new Map()), used = []
-  if (y) M.rname.forEach((n, r) => { if (y[r] > 1e-12 && n[0] !== 'o') { const [k, f] = n.split('|'); price[f].set(k, y[r]) } }); let value = 0; for (let j = 0; j < x.length; j++) { value += x[j] * M.cost[j]; if (x[j] > 1e-9) used.push({ f: M.meta[j][0], kind: M.meta[j][1], what: M.meta[j][2], c: M.meta[j][3], j: M.meta[j][4], w: M.meta[j][5] || 0, early: M.meta[j][6] || 0, x: x[j], s: x[j] * M.cost[j], flow: M.flowOf(j) || null }) }
+  if (y) M.rname.forEach((n, r) => { if (y[r] > 1e-12 && n.includes('|')) { const [k, f] = n.split('|'); price[f].set(k, y[r]) } }); let value = 0; for (let j = 0; j < x.length; j++) { value += x[j] * M.cost[j]; if (x[j] > 1e-9) used.push({ f: M.meta[j][0], kind: M.meta[j][1], what: M.meta[j][2], c: M.meta[j][3], j: M.meta[j][4], w: M.meta[j][5] || 0, early: M.meta[j][6] || 0, x: x[j], s: x[j] * M.cost[j], flow: M.flowOf(j) || null }) }
   return { K: M.K, cuts: M.cuts, gates: M.gates, own: new Set(M.meta.filter(z => z[1] === KIND.own).map(z => z[4])), used, price, value }
 }
 /* small exchanges: the best that a few hours of change bring (engine/parts.py). jobs: [{ delta, seed, care, base }] -> solutions */
@@ -322,6 +326,7 @@ if (require.main === module) {
       for (const care of cares) {
         const t1 = Date.now(), X = solve(M, '/tmp/weave' + process.pid, 300, near, log, care), sum = (f, g) => X.used.reduce((s, u) => s + (f(u) ? g(u) : 0), 0); near = X.near
         console.log(`round ${n}, care ${care}: free ${hrs(fr)} h in the plan, ${hrs(X.value)} h in the program (${hrs(sum(u => u.kind === KIND.own, u => u.s))} h of them blocks of the plan), solved after ${((Date.now() - t1) / 1000).toFixed(0)} s, ${((Date.now() - t) / 1000).toFixed(0)} s in all`); if (process.env.KEEPX) fs.writeFileSync(process.env.KEEPX + care, JSON.stringify({ ...X, ownl: [...X.own], near: [], price: X.price.map(z => Object.fromEntries(z)) }))
+        if (process.env.NOWEAVE) continue
         // DELTA: small exchanges one after the other, those that make the plan shorter stay
         if (process.env.DELTA) {
           const file = '/tmp/weave' + process.pid, base = file + '.base'; let kept = false, seed = +(process.env.SEED || 0)
