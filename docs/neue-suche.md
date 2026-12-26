@@ -472,6 +472,44 @@ Ergebnis: fertige Pläne für Nahkampf 90 in 3 bis 5 s von 211.1 auf 204.5 h, 21
 
 Werkzeuge (js/lab/tools): cmpg.js (ein Zug auf einen fertigen Worker-Plan, mit Hoffnung und Ergebnis jedes Versuchs; FULL, FOOD und LIST zeigen, was die Vorhersage vergessen hat), campl.js (dasselbe für Pläne der Bibliothek), fighth.py (Stunden je Gegner in mehreren Plänen), foe.js, foodw.js, inblk.js.
 
+### Nachträge zu `campaign` (p43e bis p43g)
+
+- Lässt der jetzige Gegner ein Ausrüstungsstück als Erster fallen und tragen es spätere Kämpfe, fehlt es diesen, sobald andere Gegner an seine Stelle treten (p43e).
+- 400 statt 200 Zwischenstände (p43g). 1'200 brachten nichts mehr.
+- Vergleich an 110 Zufallszielen (js/lab/bench.js mit `rand110`, je 40 s, gleiche Startzahl, alter Kern js/lab/cores/41a): im Schnitt +0.14 %, 36 Ziele besser, 36 schlechter. Zwischen 10 und 40 h -0.45 %, über 40 h +0.96 % (Streuung ±1.4 %). Einzelne Ausreisser um 15 bis 35 % sind Zufall: Mit anderen Startzahlen liegen beide Kerne gleich.
+
+## Schätzpreise für Diebe mit der Ausrüstung, die sie tragen würden (p42b)
+
+`estimate` rechnete Thieving ohne Ausrüstung. Geld galt dadurch als 1.4- bis 5-mal zu teuer, und die Suche mied alles, was GP kostet. Jetzt gilt die beste vorhandene Ausrüstung für Geld. 16 Zufallsziele: im Schnitt 0.84 % kürzer.
+
+## Jeden Plan als Anfang für alle anderen (js/bases.js)
+
+`find` spielt jeden der 2'185 Pläne und schätzt von seinem Ende und von Punkten unterwegs aus, wie lange jedes andere Ziel noch dauert (Geld zum billigsten echten Geldweg des Moments). `try` stellt die besten Anfänge vor das Ziel und verbessert 30 s. Ergebnis des ersten vollständigen Laufs: 33 von 257 Plänen kürzer, am meisten Prayer Skillcape 251.5 auf 226.5 h (hinter Prayer 99), Slayer Upgrade Kit (Strong) 116.7 auf 101.4 h, Mastery Rune Crossbow Head 50 82.6 auf 68.1 h.
+
+## Training, das sein eigenes Material bezahlt (p45a, 26.12.2026)
+
+Das Zufallsziel "20 Mio. GP + Fishing 40" blieb in jedem dritten Lauf bei 41 bis 44 h stehen statt bei 38 h. Der Plan fischte 4.7 h Raw Shark für 809'000 GP und braute danach 11 h Fletching Potion. Deren Bowstrings (2 Stück zu 24 GP je Trank) werden während der Arbeit mit GP bezahlt. Die Tränke sind 1.76 Mio. GP wert, sie bezahlen ihr Material also doppelt. Zwei Stellen kannten den Fall nicht:
+
+1. `toils` (darf ein Trainingsschritt nebenbei für Geld arbeiten?) schloss jede Aktion mit Zutaten aus. Jetzt sind Zutaten erlaubt, die alle während der Arbeit mit GP gekauft werden (`this.mat`). Das verstösst nicht gegen die Verkaufsregel, denn verkauft wird nur, was der Schritt selbst neu herstellt.
+2. Die Züge 'h' von `vends` suchten nur Geldschritte NACH dem Training, die es ersetzen kann. Jetzt kürzen sie auch die Geldschritte davor um den Betrag, den das Training für sein Material braucht (`before`), ohne einen Kauf dazwischen zu gefährden.
+
+Ergebnis: 12 Startzahlen, je 8 s, 38.2 bis 39.4 h (vorher 38.8 bis 44.0 h). Von 198 gespeicherten Plänen mit solchen Schritten wurden 63 kürzer, am meisten Mastery Alchemists Bag 50 (45.6 auf 38.2 h), Mastery Salamander 50 (64.8 auf 61.5 h), Fishermans Potion IV (86.2 auf 82.4 h). Geprüft: Alle spielen gleich, keiner greift alten Bestand an.
+
+Gefunden durch einen Ausreisser: Zielpaare mit dem grössten Unterschied zwischen zwei Kernen ansehen, auch wenn der Unterschied Zufall ist. Der schlechte Lauf zeigt, welcher Zug fehlt.
+
+## Rechentempo: Node übersetzt immer wieder neu (p44a bis p44g, 26.12.2026)
+
+V8 übersetzt oft gebrauchte Funktionen in schnellen Code. Dieser gilt nur, solange die Objekte immer gleich aufgebaut sind. Begegnet er einem anderen Aufbau, wird er verworfen und neu übersetzt. In 100 s Suche gingen so 60 bis 90 s Rechenzeit in den Übersetzer (auf einem anderen Kern). Beseitigt:
+
+- 50 verschiedene Arten von Gegner-Objekten, 37 von Aktionen, 14 von Ausrüstung: `even` gibt allen Objekten einer Sorte dieselben Felder in derselben Reihenfolge (p44b).
+- 89 Felder des Such-Objekts, die erst unterwegs entstanden, und `delete` in `become` (p44c).
+- Listen mit ganzen Zahlen, Brüchen und Objekten gelten als drei Arten (p44e, p44f).
+- `T.auto` hatte vier Arten von Einträgen. Das allein warf `sync` 17-mal je Sekunde um (p44g).
+
+Die Pläne sind Bit für Bit dieselben (Prüfsumme mit bsame.js). Gleiche Arbeit in einem frischen Prozess: 22.8 statt 25.3 s Rechenzeit. Läuft der Code warm, braucht dieselbe Arbeit 9 s. Weitere Messwerte: Node 24 (liegt unter /opt/node24) braucht kalt 15.8 s und warm gleich viel. In einem echten Chromium 158 dauert dieselbe Arbeit kalt 9.6 s und warm 8.0 s Wanduhr (Node 22 allein auf dem Rechner: 9.9 und 7.0 s). Der Mod im Browser ist also nur in den ersten etwa 10 s langsamer.
+
+Regeln für neuen Code: Objekten alle Felder sofort und immer in derselben Reihenfolge geben, kein `delete`, in heissen Schleifen keine Funktionen wie `every` oder `filter`, keine Zerlegung mit `for (const [a, b] of …)`. Werkzeuge (js/lab/tools): bpass.js (gleiche Arbeit mehrmals mit leeren Speichern), bsame.js (Prüfsumme), chrome1.js (dasselbe in Chromium), tsopt.js (Übersetzungen und Verwerfungen des echten Workers), unopt.py (Zeitanteil ohne schnellen Code).
+
 ## Verdienen lange Einzelziele zu viel Geld? (geprüft, nein)
 
 `own_agi_DragonFight` (778 h) stiehlt 87 h beim Merchant und nimmt dabei 115 Mio. GP ein, 42 Mio. davon gehen in Bankplätze, am Schluss bleiben 47 Mio. übrig. Das sah nach einem Kreislauf aus. Nachgerechnet (spentp.js, slotsp.js, cutx.js, job1.js): Ganz ohne Thieving dauert der Plan 1'102 h, mit halb so viel Thieving 790 h, mit einer höheren Grenze für neue Beute gleich lang. Das Thieving bringt auch Ausrüstung des Knight, die 9 h spart. Kein Handlungsbedarf, `renounce` braucht es in `grind` nicht.
