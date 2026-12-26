@@ -1,0 +1,3 @@
+// usesc.js <js/> <plan>: do purchases note the coins they take? (uses)
+const J = process.argv[2], fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), d = JSON.parse(fs.readFileSync(process.argv[3])), G = T.goals[d.goal]; const P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; const p = P.plan(d.genes.map(x => C.from(x))); P.repair(p, Infinity, 0, 0); const c = T.coins, o = {}
+p.genes.forEach((x, k) => { const q = p.snap[k][1].items[c] - p.snap[k + 1][1].items[c]; if (q > 1) { const n = x.k + ' noted ' + [...(p.uses[k] || [])].includes(c); o[n] = o[n] || [0, 0]; o[n][0]++; o[n][1] += q } }); console.log(o)
