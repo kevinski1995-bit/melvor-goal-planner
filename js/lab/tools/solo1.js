@@ -1,0 +1,4 @@
+const J = process.argv[2], fs = require('fs'), { Search } = require(J + 'search.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), H = 3600; T.loot = T.stock = 1800
+const G = T.goals.gp100k, P = new Search(T, G, 1); P.loot = 1800; P.estimate(); const st = P.start_; const l = P.src(st, 'gp', 0); console.log(l.length, l.slice().sort((a, b) => a[1] - b[1]).slice(0, 400).filter(z => z[2].every(q => P.has(st, q))).slice(0, 16).map(z => z[0].key.split(':').pop() + ' ' + (3600 / z[1]).toFixed(0) + ' GP/h'))
+let t = Date.now(); const s = P.solo(4); console.log('solo', s.map(p => p.genes.length + ' ' + (p.T / H).toFixed(2) + ' ' + p.genes[p.genes.length - 1].a), Date.now() - t, 'ms')
+t = Date.now(); const says = []; const p = P.launch(3, 60, [], q => says.push((q.T / H).toFixed(2) + ' ' + ((Date.now() - t) / 1000).toFixed(1))); console.log('launch', (p.T / H).toFixed(2), says)
