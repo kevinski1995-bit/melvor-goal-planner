@@ -1,0 +1,10 @@
+// clean57.js <js dir/> <plans in> <plans out> <i/n>: what no step needs goes out of every stored plan (useless, waste, betimes); writes the shorter ones
+const J = process.argv[2], D = process.argv[3], O = process.argv[4], fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), [i, n] = process.argv[5].split('/').map(Number), H = 3600; let k = -1, N = 0, better = 0, s0 = 0, s1 = 0
+const only = process.argv[6] && process.argv[6].split(',').map(g => g + '.json')
+for (const f of (only || fs.readdirSync(D).filter(f => f.endsWith('.json')).sort())) { if (++k % n !== i) continue; let d; try { d = JSON.parse(fs.readFileSync(D + '/' + f)) } catch { continue } const G = d.goal && T.goals[d.goal]; if (!G || !d.genes) continue
+  const P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; P.estimate(); let p = P.plan(d.genes.map(x => C.from(x))); if (!P.repair(p, Infinity, 0, 0)) { console.log('does not play', d.goal); continue } N++; const T0 = p.T, n0 = p.genes.length, S = 1.5 + n0 / 60
+  try { p = P.useless(p, 2 * S); p = P.waste(p, S); p = P.betimes(p, S); p = P.useless(p, S) } catch (e) { console.log('CRASH', d.goal, String(e.stack).slice(0, 300)); continue }
+  s0 += T0; if (!(p.T < T0 - 0.5)) { s1 += T0; continue } const q = P.plan(p.genes.map(x => C.from(JSON.parse(JSON.stringify(C.to(x)))))); if (!P.repair(q, Infinity, 0, 0) || q.T > T0 - 0.5) { console.log('NOT THE SAME', d.goal, T0, p.T, q.T, q.why && q.why.kind); s1 += T0; continue }
+  s1 += q.T; better++; const { way, events, ...z } = d; fs.writeFileSync(O + '/' + f, JSON.stringify({ ...z, seconds: q.T, genes: q.genes.map(x => C.to(x)) })); if (T0 - q.T > 0.002 * T0) console.log(d.goal, (T0 / H).toFixed(3), '->', (q.T / H).toFixed(3), ((q.T / T0 - 1) * 100).toFixed(2) + '%', n0, '->', q.genes.length, JSON.stringify([P.useless_, P.waste_, P.betimes_].map(z => z && z.ok)))
+}
+console.log('end', N, 'plans', better, 'shorter', (s0 / H).toFixed(1), '->', (s1 / H).toFixed(1))
