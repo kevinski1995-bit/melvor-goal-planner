@@ -1,0 +1,7 @@
+// node moot.js <js> <plan result .json> <raw state .json> <goal>: money steps whose money nothing uses before the next money step
+const src = require('fs').readFileSync('/tmp/m17/defer1.js', 'utf8'); const cut = src.indexOf('P.slims = true; T.step = 30;'); if (cut < 0) throw 'no'
+new Function('require', 'process', src.slice(0, cut) + `
+{ const S = p.snap, h = x => (x / 3600).toFixed(2), nm = a => String(a).split(':').pop(), G = p.genes, F = S.map(z => P.funds(z[1])); let sum = 0, won = 0
+const gp = []; G.forEach((x, k) => { if (x.k === 'do' && x.u[0] === 'gp' && S[k + 1][0] - S[k][0] > 1) gp.push(k) })
+gp.forEach((k, n) => { const k2 = gp[n + 1]; if (k2 === undefined) return; let spent = 0; for (let j = k + 1; j < k2; j++) { const d = F[j] - F[j + 1]; if (d > 0) spent += d } const m = F[k + 1] - F[k], dt = S[k + 1][0] - S[k][0], r2 = (F[k2 + 1] - F[k2]) / (S[k2 + 1][0] - S[k2][0]); if (spent > 0.02 * m) return; sum++; won += dt - m / r2; const bt = G.slice(k + 1, k2).filter(y => y.k !== 'do' && y.k !== 'ord').map(y => y.k === 'slots' ? 'S' + y.n : y.k === 'buy' ? nm(T.boosts[y.g].key) + (S[0][1].own[y.g] ? '*' : '') : y.k); console.log(h(S[k][0]), (dt / 60).toFixed(1) + 'm', nm(G[k].a), 'gp', m.toFixed(0), (m / dt * 3.6).toFixed(0) + 'K/h', G[k].h ? 'h' : '', '| next money', h(S[k2][0]), nm(G[k2].a), (r2 * 3.6).toFixed(0) + 'K/h | between', k2 - k - 1, bt.slice(0, 6).join(' ')) })
+console.log('money steps', gp.length, 'nothing bought before the next', sum, 'time to win about', (won / 60).toFixed(0) + ' min') }`)(require, process)

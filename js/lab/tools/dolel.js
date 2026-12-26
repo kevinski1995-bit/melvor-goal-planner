@@ -1,0 +1,3 @@
+// dolel.js <js/> <plan json>: the moves of doles() with their estimates
+const J = process.argv[2], fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), d = JSON.parse(fs.readFileSync(process.argv[3])), G = T.goals[d.goal], P = new Search(T, G, 1)
+P.loot = d.loot ?? G.loot ?? 1800; const p = P.plan(d.genes.map(x => C.from(x))); if (!P.repair(p, Infinity, 0, 0) && !P.repair(p, Infinity, 0, 200)) process.exit(); P.estimate(); const l = P.doles(p); console.log(l.map(z => z[1].replace('melvorD:', '').replace('melvorF:', '') + ' ' + (z[0] / 3600).toFixed(1)).join('\n'))
