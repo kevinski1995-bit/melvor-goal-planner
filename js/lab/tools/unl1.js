@@ -1,0 +1,7 @@
+// unl1.js <js dir/> <plan json> <fixes> <secs>: plan without its herb blocks, repaired; then unload, excess and vend, one after the other
+const J = process.argv[2], fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), H = 3600, secs = +process.argv[5]
+const d = JSON.parse(fs.readFileSync(process.argv[3])), G = T.goals[d.goal], P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; const herb = i => /_Herb$/.test(T.items[i])
+const l = d.genes.map(x => C.from(x)).filter(x => !(x.k === 'do' && x.u[0] === 'have' && herb(x.u[1]))), p = P.plan(l), ok = P.repair(p, Infinity, 0, +process.argv[4]); console.log('new', ok, (p.T / H).toFixed(2)); if (!ok) process.exit()
+let b = p; P.estimate(); const say = (n, q, t) => { console.log(n, (b.T / H).toFixed(2), '->', (q.T / H).toFixed(2), ((Date.now() - t) / 1000).toFixed(1) + ' s'); b = q }; let t = Date.now()
+for (const w of (process.env.DO || 'unload,excess').split(',')) { t = Date.now(); const q = P[w](b, secs); say(w, q, t); console.log(JSON.stringify(w === 'unload' ? P.unloaded : w === 'excess' ? P.exceeded : w === 'vend' ? P.vended : {}).slice(0, 300)) }
+if (process.argv[6]) { const G2 = b.genes.map(x => C.to(x)); fs.writeFileSync(process.argv[6], JSON.stringify({ goal: d.goal, model: d.model, seconds: b.T, loot: P.loot, genes: G2 })) }
