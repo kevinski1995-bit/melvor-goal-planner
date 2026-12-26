@@ -1,0 +1,9 @@
+0 2026-12-26T20:02:02 machine 2
+QUICK g220 1 0.083 0.083 0.083 0.083 0.9 40.8 | g220 new CasualTask0 | 100 Normal_Logs | 1 steps
+QUICK g220 2 0.083 0.083 0.083 0.083 0.7 41.0 | g220 new CasualTask0 | 100 Normal_Logs | 1 steps
+LONG g220 3 0.083 0.083 0.083 0.083 0.5 150.0 | g220 new CasualTask0 | 100 Normal_Logs | 1 steps
+PLAN CasualTask0 H4sIAAAAAAACA2WOzQrCMBCE32XOi6QI1eSqR/EkeAhBggmxmHaxSQtS+u4S/EF0LjswfDM7oXFQ2Ng02Hiw6SpACGxjgtITMhSa7FvQ8yi0Po7cb9We+9bG045DAuGW71CVELMhJH/mziWopRCEyJyhqnXxwXe+9Go4Bv1UgQDSuNjR/2WvGSkX8q26ruuVoapQAAnSH+bI7M5Dzk0XSiC/sSIqjwljzPwA/7wMDv4AAAA=
+games 1 bad 0, 233 s of CPU
+QUICK g381 1 0.599 0.589 0.574 0.574 1.5 40.1 | g381 kko CasualTask80 | 400 Body_Rune | 6 steps
+QUICK g381 2 0.580 0.571 0.570 0.570 1 40.1 | g381 kko CasualTask80 | 400 Body_Rune | 8 steps
+games 1 bad 0, 81 s of CPU
