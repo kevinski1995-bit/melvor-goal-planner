@@ -748,3 +748,25 @@ Eine Suche von 40 s gegen den besten bekannten Plan: Mitte 1.31 % (gap1: 1.89), 
 ### Mastery-Pool füllen: anderer Weg für die Hauptsache (p52s)
 
 `detour` in `strive` nimmt die längste Sache des Plans (`mainly`) und baut sie auf einem anderen Weg neu (`roads`, `graft`). Das galt für Gegenstände, GP und Erfahrung, nicht für Pool-Ziele. Ein einzelner Tausch der Aktion half dort nie: Der neue Weg braucht anderes Material, und das alte (52 h Kupfer und Zinn) blieb im Plan stehen, also war der Plan erst einmal länger. Jetzt gilt es auch für `fill` (Schlüssel -1000 - Skill), die heutige Aktion ist als Weg ausgeschlossen, und `excess` nimmt das alte Material sofort heraus. g7 (Smithing-Pool 54.6 Mio, vom schlechteren Plan aus, 60 s strive): 255.8 h ohne, 231.9 h mit (Silver statt Bronze Bars). Werkzeuge: pairby.js (Stunden je Tätigkeit im besseren und schlechteren Plan), pairstrive.js, ev/fillprice.js.
+
+Beide Startwerte nach 60 s: 237.8 und 228.2 h (vorher 255.8 h). g18 (Mining-Pool + 5 Mio GP) findet der alte Weg gleich gut (79.7 gegen 82.0 h, ein Lauf je Kern).
+
+### Dauertest roam5 fertig (0.5.17, zweiter Teil: 550 Partien, 1'575 Neuplanungen)
+
+Kein Absturz. Lief alles wie erwartet (502): neuer Rest im Mittel 1.02 % kürzer, 3.2 % der Fälle über 1 %, 0.8 % über 3 % länger. Mit Zufall (464): 0.45 % kürzer, 1.7 % über 3 % länger. Hat der Spieler zwischendurch anderes getan oder etwas verbraucht (452): 2.1 % länger, 14.8 % über 3 %. Erster Plan Mitte 3.3 s, 90 % 10.7 s, 99 % 34 s.
+
+### Halb so viel Zeit fürs Anfangsrennen (ab3b, 118 Partien x 2, pmc88)
+
+`derby` mit [0, 3, 9, 15, 18, 28, 30] statt [0, 4, 18, 30, 35, 55, 60] Sekunden: nach 40 s 0.59 % kürzer (Mitte 0.42 %, 83 besser, 41 schlechter um über 1 %), am Ende (60 s) 0.22 %. Am meisten bei Plänen von 50 bis 200 Schritten (1.2 bis 2.3 %).
+
+### Frische Suche neben einem laufenden Plan (fr.q, pmc88)
+
+Derselbe Spielstand dreimal, je 60 s: A mit laufendem Plan, B frisch ohne ihn, C mit laufendem Plan und anderem Startwert. Ist der ausgebesserte Rest höchstens 1 % länger als vorher (124 Stände), bringt B neben A 0.6 %, C neben A ebenso viel: Eine zweite normale Suche ist gleich gut. Ist er über 10 % länger, hilft die frische stark (g46: 404 statt 505 h). Darum gilt ein Plan jetzt ab 6 % + 5 min als auseinandergefallen (`torn`, vorher 30 %) und bekommt daneben einen neuen Anfang; der ausgebesserte wird bis 30 % sofort gezeigt.
+
+### Kampf für Prayer-XP ohne Knochen (p52t)
+
+Ein Block mit dem Zeichen "geht ohne weiter" (`e`) kämpfte bei fehlenden Knochen ohne Gebete weiter. Ist das Ziel des Blocks selbst Prayer-XP, kommt er dann nie an: Meldung `no`, die die Reparatur nicht beheben kann, der ganze laufende Plan war verloren (g998: 10.26 -> 10.82 h). Jetzt fehlen in diesem Fall die Knochen, der Rest läuft wieder (10.58 h allein durch die Reparatur).
+
+### Welche Arbeit in `strive` bringt wie viel (jobstat.js, 23 schlechtere Pläne aus gap2, 4 x 10 s)
+
+Gewinn je Sekunde: excess 3.8 %, press 0.65, forgo 0.51, vend 0.30, heat 0.28, renounce 0.22, tidy 0.21, cut 0.18, anneal 0.14, hoist 0.10, eigene Linien 0.04. Ab der 20. Sekunde bekommen anneal und Linien aber 60 bis 80 % der Zeit. Ob andere Anteile besser sind, prüft tune.js: zufällige Einstellungen (110 Werte: Häufigkeit und Dauer jeder Arbeit, Häufigkeit jedes Zugs von anneal, Temperaturen, Reihenfolge am Anfang), im echten Worker, ausgewertet mit einer Regression (tunesum.py).
