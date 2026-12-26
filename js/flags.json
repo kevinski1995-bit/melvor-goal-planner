@@ -1,1 +1,72 @@
-{"bounds": 0, "check": {"tag": "try1", "parts": 120, "machines": [0, 1, 11], "cmds": [["js/grounds.js", "find", "$p/$n", "runs/status/grounds-$p.gz"], ["js/bases.js", "try", "$p/$n", "75"]]}}
+{
+ "bounds": 0,
+ "check": {
+  "tag": "pol17",
+  "parts": 360,
+  "machines": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   28,
+   30,
+   34,
+   42
+  ],
+  "cmds": [
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "c31ce541b05f50cbaa069e69e27fad61b467269e",
+    "ab1.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "c31ce541b05f50cbaa069e69e27fad61b467269e",
+    "roam4.q"
+   ],
+   [
+    "--max-old-space-size=2400",
+    "js/polish.js",
+    "$p/$n",
+    "240",
+    "@lab/h100.txt"
+   ],
+   [
+    "--max-old-space-size=2400",
+    "js/polish.js",
+    "$p/$n",
+    "240",
+    "@lab/tasks.txt"
+   ],
+   [
+    "--max-old-space-size=3000",
+    "js/polish.js",
+    "$p/$n",
+    "900",
+    "@lab/heads2.txt"
+   ],
+   [
+    "--max-old-space-size=2400",
+    "js/polish.js",
+    "$p/$n",
+    "90",
+    "@lab/rest.txt"
+   ]
+  ]
+ },
+ "least": {
+  "dung_Hall_of_Wizards": 14300
+ }
+}
