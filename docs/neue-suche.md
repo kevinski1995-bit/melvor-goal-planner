@@ -665,17 +665,37 @@ Um einen verlorenen Kampf zu gewinnen, darf `chances` auch Ausrüstung vorschlag
 
 ### Dungeon unter mehreren Zielen: schneller oder gründlicher Weg (pmc80)
 
-Zwei Wege führen zum ersten Plan. Der schnelle (`brisk`) lässt mehrere Reihenfolgen der gespeicherten Pläne gegeneinander antreten (`derby`) und geht dann in `strive`. Der gründliche passt den gespeicherten Plan als Ganzes an (`tried`, `refit`). Seit pmc74 ging ein Dungeon unter mehreren Zielen immer den schnellen Weg. 83 zufällige Partien mit je zwei Zufallszahlen (gleicher Spielstand, 40 s Rechenzeit, Werkzeug thresh.py) zeigen, dass die Länge entscheidet:
+Zwei Wege führen zum ersten Plan. Der schnelle (`brisk`) lässt mehrere Reihenfolgen der gespeicherten Pläne gegeneinander antreten (`derby`) und geht dann in `strive`. Der gründliche passt den gespeicherten Plan als Ganzes an (`tried`, `refit`). Seit pmc74 ging ein Dungeon unter mehreren Zielen immer den schnellen Weg. 109 zufällige Partien mit je zwei Zufallszahlen (gleicher Spielstand, 40 s Rechenzeit, Werkzeug thresh.py) zeigen, dass die Länge entscheidet:
 
-| Schritte des fertigen Plans | schnell gegen gründlich, am Ende |
-|---|---|
-| bis 50 | -3.2 % |
-| 50 bis 100 | -4.2 % |
-| 100 bis 150 | -2.5 % |
-| 150 bis 200 | -15.0 % |
-| 200 bis 250 | -19.2 % (Mitte +0.5 %) |
-| 250 bis 300 | +9.7 % |
-| 300 bis 400 | +5.5 % |
-| darüber | gleich |
+| Schritte des fertigen Plans | Partien | schnell gegen gründlich am Ende, Mittel | Mitte |
+|---|---|---|---|
+| bis 50 | 11 | -3.2 % | -2.7 % |
+| 50 bis 100 | 18 | -4.3 % | -2.0 % |
+| 100 bis 150 | 19 | -0.5 % | -2.6 % |
+| 150 bis 200 | 16 | -14.1 % | -6.0 % |
+| 200 bis 250 | 10 | -18.0 % | +0.3 % |
+| 250 bis 300 | 10 | +11.0 % | +9.2 % |
+| 300 bis 400 | 11 | +5.6 % | +6.4 % |
+| darüber | 14 | +0.8 % | 0 |
 
 Lange Listen haben Into the Mist (295 Schritte), Stronghold of the Gods (314), Impending Darkness (631) und "alle Skills auf 50" (276). Regel seit pmc80: Mit einem Dungeon unter den Zielen gilt der schnelle Weg nur, solange keine Liste über 250 Schritte hat.
+
+### Reihenfolge von Ausrüstung, Gegnern und Gebeten (p52j, nicht übernommen)
+
+Der Sprung bei der Elder Crown (202 auf 190 h nach 25 s) kommt aus dem Zug `armour` von `fray`, der als letzter der sieben Züge dran ist. Mit `armour` an zweiter Stelle kommt er nach 12 s. 138 Vergleiche in der Cloud (Kampf-Ziele allein und zu zweit, zwei Zufallszahlen, 60 bis 100 s) zeigen keinen Unterschied: Mitte 0.0 % nach 10, 20, 40 s und am Ende, 23-mal über 1 % besser, 22-mal schlechter. Die alte Reihenfolge bleibt.
+
+### Weniger Arbeit je Ausbesserung bei vielen Zielen (p52k)
+
+`mends` und `mendin` bauten bei jedem Mangel zwei Mengen aus allen Blöcken, um zu sehen, was sich geändert hat (3 bis 10 ms bei 12'000 Blöcken). `differ(was, g)` geht vom Anfang und vom Ende her nach innen und vergleicht nur, was dazwischen liegt (unter 1 ms). Ergebnis gleich (csame.js).
+
+### Tränke einer niedrigen Stufe als Ziel (`putby`, p52l)
+
+814 Ziele auf einmal bekamen über 9 Minuten keinen Plan. Nach rund 1'000 Ausbesserungen fehlten nur noch Tränke niedriger Stufe (eine Ranged Assistance Potion II, eine Melee Strength Potion III). Mit hoher Mastery gibt das Rezept nur noch die nächste Stufe, `bygone` braute sie darum rechtzeitig vorher, aber spätere Kämpfe tranken sie aus, und am Ende drehte sich die Reparatur 17'000-mal im Kreis. Neu lassen alle Blöcke nach dem Moment, in dem das Ziel erfüllt war, so viele liegen (`b`, im Mod `leave`), und gehen mit der besseren Stufe weiter. Dazu eine Notbremse in `repair`: derselbe Mangel über 300-mal zur gleichen Zeit heisst, dass dieser Versuch gescheitert ist.
+
+### Gemeinsames Gedächtnis für genau gerechnete Kämpfe (p52m)
+
+Bei 814 Zielen vergingen bis zum ersten Plan 230 bis 255 s (Uhr = CPU-Zeit). Gemessen mit `js/lab/tools/phases.py` (Zeiten von `amass`, `loan`, `refit`, `arrange`, `hail`): Ziele zusammenlegen (`amass`) 57 s, Plan auf Kredit (`loan`) 46 s, Ausbessern mit 662 Eingriffen 148 s. Rund 90 % davon war `bout`, der Kampf Schlag für Schlag (einige ms je Kampf). Jede Suche hatte dafür ein eigenes Gedächtnis (`brawls`) von 5'000 Einträgen, das beim Überlaufen ganz geleert wurde, darum wurden dieselben Kämpfe immer wieder gerechnet. Jetzt teilen sich alle Suchen eines Prozesses eines von 2 x 20'000 Einträgen (`T.reg.brawls`, Klasse `Store`: alte Hälfte fällt weg, statt alles auf einmal). Weil `bout` bei gleichem Schlüssel immer dieselben Zufallszahlen nimmt, bleibt jedes Ergebnis gleich (csame.js: Prüfsumme gleich). Der Kredit-Plan dauert so 14 statt 46 s, der erste Plan kommt nach 173 statt 230 bis 255 s.
+
+### Pech bei einem seltenen Fund (`jilt`, p52n, Vorlage pmc85)
+
+Der Plan rechnet mit Mittelwerten: Hat ein Plan nebenbei schon 93 % eines Chapeau Noir "gesammelt", kostet der Rest nur noch 0.75 h. Im Spiel gibt es das Stück oder es gibt es nicht. Wer Pech hatte, dessen Rest fing beim Neuplanen wieder bei null an: 11.3 h Golbin statt 0.75 h, "Alle Skills 60" 121.3 statt 112.6 h (Fund aus dem Dauertest, Partie g5). Dass es sich ohne das Stück mehr lohnt, fand die Suche in 20 s nicht, weil `omit` immer nur EINEN Schritt herausnimmt. `jilt(plan, sek)` nimmt alle Schritte für ein Ausrüstungsstück auf einmal heraus, dazu die Kämpfe, die es tragen müssen (über `P.part`), und flickt zweimal: nahe am alten Plan und frei (dabei darf der Plan zwischendurch 6 % länger sein). Beispiel: 119.7 -> 117.4 h in 4 s. Der Worker ruft es gleich nach dem ersten Plan auf, wenn der Rest über 0.2 % länger ist als erwartet, für höchstens 2.5 s.
