@@ -1,0 +1,13 @@
+0 2026-12-26T19:31:41 machine 3
+BAD g186 new Elite5 | 1 Max_Skillcape | fail {"type":"fail","id":1,"kind":"never","chain":[["item","melvorF:Max_Skillcape"],["skill","melvorD:Farming"]]}
+DUMP H4sIAAAAAAACA22SQWvDMAyF/4vOOayHXnwrK6WXwlgLO5QyFFd1RWwrc5SuJeS/jzaFzckuRnzI7z3J7qBRVALTwbW+n4H8RdLSLBx71huYl+KXNZrEi8vpq0jF0eUs4UnHcMWJAlZT3JwnzJPaCV1TKr0kyuAGHduccBzffG8j2f8ybQPrxGfbhiATjd2Z6TKGHyJH2+p0VkxhzBaqaKvcSRNFp+cMLulE0eZTrllr4agNmNlsPv8zGUZHx6z3LeGNUu7jn6gvIDweui+gFvFDxUqhGcqAqXqW8h3B7A8FuPohVmIc0osdFl627PXe0hfgBH0DZt+BgnkIwqAL5pliZTZ4/dxW7L3FmqCAr/v/mvWH/gdtczQ3hgIAAA==
+QUICK g186 1 - - - - - 0.4 | g186 new Elite5 | 1 Max_Skillcape
+BAD g186 new Elite5 | 1 Max_Skillcape | fail {"type":"fail","id":2,"kind":"never","chain":[["item","melvorF:Max_Skillcape"],["skill","melvorD:Farming"]]}
+DUMP H4sIAAAAAAACA22SQWvDMAyF/4vOOayHXnwrK6WXwlgLO5QyFFd1RWwrc5SuJeS/jzaFzckuRnzI7z3J7qBRVALTwbW+n4H8RdLSLBx71huYl+KXNZrEi8vpq0jF0eUs4UnHcMWJAlZT3JwnzJPaCV1TKr0kyuAGHduccBzffG8j2f8ybQPrxGfbhiATjd2Z6TKGHyJH2+p0VkxhzBaqaKvcSRNFp+cMLulE0eZTrllr4agNmNlsPv8zGUZHx6z3LeGNUu7jn6gvIDweui+gFvFDxUqhGcqAqXqW8h3B7A8FuPohVmIc0osdFl627PXe0hfgBH0DZt+BgnkIwqAL5pliZTZ4/dxW7L3FmqCAr/v/mvWH/gdtczQ3hgIAAA==
+QUICK g186 2 - - - - - 0.2 | g186 new Elite5 | 1 Max_Skillcape
+BAD g186 new Elite5 | 1 Max_Skillcape | fail {"type":"fail","id":3,"kind":"never","chain":[["item","melvorF:Max_Skillcape"],["skill","melvorD:Farming"]]}
+LONG g186 3 - - - - - 0.2 | g186 new Elite5 | 1 Max_Skillcape
+games 1 bad 3, 2 s of CPU
+QUICK g347 1 101.080 89.378 81.142 80.501 4.7 43.6 | g347 kko CasualTask63 | 400 Silver_Diamond_Ring | 104 steps
+QUICK g347 2 100.684 85.181 77.847 77.733 4.1 42.6 | g347 kko CasualTask63 | 400 Silver_Diamond_Ring | 125 steps
+games 1 bad 0, 88 s of CPU
