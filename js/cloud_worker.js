@@ -9,7 +9,11 @@ const flags = () => { try { return JSON.parse(fs.readFileSync(path.join(R, 'js/f
 /* what the lower bounds depend on: only a change there starts them again, a big goal takes 10 minutes */
 const basis = () => ['js/early.js', 'js/window.js', 'js/bound.js', 'js/core.js', 'js/tables.json.gz', 'js/flags.json', 'engine/window.py'].map(f => git('rev-parse', 'origin/cloud-runs:' + f).trim()).join()
 const run = (cmd, args, tag, env = {}) => new Promise(r => { const f = fs.openSync(`/tmp/worker_${tag}.log`, 'a'), p = spawn(cmd, args, { cwd: R, detached: true, stdio: ['ignore', f, f], env: { ...process.env, ...env } }); fs.closeSync(f); jobs.push(p); p.on('exit', c => { jobs = jobs.filter(q => q !== p); r(c) }) })
-const stop = () => { gen++; for (const p of jobs) try { process.kill(-p.pid) } catch { } }
+/* every process that was started from here, however deep: `timeout` puts what it starts into a group of its own, which a signal to the group of the shell does not reach */
+const below = () => { const up = new Map(), l = [process.pid]; for (const d of fs.readdirSync('/proc')) if (/^\d+$/.test(d)) try { const s = fs.readFileSync(`/proc/${d}/stat`, 'utf8'); up.set(+d, +s.slice(s.lastIndexOf(')') + 2).split(' ')[1]) } catch { } for (let k = 0; k < l.length; k++) for (const [p, q] of up) if (q === l[k]) l.push(p); return l.slice(1) }
+const stop = () => { gen++; const l = below(); for (const p of jobs) try { process.kill(-p.pid) } catch { } for (const p of l) try { process.kill(p) } catch { } }
+/* tests of a shared job (js/lab/far.js) that an earlier worker of this machine has left running */
+for (const d of fs.readdirSync('/proc')) if (/^\d+$/.test(d) && +d !== process.pid) try { if (/\/tmp\/m17\/\S*\.js/.test(fs.readFileSync(`/proc/${d}/cmdline`, 'utf8').replace(/\0/g, ' '))) process.kill(+d) } catch { }
 /* every core goes through its own share: early bounds, window bounds, then plans; so no core waits for the slowest one */
 const work = () => {
   const g = gen, big = i >= 10 && i % 2, own = process.env.BOUNDS === '0' || flags().bounds === 0 || i >= n ? 0 : cores; stage = own ? 'bounds' : 'plans'; let left = own; log(stage + (big ? ' big' : ''))
