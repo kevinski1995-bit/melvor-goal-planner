@@ -1,0 +1,4 @@
+/* node fixgenes.js <js/> <DUMP file> <n> <fixes to show> [from] [to]: the genes from..to after each of the first repairs */
+const [, , J, F, N, M, A, B] = process.argv, L = require('/tmp/m17/gamelib.js'), D = L.dump(F, +N || 0), G = L.load(J, D), H = 3600, Q = G.Q, T = G.T, nm = w => String(T.items[w] || w).split(':').pop()
+const old = Q.fix.bind(Q); let n = 0; const list = pl => pl.genes.slice(+A || 0, +B || 14).map((g, k) => '   ' + ((+A || 0) + k) + ' ' + G.sh(G.C.to(g)).slice(0, 110)).join('\n'); Q.fix = (pl, ...r) => { const w = (r.find(x => x && x.kind) || pl.why), z = old(pl, ...r); n++; if (n <= +M) { console.log('== fix', n, 'at', (pl.snap[pl.snap.length - 1][0] / H).toFixed(2), 'gene', w.k, w.kind, nm(w.what), Math.round(100 * w.amt) / 100, 'returns', z); console.log(list(pl)) } else process.exit(); return z }
+G.plan(D.genes, 60, Infinity)
