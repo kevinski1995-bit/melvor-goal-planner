@@ -1,0 +1,8 @@
+0 2026-12-26T17:27:22 machine 11
+FIT g353 lists 8 fail 0 | duel 8 120 12 02 01 012 0 1 2 13,6,10 | 0=29: 8.3 0.2s | 1=raw: >11.2 0.0s | 2=23: 8.0 0.0s | 3=19: 8.2 0.0s | 4=29: 8.2 0.0s | 5=13: 8.0 0.0s | 6=raw: >10.8 0.0s | 7=raw: >10.8 0.0s | first 5.5 s 8.3 h | g353 att30 step 4 of 19 | 1000000 GP + 20000 GP + own shop:Black_Fishing_Rod
+QUICK g353 1 8.008 8.008 8.008 8.008 5.5 5.8 | g353 att30 step 4 of 19 | 1000000 GP + 20000 GP + own shop:Black_Fishing_Rod | 17 steps
+BAD g713 mast_Fletching_Potion99 step 3 of 33 | mastery Basic_Soup 30 + mastery Raw_Sardine 30 + 5x Bandit_Base + pool Mining 110000 + mastery Lemon_Cake 30 | fail {"type":"fail","id":2,"kind":"never","chain":[["mastery","melvorF:Lemon_Cake"]]}
+QUICK g713 1 - - - - - 0.2 | g713 mast_Fletching_Potion99 step 3 of 33 | mastery Basic_Soup 30 + mastery Raw_Sardine 30 + 5x Bandit_Base + pool Mining 110000 + mastery Lemon_Cake 30
+FIT g1073 lists 6 fail 0 | duel 6 01 01L 0 1 10L 10 118,214 | 0=330: 62.9 3.0s | 1=250: 59.9 1.8s | 2=118: 68.7 3.0s | 3=212: 56.6 0.8s | 4=250: 59.2 1.1s | 5=330: 58.7 1.2s | first 2.7 s 62.9 h | g1073 fletch70 step 9 of 43 | Ranged 60 + all 40
+QUICK g1073 1 59.867 56.590 56.989 56.989 2.7 21.4 | g1073 fletch70 step 9 of 43 | Ranged 60 + all 40 | 215 steps
+games 3 bad 1, 30 s of CPU
