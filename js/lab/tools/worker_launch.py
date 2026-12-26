@@ -204,4 +204,23 @@ r("[...new Map([...orders, heads.map((l, i) => i)].map(o => [o.join(), o])).valu
 r("P.fitout(from(l))), 6 + 4 * duel.length, says)", "P.fitout(from(l))), [0, 0, 18, 30, 35, 55, 60][Math.min(6, duel.length)], says)")
 r(".map(l => P.fitout(from(l)))", ".map(l => () => P.fitout(from(l)))")      # pmc49: each list when its turn comes
 r("P.until = Date.now() + (heads.flat().length > 300 ? 70000 : 40000); try { const says", "P.until = Date.now() + (orders.length > 1 ? 90000 : 40000); try { const says")
+# pmc50: several goals: searches side by side (m.mates of them, from setup.mjs) share the beginnings out instead of all comparing the same ones; every = all orders, orders = those of this search. The others are only tried when nothing else gains
+r("N = 6; return (m.mate === 1 && d.length > N ?", "N = 6; return (m.mates > 1 ? d : m.mate === 1 && d.length > N ?")
+r("orders = m.goals.length > 1 ? ordered() : [], ways", "every = m.goals.length > 1 ? ordered() : [], orders = m.mates > 1 && every.length > 1 ? every.filter((_, i) => !i || i % m.mates === (m.mate || 0)) : every, ways")
+r("[...orders, heads.map((l, i) => i)]", "[...orders, ...every, heads.map((l, i) => i)]")
+r("duel = orders.length > 1 ? ways.slice(0, orders.length) : []; take(m.mate > 1 && scratch(10) || duel.length > 1 && P.derby(", "duel = every.length > 1 ? ways.slice(0, orders.length) : []; take(m.mate > 1 && !(m.mates > 1 && duel.length) && scratch(10) || duel.length && P.derby(")
+r("[0, 0, 18, 30, 35, 55, 60]", "[0, 4, 18, 30, 35, 55, 60]")
+r("if (duel.length > 1) P.offer(like.slice(duel.length).filter(l => !duel.some", "if (duel.length) P.offer(like.slice(duel.length).filter(l => !heads.includes(l) && !duel.some")
+r("orders.length > 1 && heads.flat().length <= 700", "every.length > 1 && heads.flat().length <= 700")
+r("(orders.length < 2 || best.genes.length <= 300)", "(every.length < 2 || best.genes.length <= 300)")
+r("(orders.length > 1 ? 90000 : 40000)", "(every.length > 1 ? 90000 : 40000)")
+# pmc52: the favourite comes first in every search: what is far behind it gets no turn (p39c.py)
+r("(m.mate ? duel.slice().reverse() : duel)", "(m.mate && !(m.mates > 1) ? duel.slice().reverse() : duel)")
+# pmc53: every list also as it is (raw), for the first look (p39e.py); six lists for all searches together
+r(".map(l => () => P.fitout(from(l)))", ".map(l => Object.assign(() => P.fitout(from(l)), { raw: () => from(l) }))")
+r("return (m.mates > 1 ? d : m.mate === 1 && d.length > N ?", "return (!(m.mates > 1) && m.mate === 1 && d.length > N ?")
+# pmc54: the core knows which of the searches it is (p39f.py)
+r("p.occ = m.state.occ || 0;", "p.occ = m.state.occ || 0; p.mate = m.mate || 0;")
+# pmc55: a small step is only stretched to what one action of the NEXT step takes that uses its item up, and not when the item is made again before that (cooking 4 shrimps at hour 2 became 50, because a tablet at hour 802 takes 50 at once)
+r("const n = out.findIndex((y, m) => m > k && y.each && y.each.some(z => z[0] === b.cond.item)); if (n > 0)", "const n = out.findIndex((y, m) => m > k && (y.each && y.each.some(z => z[0] === b.cond.item) || y.cond && y.cond.t === 'item' && y.cond.item === b.cond.item || b.act && y.act === b.act)); if (n > 0 && out[n].each && out[n].each.some(z => z[0] === b.cond.item))")
 open(p,'w').write(s); print('ok')

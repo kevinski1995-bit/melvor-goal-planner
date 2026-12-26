@@ -33,5 +33,9 @@ const push = (branch, text) => { unlock(); const dirs = ['runs/plans', ...['runs
 module.exports = { sync, push, unpack, bounds, git }
 if (require.main === module) {
   const many = process.argv[2] === 'workers'; if (many) { unlock(); git('fetch', '-q', '--prune', 'origin') }      // all branches at once: one by one took a minute
-  for (const b of many ? git('for-each-ref', '--format=%(refname:lstrip=3)', 'refs/remotes/origin').split('\n').filter(b => /^(cloud-w|claude\/project-thread-|pc-runs)/.test(b)) : [process.argv[2]]) try { console.log(new Date().toISOString().slice(11, 19), b, JSON.stringify(sync(b, process.argv[3] === 'code', many)), 'bounds', bounds(b)) } catch (e) { console.log(b, 'not readable', String(e.message).slice(0, 200)) }
+  const F = path.join(R, '.git', 'synced.json'); let seen = {}; if (many) try { seen = JSON.parse(fs.readFileSync(F)) } catch { }      // the commit of each branch that was taken in last: a computer that has pushed nothing since then has nothing new (to compare 2'185 plans again took 4 s of work for each of 25 computers)
+  for (const b of many ? git('for-each-ref', '--format=%(refname:lstrip=3)', 'refs/remotes/origin').split('\n').filter(b => /^(cloud-w|claude\/project-thread-|pc-runs)/.test(b)) : [process.argv[2]]) try {
+    const at = many ? git('rev-parse', 'origin/' + b).trim() : ''; if (many && seen[b] === at) continue
+    console.log(new Date().toISOString().slice(11, 19), b, JSON.stringify(sync(b, process.argv[3] === 'code', many)), 'bounds', bounds(b)); if (many) { seen[b] = at; fs.writeFileSync(F, JSON.stringify(seen)) }
+  } catch (e) { console.log(b, 'not readable', String(e.message).slice(0, 200)) }
 }
