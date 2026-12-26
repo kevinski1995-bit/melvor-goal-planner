@@ -221,4 +221,6 @@ r(".map(l => () => P.fitout(from(l)))", ".map(l => Object.assign(() => P.fitout(
 r("return (m.mates > 1 ? d : m.mate === 1 && d.length > N ?", "return (!(m.mates > 1) && m.mate === 1 && d.length > N ?")
 # pmc54: the core knows which of the searches it is (p39f.py)
 r("p.occ = m.state.occ || 0;", "p.occ = m.state.occ || 0; p.mate = m.mate || 0;")
+# pmc55: a small step is only stretched to what one action of the NEXT step takes that uses its item up, and not when the item is made again before that (cooking 4 shrimps at hour 2 became 50, because a tablet at hour 802 takes 50 at once)
+r("const n = out.findIndex((y, m) => m > k && y.each && y.each.some(z => z[0] === b.cond.item)); if (n > 0)", "const n = out.findIndex((y, m) => m > k && (y.each && y.each.some(z => z[0] === b.cond.item) || y.cond && y.cond.t === 'item' && y.cond.item === b.cond.item || b.act && y.act === b.act)); if (n > 0 && out[n].each && out[n].each.some(z => z[0] === b.cond.item))")
 open(p,'w').write(s); print('ok')
