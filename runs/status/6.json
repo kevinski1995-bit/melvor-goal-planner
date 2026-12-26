@@ -1,18 +1,18 @@
 {
- "time": "2026-12-24T12:18",
- "stage": "plans",
+ "time": "2026-12-26T11:05",
+ "stage": "check",
  "cores": 4,
- "jobs": 2,
- "load": 5.4,
- "free": 8.1,
- "lp": true,
+ "jobs": 4,
+ "load": 7.8,
+ "free": 12.6,
+ "lp": null,
  "trade": [
-  "12:01:12 all90      919.78 -> 919.78 h, 127 s | 282.43 to 532.31 h: 919.78 -> 919.78 h, free 222.92, program 225.92, 0 of 0 exchanges",
   "12:03:10 all99      1618.75 -> 1618.75 h, 117 s | 4.35 to 473.71 h: 1618.75 -> 1618.75 h, free 447.07, program 445.92, 0 of 0 exchanges",
   "12:08:22 all90      919.78 -> 919.78 h, 221 s | 278.83 to 440.21 h: 919.78 -> 919.78 h, free 143.04, program 142.16, 0 of 7 exchanges",
   "12:15:59 all99      1618.75 -> 1618.52 h, 456 s | 388.47 to 1090.02 h: 1618.75 -> 1618.75 h, free 590.96, program 583.74, 0 of 3 exchanges",
   "12:16:17 item_Ancient_Platelegs_T_G 161.49 -> 161.49 h, 17 s | 46.91 to 106.91 h: 161.49 -> 161.49 h, free 33.74, program 33.74, 0 of 0 exchanges",
-  "12:18:09 all99      1618.52 -> 1618.52 h, 112 s | 290.15 to 609.40 h: 1618.52 -> 1618.52 h, free 262.62, program 262.17, 0 of 0 exchanges"
+  "12:18:09 all99      1618.52 -> 1618.52 h, 112 s | 290.15 to 609.40 h: 1618.52 -> 1618.52 h, free 262.62, program 262.17, 0 of 0 exchanges",
+  "12:19:48 all90      919.71 -> 919.71 h, 98 s | 12.55 to 193.40 h: 919.71 -> 919.71 h, free 199.74, program 199.28, 0 of 0 exchanges"
  ],
  "plans": [
   "12:13:21 summ40     6.030 -> 6.030 h 42 blocks 525",
