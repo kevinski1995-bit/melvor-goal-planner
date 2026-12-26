@@ -16,10 +16,11 @@ for a in sys.argv[1:]:
 print(len(R),'games')
 def kind(c,n):
     k=len(c.replace('L','')); return 'all' if k==n else 'one' if k==1 else 'less%d'%(n-k) if k>2 or n-k==1 else 'two'
-W=collections.Counter(); G=collections.defaultdict(list); tot=[]; add={k:[] for k in ('singles','pairs','both','big1','big2')}
+N=[]; W=collections.Counter(); G=collections.defaultdict(list); tot=[]; add={k:[] for k in ('singles','pairs','both','big1','big2')}
 for g,n,o,T,S,h,name,first in R:
     base=min([T[i][0] for i in range(6) if i in T and not T[i][1]] or [None])
-    if base is None: print('g%d no base'%g,name[:100]); continue
+    if base is None: N.append((g,n,min([t[0] for t in T.values() if not t[1]] or [0]),h,name)); continue
+    if base<=0: continue
     ex={i:t[0] for i,t in T.items() if i>=0 and not t[1]}
     hl=[int(x) for x in h.split(',')]; low=sum(1 for c in o if 'L' in c)
     sing={i:t for i,t in ex.items() if i>5 and len(o[i])==1}; pair={i:t for i,t in ex.items() if i>5 and len(o[i])==2}
@@ -32,7 +33,10 @@ for k,v in add.items():
     if v: print('%-8s mean %+.2f %%, better by >1 %%: %d, >5 %%: %d of %d'%(k,100*sum(v)/len(v),sum(x<-.01 for x in v),sum(x<-.05 for x in v),len(v)))
 print('the best list was:',dict(W))
 for n in (2,3,5):
-    v=[math.log(min([t[0] for i,t in T.items() if not t[1]])/min([t[0] for i,t in T.items() if i<6 and not t[1]] or [1e9])) for g,m,o,T,S,h,name,first in R if m==n and any(i<6 and not t[1] for i,t in T.items())]
+    v=[math.log(min([t[0] for i,t in T.items() if not t[1]])/min([t[0] for i,t in T.items() if i<6 and not t[1]] or [1e9])) for g,m,o,T,S,h,name,first in R if m==n and any(i<6 and not t[1] for i,t in T.items()) and min(t[0] for t in T.values())>0]
     if v: print(n,'goals:',len(v),'mean %+.2f %%'%(100*sum(v)/len(v)))
 tot.sort()
 for d,g,n,c,a,b,h,name in tot[:14]: print('%+.1f %% g%d best %s  %.1f -> %.1f | %s | %s'%(100*d,g,c,a,b,h,name[:120]))
+
+print('no usual list was ready in time:',len(N))
+for z in N: print('  g%d goals %d best other %.1f h | %s | %s'%(z[0],z[1],z[2],z[3],z[4][:130]))
