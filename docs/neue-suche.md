@@ -748,3 +748,41 @@ Eine Suche von 40 s gegen den besten bekannten Plan: Mitte 1.31 % (gap1: 1.89), 
 ### Mastery-Pool füllen: anderer Weg für die Hauptsache (p52s)
 
 `detour` in `strive` nimmt die längste Sache des Plans (`mainly`) und baut sie auf einem anderen Weg neu (`roads`, `graft`). Das galt für Gegenstände, GP und Erfahrung, nicht für Pool-Ziele. Ein einzelner Tausch der Aktion half dort nie: Der neue Weg braucht anderes Material, und das alte (52 h Kupfer und Zinn) blieb im Plan stehen, also war der Plan erst einmal länger. Jetzt gilt es auch für `fill` (Schlüssel -1000 - Skill), die heutige Aktion ist als Weg ausgeschlossen, und `excess` nimmt das alte Material sofort heraus. g7 (Smithing-Pool 54.6 Mio, vom schlechteren Plan aus, 60 s strive): 255.8 h ohne, 231.9 h mit (Silver statt Bronze Bars). Werkzeuge: pairby.js (Stunden je Tätigkeit im besseren und schlechteren Plan), pairstrive.js, ev/fillprice.js.
+
+Beide Startwerte nach 60 s: 237.8 und 228.2 h (vorher 255.8 h). g18 (Mining-Pool + 5 Mio GP) findet der alte Weg gleich gut (79.7 gegen 82.0 h, ein Lauf je Kern).
+
+### Dauertest roam5 fertig (0.5.17, zweiter Teil: 550 Partien, 1'575 Neuplanungen)
+
+Kein Absturz. Lief alles wie erwartet (502): neuer Rest im Mittel 1.02 % kürzer, 3.2 % der Fälle über 1 %, 0.8 % über 3 % länger. Mit Zufall (464): 0.45 % kürzer, 1.7 % über 3 % länger. Hat der Spieler zwischendurch anderes getan oder etwas verbraucht (452): 2.1 % länger, 14.8 % über 3 %. Erster Plan Mitte 3.3 s, 90 % 10.7 s, 99 % 34 s.
+
+### Halb so viel Zeit fürs Anfangsrennen (ab3b, 118 Partien x 2, pmc88)
+
+`derby` mit [0, 3, 9, 15, 18, 28, 30] statt [0, 4, 18, 30, 35, 55, 60] Sekunden: nach 40 s 0.59 % kürzer (Mitte 0.42 %, 83 besser, 41 schlechter um über 1 %), am Ende (60 s) 0.22 %. Am meisten bei Plänen von 50 bis 200 Schritten (1.2 bis 2.3 %).
+
+### Frische Suche neben einem laufenden Plan (fr.q, pmc88)
+
+Derselbe Spielstand dreimal, je 60 s: A mit laufendem Plan, B frisch ohne ihn, C mit laufendem Plan und anderem Startwert. Ist der ausgebesserte Rest höchstens 1 % länger als vorher (124 Stände), bringt B neben A 0.6 %, C neben A ebenso viel: Eine zweite normale Suche ist gleich gut. Ist er über 10 % länger, hilft die frische stark (g46: 404 statt 505 h). Darum gilt ein Plan jetzt ab 6 % + 5 min als auseinandergefallen (`torn`, vorher 30 %) und bekommt daneben einen neuen Anfang; der ausgebesserte wird bis 30 % sofort gezeigt.
+
+### Kampf für Prayer-XP ohne Knochen (p52t)
+
+Ein Block mit dem Zeichen "geht ohne weiter" (`e`) kämpfte bei fehlenden Knochen ohne Gebete weiter. Ist das Ziel des Blocks selbst Prayer-XP, kommt er dann nie an: Meldung `no`, die die Reparatur nicht beheben kann, der ganze laufende Plan war verloren (g998: 10.26 -> 10.82 h). Jetzt fehlen in diesem Fall die Knochen, der Rest läuft wieder (10.58 h allein durch die Reparatur).
+
+### Welche Arbeit in `strive` bringt wie viel (jobstat.js, 23 schlechtere Pläne aus gap2, 4 x 10 s)
+
+Gewinn je Sekunde: excess 3.8 %, press 0.65, forgo 0.51, vend 0.30, heat 0.28, renounce 0.22, tidy 0.21, cut 0.18, anneal 0.14, hoist 0.10, eigene Linien 0.04. Ab der 20. Sekunde bekommen anneal und Linien aber 60 bis 80 % der Zeit. Ob andere Anteile besser sind, prüft tune.js: zufällige Einstellungen (110 Werte: Häufigkeit und Dauer jeder Arbeit, Häufigkeit jedes Zugs von anneal, Temperaturen, Reihenfolge am Anfang), im echten Worker, ausgewertet mit einer Regression (tunesum.py).
+
+### Kurz aufräumen, bevor ein laufender Plan beurteilt wird (pmc90)
+
+Nach einer Störung (anderer Bestand, Pech, etwas fehlt) setzt die Reparatur ein, was fehlt, nimmt aber nichts heraus. `exfit.js` misst an 45 gesammelten Fällen, was 1 s `excess`, 1 s `cutback` und `tidy` danach bringen: g291 243.2 -> 104.1 h, g216 65.3 -> 3.6, g49 31.5 -> 27.7, g102 99.8 -> 87.9, g59 44.6 -> 40.6, g340 18.7 -> 16.2. Darum: Der ausgebesserte Plan wird bis 30 % sofort gezeigt, dann kommt dieses Aufräumen (höchstens 2.4 s, bis 300 Schritte), danach `jilt` (geht es ohne das Ausrüstungsstück besser, das jetzt teuer geworden ist?), und erst dann die Frage, ob er auseinandergefallen ist (`torn`). `jilt` stand vorher nur im Zweig für heile Pläne: "Alle Skills 60" mit Pech beim Chapeau Noir (10.5 h statt 0.75 h) blieb bei 121.3 h, ohne den Hut sind es 114.8 h.
+
+### "1'000'000 GP" zusammen mit einem Mastery-Ziel: alle Anfänge verloren (p52u)
+
+Der letzte Block der Bibliothekspläne gp100k und gp1m heisst "bis das Ziel erreicht ist". `play` hielt es für Fortschritt, dass die Aktion den Mastery-Pool ihres Skills füllt, sobald irgendein Mastery-Ziel gesetzt ist, auch in einem anderen Skill. "Von MAN stehlen, bis das Ziel erreicht ist" lief so 1e71 Sekunden, die Reparatur kann das nicht beheben (`no`), und jede Liste des Anfangsrennens war verloren (`fit none`). Jetzt zählt es nur, wenn in diesem Skill noch eine Mastery offen ist. 5 Mio. GP + Magic 99 + Mastery Earth Adept Wizard Bottoms 99 + 1 Mio. GP: erster Plan 347 h nach 10 s statt 388 h nach 14 s. In den Zufallspartien trifft das 39 von 1'590. Gefunden mit trace6.js (env DERBY=1: was jede Liste des Rennens ergibt), `fits.js` macht dasselbe für beliebig viele Zufallspartien.
+
+### Womit ein Plan für mehrere Ziele beginnt (fits.js, env SUBS=1)
+
+Bisher standen in jeder Liste des Rennens die Pläne aller Ziele (oder aller bis auf eines) hintereinander. Beispiele, bei denen weniger besser ist: Magic 99 allein, der Rest von der Reparatur dahinter gesetzt, 335.8 h statt 346.6 h für die beste Reihenfolge aller; g138 (zwei Sternbilder, Summoning-Pool, Mastery, Dungeon): 252.6 h aus zwei von fünf Plänen statt 347 h. SUBS=1 probiert alle einzeln und alle Paare; Auswertung fitsum.py.
+
+### Zwillinge: Ziele mit gleichem Aufbau (js/twins.js)
+
+Die Bibliothek hatte jeden Plan für sich gesucht. Mastery 99 von Earth Adept Wizard Bottoms brauchte 104 h (die Aktion selbst), die Robes mit demselben Rezept 128 h (alles aus dem Pool). `twins.js` überträgt die Pläne der ähnlichsten Ziele desselben Skills: Aktion, Produkt und (zweiter Versuch) Material samt dessen Aktion werden ausgetauscht, Mengen im Verhältnis, Levelschwelle angepasst; dann Reparatur, kurzes Aufräumen, die zwei besten je eine Weile `strive`. Probe: Robes 128.2 -> 103.5 h, Fire Adept Boots 128.5 -> 107.8 h; 6 zufällige Ziele: 4 kürzer, zusammen -1.2 %.
