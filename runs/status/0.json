@@ -1,10 +1,10 @@
 {
- "time": "2026-12-26T10:41",
+ "time": "2026-12-26T10:46",
  "stage": "check",
  "cores": 4,
  "jobs": 4,
- "load": 7.4,
- "free": 7.3,
+ "load": 6.8,
+ "free": 8.6,
  "plans": [
   "03:55:13 all99      1472.334 -> FAIL TypeError: Cannot read properties of undefined (reading 'length')     at Search.gearFor (/home/user/gpw/js/planner.js:51:17)     at aims (/home/user/gpw/js/spread.js:25:170)",
   "03:56:17 range80    54.942 -> 54.516 h 180 blocks 54  54.9",
