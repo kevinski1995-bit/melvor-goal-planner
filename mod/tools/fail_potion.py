@@ -1,0 +1,2 @@
+f='mod/src/worker.js';s=open(f).read();a="const w = P.why || {}; return send({ type: 'fail', id: m.id, kind: w.kind || '?',";print(s.count(a))
+s=s.replace(a,"const w = P.why || {}, low = m.goals.map(g => g.t === 'item' ? ix.item.get(g.item) : undefined).find(i => i !== undefined && P.brew(P.start_, i) >= 0); if (low !== undefined) return send({ type: 'fail', id: m.id, kind: 'potion', what: T.items[low], now: T.items[P.brew(P.start_, low)] }); return send({ type: 'fail', id: m.id, kind: w.kind || '?',");open(f,'w').write(s)

@@ -225,11 +225,11 @@ const from = l => { const o = []; for (const x of l) try { o.push(C.from(x)) } c
 const OPEN = new Set(['g0', 'g1', 't', 'dt', 'sells', 'n', 'xp', 'xp1', 'needs', 'mats', 'price', 'cond', 'luck', 'spend', 'pool', 'late', 'anew']), plain = b => JSON.stringify(b, (k, v) => OPEN.has(k) ? undefined : v)      // what may differ
 /* is step b only the rest of step x, the one before it? Then x goes on until the end of b, and b is dropped. Not where x asks for a number of items or marks that b does not ask for too, and not where b sells something first */
 function alike(x, b) {
-  const c = x && x.cond, d = b.cond; if (!c || x.k !== 'do' || x.act !== b.act || !d || b.sells.length || plain(x) !== plain(b)) return false
+  const c = x && x.cond, d = b.cond; if (!c || x.k !== 'do' || x.act !== b.act || !d || b.sells.length && !(x.money && b.money && c.t === 'gp' && d.t === 'gp' && d.qty >= c.qty) || plain(x) !== plain(b)) return false
   const luck = z => z.t === 'item' || z.t === 'marks', same = c.t === d.t && c.item === d.item && c.mark === d.mark && c.skill === d.skill && c.action === d.action
   if (c.t === 'pool' || d.t === 'pool' || c.t === 'fill' || luck(c) && !(same && d.qty >= c.qty) || (c.t === 'gp') !== (d.t === 'gp') || luck(d) && !luck(c) && c.t !== 'time' && b.dt < 0.1 * x.dt) return false      // (a level before a number of items: with good luck the items are there too early)
   const sum = (l, m) => { const o = new Map(l); for (const [i, q] of m) o.set(i, (o.get(i) || 0) + q); return [...o] }
-  Object.assign(x, { g1: b.g1, dt: x.dt + b.dt, n: x.n + b.n, xp: x.xp + b.xp, xp1: b.xp1, needs: sum(x.needs, b.needs), mats: sum(x.mats, b.mats), price: Math.max(x.price, b.price), cond: d }); if (b.pool) x.pool = true
+  Object.assign(x, { g1: b.g1, dt: x.dt + b.dt, n: x.n + b.n, xp: x.xp + b.xp, xp1: b.xp1, needs: sum(x.needs, b.needs), mats: sum(x.mats, b.mats), price: Math.max(x.price, b.price), cond: d, sells: sum(x.sells, b.sells) }); if (b.pool) x.pool = true
   for (const k of ['luck', 'late', 'anew']) if (b[k] && b[k].length) x[k] = [...new Set([...(x[k] || []), ...b[k]])]; if (b.spend && b.spend.length) x.spend = [...new Map([...(x.spend || []), ...b.spend])]; return true
 }
 function show(P, pl) {
@@ -256,16 +256,17 @@ function show(P, pl) {
     b.cond = { xp: () => ({ t: 'xp', skill: S(u[1]), xp: u[2], level: P.level(u[2] + 1e-3) }), have: () => ({ t: 'item', item: I(u[1]), qty: Math.max(1, Math.ceil(u[2] - 1e-3)) }), gp: () => ({ t: 'gp', qty: Math.ceil(u[2]) }), mxp: () => ({ t: 'mastery', action: T.mids[u[1]], skill: S(T.mskill[u[1]]), xp: u[2], level: P.level(u[2] + 1e-3) }), marks: () => ({ t: 'marks', mark: T.marks[u[1]], qty: Math.max(1, Math.ceil(u[2] - 1e-3)) }), pool: () => ({ t: 'pool', skill: S(u[1]), rest: u[2] || 0 }), fill: () => ({ t: 'fill', skill: S(u[1]), xp: u[2] }) }[u[0]]?.() || { t: 'time' }
     if (k === pl.genes.length - 1) {      // the last block ends with the goal, which can be earlier than its own condition
       const G = P.goal, x = u[0] === 'xp' && s1.xp[u[1]] < u[2] - 1 && G.xp.find(z => z[0] === u[1]), i = u[0] === 'have' && s1.items[u[1]] < u[2] - 1e-3 && G.items.find(z => z[0] === u[1]), m = u[0] === 'mxp' && s1.mxp[u[1]] < u[2] - 1 && G.mxp.find(z => z[0] === u[1])
-      if (x || m) { const y = (x || m)[1]; Object.assign(b.cond, { xp: y, level: P.level(y + 1e-3) }) } else if (i) b.cond.qty = i[1]; else if (u[0] === 'gp' && G.gp) b.cond.qty = G.gp
+      const w = u[0] === 'have' && !G.items.some(z => z[0] === u[1]) && G.items.find(z => s0.items[z[0]] < z[1] - 1e-3 && s1.items[z[0]] >= z[1] - 1e-3)
+      if (w) b.cond = { t: 'item', item: I(w[0]), qty: Math.ceil(w[1] - 1e-3) }; else if (x || m) { const y = (x || m)[1]; Object.assign(b.cond, { xp: y, level: P.level(y + 1e-3) }) } else if (i) b.cond.qty = i[1]; else if (u[0] === 'gp' && G.gp) b.cond.qty = G.gp
       else if ((u[0] === 'xp' ? s1.xp[u[1]] < u[2] - 1 : u[0] === 'have' ? s1.items[u[1]] < u[2] - 1e-3 : u[0] === 'mxp' ? s1.mxp[u[1]] < u[2] - 1 : false)) b.cond = G.fill && G.fill.length && s0.pool[G.fill[0][0]] < G.fill[0][1] ? { t: 'fill', skill: S(G.fill[0][0]), xp: G.fill[0][1] } : G.gp && !G.items.length && !G.xp.length ? { t: 'gp', qty: G.gp } : { t: 'time' }
     }
     b.money = P.earns(u); b.stock = !b.money && P.apart(g)      // a step for GP: what it makes is sold; one that gathers for it
-    if (P.apart(g) && b.cond.t === 'item' && s0.hold && P.enough[u[1]] === Infinity) b.cond.qty = Math.ceil(b.cond.qty + Math.min(P.heldof(s0, u[1]), s0.items[u[1]]) - 1e-3)
+    if (P.apart(g) && b.cond.t === 'item' && b.cond.item === I(u[1]) && s0.hold && P.enough[u[1]] === Infinity) b.cond.qty = Math.ceil(b.cond.qty + Math.min(P.heldof(s0, u[1]), s0.items[u[1]]) - 1e-3)
     if (u[0] === 'goal') { const G = P.goal; b.cond = G.gp && !G.xp.length && !G.items.length ? { t: 'gp', qty: G.gp } : { t: 'time' } }
     if (combat) {
       if (g.e) b.easy = true; const v = P.vars[ci], names = l => l.map(p => T.prayers[p].id), sp = T.styles[a0.style].at === 'magic' ? v.spl >= 0 ? P.spellOf(s0, v.spl) : P.spell(s0, P.levels(s0)[P.cs.indexOf(P.MAG)]) : null, way = z => (T.styles[z].ns || 'melvorD:') + z, eats = P.T.food.map(f => f[0]).filter(i => used.has(i)).map(I)
       Object.assign(b, { mon: a0.dung === undefined && !r.sets ? a0.mon : null, dungeon: a0.event ? a0.mon.slice(8) : a0.dung === undefined ? null : T.dung[a0.dung].id, style: way(a0.style), gear: r.worn.map(I), prayers: names(v.pr), pot: v.pot >= 0 && there(T.cpots[v.pot].i) ? I(T.cpots[v.pot].i) : null, tabs: v.fam.map(f => T.cfam[f].i).filter(there).map(I), cons: v.con >= 0 && there(T.ccons[v.con].i) ? [I(T.ccons[v.con].i)] : [], passive: r.pas >= 0 ? I(r.pas) : null, task: v.task || r.task ? T.slay[P.tierOf(T.mon[a0.mon] || {})]?.id || null : null, food: eats })
-      if (!b.dungeon && !b.sets) b.late = r.worn.filter(i => !(s0.items[i] >= 1)).map(I)      // loot of this very fight that is worn from then on
+      if (!b.dungeon && !b.sets) b.late = r.worn.filter(i => !(s0.items[i] >= 0.999)).map(I)      // loot of this very fight that is worn from then on
       if (r.stats && r.stats.flee) b.flee = r.stats.flee      // the fight starts anew once so many percent of the hitpoints are gone
       if (r.outs) b.outs = r.outs.map(([m, l, p]) => [m.replace(/^mist:|^sh:\w+:/, ''), l.map(I), p >= 0 ? I(p) : null])      // gear for every monster of a dungeon
       if (a0.tasks !== undefined) {      // tasks of a tier: each monster with its own gear, long = the task is made longer
@@ -278,7 +279,7 @@ function show(P, pl) {
       })
       b.ch = r.stats && r.stats.ch      // the most that a piece of food heals in this fight, in the unit of the tables
       if (sp) { b.spell = sp.id.replace('~', ''); b.combo = sp.id.endsWith('~') } b.aurora = v.aur >= 0 ? T.auras[v.aur].id : null; b.curse = v.cur >= 0 ? T.curses[v.cur].id : null
-    } else if (!course) { const c = a.combos[ci] || a.combos[g.c], l = steps[steps.length - 1][2]; b.gear = [...new Set(l.map(z => z[0]).concat(c.use).map(I))]; b.cons = c.cons.map(z => z[0]).filter(there).map(I)
+    } else if (!course) { const c = a.combos[ci] || a.combos[g.c], l = steps[steps.length - 1][2]; b.gear = [...new Set(l.map(z => z[0]).concat(c.use).map(I))]; b.late = l.map(z => z[0]).filter(i => !(s0.items[i] >= 0.999)).map(I); b.cons = c.cons.map(z => z[0]).filter(there).map(I)
       if (s0.items[T.mist] >= 1) { const seen = new Set(); for (const [i, s] of l) { if (seen.has(s) && T.pas.includes(i)) b.passive = I(i); seen.add(s) } }      // the second piece of a slot belongs in the passive slot
       b.bf = c.bf || 0; b.pot = c.pot && there(c.pot[0]) ? I(c.pot[0]) : null; b.tabs = c.tabs.map(f => f[0]).filter(there).map(I); b.inp = a.inp.map(z => I(z[0])); b.product = a.out.length ? I(a.out[0][0]) : null
       if (a.turns) b.turns = a.turns.map(x => x.id); if (g.e) b.easy = true; if (a.kind === 'altmagic') b.combo = a.key.endsWith('~'); if (a.kind === 'cooking') { b.plain = u[0] === 'have' && u[1] === a.out[0][0]; if (g.sd) b.side = g.sd.map(x => T.acts[x].id) }

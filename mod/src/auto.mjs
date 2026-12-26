@@ -277,7 +277,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const free = () => { const a = game.activeAction; return !a || !a.isActive || a.stop() !== false }
   function start(b) {
     if (b.kind === 'combat') return fight(b); const s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill), a = b.act && G.action(b.skill, b.act, b.kind); if (!free()) return false
-    collect(); dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); if (!stocked(b) && fails < 6) { cause = { why: 'y_gear', i: stacks(b).find((i) => !there(G.item(i))) }; return false } potion(b.pot, s); supply(b, 0)
+    collect(); dismiss(stacks(b)); equip((b.gear || []).filter((id) => !(b.late || []).includes(id) || there(G.item(id))).concat(piles(b)), true, b.passive); if (!stocked(b) && fails < 6) { cause = { why: 'y_gear', i: stacks(b).find((i) => !there(G.item(i))) }; return false } potion(b.pot, s); supply(b, 0)
     if (b.kind === 'course') { s.startAgilityOnClick(); return true } if (!a) return false; if (a.level > s.level) return false
     switch (b.skill) {
       case 'melvorD:Woodcutting': for (const t of [...s.activeTrees]) s.selectTree(t); for (const t of G.trees(b)) s.selectTree(t); break
