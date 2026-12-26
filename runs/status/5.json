@@ -1,22 +1,22 @@
 {
- "time": "2026-12-26T12:39",
- "stage": "check",
+ "time": "2026-12-26T12:44",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.4,
- "free": 14.3,
- "lp": null,
+ "load": 4.3,
+ "free": 9.5,
+ "lp": true,
  "trade": [
-  "12:01:03 all99      1618.75 -> 1618.75 h, 118 s | 504.53 to 714.63 h: 1618.75 -> 1618.75 h, free 200.74, program 200.69, 0 of 0 exchanges",
-  "12:05:11 herb99     84.00 -> 84.00 h, 12 s | 3.80 to 63.80 h: 84.00 -> 84.00 h, free 79.17, program 79.08, 0 of 0 exchanges",
-  "12:06:31 all80      551.45 -> 551.45 h, 79 s | 33.33 to 142.37 h: 551.45 -> 551.45 h, free 96.11, program 95.44, 0 of 7 exchanges",
-  "12:14:35 all99      1618.75 -> 1618.58 h, 483 s | 53.59 to 1034.27 h: 1618.75 -> 1618.75 h, free 864.64, program 845.74, 0 of 6 exchanges",
-  "12:16:41 item_Burning_Madness_Ring 1482.96 -> 1482.96 h, 126 s | 596.40 to 898.01 h: 1482.96 -> 1482.96 h, free 38.38, program 38.38, 0 of 0 exchanges",
-  "12:19:16 all90      919.71 -> 919.67 h, 154 s | 278.66 to 513.28 h: 919.71 -> 919.71 h, free 206.90, program 209.89, 0 of 0 exchanges"
+  "  code: 'ENOENT',",
+  "  syscall: 'open',",
+  "  path: '5/10'",
+  "}",
+  "",
+  "Node.js v22.24.0"
  ],
  "plans": [
-  "12:21:18 all99m     6337.643 -> 6333.446 h 2681 blocks 0 | spread 15.43/75 trim 3.97/75 coins 0.03/81 ladder 0.01/62 invest 0.00/104 guards 0.00/76 kitchen 0.00/80 forgo 0.00/33 looks 0.00/75 shift 0.00/77 hoist 0.00/76",
-  "12:21:55 fletch60   9.456 -> 9.456 h 46 blocks 1664 near 10.3",
-  "12:22:23 fletch70   20.657 -> 20.657 h 43 blocks 1022"
+  "12:43:25 mast_ACOLYTE50 41.572 -> 41.548 h 129 blocks 601  41.6",
+  "12:43:27 craft40    2.031 -> 2.031 h 14 blocks 1879",
+  "12:43:56 craft50    4.495 -> 4.495 h 14 blocks 1804"
  ]
 }
