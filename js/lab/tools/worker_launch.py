@@ -65,7 +65,7 @@ r("let p = go(far && P.firstly(), far ? 16 : 4, Infinity); if (far && !(p && was
 r("const tried = (l, near = 0.95, was = 0) => {","const tried = (l, near = 0.95, was = 0, turn = 0) => {")
 r("const p = fit(l, was); if (RESERVE === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l, was);","const p = fit(l, was, turn); if (RESERVE === 1 || best || l.length < 300) return p; const Q = P; P = make(1); const q = fit(l, was, turn);")
 r("if (m.genes) take(tried(m.genes, 0.997, m.was));","let late = false; if (m.genes) { take(tried(m.genes, 0.997, m.was, 1)); late = m.genes.length > 300 && m.was > 0 && best && !(best.T < 1.0005 * m.was + 600); if (late && best.T > 1.3 * m.was + 60) { late = false; take(fit(m.genes, m.was, 2)) } }")
-r("if (old && !torn) { long = best.genes.length > 300; post('first'); await pause() }","if (old && !torn) { long = best.genes.length > 300; post('first'); await pause(); if (late) { take(fit(m.genes, m.was, 2)); await pause() } }")
+r("if (old && !torn) { long = best.genes.length > 300; post('first'); await pause() }","if (old && !torn) { long = best.genes.length > 300; post('first'); await pause(); if (P.jilt && best.T > 1.002 * m.was) { const z = P.jilt(best, 2.5); if (z !== best) { best = z; post('better'); await pause() } if (me !== run) return } if (late) { take(fit(m.genes, m.was, 2)); await pause() } }")
 
 # a running plan: right behind the first answer what it gathers without need is cut
 r("if (late) { take(fit(m.genes, m.was, 2)); await pause() } }","if (late) { take(fit(m.genes, m.was, 2)); await pause() } if (long) { best = P.shed(best, 10); post('better'); await pause(); best = P.excess(best, 4); await pause() } }")
@@ -160,7 +160,7 @@ r("const LONG = big ? 24 : 12; if (m.on) for (let n = 1; me === run; n++) {\n   
 r("gain = Date.now(); post('better'); send({ type: 'on', id: m.id, elapsed: el(), idle: (Date.now() - gain) / 1000 })\n","gain = Date.now(); post('better')\n      } catch (x) { if (!(best && sent < Infinity) || ++broken > 30) throw x; P.due = P.until = 0; side = null; console.warn('[Goal Planner] a piece of the search failed', x && (x.stack || x.kind) || x) }\n      send({ type: 'on', id: m.id, elapsed: el(), idle: (Date.now() - gain) / 1000 })\n")
 r("if (e instanceof Short && best && sent < Infinity) { console.warn('[Goal Planner] search ended early', e.kind); return","if (best && sent < Infinity) { console.warn('[Goal Planner] search ended early', e && (e.stack || e.kind) || e); return")
 # the rest of a running plan: all that has gone otherwise than planned is lent first where it is missing (P.loan), then made up for piece by piece at what it is worth in that plan. The old way (prices of the start) only when that fails
-r("P.temp = 4; return ok ? p : null }; let p = turn === 2 ? null : go(far && P.firstly(), far ? 16 : 4, Infinity);", "P.temp = 4; return ok ? p : null }, lent = () => { const over = P.fresh_; P.fresh_ = true; P.temp = 16; P.until = Date.now() + 60000; let p = null; try { p = P.loan(P.stale(from(l), P.start_, false)); if (!P.repair(p, Infinity, 0, 2500)) p = null } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] loan', e && e.stack || e); p = null } P.fresh_ = over; P.until = 0; P.temp = 4; return p }; let p = turn === 2 ? null : was > 0 && lent() || go(far && P.firstly(), far ? 16 : 4, Infinity);")
+r("P.temp = 4; return ok ? p : null }; let p = turn === 2 ? null : go(far && P.firstly(), far ? 16 : 4, Infinity);", "P.temp = 4; return ok ? p : null }, lent = () => { const over = P.fresh_; P.fresh_ = true; P.temp = 16; P.until = Date.now() + 60000; let p = null; try { p = P.loan(P.stale(from(l), P.start_, false)); if (p && !P.repair(p, Infinity, 0, 2500)) p = null } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] loan', e && e.stack || e); p = null } P.fresh_ = over; P.until = 0; P.temp = 4; return p }; let p = turn === 2 ? null : was > 0 && lent() || go(far && P.firstly(), far ? 16 : 4, Infinity);")
 # a mastery the pool waits for (flag h of an 'ord' entry, see p32b.py): said with the order of the pool, [mastery, up to, 1], and in b.ord as the fourth value
 r("l = st.ord.map(o => [o[0] ?? o, o[1]]).filter(","l = st.ord.map(o => [o[0] ?? o, o[1], o[2]]).filter(")
 r("...l.map(([m, q]) => q ? [T.mids[m], q] : [T.mids[m]])","...l.map(([m, q, h]) => q ? h ? [T.mids[m], q, 1] : [T.mids[m], q] : [T.mids[m]])")
@@ -241,4 +241,64 @@ r("P.until = Date.now() + 60000; let p = null", "P.until = Date.now() + Math.max
 r("done(st) { for (const g of this.goal.own) if (!st.own[g]) return false; return super.done(st) }", "done(st) { for (const g of this.goal.own) if (!this.gained(st, g)) return false; return super.done(st) }")
 # what is held back lies in pieces that states share (p50c)
 r("b.cond.qty + Math.min(s0.hold[u[1]], s0.items[u[1]])", "b.cond.qty + Math.min(P.heldof(s0, u[1]), s0.items[u[1]])")
+r("      take(tried(l)); if (best && !torn && sent === Infinity) post('first'); await pause(); if (me !== run) return\n    } }\n", "      take(tried(l)); if (best && !torn && sent === Infinity) post('first'); await pause(); if (me !== run) return\n    } }\n    /* a new character: the shipped plan for its goal fits as it is, so the search goes on from it at once */\n    if (early && !old && !brisk && best && !torn) { if (like[0] && like[0].length > 80 || m.goals.length === 1 && seedGenes(m.goals)[0]) tuned = true; if (best.genes.length > 300 || best.T >= 1.5e6) { long = true; limit = P.loot } }\n")
+r("const small = l.length <= 80; if (small) { if (!early)", "if (early && !old && !best && l.length > 300) P = make(1); const small = l.length <= 80; if (small) { if (!early)")
+# the rest of a running plan that does not fit any more: several ways to repair it, until one is no longer than what was expected; and without the reserve of food when the plan does not get by with it (a plan of over 300 steps is made without it, its rest was then planned anew with it)
+r("if (far && !(p && (turn === 1 || was > 0 && p.T < 1.0005 * was + 600)))", "if (was > 0 && !far && turn !== 2) for (const [f, t] of [[false, 16], [P.firstly(), 16], [false, 4]]) { if (p && p.T < 1.0005 * was + 60) break; const q = go(f, t, p ? p.T : Infinity); if (q && (!p || P.score(q) < P.score(p))) p = q } if (far && !(p && (turn === 1 || was > 0 && p.T < 1.0005 * was + 600)))")
+r("if (RESERVE === 1 || best || l.length < 300) return p; const Q = P;", "if (RESERVE === 1 || best || l.length < 300 && !(was > 0 && !(p && p.T < 1.0005 * was + 60))) return p; const Q = P;")
+# the early purchases of slots of the bank are planned for the whole plan at once, not for the next 48 hours only: else the end of the plan comes later with every new planning on the way
+r("if (P.roomy && !P.extra && !long && (!brisk ||", "const more = !!P.early_ && P.early_.open; if (P.roomy && !P.extra && !long && (!brisk || more && el() - aired > 5 ||")
+r("(!P.slotsBy && P.roomed_ !== best.T || Math.abs(best.T - roomed)", "(more || !P.slotsBy && P.roomed_ !== best.T || Math.abs(best.T - roomed)")
+r("best = P.roomy(best, stage === 'first' ? 3 : 5)", "best = P.roomy(best, stage === 'first' ? 3 : 5, 300, 0.025, 1e6, m.genes && (!roomed || !P.slotsBy) || more && Math.abs(best.T - roomed) <= 0.06 * roomed)")      # (a plan that runs already keeps its purchases)
+# goals that ask for more potions of a lower tier than can come of the recipe before its mastery opens the next one: said at once
+r("q[0] === 2 && !this.has(st, q) && !R.more(q[1])); if (!w) return null", """q[0] === 2 && !this.has(st, q) && (!R.more(q[1]) || spent(q))); if (!w) return null; if (spent(w)) return Object.assign([name(w)], { most: once(w) ? 1 : Math.floor(st.items[w[1]] + this.brewable(st, w[1])[0]) })""")
+r("  lacks(st, only) {\n", """  lacks(st, only) {
+    const once = q => q[2] > 1 && (this.glove.has(q[1]) || /(_Skillcape|Cape_of_Completion)$/.test(this.T.items[q[1]]))      // the shop sells it one time only; more gloves are more charges for the one pair
+    const spent = q => q[0] === 2 && (q[2] - st.items[q[1]] > this.brewable(st, q[1])[0] || once(q))
+""")
+r("kind: 'never', chain: w }) }", "kind: 'never', chain: w, ...(w.most >= 0 && { most: w.most }) }) }")
+r("    if (!told) { told = true; send({ type: 'better'", """    if (!m.genes) {      // between one and two potions for every action until the next tier: only when a short plan for these alone works out
+      const s0 = P.start_, z = goal.items.find(([i, q]) => q - s0.items[i] > P.brewable(s0, i)[1]); if (z) {
+        const Q = P; let ok = false; P = make(1, { ...goal, xp: [], mxp: [], own: [], fill: [], gp: 0, items: [z] }); for (let n = 0; n < 4 && !ok && el() < 10; n++) { P.temp = [16, 4, 2, 8][n]; P.until = Date.now() + 4000; ok = P.repair(P.plan(), Infinity, 0, 400) } P.until = 0
+        if (!ok) return send({ type: 'fail', id: m.id, kind: 'never', chain: [['item', T.items[z[0]]]], most: Math.floor(s0.items[z[0]] + Q.brewable(s0, z[0])[1]) }); P = make(1.4)
+      }
+    }
+    if (!told) { told = true; send({ type: 'better'""")
+# how a list of steps is made to fit: written anew, with a limit of time for everything that comes after a plan that fits
+i = s.index("    const fit = (l, was = 0, turn = 0) =>"); j = s.index("    const adopt = (g, secs, alt) =>"); s = s[:i] + """    /* A list of steps made to fit the state of now. was: how long it took as the rest of a plan that runs already; turn 1: it is the running plan, 2: once more, at the prices of the time when something is missing.
+       Such a rest lacks only a little, and how that is mended decides whether it stays as short as it was: on credit that is paid back where the money comes quickly, at the prices of now, or at those of the time. The first that gets
+       no longer will do. ms: how long an attempt may take; what comes after the first plan that fits gets twice the time that one took */
+    const fit = (l, was = 0, turn = 0, most = Infinity) => {
+      const far = l.length > 300, t1 = Date.now(), room = Math.min(most, Math.max(turn === 2 ? 30000 : 60000, 20 * l.length)), good = p => p && p.T < 1.0005 * was + 60, better = (q, p) => q && (!p || P.score(q) < P.score(p)) ? q : p
+      const ours = () => { const g = from(l); if (was > 0) { P.sure ||= new WeakSet(); for (const x of g) if (x.k === 'slots') P.sure.add(x) } return P.plan(P.stale(g, P.start_, false)) }
+      const go = (fresh, temp, lim, ms = room) => { const p = ours(), over = P.fresh_; P.fresh_ = far; P.temp = temp; P.until = Date.now() + ms; const ok = P.repair(p, lim, 0, 2500, fresh); P.fresh_ = over; P.until = 0; P.temp = 4; return ok ? p : null }
+      const lent = () => {
+        const over = P.fresh_; P.fresh_ = true; P.temp = 16; P.until = Date.now() + (far ? room : Math.min(room, 20000)); let p = null
+        try { p = P.loan(ours().genes); if (p && !P.repair(p, Infinity, 0, 2500)) p = null } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] loan', e && e.stack || e); p = null } P.fresh_ = over; P.until = 0; P.temp = 4; return p
+      }
+      let p = turn === 2 ? null : was > 0 && lent() || go(far && P.firstly(), far ? 16 : 4, Infinity)
+      if (was > 0 && !far && turn !== 2) {
+        const end = Math.min(t1 + most, Date.now() + (p ? Math.max(2000, 2 * (Date.now() - t1)) : room)); for (const [f, t] of [[false, 16], [P.firstly(), 16], [false, 4]]) { if (good(p) || Date.now() >= end) break; p = better(go(f, t, p ? p.T : Infinity, end - Date.now()), p) }
+      }
+      if (far && !(p && (turn === 1 || was > 0 && p.T < 1.0005 * was + 600))) p = better(go({ kept: [], far: 0.1, least: 3600 }, 4, p ? p.T : turn === 2 && best ? best.T : Infinity), p)
+      if (!p) return null; const q = P.plan(P.clean(p)); return P.repair(q, Infinity, 0, 50) && P.score(q) <= P.score(p) ? q : p
+    }
+    /* A long plan that is tight can fall apart with the reserve of food: then without it. So does the rest of a plan that was made without it once it has become short (spared: how the plan was made that was shown last) */
+    const tried = (l, near = 0.95, was = 0, turn = 0) => {
+      if (!best && RESERVE !== 1 && (l.length > 300 || was > 0 && spared === 1)) P = make(1); const t1 = Date.now(), p = fit(l, was, turn), good = p && p.T < 1.0005 * was + 60
+      if (RESERVE === 1 || best || l.length < 300 && !(was > 0 && !good)) return p
+      const Q = P; P = make(1); const q = fit(l, was, turn, p && l.length < 300 ? Math.max(3000, 1.5 * (Date.now() - t1)) : Infinity); if (q && (!p || P.score(q) < near * Q.score(p))) return q; P = Q; reserve(1.4); return p
+    }
+""" + s[j:]
+r("  let brisk = false, long = false, aired = 0; const post = (stage) => {", "  let brisk = false, long = false, aired = 0; const post = (stage) => { spared = RESERVE;")
+r("send({ type: 'plan', id: m.id, stage, seconds: won.T,", "send({ type: 'plan', id: m.id, stage, seconds: won.T, early: Math.max(0, Math.round(P.roomed || 0)),")      # (what slots of the bank bought early cost)
+r("let synced = Promise.resolve()", "let spared = 0\nlet synced = Promise.resolve()")
+# pmc74: a dungeon among several goals is no reason to begin in the slow way
+r("|| every.length > 1 && heads.flat().length <= 700) && !m.goals.some(g => g.t === 'dungeon')", "|| every.length > 1 && heads.flat().length <= 700) && !(m.goals.length < 2 && m.goals.some(g => g.t === 'dungeon'))")
+# pmc70: several goals: each of them by itself from where the character is now, for a moment
+r("return o }, head = g => capped(seedGenes([g])[0] || firsts(g)[0] || [], g), heads = ", """return o }, alone = g => {      // a stored plan is made for a new character, and where there is none for this very goal, for something else that has it on the way
+      if (m.goals.length < 2 || m.goals.length > 8 || old && !torn) return null; const own = seedGenes([g]), l = [...own, ...firsts(g)].filter(z => z.length <= 300); if (own[0] && (!(g.qty > 1 && g.t !== 'dungeon' || g.t === 'pool') || own[0].length > 300)) return null
+      const Q = make(RESERVE, goalOf([g])); if (Q.done(Q.start_)) return []; Q.until = Date.now() + 5000; try { const p = Q.launch(1.2, 60, l.map(from)); return p ? p.genes.map(x => C.to(x)) : null } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] alone', e && e.stack || e); return null } finally { Q.until = 0 }
+    }, head = g => capped(alone(g) || seedGenes([g])[0] || firsts(g)[0] || [], g), heads = """)
+r("|| every.length > 1 && heads.flat().length <= 700) && !(m.goals.length < 2 && m.goals.some(g => g.t === 'dungeon'))", "|| every.length > 1 && heads.flat().length <= 700) && !(m.goals.some(g => g.t === 'dungeon') && (m.goals.length < 2 || heads.some(l => l.length > 250)))")      # pmc80: with a dungeon and a long list (Into the Mist, Stronghold of the Gods, all skills 50) mending the stored plan is better by 5 to 10 % (ab2b, 126 pairs)
 open(p,'w').write(s); print('ok')
