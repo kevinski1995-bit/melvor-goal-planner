@@ -1522,6 +1522,12 @@ class Planner extends Core {
   /* block x, going on until this is there */
   waiting(x, u) { const { h, ...y } = x; return { ...y, u, pin: 1 } }
   /* the blocks of the plan p (played) with those that wait for what it relies on */
+  /* a plan is over as soon as its goal is reached, so its last step may ask for far more: Agility 90 in a plan for Agility 80. In front of other steps it would really go on that long. The steps of the plan (played) with an end for the last one that is just reached */
+  shut(p) {
+    let k = p.genes.length - 1; while (k >= 0 && p.genes[k].k !== 'do') k--; const x = p.genes[k]; if (!x || x.u.length < 3 || typeof x.u[2] !== 'number') return p.genes; const [kind, w, n] = x.u, a = p.snap[k], b = p.snap[k + 1], z = kind === 'mxp' && this.goal.mxp.find(z => z[0] === w); let v = n
+    if (kind === 'xp') v = this.gXp[w] > a[1].xp[w] + 1e-3 ? this.gXp[w] + 1e-3 : b[1].xp[w]; else if (kind === 'mxp') v = z && z[1] > a[1].mxp[w] + 1e-3 ? z[1] + 1e-3 : b[1].mxp[w]; else if (kind === 'sec') v = b[0] - a[0]; else if (kind === 'have' && !this.apart(x)) v = Math.max(b[1].items[w], this.gItem[w])
+    if (!(v > 0 && v < n * (1 - 1e-6))) return p.genes; const l = p.genes.slice(); l[k] = { ...x, u: x.u.map((y, j) => j === 2 ? v : y) }; return l
+  }
   secure(p) {
     const M = this.lucky(p), G = p.genes, N = G.length; if (!M.size) return G; const o = []; G.forEach((x, k) => {
       o.push(x); for (const u of M.get(k) || []) { if (this.asked(x, u)) continue; let j = k + 1; while (j < N && G[j].k === 'do' && !this.asked(G[j], u) && p.snap[j + 1][0] === p.snap[k + 1][0]) j++; if (!(j < N && G[j].k === 'do' && this.asked(G[j], u))) o.push(this.waiting(x, u)) }
