@@ -54,8 +54,20 @@ const bout = (p, N, own, miv, hc, size, moves, foes, gain, stacks, self, most = 
 }
 
 /* what js/extend.js leaves out because it is the same in several places: two trees have the bonuses of their first one, obstacles the variants (potion) and the equipment of the course */
+/* All objects of a kind have the same properties in the same order (undefined where there were none). The engine compiles a function for the layouts that it has met and starts anew with every further one: with 50 layouts of monsters and
+   37 of actions that never ended, half of the computing time went into it. more: what they get only later */
+const even = (l, more = []) => { const keys = [...new Set([...l.flatMap(o => Object.keys(o)), ...more])], blank = '{' + keys.map(k => JSON.stringify(k) + ':null').join() + '}'; return l.map(o => { const n = JSON.parse(blank); for (const k of keys) n[k] = o[k]; return n }) }
+/* The same for the lists: one of whole numbers, one with fractions and one with names are three kinds for the engine. All of them become the general kind (a value that is no number was in there once) */
+const general = (x, seen = new Set()) => { const todo = [x]; while (todo.length) { const o = todo.pop(); if (seen.has(o)) continue; seen.add(o); if (Array.isArray(o)) { if (o.length) { const z = o[0]; o[0] = null; o[0] = z } else { o.push(null); o.pop() } for (let n = 0; n < o.length; n++) if (o[n] !== null && typeof o[n] === 'object') todo.push(o[n]) } else for (const k of Object.keys(o)) if (o[k] !== null && typeof o[k] === 'object') todo.push(o[k]) } }
+const alike = T => {
+  general(T)
+  for (const k of ['step', 'loot', 'stock', 'pools', 'most', 'found', 'mine', 'shop', 'packs', 'price', 'pace', 'event', 'killw', 'wear_', 'mneed_', 'mfix_', 'play', 'extras']) if (!(k in T)) T[k] = undefined
+  T.acts = even(T.acts, ['idx', 'owns_', 'wear', 'foeM', 'two', 'turns', 'subs_', 'boost', 'mast', 'pool', 'fams', 'gear', 'combos', 'sets', 'rare', 'dun', 'ramp', 'up', 'swap']); for (const a of T.acts) if (a.combos) a.combos = even(a.combos, ['parts_', 'name', 'reqs', 'tabs', 'mods', 'use', 'cons', 'pot', 'gl'])
+  T.eq = even(T.eq, ['vec', 'pvec', 'spx', 'by_', 'wm', 'wx']); T.spells = even(T.spells); T.dung = even(T.dung, ['by']); T.boosts = even(T.boosts); if (T.auto) T.auto = even(T.auto); const k = Object.keys(T.mon); even(Object.values(T.mon), ['worth_', 'dr_', 'heals']).forEach((m, n) => { T.mon[k[n]] = m })
+}
+const nostats = () => ({ attackSpeed: 0, stabAttackBonus: 0, slashAttackBonus: 0, blockAttackBonus: 0, rangedAttackBonus: 0, magicAttackBonus: 0, meleeStrengthBonus: 0, rangedStrengthBonus: 0, magicDamageBonus: 0, meleeDefenceBonus: 0, rangedDefenceBonus: 0, magicDefenceBonus: 0, damageReduction: 0 })
 const link = T => {
-  if (!T.ext || T.linked) return T; for (const a of T.acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'fams', 'gear', 'combos', 'sets', 'rare']) if (x[k]) a[k] = x[k]; a.two = [x, y] } else if (a.rota) { a.turns = a.rota.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'fams', 'gear', 'combos', 'sets', 'rare']) if (a.turns[0][k]) a[k] = a.turns[0][k] }
+  if (!T.ext || T.linked) return T; alike(T); for (const a of T.acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'fams', 'gear', 'combos', 'sets', 'rare']) if (x[k]) a[k] = x[k]; a.two = [x, y] } else if (a.rota) { a.turns = a.rota.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'fams', 'gear', 'combos', 'sets', 'rare']) if (a.turns[0][k]) a[k] = a.turns[0][k] }
   const c = [{ name: '', reqs: [], tabs: [], mods: [], use: [], cons: [] }, ...T.agipot]; for (const n of Object.values(T.obs)) if (n !== null && T.acts[n]) T.acts[n].combos = c; Object.defineProperty(T, 'laps', { value: c, enumerable: false }); Object.defineProperty(T, 'linked', { value: true, enumerable: false }); return T
 }
 const nB_ = T => T.boosts.length, TANK = [3, 15, 60, 1000]      // what a percent of damage reduction counts for in the choice of armour
@@ -68,6 +80,7 @@ const PROCS = { Burn: 10, Poison: 4, Bleed: 20, Frost: 2 }      // damage over t
 /* 64 values spread like a normal distribution (quantiles, by bisection of the error function's series) */
 /* results by key: when it is full the older half goes, what is asked for again stays */
 let RID = 0
+const full_ = l => { for (let n = 0; n < l.length; n++) if (!(l[n] >= 31 - 1e-9)) return false; return true }      // all marks of all familiars
 const NODBL = Array.from({ length: 64 }, () => 0.5).fill(0)      // short lists of numbers are plain arrays: small typed arrays cost far more to make
 class Store {
   constructor(max) { this.max = max; this.a = new Map(); this.b = new Map() }
@@ -77,6 +90,26 @@ class Store {
 const SPREAD = (() => { const cdf = x => { let s = x, t = x; for (let n = 1; n < 60; n++) { t *= -x * x / (2 * n) * (2 * n - 1) / (2 * n + 1); s += t } return 0.5 + s / Math.sqrt(2 * Math.PI) }; return Array.from({ length: 64 }, (_, k) => { const p = (k + 0.5) / 64; let a = -4, b = 4; for (let n = 0; n < 50; n++) { const m = (a + b) / 2; if (cdf(m) < p) a = m; else b = m } return (a + b) / 2 }) })()
 class Core {
   constructor(T, goal) {
+    /* every property that a search ever gets, also those that are only worked out later: a new one changes the layout of the object, and all functions compiled so far are thrown away */
+    this.T = this.nI = this.nS = this.nM = this.nF = this.nB = this.famOf = this.tabOf = this.brim = this.leaf = this.crop = this.found = this.sell = this.sellA = this.xpt = this.names = this.runeSet = this.LS = this.sellB = this.autos =
+      this.obstSlot = this.pillars = this.course_ = this.vx = this.sellable = this.enough = this.sellL = this.open = this.chests = this.mat = this.gearItem = this.swp = this.swpS = this.packs = this.wares = this.pas = this.twoH =
+      this.eqItem = this.foodHeal = this.foodM = this.neck = this.glove = this.permit = this.shop = this.ms = this.mm = this.mtier = this.unl = this.cap = this.mOf = this.runes = this.ammo = this.cs = this.HP = this.MAG = this.AGI =
+      this.SLAY = this.aug = this.THIEV = this.ATT = this.STR = this.DEF = this.RNG = this.SUM = this.PRAY = this.cboosts = this.om = this.vars = this.vn = this.bonePt = this.tierMon = this.tierAct = this.avm = this.boneList = this.ctxs =
+      this.fights = this.sc = this.xc = this.gene = this.steps = this.course = this.FM = this.goal = this.gItem = this.gXp = this.keep = this.noBuy = this.lev_ = this.lying = this.place = this.holds = this.meals = this.stack = this.worn_ =
+      this.slotp = this.more = this.tokenI = this.giver = this.lapC = this.autoS_ = this.dishes_ = this.shelter_ = this.wards_ = this.tc = this.tl_ = this.turn_ = this.mc = this.lv_ = this.eqs_ = this.eqi_ = this.wo_ = this.need_ =
+      this.regrow_ = this.brawls = this.piles = this.spw = this.daze_ = this.extraW = this.rough = this.eqAt = this.priceM = this.s = this.under = this.lent = this.less = this.rng = this.start_ = this.temp = this.keen = this.thrift =
+      this.asked_ = this.slims = this.beat = this.cushion = this.give = this.block = this.t0 = this.spill = this.keys = this.src_ = this.live_ = this.gearC = this.garb = this.due = this.upto = this.stings = this.thorns = this.boostsOf =
+      this.agiB = this.tries = this.stat_ = this.usesOf = this.food = this.stamp = this.usl = this.usedAt_ = this.loot = this.won = this.prize = this.fixed_ = this.mains_ = this.limited_ = this.meal = this.ward = this.side = this.pre_ =
+      this.was_ = this.did = this.lifted = this.dawn_ = this.floor_ = this.raw_ = this.firm_ = this.lease = this.worths = this.brings_ = this.lies_ = this.paid_ = this.wage_ = this.slims_ = this.mast_ = this.ord_ = this.cooks_ = this.flesh_
+      = this.age_ = this.tab = this.ci = this.cb = this.cm = this.cg = this.cf = this.fill_ = this.mway = this.mcost = this.finite = this.finiteOpen = this.coals_ = this.typ_ = this.gates = this.alive_ = this.fights_ = this.byItem =
+      this.byXp = this.conf = this.easy_ = this.blur = this.makers_ = this.low_ = this.pairs_ = this.brews = this.able_ = this.earn_ = this.packOf = this.behind_ = this.bulk_ = this.home_ = this.longrun = this.tariffs_ = this.tariffs2_ =
+      this.ban = this.berth = this.close = this.lifts_ = this.cleared_ = this.redone = this.pulled_ = this.adv_ = this.asks_ = this.same_ = this.stuck_ = this.tight = this.purse = this.back_ = this.shut_ = this.alt_ = this.clad_ =
+      this.again_ = this.hail = this.cg_ = this.lends = this.eqm_ = this.lat_ = this.dear_ = this.leak_ = this.obstOf = this.why = this.win = this.pr_ = this.united = this.show = this.guests = this.slotsBy = this.tags = this.given_ =
+      this.swell = this.fresh_ = this.whole_ = this.sifted = this.sifts = this.fronted = this.dusted = this.outs = this.least_ = this.leap_ = this.limits_ = this.vended = this.knits = this.others = this.held_ = this.exceeded = this.rest_ =
+      this.gone_ = this.weighed = this.unloaded = this.devoured = this.yield_ = this.kind_ = this.hasty = this.trainable = this.geared = this.tools = this.gathered = this.twins_ = this.banked_ = this.banked = this.sum_ = this.madeof_ =
+      this.deferred = this.sheds = this.shunned_ = this.waited = this.lazes = this.tidied = this.early_ = this.prime_ = this.hoisted = this.usual_ = this.just_ = this.trod = this.queue_ = this.lines = this.mix = this.par = this.arranged =
+      this.span_ = this.fits_ = this.led = this.remade_ = this.quest_ = this.bym_ = this.pb_ = this.paid = this.byhand_ = this.stances_ = this.restyle_ = this.styled_ = this.vied = this.zeal_ = this.barred = this.part = this.renounced =
+      this.armed = this.fought = this.near_ = this.worns_ = this.bones_ = this.foes_ = this.rival_ = this.wearq_ = this.mp_ = this.leavings_ = this.capes_ = this.capeoff = this.unspent_ = this.rationed = this.mill = this.fresher = undefined
     this.T = link(T); const nI = T.items.length, nS = T.skills.length
     this.nI = nI; this.nS = nS; this.nM = T.mids.length; this.nF = T.marks.length; this.nB = T.boosts.length
     /* summoning: a second mark can only be found once a tablet of the familiar was found. st.marks: up to 1 the first mark (1 = found, no tablet yet), more than 1 once a tablet was made. Mastery says nothing about it, the pool can pay for it before.
@@ -191,14 +224,14 @@ class Core {
   }
   /* what comes by itself: pets that were found, masteries at level 99, steps of a pool, half of what is bad about an obstacle; and the crown out of its two parts. True when something changed */
   sync(st, s = -1) {      // s: only this skill has been trained since the last time
-    const o = st.own, it = st.items, X = this.xpt[98], pm = this.T.petMark; let ch = false; if (pm >= 0 && it[pm] < 1 && st.marks.every(m => m >= 31 - 1e-9)) { it[pm] = 1; st.log.push(['item', pm]) }      // 31 of every mark bring a pet
+    const o = st.own, it = st.items, X = this.xpt[98], pm = this.T.petMark; let ch = false; if (pm >= 0 && it[pm] < 1 && full_(st.marks)) { it[pm] = 1; st.log.push(['item', pm]) }      // 31 of every mark bring a pet
     const A = s < 0 ? this.autos : this.autosOf(s); for (let n = 0; n < A.length; n++) {
       const z = A[n]; let v = 0; if (z.k === 'item') v = it[z.i] >= 1 - 1e-9 ? 1 : 0; else if (z.k === 'half') v = o[z.o] && st.mxp[z.m] >= X ? 1 : 0; else if (z.k === 'pool') v = 100 * st.pool[z.s] / this.cap[z.s] >= z.p ? 1 : 0; else for (const m of z.ms) if (st.mxp[m] >= X) v++; if (o[z.g] !== v) { o[z.g] = v; ch = true }
     }
     const C = this.T.crown; if (C && it[C[0]] < 1 - 1e-9 && it[C[1]] >= 1 - 1e-9 && it[C[2]] >= 1 - 1e-9 && !(this.gItem && (this.gItem[C[1]] || this.gItem[C[2]]))) { it[C[1]] -= 1; it[C[2]] -= 1; it[C[0]] = 1; if (st.free) for (const j of [C[1], C[2]]) this.mine(st, j, Math.min(st.free[j], it[j])); st.log.push(['item', C[0]]); ch = true }
     if (ch) { st.cm = undefined; st.ok = 0; this.lapC = null } return ch
   }
-  autosOf(s) { const M = this.autoS_ ||= []; return M[s] ||= this.autos.filter(z => z.k === 'item' || (z.k === 'pool' ? z.s === s : z.k === 'half' ? this.T.mskill[z.m] === s : z.ms.some(m => this.T.mskill[m] === s))) }
+  autosOf(s) { const M = this.autoS_ ||= this.T.skills.map((_, s) => { const l = [null]; l.pop(); for (const z of this.autos) if (z.k === 'item' || (z.k === 'pool' ? z.s === s : z.k === 'half' ? this.T.mskill[z.m] === s : z.ms.some(m => this.T.mskill[m] === s))) l.push(z); return l }); return M[s] }      // ([null], emptied: a list that starts as [] is of another kind as long as it is empty)
   funds(st) { let f = st.gp; const l = this.sellL, it = st.items, k = this.keep, p = this.prices(st), fr = st.free, en = this.enough; for (let n = 0; n < l.length; n++) { const i = l[n], h = it[i]; if (h > k[i]) { const a = fr[i], m = h - en[i], x = a > m ? a : m, y = h - k[i], z = y < x ? y : x; if (z > 0) f += z * p[i] } } return f }
   done(st) {
     const g = this.goal, X = g.xp, I = g.items, M = g.mxp
@@ -218,7 +251,7 @@ class Core {
     for (let n = 0; n < a.pool.length; n++) if (n < ps) add(a.pool[n][1])
     const sets = a.sets || (a.kind === 'agility' ? this.T.agisets : null); if (c) add(c.mods); for (const g of gear) add(g[2]); if (sets && gear.length > 1) for (const [l, m] of sets) if (l.every(i => gear.some(g => g[0] === i))) add(m); return [S, sp]
   }
-  unpack(items) { for (const [i, q] of [...items]) if (q > 0 && this.open.has(i)) { items.delete(i); for (const [o, x] of this.open.get(i)) items.set(o, (items.get(o) || 0) + q * x) } }
+  unpack(items) { let any = false; for (const i of items.keys()) if (this.open.has(i)) { any = true; break } if (any) for (const [i, q] of [...items]) if (q > 0 && this.open.has(i)) { items.delete(i); for (const [o, x] of this.open.get(i)) items.set(o, (items.get(o) || 0) + q * x) } }
   pack(r, items, dyn) {
     const m = items.size + (dyn ? dyn.size : 0) + (r.hurt > 0 ? 2 : 0); r.n = 0; r.it = new Array(m).fill(0); r.iq = NODBL.slice(0, m); while (r.iq.length < m) r.iq.push(0.5); r.iq.fill(0); r.fr = 0; for (const [i, q] of items) if (q) { r.it[r.n] = i; r.iq[r.n++] = q } r.dy = null; if (dyn && dyn.size) { r.dy = []; for (const [i, z] of dyn) { r.dy.push([r.n, z]); r.it[r.n++] = i } }
     r.neg = []; for (let n = 0; n < r.n; n++) if (r.iq[n] < 0) r.neg.push(n); if (r.hurt > 0) { r.uses = r.neg; r.fd = r.n++; r.wd = r.n++; r.e0 = r.eats = [...r.neg, r.fd]; r.e1 = [...r.eats, r.wd] } return r
@@ -419,7 +452,7 @@ class Core {
     pr = pr.slice().sort((a, b) => a - b); fam = fam.slice().sort((a, b) => a - b); if (wear.length > 1) wear = wear.slice().sort((a, b) => a - b); const T = this.T, name = pr.map(p => T.prayers[p].id).join('+') + (pot >= 0 ? '|' + T.items[T.cpots[pot].i] : '') + (fam.length ? '#fam=' + fam.map(f => T.cfam[f].id).join('+') : '') + (aur >= 0 ? '#aura=' + T.auras[aur].id : '') + (cur >= 0 ? '#curse=' + T.curses[cur].id : '') + (con >= 0 ? '#use=' + T.ccons[con].id : '') + (spl >= 0 ? '#spell=' + T.spells[spl].id : '') + (wear.length ? '#wear=' + wear.map(i => T.items[i]).join('+') : '') + (task ? '#task' : '') + (acc < 0 ? '#coins' : acc ? '#best=' + acc : '') + (lam ? lam === 1 ? '#fast' : '#safe' : ''); let n = this.vn.get(name); if (n !== undefined) return n
     const m = Object.create(null), em = Object.create(null), sy = fam.length > 1 ? T.csyn.find(s => s.a === fam[0] && s.b === fam[1]) : null, rec = l => { const o = Object.create(null); addm(o, l); return o }; let ratio = 0; for (const p of pr) { addm(m, T.prayers[p].mods); addm(em, T.prayers[p].emods || []); ratio += T.prayers[p].pl / 3 } if (pot >= 0) addm(m, T.cpots[pot].mods)
     for (const f of fam) { addm(m, T.cfam[f].mods); addm(em, T.cfam[f].emods) } if (sy) { addm(m, sy.mods); addm(em, sy.emods || []) } if (aur >= 0) addm(m, T.auras[aur].mods); if (con >= 0) { addm(m, T.ccons[con].mods); addm(em, T.ccons[con].emods || []) } const au = aur >= 0 ? T.auras[aur] : null, cu = cur >= 0 ? T.curses[cur] : null, reqs = []; if (pr.length) reqs.push([0, this.PRAY, Math.max(...pr.map(p => this.X(T.prayers[p].level)))]); if (sy) reqs.push(...sy.reqs); if (au || cu) reqs.push([0, this.MAG, this.X(Math.max(au ? au.level : 1, cu ? cu.level : 1))]); if (au && au.item >= 0) reqs.push([2, au.item, 1]); if (spl >= 0) { const s = T.spells[spl]; reqs.push([0, this.MAG, this.X(s.level)], ...(s.reqs || [])); if (s.staff) reqs.push([2, s.staff, 1]) } for (const i of wear) { reqs.push([2, i, 1]); const e = T.eq.find(e => e.i === i); if (e) for (const [k, l] of e.reqs) reqs.push([0, k, this.X(l)]) }
-    n = this.vars.length; this.vars.push({ name, pr, pot, task, fam, aur, cur, con, spl, wear, acc, lam, m, em, ratio, reqs, smax: fam.reduce((s, f) => s + T.cfam[f].max, 0), each: sy ? 2 : 1, tm: sy && sy.task.length ? rec(sy.task) : null, tem: sy && sy.etask.length ? rec(sy.etask) : null, vs: sy ? Object.fromEntries(Object.entries(sy.vs).map(([k, l]) => [k, rec(l)])) : null, hit: [...fam.flatMap(f => T.cfam[f].hit), ...(sy && sy.hit || []), ...(pot >= 0 && T.cpots[pot].hit || [])], curse: cu ? rec(cu.mods) : null, casts: [au, cu, wear.reduce((z, i) => z || T.eq.find(e => e.i === i && e.runes) || null, null)], items: [...wear.flatMap(i => (T.eq.find(e => e.i === i) || {}).runes || []).map(z => z[0]), ...fam.map(f => T.cfam[f].i), ...(au ? au.runes : []).map(z => z[0]), ...(cu ? cu.runes : []).map(z => z[0]), ...(con >= 0 ? [T.ccons[con].i] : [])] }); this.vn.set(name, n); return n
+    n = this.vars.length; this.vars.push({ name, pr, pot, task, fam, aur, cur, con, spl, wear, acc, lam, m, em, ratio, reqs, smax: fam.reduce((s, f) => s + T.cfam[f].max, 0), each: sy ? 2 : 1, tm: sy && sy.task.length ? rec(sy.task) : null, tem: sy && sy.etask.length ? rec(sy.etask) : null, vs: sy ? Object.fromEntries(Object.entries(sy.vs).map(([k, l]) => [k, rec(l)])) : null, hit: [...fam.flatMap(f => T.cfam[f].hit), ...(sy && sy.hit || []), ...(pot >= 0 && T.cpots[pot].hit || [])], curse: cu ? rec(cu.mods) : null, casts: [au, cu, wear.reduce((z, i) => z || T.eq.find(e => e.i === i && e.runes) || null, null)], items: [...wear.flatMap(i => (T.eq.find(e => e.i === i) || {}).runes || []).map(z => z[0]), ...fam.map(f => T.cfam[f].i), ...(au ? au.runes : []).map(z => z[0]), ...(cu ? cu.runes : []).map(z => z[0]), ...(con >= 0 ? [T.ccons[con].i] : [])], t1: undefined, t2: undefined, t3: undefined }); this.vn.set(name, n); return n
   }
   /* variant v with changes, like { pot: -1 } */
   vary(v, o) { const w = { ...v, ...o }; return this.variant(w.pr, w.pot, w.task, w.fam, w.aur, w.cur, w.con, w.spl, w.wear, w.acc, w.lam) }
@@ -446,7 +479,7 @@ class Core {
   best(c, sid, at, tank = 0, two = false, foe = 0) {
     const ACC = { Stab: 'stabAttackBonus', Slash: 'slashAttackBonus', Block: 'blockAttackBonus' }, sk = this.T.styles[sid].gain[0][0], [k0, k1] = { melee: [ACC[sid] || 'stabAttackBonus', 'meleeStrengthBonus'], ranged: ['rangedAttackBonus', 'rangedStrengthBonus'], magic: ['magicAttackBonus', 'magicDamageBonus'] }[at], sl = new Map()
     for (const e of c) { if (two && e.slot === 'Shield') continue; const s = e.stats; e.wm ||= {}; const wm = e.mods.length || e.cond || e.hit || e.spec ? e.wm[sid + foe] ??= this.worthMods(this.em(e, at), at, sk, foe) + this.worthHits(e, at, foe) : 0, sc = (s[k0] || 0) + (foe & 2 ? 0 : 2) * (s[k1] || 0) + 0.3 * ((s.meleeDefenceBonus || 0) + (s.rangedDefenceBonus || 0) + (s.magicDefenceBonus || 0)) + TANK[tank] * (s.damageReduction || 0) + wm; if (sc > (sl.has(e.slot) ? sl.get(e.slot)[0] : 0)) sl.set(e.slot, [sc, e]) }
-    const t = {}, ch = []; for (const [, e] of sl.values()) { ch.push(e); for (const k in e.stats) t[k] = (t[k] || 0) + e.stats[k] } return [t, ch]
+    const t = nostats(), ch = []; for (const [, e] of sl.values()) { ch.push(e); for (const k in e.stats) t[k] = (t[k] || 0) + e.stats[k] } return [t, ch]
   }
   /* the slayer item that has to be worn in the area of the monster */
   /* pieces that are never better than another one of the same place, for one kind of attack: for every piece those that make up for it (whatever the fight) */
@@ -578,9 +611,9 @@ class Core {
       if (!a.up && cn.some(z => !z[0].startsWith('vs:'))) { const f = this.duel({ ...a, up: NOUP }, lvA, stats, spell, ml, v, ws, others, flee); return f && this.duel({ ...a, up: f.up }, lvA, stats, spell, ml, v, ws, others, flee) }
       const l = []; for (const [c, k, q] of cn) { const s = c.startsWith('vs:') ? +(c.slice(3) === m.off[3]) : 1 - c.split('+').reduce((p, u) => p * (1 - (a.up[u] || 0)), 1); if (s) l.push([k, q * s]) } if (l.length) { const o = Object.create(null); addm(o, l); ml = [...ml, o] }
     }
-    const el = ml.filter(o => o.E), E0 = k => { let x = 0; for (const o of el) x += o['E.' + k] || 0; return x }, imm = m.imm, safe = ml.some(o => o.ign)
+    const el = ml.filter(o => o.E), E0 = k => { if (!el.length) return 0; k = 'E.' + k; let x = 0; for (let n = 0; n < el.length; n++) x += el[n][k] || 0; return x }, imm = m.imm, safe = ml.some(o => o.ign)
     let ms = m.special && !m.frost && !this.raw ? m.sp : null
-    const M0 = k => { let x = 0; for (const o of ml) x += o[k] || 0; return x }
+    const M0 = k => { const l = ml; let x = 0; for (let n = 0; n < l.length; n++) x += l[n][k] || 0; return x }
     if (worn0 && worn0.bigRon) { const n = Math.min(5, Math.floor(m.hp / NUM / 200)) * (m.boss ? 2 : 1); if (n) ml = [...ml, RON[n] ||= { meleeMaxHit: 9 * n, minHitBasedOnMaxHit: 3 * n, flatResistance: n }] }      // Big Ron grows with the hitpoints of the monster
     if (worn0 && worn0.slayerBow && (a.slayer || this.tierOf(m) === 0 || this.tierOf(m) > 0 && v.task)) ml = [...ml, SBOW]
     if (worn0 && worn0.stormsnap) ml = [...ml, { flatRangedStrengthBonus: Math.floor(130 + m.mlv * 6 / 33), flatRangedAttackBonus: Math.floor(124 * (1 + m.mlv * 6 / 5500)) }]      // grows with the magic level of the monster
@@ -894,8 +927,8 @@ class Core {
     if (!this.wide) [lvA, eq, ek] = this.narrow(a, at, lvA, eq, ek, v.wear, others !== 0 || v.task || a.dung !== undefined)
     if (this.blur > 1 && free) lvA = lvA.map((l, n) => l > 97 ? l : Math.max(1, this.cs[n] === this.SLAY ? l - l % 5 : this.cs[n] === this.DEF || this.cs[n] === this.HP ? 8 * Math.round(l / 8) : 5 * Math.round(l / 5)))      // only an estimate: about these levels, so it is found again more often
     if (!free) {
-      const L = this.lent; let b = -1; for (const [i, h] of T.food) { const q = st.items[i]; if (q >= 0.5 && q * h >= b) { b = q * h; food = i } } if (this.meal >= 0 && st.items[this.meal] >= 0.5) food = this.meal
-      if (v.pr.length) { b = 0; for (const [i, h] of T.bonepts) { const m = L ? L[i] : 0, q = st.items[i] - m; if (q > (m ? 1e-4 : 1e-9) && q * h > b) { b = q * h; bone = i } } if (bone < 0) return 'bones' }      // (lent: what this fight leaves for a recipe)
+      const L = this.lent, S = st.items; let b = -1; for (let n = 0, l = T.food; n < l.length; n++) { const z = l[n], q = S[z[0]]; if (q >= 0.5 && q * z[1] >= b) { b = q * z[1]; food = z[0] } } if (this.meal >= 0 && st.items[this.meal] >= 0.5) food = this.meal
+      if (v.pr.length) { b = 0; for (let n = 0, l = T.bonepts; n < l.length; n++) { const i = l[n][0], m = L ? L[i] : 0, q = S[i] - m; if (q > (m ? 1e-4 : 1e-9) && q * l[n][1] > b) { b = q * l[n][1]; bone = i } } if (bone < 0) return 'bones' }      // (lent: what this fight leaves for a recipe)
       if (v.pot >= 0 && !(st.items[T.cpots[v.pot].i] > 1e-9)) return 'potion'; for (const i of v.items) if (!(st.items[i] > 1e-9)) return 'extra'
     }
     const om = this.ownMods(st), swap = a.dung !== undefined && (a.swap || this.swaps(st, a)) ? 1 : 0, rich = food >= 0 && this.tasty(st, food), k = `${a.key}|${swap}|${lvA.join()}|${ek}|${sp ? sp.id : ''}|${free ? 'F' : food}${rich ? 'm' : ''}|${om.id}|${c}|${bone}|${others}`; const Q = this.fights ||= this.shared(); let r = Q.one.get(k); if (r) return this.current(st, a, r, eq0)

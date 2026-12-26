@@ -406,7 +406,7 @@ class Planner extends Core {
   }
   /* takes out bank slots that are more than what is needed. Saves less than an hour as a rule, so plans that are clearly longer than the one to beat (this.beat) are left as they are. In a plan that has just been
      made over (this.fresh_) it can be hours: when all of it at once does not work out, then the earlier ones and the later ones, and the last purchase goes with the one before it */
-  become(pl, q) { for (const k of ['at', 'last_', 'at_', 'eats_', 'cost_', 'fought_', 'moves_', 'goods_', 'over_', 'worded']) delete pl[k]; return Object.assign(pl, q) }      // plan pl becomes what q is; what was worked out for its old blocks goes
+  become(pl, q) { for (const k of ['at', 'last_', 'at_', 'eats_', 'cost_', 'fought_', 'moves_', 'goods_', 'over_', 'worded']) pl[k] = undefined; return Object.assign(pl, q) }      // plan pl becomes what q is; what was worked out for its old blocks goes
   slimmer(pl, free = this.fresh_, last = free) {
     const deep = free === 2, was = deep ? this.clone(pl) : null, count = q => q.snap[q.genes.length][1].bank, T0 = count(pl); this.slims = false; const cut = (a, b, fixes) => { const q = this.clone(pl), k = this.slim(q, a, b); if (k < 0 || !this.repair(q, deep ? pl.T + 1800 : pl.T, k, fixes + 3 * this.slims_) || !(q.T < pl.T - 0.01 || deep && count(q) < count(pl))) return false; this.become(pl, q); return true }
     try { if (last && !free) { const q = this.fuse(pl); if (q !== pl) this.become(pl, q) } for (let n = 0; n < 3; n++) if (!cut(0, 1, free ? 30 : 8)) { if (free) for (const a of [1, 0]) cut(a, 2, 30); break } if (free) { const q = this.fuse(pl, deep); if (q !== pl) this.become(pl, q) }
@@ -631,8 +631,8 @@ class Planner extends Core {
       if (this.close) { const e = this.dragged(pl, k) || this.undressed(pl, k) || this.starved(pl, k); if (e) throw e } const st = this.copy(s0); st.cm = s0.cm; st.ok = s0.ok; this.did = 0; this.pre_ = s0; const t2 = this.play(st, t, g[k], k, limit, null); pl.snap.push([t2, st]); pl.logs.push(st.log); pl.n.push(this.did); pl.uses.push(this.usl); if (t2 >= this.upto) throw new Short(k, 'late') }      // upto: only as far as a certain time (nest.js)
     const [t, st] = pl.snap[g.length]; if (this.lends) { pl.T = t; return t } if (!this.done(st)) throw new Short(g.length, 'goal'); const z = this.fits(pl); if (z) { const e = new Short(z[0][0], 'bank'); e.list = z; throw e } if (this.slotsBy && limit < 1e15 && !this.given_ && this.tardySlots(pl)) throw new Short(g.length - 1, 'late'); pl.T = t; return t
   }
-  plan(genes = []) { return { genes: genes.slice(), snap: [[0, this.start_]], logs: [], n: [], uses: [], T: Infinity } }
-  clone(p) { const from = p.snap.length > p.genes.length ? p : p.from; if (from === p) p.from = null; return { genes: p.genes.slice(), snap: p.snap.slice(), logs: p.logs.slice(), n: p.n.slice(), uses: p.uses.slice(), T: p.T, from } }      // from: the plan it is changed from, see makeup
+  plan(genes = []) { return { genes: genes.slice(), snap: [[0, this.start_]], logs: [], n: [], uses: [], T: Infinity, from: null, why: undefined, at: undefined, at_: undefined, last_: undefined, eats_: undefined, meals_: undefined, lows_: undefined, cost_: undefined, fought_: undefined, moves_: undefined, goods_: undefined, gonem_: undefined, over_: undefined, worded: undefined, funds: undefined, kinds: undefined, dues: undefined, sure: undefined, later: undefined } }
+  clone(p) { const from = p.snap.length > p.genes.length ? p : p.from; if (from === p) p.from = null; return { genes: p.genes.slice(), snap: p.snap.slice(), logs: p.logs.slice(), n: p.n.slice(), uses: p.uses.slice(), T: p.T, from, why: undefined, at: undefined, at_: undefined, last_: undefined, eats_: undefined, meals_: undefined, lows_: undefined, cost_: undefined, fought_: undefined, moves_: undefined, goods_: undefined, gonem_: undefined, over_: undefined, worded: undefined, funds: undefined, kinds: undefined, dues: undefined, sure: undefined, later: undefined } }      // from: the plan it is changed from, see makeup
   score(p) { return p.T + this.fuss(p) }
   /* small steps of the first two days that only collect something for much later: they fill the bank, and to the player they look pointless (kko 23.12. 21:08 CET). In the game each counts as ten changes of the action (mess: 5 min; more in very long plans, whose rest comes out that much different after any change), so the search does them where they are used (defer) */
   isgear(i) { return this.place[i] >= 0 && !this.stack[i] }
@@ -654,7 +654,7 @@ class Planner extends Core {
     for (const key of this.keys) {
       const l = T.tiers[key], a = T.acts[l[0]]; if (a.reqs.some(q => q[0] === 9)) continue; const rq = a.reqs.filter(q => !this.has(st, q))
       if (a.kind === 'combat') { if (rq.length) continue; const r = this.fight(st, a, lvA, eq, undefined, () => true); if (typeof r !== 'string') R.push([a, rq, r, r.need]); continue }
-      let s2 = st; if (rq.some(q => q[0] === 0)) { s2 = this.copy(st); for (const q of rq) if (q[0] === 0) s2.xp[q[1]] = q[2] } const r = { ...this.at(this.ctx(s2, a, 0, []), s2) }; R.push([a, rq, r, r.hurt > 0 ? r.need : 0])
+      let s2 = st; if (rq.some(q => q[0] === 0)) { s2 = this.copy(st); for (const q of rq) if (q[0] === 0) s2.xp[q[1]] = q[2] } const r = { ...this.at(this.ctx(s2, a, 0, a.kind === 'thieving' ? this.gearFor(s2, a, 0, ['gp', 0, 1]) : []), s2) }; R.push([a, rq, r, r.hurt > 0 ? r.need : 0])      // (a thief is nothing without the right clothes)
       for (const x of l.slice(1)) { const b = T.acts[x]; R.push([b, b.reqs.filter(q => !this.has(st, q)), { ...this.at(this.ctx(s2, b, 0, []), s2) }, 0]) }
       for (const [b, c] of this.bycoal(l)) { const rq = [...b.reqs, ...b.combos[c].reqs].filter(q => !this.has(st, q)), r = this.at(this.ctx(s2, b, c, []), s2), q = this.item(r, T.coal); if (q > 0) R.push([b, rq, { ...r, xp: 0, xp2: [], marks: [], mxp: 0, gp: Math.min(0, r.gp), rare: 0 }, 0, c, q]) }
     }
@@ -1073,7 +1073,7 @@ class Planner extends Core {
     } const l = [rest, all]; p.goods_ = { end: e, n: N, l }; return l
   }
   /* a block for experience: it may work for money for a time */
-  toils(x) { return x.k === 'do' && x.a !== 'AGI' && !x.h && !x.pin && !this.earns(x.u) && /^(xp|mxp|sec|pool|fill)$/.test(x.u[0]) && this.act(x.a).kind !== 'combat' && !(this.act(x.a).inp || []).length && !(x.b && x.b.length) }
+  toils(x) { return x.k === 'do' && x.a !== 'AGI' && !x.h && !x.pin && !this.earns(x.u) && /^(xp|mxp|sec|pool|fill)$/.test(x.u[0]) && this.act(x.a).kind !== 'combat' && (this.act(x.a).inp || []).every(y => this.mat[y[0]] > 0) && !(x.b && x.b.length) }      // (material that is bought for GP as it goes, like bowstrings, is no stock)
   /* block x of d seconds with the first share f of it working for money: what it makes then may be sold */
   forsale(x, d, f) { let m = this.meant(x.u); if (!m.length) m = x.u[0] === 'pool' || x.u[0] === 'fill' ? ['pool', x.u[1]] : ['xp', this.act(x.a).skill]; return [{ ...x, u: ['sec', 1, d * f, ...m] }, ...(x.u[0] !== 'sec' ? [{ ...x }] : f < 0.99 ? [this.bit(x, d * (1 - f))] : [])] }
   /* seconds to get back what the later blocks of plan B count on when the share f of its block j works for money: what is sold with the rest, and food, which has to be made for it */

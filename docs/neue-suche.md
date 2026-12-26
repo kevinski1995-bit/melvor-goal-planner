@@ -451,9 +451,64 @@ Ein Suchlauf von 60 s ist auf einem ausgelasteten Rechner viel weniger wert als 
 - `idle1.js`: was ein Plan herstellt und nie braucht, Block für Block mit der Zeit dafür. `cmp2.js`: derselbe Plan mit zwei Fassungen des Kerns. `diffat.js` und `diffit.js`: welche Bestände an einem Block bzw. entlang des Plans abweichen.
 - Springt das Ende: `exact.js` (Rest gegen ganzen Plan, Block für Block), `agg.py` (Zeit je Aktion in zwei Plänen), `itm3.js` und `xps.js` (Stückzahl und XP entlang eines Plans), `kindsm.js` (welche Sorten am vollsten Punkt einen Platz brauchen).
 
-## Ausrüstung für alle Kämpfe zusammen (Versuch `armour`, noch nicht im Kern)
+## Ausrüstung für alle Kämpfe zusammen (`armour`, p42a, 26.12.2026, für die Version nach 0.5.16)
 
-Ein Umhang oder ein Oberteil lohnt sich selten für einen einzelnen Kampf, oft aber für alle langen Kämpfe eines Plans zusammen. `armour` (js/lab/tools/armor_m.js, Aufruf armor.js) rechnet für jedes Stück aus, wie viele Sekunden es in allen langen Kämpfen spart (Kampfzeit plus Essen zum Preis dieses Moments), sucht den besten Zeitpunkt zum Beschaffen und passt den Plan an. Ultima Godsword: 787.1 h auf 779.0 h in 25 s (Attack Skillcape, Defence Skillcape). Schild der Fernkampf-Macht: kein Gewinn. Kommt als eigene Arbeit in `grind` und `strive`, sobald eine Stichprobe über mehr Ziele fertig ist.
+Ein Umhang oder ein Oberteil lohnt sich selten für einen einzelnen Kampf, oft aber für alle langen Kämpfe eines Plans zusammen. `armour` rechnet für jedes Stück aus, wie viele Sekunden es in allen langen Kämpfen spart (Kampfzeit plus Essen zum Preis dieses Moments), sucht den besten Zeitpunkt zum Beschaffen und passt den Plan an. Stichprobe über 16 fertige Pläne mit langen Kämpfen, je 12 s: zusammen 6'154.5 auf 6'111.8 h (0.7 %), zum Beispiel Ultima Godsword 787.1 auf 779.0 h (Attack und Defence Skillcape), Famished Potion 99 415.4 auf 411.3 h. Schwäche: Der Preis eines Stücks, das ein Gegner fallen lässt, ist die ganze Kampfzeit, obwohl dieser Kampf nebenbei trainiert. Das übernimmt `campaign`.
+
+## Alle langen Kämpfe zusammen neu verteilen (`campaign`, p43a bis p43d, 26.12.2026, für die Version nach 0.5.16)
+
+Befund: Sechs Läufe des echten Workers für dasselbe Ziel (Attack, Strength, Defence und Hitpoints 90, 100 s) endeten zwischen 196.9 und 212.0 h. Der Unterschied lag nicht in einem einzelnen Gegner, sondern darin, dass Kämpfe einander versorgen: Raging Horned Elite (Slayer 70) lässt etwa 1'000 Trout je Stunde fallen und eine War Axe, mit der Strength 27 % schneller geht. Holy Archer gibt mehr Erfahrung als der übliche Gegner, frisst aber viel. Giant Crab gibt die Slayer Coins, mit denen die letzten Kämpfe Essen und Knochen kaufen. Jeder einzelne Tausch (`rival`) sieht darum nach Verlust aus, erst mehrere zusammen gewinnen.
+
+`campaign` nimmt die höchstens zwölf längsten Kämpfe (über 20 min und über 1 % des Plans), teilt sehr lange in zwei bis vier Stücke und sucht vorwärts die beste Folge von Gegnern (Strahlsuche mit höchstens 200 Zwischenständen). Mitgerechnet werden, jeweils im Vergleich zum jetzigen Plan:
+
+- Essen: was der Gegner frisst, was er fallen lässt, was am Schluss ohnehin übrig bliebe. Fehlendes kostet seinen Preis zu diesem Zeitpunkt.
+- Slayer Coins und Knochen für die Gebete (gleich behandelt).
+- Ausrüstung, die ein Gegner fallen lässt und die spätere Kämpfe schneller macht, höchstens vier Stücke je Kampf.
+- Material und Ausrüstung, die der jetzige Gegner fallen lässt und die der Plan später braucht (p43d). Ohne diesen Posten wollte die Suche den Fire God Dungeon ersetzen, dessen Truhen das Material für das Ultima Godsword liefern.
+
+Die besten fünf Listen werden wirklich gebaut und repariert. Der letzte Kampf eines Plans hat ein offenes Ende (sein Ziel liegt weit über dem Ziel des Spielers), sein Ziel wird vor dem Teilen gekürzt.
+
+Ergebnis: fertige Pläne für Nahkampf 90 in 3 bis 5 s von 211.1 auf 204.5 h, 212.0 auf 206.0 h, 210.9 auf 203.7 h, 208.4 auf 201.9 h, 196.9 auf 195.8 h, einer unverändert. Im echten Worker mit gleicher Rechenzeit (Startzahlen 5, 6, 7): 191.9, 201.7 und 196.9 h statt 198.5, 196.9 und 208.4 h. `armour` ohne `campaign` war dort schlechter (211.1, 212.0, 210.9 h), `campaign` ohne `armour` lag dazwischen (198.9 und 206.4 h für die ersten zwei), zusammen sind sie am besten. Beide laufen in `fray`, `strive` und `grind`.
+
+Werkzeuge (js/lab/tools): cmpg.js (ein Zug auf einen fertigen Worker-Plan, mit Hoffnung und Ergebnis jedes Versuchs; FULL, FOOD und LIST zeigen, was die Vorhersage vergessen hat), campl.js (dasselbe für Pläne der Bibliothek), fighth.py (Stunden je Gegner in mehreren Plänen), foe.js, foodw.js, inblk.js.
+
+### Nachträge zu `campaign` (p43e bis p43g)
+
+- Lässt der jetzige Gegner ein Ausrüstungsstück als Erster fallen und tragen es spätere Kämpfe, fehlt es diesen, sobald andere Gegner an seine Stelle treten (p43e).
+- 400 statt 200 Zwischenstände (p43g). 1'200 brachten nichts mehr.
+- Vergleich an 110 Zufallszielen (js/lab/bench.js mit `rand110`, je 40 s, gleiche Startzahl, alter Kern js/lab/cores/41a): im Schnitt +0.14 %, 36 Ziele besser, 36 schlechter. Zwischen 10 und 40 h -0.45 %, über 40 h +0.96 % (Streuung ±1.4 %). Einzelne Ausreisser um 15 bis 35 % sind Zufall: Mit anderen Startzahlen liegen beide Kerne gleich.
+
+## Schätzpreise für Diebe mit der Ausrüstung, die sie tragen würden (p42b)
+
+`estimate` rechnete Thieving ohne Ausrüstung. Geld galt dadurch als 1.4- bis 5-mal zu teuer, und die Suche mied alles, was GP kostet. Jetzt gilt die beste vorhandene Ausrüstung für Geld. 16 Zufallsziele: im Schnitt 0.84 % kürzer.
+
+## Jeden Plan als Anfang für alle anderen (js/bases.js)
+
+`find` spielt jeden der 2'185 Pläne und schätzt von seinem Ende und von Punkten unterwegs aus, wie lange jedes andere Ziel noch dauert (Geld zum billigsten echten Geldweg des Moments). `try` stellt die besten Anfänge vor das Ziel und verbessert 30 s. Ergebnis des ersten vollständigen Laufs: 33 von 257 Plänen kürzer, am meisten Prayer Skillcape 251.5 auf 226.5 h (hinter Prayer 99), Slayer Upgrade Kit (Strong) 116.7 auf 101.4 h, Mastery Rune Crossbow Head 50 82.6 auf 68.1 h.
+
+## Training, das sein eigenes Material bezahlt (p45a, 26.12.2026)
+
+Das Zufallsziel "20 Mio. GP + Fishing 40" blieb in jedem dritten Lauf bei 41 bis 44 h stehen statt bei 38 h. Der Plan fischte 4.7 h Raw Shark für 809'000 GP und braute danach 11 h Fletching Potion. Deren Bowstrings (2 Stück zu 24 GP je Trank) werden während der Arbeit mit GP bezahlt. Die Tränke sind 1.76 Mio. GP wert, sie bezahlen ihr Material also doppelt. Zwei Stellen kannten den Fall nicht:
+
+1. `toils` (darf ein Trainingsschritt nebenbei für Geld arbeiten?) schloss jede Aktion mit Zutaten aus. Jetzt sind Zutaten erlaubt, die alle während der Arbeit mit GP gekauft werden (`this.mat`). Das verstösst nicht gegen die Verkaufsregel, denn verkauft wird nur, was der Schritt selbst neu herstellt.
+2. Die Züge 'h' von `vends` suchten nur Geldschritte NACH dem Training, die es ersetzen kann. Jetzt kürzen sie auch die Geldschritte davor um den Betrag, den das Training für sein Material braucht (`before`), ohne einen Kauf dazwischen zu gefährden.
+
+Ergebnis: 12 Startzahlen, je 8 s, 38.2 bis 39.4 h (vorher 38.8 bis 44.0 h). Von 198 gespeicherten Plänen mit solchen Schritten wurden 63 kürzer, am meisten Mastery Alchemists Bag 50 (45.6 auf 38.2 h), Mastery Salamander 50 (64.8 auf 61.5 h), Fishermans Potion IV (86.2 auf 82.4 h). Geprüft: Alle spielen gleich, keiner greift alten Bestand an.
+
+Gefunden durch einen Ausreisser: Zielpaare mit dem grössten Unterschied zwischen zwei Kernen ansehen, auch wenn der Unterschied Zufall ist. Der schlechte Lauf zeigt, welcher Zug fehlt.
+
+## Rechentempo: Node übersetzt immer wieder neu (p44a bis p44g, 26.12.2026)
+
+V8 übersetzt oft gebrauchte Funktionen in schnellen Code. Dieser gilt nur, solange die Objekte immer gleich aufgebaut sind. Begegnet er einem anderen Aufbau, wird er verworfen und neu übersetzt. In 100 s Suche gingen so 60 bis 90 s Rechenzeit in den Übersetzer (auf einem anderen Kern). Beseitigt:
+
+- 50 verschiedene Arten von Gegner-Objekten, 37 von Aktionen, 14 von Ausrüstung: `even` gibt allen Objekten einer Sorte dieselben Felder in derselben Reihenfolge (p44b).
+- 89 Felder des Such-Objekts, die erst unterwegs entstanden, und `delete` in `become` (p44c).
+- Listen mit ganzen Zahlen, Brüchen und Objekten gelten als drei Arten (p44e, p44f).
+- `T.auto` hatte vier Arten von Einträgen. Das allein warf `sync` 17-mal je Sekunde um (p44g).
+
+Die Pläne sind Bit für Bit dieselben (Prüfsumme mit bsame.js). Gleiche Arbeit in einem frischen Prozess: 22.8 statt 25.3 s Rechenzeit. Läuft der Code warm, braucht dieselbe Arbeit 9 s. Weitere Messwerte: Node 24 (liegt unter /opt/node24) braucht kalt 15.8 s und warm gleich viel. In einem echten Chromium 158 dauert dieselbe Arbeit kalt 9.6 s und warm 8.0 s Wanduhr (Node 22 allein auf dem Rechner: 9.9 und 7.0 s). Der Mod im Browser ist also nur in den ersten etwa 10 s langsamer.
+
+Regeln für neuen Code: Objekten alle Felder sofort und immer in derselben Reihenfolge geben, kein `delete`, in heissen Schleifen keine Funktionen wie `every` oder `filter`, keine Zerlegung mit `for (const [a, b] of …)`. Werkzeuge (js/lab/tools): bpass.js (gleiche Arbeit mehrmals mit leeren Speichern), bsame.js (Prüfsumme), chrome1.js (dasselbe in Chromium), tsopt.js (Übersetzungen und Verwerfungen des echten Workers), unopt.py (Zeitanteil ohne schnellen Code).
 
 ## Verdienen lange Einzelziele zu viel Geld? (geprüft, nein)
 
