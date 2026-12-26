@@ -38,6 +38,11 @@ const cut = (P, p, k, share, luck, s0) => {
   const K = self.in_.C(), genes = p.genes.slice(k).flatMap(x => { const a = K.to(x); return Array.isArray(a[0]) ? a : x.rank ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note || null, x.rank]] : x.note ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note]] : [a] })
   return { state: format(P, p, st, k, s0), genes, seconds: p.T - t, was: p.T - p.snap[k][0], limit: P.loot }
 }
+/* the player does something else for a while: sells things, spends GP, trains and collects at will */
+const other = s => {
+  for (const i of Object.keys(s.items)) if (/^melvor/.test(i) && R() < 0.25) for (const f of ['items', 'loot', 'gath', 'old']) if (s[f]) delete s[f][i]; s.gp = Math.floor(s.gp * of([0, 0.3, 1, 1])); for (let n = Math.floor(R() * 4); n > 0; n--) { const k = of(SK), L = T.xpt.filter(x => x <= s.xp[k]).length; if (L < 95) s.xp[k] = X(L + 1 + Math.floor(R() * 4)) + 1 }
+  const count = () => Object.keys(s.items).filter(i => /^melvor/.test(i)).length; let kinds = count(); const room = 20 + s.bank; for (let n = Math.floor(R() * 15); n > 0 && kinds < room; n--) { const i = T.items[of(easy)]; if (!s.items[i]) { s.items[i] = 1 + Math.floor(R() * 200); kinds++ } } s.occ = Math.min(room, count())
+}
 /* the player's game of 24.12., rebuilt */
 const kko = () => {
   const L = { Attack: 30, Strength: 21, Defence: 20, Hitpoints: 26, Prayer: 4, Farming: 41, Township: 30, Woodcutting: 10, Fishing: 73, Firemaking: 2, Cooking: 16, Mining: 10, Smithing: 11, Fletching: 2, Crafting: 8 }, xp = {}, items = {}; for (const s of T.skills) { const n = L[s.split(':')[1]]; xp[s] = n > 1 ? X(n) + 5 : 0 }
@@ -62,25 +67,26 @@ let bad = 0, n = 0, now = ''; const wrong = (what, x) => { bad++; out('BAD', now
 process.on('unhandledRejection', e => { out('BAD crash', now, '|', String(e && e.stack || e && JSON.stringify(e) || e).slice(0, 700)); process.exit(1) }); process.on('uncaughtException', e => { out('BAD crash', now, '|', String(e && e.stack || e).slice(0, 700)); process.exit(1) })
 const main = async () => {
   await new Promise(r => { wait = x => { if (x.type === 'meta') { wait = null; r() } }; self.onmessage({ data: { type: 'init', tables: JSON.parse(raw), seeds } }) })
-  const list = process.env.ONLY ? [+process.env.ONLY] : [...Array(+games).keys()].map(k => i0 + k * n0); let hops = 0, longer = 0, sum = 0
+  const list = process.env.ONLY ? [+process.env.ONLY] : [...Array(+games).keys()].map(k => i0 + k * n0); let hops = 0, longer = 0, sum = 0, smalls = 0, twins = 0, firstly = 0, slowest = 0
   for (const g of list) {
     z = (g + 1) * 7919 + SEED * 104729; for (let k = 0; k < 5; k++) R(); const w = R(); const [name, s0] = w < 0.2 ? ['new', fresh()] : w < 0.45 ? ['kko', kko()] : between(), far = R() < 0.6, goals = [...Array(of([1, 1, 2, 2, 3, 5]))].map(() => goal(far)), pools = R() < 0.4 ? T.skills.map(() => 10) : undefined; now = `g${g} ${name}${pools ? ' pools' : ''} | ${named(goals)}`
     const t0 = Date.now(), a = await ask({ type: 'plan', id: ++id, goals, budget: +S1, on: false, seed: g + 1, loot: 1800, state: s0, pools }, +S1); n++; if (a.reached) { out(now, 'reached'); continue }
     if (!a.last) { wrong(a.fail ? 'fail ' + JSON.stringify(a.fail).slice(0, 300) : a.lack ? 'lack ' + JSON.stringify(a.lack).slice(0, 300) : 'no plan after ' + a.secs.toFixed(0) + ' s', { state: s0, goals, pools }); continue } if (a.late) wrong('no end after ' + a.secs.toFixed(0) + ' s')
-    const said = [`first ${a.stages[0][0]} s ${(a.stages[0][2] / H).toFixed(1)} h, ${a.stages.length} plans, ${(a.last.seconds / H).toFixed(1)} h ${a.last.blocks.length} steps`]; if (a.stages[0][0] > 30) wrong('first plan only after ' + a.stages[0][0] + ' s')
+    const F = a.last.blocks.filter(b => !b.slots && !b.own && b.k !== 'buy').slice(0, 20), sm = F.filter(b => b.dt < 60).length, tw = F.filter((b, k) => k && b.act && b.act === F[k - 1].act && JSON.stringify([b.gear, b.potion, b.tablets, b.style]) === JSON.stringify([F[k - 1].gear, F[k - 1].potion, F[k - 1].tablets, F[k - 1].style])).length; smalls += sm; twins += tw; firstly = Math.max(firstly, a.stages[0][0])
+    const said = [`first ${a.stages[0][0]} s ${(a.stages[0][2] / H).toFixed(1)} h, ${a.stages.length} plans, ${(a.last.seconds / H).toFixed(1)} h ${a.last.blocks.length} steps${sm || tw ? ` (of the first 20: ${sm} under a minute, ${tw} twice)` : ''}`]; if (a.stages[0][0] > 30) wrong('first plan only after ' + a.stages[0][0] + ' s')
     let d = a.last, s = s0; const G = goalOf(goals), I = self.in_, WT = I.T(), WC = I.C()
     for (let h = 0; h <= +HOPS; h++) {
       const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), s)); P.occ = s.occ || 0; P.loot = d.loot || 1800; P.tags = {}; P.t0 = d.begun || 0; const p = P.plan(d.genes.map(x => x[8] || x[9] ? { ...WC.from(x), note: x[8], rank: x[9] } : WC.from(x))); P.slims = false; const ok = P.repair(p, Infinity, 0, 0)
       if (!ok || !(Math.abs(p.T - d.seconds) < 60 + 0.002 * d.seconds)) { wrong(`hop ${h}: does not play from its own state: ${ok ? (d.seconds / H).toFixed(2) + ' h, played ' + (p.T / H).toFixed(2) : JSON.stringify({ kind: p.why && p.why.kind, what: p.why && (T.items[p.why.what] || p.why.what), k: p.why && p.why.k, of: p.genes.length, amt: p.why && p.why.amt })}`, { state: s, goals, pools, genes: d.genes }); if (!ok) break }
       if (h === +HOPS || p.genes.length < 3) break
-      const big = p.genes.map((x, k) => k).filter(k => p.genes[k].k === 'do' && p.snap[k + 1][0] - p.snap[k][0] >= 30); if (big.length < 2) break; const way = R(), k = way < 0.4 ? big[0] + 1 : big[Math.floor(R() * R() * (big.length - 1))] + (way < 0.7 ? 1 : 0), luck = R() < 0.5; if (k >= p.genes.length) break; const m = cut(P, p, k, way < 0.7 ? 0 : R(), luck, s)
+      const big = p.genes.map((x, k) => k).filter(k => p.genes[k].k === 'do' && p.snap[k + 1][0] - p.snap[k][0] >= 30); if (big.length < 2) break; const way = R(), k = way < 0.4 ? big[0] + 1 : big[Math.floor(R() * R() * (big.length - 1))] + (way < 0.7 ? 1 : 0), luck = R() < 0.5; if (k >= p.genes.length) break; const m = cut(P, p, k, way < 0.7 ? 0 : R(), luck, s), mess = R() < 0.3; if (mess) other(m.state)
       const b = await ask({ type: 'plan', id: ++id, goals, budget: +S2, on: false, seed: g + h + 2, loot: 1800, state: m.state, pools, genes: m.genes, was: m.was, limit: m.limit }, +S2); hops++; if (b.reached) { said.push('reached'); break }
       if (!b.last) { wrong(`hop ${h + 1} at step ${k}: ` + (b.fail ? 'fail ' + JSON.stringify(b.fail).slice(0, 300) : b.lack ? 'lack ' + JSON.stringify(b.lack).slice(0, 300) : 'no plan after ' + b.secs.toFixed(0) + ' s'), { ...m, goals, pools }); break }
-      const more = b.last.seconds - m.seconds; said.push(`${way < 0.7 ? '' : 'in '}${k}${luck ? '*' : ''}: ${(m.seconds / H).toFixed(1)} -> ${(b.last.seconds / H).toFixed(1)} (${b.stages[0][0]} s)`); sum += more / Math.max(3600, m.seconds); if (more > (luck ? 0.05 : 0.01) * m.seconds + 900) { longer++; wrong(`hop ${h + 1} at step ${k}${way < 0.7 ? '' : ' (in it)'}${luck ? ' chance' : ''}: longer ${(m.seconds / H).toFixed(2)} -> ${(b.last.seconds / H).toFixed(2)} h`, { ...m, goals, pools }) }
+      const more = b.last.seconds - m.seconds; said.push(`${way < 0.7 ? '' : 'in '}${k}${luck ? '*' : ''}${mess ? '!' : ''}: ${(m.seconds / H).toFixed(1)} -> ${(b.last.seconds / H).toFixed(1)} (${b.stages[0][0]} s)`); slowest = Math.max(slowest, b.stages[0][0]); if (!mess) sum += more / Math.max(3600, m.seconds); if (more > (mess ? 0.3 : luck ? 0.05 : 0.01) * m.seconds + (mess ? 36000 : 900)) { longer++; wrong(`hop ${h + 1} at step ${k}${way < 0.7 ? '' : ' (in it)'}${luck ? ' chance' : ''}${mess ? ' other things done' : ''}: longer ${(m.seconds / H).toFixed(2)} -> ${(b.last.seconds / H).toFixed(2)} h`, { ...m, goals, pools }) }
       d = b.last; s = m.state
     }
     out(now, '|', said.join(' | '), `| ${((Date.now() - t0) / 1000).toFixed(0)} s`)
   }
-  out(`games ${n} plans anew ${hops} bad ${bad} longer ${longer} mean change ${(100 * sum / Math.max(1, hops)).toFixed(2)} %, ${(cpu() / 1000).toFixed(0)} s of CPU`); process.exit()
+  out(`games ${n} plans anew ${hops} bad ${bad} longer ${longer} mean change ${(100 * sum / Math.max(1, hops)).toFixed(2)} %, small steps ${smalls}, twice ${twins}, slowest first plan ${firstly} s, anew ${slowest} s, ${(cpu() / 1000).toFixed(0)} s of CPU`); process.exit()
 }
 main()
