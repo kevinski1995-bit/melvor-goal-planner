@@ -1259,10 +1259,10 @@ class Planner extends Core {
     const r = this.rec(st, a, y.c || 0, this.gearFor(st, a, y.c || 0, u)); if (!r) return false; const P = this.prices(st); let v = 0, use = 0; for (let n = 0; n < r.n; n++) { const i = r.it[n], q = r.iq[n]; if (i === x.i) use = -q; else if (q > 0 && (own || this.enough[i] < st.items[i] + 600 * q)) v += q * P[i] }
     if (!(use > 0)) return false; const all = u[0] === 'sec' ? u[2] : u[0] === 'xp' ? (u[2] - st.xp[u[1]]) / Math.max(1e-9, this.xpr(a, r, u[1])) : u[0] === 'have' ? (u[2] - st.items[u[1]]) / Math.max(1e-9, this.item(r, u[1])) : Infinity      // seconds that block y takes
     if (use * all < 0.7 * need) { const n = Math.ceil(have + 1.03 * use * all); if (!(n > have + 1)) return false; g[k] = { ...x, n }; return true }      // (a good part of it is for later blocks: they ask for it themselves)
-    const back = v * need / (use * c), D = need / use, N = 8; if (!(back > 0.4) || !(D > 1500)) return false      // back: what comes back of each GP;  D: seconds that all of it lasts
-    const low = Math.abs(back - 1) < 1e-3 ? 1 / N : (back - 1) / (back ** N - 1), s = Math.max(low, 600 / D, 0.965 * f / c); if (!(s < 1 - 600 / D)) return false; const d = 0.985 * s * D; if (all < d + 300) return false
+    const back = v * need / (use * c), D = need / use, N = 8, near = 0.965 * f / c, most = near > 0.6; if (!(back > 0.4) || !(D > (most ? 300 : 1500))) return false      // back: what comes back of each GP;  D: seconds that all of it lasts
+    const low = Math.abs(back - 1) < 1e-3 ? 1 / N : (back - 1) / (back ** N - 1), s = most ? near : Math.max(low, 600 / D, near); if (!most && !(s < 1 - 600 / D)) return false; const d = 0.985 * s * D, n = Math.floor(have + need * s); if (most && d >= all) { if (!(n > have + 1)) return false; g[k] = { ...x, n }; return true } if (all < d + (most ? 0 : 300)) return false      // most: only a little is missing (a running plan whose GP are a bit below what was expected), no block for money because of that
     let e; if (u[0] === 'xp') e = { ...y, u: ['xp', u[1], st.xp[u[1]] + d * this.xpr(a, r, u[1])] }; else { e = this.bit(y, d); if (u[0] === 'sec') g[j] = this.bit(y, u[2] - d) }
-    g[k] = { ...x, n: Math.floor(have + need * s) }; g.splice(j, 0, e); return true
+    g[k] = { ...x, n }; g.splice(j, 0, e); return true
   }
   /* does a pack of gloves i bring more than it costs in block x, which works for money? (Mithril with Mining Gloves at Mining 45: 186'000 GP an hour for 192'000 GP of gloves; every pack asked for more money, and that for more packs) */
   packpays(st, x, i) {
