@@ -1,19 +1,10 @@
 {
- "time": "2026-12-26T12:47",
- "stage": "plans",
+ "time": "2026-12-26T12:52",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.5,
- "free": 9.4,
- "lp": true,
- "trade": [
-  "  code: 'ENOENT',",
-  "  syscall: 'open',",
-  "  path: '30/10'",
-  "}",
-  "",
-  "Node.js v22.24.0"
- ],
+ "jobs": 4,
+ "load": 8.1,
+ "free": 9.3,
  "plans": [
   "12:45:39 def70      33.016 -> 33.016 h 98 blocks 316",
   "12:46:09 mast_Fishermans_Potion50 20.188 -> 20.180 h 65 blocks 661",
