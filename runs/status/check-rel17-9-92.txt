@@ -1,0 +1,8 @@
+0 2026-12-26T17:37:18 machine 2
+FIT g92 lists 6 fail 0 | duel 6 10 10L 1 0 01L 01 5,30 | 0=35: 57.8 0.2s | 1=32: 58.1 0.1s | 2=30: 58.2 0.1s | 3=5: 62.7 0.6s | 4=32: 57.9 0.1s | 5=35: 57.6 0.0s | first 2.4 s 57.8 h | g92 kko | own astro:Deedree:s2:1 + Runecrafting 80
+QUICK g92 1 57.642 57.642 57.642 57.642 2.4 4.7 | g92 kko | own astro:Deedree:s2:1 + Runecrafting 80 | 35 steps
+BAD g452 kko | Mining 60 + 10 Cooking_Gloves | fail {"type":"fail","id":2,"kind":"never","chain":[["item","melvorD:Cooking_Gloves"]],"most":1}
+QUICK g452 1 - - - - - 0.2 | g452 kko | Mining 60 + 10 Cooking_Gloves
+FIT g812 lists 25 fail 0 | duel 25 20314 20314L 12340 1234 0234 0134 0124 0123 01234L 01234 0 1 2 3 4 01 02 03 04 12 13 14 23 24 34 5,23,109,53,21 | 0=189: 165.7 1.1s | 1=raw: >223.7 0.0s | 2=raw: >223.7 0.0s | 3=raw: >223.7 0.0s | 4=188: 166.3 0.4s | 5=raw: >223.7 0.0s | 6=raw: >223.7 0.0s | 7=raw: >223.7 0.0s | 8=raw: >223.7 0.0s | 9=raw: >223.7 0.0s | 10=raw: >223.7 0.0s | 11=raw: >223.7 0.0s | 12=109: 181.0 0.2s | 13=raw: >223.7 0.0s | 14=raw: >223.7 0.0s | 15=raw: >223.7 0.0s | 16=114: 180.5 0.6s | 17=raw: >223.7 0.0s | 18=raw: >223.7 0.0s | 19=raw: >223.7 0.0s | 20=raw: >223.7 0.0s | 21=raw: >223.7 0.0s | 22=162: 166.0 0.4s | 23=raw: >223.7 0.0s | 24=raw: >223.7 0.0s | first 4.2 s 165.6 h | g812 mast_Mithril_Crossbow99 step 5 of 87 pools | 1 Earth_Acolyte_Wizard_Boots + mastery Bronze_Throwing_Knife 60 + mastery Redwood_Logs 60 + own shop:Auto_Eat_Tier_III + Firemaking 60
+QUICK g812 1 165.580 165.935 165.935 165.935 4.2 12.7 | g812 mast_Mithril_Crossbow99 step 5 of 87 pools | 1 Earth_Acolyte_Wizard_Boots + mastery Bronze_Throwing_Knife 60 + mastery Redwood_Logs 60 + own shop:Auto_Eat_Tier_III + Firemaking 60 | 157 steps
+games 3 bad 1, 20 s of CPU
