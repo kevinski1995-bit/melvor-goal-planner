@@ -770,3 +770,19 @@ Ein Block mit dem Zeichen "geht ohne weiter" (`e`) kämpfte bei fehlenden Knoche
 ### Welche Arbeit in `strive` bringt wie viel (jobstat.js, 23 schlechtere Pläne aus gap2, 4 x 10 s)
 
 Gewinn je Sekunde: excess 3.8 %, press 0.65, forgo 0.51, vend 0.30, heat 0.28, renounce 0.22, tidy 0.21, cut 0.18, anneal 0.14, hoist 0.10, eigene Linien 0.04. Ab der 20. Sekunde bekommen anneal und Linien aber 60 bis 80 % der Zeit. Ob andere Anteile besser sind, prüft tune.js: zufällige Einstellungen (110 Werte: Häufigkeit und Dauer jeder Arbeit, Häufigkeit jedes Zugs von anneal, Temperaturen, Reihenfolge am Anfang), im echten Worker, ausgewertet mit einer Regression (tunesum.py).
+
+### Kurz aufräumen, bevor ein laufender Plan beurteilt wird (pmc90)
+
+Nach einer Störung (anderer Bestand, Pech, etwas fehlt) setzt die Reparatur ein, was fehlt, nimmt aber nichts heraus. `exfit.js` misst an 45 gesammelten Fällen, was 1 s `excess`, 1 s `cutback` und `tidy` danach bringen: g291 243.2 -> 104.1 h, g216 65.3 -> 3.6, g49 31.5 -> 27.7, g102 99.8 -> 87.9, g59 44.6 -> 40.6, g340 18.7 -> 16.2. Darum: Der ausgebesserte Plan wird bis 30 % sofort gezeigt, dann kommt dieses Aufräumen (höchstens 2.4 s, bis 300 Schritte), danach `jilt` (geht es ohne das Ausrüstungsstück besser, das jetzt teuer geworden ist?), und erst dann die Frage, ob er auseinandergefallen ist (`torn`). `jilt` stand vorher nur im Zweig für heile Pläne: "Alle Skills 60" mit Pech beim Chapeau Noir (10.5 h statt 0.75 h) blieb bei 121.3 h, ohne den Hut sind es 114.8 h.
+
+### "1'000'000 GP" zusammen mit einem Mastery-Ziel: alle Anfänge verloren (p52u)
+
+Der letzte Block der Bibliothekspläne gp100k und gp1m heisst "bis das Ziel erreicht ist". `play` hielt es für Fortschritt, dass die Aktion den Mastery-Pool ihres Skills füllt, sobald irgendein Mastery-Ziel gesetzt ist, auch in einem anderen Skill. "Von MAN stehlen, bis das Ziel erreicht ist" lief so 1e71 Sekunden, die Reparatur kann das nicht beheben (`no`), und jede Liste des Anfangsrennens war verloren (`fit none`). Jetzt zählt es nur, wenn in diesem Skill noch eine Mastery offen ist. 5 Mio. GP + Magic 99 + Mastery Earth Adept Wizard Bottoms 99 + 1 Mio. GP: erster Plan 347 h nach 10 s statt 388 h nach 14 s. In den Zufallspartien trifft das 39 von 1'590. Gefunden mit trace6.js (env DERBY=1: was jede Liste des Rennens ergibt), `fits.js` macht dasselbe für beliebig viele Zufallspartien.
+
+### Womit ein Plan für mehrere Ziele beginnt (fits.js, env SUBS=1)
+
+Bisher standen in jeder Liste des Rennens die Pläne aller Ziele (oder aller bis auf eines) hintereinander. Beispiele, bei denen weniger besser ist: Magic 99 allein, der Rest von der Reparatur dahinter gesetzt, 335.8 h statt 346.6 h für die beste Reihenfolge aller; g138 (zwei Sternbilder, Summoning-Pool, Mastery, Dungeon): 252.6 h aus zwei von fünf Plänen statt 347 h. SUBS=1 probiert alle einzeln und alle Paare; Auswertung fitsum.py.
+
+### Zwillinge: Ziele mit gleichem Aufbau (js/twins.js)
+
+Die Bibliothek hatte jeden Plan für sich gesucht. Mastery 99 von Earth Adept Wizard Bottoms brauchte 104 h (die Aktion selbst), die Robes mit demselben Rezept 128 h (alles aus dem Pool). `twins.js` überträgt die Pläne der ähnlichsten Ziele desselben Skills: Aktion, Produkt und (zweiter Versuch) Material samt dessen Aktion werden ausgetauscht, Mengen im Verhältnis, Levelschwelle angepasst; dann Reparatur, kurzes Aufräumen, die zwei besten je eine Weile `strive`. Probe: Robes 128.2 -> 103.5 h, Fire Adept Boots 128.5 -> 107.8 h; 6 zufällige Ziele: 4 kürzer, zusammen -1.2 %.
