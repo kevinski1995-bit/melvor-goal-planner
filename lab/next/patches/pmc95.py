@@ -322,4 +322,5 @@ r("else if (g.t === 'own') s = ['own_'", "else if (g.t === 'pool') s = near('poo
 r("u[0] === 'mxp' ? G.mxp.find(z => T.mids[z[0]] === u[1]) : null; if (!z || !(u[2] > 1.000001 * z[1])) return l;", "u[0] === 'mxp' ? G.mxp.find(z => T.mids[z[0]] === u[1]) : u[0] === 'fill' ? (G.fill || []).find(z => T.skills[z[0]] === u[1]) : null; if (!z || !(u[2] > 1.000001 * z[1])) return l;")
 r("else if (g.t === 'dungeon') s = ['dung_' + g.dungeon.split(':')[1], null];", "else if (g.t === 'dungeon') { const d = 'dung_' + g.dungeon.split(':')[1]; s = g.qty > 1 ? near(d + '_', g.qty) : [d, null]; if (!s[1] && g.qty > 1) s[1] = d } ")
 r("u[0] === 'fill' ? (G.fill || []).find(z => T.skills[z[0]] === u[1]) : null; if (!z ||", "u[0] === 'fill' ? (G.fill || []).find(z => T.skills[z[0]] === u[1]) : u[0] === 'have' ? G.items.find(z => T.items[z[0]] === u[1]) : null; if (!z ||")
+r("g.t === 'own' ? (F.own || {})[g.key] : null]).filter(z => z && seeds[z[0]])", "g.t === 'own' ? (F.own || {})[g.key] : g.t === 'kills' ? (F.kills || {})[g.monster.split('@')[0]] : null]).filter(z => z && seeds[z[0]] && z[1])")
 open(p,'w').write(s); print('ok')

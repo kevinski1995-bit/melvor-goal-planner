@@ -2,7 +2,7 @@
 'use strict'
 /* What a goal can stand on. Every stored plan is played, and from its end (long ones: from points on the way, too) the time that every other goal would still take is estimated with the prices of that moment. Where that is clearly less than
    the plan the goal has now, the goal is set behind it (nest.js `stand`): the search itself never changes what a plan is built on.
-   node js/bases.js find <part/parts> [plan,plan]                  prints for every goal the best of these plans (two, with less than 50 parts eight): goal hours in all, plan, blocks (env OUT: into that file)
+   node js/bases.js find <part/parts> [plan,plan]                  prints for every goal the best of these plans (two, with less than 50 parts eight): goal hours in all, plan, blocks (env OUT: into that file, ONLY: goals that match)
    node js/bases.js join <out.json> <file> ..                      what `find` printed, put together: { goal: [[hours in all, plan, blocks], ..the best eight] }
    node js/bases.js try <part/parts> [seconds per goal] [goal,goal]      those of js/bases.json that still promise something, the most promising goals of the part first; better plans go to runs/plans (env PLANS) */
 const fs = require('fs'), path = require('path'), H = 3600, D = process.env.PLANS || path.join(__dirname, '../runs/plans'), read = f => { try { return JSON.parse(fs.readFileSync(f)) } catch { return null } }, LEAST = 0.93
@@ -45,7 +45,7 @@ if (what === 'join') {
 const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), T = read(path.join(__dirname, 'tables.json')), C = new Conv(T), [i, n] = (arg[0] || '0/1').split('/').map(Number), log = (...l) => console.log(new Date().toISOString().slice(11, 19), ...l)
 if (what === 'find') {
   T.play = true      // (every point gets its own prices)
-  const has = known(T), trust = trusts(new Search(T, T.goals.all50, 1), T, has), names = Object.keys(T.goals).sort(), mine = (arg[1] ? arg[1].split(',') : names).filter((_, k) => k % n === i), B = new Map(), t0 = Date.now()
+  const O = process.env.ONLY && new RegExp(process.env.ONLY), has = new Map([...known(T)].filter(([g]) => !O || O.test(g))), trust = trusts(new Search(T, T.goals.all50, 1), T, has), names = Object.keys(T.goals).sort(), mine = (arg[1] ? arg[1].split(',') : names).filter((_, k) => k % n === i), B = new Map(), t0 = Date.now()
   for (const h of mine) {
     const d = read(path.join(D, h + '.json')), G0 = T.goals[h]; if (!d || Math.floor(d.model) < Math.floor(modelOf(G0))) continue; const P = new Search(T, G0, 1); if (T.loot === undefined) P.loot = G0.loot ?? 1800; let p; try { p = P.plan(d.genes.map(x => C.from(x))); P.simulate(p) } catch (e) { log(h, 'does not play', e.kind || e); continue }
     for (const [g, [s, k]] of offers(P, T, h, p, has, trust)) { if (!B.has(g)) B.set(g, []); B.get(g).push([s, h, k]) } log(h, (p.T / H).toFixed(1), ((Date.now() - t0) / 1000).toFixed(0) + ' s')
