@@ -1,22 +1,13 @@
 {
- "time": "2026-12-24T12:28",
- "stage": "plans",
+ "time": "2026-12-26T11:03",
+ "stage": "check",
  "cores": 4,
- "jobs": 2,
- "load": 5.9,
- "free": 6.3,
- "lp": true,
- "trade": [
-  "11:58:07 all90      919.78 -> 919.78 h, 116 s | 270.19 to 453.11 h: 919.78 -> 919.78 h, free 163.33, program 163.07, 0 of 0 exchanges",
-  "12:00:19 item_Shield_Of_Melee_Power 1624.94 -> 1624.94 h, 131 s | 747.67 to 1202.27 h: 1624.94 -> 1624.94 h, free 145.13, program 145.13, 0 of 0 exchanges",
-  "12:02:33 all80      551.45 -> 551.45 h, 133 s | 43.64 to 388.68 h: 551.45 -> 551.45 h, free 255.20, program 268.44, 0 of 0 exchanges",
-  "12:13:19 all99      1618.75 -> 1618.75 h, 472 s | 758.38 to 1436.90 h: 1618.75 -> 1618.75 h, free 347.58, program 325.61, 0 of 1 exchanges",
-  "12:20:18 all90      919.78 -> 919.71 h, 418 s | 31.19 to 650.38 h: 919.78 -> 919.78 h, free 475.56, program 472.05, 0 of 7 exchanges",
-  "12:22:24 item_Shield_Of_Melee_Power 1624.94 -> 1624.94 h, 125 s | 810.41 to 1127.65 h: 1624.94 -> 1624.94 h, free 143.63, program 143.63, 0 of 0 exchanges"
- ],
+ "jobs": 4,
+ "load": 7.7,
+ "free": 13.6,
  "plans": [
-  "12:26:21 astro99m   507.623 -> 507.623 h 50 blocks 367 | coins 0.00/0 ladder 0.00/30 trim 0.00/0 shift 0.00/15 rotate 0.00/0 guards 0.00/0 forgo 0.00/0 spread 0.00/30 omit 0.00/2 kitchen 0.00/0 anneal 0.00/15 later 0.00/",
-  "12:26:39 own_astro_Deedree_u0_5 62.085 -> 62.085 h 11 blocks 5673 | kitchen 0.00/0 forgo 0.00/0 omit 0.00/0 invest 0.00/46 looks 0.00/0 unload 0.00/0 anneal 0.00/89 guards 0.00/0 coins 0.00/0 hoist 0.00/1 later 0.00/0 tr",
-  "12:27:07 agi99m     923.372 -> 923.315 h 255 blocks 215 | stretch 0.06/34 hoist 0.00/16 coins 0.00/0 trim 0.00/0 kitchen 0.00/5 guards 0.00/2 rungs 0.00/0 unload 0.00/11 spread 0.00/0 omit 0.00/6 shift 0.00/16 looks 0.00"
+  "12:27:07 agi99m     923.372 -> 923.315 h 255 blocks 215 | stretch 0.06/34 hoist 0.00/16 coins 0.00/0 trim 0.00/0 kitchen 0.00/5 guards 0.00/2 rungs 0.00/0 unload 0.00/11 spread 0.00/0 omit 0.00/6 shift 0.00/16 looks 0.00",
+  "12:29:24 fish99m    433.829 -> 433.756 h 101 blocks 318 | shift 0.04/31 stretch 0.03/21 spread 0.00/15 hoist 0.00/6 forgo 0.00/1 looks 0.00/0 ladder 0.00/15 kitchen 0.00/0 invest 0.00/27 rotate 0.00/0 trim 0.00/0 later 0",
+  "12:29:45 summ99m    2179.622 -> 2081.681 h 1058 blocks 10  2180.3 | forgo 38.31/16 guards 37.80/35 later 8.52/15 trim 8.24/16 hoist 2.09/20 omit 0.00/15 unload 0.00/22"
  ]
 }
