@@ -266,7 +266,7 @@ const coins = (P, p, secs, found = p => P.publish?.(p)) => {
   const end = Date.now() + secs * 1000, T = P.T, C = T.coins, stat = { tried: 0, ok: 0, from: p.T }; if (!P.wares.length) return { p, stat }
   const cost = i => P.shop.get(i)[4][0][1], worth = i => P.packs.get(i).reduce((s, [j, q]) => s + q * P.sell[j], 0), can = (st, i) => P.shop.get(i)[3].every(z => P.has(st, z))
   const list = (p, sale) => {      // [block, bundle, how many] for this plan
-    const n = p.genes.length, at = p.snap.map(z => z[1].items[C] - (sale ? z[1].hold[C] : 0)), out = []; let min = at.slice(); for (let k = n - 1; k >= 0; k--) min[k] = Math.min(min[k], min[k + 1])
+    const n = p.genes.length, at = p.snap.map(z => z[1].items[C] - (sale ? P.heldof(z[1], C) : 0)), out = []; let min = at.slice(); for (let k = n - 1; k >= 0; k--) min[k] = Math.min(min[k], min[k + 1])
     p.genes.forEach((x, k) => {
       if (x.k !== 'do' || min[k] < 1000) return; const s = p.snap[k][1]; let i = -1, m = 0
       if (sale) { if (x.u[0] !== 'gp') return; for (const j of P.wares) if (can(s, j) && cost(j) <= min[k] && (i < 0 || worth(j) / cost(j) > worth(i) / cost(i))) i = j; if (i >= 0) m = Math.min(Math.floor(min[k] / cost(i)), Math.ceil((x.u[2] - P.funds(s)) / worth(i))) }

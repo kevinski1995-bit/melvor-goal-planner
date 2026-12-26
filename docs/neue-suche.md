@@ -569,3 +569,40 @@ Bis hierher waren zwei bis fünf Ziele der Normalfall. Mit 22 einzelnen Skill-Zi
 | 814 (664 Items, 100 Masteries, 50 Upgrades) | 11'431 Schritte | 231 s, 15'014 h | |
 
 Ein Plan mit 11'000 Schritten braucht im Worker rund 2.6 GB Speicher (je Schritt ein Zustand von 20 kB). Darum bekommen Reparaturen so langer Listen auch mehr Zeit (`P.until`: 0.1 s je Schritt, beim Weiterrechnen eines laufenden Plans 20 ms je Schritt, mindestens 60 s).
+
+## Schneller spielen und reparieren bei sehr langen Plänen (p50a bis p50e, 26.12.2026)
+
+Ein ganzer Plan "Alle Skills + Masteries 99" (3'194 Schritte) braucht 239 statt 365 ms, mit bitgleichem Ergebnis (`playx`, `csame`).
+
+- **Leine (`leash`, p50a).** Eine Reparatur bricht ab, sobald sie mehr als 4 h (oder 0.1 % des Plans) hinter dem Plan liegt, den sie schlagen soll (`pl.ref`). Auf all99m_over fallen so 16 bis 31 % der Versuche früh weg, kein einziger guter. Für Züge, die sich erst spät bezahlt machen (`quest`, `vista`), ist sie aus (`leash = 0`).
+- **Zurückgehaltener Bestand in Stücken (p50c).** `st.hold` ist eine Liste von 22 Stücken zu 64 Zahlen, die nie beschrieben werden. Zustände teilen sich, was gleich geblieben ist. Lesen nur mit `heldof(st, i)`. Die Vorlage des Workers liest seit pmc60 genauso.
+- **Gleiche Zustände wiederverwenden (p50d, p50e).** `again` und `reordered` übernehmen den Zustand davor, wenn ein Schritt nur die Reihenfolge des Pools ändert, `gearFor` merkt sich die Ausrüstung auch für Mastery- und Pool-Schritte.
+
+## Slayer: Monster mit dem Essen auswählen (`menus`, p51a, p51b, p51d)
+
+`places` wählte die Monster einer Task-Stufe nur nach XP je Kampfzeit. Das Essen fehlte in der Rechnung. Beispiel Slayer 99, Normal-Tasks: 0.68 Einheiten Essen je Sekunde, mit den Monstern der Variante `#food=2` nur 0.23, bei gleicher XP.
+
+- Neue Varianten `#food=n`: n Zehntelsekunden Arbeit je 10 Hitpoints Essen. Der Mod braucht dafür nichts Neues, die Liste der behaltenen Monster steht wie bisher in `b.sets`.
+- Der Tausch allein macht den Plan selten kürzer. Was er spart, bezahlt bessere Gebete und schnellere Gegner anderswo. Darum arbeitet `menus` die besten Vorschläge erst nach (`zeal`, `forgo`) und urteilt dann.
+
+## Was ein Weg wirklich kostet (`route`, p51e bis p51g)
+
+Slayer 99 dauerte 410 h, obwohl zwei Teile (Slayer Helmet und Platebody Strong, je +15 % Slayer-XP) den Plan auf 329 h bringen. `quest` kannte beide, rechnete aber die 25 Hard-Tasks für das Upgrade-Kit voll als Kosten (10.4 h je Kit). Diese Tasks geben selbst fast so viel XP wie das übrige Training.
+
+- `route` rechnet jetzt auch für Dinge mit einem gewöhnlichen Preis den Weg über die Kämpfe und zieht ab, was deren XP später erspart. Was schon da ist (15 von 25 Tasks), zählt nicht mehr mit.
+- Teile, für die noch Level fehlen (z. B. Defence 60), zählen in `lacking` mit, das Training kommt als Kosten dazu (`fitted_`).
+- Tempo: Kämpfe in zeitlicher Reihenfolge, und was in einem früheren Kampf nichts brachte, wird später nicht mehr geprüft. Zuerst fünf Zeitpunkte, dann nur die Nachbarn der besten. Erster Versuch nach 9 statt 21 s.
+- Elite-Teile (je +30 %) lohnen sich für Slayer 99 nicht: 30 Elite-Tasks brauchen rund 55 h und sehr viel Essen (bestenfalls 332 h).
+
+**Lehre:** Kosten immer netto rechnen. Ein Kampf oder eine Sammelaktion, die nebenbei trainiert, was das Ziel verlangt, kostet nur, was sie langsamer ist.
+
+## Tablets und Tränke, die noch verschlossen sind (`vista`, p51c)
+
+Die Quellen für Geld und Training zeigen nur Varianten, deren Marks, Summoning- und Herblore-Level schon da sind. Red Party Hat (2'147 Mio. GP) verdiente darum 4 bis 8 Mio. GP/h, obwohl Thieving mit Leprechaun + Monkey 15 bis 35 Mio. bringt (Synergie: gewöhnliche Beute wird zum 15-fachen Preis verkauft, gegen den Spielcode geprüft). 484.7 → 347.8 h.
+
+`vista` zählt über alle langen Schritte ausser Kämpfen zusammen, was eine verschlossene Variante sparen würde, rechnet dagegen, was sie zu öffnen kostet, stellt alle Schritte gemeinsam um, repariert und arbeitet nach. Regeln dabei:
+
+- Ein Geldschritt, der auch trainiert, zählt das ersparte spätere Training mit (`eased`).
+- Bei Schritten mit Material bleibt die Aktion, das Material liegt schon da.
+- Höhere Stufen eines Tranks brauchen ihre Mastery.
+- Es lohnt sich selten (Red Party Hat, Monkey 99), kostet aber wenig Rechenzeit.

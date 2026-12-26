@@ -239,4 +239,6 @@ r("if (far) P = make(1); P.until = Date.now() + (far ? 300000 : 120000)", "if (f
 r("P.until = Date.now() + (turn === 2 ? 30000 : 60000)", "P.until = Date.now() + Math.max(turn === 2 ? 30000 : 60000, 20 * l.length)")
 r("P.until = Date.now() + 60000; let p = null", "P.until = Date.now() + Math.max(60000, 20 * l.length); let p = null")
 r("done(st) { for (const g of this.goal.own) if (!st.own[g]) return false; return super.done(st) }", "done(st) { for (const g of this.goal.own) if (!this.gained(st, g)) return false; return super.done(st) }")
+# what is held back lies in pieces that states share (p50c)
+r("b.cond.qty + Math.min(s0.hold[u[1]], s0.items[u[1]])", "b.cond.qty + Math.min(P.heldof(s0, u[1]), s0.items[u[1]])")
 open(p,'w').write(s); print('ok')
