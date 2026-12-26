@@ -1,0 +1,14 @@
+0 2026-12-26T18:41:13 machine 0
+GAP 10.6 12.1 0.0 % | g18 kko | Summoning 80 + Runecrafting 80 + Smithing 80 + Woodcutting 80 + Astrology 80 + Mining 80 + Herblore 80 + Hitpoints 80 + Agility 80 + Crafting 80 + Strength 80 + Magic 80 + Defence 80 + Prayer 80 + Slayer 80 | 484.76 h 506 | 491.29 h 493 | 438.20 h 360 | quick after 10 s 535.20 518.03, 20 s 535.20 518.03, 40 s 527.25 518.03 | long run after 20 s 544.47, 60 s 514.96, 120 s 479.35, 240 s 459.48 | first 23.8 s 34 s 42.1 s | loot 1800 2700 2025 | 935 s
+PAIR too long 37004
+games 1 compared 1 bad 0 quick run over 5 % longer 1 mean gap 11.37 %, 936 s of CPU
+[Goal Planner] search ended early TypeError: Cannot read properties of undefined (reading '1')
+    at GoalSearch.larder (eval at <anonymous> (/tmp/m17/gap99.js:1:1), <anonymous>:2787:189)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/gap99.js:1:1), <anonymous>:2513:75)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/gap99.js:1:1), <anonymous>:5156:68)
+    at GoalSearch.minted (eval at <anonymous> (/tmp/m17/gap99.js:1:1), <anonymous>:3795:210)
+    at GoalSearch.unship (eval at <anonymous> (/tmp/m17/gap99.js:1:1), <anonymous>:3831:52)
+    at GoalSearch.shed (eval at <anonymous> (/tmp/m17/gap99.js:1:1), <anonymous>:3886:195)
+    at J.shed (eval at <anonymous> (/tmp/m17/gap99.js:1:1), <anonymous>:5014:354)
+    at GoalSearch.grind (eval at <anonymous> (/tmp/m17/gap99.js:1:1), <anonymous>:5024:141)
+    at plan (eval at <anonymous> (/tmp/m17/gap99.js:1:1), <anonymous>:5646:354)
