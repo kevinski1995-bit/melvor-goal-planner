@@ -1,22 +1,22 @@
 {
- "time": "2026-12-24T12:18",
+ "time": "2026-12-26T11:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5,
- "free": 5.3,
+ "load": 3.5,
+ "free": 8.9,
  "lp": true,
  "trade": [
-  "12:06:12 all80      551.45 -> 551.45 h, 38 s | 51.95 to 170.14 h: 551.45 -> 551.45 h, free 113.83, program 113.82, 0 of 0 exchanges",
-  "12:08:34 all99      1618.75 -> 1618.75 h, 141 s | 97.96 to 456.86 h: 1618.75 -> 1618.75 h, free 362.48, program 362.20, 0 of 0 exchanges",
-  "12:08:48 thiev99    196.99 -> 196.99 h, 13 s | 27.16 to 87.16 h: 196.99 -> 196.99 h, free 97.63, program 97.57, 0 of 0 exchanges",
-  "12:13:30 all90      919.78 -> 919.78 h, 281 s | 497.74 to 773.42 h: 919.78 -> 919.78 h, free 124.07, program 123.75, 0 of 0 exchanges",
-  "12:16:47 all99      1618.75 -> 1618.52 h, 196 s | 0.00 to 746.07 h: 1618.75 -> 1618.75 h, free 666.19, program 665.30, 0 of 0 exchanges",
-  "12:16:55 astro99    149.87 -> 149.87 h, 8 s | 55.36 to 115.36 h: 149.87 -> 149.87 h, free 78.86, program 78.86, 0 of 0 exchanges"
+  "  code: 'ENOENT',",
+  "  syscall: 'open',",
+  "  path: '30/10'",
+  "}",
+  "",
+  "Node.js v22.24.0"
  ],
  "plans": [
-  "12:11:32 str50      7.718 -> 7.696 h 33 blocks 240  7.7",
-  "12:12:03 str60      15.107 -> 15.098 h 71 blocks 181",
-  "12:14:34 mast_Air_Imbued_Wand50 101.476 -> 101.404 h 29 blocks 2851 near 102.3 | hoist 0.07/32 forgo 0.00/1 later 0.00/3 kitchen 0.00/0 anneal 0.00/45 coins 0.00/0 looks 0.00/0 omit 0.00/6 unload 0.00/0 guards 0.00/0 inv"
+  "11:01:10 def20      0.980 -> 0.979 h 12 blocks 5974  1.0",
+  "11:01:22 mast_Fire_Expert_Wizard_Robes50 73.503 -> 73.482 h 35 blocks 2040 | tidy 0.01/9 strive 0.01/39 omit 0.00/5 forgo 0.00/2 hoist 0.00/2 guards 0.00/0 coins 0.00/0 later 0.00/0 sooner 0.00/30 kitchen 0.00/0 anneal 0",
+  "11:01:40 def30      2.377 -> 2.377 h 17 blocks 1315"
  ]
 }
