@@ -451,9 +451,26 @@ Ein Suchlauf von 60 s ist auf einem ausgelasteten Rechner viel weniger wert als 
 - `idle1.js`: was ein Plan herstellt und nie braucht, Block für Block mit der Zeit dafür. `cmp2.js`: derselbe Plan mit zwei Fassungen des Kerns. `diffat.js` und `diffit.js`: welche Bestände an einem Block bzw. entlang des Plans abweichen.
 - Springt das Ende: `exact.js` (Rest gegen ganzen Plan, Block für Block), `agg.py` (Zeit je Aktion in zwei Plänen), `itm3.js` und `xps.js` (Stückzahl und XP entlang eines Plans), `kindsm.js` (welche Sorten am vollsten Punkt einen Platz brauchen).
 
-## Ausrüstung für alle Kämpfe zusammen (Versuch `armour`, noch nicht im Kern)
+## Ausrüstung für alle Kämpfe zusammen (`armour`, p42a, 26.12.2026, für die Version nach 0.5.16)
 
-Ein Umhang oder ein Oberteil lohnt sich selten für einen einzelnen Kampf, oft aber für alle langen Kämpfe eines Plans zusammen. `armour` (js/lab/tools/armor_m.js, Aufruf armor.js) rechnet für jedes Stück aus, wie viele Sekunden es in allen langen Kämpfen spart (Kampfzeit plus Essen zum Preis dieses Moments), sucht den besten Zeitpunkt zum Beschaffen und passt den Plan an. Ultima Godsword: 787.1 h auf 779.0 h in 25 s (Attack Skillcape, Defence Skillcape). Schild der Fernkampf-Macht: kein Gewinn. Kommt als eigene Arbeit in `grind` und `strive`, sobald eine Stichprobe über mehr Ziele fertig ist.
+Ein Umhang oder ein Oberteil lohnt sich selten für einen einzelnen Kampf, oft aber für alle langen Kämpfe eines Plans zusammen. `armour` rechnet für jedes Stück aus, wie viele Sekunden es in allen langen Kämpfen spart (Kampfzeit plus Essen zum Preis dieses Moments), sucht den besten Zeitpunkt zum Beschaffen und passt den Plan an. Stichprobe über 16 fertige Pläne mit langen Kämpfen, je 12 s: zusammen 6'154.5 auf 6'111.8 h (0.7 %), zum Beispiel Ultima Godsword 787.1 auf 779.0 h (Attack und Defence Skillcape), Famished Potion 99 415.4 auf 411.3 h. Schwäche: Der Preis eines Stücks, das ein Gegner fallen lässt, ist die ganze Kampfzeit, obwohl dieser Kampf nebenbei trainiert. Das übernimmt `campaign`.
+
+## Alle langen Kämpfe zusammen neu verteilen (`campaign`, p43a bis p43d, 26.12.2026, für die Version nach 0.5.16)
+
+Befund: Sechs Läufe des echten Workers für dasselbe Ziel (Attack, Strength, Defence und Hitpoints 90, 100 s) endeten zwischen 196.9 und 212.0 h. Der Unterschied lag nicht in einem einzelnen Gegner, sondern darin, dass Kämpfe einander versorgen: Raging Horned Elite (Slayer 70) lässt etwa 1'000 Trout je Stunde fallen und eine War Axe, mit der Strength 27 % schneller geht. Holy Archer gibt mehr Erfahrung als der übliche Gegner, frisst aber viel. Giant Crab gibt die Slayer Coins, mit denen die letzten Kämpfe Essen und Knochen kaufen. Jeder einzelne Tausch (`rival`) sieht darum nach Verlust aus, erst mehrere zusammen gewinnen.
+
+`campaign` nimmt die höchstens zwölf längsten Kämpfe (über 20 min und über 1 % des Plans), teilt sehr lange in zwei bis vier Stücke und sucht vorwärts die beste Folge von Gegnern (Strahlsuche mit höchstens 200 Zwischenständen). Mitgerechnet werden, jeweils im Vergleich zum jetzigen Plan:
+
+- Essen: was der Gegner frisst, was er fallen lässt, was am Schluss ohnehin übrig bliebe. Fehlendes kostet seinen Preis zu diesem Zeitpunkt.
+- Slayer Coins und Knochen für die Gebete (gleich behandelt).
+- Ausrüstung, die ein Gegner fallen lässt und die spätere Kämpfe schneller macht, höchstens vier Stücke je Kampf.
+- Material und Ausrüstung, die der jetzige Gegner fallen lässt und die der Plan später braucht (p43d). Ohne diesen Posten wollte die Suche den Fire God Dungeon ersetzen, dessen Truhen das Material für das Ultima Godsword liefern.
+
+Die besten fünf Listen werden wirklich gebaut und repariert. Der letzte Kampf eines Plans hat ein offenes Ende (sein Ziel liegt weit über dem Ziel des Spielers), sein Ziel wird vor dem Teilen gekürzt.
+
+Ergebnis: fertige Pläne für Nahkampf 90 in 3 bis 5 s von 211.1 auf 204.5 h, 212.0 auf 206.0 h, 210.9 auf 203.7 h, 208.4 auf 201.9 h, 196.9 auf 195.8 h, einer unverändert. Im echten Worker mit gleicher Rechenzeit (Startzahlen 5, 6, 7): 191.9, 201.7 und 196.9 h statt 198.5, 196.9 und 208.4 h. `armour` ohne `campaign` war dort schlechter (211.1, 212.0, 210.9 h), `campaign` ohne `armour` lag dazwischen (198.9 und 206.4 h für die ersten zwei), zusammen sind sie am besten. Beide laufen in `fray`, `strive` und `grind`.
+
+Werkzeuge (js/lab/tools): cmpg.js (ein Zug auf einen fertigen Worker-Plan, mit Hoffnung und Ergebnis jedes Versuchs; FULL, FOOD und LIST zeigen, was die Vorhersage vergessen hat), campl.js (dasselbe für Pläne der Bibliothek), fighth.py (Stunden je Gegner in mehreren Plänen), foe.js, foodw.js, inblk.js.
 
 ## Verdienen lange Einzelziele zu viel Geld? (geprüft, nein)
 

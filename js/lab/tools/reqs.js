@@ -1,0 +1,4 @@
+// node reqs.js <js/> <part of a key,..>: what an action asks for and what it gives (requirements in words, XP and items at level 90 are not shown)
+const fs = require('fs'), path = require('path'), [, , J, L] = process.argv, T = JSON.parse(fs.readFileSync('/home/user/gpd/js/tables.json')), { Search } = require(path.join(J, 'search.js')), P = new Search(T, T.goals.all90, 1)
+const w = ([t, i, x]) => t === 0 ? `${T.skills[i].split(':')[1]} ${P.level(x)}` : t === 1 ? `mastery ${T.mids[i]} ${P.level(x)}` : t === 2 ? `${x || 1} ${T.items[i]}` : t === 3 ? `marks ${i} ${x}` : t === 4 ? `own ${T.boosts[i] && T.boosts[i].key}` : `type ${t} ${i} ${x}`
+for (const s of L.split(',')) for (const a of T.acts.filter(a => a.key.includes(s)).slice(0, 6)) console.log(a.key, '|', (a.reqs || []).map(w).join(', '), '|', Object.keys(a).join(' ').slice(0, 120), '|', a.area || '')

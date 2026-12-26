@@ -654,7 +654,7 @@ class Planner extends Core {
     for (const key of this.keys) {
       const l = T.tiers[key], a = T.acts[l[0]]; if (a.reqs.some(q => q[0] === 9)) continue; const rq = a.reqs.filter(q => !this.has(st, q))
       if (a.kind === 'combat') { if (rq.length) continue; const r = this.fight(st, a, lvA, eq, undefined, () => true); if (typeof r !== 'string') R.push([a, rq, r, r.need]); continue }
-      let s2 = st; if (rq.some(q => q[0] === 0)) { s2 = this.copy(st); for (const q of rq) if (q[0] === 0) s2.xp[q[1]] = q[2] } const r = { ...this.at(this.ctx(s2, a, 0, []), s2) }; R.push([a, rq, r, r.hurt > 0 ? r.need : 0])
+      let s2 = st; if (rq.some(q => q[0] === 0)) { s2 = this.copy(st); for (const q of rq) if (q[0] === 0) s2.xp[q[1]] = q[2] } const r = { ...this.at(this.ctx(s2, a, 0, a.kind === 'thieving' ? this.gearFor(s2, a, 0, ['gp', 0, 1]) : []), s2) }; R.push([a, rq, r, r.hurt > 0 ? r.need : 0])      // (a thief is nothing without the right clothes)
       for (const x of l.slice(1)) { const b = T.acts[x]; R.push([b, b.reqs.filter(q => !this.has(st, q)), { ...this.at(this.ctx(s2, b, 0, []), s2) }, 0]) }
       for (const [b, c] of this.bycoal(l)) { const rq = [...b.reqs, ...b.combos[c].reqs].filter(q => !this.has(st, q)), r = this.at(this.ctx(s2, b, c, []), s2), q = this.item(r, T.coal); if (q > 0) R.push([b, rq, { ...r, xp: 0, xp2: [], marks: [], mxp: 0, gp: Math.min(0, r.gp), rare: 0 }, 0, c, q]) }
     }
