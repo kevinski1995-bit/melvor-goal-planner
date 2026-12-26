@@ -662,3 +662,32 @@ Zusammen mit pmc74: 5x Into the Mist + 7 Prayer Scrolls 629 statt 774 h (erster 
 ### Hilfe, die es erst nach dem Sieg gibt (`walls`, p52i)
 
 Um einen verlorenen Kampf zu gewinnen, darf `chances` auch Ausrüstung vorschlagen, die heute noch niemand hergibt, solange ihr Gegner nicht stärker ist als der verlorene (`deep` <= `tall`). Ocean Song (100 Fragmente vom Kutul) war so ein Vorschlag für Into the Mist. Der Kutul ist schwächer, sein Gebiet öffnet sich aber erst, wenn Into the Mist einmal geschafft ist: Fragment, Dungeon, Waffe, Fragment, der Plan wuchs auf fast 4'000 Schritte und kostete 14 s. `walls(st, a)` liefert zu einem Kampf, was es erst nach dem Sieg gibt: was nur dort fällt, was nur an Orten fällt, die sich damit öffnen, und was daraus gekauft oder aufgewertet wird (Enhancements der eigenen Stufe, die Götter-Rüstungen hinter dem ersten Götter-Dungeon, die Infernal Claw hinter dem Griffin). Solche Stücke schlägt `chances` nicht mehr vor. Ist der Dungeon schon einmal geschafft, gilt die Sperre nicht.
+
+### Dungeon unter mehreren Zielen: schneller oder gründlicher Weg (pmc80)
+
+Zwei Wege führen zum ersten Plan. Der schnelle (`brisk`) lässt mehrere Reihenfolgen der gespeicherten Pläne gegeneinander antreten (`derby`) und geht dann in `strive`. Der gründliche passt den gespeicherten Plan als Ganzes an (`tried`, `refit`). Seit pmc74 ging ein Dungeon unter mehreren Zielen immer den schnellen Weg. 109 zufällige Partien mit je zwei Zufallszahlen (gleicher Spielstand, 40 s Rechenzeit, Werkzeug thresh.py) zeigen, dass die Länge entscheidet:
+
+| Schritte des fertigen Plans | Partien | schnell gegen gründlich am Ende, Mittel | Mitte |
+|---|---|---|---|
+| bis 50 | 11 | -3.2 % | -2.7 % |
+| 50 bis 100 | 18 | -4.3 % | -2.0 % |
+| 100 bis 150 | 19 | -0.5 % | -2.6 % |
+| 150 bis 200 | 16 | -14.1 % | -6.0 % |
+| 200 bis 250 | 10 | -18.0 % | +0.3 % |
+| 250 bis 300 | 10 | +11.0 % | +9.2 % |
+| 300 bis 400 | 11 | +5.6 % | +6.4 % |
+| darüber | 14 | +0.8 % | 0 |
+
+Lange Listen haben Into the Mist (295 Schritte), Stronghold of the Gods (314), Impending Darkness (631) und "alle Skills auf 50" (276). Regel seit pmc80: Mit einem Dungeon unter den Zielen gilt der schnelle Weg nur, solange keine Liste über 250 Schritte hat.
+
+### Reihenfolge von Ausrüstung, Gegnern und Gebeten (p52j, nicht übernommen)
+
+Der Sprung bei der Elder Crown (202 auf 190 h nach 25 s) kommt aus dem Zug `armour` von `fray`, der als letzter der sieben Züge dran ist. Mit `armour` an zweiter Stelle kommt er nach 12 s. 138 Vergleiche in der Cloud (Kampf-Ziele allein und zu zweit, zwei Zufallszahlen, 60 bis 100 s) zeigen keinen Unterschied: Mitte 0.0 % nach 10, 20, 40 s und am Ende, 23-mal über 1 % besser, 22-mal schlechter. Die alte Reihenfolge bleibt.
+
+### Weniger Arbeit je Ausbesserung bei vielen Zielen (p52k)
+
+`mends` und `mendin` bauten bei jedem Mangel zwei Mengen aus allen Blöcken, um zu sehen, was sich geändert hat (3 bis 10 ms bei 12'000 Blöcken). `differ(was, g)` geht vom Anfang und vom Ende her nach innen und vergleicht nur, was dazwischen liegt (unter 1 ms). Ergebnis gleich (csame.js).
+
+### Tränke einer niedrigen Stufe als Ziel (`putby`, p52l)
+
+814 Ziele auf einmal bekamen über 9 Minuten keinen Plan. Nach rund 1'000 Ausbesserungen fehlten nur noch Tränke niedriger Stufe (eine Ranged Assistance Potion II, eine Melee Strength Potion III). Mit hoher Mastery gibt das Rezept nur noch die nächste Stufe, `bygone` braute sie darum rechtzeitig vorher, aber spätere Kämpfe tranken sie aus, und am Ende drehte sich die Reparatur 17'000-mal im Kreis. Neu lassen alle Blöcke nach dem Moment, in dem das Ziel erfüllt war, so viele liegen (`b`, im Mod `leave`), und gehen mit der besseren Stufe weiter. Dazu eine Notbremse in `repair`: derselbe Mangel über 300-mal zur gleichen Zeit heisst, dass dieser Versuch gescheitert ist.
