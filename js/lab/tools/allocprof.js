@@ -1,0 +1,6 @@
+// node -r allocprof.js tool.js: which functions allocate how much (objects that are collected again, too); the table goes to $ALLOC at the end
+const { Session } = require('inspector'), fs = require('fs'), s = new Session(); s.connect(); s.post('HeapProfiler.enable'); s.post('HeapProfiler.startSampling', { samplingInterval: 65536, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true })
+const done = () => s.post('HeapProfiler.stopSampling', (e, r) => { if (e) return console.error(e); const S = new Map(), T = new Map(), nm = n => (n.callFrame.functionName || '(anon)') + ':' + n.callFrame.url.split('/').pop() + ':' + (n.callFrame.lineNumber + 1); let all = 0
+  const walk = (n, path) => { const k = nm(n), v = n.selfSize; all += v; S.set(k, (S.get(k) || 0) + v); const p = path.includes(k) ? path : [...path, k]; for (const q of p) T.set(q, (T.get(q) || 0) + v); for (const c of n.children) walk(c, p) }; walk(r.profile.head, [])
+  const top = (M, n) => [...M].sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => (100 * v / all).toFixed(1).padStart(6) + ' % ' + k).join('\n'); fs.writeFileSync(process.env.ALLOC || '/tmp/alloc.txt', 'MB ' + (all / 1e6).toFixed(0) + '\nSELF\n' + top(S, 30) + '\nTOTAL\n' + top(T, 45) + '\n') })
+let once = 0; process.on('exit', () => { if (!once++) done() })
