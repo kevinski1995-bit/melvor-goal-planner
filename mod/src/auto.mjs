@@ -338,7 +338,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (b.dungeon && !b.parts && !free1(b) && free() && !provisions(b)) { S.minFood = perRun(b) * 0.95; S.minCh = b.ch; wait = Date.now() + 3000; if (Date.now() - dry > 20000) { dry = Date.now(); recalc() } return null }      // the new plan does not count kinds of which there is too little
     const c = game.combat, x = b.parts ? b.parts[0] : b, p = pl(); if (b.task) roll(b)
     if (!free()) { cause = { why: 'y_full' }; return false } if (!dress(x) && (fails < 5 || !fits(x))) return false      // a piece that is missing holds the fight up only for a moment: it goes on without, and is left before a hit that could kill
-    if (p.hitpoints < p.stats.maxHitpoints * 0.5 && !(p.food.currentSlot.quantity > 0)) { wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return null }      // the new plan makes food if that is faster than waiting
+    if (!strong(b)) return null
     mon = null; S.minFood = 0; if (b.dungeon && G.stronghold(b.dungeon)) c.selectStronghold(G.stronghold(b.dungeon), G.tier(b.dungeon)); else if (b.dungeon) c.selectDungeon(G.dungeon(b.dungeon)); else { const m = game.monsters.getObjectByID(b.mon); if (!m) return false; c.selectMonster(m, game.getMonsterArea(m)) } return true
   }
 
@@ -378,7 +378,26 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   const over = (b) => G.progress(b, S.plan.base || (S.plan.base = G.baseline(b))).done      // not a second time while the plan moves on
   /* enough hitpoints or food to go into a fight */
-  function strong(b) { const p = pl(); if (!fixed()) food(b); if (p.hitpoints >= p.stats.maxHitpoints * 0.5 || p.food.currentSlot.quantity > 0) return true; wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return false }
+  function strong(b) {
+    const p = pl(); if (!fixed()) food(b); if (p.food.currentSlot.quantity > 0 || p.hitpoints >= p.stats.maxHitpoints * 0.5) return true
+    const h = !b.dungeon && hits.get(b.mon); if (h && p.hitpoints > h * 5) return true      // a weak foe: hitpoints come back during the fight as well
+    if (cook(b) || aside(b)) return false; wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return false
+  }
+  /* too few hitpoints and no food: what there is of raw food is cooked, until it heals all hitpoints twice */
+  const hits = new Map(); let brew = null
+  function cook(b) {
+    const s = game.cooking, p = pl(); if (!s || b.money || b.stock) return false
+    if (!brew) {
+      const goals = new Set(S.goals.map((g) => g.item)), heals = (a) => p.getFoodHealing(a.product) * (a.baseQuantity || 1) / a.baseInterval, l = s.actions.filter((a) => a.product instanceof FoodItem && a.level <= s.level && heals(a) > 0 && !goals.has(a.product.id) && (!a.requirements || game.checkRequirements(a.requirements)) && a.itemCosts.length && a.itemCosts.every((z) => !goals.has(z.item.id) && qty(z.item) >= z.quantity * 5)).sort((x, y) => heals(y) - heals(x))
+      for (const a of l) { if (!room() && !bank().hasItem(a.product)) continue; if (!free()) return false; s.onRecipeSelectionClick(a); s.onActiveCookButtonClick(a.category); if (game.activeAction === s && s.isActive) { brew = a; break } } if (!brew) return false
+    }
+    S.note = 'a_cook'; const full = qty(brew.product) * p.getFoodHealing(brew.product) >= p.stats.maxHitpoints * 2; if (full || game.activeAction !== s) { brew = null; free(); return false } return true
+  }
+  /* or else a later step that takes no hitpoints goes ahead, for as long as they need to come back (1 % in 10 seconds) */
+  function aside(b) {
+    const p = pl(), i = around({ ...S.plan, ptr: S.plan.blocks.indexOf(b) }, true); if (i < 0) return false
+    detour(b, { why: 'y_heal' }, Math.max(60, 1000 * (0.6 - p.hitpoints / p.stats.maxHitpoints))); return true
+  }
 
   /* ---- while it runs */
   function keep(b, part) {
@@ -452,7 +471,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   function guard() {
     if (meal || !safely() || game.activeAction === game.combat && (game.combat.paused || !game.combat.fightInProgress)) return      // (no enemy yet: the last one is still known then. In a dungeon that waits, what is put on for the next enemy counts, not what was worn for the last one)
-    const p = pl(), m = threat(); if (!(m > 0) || p.hitpoints <= 0 || p.hitpoints > m) return; if (m >= p.stats.maxHitpoints || !armed(p)) flee = true
+    const p = pl(), m = threat(); if (m > 0 && game.activeAction === game.combat && game.combat.enemy.monster) { const i = game.combat.enemy.monster.id; hits.set(i, Math.max(hits.get(i) || 0, m)) } if (!(m > 0) || p.hitpoints <= 0 || p.hitpoints > m) return; if (m >= p.stats.maxHitpoints || !armed(p)) flee = true
   }
   /* A foe that takes hitpoints away for good in the course of a fight (Affliction): the plan counts on leaving it once so many percent are gone (b.flee) and on starting anew, long before a hit could kill. That is part of the step and no danger */
   let most = 0, planned = false, clad = ''
@@ -504,12 +523,13 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (!settled(b, p)) return; if (b.k === 'do') work = mark(b)
     if (S.state === 'work' && !sure && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
     if (p.rough && !sure && S.state === 'work' && Date.now() - S.began < 300000) { S.note = 'a_sort'; return }      // what the plan starts with is about to change
-    const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0; want = null; settings(b) } S.note = ''
+    const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0; want = null; brew = null; settings(b) } S.note = ''
     if (Date.now() - slow > 10000) { slow = Date.now(); if (b.money) for (const [i, q] of spare()) sell(i, q); if (!room()) { S.note = 'a_full'; if (Date.now() - full > 600000) { full = Date.now(); recalc(); return } } open() }      // a full bank: the plan gets the chance to buy slots for what it needs
     if (b.dungeon) { const n = G.clears(b.dungeon); if (n !== cleared) { cleared = n; fled = 0; wentOut = 0 } }
     if (fled > 2) { fled = 0; if (wentOut++) { wentOut = 0; return detour(b, { why: 'y_danger' }) } recalc(); return }
     if (earn) { if (bridge()) return; earn = 0 }
     if (want) { if (bring()) return; want = null }
+    if (brew) { if (cook(b)) return; brew = null }
     if (lost(b) && !room()) { const p = purchase(G.SLOT); earn = p ? gpOf(p, 1) : 0; if (earn && bridge()) { S.note = 'a_slot'; return } earn = 0; if (free()) S.note = 'a_full'; return }      // a slot is earned first
     if (b.k === 'buy') { const z = (b.herbs || []).find(([i, q]) => G.item(i) && qty(G.item(i)) < q); if (z) return detour(b, { why: 'y_herb', i: z[0], n: Math.ceil(z[1] - qty(G.item(z[0]))) }); if (!shop(b)) { earn = short(b); return failed(b) } fails = 0; return }
     if (b.dungeon === G.EVENT) { const r = event(b); if (r === false) failed(b); else if (r) fails = 0; return } if (b.kind === 'combat' && game.combat.isEventActive) return pause('a_event')      // the game allows no other fight as long as the event is on
@@ -521,14 +541,14 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function failed(b) { fails++; if (fails === 4 || fails === 12) recalc(); if (fails > 20) { const m = b.k === 'do' && lacking(b); detour(b, m ? { why: 'y_lack', i: m.item.id, n: m.n } : cause || { why: 'y_other' }) } }
   /* a step that cannot be done is put off for ten minutes, and the first later one that can be done goes ahead: it never stands still for want of the player. S.skip: which one, and why */
   const off = new Map(), barred = (b) => (off.get(mark(b)) || 0) > Date.now()
-  function detour(b, x) { off.set(mark(b), Date.now() + 600000); S.skip = { ...x, b }; fails = 0; fled = 0; earn = 0; want = null; cause = null; dry = 0; changed() }
+  function detour(b, x, sec = 600) { off.set(mark(b), Date.now() + sec * 1000); S.skip = { ...x, b }; fails = 0; fled = 0; earn = 0; want = null; cause = null; dry = 0; changed() }
   function can(b) {
     if (b.k !== 'do' || barred(b) || b.dungeon === G.EVENT) return false; if (G.activity(b).state === 'match') return true; if (!stocked(b)) return false
     if ((b.needs || []).some(([id, q]) => q >= 1 && !(b.easy && [b.pot, ...stacks(b)].includes(id)) && !(b.mats || []).some((m) => m[0] === id) && G.item(id) && qty(G.item(id)) < Math.max(1, Math.min(q, q / Math.max(1, b.n))))) return false
     if (b.kind === 'combat') return !b.dungeon && !b.tasks && (b.gear || []).every((id) => { const i = G.item(id); return i && (qty(i) > 0 || worn(i)) }) && game.checkRequirements(game.getMonsterArea(game.monsters.getObjectByID(b.mon))?.entryRequirements || [])
     if (b.kind === 'course') return true; const a = G.action(b.skill, b.act.split('&')[0], b.kind), s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill); return !!a && a.level <= s.level && !lacking(b)
   }
-  function around(p) { const l = p.blocks.map((b, i) => [b, i]).slice(p.ptr + 1).filter((z) => can(z[0])), z = l.find((z) => G.activity(z[0]).state === 'match') || l.find((z) => z[0].kind !== 'combat') || l[0]; return z ? z[1] : -1 }
+  function around(p, calm = S.skip && S.skip.why === 'y_heal') { const l = p.blocks.map((b, i) => [b, i]).slice(p.ptr + 1).filter((z) => can(z[0]) && !(calm && (z[0].kind === 'combat' || z[0].skill === 'melvorD:Thieving'))), z = l.find((z) => G.activity(z[0]).state === 'match') || l.find((z) => z[0].kind !== 'combat') || l[0]; return z ? z[1] : -1 }
   return {
     tick() { try { if (S.plan) listed(S.plan); tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
     set(v) { off.clear(); S.skip = null; took = ''; sure = ''; began = 0; ran = null; work = ''; okay.clear(); if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
