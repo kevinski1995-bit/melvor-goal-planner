@@ -387,7 +387,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* enough hitpoints or food to go into a fight */
   function strong(b) {
     const p = pl(); if (!fixed()) food(b); if (p.food.currentSlot.quantity > 0 || p.hitpoints >= p.stats.maxHitpoints * 0.5) return true
-    const h = hits.get(b.mon); if (!b.dungeon && !b.tasks && !fled && (h ? p.hitpoints > h * 5 : !(b.food || []).length && p.hitpoints > p.stats.maxHitpoints * 0.2)) return true      // a weak foe, or one that the plan fights without food: hitpoints come back during the fight as well, and it is left before a hit that could kill
+    const h = hits.get(b.mon); if (!b.dungeon && !b.tasks && !fled && (h ? p.hitpoints > h * 2.5 : !(b.food || []).length && p.hitpoints > p.stats.maxHitpoints * 0.2)) return true      // a weak foe, or one that the plan fights without food: hitpoints come back during the fight as well, and it is left before a hit that could kill
     if (cook(b) || aside(b)) return false; wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return false
   }
   /* too few hitpoints and no food: what there is of raw food is cooked, until it heals all hitpoints twice */
