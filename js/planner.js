@@ -906,6 +906,20 @@ class Planner extends Core {
     }
     g.splice(k, 1); g.splice(j, 0, { ...x, c: 0, u: ['have', i, S[j][1].items[i] + 1.01 * n + 5], p: 0 }); return j
   }
+  /* Potions of a lower tier that the goal asks for ([item, how many], ..): once they were all there, but the blocks behind that moment used them up, and now their recipe gives the next tier. These blocks leave as many (b, the floor of the
+     stock) and go on with the better potion; one that turns them into better ones goes, or brews those. Returns the first block that was changed, -1: none */
+  putby(pl, k, list) {
+    const g = pl.genes, S = pl.snap, gone = []; let first = k
+    for (const [i, q] of list) {
+      let h = Math.min(k, S.length - 1); while (h >= 0 && !(S[h][1].items[i] >= q - 1e-6)) h--; if (h < 0) continue      // (never there: bygone makes them)
+      for (let j = h; j < k && S[j + 1]; j++) {
+        const x = g[j]; if (!(S[j][1].items[i] - S[j + 1][1].items[i] > 1e-9)) continue
+        if (x.k === 'do') { const b = x.b || NONE_; if (b.some(z => z[0] === i && z[1] > q - 1e-9)) continue; g[j] = { ...x, b: [...b.filter(z => z[0] !== i), [i, q]] } } else if (x.k === 'item' && x.i !== i) { if (this.brew(S[j][1], x.i) >= 0) gone.push(j); else g[j] = this.do(this.act(this.brews.get(x.i)[0]), ['have', x.i, x.n || 1]) } else continue
+        if (j < first) first = j
+      }
+    }
+    for (const j of [...new Set(gone)].sort((a, b) => b - a)) g.splice(j, 1); return first < k ? first : -1
+  }
   /* a potion of a lower tier can only be made until the mastery of its recipe opens the next one. How many more can come of it, with those that potions of the tier before it are turned into: [at the very most (two from every action,
      nothing on that gives more mastery), when no action gives two]. Infinity: the best tier, no potion, or it can be had in another way as well */
   brewable(st, i) {
@@ -1065,7 +1079,7 @@ class Planner extends Core {
   really(st, t, x, i, amt) {
     const a = this.act(x.a), u = x.u; if (a.kind === 'combat' || a.kind === 'course' || x.f >= 0 || !/^(xp|mxp|have|pool)$/.test(u[0]) || u[0] === 'have' && u[1] === i) return amt; const R = this.rec(st, a, x.c || 0, NOGEAR), J = new Set([...R.neg.map(n => R.it[n]), ...this.supplies(a, x.c || 0)]); if (!J.has(i)) return amt
     const s = this.copy(st), BIGQ = 1e11; for (const j of J) { s.items[j] += BIGQ } s.gp += BIGQ; const pre = this.pre_; this.pre_ = null; try { this.play(s, t, { ...x }, 0, Infinity, null) } catch (e) { if (!(e instanceof Short)) throw e; return amt } finally { this.pre_ = pre }
-    const used = BIGQ + st.items[i] - s.items[i]; let need = 1.01 * (used - Math.max(0, st.items[i])); if (!(used > 0)) return amt
+    const used = BIGQ + st.items[i] - s.items[i]; let need = 1.01 * (used - Math.max(0, st.items[i])); if (!(used > 0) || need <= 0 && st.free[i] > 0 && this.sell[i] > 0) return amt      // (there would be enough of it: the block has sold it for what else it buys)
     if (u[0] === 'xp') { let b = null; for (const z of this.src_.item.get(i) || []) if ((!b || z[1] < b[1]) && z[2].every(q => this.has(st, q))) b = z; if (b && b[0].skill === u[1] && b[0].kind !== 'combat') { const r = this.rec(st, b[0], 0, NOGEAR), q = this.item(r, i), f = this.xpr(b[0], r, u[1]), e = (s.xp[u[1]] - st.xp[u[1]]) / used; if (q > 0 && f > 0 && e > 0) need *= e / (e + f / q) } }
     return Math.min(amt, Math.max(0.05 * amt, need))
   }
@@ -1102,7 +1116,7 @@ class Planner extends Core {
     if (!fresh && this.tags) fresh = this.tags; const age = this.age_, kept = fresh.kept || [], far = fresh.far || 0.04; let k = from, at = fresh.kept ? -1 : 0, was = null, last = null; const near = (a, b) => Math.abs(a - b) <= far * Math.max(a, b) || Math.max(a, b) < fresh.least, back = this.back_, shut = this.shut_, alt = this.alt_, purse = this.purse, ban = this.ban, stuck = this.stuck_, end = ok => { this.ban = ban; this.berth = berth; this.close = close; this.lifts_ = lifts; this.cleared_ = cleared; this.redone = redone; this.pulled_ = pulled; this.adv_ = adv; this.asks_ = asks; this.same_ = 0; this.stuck_ = stuck; if (was) this.priced(was); pl.from = pl.ref = null; this.tight = tight; this.purse = purse; this.back_ = back; this.shut_ = shut; this.alt_ = alt; return ok }; if (pl.ban) this.ban = pl.ban; this.stuck_ = new Map(); const berth = this.berth, close = this.close; this.berth = this.berths(pl); if (this.gentle && !pl.from) this.berth = Math.min(this.berth, 3600); this.close = !!this.gentle || !!pl.from && (!fresh || !!fresh.close); const lifts = this.lifts_; this.lifts_ = this.close ? new Map() : null; const cleared = this.cleared_, redone = this.redone, pulled = this.pulled_, asks = this.asks_; this.pulled_ = new Set(); this.clad_ = new Set(); const adv = this.adv_; this.adv_ = new Map(); this.asks_ = new Map(); this.cleared_ = 0; this.redone = new Map(); this.shut_ = new Set(); this.back_ = new Set(); this.alt_ = new Map(); this.purse = this.selfish ? new Map() : null; this.again_ = 0; const most_ = Math.max(6000, 1.5 * pl.genes.length + 1000), asked = new Map(), calls = new Map(), tight = this.tight, most = limit, extra = limit < 1e15 && pl.from && this.slims && this.loot < Infinity && pl.from.snap.length > pl.from.genes.length ? this.slack(pl) : 0; limit += extra      // extra: what fewer kinds of loot save in slots, counted at the end. back_: purchases that were taken out once and are asked for again: their goods were paid with what filled the bank
     for (let n = 0; ; n++) {
       try { this.simulate(pl, k, limit); const hail = this.slims && this.hail; if (hail) { this.hail = null; hail(this.clone(pl)) } if (this.slims) { const w = this.loot < Infinity ? this.loose(pl) : 0; if (!(pl.T - extra - w > this.beat + 5400) && this.slimly(pl, extra + w)) { const T0 = pl.T, id = this.slimid; this.slimmer(pl, this.fresh_ || extra > 3600, w > 60); if (!(pl.T < T0 - 0.01)) { if (this.slimno.size > 2000) this.slimno.clear(); this.slimno.set(id, (this.slimno.get(id) || 0) + 1) } } } if (extra && pl.T > most) { pl.why = new Short(pl.genes.length - 1, 'late'); return end(false) } return end(true) } catch (e) {
-        if (!(e instanceof Short)) throw e; if (n >= fixes || this.due && Date.now() > this.due || e.kind === 'no' && !e.at && !(this.firm && this.beaten(pl, e.k)) && !((this.guides || this.fresh_) && this.barren(pl, e.k)) || e.kind === 'late' || pl.genes.length > (this.swell || most_)) { pl.why = e; return end(false) } if (e.kind === 'no' && !e.at) { k = e.k; continue } const [t, s] = pl.snap[Math.min(e.k, pl.snap.length - 1)], id = e.kind + e.what + '@' + t, m = asked.get(id) || 0; asked.set(id, m + 1); this.tight = m > 3; const who = pl.genes[e.k], own = calls.get(who) || new Map(), what = e.kind + e.what; calls.set(who, own); this.same_ = own.get(what) || 0; own.set(what, this.same_ + 1)
+        if (!(e instanceof Short)) throw e; if (n >= fixes || this.due && Date.now() > this.due || e.kind === 'no' && !e.at && !(this.firm && this.beaten(pl, e.k)) && !((this.guides || this.fresh_) && this.barren(pl, e.k)) || e.kind === 'late' || pl.genes.length > (this.swell || most_)) { pl.why = e; return end(false) } if (e.kind === 'no' && !e.at) { k = e.k; continue } const [t, s] = pl.snap[Math.min(e.k, pl.snap.length - 1)], id = e.kind + e.what + '@' + t, m = asked.get(id) || 0; asked.set(id, m + 1); this.tight = m > 3; if (m > 300 && m > 300 + 2 * (e.kind === 'goal' ? this.goal.items.length + this.goal.mxp.length + (this.goal.own || NONE_).length : 0)) { pl.why = e; return end(false) } const who = pl.genes[e.k], own = calls.get(who) || new Map(), what = e.kind + e.what; calls.set(who, own); this.same_ = own.get(what) || 0; own.set(what, this.same_ + 1)
         if (fresh) {
           const big = e.kind === 'bare' ? e.rest > 7200 : (e.kind === 'item' ? e.amt * this.unit(e.what) : e.kind === 'gp' ? e.amt * this.cg : 0) > 10800, tie = e.kind === 'bare' ? 0.03 : 0.1, close = big ? (a, b) => Math.abs(a - b) <= Math.min(far, tie) * Math.max(a, b) || Math.max(a, b) < fresh.least : near, old = at      // many hours are at stake: prices of a time that is closer
           if (fresh.kept || !close(t, at)) { let l = null; for (const z of kept) if (close(t, z[0]) && !(l && Math.abs(l[0] - t) <= Math.abs(z[0] - t))) l = z; if (l) { if (at !== l[0]) this.priced(l[1]); at = l[0] } else { this.quote(s, 3, big ? 0.03 : 0.08); at = t; kept.push([t, this.priced()]) } }
@@ -1397,15 +1411,20 @@ class Planner extends Core {
     for (const l of M.get(i) || []) if (l[0] >= n && !(w && l[1] <= w[1])) w = l; if (!w) return null; const a = this.tier(st, w[2]); if (a.kind === 'combat' || a.kind === 'course' || !a.reqs.every(q => this.has(st, q))) return null; const r = this.rec(st, a, 0, this.gearFor(st, a, 0, ['have', i, x])), v = r ? this.item(r, i) : 0; if (!(v > 0)) return null
     const t = x / v; let s = t; for (const z of r.neg) { const j = r.it[z], q = -r.iq[z] * t - st.items[j]; if (q > 0 && !this.mat[j]) s += this.fairly(pl, st, j, q) } return [s, a]
   }
+  /* what a fix has changed in a list of blocks: the places of the new ones and the blocks that are gone. Everything outside of the changed part is the same object at both ends, so thousands of blocks need no sets */
+  differ(was, g) {
+    let a = 0, m = was.length, n = g.length; while (a < m && a < n && was[a] === g[a]) a++; while (m > a && n > a && was[m - 1] === g[n - 1]) { m--; n-- }
+    const old = new Set(), on = new Set(), fresh = [], lost = []; for (let i = a; i < m; i++) old.add(was[i]); for (let i = a; i < n; i++) { on.add(g[i]); if (!old.has(g[i])) fresh.push(i) } for (const x of old) if (!on.has(x)) lost.push(x); return { fresh, lost }
+  }
   mends(pl, z) {
     if (this.told_(pl) && z.kind !== 'bank') {      // new fights eat what is left over
-      const old = new Set(pl.genes), k = this.mendin(pl, z), to = [], left = new Map(); if (k === null || k === undefined) return k; const on = new Set(pl.genes), id = x => x.a + '|' + x.c + '|' + x.u[0] + '|' + x.u[1]; let gone = null
-      pl.genes.forEach((x, n) => { if (old.has(x) || x.k !== 'do' || x.f >= 0 || x.a === 'AGI' || this.act(x.a).kind !== 'combat') return; gone ||= new Set([...old].filter(y => y.k === 'do' && !on.has(y)).map(id)); if (gone.has(id(x)) || !pl.snap[k]) return; const [t, st] = pl.snap[Math.min(n, k)] || pl.snap[k]; to.push([n, this.dine(pl.from, t, st, x, left)]) }); for (const [n, l] of to.reverse()) pl.genes.splice(n, 1, ...l); return k
+      const was = pl.genes.slice(), k = this.mendin(pl, z), to = [], left = new Map(); if (k === null || k === undefined) return k; const id = x => x.a + '|' + x.c + '|' + x.u[0] + '|' + x.u[1]; let gone = null
+      const { fresh, lost } = this.differ(was, pl.genes); for (const n of fresh) { const x = pl.genes[n]; if (x.k !== 'do' || x.f >= 0 || x.a === 'AGI' || this.act(x.a).kind !== 'combat') continue; gone ||= new Set(lost.filter(y => y.k === 'do').map(id)); if (gone.has(id(x)) || !pl.snap[k]) continue; const [t, st] = pl.snap[Math.min(n, k)] || pl.snap[k]; to.push([n, this.dine(pl.from, t, st, x, left)]) } for (const [n, l] of to.reverse()) pl.genes.splice(n, 1, ...l); return k
     } return this.mendin(pl, z)
   }
   mendin(pl, z) {
     if (z.kind === 'bank' || !this.apart(pl.genes[z.k])) return this.mend(pl, z)
-    const old = new Set(pl.genes), k = this.mend(pl, z); pl.genes.forEach((x, n) => { if (!old.has(x) && !x.h && (x.k === 'item' || x.k === 'do' && x.u[0] === 'have')) { const y = pl.genes[n] = { ...x, h: 1 }; if (this.asked_.has(x)) this.asked_.add(y) } }); return k      // what is gathered for money leaves the stock alone, too
+    const was = pl.genes.slice(), k = this.mend(pl, z), g = pl.genes; for (const n of this.differ(was, g).fresh) { const x = g[n]; if (!x.h && (x.k === 'item' || x.k === 'do' && x.u[0] === 'have')) { const y = g[n] = { ...x, h: 1 }; if (this.asked_.has(x)) this.asked_.add(y) } } return k      // what is gathered for money leaves the stock alone, too
   }
   /* seconds that n more of item i would take in block p, by what it made */
   there(pl, p, i, n) { const [t0, a] = pl.snap[p], [t1, b] = pl.snap[p + 1], q = b.items[i] - a.items[i]; return q > 1e-9 ? n * (t1 - t0) / q : Infinity }
@@ -1431,7 +1450,7 @@ class Planner extends Core {
     if (kind === 'goal') {
       for (const [s, x] of G.xp) if (st.xp[s] < x) return ins(this.trainer(st, s, st.xp[s] > x - 0.01 ? x + 0.01 : x, pl, true)); let hit = false;      // (a block that ran for a time may end a hair before its goal)
       for (const [i, q] of G.items) if (st.items[i] < q - 1e-6) { kind = 'item'; what = i; amt = q - st.items[i]; hit = true; break }
-      if (hit && this.brew(st, what) >= 0) { g.splice(k, 0, { k: 'do', a: this.brews.get(what)[0], c: 0, u: ['have', what, st.items[what] + amt], p: 1 }); const j = this.bygone(pl, k, g[k], amt); if (j >= 0) return j; g.splice(k, 1) }
+      if (hit && this.brew(st, what) >= 0) { const e = this.putby(pl, k, G.items.filter(([i, q]) => st.items[i] < q - 1e-6 && this.brew(st, i) >= 0)); if (e >= 0) return e; g.splice(k, 0, { k: 'do', a: this.brews.get(what)[0], c: 0, u: ['have', what, st.items[what] + amt], p: 1 }); const j = this.bygone(pl, k, g[k], amt); if (j >= 0) return j; g.splice(k, 1) }
       if (!hit) { for (const [m, x] of G.mxp) if (st.mxp[m] < x - 1e-6) return ins(this.master(st, T.mskill[m], pl)); for (const [s, x] of G.fill || []) if (st.pool[s] < x - 1e-3) return ins(this.brimful(st, s, x)); const b = G.own ? G.own.find(b => !this.gained(st, b)) : undefined; if (b !== undefined) return ins([{ k: 'buy', g: b }]); if (G.gp) { const a = this.choose(st, this.src(st, 'gp'), G.gp - this.funds(st)); return a ? ins([this.do(a, ['goal', 0, 0])]) : null } return null }
     }
     if (kind === 'item' && what === T.coins && g[k] && g[k].k === 'item' && (g[k].s || this.packs.has(g[k].i) && !this.asked_.has(g[k]) && this.now(st, what, amt) > 600)) { const x = g[k], w = ((this.shop.get(x.i) || [])[4] || []).find(y => y[0] === what), n = w ? Math.floor((x.n || 1) - Math.ceil(amt / w[1] - 1e-9) * (this.shop.get(x.i)[2] || 1) + 1e-9) : 0; if (n > st.items[x.i] + 0.5) g[k] = { ...x, n }; else g.splice(k, 1); return k }      // bundles for sale are only worth it for coins that are left over; what is needed of the others is asked for again by the blocks behind

@@ -691,3 +691,60 @@ Der Sprung bei der Elder Crown (202 auf 190 h nach 25 s) kommt aus dem Zug `armo
 ### Tränke einer niedrigen Stufe als Ziel (`putby`, p52l)
 
 814 Ziele auf einmal bekamen über 9 Minuten keinen Plan. Nach rund 1'000 Ausbesserungen fehlten nur noch Tränke niedriger Stufe (eine Ranged Assistance Potion II, eine Melee Strength Potion III). Mit hoher Mastery gibt das Rezept nur noch die nächste Stufe, `bygone` braute sie darum rechtzeitig vorher, aber spätere Kämpfe tranken sie aus, und am Ende drehte sich die Reparatur 17'000-mal im Kreis. Neu lassen alle Blöcke nach dem Moment, in dem das Ziel erfüllt war, so viele liegen (`b`, im Mod `leave`), und gehen mit der besseren Stufe weiter. Dazu eine Notbremse in `repair`: derselbe Mangel über 300-mal zur gleichen Zeit heisst, dass dieser Versuch gescheitert ist.
+
+### Gemeinsames Gedächtnis für genau gerechnete Kämpfe (p52m)
+
+Bei 814 Zielen vergingen bis zum ersten Plan 230 bis 255 s (Uhr = CPU-Zeit). Gemessen mit `js/lab/tools/phases.py` (Zeiten von `amass`, `loan`, `refit`, `arrange`, `hail`): Ziele zusammenlegen (`amass`) 57 s, Plan auf Kredit (`loan`) 46 s, Ausbessern mit 662 Eingriffen 148 s. Rund 90 % davon war `bout`, der Kampf Schlag für Schlag (einige ms je Kampf). Jede Suche hatte dafür ein eigenes Gedächtnis (`brawls`) von 5'000 Einträgen, das beim Überlaufen ganz geleert wurde, darum wurden dieselben Kämpfe immer wieder gerechnet. Jetzt teilen sich alle Suchen eines Prozesses eines von 2 x 20'000 Einträgen (`T.reg.brawls`, Klasse `Store`: alte Hälfte fällt weg, statt alles auf einmal). Weil `bout` bei gleichem Schlüssel immer dieselben Zufallszahlen nimmt, bleibt jedes Ergebnis gleich (csame.js: Prüfsumme gleich). Der Kredit-Plan dauert so 14 statt 46 s, der erste Plan kommt nach 173 statt 230 bis 255 s.
+
+### Pech bei einem seltenen Fund (`jilt`, p52n, Vorlage pmc85)
+
+Der Plan rechnet mit Mittelwerten: Hat ein Plan nebenbei schon 93 % eines Chapeau Noir "gesammelt", kostet der Rest nur noch 0.75 h. Im Spiel gibt es das Stück oder es gibt es nicht. Wer Pech hatte, dessen Rest fing beim Neuplanen wieder bei null an: 11.3 h Golbin statt 0.75 h, "Alle Skills 60" 121.3 statt 112.6 h (Fund aus dem Dauertest, Partie g5). Dass es sich ohne das Stück mehr lohnt, fand die Suche in 20 s nicht, weil `omit` immer nur EINEN Schritt herausnimmt. `jilt(plan, sek)` nimmt alle Schritte für ein Ausrüstungsstück auf einmal heraus, dazu die Kämpfe, die es tragen müssen (über `P.part`), und flickt zweimal: nahe am alten Plan und frei (dabei darf der Plan zwischendurch 6 % länger sein). Beispiel: 119.7 -> 117.4 h in 4 s. Der Worker ruft es gleich nach dem ersten Plan auf, wenn der Rest über 0.2 % länger ist als erwartet, für höchstens 2.5 s.
+
+### Ein Schritt verkauft sein eigenes Material (p52o)
+
+Fund aus dem Dauertest (Partie g187, "Summoning 80"): Der Schritt "3'605 Octopus-Tablets" braucht Raw Fanfish und Shards. Fehlt GP, verkauft das Nachspielen frei verkäufliche Sachen in fester Reihenfolge, die billigen zuerst, und das waren gerade die Fische, die der Schritt selbst braucht. Der Mangel heisst dann "572 Raw Fanfish". `really` rechnet nach, wie viel der Schritt bei unbegrenztem GP wirklich verbraucht (weniger, als da ist), und stufte den Mangel auf 5 % zurück. Das Ausbessern hob das Ziel darum 6- bis 10-mal um je 2 % an. Jetzt gilt der volle Mangel, wenn der Schritt das Material verkauft hat: 14 statt 28 Reparaturen, gleiches Ergebnis. Offen für ein späteres Modell: Eigenes Material zuletzt verkaufen (ändert, wie gespeicherte Pläne ablaufen).
+
+### Strive bis 450 Schritte bringt nichts (ab6, 26.12.)
+
+pmc86 (= pmc85, aber `strive` statt `grind` bis 450 statt 300 Schritte) gegen pmc85 an Partien mit 300 bis 460 Schritten, 60 s CPU: 138 Läufe: am Ende Mitte 0.00 %, Mittel -0.05 %, erster Plan gleich schnell. Bleibt bei 300.
+
+### Was im Dauertest "ohne Zufall" noch länger wird
+
+Drei Fälle nachverfolgt (g187, g883, g50): Der Spielstand kennt nur ganze Stücke, der Plan rechnet mit Mittelwerten. 0.28 "Message In A Bottle" oder 0.93 Marks für GolbinThief werden im Spielstand 0, und der Rest muss sie neu holen. Das ist kein Fehler der Suche. Wer die Zahlen von roam vergleicht, soll das wissen: "wie erwartet weitergespielt" enthält dieses Pech.
+
+### Release 0.5.17 auf eigenem Branch
+
+`relcommit.sh <Ordner mit gesicherten Plänen> <Branch> <Text>` baut den Release-Commit mit eigenem Index (GIT_INDEX_FILE): cloud-runs, wie es steht, dazu alle Pläne des Ordners, die geänderten Dateien aus gpd und diese Beschreibung. Der Arbeitsordner und cloud-runs bleiben unberührt, die Rechen-Umgebungen starten also nicht neu, und die Pläne des Release vermischen sich nicht mit neueren. 0.5.17 = d3f6bd1c5 auf `release-0.5.17`. Prüfung danach: `git archive` in einen leeren Ordner, Pläne und Kern Byte für Byte vergleichen, Dist daraus bauen und mit der getesteten vergleichen (war gleich).
+
+### plan_check verglich Kämpfe mit Gebeten, die der Plan nicht mehr hatte (26.12.)
+
+Blöcke mit `e` ("nur solange der Vorrat reicht") kämpfen am Ende ohne Gebete, Trank oder Tablets weiter. `P.watch` liefert dafür den richtigen Kampf, `plan_check` gab der Spiel-Engine aber die Variante des Blocks MIT Gebeten. Dadurch schienen einzelne Kämpfe 8 bis 25 % falsch. `fought` leitet jetzt aus dem Kampf ab, was wirklich verbraucht wird. Danach: str90 +0.2 % (vorher -2.5 %), keine Bemerkung mehr bei fünf geprüften Plänen.
+
+### Ohne Gebete weiterkämpfen kostet auch Essen (p52p, für die Version nach 0.5.17)
+
+`dear` entschied "ohne Gebete weiter", sobald das Holen der Punkte mehr als die halbe Kampfzeit kostet, und `spare` rechnete im Modus "close" nur die längere Kampfzeit. Ohne Schutz-Gebete kann ein Kampf aber 7-mal so viel Essen brauchen (Partie g1319: erste Reparatur 343.6 statt 252.1 h). `fodder(st, q, ch)` = Sekunden, um Essen für q HP zu holen (die drei billigsten, zum Preis von jetzt). `loss(c)` = längere Kampfzeit + Essen der Variante ohne; ist das teurer als das Holen, geht der Kampf nicht ohne weiter. Von 39 gespeicherten Fällen ändert sich nur dieser eine.
+
+
+### Essen, das länger gesammelt wird als gekämpft (p52q)
+
+Partie g1260 ("alle Skills 50 + Prayer 90 + Hitpoints 80"): Für einen Block "tasks:Elite:Slash" von 17.9 h holte die Reparatur 20'620 Trout (39.9 h). `hungry` gibt dem Mangel jetzt `diet` mit (Sekunden, die der Kampf noch dauert). Dauert das Essen über 1 h und mehr als 60 % davon, sucht `famine(pl, k, st, z, i, n)` einen anderen Kampf für dieselbe Erfahrung (die sechs billigsten Quellen, Kampf + Essen + Gebetspunkte zusammen, muss 20 % günstiger sein, höchstens dreimal je Ziel). Erster Plan 252 -> 223 h (Startwert 1261), am Ende 203.5 h. Bei Blöcken, die einen Gegenstand holen, gibt es keinen Ersatz-Kampf; dort hilft nur eine frische Suche (siehe unten).
+
+### Kauf, dem wenige GP fehlen (p52r)
+
+`parcel` schob einen Materialkauf, für den Geld fehlt, hinter alle Blöcke bis zum ersten, der das Material braucht. Zwei Fehler: (1) Stand ein Geldschritt dazwischen, hatte er sein Ziel ("so viel GP besitzen") jetzt ohne den Kauf fast erreicht und verdiente das Geld nie. Neu steigt sein Ziel um den Preis des Kaufs. (2) Sammelte ein Block dazwischen genau dieses Material, musste er plötzlich alles selbst holen. Dann bleibt der Kauf stehen. Fehlen höchstens 40 %, wird gekauft, was das Geld hergibt; der Rest meldet sich, wo er gebraucht wird. Anlass: g700, es fehlten 1'509 von 245'000 GP, Plan 23.4 statt 18.5 h, jetzt 18.7 h.
+
+### Laufender Plan, der zerfällt, wird auch gründlich neu gesucht (Vorlage pmc87)
+
+`torn` (der Rest ist nach dem Ausbessern über 30 % länger) bekam eine frische Suche nur auf dem schnellen Weg (`brisk`). Bei Listen über 300 Schritte oder einem Dungeon blieb es beim ausgebesserten Plan. Jetzt läuft dort auch `refit`. g1382 (Into the Mist, Essensvorrat weg): 510 -> 287 h nach 37 s, g1400: 395 -> 316 h nach 51 s.
+
+### Schnelle gegen lange Suche, 0.5.17 (gap2, 134 Partien)
+
+Eine Suche von 40 s gegen den besten bekannten Plan: Mitte 1.31 % (gap1: 1.89), Mittel 3.5 % (13.1), 90 % unter 10.0 % (15.8). Die bessere von zwei: Mitte 0.73 % (1.18), Mittel 2.5 % (6.8), 90 % unter 5.8 % (11.0).
+
+### Prüfaufbau: Ware mit Zielmenge nie verkaufen (roam_g, roam_h)
+
+`cut` verkaufte bei fast voller Bank liegende Ware, auch wenn sie das Ziel selbst war (g1797: 10 Dragonite_Ore). Der Mod tut das nie (`loot()` in auto.mjs nimmt Zielgegenstände aus). Behoben.
+
+### Mastery-Pool füllen: anderer Weg für die Hauptsache (p52s)
+
+`detour` in `strive` nimmt die längste Sache des Plans (`mainly`) und baut sie auf einem anderen Weg neu (`roads`, `graft`). Das galt für Gegenstände, GP und Erfahrung, nicht für Pool-Ziele. Ein einzelner Tausch der Aktion half dort nie: Der neue Weg braucht anderes Material, und das alte (52 h Kupfer und Zinn) blieb im Plan stehen, also war der Plan erst einmal länger. Jetzt gilt es auch für `fill` (Schlüssel -1000 - Skill), die heutige Aktion ist als Weg ausgeschlossen, und `excess` nimmt das alte Material sofort heraus. g7 (Smithing-Pool 54.6 Mio, vom schlechteren Plan aus, 60 s strive): 255.8 h ohne, 231.9 h mit (Silver statt Bronze Bars). Werkzeuge: pairby.js (Stunden je Tätigkeit im besseren und schlechteren Plan), pairstrive.js, ev/fillprice.js.

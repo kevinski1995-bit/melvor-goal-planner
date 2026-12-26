@@ -1,7 +1,7 @@
 {
  "bounds": 0,
  "check": {
-  "tag": "pol17",
+  "tag": "rel17",
   "parts": 360,
   "machines": [
    0,
@@ -27,26 +27,50 @@
    [
     "js/lab/far.js",
     "$p/$n",
-    "e45a1152bf7f0c7286964be713b62037201978dc",
-    "none.q"
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "ck53.q"
    ],
    [
     "js/lab/far.js",
     "$p/$n",
-    "e45a1152bf7f0c7286964be713b62037201978dc",
-    "none.q"
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "ab6.q"
    ],
    [
     "js/lab/far.js",
     "$p/$n",
-    "e45a1152bf7f0c7286964be713b62037201978dc",
-    "none.q"
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "roam5_r.q"
    ],
    [
     "js/lab/far.js",
     "$p/$n",
-    "e45a1152bf7f0c7286964be713b62037201978dc",
-    "none.q"
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "gap2_u.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "aec7f89aa5ee303ffafb4d927459f78581337899",
+    "ab3b.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "1eff1b03a7f5265b9f93718b82e67ed226398d25",
+    "fr.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "1eff1b03a7f5265b9f93718b82e67ed226398d25",
+    "ab7c.q"
+   ],
+   [
+    "js/lab/far.js",
+    "$p/$n",
+    "1eff1b03a7f5265b9f93718b82e67ed226398d25",
+    "kl2.q"
    ],
    [
     "--max-old-space-size=3000",
@@ -54,24 +78,6 @@
     "$p/$n",
     "900",
     "@lab/mist.txt"
-   ],
-   [
-    "js/lab/far.js",
-    "$p/$n",
-    "aaed10c322d56779243e5c3108e6638378ec6570",
-    "roam5_t.q"
-   ],
-   [
-    "js/lab/far.js",
-    "$p/$n",
-    "aaed10c322d56779243e5c3108e6638378ec6570",
-    "gap2_u.q"
-   ],
-   [
-    "js/lab/far.js",
-    "$p/$n",
-    "cf42e873c714d19d9bde6addd123f2a8e94a8171",
-    "ab3.q"
    ],
    [
     "--max-old-space-size=2400",
@@ -100,6 +106,14 @@
     "$p/$n",
     "90",
     "@lab/rest.txt"
+   ],
+   [
+    "LEAST=40",
+    "--max-old-space-size=2400",
+    "js/one.js",
+    "$p/$n",
+    "120",
+    "quest,vista,menus"
    ]
   ]
  },
