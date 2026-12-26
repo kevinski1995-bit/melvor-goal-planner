@@ -394,6 +394,13 @@ Ein Suchlauf von 60 s ist auf einem ausgelasteten Rechner viel weniger wert als 
 - **Ein paar Prozent GP fehlen (p39t):** Im Spiel liegt das Guthaben nie genau beim Erwarteten. Fehlt vor einem Einkauf wenig (bis etwa 40 %), kauft der Plan, was geht, macht weiter und kauft den Rest danach, statt für ein bis zwei Minuten etwas anderes für Geld zu tun. Geprüft mit `gpless.js` an einem Plan mit 35 Runden: bei 2 % und bei 10 % weniger GP vor jedem Einkauf bleibt der Plan gleich lang.
 - **Ergebnis:** Crafting und Runecrafting 99 in 0.3 s von 231.2 auf 216.6 h, nach 75 s Suche 206.7 h (bester Wert davor 222.5 h). Gespeicherte Pläne mit je einem Zug: Crafting 90 45.9 auf 41.9 h, Crafting 80 27.6 auf 23.6 h, Crafting 70 14.8 auf 13.1 h.
 
+## Training verdient nebenbei Geld, auch mit Tablets und für das GP-Ziel (p39u, p39v, 26.12.2026, für Mod 0.5.16)
+
+- **Befund:** "Multi Tree + 1M GP + Summoning 60" dauerte 23 bis 28 h. Der Plan fischte Raw Shark mit Tablets für Summoning-XP, behielt die Fische und fischte danach noch einmal so lange für Geld. `toils` erlaubte den Zug `h` (ein Trainingsschritt arbeitet eine Zeit lang für Geld) nur ohne Tablets und Tränke, und die letzten Schritte ("goal", dort wird das GP-Ziel verdient) zählten nicht als Geldschritte.
+- **Jetzt:** Auch Schritte mit Tablets oder Tränken dürfen verkaufen, was sie neu herstellen (der Verbrauch bleibt gleich, alter Bestand wird nicht angerührt). Ausgenommen sind Schritte mit Feld `b`, die Vorräte für später liegen lassen müssen. In `vends` zählen die Schlussschritte bei einem GP-Ziel mit.
+- **Ergebnis (drei Startwerte, 40 s):** 22.5, 17.7 und 17.4 h statt 22.9, 27.7 und 23.0 h.
+- **`renounce` war zu teuer:** 10 bis 12 der ersten 40 s. Jetzt höchstens 1.5 s und 6 % der Zeit, und ein Plan ohne den Skill, der nach der Reparatur mehr als 20 % (nach `excess` 12 %) zurückliegt, wird nicht mehr poliert.
+
 ## Einen Nebenskill ganz aufgeben (`renounce`, `abandon`, `sidework`, p39m, p39r)
 
 - **Befund:** Die schwächeren Pläne für "Slayer 80 + 5M GP" und für Crafting/Runecrafting trainierten Herblore nur für Geld, weil die gespeicherten Pläne (neuer Charakter) das so machen. In einer laufenden Partie gibt es Besseres. Einzelne Züge sehen das nicht: Das Training lohnt sich wegen der Geldschritte, die Geldschritte wegen des Trainings.

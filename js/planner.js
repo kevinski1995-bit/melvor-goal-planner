@@ -1071,7 +1071,7 @@ class Planner extends Core {
     } const l = [rest, all]; p.goods_ = { end: e, n: N, l }; return l
   }
   /* a block for experience: it may work for money for a time */
-  toils(x) { return x.k === 'do' && x.a !== 'AGI' && !x.h && !x.pin && !this.earns(x.u) && /^(xp|mxp|sec|pool|fill)$/.test(x.u[0]) && this.act(x.a).kind !== 'combat' && !(this.act(x.a).inp || []).length && !this.supplies(this.act(x.a), x.c || 0).some(i => !this.glove.has(i)) }
+  toils(x) { return x.k === 'do' && x.a !== 'AGI' && !x.h && !x.pin && !this.earns(x.u) && /^(xp|mxp|sec|pool|fill)$/.test(x.u[0]) && this.act(x.a).kind !== 'combat' && !(this.act(x.a).inp || []).length && !(x.b && x.b.length) }
   /* block x of d seconds with the first share f of it working for money: what it makes then may be sold */
   forsale(x, d, f) { let m = this.meant(x.u); if (!m.length) m = x.u[0] === 'pool' || x.u[0] === 'fill' ? ['pool', x.u[1]] : ['xp', this.act(x.a).skill]; return [{ ...x, u: ['sec', 1, d * f, ...m] }, ...(x.u[0] !== 'sec' ? [{ ...x }] : f < 0.99 ? [this.bit(x, d * (1 - f))] : [])] }
   /* seconds to get back what the later blocks of plan B count on when the share f of its block j works for money: what is sold with the rest, and food, which has to be made for it */
