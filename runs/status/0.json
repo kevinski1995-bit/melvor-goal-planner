@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T12:48",
- "stage": "check",
+ "time": "2026-12-27T12:53",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 3.6,
- "free": 11,
+ "jobs": 1,
+ "load": 6.2,
+ "free": 9.4,
  "plans": [
-  "12:34:31 craft80    19.628 -> 19.623 h 101 blocks 1499 item_Gold_Diamond_Necklace 19.6",
-  "12:35:03 craft90    38.989 -> 38.989 h 94 blocks 526",
-  "12:37:19 all99m     5945.287 -> 5941.999 h 3031 blocks 0 | spread 1.56/80 invest 1.48/87 trim 0.78/78 hoist 0.55/81 stretch 0.31/30 unload 0.10/76 tidy 0.08/75 kitchen 0.00/85 guards 0.00/77 forgo 0.00/75 rotate 0.00/76 "
+  "12:52:18 rune50     4.592 -> 4.592 h 18 blocks 2150",
+  "12:53:07 rune60     10.295 -> 10.295 h 12 blocks 3722 near 11.1",
+  "12:53:26 item_Smithing_Skillcape 142.717 -> 142.436 h 334 blocks 266  142.7 | stretch 0.16/21 hoist 0.05/18 forgo 0.02/10 later 0.02/4 sooner 0.02/31 tidy 0.00/11 trim 0.00/0 omit 0.00/14 coins 0.00/0 guards 0.00/0 relay"
  ]
 }
