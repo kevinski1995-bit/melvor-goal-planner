@@ -496,6 +496,15 @@ class Search extends Planner {
     } return L.sort((a, b) => b[0] - a[0])
   }
   /* tries them for up to secs seconds, half of the time the most promising one, else one drawn by the seconds it promises: a try takes seconds in a long plan, and the first ones of the list may all fail */
+  /* a plan whose money steps earn far less than they could (it was made before a rule changed what may be sold): every one of them at once gets the way that earns fastest at its time, and one repair for all; again as long as it helps. Returns the plan itself when nothing is won */
+  regild(p, secs = 6, lim = 0.75) {
+    const end = Date.now() + 1000 * secs, due = this.due; for (let r = 0; r < 4 && Date.now() < end; r++) {
+      const g = p.genes.slice(); let n = 0; for (let k = 0; k < g.length && Date.now() < end; k++) {
+        const x = g[k]; if (x.k !== 'do' || x.u[0] !== 'gp') continue; const st = p.snap[k][1], t = p.snap[k + 1][0] - p.snap[k][0], got = this.funds(p.snap[k + 1][1]) - this.funds(st); if (!(t > 120) || !(got > 0)) continue
+        let b = null; for (const z of this.src(st, 'gp') || []) if (!(b && z[1] >= b[1]) && !(z[2] && z[2].some(q => !this.has(st, q)))) b = z; if (b && b[1] < lim * t / got && b[0].key !== x.a) { g[k] = this.do(b, x.u); n++ }
+      } if (!n) break; const q = this.plan(g); this.due = Math.max(end, Date.now() + 1500); let ok = false; try { ok = this.repair(q, p.T, 0, 1500) } finally { this.due = due } if (!ok || !(this.score(q) < this.score(p))) break; p = q
+    } return p
+  }
   vend(p, secs = 3, stat = this.vended = { tried: 0, ok: 0 }, vain = new Set()) {
     const end = Date.now() + 1000 * secs, all = p => this.vends(p).concat(this.doles(p)).sort((a, b) => b[0] - a[0]); let L = p.moves_ ||= all(p)
     const pick = () => { if (L.length < 3 || this.rng.next() < 0.5) return 0; let r = this.rng.next() * L.reduce((s, z) => s + z[0], 0), n = 0; while (n < L.length - 1 && (r -= L[n][0]) > 0) n++; return n }

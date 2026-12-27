@@ -1,0 +1,7 @@
+#!/bin/bash
+# rel19.sh <js> <template .py> [DRY]: copies everything for 0.5.19 to gpd and commits it on branch release-0.5.19
+J=/tmp/m17/$1; TP=/tmp/m17/$2; G=/home/user/gpd; cp $J/search.js $J/planner.js $G/js/; cp /tmp/m17/lab/firsts58.json $G/js/firsts.json; cp $TP $G/js/lab/tools/worker_launch.py
+for f in checks.js logic.js recheck.js groom1.js scan.js clean57.js disp3.js reach.js multi1.js packs.js gpsrc.js mkfirsts57.py dup.py over.py ab.py relcommit3.sh chk57.sh chk58.sh; do cp /tmp/m17/$f $G/js/lab/tools/; done; cp /tmp/m17/ev/cases.json /tmp/m17/ev/mcases.json /tmp/m17/ev/icases.json /tmp/m17/ev/multi.json $G/js/lab/tools/
+for f in p54d p55a p55b p55c p55d p55e p55f p55g p55h p55i p55j; do cp /tmp/m17/$f.py $G/lab/next/patches/; done; cp $TP $G/lab/next/patches/
+cd /tmp/m17; F="js/search.js js/planner.js js/firsts.json docs/neue-suche.md js/lab/tools/worker_launch.py"; for f in checks.js logic.js recheck.js groom1.js scan.js clean57.js disp3.js reach.js multi1.js packs.js gpsrc.js mkfirsts57.py dup.py over.py ab.py relcommit3.sh chk57.sh chk58.sh cases.json mcases.json icases.json multi.json; do F="$F js/lab/tools/$f"; done; for f in p54d p55a p55b p55c p55d p55e p55f p55g p55h p55i p55j; do F="$F lab/next/patches/$f.py"; done; F="$F lab/next/patches/$(basename $TP)"
+DRY=$3 bash relcommit3.sh release-0.5.19 ebf39902c76e80473cdf826d4626f11dd18b9e7b "Goal Planner 0.5.19: steps nobody needs, beginnings for amounts of an item, many items at once" /tmp/m17/pl57new $F
