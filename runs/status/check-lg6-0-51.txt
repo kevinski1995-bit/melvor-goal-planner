@@ -1,0 +1,34 @@
+0 2026-12-27T16:11:45 machine 30
+news s11 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 53 of 82 at 26.44 h, takes 0.053 h | differs in stock: Normal&Mahogany until {"t":"xp","skill":"Woodcutting","xp":268983.4090664161,"level":59} (3.2 min), then Normal&Mahogany until {"t":"xp","skill":"Woodcutting","xp":273742,"level":60} (5.8 min)
+news s11 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 76 of 82 at 43.9 h, takes 0.008 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":148} (0.5 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1741} (5.3 min)
+news s11 | FIND earns too much | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 82 of 82 at 45.33 h, takes 4.872 h | steps for GP 1908 min bring 2113, 74261 left at the end
+news s11 | FIND trains more than needed | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 59 of 82 at 28.73 h, takes 0.144 h | Mining to 36, needed 20, 26 min in all
+news s11 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>16>33 2.6 s 60.8 h, 6 plans, 50.2 h 82 steps (of the first 20: 1 under a minute, 7 twice) | 43 s
+news s11 | FOUND in 82 steps: [["same twice",2],["earns too much",1],["trains more than needed",1]]
+news s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 7, slowest first plan 2.6 s, anew 0 s, 45 s of CPU
+newx s11 | FIND tool without use | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 54 of 88 at 18.52 h, takes 0 h | shop:Iron_Fishing_Rod
+newx s11 | FIND same twice | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 58 of 88 at 18.98 h, takes 0.454 h | differs in gear,food: ASSISTANT_COOK until {"t":"gp","qty":88622} (27.3 min), then ASSISTANT_COOK until {"t":"gp","qty":166588} (34.3 min)
+newx s11 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 46 of 88 at 6.46 h, takes 2.019 h | Strawberry_Seed 433, left over 1273, 226 min
+newx s11 | FIND earns too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 88 of 88 at 35.77 h, takes 4.044 h | steps for GP 312 min bring 1006933, 1267248 left at the end
+newx s11 | FIND trains more than needed | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 41 of 88 at 5.25 h, takes 0.458 h | Herblore to 24, needed 5, 30 min in all
+newx s11 | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 | first slots 68>69 7.3 s 42.2 h, 4 plans, 39.8 h 88 steps (of the first 20: 6 under a minute, 0 twice) | 45 s
+newx s11 | FOUND in 88 steps: [["tool without use",1],["same twice",1],["collects too much",1],["earns too much",1],["trains more than needed",1]]
+newx s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 7.3 s, anew 0 s, 47 s of CPU
+newp s11 | g14 new | 300 Leather + 300 Raw_Beef | first 3.4 s 1.0 h, 7 plans, 1.0 h 11 steps (of the first 20: 5 under a minute, 0 twice) | 41 s
+newp s11 | FOUND in 11 steps: []
+newp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.4 s, anew 0 s, 43 s of CPU
+newm s11 | g1 m_early-cook45 | Cooking 45 | first slots 2>8 1.2 s 3.5 h, 4 plans, 3.5 h 15 steps (of the first 20: 3 under a minute, 0 twice) | 25 s
+newm s11 | FOUND in 15 steps: []
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 1.2 s, anew 0 s, 27 s of CPU
+newt s11 | g1 kko | Woodcutting 80 | first 3.8 s 37.1 h, 4 plans, 35.8 h 28 steps (of the first 20: 1 under a minute, 7 twice) | 26 s
+newt s11 | FOUND in 28 steps: []
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 7, slowest first plan 3.8 s, anew 0 s, 28 s of CPU
+newm s12 | FIND same twice | g4 m_early-thief50 | Thieving 50 hop 0 | step 18 of 33 at 4.47 h, takes 0.212 h | differs in food: ASSISTANT_COOK until {"t":"gp","qty":36050} (12.7 min), then ASSISTANT_COOK until {"t":"gp","qty":104999} (22.1 min)
+newm s12 | FIND same twice | g4 m_early-thief50 | Thieving 50 hop 0 | step 21 of 33 at 5.05 h, takes 0.144 h | differs in food: ASSISTANT_COOK until {"t":"gp","qty":33982} (8.6 min), then ASSISTANT_COOK until {"t":"gp","qty":108755} (20.7 min)
+newm s12 | g4 m_early-thief50 | Thieving 50 | first slots 2>12>18>24 2.4 s 7.9 h, 4 plans, 7.7 h 33 steps (of the first 20: 0 under a minute, 8 twice) | 26 s
+newm s12 | FOUND in 33 steps: [["same twice",2]]
+newm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 8, slowest first plan 2.4 s, anew 0 s, 27 s of CPU
+newt s12 | FIND same twice | g12 kko | Runecrafting 70 hop 0 | step 11 of 20 at 7.38 h, takes 0.276 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":1878} (16.5 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":19917} (114.4 min)
+newt s12 | g12 kko | Runecrafting 70 | first 2.7 s 22.9 h, 4 plans, 22.8 h 20 steps (of the first 20: 0 under a minute, 3 twice) | 26 s
+newt s12 | FOUND in 20 steps: [["same twice",1]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 2.7 s, anew 0 s, 28 s of CPU
