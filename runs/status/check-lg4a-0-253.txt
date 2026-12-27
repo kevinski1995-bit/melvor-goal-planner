@@ -1,0 +1,12 @@
+0 2026-12-27T14:30:57 machine 1
+typ11 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 41 of 91 at 6.29 h, takes 0.221 h | differs in stock: Iron_Bar until {"t":"item","item":"Iron_Bar","qty":438} (13.2 min), then Iron_Bar until {"t":"item","item":"Iron_Bar","qty":931} (14.3 min)
+typ11 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 50 of 91 at 8.99 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min)
+typ11 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 51 of 91 at 9.02 h, takes 0.1 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":9395} (1.2 min)
+typ11 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 52 of 91 at 9.12 h, takes 0.02 h | differs in stock: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":9395} (1.2 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":10470} (0.8 min)
+typ11 | FIND earns too much | g23 kko | Ranged 70 hop 0 | step 91 of 91 at 27.65 h, takes 0.406 h | steps for GP 17 min bring 44, 36254 left at the end
+typ11 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 14 of 91 at 1.81 h, takes 0.473 h | Smithing to 41, needed 15, 28 min in all
+typ11 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 48 of 91 at 8.71 h, takes 0.154 h | Woodcutting to 27, needed 25, 21 min in all
+typ11 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 67 of 91 at 12.31 h, takes 0.315 h | Cooking to 45, needed 17, 58 min in all
+typ11 | g23 kko | Ranged 70 | first 4.6 s 28.7 h, 5 plans, 28.1 h 91 steps (of the first 20: 2 under a minute, 1 twice) | 28 s
+typ11 | FOUND in 91 steps: [["same twice",7],["earns too much",1],["trains more than needed",3]]
+typ11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 4.6 s, anew 0 s, 30 s of CPU
