@@ -1,0 +1,55 @@
+0 2026-12-27T17:38:17 machine 8
+oldv s16 | FIND same twice | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100
+oldv s16 | FIND sold, then collected | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+oldv s16 | FIND sold, then collected | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+oldv s16 | FIND sold, then collected | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+oldv s16 | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s16 | FOUND in 83 steps: [["same twice",1],["sold, then collected",3]]
+oldv s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 7, slowest first plan 8.6 s, anew 0 s, 62 s of CPU
+oldx s16 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 83 of 98 at 19.44 h, takes 0.907 h | differs in prayers,food,ch,easy,meal: combat:GreenDragon:Slash until {"t":"item","item":"Dragon_Bones","qty":90} (54.4 min), then combat:GreenDragon:Slash until {"t":"item","item":"Dragon_Bones","qty":100} (6.7 min)
+oldx s16 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 98 of 98 at 27.52 h, takes 0.438 h | steps for GP 377 min bring 686331, 625008 left at the end
+oldx s16 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 94 of 98 at 24.01 h, takes 1.192 h | Thieving to 65, needed 61, 625 min in all
+oldx s16 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first slots 48>51 9.8 s 32.8 h, 4 plans, 28.0 h 98 steps (of the first 20: 0 under a minute, 8 twice) | 45 s
+oldx s16 | FOUND in 98 steps: [["same twice",1],["earns too much",1],["trains more than needed",1]]
+oldx s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 8, slowest first plan 9.8 s, anew 0 s, 47 s of CPU
+oldp s16 | FIND same twice | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 38 of 68 at 8.21 h, takes 7.588 h | differs in prayers,food,ch,leave: combat:MasterFarmer:Slash until {"t":"item","item":"Magic_Tree_Seed","qty":19} (455.3 min), then combat:MasterFarmer:Slash until {"t":"item","item":"Magic_Tree_Seed",
+oldp s16 | FIND trains more than needed | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 66 of 68 at 40.05 h, takes 1.371 h | Thieving to 65, needed 31, 530 min in all
+oldp s16 | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds | first slots 68>69 15 s 48.8 h, 5 plans, 42.4 h 68 steps (of the first 20: 5 under a minute, 0 twice) | 55 s
+oldp s16 | FOUND in 68 steps: [["same twice",1],["trains more than needed",1]]
+oldp s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 15 s, anew 0 s, 57 s of CPU
+oldx s17 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 49 of 49 at 29.07 h, takes 0.266 h | steps for GP 726 min bring 1626412, 1663343 left at the end
+oldx s17 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 25 of 49 at 19.43 h, takes 5.123 h | Thieving to 67, needed 61, 580 min in all
+oldx s17 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first slots 48>51 9.3 s 32.5 h, 6 plans, 29.3 h 49 steps (of the first 20: 3 under a minute, 2 twice) | 42 s
+oldx s17 | FOUND in 49 steps: [["earns too much",1],["trains more than needed",1]]
+oldx s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 9.3 s, anew 0 s, 43 s of CPU
+oldp s17 | FIND earns too much | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 67 of 67 at 43.15 h, takes 0.948 h | steps for GP 18 min bring 124, 360444 left at the end
+oldp s17 | FIND trains more than needed | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 65 of 67 at 41.78 h, takes 1.371 h | Thieving to 65, needed 31, 530 min in all
+oldp s17 | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds | first slots 68>69 15.6 s 49.7 h, 4 plans, 44.1 h 67 steps (of the first 20: 7 under a minute, 0 twice) | 52 s
+oldp s17 | FOUND in 67 steps: [["earns too much",1],["trains more than needed",1]]
+oldp s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 15.6 s, anew 0 s, 54 s of CPU
+oldp s18 | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed | first slots 0>6>12>18 6.8 s 7.3 h, 7 plans, 6.2 h 48 steps (of the first 20: 7 under a minute, 0 twice) | 43 s
+oldp s18 | FOUND in 48 steps: []
+oldp s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 6.8 s, anew 0 s, 45 s of CPU
+oldm s16 | g14 m_thief-gp5m | 5000000 GP | first 2.2 s 19.1 h, 4 plans, 18.5 h 4 steps | 25 s
+oldm s16 | FOUND in 4 steps: []
+oldm s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 27 s of CPU
+oldt s16 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 24 of 26 at 23.49 h, takes 0.405 h | Woodcutting to 64, needed 60, 105 min in all
+oldt s16 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 20 of 26 at 13.79 h, takes 0.157 h | Herblore to 23, needed 20, 17 min in all
+oldt s16 | g21 kko | Firemaking 80 | first 2.8 s 34.5 h, 6 plans, 33.6 h 26 steps (of the first 20: 0 under a minute, 1 twice) | 26 s
+oldt s16 | FOUND in 26 steps: [["trains more than needed",2]]
+oldt s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2.8 s, anew 0 s, 28 s of CPU
+oldt s17 | FIND tiny step | g4 kko | Cooking 90 hop 0 | step 2 of 77 at 0 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1001} 6.1 s, n 1.0
+oldt s17 | FIND sold, then collected | g4 kko | Cooking 90 hop 0 | step 43 of 77 at 7.77 h, takes 25.287 h | Raw_Shark: 70 sold at step 36, 1517.2 min to collect 19682
+oldt s17 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 17 of 77 at 2.97 h, takes 0.131 h | Mining to 24, needed 15, 16 min in all
+oldt s17 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 25 of 77 at 3.89 h, takes 0.686 h | Astrology to 47, needed 40, 76 min in all
+oldt s17 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 33 of 77 at 6.16 h, takes 0.782 h | Woodcutting to 43, needed 35, 73 min in all
+oldt s17 | g4 kko | Cooking 90 | first slots 48>49 3.3 s 101.9 h, 6 plans, 92.5 h 77 steps (of the first 20: 1 under a minute, 5 twice) | 26 s
+oldt s17 | FOUND in 77 steps: [["tiny step",1],["sold, then collected",1],["trains more than needed",3]]
+oldt s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 3.3 s, anew 0 s, 28 s of CPU
+oldm s18 | g6 m_fresh-gp100k | 100000 GP | first 1.5 s 2.1 h, 5 plans, 2.0 h 3 steps | 25 s
+oldm s18 | FOUND in 3 steps: []
+oldm s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.5 s, anew 0 s, 27 s of CPU
+oldt s18 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 9 of 49 at 0.27 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 5.0 s, n 2.5
+oldt s18 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>51 2.4 s 29.1 h, 5 plans, 24.4 h 49 steps (of the first 20: 2 under a minute, 0 twice) | 37 s
+oldt s18 | FOUND in 49 steps: [["tiny step",1]]
+oldt s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 39 s of CPU
