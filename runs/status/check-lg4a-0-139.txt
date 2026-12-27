@@ -1,0 +1,5 @@
+0 2026-12-27T14:29:08 machine 13
+newp s3 | FIND same twice | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 43 of 44 at 4.42 h, takes 0.046 h | differs in prayers,ch: combat:GreenDragon:Stab until {"t":"xp","skill":"Attack","xp":14438.985903214101,"level":30} (2.8 min), then combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":50} (72.3 min)
+newp s3 | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones | first 5.3 s 6.3 h, 7 plans, 5.7 h 44 steps (of the first 20: 7 under a minute, 0 twice) | 62 s
+newp s3 | FOUND in 44 steps: [["same twice",1]]
+newp s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 5.3 s, anew 0 s, 64 s of CPU

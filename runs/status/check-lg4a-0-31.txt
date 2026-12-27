@@ -1,0 +1,7 @@
+0 2026-12-27T14:26:55 machine 13
+newp s1 | FIND same twice | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 13 of 73 at 2.7 h, takes 0.164 h | differs in stock: Gold_Ore&Coal_Ore until {"t":"xp","skill":"Mining","xp":90963.35461594335,"level":48} (9.9 min), then Gold_Ore&Coal_Ore until {"t":"xp","skill":"Mining","xp":101333,"level":50} (15.3 min)
+newp s1 | FIND same twice | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 31 of 73 at 4.33 h, takes 0.076 h | differs in stock: Raw_Sardine until {"t":"item","item":"Raw_Sardine","qty":77} (4.5 min), then Raw_Sardine until {"t":"item","item":"Raw_Sardine","qty":307} (20.6 min)
+newp s1 | FIND same twice | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 34 of 73 at 4.91 h, takes 0.09 h | differs in gear: WOMAN until {"t":"xp","skill":"Thieving","xp":1787.0067759271467,"level":12} (5.4 min), then WOMAN until {"t":"xp","skill":"Thieving","xp":5735.845748131454,"level":22} (30.0 min)
+newp s1 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first 8.8 s 19.6 h, 8 plans, 15.7 h 73 steps (of the first 20: 3 under a minute, 4 twice) | 63 s
+newp s1 | FOUND in 73 steps: [["same twice",3]]
+newp s1 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 4, slowest first plan 8.8 s, anew 0 s, 65 s of CPU
