@@ -1,0 +1,6 @@
+0 2026-12-27T10:59:49 machine 28
+newmod | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 21 of 26 at 4.68 h, takes 2.448 h | differs in side: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":1069} (146.9 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":1334} (35.3 min)
+newmod | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 25 of 26 at 8.68 h, takes 2.218 h | differs in food: combat:RuneKnight:Slash until {"t":"xp","skill":"Strength","xp":105052.04069284441,"level":50} (133.1 min), then combat:RuneKnight:Slash until {"t":"item","item":"Rune_Platebody","qty":1} (48.0 min)
+newmod | g16 m_thief-runeplate | 1 Rune_Platebody | first slots 12>32 3 s 11.8 h, 6 plans, 11.7 h 26 steps (of the first 20: 2 under a minute, 1 twice) | 25 s
+newmod | FOUND in 26 steps: [["same twice",2]]
+newmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3 s, anew 0 s, 28 s of CPU
