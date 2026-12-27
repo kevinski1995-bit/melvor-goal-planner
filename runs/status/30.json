@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T16:14",
- "stage": "check",
+ "time": "2026-12-27T16:19",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.1,
- "free": 13.7,
+ "load": 5.2,
+ "free": 8.3,
  "plans": [
-  "16:00:06 magic60    18.678 -> 18.597 h 28 blocks 1328",
-  "16:02:43 mast_RunicTrail50 84.705 -> 84.669 h 15 blocks 2998  84.7 | sooner 0.00/39 strive 0.00/30 coins 0.00/0 omit 0.00/3 relay 0.00/0 tidy 0.00/6 anneal 0.00/30 hoist 0.00/1 guards 0.00/0 later 0.00/0 unload 0.00/0 in",
-  "16:03:13 magic70    37.464 -> 37.452 h 32 blocks 1107"
+  "16:18:41 magic90    165.971 -> 165.961 h 81 blocks 1315 | later 0.01/0 tidy 0.00/9 trim 0.00/0 hoist 0.00/8 strive 0.00/30 kitchen 0.00/0 forgo 0.00/2 unload 0.00/0 relay 0.00/1 coins 0.00/0 invest 0.00/15 anneal 0.00/30",
+  "16:19:02 mast_Sapphire_Bolts50 16.359 -> 12.843 h 50 blocks 754 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "16:19:11 fish50     5.875 -> 5.874 h 19 blocks 4702"
  ]
 }
