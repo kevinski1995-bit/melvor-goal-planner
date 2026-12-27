@@ -1,0 +1,43 @@
+0 2026-12-27T19:48:58 machine 3
+new s7 | STAGES 11.5 s first 307.48 | 14 s better 301.59 | 17.9 s better 301.90 | 29.7 s better 293.54 | 40.7 s better 290.52 | 59.7 s better 284.17 | 70.8 s better 275.01 | 79.1 s better 274.56 | 83.1 s done 274.31
+new s7 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 61 of 219 at 18.14 h, takes 0.48 h | differs in easy,prayers,food: combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":50104.64188080812,"level":42} (28.8 min), then combat:AdamantKnight:Slash until {"t":"item","item":"Adamant_Platelegs","qty":1} (1.7 min)
+new s7 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 108 of 219 at 33.39 h, takes 1.15 h | differs in gear,food,meal: dungeon:StrongholdOfTheUndead/Standard:Stab until {"t":"item","item":"Undead_Enhancement_2","qty":1} (69.0 min), then dungeon:StrongholdOfTheUndead/Standard:Stab until {"t":"item","item":"Undead_Enhancement_3","qty":1} (66.6 min)
+new s7 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 137 of 219 at 110.46 h, takes 0.706 h | differs in stock: Willow until {"t":"xp","skill":"Woodcutting","xp":36669.36181042397,"level":39} (42.4 min), then Willow until {"t":"xp","skill":"Woodcutting","xp":42051.1653,"level":41} (16.0 min)
+new s7 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 142 of 219 at 111.61 h, takes 0.118 h | differs in stock,easy: Oak until {"t":"xp","skill":"Woodcutting","xp":46667.1385,"level":42} (7.1 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (24.7 min)
+new s7 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 106 of 219 at 32.65 h, takes 0.743 h | cleared:Undead_Graveyard 25, left over 25, 45 min
+new s7 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 219 of 219 at 241.23 h, takes 33.083 h | steps for GP 447 min bring 1932, 932191 left at the end
+new s7 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 51 of 219 at 10.04 h, takes 3.193 h | Astrology to 65, needed 60, 228 min in all
+new s7 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 154 of 219 at 120.2 h, takes 0.13 h | Mining to 42, needed 30, 54 min in all
+new s7 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 143 of 219 at 111.73 h, takes 0.412 h | Woodcutting to 44, needed 35, 148 min in all
+new s7 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 180 of 219 at 136.97 h, takes 10.322 h | Fishing to 90, needed 85, 997 min in all
+new s7 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>59 11.5 s 307.5 h, 9 plans, 274.3 h 219 steps (of the first 20: 5 under a minute, 0 twice) | 83 s
+new s7 | FOUND in 219 steps: [["same twice",7],["collects too much",1],["earns too much",1],["trains more than needed",4]]
+new s7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 11.5 s, anew 0 s, 85 s of CPU
+new s7 | AGAIN g0 75 s T 274.31 h 237 genes, slots 59
+seedb s6 | STAGES 18.3 s first 1511.93 | 25.2 s better 1506.78 | 35.3 s better 1508.26 | 66.5 s better 1491.37 | 102.4 s better 1482.42 | 121.9 s done 1480.49
+seedb s6 | FIND two in one slot | g0 kko | all 99 hop 0 | step 301 of 903 at 216.57 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+seedb s6 | FIND bank over full | g0 kko | all 99 hop 0 | step 745 of 903 at 1055.29 h, takes 0.982 h | 175 of 174
+seedb s6 | FIND bank over full | g0 kko | all 99 hop 0 | step 762 of 903 at 1074.07 h, takes 1.114 h | 175 of 174
+seedb s6 | FIND two in one slot | g0 kko | all 99 hop 0 | step 872 of 903 at 1417 h, takes 0.819 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+seedb s6 | FIND two in one slot | g0 kko | all 99 hop 0 | step 872 of 903 at 1417 h, takes 0.819 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+seedb s6 | FIND two in one slot | g0 kko | all 99 hop 0 | step 872 of 903 at 1417 h, takes 0.819 h | Ring: Gold_Emerald_Ring and Silver_Sapphire_Ring for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+seedb s6 | FIND same twice | g0 kko | all 99 hop 0 | step 83 of 903 at 44.44 h, takes 0.544 h | differs in stock: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (32.7 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (0.0 min)
+seedb s6 | FIND same twice | g0 kko | all 99 hop 0 | step 202 of 903 at 115.31 h, takes 1.633 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (98.0 min), then Raw_Whale until {"t":"time"} (86.2 min)
+seedb s6 | FIND same twice | g0 kko | all 99 hop 0 | step 214 of 903 at 138.67 h, takes 0.598 h | differs in prayers,food,meal: combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":3523.001,"level":18} (35.9 min), then combat:Tentacle:Slash until {"t":"item","item":"currency:SlayerCoins","qty":5000} (1.2 min)
+seedb s6 | FIND same twice | g0 kko | all 99 hop 0 | step 218 of 903 at 139.45 h, takes 2.281 h | differs in gear,prayers,ch: combat:Cow:Slash until {"t":"time"} (136.8 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (420.1 min)
+seedb s6 | FIND tiny step | g0 kko | all 99 hop 0 | step 139 of 903 at 62.89 h, takes 0.003 h | GOLBIN until {"t":"gp","qty":2501} 11.9 s, n 4.3
+seedb s6 | FIND tiny step | g0 kko | all 99 hop 0 | step 141 of 903 at 62.9 h, takes 0 h | GOLBIN until {"t":"gp","qty":92} 1.0 s, n 1.0
+seedb s6 | FIND tiny step | g0 kko | all 99 hop 0 | step 179 of 903 at 80.01 h, takes 0.001 h | Raw_Shark until {"t":"gp","qty":286} 3.6 s, n 1.0
+seedb s6 | FIND tiny step | g0 kko | all 99 hop 0 | step 546 of 903 at 789.72 h, takes 0.001 h | ACOLYTE until {"t":"gp","qty":6249} 4.4 s, n 2.4
+seedb s6 | FIND collects too much | g0 kko | all 99 hop 0 | step 276 of 903 at 189.83 h, takes 0.292 h | Raw_Lobster 786, left over 279, 6 min
+seedb s6 | FIND collects too much | g0 kko | all 99 hop 0 | step 302 of 903 at 225.74 h, takes 0.911 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+seedb s6 | FIND collects too much | g0 kko | all 99 hop 0 | step 661 of 903 at 908.58 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+seedb s6 | FIND collects too much | g0 kko | all 99 hop 0 | step 662 of 903 at 908.64 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+seedb s6 | FIND earns too much | g0 kko | all 99 hop 0 | step 903 of 903 at 1476.97 h, takes 3.519 h | steps for GP 8377 min bring 119627584, 84150159 left at the end
+seedb s6 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 99 of 903 at 47.3 h, takes 0.389 h | Tin_Ore: 3 sold at step 98, 23.3 min to collect 385
+seedb s6 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 111 of 903 at 49.85 h, takes 0.496 h | Iron_Bar: 3 sold at step 106, 29.7 min to collect 1208
+seedb s6 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 131 of 903 at 51.79 h, takes 0.31 h | Normal_Logs: 8 sold at step 106, 18.6 min to collect 758
+seedb s6 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 136 of 903 at 62.86 h, takes 0.034 h | Bronze_Bar: 2702 sold at step 133, 2.0 min to collect 500
+seedb s6 | g0 kko | all 99 | first slots 48>52>67>78>89>105>116>132>154 18.3 s 1511.9 h, 6 plans, 1480.5 h 903 steps (of the first 20: 1 under a minute, 1 twice) | 123 s
+seedb s6 | FOUND in 903 steps: [["two in one slot",5],["bank over full",2],["same twice",23],["tiny step",7],["collects too much",5],["earns too much",1],["sold, then collected",29]]
+seedb s6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 18.3 s, anew 0 s, 125 s of CPU
