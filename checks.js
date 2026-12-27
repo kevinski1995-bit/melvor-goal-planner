@@ -14,9 +14,10 @@ module.exports = T => {
     const end = p.snap[p.snap.length - 1][1], act = b => b.act || b.dungeon || b.mon || b.tasks || (b.kind === 'course' ? 'AGILITY' : b.kind), D = B.map((b, k) => [b, k]).filter(z => z[0].k === 'do'), goals = P.goal, wantX = new Map(goals.xp), later = (k, f) => B.some((b, j) => j > k && f(b, j))
     const what = b => `${act(b)} until ${JSON.stringify(b.cond)}`
     const funny = 0, meets = (s, r) => r.type === 'SkillLevel' ? lev(s, r.skillID) >= r.level : r.type === 'SlayerItem' ? has(s, r.itemID) >= 0.999 : r.type === 'DungeonCompletion' ? (has(s, 'cleared:' + r.dungeonID) < 0 || has(s, 'cleared:' + r.dungeonID) >= r.count - 1e-6) : r.type === 'ShopPurchase' ? !bx.has(r.purchaseID) || s.own[bx.get(r.purchaseID)] : true
+    const R = P.room(p)      // what must have a place; the rest of the bank may be sold when a place is missing
     B.forEach((b, k) => {
       const s0 = p.snap[b.g0] && p.snap[b.g0][1], s1 = p.snap[b.g1] && p.snap[b.g1][1]; if (!s0 || !s1) return add('INDEX', k, 'no state'); if (Math.abs(p.snap[b.g0][0] - b.t) > 30) return add('INDEX', k, 'other time ' + (p.snap[b.g0][0] / H).toFixed(2))
-      if (P.filled(s0) > P.slots(s0) + 1.5) add('bank over full', k, `${P.filled(s0).toFixed(1)} of ${P.slots(s0)}`)
+      for (let g = b.g0; g < b.g1; g++) if (p.genes[g].k === 'do' && R[g] > P.slots(p.snap[g][1]) + 0.01) { add('bank over full', k, `${R[g]} of ${P.slots(p.snap[g][1])}`); break }
       if (b.k === 'buy') {
         for (const o of b.own || []) { const z = shop.get(o); if (z) for (const r of [...(z.purchaseRequirements || []), ...(z.unlockRequirements || [])]) if (!meets(s0, r)) add('buys what it can not', k, `${o} needs ${JSON.stringify(r)}`); if (s0.own[bx.get(o)]) add('buys again', k, o)
           for (const [re, sid] of TOOL) if (re.test(o) && !/obst|agility/i.test(o) && !(goals.own || []).includes(bx.get(o)) && !later(k, y => y.k === 'do' && y.skill === sid)) add('tool without use', k, o) }
@@ -26,8 +27,8 @@ module.exports = T => {
       const gear = b.gear || [], late = b.late || [], late_ = new Set(late), names = [...gear.map(i => ['gear', i]), ...(b.tabs || []).map(i => ['tablet', i]), ...(b.pot ? [['potion', b.pot]] : []), ...(b.cons || []).map(i => ['consumable', i]), ...(b.passive ? [['passive', b.passive]] : []), ...(b.ward ? [['ward', b.ward]] : [])]
       for (const z of b.sets || []) for (const i of z.gear || []) names.push(['gear', i]); for (const z of b.outs || []) for (const i of z[1] || []) names.push(['gear', i])
       const seen = new Set(); for (const [w, i] of names) { if (seen.has(w + i)) continue; seen.add(w + i); const q = has(s0, i), q1 = has(s1, i); if (q < 0) { add('unknown thing', k, w + ' ' + i); continue }
-        if (q < 0.999 && !late_.has(i)) add('names what is not there', k, `${w} ${i} (${q.toFixed(2)}, later ${q1.toFixed(2)}) for ${what(b)}${b.easy ? ' easy' : ''}`)
-        const z = RAW.get(i); for (const r of z && z.equipRequirements || []) if (!late_.has(i) && !meets(s0, r)) add('can not wear', k, `${i} needs ${JSON.stringify(r)} has ${r.skillID ? lev(s0, r.skillID) : ''} for ${what(b)}`) }
+        if (q < 0.999 && !(q1 > q + 0.02) && !late_.has(i)) add('names what is not there', k, `${w} ${i} (${q.toFixed(2)}, later ${q1.toFixed(2)}) for ${what(b)}${b.easy ? ' easy' : ''}`)
+        const z = RAW.get(i); for (const r of z && z.equipRequirements || []) if (!late_.has(i) && !meets(s0, r) && !meets(s1, r)) add('can not wear', k, `${i} needs ${JSON.stringify(r)} has ${r.skillID ? lev(s0, r.skillID) : ''} for ${what(b)}`) }
       const one = (l, pas) => { const m = new Map(); for (const i of new Set(l)) { if (i === pas) continue; const v = slotOf(i); if (v.length === 1 && !/^Summon|^Enh|Consumable/.test(v[0])) { if (m.has(v[0])) add('two in one slot', k, `${v[0]}: ${m.get(v[0])} and ${i} for ${what(b)}`); m.set(v[0], i) } } const w = [...m.values()].find(i => (RAW.get(i).occupiesSlots || []).includes('Shield')); if (w && m.has('Shield')) add('two in one slot', k, `Shield: ${w} and ${m.get('Shield')}`) }
       one(gear, b.passive); if ((b.tabs || []).length > 2) add('two in one slot', k, 'more than two familiars'); if ((b.prayers || []).length > 2) add('too many prayers', k, b.prayers.join())
       for (const q of b.prayers || []) { const z = pray.get(q); if (z && z.level > lev(s0, 'melvorD:Prayer')) add('prayer not unlocked', k, `${q} level ${z.level} has ${lev(s0, 'melvorD:Prayer')}`) }
