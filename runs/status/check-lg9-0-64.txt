@@ -1,0 +1,79 @@
+0 2026-12-27T17:36:40 machine 10
+olds s16 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 60 of 84 at 31.46 h, takes 0.505 h | differs in stock,gear,tabs,easy: Tin_Ore until {"t":"item","item":"Tin_Ore","qty":1802} (30.3 min), then Tin_Ore until {"t":"item","item":"Tin_Ore","qty":1936} (5.9 min)
+olds s16 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 7 of 84 at 0.3 h, takes 0.003 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154,"level":10} 11.3 s, n 2.2
+olds s16 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 70 of 84 at 35.28 h, takes 0.002 h | Raw_Fanfish until {"t":"gp","qty":258} 7.6 s, n 1.4
+olds s16 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 50 of 84 at 30.85 h, takes 0.053 h | Normal_Logs: 118 sold at step 32, 3.2 min to collect 329
+olds s16 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 57 of 84 at 31.24 h, takes 0.201 h | Copper_Ore: 14 sold at step 2, 12.1 min to collect 471
+olds s16 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 60 of 84 at 31.46 h, takes 0.505 h | Tin_Ore: 4 sold at step 2, 30.3 min to collect 1802
+olds s16 | FIND trains more than needed | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 64 of 84 at 32.28 h, takes 0.192 h | Mining to 35, needed 30, 20 min in all
+olds s16 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>24>30 3.1 s 60.8 h, 6 plans, 47.3 h 84 steps (of the first 20: 2 under a minute, 7 twice) | 41 s
+olds s16 | FOUND in 84 steps: [["same twice",1],["tiny step",2],["sold, then collected",3],["trains more than needed",1]]
+olds s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 7, slowest first plan 3.1 s, anew 0 s, 43 s of CPU
+olds s16 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 45 of 176 at 40.58 h, takes 1.875 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.5 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+olds s16 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 94 of 176 at 64.22 h, takes 0.258 h | differs in stock: Willow until {"t":"xp","skill":"Woodcutting","xp":12653.266181952446,"level":29} (15.5 min), then Willow until {"t":"xp","skill":"Woodcutting","xp":22406,"level":35} (31.4 min)
+olds s16 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 109 of 176 at 77.23 h, takes 0.421 h | differs in stock,tabs: Raw_Cave_Fish until {"t":"xp","skill":"Fishing","xp":1262404.51,"level":75} (25.2 min), then Raw_Cave_Fish until {"t":"xp","skill":"Fishing","xp":1986068,"level":80} (296.6 min)
+olds s16 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 149 of 176 at 101.94 h, takes 0.004 h | differs in stock sells Message_In_A_Bottle 1,Barbarian_Gloves 2,Pirates_Lost_Ring 1,Mithril_Ore 15,Adamantite_Ore 130,Runite_Ore 9,Topaz 73,Sapphire 26,Ruby 26,Emerald 15,Raw_Magic_Fish 311,Diamond 18,Manta_Ray 2,Whale 2: Pig un
+olds s16 | FIND tiny step | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 37 of 176 at 34.89 h, takes 0 h | Adamantite_Ore&Coal_Ore until {"t":"gp","qty":700001} 0.7 s, n 1.0
+olds s16 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 3 of 176 at 0.01 h, takes 0.166 h | Stardust: 1 sold at step 2, 10.0 min to collect 10
+olds s16 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 31 of 176 at 17.55 h, takes 4.812 h | Iron_Ore: 3 sold at step 10, 288.7 min to collect 20983
+olds s16 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 51 of 176 at 43.46 h, takes 0.717 h | Mithril_Ore: 138 sold at step 41, 43.0 min to collect 2865
+olds s16 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 52 of 176 at 44.18 h, takes 3.189 h | Coal_Ore: 1 sold at step 38, 191.3 min to collect 11459
+olds s16 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 158 of 176 at 103.14 h, takes 13.638 h | Fishing to 90, needed 85, 2137 min in all
+olds s16 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 95 of 176 at 64.48 h, takes 0.523 h | Woodcutting to 47, needed 35, 80 min in all
+olds s16 | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 | first slots 0>9>30>36 4.1 s 158.8 h, 5 plans, 141.0 h 176 steps (of the first 20: 2 under a minute, 6 twice) | 43 s
+olds s16 | FOUND in 176 steps: [["same twice",4],["tiny step",1],["sold, then collected",6],["trains more than needed",2]]
+olds s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 6, slowest first plan 4.1 s, anew 0 s, 45 s of CPU
+oldp s16 | FIND trains more than needed | g4 new | 20 Diamond + 30 Ruby + 40 Emerald + 50 Sapphire hop 0 | step 4 of 18 at 0.28 h, takes 0.669 h | Mining to 51, needed 40, 53 min in all
+oldp s16 | g4 new | 20 Diamond + 30 Ruby + 40 Emerald + 50 Sapphire | first 7 s 6.3 h, 4 plans, 6.3 h 18 steps (of the first 20: 2 under a minute, 2 twice) | 40 s
+oldp s16 | FOUND in 18 steps: [["trains more than needed",1]]
+oldp s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 7 s, anew 0 s, 42 s of CPU
+olds s17 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 42 of 167 at 40.41 h, takes 1.875 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.5 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+olds s17 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 94 of 167 at 65.45 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.4 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min)
+olds s17 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 95 of 167 at 65.46 h, takes 0.023 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":793} (0.9 min)
+olds s17 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 97 of 167 at 65.49 h, takes 0.271 h | differs in stock: Oak until {"t":"xp","skill":"Woodcutting","xp":46667.1385,"level":42} (16.2 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (25.0 min)
+olds s17 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 167 at 17.46 h, takes 4.812 h | Iron_Ore: 3 sold at step 8, 288.7 min to collect 20983
+olds s17 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 48 of 167 at 43.29 h, takes 0.717 h | Mithril_Ore: 110 sold at step 38, 43.0 min to collect 2865
+olds s17 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 167 at 44.01 h, takes 3.189 h | Coal_Ore: 95 sold at step 8, 191.3 min to collect 11459
+olds s17 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 108 of 167 at 82.39 h, takes 0.577 h | Iron_Ore: 333 sold at step 41, 34.6 min to collect 1998
+olds s17 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 56 of 167 at 52.25 h, takes 0.213 h | Astrology to 42, needed 20, 24 min in all
+olds s17 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 149 of 167 at 102.2 h, takes 13.779 h | Fishing to 90, needed 85, 2116 min in all
+olds s17 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 98 of 167 at 65.76 h, takes 0.416 h | Woodcutting to 44, needed 35, 180 min in all
+olds s17 | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 | first slots 0>9>25>31 4.6 s 158.7 h, 4 plans, 141.6 h 167 steps (of the first 20: 2 under a minute, 5 twice) | 48 s
+olds s17 | FOUND in 167 steps: [["same twice",7],["sold, then collected",7],["trains more than needed",3]]
+olds s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 4.6 s, anew 0 s, 50 s of CPU
+oldp s17 | FIND trains more than needed | g4 new | 20 Diamond + 30 Ruby + 40 Emerald + 50 Sapphire hop 0 | step 8 of 17 at 1.7 h, takes 1.732 h | Mining to 51, needed 40, 157 min in all
+oldp s17 | g4 new | 20 Diamond + 30 Ruby + 40 Emerald + 50 Sapphire | first 8.4 s 6.3 h, 5 plans, 6.3 h 17 steps (of the first 20: 2 under a minute, 1 twice) | 42 s
+oldp s17 | FOUND in 17 steps: [["trains more than needed",1]]
+oldp s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 8.4 s, anew 0 s, 43 s of CPU
+oldx s18 | FIND tiny step | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 3 of 26 at 0.01 h, takes 0.003 h | MAN until {"t":"gp","qty":101} 11.1 s, n 2.5
+oldx s18 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 8 of 26 at 0.3 h, takes 0.212 h | Fishing to 42, needed 40, 17 min in all
+oldx s18 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 22 of 26 at 4.41 h, takes 0.277 h | Mining to 35, needed 30, 33 min in all
+oldx s18 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>18 6.5 s 11.5 h, 9 plans, 6.2 h 26 steps (of the first 20: 3 under a minute, 5 twice) | 40 s
+oldx s18 | FOUND in 26 steps: [["tiny step",1],["trains more than needed",2]]
+oldx s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 5, slowest first plan 6.5 s, anew 0 s, 42 s of CPU
+oldm s16 | FIND tiny step | g5 m_fresh-att40 | Attack 40 hop 0 | step 1 of 32 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+oldm s16 | g5 m_fresh-att40 | Attack 40 | first slots 0>8 2.9 s 4.4 h, 3 plans, 4.4 h 32 steps (of the first 20: 5 under a minute, 0 twice) | 26 s
+oldm s16 | FOUND in 32 steps: [["tiny step",1]]
+oldm s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 2.9 s, anew 0 s, 28 s of CPU
+oldt s16 | g11 kko | Herblore 70 | first slots 48>51 2.4 s 16.2 h, 4 plans, 15.9 h 32 steps (of the first 20: 6 under a minute, 0 twice) | 26 s
+oldt s16 | FOUND in 32 steps: []
+oldt s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 28 s of CPU
+oldm s17 | FIND earns too much | g13 m_mid-thief80 | Thieving 80 hop 0 | step 26 of 26 at 18.37 h, takes 16.065 h | steps for GP 199 min bring 981567, 8750092 left at the end
+oldm s17 | g13 m_mid-thief80 | Thieving 80 | first slots 30>45 4.9 s 35.6 h, 5 plans, 34.4 h 26 steps (of the first 20: 0 under a minute, 1 twice) | 26 s
+oldm s17 | FOUND in 26 steps: [["earns too much",1]]
+oldm s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.9 s, anew 0 s, 28 s of CPU
+oldt s17 | FIND tiny step | g20 kko | Fletching 80 hop 0 | step 24 of 30 at 8.27 h, takes 0.001 h | Teak until {"t":"xp","skill":"Woodcutting","xp":61512.001,"level":45} 3.0 s, n 1.0
+oldt s17 | FIND trains more than needed | g20 kko | Fletching 80 hop 0 | step 24 of 30 at 8.27 h, takes 0.001 h | Woodcutting to 64, needed 45, 74 min in all
+oldt s17 | g20 kko | Fletching 80 | first 3.3 s 45.3 h, 5 plans, 43.5 h 30 steps (of the first 20: 2 under a minute, 3 twice) | 27 s
+oldt s17 | FOUND in 30 steps: [["tiny step",1],["trains more than needed",1]]
+oldt s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 3, slowest first plan 3.3 s, anew 0 s, 29 s of CPU
+oldt s18 | FIND same twice | g3 kko | all 50 hop 0 | step 90 of 251 at 19.09 h, takes 0.109 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Bronze_Bar","qty":403} (6.5 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":466} (7.8 min)
+oldt s18 | FIND same twice | g3 kko | all 50 hop 0 | step 169 of 251 at 31.68 h, takes 0.008 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":212} (0.5 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":1645} (28.4 min)
+oldt s18 | FIND same twice | g3 kko | all 50 hop 0 | step 180 of 251 at 37.57 h, takes 0.222 h | differs in stock: Coal_Ore&Silver_Ore until {"t":"marks","mark":"Mole","qty":1} (13.3 min), then Coal_Ore&Silver_Ore until {"t":"item","item":"Coal_Ore","qty":482} (0.1 min)
+oldt s18 | FIND same twice | g3 kko | all 50 hop 0 | step 197 of 251 at 42.82 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37511.79599142498,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37808.855462143205,"level":40} (3.4 min)
+oldt s18 | FIND tiny step | g3 kko | all 50 hop 0 | step 114 of 251 at 22.2 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+oldt s18 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 99 of 251 at 19.43 h, takes 0.356 h | Potatoes: 7 sold at step 73, 21.4 min to collect 428
+oldt s18 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 240 of 251 at 60.46 h, takes 0.042 h | Potatoes: 5 sold at step 216, 2.5 min to collect 459
+oldt s18 | g3 kko | all 50 | first slots 48>49 5.1 s 64.2 h, 3 plans, 63.2 h 251 steps (of the first 20: 0 under a minute, 1 twice) | 30 s
+oldt s18 | FOUND in 251 steps: [["same twice",5],["tiny step",1],["sold, then collected",2]]
+oldt s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.1 s, anew 0 s, 32 s of CPU
