@@ -1,0 +1,21 @@
+0 2026-12-27T19:47:02 machine 30
+new s9 | STAGES 9.9 s first 309.97 | 11.8 s better 300.42 | 14.8 s better 300.88 | 26.8 s better 291.63 | 39 s better 288.04 | 50 s better 269.20 | 69 s better 259.98 | 78.2 s better 256.99 | 82.1 s done 256.97
+new s9 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 114 of 243 at 30.38 h, takes 1.167 h | differs in gear,food,ch,meal: dungeon:StrongholdOfTheUndead/Standard:Stab until {"t":"item","item":"Undead_Enhancement_2","qty":1} (70.0 min), then dungeon:StrongholdOfTheUndead/Standard:Stab until {"t":"item","item":"Undead_Enhancement_3","qty":1} (67.1 min)
+new s9 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 129 of 243 at 66.24 h, takes 1.061 h | differs in prayers,sets,ch,leave: tasks:Normal:Slash until {"t":"xp","skill":"Slayer","xp":683883.75,"level":69} (63.6 min), then tasks:Normal:Slash until {"t":"xp","skill":"Slayer","xp":737627,"level":70} (160.0 min)
+new s9 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 150 of 243 at 108.69 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.4 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min)
+new s9 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 151 of 243 at 108.69 h, takes 0.023 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":759} (0.8 min)
+new s9 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 54 of 243 at 9.03 h, takes 0.004 h | Silver_Ore 1426, left over 437, 8 min
+new s9 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 113 of 243 at 29.63 h, takes 0.748 h | cleared:Undead_Graveyard 25, left over 25, 45 min
+new s9 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 213 of 243 at 154.94 h, takes 9.794 h | Magic_Bones 2147, left over 539, 176 min
+new s9 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 243 of 243 at 224 h, takes 32.974 h | steps for GP 446 min bring 1877, 1228000 left at the end
+new s9 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 182 of 243 at 128.25 h, takes 0.089 h | Lobster: 100 sold at step 111, 5.3 min to collect 635
+new s9 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 213 of 243 at 154.94 h, takes 9.794 h | Magic_Bones: 200 sold at step 111, 587.7 min to collect 7714
+new s9 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 226 of 243 at 170.77 h, takes 0.913 h | Astrology to 65, needed 60, 213 min in all
+new s9 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 24 of 243 at 5.3 h, takes 0.229 h | Mining to 45, needed 30, 22 min in all
+new s9 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 154 of 243 at 109 h, takes 0.412 h | Woodcutting to 43, needed 35, 154 min in all
+new s9 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 201 of 243 at 136.63 h, takes 11.253 h | Fishing to 93, needed 85, 967 min in all
+new s9 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>51 9.9 s 310.0 h, 9 plans, 257.0 h 243 steps (of the first 20: 5 under a minute, 1 twice) | 82 s
+new s9 | FOUND in 243 steps: [["same twice",6],["collects too much",3],["earns too much",1],["sold, then collected",2],["trains more than needed",4]]
+new s9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 9.9 s, anew 0 s, 84 s of CPU
+new s9 | AGAIN g0 75 s T 257.14 h 265 genes, slots 51
+
