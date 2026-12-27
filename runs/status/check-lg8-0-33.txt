@@ -1,0 +1,53 @@
+0 2026-12-27T17:08:09 machine 30
+roam981 | g0 new | Ranged 90 + pool Woodcutting 4275000 + pool Thieving 2875000 | first slots 0>12>38>57 7.3 s 215.8 h, 4 plans, 211.2 h 178 steps (of the first 20: 1 under a minute, 2 twice) | 11*! slots 57>64: 209.3 -> 208.1 (2.4 s) | 80*: 107.1 -> 99.7 (2.5 s) | 88 s
+roam981 | g1 new pools | 1 Trout + 214 Fire_Adept_Wizard_Robes + 100000000 GP | first slots 0>11>18 6.8 s 132.6 h, 4 plans, 127.8 h 75 steps (of the first 20: 3 under a minute, 1 twice) | 2 slots 18>39: 127.6 -> 127.6 (0.6 s) | in 16*: 117.9 -> 118.1 (1 s) | 83 s
+roam981 | g2 mast_Redwood_Shortbow_U50 step 68 of 70 pools | mastery MAN 30 + own astro:Ko:s1:1 + 26 Fire_Adept_Wizard_Boots | first slots 0>32 3.4 s 19.5 h, 4 plans, 19.1 h 28 steps (of the first 20: 2 under a minute, 1 twice) | in 2: 19.0 -> 18.8 (0.5 s) | in 10*!: 6.5 -> 6.4 (0.2 s) | 81 s
+roam981 | g3 kko pools | Crafting 99 | first slots 48>51>63 2.3 s 79.8 h, 3 plans, 79.6 h 131 steps (of the first 20: 1 under a minute, 11 twice) | in 12*!: 71.7 -> 71.0 (3.1 s) | 94*! slots 63>51: 62.0 -> 62.0 (0.5 s) | 87 s
+roam981 | games 4 plans anew 8 bad 0 longer 0 mean change -1.02 %, small steps 7, played after a repair 0, twice 15, slowest first plan 7.3 s, anew 3.1 s, 341 s of CPU
+news s15 | FIND earns too much | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 52 of 52 at 46.31 h, takes 3.136 h | steps for GP 25 min bring 331, 23871 left at the end
+news s15 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first slots 68>69 1.9 s 61.1 h, 9 plans, 49.4 h 52 steps (of the first 20: 5 under a minute, 0 twice) | 42 s
+news s15 | FOUND in 52 steps: [["earns too much",1]]
+news s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 1.9 s, anew 0 s, 43 s of CPU
+newp s15 | FIND tiny step | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 10 of 43 at 0.49 h, takes 0.004 h | Iron_Sword until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 13.0 s, n 6.5
+newp s15 | FIND trains more than needed | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 23 of 43 at 1.68 h, takes 0.349 h | Cooking to 51, needed 17, 23 min in all
+newp s15 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first 7.1 s 24.6 h, 6 plans, 14.8 h 43 steps (of the first 20: 6 under a minute, 0 twice) | 41 s
+newp s15 | FOUND in 43 steps: [["tiny step",1],["trains more than needed",1]]
+newp s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 7.1 s, anew 0 s, 42 s of CPU
+newt s13 | FIND two in one slot | g9 kko | all 99 hop 0 | step 281 of 884 at 198.75 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+newt s13 | FIND bank over full | g9 kko | all 99 hop 0 | step 663 of 884 at 958.36 h, takes 1.756 h | 159 of 158
+newt s13 | FIND two in one slot | g9 kko | all 99 hop 0 | step 851 of 884 at 1412.46 h, takes 0.866 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s13 | FIND two in one slot | g9 kko | all 99 hop 0 | step 851 of 884 at 1412.46 h, takes 0.866 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s13 | FIND two in one slot | g9 kko | all 99 hop 0 | step 851 of 884 at 1412.46 h, takes 0.866 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s13 | FIND same twice | g9 kko | all 99 hop 0 | step 167 of 884 at 67.92 h, takes 0.088 h | differs in gear: Raw_Fanfish until {"t":"time"} (5.3 min), then Raw_Fanfish until {"t":"gp","qty":300083} (42.9 min)
+newt s13 | FIND same twice | g9 kko | all 99 hop 0 | step 191 of 884 at 102.33 h, takes 1.634 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (98.0 min), then Raw_Whale until {"t":"time"} (27.4 min)
+newt s13 | FIND same twice | g9 kko | all 99 hop 0 | step 208 of 884 at 126.46 h, takes 2.12 h | differs in easy,gear,prayers,ch: combat:Cow:Slash until {"t":"time"} (127.2 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (544.9 min)
+newt s13 | FIND same twice | g9 kko | all 99 hop 0 | step 259 of 884 at 174.21 h, takes 1.188 h | differs in food,meal: dungeon:Frozen_Cove:Slash until {"t":"xp","skill":"Strength","xp":340043.852,"level":62} (71.3 min), then dungeon:Frozen_Cove:Slash until {"t":"item","item":"Frozen_Chest","qty":11} (3.0 min)
+newt s13 | FIND tiny step | g9 kko | all 99 hop 0 | step 170 of 884 at 68.72 h, takes 0.001 h | GOLBIN until {"t":"gp","qty":242} 2.5 s, n 1.0
+newt s13 | FIND tiny step | g9 kko | all 99 hop 0 | step 547 of 884 at 807.47 h, takes 0 h | Basic_Soup until {"t":"time"} 0.7 s, n 1.0
+newt s13 | FIND tiny step | g9 kko | all 99 hop 0 | step 562 of 884 at 827.25 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+newt s13 | FIND tiny step | g9 kko | all 99 hop 0 | step 766 of 884 at 1203.29 h, takes 0.001 h | SQUIRE until {"t":"gp","qty":28487} 2.8 s, n 1.5
+newt s13 | FIND collects too much | g9 kko | all 99 hop 0 | step 282 of 884 at 207.92 h, takes 0.91 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+newt s13 | FIND collects too much | g9 kko | all 99 hop 0 | step 623 of 884 at 897.02 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+newt s13 | FIND collects too much | g9 kko | all 99 hop 0 | step 625 of 884 at 897.08 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+newt s13 | FIND earns too much | g9 kko | all 99 hop 0 | step 884 of 884 at 1465.27 h, takes 7.072 h | steps for GP 6363 min bring 59856507, 79051057 left at the end
+newt s13 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 286 of 884 at 216.21 h, takes 1.081 h | Raw_Magic_Fish: 1662 sold at step 177, 64.8 min to collect 1758
+newt s13 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 334 of 884 at 366.5 h, takes 0.06 h | Iron_Arrows: 65 sold at step 169, 3.6 min to collect 2000
+newt s13 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 411 of 884 at 536.96 h, takes 0.083 h | Steel_Arrows: 59 sold at step 169, 5.0 min to collect 2500
+newt s13 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 500 of 884 at 748.99 h, takes 2.743 h | Diamond: 9 sold at step 189, 164.6 min to collect 875
+newt s13 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 132 of 884 at 53.2 h, takes 0 h | shop:Steel_Axe, 11.9 min of work before it
+newt s13 | g9 kko | all 99 | first slots 48>51>58>12>24>35>46>69>81>98>138 20.3 s 1495.1 h, 5 plans, 1472.3 h 884 steps (of the first 20: 0 under a minute, 1 twice) | 75 s
+newt s13 | FOUND in 884 steps: [["two in one slot",6],["bank over full",1],["same twice",28],["tiny step",4],["collects too much",3],["earns too much",1],["sold, then collected",18],["tool later than it could be",1]]
+newt s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 20.3 s, anew 0 s, 76 s of CPU
+newm s14 | g11 m_mid-slay70 | Slayer 70 | first slots 30>58 4.2 s 41.5 h, 7 plans, 40.5 h 45 steps (of the first 20: 7 under a minute, 0 twice) | 26 s
+newm s14 | FOUND in 45 steps: []
+newm s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 0 s, 27 s of CPU
+newt s14 | g18 kko | Astrology 70 | first slots 48>49 1 s 13.4 h, 3 plans, 13.4 h 8 steps | 25 s
+newt s14 | FOUND in 8 steps: []
+newt s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1 s, anew 0 s, 26 s of CPU
+newt s15 | g1 kko | Woodcutting 80 | first 2.6 s 38.6 h, 6 plans, 37.0 h 38 steps (of the first 20: 0 under a minute, 6 twice) | 27 s
+newt s15 | FOUND in 38 steps: []
+newt s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 2.6 s, anew 0 s, 28 s of CPU
+
+
+
+
