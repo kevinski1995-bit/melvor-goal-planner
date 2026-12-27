@@ -1,0 +1,18 @@
+0 2026-12-27T19:01:53 machine 3
+newt s51 | FIND same twice | g3 kko | all 50 hop 0 | step 58 of 255 at 10.56 h, takes 0.158 h | differs in stock: Herring until {"t":"item","item":"Herring","qty":144} (9.5 min), then Herring until {"t":"item","item":"Herring","qty":958} (42.7 min)
+newt s51 | FIND same twice | g3 kko | all 50 hop 0 | step 201 of 255 at 40.85 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37509.007811737494,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37803.1960035453,"level":40} (3.4 min)
+newt s51 | FIND tiny step | g3 kko | all 50 hop 0 | step 120 of 255 at 22.6 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+newt s51 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 92 of 255 at 18.88 h, takes 0.106 h | Copper_Ore: 25 sold at step 32, 6.3 min to collect 196
+newt s51 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 97 of 255 at 19.53 h, takes 0.037 h | Tin_Ore: 137 sold at step 32, 2.2 min to collect 196
+newt s51 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 99 of 255 at 19.68 h, takes 0.033 h | Iron_Ore: 56 sold at step 32, 2.0 min to collect 233
+newt s51 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 107 of 255 at 19.94 h, takes 0.356 h | Potatoes: 2 sold at step 80, 21.4 min to collect 428
+newt s51 | FIND gloves in stock | g3 kko | all 50 hop 0 | step 64 of 255 at 13.24 h, takes 0 h | 1000 charges of Thieving_Gloves after 75 min of MARAUDER for money, the next step uses 400
+newt s51 | g3 kko | all 50 | first 4.9 s 63.9 h, 5 plans, 61.9 h 255 steps (of the first 20: 2 under a minute, 4 twice) | 50 s
+newt s51 | FOUND in 255 steps: [["same twice",2],["tiny step",1],["sold, then collected",6],["gloves in stock",1]]
+newt s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 4.9 s, anew 0 s, 51 s of CPU
+newt s51 | FIND same twice | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 35 of 53 at 5.03 h, takes 0.49 h | differs in food,ch,meal: combat:Valkyrie:Stab until {"t":"item","item":"Rune_Battleaxe","qty":1} (29.4 min), then combat:Valkyrie:Stab until {"t":"item","item":"Rune_Battleaxe","qty":1} (34.2 min)
+newt s51 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 9 of 53 at 0.27 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 4.8 s, n 2.4
+newt s51 | FIND part of a piece | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 35 of 53 at 5.03 h, takes 0.49 h | 0.46 Rune_Battleaxe
+newt s51 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>51 2.2 s 29.1 h, 8 plans, 24.1 h 53 steps (of the first 20: 2 under a minute, 0 twice) | 43 s
+newt s51 | FOUND in 53 steps: [["same twice",1],["tiny step",1],["part of a piece",1]]
+newt s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 45 s of CPU

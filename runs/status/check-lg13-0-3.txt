@@ -1,0 +1,29 @@
+0 2026-12-27T19:03:03 machine 3
+newb s51 | FIND bank over full | g1 kko | all 80 hop 0 | step 296 of 586 at 171.32 h, takes 0.742 h | 101 of 100
+newb s51 | FIND same twice | g1 kko | all 80 hop 0 | step 281 of 586 at 156.78 h, takes 0.093 h | differs in stock,tabs: Raw_Swordfish until {"t":"item","item":"Raw_Swordfish","qty":58} (5.6 min), then Raw_Swordfish until {"t":"item","item":"Raw_Swordfish","qty":343} (25.9 min)
+newb s51 | FIND same twice | g1 kko | all 80 hop 0 | step 288 of 586 at 157.89 h, takes 0.006 h | differs in stock: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":121} (0.4 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":387} (0.8 min)
+newb s51 | FIND same twice | g1 kko | all 80 hop 0 | step 374 of 586 at 222.49 h, takes 0.218 h | differs in stock: Raw_Shark until {"t":"xp","skill":"Summoning","xp":55428.77468563801,"level":43} (13.1 min), then Raw_Shark until {"t":"xp","skill":"Summoning","xp":61512.001,"level":45} (4.8 min)
+newb s51 | FIND same twice | g1 kko | all 80 hop 0 | step 379 of 586 at 223.37 h, takes 2.024 h | differs in easy,prayers,tabs,ch,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (121.5 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty"
+newb s51 | FIND tiny step | g1 kko | all 80 hop 0 | step 440 of 586 at 287.32 h, takes 0.003 h | Seahorse until {"t":"xp","skill":"Cooking","xp":1210421,"level":75} 11.5 s, n 2.9
+newb s51 | FIND tiny step | g1 kko | all 80 hop 0 | step 559 of 586 at 410.05 h, takes 0.003 h | combat:StoneSnake:Rapid until {"t":"xp","skill":"Prayer","xp":2650788.0353790256,"level":82} 10.7 s, n 0.9
+newb s51 | FIND collects too much | g1 kko | all 80 hop 0 | step 56 of 586 at 26.52 h, takes 7.451 h | Message_In_A_Bottle 1, left over 1, 447 min
+newb s51 | FIND collects too much | g1 kko | all 80 hop 0 | step 247 of 586 at 122.62 h, takes 0.142 h | Burnt_Cave_Fish 0, left over 1, 9 min
+newb s51 | FIND collects too much | g1 kko | all 80 hop 0 | step 368 of 586 at 218.62 h, takes 0.72 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s51 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 357 of 586 at 211.71 h, takes 0.323 h | Raw_Shark: 35 sold at step 44, 19.4 min to collect 207
+newb s51 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 412 of 586 at 261.79 h, takes 1.733 h | Coal_Ore: 1 sold at step 82, 104.0 min to collect 26224
+newb s51 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 445 of 586 at 313.84 h, takes 0.09 h | Silver_Ore: 230 sold at step 82, 5.4 min to collect 1324
+newb s51 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 458 of 586 at 316.19 h, takes 0.025 h | Gold_Ore: 907 sold at step 84, 1.5 min to collect 1092
+newb s51 | g1 kko | all 80 | first slots 48>12>26>80 8.1 s 453.7 h, 9 plans, 439.0 h 586 steps (of the first 20: 2 under a minute, 0 twice) | 107 s
+newb s51 | FOUND in 586 steps: [["bank over full",1],["same twice",8],["tiny step",2],["collects too much",3],["sold, then collected",4]]
+newb s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 8.1 s, anew 0 s, 109 s of CPU
+newt s52 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 40 of 96 at 6.42 h, takes 0.102 h | differs in stock: Iron_Bar until {"t":"item","item":"Iron_Bar","qty":201} (6.1 min), then Iron_Bar until {"t":"item","item":"Iron_Bar","qty":875} (19.7 min)
+newt s52 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 49 of 96 at 8.99 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7735} (6.0 min)
+newt s52 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 50 of 96 at 9.02 h, takes 0.1 h | differs in inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7735} (6.0 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":9755} (1.5 min)
+newt s52 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 57 of 96 at 9.47 h, takes 0.005 h | differs in stock: Iron_Arrows until {"t":"item","item":"Iron_Arrows","qty":142} (0.3 min), then Iron_Arrows until {"t":"item","item":"Iron_Arrows","qty":2770} (5.8 min)
+newt s52 | FIND earns too much | g23 kko | Ranged 70 hop 0 | step 96 of 96 at 27.12 h, takes 0.441 h | steps for GP 18 min bring 81, 36546 left at the end
+newt s52 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 16 of 96 at 1.44 h, takes 0.434 h | Smithing to 41, needed 15, 26 min in all
+newt s52 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 47 of 96 at 8.71 h, takes 0.163 h | Woodcutting to 27, needed 25, 22 min in all
+newt s52 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 71 of 96 at 12.07 h, takes 0.172 h | Cooking to 47, needed 17, 35 min in all
+newt s52 | g23 kko | Ranged 70 | first 4.6 s 28.6 h, 7 plans, 27.6 h 96 steps (of the first 20: 4 under a minute, 2 twice) | 43 s
+newt s52 | FOUND in 96 steps: [["same twice",5],["earns too much",1],["trains more than needed",3]]
+newt s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 2, slowest first plan 4.6 s, anew 0 s, 45 s of CPU
