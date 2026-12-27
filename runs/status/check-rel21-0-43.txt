@@ -1,0 +1,7 @@
+0 2026-12-27T11:24:43 machine 7
+newmod | FIND bank over full | g5 m_fresh-att40 | Attack 40 hop 0 | step 25 of 25 at 4.04 h, takes 0.25 h | 31.7 of 29
+newmod | FIND same twice | g5 m_fresh-att40 | Attack 40 hop 0 | step 19 of 25 at 1.63 h, takes 0.114 h | differs in plain: Beef until {"t":"item","item":"Beef","qty":128} (6.9 min), then Beef until {"t":"xp","skill":"Cooking","xp":3582.266714940366,"level":18} (8.2 min)
+newmod | FIND same twice | g5 m_fresh-att40 | Attack 40 hop 0 | step 24 of 25 at 2.07 h, takes 1.977 h | differs in food,ch,meal: combat:Tentacle:Stab until {"t":"xp","skill":"Attack","xp":33640.11940918366,"level":38} (118.6 min), then combat:Tentacle:Stab until {"t":"xp","skill":"Attack","xp":37224,"level":40} (15.0 min)
+newmod | g5 m_fresh-att40 | Attack 40 | first slots 0>9 3.5 s 4.3 h, 3 plans, 4.3 h 25 steps (of the first 20: 4 under a minute, 1 twice) | 26 s
+newmod | FOUND in 25 steps: [["bank over full",1],["same twice",2]]
+newmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 3.5 s, anew 0 s, 27 s of CPU

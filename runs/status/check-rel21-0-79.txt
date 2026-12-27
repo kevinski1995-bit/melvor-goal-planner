@@ -1,0 +1,8 @@
+0 2026-12-27T11:25:35 machine 7
+newsum8 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 49 of 95 at 21.51 h, takes 0.073 h | differs in stock: Maple&Mahogany until {"t":"xp","skill":"Woodcutting","xp":243044.66111760685,"level":58} (4.4 min), then Maple&Mahogany until {"t":"xp","skill":"Woodcutting","xp":273742,"level":60} (34.5 min)
+newsum8 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 64 of 95 at 24.61 h, takes 0.013 h | differs in inp,each: Mole until {"t":"xp","skill":"Summoning","xp":453.911276,"level":5} (0.8 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":250} (0.0 min)
+newsum8 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 71 of 95 at 25.17 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+newsum8 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 86 of 95 at 33.56 h, takes 1.74 h | Raw_Fanfish: 25 sold at step 68, 104.4 min to collect 1432
+newsum8 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>14>20>30 2.5 s 60.6 h, 7 plans, 45.8 h 95 steps (of the first 20: 1 under a minute, 6 twice) | 41 s
+newsum8 | FOUND in 95 steps: [["same twice",2],["tiny step",1],["sold, then collected",1]]
+newsum8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 2.5 s, anew 0 s, 43 s of CPU
