@@ -1,0 +1,10 @@
+0 2026-12-27T14:29:30 machine 10
+sum11 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 34 of 60 at 29.17 h, takes 0.183 h | differs in inp,each: Octopus until {"t":"xp","skill":"Summoning","xp":3864.2802258373795,"level":18} (11.0 min), then Octopus until {"t":"xp","skill":"Summoning","xp":5168.23108031643,"level":21} (9.9 min)
+sum11 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 35 of 60 at 29.36 h, takes 0.165 h | differs in inp,each: Octopus until {"t":"xp","skill":"Summoning","xp":5168.23108031643,"level":21} (9.9 min), then Octopus until {"t":"xp","skill":"Summoning","xp":6040.814305406152,"level":22} (6.6 min)
+sum11 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 60 of 60 at 67.88 h, takes 10.756 h | steps for GP 335 min bring 3489083, 4648023 left at the end
+sum11 | FIND sold, then collected | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 33 of 60 at 29.09 h, takes 0.085 h | Raw_Manta_Ray: 51 sold at step 22, 5.1 min to collect 265
+sum11 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 22 of 60 at 21.04 h, takes 0 h | 7500 charges of Thieving_Gloves after 81 min of FISHERMAN for money, the next step uses 7339
+sum11 | FIND hours for one piece | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 4 of 60 at 0 h, takes 8.74 h | Boots_Of_Stealth 8.7 of 78.6 h by MAN
+sum11 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>79 3.4 s 97.5 h, 7 plans, 78.6 h 60 steps (of the first 20: 1 under a minute, 2 twice) | 42 s
+sum11 | FOUND in 60 steps: [["same twice",2],["earns too much",1],["sold, then collected",1],["gloves in stock",1],["hours for one piece",1]]
+sum11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 3.4 s, anew 0 s, 43 s of CPU
