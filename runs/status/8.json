@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T14:34",
+ "time": "2026-12-27T14:39",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.3,
- "free": 7,
+ "load": 4.8,
+ "free": 7.3,
  "plans": [
-  "14:30:41 mast_Water_Acolyte_Wizard_Robes99 44.008 -> 44.008 h 28 blocks 1035",
-  "14:32:37 item_Ancient_Platelegs_T_G 147.523 -> 145.000 h 168 blocks 266 | stretch 1.29/40 forgo 0.85/4 relay 0.38/6 hoist 0.00/5 tidy 0.00/13 invest 0.00/15 omit 0.00/14 sooner 0.00/15 trim 0.00/0 unload 0.00/11 coins 0.",
-  "14:32:58 item_Dragon_Enhancement_Superior 685.556 -> 676.560 h 290 blocks 55  685.4 | hoist 4.69/15 tidy 1.09/14 looks 0.93/6 unload 0.84/14 stretch 0.79/17 trim 0.33/2 forgo 0.11/15 sooner 0.11/15 kitchen 0.00/0 later 0"
+  "14:35:11 mast_Water_Adept_Wizard_Boots99 89.383 -> 89.278 h 32 blocks 2295 | tidy 0.07/4 sooner 0.04/16 coins 0.00/0 trim 0.00/0 guards 0.00/0 relay 0.00/1 strive 0.00/15 omit 0.00/2 anneal 0.00/45 unload 0.00/0 forgo 0.",
+  "14:35:48 item_Guardian_Amulet 336.068 -> 335.888 h 175 blocks 1090 | stretch 0.18/20 tidy 0.00/12 omit 0.00/13 coins 0.00/0 invest 0.00/19 sooner 0.00/15 guards 0.00/0 relay 0.00/6 unload 0.00/11 forgo 0.00/14 looks 0.00",
+  "14:37:31 item_Burning_Madness_Gloves 1268.720 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)"
  ]
 }
