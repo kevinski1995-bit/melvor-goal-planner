@@ -1,0 +1,15 @@
+0 2026-12-27T10:37:10 machine 10
+BAD crash g64 new | Cooking 65 + Astrology 65 | Error: ENOENT: no such file or directory, open '/home/user/game/melvorDemo.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at module.exports (/tmp/m17/checks.js:6:85)
+    at main (/tmp/m17/logic.js:90:81)
+PLAN den1s5 64
+gzip: ev/LPV/den1s5_g64_0.json: No such file or directory
+BAD crash g64 new | Cooking 65 + Astrology 65 | Error: ENOENT: no such file or directory, open '/home/user/game/melvorDemo.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at module.exports (/tmp/m17/checks.js:6:85)
+    at main (/tmp/m17/logic.js:90:81)
+PLAN den1s6 64
+gzip: ev/LPV/den1s6_g64_0.json: No such file or directory
