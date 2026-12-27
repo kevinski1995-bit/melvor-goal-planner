@@ -1,0 +1,24 @@
+0 2026-12-27T18:42:07 machine 2
+oldx s21 | FIND tool without use | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 33 of 51 at 13.54 h, takes 0 h | shop:Iron_Pickaxe
+oldx s21 | FIND tool without use | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 33 of 51 at 13.54 h, takes 0 h | shop:Steel_Pickaxe
+oldx s21 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 8 of 51 at 1 h, takes 0.669 h | differs in gear,food: BANDIT_THUG until {"t":"item","item":"Thievers_Cape","qty":1} (40.2 min), then BANDIT_THUG until {"t":"item","item":"Thievers_Cape","qty":1} (3.7 min)
+oldx s21 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 32 of 51 at 13.33 h, takes 0.208 h | Thieving to 68, needed 66, 457 min in all
+oldx s21 | FIND gloves in stock | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 38 of 51 at 19.75 h, takes 0 h | 5500 charges of Thieving_Gloves after 153 min of ASSISTANT_COOK for money, the next step uses 923
+oldx s21 | FIND made for nobody | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 40 of 51 at 20.88 h, takes 0.063 h | Silver_Ruby_Necklace 1.00, 3.8 min
+oldx s21 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first 7.9 s 31.6 h, 9 plans, 25.5 h 51 steps (of the first 20: 1 under a minute, 9 twice) | 41 s
+oldx s21 | FOUND in 51 steps: [["tool without use",2],["same twice",1],["trains more than needed",1],["gloves in stock",1],["made for nobody",1]]
+oldx s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 9, slowest first plan 7.9 s, anew 0 s, 42 s of CPU
+oldp s21 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 38 of 113 at 6.09 h, takes 4.075 h | differs in food,ch,meal: combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":74} (244.5 min), then combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":80} (19.4 min)
+oldp s21 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 52 of 113 at 12.58 h, takes 0.557 h | differs in stock: combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":64852.18432626008,"level":45} (33.4 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":1264} (7.4 min)
+oldp s21 | FIND collects too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 78 of 113 at 20.7 h, takes 0.867 h | cleared:Undead_Graveyard 25, left over 25, 52 min
+oldp s21 | FIND earns too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 113 of 113 at 67.74 h, takes 6.497 h | steps for GP 53 min bring 1822, 37218 left at the end
+oldp s21 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 87 of 113 at 27.36 h, takes 0.356 h | Cooking to 59, needed 17, 207 min in all
+oldp s21 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 46 of 113 at 11.65 h, takes 0.686 h | Astrology to 42, needed 40, 61 min in all
+oldp s21 | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed | first slots 68>69 10.3 s 74.7 h, 3 plans, 74.2 h 113 steps (of the first 20: 4 under a minute, 0 twice) | 42 s
+oldp s21 | FOUND in 113 steps: [["same twice",2],["collects too much",1],["earns too much",1],["trains more than needed",2]]
+oldp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 10.3 s, anew 0 s, 43 s of CPU
+oldt s21 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 4 of 19 at 0 h, takes 0.506 h | Mining to 41, needed 20, 30 min in all
+oldt s21 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 10 of 19 at 3.49 h, takes 0.014 h | Runecrafting to 59, needed 40, 130 min in all
+oldt s21 | g17 kko | Magic 70 | first slots 48>51 2 s 37.0 h, 4 plans, 37.0 h 19 steps (of the first 20: 1 under a minute, 1 twice) | 25 s
+oldt s21 | FOUND in 19 steps: [["trains more than needed",2]]
+oldt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 2 s, anew 0 s, 26 s of CPU

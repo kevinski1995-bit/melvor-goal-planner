@@ -1,0 +1,23 @@
+0 2026-12-27T18:42:09 machine 2
+oldb s41 | FIND same twice | g1 kko | all 80 hop 0 | step 95 of 488 at 48.88 h, takes 0.135 h | differs in prayers: combat:Wizard:Accurate until {"t":"xp","skill":"Ranged","xp":2404.7731,"level":14} (8.1 min), then combat:Wizard:Accurate until {"t":"item","item":"Green_Wizard_Robes","qty":1} (0.8 min)
+oldb s41 | FIND same twice | g1 kko | all 80 hop 0 | step 181 of 488 at 175.61 h, takes 0.021 h | differs in prayers,food,ch,meal: combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":650.001,"level":7} (1.2 min), then combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":1584.001,"level":12} (17.7 min)
+oldb s41 | FIND same twice | g1 kko | all 80 hop 0 | step 296 of 488 at 249.65 h, takes 1.274 h | differs in gear: Iron_Bar until {"t":"item","item":"Iron_Bar","qty":42628} (76.4 min), then Iron_Bar until {"t":"item","item":"Iron_Bar","qty":42877} (5.8 min)
+oldb s41 | FIND same twice | g1 kko | all 80 hop 0 | step 336 of 488 at 286.15 h, takes 0.418 h | differs in food,meal: dungeon:StrongholdOfTheUndead/Standard:Rapid until {"t":"item","item":"Undead_Enhancement_2","qty":1} (25.1 min), then dungeon:StrongholdOfTheUndead/Standard:Rapid until {"t":"item","item":"Undead_Enhancement_3","qty":1} (50.2 min)
+oldb s41 | FIND tiny step | g1 kko | all 80 hop 0 | step 396 of 488 at 365.31 h, takes 0.004 h | Mithril_Ore&Adamantite_Ore until {"t":"xp","skill":"Mining","xp":1986118.71,"level":80} 14.3 s, n 7.9
+oldb s41 | FIND tiny step | g1 kko | all 80 hop 0 | step 435 of 488 at 455.93 h, takes 0 h | Fletching_Potion until {"t":"xp","skill":"Herblore","xp":101333.002,"level":50} 1.2 s, n 1.0
+oldb s41 | FIND collects too much | g1 kko | all 80 hop 0 | step 214 of 488 at 180.75 h, takes 0.103 h | Burnt_Cave_Fish 0, left over 1, 6 min
+oldb s41 | FIND collects too much | g1 kko | all 80 hop 0 | step 333 of 488 at 285.06 h, takes 0.663 h | cleared:Undead_Graveyard 25, left over 25, 40 min
+oldb s41 | FIND earns too much | g1 kko | all 80 hop 0 | step 488 of 488 at 523.88 h, takes 1.715 h | steps for GP 837 min bring 3164086, 1453295 left at the end
+oldb s41 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 87 of 488 at 39.52 h, takes 2.306 h | Golden_Stardust: 4 sold at step 23, 138.4 min to collect 100
+oldb s41 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 169 of 488 at 149.08 h, takes 5.781 h | Raw_Fanfish: 393 sold at step 27, 346.9 min to collect 6663
+oldb s41 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 187 of 488 at 176.19 h, takes 0.156 h | Stardust: 4 sold at step 27, 9.3 min to collect 40
+oldb s41 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 330 of 488 at 283.91 h, takes 0.156 h | Raw_Shark: 74 sold at step 34, 9.4 min to collect 101
+oldb s41 | FIND tool later than it could be | g1 kko | all 80 hop 0 | step 140 of 488 at 142.65 h, takes 0 h | shop:Rune_Fishing_Rod, 37.8 min of work before it
+oldb s41 | g1 kko | all 80 | first slots 48>13>28>41>59>75>88 5.5 s 527.4 h, 9 plans, 525.6 h 488 steps (of the first 20: 0 under a minute, 3 twice) | 101 s
+oldb s41 | FOUND in 488 steps: [["same twice",14],["tiny step",2],["collects too much",2],["earns too much",1],["sold, then collected",4],["tool later than it could be",1]]
+oldb s41 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 5.5 s, anew 0 s, 103 s of CPU
+oldm s21 | FIND hours for one piece | g13 m_mid-thief80 | Thieving 80 hop 0 | step 6 of 19 at 0.61 h, takes 7.454 h | Golbin_Mask 7.5 of 35.7 h by GOLBIN_CHIEF
+oldm s21 | g13 m_mid-thief80 | Thieving 80 | first 3.5 s 35.9 h, 4 plans, 35.7 h 19 steps (of the first 20: 0 under a minute, 1 twice) | 25 s
+oldm s21 | FOUND in 19 steps: [["hours for one piece",1]]
+oldm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.5 s, anew 0 s, 27 s of CPU
+

@@ -1,0 +1,27 @@
+0 2026-12-27T18:42:12 machine 2
+oldb s42 | FIND same twice | g3 kko | all 70 hop 0 | step 77 of 395 at 21.14 h, takes 0.156 h | differs in gear: MAN until {"t":"gp","qty":10006} (9.3 min), then MAN until {"t":"gp","qty":232170} (127.5 min)
+oldb s42 | FIND same twice | g3 kko | all 70 hop 0 | step 373 of 395 at 228.37 h, takes 1.438 h | differs in gear,pot,ch: combat:Priest:Rapid until {"t":"xp","skill":"Ranged","xp":620052.3014470736,"level":68} (86.3 min), then combat:Priest:Rapid until {"t":"xp","skill":"Ranged","xp":737627,"level":70} (86.3 min)
+oldb s42 | FIND same twice | g3 kko | all 70 hop 0 | step 389 of 395 at 249.16 h, takes 0.034 h | differs in pot: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1204} (2.0 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":6690} (18.3 min)
+oldb s42 | FIND tiny step | g3 kko | all 70 hop 0 | step 186 of 395 at 68.14 h, takes 0.001 h | MARAUDER until {"t":"gp","qty":1494} 3.2 s, n 1.1
+oldb s42 | FIND collects too much | g3 kko | all 70 hop 0 | step 83 of 395 at 23.57 h, takes 2.464 h | Barbarian_Gloves 1, left over 1, 148 min
+oldb s42 | FIND earns too much | g3 kko | all 70 hop 0 | step 395 of 395 at 258.88 h, takes 5.186 h | steps for GP 1950 min bring 8092889, 2194541 left at the end
+oldb s42 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 391 of 395 at 249.5 h, takes 1.67 h | Raw_Shark: 12 sold at step 128, 100.2 min to collect 1072
+oldb s42 | g3 kko | all 70 | first slots 48>12>23>35>65 5.3 s 265.4 h, 7 plans, 264.1 h 395 steps | 101 s
+oldb s42 | FOUND in 395 steps: [["same twice",3],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",1]]
+oldb s42 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 5.3 s, anew 0 s, 102 s of CPU
+oldt s21 | FIND same twice | g3 kko | all 50 hop 0 | step 30 of 254 at 3.45 h, takes 0.093 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":466} (5.6 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":4456} (80.4 min)
+oldt s21 | FIND same twice | g3 kko | all 50 hop 0 | step 34 of 254 at 5.99 h, takes 0.105 h | differs in stock: Fire_Rune until {"t":"xp","skill":"Runecrafting","xp":20731.565,"level":34} (6.3 min), then Fire_Rune until {"t":"xp","skill":"Runecrafting","xp":37224,"level":40} (45.8 min)
+oldt s21 | FIND same twice | g3 kko | all 50 hop 0 | step 126 of 254 at 28.11 h, takes 0.09 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Steel_Bar","qty":343} (5.4 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":1233} (15.0 min)
+oldt s21 | FIND same twice | g3 kko | all 50 hop 0 | step 240 of 254 at 62.39 h, takes 0.019 h | differs in stock,inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":349} (1.2 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":824} (1.6 min)
+oldt s21 | FIND to and fro | g3 kko | all 50 hop 0 | step 221 of 254 at 52.38 h, takes 0.127 h | Fire_Rune / Air_Rune 7.6 4.4 0.4 0.0 min
+oldt s21 | FIND tiny step | g3 kko | all 50 hop 0 | step 11 of 254 at 0.75 h, takes 0.004 h | Ameria until {"t":"xp","skill":"Astrology","xp":13363,"level":30} 14.2 s, n 4.7
+oldt s21 | FIND tiny step | g3 kko | all 50 hop 0 | step 110 of 254 at 23.73 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 10.1 s, n 5.0
+oldt s21 | FIND tiny step | g3 kko | all 50 hop 0 | step 251 of 254 at 63.93 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":57228} 6.1 s, n 1.8
+oldt s21 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 46 of 254 at 9.65 h, takes 0.064 h | Golden_Stardust: 2 sold at step 39, 3.8 min to collect 50
+oldt s21 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 99 of 254 at 21.42 h, takes 0.266 h | Potatoes: 12 sold at step 82, 16.0 min to collect 340
+oldt s21 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 207 of 254 at 49.45 h, takes 0.203 h | Ruby: 1 sold at step 186, 12.2 min to collect 42
+oldt s21 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 242 of 254 at 62.44 h, takes 0.205 h | Raw_Shark: 12 sold at step 65, 12.3 min to collect 102
+oldt s21 | g3 kko | all 50 | first slots 48>49 4.4 s 66.5 h, 4 plans, 65.8 h 254 steps (of the first 20: 3 under a minute, 3 twice) | 28 s
+oldt s21 | FOUND in 254 steps: [["same twice",4],["to and fro",1],["tiny step",3],["sold, then collected",4]]
+oldt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 3, slowest first plan 4.4 s, anew 0 s, 30 s of CPU
+
