@@ -1,0 +1,14 @@
+0 2026-12-27T18:40:03 machine 6
+oldx s21 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 16 of 19 at 4.82 h, takes 0.357 h | Fishing to 42, needed 40, 35 min in all
+oldx s21 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 15 of 19 at 4.18 h, takes 0.637 h | Mining to 34, needed 30, 38 min in all
+oldx s21 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>7 5.8 s 13.4 h, 4 plans, 6.0 h 19 steps (of the first 20: 1 under a minute, 2 twice) | 40 s
+oldx s21 | FOUND in 19 steps: [["trains more than needed",2]]
+oldx s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 5.8 s, anew 0 s, 42 s of CPU
+oldp s21 | FIND same twice | g14 new | 300 Leather + 300 Raw_Beef hop 0 | step 9 of 12 at 0.32 h, takes 0.057 h | differs in easy: combat:Cow:Stab until {"t":"xp","skill":"Attack","xp":371.21522113712524,"level":4} (3.4 min), then combat:Cow:Stab until {"t":"xp","skill":"Attack","xp":970.299897758201,"level":9} (5.3 min)
+oldp s21 | g14 new | 300 Leather + 300 Raw_Beef | first 3.8 s 1.0 h, 3 plans, 1.1 h 12 steps (of the first 20: 4 under a minute, 1 twice) | 40 s
+oldp s21 | FOUND in 12 steps: [["same twice",1]]
+oldp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 3.8 s, anew 0 s, 42 s of CPU
+oldt s21 | FIND tiny step | g19 kko | Crafting 80 hop 0 | step 2 of 87 at 0 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1001} 6.1 s, n 1.0
+oldt s21 | g19 kko | Crafting 80 | first 2.8 s 19.3 h, 5 plans, 18.4 h 87 steps (of the first 20: 2 under a minute, 10 twice) | 28 s
+oldt s21 | FOUND in 87 steps: [["tiny step",1]]
+oldt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 10, slowest first plan 2.8 s, anew 0 s, 29 s of CPU
