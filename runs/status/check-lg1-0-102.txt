@@ -1,0 +1,9 @@
+0 2026-12-27T12:40:52 machine 12
+sum7 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 42 of 95 at 39.57 h, takes 1.905 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (114.3 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+sum7 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 95 at 17.46 h, takes 4.579 h | Iron_Ore: 3 sold at step 8, 274.7 min to collect 20003
+sum7 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 95 at 42.41 h, takes 0.753 h | Mithril_Ore: 110 sold at step 38, 45.2 min to collect 3007
+sum7 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 50 of 95 at 43.17 h, takes 3.448 h | Coal_Ore: 95 sold at step 8, 206.9 min to collect 12025
+sum7 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 88 of 95 at 59.82 h, takes 1.548 h | Fishing to 76, needed 55, 272 min in all
+sum7 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>8>27>33 1.7 s 101.6 h, 3 plans, 100.7 h 95 steps (of the first 20: 2 under a minute, 5 twice) | 41 s
+sum7 | FOUND in 95 steps: [["same twice",1],["sold, then collected",3],["trains more than needed",1]]
+sum7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 1.7 s, anew 0 s, 42 s of CPU
