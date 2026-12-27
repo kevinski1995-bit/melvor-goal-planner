@@ -1,0 +1,6 @@
+0 2026-12-27T14:29:38 machine 7
+mod12 | FIND same twice | g18 m_thief-thief70 | Thieving 70 hop 0 | step 12 of 45 at 2.5 h, takes 0.38 h | differs in gear,food: ASSISTANT_COOK until {"t":"gp","qty":100113} (22.8 min), then ASSISTANT_COOK until {"t":"gp","qty":115298} (6.2 min)
+mod12 | FIND earns too much | g18 m_thief-thief70 | Thieving 70 hop 0 | step 45 of 45 at 20.45 h, takes 2.746 h | steps for GP 169 min bring 351074, 1450978 left at the end
+mod12 | g18 m_thief-thief70 | Thieving 70 | first slots 12>20 4.3 s 25.0 h, 4 plans, 23.2 h 45 steps (of the first 20: 0 under a minute, 14 twice) | 26 s
+mod12 | FOUND in 45 steps: [["same twice",1],["earns too much",1]]
+mod12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 14, slowest first plan 4.3 s, anew 0 s, 28 s of CPU
