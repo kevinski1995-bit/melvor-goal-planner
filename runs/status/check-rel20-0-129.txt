@@ -1,0 +1,13 @@
+0 2026-12-27T11:01:26 machine 3
+oldsum7 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 58 of 84 at 29.84 h, takes 0.013 h | differs in inp,each: Mole until {"t":"xp","skill":"Summoning","xp":453.911276,"level":5} (0.8 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":250} (0.0 min)
+oldsum7 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 60 of 84 at 29.85 h, takes 0.149 h | differs in stock,tabs,easy: Tin_Ore until {"t":"item","item":"Tin_Ore","qty":596} (8.9 min), then Tin_Ore until {"t":"item","item":"Tin_Ore","qty":673} (3.4 min)
+oldsum7 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 72 of 84 at 30.93 h, takes 0.051 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":999} (3.1 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1001} (0.0 min)
+oldsum7 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 6 of 84 at 0.29 h, takes 0.004 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154,"level":10} 13.7 s, n 2.6
+oldsum7 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 28 of 84 at 16.1 h, takes 0.001 h | Normal until {"t":"xp","skill":"Woodcutting","xp":1154,"level":10} 2.4 s, n 1.0
+oldsum7 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 66 of 84 at 30.3 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+oldsum7 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 77 of 84 at 34.57 h, takes 1.758 h | Raw_Fanfish: 6621 sold at step 26, 105.5 min to collect 1542
+oldsum7 | FIND trains more than needed | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 69 of 84 at 30.64 h, takes 0.2 h | Mining to 37, needed 30, 20 min in all
+oldsum7 | FIND gloves in stock | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 75 of 84 at 33.77 h, takes 0 h | 1500 charges of Mining_Gloves after 167 min of Mahogany&Yew for money, the next step uses 1067
+oldsum7 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>20>26 2.8 s 60.7 h, 6 plans, 46.0 h 84 steps (of the first 20: 2 under a minute, 9 twice) | 42 s
+oldsum7 | FOUND in 84 steps: [["same twice",3],["tiny step",3],["sold, then collected",1],["trains more than needed",1],["gloves in stock",1]]
+oldsum7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 9, slowest first plan 2.8 s, anew 0 s, 44 s of CPU

@@ -1,0 +1,8 @@
+0 2026-12-27T11:00:17 machine 3
+oldtyp | FIND names what is not there | g22 kko | Fishing 99 hop 0 | step 21 of 24 at 15.6 h, takes 17.685 h | gear Pirates_Lost_Ring (0.73, later 1.55) for Raw_Manta_Ray until {"t":"gp","qty":7176622}
+oldtyp | FIND bank over full | g22 kko | Fishing 99 hop 0 | step 23 of 24 at 36.56 h, takes 0 h | 71.2 of 68
+oldtyp | FIND same twice | g22 kko | Fishing 99 hop 0 | step 20 of 24 at 15.16 h, takes 0.438 h | differs in gear: Raw_Manta_Ray until {"t":"gp","qty":173971} (26.3 min), then Raw_Manta_Ray until {"t":"gp","qty":7176622} (1061.1 min)
+oldtyp | FIND tiny step | g22 kko | Fishing 99 hop 0 | step 15 of 24 at 2.97 h, takes 0.001 h | Raw_Shark until {"t":"xp","skill":"Fishing","xp":1210421,"level":75} 2.0 s, n 1.0
+oldtyp | g22 kko | Fishing 99 | first slots 48>76 2.1 s 50.9 h, 3 plans, 50.4 h 24 steps (of the first 20: 1 under a minute, 6 twice) | 25 s
+oldtyp | FOUND in 24 steps: [["names what is not there",1],["bank over full",1],["same twice",1],["tiny step",1]]
+oldtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 2.1 s, anew 0 s, 27 s of CPU
