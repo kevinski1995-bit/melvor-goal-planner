@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T16:04",
- "stage": "plans",
+ "time": "2026-12-27T16:09",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 5.2,
- "free": 7,
+ "jobs": 4,
+ "load": 8.2,
+ "free": 10.4,
  "plans": [
-  "15:53:43 str70      25.513 -> 25.510 h 89 blocks 587  25.5",
   "15:54:14 own_astro_Tellus_s2_4 44.496 -> 44.496 h 26 blocks 7710",
-  "15:55:03 str80      53.624 -> 53.620 h 125 blocks 396 near 54.0"
+  "15:55:03 str80      53.624 -> 53.620 h 125 blocks 396 near 54.0",
+  "16:04:34 all99      1463.728 -> 1463.639 h 1064 blocks 57 | tidy 0.04/88 later 0.03/75 stretch 0.03/76 relay 0.00/14 guards 0.00/11 forgo 0.00/65 kitchen 0.00/33 coins 0.00/48 sooner 0.00/75 trim 0.00/5 hoist 0.00/72 inv"
  ]
 }
