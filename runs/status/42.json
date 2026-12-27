@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T18:34",
- "stage": "check",
+ "time": "2026-12-27T18:39",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2,
- "free": 14.5,
+ "load": 3.5,
+ "free": 14.1,
  "plans": [
-  "18:29:07 all90      879.828 -> 878.085 h 896 blocks 112 | omit 0.49/64 stretch 0.37/78 trim 0.33/15 forgo 0.24/75 unload 0.22/58 hoist 0.05/31 tidy 0.01/75 invest 0.01/152 later 0.01/75 coins 0.01/23 sooner 0.00/75 looks",
   "18:29:33 all99m     5937.165 -> 5937.099 h 3052 blocks 24 | stretch 0.07/80 hoist 0.00/76 spread 0.00/77 tidy 0.00/75 omit 0.00/75 later 0.00/76 forgo 0.00/75 guards 0.00/80 rungs 0.00/75 sooner 0.00/75 unload 0.00/37 lo",
-  "18:29:39 dung_Hall_of_Wizards_5 9.460 -> 9.282 h 78 blocks 328"
+  "18:29:39 dung_Hall_of_Wizards_5 9.460 -> 9.282 h 78 blocks 328",
+  "18:39:24 round 0: 594 goals, 30 s each"
  ]
 }
