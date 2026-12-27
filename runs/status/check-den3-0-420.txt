@@ -1,0 +1,6 @@
+0 2026-12-27T11:54:27 machine 6
+newmod | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 29 of 30 at 8.84 h, takes 0.305 h | differs in food,meal,easy: combat:RuneKnight:Slash until {"t":"item","item":"Rune_Platebody","qty":1} (18.3 min), then combat:RuneKnight:Slash until {"t":"item","item":"Rune_Platebody","qty":1} (143.9 min)
+newmod | FIND part of a piece | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 29 of 30 at 8.84 h, takes 0.305 h | 0.11 Rune_Platebody
+newmod | g16 m_thief-runeplate | 1 Rune_Platebody | first slots 12>32 3.5 s 12.0 h, 6 plans, 11.5 h 30 steps (of the first 20: 4 under a minute, 0 twice) | 27 s
+newmod | FOUND in 30 steps: [["same twice",1],["part of a piece",1]]
+newmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 0 s, 29 s of CPU
