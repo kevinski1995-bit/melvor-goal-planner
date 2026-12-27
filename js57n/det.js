@@ -1,0 +1,3 @@
+/* full replay of an annealed plan must give the same time as the incremental simulation */
+const T = JSON.parse(require('fs').readFileSync(__dirname + '/tables.json')), { Search } = require('./search.js')
+for (const g of process.argv.slice(2)) { const P = new Search(T, T.goals[g], 3); let p = P.begin(8, 6); if (!p) { const w = P.why; console.log(g, 'no start', w.kind, T.items[w.what], w.amt); continue } p = P.anneal(p, 8, 0.03); const q = P.plan(p.genes); let r; try { r = P.simulate(q) } catch (e) { r = e.kind || e } console.log(g, P.tries, p.T.toFixed(3), typeof r === 'number' ? r.toFixed(3) : r) }
