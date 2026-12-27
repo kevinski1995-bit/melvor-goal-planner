@@ -1,0 +1,23 @@
+0 2026-12-27T18:08:27 machine 5
+roam1023 | g0 cook99m step 138 of 247 | Herblore 40 + pool Runecrafting 840000 | first slots 42>43 2.1 s 9.8 h, 5 plans, 7.6 h 26 steps (of the first 20: 1 under a minute, 0 twice) | 1* slots 43>44: 7.6 -> 7.6 (0.6 s) | 1! slots 44>42: 7.5 -> 7.5 (2.4 s) | 92 s
+roam1023 | g1 new | mastery Raw_Seahorse 80 + own astro:Deedree:s2:4 | first slots 0>16 2.3 s 34.3 h, 5 plans, 31.2 h 23 steps (of the first 20: 1 under a minute, 7 twice) | 2*! slots 16>25: 31.1 -> 31.1 (0.8 s) | in 13*: 20.8 -> 20.8 (0.3 s) | 82 s
+roam1023 | g2 item_Shield_Of_Melee_Power step 324 of 613 pools | pool Mining 550000 + all 40 | first slots 69>110 3 s 18.7 h, 5 plans, 10.6 h 12 steps (of the first 20: 1 under a minute, 0 twice) | 2!: 10.4 -> 10.5 (2.3 s) | 3: 10.0 -> 10.0 (0.1 s) | 81 s
+roam1023 | g3 fire60 step 4 of 21 | Strength 80 + 20000000 GP | first slots 0>19>27>39 7.5 s 114.3 h, 5 plans, 86.1 h 132 steps (of the first 20: 1 under a minute, 0 twice) | 1 slots 39>27: 86.0 -> 85.2 (1.7 s) | in 35* slots 27>40: 81.1 -> 81.5 (6.6 s) | 100 s
+roam1023 | games 4 plans anew 8 bad 0 longer 0 mean change -0.00 %, small steps 4, played after a repair 0, twice 7, slowest first plan 7.5 s, anew 6.6 s, 368 s of CPU
+oldt s19 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 38 of 94 at 4.76 h, takes 0.002 h | differs in stock,side: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":1} (0.1 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":144} (22.8 min)
+oldt s19 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 54 of 94 at 8.72 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":9395} (7.8 min)
+oldt s19 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 58 of 94 at 8.96 h, takes 0.039 h | differs in stock: Headless_Arrows until {"t":"item","item":"Headless_Arrows","qty":1057} (2.3 min), then Headless_Arrows until {"t":"item","item":"Headless_Arrows","qty":8232} (15.9 min)
+oldt s19 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 63 of 94 at 9.86 h, takes 0.049 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":23470.069630574395,"level":35} (3.0 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":52890.97732083089,"level":43} (33.9 min)
+oldt s19 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 14 of 94 at 1.52 h, takes 0.441 h | Smithing to 42, needed 15, 26 min in all
+oldt s19 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 70 of 94 at 12.48 h, takes 0.315 h | Cooking to 46, needed 17, 56 min in all
+oldt s19 | g23 kko | Ranged 70 | first slots 48>51 3.5 s 28.6 h, 6 plans, 27.7 h 94 steps (of the first 20: 2 under a minute, 1 twice) | 28 s
+oldt s19 | FOUND in 94 steps: [["same twice",4],["trains more than needed",2]]
+oldt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.5 s, anew 0 s, 30 s of CPU
+oldt s20 | FIND earns too much | g16 kko | Prayer 60 hop 0 | step 77 of 77 at 20.74 h, takes 4.409 h | steps for GP 28 min bring 93, 35260 left at the end
+oldt s20 | g16 kko | Prayer 60 | first 3.4 s 26.9 h, 6 plans, 25.1 h 77 steps (of the first 20: 2 under a minute, 1 twice) | 30 s
+oldt s20 | FOUND in 77 steps: [["earns too much",1]]
+oldt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.4 s, anew 0 s, 32 s of CPU
+
+
+
+

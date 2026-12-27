@@ -1,0 +1,29 @@
+0 2026-12-27T18:06:05 machine 5
+olds s19 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 29 of 124 at 1.75 h, takes 0.247 h | differs in stock: Normal until {"t":"item","item":"Normal_Logs","qty":511} (14.8 min), then Normal until {"t":"item","item":"Normal_Logs","qty":794} (13.0 min)
+olds s19 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 72 of 124 at 38.75 h, takes 4.819 h | differs in food,ch,meal: combat:Vampire:Stab until {"t":"xp","skill":"Attack","xp":700763.2447648081,"level":69} (289.2 min), then combat:Vampire:Stab until {"t":"xp","skill":"Attack","xp":737627,"level":70} (52.3 min)
+olds s19 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 96 of 124 at 49.52 h, takes 0.682 h | differs in gear: Gold_Ore&Copper_Ore until {"t":"time"} (40.9 min), then Gold_Ore&Copper_Ore until {"t":"item","item":"Gold_Ore","qty":4465} (17.8 min)
+olds s19 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 101 of 124 at 52.15 h, takes 0.087 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":10692} (5.2 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":11297} (2.0 min)
+olds s19 | FIND tiny step | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 18 of 124 at 0.79 h, takes 0.003 h | Water_Rune until {"t":"xp","skill":"Runecrafting","xp":969,"level":9} 10.3 s, n 5.2
+olds s19 | FIND collects too much | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 51 of 124 at 6.48 h, takes 0.109 h | currency:SlayerCoins 25667, left over 60634, 74 min
+olds s19 | FIND sold, then collected | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 97 of 124 at 50.2 h, takes 0.297 h | Gold_Ore: 33 sold at step 95, 17.8 min to collect 4465
+olds s19 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first slots 68>69 3.6 s 98.0 h, 5 plans, 79.5 h 124 steps (of the first 20: 7 under a minute, 0 twice) | 60 s
+olds s19 | FOUND in 124 steps: [["same twice",6],["tiny step",1],["collects too much",1],["sold, then collected",1]]
+olds s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 61 s of CPU
+newp s19 | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed | first slots 0>9 7.4 s 7.2 h, 4 plans, 5.6 h 31 steps (of the first 20: 4 under a minute, 0 twice) | 41 s
+newp s19 | FOUND in 31 steps: []
+newp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 7.4 s, anew 0 s, 43 s of CPU
+olds s20 | FIND earns too much | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 54 of 54 at 39.55 h, takes 11.399 h | steps for GP 27 min bring 77, 126164 left at the end
+olds s20 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first 2.8 s 61.5 h, 7 plans, 50.9 h 54 steps (of the first 20: 3 under a minute, 0 twice) | 42 s
+olds s20 | FOUND in 54 steps: [["earns too much",1]]
+olds s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2.8 s, anew 0 s, 44 s of CPU
+newp s20 | g11 new | 100 Potato_Seed + 60 Garum_Seed | first slots 0>7 3.2 s 1.4 h, 3 plans, 1.5 h 18 steps (of the first 20: 5 under a minute, 0 twice) | 40 s
+newp s20 | FOUND in 18 steps: []
+newp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 0 s, 42 s of CPU
+oldm s19 | FIND earns too much | g18 m_thief-thief70 | Thieving 70 hop 0 | step 49 of 49 at 20.33 h, takes 2.301 h | steps for GP 757 min bring 3161235, 1327507 left at the end
+oldm s19 | g18 m_thief-thief70 | Thieving 70 | first slots 12>20>44 3.3 s 24.8 h, 4 plans, 22.6 h 49 steps (of the first 20: 0 under a minute, 12 twice) | 26 s
+oldm s19 | FOUND in 49 steps: [["earns too much",1]]
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 12, slowest first plan 3.3 s, anew 0 s, 28 s of CPU
+oldm s20 | g11 m_mid-slay70 | Slayer 70 | first slots 30>57 2.7 s 44.2 h, 6 plans, 40.2 h 44 steps (of the first 20: 7 under a minute, 0 twice) | 27 s
+oldm s20 | FOUND in 44 steps: []
+oldm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 2.7 s, anew 0 s, 29 s of CPU
+
