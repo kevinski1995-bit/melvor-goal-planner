@@ -1,0 +1,7 @@
+0 2026-12-27T14:29:51 machine 30
+newx s3 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 14 of 54 at 1.8 h, takes 0.08 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":6157.52587,"level":22} (4.8 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":18247,"level":33} (16.1 min)
+newx s3 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 43 of 54 at 7.3 h, takes 1.311 h | differs in prayers,ch: combat:HillGiant:Block until {"t":"item","item":"Big_Bones","qty":253} (78.6 min), then combat:HillGiant:Block until {"t":"item","item":"Big_Bones","qty":300} (15.4 min)
+newx s3 | FIND trains more than needed | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 15 of 54 at 1.88 h, takes 0.268 h | Cooking to 40, needed 17, 22 min in all
+newx s3 | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed | first slots 48>51 8.2 s 15.9 h, 7 plans, 13.8 h 54 steps (of the first 20: 2 under a minute, 1 twice) | 62 s
+newx s3 | FOUND in 54 steps: [["same twice",2],["trains more than needed",1]]
+newx s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 8.2 s, anew 0 s, 64 s of CPU
