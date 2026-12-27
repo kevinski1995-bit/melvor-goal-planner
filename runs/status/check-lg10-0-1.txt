@@ -1,0 +1,20 @@
+0 2026-12-27T18:11:04 machine 1
+roam1001 | g0 item_Undead_Enhancement_Superior step 117 of 150 | all 80 | first slots 12>20>21>37>75 13.9 s 494.9 h, 6 plans, 467.5 h 496 steps (of the first 20: 1 under a minute, 3 twice) | in 125! slots 75>84: 426.4 -> 428.0 (2.6 s) | in 243 slots 84>88: 272.4 -> 271.5 (2.9 s) | 129 s
+roam1001 | g1 new pools | 1 Swordfish + own astro:Terra:u1:4 + all 40 + 100000 GP + mastery IceJump 30 | first slots 0>36>42>48 8.5 s 591.2 h, 6 plans, 165.0 h 207 steps (of the first 20: 2 under a minute, 1 twice) | 126* slots 48>62: 143.3 -> 149.0 (16.8 s) | 28 slots 62>60: 130.1 -> 125.8 (16.3 s) | 183 s
+roam1001 | g2 mast_Salamander50 step 101 of 151 pools | pool Runecrafting 39900000 + pool Smithing 28750000 + mastery Fletching_Potion 50 | first slots 0>49 4 s 139.9 h, 4 plans, 137.7 h 19 steps (of the first 20: 2 under a minute, 1 twice) | in 0: 137.7 -> 137.0 (0.2 s) | 2: 133.9 -> 133.8 (0.2 s) | 81 s
+roam1001 | g3 own_shop_Rune_Fishing_Rod step 1 of 24 pools | mastery Vale 99 + 1 Snape_Grass_Seed | first slots 0>20 2.7 s 78.4 h, 5 plans, 77.8 h 31 steps (of the first 20: 0 under a minute, 6 twice) | 1* slots 20>33: 77.7 -> 77.7 (0.5 s) | 1! slots 33>44: 77.6 -> 77.4 (1 s) | 82 s
+roam1001 | games 4 plans anew 8 bad 0 longer 0 mean change -0.04 %, small steps 5, played after a repair 0, twice 11, slowest first plan 13.9 s, anew 16.8 s, 477 s of CPU
+oldt s19 | FIND same twice | g12 kko | Runecrafting 70 hop 0 | step 11 of 20 at 7.38 h, takes 0.276 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":1878} (16.5 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":19917} (114.4 min)
+oldt s19 | g12 kko | Runecrafting 70 | first 2.5 s 22.9 h, 4 plans, 22.8 h 20 steps (of the first 20: 0 under a minute, 3 twice) | 25 s
+oldt s19 | FOUND in 20 steps: [["same twice",1]]
+oldt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 2.5 s, anew 0 s, 27 s of CPU
+oldt s20 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 27 of 45 at 3.6 h, takes 0.369 h | Raw_Shark: 135 sold at step 26, 22.2 min to collect 186
+oldt s20 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 31 of 45 at 5.41 h, takes 0.964 h | Raw_Shark: 194 sold at step 29, 57.8 min to collect 1115
+oldt s20 | FIND trains more than needed | g5 kko | Summoning 60 hop 0 | step 13 of 45 at 0.72 h, takes 0.32 h | Mining to 39, needed 30, 39 min in all
+oldt s20 | g5 kko | Summoning 60 | first 2.1 s 21.3 h, 8 plans, 11.1 h 45 steps (of the first 20: 3 under a minute, 2 twice) | 26 s
+oldt s20 | FOUND in 45 steps: [["sold, then collected",2],["trains more than needed",1]]
+oldt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 2.1 s, anew 0 s, 28 s of CPU
+
+
+
+
