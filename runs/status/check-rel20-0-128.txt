@@ -1,0 +1,10 @@
+0 2026-12-27T11:01:33 machine 2
+newsum7 | FIND names what is not there | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 57 of 82 at 25.3 h, takes 0.981 h | gear Pirates_Lost_Ring (0.97, later 1.03) for Raw_Fanfish until {"t":"gp","qty":132996}
+newsum7 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 57 of 82 at 25.3 h, takes 0.981 h | differs in tabs: Raw_Fanfish until {"t":"gp","qty":132996} (58.9 min), then Raw_Fanfish until {"t":"gp","qty":164954} (15.1 min)
+newsum7 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 36 of 82 at 13.65 h, takes 1.803 h | Raw_Fanfish: 309 sold at step 31, 108.2 min to collect 3978
+newsum7 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 74 of 82 at 34.62 h, takes 2.839 h | Yew_Logs: 642 sold at step 72, 170.3 min to collect 3020
+newsum7 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 78 of 82 at 44.56 h, takes 0.046 h | Raw_Poison_Fish: 861 sold at step 31, 2.7 min to collect 41
+newsum7 | FIND tool later than it could be | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 42 of 82 at 23.06 h, takes 0 h | shop:Steel_Axe, 6.7 min of work before it
+newsum7 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>24>30 2 s 60.7 h, 8 plans, 44.7 h 82 steps (of the first 20: 0 under a minute, 5 twice) | 41 s
+newsum7 | FOUND in 82 steps: [["names what is not there",1],["same twice",1],["sold, then collected",3],["tool later than it could be",1]]
+newsum7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 2 s, anew 0 s, 42 s of CPU
