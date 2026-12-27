@@ -1,0 +1,6 @@
+0 2026-12-27T14:29:11 machine 34
+mod12 | FIND same twice | g9 m_mid-agi60 | Agility 60 hop 0 | step 4 of 16 at 0 h, takes 0.01 h | differs in : Mind_Rune until {"t":"item","item":"Mind_Rune","qty":18} (0.6 min), then Mind_Rune until {"t":"item","item":"Mind_Rune","qty":500} (7.5 min)
+mod12 | FIND to and fro | g9 m_mid-agi60 | Agility 60 hop 0 | step 8 of 16 at 0.13 h, takes 0.038 h | Earth_Rune / Nature_Rune 2.3 2.2 3.2 3.3 min
+mod12 | g9 m_mid-agi60 | Agility 60 | first 1.5 s 9.6 h, 5 plans, 8.9 h 16 steps (of the first 20: 1 under a minute, 1 twice) | 25 s
+mod12 | FOUND in 16 steps: [["same twice",1],["to and fro",1]]
+mod12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 1.5 s, anew 0 s, 27 s of CPU

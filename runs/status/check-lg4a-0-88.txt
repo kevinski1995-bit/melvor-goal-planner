@@ -1,0 +1,7 @@
+0 2026-12-27T14:28:14 machine 34
+oldx s2 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 24 of 92 at 2.95 h, takes 0.656 h | differs in stock: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":263} (39.4 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":502} (32.0 min)
+oldx s2 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 92 of 92 at 50.26 h, takes 21.348 h | steps for GP 369 min bring 445362, 14520143 left at the end
+oldx s2 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 90 of 92 at 48.79 h, takes 1.469 h | Thieving to 80, needed 50, 1507 min in all
+oldx s2 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed | first slots 48>51 11.3 s 74.7 h, 6 plans, 71.6 h 92 steps (of the first 20: 1 under a minute, 1 twice) | 66 s
+oldx s2 | FOUND in 92 steps: [["same twice",1],["earns too much",1],["trains more than needed",1]]
+oldx s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 11.3 s, anew 0 s, 68 s of CPU
