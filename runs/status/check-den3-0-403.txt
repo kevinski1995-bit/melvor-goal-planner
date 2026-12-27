@@ -1,0 +1,17 @@
+0 2026-12-27T11:53:56 machine 7
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 43 of 96 at 6.38 h, takes 0.05 h | 70.1 of 68
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 44 of 96 at 6.43 h, takes 0.244 h | 70.1 of 68
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 45 of 96 at 6.67 h, takes 0.315 h | 69.6 of 68
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 46 of 96 at 6.99 h, takes 0.223 h | 70.6 of 68
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 52 of 96 at 8.92 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min)
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 53 of 96 at 8.95 h, takes 0.1 h | differs in inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":10598} (2.1 min)
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 57 of 96 at 9.16 h, takes 0.005 h | differs in stock sells Burnt_Cave_Fish 4,Leather_Gloves 2,Leather_Boots 10,Leather_Cowl 21,Leather_Vambraces 34,Leather_Body 56,Leather_Chaps 241,Bird_Nest 1,Golden_Stardust 5,Oak_Logs 46,Stardust 11: Headless_Arrows until {"t":"item","item":"Headless_Arrows","qty":145} (0
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 60 of 96 at 9.4 h, takes 0.005 h | differs in stock: Iron_Arrows until {"t":"item","item":"Iron_Arrows","qty":142} (0.3 min), then Iron_Arrows until {"t":"item","item":"Iron_Arrows","qty":2770} (5.8 min)
+newtyp | FIND tiny step | g23 kko | Ranged 70 hop 0 | step 72 of 96 at 12.19 h, takes 0.003 h | combat:MasterFarmer:Rapid until {"t":"gp","qty":573} 9.7 s, n 0.6
+newtyp | FIND earns too much | g23 kko | Ranged 70 hop 0 | step 96 of 96 at 27.68 h, takes 0.408 h | steps for GP 16 min bring 33, 34973 left at the end
+newtyp | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 14 of 96 at 1.75 h, takes 0.471 h | Smithing to 42, needed 15, 28 min in all
+newtyp | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 50 of 96 at 8.63 h, takes 0.154 h | Woodcutting to 27, needed 25, 21 min in all
+newtyp | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 73 of 96 at 12.19 h, takes 0.315 h | Cooking to 45, needed 17, 56 min in all
+newtyp | g23 kko | Ranged 70 | first 4.3 s 28.7 h, 4 plans, 28.1 h 96 steps (of the first 20: 3 under a minute, 1 twice) | 29 s
+newtyp | FOUND in 96 steps: [["bank over full",54],["same twice",5],["tiny step",1],["earns too much",1],["trains more than needed",3]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 4.3 s, anew 0 s, 30 s of CPU
