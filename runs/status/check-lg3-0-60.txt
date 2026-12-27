@@ -1,0 +1,12 @@
+0 2026-12-27T13:36:02 machine 6
+sum10 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 35 of 75 at 5.13 h, takes 5.414 h | 93.3 of 88
+sum10 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 36 of 75 at 10.54 h, takes 0 h | 95.8 of 88
+sum10 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 37 of 75 at 10.54 h, takes 1.041 h | 97.8 of 88
+sum10 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 38 of 75 at 11.58 h, takes 0 h | 101.8 of 88
+sum10 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 49 of 75 at 30.94 h, takes 0.004 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":202} (0.2 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":310} (0.4 min)
+sum10 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 69 of 75 at 43.12 h, takes 0.114 h | differs in inp,each sells Raw_Shark 534: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":2061} (6.9 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":3971} (6.4 min)
+sum10 | FIND earns too much | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 75 of 75 at 61.8 h, takes 17.655 h | steps for GP 261 min bring 0, 33167 left at the end
+sum10 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 67 of 75 at 39.04 h, takes 2.812 h | Mining to 56, needed 50, 173 min in all
+sum10 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 4.9 s 99.4 h, 5 plans, 79.5 h 75 steps (of the first 20: 4 under a minute, 0 twice) | 60 s
+sum10 | FOUND in 75 steps: [["bank over full",41],["same twice",2],["earns too much",1],["trains more than needed",1]]
+sum10 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 4.9 s, anew 0 s, 62 s of CPU

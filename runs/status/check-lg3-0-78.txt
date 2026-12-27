@@ -1,0 +1,10 @@
+0 2026-12-27T13:36:03 machine 6
+typ8 | FIND bank over full | g16 kko | Prayer 60 hop 0 | step 23 of 78 at 3.19 h, takes 0 h | 69.7 of 68
+typ8 | FIND bank over full | g16 kko | Prayer 60 hop 0 | step 24 of 78 at 3.19 h, takes 0.004 h | 69.7 of 68
+typ8 | FIND bank over full | g16 kko | Prayer 60 hop 0 | step 25 of 78 at 3.2 h, takes 0.001 h | 70.2 of 68
+typ8 | FIND bank over full | g16 kko | Prayer 60 hop 0 | step 26 of 78 at 3.2 h, takes 0.057 h | 70.2 of 68
+typ8 | FIND same twice | g16 kko | Prayer 60 hop 0 | step 15 of 78 at 1.21 h, takes 0.278 h | differs in food,ch: combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":7924.650292336669,"level":25} (16.7 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":14019.82285265214,"level":30} (33.4 min)
+typ8 | FIND tiny step | g16 kko | Prayer 60 hop 0 | step 54 of 78 at 6.56 h, takes 0 h | combat:MasterFarmer:Slash until {"t":"gp","qty":255} 0.6 s, n 0.0
+typ8 | g16 kko | Prayer 60 | first slots 48>49 4.1 s 26.1 h, 6 plans, 24.6 h 78 steps (of the first 20: 3 under a minute, 2 twice) | 27 s
+typ8 | FOUND in 78 steps: [["bank over full",56],["same twice",1],["tiny step",1]]
+typ8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 4.1 s, anew 0 s, 29 s of CPU
