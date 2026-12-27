@@ -1,0 +1,18 @@
+0 2026-12-27T19:25:07 machine 1
+newb s56 | STAGES 8.9 s first 243.29 | 35.9 s better 243.30 | 104.5 s done 243.30
+newb s56 | FIND bank over full | g6 new | all 70 hop 0 | step 274 of 426 at 120.67 h, takes 0.993 h | 72 of 71
+newb s56 | FIND same twice | g6 new | all 70 hop 0 | step 231 of 426 at 83.88 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":219} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.4 min)
+newb s56 | FIND same twice | g6 new | all 70 hop 0 | step 290 of 426 at 130.59 h, takes 0.432 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.9 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s56 | FIND same twice | g6 new | all 70 hop 0 | step 307 of 426 at 135.84 h, takes 0.457 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (27.4 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (36.0 min)
+newb s56 | FIND same twice | g6 new | all 70 hop 0 | step 387 of 426 at 198.04 h, takes 11.049 h | differs in easy,tabs,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":725206.715,"level":69} (662.9 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":737627,"level":70} (12.8 min)
+newb s56 | FIND collects too much | g6 new | all 70 hop 0 | step 267 of 426 at 116.37 h, takes 0.093 h | Elemental_Potion_III 190, left over 427, 6 min
+newb s56 | FIND collects too much | g6 new | all 70 hop 0 | step 300 of 426 at 131.71 h, takes 0.712 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s56 | FIND earns too much | g6 new | all 70 hop 0 | step 426 of 426 at 240.68 h, takes 2.617 h | steps for GP 2136 min bring 6548604, 2978849 left at the end
+newb s56 | FIND sold, then collected | g6 new | all 70 hop 0 | step 22 of 426 at 6.21 h, takes 4.096 h | Stardust: 1 sold at step 2, 245.8 min to collect 440
+newb s56 | FIND sold, then collected | g6 new | all 70 hop 0 | step 217 of 426 at 76.73 h, takes 0.176 h | Iron_Ore: 7 sold at step 65, 10.6 min to collect 1269
+newb s56 | FIND sold, then collected | g6 new | all 70 hop 0 | step 251 of 426 at 105.78 h, takes 0.362 h | Ruby: 1 sold at step 230, 21.7 min to collect 71
+newb s56 | FIND sold, then collected | g6 new | all 70 hop 0 | step 404 of 426 at 218.08 h, takes 0.024 h | Raw_Poison_Fish: 173 sold at step 67, 1.5 min to collect 489
+newb s56 | FIND gloves in stock | g6 new | all 70 hop 0 | step 97 of 426 at 33.41 h, takes 0 h | 1500 charges of Thieving_Gloves after 31 min of MAN for money, the next step uses 1036
+newb s56 | g6 new | all 70 | first slots 0>15>21>27>40>51 8.9 s 243.3 h, 3 plans, 243.3 h 426 steps (of the first 20: 1 under a minute, 3 twice) | 105 s
+newb s56 | FOUND in 426 steps: [["bank over full",1],["same twice",4],["collects too much",2],["earns too much",1],["sold, then collected",4],["gloves in stock",1]]
+newb s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 8.9 s, anew 0 s, 106 s of CPU
