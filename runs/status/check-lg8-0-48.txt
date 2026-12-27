@@ -1,0 +1,90 @@
+0 2026-12-27T17:08:27 machine 12
+oldv s14 | FIND earns too much | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+oldv s14 | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s14 | FOUND in 58 steps: [["earns too much",1]]
+oldv s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 6.1 s, anew 0 s, 64 s of CPU
+oldx s13 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 18 of 22 at 1.94 h, takes 0.475 h | Mining to 38, needed 30, 35 min in all
+oldx s13 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 21 of 22 at 5.46 h, takes 0.403 h | Fishing to 42, needed 40, 29 min in all
+oldx s13 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>15 5.3 s 8.2 h, 8 plans, 6.3 h 22 steps (of the first 20: 0 under a minute, 4 twice) | 40 s
+oldx s13 | FOUND in 22 steps: [["trains more than needed",2]]
+oldx s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.3 s, anew 0 s, 42 s of CPU
+oldp s13 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 43 of 99 at 11.7 h, takes 0.083 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":76416.04719714822,"level":47} (5.0 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":223299.50893481466,"level":57} (167.4 min)
+oldp s13 | FIND collects too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 65 of 99 at 18.58 h, takes 0.582 h | cleared:Undead_Graveyard 16, left over 25, 35 min
+oldp s13 | FIND earns too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 99 of 99 at 66.8 h, takes 6.863 h | steps for GP 67 min bring 5766, 38136 left at the end
+oldp s13 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 74 of 99 at 25.17 h, takes 0.408 h | Cooking to 58, needed 17, 206 min in all
+oldp s13 | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed | first slots 68>69 12 s 74.3 h, 5 plans, 73.7 h 99 steps (of the first 20: 4 under a minute, 0 twice) | 44 s
+oldp s13 | FOUND in 99 steps: [["same twice",1],["collects too much",1],["earns too much",1],["trains more than needed",1]]
+oldp s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 12 s, anew 0 s, 45 s of CPU
+oldx s14 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 23 of 26 at 5.54 h, takes 0.399 h | Fishing to 42, needed 40, 26 min in all
+oldx s14 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 19 of 26 at 1.77 h, takes 0.155 h | Mining to 38, needed 30, 24 min in all
+oldx s14 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>9>15 5.6 s 8.2 h, 8 plans, 6.4 h 26 steps (of the first 20: 5 under a minute, 3 twice) | 40 s
+oldx s14 | FOUND in 26 steps: [["trains more than needed",2]]
+oldx s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 3, slowest first plan 5.6 s, anew 0 s, 42 s of CPU
+oldp s14 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 83 of 102 at 27.27 h, takes 2.392 h | differs in ch: tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":46081} (143.5 min), then tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":120564} (327.8 min)
+oldp s14 | FIND tiny step | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 68 of 102 at 19.32 h, takes 0.003 h | combat:MasterFarmer:Stab until {"t":"gp","qty":50001} 12.5 s, n 0.9
+oldp s14 | FIND collects too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 64 of 102 at 13.74 h, takes 0.605 h | cleared:Undead_Graveyard 17, left over 25, 36 min
+oldp s14 | FIND earns too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 102 of 102 at 72.05 h, takes 1.556 h | steps for GP 52 min bring 1250, 101115 left at the end
+oldp s14 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 7 of 102 at 1.17 h, takes 0.686 h | Astrology to 42, needed 40, 61 min in all
+oldp s14 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 73 of 102 at 22.08 h, takes 0.209 h | Cooking to 57, needed 17, 185 min in all
+oldp s14 | FIND hours for one piece | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 100 of 102 at 62.99 h, takes 8.824 h | Amulet_of_Fury 8.8 of 73.6 h by combat:SeethingHornedElite:Stab
+oldp s14 | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed | first slots 68>69 12.6 s 74.3 h, 3 plans, 73.6 h 102 steps (of the first 20: 3 under a minute, 0 twice) | 42 s
+oldp s14 | FOUND in 102 steps: [["same twice",1],["tiny step",1],["collects too much",1],["earns too much",1],["trains more than needed",2],["hours for one piece",1]]
+oldp s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 12.6 s, anew 0 s, 44 s of CPU
+oldp s15 | FIND trains more than needed | g4 new | 20 Diamond + 30 Ruby + 40 Emerald + 50 Sapphire hop 0 | step 11 of 22 at 1.69 h, takes 1.735 h | Mining to 51, needed 40, 158 min in all
+oldp s15 | g4 new | 20 Diamond + 30 Ruby + 40 Emerald + 50 Sapphire | first slots 0>6 7 s 6.3 h, 6 plans, 6.3 h 22 steps (of the first 20: 3 under a minute, 3 twice) | 40 s
+oldp s15 | FOUND in 22 steps: [["trains more than needed",1]]
+oldp s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 3, slowest first plan 7 s, anew 0 s, 42 s of CPU
+oldm s13 | FIND part of a piece | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 23 of 27 at 5.59 h, takes 0.09 h | 0.03 Rune_Platebody
+oldm s13 | g16 m_thief-runeplate | 1 Rune_Platebody | first slots 12>20>27 3.5 s 13.9 h, 6 plans, 11.6 h 27 steps (of the first 20: 4 under a minute, 0 twice) | 28 s
+oldm s13 | FOUND in 27 steps: [["part of a piece",1]]
+oldm s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 0 s, 30 s of CPU
+oldt s13 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 41 of 97 at 6.75 h, takes 0.234 h | differs in stock: Iron_Bar until {"t":"item","item":"Iron_Bar","qty":469} (14.1 min), then Iron_Bar until {"t":"item","item":"Iron_Bar","qty":935} (13.5 min)
+oldt s13 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 51 of 97 at 9.52 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min)
+oldt s13 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 52 of 97 at 9.55 h, takes 0.1 h | differs in inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":10484} (2.0 min)
+oldt s13 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 55 of 97 at 9.75 h, takes 0.005 h | differs in stock sells Burnt_Cave_Fish 4,Leather_Chaps 241,Bird_Nest 1,Oak_Logs 35: Headless_Arrows until {"t":"item","item":"Headless_Arrows","qty":145} (0.3 min), then Headless_Arrows until {"t":"item","item":"Headless_Arrows","qty":4028} (8.6 min)
+oldt s13 | FIND tiny step | g23 kko | Ranged 70 hop 0 | step 70 of 97 at 12.41 h, takes 0.001 h | combat:MasterFarmer:Rapid until {"t":"gp","qty":159} 2.3 s, n 0.1
+oldt s13 | FIND collects too much | g23 kko | Ranged 70 hop 0 | step 23 of 97 at 2.7 h, takes 0.111 h | Raw_Chicken 51, left over 39, 5 min
+oldt s13 | FIND earns too much | g23 kko | Ranged 70 hop 0 | step 97 of 97 at 27.8 h, takes 0.474 h | steps for GP 28 min bring 81, 55697 left at the end
+oldt s13 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 15 of 97 at 1.86 h, takes 0.482 h | Smithing to 42, needed 15, 29 min in all
+oldt s13 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 49 of 97 at 9.21 h, takes 0.174 h | Woodcutting to 27, needed 25, 25 min in all
+oldt s13 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 74 of 97 at 12.79 h, takes 0.166 h | Cooking to 45, needed 17, 24 min in all
+oldt s13 | g23 kko | Ranged 70 | first 4.8 s 28.7 h, 5 plans, 28.3 h 97 steps (of the first 20: 2 under a minute, 2 twice) | 29 s
+oldt s13 | FOUND in 97 steps: [["same twice",7],["tiny step",1],["collects too much",1],["earns too much",1],["trains more than needed",3]]
+oldt s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 4.8 s, anew 0 s, 30 s of CPU
+oldt s14 | FIND tiny step | g6 kko | Slayer 50 hop 0 | step 9 of 49 at 0.57 h, takes 0.002 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 8.3 s, n 4.2
+oldt s14 | g6 kko | Slayer 50 | first slots 48>49 3.6 s 14.6 h, 5 plans, 14.5 h 49 steps (of the first 20: 7 under a minute, 0 twice) | 26 s
+oldt s14 | FOUND in 49 steps: [["tiny step",1]]
+oldt s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 28 s of CPU
+oldm s15 | FIND tiny step | g8 m_fresh-wc50 | Woodcutting 50 hop 0 | step 1 of 14 at 0 h, takes 0.002 h | Deedree until {"t":"gp","qty":51} 7.3 s, n 2.4
+oldm s15 | FIND tiny step | g8 m_fresh-wc50 | Woodcutting 50 hop 0 | step 9 of 14 at 0.54 h, takes 0 h | Oak until {"t":"xp","skill":"Woodcutting","xp":7842,"level":25} 0.8 s, n 1.0
+oldm s15 | g8 m_fresh-wc50 | Woodcutting 50 | first 2.3 s 4.8 h, 3 plans, 4.8 h 14 steps (of the first 20: 3 under a minute, 5 twice) | 25 s
+oldm s15 | FOUND in 14 steps: [["tiny step",2]]
+oldm s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 5, slowest first plan 2.3 s, anew 0 s, 27 s of CPU
+oldt s15 | FIND bank over full | g15 kko pools | all 99 hop 0 | step 360 of 2228 at 953.81 h, takes 0.163 h | 162 of 161
+oldt s15 | FIND bank over full | g15 kko pools | all 99 hop 0 | step 361 of 2228 at 953.97 h, takes 0.244 h | 162 of 161
+oldt s15 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 1961 of 2228 at 5155.32 h, takes 0.24 h | Platelegs: Dragon_Platelegs_T_G and Red_Dhide_Chaps_U for dungeon:Fire_God_Dungeon:Longrange until {"t":"item","item":"Fire_Shard","qty":200}
+oldt s15 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 1961 of 2228 at 5155.32 h, takes 0.24 h | Boots: Ranger_Boots and Fire_Expert_Wizard_Boots for dungeon:Fire_God_Dungeon:Longrange until {"t":"item","item":"Fire_Shard","qty":200}
+oldt s15 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 1961 of 2228 at 5155.32 h, takes 0.24 h | Platebody: Dragon_Platebody_T_G and Red_Dhide_Body_U for dungeon:Fire_God_Dungeon:Longrange until {"t":"item","item":"Fire_Shard","qty":200}
+oldt s15 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 1961 of 2228 at 5155.32 h, takes 0.24 h | Amulet: Silver_Emerald_Necklace and Gold_Emerald_Necklace for dungeon:Fire_God_Dungeon:Longrange until {"t":"item","item":"Fire_Shard","qty":200}
+oldt s15 | FIND same twice | g15 kko pools | all 99 hop 0 | step 159 of 2228 at 261.25 h, takes 2.304 h | differs in gear,food,prayers: GOLBIN_CHIEF until {"t":"time"} (138.2 min), then GOLBIN_CHIEF until {"t":"item","item":"Golbin_Mask","qty":1} (40.4 min)
+oldt s15 | FIND same twice | g15 kko pools | all 99 hop 0 | step 242 of 2228 at 469.93 h, takes 6.287 h | differs in stock: Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":20558} (377.2 min), then Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":24511} (87.0 min)
+oldt s15 | FIND same twice | g15 kko pools | all 99 hop 0 | step 287 of 2228 at 688.24 h, takes 0.001 h | differs in stock: Controlled_Heat_Potion until {"t":"item","item":"Controlled_Heat_Potion_III","qty":20} (0.0 min), then Controlled_Heat_Potion until {"t":"item","item":"Controlled_Heat_Potion_III","qty":32} (0.4 min)
+oldt s15 | FIND same twice | g15 kko pools | all 99 hop 0 | step 306 of 2228 at 746.91 h, takes 3.018 h | differs in gear: Qimican until {"t":"time"} (181.1 min), then Qimican until {"t":"mastery","action":"Qimican","skill":"Astrology","xp":273742.001,"level":60} (56.0 min)
+oldt s15 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 93 of 2228 at 86.07 h, takes 0 h | Mole until {"t":"mastery","action":"Mole","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+oldt s15 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 111 of 2228 at 103.97 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+oldt s15 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 267 of 2228 at 581.2 h, takes 0 h | Wolf until {"t":"mastery","action":"Wolf","skill":"Summoning","xp":1.001,"level":1} 0.8 s, n 1.0
+oldt s15 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 370 of 2228 at 972.7 h, takes 0.004 h | Ancient_Rune until {"t":"pool","skill":"Runecrafting","rest":1022137260} 14.8 s, n 7.4
+oldt s15 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 55 of 2228 at 47.78 h, takes 0.001 h | Silver_Bar 9571, left over 5366, 41 min
+oldt s15 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 86 of 2228 at 77.05 h, takes 6.245 h | Golden_Stardust 150, left over 57, 143 min
+oldt s15 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 96 of 2228 at 86.37 h, takes 0.373 h | Raw_Salmon 1015, left over 507, 24 min
+oldt s15 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 125 of 2228 at 122.49 h, takes 0.175 h | Mind_Rune 1229, left over 1684, 13 min
+oldt s15 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 86 of 2228 at 77.05 h, takes 6.245 h | Golden_Stardust: 6 sold at step 19, 374.7 min to collect 750
+oldt s15 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 146 of 2228 at 154.64 h, takes 15.919 h | Mithril_Ore: 15058 sold at step 144, 955.2 min to collect 47651
+oldt s15 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 167 of 2228 at 269.76 h, takes 0.225 h | Mithril_Bar: 29 sold at step 163, 13.5 min to collect 547
+oldt s15 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 464 of 2228 at 1146.22 h, takes 2.201 h | Raw_Shark: 4259 sold at step 23, 132.0 min to collect 6116
+oldt s15 | FIND part of a piece | g15 kko pools | all 99 hop 0 | step 907 of 2228 at 1920.4 h, takes 1.834 h | 0.22 Ancient_Longbow
+oldt s15 | FIND part of a piece | g15 kko pools | all 99 hop 0 | step 751 of 2228 at 1570.99 h, takes 4.391 h | 0.69 Dragon_Platebody
+oldt s15 | FIND tool later than it could be | g15 kko pools | all 99 hop 0 | step 76 of 2228 at 54.92 h, takes 0 h | shop:Black_Axe, 31.8 min of work before it
+oldt s15 | g15 kko pools | all 99 | first slots 48>51>58>64>12>28>43>59>77>94>120>141>154>168>187>200>220>231>246>270>285>308>320>340>365>383>402>432 18.1 s 5725.1 h, 4 plans, 5718.8 h 2228 steps (of the first 20: 0 under a minute, 4 twice) | 89 s
+oldt s15 | FOUND in 2228 steps: [["bank over full",2],["two in one slot",17],["same twice",149],["tiny step",61],["collects too much",15],["sold, then collected",38],["part of a piece",2],["tool later than it could be",1]]
+oldt s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 18.1 s, anew 0 s, 91 s of CPU
