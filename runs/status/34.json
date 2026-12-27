@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T18:49",
- "stage": "check",
+ "time": "2026-12-27T18:54",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 3,
- "free": 12.4,
+ "jobs": 1,
+ "load": 5.1,
+ "free": 8.4,
  "plans": [
-  "18:39:02 gp1m       7.698 -> 7.698 h 15 blocks 832",
-  "18:39:02 agi30      1.962 -> 1.962 h 5 blocks 2616",
-  "18:39:24 dragonaxe  52.622 -> 52.621 h 18 blocks 1688  52.6"
+  "18:53:33 mast_Deedree99 73.035 -> 73.027 h 15 blocks 21933 | sooner 0.01/38 strive 0.00/29 kitchen 0.00/0 forgo 0.00/0 relay 0.00/1 guards 0.00/0 tidy 0.00/0 hoist 0.00/0 omit 0.00/0 coins 0.00/0 unload 0.00/0 later 0.00",
+  "18:53:41 att20      0.867 -> 0.867 h 18 blocks 5854  0.9",
+  "18:54:28 mast_Devil99 334.788 -> 327.750 h 206 blocks 400 | stretch 3.38/19 strive 1.25/15 omit 1.22/9 tidy 0.69/9 hoist 0.22/13 trim 0.16/0 sooner 0.06/33 kitchen 0.04/0 forgo 0.01/4 looks 0.00/1 unload 0.00/0 later 0.0"
  ]
 }
