@@ -1,0 +1,30 @@
+0 2026-12-27T18:49:39 machine 12
+roam1082 | g0 kko | 1 Iron_Scimitar + 5x Earth_God_Dungeon + own astro:Deedree:s0:8 + mastery Mithril_Platebody 20 + Fletching 60 | first slots 48>51>57 7.5 s 158.0 h, 3 plans, 152.6 h 204 steps (of the first 20: 6 under a minute, 5 twice) | 122! slots 57>51: 92.1 -> 88.5 (12.7 s) | 1: 88.4 -> 85.3 (3.4 s) | 149 s
+roam1082 | groom TypeError: Cannot read properties of undefined (reading 'k')
+roam1082 |     at one (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3406:37)
+roam1082 |     at GoalSearch.betimes (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3432:162)
+roam1082 |     at GoalSearch.groom (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3458:49)
+roam1082 |     at post (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6125:653)
+roam1082 |     at says (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6193:231)
+roam1082 |     at tell (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:4758:86)
+roam1082 |     at add (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:4758:381)
+roam1082 |     at GoalSearch.launch (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:4766:184)
+roam1082 |     at plan (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6193:759)
+roam1082 |     at eval (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6322:424)
+roam1082 | groom TypeError: Cannot read properties of undefined (reading 'k')
+roam1082 |     at one (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3406:37)
+roam1082 |     at GoalSearch.betimes (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3432:162)
+roam1082 |     at GoalSearch.groom (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3458:49)
+roam1082 |     at post (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6125:653)
+roam1082 |     at plan (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6193:1023)
+roam1082 |     at eval (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6322:424)
+roam1082 | groom TypeError: Cannot read properties of undefined (reading 'k')
+roam1082 |     at one (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3406:37)
+roam1082 |     at GoalSearch.betimes (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3432:162)
+roam1082 |     at GoalSearch.groom (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3458:49)
+roam1082 |     at post (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6125:653)
+roam1082 |     at plan (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6298:896)
+roam1082 | g1 item_Hinder_Potion_III step 60 of 74 pools | 10 Iron_Arrows | first slots 0>25 0.5 s 0.0 h, 4 plans, 0.0 h 2 steps | 40 s
+roam1082 | g2 gp1m step 6 of 15 pools | own astro:Syllia:s0:7 + 1 Magic_Logs | first slots 0>26 0.5 s 35.0 h, 8 plans, 33.0 h 50 steps (of the first 20: 0 under a minute, 4 twice) | 1! slots 26>33: 32.8 -> 31.4 (0.3 s) | 2*: 31.2 -> 30.8 (0.3 s) | 82 s
+roam1082 | g3 kko pools | Crafting 80 + Runecrafting 60 + mastery Ent 99 + mastery OceanRafting 60 + Crafting 90 | first slots 48>66>72>78 2.7 s 348.7 h, 4 plans, 334.7 h 184 steps | 2: 334.5 -> 334.2 (1.2 s) | in 145*: 27.9 -> 24.8 (0.4 s) | 86 s
+roam1082 | games 4 plans anew 6 bad 0 longer 0 mean change -2.66 %, small steps 6, played after a repair 0, twice 9, slowest first plan 7.5 s, anew 12.7 s, 359 s of CPU
