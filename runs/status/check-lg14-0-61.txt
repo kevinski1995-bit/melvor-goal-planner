@@ -1,0 +1,15 @@
+0 2026-12-27T19:24:26 machine 7
+newb s57 | STAGES 5 s first 127.93 | 6.6 s better 127.39 | 14.7 s better 129.01 | 32.1 s better 128.61 | 42.7 s better 126.09 | 52.1 s better 125.75 | 60.5 s better 125.43 | 69.6 s better 125.22 | 78.2 s better 125.11 | 106 s done 125.12
+newb s57 | FIND same twice | g2 kko | all 60 hop 0 | step 29 of 309 at 5.61 h, takes 13.218 h | differs in gear,easy,food: GOLBIN until {"t":"xp","skill":"Thieving","xp":150872.000001,"level":54} (793.1 min), then GOLBIN until {"t":"xp","skill":"Thieving","xp":184040,"level":56} (147.4 min)
+newb s57 | FIND same twice | g2 kko | all 60 hop 0 | step 67 of 309 at 26.64 h, takes 0.48 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":2156} (28.8 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":4321} (40.4 min)
+newb s57 | FIND same twice | g2 kko | all 60 hop 0 | step 69 of 309 at 27.79 h, takes 0.834 h | differs in stock: Fire_Rune until {"t":"xp","skill":"Runecrafting","xp":20111.56318190266,"level":33} (50.0 min), then Fire_Rune until {"t":"xp","skill":"Runecrafting","xp":37583.7324,"level":40} (48.5 min)
+newb s57 | FIND same twice | g2 kko | all 60 hop 0 | step 110 of 309 at 38.13 h, takes 0.537 h | differs in gear,prayers,food,ch: combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1154,"level":10} (32.2 min), then combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1584.001,"level":12} (9.1 min)
+newb s57 | FIND tiny step | g2 kko | all 60 hop 0 | step 230 of 309 at 84.01 h, takes 0.003 h | combat:GiantCrab:Rapid until {"t":"xp","skill":"Ranged","xp":13363,"level":30} 9.5 s, n 0.2
+newb s57 | FIND collects too much | g2 kko | all 60 hop 0 | step 104 of 309 at 35.29 h, takes 1.866 h | Barbarian_Gloves 1, left over 1, 112 min
+newb s57 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 240 of 309 at 91.51 h, takes 0.282 h | Iron_Bar: 1 sold at step 185, 16.9 min to collect 2037
+newb s57 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 256 of 309 at 95.02 h, takes 0.891 h | Raw_Anglerfish: 57 sold at step 252, 53.5 min to collect 565
+newb s57 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 268 of 309 at 99.82 h, takes 0.063 h | Smoke_Rune: 1152 sold at step 185, 3.8 min to collect 457
+newb s57 | FIND made for nobody | g2 kko | all 60 hop 0 | step 104 of 309 at 35.29 h, takes 1.866 h | Barbarian_Gloves 1.00, 111.9 min
+newb s57 | g2 kko | all 60 | first slots 48>58 5 s 127.9 h, 10 plans, 125.1 h 309 steps (of the first 20: 0 under a minute, 1 twice) | 106 s
+newb s57 | FOUND in 309 steps: [["same twice",9],["tiny step",1],["collects too much",1],["sold, then collected",3],["made for nobody",1]]
+newb s57 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5 s, anew 0 s, 109 s of CPU
