@@ -1,0 +1,17 @@
+0 2026-12-27T19:24:46 machine 8
+oldb s57 | STAGES 6.8 s first 239.06 | 11.3 s better 238.60 | 32 s better 241.53 | 38.6 s better 239.96 | 60.5 s better 239.82 | 71.7 s better 239.27 | 81.6 s better 238.76 | 91.8 s better 238.09 | 103.2 s better 238.07 | 107.5 s done 238.07
+oldb s57 | FIND same twice | g3 kko | all 70 hop 0 | step 189 of 415 at 64.78 h, takes 0.151 h | differs in stock: Teak until {"t":"xp","skill":"Woodcutting","xp":134109.07365492848,"level":52} (9.1 min), then Teak until {"t":"xp","skill":"Woodcutting","xp":166636,"level":55} (76.0 min)
+oldb s57 | FIND same twice | g3 kko | all 70 hop 0 | step 215 of 415 at 79.46 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+oldb s57 | FIND same twice | g3 kko | all 70 hop 0 | step 270 of 415 at 122.22 h, takes 0.427 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.6 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+oldb s57 | FIND same twice | g3 kko | all 70 hop 0 | step 280 of 415 at 123.33 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+oldb s57 | FIND tiny step | g3 kko | all 70 hop 0 | step 52 of 415 at 21.85 h, takes 0.003 h | Raw_Fanfish until {"t":"gp","qty":10001} 10.0 s, n 2.4
+oldb s57 | FIND collects too much | g3 kko | all 70 hop 0 | step 251 of 415 at 112.82 h, takes 0.093 h | Elemental_Potion_III 190, left over 200, 6 min
+oldb s57 | FIND collects too much | g3 kko | all 70 hop 0 | step 280 of 415 at 123.33 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldb s57 | FIND earns too much | g3 kko | all 70 hop 0 | step 415 of 415 at 237.83 h, takes 0.236 h | steps for GP 1971 min bring 6401796, 2507120 left at the end
+oldb s57 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 235 of 415 at 101.33 h, takes 0.348 h | Ruby: 1 sold at step 196, 20.9 min to collect 71
+oldb s57 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 266 of 415 at 119.49 h, takes 2.403 h | Raw_Fanfish: 3 sold at step 53, 144.2 min to collect 3477
+oldb s57 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 269 of 415 at 122.14 h, takes 0.079 h | Coal_Ore: 2 sold at step 183, 4.7 min to collect 3079
+oldb s57 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 357 of 415 at 178.52 h, takes 0.236 h | Adamantite_Bar: 1 sold at step 83, 14.1 min to collect 868
+oldb s57 | g3 kko | all 70 | first slots 48>51>62 6.8 s 239.1 h, 10 plans, 238.1 h 415 steps | 108 s
+oldb s57 | FOUND in 415 steps: [["same twice",7],["tiny step",1],["collects too much",2],["earns too much",1],["sold, then collected",4]]
+oldb s57 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6.8 s, anew 0 s, 109 s of CPU
