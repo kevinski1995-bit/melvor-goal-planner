@@ -45,12 +45,15 @@ export async function setup(ctx) {
     w.postMessage({ type: 'init', tablesUrl: ctx.getResourceUrl('tables.json'), seedsUrl: ctx.getResourceUrl('seeds.json') })
   }
   /* more threads search for the same plan, each with chances of its own: the better of two searches is much closer to the best than one alone. Only the plans of the first thread are shown; what another one finds goes to it, and once the first round is over its best goes to the others. Browsers may name fewer processors than there are, so the number can be set */
-  const many = () => { const n = +get('threads', '0'), c = navigator.hardwareConcurrency || 2, gb = navigator.deviceMemory || 8, page = performance.memory ? performance.memory.usedJSHeapSize : 5e8, room = Math.max(1, Math.floor((3.4e9 - page) / 9e8)); return Math.min(n || (gb < 8 ? 1 : c >= 8 ? 3 : c >= 4 ? 2 : 1), room) }      // each takes about 0.8 GB, and the browser gives the whole tab 4 GB: game, other mods and all searches together. Beyond that it ends the page
+  /* memory: the browser gives the whole tab 4 GB for game, other mods and all searches together, and beyond that it ends the page. A search takes the more the longer the plan is: measured 0.8 GB with short plans and 1.4 GB with 350 steps, where three together had 3.5 GB. frail: the page was ended while several searches ran, so this time one has to do */
+  const BUSY = 'goalPlanner:searches', frail = (() => { try { return localStorage.getItem(BUSY) === '1' } catch { return false } })(), busy = (on) => { try { if (on) localStorage.setItem(BUSY, '1'); else localStorage.removeItem(BUSY) } catch { /* no room */ } }; window.addEventListener('pagehide', () => busy(false)); busy(false)
+  const each = (more) => { const n = S.plan ? S.plan.blocks.length - S.plan.ptr + more : 0; return n > 150 ? 1.7e9 : n > 60 ? 1.2e9 : 9e8 }
+  const many = (more = 0) => { const n = +get('threads', '0'), c = navigator.hardwareConcurrency || 2, gb = navigator.deviceMemory || 8, page = performance.memory ? performance.memory.usedJSHeapSize : 5e8, room = frail ? 1 : Math.max(1, Math.floor((3.4e9 - page) / each(more))); return Math.min(n || (gb < 8 ? 1 : c >= 8 ? 3 : c >= 4 ? 2 : 1), room) }
   /* crew: the others start only once there is a first plan. Until then the memory of the searches before has been given back */
   function help() {
     if (!crew) return
-    while (mates.length > many() - 1) mates.pop().w.terminate()
-    while (mates.length < many() - 1) {
+    while (mates.length > many() - 1) mates.pop().w.terminate(); busy(many() > 1)
+    while (mates.length < many(20) - 1) {      // a plan about as long as the limit does not end and start searches in turn
       const h = { n: mates.length + 1, up: false, w: new Worker(ctx.getResourceUrl('worker.js')) }; mates.push(h); const off = () => { h.w.terminate(); mates = mates.filter((x) => x !== h) }
       h.w.onerror = (e) => { console.warn('[Goal Planner] another search ended', e.message); off() }
       h.w.onmessage = ({ data: m }) => {
@@ -85,11 +88,11 @@ export async function setup(ctx) {
   function receive(m) {
     if (m.type === 'plan' || m.type === 'on' || m.type === 'work') S.heard = Date.now()
     if (m.type === 'plan') {
-      if (!crew) { crew = true; help() }
+      crew = true
       if (m.id === id && whole(m) < top) top = whole(m); if (m.id === id && (S.state === 'ready' || m.stage === 'done') && !m.rough) for (const h of mates) if (h.up) h.w.postMessage({ type: 'mate', id, genes: m.genes, loot: m.loot, seconds: m.seconds })
       if (!S.first) S.first = m.seconds; const left = S.plan && whole(S.plan) - (S.plan.blocks[S.plan.ptr] ? S.plan.blocks[S.plan.ptr].t : 0); if (!S.plan || !S.better || m.stage !== 'first' && whole(m) < (S.plan.id === m.id ? whole(S.plan) * 0.9995 : left * 0.99)) S.better = Date.now()      // when the last better plan was found
       const same = S.plan && S.plan.id === m.id, cur = S.plan && S.plan.blocks[S.plan.ptr], old = S.plan
-      G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, sold: m.sold, begun: m.begun, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, loot: m.loot, rough: m.rough, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }
+      G.setWant(m.masteries); S.plan = { id: m.id, seconds: m.seconds, sold: m.sold, begun: m.begun, blocks: m.blocks, genes: m.genes, masteries: m.masteries, roomy: m.roomy, loot: m.loot, rough: m.rough, ptr: 0, base: null, made: same ? S.plan.made : Date.now() - m.elapsed * 1000 }; help()
       S.info = { ...S.info, stage: m.stage, elapsed: m.elapsed, on: 0 }; if (m.stage === 'done') { S.state = 'ready'; S.firm = true }
       const b0 = m.blocks[0]; if (b0) { S.plan.base = G.baseline(b0); if (b0.skill && S.from) S.plan.base.xp = S.from[b0.skill] ?? S.plan.base.xp } advance(false)
       // the block that is running stays: a slightly better plan with another block (below 2 %) waits until it is finished and is then compared again

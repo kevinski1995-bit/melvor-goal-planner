@@ -5,7 +5,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const bank = () => game.bank, pl = () => game.combat.player, qty = (i) => (i ? bank().getQty(i) : 0), on = () => S.auto && !!S.plan
   /* a fight that the mod has started stays protected until it is over, also after a pause or when the plan is taken away in the middle of it */
   let ours = false; const safely = () => { if (on()) return true; if (ours && game.activeAction !== game.combat && game.activeAction !== game.thieving) ours = false; return ours }
-  let key = '', fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, want = null, cause = null, cleared = -1, pile = 0, full = 0
+  let key = '', refilled = null, fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, want = null, cause = null, cleared = -1, pile = 0, full = 0
   const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
   const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; settings(null); changed() }
   /* settings of the game that a block counts on: go on with a full bank (what the plan still needs has its slot, unless the plan was made as if there were enough), combination runes, perfect food, thieving that goes on after a stun. S.prefs keeps what the player had, for the end */
@@ -90,7 +90,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (b.raze !== undefined) { const a = game.agility; if (a.isActive && !a.stop()) return false; a.destroyObstacle(b.raze); return true }
     if (b.own) return b.own.filter((k) => !G.owned(k)).every((k) => own(k, b))
     if (b.item === CLUE) return clue(); const up = G.bought(b.item), i = G.item(b.item) || !up && G.chest(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.item.startsWith('pack:')) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + got; if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
-    if (b.charges) { const p = game.shop.purchases.find((p) => p.contains.itemCharges && p.contains.itemCharges.item === i); if (!p) return false; const n = Math.max(1, Math.round(b.qty / p.contains.itemCharges.quantity)); raise(gpOf(p, n), b); return buy(p, n) > 0 }
+    if (b.charges) { const p = game.shop.purchases.find((p) => p.contains.itemCharges && p.contains.itemCharges.item === i); if (!p) return false; const n = Math.max(1, Math.round(b.qty / p.contains.itemCharges.quantity)); raise(gpOf(p, n), b); const got = buy(p, n); if (got && got < n) b.qty = got * p.contains.itemCharges.quantity; return got > 0 }      // too few GP: as many packs as they buy, and the plan goes on
     const miss = Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6), p = seller(i); if (miss <= 0) return true
     if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); fetch(game.shop.getPurchaseCosts(p, n).getItemQuantityArray(), b); raise(gpOf(p, n), b); const got = buy(p, n); if (got && b.stock) S.gath[i.id] = (S.gath[i.id] || 0) + got * p.contains.items[0].quantity; if (got && got < n && n - got <= n / 10) b.until = G.stock().get(b.item) || 0; return got > 0 }      // bought for a step for GP
     const u = upgradeOf(i); if (!u) return false; const n = Math.ceil(miss / u.upgradedQuantity); fetch(u.itemCosts.map((z) => ({ item: z.item, quantity: z.quantity * n })), b); raise(n * u.currencyCosts.filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
@@ -408,6 +408,12 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     detour(b, { why: 'y_heal' }, Math.max(60, 1000 * (0.6 - p.hitpoints / p.stats.maxHitpoints))); return true
   }
 
+  /* the charges of the gloves can be used up a little before the step ends, since the plan counts in means: one more pack then, once in a step. With another pair for the end of the step they are meant to run out */
+  function refill(b, part) {
+    if (part > 0.98 || refilled === key) return; const l = b.gear || [], off = G.spare(l, b.passive), id = l.find((x) => G.charged(x) && !(game.itemCharges.getCharges(G.item(x)) > 0)); if (!id || off.length) return
+    const i = G.item(id), p = game.shop.purchases.find((x) => x.contains.itemCharges && x.contains.itemCharges.item === i); if (p && game.gp.amount >= gpOf(p, 1) && buy(p, 1)) refilled = key
+  }
+
   /* ---- while it runs */
   function keep(b, part) {
     const k = G.skill(b.skill); if (b.kind === 'combat') {
@@ -415,7 +421,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       if (c.paused) { const x = b.parts && phase(b); if (!x || dress(x)) { c.resumeDungeon(); guard() } }
       else if (!b.dungeon) { dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) { outfit(b); prayers(b.prayers) } else outfit(b, phase(b)); if (!b.parts) stance(b)
       if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item, b) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
-    } else { supply(b, part); dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
+    } else { supply(b, part); refill(b, part); dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
   }
   /* chests and tokens count at once in the plan. Of a chest that is a goal as many stay as the goals ask for, all others are opened */
   function open() {
