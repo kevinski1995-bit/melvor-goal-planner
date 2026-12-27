@@ -1,0 +1,11 @@
+0 2026-12-27T11:02:12 machine 0
+newsum8 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 57 of 83 at 30.04 h, takes 0.013 h | differs in inp,each: Mole until {"t":"xp","skill":"Summoning","xp":453.911276,"level":5} (0.8 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":250} (0.0 min)
+newsum8 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 27 of 83 at 16.01 h, takes 0.001 h | Normal until {"t":"xp","skill":"Woodcutting","xp":1154,"level":10} 2.4 s, n 1.0
+newsum8 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 64 of 83 at 30.93 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+newsum8 | FIND collects too much | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 74 of 83 at 37.37 h, takes 0.658 h | Raw_Fanfish 2517, left over 639, 46 min
+newsum8 | FIND earns too much | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 83 of 83 at 46.43 h, takes 0.08 h | steps for GP 1884 min bring 0, 46298 left at the end
+newsum8 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 49 of 83 at 29.44 h, takes 0.053 h | Normal_Logs: 115 sold at step 28, 3.2 min to collect 336
+newsum8 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 74 of 83 at 37.37 h, takes 0.658 h | Raw_Fanfish: 263 sold at step 39, 39.5 min to collect 552
+newsum8 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>19>30 2.4 s 60.7 h, 7 plans, 46.5 h 83 steps (of the first 20: 1 under a minute, 8 twice) | 42 s
+newsum8 | FOUND in 83 steps: [["same twice",1],["tiny step",2],["collects too much",1],["earns too much",1],["sold, then collected",2]]
+newsum8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 8, slowest first plan 2.4 s, anew 0 s, 44 s of CPU

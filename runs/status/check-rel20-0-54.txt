@@ -1,0 +1,6 @@
+0 2026-12-27T10:59:34 machine 0
+newmod | FIND names what is not there | g2 m_early-gp1m | 1000000 GP hop 0 | step 7 of 7 at 0.66 h, takes 6.678 h | gear Jeweled_Necklace (0.22, later 17.78) for MAN until {"t":"gp","qty":1000000}
+newmod | FIND same twice | g2 m_early-gp1m | 1000000 GP hop 0 | step 6 of 7 at 0.42 h, takes 0.237 h | differs in gear,food: MAN until {"t":"gp","qty":10007} (14.2 min), then MAN until {"t":"gp","qty":1000000} (400.7 min)
+newmod | g2 m_early-gp1m | 1000000 GP | first slots 2>10 2.6 s 7.3 h, 3 plans, 7.3 h 7 steps | 25 s
+newmod | FOUND in 7 steps: [["names what is not there",1],["same twice",1]]
+newmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 28 s of CPU
