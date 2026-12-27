@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T13:23",
- "stage": "check",
+ "time": "2026-12-27T13:28",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.2,
- "free": 13.3,
+ "load": 6.1,
+ "free": 8.4,
  "plans": [
-  "12:54:05 magic10    0.529 -> 0.529 h 19 blocks 8671 near 0.6",
-  "12:54:38 mast_Adamant_Crossbow_Head50 26.055 -> 25.859 h 58 blocks 576",
-  "12:55:29 magic30    2.101 -> 2.098 h 32 blocks 4923  2.1"
+  "13:26:16 magic60    18.678 -> 18.562 h 29 blocks 651",
+  "13:26:59 summ90     122.155 -> 121.689 h 110 blocks 881 | stretch 0.29/32 strive 0.18/32 forgo 0.00/4 later 0.00/0 guards 0.00/0 unload 0.00/0 sooner 0.00/15 omit 0.00/6 tidy 0.00/9 relay 0.00/1 kitchen 0.00/1 trim 0.00/",
+  "13:27:29 mast_Adamant_Helmet50 16.559 -> 16.557 h 54 blocks 633"
  ]
 }
