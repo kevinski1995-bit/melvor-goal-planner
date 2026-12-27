@@ -1,0 +1,16 @@
+0 2026-12-27T10:59:48 machine 30
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 56 of 102 at 7.22 h, takes 1.421 h | 73.8 of 68
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 57 of 102 at 8.64 h, takes 0.197 h | 74.8 of 68
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 58 of 102 at 8.84 h, takes 0.26 h | 74.8 of 68
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 59 of 102 at 9.1 h, takes 0.126 h | 75.8 of 68
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 9 of 102 at 0.51 h, takes 0.011 h | differs in stock: Bronze_Bar until {"t":"item","item":"Bronze_Bar","qty":32} (0.7 min), then Bronze_Bar until {"t":"item","item":"Bronze_Bar","qty":40} (0.3 min)
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 44 of 102 at 5.05 h, takes 0.002 h | differs in stock,side: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":1} (0.1 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":162} (25.3 min)
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 46 of 102 at 5.48 h, takes 0.086 h | differs in food,meal: combat:FrozenArcher:Rapid until {"t":"xp","skill":"Ranged","xp":25614.898693732765,"level":36} (5.2 min), then combat:FrozenArcher:Rapid until {"t":"xp","skill":"Ranged","xp":30450.7278,"level":38} (13.2 min)
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 62 of 102 at 9.3 h, takes 0.005 h | differs in stock sells Burnt_Cave_Fish 4,Leather_Body 49,Leather_Chaps 241: Headless_Arrows until {"t":"item","item":"Headless_Arrows","qty":145} (0.3 min), then Headless_Arrows until {"t":"item","item":"Headless_Arrows","qty":4028} (8.6 min)
+newtyp | FIND earns too much | g23 kko | Ranged 70 hop 0 | step 102 of 102 at 27.64 h, takes 0.447 h | steps for GP 18 min bring 76, 35722 left at the end
+newtyp | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 19 of 102 at 1.76 h, takes 0.43 h | Smithing to 41, needed 15, 26 min in all
+newtyp | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 76 of 102 at 12.49 h, takes 0.272 h | Cooking to 46, needed 17, 53 min in all
+newtyp | FIND tool later than it could be | g23 kko | Ranged 70 hop 0 | step 15 of 102 at 0.81 h, takes 0 h | shop:Steel_Pickaxe, 17.3 min of work before it
+newtyp | g23 kko | Ranged 70 | first 4.9 s 28.7 h, 6 plans, 28.1 h 102 steps (of the first 20: 6 under a minute, 2 twice) | 27 s
+newtyp | FOUND in 102 steps: [["bank over full",47],["same twice",6],["earns too much",1],["trains more than needed",2],["tool later than it could be",1]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 2, slowest first plan 4.9 s, anew 0 s, 29 s of CPU
