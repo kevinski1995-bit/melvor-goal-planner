@@ -1,0 +1,6 @@
+0 2026-12-27T14:28:43 machine 11
+newp s2 | FIND same twice | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 21 of 48 at 0.75 h, takes 0.021 h | differs in prayers,food,spell: combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1379.8485455320865,"level":11} (1.3 min), then combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1557.4200036026002,"level":11} (
+newp s2 | FIND same twice | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 47 of 48 at 4.12 h, takes 0.313 h | differs in prayers,ch: combat:GreenDragon:Stab until {"t":"xp","skill":"Attack","xp":15529.728245981796,"level":31} (18.8 min), then combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":50} (56.3 min)
+newp s2 | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones | first 5.9 s 6.1 h, 7 plans, 5.4 h 48 steps (of the first 20: 9 under a minute, 1 twice) | 61 s
+newp s2 | FOUND in 48 steps: [["same twice",2]]
+newp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 9, played after a repair 0, twice 1, slowest first plan 5.9 s, anew 0 s, 63 s of CPU
