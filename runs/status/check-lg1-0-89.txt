@@ -1,0 +1,9 @@
+0 2026-12-27T12:41:22 machine 42
+sum6 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 6 of 72 at 0.29 h, takes 0.004 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154,"level":10} 13.7 s, n 2.6
+sum6 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 56 of 72 at 31.37 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+sum6 | FIND earns too much | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 72 of 72 at 47.05 h, takes 0.072 h | steps for GP 1639 min bring 0, 14133 left at the end
+sum6 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 66 of 72 at 35.03 h, takes 2.003 h | Raw_Fanfish: 10 sold at step 30, 120.2 min to collect 1646
+sum6 | FIND trains more than needed | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 47 of 72 at 30.26 h, takes 0.21 h | Mining to 35, needed 30, 20 min in all
+sum6 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>16>27 2.8 s 60.6 h, 6 plans, 47.1 h 72 steps (of the first 20: 2 under a minute, 7 twice) | 41 s
+sum6 | FOUND in 72 steps: [["tiny step",2],["earns too much",1],["sold, then collected",1],["trains more than needed",1]]
+sum6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 7, slowest first plan 2.8 s, anew 0 s, 43 s of CPU
