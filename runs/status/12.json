@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T11:28",
- "stage": "check",
+ "time": "2026-12-27T11:33",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.5,
- "free": 14.4,
+ "load": 5.3,
+ "free": 7.8,
  "plans": [
-  "11:22:21 fletch60   9.397 -> 9.371 h 43 blocks 4017 mast_Mahogany99@1.7 9.4",
-  "11:22:40 item_Undead_Enhancement_Scroll 7.227 -> 7.177 h 75 blocks 721",
-  "11:23:31 fletch80   45.909 -> 45.904 h 43 blocks 1686  45.9"
+  "11:32:12 fletch90   90.318 -> 90.230 h 74 blocks 833 | tidy 0.06/21 sooner 0.02/32 strive 0.01/32 omit 0.00/12 hoist 0.00/2 coins 0.00/0 guards 0.00/2 anneal 0.00/15 later 0.00/1 trim 0.00/0 relay 0.00/1 invest 0.00/15 k",
+  "11:32:41 craft60    9.599 -> 9.599 h 37 blocks 1194",
+  "11:33:19 item_Undead_Enhancement_Superior 70.544 -> 69.816 h 135 blocks 13 | strive 0.61/30 tidy 0.05/11 forgo 0.02/5 omit 0.01/9 hoist 0.01/15 stretch 0.01/21 trim 0.01/0 sooner 0.01/15 invest 0.00/16 coins 0.00/0 later"
  ]
 }
