@@ -1,0 +1,13 @@
+0 2026-12-27T13:35:37 machine 0
+sum10 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 74 of 89 at 30.05 h, takes 0.055 h | differs in inp,each,easy: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":999} (3.3 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1001} (0.0 min)
+sum10 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 7 of 89 at 0.3 h, takes 0.003 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154.001,"level":10} 11.3 s, n 2.2
+sum10 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 19 of 89 at 3.28 h, takes 0.002 h | Raw_Salmon until {"t":"xp","skill":"Fishing","xp":37224,"level":40} 8.9 s, n 1.6
+sum10 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 37 of 89 at 16.99 h, takes 0.003 h | Raw_Fanfish until {"t":"gp","qty":2501} 10.5 s, n 1.9
+sum10 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 70 of 89 at 29.24 h, takes 0.001 h | Iron_Ore&Tin_Ore until {"t":"xp","skill":"Mining","xp":13363,"level":30} 3.7 s, n 1.4
+sum10 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 21 of 89 at 3.54 h, takes 0.172 h | Raw_Shrimp: 59 sold at step 8, 10.3 min to collect 128
+sum10 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 63 of 89 at 28.2 h, takes 0.307 h | Copper_Ore: 15 sold at step 2, 18.4 min to collect 435
+sum10 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 81 of 89 at 34.85 h, takes 1.213 h | Raw_Fanfish: 154 sold at step 53, 72.8 min to collect 999
+sum10 | FIND gloves in stock | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 79 of 89 at 34.23 h, takes 0 h | 1000 charges of Mining_Gloves after 159 min of Mahogany&Yew for money, the next step uses 825
+sum10 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>16>29 2.9 s 60.6 h, 7 plans, 47.9 h 89 steps (of the first 20: 3 under a minute, 7 twice) | 42 s
+sum10 | FOUND in 89 steps: [["same twice",1],["tiny step",4],["sold, then collected",3],["gloves in stock",1]]
+sum10 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 7, slowest first plan 2.9 s, anew 0 s, 44 s of CPU

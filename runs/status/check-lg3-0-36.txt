@@ -1,0 +1,5 @@
+0 2026-12-27T13:35:09 machine 0
+mod9 | FIND same twice | g17 m_thief-sum20 | Summoning 20 hop 0 | step 8 of 10 at 0.57 h, takes 0.008 h | differs in inp,each,easy: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":151} (0.5 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":469} (1.1 min)
+mod9 | g17 m_thief-sum20 | Summoning 20 | first 1.8 s 1.4 h, 5 plans, 0.9 h 10 steps (of the first 20: 2 under a minute, 1 twice) | 25 s
+mod9 | FOUND in 10 steps: [["same twice",1]]
+mod9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 1.8 s, anew 0 s, 27 s of CPU
