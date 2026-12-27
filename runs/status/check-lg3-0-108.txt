@@ -1,0 +1,6 @@
+0 2026-12-27T13:39:32 machine 0
+roam10 | g0 new | mastery Raw_Fanfish 50 + 1000 Willow_Logs | first slots 0>18 2.4 s 9.7 h, 3 plans, 9.8 h 34 steps (of the first 20: 1 under a minute, 9 twice) | 3*: 9.7 -> 9.7 (1.1 s) | 1: 9.6 -> 9.6 (0.6 s) | 82 s
+roam10 | g1 new pools | Slayer 60 + mastery Magic_Longbow 10 | first slots 0>10>16>22>28 3.9 s 100.6 h, 5 plans, 92.2 h 171 steps (of the first 20: 9 under a minute, 0 twice) | in 3*: 92.1 -> 91.4 (1.8 s) | in 47! slots 28>32: 87.8 -> 87.8 (6.2 s) | 110 s
+roam10 | BAD crash g1 new pools | Slayer 60 + mastery Magic_Longbow 10 | TypeError: x.map is not a function
+roam10 |     at between (/tmp/m17/roam_h.js:56:269)
+roam10 |     at main (/tmp/m17/roam_h.js:79:165)
