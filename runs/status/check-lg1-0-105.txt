@@ -1,0 +1,9 @@
+0 2026-12-27T12:40:53 machine 30
+typ5 | FIND bank over full | g0 kko | 10000000 GP hop 0 | step 10 of 20 at 4.11 h, takes 0 h | 70.9 of 68
+typ5 | FIND bank over full | g0 kko | 10000000 GP hop 0 | step 11 of 20 at 4.11 h, takes 0 h | 72.9 of 68
+typ5 | FIND bank over full | g0 kko | 10000000 GP hop 0 | step 12 of 20 at 4.11 h, takes 0.636 h | 72.9 of 69
+typ5 | FIND bank over full | g0 kko | 10000000 GP hop 0 | step 13 of 20 at 4.74 h, takes 0.288 h | 73.9 of 69
+typ5 | FIND trains more than needed | g0 kko | 10000000 GP hop 0 | step 19 of 20 at 17.19 h, takes 0.427 h | Herblore to 83, needed 71, 156 min in all
+typ5 | g0 kko | 10000000 GP | first slots 48>49>51 3.1 s 31.9 h, 6 plans, 27.9 h 20 steps (of the first 20: 0 under a minute, 1 twice) | 27 s
+typ5 | FOUND in 20 steps: [["bank over full",11],["trains more than needed",1]]
+typ5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.1 s, anew 0 s, 29 s of CPU

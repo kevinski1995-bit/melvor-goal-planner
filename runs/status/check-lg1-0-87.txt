@@ -1,0 +1,12 @@
+0 2026-12-27T12:41:23 machine 30
+sum5 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 29 of 99 at 5.79 h, takes 0 h | 89.9 of 88
+sum5 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 30 of 99 at 5.79 h, takes 0.082 h | 89.9 of 88
+sum5 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 31 of 99 at 5.88 h, takes 1.25 h | 90.7 of 88
+sum5 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 32 of 99 at 7.13 h, takes 0 h | 96.7 of 88
+sum5 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 90 of 99 at 59.36 h, takes 0.373 h | differs in gear: Mithril_Ore&Coal_Ore until {"t":"time"} (22.4 min), then Mithril_Ore&Coal_Ore until {"t":"item","item":"Mithril_Ore","qty":1401} (1.2 min)
+sum5 | FIND tiny step | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 15 of 99 at 0.47 h, takes 0.003 h | Water_Rune until {"t":"xp","skill":"Runecrafting","xp":969,"level":9} 10.3 s, n 5.2
+sum5 | FIND collects too much | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 7 of 99 at 0.08 h, takes 0.157 h | Iron_Ore 681, left over 717, 9 min
+sum5 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 87 of 99 at 57.84 h, takes 1.047 h | Mining to 56, needed 50, 63 min in all
+sum5 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 4 s 99.0 h, 5 plans, 79.2 h 99 steps (of the first 20: 6 under a minute, 0 twice) | 62 s
+sum5 | FOUND in 99 steps: [["bank over full",71],["same twice",1],["tiny step",1],["collects too much",1],["trains more than needed",1]]
+sum5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 4 s, anew 0 s, 64 s of CPU
