@@ -1,0 +1,13 @@
+0 2026-12-27T14:30:50 machine 6
+sum13 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 6 of 88 at 0.29 h, takes 0.004 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154,"level":10} 13.7 s, n 2.6
+sum13 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 35 of 88 at 17.22 h, takes 0.001 h | Normal until {"t":"xp","skill":"Woodcutting","xp":1154,"level":10} 4.8 s, n 1.7
+sum13 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 71 of 88 at 31.71 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+sum13 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 26 of 88 at 9.55 h, takes 0.172 h | Raw_Shrimp: 60 sold at step 7, 10.3 min to collect 109
+sum13 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 58 of 88 at 30.65 h, takes 0.052 h | Normal_Logs: 99 sold at step 44, 3.1 min to collect 118
+sum13 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 64 of 88 at 31.04 h, takes 0.164 h | Copper_Ore: 22 sold at step 59, 9.8 min to collect 471
+sum13 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 66 of 88 at 31.22 h, takes 0.165 h | Tin_Ore: 92 sold at step 59, 9.9 min to collect 596
+sum13 | FIND trains more than needed | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 74 of 88 at 32.06 h, takes 0.074 h | Mining to 35, needed 30, 26 min in all
+sum13 | FIND gloves in stock | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 76 of 88 at 33.19 h, takes 0 h | 2000 charges of Mining_Gloves after 64 min of Mahogany&Yew for money, the next step uses 1289
+sum13 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>20>32 4 s 60.7 h, 5 plans, 47.6 h 88 steps (of the first 20: 1 under a minute, 8 twice) | 46 s
+sum13 | FOUND in 88 steps: [["tiny step",3],["sold, then collected",4],["trains more than needed",1],["gloves in stock",1]]
+sum13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 8, slowest first plan 4 s, anew 0 s, 48 s of CPU
