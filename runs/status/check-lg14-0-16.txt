@@ -1,0 +1,22 @@
+0 2026-12-27T19:30:21 machine 34
+oldl s56 | STAGES 10.7 s first 453.73 | 15.2 s better 444.66 | 24.7 s better 444.73 | 52.4 s better 444.61 | 107.7 s better 443.90 | 130.2 s better 444.20 | 153 s better 443.72 | 163.6 s better 443.69 | 249.2 s done 443.53
+oldl s56 | FIND bank over full | g1 kko | all 80 hop 0 | step 297 of 581 at 171.71 h, takes 1.241 h | 101 of 100
+oldl s56 | FIND bank over full | g1 kko | all 80 hop 0 | step 328 of 581 at 187.5 h, takes 2.035 h | 101 of 100
+oldl s56 | FIND bank over full | g1 kko | all 80 hop 0 | step 365 of 581 at 227.36 h, takes 2.244 h | 101 of 100
+oldl s56 | FIND bank over full | g1 kko | all 80 hop 0 | step 498 of 581 at 364 h, takes 9.638 h | 101 of 100
+oldl s56 | FIND same twice | g1 kko | all 80 hop 0 | step 365 of 581 at 227.36 h, takes 2.244 h | differs in easy,prayers,tabs,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (134.6 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (18.0 min)
+oldl s56 | FIND same twice | g1 kko | all 80 hop 0 | step 386 of 581 at 250.5 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":302} (9.4 min)
+oldl s56 | FIND same twice | g1 kko | all 80 hop 0 | step 477 of 581 at 323.24 h, takes 6.562 h | differs in prayers,ch,leave: combat:Bandit:Slash until {"t":"xp","skill":"Strength","xp":404861.457,"level":63} (393.7 min), then combat:Bandit:Slash until {"t":"xp","skill":"Strength","xp":431678.597,"level":64} (28.6 min)
+oldl s56 | FIND same twice | g1 kko | all 80 hop 0 | step 497 of 581 at 362.29 h, takes 1.716 h | differs in anew,pot,ch,leave: combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":237776.629,"level":58} (102.9 min), then combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":1258731.18,"level":75} (578.3 min)
+oldl s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 60 of 581 at 27.11 h, takes 5.03 h | Message_In_A_Bottle 1, left over 1, 302 min
+oldl s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 248 of 581 at 120.32 h, takes 0.135 h | Burnt_Cave_Fish 0, left over 1, 8 min
+oldl s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 357 of 581 at 222.67 h, takes 0.72 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldl s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 427 of 581 at 288.68 h, takes 0.27 h | Bag_of_Flour 200, left over 3777, 16 min
+oldl s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 345 of 581 at 206.79 h, takes 1.748 h | Raw_Shark: 36 sold at step 25, 104.9 min to collect 1255
+oldl s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 400 of 581 at 264.86 h, takes 1.876 h | Coal_Ore: 1 sold at step 87, 112.6 min to collect 26224
+oldl s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 427 of 581 at 288.68 h, takes 0.27 h | Bag_of_Flour: 3064 sold at step 372, 16.2 min to collect 3580
+oldl s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 436 of 581 at 316.71 h, takes 0.09 h | Silver_Ore: 135 sold at step 89, 5.4 min to collect 1324
+oldl s56 | g1 kko | all 80 | first slots 48>49>80 10.7 s 453.7 h, 9 plans, 443.5 h 581 steps (of the first 20: 2 under a minute, 1 twice) | 250 s
+oldl s56 | FOUND in 581 steps: [["bank over full",4],["same twice",6],["collects too much",4],["sold, then collected",4]]
+oldl s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 10.7 s, anew 0 s, 251 s of CPU
+
