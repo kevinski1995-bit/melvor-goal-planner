@@ -1,0 +1,17 @@
+0 2026-12-27T19:01:23 machine 2
+oldt s51 | FIND same twice | g3 kko | all 50 hop 0 | step 58 of 252 at 10.81 h, takes 0.158 h | differs in stock: Herring until {"t":"item","item":"Herring","qty":144} (9.5 min), then Herring until {"t":"item","item":"Herring","qty":1039} (46.7 min)
+oldt s51 | FIND same twice | g3 kko | all 50 hop 0 | step 94 of 252 at 19.44 h, takes 0.109 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Bronze_Bar","qty":403} (6.5 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":466} (7.8 min)
+oldt s51 | FIND same twice | g3 kko | all 50 hop 0 | step 202 of 252 at 42.11 h, takes 0.01 h | differs in inp,each,easy sells Bobbys_Pocket 2,Tomatoes 3,Potatoes 8,Garum_Herb 84,Onions 4,Cabbage 4,Sweetcorn 2,Sourweed_Herb 39,Strawberries 2,Cherry 1,Watermelon 1,Mantalyme_Herb 27,Snape_Grass 1,Carrot 1,Lemontyle_Herb 21,Oxilyme_Herb 16,Poraxx_Herb 14,Pigtayle_Herb 13,
+oldt s51 | FIND same twice | g3 kko | all 50 hop 0 | step 205 of 252 at 43.01 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37509.007811737494,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37803.1960035453,"level":40} (3.4 min)
+oldt s51 | FIND tiny step | g3 kko | all 50 hop 0 | step 119 of 252 at 22.63 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+oldt s51 | FIND tiny step | g3 kko | all 50 hop 0 | step 249 of 252 at 61.78 h, takes 0.001 h | MERCHANT until {"t":"gp","qty":28139} 1.9 s, n 1.0
+oldt s51 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 102 of 252 at 19.78 h, takes 0.356 h | Potatoes: 6 sold at step 78, 21.4 min to collect 428
+oldt s51 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 106 of 252 at 20.65 h, takes 0.466 h | Potatoes: 3 sold at step 105, 28.0 min to collect 577
+oldt s51 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 240 of 252 at 59.78 h, takes 0.047 h | Potatoes: 4 sold at step 217, 2.8 min to collect 459
+oldt s51 | g3 kko | all 50 | first slots 48>49 5.2 s 63.9 h, 3 plans, 62.7 h 252 steps (of the first 20: 2 under a minute, 2 twice) | 48 s
+oldt s51 | FOUND in 252 steps: [["same twice",4],["tiny step",2],["sold, then collected",3]]
+oldt s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 5.2 s, anew 0 s, 49 s of CPU
+oldt s51 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 10 of 46 at 0.27 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 5.0 s, n 2.5
+oldt s51 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>51 2 s 29.1 h, 6 plans, 24.2 h 46 steps (of the first 20: 2 under a minute, 0 twice) | 41 s
+oldt s51 | FOUND in 46 steps: [["tiny step",1]]
+oldt s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 42 s of CPU
