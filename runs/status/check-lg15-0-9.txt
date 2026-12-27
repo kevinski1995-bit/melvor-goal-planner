@@ -1,0 +1,32 @@
+0 2026-12-27T19:49:14 machine 9
+new s5 | STAGES 12.9 s first 322.93 | 15.1 s better 314.39 | 20.5 s better 312.90 | 23.2 s better 309.99 | 35 s better 302.92 | 45.9 s better 301.98 | 57.3 s better 289.51 | 68.3 s better 285.58 | 79.4 s done 285.43
+new s5 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 145 of 272 at 117.25 h, takes 0.164 h | differs in stock,inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":3605} (9.9 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":4020} (1.4 min)
+new s5 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 148 of 272 at 118.49 h, takes 0.784 h | differs in stock,tabs: Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1464731.2719374688,"level":76} (47.0 min), then Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1986068,"level":80} (268.0 min)
+new s5 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 176 of 272 at 135.32 h, takes 0.044 h | differs in inp,each: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":786} (2.6 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":963} (0.6 min)
+new s5 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 178 of 272 at 135.37 h, takes 0.976 h | differs in tabs,easy: Raw_Lobster until {"t":"item","item":"Raw_Lobster","qty":776} (58.6 min), then Raw_Lobster until {"t":"item","item":"Raw_Lobster","qty":777} (0.1 min)
+new s5 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 66 of 272 at 13.76 h, takes 0 h | combat:MasterFarmer:Slash until {"t":"gp","qty":50001} 0.7 s, n 0.0
+new s5 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 234 of 272 at 161.04 h, takes 0.001 h | dungeon:Volcanic_Cave:Slash until {"t":"time"} 2.3 s, n 0.0
+new s5 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 82 of 272 at 16.48 h, takes 0.849 h | cleared:Undead_Graveyard 25, left over 25, 51 min
+new s5 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 272 of 272 at 282.99 h, takes 2.442 h | steps for GP 875 min bring 9282, 1464950 left at the end
+new s5 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 142 of 272 at 115.35 h, takes 0.887 h | Raw_Fanfish: 673 sold at step 141, 53.2 min to collect 767
+new s5 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 232 of 272 at 158.75 h, takes 2.291 h | Amulet_of_Strength: 12 sold at step 69, 137.4 min to collect 100
+new s5 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 244 of 272 at 212.19 h, takes 2.213 h | Astrology to 63, needed 60, 219 min in all
+new s5 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 195 of 272 at 144.97 h, takes 10.528 h | Fishing to 91, needed 85, 1057 min in all
+new s5 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 267 of 272 at 281.07 h, takes 1.887 h | Cooking to 65, needed 55, 113 min in all
+new s5 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>59 12.9 s 322.9 h, 9 plans, 285.4 h 272 steps (of the first 20: 4 under a minute, 1 twice) | 80 s
+new s5 | FOUND in 272 steps: [["same twice",8],["tiny step",2],["collects too much",1],["earns too much",1],["sold, then collected",2],["trains more than needed",3]]
+new s5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 12.9 s, anew 0 s, 81 s of CPU
+new s5 | AGAIN g0 75 s T 286.33 h 319 genes, slots 60
+new s5 | STAGES 3.2 s first 62.09 | 9.6 s better 61.98 | 15.7 s better 60.72 | 21.3 s better 55.06 | 34.3 s better 54.63 | 46.7 s better 54.39 | 60.4 s better 54.30 | 77.4 s done 54.29
+new s5 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 37 of 99 at 9.49 h, takes 0.013 h | differs in stock,inp,each: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":759} (0.8 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":761} (0.0 min)
+new s5 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 49 of 99 at 17.54 h, takes 0.084 h | differs in : Iron_Ore&Copper_Ore until {"t":"marks","mark":"Mole","qty":1} (5.0 min), then Iron_Ore&Copper_Ore until {"t":"xp","skill":"Mining","xp":13363,"level":30} (23.7 min)
+new s5 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 89 of 99 at 32.57 h, takes 0.004 h | differs in stock,inp,each sells Old_Boot 14,Old_Hat 14,Seaweed 14,Rusty_Key 14,Shell 14,Rope 14,Glass_Bottle 14,Rubber_Ducky 14,Topaz 5,Sapphire 4,Ruby 4,Emerald 2,Raw_Manta_Ray 288,Raw_Magic_Fish 447,Diamond 13,Manta_Ray 102: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":1629} (0.3 min), then Pig until {"t":"item"
+new s5 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 43 of 99 at 11.02 h, takes 2.162 h | Raw_Fanfish: 1200 sold at step 37, 129.7 min to collect 3619
+new s5 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 45 of 99 at 13.56 h, takes 3.047 h | Raw_Fanfish: 1037 sold at step 44, 182.8 min to collect 3934
+new s5 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 50 of 99 at 17.63 h, takes 0.394 h | Mining to 42, needed 30, 40 min in all
+new s5 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 29 of 99 at 5.97 h, takes 0.782 h | Woodcutting to 42, needed 35, 66 min in all
+new s5 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 70 of 99 at 26.08 h, takes 0.72 h | Cooking to 52, needed 50, 43 min in all
+new s5 | g4 kko | Summoning 80 | first slots 48>49 3.2 s 62.1 h, 8 plans, 54.3 h 99 steps (of the first 20: 1 under a minute, 1 twice) | 78 s
+new s5 | FOUND in 99 steps: [["same twice",3],["sold, then collected",2],["trains more than needed",3]]
+new s5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 3.2 s, anew 0 s, 79 s of CPU
+new s5 | AGAIN g4 75 s T 54.29 h 104 genes, slots 49
