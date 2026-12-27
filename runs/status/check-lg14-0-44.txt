@@ -1,0 +1,30 @@
+0 2026-12-27T19:26:55 machine 8
+oldb s56 | STAGES 8.7 s first 453.73 | 13.3 s better 444.66 | 21.7 s better 444.90 | 35.2 s better 444.67 | 56.2 s better 444.99 | 67.5 s better 441.81 | 101.2 s better 441.00 | 105.2 s done 441.00
+oldb s56 | FIND bank over full | g1 kko | all 80 hop 0 | step 330 of 575 at 189.81 h, takes 2.035 h | 101 of 100
+oldb s56 | FIND bank over full | g1 kko | all 80 hop 0 | step 370 of 575 at 228.52 h, takes 0.159 h | 101 of 100
+oldb s56 | FIND bank over full | g1 kko | all 80 hop 0 | step 490 of 575 at 362.44 h, takes 9.977 h | 101 of 100
+oldb s56 | FIND same twice | g1 kko | all 80 hop 0 | step 242 of 575 at 123.83 h, takes 0.002 h | differs in stock,inp,each: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":83} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":110} (0.1 min)
+oldb s56 | FIND same twice | g1 kko | all 80 hop 0 | step 347 of 575 at 208.62 h, takes 1.617 h | differs in gear: Fanfish until {"t":"time"} (97.0 min), then Fanfish until {"t":"xp","skill":"Cooking","xp":737627,"level":70} (209.1 min)
+oldb s56 | FIND same twice | g1 kko | all 80 hop 0 | step 367 of 575 at 225.16 h, takes 2.016 h | differs in easy,prayers,tabs,ch,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (121.0 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (35.6 min)
+oldb s56 | FIND same twice | g1 kko | all 80 hop 0 | step 388 of 575 at 249.8 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":302} (9.4 min)
+oldb s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 60 of 575 at 27.67 h, takes 6.743 h | Message_In_A_Bottle 1, left over 1, 560 min
+oldb s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 251 of 575 at 125.15 h, takes 0.176 h | Burnt_Cave_Fish 0, left over 1, 11 min
+oldb s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 358 of 575 at 220.32 h, takes 0.72 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldb s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 402 of 575 at 263.98 h, takes 1.979 h | Coal_Ore: 1 sold at step 87, 118.8 min to collect 26224
+oldb s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 431 of 575 at 314.78 h, takes 0.089 h | Silver_Ore: 1 sold at step 89, 5.4 min to collect 1324
+oldb s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 564 of 575 at 434.08 h, takes 0.134 h | Emerald: 932 sold at step 427, 8.1 min to collect 99
+oldb s56 | g1 kko | all 80 | first slots 48>49>12>26>80 8.7 s 453.7 h, 8 plans, 441.0 h 575 steps (of the first 20: 2 under a minute, 1 twice) | 106 s
+oldb s56 | FOUND in 575 steps: [["bank over full",3],["same twice",7],["collects too much",3],["sold, then collected",3]]
+oldb s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 8.7 s, anew 0 s, 107 s of CPU
+oldb s59 | STAGES 4.1 s first 129.27 | 8 s better 128.27 | 17.6 s better 127.98 | 37.5 s better 127.43 | 47.9 s better 126.66 | 58.1 s better 126.15 | 67.2 s better 126.03 | 98.2 s better 124.47 | 102.8 s better 124.41 | 107.3 s done 124.39
+oldb s59 | FIND same twice | g2 kko | all 60 hop 0 | step 159 of 309 at 55.15 h, takes 0.373 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":304} (22.4 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":531} (19.5 min)
+oldb s59 | FIND same twice | g2 kko | all 60 hop 0 | step 166 of 309 at 57 h, takes 0.041 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":1221} (2.5 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":3028} (6.0 min)
+oldb s59 | FIND same twice | g2 kko | all 60 hop 0 | step 169 of 309 at 57.22 h, takes 0.01 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":174} (0.6 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1387} (4.0 min)
+oldb s59 | FIND collects too much | g2 kko | all 60 hop 0 | step 110 of 309 at 35.83 h, takes 1.711 h | Barbarian_Gloves 1, left over 1, 103 min
+oldb s59 | FIND earns too much | g2 kko | all 60 hop 0 | step 309 of 309 at 124.35 h, takes 0.046 h | steps for GP 465 min bring 1145064, 345650 left at the end
+oldb s59 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 238 of 309 at 88.3 h, takes 0.325 h | Iron_Bar: 68 sold at step 225, 19.5 min to collect 2037
+oldb s59 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 252 of 309 at 91.74 h, takes 0.901 h | Raw_Anglerfish: 55 sold at step 248, 54.1 min to collect 600
+oldb s59 | FIND made for nobody | g2 kko | all 60 hop 0 | step 110 of 309 at 35.83 h, takes 1.711 h | Barbarian_Gloves 1.00, 102.7 min
+oldb s59 | g2 kko | all 60 | first slots 48>49 4.1 s 129.3 h, 10 plans, 124.4 h 309 steps (of the first 20: 1 under a minute, 1 twice) | 108 s
+oldb s59 | FOUND in 309 steps: [["same twice",3],["collects too much",1],["earns too much",1],["sold, then collected",2],["made for nobody",1]]
+oldb s59 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 4.1 s, anew 0 s, 109 s of CPU
