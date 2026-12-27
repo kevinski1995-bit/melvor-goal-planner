@@ -1438,7 +1438,7 @@ class Planner extends Core {
   }
   /* the food of a new fight is used up (e.hp: hitpoints that it still costs): the kind that is had most quickly at this place, or a part of it. What the plan of origin makes later on and never needs is only made earlier (adv: how much of that is used already). true: the list was changed, to be played again from block e.k on */
   larder(pl, e) {
-    const B = pl.from, [t, s0] = pl.snap[e.k], g = pl.genes[e.k], own_ = this.apart(g), st = own_ ? this.seen(s0, g) : s0, N = B ? B.genes.length : 0, T = this.T; let n = 0, b = N; while (n < b) { const m = n + b >> 1; if (B.snap[m][0] < t - 1) n = m + 1; else b = m } const old = B && B.snap[n][1].items; let best = null, own = null
+    const B = pl.from && pl.from.snap.length > pl.from.genes.length ? pl.from : null, [t, s0] = pl.snap[e.k], g = pl.genes[e.k], own_ = this.apart(g), st = own_ ? this.seen(s0, g) : s0, N = B ? B.genes.length : 0, T = this.T; let n = 0, b = N; while (n < b) { const m = n + b >> 1; if (B.snap[m][0] < t - 1) n = m + 1; else b = m } const old = B && B.snap[n][1].items; let best = null, own = null
     for (const [i] of T.food) {
       if (!(this.unit(i) < 1e16) || this.adv_.get(i) === Infinity) continue; const h = Math.min(this.foodHeal[i], e.cap), q = Math.max(1, e.hp / h * 1.02), free = B ? Math.min(q, B.snap[N][1].items[i] - old[i] - (this.adv_.get(i) || 0)) : 0, l = q <= 2e5 ? [[e.hp < 300 ? this.now(st, i, q) : this.fairly(pl, st, i, q), q, null]] : [], y = free > 0.12 * q ? this.sooner_(pl, st, n, i, free) : null; if (y) l.push([0.2 * y[0], free, y[1]])
       for (const [c, x, a] of l) { const z = [c / x / h, i, x, a]; if (!best || z[0] < best[0]) best = z; if (i === g.f && (!own || z[0] < own[0])) own = z }
