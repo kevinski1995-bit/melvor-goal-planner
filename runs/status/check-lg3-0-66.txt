@@ -1,0 +1,13 @@
+0 2026-12-27T13:35:12 machine 12
+typ8 | FIND names what is not there | g4 kko | Cooking 90 hop 0 | step 41 of 64 at 6.04 h, takes 25.859 h | gear Pirates_Lost_Ring (0.07, later 1.00) for Raw_Shark until {"t":"item","item":"Raw_Shark","qty":20162}
+typ8 | FIND bank over full | g4 kko | Cooking 90 hop 0 | step 42 of 64 at 31.9 h, takes 0.292 h | 76.9 of 69
+typ8 | FIND bank over full | g4 kko | Cooking 90 hop 0 | step 43 of 64 at 32.19 h, takes 0.157 h | 77.4 of 69
+typ8 | FIND bank over full | g4 kko | Cooking 90 hop 0 | step 44 of 64 at 32.35 h, takes 0.731 h | 77.6 of 69
+typ8 | FIND bank over full | g4 kko | Cooking 90 hop 0 | step 45 of 64 at 33.08 h, takes 0.235 h | 78.6 of 69
+typ8 | FIND sold, then collected | g4 kko | Cooking 90 hop 0 | step 41 of 64 at 6.04 h, takes 25.859 h | Raw_Shark: 139 sold at step 40, 1551.6 min to collect 20162
+typ8 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 17 of 64 at 2.91 h, takes 0.131 h | Mining to 24, needed 15, 16 min in all
+typ8 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 43 of 64 at 32.19 h, takes 0.157 h | Firemaking to 40, needed 35, 29 min in all
+typ8 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 24 of 64 at 3.55 h, takes 0.782 h | Woodcutting to 43, needed 35, 75 min in all
+typ8 | g4 kko | Cooking 90 | first slots 48>49 2.2 s 101.4 h, 7 plans, 92.3 h 64 steps (of the first 20: 2 under a minute, 4 twice) | 26 s
+typ8 | FOUND in 64 steps: [["names what is not there",1],["bank over full",23],["sold, then collected",1],["trains more than needed",3]]
+typ8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 2.2 s, anew 0 s, 27 s of CPU
