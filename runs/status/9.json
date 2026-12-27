@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T15:09",
- "stage": "check",
+ "time": "2026-12-27T15:14",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 5,
- "free": 7.8,
+ "jobs": 1,
+ "load": 6,
+ "free": 10.1,
  "plans": [
-  "14:42:57 wc20       0.318 -> 0.317 h 6 blocks 10394 wc70@0.0 0.3",
-  "14:43:29 own_astro_Tellus_s1_2 31.166 -> 31.166 h 17 blocks 5616",
-  "14:44:19 agi30      1.962 -> 1.962 h 5 blocks 6690 near 2.0"
+  "15:13:36 craft20    0.418 -> 0.418 h 7 blocks 2222",
+  "15:14:01 gp100k     1.892 -> 1.892 h 10 blocks 2545",
+  "15:14:27 own_astro_Tellus_s1_5 31.166 -> 31.151 h 18 blocks 20185  31.2"
  ]
 }
