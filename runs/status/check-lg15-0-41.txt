@@ -1,0 +1,15 @@
+0 2026-12-27T19:46:05 machine 5
+old s10 | STAGES 5.1 s first 379.80 | 8.2 s better 365.95 | 34.6 s better 351.49 | 38.2 s better 334.38 | 47.6 s better 332.25 | 52.1 s better 329.25 | 60.5 s better 325.30 | 65.4 s better 324.98 | 76.2 s done 324.98
+old s10 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 36 of 120 at 38.27 h, takes 10.408 h | differs in : Mahogany&Yew until {"t":"gp","qty":1590245} (624.5 min), then Mahogany&Yew until {"t":"time"} (411.9 min)
+old s10 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 59 of 120 at 79.08 h, takes 0.041 h | differs in prayers,ch: combat:Chicken:Slash until {"t":"time"} (2.5 min), then combat:Chicken:Slash until {"t":"item","item":"Bones","qty":248} (6.9 min)
+old s10 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 87 of 120 at 218.01 h, takes 0.575 h | differs in stock,gear: Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":4021362.7213077475,"level":87} (34.5 min), then Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":8771558,"level":95} (1009.5 min)
+old s10 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 100 of 120 at 251.19 h, takes 0.831 h | Raw_Shark: 3429 sold at step 13, 49.8 min to collect 1549
+old s10 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 101 of 120 at 252.02 h, takes 0.054 h | Teak_Logs: 2136 sold at step 21, 3.3 min to collect 684
+old s10 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 108 of 120 at 256.3 h, takes 0.898 h | Magic_Logs: 1 sold at step 91, 53.9 min to collect 500
+old s10 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 8 of 120 at 0.4 h, takes 0.353 h | Astrology to 56, needed 50, 45 min in all
+old s10 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 67 of 120 at 138.86 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+old s10 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 5.1 s 379.8 h, 9 plans, 325.0 h 120 steps (of the first 20: 0 under a minute, 1 twice) | 76 s
+old s10 | FOUND in 120 steps: [["same twice",3],["sold, then collected",3],["trains more than needed",2]]
+old s10 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.1 s, anew 0 s, 78 s of CPU
+old s10 | AGAIN g1 75 s T 325.00 h 144 genes, slots 51
+

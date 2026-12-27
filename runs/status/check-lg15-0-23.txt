@@ -1,0 +1,36 @@
+0 2026-12-27T19:48:01 machine 5
+old s7 | STAGES 5.2 s first 375.82 | 26.7 s better 363.01 | 37.5 s better 332.45 | 47 s better 329.90 | 75.4 s done 329.84
+old s7 | FIND names what is not there | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 87 of 133 at 198.58 h, takes 0.001 h | potion Controlled_Heat_Potion_II (0.73, later 0.73) for Oak_Logs until {"t":"xp","skill":"Firemaking","xp":13034431,"level":99}
+old s7 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 94 of 133 at 225.24 h, takes 2.83 h | differs in : Raw_Whale until {"t":"gp","qty":2409372} (169.8 min), then Raw_Whale until {"t":"time"} (6.4 min)
+old s7 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 122 of 133 at 255.51 h, takes 9.613 h | differs in gear: Cave_Fish until {"t":"xp","skill":"Cooking","xp":2669567.9,"level":82} (576.8 min), then Cave_Fish until {"t":"time"} (201.4 min)
+old s7 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 87 of 133 at 198.58 h, takes 0.001 h | Oak_Logs until {"t":"xp","skill":"Firemaking","xp":13034431,"level":99} 2.7 s, n 1.7
+old s7 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 82 of 133 at 134.75 h, takes 0.254 h | Maple_Logs: 1625 sold at step 35, 15.3 min to collect 299
+old s7 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 106 of 133 at 240.83 h, takes 0.903 h | Raw_Shark: 513 sold at step 37, 54.2 min to collect 1704
+old s7 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 108 of 133 at 242.03 h, takes 0.029 h | Teak_Logs: 1217 sold at step 33, 1.7 min to collect 501
+old s7 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 116 of 133 at 247.65 h, takes 0.036 h | Magic_Logs: 2 sold at step 97, 2.1 min to collect 500
+old s7 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 7 of 133 at 4.97 h, takes 2.312 h | Astrology to 51, needed 40, 150 min in all
+old s7 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 15 of 133 at 7.73 h, takes 0.477 h | Thieving to 12, needed 4, 37 min in all
+old s7 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 74 of 133 at 132.17 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+old s7 | FIND gloves in stock | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 128 of 133 at 270.9 h, takes 0 h | 14000 charges of Cooking_Gloves after 91 min of Raw_Whale for money, the next step uses 10412
+old s7 | FIND gloves in stock | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 131 of 133 at 299.23 h, takes 0 h | 5500 charges of Cooking_Gloves after 34 min of Raw_Whale for money, the next step uses 5858
+old s7 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 5.2 s 375.8 h, 5 plans, 329.8 h 133 steps (of the first 20: 0 under a minute, 2 twice) | 76 s
+old s7 | FOUND in 133 steps: [["names what is not there",1],["same twice",2],["tiny step",1],["sold, then collected",4],["trains more than needed",3],["gloves in stock",2]]
+old s7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.2 s, anew 0 s, 77 s of CPU
+old s7 | AGAIN g1 75 s T 329.85 h 182 genes, slots 51
+seedb s6 | STAGES 5.3 s first 133.49 | 7.5 s better 132.45 | 15 s better 131.89 | 34.4 s better 131.61 | 53.7 s better 131.49 | 65 s better 131.32 | 85 s better 130.10 | 96.3 s better 129.55 | 105.1 s done 129.55
+seedb s6 | FIND bank over full | g2 kko | all 60 hop 0 | step 206 of 339 at 65.13 h, takes 0.684 h | 83 of 82
+seedb s6 | FIND same twice | g2 kko | all 60 hop 0 | step 131 of 339 at 40.94 h, takes 0.419 h | differs in prayers,ch: combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1154,"level":10} (25.1 min), then combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1584.001,"level":12} (7.4 min)
+seedb s6 | FIND same twice | g2 kko | all 60 hop 0 | step 178 of 339 at 57.93 h, takes 0.372 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":304} (22.3 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1398} (90.9 min)
+seedb s6 | FIND same twice | g2 kko | all 60 hop 0 | step 247 of 339 at 80.17 h, takes 0.823 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (49.4 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (273.5 min)
+seedb s6 | FIND same twice | g2 kko | all 60 hop 0 | step 294 of 339 at 101.14 h, takes 0.885 h | differs in gear,pot,tabs,food,leave: combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":263939.21,"level":59} (53.1 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":273742,"level":60} (11.8 min)
+seedb s6 | FIND tiny step | g2 kko | all 60 hop 0 | step 193 of 339 at 61.55 h, takes 0.001 h | MARAUDER until {"t":"gp","qty":1592} 5.0 s, n 1.6
+seedb s6 | FIND tiny step | g2 kko | all 60 hop 0 | step 195 of 339 at 61.56 h, takes 0.002 h | GOLBIN until {"t":"gp","qty":599} 6.0 s, n 2.2
+seedb s6 | FIND collects too much | g2 kko | all 60 hop 0 | step 125 of 339 at 37.93 h, takes 1.748 h | Barbarian_Gloves 1, left over 1, 105 min
+seedb s6 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 68 of 339 at 25.2 h, takes 2.7 h | Stardust: 7 sold at step 38, 162.0 min to collect 200
+seedb s6 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 185 of 339 at 60.65 h, takes 0.174 h | Tin_Ore: 141 sold at step 184, 10.4 min to collect 3714
+seedb s6 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 214 of 339 at 68.26 h, takes 0.526 h | Steel_Bar: 38 sold at step 184, 31.6 min to collect 2179
+seedb s6 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 218 of 339 at 69.49 h, takes 0.923 h | Willow_Logs: 28 sold at step 184, 55.4 min to collect 5225
+seedb s6 | FIND made for nobody | g2 kko | all 60 hop 0 | step 125 of 339 at 37.93 h, takes 1.748 h | Barbarian_Gloves 1.00, 104.9 min
+seedb s6 | g2 kko | all 60 | first slots 48>51>62 5.3 s 133.5 h, 9 plans, 129.6 h 339 steps (of the first 20: 0 under a minute, 4 twice) | 105 s
+seedb s6 | FOUND in 339 steps: [["bank over full",1],["same twice",4],["tiny step",2],["collects too much",1],["sold, then collected",7],["made for nobody",1]]
+seedb s6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.3 s, anew 0 s, 107 s of CPU

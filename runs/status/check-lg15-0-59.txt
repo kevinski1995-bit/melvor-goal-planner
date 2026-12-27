@@ -1,0 +1,11 @@
+0 2026-12-27T19:46:06 machine 5
+old s13 | STAGES 4.3 s first 375.37 | 6.4 s better 363.20 | 31.8 s better 344.82 | 41.6 s better 336.48 | 47 s better 336.28 | 52.1 s better 335.86 | 57.1 s better 335.51 | 62.1 s better 333.98 | 66.7 s better 332.64 | 75.4 s done 332.52
+old s13 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 95 of 119 at 223.53 h, takes 0.095 h | differs in stock,gear: Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":3428389.360301021,"level":85} (5.7 min), then Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":8771558.001,"level":95} (1177.7 min)
+old s13 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 74 of 119 at 144.22 h, takes 0.002 h | Oak_Logs until {"t":"time"} 5.9 s, n 3.3
+old s13 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 104 of 119 at 258.72 h, takes 0.796 h | Raw_Shark: 499 sold at step 30, 47.7 min to collect 1493
+old s13 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 68 of 119 at 141.9 h, takes 0.114 h | Herblore to 27, needed 20, 18 min in all
+old s13 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 4.3 s 375.4 h, 10 plans, 332.5 h 119 steps (of the first 20: 1 under a minute, 4 twice) | 76 s
+old s13 | FOUND in 119 steps: [["same twice",1],["tiny step",1],["sold, then collected",1],["trains more than needed",1]]
+old s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 4.3 s, anew 0 s, 77 s of CPU
+old s13 | AGAIN g1 75 s T 332.53 h 170 genes, slots 51
+
