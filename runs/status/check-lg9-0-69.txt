@@ -1,0 +1,55 @@
+0 2026-12-27T17:36:44 machine 30
+news s16 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 2 of 62 at 0 h, takes 1.724 h | differs in food: MAN until {"t":"gp","qty":370328} (103.4 min), then MAN until {"t":"gp","qty":918985} (170.6 min)
+news s16 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 50 of 62 at 49.82 h, takes 0.158 h | differs in inp,each: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":2851} (9.5 min), then Ent until {"t":"time"} (3.7 min)
+news s16 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 62 of 62 at 76.08 h, takes 3.982 h | steps for GP 370 min bring 752003, 3615519 left at the end
+news s16 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>78 2.6 s 97.5 h, 7 plans, 80.1 h 62 steps (of the first 20: 0 under a minute, 4 twice) | 42 s
+news s16 | FOUND in 62 steps: [["same twice",2],["earns too much",1]]
+news s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 2.6 s, anew 0 s, 43 s of CPU
+news s16 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 70 of 87 at 55.26 h, takes 1.741 h | Mining to 57, needed 50, 122 min in all
+news s16 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 3 s 98.0 h, 6 plans, 78.2 h 87 steps (of the first 20: 3 under a minute, 0 twice) | 55 s
+news s16 | FOUND in 87 steps: [["trains more than needed",1]]
+news s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3 s, anew 0 s, 57 s of CPU
+newp s16 | g6 new | 200 Raw_Swordfish + 200 Raw_Lobster | first slots 0>11 3.8 s 7.0 h, 3 plans, 6.4 h 20 steps (of the first 20: 3 under a minute, 6 twice) | 40 s
+newp s16 | FOUND in 20 steps: []
+newp s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 6, slowest first plan 3.8 s, anew 0 s, 42 s of CPU
+news s17 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 35 of 89 at 4.67 h, takes 0.243 h | differs in prayers,food,ch,easy: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":4470,"level":20} (14.6 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":181080.6190151076,"level":55} (206.1 mi
+news s17 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 68 of 89 at 37.61 h, takes 0.643 h | Mining to 57, needed 50, 48 min in all
+news s17 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 3.2 s 98.0 h, 6 plans, 73.7 h 89 steps (of the first 20: 5 under a minute, 0 twice) | 53 s
+news s17 | FOUND in 89 steps: [["same twice",1],["trains more than needed",1]]
+news s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 0 s, 54 s of CPU
+newp s17 | FIND tiny step | g6 new | 200 Raw_Swordfish + 200 Raw_Lobster hop 0 | step 6 of 20 at 0.29 h, takes 0.004 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154.001,"level":10} 13.7 s, n 2.6
+newp s17 | g6 new | 200 Raw_Swordfish + 200 Raw_Lobster | first slots 0>11 3.7 s 7.0 h, 3 plans, 6.4 h 20 steps (of the first 20: 2 under a minute, 6 twice) | 40 s
+newp s17 | FOUND in 20 steps: [["tiny step",1]]
+newp s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 6, slowest first plan 3.7 s, anew 0 s, 42 s of CPU
+newx s18 | FIND trains more than needed | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 17 of 26 at 24.19 h, takes 4.333 h | Mining to 53, needed 50, 413 min in all
+newx s18 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 8 s 71.6 h, 4 plans, 52.2 h 26 steps (of the first 20: 0 under a minute, 1 twice) | 40 s
+newx s18 | FOUND in 26 steps: [["trains more than needed",1]]
+newx s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 8 s, anew 0 s, 42 s of CPU
+newm s16 | FIND tiny step | g7 m_fresh-shark | 200 Shark hop 0 | step 3 of 38 at 0.15 h, takes 0.003 h | MAN until {"t":"gp","qty":101} 11.1 s, n 2.5
+newm s16 | FIND earns too much | g7 m_fresh-shark | 200 Shark hop 0 | step 38 of 38 at 11.54 h, takes 1.503 h | steps for GP 175 min bring 197028, 286527 left at the end
+newm s16 | FIND trains more than needed | g7 m_fresh-shark | 200 Shark hop 0 | step 36 of 38 at 9.93 h, takes 1.604 h | Thieving to 52, needed 34, 328 min in all
+newm s16 | g7 m_fresh-shark | 200 Shark | first slots 0>6>17>24>26 2.4 s 16.5 h, 6 plans, 13.0 h 38 steps (of the first 20: 1 under a minute, 2 twice) | 26 s
+newm s16 | FOUND in 38 steps: [["tiny step",1],["earns too much",1],["trains more than needed",1]]
+newm s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 2.4 s, anew 0 s, 27 s of CPU
+newt s16 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 9 of 49 at 0.27 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 4.8 s, n 2.4
+newt s16 | FIND part of a piece | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 32 of 49 at 4.96 h, takes 0.167 h | 0.15 Rune_Battleaxe
+newt s16 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>51 2 s 29.1 h, 5 plans, 24.7 h 49 steps (of the first 20: 2 under a minute, 0 twice) | 32 s
+newt s16 | FOUND in 49 steps: [["tiny step",1],["part of a piece",1]]
+newt s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 33 s of CPU
+newm s17 | g15 m_thief-herb40 | Herblore 40 | first slots 12>23 1.5 s 4.5 h, 7 plans, 3.8 h 21 steps (of the first 20: 5 under a minute, 0 twice) | 25 s
+newm s17 | FOUND in 21 steps: []
+newm s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 1.5 s, anew 0 s, 26 s of CPU
+newt s17 | FIND same twice | g22 kko | Fishing 99 hop 0 | step 16 of 20 at 14.62 h, takes 2.308 h | differs in gear: Raw_Manta_Ray until {"t":"gp","qty":970668} (138.5 min), then Raw_Manta_Ray until {"t":"gp","qty":6618367} (834.5 min)
+newt s17 | g22 kko | Fishing 99 | first slots 48>75 1.5 s 50.0 h, 3 plans, 49.7 h 20 steps (of the first 20: 1 under a minute, 3 twice) | 25 s
+newt s17 | FOUND in 20 steps: [["same twice",1]]
+newt s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 1.5 s, anew 0 s, 27 s of CPU
+newt s18 | FIND tiny step | g5 kko | Summoning 60 hop 0 | step 5 of 41 at 0.05 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":251} 7.7 s, n 1.0
+newt s18 | FIND tiny step | g5 kko | Summoning 60 hop 0 | step 39 of 41 at 6.54 h, takes 0.004 h | Raw_Shark until {"t":"gp","qty":2820} 14.8 s, n 2.1
+newt s18 | FIND collects too much | g5 kko | Summoning 60 hop 0 | step 37 of 41 at 6.45 h, takes 0.089 h | Raw_Shrimp 63, left over 63, 5 min
+newt s18 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 26 of 41 at 2.96 h, takes 0.524 h | Raw_Shark: 177 sold at step 25, 31.4 min to collect 289
+newt s18 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 34 of 41 at 5.64 h, takes 0.612 h | Raw_Shark: 525 sold at step 31, 36.7 min to collect 736
+newt s18 | FIND trains more than needed | g5 kko | Summoning 60 hop 0 | step 15 of 41 at 0.71 h, takes 0.131 h | Mining to 37, needed 20, 16 min in all
+newt s18 | FIND made for nobody | g5 kko | Summoning 60 hop 0 | step 37 of 41 at 6.45 h, takes 0.089 h | Raw_Shrimp 95.42, 5.4 min
+newt s18 | g5 kko | Summoning 60 | first 4.5 s 17.3 h, 7 plans, 10.6 h 41 steps (of the first 20: 3 under a minute, 5 twice) | 28 s
+newt s18 | FOUND in 41 steps: [["tiny step",2],["collects too much",1],["sold, then collected",2],["trains more than needed",1],["made for nobody",1]]
+newt s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 5, slowest first plan 4.5 s, anew 0 s, 29 s of CPU
