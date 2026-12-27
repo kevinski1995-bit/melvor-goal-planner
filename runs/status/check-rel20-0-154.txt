@@ -1,0 +1,12 @@
+0 2026-12-27T11:01:29 machine 10
+newsum8 | FIND bank over full | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 90 of 92 at 62.4 h, takes 0.784 h | 46.0 of 43
+newsum8 | FIND bank over full | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 91 of 92 at 63.19 h, takes 15.542 h | 45.6 of 43
+newsum8 | FIND bank over full | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 92 of 92 at 78.73 h, takes 21.524 h | 49.0 of 43
+newsum8 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 43 of 92 at 39.6 h, takes 1.905 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (114.3 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+newsum8 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 30 of 92 at 17.47 h, takes 4.591 h | Iron_Ore: 7 sold at step 9, 275.5 min to collect 20003
+newsum8 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 50 of 92 at 42.44 h, takes 0.753 h | Mithril_Ore: 110 sold at step 39, 45.2 min to collect 3007
+newsum8 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 51 of 92 at 43.19 h, takes 3.401 h | Coal_Ore: 118 sold at step 9, 204.1 min to collect 12025
+newsum8 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 85 of 92 at 58.5 h, takes 1.548 h | Fishing to 76, needed 55, 383 min in all
+newsum8 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>8>23 1.8 s 101.6 h, 4 plans, 100.3 h 92 steps (of the first 20: 1 under a minute, 6 twice) | 40 s
+newsum8 | FOUND in 92 steps: [["bank over full",3],["same twice",1],["sold, then collected",3],["trains more than needed",1]]
+newsum8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 1.8 s, anew 0 s, 42 s of CPU

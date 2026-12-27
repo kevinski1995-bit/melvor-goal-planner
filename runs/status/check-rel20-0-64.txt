@@ -1,0 +1,7 @@
+0 2026-12-27T10:59:39 machine 10
+newmod | FIND same twice | g12 m_mid-sum60 | Summoning 60 hop 0 | step 12 of 17 at 1.08 h, takes 0.354 h | differs in tabs,easy: Raw_Shark until {"t":"xp","skill":"Fishing","xp":1258233.6560477687,"level":75} (21.2 min), then Raw_Shark until {"t":"item","item":"Raw_Shark","qty":465} (24.4 min)
+newmod | FIND same twice | g12 m_mid-sum60 | Summoning 60 hop 0 | step 13 of 17 at 1.44 h, takes 0.407 h | differs in tabs,easy: Raw_Shark until {"t":"item","item":"Raw_Shark","qty":465} (24.4 min), then Raw_Shark until {"t":"item","item":"Raw_Shark","qty":473} (1.0 min)
+newmod | FIND trains more than needed | g12 m_mid-sum60 | Summoning 60 hop 0 | step 12 of 17 at 1.08 h, takes 0.354 h | Fishing to 77, needed 70, 21 min in all
+newmod | g12 m_mid-sum60 | Summoning 60 | first 3 s 9.2 h, 8 plans, 5.8 h 17 steps (of the first 20: 3 under a minute, 2 twice) | 25 s
+newmod | FOUND in 17 steps: [["same twice",2],["trains more than needed",1]]
+newmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 3 s, anew 0 s, 27 s of CPU
