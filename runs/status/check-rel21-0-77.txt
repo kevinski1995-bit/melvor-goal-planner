@@ -1,0 +1,14 @@
+0 2026-12-27T11:25:32 machine 5
+newsum7 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 35 of 88 at 3.17 h, takes 1.903 h | 90.3 of 88
+newsum7 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 36 of 88 at 5.07 h, takes 5.354 h | 94.3 of 88
+newsum7 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 37 of 88 at 10.43 h, takes 0 h | 102.7 of 88
+newsum7 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 38 of 88 at 10.43 h, takes 0.52 h | 103.7 of 88
+newsum7 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 38 of 88 at 10.43 h, takes 0.52 h | differs in easy,prayers,ch,leave: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":17431.928508131423,"level":32} (31.2 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":37224,"level":40} (114.0 m
+newsum7 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 71 of 88 at 51.25 h, takes 0.257 h | differs in stock: Mithril_Ore&Rune_Essence until {"t":"item","item":"Mithril_Ore","qty":444} (15.4 min), then Mithril_Ore&Rune_Essence until {"t":"item","item":"Mithril_Ore","qty":3077} (64.9 min)
+newsum7 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 74 of 88 at 52.58 h, takes 0.036 h | differs in stock sells Mithril_Arrows 1,Topaz_Bolts 1,Willow_Tree_Seed 57,Diamond 1,Maple_Tree_Seed 36,Manta_Ray 1,Whale 1,Yew_Tree_Seed 12,Magic_Tree_Seed 3: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":999} (2.
+newsum7 | FIND collects too much | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 32 of 88 at 2.64 h, takes 0.367 h | currency:SlayerCoins 8952, left over 169703, 22 min
+newsum7 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 69 of 88 at 49.99 h, takes 1.258 h | Mining to 56, needed 50, 77 min in all
+newsum7 | FIND made for nobody | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 67 of 88 at 48.91 h, takes 0.017 h | Raw_Beef 24.00, 1.0 min
+newsum7 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first slots 68>69 3.7 s 98.9 h, 6 plans, 73.3 h 88 steps (of the first 20: 3 under a minute, 0 twice) | 61 s
+newsum7 | FOUND in 88 steps: [["bank over full",54],["same twice",3],["collects too much",1],["trains more than needed",1],["made for nobody",1]]
+newsum7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3.7 s, anew 0 s, 62 s of CPU
