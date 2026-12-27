@@ -1,0 +1,5 @@
+0 2026-12-27T14:29:22 machine 12
+typ11 | FIND same twice | g16 kko | Prayer 60 hop 0 | step 15 of 73 at 1.21 h, takes 0.125 h | differs in prayers,food,ch: combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":6312.891079329056,"level":23} (7.5 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":15432.36375862578,"level":31} (50.1 min)
+typ11 | g16 kko | Prayer 60 | first slots 48>49 3.3 s 26.0 h, 5 plans, 23.6 h 73 steps (of the first 20: 1 under a minute, 2 twice) | 26 s
+typ11 | FOUND in 73 steps: [["same twice",1]]
+typ11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 3.3 s, anew 0 s, 27 s of CPU
