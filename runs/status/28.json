@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T14:39",
+ "time": "2026-12-27T14:44",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.1,
- "free": 7.2,
+ "load": 4.7,
+ "free": 7.1,
  "plans": [
-  "14:36:27 item_Burning_Madness_Gloves 1268.720 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)",
-  "14:37:05 item_Gods_Enhancement_Superior 947.208 -> 943.035 h 479 blocks 37 | looks 1.70/8 later 1.10/6 sooner 0.75/15 stretch 0.42/15 tidy 0.15/15 trim 0.04/1 unload 0.01/11 relay 0.00/13 omit 0.00/18 coins 0.00/0 hoist ",
-  "14:37:37 item_Lucky_Herb_Potion_IV 53.943 -> 53.629 h 36 blocks 190"
+  "14:40:31 item_Relentless_Fury_Ring 1103.545 -> 1103.240 h 578 blocks 42  1103.5 | looks 0.10/15 sooner 0.06/15 later 0.06/14 stretch 0.04/18 trim 0.01/3 tidy 0.00/5 relay 0.00/8 kitchen 0.00/2 invest 0.00/18 coins 0.00/3",
+  "14:41:11 item_Lumberjacks_Top 35.246 -> 33.882 h 79 blocks 454 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "14:43:47 item_Poison_Virulence_Gloves 1024.259 -> 1021.646 h 502 blocks 111 | stretch 2.01/17 looks 0.32/15 kitchen 0.20/1 hoist 0.03/7 later 0.01/8 tidy 0.00/16 omit 0.00/15 coins 0.00/0 guards 0.00/2 unload 0.00/11 rel"
  ]
 }
