@@ -1,0 +1,13 @@
+0 2026-12-27T14:26:07 machine 3
+newp s1 | FIND tool without use | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 47 of 77 at 11.57 h, takes 0 h | shop:Iron_Fishing_Rod
+newp s1 | FIND tool without use | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 54 of 77 at 13.2 h, takes 0 h | shop:Steel_Fishing_Rod
+newp s1 | FIND tool without use | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 54 of 77 at 13.2 h, takes 0 h | shop:Black_Fishing_Rod
+newp s1 | FIND tool without use | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 55 of 77 at 13.2 h, takes 0 h | shop:Mithril_Fishing_Rod
+newp s1 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 59 of 77 at 13.28 h, takes 0.284 h | differs in food: MERCHANT until {"t":"gp","qty":81287} (17.0 min), then MERCHANT until {"t":"gp","qty":304743} (49.9 min)
+newp s1 | FIND earns too much | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 77 of 77 at 21.46 h, takes 2.939 h | steps for GP 138 min bring 226473, 475559 left at the end
+newp s1 | FIND sold, then collected | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 62 of 77 at 14.4 h, takes 0.276 h | Raw_Beef: 33 sold at step 61, 16.5 min to collect 237
+newp s1 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 14 of 77 at 2.27 h, takes 0.349 h | Cooking to 51, needed 17, 22 min in all
+newp s1 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 75 of 77 at 19.08 h, takes 2.382 h | Thieving to 59, needed 31, 332 min in all
+newp s1 | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed | first 8.6 s 30.1 h, 10 plans, 24.4 h 77 steps (of the first 20: 3 under a minute, 0 twice) | 62 s
+newp s1 | FOUND in 77 steps: [["tool without use",4],["same twice",1],["earns too much",1],["sold, then collected",1],["trains more than needed",2]]
+newp s1 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 8.6 s, anew 0 s, 65 s of CPU

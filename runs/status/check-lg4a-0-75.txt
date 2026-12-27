@@ -1,0 +1,8 @@
+0 2026-12-27T14:28:05 machine 3
+newp s2 | FIND same twice | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 21 of 44 at 1.24 h, takes 0.374 h | differs in stock,food,ch,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":245} (22.5 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":301} (5.3 min)
+newp s2 | FIND same twice | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 23 of 44 at 1.7 h, takes 0.08 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":6157.52587,"level":22} (4.8 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":18247,"level":33} (16.1 min)
+newp s2 | FIND same twice | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 43 of 44 at 6.43 h, takes 0.78 h | differs in food,meal: combat:MasterFarmer:Stab until {"t":"item","item":"Snape_Grass_Seed","qty":59} (46.8 min), then combat:MasterFarmer:Stab until {"t":"item","item":"Snape_Grass_Seed","qty":60} (4.0 min)
+newp s2 | FIND trains more than needed | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 24 of 44 at 1.78 h, takes 0.268 h | Cooking to 35, needed 17, 22 min in all
+newp s2 | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed | first 9 s 8.7 h, 10 plans, 7.3 h 44 steps (of the first 20: 4 under a minute, 3 twice) | 61 s
+newp s2 | FOUND in 44 steps: [["same twice",3],["trains more than needed",1]]
+newp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 3, slowest first plan 9 s, anew 0 s, 63 s of CPU
