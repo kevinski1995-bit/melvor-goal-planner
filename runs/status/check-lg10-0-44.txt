@@ -1,0 +1,35 @@
+0 2026-12-27T18:06:45 machine 8
+newv s20 | FIND trains more than needed | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+newv s20 | FIND gloves in stock | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s20 | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s20 | FOUND in 66 steps: [["trains more than needed",1],["gloves in stock",1]]
+newv s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 7.2 s, anew 0 s, 64 s of CPU
+newp s19 | FIND trains more than needed | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 18 of 38 at 1.58 h, takes 0.349 h | Cooking to 51, needed 17, 22 min in all
+newp s19 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first 7.7 s 24.3 h, 5 plans, 14.8 h 38 steps (of the first 20: 1 under a minute, 0 twice) | 42 s
+newp s19 | FOUND in 38 steps: [["trains more than needed",1]]
+newp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.7 s, anew 0 s, 44 s of CPU
+oldp s20 | FIND trains more than needed | g4 new | 20 Diamond + 30 Ruby + 40 Emerald + 50 Sapphire hop 0 | step 11 of 22 at 1.69 h, takes 1.735 h | Mining to 51, needed 40, 162 min in all
+oldp s20 | g4 new | 20 Diamond + 30 Ruby + 40 Emerald + 50 Sapphire | first slots 0>6 7.8 s 6.3 h, 4 plans, 6.3 h 22 steps (of the first 20: 2 under a minute, 2 twice) | 41 s
+oldp s20 | FOUND in 22 steps: [["trains more than needed",1]]
+oldp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 7.8 s, anew 0 s, 43 s of CPU
+newm s19 | FIND tiny step | g8 m_fresh-wc50 | Woodcutting 50 hop 0 | step 1 of 13 at 0 h, takes 0.002 h | Deedree until {"t":"gp","qty":51} 7.3 s, n 2.4
+newm s19 | g8 m_fresh-wc50 | Woodcutting 50 | first 2.1 s 4.8 h, 3 plans, 4.8 h 13 steps (of the first 20: 2 under a minute, 4 twice) | 25 s
+newm s19 | FOUND in 13 steps: [["tiny step",1]]
+newm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 2.1 s, anew 0 s, 27 s of CPU
+oldt s19 | FIND earns too much | g10 kko | Agility 60 hop 0 | step 19 of 19 at 5.02 h, takes 9.85 h | steps for GP 169 min bring 0, 249810 left at the end
+oldt s19 | g10 kko | Agility 60 | first 3.1 s 16.0 h, 6 plans, 14.9 h 19 steps (of the first 20: 0 under a minute, 1 twice) | 26 s
+oldt s19 | FOUND in 19 steps: [["earns too much",1]]
+oldt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.1 s, anew 0 s, 28 s of CPU
+oldt s20 | FIND same twice | g3 kko | all 50 hop 0 | step 54 of 256 at 10.05 h, takes 0.966 h | differs in stock: Raw_Herring until {"t":"item","item":"Raw_Herring","qty":829} (57.9 min), then Raw_Herring until {"t":"item","item":"Raw_Herring","qty":1148} (21.1 min)
+oldt s20 | FIND same twice | g3 kko | all 50 hop 0 | step 56 of 256 at 11.37 h, takes 0.158 h | differs in stock: Herring until {"t":"item","item":"Herring","qty":144} (9.5 min), then Herring until {"t":"item","item":"Herring","qty":349} (11.5 min)
+oldt s20 | FIND same twice | g3 kko | all 50 hop 0 | step 97 of 256 at 19.82 h, takes 0.109 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Bronze_Bar","qty":403} (6.5 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":466} (7.8 min)
+oldt s20 | FIND same twice | g3 kko | all 50 hop 0 | step 203 of 256 at 43.5 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37511.79599142498,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37808.855462143205,"level":40} (3.4 min)
+oldt s20 | FIND tiny step | g3 kko | all 50 hop 0 | step 120 of 256 at 22.92 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+oldt s20 | FIND collects too much | g3 kko | all 50 hop 0 | step 202 of 256 at 42.9 h, takes 0.595 h | Barbarian_Gloves 0, left over 1, 36 min
+oldt s20 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 105 of 256 at 20.16 h, takes 0.356 h | Potatoes: 26 sold at step 75, 21.4 min to collect 428
+oldt s20 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 245 of 256 at 61.09 h, takes 0.047 h | Potatoes: 4 sold at step 220, 2.8 min to collect 459
+oldt s20 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 252 of 256 at 62.56 h, takes 0.147 h | Raw_Shark: 22 sold at step 42, 8.8 min to collect 81
+oldt s20 | g3 kko | all 50 | first slots 48>50 4.6 s 64.2 h, 4 plans, 63.9 h 256 steps (of the first 20: 0 under a minute, 1 twice) | 33 s
+oldt s20 | FOUND in 256 steps: [["same twice",5],["tiny step",1],["collects too much",1],["sold, then collected",3]]
+oldt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.6 s, anew 0 s, 34 s of CPU
+
