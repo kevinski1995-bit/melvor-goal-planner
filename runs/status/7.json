@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T20:31",
- "stage": "plans",
+ "time": "2026-12-27T20:36",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.6,
- "free": 6.9,
+ "jobs": 4,
+ "load": 6.6,
+ "free": 6.4,
  "plans": [
-  "20:27:20 def40      4.488 -> 4.488 h 36 blocks 814",
   "20:28:08 def50      8.509 -> 8.474 h 42 blocks 1280 near 10.5",
-  "20:30:24 mast_Gold_Diamond_Ring99 157.216 -> 122.094 h 108 blocks 824 | strive 34.89/38 tidy 0.19/12 anneal 0.04/30 trim 0.01/0 forgo 0.00/19 hoist 0.00/1 coins 0.00/0 looks 0.00/0 kitchen 0.00/0 relay 0.00/0 sooner 0.00"
+  "20:30:24 mast_Gold_Diamond_Ring99 157.216 -> 122.094 h 108 blocks 824 | strive 34.89/38 tidy 0.19/12 anneal 0.04/30 trim 0.01/0 forgo 0.00/19 hoist 0.00/1 coins 0.00/0 looks 0.00/0 kitchen 0.00/0 relay 0.00/0 sooner 0.00",
+  "20:31:16 def60      17.810 -> 17.800 h 61 blocks 1187  17.8"
  ]
 }
