@@ -1,0 +1,38 @@
+0 2026-12-27T18:07:41 machine 13
+oldx s19 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 68 of 68 at 23.08 h, takes 3.361 h | steps for GP 358 min bring 841465, 469704 left at the end
+oldx s19 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 28 of 68 at 13.14 h, takes 1.088 h | Thieving to 66, needed 61, 574 min in all
+oldx s19 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first 7.9 s 33.3 h, 8 plans, 26.4 h 68 steps (of the first 20: 1 under a minute, 7 twice) | 43 s
+oldx s19 | FOUND in 68 steps: [["earns too much",1],["trains more than needed",1]]
+oldx s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 7, slowest first plan 7.9 s, anew 0 s, 44 s of CPU
+newp s19 | g6 new | 200 Raw_Swordfish + 200 Raw_Lobster | first slots 0>11 4.4 s 7.0 h, 3 plans, 6.4 h 20 steps (of the first 20: 3 under a minute, 6 twice) | 41 s
+newp s19 | FOUND in 20 steps: []
+newp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 6, slowest first plan 4.4 s, anew 0 s, 43 s of CPU
+oldx s20 | FIND same twice | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 56 of 102 at 18.16 h, takes 0.4 h | differs in gear,food: ASSISTANT_COOK until {"t":"gp","qty":100010} (24.0 min), then ASSISTANT_COOK until {"t":"gp","qty":132956} (12.3 min)
+oldx s20 | FIND same twice | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 61 of 102 at 19.12 h, takes 0.176 h | differs in food,easy: ASSISTANT_COOK until {"t":"gp","qty":36596} (10.6 min), then ASSISTANT_COOK until {"t":"gp","qty":123850} (23.3 min)
+oldx s20 | FIND tiny step | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 19 of 102 at 1.92 h, takes 0.001 h | Iron_2H_Sword until {"t":"xp","skill":"Smithing","xp":9730.001,"level":27} 3.4 s, n 1.7
+oldx s20 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 36 of 102 at 4.04 h, takes 0.087 h | Bones 116, left over 283, 13 min
+oldx s20 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 37 of 102 at 4.13 h, takes 0.325 h | Potato_Seed 118, left over 151, 19 min
+oldx s20 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 42 of 102 at 5.11 h, takes 2.019 h | Strawberry_Seed 401, left over 1261, 226 min
+oldx s20 | FIND earns too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 102 of 102 at 35.82 h, takes 3.481 h | steps for GP 292 min bring 851257, 1084473 left at the end
+oldx s20 | FIND made for nobody | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 37 of 102 at 4.13 h, takes 0.325 h | Potato_Seed 155.00, 19.5 min
+oldx s20 | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 | first slots 68>69 8.6 s 42.1 h, 6 plans, 39.3 h 102 steps (of the first 20: 6 under a minute, 0 twice) | 46 s
+oldx s20 | FOUND in 102 steps: [["same twice",2],["tiny step",1],["collects too much",3],["earns too much",1],["made for nobody",1]]
+oldx s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 8.6 s, anew 0 s, 48 s of CPU
+newp s20 | FIND trains more than needed | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 20 of 47 at 1.35 h, takes 0.311 h | Cooking to 51, needed 17, 20 min in all
+newp s20 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first 8.8 s 23.8 h, 6 plans, 14.4 h 47 steps (of the first 20: 3 under a minute, 0 twice) | 42 s
+newp s20 | FOUND in 47 steps: [["trains more than needed",1]]
+newp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 8.8 s, anew 0 s, 44 s of CPU
+oldt s19 | FIND same twice | g3 kko | all 50 hop 0 | step 55 of 252 at 10.54 h, takes 0.158 h | differs in stock: Herring until {"t":"item","item":"Herring","qty":144} (9.5 min), then Herring until {"t":"item","item":"Herring","qty":731} (31.3 min)
+oldt s19 | FIND same twice | g3 kko | all 50 hop 0 | step 91 of 252 at 18.98 h, takes 0.107 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Bronze_Bar","qty":403} (6.4 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":466} (7.7 min)
+oldt s19 | FIND same twice | g3 kko | all 50 hop 0 | step 197 of 252 at 42.67 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37511.79599142498,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37808.855462143205,"level":40} (3.4 min)
+oldt s19 | FIND tiny step | g3 kko | all 50 hop 0 | step 113 of 252 at 21.97 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+oldt s19 | FIND collects too much | g3 kko | all 50 hop 0 | step 196 of 252 at 42.07 h, takes 0.606 h | Barbarian_Gloves 0, left over 1, 36 min
+oldt s19 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 99 of 252 at 19.31 h, takes 0.356 h | Potatoes: 7 sold at step 75, 21.4 min to collect 428
+oldt s19 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 241 of 252 at 60.27 h, takes 0.041 h | Potatoes: 4 sold at step 214, 2.5 min to collect 459
+oldt s19 | g3 kko | all 50 | first slots 48>49 5.5 s 64.1 h, 4 plans, 63.1 h 252 steps (of the first 20: 0 under a minute, 1 twice) | 31 s
+oldt s19 | FOUND in 252 steps: [["same twice",3],["tiny step",1],["collects too much",1],["sold, then collected",2]]
+oldt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.5 s, anew 0 s, 33 s of CPU
+oldm s20 | g15 m_thief-herb40 | Herblore 40 | first slots 12>26 2.8 s 4.5 h, 8 plans, 3.8 h 16 steps (of the first 20: 3 under a minute, 0 twice) | 25 s
+oldm s20 | FOUND in 16 steps: []
+oldm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2.8 s, anew 0 s, 28 s of CPU
+
