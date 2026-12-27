@@ -1,0 +1,14 @@
+0 2026-12-27T18:42:37 machine 34
+oldp s21 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 16 of 88 at 1.32 h, takes 0.863 h | differs in stock,ch,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":561} (51.8 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":617} (5.1 min)
+oldp s21 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 18 of 88 at 2.27 h, takes 0.349 h | Cooking to 49, needed 17, 22 min in all
+oldp s21 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 84 of 88 at 23.14 h, takes 0.387 h | Thieving to 59, needed 31, 210 min in all
+oldp s21 | FIND gloves in stock | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 68 of 88 at 16.94 h, takes 0 h | 1500 charges of Thieving_Gloves after 54 min of MERCHANT for money, the next step uses 788
+oldp s21 | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed | first slots 48>57 6.5 s 29.7 h, 7 plans, 25.2 h 88 steps (of the first 20: 5 under a minute, 1 twice) | 41 s
+oldp s21 | FOUND in 88 steps: [["same twice",1],["trains more than needed",2],["gloves in stock",1]]
+oldp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 6.5 s, anew 0 s, 42 s of CPU
+oldm s21 | g3 m_early-smith40 | Smithing 40 | first 2 s 1.6 h, 5 plans, 1.6 h 4 steps | 25 s
+oldm s21 | FOUND in 4 steps: []
+oldm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 27 s of CPU
+oldm s21 | g11 m_mid-slay70 | Slayer 70 | first slots 30>61 2.9 s 44.4 h, 6 plans, 40.8 h 35 steps (of the first 20: 5 under a minute, 0 twice) | 26 s
+oldm s21 | FOUND in 35 steps: []
+oldm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 2.9 s, anew 0 s, 27 s of CPU

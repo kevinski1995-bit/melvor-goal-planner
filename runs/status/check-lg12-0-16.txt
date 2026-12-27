@@ -1,0 +1,24 @@
+0 2026-12-27T18:43:03 machine 34
+oldb s42 | FIND same twice | g1 kko | all 80 hop 0 | step 15 of 497 at 7.02 h, takes 11.934 h | differs in easy: Arachi until {"t":"item","item":"Stardust","qty":1015} (716.0 min), then Arachi until {"t":"item","item":"Stardust","qty":1136} (121.3 min)
+oldb s42 | FIND same twice | g1 kko | all 80 hop 0 | step 346 of 497 at 287.06 h, takes 0.418 h | differs in food,meal: dungeon:StrongholdOfTheUndead/Standard:Rapid until {"t":"item","item":"Undead_Enhancement_2","qty":1} (25.1 min), then dungeon:StrongholdOfTheUndead/Standard:Rapid until {"t":"item","item":"Undead_Enhancement_3","qty":1} (50.2 min)
+oldb s42 | FIND same twice | g1 kko | all 80 hop 0 | step 428 of 497 at 408.71 h, takes 16.351 h | differs in gear,food,prayers: FISHERMAN until {"t":"time"} (981.1 min), then FISHERMAN until {"t":"xp","skill":"Thieving","xp":3869159,"level":86} (141.1 min)
+oldb s42 | FIND same twice | g1 kko | all 80 hop 0 | step 478 of 497 at 508.86 h, takes 1.467 h | differs in food,meal,leave: tasks:Elite:Block until {"t":"xp","skill":"Defence","xp":1459233.08,"level":76} (88.0 min), then tasks:Elite:Block until {"t":"xp","skill":"Defence","xp":1539853.24,"level":77} (35.4 min)
+oldb s42 | FIND tiny step | g1 kko | all 80 hop 0 | step 64 of 497 at 26.37 h, takes 0.002 h | Bronze_Bar until {"t":"xp","skill":"Smithing","xp":1380.7362332541188,"level":11} 7.1 s, n 3.5
+oldb s42 | FIND tiny step | g1 kko | all 80 hop 0 | step 406 of 497 at 366.34 h, takes 0.004 h | Mithril_Ore&Adamantite_Ore until {"t":"xp","skill":"Mining","xp":1986118.71,"level":80} 14.3 s, n 7.9
+oldb s42 | FIND tiny step | g1 kko | all 80 hop 0 | step 447 of 497 at 457.55 h, takes 0 h | Fletching_Potion until {"t":"xp","skill":"Herblore","xp":101333.002,"level":50} 1.2 s, n 1.0
+oldb s42 | FIND collects too much | g1 kko | all 80 hop 0 | step 222 of 497 at 181.08 h, takes 0.154 h | Burnt_Cave_Fish 0, left over 1, 9 min
+oldb s42 | FIND collects too much | g1 kko | all 80 hop 0 | step 266 of 497 at 227.52 h, takes 0.097 h | Bronze_Bar 372, left over 375, 6 min
+oldb s42 | FIND collects too much | g1 kko | all 80 hop 0 | step 339 of 497 at 284.17 h, takes 0.454 h | Raw_Shark 340, left over 104, 8 min
+oldb s42 | FIND collects too much | g1 kko | all 80 hop 0 | step 343 of 497 at 285.97 h, takes 0.663 h | cleared:Undead_Graveyard 25, left over 25, 40 min
+oldb s42 | FIND earns too much | g1 kko | all 80 hop 0 | step 497 of 497 at 524.72 h, takes 2.477 h | steps for GP 1116 min bring 5908172, 16212982 left at the end
+oldb s42 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 146 of 497 at 123.84 h, takes 5.161 h | Iron_Ore: 124 sold at step 84, 309.6 min to collect 23069
+oldb s42 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 339 of 497 at 284.17 h, takes 0.454 h | Raw_Shark: 267 sold at step 43, 27.3 min to collect 341
+oldb s42 | FIND made for nobody | g1 kko | all 80 hop 0 | step 266 of 497 at 227.52 h, takes 0.097 h | Bronze_Bar 387.44, 5.8 min
+oldb s42 | FIND tool later than it could be | g1 kko | all 80 hop 0 | step 149 of 497 at 142.62 h, takes 0 h | shop:Rune_Fishing_Rod, 1.1 min of work before it
+oldb s42 | g1 kko | all 80 | first slots 48>49>13>28>41>80 6.4 s 527.7 h, 10 plans, 527.2 h 497 steps (of the first 20: 1 under a minute, 4 twice) | 107 s
+oldb s42 | FOUND in 497 steps: [["same twice",12],["tiny step",3],["collects too much",4],["earns too much",1],["sold, then collected",2],["made for nobody",1],["tool later than it could be",1]]
+oldb s42 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 6.4 s, anew 0 s, 108 s of CPU
+oldt s21 | g1 kko | Woodcutting 80 | first 3.2 s 37.1 h, 6 plans, 35.7 h 26 steps (of the first 20: 0 under a minute, 5 twice) | 26 s
+oldt s21 | FOUND in 26 steps: []
+oldt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 3.2 s, anew 0 s, 28 s of CPU
+
