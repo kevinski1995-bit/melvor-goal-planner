@@ -1,0 +1,3 @@
+const T=JSON.parse(require('fs').readFileSync('/tmp/m17/js57k/tables.json')); const sh=s=>String(s).replace(/melvor[A-Za-z]*:/g,'');
+T.boosts.forEach((b,g)=>{ if(!/^(shop|item|dung|pet)/.test(b.key)||!/Haste|Knowledge|Insight|Global|Crown|God|Luck|Insignia|Upgrade|Perpet|Expand|Equipment/i.test(b.key)) return; console.log(g,sh(b.key),'gp',b.gp,'cost',JSON.stringify((b.cost||[]).map(c=>[sh(T.items[c[0]]||c[0]),c[1]])).slice(0,120),'reqs',JSON.stringify((b.reqs||[]).map(q=>q[0]===0?[sh(T.skills[q[1]]),q[2]]:q[0]===1?['item',sh(T.items[q[1]]),q[2]]:q)).slice(0,200)) })
+console.log(Object.keys(T.boosts[0]).join(','));

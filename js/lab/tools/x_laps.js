@@ -1,0 +1,4 @@
+'use strict'
+/* all laps of a long plan with the obstacles built at that time, their mastery before and after, and the level of Agility */
+module.exports = ({ P, p, T, out, nm, H }) => { const S = p.snap, sh = s => String(s).replace(/melvor[A-Z]\w*:/g, '').replace(/^agi:/, '')
+  p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a !== 'AGI') return; const a = S[k][1], b = S[k + 1][1], D = S[k + 1][0] - S[k][0]; if (D < 600) return; const l = []; for (let m = 0; m < T.mids.length; m++) if (T.mskill[m] === 0 && b.mxp[m] - a.mxp[m] > 1) l.push(sh(T.mids[m]).slice(0, 12) + ' ' + P.level(a.mxp[m]) + '>' + P.level(b.mxp[m])); out(String(k).padStart(5), (S[k][0] / H).toFixed(1).padStart(7), (D / H).toFixed(1).padStart(6) + 'h', 'lv ' + P.level(a.xp[0]) + '>' + P.level(b.xp[0]), JSON.stringify(x.u).slice(0, 40), l.join(', ')) }) }

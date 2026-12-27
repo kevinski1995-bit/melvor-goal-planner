@@ -1,0 +1,3 @@
+'use strict'
+/* the steps of one skill: SKILL=2: time, level, what it uses, XP an hour */
+module.exports = ({ P, p, T, out, nm, H }) => { const s = +process.env.SKILL, S = p.snap; let t = 0; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return; const a = P.act(x.a), D = S[k + 1][0] - S[k][0], g = S[k + 1][1].xp[s] - S[k][1].xp[s]; if (a.skill !== s && !(g > 1000 && process.env.ALL) || D < 60) return; if (a.skill === s) t += D; out((S[k][0] / H).toFixed(1) + 'h', k, (D / 60).toFixed(0) + 'm', nm(x).slice(0, 70), 'L' + P.level(S[k][1].xp[s]) + '-' + P.level(S[k + 1][1].xp[s]), (g / D * H / 1000).toFixed(0) + 'k/h') }); out('all', (t / H).toFixed(1), 'h') }

@@ -410,4 +410,25 @@ r("    let aside = m.goals.length === 1", """    const lonely = m.goals.length >
     let aside = m.goals.length === 1""")
 r("await pause(); if (me !== run) return; if (brisk) { if (el() > 0.4 * m.budget) ease();","await pause(); if (me !== run) return; if (alone_ && el() > 0.33 * m.budget) { alone_ = false; if (lonely(Math.min(5, 0.2 * m.budget))) { post('better'); continue } } if (brisk) { if (el() > 0.4 * m.budget) ease();")
 r("      if (brisk) best = P.strive(best, 3); else if (long) {","      if (lonely && n % 40 === 20) lonely(4); else if (brisk) best = P.strive(best, 3); else if (long) {")
+# less memory: one of each of the small lists in the tables, the stored plans outside the heap (a browser lets the heap grow to about four times what is in use), fewer of them unpacked at the same time
+r("const { Core, Short, MODEL } = require('./core.js'), {","const { Core, Short, MODEL, intern } = require('./core.js'), {")
+r("fresh = async () => Object.assign(m.tables ? JSON.parse(JSON.stringify(m.tables)) : await (await fetch(m.tablesUrl)).json(), { step: 30 });","fresh = async () => intern(Object.assign(m.tables ? JSON.parse(JSON.stringify(m.tables)) : await (await fetch(m.tablesUrl)).json(), { step: 30 }), false);")
+r("const kept = new Map(), get = k => { const x = l[k]; if (typeof x !== 'string') return x; let g = kept.get(k); if (!g) { g = JSON.parse(x); if (kept.size > 30)","const E = new TextEncoder(), D = new TextDecoder(), kept = new Map(); for (const k of Object.keys(l)) if (typeof l[k] === 'string') l[k] = E.encode(l[k]); const get = k => { const x = l[k]; if (!(x instanceof Uint8Array)) return x; let g = kept.get(k); if (!g) { g = JSON.parse(D.decode(x)); if (kept.size > 12)")
+# what a block sells is shown in whole pieces: the plan counts with averages, and the tenth of a second hat that a step brings on average is no hat to sell (shown as "1x Chapeau Noir" to a player who has only one)
+r("sells = pl.logs[k].filter(l => l[0] === 'sell' && (l[2] >= 0.5 || l[2] > 1e-3 && s0.items[l[1]] >= 1)).map(l => [I(l[1]), Math.ceil(l[2])])","sells = sold(P, pl, k).map(([i, q]) => [I(i), q])")
+r("function show(P, pl) {\n","""/* what block k sells, in whole pieces: those that are more than what stays after it. Of a piece that has to stay (equipment) only a whole second one can go; of other things the first one counts from a half on */
+function sold(P, pl, k) {
+  const m = new Map(), left = pl.snap[k + 1][1].items; for (const l of pl.logs[k]) if (l[0] === 'sell') m.set(l[1], (m.get(l[1]) || 0) + l[2])
+  return [...m].map(([i, x]) => [i, Math.max(Math.floor(left[i] + x + 1e-6) - Math.floor(left[i] + 1e-6), !(P.keep[i] > 0) && left[i] < 0.5 && x >= 0.5 ? 1 : 0)]).filter(z => z[1] > 0)
+}
+function show(P, pl) {
+""")
+# the bonus of the Obsidian Cape (a level of defence each) is written in the code of the game, not in its data: the last one is never sold either
+r("sell: T.sell, keep: T.keep,","sell: T.sell, keep: [...new Set([...T.keep, ix.item.get('melvorD:Obsidian_Cape')])].filter(i => i !== undefined),")
+# long plans: tidying a plan up and showing it takes four to eight seconds of the search. Not for one that is the same as the last one, not for one that is hardly shorter while its beginning is still being cleared up, and otherwise for a fifth of the time at most unless it is clearly shorter
+r("  let brisk = false, long = false, aired = 0; const post = (stage) => {","""  let brisk = false, long = false, aired = 0, shown = null, took = 0, last = -1e9; const post = (stage) => {
+    if (long && stage === 'better' && !P.led && rough === marked && (best === shown || best.T > (rough ? 0.9995 : 0.995) * sent && (rough || el() - last < 4 * took))) return
+    const t1 = el(); try { return publish(stage) } finally { shown = best; last = el(); took = last - t1 }
+  }, publish = (stage) => {""")
+r("best = P.groom(best, stage === 'first' ? 0.6 :","best = P.groom(best, stage === 'first' || long && rough ? 0.6 :")
 open(p,'w').write(s); print('ok')
