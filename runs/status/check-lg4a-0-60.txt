@@ -1,0 +1,5 @@
+0 2026-12-27T14:26:29 machine 6
+oldp s2 | FIND tiny step | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed hop 0 | step 20 of 43 at 1.76 h, takes 0.001 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 3.0 s, n 1.5
+oldp s2 | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed | first slots 0>7>13 7.9 s 7.3 h, 9 plans, 6.7 h 43 steps (of the first 20: 7 under a minute, 0 twice) | 65 s
+oldp s2 | FOUND in 43 steps: [["tiny step",1]]
+oldp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 7.9 s, anew 0 s, 67 s of CPU

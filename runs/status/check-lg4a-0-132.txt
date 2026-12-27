@@ -1,0 +1,6 @@
+0 2026-12-27T14:28:46 machine 6
+oldp s3 | FIND same twice | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 41 of 60 at 9.37 h, takes 24.603 h | differs in gear,prayers,food: combat:MasterFarmer:Slash until {"t":"item","item":"Magic_Tree_Seed","qty":58} (1476.2 min), then combat:MasterFarmer:Slash until {"t":"item","item":"Magic_Tree_Seed","q
+oldp s3 | FIND trains more than needed | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 58 of 60 at 39.99 h, takes 2.28 h | Thieving to 65, needed 31, 449 min in all
+oldp s3 | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds | first 19.3 s 52.2 h, 5 plans, 44.4 h 60 steps (of the first 20: 5 under a minute, 0 twice) | 63 s
+oldp s3 | FOUND in 60 steps: [["same twice",1],["trains more than needed",1]]
+oldp s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 19.3 s, anew 0 s, 66 s of CPU
