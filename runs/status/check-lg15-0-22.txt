@@ -1,0 +1,46 @@
+0 2026-12-27T19:46:12 machine 4
+seed s7 | STAGES 12.3 s first 337.23 | 16.2 s better 311.79 | 21.1 s better 311.37 | 33.3 s better 299.24 | 44.4 s better 295.57 | 63.1 s better 273.75 | 77.3 s better 272.26 | 80.5 s done 272.14
+seed s7 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 27 of 214 at 6.8 h, takes 0.748 h | differs in stock: Willow until {"t":"xp","skill":"Woodcutting","xp":37224,"level":40} (44.9 min), then Willow until {"t":"xp","skill":"Woodcutting","xp":42051.1653,"level":41} (14.6 min)
+seed s7 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 52 of 214 at 21.99 h, takes 0.163 h | differs in tabs,easy: Raw_Magic_Fish until {"t":"gp","qty":276823} (9.8 min), then Raw_Magic_Fish until {"t":"gp","qty":1871635} (251.8 min)
+seed s7 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 55 of 214 at 26.38 h, takes 0.588 h | differs in tabs,easy: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":649} (35.3 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":712} (3.4 min)
+seed s7 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 62 of 214 at 32.47 h, takes 0.044 h | differs in stock,inp,each: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":786} (2.6 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":1288} (1.7 min)
+seed s7 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 43 of 214 at 16.22 h, takes 0.003 h | Raw_Fanfish until {"t":"gp","qty":50001} 10.1 s, n 2.6
+seed s7 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 86 of 214 at 48.38 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 10.1 s, n 5.1
+seed s7 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 59 of 214 at 27.81 h, takes 2.689 h | Raw_Cave_Fish 2662, left over 985, 60 min
+seed s7 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 128 of 214 at 58.66 h, takes 0.909 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+seed s7 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 179 of 214 at 152.75 h, takes 0.321 h | Gold_Ore 424, left over 257, 12 min
+seed s7 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 214 of 214 at 262.08 h, takes 10.059 h | steps for GP 1335 min bring 0, 1747836 left at the end
+seed s7 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 35 of 214 at 10.56 h, takes 2.846 h | Raw_Fanfish: 1113 sold at step 31, 170.8 min to collect 4434
+seed s7 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 181 of 214 at 153.12 h, takes 0.042 h | Steel_Bar: 3 sold at step 143, 2.5 min to collect 134
+seed s7 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 163 of 214 at 149.15 h, takes 1.02 h | Mining to 53, needed 50, 106 min in all
+seed s7 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 34 of 214 at 10.14 h, takes 0.42 h | Woodcutting to 43, needed 35, 165 min in all
+seed s7 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 58 of 214 at 27.02 h, takes 0.79 h | Cooking to 56, needed 50, 47 min in all
+seed s7 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 80 of 214 at 41.13 h, takes 7.153 h | Fishing to 93, needed 85, 429 min in all
+seed s7 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>74 12.3 s 337.2 h, 8 plans, 272.1 h 214 steps (of the first 20: 0 under a minute, 3 twice) | 81 s
+seed s7 | FOUND in 214 steps: [["same twice",6],["tiny step",2],["collects too much",3],["earns too much",1],["sold, then collected",2],["trains more than needed",4]]
+seed s7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 12.3 s, anew 0 s, 82 s of CPU
+seed s7 | AGAIN g0 75 s T 272.14 h 232 genes, slots 74
+seedb s6 | STAGES 15.5 s first 467.57 | 29.6 s better 466.42 | 46.1 s better 466.33 | 74.9 s better 464.14 | 107.8 s done 464.42
+seedb s6 | FIND bank over full | g1 kko | all 80 hop 0 | step 450 of 627 at 285.97 h, takes 1.979 h | 109 of 108
+seedb s6 | FIND bank over full | g1 kko | all 80 hop 0 | step 451 of 627 at 287.94 h, takes 3.454 h | 109 of 108
+seedb s6 | FIND bank over full | g1 kko | all 80 hop 0 | step 453 of 627 at 291.51 h, takes 0.617 h | 109 of 108
+seedb s6 | FIND bank over full | g1 kko | all 80 hop 0 | step 474 of 627 at 309.05 h, takes 0.005 h | 109 of 108
+seedb s6 | FIND same twice | g1 kko | all 80 hop 0 | step 58 of 627 at 26.43 h, takes 4.687 h | differs in stock,gear: Raw_Blowfish until {"t":"item","item":"Message_In_A_Bottle","qty":1} (281.2 min), then Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1117211.4306399163,"level":74} (292.2 min)
+seedb s6 | FIND same twice | g1 kko | all 80 hop 0 | step 406 of 627 at 239.79 h, takes 2.099 h | differs in easy,prayers,tabs,ch,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (126.0 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (27.7 min)
+seedb s6 | FIND same twice | g1 kko | all 80 hop 0 | step 430 of 627 at 268.2 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":302} (9.4 min)
+seedb s6 | FIND same twice | g1 kko | all 80 hop 0 | step 551 of 627 at 384 h, takes 1.713 h | differs in anew,pot,ch,leave: combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":237776.629,"level":58} (102.8 min), then combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":1258731.18,"level":75} (575.5 min)
+seedb s6 | FIND tiny step | g1 kko | all 80 hop 0 | step 63 of 627 at 37.72 h, takes 0.001 h | GOLBIN until {"t":"xp","skill":"Thieving","xp":5018.001,"level":21} 4.0 s, n 1.0
+seedb s6 | FIND tiny step | g1 kko | all 80 hop 0 | step 605 of 627 at 436.17 h, takes 0.002 h | combat:StoneSnake:Rapid until {"t":"xp","skill":"Prayer","xp":2673114.001,"level":83} 8.7 s, n 0.7
+seedb s6 | FIND tiny step | g1 kko | all 80 hop 0 | step 617 of 627 at 451.28 h, takes 0 h | Yew_Longbow_U until {"t":"xp","skill":"Fletching","xp":1986068,"level":80} 0.8 s, n 1.0
+seedb s6 | FIND collects too much | g1 kko | all 80 hop 0 | step 58 of 627 at 26.43 h, takes 4.687 h | Message_In_A_Bottle 1, left over 1, 281 min
+seedb s6 | FIND collects too much | g1 kko | all 80 hop 0 | step 271 of 627 at 133.53 h, takes 0.155 h | Burnt_Cave_Fish 0, left over 1, 9 min
+seedb s6 | FIND collects too much | g1 kko | all 80 hop 0 | step 398 of 627 at 235.58 h, takes 0.72 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+seedb s6 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 240 of 627 at 121.59 h, takes 0.068 h | Steel_Bar: 2 sold at step 77, 4.1 min to collect 279
+seedb s6 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 244 of 627 at 122.05 h, takes 0.04 h | Mithril_Bar: 1 sold at step 77, 2.4 min to collect 163
+seedb s6 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 262 of 627 at 129.75 h, takes 2.544 h | Maple_Logs: 368 sold at step 229, 152.6 min to collect 1931
+seedb s6 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 384 of 627 at 220.17 h, takes 1.091 h | Raw_Shark: 83 sold at step 88, 65.5 min to collect 878
+seedb s6 | FIND gloves in stock | g1 kko | all 80 hop 0 | step 472 of 627 at 308.2 h, takes 0 h | 4000 charges of Gem_Gloves after 232 min of Adamantite_Ore&Mithril_Ore for money, the next step uses 1694
+seedb s6 | FIND made for nobody | g1 kko | all 80 hop 0 | step 620 of 627 at 457.96 h, takes 0.02 h | Iron_Ore 44.00, 1.2 min
+seedb s6 | g1 kko | all 80 | first slots 48>51>12>26>62>88 15.5 s 467.6 h, 5 plans, 464.4 h 627 steps (of the first 20: 2 under a minute, 0 twice) | 108 s
+seedb s6 | FOUND in 627 steps: [["bank over full",8],["same twice",7],["tiny step",3],["collects too much",3],["sold, then collected",7],["gloves in stock",1],["made for nobody",1]]
+seedb s6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 15.5 s, anew 0 s, 110 s of CPU
