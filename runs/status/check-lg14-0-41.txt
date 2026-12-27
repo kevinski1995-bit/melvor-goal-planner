@@ -1,0 +1,40 @@
+0 2026-12-27T19:28:51 machine 5
+newb s55 | STAGES 8.2 s first 243.63 | 33.1 s better 243.79 | 79.6 s better 244.43 | 103.7 s done 244.18
+newb s55 | FIND same twice | g6 new | all 70 hop 0 | step 235 of 435 at 85.11 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":218} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.4 min)
+newb s55 | FIND same twice | g6 new | all 70 hop 0 | step 294 of 435 at 131.64 h, takes 0.433 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (26.0 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s55 | FIND same twice | g6 new | all 70 hop 0 | step 311 of 435 at 136.88 h, takes 0.461 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (27.6 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (36.3 min)
+newb s55 | FIND same twice | g6 new | all 70 hop 0 | step 391 of 435 at 199.16 h, takes 11.049 h | differs in easy,tabs,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":725206.715,"level":69} (662.9 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":737627,"level":70} (12.8 min)
+newb s55 | FIND collects too much | g6 new | all 70 hop 0 | step 304 of 435 at 132.76 h, takes 0.712 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s55 | FIND collects too much | g6 new | all 70 hop 0 | step 424 of 435 at 236.25 h, takes 0.111 h | Yew_Shortbow_U 199, left over 199, 7 min
+newb s55 | FIND earns too much | g6 new | all 70 hop 0 | step 435 of 435 at 243.12 h, takes 1.06 h | steps for GP 2208 min bring 6726389, 2957297 left at the end
+newb s55 | FIND sold, then collected | g6 new | all 70 hop 0 | step 19 of 435 at 2.09 h, takes 0.951 h | Golden_Stardust: 8 sold at step 17, 57.1 min to collect 50
+newb s55 | FIND sold, then collected | g6 new | all 70 hop 0 | step 177 of 435 at 58.14 h, takes 0.054 h | Bronze_Bar: 75 sold at step 169, 3.2 min to collect 111
+newb s55 | FIND sold, then collected | g6 new | all 70 hop 0 | step 185 of 435 at 59.15 h, takes 0.056 h | Iron_Arrows: 10 sold at step 169, 3.3 min to collect 1543
+newb s55 | FIND sold, then collected | g6 new | all 70 hop 0 | step 211 of 435 at 70.39 h, takes 0.066 h | Oak_Logs: 21 sold at step 169, 4.0 min to collect 480
+newb s55 | g6 new | all 70 | first slots 0>15>21>27>35>53 8.2 s 243.6 h, 4 plans, 244.2 h 435 steps (of the first 20: 0 under a minute, 3 twice) | 104 s
+newb s55 | FOUND in 435 steps: [["same twice",5],["collects too much",2],["earns too much",1],["sold, then collected",11]]
+newb s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 8.2 s, anew 0 s, 106 s of CPU
+newb s59 | STAGES 13.6 s first 1477.48 | 26.6 s better 1480.69 | 37.4 s better 1473.17 | 76.8 s better 1453.42 | 84 s better 1448.82 | 86.8 s better 1448.82 | 102.7 s better 1445.77 | 111.3 s done 1445.76
+newb s59 | FIND two in one slot | g0 kko | all 99 hop 0 | step 278 of 841 at 203.82 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+newb s59 | FIND bank over full | g0 kko | all 99 hop 0 | step 719 of 841 at 1132.95 h, takes 4.101 h | 156 of 155
+newb s59 | FIND two in one slot | g0 kko | all 99 hop 0 | step 809 of 841 at 1385.33 h, takes 0.833 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newb s59 | FIND two in one slot | g0 kko | all 99 hop 0 | step 809 of 841 at 1385.33 h, takes 0.833 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newb s59 | FIND two in one slot | g0 kko | all 99 hop 0 | step 809 of 841 at 1385.33 h, takes 0.833 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newb s59 | FIND same twice | g0 kko | all 99 hop 0 | step 191 of 841 at 104.06 h, takes 1.633 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (98.0 min), then Raw_Whale until {"t":"time"} (86.2 min)
+newb s59 | FIND same twice | g0 kko | all 99 hop 0 | step 206 of 841 at 128.31 h, takes 2.14 h | differs in easy,gear,prayers,ch: combat:Cow:Slash until {"t":"time"} (128.4 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (548.0 min)
+newb s59 | FIND same twice | g0 kko | all 99 hop 0 | step 222 of 841 at 148.51 h, takes 6.434 h | differs in gear: Arachi until {"t":"item","item":"Stardust","qty":773} (386.0 min), then Arachi until {"t":"mastery","action":"Arachi","skill":"Astrology","xp":1986068,"level":80} (33.5 min)
+newb s59 | FIND same twice | g0 kko | all 99 hop 0 | step 239 of 841 at 166.6 h, takes 0.176 h | differs in gear: Iridan until {"t":"time"} (10.5 min), then Iridan until {"t":"mastery","action":"Iridan","skill":"Astrology","xp":37224.001,"level":40} (6.5 min)
+newb s59 | FIND tiny step | g0 kko | all 99 hop 0 | step 168 of 841 at 70.1 h, takes 0.001 h | Raw_Shark until {"t":"gp","qty":286} 3.5 s, n 1.0
+newb s59 | FIND tiny step | g0 kko | all 99 hop 0 | step 335 of 841 at 398.53 h, takes 0.002 h | Maple&Magic until {"t":"xp","skill":"Summoning","xp":2411.001,"level":15} 8.6 s, n 1.0
+newb s59 | FIND tiny step | g0 kko | all 99 hop 0 | step 553 of 841 at 823.13 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+newb s59 | FIND collects too much | g0 kko | all 99 hop 0 | step 279 of 841 at 212.99 h, takes 0.916 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+newb s59 | FIND collects too much | g0 kko | all 99 hop 0 | step 608 of 841 at 889.02 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+newb s59 | FIND collects too much | g0 kko | all 99 hop 0 | step 609 of 841 at 889.07 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+newb s59 | FIND earns too much | g0 kko | all 99 hop 0 | step 841 of 841 at 1445.39 h, takes 0.373 h | steps for GP 5992 min bring 36751620, 84310181 left at the end
+newb s59 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 106 of 841 at 51.38 h, takes 0.47 h | Iron_Bar: 1 sold at step 92, 28.2 min to collect 1156
+newb s59 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 126 of 841 at 53.3 h, takes 0.219 h | Normal_Logs: 3 sold at step 92, 13.1 min to collect 558
+newb s59 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 282 of 841 at 221.32 h, takes 1.04 h | Raw_Magic_Fish: 137 sold at step 189, 62.4 min to collect 1758
+newb s59 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 326 of 841 at 359.43 h, takes 0.061 h | Iron_Arrows: 30 sold at step 167, 3.6 min to collect 2000
+newb s59 | g0 kko | all 99 | first slots 48>51>58>71>84>135 13.6 s 1477.5 h, 8 plans, 1445.8 h 841 steps (of the first 20: 1 under a minute, 0 twice) | 112 s
+newb s59 | FOUND in 841 steps: [["two in one slot",6],["bank over full",1],["same twice",24],["tiny step",3],["collects too much",3],["earns too much",1],["sold, then collected",19]]
+newb s59 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 13.6 s, anew 0 s, 114 s of CPU

@@ -1,0 +1,14 @@
+0 2026-12-27T19:29:16 machine 5
+newl s55 | STAGES 4.3 s first 130.29 | 6.1 s better 128.89 | 13.6 s better 127.78 | 19.1 s better 127.25 | 22.8 s better 127.26 | 34.3 s better 126.86 | 46 s better 126.61 | 57.5 s better 126.61 | 76.1 s better 126.30 | 85.7 s better 125.59 | 103.9 s better 125.46 | 114.6 s better 125.30 | 152.2 s better 124.69 | 163.9 s better 126.57 | 176.4 s better 126.21 | 196.1 s better 125.86 | 215.3 s better 125.86 | 227.3 s better 124.4
+newl s55 | FIND same twice | g2 kko | all 60 hop 0 | step 24 of 339 at 4.09 h, takes 1.338 h | differs in easy: MAN until {"t":"gp","qty":94850} (80.3 min), then MAN until {"t":"gp","qty":110997} (9.0 min)
+newl s55 | FIND same twice | g2 kko | all 60 hop 0 | step 55 of 339 at 21.87 h, takes 0.39 h | differs in gear,easy: GOLBIN until {"t":"gp","qty":2443351} (23.4 min), then GOLBIN until {"t":"gp","qty":2564851} (23.3 min)
+newl s55 | FIND same twice | g2 kko | all 60 hop 0 | step 178 of 339 at 53.07 h, takes 0.398 h | differs in stock,tabs: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":600} (23.9 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":911} (24.9 min)
+newl s55 | FIND same twice | g2 kko | all 60 hop 0 | step 281 of 339 at 91.32 h, takes 0.885 h | differs in gear,pot,tabs,food,ch,leave: combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":263939.21,"level":59} (53.1 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":273742,"level":60} (11.8 min)
+newl s55 | FIND tiny step | g2 kko | all 60 hop 0 | step 13 of 339 at 2.49 h, takes 0.001 h | Raw_Shark until {"t":"gp","qty":10001} 3.0 s, n 1.0
+newl s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 261 of 339 at 87.06 h, takes 0.34 h | Iron_Bar: 244 sold at step 220, 20.4 min to collect 2037
+newl s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 269 of 339 at 89.18 h, takes 0.043 h | Oak_Logs: 190 sold at step 217, 2.6 min to collect 500
+newl s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 287 of 339 at 94.66 h, takes 0.571 h | Raw_Anglerfish: 38 sold at step 280, 34.3 min to collect 364
+newl s55 | g2 kko | all 60 | first slots 48>53 4.3 s 130.3 h, 20 plans, 124.5 h 339 steps (of the first 20: 1 under a minute, 5 twice) | 246 s
+newl s55 | FOUND in 339 steps: [["same twice",4],["tiny step",1],["sold, then collected",3]]
+newl s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 4.3 s, anew 0 s, 247 s of CPU
+

@@ -1,0 +1,21 @@
+0 2026-12-27T19:29:16 machine 5
+newl s56 | STAGES 8.8 s first 852.20 | 23.4 s better 852.75 | 69.9 s better 859.57 | 87.5 s better 858.84 | 128.5 s better 856.84 | 201.1 s better 855.93 | 247.2 s done 854.50
+newl s56 | FIND two in one slot | g4 kko | all 90 hop 0 | step 254 of 761 at 161.95 h, takes 0.815 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":217325.59517714955,"level":57}
+newl s56 | FIND two in one slot | g4 kko | all 90 hop 0 | step 256 of 761 at 162.77 h, takes 2.72 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":313315.063,"level":61}
+newl s56 | FIND two in one slot | g4 kko | all 90 hop 0 | step 266 of 761 at 168.78 h, takes 72.878 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87}
+newl s56 | FIND bank over full | g4 kko | all 90 hop 0 | step 599 of 761 at 576.16 h, takes 1.822 h | 141 of 140
+newl s56 | FIND same twice | g4 kko | all 90 hop 0 | step 69 of 761 at 37.99 h, takes 0.068 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132564.98454316377,"level":52} (4.1 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.2 min)
+newl s56 | FIND same twice | g4 kko | all 90 hop 0 | step 237 of 761 at 145.58 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":44} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+newl s56 | FIND same twice | g4 kko | all 90 hop 0 | step 349 of 761 at 297.95 h, takes 0.549 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (33.0 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+newl s56 | FIND same twice | g4 kko | all 90 hop 0 | step 416 of 761 at 373.94 h, takes 0.082 h | differs in gear: Necromancer_Potion until {"t":"mastery","action":"Necromancer_Potion","skill":"Herblore","xp":4470.001,"level":20} (4.9 min), then Necromancer_Potion until {"t":"item","item":"Necromancer_Potion_II","qty":89} (2.7 min)
+newl s56 | FIND collects too much | g4 kko | all 90 hop 0 | step 222 of 761 at 128.01 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+newl s56 | FIND collects too much | g4 kko | all 90 hop 0 | step 356 of 761 at 308.36 h, takes 0.002 h | Adamantite_Bar 61204, left over 23505, 246 min
+newl s56 | FIND collects too much | g4 kko | all 90 hop 0 | step 638 of 761 at 651.78 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1788, 45 min
+newl s56 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 281 of 761 at 255.73 h, takes 0.023 h | Herblore_Potion_IV: 4170 sold at step 253, 1.4 min to collect 869
+newl s56 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 454 of 761 at 425.49 h, takes 1.425 h | Raw_Fanfish: 37 sold at step 448, 85.5 min to collect 2208
+newl s56 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 481 of 761 at 446.6 h, takes 0.231 h | Adamantite_Bar: 1 sold at step 473, 13.9 min to collect 921
+newl s56 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 506 of 761 at 463.89 h, takes 1.283 h | Raw_Sardine: 29 sold at step 473, 77.0 min to collect 4445
+newl s56 | g4 kko | all 90 | first slots 48>51>64>73>85>120 8.8 s 852.2 h, 7 plans, 854.5 h 761 steps (of the first 20: 0 under a minute, 1 twice) | 248 s
+newl s56 | FOUND in 761 steps: [["two in one slot",3],["bank over full",1],["same twice",13],["collects too much",3],["sold, then collected",9]]
+newl s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 8.8 s, anew 0 s, 249 s of CPU
+
