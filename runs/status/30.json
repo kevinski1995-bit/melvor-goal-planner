@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T15:19",
+ "time": "2026-12-27T15:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5,
- "free": 7.2,
+ "load": 4.8,
+ "free": 7.1,
  "plans": [
-  "15:17:20 summ30     3.232 -> 3.214 h 17 blocks 887",
   "15:18:09 summ40     5.890 -> 5.867 h 31 blocks 2200 near 6.6",
-  "15:18:41 mast_Ruby_Bolts50 15.925 -> 15.888 h 46 blocks 120"
+  "15:18:41 mast_Ruby_Bolts50 15.925 -> 15.888 h 46 blocks 120",
+  "15:19:41 summ50     11.316 -> 10.924 h 45 blocks 1069  11.0 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays"
  ]
 }
