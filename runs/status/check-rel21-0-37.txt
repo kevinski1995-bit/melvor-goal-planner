@@ -1,0 +1,16 @@
+0 2026-12-27T11:24:48 machine 1
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 44 of 94 at 7.24 h, takes 1.421 h | 72.6 of 68
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 45 of 94 at 8.66 h, takes 0.154 h | 73.3 of 68
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 46 of 94 at 8.81 h, takes 0.121 h | 73.3 of 68
+newtyp | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 47 of 94 at 8.94 h, takes 0.029 h | 74.3 of 68
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 47 of 94 at 8.94 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min)
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 48 of 94 at 8.96 h, takes 0.1 h | differs in inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":10175} (1.8 min)
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 52 of 94 at 9.41 h, takes 0.005 h | differs in stock,gear: Headless_Arrows until {"t":"item","item":"Headless_Arrows","qty":145} (0.3 min), then Headless_Arrows until {"t":"xp","skill":"Fletching","xp":2411,"level":15} (1.7 min)
+newtyp | FIND same twice | g23 kko | Ranged 70 hop 0 | step 58 of 94 at 9.66 h, takes 0.049 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":24069.226998964703,"level":35} (3.0 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":53491.10432744093,"level":43} (33.9 min)
+newtyp | FIND tiny step | g23 kko | Ranged 70 hop 0 | step 71 of 94 at 12.55 h, takes 0 h | Raw_Shark until {"t":"gp","qty":320} 1.0 s, n 1.0
+newtyp | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 10 of 94 at 1.33 h, takes 0.471 h | Smithing to 41, needed 15, 28 min in all
+newtyp | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 45 of 94 at 8.66 h, takes 0.154 h | Woodcutting to 27, needed 25, 21 min in all
+newtyp | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 66 of 94 at 12.23 h, takes 0.027 h | Cooking to 45, needed 17, 40 min in all
+newtyp | g23 kko | Ranged 70 | first 4.4 s 28.7 h, 6 plans, 27.8 h 94 steps (of the first 20: 2 under a minute, 0 twice) | 29 s
+newtyp | FOUND in 94 steps: [["bank over full",51],["same twice",5],["tiny step",1],["trains more than needed",3]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 4.4 s, anew 0 s, 30 s of CPU

@@ -1,0 +1,7 @@
+0 2026-12-27T11:24:38 machine 1
+newmod | FIND same twice | g17 m_thief-sum20 | Summoning 20 hop 0 | step 7 of 10 at 0.56 h, takes 0.019 h | differs in inp,each: Mole until {"t":"xp","skill":"Summoning","xp":482.5836672511959,"level":5} (1.1 min), then Mole until {"t":"xp","skill":"Summoning","xp":496.0787296452812,"level":5} (0.2 min)
+newmod | FIND same twice | g17 m_thief-sum20 | Summoning 20 hop 0 | step 8 of 10 at 0.58 h, takes 0.003 h | differs in inp,each: Mole until {"t":"xp","skill":"Summoning","xp":496.0787296452812,"level":5} (0.2 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":467} (0.3 min)
+newmod | FIND tiny step | g17 m_thief-sum20 | Summoning 20 hop 0 | step 8 of 10 at 0.58 h, takes 0.003 h | Mole until {"t":"xp","skill":"Summoning","xp":496.0787296452812,"level":5} 9.6 s, n 1.9
+newmod | g17 m_thief-sum20 | Summoning 20 | first 1.5 s 1.4 h, 8 plans, 0.9 h 10 steps (of the first 20: 3 under a minute, 2 twice) | 25 s
+newmod | FOUND in 10 steps: [["same twice",2],["tiny step",1]]
+newmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 1.5 s, anew 0 s, 27 s of CPU
