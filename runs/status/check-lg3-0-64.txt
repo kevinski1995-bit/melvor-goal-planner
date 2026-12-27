@@ -1,0 +1,7 @@
+0 2026-12-27T13:35:04 machine 10
+typ8 | FIND same twice | g2 kko | Mining 70 + Smithing 70 hop 0 | step 13 of 33 at 2.93 h, takes 0.12 h | differs in gear: Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":4578} (7.2 min), then Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":4618} (1.6 min)
+typ8 | FIND tiny step | g2 kko | Mining 70 + Smithing 70 hop 0 | step 4 of 33 at 0.13 h, takes 0.002 h | Tin_Ore&Copper_Ore until {"t":"xp","skill":"Mining","xp":2411,"level":15} 7.6 s, n 2.8
+typ8 | FIND tool later than it could be | g2 kko | Mining 70 + Smithing 70 hop 0 | step 19 of 33 at 8.23 h, takes 0 h | shop:Mithril_Pickaxe, 173.0 min of work before it
+typ8 | g2 kko | Mining 70 + Smithing 70 | first 1.7 s 25.2 h, 5 plans, 22.6 h 33 steps (of the first 20: 1 under a minute, 4 twice) | 30 s
+typ8 | FOUND in 33 steps: [["same twice",1],["tiny step",1],["tool later than it could be",1]]
+typ8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 1.7 s, anew 0 s, 32 s of CPU

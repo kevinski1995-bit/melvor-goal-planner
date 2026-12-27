@@ -1,0 +1,9 @@
+0 2026-12-27T13:35:31 machine 10
+sum9 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 46 of 76 at 23.44 h, takes 0.012 h | differs in tabs: Teak&Yew until {"t":"item","item":"Teak_Logs","qty":16} (0.7 min), then Teak&Yew until {"t":"xp","skill":"Summoning","xp":388.001,"level":5} (6.9 min)
+sum9 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 37 of 76 at 21 h, takes 0.004 h | Willow&Teak until {"t":"xp","skill":"Woodcutting","xp":166636,"level":55} 13.5 s, n 3.0
+sum9 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 62 of 76 at 27.6 h, takes 0.001 h | Raw_Fanfish until {"t":"gp","qty":303} 3.8 s, n 1.0
+sum9 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 44 of 76 at 23.38 h, takes 0.053 h | Normal_Logs: 101 sold at step 31, 3.2 min to collect 226
+sum9 | FIND trains more than needed | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 59 of 76 at 25.29 h, takes 0.054 h | Mining to 39, needed 30, 24 min in all
+sum9 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>14>29 2.9 s 60.7 h, 7 plans, 50.1 h 76 steps (of the first 20: 1 under a minute, 4 twice) | 42 s
+sum9 | FOUND in 76 steps: [["same twice",1],["tiny step",2],["sold, then collected",1],["trains more than needed",1]]
+sum9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 2.9 s, anew 0 s, 44 s of CPU
