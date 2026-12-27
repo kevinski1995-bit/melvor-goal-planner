@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T18:09",
- "stage": "check",
+ "time": "2026-12-27T18:21",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 3.1,
- "free": 14.4,
+ "load": 5.2,
+ "free": 7.2,
  "plans": [
-  "17:57:32 own_agi_BoulderMove 504.174 -> 493.392 h 352 blocks 0 behind all60 553.0 | later 9.86/15 omit 0.37/15 forgo 0.33/15 looks 0.15/15 trim 0.02/16 tidy 0.01/15 sooner 0.00/5 relay 0.00/2 coins 0.00/0 invest 0.00/16 ",
-  "17:58:03 str60      14.437 -> 14.437 h 56 blocks 409",
-  "17:58:52 str70      25.513 -> 25.513 h 89 blocks 775 near 26.4"
+  "18:19:08 def70      32.944 -> 32.944 h 99 blocks 260 near 35.0",
+  "18:21:09 own_agi_CaveMaze 203.743 -> 202.683 h 263 blocks 119 | omit 0.46/15 tidy 0.31/15 later 0.21/2 sooner 0.07/15 coins 0.01/9 looks 0.01/11 forgo 0.00/13 hoist 0.00/8 unload 0.00/11 invest 0.00/16 relay 0.00/1 guard",
+  "18:21:31 def80      62.991 -> 62.972 h 107 blocks 272 | forgo 0.01/11 trim 0.00/0 stretch 0.00/21 tidy 0.00/17 unload 0.00/0 hoist 0.00/2 looks 0.00/1 kitchen 0.00/0 omit 0.00/3 sooner 0.00/15 later 0.00/0 relay 0.00/3 i"
  ]
 }
