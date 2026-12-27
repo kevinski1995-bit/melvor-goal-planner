@@ -1,0 +1,67 @@
+0 2026-12-27T21:01:36 machine 3
+neww s71 | STAGES 20.1 s first 318.99 | 47.1 s better 316.70 | 67.3 s better 313.38 | 78.1 s better 309.59 | 82.4 s done 309.28
+neww s71 | FIND same twice | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 204 of 274 at 206.09 h, takes 7.201 h | differs in gear,prayers,ch,easy,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":1048139.25,"level":73} (432.0 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":3026975.13,"level":84} (1148.6 min)
+neww s71 | FIND same twice | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 243 of 274 at 265.4 h, takes 0.599 h | differs in stock,gear: Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":487472.31766401906,"level":65} (35.9 min), then Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1210421,"level":75} (361.0 min)
+neww s71 | FIND same twice | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 259 of 274 at 279.78 h, takes 0.044 h | differs in inp,each: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":786} (2.6 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":963} (0.6 min)
+neww s71 | FIND same twice | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 266 of 274 at 282.81 h, takes 0.022 h | differs in stock: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":6904} (1.3 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":7321} (1.4 min)
+neww s71 | FIND tiny step | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 14 of 274 at 2.72 h, takes 0.004 h | Bronze_Dagger until {"t":"xp","skill":"Smithing","xp":512,"level":6} 14.9 s, n 7.4
+neww s71 | FIND tiny step | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 184 of 274 at 128.16 h, takes 0.001 h | dungeon:Volcanic_Cave:Slash until {"t":"time"} 2.3 s, n 0.0
+neww s71 | FIND tiny step | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 242 of 274 at 265.4 h, takes 0.002 h | Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":189} 5.7 s, n 1.1
+neww s71 | FIND collects too much | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 43 of 274 at 6.26 h, takes 0.32 h | currency:SlayerCoins 344214, left over 1423361, 1395 min
+neww s71 | FIND collects too much | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 102 of 274 at 27.98 h, takes 0.799 h | cleared:Undead_Graveyard 25, left over 25, 48 min
+neww s71 | FIND sold, then collected | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 182 of 274 at 126.96 h, takes 1.207 h | Amulet_of_Strength: 12 sold at step 93, 72.4 min to collect 100
+neww s71 | FIND trains more than needed | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 232 of 274 at 262.78 h, takes 0.227 h | Woodcutting to 44, needed 35, 115 min in all
+neww s71 | FIND trains more than needed | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 190 of 274 at 186.42 h, takes 1.711 h | Astrology to 66, needed 60, 171 min in all
+neww s71 | FIND trains more than needed | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 268 of 274 at 282.85 h, takes 10.06 h | Fishing to 92, needed 85, 1421 min in all
+neww s71 | FIND made for nobody | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 242 of 274 at 265.4 h, takes 0.002 h | Summoning_Familiar_Ent 188.40, 0.1 min
+neww s71 | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 0>7>15>21>28>36>63 20.1 s 319.0 h, 5 plans, 309.3 h 274 steps (of the first 20: 4 under a minute, 1 twice) | 83 s
+neww s71 | FOUND in 274 steps: [["same twice",4],["tiny step",3],["collects too much",2],["sold, then collected",1],["trains more than needed",3],["made for nobody",1]]
+neww s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 20.1 s, anew 0 s, 84 s of CPU
+neww s76 | STAGES 16.7 s first 326.69 | 20.9 s better 308.57 | 30.6 s better 305.47 | 42.1 s better 287.63 | 61.2 s better 281.14 | 70.5 s better 274.56 | 76.3 s better 264.45 | 80.4 s done 263.48
+neww s76 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 25 of 215 at 8.3 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.4 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min)
+neww s76 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 26 of 215 at 8.3 h, takes 0.023 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":762} (0.8 min)
+neww s76 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 28 of 215 at 8.34 h, takes 0.288 h | differs in stock,easy: Oak until {"t":"xp","skill":"Summoning","xp":1115.8353845697293,"level":9} (17.3 min), then Oak until {"t":"xp","skill":"Summoning","xp":2554.5290611072887,"level":15} (25.9 min)
+neww s76 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 49 of 215 at 27.31 h, takes 0.588 h | differs in tabs,easy: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":649} (35.3 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":712} (3.4 min)
+neww s76 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 125 of 215 at 59.23 h, takes 0.882 h | cleared:Undead_Graveyard 25, left over 25, 53 min
+neww s76 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 215 of 215 at 257.06 h, takes 6.422 h | steps for GP 1078 min bring 0, 1440267 left at the end
+neww s76 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 31 of 215 at 9.87 h, takes 2.928 h | Raw_Fanfish: 1074 sold at step 25, 175.7 min to collect 4287
+neww s76 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 185 of 215 at 143.35 h, takes 0.06 h | Steel_Bar: 1 sold at step 144, 3.6 min to collect 169
+neww s76 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 196 of 215 at 193.96 h, takes 2.035 h | Astrology to 64, needed 60, 234 min in all
+neww s76 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 23 of 215 at 6.46 h, takes 0.212 h | Woodcutting to 42, needed 25, 28 min in all
+neww s76 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 74 of 215 at 41.68 h, takes 6.76 h | Fishing to 94, needed 85, 454 min in all
+neww s76 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 38 of 215 at 17.15 h, takes 0.479 h | Mining to 48, needed 40, 45 min in all
+neww s76 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>51>70 16.7 s 326.7 h, 8 plans, 263.5 h 215 steps (of the first 20: 2 under a minute, 4 twice) | 81 s
+neww s76 | FOUND in 215 steps: [["same twice",6],["collects too much",1],["earns too much",1],["sold, then collected",2],["trains more than needed",6]]
+neww s76 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 16.7 s, anew 0 s, 82 s of CPU
+news s73 | STAGES 2.2 s first 101.63 | 26.3 s better 100.90 | 32.3 s better 100.76 | 41.8 s better 100.67 | 61.7 s done 100.67
+news s73 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 43 of 96 at 40.32 h, takes 1.881 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.9 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+news s73 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 30 of 96 at 17.46 h, takes 4.739 h | Iron_Ore: 170 sold at step 23, 284.4 min to collect 20697
+news s73 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 96 at 43.23 h, takes 0.717 h | Mithril_Ore: 109 sold at step 39, 43.0 min to collect 2865
+news s73 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 50 of 96 at 43.95 h, takes 3.189 h | Coal_Ore: 94 sold at step 8, 191.3 min to collect 11459
+news s73 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 86 of 96 at 58.89 h, takes 1.548 h | Fishing to 76, needed 55, 285 min in all
+news s73 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>10>30 2.2 s 101.6 h, 5 plans, 100.7 h 96 steps (of the first 20: 2 under a minute, 5 twice) | 62 s
+news s73 | FOUND in 96 steps: [["same twice",1],["sold, then collected",3],["trains more than needed",1]]
+news s73 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 2.2 s, anew 0 s, 64 s of CPU
+newu s73 | STAGES 4.2 s first 27.32 | 5.7 s better 19.03 | 60 s done 19.03
+newu s73 | g1 tail_v3_63 | 100 Magic_Tree_Seed | first 4.2 s 27.3 h, 3 plans, 19.0 h 2 steps | 60 s
+newu s73 | FOUND in 2 steps: []
+newu s73 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 0 s, 63 s of CPU
+newm s71 | STAGES 2.1 s first 18.98 | 6.6 s better 18.98 | 10.7 s better 18.86 | 25 s done 18.86
+newm s71 | g14 m_thief-gp5m | 5000000 GP | first 2.1 s 19.0 h, 4 plans, 18.9 h 3 steps | 25 s
+newm s71 | FOUND in 3 steps: []
+newm s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.1 s, anew 0 s, 27 s of CPU
+newt s71 | STAGES 2.3 s first 21.44 | 5.1 s better 16.43 | 7.9 s better 15.61 | 12.8 s better 15.13 | 17.9 s better 10.95 | 22.1 s better 10.91 | 25.8 s done 10.91
+newt s71 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 27 of 38 at 4.5 h, takes 0.458 h | Raw_Shark: 173 sold at step 25, 27.5 min to collect 785
+newt s71 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 29 of 38 at 5.01 h, takes 0.658 h | Raw_Shark: 543 sold at step 28, 39.5 min to collect 480
+newt s71 | FIND trains more than needed | g5 kko | Summoning 60 hop 0 | step 15 of 38 at 0.59 h, takes 0.355 h | Mining to 36, needed 20, 21 min in all
+newt s71 | g5 kko | Summoning 60 | first 2.3 s 21.4 h, 7 plans, 10.9 h 38 steps (of the first 20: 3 under a minute, 2 twice) | 26 s
+newt s71 | FOUND in 38 steps: [["sold, then collected",2],["trains more than needed",1]]
+newt s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 2.3 s, anew 0 s, 28 s of CPU
+newt s72 | STAGES 2.7 s first 37.05 | 6.8 s better 37.05 | 11 s better 37.02 | 25.4 s done 37.01
+newt s72 | FIND same twice | g17 kko | Magic 70 hop 0 | step 10 of 21 at 7.89 h, takes 0.24 h | differs in stock: Nature_Rune until {"t":"item","item":"Nature_Rune","qty":1211} (14.4 min), then Nature_Rune until {"t":"item","item":"Nature_Rune","qty":60674} (341.7 min)
+newt s72 | FIND same twice | g17 kko | Magic 70 hop 0 | step 17 of 21 at 22.6 h, takes 0.055 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":3258} (3.3 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":22614} (107.5 min)
+newt s72 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 3 of 21 at 0 h, takes 0.506 h | Mining to 40, needed 20, 30 min in all
+newt s72 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 8 of 21 at 3.49 h, takes 0.012 h | Runecrafting to 59, needed 40, 130 min in all
+newt s72 | g17 kko | Magic 70 | first slots 48>49 2.7 s 37.0 h, 4 plans, 37.0 h 21 steps (of the first 20: 1 under a minute, 4 twice) | 26 s
+newt s72 | FOUND in 21 steps: [["same twice",2],["trains more than needed",2]]
+newt s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 2.7 s, anew 0 s, 27 s of CPU
