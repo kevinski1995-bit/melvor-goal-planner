@@ -1,0 +1,7 @@
+0 2026-12-27T13:40:07 machine 28
+roam6 | g0 new pools | mastery Steel_Crossbow 80 + own astro:Vale:s0:3 | first slots 0>10 4 s 78.2 h, 7 plans, 56.8 h 51 steps (of the first 20: 2 under a minute, 1 twice) | in 1: 56.6 -> 56.6 (0.7 s) | 16*: 54.5 -> 54.6 (0.8 s) | 87 s
+roam6 | g1 kko | 1 Maple_Shortbow_U + 758 Steel_Javelin | first slots 48>51 3.2 s 5.6 h, 7 plans, 5.2 h 45 steps (of the first 20: 0 under a minute, 1 twice) | 5: 5.1 -> 5.0 (0.4 s) | in 6*: 4.4 -> 4.4 (0.3 s) | 81 s
+roam6 | g2 kko | mastery Oak_Shortbow_U 30 | first 0.8 s 0.8 h, 9 plans, 0.6 h 9 steps | 5: 0.6 -> 0.6 (0.1 s) | 2*: 0.5 -> 0.5 (0.2 s) | 80 s
+roam6 | BAD crash g2 kko | mastery Oak_Shortbow_U 30 | TypeError: x.map is not a function
+roam6 |     at between (/tmp/m17/roam_h.js:56:269)
+roam6 |     at main (/tmp/m17/roam_h.js:79:165)
