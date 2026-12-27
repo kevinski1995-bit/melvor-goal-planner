@@ -1,0 +1,27 @@
+0 2026-12-27T19:04:02 machine 42
+newb s52 | FIND bank over full | g1 kko | all 80 hop 0 | step 423 of 580 at 285.5 h, takes 0.003 h | 102 of 101
+newb s52 | FIND bank over full | g1 kko | all 80 hop 0 | step 424 of 580 at 285.51 h, takes 0.036 h | 102 of 101
+newb s52 | FIND bank over full | g1 kko | all 80 hop 0 | step 425 of 580 at 285.54 h, takes 0.889 h | 102 of 101
+newb s52 | FIND same twice | g1 kko | all 80 hop 0 | step 58 of 580 at 26.43 h, takes 4.687 h | differs in stock,gear: Raw_Blowfish until {"t":"item","item":"Message_In_A_Bottle","qty":1} (281.2 min), then Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1117211.430639916,"level":74} (292.2 min)
+newb s52 | FIND same twice | g1 kko | all 80 hop 0 | step 363 of 580 at 224.49 h, takes 2.114 h | differs in easy,prayers,tabs,ch,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (126.9 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty"
+newb s52 | FIND same twice | g1 kko | all 80 hop 0 | step 383 of 580 at 248.17 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":306} (9.5 min)
+newb s52 | FIND same twice | g1 kko | all 80 hop 0 | step 550 of 580 at 407.42 h, takes 1.033 h | differs in prayers,food,sets,ch,meal,leave,easy: tasks:Elite:Stab until {"t":"xp","skill":"Attack","xp":1081003.32,"level":73} (62.0 min), then tasks:Elite:Stab until {"t":"xp","skill":"Attack","xp":1288075.35,"level":75} (96.3 min)
+newb s52 | FIND tiny step | g1 kko | all 80 hop 0 | step 63 of 580 at 37.72 h, takes 0.001 h | MAN until {"t":"xp","skill":"Thieving","xp":5018.001,"level":21} 3.1 s, n 1.0
+newb s52 | FIND collects too much | g1 kko | all 80 hop 0 | step 58 of 580 at 26.43 h, takes 4.687 h | Message_In_A_Bottle 1, left over 1, 281 min
+newb s52 | FIND collects too much | g1 kko | all 80 hop 0 | step 247 of 580 at 119.14 h, takes 0.155 h | Burnt_Cave_Fish 0, left over 1, 9 min
+newb s52 | FIND collects too much | g1 kko | all 80 hop 0 | step 354 of 580 at 219.73 h, takes 0.72 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s52 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 399 of 580 at 262.49 h, takes 1.972 h | Coal_Ore: 1 sold at step 86, 118.3 min to collect 26224
+newb s52 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 436 of 580 at 315.11 h, takes 0.09 h | Silver_Ore: 93 sold at step 96, 5.4 min to collect 1324
+newb s52 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 449 of 580 at 317.46 h, takes 0.022 h | Gold_Ore: 141 sold at step 108, 1.3 min to collect 1084
+newb s52 | FIND gloves in stock | g1 kko | all 80 hop 0 | step 421 of 580 at 284.66 h, takes 0 h | 4000 charges of Gem_Gloves after 232 min of Adamantite_Ore&Mithril_Ore for money, the next step uses 1694
+newb s52 | g1 kko | all 80 | first slots 48>51>12>26>81 7.2 s 448.2 h, 8 plans, 442.7 h 580 steps (of the first 20: 2 under a minute, 1 twice) | 109 s
+newb s52 | FOUND in 580 steps: [["bank over full",3],["same twice",5],["tiny step",1],["collects too much",3],["sold, then collected",3],["gloves in stock",1]]
+newb s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 7.2 s, anew 0 s, 111 s of CPU
+news s51 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 6 of 97 at 0.43 h, takes 0.37 h | differs in stock: Tin_Ore&Iron_Ore until {"t":"item","item":"Tin_Ore","qty":554} (22.2 min), then Tin_Ore&Iron_Ore until {"t":"item","item":"Tin_Ore","qty":855} (14.3 min)
+news s51 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 75 of 97 at 43.93 h, takes 0.299 h | differs in stock: Gold_Ore until {"t":"item","item":"Gold_Ore","qty":576} (18.0 min), then Gold_Ore until {"t":"item","item":"Gold_Ore","qty":4607} (99.1 min)
+news s51 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 77 of 97 at 45.88 h, takes 0.025 h | differs in stock,inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":465} (1.5 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":865} (1.3 min)
+news s51 | FIND tiny step | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 18 of 97 at 1.79 h, takes 0.001 h | Iron_Battleaxe until {"t":"xp","skill":"Smithing","xp":9730.001,"level":27} 3.0 s, n 1.5
+news s51 | FIND gloves in stock | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 74 of 97 at 43.93 h, takes 0 h | 2500 charges of Mining_Gloves after 93 min of combat:MasterFarmer:Slash for money, the next step uses 284
+news s51 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first slots 68>69 4.3 s 96.8 h, 6 plans, 75.1 h 97 steps (of the first 20: 6 under a minute, 1 twice) | 60 s
+news s51 | FOUND in 97 steps: [["same twice",3],["tiny step",1],["gloves in stock",1]]
+news s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 1, slowest first plan 4.3 s, anew 0 s, 62 s of CPU
