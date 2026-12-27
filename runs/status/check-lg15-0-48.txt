@@ -1,0 +1,12 @@
+0 2026-12-27T19:46:49 machine 12
+new s11 | STAGES 4.6 s first 382.47 | 7.4 s better 365.04 | 36.4 s better 332.17 | 46.4 s better 330.00 | 50.8 s better 322.09 | 55.9 s better 321.51 | 60.1 s better 321.01 | 76.1 s done 320.97
+new s11 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 90 of 119 at 236.97 h, takes 0.862 h | differs in stock: Raw_Whale until {"t":"xp","skill":"Fishing","xp":9971950.671325551,"level":96} (51.7 min), then Raw_Whale until {"t":"xp","skill":"Fishing","xp":13034431,"level":99} (566.5 min)
+new s11 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 115 of 119 at 262.25 h, takes 0.963 h | differs in gear: Cave_Fish until {"t":"xp","skill":"Cooking","xp":1441403.9263229703,"level":76} (57.8 min), then Cave_Fish until {"t":"xp","skill":"Cooking","xp":3258594,"level":85} (769.4 min)
+new s11 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 102 of 119 at 249.94 h, takes 0.83 h | Raw_Shark: 488 sold at step 35, 49.8 min to collect 1543
+new s11 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 12 of 119 at 0.83 h, takes 0.631 h | Astrology to 55, needed 50, 62 min in all
+new s11 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 72 of 119 at 139.65 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+new s11 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 4.6 s 382.5 h, 8 plans, 321.0 h 119 steps | 76 s
+new s11 | FOUND in 119 steps: [["same twice",2],["sold, then collected",1],["trains more than needed",2]]
+new s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 0 s, 78 s of CPU
+new s11 | AGAIN g1 75 s T 320.97 h 155 genes, slots 51
+
