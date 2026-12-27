@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T15:44",
- "stage": "check",
+ "time": "2026-12-27T15:49",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.5,
- "free": 8.2,
+ "jobs": 1,
+ "load": 6.4,
+ "free": 10.8,
  "plans": [
-  "15:16:36 att50      8.625 -> 8.610 h 57 blocks 1479 near 11.6",
-  "15:17:07 own_astro_Tellus_s1_7 31.164 -> 31.164 h 19 blocks 8053",
-  "15:17:59 att60      16.237 -> 16.062 h 63 blocks 1361  16.2"
+  "15:48:06 round 0: 594 goals, 30 s each",
+  "15:48:37 own_astro_Tellus_s1_8 38.872 -> 38.873 h 14 blocks 3721",
+  "15:49:00 att70      28.927 -> 28.784 h 102 blocks 74  28.9"
  ]
 }
