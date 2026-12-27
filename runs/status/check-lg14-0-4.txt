@@ -1,0 +1,15 @@
+0 2026-12-27T19:27:07 machine 4
+oldl s55 | STAGES 3.7 s first 130.29 | 7.9 s better 127.53 | 16.6 s better 127.85 | 21.8 s better 127.53 | 27.6 s better 127.41 | 48.2 s better 127.15 | 59 s better 127.01 | 68.7 s better 126.76 | 78.5 s better 127.05 | 109.5 s better 126.88 | 119.6 s better 126.86 | 150.4 s better 125.11 | 171.4 s better 124.94 | 244 s done 124.94
+oldl s55 | FIND same twice | g2 kko | all 60 hop 0 | step 51 of 310 at 23.19 h, takes 0.117 h | differs in gear,easy: GOLBIN until {"t":"gp","qty":2724556} (7.0 min), then GOLBIN until {"t":"gp","qty":2845727} (23.3 min)
+oldl s55 | FIND same twice | g2 kko | all 60 hop 0 | step 163 of 310 at 54 h, takes 0.368 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":304} (22.1 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":638} (28.1 min)
+oldl s55 | FIND same twice | g2 kko | all 60 hop 0 | step 167 of 310 at 55.93 h, takes 0.035 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":638} (2.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":3632} (10.0 min)
+oldl s55 | FIND tiny step | g2 kko | all 60 hop 0 | step 12 of 310 at 1.56 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1101} 6.4 s, n 1.0
+oldl s55 | FIND collects too much | g2 kko | all 60 hop 0 | step 41 of 310 at 10.88 h, takes 0.259 h | Raw_Sardine 639, left over 302, 7 min
+oldl s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 41 of 310 at 10.88 h, takes 0.259 h | Raw_Sardine: 9 sold at step 32, 15.5 min to collect 278
+oldl s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 170 of 310 at 56.14 h, takes 0.34 h | Tin_Ore: 70 sold at step 32, 20.4 min to collect 3310
+oldl s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 185 of 310 at 61.72 h, takes 0.554 h | Steel_Bar: 18 sold at step 32, 33.2 min to collect 2242
+oldl s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 189 of 310 at 62.97 h, takes 0.942 h | Willow_Logs: 13 sold at step 32, 56.5 min to collect 5225
+oldl s55 | g2 kko | all 60 | first slots 48>53 3.7 s 130.3 h, 14 plans, 124.9 h 310 steps (of the first 20: 1 under a minute, 1 twice) | 244 s
+oldl s55 | FOUND in 310 steps: [["same twice",3],["tiny step",1],["collects too much",1],["sold, then collected",7]]
+oldl s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 3.7 s, anew 0 s, 245 s of CPU
+
