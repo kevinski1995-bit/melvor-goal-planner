@@ -1,0 +1,31 @@
+0 2026-12-27T16:12:51 machine 2
+roam960 | g0 kko | 1 Oak_Longbow_U | first 0.9 s 0.5 h, 5 plans, 0.4 h 9 steps (of the first 20: 1 under a minute, 0 twice) | 2*: 0.4 -> 0.4 (0.2 s) | 3: 0.1 -> 0.1 (0.1 s) | 81 s
+roam960 | g1 new | 5000000 GP | first slots 0>15 1.8 s 22.5 h, 4 plans, 22.4 h 16 steps (of the first 20: 1 under a minute, 1 twice) | in 2 slots 15>6: 22.1 -> 22.0 (0.2 s) | 1! slots 6>17: 21.2 -> 22.1 (0.7 s) | 81 s
+roam960 | g2 kko | Smithing 30 + own astro:Iridan:u2:1 + all 40 + Runecrafting 30 + own astro:Qimican:u2:5 | first slots 48>51 2.5 s 245.8 h, 4 plans, 239.3 h 192 steps (of the first 20: 2 under a minute, 3 twice) | 9*! slots 51>65: 239.1 -> 238.5 (2.8 s) | 101 slots 65>64: 216.5 -> 216.5 (3.2 s) | 97 s
+roam960 | g3 new pools | mastery Black_Dhide_Vambraces 99 + 20000000 GP | first 3.9 s 169.2 h, 5 plans, 121.7 h 130 steps (of the first 20: 3 under a minute, 7 twice) | 1*! slots 0>12: 121.7 -> 121.6 (0.4 s) | 15: 112.5 -> 112.5 (0.5 s) | 87 s
+roam960 | games 4 plans anew 8 bad 0 longer 0 mean change -0.08 %, small steps 7, played after a repair 0, twice 11, slowest first plan 3.9 s, anew 3.2 s, 348 s of CPU
+oldt s11 | FIND tool without use | g20 kko | Fletching 80 hop 0 | step 1 of 30 at 0 h, takes 0 h | shop:Iron_Fishing_Rod
+oldt s11 | FIND tool without use | g20 kko | Fletching 80 hop 0 | step 22 of 30 at 9.47 h, takes 0 h | shop:Steel_Fishing_Rod
+oldt s11 | FIND tool without use | g20 kko | Fletching 80 hop 0 | step 22 of 30 at 9.47 h, takes 0 h | shop:Black_Fishing_Rod
+oldt s11 | FIND same twice | g20 kko | Fletching 80 hop 0 | step 23 of 30 at 9.47 h, takes 12.368 h | differs in stock: Maple until {"t":"item","item":"Maple_Logs","qty":10863} (742.1 min), then Maple until {"t":"item","item":"Maple_Logs","qty":11925} (78.7 min)
+oldt s11 | FIND same twice | g20 kko | Fletching 80 hop 0 | step 25 of 30 at 23.15 h, takes 0.743 h | differs in stock: Maple_Longbow_U until {"t":"xp","skill":"Fletching","xp":351359.20785193436,"level":62} (44.6 min), then Maple_Longbow_U until {"t":"xp","skill":"Fletching","xp":602977.4876121761,"level":67} (144.6 min)
+oldt s11 | FIND same twice | g20 kko | Fletching 80 hop 0 | step 26 of 30 at 23.89 h, takes 2.41 h | differs in stock: Maple_Longbow_U until {"t":"xp","skill":"Fletching","xp":602977.4876121761,"level":67} (144.6 min), then Maple_Longbow_U until {"t":"item","item":"Maple_Longbow_U","qty":6694} (33.9 min)
+oldt s11 | FIND collects too much | g20 kko | Fletching 80 hop 0 | step 17 of 30 at 5.49 h, takes 0.377 h | Oak_Longbow_U 678, left over 206, 7 min
+oldt s11 | FIND trains more than needed | g20 kko | Fletching 80 hop 0 | step 11 of 30 at 3.29 h, takes 1.77 h | Woodcutting to 64, needed 50, 281 min in all
+oldt s11 | g20 kko | Fletching 80 | first 2.2 s 40.7 h, 4 plans, 40.0 h 30 steps (of the first 20: 1 under a minute, 3 twice) | 25 s
+oldt s11 | FOUND in 30 steps: [["tool without use",3],["same twice",3],["collects too much",1],["trains more than needed",1]]
+oldt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 2.2 s, anew 0 s, 27 s of CPU
+oldt s12 | FIND tiny step | g4 kko | Cooking 90 hop 0 | step 74 of 76 at 48.77 h, takes 0.001 h | Raw_Anglerfish until {"t":"item","item":"Raw_Anglerfish","qty":1} 4.8 s, n 1.0
+oldt s12 | FIND tiny step | g4 kko | Cooking 90 hop 0 | step 75 of 76 at 48.77 h, takes 0 h | Fanfish until {"t":"time"} 1.3 s, n 1.0
+oldt s12 | FIND sold, then collected | g4 kko | Cooking 90 hop 0 | step 46 of 76 at 6.39 h, takes 25.527 h | Raw_Shark: 74 sold at step 35, 1531.6 min to collect 20158
+oldt s12 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 14 of 76 at 0.46 h, takes 0.131 h | Mining to 24, needed 15, 16 min in all
+oldt s12 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 23 of 76 at 1.2 h, takes 0.686 h | Astrology to 47, needed 40, 67 min in all
+oldt s12 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 48 of 76 at 32.18 h, takes 0.167 h | Firemaking to 39, needed 35, 29 min in all
+oldt s12 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 31 of 76 at 3.3 h, takes 0.782 h | Woodcutting to 43, needed 35, 73 min in all
+oldt s12 | g4 kko | Cooking 90 | first 2.5 s 97.0 h, 6 plans, 90.6 h 76 steps (of the first 20: 0 under a minute, 2 twice) | 26 s
+oldt s12 | FOUND in 76 steps: [["tiny step",2],["sold, then collected",1],["trains more than needed",4]]
+oldt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 2.5 s, anew 0 s, 27 s of CPU
+
+
+
+

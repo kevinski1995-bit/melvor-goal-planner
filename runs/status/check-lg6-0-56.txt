@@ -1,0 +1,53 @@
+0 2026-12-27T16:13:02 machine 2
+olds s11 | FIND same twice | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 5 of 69 at 0.31 h, takes 0.348 h | differs in gear: MAN until {"t":"gp","qty":80493} (20.9 min), then MAN until {"t":"gp","qty":386579} (98.4 min)
+olds s11 | FIND earns too much | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 69 of 69 at 49.13 h, takes 23.746 h | steps for GP 580 min bring 2242873, 4572608 left at the end
+olds s11 | g3 stC52 | Thieving 80 + Woodcutting 80 | first slots 68>80 1.9 s 77.3 h, 7 plans, 72.9 h 69 steps (of the first 20: 0 under a minute, 7 twice) | 41 s
+olds s11 | FOUND in 69 steps: [["same twice",1],["earns too much",1]]
+olds s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 7, slowest first plan 1.9 s, anew 0 s, 42 s of CPU
+oldx s11 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 11 of 28 at 8.12 h, takes 3.953 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":13086} (237.2 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":27147} (254.4 min)
+oldx s11 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 6.9 s 64.7 h, 5 plans, 52.7 h 28 steps (of the first 20: 0 under a minute, 2 twice) | 40 s
+oldx s11 | FOUND in 28 steps: [["same twice",1]]
+oldx s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 6.9 s, anew 0 s, 41 s of CPU
+olds s12 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>13>23 1.5 s 47.7 h, 4 plans, 39.3 h 54 steps (of the first 20: 0 under a minute, 6 twice) | 41 s
+olds s12 | FOUND in 54 steps: []
+olds s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 1.5 s, anew 0 s, 42 s of CPU
+oldm s11 | g4 m_early-thief50 | Thieving 50 | first slots 2>10>16 2.1 s 7.9 h, 6 plans, 7.4 h 34 steps (of the first 20: 2 under a minute, 5 twice) | 25 s
+oldm s11 | FOUND in 34 steps: []
+oldm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 2.1 s, anew 0 s, 26 s of CPU
+oldt s11 | FIND sold, then collected | g4 kko | Cooking 90 hop 0 | step 38 of 65 at 6.27 h, takes 25.871 h | Raw_Shark: 139 sold at step 37, 1552.3 min to collect 20174
+oldt s11 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 21 of 65 at 3.98 h, takes 0.655 h | Woodcutting to 42, needed 35, 69 min in all
+oldt s11 | g4 kko | Cooking 90 | first slots 48>49 2.4 s 102.4 h, 6 plans, 92.4 h 65 steps (of the first 20: 3 under a minute, 4 twice) | 26 s
+oldt s11 | FOUND in 65 steps: [["sold, then collected",1],["trains more than needed",1]]
+oldt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 4, slowest first plan 2.4 s, anew 0 s, 28 s of CPU
+oldm s12 | FIND trains more than needed | g7 m_fresh-shark | 200 Shark hop 0 | step 39 of 50 at 8.31 h, takes 0.941 h | Thieving to 53, needed 34, 153 min in all
+oldm s12 | g7 m_fresh-shark | 200 Shark | first slots 0>10>17>27 2.6 s 16.5 h, 6 plans, 12.7 h 50 steps (of the first 20: 3 under a minute, 0 twice) | 27 s
+oldm s12 | FOUND in 50 steps: [["trains more than needed",1]]
+oldm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 28 s of CPU
+oldt s12 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 1899 of 2158 at 5089.68 h, takes 0.109 h | Amulet: Elite_Amulet_of_Strength and Silver_Diamond_Necklace for dungeon:Chicken_Coop:Stab until {"t":"item","item":"Raw_Chicken","qty":401}
+oldt s12 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 1899 of 2158 at 5089.68 h, takes 0.109 h | Boots: Ragnar_God_Boots and Cave_Giant_Boots for dungeon:Chicken_Coop:Stab until {"t":"item","item":"Raw_Chicken","qty":401}
+oldt s12 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 1899 of 2158 at 5089.68 h, takes 0.109 h | Weapon: Dragon_Dagger and Warberd for dungeon:Chicken_Coop:Stab until {"t":"item","item":"Raw_Chicken","qty":401}
+oldt s12 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 1899 of 2158 at 5089.68 h, takes 0.109 h | Shield: Warberd and Training_Shield
+oldt s12 | FIND same twice | g15 kko pools | all 99 hop 0 | step 148 of 2158 at 156.38 h, takes 20.735 h | differs in stock: Mithril_Ore&Rune_Essence until {"t":"item","item":"Mithril_Ore","qty":60718} (1244.1 min), then Mithril_Ore&Rune_Essence until {"t":"item","item":"Mithril_Ore","qty":60997} (6.5 min)
+oldt s12 | FIND same twice | g15 kko pools | all 99 hop 0 | step 160 of 2158 at 266.57 h, takes 2.304 h | differs in gear,food,prayers: GOLBIN_CHIEF until {"t":"time"} (138.2 min), then GOLBIN_CHIEF until {"t":"item","item":"Golbin_Mask","qty":1} (34.1 min)
+oldt s12 | FIND same twice | g15 kko pools | all 99 hop 0 | step 221 of 2158 at 440.52 h, takes 0.184 h | differs in gear: Deedree until {"t":"time"} (11.0 min), then Deedree until {"t":"mastery","action":"Deedree","skill":"Astrology","xp":37224.001,"level":40} (42.8 min)
+oldt s12 | FIND same twice | g15 kko pools | all 99 hop 0 | step 247 of 2158 at 495.96 h, takes 6.063 h | differs in stock: Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":19973} (363.8 min), then Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":24511} (99.9 min)
+oldt s12 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 60 of 2158 at 40.09 h, takes 0.002 h | Seahorse until {"t":"xp","skill":"Cooking","xp":2809.2963423642964,"level":16} 6.6 s, n 1.7
+oldt s12 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 87 of 2158 at 79.31 h, takes 0 h | Mole until {"t":"mastery","action":"Mole","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+oldt s12 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 110 of 2158 at 97.2 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+oldt s12 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 271 of 2158 at 592.45 h, takes 0 h | Wolf until {"t":"mastery","action":"Wolf","skill":"Summoning","xp":1.001,"level":1} 0.8 s, n 1.0
+oldt s12 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 28 of 2158 at 28.9 h, takes 0.152 h | Tin_Ore 165, left over 165, 9 min
+oldt s12 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 188 of 2158 at 295.16 h, takes 0.867 h | cleared:Undead_Graveyard 25, left over 25, 52 min
+oldt s12 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 542 of 2158 at 1317.59 h, takes 0.17 h | Raw_Crab 581, left over 12530, 10 min
+oldt s12 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 551 of 2158 at 1318.13 h, takes 0.019 h | Mist_Rune 207749, left over 179222, 183 min
+oldt s12 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 78 of 2158 at 71.89 h, takes 6.052 h | Golden_Stardust: 6 sold at step 26, 363.1 min to collect 736
+oldt s12 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 148 of 2158 at 156.38 h, takes 20.735 h | Mithril_Ore: 14885 sold at step 146, 1244.1 min to collect 60718
+oldt s12 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 168 of 2158 at 287.78 h, takes 0.221 h | Mithril_Bar: 51 sold at step 164, 13.3 min to collect 547
+oldt s12 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 184 of 2158 at 288.7 h, takes 0.712 h | Stardust: 15 sold at step 40, 42.7 min to collect 150
+oldt s12 | FIND made for nobody | g15 kko pools | all 99 hop 0 | step 1230 of 2158 at 3187.28 h, takes 3.048 h | Mist_Rune 179221.73, 182.9 min
+oldt s12 | FIND part of a piece | g15 kko pools | all 99 hop 0 | step 921 of 2158 at 1959.44 h, takes 1.696 h | 0.22 Ancient_Longbow
+oldt s12 | FIND tool later than it could be | g15 kko pools | all 99 hop 0 | step 36 of 2158 at 30.3 h, takes 0 h | shop:Steel_Pickaxe, 54.2 min of work before it
+oldt s12 | FIND tool later than it could be | g15 kko pools | all 99 hop 0 | step 56 of 2158 at 36.58 h, takes 0 h | shop:Black_Pickaxe, 5.3 min of work before it
+oldt s12 | FIND tool later than it could be | g15 kko pools | all 99 hop 0 | step 64 of 2158 at 40.14 h, takes 0 h | shop:Steel_Axe, 2.8 min of work before it
+oldt s12 | g15 kko pools | all 99 | first slots 48>51>58>12>25>41>53>75>89>104>147>170>197>218>229>238>263>274>286>299>316>328>362>393>429>445 20.3 s 5834.5 h, 5 plans, 5833.7 h 2158 steps (of the first 20: 2 under a minute, 0 twice) | 124 s
+oldt s12 | FOUND in 2158 steps: [["two in one slot",4],["same twice",151],["tiny step",55],["collects too much",14],["sold, then collected",46],["made for nobody",1],["part of a piece",1],["tool later than it could be",3]]
+oldt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 20.3 s, anew 0 s, 126 s of CPU
