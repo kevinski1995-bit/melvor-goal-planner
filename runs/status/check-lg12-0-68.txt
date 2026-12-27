@@ -1,0 +1,23 @@
+0 2026-12-27T18:40:59 machine 28
+oldp s21 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 22 of 82 at 1.92 h, takes 1.15 h | differs in stock,food,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":751} (69.0 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":855} (9.3 min)
+oldp s21 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 57 of 82 at 7.14 h, takes 0.299 h | differs in stock sells Maple_Tree_Seed 1: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":122} (17.9 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":292} (23.1 min)
+oldp s21 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 9 of 82 at 1.16 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 11.6 s, n 5.8
+oldp s21 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 74 of 82 at 13.28 h, takes 0 h | combat:MasterFarmer:Block until {"t":"gp","qty":53} 1.1 s, n 0.1
+oldp s21 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 22 of 82 at 1.92 h, takes 1.15 h | Raw_Beef 878, left over 891, 69 min
+oldp s21 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 68 of 82 at 10.58 h, takes 2.614 h | Strawberry_Seed 1378, left over 1426, 740 min
+oldp s21 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 82 of 82 at 22.99 h, takes 5.941 h | steps for GP 61 min bring 480, 12479 left at the end
+oldp s21 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 68 of 82 at 10.58 h, takes 2.614 h | Strawberry_Seed: 38 sold at step 61, 156.8 min to collect 318
+oldp s21 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 75 of 82 at 13.28 h, takes 4.742 h | Strawberry_Seed: 5 sold at step 72, 284.5 min to collect 853
+oldp s21 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 66 of 82 at 9.88 h, takes 0.648 h | Herblore to 29, needed 10, 52 min in all
+oldp s21 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed | first slots 48>49 9.5 s 34.3 h, 6 plans, 28.9 h 82 steps (of the first 20: 3 under a minute, 1 twice) | 43 s
+oldp s21 | FOUND in 82 steps: [["same twice",2],["tiny step",2],["collects too much",2],["earns too much",1],["sold, then collected",2],["trains more than needed",1]]
+oldp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 9.5 s, anew 0 s, 46 s of CPU
+oldm s21 | FIND same twice | g2 m_early-gp1m | 1000000 GP hop 0 | step 6 of 7 at 0.42 h, takes 0.237 h | differs in gear,food: MAN until {"t":"gp","qty":10007} (14.2 min), then MAN until {"t":"gp","qty":1000000} (400.7 min)
+oldm s21 | g2 m_early-gp1m | 1000000 GP | first slots 2>10 2.6 s 7.3 h, 3 plans, 7.3 h 7 steps | 26 s
+oldm s21 | FOUND in 7 steps: [["same twice",1]]
+oldm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 27 s of CPU
+oldm s21 | FIND same twice | g10 m_mid-gp50m | 50000000 GP hop 0 | step 13 of 14 at 10.79 h, takes 14.897 h | differs in pot,easy: Herblore_Potion until {"t":"gp","qty":16062739} (893.8 min), then Herblore_Potion until {"t":"gp","qty":50000000} (2041.1 min)
+oldm s21 | FIND trains more than needed | g10 m_mid-gp50m | 50000000 GP hop 0 | step 3 of 14 at 9.62 h, takes 1.101 h | Herblore to 96, needed 71, 329 min in all
+oldm s21 | g10 m_mid-gp50m | 50000000 GP | first 2.9 s 63.0 h, 6 plans, 59.7 h 14 steps (of the first 20: 8 under a minute, 3 twice) | 25 s
+oldm s21 | FOUND in 14 steps: [["same twice",1],["trains more than needed",1]]
+oldm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 8, played after a repair 0, twice 3, slowest first plan 2.9 s, anew 0 s, 27 s of CPU

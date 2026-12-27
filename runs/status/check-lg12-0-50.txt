@@ -1,0 +1,15 @@
+0 2026-12-27T18:41:29 machine 28
+olds s21 | FIND collects too much | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 6 of 54 at 0.67 h, takes 0.173 h | Iron_Ore 182, left over 111, 6 min
+olds s21 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first 3.8 s 61.5 h, 6 plans, 51.5 h 54 steps (of the first 20: 3 under a minute, 0 twice) | 52 s
+olds s21 | FOUND in 54 steps: [["collects too much",1]]
+olds s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3.8 s, anew 0 s, 55 s of CPU
+oldp s21 | FIND same twice | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 39 of 42 at 6.47 h, takes 0.797 h | differs in : combat:MasterFarmer:Slash until {"t":"item","item":"Snape_Grass_Seed","qty":45} (47.8 min), then combat:MasterFarmer:Slash until {"t":"xp","skill":"Strength","xp":77117.92844305903,"level":47} (8.0 min)
+oldp s21 | FIND collects too much | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 33 of 42 at 4.01 h, takes 0.915 h | Strawberry_Seed 62, left over 62, 55 min
+oldp s21 | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed | first slots 48>51 9.2 s 11.4 h, 8 plans, 8.2 h 42 steps (of the first 20: 1 under a minute, 0 twice) | 42 s
+oldp s21 | FOUND in 42 steps: [["same twice",1],["collects too much",1]]
+oldp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 9.2 s, anew 0 s, 44 s of CPU
+oldt s21 | FIND tiny step | g14 new | Thieving 60 hop 0 | step 8 of 53 at 0.51 h, takes 0.001 h | MAN until {"t":"gp","qty":1001} 2.9 s, n 1.0
+oldt s21 | FIND earns too much | g14 new | Thieving 60 hop 0 | step 53 of 53 at 13.14 h, takes 1.459 h | steps for GP 372 min bring 743544, 366624 left at the end
+oldt s21 | g14 new | Thieving 60 | first slots 0>12 4.3 s 15.5 h, 4 plans, 14.6 h 53 steps (of the first 20: 2 under a minute, 3 twice) | 25 s
+oldt s21 | FOUND in 53 steps: [["tiny step",1],["earns too much",1]]
+oldt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 3, slowest first plan 4.3 s, anew 0 s, 28 s of CPU
