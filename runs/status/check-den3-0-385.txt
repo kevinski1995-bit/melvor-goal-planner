@@ -1,0 +1,12 @@
+0 2026-12-27T11:53:29 machine 7
+newtyp | FIND bank over full | g5 kko | Summoning 60 hop 0 | step 23 of 32 at 6.65 h, takes 0.023 h | 71.0 of 68
+newtyp | FIND bank over full | g5 kko | Summoning 60 hop 0 | step 24 of 32 at 6.68 h, takes 0.217 h | 71.0 of 68
+newtyp | FIND bank over full | g5 kko | Summoning 60 hop 0 | step 25 of 32 at 6.89 h, takes 0.304 h | 70.0 of 68
+newtyp | FIND bank over full | g5 kko | Summoning 60 hop 0 | step 26 of 32 at 7.2 h, takes 0.011 h | 70.9 of 68
+newtyp | FIND same twice | g5 kko | Summoning 60 hop 0 | step 23 of 32 at 6.65 h, takes 0.023 h | differs in stock,easy: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":428} (1.4 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":4337} (13.0 min)
+newtyp | FIND tiny step | g5 kko | Summoning 60 hop 0 | step 12 of 32 at 1.13 h, takes 0 h | Iron_Ore&Tin_Ore until {"t":"xp","skill":"Summoning","xp":2411.001,"level":15} 1.1 s, n 1.0
+newtyp | FIND tiny step | g5 kko | Summoning 60 hop 0 | step 14 of 32 at 1.35 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+newtyp | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 22 of 32 at 6.02 h, takes 0.635 h | Raw_Shark: 277 sold at step 19, 38.1 min to collect 1487
+newtyp | g5 kko | Summoning 60 | first 2.4 s 21.3 h, 6 plans, 12.2 h 32 steps (of the first 20: 4 under a minute, 2 twice) | 26 s
+newtyp | FOUND in 32 steps: [["bank over full",10],["same twice",1],["tiny step",2],["sold, then collected",1]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 2, slowest first plan 2.4 s, anew 0 s, 28 s of CPU
