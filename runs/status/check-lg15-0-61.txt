@@ -1,0 +1,14 @@
+0 2026-12-27T19:43:42 machine 7
+seed s13 | STAGES 4.9 s first 373.45 | 20.4 s better 358.95 | 29 s better 340.66 | 43.1 s better 335.50 | 49.4 s better 334.28 | 54.1 s better 333.87 | 59.9 s better 333.01 | 64.7 s better 331.98 | 77.3 s done 331.88
+seed s13 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 63 of 121 at 139.46 h, takes 0.208 h | differs in food,ch,meal: combat:JuniorFarmer:Slash until {"t":"item","item":"Potato_Seed","qty":53} (12.5 min), then combat:JuniorFarmer:Slash until {"t":"item","item":"Potato_Seed","qty":155} (24.8 min)
+seed s13 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 110 of 121 at 266.36 h, takes 2.11 h | differs in gear: Shark until {"t":"time"} (126.6 min), then Shark until {"t":"time"} (52.7 min)
+seed s13 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 105 of 121 at 261.19 h, takes 0.753 h | Raw_Shark: 92 sold at step 36, 45.2 min to collect 1407
+seed s13 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 114 of 121 at 269.48 h, takes 0.151 h | Raw_Cave_Fish: 487 sold at step 36, 9.0 min to collect 6227
+seed s13 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 13 of 121 at 2.23 h, takes 0.213 h | Astrology to 54, needed 40, 24 min in all
+seed s13 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 56 of 121 at 138.84 h, takes 0.477 h | Mining to 30, needed 20, 47 min in all
+seed s13 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 73 of 121 at 142.54 h, takes 0.114 h | Herblore to 27, needed 20, 18 min in all
+seed s13 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51>57 4.9 s 373.5 h, 9 plans, 331.9 h 121 steps (of the first 20: 0 under a minute, 2 twice) | 78 s
+seed s13 | FOUND in 121 steps: [["same twice",2],["sold, then collected",2],["trains more than needed",3]]
+seed s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4.9 s, anew 0 s, 79 s of CPU
+seed s13 | AGAIN g1 75 s T 331.87 h 158 genes, slots 57
+

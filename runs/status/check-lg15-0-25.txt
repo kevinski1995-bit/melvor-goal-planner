@@ -1,0 +1,33 @@
+0 2026-12-27T19:45:39 machine 7
+seed s7 | STAGES 4.8 s first 378.11 | 7.4 s better 362.71 | 37.2 s better 337.56 | 42.8 s better 335.71 | 53.1 s better 327.18 | 57.8 s better 325.44 | 62.8 s better 324.44 | 74.1 s better 323.32 | 76.9 s done 323.18
+seed s7 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 120 of 121 at 306.01 h, takes 4.238 h | differs in gear: Whale until {"t":"xp","skill":"Cooking","xp":9822265.382076854,"level":96} (254.3 min), then Whale until {"t":"xp","skill":"Cooking","xp":13034431,"level":99} (775.8 min)
+seed s7 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 3 of 121 at 0 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1001} 6.1 s, n 1.0
+seed s7 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 100 of 121 at 251.64 h, takes 0.018 h | Teak_Logs: 1286 sold at step 45, 1.1 min to collect 500
+seed s7 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 105 of 121 at 253.33 h, takes 0.802 h | Raw_Shark: 163 sold at step 36, 48.1 min to collect 1500
+seed s7 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 14 of 121 at 2.41 h, takes 0.213 h | Astrology to 55, needed 50, 24 min in all
+seed s7 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 74 of 121 at 142.8 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+seed s7 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 4.8 s 378.1 h, 9 plans, 323.2 h 121 steps (of the first 20: 1 under a minute, 5 twice) | 77 s
+seed s7 | FOUND in 121 steps: [["same twice",1],["tiny step",1],["sold, then collected",2],["trains more than needed",2]]
+seed s7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 4.8 s, anew 0 s, 79 s of CPU
+seed s7 | AGAIN g1 75 s T 323.19 h 159 genes, slots 51
+seedb s6 | STAGES 13.1 s first 860.59 | 17.8 s better 859.04 | 25.5 s better 859.58 | 90.6 s better 855.58 | 107.5 s done 855.42
+seedb s6 | FIND bank over full | g4 kko | all 90 hop 0 | step 202 of 766 at 99.71 h, takes 0.498 h | 84 of 83
+seedb s6 | FIND bank over full | g4 kko | all 90 hop 0 | step 203 of 766 at 100.21 h, takes 2.716 h | 84 of 83
+seedb s6 | FIND two in one slot | g4 kko | all 90 hop 0 | step 279 of 766 at 173.52 h, takes 0.839 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":356525.742736544,"level":62}
+seedb s6 | FIND two in one slot | g4 kko | all 90 hop 0 | step 281 of 766 at 174.36 h, takes 71.368 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87}
+seedb s6 | FIND same twice | g4 kko | all 90 hop 0 | step 85 of 766 at 40.43 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+seedb s6 | FIND same twice | g4 kko | all 90 hop 0 | step 116 of 766 at 45.99 h, takes 0.016 h | differs in inp,each: Arrow_Shafts until {"t":"xp","skill":"Fletching","xp":235.442757,"level":3} (0.9 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7066} (3.2 min)
+seedb s6 | FIND same twice | g4 kko | all 90 hop 0 | step 185 of 766 at 88.78 h, takes 0.094 h | differs in  sells Hard_Leather_Cowl 163,Hard_Leather_Chaps 1620,Green_Dhide_Chaps 669,Fletching_Potion_III 541,Poraxx_Herb 144,Pigtayle_Herb 131,Barrentoe_Herb 118,Herblore_Potion_I 175,Herblore_Potion_II 614: Crafting_Potion until {"t":"mastery","action":"Crafting_Potion","skill":"Herblore","xp":4470.001,"level":20} (5.7 min), then
+seedb s6 | FIND same twice | g4 kko | all 90 hop 0 | step 254 of 766 at 156.96 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+seedb s6 | FIND collects too much | g4 kko | all 90 hop 0 | step 239 of 766 at 139.08 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+seedb s6 | FIND collects too much | g4 kko | all 90 hop 0 | step 371 of 766 at 314.47 h, takes 0.002 h | Adamantite_Bar 61206, left over 23364, 244 min
+seedb s6 | FIND collects too much | g4 kko | all 90 hop 0 | step 645 of 766 at 650.83 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1866, 47 min
+seedb s6 | FIND earns too much | g4 kko | all 90 hop 0 | step 766 of 766 at 855.37 h, takes 0.053 h | steps for GP 3854 min bring 17776094, 6390561 left at the end
+seedb s6 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 170 of 766 at 81.38 h, takes 1.435 h | Stardust: 13 sold at step 124, 86.1 min to collect 150
+seedb s6 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 193 of 766 at 95.36 h, takes 4.333 h | Golden_Stardust: 5 sold at step 21, 260.0 min to collect 350
+seedb s6 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 469 of 766 at 426.7 h, takes 0.433 h | Raw_Fanfish: 22 sold at step 462, 26.0 min to collect 772
+seedb s6 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 493 of 766 at 446.61 h, takes 0.234 h | Adamantite_Bar: 6 sold at step 434, 14.0 min to collect 921
+seedb s6 | FIND made for nobody | g4 kko | all 90 hop 0 | step 650 of 766 at 669.25 h, takes 0.012 h | Death_Rune 121.00, 0.7 min
+seedb s6 | g4 kko | all 90 | first slots 48>49>45>63>75>90>120 13.1 s 860.6 h, 5 plans, 855.4 h 766 steps (of the first 20: 0 under a minute, 1 twice) | 108 s
+seedb s6 | FOUND in 766 steps: [["bank over full",2],["two in one slot",2],["same twice",16],["collects too much",3],["earns too much",1],["sold, then collected",9],["made for nobody",1]]
+seedb s6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 13.1 s, anew 0 s, 110 s of CPU
