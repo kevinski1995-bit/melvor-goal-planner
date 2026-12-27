@@ -1,0 +1,30 @@
+0 2026-12-27T18:07:32 machine 11
+oldx s19 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 35 of 65 at 3.49 h, takes 0.004 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2908.09772,"level":16} 14.2 s, n 7.1
+oldx s19 | FIND collects too much | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 53 of 65 at 4.64 h, takes 0.152 h | Bones 60, left over 41, 6 min
+oldx s19 | FIND sold, then collected | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 20 of 65 at 1.15 h, takes 0.187 h | Raw_Chicken: 18 sold at step 19, 11.2 min to collect 84
+oldx s19 | FIND sold, then collected | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 53 of 65 at 4.64 h, takes 0.152 h | Bones: 19 sold at step 43, 9.1 min to collect 189
+oldx s19 | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed | first slots 0>7>13>13>19 8.7 s 10.1 h, 5 plans, 9.6 h 65 steps (of the first 20: 8 under a minute, 0 twice) | 43 s
+oldx s19 | FOUND in 65 steps: [["tiny step",1],["collects too much",1],["sold, then collected",2]]
+oldx s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 8, played after a repair 0, twice 0, slowest first plan 8.7 s, anew 0 s, 45 s of CPU
+newp s19 | g5 kko | 50 Dragon_Bones + 200 Big_Bones | first 6 s 9.5 h, 7 plans, 7.2 h 56 steps (of the first 20: 9 under a minute, 0 twice) | 42 s
+newp s19 | FOUND in 56 steps: []
+newp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 9, played after a repair 0, twice 0, slowest first plan 6 s, anew 0 s, 44 s of CPU
+oldx s20 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 81 of 97 at 19.63 h, takes 0.871 h | differs in prayers,food,ch,easy,meal: combat:GreenDragon:Slash until {"t":"item","item":"Dragon_Bones","qty":90} (52.2 min), then combat:GreenDragon:Slash until {"t":"item","item":"Dragon_Bones","qty":100} (6.6 min)
+oldx s20 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 97 of 97 at 27.15 h, takes 1.254 h | steps for GP 432 min bring 833171, 521683 left at the end
+oldx s20 | FIND sold, then collected | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 80 of 97 at 19.14 h, takes 0.487 h | Beef_Pie: 1 sold at step 22, 29.2 min to collect 209
+oldx s20 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 86 of 97 at 21.39 h, takes 0.933 h | Thieving to 65, needed 61, 502 min in all
+oldx s20 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first slots 48>49 11.4 s 31.4 h, 6 plans, 28.4 h 97 steps (of the first 20: 1 under a minute, 5 twice) | 49 s
+oldx s20 | FOUND in 97 steps: [["same twice",1],["earns too much",1],["sold, then collected",1],["trains more than needed",1]]
+oldx s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 11.4 s, anew 0 s, 51 s of CPU
+newp s20 | g14 new | 300 Leather + 300 Raw_Beef | first 3.9 s 1.0 h, 5 plans, 1.0 h 11 steps (of the first 20: 5 under a minute, 0 twice) | 40 s
+newp s20 | FOUND in 11 steps: []
+newp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.9 s, anew 0 s, 43 s of CPU
+oldt s19 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 22 of 32 at 7.46 h, takes 0.313 h | Gold_Ore: 113 sold at step 20, 18.8 min to collect 1153
+oldt s19 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 26 of 32 at 9.37 h, takes 3.173 h | Iron_Ore: 2 sold at step 18, 190.4 min to collect 5763
+oldt s19 | g2 kko | Mining 70 + Smithing 70 | first 2.2 s 24.8 h, 4 plans, 23.0 h 32 steps (of the first 20: 0 under a minute, 3 twice) | 27 s
+oldt s19 | FOUND in 32 steps: [["sold, then collected",2]]
+oldt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 2.2 s, anew 0 s, 29 s of CPU
+oldm s20 | g14 m_thief-gp5m | 5000000 GP | first 3.4 s 19.0 h, 3 plans, 18.9 h 3 steps | 25 s
+oldm s20 | FOUND in 3 steps: []
+oldm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.4 s, anew 0 s, 28 s of CPU
+
