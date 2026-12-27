@@ -1,0 +1,12 @@
+0 2026-12-27T11:54:42 machine 30
+newsum7 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 32 of 92 at 3.17 h, takes 0 h | 89.5 of 88
+newsum7 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 33 of 92 at 3.17 h, takes 0.456 h | 93.5 of 88
+newsum7 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 34 of 92 at 3.62 h, takes 0 h | 93.6 of 88
+newsum7 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 35 of 92 at 3.62 h, takes 0.969 h | 93.6 of 88
+newsum7 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 38 of 92 at 4.61 h, takes 0.236 h | differs in prayers,food,ch,easy: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":4470,"level":20} (14.2 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":178495.14953538252,"level":55} (206.3 m
+newsum7 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 60 of 92 at 36.83 h, takes 0.012 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":217} (0.7 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":310} (0.3 min)
+newsum7 | FIND collects too much | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 33 of 92 at 3.17 h, takes 0.456 h | currency:SlayerCoins 26754, left over 149171, 27 min
+newsum7 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 68 of 92 at 38.47 h, takes 1.22 h | Mining to 55, needed 50, 86 min in all
+newsum7 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 4.1 s 99.0 h, 6 plans, 74.1 h 92 steps (of the first 20: 6 under a minute, 0 twice) | 56 s
+newsum7 | FOUND in 92 steps: [["bank over full",61],["same twice",2],["collects too much",1],["trains more than needed",1]]
+newsum7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 4.1 s, anew 0 s, 58 s of CPU

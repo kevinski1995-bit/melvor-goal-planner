@@ -1,0 +1,13 @@
+0 2026-12-27T11:53:58 machine 30
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 26 of 52 at 2.17 h, takes 0.004 h | 69.7 of 68
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 27 of 52 at 2.17 h, takes 0.036 h | 69.7 of 68
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 28 of 52 at 2.21 h, takes 0.205 h | 70.5 of 68
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 29 of 52 at 2.41 h, takes 0.056 h | 70.5 of 68
+newtyp | FIND tool without use | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 45 of 52 at 12.54 h, takes 0 h | shop:Steel_Axe
+newtyp | FIND same twice | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 35 of 52 at 4.22 h, takes 0.41 h | differs in food,ch,meal: combat:Mummy:Slash until {"t":"xp","skill":"Slayer","xp":10605.843259949334,"level":27} (24.6 min), then combat:Mummy:Slash until {"t":"xp","skill":"Slayer","xp":13363.001,"level":30} (23.6 min)
+newtyp | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 8 of 52 at 0.36 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 4.8 s, n 2.4
+newtyp | FIND tool later than it could be | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 6 of 52 at 0.34 h, takes 0 h | shop:Steel_Pickaxe, 17.7 min of work before it
+newtyp | FIND tool later than it could be | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 45 of 52 at 12.54 h, takes 0 h | shop:Steel_Axe, 16.9 min of work before it
+newtyp | g13 kko | Attack 60 + Strength 60 + Defence 60 | first 3 s 29.1 h, 5 plans, 24.9 h 52 steps (of the first 20: 6 under a minute, 0 twice) | 35 s
+newtyp | FOUND in 52 steps: [["bank over full",27],["tool without use",1],["same twice",1],["tiny step",1],["tool later than it could be",2]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 3 s, anew 0 s, 37 s of CPU
