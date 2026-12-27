@@ -1,0 +1,16 @@
+0 2026-12-27T13:36:51 machine 13
+typ8 | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 52 of 101 at 7.24 h, takes 1.421 h | 74.4 of 68
+typ8 | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 53 of 101 at 8.66 h, takes 0.154 h | 75.1 of 68
+typ8 | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 54 of 101 at 8.81 h, takes 0.133 h | 75.1 of 68
+typ8 | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 55 of 101 at 8.95 h, takes 0.029 h | 76.1 of 68
+typ8 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 41 of 101 at 5.06 h, takes 0.002 h | differs in stock,side: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":1} (0.1 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":144} (22.8 min)
+typ8 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 46 of 101 at 6.24 h, takes 0.214 h | differs in stock: Iron_Bar until {"t":"item","item":"Iron_Bar","qty":428} (12.8 min), then Iron_Bar until {"t":"item","item":"Iron_Bar","qty":938} (14.8 min)
+typ8 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 55 of 101 at 8.95 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min)
+typ8 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 56 of 101 at 8.97 h, takes 0.1 h | differs in inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":10642} (2.2 min)
+typ8 | FIND earns too much | g23 kko | Ranged 70 hop 0 | step 101 of 101 at 27.86 h, takes 0.478 h | steps for GP 21 min bring 84, 38760 left at the end
+typ8 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 14 of 101 at 1.64 h, takes 0.416 h | Smithing to 42, needed 15, 25 min in all
+typ8 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 53 of 101 at 8.66 h, takes 0.154 h | Woodcutting to 27, needed 25, 21 min in all
+typ8 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 75 of 101 at 12.54 h, takes 0.315 h | Cooking to 46, needed 17, 56 min in all
+typ8 | g23 kko | Ranged 70 | first 6.7 s 28.7 h, 4 plans, 28.3 h 101 steps (of the first 20: 2 under a minute, 1 twice) | 32 s
+typ8 | FOUND in 101 steps: [["bank over full",50],["same twice",6],["earns too much",1],["trains more than needed",3]]
+typ8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 6.7 s, anew 0 s, 35 s of CPU

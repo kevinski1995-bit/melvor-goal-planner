@@ -1,0 +1,6 @@
+0 2026-12-27T13:35:49 machine 13
+mod9 | FIND same twice | g12 m_mid-sum60 | Summoning 60 hop 0 | step 9 of 13 at 1.78 h, takes 0.575 h | differs in tabs,easy: Raw_Cave_Fish until {"t":"item","item":"Raw_Cave_Fish","qty":489} (34.5 min), then Raw_Cave_Fish until {"t":"item","item":"Raw_Cave_Fish","qty":499} (1.7 min)
+mod9 | FIND trains more than needed | g12 m_mid-sum60 | Summoning 60 hop 0 | step 6 of 13 at 0.77 h, takes 0.808 h | Fishing to 78, needed 75, 48 min in all
+mod9 | g12 m_mid-sum60 | Summoning 60 | first 2.7 s 11.2 h, 6 plans, 6.0 h 13 steps (of the first 20: 1 under a minute, 1 twice) | 26 s
+mod9 | FOUND in 13 steps: [["same twice",1],["trains more than needed",1]]
+mod9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 2.7 s, anew 0 s, 29 s of CPU
