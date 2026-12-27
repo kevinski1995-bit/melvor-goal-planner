@@ -1,0 +1,5 @@
+0 2026-12-27T14:26:19 machine 7
+newp s2 | FIND sold, then collected | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed hop 0 | step 20 of 49 at 1.17 h, takes 0.187 h | Raw_Chicken: 18 sold at step 19, 11.2 min to collect 85
+newp s2 | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed | first slots 0>8>14 7.5 s 7.3 h, 9 plans, 6.2 h 49 steps (of the first 20: 7 under a minute, 0 twice) | 61 s
+newp s2 | FOUND in 49 steps: [["sold, then collected",1]]
+newp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 7.5 s, anew 0 s, 63 s of CPU

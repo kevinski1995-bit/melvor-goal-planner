@@ -1,0 +1,8 @@
+0 2026-12-27T14:26:36 machine 7
+newp s1 | FIND tiny step | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 81 of 116 at 22.38 h, takes 0.003 h | combat:MasterFarmer:Stab until {"t":"gp","qty":50001} 10.4 s, n 0.8
+newp s1 | FIND collects too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 76 of 116 at 16.94 h, takes 0.567 h | cleared:Undead_Graveyard 16, left over 25, 34 min
+newp s1 | FIND earns too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 116 of 116 at 68.19 h, takes 6.564 h | steps for GP 111 min bring 1591, 236534 left at the end
+newp s1 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 45 of 116 at 11.32 h, takes 0.686 h | Astrology to 42, needed 40, 61 min in all
+newp s1 | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed | first slots 68>69 15.1 s 75.5 h, 5 plans, 74.8 h 116 steps (of the first 20: 4 under a minute, 0 twice) | 66 s
+newp s1 | FOUND in 116 steps: [["tiny step",1],["collects too much",1],["earns too much",1],["trains more than needed",1]]
+newp s1 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 15.1 s, anew 0 s, 68 s of CPU
