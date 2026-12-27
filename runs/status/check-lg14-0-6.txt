@@ -1,0 +1,16 @@
+0 2026-12-27T19:27:28 machine 6
+oldl s55 | STAGES 7.5 s first 239.11 | 11.9 s better 238.97 | 21.1 s better 238.65 | 46.3 s better 240.61 | 57.7 s better 239.66 | 92 s better 239.38 | 126 s better 239.34 | 156.4 s better 238.58 | 167.7 s better 238.42 | 247.7 s done 238.47
+oldl s55 | FIND same twice | g3 kko | all 70 hop 0 | step 120 of 408 at 38.48 h, takes 0.411 h | differs in easy: MARAUDER until {"t":"gp","qty":305256} (24.7 min), then MARAUDER until {"t":"gp","qty":854035} (114.8 min)
+oldl s55 | FIND same twice | g3 kko | all 70 hop 0 | step 207 of 408 at 81.8 h, takes 0.08 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":363} (4.8 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (326.5 min)
+oldl s55 | FIND same twice | g3 kko | all 70 hop 0 | step 266 of 408 at 126.5 h, takes 0.428 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+oldl s55 | FIND same twice | g3 kko | all 70 hop 0 | step 276 of 408 at 127.63 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+oldl s55 | FIND tiny step | g3 kko | all 70 hop 0 | step 128 of 408 at 43.29 h, takes 0 h | MARAUDER until {"t":"gp","qty":368784} 1.4 s, n 1.0
+oldl s55 | FIND collects too much | g3 kko | all 70 hop 0 | step 276 of 408 at 127.63 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldl s55 | FIND earns too much | g3 kko | all 70 hop 0 | step 408 of 408 at 238.45 h, takes 0.019 h | steps for GP 1994 min bring 6490192, 2862968 left at the end
+oldl s55 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 227 of 408 at 103.63 h, takes 0.651 h | Ruby: 2 sold at step 193, 39.1 min to collect 71
+oldl s55 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 324 of 408 at 163.7 h, takes 0.393 h | Coal_Ore: 1 sold at step 193, 23.6 min to collect 12856
+oldl s55 | FIND made for nobody | g3 kko | all 70 hop 0 | step 58 of 408 at 21.76 h, takes 2.012 h | Barbarian_Gloves 0.80, 120.7 min
+oldl s55 | g3 kko | all 70 | first slots 48>61 7.5 s 239.1 h, 10 plans, 238.5 h 408 steps (of the first 20: 1 under a minute, 3 twice) | 248 s
+oldl s55 | FOUND in 408 steps: [["same twice",6],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",2],["made for nobody",1]]
+oldl s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 7.5 s, anew 0 s, 250 s of CPU
+
