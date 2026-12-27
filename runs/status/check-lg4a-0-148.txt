@@ -1,0 +1,7 @@
+0 2026-12-27T14:28:49 machine 4
+oldx s3 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 3 of 103 at 0 h, takes 0.092 h | differs in gear,prayers,food,easy,meal: combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":5961.170440018629,"level":22} (5.5 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":141} (8.1 min)
+oldx s3 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 103 of 103 at 26.97 h, takes 1.218 h | steps for GP 324 min bring 555774, 320437 left at the end
+oldx s3 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 101 of 103 at 26.19 h, takes 0.779 h | Thieving to 65, needed 61, 816 min in all
+oldx s3 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first slots 48>51 8.3 s 32.3 h, 8 plans, 28.2 h 103 steps (of the first 20: 2 under a minute, 1 twice) | 63 s
+oldx s3 | FOUND in 103 steps: [["same twice",1],["earns too much",1],["trains more than needed",1]]
+oldx s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 8.3 s, anew 0 s, 64 s of CPU

@@ -1,0 +1,10 @@
+0 2026-12-27T14:29:42 machine 4
+sum12 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 92 of 128 at 54.59 h, takes 0.012 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":220} (0.7 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":327} (0.4 min)
+sum12 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 93 of 128 at 54.6 h, takes 0.006 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":327} (0.4 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":646} (1.1 min)
+sum12 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 100 of 128 at 56.19 h, takes 0.081 h | differs in stock sells Burnt_Cave_Fish 2,Bird_Nest 1,Rune_2H_Sword 6,Bobbys_Pocket 2,Jeweled_Necklace 1,Cape_of_Arrow_Preservation 5,Amulet_of_Fishing 1,Tin_Ore 12,Oak_Logs 116,Iron_Ore 40,Coal_Ore 72,Silver_Ore 46,Gold_Ore 131
+sum12 | FIND tiny step | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 15 of 128 at 0.4 h, takes 0.003 h | Water_Rune until {"t":"xp","skill":"Runecrafting","xp":969,"level":9} 10.3 s, n 5.2
+sum12 | FIND collects too much | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 57 of 128 at 6.28 h, takes 2.593 h | currency:SlayerCoins 29206, left over 39337, 156 min
+sum12 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 103 of 128 at 57.33 h, takes 0.46 h | Mining to 57, needed 50, 33 min in all
+sum12 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first slots 68>69 3.1 s 98.9 h, 6 plans, 76.4 h 128 steps (of the first 20: 9 under a minute, 0 twice) | 58 s
+sum12 | FOUND in 128 steps: [["same twice",3],["tiny step",1],["collects too much",1],["trains more than needed",1]]
+sum12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 9, played after a repair 0, twice 0, slowest first plan 3.1 s, anew 0 s, 59 s of CPU
