@@ -1,0 +1,29 @@
+0 2026-12-27T16:11:48 machine 9
+newv s12 | FIND earns too much | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+newv s12 | FIND trains more than needed | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+newv s12 | FIND gloves in stock | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s12 | FIND gloves in stock | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s12 | FIND gloves in stock | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s12 | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s12 | FOUND in 61 steps: [["earns too much",1],["trains more than needed",1],["gloves in stock",3]]
+newv s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 7.2 s, anew 0 s, 63 s of CPU
+newp s11 | g11 new | 100 Potato_Seed + 60 Garum_Seed | first slots 0>3 3.9 s 1.4 h, 3 plans, 1.4 h 16 steps (of the first 20: 4 under a minute, 0 twice) | 40 s
+newp s11 | FOUND in 16 steps: []
+newp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 3.9 s, anew 0 s, 43 s of CPU
+newx s12 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 10 of 30 at 5.99 h, takes 0.799 h | differs in stock: Fire_Rune until {"t":"item","item":"Fire_Rune","qty":5658} (47.9 min), then Fire_Rune until {"t":"item","item":"Fire_Rune","qty":34773} (169.8 min)
+newx s12 | FIND trains more than needed | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 4 of 30 at 0.51 h, takes 0.284 h | Mining to 54, needed 50, 17 min in all
+newx s12 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 8.3 s 71.6 h, 5 plans, 52.8 h 30 steps (of the first 20: 0 under a minute, 1 twice) | 42 s
+newx s12 | FOUND in 30 steps: [["same twice",1],["trains more than needed",1]]
+newx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 8.3 s, anew 0 s, 44 s of CPU
+newm s11 | FIND same twice | g18 m_thief-thief70 | Thieving 70 hop 0 | step 4 of 47 at 0.17 h, takes 0.547 h | differs in gear,easy: MARAUDER until {"t":"gp","qty":111240} (32.8 min), then MARAUDER until {"t":"gp","qty":157743} (20.6 min)
+newm s11 | FIND earns too much | g18 m_thief-thief70 | Thieving 70 hop 0 | step 47 of 47 at 20.12 h, takes 3.075 h | steps for GP 236 min bring 574290, 1414896 left at the end
+newm s11 | g18 m_thief-thief70 | Thieving 70 | first slots 12>20 3.3 s 24.8 h, 6 plans, 23.2 h 47 steps (of the first 20: 0 under a minute, 16 twice) | 26 s
+newm s11 | FOUND in 47 steps: [["same twice",1],["earns too much",1]]
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 16, slowest first plan 3.3 s, anew 0 s, 27 s of CPU
+newt s11 | g18 kko | Astrology 70 | first slots 48>49 1.5 s 13.4 h, 3 plans, 13.4 h 8 steps | 25 s
+newt s11 | FOUND in 8 steps: []
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.5 s, anew 0 s, 27 s of CPU
+newt s12 | g2 kko | Mining 70 + Smithing 70 | first 1.9 s 24.8 h, 6 plans, 19.8 h 27 steps (of the first 20: 1 under a minute, 1 twice) | 29 s
+newt s12 | FOUND in 27 steps: []
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 1.9 s, anew 0 s, 30 s of CPU
+
