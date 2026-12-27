@@ -1,0 +1,31 @@
+0 2026-12-27T16:11:43 machine 34
+oldx s11 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 86 of 97 at 19.63 h, takes 0.901 h | differs in prayers,food,meal: combat:GreenDragon:Slash until {"t":"item","item":"Dragon_Bones","qty":89} (54.1 min), then combat:GreenDragon:Slash until {"t":"item","item":"Dragon_Bones","qty":100} (8.3 min)
+oldx s11 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 97 of 97 at 26.89 h, takes 1.576 h | steps for GP 382 min bring 816731, 711647 left at the end
+oldx s11 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 95 of 97 at 25.76 h, takes 1.132 h | Thieving to 66, needed 61, 733 min in all
+oldx s11 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first slots 48>49>49 9.1 s 31.3 h, 5 plans, 28.5 h 97 steps (of the first 20: 1 under a minute, 6 twice) | 48 s
+oldx s11 | FOUND in 97 steps: [["same twice",1],["earns too much",1],["trains more than needed",1]]
+oldx s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 9.1 s, anew 0 s, 49 s of CPU
+oldp s11 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 24 of 42 at 2.16 h, takes 0.261 h | differs in prayers: combat:HillGiant:Stab until {"t":"item","item":"Big_Bones","qty":34} (15.7 min), then combat:HillGiant:Stab until {"t":"item","item":"Big_Bones","qty":70} (16.5 min)
+oldp s11 | FIND tiny step | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 12 of 42 at 0.32 h, takes 0.004 h | Raw_Shark until {"t":"gp","qty":2523} 13.7 s, n 1.5
+oldp s11 | g5 kko | 50 Dragon_Bones + 200 Big_Bones | first 5.4 s 10.0 h, 11 plans, 6.5 h 42 steps (of the first 20: 10 under a minute, 0 twice) | 41 s
+oldp s11 | FOUND in 42 steps: [["same twice",1],["tiny step",1]]
+oldp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 10, played after a repair 0, twice 0, slowest first plan 5.4 s, anew 0 s, 43 s of CPU
+oldx s12 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 81 of 81 at 48.2 h, takes 25.206 h | steps for GP 1490 min bring 8469750, 16654188 left at the end
+oldx s12 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 46 of 81 at 12 h, takes 0.546 h | Thieving to 81, needed 50, 55 min in all
+oldx s12 | FIND gloves in stock | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 78 of 81 at 44.48 h, takes 0 h | 15000 charges of Thieving_Gloves after 350 min of BOB_THE_FARMER for money, the next step uses 4717
+oldx s12 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed | first slots 48>58 9.4 s 74.2 h, 6 plans, 73.4 h 81 steps (of the first 20: 1 under a minute, 0 twice) | 41 s
+oldx s12 | FOUND in 81 steps: [["earns too much",1],["trains more than needed",1],["gloves in stock",1]]
+oldx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 9.4 s, anew 0 s, 43 s of CPU
+oldm s11 | g11 m_mid-slay70 | Slayer 70 | first slots 30>60 4.4 s 41.7 h, 7 plans, 40.4 h 35 steps (of the first 20: 6 under a minute, 0 twice) | 26 s
+oldm s11 | FOUND in 35 steps: []
+oldm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 4.4 s, anew 0 s, 27 s of CPU
+oldt s11 | FIND trains more than needed | g11 kko | Herblore 70 hop 0 | step 25 of 35 at 6.39 h, takes 0.192 h | Mining to 37, needed 30, 42 min in all
+oldt s11 | g11 kko | Herblore 70 | first slots 48>51 3.2 s 16.1 h, 6 plans, 15.8 h 35 steps (of the first 20: 5 under a minute, 1 twice) | 25 s
+oldt s11 | FOUND in 35 steps: [["trains more than needed",1]]
+oldt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 3.2 s, anew 0 s, 27 s of CPU
+oldm s12 | g14 m_thief-gp5m | 5000000 GP | first 1.6 s 19.4 h, 4 plans, 18.5 h 4 steps | 25 s
+oldm s12 | FOUND in 4 steps: []
+oldm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.6 s, anew 0 s, 27 s of CPU
+oldt s12 | g22 kko | Fishing 99 | first slots 48>58>73 1.9 s 50.8 h, 4 plans, 50.6 h 20 steps (of the first 20: 0 under a minute, 5 twice) | 25 s
+oldt s12 | FOUND in 20 steps: []
+oldt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 1.9 s, anew 0 s, 27 s of CPU

@@ -1,0 +1,30 @@
+0 2026-12-27T16:11:50 machine 34
+oldv s11 | FIND trains more than needed | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+oldv s11 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s11 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s11 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s11 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s11 | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s11 | FOUND in 86 steps: [["trains more than needed",1],["gloves in stock",6]]
+oldv s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 6.7 s, anew 0 s, 64 s of CPU
+oldp s11 | g6 new | 200 Raw_Swordfish + 200 Raw_Lobster | first slots 0>11 3.9 s 7.0 h, 3 plans, 6.4 h 19 steps (of the first 20: 3 under a minute, 5 twice) | 40 s
+oldp s11 | FOUND in 19 steps: []
+oldp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 5, slowest first plan 3.9 s, anew 0 s, 42 s of CPU
+oldx s12 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 36 of 65 at 3.96 h, takes 0.004 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2908.09772,"level":16} 14.2 s, n 7.1
+oldx s12 | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed | first slots 0>6>12>19 7.2 s 9.7 h, 7 plans, 9.2 h 65 steps (of the first 20: 7 under a minute, 0 twice) | 42 s
+oldx s12 | FOUND in 65 steps: [["tiny step",1]]
+oldx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 7.2 s, anew 0 s, 44 s of CPU
+oldm s11 | FIND earns too much | g13 m_mid-thief80 | Thieving 80 hop 0 | step 20 of 20 at 25.76 h, takes 9.593 h | steps for GP 437 min bring 2362480, 7494499 left at the end
+oldm s11 | g13 m_mid-thief80 | Thieving 80 | first slots 30>34>42 3.7 s 35.9 h, 4 plans, 35.4 h 20 steps (of the first 20: 0 under a minute, 1 twice) | 26 s
+oldm s11 | FOUND in 20 steps: [["earns too much",1]]
+oldm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.7 s, anew 0 s, 27 s of CPU
+oldt s11 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 9 of 50 at 0.38 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 4.8 s, n 2.4
+oldt s11 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>49 1.9 s 29.2 h, 5 plans, 24.9 h 50 steps (of the first 20: 5 under a minute, 0 twice) | 36 s
+oldt s11 | FOUND in 50 steps: [["tiny step",1]]
+oldt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 1.9 s, anew 0 s, 37 s of CPU
+oldm s12 | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 13 of 27 at 1.65 h, takes 1.871 h | differs in stock: combat:Cow:Stab until {"t":"item","item":"Raw_Beef","qty":1463} (112.2 min), then combat:Cow:Stab until {"t":"item","item":"Raw_Beef","qty":1481} (1.3 min)
+oldm s12 | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 21 of 27 at 4.21 h, takes 0.417 h | differs in gear,prayers,food,sets,ch,meal: tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":5000} (25.0 min), then tasks:Easy:Slash until {"t":"xp","skill":"Slayer","xp":13363,"level":30} (5.8 min)
+oldm s12 | g16 m_thief-runeplate | 1 Rune_Platebody | first slots 12>30 3 s 11.8 h, 8 plans, 11.3 h 27 steps (of the first 20: 4 under a minute, 2 twice) | 26 s
+oldm s12 | FOUND in 27 steps: [["same twice",2]]
+oldm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 2, slowest first plan 3 s, anew 0 s, 28 s of CPU
+
