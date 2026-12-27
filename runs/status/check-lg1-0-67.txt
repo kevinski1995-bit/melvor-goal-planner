@@ -1,0 +1,6 @@
+0 2026-12-27T12:40:02 machine 13
+mod6 | FIND same twice | g5 m_fresh-att40 | Attack 40 hop 0 | step 19 of 24 at 1.65 h, takes 0.094 h | differs in plain: Beef until {"t":"item","item":"Beef","qty":126} (5.6 min), then Beef until {"t":"xp","skill":"Cooking","xp":3573.3528064612547,"level":18} (8.2 min)
+mod6 | FIND trains more than needed | g5 m_fresh-att40 | Attack 40 hop 0 | step 20 of 24 at 1.75 h, takes 0.137 h | Cooking to 18, needed 1, 16 min in all
+mod6 | g5 m_fresh-att40 | Attack 40 | first slots 0>9 4 s 4.3 h, 3 plans, 4.3 h 24 steps (of the first 20: 4 under a minute, 1 twice) | 26 s
+mod6 | FOUND in 24 steps: [["same twice",1],["trains more than needed",1]]
+mod6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 4 s, anew 0 s, 28 s of CPU
