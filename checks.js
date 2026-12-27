@@ -1,6 +1,6 @@
 /* checks.js: looks at every step of a plan as the player sees it (blocks of the worker) with the state the core has there, against the raw data of the game and common sense.
    const check = require('./checks.js')(T); check(P, p, blocks) -> [{ kind, k, t, dt, text }] */
-const fs = require('fs'), G = '/home/user/game/'
+const fs = require('fs'), G = (process.env.MELVOR_GAME_DIR || '/home/user/game') + '/'
 module.exports = T => {
   const RAW = new Map(), pray = new Map(), area = new Map(), shop = new Map(), dung = new Map(), ix = new Map(T.items.map((x, n) => [x, n])), sk = new Map(T.skills.map((x, n) => [x, n])), bx = new Map(T.boosts.map((b, n) => [b.key, n]))
   for (const f of ['melvorDemo.json', 'melvorFull.json']) { const d = JSON.parse(fs.readFileSync(G + f)), ns = d.namespace + ':'
