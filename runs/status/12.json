@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T12:48",
- "stage": "check",
+ "time": "2026-12-27T12:53",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.3,
- "free": 13.3,
+ "load": 5.2,
+ "free": 7.9,
  "plans": [
-  "12:37:31 astro70    13.374 -> 13.374 h 7 blocks 64845 astro80 13.4",
-  "12:38:02 astro80    30.429 -> 30.429 h 8 blocks 14282",
-  "12:38:34 mast_Adamant_Battleaxe50 18.580 -> 18.314 h 55 blocks 1392"
+  "12:53:11 summ70     38.722 -> 37.917 h 95 blocks 762",
+  "12:53:33 summ60     22.321 -> 21.093 h 57 blocks 1985 mine50@2.3 21.4 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "12:53:41 mast_Adamant_Gloves50 15.967 -> 15.881 h 48 blocks 1428"
  ]
 }
