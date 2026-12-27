@@ -1,0 +1,19 @@
+0 2026-12-27T19:25:56 machine 28
+oldb s57 | STAGES 11 s first 242.98 | 47.9 s better 243.00 | 105 s done 243.00
+oldb s57 | FIND bank over full | g6 new | all 70 hop 0 | step 184 of 418 at 60.95 h, takes 0.336 h | 54 of 53
+oldb s57 | FIND bank over full | g6 new | all 70 hop 0 | step 186 of 418 at 61.29 h, takes 0.011 h | 54 of 53
+oldb s57 | FIND bank over full | g6 new | all 70 hop 0 | step 267 of 418 at 120.19 h, takes 0.993 h | 71 of 70
+oldb s57 | FIND same twice | g6 new | all 70 hop 0 | step 224 of 418 at 83.36 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":218} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.5 min)
+oldb s57 | FIND same twice | g6 new | all 70 hop 0 | step 283 of 418 at 130.09 h, takes 0.431 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.8 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+oldb s57 | FIND same twice | g6 new | all 70 hop 0 | step 293 of 418 at 131.21 h, takes 0.485 h | differs in meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+oldb s57 | FIND same twice | g6 new | all 70 hop 0 | step 299 of 418 at 133.13 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+oldb s57 | FIND collects too much | g6 new | all 70 hop 0 | step 260 of 418 at 115.89 h, takes 0.093 h | Elemental_Potion_III 208, left over 409, 7 min
+oldb s57 | FIND collects too much | g6 new | all 70 hop 0 | step 293 of 418 at 131.21 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldb s57 | FIND earns too much | g6 new | all 70 hop 0 | step 418 of 418 at 240.38 h, takes 2.617 h | steps for GP 2072 min bring 6329540, 2920466 left at the end
+oldb s57 | FIND sold, then collected | g6 new | all 70 hop 0 | step 22 of 418 at 6.21 h, takes 4.096 h | Stardust: 1 sold at step 2, 245.8 min to collect 440
+oldb s57 | FIND sold, then collected | g6 new | all 70 hop 0 | step 210 of 418 at 76.03 h, takes 0.158 h | Iron_Ore: 6 sold at step 64, 9.5 min to collect 1244
+oldb s57 | FIND sold, then collected | g6 new | all 70 hop 0 | step 244 of 418 at 105.27 h, takes 0.417 h | Ruby: 2 sold at step 209, 25.0 min to collect 71
+oldb s57 | FIND sold, then collected | g6 new | all 70 hop 0 | step 338 of 418 at 167.07 h, takes 0.392 h | Coal_Ore: 1 sold at step 208, 23.5 min to collect 12856
+oldb s57 | g6 new | all 70 | first slots 0>15>21>33>50 11 s 243.0 h, 3 plans, 243.0 h 418 steps (of the first 20: 1 under a minute, 3 twice) | 105 s
+oldb s57 | FOUND in 418 steps: [["bank over full",3],["same twice",6],["collects too much",2],["earns too much",1],["sold, then collected",4]]
+oldb s57 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 11 s, anew 0 s, 108 s of CPU
