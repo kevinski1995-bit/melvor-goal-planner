@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T12:48",
- "stage": "check",
+ "time": "2026-12-27T12:53",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.1,
- "free": 13.6,
+ "load": 6,
+ "free": 8.1,
  "plans": [
-  "12:37:03 mast_PipeBalance50 4.837 -> 4.817 h 24 blocks 988",
-  "12:37:51 fletch60   9.397 -> 9.375 h 43 blocks 2784 near 9.9",
-  "12:38:22 fletch70   20.615 -> 20.604 h 45 blocks 1260"
+  "12:52:40 mast_PipeCrawl50 84.705 -> 84.675 h 19 blocks 2023  84.7 | sooner 0.03/40 strive 0.00/45 tidy 0.00/2 anneal 0.00/15 relay 0.00/0 guards 0.00/0 unload 0.00/0 hoist 0.00/0 coins 0.00/0 later 0.00/0 looks 0.00/0 in",
+  "12:52:51 craft40    2.031 -> 2.031 h 14 blocks 1681",
+  "12:53:28 craft50    4.495 -> 4.495 h 14 blocks 2711 near 4.5"
  ]
 }
