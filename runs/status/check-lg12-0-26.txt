@@ -1,0 +1,19 @@
+0 2026-12-27T18:40:27 machine 8
+oldb s42 | FIND names what is not there | g6 new | all 70 hop 0 | step 297 of 388 at 180.87 h, takes 0.01 h | potion Necromancer_Potion_I (0.56, later 0.10) for Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":180}
+oldb s42 | FIND same twice | g6 new | all 70 hop 0 | step 64 of 388 at 16.62 h, takes 0.258 h | differs in stock,ch: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":107} (15.5 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":148} (5.3 min)
+oldb s42 | FIND tiny step | g6 new | all 70 hop 0 | step 8 of 388 at 13.41 h, takes 0.004 h | Ko until {"t":"gp","qty":101} 14.6 s, n 4.9
+oldb s42 | FIND tiny step | g6 new | all 70 hop 0 | step 209 of 388 at 78.6 h, takes 0.001 h | Willow_Shortbow_U until {"t":"item","item":"Willow_Shortbow_U","qty":2} 3.2 s, n 1.6
+oldb s42 | FIND collects too much | g6 new | all 70 hop 0 | step 93 of 388 at 26.32 h, takes 1.486 h | Barbarian_Gloves 1, left over 1, 89 min
+oldb s42 | FIND earns too much | g6 new | all 70 hop 0 | step 388 of 388 at 266.22 h, takes 0.637 h | steps for GP 2063 min bring 8331758, 2815586 left at the end
+oldb s42 | FIND sold, then collected | g6 new | all 70 hop 0 | step 103 of 388 at 33.27 h, takes 0.033 h | Stardust: 1 sold at step 45, 2.0 min to collect 30
+oldb s42 | FIND sold, then collected | g6 new | all 70 hop 0 | step 372 of 388 at 246.92 h, takes 0.178 h | Raw_Poison_Fish: 83 sold at step 88, 10.7 min to collect 500
+oldb s42 | FIND gloves in stock | g6 new | all 70 hop 0 | step 101 of 388 at 32.06 h, takes 0 h | 2000 charges of Thieving_Gloves after 91 min of MAN for money, the next step uses 1483
+oldb s42 | g6 new | all 70 | first slots 0>14>20>32>59 7.5 s 265.0 h, 3 plans, 266.9 h 388 steps (of the first 20: 2 under a minute, 1 twice) | 102 s
+oldb s42 | FOUND in 388 steps: [["names what is not there",1],["same twice",1],["tiny step",2],["collects too much",1],["earns too much",1],["sold, then collected",2],["gloves in stock",1]]
+oldb s42 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 7.5 s, anew 0 s, 104 s of CPU
+oldt s21 | FIND tiny step | g6 kko | Slayer 50 hop 0 | step 10 of 49 at 0.62 h, takes 0.001 h | combat:Chicken:Block until {"t":"gp","qty":751} 4.4 s, n 0.6
+oldt s21 | FIND tiny step | g6 kko | Slayer 50 hop 0 | step 18 of 49 at 1.17 h, takes 0.003 h | MAN until {"t":"gp","qty":94} 10.4 s, n 2.3
+oldt s21 | g6 kko | Slayer 50 | first 3.9 s 14.7 h, 6 plans, 14.6 h 49 steps (of the first 20: 6 under a minute, 0 twice) | 26 s
+oldt s21 | FOUND in 49 steps: [["tiny step",2]]
+oldt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 3.9 s, anew 0 s, 28 s of CPU
+
