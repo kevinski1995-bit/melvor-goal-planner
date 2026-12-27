@@ -1,0 +1,10 @@
+0 2026-12-27T11:25:03 machine 9
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 28 of 44 at 4.05 h, takes 0.2 h | 75.2 of 71
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 29 of 44 at 4.25 h, takes 0.963 h | 76.2 of 71
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 30 of 44 at 5.21 h, takes 1.07 h | 76.2 of 71
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 31 of 44 at 6.28 h, takes 0 h | 81.2 of 71
+newtyp | FIND same twice | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 34 of 44 at 8.47 h, takes 0.485 h | differs in prayers,ch,meal: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":3523.001,"level":18} (29.1 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":37224,"level":40} (209.4 min)
+newtyp | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 8 of 44 at 0.34 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 4.8 s, n 2.4
+newtyp | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>51 2.4 s 29.1 h, 6 plans, 24.8 h 44 steps (of the first 20: 3 under a minute, 0 twice) | 34 s
+newtyp | FOUND in 44 steps: [["bank over full",17],["same twice",1],["tiny step",1]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 36 s of CPU
