@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T13:23",
- "stage": "check",
+ "time": "2026-12-27T13:28",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.2,
- "free": 13.2,
+ "load": 5.6,
+ "free": 7.8,
  "plans": [
-  "12:54:56 cook40     3.320 -> 3.320 h 31 blocks 2847",
-  "12:55:51 item_Plain_Pizza_Slice_Perfect 10.560 -> 9.996 h 64 blocks 2540  10.5 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
-  "12:56:21 cook60     11.057 -> 11.057 h 34 blocks 2246"
+  "13:26:32 fire30     0.593 -> 0.593 h 9 blocks 18424  0.6",
+  "13:27:02 item_Raw_Cave_Fish 11.932 -> 11.931 h 41 blocks 1779",
+  "13:27:32 fire40     1.455 -> 1.455 h 13 blocks 8097"
  ]
 }
