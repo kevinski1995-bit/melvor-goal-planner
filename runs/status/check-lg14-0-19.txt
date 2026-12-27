@@ -1,0 +1,15 @@
+0 2026-12-27T19:27:45 machine 1
+newl s56 | STAGES 4.6 s first 130.29 | 6.5 s better 128.89 | 14.4 s better 127.67 | 22.9 s better 127.53 | 34.8 s better 126.38 | 46.2 s better 125.32 | 64.9 s better 125.17 | 74.3 s better 125.19 | 83.8 s better 124.61 | 93.1 s better 124.44 | 112.1 s better 124.32 | 130.9 s better 124.18 | 147.8 s better 123.95 | 191.4 s better 123.76 | 245.2 s done 123.74
+newl s56 | FIND two in one slot | g2 kko | all 60 hop 0 | step 303 of 305 at 122.99 h, takes 0.718 h | Gloves: Gloves_of_Silence and Thieving_Gloves for FISHERMAN until {"t":"xp","skill":"Thieving","xp":273742,"level":60}
+newl s56 | FIND same twice | g2 kko | all 60 hop 0 | step 35 of 305 at 9.01 h, takes 0.233 h | differs in stock: Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1038600.9192852736,"level":73} (14.0 min), then Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1091653.6408027392,"level":73} (45.4 min)
+newl s56 | FIND same twice | g2 kko | all 60 hop 0 | step 43 of 305 at 11.75 h, takes 0.006 h | differs in stock sells Bobbys_Pocket 5,Normal_Logs 14,Raw_Shrimp 19,Bronze_Arrows 19,Copper_Ore 99,Tin_Ore 99,Iron_Arrows 16,Raw_Sardine 14,Steel_Arrows 14,Oak_Logs 30,Iron_Ore 24,Bronze_Bar 109,Raw_Herring 10,Mithril_Arrows 10,Willow_Logs 19,Iron_Bar 38,Raw_Trout 8,Steel_Bar 26,Rune_Arrows 27,Dragon_Arrows 161,Mithril_Bar 3,Raw_Shar
+newl s56 | FIND same twice | g2 kko | all 60 hop 0 | step 219 of 305 at 74.44 h, takes 0.823 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (49.4 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (273.5 min)
+newl s56 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 110 of 305 at 36.48 h, takes 0.043 h | Raw_Herring: 10 sold at step 44, 2.6 min to collect 300
+newl s56 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 186 of 305 at 62.09 h, takes 0.573 h | Steel_Bar: 1 sold at step 48, 34.4 min to collect 2179
+newl s56 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 190 of 305 at 63.36 h, takes 1.389 h | Willow_Logs: 19 sold at step 44, 83.3 min to collect 5225
+newl s56 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 236 of 305 at 88.83 h, takes 0.316 h | Iron_Bar: 36 sold at step 224, 19.0 min to collect 2038
+newl s56 | FIND made for nobody | g2 kko | all 60 hop 0 | step 127 of 305 at 39.91 h, takes 0.009 h | Iron_Throwing_Knife 65.00, 0.5 min
+newl s56 | g2 kko | all 60 | first slots 48>51 4.6 s 130.3 h, 15 plans, 123.7 h 305 steps (of the first 20: 2 under a minute, 4 twice) | 245 s
+newl s56 | FOUND in 305 steps: [["two in one slot",1],["same twice",3],["sold, then collected",5],["made for nobody",1]]
+newl s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 4.6 s, anew 0 s, 247 s of CPU
+
