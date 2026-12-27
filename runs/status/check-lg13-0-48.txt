@@ -1,0 +1,14 @@
+0 2026-12-27T19:02:24 machine 12
+oldb s54 | FIND same twice | g3 kko | all 70 hop 0 | step 207 of 404 at 82.93 h, takes 0.08 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":363} (4.8 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (326.5 min)
+oldb s54 | FIND same twice | g3 kko | all 70 hop 0 | step 265 of 404 at 127.27 h, takes 0.428 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+oldb s54 | FIND same twice | g3 kko | all 70 hop 0 | step 275 of 404 at 128.39 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+oldb s54 | FIND same twice | g3 kko | all 70 hop 0 | step 281 of 404 at 130.08 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+oldb s54 | FIND collects too much | g3 kko | all 70 hop 0 | step 275 of 404 at 128.39 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldb s54 | FIND earns too much | g3 kko | all 70 hop 0 | step 404 of 404 at 238.61 h, takes 0.672 h | steps for GP 2032 min bring 6315609, 2873421 left at the end
+oldb s54 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 227 of 404 at 104.76 h, takes 0.254 h | Ruby: 2 sold at step 176, 15.3 min to collect 71
+oldb s54 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 323 of 404 at 164.46 h, takes 0.374 h | Coal_Ore: 1 sold at step 176, 22.5 min to collect 12856
+oldb s54 | FIND made for nobody | g3 kko | all 70 hop 0 | step 320 of 404 at 164.39 h, takes 0.016 h | Raw_Shark 8.00, 0.9 min
+oldb s54 | g3 kko | all 70 | first slots 48>59 5.7 s 239.1 h, 6 plans, 239.3 h 404 steps (of the first 20: 0 under a minute, 4 twice) | 106 s
+oldb s54 | FOUND in 404 steps: [["same twice",6],["collects too much",1],["earns too much",1],["sold, then collected",2],["made for nobody",1]]
+oldb s54 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.7 s, anew 0 s, 107 s of CPU
+
