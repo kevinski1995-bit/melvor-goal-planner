@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T11:53",
- "stage": "check",
+ "time": "2026-12-27T11:58",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.8,
- "free": 14.5,
+ "load": 4.8,
+ "free": 7.3,
  "plans": [
-  "11:40:44 range10    0.355 -> 0.355 h 10 blocks 7159  0.4",
-  "11:41:16 item_Herblore_Potion_II 17.869 -> 17.870 h 59 blocks 449",
-  "11:41:46 range20    0.993 -> 0.996 h 14 blocks 1726"
+  "11:55:48 range80    53.911 -> 53.824 h 188 blocks 193 near 67.7",
+  "11:58:08 item_Herblore_Skillcape 84.970 -> 84.244 h 50 blocks 1730 herb99m_over 84.8 | hoist 0.25/6 strive 0.22/32 tidy 0.07/8 later 0.06/0 trim 0.00/0 forgo 0.00/4 unload 0.00/0 invest 0.00/35 anneal 0.00/31 looks 0.00/",
+  "11:58:27 range90    116.140 -> 115.683 h 175 blocks 178 | tidy 0.20/15 strive 0.10/15 stretch 0.05/19 forgo 0.04/15 trim 0.02/1 sooner 0.02/15 looks 0.01/1 hoist 0.01/6 unload 0.01/12 invest 0.00/16 coins 0.00/1 guards 0"
  ]
 }
