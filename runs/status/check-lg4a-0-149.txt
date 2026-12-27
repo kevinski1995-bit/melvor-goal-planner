@@ -1,0 +1,7 @@
+0 2026-12-27T14:29:36 machine 5
+newx s3 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 56 of 75 at 18.08 h, takes 0.9 h | differs in prayers,food,meal: combat:GreenDragon:Slash until {"t":"item","item":"Dragon_Bones","qty":90} (54.0 min), then combat:GreenDragon:Slash until {"t":"item","item":"Dragon_Bones","qty":100} (6.7 min)
+newx s3 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 75 of 75 at 25.3 h, takes 2.005 h | steps for GP 725 min bring 1814746, 520793 left at the end
+newx s3 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 73 of 75 at 24.81 h, takes 0.489 h | Thieving to 65, needed 61, 340 min in all
+newx s3 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first slots 48>51 8.8 s 32.5 h, 8 plans, 27.3 h 75 steps (of the first 20: 1 under a minute, 7 twice) | 62 s
+newx s3 | FOUND in 75 steps: [["same twice",1],["earns too much",1],["trains more than needed",1]]
+newx s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 7, slowest first plan 8.8 s, anew 0 s, 64 s of CPU
