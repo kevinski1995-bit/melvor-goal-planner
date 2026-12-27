@@ -1,0 +1,33 @@
+0 2026-12-27T19:05:23 machine 0
+oldb s51 | FIND two in one slot | g0 kko | all 99 hop 0 | step 284 of 856 at 203.76 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+oldb s51 | FIND two in one slot | g0 kko | all 99 hop 0 | step 827 of 856 at 1404.57 h, takes 0.864 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldb s51 | FIND two in one slot | g0 kko | all 99 hop 0 | step 827 of 856 at 1404.57 h, takes 0.864 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldb s51 | FIND two in one slot | g0 kko | all 99 hop 0 | step 827 of 856 at 1404.57 h, takes 0.864 h | Ring: Gold_Emerald_Ring and Silver_Sapphire_Ring for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldb s51 | FIND same twice | g0 kko | all 99 hop 0 | step 195 of 856 at 104.12 h, takes 1.633 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (98.0 min), then Raw_Whale until {"t":"time"} (86.2 min)
+oldb s51 | FIND same twice | g0 kko | all 99 hop 0 | step 210 of 856 at 128.03 h, takes 2.282 h | differs in easy,prayers,ch: combat:Cow:Slash until {"t":"time"} (136.9 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (370.9 min)
+oldb s51 | FIND same twice | g0 kko | all 99 hop 0 | step 243 of 856 at 165.96 h, takes 0.176 h | differs in gear: Iridan until {"t":"time"} (10.5 min), then Iridan until {"t":"mastery","action":"Iridan","skill":"Astrology","xp":37224.001,"level":40} (40.6 min)
+oldb s51 | FIND same twice | g0 kko | all 99 hop 0 | step 261 of 856 at 178.93 h, takes 1.188 h | differs in food,meal: dungeon:Frozen_Cove:Slash until {"t":"xp","skill":"Strength","xp":340043.852,"level":62} (71.3 min), then dungeon:Frozen_Cove:Slash until {"t":"item","item":"Frozen_Chest","qty":11} (3.0 min)
+oldb s51 | FIND tiny step | g0 kko | all 99 hop 0 | step 174 of 856 at 68.24 h, takes 0.001 h | Raw_Shark until {"t":"gp","qty":286} 3.9 s, n 1.0
+oldb s51 | FIND tiny step | g0 kko | all 99 hop 0 | step 618 of 856 at 891.86 h, takes 0.001 h | LUMBERJACK until {"t":"gp","qty":906076} 1.9 s, n 1.0
+oldb s51 | FIND tiny step | g0 kko | all 99 hop 0 | step 757 of 856 at 1195.95 h, takes 0 h | ACOLYTE until {"t":"gp","qty":26696} 1.6 s, n 1.0
+oldb s51 | FIND collects too much | g0 kko | all 99 hop 0 | step 285 of 856 at 212.93 h, takes 0.916 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+oldb s51 | FIND collects too much | g0 kko | all 99 hop 0 | step 608 of 856 at 886.48 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+oldb s51 | FIND collects too much | g0 kko | all 99 hop 0 | step 609 of 856 at 886.54 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+oldb s51 | FIND earns too much | g0 kko | all 99 hop 0 | step 856 of 856 at 1457.59 h, takes 6.497 h | steps for GP 6054 min bring 53590361, 84781689 left at the end
+oldb s51 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 100 of 856 at 45.48 h, takes 0.389 h | Tin_Ore: 3 sold at step 99, 23.3 min to collect 387
+oldb s51 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 112 of 856 at 47.88 h, takes 0.492 h | Iron_Bar: 1 sold at step 99, 29.5 min to collect 1208
+oldb s51 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 132 of 856 at 49.82 h, takes 0.151 h | Normal_Logs: 3 sold at step 99, 9.1 min to collect 558
+oldb s51 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 289 of 856 at 221.26 h, takes 1.027 h | Raw_Magic_Fish: 135 sold at step 193, 61.6 min to collect 1758
+oldb s51 | g0 kko | all 99 | first slots 48>51>12>24>35>48>65>77>96>137 19.2 s 1479.4 h, 5 plans, 1464.1 h 856 steps (of the first 20: 1 under a minute, 0 twice) | 117 s
+oldb s51 | FOUND in 856 steps: [["two in one slot",5],["same twice",15],["tiny step",3],["collects too much",3],["earns too much",1],["sold, then collected",21]]
+oldb s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 19.2 s, anew 0 s, 119 s of CPU
+oldt s51 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 24 of 91 at 2.49 h, takes 0.001 h | differs in  sells Leather_Vambraces 5,Leather_Body 54: Leather_Body until {"t":"item","item":"Leather_Body","qty":1} (0.1 min), then Leather_Body until {"t":"xp","skill":"Crafting","xp":3523,"level":18} (2.8 min)
+oldt s51 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 35 of 91 at 5.65 h, takes 0.466 h | differs in stock: Iron_Ore&Tin_Ore until {"t":"item","item":"Iron_Ore","qty":729} (27.9 min), then Iron_Ore&Tin_Ore until {"t":"item","item":"Iron_Ore","qty":737} (0.4 min)
+oldt s51 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 37 of 91 at 6.12 h, takes 0.22 h | differs in stock: Iron_Bar until {"t":"item","item":"Iron_Bar","qty":440} (13.2 min), then Iron_Bar until {"t":"item","item":"Iron_Bar","qty":928} (14.1 min)
+oldt s51 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 46 of 91 at 8.83 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min)
+oldt s51 | FIND earns too much | g23 kko | Ranged 70 hop 0 | step 91 of 91 at 27.47 h, takes 0.456 h | steps for GP 13 min bring 78, 57663 left at the end
+oldt s51 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 12 of 91 at 1.38 h, takes 0.416 h | Smithing to 41, needed 15, 25 min in all
+oldt s51 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 65 of 91 at 12.48 h, takes 0.159 h | Cooking to 45, needed 17, 50 min in all
+oldt s51 | g23 kko | Ranged 70 | first 5.9 s 28.7 h, 7 plans, 27.9 h 91 steps (of the first 20: 2 under a minute, 1 twice) | 44 s
+oldt s51 | FOUND in 91 steps: [["same twice",11],["earns too much",1],["trains more than needed",2]]
+oldt s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 5.9 s, anew 0 s, 46 s of CPU

@@ -1,0 +1,20 @@
+0 2026-12-27T19:05:45 machine 0
+oldb s52 | FIND same twice | g2 kko | all 60 hop 0 | step 155 of 294 at 56.74 h, takes 0.035 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":638} (2.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":4093} (11.5 min)
+oldb s52 | FIND same twice | g2 kko | all 60 hop 0 | step 165 of 294 at 60.29 h, takes 0.78 h | differs in prayers: combat:Tentacle:Stab until {"t":"xp","skill":"Attack","xp":37224,"level":40} (46.8 min), then combat:Tentacle:Stab until {"t":"item","item":"currency:SlayerCoins","qty":10000} (5.2 min)
+oldb s52 | FIND same twice | g2 kko | all 60 hop 0 | step 207 of 294 at 74.94 h, takes 0.779 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (46.7 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (274.1 min)
+oldb s52 | FIND collects too much | g2 kko | all 60 hop 0 | step 110 of 294 at 37.42 h, takes 1.02 h | Barbarian_Gloves 0, left over 1, 61 min
+oldb s52 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 154 of 294 at 55.85 h, takes 0.884 h | Raw_Fanfish: 155 sold at step 25, 53.0 min to collect 1402
+oldb s52 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 175 of 294 at 63.05 h, takes 0.518 h | Steel_Bar: 1 sold at step 25, 31.1 min to collect 2179
+oldb s52 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 226 of 294 at 89.47 h, takes 0.282 h | Iron_Bar: 59 sold at step 201, 16.9 min to collect 2037
+oldb s52 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 242 of 294 at 93.38 h, takes 0.95 h | Raw_Anglerfish: 57 sold at step 238, 57.0 min to collect 600
+oldb s52 | FIND made for nobody | g2 kko | all 60 hop 0 | step 110 of 294 at 37.42 h, takes 1.02 h | Barbarian_Gloves 1.00, 61.2 min
+oldb s52 | g2 kko | all 60 | first slots 48>49 5.3 s 129.3 h, 12 plans, 125.7 h 294 steps (of the first 20: 0 under a minute, 4 twice) | 109 s
+oldb s52 | FOUND in 294 steps: [["same twice",3],["collects too much",1],["sold, then collected",4],["made for nobody",1]]
+oldb s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.3 s, anew 0 s, 111 s of CPU
+olds s52 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 75 of 87 at 43.33 h, takes 0.143 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2572} (8.6 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2845} (0.9 min)
+olds s52 | FIND tiny step | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 23 of 87 at 1.8 h, takes 0.002 h | Iron_Battleaxe until {"t":"xp","skill":"Smithing","xp":9730.001,"level":27} 8.0 s, n 4.0
+olds s52 | FIND collects too much | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 37 of 87 at 2.46 h, takes 1.233 h | currency:SlayerCoins 60508, left over 34515, 214 min
+olds s52 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 65 of 87 at 39.91 h, takes 0.831 h | Mining to 58, needed 50, 56 min in all
+olds s52 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 5 s 96.8 h, 6 plans, 72.1 h 87 steps (of the first 20: 3 under a minute, 0 twice) | 60 s
+olds s52 | FOUND in 87 steps: [["same twice",1],["tiny step",1],["collects too much",1],["trains more than needed",1]]
+olds s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 5 s, anew 0 s, 63 s of CPU
