@@ -1,0 +1,19 @@
+0 2026-12-27T12:41:45 machine 7
+xca5 | FIND bank over full | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 25 of 78 at 2.29 h, takes 0.262 h | 69.8 of 68
+xca5 | FIND bank over full | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 26 of 78 at 2.55 h, takes 0.37 h | 69.8 of 68
+xca5 | FIND bank over full | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 27 of 78 at 2.92 h, takes 0.451 h | 69.8 of 68
+xca5 | FIND bank over full | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 28 of 78 at 3.37 h, takes 0.035 h | 69.8 of 68
+xca5 | FIND names what is not there | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 44 of 78 at 11.09 h, takes 2.427 h | gear Jeweled_Necklace (0.00, later 4.22) for MAN until {"t":"gp","qty":224909}
+xca5 | FIND names what is not there | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 51 of 78 at 20.51 h, takes 5.998 h | gear Chapeau_Noir (0.65, later 1.02) for GOLBIN_CHIEF until {"t":"xp","skill":"Thieving","xp":169627.14459263955,"level":55}
+xca5 | FIND names what is not there | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 51 of 78 at 20.51 h, takes 5.998 h | gear Boots_Of_Stealth (0.87, later 1.37) for GOLBIN_CHIEF until {"t":"xp","skill":"Thieving","xp":169627.14459263955,"level":55}
+xca5 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 26 of 78 at 2.55 h, takes 0.37 h | differs in stock: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":140} (22.2 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":338} (27.1 min)
+xca5 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 30 of 78 at 3.63 h, takes 0.125 h | differs in prayers,ch,easy: combat:Tentacle:Stab until {"t":"xp","skill":"Prayer","xp":650.001,"level":7} (7.5 min), then combat:Tentacle:Stab until {"t":"xp","skill":"Attack","xp":37224,"level":40} (46.9 min)
+xca5 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 6 of 78 at 0.24 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 4.8 s, n 2.4
+xca5 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 21 of 78 at 2.28 h, takes 0.002 h | Chicken until {"t":"xp","skill":"Cooking","xp":3115,"level":17} 6.4 s, n 1.0
+xca5 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 38 of 78 at 7.38 h, takes 1.127 h | Strawberry_Seed 85, left over 276, 68 min
+xca5 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 78 of 78 at 67.67 h, takes 3.76 h | steps for GP 625 min bring 905608, 4715127 left at the end
+xca5 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 75 of 78 at 51.08 h, takes 16.592 h | Thieving to 80, needed 50, 2455 min in all
+xca5 | FIND made for nobody | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 38 of 78 at 7.38 h, takes 1.127 h | Strawberry_Seed 281.14, 67.6 min
+xca5 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed | first slots 48>51>51>79 12.7 s 74.7 h, 5 plans, 71.4 h 78 steps (of the first 20: 5 under a minute, 0 twice) | 47 s
+xca5 | FOUND in 78 steps: [["bank over full",54],["names what is not there",3],["same twice",2],["tiny step",2],["collects too much",1],["earns too much",1],["trains more than needed",1],["made for nobody",1]]
+xca5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 12.7 s, anew 0 s, 49 s of CPU

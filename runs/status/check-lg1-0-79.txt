@@ -1,0 +1,5 @@
+0 2026-12-27T12:40:24 machine 7
+mod6 | FIND same twice | g17 m_thief-sum20 | Summoning 20 hop 0 | step 6 of 13 at 0.56 h, takes 0.009 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":163} (0.5 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":221} (0.2 min)
+mod6 | g17 m_thief-sum20 | Summoning 20 | first slots 12>24 1.7 s 1.4 h, 7 plans, 1.1 h 13 steps (of the first 20: 4 under a minute, 2 twice) | 25 s
+mod6 | FOUND in 13 steps: [["same twice",1]]
+mod6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 2, slowest first plan 1.7 s, anew 0 s, 27 s of CPU
