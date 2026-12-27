@@ -1,0 +1,33 @@
+0 2026-12-27T16:12:30 machine 42
+newx s11 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 14 of 104 at 3.38 h, takes 0.341 h | differs in gear,food: ASSISTANT_COOK until {"t":"gp","qty":61281} (20.4 min), then ASSISTANT_COOK until {"t":"gp","qty":63966} (1.9 min)
+newx s11 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 104 of 104 at 27.13 h, takes 0.672 h | steps for GP 306 min bring 502061, 487209 left at the end
+newx s11 | FIND sold, then collected | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 98 of 104 at 23.52 h, takes 0.784 h | Beef_Pie: 11 sold at step 88, 47.0 min to collect 344
+newx s11 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 97 of 104 at 23.05 h, takes 0.468 h | Thieving to 65, needed 61, 582 min in all
+newx s11 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first slots 48>51 10.7 s 31.4 h, 6 plans, 27.8 h 104 steps (of the first 20: 2 under a minute, 6 twice) | 45 s
+newx s11 | FOUND in 104 steps: [["same twice",1],["earns too much",1],["sold, then collected",1],["trains more than needed",1]]
+newx s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 6, slowest first plan 10.7 s, anew 0 s, 48 s of CPU
+newp s11 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 25 of 58 at 1.03 h, takes 0.021 h | differs in prayers,food,spell: combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1379.8485455320867,"level":11} (1.3 min), then combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1557.4200036026007,"level":11} (0.7 min)
+newp s11 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 48 of 58 at 2.25 h, takes 0.988 h | differs in stock,gear,food,ch,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":692} (59.3 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":696} (0.4 min)
+newp s11 | FIND tiny step | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 52 of 58 at 3.25 h, takes 0.004 h | combat:MasterFarmer:Stab until {"t":"gp","qty":2485} 12.9 s, n 0.5
+newp s11 | g5 kko | 50 Dragon_Bones + 200 Big_Bones | first 6.1 s 14.3 h, 7 plans, 7.3 h 58 steps (of the first 20: 10 under a minute, 0 twice) | 43 s
+newp s11 | FOUND in 58 steps: [["same twice",2],["tiny step",1]]
+newp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 10, played after a repair 0, twice 0, slowest first plan 6.1 s, anew 0 s, 44 s of CPU
+newx s12 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 25 of 74 at 2.65 h, takes 0.819 h | Raw_Beef 539, left over 203, 18 min
+newx s12 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 74 of 74 at 50.28 h, takes 20.236 h | steps for GP 423 min bring 765669, 10989383 left at the end
+newx s12 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 72 of 74 at 40.05 h, takes 10.233 h | Thieving to 79, needed 50, 1316 min in all
+newx s12 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed | first 10.2 s 75.6 h, 6 plans, 70.5 h 74 steps (of the first 20: 1 under a minute, 0 twice) | 43 s
+newx s12 | FOUND in 74 steps: [["collects too much",1],["earns too much",1],["trains more than needed",1]]
+newx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 10.2 s, anew 0 s, 45 s of CPU
+newm s11 | g11 m_mid-slay70 | Slayer 70 | first slots 30>53>59 2.6 s 43.9 h, 6 plans, 40.2 h 37 steps (of the first 20: 7 under a minute, 0 twice) | 29 s
+newm s11 | FOUND in 37 steps: []
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 31 s of CPU
+newt s11 | g11 kko | Herblore 70 | first slots 48>49 4.1 s 15.9 h, 5 plans, 15.9 h 34 steps (of the first 20: 5 under a minute, 0 twice) | 26 s
+newt s11 | FOUND in 34 steps: []
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 4.1 s, anew 0 s, 27 s of CPU
+newm s12 | g14 m_thief-gp5m | 5000000 GP | first 2.3 s 19.1 h, 3 plans, 18.9 h 3 steps | 25 s
+newm s12 | FOUND in 3 steps: []
+newm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.3 s, anew 0 s, 27 s of CPU
+newt s12 | FIND tiny step | g22 kko | Fishing 99 hop 0 | step 3 of 23 at 0 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1001} 6.1 s, n 1.0
+newt s12 | g22 kko | Fishing 99 | first slots 48>58>73 2.4 s 50.7 h, 3 plans, 50.6 h 23 steps (of the first 20: 1 under a minute, 5 twice) | 26 s
+newt s12 | FOUND in 23 steps: [["tiny step",1]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 2.4 s, anew 0 s, 27 s of CPU

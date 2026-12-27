@@ -1,0 +1,33 @@
+0 2026-12-27T16:12:17 machine 42
+news s11 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>22 2 s 47.7 h, 5 plans, 39.7 h 57 steps (of the first 20: 1 under a minute, 6 twice) | 41 s
+news s11 | FOUND in 57 steps: []
+news s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 2 s, anew 0 s, 43 s of CPU
+newx s11 | FIND same twice | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 22 of 26 at 4.99 h, takes 0.352 h | differs in gear: Coal_Ore&Copper_Ore until {"t":"item","item":"Coal_Ore","qty":835} (21.1 min), then Coal_Ore&Copper_Ore until {"t":"item","item":"Coal_Ore","qty":1000} (8.2 min)
+newx s11 | FIND tiny step | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 7 of 26 at 0.24 h, takes 0.004 h | Raw_Sardine until {"t":"xp","skill":"Fishing","xp":801,"level":8} 14.0 s, n 2.5
+newx s11 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 12 of 26 at 1.06 h, takes 0.181 h | Mining to 36, needed 30, 19 min in all
+newx s11 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>9 5.9 s 8.2 h, 7 plans, 6.2 h 26 steps (of the first 20: 2 under a minute, 7 twice) | 41 s
+newx s11 | FOUND in 26 steps: [["same twice",1],["tiny step",1],["trains more than needed",1]]
+newx s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 7, slowest first plan 5.9 s, anew 0 s, 42 s of CPU
+newp s11 | FIND same twice | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 42 of 43 at 12.68 h, takes 1.44 h | differs in food,meal: combat:PurpleGooMonster:Slash until {"t":"item","item":"Adamantite_Bar","qty":96} (86.4 min), then combat:PurpleGooMonster:Slash until {"t":"item","item":"Adamantite_Bar","qty":100} (7.6 min)
+newp s11 | FIND trains more than needed | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 22 of 43 at 1.34 h, takes 0.311 h | Cooking to 51, needed 17, 20 min in all
+newp s11 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first slots 48>51 7.7 s 23.9 h, 6 plans, 14.2 h 43 steps (of the first 20: 1 under a minute, 0 twice) | 42 s
+newp s11 | FOUND in 43 steps: [["same twice",1],["trains more than needed",1]]
+newp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.7 s, anew 0 s, 43 s of CPU
+newm s11 | g2 m_early-gp1m | 1000000 GP | first slots 2>10 2.5 s 7.3 h, 5 plans, 7.3 h 6 steps | 25 s
+newm s11 | FOUND in 6 steps: []
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.5 s, anew 0 s, 27 s of CPU
+newt s11 | FIND tiny step | g2 kko | Mining 70 + Smithing 70 hop 0 | step 4 of 46 at 0.13 h, takes 0.002 h | Copper_Ore&Tin_Ore until {"t":"xp","skill":"Mining","xp":2411,"level":15} 5.6 s, n 2.1
+newt s11 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 21 of 46 at 6.29 h, takes 1.457 h | Gold_Ore: 1753 sold at step 16, 87.4 min to collect 2684
+newt s11 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 33 of 46 at 16.54 h, takes 1.199 h | Coal_Ore: 1 sold at step 12, 71.9 min to collect 2320
+newt s11 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 35 of 46 at 18.73 h, takes 0.028 h | Gold_Ore: 85 sold at step 25, 1.7 min to collect 345
+newt s11 | g2 kko | Mining 70 + Smithing 70 | first 1.8 s 25.3 h, 4 plans, 23.5 h 46 steps (of the first 20: 1 under a minute, 4 twice) | 30 s
+newt s11 | FOUND in 46 steps: [["tiny step",1],["sold, then collected",3]]
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 1.8 s, anew 0 s, 32 s of CPU
+newm s12 | FIND tiny step | g5 m_fresh-att40 | Attack 40 hop 0 | step 1 of 28 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+newm s12 | g5 m_fresh-att40 | Attack 40 | first slots 0>6 3 s 4.3 h, 5 plans, 4.3 h 28 steps (of the first 20: 3 under a minute, 0 twice) | 27 s
+newm s12 | FOUND in 28 steps: [["tiny step",1]]
+newm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3 s, anew 0 s, 29 s of CPU
+newt s12 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 9 of 46 at 0.27 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 5.0 s, n 2.5
+newt s12 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>51 2.2 s 29.1 h, 4 plans, 24.7 h 46 steps (of the first 20: 2 under a minute, 0 twice) | 32 s
+newt s12 | FOUND in 46 steps: [["tiny step",1]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 34 s of CPU
