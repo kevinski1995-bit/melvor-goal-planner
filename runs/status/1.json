@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T11:43",
- "stage": "plans",
+ "time": "2026-12-27T11:48",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.9,
- "free": 7.3,
+ "jobs": 4,
+ "load": 8.5,
+ "free": 10.5,
  "plans": [
-  "11:39:14 magic30    2.101 -> 2.103 h 32 blocks 3661  2.1",
-  "11:42:45 all99      1467.250 -> 1464.542 h 1050 blocks 40 | omit 1.68/43 tidy 0.74/75 looks 0.20/153 unload 0.04/53 hoist 0.03/50 stretch 0.01/77 trim 0.01/7 later 0.00/76 sooner 0.00/76 invest 0.00/84 relay 0.00/12 coin",
-  "11:43:16 magic40    3.791 -> 3.790 h 34 blocks 828"
+  "11:43:16 magic40    3.791 -> 3.790 h 34 blocks 828",
+  "11:43:44 all99m     5936.699 -> 5933.895 h 3086 blocks 0 | forgo 2.47/76 trim 1.08/78 rungs 0.89/75 tidy 0.48/76 looks 0.27/78 sooner 0.05/75 guards 0.01/75 invest 0.00/75 omit 0.00/75 unload 0.00/76 relay 0.00/0 rotate ",
+  "11:43:48 item_Adamant_Javelin 17.008 -> 16.991 h 70 blocks 220"
  ]
 }
