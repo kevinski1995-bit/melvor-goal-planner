@@ -1,0 +1,15 @@
+0 2026-12-27T19:30:18 machine 9
+newl s56 | STAGES 8.5 s first 243.29 | 36.7 s better 243.31 | 179 s better 243.35 | 244.7 s done 243.55
+newl s56 | FIND same twice | g6 new | all 70 hop 0 | step 231 of 425 at 84.6 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":218} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.5 min)
+newl s56 | FIND same twice | g6 new | all 70 hop 0 | step 291 of 425 at 131.28 h, takes 0.431 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.9 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newl s56 | FIND same twice | g6 new | all 70 hop 0 | step 308 of 425 at 136.51 h, takes 0.457 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (27.4 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (36.0 min)
+newl s56 | FIND same twice | g6 new | all 70 hop 0 | step 384 of 425 at 198.75 h, takes 11.049 h | differs in easy,tabs,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":725206.715,"level":69} (662.9 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":737627,"level":70} (12.8 min)
+newl s56 | FIND collects too much | g6 new | all 70 hop 0 | step 301 of 425 at 132.4 h, takes 0.712 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newl s56 | FIND earns too much | g6 new | all 70 hop 0 | step 425 of 425 at 240.94 h, takes 2.617 h | steps for GP 2126 min bring 6683074, 2850222 left at the end
+newl s56 | FIND sold, then collected | g6 new | all 70 hop 0 | step 216 of 425 at 77.41 h, takes 0.153 h | Iron_Ore: 7 sold at step 66, 9.2 min to collect 1269
+newl s56 | FIND sold, then collected | g6 new | all 70 hop 0 | step 251 of 425 at 106.46 h, takes 0.399 h | Ruby: 1 sold at step 198, 24.0 min to collect 71
+newl s56 | FIND sold, then collected | g6 new | all 70 hop 0 | step 343 of 425 at 168.25 h, takes 0.392 h | Coal_Ore: 1 sold at step 198, 23.5 min to collect 12856
+newl s56 | g6 new | all 70 | first slots 0>15>21>27>39>55 8.5 s 243.3 h, 4 plans, 243.6 h 425 steps (of the first 20: 1 under a minute, 2 twice) | 245 s
+newl s56 | FOUND in 425 steps: [["same twice",4],["collects too much",1],["earns too much",1],["sold, then collected",3]]
+newl s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 8.5 s, anew 0 s, 247 s of CPU
+

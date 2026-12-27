@@ -1,0 +1,33 @@
+0 2026-12-27T19:29:51 machine 9
+newb s56 | STAGES 8.3 s first 453.73 | 10.2 s better 444.83 | 17.4 s better 444.90 | 33.8 s better 450.11 | 46.1 s better 444.82 | 57.4 s better 444.01 | 104.8 s done 444.00
+newb s56 | FIND bank over full | g1 kko | all 80 hop 0 | step 501 of 580 at 362.79 h, takes 9.984 h | 101 of 100
+newb s56 | FIND same twice | g1 kko | all 80 hop 0 | step 57 of 580 at 26.56 h, takes 5.023 h | differs in stock,gear: Raw_Blowfish until {"t":"item","item":"Message_In_A_Bottle","qty":1} (301.4 min), then Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1116819.9630434692,"level":74} (292.2 min)
+newb s56 | FIND same twice | g1 kko | all 80 hop 0 | step 378 of 580 at 225.29 h, takes 2.016 h | differs in easy,prayers,tabs,ch,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (121.0 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (34.4 min)
+newb s56 | FIND same twice | g1 kko | all 80 hop 0 | step 398 of 580 at 249.06 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":302} (9.4 min)
+newb s56 | FIND same twice | g1 kko | all 80 hop 0 | step 500 of 580 at 361.08 h, takes 1.713 h | differs in anew,gear,pot,ch,leave: combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":237776.629,"level":58} (102.8 min), then combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":1258731.18,"level":75} (599.0 min)
+newb s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 57 of 580 at 26.56 h, takes 5.023 h | Message_In_A_Bottle 1, left over 1, 301 min
+newb s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 249 of 580 at 119.69 h, takes 0.144 h | Burnt_Cave_Fish 0, left over 1, 9 min
+newb s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 283 of 580 at 154.17 h, takes 0.587 h | Raw_Swordfish 465, left over 123, 11 min
+newb s56 | FIND collects too much | g1 kko | all 80 hop 0 | step 369 of 580 at 220.6 h, takes 0.72 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 359 of 580 at 212.07 h, takes 1.812 h | Raw_Shark: 35 sold at step 46, 108.7 min to collect 1247
+newb s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 412 of 580 at 263.2 h, takes 1.979 h | Coal_Ore: 1 sold at step 83, 118.7 min to collect 26224
+newb s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 444 of 580 at 316.31 h, takes 0.093 h | Silver_Ore: 27 sold at step 85, 5.6 min to collect 1334
+newb s56 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 456 of 580 at 318.66 h, takes 0.017 h | Gold_Ore: 1069 sold at step 85, 1.0 min to collect 1062
+newb s56 | g1 kko | all 80 | first slots 48>80 8.3 s 453.7 h, 7 plans, 444.0 h 580 steps (of the first 20: 1 under a minute, 2 twice) | 105 s
+newb s56 | FOUND in 580 steps: [["bank over full",1],["same twice",6],["collects too much",4],["sold, then collected",4]]
+newb s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 8.3 s, anew 0 s, 107 s of CPU
+newb s59 | STAGES 4.2 s first 129.27 | 5.5 s better 128.45 | 13.7 s better 127.59 | 34.1 s better 125.96 | 45.1 s better 125.11 | 108.2 s done 125.06
+newb s59 | FIND same twice | g2 kko | all 60 hop 0 | step 35 of 313 at 9.29 h, takes 0.377 h | differs in gear,easy,food: GOLBIN until {"t":"gp","qty":92015} (22.6 min), then GOLBIN until {"t":"gp","qty":100013} (3.0 min)
+newb s59 | FIND same twice | g2 kko | all 60 hop 0 | step 41 of 313 at 10.42 h, takes 0.389 h | differs in easy: GOLBIN until {"t":"gp","qty":126927} (23.3 min), then GOLBIN until {"t":"gp","qty":157838} (7.0 min)
+newb s59 | FIND same twice | g2 kko | all 60 hop 0 | step 46 of 313 at 11.24 h, takes 5.559 h | differs in gear,easy,food: GOLBIN until {"t":"xp","skill":"Thieving","xp":111945.000001,"level":51} (333.5 min), then GOLBIN until {"t":"xp","skill":"Thieving","xp":184040,"level":56} (335.4 min)
+newb s59 | FIND same twice | g2 kko | all 60 hop 0 | step 130 of 313 at 38.86 h, takes 0.431 h | differs in gear,prayers,ch: combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1154,"level":10} (25.9 min), then combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1584.001,"level":12} (7.3 min)
+newb s59 | FIND collects too much | g2 kko | all 60 hop 0 | step 124 of 313 at 36.7 h, takes 1.094 h | Barbarian_Gloves 0, left over 1, 66 min
+newb s59 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 106 of 313 at 33.54 h, takes 0.042 h | Raw_Herring: 10 sold at step 37, 2.5 min to collect 300
+newb s59 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 145 of 313 at 52.59 h, takes 0.69 h | Bronze_Bar: 105 sold at step 37, 41.4 min to collect 954
+newb s59 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 178 of 313 at 58.11 h, takes 0.384 h | Tin_Ore: 94 sold at step 37, 23.0 min to collect 3514
+newb s59 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 196 of 313 at 63.09 h, takes 0.534 h | Steel_Bar: 26 sold at step 37, 32.1 min to collect 2179
+newb s59 | FIND made for nobody | g2 kko | all 60 hop 0 | step 288 of 313 at 112.31 h, takes 0.012 h | Willow_Logs 14.87, 0.7 min
+newb s59 | FIND made for nobody | g2 kko | all 60 hop 0 | step 124 of 313 at 36.7 h, takes 1.094 h | Barbarian_Gloves 1.00, 65.6 min
+newb s59 | g2 kko | all 60 | first slots 48>51>43 4.2 s 129.3 h, 6 plans, 125.1 h 313 steps (of the first 20: 0 under a minute, 2 twice) | 108 s
+newb s59 | FOUND in 313 steps: [["same twice",12],["collects too much",1],["sold, then collected",7],["made for nobody",2]]
+newb s59 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4.2 s, anew 0 s, 110 s of CPU
