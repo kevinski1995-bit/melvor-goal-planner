@@ -1,0 +1,33 @@
+0 2026-12-27T16:13:17 machine 6
+oldv s12 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s12 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s12 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s12 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s12 | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s12 | FOUND in 78 steps: [["gloves in stock",5]]
+oldv s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 8.1 s, anew 0 s, 64 s of CPU
+oldp s11 | FIND earns too much | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 43 of 43 at 33.01 h, takes 13.771 h | steps for GP 95 min bring 175294, 2531085 left at the end
+oldp s11 | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds | first slots 68>69 18.5 s 52.2 h, 4 plans, 46.8 h 43 steps (of the first 20: 5 under a minute, 0 twice) | 53 s
+oldp s11 | FOUND in 43 steps: [["earns too much",1]]
+oldp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 18.5 s, anew 0 s, 55 s of CPU
+oldx s12 | FIND tool without use | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 11 of 49 at 8.48 h, takes 0 h | shop:Steel_Fishing_Rod
+oldx s12 | FIND tool without use | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 11 of 49 at 8.48 h, takes 0 h | shop:Black_Fishing_Rod
+oldx s12 | FIND same twice | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 21 of 49 at 11.76 h, takes 1.916 h | differs in gear,food: MERCHANT until {"t":"gp","qty":998691} (115.0 min), then MERCHANT until {"t":"gp","qty":1009976} (2.1 min)
+oldx s12 | FIND earns too much | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 49 of 49 at 27.28 h, takes 0.155 h | steps for GP 844 min bring 2019974, 1649629 left at the end
+oldx s12 | FIND trains more than needed | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 44 of 49 at 18.64 h, takes 0.66 h | Thieving to 63, needed 39, 67 min in all
+oldx s12 | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed | first slots 48>49 15.9 s 35.1 h, 4 plans, 27.4 h 49 steps (of the first 20: 2 under a minute, 3 twice) | 53 s
+oldx s12 | FOUND in 49 steps: [["tool without use",2],["same twice",1],["earns too much",1],["trains more than needed",1]]
+oldx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 3, slowest first plan 15.9 s, anew 0 s, 55 s of CPU
+oldm s11 | FIND tiny step | g17 m_thief-sum20 | Summoning 20 hop 0 | step 6 of 12 at 0.56 h, takes 0.001 h | Mole until {"t":"xp","skill":"Summoning","xp":393.1715825355492,"level":5} 3.7 s, n 1.0
+oldm s11 | g17 m_thief-sum20 | Summoning 20 | first slots 12>21 1.7 s 1.4 h, 8 plans, 1.1 h 12 steps (of the first 20: 4 under a minute, 1 twice) | 25 s
+oldm s11 | FOUND in 12 steps: [["tiny step",1]]
+oldm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 1.7 s, anew 0 s, 27 s of CPU
+oldt s11 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 5 of 18 at 0.51 h, takes 2.143 h | Mining to 41, needed 20, 159 min in all
+oldt s11 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 9 of 18 at 4.8 h, takes 0.007 h | Runecrafting to 59, needed 40, 129 min in all
+oldt s11 | g17 kko | Magic 70 | first 3.3 s 37.1 h, 5 plans, 37.1 h 18 steps (of the first 20: 1 under a minute, 1 twice) | 26 s
+oldt s11 | FOUND in 18 steps: [["trains more than needed",2]]
+oldt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 3.3 s, anew 0 s, 28 s of CPU
+oldt s12 | g1 kko | Woodcutting 80 | first 3.4 s 38.7 h, 7 plans, 37.0 h 35 steps (of the first 20: 0 under a minute, 6 twice) | 26 s
+oldt s12 | FOUND in 35 steps: []
+oldt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3.4 s, anew 0 s, 27 s of CPU
+

@@ -1,0 +1,40 @@
+0 2026-12-27T16:13:01 machine 6
+olds s11 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 42 of 101 at 40.33 h, takes 1.875 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.5 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+olds s11 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 70 of 101 at 52.49 h, takes 0.054 h | differs in : Oak until {"t":"item","item":"Oak_Logs","qty":55} (3.2 min), then Oak until {"t":"time"} (3.5 min)
+olds s11 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 101 at 17.37 h, takes 4.743 h | Iron_Ore: 3 sold at step 8, 284.6 min to collect 20694
+olds s11 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 48 of 101 at 43.24 h, takes 0.717 h | Mithril_Ore: 138 sold at step 38, 43.0 min to collect 2865
+olds s11 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 101 at 43.95 h, takes 3.185 h | Coal_Ore: 681 sold at step 28, 191.1 min to collect 11459
+olds s11 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 93 of 101 at 60.24 h, takes 1.548 h | Fishing to 76, needed 55, 279 min in all
+olds s11 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>7>30>36>38 2.1 s 101.6 h, 3 plans, 100.9 h 101 steps (of the first 20: 2 under a minute, 5 twice) | 45 s
+olds s11 | FOUND in 101 steps: [["same twice",2],["sold, then collected",3],["trains more than needed",1]]
+olds s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 2.1 s, anew 0 s, 47 s of CPU
+oldp s11 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 10 of 77 at 1.16 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 11.6 s, n 5.8
+oldp s11 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 66 of 77 at 10.02 h, takes 2.614 h | Strawberry_Seed 1376, left over 1393, 740 min
+oldp s11 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 77 of 77 at 23.74 h, takes 5.542 h | steps for GP 122 min bring 1096, 8321 left at the end
+oldp s11 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 64 of 77 at 9.23 h, takes 0.138 h | Bones: 2 sold at step 56, 8.3 min to collect 1070
+oldp s11 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 66 of 77 at 10.02 h, takes 2.614 h | Strawberry_Seed: 1 sold at step 56, 156.8 min to collect 287
+oldp s11 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 73 of 77 at 18.77 h, takes 4.97 h | Strawberry_Seed: 128 sold at step 72, 298.2 min to collect 1399
+oldp s11 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 65 of 77 at 9.37 h, takes 0.648 h | Herblore to 29, needed 10, 52 min in all
+oldp s11 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed | first slots 48>51 8 s 33.5 h, 5 plans, 29.3 h 77 steps (of the first 20: 1 under a minute, 0 twice) | 41 s
+oldp s11 | FOUND in 77 steps: [["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",3],["trains more than needed",1]]
+oldp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8 s, anew 0 s, 43 s of CPU
+olds s12 | FIND earns too much | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 62 of 62 at 48.98 h, takes 23.746 h | steps for GP 465 min bring 1740908, 8096268 left at the end
+olds s12 | g3 stC52 | Thieving 80 + Woodcutting 80 | first slots 68>69 2.7 s 77.4 h, 7 plans, 72.7 h 62 steps (of the first 20: 0 under a minute, 8 twice) | 42 s
+olds s12 | FOUND in 62 steps: [["earns too much",1]]
+olds s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 8, slowest first plan 2.7 s, anew 0 s, 43 s of CPU
+oldm s11 | g6 m_fresh-gp100k | 100000 GP | first 2.2 s 1.9 h, 4 plans, 1.9 h 5 steps | 25 s
+oldm s11 | FOUND in 5 steps: []
+oldm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 27 s of CPU
+oldt s11 | FIND tiny step | g6 kko | Slayer 50 hop 0 | step 28 of 47 at 2.22 h, takes 0 h | Chicken until {"t":"xp","skill":"Cooking","xp":3115,"level":17} 0.7 s, n 1.0
+oldt s11 | g6 kko | Slayer 50 | first slots 48>49 3.8 s 14.7 h, 6 plans, 14.5 h 47 steps (of the first 20: 3 under a minute, 0 twice) | 27 s
+oldt s11 | FOUND in 47 steps: [["tiny step",1]]
+oldt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3.8 s, anew 0 s, 29 s of CPU
+oldm s12 | g9 m_mid-agi60 | Agility 60 | first 1.3 s 10.2 h, 6 plans, 8.9 h 15 steps | 26 s
+oldm s12 | FOUND in 15 steps: []
+oldm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.3 s, anew 0 s, 28 s of CPU
+oldt s12 | FIND same twice | g17 kko | Magic 70 hop 0 | step 11 of 24 at 4.8 h, takes 0.031 h | differs in stock: Nature_Rune until {"t":"item","item":"Nature_Rune","qty":57} (1.9 min), then Nature_Rune until {"t":"item","item":"Nature_Rune","qty":1650} (17.2 min)
+oldt s12 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 9 of 24 at 2.79 h, takes 2.014 h | Runecrafting to 59, needed 40, 129 min in all
+oldt s12 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 17 of 24 at 5.71 h, takes 0.122 h | Mining to 41, needed 35, 32 min in all
+oldt s12 | g17 kko | Magic 70 | first slots 48>51 3.1 s 37.1 h, 3 plans, 36.9 h 24 steps (of the first 20: 0 under a minute, 2 twice) | 25 s
+oldt s12 | FOUND in 24 steps: [["same twice",1],["trains more than needed",2]]
+oldt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 3.1 s, anew 0 s, 27 s of CPU
