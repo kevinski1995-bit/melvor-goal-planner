@@ -1,0 +1,53 @@
+0 2026-12-27T16:12:03 machine 1
+news s11 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 29 of 61 at 26.91 h, takes 0.222 h | differs in tabs,easy: Normal until {"t":"marks","mark":"Ent","qty":1} (13.3 min), then Normal until {"t":"xp","skill":"Woodcutting","xp":22406.001,"level":35} (59.6 min)
+news s11 | FIND collects too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 48 of 61 at 51.11 h, takes 0.4 h | Teak_Logs 300, left over 114, 9 min
+news s11 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 61 of 61 at 69.4 h, takes 10.756 h | steps for GP 840 min bring 4251291, 4107803 left at the end
+news s11 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 8 of 61 at 8.82 h, takes 0 h | 8500 charges of Thieving_Gloves after 413 min of MAN for money, the next step uses 6497
+news s11 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 25 of 61 at 21.16 h, takes 0 h | 7500 charges of Thieving_Gloves after 85 min of FISHERMAN for money, the next step uses 7324
+news s11 | FIND bought for nobody | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 5 of 61 at 1.94 h, takes 0 h | Mining_Gloves
+news s11 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>80 3 s 97.5 h, 7 plans, 80.2 h 61 steps (of the first 20: 0 under a minute, 4 twice) | 42 s
+news s11 | FOUND in 61 steps: [["same twice",1],["collects too much",1],["earns too much",1],["gloves in stock",2],["bought for nobody",1]]
+news s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 3 s, anew 0 s, 44 s of CPU
+newx s11 | FIND same twice | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 15 of 109 at 1.27 h, takes 1.308 h | differs in stock,food,ch,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":779} (78.5 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":839} (5.8 min)
+newx s11 | FIND same twice | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 17 of 109 at 2.67 h, takes 0.08 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":6157.52587,"level":22} (4.8 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":18247,"level":33} (16.1 min)
+newx s11 | FIND same twice | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 51 of 109 at 9.05 h, takes 2.64 h | differs in food,ch,meal: combat:Eyes:Slash until {"t":"item","item":"Poraxx_Seed","qty":58} (158.4 min), then combat:Eyes:Slash until {"t":"item","item":"Poraxx_Seed","qty":60} (5.8 min)
+newx s11 | FIND earns too much | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 109 of 109 at 26.01 h, takes 1.955 h | steps for GP 132 min bring 1312, 590137 left at the end
+newx s11 | FIND trains more than needed | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 29 of 109 at 3.7 h, takes 0.182 h | Mining to 33, needed 30, 17 min in all
+newx s11 | FIND trains more than needed | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 18 of 109 at 2.75 h, takes 0.268 h | Cooking to 50, needed 17, 22 min in all
+newx s11 | FIND trains more than needed | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 107 of 109 at 25.1 h, takes 0.908 h | Thieving to 59, needed 31, 585 min in all
+newx s11 | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed | first slots 48>51 12.4 s 35.1 h, 6 plans, 28.0 h 109 steps (of the first 20: 0 under a minute, 3 twice) | 55 s
+newx s11 | FOUND in 109 steps: [["same twice",3],["earns too much",1],["trains more than needed",3]]
+newx s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 12.4 s, anew 0 s, 57 s of CPU
+news s12 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 54 of 73 at 30.11 h, takes 0.013 h | differs in inp,each: Mole until {"t":"xp","skill":"Summoning","xp":453.911276,"level":5} (0.8 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":250} (0.0 min)
+news s12 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 56 of 73 at 30.12 h, takes 0.113 h | differs in stock,tabs: Tin_Ore until {"t":"item","item":"Tin_Ore","qty":412} (6.8 min), then Tin_Ore until {"t":"item","item":"Tin_Ore","qty":596} (8.5 min)
+news s12 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 62 of 73 at 30.62 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+news s12 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 47 of 73 at 29.65 h, takes 0.048 h | Normal_Logs: 118 sold at step 30, 2.9 min to collect 842
+news s12 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 53 of 73 at 30.04 h, takes 0.067 h | Copper_Ore: 14 sold at step 2, 4.0 min to collect 471
+news s12 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 56 of 73 at 30.12 h, takes 0.113 h | Tin_Ore: 4 sold at step 2, 6.8 min to collect 412
+news s12 | FIND trains more than needed | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 46 of 73 at 29.31 h, takes 0.339 h | Mining to 35, needed 30, 20 min in all
+news s12 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>22>28 2.6 s 60.8 h, 6 plans, 48.3 h 73 steps (of the first 20: 3 under a minute, 5 twice) | 41 s
+news s12 | FOUND in 73 steps: [["same twice",2],["tiny step",1],["sold, then collected",3],["trains more than needed",1]]
+news s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 5, slowest first plan 2.6 s, anew 0 s, 42 s of CPU
+newm s11 | g3 m_early-smith40 | Smithing 40 | first slots 2>8 1.8 s 1.6 h, 6 plans, 1.6 h 5 steps | 25 s
+newm s11 | FOUND in 5 steps: []
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.8 s, anew 0 s, 27 s of CPU
+newt s11 | FIND same twice | g3 kko | all 50 hop 0 | step 50 of 243 at 9.02 h, takes 0.158 h | differs in stock: Herring until {"t":"item","item":"Herring","qty":144} (9.5 min), then Herring until {"t":"item","item":"Herring","qty":622} (25.8 min)
+newt s11 | FIND same twice | g3 kko | all 50 hop 0 | step 84 of 243 at 18.41 h, takes 0.123 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Iron_Bar","qty":466} (7.4 min), then SuperheatII until {"t":"item","item":"Bronze_Bar","qty":403} (3.3 min)
+newt s11 | FIND same twice | g3 kko | all 50 hop 0 | step 178 of 243 at 40.89 h, takes 0.011 h | differs in inp,each,easy: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":798} (0.6 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":1952} (3.8 min)
+newt s11 | FIND same twice | g3 kko | all 50 hop 0 | step 182 of 243 at 41.91 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37509.00781118221,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37803.196002990015,"level":40} (3.4 min)
+newt s11 | FIND tiny step | g3 kko | all 50 hop 0 | step 104 of 243 at 21.52 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 10.1 s, n 5.0
+newt s11 | FIND collects too much | g3 kko | all 50 hop 0 | step 181 of 243 at 41.02 h, takes 0.884 h | Barbarian_Gloves 0, left over 1, 53 min
+newt s11 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 92 of 243 at 18.68 h, takes 0.356 h | Potatoes: 14 sold at step 66, 21.4 min to collect 428
+newt s11 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 222 of 243 at 59.57 h, takes 0.032 h | Potatoes: 5 sold at step 199, 1.9 min to collect 459
+newt s11 | g3 kko | all 50 | first 4.5 s 64.4 h, 3 plans, 63.7 h 243 steps (of the first 20: 0 under a minute, 1 twice) | 36 s
+newt s11 | FOUND in 243 steps: [["same twice",4],["tiny step",1],["collects too much",1],["sold, then collected",2]]
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.5 s, anew 0 s, 38 s of CPU
+newm s12 | FIND tiny step | g6 m_fresh-gp100k | 100000 GP hop 0 | step 1 of 7 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+newm s12 | g6 m_fresh-gp100k | 100000 GP | first 1.6 s 2.1 h, 5 plans, 1.9 h 7 steps (of the first 20: 1 under a minute, 0 twice) | 25 s
+newm s12 | FOUND in 7 steps: [["tiny step",1]]
+newm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.6 s, anew 0 s, 27 s of CPU
+newt s12 | FIND same twice | g14 new | Thieving 60 hop 0 | step 28 of 59 at 4.87 h, takes 0.166 h | differs in food,easy: ASSISTANT_COOK until {"t":"gp","qty":33802} (10.0 min), then ASSISTANT_COOK until {"t":"gp","qty":100079} (21.7 min)
+newt s12 | FIND earns too much | g14 new | Thieving 60 hop 0 | step 59 of 59 at 13.08 h, takes 1.478 h | steps for GP 401 min bring 899313, 365763 left at the end
+newt s12 | g14 new | Thieving 60 | first slots 0>13 3.1 s 15.5 h, 4 plans, 14.6 h 59 steps (of the first 20: 2 under a minute, 1 twice) | 26 s
+newt s12 | FOUND in 59 steps: [["same twice",1],["earns too much",1]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.1 s, anew 0 s, 28 s of CPU
