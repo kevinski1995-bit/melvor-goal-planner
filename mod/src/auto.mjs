@@ -173,6 +173,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const stocked = (b) => !!b.easy || stacks(b).every((id) => there(G.item(id)))
   const can1 = (id) => { const i = G.item(id); return there(i) && game.checkRequirements(i.equipRequirements || []) }      // gear for later in a step (`late`): there by now, and the level is reached
   function equip(ids, max, passive) {
+    const off = G.spare(ids, passive), left = ids.some((id) => G.charged(id) && game.itemCharges.getCharges(G.item(id)) > 0); if (off.length) ids = ids.filter((id) => (left ? !off.includes(id) : !G.charged(id)))      // one slot, two pieces: the one with charges as long as it has some
     const p = pl(), set = p.selectedEquipmentSet, l = ids.filter((id) => id !== passive).map(G.item).filter((i) => i && i.validSlots).sort((a, b) => b.occupiesSlots.length - a.occupiesSlots.length || a.validSlots.length - b.validSlots.length); let ok = true; const used = new Set([PASSIVE])
     const slot = passive && game.equipmentSlots.getObjectByID(PASSIVE), own = passive && G.item(passive)      // the piece for the passive slot first: it can come from the slot of another piece
     if (own && slot && p.equipment.getSlotOfItem(own) !== slot) {

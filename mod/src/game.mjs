@@ -11,6 +11,8 @@ export function free(id, q) {
   if (!sell.get(id) || charges.has(id)) return 0; let k = Math.max(keep.has(id) ? 1 : 0, Math.min(most.get(id) ?? Infinity, q - (S.loot[id] || 0))); for (const g of S.goals) if (g.t === 'item' && g.item === id) k = Math.max(k, g.qty); return Math.max(0, q - k)
 }
 export const charged = (id) => charges.has(id)
+/* pieces of a list that sit in the slot of one with charges: they are for the end of the step, when the charges are used up. passive: this one has a slot of its own */
+export function spare(ids, passive) { const at = (id) => { const i = item(id); return i && i.validSlots && i.validSlots[0] }, l = new Set(ids.filter(charged).map(at)); return ids.filter((id) => id !== passive && !charged(id) && l.has(at(id))) }
 export const useless = (id) => most.get(id) !== undefined && most.get(id) !== Infinity
 /* harvests come in on the side (from the player or another mod): they are never the product of a step for GP */
 let crops = null; export const grown = (id) => (crops ||= new Set(game.farming ? game.farming.actions.allObjects.map((a) => a.product && a.product.id) : [])).has(id)
