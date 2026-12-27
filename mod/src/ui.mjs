@@ -59,7 +59,7 @@ export function createUI({ S, G, X, act, showBar }) {
     if (b.k === 'do' && b.n >= 1 && !live_) r.push(h('div', 'gp-dim', t(b.dungeon ? 'd_runs' : b.kind === 'combat' ? 'd_kills' : 'd_acts', { n: num(Math.round(b.n)) }))); return r
   }
   /* what a step sells first. The planner counts in means, so for the running step only what is really there and may go is named, and never the last piece with a bonus, in the next step as well */
-  const goes = (b) => { const n = S.plan ? S.plan.blocks.indexOf(b) - S.plan.ptr : 9, st = n < 2 && S.meta && G.stock(); return (b.sells || []).map(([i, q]) => [i, st && (!n || G.keeps(i)) ? Math.min(q, Math.floor(G.free(i, st.get(i) || 0) + 1e-6)) : q]).filter((z) => z[1] > 0) }
+  const goes = (b) => { const n = S.plan ? S.plan.blocks.indexOf(b) - S.plan.ptr : 9, st = n < 2 && S.meta && G.stock(); return (b.sells || []).filter(([i]) => !G.seed(i)).map(([i, q]) => [i, st && (!n || G.keeps(i)) ? Math.min(q, Math.floor(G.free(i, st.get(i) || 0) + 1e-6)) : q]).filter((z) => z[1] > 0) }
   /* the same action as in the step before: what is different this time */
   const apart = (b) => {
     const l = S.plan.blocks, a = l[l.indexOf(b) - 1]; if (!a || b.k !== 'do' || a.k !== 'do' || a.act !== b.act || a.kind !== b.kind || b.kind === 'course' || (a.mon || a.dungeon) !== (b.mon || b.dungeon)) return null

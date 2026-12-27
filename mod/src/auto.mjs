@@ -15,7 +15,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
 
   /* ---- money */
-  const sellable = (i) => i && !bank().lockedItems.has(i) && i.sellsFor && i.sellsFor.currency === game.gp && i.sellsFor.quantity > 0
+  const sellable = (i) => i && !G.seed(i.id) && !bank().lockedItems.has(i) && i.sellsFor && i.sellsFor.currency === game.gp && i.sellsFor.quantity > 0
   /* sells up to q pieces, but only what may be sold (game.mjs, free) */
   const sell = (i, q) => {
     q = Math.min(Math.floor(q), qty(i) - (G.keeps(i.id) && !worn(i) ? 1 : 0), Math.floor(G.free(i.id, G.stock().get(i.id) || 0) + 1e-6)); if (!(q > 0) || !sellable(i)) return 0
@@ -190,8 +190,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* familiars and consumables that the block does not count on go back to the bank, they would be used up */
   function dismiss(ids) { const p = pl(), want = ids || []; for (const e of p.equipment.equippedArray) if ((e.slot.id.startsWith('melvorD:Summon') || e.slot.id === 'melvorD:Consumable') && e.quantity > 0 && !want.includes(e.item.id)) p.unequipItem(p.selectedEquipmentSet, e.slot) }
   function food(b) {
-    const p = pl(), f = p.food, held = b.money || b.stock, worn = (i) => f.slots.reduce((n, z) => n + (z.item === i ? z.quantity : 0), 0), may = (i) => (held ? Math.floor(G.own(i.id) + 1e-6) - worn(i) : Infinity)      // a step for GP eats only what was made for it
-    if (held && !fixed()) f.slots.forEach((z, k) => { if (z.quantity > 0 && may(z.item) < 0) { p.selectFood(k); p.unequipFood() } }); const cur = f.currentSlot, other = cur.quantity > 0 && !b.meal && (b.food || []).length > 0 && !b.food.includes(cur.item.id); if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1 && !other) return      // other: left from the step before, the plan wants another kind now
+    const p = pl(), f = p.food, held = b.money || b.stock, worn = (i) => f.slots.reduce((n, z) => n + (z.item === i ? z.quantity : 0), 0), may = (i) => Math.min(more(i), held ? Math.floor(G.own(i.id) + 1e-6) - worn(i) : Infinity)      // a step for GP eats only what was made for it, and what later steps cook or trade (`leave`) is not eaten either
+    if (!fixed()) f.slots.forEach((z, k) => { if (z.quantity > 0 && (held && may(z.item) < 0 || stay(z.item) > qty(z.item))) { p.selectFood(k); p.unequipFood() } }); const cur = f.currentSlot, other = cur.quantity > 0 && !b.meal && (b.food || []).length > 0 && !b.food.includes(cur.item.id); if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1 && !other) return      // other: left from the step before, the plan wants another kind now
     if (b.meal) { const i = G.item(b.meal), k = f.slots.findIndex((s) => s.item === i && s.quantity > 0); if (k >= 0 && cur.item !== i) p.selectFood(k); if (i && Math.min(qty(i), may(i)) >= 1) { if (cur.item !== i && k < 0 && !f.slots.some((s) => s.quantity === 0)) p.unequipFood(); if (p.equipFood(i, Math.min(qty(i), may(i)))) { const n = f.slots.findIndex((s) => s.item === i); if (n >= 0) p.selectFood(n) } return } if (k >= 0) return }
     const best = (b.food && b.food.length ? b.food : G.foods()).map(G.item).filter((i) => i && Math.min(qty(i), may(i)) >= 1).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0]; if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
     if (other && !f.slots.some((s) => s.item === best || s.quantity === 0)) p.unequipFood()

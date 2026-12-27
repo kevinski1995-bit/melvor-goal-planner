@@ -8,9 +8,12 @@ export function setMeta(m) { meta = m; xpt = m.xpt; charges = new Set(m.charges)
 export const own = (id) => (most.get(id) === Infinity ? (S.loot[id] || 0) + (S.gath[id] || 0) : Infinity)
 /* pieces of an item that may be sold when there are q: what a step for GP has made (the stock from before never shrinks), and what is more than can be of any use. Goals keep their items */
 export function free(id, q) {
-  if (!sell.get(id) || charges.has(id)) return 0; let k = Math.max(keep.has(id) ? 1 : 0, Math.min(most.get(id) ?? Infinity, q - (S.loot[id] || 0))); for (const g of S.goals) if (g.t === 'item' && g.item === id) k = Math.max(k, g.qty); return Math.max(0, q - k)
+  if (!sell.get(id) || charges.has(id) || seed(id)) return 0; let k = Math.max(keep.has(id) ? 1 : 0, Math.min(most.get(id) ?? Infinity, q - (S.loot[id] || 0))); for (const g of S.goals) if (g.t === 'item' && g.item === id) k = Math.max(k, g.qty); return Math.max(0, q - k)
 }
 export const charged = (id) => charges.has(id)
+/* seeds are never sold, wherever they come from: Farming needs them for the first ingredient of the potions (kko 27.12.) */
+let seeds = null; const seedy = () => { const l = new Set(game.farming ? game.farming.actions.allObjects.map((a) => a.seedCost && a.seedCost.item && a.seedCost.item.id).filter(Boolean) : []); if (l.size) for (const i of game.items.allObjects) if (i instanceof OpenableItem && i.dropTable && i.dropTable.sortedDropsArray.length && i.dropTable.sortedDropsArray.every((d) => l.has(d.item.id))) l.add(i.id); return l }
+export const seed = (id) => (seeds ||= seedy()).has(id)      // with the nests and sacks that hold nothing but seeds
 /* pieces of a list that sit in the slot of one with charges: they are for the end of the step, when the charges are used up. passive: this one has a slot of its own */
 export function spare(ids, passive) { const at = (id) => { const i = item(id); return i && i.validSlots && i.validSlots[0] }, l = new Set(ids.filter(charged).map(at)); return ids.filter((id) => id !== passive && !charged(id) && l.has(at(id))) }
 export const useless = (id) => most.get(id) !== undefined && most.get(id) !== Infinity
@@ -120,12 +123,12 @@ export function live() {
     if (id.includes('&')) return null; const a = action(sk, id, kind); if (!a) { missing.push(id); return null } const own = kind === 'agility' || kind === 'cooking' || sk === 'melvorD:Woodcutting' || sk === 'melvorD:Firemaking'
     return [sk === 'melvorD:Runecrafting' || a.baseExperience === undefined ? null : num(a.baseExperience), own ? num(a.baseInterval ?? a.baseFiremakingInterval) : null]
   })
-  const prices = meta.items.map((id) => { const i = item(id); return i && i.sellsFor && i.sellsFor.currency === game.gp ? num(i.sellsFor.quantity) : null })
+  const prices = meta.items.map((id) => { const i = item(id); return i && !seed(id) && i.sellsFor && i.sellsFor.currency === game.gp ? num(i.sellsFor.quantity) : null })
   const known = new Set(meta.acts.map((a) => a[0] + a[2])), extra = {}
   for (const id of new Set(meta.acts.map((a) => a[0]))) { const s = skill(id); if (!s || !s.actions) continue; const l = s.actions.filter((a) => (a.realm === undefined || a.realm.id === REALM) && !known.has(id + a.id)); if (l.length) extra[id] = l.map((a) => a.name) }
   const off = (id) => { const s = skill(id); return !s || s.isUnlocked === false }, no = { skills: meta.skills.filter(off), acts: [], monsters: meta.monsters.filter((id) => !game.monsters.getObjectByID(id)), dungeons: meta.dungeons.filter((id) => !dungeon(id)), boosts: meta.boosts.filter((b) => b[1] !== 'auto' && !upgrade(b[0]).obj).map((b) => b[0]), shopItems: [] }
   meta.acts.forEach(([sk, kind, id], n) => { if (id.split('&').some((x) => !action(sk, x, kind))) no.acts.push(n) }); meta.shopItems.forEach((id, n) => { if (!item(id) && !bought(id) && !chest(id)) no.shopItems.push(n) })
-  return { acts, most: uses(), sell: prices, missing, extra, no }
+  return { acts, most: uses(), sell: prices, seeds: meta.items.filter(seed), missing, extra, no }
 }
 
 /* the planner knows its own recipes; what else the running game can still use is added here, so that it is never sold: every recipe, seed, upgrade and shop price */

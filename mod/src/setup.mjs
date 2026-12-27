@@ -74,7 +74,7 @@ export async function setup(ctx) {
   }
   /* what this game has goes to the background thread; again when there is another kind of consumable that the planner cannot make itself */
   let gifts = ''
-  function sync(w) { const l = S.live, own = G.gifts(), hunt = S.meta.kills ? hunted() : []; gifts = sign(own, hunt); G.setHunted(hunt); w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, no: l.no, most: l.most, own, hunt }) }
+  function sync(w) { const l = S.live, own = G.gifts(), hunt = S.meta.kills ? hunted() : []; gifts = sign(own, hunt); G.setHunted(hunt); w.postMessage({ type: 'sync', acts: l.acts, sell: l.sell, seeds: l.seeds, no: l.no, most: l.most, own, hunt }) }
   const hunted = () => [...new Set(G.plain(S.goals).filter((g) => g.t === 'kills').map((g) => g.monster))].sort(), sign = (own, hunt) => [Object.keys(own).sort(), hunt].join('|')
   /* fresh: the goals have changed; otherwise the rest of the plan goes on from the real progress. soft: nothing has happened, the search only starts again from what has been reached by now */
   const EVERY = 600000, open_ = (l) => { const o = l.filter((g) => !(g.t === 'own' && G.built(g) && !G.owned(g.key))); return o.length ? o : l }      // an obstacle that was built and made way for another goal is done
