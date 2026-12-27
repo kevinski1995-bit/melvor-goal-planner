@@ -1,0 +1,33 @@
+0 2026-12-27T18:07:00 machine 7
+olds s19 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first slots 68>69 2.4 s 61.5 h, 7 plans, 49.9 h 49 steps (of the first 20: 5 under a minute, 0 twice) | 43 s
+olds s19 | FOUND in 49 steps: []
+olds s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 45 s of CPU
+newp s19 | FIND trains more than needed | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 25 of 27 at 29.59 h, takes 13.952 h | Thieving to 81, needed 50, 1428 min in all
+newp s19 | FIND hours for one piece | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 3 of 27 at 0 h, takes 8.82 h | Boots_Of_Stealth 8.8 of 57.4 h by MAN
+newp s19 | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed | first slots 68>70 10 s 75.3 h, 5 plans, 57.4 h 27 steps (of the first 20: 0 under a minute, 3 twice) | 41 s
+newp s19 | FOUND in 27 steps: [["trains more than needed",1],["hours for one piece",1]]
+newp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 10 s, anew 0 s, 42 s of CPU
+oldx s20 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 45 of 81 at 9.55 h, takes 0.692 h | Strawberry_Seed 54, left over 251, 42 min
+oldx s20 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 81 of 81 at 54.93 h, takes 17.992 h | steps for GP 831 min bring 1539903, 14771222 left at the end
+oldx s20 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 45 of 81 at 9.55 h, takes 0.692 h | Strawberry_Seed: 135 sold at step 44, 41.5 min to collect 256
+oldx s20 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 79 of 81 at 41.81 h, takes 13.119 h | Thieving to 80, needed 50, 1430 min in all
+oldx s20 | FIND gloves in stock | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 56 of 81 at 21.75 h, takes 0 h | 6500 charges of Thieving_Gloves after 373 min of MAN for money, the next step uses 420
+oldx s20 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed | first slots 48>51 10.4 s 75.9 h, 6 plans, 72.9 h 81 steps (of the first 20: 2 under a minute, 0 twice) | 44 s
+oldx s20 | FOUND in 81 steps: [["collects too much",1],["earns too much",1],["sold, then collected",1],["trains more than needed",1],["gloves in stock",1]]
+oldx s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 10.4 s, anew 0 s, 46 s of CPU
+newp s20 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 54 of 110 at 13.79 h, takes 0.083 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":79335.6726151186,"level":47} (5.0 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":226230.6954052028,"level":58} (167.4 min)
+newp s20 | FIND collects too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 77 of 110 at 20.68 h, takes 0.568 h | cleared:Undead_Graveyard 16, left over 25, 34 min
+newp s20 | FIND earns too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 110 of 110 at 66.57 h, takes 6.594 h | steps for GP 50 min bring 580, 37522 left at the end
+newp s20 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 86 of 110 at 26.68 h, takes 0.408 h | Cooking to 58, needed 17, 206 min in all
+newp s20 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 45 of 110 at 11.46 h, takes 0.686 h | Astrology to 42, needed 40, 61 min in all
+newp s20 | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed | first slots 68>69 12.3 s 74.3 h, 4 plans, 73.2 h 110 steps (of the first 20: 3 under a minute, 0 twice) | 44 s
+newp s20 | FOUND in 110 steps: [["same twice",1],["collects too much",1],["earns too much",1],["trains more than needed",2]]
+newp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 12.3 s, anew 0 s, 45 s of CPU
+oldt s19 | FIND trains more than needed | g0 kko | 10000000 GP hop 0 | step 15 of 16 at 16.39 h, takes 0.858 h | Herblore to 82, needed 71, 183 min in all
+oldt s19 | g0 kko | 10000000 GP | first slots 48>49 3.3 s 31.0 h, 4 plans, 27.3 h 16 steps (of the first 20: 2 under a minute, 0 twice) | 27 s
+oldt s19 | FOUND in 16 steps: [["trains more than needed",1]]
+oldt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3.3 s, anew 0 s, 28 s of CPU
+oldm s20 | g12 m_mid-sum60 | Summoning 60 | first 2.4 s 11.2 h, 6 plans, 5.8 h 15 steps (of the first 20: 1 under a minute, 0 twice) | 26 s
+oldm s20 | FOUND in 15 steps: []
+oldm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 28 s of CPU
+

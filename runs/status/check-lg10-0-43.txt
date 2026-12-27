@@ -1,0 +1,58 @@
+0 2026-12-27T18:08:15 machine 7
+oldv s20 | FIND names what is not there | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+oldv s20 | FIND sold, then collected | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+oldv s20 | FIND sold, then collected | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+oldv s20 | FIND trains more than needed | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+oldv s20 | FIND gloves in stock | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s20 | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s20 | FOUND in 99 steps: [["names what is not there",1],["sold, then collected",2],["trains more than needed",1],["gloves in stock",1]]
+oldv s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 11, slowest first plan 7.4 s, anew 0 s, 63 s of CPU
+oldp s19 | FIND same twice | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 43 of 44 at 12.7 h, takes 1.348 h | differs in food,ch,meal: combat:PurpleGooMonster:Slash until {"t":"item","item":"Adamantite_Bar","qty":93} (80.9 min), then combat:PurpleGooMonster:Slash until {"t":"item","item":"Adamantite_Bar","qty":100} (13.3 min)
+oldp s19 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first 7.7 s 24.2 h, 7 plans, 14.3 h 44 steps (of the first 20: 3 under a minute, 0 twice) | 41 s
+oldp s19 | FOUND in 44 steps: [["same twice",1]]
+oldp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 7.7 s, anew 0 s, 43 s of CPU
+newp s20 | FIND earns too much | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 24 of 24 at 42.3 h, takes 15.09 h | steps for GP 1800 min bring 13448599, 10392183 left at the end
+newp s20 | FIND hours for one piece | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 3 of 24 at 7.43 h, takes 6.193 h | Golbin_Mask 6.2 of 57.4 h by GOLBIN_CHIEF
+newp s20 | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed | first slots 68>79 9.4 s 75.3 h, 5 plans, 57.4 h 24 steps (of the first 20: 0 under a minute, 1 twice) | 41 s
+newp s20 | FOUND in 24 steps: [["earns too much",1],["hours for one piece",1]]
+newp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 9.4 s, anew 0 s, 43 s of CPU
+oldm s19 | FIND tiny step | g8 m_fresh-wc50 | Woodcutting 50 hop 0 | step 8 of 13 at 0.54 h, takes 0 h | Oak until {"t":"xp","skill":"Woodcutting","xp":7842,"level":25} 1.3 s, n 1.0
+oldm s19 | g8 m_fresh-wc50 | Woodcutting 50 | first 2 s 4.8 h, 3 plans, 4.8 h 13 steps (of the first 20: 3 under a minute, 5 twice) | 25 s
+oldm s19 | FOUND in 13 steps: [["tiny step",1]]
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 5, slowest first plan 2 s, anew 0 s, 27 s of CPU
+newt s19 | FIND two in one slot | g9 kko | all 99 hop 0 | step 282 of 888 at 197.22 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+newt s19 | FIND two in one slot | g9 kko | all 99 hop 0 | step 861 of 888 at 1414.74 h, takes 0.809 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s19 | FIND two in one slot | g9 kko | all 99 hop 0 | step 861 of 888 at 1414.74 h, takes 0.809 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s19 | FIND two in one slot | g9 kko | all 99 hop 0 | step 861 of 888 at 1414.74 h, takes 0.809 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s19 | FIND same twice | g9 kko | all 99 hop 0 | step 19 of 888 at 8.51 h, takes 0.887 h | differs in : Syllia until {"t":"item","item":"Stardust","qty":78} (53.2 min), then Syllia until {"t":"xp","skill":"Astrology","xp":273742.001,"level":60} (17.6 min)
+newt s19 | FIND same twice | g9 kko | all 99 hop 0 | step 166 of 888 at 66.98 h, takes 0.622 h | differs in gear: Raw_Fanfish until {"t":"time"} (37.3 min), then Raw_Fanfish until {"t":"gp","qty":300083} (12.0 min)
+newt s19 | FIND same twice | g9 kko | all 99 hop 0 | step 190 of 888 at 102.69 h, takes 1.632 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (97.9 min), then Raw_Whale until {"t":"time"} (27.4 min)
+newt s19 | FIND same twice | g9 kko | all 99 hop 0 | step 208 of 888 at 126.72 h, takes 2.26 h | differs in gear,prayers,ch: combat:Cow:Slash until {"t":"time"} (135.6 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (426.2 min)
+newt s19 | FIND to and fro | g9 kko | all 99 hop 0 | step 679 of 888 at 1000.21 h, takes 0.007 h | Earth_Rune / Fire_Rune 0.4 0.4 0.1 0.1 min
+newt s19 | FIND to and fro | g9 kko | all 99 hop 0 | step 680 of 888 at 1000.21 h, takes 0.007 h | Fire_Rune / Earth_Rune 0.4 0.1 0.1 0.1 min
+newt s19 | FIND to and fro | g9 kko | all 99 hop 0 | step 681 of 888 at 1000.22 h, takes 0.002 h | Earth_Rune / Fire_Rune 0.1 0.1 0.1 0.1 min
+newt s19 | FIND tiny step | g9 kko | all 99 hop 0 | step 169 of 888 at 67.8 h, takes 0.001 h | GOLBIN until {"t":"gp","qty":242} 2.5 s, n 1.0
+newt s19 | FIND tiny step | g9 kko | all 99 hop 0 | step 552 of 888 at 805.41 h, takes 0 h | Basic_Soup until {"t":"time"} 0.7 s, n 1.0
+newt s19 | FIND tiny step | g9 kko | all 99 hop 0 | step 567 of 888 at 825.2 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+newt s19 | FIND tiny step | g9 kko | all 99 hop 0 | step 773 of 888 at 1206.21 h, takes 0 h | SQUIRE until {"t":"gp","qty":28487} 0.6 s, n 1.0
+newt s19 | FIND collects too much | g9 kko | all 99 hop 0 | step 283 of 888 at 206.39 h, takes 0.91 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+newt s19 | FIND collects too much | g9 kko | all 99 hop 0 | step 624 of 888 at 900.56 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+newt s19 | FIND collects too much | g9 kko | all 99 hop 0 | step 626 of 888 at 900.62 h, takes 0.295 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+newt s19 | FIND earns too much | g9 kko | all 99 hop 0 | step 888 of 888 at 1467.31 h, takes 7.037 h | steps for GP 6500 min bring 75767267, 83559285 left at the end
+newt s19 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 142 of 888 at 54.44 h, takes 0.127 h | Stardust: 2 sold at step 88, 7.6 min to collect 40
+newt s19 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 163 of 888 at 61.67 h, takes 5.306 h | Golden_Stardust: 1 sold at step 77, 318.4 min to collect 400
+newt s19 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 287 of 888 at 214.68 h, takes 1.112 h | Raw_Magic_Fish: 133 sold at step 188, 66.7 min to collect 1758
+newt s19 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 336 of 888 at 363.93 h, takes 0.06 h | Iron_Arrows: 64 sold at step 168, 3.6 min to collect 2000
+newt s19 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 1 of 888 at 0 h, takes 0.054 h | shop:Black_Fishing_Rod, 1.8 min of work before it
+newt s19 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 1 of 888 at 0 h, takes 0.054 h | shop:Mithril_Fishing_Rod, 29.1 min of work before it
+newt s19 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 131 of 888 at 52.26 h, takes 0 h | shop:Steel_Axe, 14.7 min of work before it
+newt s19 | g9 kko | all 99 | first slots 48>52>65>78>97>125>142 16 s 1486.8 h, 6 plans, 1474.3 h 888 steps (of the first 20: 1 under a minute, 4 twice) | 97 s
+newt s19 | FOUND in 888 steps: [["two in one slot",6],["same twice",29],["to and fro",3],["tiny step",4],["collects too much",3],["earns too much",1],["sold, then collected",21],["tool later than it could be",3]]
+newt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 16 s, anew 0 s, 99 s of CPU
+newt s20 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 14 of 34 at 3.51 h, takes 0.094 h | Gold_Ore: 770 sold at step 11, 5.6 min to collect 133
+newt s20 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 20 of 34 at 9.95 h, takes 2.175 h | Iron_Ore: 8 sold at step 7, 130.5 min to collect 4884
+newt s20 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 28 of 34 at 18.28 h, takes 0.107 h | Gold_Ore: 12 sold at step 26, 6.4 min to collect 500
+newt s20 | g2 kko | Mining 70 + Smithing 70 | first 1.9 s 25.9 h, 4 plans, 24.3 h 34 steps (of the first 20: 1 under a minute, 0 twice) | 32 s
+newt s20 | FOUND in 34 steps: [["sold, then collected",3]]
+newt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.9 s, anew 0 s, 34 s of CPU
+
