@@ -1,0 +1,48 @@
+0 2026-12-27T19:46:35 machine 8
+old s8 | STAGES 11.4 s first 297.38 | 16.1 s better 293.79 | 30.9 s better 292.80 | 43.1 s better 277.70 | 54.3 s better 268.86 | 65.4 s better 256.13 | 76.6 s done 256.13
+old s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 115 of 254 at 37.65 h, takes 6.577 h | differs in gear,ch,leave: combat:Statue:Slash until {"t":"xp","skill":"Strength","xp":771763.4128297343,"level":70} (394.6 min), then combat:Statue:Slash until {"t":"xp","skill":"Strength","xp":861176.4176780947,"level":71} (108.9 min)
+old s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 195 of 254 at 142.53 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.3 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.3 min)
+old s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 196 of 254 at 142.54 h, takes 0.022 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.3 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":722} (0.7 min)
+old s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 198 of 254 at 142.57 h, takes 0.279 h | differs in stock,easy: Oak until {"t":"xp","skill":"Woodcutting","xp":46667.1385,"level":42} (16.8 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (25.8 min)
+old s8 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 104 of 254 at 26.75 h, takes 0.814 h | cleared:Undead_Graveyard 25, left over 25, 49 min
+old s8 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 214 of 254 at 152.92 h, takes 6.077 h | Message_In_A_Bottle 1, left over 1, 365 min
+old s8 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 222 of 254 at 165.64 h, takes 1.249 h | Raw_Cave_Fish 893, left over 571, 48 min
+old s8 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 254 of 254 at 239.08 h, takes 17.049 h | steps for GP 624 min bring 8421, 1113778 left at the end
+old s8 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 149 of 254 at 116.96 h, takes 2 h | Stardust: 31 sold at step 55, 120.0 min to collect 120
+old s8 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 222 of 254 at 165.64 h, takes 1.249 h | Raw_Cave_Fish: 896 sold at step 221, 75.0 min to collect 1615
+old s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 5 of 254 at 3.15 h, takes 3.193 h | Astrology to 64, needed 60, 380 min in all
+old s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 152 of 254 at 119.27 h, takes 0.031 h | Mining to 44, needed 30, 24 min in all
+old s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 219 of 254 at 162.54 h, takes 0.318 h | Cooking to 55, needed 40, 20 min in all
+old s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 199 of 254 at 142.85 h, takes 0.43 h | Woodcutting to 43, needed 25, 134 min in all
+old s8 | FIND made for nobody | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 214 of 254 at 152.92 h, takes 6.077 h | Message_In_A_Bottle 1.00, 364.6 min
+old s8 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>12>23>15>23>11>59 11.4 s 297.4 h, 7 plans, 256.1 h 254 steps (of the first 20: 2 under a minute, 0 twice) | 77 s
+old s8 | FOUND in 254 steps: [["same twice",6],["collects too much",3],["earns too much",1],["sold, then collected",2],["trains more than needed",5],["made for nobody",1]]
+old s8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 11.4 s, anew 0 s, 79 s of CPU
+old s8 | AGAIN g0 75 s T 256.62 h 541 genes, slots 59
+seedb s6 | BAD g5 new | all 99 | first plan only after 36 s
+seedb s6 | STAGES 36 s first 1472.88 | 108.9 s better 1473.85 | 118.7 s done 1473.81
+seedb s6 | FIND two in one slot | g5 new | all 99 hop 0 | step 314 of 884 at 217.34 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+seedb s6 | FIND two in one slot | g5 new | all 99 hop 0 | step 853 of 884 at 1413.9 h, takes 0.829 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+seedb s6 | FIND two in one slot | g5 new | all 99 hop 0 | step 853 of 884 at 1413.9 h, takes 0.829 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+seedb s6 | FIND two in one slot | g5 new | all 99 hop 0 | step 853 of 884 at 1413.9 h, takes 0.829 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+seedb s6 | FIND same twice | g5 new | all 99 hop 0 | step 97 of 884 at 44.17 h, takes 0.719 h | differs in stock: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (43.1 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (0.0 min)
+seedb s6 | FIND same twice | g5 new | all 99 hop 0 | step 204 of 884 at 78.63 h, takes 0.002 h | differs in anew,gear: Raw_Fanfish until {"t":"gp","qty":286} (0.1 min), then Raw_Fanfish until {"t":"time"} (42.4 min)
+seedb s6 | FIND same twice | g5 new | all 99 hop 0 | step 225 of 884 at 130.94 h, takes 1.418 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (85.1 min), then Raw_Whale until {"t":"time"} (86.2 min)
+seedb s6 | FIND same twice | g5 new | all 99 hop 0 | step 272 of 884 at 182.42 h, takes 0.176 h | differs in gear: Iridan until {"t":"time"} (10.5 min), then Iridan until {"t":"mastery","action":"Iridan","skill":"Astrology","xp":37224.001,"level":40} (40.5 min)
+seedb s6 | FIND tiny step | g5 new | all 99 hop 0 | step 20 of 884 at 14.26 h, takes 0.004 h | Ko until {"t":"gp","qty":101} 14.6 s, n 4.9
+seedb s6 | FIND tiny step | g5 new | all 99 hop 0 | step 151 of 884 at 52.89 h, takes 0.004 h | GOLBIN until {"t":"gp","qty":751} 13.2 s, n 4.1
+seedb s6 | FIND tiny step | g5 new | all 99 hop 0 | step 164 of 884 at 53.73 h, takes 0 h | GOLBIN until {"t":"gp","qty":92} 1.5 s, n 1.0
+seedb s6 | FIND tiny step | g5 new | all 99 hop 0 | step 204 of 884 at 78.63 h, takes 0.002 h | Raw_Fanfish until {"t":"gp","qty":286} 7.2 s, n 1.6
+seedb s6 | FIND collects too much | g5 new | all 99 hop 0 | step 315 of 884 at 226.51 h, takes 0.91 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+seedb s6 | FIND collects too much | g5 new | all 99 hop 0 | step 649 of 884 at 912.33 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+seedb s6 | FIND collects too much | g5 new | all 99 hop 0 | step 650 of 884 at 912.39 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+seedb s6 | FIND collects too much | g5 new | all 99 hop 0 | step 738 of 884 at 1062.86 h, takes 0.347 h | Dragonite_Ore 595, left over 468, 16 min
+seedb s6 | FIND earns too much | g5 new | all 99 hop 0 | step 884 of 884 at 1467.31 h, takes 6.495 h | steps for GP 7134 min bring 99387883, 84734574 left at the end
+seedb s6 | FIND sold, then collected | g5 new | all 99 hop 0 | step 128 of 884 at 50.59 h, takes 0.113 h | Normal_Logs: 199 sold at step 127, 6.8 min to collect 500
+seedb s6 | FIND sold, then collected | g5 new | all 99 hop 0 | step 156 of 884 at 53.13 h, takes 0.173 h | Normal_Logs: 2 sold at step 155, 10.4 min to collect 558
+seedb s6 | FIND sold, then collected | g5 new | all 99 hop 0 | step 159 of 884 at 53.35 h, takes 0.045 h | Tin_Ore: 2 sold at step 155, 2.7 min to collect 464
+seedb s6 | FIND sold, then collected | g5 new | all 99 hop 0 | step 160 of 884 at 53.39 h, takes 0.038 h | Copper_Ore: 2 sold at step 155, 2.3 min to collect 464
+seedb s6 | FIND made for nobody | g5 new | all 99 hop 0 | step 754 of 884 at 1145.86 h, takes 0.379 h | Raw_Magic_Fish 446.24, 22.8 min
+seedb s6 | g5 new | all 99 | first slots 0>7>22>38>56>69>80>100>111>149 36 s 1472.9 h, 3 plans, 1473.8 h 884 steps (of the first 20: 1 under a minute, 1 twice) | 120 s
+seedb s6 | FOUND in 884 steps: [["two in one slot",6],["same twice",22],["tiny step",6],["collects too much",4],["earns too much",1],["sold, then collected",29],["made for nobody",1]]
+seedb s6 | games 1 plans anew 0 bad 1 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 36 s, anew 0 s, 121 s of CPU
