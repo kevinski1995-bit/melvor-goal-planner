@@ -1,0 +1,43 @@
+0 2026-12-27T16:07:53 machine 13
+newv s12 | FIND earns too much | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+newv s12 | FIND sold, then collected | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+newv s12 | FIND sold, then collected | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+newv s12 | FIND trains more than needed | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+newv s12 | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s12 | FOUND in 68 steps: [["earns too much",1],["sold, then collected",2],["trains more than needed",1]]
+newv s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 8.1 s, anew 0 s, 63 s of CPU
+newp s11 | FIND same twice | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 24 of 46 at 0.95 h, takes 0.021 h | differs in prayers,food,spell: combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1379.8485458077994,"level":11} (1.3 min), then combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1557.420003878313,"level":11} (0
+newp s11 | FIND same twice | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 45 of 46 at 4.73 h, takes 0.197 h | differs in prayers,ch: combat:GreenDragon:Stab until {"t":"xp","skill":"Attack","xp":14721.06608357958,"level":30} (11.8 min), then combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":50} (62.2 min)
+newp s11 | FIND tiny step | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 14 of 46 at 0.68 h, takes 0.001 h | Earth_Rune until {"t":"xp","skill":"Runecrafting","xp":1358.001,"level":11} 2.8 s, n 1.4
+newp s11 | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones | first 6.2 s 6.6 h, 5 plans, 6.0 h 46 steps (of the first 20: 7 under a minute, 0 twice) | 41 s
+newp s11 | FOUND in 46 steps: [["same twice",2],["tiny step",1]]
+newp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 6.2 s, anew 0 s, 43 s of CPU
+newm s11 | FIND collects too much | g0 m_early-all40 | all 40 hop 0 | step 4 of 165 at 0.19 h, takes 0.308 h | Stardust 18, left over 15, 15 min
+newm s11 | FIND earns too much | g0 m_early-all40 | all 40 hop 0 | step 165 of 165 at 38.41 h, takes 0.005 h | steps for GP 60 min bring 22316, 49002 left at the end
+newm s11 | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 149 of 165 at 36.79 h, takes 0.081 h | Steel_Bar: 1 sold at step 27, 4.9 min to collect 258
+newm s11 | g0 m_early-all40 | all 40 | first slots 2>18>24 3.6 s 38.5 h, 4 plans, 38.4 h 165 steps (of the first 20: 1 under a minute, 0 twice) | 30 s
+newm s11 | FOUND in 165 steps: [["collects too much",1],["earns too much",1],["sold, then collected",1]]
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 32 s of CPU
+newm s11 | FIND same twice | g12 m_mid-sum60 | Summoning 60 hop 0 | step 14 of 18 at 2 h, takes 0.072 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1328} (4.3 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1482} (0.5 min)
+newm s11 | FIND trains more than needed | g12 m_mid-sum60 | Summoning 60 hop 0 | step 17 of 18 at 2.25 h, takes 2.461 h | Fishing to 77, needed 75, 148 min in all
+newm s11 | g12 m_mid-sum60 | Summoning 60 | first 3.1 s 6.8 h, 5 plans, 5.7 h 18 steps (of the first 20: 5 under a minute, 1 twice) | 26 s
+newm s11 | FOUND in 18 steps: [["same twice",1],["trains more than needed",1]]
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 3.1 s, anew 0 s, 27 s of CPU
+newt s11 | FIND same twice | g12 kko | Runecrafting 70 hop 0 | step 13 of 21 at 8.26 h, takes 0.175 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":1156} (10.5 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":19917} (120.5 min)
+newt s11 | FIND trains more than needed | g12 kko | Runecrafting 70 hop 0 | step 6 of 21 at 0.51 h, takes 2.555 h | Mining to 44, needed 35, 184 min in all
+newt s11 | g12 kko | Runecrafting 70 | first slots 48>51 2.6 s 22.7 h, 4 plans, 22.7 h 21 steps (of the first 20: 0 under a minute, 3 twice) | 25 s
+newt s11 | FOUND in 21 steps: [["same twice",1],["trains more than needed",1]]
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 2.6 s, anew 0 s, 27 s of CPU
+newm s12 | g15 m_thief-herb40 | Herblore 40 | first slots 12>21 2 s 4.5 h, 7 plans, 3.8 h 18 steps (of the first 20: 3 under a minute, 0 twice) | 25 s
+newm s12 | FOUND in 18 steps: []
+newm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 27 s of CPU
+newt s12 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 50 of 95 at 8.69 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min)
+newt s12 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 51 of 95 at 8.72 h, takes 0.1 h | differs in inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":10331} (1.9 min)
+newt s12 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 58 of 95 at 9.32 h, takes 0.005 h | differs in stock: Iron_Arrows until {"t":"item","item":"Iron_Arrows","qty":142} (0.3 min), then Iron_Arrows until {"t":"item","item":"Iron_Arrows","qty":2770} (5.8 min)
+newt s12 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 61 of 95 at 9.52 h, takes 0.049 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":22899.088924929165,"level":35} (3.0 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":52255.279678994615,"level":43} (33.9 min)
+newt s12 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 12 of 95 at 1.26 h, takes 0.47 h | Smithing to 41, needed 15, 28 min in all
+newt s12 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 48 of 95 at 8.41 h, takes 0.154 h | Woodcutting to 27, needed 25, 21 min in all
+newt s12 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 72 of 95 at 12.46 h, takes 0.315 h | Cooking to 46, needed 17, 56 min in all
+newt s12 | g23 kko | Ranged 70 | first 4.7 s 28.6 h, 7 plans, 27.8 h 95 steps (of the first 20: 2 under a minute, 1 twice) | 29 s
+newt s12 | FOUND in 95 steps: [["same twice",4],["trains more than needed",3]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 4.7 s, anew 0 s, 31 s of CPU
