@@ -1,0 +1,20 @@
+0 2026-12-27T18:42:16 machine 5
+newx s21 | FIND tiny step | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 22 of 75 at 2.03 h, takes 0.001 h | Iron_2H_Sword until {"t":"xp","skill":"Smithing","xp":9730.001,"level":27} 3.4 s, n 1.7
+newx s21 | FIND tiny step | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 46 of 75 at 6.48 h, takes 0.001 h | combat:ConfusedPirate:Block until {"t":"xp","skill":"Prayer","xp":4470,"level":20} 3.6 s, n 0.2
+newx s21 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 49 of 75 at 6.48 h, takes 2.019 h | Strawberry_Seed 1055, left over 1055, 578 min
+newx s21 | FIND earns too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 75 of 75 at 40.21 h, takes 0.452 h | steps for GP 126 min bring 1489, 1664113 left at the end
+newx s21 | FIND trains more than needed | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 42 of 75 at 5.25 h, takes 0.458 h | Herblore to 24, needed 5, 30 min in all
+newx s21 | FIND gloves in stock | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 60 of 75 at 18.75 h, takes 0 h | 2000 charges of Thieving_Gloves after 97 min of combat:MasterFarmer:Slash for money, the next step uses 3244
+newx s21 | FIND gloves in stock | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 62 of 75 at 19.12 h, takes 0 h | 1500 charges of Thieving_Gloves after 22 min of combat:MasterFarmer:Block for money, the next step uses 3244
+newx s21 | FIND made for nobody | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 52 of 75 at 9.19 h, takes 7.622 h | Strawberry_Seed 1057.18, 457.3 min
+newx s21 | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 | first slots 68>69 8 s 43.3 h, 4 plans, 40.7 h 75 steps (of the first 20: 6 under a minute, 0 twice) | 42 s
+newx s21 | FOUND in 75 steps: [["tiny step",2],["collects too much",1],["earns too much",1],["trains more than needed",1],["gloves in stock",2],["made for nobody",1]]
+newx s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 8 s, anew 0 s, 45 s of CPU
+newp s21 | FIND same twice | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 23 of 49 at 1.01 h, takes 0.021 h | differs in prayers,food,spell: combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1379.8485455320865,"level":11} (1.3 min), then combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1557.4200036026002,"level":11} (
+newp s21 | FIND tiny step | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 47 of 49 at 3.02 h, takes 0.001 h | combat:MasterFarmer:Stab until {"t":"gp","qty":2606} 5.2 s, n 0.2
+newp s21 | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones | first 5.2 s 7.1 h, 6 plans, 5.7 h 49 steps (of the first 20: 10 under a minute, 0 twice) | 42 s
+newp s21 | FOUND in 49 steps: [["same twice",1],["tiny step",1]]
+newp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 10, played after a repair 0, twice 0, slowest first plan 5.2 s, anew 0 s, 44 s of CPU
+newt s21 | g18 kko | Astrology 70 | first slots 48>49 1.6 s 13.4 h, 3 plans, 13.4 h 8 steps | 25 s
+newt s21 | FOUND in 8 steps: []
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.6 s, anew 0 s, 27 s of CPU

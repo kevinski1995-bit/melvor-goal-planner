@@ -1,0 +1,18 @@
+0 2026-12-27T18:42:34 machine 5
+newb s41 | FIND same twice | g2 kko | all 60 hop 0 | step 154 of 308 at 53.94 h, takes 0.428 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":342} (25.7 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1172} (69.2 min)
+newb s41 | FIND same twice | g2 kko | all 60 hop 0 | step 156 of 308 at 55.52 h, takes 0.035 h | differs in stock sells Bobbys_Pocket 36: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":638} (2.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":3419} (9.3 min)
+newb s41 | FIND same twice | g2 kko | all 60 hop 0 | step 161 of 308 at 56.02 h, takes 0.005 h | differs in stock sells Bobbys_Pocket 36: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":265} (0.3 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1803} (5.1 min)
+newb s41 | FIND same twice | g2 kko | all 60 hop 0 | step 217 of 308 at 74.28 h, takes 0.823 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (49.4 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (273.4 min)
+newb s41 | FIND collects too much | g2 kko | all 60 hop 0 | step 106 of 308 at 34.31 h, takes 1.736 h | Barbarian_Gloves 1, left over 1, 104 min
+newb s41 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 158 of 308 at 55.71 h, takes 0.183 h | Tin_Ore: 31 sold at step 30, 11.0 min to collect 3546
+newb s41 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 180 of 308 at 61.94 h, takes 0.518 h | Steel_Bar: 8 sold at step 30, 31.1 min to collect 2179
+newb s41 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 184 of 308 at 63.16 h, takes 0.917 h | Willow_Logs: 7 sold at step 30, 55.0 min to collect 5225
+newb s41 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 239 of 308 at 89.67 h, takes 0.281 h | Iron_Bar: 6 sold at step 187, 16.9 min to collect 2037
+newb s41 | FIND made for nobody | g2 kko | all 60 hop 0 | step 106 of 308 at 34.31 h, takes 1.736 h | Barbarian_Gloves 1.00, 104.2 min
+newb s41 | g2 kko | all 60 | first slots 48>58 4.9 s 128.1 h, 9 plans, 124.7 h 308 steps (of the first 20: 1 under a minute, 0 twice) | 108 s
+newb s41 | FOUND in 308 steps: [["same twice",5],["collects too much",1],["sold, then collected",5],["made for nobody",1]]
+newb s41 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.9 s, anew 0 s, 110 s of CPU
+newm s21 | g14 m_thief-gp5m | 5000000 GP | first 2.3 s 19.1 h, 4 plans, 18.4 h 5 steps (of the first 20: 0 under a minute, 1 twice) | 25 s
+newm s21 | FOUND in 5 steps: []
+newm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2.3 s, anew 0 s, 27 s of CPU
+
