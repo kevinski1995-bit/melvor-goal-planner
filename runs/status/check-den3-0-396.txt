@@ -1,0 +1,10 @@
+0 2026-12-27T11:53:21 machine 0
+newtyp | FIND bank over full | g16 kko | Prayer 60 hop 0 | step 27 of 66 at 3.21 h, takes 0.025 h | 72.9 of 68
+newtyp | FIND bank over full | g16 kko | Prayer 60 hop 0 | step 28 of 66 at 3.24 h, takes 0.02 h | 73.9 of 68
+newtyp | FIND bank over full | g16 kko | Prayer 60 hop 0 | step 29 of 66 at 3.26 h, takes 0.295 h | 74.9 of 68
+newtyp | FIND bank over full | g16 kko | Prayer 60 hop 0 | step 30 of 66 at 3.55 h, takes 0.003 h | 75.6 of 68
+newtyp | FIND same twice | g16 kko | Prayer 60 hop 0 | step 15 of 66 at 1.21 h, takes 0.125 h | differs in prayers,food,ch: combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":6312.891079329056,"level":23} (7.5 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":12311.838812785682,"level":29} (33.4 min)
+newtyp | FIND earns too much | g16 kko | Prayer 60 hop 0 | step 66 of 66 at 19.57 h, takes 4.441 h | steps for GP 43 min bring 121, 35277 left at the end
+newtyp | g16 kko | Prayer 60 | first 3.6 s 26.0 h, 6 plans, 24.0 h 66 steps (of the first 20: 1 under a minute, 2 twice) | 27 s
+newtyp | FOUND in 66 steps: [["bank over full",40],["same twice",1],["earns too much",1]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 3.6 s, anew 0 s, 28 s of CPU
