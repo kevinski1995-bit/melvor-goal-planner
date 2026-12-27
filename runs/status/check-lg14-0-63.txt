@@ -1,0 +1,14 @@
+0 2026-12-27T19:27:42 machine 9
+newb s57 | STAGES 6.5 s first 239.06 | 8.4 s better 238.72 | 26.8 s better 240.62 | 33.7 s better 240.12 | 38.3 s better 240.51 | 50.3 s better 239.50 | 104.9 s done 239.50
+newb s57 | FIND same twice | g3 kko | all 70 hop 0 | step 214 of 417 at 83.53 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+newb s57 | FIND same twice | g3 kko | all 70 hop 0 | step 272 of 417 at 127.8 h, takes 0.428 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s57 | FIND same twice | g3 kko | all 70 hop 0 | step 282 of 417 at 128.92 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s57 | FIND same twice | g3 kko | all 70 hop 0 | step 288 of 417 at 130.46 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+newb s57 | FIND collects too much | g3 kko | all 70 hop 0 | step 282 of 417 at 128.92 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s57 | FIND earns too much | g3 kko | all 70 hop 0 | step 417 of 417 at 239.18 h, takes 0.32 h | steps for GP 2022 min bring 6695234, 2395324 left at the end
+newb s57 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 131 of 417 at 45.61 h, takes 0.12 h | Stardust: 64 sold at step 76, 7.2 min to collect 10
+newb s57 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 234 of 417 at 105.3 h, takes 0.258 h | Ruby: 1 sold at step 195, 15.5 min to collect 71
+newb s57 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 331 of 417 at 164.45 h, takes 0.393 h | Coal_Ore: 1 sold at step 182, 23.6 min to collect 12856
+newb s57 | g3 kko | all 70 | first slots 48>51>63 6.5 s 239.1 h, 7 plans, 239.5 h 417 steps (of the first 20: 1 under a minute, 0 twice) | 105 s
+newb s57 | FOUND in 417 steps: [["same twice",6],["collects too much",1],["earns too much",1],["sold, then collected",3]]
+newb s57 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.5 s, anew 0 s, 107 s of CPU

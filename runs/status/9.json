@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T19:24",
- "stage": "plans",
+ "time": "2026-12-27T19:29",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.9,
- "free": 6.9,
+ "jobs": 3,
+ "load": 5.5,
+ "free": 9.5,
  "plans": [
-  "19:15:54 craft80    19.628 -> 19.628 h 102 blocks 431",
   "19:16:24 own_astro_Vale_s0_8 38.076 -> 38.067 h 6 blocks 12930",
-  "19:16:56 craft90    38.989 -> 38.916 h 101 blocks 222"
+  "19:16:56 craft90    38.989 -> 38.916 h 101 blocks 222",
+  "19:24:32 all99m     5936.916 -> 5935.277 h 3070 blocks 36 | trim 0.82/76 unload 0.35/53 stretch 0.27/78 rungs 0.17/75 sooner 0.02/75 relay 0.00/0 omit 0.00/75 guards 0.00/79 shift 0.00/80 later 0.00/75 invest 0.00/76 hoi"
  ]
 }
