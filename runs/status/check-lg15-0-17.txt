@@ -1,0 +1,30 @@
+0 2026-12-27T19:48:58 machine 42
+old s6 | STAGES 5 s first 379.80 | 8.2 s better 366.04 | 37.8 s better 360.83 | 56.2 s better 360.64 | 64.8 s better 358.57 | 75.6 s done 358.57
+old s6 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 58 of 121 at 70.52 h, takes 0.167 h | Maple_Logs: 503 sold at step 47, 10.0 min to collect 500
+old s6 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 74 of 121 at 98.43 h, takes 0.077 h | Raw_Fanfish: 2607 sold at step 22, 4.6 min to collect 2668
+old s6 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 80 of 121 at 138.02 h, takes 0.041 h | Raw_Whale: 267 sold at step 30, 2.4 min to collect 6535
+old s6 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 108 of 121 at 185.83 h, takes 8.018 h | Teak_Logs: 560 sold at step 47, 481.1 min to collect 10599
+old s6 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 103 of 121 at 164.59 h, takes 0.283 h | Herblore to 28, needed 20, 20 min in all
+old s6 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51>58 5 s 379.8 h, 6 plans, 358.6 h 121 steps (of the first 20: 0 under a minute, 2 twice) | 76 s
+old s6 | FOUND in 121 steps: [["sold, then collected",4],["trains more than needed",1]]
+old s6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5 s, anew 0 s, 78 s of CPU
+old s6 | AGAIN g1 75 s T 358.57 h 131 genes, slots 58
+seedb s5 | STAGES 7 s first 246.75 | 10.1 s better 244.02 | 19 s better 244.10 | 38.8 s better 247.25 | 50.9 s better 247.14 | 70.1 s better 245.75 | 100.1 s better 245.47 | 104.5 s done 245.40
+seedb s5 | FIND bank over full | g3 kko | all 70 hop 0 | step 292 of 426 at 137.05 h, takes 0.302 h | 97 of 96
+seedb s5 | FIND bank over full | g3 kko | all 70 hop 0 | step 296 of 426 at 138.31 h, takes 1.599 h | 97 of 96
+seedb s5 | FIND same twice | g3 kko | all 70 hop 0 | step 212 of 426 at 92.07 h, takes 0.058 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.5 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (385.3 min)
+seedb s5 | FIND same twice | g3 kko | all 70 hop 0 | step 279 of 426 at 134.95 h, takes 0.455 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1670} (27.3 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+seedb s5 | FIND same twice | g3 kko | all 70 hop 0 | step 289 of 426 at 136.11 h, takes 0.484 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.0 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+seedb s5 | FIND same twice | g3 kko | all 70 hop 0 | step 295 of 426 at 137.76 h, takes 0.545 h | differs in gear,food,ch,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.7 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (96.0 min)
+seedb s5 | FIND tiny step | g3 kko | all 70 hop 0 | step 152 of 426 at 54.4 h, takes 0.001 h | Iron_Throwing_Knife until {"t":"xp","skill":"Smithing","xp":8158.085896037063,"level":25} 5.0 s, n 2.5
+seedb s5 | FIND tiny step | g3 kko | all 70 hop 0 | step 167 of 426 at 57.83 h, takes 0.004 h | Basic_Soup until {"t":"time"} 14.8 s, n 2.2
+seedb s5 | FIND tiny step | g3 kko | all 70 hop 0 | step 421 of 426 at 242.43 h, takes 0.002 h | Air_Expert_Wizard_Boots until {"t":"xp","skill":"Runecrafting","xp":737627,"level":70} 7.0 s, n 3.5
+seedb s5 | FIND collects too much | g3 kko | all 70 hop 0 | step 289 of 426 at 136.11 h, takes 0.484 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+seedb s5 | FIND earns too much | g3 kko | all 70 hop 0 | step 426 of 426 at 245.07 h, takes 0.332 h | steps for GP 2412 min bring 9113410, 2727967 left at the end
+seedb s5 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 271 of 426 at 130.48 h, takes 0.437 h | Raw_Shark: 235 sold at step 72, 26.2 min to collect 260
+seedb s5 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 292 of 426 at 137.05 h, takes 0.302 h | Basic_Soup: 6 sold at step 170, 18.1 min to collect 697
+seedb s5 | FIND gloves in stock | g3 kko | all 70 hop 0 | step 75 of 426 at 28.7 h, takes 0 h | 1500 charges of Thieving_Gloves after 32 min of MAN for money, the next step uses 1033
+seedb s5 | FIND made for nobody | g3 kko | all 70 hop 0 | step 63 of 426 at 21.69 h, takes 2.292 h | Barbarian_Gloves 1.00, 137.5 min
+seedb s5 | g3 kko | all 70 | first slots 48>59>76 7 s 246.8 h, 8 plans, 245.4 h 426 steps (of the first 20: 0 under a minute, 3 twice) | 105 s
+seedb s5 | FOUND in 426 steps: [["bank over full",2],["same twice",6],["tiny step",3],["collects too much",1],["earns too much",1],["sold, then collected",2],["gloves in stock",1],["made for nobody",1]]
+seedb s5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 7 s, anew 0 s, 106 s of CPU

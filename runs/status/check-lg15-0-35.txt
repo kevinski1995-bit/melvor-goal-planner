@@ -1,0 +1,12 @@
+0 2026-12-27T19:47:11 machine 42
+old s9 | STAGES 5 s first 375.37 | 27.7 s better 361.62 | 38 s better 340.08 | 42.8 s better 331.63 | 48.6 s better 331.37 | 58.5 s better 330.49 | 63.3 s better 330.12 | 67.6 s better 329.92 | 71.9 s better 328.70 | 75.2 s better 328.52 | 75.3 s done 328.52
+old s9 | FIND names what is not there | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 85 of 128 at 208.3 h, takes 0.017 h | potion Controlled_Heat_Potion_II (0.06, later 0.00) for Oak_Logs until {"t":"xp","skill":"Firemaking","xp":13034431,"level":99}
+old s9 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 109 of 128 at 257.08 h, takes 0.882 h | Raw_Shark: 163 sold at step 30, 52.9 min to collect 1692
+old s9 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 121 of 128 at 270.65 h, takes 0.057 h | Raw_Cave_Fish: 1017 sold at step 102, 3.4 min to collect 5269
+old s9 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 74 of 128 at 141.46 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+old s9 | FIND gloves in stock | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 127 of 128 at 311.65 h, takes 0 h | 5500 charges of Cooking_Gloves after 22 min of Manta_Ray for money, the next step uses 5758
+old s9 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51>57 5 s 375.4 h, 11 plans, 328.5 h 128 steps (of the first 20: 1 under a minute, 3 twice) | 76 s
+old s9 | FOUND in 128 steps: [["names what is not there",1],["sold, then collected",2],["trains more than needed",1],["gloves in stock",1]]
+old s9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5 s, anew 0 s, 77 s of CPU
+old s9 | AGAIN g1 75 s T 328.53 h 178 genes, slots 57
+

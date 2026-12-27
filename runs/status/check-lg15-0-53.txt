@@ -1,0 +1,15 @@
+0 2026-12-27T19:47:13 machine 42
+old s12 | STAGES 5.1 s first 375.82 | 26 s better 362.73 | 38.8 s better 334.68 | 44 s better 333.23 | 52.9 s better 326.69 | 58.5 s better 325.31 | 67.6 s better 325.09 | 75.7 s done 325.09
+old s12 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 39 of 127 at 44.33 h, takes 10.997 h | differs in : Mahogany&Yew until {"t":"gp","qty":1680154} (659.8 min), then Mahogany&Yew until {"t":"time"} (82.3 min)
+old s12 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 95 of 127 at 210.83 h, takes 0.491 h | differs in : Raw_Whale until {"t":"gp","qty":2583017} (29.5 min), then Raw_Whale until {"t":"time"} (89.4 min)
+old s12 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 62 of 127 at 110.97 h, takes 0.001 h | Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":222} 3.7 s, n 1.9
+old s12 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 111 of 127 at 234.77 h, takes 0.002 h | Crab until {"t":"xp","skill":"Cooking","xp":737163.1142628738,"level":69} 6.4 s, n 1.0
+old s12 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 107 of 127 at 226.89 h, takes 1.713 h | Raw_Shark: 618 sold at step 34, 102.8 min to collect 3250
+old s12 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 121 of 127 at 251.78 h, takes 0.738 h | Raw_Manta_Ray: 28 sold at step 115, 44.3 min to collect 10421
+old s12 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 6 of 127 at 5.25 h, takes 2.312 h | Astrology to 55, needed 50, 150 min in all
+old s12 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 67 of 127 at 111.33 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+old s12 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 5.1 s 375.8 h, 8 plans, 325.1 h 127 steps (of the first 20: 0 under a minute, 4 twice) | 76 s
+old s12 | FOUND in 127 steps: [["same twice",2],["tiny step",2],["sold, then collected",2],["trains more than needed",2]]
+old s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.1 s, anew 0 s, 78 s of CPU
+old s12 | AGAIN g1 75 s T 325.10 h 151 genes, slots 51
+
