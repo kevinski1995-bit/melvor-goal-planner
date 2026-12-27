@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T14:24",
- "stage": "plans",
+ "time": "2026-12-27T14:29",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 5.5,
- "free": 9.1,
+ "jobs": 4,
+ "load": 8.3,
+ "free": 12.3,
  "plans": [
-  "14:22:44 herb70     16.887 -> 16.887 h 42 blocks 250",
   "14:23:16 herb80     24.458 -> 24.458 h 49 blocks 321",
-  "14:24:04 herb90     43.014 -> 42.913 h 56 blocks 1208 near 43.0"
+  "14:24:04 herb90     43.014 -> 42.913 h 56 blocks 1208 near 43.0",
+  "14:24:17 mast_Redwood_Longbow_U50 149.140 -> 148.271 h 87 blocks 465  149.1 | tidy 0.80/14 later 0.03/2 sooner 0.02/15 strive 0.01/23 hoist 0.00/9 unload 0.00/0 kitchen 0.00/0 relay 0.00/6 trim 0.00/0 guards 0.00/0 omit "
  ]
 }

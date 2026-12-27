@@ -1,0 +1,7 @@
+0 2026-12-27T14:28:00 machine 30
+newp s2 | FIND same twice | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 41 of 52 at 5.95 h, takes 0.286 h | differs in food,ch,meal: combat:Valkyrie:Stab until {"t":"xp","skill":"Attack","xp":46829.36239241193,"level":42} (17.2 min), then combat:Valkyrie:Stab until {"t":"xp","skill":"Attack","xp":59188.68558574014,"level":44} (34.9 min)
+newp s2 | FIND same twice | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 48 of 52 at 11.54 h, takes 1.203 h | differs in food,ch: combat:GreenGooMonster:Slash until {"t":"item","item":"Mithril_Bar","qty":171} (72.2 min), then combat:GreenGooMonster:Slash until {"t":"item","item":"Mithril_Bar","qty":200} (28.5 min)
+newp s2 | FIND trains more than needed | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 25 of 52 at 2.54 h, takes 0.105 h | Cooking to 51, needed 17, 31 min in all
+newp s2 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first 7.8 s 23.7 h, 9 plans, 14.9 h 52 steps (of the first 20: 2 under a minute, 0 twice) | 61 s
+newp s2 | FOUND in 52 steps: [["same twice",2],["trains more than needed",1]]
+newp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 7.8 s, anew 0 s, 63 s of CPU
