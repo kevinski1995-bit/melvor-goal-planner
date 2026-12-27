@@ -1,0 +1,7 @@
+0 2026-12-27T14:27:33 machine 5
+newp s3 | FIND same twice | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 48 of 49 at 6.69 h, takes 0.584 h | differs in food,meal: combat:MasterFarmer:Stab until {"t":"item","item":"Snape_Grass_Seed","qty":59} (35.0 min), then combat:MasterFarmer:Stab until {"t":"item","item":"Snape_Grass_Seed","qty":60} (3.8 min)
+newp s3 | FIND tiny step | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 24 of 49 at 2.65 h, takes 0.004 h | Iron_Shield until {"t":"xp","skill":"Smithing","xp":6291.001,"level":23} 12.9 s, n 6.4
+newp s3 | FIND trains more than needed | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 18 of 49 at 1.74 h, takes 0.349 h | Cooking to 34, needed 17, 22 min in all
+newp s3 | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed | first 7.2 s 9.1 h, 10 plans, 7.3 h 49 steps (of the first 20: 1 under a minute, 0 twice) | 61 s
+newp s3 | FOUND in 49 steps: [["same twice",1],["tiny step",1],["trains more than needed",1]]
+newp s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.2 s, anew 0 s, 64 s of CPU

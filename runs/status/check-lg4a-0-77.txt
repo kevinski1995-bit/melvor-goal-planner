@@ -1,0 +1,7 @@
+0 2026-12-27T14:27:28 machine 5
+newp s2 | FIND tiny step | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 17 of 61 at 1.61 h, takes 0.001 h | Iron_Battleaxe until {"t":"xp","skill":"Smithing","xp":9730.001,"level":27} 3.0 s, n 1.5
+newp s2 | FIND earns too much | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 61 of 61 at 40.88 h, takes 1.253 h | steps for GP 40 min bring 158032, 558016 left at the end
+newp s2 | FIND trains more than needed | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 59 of 61 at 39.14 h, takes 1.732 h | Thieving to 65, needed 31, 471 min in all
+newp s2 | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds | first slots 68>69 16.8 s 51.6 h, 7 plans, 42.1 h 61 steps (of the first 20: 6 under a minute, 0 twice) | 63 s
+newp s2 | FOUND in 61 steps: [["tiny step",1],["earns too much",1],["trains more than needed",1]]
+newp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 16.8 s, anew 0 s, 65 s of CPU

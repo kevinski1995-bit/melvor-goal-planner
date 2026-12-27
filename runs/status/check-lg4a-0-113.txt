@@ -1,0 +1,8 @@
+0 2026-12-27T14:27:38 machine 5
+newp s3 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 11 of 64 at 1.12 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 10.2 s, n 5.1
+newp s3 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 21 of 64 at 2.08 h, takes 0 h | Iron_Shield until {"t":"xp","skill":"Smithing","xp":6291.001,"level":23} 1.6 s, n 1.0
+newp s3 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 55 of 64 at 9.1 h, takes 2.019 h | Strawberry_Seed 202, left over 202, 121 min
+newp s3 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 55 of 64 at 9.1 h, takes 2.019 h | Strawberry_Seed: 132 sold at step 54, 121.1 min to collect 208
+newp s3 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed | first slots 48>51 9.2 s 33.4 h, 7 plans, 28.0 h 64 steps (of the first 20: 4 under a minute, 0 twice) | 63 s
+newp s3 | FOUND in 64 steps: [["tiny step",2],["collects too much",1],["sold, then collected",1]]
+newp s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 9.2 s, anew 0 s, 65 s of CPU

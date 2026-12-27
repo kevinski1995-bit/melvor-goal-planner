@@ -1,0 +1,5 @@
+0 2026-12-27T14:25:39 machine 5
+newp s1 | FIND same twice | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed hop 0 | step 42 of 43 at 4.86 h, takes 0.625 h | differs in gear,food,ch,meal: combat:MasterFarmer:Stab until {"t":"item","item":"Tomato_Seed","qty":100} (37.5 min), then combat:MasterFarmer:Stab until {"t":"item","item":"Strawberry_Seed","qty":100} (63.9 min)
+newp s1 | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed | first slots 0>7>14 6.7 s 7.1 h, 9 plans, 6.5 h 43 steps (of the first 20: 7 under a minute, 0 twice) | 63 s
+newp s1 | FOUND in 43 steps: [["same twice",1]]
+newp s1 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 6.7 s, anew 0 s, 65 s of CPU
