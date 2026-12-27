@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T12:48",
- "stage": "check",
+ "time": "2026-12-27T12:53",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.6,
- "free": 13.7,
+ "load": 5.7,
+ "free": 8.2,
  "plans": [
-  "12:37:01 all99m     5936.825 -> 5934.830 h 3048 blocks 0 | tidy 0.55/78 trim 0.54/73 rungs 0.47/75 forgo 0.34/79 sooner 0.06/89 looks 0.03/76 spread 0.00/81 rotate 0.00/91 guards 0.00/97 later 0.00/78",
-  "12:37:24 fletch60   9.397 -> 9.397 h 42 blocks 2537 near 9.9",
-  "12:37:33 fletch70   20.615 -> 20.067 h 47 blocks 1013"
+  "12:52:41 fletch90   90.318 -> 90.235 h 72 blocks 751 | tidy 0.05/13 sooner 0.01/23 invest 0.01/23 forgo 0.00/3 omit 0.00/21 hoist 0.00/1 coins 0.00/0 kitchen 0.00/0 looks 0.00/0 unload 0.00/0 relay 0.00/6 strive 0.00/15 ",
+  "12:53:08 item_Necromancer_Robes 230.609 -> 229.005 h 189 blocks 242  230.6 | stretch 1.16/19 strive 0.24/16 sooner 0.08/15 tidy 0.05/14 unload 0.04/12 kitchen 0.02/1 hoist 0.01/5 looks 0.00/5 omit 0.00/21 coins 0.00/0 gu",
+  "12:53:13 craft40    2.031 -> 2.031 h 14 blocks 1393"
  ]
 }
