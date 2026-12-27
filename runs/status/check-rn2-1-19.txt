@@ -1,0 +1,74 @@
+0 2026-12-27T21:00:08 machine 1
+newb s71 | STAGES 8.1 s first 245.32 | 16.3 s better 244.96 | 46.1 s better 249.63 | 57.6 s better 249.59 | 76.8 s better 249.19 | 88.2 s better 249.06 | 103.7 s better 247.86 | 107.6 s done 247.84
+newb s71 | FIND bank over full | g3 kko | all 70 hop 0 | step 145 of 408 at 51.71 h, takes 2.115 h | 69 of 68
+newb s71 | FIND bank over full | g3 kko | all 70 hop 0 | step 146 of 408 at 53.82 h, takes 1.413 h | 69 of 68
+newb s71 | FIND bank over full | g3 kko | all 70 hop 0 | step 283 of 408 at 139.03 h, takes 0.485 h | 98 of 97
+newb s71 | FIND bank over full | g3 kko | all 70 hop 0 | step 284 of 408 at 139.51 h, takes 0.227 h | 98 of 97
+newb s71 | FIND same twice | g3 kko | all 70 hop 0 | step 216 of 408 at 94.3 h, takes 0.062 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":272} (3.7 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (327.7 min)
+newb s71 | FIND same twice | g3 kko | all 70 hop 0 | step 273 of 408 at 137.89 h, takes 0.438 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1611} (26.3 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s71 | FIND same twice | g3 kko | all 70 hop 0 | step 283 of 408 at 139.03 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s71 | FIND same twice | g3 kko | all 70 hop 0 | step 288 of 408 at 140.72 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+newb s71 | FIND tiny step | g3 kko | all 70 hop 0 | step 68 of 408 at 27.2 h, takes 0.001 h | BANDIT_THUG until {"t":"xp","skill":"Thieving","xp":5018.001,"level":21} 2.1 s, n 1.0
+newb s71 | FIND collects too much | g3 kko | all 70 hop 0 | step 283 of 408 at 139.03 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s71 | FIND earns too much | g3 kko | all 70 hop 0 | step 408 of 408 at 247.52 h, takes 0.327 h | steps for GP 2667 min bring 9999569, 2794891 left at the end
+newb s71 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 235 of 408 at 115.47 h, takes 0.265 h | Ruby: 2 sold at step 170, 15.9 min to collect 71
+newb s71 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 266 of 408 at 132.48 h, takes 0.775 h | Raw_Fanfish: 18 sold at step 16, 46.5 min to collect 591
+newb s71 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 327 of 408 at 174.52 h, takes 0.395 h | Coal_Ore: 2 sold at step 170, 23.7 min to collect 12856
+newb s71 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 357 of 408 at 193.5 h, takes 0.239 h | Adamantite_Bar: 1 sold at step 69, 14.3 min to collect 881
+newb s71 | g3 kko | all 70 | first slots 48>59>77 8.1 s 245.3 h, 8 plans, 247.8 h 408 steps (of the first 20: 0 under a minute, 1 twice) | 108 s
+newb s71 | FOUND in 408 steps: [["bank over full",8],["same twice",6],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",5]]
+newb s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 8.1 s, anew 0 s, 110 s of CPU
+news s71 | STAGES 3.7 s first 97.47 | 16.6 s better 93.29 | 23.6 s better 86.14 | 28.1 s better 78.59 | 60.3 s done 78.59
+news s71 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 56 of 64 at 53.2 h, takes 0.118 h | differs in inp,each: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":5444} (7.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":8616} (10.6 min)
+news s71 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 64 of 64 at 76.42 h, takes 2.171 h | steps for GP 611 min bring 2046058, 4552395 left at the end
+news s71 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>72>79 3.7 s 97.5 h, 5 plans, 78.6 h 64 steps (of the first 20: 0 under a minute, 4 twice) | 61 s
+news s71 | FOUND in 64 steps: [["same twice",1],["earns too much",1]]
+news s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 3.7 s, anew 0 s, 63 s of CPU
+news s74 | STAGES 2.6 s first 61.42 | 5.2 s better 58.97 | 6.5 s better 57.02 | 25.6 s better 54.46 | 28.7 s better 51.84 | 40.2 s better 50.50 | 45.9 s better 49.02 | 50 s better 48.98 | 61.7 s done 48.98
+news s74 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first 2.6 s 61.4 h, 9 plans, 49.0 h 54 steps (of the first 20: 4 under a minute, 0 twice) | 62 s
+news s74 | FOUND in 54 steps: []
+news s74 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 64 s of CPU
+newx s72 | STAGES 7.4 s first 10.07 | 17.3 s better 9.64 | 17.5 s better 9.59 | 23.5 s better 9.45 | 32.1 s better 9.44 | 40.4 s better 9.36 | 42.8 s done 9.39
+newx s72 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 36 of 68 at 3.42 h, takes 0.004 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2908.09772,"level":16} 14.2 s, n 7.1
+newx s72 | FIND sold, then collected | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 21 of 68 at 1.17 h, takes 0.187 h | Raw_Chicken: 17 sold at step 12, 11.2 min to collect 84
+newx s72 | FIND sold, then collected | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 53 of 68 at 4.53 h, takes 0.15 h | Bones: 13 sold at step 12, 9.0 min to collect 189
+newx s72 | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed | first slots 0>6>13>16 7.4 s 10.1 h, 7 plans, 9.4 h 68 steps (of the first 20: 7 under a minute, 0 twice) | 43 s
+newx s72 | FOUND in 68 steps: [["tiny step",1],["sold, then collected",2]]
+newx s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 7.4 s, anew 0 s, 45 s of CPU
+newp s72 | STAGES 3.3 s first 1.44 | 13.3 s better 1.43 | 17.4 s better 1.42 | 41.2 s done 1.42
+newp s72 | g11 new | 100 Potato_Seed + 60 Garum_Seed | first slots 0>3 3.3 s 1.4 h, 4 plans, 1.4 h 17 steps (of the first 20: 5 under a minute, 0 twice) | 41 s
+newp s72 | FOUND in 17 steps: []
+newp s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.3 s, anew 0 s, 43 s of CPU
+newt s71 | BAD g15 kko pools | all 99 | first plan only after 33.1 s
+newt s71 | STAGES 33.1 s first 5681.20 | 57.8 s better 5660.26 | 76.3 s better 5663.93 | 135.7 s better 5662.02 | 154.8 s done 5661.81
+newt s71 | FIND bank over full | g15 kko pools | all 99 hop 0 | step 742 of 2251 at 1548.75 h, takes 0.001 h | 265 of 264
+newt s71 | FIND bank over full | g15 kko pools | all 99 hop 0 | step 743 of 2251 at 1548.75 h, takes 0.356 h | 265 of 264
+newt s71 | FIND bank over full | g15 kko pools | all 99 hop 0 | step 744 of 2251 at 1549.11 h, takes 0.023 h | 265 of 264
+newt s71 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 1133 of 2251 at 2521.89 h, takes 21.777 h | Gloves: Gloves_of_Silence and Thieving_Gloves for KNIGHT until {"t":"gp","qty":699857966}
+newt s71 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 2013 of 2251 at 5316.94 h, takes 0.706 h | Helmet: Priest_Hat and Ragnar_God_Helmet for dungeon:Fire_God_Dungeon:Block until {"t":"item","item":"Fire_Shard","qty":601}
+newt s71 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 2013 of 2251 at 5316.94 h, takes 0.706 h | Amulet: Elite_Amulet_of_Strength and Amulet_of_Fury for dungeon:Fire_God_Dungeon:Block until {"t":"item","item":"Fire_Shard","qty":601}
+newt s71 | FIND two in one slot | g15 kko pools | all 99 hop 0 | step 2013 of 2251 at 5316.94 h, takes 0.706 h | Platebody: Dragon_Platebody_T_G and Red_Dhide_Body_U for dungeon:Fire_God_Dungeon:Block until {"t":"item","item":"Fire_Shard","qty":601}
+newt s71 | FIND same twice | g15 kko pools | all 99 hop 0 | step 162 of 2251 at 221.09 h, takes 3.043 h | differs in gear: Leaping_Broad_Fish until {"t":"item","item":"Ancient_Ring_Of_Mastery","qty":1} (182.6 min), then Leaping_Broad_Fish until {"t":"mastery","action":"Leaping_Broad_Fish","skill":"Fishing","xp":13034431,"level":99} (1517.1 min)
+newt s71 | FIND same twice | g15 kko pools | all 99 hop 0 | step 166 of 2251 at 251.97 h, takes 2.304 h | differs in gear,food,prayers: GOLBIN_CHIEF until {"t":"time"} (138.2 min), then GOLBIN_CHIEF until {"t":"item","item":"Golbin_Mask","qty":1} (39.6 min)
+newt s71 | FIND same twice | g15 kko pools | all 99 hop 0 | step 253 of 2251 at 473.2 h, takes 6.052 h | differs in stock: Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":19712} (363.1 min), then Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":24511} (105.6 min)
+newt s71 | FIND same twice | g15 kko pools | all 99 hop 0 | step 266 of 2251 at 549.5 h, takes 0.588 h | differs in gear: Controlled_Heat_Potion until {"t":"mastery","action":"Controlled_Heat_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Controlled_Heat_Potion until {"t":"item","item":"Controlled_Heat_Potion_III","qty":22} (0.7 min)
+newt s71 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 61 of 2251 at 48.25 h, takes 0.002 h | Raw_Magic_Fish until {"t":"gp","qty":2118} 8.6 s, n 1.0
+newt s71 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 102 of 2251 at 85.93 h, takes 0 h | Mole until {"t":"mastery","action":"Mole","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+newt s71 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 122 of 2251 at 108.94 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+newt s71 | FIND tiny step | g15 kko pools | all 99 hop 0 | step 275 of 2251 at 551.41 h, takes 0 h | Wolf until {"t":"mastery","action":"Wolf","skill":"Summoning","xp":1.001,"level":1} 0.8 s, n 1.0
+newt s71 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 66 of 2251 at 48.51 h, takes 0.001 h | Silver_Bar 8032, left over 3865, 28 min
+newt s71 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 105 of 2251 at 86.23 h, takes 0.373 h | Raw_Salmon 1016, left over 497, 27 min
+newt s71 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 126 of 2251 at 117.29 h, takes 0.129 h | Raw_Trout 3908, left over 3636, 7 min
+newt s71 | FIND collects too much | g15 kko pools | all 99 hop 0 | step 134 of 2251 at 118.78 h, takes 0.133 h | Mind_Rune 470, left over 1259, 8 min
+newt s71 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 154 of 2251 at 149.62 h, takes 16.121 h | Mithril_Ore: 1284 sold at step 152, 967.3 min to collect 49418
+newt s71 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 174 of 2251 at 261.18 h, takes 0.22 h | Mithril_Bar: 10 sold at step 170, 13.2 min to collect 547
+newt s71 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 470 of 2251 at 1154.97 h, takes 2.196 h | Raw_Shark: 51 sold at step 64, 131.8 min to collect 6116
+newt s71 | FIND sold, then collected | g15 kko pools | all 99 hop 0 | step 507 of 2251 at 1260.19 h, takes 0.476 h | Fishing_Hook: 56692 sold at step 502, 28.5 min to collect 58893
+newt s71 | FIND part of a piece | g15 kko pools | all 99 hop 0 | step 1017 of 2251 at 2197.93 h, takes 1.153 h | 0.54 Ragnar_God_Helmet
+newt s71 | FIND part of a piece | g15 kko pools | all 99 hop 0 | step 859 of 2251 at 1865.48 h, takes 1.644 h | 0.93 Dragon_Enhancement_3
+newt s71 | FIND part of a piece | g15 kko pools | all 99 hop 0 | step 858 of 2251 at 1863.72 h, takes 1.752 h | 0.72 Dragon_Enhancement_3
+newt s71 | FIND part of a piece | g15 kko pools | all 99 hop 0 | step 751 of 2251 at 1579.19 h, takes 4.391 h | 0.69 Dragon_Platebody
+newt s71 | g15 kko pools | all 99 | first slots 48>51>58>69>71>85>107>131>142>161>180>191>205>227>244>271>287>300>319>343>358>376>400>423 33.1 s 5681.2 h, 5 plans, 5661.8 h 2251 steps (of the first 20: 1 under a minute, 2 twice) | 157 s
+newt s71 | FOUND in 2251 steps: [["bank over full",3],["two in one slot",6],["same twice",134],["tiny step",59],["collects too much",12],["sold, then collected",42],["part of a piece",4]]
+newt s71 | games 1 plans anew 0 bad 1 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 33.1 s, anew 0 s, 159 s of CPU
+
