@@ -1,0 +1,23 @@
+0 2026-12-27T19:46:33 machine 13
+seed s5 | STAGES 5.5 s first 382.48 | 8.4 s better 363.72 | 30 s better 351.26 | 37 s better 328.10 | 42.2 s better 327.75 | 48.4 s better 324.73 | 58.5 s better 324.17 | 67.7 s better 323.64 | 76 s done 323.64
+seed s5 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 98 of 127 at 203.39 h, takes 1.719 h | Magic_Logs: 3420 sold at step 43, 103.2 min to collect 831
+seed s5 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 110 of 127 at 239.21 h, takes 0.802 h | Raw_Shark: 173 sold at step 39, 48.1 min to collect 1500
+seed s5 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 124 of 127 at 293.03 h, takes 0.849 h | Raw_Whale: 66 sold at step 119, 50.9 min to collect 6524
+seed s5 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 88 of 127 at 190.85 h, takes 0.742 h | Astrology to 56, needed 50, 97 min in all
+seed s5 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 78 of 127 at 125.5 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+seed s5 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51>58 5.5 s 382.5 h, 9 plans, 323.6 h 127 steps (of the first 20: 0 under a minute, 1 twice) | 76 s
+seed s5 | FOUND in 127 steps: [["sold, then collected",3],["trains more than needed",2]]
+seed s5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.5 s, anew 0 s, 78 s of CPU
+seed s5 | AGAIN g1 75 s T 323.60 h 155 genes, slots 58
+new s5 | STAGES 5.6 s first 395.04 | 40.5 s better 380.12 | 46.6 s better 378.07 | 69.7 s better 377.59 | 76.2 s done 377.59
+new s5 | FIND tiny step | g6 new | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 5 of 142 at 1.17 h, takes 0.004 h | Terra until {"t":"gp","qty":101} 14.6 s, n 4.9
+new s5 | FIND sold, then collected | g6 new | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 39 of 142 at 83.44 h, takes 1.167 h | Stardust: 1 sold at step 13, 70.0 min to collect 220
+new s5 | FIND sold, then collected | g6 new | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 73 of 142 at 96.54 h, takes 0.471 h | Maple_Logs: 749 sold at step 57, 28.2 min to collect 500
+new s5 | FIND sold, then collected | g6 new | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 91 of 142 at 161.64 h, takes 0.108 h | Raw_Whale: 94 sold at step 78, 6.5 min to collect 6535
+new s5 | FIND sold, then collected | g6 new | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 119 of 142 at 187.18 h, takes 0.959 h | Mahogany_Logs: 57 sold at step 61, 57.5 min to collect 584
+new s5 | FIND trains more than needed | g6 new | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 98 of 142 at 184.89 h, takes 0.668 h | Mining to 30, needed 15, 56 min in all
+new s5 | FIND trains more than needed | g6 new | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 123 of 142 at 188.38 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+new s5 | g6 new | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 0>17>23>39>46 5.6 s 395.0 h, 5 plans, 377.6 h 142 steps (of the first 20: 1 under a minute, 3 twice) | 76 s
+new s5 | FOUND in 142 steps: [["tiny step",1],["sold, then collected",5],["trains more than needed",2]]
+new s5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5.6 s, anew 0 s, 78 s of CPU
+new s5 | AGAIN g6 75 s T 377.59 h 153 genes, slots 46

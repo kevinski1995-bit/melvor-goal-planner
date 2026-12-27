@@ -1,0 +1,12 @@
+0 2026-12-27T19:45:07 machine 13
+seed s14 | STAGES 5.2 s first 382.48 | 7.9 s better 363.72 | 37.7 s better 354.31 | 43.4 s better 333.66 | 48.6 s better 324.70 | 53.5 s better 323.88 | 58.1 s better 322.19 | 76.4 s done 322.17
+seed s14 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 116 of 120 at 257.55 h, takes 9.628 h | differs in gear: Cave_Fish until {"t":"xp","skill":"Cooking","xp":2669567.9,"level":82} (577.7 min), then Cave_Fish until {"t":"xp","skill":"Cooking","xp":3258594,"level":85} (249.4 min)
+seed s14 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 92 of 120 at 194.76 h, takes 0.818 h | Magic_Logs: 2816 sold at step 42, 49.1 min to collect 500
+seed s14 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 107 of 120 at 245.15 h, takes 0.905 h | Raw_Shark: 436 sold at step 33, 54.3 min to collect 1697
+seed s14 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 10 of 120 at 0.19 h, takes 0.213 h | Astrology to 55, needed 50, 24 min in all
+seed s14 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 79 of 120 at 128.57 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+seed s14 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51>58 5.2 s 382.5 h, 8 plans, 322.2 h 120 steps (of the first 20: 0 under a minute, 2 twice) | 77 s
+seed s14 | FOUND in 120 steps: [["same twice",1],["sold, then collected",2],["trains more than needed",2]]
+seed s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.2 s, anew 0 s, 79 s of CPU
+seed s14 | AGAIN g1 75 s T 322.15 h 131 genes, slots 58
+

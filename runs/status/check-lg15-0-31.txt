@@ -1,0 +1,11 @@
+0 2026-12-27T19:45:08 machine 13
+seed s8 | STAGES 5.6 s first 373.45 | 32.9 s better 354.36 | 38.9 s better 335.82 | 50 s better 335.00 | 59.6 s better 334.41 | 65.1 s better 332.80 | 70.6 s better 332.53 | 76 s better 332.36 | 77.3 s done 332.36
+seed s8 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 97 of 118 at 241.1 h, takes 2.708 h | differs in stock: Raw_Whale until {"t":"xp","skill":"Fishing","xp":9980356.385626791,"level":96} (162.5 min), then Raw_Whale until {"t":"xp","skill":"Fishing","xp":13034431,"level":99} (588.9 min)
+seed s8 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 110 of 118 at 264.06 h, takes 4.053 h | Raw_Shark: 256 sold at step 46, 243.2 min to collect 7674
+seed s8 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 14 of 118 at 2.29 h, takes 0.213 h | Astrology to 54, needed 50, 24 min in all
+seed s8 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 76 of 118 at 140.98 h, takes 0.114 h | Herblore to 27, needed 20, 18 min in all
+seed s8 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 5.6 s 373.5 h, 9 plans, 332.4 h 118 steps (of the first 20: 0 under a minute, 3 twice) | 78 s
+seed s8 | FOUND in 118 steps: [["same twice",1],["sold, then collected",1],["trains more than needed",2]]
+seed s8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 5.6 s, anew 0 s, 79 s of CPU
+seed s8 | AGAIN g1 75 s T 332.34 h 155 genes, slots 51
+

@@ -1,0 +1,13 @@
+0 2026-12-27T19:45:07 machine 13
+seed s11 | STAGES 5.3 s first 382.48 | 9.3 s better 365.31 | 23.6 s better 352.25 | 40.7 s better 335.93 | 46.9 s better 332.48 | 59 s better 323.86 | 63.4 s better 323.11 | 67.9 s better 322.10 | 75.5 s better 321.40 | 77.9 s done 321.09
+seed s11 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 108 of 111 at 276.15 h, takes 10.322 h | differs in gear: Manta_Ray until {"t":"xp","skill":"Cooking","xp":5306934.538685297,"level":89} (619.3 min), then Manta_Ray until {"t":"xp","skill":"Cooking","xp":8771558,"level":95} (1046.7 min)
+seed s11 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 76 of 111 at 144.21 h, takes 0.071 h | Teak_Logs: 1345 sold at step 40, 4.3 min to collect 1196
+seed s11 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 88 of 111 at 241.5 h, takes 0.747 h | Magic_Logs: 2688 sold at step 51, 44.8 min to collect 500
+seed s11 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 94 of 111 at 250.01 h, takes 0.906 h | Raw_Shark: 488 sold at step 37, 54.3 min to collect 1684
+seed s11 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 16 of 111 at 2 h, takes 0.908 h | Astrology to 56, needed 50, 117 min in all
+seed s11 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 71 of 111 at 143.12 h, takes 0.184 h | Herblore to 28, needed 20, 17 min in all
+seed s11 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 5.3 s 382.5 h, 10 plans, 321.1 h 111 steps (of the first 20: 0 under a minute, 1 twice) | 78 s
+seed s11 | FOUND in 111 steps: [["same twice",1],["sold, then collected",3],["trains more than needed",2]]
+seed s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.3 s, anew 0 s, 80 s of CPU
+seed s11 | AGAIN g1 75 s T 321.07 h 139 genes, slots 51
+
