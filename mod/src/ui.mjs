@@ -8,7 +8,7 @@ export function createUI({ S, G, X, act, showBar }) {
   const main = document.getElementById('main-container'), head = document.getElementById('page-header'); main.append(page); head ? head.after(bar) : main.prepend(bar)
   const toPage = () => G.open('goalPlanner:Planner'); bar.addEventListener('click', toPage); bar.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === bar) toPage() })
   const E = { goals: h('div', 'gp-box'), status: h('div', 'gp-status'), now: h('div'), next: h('div'), notes: h('details', 'gp-notes') }; page.append(h('div', 'gp-page', E.goals, E.status, E.now, E.next, E.notes))
-  let form = null, all = false, open = new Set(), live = {}
+  let form = { t: 'level' }, shown = false, first = true, sure = 0, marks = [], all = false, open = new Set(), live = {}
 
   /* ---- words for goals and blocks */
   const goalLook = (g) => {
@@ -67,20 +67,32 @@ export function createUI({ S, G, X, act, showBar }) {
   const icon = (b, l, cls = '') => h('span', `gp-pic ${cls}`, img(l.media, 'gp-pic-m', l.name), l.badge && img(l.badge, 'gp-pic-b'))
 
   /* ---- goals */
+  const box = { head: h('div'), form: h('div'), list: h('div') }; E.goals.append(box.head, box.form, box.list)
+  /* the form keeps its place, its search text and what was chosen last: only the head and the list below are drawn again when goals or plan change */
   function goals() {
-    const busy = S.state === 'loading', st = S.meta && G.stock(); E.goals.replaceChildren(h('div', 'gp-h', h('h3', '', t('goals')), h('div', 'gp-btns', !form && S.meta && btn(t('addGoal'), 'btn-secondary', () => { form = { t: 'level' }; goals() }), S.goals.length > 0 && !busy && (S.plan || S.state === 'work' ? [btn(t('replan'), 'btn-secondary', act.replan), btn(t('stop'), 'btn-danger', act.end)] : btn(t('plan'), 'btn-success', act.plan)))))
-    if (!S.goals.length) E.goals.append(h('p', 'gp-dim', busy ? t('loading') : t('noGoal'))); else E.goals.append(h('div', 'gp-goals', S.goals.map((g, n) => { const [m, s] = goalLook(g), [a, b] = st ? G.goalPart(g, st) : [0, 1], x = h('button', 'gp-x', '×'); x.type = 'button'; x.title = t('remove'); x.setAttribute('aria-label', `${t('remove')}: ${s}`); x.addEventListener('click', () => act.remove(n)); return h('div', 'gp-goal', img(m, 'gp-i-l'), h('div', 'gp-goal-t', h('b', '', s), meter(a / b)), x) })))
-    if (S.goals.length > 1) E.goals.append(h('p', 'gp-dim mb-0', t('several'))); if (form) { let f; try { f = formView() } catch (e) { console.error('[Goal Planner]', e); form = { t: 'level' }; f = formView() } E.goals.append(f) }
+    if (first && S.meta && S.state !== 'loading') { first = false; if (!S.goals.length) { shown = true; drawForm() } } const busy = S.state === 'loading', st = S.meta && G.stock(), n = S.goals.length
+    box.head.replaceChildren(h('div', 'gp-h', h('h3', '', t('goals') + (n > 1 ? ` (${num(n)})` : '')), h('div', 'gp-btns', S.meta && btn(t(shown ? 'close' : 'addGoal'), shown ? 'btn-info' : 'btn-secondary', () => toggle(!shown)), n > 1 && !busy && btn(t(Date.now() - sure < 4000 ? 'sure' : 'clear'), Date.now() - sure < 4000 ? 'btn-danger' : 'btn-dark', () => { if (Date.now() - sure < 4000) { sure = 0; act.clear() } else { sure = Date.now(); goals(); setTimeout(goals, 4100) } }), n > 0 && !busy && (S.plan || S.state === 'work' ? [btn(t('replan'), 'btn-secondary', act.replan), btn(t('stop'), 'btn-danger', act.end)] : btn(t('plan'), 'btn-success', () => { toggle(false); act.plan() })))))
+    box.list.replaceChildren(...(!n ? [h('p', 'gp-dim mb-0', busy ? t('loading') : t('noGoal'))] : [h('div', 'gp-goals', S.goals.map((g, k) => { const [m, s] = goalLook(g), [a, b] = st ? G.goalPart(g, st) : [0, 1], x = h('button', 'gp-x', '×'); x.type = 'button'; x.title = t('remove'); x.setAttribute('aria-label', `${t('remove')}: ${s}`); x.addEventListener('click', () => act.remove(k)); return h('div', 'gp-goal', img(m, 'gp-i-l'), h('div', 'gp-goal-t', h('b', '', s), meter(a / b)), x) })), n > 1 && h('p', 'gp-dim mb-0', t('several'))].filter(Boolean)))
+    if (shown && form.t === 'task') drawForm(); else for (const f of marks) f()
   }
+  const toggle = (on) => { shown = on; drawForm(); goals() }
+  function drawForm() { marks = []; if (!shown) { box.form.replaceChildren(); return } let f; try { f = formView() } catch (e) { console.error('[Goal Planner]', e); marks = []; form = { t: 'level' }; f = formView() } box.form.replaceChildren(f) }
   const meter = (p, cls = '') => { const i = h('i'), e = h('div', `gp-meter ${cls}`, i); i.style.width = `${100 * Math.max(0, Math.min(1, p))}%`; return e }
   const sel = (l, v, f) => { const s = h('select', 'form-control form-control-sm'); for (const [k, x] of l) { const o = h('option', '', x); o.value = k; s.append(o) } s.value = v; s.addEventListener('change', () => f(s.value)); return s }
   const inp = (v, max, f) => { const i = h('input', 'form-control form-control-sm'); i.type = 'number'; i.min = 1; i.max = max; i.value = v; i.addEventListener('input', () => f(Math.max(1, Math.min(max, Math.floor(+i.value || 1))))); return i }
-  /* search field with pictures; l = [[key, name, media]] */
-  function picker(l, cur, f) {
-    const box = h('div', 'gp-pick'), q = h('input', 'form-control form-control-sm'), res = h('div', 'gp-res'), now = l.find((x) => x[0] === cur); q.type = 'text'; q.placeholder = t('search'); if (now) q.value = now[1]
-    const show = () => { const w = q.value.toLowerCase(), hit = l.filter((x) => !w || x[1].toLowerCase().includes(w)).slice(0, 40); res.replaceChildren(...hit.map((x) => { const b = h('button', 'gp-opt', img(x[2](), 'gp-i'), x[1]); b.type = 'button'; b.addEventListener('click', () => f(x[0])); return b })) }
-    q.addEventListener('input', show); q.addEventListener('focus', () => { q.select(); const w = q.value; q.value = ''; show(); q.value = w }); box.append(q, res); return box
+  /* of: the runs from now on that were asked for, the goal itself counts all runs ever made */
+  /* the same goal but for its number (level, quantity, percent): it is in the list at most once */
+  const size = (g) => g.of ?? g.level ?? g.qty ?? g.pct, same = (g) => S.goals.findIndex((x) => x.t === g.t && ['skill', 'action', 'item', 'dungeon', 'key'].every((k) => x[k] === g[k]) && !!x.mastery === !!g.mastery)
+  const pick = (g) => { const n = same(g); if (n < 0) act.add(g); else if (size(S.goals[n]) === size(g)) act.remove(n); else act.put(n, g) }
+  /* pictures to choose from, l = [[key, name, media]]: one click adds the goal, another one takes it away, and all that are shown can be added at once. With the number of the form changed, a click gives the goal the new number */
+  function tiles(l, goal, field) {
+    const MOST = 60, long = l.length > 16, q = h('input', 'form-control form-control-sm'), res = h('div', 'gp-res'), every = h('div', 'gp-every'), out = h('div', 'gp-pick', h('div', 'gp-pick-h', field, long && q, every), res); q.type = 'text'; q.placeholder = t('search'); q.value = form.find?.[form.t] || ''; let hit = [], seen = []
+    const draw = () => { const w = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); hit = long ? l.filter((x) => w.every((y) => x[1].toLowerCase().includes(y))) : l; seen = hit.slice(0, MOST).map((x) => { const no = h('span', 'gp-dim'), b = h('button', 'gp-opt', img(x[2](), 'gp-i'), h('span', 'gp-opt-t', x[1]), no); b.type = 'button'; b.addEventListener('click', () => pick(goal(x[0]))); return [x[0], b, no] }); res.replaceChildren(...seen.map((x) => x[1]), ...(hit.length > MOST ? [h('span', 'gp-dim', t('more', { n: num(hit.length - MOST) }))] : hit.length ? [] : [h('span', 'gp-dim', t('noHit'))])); mark() }
+    const mark = () => { for (const [k, b, no] of seen) { const n = same(goal(k)); b.classList.toggle('gp-on', n >= 0); b.setAttribute('aria-pressed', n >= 0); no.textContent = n < 0 ? '' : S.goals[n].t === 'own' ? '✓' : `✓ ${num(size(S.goals[n]))}` } const open_ = hit.length <= MOST ? hit.filter((x) => same(goal(x[0])) < 0) : []; every.replaceChildren(...(open_.length > 1 ? [btn(t('addAll', { n: open_.length }), 'btn-secondary', () => act.add(...open_.map((x) => goal(x[0]))))] : [])) }
+    q.addEventListener('input', () => { (form.find ||= {})[form.t] = q.value; draw() }); marks.push(mark); draw(); return out
   }
+  /* skills as buttons with their pictures */
+  const skillRow = (l, cur, f) => h('div', 'gp-skills', l.map(([s, n]) => { const b = h('button', `gp-opt${s === cur ? ' gp-cur' : ''}`, img(G.skill(s).media, 'gp-i'), n); b.type = 'button'; b.setAttribute('aria-pressed', s === cur); b.addEventListener('click', () => f(s)); return b }))
   /* open tasks of the town by kind: what is asked for, how far it is, and a button of its own for each */
   function taskList(f, up) {
     const l = G.tasks(), kind = (k) => k.casual ? 'casual' : k.cat.id, kinds = new Map(); for (const k of l) { const q = kinds.get(kind(k)) || [taskKind(k), 0]; q[1]++; kinds.set(kind(k), q) } if (!l.length) return h('p', 'gp-dim', t('noTasks'))
@@ -92,21 +104,21 @@ export function createUI({ S, G, X, act, showBar }) {
         return h('div', 'gp-task', h('div', 'gp-task-t', l.map((p) => h('div', '', p.obj.media ? img(p.obj.media, 'gp-i-s') : null, `${partText(p)} `, h('span', 'gp-dim', `(${num(Math.min(p.have, p.need))})`)))), b) }))]
   }
   function formView() {
-    const f = form, M = S.meta, up = (o) => { Object.assign(form, o); goals() }, fld = (k, e) => h('label', 'gp-f', h('span', '', k), e), out = [], skills = M.skills.filter((s, n) => M.levels[n] > 1 && G.skill(s)).map((s) => [s, G.skill(s).name]).sort((a, b) => a[1].localeCompare(b[1])); let ok = null
-    const lev = (d = 99) => fld(t('level'), inp(f.level ||= d, 99, (v) => { f.level = v }))
+    const f = form, M = S.meta, up = (o) => { Object.assign(form, o); drawForm() }, fld = (k, e) => h('label', 'gp-f', h('span', '', k), e), out = [], named = (l) => l.filter((s) => s && G.skill(s)).map((s) => [s, G.skill(s).name]).sort((a, b) => a[1].localeCompare(b[1])), pics = (l) => l.map(([s, n]) => [s, n, () => G.skill(s).media]), deep = () => named([...new Set(M.mids.map((m) => m[1]))]); let ok = null
+    const again = () => { for (const x of marks) x() }, lev = () => fld(t('level'), inp(f.level ||= 99, 99, (v) => { f.level = v; again() }))
     switch (f.t) {
-      case 'level': f.skill ||= 'melvorD:Woodcutting'; out.push(fld('Skill', sel(skills, f.skill, (v) => up({ skill: v }))), lev()); ok = () => ({ t: 'level', skill: f.skill, level: f.level }); break
-      case 'item': out.push(fld('Item', picker(M.items.map((i) => G.item(i)).filter(Boolean).map((i) => [i.id, i.name, () => i.media]).sort((a, b) => a[1].localeCompare(b[1])), f.item, (v) => up({ item: v }))), fld(`${t('qty')} (${t('total')})`, inp(f.qty ||= 1, 1e12, (v) => { f.qty = v }))); if (f.item) ok = () => ({ t: 'item', item: f.item, qty: f.qty }); break
+      case 'level': out.push(tiles(pics(named(M.skills.filter((s, n) => M.levels[n] > 1 && s !== 'melvorD:Farming'))), (k) => ({ t: 'level', skill: k, level: f.level }), lev())); break
+      case 'item': { const q = fld(`${t('qty')} (${t('total')})`, inp(f.qty ||= 1, 1e12, (v) => { f.qty = v; again() })); out.push(tiles(M.items.map((i) => G.item(i)).filter(Boolean).map((i) => [i.id, i.name, () => i.media]).sort((a, b) => a[1].localeCompare(b[1])), (k) => ({ t: 'item', item: k, qty: f.qty }), q)); break }
       case 'gp': out.push(fld('GP', inp(f.gp ||= 1000000, 1e13, (v) => { f.gp = v }))); ok = () => ({ t: 'gp', qty: f.gp }); break
-      case 'mastery': { const ms = [...new Set(M.mids.map((m) => m[1]))].filter((s) => s && G.skill(s)).map((s) => [s, G.skill(s).name]).sort((a, b) => a[1].localeCompare(b[1])); if (!ms.some((m) => m[0] === f.ms)) f.ms = 'melvorD:Woodcutting'; out.push(fld('Skill', sel(ms, f.ms, (v) => up({ ms: v, action: null }))), fld('Mastery', picker(M.mids.filter((m) => m[1] === f.ms).map(([i]) => G.action(f.ms, i)).filter(Boolean).map((a) => [a.id, a.name, () => a.media]), f.action, (v) => up({ action: v }))), lev()); if (f.action) ok = () => ({ t: 'mastery', skill: f.ms, action: f.action, level: f.level }); break }
-      case 'pool': { const ms = [...new Set(M.mids.map((m) => m[1]))].filter((s) => s && G.skill(s)).map((s) => [s, G.skill(s).name]).sort((a, b) => a[1].localeCompare(b[1])); f.ps ||= 'melvorD:Woodcutting'; const top = G.poolTop(f.ps); f.pct = Math.min(top, f.pct || 95); out.push(fld('Skill', sel(ms, f.ps, (v) => up({ ps: v }))), fld(t('percent', { n: num(top) }), inp(f.pct, top, (v) => { f.pct = v }))); ok = () => ({ t: 'pool', skill: f.ps, pct: f.pct }); break }
+      case 'mastery': { const ms = deep(); if (!ms.some((m) => m[0] === f.ms)) f.ms = 'melvorD:Woodcutting'; out.push(skillRow(ms, f.ms, (v) => up({ ms: v, find: null })), tiles(M.mids.filter((m) => m[1] === f.ms).map(([i]) => G.action(f.ms, i)).filter(Boolean).map((a) => [a.id, a.name, () => a.media]), (k) => ({ t: 'mastery', skill: f.ms, action: k, level: f.level }), lev())); break }
+      case 'pool': { const ms = deep(), top = Math.max(...ms.map((m) => G.poolTop(m[0])).filter((x) => x > 0)); f.pct = Math.min(top, f.pct || 95); out.push(tiles(pics(ms), (k) => ({ t: 'pool', skill: k, pct: Math.min(f.pct, G.poolTop(k) || 100) }), fld(t('percent', { n: num(top) }), inp(f.pct, top, (v) => { f.pct = v; again() })))); break }
       case 'task': out.push(taskList(f, up)); break
-      case 'dungeon': { const l = G.runs(); f.dungeon ||= l[0].id; f.runs ||= G.clears(f.dungeon) + 1; out.push(fld(t('t_dungeon'), sel(l.map((d) => [d.id, d.name]), f.dungeon, (v) => up({ dungeon: v, runs: 0 }))), fld(t('times'), inp(f.runs, 1e5, (v) => { f.runs = v }))); ok = () => ({ t: 'dungeon', dungeon: f.dungeon, qty: f.runs }); break }
-      case 'own': { const l = M.boosts.filter((b) => b[1] !== 'auto' && (b[2] || b[1] === 'astro')).map((b) => [b[0], G.upgrade(b[0])]).filter(([, u]) => u.obj).map(([k, u]) => [k, upName(u), () => u.media]); out.push(fld(t('t_own'), picker(l, f.key, (v) => up({ key: v })))); if (f.key) ok = () => ({ t: 'own', key: f.key }); break }
+      case 'dungeon': f.runs ||= 1; out.push(tiles(G.runs().map((d) => [d.id, `${d.name}${G.clears(d.id) ? ` (${num(G.clears(d.id))}×)` : ''}`, () => d.media]), (k) => ({ t: 'dungeon', dungeon: k, qty: G.clears(k) + f.runs, of: f.runs }), fld(t('times'), inp(f.runs, 1e5, (v) => { f.runs = v; again() })))); break
+      case 'own': out.push(tiles(M.boosts.filter((b) => b[1] !== 'auto' && (b[2] || b[1] === 'astro')).map((b) => [b[0], G.upgrade(b[0])]).filter(([, u]) => u.obj).map(([k, u]) => [k, upName(u), () => u.media]), (k) => ({ t: 'own', key: k }))); break
       case 'all': { const c = h('input'); c.type = 'checkbox'; c.checked = !!f.mastery; c.addEventListener('change', () => up({ mastery: c.checked, ...(c.checked ? { level: 99 } : {}) })); out.push(lev(), h('label', 'gp-f gp-f-c', c, h('span', '', t('withMastery')))); ok = () => ({ t: 'all', level: f.mastery ? 99 : f.level, mastery: !!f.mastery }); break }
     }
-    const add = btn(t('add'), 'btn-success', () => { if (!ok) return; const g = ok(); form = null; act.add(g) }); add.disabled = !ok
-    return h('div', 'gp-form', h('div', 'gp-tabs', ['level', 'item', 'gp', 'mastery', 'pool', 'dungeon', 'own', 'task', 'all'].map((k) => btn(t(`t_${k}`), f.t === k ? 'btn-info' : 'btn-dark', () => up({ t: k })))), h('div', 'gp-fields', out), h('div', 'gp-btns', f.t !== 'task' && add, btn(t(f.t === 'task' ? 'close' : 'cancel'), 'btn-dark', () => { form = null; goals() })))
+    const add = ok && btn(t('add'), 'btn-success', () => { const g = ok(), n = S.goals.findIndex((x) => x.t === g.t); n < 0 ? act.add(g) : act.put(n, g) })
+    return h('div', 'gp-form', h('div', 'gp-tabs', ['level', 'item', 'gp', 'mastery', 'pool', 'dungeon', 'own', 'task', 'all'].map((k) => btn(t(`t_${k}`), f.t === k ? 'btn-info' : 'btn-dark', () => up({ t: k })))), ok || f.t === 'task' ? null : h('p', 'gp-dim', t('pickHint')), h('div', 'gp-fields', out), add && h('div', 'gp-btns', add))
   }
 
   /* ---- calculation */
@@ -173,6 +185,6 @@ export function createUI({ S, G, X, act, showBar }) {
     const _ = bar._; _.dot.className = `gp-dot gp-${k}`; _.st.textContent = S.why ? autoText() : k === 'match' ? '' : s; _.m.replaceChildren(meter(G.shown(b, g).part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
   }
   const visible = () => !page.classList.contains('d-none')
-  const ui = { all() { goals(); status(); now(); next(); notes(); drawBar() }, status, bar: drawBar, tick() { if (visible()) tickNow(); drawBar() }, lack() { if (form && form.t === 'task') goals() } }
+  const ui = { all() { goals(); status(); now(); next(); notes(); drawBar() }, status, bar: drawBar, tick() { if (visible()) tickNow(); drawBar() }, lack() { if (shown && form.t === 'task') drawForm() } }
   return ui
 }
