@@ -1,0 +1,15 @@
+0 2026-12-27T19:45:24 machine 28
+old s5 | STAGES 7.7 s first 231.03 | 26.7 s better 218.96 | 50.6 s better 206.58 | 61.1 s better 203.86 | 72.8 s better 201.46 | 75.4 s better 194.81 | 80.4 s done 194.20
+old s5 | FIND same twice | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 120 of 135 at 120.51 h, takes 1.013 h | differs in gear,prayers,ch,easy: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":737627.001,"level":70} (60.8 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":3605550.8562712744,"level":86} (1751.5 min)
+old s5 | FIND same twice | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 131 of 135 at 166.63 h, takes 7.929 h | differs in food,ch,meal: combat:VenomousSnake:Block until {"t":"xp","skill":"Defence","xp":3021885.34684751,"level":84} (475.8 min), then combat:VenomousSnake:Block until {"t":"xp","skill":"Defence","xp":3238962.328204623,"level":84} (99.2 min)
+old s5 | FIND tiny step | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 63 of 135 at 11.94 h, takes 0.003 h | combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":650.001,"level":7} 11.6 s, n 0.9
+old s5 | FIND collects too much | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 65 of 135 at 11.94 h, takes 1.031 h | cleared:Undead_Graveyard 25, left over 25, 62 min
+old s5 | FIND trains more than needed | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 8 of 135 at 1.65 h, takes 0.686 h | Astrology to 47, needed 30, 52 min in all
+old s5 | FIND trains more than needed | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 30 of 135 at 5.64 h, takes 0.02 h | Smithing to 38, needed 30, 20 min in all
+old s5 | FIND made for nobody | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 115 of 135 at 95.04 h, takes 0.579 h | Elerine_Spear 1.00, 34.8 min
+old s5 | FIND tool later than it could be | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 12 of 135 at 2.53 h, takes 0 h | shop:Steel_Pickaxe, 8.5 min of work before it
+old s5 | g2 kko | Attack 90 + Strength 90 + Defence 90 | first 7.7 s 231.0 h, 7 plans, 194.2 h 135 steps (of the first 20: 1 under a minute, 0 twice) | 81 s
+old s5 | FOUND in 135 steps: [["same twice",2],["tiny step",1],["collects too much",1],["trains more than needed",2],["made for nobody",1],["tool later than it could be",1]]
+old s5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.7 s, anew 0 s, 83 s of CPU
+old s5 | AGAIN g2 75 s T 194.20 h 147 genes, slots 48
+
