@@ -1,0 +1,14 @@
+0 2026-12-27T12:41:34 machine 11
+sum5 | FIND names what is not there | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 7 of 85 at 6.52 h, takes 4.066 h | gear Boots_Of_Stealth (0.74, later 1.02) for GOLBIN_CHIEF until {"t":"xp","skill":"Thieving","xp":232671.5228855596,"level":58}
+sum5 | FIND bank over full | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 13 of 85 at 16.69 h, takes 0.157 h | 91.4 of 89
+sum5 | FIND bank over full | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 14 of 85 at 16.85 h, takes 0 h | 91.4 of 89
+sum5 | FIND bank over full | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 15 of 85 at 16.85 h, takes 0.351 h | 91.4 of 89
+sum5 | FIND bank over full | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 16 of 85 at 17.2 h, takes 0 h | 91.4 of 89
+sum5 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 53 of 85 at 45.65 h, takes 0.507 h | differs in stock,inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":9119} (30.4 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":9350} (0.8 min)
+sum5 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 85 of 85 at 64.99 h, takes 12.976 h | steps for GP 786 min bring 5125317, 2314128 left at the end
+sum5 | FIND sold, then collected | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 51 of 85 at 45.43 h, takes 0.181 h | Raw_Fanfish: 189 sold at step 36, 10.9 min to collect 7163
+sum5 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 6 of 85 at 6.52 h, takes 0 h | 6500 charges of Thieving_Gloves after 391 min of MAN for money, the next step uses 4330
+sum5 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 36 of 85 at 37.37 h, takes 0 h | 16500 charges of Thieving_Gloves after 255 min of FISHERMAN for money, the next step uses 9832
+sum5 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>69>82 3.9 s 97.5 h, 7 plans, 78.0 h 85 steps (of the first 20: 2 under a minute, 5 twice) | 43 s
+sum5 | FOUND in 85 steps: [["names what is not there",1],["bank over full",62],["same twice",1],["earns too much",1],["sold, then collected",1],["gloves in stock",2]]
+sum5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 3.9 s, anew 0 s, 45 s of CPU
