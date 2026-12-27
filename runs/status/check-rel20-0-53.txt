@@ -1,0 +1,5 @@
+0 2026-12-27T10:55:04 machine 42
+newmod | FIND same twice | g1 m_early-cook45 | Cooking 45 hop 0 | step 9 of 19 at 0.78 h, takes 0.121 h | differs in : Normal until {"t":"item","item":"Normal_Logs","qty":214} (7.3 min), then Normal until {"t":"item","item":"Normal_Logs","qty":500} (13.3 min)
+newmod | g1 m_early-cook45 | Cooking 45 | first slots 2>9 1.5 s 3.5 h, 3 plans, 3.4 h 19 steps (of the first 20: 4 under a minute, 1 twice) | 25 s
+newmod | FOUND in 19 steps: [["same twice",1]]
+newmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 1.5 s, anew 0 s, 27 s of CPU

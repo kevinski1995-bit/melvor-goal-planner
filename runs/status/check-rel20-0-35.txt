@@ -1,0 +1,13 @@
+0 2026-12-27T10:55:05 machine 42
+newtyp | FIND names what is not there | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 4 of 31 at 0.6 h, takes 1.536 h | gear Jeweled_Necklace (0.00, later 2.22) for MAN until {"t":"gp","qty":113250}
+newtyp | FIND bank over full | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 8 of 31 at 2.44 h, takes 0.084 h | 70.5 of 68
+newtyp | FIND bank over full | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 9 of 31 at 2.52 h, takes 0.345 h | 71.2 of 68
+newtyp | FIND bank over full | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 10 of 31 at 2.87 h, takes 0.101 h | 71.2 of 68
+newtyp | FIND bank over full | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 11 of 31 at 2.97 h, takes 0.057 h | 71.2 of 68
+newtyp | FIND names what is not there | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 23 of 31 at 12.69 h, takes 4.002 h | gear Chapeau_Noir (0.71, later 1.01) for ASSISTANT_COOK until {"t":"xp","skill":"Thieving","xp":282162.1495318068,"level":60}
+newtyp | FIND names what is not there | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 23 of 31 at 12.69 h, takes 4.002 h | gear Boots_Of_Stealth (0.95, later 1.35) for ASSISTANT_COOK until {"t":"xp","skill":"Thieving","xp":282162.1495318068,"level":60}
+newtyp | FIND same twice | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 20 of 31 at 8.13 h, takes 3.224 h | differs in food: ASSISTANT_COOK until {"t":"gp","qty":692268} (193.4 min), then ASSISTANT_COOK until {"t":"gp","qty":1054794} (80.2 min)
+newtyp | FIND gloves in stock | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 19 of 31 at 8.13 h, takes 0 h | 4500 charges of Thieving_Gloves after 272 min of MAN for money, the next step uses 3322
+newtyp | g7 kko | Thieving 70 + 5000000 GP | first slots 48>49 3.6 s 52.1 h, 5 plans, 28.1 h 31 steps (of the first 20: 1 under a minute, 5 twice) | 26 s
+newtyp | FOUND in 31 steps: [["names what is not there",3],["bank over full",24],["same twice",1],["gloves in stock",1]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 3.6 s, anew 0 s, 28 s of CPU
