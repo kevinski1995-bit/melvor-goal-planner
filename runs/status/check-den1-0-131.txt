@@ -1,0 +1,15 @@
+0 2026-12-27T10:40:06 machine 5
+BAD crash g131 new | Crafting 65 + Attack 65 + Strength 65 + Defence 65 | Error: ENOENT: no such file or directory, open '/home/user/game/melvorDemo.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at module.exports (/tmp/m17/checks.js:6:85)
+    at main (/tmp/m17/logic.js:90:81)
+PLAN den1s5 131
+gzip: ev/LPV/den1s5_g131_0.json: No such file or directory
+BAD crash g131 new | Crafting 65 + Attack 65 + Strength 65 + Defence 65 | Error: ENOENT: no such file or directory, open '/home/user/game/melvorDemo.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at module.exports (/tmp/m17/checks.js:6:85)
+    at main (/tmp/m17/logic.js:90:81)
+PLAN den1s6 131
+gzip: ev/LPV/den1s6_g131_0.json: No such file or directory

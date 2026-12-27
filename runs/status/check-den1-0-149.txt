@@ -1,0 +1,15 @@
+0 2026-12-27T10:42:48 machine 5
+BAD crash g149 new | Herblore 65 + Magic 65 | Error: ENOENT: no such file or directory, open '/home/user/game/melvorDemo.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at module.exports (/tmp/m17/checks.js:6:85)
+    at main (/tmp/m17/logic.js:90:81)
+PLAN den1s5 149
+gzip: ev/LPV/den1s5_g149_0.json: No such file or directory
+BAD crash g149 new | Herblore 65 + Magic 65 | Error: ENOENT: no such file or directory, open '/home/user/game/melvorDemo.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at module.exports (/tmp/m17/checks.js:6:85)
+    at main (/tmp/m17/logic.js:90:81)
+PLAN den1s6 149
+gzip: ev/LPV/den1s6_g149_0.json: No such file or directory
