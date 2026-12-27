@@ -1,0 +1,25 @@
+0 2026-12-27T16:11:24 machine 8
+oldv s12 | FIND gloves in stock | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s12 | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s12 | FOUND in 61 steps: [["gloves in stock",1]]
+oldv s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 6.8 s, anew 0 s, 63 s of CPU
+oldp s11 | g11 new | 100 Potato_Seed + 60 Garum_Seed | first slots 0>7 4 s 1.4 h, 6 plans, 1.4 h 17 steps (of the first 20: 5 under a minute, 0 twice) | 40 s
+oldp s11 | FOUND in 17 steps: []
+oldp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 4 s, anew 0 s, 42 s of CPU
+oldx s12 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 8.9 s 64.7 h, 4 plans, 53.1 h 23 steps | 41 s
+oldx s12 | FOUND in 23 steps: []
+oldx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 8.9 s, anew 0 s, 42 s of CPU
+oldm s11 | FIND earns too much | g18 m_thief-thief70 | Thieving 70 hop 0 | step 51 of 51 at 20.65 h, takes 2.076 h | steps for GP 395 min bring 1751503, 1381602 left at the end
+oldm s11 | g18 m_thief-thief70 | Thieving 70 | first slots 12>18>44 3.2 s 24.5 h, 6 plans, 22.7 h 51 steps (of the first 20: 0 under a minute, 13 twice) | 26 s
+oldm s11 | FOUND in 51 steps: [["earns too much",1]]
+oldm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 13, slowest first plan 3.2 s, anew 0 s, 28 s of CPU
+oldt s11 | g18 kko | Astrology 70 | first slots 48>49 1.4 s 13.4 h, 3 plans, 13.4 h 8 steps | 25 s
+oldt s11 | FOUND in 8 steps: []
+oldt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.4 s, anew 0 s, 27 s of CPU
+oldt s12 | FIND same twice | g2 kko | Mining 70 + Smithing 70 hop 0 | step 27 of 37 at 16.91 h, takes 0.995 h | differs in gear: Coal_Ore&Mithril_Ore until {"t":"item","item":"Coal_Ore","qty":10962} (59.7 min), then Coal_Ore&Mithril_Ore until {"t":"item","item":"Coal_Ore","qty":11133} (6.6 min)
+oldt s12 | FIND tiny step | g2 kko | Mining 70 + Smithing 70 hop 0 | step 4 of 37 at 0.15 h, takes 0.003 h | Copper_Ore&Tin_Ore until {"t":"xp","skill":"Mining","xp":2411,"level":15} 11.2 s, n 3.9
+oldt s12 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 21 of 37 at 9.98 h, takes 4.112 h | Coal_Ore: 105 sold at step 15, 246.7 min to collect 6809
+oldt s12 | g2 kko | Mining 70 + Smithing 70 | first 1.6 s 25.2 h, 5 plans, 21.5 h 37 steps (of the first 20: 3 under a minute, 1 twice) | 29 s
+oldt s12 | FOUND in 37 steps: [["same twice",1],["tiny step",1],["sold, then collected",1]]
+oldt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 1.6 s, anew 0 s, 31 s of CPU
+
