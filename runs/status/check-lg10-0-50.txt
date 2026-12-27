@@ -1,0 +1,36 @@
+0 2026-12-27T18:07:30 machine 28
+news s19 | FIND tiny step | g1 new | Woodcutting 75 + Fishing 75 hop 0 | step 27 of 59 at 20.05 h, takes 0.004 h | Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1210421,"level":75} 14.3 s, n 2.9
+news s19 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>22 2.7 s 47.7 h, 5 plans, 39.4 h 59 steps (of the first 20: 1 under a minute, 8 twice) | 42 s
+news s19 | FOUND in 59 steps: [["tiny step",1]]
+news s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 8, slowest first plan 2.7 s, anew 0 s, 45 s of CPU
+oldx s19 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 12 of 20 at 21.81 h, takes 10.929 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":36552} (655.8 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":36711} (2.8 min)
+oldx s19 | FIND trains more than needed | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 4 of 20 at 1.34 h, takes 0.268 h | Mining to 54, needed 35, 16 min in all
+oldx s19 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 11.7 s 71.6 h, 4 plans, 53.2 h 20 steps (of the first 20: 0 under a minute, 1 twice) | 41 s
+oldx s19 | FOUND in 20 steps: [["same twice",1],["trains more than needed",1]]
+oldx s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 11.7 s, anew 0 s, 43 s of CPU
+news s20 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 46 of 82 at 44.47 h, takes 0.222 h | differs in stock: Iron_Ore&Copper_Ore until {"t":"marks","mark":"Mole","qty":1} (13.3 min), then Iron_Ore&Copper_Ore until {"t":"xp","skill":"Mining","xp":13363,"level":30} (11.2 min)
+news s20 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 82 of 82 at 79.42 h, takes 1.268 h | steps for GP 244 min bring 510117, 7393971 left at the end
+news s20 | FIND trains more than needed | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 54 of 82 at 46.72 h, takes 0.927 h | Mining to 46, needed 40, 103 min in all
+news s20 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 7 of 82 at 2.77 h, takes 0 h | 2500 charges of Thieving_Gloves after 146 min of MAN for money, the next step uses 1625
+news s20 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>69 5.1 s 97.6 h, 8 plans, 80.7 h 82 steps (of the first 20: 1 under a minute, 3 twice) | 43 s
+news s20 | FOUND in 82 steps: [["same twice",1],["earns too much",1],["trains more than needed",1],["gloves in stock",1]]
+news s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5.1 s, anew 0 s, 46 s of CPU
+oldp s20 | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune | first 5.3 s 1.9 h, 5 plans, 1.7 h 9 steps (of the first 20: 2 under a minute, 0 twice) | 41 s
+oldp s20 | FOUND in 9 steps: []
+oldp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.3 s, anew 0 s, 43 s of CPU
+newm s19 | FIND earns too much | g13 m_mid-thief80 | Thieving 80 hop 0 | step 21 of 21 at 20.05 h, takes 15.514 h | steps for GP 199 min bring 650835, 8397579 left at the end
+newm s19 | FIND hours for one piece | g13 m_mid-thief80 | Thieving 80 hop 0 | step 10 of 21 at 4.09 h, takes 4.136 h | Golbin_Mask 4.1 of 35.6 h by GOLBIN_CHIEF
+newm s19 | g13 m_mid-thief80 | Thieving 80 | first 2.9 s 37.6 h, 3 plans, 35.6 h 21 steps (of the first 20: 0 under a minute, 2 twice) | 26 s
+newm s19 | FOUND in 21 steps: [["earns too much",1],["hours for one piece",1]]
+newm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 2.9 s, anew 0 s, 29 s of CPU
+newm s20 | FIND tiny step | g6 m_fresh-gp100k | 100000 GP hop 0 | step 3 of 9 at 0.01 h, takes 0.003 h | MAN until {"t":"gp","qty":101} 11.1 s, n 2.5
+newm s20 | g6 m_fresh-gp100k | 100000 GP | first 2.3 s 2.0 h, 6 plans, 1.9 h 9 steps (of the first 20: 3 under a minute, 0 twice) | 25 s
+newm s20 | FOUND in 9 steps: [["tiny step",1]]
+newm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2.3 s, anew 0 s, 28 s of CPU
+newt s20 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 40 of 84 at 6.46 h, takes 0.095 h | differs in stock: Iron_Bar until {"t":"item","item":"Iron_Bar","qty":187} (5.7 min), then Iron_Bar until {"t":"item","item":"Iron_Bar","qty":930} (21.7 min)
+newt s20 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 6 of 84 at 0.19 h, takes 0.355 h | Mining to 35, needed 30, 21 min in all
+newt s20 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 14 of 84 at 1.59 h, takes 0.433 h | Smithing to 42, needed 15, 26 min in all
+newt s20 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 47 of 84 at 8.87 h, takes 0.197 h | Woodcutting to 29, needed 25, 27 min in all
+newt s20 | g23 kko | Ranged 70 | first slots 48>51 4.9 s 28.6 h, 5 plans, 27.9 h 84 steps (of the first 20: 2 under a minute, 0 twice) | 28 s
+newt s20 | FOUND in 84 steps: [["same twice",1],["trains more than needed",3]]
+newt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 4.9 s, anew 0 s, 31 s of CPU

@@ -1,0 +1,44 @@
+0 2026-12-27T18:07:16 machine 28
+newx s19 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 73 of 81 at 24.62 h, takes 0.219 h | differs in food,meal: combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":50} (13.1 min), then combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":55} (7.5 min)
+newx s19 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 74 of 81 at 24.84 h, takes 0.126 h | differs in food,meal: combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":55} (7.5 min), then combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":63} (11.8 min)
+newx s19 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 77 of 81 at 25.63 h, takes 0.341 h | differs in food,meal: combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":77} (20.5 min), then combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":85} (11.6 min)
+newx s19 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 78 of 81 at 25.97 h, takes 0.194 h | differs in food,meal: combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":85} (11.6 min), then combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":86} (1.5 min)
+newx s19 | FIND collects too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 56 of 81 at 20.98 h, takes 0.915 h | Raw_Beef 580, left over 182, 17 min
+newx s19 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 37 of 81 at 13.33 h, takes 0.678 h | Thieving to 66, needed 61, 418 min in all
+newx s19 | FIND gloves in stock | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 34 of 81 at 12.91 h, takes 0 h | 1000 charges of Thieving_Gloves after 32 min of ASSISTANT_COOK for money, the next step uses 500
+newx s19 | FIND gloves in stock | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 39 of 81 at 17.79 h, takes 0 h | 1000 charges of Thieving_Gloves after 227 min of LUMBERJACK for money, the next step uses 450
+newx s19 | FIND gloves in stock | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 41 of 81 at 18.28 h, takes 0 h | 2000 charges of Thieving_Gloves after 29 min of LUMBERJACK for money, the next step uses 1806
+newx s19 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first 11.4 s 32.5 h, 7 plans, 26.5 h 81 steps (of the first 20: 1 under a minute, 11 twice) | 42 s
+newx s19 | FOUND in 81 steps: [["same twice",6],["collects too much",1],["trains more than needed",1],["gloves in stock",3]]
+newx s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 11, slowest first plan 11.4 s, anew 0 s, 45 s of CPU
+oldp s19 | FIND tiny step | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune hop 0 | step 5 of 9 at 0.95 h, takes 0.002 h | Earth_Rune until {"t":"xp","skill":"Runecrafting","xp":2107.001,"level":14} 5.7 s, n 2.8
+oldp s19 | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune | first 6 s 1.9 h, 4 plans, 1.7 h 9 steps (of the first 20: 1 under a minute, 0 twice) | 40 s
+oldp s19 | FOUND in 9 steps: [["tiny step",1]]
+oldp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6 s, anew 0 s, 43 s of CPU
+newx s20 | FIND tiny step | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 41 of 95 at 6.47 h, takes 0.002 h | combat:HillGiant:Stab until {"t":"xp","skill":"Prayer","xp":4470,"level":20} 5.6 s, n 0.3
+newx s20 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 44 of 95 at 6.48 h, takes 2.019 h | Strawberry_Seed 1055, left over 1055, 579 min
+newx s20 | FIND earns too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 95 of 95 at 39.97 h, takes 0.437 h | steps for GP 409 min bring 954402, 1569908 left at the end
+newx s20 | FIND trains more than needed | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 38 of 95 at 5.26 h, takes 0.458 h | Herblore to 24, needed 5, 30 min in all
+newx s20 | FIND bought for nobody | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 82 of 95 at 24.16 h, takes 0 h | Mining_Gloves
+newx s20 | FIND made for nobody | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 47 of 95 at 9.19 h, takes 7.627 h | Strawberry_Seed 1057.18, 457.6 min
+newx s20 | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 | first slots 68>69 10.4 s 43.8 h, 4 plans, 40.4 h 95 steps (of the first 20: 5 under a minute, 0 twice) | 47 s
+newx s20 | FOUND in 95 steps: [["tiny step",1],["collects too much",1],["earns too much",1],["trains more than needed",1],["bought for nobody",1],["made for nobody",1]]
+newx s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 10.4 s, anew 0 s, 50 s of CPU
+oldm s19 | FIND collects too much | g0 m_early-all40 | all 40 hop 0 | step 3 of 166 at 0.19 h, takes 0.308 h | Stardust 18, left over 15, 15 min
+oldm s19 | FIND earns too much | g0 m_early-all40 | all 40 hop 0 | step 166 of 166 at 38.8 h, takes 0.022 h | steps for GP 69 min bring 26688, 51832 left at the end
+oldm s19 | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 149 of 166 at 37.16 h, takes 0.082 h | Steel_Bar: 1 sold at step 29, 4.9 min to collect 258
+oldm s19 | g0 m_early-all40 | all 40 | first slots 2>18>24 4.4 s 38.5 h, 3 plans, 38.8 h 166 steps (of the first 20: 2 under a minute, 0 twice) | 29 s
+oldm s19 | FOUND in 166 steps: [["collects too much",1],["earns too much",1],["sold, then collected",1]]
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 4.4 s, anew 0 s, 31 s of CPU
+oldm s19 | FIND same twice | g10 m_mid-gp50m | 50000000 GP hop 0 | step 3 of 4 at 10.76 h, takes 0.845 h | differs in pot,product,easy: Herblore_Potion until {"t":"gp","qty":2444497} (50.7 min), then Herblore_Potion until {"t":"gp","qty":50000000} (3003.6 min)
+oldm s19 | FIND trains more than needed | g10 m_mid-gp50m | 50000000 GP hop 0 | step 1 of 4 at 0 h, takes 10.725 h | Herblore to 96, needed 71, 644 min in all
+oldm s19 | g10 m_mid-gp50m | 50000000 GP | first 2.9 s 61.9 h, 5 plans, 61.7 h 4 steps (of the first 20: 0 under a minute, 1 twice) | 26 s
+oldm s19 | FOUND in 4 steps: [["same twice",1],["trains more than needed",1]]
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2.9 s, anew 0 s, 28 s of CPU
+oldm s20 | g3 m_early-smith40 | Smithing 40 | first 2 s 1.6 h, 5 plans, 1.6 h 5 steps | 25 s
+oldm s20 | FOUND in 5 steps: []
+oldm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 28 s of CPU
+oldt s20 | FIND trains more than needed | g20 kko | Fletching 80 hop 0 | step 10 of 25 at 3.28 h, takes 1.77 h | Woodcutting to 64, needed 50, 275 min in all
+oldt s20 | g20 kko | Fletching 80 | first 3.6 s 40.8 h, 3 plans, 40.7 h 25 steps (of the first 20: 2 under a minute, 0 twice) | 26 s
+oldt s20 | FOUND in 25 steps: [["trains more than needed",1]]
+oldt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 29 s of CPU
