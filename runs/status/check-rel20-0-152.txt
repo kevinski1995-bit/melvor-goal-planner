@@ -1,0 +1,20 @@
+0 2026-12-27T11:01:18 machine 8
+newsum8 | FIND names what is not there | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 111 of 176 at 73.27 h, takes 4.17 h | gear Pirates_Lost_Ring (0.75, later 1.05) for Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1210421,"level":75}
+newsum8 | FIND bank over full | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 138 of 176 at 92.96 h, takes 0.727 h | 53.0 of 51
+newsum8 | FIND bank over full | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 139 of 176 at 93.69 h, takes 0.489 h | 54.5 of 51
+newsum8 | FIND bank over full | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 140 of 176 at 94.18 h, takes 0.044 h | 54.5 of 51
+newsum8 | FIND bank over full | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 141 of 176 at 94.22 h, takes 0.43 h | 55.5 of 51
+newsum8 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 45 of 176 at 40.49 h, takes 1.875 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.5 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+newsum8 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 71 of 176 at 54.96 h, takes 0.077 h | differs in stock: Raw_Sardine until {"t":"xp","skill":"Fishing","xp":801,"level":8} (4.6 min), then Raw_Sardine until {"t":"xp","skill":"Fishing","xp":1154,"level":10} (4.0 min)
+newsum8 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 101 of 176 at 66.1 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.4 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min)
+newsum8 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 102 of 176 at 66.1 h, takes 0.023 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":793} (0.9 min)
+newsum8 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 176 at 17.46 h, takes 4.812 h | Iron_Ore: 3 sold at step 8, 288.7 min to collect 20983
+newsum8 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 51 of 176 at 43.37 h, takes 0.717 h | Mithril_Ore: 110 sold at step 38, 43.0 min to collect 2865
+newsum8 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 52 of 176 at 44.09 h, takes 3.189 h | Coal_Ore: 95 sold at step 8, 191.3 min to collect 11459
+newsum8 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 115 of 176 at 83.03 h, takes 0.577 h | Iron_Ore: 5 sold at step 44, 34.6 min to collect 1998
+newsum8 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 63 of 176 at 52.91 h, takes 0.213 h | Astrology to 42, needed 20, 24 min in all
+newsum8 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 155 of 176 at 102.37 h, takes 13.788 h | Fishing to 90, needed 85, 2119 min in all
+newsum8 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 105 of 176 at 66.41 h, takes 0.416 h | Woodcutting to 47, needed 35, 180 min in all
+newsum8 | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 | first slots 0>10>25>31 4 s 158.8 h, 3 plans, 141.5 h 176 steps (of the first 20: 2 under a minute, 5 twice) | 42 s
+newsum8 | FOUND in 176 steps: [["names what is not there",1],["bank over full",39],["same twice",8],["sold, then collected",7],["trains more than needed",3]]
+newsum8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 4 s, anew 0 s, 43 s of CPU
