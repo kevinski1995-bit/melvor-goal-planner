@@ -1,0 +1,30 @@
+0 2026-12-27T18:06:41 machine 3
+oldv s20 | FIND earns too much | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+oldv s20 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s20 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s20 | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s20 | FOUND in 33 steps: [["earns too much",1],["gloves in stock",2]]
+oldv s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 8.9 s, anew 0 s, 64 s of CPU
+oldp s19 | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones | first 5 s 5.7 h, 6 plans, 5.4 h 44 steps (of the first 20: 8 under a minute, 0 twice) | 41 s
+oldp s19 | FOUND in 44 steps: []
+oldp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 8, played after a repair 0, twice 0, slowest first plan 5 s, anew 0 s, 43 s of CPU
+newp s20 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 18 of 100 at 3.24 h, takes 0.349 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":18247,"level":33} (20.9 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":21609.849176465523,"level":34} (4.1 min)
+newp s20 | FIND tiny step | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 30 of 100 at 4.35 h, takes 0.004 h | Iron_Ore&Tin_Ore until {"t":"xp","skill":"Mining","xp":13363,"level":30} 13.0 s, n 4.6
+newp s20 | FIND earns too much | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 100 of 100 at 25.11 h, takes 0.898 h | steps for GP 262 min bring 686495, 860625 left at the end
+newp s20 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 19 of 100 at 3.59 h, takes 0.068 h | Cooking to 52, needed 17, 27 min in all
+newp s20 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 98 of 100 at 22.36 h, takes 2.744 h | Thieving to 60, needed 31, 433 min in all
+newp s20 | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed | first slots 48>51 6.8 s 30.7 h, 7 plans, 26.0 h 100 steps (of the first 20: 1 under a minute, 1 twice) | 41 s
+newp s20 | FOUND in 100 steps: [["same twice",1],["tiny step",1],["earns too much",1],["trains more than needed",2]]
+newp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 6.8 s, anew 0 s, 43 s of CPU
+oldm s19 | g6 m_fresh-gp100k | 100000 GP | first 2.5 s 1.9 h, 3 plans, 1.9 h 5 steps | 25 s
+oldm s19 | FOUND in 5 steps: []
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.5 s, anew 0 s, 28 s of CPU
+newt s19 | g7 kko | Thieving 70 + 5000000 GP | first slots 48>51 3 s 52.0 h, 6 plans, 28.0 h 28 steps (of the first 20: 0 under a minute, 2 twice) | 26 s
+newt s19 | FOUND in 28 steps: []
+newt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 3 s, anew 0 s, 28 s of CPU
+newt s20 | FIND same twice | g0 kko | 10000000 GP hop 0 | step 5 of 21 at 0.26 h, takes 0.064 h | differs in gear: combat:Mummy:Stab until {"t":"item","item":"Silver_Ruby_Necklace","qty":1} (3.8 min), then combat:Mummy:Stab until {"t":"item","item":"Gold_Emerald_Ring","qty":1} (3.3 min)
+newt s20 | FIND trains more than needed | g0 kko | 10000000 GP hop 0 | step 20 of 21 at 16.7 h, takes 0.686 h | Herblore to 82, needed 71, 176 min in all
+newt s20 | g0 kko | 10000000 GP | first slots 48>49 3.4 s 31.0 h, 4 plans, 27.5 h 21 steps (of the first 20: 2 under a minute, 0 twice) | 26 s
+newt s20 | FOUND in 21 steps: [["same twice",1],["trains more than needed",1]]
+newt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3.4 s, anew 0 s, 28 s of CPU
+
