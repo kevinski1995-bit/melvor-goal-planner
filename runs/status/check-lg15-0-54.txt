@@ -1,0 +1,17 @@
+0 2026-12-27T19:43:35 machine 0
+new s12 | STAGES 4.9 s first 378.11 | 30.9 s better 359.71 | 38.8 s better 329.04 | 44 s better 328.64 | 49.9 s better 326.40 | 65 s better 325.11 | 70.2 s better 324.75 | 74.7 s better 324.11 | 77.2 s done 324.11
+new s12 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 106 of 140 at 237.11 h, takes 3.103 h | differs in : Raw_Whale until {"t":"gp","qty":2993868} (186.2 min), then Raw_Whale until {"t":"time"} (7.8 min)
+new s12 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 4 of 140 at 0.4 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1001} 6.1 s, n 1.0
+new s12 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 127 of 140 at 257.42 h, takes 0.001 h | Raw_Whale until {"t":"gp","qty":350002} 4.4 s, n 1.0
+new s12 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 116 of 140 at 250.73 h, takes 1.213 h | Raw_Shark: 51 sold at step 42, 72.8 min to collect 2266
+new s12 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 117 of 140 at 251.95 h, takes 0.201 h | Willow_Logs: 491 sold at step 42, 12.1 min to collect 500
+new s12 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 123 of 140 at 254.01 h, takes 0.669 h | Magic_Logs: 1162 sold at step 57, 40.1 min to collect 500
+new s12 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 23 of 140 at 4.42 h, takes 1.015 h | Astrology to 55, needed 50, 93 min in all
+new s12 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 29 of 140 at 6.71 h, takes 0.275 h | Thieving to 9, needed 4, 25 min in all
+new s12 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 86 of 140 at 143.5 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+new s12 | FIND gloves in stock | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 136 of 140 at 279.18 h, takes 0 h | 3000 charges of Cooking_Gloves after 19 min of Raw_Whale for money, the next step uses 254
+new s12 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 4.9 s 378.1 h, 9 plans, 324.1 h 140 steps (of the first 20: 1 under a minute, 4 twice) | 77 s
+new s12 | FOUND in 140 steps: [["same twice",1],["tiny step",2],["sold, then collected",3],["trains more than needed",3],["gloves in stock",1]]
+new s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 4.9 s, anew 0 s, 79 s of CPU
+new s12 | AGAIN g1 75 s T 324.11 h 167 genes, slots 51
+
