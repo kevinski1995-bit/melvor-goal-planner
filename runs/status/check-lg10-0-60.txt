@@ -1,0 +1,37 @@
+0 2026-12-27T18:07:20 machine 6
+news s19 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 39 of 105 at 6.59 h, takes 0.715 h | differs in food,ch,meal: tasks:Easy:Slash until {"t":"xp","skill":"Slayer","xp":26052.203087891983,"level":36} (42.9 min), then tasks:Easy:Slash until {"t":"xp","skill":"Slayer","xp":36128.810676252426,"level":39} (59.1 min)
+news s19 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 40 of 105 at 7.3 h, takes 0.986 h | differs in sets: tasks:Easy:Slash until {"t":"xp","skill":"Slayer","xp":36128.810676252426,"level":39} (59.1 min), then tasks:Easy:Slash until {"t":"xp","skill":"Slayer","xp":49679.30025689701,"level":42} (76.3 min)
+news s19 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 42 of 105 at 9.56 h, takes 0.047 h | differs in stock: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":26} (2.8 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":118} (12.4 min)
+news s19 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 73 of 105 at 55.18 h, takes 0.012 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":219} (0.7 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":327} (0.4 min)
+news s19 | FIND tiny step | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 67 of 105 at 54.83 h, takes 0.002 h | Normal until {"t":"time"} 8.5 s, n 3.1
+news s19 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 84 of 105 at 58.05 h, takes 0.56 h | Mining to 57, needed 50, 35 min in all
+news s19 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first slots 68>69 3.9 s 97.3 h, 5 plans, 77.2 h 105 steps (of the first 20: 5 under a minute, 0 twice) | 63 s
+news s19 | FOUND in 105 steps: [["same twice",6],["tiny step",1],["trains more than needed",1]]
+news s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.9 s, anew 0 s, 64 s of CPU
+oldp s19 | FIND trains more than needed | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 24 of 26 at 29.76 h, takes 14.056 h | Thieving to 81, needed 50, 1443 min in all
+oldp s19 | FIND hours for one piece | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 2 of 26 at 0 h, takes 8.82 h | Boots_Of_Stealth 8.8 of 57.4 h by MAN
+oldp s19 | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed | first slots 68>70 9.8 s 75.3 h, 5 plans, 57.4 h 26 steps (of the first 20: 0 under a minute, 3 twice) | 40 s
+oldp s19 | FOUND in 26 steps: [["trains more than needed",1],["hours for one piece",1]]
+oldp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 9.8 s, anew 0 s, 42 s of CPU
+news s20 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first slots 68>69 2.4 s 61.4 h, 8 plans, 50.1 h 57 steps (of the first 20: 5 under a minute, 0 twice) | 44 s
+news s20 | FOUND in 57 steps: []
+news s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 45 s of CPU
+oldp s20 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 37 of 108 at 6.39 h, takes 3.614 h | differs in food,ch,meal: combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":77} (216.8 min), then combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":80} (10.2 min)
+oldp s20 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 51 of 108 at 13.65 h, takes 0.083 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":83578.23698791832,"level":48} (5.0 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":230181.89068180867,"level":58} (167.1 min)
+oldp s20 | FIND collects too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 75 of 108 at 20.49 h, takes 0.572 h | cleared:Undead_Graveyard 16, left over 25, 34 min
+oldp s20 | FIND earns too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 108 of 108 at 67.72 h, takes 6.539 h | steps for GP 108 min bring 1610, 321450 left at the end
+oldp s20 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 84 of 108 at 27.07 h, takes 0.408 h | Cooking to 59, needed 17, 206 min in all
+oldp s20 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 45 of 108 at 11.33 h, takes 0.686 h | Astrology to 42, needed 40, 61 min in all
+oldp s20 | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed | first slots 68>69 12.7 s 74.6 h, 4 plans, 74.3 h 108 steps (of the first 20: 4 under a minute, 0 twice) | 46 s
+oldp s20 | FOUND in 108 steps: [["same twice",2],["collects too much",1],["earns too much",1],["trains more than needed",2]]
+oldp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 12.7 s, anew 0 s, 48 s of CPU
+newm s19 | FIND same twice | g18 m_thief-thief70 | Thieving 70 hop 0 | step 2 of 47 at 0 h, takes 0.287 h | differs in gear: MARAUDER until {"t":"gp","qty":62072} (17.2 min), then MARAUDER until {"t":"gp","qty":100044} (21.1 min)
+newm s19 | FIND earns too much | g18 m_thief-thief70 | Thieving 70 hop 0 | step 47 of 47 at 16.87 h, takes 5.986 h | steps for GP 448 min bring 1268971, 1868891 left at the end
+newm s19 | g18 m_thief-thief70 | Thieving 70 | first slots 12>18 3.3 s 24.8 h, 6 plans, 22.9 h 47 steps (of the first 20: 0 under a minute, 10 twice) | 26 s
+newm s19 | FOUND in 47 steps: [["same twice",1],["earns too much",1]]
+newm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 10, slowest first plan 3.3 s, anew 0 s, 28 s of CPU
+newm s20 | FIND trains more than needed | g11 m_mid-slay70 | Slayer 70 hop 0 | step 2 of 36 at 0.04 h, takes 0.278 h | Mining to 70, needed 30, 17 min in all
+newm s20 | g11 m_mid-slay70 | Slayer 70 | first slots 30>54>62 2.5 s 43.9 h, 5 plans, 41.3 h 36 steps (of the first 20: 5 under a minute, 0 twice) | 28 s
+newm s20 | FOUND in 36 steps: [["trains more than needed",1]]
+newm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 2.5 s, anew 0 s, 29 s of CPU
+
