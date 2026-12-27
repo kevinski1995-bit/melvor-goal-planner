@@ -1,0 +1,10 @@
+0 2026-12-27T14:26:32 machine 0
+oldp s1 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 51 of 63 at 8.71 h, takes 1.015 h | differs in prayers,food,ch,meal,easy: combat:MasterFarmer:Slash until {"t":"xp","skill":"Strength","xp":61907.12825523333,"level":45} (60.9 min), then combat:MasterFarmer:Slash until {"t":"item","item":"Strawberry_Seed","qty":450} (156.8 min)
+oldp s1 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 8 of 63 at 0.87 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 11.6 s, n 5.8
+oldp s1 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 52 of 63 at 9.73 h, takes 2.614 h | Strawberry_Seed 1371, left over 1554, 740 min
+oldp s1 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 63 of 63 at 22.46 h, takes 5.197 h | steps for GP 62 min bring 435, 7854 left at the end
+oldp s1 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 52 of 63 at 9.73 h, takes 2.614 h | Strawberry_Seed: 17 sold at step 48, 156.8 min to collect 450
+oldp s1 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 61 of 63 at 17.49 h, takes 4.97 h | Strawberry_Seed: 33 sold at step 59, 298.2 min to collect 1560
+oldp s1 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed | first slots 48>49 9.2 s 34.0 h, 8 plans, 27.7 h 63 steps (of the first 20: 2 under a minute, 0 twice) | 62 s
+oldp s1 | FOUND in 63 steps: [["same twice",1],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",2]]
+oldp s1 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 9.2 s, anew 0 s, 64 s of CPU
