@@ -1,0 +1,15 @@
+0 2026-12-27T19:05:09 machine 1
+newb s54 | FIND same twice | g6 new | all 70 hop 0 | step 235 of 426 at 81.35 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":218} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.4 min)
+newb s54 | FIND same twice | g6 new | all 70 hop 0 | step 304 of 426 at 132.21 h, takes 0.457 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (27.4 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (36.0 min)
+newb s54 | FIND same twice | g6 new | all 70 hop 0 | step 380 of 426 at 200.02 h, takes 10.69 h | differs in easy,tabs,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":725206.715,"level":69} (641.4 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":737627,"level":70} (12.8 min)
+newb s54 | FIND tiny step | g6 new | all 70 hop 0 | step 64 of 426 at 20.33 h, takes 0 h | Raw_Poison_Fish until {"t":"gp","qty":15223} 1.0 s, n 1.0
+newb s54 | FIND collects too much | g6 new | all 70 hop 0 | step 297 of 426 at 128.09 h, takes 0.712 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s54 | FIND earns too much | g6 new | all 70 hop 0 | step 426 of 426 at 243.59 h, takes 0.47 h | steps for GP 2022 min bring 7093753, 2821492 left at the end
+newb s54 | FIND sold, then collected | g6 new | all 70 hop 0 | step 221 of 426 at 74.4 h, takes 0.198 h | Iron_Ore: 7 sold at step 63, 11.9 min to collect 1101
+newb s54 | FIND sold, then collected | g6 new | all 70 hop 0 | step 255 of 426 at 102.26 h, takes 0.59 h | Ruby: 2 sold at step 192, 35.4 min to collect 71
+newb s54 | FIND sold, then collected | g6 new | all 70 hop 0 | step 287 of 426 at 127.32 h, takes 0.084 h | Silver_Ore: 235 sold at step 192, 5.1 min to collect 344
+newb s54 | FIND sold, then collected | g6 new | all 70 hop 0 | step 336 of 426 at 169.48 h, takes 0.035 h | Gold_Ore: 793 sold at step 192, 2.1 min to collect 1214
+newb s54 | g6 new | all 70 | first slots 0>15>21>27>35>54 8.8 s 243.6 h, 5 plans, 244.1 h 426 steps (of the first 20: 0 under a minute, 2 twice) | 107 s
+newb s54 | FOUND in 426 steps: [["same twice",3],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",5]]
+newb s54 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 8.8 s, anew 0 s, 109 s of CPU
+
