@@ -1,0 +1,29 @@
+0 2026-12-27T19:02:53 machine 30
+newt s51 | FIND two in one slot | g9 kko | all 99 hop 0 | step 282 of 863 at 201.07 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+newt s51 | FIND two in one slot | g9 kko | all 99 hop 0 | step 833 of 863 at 1408.77 h, takes 0.864 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s51 | FIND two in one slot | g9 kko | all 99 hop 0 | step 833 of 863 at 1408.77 h, takes 0.864 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s51 | FIND two in one slot | g9 kko | all 99 hop 0 | step 833 of 863 at 1408.77 h, takes 0.864 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s51 | FIND same twice | g9 kko | all 99 hop 0 | step 84 of 863 at 45.06 h, takes 0.545 h | differs in stock: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (32.7 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (0.0 min)
+newt s51 | FIND same twice | g9 kko | all 99 hop 0 | step 194 of 863 at 104.26 h, takes 1.633 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (98.0 min), then Raw_Whale until {"t":"time"} (86.2 min)
+newt s51 | FIND same twice | g9 kko | all 99 hop 0 | step 206 of 863 at 127.55 h, takes 0.594 h | differs in prayers,food,meal: combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":3523.001,"level":18} (35.7 min), then combat:Tentacle:Slash until {"t":"item","item":"currency:SlayerCoins","qty":5000} (1.2 min)
+newt s51 | FIND same twice | g9 kko | all 99 hop 0 | step 209 of 863 at 128.16 h, takes 2.284 h | differs in easy,prayers,ch: combat:Cow:Slash until {"t":"time"} (137.0 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (368.8 min)
+newt s51 | FIND tiny step | g9 kko | all 99 hop 0 | step 172 of 863 at 68.37 h, takes 0.001 h | Raw_Shark until {"t":"gp","qty":286} 3.9 s, n 1.0
+newt s51 | FIND tiny step | g9 kko | all 99 hop 0 | step 555 of 863 at 821.66 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+newt s51 | FIND tiny step | g9 kko | all 99 hop 0 | step 623 of 863 at 896.44 h, takes 0.001 h | ACOLYTE until {"t":"gp","qty":906369} 2.0 s, n 1.1
+newt s51 | FIND tiny step | g9 kko | all 99 hop 0 | step 758 of 863 at 1199.73 h, takes 0 h | SQUIRE until {"t":"gp","qty":26733} 1.7 s, n 1.0
+newt s51 | FIND collects too much | g9 kko | all 99 hop 0 | step 283 of 863 at 210.24 h, takes 0.911 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+newt s51 | FIND collects too much | g9 kko | all 99 hop 0 | step 613 of 863 at 887.91 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+newt s51 | FIND collects too much | g9 kko | all 99 hop 0 | step 614 of 863 at 887.96 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+newt s51 | FIND earns too much | g9 kko | all 99 hop 0 | step 863 of 863 at 1462.23 h, takes 6.533 h | steps for GP 6455 min bring 79474913, 84628404 left at the end
+newt s51 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 100 of 863 at 47.93 h, takes 0.389 h | Tin_Ore: 3 sold at step 99, 23.3 min to collect 380
+newt s51 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 112 of 863 at 50.49 h, takes 0.469 h | Iron_Bar: 3 sold at step 107, 28.1 min to collect 1153
+newt s51 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 132 of 863 at 52.4 h, takes 0.165 h | Normal_Logs: 8 sold at step 107, 9.9 min to collect 558
+newt s51 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 287 of 863 at 218.54 h, takes 1.006 h | Raw_Magic_Fish: 135 sold at step 192, 60.4 min to collect 1758
+newt s51 | g9 kko | all 99 | first slots 48>51>12>24>35>48>65>78>100>143 13.8 s 1490.6 h, 4 plans, 1468.8 h 863 steps (of the first 20: 1 under a minute, 0 twice) | 80 s
+newt s51 | FOUND in 863 steps: [["two in one slot",6],["same twice",24],["tiny step",4],["collects too much",3],["earns too much",1],["sold, then collected",29]]
+newt s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 13.8 s, anew 0 s, 81 s of CPU
+newt s51 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 17 of 23 at 5.79 h, takes 0.179 h | Mining to 40, needed 35, 41 min in all
+newt s51 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 10 of 23 at 3.5 h, takes 0.02 h | Runecrafting to 59, needed 40, 130 min in all
+newt s51 | g17 kko | Magic 70 | first slots 48>51 2.8 s 36.9 h, 4 plans, 36.8 h 23 steps (of the first 20: 0 under a minute, 1 twice) | 40 s
+newt s51 | FOUND in 23 steps: [["trains more than needed",2]]
+newt s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2.8 s, anew 0 s, 42 s of CPU
