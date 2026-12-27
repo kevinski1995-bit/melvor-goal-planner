@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T12:33",
+ "time": "2026-12-27T12:38",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.8,
- "free": 6.7,
+ "load": 5.1,
+ "free": 6.6,
  "plans": [
-  "12:31:01 all70      264.694 -> 264.600 h 454 blocks 503 | tidy 0.06/120 stretch 0.03/159 sooner 0.00/133 guards 0.00/3 later 0.00/12 hoist 0.00/7 coins 0.00/15 unload 0.00/55 omit 0.00/28 relay 0.00/1 forgo 0.00/34 inves",
-  "12:31:52 cook10     0.541 -> 0.541 h 6 blocks 14436  0.5",
-  "12:33:07 smith90    81.185 -> 80.276 h 148 blocks 86 | tidy 0.59/30 forgo 0.09/6 looks 0.07/1 strive 0.04/31 sooner 0.04/15 stretch 0.04/17 trim 0.02/0 invest 0.01/15 omit 0.00/11 coins 0.00/0 unload 0.00/0 guards 0.00/0"
+  "12:35:21 item_Jadestone_Bolts 236.887 -> 235.245 h 389 blocks 1316 | stretch 1.15/40 tidy 0.16/10 forgo 0.14/4 later 0.10/4 looks 0.06/7 sooner 0.03/15 unload 0.01/21 relay 0.00/2 guards 0.00/1 invest 0.00/16 omit 0.00/1",
+  "12:36:12 cook30     2.351 -> 2.341 h 16 blocks 7055 mast_Trout50 2.3",
+  "12:38:15 all99m     5944.665 -> 5943.651 h 2962 blocks 32 | trim 4.86/76 coins 1.05/75 stretch 0.28/81 forgo 0.20/78 later 0.17/75 sooner 0.07/76 tidy 0.02/60 relay 0.00/0 unload 0.00/64 rotate 0.00/75 guards 0.00/75 hoi"
  ]
 }
