@@ -1,0 +1,21 @@
+0 2026-12-27T19:06:07 machine 6
+oldb s51 | FIND bank over full | g3 kko | all 70 hop 0 | step 321 of 416 at 161.66 h, takes 0.56 h | 85 of 84
+oldb s51 | FIND bank over full | g3 kko | all 70 hop 0 | step 327 of 416 at 163.29 h, takes 0.404 h | 85 of 84
+oldb s51 | FIND same twice | g3 kko | all 70 hop 0 | step 187 of 416 at 65.52 h, takes 0.153 h | differs in stock: Teak until {"t":"xp","skill":"Woodcutting","xp":107699.41235886149,"level":50} (9.2 min), then Teak until {"t":"xp","skill":"Woodcutting","xp":166636,"level":55} (139.0 min)
+oldb s51 | FIND same twice | g3 kko | all 70 hop 0 | step 213 of 416 at 82.02 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+oldb s51 | FIND same twice | g3 kko | all 70 hop 0 | step 269 of 416 at 126.14 h, takes 0.428 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+oldb s51 | FIND same twice | g3 kko | all 70 hop 0 | step 279 of 416 at 127.26 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+oldb s51 | FIND tiny step | g3 kko | all 70 hop 0 | step 406 of 416 at 234.43 h, takes 0.003 h | Air_Expert_Wizard_Boots until {"t":"xp","skill":"Runecrafting","xp":737011.674,"level":69} 10.5 s, n 5.3
+oldb s51 | FIND collects too much | g3 kko | all 70 hop 0 | step 279 of 416 at 127.26 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldb s51 | FIND earns too much | g3 kko | all 70 hop 0 | step 416 of 416 at 239.29 h, takes 0.08 h | steps for GP 2165 min bring 6957893, 2714614 left at the end
+oldb s51 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 233 of 416 at 103.8 h, takes 0.267 h | Ruby: 1 sold at step 194, 16.0 min to collect 71
+oldb s51 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 269 of 416 at 126.14 h, takes 0.428 h | Mithril_Bar: 1 sold at step 72, 25.7 min to collect 1576
+oldb s51 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 327 of 416 at 163.29 h, takes 0.404 h | Coal_Ore: 1 sold at step 181, 24.2 min to collect 12856
+oldb s51 | g3 kko | all 70 | first slots 48>64 7.6 s 239.1 h, 8 plans, 239.4 h 416 steps (of the first 20: 1 under a minute, 2 twice) | 105 s
+oldb s51 | FOUND in 416 steps: [["bank over full",2],["same twice",7],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",3]]
+oldb s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 7.6 s, anew 0 s, 107 s of CPU
+oldm s52 | FIND earns too much | g0 m_early-all40 | all 40 hop 0 | step 175 of 175 at 38.04 h, takes 0.184 h | steps for GP 169 min bring 19091, 45522 left at the end
+oldm s52 | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 154 of 175 at 35.71 h, takes 0.083 h | Steel_Bar: 1 sold at step 44, 5.0 min to collect 261
+oldm s52 | g0 m_early-all40 | all 40 | first slots 2>18>24 3.6 s 38.3 h, 3 plans, 38.2 h 175 steps (of the first 20: 0 under a minute, 2 twice) | 47 s
+oldm s52 | FOUND in 175 steps: [["earns too much",1],["sold, then collected",1]]
+oldm s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 3.6 s, anew 0 s, 49 s of CPU
