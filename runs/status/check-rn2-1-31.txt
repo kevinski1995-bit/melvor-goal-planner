@@ -1,0 +1,60 @@
+0 2026-12-27T20:58:59 machine 13
+newb s72 | STAGES 5.8 s first 133.04 | 7.4 s better 132.33 | 13.9 s better 132.21 | 35.8 s better 132.04 | 55.7 s better 131.07 | 73.6 s better 130.79 | 103 s better 127.79 | 108.5 s done 127.78
+newb s72 | FIND bank over full | g2 kko | all 60 hop 0 | step 175 of 309 at 62.96 h, takes 0.682 h | 82 of 81
+newb s72 | FIND same twice | g2 kko | all 60 hop 0 | step 47 of 309 at 23.32 h, takes 0.196 h | differs in stock: Iron_Ore&Tin_Ore until {"t":"xp","skill":"Mining","xp":7998.916146155955,"level":25} (11.7 min), then Iron_Ore&Tin_Ore until {"t":"xp","skill":"Mining","xp":13363,"level":30} (17.1 min)
+newb s72 | FIND same twice | g2 kko | all 60 hop 0 | step 113 of 309 at 39.47 h, takes 0.442 h | differs in prayers,ch: combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1154,"level":10} (26.5 min), then combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1584.001,"level":12} (7.8 min)
+newb s72 | FIND same twice | g2 kko | all 60 hop 0 | step 154 of 309 at 56.18 h, takes 0.354 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":445} (21.2 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1398} (78.8 min)
+newb s72 | FIND same twice | g2 kko | all 60 hop 0 | step 220 of 309 at 78.12 h, takes 0.803 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (48.2 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (273.4 min)
+newb s72 | FIND collects too much | g2 kko | all 60 hop 0 | step 103 of 309 at 36.42 h, takes 1.34 h | Barbarian_Gloves 0, left over 1, 80 min
+newb s72 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 161 of 309 at 58.68 h, takes 0.159 h | Tin_Ore: 144 sold at step 160, 9.5 min to collect 3431
+newb s72 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 164 of 309 at 58.87 h, takes 0.197 h | Tin_Ore: 5 sold at step 163, 11.8 min to collect 3764
+newb s72 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 184 of 309 at 66.03 h, takes 0.518 h | Steel_Bar: 21 sold at step 166, 31.1 min to collect 2179
+newb s72 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 188 of 309 at 67.24 h, takes 0.905 h | Willow_Logs: 16 sold at step 166, 54.3 min to collect 5225
+newb s72 | FIND made for nobody | g2 kko | all 60 hop 0 | step 103 of 309 at 36.42 h, takes 1.34 h | Barbarian_Gloves 1.00, 80.4 min
+newb s72 | g2 kko | all 60 | first slots 48>43>61 5.8 s 133.0 h, 8 plans, 127.8 h 309 steps (of the first 20: 0 under a minute, 2 twice) | 109 s
+newb s72 | FOUND in 309 steps: [["bank over full",1],["same twice",5],["collects too much",1],["sold, then collected",6],["made for nobody",1]]
+newb s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.8 s, anew 0 s, 111 s of CPU
+news s72 | STAGES 2.5 s first 60.67 | 5.1 s better 55.85 | 15.6 s better 51.69 | 27.4 s better 46.62 | 37.6 s better 46.06 | 42.3 s better 46.02 | 47.1 s better 45.96 | 60.6 s done 45.96
+news s72 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 54 of 76 at 36.56 h, takes 0.108 h | differs in stock: Copper_Ore&Rune_Essence until {"t":"item","item":"Copper_Ore","qty":419} (6.5 min), then Copper_Ore&Rune_Essence until {"t":"item","item":"Copper_Ore","qty":606} (8.5 min)
+news s72 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 56 of 76 at 36.81 h, takes 0.013 h | differs in inp,each: Mole until {"t":"xp","skill":"Summoning","xp":453.911276,"level":5} (0.8 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":250} (0.0 min)
+news s72 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 19 of 76 at 3.28 h, takes 0.002 h | Raw_Salmon until {"t":"xp","skill":"Fishing","xp":37224,"level":40} 6.9 s, n 1.2
+news s72 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 64 of 76 at 37.21 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+news s72 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 71 of 76 at 38.54 h, takes 0.883 h | Raw_Fanfish: 128 sold at step 39, 53.0 min to collect 727
+news s72 | FIND trains more than needed | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 67 of 76 at 37.56 h, takes 0.041 h | Mining to 34, needed 30, 23 min in all
+news s72 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>13>19>25 2.5 s 60.7 h, 8 plans, 46.0 h 76 steps (of the first 20: 3 under a minute, 8 twice) | 61 s
+news s72 | FOUND in 76 steps: [["same twice",2],["tiny step",2],["sold, then collected",1],["trains more than needed",1]]
+news s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 8, slowest first plan 2.5 s, anew 0 s, 63 s of CPU
+news s75 | STAGES 3.1 s first 101.63 | 26.3 s better 100.45 | 31.7 s better 100.30 | 64.5 s done 100.27
+news s75 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 42 of 98 at 39.65 h, takes 1.905 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (114.3 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+news s75 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 70 of 98 at 52.1 h, takes 0.054 h | differs in : Oak until {"t":"item","item":"Oak_Logs","qty":55} (3.2 min), then Oak until {"t":"time"} (3.5 min)
+news s75 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 96 of 98 at 77.26 h, takes 0.829 h | differs in gear: Anglerfish until {"t":"time"} (49.7 min), then Anglerfish until {"t":"xp","skill":"Cooking","xp":166636,"level":55} (8.3 min)
+news s75 | FIND tiny step | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 94 of 98 at 77.26 h, takes 0.004 h | Adamantite_Ore&Tin_Ore until {"t":"gp","qty":50001} 14.0 s, n 7.8
+news s75 | FIND collects too much | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 84 of 98 at 55.34 h, takes 1.759 h | Raw_Lobster 944, left over 238, 27 min
+news s75 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 98 at 17.46 h, takes 4.649 h | Iron_Ore: 7 sold at step 8, 279.0 min to collect 20003
+news s75 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 98 at 42.49 h, takes 0.753 h | Mithril_Ore: 110 sold at step 38, 45.2 min to collect 3007
+news s75 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 50 of 98 at 43.24 h, takes 3.372 h | Coal_Ore: 108 sold at step 8, 202.3 min to collect 12025
+news s75 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 89 of 98 at 58.5 h, takes 1.548 h | Fishing to 76, needed 55, 254 min in all
+news s75 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>11>31 3.1 s 101.6 h, 4 plans, 100.3 h 98 steps (of the first 20: 2 under a minute, 5 twice) | 65 s
+news s75 | FOUND in 98 steps: [["same twice",3],["tiny step",1],["collects too much",1],["sold, then collected",3],["trains more than needed",1]]
+news s75 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 3.1 s, anew 0 s, 67 s of CPU
+newx s72 | STAGES 7.6 s first 15.01 | 9.1 s better 13.49 | 17.7 s better 12.77 | 23 s better 12.14 | 28.3 s better 11.59 | 32.5 s better 11.44 | 37.3 s better 11.42 | 40.2 s better 11.40 | 41.7 s done 11.55
+newx s72 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 15 of 36 at 1.08 h, takes 0.142 h | differs in food,ch,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":96} (8.5 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":12382.2164199026,"level":29} (29.1 min)
+newx s72 | FIND collects too much | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 31 of 36 at 5.07 h, takes 2.614 h | Strawberry_Seed 230, left over 230, 157 min
+newx s72 | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed | first slots 48>51 7.6 s 15.0 h, 9 plans, 11.6 h 36 steps (of the first 20: 2 under a minute, 1 twice) | 42 s
+newx s72 | FOUND in 36 steps: [["same twice",1],["collects too much",1]]
+newx s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 7.6 s, anew 0 s, 44 s of CPU
+newm s71 | STAGES 2.3 s first 3.52 | 6.8 s better 3.52 | 10.8 s better 3.47 | 19.4 s better 3.46 | 25.1 s done 3.46
+newm s71 | g1 m_early-cook45 | Cooking 45 | first slots 2>8 2.3 s 3.5 h, 5 plans, 3.5 h 17 steps (of the first 20: 4 under a minute, 0 twice) | 25 s
+newm s71 | FOUND in 17 steps: []
+newm s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 2.3 s, anew 0 s, 27 s of CPU
+newm s72 | STAGES 3.1 s first 7.75 | 7 s better 7.54 | 25.1 s done 7.54
+newm s72 | g4 m_early-thief50 | Thieving 50 | first slots 2>10>21 3.1 s 7.8 h, 3 plans, 7.5 h 28 steps (of the first 20: 0 under a minute, 6 twice) | 25 s
+newm s72 | FOUND in 28 steps: []
+newm s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3.1 s, anew 0 s, 27 s of CPU
+newt s71 | STAGES 3.1 s first 33.57 | 7.5 s better 33.57 | 11.6 s better 32.72 | 21 s better 32.65 | 25.5 s done 32.65
+newt s71 | FIND same twice | g21 kko | Firemaking 80 hop 0 | step 17 of 27 at 12.12 h, takes 0.053 h | differs in product: Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":1154,"level":10} (3.2 min), then Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":2574.23076342293,"level":15} (5.9 min)
+newt s71 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 24 of 27 at 22.88 h, takes 0.39 h | Woodcutting to 64, needed 60, 312 min in all
+newt s71 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 21 of 27 at 13.24 h, takes 0.105 h | Herblore to 23, needed 20, 18 min in all
+newt s71 | g21 kko | Firemaking 80 | first 3.1 s 33.6 h, 5 plans, 32.6 h 27 steps (of the first 20: 1 under a minute, 3 twice) | 26 s
+newt s71 | FOUND in 27 steps: [["same twice",1],["trains more than needed",2]]
+newt s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 3.1 s, anew 0 s, 28 s of CPU
