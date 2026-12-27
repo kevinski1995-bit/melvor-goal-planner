@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T17:09",
- "stage": "check",
+ "time": "2026-12-27T17:14",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 4.2,
- "free": 12.2,
+ "jobs": 1,
+ "load": 2.3,
+ "free": 14.4,
  "plans": [
-  "16:53:32 all99m_over 5766.939 -> 5765.403 h 3203 blocks 0 | trim 6.96/78 kitchen 0.72/76 ladder 0.58/76 rungs 0.53/79 guards 0.06/94 looks 0.03/76 relay 0.00/0 hoist 0.00/76 shift 0.00/77 rotate 0.00/79 later 0.00/76 tid",
   "16:54:00 craft90    38.989 -> 38.989 h 94 blocks 525",
-  "16:54:02 rune10     0.167 -> 0.167 h 4 blocks 6828"
+  "16:54:02 rune10     0.167 -> 0.167 h 4 blocks 6828",
+  "17:14:02 round 0: 594 goals, 30 s each"
  ]
 }
