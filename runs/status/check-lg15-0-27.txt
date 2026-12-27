@@ -1,0 +1,35 @@
+0 2026-12-27T19:49:45 machine 9
+new s8 | STAGES 12.7 s first 322.93 | 14.8 s better 314.39 | 20.6 s better 312.90 | 23.5 s better 310.11 | 35 s better 303.41 | 46.1 s better 302.04 | 66 s better 293.05 | 77.4 s better 290.74 | 82.2 s done 289.20
+new s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 23 of 253 at 3.78 h, takes 0.215 h | differs in stock: Normal until {"t":"item","item":"Normal_Logs","qty":726} (12.9 min), then Normal until {"t":"item","item":"Normal_Logs","qty":2160} (53.2 min)
+new s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 82 of 253 at 25.76 h, takes 2.937 h | differs in prayers,ch,leave: combat:GiantCrab:Stab until {"t":"item","item":"currency:SlayerCoins","qty":33176} (176.2 min), then combat:GiantCrab:Stab until {"t":"item","item":"currency:SlayerCoins","qty":40504} (39.7 min)
+new s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 108 of 253 at 93.72 h, takes 0.012 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":212} (0.7 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":588} (1.3 min)
+new s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 142 of 253 at 111.33 h, takes 0.211 h | differs in stock,easy: Oak until {"t":"xp","skill":"Woodcutting","xp":46667.1385,"level":42} (12.6 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (24.3 min)
+new s8 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 76 of 253 at 16.61 h, takes 0.87 h | cleared:Undead_Graveyard 25, left over 25, 52 min
+new s8 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 181 of 253 at 137.96 h, takes 1.793 h | Anglerfish 1121, left over 325, 31 min
+new s8 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 253 of 253 at 285.41 h, takes 3.787 h | steps for GP 952 min bring 8210, 1423790 left at the end
+new s8 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 144 of 253 at 111.95 h, takes 1.1 h | Raw_Fanfish: 664 sold at step 138, 66.0 min to collect 2518
+new s8 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 219 of 253 at 157.74 h, takes 2.251 h | Amulet_of_Strength: 12 sold at step 69, 135.1 min to collect 100
+new s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 229 of 253 at 219.16 h, takes 1.192 h | Astrology to 63, needed 60, 158 min in all
+new s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 143 of 253 at 111.54 h, takes 0.404 h | Woodcutting to 43, needed 35, 66 min in all
+new s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 188 of 253 at 142.42 h, takes 10.566 h | Fishing to 92, needed 85, 897 min in all
+new s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 250 of 253 at 284.91 h, takes 0.466 h | Cooking to 65, needed 55, 28 min in all
+new s8 | FIND tool later than it could be | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 1 of 253 at 0 h, takes 0.192 h | shop:Steel_Axe, 43.2 min of work before it
+new s8 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>59 12.7 s 322.9 h, 9 plans, 289.2 h 253 steps (of the first 20: 1 under a minute, 2 twice) | 83 s
+new s8 | FOUND in 253 steps: [["same twice",7],["collects too much",2],["earns too much",1],["sold, then collected",2],["trains more than needed",4],["tool later than it could be",1]]
+new s8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 12.7 s, anew 0 s, 84 s of CPU
+new s8 | AGAIN g0 75 s T 291.15 h 287 genes, slots 59
+seedb s6 | STAGES 9.2 s first 244.20 | 39.3 s better 244.19 | 105.6 s done 244.12
+seedb s6 | FIND same twice | g6 new | all 70 hop 0 | step 231 of 428 at 85.46 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":218} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.5 min)
+seedb s6 | FIND same twice | g6 new | all 70 hop 0 | step 308 of 428 at 137.28 h, takes 0.457 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (27.4 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (36.0 min)
+seedb s6 | FIND same twice | g6 new | all 70 hop 0 | step 389 of 428 at 199.5 h, takes 11.049 h | differs in easy,tabs,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":725206.715,"level":69} (662.9 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":737627,"level":70} (12.8 min)
+seedb s6 | FIND collects too much | g6 new | all 70 hop 0 | step 267 of 428 at 117.7 h, takes 0.093 h | Elemental_Potion_III 226, left over 405, 8 min
+seedb s6 | FIND collects too much | g6 new | all 70 hop 0 | step 301 of 428 at 133.17 h, takes 0.712 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+seedb s6 | FIND earns too much | g6 new | all 70 hop 0 | step 428 of 428 at 241.51 h, takes 2.613 h | steps for GP 2227 min bring 6961782, 2895915 left at the end
+seedb s6 | FIND sold, then collected | g6 new | all 70 hop 0 | step 22 of 428 at 6.21 h, takes 4.096 h | Stardust: 1 sold at step 2, 245.8 min to collect 440
+seedb s6 | FIND sold, then collected | g6 new | all 70 hop 0 | step 217 of 428 at 78.35 h, takes 0.196 h | Iron_Ore: 6 sold at step 64, 11.8 min to collect 1295
+seedb s6 | FIND sold, then collected | g6 new | all 70 hop 0 | step 251 of 428 at 107.32 h, takes 0.148 h | Ruby: 1 sold at step 200, 8.9 min to collect 71
+seedb s6 | FIND sold, then collected | g6 new | all 70 hop 0 | step 290 of 428 at 132.02 h, takes 0.433 h | Mithril_Bar: 1 sold at step 81, 26.0 min to collect 1576
+seedb s6 | FIND gloves in stock | g6 new | all 70 hop 0 | step 97 of 428 at 34.25 h, takes 0 h | 1500 charges of Thieving_Gloves after 31 min of MAN for money, the next step uses 1038
+seedb s6 | g6 new | all 70 | first slots 0>15>27>35>57 9.2 s 244.2 h, 3 plans, 244.1 h 428 steps (of the first 20: 1 under a minute, 3 twice) | 106 s
+seedb s6 | FOUND in 428 steps: [["same twice",3],["collects too much",2],["earns too much",1],["sold, then collected",6],["gloves in stock",1]]
+seedb s6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 9.2 s, anew 0 s, 108 s of CPU
