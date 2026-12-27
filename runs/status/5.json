@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T18:48",
- "stage": "check",
+ "time": "2026-12-27T18:53",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 2.4,
- "free": 12.4,
+ "jobs": 1,
+ "load": 5.4,
+ "free": 8.1,
  "plans": [
-  "18:26:00 all99m     5923.887 -> 5923.093 h 3094 blocks 33 | rungs 4.72/77 stretch 0.23/84 tidy 0.17/76 ladder 0.03/75 rotate 0.00/75 spread 0.00/77 relay 0.00/0 forgo 0.00/77 kitchen 0.00/76 guards 0.00/84 coins 0.00/0 h",
-  "18:27:13 summ99m    1654.654 -> 1653.740 h 1063 blocks 42 | looks 0.79/16 rungs 0.06/15 unload 0.03/11 omit 0.02/11 trim 0.01/17 ladder 0.00/15 rotate 0.00/15 kitchen 0.00/19 coins 0.00/1 forgo 0.00/15",
-  "18:27:31 all99      1464.708 -> 1464.482 h 1023 blocks 128 | later 0.09/75 looks 0.06/75 tidy 0.05/75 stretch 0.02/76 hoist 0.00/85 forgo 0.00/56 relay 0.00/12 omit 0.00/86 kitchen 0.00/24 sooner 0.00/75 unload 0.00/53 t"
+  "18:52:24 thiev99m   531.476 -> 530.855 h 901 blocks 109 | hoist 0.59/9 stretch 0.03/19 tidy 0.00/11 spread 0.00/16 looks 0.00/6 sooner 0.00/16 ladder 0.00/15 coins 0.00/1 relay 0.00/0 guards 0.00/2 kitchen 0.00/0 later 0",
+  "18:52:34 wc99m      281.077 -> 281.016 h 94 blocks 947  281.1 | invest 0.02/19 sooner 0.02/15 shift 0.01/15 later 0.01/0 rungs 0.00/15 strive 0.00/15 hoist 0.00/1 guards 0.00/0 forgo 0.00/1 coins 0.00/0 spread 0.00/15 lo",
+  "18:52:58 fish99m    431.491 -> 431.488 h 89 blocks 1319 | shift 0.00/22 hoist 0.00/3 rotate 0.00/0 kitchen 0.00/0 relay 0.00/0 later 0.00/1 unload 0.00/0 tidy 0.00/3 sooner 0.00/16 rungs 0.00/15 anneal 0.00/15 invest 0.0"
  ]
 }
