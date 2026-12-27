@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T12:48",
- "stage": "check",
+ "time": "2026-12-27T12:53",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 2.8,
- "free": 11.6,
+ "jobs": 1,
+ "load": 6.2,
+ "free": 8.6,
  "plans": [
-  "12:35:29 pray60     28.164 -> 28.164 h 121 blocks 19",
-  "12:37:25 mast_Carp99 75.525 -> 75.360 h 47 blocks 1483  75.5 | hoist 0.05/10 omit 0.03/11 strive 0.02/22 later 0.00/0 sooner 0.00/15 trim 0.00/0 anneal 0.00/15 relay 0.00/1 unload 0.00/0 kitchen 0.00/1 coins 0.00/0 guard",
-  "12:37:41 all99m     5949.416 -> 5948.976 h 3040 blocks 25 | rungs 12.44/75 sooner 0.23/80 stretch 0.00/83 kitchen 0.00/79 rotate 0.00/86 omit 0.00/75 relay 0.00/0 looks 0.00/78 forgo 0.00/75 spread 0.00/84 hoist 0.00/76 "
+  "12:52:48 mast_Cave_Fish99 89.746 -> 89.655 h 57 blocks 866 | strive 0.05/46 sooner 0.04/33 omit 0.00/4 hoist 0.00/3 trim 0.00/0 anneal 0.00/19 relay 0.00/2 kitchen 0.00/0 forgo 0.00/2 invest 0.00/15 looks 0.00/0 coins 0.",
+  "12:53:04 slay70     57.204 -> 57.149 h 113 blocks 162 | tidy 0.03/12 stretch 0.02/19 strive 0.00/16 trim 0.00/0 relay 0.00/7 kitchen 0.00/1 guards 0.00/0 forgo 0.00/8 hoist 0.00/11 invest 0.00/16 looks 0.00/9 unload 0.00",
+  "12:53:17 slay80     105.766 -> 105.725 h 166 blocks 90  105.8 | sooner 0.01/15 kitchen 0.01/1 tidy 0.01/14 trim 0.00/0 forgo 0.00/10 hoist 0.00/9 strive 0.00/19 stretch 0.00/37 omit 0.00/8 coins 0.00/0 looks 0.00/0 relay"
  ]
 }
