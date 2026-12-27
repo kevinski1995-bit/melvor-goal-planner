@@ -1,0 +1,62 @@
+0 2026-12-27T17:36:56 machine 12
+olds s16 | FIND tiny step | g1 new | Woodcutting 75 + Fishing 75 hop 0 | step 51 of 54 at 26.29 h, takes 0.002 h | Maple&Mahogany until {"t":"xp","skill":"Woodcutting","xp":273742,"level":60} 7.0 s, n 1.0
+olds s16 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>14>25 1.9 s 47.7 h, 4 plans, 39.3 h 54 steps (of the first 20: 0 under a minute, 6 twice) | 41 s
+olds s16 | FOUND in 54 steps: [["tiny step",1]]
+olds s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 1.9 s, anew 0 s, 43 s of CPU
+olds s16 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 42 of 100 at 40.34 h, takes 1.875 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.5 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+olds s16 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 69 of 100 at 52.5 h, takes 0.054 h | differs in : Oak until {"t":"item","item":"Oak_Logs","qty":55} (3.2 min), then Oak until {"t":"time"} (3.5 min)
+olds s16 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 100 at 17.46 h, takes 4.744 h | Iron_Ore: 3 sold at step 8, 284.6 min to collect 20697
+olds s16 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 48 of 100 at 43.25 h, takes 0.717 h | Mithril_Ore: 110 sold at step 38, 43.0 min to collect 2865
+olds s16 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 100 at 43.97 h, takes 3.189 h | Coal_Ore: 95 sold at step 8, 191.3 min to collect 11459
+olds s16 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 90 of 100 at 59.18 h, takes 1.548 h | Fishing to 76, needed 55, 231 min in all
+olds s16 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>9>29>36 2.1 s 101.6 h, 5 plans, 101.1 h 100 steps (of the first 20: 2 under a minute, 5 twice) | 41 s
+olds s16 | FOUND in 100 steps: [["same twice",2],["sold, then collected",3],["trains more than needed",1]]
+olds s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 2.1 s, anew 0 s, 43 s of CPU
+oldp s16 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 38 of 40 at 6.21 h, takes 0.603 h | differs in food,ch,meal: combat:HillGiant:Block until {"t":"item","item":"Big_Bones","qty":112} (36.2 min), then combat:HillGiant:Block until {"t":"item","item":"Big_Bones","qty":128} (5.4 min)
+oldp s16 | g5 kko | 50 Dragon_Bones + 200 Big_Bones | first 7.2 s 10.2 h, 8 plans, 7.3 h 40 steps (of the first 20: 6 under a minute, 1 twice) | 41 s
+oldp s16 | FOUND in 40 steps: [["same twice",1]]
+oldp s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 1, slowest first plan 7.2 s, anew 0 s, 43 s of CPU
+olds s17 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 42 of 96 at 40.33 h, takes 1.875 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.5 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+olds s17 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 69 of 96 at 53.3 h, takes 0.054 h | differs in : Oak until {"t":"item","item":"Oak_Logs","qty":55} (3.2 min), then Oak until {"t":"time"} (3.5 min)
+olds s17 | FIND collects too much | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 82 of 96 at 55.77 h, takes 1.759 h | Raw_Lobster 944, left over 419, 47 min
+olds s17 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 96 at 17.46 h, takes 4.736 h | Iron_Ore: 3 sold at step 8, 284.1 min to collect 20662
+olds s17 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 96 at 43.25 h, takes 0.717 h | Mithril_Ore: 110 sold at step 38, 43.0 min to collect 2865
+olds s17 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 50 of 96 at 43.97 h, takes 3.189 h | Coal_Ore: 95 sold at step 8, 191.3 min to collect 11459
+olds s17 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 89 of 96 at 59.02 h, takes 1.548 h | Fishing to 76, needed 55, 262 min in all
+olds s17 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>7>32>38 3 s 101.6 h, 4 plans, 100.9 h 96 steps (of the first 20: 2 under a minute, 5 twice) | 43 s
+olds s17 | FOUND in 96 steps: [["same twice",2],["collects too much",1],["sold, then collected",3],["trains more than needed",1]]
+olds s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 3 s, anew 0 s, 45 s of CPU
+oldp s17 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 34 of 35 at 5.49 h, takes 0.944 h | differs in prayers,food,ch: combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":43} (56.7 min), then combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":50} (10.3 min)
+oldp s17 | g5 kko | 50 Dragon_Bones + 200 Big_Bones | first 6.9 s 8.6 h, 9 plans, 6.6 h 35 steps (of the first 20: 3 under a minute, 0 twice) | 42 s
+oldp s17 | FOUND in 35 steps: [["same twice",1]]
+oldp s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 6.9 s, anew 0 s, 44 s of CPU
+oldx s18 | FIND earns too much | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 103 of 103 at 28.48 h, takes 1.162 h | steps for GP 324 min bring 653809, 671181 left at the end
+oldx s18 | FIND trains more than needed | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 101 of 103 at 26.41 h, takes 2.068 h | Thieving to 59, needed 31, 399 min in all
+oldx s18 | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed | first slots 48>51 13 s 38.6 h, 6 plans, 29.6 h 103 steps (of the first 20: 3 under a minute, 1 twice) | 59 s
+oldx s18 | FOUND in 103 steps: [["earns too much",1],["trains more than needed",1]]
+oldx s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 13 s, anew 0 s, 60 s of CPU
+oldm s16 | g6 m_fresh-gp100k | 100000 GP | first 1.5 s 2.1 h, 4 plans, 1.9 h 5 steps | 25 s
+oldm s16 | FOUND in 5 steps: []
+oldm s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.5 s, anew 0 s, 27 s of CPU
+oldt s16 | g12 kko | Runecrafting 70 | first 3 s 22.9 h, 4 plans, 22.9 h 19 steps (of the first 20: 0 under a minute, 1 twice) | 25 s
+oldt s16 | FOUND in 19 steps: []
+oldt s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3 s, anew 0 s, 27 s of CPU
+oldm s17 | g14 m_thief-gp5m | 5000000 GP | first 2.2 s 19.0 h, 5 plans, 18.5 h 6 steps | 25 s
+oldm s17 | FOUND in 6 steps: []
+oldm s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 27 s of CPU
+oldt s17 | FIND same twice | g21 kko | Firemaking 80 hop 0 | step 19 of 30 at 12.14 h, takes 0.47 h | differs in food,meal: combat:JuniorFarmer:Slash until {"t":"item","item":"Potato_Seed","qty":117} (28.2 min), then combat:JuniorFarmer:Slash until {"t":"item","item":"Potato_Seed","qty":157} (9.8 min)
+oldt s17 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 14 of 30 at 2.93 h, takes 2.889 h | Woodcutting to 64, needed 60, 200 min in all
+oldt s17 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 24 of 30 at 13.2 h, takes 0.114 h | Herblore to 23, needed 20, 18 min in all
+oldt s17 | g21 kko | Firemaking 80 | first slots 48>50 2.9 s 33.6 h, 5 plans, 33.0 h 30 steps (of the first 20: 2 under a minute, 4 twice) | 25 s
+oldt s17 | FOUND in 30 steps: [["same twice",1],["trains more than needed",2]]
+oldt s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 2.9 s, anew 0 s, 27 s of CPU
+oldt s18 | FIND same twice | g4 kko | Cooking 90 hop 0 | step 66 of 75 at 30.1 h, takes 3.999 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":3946} (240.0 min), then Raw_Fanfish until {"t":"item","item":"Message_In_A_Bottle","qty":1} (85.4 min)
+oldt s18 | FIND tiny step | g4 kko | Cooking 90 hop 0 | step 16 of 75 at 0.76 h, takes 0.002 h | Iridan until {"t":"xp","skill":"Astrology","xp":4470,"level":20} 7.3 s, n 2.4
+oldt s18 | FIND sold, then collected | g4 kko | Cooking 90 hop 0 | step 49 of 75 at 7.17 h, takes 16.31 h | Raw_Shark: 251 sold at step 38, 978.6 min to collect 13086
+oldt s18 | FIND sold, then collected | g4 kko | Cooking 90 hop 0 | step 74 of 75 at 46.74 h, takes 6.574 h | Raw_Shark: 32 sold at step 71, 394.4 min to collect 17686
+oldt s18 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 13 of 75 at 0.23 h, takes 0.131 h | Mining to 24, needed 15, 16 min in all
+oldt s18 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 26 of 75 at 1.9 h, takes 0.686 h | Astrology to 48, needed 40, 74 min in all
+oldt s18 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 51 of 75 at 23.65 h, takes 1.161 h | Woodcutting to 47, needed 45, 118 min in all
+oldt s18 | g4 kko | Cooking 90 | first 2.8 s 97.0 h, 6 plans, 90.9 h 75 steps (of the first 20: 1 under a minute, 2 twice) | 26 s
+oldt s18 | FOUND in 75 steps: [["same twice",1],["tiny step",1],["sold, then collected",2],["trains more than needed",3]]
+oldt s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 2.8 s, anew 0 s, 27 s of CPU
