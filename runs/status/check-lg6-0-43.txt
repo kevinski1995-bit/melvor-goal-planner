@@ -1,0 +1,32 @@
+0 2026-12-27T16:12:06 machine 7
+newv s12 | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s12 | FOUND in 36 steps: []
+newv s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 8 s, anew 0 s, 63 s of CPU
+newp s11 | FIND same twice | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 40 of 69 at 5.1 h, takes 0.147 h | differs in stock: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":63} (8.8 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":210} (20.2 min)
+newp s11 | FIND earns too much | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 69 of 69 at 39.55 h, takes 2.737 h | steps for GP 144 min bring 1571, 850565 left at the end
+newp s11 | FIND trains more than needed | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 67 of 69 at 37.27 h, takes 2.28 h | Thieving to 65, needed 31, 423 min in all
+newp s11 | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds | first slots 68>69 15 s 48.8 h, 5 plans, 42.3 h 69 steps (of the first 20: 7 under a minute, 0 twice) | 56 s
+newp s11 | FOUND in 69 steps: [["same twice",1],["earns too much",1],["trains more than needed",1]]
+newp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 15 s, anew 0 s, 57 s of CPU
+newx s12 | FIND same twice | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 24 of 79 at 2.64 h, takes 0.452 h | differs in stock,food,ch: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":611} (27.1 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":715} (9.1 min)
+newx s12 | FIND same twice | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 54 of 79 at 14.91 h, takes 0.326 h | differs in food: MERCHANT until {"t":"gp","qty":93042} (19.6 min), then MERCHANT until {"t":"gp","qty":175442} (16.8 min)
+newx s12 | FIND same twice | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 74 of 79 at 21.62 h, takes 1.555 h | differs in prayers,food,ch: combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":30} (93.3 min), then combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":60} (93.9 mi
+newx s12 | FIND tiny step | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 8 of 79 at 0.23 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 4.8 s, n 2.4
+newx s12 | FIND earns too much | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 79 of 79 at 24.81 h, takes 3.176 h | steps for GP 290 min bring 492854, 926897 left at the end
+newx s12 | FIND trains more than needed | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed hop 0 | step 73 of 79 at 19.88 h, takes 1.745 h | Thieving to 59, needed 31, 329 min in all
+newx s12 | g5 kko | 60 Lemontyle_Seed + 60 Mantalyme_Seed + 60 Apple_Tree_Seeds + 60 Maple_Tree_Seed + 60 Poraxx_Seed | first 13.4 s 40.4 h, 5 plans, 28.0 h 79 steps (of the first 20: 2 under a minute, 1 twice) | 44 s
+newx s12 | FOUND in 79 steps: [["same twice",3],["tiny step",1],["earns too much",1],["trains more than needed",1]]
+newx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 13.4 s, anew 0 s, 46 s of CPU
+newm s11 | FIND same twice | g17 m_thief-sum20 | Summoning 20 hop 0 | step 6 of 8 at 0.57 h, takes 0.007 h | differs in inp,each: Mole until {"t":"xp","skill":"Summoning","xp":422.4100700321468,"level":5} (0.4 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":442} (1.1 min)
+newm s11 | g17 m_thief-sum20 | Summoning 20 | first 1.6 s 1.1 h, 6 plans, 0.9 h 8 steps (of the first 20: 2 under a minute, 1 twice) | 25 s
+newm s11 | FOUND in 8 steps: [["same twice",1]]
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 1.6 s, anew 0 s, 27 s of CPU
+newt s11 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 3 of 18 at 0 h, takes 0.506 h | Mining to 41, needed 20, 30 min in all
+newt s11 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 9 of 18 at 3.49 h, takes 0.012 h | Runecrafting to 59, needed 40, 130 min in all
+newt s11 | g17 kko | Magic 70 | first 2.6 s 37.1 h, 4 plans, 37.0 h 18 steps (of the first 20: 1 under a minute, 0 twice) | 26 s
+newt s11 | FOUND in 18 steps: [["trains more than needed",2]]
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 27 s of CPU
+newt s12 | g1 kko | Woodcutting 80 | first 3.3 s 38.6 h, 5 plans, 37.1 h 32 steps (of the first 20: 0 under a minute, 4 twice) | 27 s
+newt s12 | FOUND in 32 steps: []
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 3.3 s, anew 0 s, 29 s of CPU
+
