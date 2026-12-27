@@ -1,0 +1,72 @@
+0 2026-12-27T17:05:58 machine 0
+oldv s14 | FIND same twice | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100
+oldv s14 | FIND gloves in stock | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s14 | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s14 | FOUND in 69 steps: [["same twice",1],["gloves in stock",1]]
+oldv s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 7.6 s, anew 0 s, 63 s of CPU
+oldx s13 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 16 of 62 at 1.79 h, takes 0.08 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":6157.52587,"level":22} (4.8 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":18247,"level":33} (16.1 min)
+oldx s13 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 60 of 62 at 13.59 h, takes 0.356 h | differs in leave: combat:HillGiant:Slash until {"t":"item","item":"Big_Bones","qty":91} (21.4 min), then combat:HillGiant:Slash until {"t":"item","item":"Big_Bones","qty":184} (21.8 min)
+oldx s13 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 61 of 62 at 13.95 h, takes 0.363 h | differs in prayers: combat:HillGiant:Slash until {"t":"item","item":"Big_Bones","qty":184} (21.8 min), then combat:HillGiant:Slash until {"t":"item","item":"Big_Bones","qty":300} (30.9 min)
+oldx s13 | FIND sold, then collected | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 51 of 62 at 7.62 h, takes 0.039 h | Raw_Beef: 175 sold at step 33, 2.4 min to collect 58
+oldx s13 | FIND trains more than needed | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 29 of 62 at 3.12 h, takes 0.184 h | Mining to 33, needed 30, 20 min in all
+oldx s13 | FIND trains more than needed | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 17 of 62 at 1.87 h, takes 0.268 h | Cooking to 37, needed 17, 22 min in all
+oldx s13 | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed | first 7.7 s 16.7 h, 6 plans, 14.8 h 62 steps (of the first 20: 0 under a minute, 1 twice) | 44 s
+oldx s13 | FOUND in 62 steps: [["same twice",3],["sold, then collected",1],["trains more than needed",2]]
+oldx s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 7.7 s, anew 0 s, 46 s of CPU
+oldp s13 | FIND trains more than needed | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 18 of 37 at 1.58 h, takes 0.349 h | Cooking to 51, needed 17, 22 min in all
+oldp s13 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first 8.7 s 24.6 h, 5 plans, 14.7 h 37 steps (of the first 20: 1 under a minute, 0 twice) | 43 s
+oldp s13 | FOUND in 37 steps: [["trains more than needed",1]]
+oldp s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.7 s, anew 0 s, 44 s of CPU
+oldx s14 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 36 of 37 at 13.18 h, takes 0.209 h | differs in prayers,ch: combat:HillGiant:Slash until {"t":"item","item":"Big_Bones","qty":35} (12.5 min), then combat:HillGiant:Slash until {"t":"item","item":"Big_Bones","qty":300} (101.9 min)
+oldx s14 | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed | first 7.1 s 18.3 h, 5 plans, 15.1 h 37 steps (of the first 20: 5 under a minute, 0 twice) | 42 s
+oldx s14 | FOUND in 37 steps: [["same twice",1]]
+oldx s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 7.1 s, anew 0 s, 44 s of CPU
+oldp s14 | FIND same twice | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 31 of 46 at 3.64 h, takes 0.349 h | differs in stock,ch,easy,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":344} (20.9 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":741} (30.1 min)
+oldp s14 | FIND trains more than needed | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 24 of 46 at 1.28 h, takes 0.311 h | Cooking to 51, needed 17, 20 min in all
+oldp s14 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first slots 48>51 7.1 s 23.6 h, 6 plans, 14.3 h 46 steps (of the first 20: 3 under a minute, 0 twice) | 42 s
+oldp s14 | FOUND in 46 steps: [["same twice",1],["trains more than needed",1]]
+oldp s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 7.1 s, anew 0 s, 44 s of CPU
+oldp s15 | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune | first 5.3 s 2.0 h, 5 plans, 1.7 h 12 steps (of the first 20: 2 under a minute, 0 twice) | 41 s
+oldp s15 | FOUND in 12 steps: []
+oldp s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.3 s, anew 0 s, 44 s of CPU
+oldt s13 | FIND trains more than needed | g0 kko | 10000000 GP hop 0 | step 22 of 23 at 15.87 h, takes 1.545 h | Herblore to 82, needed 71, 230 min in all
+oldt s13 | g0 kko | 10000000 GP | first slots 48>49 3.1 s 31.5 h, 5 plans, 27.6 h 23 steps (of the first 20: 2 under a minute, 0 twice) | 27 s
+oldt s13 | FOUND in 23 steps: [["trains more than needed",1]]
+oldt s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3.1 s, anew 0 s, 29 s of CPU
+oldm s14 | g2 m_early-gp1m | 1000000 GP | first slots 2>10 2.4 s 7.3 h, 3 plans, 7.3 h 6 steps | 26 s
+oldm s14 | FOUND in 6 steps: []
+oldm s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 27 s of CPU
+oldt s14 | FIND two in one slot | g9 kko | all 99 hop 0 | step 284 of 901 at 200.38 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+oldt s14 | FIND two in one slot | g9 kko | all 99 hop 0 | step 864 of 901 at 1411.97 h, takes 0.812 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldt s14 | FIND two in one slot | g9 kko | all 99 hop 0 | step 864 of 901 at 1411.97 h, takes 0.812 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldt s14 | FIND two in one slot | g9 kko | all 99 hop 0 | step 864 of 901 at 1411.97 h, takes 0.812 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldt s14 | FIND same twice | g9 kko | all 99 hop 0 | step 166 of 901 at 68.01 h, takes 0.21 h | differs in gear: Raw_Fanfish until {"t":"time"} (12.6 min), then Raw_Fanfish until {"t":"gp","qty":300083} (36.2 min)
+oldt s14 | FIND same twice | g9 kko | all 99 hop 0 | step 190 of 901 at 102.31 h, takes 1.632 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (97.9 min), then Raw_Whale until {"t":"time"} (27.4 min)
+oldt s14 | FIND same twice | g9 kko | all 99 hop 0 | step 209 of 901 at 129.42 h, takes 2.259 h | differs in gear,prayers,ch: combat:Cow:Slash until {"t":"time"} (135.5 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (401.1 min)
+oldt s14 | FIND same twice | g9 kko | all 99 hop 0 | step 262 of 901 at 175.66 h, takes 1.188 h | differs in meal: dungeon:Frozen_Cove:Slash until {"t":"xp","skill":"Strength","xp":340043.852,"level":62} (71.3 min), then dungeon:Frozen_Cove:Slash until {"t":"item","item":"Frozen_Chest","qty":11} (3.0 min)
+oldt s14 | FIND tiny step | g9 kko | all 99 hop 0 | step 169 of 901 at 68.82 h, takes 0.001 h | GOLBIN until {"t":"gp","qty":242} 2.6 s, n 1.0
+oldt s14 | FIND tiny step | g9 kko | all 99 hop 0 | step 552 of 901 at 810.1 h, takes 0 h | Basic_Soup until {"t":"time"} 0.7 s, n 1.0
+oldt s14 | FIND tiny step | g9 kko | all 99 hop 0 | step 567 of 901 at 829.87 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+oldt s14 | FIND tiny step | g9 kko | all 99 hop 0 | step 714 of 901 at 1038.05 h, takes 0 h | LUMBERJACK until {"t":"gp","qty":1959} 1.7 s, n 1.0
+oldt s14 | FIND collects too much | g9 kko | all 99 hop 0 | step 285 of 901 at 209.55 h, takes 0.916 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+oldt s14 | FIND collects too much | g9 kko | all 99 hop 0 | step 334 of 901 at 368.3 h, takes 0.257 h | Chaos_Rune 3447, left over 28610, 16 min
+oldt s14 | FIND collects too much | g9 kko | all 99 hop 0 | step 505 of 901 at 754.52 h, takes 0.618 h | Raw_Fanfish 8198, left over 2208, 38 min
+oldt s14 | FIND collects too much | g9 kko | all 99 hop 0 | step 622 of 901 at 895.98 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+oldt s14 | FIND earns too much | g9 kko | all 99 hop 0 | step 901 of 901 at 1482.33 h, takes 8.152 h | steps for GP 7038 min bring 89921803, 49954446 left at the end
+oldt s14 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 108 of 901 at 51.19 h, takes 0.458 h | Iron_Bar: 4 sold at step 103, 27.5 min to collect 1133
+oldt s14 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 127 of 901 at 52.62 h, takes 0.238 h | Normal_Logs: 9 sold at step 103, 14.3 min to collect 554
+oldt s14 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 289 of 901 at 217.9 h, takes 1.482 h | Raw_Magic_Fish: 667 sold at step 254, 88.9 min to collect 1758
+oldt s14 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 337 of 901 at 368.65 h, takes 0.06 h | Iron_Arrows: 65 sold at step 168, 3.6 min to collect 2000
+oldt s14 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 1 of 901 at 0 h, takes 0 h | shop:Black_Fishing_Rod, 1.7 min of work before it
+oldt s14 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 1 of 901 at 0 h, takes 0 h | shop:Mithril_Fishing_Rod, 24.2 min of work before it
+oldt s14 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 131 of 901 at 52.9 h, takes 0 h | shop:Steel_Axe, 14.3 min of work before it
+oldt s14 | g9 kko | all 99 | first slots 48>51>58>12>24>35>46>69>80>102>128>147 19.5 s 1505.8 h, 5 plans, 1490.5 h 901 steps (of the first 20: 1 under a minute, 1 twice) | 85 s
+oldt s14 | FOUND in 901 steps: [["two in one slot",6],["same twice",28],["tiny step",6],["collects too much",6],["earns too much",1],["sold, then collected",23],["tool later than it could be",3]]
+oldt s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 19.5 s, anew 0 s, 87 s of CPU
+oldm s15 | FIND trains more than needed | g11 m_mid-slay70 | Slayer 70 hop 0 | step 2 of 37 at 0.04 h, takes 0.278 h | Mining to 70, needed 30, 17 min in all
+oldm s15 | g11 m_mid-slay70 | Slayer 70 | first slots 30>56 2.5 s 44.2 h, 5 plans, 41.5 h 37 steps (of the first 20: 5 under a minute, 0 twice) | 28 s
+oldm s15 | FOUND in 37 steps: [["trains more than needed",1]]
+oldm s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 2.5 s, anew 0 s, 29 s of CPU
+oldt s15 | g18 kko | Astrology 70 | first slots 48>49 1.4 s 13.4 h, 3 plans, 13.4 h 9 steps (of the first 20: 0 under a minute, 1 twice) | 25 s
+oldt s15 | FOUND in 9 steps: []
+oldt s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 1.4 s, anew 0 s, 27 s of CPU
