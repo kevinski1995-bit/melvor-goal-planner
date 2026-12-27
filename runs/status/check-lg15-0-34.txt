@@ -1,0 +1,22 @@
+0 2026-12-27T19:47:29 machine 34
+seed s9 | STAGES 13.5 s first 326.19 | 18 s better 305.76 | 25 s better 303.06 | 37.3 s better 271.96 | 48.5 s better 265.93 | 60.3 s better 264.43 | 78.6 s better 262.35 | 82.8 s done 262.18
+seed s9 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 35 of 227 at 8.97 h, takes 0.277 h | differs in stock,easy: Oak until {"t":"xp","skill":"Woodcutting","xp":46667.1385,"level":42} (16.6 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (26.5 min)
+seed s9 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 45 of 227 at 15.52 h, takes 0.091 h | differs in : Iron_Ore&Copper_Ore until {"t":"marks","mark":"Mole","qty":1} (5.5 min), then Iron_Ore&Copper_Ore until {"t":"xp","skill":"Mining","xp":13363,"level":30} (23.3 min)
+seed s9 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 59 of 227 at 28.1 h, takes 0.588 h | differs in tabs,easy: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":649} (35.3 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":712} (3.4 min)
+seed s9 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 72 of 227 at 32.02 h, takes 0.613 h | differs in tabs,easy: Raw_Lobster until {"t":"item","item":"Raw_Lobster","qty":493} (36.8 min), then Raw_Lobster until {"t":"item","item":"Raw_Lobster","qty":933} (27.7 min)
+seed s9 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 97 of 227 at 41.93 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 10.1 s, n 5.1
+seed s9 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 66 of 227 at 30.64 h, takes 0.43 h | Lobster 1834, left over 616, 25 min
+seed s9 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 116 of 227 at 45.76 h, takes 0.028 h | Silver_Bar 2012, left over 850, 25 min
+seed s9 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 142 of 227 at 52.68 h, takes 0.931 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+seed s9 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 227 of 227 at 248.02 h, takes 14.161 h | steps for GP 913 min bring 496, 1382351 left at the end
+seed s9 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 37 of 227 at 9.69 h, takes 0.283 h | Raw_Fanfish: 1077 sold at step 31, 17.0 min to collect 1818
+seed s9 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 76 of 227 at 34.5 h, takes 1.554 h | Raw_Cave_Fish: 101 sold at step 51, 93.2 min to collect 2326
+seed s9 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 170 of 227 at 122.12 h, takes 1.735 h | Astrology to 63, needed 60, 262 min in all
+seed s9 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 46 of 227 at 15.61 h, takes 0.388 h | Mining to 50, needed 40, 39 min in all
+seed s9 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 36 of 227 at 9.25 h, takes 0.442 h | Woodcutting to 43, needed 25, 179 min in all
+seed s9 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 86 of 227 at 40.69 h, takes 0.112 h | Fishing to 93, needed 85, 123 min in all
+seed s9 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>61 13.5 s 326.2 h, 8 plans, 262.2 h 227 steps (of the first 20: 1 under a minute, 2 twice) | 83 s
+seed s9 | FOUND in 227 steps: [["same twice",7],["tiny step",1],["collects too much",3],["earns too much",1],["sold, then collected",2],["trains more than needed",6]]
+seed s9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 13.5 s, anew 0 s, 85 s of CPU
+seed s9 | AGAIN g0 75 s T 262.02 h 252 genes, slots 61
+
