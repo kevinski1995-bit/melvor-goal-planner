@@ -1,0 +1,5 @@
+0 2026-12-27T11:52:36 machine 4
+newtyp | FIND same twice | g2 kko | Mining 70 + Smithing 70 hop 0 | step 14 of 33 at 2.6 h, takes 0.101 h | differs in gear: Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":4597} (6.0 min), then Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":4619} (0.9 min)
+newtyp | g2 kko | Mining 70 + Smithing 70 | first 1.6 s 25.2 h, 4 plans, 23.9 h 33 steps (of the first 20: 2 under a minute, 4 twice) | 28 s
+newtyp | FOUND in 33 steps: [["same twice",1]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 1.6 s, anew 0 s, 30 s of CPU
