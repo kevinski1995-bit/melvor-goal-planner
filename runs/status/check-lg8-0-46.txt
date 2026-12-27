@@ -1,0 +1,65 @@
+0 2026-12-27T17:07:26 machine 10
+oldv s13 | FIND earns too much | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+oldv s13 | FIND gloves in stock | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s13 | FIND gloves in stock | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s13 | FIND gloves in stock | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s13 | FIND gloves in stock | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s13 | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s13 | FOUND in 65 steps: [["earns too much",1],["gloves in stock",4]]
+oldv s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 7.2 s, anew 0 s, 63 s of CPU
+oldx s13 | FIND tiny step | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 21 of 73 at 2.2 h, takes 0.001 h | Iron_2H_Sword until {"t":"xp","skill":"Smithing","xp":9730.001,"level":27} 3.4 s, n 1.7
+oldx s13 | FIND tiny step | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 31 of 73 at 3.07 h, takes 0.002 h | combat:HillGiant:Stab until {"t":"xp","skill":"Attack","xp":37224.001,"level":40} 8.1 s, n 0.3
+oldx s13 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 42 of 73 at 5.19 h, takes 2.019 h | Strawberry_Seed 1055, left over 1055, 610 min
+oldx s13 | FIND earns too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 73 of 73 at 39.74 h, takes 0.452 h | steps for GP 196 min bring 177178, 1800645 left at the end
+oldx s13 | FIND made for nobody | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 45 of 73 at 7.92 h, takes 8.151 h | Strawberry_Seed 1057.18, 489.1 min
+oldx s13 | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 | first slots 68>69 7.3 s 43.0 h, 4 plans, 40.2 h 73 steps (of the first 20: 6 under a minute, 0 twice) | 46 s
+oldx s13 | FOUND in 73 steps: [["tiny step",2],["collects too much",1],["earns too much",1],["made for nobody",1]]
+oldx s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 7.3 s, anew 0 s, 48 s of CPU
+oldp s13 | g11 new | 100 Potato_Seed + 60 Garum_Seed | first slots 0>3 3.5 s 1.4 h, 4 plans, 1.4 h 16 steps (of the first 20: 5 under a minute, 0 twice) | 40 s
+oldp s13 | FOUND in 16 steps: []
+oldp s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 0 s, 42 s of CPU
+oldx s14 | FIND same twice | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 34 of 94 at 3.47 h, takes 0.571 h | differs in food,ch,meal: combat:Valkyrie:Block until {"t":"item","item":"Rune_2H_Sword","qty":1} (34.2 min), then combat:Valkyrie:Block until {"t":"item","item":"Rune_2H_Sword","qty":1} (21.2 min)
+oldx s14 | FIND same twice | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 60 of 94 at 19.68 h, takes 0.177 h | differs in food,easy: ASSISTANT_COOK until {"t":"gp","qty":40410} (10.6 min), then ASSISTANT_COOK until {"t":"gp","qty":137125} (24.8 min)
+oldx s14 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 38 of 94 at 5.25 h, takes 0.237 h | Bones 146, left over 417, 14 min
+oldx s14 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 43 of 94 at 6.1 h, takes 2.019 h | Strawberry_Seed 409, left over 1254, 226 min
+oldx s14 | FIND earns too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 94 of 94 at 37.01 h, takes 2.507 h | steps for GP 314 min bring 923368, 1056827 left at the end
+oldx s14 | FIND part of a piece | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 34 of 94 at 3.47 h, takes 0.571 h | 0.62 Rune_2H_Sword
+oldx s14 | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 | first slots 68>69 6.9 s 42.2 h, 5 plans, 39.5 h 94 steps (of the first 20: 6 under a minute, 0 twice) | 47 s
+oldx s14 | FOUND in 94 steps: [["same twice",2],["collects too much",2],["earns too much",1],["part of a piece",1]]
+oldx s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 6.9 s, anew 0 s, 49 s of CPU
+oldp s14 | g11 new | 100 Potato_Seed + 60 Garum_Seed | first slots 0>7 3.6 s 1.4 h, 4 plans, 1.5 h 17 steps (of the first 20: 4 under a minute, 0 twice) | 40 s
+oldp s14 | FOUND in 17 steps: []
+oldp s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 42 s of CPU
+oldp s15 | FIND earns too much | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 31 of 31 at 50.5 h, takes 6.837 h | steps for GP 589 min bring 4840812, 12297657 left at the end
+oldp s15 | FIND trains more than needed | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 28 of 31 at 29.53 h, takes 20.964 h | Thieving to 81, needed 50, 1258 min in all
+oldp s15 | FIND gloves in stock | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 25 of 31 at 22.91 h, takes 0 h | 7500 charges of Thieving_Gloves after 28 min of BOB_THE_FARMER for money, the next step uses 8229
+oldp s15 | FIND hours for one piece | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 3 of 31 at 0 h, takes 8.82 h | Boots_Of_Stealth 8.8 of 57.3 h by MAN
+oldp s15 | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed | first slots 68>71>79 10.6 s 76.7 h, 6 plans, 57.3 h 31 steps (of the first 20: 0 under a minute, 4 twice) | 41 s
+oldp s15 | FOUND in 31 steps: [["earns too much",1],["trains more than needed",1],["gloves in stock",1],["hours for one piece",1]]
+oldp s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 10.6 s, anew 0 s, 43 s of CPU
+oldm s13 | g15 m_thief-herb40 | Herblore 40 | first slots 12>23 2.2 s 4.5 h, 6 plans, 4.1 h 16 steps (of the first 20: 2 under a minute, 0 twice) | 25 s
+oldm s13 | FOUND in 16 steps: []
+oldm s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 27 s of CPU
+oldt s13 | g22 kko | Fishing 99 | first slots 48>57>73 2.2 s 50.0 h, 3 plans, 49.7 h 20 steps (of the first 20: 1 under a minute, 2 twice) | 27 s
+oldt s13 | FOUND in 20 steps: []
+oldt s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 2.2 s, anew 0 s, 29 s of CPU
+oldt s14 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 22 of 37 at 3.17 h, takes 0.141 h | Raw_Shark: 68 sold at step 16, 8.4 min to collect 330
+oldt s14 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 32 of 37 at 6.19 h, takes 0.676 h | Raw_Shark: 519 sold at step 25, 40.5 min to collect 764
+oldt s14 | FIND trains more than needed | g5 kko | Summoning 60 hop 0 | step 8 of 37 at 0.2 h, takes 0.131 h | Mining to 39, needed 30, 16 min in all
+oldt s14 | g5 kko | Summoning 60 | first 2.8 s 21.4 h, 8 plans, 10.4 h 37 steps (of the first 20: 3 under a minute, 1 twice) | 28 s
+oldt s14 | FOUND in 37 steps: [["sold, then collected",2],["trains more than needed",1]]
+oldt s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 2.8 s, anew 0 s, 30 s of CPU
+oldm s15 | FIND same twice | g7 m_fresh-shark | 200 Shark hop 0 | step 55 of 63 at 9.97 h, takes 0.101 h | differs in food: CHEF until {"t":"xp","skill":"Thieving","xp":89360.64524833777,"level":48} (6.1 min), then CHEF until {"t":"xp","skill":"Thieving","xp":91990.47501375523,"level":49} (7.5 min)
+oldm s15 | FIND tiny step | g7 m_fresh-shark | 200 Shark hop 0 | step 3 of 63 at 0.01 h, takes 0.003 h | MAN until {"t":"gp","qty":101} 11.1 s, n 2.5
+oldm s15 | FIND earns too much | g7 m_fresh-shark | 200 Shark hop 0 | step 63 of 63 at 11.52 h, takes 0.678 h | steps for GP 186 min bring 226415, 129194 left at the end
+oldm s15 | FIND trains more than needed | g7 m_fresh-shark | 200 Shark hop 0 | step 61 of 63 at 11.03 h, takes 0.487 h | Thieving to 52, needed 34, 314 min in all
+oldm s15 | g7 m_fresh-shark | 200 Shark | first slots 0>6>12>19 3.2 s 16.6 h, 6 plans, 12.2 h 63 steps (of the first 20: 8 under a minute, 0 twice) | 27 s
+oldm s15 | FOUND in 63 steps: [["same twice",1],["tiny step",1],["earns too much",1],["trains more than needed",1]]
+oldm s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 8, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 0 s, 30 s of CPU
+oldt s15 | FIND same twice | g14 new | Thieving 60 hop 0 | step 12 of 56 at 0.57 h, takes 0.035 h | differs in stock: Shrimp until {"t":"xp","skill":"Cooking","xp":276.000001,"level":4} (2.1 min), then Shrimp until {"t":"xp","skill":"Cooking","xp":388,"level":5} (1.0 min)
+oldt s15 | FIND tiny step | g14 new | Thieving 60 hop 0 | step 1 of 56 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+oldt s15 | FIND tiny step | g14 new | Thieving 60 hop 0 | step 9 of 56 at 0.51 h, takes 0.004 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154,"level":10} 13.3 s, n 2.5
+oldt s15 | FIND earns too much | g14 new | Thieving 60 hop 0 | step 56 of 56 at 13.15 h, takes 1.455 h | steps for GP 195 min bring 236981, 359884 left at the end
+oldt s15 | g14 new | Thieving 60 | first slots 0>13 3.4 s 15.5 h, 5 plans, 14.6 h 56 steps (of the first 20: 3 under a minute, 2 twice) | 26 s
+oldt s15 | FOUND in 56 steps: [["same twice",1],["tiny step",2],["earns too much",1]]
+oldt s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 3.4 s, anew 0 s, 27 s of CPU
