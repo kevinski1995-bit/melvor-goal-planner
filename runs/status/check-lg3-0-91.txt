@@ -1,0 +1,10 @@
+0 2026-12-27T13:36:45 machine 1
+xca8 | FIND bank over full | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 47 of 62 at 4.7 h, takes 0.316 h | 36.0 of 34
+xca8 | FIND bank over full | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 48 of 62 at 5.02 h, takes 0.019 h | 40.0 of 34
+xca8 | FIND bank over full | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 49 of 62 at 5.04 h, takes 0.033 h | 43.8 of 34
+xca8 | FIND bank over full | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 50 of 62 at 5.07 h, takes 0.243 h | 43.8 of 34
+xca8 | FIND same twice | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 61 of 62 at 9.05 h, takes 0.145 h | differs in food,meal: combat:MasterFarmer:Stab until {"t":"item","item":"Snape_Grass_Seed","qty":48} (8.7 min), then combat:MasterFarmer:Stab until {"t":"item","item":"Snape_Grass_Seed","qty":50} (7.3 min)
+xca8 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 36 of 62 at 4.27 h, takes 0.004 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2908.09772,"level":16} 14.2 s, n 7.1
+xca8 | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed | first slots 0>6>14 8.1 s 9.6 h, 5 plans, 9.3 h 62 steps (of the first 20: 7 under a minute, 0 twice) | 44 s
+xca8 | FOUND in 62 steps: [["bank over full",16],["same twice",1],["tiny step",1]]
+xca8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 8.1 s, anew 0 s, 46 s of CPU
