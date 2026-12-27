@@ -1,0 +1,71 @@
+0 2026-12-27T21:00:28 machine 12
+oldw s74 | STAGES 11.2 s first 325.99 | 16.1 s better 308.17 | 21.8 s better 305.02 | 32.5 s better 300.06 | 43.6 s better 295.09 | 54.1 s better 276.42 | 64.4 s better 268.72 | 75.6 s better 266.01 | 77.9 s done 265.15
+oldw s74 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 29 of 207 at 5.12 h, takes 0.029 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.7 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":795} (0.9 min)
+oldw s74 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 31 of 207 at 5.16 h, takes 0.067 h | differs in stock,easy: Oak until {"t":"xp","skill":"Woodcutting","xp":46667.1385,"level":42} (4.0 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (25.0 min)
+oldw s74 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 37 of 207 at 10.9 h, takes 0.292 h | differs in stock: Raw_Cave_Fish until {"t":"xp","skill":"Fishing","xp":1455406.8139088794,"level":76} (17.5 min), then Raw_Cave_Fish until {"t":"xp","skill":"Fishing","xp":1986068,"level":80} (224.7 min)
+oldw s74 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 41 of 207 at 15.07 h, takes 0.091 h | differs in : Iron_Ore&Copper_Ore until {"t":"marks","mark":"Mole","qty":1} (5.5 min), then Iron_Ore&Copper_Ore until {"t":"xp","skill":"Mining","xp":13363,"level":30} (23.3 min)
+oldw s74 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 75 of 207 at 49.46 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 10.1 s, n 5.1
+oldw s74 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 54 of 207 at 29.64 h, takes 1.157 h | Raw_Lobster 1772, left over 543, 21 min
+oldw s74 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 85 of 207 at 50.98 h, takes 0.585 h | currency:SlayerCoins 1019819, left over 721210, 2330 min
+oldw s74 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 122 of 207 at 58.84 h, takes 0.881 h | cleared:Undead_Graveyard 25, left over 25, 53 min
+oldw s74 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 207 of 207 at 260.69 h, takes 4.458 h | steps for GP 781 min bring 0, 632270 left at the end
+oldw s74 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 177 of 207 at 154.32 h, takes 0.636 h | Mining to 47, needed 40, 77 min in all
+oldw s74 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 22 of 207 at 2.53 h, takes 0.344 h | Astrology to 54, needed 50, 45 min in all
+oldw s74 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 32 of 207 at 5.23 h, takes 0.416 h | Woodcutting to 44, needed 35, 172 min in all
+oldw s74 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 69 of 207 at 39.8 h, takes 8.843 h | Fishing to 92, needed 85, 773 min in all
+oldw s74 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>68 11.2 s 326.0 h, 9 plans, 265.1 h 207 steps (of the first 20: 1 under a minute, 3 twice) | 78 s
+oldw s74 | FOUND in 207 steps: [["same twice",5],["tiny step",1],["collects too much",3],["earns too much",1],["trains more than needed",5]]
+oldw s74 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 11.2 s, anew 0 s, 80 s of CPU
+oldw s78 | STAGES 17.1 s first 318.99 | 40.6 s better 312.36 | 60.4 s better 306.87 | 71.7 s better 299.67 | 80.1 s done 299.35
+oldw s78 | FIND bank over full | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 116 of 271 at 63.57 h, takes 0.003 h | 57 of 56
+oldw s78 | FIND same twice | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 205 of 271 at 206.87 h, takes 6.662 h | differs in easy,gear,prayers,ch,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":949200.416,"level":72} (399.7 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":1048139.25,"level":73} (61.7 min)
+oldw s78 | FIND same twice | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 217 of 271 at 250.09 h, takes 0.089 h | differs in stock: Raw_Lobster until {"t":"xp","skill":"Fishing","xp":39863.94339852326,"level":40} (5.3 min), then Raw_Lobster until {"t":"xp","skill":"Fishing","xp":101333,"level":50} (119.8 min)
+oldw s78 | FIND same twice | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 227 of 271 at 255.54 h, takes 0.699 h | differs in stock: Willow until {"t":"xp","skill":"Woodcutting","xp":37224,"level":40} (42.0 min), then Willow until {"t":"xp","skill":"Woodcutting","xp":42051.1653,"level":41} (13.7 min)
+oldw s78 | FIND same twice | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 229 of 271 at 256.46 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.3 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.3 min)
+oldw s78 | FIND tiny step | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 14 of 271 at 2.46 h, takes 0 h | Bronze_Gloves until {"t":"xp","skill":"Smithing","xp":512.001,"level":6} 1.2 s, n 1.0
+oldw s78 | FIND tiny step | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 57 of 271 at 8.59 h, takes 0.004 h | combat:Chicken:Stab until {"t":"item","item":"Raw_Chicken","qty":3} 12.9 s, n 2.0
+oldw s78 | FIND tiny step | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 184 of 271 at 130.25 h, takes 0.001 h | dungeon:Volcanic_Cave:Slash until {"t":"time"} 2.3 s, n 0.0
+oldw s78 | FIND collects too much | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 46 of 271 at 7.01 h, takes 0.307 h | currency:SlayerCoins 325775, left over 794783, 1354 min
+oldw s78 | FIND collects too much | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 101 of 271 at 30.6 h, takes 0.808 h | cleared:Undead_Graveyard 25, left over 25, 48 min
+oldw s78 | FIND earns too much | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 271 of 271 at 289.82 h, takes 9.527 h | steps for GP 866 min bring 50812, 493056 left at the end
+oldw s78 | FIND sold, then collected | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 20 of 271 at 2.97 h, takes 0.042 h | Golden_Stardust: 2 sold at step 11, 2.5 min to collect 50
+oldw s78 | FIND sold, then collected | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 151 of 271 at 125.07 h, takes 1.545 h | Stardust: 1 sold at step 62, 92.7 min to collect 150
+oldw s78 | FIND sold, then collected | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 182 of 271 at 129.48 h, takes 0.766 h | Amulet_of_Strength: 13 sold at step 93, 45.9 min to collect 100
+oldw s78 | FIND sold, then collected | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 259 of 271 at 274.8 h, takes 0.042 h | Lobster: 300 sold at step 128, 2.5 min to collect 134
+oldw s78 | FIND trains more than needed | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 191 of 271 at 188.54 h, takes 1.439 h | Astrology to 64, needed 60, 137 min in all
+oldw s78 | FIND trains more than needed | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 12 of 271 at 2.27 h, takes 0.135 h | Mining to 47, needed 40, 16 min in all
+oldw s78 | FIND trains more than needed | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 265 of 271 at 275.29 h, takes 13.762 h | Fishing to 90, needed 85, 1871 min in all
+oldw s78 | FIND trains more than needed | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 234 of 271 at 256.74 h, takes 0.407 h | Woodcutting to 43, needed 35, 144 min in all
+oldw s78 | FIND made for nobody | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 57 of 271 at 8.59 h, takes 0.004 h | Raw_Chicken 0.05, 0.2 min
+oldw s78 | g5 new | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 0>7>15>21>28>36>59 17.1 s 319.0 h, 5 plans, 299.4 h 271 steps (of the first 20: 3 under a minute, 0 twice) | 80 s
+oldw s78 | FOUND in 271 steps: [["bank over full",1],["same twice",7],["tiny step",3],["collects too much",2],["earns too much",1],["sold, then collected",4],["trains more than needed",4],["made for nobody",1]]
+oldw s78 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 17.1 s, anew 0 s, 82 s of CPU
+olds s74 | STAGES 3.4 s first 97.45 | 16.3 s better 94.12 | 21.3 s better 93.85 | 25.5 s better 79.44 | 30.3 s better 78.96 | 39.7 s better 78.73 | 60.3 s done 78.77
+olds s74 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 71 of 71 at 77.86 h, takes 0.913 h | steps for GP 854 min bring 3814067, 5322426 left at the end
+olds s74 | FIND trains more than needed | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 38 of 71 at 45.25 h, takes 0.398 h | Mining to 34, needed 30, 24 min in all
+olds s74 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>78 3.4 s 97.5 h, 7 plans, 78.8 h 71 steps (of the first 20: 3 under a minute, 1 twice) | 61 s
+olds s74 | FOUND in 71 steps: [["earns too much",1],["trains more than needed",1]]
+olds s74 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 3.4 s, anew 0 s, 62 s of CPU
+oldx s71 | STAGES 5.4 s first 15.24 | 7.3 s better 8.65 | 13.7 s better 7.50 | 18.1 s better 6.93 | 22.5 s better 6.32 | 26.7 s better 6.29 | 40.6 s done 6.30
+oldx s71 | FIND same twice | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 21 of 24 at 5.33 h, takes 0.369 h | differs in gear: Coal_Ore&Silver_Ore until {"t":"item","item":"Coal_Ore","qty":952} (22.1 min), then Coal_Ore&Silver_Ore until {"t":"item","item":"Coal_Ore","qty":1000} (2.3 min)
+oldx s71 | FIND tiny step | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 1 of 24 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+oldx s71 | FIND tiny step | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 15 of 24 at 4.44 h, takes 0.003 h | Tin_Ore until {"t":"xp","skill":"Mining","xp":2411,"level":15} 11.7 s, n 4.1
+oldx s71 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>19 5.4 s 15.2 h, 7 plans, 6.3 h 24 steps (of the first 20: 2 under a minute, 3 twice) | 41 s
+oldx s71 | FOUND in 24 steps: [["same twice",1],["tiny step",2]]
+oldx s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 3, slowest first plan 5.4 s, anew 0 s, 42 s of CPU
+oldp s72 | STAGES 3.8 s first 6.98 | 5.3 s better 6.37 | 40.1 s done 6.37
+oldp s72 | g6 new | 200 Raw_Swordfish + 200 Raw_Lobster | first slots 0>15 3.8 s 7.0 h, 3 plans, 6.4 h 19 steps (of the first 20: 2 under a minute, 5 twice) | 40 s
+oldp s72 | FOUND in 19 steps: []
+oldp s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 3.8 s, anew 0 s, 42 s of CPU
+oldt s71 | STAGES 3.1 s first 38.70 | 7.4 s better 38.70 | 11.8 s better 37.20 | 25.4 s better 37.09 | 26.6 s done 37.09
+oldt s71 | g1 kko | Woodcutting 80 | first slots 48>49 3.1 s 38.7 h, 5 plans, 37.1 h 35 steps (of the first 20: 0 under a minute, 5 twice) | 27 s
+oldt s71 | FOUND in 35 steps: []
+oldt s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 3.1 s, anew 0 s, 28 s of CPU
+oldt s72 | STAGES 2.4 s first 29.14 | 4 s better 26.76 | 18 s better 25.76 | 32.1 s better 25.19 | 33 s done 25.19
+oldt s72 | FIND same twice | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 32 of 49 at 5.27 h, takes 0.097 h | differs in food,ch,meal: combat:Valkyrie:Stab until {"t":"item","item":"Rune_Battleaxe","qty":1} (5.8 min), then combat:Valkyrie:Stab until {"t":"item","item":"Rune_Battleaxe","qty":1} (47.4 min)
+oldt s72 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 7 of 49 at 0.34 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 5.0 s, n 2.5
+oldt s72 | FIND part of a piece | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 32 of 49 at 5.27 h, takes 0.097 h | 0.24 Rune_Battleaxe
+oldt s72 | FIND part of a piece | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 31 of 49 at 5.1 h, takes 0.167 h | 0.15 Rune_Battleaxe
+oldt s72 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>49 2.4 s 29.1 h, 5 plans, 25.2 h 49 steps (of the first 20: 3 under a minute, 0 twice) | 33 s
+oldt s72 | FOUND in 49 steps: [["same twice",1],["tiny step",1],["part of a piece",2]]
+oldt s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 35 s of CPU
