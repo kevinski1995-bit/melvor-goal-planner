@@ -1,0 +1,19 @@
+0 2026-12-27T18:40:33 machine 1
+news s21 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 58 of 84 at 33.15 h, takes 0.105 h | differs in stock,tabs: Tin_Ore until {"t":"item","item":"Tin_Ore","qty":464} (6.3 min), then Tin_Ore until {"t":"item","item":"Tin_Ore","qty":596} (5.7 min)
+news s21 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 71 of 84 at 35.17 h, takes 0.049 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":999} (2.9 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1001} (0.0 min)
+news s21 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 7 of 84 at 0.3 h, takes 0.003 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154,"level":10} 11.1 s, n 2.1
+news s21 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 56 of 84 at 33.05 h, takes 0.09 h | Copper_Ore: 26 sold at step 49, 5.4 min to collect 471
+news s21 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 58 of 84 at 33.15 h, takes 0.105 h | Tin_Ore: 61 sold at step 52, 6.3 min to collect 464
+news s21 | FIND trains more than needed | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 68 of 84 at 34.36 h, takes 0.082 h | Mining to 38, needed 30, 17 min in all
+news s21 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>24>30 2.6 s 60.5 h, 6 plans, 48.1 h 84 steps (of the first 20: 2 under a minute, 7 twice) | 41 s
+news s21 | FOUND in 84 steps: [["same twice",2],["tiny step",1],["sold, then collected",2],["trains more than needed",1]]
+news s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 7, slowest first plan 2.6 s, anew 0 s, 43 s of CPU
+newp s21 | FIND to and fro | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed hop 0 | step 12 of 31 at 0.23 h, takes 0.007 h | Beef / combat:Cow:Slash 0.4 4.1 1.6 6.8 min
+newp s21 | FIND tiny step | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed hop 0 | step 4 of 31 at 0.07 h, takes 0.003 h | Bronze_Dagger until {"t":"xp","skill":"Smithing","xp":186.09000995917754,"level":3} 9.4 s, n 4.7
+newp s21 | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed | first slots 0>6 6.3 s 7.3 h, 8 plans, 5.5 h 31 steps (of the first 20: 6 under a minute, 0 twice) | 42 s
+newp s21 | FOUND in 31 steps: [["to and fro",1],["tiny step",1]]
+newp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 6.3 s, anew 0 s, 44 s of CPU
+newt s21 | FIND tiny step | g7 kko | Thieving 70 + 5000000 GP hop 0 | step 3 of 28 at 0 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1001} 6.1 s, n 1.0
+newt s21 | g7 kko | Thieving 70 + 5000000 GP | first slots 48>49 3.1 s 51.9 h, 5 plans, 27.9 h 28 steps (of the first 20: 2 under a minute, 3 twice) | 26 s
+newt s21 | FOUND in 28 steps: [["tiny step",1]]
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 3, slowest first plan 3.1 s, anew 0 s, 27 s of CPU

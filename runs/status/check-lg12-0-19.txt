@@ -1,0 +1,22 @@
+0 2026-12-27T18:40:46 machine 1
+newb s42 | FIND same twice | g2 kko | all 60 hop 0 | step 35 of 313 at 8.66 h, takes 0.095 h | differs in gear,easy,food: GOLBIN until {"t":"gp","qty":44693} (5.7 min), then GOLBIN until {"t":"gp","qty":796790} (232.1 min)
+newb s42 | FIND same twice | g2 kko | all 60 hop 0 | step 160 of 313 at 55.4 h, takes 0.373 h | differs in stock,easy: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":304} (22.4 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":642} (28.8 min)
+newb s42 | FIND same twice | g2 kko | all 60 hop 0 | step 163 of 313 at 56.3 h, takes 0.17 h | differs in stock,tabs: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":436} (10.2 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1080} (52.0 min)
+newb s42 | FIND same twice | g2 kko | all 60 hop 0 | step 165 of 313 at 57.34 h, takes 0.055 h | differs in stock sells Bronze_Platebody 457,Leather_Boots 80,Leather_Body 93,Leather_Chaps 205,Bobbys_Pocket 28: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":982} (3.3 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":3226
+newb s42 | FIND tiny step | g2 kko | all 60 hop 0 | step 230 of 313 at 81.43 h, takes 0.003 h | combat:BanditTrainee:Rapid until {"t":"xp","skill":"Ranged","xp":13363.001,"level":30} 9.6 s, n 0.6
+newb s42 | FIND tiny step | g2 kko | all 60 hop 0 | step 295 of 313 at 115.27 h, takes 0.002 h | Mithril_Ore&Gold_Ore until {"t":"xp","skill":"Mining","xp":273742,"level":60} 6.8 s, n 3.2
+newb s42 | FIND collects too much | g2 kko | all 60 hop 0 | step 116 of 313 at 36.42 h, takes 1.619 h | Barbarian_Gloves 1, left over 1, 97 min
+newb s42 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 185 of 313 at 62.31 h, takes 0.526 h | Steel_Bar: 22 sold at step 25, 31.6 min to collect 2179
+newb s42 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 189 of 313 at 63.53 h, takes 1.067 h | Willow_Logs: 16 sold at step 25, 64.0 min to collect 5225
+newb s42 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 237 of 313 at 88.85 h, takes 0.069 h | Iron_Ore: 235 sold at step 223, 4.2 min to collect 691
+newb s42 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 238 of 313 at 88.92 h, takes 0.379 h | Iron_Bar: 377 sold at step 223, 22.7 min to collect 2037
+newb s42 | FIND gloves in stock | g2 kko | all 60 hop 0 | step 25 of 313 at 7.12 h, takes 0 h | 1000 charges of Thieving_Gloves after 56 min of GOLBIN for money, the next step uses 469
+newb s42 | FIND made for nobody | g2 kko | all 60 hop 0 | step 116 of 313 at 36.42 h, takes 1.619 h | Barbarian_Gloves 1.00, 97.2 min
+newb s42 | g2 kko | all 60 | first slots 48>51 4.2 s 127.9 h, 10 plans, 124.5 h 313 steps (of the first 20: 1 under a minute, 4 twice) | 106 s
+newb s42 | FOUND in 313 steps: [["same twice",6],["tiny step",2],["collects too much",1],["sold, then collected",6],["gloves in stock",1],["made for nobody",1]]
+newb s42 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 4.2 s, anew 0 s, 107 s of CPU
+newt s21 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 24 of 29 at 13.33 h, takes 1.427 h | Iron_Ore: 14 sold at step 16, 85.6 min to collect 5475
+newt s21 | g2 kko | Mining 70 + Smithing 70 | first 2 s 24.7 h, 4 plans, 22.7 h 29 steps (of the first 20: 2 under a minute, 2 twice) | 28 s
+newt s21 | FOUND in 29 steps: [["sold, then collected",1]]
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 2 s, anew 0 s, 30 s of CPU
+

@@ -1,0 +1,17 @@
+0 2026-12-27T18:40:40 machine 1
+newx s21 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 36 of 67 at 3.49 h, takes 0.004 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2908.09772,"level":16} 14.2 s, n 7.1
+newx s21 | FIND collects too much | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 54 of 67 at 4.61 h, takes 0.142 h | Bones 55, left over 160, 8 min
+newx s21 | FIND sold, then collected | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 21 of 67 at 1.17 h, takes 0.187 h | Raw_Chicken: 17 sold at step 12, 11.2 min to collect 84
+newx s21 | FIND sold, then collected | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 54 of 67 at 4.61 h, takes 0.142 h | Bones: 13 sold at step 12, 8.5 min to collect 189
+newx s21 | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed | first slots 0>6>13>19 7.2 s 10.1 h, 6 plans, 9.4 h 67 steps (of the first 20: 7 under a minute, 0 twice) | 44 s
+newx s21 | FOUND in 67 steps: [["tiny step",1],["collects too much",1],["sold, then collected",2]]
+newx s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 7.2 s, anew 0 s, 45 s of CPU
+newp s21 | g11 new | 100 Potato_Seed + 60 Garum_Seed | first slots 0>7 3 s 1.4 h, 3 plans, 1.4 h 17 steps (of the first 20: 4 under a minute, 0 twice) | 40 s
+newp s21 | FOUND in 17 steps: []
+newp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 3 s, anew 0 s, 42 s of CPU
+newt s21 | FIND same twice | g16 kko | Prayer 60 hop 0 | step 70 of 80 at 10.17 h, takes 0.045 h | differs in prayers,ch,meal: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":3523.001,"level":18} (2.7 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":121981.24720721332,"level":51} (83.4 min)
+newt s21 | FIND tiny step | g16 kko | Prayer 60 hop 0 | step 51 of 80 at 7.06 h, takes 0.001 h | Gold_Bar until {"t":"item","item":"Gold_Bar","qty":1} 2.0 s, n 1.0
+newt s21 | FIND earns too much | g16 kko | Prayer 60 hop 0 | step 80 of 80 at 20.94 h, takes 4.359 h | steps for GP 44 min bring 681, 53883 left at the end
+newt s21 | g16 kko | Prayer 60 | first 3.3 s 26.4 h, 6 plans, 25.3 h 80 steps (of the first 20: 1 under a minute, 1 twice) | 28 s
+newt s21 | FOUND in 80 steps: [["same twice",1],["tiny step",1],["earns too much",1]]
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 3.3 s, anew 0 s, 29 s of CPU
