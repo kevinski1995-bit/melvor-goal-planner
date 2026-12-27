@@ -424,6 +424,8 @@ function sold(P, pl, k) {
 function show(P, pl) {
 """)
 # the bonus of the Obsidian Cape (a level of defence each) is written in the code of the game, not in its data: the last one is never sold either
+# seeds are never sold (kko, 27.12. 20:34 CET), nor Bird Nests and Herb Sacks, which hold nothing else: the prices of the running game must not bring them back
+r("  { const i = T.items.indexOf('melvorF:Bank_Slot_Token'); if (i >= 0) T.sell[i] = 0 }","  T.items.forEach((x, i) => { if (/_Seeds?$|:Bird_Nest$|:Herb_Sack$/.test(x)) T.sell[i] = 0 })\n  { const i = T.items.indexOf('melvorF:Bank_Slot_Token'); if (i >= 0) T.sell[i] = 0 }")
 r("sell: T.sell, keep: T.keep,","sell: T.sell, keep: [...new Set([...T.keep, ix.item.get('melvorD:Obsidian_Cape')])].filter(i => i !== undefined),")
 # long plans: tidying a plan up and showing it takes four to eight seconds of the search. Not for one that is the same as the last one, not for one that is hardly shorter while its beginning is still being cleared up, and otherwise for a fifth of the time at most unless it is clearly shorter
 r("  let brisk = false, long = false, aired = 0; const post = (stage) => {","""  let brisk = false, long = false, aired = 0, shown = null, took = 0, last = -1e9; const post = (stage) => {
@@ -431,4 +433,6 @@ r("  let brisk = false, long = false, aired = 0; const post = (stage) => {",""" 
     const t1 = el(); try { return publish(stage) } finally { shown = best; last = el(); took = last - t1 }
   }, publish = (stage) => {""")
 r("best = P.groom(best, stage === 'first' ? 0.6 :","best = P.groom(best, stage === 'first' || long && rough ? 0.6 :")
+# the running plan lives on money that the rules no longer give (seeds are never sold): all its money steps get the way that earns fastest now, before it is judged whether it has fallen apart (Monkey 50: 75 h, repaired 284, so 153 after 1.4 s)
+r("if (P.jilt && p.T > 1.002 * m.was) p = P.jilt(p, w); if (P.score(p) < P.score(best)) best = p","if (P.jilt && p.T > 1.002 * m.was) p = P.jilt(p, w); if (P.score(p) < P.score(best)) best = p; if (P.regild && best.T > 1.05 * m.was) { p = P.regild(best, w); if (P.score(p) < P.score(best)) best = p }")
 open(p,'w').write(s); print('ok')
