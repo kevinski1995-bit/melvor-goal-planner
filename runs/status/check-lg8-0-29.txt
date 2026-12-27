@@ -1,0 +1,39 @@
+0 2026-12-27T17:08:54 machine 11
+roam977 | g0 mast_Earth_Imbued_Wand50 step 14 of 30 | Hitpoints 20 | first 2.2 s 1.4 h, 5 plans, 1.4 h 13 steps (of the first 20: 5 under a minute, 0 twice) | 8*: 1.2 -> 1.2 (0.3 s) | 1: 1.2 -> 1.2 (0.2 s) | 81 s
+roam977 | g1 item_Rune_Boots_T_G step 36 of 103 | Hitpoints 60 | first slots 0>24 2.5 s 24.0 h, 3 plans, 23.6 h 58 steps (of the first 20: 6 under a minute, 1 twice) | 1* slots 24>9: 23.5 -> 23.2 (1.2 s) | 2* slots 9>31: 23.1 -> 23.3 (2.3 s) | 84 s
+roam977 | g2 item_Chicken_Soup step 74 of 79 | mastery Crab 10 + 82 Water_Acolyte_Wizard_Robes + 6 Seaweed | first slots 0>40 3.6 s 8.2 h, 4 plans, 0.8 h 9 steps | 3*: 0.6 -> 0.6 (0.3 s) | 1*: 0.5 -> 0.5 (0.2 s) | 80 s
+roam977 | g3 item_Rune_Scimitar step 23 of 44 | 100 Seahorse + pool Fishing 2875000 | first slots 0>11>23 3 s 32.0 h, 3 plans, 29.9 h 20 steps (of the first 20: 0 under a minute, 7 twice) | 1*! slots 23>0: 29.7 -> 29.7 (0.8 s) | in 0* slots 0>23: 29.7 -> 29.6 (0.5 s) | 83 s
+roam977 | games 4 plans anew 8 bad 0 longer 0 mean change -0.09 %, small steps 11, played after a repair 0, twice 8, slowest first plan 3.6 s, anew 2.3 s, 332 s of CPU
+news s15 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 45 of 104 at 40.42 h, takes 1.875 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.5 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+news s15 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 74 of 104 at 52.59 h, takes 0.054 h | differs in : Oak until {"t":"item","item":"Oak_Logs","qty":55} (3.2 min), then Oak until {"t":"time"} (3.5 min)
+news s15 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 104 at 17.46 h, takes 4.743 h | Iron_Ore: 3 sold at step 8, 284.6 min to collect 20694
+news s15 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 51 of 104 at 43.33 h, takes 0.717 h | Mithril_Ore: 110 sold at step 38, 43.0 min to collect 2865
+news s15 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 52 of 104 at 44.04 h, takes 3.189 h | Coal_Ore: 95 sold at step 8, 191.3 min to collect 11459
+news s15 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 98 of 104 at 60.4 h, takes 1.548 h | Fishing to 76, needed 55, 287 min in all
+news s15 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>9>32>38 2.4 s 101.6 h, 3 plans, 101.2 h 104 steps (of the first 20: 2 under a minute, 5 twice) | 48 s
+news s15 | FOUND in 104 steps: [["same twice",2],["sold, then collected",3],["trains more than needed",1]]
+news s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 2.4 s, anew 0 s, 50 s of CPU
+newp s15 | FIND same twice | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 24 of 47 at 1.09 h, takes 0.021 h | differs in prayers,spell: combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1379.8485455320865,"level":11} (1.3 min), then combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1557.4200036026002,"level":11} (0.7 m
+newp s15 | FIND same twice | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 41 of 47 at 1.97 h, takes 0.502 h | differs in ch: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":341} (30.1 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":653} (27.4 min)
+newp s15 | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones | first 5.7 s 6.9 h, 8 plans, 5.6 h 47 steps (of the first 20: 9 under a minute, 0 twice) | 42 s
+newp s15 | FOUND in 47 steps: [["same twice",2]]
+newp s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 9, played after a repair 0, twice 0, slowest first plan 5.7 s, anew 0 s, 44 s of CPU
+newt s13 | g7 kko | Thieving 70 + 5000000 GP | first slots 48>51 3.9 s 52.0 h, 3 plans, 28.6 h 28 steps (of the first 20: 2 under a minute, 2 twice) | 26 s
+newt s13 | FOUND in 28 steps: []
+newt s13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 3.9 s, anew 0 s, 28 s of CPU
+newm s14 | FIND same twice | g9 m_mid-agi60 | Agility 60 hop 0 | step 4 of 15 at 0 h, takes 0.01 h | differs in : Mind_Rune until {"t":"item","item":"Mind_Rune","qty":18} (0.6 min), then Mind_Rune until {"t":"item","item":"Mind_Rune","qty":500} (7.5 min)
+newm s14 | g9 m_mid-agi60 | Agility 60 | first 1.5 s 9.6 h, 5 plans, 8.9 h 15 steps (of the first 20: 1 under a minute, 1 twice) | 25 s
+newm s14 | FOUND in 15 steps: [["same twice",1]]
+newm s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 1.5 s, anew 0 s, 27 s of CPU
+newt s14 | FIND trains more than needed | g16 kko | Prayer 60 hop 0 | step 18 of 64 at 2.06 h, takes 0.468 h | Mining to 34, needed 30, 37 min in all
+newt s14 | g16 kko | Prayer 60 | first 4.6 s 26.7 h, 6 plans, 23.6 h 64 steps (of the first 20: 3 under a minute, 0 twice) | 27 s
+newt s14 | FOUND in 64 steps: [["trains more than needed",1]]
+newt s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 0 s, 29 s of CPU
+newm s15 | FIND earns too much | g18 m_thief-thief70 | Thieving 70 hop 0 | step 45 of 45 at 19.69 h, takes 3.487 h | steps for GP 201 min bring 495488, 1436199 left at the end
+newm s15 | g18 m_thief-thief70 | Thieving 70 | first slots 12>18 3.6 s 25.0 h, 4 plans, 23.2 h 45 steps (of the first 20: 0 under a minute, 16 twice) | 26 s
+newm s15 | FOUND in 45 steps: [["earns too much",1]]
+newm s15 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 16, slowest first plan 3.6 s, anew 0 s, 28 s of CPU
+
+
+
+
