@@ -1,0 +1,16 @@
+0 2026-12-27T12:41:03 machine 2
+typ5 | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 39 of 92 at 6.22 h, takes 0.245 h | 69.5 of 68
+typ5 | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 40 of 92 at 6.46 h, takes 0.315 h | 69.5 of 68
+typ5 | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 41 of 92 at 6.78 h, takes 0.223 h | 70.5 of 68
+typ5 | FIND bank over full | g23 kko | Ranged 70 hop 0 | step 42 of 92 at 7 h, takes 0.001 h | 70.5 of 68
+typ5 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 5 of 92 at 0.05 h, takes 0.134 h | differs in stock: Copper_Ore&Tin_Ore until {"t":"xp","skill":"Mining","xp":2411,"level":15} (8.0 min), then Copper_Ore&Tin_Ore until {"t":"item","item":"Copper_Ore","qty":1043} (37.9 min)
+typ5 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 48 of 92 at 8.71 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min)
+typ5 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 49 of 92 at 8.74 h, takes 0.1 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7734} (6.0 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":9395} (1.2 min)
+typ5 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 50 of 92 at 8.84 h, takes 0.02 h | differs in stock: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":9395} (1.2 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":10598} (0.9 min)
+typ5 | FIND earns too much | g23 kko | Ranged 70 hop 0 | step 92 of 92 at 27.39 h, takes 0.449 h | steps for GP 12 min bring 61, 37472 left at the end
+typ5 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 8 of 92 at 1.37 h, takes 0.471 h | Smithing to 41, needed 15, 28 min in all
+typ5 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 46 of 92 at 8.46 h, takes 0.119 h | Woodcutting to 27, needed 25, 19 min in all
+typ5 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 68 of 92 at 12.02 h, takes 0.038 h | Cooking to 45, needed 17, 39 min in all
+typ5 | g23 kko | Ranged 70 | first 3.1 s 28.7 h, 5 plans, 27.8 h 92 steps (of the first 20: 3 under a minute, 1 twice) | 28 s
+typ5 | FOUND in 92 steps: [["bank over full",54],["same twice",6],["earns too much",1],["trains more than needed",3]]
+typ5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 3.1 s, anew 0 s, 29 s of CPU
