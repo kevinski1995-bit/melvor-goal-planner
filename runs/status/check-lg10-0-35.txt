@@ -1,0 +1,30 @@
+0 2026-12-27T18:07:10 machine 42
+oldv s19 | FIND tiny step | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 
+oldv s19 | FIND earns too much | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+oldv s19 | FIND gloves in stock | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s19 | FIND gloves in stock | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+oldv s19 | FIND bought for nobody | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seed
+oldv s19 | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s19 | FOUND in 62 steps: [["tiny step",1],["earns too much",1],["gloves in stock",2],["bought for nobody",1]]
+oldv s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 3, slowest first plan 9.9 s, anew 0 s, 65 s of CPU
+oldp s19 | g11 new | 100 Potato_Seed + 60 Garum_Seed | first slots 0>7 3.6 s 1.4 h, 5 plans, 1.5 h 17 steps (of the first 20: 4 under a minute, 0 twice) | 40 s
+oldp s19 | FOUND in 17 steps: []
+oldp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 43 s of CPU
+newx s20 | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed | first 7.4 s 18.6 h, 7 plans, 12.8 h 33 steps (of the first 20: 4 under a minute, 0 twice) | 43 s
+newx s20 | FOUND in 33 steps: []
+newx s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 7.4 s, anew 0 s, 45 s of CPU
+oldm s19 | g4 m_early-thief50 | Thieving 50 | first slots 2>10>21 3.2 s 7.6 h, 3 plans, 7.6 h 28 steps (of the first 20: 0 under a minute, 6 twice) | 26 s
+oldm s19 | FOUND in 28 steps: []
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3.2 s, anew 0 s, 28 s of CPU
+newt s19 | FIND same twice | g5 kko | Summoning 60 hop 0 | step 28 of 36 at 5.14 h, takes 0.544 h | differs in stock: Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":1858} (32.7 min), then Iron_Ore&Gold_Ore until {"t":"item","item":"Iron_Ore","qty":3493} (67.9 min)
+newt s19 | FIND same twice | g5 kko | Summoning 60 hop 0 | step 30 of 36 at 6.81 h, takes 0.008 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":149} (0.5 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1748} (5.3 min)
+newt s19 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 20 of 36 at 2.12 h, takes 0.929 h | Raw_Shark: 37 sold at step 12, 55.7 min to collect 404
+newt s19 | FIND trains more than needed | g5 kko | Summoning 60 hop 0 | step 14 of 36 at 1.13 h, takes 0.394 h | Mining to 47, needed 40, 60 min in all
+newt s19 | g5 kko | Summoning 60 | first 2.8 s 21.4 h, 7 plans, 11.4 h 36 steps (of the first 20: 5 under a minute, 4 twice) | 27 s
+newt s19 | FOUND in 36 steps: [["same twice",2],["sold, then collected",1],["trains more than needed",1]]
+newt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 4, slowest first plan 2.8 s, anew 0 s, 29 s of CPU
+newm s20 | FIND same twice | g17 m_thief-sum20 | Summoning 20 hop 0 | step 2 of 9 at 0.22 h, takes 0.003 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":60} (0.2 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":102} (0.1 min)
+newm s20 | g17 m_thief-sum20 | Summoning 20 | first 1.9 s 1.1 h, 5 plans, 1.0 h 9 steps (of the first 20: 2 under a minute, 1 twice) | 25 s
+newm s20 | FOUND in 9 steps: [["same twice",1]]
+newm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 1.9 s, anew 0 s, 28 s of CPU
+
