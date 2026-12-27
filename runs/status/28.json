@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T12:13",
+ "time": "2026-12-27T12:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.9,
- "free": 6.8,
+ "load": 4.7,
+ "free": 7,
  "plans": [
-  "12:12:40 all90      881.488 -> 880.620 h 866 blocks 263 | stretch 0.71/235 sooner 0.06/68 tidy 0.04/75 hoist 0.03/34 looks 0.01/75 trim 0.01/6 later 0.00/25 unload 0.00/55 invest 0.00/76 kitchen 0.00/20 guards 0.00/8 coi",
-  "12:13:11 mine80     18.774 -> 18.747 h 26 blocks 2317  18.8",
-  "12:13:11 mine90     36.809 -> 36.809 h 42 blocks 809"
+  "12:16:37 all99m_over 5780.095 -> 5766.939 h 3198 blocks 33 | sooner 9.03/76 rungs 5.20/76 trim 1.40/76 tidy 0.76/75 stretch 0.39/79 forgo 0.32/82 hoist 0.26/77 shift 0.12/84 guards 0.00/78 rotate 0.00/76 omit 0.00/30",
+  "12:16:54 smith20    0.530 -> 0.530 h 12 blocks 3780",
+  "12:17:24 smith30    0.999 -> 0.999 h 12 blocks 2952"
  ]
 }
