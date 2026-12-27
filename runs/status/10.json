@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T15:49",
- "stage": "check",
+ "time": "2026-12-27T15:54",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.2,
- "free": 13.9,
+ "load": 5.3,
+ "free": 7.7,
  "plans": [
-  "15:18:46 astro70    13.374 -> 13.374 h 7 blocks 13733",
-  "15:19:38 item_Priest_Hat 19.524 -> 19.502 h 126 blocks 308  19.5",
-  "15:20:09 astro80    30.429 -> 30.429 h 8 blocks 8010"
+  "15:53:03 item_Ragnar_God_Gloves 109.579 -> 108.447 h 206 blocks 77 | omit 0.55/15 stretch 0.25/20 looks 0.16/9 trim 0.08/5 strive 0.05/15 tidy 0.05/15 forgo 0.01/14 hoist 0.00/6 coins 0.00/0 later 0.00/0 relay 0.00/3 inv",
+  "15:53:15 summ50     11.316 -> 10.926 h 53 blocks 1675 mast_Leprechaun50 11.0 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "15:53:52 summ60     22.321 -> 21.342 h 56 blocks 585 | on top of it: own_astro_Qimican_s1_1 108.7 -> 108.7, own_astro_Qimican_s1_2 108.7 -> 108.7"
  ]
 }
