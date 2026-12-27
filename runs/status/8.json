@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T20:56",
- "stage": "check",
+ "time": "2026-12-27T21:01",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 9.2,
- "free": 12.3,
+ "jobs": 1,
+ "load": 5.5,
+ "free": 8.3,
  "plans": [
-  "20:30:19 fletch10   0.308 -> 0.308 h 4 blocks 4008",
-  "20:30:50 own_agi_TreeHop 29.111 -> 28.815 h 115 blocks 12",
-  "20:31:20 fletch40   2.678 -> 2.678 h 20 blocks 1499"
+  "20:59:43 own_agi_WaterTrap 29.888 -> 29.888 h 45 blocks 113",
+  "20:59:57 fletch70   20.615 -> 20.614 h 42 blocks 1993 near 20.9",
+  "21:00:35 fletch80   45.909 -> 45.907 h 43 blocks 1374  45.9"
  ]
 }
