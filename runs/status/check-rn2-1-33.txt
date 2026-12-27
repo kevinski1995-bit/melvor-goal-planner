@@ -1,0 +1,53 @@
+0 2026-12-27T21:00:19 machine 30
+newb s72 | STAGES 9.3 s first 245.32 | 19.7 s better 245.07 | 44.4 s better 246.05 | 56.8 s better 245.00 | 77.5 s better 244.87 | 107.8 s done 244.81
+newb s72 | FIND bank over full | g3 kko | all 70 hop 0 | step 144 of 408 at 52.27 h, takes 2.265 h | 69 of 68
+newb s72 | FIND bank over full | g3 kko | all 70 hop 0 | step 145 of 408 at 54.53 h, takes 9.664 h | 69 of 68
+newb s72 | FIND bank over full | g3 kko | all 70 hop 0 | step 283 of 408 at 137.08 h, takes 0.337 h | 94 of 93
+newb s72 | FIND bank over full | g3 kko | all 70 hop 0 | step 287 of 408 at 138.64 h, takes 1.658 h | 94 of 93
+newb s72 | FIND same twice | g3 kko | all 70 hop 0 | step 214 of 408 at 90.97 h, takes 0.08 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":350} (4.8 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (326.6 min)
+newb s72 | FIND same twice | g3 kko | all 70 hop 0 | step 270 of 408 at 134.99 h, takes 0.437 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1613} (26.2 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":729} (11.4 min)
+newb s72 | FIND same twice | g3 kko | all 70 hop 0 | step 280 of 408 at 136.12 h, takes 0.485 h | differs in meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s72 | FIND same twice | g3 kko | all 70 hop 0 | step 286 of 408 at 138.1 h, takes 0.539 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.4 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.5 min)
+newb s72 | FIND tiny step | g3 kko | all 70 hop 0 | step 153 of 408 at 65.43 h, takes 0.001 h | Iron_Throwing_Knife until {"t":"xp","skill":"Smithing","xp":8158.085896037063,"level":25} 5.0 s, n 2.5
+newb s72 | FIND tiny step | g3 kko | all 70 hop 0 | step 382 of 408 at 222.07 h, takes 0.001 h | Sardine until {"t":"item","item":"Coal_Ore","qty":75} 3.1 s, n 1.6
+newb s72 | FIND collects too much | g3 kko | all 70 hop 0 | step 280 of 408 at 136.12 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s72 | FIND earns too much | g3 kko | all 70 hop 0 | step 408 of 408 at 244.45 h, takes 0.36 h | steps for GP 2505 min bring 8738361, 2793020 left at the end
+newb s72 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 233 of 408 at 112.44 h, takes 0.258 h | Ruby: 2 sold at step 213, 15.5 min to collect 71
+newb s72 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 326 of 408 at 171.93 h, takes 0.39 h | Coal_Ore: 2 sold at step 213, 23.4 min to collect 12856
+newb s72 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 405 of 408 at 244.31 h, takes 0.114 h | Raw_Shark: 30 sold at step 73, 6.8 min to collect 61
+newb s72 | g3 kko | all 70 | first slots 48>73 9.3 s 245.3 h, 6 plans, 244.8 h 408 steps (of the first 20: 0 under a minute, 2 twice) | 108 s
+newb s72 | FOUND in 408 steps: [["bank over full",4],["same twice",6],["tiny step",2],["collects too much",1],["earns too much",1],["sold, then collected",3]]
+newb s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 9.3 s, anew 0 s, 110 s of CPU
+news s72 | STAGES 2 s first 47.72 | 8.3 s better 45.16 | 11.1 s better 41.08 | 13.8 s better 39.36 | 26.9 s better 39.29 | 60.4 s done 39.38
+news s72 | FIND tiny step | g1 new | Woodcutting 75 + Fishing 75 hop 0 | step 55 of 56 at 26.4 h, takes 0.002 h | Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1210421,"level":75} 7.9 s, n 1.6
+news s72 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>22 2 s 47.7 h, 6 plans, 39.4 h 56 steps (of the first 20: 0 under a minute, 6 twice) | 61 s
+news s72 | FOUND in 56 steps: [["tiny step",1]]
+news s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 2 s, anew 0 s, 62 s of CPU
+news s75 | STAGES 3.6 s first 97.43 | 7.8 s better 85.77 | 11.7 s better 77.24 | 45.9 s better 75.30 | 51.5 s better 73.65 | 56.6 s better 73.27 | 61.9 s done 73.27
+news s75 | FIND tiny step | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 19 of 92 at 1.8 h, takes 0.001 h | Iron_Ore&Rune_Essence until {"t":"xp","skill":"Mining","xp":13363,"level":30} 2.5 s, n 1.0
+news s75 | FIND earns too much | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 92 of 92 at 68.91 h, takes 4.36 h | steps for GP 314 min bring 0, 24939 left at the end
+news s75 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 78 of 92 at 44.49 h, takes 0.832 h | Mining to 56, needed 50, 64 min in all
+news s75 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 3.6 s 97.4 h, 7 plans, 73.3 h 92 steps (of the first 20: 6 under a minute, 0 twice) | 62 s
+news s75 | FOUND in 92 steps: [["tiny step",1],["earns too much",1],["trains more than needed",1]]
+news s75 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 64 s of CPU
+newp s71 | STAGES 7.1 s first 35.08 | 10.8 s better 30.69 | 21.8 s better 29.41 | 31.9 s better 29.17 | 41.4 s done 29.17
+newp s71 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 10 of 61 at 1.11 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 11.6 s, n 5.8
+newp s71 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 41 of 61 at 5.24 h, takes 0.001 h | Raw_Shark until {"t":"gp","qty":373} 2.0 s, n 1.0
+newp s71 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 51 of 61 at 8.84 h, takes 2.614 h | Strawberry_Seed 1323, left over 1423, 740 min
+newp s71 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 61 of 61 at 27.23 h, takes 1.944 h | steps for GP 94 min bring 688, 5091 left at the end
+newp s71 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed | first 7.1 s 35.1 h, 5 plans, 29.2 h 61 steps (of the first 20: 1 under a minute, 0 twice) | 42 s
+newp s71 | FOUND in 61 steps: [["tiny step",2],["collects too much",1],["earns too much",1]]
+newp s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.1 s, anew 0 s, 43 s of CPU
+newm s71 | STAGES 1.9 s first 7.32 | 6.5 s better 7.32 | 19 s better 7.29 | 25.1 s done 7.29
+newm s71 | g2 m_early-gp1m | 1000000 GP | first slots 2>10 1.9 s 7.3 h, 4 plans, 7.3 h 6 steps | 25 s
+newm s71 | FOUND in 6 steps: []
+newm s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.9 s, anew 0 s, 27 s of CPU
+newm s72 | STAGES 2.5 s first 4.36 | 7.4 s better 4.36 | 25.2 s done 4.39
+newm s72 | FIND tiny step | g5 m_fresh-att40 | Attack 40 hop 0 | step 1 of 32 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+newm s72 | g5 m_fresh-att40 | Attack 40 | first slots 0>7 2.5 s 4.4 h, 3 plans, 4.4 h 32 steps (of the first 20: 6 under a minute, 0 twice) | 25 s
+newm s72 | FOUND in 32 steps: [["tiny step",1]]
+newm s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 2.5 s, anew 0 s, 27 s of CPU
+newt s71 | STAGES 1.8 s first 50.67 | 7 s better 50.38 | 25.8 s done 50.52
+newt s71 | g22 kko | Fishing 99 | first slots 48>58>73 1.8 s 50.7 h, 3 plans, 50.5 h 22 steps (of the first 20: 0 under a minute, 4 twice) | 26 s
+newt s71 | FOUND in 22 steps: []
+newt s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 1.8 s, anew 0 s, 27 s of CPU
