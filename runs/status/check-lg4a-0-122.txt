@@ -1,0 +1,6 @@
+0 2026-12-27T14:27:57 machine 28
+oldp s3 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 20 of 49 at 0.81 h, takes 0.021 h | differs in prayers,spell: combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1375.7502809069317,"level":11} (1.3 min), then combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1551.2605670467115,"level":11} (0.7 min)
+oldp s3 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 48 of 49 at 5.68 h, takes 0.094 h | differs in food,ch,meal: combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":5} (5.6 min), then combat:GreenDragon:Stab until {"t":"item","item":"Dragon_Bones","qty":50} (59.5 min)
+oldp s3 | g5 kko | 50 Dragon_Bones + 200 Big_Bones | first 4.4 s 19.3 h, 7 plans, 6.8 h 49 steps (of the first 20: 8 under a minute, 1 twice) | 61 s
+oldp s3 | FOUND in 49 steps: [["same twice",2]]
+oldp s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 8, played after a repair 0, twice 1, slowest first plan 4.4 s, anew 0 s, 63 s of CPU

@@ -1,0 +1,5 @@
+0 2026-12-27T14:25:56 machine 28
+oldp s2 | FIND tiny step | g6 new | 200 Raw_Swordfish + 200 Raw_Lobster hop 0 | step 20 of 24 at 3.27 h, takes 0.001 h | Raw_Salmon until {"t":"xp","skill":"Fishing","xp":37224,"level":40} 2.2 s, n 1.0
+oldp s2 | g6 new | 200 Raw_Swordfish + 200 Raw_Lobster | first slots 0>8 4.2 s 7.0 h, 3 plans, 6.3 h 24 steps (of the first 20: 3 under a minute, 8 twice) | 61 s
+oldp s2 | FOUND in 24 steps: [["tiny step",1]]
+oldp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 8, slowest first plan 4.2 s, anew 0 s, 63 s of CPU

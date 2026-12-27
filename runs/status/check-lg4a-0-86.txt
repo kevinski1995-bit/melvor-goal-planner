@@ -1,0 +1,7 @@
+0 2026-12-27T14:27:36 machine 28
+oldp s2 | FIND same twice | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 19 of 49 at 1.74 h, takes 0.349 h | differs in side: Beef_Pie until {"t":"xp","skill":"Cooking","xp":18247,"level":33} (20.9 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":23442.441364351605,"level":35} (6.3 min)
+oldp s2 | FIND trains more than needed | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 20 of 49 at 2.09 h, takes 0.105 h | Cooking to 50, needed 17, 29 min in all
+oldp s2 | FIND part of a piece | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar hop 0 | step 39 of 49 at 7.12 h, takes 0.173 h | 0.16 Rune_Battleaxe
+oldp s2 | g15 kko | 200 Mithril_Bar + 100 Adamantite_Bar + 20 Runite_Bar | first 6.5 s 23.7 h, 9 plans, 14.5 h 49 steps (of the first 20: 2 under a minute, 1 twice) | 61 s
+oldp s2 | FOUND in 49 steps: [["same twice",1],["trains more than needed",1],["part of a piece",1]]
+oldp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 6.5 s, anew 0 s, 63 s of CPU
