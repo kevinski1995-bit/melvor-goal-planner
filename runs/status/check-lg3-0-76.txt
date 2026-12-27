@@ -1,0 +1,10 @@
+0 2026-12-27T13:35:11 machine 4
+typ8 | FIND names what is not there | g14 new | Thieving 60 hop 0 | step 15 of 55 at 1.43 h, takes 1.403 h | gear Jeweled_Necklace (0.02, later 2.01) for MAN until {"t":"gp","qty":100023}
+typ8 | FIND names what is not there | g14 new | Thieving 60 hop 0 | step 22 of 55 at 3.61 h, takes 0.449 h | gear Thievers_Cape (0.69, later 1.42) for MARAUDER until {"t":"gp","qty":100802}
+typ8 | FIND same twice | g14 new | Thieving 60 hop 0 | step 29 of 55 at 5.39 h, takes 0.312 h | differs in gear,food: ASSISTANT_COOK until {"t":"gp","qty":75228} (18.7 min), then ASSISTANT_COOK until {"t":"gp","qty":100010} (11.1 min)
+typ8 | FIND same twice | g14 new | Thieving 60 hop 0 | step 38 of 55 at 7.28 h, takes 0.201 h | differs in easy: ASSISTANT_COOK until {"t":"gp","qty":80391} (12.1 min), then ASSISTANT_COOK until {"t":"gp","qty":167447} (20.3 min)
+typ8 | FIND tiny step | g14 new | Thieving 60 hop 0 | step 1 of 55 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+typ8 | FIND earns too much | g14 new | Thieving 60 hop 0 | step 55 of 55 at 13.22 h, takes 1.348 h | steps for GP 441 min bring 988773, 334155 left at the end
+typ8 | g14 new | Thieving 60 | first slots 0>12 3.7 s 15.4 h, 4 plans, 14.6 h 55 steps (of the first 20: 2 under a minute, 2 twice) | 26 s
+typ8 | FOUND in 55 steps: [["names what is not there",2],["same twice",2],["tiny step",1],["earns too much",1]]
+typ8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 3.7 s, anew 0 s, 28 s of CPU
