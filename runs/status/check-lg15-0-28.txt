@@ -1,0 +1,21 @@
+0 2026-12-27T19:47:06 machine 10
+seed s8 | STAGES 11.7 s first 334.72 | 15.4 s better 327.39 | 21.1 s better 323.13 | 24.1 s better 321.81 | 35.7 s better 312.71 | 46.9 s better 300.47 | 57.8 s better 293.91 | 68.7 s better 293.50 | 78.1 s better 289.50 | 82.3 s done 288.77
+seed s8 | FIND bank over full | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 129 of 225 at 103.52 h, takes 0.053 h | 85 of 84
+seed s8 | FIND bank over full | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 130 of 225 at 103.57 h, takes 0.355 h | 85 of 84
+seed s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 46 of 225 at 7.83 h, takes 0.331 h | differs in stock sells Steel_Sword 3,Steel_Helmet 3,Steel_Boots 7,Iron_2H_Sword 11: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":123} (19.9 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":530} (55.2 min)
+seed s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 90 of 225 at 32.16 h, takes 0.492 h | differs in prayers,sets,ch: tasks:Easy:Stab until {"t":"item","item":"currency:SlayerCoins","qty":11046} (29.5 min), then tasks:Easy:Stab until {"t":"xp","skill":"Slayer","xp":101333.001,"level":50} (38.6 min)
+seed s8 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 208 of 225 at 243.18 h, takes 0.044 h | differs in inp,each: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":786} (2.6 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":963} (0.6 min)
+seed s8 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 163 of 225 at 114 h, takes 0.001 h | dungeon:Volcanic_Cave:Slash until {"t":"time"} 2.3 s, n 0.0
+seed s8 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 82 of 225 at 23.08 h, takes 0.814 h | cleared:Undead_Graveyard 25, left over 25, 49 min
+seed s8 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 205 of 225 at 235.58 h, takes 6.426 h | Message_In_A_Bottle 1, left over 1, 386 min
+seed s8 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 225 of 225 at 268.35 h, takes 20.422 h | steps for GP 378 min bring 58376, 1609014 left at the end
+seed s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 40 of 225 at 6.05 h, takes 0.261 h | Mining to 47, needed 40, 30 min in all
+seed s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 174 of 225 at 173.21 h, takes 3.07 h | Astrology to 63, needed 60, 317 min in all
+seed s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 197 of 225 at 227.74 h, takes 0.057 h | Woodcutting to 42, needed 35, 17 min in all
+seed s8 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 219 of 225 at 247.73 h, takes 11.397 h | Fishing to 93, needed 85, 964 min in all
+seed s8 | FIND made for nobody | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 205 of 225 at 235.58 h, takes 6.426 h | Message_In_A_Bottle 1.00, 385.6 min
+seed s8 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>64 11.7 s 334.7 h, 10 plans, 288.8 h 225 steps (of the first 20: 2 under a minute, 2 twice) | 83 s
+seed s8 | FOUND in 225 steps: [["bank over full",2],["same twice",3],["tiny step",1],["collects too much",2],["earns too much",1],["trains more than needed",4],["made for nobody",1]]
+seed s8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 11.7 s, anew 0 s, 84 s of CPU
+seed s8 | AGAIN g0 75 s T 289.21 h 259 genes, slots 64
+

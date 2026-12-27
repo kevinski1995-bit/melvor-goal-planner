@@ -1,0 +1,22 @@
+0 2026-12-27T19:47:03 machine 10
+seed s14 | STAGES 10.6 s first 336.90 | 14.1 s better 311.67 | 18.8 s better 311.45 | 30.9 s better 299.01 | 41.7 s better 294.40 | 52.6 s better 289.31 | 71.2 s better 286.51 | 80.1 s done 285.53
+seed s14 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 32 of 223 at 9.79 h, takes 0.068 h | differs in stock,easy: Oak until {"t":"xp","skill":"Woodcutting","xp":43208.26168127626,"level":41} (4.1 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (37.2 min)
+seed s14 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 56 of 223 at 27.13 h, takes 0.587 h | differs in tabs,easy: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":649} (35.2 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":712} (3.4 min)
+seed s14 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 62 of 223 at 30.52 h, takes 0.044 h | differs in stock,inp,each: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":786} (2.6 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":1288} (1.7 min)
+seed s14 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 66 of 223 at 31.29 h, takes 0.01 h | differs in  sells Raw_Magic_Fish 488: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":966} (0.6 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":2109} (3.8 min)
+seed s14 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 101 of 223 at 50.93 h, takes 0.002 h | Iron_Javelin_Heads until {"t":"xp","skill":"Smithing","xp":6291,"level":23} 8.7 s, n 4.4
+seed s14 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 98 of 223 at 50.36 h, takes 0.478 h | currency:SlayerCoins 295002, left over 350074, 1368 min
+seed s14 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 142 of 223 at 69.73 h, takes 0.8 h | cleared:Undead_Graveyard 25, left over 25, 48 min
+seed s14 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 223 of 223 at 282.06 h, takes 3.464 h | steps for GP 1581 min bring 9957, 1749758 left at the end
+seed s14 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 34 of 223 at 10.47 h, takes 1.876 h | Raw_Fanfish: 1114 sold at step 31, 112.6 min to collect 3472
+seed s14 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 77 of 223 at 35.35 h, takes 0.36 h | Raw_Cave_Fish: 24 sold at step 49, 21.6 min to collect 260
+seed s14 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 194 of 223 at 162.08 h, takes 0.042 h | Steel_Bar: 2 sold at step 120, 2.5 min to collect 153
+seed s14 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 33 of 223 at 9.85 h, takes 0.619 h | Woodcutting to 43, needed 35, 171 min in all
+seed s14 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 178 of 223 at 159.44 h, takes 0.688 h | Mining to 50, needed 40, 89 min in all
+seed s14 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 59 of 223 at 27.77 h, takes 0.79 h | Cooking to 57, needed 50, 47 min in all
+seed s14 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 81 of 223 at 37.13 h, takes 10.373 h | Fishing to 93, needed 85, 622 min in all
+seed s14 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>67 10.6 s 336.9 h, 8 plans, 285.5 h 223 steps (of the first 20: 2 under a minute, 4 twice) | 80 s
+seed s14 | FOUND in 223 steps: [["same twice",6],["tiny step",1],["collects too much",2],["earns too much",1],["sold, then collected",3],["trains more than needed",5]]
+seed s14 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 10.6 s, anew 0 s, 82 s of CPU
+seed s14 | AGAIN g0 75 s T 289.47 h 290 genes, slots 67
+

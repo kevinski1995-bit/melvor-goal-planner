@@ -1,0 +1,21 @@
+0 2026-12-27T19:47:05 machine 10
+seed s11 | STAGES 11.5 s first 334.72 | 15.2 s better 327.39 | 20.7 s better 323.12 | 23.4 s better 321.81 | 34.9 s better 314.94 | 46.2 s better 296.95 | 65.3 s better 285.38 | 76.2 s better 278.88 | 79.8 s done 277.70
+seed s11 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 46 of 240 at 7.36 h, takes 0.059 h | differs in stock,gear: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":25} (3.6 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":530} (69.2 min)
+seed s11 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 198 of 240 at 179.89 h, takes 7.758 h | differs in easy,gear,prayers,ch,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":949200.416,"level":72} (465.5 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":1048139.25,"level":73} (63.0 min)
+seed s11 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 215 of 240 at 227.54 h, takes 1.111 h | differs in tabs: Raw_Cave_Fish until {"t":"marks","mark":"Octopus","qty":6} (66.7 min), then Raw_Cave_Fish until {"t":"xp","skill":"Fishing","xp":1986068,"level":80} (217.0 min)
+seed s11 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 225 of 240 at 239.62 h, takes 0.044 h | differs in inp,each: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":786} (2.6 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":963} (0.6 min)
+seed s11 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 7 of 240 at 1.74 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":251} 7.9 s, n 1.0
+seed s11 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 81 of 240 at 21.83 h, takes 0.823 h | cleared:Undead_Graveyard 25, left over 25, 49 min
+seed s11 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 221 of 240 at 232.69 h, takes 5.613 h | Message_In_A_Bottle 1, left over 1, 337 min
+seed s11 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 240 of 240 at 275.16 h, takes 2.532 h | steps for GP 739 min bring 155520, 1101276 left at the end
+seed s11 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 160 of 240 at 115.98 h, takes 2.266 h | Amulet_of_Strength: 13 sold at step 70, 136.0 min to collect 100
+seed s11 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 187 of 240 at 161.23 h, takes 1.142 h | Astrology to 65, needed 60, 205 min in all
+seed s11 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 96 of 240 at 34.04 h, takes 0.201 h | Smithing to 48, needed 44, 16 min in all
+seed s11 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 208 of 240 at 223.83 h, takes 0.689 h | Woodcutting to 39, needed 35, 41 min in all
+seed s11 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 236 of 240 at 245.24 h, takes 2.245 h | Fishing to 94, needed 85, 352 min in all
+seed s11 | FIND made for nobody | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 221 of 240 at 232.69 h, takes 5.613 h | Message_In_A_Bottle 1.00, 336.8 min
+seed s11 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>62>75 11.5 s 334.7 h, 9 plans, 277.7 h 240 steps (of the first 20: 4 under a minute, 1 twice) | 80 s
+seed s11 | FOUND in 240 steps: [["same twice",4],["tiny step",1],["collects too much",2],["earns too much",1],["sold, then collected",1],["trains more than needed",4],["made for nobody",1]]
+seed s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 11.5 s, anew 0 s, 82 s of CPU
+seed s11 | AGAIN g0 75 s T 276.37 h 274 genes, slots 75
+
