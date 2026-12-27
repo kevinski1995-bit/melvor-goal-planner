@@ -1,0 +1,21 @@
+0 2026-12-27T19:27:14 machine 10
+oldb s57 | STAGES 9.4 s first 853.12 | 17.8 s better 852.13 | 26.6 s better 852.45 | 85.9 s better 861.35 | 103.2 s better 860.99 | 110.4 s done 855.98
+oldb s57 | FIND two in one slot | g4 kko | all 90 hop 0 | step 267 of 761 at 170.38 h, takes 0.639 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":313315.063,"level":61}
+oldb s57 | FIND two in one slot | g4 kko | all 90 hop 0 | step 278 of 761 at 173.58 h, takes 0.685 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":352869.100556988,"level":62}
+oldb s57 | FIND two in one slot | g4 kko | all 90 hop 0 | step 280 of 761 at 174.27 h, takes 72.049 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87}
+oldb s57 | FIND same twice | g4 kko | all 90 hop 0 | step 74 of 761 at 39.59 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+oldb s57 | FIND same twice | g4 kko | all 90 hop 0 | step 184 of 761 at 89.78 h, takes 0.089 h | differs in  sells Hard_Leather_Vambraces 134,Hard_Leather_Chaps 3098,Green_Dhide_Chaps 669,Bobbys_Pocket 28,Herblore_Potion_III 547: Crafting_Potion until {"t":"mastery","action":"Crafting_Potion","skill":"Herblore","xp":4470.001,"level":20} (5.3 min), then Crafting_Potion until {"t":"item","item":"Crafting_Potion_II","qty":293} (9.
+oldb s57 | FIND same twice | g4 kko | all 90 hop 0 | step 252 of 761 at 157.87 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+oldb s57 | FIND same twice | g4 kko | all 90 hop 0 | step 362 of 761 at 302.5 h, takes 0.549 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (33.0 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+oldb s57 | FIND tiny step | g4 kko | all 90 hop 0 | step 225 of 761 at 114.78 h, takes 0.003 h | Herblore_Potion until {"t":"gp","qty":30002} 11.7 s, n 5.9
+oldb s57 | FIND tiny step | g4 kko | all 90 hop 0 | step 474 of 761 at 440.9 h, takes 0.003 h | MERCHANT until {"t":"gp","qty":437245} 11.6 s, n 4.9
+oldb s57 | FIND collects too much | g4 kko | all 90 hop 0 | step 237 of 761 at 140.54 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+oldb s57 | FIND collects too much | g4 kko | all 90 hop 0 | step 369 of 761 at 312.91 h, takes 0.002 h | Adamantite_Bar 61205, left over 23362, 244 min
+oldb s57 | FIND collects too much | g4 kko | all 90 hop 0 | step 645 of 761 at 652.76 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1866, 47 min
+oldb s57 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 162 of 761 at 74.39 h, takes 2.5 h | Stardust: 18 sold at step 112, 150.0 min to collect 150
+oldb s57 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 177 of 761 at 81.24 h, takes 4 h | Basic_Bag: 60 sold at step 174, 240.0 min to collect 65
+oldb s57 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 192 of 761 at 96.29 h, takes 4.483 h | Golden_Stardust: 6 sold at step 72, 269.0 min to collect 350
+oldb s57 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 296 of 761 at 260.4 h, takes 0.044 h | Herblore_Potion_IV: 388 sold at step 275, 2.6 min to collect 80
+oldb s57 | g4 kko | all 90 | first slots 48>49>11>45>65>76>88>122 9.4 s 853.1 h, 6 plans, 856.0 h 761 steps (of the first 20: 0 under a minute, 2 twice) | 111 s
+oldb s57 | FOUND in 761 steps: [["two in one slot",3],["same twice",14],["tiny step",2],["collects too much",3],["sold, then collected",10]]
+oldb s57 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 9.4 s, anew 0 s, 112 s of CPU
