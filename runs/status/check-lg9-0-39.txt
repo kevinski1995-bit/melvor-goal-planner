@@ -1,0 +1,65 @@
+0 2026-12-27T17:42:36 machine 3
+roam1001 | BAD g0 item_Undead_Enhancement_Superior step 117 of 150 | all 80 | no end after 262 s
+roam1001 | BAD g0 item_Undead_Enhancement_Superior step 117 of 150 | all 80 | first plan only after 262.3 s
+roam1001 | g0 item_Undead_Enhancement_Superior step 117 of 150 | all 80 | first slots 12>20>75 262.3 s 866.0 h, 1 plans, 866.0 h 232 steps (of the first 20: 3 under a minute, 0 twice) | in 38! slots 75>77: 689.0 -> 652.4 (7.7 s) | 106 slots 77>80: 480.6 -> 475.6 (2.7 s) | 306 s
+roam1001 | g1 new pools | 1 Swordfish + own astro:Terra:u1:4 + all 40 + 100000 GP + mastery IceJump 30 | first slots 0>23>44>60 8.2 s 591.3 h, 6 plans, 178.0 h 153 steps (of the first 20: 4 under a minute, 1 twice) | 98*: 29.9 -> 18.2 (2.1 s) | 1*: 16.5 -> 14.4 (2 s) | 88 s
+roam1001 | g2 mast_Salamander50 step 101 of 151 pools | pool Runecrafting 39900000 + pool Smithing 28750000 + mastery Fletching_Potion 50 | first slots 0>49 4 s 138.8 h, 5 plans, 137.6 h 38 steps (of the first 20: 1 under a minute, 1 twice) | in 0: 137.6 -> 137.6 (0.7 s) | 2: 136.4 -> 136.4 (0.6 s) | 82 s
+roam1001 | g3 own_shop_Rune_Fishing_Rod step 1 of 24 pools | mastery Vale 99 + 1 Snape_Grass_Seed | first slots 0>33 2.8 s 78.3 h, 4 plans, 78.1 h 57 steps (of the first 20: 6 under a minute, 3 twice) | 1* slots 33>5: 78.0 -> 77.6 (0.4 s) | 1! slots 5>44: 77.5 -> 77.3 (0.8 s) | 82 s
+roam1001 | games 4 plans anew 8 bad 2 longer 0 mean change -6.65 %, small steps 14, played after a repair 0, twice 5, slowest first plan 262.3 s, anew 7.7 s, 563 s of CPU
+newx s18 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 90 of 90 at 25.62 h, takes 2.418 h | steps for GP 274 min bring 675162, 624227 left at the end
+newx s18 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 44 of 90 at 11.12 h, takes 0.53 h | Thieving to 65, needed 61, 468 min in all
+newx s18 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first slots 48>49>51 9.6 s 30.5 h, 6 plans, 28.0 h 90 steps (of the first 20: 1 under a minute, 8 twice) | 46 s
+newx s18 | FOUND in 90 steps: [["earns too much",1],["trains more than needed",1]]
+newx s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 8, slowest first plan 9.6 s, anew 0 s, 48 s of CPU
+newm s16 | FIND same twice | g2 m_early-gp1m | 1000000 GP hop 0 | step 6 of 7 at 0.42 h, takes 0.237 h | differs in gear,food: MAN until {"t":"gp","qty":10007} (14.2 min), then MAN until {"t":"gp","qty":1000000} (400.7 min)
+newm s16 | g2 m_early-gp1m | 1000000 GP | first slots 2>10 2.3 s 7.3 h, 3 plans, 7.3 h 7 steps | 25 s
+newm s16 | FOUND in 7 steps: [["same twice",1]]
+newm s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.3 s, anew 0 s, 27 s of CPU
+newm s16 | FIND trains more than needed | g11 m_mid-slay70 | Slayer 70 hop 0 | step 2 of 36 at 0.04 h, takes 0.278 h | Mining to 70, needed 30, 17 min in all
+newm s16 | g11 m_mid-slay70 | Slayer 70 | first slots 30>54>62 2.6 s 43.9 h, 5 plans, 41.3 h 36 steps (of the first 20: 5 under a minute, 0 twice) | 27 s
+newm s16 | FOUND in 36 steps: [["trains more than needed",1]]
+newm s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 29 s of CPU
+newt s16 | FIND same twice | g17 kko | Magic 70 hop 0 | step 7 of 24 at 3.16 h, takes 0.151 h | differs in stock: Earth_Rune until {"t":"xp","skill":"Runecrafting","xp":3686.6472481560286,"level":18} (9.1 min), then Earth_Rune until {"t":"xp","skill":"Runecrafting","xp":37224.001,"level":40} (111.8 min)
+newt s16 | FIND same twice | g17 kko | Magic 70 hop 0 | step 10 of 24 at 5.17 h, takes 0.031 h | differs in stock: Nature_Rune until {"t":"item","item":"Nature_Rune","qty":57} (1.9 min), then Nature_Rune until {"t":"item","item":"Nature_Rune","qty":15573} (109.5 min)
+newt s16 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 19 of 24 at 16.08 h, takes 0.011 h | Mining to 41, needed 35, 31 min in all
+newt s16 | FIND trains more than needed | g17 kko | Magic 70 hop 0 | step 8 of 24 at 3.31 h, takes 1.863 h | Runecrafting to 59, needed 40, 129 min in all
+newt s16 | g17 kko | Magic 70 | first 2.9 s 37.1 h, 4 plans, 36.9 h 24 steps (of the first 20: 1 under a minute, 2 twice) | 26 s
+newt s16 | FOUND in 24 steps: [["same twice",2],["trains more than needed",2]]
+newt s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 2.9 s, anew 0 s, 28 s of CPU
+newt s17 | FIND trains more than needed | g0 kko | 10000000 GP hop 0 | step 19 of 20 at 16.79 h, takes 0.731 h | Herblore to 82, needed 71, 179 min in all
+newt s17 | g0 kko | 10000000 GP | first slots 48>49 3.5 s 31.2 h, 6 plans, 27.6 h 20 steps | 25 s
+newt s17 | FOUND in 20 steps: [["trains more than needed",1]]
+newt s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 0 s, 27 s of CPU
+newm s18 | g2 m_early-gp1m | 1000000 GP | first slots 2>10 2.3 s 7.3 h, 4 plans, 7.3 h 6 steps | 25 s
+newm s18 | FOUND in 6 steps: []
+newm s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.3 s, anew 0 s, 27 s of CPU
+newt s18 | FIND two in one slot | g9 kko | all 99 hop 0 | step 283 of 912 at 194.69 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+newt s18 | FIND two in one slot | g9 kko | all 99 hop 0 | step 883 of 912 at 1427.67 h, takes 0.86 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s18 | FIND two in one slot | g9 kko | all 99 hop 0 | step 883 of 912 at 1427.67 h, takes 0.86 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s18 | FIND two in one slot | g9 kko | all 99 hop 0 | step 883 of 912 at 1427.67 h, takes 0.86 h | Ring: Gold_Emerald_Ring and Silver_Sapphire_Ring for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s18 | FIND same twice | g9 kko | all 99 hop 0 | step 164 of 912 at 64.71 h, takes 0.5 h | differs in gear: Raw_Fanfish until {"t":"time"} (30.0 min), then Raw_Fanfish until {"t":"gp","qty":300083} (19.3 min)
+newt s18 | FIND same twice | g9 kko | all 99 hop 0 | step 188 of 912 at 102.09 h, takes 1.633 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (98.0 min), then Raw_Whale until {"t":"time"} (27.4 min)
+newt s18 | FIND same twice | g9 kko | all 99 hop 0 | step 205 of 912 at 125.76 h, takes 2.312 h | differs in easy,prayers,ch: combat:Cow:Slash until {"t":"time"} (138.7 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (285.3 min)
+newt s18 | FIND same twice | g9 kko | all 99 hop 0 | step 257 of 912 at 169.45 h, takes 1.188 h | differs in food,meal: dungeon:Frozen_Cove:Slash until {"t":"xp","skill":"Strength","xp":340043.852,"level":62} (71.3 min), then dungeon:Frozen_Cove:Slash until {"t":"item","item":"Frozen_Chest","qty":11} (3.0 min)
+newt s18 | FIND tiny step | g9 kko | all 99 hop 0 | step 167 of 912 at 65.53 h, takes 0.001 h | GOLBIN until {"t":"gp","qty":242} 2.5 s, n 1.0
+newt s18 | FIND tiny step | g9 kko | all 99 hop 0 | step 552 of 912 at 802.65 h, takes 0 h | Basic_Soup until {"t":"time"} 0.7 s, n 1.0
+newt s18 | FIND tiny step | g9 kko | all 99 hop 0 | step 567 of 912 at 822.44 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+newt s18 | FIND tiny step | g9 kko | all 99 hop 0 | step 616 of 912 at 852.11 h, takes 0 h | Minotaur until {"t":"time"} 1.5 s, n 1.0
+newt s18 | FIND collects too much | g9 kko | all 99 hop 0 | step 284 of 912 at 203.86 h, takes 0.913 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+newt s18 | FIND collects too much | g9 kko | all 99 hop 0 | step 637 of 912 at 910.6 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+newt s18 | FIND collects too much | g9 kko | all 99 hop 0 | step 639 of 912 at 910.66 h, takes 0.295 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+newt s18 | FIND earns too much | g9 kko | all 99 hop 0 | step 912 of 912 at 1479.94 h, takes 7.063 h | steps for GP 7062 min bring 122020535, 83547676 left at the end
+newt s18 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 107 of 912 at 47.76 h, takes 0.459 h | Iron_Bar: 4 sold at step 102, 27.5 min to collect 1132
+newt s18 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 127 of 912 at 49.68 h, takes 0.245 h | Normal_Logs: 9 sold at step 102, 14.7 min to collect 558
+newt s18 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 288 of 912 at 212.17 h, takes 1.479 h | Raw_Magic_Fish: 437 sold at step 267, 88.8 min to collect 1758
+newt s18 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 337 of 912 at 361.66 h, takes 0.06 h | Iron_Arrows: 63 sold at step 166, 3.6 min to collect 2000
+newt s18 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 37 of 912 at 30.02 h, takes 0 h | shop:Steel_Fishing_Rod, 4.9 min of work before it
+newt s18 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 57 of 912 at 31.1 h, takes 0 h | shop:Black_Fishing_Rod, 1.9 min of work before it
+newt s18 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 64 of 912 at 33.59 h, takes 0 h | shop:Mithril_Fishing_Rod, 48.1 min of work before it
+newt s18 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 1 of 912 at 0 h, takes 0 h | shop:Mithril_Fishing_Rod, 1.6 min of work before it
+newt s18 | g9 kko | all 99 | first slots 48>12>24>35>46>59>70>81>97>108>133>153 17.8 s 1492.6 h, 5 plans, 1487.0 h 912 steps (of the first 20: 1 under a minute, 2 twice) | 90 s
+newt s18 | FOUND in 912 steps: [["two in one slot",5],["same twice",29],["tiny step",5],["collects too much",3],["earns too much",1],["sold, then collected",20],["tool later than it could be",5]]
+newt s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 17.8 s, anew 0 s, 93 s of CPU
+
+
+
