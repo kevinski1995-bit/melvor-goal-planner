@@ -1,0 +1,7 @@
+0 2026-12-27T12:39:46 machine 28
+mod5 | FIND names what is not there | g7 m_fresh-shark | 200 Shark hop 0 | step 16 of 40 at 3.16 h, takes 0.718 h | gear Jeweled_Necklace (0.68, later 1.98) for MAN until {"t":"gp","qty":100060}
+mod5 | FIND can not wear | g7 m_fresh-shark | 200 Shark hop 0 | step 19 of 40 at 4.27 h, takes 0.415 h | Oak_Longbow needs {"type":"SkillLevel","skillID":"Ranged","level":5} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":3115.000001,"level":17}
+mod5 | FIND trains more than needed | g7 m_fresh-shark | 200 Shark hop 0 | step 28 of 40 at 7.9 h, takes 0.747 h | Thieving to 53, needed 34, 281 min in all
+mod5 | g7 m_fresh-shark | 200 Shark | first slots 0>20 2.8 s 16.5 h, 6 plans, 12.1 h 40 steps (of the first 20: 0 under a minute, 5 twice) | 26 s
+mod5 | FOUND in 40 steps: [["names what is not there",1],["can not wear",1],["trains more than needed",1]]
+mod5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 2.8 s, anew 0 s, 28 s of CPU

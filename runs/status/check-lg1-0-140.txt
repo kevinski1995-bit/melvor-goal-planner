@@ -1,0 +1,9 @@
+0 2026-12-27T12:42:06 machine 28
+xca5 | FIND bank over full | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 23 of 60 at 2.39 h, takes 0.183 h | 70.6 of 68
+xca5 | FIND bank over full | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 24 of 60 at 2.57 h, takes 0.032 h | 71.6 of 68
+xca5 | FIND bank over full | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 25 of 60 at 2.6 h, takes 0.013 h | 72.6 of 68
+xca5 | FIND bank over full | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 26 of 60 at 2.62 h, takes 0.002 h | 73.6 of 68
+xca5 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 18 of 60 at 1.73 h, takes 0.08 h | differs in stock,side: Beef_Pie until {"t":"xp","skill":"Cooking","xp":6157.52587,"level":22} (4.8 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":10824.000001,"level":28} (6.6 min)
+xca5 | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed | first slots 48>51 6.8 s 16.5 h, 5 plans, 14.5 h 60 steps (of the first 20: 1 under a minute, 2 twice) | 42 s
+xca5 | FOUND in 60 steps: [["bank over full",38],["same twice",1]]
+xca5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 6.8 s, anew 0 s, 43 s of CPU
