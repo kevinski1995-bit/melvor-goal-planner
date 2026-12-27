@@ -1,0 +1,6 @@
+0 2026-12-27T14:27:43 machine 10
+oldx s2 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 12 of 31 at 15.06 h, takes 0.572 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":4199} (34.3 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":69655} (361.4 min)
+oldx s2 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 20 of 31 at 32.12 h, takes 0.355 h | differs in stock: Fire_Rune until {"t":"item","item":"Fire_Rune","qty":21909} (21.3 min), then Fire_Rune until {"t":"item","item":"Fire_Rune","qty":43350} (106.2 min)
+oldx s2 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 8.3 s 65.1 h, 5 plans, 52.7 h 31 steps (of the first 20: 1 under a minute, 2 twice) | 60 s
+oldx s2 | FOUND in 31 steps: [["same twice",2]]
+oldx s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 8.3 s, anew 0 s, 62 s of CPU

@@ -1,0 +1,7 @@
+0 2026-12-27T14:26:09 machine 10
+oldp s1 | FIND tool without use | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 1 of 55 at 0 h, takes 0 h | shop:Iron_Fishing_Rod
+oldp s1 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 24 of 55 at 0.95 h, takes 0.021 h | differs in prayers,spell: combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1379.8485455320865,"level":11} (1.3 min), then combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1557.4200036026002,"level":11} (0.7 min)
+oldp s1 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 48 of 55 at 3.13 h, takes 0.224 h | differs in gear,prayers,ch: combat:HillGiant:Slash until {"t":"xp","skill":"Strength","xp":19405.39548909165,"level":33} (13.4 min), then combat:HillGiant:Slash until {"t":"item","item":"Big_Bones","qty":147} (55.6 min)
+oldp s1 | g5 kko | 50 Dragon_Bones + 200 Big_Bones | first 4.8 s 16.3 h, 8 plans, 7.0 h 55 steps (of the first 20: 8 under a minute, 2 twice) | 62 s
+oldp s1 | FOUND in 55 steps: [["tool without use",1],["same twice",2]]
+oldp s1 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 8, played after a repair 0, twice 2, slowest first plan 4.8 s, anew 0 s, 64 s of CPU

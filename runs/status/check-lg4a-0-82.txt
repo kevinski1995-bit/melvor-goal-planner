@@ -1,0 +1,5 @@
+0 2026-12-27T14:27:43 machine 10
+oldp s2 | FIND same twice | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones hop 0 | step 17 of 28 at 0.95 h, takes 0.826 h | differs in ch: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":540} (49.6 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":640} (8.9 min)
+oldp s2 | g13 kko | 100 Green_Dragonhide + 50 Dragon_Bones | first slots 48>51 4.5 s 5.8 h, 8 plans, 4.8 h 28 steps (of the first 20: 4 under a minute, 1 twice) | 60 s
+oldp s2 | FOUND in 28 steps: [["same twice",1]]
+oldp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 4.5 s, anew 0 s, 62 s of CPU
