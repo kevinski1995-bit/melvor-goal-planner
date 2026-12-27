@@ -1,0 +1,25 @@
+0 2026-12-27T19:06:04 machine 8
+oldb s51 | FIND two in one slot | g4 kko | all 90 hop 0 | step 261 of 752 at 163.56 h, takes 2.742 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":313315.063,"level":61}
+oldb s51 | FIND two in one slot | g4 kko | all 90 hop 0 | step 270 of 752 at 168.71 h, takes 72.879 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87}
+oldb s51 | FIND bank over full | g4 kko | all 90 hop 0 | step 374 of 752 at 316.31 h, takes 0.049 h | 96 of 95
+oldb s51 | FIND same twice | g4 kko | all 90 hop 0 | step 74 of 752 at 42.64 h, takes 0.071 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132657.26626841436,"level":52} (4.3 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.0 min)
+oldb s51 | FIND same twice | g4 kko | all 90 hop 0 | step 245 of 752 at 151 h, takes 0.003 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":47} (0.2 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+oldb s51 | FIND same twice | g4 kko | all 90 hop 0 | step 286 of 752 at 255.67 h, takes 1.709 h | differs in : Herblore_Potion until {"t":"mastery","action":"Herblore_Potion","skill":"Herblore","xp":5346332.001,"level":90} (102.5 min), then Herblore_Potion until {"t":"item","item":"Herblore_Potion_IV","qty":80} (2.6 min)
+oldb s51 | FIND same twice | g4 kko | all 90 hop 0 | step 356 of 752 at 302.5 h, takes 0.549 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (33.0 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+oldb s51 | FIND collects too much | g4 kko | all 90 hop 0 | step 230 of 752 at 133.76 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+oldb s51 | FIND collects too much | g4 kko | all 90 hop 0 | step 363 of 752 at 312.91 h, takes 0.002 h | Adamantite_Bar 61214, left over 23396, 245 min
+oldb s51 | FIND collects too much | g4 kko | all 90 hop 0 | step 628 of 752 at 638.15 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1866, 47 min
+oldb s51 | FIND earns too much | g4 kko | all 90 hop 0 | step 752 of 752 at 854.09 h, takes 0.056 h | steps for GP 2154 min bring 1659607, 25486390 left at the end
+oldb s51 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 161 of 752 at 77.03 h, takes 2.295 h | Stardust: 31 sold at step 112, 137.7 min to collect 150
+oldb s51 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 172 of 752 at 80.89 h, takes 0.652 h | Basic_Bag: 25 sold at step 121, 39.1 min to collect 69
+oldb s51 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 186 of 752 at 92.4 h, takes 4.333 h | Golden_Stardust: 7 sold at step 72, 260.0 min to collect 350
+oldb s51 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 539 of 752 at 500.78 h, takes 0.526 h | Rune_Arrows: 23 sold at step 116, 31.6 min to collect 18956
+oldb s51 | FIND tool later than it could be | g4 kko | all 90 hop 0 | step 9 of 752 at 3.46 h, takes 0 h | shop:Iron_Fishing_Rod, 162.4 min of work before it
+oldb s51 | FIND tool later than it could be | g4 kko | all 90 hop 0 | step 272 of 752 at 241.59 h, takes 0 h | shop:Rune_Fishing_Rod, 3.9 min of work before it
+oldb s51 | g4 kko | all 90 | first slots 48>52>63>75>107 10 s 853.1 h, 6 plans, 854.1 h 752 steps (of the first 20: 0 under a minute, 2 twice) | 109 s
+oldb s51 | FOUND in 752 steps: [["two in one slot",2],["bank over full",1],["same twice",15],["collects too much",3],["earns too much",1],["sold, then collected",4],["tool later than it could be",2]]
+oldb s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 10 s, anew 0 s, 111 s of CPU
+oldm s51 | FIND collects too much | g5 m_fresh-att40 | Attack 40 hop 0 | step 7 of 24 at 0.26 h, takes 0.137 h | Raw_Beef 42, left over 31, 6 min
+oldm s51 | g5 m_fresh-att40 | Attack 40 | first slots 0>8 2.8 s 4.4 h, 4 plans, 4.2 h 24 steps (of the first 20: 2 under a minute, 0 twice) | 42 s
+oldm s51 | FOUND in 24 steps: [["collects too much",1]]
+oldm s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.8 s, anew 0 s, 43 s of CPU
