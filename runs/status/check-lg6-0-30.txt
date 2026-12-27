@@ -1,0 +1,42 @@
+0 2026-12-27T16:13:28 machine 12
+roam970 | g0 kko pools | 1 Adamant_Arrows + all 80 + Herblore 99 + 1x Fire_God_Dungeon + all 60 | first slots 48>21>79 19.9 s 658.2 h, 5 plans, 600.5 h 696 steps (of the first 20: 1 under a minute, 1 twice) | in 333*: 459.6 -> 423.9 (1.9 s) | 1!: 423.4 -> 430.0 (3.8 s) | 107 s
+roam970 | g1 new pools | pool Astrology 2750000 | first 1.1 s 60.4 h, 4 plans, 60.4 h 3 steps | in 1!: 60.2 -> 60.2 (0.1 s) | 1: 60.2 -> 60.2 (0.1 s) | 80 s
+roam970 | g2 mast_Octopus99 step 54 of 64 | own astro:Terra:s2:8 | first slots 0>22 0.6 s 36.9 h, 3 plans, 36.8 h 3 steps | 2*: 36.7 -> 36.6 (0.1 s) | in 0*: 36.6 -> 36.6 (0.1 s) | 80 s
+roam970 | g3 mast_Ent99 step 100 of 108 pools | 1000000 GP reached
+roam970 | games 4 plans anew 6 bad 0 longer 0 mean change -1.32 %, small steps 1, played after a repair 0, twice 1, slowest first plan 19.9 s, anew 3.8 s, 270 s of CPU
+oldm s12 | FIND same twice | g1 m_early-cook45 | Cooking 45 hop 0 | step 7 of 16 at 0.81 h, takes 0.115 h | differs in : Normal until {"t":"item","item":"Normal_Logs","qty":214} (6.9 min), then Normal until {"t":"item","item":"Normal_Logs","qty":500} (12.6 min)
+oldm s12 | g1 m_early-cook45 | Cooking 45 | first slots 2>9 1.5 s 3.5 h, 4 plans, 3.5 h 16 steps (of the first 20: 3 under a minute, 1 twice) | 25 s
+oldm s12 | FOUND in 16 steps: [["same twice",1]]
+oldm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 1.5 s, anew 0 s, 27 s of CPU
+oldt s12 | FIND two in one slot | g9 kko | all 99 hop 0 | step 253 of 851 at 196.11 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+oldt s12 | FIND bank over full | g9 kko | all 99 hop 0 | step 690 of 851 at 1042.65 h, takes 0.395 h | 168 of 167
+oldt s12 | FIND bank over full | g9 kko | all 99 hop 0 | step 732 of 851 at 1151.51 h, takes 4.093 h | 168 of 167
+oldt s12 | FIND two in one slot | g9 kko | all 99 hop 0 | step 822 of 851 at 1405.27 h, takes 0.815 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldt s12 | FIND two in one slot | g9 kko | all 99 hop 0 | step 822 of 851 at 1405.27 h, takes 0.815 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldt s12 | FIND two in one slot | g9 kko | all 99 hop 0 | step 822 of 851 at 1405.27 h, takes 0.815 h | Ring: Gold_Emerald_Ring and Silver_Sapphire_Ring for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldt s12 | FIND same twice | g9 kko | all 99 hop 0 | step 152 of 851 at 105.97 h, takes 4.687 h | differs in : Raw_Whale until {"t":"gp","qty":2591851} (281.2 min), then Raw_Whale until {"t":"time"} (27.4 min)
+oldt s12 | FIND same twice | g9 kko | all 99 hop 0 | step 166 of 851 at 130.22 h, takes 0.582 h | differs in prayers,food,ch,meal: combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":3523.001,"level":18} (34.9 min), then combat:Tentacle:Slash until {"t":"item","item":"currency:SlayerCoins","qty":20000} (138.8 min)
+oldt s12 | FIND same twice | g9 kko | all 99 hop 0 | step 226 of 851 at 170.94 h, takes 1.2 h | differs in food,ch,meal: dungeon:Frozen_Cove:Slash until {"t":"xp","skill":"Strength","xp":340043.852,"level":62} (72.0 min), then dungeon:Frozen_Cove:Slash until {"t":"item","item":"Frozen_Chest","qty":11} (3.1 min)
+oldt s12 | FIND same twice | g9 kko | all 99 hop 0 | step 266 of 851 at 315.91 h, takes 6.714 h | differs in gear: Syllia until {"t":"time"} (402.8 min), then Syllia until {"t":"mastery","action":"Syllia","skill":"Astrology","xp":1986068,"level":80} (307.0 min)
+oldt s12 | FIND tiny step | g9 kko | all 99 hop 0 | step 325 of 851 at 467.11 h, takes 0 h | Necromancer_Potion until {"t":"time"} 1.0 s, n 1.0
+oldt s12 | FIND tiny step | g9 kko | all 99 hop 0 | step 474 of 851 at 772.95 h, takes 0.001 h | Shark until {"t":"time"} 2.5 s, n 1.0
+oldt s12 | FIND tiny step | g9 kko | all 99 hop 0 | step 476 of 851 at 773.03 h, takes 0 h | Crow until {"t":"time"} 0.8 s, n 1.0
+oldt s12 | FIND tiny step | g9 kko | all 99 hop 0 | step 507 of 851 at 816.02 h, takes 0 h | Basic_Soup until {"t":"time"} 0.7 s, n 1.0
+oldt s12 | FIND collects too much | g9 kko | all 99 hop 0 | step 60 of 851 at 43.29 h, takes 2.263 h | Tin_Ore 273, left over 270, 134 min
+oldt s12 | FIND collects too much | g9 kko | all 99 hop 0 | step 121 of 851 at 64.05 h, takes 0.348 h | Water_Rune 6408, left over 5256, 24 min
+oldt s12 | FIND collects too much | g9 kko | all 99 hop 0 | step 254 of 851 at 205.28 h, takes 0.914 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+oldt s12 | FIND collects too much | g9 kko | all 99 hop 0 | step 583 of 851 at 904.74 h, takes 0.055 h | cleared:Volcanic_Cave 100, left over 100, 279 min
+oldt s12 | FIND earns too much | g9 kko | all 99 hop 0 | step 851 of 851 at 1455.11 h, takes 7.397 h | steps for GP 6606 min bring 92058760, 78907793 left at the end
+oldt s12 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 182 of 851 at 138.15 h, takes 0.425 h | Oak_Logs: 214 sold at step 135, 25.5 min to collect 2024
+oldt s12 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 257 of 851 at 213.6 h, takes 0.896 h | Raw_Magic_Fish: 221 sold at step 235, 53.7 min to collect 1758
+oldt s12 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 301 of 851 at 372.46 h, takes 0.034 h | Iron_Arrows: 111 sold at step 135, 2.1 min to collect 2000
+oldt s12 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 379 of 851 at 549.99 h, takes 0.051 h | Steel_Arrows: 100 sold at step 135, 3.0 min to collect 2500
+oldt s12 | FIND made for nobody | g9 kko | all 99 hop 0 | step 675 of 851 at 1035.99 h, takes 0.032 h | Steel_Bar 800.00, 1.9 min
+oldt s12 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 131 of 851 at 68.89 h, takes 0 h | shop:Rune_Fishing_Rod, 52.6 min of work before it
+oldt s12 | g9 kko | all 99 | first slots 48>51>33>47>63>75>97>147 14.4 s 1465.2 h, 5 plans, 1462.5 h 851 steps (of the first 20: 2 under a minute, 3 twice) | 76 s
+oldt s12 | FOUND in 851 steps: [["two in one slot",4],["bank over full",2],["same twice",35],["tiny step",13],["collects too much",5],["earns too much",1],["sold, then collected",23],["made for nobody",1],["tool later than it could be",1]]
+oldt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 3, slowest first plan 14.4 s, anew 0 s, 78 s of CPU
+
+
+
+
