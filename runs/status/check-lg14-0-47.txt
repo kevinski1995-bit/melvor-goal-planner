@@ -1,0 +1,36 @@
+0 2026-12-27T19:26:52 machine 11
+newb s56 | STAGES 5.8 s first 130.42 | 7.9 s better 129.00 | 17.3 s better 130.98 | 36.8 s better 130.82 | 49.4 s better 130.60 | 60.8 s better 129.91 | 80.9 s better 128.33 | 105.2 s done 128.30
+newb s56 | FIND same twice | g2 kko | all 60 hop 0 | step 47 of 340 at 20.98 h, takes 0.201 h | differs in stock: Iron_Ore&Rune_Essence until {"t":"xp","skill":"Mining","xp":7983.970781655948,"level":25} (12.1 min), then Iron_Ore&Rune_Essence until {"t":"xp","skill":"Mining","xp":13363,"level":30} (17.3 min)
+newb s56 | FIND same twice | g2 kko | all 60 hop 0 | step 171 of 340 at 57.14 h, takes 0.403 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":304} (24.2 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1362} (95.0 min)
+newb s56 | FIND same twice | g2 kko | all 60 hop 0 | step 205 of 340 at 66.84 h, takes 0.525 h | differs in gear: SuperheatII until {"t":"item","item":"Steel_Bar","qty":2179} (31.5 min), then SuperheatII until {"t":"item","item":"Steel_Bar","qty":2179} (0.0 min)
+newb s56 | FIND same twice | g2 kko | all 60 hop 0 | step 244 of 340 at 78.96 h, takes 0.803 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (48.2 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (276.6 min)
+newb s56 | FIND tiny step | g2 kko | all 60 hop 0 | step 2 of 340 at 0 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1101} 6.4 s, n 1.0
+newb s56 | FIND tiny step | g2 kko | all 60 hop 0 | step 199 of 340 at 65.67 h, takes 0.002 h | combat:Cow:Accurate until {"t":"time"} 8.8 s, n 0.9
+newb s56 | FIND tiny step | g2 kko | all 60 hop 0 | step 258 of 340 at 86.78 h, takes 0.001 h | combat:HillGiant:Rapid until {"t":"xp","skill":"Ranged","xp":13363.001,"level":30} 4.0 s, n 0.2
+newb s56 | FIND tiny step | g2 kko | all 60 hop 0 | step 287 of 340 at 98.03 h, takes 0.001 h | MARAUDER until {"t":"gp","qty":100029} 4.9 s, n 1.8
+newb s56 | FIND collects too much | g2 kko | all 60 hop 0 | step 19 of 340 at 4.14 h, takes 0.225 h | Raw_Sardine 1028, left over 365, 12 min
+newb s56 | FIND collects too much | g2 kko | all 60 hop 0 | step 122 of 340 at 36.79 h, takes 2.068 h | Barbarian_Gloves 1, left over 1, 124 min
+newb s56 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 27 of 340 at 7.55 h, takes 0.346 h | Raw_Sardine: 5 sold at step 25, 20.7 min to collect 376
+newb s56 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 178 of 340 at 59.88 h, takes 0.168 h | Tin_Ore: 10 sold at step 165, 10.1 min to collect 3513
+newb s56 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 181 of 340 at 60.06 h, takes 0.101 h | Tin_Ore: 2 sold at step 180, 6.1 min to collect 3687
+newb s56 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 197 of 340 at 65.65 h, takes 0.018 h | Iron_Bar: 4 sold at step 165, 1.1 min to collect 1140
+newb s56 | FIND made for nobody | g2 kko | all 60 hop 0 | step 122 of 340 at 36.79 h, takes 2.068 h | Barbarian_Gloves 1.00, 124.1 min
+newb s56 | g2 kko | all 60 | first slots 48>62>59 5.8 s 130.4 h, 8 plans, 128.3 h 340 steps (of the first 20: 3 under a minute, 1 twice) | 106 s
+newb s56 | FOUND in 340 steps: [["same twice",4],["tiny step",4],["collects too much",2],["sold, then collected",9],["made for nobody",1]]
+newb s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 5.8 s, anew 0 s, 108 s of CPU
+newb s59 | STAGES 9.9 s first 239.37 | 19 s better 239.01 | 35.5 s better 241.07 | 47.6 s better 241.81 | 67.1 s better 240.40 | 104.7 s done 240.31
+newb s59 | FIND bank over full | g3 kko | all 70 hop 0 | step 340 of 425 at 169.22 h, takes 6.294 h | 87 of 86
+newb s59 | FIND bank over full | g3 kko | all 70 hop 0 | step 342 of 425 at 175.51 h, takes 3.231 h | 87 of 86
+newb s59 | FIND same twice | g3 kko | all 70 hop 0 | step 221 of 425 at 86.46 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+newb s59 | FIND same twice | g3 kko | all 70 hop 0 | step 280 of 425 at 129.75 h, takes 0.433 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (26.0 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s59 | FIND same twice | g3 kko | all 70 hop 0 | step 290 of 425 at 130.87 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s59 | FIND same twice | g3 kko | all 70 hop 0 | step 296 of 425 at 132.65 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+newb s59 | FIND tiny step | g3 kko | all 70 hop 0 | step 176 of 425 at 59.08 h, takes 0.004 h | Basic_Soup until {"t":"time"} 14.8 s, n 2.2
+newb s59 | FIND collects too much | g3 kko | all 70 hop 0 | step 290 of 425 at 130.87 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s59 | FIND earns too much | g3 kko | all 70 hop 0 | step 425 of 425 at 239.86 h, takes 0.444 h | steps for GP 2114 min bring 7062018, 2699308 left at the end
+newb s59 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 241 of 425 at 107.6 h, takes 0.1 h | Ruby: 5 sold at step 82, 6.0 min to collect 71
+newb s59 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 293 of 425 at 131.87 h, takes 0.338 h | Basic_Soup: 6 sold at step 189, 20.3 min to collect 786
+newb s59 | FIND tool later than it could be | g3 kko | all 70 hop 0 | step 54 of 425 at 17.1 h, takes 0 h | shop:Black_Fishing_Rod, 31.0 min of work before it
+newb s59 | g3 kko | all 70 | first slots 48>66 9.9 s 239.4 h, 6 plans, 240.3 h 425 steps (of the first 20: 0 under a minute, 2 twice) | 105 s
+newb s59 | FOUND in 425 steps: [["bank over full",2],["same twice",6],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",2],["tool later than it could be",1]]
+newb s59 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 9.9 s, anew 0 s, 107 s of CPU

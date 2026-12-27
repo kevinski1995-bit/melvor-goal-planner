@@ -1,0 +1,39 @@
+0 2026-12-27T19:27:06 machine 11
+newb s55 | STAGES 19.9 s first 1484.26 | 38.1 s better 1488.40 | 52.6 s better 1471.52 | 79.1 s better 1455.46 | 96.2 s better 1450.90 | 109.4 s better 1450.94 | 124.1 s done 1450.75
+newb s55 | FIND two in one slot | g0 kko | all 99 hop 0 | step 278 of 838 at 203.78 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+newb s55 | FIND two in one slot | g0 kko | all 99 hop 0 | step 808 of 838 at 1390.88 h, takes 0.824 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newb s55 | FIND two in one slot | g0 kko | all 99 hop 0 | step 808 of 838 at 1390.88 h, takes 0.824 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newb s55 | FIND two in one slot | g0 kko | all 99 hop 0 | step 808 of 838 at 1390.88 h, takes 0.824 h | Ring: Gold_Emerald_Ring and Silver_Sapphire_Ring for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newb s55 | FIND same twice | g0 kko | all 99 hop 0 | step 79 of 838 at 43.63 h, takes 0.544 h | differs in stock: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (32.7 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (0.0 min)
+newb s55 | FIND same twice | g0 kko | all 99 hop 0 | step 191 of 838 at 104.31 h, takes 1.633 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (98.0 min), then Raw_Whale until {"t":"time"} (86.2 min)
+newb s55 | FIND same twice | g0 kko | all 99 hop 0 | step 203 of 838 at 127.61 h, takes 0.595 h | differs in prayers,food,meal: combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":3523.001,"level":18} (35.7 min), then combat:Tentacle:Slash until {"t":"item","item":"currency:SlayerCoins","qty":5000} (1.2 min)
+newb s55 | FIND same twice | g0 kko | all 99 hop 0 | step 206 of 838 at 128.22 h, takes 2.281 h | differs in easy,gear,prayers,ch: combat:Cow:Slash until {"t":"time"} (136.8 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (372.9 min)
+newb s55 | FIND tiny step | g0 kko | all 99 hop 0 | step 168 of 838 at 68.47 h, takes 0.001 h | Raw_Shark until {"t":"gp","qty":286} 3.6 s, n 1.0
+newb s55 | FIND tiny step | g0 kko | all 99 hop 0 | step 547 of 838 at 819.67 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+newb s55 | FIND tiny step | g0 kko | all 99 hop 0 | step 613 of 838 at 895.14 h, takes 0.001 h | ACOLYTE until {"t":"gp","qty":906147} 1.8 s, n 1.0
+newb s55 | FIND collects too much | g0 kko | all 99 hop 0 | step 279 of 838 at 212.95 h, takes 0.916 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+newb s55 | FIND collects too much | g0 kko | all 99 hop 0 | step 603 of 838 at 886.98 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+newb s55 | FIND collects too much | g0 kko | all 99 hop 0 | step 604 of 838 at 887.04 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+newb s55 | FIND earns too much | g0 kko | all 99 hop 0 | step 838 of 838 at 1444.26 h, takes 6.498 h | steps for GP 6175 min bring 59425473, 84613380 left at the end
+newb s55 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 94 of 838 at 46.45 h, takes 0.389 h | Tin_Ore: 3 sold at step 93, 23.3 min to collect 371
+newb s55 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 106 of 838 at 49.01 h, takes 0.469 h | Iron_Bar: 3 sold at step 101, 28.1 min to collect 1153
+newb s55 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 126 of 838 at 50.93 h, takes 0.222 h | Normal_Logs: 7 sold at step 101, 13.3 min to collect 558
+newb s55 | FIND sold, then collected | g0 kko | all 99 hop 0 | step 283 of 838 at 221.28 h, takes 1.001 h | Raw_Magic_Fish: 135 sold at step 189, 60.1 min to collect 1758
+newb s55 | g0 kko | all 99 | first slots 48>51>12>24>35>48>65>76>97>140 19.9 s 1484.3 h, 7 plans, 1450.8 h 838 steps (of the first 20: 1 under a minute, 1 twice) | 125 s
+newb s55 | FOUND in 838 steps: [["two in one slot",5],["same twice",25],["tiny step",3],["collects too much",3],["earns too much",1],["sold, then collected",23]]
+newb s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 19.9 s, anew 0 s, 127 s of CPU
+newb s58 | STAGES 10.1 s first 453.73 | 12.8 s better 444.83 | 20.7 s better 444.94 | 40.9 s better 444.94 | 52.9 s better 444.62 | 72.4 s better 442.76 | 92 s better 442.29 | 105.6 s done 441.87
+newb s58 | FIND bank over full | g1 kko | all 80 hop 0 | step 497 of 570 at 361.17 h, takes 9.952 h | 102 of 101
+newb s58 | FIND same twice | g1 kko | all 80 hop 0 | step 349 of 570 at 206.96 h, takes 1.617 h | differs in gear: Fanfish until {"t":"time"} (97.0 min), then Fanfish until {"t":"xp","skill":"Cooking","xp":737627,"level":70} (209.1 min)
+newb s58 | FIND same twice | g1 kko | all 80 hop 0 | step 370 of 570 at 224.25 h, takes 2.066 h | differs in easy,prayers,tabs,ch,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (123.9 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (30.0 min)
+newb s58 | FIND same twice | g1 kko | all 80 hop 0 | step 390 of 570 at 247.97 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":302} (9.4 min)
+newb s58 | FIND same twice | g1 kko | all 80 hop 0 | step 496 of 570 at 359.45 h, takes 1.717 h | differs in anew,gear,pot,ch,leave: combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":237776.629,"level":58} (103.0 min), then combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":1258731.18,"level":75} (597.1 min)
+newb s58 | FIND collects too much | g1 kko | all 80 hop 0 | step 59 of 570 at 26.53 h, takes 7.459 h | Message_In_A_Bottle 1, left over 1, 448 min
+newb s58 | FIND collects too much | g1 kko | all 80 hop 0 | step 252 of 570 at 122.61 h, takes 0.149 h | Burnt_Cave_Fish 0, left over 1, 9 min
+newb s58 | FIND collects too much | g1 kko | all 80 hop 0 | step 361 of 570 at 219.52 h, takes 0.72 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s58 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 351 of 570 at 212.06 h, takes 0.984 h | Raw_Shark: 34 sold at step 39, 59.1 min to collect 958
+newb s58 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 406 of 570 at 262.37 h, takes 1.979 h | Coal_Ore: 1 sold at step 85, 118.8 min to collect 26224
+newb s58 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 438 of 570 at 314.72 h, takes 0.09 h | Silver_Ore: 230 sold at step 85, 5.4 min to collect 1324
+newb s58 | g1 kko | all 80 | first slots 48>12>26>81 10.1 s 453.7 h, 8 plans, 441.9 h 570 steps (of the first 20: 2 under a minute, 0 twice) | 106 s
+newb s58 | FOUND in 570 steps: [["bank over full",1],["same twice",6],["collects too much",3],["sold, then collected",3]]
+newb s58 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 10.1 s, anew 0 s, 108 s of CPU
