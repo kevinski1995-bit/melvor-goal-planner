@@ -1,0 +1,17 @@
+0 2026-12-27T18:49:21 machine 9
+roam1097 | g0 own_astro_Tellus_s0_8 step 6 of 8 pools | Summoning 40 + 10 Iron_Battleaxe | first slots 0>9 3 s 6.4 h, 6 plans, 6.1 h 49 steps (of the first 20: 5 under a minute, 0 twice) | 6*: 5.7 -> 5.7 (0.9 s) | 2* slots 9>15: 5.3 -> 5.4 (1.5 s) | 83 s
+roam1097 | g1 new pools | Herblore 99 | first slots 0>8>15>21>30 3.1 s 84.0 h, 4 plans, 84.0 h 40 steps | 1: 83.6 -> 83.6 (0.7 s) | 2: 83.4 -> 83.5 (0.5 s) | 82 s
+roam1097 | groom TypeError: Cannot read properties of undefined (reading 'k')
+roam1097 |     at one (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3406:37)
+roam1097 |     at GoalSearch.betimes (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3432:162)
+roam1097 |     at GoalSearch.groom (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:3458:49)
+roam1097 |     at post (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6125:653)
+roam1097 |     at says (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6193:169)
+roam1097 |     at tell (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:4758:86)
+roam1097 |     at add (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:4758:381)
+roam1097 |     at GoalSearch.launch (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:4763:192)
+roam1097 |     at plan (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6193:759)
+roam1097 |     at eval (eval at <anonymous> (/tmp/m17/roam_h.js:1:1), <anonymous>:6322:424)
+roam1097 | g2 new pools | pool Mining 1375000 | first 1.9 s 33.2 h, 5 plans, 33.0 h 7 steps (of the first 20: 3 under a minute, 1 twice) | 1*! slots 0>7: 33.0 -> 32.9 (0.2 s) | in 1: 32.8 -> 32.7 (0.2 s) | 81 s
+roam1097 | g3 own_shop_Magic_Furnace step 3 of 99 pools | 10 Onions + 1000000 GP | first slots 0>24 4.8 s 22.8 h, 6 plans, 17.0 h 46 steps (of the first 20: 3 under a minute, 0 twice) | 2 slots 24>32: 17.0 -> 17.0 (0.7 s) | 1 slots 32>33: 16.9 -> 17.0 (0.7 s) | 82 s
+roam1097 | games 4 plans anew 8 bad 0 longer 0 mean change 0.21 %, small steps 11, played after a repair 0, twice 1, slowest first plan 4.8 s, anew 1.5 s, 330 s of CPU
