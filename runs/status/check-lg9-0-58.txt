@@ -1,0 +1,53 @@
+0 2026-12-27T17:35:59 machine 4
+oldv s18 | FIND earns too much | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+oldv s18 | FIND trains more than needed | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+oldv s18 | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s18 | FOUND in 46 steps: [["earns too much",1],["trains more than needed",1]]
+oldv s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 5.4 s, anew 0 s, 62 s of CPU
+oldp s16 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 75 of 82 at 20.11 h, takes 0.299 h | differs in food: MERCHANT until {"t":"xp","skill":"Thieving","xp":119776.22624623548,"level":51} (17.9 min), then MERCHANT until {"t":"xp","skill":"Thieving","xp":134700.37741431527,"level":52} (35.6 min)
+oldp s16 | FIND earns too much | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 82 of 82 at 23.41 h, takes 2.66 h | steps for GP 23 min bring 69, 777833 left at the end
+oldp s16 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 80 of 82 at 21.44 h, takes 1.974 h | Thieving to 59, needed 31, 561 min in all
+oldp s16 | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed | first 5.2 s 30.7 h, 8 plans, 26.1 h 82 steps (of the first 20: 3 under a minute, 0 twice) | 43 s
+oldp s16 | FOUND in 82 steps: [["same twice",1],["earns too much",1],["trains more than needed",1]]
+oldp s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 5.2 s, anew 0 s, 44 s of CPU
+olds s17 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>8>24 1.5 s 47.7 h, 7 plans, 39.5 h 58 steps (of the first 20: 0 under a minute, 7 twice) | 41 s
+olds s17 | FOUND in 58 steps: []
+olds s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 7, slowest first plan 1.5 s, anew 0 s, 42 s of CPU
+oldp s17 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 50 of 78 at 9.43 h, takes 3.324 h | differs in food,ch,meal: combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":56} (199.4 min), then combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":60} (13.9 min)
+oldp s17 | FIND earns too much | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 78 of 78 at 22.42 h, takes 2.683 h | steps for GP 155 min bring 99660, 803597 left at the end
+oldp s17 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 16 of 78 at 3.1 h, takes 0.349 h | Cooking to 52, needed 17, 22 min in all
+oldp s17 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 76 of 78 at 21.03 h, takes 1.39 h | Thieving to 59, needed 31, 512 min in all
+oldp s17 | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed | first 5.4 s 29.6 h, 9 plans, 25.1 h 78 steps (of the first 20: 3 under a minute, 0 twice) | 43 s
+oldp s17 | FOUND in 78 steps: [["same twice",1],["earns too much",1],["trains more than needed",2]]
+oldp s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 5.4 s, anew 0 s, 44 s of CPU
+olds s18 | FIND tiny step | g1 new | Woodcutting 75 + Fishing 75 hop 0 | step 29 of 59 at 19.95 h, takes 0.001 h | Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1210421,"level":75} 2.4 s, n 1.0
+olds s18 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>23 1.5 s 47.7 h, 6 plans, 39.3 h 59 steps (of the first 20: 1 under a minute, 7 twice) | 41 s
+olds s18 | FOUND in 59 steps: [["tiny step",1]]
+olds s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 7, slowest first plan 1.5 s, anew 0 s, 42 s of CPU
+oldp s18 | FIND trains more than needed | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 8 of 40 at 0.43 h, takes 0.131 h | Mining to 27, needed 20, 16 min in all
+oldp s18 | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed | first 6.9 s 8.8 h, 5 plans, 8.4 h 40 steps (of the first 20: 3 under a minute, 0 twice) | 41 s
+oldp s18 | FOUND in 40 steps: [["trains more than needed",1]]
+oldp s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 6.9 s, anew 0 s, 43 s of CPU
+oldt s16 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 11 of 38 at 6.82 h, takes 0.275 h | Gold_Ore: 183 sold at step 8, 16.5 min to collect 460
+oldt s16 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 19 of 38 at 9.87 h, takes 0.6 h | Gold_Ore: 1031 sold at step 17, 36.0 min to collect 1260
+oldt s16 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 28 of 38 at 16.35 h, takes 0.405 h | Gold_Ore: 306 sold at step 26, 24.3 min to collect 1125
+oldt s16 | g2 kko | Mining 70 + Smithing 70 | first 1.6 s 25.9 h, 3 plans, 24.3 h 38 steps (of the first 20: 2 under a minute, 2 twice) | 29 s
+oldt s16 | FOUND in 38 steps: [["sold, then collected",3]]
+oldt s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 1.6 s, anew 0 s, 31 s of CPU
+oldm s17 | g4 m_early-thief50 | Thieving 50 | first slots 2>14>20 2.9 s 7.7 h, 5 plans, 7.4 h 30 steps (of the first 20: 1 under a minute, 5 twice) | 25 s
+oldm s17 | FOUND in 30 steps: []
+oldm s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 2.9 s, anew 0 s, 27 s of CPU
+oldt s17 | FIND tiny step | g11 kko | Herblore 70 hop 0 | step 10 of 35 at 1.67 h, takes 0.003 h | Earth_Rune until {"t":"xp","skill":"Runecrafting","xp":1358.001,"level":11} 12.0 s, n 6.0
+oldt s17 | g11 kko | Herblore 70 | first slots 48>51 2.3 s 16.2 h, 5 plans, 15.8 h 35 steps (of the first 20: 9 under a minute, 0 twice) | 26 s
+oldt s17 | FOUND in 35 steps: [["tiny step",1]]
+oldt s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 9, played after a repair 0, twice 0, slowest first plan 2.3 s, anew 0 s, 28 s of CPU
+oldm s18 | FIND collects too much | g13 m_mid-thief80 | Thieving 80 hop 0 | step 7 of 24 at 1.36 h, takes 1.065 h | Lobster 1184, left over 489, 62 min
+oldm s18 | FIND earns too much | g13 m_mid-thief80 | Thieving 80 hop 0 | step 24 of 24 at 20.29 h, takes 14.641 h | steps for GP 104 min bring 446585, 7990561 left at the end
+oldm s18 | g13 m_mid-thief80 | Thieving 80 | first slots 30>44 3.9 s 35.6 h, 6 plans, 34.9 h 24 steps (of the first 20: 0 under a minute, 3 twice) | 25 s
+oldm s18 | FOUND in 24 steps: [["collects too much",1],["earns too much",1]]
+oldm s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 3.9 s, anew 0 s, 27 s of CPU
+oldt s18 | FIND collects too much | g20 kko | Fletching 80 hop 0 | step 16 of 26 at 5.5 h, takes 0.377 h | Oak_Longbow_U 678, left over 206, 7 min
+oldt s18 | FIND trains more than needed | g20 kko | Fletching 80 hop 0 | step 10 of 26 at 3.3 h, takes 1.77 h | Woodcutting to 64, needed 50, 282 min in all
+oldt s18 | g20 kko | Fletching 80 | first 2.2 s 40.7 h, 4 plans, 40.7 h 26 steps (of the first 20: 1 under a minute, 0 twice) | 26 s
+oldt s18 | FOUND in 26 steps: [["collects too much",1],["trains more than needed",1]]
+oldt s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 27 s of CPU
