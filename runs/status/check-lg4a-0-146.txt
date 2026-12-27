@@ -1,0 +1,6 @@
+0 2026-12-27T14:28:39 machine 2
+oldx s3 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 17 of 64 at 1.66 h, takes 0.001 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 2.6 s, n 1.3
+oldx s3 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 60 of 64 at 8.26 h, takes 0.001 h | combat:Tentacle:Stab until {"t":"xp","skill":"Prayer","xp":4470,"level":20} 3.3 s, n 0.2
+oldx s3 | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed | first slots 0>7>15>24 5.9 s 9.6 h, 8 plans, 9.2 h 64 steps (of the first 20: 7 under a minute, 0 twice) | 63 s
+oldx s3 | FOUND in 64 steps: [["tiny step",2]]
+oldx s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 5.9 s, anew 0 s, 64 s of CPU
