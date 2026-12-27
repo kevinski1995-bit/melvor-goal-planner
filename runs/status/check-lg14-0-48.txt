@@ -1,0 +1,37 @@
+0 2026-12-27T19:29:52 machine 12
+oldb s56 | STAGES 6.7 s first 239.37 | 11.4 s better 239.18 | 20.8 s better 238.45 | 43.8 s better 240.39 | 55.4 s better 240.23 | 86 s better 239.87 | 97.3 s better 239.60 | 106.6 s done 239.51
+oldb s56 | FIND bank over full | g3 kko | all 70 hop 0 | step 281 of 413 at 128.75 h, takes 0.485 h | 82 of 81
+oldb s56 | FIND bank over full | g3 kko | all 70 hop 0 | step 282 of 413 at 129.23 h, takes 0.227 h | 82 of 81
+oldb s56 | FIND bank over full | g3 kko | all 70 hop 0 | step 284 of 413 at 129.74 h, takes 0.374 h | 82 of 81
+oldb s56 | FIND bank over full | g3 kko | all 70 hop 0 | step 288 of 413 at 131.17 h, takes 1.664 h | 82 of 81
+oldb s56 | FIND same twice | g3 kko | all 70 hop 0 | step 213 of 413 at 83.33 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+oldb s56 | FIND same twice | g3 kko | all 70 hop 0 | step 271 of 413 at 127.63 h, takes 0.428 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+oldb s56 | FIND same twice | g3 kko | all 70 hop 0 | step 281 of 413 at 128.75 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+oldb s56 | FIND same twice | g3 kko | all 70 hop 0 | step 287 of 413 at 130.63 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+oldb s56 | FIND tiny step | g3 kko | all 70 hop 0 | step 158 of 413 at 54.86 h, takes 0 h | Bronze_Platebody until {"t":"xp","skill":"Smithing","xp":8740.001,"level":26} 0.8 s, n 1.0
+oldb s56 | FIND collects too much | g3 kko | all 70 hop 0 | step 281 of 413 at 128.75 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldb s56 | FIND earns too much | g3 kko | all 70 hop 0 | step 413 of 413 at 239.2 h, takes 0.318 h | steps for GP 1995 min bring 6542006, 2818670 left at the end
+oldb s56 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 34 of 413 at 9.61 h, takes 0.588 h | Golden_Stardust: 3 sold at step 24, 35.3 min to collect 150
+oldb s56 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 55 of 413 at 18.57 h, takes 4.667 h | Stardust: 6 sold at step 24, 280.0 min to collect 340
+oldb s56 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 233 of 413 at 105.12 h, takes 0.27 h | Ruby: 2 sold at step 194, 16.2 min to collect 71
+oldb s56 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 328 of 413 at 164.54 h, takes 0.388 h | Coal_Ore: 2 sold at step 181, 23.3 min to collect 12856
+oldb s56 | g3 kko | all 70 | first slots 48>61 6.7 s 239.4 h, 8 plans, 239.5 h 413 steps (of the first 20: 1 under a minute, 2 twice) | 107 s
+oldb s56 | FOUND in 413 steps: [["bank over full",6],["same twice",6],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",5]]
+oldb s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 6.7 s, anew 0 s, 108 s of CPU
+oldb s59 | STAGES 9.4 s first 853.12 | 17.3 s better 852.13 | 26 s better 853.01 | 49.2 s better 853.03 | 63.8 s better 852.17 | 97.6 s better 851.74 | 109.3 s done 850.36
+oldb s59 | FIND two in one slot | g4 kko | all 90 hop 0 | step 269 of 752 at 159.53 h, takes 3.68 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":313315.063,"level":61}
+oldb s59 | FIND two in one slot | g4 kko | all 90 hop 0 | step 278 of 752 at 165.6 h, takes 72.879 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87}
+oldb s59 | FIND same twice | g4 kko | all 90 hop 0 | step 75 of 752 at 39.13 h, takes 0.071 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132657.26626841436,"level":52} (4.3 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.0 min)
+oldb s59 | FIND same twice | g4 kko | all 90 hop 0 | step 253 of 752 at 146.93 h, takes 0.003 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":47} (0.2 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+oldb s59 | FIND same twice | g4 kko | all 90 hop 0 | step 292 of 752 at 252.61 h, takes 1.812 h | differs in : Herblore_Potion until {"t":"mastery","action":"Herblore_Potion","skill":"Herblore","xp":5346332.001,"level":90} (108.7 min), then Herblore_Potion until {"t":"item","item":"Herblore_Potion_IV","qty":80} (2.6 min)
+oldb s59 | FIND same twice | g4 kko | all 90 hop 0 | step 362 of 752 at 300.54 h, takes 0.549 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (33.0 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+oldb s59 | FIND collects too much | g4 kko | all 90 hop 0 | step 238 of 752 at 129.9 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+oldb s59 | FIND collects too much | g4 kko | all 90 hop 0 | step 369 of 752 at 310.95 h, takes 0.002 h | Adamantite_Bar 61213, left over 23507, 246 min
+oldb s59 | FIND collects too much | g4 kko | all 90 hop 0 | step 629 of 752 at 637.23 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1788, 45 min
+oldb s59 | FIND earns too much | g4 kko | all 90 hop 0 | step 752 of 752 at 850.32 h, takes 0.041 h | steps for GP 1997 min bring 1553043, 39018322 left at the end
+oldb s59 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 172 of 752 at 73.79 h, takes 5.135 h | Stardust: 29 sold at step 111, 308.1 min to collect 310
+oldb s59 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 197 of 752 at 91.27 h, takes 1.667 h | Golden_Stardust: 7 sold at step 73, 100.0 min to collect 350
+oldb s59 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 540 of 752 at 499.89 h, takes 0.517 h | Rune_Arrows: 442 sold at step 115, 31.0 min to collect 18611
+oldb s59 | g4 kko | all 90 | first slots 48>49>45>60>72>103 9.4 s 853.1 h, 7 plans, 850.4 h 752 steps (of the first 20: 0 under a minute, 5 twice) | 110 s
+oldb s59 | FOUND in 752 steps: [["two in one slot",2],["same twice",15],["collects too much",3],["earns too much",1],["sold, then collected",3]]
+oldb s59 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 9.4 s, anew 0 s, 111 s of CPU
