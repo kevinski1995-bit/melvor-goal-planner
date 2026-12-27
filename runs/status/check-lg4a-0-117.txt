@@ -1,0 +1,7 @@
+0 2026-12-27T14:28:29 machine 9
+newp s3 | FIND same twice | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed hop 0 | step 50 of 52 at 5.67 h, takes 0.345 h | differs in gear,prayers,ch: combat:MasterFarmer:Stab until {"t":"xp","skill":"Attack","xp":15389.442771569285,"level":31} (20.7 min), then combat:MasterFarmer:Stab until {"t":"item","item":"Strawberry_Seed","qty":100} (36.8 min)
+newp s3 | FIND same twice | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed hop 0 | step 51 of 52 at 6.01 h, takes 0.613 h | differs in food,ch,meal: combat:MasterFarmer:Stab until {"t":"item","item":"Strawberry_Seed","qty":100} (36.8 min), then combat:MasterFarmer:Stab until {"t":"item","item":"Strawberry_Seed","qty":100} (0.8 min)
+newp s3 | FIND sold, then collected | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed hop 0 | step 20 of 52 at 1.15 h, takes 0.187 h | Raw_Chicken: 18 sold at step 19, 11.2 min to collect 85
+newp s3 | g2 new | 100 Onion_Seed + 100 Tomato_Seed + 100 Strawberry_Seed | first slots 0>7>13>19 7.1 s 7.1 h, 10 plans, 6.6 h 52 steps (of the first 20: 8 under a minute, 0 twice) | 62 s
+newp s3 | FOUND in 52 steps: [["same twice",2],["sold, then collected",1]]
+newp s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 8, played after a repair 0, twice 0, slowest first plan 7.1 s, anew 0 s, 64 s of CPU

@@ -1,0 +1,9 @@
+0 2026-12-27T14:26:43 machine 9
+newp s2 | FIND tool without use | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 24 of 35 at 50.85 h, takes 0 h | shop:Iron_Pickaxe
+newp s2 | FIND same twice | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 32 of 35 at 53.96 h, takes 0.188 h | differs in food,meal: combat:MasterFarmer:Slash until {"t":"item","item":"Magic_Tree_Seed","qty":37} (11.3 min), then combat:MasterFarmer:Slash until {"t":"item","item":"Magic_Tree_Seed","qty":38} (20.1 min)
+newp s2 | FIND earns too much | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 35 of 35 at 54.49 h, takes 1.702 h | steps for GP 448 min bring 881989, 9557608 left at the end
+newp s2 | FIND trains more than needed | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 21 of 35 at 25.22 h, takes 11.278 h | Thieving to 79, needed 50, 1002 min in all
+newp s2 | FIND hours for one piece | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 4 of 35 at 7.46 h, takes 6.218 h | Golbin_Mask 6.2 of 56.2 h by GOLBIN_CHIEF
+newp s2 | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed | first 10.3 s 65.7 h, 7 plans, 56.2 h 35 steps (of the first 20: 0 under a minute, 5 twice) | 61 s
+newp s2 | FOUND in 35 steps: [["tool without use",1],["same twice",1],["earns too much",1],["trains more than needed",1],["hours for one piece",1]]
+newp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 10.3 s, anew 0 s, 63 s of CPU
