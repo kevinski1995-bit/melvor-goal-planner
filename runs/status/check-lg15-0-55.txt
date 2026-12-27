@@ -1,0 +1,16 @@
+0 2026-12-27T19:44:25 machine 1
+seed s12 | STAGES 4.7 s first 378.11 | 7.2 s better 362.71 | 27.1 s better 348.46 | 39.3 s better 336.82 | 45.2 s better 335.94 | 50.4 s better 327.00 | 56 s better 326.15 | 66.7 s better 325.74 | 71.4 s better 325.41 | 76.2 s better 324.54 | 77.6 s done 324.54
+seed s12 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 58 of 142 at 83.06 h, takes 10.546 h | differs in : Yew&Redwood until {"t":"gp","qty":5990042} (632.8 min), then Yew&Redwood until {"t":"time"} (776.0 min)
+seed s12 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 106 of 142 at 220.59 h, takes 0.417 h | differs in gear: Raw_Manta_Ray until {"t":"time"} (25.0 min), then Raw_Manta_Ray until {"t":"time"} (29.8 min)
+seed s12 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 2 of 142 at 0 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1001} 6.1 s, n 1.0
+seed s12 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 136 of 142 at 266.61 h, takes 0.002 h | Raw_Whale until {"t":"gp","qty":100002} 6.9 s, n 1.0
+seed s12 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 120 of 142 at 252.76 h, takes 0.043 h | Maple_Logs: 627 sold at step 48, 2.6 min to collect 500
+seed s12 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 128 of 142 at 257.07 h, takes 0.908 h | Raw_Shark: 168 sold at step 41, 54.5 min to collect 1697
+seed s12 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 9 of 142 at 1.61 h, takes 1.444 h | Astrology to 55, needed 50, 145 min in all
+seed s12 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 72 of 142 at 143.56 h, takes 0.442 h | Mining to 40, needed 35, 89 min in all
+seed s12 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 91 of 142 at 145.51 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+seed s12 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 4.7 s 378.1 h, 11 plans, 324.5 h 142 steps (of the first 20: 1 under a minute, 6 twice) | 78 s
+seed s12 | FOUND in 142 steps: [["same twice",2],["tiny step",2],["sold, then collected",2],["trains more than needed",3]]
+seed s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 4.7 s, anew 0 s, 79 s of CPU
+seed s12 | AGAIN g1 75 s T 324.54 h 188 genes, slots 51
+

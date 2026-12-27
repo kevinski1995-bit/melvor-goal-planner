@@ -1,0 +1,42 @@
+0 2026-12-27T19:46:31 machine 1
+seed s6 | STAGES 4.6 s first 382.46 | 7.5 s better 363.90 | 20.7 s better 347.25 | 42.1 s better 332.20 | 48.4 s better 331.15 | 53.4 s better 324.18 | 57.8 s better 323.13 | 62.3 s better 322.04 | 67.3 s better 321.21 | 71.8 s better 320.92 | 77.6 s done 320.70
+seed s6 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 50 of 113 at 85.49 h, takes 7.083 h | differs in : Yew&Redwood until {"t":"gp","qty":6001478} (425.0 min), then Yew&Redwood until {"t":"time"} (53.4 min)
+seed s6 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 86 of 113 at 235.62 h, takes 3.645 h | differs in : Raw_Whale until {"t":"gp","qty":5053214} (218.7 min), then Raw_Whale until {"t":"time"} (12.4 min)
+seed s6 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 107 of 113 at 275.37 h, takes 16.773 h | differs in gear: Manta_Ray until {"t":"xp","skill":"Cooking","xp":6588166.367476344,"level":92} (1006.4 min), then Manta_Ray until {"t":"time"} (757.6 min)
+seed s6 | FIND tiny step | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 101 of 113 at 257.93 h, takes 0.001 h | Seahorse until {"t":"xp","skill":"Cooking","xp":737627,"level":70} 4.7 s, n 1.2
+seed s6 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 93 of 113 at 248.78 h, takes 0.811 h | Raw_Shark: 90 sold at step 28, 48.7 min to collect 1501
+seed s6 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 56 of 113 at 138.45 h, takes 0.811 h | Astrology to 56, needed 50, 111 min in all
+seed s6 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 67 of 113 at 141.59 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+seed s6 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51>58 4.6 s 382.5 h, 11 plans, 320.7 h 113 steps (of the first 20: 0 under a minute, 2 twice) | 78 s
+seed s6 | FOUND in 113 steps: [["same twice",3],["tiny step",1],["sold, then collected",1],["trains more than needed",2]]
+seed s6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4.6 s, anew 0 s, 79 s of CPU
+seed s6 | AGAIN g1 75 s T 320.69 h 145 genes, slots 58
+seedb s5 | BAD g5 new | all 99 | first plan only after 32.4 s
+seedb s5 | STAGES 32.4 s first 1471.90 | 103.5 s better 1471.39 | 112.3 s done 1471.38
+seedb s5 | FIND bank over full | g5 new | all 99 hop 0 | step 282 of 892 at 185.62 h, takes 1.555 h | 78 of 77
+seedb s5 | FIND two in one slot | g5 new | all 99 hop 0 | step 320 of 892 at 214.73 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+seedb s5 | FIND bank over full | g5 new | all 99 hop 0 | step 698 of 892 at 978.82 h, takes 1.818 h | 169 of 168
+seedb s5 | FIND bank over full | g5 new | all 99 hop 0 | step 774 of 892 at 1159.07 h, takes 6.666 h | 169 of 168
+seedb s5 | FIND two in one slot | g5 new | all 99 hop 0 | step 861 of 892 at 1411.38 h, takes 0.829 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+seedb s5 | FIND two in one slot | g5 new | all 99 hop 0 | step 861 of 892 at 1411.38 h, takes 0.829 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+seedb s5 | FIND two in one slot | g5 new | all 99 hop 0 | step 861 of 892 at 1411.38 h, takes 0.829 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+seedb s5 | FIND same twice | g5 new | all 99 hop 0 | step 98 of 892 at 45.37 h, takes 0.719 h | differs in stock: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (43.1 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (0.0 min)
+seedb s5 | FIND same twice | g5 new | all 99 hop 0 | step 209 of 892 at 79.26 h, takes 0.002 h | differs in anew,gear: Raw_Fanfish until {"t":"gp","qty":286} (0.1 min), then Raw_Fanfish until {"t":"time"} (42.4 min)
+seedb s5 | FIND same twice | g5 new | all 99 hop 0 | step 230 of 892 at 131.57 h, takes 1.418 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (85.1 min), then Raw_Whale until {"t":"time"} (86.2 min)
+seedb s5 | FIND same twice | g5 new | all 99 hop 0 | step 277 of 892 at 181.04 h, takes 0.176 h | differs in gear: Iridan until {"t":"time"} (10.5 min), then Iridan until {"t":"mastery","action":"Iridan","skill":"Astrology","xp":37224.001,"level":40} (6.5 min)
+seedb s5 | FIND tiny step | g5 new | all 99 hop 0 | step 18 of 892 at 16.04 h, takes 0.004 h | Ko until {"t":"gp","qty":101} 14.6 s, n 4.9
+seedb s5 | FIND tiny step | g5 new | all 99 hop 0 | step 67 of 892 at 33.13 h, takes 0.001 h | Bronze_Gloves until {"t":"xp","skill":"Smithing","xp":1154,"level":10} 4.3 s, n 2.2
+seedb s5 | FIND tiny step | g5 new | all 99 hop 0 | step 155 of 892 at 54.56 h, takes 0.004 h | GOLBIN until {"t":"gp","qty":751} 12.8 s, n 4.0
+seedb s5 | FIND tiny step | g5 new | all 99 hop 0 | step 168 of 892 at 55.35 h, takes 0 h | GOLBIN until {"t":"gp","qty":92} 1.5 s, n 1.0
+seedb s5 | FIND collects too much | g5 new | all 99 hop 0 | step 321 of 892 at 223.9 h, takes 0.91 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+seedb s5 | FIND collects too much | g5 new | all 99 hop 0 | step 656 of 892 at 910.27 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+seedb s5 | FIND collects too much | g5 new | all 99 hop 0 | step 657 of 892 at 910.33 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+seedb s5 | FIND collects too much | g5 new | all 99 hop 0 | step 745 of 892 at 1060.8 h, takes 0.346 h | Dragonite_Ore 592, left over 415, 15 min
+seedb s5 | FIND earns too much | g5 new | all 99 hop 0 | step 892 of 892 at 1464.89 h, takes 6.494 h | steps for GP 7119 min bring 95216034, 84734144 left at the end
+seedb s5 | FIND sold, then collected | g5 new | all 99 hop 0 | step 128 of 892 at 51.65 h, takes 0.498 h | Iron_Bar: 19 sold at step 123, 29.9 min to collect 1232
+seedb s5 | FIND sold, then collected | g5 new | all 99 hop 0 | step 132 of 892 at 52.37 h, takes 0.031 h | Normal_Logs: 204 sold at step 131, 1.8 min to collect 500
+seedb s5 | FIND sold, then collected | g5 new | all 99 hop 0 | step 160 of 892 at 54.81 h, takes 0.154 h | Normal_Logs: 2 sold at step 159, 9.3 min to collect 558
+seedb s5 | FIND sold, then collected | g5 new | all 99 hop 0 | step 163 of 892 at 55.02 h, takes 0.043 h | Tin_Ore: 2 sold at step 159, 2.6 min to collect 445
+seedb s5 | g5 new | all 99 | first slots 0>7>13>24>38>57>69>81>99>110>148 32.4 s 1471.9 h, 3 plans, 1471.4 h 892 steps (of the first 20: 1 under a minute, 2 twice) | 113 s
+seedb s5 | FOUND in 892 steps: [["bank over full",3],["two in one slot",6],["same twice",21],["tiny step",8],["collects too much",4],["earns too much",1],["sold, then collected",30]]
+seedb s5 | games 1 plans anew 0 bad 1 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 32.4 s, anew 0 s, 115 s of CPU
