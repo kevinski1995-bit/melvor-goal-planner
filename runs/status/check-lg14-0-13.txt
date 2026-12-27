@@ -1,0 +1,19 @@
+0 2026-12-27T19:28:34 machine 13
+newl s55 | STAGES 8.7 s first 242.98 | 48.6 s better 243.12 | 77.5 s better 243.78 | 244.9 s done 243.68
+newl s55 | FIND bank over full | g6 new | all 70 hop 0 | step 183 of 414 at 62.21 h, takes 0.562 h | 56 of 55
+newl s55 | FIND bank over full | g6 new | all 70 hop 0 | step 262 of 414 at 121.04 h, takes 0.993 h | 75 of 74
+newl s55 | FIND bank over full | g6 new | all 70 hop 0 | step 291 of 414 at 133.91 h, takes 2.2 h | 75 of 74
+newl s55 | FIND same twice | g6 new | all 70 hop 0 | step 219 of 414 at 84.59 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":218} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.4 min)
+newl s55 | FIND same twice | g6 new | all 70 hop 0 | step 276 of 414 at 130.9 h, takes 0.43 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.8 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newl s55 | FIND same twice | g6 new | all 70 hop 0 | step 293 of 414 at 136.11 h, takes 0.432 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (25.9 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (37.2 min)
+newl s55 | FIND same twice | g6 new | all 70 hop 0 | step 373 of 414 at 198.6 h, takes 11.047 h | differs in easy,tabs,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":725206.715,"level":69} (662.8 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":737627,"level":70} (12.8 min)
+newl s55 | FIND collects too much | g6 new | all 70 hop 0 | step 286 of 414 at 132.01 h, takes 0.712 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newl s55 | FIND earns too much | g6 new | all 70 hop 0 | step 414 of 414 at 241.06 h, takes 2.615 h | steps for GP 2116 min bring 6498769, 2915343 left at the end
+newl s55 | FIND sold, then collected | g6 new | all 70 hop 0 | step 204 of 414 at 77.47 h, takes 0.074 h | Iron_Ore: 4 sold at step 52, 4.4 min to collect 1269
+newl s55 | FIND sold, then collected | g6 new | all 70 hop 0 | step 239 of 414 at 106.48 h, takes 0.072 h | Ruby: 1 sold at step 186, 4.3 min to collect 71
+newl s55 | FIND sold, then collected | g6 new | all 70 hop 0 | step 276 of 414 at 130.9 h, takes 0.43 h | Mithril_Bar: 1 sold at step 76, 25.8 min to collect 1576
+newl s55 | FIND sold, then collected | g6 new | all 70 hop 0 | step 329 of 414 at 167.95 h, takes 0.391 h | Coal_Ore: 1 sold at step 186, 23.5 min to collect 12856
+newl s55 | g6 new | all 70 | first slots 0>15>35>54 8.7 s 243.0 h, 4 plans, 243.7 h 414 steps (of the first 20: 0 under a minute, 2 twice) | 245 s
+newl s55 | FOUND in 414 steps: [["bank over full",3],["same twice",4],["collects too much",1],["earns too much",1],["sold, then collected",4]]
+newl s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 8.7 s, anew 0 s, 247 s of CPU
+

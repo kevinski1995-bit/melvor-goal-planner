@@ -1,0 +1,32 @@
+0 2026-12-27T19:28:07 machine 13
+newb s55 | STAGES 9.5 s first 453.73 | 12.1 s better 444.83 | 19.6 s better 444.91 | 54 s better 451.16 | 99.7 s better 448.63 | 105.7 s done 448.56
+newb s55 | FIND same twice | g1 kko | all 80 hop 0 | step 386 of 603 at 226.43 h, takes 1.958 h | differs in easy,prayers,tabs,ch,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (117.5 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (41.6 min)
+newb s55 | FIND same twice | g1 kko | all 80 hop 0 | step 406 of 603 at 250.21 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":302} (9.4 min)
+newb s55 | FIND same twice | g1 kko | all 80 hop 0 | step 523 of 603 at 366.14 h, takes 1.709 h | differs in gear,pot,ch,leave: combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":237776.629,"level":58} (102.6 min), then combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":1258731.18,"level":75} (600.8 min)
+newb s55 | FIND same twice | g1 kko | all 80 hop 0 | step 573 of 603 at 413.96 h, takes 1.033 h | differs in prayers,food,sets,ch,meal,leave,easy: tasks:Elite:Stab until {"t":"xp","skill":"Attack","xp":1081003.32,"level":73} (62.0 min), then tasks:Elite:Stab until {"t":"xp","skill":"Attack","xp":1288075.35,"level":75} (96.3 min)
+newb s55 | FIND tiny step | g1 kko | all 80 hop 0 | step 596 of 603 at 442.32 h, takes 0 h | Yew_Longbow_U until {"t":"xp","skill":"Fletching","xp":1986068,"level":80} 0.8 s, n 1.0
+newb s55 | FIND collects too much | g1 kko | all 80 hop 0 | step 57 of 603 at 26.6 h, takes 5.022 h | Message_In_A_Bottle 1, left over 1, 301 min
+newb s55 | FIND collects too much | g1 kko | all 80 hop 0 | step 255 of 603 at 120.52 h, takes 0.156 h | Burnt_Cave_Fish 0, left over 1, 9 min
+newb s55 | FIND collects too much | g1 kko | all 80 hop 0 | step 377 of 603 at 221.74 h, takes 0.72 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s55 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 245 of 603 at 116.7 h, takes 2.561 h | Maple_Logs: 368 sold at step 244, 153.7 min to collect 1928
+newb s55 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 363 of 603 at 204.94 h, takes 1.811 h | Raw_Shark: 60 sold at step 45, 108.7 min to collect 1251
+newb s55 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 425 of 603 at 268.84 h, takes 1.978 h | Coal_Ore: 1 sold at step 73, 118.7 min to collect 26224
+newb s55 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 461 of 603 at 321.17 h, takes 0.088 h | Silver_Ore: 283 sold at step 73, 5.3 min to collect 1324
+newb s55 | g1 kko | all 80 | first slots 48>12>26>85 9.5 s 453.7 h, 6 plans, 448.6 h 603 steps (of the first 20: 2 under a minute, 0 twice) | 106 s
+newb s55 | FOUND in 603 steps: [["same twice",5],["tiny step",1],["collects too much",3],["sold, then collected",5]]
+newb s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 9.5 s, anew 0 s, 108 s of CPU
+newb s58 | STAGES 5.1 s first 127.93 | 6.6 s better 127.39 | 13.9 s better 126.67 | 32.4 s better 125.62 | 43.6 s better 125.41 | 61.1 s better 124.85 | 69.4 s better 124.75 | 97.1 s better 124.25 | 104.6 s done 124.25
+newb s58 | FIND same twice | g2 kko | all 60 hop 0 | step 114 of 314 at 38.4 h, takes 0.431 h | differs in gear,prayers,ch: combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1154,"level":10} (25.9 min), then combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1584.001,"level":12} (7.3 min)
+newb s58 | FIND same twice | g2 kko | all 60 hop 0 | step 151 of 314 at 54.59 h, takes 0.354 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":445} (21.2 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1162} (59.6 min)
+newb s58 | FIND same twice | g2 kko | all 60 hop 0 | step 153 of 314 at 55.94 h, takes 0.035 h | differs in stock sells Bobbys_Pocket 36: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":638} (2.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":3387} (9.2 min)
+newb s58 | FIND same twice | g2 kko | all 60 hop 0 | step 158 of 314 at 56.34 h, takes 0.007 h | differs in stock sells Bobbys_Pocket 36: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":307} (0.4 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1787} (4.9 min)
+newb s58 | FIND tiny step | g2 kko | all 60 hop 0 | step 300 of 314 at 115.6 h, takes 0.001 h | Mithril_Ore&Gold_Ore until {"t":"xp","skill":"Mining","xp":273742,"level":60} 3.6 s, n 1.7
+newb s58 | FIND collects too much | g2 kko | all 60 hop 0 | step 91 of 314 at 31.91 h, takes 0.443 h | Raw_Salmon 295, left over 703, 27 min
+newb s58 | FIND collects too much | g2 kko | all 60 hop 0 | step 109 of 314 at 35.48 h, takes 1.86 h | Barbarian_Gloves 1, left over 1, 112 min
+newb s58 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 182 of 314 at 63.33 h, takes 0.922 h | Willow_Logs: 19 sold at step 179, 55.3 min to collect 5225
+newb s58 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 241 of 314 at 89.55 h, takes 0.272 h | Iron_Bar: 1 sold at step 185, 16.3 min to collect 2037
+newb s58 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 258 of 314 at 93.26 h, takes 0.95 h | Raw_Anglerfish: 63 sold at step 248, 57.0 min to collect 600
+newb s58 | FIND made for nobody | g2 kko | all 60 hop 0 | step 109 of 314 at 35.48 h, takes 1.86 h | Barbarian_Gloves 1.00, 111.6 min
+newb s58 | g2 kko | all 60 | first slots 48>58 5.1 s 127.9 h, 9 plans, 124.2 h 314 steps (of the first 20: 2 under a minute, 5 twice) | 105 s
+newb s58 | FOUND in 314 steps: [["same twice",6],["tiny step",1],["collects too much",2],["sold, then collected",3],["made for nobody",1]]
+newb s58 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 5.1 s, anew 0 s, 107 s of CPU

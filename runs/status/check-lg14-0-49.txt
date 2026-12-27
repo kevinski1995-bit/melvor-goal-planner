@@ -1,0 +1,36 @@
+0 2026-12-27T19:28:18 machine 13
+newb s56 | STAGES 8.1 s first 239.37 | 17.6 s better 238.75 | 31.7 s better 240.79 | 44.5 s better 240.36 | 56 s better 239.69 | 67.7 s better 239.41 | 108.6 s done 239.29
+newb s56 | FIND bank over full | g3 kko | all 70 hop 0 | step 386 of 416 at 208.87 h, takes 5.515 h | 82 of 81
+newb s56 | FIND same twice | g3 kko | all 70 hop 0 | step 214 of 416 at 82.34 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+newb s56 | FIND same twice | g3 kko | all 70 hop 0 | step 272 of 416 at 126.9 h, takes 0.426 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.6 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s56 | FIND same twice | g3 kko | all 70 hop 0 | step 282 of 416 at 128.02 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s56 | FIND same twice | g3 kko | all 70 hop 0 | step 292 of 416 at 132.13 h, takes 0.49 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (29.4 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (34.3 min)
+newb s56 | FIND tiny step | g3 kko | all 70 hop 0 | step 49 of 416 at 17.13 h, takes 0.003 h | Raw_Shark until {"t":"gp","qty":10001} 12.4 s, n 1.9
+newb s56 | FIND tiny step | g3 kko | all 70 hop 0 | step 64 of 416 at 21.81 h, takes 0.001 h | Raw_Fanfish until {"t":"gp","qty":75} 3.2 s, n 1.0
+newb s56 | FIND collects too much | g3 kko | all 70 hop 0 | step 282 of 416 at 128.02 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s56 | FIND earns too much | g3 kko | all 70 hop 0 | step 416 of 416 at 239.02 h, takes 0.269 h | steps for GP 1941 min bring 6303643, 2843640 left at the end
+newb s56 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 234 of 416 at 104.14 h, takes 0.519 h | Ruby: 2 sold at step 196, 31.2 min to collect 71
+newb s56 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 329 of 416 at 163 h, takes 0.384 h | Coal_Ore: 2 sold at step 183, 23.1 min to collect 12856
+newb s56 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 358 of 416 at 183.04 h, takes 0.24 h | Adamantite_Bar: 1 sold at step 75, 14.4 min to collect 886
+newb s56 | g3 kko | all 70 | first slots 48>61 8.1 s 239.4 h, 7 plans, 239.3 h 416 steps (of the first 20: 0 under a minute, 3 twice) | 109 s
+newb s56 | FOUND in 416 steps: [["bank over full",1],["same twice",5],["tiny step",2],["collects too much",1],["earns too much",1],["sold, then collected",3]]
+newb s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 8.1 s, anew 0 s, 112 s of CPU
+newb s59 | STAGES 12.4 s first 853.12 | 20.1 s better 852.13 | 28.1 s better 853.43 | 93.4 s better 852.51 | 107.1 s done 850.65
+newb s59 | FIND two in one slot | g4 kko | all 90 hop 0 | step 278 of 758 at 160.45 h, takes 3.897 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":313315.063,"level":61}
+newb s59 | FIND two in one slot | g4 kko | all 90 hop 0 | step 287 of 758 at 166.76 h, takes 72.882 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87}
+newb s59 | FIND bank over full | g4 kko | all 90 hop 0 | step 529 of 758 at 485.45 h, takes 1.723 h | 125 of 124
+newb s59 | FIND same twice | g4 kko | all 90 hop 0 | step 88 of 758 at 40.5 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132393.39480427583,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+newb s59 | FIND same twice | g4 kko | all 90 hop 0 | step 120 of 758 at 46.34 h, takes 0.016 h | differs in inp,each: Arrow_Shafts until {"t":"xp","skill":"Fletching","xp":235.442757,"level":3} (0.9 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7066} (3.2 min)
+newb s59 | FIND same twice | g4 kko | all 90 hop 0 | step 262 of 758 at 148.54 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+newb s59 | FIND same twice | g4 kko | all 90 hop 0 | step 301 of 758 at 253.7 h, takes 1.21 h | differs in : Herblore_Potion until {"t":"mastery","action":"Herblore_Potion","skill":"Herblore","xp":5346332.001,"level":90} (72.6 min), then Herblore_Potion until {"t":"item","item":"Herblore_Potion_IV","qty":80} (2.6 min)
+newb s59 | FIND tiny step | g4 kko | all 90 hop 0 | step 621 of 758 at 614.05 h, takes 0 h | Sardine until {"t":"item","item":"Coal_Ore","qty":4245} 0.6 s, n 1.0
+newb s59 | FIND collects too much | g4 kko | all 90 hop 0 | step 248 of 758 at 131.46 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+newb s59 | FIND collects too much | g4 kko | all 90 hop 0 | step 378 of 758 at 311.24 h, takes 0.002 h | Adamantite_Bar 61213, left over 23507, 246 min
+newb s59 | FIND collects too much | g4 kko | all 90 hop 0 | step 638 of 758 at 637.64 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1866, 47 min
+newb s59 | FIND earns too much | g4 kko | all 90 hop 0 | step 758 of 758 at 850.61 h, takes 0.041 h | steps for GP 1968 min bring 1471038, 36679078 left at the end
+newb s59 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 182 of 758 at 74.13 h, takes 2.293 h | Stardust: 28 sold at step 128, 137.6 min to collect 150
+newb s59 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 201 of 758 at 88.98 h, takes 4.333 h | Golden_Stardust: 6 sold at step 103, 260.0 min to collect 350
+newb s59 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 550 of 758 at 500.48 h, takes 0.514 h | Rune_Arrows: 171 sold at step 128, 30.8 min to collect 18630
+newb s59 | g4 kko | all 90 | first slots 48>49>45>63>84>104 12.4 s 853.1 h, 5 plans, 850.7 h 758 steps (of the first 20: 4 under a minute, 0 twice) | 108 s
+newb s59 | FOUND in 758 steps: [["two in one slot",2],["bank over full",1],["same twice",16],["tiny step",1],["collects too much",3],["earns too much",1],["sold, then collected",3]]
+newb s59 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 12.4 s, anew 0 s, 110 s of CPU
