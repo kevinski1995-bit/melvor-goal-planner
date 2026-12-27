@@ -25,9 +25,10 @@ export async function setup(ctx) {
     const p = S.plan, cut = p && p.blocks.length > p.ptr + NEAR ? { ...p, part: true, blocks: p.blocks.slice(0, p.ptr + NEAR) } : p, all_ = { v: VERSION, goals: S.goals, done: S.done, plan: cut, auto: S.auto, loot: S.loot, gath: S.gath, old: S.old, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs, steps: S.steps }
     try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify(all_)); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e); try { localStorage.removeItem(key()); localStorage.setItem(key(), JSON.stringify({ ...all_, plan: null })) } catch { /* no room at all: the goals are in the save as well */ } }
   }
+  const plays = (v) => { const [a, b, c] = String(v).split('.').map(Number); return a === 0 && b === 5 && c >= 18 }      // same model and same form of the plans
   const load = () => {
     let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.old = d && d.old || null; S.packs = d && d.packs || {}; S.mark = d && d.mark || null; S.better = d && d.better || 0; S.prefs = d && d.prefs || null; S.steps = d && d.steps || {}; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
-    if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.auto = !!d.auto; if (d.v !== VERSION) return true; S.plan = d.plan; if (S.plan) G.setWant(S.plan.masteries); S.done = d.done || 0 }      // a plan of another version is made anew
+    if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.auto = !!d.auto; S.aged = d.v !== VERSION; if (S.aged && !(plays(d.v) && Array.isArray(d.plan.genes) && Array.isArray(d.plan.blocks) && d.plan.blocks[d.plan.ptr])) { S.aged = false; return true } S.plan = d.plan; if (S.plan) G.setWant(S.plan.masteries); S.done = d.done || 0 }      // the plan of a version whose plans the planner can still play goes on from where it is (S.aged: its blocks are made anew at once), any other is made anew
     return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
   }
 
@@ -90,7 +91,7 @@ export async function setup(ctx) {
       const b0 = m.blocks[0]; if (b0) { S.plan.base = G.baseline(b0); if (b0.skill && S.from) S.plan.base.xp = S.from[b0.skill] ?? S.plan.base.xp } advance(false)
       // the block that is running stays: a slightly better plan with another block (below 2 %) waits until it is finished and is then compared again
       const b = S.plan.blocks[S.plan.ptr], other = cur && !(b && b.act === cur.act && b.mon === cur.mon && b.dungeon === cur.dungeon && b.k === cur.k), run = other && cur.dungeon && (game.combat.areaProgress > 0 || game.combat.isEventActive) && m.blocks.some((x) => x.dungeon === cur.dungeon)      // an unfinished run through a dungeon that is needed anyway is never broken off, whatever the new plan would do before it
-      if (other && (run || (same || S.soft) && whole(m) > (same ? whole(old) : whole(old) - cur.t - cur.dt * G.progress(cur, old.base || G.baseline(cur)).part) * 0.98) && G.activity(cur).state === 'match') { S.pending = m; S.plan = { ...old, id: m.id } }
+      if (other && !S.aged && (run || (same || S.soft) && whole(m) > (same ? whole(old) : whole(old) - cur.t - cur.dt * G.progress(cur, old.base || G.baseline(cur)).part) * 0.98) && G.activity(cur).state === 'match') { S.pending = m; S.plan = { ...old, id: m.id } } S.aged = false
       save(); ui.all()
     } else if (m.type === 'better') G.setBetter(m.list)
     else if (m.type === 'quick') G.setQuick(m.list)
@@ -99,7 +100,7 @@ export async function setup(ctx) {
     else if (m.type === 'on') { S.info = { ...S.info, on: m.elapsed }; ui.status() }
     else if (m.type === 'try') { S.info = { ...S.info, tries: m.n }; ui.status() }
     else if (m.type === 'reached') { if (S.auto) { for (const g of S.goals) if (g.t === 'gp') auto.cash(g.qty); auto.set(false) } S.plan = null; S.state = 'reached'; save(); ui.all() }
-    else if (m.type === 'fail') { if (m.error) console.error('[Goal Planner]', m.error); if (S.plan) S.state = 'ready'; else { S.state = 'fail'; S.info = m; auto.set(false) } ui.all() }
+    else if (m.type === 'fail') { if (m.error) console.error('[Goal Planner]', m.error); if (S.aged && S.plan) { S.aged = false; calculate(true); return } if (S.plan) S.state = 'ready'; else { S.state = 'fail'; S.info = m; auto.set(false) } ui.all() }
   }
   /* moves on while the current block is finished; returns the number of finished blocks */
   function advance(refine = true) {

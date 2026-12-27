@@ -179,6 +179,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       const at = p.equipment.getSlotOfItem(own); if (at) p.unequipItem(set, at); if (qty(own) < 1) bring_(own); if (qty(own) < 1 || !game.checkRequirements(slot.requirements) || !p.equipItem(own, set, slot, 1)) ok = false
     }
     for (const e of p.equipment.equippedArray) if (e.quantity > 0 && !l.includes(e.item) && e.item !== own && l.some((i) => (i.cantEquipWith || []).includes(e.item) || (e.item.cantEquipWith || []).includes(i))) p.unequipItem(set, e.slot)      // pieces that exclude each other
+    for (const e of p.equipment.equippedArray) if (e.quantity > 0 && e.slot.id !== PASSIVE && G.charged(e.item.id) && !ids.includes(e.item.id) && e.item !== own) { if (bank().occupiedSlots >= bank().maximumSlots && !room()) { const z = [...bank().items.keys()].find((i) => i instanceof EquipmentItem && qty(i) === 1 && !G.charged(i.id) && i.validSlots.includes(e.slot) && game.checkRequirements(i.equipRequirements || [])); if (z) p.equipItem(z, set, e.slot, 1) } else p.unequipItem(set, e.slot) }      // charges would be used up for nothing (kko 27.12.)
     for (const i of l) {
       let at = p.equipment.getSlotOfItem(i); if (at && at.id === PASSIVE) at = p.unequipItem(set, at) ? undefined : at
       if (at && at.allowQuantity && stay(i) > qty(i)) { p.unequipItem(set, at); at = undefined } if (at) { used.add(at.id); if (max && at.allowQuantity && more(i) > 0) p.equipItem(i, set, at, more(i)); continue }
@@ -411,9 +412,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const k = G.skill(b.skill); if (b.kind === 'combat') {
       const c = game.combat, p0 = pl(); if (c.loot && c.loot.drops && c.loot.drops.length) c.loot.lootAll(); if (b.task) roll(b); if (b.tasks) { hunt(b); const z = c.selectedMonster && same(b, c.selectedMonster); if (z) b = { ...b, ...z } }
       if (c.paused) { const x = b.parts && phase(b); if (!x || dress(x)) { c.resumeDungeon(); guard() } }
-      else if (!b.dungeon) { equip((b.gear || []).concat(piles(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) { outfit(b); prayers(b.prayers) } else outfit(b, phase(b)); if (!b.parts) stance(b)
+      else if (!b.dungeon) { dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) { outfit(b); prayers(b.prayers) } else outfit(b, phase(b)); if (!b.parts) stance(b)
       if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item, b) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
-    } else { supply(b, part); equip((b.gear || []).concat(piles(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
+    } else { supply(b, part); dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
   }
   /* chests and tokens count at once in the plan. Of a chest that is a goal as many stay as the goals ask for, all others are opened */
   function open() {
