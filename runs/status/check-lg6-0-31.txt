@@ -1,0 +1,41 @@
+0 2026-12-27T16:11:05 machine 13
+roam971 | g0 own_astro_Ko_u1_5 step 7 of 12 pools | all 40 | first slots 0>10>21>24 3.8 s 37.8 h, 3 plans, 37.7 h 175 steps (of the first 20: 2 under a minute, 2 twice) | 7 slots 24>39: 37.5 -> 37.9 (4.1 s) | 2*! slots 39>24: 37.8 -> 38.0 (4.6 s) | 91 s
+roam971 | g1 mast_Fire_Acolyte_Wizard_Bottoms99 step 16 of 25 | 1x Miolite_Caves + Cooking 99 | first slots 0>13>22>39>45 2.4 s 191.2 h, 4 plans, 188.7 h 110 steps (of the first 20: 0 under a minute, 4 twice) | 6* slots 45>39: 186.4 -> 186.1 (1.5 s) | 4*: 185.9 -> 185.9 (1 s) | 88 s
+roam971 | g2 mast_Mystic_Earth_Staff99 step 19 of 49 pools | 1000 Silver_Ore + all 80 + 100 Fire_Acolyte_Wizard_Bottoms + mastery Adamantite_Ore 99 + mastery Coal_Ore 60 | first slots 0>22>29>40>67 17.6 s 562.4 h, 3 plans, 559.7 h 559 steps (of the first 20: 0 under a minute, 1 twice) | 1*! slots 67>69: 559.6 -> 559.4 (2.1 s) | 173: 500.6 -> 502.5 (1.9 s) | 106 s
+roam971 | g3 new | mastery Fire_Acolyte_Wizard_Bottoms 50 + own astro:Deedree:u1:3 + 20000000 GP | first slots 0>11>19>36 4.9 s 68.8 h, 5 plans, 58.3 h 61 steps (of the first 20: 3 under a minute, 0 twice) | 6* slots 36>26: 57.6 -> 56.8 (0.7 s) | in 30* slots 26>32: 50.3 -> 50.4 (0.8 s) | 85 s
+roam971 | games 4 plans anew 8 bad 0 longer 0 mean change 0.02 %, small steps 5, played after a repair 0, twice 7, slowest first plan 17.6 s, anew 4.6 s, 373 s of CPU
+newm s12 | FIND same twice | g1 m_early-cook45 | Cooking 45 hop 0 | step 9 of 16 at 0.78 h, takes 0.1 h | differs in : Normal until {"t":"item","item":"Normal_Logs","qty":193} (6.0 min), then Normal until {"t":"item","item":"Normal_Logs","qty":500} (13.5 min)
+newm s12 | g1 m_early-cook45 | Cooking 45 | first 1.7 s 3.5 h, 4 plans, 3.4 h 16 steps (of the first 20: 4 under a minute, 1 twice) | 25 s
+newm s12 | FOUND in 16 steps: [["same twice",1]]
+newm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 1.7 s, anew 0 s, 27 s of CPU
+newt s12 | FIND two in one slot | g9 kko | all 99 hop 0 | step 284 of 914 at 199.15 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+newt s12 | FIND bank over full | g9 kko | all 99 hop 0 | step 286 of 914 at 209.23 h, takes 2.483 h | 86 of 85
+newt s12 | FIND two in one slot | g9 kko | all 99 hop 0 | step 880 of 914 at 1416.29 h, takes 0.83 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s12 | FIND two in one slot | g9 kko | all 99 hop 0 | step 880 of 914 at 1416.29 h, takes 0.83 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s12 | FIND two in one slot | g9 kko | all 99 hop 0 | step 880 of 914 at 1416.29 h, takes 0.83 h | Ring: Gold_Emerald_Ring and Silver_Sapphire_Ring for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s12 | FIND same twice | g9 kko | all 99 hop 0 | step 164 of 914 at 66.4 h, takes 0.21 h | differs in gear: Raw_Fanfish until {"t":"time"} (12.6 min), then Raw_Fanfish until {"t":"gp","qty":300083} (36.3 min)
+newt s12 | FIND same twice | g9 kko | all 99 hop 0 | step 206 of 914 at 126.75 h, takes 2.312 h | differs in prayers,ch: combat:Cow:Slash until {"t":"time"} (138.7 min), then combat:Cow:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (363.3 min)
+newt s12 | FIND same twice | g9 kko | all 99 hop 0 | step 262 of 914 at 174.54 h, takes 1.188 h | differs in food,meal: dungeon:Frozen_Cove:Slash until {"t":"xp","skill":"Strength","xp":340043.852,"level":62} (71.3 min), then dungeon:Frozen_Cove:Slash until {"t":"item","item":"Frozen_Chest","qty":11} (3.0 min)
+newt s12 | FIND same twice | g9 kko | all 99 hop 0 | step 298 of 914 at 318.47 h, takes 6.714 h | differs in gear: Syllia until {"t":"time"} (402.8 min), then Syllia until {"t":"mastery","action":"Syllia","skill":"Astrology","xp":1986068,"level":80} (158.2 min)
+newt s12 | FIND to and fro | g9 kko | all 99 hop 0 | step 873 of 914 at 1404.35 h, takes 0.002 h | Ancient_Rune / Fire_Rune 0.1 2.6 0.2 0.6 min
+newt s12 | FIND tiny step | g9 kko | all 99 hop 0 | step 167 of 914 at 67.21 h, takes 0.001 h | GOLBIN until {"t":"gp","qty":242} 2.5 s, n 1.0
+newt s12 | FIND tiny step | g9 kko | all 99 hop 0 | step 560 of 914 at 806.17 h, takes 0 h | Basic_Soup until {"t":"time"} 0.7 s, n 1.0
+newt s12 | FIND tiny step | g9 kko | all 99 hop 0 | step 581 of 914 at 826.13 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+newt s12 | FIND tiny step | g9 kko | all 99 hop 0 | step 796 of 914 at 1208.33 h, takes 0.001 h | SQUIRE until {"t":"gp","qty":28487} 2.3 s, n 1.3
+newt s12 | FIND collects too much | g9 kko | all 99 hop 0 | step 285 of 914 at 208.32 h, takes 0.91 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+newt s12 | FIND collects too much | g9 kko | all 99 hop 0 | step 639 of 914 at 901.52 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+newt s12 | FIND collects too much | g9 kko | all 99 hop 0 | step 641 of 914 at 901.58 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+newt s12 | FIND earns too much | g9 kko | all 99 hop 0 | step 914 of 914 at 1469.05 h, takes 7.082 h | steps for GP 6989 min bring 83022153, 79458001 left at the end
+newt s12 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 108 of 914 at 49.8 h, takes 0.458 h | Iron_Bar: 29 sold at step 103, 27.5 min to collect 1132
+newt s12 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 128 of 914 at 51.72 h, takes 0.245 h | Normal_Logs: 74 sold at step 103, 14.7 min to collect 558
+newt s12 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 143 of 914 at 54.16 h, takes 1.159 h | Stardust: 1 sold at step 86, 69.6 min to collect 120
+newt s12 | FIND sold, then collected | g9 kko | all 99 hop 0 | step 161 of 914 at 60.84 h, takes 5.55 h | Golden_Stardust: 1 sold at step 78, 333.0 min to collect 400
+newt s12 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 1 of 914 at 0 h, takes 0.054 h | shop:Black_Fishing_Rod, 1.8 min of work before it
+newt s12 | FIND tool later than it could be | g9 kko | all 99 hop 0 | step 132 of 914 at 52.01 h, takes 0 h | shop:Steel_Axe, 14.7 min of work before it
+newt s12 | g9 kko | all 99 | first slots 48>51>12>24>35>46>65>78>102>128>144 16.4 s 1486.8 h, 5 plans, 1476.1 h 914 steps (of the first 20: 1 under a minute, 3 twice) | 79 s
+newt s12 | FOUND in 914 steps: [["two in one slot",5],["bank over full",1],["same twice",26],["to and fro",1],["tiny step",4],["collects too much",3],["earns too much",1],["sold, then collected",26],["tool later than it could be",2]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 16.4 s, anew 0 s, 81 s of CPU
+
+
+
+
