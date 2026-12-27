@@ -1,0 +1,12 @@
+0 2026-12-27T13:35:04 machine 8
+mod9 | FIND names what is not there | g7 m_fresh-shark | 200 Shark hop 0 | step 12 of 53 at 2.11 h, takes 1.082 h | gear Jeweled_Necklace (0.33, later 2.09) for MAN until {"t":"gp","qty":109812}
+mod9 | FIND same twice | g7 m_fresh-shark | 200 Shark hop 0 | step 37 of 53 at 7.29 h, takes 0.458 h | differs in food: CHEF until {"t":"xp","skill":"Thieving","xp":51579.07879013272,"level":43} (27.5 min), then CHEF until {"t":"xp","skill":"Thieving","xp":55279.1468203331,"level":43} (11.4 min)
+mod9 | FIND tiny step | g7 m_fresh-shark | 200 Shark hop 0 | step 3 of 53 at 0.23 h, takes 0.003 h | MAN until {"t":"gp","qty":101} 11.1 s, n 2.5
+mod9 | FIND earns too much | g7 m_fresh-shark | 200 Shark hop 0 | step 53 of 53 at 11.57 h, takes 0.271 h | steps for GP 199 min bring 247127, 140304 left at the end
+mod9 | FIND sold, then collected | g7 m_fresh-shark | 200 Shark hop 0 | step 20 of 53 at 4.11 h, takes 0.035 h | Copper_Ore: 12 sold at step 14, 2.1 min to collect 34
+mod9 | FIND sold, then collected | g7 m_fresh-shark | 200 Shark hop 0 | step 21 of 53 at 4.14 h, takes 0.027 h | Tin_Ore: 12 sold at step 14, 1.6 min to collect 34
+mod9 | FIND sold, then collected | g7 m_fresh-shark | 200 Shark hop 0 | step 22 of 53 at 4.17 h, takes 0.018 h | Bronze_Bar: 13 sold at step 14, 1.1 min to collect 33
+mod9 | FIND trains more than needed | g7 m_fresh-shark | 200 Shark hop 0 | step 47 of 53 at 9.51 h, takes 0.194 h | Thieving to 53, needed 34, 227 min in all
+mod9 | g7 m_fresh-shark | 200 Shark | first slots 0>8>17 2.5 s 16.5 h, 7 plans, 11.8 h 53 steps (of the first 20: 2 under a minute, 1 twice) | 26 s
+mod9 | FOUND in 53 steps: [["names what is not there",1],["same twice",1],["tiny step",1],["earns too much",1],["sold, then collected",3],["trains more than needed",1]]
+mod9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 2.5 s, anew 0 s, 27 s of CPU
