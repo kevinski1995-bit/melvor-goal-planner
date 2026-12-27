@@ -1,0 +1,14 @@
+0 2026-12-27T13:36:04 machine 34
+sum9 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 34 of 107 at 2.93 h, takes 0.099 h | 91.8 of 88
+sum9 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 35 of 107 at 3.03 h, takes 0.109 h | 91.8 of 88
+sum9 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 36 of 107 at 3.14 h, takes 0.107 h | 93.2 of 88
+sum9 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 37 of 107 at 3.25 h, takes 0.036 h | 93.5 of 88
+sum9 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 35 of 107 at 3.03 h, takes 0.109 h | differs in food,meal: combat:Tentacle:Slash until {"t":"xp","skill":"Strength","xp":43196.38843701193,"level":41} (6.6 min), then combat:Tentacle:Slash until {"t":"xp","skill":"Strength","xp":45957.569672283054,"level":42} (6.4 m
+sum9 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 45 of 107 at 4.46 h, takes 0.341 h | differs in prayers,food,ch,meal,easy: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":3523.001,"level":18} (20.4 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":173841.92234968324,"level":55
+sum9 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 65 of 107 at 34.53 h, takes 0.092 h | differs in stock: Silver_Ore&Tin_Ore until {"t":"item","item":"Silver_Ore","qty":290} (5.5 min), then Silver_Ore&Tin_Ore until {"t":"item","item":"Silver_Ore","qty":435} (7.4 min)
+sum9 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 67 of 107 at 34.75 h, takes 0.01 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":214} (0.6 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":310} (0.3 min)
+sum9 | FIND collects too much | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 39 of 107 at 3.28 h, takes 0.172 h | currency:SlayerCoins 3780, left over 35896, 10 min
+sum9 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 77 of 107 at 37.31 h, takes 1.099 h | Mining to 58, needed 50, 66 min in all
+sum9 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first slots 68>69 4 s 99.1 h, 6 plans, 72.4 h 107 steps (of the first 20: 5 under a minute, 0 twice) | 57 s
+sum9 | FOUND in 107 steps: [["bank over full",74],["same twice",5],["collects too much",1],["trains more than needed",1]]
+sum9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 4 s, anew 0 s, 59 s of CPU

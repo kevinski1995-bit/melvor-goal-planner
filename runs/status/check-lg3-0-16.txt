@@ -1,0 +1,13 @@
+0 2026-12-27T13:35:22 machine 34
+mod8 | FIND bank over full | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 17 of 36 at 3.4 h, takes 0.135 h | 34.1 of 32
+mod8 | FIND bank over full | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 18 of 36 at 3.54 h, takes 0.294 h | 35.1 of 32
+mod8 | FIND bank over full | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 19 of 36 at 3.83 h, takes 0.43 h | 35.1 of 32
+mod8 | FIND bank over full | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 20 of 36 at 4.26 h, takes 0 h | 38.1 of 32
+mod8 | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 26 of 36 at 6.18 h, takes 1.106 h | differs in gear,side: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":526} (66.3 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":1056} (70.6 min)
+mod8 | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 29 of 36 at 8.5 h, takes 1.941 h | differs in easy,prayers,ch: combat:RuneKnight:Slash until {"t":"xp","skill":"Strength","xp":116013.5875371321,"level":51} (116.4 min), then combat:RuneKnight:Slash until {"t":"xp","skill":"Strength","xp":117034.06499779913,"level":51} (6.1 min)
+mod8 | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 33 of 36 at 10.65 h, takes 0.613 h | differs in food,meal: combat:RuneKnight:Slash until {"t":"item","item":"Rune_Platebody","qty":1} (36.8 min), then combat:RuneKnight:Slash until {"t":"item","item":"Rune_Platebody","qty":1} (4.8 min)
+mod8 | FIND part of a piece | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 34 of 36 at 11.26 h, takes 0.08 h | 0.97 Rune_Platebody
+mod8 | FIND part of a piece | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 33 of 36 at 10.65 h, takes 0.613 h | 0.94 Rune_Platebody
+mod8 | g16 m_thief-runeplate | 1 Rune_Platebody | first 3.5 s 11.6 h, 3 plans, 11.5 h 36 steps (of the first 20: 2 under a minute, 0 twice) | 26 s
+mod8 | FOUND in 36 steps: [["bank over full",20],["same twice",3],["part of a piece",2]]
+mod8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 0 s, 27 s of CPU

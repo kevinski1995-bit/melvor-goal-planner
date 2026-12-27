@@ -1,0 +1,6 @@
+0 2026-12-27T13:39:05 machine 34
+roam8 | g0 new | mastery MERCHANT 60 | first slots 0>16>31 2.7 s 11.5 h, 5 plans, 8.1 h 43 steps (of the first 20: 2 under a minute, 1 twice) | 3: 8.1 -> 8.1 (0.7 s) | 3* slots 31>16: 8.0 -> 8.0 (0.8 s) | 83 s
+roam8 | g1 new | own astro:Qimican:s1:7 | first 0.6 s 108.8 h, 3 plans, 108.8 h 13 steps | in 1!: 108.5 -> 108.5 (0.1 s) | 1*: 108.3 -> 108.3 (0.1 s) | 80 s
+roam8 | BAD crash g1 new | own astro:Qimican:s1:7 | TypeError: x.map is not a function
+roam8 |     at between (/tmp/m17/roam_h.js:56:269)
+roam8 |     at main (/tmp/m17/roam_h.js:79:165)
