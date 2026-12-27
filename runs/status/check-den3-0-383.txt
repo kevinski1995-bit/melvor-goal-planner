@@ -1,0 +1,23 @@
+0 2026-12-27T11:52:42 machine 5
+newtyp | FIND bank over full | g3 kko | all 50 hop 0 | step 32 of 240 at 6.11 h, takes 0.764 h | 69.7 of 68
+newtyp | FIND bank over full | g3 kko | all 50 hop 0 | step 33 of 240 at 6.88 h, takes 0.214 h | 69.7 of 68
+newtyp | FIND bank over full | g3 kko | all 50 hop 0 | step 34 of 240 at 7.09 h, takes 0 h | 69.7 of 68
+newtyp | FIND bank over full | g3 kko | all 50 hop 0 | step 35 of 240 at 7.09 h, takes 0 h | 69.7 of 68
+newtyp | FIND names what is not there | g3 kko | all 50 hop 0 | step 43 of 240 at 10.3 h, takes 0.326 h | gear Jeweled_Necklace (0.67, later 1.17) for MAN until {"t":"gp","qty":29218}
+newtyp | FIND names what is not there | g3 kko | all 50 hop 0 | step 61 of 240 at 13.57 h, takes 0.851 h | gear Thievers_Cape (0.88, later 2.26) for MARAUDER until {"t":"gp","qty":200100} easy
+newtyp | FIND can not wear | g3 kko | all 50 hop 0 | step 122 of 240 at 25.53 h, takes 0.733 h | Hard_Leather_Cowl needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Tentacle:Rapid until {"t":"xp","skill":"Ranged","xp":11466.1881,"level":28}
+newtyp | FIND can not wear | g3 kko | all 50 hop 0 | step 122 of 240 at 25.53 h, takes 0.733 h | Hard_Leather_Vambraces needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Tentacle:Rapid until {"t":"xp","skill":"Ranged","xp":11466.1881,"level":28}
+newtyp | FIND can not wear | g3 kko | all 50 hop 0 | step 122 of 240 at 25.53 h, takes 0.733 h | Hard_Leather_Body needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Tentacle:Rapid until {"t":"xp","skill":"Ranged","xp":11466.1881,"level":28}
+newtyp | FIND can not wear | g3 kko | all 50 hop 0 | step 122 of 240 at 25.53 h, takes 0.733 h | Oak_Longbow needs {"type":"SkillLevel","skillID":"Ranged","level":5} has 1 for combat:Tentacle:Rapid until {"t":"xp","skill":"Ranged","xp":11466.1881,"level":28}
+newtyp | FIND same twice | g3 kko | all 50 hop 0 | step 28 of 240 at 3.77 h, takes 0.093 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":265} (5.6 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":3748} (70.3 min)
+newtyp | FIND same twice | g3 kko | all 50 hop 0 | step 31 of 240 at 6.01 h, takes 0.105 h | differs in stock: Fire_Rune until {"t":"xp","skill":"Runecrafting","xp":20731.565,"level":34} (6.3 min), then Fire_Rune until {"t":"xp","skill":"Runecrafting","xp":37224,"level":40} (45.8 min)
+newtyp | FIND same twice | g3 kko | all 50 hop 0 | step 128 of 240 at 28.45 h, takes 0.09 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Steel_Bar","qty":343} (5.4 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":1233} (15.0 min)
+newtyp | FIND same twice | g3 kko | all 50 hop 0 | step 193 of 240 at 46.04 h, takes 0.011 h | differs in inp,each sells Bobbys_Pocket 2,Amulet_of_Fishing 1,Tomatoes 3,Potatoes 7,Garum_Herb 63,Onions 4,Cabbage 3,Sweetcorn 2,Sourweed_Herb 29,Strawberries 2,Cherry 2,Watermelon 2,Mantalyme_Herb 21,Snape_Grass 2,Carrot 2,Lemontyle_Herb 17,Oxilyme_Herb 13,Poraxx_Herb 17,P
+newtyp | FIND tiny step | g3 kko | all 50 hop 0 | step 112 of 240 at 24.13 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 10.1 s, n 5.0
+newtyp | FIND sold, then collected | g3 kko | all 50 hop 0 | step 93 of 240 at 21.29 h, takes 0.209 h | Iron_Ore: 10 sold at step 39, 12.5 min to collect 478
+newtyp | FIND sold, then collected | g3 kko | all 50 hop 0 | step 101 of 240 at 21.83 h, takes 0.265 h | Potatoes: 13 sold at step 81, 15.9 min to collect 340
+newtyp | FIND sold, then collected | g3 kko | all 50 hop 0 | step 110 of 240 at 24 h, takes 0.039 h | Coal_Ore: 68 sold at step 39, 2.3 min to collect 308
+newtyp | FIND sold, then collected | g3 kko | all 50 hop 0 | step 205 of 240 at 49.39 h, takes 0.17 h | Ruby: 1 sold at step 57, 10.2 min to collect 42
+newtyp | g3 kko | all 50 | first slots 48>49 5 s 66.5 h, 4 plans, 65.2 h 240 steps (of the first 20: 1 under a minute, 2 twice) | 29 s
+newtyp | FOUND in 240 steps: [["bank over full",209],["names what is not there",2],["can not wear",6],["same twice",4],["tiny step",1],["sold, then collected",5]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 5 s, anew 0 s, 30 s of CPU
