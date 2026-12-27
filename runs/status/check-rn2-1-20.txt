@@ -1,0 +1,56 @@
+0 2026-12-27T20:59:36 machine 2
+oldb s71 | STAGES 9.3 s first 863.26 | 13 s better 860.88 | 23.6 s better 861.53 | 82.5 s better 861.71 | 102.5 s better 860.86 | 109 s done 860.05
+oldb s71 | FIND two in one slot | g4 kko | all 90 hop 0 | step 264 of 751 at 172.08 h, takes 0.743 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":351106.801097264,"level":62}
+oldb s71 | FIND same twice | g4 kko | all 90 hop 0 | step 70 of 751 at 38.01 h, takes 0.071 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132657.26626841436,"level":52} (4.3 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.0 min)
+oldb s71 | FIND same twice | g4 kko | all 90 hop 0 | step 172 of 751 at 89 h, takes 0.095 h | differs in  sells Hard_Leather_Chaps 1611,Green_Dhide_Vambraces 116,Green_Dhide_Chaps 669,Fletching_Potion_III 324,Poraxx_Herb 140,Pigtayle_Herb 127,Barrentoe_Herb 115,Herblore_Potion_I 175,Herblore_Potion_II 608: Crafting_Potion until {"t":"mastery","action":"Crafting_Potion","skill":"Herblore","xp":4470.001,"level":20} (5.7 min), the
+oldb s71 | FIND same twice | g4 kko | all 90 hop 0 | step 241 of 751 at 156.14 h, takes 0.003 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":47} (0.2 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+oldb s71 | FIND same twice | g4 kko | all 90 hop 0 | step 264 of 751 at 172.08 h, takes 0.743 h | differs in gear,easy: MERCHANT until {"t":"xp","skill":"Thieving","xp":351106.801097264,"level":62} (44.6 min), then MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87} (4293.9 min)
+oldb s71 | FIND collects too much | g4 kko | all 90 hop 0 | step 226 of 751 at 138.42 h, takes 0.934 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+oldb s71 | FIND collects too much | g4 kko | all 90 hop 0 | step 353 of 751 at 314.74 h, takes 0.002 h | Adamantite_Bar 61207, left over 23361, 244 min
+oldb s71 | FIND collects too much | g4 kko | all 90 hop 0 | step 630 of 751 at 657 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1866, 47 min
+oldb s71 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 447 of 751 at 434.94 h, takes 0.118 h | Raw_Fanfish: 582 sold at step 415, 7.1 min to collect 234
+oldb s71 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 472 of 751 at 453.2 h, takes 0.234 h | Adamantite_Bar: 5 sold at step 415, 14.0 min to collect 921
+oldb s71 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 505 of 751 at 489.9 h, takes 0.387 h | Mithril_Bar: 9 sold at step 415, 23.2 min to collect 2475
+oldb s71 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 532 of 751 at 514.83 h, takes 0.136 h | Runite_Bar: 2 sold at step 415, 8.1 min to collect 784
+oldb s71 | FIND made for nobody | g4 kko | all 90 hop 0 | step 635 of 751 at 675.39 h, takes 0.012 h | Death_Rune 121.00, 0.7 min
+oldb s71 | g4 kko | all 90 | first slots 48>51>11>45>63>77>93>125 9.3 s 863.3 h, 6 plans, 860.1 h 751 steps (of the first 20: 0 under a minute, 1 twice) | 109 s
+oldb s71 | FOUND in 751 steps: [["two in one slot",1],["same twice",16],["collects too much",3],["sold, then collected",6],["made for nobody",1]]
+oldb s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 9.3 s, anew 0 s, 111 s of CPU
+olds s71 | STAGES 2 s first 76.68 | 11.9 s better 74.02 | 19.1 s better 73.86 | 23.4 s better 73.80 | 27.8 s better 73.74 | 60.2 s done 73.74
+olds s71 | FIND earns too much | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 43 of 43 at 49.99 h, takes 23.746 h | steps for GP 477 min bring 944260, 5543000 left at the end
+olds s71 | g3 stC52 | Thieving 80 + Woodcutting 80 | first slots 68>80 2 s 76.7 h, 6 plans, 73.7 h 43 steps (of the first 20: 0 under a minute, 3 twice) | 60 s
+olds s71 | FOUND in 43 steps: [["earns too much",1]]
+olds s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 2 s, anew 0 s, 62 s of CPU
+olds s75 | STAGES 2 s first 60.52 | 4 s better 55.89 | 18.6 s better 48.15 | 30.2 s better 46.39 | 34.9 s better 45.99 | 39.7 s better 45.38 | 60.9 s done 45.38
+olds s75 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 7 of 81 at 0.37 h, takes 0.003 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154,"level":10} 11.3 s, n 2.2
+olds s75 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 46 of 81 at 25.01 h, takes 0.048 h | Normal_Logs: 100 sold at step 2, 2.9 min to collect 810
+olds s75 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 66 of 81 at 34.53 h, takes 0.084 h | Raw_Fanfish: 266 sold at step 37, 5.0 min to collect 73
+olds s75 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>21>31 2 s 60.5 h, 7 plans, 45.4 h 81 steps (of the first 20: 2 under a minute, 8 twice) | 61 s
+olds s75 | FOUND in 81 steps: [["tiny step",1],["sold, then collected",2]]
+olds s75 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 8, slowest first plan 2 s, anew 0 s, 62 s of CPU
+oldx s72 | STAGES 6.2 s first 31.54 | 8.7 s better 30.15 | 22.9 s better 29.19 | 28.4 s better 28.79 | 34 s better 26.38 | 42.1 s done 26.38
+oldx s72 | FIND names what is not there | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 69 of 79 at 17.67 h, takes 0.546 h | gear Boots_Of_Stealth (0.99, later 1.01) for LUMBERJACK until {"t":"item","item":"Magic_Logs","qty":60}
+oldx s72 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 77 of 79 at 24.68 h, takes 0.086 h | differs in plain: Beef_Pie until {"t":"item","item":"Beef_Pie_Perfect","qty":8} (5.2 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":257} (26.9 min)
+oldx s72 | FIND collects too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 3 of 79 at 0 h, takes 0.075 h | Raw_Beef 1054, left over 587, 58 min
+oldx s72 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 79 of 79 at 25.21 h, takes 1.172 h | steps for GP 127 min bring 241954, 480009 left at the end
+oldx s72 | FIND sold, then collected | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 78 of 79 at 24.76 h, takes 0.448 h | Beef_Pie: 10 sold at step 56, 26.9 min to collect 257
+oldx s72 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 63 of 79 at 14.8 h, takes 1.576 h | Thieving to 66, needed 61, 612 min in all
+oldx s72 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first 6.2 s 31.5 h, 6 plans, 26.4 h 79 steps (of the first 20: 6 under a minute, 0 twice) | 42 s
+oldx s72 | FOUND in 79 steps: [["names what is not there",1],["same twice",1],["collects too much",1],["earns too much",1],["sold, then collected",1],["trains more than needed",1]]
+oldx s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 6.2 s, anew 0 s, 44 s of CPU
+oldp s72 | STAGES 10.2 s first 77.75 | 32.9 s better 75.39 | 42.8 s done 75.38
+oldp s72 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 36 of 110 at 6.44 h, takes 3.921 h | differs in food,ch,meal: combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":77} (235.2 min), then combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":80} (10.7 min)
+oldp s72 | FIND tiny step | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 106 of 110 at 68.74 h, takes 0.001 h | MAN until {"t":"gp","qty":353104} 4.6 s, n 1.6
+oldp s72 | FIND collects too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 74 of 110 at 21.74 h, takes 0.248 h | cleared:Undead_Graveyard 7, left over 25, 15 min
+oldp s72 | FIND earns too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 110 of 110 at 68.77 h, takes 6.609 h | steps for GP 88 min bring 147863, 37649 left at the end
+oldp s72 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 84 of 110 at 28.15 h, takes 0.408 h | Cooking to 59, needed 17, 206 min in all
+oldp s72 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 44 of 110 at 11.7 h, takes 0.686 h | Astrology to 42, needed 40, 61 min in all
+oldp s72 | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed | first slots 68>69 10.2 s 77.7 h, 3 plans, 75.4 h 110 steps (of the first 20: 4 under a minute, 0 twice) | 43 s
+oldp s72 | FOUND in 110 steps: [["same twice",1],["tiny step",1],["collects too much",1],["earns too much",1],["trains more than needed",2]]
+oldp s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 10.2 s, anew 0 s, 44 s of CPU
+oldt s71 | STAGES 2.7 s first 27.71 | 7.4 s better 27.10 | 11.7 s better 26.47 | 17.7 s better 25.81 | 23.4 s better 24.80 | 26.3 s better 24.24 | 27.3 s done 24.24
+oldt s71 | FIND same twice | g16 kko | Prayer 60 hop 0 | step 50 of 61 at 8.18 h, takes 0.135 h | differs in prayers,ch,meal: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":3523.001,"level":18} (8.1 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":99340.21913209264,"level":49} (83.4 min)
+oldt s71 | g16 kko | Prayer 60 | first 2.7 s 27.7 h, 7 plans, 24.2 h 61 steps (of the first 20: 2 under a minute, 0 twice) | 28 s
+oldt s71 | FOUND in 61 steps: [["same twice",1]]
+oldt s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.7 s, anew 0 s, 29 s of CPU
+
