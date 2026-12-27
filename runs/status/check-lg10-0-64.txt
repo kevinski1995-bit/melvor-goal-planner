@@ -1,0 +1,31 @@
+0 2026-12-27T18:06:29 machine 10
+newx s19 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 30 of 88 at 3.22 h, takes 1.597 h | Raw_Beef 1530, left over 1244, 78 min
+newx s19 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 42 of 88 at 10.29 h, takes 0.601 h | Strawberry_Seed 51, left over 187, 36 min
+newx s19 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 88 of 88 at 53.27 h, takes 19.535 h | steps for GP 379 min bring 353688, 14148456 left at the end
+newx s19 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 42 of 88 at 10.29 h, takes 0.601 h | Strawberry_Seed: 135 sold at step 35, 36.0 min to collect 190
+newx s19 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 86 of 88 at 42.68 h, takes 10.588 h | Thieving to 80, needed 50, 1675 min in all
+newx s19 | FIND made for nobody | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 42 of 88 at 10.29 h, takes 0.601 h | Strawberry_Seed 189.68, 36.0 min
+newx s19 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed | first slots 48>51 9.4 s 75.9 h, 6 plans, 72.8 h 88 steps (of the first 20: 2 under a minute, 0 twice) | 45 s
+newx s19 | FOUND in 88 steps: [["collects too much",2],["earns too much",1],["sold, then collected",1],["trains more than needed",1],["made for nobody",1]]
+newx s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 9.4 s, anew 0 s, 47 s of CPU
+oldp s19 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 23 of 57 at 0.93 h, takes 0.021 h | differs in prayers,food,spell: combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1379.8485455320865,"level":11} (1.3 min), then combat:PurpleGooMonster:Magic until {"t":"xp","skill":"Magic","xp":1557.4200036026002,"level":11} (0.7 min)
+oldp s19 | FIND same twice | g5 kko | 50 Dragon_Bones + 200 Big_Bones hop 0 | step 47 of 57 at 3.23 h, takes 0.266 h | differs in stock,food,ch,easy: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":233} (15.9 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":236} (0.4 min)
+oldp s19 | g5 kko | 50 Dragon_Bones + 200 Big_Bones | first 6.6 s 14.4 h, 7 plans, 7.1 h 57 steps (of the first 20: 9 under a minute, 1 twice) | 42 s
+oldp s19 | FOUND in 57 steps: [["same twice",2]]
+oldp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 9, played after a repair 0, twice 1, slowest first plan 6.6 s, anew 0 s, 44 s of CPU
+newx s20 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 16 of 62 at 1.61 h, takes 0.001 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 2.6 s, n 1.3
+newx s20 | FIND earns too much | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 62 of 62 at 9.11 h, takes 0.403 h | steps for GP 13 min bring 0, 5545 left at the end
+newx s20 | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed | first slots 0>6>12>13>19 7.5 s 10.1 h, 7 plans, 9.5 h 62 steps (of the first 20: 7 under a minute, 0 twice) | 42 s
+newx s20 | FOUND in 62 steps: [["tiny step",1],["earns too much",1]]
+newx s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 7.5 s, anew 0 s, 43 s of CPU
+oldp s20 | g14 new | 300 Leather + 300 Raw_Beef | first 3.1 s 1.0 h, 5 plans, 1.0 h 11 steps (of the first 20: 4 under a minute, 0 twice) | 40 s
+oldp s20 | FOUND in 11 steps: []
+oldp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 3.1 s, anew 0 s, 42 s of CPU
+newt s19 | g1 kko | Woodcutting 80 | first 3.4 s 38.6 h, 5 plans, 37.1 h 37 steps (of the first 20: 1 under a minute, 6 twice) | 27 s
+newt s19 | FOUND in 37 steps: []
+newt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 3.4 s, anew 0 s, 29 s of CPU
+newm s20 | FIND earns too much | g13 m_mid-thief80 | Thieving 80 hop 0 | step 30 of 30 at 17.43 h, takes 16.746 h | steps for GP 159 min bring 756979, 9167615 left at the end
+newm s20 | g13 m_mid-thief80 | Thieving 80 | first 4.2 s 35.6 h, 6 plans, 34.2 h 30 steps (of the first 20: 4 under a minute, 3 twice) | 26 s
+newm s20 | FOUND in 30 steps: [["earns too much",1]]
+newm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 3, slowest first plan 4.2 s, anew 0 s, 28 s of CPU
+
