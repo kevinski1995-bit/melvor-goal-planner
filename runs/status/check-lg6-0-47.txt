@@ -1,0 +1,46 @@
+0 2026-12-27T16:07:36 machine 11
+newv s12 | FIND sold, then collected | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+newv s12 | FIND trains more than needed | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+newv s12 | FIND gloves in stock | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s12 | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s12 | FOUND in 58 steps: [["sold, then collected",1],["trains more than needed",1],["gloves in stock",1]]
+newv s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 7.5 s, anew 0 s, 62 s of CPU
+newp s11 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 36 of 107 at 6.44 h, takes 3.507 h | differs in food,ch,meal: combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":77} (210.4 min), then combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":80} (9.9 min)
+newp s11 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 52 of 107 at 13.63 h, takes 0.149 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":91688.71240975113,"level":48} (8.9 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":235122.68171058694,"level":58} (163.5 min)
+newp s11 | FIND collects too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 75 of 107 at 20.46 h, takes 0.552 h | cleared:Undead_Graveyard 16, left over 25, 33 min
+newp s11 | FIND earns too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 107 of 107 at 68.25 h, takes 6.651 h | steps for GP 52 min bring 600, 251801 left at the end
+newp s11 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 84 of 107 at 26.79 h, takes 0.408 h | Cooking to 59, needed 17, 206 min in all
+newp s11 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 44 of 107 at 11.27 h, takes 0.686 h | Astrology to 42, needed 40, 61 min in all
+newp s11 | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed | first 14.6 s 75.3 h, 4 plans, 74.9 h 107 steps (of the first 20: 4 under a minute, 0 twice) | 45 s
+newp s11 | FOUND in 107 steps: [["same twice",2],["collects too much",1],["earns too much",1],["trains more than needed",2]]
+newp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 14.6 s, anew 0 s, 47 s of CPU
+newx s12 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 16 of 56 at 1.76 h, takes 0.08 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":6157.52587,"level":22} (4.8 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":18247,"level":33} (16.1 min)
+newx s12 | FIND earns too much | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 56 of 56 at 14.95 h, takes 0 h | steps for GP 27 min bring 71, 19056 left at the end
+newx s12 | FIND trains more than needed | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 17 of 56 at 1.84 h, takes 0.268 h | Cooking to 36, needed 17, 22 min in all
+newx s12 | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed | first 7.3 s 16.6 h, 6 plans, 15.0 h 56 steps (of the first 20: 1 under a minute, 2 twice) | 41 s
+newx s12 | FOUND in 56 steps: [["same twice",1],["earns too much",1],["trains more than needed",1]]
+newx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 7.3 s, anew 0 s, 43 s of CPU
+newt s11 | FIND same twice | g0 kko | 10000000 GP hop 0 | step 10 of 16 at 3.83 h, takes 0.14 h | differs in product: Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":2411,"level":15} (8.4 min), then Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":11896.067686207536,"level":28} (39.5 min)
+newt s11 | FIND trains more than needed | g0 kko | 10000000 GP hop 0 | step 15 of 16 at 16.85 h, takes 0.38 h | Herblore to 82, needed 71, 153 min in all
+newt s11 | g0 kko | 10000000 GP | first slots 48>49 3.6 s 31.0 h, 5 plans, 27.3 h 16 steps (of the first 20: 0 under a minute, 1 twice) | 26 s
+newt s11 | FOUND in 16 steps: [["same twice",1],["trains more than needed",1]]
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.6 s, anew 0 s, 28 s of CPU
+newt s11 | g19 kko | Crafting 80 | first 2.4 s 19.2 h, 4 plans, 18.3 h 84 steps (of the first 20: 1 under a minute, 11 twice) | 27 s
+newt s11 | FOUND in 84 steps: []
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 11, slowest first plan 2.4 s, anew 0 s, 29 s of CPU
+newt s12 | FIND same twice | g3 kko | all 50 hop 0 | step 91 of 249 at 19.72 h, takes 0.109 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Bronze_Bar","qty":403} (6.5 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":466} (7.8 min)
+newt s12 | FIND same twice | g3 kko | all 50 hop 0 | step 167 of 249 at 32.3 h, takes 0.008 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":268} (0.5 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":1645} (25.4 min)
+newt s12 | FIND same twice | g3 kko | all 50 hop 0 | step 195 of 249 at 43.29 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37511.79599142498,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37808.855462143205,"level":40} (3.4 min)
+newt s12 | FIND same twice | g3 kko | all 50 hop 0 | step 245 of 249 at 62.38 h, takes 0.024 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":1361} (1.5 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":1430} (0.2 min)
+newt s12 | FIND tiny step | g3 kko | all 50 hop 0 | step 113 of 249 at 22.82 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+newt s12 | FIND tiny step | g3 kko | all 50 hop 0 | step 154 of 249 at 30.15 h, takes 0.004 h | combat:Tentacle:Accurate until {"t":"xp","skill":"Prayer","xp":2746.001,"level":16} 15.0 s, n 1.0
+newt s12 | FIND tiny step | g3 kko | all 50 hop 0 | step 229 of 249 at 60.28 h, takes 0.004 h | Gold_Ore&Silver_Ore until {"t":"xp","skill":"Mining","xp":95120.61491184129,"level":49} 13.3 s, n 5.5
+newt s12 | FIND collects too much | g3 kko | all 50 hop 0 | step 194 of 249 at 42.7 h, takes 0.596 h | Barbarian_Gloves 0, left over 1, 36 min
+newt s12 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 98 of 249 at 20.04 h, takes 0.364 h | Potatoes: 7 sold at step 75, 21.8 min to collect 428
+newt s12 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 102 of 249 at 20.93 h, takes 0.486 h | Potatoes: 3 sold at step 101, 29.2 min to collect 577
+newt s12 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 237 of 249 at 60.84 h, takes 0.039 h | Potatoes: 4 sold at step 212, 2.3 min to collect 459
+newt s12 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 244 of 249 at 62.25 h, takes 0.13 h | Raw_Shark: 22 sold at step 42, 7.8 min to collect 71
+newt s12 | g3 kko | all 50 | first slots 48>50 5.2 s 64.2 h, 5 plans, 63.8 h 249 steps (of the first 20: 0 under a minute, 1 twice) | 33 s
+newt s12 | FOUND in 249 steps: [["same twice",4],["tiny step",3],["collects too much",1],["sold, then collected",4]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.2 s, anew 0 s, 35 s of CPU
+
