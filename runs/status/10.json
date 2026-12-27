@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T12:13",
+ "time": "2026-12-27T12:18",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.3,
- "free": 6.6,
+ "load": 5.1,
+ "free": 6.9,
  "plans": [
-  "12:11:30 cook70     23.655 -> 23.635 h 50 blocks 1910  23.7",
-  "12:11:45 cook80     52.618 -> 52.489 h 50 blocks 874",
-  "12:12:56 all90      880.594 -> 880.369 h 824 blocks 208 | trim 0.08/8 sooner 0.05/170 tidy 0.05/130 stretch 0.02/76 coins 0.01/21 later 0.01/27 looks 0.00/76 unload 0.00/113 invest 0.00/75 relay 0.00/1 kitchen 0.00/19 ho"
+  "12:16:55 fire30     0.593 -> 0.593 h 9 blocks 3011",
+  "12:17:48 all99m_over 5777.657 -> 5776.227 h 3222 blocks 0 | shift 2.25/76 tidy 1.02/75 rungs 0.86/75 omit 0.29/75 looks 0.18/75 trim 0.16/76 ladder 0.12/42 sooner 0.05/77 kitchen 0.00/76 relay 0.00/0 invest 0.00/82 rotat",
+  "12:18:18 fire40     1.455 -> 1.455 h 13 blocks 3274"
  ]
 }
