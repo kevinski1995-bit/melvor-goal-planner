@@ -1,0 +1,37 @@
+0 2026-12-27T18:05:43 machine 2
+newv s19 | FIND earns too much | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+newv s19 | FIND bought for nobody | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seed
+newv s19 | FIND bought for nobody | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seed
+newv s19 | FIND bought for nobody | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seed
+newv s19 | FIND bought for nobody | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seed
+newv s19 | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s19 | FOUND in 65 steps: [["earns too much",1],["bought for nobody",4]]
+newv s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 6.3 s, anew 0 s, 64 s of CPU
+newp s19 | FIND same twice | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 49 of 108 at 13.91 h, takes 0.083 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":84002.47461856971,"level":48} (5.0 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":230885.93635623652,"level":58} (167.4 min)
+newp s19 | FIND collects too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 72 of 108 at 20.74 h, takes 0.577 h | cleared:Undead_Graveyard 16, left over 25, 35 min
+newp s19 | FIND earns too much | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 108 of 108 at 67.61 h, takes 6.556 h | steps for GP 52 min bring 1928, 39292 left at the end
+newp s19 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 82 of 108 at 27.04 h, takes 0.408 h | Cooking to 59, needed 17, 206 min in all
+newp s19 | FIND trains more than needed | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed hop 0 | step 43 of 108 at 11.59 h, takes 0.686 h | Astrology to 42, needed 40, 61 min in all
+newp s19 | g12 stC64 | 80 Poraxx_Seed + 80 Pigtayle_Seed + 80 Barrentoe_Seed | first slots 68>69 10.3 s 74.9 h, 4 plans, 74.2 h 108 steps (of the first 20: 4 under a minute, 0 twice) | 44 s
+newp s19 | FOUND in 108 steps: [["same twice",1],["collects too much",1],["earns too much",1],["trains more than needed",2]]
+newp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 10.3 s, anew 0 s, 45 s of CPU
+oldp s20 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 15 of 88 at 1.27 h, takes 2.165 h | differs in stock,gear,prayers,food,ch: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":1318} (129.9 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":1388} (6.6 min)
+oldp s20 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 54 of 88 at 16.04 h, takes 0.863 h | differs in gear,food: MERCHANT until {"t":"gp","qty":165530} (51.8 min), then MERCHANT until {"t":"gp","qty":169049} (1.7 min)
+oldp s20 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 70 of 88 at 18.92 h, takes 0.152 h | differs in food: MERCHANT until {"t":"gp","qty":69218} (9.1 min), then MERCHANT until {"t":"gp","qty":228346} (30.4 min)
+oldp s20 | FIND earns too much | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 88 of 88 at 25.54 h, takes 2.738 h | steps for GP 434 min bring 991733, 664711 left at the end
+oldp s20 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 43 of 88 at 7.62 h, takes 0.442 h | Cooking to 54, needed 17, 34 min in all
+oldp s20 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 86 of 88 at 23.88 h, takes 1.663 h | Thieving to 59, needed 31, 319 min in all
+oldp s20 | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed | first slots 48>51 5.3 s 30.8 h, 6 plans, 28.3 h 88 steps (of the first 20: 0 under a minute, 1 twice) | 42 s
+oldp s20 | FOUND in 88 steps: [["same twice",3],["earns too much",1],["trains more than needed",2]]
+oldp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.3 s, anew 0 s, 43 s of CPU
+newm s19 | g5 m_fresh-att40 | Attack 40 | first slots 0>7 2.6 s 4.4 h, 4 plans, 4.4 h 30 steps (of the first 20: 4 under a minute, 0 twice) | 26 s
+newm s19 | FOUND in 30 steps: []
+newm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 27 s of CPU
+oldt s19 | g7 kko | Thieving 70 + 5000000 GP | first slots 48>49 2.8 s 78.2 h, 5 plans, 28.0 h 24 steps (of the first 20: 1 under a minute, 1 twice) | 25 s
+oldt s19 | FOUND in 24 steps: []
+oldt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 2.8 s, anew 0 s, 27 s of CPU
+oldt s20 | FIND trains more than needed | g0 kko | 10000000 GP hop 0 | step 16 of 17 at 15.12 h, takes 2.163 h | Herblore to 82, needed 71, 261 min in all
+oldt s20 | g0 kko | 10000000 GP | first slots 48>49 2.9 s 31.0 h, 5 plans, 27.6 h 17 steps | 25 s
+oldt s20 | FOUND in 17 steps: [["trains more than needed",1]]
+oldt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.9 s, anew 0 s, 27 s of CPU
+
