@@ -1,0 +1,21 @@
+0 2026-12-27T16:13:26 machine 4
+roam962 | g0 mast_Iron_Shield99 step 12 of 25 | 20000000 GP + 1 Adamant_Boots_T_S | first slots 0>14>22>28 4.5 s 60.1 h, 6 plans, 43.8 h 81 steps (of the first 20: 5 under a minute, 0 twice) | 19: 41.5 -> 41.3 (1.2 s) | in 17 slots 28>39: 40.5 -> 41.0 (1 s) | 85 s
+roam962 | g1 kko | 100000 GP + own astro:Hyden:u2:4 + all 30 + 1 Iron_Scimitar + all 20 | first slots 48>51 5.7 s 154.5 h, 3 plans, 151.1 h 157 steps (of the first 20: 0 under a minute, 7 twice) | 53*: 41.3 -> 41.0 (1.8 s) | in 55*! slots 51>58: 35.1 -> 36.0 (3.6 s) | 85 s
+roam962 | g2 kko | 10 Iron_Javelin + 1 Willow_Tree_Seed | first 2.1 s 0.3 h, 8 plans, 0.2 h 13 steps (of the first 20: 6 under a minute, 0 twice) | in 2*: 0.2 -> 0.2 (0.2 s) | 3*: 0.2 -> 0.2 (0.2 s) | 82 s
+roam962 | g3 pool_Runecrafting_10 step 1 of 23 pools | pool Firemaking 4275000 + all 60 + 1 Summoning_Shard_Silver | first slots 0>19>50 6.3 s 324.1 h, 4 plans, 310.7 h 365 steps (of the first 20: 0 under a minute, 1 twice) | in 83: 281.9 -> 281.3 (1.7 s) | in 198*! slots 50>55: 213.8 -> 214.1 (3.6 s) | 104 s
+roam962 | games 4 plans anew 8 bad 0 longer 0 mean change 0.02 %, small steps 11, played after a repair 0, twice 8, slowest first plan 6.3 s, anew 3.6 s, 358 s of CPU
+oldt s11 | FIND same twice | g21 kko | Firemaking 80 hop 0 | step 18 of 34 at 9.96 h, takes 0.053 h | differs in product: Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":1154,"level":10} (3.2 min), then Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":2561.5961287037067,"level":15} (5.9 min)
+oldt s11 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 29 of 34 at 23.12 h, takes 0.594 h | Woodcutting to 64, needed 60, 497 min in all
+oldt s11 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 25 of 34 at 13.55 h, takes 0.06 h | Herblore to 25, needed 20, 17 min in all
+oldt s11 | g21 kko | Firemaking 80 | first 2.9 s 34.6 h, 6 plans, 33.5 h 34 steps (of the first 20: 2 under a minute, 2 twice) | 25 s
+oldt s11 | FOUND in 34 steps: [["same twice",1],["trains more than needed",2]]
+oldt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 2.9 s, anew 0 s, 27 s of CPU
+oldt s12 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 20 of 27 at 3.99 h, takes 0.1 h | Raw_Shark: 37 sold at step 18, 6.0 min to collect 490
+oldt s12 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 22 of 27 at 4.11 h, takes 0.949 h | Raw_Shark: 433 sold at step 21, 57.0 min to collect 559
+oldt s12 | g5 kko | Summoning 60 | first 3.7 s 18.5 h, 6 plans, 11.1 h 27 steps (of the first 20: 2 under a minute, 2 twice) | 26 s
+oldt s12 | FOUND in 27 steps: [["sold, then collected",2]]
+oldt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 3.7 s, anew 0 s, 28 s of CPU
+
+
+
+
