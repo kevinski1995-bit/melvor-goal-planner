@@ -1,0 +1,55 @@
+0 2026-12-27T16:11:01 machine 5
+news s11 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 43 of 162 at 40.36 h, takes 1.875 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.5 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+news s11 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 95 of 162 at 65.45 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.4 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min)
+news s11 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 96 of 162 at 65.45 h, takes 0.023 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":793} (0.9 min)
+news s11 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 98 of 162 at 65.49 h, takes 0.271 h | differs in stock: Oak until {"t":"xp","skill":"Woodcutting","xp":46667.1385,"level":42} (16.2 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (25.0 min)
+news s11 | FIND tiny step | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 35 of 162 at 34.67 h, takes 0 h | Adamantite_Ore&Mithril_Ore until {"t":"gp","qty":700001} 0.6 s, n 1.0
+news s11 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 162 at 17.33 h, takes 4.812 h | Iron_Ore: 3 sold at step 8, 288.7 min to collect 20983
+news s11 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 162 at 43.25 h, takes 0.716 h | Mithril_Ore: 138 sold at step 39, 43.0 min to collect 2865
+news s11 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 50 of 162 at 43.96 h, takes 3.191 h | Coal_Ore: 95 sold at step 8, 191.4 min to collect 11459
+news s11 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 109 of 162 at 82.41 h, takes 0.577 h | Iron_Ore: 333 sold at step 42, 34.6 min to collect 1998
+news s11 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 58 of 162 at 52.23 h, takes 0.213 h | Astrology to 42, needed 20, 24 min in all
+news s11 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 150 of 162 at 102.67 h, takes 13.86 h | Fishing to 90, needed 85, 2124 min in all
+news s11 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 99 of 162 at 65.76 h, takes 0.416 h | Woodcutting to 44, needed 35, 180 min in all
+news s11 | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 | first slots 0>9>25>31 4.1 s 158.8 h, 4 plans, 141.6 h 162 steps (of the first 20: 2 under a minute, 6 twice) | 43 s
+news s11 | FOUND in 162 steps: [["same twice",5],["tiny step",1],["sold, then collected",7],["trains more than needed",3]]
+news s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 6, slowest first plan 4.1 s, anew 0 s, 44 s of CPU
+newx s11 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 12 of 55 at 1.22 h, takes 0.406 h | differs in stock,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":240} (24.4 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":295} (5.7 min)
+newx s11 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 14 of 55 at 1.72 h, takes 0.08 h | differs in stock: Beef_Pie until {"t":"xp","skill":"Cooking","xp":6157.52587,"level":22} (4.8 min), then Beef_Pie until {"t":"xp","skill":"Cooking","xp":18247,"level":33} (16.1 min)
+newx s11 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 53 of 55 at 14 h, takes 0.908 h | differs in prayers: combat:HillGiant:Slash until {"t":"item","item":"Big_Bones","qty":227} (54.5 min), then combat:HillGiant:Slash until {"t":"item","item":"Big_Bones","qty":300} (19.5 min)
+newx s11 | FIND earns too much | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 55 of 55 at 15.23 h, takes 0 h | steps for GP 28 min bring 75, 6320 left at the end
+newx s11 | FIND trains more than needed | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 15 of 55 at 1.8 h, takes 0.268 h | Cooking to 37, needed 17, 22 min in all
+newx s11 | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed | first 6.7 s 16.6 h, 6 plans, 15.2 h 55 steps (of the first 20: 3 under a minute, 2 twice) | 42 s
+newx s11 | FOUND in 55 steps: [["same twice",3],["earns too much",1],["trains more than needed",1]]
+newx s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 6.7 s, anew 0 s, 44 s of CPU
+news s12 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 50 of 61 at 50.26 h, takes 0.545 h | differs in tabs: Mahogany&Yew until {"t":"item","item":"Yew_Logs","qty":734} (32.7 min), then Mahogany&Yew until {"t":"item","item":"Yew_Logs","qty":1646} (90.5 min)
+news s12 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 57 of 61 at 61.38 h, takes 0.176 h | differs in inp,each: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":3160} (10.5 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":14402} (37.5 min)
+news s12 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 61 of 61 at 76.26 h, takes 2.985 h | steps for GP 670 min bring 2354991, 4318500 left at the end
+news s12 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 4 of 61 at 8.44 h, takes 0 h | 8500 charges of Thieving_Gloves after 506 min of MAN for money, the next step uses 6706
+news s12 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>71>79 3.8 s 97.5 h, 8 plans, 79.2 h 61 steps (of the first 20: 0 under a minute, 2 twice) | 42 s
+news s12 | FOUND in 61 steps: [["same twice",2],["earns too much",1],["gloves in stock",1]]
+news s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 3.8 s, anew 0 s, 44 s of CPU
+newm s11 | FIND tiny step | g5 m_fresh-att40 | Attack 40 hop 0 | step 1 of 32 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+newm s11 | g5 m_fresh-att40 | Attack 40 | first slots 0>6 2.4 s 4.4 h, 4 plans, 4.4 h 32 steps (of the first 20: 6 under a minute, 0 twice) | 26 s
+newm s11 | FOUND in 32 steps: [["tiny step",1]]
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 27 s of CPU
+newt s11 | FIND same twice | g5 kko | Summoning 60 hop 0 | step 37 of 57 at 5.34 h, takes 0.009 h | differs in stock,inp,easy,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":167} (0.5 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":268} (0.3 min)
+newt s11 | FIND same twice | g5 kko | Summoning 60 hop 0 | step 38 of 57 at 5.35 h, takes 0.006 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":268} (0.3 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":640} (1.2 min)
+newt s11 | FIND same twice | g5 kko | Summoning 60 hop 0 | step 40 of 57 at 5.37 h, takes 0.449 h | differs in stock: Raw_Shark until {"t":"item","item":"Raw_Shark","qty":268} (27.0 min), then Raw_Shark until {"t":"item","item":"Raw_Shark","qty":576} (30.9 min)
+newt s11 | FIND same twice | g5 kko | Summoning 60 hop 0 | step 46 of 57 at 6.83 h, takes 0.394 h | differs in stock: Copper_Ore&Iron_Ore until {"t":"item","item":"Copper_Ore","qty":1238} (23.6 min), then Copper_Ore&Iron_Ore until {"t":"item","item":"Copper_Ore","qty":1271} (1.5 min)
+newt s11 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 24 of 57 at 3.43 h, takes 0.031 h | Raw_Shark: 90 sold at step 20, 1.8 min to collect 49
+newt s11 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 31 of 57 at 4.06 h, takes 0.243 h | Raw_Shark: 95 sold at step 29, 14.6 min to collect 193
+newt s11 | FIND sold, then collected | g5 kko | Summoning 60 hop 0 | step 40 of 57 at 5.37 h, takes 0.449 h | Raw_Shark: 527 sold at step 37, 27.0 min to collect 268
+newt s11 | FIND trains more than needed | g5 kko | Summoning 60 hop 0 | step 9 of 57 at 0.24 h, takes 0.131 h | Mining to 35, needed 30, 16 min in all
+newt s11 | g5 kko | Summoning 60 | first 2.3 s 21.4 h, 8 plans, 11.6 h 57 steps (of the first 20: 3 under a minute, 2 twice) | 30 s
+newt s11 | FOUND in 57 steps: [["same twice",4],["sold, then collected",3],["trains more than needed",1]]
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 2.3 s, anew 0 s, 31 s of CPU
+newm s12 | FIND tiny step | g8 m_fresh-wc50 | Woodcutting 50 hop 0 | step 1 of 13 at 0 h, takes 0.002 h | Deedree until {"t":"gp","qty":51} 7.3 s, n 2.4
+newm s12 | g8 m_fresh-wc50 | Woodcutting 50 | first 2 s 4.8 h, 3 plans, 4.8 h 13 steps (of the first 20: 2 under a minute, 4 twice) | 25 s
+newm s12 | FOUND in 13 steps: [["tiny step",1]]
+newm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 2 s, anew 0 s, 27 s of CPU
+newt s12 | FIND tiny step | g16 kko | Prayer 60 hop 0 | step 52 of 80 at 7.11 h, takes 0.001 h | Gold_Bar until {"t":"item","item":"Gold_Bar","qty":1} 2.0 s, n 1.0
+newt s12 | FIND earns too much | g16 kko | Prayer 60 hop 0 | step 80 of 80 at 21.27 h, takes 3.889 h | steps for GP 39 min bring 723, 53913 left at the end
+newt s12 | g16 kko | Prayer 60 | first 3.4 s 26.4 h, 5 plans, 25.2 h 80 steps (of the first 20: 2 under a minute, 0 twice) | 28 s
+newt s12 | FOUND in 80 steps: [["tiny step",1],["earns too much",1]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3.4 s, anew 0 s, 29 s of CPU

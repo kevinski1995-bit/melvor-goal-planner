@@ -1,0 +1,22 @@
+0 2026-12-27T16:13:19 machine 5
+roam963 | g0 mast_Occultist99 step 488 of 858 pools | Thieving 90 + Strength 80 + 1 Potato_Seed + 5x Into_the_Mist + 100000000 GP | first slots 12>85>39>51>69>82 9.8 s 491.0 h, 5 plans, 485.3 h 217 steps (of the first 20: 1 under a minute, 0 twice) | 8! slots 85>125: 484.6 -> 475.6 (2.9 s) | 1*: 475.6 -> 473.7 (2.5 s) | 99 s
+roam963 | g1 kko | mastery Mithril_Scimitar 60 + mastery Rune_Boots 60 + 1000 Raw_Poison_Fish | first slots 48>51 4 s 78.6 h, 8 plans, 49.1 h 93 steps (of the first 20: 1 under a minute, 0 twice) | 4*!: 49.0 -> 48.2 (2.5 s) | 2*: 46.7 -> 46.6 (1.6 s) | 86 s
+roam963 | g2 new pools | Cooking 60 + own astro:Arachi:s1:4 + Herblore 60 + mastery Rune_Throwing_Knife 50 + Attack 99 | first slots 0>9>26>33>41>47 5.2 s 230.0 h, 3 plans, 224.1 h 182 steps (of the first 20: 3 under a minute, 4 twice) | 5 slots 47>33: 223.6 -> 222.0 (2 s) | 1!: 221.7 -> 221.7 (2.6 s) | 117 s
+roam963 | g3 mast_Mithril_Shield99 step 7 of 91 pools | Crafting 40 | first 1.5 s 2.0 h, 4 plans, 1.9 h 11 steps (of the first 20: 1 under a minute, 0 twice) | in 5: 1.5 -> 1.5 (0.3 s) | 1*: 1.4 -> 1.4 (0.3 s) | 81 s
+roam963 | games 4 plans anew 8 bad 0 longer 0 mean change -0.21 %, small steps 6, played after a repair 0, twice 4, slowest first plan 9.8 s, anew 2.9 s, 384 s of CPU
+newt s11 | FIND same twice | g21 kko | Firemaking 80 hop 0 | step 19 of 28 at 13.48 h, takes 0.053 h | differs in product: Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":1154,"level":10} (3.2 min), then Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":2574.2330303673098,"level":15} (5.9 min)
+newt s11 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 26 of 28 at 23.5 h, takes 0.406 h | Woodcutting to 64, needed 60, 105 min in all
+newt s11 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 22 of 28 at 13.85 h, takes 0.105 h | Herblore to 23, needed 20, 18 min in all
+newt s11 | g21 kko | Firemaking 80 | first 3.3 s 34.2 h, 5 plans, 33.6 h 28 steps (of the first 20: 0 under a minute, 2 twice) | 26 s
+newt s11 | FOUND in 28 steps: [["same twice",1],["trains more than needed",2]]
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 3.3 s, anew 0 s, 28 s of CPU
+newt s12 | FIND same twice | g5 kko | Summoning 60 hop 0 | step 28 of 37 at 4.42 h, takes 0.029 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":999} (1.7 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1634} (2.1 min)
+newt s12 | FIND tiny step | g5 kko | Summoning 60 hop 0 | step 27 of 37 at 4.42 h, takes 0 h | Octopus until {"t":"mastery","action":"Octopus","skill":"Summoning","xp":1.001,"level":1} 1.0 s, n 1.0
+newt s12 | FIND trains more than needed | g5 kko | Summoning 60 hop 0 | step 10 of 37 at 0.47 h, takes 0.131 h | Mining to 37, needed 20, 16 min in all
+newt s12 | g5 kko | Summoning 60 | first 2.2 s 21.3 h, 8 plans, 10.6 h 37 steps (of the first 20: 6 under a minute, 1 twice) | 26 s
+newt s12 | FOUND in 37 steps: [["same twice",1],["tiny step",1],["trains more than needed",1]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 1, slowest first plan 2.2 s, anew 0 s, 28 s of CPU
+
+
+
+

@@ -1,0 +1,30 @@
+0 2026-12-27T16:11:01 machine 5
+newv s11 | FIND earns too much | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+newv s11 | FIND sold, then collected | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+newv s11 | FIND trains more than needed | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+newv s11 | FIND trains more than needed | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+newv s11 | g3 stC64 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s11 | FOUND in 93 steps: [["earns too much",1],["sold, then collected",1],["trains more than needed",2]]
+newv s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 7, slowest first plan 7 s, anew 0 s, 63 s of CPU
+newp s11 | FIND same twice | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 33 of 36 at 3.82 h, takes 0.942 h | differs in gear,prayers,food,ch,meal: combat:MasterFarmer:Slash until {"t":"xp","skill":"Strength","xp":31356.45920667015,"level":38} (56.5 min), then combat:MasterFarmer:Slash until {"t":"xp","skill":"Strength","xp":62461.
+newp s11 | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed | first slots 48>51 7.4 s 11.7 h, 9 plans, 7.8 h 36 steps (of the first 20: 2 under a minute, 0 twice) | 41 s
+newp s11 | FOUND in 36 steps: [["same twice",1]]
+newp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 7.4 s, anew 0 s, 43 s of CPU
+newx s12 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 17 of 18 at 5.53 h, takes 0.402 h | Fishing to 42, needed 40, 28 min in all
+newx s12 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>14 5.3 s 8.2 h, 5 plans, 6.4 h 18 steps (of the first 20: 1 under a minute, 4 twice) | 40 s
+newx s12 | FOUND in 18 steps: [["trains more than needed",1]]
+newx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 5.3 s, anew 0 s, 42 s of CPU
+newm s11 | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 14 of 30 at 1.31 h, takes 0.179 h | differs in prayers: tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":1555} (10.7 min), then tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":2000} (4.4 min)
+newm s11 | g16 m_thief-runeplate | 1 Rune_Platebody | first slots 12>19>26 2.7 s 12.0 h, 6 plans, 11.1 h 30 steps (of the first 20: 4 under a minute, 1 twice) | 27 s
+newm s11 | FOUND in 30 steps: [["same twice",1]]
+newm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 2.7 s, anew 0 s, 28 s of CPU
+newt s11 | FIND tiny step | g16 kko | Prayer 60 hop 0 | step 27 of 64 at 3.06 h, takes 0 h | Iron_Battleaxe until {"t":"xp","skill":"Smithing","xp":6291.001,"level":23} 0.6 s, n 1.0
+newt s11 | FIND trains more than needed | g16 kko | Prayer 60 hop 0 | step 23 of 64 at 2.58 h, takes 0.227 h | Mining to 34, needed 30, 24 min in all
+newt s11 | g16 kko | Prayer 60 | first 3.4 s 26.7 h, 6 plans, 23.4 h 64 steps (of the first 20: 3 under a minute, 0 twice) | 26 s
+newt s11 | FOUND in 64 steps: [["tiny step",1],["trains more than needed",1]]
+newt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3.4 s, anew 0 s, 28 s of CPU
+newt s12 | FIND trains more than needed | g0 kko | 10000000 GP hop 0 | step 18 of 19 at 16.79 h, takes 0.736 h | Herblore to 83, needed 71, 210 min in all
+newt s12 | g0 kko | 10000000 GP | first slots 48>51>57 3.3 s 34.9 h, 6 plans, 28.3 h 19 steps (of the first 20: 1 under a minute, 3 twice) | 27 s
+newt s12 | FOUND in 19 steps: [["trains more than needed",1]]
+newt s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 3.3 s, anew 0 s, 28 s of CPU
+
