@@ -1,0 +1,15 @@
+0 2026-12-27T10:36:55 machine 30
+BAD crash g69 new | Cooking 65 + Slayer 65 | Error: ENOENT: no such file or directory, open '/home/user/game/melvorDemo.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at module.exports (/tmp/m17/checks.js:6:85)
+    at main (/tmp/m17/logic.js:90:81)
+PLAN den1s5 69
+gzip: ev/LPV/den1s5_g69_0.json: No such file or directory
+BAD crash g69 new | Cooking 65 + Slayer 65 | Error: ENOENT: no such file or directory, open '/home/user/game/melvorDemo.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at module.exports (/tmp/m17/checks.js:6:85)
+    at main (/tmp/m17/logic.js:90:81)
+PLAN den1s6 69
+gzip: ev/LPV/den1s6_g69_0.json: No such file or directory
