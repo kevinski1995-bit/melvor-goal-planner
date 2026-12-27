@@ -1,5 +1,5 @@
 // node staleat.js <js> <mid state .json> <goal> [n]: what stale changes in the plan of a running game, and whether the repair works with and without
-const src = require('fs').readFileSync(require('path').join(__dirname, 'defer1.js'), 'utf8'); const cut = src.indexOf('const s0 = JSON.parse'); if (cut < 0) throw 'no'
+const src = require('fs').readFileSync('/tmp/m17/defer1.js', 'utf8'); const cut = src.indexOf('const s0 = JSON.parse'); if (cut < 0) throw 'no'
 new Function('require', 'process', src.slice(0, cut) + `
 const m = JSON.parse(fs.readFileSync(process.argv[3])), G = T.goals[process.argv[4] || 'all99'], N = +process.argv[5] || 10; delete G.loot; T.step = 30
 const mk = () => { const P = new Search(T, G, 1, root(new Core(T, G), m.state)); P.occ = m.state.occ || 0; P.loot = m.loot || 1800; P.tags = {}; return P }

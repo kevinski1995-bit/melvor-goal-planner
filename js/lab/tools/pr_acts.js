@@ -1,0 +1,3 @@
+// pr_acts.js <js/> <skill> [regex]: actions of a skill with inputs, XP, seconds, XP per hour (raw, without bonuses)
+const [, , J, S, rx = '.'] = process.argv, T = JSON.parse(require('fs').readFileSync(J + 'tables.json')), sh = i => T.items[i].replace(/^.*:/, ''), k = T.skills.findIndex(s => s.endsWith(':' + S)), re = new RegExp(rx)
+for (const a of T.acts) if (a.skill === k && re.test(a.key)) console.log(a.key.replace(/melvor\w*:/g, ''), 'L' + a.level, 'xp', a.xp, 's', a.sec ?? a.time ?? a.t, 'in', (a.inp || []).map(v => v[1] + 'x' + sh(v[0])).join('+'), 'out', JSON.stringify((a.out || []).map(v => Array.isArray(v) ? v[1] + 'x' + sh(v[0]) : v)).slice(0, 80))

@@ -1,0 +1,7 @@
+'use strict'
+/* skillcapes: when the skill is at 99, when the cape is bought, hours of work in that skill in between and after it, and in which steps it is worn */
+module.exports = ({ P, p, T, out, nm, H }) => { const S = p.snap, N = p.genes.length, sh = i => T.items[i].replace(/^.*:/, ''), end = S[N][0]
+  for (const s of T.shop) { if (!/Skillcape|Max_Skill|Cape_of_Comp/.test(T.items[s[0]])) continue; const i = s[0], q = s[2] === undefined ? [] : s[3], rq = (q || []).filter(r => r[0] === 0); let from = -1; for (let j = 0; j <= N; j++) if (rq.every(r => S[j][1].xp[r[1]] >= r[2] - 1e-6)) { from = S[j][0]; break }
+    let at = -1; for (let j = 0; j <= N; j++) if (S[j][1].items[i] > 0.5) { at = S[j][0]; break } let gap = 0, after = 0, worn = 0; const sk = rq.length === 1 ? rq[0][1] : -1
+    p.genes.forEach((x, k) => { if (x.k !== 'do') return; const a = x.a === 'AGI' ? null : P.act(x.a), t = S[k][0], d = S[k + 1][0] - t, z = a ? a.skill : 0; if ((p.uses[k] || []) && [...(p.uses[k] || [])].includes(i)) worn += d; if (from < 0 || z !== sk) return; if (t >= from - 1 && (at < 0 || t < at - 1)) gap += d; if (at >= 0 && t >= at - 1) after += d })
+    out(sh(i).padEnd(24), 'level there', from < 0 ? 'never' : (from / H).toFixed(1) + 'h', '| bought', at < 0 ? 'never' : (at / H).toFixed(1) + 'h', '| work in the skill between', (gap / H).toFixed(2) + 'h', 'after', (after / H).toFixed(1) + 'h', '| worn', (worn / H).toFixed(1) + 'h', 'gp', s[1]) } }

@@ -1,0 +1,7 @@
+'use strict'
+/* the method ripen on a plan: SECS=n seconds, OUT=file writes the plan */
+module.exports = ({ P, p: p0, T, out, H }) => {
+  const SK = T.skills.map(s => s.replace(/^.*:/, '')), t0 = Date.now(), vain = { at: new WeakMap(), n: new Map(), p: null, l: null }; const l = P.riper(p0, vain); out('list in', ((Date.now() - t0) / 1000).toFixed(2), 's:', l.length, 'candidates;', l.slice().sort((a, b) => b.hope - a.hope).slice(0, +(process.env.TOP || 12)).map(z => `${SK[z.s]}>${z.a.replace(/^.*:/, '')}+${z.c}@${z.m} ${(z.hope / 60).toFixed(0)}`).join(', ')); if (process.env.LIST) return
+  let t1 = Date.now(); const stat = { tried: 0, ok: 0, from: p0.T, to: 0, log: (z, p, r, e) => { out('try', stat.tried, (z.hope / 60).toFixed(0).padStart(5), 'min', SK[z.s], '->', z.a.replace(/^.*:/, '') + '+' + z.c, 'at', z.m, (p.snap[z.m] ? p.snap[z.m][0] / H : 0).toFixed(1) + ' h |', r ? 'repaired ' + ((r - p.T) / 60).toFixed(1) + ' trimmed ' + ((e - p.T) / 60).toFixed(1) : 'fails', ((Date.now() - t1) / 1000).toFixed(1) + ' s', r && e < p.T - 1 ? '<=== ' + (e / H).toFixed(2) + ' h' : ''); t1 = Date.now() } }
+  const p = P.ripen(p0, +(process.env.SECS || 60), vain, stat); out('ripen', (p0.T / H).toFixed(2), '->', (p.T / H).toFixed(2), 'tried', stat.tried, 'ok', stat.ok, ((Date.now() - t0) / 1000).toFixed(1) + ' s'); if (process.env.OUT) require('fs').writeFileSync(process.env.OUT, JSON.stringify({ T: p.T, genes: p.genes }))
+}

@@ -1,0 +1,3 @@
+'use strict'
+/* what is short when the genes AT (a,b,c) are taken out, without any repair */
+module.exports = ({ P, p, T, out, nm, H }) => { const leash = P.leash; P.leash = 0; for (const a of process.env.AT.split(',')) { const k = +a, q = P.clone(p); q.genes = p.genes.filter((x, n) => n !== k); const ok = P.repair(q, Infinity, 0, 0), w = q.why || {}; out(k, nm(p.genes[k]), JSON.stringify(p.genes[k]).slice(0, 100), ok, ok ? ((q.T - p.T) / 60).toFixed(2) : [w.kind, w.k, w.kind === 'item' ? T.items[w.what] : JSON.stringify(w.what), w.amt].join(' ').slice(0, 150), ok ? '' : nm(q.genes[w.k] || {}).slice(0, 80)); for (let j = k - 3; j < k + 4; j++) out('     ', j, (p.snap[j][0] / H).toFixed(2), nm(p.genes[j]).slice(0, 100)) } P.leash = leash }

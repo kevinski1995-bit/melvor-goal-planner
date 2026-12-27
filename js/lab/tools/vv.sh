@@ -1,0 +1,3 @@
+#!/bin/bash
+# vv.sh <part> <of> <secs> <seeds ..>: the 24 kinds of seeds (vcases) with 0.5.22 and the new core, whole output; dists in DS="dist:js dist:js"
+cd /tmp/m17; p=$1; n=$2; S=$3; shift 3; k=0; for s in "$@"; do for i in 0 1 2 3; do for d in $DS; do if [ $((k % n)) = $p ]; then D=${d%%:*}; J=${d##*:}; CASES=/tmp/m17/ev/vcases.json ONLY=$i SAVE1=/tmp/m17/ev/VV/${D}_${i}_$s.json node -r /tmp/m17/cpuclock.js --max-old-space-size=2800 logic.js /tmp/m17/$D/ /tmp/m17/$J/ 0/1 400 $S 10 0 $s 2>&1 | grep "first slots\|BAD" | sed "s/^/$D s$s /" | sed 's/ 100 [A-Z][A-Za-z_]*_Seeds\? +//g' >> ev/VV/out.txt; fi; k=$((k+1)); done; done; done; echo "part $p done $(date -u +%T)" >> ev/VV/done.txt

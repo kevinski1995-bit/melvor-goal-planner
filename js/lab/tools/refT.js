@@ -1,5 +1,5 @@
 // node refT.js <js> <stored plan .json> <raw state .json> <goal> <item> <secs>: where the small step for one item stands in each stage of refit
-const src = require('fs').readFileSync(require('path').join(__dirname, 'defer1.js'), 'utf8'); const cut = src.indexOf('const p = P.plan(d.genes'); if (cut < 0) throw 'no'
+const src = require('fs').readFileSync('/tmp/m17/defer1.js', 'utf8'); const cut = src.indexOf('const p = P.plan(d.genes'); if (cut < 0) throw 'no'
 new Function('require', 'process', src.slice(0, cut) + `
 T.step = 30; const g0 = d.genes.map(x => C.from(x)).flat(), it = T.items.findIndex(x => x.endsWith(':' + process.argv[6])), h = x => (x / 3600).toFixed(1); const at = (l, S) => l.map((x, k) => [x, k]).filter(([x]) => x.k === 'do' && x.u[0] === 'have' && x.u[1] === it).slice(0, 6).map(([x, k]) => k + ':' + x.u[2].toFixed(0) + (S && S[k + 1] ? '@' + h(S[k][0]) + 'h ' + ((S[k + 1][0] - S[k][0]) / 60).toFixed(1) + 'm' : '')).join(' ')
 const t0 = Date.now(), say = (...a) => console.log(((Date.now() - t0) / 1000).toFixed(0) + 's', ...a); say('stored', at(g0)); P.usl = null
