@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T11:28",
- "stage": "check",
+ "time": "2026-12-27T11:33",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.4,
- "free": 14.1,
+ "load": 6.4,
+ "free": 8.9,
  "plans": [
-  "11:22:50 range80    53.911 -> 53.906 h 189 blocks 39",
-  "11:23:05 mast_Monkey50 75.001 -> 69.559 h 160 blocks 102 | looks 2.60/6 stretch 0.99/18 forgo 0.97/7 omit 0.20/10 sooner 0.17/15 strive 0.14/15 coins 0.13/7 hoist 0.11/10 trim 0.05/0 tidy 0.05/18 relay 0.03/2 later 0.00/",
-  "11:23:41 mast_MountainClimb50 12.853 -> 12.845 h 39 blocks 1667  12.8"
+  "11:33:07 range90    116.140 -> 115.838 h 178 blocks 0 | hoist 0.09/11 stretch 0.06/22 forgo 0.04/15 tidy 0.04/15 sooner 0.02/15 unload 0.02/11 strive 0.02/9 trim 0.01/1 looks 0.00/1 relay 0.00/3 omit 0.00/15 kitchen 0.00",
+  "11:33:15 mine40     1.634 -> 1.634 h 10 blocks 5177 near 1.6",
+  "11:33:37 mine50     3.224 -> 3.224 h 14 blocks 1135"
  ]
 }
