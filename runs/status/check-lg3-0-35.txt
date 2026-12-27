@@ -1,0 +1,9 @@
+0 2026-12-27T13:35:31 machine 42
+mod9 | FIND bank over full | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 26 of 33 at 5.62 h, takes 0.005 h | 46.2 of 39
+mod9 | FIND bank over full | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 27 of 33 at 5.63 h, takes 0.034 h | 46.2 of 39
+mod9 | FIND bank over full | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 28 of 33 at 5.66 h, takes 0 h | 46.2 of 39
+mod9 | FIND bank over full | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 29 of 33 at 5.66 h, takes 1.106 h | 47.2 of 39
+mod9 | FIND same twice | g16 m_thief-runeplate | 1 Rune_Platebody hop 0 | step 29 of 33 at 5.66 h, takes 1.106 h | differs in gear,side: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":497} (66.3 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":1026} (70.6 min)
+mod9 | g16 m_thief-runeplate | 1 Rune_Platebody | first slots 12>19 4 s 11.8 h, 4 plans, 11.5 h 33 steps (of the first 20: 4 under a minute, 0 twice) | 26 s
+mod9 | FOUND in 33 steps: [["bank over full",8],["same twice",1]]
+mod9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 4 s, anew 0 s, 28 s of CPU

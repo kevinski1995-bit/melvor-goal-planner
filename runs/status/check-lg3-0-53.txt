@@ -1,0 +1,9 @@
+0 2026-12-27T13:35:54 machine 42
+sum9 | FIND bank over full | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 28 of 63 at 2.49 h, takes 0.094 h | 89.9 of 88
+sum9 | FIND bank over full | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 29 of 63 at 2.59 h, takes 0 h | 93.7 of 88
+sum9 | FIND bank over full | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 30 of 63 at 2.59 h, takes 0.622 h | 92.7 of 88
+sum9 | FIND bank over full | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 31 of 63 at 3.21 h, takes 0.224 h | 93.7 of 88
+sum9 | FIND same twice | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 30 of 63 at 2.59 h, takes 0.622 h | differs in food,ch,meal: combat:FrozenArcher:Slash until {"t":"xp","skill":"Strength","xp":40481.53904281123,"level":40} (37.3 min), then combat:FrozenArcher:Slash until {"t":"xp","skill":"Strength","xp":46933.90291144494,"level":42} (13.4 min)
+sum9 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first 2.8 s 61.5 h, 7 plans, 49.7 h 63 steps (of the first 20: 5 under a minute, 0 twice) | 43 s
+sum9 | FOUND in 63 steps: [["bank over full",36],["same twice",1]]
+sum9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 2.8 s, anew 0 s, 44 s of CPU
