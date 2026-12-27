@@ -1,0 +1,35 @@
+0 2026-12-27T18:09:03 machine 0
+newv s19 | FIND gloves in stock | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s19 | FIND gloves in stock | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s19 | FIND gloves in stock | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s19 | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s19 | FOUND in 66 steps: [["gloves in stock",3]]
+newv s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 8.8 s, anew 0 s, 70 s of CPU
+newp s19 | g11 new | 100 Potato_Seed + 60 Garum_Seed | first slots 0>3 3.8 s 1.4 h, 6 plans, 1.4 h 17 steps (of the first 20: 5 under a minute, 0 twice) | 40 s
+newp s19 | FOUND in 17 steps: []
+newp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.8 s, anew 0 s, 43 s of CPU
+oldp s20 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 40 of 78 at 4.47 h, takes 0.073 h | differs in stock: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":24} (4.4 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":35} (1.8 min)
+oldp s20 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 53 of 78 at 6.43 h, takes 0.618 h | differs in stock sells Maple_Tree_Seed 1: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":261} (37.1 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":351} (12.0 min)
+oldp s20 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 11 of 78 at 1.13 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 11.6 s, n 5.8
+oldp s20 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 25 of 78 at 2.23 h, takes 0.823 h | Raw_Beef 759, left over 770, 49 min
+oldp s20 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 67 of 78 at 11.17 h, takes 2.614 h | Strawberry_Seed 1393, left over 1393, 740 min
+oldp s20 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 78 of 78 at 28.08 h, takes 2.135 h | steps for GP 126 min bring 1116, 16099 left at the end
+oldp s20 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 65 of 78 at 10.46 h, takes 0.06 h | Bones: 312 sold at step 58, 3.6 min to collect 1070
+oldp s20 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 67 of 78 at 11.17 h, takes 2.614 h | Strawberry_Seed: 132 sold at step 58, 156.8 min to collect 275
+oldp s20 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 66 of 78 at 10.52 h, takes 0.648 h | Herblore to 29, needed 10, 52 min in all
+oldp s20 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed | first slots 48>51 9.5 s 40.1 h, 5 plans, 30.2 h 78 steps (of the first 20: 2 under a minute, 0 twice) | 47 s
+oldp s20 | FOUND in 78 steps: [["same twice",2],["tiny step",1],["collects too much",2],["earns too much",1],["sold, then collected",2],["trains more than needed",1]]
+oldp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 9.5 s, anew 0 s, 49 s of CPU
+newm s19 | g4 m_early-thief50 | Thieving 50 | first slots 2>10>21 3.3 s 7.6 h, 3 plans, 7.6 h 27 steps (of the first 20: 0 under a minute, 6 twice) | 26 s
+newm s19 | FOUND in 27 steps: []
+newm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3.3 s, anew 0 s, 28 s of CPU
+oldt s19 | FIND tiny step | g6 kko | Slayer 50 hop 0 | step 10 of 50 at 0.6 h, takes 0.002 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 8.3 s, n 4.1
+oldt s19 | g6 kko | Slayer 50 | first slots 48>51 3.9 s 14.6 h, 5 plans, 14.5 h 50 steps (of the first 20: 6 under a minute, 0 twice) | 27 s
+oldt s19 | FOUND in 50 steps: [["tiny step",1]]
+oldt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 3.9 s, anew 0 s, 29 s of CPU
+oldm s20 | FIND same twice | g18 m_thief-thief70 | Thieving 70 hop 0 | step 13 of 45 at 2.52 h, takes 0.055 h | differs in food: ASSISTANT_COOK until {"t":"gp","qty":16254} (3.3 min), then ASSISTANT_COOK until {"t":"gp","qty":115300} (25.7 min)
+oldm s20 | FIND earns too much | g18 m_thief-thief70 | Thieving 70 hop 0 | step 45 of 45 at 19.74 h, takes 3.456 h | steps for GP 275 min bring 759425, 1390281 left at the end
+oldm s20 | g18 m_thief-thief70 | Thieving 70 | first slots 12>20 3.7 s 25.0 h, 4 plans, 23.2 h 45 steps (of the first 20: 0 under a minute, 16 twice) | 26 s
+oldm s20 | FOUND in 45 steps: [["same twice",1],["earns too much",1]]
+oldm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 16, slowest first plan 3.7 s, anew 0 s, 28 s of CPU
+
