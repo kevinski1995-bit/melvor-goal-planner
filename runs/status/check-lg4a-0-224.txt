@@ -1,0 +1,9 @@
+0 2026-12-27T14:29:45 machine 8
+sum13 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 68 of 102 at 45.31 h, takes 0.012 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":214} (0.7 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":9119} (29.7 min)
+sum13 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 102 of 102 at 77.36 h, takes 0.421 h | steps for GP 351 min bring 1402488, 5149526 left at the end
+sum13 | FIND sold, then collected | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 94 of 102 at 58.89 h, takes 0.073 h | Yew_Logs: 59 sold at step 44, 4.4 min to collect 2540
+sum13 | FIND trains more than needed | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 64 of 102 at 44.45 h, takes 0.424 h | Mining to 36, needed 30, 25 min in all
+sum13 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 5 of 102 at 2.46 h, takes 0 h | 2500 charges of Thieving_Gloves after 147 min of MAN for money, the next step uses 1489
+sum13 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>69 2.9 s 97.5 h, 7 plans, 77.8 h 102 steps (of the first 20: 0 under a minute, 8 twice) | 42 s
+sum13 | FOUND in 102 steps: [["same twice",1],["earns too much",1],["sold, then collected",1],["trains more than needed",1],["gloves in stock",1]]
+sum13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 8, slowest first plan 2.9 s, anew 0 s, 44 s of CPU

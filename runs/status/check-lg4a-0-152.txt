@@ -1,0 +1,6 @@
+0 2026-12-27T14:29:23 machine 8
+oldx s3 | FIND tiny step | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 17 of 21 at 2.15 h, takes 0.001 h | Iron_Ore&Copper_Ore until {"t":"xp","skill":"Mining","xp":13363.000001,"level":30} 2.9 s, n 1.1
+oldx s3 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 20 of 21 at 5.48 h, takes 0.392 h | Fishing to 42, needed 40, 29 min in all
+oldx s3 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>12 5.1 s 8.1 h, 8 plans, 6.3 h 21 steps (of the first 20: 2 under a minute, 4 twice) | 60 s
+oldx s3 | FOUND in 21 steps: [["tiny step",1],["trains more than needed",1]]
+oldx s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 5.1 s, anew 0 s, 62 s of CPU
