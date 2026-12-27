@@ -1,6 +1,6 @@
 /* checks.js: looks at every step of a plan as the player sees it (blocks of the worker) with the state the core has there, against the raw data of the game and common sense.
    const check = require('./checks.js')(T); check(P, p, blocks) -> [{ kind, k, t, dt, text }] */
-const fs = require('fs'), G = '/home/user/game/'
+const fs = require('fs'), G = (process.env.MELVOR_GAME_DIR || '/home/user/game') + '/'
 module.exports = T => {
   const RAW = new Map(), pray = new Map(), area = new Map(), shop = new Map(), dung = new Map(), ix = new Map(T.items.map((x, n) => [x, n])), sk = new Map(T.skills.map((x, n) => [x, n])), bx = new Map(T.boosts.map((b, n) => [b.key, n]))
   for (const f of ['melvorDemo.json', 'melvorFull.json']) { const d = JSON.parse(fs.readFileSync(G + f)), ns = d.namespace + ':'
@@ -50,6 +50,10 @@ module.exports = T => {
       for (const [n, [s, , k]] of secs) if (s > 900 && !wantX.has(n) && !goals.mxp.length && !(goals.fill || []).length && !P.cs.includes(n)) { const L = P.level(end.xp[n]), l = P.level(need.get(n) + 1e-3); if (L > l + 1) add('trains more than needed', k, `${T.skills[n]} to ${L}, needed ${l}, ${(s / 60).toFixed(0)} min in all`) } }
     { // what the genes say: purchases and pieces for nobody, parts of a piece, long hours for one rare piece, tools bought later than they could be
       const X = p.genes, at = k => Math.max(0, B.findIndex(b => b.g0 <= k && k < b.g1)), used = new Set(goals.items.map(z => z[0])), rare = new Map(), of = b => { const m = b.kind === 'shop' && /_(Axe|Pickaxe|Fishing_Rod)$/.exec(b.key); return m ? sk.get('melvorD:' + ({ Axe: 'Woodcutting', Pickaxe: 'Mining' }[m[1]] || 'Fishing')) : -1 }
+      for (let k = 0; k < X.length; k++) if (X[k].k === 'glove' && !(k && X[k - 1].k === 'glove' && X[k - 1].i === X[k].i)) {      // packs of charges that the next step does not need, though hours went into the money for them
+        const i = X[k].i; let n = 0, j = k; for (; j < X.length && X[j].k !== 'do'; j++) if (X[j].k === 'glove' && X[j].i === i) n++; let w = j; while (w < X.length && !(X[w].k === 'do' && p.snap[w][1].items[i] - p.snap[w + 1][1].items[i] > 0.5)) w++; if (w >= X.length) continue
+        const per = P.glove.get(i)[2], left = p.snap[w + 1][1].items[i], worth = Math.floor(left / per); let m = k; while (m > 0 && X[m - 1].k !== 'do') m--; const y = m > 0 ? X[m - 1] : null, d = y && y.k === 'do' && y.u[0] === 'gp' ? p.snap[m][0] - p.snap[m - 1][0] : 0
+        if (d > 900 && Math.min(worth, n - 1) >= Math.max(1, 0.2 * n)) add('gloves in stock', at(k), `${n * per} charges of ${T.items[i]} after ${(d / 60).toFixed(0)} min of ${y.a} for money, the next step uses ${(p.snap[w][1].items[i] - left).toFixed(0)}`) }
       for (let k = X.length - 1; k >= 0; k--) { const x = X[k], dt = p.snap[k + 1][0] - p.snap[k][0]; if (x.k === 'glove' && !used.has(x.i)) add('bought for nobody', at(k), T.items[x.i])
         if (x.k === 'do' && x.u[0] === 'have') { const i = x.u[1], gear = T.eq.some(e => e.i === i); if (!used.has(i) && dt > 5) add('made for nobody', at(k), `${T.items[i]} ${x.u[2].toFixed(2)}, ${(dt / 60).toFixed(1)} min`); if (gear && x.u[2] < 0.999) add('part of a piece', at(k), `${x.u[2].toFixed(2)} ${T.items[i]}`); if (x.u[2] < 3.01 && !goals.items.some(z => z[0] === i)) { const z = rare.get(i) || [0, k]; z[0] += dt; z[1] = k; rare.set(i, z) } }
         for (const i of p.uses[k] || []) used.add(i) }
