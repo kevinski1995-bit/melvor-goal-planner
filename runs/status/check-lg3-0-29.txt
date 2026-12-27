@@ -1,0 +1,6 @@
+0 2026-12-27T13:35:45 machine 11
+mod9 | FIND same twice | g10 m_mid-gp50m | 50000000 GP hop 0 | step 2 of 3 at 10.73 h, takes 16.974 h | differs in pot: Herblore_Potion until {"t":"gp","qty":17096052} (1018.4 min), then Herblore_Potion until {"t":"gp","qty":50000000} (1992.1 min)
+mod9 | FIND trains more than needed | g10 m_mid-gp50m | 50000000 GP hop 0 | step 1 of 3 at 0 h, takes 10.725 h | Herblore to 96, needed 71, 644 min in all
+mod9 | g10 m_mid-gp50m | 50000000 GP | first 3.1 s 63.0 h, 6 plans, 60.9 h 3 steps (of the first 20: 0 under a minute, 1 twice) | 26 s
+mod9 | FOUND in 3 steps: [["same twice",1],["trains more than needed",1]]
+mod9 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.1 s, anew 0 s, 28 s of CPU

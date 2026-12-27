@@ -1,0 +1,6 @@
+0 2026-12-27T13:39:35 machine 11
+roam3 | g0 kko | 1 Hard_Leather_Body | first 4.1 s 2.0 h, 3 plans, 2.0 h 8 steps (of the first 20: 2 under a minute, 1 twice) | in 0*!: 2.0 -> 1.7 (0.8 s) | in 1*!: 1.7 -> 1.7 (0.3 s) | 82 s
+roam3 | g1 kko pools | 20000 GP + 1x Air_God_Dungeon + pool Thieving 1150000 + 1 Diamond + 7 Fishermans_Potion_I | first slots 48>49 9.2 s 62.4 h, 4 plans, 56.4 h 119 steps (of the first 20: 1 under a minute, 0 twice) | 28 slots 49>58: 38.4 -> 38.3 (1.6 s) | in 15*: 37.2 -> 37.2 (3.1 s) | 97 s
+roam3 | BAD crash g1 kko pools | 20000 GP + 1x Air_God_Dungeon + pool Thieving 1150000 + 1 Diamond + 7 Fishermans_Potion_I | TypeError: x.map is not a function
+roam3 |     at between (/tmp/m17/roam_h.js:56:269)
+roam3 |     at main (/tmp/m17/roam_h.js:79:165)
