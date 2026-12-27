@@ -1,0 +1,28 @@
+0 2026-12-27T16:12:55 machine 0
+oldv s11 | FIND tiny step | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 
+oldv s11 | FIND earns too much | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+oldv s11 | FIND trains more than needed | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+oldv s11 | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s11 | FOUND in 85 steps: [["tiny step",1],["earns too much",1],["trains more than needed",1]]
+oldv s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 12, slowest first plan 6.6 s, anew 0 s, 66 s of CPU
+oldp s11 | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune | first 5.3 s 1.9 h, 4 plans, 1.7 h 9 steps (of the first 20: 2 under a minute, 0 twice) | 41 s
+oldp s11 | FOUND in 9 steps: []
+oldp s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.3 s, anew 0 s, 42 s of CPU
+oldx s12 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 64 of 64 at 23.03 h, takes 5.203 h | steps for GP 412 min bring 956227, 828899 left at the end
+oldx s12 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 21 of 64 at 12.39 h, takes 1.765 h | Thieving to 65, needed 61, 473 min in all
+oldx s12 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first 8.5 s 31.8 h, 5 plans, 28.2 h 64 steps (of the first 20: 1 under a minute, 2 twice) | 41 s
+oldx s12 | FOUND in 64 steps: [["earns too much",1],["trains more than needed",1]]
+oldx s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 8.5 s, anew 0 s, 43 s of CPU
+oldm s11 | g14 m_thief-gp5m | 5000000 GP | first 2 s 19.1 h, 5 plans, 18.6 h 5 steps | 26 s
+oldm s11 | FOUND in 5 steps: []
+oldm s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 28 s of CPU
+oldt s11 | FIND tiny step | g14 new | Thieving 60 hop 0 | step 8 of 62 at 0.78 h, takes 0.001 h | MAN until {"t":"gp","qty":1001} 2.9 s, n 1.0
+oldt s11 | FIND earns too much | g14 new | Thieving 60 hop 0 | step 62 of 62 at 14.38 h, takes 0.182 h | steps for GP 499 min bring 1209675, 380865 left at the end
+oldt s11 | g14 new | Thieving 60 | first slots 0>14 3.2 s 15.3 h, 4 plans, 14.6 h 62 steps (of the first 20: 3 under a minute, 0 twice) | 26 s
+oldt s11 | FOUND in 62 steps: [["tiny step",1],["earns too much",1]]
+oldt s11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 0 s, 27 s of CPU
+oldm s12 | FIND same twice | g17 m_thief-sum20 | Summoning 20 hop 0 | step 7 of 9 at 0.62 h, takes 0.01 h | differs in inp,each: Mole until {"t":"xp","skill":"Summoning","xp":1107.1785786452792,"level":9} (0.6 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":370} (0.5 min)
+oldm s12 | g17 m_thief-sum20 | Summoning 20 | first 1.4 s 1.4 h, 7 plans, 0.9 h 9 steps (of the first 20: 4 under a minute, 1 twice) | 25 s
+oldm s12 | FOUND in 9 steps: [["same twice",1]]
+oldm s12 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 1.4 s, anew 0 s, 27 s of CPU
+
