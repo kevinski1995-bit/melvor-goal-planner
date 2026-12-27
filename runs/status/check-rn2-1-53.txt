@@ -1,0 +1,70 @@
+0 2026-12-27T21:01:54 machine 42
+newb s73 | STAGES 9.8 s first 243.87 | 40.1 s better 243.68 | 105 s done 243.68
+newb s73 | FIND same twice | g6 new | all 70 hop 0 | step 225 of 418 at 85.2 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":218} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.5 min)
+newb s73 | FIND same twice | g6 new | all 70 hop 0 | step 284 of 418 at 131.72 h, takes 0.432 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.9 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s73 | FIND same twice | g6 new | all 70 hop 0 | step 301 of 418 at 136.96 h, takes 0.457 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (27.4 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (36.0 min)
+newb s73 | FIND same twice | g6 new | all 70 hop 0 | step 380 of 418 at 199.23 h, takes 11.049 h | differs in easy,tabs,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":725206.715,"level":69} (662.9 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":737627,"level":70} (12.8 min)
+newb s73 | FIND collects too much | g6 new | all 70 hop 0 | step 261 of 418 at 117.4 h, takes 0.093 h | Elemental_Potion_III 208, left over 388, 7 min
+newb s73 | FIND collects too much | g6 new | all 70 hop 0 | step 294 of 418 at 132.84 h, takes 0.712 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s73 | FIND earns too much | g6 new | all 70 hop 0 | step 418 of 418 at 241.06 h, takes 2.617 h | steps for GP 2197 min bring 6929352, 2841208 left at the end
+newb s73 | FIND sold, then collected | g6 new | all 70 hop 0 | step 211 of 418 at 78.14 h, takes 0.171 h | Iron_Ore: 7 sold at step 63, 10.2 min to collect 1269
+newb s73 | FIND sold, then collected | g6 new | all 70 hop 0 | step 245 of 418 at 107.05 h, takes 0.133 h | Ruby: 1 sold at step 194, 8.0 min to collect 71
+newb s73 | FIND sold, then collected | g6 new | all 70 hop 0 | step 284 of 418 at 131.72 h, takes 0.432 h | Mithril_Bar: 1 sold at step 79, 25.9 min to collect 1576
+newb s73 | FIND sold, then collected | g6 new | all 70 hop 0 | step 336 of 418 at 168.7 h, takes 0.392 h | Coal_Ore: 1 sold at step 194, 23.5 min to collect 12856
+newb s73 | g6 new | all 70 | first slots 0>15>27>38>57 9.8 s 243.9 h, 3 plans, 243.7 h 418 steps (of the first 20: 1 under a minute, 2 twice) | 105 s
+newb s73 | FOUND in 418 steps: [["same twice",4],["collects too much",2],["earns too much",1],["sold, then collected",4]]
+newb s73 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 9.8 s, anew 0 s, 107 s of CPU
+news s73 | STAGES 2.6 s first 77.41 | 12.2 s better 74.64 | 19.7 s better 73.89 | 29.3 s better 73.63 | 60.6 s done 73.60
+news s73 | FIND earns too much | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 46 of 46 at 49.85 h, takes 23.746 h | steps for GP 529 min bring 1053155, 4477093 left at the end
+news s73 | FIND gloves in stock | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 8 of 46 at 8.82 h, takes 0 h | 8500 charges of Thieving_Gloves after 413 min of MAN for money, the next step uses 6496
+news s73 | FIND bought for nobody | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 5 of 46 at 1.94 h, takes 0 h | Mining_Gloves
+news s73 | g3 stC52 | Thieving 80 + Woodcutting 80 | first slots 68>81 2.6 s 77.4 h, 5 plans, 73.6 h 46 steps (of the first 20: 0 under a minute, 3 twice) | 61 s
+news s73 | FOUND in 46 steps: [["earns too much",1],["gloves in stock",1],["bought for nobody",1]]
+news s73 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 2.6 s, anew 0 s, 63 s of CPU
+newv s73 | STAGES 8.7 s first 110.34 | 13.3 s better 110.34 | 28 s better 106.62 | 33.1 s better 105.76 | 37.9 s better 104.77 | 42.2 s better 104.47 | 52.3 s better 103.87 | 56.5 s better 102.66 | 60.3 s better 102.55 | 62.7 s done 102.55
+newv s73 | FIND earns too much | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 Sourweed_Seed + 100 Mantalyme_Seed + 1
+newv s73 | FIND sold, then collected | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 Sourweed_Seed + 100 Mantalyme_Se
+newv s73 | FIND trains more than needed | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 Sourweed_Seed + 100 Mantalyme
+newv s73 | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 Sourweed_Seed + 100 Mantalyme_Seed + 100 Lemontyle_Seed + 10
+newv s73 | FOUND in 92 steps: [["earns too much",1],["sold, then collected",1],["trains more than needed",1]]
+newv s73 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 15, slowest first plan 8.7 s, anew 0 s, 65 s of CPU
+newp s71 | STAGES 15.6 s first 50.75 | 22.1 s better 48.03 | 28.1 s better 44.25 | 49.2 s better 42.23 | 52.9 s better 42.13 | 53.1 s done 42.13
+newp s71 | FIND earns too much | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 56 of 56 at 40.64 h, takes 1.49 h | steps for GP 84 min bring 380602, 565675 left at the end
+newp s71 | FIND trains more than needed | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 53 of 56 at 38.27 h, takes 2.369 h | Thieving to 65, needed 31, 414 min in all
+newp s71 | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds | first slots 68>69 15.6 s 50.7 h, 6 plans, 42.1 h 56 steps (of the first 20: 5 under a minute, 0 twice) | 53 s
+newp s71 | FOUND in 56 steps: [["earns too much",1],["trains more than needed",1]]
+newp s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 15.6 s, anew 0 s, 55 s of CPU
+newm s71 | STAGES 2.8 s first 6.89 | 6.9 s better 6.82 | 11 s better 6.21 | 19.3 s better 5.98 | 23.4 s better 5.91 | 25 s better 5.75 | 25.1 s done 5.75
+newm s71 | g12 m_mid-sum60 | Summoning 60 | first 2.8 s 6.9 h, 7 plans, 5.7 h 15 steps (of the first 20: 1 under a minute, 0 twice) | 25 s
+newm s71 | FOUND in 15 steps: []
+newm s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.8 s, anew 0 s, 27 s of CPU
+newm s72 | STAGES 1.9 s first 4.54 | 3.6 s better 4.24 | 10.6 s better 4.23 | 15.1 s better 4.07 | 19.2 s better 4.06 | 23.2 s better 4.01 | 25.1 s done 4.01
+newm s72 | g15 m_thief-herb40 | Herblore 40 | first slots 12>21 1.9 s 4.5 h, 7 plans, 4.0 h 14 steps (of the first 20: 1 under a minute, 0 twice) | 25 s
+newm s72 | FOUND in 14 steps: []
+newm s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.9 s, anew 0 s, 27 s of CPU
+newt s72 | BAD g8 new | all 99 | first plan only after 33.5 s
+newt s72 | STAGES 33.5 s first 1476.49 | 65 s done 1476.38
+newt s72 | FIND two in one slot | g8 new | all 99 hop 0 | step 317 of 880 at 220.44 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+newt s72 | FIND two in one slot | g8 new | all 99 hop 0 | step 849 of 880 at 1416.7 h, takes 0.829 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s72 | FIND two in one slot | g8 new | all 99 hop 0 | step 849 of 880 at 1416.7 h, takes 0.829 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s72 | FIND two in one slot | g8 new | all 99 hop 0 | step 849 of 880 at 1416.7 h, takes 0.829 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s72 | FIND same twice | g8 new | all 99 hop 0 | step 93 of 880 at 46.84 h, takes 0.719 h | differs in stock: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (43.1 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (0.0 min)
+newt s72 | FIND same twice | g8 new | all 99 hop 0 | step 202 of 880 at 79.91 h, takes 0.002 h | differs in anew,gear: Raw_Fanfish until {"t":"gp","qty":286} (0.1 min), then Raw_Fanfish until {"t":"time"} (42.4 min)
+newt s72 | FIND same twice | g8 new | all 99 hop 0 | step 257 of 880 at 166.01 h, takes 6.434 h | differs in gear: Arachi until {"t":"item","item":"Stardust","qty":773} (386.0 min), then Arachi until {"t":"mastery","action":"Arachi","skill":"Astrology","xp":1986068,"level":80} (18.9 min)
+newt s72 | FIND same twice | g8 new | all 99 hop 0 | step 275 of 880 at 183.88 h, takes 0.176 h | differs in gear: Iridan until {"t":"time"} (10.5 min), then Iridan until {"t":"mastery","action":"Iridan","skill":"Astrology","xp":37224.001,"level":40} (6.5 min)
+newt s72 | FIND tiny step | g8 new | all 99 hop 0 | step 17 of 880 at 16.04 h, takes 0.004 h | Ko until {"t":"gp","qty":101} 14.6 s, n 4.9
+newt s72 | FIND tiny step | g8 new | all 99 hop 0 | step 64 of 880 at 34.59 h, takes 0.001 h | Bronze_Gloves until {"t":"xp","skill":"Smithing","xp":1154,"level":10} 4.3 s, n 2.2
+newt s72 | FIND tiny step | g8 new | all 99 hop 0 | step 150 of 880 at 56.02 h, takes 0.003 h | GOLBIN until {"t":"gp","qty":751} 12.5 s, n 4.0
+newt s72 | FIND tiny step | g8 new | all 99 hop 0 | step 160 of 880 at 56.68 h, takes 0 h | GOLBIN until {"t":"gp","qty":92} 1.5 s, n 1.0
+newt s72 | FIND collects too much | g8 new | all 99 hop 0 | step 301 of 880 at 198.63 h, takes 0.153 h | Raw_Lobster 420, left over 412, 9 min
+newt s72 | FIND collects too much | g8 new | all 99 hop 0 | step 318 of 880 at 229.61 h, takes 0.91 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+newt s72 | FIND collects too much | g8 new | all 99 hop 0 | step 644 of 880 at 913.32 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+newt s72 | FIND collects too much | g8 new | all 99 hop 0 | step 645 of 880 at 913.38 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+newt s72 | FIND earns too much | g8 new | all 99 hop 0 | step 880 of 880 at 1469.88 h, takes 6.496 h | steps for GP 7635 min bring 104688204, 84731062 left at the end
+newt s72 | FIND sold, then collected | g8 new | all 99 hop 0 | step 152 of 880 at 56.02 h, takes 0.359 h | Normal_Logs: 1 sold at step 151, 21.5 min to collect 558
+newt s72 | FIND sold, then collected | g8 new | all 99 hop 0 | step 156 of 880 at 56.43 h, takes 0.238 h | Bronze_Bar: 1 sold at step 151, 14.3 min to collect 999
+newt s72 | FIND sold, then collected | g8 new | all 99 hop 0 | step 173 of 880 at 59.97 h, takes 0.287 h | Stardust: 4 sold at step 98, 17.2 min to collect 122
+newt s72 | FIND sold, then collected | g8 new | all 99 hop 0 | step 191 of 880 at 64.68 h, takes 7.785 h | Golden_Stardust: 36 sold at step 41, 467.1 min to collect 400
+newt s72 | g8 new | all 99 | first slots 0>24>41>56>76>98>110>136>151 33.5 s 1476.5 h, 2 plans, 1476.4 h 880 steps (of the first 20: 1 under a minute, 2 twice) | 66 s
+newt s72 | FOUND in 880 steps: [["two in one slot",6],["same twice",19],["tiny step",6],["collects too much",4],["earns too much",1],["sold, then collected",23]]
+newt s72 | games 1 plans anew 0 bad 1 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 33.5 s, anew 0 s, 67 s of CPU
