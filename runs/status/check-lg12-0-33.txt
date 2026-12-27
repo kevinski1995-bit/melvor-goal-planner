@@ -1,0 +1,16 @@
+0 2026-12-27T18:42:51 machine 30
+newv s21 | FIND earns too much | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+newv s21 | FIND gloves in stock | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s21 | g2 stC58 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s21 | FOUND in 45 steps: [["earns too much",1],["gloves in stock",1]]
+newv s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 7, slowest first plan 6 s, anew 0 s, 63 s of CPU
+newm s21 | g6 m_fresh-gp100k | 100000 GP | first 1.4 s 2.1 h, 5 plans, 1.9 h 5 steps | 25 s
+newm s21 | FOUND in 5 steps: []
+newm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.4 s, anew 0 s, 26 s of CPU
+newt s21 | FIND same twice | g23 kko | Ranged 70 hop 0 | step 50 of 89 at 9.21 h, takes 0.029 h | differs in stock,inp,each: Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":2335} (1.7 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":9395} (7.8 min)
+newt s21 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 11 of 89 at 0.33 h, takes 0.125 h | Mining to 35, needed 30, 16 min in all
+newt s21 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 15 of 89 at 1.32 h, takes 0.441 h | Smithing to 41, needed 15, 26 min in all
+newt s21 | FIND trains more than needed | g23 kko | Ranged 70 hop 0 | step 61 of 89 at 11.62 h, takes 0.315 h | Cooking to 46, needed 17, 22 min in all
+newt s21 | g23 kko | Ranged 70 | first slots 48>51 2.8 s 28.6 h, 5 plans, 27.5 h 89 steps (of the first 20: 3 under a minute, 1 twice) | 26 s
+newt s21 | FOUND in 89 steps: [["same twice",1],["trains more than needed",3]]
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 2.8 s, anew 0 s, 28 s of CPU

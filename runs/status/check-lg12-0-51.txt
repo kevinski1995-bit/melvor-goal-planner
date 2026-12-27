@@ -1,0 +1,16 @@
+0 2026-12-27T18:42:52 machine 30
+news s21 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first 1.9 s 61.0 h, 6 plans, 50.0 h 49 steps (of the first 20: 5 under a minute, 0 twice) | 41 s
+news s21 | FOUND in 49 steps: []
+news s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 1.9 s, anew 0 s, 42 s of CPU
+newp s21 | FIND tiny step | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 9 of 40 at 0.21 h, takes 0.003 h | Iron_Throwing_Knife until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 10.3 s, n 5.1
+newp s21 | FIND collects too much | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 35 of 40 at 3.58 h, takes 2.614 h | Strawberry_Seed 177, left over 177, 157 min
+newp s21 | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed | first slots 48>52 6.9 s 11.5 h, 7 plans, 7.7 h 40 steps (of the first 20: 4 under a minute, 0 twice) | 41 s
+newp s21 | FOUND in 40 steps: [["tiny step",1],["collects too much",1]]
+newp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 6.9 s, anew 0 s, 42 s of CPU
+newt s21 | FIND same twice | g14 new | Thieving 60 hop 0 | step 40 of 56 at 8.18 h, takes 0.313 h | differs in food: ASSISTANT_COOK until {"t":"gp","qty":82804} (18.8 min), then ASSISTANT_COOK until {"t":"gp","qty":118640} (8.1 min)
+newt s21 | FIND same twice | g14 new | Thieving 60 hop 0 | step 41 of 56 at 8.5 h, takes 0.134 h | differs in easy: ASSISTANT_COOK until {"t":"gp","qty":118640} (8.1 min), then ASSISTANT_COOK until {"t":"gp","qty":206883} (19.6 min)
+newt s21 | FIND tiny step | g14 new | Thieving 60 hop 0 | step 1 of 56 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+newt s21 | FIND earns too much | g14 new | Thieving 60 hop 0 | step 56 of 56 at 13.43 h, takes 1.364 h | steps for GP 453 min bring 996130, 337810 left at the end
+newt s21 | g14 new | Thieving 60 | first slots 0>7>13>19>26 2.7 s 15.5 h, 5 plans, 14.8 h 56 steps (of the first 20: 3 under a minute, 3 twice) | 27 s
+newt s21 | FOUND in 56 steps: [["same twice",2],["tiny step",1],["earns too much",1]]
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 3, slowest first plan 2.7 s, anew 0 s, 28 s of CPU

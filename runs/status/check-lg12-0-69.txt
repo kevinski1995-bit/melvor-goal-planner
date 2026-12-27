@@ -1,0 +1,18 @@
+0 2026-12-27T18:42:26 machine 30
+newp s21 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 11 of 83 at 1.12 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 11.6 s, n 5.8
+newp s21 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 68 of 83 at 10.07 h, takes 2.614 h | Strawberry_Seed 1384, left over 1449, 740 min
+newp s21 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 83 of 83 at 26.43 h, takes 3.107 h | steps for GP 65 min bring 427, 9474 left at the end
+newp s21 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 66 of 83 at 9.37 h, takes 0.058 h | Bones: 36 sold at step 53, 3.5 min to collect 1070
+newp s21 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 68 of 83 at 10.07 h, takes 2.614 h | Strawberry_Seed: 15 sold at step 53, 156.8 min to collect 336
+newp s21 | FIND sold, then collected | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 75 of 83 at 17.8 h, takes 4.97 h | Strawberry_Seed: 33 sold at step 74, 298.2 min to collect 1455
+newp s21 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 67 of 83 at 9.42 h, takes 0.648 h | Herblore to 29, needed 10, 52 min in all
+newp s21 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed | first slots 48>49 5.9 s 34.8 h, 6 plans, 29.5 h 83 steps (of the first 20: 3 under a minute, 0 twice) | 43 s
+newp s21 | FOUND in 83 steps: [["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",3],["trains more than needed",1]]
+newp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 5.9 s, anew 0 s, 44 s of CPU
+newm s21 | g2 m_early-gp1m | 1000000 GP | first slots 2>10 1.7 s 7.3 h, 4 plans, 7.3 h 6 steps | 25 s
+newm s21 | FOUND in 6 steps: []
+newm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.7 s, anew 0 s, 26 s of CPU
+newm s21 | FIND hours for one piece | g10 m_mid-gp50m | 50000000 GP hop 0 | step 6 of 22 at 1.05 h, takes 7.447 h | Golbin_Mask 7.4 of 51.6 h by GOLBIN_CHIEF
+newm s21 | g10 m_mid-gp50m | 50000000 GP | first slots 30>46 2 s 61.9 h, 5 plans, 51.6 h 22 steps (of the first 20: 2 under a minute, 0 twice) | 25 s
+newm s21 | FOUND in 22 steps: [["hours for one piece",1]]
+newm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 27 s of CPU
