@@ -1,0 +1,16 @@
+0 2026-12-27T18:39:49 machine 11
+news s21 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 42 of 99 at 40.32 h, takes 1.881 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.9 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+news s21 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 99 at 17.46 h, takes 4.743 h | Iron_Ore: 2 sold at step 8, 284.6 min to collect 20694
+news s21 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 99 at 43.25 h, takes 0.717 h | Mithril_Ore: 109 sold at step 38, 43.0 min to collect 2865
+news s21 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 50 of 99 at 43.97 h, takes 3.189 h | Coal_Ore: 94 sold at step 8, 191.3 min to collect 11459
+news s21 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 90 of 99 at 58.99 h, takes 1.548 h | Fishing to 76, needed 55, 328 min in all
+news s21 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>7>30>36 2.5 s 101.6 h, 4 plans, 100.7 h 99 steps (of the first 20: 2 under a minute, 5 twice) | 42 s
+news s21 | FOUND in 99 steps: [["same twice",1],["sold, then collected",3],["trains more than needed",1]]
+news s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 2.5 s, anew 0 s, 44 s of CPU
+newp s21 | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune | first 5.4 s 1.9 h, 5 plans, 1.7 h 10 steps (of the first 20: 2 under a minute, 0 twice) | 41 s
+newp s21 | FOUND in 10 steps: []
+newp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.4 s, anew 0 s, 43 s of CPU
+newt s21 | FIND same twice | g12 kko | Runecrafting 70 hop 0 | step 10 of 20 at 7.43 h, takes 0.276 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":1878} (16.5 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":19917} (114.4 min)
+newt s21 | g12 kko | Runecrafting 70 | first 2.2 s 22.9 h, 4 plans, 22.9 h 20 steps (of the first 20: 1 under a minute, 2 twice) | 26 s
+newt s21 | FOUND in 20 steps: [["same twice",1]]
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 2.2 s, anew 0 s, 28 s of CPU

@@ -1,0 +1,17 @@
+0 2026-12-27T18:40:08 machine 11
+newv s21 | FIND earns too much | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+newv s21 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s21 | FIND gloves in stock | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s21 | FIND part of a piece | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds 
+newv s21 | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s21 | FOUND in 60 steps: [["earns too much",1],["gloves in stock",2],["part of a piece",1]]
+newv s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 8.9 s, anew 0 s, 63 s of CPU
+newm s21 | g4 m_early-thief50 | Thieving 50 | first slots 2>10>21 3.1 s 7.6 h, 4 plans, 7.6 h 29 steps (of the first 20: 0 under a minute, 5 twice) | 26 s
+newm s21 | FOUND in 29 steps: []
+newm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 3.1 s, anew 0 s, 28 s of CPU
+newt s21 | FIND same twice | g21 kko | Firemaking 80 hop 0 | step 18 of 29 at 9.07 h, takes 0.053 h | differs in product: Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":1154,"level":10} (3.2 min), then Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":2574.23076342298,"level":15} (5.9 min)
+newt s21 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 26 of 29 at 22.88 h, takes 0.391 h | Woodcutting to 64, needed 60, 474 min in all
+newt s21 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 23 of 29 at 13.24 h, takes 0.105 h | Herblore to 23, needed 20, 18 min in all
+newt s21 | g21 kko | Firemaking 80 | first slots 48>50 3.2 s 33.6 h, 5 plans, 32.6 h 29 steps (of the first 20: 1 under a minute, 2 twice) | 26 s
+newt s21 | FOUND in 29 steps: [["same twice",1],["trains more than needed",2]]
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 3.2 s, anew 0 s, 28 s of CPU
