@@ -1,0 +1,48 @@
+0 2026-12-27T19:26:30 machine 0
+oldb s55 | STAGES 9.4 s first 852.20 | 28.7 s better 852.80 | 49.9 s better 852.17 | 85.8 s better 859.58 | 101.1 s better 859.41 | 107.9 s done 859.38
+oldb s55 | FIND two in one slot | g4 kko | all 90 hop 0 | step 257 of 757 at 160.02 h, takes 3.481 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":313315.063,"level":61}
+oldb s55 | FIND two in one slot | g4 kko | all 90 hop 0 | step 266 of 757 at 165.89 h, takes 72.867 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87}
+oldb s55 | FIND bank over full | g4 kko | all 90 hop 0 | step 278 of 757 at 244.69 h, takes 8.139 h | 85 of 84
+oldb s55 | FIND bank over full | g4 kko | all 90 hop 0 | step 367 of 757 at 307.43 h, takes 0.049 h | 106 of 105
+oldb s55 | FIND bank over full | g4 kko | all 90 hop 0 | step 383 of 757 at 341.05 h, takes 0.764 h | 106 of 105
+oldb s55 | FIND bank over full | g4 kko | all 90 hop 0 | step 384 of 757 at 341.81 h, takes 0.063 h | 106 of 105
+oldb s55 | FIND same twice | g4 kko | all 90 hop 0 | step 69 of 757 at 38.49 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+oldb s55 | FIND same twice | g4 kko | all 90 hop 0 | step 241 of 757 at 148.01 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+oldb s55 | FIND same twice | g4 kko | all 90 hop 0 | step 281 of 757 at 252.83 h, takes 0.808 h | differs in : Herblore_Potion until {"t":"mastery","action":"Herblore_Potion","skill":"Herblore","xp":5346332.001,"level":90} (48.5 min), then Herblore_Potion until {"t":"item","item":"Herblore_Potion_IV","qty":80} (2.6 min)
+oldb s55 | FIND same twice | g4 kko | all 90 hop 0 | step 350 of 757 at 293.62 h, takes 0.549 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (33.0 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+oldb s55 | FIND collects too much | g4 kko | all 90 hop 0 | step 227 of 757 at 130.71 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+oldb s55 | FIND collects too much | g4 kko | all 90 hop 0 | step 357 of 757 at 304.03 h, takes 0.003 h | Adamantite_Bar 61186, left over 23492, 246 min
+oldb s55 | FIND collects too much | g4 kko | all 90 hop 0 | step 631 of 757 at 653.06 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1866, 47 min
+oldb s55 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 282 of 757 at 253.64 h, takes 0.044 h | Herblore_Potion_IV: 16 sold at step 256, 2.6 min to collect 80
+oldb s55 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 477 of 757 at 453.18 h, takes 0.227 h | Adamantite_Bar: 7 sold at step 418, 13.6 min to collect 921
+oldb s55 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 508 of 757 at 490.87 h, takes 0.374 h | Mithril_Bar: 10 sold at step 418, 22.4 min to collect 2474
+oldb s55 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 538 of 757 at 515.96 h, takes 0.138 h | Runite_Bar: 2 sold at step 418, 8.3 min to collect 799
+oldb s55 | g4 kko | all 90 | first slots 48>51>11>45>64>85>121 9.4 s 852.2 h, 6 plans, 859.4 h 757 steps (of the first 20: 0 under a minute, 1 twice) | 109 s
+oldb s55 | FOUND in 757 steps: [["two in one slot",2],["bank over full",8],["same twice",15],["collects too much",3],["sold, then collected",5]]
+oldb s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 9.4 s, anew 0 s, 110 s of CPU
+oldb s58 | STAGES 17.7 s first 1453.20 | 53.1 s better 1449.83 | 67.3 s better 1450.04 | 110.8 s done 1449.75
+oldb s58 | FIND two in one slot | g5 new | all 99 hop 0 | step 304 of 853 at 211.92 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+oldb s58 | FIND bank over full | g5 new | all 99 hop 0 | step 307 of 853 at 224.48 h, takes 4.937 h | 84 of 83
+oldb s58 | FIND bank over full | g5 new | all 99 hop 0 | step 740 of 853 at 1137.37 h, takes 6.666 h | 155 of 154
+oldb s58 | FIND two in one slot | g5 new | all 99 hop 0 | step 824 of 853 at 1389.73 h, takes 0.829 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldb s58 | FIND two in one slot | g5 new | all 99 hop 0 | step 824 of 853 at 1389.73 h, takes 0.829 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldb s58 | FIND two in one slot | g5 new | all 99 hop 0 | step 824 of 853 at 1389.73 h, takes 0.829 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldb s58 | FIND same twice | g5 new | all 99 hop 0 | step 73 of 853 at 35.08 h, takes 0.022 h | differs in stock: Bronze_Throwing_Knife until {"t":"item","item":"Bronze_Throwing_Knife","qty":162} (1.3 min), then Bronze_Throwing_Knife until {"t":"item","item":"Bronze_Throwing_Knife","qty":931} (6.0 min)
+oldb s58 | FIND same twice | g5 new | all 99 hop 0 | step 92 of 853 at 47.64 h, takes 0.719 h | differs in stock: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (43.1 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":529} (0.1 min)
+oldb s58 | FIND same twice | g5 new | all 99 hop 0 | step 209 of 853 at 126.62 h, takes 1.417 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (85.0 min), then Raw_Whale until {"t":"time"} (59.9 min)
+oldb s58 | FIND same twice | g5 new | all 99 hop 0 | step 242 of 853 at 155.88 h, takes 6.434 h | differs in gear: Arachi until {"t":"item","item":"Stardust","qty":773} (386.0 min), then Arachi until {"t":"mastery","action":"Arachi","skill":"Astrology","xp":1986068,"level":80} (35.9 min)
+oldb s58 | FIND tiny step | g5 new | all 99 hop 0 | step 18 of 853 at 16.56 h, takes 0.004 h | Ko until {"t":"gp","qty":101} 14.6 s, n 4.9
+oldb s58 | FIND tiny step | g5 new | all 99 hop 0 | step 187 of 853 at 74.27 h, takes 0.002 h | Raw_Fanfish until {"t":"gp","qty":286} 7.2 s, n 1.6
+oldb s58 | FIND tiny step | g5 new | all 99 hop 0 | step 219 of 853 at 146.53 h, takes 0.004 h | Steel_Platebody until {"t":"xp","skill":"Smithing","xp":55649.001,"level":44} 13.9 s, n 7.0
+oldb s58 | FIND tiny step | g5 new | all 99 hop 0 | step 571 of 853 at 827.91 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+oldb s58 | FIND collects too much | g5 new | all 99 hop 0 | step 305 of 853 at 221.09 h, takes 0.91 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+oldb s58 | FIND collects too much | g5 new | all 99 hop 0 | step 626 of 853 at 895.37 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+oldb s58 | FIND collects too much | g5 new | all 99 hop 0 | step 627 of 853 at 895.43 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+oldb s58 | FIND earns too much | g5 new | all 99 hop 0 | step 853 of 853 at 1443.27 h, takes 6.476 h | steps for GP 5754 min bring 33235560, 84734176 left at the end
+oldb s58 | FIND sold, then collected | g5 new | all 99 hop 0 | step 160 of 853 at 58.93 h, takes 0.202 h | Stardust: 4 sold at step 97, 12.1 min to collect 122
+oldb s58 | FIND sold, then collected | g5 new | all 99 hop 0 | step 178 of 853 at 63.52 h, takes 7.778 h | Golden_Stardust: 31 sold at step 42, 466.7 min to collect 400
+oldb s58 | FIND sold, then collected | g5 new | all 99 hop 0 | step 308 of 853 at 229.42 h, takes 1.102 h | Raw_Magic_Fish: 3 sold at step 288, 66.1 min to collect 1758
+oldb s58 | FIND sold, then collected | g5 new | all 99 hop 0 | step 351 of 853 at 366.43 h, takes 0.061 h | Iron_Arrows: 31 sold at step 186, 3.6 min to collect 2000
+oldb s58 | g5 new | all 99 | first slots 0>23>34>49>63>93>134 17.7 s 1453.2 h, 4 plans, 1449.8 h 853 steps (of the first 20: 2 under a minute, 1 twice) | 112 s
+oldb s58 | FOUND in 853 steps: [["two in one slot",6],["bank over full",2],["same twice",24],["tiny step",4],["collects too much",3],["earns too much",1],["sold, then collected",18]]
+oldb s58 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 17.7 s, anew 0 s, 114 s of CPU
