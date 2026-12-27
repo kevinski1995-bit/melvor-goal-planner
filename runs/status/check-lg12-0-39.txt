@@ -1,0 +1,33 @@
+0 2026-12-27T18:42:57 machine 3
+news s21 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>22 1.8 s 47.7 h, 5 plans, 39.7 h 56 steps (of the first 20: 1 under a minute, 7 twice) | 41 s
+news s21 | FOUND in 56 steps: []
+news s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 7, slowest first plan 1.8 s, anew 0 s, 43 s of CPU
+newp s21 | FIND earns too much | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 32 of 32 at 36.02 h, takes 21.143 h | steps for GP 492 min bring 976189, 14132511 left at the end
+newp s21 | FIND trains more than needed | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 30 of 32 at 31.53 h, takes 4.491 h | Thieving to 81, needed 50, 991 min in all
+newp s21 | FIND hours for one piece | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed hop 0 | step 5 of 32 at 8.2 h, takes 5.799 h | Golbin_Mask 5.8 of 57.2 h by GOLBIN_CHIEF
+newp s21 | g3 stC52 | 40 Magic_Tree_Seed + 40 Barrentoe_Seed | first slots 68>70 8.9 s 75.3 h, 5 plans, 57.2 h 32 steps (of the first 20: 0 under a minute, 5 twice) | 42 s
+newp s21 | FOUND in 32 steps: [["earns too much",1],["trains more than needed",1],["hours for one piece",1]]
+newp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 8.9 s, anew 0 s, 43 s of CPU
+newt s21 | FIND two in one slot | g8 new | all 99 hop 0 | step 304 of 846 at 210.7 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+newt s21 | FIND two in one slot | g8 new | all 99 hop 0 | step 818 of 846 at 1391.09 h, takes 0.829 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s21 | FIND two in one slot | g8 new | all 99 hop 0 | step 818 of 846 at 1391.09 h, takes 0.829 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s21 | FIND two in one slot | g8 new | all 99 hop 0 | step 818 of 846 at 1391.09 h, takes 0.829 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+newt s21 | FIND same twice | g8 new | all 99 hop 0 | step 210 of 846 at 126.2 h, takes 1.421 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (85.2 min), then Raw_Whale until {"t":"time"} (59.9 min)
+newt s21 | FIND same twice | g8 new | all 99 hop 0 | step 243 of 846 at 155.31 h, takes 6.434 h | differs in gear: Arachi until {"t":"item","item":"Stardust","qty":773} (386.0 min), then Arachi until {"t":"mastery","action":"Arachi","skill":"Astrology","xp":1986068,"level":80} (1.8 min)
+newt s21 | FIND same twice | g8 new | all 99 hop 0 | step 260 of 846 at 172.92 h, takes 0.176 h | differs in gear: Iridan until {"t":"time"} (10.5 min), then Iridan until {"t":"mastery","action":"Iridan","skill":"Astrology","xp":37224.001,"level":40} (6.5 min)
+newt s21 | FIND same twice | g8 new | all 99 hop 0 | step 280 of 846 at 186.6 h, takes 1.166 h | differs in food,meal: dungeon:Frozen_Cove:Slash until {"t":"xp","skill":"Strength","xp":340043.852,"level":62} (70.0 min), then dungeon:Frozen_Cove:Slash until {"t":"item","item":"Frozen_Chest","qty":11} (3.0 min)
+newt s21 | FIND tiny step | g8 new | all 99 hop 0 | step 17 of 846 at 16.04 h, takes 0.004 h | Ko until {"t":"gp","qty":101} 14.6 s, n 4.9
+newt s21 | FIND tiny step | g8 new | all 99 hop 0 | step 64 of 846 at 34.35 h, takes 0.001 h | Bronze_Gloves until {"t":"xp","skill":"Smithing","xp":1154,"level":10} 4.3 s, n 2.2
+newt s21 | FIND tiny step | g8 new | all 99 hop 0 | step 190 of 846 at 73.75 h, takes 0.002 h | Raw_Fanfish until {"t":"gp","qty":286} 7.2 s, n 1.6
+newt s21 | FIND tiny step | g8 new | all 99 hop 0 | step 220 of 846 at 145.96 h, takes 0.004 h | Steel_Platebody until {"t":"xp","skill":"Smithing","xp":55649.001,"level":44} 14.3 s, n 7.2
+newt s21 | FIND collects too much | g8 new | all 99 hop 0 | step 305 of 846 at 219.87 h, takes 0.91 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+newt s21 | FIND collects too much | g8 new | all 99 hop 0 | step 622 of 846 at 895.26 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+newt s21 | FIND collects too much | g8 new | all 99 hop 0 | step 623 of 846 at 895.32 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+newt s21 | FIND earns too much | g8 new | all 99 hop 0 | step 846 of 846 at 1444.36 h, takes 6.494 h | steps for GP 5795 min bring 37898243, 84733920 left at the end
+newt s21 | FIND sold, then collected | g8 new | all 99 hop 0 | step 163 of 846 at 58 h, takes 0.743 h | Stardust: 3 sold at step 97, 44.6 min to collect 122
+newt s21 | FIND sold, then collected | g8 new | all 99 hop 0 | step 181 of 846 at 63.16 h, takes 7.783 h | Golden_Stardust: 31 sold at step 41, 467.0 min to collect 400
+newt s21 | FIND sold, then collected | g8 new | all 99 hop 0 | step 308 of 846 at 228.21 h, takes 1.096 h | Raw_Magic_Fish: 1272 sold at step 194, 65.8 min to collect 1758
+newt s21 | FIND sold, then collected | g8 new | all 99 hop 0 | step 351 of 846 at 365.01 h, takes 0.061 h | Iron_Arrows: 31 sold at step 189, 3.6 min to collect 2000
+newt s21 | g8 new | all 99 | first slots 0>23>35>48>62>92>135 17.9 s 1452.6 h, 2 plans, 1450.9 h 846 steps (of the first 20: 1 under a minute, 2 twice) | 39 s
+newt s21 | FOUND in 846 steps: [["two in one slot",6],["same twice",17],["tiny step",5],["collects too much",3],["earns too much",1],["sold, then collected",17]]
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 17.9 s, anew 0 s, 40 s of CPU

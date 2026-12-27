@@ -1,0 +1,26 @@
+0 2026-12-27T18:43:03 machine 3
+newb s42 | FIND bank over full | g3 kko | all 70 hop 0 | step 381 of 406 at 209.46 h, takes 5.58 h | 83 of 82
+newb s42 | FIND same twice | g3 kko | all 70 hop 0 | step 267 of 406 at 127.84 h, takes 0.428 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s42 | FIND same twice | g3 kko | all 70 hop 0 | step 277 of 406 at 128.96 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s42 | FIND same twice | g3 kko | all 70 hop 0 | step 282 of 406 at 130.64 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+newb s42 | FIND same twice | g3 kko | all 70 hop 0 | step 285 of 406 at 132.84 h, takes 0.488 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (29.3 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (34.4 min)
+newb s42 | FIND tiny step | g3 kko | all 70 hop 0 | step 68 of 406 at 26.8 h, takes 0.001 h | Chicken until {"t":"xp","skill":"Cooking","xp":3115,"level":17} 2.4 s, n 1.0
+newb s42 | FIND collects too much | g3 kko | all 70 hop 0 | step 277 of 406 at 128.96 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s42 | FIND earns too much | g3 kko | all 70 hop 0 | step 406 of 406 at 239.45 h, takes 0.006 h | steps for GP 2056 min bring 6684864, 2790477 left at the end
+newb s42 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 228 of 406 at 105.29 h, takes 0.258 h | Ruby: 1 sold at step 190, 15.5 min to collect 71
+newb s42 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 322 of 406 at 163.67 h, takes 0.393 h | Coal_Ore: 1 sold at step 177, 23.6 min to collect 12856
+newb s42 | g3 kko | all 70 | first slots 48>62 6.2 s 239.4 h, 9 plans, 239.5 h 406 steps (of the first 20: 0 under a minute, 1 twice) | 106 s
+newb s42 | FOUND in 406 steps: [["bank over full",1],["same twice",5],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",2]]
+newb s42 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6.2 s, anew 0 s, 108 s of CPU
+newt s21 | FIND same twice | g3 kko | all 50 hop 0 | step 57 of 259 at 10.24 h, takes 0.158 h | differs in stock: Herring until {"t":"item","item":"Herring","qty":144} (9.5 min), then Herring until {"t":"item","item":"Herring","qty":960} (42.8 min)
+newt s21 | FIND same twice | g3 kko | all 50 hop 0 | step 96 of 259 at 19.12 h, takes 0.109 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Bronze_Bar","qty":403} (6.5 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":466} (7.8 min)
+newt s21 | FIND same twice | g3 kko | all 50 hop 0 | step 205 of 259 at 42.55 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37509.007811737494,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37803.1960035453,"level":40} (3.4 min)
+newt s21 | FIND tiny step | g3 kko | all 50 hop 0 | step 3 of 259 at 0 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1001} 6.1 s, n 1.0
+newt s21 | FIND tiny step | g3 kko | all 50 hop 0 | step 118 of 259 at 22.13 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+newt s21 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 105 of 259 at 19.46 h, takes 0.356 h | Potatoes: 7 sold at step 76, 21.4 min to collect 428
+newt s21 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 243 of 259 at 59.69 h, takes 0.045 h | Potatoes: 3 sold at step 216, 2.7 min to collect 459
+newt s21 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 254 of 259 at 61.4 h, takes 0.159 h | Raw_Shark: 9 sold at step 60, 9.6 min to collect 81
+newt s21 | g3 kko | all 50 | first slots 48>49 4.9 s 63.9 h, 4 plans, 63.0 h 259 steps (of the first 20: 3 under a minute, 3 twice) | 32 s
+newt s21 | FOUND in 259 steps: [["same twice",3],["tiny step",2],["sold, then collected",3]]
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 3, slowest first plan 4.9 s, anew 0 s, 34 s of CPU
+
