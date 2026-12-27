@@ -1,0 +1,17 @@
+0 2026-12-27T19:29:16 machine 2
+oldl s55 | STAGES 6.7 s first 453.73 | 10.8 s better 444.66 | 19 s better 444.59 | 32.6 s better 444.66 | 44.6 s better 444.37 | 106.1 s better 443.53 | 128.4 s better 443.17 | 162.6 s better 440.85 | 173.9 s better 440.91 | 247.4 s done 440.83
+oldl s55 | FIND same twice | g1 kko | all 80 hop 0 | step 366 of 595 at 212.75 h, takes 4.042 h | differs in gear: Fanfish until {"t":"time"} (242.5 min), then Fanfish until {"t":"xp","skill":"Cooking","xp":737627.001,"level":70} (35.1 min)
+oldl s55 | FIND same twice | g1 kko | all 80 hop 0 | step 384 of 595 at 227.88 h, takes 2.245 h | differs in easy,prayers,tabs,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (134.7 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (17.9 min)
+oldl s55 | FIND same twice | g1 kko | all 80 hop 0 | step 405 of 595 at 251 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":302} (9.4 min)
+oldl s55 | FIND same twice | g1 kko | all 80 hop 0 | step 515 of 595 at 362.79 h, takes 1.679 h | differs in pot,cons,ch,leave: combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":237776.629,"level":58} (100.7 min), then combat:RagingHornedElite:Block until {"t":"xp","skill":"Defence","xp":1258731.18,"level":75} (587.9 min)
+oldl s55 | FIND tiny step | g1 kko | all 80 hop 0 | step 500 of 595 at 333.16 h, takes 0.003 h | combat:FrozenArcher:Stab until {"t":"xp","skill":"Attack","xp":62850.4838,"level":45} 10.9 s, n 1.1
+oldl s55 | FIND tiny step | g1 kko | all 80 hop 0 | step 577 of 595 at 427.09 h, takes 0.002 h | Cave_Fish until {"t":"xp","skill":"Cooking","xp":1986068,"level":80} 5.8 s, n 1.0
+oldl s55 | FIND tiny step | g1 kko | all 80 hop 0 | step 592 of 595 at 440.77 h, takes 0 h | Adamantite_Ore&Mithril_Ore until {"t":"xp","skill":"Mining","xp":1986068,"level":80} 0.6 s, n 1.0
+oldl s55 | FIND collects too much | g1 kko | all 80 hop 0 | step 73 of 595 at 33.97 h, takes 6.673 h | Message_In_A_Bottle 1, left over 1, 400 min
+oldl s55 | FIND collects too much | g1 kko | all 80 hop 0 | step 265 of 595 at 123.9 h, takes 0.158 h | Burnt_Cave_Fish 0, left over 1, 9 min
+oldl s55 | FIND collects too much | g1 kko | all 80 hop 0 | step 376 of 595 at 223.07 h, takes 0.72 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldl s55 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 571 of 595 at 421.05 h, takes 0.235 h | Raw_Shark: 87 sold at step 86, 14.1 min to collect 2178
+oldl s55 | g1 kko | all 80 | first slots 48>49>82 6.7 s 453.7 h, 10 plans, 440.8 h 595 steps (of the first 20: 5 under a minute, 3 twice) | 248 s
+oldl s55 | FOUND in 595 steps: [["same twice",6],["tiny step",3],["collects too much",3],["sold, then collected",1]]
+oldl s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 3, slowest first plan 6.7 s, anew 0 s, 249 s of CPU
+

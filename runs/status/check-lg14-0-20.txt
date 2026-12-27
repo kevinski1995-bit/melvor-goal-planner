@@ -1,0 +1,14 @@
+0 2026-12-27T19:29:13 machine 2
+oldl s56 | STAGES 5.4 s first 239.37 | 9.8 s better 239.13 | 18.5 s better 239.04 | 50.7 s better 240.24 | 60.6 s better 239.77 | 120.4 s better 238.64 | 141 s better 237.70 | 161.6 s better 237.54 | 183.7 s better 237.38 | 243.2 s better 237.01 | 246.9 s done 237.01
+oldl s56 | FIND same twice | g3 kko | all 70 hop 0 | step 153 of 415 at 49.54 h, takes 1.14 h | differs in gear,food: MARAUDER until {"t":"time"} (68.4 min), then MARAUDER until {"t":"item","item":"Chapeau_Noir","qty":1} (105.5 min)
+oldl s56 | FIND same twice | g3 kko | all 70 hop 0 | step 219 of 415 at 80.62 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+oldl s56 | FIND same twice | g3 kko | all 70 hop 0 | step 290 of 415 at 127.28 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+oldl s56 | FIND same twice | g3 kko | all 70 hop 0 | step 293 of 415 at 129.48 h, takes 0.482 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (28.9 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (34.8 min)
+oldl s56 | FIND tiny step | g3 kko | all 70 hop 0 | step 72 of 415 at 24.65 h, takes 0.001 h | MAN until {"t":"xp","skill":"Thieving","xp":5018.001,"level":21} 2.7 s, n 1.0
+oldl s56 | FIND collects too much | g3 kko | all 70 hop 0 | step 285 of 415 at 125.12 h, takes 0.712 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldl s56 | FIND earns too much | g3 kko | all 70 hop 0 | step 415 of 415 at 236.24 h, takes 0.77 h | steps for GP 1947 min bring 6376896, 2815439 left at the end
+oldl s56 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 371 of 415 at 204.02 h, takes 0.035 h | Willow_Logs: 193 sold at step 27, 2.1 min to collect 233
+oldl s56 | g3 kko | all 70 | first slots 48>60 5.4 s 239.4 h, 11 plans, 237.0 h 415 steps (of the first 20: 0 under a minute, 2 twice) | 247 s
+oldl s56 | FOUND in 415 steps: [["same twice",5],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",1]]
+oldl s56 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.4 s, anew 0 s, 248 s of CPU
+
