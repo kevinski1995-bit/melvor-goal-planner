@@ -1,0 +1,9 @@
+0 2026-12-27T11:01:36 machine 12
+newsum8 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 35 of 81 at 3.17 h, takes 1.895 h | 90.1 of 88
+newsum8 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 36 of 81 at 5.07 h, takes 4.873 h | 94.1 of 88
+newsum8 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 37 of 81 at 9.94 h, takes 0 h | 95.4 of 88
+newsum8 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 38 of 81 at 9.94 h, takes 1.547 h | 96.4 of 88
+newsum8 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 50 of 81 at 20.2 h, takes 0.012 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":216} (0.7 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":310} (0.3 min)
+newsum8 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 3.5 s 98.9 h, 6 plans, 74.5 h 81 steps (of the first 20: 3 under a minute, 0 twice) | 49 s
+newsum8 | FOUND in 81 steps: [["bank over full",47],["same twice",1]]
+newsum8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 0 s, 51 s of CPU
