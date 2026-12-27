@@ -1,0 +1,6 @@
+0 2026-12-27T10:59:01 machine 4
+newtyp | FIND same twice | g12 kko | Runecrafting 70 hop 0 | step 13 of 21 at 7.56 h, takes 0.175 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":1156} (10.5 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":19917} (120.5 min)
+newtyp | FIND trains more than needed | g12 kko | Runecrafting 70 hop 0 | step 6 of 21 at 0.51 h, takes 2.555 h | Mining to 44, needed 35, 184 min in all
+newtyp | g12 kko | Runecrafting 70 | first slots 48>51 1.9 s 22.7 h, 4 plans, 22.7 h 21 steps (of the first 20: 0 under a minute, 3 twice) | 25 s
+newtyp | FOUND in 21 steps: [["same twice",1],["trains more than needed",1]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 1.9 s, anew 0 s, 26 s of CPU
