@@ -1,0 +1,6 @@
+0 2026-12-27T14:32:14 machine 28
+roam11 | g0 kko | 1x Spider_Forest | first 3.9 s 1.6 h, 6 plans, 1.2 h 13 steps (of the first 20: 4 under a minute, 0 twice) | 1*: 1.2 -> 1.2 (0.3 s) | 1: 1.1 -> 1.1 (0.4 s) | 81 s
+roam11 | g1 kko pools | Attack 60 | first 3 s 14.0 h, 8 plans, 13.3 h 37 steps (of the first 20: 4 under a minute, 0 twice) | 3*: 13.1 -> 13.1 (0.9 s) | 2*: 12.8 -> 12.8 (0.9 s) | 82 s
+roam11 | BAD crash g1 kko pools | Attack 60 | TypeError: x.map is not a function
+roam11 |     at between (/tmp/m17/roam_h.js:56:324)
+roam11 |     at main (/tmp/m17/roam_h.js:79:165)
