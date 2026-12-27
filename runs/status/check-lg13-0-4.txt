@@ -1,0 +1,20 @@
+0 2026-12-27T19:05:37 machine 4
+oldb s51 | FIND same twice | g2 kko | all 60 hop 0 | step 109 of 301 at 35.01 h, takes 0.893 h | differs in stock,tabs: Raw_Salmon until {"t":"item","item":"Barbarian_Gloves","qty":1} (53.6 min), then Raw_Salmon until {"t":"item","item":"Barbarian_Gloves","qty":1} (55.1 min)
+oldb s51 | FIND same twice | g2 kko | all 60 hop 0 | step 153 of 301 at 54.18 h, takes 0.403 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":304} (24.2 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1363} (95.1 min)
+oldb s51 | FIND same twice | g2 kko | all 60 hop 0 | step 155 of 301 at 56.17 h, takes 0.035 h | differs in stock sells Bobbys_Pocket 36: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":638} (2.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":4015} (11.3 min)
+oldb s51 | FIND same twice | g2 kko | all 60 hop 0 | step 179 of 301 at 63.77 h, takes 0.536 h | differs in gear: SuperheatII until {"t":"item","item":"Steel_Bar","qty":2179} (32.1 min), then SuperheatII until {"t":"item","item":"Steel_Bar","qty":2179} (0.0 min)
+oldb s51 | FIND tiny step | g2 kko | all 60 hop 0 | step 277 of 301 at 112.81 h, takes 0 h | Willow_Longbow_U until {"t":"time"} 1.8 s, n 1.0
+oldb s51 | FIND tiny step | g2 kko | all 60 hop 0 | step 289 of 301 at 115.86 h, takes 0.003 h | Mithril_Ore&Gold_Ore until {"t":"xp","skill":"Mining","xp":273742,"level":60} 11.1 s, n 5.3
+oldb s51 | FIND collects too much | g2 kko | all 60 hop 0 | step 110 of 301 at 35.9 h, takes 0.918 h | Barbarian_Gloves 1, left over 1, 55 min
+oldb s51 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 179 of 301 at 63.77 h, takes 0.536 h | Steel_Bar: 37 sold at step 161, 32.1 min to collect 2179
+oldb s51 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 184 of 301 at 65 h, takes 0.926 h | Willow_Logs: 28 sold at step 161, 55.6 min to collect 5225
+oldb s51 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 238 of 301 at 91.12 h, takes 0.271 h | Iron_Bar: 10 sold at step 197, 16.3 min to collect 2037
+oldb s51 | FIND made for nobody | g2 kko | all 60 hop 0 | step 110 of 301 at 35.9 h, takes 0.918 h | Barbarian_Gloves 1.00, 55.1 min
+oldb s51 | FIND made for nobody | g2 kko | all 60 hop 0 | step 109 of 301 at 35.01 h, takes 0.893 h | Barbarian_Gloves 0.66, 53.6 min
+oldb s51 | g2 kko | all 60 | first slots 48>58 3.6 s 127.9 h, 9 plans, 124.5 h 301 steps (of the first 20: 1 under a minute, 4 twice) | 106 s
+oldb s51 | FOUND in 301 steps: [["same twice",6],["tiny step",2],["collects too much",1],["sold, then collected",3],["made for nobody",2]]
+oldb s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 3.6 s, anew 0 s, 107 s of CPU
+oldm s51 | FIND earns too much | g0 m_early-all40 | all 40 hop 0 | step 173 of 173 at 37.98 h, takes 0.184 h | steps for GP 60 min bring 22316, 43072 left at the end
+oldm s51 | g0 m_early-all40 | all 40 | first slots 2>18>24 6.2 s 38.3 h, 4 plans, 38.2 h 173 steps (of the first 20: 0 under a minute, 1 twice) | 45 s
+oldm s51 | FOUND in 173 steps: [["earns too much",1]]
+oldm s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6.2 s, anew 0 s, 46 s of CPU

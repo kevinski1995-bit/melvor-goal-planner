@@ -1,0 +1,17 @@
+0 2026-12-27T19:04:21 machine 4
+oldt s52 | FIND same twice | g3 kko | all 50 hop 0 | step 52 of 248 at 9.91 h, takes 0.158 h | differs in stock: Herring until {"t":"item","item":"Herring","qty":144} (9.5 min), then Herring until {"t":"item","item":"Herring","qty":817} (35.6 min)
+oldt s52 | FIND same twice | g3 kko | all 50 hop 0 | step 85 of 248 at 18.73 h, takes 0.109 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Bronze_Bar","qty":403} (6.5 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":466} (7.8 min)
+oldt s52 | FIND same twice | g3 kko | all 50 hop 0 | step 198 of 248 at 41.37 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37509.007811737494,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37803.1960035453,"level":40} (3.4 min)
+oldt s52 | FIND tiny step | g3 kko | all 50 hop 0 | step 111 of 248 at 22.14 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+oldt s52 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 93 of 248 at 19.07 h, takes 0.356 h | Potatoes: 2 sold at step 69, 21.4 min to collect 428
+oldt s52 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 98 of 248 at 20.12 h, takes 0.481 h | Potatoes: 3 sold at step 97, 28.9 min to collect 577
+oldt s52 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 195 of 248 at 40.63 h, takes 0.365 h | Raw_Shark: 10 sold at step 66, 21.9 min to collect 190
+oldt s52 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 237 of 248 at 58.98 h, takes 0.032 h | Potatoes: 4 sold at step 209, 1.9 min to collect 459
+oldt s52 | g3 kko | all 50 | first 4.1 s 63.8 h, 5 plans, 62.6 h 248 steps (of the first 20: 2 under a minute, 2 twice) | 48 s
+oldt s52 | FOUND in 248 steps: [["same twice",3],["tiny step",1],["sold, then collected",4]]
+oldt s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 4.1 s, anew 0 s, 49 s of CPU
+oldt s52 | FIND same twice | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 46 of 49 at 16.26 h, takes 4.19 h | differs in food,ch,meal: combat:Bandit:Stab until {"t":"xp","skill":"Attack","xp":253163.19415195903,"level":59} (251.4 min), then combat:Bandit:Stab until {"t":"xp","skill":"Attack","xp":273742.0000090967,"level":60} (31.1 min)
+oldt s52 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 9 of 49 at 0.27 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 3.0 s, n 1.5
+oldt s52 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>51 2.2 s 29.1 h, 6 plans, 24.1 h 49 steps (of the first 20: 2 under a minute, 0 twice) | 41 s
+oldt s52 | FOUND in 49 steps: [["same twice",1],["tiny step",1]]
+oldt s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 42 s of CPU

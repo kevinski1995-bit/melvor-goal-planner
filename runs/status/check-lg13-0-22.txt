@@ -1,0 +1,23 @@
+0 2026-12-27T19:05:29 machine 4
+oldb s52 | FIND two in one slot | g4 kko | all 90 hop 0 | step 272 of 768 at 170.24 h, takes 0.898 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":313315.063,"level":61}
+oldb s52 | FIND bank over full | g4 kko | all 90 hop 0 | step 605 of 768 at 576.47 h, takes 1.699 h | 142 of 141
+oldb s52 | FIND bank over full | g4 kko | all 90 hop 0 | step 612 of 768 at 593.8 h, takes 0.865 h | 142 of 141
+oldb s52 | FIND same twice | g4 kko | all 90 hop 0 | step 76 of 768 at 40.92 h, takes 0.065 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132477.097126983,"level":52} (3.9 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.4 min)
+oldb s52 | FIND same twice | g4 kko | all 90 hop 0 | step 109 of 768 at 47.34 h, takes 0.016 h | differs in inp,each: Arrow_Shafts until {"t":"xp","skill":"Fletching","xp":235.442757,"level":3} (0.9 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7066} (3.2 min)
+oldb s52 | FIND same twice | g4 kko | all 90 hop 0 | step 189 of 768 at 90.31 h, takes 0.089 h | differs in  sells Hard_Leather_Cowl 163,Hard_Leather_Chaps 3098,Green_Dhide_Chaps 669,Bobbys_Pocket 28,Herblore_Potion_II 28,Herblore_Potion_III 531: Crafting_Potion until {"t":"mastery","action":"Crafting_Potion","skill":"Herblore","xp":4470.001,"level":20} (5.4 min), then
+oldb s52 | FIND same twice | g4 kko | all 90 hop 0 | step 256 of 768 at 157.65 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":42} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+oldb s52 | FIND tiny step | g4 kko | all 90 hop 0 | step 229 of 768 at 114.61 h, takes 0.003 h | Herblore_Potion until {"t":"gp","qty":30002} 10.9 s, n 5.5
+oldb s52 | FIND collects too much | g4 kko | all 90 hop 0 | step 241 of 768 at 140.36 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+oldb s52 | FIND collects too much | g4 kko | all 90 hop 0 | step 370 of 768 at 313.42 h, takes 0.002 h | Adamantite_Bar 61205, left over 23370, 244 min
+oldb s52 | FIND collects too much | g4 kko | all 90 hop 0 | step 645 of 768 at 651.88 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1866, 47 min
+oldb s52 | FIND earns too much | g4 kko | all 90 hop 0 | step 768 of 768 at 856.35 h, takes 0.057 h | steps for GP 3616 min bring 18421406, 5724760 left at the end
+oldb s52 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 167 of 768 at 75.29 h, takes 2.5 h | Stardust: 3 sold at step 117, 150.0 min to collect 150
+oldb s52 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 182 of 768 at 81.52 h, takes 4.217 h | Basic_Bag: 63 sold at step 179, 253.0 min to collect 65
+oldb s52 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 197 of 768 at 96.81 h, takes 4.549 h | Golden_Stardust: 7 sold at step 92, 273.0 min to collect 350
+oldb s52 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 297 of 768 at 260.54 h, takes 0.044 h | Herblore_Potion_IV: 307 sold at step 280, 2.6 min to collect 80
+oldb s52 | g4 kko | all 90 | first slots 48>51>11>45>63>74>88>121 8.9 s 853.1 h, 6 plans, 856.4 h 768 steps (of the first 20: 0 under a minute, 4 twice) | 112 s
+oldb s52 | FOUND in 768 steps: [["two in one slot",1],["bank over full",2],["same twice",14],["tiny step",1],["collects too much",3],["earns too much",1],["sold, then collected",11]]
+oldb s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 8.9 s, anew 0 s, 113 s of CPU
+olds s52 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first 2.1 s 61.5 h, 7 plans, 49.3 h 53 steps (of the first 20: 6 under a minute, 0 twice) | 41 s
+olds s52 | FOUND in 53 steps: []
+olds s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 2.1 s, anew 0 s, 43 s of CPU
