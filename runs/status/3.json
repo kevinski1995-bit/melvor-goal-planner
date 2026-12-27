@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T10:58",
- "stage": "check",
+ "time": "2026-12-27T11:03",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.2,
- "free": 9.1,
+ "jobs": 1,
+ "load": 6.9,
+ "free": 10,
  "plans": [
-  "12:13:44 def40      4.587 -> 4.587 h 28 blocks 161",
-  "12:14:33 def50      8.984 -> 8.983 h 29 blocks 260  9.0",
-  "12:17:13 item_Famished_Potion_II 58.422 -> 33.372 h 180 blocks 141 | omit 22.85/16 looks 1.60/12 forgo 0.20/11 stretch 0.13/52 unload 0.10/10 trim 0.10/7 hoist 0.06/11 coins 0.00/0 invest 0.00/15 guards 0.00/0 kitchen 0."
+  "11:01:46 round 0: 594 goals, 30 s each",
+  "11:02:20 def60      17.810 -> 17.810 h 61 blocks 94",
+  "11:02:38 def70      32.944 -> 32.944 h 99 blocks 284 near 38.5"
  ]
 }
