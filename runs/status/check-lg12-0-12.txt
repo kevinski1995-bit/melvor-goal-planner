@@ -1,0 +1,23 @@
+0 2026-12-27T18:43:14 machine 12
+oldb s41 | FIND bank over full | g6 new | all 70 hop 0 | step 300 of 407 at 155.21 h, takes 2.241 h | 74 of 73
+oldb s41 | FIND bank over full | g6 new | all 70 hop 0 | step 338 of 407 at 195.09 h, takes 2.462 h | 74 of 73
+oldb s41 | FIND same twice | g6 new | all 70 hop 0 | step 71 of 407 at 16.48 h, takes 0.251 h | differs in stock,ch: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":105} (15.0 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":146} (5.2 min)
+oldb s41 | FIND tiny step | g6 new | all 70 hop 0 | step 8 of 407 at 13.41 h, takes 0.004 h | Ko until {"t":"gp","qty":101} 14.6 s, n 4.9
+oldb s41 | FIND tiny step | g6 new | all 70 hop 0 | step 224 of 407 at 76.62 h, takes 0.001 h | Willow_Shortbow_U until {"t":"item","item":"Willow_Shortbow_U","qty":2} 3.2 s, n 1.6
+oldb s41 | FIND tiny step | g6 new | all 70 hop 0 | step 383 of 407 at 244.83 h, takes 0.001 h | Earth_Rune until {"t":"item","item":"Earth_Rune","qty":7} 2.2 s, n 1.1
+oldb s41 | FIND collects too much | g6 new | all 70 hop 0 | step 104 of 407 at 26.4 h, takes 1.469 h | Barbarian_Gloves 1, left over 1, 88 min
+oldb s41 | FIND earns too much | g6 new | all 70 hop 0 | step 407 of 407 at 264.87 h, takes 0.072 h | steps for GP 1989 min bring 7926169, 2855112 left at the end
+oldb s41 | FIND sold, then collected | g6 new | all 70 hop 0 | step 115 of 407 at 33.56 h, takes 0.033 h | Stardust: 1 sold at step 51, 2.0 min to collect 30
+oldb s41 | FIND sold, then collected | g6 new | all 70 hop 0 | step 230 of 407 at 78.08 h, takes 2.44 h | Iron_Ore: 2 sold at step 143, 146.4 min to collect 9169
+oldb s41 | FIND sold, then collected | g6 new | all 70 hop 0 | step 234 of 407 at 82.56 h, takes 6.234 h | Iron_Bar: 3 sold at step 143, 374.0 min to collect 13619
+oldb s41 | FIND sold, then collected | g6 new | all 70 hop 0 | step 261 of 407 at 125.16 h, takes 1.113 h | Willow_Logs: 2 sold at step 143, 66.8 min to collect 1267
+oldb s41 | FIND gloves in stock | g6 new | all 70 hop 0 | step 127 of 407 at 36.19 h, takes 0 h | 1000 charges of Thieving_Gloves after 64 min of MARAUDER for money, the next step uses 418
+oldb s41 | g6 new | all 70 | first slots 0>14>20>25>36>53 8.6 s 265.0 h, 2 plans, 264.9 h 407 steps (of the first 20: 1 under a minute, 1 twice) | 106 s
+oldb s41 | FOUND in 407 steps: [["bank over full",2],["same twice",1],["tiny step",3],["collects too much",1],["earns too much",1],["sold, then collected",6],["gloves in stock",1]]
+oldb s41 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 8.6 s, anew 0 s, 108 s of CPU
+oldm s21 | FIND same twice | g18 m_thief-thief70 | Thieving 70 hop 0 | step 10 of 45 at 2.02 h, takes 0.267 h | differs in gear,easy,food: ASSISTANT_COOK until {"t":"gp","qty":68448} (16.0 min), then ASSISTANT_COOK until {"t":"gp","qty":100018} (13.7 min)
+oldm s21 | FIND earns too much | g18 m_thief-thief70 | Thieving 70 hop 0 | step 45 of 45 at 19.76 h, takes 3.451 h | steps for GP 171 min bring 353023, 1424937 left at the end
+oldm s21 | g18 m_thief-thief70 | Thieving 70 | first slots 12>20 3.2 s 24.2 h, 4 plans, 23.2 h 45 steps (of the first 20: 0 under a minute, 14 twice) | 26 s
+oldm s21 | FOUND in 45 steps: [["same twice",1],["earns too much",1]]
+oldm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 14, slowest first plan 3.2 s, anew 0 s, 28 s of CPU
+

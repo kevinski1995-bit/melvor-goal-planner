@@ -1,0 +1,17 @@
+0 2026-12-27T18:43:19 machine 12
+olds s21 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 43 of 99 at 6.48 h, takes 0.981 h | differs in food,sets,ch,meal: tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":11930} (58.9 min), then tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":20000} (56.8 min)
+olds s21 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 83 of 99 at 55.74 h, takes 0.022 h | differs in stock sells Burnt_Cave_Fish 2,Steel_Sword 4,Steel_Scimitar 1,Steel_Helmet 3,Steel_Boots 7,Iron_Platebody 32,Leather_Gloves 2,Bird_Nest 1,Rune_2H_Sword 6,Bobbys_Pocket 4,Jeweled_Necklace 3,Amulet_of_Fishing 1,Tin_Ore 9,
+olds s21 | FIND made for nobody | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 92 of 99 at 59.82 h, takes 0.008 h | Raw_Beef 7.00, 0.5 min
+olds s21 | FIND tool later than it could be | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 57 of 99 at 27.79 h, takes 0 h | shop:Steel_Pickaxe, 66.6 min of work before it
+olds s21 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 3.8 s 99.1 h, 7 plans, 76.9 h 99 steps (of the first 20: 3 under a minute, 0 twice) | 51 s
+olds s21 | FOUND in 99 steps: [["same twice",2],["made for nobody",1],["tool later than it could be",1]]
+olds s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3.8 s, anew 0 s, 53 s of CPU
+oldp s21 | g8 stC46 | 20 Diamond + 50 Runite_Ore | first 4.5 s 15.5 h, 5 plans, 11.8 h 33 steps (of the first 20: 0 under a minute, 11 twice) | 42 s
+oldp s21 | FOUND in 33 steps: []
+oldp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 11, slowest first plan 4.5 s, anew 0 s, 43 s of CPU
+oldt s21 | FIND same twice | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 32 of 58 at 5.17 h, takes 0.159 h | differs in food,ch,meal: combat:Valkyrie:Stab until {"t":"item","item":"Rune_Battleaxe","qty":1} (9.6 min), then combat:Valkyrie:Stab until {"t":"item","item":"Rune_Battleaxe","qty":1} (54.0 min)
+oldt s21 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 8 of 58 at 0.37 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 5.0 s, n 2.5
+oldt s21 | FIND part of a piece | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 32 of 58 at 5.17 h, takes 0.159 h | 0.15 Rune_Battleaxe
+oldt s21 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>49 2.6 s 29.2 h, 5 plans, 24.5 h 58 steps (of the first 20: 4 under a minute, 0 twice) | 33 s
+oldt s21 | FOUND in 58 steps: [["same twice",1],["tiny step",1],["part of a piece",1]]
+oldt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 35 s of CPU
