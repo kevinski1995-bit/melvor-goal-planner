@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T14:34",
+ "time": "2026-12-27T14:39",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.4,
- "free": 8.9,
+ "load": 5.1,
+ "free": 7.2,
  "plans": [
-  "14:24:07 item_Guardian_Amulet 336.069 -> 335.753 h 171 blocks 67 | stretch 0.17/23 forgo 0.14/15 looks 0.00/3 tidy 0.00/13 kitchen 0.00/1 hoist 0.00/13 invest 0.00/20 coins 0.00/0 relay 0.00/5 trim 0.00/0 sooner 0.00/16 ",
-  "14:32:17 round 0: 594 goals, 30 s each",
-  "14:32:51 item_Lucky_Herb_Potion_II 9.408 -> 9.408 h 39 blocks 270"
+  "14:36:27 item_Burning_Madness_Gloves 1268.720 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)",
+  "14:37:05 item_Gods_Enhancement_Superior 947.208 -> 943.035 h 479 blocks 37 | looks 1.70/8 later 1.10/6 sooner 0.75/15 stretch 0.42/15 tidy 0.15/15 trim 0.04/1 unload 0.01/11 relay 0.00/13 omit 0.00/18 coins 0.00/0 hoist ",
+  "14:37:37 item_Lucky_Herb_Potion_IV 53.943 -> 53.629 h 36 blocks 190"
  ]
 }
