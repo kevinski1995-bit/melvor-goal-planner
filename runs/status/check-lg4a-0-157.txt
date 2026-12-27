@@ -1,0 +1,5 @@
+0 2026-12-27T14:30:18 machine 13
+newx s3 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 13 of 32 at 15 h, takes 0.245 h | differs in stock: Rune_Essence until {"t":"xp","skill":"Mining","xp":47188.00049304795,"level":42} (14.7 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":3560} (33.9 min)
+newx s3 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 12.2 s 67.2 h, 5 plans, 52.7 h 32 steps (of the first 20: 0 under a minute, 2 twice) | 62 s
+newx s3 | FOUND in 32 steps: [["same twice",1]]
+newx s3 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 12.2 s, anew 0 s, 65 s of CPU

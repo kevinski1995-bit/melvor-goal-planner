@@ -1,0 +1,5 @@
+0 2026-12-27T14:30:58 machine 13
+sum13 | FIND same twice | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 43 of 59 at 19.54 h, takes 5.11 h | differs in prayers,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":317419.63662193326,"level":61} (306.6 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":344878.88056505297,"level":62} (36.8 min)
+sum13 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first 3.6 s 61.5 h, 7 plans, 49.3 h 59 steps (of the first 20: 5 under a minute, 0 twice) | 45 s
+sum13 | FOUND in 59 steps: [["same twice",1]]
+sum13 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 47 s of CPU
