@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T14:28",
- "stage": "check",
+ "time": "2026-12-27T14:33",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 10.3,
- "free": 11.4,
+ "jobs": 1,
+ "load": 6.1,
+ "free": 10,
  "plans": [
-  "13:31:16 wc70       20.876 -> 20.876 h 33 blocks 1875",
   "14:21:51 round 0: 594 goals, 30 s each",
-  "14:22:21 wc80       39.505 -> 39.505 h 49 blocks 362"
+  "14:22:21 wc80       39.505 -> 39.505 h 49 blocks 362",
+  "14:31:24 round 0: 594 goals, 30 s each"
  ]
 }
