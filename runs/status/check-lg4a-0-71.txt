@@ -1,0 +1,5 @@
+0 2026-12-27T14:26:35 machine 42
+newp s2 | FIND same twice | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune hop 0 | step 3 of 9 at 0.65 h, takes 0.129 h | differs in : Air_Rune until {"t":"item","item":"Air_Rune","qty":496} (7.7 min), then Air_Rune until {"t":"xp","skill":"Runecrafting","xp":979.7151377962523,"level":9} (0.4 min)
+newp s2 | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune | first 5.6 s 1.9 h, 5 plans, 1.7 h 9 steps (of the first 20: 1 under a minute, 1 twice) | 60 s
+newp s2 | FOUND in 9 steps: [["same twice",1]]
+newp s2 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 5.6 s, anew 0 s, 63 s of CPU

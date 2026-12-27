@@ -1,0 +1,6 @@
+0 2026-12-27T14:26:48 machine 42
+newx s1 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 36 of 65 at 3.87 h, takes 0.004 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2908.09772,"level":16} 14.2 s, n 7.1
+newx s1 | FIND sold, then collected | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 52 of 65 at 5.12 h, takes 0.069 h | Bones: 4 sold at step 33, 4.2 min to collect 175
+newx s1 | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed | first slots 0>7>14 9.6 s 9.7 h, 6 plans, 9.4 h 65 steps (of the first 20: 7 under a minute, 0 twice) | 61 s
+newx s1 | FOUND in 65 steps: [["tiny step",1],["sold, then collected",1]]
+newx s1 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 9.6 s, anew 0 s, 64 s of CPU
