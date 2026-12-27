@@ -1,0 +1,46 @@
+0 2026-12-27T20:59:22 machine 28
+oldb s72 | STAGES 10.5 s first 245.32 | 21.1 s better 245.30 | 51.6 s better 248.44 | 87.8 s better 247.87 | 105.3 s done 247.84
+oldb s72 | FIND bank over full | g3 kko | all 70 hop 0 | step 321 of 407 at 173.22 h, takes 0.049 h | 98 of 97
+oldb s72 | FIND bank over full | g3 kko | all 70 hop 0 | step 322 of 407 at 173.27 h, takes 0.56 h | 98 of 97
+oldb s72 | FIND same twice | g3 kko | all 70 hop 0 | step 212 of 407 at 94.39 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+oldb s72 | FIND same twice | g3 kko | all 70 hop 0 | step 270 of 407 at 138.04 h, takes 0.428 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+oldb s72 | FIND same twice | g3 kko | all 70 hop 0 | step 280 of 407 at 139.16 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+oldb s72 | FIND same twice | g3 kko | all 70 hop 0 | step 286 of 407 at 140.85 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+oldb s72 | FIND tiny step | g3 kko | all 70 hop 0 | step 68 of 407 at 27.98 h, takes 0.002 h | MAN until {"t":"gp","qty":100016} 7.7 s, n 2.4
+oldb s72 | FIND tiny step | g3 kko | all 70 hop 0 | step 402 of 407 at 244.91 h, takes 0.002 h | Air_Adept_Wizard_Boots until {"t":"xp","skill":"Runecrafting","xp":737011.674,"level":69} 6.3 s, n 3.1
+oldb s72 | FIND collects too much | g3 kko | all 70 hop 0 | step 280 of 407 at 139.16 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+oldb s72 | FIND earns too much | g3 kko | all 70 hop 0 | step 407 of 407 at 247.55 h, takes 0.285 h | steps for GP 2768 min bring 10086200, 2810185 left at the end
+oldb s72 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 232 of 407 at 115.57 h, takes 0.242 h | Ruby: 2 sold at step 181, 14.5 min to collect 71
+oldb s72 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 327 of 407 at 174.86 h, takes 0.4 h | Coal_Ore: 1 sold at step 168, 24.0 min to collect 12856
+oldb s72 | g3 kko | all 70 | first slots 48>59>77 10.5 s 245.3 h, 5 plans, 247.8 h 407 steps (of the first 20: 0 under a minute, 2 twice) | 106 s
+oldb s72 | FOUND in 407 steps: [["bank over full",2],["same twice",6],["tiny step",2],["collects too much",1],["earns too much",1],["sold, then collected",2]]
+oldb s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 10.5 s, anew 0 s, 108 s of CPU
+olds s72 | STAGES 2.1 s first 47.72 | 10.5 s better 40.46 | 26.6 s better 39.36 | 61 s done 39.35
+olds s72 | FIND tiny step | g1 new | Woodcutting 75 + Fishing 75 hop 0 | step 26 of 53 at 19.94 h, takes 0 h | Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1210421,"level":75} 1.3 s, n 1.0
+olds s72 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>21 2.1 s 47.7 h, 4 plans, 39.4 h 53 steps (of the first 20: 1 under a minute, 6 twice) | 61 s
+olds s72 | FOUND in 53 steps: [["tiny step",1]]
+olds s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 2.1 s, anew 0 s, 64 s of CPU
+olds s75 | STAGES 5.5 s first 97.49 | 11.7 s better 86.15 | 20.5 s better 78.62 | 53.7 s better 75.73 | 59.6 s better 73.23 | 62 s done 73.22
+olds s75 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 53 of 73 at 36.5 h, takes 0.01 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":173} (0.6 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":310} (0.5 min)
+olds s75 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first 5.5 s 97.5 h, 6 plans, 73.2 h 73 steps (of the first 20: 4 under a minute, 0 twice) | 62 s
+olds s75 | FOUND in 73 steps: [["same twice",1]]
+olds s75 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 5.5 s, anew 0 s, 64 s of CPU
+oldp s71 | STAGES 7.9 s first 35.10 | 11.6 s better 30.64 | 23 s better 29.65 | 34.9 s better 29.49 | 40.5 s better 29.41 | 42.6 s done 29.39
+oldp s71 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 9 of 66 at 1.16 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411.001,"level":15} 11.6 s, n 5.8
+oldp s71 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed hop 0 | step 53 of 66 at 9.05 h, takes 2.614 h | Strawberry_Seed 1342, left over 1432, 740 min
+oldp s71 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed | first 7.9 s 35.1 h, 6 plans, 29.4 h 66 steps (of the first 20: 1 under a minute, 0 twice) | 43 s
+oldp s71 | FOUND in 66 steps: [["tiny step",1],["collects too much",1]]
+oldp s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.9 s, anew 0 s, 45 s of CPU
+oldm s71 | STAGES 2.7 s first 7.32 | 7.1 s better 7.32 | 25.4 s done 7.33
+oldm s71 | g2 m_early-gp1m | 1000000 GP | first slots 2>10 2.7 s 7.3 h, 3 plans, 7.3 h 6 steps | 26 s
+oldm s71 | FOUND in 6 steps: []
+oldm s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.7 s, anew 0 s, 29 s of CPU
+oldm s72 | STAGES 3.7 s first 4.36 | 8.5 s better 4.36 | 25.4 s done 4.41
+oldm s72 | FIND tiny step | g5 m_fresh-att40 | Attack 40 hop 0 | step 1 of 34 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+oldm s72 | g5 m_fresh-att40 | Attack 40 | first slots 0>8 3.7 s 4.4 h, 3 plans, 4.4 h 34 steps (of the first 20: 7 under a minute, 0 twice) | 26 s
+oldm s72 | FOUND in 34 steps: [["tiny step",1]]
+oldm s72 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 3.7 s, anew 0 s, 28 s of CPU
+oldt s71 | STAGES 3.2 s first 50.92 | 7.8 s better 50.38 | 25.7 s done 50.38
+oldt s71 | g22 kko | Fishing 99 | first slots 48>58>73 3.2 s 50.9 h, 3 plans, 50.4 h 23 steps (of the first 20: 0 under a minute, 5 twice) | 26 s
+oldt s71 | FOUND in 23 steps: []
+oldt s71 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 3.2 s, anew 0 s, 28 s of CPU
