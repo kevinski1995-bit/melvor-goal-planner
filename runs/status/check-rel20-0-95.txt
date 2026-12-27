@@ -1,0 +1,22 @@
+0 2026-12-27T11:00:00 machine 5
+oldmod | FIND names what is not there | g0 m_early-all40 | all 40 hop 0 | step 46 of 188 at 13.09 h, takes 0.962 h | gear Thievers_Cape (0.42, later 1.03) for MARAUDER until {"t":"item","item":"Thievers_Cape","qty":2}
+oldmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 54 of 188 at 19.13 h, takes 0 h | 53.6 of 51
+oldmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 55 of 188 at 19.13 h, takes 0 h | 53.6 of 51
+oldmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 56 of 188 at 19.13 h, takes 0.435 h | 53.6 of 51
+oldmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 57 of 188 at 19.56 h, takes 0.007 h | 55.6 of 51
+oldmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 124 of 188 at 28.38 h, takes 0.3 h | Hard_Leather_Boots needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+oldmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 124 of 188 at 28.38 h, takes 0.3 h | Hard_Leather_Cowl needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+oldmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 124 of 188 at 28.38 h, takes 0.3 h | Oak_Longbow needs {"type":"SkillLevel","skillID":"Ranged","level":5} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+oldmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 143 of 188 at 31.25 h, takes 0.514 h | Adamant_Arrows needs {"type":"SkillLevel","skillID":"Ranged","level":30} has 29 for combat:ConfusedPirate:Longrange until {"t":"xp","skill":"Prayer","xp":2746.001,"level":16}
+oldmod | FIND same twice | g0 m_early-all40 | all 40 hop 0 | step 114 of 188 at 27.28 h, takes 0.07 h | differs in gear,prayers: combat:Mummy:Magic until {"t":"xp","skill":"Magic","xp":3428.851317920019,"level":17} (4.2 min), then combat:Mummy:Magic until {"t":"xp","skill":"Magic","xp":3473.06066619963,"level":17} (0.1 min)
+oldmod | FIND same twice | g0 m_early-all40 | all 40 hop 0 | step 147 of 188 at 33.06 h, takes 1.354 h | differs in prayers,ch: combat:Tentacle:Slash until {"t":"xp","skill":"Strength","xp":61512,"level":45} (81.3 min), then combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":14833,"level":31} (102.3 min)
+oldmod | FIND tiny step | g0 m_early-all40 | all 40 hop 0 | step 18 of 188 at 2.9 h, takes 0 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":4470,"level":20} 1.7 s, n 1.0
+oldmod | FIND tiny step | g0 m_early-all40 | all 40 hop 0 | step 115 of 188 at 27.35 h, takes 0.002 h | combat:Mummy:Magic until {"t":"xp","skill":"Magic","xp":3473.06066619963,"level":17} 8.7 s, n 0.4
+oldmod | FIND earns too much | g0 m_early-all40 | all 40 hop 0 | step 188 of 188 at 45.18 h, takes 0.002 h | steps for GP 163 min bring 72726, 45389 left at the end
+oldmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 102 of 188 at 25.94 h, takes 0.108 h | Raw_Salmon: 42 sold at step 27, 6.5 min to collect 301
+oldmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 137 of 188 at 29.91 h, takes 0.025 h | Iron_Arrows: 10 sold at step 111, 1.5 min to collect 674
+oldmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 158 of 188 at 40.37 h, takes 0.035 h | Steel_Bar: 17 sold at step 111, 2.1 min to collect 150
+oldmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 161 of 188 at 40.46 h, takes 0.019 h | Oak_Logs: 18 sold at step 111, 1.2 min to collect 283
+oldmod | g0 m_early-all40 | all 40 | first slots 2>12>21>23>31 3.9 s 45.1 h, 3 plans, 45.2 h 188 steps (of the first 20: 1 under a minute, 3 twice) | 27 s
+oldmod | FOUND in 188 steps: [["names what is not there",1],["bank over full",135],["can not wear",4],["same twice",2],["tiny step",2],["earns too much",1],["sold, then collected",5]]
+oldmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 3.9 s, anew 0 s, 28 s of CPU

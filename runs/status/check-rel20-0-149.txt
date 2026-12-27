@@ -1,0 +1,17 @@
+0 2026-12-27T11:00:54 machine 5
+oldsum8 | FIND names what is not there | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 8 of 78 at 6.64 h, takes 4.709 h | gear Boots_Of_Stealth (0.75, later 1.11) for ASSISTANT_COOK until {"t":"gp","qty":1275633}
+oldsum8 | FIND names what is not there | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 11 of 78 at 11.34 h, takes 5.156 h | gear Chapeau_Noir (0.83, later 1.22) for GOLBIN_CHIEF until {"t":"item","item":"Golbin_Mask","qty":1}
+oldsum8 | FIND bank over full | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 29 of 78 at 29.41 h, takes 0 h | 100.1 of 89
+oldsum8 | FIND bank over full | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 30 of 78 at 29.41 h, takes 0 h | 100.1 of 89
+oldsum8 | FIND bank over full | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 31 of 78 at 29.41 h, takes 2.304 h | 100.1 of 89
+oldsum8 | FIND bank over full | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 32 of 78 at 31.71 h, takes 13.243 h | 100.1 of 89
+oldsum8 | FIND names what is not there | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 41 of 78 at 45.92 h, takes 0 h | tablet Summoning_Familiar_Ent (0.38, later 0.22) for Oak until {"t":"xp","skill":"Summoning","xp":388.001,"level":5}
+oldsum8 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 52 of 78 at 48.11 h, takes 0.012 h | differs in stock sells Bird_Nest 1,Bobbys_Pocket 91: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":212} (0.7 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":9119} (29.7 min)
+oldsum8 | FIND tiny step | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 41 of 78 at 45.92 h, takes 0 h | Oak until {"t":"xp","skill":"Summoning","xp":388.001,"level":5} 0.7 s, n 1.0
+oldsum8 | FIND sold, then collected | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 47 of 78 at 46.42 h, takes 0.181 h | Raw_Fanfish: 280 sold at step 27, 10.9 min to collect 7958
+oldsum8 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 7 of 78 at 6.64 h, takes 0 h | 6500 charges of Thieving_Gloves after 398 min of MAN for money, the next step uses 5220
+oldsum8 | FIND gloves in stock | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 27 of 78 at 23.65 h, takes 0 h | 7500 charges of Thieving_Gloves after 114 min of FISHERMAN for money, the next step uses 7405
+oldsum8 | FIND tool later than it could be | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 63 of 78 at 55.59 h, takes 0 h | shop:Iron_Axe, 28.4 min of work before it
+oldsum8 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>69>86 3.2 s 98.0 h, 7 plans, 93.2 h 78 steps (of the first 20: 1 under a minute, 3 twice) | 40 s
+oldsum8 | FOUND in 78 steps: [["names what is not there",3],["bank over full",16],["same twice",1],["tiny step",1],["sold, then collected",1],["gloves in stock",2],["tool later than it could be",1]]
+oldsum8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 3.2 s, anew 0 s, 42 s of CPU

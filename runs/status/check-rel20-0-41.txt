@@ -1,0 +1,13 @@
+0 2026-12-27T10:59:08 machine 5
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 29 of 51 at 3.66 h, takes 0.2 h | 75.7 of 71
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 30 of 51 at 3.86 h, takes 0.289 h | 76.7 of 71
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 31 of 51 at 4.15 h, takes 0.935 h | 77.7 of 71
+newtyp | FIND bank over full | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 32 of 51 at 5.09 h, takes 0.161 h | 77.7 of 71
+newtyp | FIND same twice | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 34 of 51 at 5.25 h, takes 0.246 h | differs in food,ch,meal: combat:Valkyrie:Stab until {"t":"item","item":"Rune_Battleaxe","qty":1} (14.8 min), then combat:Valkyrie:Stab until {"t":"item","item":"Rune_Battleaxe","qty":1} (38.8 min)
+newtyp | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 8 of 51 at 0.36 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 5.0 s, n 2.5
+newtyp | FIND part of a piece | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 34 of 51 at 5.25 h, takes 0.246 h | 0.38 Rune_Battleaxe
+newtyp | FIND part of a piece | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 32 of 51 at 5.09 h, takes 0.161 h | 0.15 Rune_Battleaxe
+newtyp | FIND tool later than it could be | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 6 of 51 at 0.34 h, takes 0 h | shop:Steel_Pickaxe, 17.4 min of work before it
+newtyp | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>51 2.2 s 29.1 h, 5 plans, 24.8 h 51 steps (of the first 20: 3 under a minute, 0 twice) | 32 s
+newtyp | FOUND in 51 steps: [["bank over full",23],["same twice",1],["tiny step",1],["part of a piece",2],["tool later than it could be",1]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 33 s of CPU
