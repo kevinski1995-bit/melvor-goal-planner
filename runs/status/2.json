@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T18:48",
- "stage": "check",
+ "time": "2026-12-27T18:53",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 2.5,
- "free": 12.4,
+ "jobs": 1,
+ "load": 5,
+ "free": 7.6,
  "plans": [
-  "18:24:35 all90      877.506 -> 876.345 h 800 blocks 759 | stretch 1.10/235 sooner 0.03/108 later 0.01/93 tidy 0.01/76 trim 0.00/1 looks 0.00/64 hoist 0.00/9 unload 0.00/55 relay 0.00/1 kitchen 0.00/6 invest 0.00/75 guard",
-  "18:26:33 wc90       78.643 -> 78.643 h 47 blocks 5221 near 85.7 | looks 0.00/0 strive 0.00/30 later 0.00/0 coins 0.00/0 trim 0.00/0 invest 0.00/42 tidy 0.00/1 unload 0.00/0 omit 0.00/3 hoist 0.00/1 kitchen 0.00/0 anneal ",
-  "18:27:07 all20      11.264 -> 11.258 h 149 blocks 1638"
+  "18:52:04 all30      22.448 -> 22.153 h 199 blocks 623",
+  "18:52:10 slay30     4.450 -> 4.444 h 31 blocks 543",
+  "18:52:59 pray30     7.140 -> 7.070 h 47 blocks 1634 near 8.4"
  ]
 }
