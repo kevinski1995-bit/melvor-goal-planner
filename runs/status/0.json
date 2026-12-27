@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T18:26",
- "stage": "plans",
+ "time": "2026-12-27T18:31",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 5.1,
- "free": 6.8,
+ "jobs": 2,
+ "load": 4.1,
+ "free": 12.5,
  "plans": [
-  "18:22:57 dung_Chicken_Coop 0.441 -> 0.441 h 22 blocks 5656  0.4",
   "18:22:58 dung_Undead_Graveyard 0.939 -> 0.938 h 29 blocks 547",
-  "18:23:29 item_Antique_Vase 52.275 -> 52.266 h 170 blocks 98"
+  "18:23:29 item_Antique_Vase 52.275 -> 52.266 h 170 blocks 98",
+  "18:26:11 pray99     215.152 -> 213.023 h 192 blocks 129 item_Prayer_Skillcape 214.0 | stretch 0.54/22 forgo 0.26/14 unload 0.10/11 sooner 0.02/15 tidy 0.02/6 hoist 0.01/12 relay 0.01/8 later 0.00/0 omit 0.00/12 looks 0.0"
  ]
 }
