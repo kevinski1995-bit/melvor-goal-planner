@@ -1,0 +1,10 @@
+0 2026-12-27T11:01:18 machine 13
+oldsum7 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 44 of 96 at 40.29 h, takes 1.881 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.9 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+oldsum7 | FIND tiny step | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 36 of 96 at 34.71 h, takes 0.003 h | Adamantite_Ore&Copper_Ore until {"t":"gp","qty":700001} 12.4 s, n 6.9
+oldsum7 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 30 of 96 at 17.34 h, takes 4.743 h | Iron_Ore: 4 sold at step 9, 284.6 min to collect 20697
+oldsum7 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 50 of 96 at 43.19 h, takes 0.716 h | Mithril_Ore: 138 sold at step 40, 43.0 min to collect 2865
+oldsum7 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 51 of 96 at 43.91 h, takes 3.176 h | Coal_Ore: 102 sold at step 9, 190.6 min to collect 11459
+oldsum7 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 88 of 96 at 59.74 h, takes 0.815 h | Fishing to 76, needed 55, 312 min in all
+oldsum7 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>10>38 2.4 s 101.6 h, 4 plans, 100.9 h 96 steps (of the first 20: 1 under a minute, 7 twice) | 41 s
+oldsum7 | FOUND in 96 steps: [["same twice",1],["tiny step",1],["sold, then collected",3],["trains more than needed",1]]
+oldsum7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 7, slowest first plan 2.4 s, anew 0 s, 43 s of CPU

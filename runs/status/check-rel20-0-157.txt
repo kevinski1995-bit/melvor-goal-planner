@@ -1,0 +1,14 @@
+0 2026-12-27T11:01:51 machine 13
+oldsum8 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 35 of 98 at 3.39 h, takes 0.427 h | 89.7 of 88
+oldsum8 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 36 of 98 at 3.81 h, takes 0 h | 93.4 of 88
+oldsum8 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 37 of 98 at 3.81 h, takes 0.944 h | 93.4 of 88
+oldsum8 | FIND bank over full | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 38 of 98 at 4.76 h, takes 0.018 h | 99.4 of 88
+oldsum8 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 40 of 98 at 4.78 h, takes 0.072 h | differs in prayers,food,ch,meal,easy: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":3523.001,"level":18} (4.3 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":182118.210782702,"level":55} (2
+oldsum8 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 73 of 98 at 38.44 h, takes 1.287 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":700} (77.2 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":918} (24.8 min)
+oldsum8 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 75 of 98 at 40.15 h, takes 0.093 h | differs in stock sells Burnt_Cave_Fish 1,Steel_Sword 4,Steel_Scimitar 1,Steel_Helmet 3,Steel_Boots 7,Iron_Platebody 32,Leather_Gloves 2,Rune_2H_Sword 6,Bobbys_Pocket 3,Jeweled_Necklace 2,Amulet_of_Fishing 1,Tin_Ore 13,Iron_Ore 4,
+oldsum8 | FIND same twice | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 83 of 98 at 49.06 h, takes 0.228 h | differs in stock: Mithril_Ore until {"t":"item","item":"Mithril_Ore","qty":1098} (13.7 min), then Mithril_Ore until {"t":"item","item":"Mithril_Ore","qty":2520} (35.6 min)
+oldsum8 | FIND trains more than needed | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 80 of 98 at 48 h, takes 0.492 h | Mining to 56, needed 50, 40 min in all
+oldsum8 | FIND tool later than it could be | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 hop 0 | step 49 of 98 at 18.38 h, takes 0 h | shop:Steel_Axe, 14.3 min of work before it
+oldsum8 | g6 stC52 | Summoning 70 + Attack 70 + Strength 70 + Defence 70 | first slots 68>69 4.6 s 99.1 h, 5 plans, 77.8 h 98 steps (of the first 20: 3 under a minute, 0 twice) | 52 s
+oldsum8 | FOUND in 98 steps: [["bank over full",64],["same twice",5],["trains more than needed",1],["tool later than it could be",1]]
+oldsum8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 0 s, 54 s of CPU

@@ -1,0 +1,22 @@
+0 2026-12-27T11:00:08 machine 13
+newtyp | FIND bank over full | g3 kko | all 50 hop 0 | step 38 of 245 at 8.01 h, takes 0 h | 70.4 of 68
+newtyp | FIND bank over full | g3 kko | all 50 hop 0 | step 39 of 245 at 8.01 h, takes 0.429 h | 70.4 of 68
+newtyp | FIND bank over full | g3 kko | all 50 hop 0 | step 40 of 245 at 8.43 h, takes 1.138 h | 71.4 of 68
+newtyp | FIND bank over full | g3 kko | all 50 hop 0 | step 41 of 245 at 9.57 h, takes 0 h | 71.4 of 68
+newtyp | FIND names what is not there | g3 kko | all 50 hop 0 | step 44 of 245 at 9.93 h, takes 0.322 h | gear Jeweled_Necklace (0.76, later 1.27) for MAN until {"t":"gp","qty":29218}
+newtyp | FIND names what is not there | g3 kko | all 50 hop 0 | step 62 of 245 at 13.9 h, takes 0.834 h | gear Thievers_Cape (0.88, later 2.25) for MARAUDER until {"t":"gp","qty":200100} easy
+newtyp | FIND can not wear | g3 kko | all 50 hop 0 | step 118 of 245 at 26.22 h, takes 0.733 h | Hard_Leather_Cowl needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Tentacle:Rapid until {"t":"xp","skill":"Ranged","xp":11466.1881,"level":28}
+newtyp | FIND can not wear | g3 kko | all 50 hop 0 | step 118 of 245 at 26.22 h, takes 0.733 h | Hard_Leather_Vambraces needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Tentacle:Rapid until {"t":"xp","skill":"Ranged","xp":11466.1881,"level":28}
+newtyp | FIND can not wear | g3 kko | all 50 hop 0 | step 118 of 245 at 26.22 h, takes 0.733 h | Hard_Leather_Body needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Tentacle:Rapid until {"t":"xp","skill":"Ranged","xp":11466.1881,"level":28}
+newtyp | FIND can not wear | g3 kko | all 50 hop 0 | step 118 of 245 at 26.22 h, takes 0.733 h | Oak_Longbow needs {"type":"SkillLevel","skillID":"Ranged","level":5} has 1 for combat:Tentacle:Rapid until {"t":"xp","skill":"Ranged","xp":11466.1881,"level":28}
+newtyp | FIND same twice | g3 kko | all 50 hop 0 | step 30 of 245 at 5.87 h, takes 0.105 h | differs in stock: Fire_Rune until {"t":"xp","skill":"Runecrafting","xp":20731.565,"level":34} (6.3 min), then Fire_Rune until {"t":"xp","skill":"Runecrafting","xp":37224,"level":40} (45.8 min)
+newtyp | FIND tiny step | g3 kko | all 50 hop 0 | step 113 of 245 at 25.81 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 10.1 s, n 5.0
+newtyp | FIND tiny step | g3 kko | all 50 hop 0 | step 168 of 245 at 39.35 h, takes 0.003 h | Coal_Ore until {"t":"item","item":"Coal_Ore","qty":256} 9.4 s, n 2.9
+newtyp | FIND collects too much | g3 kko | all 50 hop 0 | step 90 of 245 at 21.72 h, takes 1.001 h | Copper_Ore 1452, left over 1001, 41 min
+newtyp | FIND collects too much | g3 kko | all 50 hop 0 | step 239 of 245 at 65.04 h, takes 0.214 h | Raw_Shark 115, left over 52, 6 min
+newtyp | FIND sold, then collected | g3 kko | all 50 hop 0 | step 100 of 245 at 23.46 h, takes 0.267 h | Potatoes: 13 sold at step 83, 16.0 min to collect 340
+newtyp | FIND sold, then collected | g3 kko | all 50 hop 0 | step 233 of 245 at 64.14 h, takes 0.021 h | Potatoes: 8 sold at step 192, 1.2 min to collect 460
+newtyp | FIND sold, then collected | g3 kko | all 50 hop 0 | step 239 of 245 at 65.04 h, takes 0.214 h | Raw_Shark: 27 sold at step 227, 12.8 min to collect 116
+newtyp | g3 kko | all 50 | first slots 48>11>49 6.2 s 66.6 h, 3 plans, 66.7 h 245 steps (of the first 20: 2 under a minute, 2 twice) | 30 s
+newtyp | FOUND in 245 steps: [["bank over full",208],["names what is not there",2],["can not wear",6],["same twice",1],["tiny step",2],["collects too much",2],["sold, then collected",3]]
+newtyp | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 6.2 s, anew 0 s, 33 s of CPU
