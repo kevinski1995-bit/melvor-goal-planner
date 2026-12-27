@@ -1,0 +1,57 @@
+0 2026-12-27T17:36:38 machine 5
+newv s18 | FIND earns too much | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+newv s18 | FIND sold, then collected | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_S
+newv s18 | FIND trains more than needed | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+newv s18 | FIND trains more than needed | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+newv s18 | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+newv s18 | FOUND in 97 steps: [["earns too much",1],["sold, then collected",1],["trains more than needed",2]]
+newv s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 10, slowest first plan 7.5 s, anew 0 s, 65 s of CPU
+newp s16 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 65 of 95 at 15.19 h, takes 0.216 h | differs in gear: MARAUDER until {"t":"item","item":"Thievers_Cape","qty":1} (13.0 min), then MARAUDER until {"t":"xp","skill":"Thieving","xp":14833.001,"level":31} (5.6 min)
+newp s16 | FIND tiny step | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 30 of 95 at 4.05 h, takes 0.001 h | Sardine until {"t":"xp","skill":"Cooking","xp":3115,"level":17} 3.4 s, n 1.7
+newp s16 | FIND earns too much | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 95 of 95 at 24.03 h, takes 1.94 h | steps for GP 106 min bring 183624, 576042 left at the end
+newp s16 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 93 of 95 at 23.45 h, takes 0.58 h | Thieving to 59, needed 31, 584 min in all
+newp s16 | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed | first slots 48>51 6.8 s 30.7 h, 8 plans, 26.0 h 95 steps (of the first 20: 1 under a minute, 1 twice) | 43 s
+newp s16 | FOUND in 95 steps: [["same twice",1],["tiny step",1],["earns too much",1],["trains more than needed",1]]
+newp s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 6.8 s, anew 0 s, 45 s of CPU
+news s17 | FIND tiny step | g1 new | Woodcutting 75 + Fishing 75 hop 0 | step 19 of 56 at 3.4 h, takes 0 h | Raw_Salmon until {"t":"xp","skill":"Fishing","xp":37224,"level":40} 1.1 s, n 1.0
+news s17 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>13>23 1.8 s 47.7 h, 5 plans, 39.3 h 56 steps (of the first 20: 1 under a minute, 8 twice) | 42 s
+news s17 | FOUND in 56 steps: [["tiny step",1]]
+news s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 8, slowest first plan 1.8 s, anew 0 s, 43 s of CPU
+newp s17 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 48 of 102 at 8.26 h, takes 3.221 h | differs in prayers,food,ch,meal: combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":56} (193.3 min), then combat:Eyes:Stab until {"t":"item","item":"Poraxx_Seed","qty":60} (13.7 min)
+newp s17 | FIND same twice | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 52 of 102 at 12.06 h, takes 1.067 h | differs in food: GOLBIN until {"t":"gp","qty":93105} (64.0 min), then GOLBIN until {"t":"gp","qty":159461} (44.9 min)
+newp s17 | FIND earns too much | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 102 of 102 at 25.71 h, takes 1.611 h | steps for GP 442 min bring 901440, 508373 left at the end
+newp s17 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 19 of 102 at 4 h, takes 0.068 h | Cooking to 53, needed 17, 27 min in all
+newp s17 | FIND trains more than needed | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed hop 0 | step 100 of 102 at 23.65 h, takes 2.062 h | Thieving to 59, needed 31, 387 min in all
+newp s17 | g1 kko | 60 Apple_Tree_Seeds + 60 Poraxx_Seed | first slots 48>51 6.2 s 30.2 h, 8 plans, 27.3 h 102 steps (of the first 20: 0 under a minute, 1 twice) | 44 s
+newp s17 | FOUND in 102 steps: [["same twice",2],["earns too much",1],["trains more than needed",2]]
+newp s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6.2 s, anew 0 s, 46 s of CPU
+news s18 | FIND tiny step | g1 new | Woodcutting 75 + Fishing 75 hop 0 | step 28 of 57 at 19.94 h, takes 0 h | Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1210421,"level":75} 0.6 s, n 1.0
+news s18 | g1 new | Woodcutting 75 + Fishing 75 | first slots 0>13>23 1.7 s 47.7 h, 4 plans, 39.4 h 57 steps (of the first 20: 1 under a minute, 8 twice) | 41 s
+news s18 | FOUND in 57 steps: [["tiny step",1]]
+news s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 8, slowest first plan 1.7 s, anew 0 s, 43 s of CPU
+newp s18 | FIND same twice | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 38 of 39 at 7.45 h, takes 0.08 h | differs in easy,prayers,food,ch,meal: combat:MasterFarmer:Stab until {"t":"xp","skill":"Attack","xp":38951.31995997643,"level":40} (4.8 min), then combat:MasterFarmer:Stab until {"t":"item","item":"Snape_Grass_Seed","qty":60
+newp s18 | FIND trains more than needed | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed hop 0 | step 5 of 39 at 0.13 h, takes 0.131 h | Mining to 27, needed 20, 16 min in all
+newp s18 | g9 kko | 60 Watermelon_Seed + 60 Snape_Grass_Seed + 40 Lemontyle_Seed | first 7.3 s 8.9 h, 6 plans, 8.4 h 39 steps (of the first 20: 4 under a minute, 0 twice) | 41 s
+newp s18 | FOUND in 39 steps: [["same twice",1],["trains more than needed",1]]
+newp s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 7.3 s, anew 0 s, 42 s of CPU
+newt s16 | FIND sold, then collected | g2 kko | Mining 70 + Smithing 70 hop 0 | step 9 of 31 at 1.52 h, takes 0.181 h | Iron_Ore: 8 sold at step 7, 10.9 min to collect 1027
+newt s16 | g2 kko | Mining 70 + Smithing 70 | first 1.5 s 25.9 h, 4 plans, 24.1 h 31 steps (of the first 20: 1 under a minute, 1 twice) | 32 s
+newt s16 | FOUND in 31 steps: [["sold, then collected",1]]
+newt s16 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 1.5 s, anew 0 s, 33 s of CPU
+newm s17 | g4 m_early-thief50 | Thieving 50 | first slots 2>15>21 3 s 7.6 h, 3 plans, 7.6 h 28 steps (of the first 20: 0 under a minute, 6 twice) | 25 s
+newm s17 | FOUND in 28 steps: []
+newm s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3 s, anew 0 s, 28 s of CPU
+newt s17 | FIND same twice | g11 kko | Herblore 70 hop 0 | step 3 of 34 at 0 h, takes 0.933 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":2576} (56.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":3784} (25.8 min)
+newt s17 | FIND made for nobody | g11 kko | Herblore 70 hop 0 | step 12 of 34 at 1.89 h, takes 0.021 h | Raw_Beef 21.00, 1.3 min
+newt s17 | g11 kko | Herblore 70 | first slots 48>49 4 s 16.0 h, 4 plans, 15.9 h 34 steps (of the first 20: 5 under a minute, 1 twice) | 25 s
+newt s17 | FOUND in 34 steps: [["same twice",1],["made for nobody",1]]
+newt s17 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 4 s, anew 0 s, 27 s of CPU
+newm s18 | FIND earns too much | g13 m_mid-thief80 | Thieving 80 hop 0 | step 24 of 24 at 20.53 h, takes 14.498 h | steps for GP 315 min bring 1591311, 6887105 left at the end
+newm s18 | g13 m_mid-thief80 | Thieving 80 | first slots 30>46 4.2 s 35.6 h, 4 plans, 35.0 h 24 steps (of the first 20: 5 under a minute, 1 twice) | 26 s
+newm s18 | FOUND in 24 steps: [["earns too much",1]]
+newm s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 4.2 s, anew 0 s, 27 s of CPU
+newt s18 | FIND collects too much | g20 kko | Fletching 80 hop 0 | step 15 of 27 at 1.86 h, takes 0.377 h | Oak_Longbow_U 678, left over 206, 7 min
+newt s18 | FIND trains more than needed | g20 kko | Fletching 80 hop 0 | step 21 of 27 at 7.54 h, takes 1.751 h | Woodcutting to 64, needed 50, 136 min in all
+newt s18 | g20 kko | Fletching 80 | first 2.7 s 40.7 h, 4 plans, 40.6 h 27 steps (of the first 20: 1 under a minute, 2 twice) | 27 s
+newt s18 | FOUND in 27 steps: [["collects too much",1],["trains more than needed",1]]
+newt s18 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 2.7 s, anew 0 s, 28 s of CPU
