@@ -1,0 +1,23 @@
+0 2026-12-27T19:02:53 machine 5
+newb s52 | FIND two in one slot | g4 kko | all 90 hop 0 | step 270 of 765 at 172.31 h, takes 0.588 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":313315.063,"level":61}
+newb s52 | FIND two in one slot | g4 kko | all 90 hop 0 | step 281 of 765 at 175.94 h, takes 72.53 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87}
+newb s52 | FIND same twice | g4 kko | all 90 hop 0 | step 73 of 765 at 41.06 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+newb s52 | FIND same twice | g4 kko | all 90 hop 0 | step 254 of 765 at 159.87 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+newb s52 | FIND same twice | g4 kko | all 90 hop 0 | step 364 of 765 at 304.67 h, takes 0.549 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (33.0 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+newb s52 | FIND same twice | g4 kko | all 90 hop 0 | step 428 of 765 at 385.9 h, takes 0.081 h | differs in gear: Necromancer_Potion until {"t":"mastery","action":"Necromancer_Potion","skill":"Herblore","xp":4470.001,"level":20} (4.9 min), then Necromancer_Potion until {"t":"item","item":"Necromancer_Potion_II","qty":89} (2.7 min)
+newb s52 | FIND tiny step | g4 kko | all 90 hop 0 | step 227 of 765 at 117.14 h, takes 0.003 h | Herblore_Potion until {"t":"gp","qty":30002} 9.4 s, n 4.7
+newb s52 | FIND tiny step | g4 kko | all 90 hop 0 | step 475 of 765 at 446.33 h, takes 0.003 h | MERCHANT until {"t":"gp","qty":437237} 10.8 s, n 4.6
+newb s52 | FIND collects too much | g4 kko | all 90 hop 0 | step 239 of 765 at 142.14 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+newb s52 | FIND collects too much | g4 kko | all 90 hop 0 | step 371 of 765 at 315.08 h, takes 0.002 h | Adamantite_Bar 61206, left over 23379, 245 min
+newb s52 | FIND collects too much | g4 kko | all 90 hop 0 | step 645 of 765 at 658.31 h, takes 2.458 h | Yew_Longbow_U 5841, left over 1866, 47 min
+newb s52 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 165 of 765 at 75.78 h, takes 2.046 h | Stardust: 6 sold at step 112, 122.8 min to collect 150
+newb s52 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 180 of 765 at 82.06 h, takes 4.387 h | Basic_Bag: 63 sold at step 177, 263.2 min to collect 69
+newb s52 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 194 of 765 at 97.37 h, takes 4.333 h | Golden_Stardust: 3 sold at step 71, 260.0 min to collect 350
+newb s52 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 297 of 765 at 262.55 h, takes 0.044 h | Herblore_Potion_IV: 731 sold at step 278, 2.6 min to collect 80
+newb s52 | g4 kko | all 90 | first slots 48>51>11>45>65>77>89>124 12 s 853.1 h, 5 plans, 862.1 h 765 steps (of the first 20: 1 under a minute, 3 twice) | 118 s
+newb s52 | FOUND in 765 steps: [["two in one slot",2],["same twice",12],["tiny step",2],["collects too much",3],["sold, then collected",11]]
+newb s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 12 s, anew 0 s, 120 s of CPU
+news s52 | FIND earns too much | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 57 of 57 at 49.28 h, takes 1.113 h | steps for GP 28 min bring 388, 25599 left at the end
+news s52 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first slots 68>69 2.6 s 61.5 h, 7 plans, 50.4 h 57 steps (of the first 20: 5 under a minute, 0 twice) | 43 s
+news s52 | FOUND in 57 steps: [["earns too much",1]]
+news s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 0 s, 45 s of CPU

@@ -1,0 +1,15 @@
+0 2026-12-27T19:01:47 machine 5
+newt s52 | FIND same twice | g3 kko | all 50 hop 0 | step 50 of 244 at 9.8 h, takes 0.158 h | differs in stock: Herring until {"t":"item","item":"Herring","qty":144} (9.5 min), then Herring until {"t":"item","item":"Herring","qty":969} (43.3 min)
+newt s52 | FIND same twice | g3 kko | all 50 hop 0 | step 191 of 244 at 41.42 h, takes 0.01 h | differs in inp,each,easy sells Bobbys_Pocket 2,Tomatoes 3,Potatoes 8,Garum_Herb 84,Onions 4,Cabbage 4,Sweetcorn 2,Sourweed_Herb 39,Strawberries 2,Cherry 1,Watermelon 1,Mantalyme_Herb 27,Snape_Grass 1,Carrot 1,Lemontyle_Herb 21,Oxilyme_Herb 16,Poraxx_Herb 14,Pigtayle_Herb 13,
+newt s52 | FIND same twice | g3 kko | all 50 hop 0 | step 194 of 244 at 42.33 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37511.79599198501,"level":40} (3.3 min), then combat:Plant:Stab until {"t":"xp","skill":"Attack","xp":37808.855462703235,"level":40} (3.4 min)
+newt s52 | FIND tiny step | g3 kko | all 50 hop 0 | step 109 of 244 at 21.83 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+newt s52 | FIND tiny step | g3 kko | all 50 hop 0 | step 240 of 244 at 61.44 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":28867} 8.1 s, n 2.4
+newt s52 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 94 of 244 at 19.07 h, takes 0.364 h | Potatoes: 24 sold at step 69, 21.8 min to collect 428
+newt s52 | FIND sold, then collected | g3 kko | all 50 hop 0 | step 229 of 244 at 59.43 h, takes 0.034 h | Potatoes: 4 sold at step 205, 2.0 min to collect 459
+newt s52 | g3 kko | all 50 | first slots 48>49 5.5 s 63.8 h, 5 plans, 62.4 h 244 steps (of the first 20: 1 under a minute, 3 twice) | 54 s
+newt s52 | FOUND in 244 steps: [["same twice",3],["tiny step",2],["sold, then collected",2]]
+newt s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5.5 s, anew 0 s, 56 s of CPU
+newt s52 | FIND tiny step | g13 kko | Attack 60 + Strength 60 + Defence 60 hop 0 | step 9 of 46 at 0.27 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 5.0 s, n 2.5
+newt s52 | g13 kko | Attack 60 + Strength 60 + Defence 60 | first slots 48>51 2.3 s 29.1 h, 6 plans, 24.6 h 46 steps (of the first 20: 2 under a minute, 0 twice) | 42 s
+newt s52 | FOUND in 46 steps: [["tiny step",1]]
+newt s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.3 s, anew 0 s, 43 s of CPU

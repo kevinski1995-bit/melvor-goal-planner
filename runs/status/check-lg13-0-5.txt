@@ -1,0 +1,17 @@
+0 2026-12-27T19:02:55 machine 5
+newb s51 | FIND same twice | g2 kko | all 60 hop 0 | step 40 of 309 at 10.2 h, takes 0.117 h | differs in easy: GOLBIN until {"t":"gp","qty":76601} (7.0 min), then GOLBIN until {"t":"gp","qty":181013} (23.3 min)
+newb s51 | FIND same twice | g2 kko | all 60 hop 0 | step 159 of 309 at 55 h, takes 0.403 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":304} (24.2 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1150} (76.4 min)
+newb s51 | FIND same twice | g2 kko | all 60 hop 0 | step 161 of 309 at 56.68 h, takes 0.035 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":638} (2.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":3306} (8.9 min)
+newb s51 | FIND same twice | g2 kko | all 60 hop 0 | step 215 of 309 at 74.28 h, takes 0.823 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (49.4 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (273.4 min)
+newb s51 | FIND collects too much | g2 kko | all 60 hop 0 | step 113 of 309 at 36.09 h, takes 1.609 h | Barbarian_Gloves 1, left over 1, 97 min
+newb s51 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 233 of 309 at 88.76 h, takes 0.312 h | Iron_Bar: 171 sold at step 220, 18.7 min to collect 2037
+newb s51 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 304 of 309 at 123.99 h, takes 0.044 h | Iron_Ore: 107 sold at step 220, 2.7 min to collect 182
+newb s51 | FIND made for nobody | g2 kko | all 60 hop 0 | step 113 of 309 at 36.09 h, takes 1.609 h | Barbarian_Gloves 1.00, 96.5 min
+newb s51 | g2 kko | all 60 | first slots 48>51 4.8 s 128.1 h, 13 plans, 124.4 h 309 steps (of the first 20: 0 under a minute, 5 twice) | 107 s
+newb s51 | FOUND in 309 steps: [["same twice",4],["collects too much",1],["sold, then collected",2],["made for nobody",1]]
+newb s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 4.8 s, anew 0 s, 108 s of CPU
+newm s51 | FIND earns too much | g0 m_early-all40 | all 40 hop 0 | step 180 of 180 at 38.09 h, takes 0.184 h | steps for GP 169 min bring 19091, 45369 left at the end
+newm s51 | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 161 of 180 at 36.32 h, takes 0.083 h | Steel_Bar: 1 sold at step 45, 5.0 min to collect 261
+newm s51 | g0 m_early-all40 | all 40 | first slots 2>18>24 3.8 s 38.3 h, 3 plans, 38.3 h 180 steps (of the first 20: 1 under a minute, 1 twice) | 46 s
+newm s51 | FOUND in 180 steps: [["earns too much",1],["sold, then collected",1]]
+newm s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 3.8 s, anew 0 s, 48 s of CPU
