@@ -1,0 +1,13 @@
+0 2026-12-27T11:24:50 machine 2
+newsum7 | FIND names what is not there | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 50 of 84 at 17.57 h, takes 0.399 h | gear Boots_Of_Stealth (0.99, later 1.01) for FISHERMAN until {"t":"gp","qty":225134}
+newsum7 | FIND bank over full | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 56 of 84 at 20.16 h, takes 0 h | 94.1 of 88
+newsum7 | FIND bank over full | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 57 of 84 at 20.16 h, takes 0.424 h | 94.1 of 88
+newsum7 | FIND bank over full | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 58 of 84 at 20.58 h, takes 0 h | 95.0 of 88
+newsum7 | FIND bank over full | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 59 of 84 at 20.58 h, takes 4.434 h | 95.0 of 88
+newsum7 | FIND same twice | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 5 of 84 at 0.43 h, takes 0.339 h | differs in gear: ASSISTANT_COOK until {"t":"gp","qty":96399} (20.3 min), then ASSISTANT_COOK until {"t":"gp","qty":115452} (8.9 min)
+newsum7 | FIND same twice | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 34 of 84 at 9.4 h, takes 2.201 h | differs in food: CHEF until {"t":"gp","qty":756052} (132.1 min), then CHEF until {"t":"gp","qty":796564} (6.7 min)
+newsum7 | FIND earns too much | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 84 of 84 at 48.57 h, takes 23.746 h | steps for GP 891 min bring 7354083, 5450790 left at the end
+newsum7 | FIND gloves in stock | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 65 of 84 at 34.19 h, takes 0 h | 14500 charges of Thieving_Gloves after 531 min of FISHERMAN for money, the next step uses 12374
+newsum7 | g3 stC52 | Thieving 80 + Woodcutting 80 | first slots 68>80 1.8 s 77.3 h, 7 plans, 72.3 h 84 steps (of the first 20: 0 under a minute, 13 twice) | 41 s
+newsum7 | FOUND in 84 steps: [["names what is not there",1],["bank over full",16],["same twice",2],["earns too much",1],["gloves in stock",1]]
+newsum7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 13, slowest first plan 1.8 s, anew 0 s, 42 s of CPU

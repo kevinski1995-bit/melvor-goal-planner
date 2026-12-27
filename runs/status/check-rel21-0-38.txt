@@ -1,0 +1,19 @@
+0 2026-12-27T11:24:09 machine 2
+newmod | FIND names what is not there | g0 m_early-all40 | all 40 hop 0 | step 40 of 185 at 13.2 h, takes 1.053 h | gear Thievers_Cape (0.35, later 1.03) for MARAUDER until {"t":"item","item":"Thievers_Cape","qty":2}
+newmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 48 of 185 at 19.23 h, takes 0 h | 55.3 of 49
+newmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 49 of 185 at 19.23 h, takes 0 h | 55.3 of 49
+newmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 50 of 185 at 19.23 h, takes 0.065 h | 55.3 of 49
+newmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 51 of 185 at 19.3 h, takes 0.435 h | 56.3 of 49
+newmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 114 of 185 at 28.03 h, takes 0.299 h | Hard_Leather_Boots needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+newmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 114 of 185 at 28.03 h, takes 0.299 h | Hard_Leather_Cowl needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+newmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 114 of 185 at 28.03 h, takes 0.299 h | Oak_Longbow needs {"type":"SkillLevel","skillID":"Ranged","level":5} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+newmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 114 of 185 at 28.03 h, takes 0.299 h | Steel_Arrows needs {"type":"SkillLevel","skillID":"Ranged","level":5} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+newmod | FIND same twice | g0 m_early-all40 | all 40 hop 0 | step 132 of 185 at 30.69 h, takes 0.077 h | differs in prayers,ch,meal: combat:Tentacle:Stab until {"t":"xp","skill":"Prayer","xp":650.001,"level":7} (4.6 min), then combat:Tentacle:Stab until {"t":"xp","skill":"Prayer","xp":1154,"level":10} (8.7 min)
+newmod | FIND same twice | g0 m_early-all40 | all 40 hop 0 | step 138 of 185 at 32.71 h, takes 1.424 h | differs in prayers,ch: combat:Tentacle:Slash until {"t":"xp","skill":"Strength","xp":61512,"level":45} (85.4 min), then combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":14833,"level":31} (102.0 min)
+newmod | FIND tiny step | g0 m_early-all40 | all 40 hop 0 | step 184 of 185 at 45.28 h, takes 0.002 h | Bronze_Platebody until {"t":"xp","skill":"Smithing","xp":37224,"level":40} 8.7 s, n 4.4
+newmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 92 of 185 at 25.81 h, takes 0.097 h | Raw_Salmon: 358 sold at step 22, 5.8 min to collect 301
+newmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 128 of 185 at 29.58 h, takes 0.025 h | Iron_Arrows: 4 sold at step 97, 1.5 min to collect 674
+newmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 149 of 185 at 40.03 h, takes 0.037 h | Steel_Bar: 1 sold at step 121, 2.2 min to collect 150
+newmod | g0 m_early-all40 | all 40 | first slots 2>21>29>36 3.5 s 45.1 h, 3 plans, 45.3 h 185 steps (of the first 20: 0 under a minute, 3 twice) | 31 s
+newmod | FOUND in 185 steps: [["names what is not there",1],["bank over full",138],["can not wear",5],["same twice",2],["tiny step",1],["sold, then collected",3]]
+newmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 3.5 s, anew 0 s, 32 s of CPU
