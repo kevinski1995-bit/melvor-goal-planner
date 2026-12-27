@@ -1,0 +1,9 @@
+0 2026-12-27T12:40:08 machine 8
+mod6 | FIND names what is not there | g18 m_thief-thief70 | Thieving 70 hop 0 | step 7 of 55 at 0.71 h, takes 0.309 h | gear Thievers_Cape (0.78, later 1.08) for MARAUDER until {"t":"gp","qty":115298}
+mod6 | FIND names what is not there | g18 m_thief-thief70 | Thieving 70 hop 0 | step 46 of 55 at 12.73 h, takes 0.881 h | gear Boots_Of_Stealth (0.93, later 1.01) for ASSISTANT_COOK until {"t":"gp","qty":714072}
+mod6 | FIND names what is not there | g18 m_thief-thief70 | Thieving 70 hop 0 | step 53 of 55 at 17.29 h, takes 3.111 h | gear Chapeau_Noir (0.96, later 1.11) for FISHERMAN until {"t":"xp","skill":"Thieving","xp":627128.9635907058,"level":68}
+mod6 | FIND same twice | g18 m_thief-thief70 | Thieving 70 hop 0 | step 15 of 55 at 2.34 h, takes 0.492 h | differs in gear,food: ASSISTANT_COOK until {"t":"gp","qty":116602} (29.5 min), then ASSISTANT_COOK until {"t":"gp","qty":117548} (0.4 min)
+mod6 | FIND earns too much | g18 m_thief-thief70 | Thieving 70 hop 0 | step 55 of 55 at 20.4 h, takes 2.554 h | steps for GP 333 min bring 1217785, 1194533 left at the end
+mod6 | g18 m_thief-thief70 | Thieving 70 | first slots 12>20>44 3.1 s 24.8 h, 6 plans, 23.0 h 55 steps (of the first 20: 1 under a minute, 12 twice) | 26 s
+mod6 | FOUND in 55 steps: [["names what is not there",3],["same twice",1],["earns too much",1]]
+mod6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 12, slowest first plan 3.1 s, anew 0 s, 28 s of CPU
