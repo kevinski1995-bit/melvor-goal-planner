@@ -1,0 +1,14 @@
+0 2026-12-27T11:25:35 machine 12
+newsum8 | FIND bank over full | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 93 of 98 at 61.45 h, takes 0 h | 48.0 of 45
+newsum8 | FIND bank over full | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 94 of 98 at 61.45 h, takes 1.203 h | 49.0 of 45
+newsum8 | FIND bank over full | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 95 of 98 at 62.65 h, takes 0.007 h | 51.0 of 45
+newsum8 | FIND bank over full | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 96 of 98 at 62.66 h, takes 0.77 h | 51.0 of 45
+newsum8 | FIND same twice | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 43 of 98 at 39.91 h, takes 1.881 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.9 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+newsum8 | FIND tiny step | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 35 of 98 at 34.34 h, takes 0 h | Adamantite_Ore&Tin_Ore until {"t":"gp","qty":700001} 0.7 s, n 1.0
+newsum8 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 98 at 16.96 h, takes 4.744 h | Iron_Ore: 3 sold at step 8, 284.7 min to collect 20697
+newsum8 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 49 of 98 at 42.81 h, takes 0.716 h | Mithril_Ore: 139 sold at step 39, 43.0 min to collect 2865
+newsum8 | FIND sold, then collected | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 50 of 98 at 43.53 h, takes 3.191 h | Coal_Ore: 95 sold at step 8, 191.5 min to collect 11459
+newsum8 | FIND trains more than needed | g5 new | Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 95 of 98 at 62.65 h, takes 0.007 h | Fishing to 76, needed 55, 298 min in all
+newsum8 | g5 new | Cooking 80 + Mining 80 + Smithing 80 | first slots 0>9>19>25 1.9 s 101.6 h, 5 plans, 100.2 h 98 steps (of the first 20: 2 under a minute, 7 twice) | 40 s
+newsum8 | FOUND in 98 steps: [["bank over full",6],["same twice",1],["tiny step",1],["sold, then collected",3],["trains more than needed",1]]
+newsum8 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 7, slowest first plan 1.9 s, anew 0 s, 42 s of CPU
