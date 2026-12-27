@@ -1,0 +1,40 @@
+[
+ {
+  "kind": "do",
+  "start_s": 0.0,
+  "dur_s": 346.200001,
+  "skill": "melvorD:Woodcutting",
+  "action": "Normal",
+  "action_id": "melvorD:Normal",
+  "variant": "",
+  "gear": [],
+  "potion": null,
+  "tablets": [],
+  "until": [
+   {
+    "type": "level",
+    "skill": "melvorD:Woodcutting",
+    "level": 10
+   }
+  ],
+  "nr": 1
+ },
+ {
+  "kind": "do",
+  "start_s": 346.200001,
+  "dur_s": 884.2666667777778,
+  "skill": "melvorD:Woodcutting",
+  "action": "Oak",
+  "action_id": "melvorD:Oak",
+  "variant": "",
+  "gear": [],
+  "potion": null,
+  "tablets": [],
+  "until": [
+   {
+    "type": "goal"
+   }
+  ],
+  "nr": 2
+ }
+]
