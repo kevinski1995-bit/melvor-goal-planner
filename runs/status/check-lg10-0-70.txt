@@ -1,0 +1,34 @@
+0 2026-12-27T18:06:30 machine 34
+newx s19 | FIND same twice | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 58 of 96 at 18.85 h, takes 0.181 h | differs in food,easy: ASSISTANT_COOK until {"t":"gp","qty":44150} (10.9 min), then ASSISTANT_COOK until {"t":"gp","qty":120658} (20.1 min)
+newx s19 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 41 of 96 at 5.71 h, takes 2.019 h | Strawberry_Seed 1252, left over 1252, 691 min
+newx s19 | FIND earns too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 96 of 96 at 38.55 h, takes 0.436 h | steps for GP 303 min bring 956161, 1167573 left at the end
+newx s19 | FIND made for nobody | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 46 of 96 at 8.33 h, takes 7.745 h | Strawberry_Seed 1057.18, 464.7 min
+newx s19 | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 | first slots 68>69 5.6 s 42.2 h, 5 plans, 39.0 h 96 steps (of the first 20: 5 under a minute, 0 twice) | 42 s
+newx s19 | FOUND in 96 steps: [["same twice",1],["collects too much",1],["earns too much",1],["made for nobody",1]]
+newx s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 5.6 s, anew 0 s, 44 s of CPU
+oldp s19 | FIND trains more than needed | g8 stC46 | 20 Diamond + 50 Runite_Ore hop 0 | step 25 of 33 at 5.37 h, takes 0.616 h | Thieving to 59, needed 57, 140 min in all
+oldp s19 | FIND trains more than needed | g8 stC46 | 20 Diamond + 50 Runite_Ore hop 0 | step 31 of 33 at 8.24 h, takes 0.519 h | Mining to 34, needed 30, 31 min in all
+oldp s19 | g8 stC46 | 20 Diamond + 50 Runite_Ore | first 3.8 s 11.2 h, 8 plans, 9.0 h 33 steps (of the first 20: 0 under a minute, 10 twice) | 40 s
+oldp s19 | FOUND in 33 steps: [["trains more than needed",2]]
+oldp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 10, slowest first plan 3.8 s, anew 0 s, 42 s of CPU
+newx s20 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 18 of 19 at 5.75 h, takes 0.147 h | Fishing to 42, needed 40, 17 min in all
+newx s20 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>13 4.7 s 8.1 h, 6 plans, 6.3 h 19 steps (of the first 20: 0 under a minute, 2 twice) | 40 s
+newx s20 | FOUND in 19 steps: [["trains more than needed",1]]
+newx s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4.7 s, anew 0 s, 41 s of CPU
+oldm s19 | FIND same twice | g1 m_early-cook45 | Cooking 45 hop 0 | step 8 of 16 at 0.84 h, takes 0.127 h | differs in : Normal until {"t":"item","item":"Normal_Logs","qty":230} (7.6 min), then Normal until {"t":"item","item":"Normal_Logs","qty":500} (11.9 min)
+oldm s19 | g1 m_early-cook45 | Cooking 45 | first slots 2>8 1.5 s 3.5 h, 4 plans, 3.5 h 16 steps (of the first 20: 3 under a minute, 1 twice) | 25 s
+oldm s19 | FOUND in 16 steps: [["same twice",1]]
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 1.5 s, anew 0 s, 27 s of CPU
+oldm s19 | g11 m_mid-slay70 | Slayer 70 | first slots 30>56>62 4.5 s 41.5 h, 6 plans, 40.7 h 45 steps (of the first 20: 8 under a minute, 0 twice) | 26 s
+oldm s19 | FOUND in 45 steps: []
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 8, played after a repair 0, twice 0, slowest first plan 4.5 s, anew 0 s, 27 s of CPU
+oldm s20 | FIND tiny step | g4 m_early-thief50 | Thieving 50 hop 0 | step 24 of 33 at 5.74 h, takes 0.001 h | MAN until {"t":"gp","qty":100017} 2.2 s, n 1.0
+oldm s20 | g4 m_early-thief50 | Thieving 50 | first slots 2>10>20 2.3 s 8.0 h, 5 plans, 7.4 h 33 steps (of the first 20: 2 under a minute, 6 twice) | 25 s
+oldm s20 | FOUND in 33 steps: [["tiny step",1]]
+oldm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 6, slowest first plan 2.3 s, anew 0 s, 27 s of CPU
+oldt s20 | FIND tool without use | g21 kko | Firemaking 80 hop 0 | step 11 of 26 at 2.24 h, takes 0 h | shop:Iron_Pickaxe
+oldt s20 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 24 of 26 at 23.3 h, takes 0.493 h | Woodcutting to 64, needed 60, 111 min in all
+oldt s20 | FIND trains more than needed | g21 kko | Firemaking 80 hop 0 | step 20 of 26 at 13.71 h, takes 0.052 h | Herblore to 23, needed 20, 19 min in all
+oldt s20 | g21 kko | Firemaking 80 | first 2.9 s 34.2 h, 6 plans, 33.5 h 26 steps (of the first 20: 2 under a minute, 1 twice) | 27 s
+oldt s20 | FOUND in 26 steps: [["tool without use",1],["trains more than needed",2]]
+oldt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 2.9 s, anew 0 s, 28 s of CPU
