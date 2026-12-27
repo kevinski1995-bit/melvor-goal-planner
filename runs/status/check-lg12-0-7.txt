@@ -1,0 +1,16 @@
+0 2026-12-27T18:40:08 machine 7
+newb s41 | FIND same twice | g3 kko | all 70 hop 0 | step 209 of 410 at 82.24 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+newb s41 | FIND same twice | g3 kko | all 70 hop 0 | step 266 of 410 at 126.61 h, takes 0.428 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s41 | FIND same twice | g3 kko | all 70 hop 0 | step 276 of 410 at 127.72 h, takes 0.485 h | differs in food,ch,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s41 | FIND same twice | g3 kko | all 70 hop 0 | step 282 of 410 at 129.46 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+newb s41 | FIND collects too much | g3 kko | all 70 hop 0 | step 276 of 410 at 127.72 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s41 | FIND earns too much | g3 kko | all 70 hop 0 | step 410 of 410 at 238.72 h, takes 0.005 h | steps for GP 1992 min bring 6497524, 2501294 left at the end
+newb s41 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 229 of 410 at 104.03 h, takes 0.261 h | Ruby: 2 sold at step 192, 15.7 min to collect 71
+newb s41 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 325 of 410 at 163.05 h, takes 0.393 h | Coal_Ore: 2 sold at step 180, 23.6 min to collect 12856
+newb s41 | g3 kko | all 70 | first slots 48>51>62 7.2 s 239.1 h, 7 plans, 238.7 h 410 steps (of the first 20: 5 under a minute, 1 twice) | 107 s
+newb s41 | FOUND in 410 steps: [["same twice",6],["collects too much",1],["earns too much",1],["sold, then collected",2]]
+newb s41 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 7.2 s, anew 0 s, 109 s of CPU
+newm s21 | g15 m_thief-herb40 | Herblore 40 | first slots 12>24 1.8 s 4.5 h, 6 plans, 3.9 h 22 steps (of the first 20: 3 under a minute, 0 twice) | 25 s
+newm s21 | FOUND in 22 steps: []
+newm s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 1.8 s, anew 0 s, 27 s of CPU
+

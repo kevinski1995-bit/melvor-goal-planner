@@ -1,0 +1,11 @@
+0 2026-12-27T18:39:54 machine 7
+newx s21 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 18 of 19 at 5.53 h, takes 0.406 h | Fishing to 42, needed 40, 48 min in all
+newx s21 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>10 5.8 s 8.2 h, 7 plans, 6.4 h 19 steps (of the first 20: 1 under a minute, 3 twice) | 41 s
+newx s21 | FOUND in 19 steps: [["trains more than needed",1]]
+newx s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5.8 s, anew 0 s, 43 s of CPU
+newp s21 | g14 new | 300 Leather + 300 Raw_Beef | first 3.6 s 1.0 h, 5 plans, 1.1 h 11 steps (of the first 20: 5 under a minute, 0 twice) | 41 s
+newp s21 | FOUND in 11 steps: []
+newp s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 43 s of CPU
+newt s21 | g19 kko | Crafting 80 | first 2.4 s 19.3 h, 4 plans, 18.4 h 83 steps (of the first 20: 1 under a minute, 10 twice) | 28 s
+newt s21 | FOUND in 83 steps: []
+newt s21 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 10, slowest first plan 2.4 s, anew 0 s, 29 s of CPU
