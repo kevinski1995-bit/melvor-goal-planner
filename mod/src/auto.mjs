@@ -550,11 +550,16 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (b.dungeon === G.EVENT) { const r = event(b); if (r === false) failed(b); else if (r) fails = 0; return } if (b.kind === 'combat' && game.combat.isEventActive) return pause('a_event')      // the game allows no other fight as long as the event is on
     const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
     if ((out(b) || part < 0.98 && dips(b)) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
-    if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }
+    if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { if (unlucky(b)) return; Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }
     const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else { earn = short(b); want = earn ? null : lacking(b); if (want && bring()) return; failed(b) }
   }
   function failed(b) { fails++; if (fails === 4 || fails === 12) recalc(); if (fails > 20) { const m = b.k === 'do' && lacking(b); detour(b, m ? { why: 'y_lack', i: m.item.id, n: m.n } : cause || { why: 'y_other' }) } }
   /* a step that cannot be done is put off for ten minutes, and the first later one that can be done goes ahead: it never stands still for want of the player. S.skip: which one, and why */
+  /* bad luck: three times as many tries as planned, ten minutes more, and still nothing. Another step goes ahead for an hour, if there is one, then it is tried again */
+  function unlucky(b) {
+    const n = b.n > 0 ? G.dry(b) : 0; if (n < Math.max(30, 3 * b.n) || (n - b.n) * b.dt / b.n < 600 || around({ ...S.plan, ptr: S.plan.blocks.indexOf(b) }, false) < 0) return false
+    G.finished(b); detour(b, { why: 'y_luck', i: b.cond.item, n }, 3600); return true
+  }
   const off = new Map(), barred = (b) => (off.get(mark(b)) || 0) > Date.now()
   function detour(b, x, sec = 600) { off.set(mark(b), Date.now() + sec * 1000); S.skip = { ...x, b }; fails = 0; fled = 0; earn = 0; want = null; cause = null; dry = 0; changed() }
   function can(b) {

@@ -192,6 +192,8 @@ export function begun(b) {
   const l = S.steps ||= {}, k = stepKey(b); if (!l[k]) { const old = Object.keys(l); if (old.length > 7) delete l[old[0]]; l[k] = { v: value(b, stock()), n: 0, runs: runs_(b) } } return l[k]
 }
 export const finished = (b) => { if (b.k !== 'buy' && S.steps) delete S.steps[stepKey(b)] }
+/* how often a step for an item was tried without getting a single one: a rare find, which the planner counts with its mean */
+export function dry(b) { if (b.k !== 'do' || !b.cond || b.cond.t !== 'item') return 0; const s = begun(b); return value(b, stock()) > s.v + 1e-6 ? 0 : b.kind === 'combat' ? runs_(b) - s.runs : s.n }
 /* one action of a skill is over; two trees or rocks at once count by the first tree and by every rock */
 export function count(skillId, a) {
   const b = S.plan && S.plan.blocks[S.plan.ptr]; if (!b || b.k === 'buy' || b.kind === 'combat' || b.kind === 'course' || b.skill !== skillId || activity(b).state !== 'match') return
