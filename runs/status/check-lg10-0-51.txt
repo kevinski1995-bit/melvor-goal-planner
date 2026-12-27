@@ -1,0 +1,37 @@
+0 2026-12-27T18:05:58 machine 30
+olds s19 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 85 of 109 at 51.32 h, takes 0.017 h | differs in inp,each: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":318} (1.0 min), then Ent until {"t":"time"} (7.8 min)
+olds s19 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 105 of 109 at 80.21 h, takes 0.02 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":365} (1.2 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1467} (3.7 min)
+olds s19 | FIND collects too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 45 of 109 at 18.13 h, takes 0.159 h | Burnt_Cave_Fish 0, left over 1, 10 min
+olds s19 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 109 of 109 at 80.74 h, takes 2.067 h | steps for GP 609 min bring 2738027, 7750429 left at the end
+olds s19 | FIND sold, then collected | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 92 of 109 at 60.52 h, takes 0.231 h | Raw_Herring: 7 sold at step 61, 13.9 min to collect 300
+olds s19 | FIND sold, then collected | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 101 of 109 at 78.76 h, takes 0.582 h | Raw_Shark: 191 sold at step 67, 34.9 min to collect 2158
+olds s19 | FIND trains more than needed | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 54 of 109 at 19.37 h, takes 0.277 h | Firemaking to 35, needed 30, 17 min in all
+olds s19 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>69 2.6 s 97.5 h, 9 plans, 82.8 h 109 steps (of the first 20: 0 under a minute, 10 twice) | 42 s
+olds s19 | FOUND in 109 steps: [["same twice",2],["collects too much",1],["earns too much",1],["sold, then collected",2],["trains more than needed",1]]
+olds s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 10, slowest first plan 2.6 s, anew 0 s, 43 s of CPU
+newx s19 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 10 of 24 at 7.83 h, takes 0.425 h | differs in stock,gear: Fire_Rune until {"t":"item","item":"Fire_Rune","qty":2467} (25.5 min), then Fire_Rune until {"t":"item","item":"Fire_Rune","qty":68419} (367.9 min)
+newx s19 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 18 of 24 at 28.66 h, takes 0.098 h | differs in gear: Lava_Rune until {"t":"xp","skill":"Runecrafting","xp":412008.47880872036,"level":64} (5.9 min), then Lava_Rune until {"t":"xp","skill":"Runecrafting","xp":1210421,"level":75} (478.3 min)
+newx s19 | FIND trains more than needed | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 4 of 24 at 0 h, takes 2.554 h | Mining to 53, needed 50, 153 min in all
+newx s19 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 6.2 s 67.3 h, 4 plans, 52.3 h 24 steps (of the first 20: 0 under a minute, 1 twice) | 40 s
+newx s19 | FOUND in 24 steps: [["same twice",2],["trains more than needed",1]]
+newx s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6.2 s, anew 0 s, 42 s of CPU
+olds s20 | FIND earns too much | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 43 of 43 at 49.92 h, takes 23.746 h | steps for GP 506 min bring 1007277, 4656451 left at the end
+olds s20 | FIND gloves in stock | g3 stC52 | Thieving 80 + Woodcutting 80 hop 0 | step 6 of 43 at 8.44 h, takes 0 h | 8500 charges of Thieving_Gloves after 506 min of MAN for money, the next step uses 6705
+olds s20 | g3 stC52 | Thieving 80 + Woodcutting 80 | first slots 68>80 1.9 s 77.4 h, 4 plans, 73.7 h 43 steps (of the first 20: 0 under a minute, 3 twice) | 41 s
+olds s20 | FOUND in 43 steps: [["earns too much",1],["gloves in stock",1]]
+olds s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 1.9 s, anew 0 s, 42 s of CPU
+newp s20 | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune | first 4.4 s 1.9 h, 4 plans, 1.6 h 10 steps (of the first 20: 2 under a minute, 0 twice) | 40 s
+newp s20 | FOUND in 10 steps: []
+newp s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 4.4 s, anew 0 s, 41 s of CPU
+oldm s19 | g14 m_thief-gp5m | 5000000 GP | first 1.6 s 19.3 h, 4 plans, 18.5 h 4 steps | 25 s
+oldm s19 | FOUND in 4 steps: []
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.6 s, anew 0 s, 26 s of CPU
+oldm s20 | FIND same twice | g7 m_fresh-shark | 200 Shark hop 0 | step 33 of 47 at 8.15 h, takes 0.037 h | differs in gear,food: CHEF until {"t":"gp","qty":116155} (2.2 min), then CHEF until {"t":"gp","qty":127947} (5.7 min)
+oldm s20 | FIND collects too much | g7 m_fresh-shark | 200 Shark hop 0 | step 2 of 47 at 0.08 h, takes 0.119 h | Tin_Ore 117, left over 92, 6 min
+oldm s20 | FIND earns too much | g7 m_fresh-shark | 200 Shark hop 0 | step 47 of 47 at 12.3 h, takes 0.338 h | steps for GP 210 min bring 274093, 124684 left at the end
+oldm s20 | FIND trains more than needed | g7 m_fresh-shark | 200 Shark hop 0 | step 43 of 47 at 10.59 h, takes 0.881 h | Thieving to 53, needed 34, 337 min in all
+oldm s20 | FIND gloves in stock | g7 m_fresh-shark | 200 Shark hop 0 | step 39 of 47 at 9.55 h, takes 0 h | 1000 charges of Thieving_Gloves after 15 min of MAN for money, the next step uses 389
+oldm s20 | g7 m_fresh-shark | 200 Shark | first slots 0>8>29 2.3 s 16.5 h, 6 plans, 12.6 h 47 steps (of the first 20: 1 under a minute, 1 twice) | 26 s
+oldm s20 | FOUND in 47 steps: [["same twice",1],["collects too much",1],["earns too much",1],["trains more than needed",1],["gloves in stock",1]]
+oldm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 2.3 s, anew 0 s, 27 s of CPU
+

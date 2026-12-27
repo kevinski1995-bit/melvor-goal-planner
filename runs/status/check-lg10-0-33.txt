@@ -1,0 +1,32 @@
+0 2026-12-27T18:06:27 machine 30
+oldv s19 | FIND earns too much | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds +
+oldv s19 | FIND trains more than needed | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tre
+oldv s19 | g1 stC52 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 
+oldv s19 | FOUND in 61 steps: [["earns too much",1],["trains more than needed",1]]
+oldv s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.4 s, anew 0 s, 62 s of CPU
+oldp s19 | FIND earns too much | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 79 of 79 at 40.89 h, takes 1.313 h | steps for GP 332 min bring 883622, 874388 left at the end
+oldp s19 | FIND trains more than needed | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds hop 0 | step 77 of 79 at 38.16 h, takes 2.724 h | Thieving to 65, needed 54, 286 min in all
+oldp s19 | g10 stC58 | 60 Magic_Tree_Seed + 60 Yew_Tree_Seed + 60 Maple_Tree_Seed + 60 Apple_Tree_Seeds | first slots 68>69 13.7 s 50.4 h, 4 plans, 42.2 h 79 steps (of the first 20: 4 under a minute, 0 twice) | 51 s
+oldp s19 | FOUND in 79 steps: [["earns too much",1],["trains more than needed",1]]
+oldp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 13.7 s, anew 0 s, 52 s of CPU
+newx s20 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 5 of 30 at 2.55 h, takes 0.146 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":15772} (8.7 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":15901} (142.3 min)
+newx s20 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 10 of 30 at 5.22 h, takes 0.25 h | differs in stock: Fire_Rune until {"t":"item","item":"Fire_Rune","qty":1207} (15.0 min), then Fire_Rune until {"t":"item","item":"Fire_Rune","qty":69610} (384.3 min)
+newx s20 | FIND tiny step | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 23 of 30 at 34.93 h, takes 0.002 h | Silver_Ore&Iron_Ore until {"t":"xp","skill":"Mining","xp":101333,"level":50} 6.3 s, n 2.6
+newx s20 | FIND trains more than needed | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 23 of 30 at 34.93 h, takes 0.002 h | Mining to 53, needed 50, 153 min in all
+newx s20 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 6 s 67.2 h, 4 plans, 52.3 h 30 steps (of the first 20: 1 under a minute, 3 twice) | 41 s
+newx s20 | FOUND in 30 steps: [["same twice",2],["tiny step",1],["trains more than needed",1]]
+newx s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 6 s, anew 0 s, 43 s of CPU
+oldm s19 | g3 m_early-smith40 | Smithing 40 | first 1.8 s 1.6 h, 4 plans, 1.6 h 4 steps | 25 s
+oldm s19 | FOUND in 4 steps: []
+oldm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.8 s, anew 0 s, 27 s of CPU
+newt s19 | FIND sold, then collected | g4 kko | Cooking 90 hop 0 | step 55 of 73 at 10.72 h, takes 23.972 h | Raw_Shark: 504 sold at step 49, 1438.3 min to collect 18487
+newt s19 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 10 of 73 at 0.33 h, takes 0.137 h | Mining to 24, needed 15, 17 min in all
+newt s19 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 18 of 73 at 1.07 h, takes 0.686 h | Astrology to 47, needed 40, 71 min in all
+newt s19 | FIND trains more than needed | g4 kko | Cooking 90 hop 0 | step 66 of 73 at 48.86 h, takes 0.062 h | Woodcutting to 47, needed 45, 77 min in all
+newt s19 | g4 kko | Cooking 90 | first 2.4 s 97.0 h, 5 plans, 90.7 h 73 steps (of the first 20: 1 under a minute, 0 twice) | 26 s
+newt s19 | FOUND in 73 steps: [["sold, then collected",1],["trains more than needed",3]]
+newt s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 0 s, 27 s of CPU
+newm s20 | g16 m_thief-runeplate | 1 Rune_Platebody | first slots 12>19>26 3 s 15.2 h, 5 plans, 11.4 h 34 steps (of the first 20: 7 under a minute, 0 twice) | 27 s
+newm s20 | FOUND in 34 steps: []
+newm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 3 s, anew 0 s, 28 s of CPU
+

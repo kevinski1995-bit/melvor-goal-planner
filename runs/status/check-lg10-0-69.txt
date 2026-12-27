@@ -1,0 +1,36 @@
+0 2026-12-27T18:06:21 machine 30
+oldx s19 | FIND same twice | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 56 of 86 at 17.44 h, takes 0.178 h | differs in food,easy: ASSISTANT_COOK until {"t":"gp","qty":40986} (10.7 min), then ASSISTANT_COOK until {"t":"gp","qty":137113} (24.6 min)
+oldx s19 | FIND tiny step | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 19 of 86 at 2.16 h, takes 0.001 h | Iron_2H_Sword until {"t":"xp","skill":"Smithing","xp":9730.001,"level":27} 3.4 s, n 1.7
+oldx s19 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 36 of 86 at 4.93 h, takes 0.149 h | Bones 92, left over 334, 9 min
+oldx s19 | FIND collects too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 42 of 86 at 5.67 h, takes 2.019 h | Strawberry_Seed 1055, left over 1055, 599 min
+oldx s19 | FIND earns too much | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 86 of 86 at 34.74 h, takes 4.393 h | steps for GP 492 min bring 1162176, 1380074 left at the end
+oldx s19 | FIND made for nobody | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 hop 0 | step 45 of 86 at 7.94 h, takes 7.969 h | Strawberry_Seed 1057.18, 478.1 min
+oldx s19 | g3 stC52 | 30 Magic_Tree_Seed + 50 Dragon_Bones + Thieving 70 | first slots 68>69 6 s 43.2 h, 5 plans, 39.1 h 86 steps (of the first 20: 4 under a minute, 0 twice) | 45 s
+oldx s19 | FOUND in 86 steps: [["same twice",1],["tiny step",1],["collects too much",2],["earns too much",1],["made for nobody",1]]
+oldx s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 6 s, anew 0 s, 46 s of CPU
+newp s19 | FIND same twice | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune hop 0 | step 7 of 8 at 1.57 h, takes 0.013 h | differs in easy: Chaos_Rune until {"t":"xp","skill":"Runecrafting","xp":22782.833070494355,"level":35} (0.8 min), then Chaos_Rune until {"t":"item","item":"Chaos_Rune","qty":300} (5.0 min)
+newp s19 | g7 kko | 500 Air_Rune + 500 Fire_Rune + 300 Chaos_Rune | first 4.6 s 1.9 h, 4 plans, 1.7 h 8 steps (of the first 20: 1 under a minute, 1 twice) | 40 s
+newp s19 | FOUND in 8 steps: [["same twice",1]]
+newp s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 4.6 s, anew 0 s, 42 s of CPU
+oldx s20 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 20 of 21 at 5.52 h, takes 0.403 h | Fishing to 42, needed 40, 38 min in all
+oldx s20 | FIND trains more than needed | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster hop 0 | step 15 of 21 at 1.83 h, takes 0.171 h | Mining to 38, needed 30, 25 min in all
+oldx s20 | g4 new | 10 Diamond + 1000 Coal_Ore + 200 Raw_Lobster | first slots 0>16 5.1 s 8.1 h, 6 plans, 6.4 h 21 steps (of the first 20: 1 under a minute, 2 twice) | 41 s
+oldx s20 | FOUND in 21 steps: [["trains more than needed",2]]
+oldx s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 5.1 s, anew 0 s, 43 s of CPU
+newm s19 | FIND collects too much | g0 m_early-all40 | all 40 hop 0 | step 3 of 168 at 0.19 h, takes 0.308 h | Stardust 18, left over 15, 15 min
+newm s19 | FIND earns too much | g0 m_early-all40 | all 40 hop 0 | step 168 of 168 at 38.45 h, takes 0.018 h | steps for GP 139 min bring 25560, 49121 left at the end
+newm s19 | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 150 of 168 at 36.82 h, takes 0.083 h | Steel_Bar: 1 sold at step 41, 5.0 min to collect 258
+newm s19 | g0 m_early-all40 | all 40 | first slots 2>18>24 3 s 38.5 h, 3 plans, 38.5 h 168 steps (of the first 20: 2 under a minute, 0 twice) | 33 s
+newm s19 | FOUND in 168 steps: [["collects too much",1],["earns too much",1],["sold, then collected",1]]
+newm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3 s, anew 0 s, 34 s of CPU
+newm s19 | FIND trains more than needed | g10 m_mid-gp50m | 50000000 GP hop 0 | step 1 of 4 at 0 h, takes 10.725 h | Herblore to 96, needed 71, 644 min in all
+newm s19 | g10 m_mid-gp50m | 50000000 GP | first 2.1 s 61.9 h, 5 plans, 60.7 h 4 steps | 25 s
+newm s19 | FOUND in 4 steps: [["trains more than needed",1]]
+newm s19 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.1 s, anew 0 s, 27 s of CPU
+newm s20 | g3 m_early-smith40 | Smithing 40 | first 1.5 s 1.6 h, 3 plans, 1.6 h 4 steps | 25 s
+newm s20 | FOUND in 4 steps: []
+newm s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.5 s, anew 0 s, 26 s of CPU
+newt s20 | FIND trains more than needed | g20 kko | Fletching 80 hop 0 | step 10 of 25 at 3.28 h, takes 1.77 h | Woodcutting to 64, needed 50, 275 min in all
+newt s20 | g20 kko | Fletching 80 | first 2.2 s 40.7 h, 5 plans, 40.6 h 25 steps | 25 s
+newt s20 | FOUND in 25 steps: [["trains more than needed",1]]
+newt s20 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 27 s of CPU
