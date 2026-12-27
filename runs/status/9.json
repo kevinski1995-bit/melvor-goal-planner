@@ -1,13 +1,13 @@
 {
- "time": "2026-12-27T18:34",
- "stage": "check",
+ "time": "2026-12-27T18:39",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 5,
- "free": 12.6,
+ "jobs": 1,
+ "load": 4,
+ "free": 13.9,
  "plans": [
-  "18:28:33 fire30     0.593 -> 0.593 h 9 blocks 10758  0.6",
   "18:29:03 fire40     1.455 -> 1.455 h 13 blocks 4160",
-  "18:29:33 own_astro_Terra_u1_4 31.250 -> 31.250 h 3 blocks 9200"
+  "18:29:33 own_astro_Terra_u1_4 31.250 -> 31.250 h 3 blocks 9200",
+  "18:39:07 round 0: 594 goals, 30 s each"
  ]
 }
