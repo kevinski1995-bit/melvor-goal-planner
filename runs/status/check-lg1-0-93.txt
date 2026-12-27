@@ -1,0 +1,21 @@
+0 2026-12-27T12:40:46 machine 3
+sum6 | FIND names what is not there | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 111 of 175 at 72.49 h, takes 4.957 h | gear Pirates_Lost_Ring (0.69, later 1.05) for Raw_Fanfish until {"t":"xp","skill":"Fishing","xp":1210421,"level":75}
+sum6 | FIND bank over full | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 163 of 175 at 123.4 h, takes 0.737 h | 63.7 of 61
+sum6 | FIND bank over full | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 164 of 175 at 124.13 h, takes 5.97 h | 63.7 of 61
+sum6 | FIND bank over full | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 165 of 175 at 130.1 h, takes 5.316 h | 63.7 of 61
+sum6 | FIND bank over full | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 166 of 175 at 135.42 h, takes 0.404 h | 64.7 of 61
+sum6 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 45 of 175 at 40.54 h, takes 1.875 h | differs in gear: Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1313214.46,"level":75} (112.5 min), then Iron_Platebody until {"t":"xp","skill":"Smithing","xp":1351316.98,"level":76} (12.7 min)
+sum6 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 70 of 175 at 55.01 h, takes 0.077 h | differs in stock: Raw_Sardine until {"t":"xp","skill":"Fishing","xp":801,"level":8} (4.6 min), then Raw_Sardine until {"t":"xp","skill":"Fishing","xp":1154,"level":10} (4.0 min)
+sum6 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 100 of 175 at 66.15 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.4 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min)
+sum6 | FIND same twice | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 101 of 175 at 66.15 h, takes 0.023 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.4 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":793} (0.9 min)
+sum6 | FIND earns too much | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 175 of 175 at 142.03 h, takes 0.459 h | steps for GP 1572 min bring 0, 19956 left at the end
+sum6 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 29 of 175 at 17.46 h, takes 4.812 h | Iron_Ore: 3 sold at step 8, 288.7 min to collect 20983
+sum6 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 51 of 175 at 43.42 h, takes 0.717 h | Mithril_Ore: 128 sold at step 38, 43.0 min to collect 2865
+sum6 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 52 of 175 at 44.14 h, takes 3.189 h | Coal_Ore: 95 sold at step 8, 191.3 min to collect 11459
+sum6 | FIND sold, then collected | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 118 of 175 at 83.11 h, takes 0.253 h | Iron_Ore: 5 sold at step 44, 15.2 min to collect 1998
+sum6 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 63 of 175 at 52.96 h, takes 0.213 h | Astrology to 42, needed 20, 24 min in all
+sum6 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 159 of 175 at 102.22 h, takes 13.595 h | Fishing to 91, needed 85, 2070 min in all
+sum6 | FIND trains more than needed | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 hop 0 | step 104 of 175 at 66.46 h, takes 0.416 h | Woodcutting to 43, needed 35, 180 min in all
+sum6 | g4 new | Summoning 80 + Cooking 80 + Mining 80 + Smithing 80 | first slots 0>26>35>41 5.5 s 160.6 h, 4 plans, 142.5 h 175 steps (of the first 20: 2 under a minute, 5 twice) | 47 s
+sum6 | FOUND in 175 steps: [["names what is not there",1],["bank over full",13],["same twice",6],["earns too much",1],["sold, then collected",8],["trains more than needed",3]]
+sum6 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 5, slowest first plan 5.5 s, anew 0 s, 49 s of CPU
