@@ -1,0 +1,31 @@
+0 2026-12-27T19:29:42 machine 30
+newb s55 | STAGES 3.9 s first 130.29 | 5.6 s better 128.76 | 13.4 s better 126.88 | 34.4 s better 126.90 | 45.7 s better 126.23 | 65 s better 125.94 | 84.7 s better 125.56 | 104.9 s done 125.54
+newb s55 | FIND bank over full | g2 kko | all 60 hop 0 | step 238 of 324 at 82.49 h, takes 5.659 h | 73 of 72
+newb s55 | FIND same twice | g2 kko | all 60 hop 0 | step 50 of 324 at 22.23 h, takes 0.377 h | differs in easy: GOLBIN until {"t":"gp","qty":2525242} (22.6 min), then GOLBIN until {"t":"gp","qty":2611812} (16.4 min)
+newb s55 | FIND same twice | g2 kko | all 60 hop 0 | step 51 of 324 at 22.6 h, takes 0.273 h | differs in easy: GOLBIN until {"t":"gp","qty":2611812} (16.4 min), then GOLBIN until {"t":"gp","qty":2735531} (23.3 min)
+newb s55 | FIND same twice | g2 kko | all 60 hop 0 | step 167 of 324 at 56.87 h, takes 0.354 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":445} (21.2 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":638} (16.3 min)
+newb s55 | FIND same twice | g2 kko | all 60 hop 0 | step 171 of 324 at 58.4 h, takes 0.035 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":803} (2.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2966} (7.2 min)
+newb s55 | FIND tiny step | g2 kko | all 60 hop 0 | step 29 of 324 at 6.2 h, takes 0.002 h | MARAUDER until {"t":"item","item":"Thievers_Cape","qty":1} 7.5 s, n 1.7
+newb s55 | FIND collects too much | g2 kko | all 60 hop 0 | step 124 of 324 at 37.74 h, takes 1.791 h | Barbarian_Gloves 1, left over 1, 107 min
+newb s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 244 of 324 at 89.92 h, takes 0.325 h | Iron_Bar: 191 sold at step 231, 19.5 min to collect 2037
+newb s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 252 of 324 at 91.99 h, takes 0.022 h | Oak_Logs: 149 sold at step 231, 1.3 min to collect 500
+newb s55 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 261 of 324 at 93.85 h, takes 0.853 h | Raw_Anglerfish: 57 sold at step 257, 51.2 min to collect 542
+newb s55 | FIND made for nobody | g2 kko | all 60 hop 0 | step 124 of 324 at 37.74 h, takes 1.791 h | Barbarian_Gloves 1.00, 107.5 min
+newb s55 | g2 kko | all 60 | first slots 48>52 3.9 s 130.3 h, 8 plans, 125.5 h 324 steps (of the first 20: 5 under a minute, 1 twice) | 105 s
+newb s55 | FOUND in 324 steps: [["bank over full",1],["same twice",7],["tiny step",1],["collects too much",1],["sold, then collected",3],["made for nobody",1]]
+newb s55 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 3.9 s, anew 0 s, 106 s of CPU
+newb s58 | STAGES 6.1 s first 239.06 | 8.1 s better 238.72 | 17 s better 239.31 | 30.5 s better 239.97 | 43 s better 239.93 | 62.1 s better 238.95 | 73.6 s better 238.30 | 93 s better 238.21 | 104.5 s done 238.20
+newb s58 | FIND bank over full | g3 kko | all 70 hop 0 | step 325 of 412 at 161.93 h, takes 0.56 h | 83 of 82
+newb s58 | FIND same twice | g3 kko | all 70 hop 0 | step 217 of 412 at 81.77 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":236} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.2 min)
+newb s58 | FIND same twice | g3 kko | all 70 hop 0 | step 273 of 412 at 126.15 h, takes 0.428 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s58 | FIND same twice | g3 kko | all 70 hop 0 | step 283 of 412 at 127.27 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s58 | FIND same twice | g3 kko | all 70 hop 0 | step 293 of 412 at 131.33 h, takes 0.534 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (32.0 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (32.2 min)
+newb s58 | FIND tiny step | g3 kko | all 70 hop 0 | step 397 of 412 at 221.56 h, takes 0.001 h | MARAUDER until {"t":"gp","qty":2500001} 2.0 s, n 1.0
+newb s58 | FIND collects too much | g3 kko | all 70 hop 0 | step 283 of 412 at 127.27 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s58 | FIND earns too much | g3 kko | all 70 hop 0 | step 412 of 412 at 237.86 h, takes 0.337 h | steps for GP 1880 min bring 6532755, 2448773 left at the end
+newb s58 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 237 of 412 at 103.61 h, takes 0.18 h | Ruby: 2 sold at step 198, 10.8 min to collect 71
+newb s58 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 330 of 412 at 163.5 h, takes 0.377 h | Coal_Ore: 1 sold at step 186, 22.6 min to collect 12856
+newb s58 | FIND made for nobody | g3 kko | all 70 hop 0 | step 33 of 412 at 8.1 h, takes 2.506 h | Barbarian_Gloves 1.00, 150.4 min
+newb s58 | g3 kko | all 70 | first slots 48>51>62 6.1 s 239.1 h, 9 plans, 238.2 h 412 steps | 105 s
+newb s58 | FOUND in 412 steps: [["bank over full",1],["same twice",5],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",2],["made for nobody",1]]
+newb s58 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6.1 s, anew 0 s, 106 s of CPU
