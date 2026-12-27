@@ -1,0 +1,5 @@
+0 2026-12-27T14:28:40 machine 8
+mod11 | FIND same twice | g2 m_early-gp1m | 1000000 GP hop 0 | step 5 of 6 at 0.42 h, takes 0.237 h | differs in gear,food: MAN until {"t":"gp","qty":10007} (14.2 min), then MAN until {"t":"gp","qty":1000000} (400.7 min)
+mod11 | g2 m_early-gp1m | 1000000 GP | first slots 2>10 1.8 s 7.3 h, 3 plans, 7.3 h 6 steps | 25 s
+mod11 | FOUND in 6 steps: [["same twice",1]]
+mod11 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.8 s, anew 0 s, 27 s of CPU

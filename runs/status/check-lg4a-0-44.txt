@@ -1,0 +1,5 @@
+0 2026-12-27T14:26:01 machine 8
+oldx s1 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 6 of 25 at 3.06 h, takes 1.569 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":14353} (94.2 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":40952} (482.3 min)
+oldx s1 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 8.1 s 67.3 h, 6 plans, 52.2 h 25 steps (of the first 20: 0 under a minute, 2 twice) | 60 s
+oldx s1 | FOUND in 25 steps: [["same twice",1]]
+oldx s1 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 8.1 s, anew 0 s, 62 s of CPU
