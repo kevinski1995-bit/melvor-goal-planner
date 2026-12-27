@@ -1,0 +1,9 @@
+0 2026-12-27T10:56:36 machine 34
+newsum7 | FIND bank over full | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 34 of 61 at 2.63 h, takes 0 h | 90.7 of 88
+newsum7 | FIND bank over full | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 35 of 61 at 2.63 h, takes 0 h | 90.7 of 88
+newsum7 | FIND bank over full | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 36 of 61 at 2.63 h, takes 0.035 h | 90.7 of 88
+newsum7 | FIND bank over full | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 37 of 61 at 2.66 h, takes 0.053 h | 90.8 of 88
+newsum7 | FIND same twice | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 42 of 61 at 5.3 h, takes 0.262 h | differs in food,ch,meal: tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":2158} (15.7 min), then tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":5000} (20.8 min)
+newsum7 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first 2 s 61.5 h, 7 plans, 50.4 h 61 steps (of the first 20: 3 under a minute, 0 twice) | 41 s
+newsum7 | FOUND in 61 steps: [["bank over full",28],["same twice",1]]
+newsum7 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 43 s of CPU

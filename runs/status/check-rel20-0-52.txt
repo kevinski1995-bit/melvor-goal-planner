@@ -1,0 +1,23 @@
+0 2026-12-27T10:54:55 machine 34
+newmod | FIND names what is not there | g0 m_early-all40 | all 40 hop 0 | step 22 of 195 at 5.3 h, takes 0.266 h | gear Jeweled_Necklace (0.65, later 1.06) for MAN until {"t":"gp","qty":20004}
+newmod | FIND names what is not there | g0 m_early-all40 | all 40 hop 0 | step 46 of 195 at 13.12 h, takes 1.181 h | gear Thievers_Cape (0.25, later 1.03) for MARAUDER until {"t":"item","item":"Thievers_Cape","qty":2}
+newmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 52 of 195 at 18.39 h, takes 0 h | 54.1 of 50
+newmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 53 of 195 at 18.39 h, takes 0 h | 54.1 of 50
+newmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 54 of 195 at 18.39 h, takes 0.435 h | 54.1 of 50
+newmod | FIND bank over full | g0 m_early-all40 | all 40 hop 0 | step 55 of 195 at 18.83 h, takes 0.007 h | 56.1 of 50
+newmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 125 of 195 at 28.13 h, takes 0.3 h | Hard_Leather_Boots needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+newmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 125 of 195 at 28.13 h, takes 0.3 h | Hard_Leather_Cowl needs {"type":"SkillLevel","skillID":"Ranged","level":10} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+newmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 125 of 195 at 28.13 h, takes 0.3 h | Oak_Longbow needs {"type":"SkillLevel","skillID":"Ranged","level":5} has 1 for combat:Cow:Accurate until {"t":"xp","skill":"Ranged","xp":2411,"level":15}
+newmod | FIND can not wear | g0 m_early-all40 | all 40 hop 0 | step 150 of 195 at 31.01 h, takes 0.561 h | Adamant_Arrows needs {"type":"SkillLevel","skillID":"Ranged","level":30} has 28 for combat:ConfusedPirate:Longrange until {"t":"xp","skill":"Prayer","xp":2746.001,"level":16}
+newmod | FIND same twice | g0 m_early-all40 | all 40 hop 0 | step 112 of 195 at 26.54 h, takes 0.07 h | differs in gear,prayers,food: combat:Mummy:Magic until {"t":"xp","skill":"Magic","xp":3428.85131792002,"level":17} (4.2 min), then combat:Mummy:Magic until {"t":"xp","skill":"Magic","xp":3473.0606661996308,"level":17} (0.1 min)
+newmod | FIND same twice | g0 m_early-all40 | all 40 hop 0 | step 147 of 195 at 30.77 h, takes 0.078 h | differs in prayers,meal: combat:Tentacle:Stab until {"t":"xp","skill":"Prayer","xp":650.001,"level":7} (4.7 min), then combat:Tentacle:Stab until {"t":"xp","skill":"Prayer","xp":1154,"level":10} (8.7 min)
+newmod | FIND same twice | g0 m_early-all40 | all 40 hop 0 | step 154 of 195 at 32.87 h, takes 1.354 h | differs in prayers,ch: combat:Tentacle:Slash until {"t":"xp","skill":"Strength","xp":61512,"level":45} (81.3 min), then combat:Tentacle:Slash until {"t":"xp","skill":"Prayer","xp":14833,"level":31} (102.0 min)
+newmod | FIND tiny step | g0 m_early-all40 | all 40 hop 0 | step 113 of 195 at 26.61 h, takes 0.002 h | combat:Mummy:Magic until {"t":"xp","skill":"Magic","xp":3473.0606661996308,"level":17} 8.7 s, n 0.4
+newmod | FIND tiny step | g0 m_early-all40 | all 40 hop 0 | step 194 of 195 at 45.07 h, takes 0.002 h | Bronze_Platebody until {"t":"xp","skill":"Smithing","xp":37224,"level":40} 8.7 s, n 4.4
+newmod | FIND earns too much | g0 m_early-all40 | all 40 hop 0 | step 195 of 195 at 45.07 h, takes 0.044 h | steps for GP 227 min bring 81175, 55893 left at the end
+newmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 142 of 195 at 29.67 h, takes 0.025 h | Iron_Arrows: 3 sold at step 122, 1.5 min to collect 674
+newmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 166 of 195 at 40.39 h, takes 0.025 h | Oak_Logs: 4 sold at step 122, 1.5 min to collect 283
+newmod | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 170 of 195 at 40.83 h, takes 0.041 h | Steel_Bar: 4 sold at step 122, 2.5 min to collect 153
+newmod | g0 m_early-all40 | all 40 | first slots 2>12>21>23>30 3.4 s 45.1 h, 3 plans, 45.1 h 195 steps (of the first 20: 0 under a minute, 3 twice) | 27 s
+newmod | FOUND in 195 steps: [["names what is not there",2],["bank over full",144],["can not wear",4],["same twice",3],["tiny step",2],["earns too much",1],["sold, then collected",3]]
+newmod | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 3.4 s, anew 0 s, 28 s of CPU
