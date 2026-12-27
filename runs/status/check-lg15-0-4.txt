@@ -1,0 +1,12 @@
+0 2026-12-27T19:47:53 machine 4
+newL s5 | STAGES 5.3 s first 382.46 | 8.7 s better 363.07 | 44.3 s better 332.69 | 45 s better 332.33 | 50 s better 325.82 | 55 s better 323.00 | 64.3 s better 321.84 | 70.3 s better 321.15 | 77.1 s better 320.70 | 104.6 s better 320.51 | 127.3 s better 319.97 | 154.6 s better 319.68 | 164 s better 319.27 | 201.3 s better 318.82 | 301.5 s done 322.57
+newL s5 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 81 of 116 at 220.79 h, takes 0.293 h | differs in stock,gear: Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":4012189.9609301826,"level":87} (17.6 min), then Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":8771558.001,"level":95} (1016.5 min)
+newL s5 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 59 of 116 at 57.42 h, takes 35.796 h | Yew_Logs: 4279 sold at step 55, 2147.8 min to collect 37564
+newL s5 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 87 of 116 at 251.17 h, takes 1.202 h | Raw_Shark: 3395 sold at step 18, 72.1 min to collect 2244
+newL s5 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 15 of 116 at 1.56 h, takes 1.444 h | Astrology to 56, needed 50, 132 min in all
+newL s5 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 66 of 116 at 94.92 h, takes 0.184 h | Herblore to 29, needed 20, 17 min in all
+newL s5 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51>58>68 5.3 s 382.5 h, 15 plans, 322.6 h 116 steps (of the first 20: 0 under a minute, 1 twice) | 302 s
+newL s5 | FOUND in 116 steps: [["same twice",1],["sold, then collected",2],["trains more than needed",2]]
+newL s5 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.3 s, anew 0 s, 303 s of CPU
+newL s5 | AGAIN g1 300 s T 322.57 h 139 genes, slots 68
+
