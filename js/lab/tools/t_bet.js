@@ -1,0 +1,8 @@
+'use strict'
+/* t_bet.js <js/> <plans> <part/parts> [goals]: purchases as early as they can be paid (betimes) over the plans of the collection: how many move, how much shorter */
+const [, , J, D, part, list] = process.argv, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), H = 3600, [i, n] = part.split('/').map(Number); T.loot = T.stock = 1800; const C = new Conv(T); let N = 0, ok = 0, sum = 0, first = 0, t0 = Date.now(), all = 0
+const rod = p => { const r = p.genes.findIndex(x => x.k === 'buy' && /Iron_(Axe|Pickaxe|Fishing_Rod)$/.test(T.boosts[x.g].key)); return r < 0 ? 0 : p.snap[r][0] }
+for (const g of list ? list.split(',') : fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort().filter((_, k) => k % n === i)) {
+  const d = JSON.parse(fs.readFileSync(D + '/' + g + '.json')), G = T.goals[d.goal]; if (!G) continue; const P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; P.estimate(); const p = P.plan(d.genes.map(x => C.from(x))); if (!P.repair(p, Infinity, 0, 100)) continue; const q = P.betimes(p, 3); N++; ok += P.betimes_ ? P.betimes_.ok : 0; const z = p.T - q.T; sum += z; all += p.T; if (z > 60) first++; if (list || z > 120) console.log(g, (p.T / H).toFixed(3), '->', (q.T / H).toFixed(3), JSON.stringify(P.betimes_), 'first tool at', (rod(p) / 60).toFixed(1), '->', (rod(q) / 60).toFixed(1), 'min')
+}
+console.log(J, 'plans', N, 'moved', ok, 'shorter by', (sum / H).toFixed(2), 'h of', (all / H).toFixed(0), 'over a minute', first, 'in', ((Date.now() - t0) / 1000).toFixed(0), 's')

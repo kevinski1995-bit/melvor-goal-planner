@@ -1,0 +1,3 @@
+// which pieces are kept, for the items named: keep, enough (most of any use), price, slot; T from tables.json
+const fs=require('fs'),js=process.argv[2],{Search}=require(js+'search.js'),{Conv}=require(js+'convert.js'),T=JSON.parse(fs.readFileSync(js+'tables.json'));T.loot=T.stock=1800;const C=new Conv(T),P=new Search(T,{xp:[[4,1000]],items:[],pool:[],mxp:[]},1);
+const re=new RegExp(process.argv[3]||'Chapeau|Jeweled|Bobby');T.items.forEach((x,i)=>{if(re.test(x))console.log(i,x,'keep',P.keep[i],'enough',P.enough[i],'sell',P.sell[i],'eq',T.eq.filter(e=>e.i===i).length,'T.keep',T.keep.includes(i),'gearitem',T.gearitems.includes(i),'prize',P.prize?P.prize[i]:'-','mat',!!P.mat[i])})

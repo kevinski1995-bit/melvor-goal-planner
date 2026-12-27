@@ -1,0 +1,3 @@
+'use strict'
+/* what differs between two plans: hours per action, the biggest first */
+exports.diff = (P, T, p, q, n = 14) => { const m = new Map(), f = (p, s) => p.genes.forEach((x, k) => { const d = p.snap[k + 1][0] - p.snap[k][0]; if (!d) return; const a = x.k === 'do' ? x.a.split(':').slice(0, 1).concat(x.a.split(':').slice(-1)).join(':') : x.k, e = m.get(a) || [0, 0]; e[s] += d; m.set(a, e) }); f(p, 0); f(q, 1); return [...m].map(([a, [x, y]]) => [a, y - x, x]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, n).map(([a, d, x]) => `${a} ${(x / 60).toFixed(0)}${d < 0 ? '' : '+'}${(d / 60).toFixed(0)}`).join(', ') }

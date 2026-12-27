@@ -1,0 +1,10 @@
+'use strict'
+/* gloves at blocks for money that do not pay for themselves: without them; then the moves of vends (N of them) one by one */
+module.exports = ({ P, p, T, out, nm, H, f }) => {
+  const S = p.snap, g = p.genes.slice(), L = P.leash; P.leash = 0; let from = -1, n = 0; P.estimate(p.snap[0][1])
+  const bare = (q) => { const g = q.genes.slice(); let a = -1; for (let k = g.length - 1; k >= 0; k--) { const x = g[k]; if (x.k !== 'do' || x.a === 'AGI' || !P.earns(x.u) || x.u[0] === 'goal') continue; const st = q.snap[k][1], b = P.tier(st, x.a), c = b.combos && b.combos[x.c || 0]; if (!c || !c.gl || !c.use || !c.use.length) continue; const pays = P.packpays(st, x, c.use[0]); out('  block', k, nm(x).slice(0, 80), ((q.snap[k + 1][0] - q.snap[k][0]) / 60).toFixed(1), 'min pays', pays); if (pays) continue
+    const n = c.name.replace(/\+?[A-Za-z]+_Gloves$/, ''), j = b.combos.findIndex(y => !y.gl && y.name === n); g[k] = { ...x, c: Math.max(0, j) }; let z = k - 1; while (z >= 0 && g[z].k !== 'do') { if (g[z].k === 'glove') g.splice(z, 1); z-- } a = z + 1 } return [g, a] }
+  const [h, a] = bare(p); if (a < 0) return out(f, 'nothing'); const q = P.clone(p); q.genes = h; const t = Date.now(), ok = P.repair(q, Infinity, a, 300); out(f.split('/').pop(), (p.T / H).toFixed(2), '-> without', ok, (q.T / H).toFixed(2), Date.now() - t, 'ms'); if (!ok) return
+  let b = q; for (let round = 0; round < 6; round++) { let best = null; for (const z of P.vends(b).slice(0, +process.env.N || 12)) { const r = P.clone(b); const h = b.genes.slice(); const k = z[2](h); r.genes = h; let ok = false; try { ok = P.repair(r, b.T - 1, Math.max(0, k), z[3] || 60) } catch (e) { out('ERR', String(e.stack).slice(0, 200)) } if (process.env.LOG) out('     ', z[1].slice(0, 80), 'hoped', (z[0] / 60).toFixed(0), 'min', ok, ok ? (r.T / H).toFixed(2) : ''); if (ok && (!best || r.T < best.T)) best = r } if (!best) break; out('   round', round, (best.T / H).toFixed(2)); b = best }
+  const [h2, a2] = bare(b); P.leash = L; if (process.env.GEN) b.genes.forEach((x, k) => out(k, (b.snap[k][0] / H).toFixed(2), ((b.snap[k + 1][0] - b.snap[k][0]) / 60).toFixed(1), nm(x).slice(0, 110)))
+}

@@ -1,5 +1,3 @@
-// node twice.js <js> <plan result .json> <raw state .json> <goal> [hours]: purchases in the first hours of a worker plan that bring nothing (owned already) or build the same course part again: what they cost
-const fs = require('fs'), src = fs.readFileSync('/tmp/m17/cln.js', 'utf8').split('\n'), i = src.findIndex(l => l.startsWith('P.sure = new WeakSet()')); process.argv[7] = ''
-const hours = +process.argv[6] || 60, tail = `
-const H = 3600; for (let k = 0; k < p.genes.length && p.snap[k][0] < ${hours} * H; k++) { const x = p.genes[k]; if (x.k !== 'buy') continue; const a = p.snap[k][1], b = p.snap[k + 1][1], c = P.funds(a) - P.funds(b), key = T.boosts[x.g].key; if (/^agi/.test(key) || !(b.own[x.g] && !a.own[x.g])) console.log((p.snap[k][0] / H).toFixed(2) + 'h', k, key, 'own', a.own[x.g], '->', b.own[x.g], 'bt', a.bt[x.g], '->', b.bt[x.g], 'cost', c.toFixed(0)) }`
-new Function('require', 'process', src.slice(1, i).join('\n') + tail)(require, process)
+// twice.js <plan files>: the same action and variant twice in a row with nothing in between, or only purchases
+const fs=require('fs');let n0=0,n1=0;for(const f of process.argv.slice(2)){const j=JSON.parse(fs.readFileSync(f)),g=j.genes||j.way||[];let last=-1;g.forEach((x,k)=>{if(!Array.isArray(x)&&x.k!=='do')return;const d=x=>x.k==='do'?[x.a,x.c]:x[0]==='do'?[x[1],x[2]]:null;const a=d(x);if(!a)return;if(last>=0){const b=d(g[last]);if(b&&b[0]===a[0]&&JSON.stringify(b[1])===JSON.stringify(a[1])){if(k===last+1){n0++;console.log(f.split('/').pop(),k,JSON.stringify(g[last]).slice(0,110),'|',JSON.stringify(x).slice(0,110))}else n1++}}last=k})}
+console.log('nothing between',n0,'purchases between',n1)

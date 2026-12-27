@@ -1,0 +1,3 @@
+'use strict'
+/* food at step AT and later: what lies there, what each fight eats */
+module.exports = ({ P, p, T, out, nm, H }) => { const F = T.food.map(z => z[0]); p.genes.forEach((x, k) => { if (x.k !== 'do' || k < +process.env.AT) return; const a = p.snap[k][1].items, b = p.snap[k + 1][1].items, l = F.filter(i => Math.abs(b[i] - a[i]) > 5).map(i => T.items[i].split(':')[1] + ' ' + Math.round(b[i] - a[i])); if (l.length || (p.snap[k + 1][0] - p.snap[k][0]) > 3600) out(k, nm(x).slice(0, 60), ((p.snap[k + 1][0] - p.snap[k][0]) / 60).toFixed(0) + 'm', l.join(', ').slice(0, 120), '| hp there', Math.round(F.reduce((s, i) => s + a[i] * P.foodHeal[i], 0))) }) }

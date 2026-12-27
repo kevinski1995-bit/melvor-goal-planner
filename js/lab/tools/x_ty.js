@@ -1,0 +1,5 @@
+'use strict'
+/* what lies there at the end of a plan (material of recipes), and which training steps could use it */
+module.exports = ({ P, p, T, out, nm, H, f }) => { P.estimate(p.snap[0][1]); const N = p.genes.length, e = p.snap[N][1], L = T.skills.map(s => s.split(':').pop()), rows = []
+  for (const s of new Set(P.goal.xp.map(z => z[0]))) for (const z of P.src_.xp.get(s) || []) { const b = z[0]; if (b.kind === 'combat' || b.kind === 'course' || !(b.inp && b.inp.length) || z[3]) continue; let m = Infinity; for (const [i, q] of b.inp) m = Math.min(m, e.items[i] / q); if (!(m > 100)) continue; const r = P.rec(e, b, 0, P.gearFor(e, b, 0, ['xp', s, 0])), v = P.xpr(b, r, s), q = -P.item(r, b.inp[0][0]); rows.push([L[s], b.key.split(':').pop(), Math.round(m), 'xp/h ' + Math.round(v * H), 'h of work ' + (m * b.inp[0][1] / Math.max(1e-9, q) / H).toFixed(2)]) }
+  out(f.split('/').pop(), (p.T / H).toFixed(1)); rows.sort((a, b) => b[2] - a[2]); for (const r of rows.slice(0, 25)) out('   ', r.join(' | ')) }

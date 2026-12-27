@@ -1,0 +1,10 @@
+'use strict'
+/* what the repair does when block K gets variant C (a number, or a name) or, with FAM=1+2, these familiars in a fight: every fix, and where the hours go */
+module.exports = ({ P, p, T, I, out, nm, H, f }) => { P.show = null
+  const k = +process.env.K, x = p.genes[k], a = P.act(x.a), short = s => String(s).split(':').pop().replace('Summoning_Familiar_', ''); let c = process.env.C; if (process.env.FAM !== undefined) c = P.vary(P.vars[x.c || 0], { fam: process.env.FAM.split('+').filter(z => z).map(n => T.cfam.findIndex(y => short(T.items[y.i] || y.id || y.name || '') === n)) }); else if (isNaN(+c)) c = a.combos.findIndex(y => y.name === c); else c = +c
+  const q = P.clone(p); q.genes[k] = { ...x, c, e: undefined }; let n = 0; const fx = P.fix, M = +(process.env.MAX || 40), sk = +(process.env.SKIP || 0), old = P.leash
+  P.fix = function (pl, e) { const g0 = pl.genes.length, k0 = e.k, y = pl.genes[e.k], t = pl.snap[Math.min(pl.snap.length - 1, k0)][0], r = fx.call(this, pl, e); if (++n > sk && n < sk + M) out('fix', n, e.kind, e.kind === 'item' ? short(T.items[e.what]) : e.kind === 'xp' ? short(T.skills[e.what]) : e.kind === 'marks' ? short(T.marks[e.what]) : e.what, 'amt', e.amt && e.amt.toPrecision(6), 'k', k0, 'at', (t / H).toFixed(2) + ' h', y ? nm(y).slice(0, 44) : 'end', '->', r, 'genes', g0, pl.genes.length, '|', pl.genes.slice(Math.max(0, r), r + 1 + Math.max(1, pl.genes.length - g0)).map(nm).join(' ; ').slice(0, 260)); return r }
+  P.leash = 0; const ok = P.repair(q, p.T * 1.35, k, +(process.env.FIX || 400)); P.leash = old
+  if (ok) { const D = p => { const m = new Map(); p.genes.forEach((x, k) => { const d = (p.snap[k + 1][0] - p.snap[k][0]) / H, n = x.k === 'do' ? nm(x).split('>')[0] + '>' + x.u[0] : x.k; m.set(n, (m.get(n) || 0) + d) }); return m }, A = D(p), B = D(q); out([...new Set([...A.keys(), ...B.keys()])].map(k => [k, (B.get(k) || 0) - (A.get(k) || 0)]).filter(z => Math.abs(z[1]) > 0.1).sort((a, b) => a[1] - b[1]).map(z => z[0] + ' ' + z[1].toFixed(2)).join('; ')) }
+  out('ok', ok, 'fixes', n, (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), q.why && q.why.kind)
+}

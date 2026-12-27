@@ -1,0 +1,2 @@
+const T=JSON.parse(require('fs').readFileSync('/tmp/m17/js56b/tables.json')); const o=T.boosts[T.obst['4'][0]]; console.log(Object.keys(o).join(' ')); 
+for(const q of Object.keys(T.obst)) for(const g of T.obst[q]){const b=T.boosts[g]; const {key,kind,gp,cost,reqs,anc,ok,...r}=b; console.log(q,g,key.split(':')[2]||key,(gp/1000)+'k',JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k,v])=>Array.isArray(v)?v.length:v&&typeof v!=='object'||v&&Object.keys(v).length))).slice(0,230))}

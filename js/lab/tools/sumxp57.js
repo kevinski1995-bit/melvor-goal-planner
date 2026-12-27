@@ -1,0 +1,4 @@
+// sumxp57.js <js dir/> <plans dir> <names,..>: x_sumxp.js on stored plans
+const J = process.argv[2], D = process.argv[3], fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), H = 3600, short = s => String(s).replace(/melvor[A-Z]\w*:/g, ''); T.stock ??= 1800
+for (const f of process.argv[4].split(',')) { const d = JSON.parse(fs.readFileSync(D + '/' + f + '.json')), G = T.goals[d.goal]; const P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; P.estimate(); const p = P.plan(d.genes.map(x => C.from(x))); if (!P.repair(p, Infinity, 0, 0)) { console.log('does not play', d.goal); continue }
+  const nm = x => x.k === 'do' ? short(x.a) + (x.c ? '+' + x.c : '') + '>' + short(JSON.stringify(x.u.slice(0, 3))) : x.k; require(process.env.XP || '/tmp/m17/x_sumxp.js')({ P, p, T, I: { C: () => C }, out: (...l) => console.log(...l), nm, H, f, d }) }

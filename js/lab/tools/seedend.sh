@@ -1,0 +1,1 @@
+cd /tmp/m17; for f in ev/VV/dist_143_*.json; do b=$(basename $f .json); node sv1.js $f ev/se_$b.json $b; echo "$b $(XP=/tmp/m17/x_seedend.js FIXES=3000 node -r /tmp/m17/cpuclock.js --max-old-space-size=2000 xp2.js /tmp/m17/dist_143/ /tmp/m17/js57p/ /tmp/m17/ev/se_$b.json 2>&1 | tail -1 | cut -c1-300)"; done > ev/seedend.txt

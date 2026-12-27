@@ -1,0 +1,4 @@
+// the message `meta` of a worker: node t_meta.js <dist/> : is it sent, and is the last one of these items kept?
+const fs=require('fs'),D=process.argv[2],self={postMessage(m){if(m.type==='meta'){const k=new Set(m.keep.map(i=>m.items[i]));console.log('meta: items',m.items.length,'keep',m.keep.length,(process.argv[3]||'melvorD:Obsidian_Cape,melvorF:Chapeau_Noir,melvorF:Jeweled_Necklace').split(',').map(x=>x+' '+k.has(x)).join(', '));process.exit(0)}else console.log(JSON.stringify(m).slice(0,300))}}
+new Function('self','VAR','setInterval',fs.readFileSync(D+'worker.js','utf8'))(self,'',()=>{});self.onmessage({data:{type:'init',tables:JSON.parse(fs.readFileSync(D+'tables.json')),seeds:JSON.parse(fs.readFileSync(D+'seeds.json'))}})
+setTimeout(()=>{console.log('no meta after 60 s');process.exit(1)},60000)

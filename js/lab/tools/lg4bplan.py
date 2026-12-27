@@ -1,0 +1,6 @@
+many('all99',3,range(51,57),60,1200); long('all99m','ev/better_all99m_1.json',51,60,1200); long('all99m','ev/better_all99m_1.json',52,60,1200); long('all99m','ev/better_all99m_1.json',53,60,1200); many('all99m',3,range(54,58),60,1200)
+for s in (51,52,53): long('all99mo','ev/better_all99mo_1.json',s,60,1200)
+many('all99mo',3,range(54,58),60,1200); many('all90',3,range(51,59),60,1200,('ev/n116_90.json',)); many('all80',4,range(51,59),60,1200); many('L98',3,range(51,55),60,1200); many('all70',3,range(51,57),60,1200)
+for b in ('kall70','kcomb','kmix'): many(b,2,range(51,55),60,1200)
+for b in ('all60','all50','all40','all30'): many(b,2,range(51,54),60,1000)
+many('all20',2,range(51,53),60,1000)

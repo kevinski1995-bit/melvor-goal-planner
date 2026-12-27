@@ -1,0 +1,3 @@
+'use strict'
+/* harness on a finished plan, SECS */
+module.exports = ({ P, p, T, out, nm, H, f }) => { P.estimate(p.snap[0][1]); const t = Date.now(), rp = P.repair; let n = 0; if (process.env.LOG) P.repair = function (q, l, k, m) { const ok = rp.call(this, q, l, k, m); if (++n < 40) out('   repair', n, ok, ok ? (q.T / H).toFixed(2) : q.why && q.why.kind + ' ' + (T.items[q.why.what] || q.why.what) + ' at ' + q.why.k, 'limit', (l / H).toFixed(2), 'from', k, q.genes[k] ? nm(q.genes[k]).slice(0, 60) : ''); return ok }; const q = P.harness(p, Date.now() + 1000 * (+process.env.SECS || 2)); P.repair = rp; out(f.split('/').pop(), (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), Date.now() - t, 'ms') }

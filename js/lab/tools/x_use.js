@@ -1,0 +1,3 @@
+'use strict'
+/* what a plan does with the item IT: every block that brings or takes it (more than MIN), the stock after it */
+module.exports = ({ P, p, T, out, nm, H }) => { const i = T.items.findIndex(x => x.replace(/^melvor[A-Za-z]*:/, '') === process.env.IT); out('item', i, T.items[i], 'sells for', P.sell[i], 'price', (P.unit(i)).toFixed(1), 's'); let s = 0; for (let k = 0; k < p.genes.length; k++) { const a = p.snap[k][1].items[i], b = p.snap[k + 1][1].items[i], d = b - a; if (Math.abs(d) > +(process.env.MIN || 1)) out(k, (p.snap[k][0] / H).toFixed(1) + ' h', ((p.snap[k + 1][0] - p.snap[k][0]) / 60).toFixed(0) + ' min', nm(p.genes[k]).slice(0, 100), d > 0 ? '+' + d.toFixed(0) : d.toFixed(0), '=', b.toFixed(0)) } }

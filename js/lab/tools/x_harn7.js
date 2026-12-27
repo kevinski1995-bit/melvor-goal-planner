@@ -1,0 +1,3 @@
+'use strict'
+/* harness, then the steps of the plan */
+module.exports = ({ P, p, T, out, nm, H, f }) => { P.estimate(p.snap[0][1]); const q = P.harness(p, Date.now() + 1000 * (+process.env.SECS || 2)); out(f.split('/').pop(), (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2)); q.genes.forEach((x, k) => { const d = (q.snap[k + 1][0] - q.snap[k][0]) / 60; if (d > 8 || x.k === 'buy' || x.k === 'slots') out(k, (q.snap[k][0] / H).toFixed(2), d.toFixed(0) + 'm', nm(x).slice(0, 90), x.k === 'do' && x.a !== 'AGI' && P.act(x.a).combos ? P.act(x.a).combos[x.c || 0].name.replace(/melvor[DF]:|Summoning_Familiar_/g, '') : '', x.e ? 'easy' : '', Math.round(q.snap[k + 1][1].gp / 1000) + 'k', 'S' + P.level(q.snap[k + 1][1].xp[P.SUM])) }) }

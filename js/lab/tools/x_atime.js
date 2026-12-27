@@ -1,0 +1,4 @@
+'use strict'
+/* time of the parts of assay: looking (during+src) per block */
+module.exports = ({ P, p, T, out, nm, H }) => { P.estimate(p.snap[0][1]); const D = k => p.snap[k + 1][0] - p.snap[k][0], ks = p.genes.map((x, k) => k).filter(k => p.genes[k].k === 'do' && D(k) > Math.max(300, 0.0003 * p.T) && p.genes[k].a !== 'AGI').sort((a, b) => D(b) - D(a)); out('blocks', ks.length, 'sum h', (ks.reduce((t, k) => t + D(k), 0) / H).toFixed(1), 'of', (p.T / H).toFixed(1))
+  let tl = 0, td = 0, ts = 0; for (const k of ks.slice(0, 30)) { const u = p.genes[k].u, w = P.earns(u) ? ['gp', 0] : u; let t = Date.now(); P.look(p, k); tl += Date.now() - t; const s0 = p.snap[k][1]; t = Date.now(); P.during(s0, () => { ts -= Date.now(); try { P.src(s0, w[0] === 'have' ? 'item' : w[0], w[1]) } catch (e) {} ts += Date.now() }); td += Date.now() - t } out('look', tl / 30, 'during', td / 30, 'of this src', ts / 30, 'ms') }

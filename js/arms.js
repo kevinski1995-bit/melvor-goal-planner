@@ -82,7 +82,7 @@ module.exports = Core => Object.assign(Core.prototype, {
           const v1 = v0; let b = null; const sh = P.get('Shield'), free = minus(FREE, minus(FREE, tot, W ? W.f : ZERO), sh && !lock.has('Shield') ? sh.f : ZERO); for (const w of wl) {      // weapon, with the shield if a hand is free
             if (lock.has('Shield') && w.two) continue; const f = put(HAND, free, w.f); if (w.two || lock.has('Shield')) { const s = this.tell(f, K); if (!b || s > b[0]) b = [s, w, null] } else for (const s of r && sh ? [sh] : [null, ...(G.slots.get('Shield') || [])]) { if (s && pas && s.e === pas.e) continue; const q = this.tell(s ? put(TRY, f, s.f) : f, K); if (!b || q > b[0]) b = [q, w, s] }
           }
-          if (!b) return null; if (b[0] > v0 + 1e-9) { v0 = b[0]; W = b[1]; tot = add(free, W.f); if (!lock.has('Shield')) { if (b[2]) { P.set('Shield', b[2]); tot = add(tot, b[2].f) } else P.delete('Shield') } }
+          if (!b) return null; if (b[0] > v0 + 1e-9) { v0 = b[0]; W = b[1]; tot = add(free, W.f); if (!lock.has('Shield')) { if (b[2]) { P.set('Shield', b[2]); tot = add(tot, b[2].f) } else P.delete('Shield') } } if (!W) return null
           for (const [s, l] of G.slots) { if (lock.has(s) || s === 'Shield' && W.two) continue; const cur = P.get(s), rest = cur ? minus(REST, tot, cur.f) : tot; let g = null; for (const z of l) { if (z === cur || pas && pas.e === z.e) continue; const q = this.tell(put(TRY, rest, z.f), K); if (q > (g ? g[0] : v0) + 1e-9) g = [q, z] } if (cur) { const q = this.tell(rest, K); if (q > (g ? g[0] : v0) + 1e-9) g = [q, null] } if (g) { v0 = g[0]; if (g[1]) { P.set(s, g[1]); tot = add(rest, g[1].f) } else { P.delete(s); tot = rest.slice() } } }
           if (!p0) { const rest = pas ? minus(REST, tot, pas.f) : tot, worn = new Set([...P.values()].map(z => z.e)); worn.add(W.e); let g = null; for (const z of G.pas) { if (z === pas || worn.has(z.e)) continue; const q = this.tell(put(TRY, rest, z.f), K); if (q > (g ? g[0] : v0) + 1e-9) g = [q, z] } if (g) { v0 = g[0]; pas = g[1]; tot = add(rest, pas.f) } }
           if (v0 <= v1 + 1e-9) break
@@ -100,7 +100,11 @@ module.exports = Core => Object.assign(Core.prototype, {
     const m = Object.create(null); for (const e of ch) { this.addm(m, this.em(e, at)); if (e.hit) for (const h of e.hit) if (h[0].includes(at)) (m.fx ||= []).push(h) } for (const z of sets) if (fits(z, W.e) && z[0].every(i => ch.some(e => e.i === i))) { this.addm(m, z[1]); for (const k in z[3]) st[k] = (st[k] || 0) + z[3][k] }
     const z = [st, ch, m]; z.v = best.v; return z }
     more.sort((x, y) => y.v - x.v); const near = last ? more : more.filter(o => o.v > more[0].v - 0.1).slice(0, 4);      // further behind than that the short form is hardly ever wrong (0.4 % lost)
-    if (!real || near.length < 2) z = made(best); else { let top = -Infinity; for (const o of near) { const q = made(o), r = real(q, lv, K); if (r > top) { top = r; z = q } } z ||= made(best) } C.set(key, z); return z
+    if (!real || near.length < 2) z = made(best); else { let top = -Infinity; for (const o of near) { const q = made(o), r = real(q, lv, K); if (r > top) { top = r; z = q } } z ||= made(best) }
+    if (real && tank === (T.mon[a.mon].afflict || a.dung !== undefined && T.dung[a.dung].mons.some(y => T.mon[y[0]].afflict) ? 4 : 3)) { this.brink = 9; let top = real(z, lv, K); if (top < -1e8 && this.brink < BRINK) for (const [s, l] of G.slots) {      // lost by a hair in the last attempt too: one piece exchanged can win it (a faster blow, so a stun is over before the next one of the boss)
+      if (held.has(s) || me && me.slot === s) continue; const cur = best.P.get(s); for (const y of [...l, null]) { if (y === cur || !y && !cur || y && (best.pas && best.pas.e === y.e || s === 'Shield' && best.W.two)) continue; const P = new Map(best.P); if (y) P.set(s, y); else P.delete(s); const t = cur ? sub(best.tot, cur.f) : best.tot, q = made({ ...best, P, tot: y ? add(t, y.f) : t }), r = real(q, lv, K); if (r > top) { top = r; z = q } }
+    } }
+    C.set(key, z); return z
   },
   toll(i) { const z = this.T.price; if (!z) return 0; const m = this.priceM ||= new Map(z.items); return m.get(i) || 0 },
   flat_(m) { if (!m) return []; return m.flat_ ||= Object.entries(m).filter(z => typeof z[1] === 'number').concat((m.cnd || []).map(([s, k, x]) => [k + '@' + s, x])) },
@@ -108,5 +112,6 @@ module.exports = Core => Object.assign(Core.prototype, {
 })
 // plain arrays of doubles: they live in the heap of the engine, small typed arrays do not and cost far more to make
 const ZERO = Array.from({ length: NF }, () => 0.5).fill(0), TRY = ZERO.slice(), HAND = ZERO.slice(), REST = ZERO.slice(), FREE = ZERO.slice(), put = (o, a, b) => { for (let i = 0; i < NF; i++) o[i] = a[i] + b[i]; return o }, minus = (o, a, b) => { for (let i = 0; i < NF; i++) o[i] = a[i] - b[i]; return o }, add = (a, b) => put(ZERO.slice(), a, b), sub = (a, b) => minus(ZERO.slice(), a, b), FIST = { e: null, am: null, f: ZERO, two: false }
+const BRINK = 1.4      // the hardest blow against the hitpoints: a stun makes 1.3 of it
 const better = (y, x, same) => { let eq = true; for (let i = 0; i < NF; i++) { const d = i === SD ? x[i] - y[i] : y[i] - x[i]; if (d < -1e-12) return false; if (d > 1e-12) eq = false } return !eq || same }      // y is at least as good in everything
 module.exports.LAM = LAM

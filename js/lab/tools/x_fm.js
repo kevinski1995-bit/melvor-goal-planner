@@ -1,0 +1,3 @@
+'use strict'
+/* all steps of the skills in SKN (names): where, how long, level before and after */
+module.exports = ({ P, p, T, out, nm, H, f }) => { const SK = (process.env.SKN || 'Firemaking,Woodcutting').split(',').map(n => T.skills.findIndex(z => z.endsWith(':' + n))); out(f.split('/').pop(), (p.T / H).toFixed(1)); p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return; const a = P.act(x.a), s = SK.indexOf(a.skill); if (s < 0) return; const d = p.snap[k + 1][0] - p.snap[k][0]; if (d < 60 * +(process.env.MIN || 5)) return; const q = SK[s]; out('  ', k, 'at ' + (p.snap[k][0] / H).toFixed(1) + ' h', (d / H).toFixed(2) + ' h', T.skills[q].split(':').pop(), P.level(p.snap[k][1].xp[q]) + '->' + P.level(p.snap[k + 1][1].xp[q]), nm(x).slice(0, 70)) }) }

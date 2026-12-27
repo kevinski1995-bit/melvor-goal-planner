@@ -1,0 +1,1 @@
+cd /tmp/m17; for k in 0_1 1_1 2_1 3_1 0_2 1_2; do [ -f ev/v90_$k.json ] && echo "$k $(XP=/tmp/m17/x_T.js FIXES=3000 node -r /tmp/m17/cpuclock.js --max-old-space-size=2000 xp2.js /tmp/m17/dist_143/ /tmp/m17/js57p/ /tmp/m17/ev/v90_$k.json 2>&1 | tail -1 | cut -c1-200)"; done > ev/v90t.txt

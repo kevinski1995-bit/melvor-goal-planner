@@ -1,6 +1,6 @@
 /* checks.js: looks at every step of a plan as the player sees it (blocks of the worker) with the state the core has there, against the raw data of the game and common sense.
    const check = require('./checks.js')(T); check(P, p, blocks) -> [{ kind, k, t, dt, text }] */
-const fs = require('fs'), G = '/home/user/game/'
+const fs = require('fs'), G = (process.env.MELVOR_GAME_DIR || '/home/user/game') + '/'
 module.exports = T => {
   const RAW = new Map(), pray = new Map(), area = new Map(), shop = new Map(), dung = new Map(), ix = new Map(T.items.map((x, n) => [x, n])), sk = new Map(T.skills.map((x, n) => [x, n])), bx = new Map(T.boosts.map((b, n) => [b.key, n]))
   for (const f of ['melvorDemo.json', 'melvorFull.json']) { const d = JSON.parse(fs.readFileSync(G + f)), ns = d.namespace + ':'
@@ -14,9 +14,10 @@ module.exports = T => {
     const end = p.snap[p.snap.length - 1][1], act = b => b.act || b.dungeon || b.mon || b.tasks || (b.kind === 'course' ? 'AGILITY' : b.kind), D = B.map((b, k) => [b, k]).filter(z => z[0].k === 'do'), goals = P.goal, wantX = new Map(goals.xp), later = (k, f) => B.some((b, j) => j > k && f(b, j))
     const what = b => `${act(b)} until ${JSON.stringify(b.cond)}`
     const funny = 0, meets = (s, r) => r.type === 'SkillLevel' ? lev(s, r.skillID) >= r.level : r.type === 'SlayerItem' ? has(s, r.itemID) >= 0.999 : r.type === 'DungeonCompletion' ? (has(s, 'cleared:' + r.dungeonID) < 0 || has(s, 'cleared:' + r.dungeonID) >= r.count - 1e-6) : r.type === 'ShopPurchase' ? !bx.has(r.purchaseID) || s.own[bx.get(r.purchaseID)] : true
+    const R = P.room(p)      // what must have a place; the rest of the bank may be sold when a place is missing
     B.forEach((b, k) => {
       const s0 = p.snap[b.g0] && p.snap[b.g0][1], s1 = p.snap[b.g1] && p.snap[b.g1][1]; if (!s0 || !s1) return add('INDEX', k, 'no state'); if (Math.abs(p.snap[b.g0][0] - b.t) > 30) return add('INDEX', k, 'other time ' + (p.snap[b.g0][0] / H).toFixed(2))
-      if (P.filled(s0) > P.slots(s0) + 1.5) add('bank over full', k, `${P.filled(s0).toFixed(1)} of ${P.slots(s0)}`)
+      for (let g = b.g0; g < b.g1; g++) if (p.genes[g].k === 'do' && R[g] > P.slots(p.snap[g][1]) + 0.01) { add('bank over full', k, `${R[g]} of ${P.slots(p.snap[g][1])}`); break }
       if (b.k === 'buy') {
         for (const o of b.own || []) { const z = shop.get(o); if (z) for (const r of [...(z.purchaseRequirements || []), ...(z.unlockRequirements || [])]) if (!meets(s0, r)) add('buys what it can not', k, `${o} needs ${JSON.stringify(r)}`); if (s0.own[bx.get(o)]) add('buys again', k, o)
           for (const [re, sid] of TOOL) if (re.test(o) && !/obst|agility/i.test(o) && !(goals.own || []).includes(bx.get(o)) && !later(k, y => y.k === 'do' && y.skill === sid)) add('tool without use', k, o) }
@@ -26,8 +27,8 @@ module.exports = T => {
       const gear = b.gear || [], late = b.late || [], late_ = new Set(late), names = [...gear.map(i => ['gear', i]), ...(b.tabs || []).map(i => ['tablet', i]), ...(b.pot ? [['potion', b.pot]] : []), ...(b.cons || []).map(i => ['consumable', i]), ...(b.passive ? [['passive', b.passive]] : []), ...(b.ward ? [['ward', b.ward]] : [])]
       for (const z of b.sets || []) for (const i of z.gear || []) names.push(['gear', i]); for (const z of b.outs || []) for (const i of z[1] || []) names.push(['gear', i])
       const seen = new Set(); for (const [w, i] of names) { if (seen.has(w + i)) continue; seen.add(w + i); const q = has(s0, i), q1 = has(s1, i); if (q < 0) { add('unknown thing', k, w + ' ' + i); continue }
-        if (q < 0.999 && !late_.has(i)) add('names what is not there', k, `${w} ${i} (${q.toFixed(2)}, later ${q1.toFixed(2)}) for ${what(b)}${b.easy ? ' easy' : ''}`)
-        const z = RAW.get(i); for (const r of z && z.equipRequirements || []) if (!late_.has(i) && !meets(s0, r)) add('can not wear', k, `${i} needs ${JSON.stringify(r)} has ${r.skillID ? lev(s0, r.skillID) : ''} for ${what(b)}`) }
+        if (q < 0.999 && !(q1 > q + 0.02) && !late_.has(i)) add('names what is not there', k, `${w} ${i} (${q.toFixed(2)}, later ${q1.toFixed(2)}) for ${what(b)}${b.easy ? ' easy' : ''}`)
+        const z = RAW.get(i); for (const r of z && z.equipRequirements || []) if (!late_.has(i) && !meets(s0, r) && !meets(s1, r)) add('can not wear', k, `${i} needs ${JSON.stringify(r)} has ${r.skillID ? lev(s0, r.skillID) : ''} for ${what(b)}`) }
       const one = (l, pas) => { const m = new Map(); for (const i of new Set(l)) { if (i === pas) continue; const v = slotOf(i); if (v.length === 1 && !/^Summon|^Enh|Consumable/.test(v[0])) { if (m.has(v[0])) add('two in one slot', k, `${v[0]}: ${m.get(v[0])} and ${i} for ${what(b)}`); m.set(v[0], i) } } const w = [...m.values()].find(i => (RAW.get(i).occupiesSlots || []).includes('Shield')); if (w && m.has('Shield')) add('two in one slot', k, `Shield: ${w} and ${m.get('Shield')}`) }
       one(gear, b.passive); if ((b.tabs || []).length > 2) add('two in one slot', k, 'more than two familiars'); if ((b.prayers || []).length > 2) add('too many prayers', k, b.prayers.join())
       for (const q of b.prayers || []) { const z = pray.get(q); if (z && z.level > lev(s0, 'melvorD:Prayer')) add('prayer not unlocked', k, `${q} level ${z.level} has ${lev(s0, 'melvorD:Prayer')}`) }
@@ -50,6 +51,10 @@ module.exports = T => {
       for (const [n, [s, , k]] of secs) if (s > 900 && !wantX.has(n) && !goals.mxp.length && !(goals.fill || []).length && !P.cs.includes(n)) { const L = P.level(end.xp[n]), l = P.level(need.get(n) + 1e-3); if (L > l + 1) add('trains more than needed', k, `${T.skills[n]} to ${L}, needed ${l}, ${(s / 60).toFixed(0)} min in all`) } }
     { // what the genes say: purchases and pieces for nobody, parts of a piece, long hours for one rare piece, tools bought later than they could be
       const X = p.genes, at = k => Math.max(0, B.findIndex(b => b.g0 <= k && k < b.g1)), used = new Set(goals.items.map(z => z[0])), rare = new Map(), of = b => { const m = b.kind === 'shop' && /_(Axe|Pickaxe|Fishing_Rod)$/.exec(b.key); return m ? sk.get('melvorD:' + ({ Axe: 'Woodcutting', Pickaxe: 'Mining' }[m[1]] || 'Fishing')) : -1 }
+      for (let k = 0; k < X.length; k++) if (X[k].k === 'glove' && !(k && X[k - 1].k === 'glove' && X[k - 1].i === X[k].i)) {      // packs of charges that the next step does not need, though hours went into the money for them
+        const i = X[k].i; let n = 0, j = k; for (; j < X.length && X[j].k !== 'do'; j++) if (X[j].k === 'glove' && X[j].i === i) n++; let w = j; while (w < X.length && !(X[w].k === 'do' && p.snap[w][1].items[i] - p.snap[w + 1][1].items[i] > 0.5)) w++; if (w >= X.length) continue
+        const per = P.glove.get(i)[2], left = p.snap[w + 1][1].items[i], worth = Math.floor(left / per); let m = k; while (m > 0 && X[m - 1].k !== 'do') m--; const y = m > 0 ? X[m - 1] : null, d = y && y.k === 'do' && y.u[0] === 'gp' ? p.snap[m][0] - p.snap[m - 1][0] : 0
+        if (d > 900 && Math.min(worth, n - 1) >= Math.max(1, 0.2 * n)) add('gloves in stock', at(k), `${n * per} charges of ${T.items[i]} after ${(d / 60).toFixed(0)} min of ${y.a} for money, the next step uses ${(p.snap[w][1].items[i] - left).toFixed(0)}`) }
       for (let k = X.length - 1; k >= 0; k--) { const x = X[k], dt = p.snap[k + 1][0] - p.snap[k][0]; if (x.k === 'glove' && !used.has(x.i)) add('bought for nobody', at(k), T.items[x.i])
         if (x.k === 'do' && x.u[0] === 'have') { const i = x.u[1], gear = T.eq.some(e => e.i === i); if (!used.has(i) && dt > 5) add('made for nobody', at(k), `${T.items[i]} ${x.u[2].toFixed(2)}, ${(dt / 60).toFixed(1)} min`); if (gear && x.u[2] < 0.999) add('part of a piece', at(k), `${x.u[2].toFixed(2)} ${T.items[i]}`); if (x.u[2] < 3.01 && !goals.items.some(z => z[0] === i)) { const z = rare.get(i) || [0, k]; z[0] += dt; z[1] = k; rare.set(i, z) } }
         for (const i of p.uses[k] || []) used.add(i) }
