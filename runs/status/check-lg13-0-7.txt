@@ -1,0 +1,20 @@
+0 2026-12-27T19:05:41 machine 7
+newb s51 | FIND bank over full | g3 kko | all 70 hop 0 | step 192 of 416 at 67.43 h, takes 5.777 h | 69 of 68
+newb s51 | FIND same twice | g3 kko | all 70 hop 0 | step 216 of 416 at 82.78 h, takes 0.08 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":350} (4.8 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (326.6 min)
+newb s51 | FIND same twice | g3 kko | all 70 hop 0 | step 274 of 416 at 127.11 h, takes 0.428 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+newb s51 | FIND same twice | g3 kko | all 70 hop 0 | step 284 of 416 at 128.23 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s51 | FIND same twice | g3 kko | all 70 hop 0 | step 290 of 416 at 129.97 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+newb s51 | FIND tiny step | g3 kko | all 70 hop 0 | step 130 of 416 at 44.75 h, takes 0 h | MARAUDER until {"t":"gp","qty":368776} 1.3 s, n 1.0
+newb s51 | FIND collects too much | g3 kko | all 70 hop 0 | step 284 of 416 at 128.23 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s51 | FIND earns too much | g3 kko | all 70 hop 0 | step 416 of 416 at 239.17 h, takes 0.317 h | steps for GP 2038 min bring 6304086, 2790343 left at the end
+newb s51 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 236 of 416 at 104.63 h, takes 0.273 h | Ruby: 1 sold at step 201, 16.4 min to collect 71
+newb s51 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 274 of 416 at 127.11 h, takes 0.428 h | Mithril_Bar: 1 sold at step 69, 25.7 min to collect 1576
+newb s51 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 331 of 416 at 163.81 h, takes 0.393 h | Coal_Ore: 1 sold at step 201, 23.6 min to collect 12856
+newb s51 | g3 kko | all 70 | first slots 48>59 7.8 s 239.1 h, 7 plans, 239.5 h 416 steps (of the first 20: 0 under a minute, 2 twice) | 105 s
+newb s51 | FOUND in 416 steps: [["bank over full",1],["same twice",6],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",3]]
+newb s51 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 7.8 s, anew 0 s, 107 s of CPU
+newm s52 | FIND earns too much | g0 m_early-all40 | all 40 hop 0 | step 178 of 178 at 38.27 h, takes 0.184 h | steps for GP 174 min bring 20753, 46506 left at the end
+newm s52 | FIND sold, then collected | g0 m_early-all40 | all 40 hop 0 | step 154 of 178 at 35.87 h, takes 0.083 h | Steel_Bar: 1 sold at step 46, 5.0 min to collect 261
+newm s52 | g0 m_early-all40 | all 40 | first slots 2>18>24 3.5 s 38.3 h, 3 plans, 38.5 h 178 steps | 45 s
+newm s52 | FOUND in 178 steps: [["earns too much",1],["sold, then collected",1]]
+newm s52 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 0 s, 47 s of CPU
