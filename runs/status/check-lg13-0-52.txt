@@ -1,0 +1,25 @@
+0 2026-12-27T19:02:39 machine 34
+oldb s54 | FIND two in one slot | g5 new | all 99 hop 0 | step 305 of 857 at 212.22 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+oldb s54 | FIND two in one slot | g5 new | all 99 hop 0 | step 829 of 857 at 1391.05 h, takes 0.829 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldb s54 | FIND two in one slot | g5 new | all 99 hop 0 | step 829 of 857 at 1391.05 h, takes 0.829 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldb s54 | FIND two in one slot | g5 new | all 99 hop 0 | step 829 of 857 at 1391.05 h, takes 0.829 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldb s54 | FIND same twice | g5 new | all 99 hop 0 | step 93 of 857 at 47.77 h, takes 0.718 h | differs in stock: Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (43.1 min), then Raw_Seahorse until {"t":"item","item":"Raw_Seahorse","qty":528} (0.0 min)
+oldb s54 | FIND same twice | g5 new | all 99 hop 0 | step 189 of 857 at 74.58 h, takes 0.002 h | differs in anew,gear: Raw_Fanfish until {"t":"gp","qty":286} (0.1 min), then Raw_Fanfish until {"t":"time"} (42.4 min)
+oldb s54 | FIND same twice | g5 new | all 99 hop 0 | step 210 of 857 at 127.03 h, takes 1.415 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (84.9 min), then Raw_Whale until {"t":"time"} (59.9 min)
+oldb s54 | FIND same twice | g5 new | all 99 hop 0 | step 243 of 857 at 155.85 h, takes 6.434 h | differs in gear: Arachi until {"t":"item","item":"Stardust","qty":773} (386.0 min), then Arachi until {"t":"mastery","action":"Arachi","skill":"Astrology","xp":1986068,"level":80} (2.8 min)
+oldb s54 | FIND tiny step | g5 new | all 99 hop 0 | step 17 of 857 at 14.72 h, takes 0.004 h | Ko until {"t":"gp","qty":101} 14.6 s, n 4.9
+oldb s54 | FIND tiny step | g5 new | all 99 hop 0 | step 189 of 857 at 74.58 h, takes 0.002 h | Raw_Fanfish until {"t":"gp","qty":286} 7.2 s, n 1.6
+oldb s54 | FIND tiny step | g5 new | all 99 hop 0 | step 220 of 857 at 146.77 h, takes 0.004 h | Steel_Platebody until {"t":"xp","skill":"Smithing","xp":55649.001,"level":44} 14.3 s, n 7.2
+oldb s54 | FIND collects too much | g5 new | all 99 hop 0 | step 172 of 857 at 61.87 h, takes 0.348 h | Water_Rune 6082, left over 5083, 38 min
+oldb s54 | FIND collects too much | g5 new | all 99 hop 0 | step 306 of 857 at 221.39 h, takes 0.91 h | cleared:Undead_Graveyard 25, left over 25, 55 min
+oldb s54 | FIND collects too much | g5 new | all 99 hop 0 | step 629 of 857 at 895.71 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 280 min
+oldb s54 | FIND collects too much | g5 new | all 99 hop 0 | step 630 of 857 at 895.76 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+oldb s54 | FIND earns too much | g5 new | all 99 hop 0 | step 857 of 857 at 1444.57 h, takes 6.49 h | steps for GP 6025 min bring 37350654, 84734652 left at the end
+oldb s54 | FIND sold, then collected | g5 new | all 99 hop 0 | step 162 of 857 at 59.29 h, takes 0.456 h | Stardust: 3 sold at step 88, 27.3 min to collect 122
+oldb s54 | FIND sold, then collected | g5 new | all 99 hop 0 | step 180 of 857 at 64.15 h, takes 7.78 h | Golden_Stardust: 31 sold at step 41, 466.8 min to collect 400
+oldb s54 | FIND sold, then collected | g5 new | all 99 hop 0 | step 309 of 857 at 229.74 h, takes 1.098 h | Raw_Magic_Fish: 1193 sold at step 194, 65.9 min to collect 1758
+oldb s54 | FIND sold, then collected | g5 new | all 99 hop 0 | step 352 of 857 at 366.76 h, takes 0.061 h | Iron_Arrows: 31 sold at step 188, 3.6 min to collect 2000
+oldb s54 | g5 new | all 99 | first slots 0>23>34>48>63>93>135 18.8 s 1454.2 h, 4 plans, 1451.1 h 857 steps (of the first 20: 1 under a minute, 1 twice) | 110 s
+oldb s54 | FOUND in 857 steps: [["two in one slot",6],["same twice",18],["tiny step",3],["collects too much",4],["earns too much",1],["sold, then collected",18]]
+oldb s54 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 18.8 s, anew 0 s, 112 s of CPU
+
