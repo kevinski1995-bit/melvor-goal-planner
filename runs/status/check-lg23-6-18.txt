@@ -1,0 +1,47 @@
+0 2026-12-29T17:04:31 machine 18
+ownb s82 | STAGES 6.3 s first 243.71 | 15.7 s better 243.86 | 47.5 s better 244.86 | 59.2 s better 243.88 | 79.7 s better 241.42 | 104 s better 240.34 | 109.6 s done 240.34
+ownb s82 | FIND bank over full | g3 kko | all 70 hop 0 | step 275 of 433 at 125.09 h, takes 0.485 h | 85 of 84
+ownb s82 | FIND bank over full | g3 kko | all 70 hop 0 | step 276 of 433 at 125.57 h, takes 0.227 h | 85 of 84
+ownb s82 | FIND bank over full | g3 kko | all 70 hop 0 | step 277 of 433 at 125.8 h, takes 0.131 h | 85 of 84
+ownb s82 | FIND bank over full | g3 kko | all 70 hop 0 | step 278 of 433 at 125.93 h, takes 0.173 h | 85 of 84
+ownb s82 | FIND same twice | g3 kko | all 70 hop 0 | step 209 of 433 at 81.33 h, takes 0.08 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":350} (4.8 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (326.6 min)
+ownb s82 | FIND same twice | g3 kko | all 70 hop 0 | step 265 of 433 at 124 h, takes 0.391 h | differs in inp,product,each,anew: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1409} (23.5 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":689} (11.5 min)
+ownb s82 | FIND same twice | g3 kko | all 70 hop 0 | step 275 of 433 at 125.09 h, takes 0.485 h | differs in food,meal,anew: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+ownb s82 | FIND same twice | g3 kko | all 70 hop 0 | step 287 of 433 at 128.77 h, takes 0.643 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (38.6 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (27.1 min)
+ownb s82 | FIND tiny step | g3 kko | all 70 hop 0 | step 124 of 433 at 44.17 h, takes 0 h | MARAUDER until {"t":"gp","qty":368768} 1.3 s, n 1.0
+ownb s82 | FIND tiny step | g3 kko | all 70 hop 0 | step 165 of 433 at 61.33 h, takes 0.004 h | Basic_Soup until {"t":"time"} 14.7 s, n 2.1
+ownb s82 | FIND tiny step | g3 kko | all 70 hop 0 | step 399 of 433 at 216.03 h, takes 0.001 h | Raw_Sardine until {"t":"item","item":"Raw_Sardine","qty":1} 4.4 s, n 1.2
+ownb s82 | FIND tiny step | g3 kko | all 70 hop 0 | step 413 of 433 at 233.74 h, takes 0.001 h | Yew_Shortbow_U until {"t":"time"} 2.6 s, n 1.3
+ownb s82 | FIND collects too much | g3 kko | all 70 hop 0 | step 275 of 433 at 125.09 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+ownb s82 | FIND collects too much | g3 kko | all 70 hop 0 | step 294 of 433 at 130.41 h, takes 0.092 h | Teak_Logs 98, left over 99, 6 min
+ownb s82 | FIND earns too much | g3 kko | all 70 hop 0 | step 433 of 433 at 239.2 h, takes 1.148 h | steps for GP 2060 min bring 7136841, 3155868 left at the end
+ownb s82 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 18 of 433 at 6.34 h, takes 6.053 h | Stardust: 7 sold at step 8, 363.2 min to collect 601
+ownb s82 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 227 of 433 at 101.46 h, takes 0.236 h | Ruby: 7 sold at step 72, 14.1 min to collect 71
+ownb s82 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 257 of 433 at 119.61 h, takes 0.446 h | Raw_Shark: 142 sold at step 56, 26.7 min to collect 260
+ownb s82 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 278 of 433 at 125.93 h, takes 0.173 h | Basic_Soup: 6 sold at step 177, 10.4 min to collect 365
+ownb s82 | g3 kko | all 70 | first slots 48>64 6.3 s 243.7 h, 7 plans, 240.3 h 433 steps (of the first 20: 0 under a minute, 5 twice) | 110 s
+ownb s82 | FOUND in 433 steps: [["bank over full",6],["same twice",5],["tiny step",5],["collects too much",2],["earns too much",1],["sold, then collected",6]]
+ownb s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 6.3 s, anew 0 s, 111 s of CPU
+ownw s81 | STAGES 7.3 s first 254.22 | 10.5 s better 234.65 | 14.2 s better 223.24 | 44.8 s better 215.08 | 52.9 s better 203.34 | 60.4 s better 201.55 | 64.9 s better 201.40 | 70.5 s better 200.62 | 74.7 s better 199.36 | 76.5 s better 199.17 | 79.1 s done 199.30
+ownw s81 | FIND collects too much | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 24 of 150 at 2.79 h, takes 0.142 h | Chicken 48, left over 39, 7 min
+ownw s81 | FIND collects too much | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 68 of 150 at 12.56 h, takes 0.966 h | cleared:Undead_Graveyard 25, left over 25, 58 min
+ownw s81 | FIND earns too much | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 150 of 150 at 173.34 h, takes 25.958 h | steps for GP 108 min bring 16760, 804199 left at the end
+ownw s81 | FIND trains more than needed | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 109 of 150 at 72.12 h, takes 3.07 h | Astrology to 62, needed 60, 300 min in all
+ownw s81 | FIND trains more than needed | g2 kko | Attack 90 + Strength 90 + Defence 90 hop 0 | step 117 of 150 at 78.58 h, takes 0.746 h | Agility to 30, needed 20, 76 min in all
+ownw s81 | g2 kko | Attack 90 + Strength 90 + Defence 90 | first slots 48>49>55>63 7.3 s 254.2 h, 11 plans, 199.3 h 150 steps (of the first 20: 0 under a minute, 1 twice) | 79 s
+ownw s81 | FOUND in 150 steps: [["collects too much",2],["earns too much",1],["trains more than needed",2]]
+ownw s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 7.3 s, anew 0 s, 81 s of CPU
+ownu s84 | STAGES 5.5 s first 389.43 | 24.3 s better 388.99 | 29.9 s better 384.87 | 34.7 s better 382.07 | 39.3 s better 374.32 | 52.2 s better 372.89 | 63.3 s done 372.59
+ownu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 43 of 138 at 24.07 h, takes 0.005 h | differs in stock: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":447} (0.3 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":1910} (4.9 min)
+ownu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 83 of 138 at 55.34 h, takes 5.895 h | differs in easy: Raw_Manta_Ray until {"t":"time"} (353.7 min), then Raw_Manta_Ray until {"t":"time"} (191.5 min)
+ownu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 96 of 138 at 127.25 h, takes 0.404 h | differs in inp,each: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":30127} (24.2 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":30173} (0.2 min)
+ownu s84 | FIND collects too much | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 57 of 138 at 27.34 h, takes 1.339 h | Anglerfish 832, left over 976, 80 min
+ownu s84 | FIND earns too much | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 138 of 138 at 315.96 h, takes 56.638 h | steps for GP 1618 min bring 228089, 60480 left at the end
+ownu s84 | FIND sold, then collected | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 74 of 138 at 51.64 h, takes 0.024 h | Shark: 3 sold at step 32, 1.4 min to collect 13
+ownu s84 | g4 st29 | pool Firemaking 4275000 + Summoning 99 | first slots 67>73 5.5 s 389.4 h, 7 plans, 372.6 h 138 steps (of the first 20: 1 under a minute, 0 twice) | 64 s
+ownu s84 | FOUND in 138 steps: [["same twice",3],["collects too much",1],["earns too much",1],["sold, then collected",1]]
+ownu s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.5 s, anew 0 s, 65 s of CPU
+owng s82 | STAGES 1.7 s first 18.87 | 6.8 s better 18.86 | 27.3 s better 18.77 | 35.4 s better 18.38 | 39.4 s better 18.34 | 40.4 s done 18.34
+owng s82 | g12 m_thief-gp5m | 5000000 GP | first 1.7 s 18.9 h, 6 plans, 18.3 h 6 steps | 41 s
+owng s82 | FOUND in 6 steps: []
+owng s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.7 s, anew 0 s, 42 s of CPU
