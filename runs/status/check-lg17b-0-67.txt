@@ -1,0 +1,50 @@
+0 2026-12-29T11:44:51 machine 11
+banky s81 | STAGES 13.9 s first 289.22 | 16.2 s better 284.00 | 19.3 s better 282.76 | 22.6 s better 282.86 | 35.2 s better 278.17 | 46.5 s better 269.34 | 57.8 s better 267.42 | 76.6 s better 264.71 | 88 s better 263.29 | 98.9 s better 260.70 | 105.2 s done 260.19
+banky s81 | FIND same twice | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 51 of 221 at 10.72 h, takes 0.48 h | differs in easy,prayers,food: combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":64329.88634133904,"level":45} (28.8 min), then combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":64626.57538252527,"level":45} (0.8 min)
+banky s81 | FIND same twice | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 72 of 221 at 17.96 h, takes 3.988 h | differs in stock,prayers,sets,ch,easy: tasks:Easy:Slash until {"t":"xp","skill":"Slayer","xp":101333.001,"level":50} (239.3 min), then tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":73407} (224.5 min)
+banky s81 | FIND same twice | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 173 of 221 at 213.35 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.3 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.3 min)
+banky s81 | FIND same twice | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 175 of 221 at 213.38 h, takes 0.54 h | differs in stock,easy: Oak until {"t":"xp","skill":"Woodcutting","xp":51535.051770795435,"level":43} (32.4 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (7.6 min)
+banky s81 | FIND collects too much | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 97 of 221 at 31.41 h, takes 0.734 h | cleared:Undead_Graveyard 25, left over 25, 44 min
+banky s81 | FIND collects too much | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 191 of 221 at 222.53 h, takes 2.109 h | Message_In_A_Bottle 1, left over 1, 359 min
+banky s81 | FIND collects too much | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 213 of 221 at 236.51 h, takes 0.901 h | Raw_Cave_Fish 643, left over 1123, 54 min
+banky s81 | FIND sold, then collected | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 95 of 221 at 31.1 h, takes 0.31 h | Gold_Bar: 2 sold at step 87, 18.6 min to collect 994
+banky s81 | FIND sold, then collected | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 102 of 221 at 36.37 h, takes 1.654 h | Amulet_of_Strength: 1 sold at step 96, 99.3 min to collect 100
+banky s81 | FIND trains more than needed | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 120 of 221 at 103.95 h, takes 2.034 h | Astrology to 67, needed 60, 234 min in all
+banky s81 | FIND trains more than needed | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 90 of 221 at 28.28 h, takes 1.325 h | Mining to 52, needed 50, 79 min in all
+banky s81 | FIND trains more than needed | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 176 of 221 at 213.92 h, takes 0.127 h | Woodcutting to 43, needed 35, 147 min in all
+banky s81 | FIND trains more than needed | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 216 of 221 at 238.86 h, takes 11.127 h | Fishing to 94, needed 85, 1053 min in all
+banky s81 | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 51>63 13.9 s 289.2 h, 11 plans, 260.2 h 221 steps (of the first 20: 5 under a minute, 1 twice) | 105 s
+banky s81 | FOUND in 221 steps: [["same twice",4],["collects too much",3],["sold, then collected",2],["trains more than needed",4]]
+banky s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 13.9 s, anew 0 s, 108 s of CPU
+bankn s83 | STAGES 15.7 s first 889.00 | 22.4 s better 875.80 | 31.5 s better 876.38 | 49.2 s better 865.88 | 71.2 s better 866.22 | 81.4 s done 865.34
+bankn s83 | FIND bank over full | g3 st29 | all 90 hop 0 | step 343 of 735 at 318.48 h, takes 3.153 h | 123 of 122
+bankn s83 | FIND bank over full | g3 st29 | all 90 hop 0 | step 572 of 735 at 583.38 h, takes 0.004 h | 149 of 148
+bankn s83 | FIND bank over full | g3 st29 | all 90 hop 0 | step 573 of 735 at 583.39 h, takes 0.005 h | 149 of 148
+bankn s83 | FIND bank over full | g3 st29 | all 90 hop 0 | step 574 of 735 at 583.39 h, takes 0.005 h | 149 of 148
+bankn s83 | FIND same twice | g3 st29 | all 90 hop 0 | step 53 of 735 at 30.84 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+bankn s83 | FIND same twice | g3 st29 | all 90 hop 0 | step 327 of 735 at 307.82 h, takes 0.546 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (32.8 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+bankn s83 | FIND same twice | g3 st29 | all 90 hop 0 | step 391 of 735 at 378.08 h, takes 0.08 h | differs in gear,pot,easy: Necromancer_Potion until {"t":"mastery","action":"Necromancer_Potion","skill":"Herblore","xp":4470.001,"level":20} (4.8 min), then Necromancer_Potion until {"t":"item","item":"Necromancer_Potion_II","qty":77} (2.4 min)
+bankn s83 | FIND same twice | g3 st29 | all 90 hop 0 | step 409 of 735 at 408.52 h, takes 0.096 h | differs in pot: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":1844} (5.7 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":19867} (52.0 min)
+bankn s83 | FIND tiny step | g3 st29 | all 90 hop 0 | step 112 of 735 at 52.46 h, takes 0.001 h | MARAUDER until {"t":"gp","qty":5158752} 1.8 s, n 1.0
+bankn s83 | FIND tiny step | g3 st29 | all 90 hop 0 | step 208 of 735 at 153.23 h, takes 0.001 h | MARAUDER until {"t":"gp","qty":40001} 3.1 s, n 1.3
+bankn s83 | FIND tiny step | g3 st29 | all 90 hop 0 | step 212 of 735 at 167.27 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":1972} 6.2 s, n 2.5
+bankn s83 | FIND tiny step | g3 st29 | all 90 hop 0 | step 218 of 735 at 167.89 h, takes 0 h | MERCHANT until {"t":"gp","qty":501} 1.0 s, n 1.0
+bankn s83 | FIND collects too much | g3 st29 | all 90 hop 0 | step 198 of 735 at 149.67 h, takes 0.937 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+bankn s83 | FIND collects too much | g3 st29 | all 90 hop 0 | step 727 of 735 at 845.55 h, takes 1.098 h | Cherry 51, left over 50, 66 min
+bankn s83 | FIND earns too much | g3 st29 | all 90 hop 0 | step 735 of 735 at 859.57 h, takes 5.766 h | steps for GP 6193 min bring 38510006, 16605456 left at the end
+bankn s83 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 171 of 735 at 111.68 h, takes 0.126 h | Adamant_Arrows: 1452 sold at step 121, 7.6 min to collect 746
+bankn s83 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 503 of 735 at 499.48 h, takes 0.499 h | Rune_Arrows: 1 sold at step 185, 29.9 min to collect 17985
+bankn s83 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 610 of 735 at 647.69 h, takes 0.43 h | Magic_Logs: 408 sold at step 428, 25.8 min to collect 4491
+bankn s83 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 653 of 735 at 721.22 h, takes 5.578 h | Raw_Cave_Fish: 95 sold at step 567, 334.7 min to collect 5011
+bankn s83 | g3 st29 | all 90 | first slots 67>11>47>78>89>102>114>128 15.7 s 889.0 h, 6 plans, 865.3 h 735 steps (of the first 20: 0 under a minute, 1 twice) | 82 s
+bankn s83 | FOUND in 735 steps: [["bank over full",4],["same twice",8],["tiny step",6],["collects too much",2],["earns too much",1],["sold, then collected",7]]
+bankn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 15.7 s, anew 0 s, 84 s of CPU
+banku s83 | STAGES 3.8 s first 218.66 | 7.7 s better 218.19 | 12 s better 215.66 | 30.3 s better 215.15 | 34.7 s better 214.36 | 39.8 s better 213.75 | 44.5 s better 212.53 | 50.9 s better 212.32 | 60.3 s better 210.97 | 61.8 s done 216.87
+banku s83 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 74 of 96 at 46.64 h, takes 1.695 h | differs in stock: Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":7127305.704954019,"level":92} (101.7 min), then Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":8771558,"level":95} (431.4 min)
+banku s83 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 5 of 96 at 0.19 h, takes 0.213 h | Astrology to 42, needed 20, 24 min in all
+banku s83 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 24 of 96 at 8.54 h, takes 0.858 h | Woodcutting to 35, needed 25, 51 min in all
+banku s83 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 37 of 96 at 22.83 h, takes 1.043 h | Mining to 56, needed 50, 63 min in all
+banku s83 | g1 st29 | Summoning 99 | first slots 67>68>72>77 3.8 s 218.7 h, 10 plans, 216.9 h 96 steps (of the first 20: 1 under a minute, 1 twice) | 62 s
+banku s83 | FOUND in 96 steps: [["same twice",1],["trains more than needed",3]]
+banku s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 3.8 s, anew 0 s, 64 s of CPU
+
