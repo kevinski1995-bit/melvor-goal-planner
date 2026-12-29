@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T11:35",
- "stage": "plans",
+ "time": "2026-12-29T11:40",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.7,
- "free": 7,
+ "jobs": 4,
+ "load": 7.6,
+ "free": 11.7,
  "plans": [
-  "11:33:43 mast_Anglerfish99 66.579 -> 66.295 h 32 blocks 5304  66.6 | strive 0.26/60 forgo 0.01/0 trim 0.01/0 tidy 0.01/3 hoist 0.00/0 anneal 0.00/20 kitchen 0.00/0 invest 0.00/30 omit 0.00/3 sooner 0.00/17 guards 0.00/0 ",
   "11:34:26 str90      95.007 -> 94.500 h 153 blocks 753 near 102.2 | stretch 0.21/37 coins 0.13/3 kitchen 0.10/1 trim 0.05/0 strive 0.01/15 tidy 0.01/11 forgo 0.00/17 looks 0.00/1 unload 0.00/0 invest 0.00/15 sooner 0.00/1",
-  "11:34:57 def10      0.288 -> 0.288 h 9 blocks 5423"
+  "11:34:57 def10      0.288 -> 0.288 h 9 blocks 5423",
+  "11:35:27 def20      0.979 -> 0.979 h 12 blocks 2835"
  ]
 }
