@@ -1,0 +1,20 @@
+0 2026-12-29T11:39:07 machine 28
+oldy s83 | STAGES 5 s first 372.21 | 35 s better 343.60 | 40.2 s better 328.42 | 45.9 s better 326.82 | 50.5 s better 325.19 | 54.8 s better 324.60 | 59.8 s better 323.99 | 73.1 s better 323.65 | 101.4 s done 323.62
+oldy s83 | FIND same twice | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 57 of 102 at 141.95 h, takes 0.053 h | differs in product: Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":1154,"level":10} (3.2 min), then Melee_Accuracy_Potion until {"t":"time"} (5.9 min)
+oldy s83 | FIND same twice | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 75 of 102 at 237.09 h, takes 5.365 h | differs in stock: Raw_Whale until {"t":"xp","skill":"Fishing","xp":10485451.027039243,"level":96} (321.9 min), then Raw_Whale until {"t":"xp","skill":"Fishing","xp":13034431,"level":99} (491.5 min)
+oldy s83 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 83 of 102 at 251.02 h, takes 0.833 h | Raw_Shark: 425 sold at step 35, 50.0 min to collect 1543
+oldy s83 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 14 of 102 at 2.56 h, takes 1.149 h | Astrology to 53, needed 50, 103 min in all
+oldy s83 | FIND gloves in stock | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 98 of 102 at 278.93 h, takes 0 h | 11000 charges of Cooking_Gloves after 94 min of Manta_Ray for money, the next step uses 10130
+oldy s83 | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 51>59 5 s 372.2 h, 9 plans, 323.6 h 102 steps | 102 s
+oldy s83 | FOUND in 102 steps: [["same twice",2],["sold, then collected",1],["trains more than needed",1],["gloves in stock",1]]
+oldy s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 5 s, anew 0 s, 104 s of CPU
+oldn s83 | STAGES 6.2 s first 165.66 | 31.1 s better 162.41 | 40 s better 161.86 | 48.9 s better 161.66 | 60.4 s done 161.64
+oldn s83 | g10 st29 | pool Fishing 10925000 + pool Woodcutting 2250000 + pool Mining 2750000 | first slots 67>68>79 6.2 s 165.7 h, 5 plans, 161.6 h 31 steps (of the first 20: 0 under a minute, 3 twice) | 61 s
+oldn s83 | FOUND in 31 steps: []
+oldn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 6.2 s, anew 0 s, 63 s of CPU
+oldu s84 | STAGES 2.2 s first 49.10 | 6.8 s better 48.00 | 10.8 s better 47.93 | 15.3 s better 47.63 | 19.6 s better 47.43 | 60.1 s done 47.41
+oldu s84 | FIND trains more than needed | g2 st29 | 1 Ancient_Ring_Of_Skills hop 0 | step 3 of 13 at 0.4 h, takes 1.3 h | Astrology to 43, needed 40, 102 min in all
+oldu s84 | g2 st29 | 1 Ancient_Ring_Of_Skills | first slots 67>68 2.2 s 49.1 h, 6 plans, 47.4 h 13 steps | 60 s
+oldu s84 | FOUND in 13 steps: [["trains more than needed",1]]
+oldu s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 62 s of CPU
+
