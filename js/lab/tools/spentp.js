@@ -1,0 +1,9 @@
+// node spentp.js <js/> <folder> <goal,..> [n]: what the money of a stored plan is spent on and where it comes from (change of the funds over each gene, put together by kind)
+const [, , J, D, gs, nn] = process.argv, H = 3600, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), nm = s => String(s).replace(/melvor[DF]:/g, '')
+for (const g of gs.split(',')) {
+  const d = JSON.parse(fs.readFileSync(`${D}/${g}.json`)), G = T.goals[g], P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; const p = P.plan(d.genes.map(x => C.from(x))); if (!P.repair(p, Infinity, 0, 0)) { console.log(g, 'does not play'); continue }
+  const out = new Map(), inc = new Map(), add = (m, k, v, t, h) => { const o = m.get(k) || [0, 0, 0, h]; o[0] += v; o[1] += t; o[2]++; m.set(k, o) }; let sum = 0
+  p.genes.forEach((x, k) => { const [t0, a] = p.snap[k], [t1, b] = p.snap[k + 1] || [p.T, null]; if (!b) return; const v = P.funds(b) - P.funds(a); if (Math.abs(v) < 1) return; const key = x.k === 'do' ? nm(x.a) + ' ' + x.u[0] : x.k === 'buy' ? 'buy ' + nm(T.boosts[x.g].key) : x.k === 'item' ? 'item ' + nm(T.items[x.i]) : x.k === 'glove' ? 'glove ' + nm(T.items[x.i]) : x.k; if (v < 0) { add(out, key, -v, t1 - t0, t0 / H); sum -= v } else add(inc, key, v, t1 - t0, t0 / H) })
+  const show = (m, n) => [...m].sort((a, b) => b[1][0] - a[1][0]).slice(0, n).map(([k, [v, t, c, h]]) => `${k} ${(v / 1e6).toFixed(2)}M ${c}x @${h.toFixed(0)}h${t > 60 ? ' ' + (t / H).toFixed(1) + 'h' : ''}`).join(' | '); const n = +nn || 12
+  console.log(`== ${g} ${(p.T / H).toFixed(1)} h, spent ${(sum / 1e6).toFixed(1)}M, left ${(P.funds(p.snap[p.snap.length - 1][1]) / 1e6).toFixed(1)}M\n  OUT ${show(out, n)}\n  IN  ${show(inc, n)}`)
+}
