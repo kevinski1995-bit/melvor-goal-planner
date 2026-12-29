@@ -1,0 +1,3 @@
+'use strict'
+module.exports = ({ P, p, T, out, H }) => { P.under = true; P.harness(p, Date.now() + 2500); const lv = x => { let l = 1; while (l < 120 && P.X(l + 1) <= x + 1) l++; return l }
+  for (const q0 of [p, P.hind_ ? P.hind_.q : p]) { out('plan', (q0.T / H).toFixed(1)); q0.genes.forEach((x, k) => { const d = q0.snap[k + 1][0] - q0.snap[k][0]; if (x.k === 'do' && x.a !== 'AGI' && d > 1800 && (P.act(x.a).skill === 4 || P.rehearses(x))) out('  ', (q0.snap[k][0] / H).toFixed(1), (d / H).toFixed(1), x.a, JSON.stringify(x.u), 'Sum', lv(q0.snap[k][1].xp[P.SUM]), P.rehearses(x) ? 'rehearses' : '') }) } }

@@ -1,0 +1,5 @@
+'use strict'
+/* FIRST=x_auto.js: then the long steps of global.kept_ (SHOW= seconds) and what the search makes of it in SECS seconds */
+module.exports = o => { const { P, out, H, T } = o; require('/tmp/m17/' + (process.env.FIRST || 'x_auto.js'))(o); const y = global.kept_; if (!y) return; const L = x => { let l = 1; while (l < 120 && P.X(l + 1) <= x + 1) l++; return l }
+  const D = k => y.snap[k + 1][0] - y.snap[k][0]; out('steps of', (y.T / H).toFixed(1)); y.genes.forEach((x, k) => { if (D(k) < +(process.env.SHOW || 3600)) return; const s = y.snap[k][1], e = y.snap[k + 1][1]; out('   ', (y.snap[k][0] / H).toFixed(1).padStart(6), (D(k) / H).toFixed(1).padStart(5) + 'h', x.k === 'do' ? x.a.split(':').pop() + (P.act(x.a).combos ? P.act(x.a).combos[x.c || 0].name : '') + (x.e ? ' (e)' : '') : x.k, JSON.stringify(x.u || x.i), 'Sum', L(s.xp[P.SUM]) + '>' + L(e.xp[P.SUM]), 'gp', (s.gp / 1e6).toFixed(1) + '>' + (e.gp / 1e6).toFixed(1)) })
+  if (process.env.SECS) require('/tmp/m17/x_polish.js')(o) }

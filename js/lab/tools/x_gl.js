@@ -1,0 +1,12 @@
+'use strict'
+/* every step with charge gloves of plan p: how long the plan gets without them (packs and the money for them left out). K= one step: with the changes later on */
+module.exports = ({ P, p, T, out, H }) => {
+  const nm = x => x.k === 'do' ? x.a.split(':').slice(-1)[0] + (x.c ? '#' + x.c : '') + '>' + JSON.stringify(x.u).slice(0, 44) : x.k + (x.n || (x.g !== undefined ? ' ' + T.boosts[x.g].key.split(':').slice(-1)[0] : x.i !== undefined ? ' ' + T.items[x.i].split(':').pop() : '')); P.under = true
+  const d = (p, i) => (p.snap[i + 1][0] - p.snap[i][0]) / 60; let N = 0
+  p.genes.forEach((x, k) => {
+    if (x.k !== 'do' || x.a === 'AGI' || !x.c || process.env.K && +process.env.K !== k) return; const a = P.tier(p.snap[k][1], x.a); if (a.kind === 'combat' || a.kind === 'course' || !a.combos[x.c].gl) return; if (++N > 14) return
+    const D = P.worn_out = new WeakSet(); p.genes.forEach((y, m) => { if (m !== k) D.add(y) }); const R = P.repair; let last = null; P.repair = function (q, lim, f, n) { const ok = R.call(this, q, p.T + 360000, f, n); last = [ok, q]; return ok && q.T < lim }; const t0 = Date.now(); P.gloveless(p, 0.01); P.repair = R
+    const pk = (p.snap[k][1].items[a.combos[x.c].use.find(j => P.glove.has(j))] - p.snap[k + 1][1].items[a.combos[x.c].use.find(j => P.glove.has(j))]) / 1; if (!last) return out(String(k).padStart(3), nm(x), 'not tried'); const q = last[1]; out(String(k).padStart(3), (p.snap[k][0] / H).toFixed(2), d(p, k).toFixed(1), 'min', nm(x), a.combos[x.c].name, 'charges', pk.toFixed(0), last[0] ? 'without: ' + ((q.T - p.T) / 60).toFixed(1) + ' min' : 'failed ' + JSON.stringify(q.why).slice(0, 100), Date.now() - t0, 'ms')
+    if (process.env.K && last[0]) { const M = new Map(p.genes.map((g, i) => [g, i])), W = new Map(q.genes.map((g, i) => [g, i])); let i = 0, j = 0; while (i < p.genes.length || j < q.genes.length) { const a = p.genes[i], b = q.genes[j]; if (a && !W.has(a)) { if (d(p, i) > 1 || a.k !== 'do' && a.k !== 'glove') out('-', String(i).padStart(3), (p.snap[i][0] / H).toFixed(2), d(p, i).toFixed(1), 'min', nm(a)); i++; continue } if (b && !M.has(b)) { if (d(q, j) > 1 || b.k !== 'do') out('+', String(j).padStart(3), (q.snap[j][0] / H).toFixed(2), d(q, j).toFixed(1), 'min', nm(b)); j++; continue } if (a !== b) { out('order', i, j); break } if (Math.abs(d(p, i) - d(q, j)) > 2) out(' ', String(j).padStart(3), (q.snap[j][0] / H).toFixed(2), d(p, i).toFixed(1), '->', d(q, j).toFixed(1), 'min', nm(a)); i++; j++ } }
+  })
+}
