@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T17:25",
+ "time": "2026-12-29T17:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 7.4,
- "free": 13.2,
+ "load": 5,
+ "free": 7.6,
  "plans": [
-  "16:25:31 mast_Maple_Shortbow50 8.000 -> 7.988 h 35 blocks 831",
-  "16:25:32 range40    4.957 -> 4.957 h 39 blocks 155",
-  "17:25:07 round 0: 594 goals, 30 s each"
+  "17:28:32 mine10     0.132 -> 0.132 h 3 blocks 11879  0.1",
+  "17:29:03 mine20     0.406 -> 0.406 h 6 blocks 4185",
+  "17:30:22 range90    116.140 -> 115.932 h 177 blocks 516 | tidy 0.06/15 hoist 0.04/10 strive 0.04/17 unload 0.03/11 stretch 0.02/17 sooner 0.01/13 trim 0.01/0 omit 0.00/15 guards 0.00/0 relay 0.00/4 looks 0.00/2 coins 0.0"
  ]
 }
