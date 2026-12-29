@@ -1,0 +1,56 @@
+0 2026-12-29T16:04:44 machine 17
+roam41 | FIND bank over full | g41 item_Carrot_Cake step 55 of 104 | 20000000 GP + all 50 + Astrology 80 hop 0 | step 185 of 249 at 38.21 h, takes 0.336 h | 56 of 55
+roam41 | FIND same twice | g41 item_Carrot_Cake step 55 of 104 | 20000000 GP + all 50 + Astrology 80 hop 0 | step 44 of 249 at 7.29 h, takes 0.114 h | differs in stock: Raw_Herring until {"t":"item","item":"Raw_Herring","qty":181} (6.9 min), then Raw_Herring until {"t":"item","item":"Raw_Herring","qty":1167} (70.5 min)
+roam41 | FIND tiny step | g41 item_Carrot_Cake step 55 of 104 | 20000000 GP + all 50 + Astrology 80 hop 0 | step 38 of 249 at 7.2 h, takes 0.002 h | Raw_Fanfish until {"t":"gp","qty":278} 7.7 s, n 1.6
+roam41 | FIND tiny step | g41 item_Carrot_Cake step 55 of 104 | 20000000 GP + all 50 + Astrology 80 hop 0 | step 61 of 249 at 13.43 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":184718} 7.4 s, n 1.8
+roam41 | FIND tiny step | g41 item_Carrot_Cake step 55 of 104 | 20000000 GP + all 50 + Astrology 80 hop 0 | step 102 of 249 at 18.74 h, takes 0.001 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 5.3 s, n 2.7
+roam41 | FIND sold, then collected | g41 item_Carrot_Cake step 55 of 104 | 20000000 GP + all 50 + Astrology 80 hop 0 | step 88 of 249 at 15.95 h, takes 0.4 h | Potatoes: 18 sold at step 62, 24.0 min to collect 428
+roam41 | FIND tiny step | g41 item_Carrot_Cake step 55 of 104 | 20000000 GP + all 50 + Astrology 80 hop 1 | step 22 of 178 at 3.82 h, takes 0.002 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 7.8 s, n 3.9
+roam41 | LONE {"from":353650.24686410284,"why":""}
+roam41 | g41 item_Carrot_Cake step 55 of 104 | 20000000 GP + all 50 + Astrology 80 | first slots 12>24>35>42 6.6 s 129.3 h, 4 plans, 115.1 h 249 steps (of the first 20: 0 under a minute, 1 twice) | 80*!: 99.4 -> 101.9 (8.2 s) | 20: 98.2 -> 97.7 (3.6 s) | 90 s
+roam41 | g153 kko pools | Crafting 60 | first 1.4 s 7.4 h, 6 plans, 6.2 h 20 steps (of the first 20: 0 under a minute, 6 twice) | 8*: 1.0 -> 1.0 (0.2 s) | 2: 0.8 -> 0.8 (0.2 s) | 17 s
+roam41 | FIND same twice | g265 new | mastery Leaping_Broad_Fish 30 + 1x Volcanic_Cave hop 0 | step 83 of 94 at 24.25 h, takes 0.358 h | differs in prayers,ch: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":4470,"level":20} (21.5 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":93046.0524,"level":49} (62.5 min)
+roam41 | FIND same twice | g265 new | mastery Leaping_Broad_Fish 30 + 1x Volcanic_Cave hop 0 | step 88 of 94 at 28.04 h, takes 0.043 h | differs in easy,prayers,ch,leave: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":37224,"level":40} (2.6 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":50339.001,"level":43} (45.1 min)
+roam41 | FIND earns too much | g265 new | mastery Leaping_Broad_Fish 30 + 1x Volcanic_Cave hop 0 | step 94 of 94 at 29.7 h, takes 0.208 h | steps for GP 643 min bring 0, 50447 left at the end
+roam41 | LONE {"from":102407.40722561156,"why":"own","at":48118.24969927949,"left":54289.15752633207,"what":"cleared:melvorD:Volcanic_Cave"}
+roam41 | FIND same twice | g265 new | mastery Leaping_Broad_Fish 30 + 1x Volcanic_Cave hop 1 | step 72 of 83 at 22.75 h, takes 0.358 h | differs in prayers,ch: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":4470,"level":20} (21.5 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":93046.0524,"level":49} (62.5 min)
+roam41 | FIND earns too much | g265 new | mastery Leaping_Broad_Fish 30 + 1x Volcanic_Cave hop 1 | step 83 of 83 at 28.2 h, takes 0.208 h | steps for GP 594 min bring 0, 49274 left at the end
+roam41 | FIND earns too much | g265 new | mastery Leaping_Broad_Fish 30 + 1x Volcanic_Cave hop 2 | step 82 of 82 at 27.83 h, takes 0.208 h | steps for GP 554 min bring 0, 50036 left at the end
+roam41 | g265 new | mastery Leaping_Broad_Fish 30 + 1x Volcanic_Cave | first slots 0>14 2.6 s 30.4 h, 3 plans, 29.9 h 94 steps (of the first 20: 1 under a minute, 9 twice) | in 11*: 28.4 -> 28.4 (1.7 s) | 1!: 28.2 -> 28.0 (1 s) | 23 s
+roam41 | FOUND in 877 steps: [["bank over full",1],["same twice",7],["tiny step",7],["sold, then collected",1],["earns too much",3]]
+roam41 | games 3 plans anew 6 bad 0 longer 0 mean change -0.25 %, small steps 1, played after a repair 0, twice 16, slowest first plan 6.6 s, anew 8.2 s, 132 s of CPU
+roam89 | FIND tiny step | g89 mast_Performance_Enhancing_Potion99 step 27 of 73 pools | Fletching 90 hop 0 | step 55 of 67 at 42.92 h, takes 0 h | Oak_Longbow_U until {"t":"xp","skill":"Fletching","xp":37224,"level":40} 1.1 s, n 1.0
+roam89 | FIND tiny step | g89 mast_Performance_Enhancing_Potion99 step 27 of 73 pools | Fletching 90 hop 0 | step 66 of 67 at 89.97 h, takes 0 h | WOMAN until {"t":"gp","qty":294} 0.9 s, n 1.0
+roam89 | FIND trains more than needed | g89 mast_Performance_Enhancing_Potion99 step 27 of 73 pools | Fletching 90 hop 0 | step 19 of 67 at 5.15 h, takes 0.289 h | Astrology to 54, needed 50, 104 min in all
+roam89 | FIND trains more than needed | g89 mast_Performance_Enhancing_Potion99 step 27 of 73 pools | Fletching 90 hop 0 | step 22 of 67 at 6.54 h, takes 1.39 h | Thieving to 47, needed 12, 118 min in all
+roam89 | FIND trains more than needed | g89 mast_Performance_Enhancing_Potion99 step 27 of 73 pools | Fletching 90 hop 0 | step 43 of 67 at 20.75 h, takes 0.579 h | Woodcutting to 77, needed 60, 368 min in all
+roam89 | FIND tiny step | g89 mast_Performance_Enhancing_Potion99 step 27 of 73 pools | Fletching 90 hop 1 | step 50 of 61 at 39.76 h, takes 0 h | Oak_Longbow_U until {"t":"xp","skill":"Fletching","xp":37224,"level":40} 1.1 s, n 1.0
+roam89 | FIND trains more than needed | g89 mast_Performance_Enhancing_Potion99 step 27 of 73 pools | Fletching 90 hop 1 | step 13 of 61 at 2.82 h, takes 0.632 h | Astrology to 54, needed 50, 39 min in all
+roam89 | FIND tiny step | g89 mast_Performance_Enhancing_Potion99 step 27 of 73 pools | Fletching 90 hop 2 | step 47 of 58 at 39.61 h, takes 0 h | Oak_Longbow_U until {"t":"xp","skill":"Fletching","xp":37224,"level":40} 1.1 s, n 1.0
+roam89 | g89 mast_Performance_Enhancing_Potion99 step 27 of 73 pools | Fletching 90 | first slots 0>6 3 s 90.4 h, 3 plans, 90.0 h 67 steps (of the first 20: 1 under a minute, 2 twice) | 6! slots 6>10: 88.0 -> 87.6 (1.9 s) | 1* slots 10>0: 87.3 -> 87.5 (0.8 s) | 20 s
+roam89 | FIND same twice | g201 new pools | 1 Mithril_Platelegs + 5000000 GP + mastery Gold_Ore 50 + 32 Poraxx_Herb + Agility 60 hop 0 | step 54 of 72 at 8.81 h, takes 0.045 h | differs in gear: WOMAN until {"t":"gp","qty":90111} (2.7 min), then WOMAN until {"t":"gp","qty":3595095} (826.7 min)
+roam89 | FIND same twice | g201 new pools | 1 Mithril_Platelegs + 5000000 GP + mastery Gold_Ore 50 + 32 Poraxx_Herb + Agility 60 hop 0 | step 63 of 72 at 27.35 h, takes 0.01 h | differs in : Mind_Rune until {"t":"item","item":"Mind_Rune","qty":18} (0.6 min), then Mind_Rune until {"t":"item","item":"Mind_Rune","qty":500} (7.5 min)
+roam89 | FIND same twice | g201 new pools | 1 Mithril_Platelegs + 5000000 GP + mastery Gold_Ore 50 + 32 Poraxx_Herb + Agility 60 hop 1 | step 53 of 71 at 8.74 h, takes 0.045 h | differs in gear: WOMAN until {"t":"gp","qty":86882} (2.7 min), then WOMAN until {"t":"gp","qty":3591866} (826.7 min)
+roam89 | FIND same twice | g201 new pools | 1 Mithril_Platelegs + 5000000 GP + mastery Gold_Ore 50 + 32 Poraxx_Herb + Agility 60 hop 1 | step 62 of 71 at 27.29 h, takes 0.01 h | differs in : Mind_Rune until {"t":"item","item":"Mind_Rune","qty":18} (0.6 min), then Mind_Rune until {"t":"item","item":"Mind_Rune","qty":500} (7.5 min)
+roam89 | g201 new pools | 1 Mithril_Platelegs + 5000000 GP + mastery Gold_Ore 50 + 32 Poraxx_Herb + Agility 60 | first slots 0>24 8.2 s 45.5 h, 4 plans, 42.8 h 72 steps (of the first 20: 9 under a minute, 0 twice) | 1*: 42.7 -> 42.7 (1 s) | 6: 41.9 -> 41.9 (1 s) | 52 s
+roam89 | g313 item_Magic_Damage_Potion_IV step 73 of 81 pools | own astro:Hyden:s2:3 + Cooking 30 | first 0.3 s 84.5 h, 3 plans, 84.2 h 9 steps | in 1*: 83.4 -> 83.4 (0.2 s) | 1: 83.2 -> 83.2 (0.1 s) | 39 s
+roam89 | FOUND in 421 steps: [["tiny step",10],["trains more than needed",12],["same twice",6]]
+roam89 | games 3 plans anew 6 bad 0 longer 0 mean change 0.01 %, small steps 10, played after a repair 0, twice 2, slowest first plan 8.2 s, anew 1.9 s, 113 s of CPU
+ownu s83 | [Goal Planner] search ended early item
+ownu s83 | STAGES 3.8 s first 220.08 | 8.5 s better 216.78
+ownu s83 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 44 of 101 at 28.05 h, takes 0.009 h | differs in stock: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":605} (0.5 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":933} (1.1 min)
+ownu s83 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 48 of 101 at 28.72 h, takes 0.019 h | differs in stock,easy sells Raw_Magic_Fish 498: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":811} (1.1 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":1910} (3.7 min)
+ownu s83 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 65 of 101 at 35.9 h, takes 0.121 h | differs in stock sells Bobbys_Pocket 23,Raw_Magic_Fish 1012: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":3576} (7.3 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":8385} (16.0 min)
+ownu s83 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 77 of 101 at 44.45 h, takes 2.891 h | differs in stock: Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":6787661.090674504,"level":92} (173.4 min), then Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":8771558,"level":95} (520.5 min)
+ownu s83 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 4 of 101 at 0 h, takes 0.745 h | Astrology to 40, needed 30, 45 min in all
+ownu s83 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 13 of 101 at 3.1 h, takes 0.781 h | Woodcutting to 40, needed 35, 47 min in all
+ownu s83 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 30 of 101 at 13.07 h, takes 1.043 h | Mining to 50, needed 30, 63 min in all
+ownu s83 | FIND tool later than it could be | g1 st29 | Summoning 99 hop 0 | step 27 of 101 at 12.73 h, takes 0 h | shop:Black_Pickaxe, 2.7 min of work before it
+ownu s83 | g1 st29 | Summoning 99 | first 3.8 s 220.1 h, 2 plans, 216.8 h 101 steps (of the first 20: 1 under a minute, 0 twice) | 14 s
+ownu s83 | FOUND in 101 steps: [["same twice",5],["trains more than needed",3],["tool later than it could be",1]]
+ownu s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.8 s, anew 0 s, 15 s of CPU
+owng s82 | STAGES 1.3 s first 7.70 | 6.4 s better 7.70 | 40.1 s done 7.72
+owng s82 | FIND tiny step | g3 new | 1000000 GP hop 0 | step 3 of 7 at 0.29 h, takes 0.003 h | MAN until {"t":"gp","qty":101} 11.1 s, n 2.5
+owng s82 | g3 new | 1000000 GP | first 1.3 s 7.7 h, 3 plans, 7.7 h 7 steps (of the first 20: 1 under a minute, 0 twice) | 40 s
+owng s82 | FOUND in 7 steps: [["tiny step",1]]
+owng s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.3 s, anew 0 s, 42 s of CPU
