@@ -1,0 +1,39 @@
+0 2026-12-29T17:06:47 machine 12
+roam36 | g36 mast_GOLBIN_CHIEF99 step 33 of 147 | mastery Herring 50 + own astro:Ameria:u0:4 + own astro:Iridan:u1:2 | first 3.5 s 39.5 h, 3 plans, 39.2 h 16 steps | 2*: 39.1 -> 39.0 (0.2 s) | 1*: 38.9 -> 38.9 (0.2 s) | 40 s
+roam36 | FIND tiny step | g148 new | Fishing 80 hop 0 | step 17 of 26 at 3.4 h, takes 0 h | Raw_Salmon until {"t":"xp","skill":"Fishing","xp":37224,"level":40} 1.1 s, n 1.0
+roam36 | FIND tiny step | g148 new | Fishing 80 hop 1 | step 16 of 25 at 3.23 h, takes 0 h | Raw_Salmon until {"t":"xp","skill":"Fishing","xp":37224,"level":40} 1.1 s, n 1.0
+roam36 | g148 new | Fishing 80 | first 2.1 s 25.9 h, 3 plans, 25.9 h 26 steps (of the first 20: 1 under a minute, 7 twice) | 1: 25.7 -> 25.7 (0.5 s) | 24*: 5.9 -> 6.2 (0.2 s) | 17 s
+roam36 | BAD g260 new | own astro:Iridan:s2:6 + own agi:MudCrawl + all 20 + Attack 40 + Crafting 60 | fail {"type":"fail","id":7,"kind":"never","chain":[["own","agi:melvorF:MudCrawl"],["skill","melvorD:Farming"]]}
+roam36 | DUMP H4sIAAAAAAACA4WSTWsCMRCG/8ucc1CpHnITRexBKLXQg3iIu2MMO0mWZFYrsv+9rGu3za7QSxge3ne+MjeIrBhB3uCrbF6LdPZhKefakOEryJH4ZZGDJ69TuvC+ME6nLKgj9+HKBLSqGOJ4GjBCzgZ0jeFAPmACN0qbLCXG9Z3vlcPsWU9ba3hQZ1tZ6wc5Pk4Gz3346X2eVTycVQXbZ3NmlRVpJQ7oNJ8SuMQjuiydcm249MZxBDkeT6d/JlNOY55o34K6Ykjr0APVAuz9o2sBpffURobRxja0KhSP0F8cyN1egC7vyQ7Ktd37rF34oTLEjaQWoL2iCHJ3AwZ5twoo8AoSVHM1su1kJV+DyZWTcSJnUIsnam067abKF0FdqBMqIhBAeEYCORn94BYIiIUhAtlfeOd4+dfR3W3nmY3qff0N7XzwSiYDAAA=
+roam36 | FOUND in 96 steps: [["tiny step",2]]
+roam36 | games 3 plans anew 4 bad 1 longer 0 mean change 1.15 %, small steps 1, played after a repair 0, twice 7, slowest first plan 3.5 s, anew 0.5 s, 59 s of CPU
+roam84 | FIND same twice | g84 mast_Tellus50 step 8 of 23 | mastery Steel_Platelegs 80 + own astro:Ko:s1:3 + 1 Sardine + Crafting 99 + mastery Waterfall 99 hop 0 | step 130 of 163 at 89.03 h, takes 0.001 h | differs in : Iron_Gloves until {"t":"item","item":"Iron_Gloves","qty":1} (0.0 min), then Iron_Gloves until {"t":"xp","skill":"Smithing","xp":3115,"level":17} (0.1 min)
+roam84 | FIND tiny step | g84 mast_Tellus50 step 8 of 23 | mastery Steel_Platelegs 80 + own astro:Ko:s1:3 + 1 Sardine + Crafting 99 + mastery Waterfall 99 hop 0 | step 131 of 163 at 89.03 h, takes 0.001 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":3115,"level":17} 3.3 s, n 1.6
+roam84 | FIND earns too much | g84 mast_Tellus50 step 8 of 23 | mastery Steel_Platelegs 80 + own astro:Ko:s1:3 + 1 Sardine + Crafting 99 + mastery Waterfall 99 hop 0 | step 163 of 163 at 109.25 h, takes 132.423 h | steps for GP 523 min bring 93823, 48239466 left at the end
+roam84 | LONE {"from":868009.1455959588,"why":""}
+roam84 | FIND same twice | g84 mast_Tellus50 step 8 of 23 | mastery Steel_Platelegs 80 + own astro:Ko:s1:3 + 1 Sardine + Crafting 99 + mastery Waterfall 99 hop 1 | step 128 of 161 at 88.47 h, takes 0.001 h | differs in : Iron_Gloves until {"t":"item","item":"Iron_Gloves","qty":1} (0.0 min), then Iron_Gloves until {"t":"xp","skill":"Smithing","xp":3115,"level":17} (0.1 min)
+roam84 | FIND tiny step | g84 mast_Tellus50 step 8 of 23 | mastery Steel_Platelegs 80 + own astro:Ko:s1:3 + 1 Sardine + Crafting 99 + mastery Waterfall 99 hop 1 | step 129 of 161 at 88.47 h, takes 0.001 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":3115,"level":17} 3.3 s, n 1.6
+roam84 | FIND earns too much | g84 mast_Tellus50 step 8 of 23 | mastery Steel_Platelegs 80 + own astro:Ko:s1:3 + 1 Sardine + Crafting 99 + mastery Waterfall 99 hop 1 | step 161 of 161 at 108.69 h, takes 132.423 h | steps for GP 489 min bring 93639, 48239032 left at the end
+roam84 | LONE {"from":867658.649317574,"why":""}
+roam84 | FIND tiny step | g84 mast_Tellus50 step 8 of 23 | mastery Steel_Platelegs 80 + own astro:Ko:s1:3 + 1 Sardine + Crafting 99 + mastery Waterfall 99 hop 2 | step 129 of 161 at 88.37 h, takes 0.001 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":3115,"level":17} 5.3 s, n 2.6
+roam84 | FIND earns too much | g84 mast_Tellus50 step 8 of 23 | mastery Steel_Platelegs 80 + own astro:Ko:s1:3 + 1 Sardine + Crafting 99 + mastery Waterfall 99 hop 2 | step 161 of 161 at 108.59 h, takes 132.423 h | steps for GP 484 min bring 92562, 48239473 left at the end
+roam84 | g84 mast_Tellus50 step 8 of 23 | mastery Steel_Platelegs 80 + own astro:Ko:s1:3 + 1 Sardine + Crafting 99 + mastery Waterfall 99 | first 7.4 s 255.8 h, 4 plans, 241.7 h 163 steps (of the first 20: 2 under a minute, 6 twice) | in 13*: 241.1 -> 241.1 (1.8 s) | 1*! slots 0>6: 241.1 -> 241.0 (1.6 s) | 55 s
+roam84 | FIND same twice | g196 kko | mastery Fire_Expert_Wizard_Robes 50 + Cooking 99 hop 0 | step 73 of 119 at 80.67 h, takes 2.114 h | differs in gear: Shark until {"t":"time"} (126.9 min), then Shark until {"t":"xp","skill":"Cooking","xp":1210421,"level":75} (79.3 min)
+roam84 | FIND sold, then collected | g196 kko | mastery Fire_Expert_Wizard_Robes 50 + Cooking 99 hop 0 | step 61 of 119 at 69.42 h, takes 1.456 h | Raw_Shark: 1026 sold at step 21, 87.4 min to collect 2626
+roam84 | FIND sold, then collected | g196 kko | mastery Fire_Expert_Wizard_Robes 50 + Cooking 99 hop 0 | step 84 of 119 at 137.65 h, takes 0.266 h | Raw_Whale: 264 sold at step 34, 16.0 min to collect 6535
+roam84 | g196 kko | mastery Fire_Expert_Wizard_Robes 50 + Cooking 99 | first slots 48>54 2.7 s 232.4 h, 3 plans, 231.7 h 119 steps (of the first 20: 0 under a minute, 3 twice) | in 73* slots 54>48: 150.5 -> 148.9 (0.7 s) | 1*: 146.0 -> 145.1 (0.3 s) | 33 s
+roam84 | FIND trains more than needed | g308 new | own astro:Arachi:u1:2 hop 0 | step 6 of 8 at 2.89 h, takes 3.193 h | Astrology to 65, needed 60, 365 min in all
+roam84 | FIND trains more than needed | g308 new | own astro:Arachi:u1:2 hop 1 | step 3 of 5 at 2.06 h, takes 3.193 h | Astrology to 65, needed 60, 315 min in all
+roam84 | FIND trains more than needed | g308 new | own astro:Arachi:u1:2 hop 2 | step 1 of 3 at 0 h, takes 2.583 h | Astrology to 65, needed 60, 155 min in all
+roam84 | g308 new | own astro:Arachi:u1:2 | first 0.8 s 9.3 h, 4 plans, 9.3 h 8 steps | 4*!: 8.5 -> 8.5 (0.1 s) | in 3*: 5.8 -> 5.8 (0.1 s) | 17 s
+roam84 | FOUND in 701 steps: [["same twice",3],["tiny step",3],["earns too much",3],["sold, then collected",2],["trains more than needed",3]]
+roam84 | games 3 plans anew 6 bad 0 longer 0 mean change -0.33 %, small steps 2, played after a repair 0, twice 9, slowest first plan 7.4 s, anew 1.8 s, 106 s of CPU
+ownu s82 | STAGES 2.1 s first 48.70 | 7.1 s better 48.07 | 11.3 s better 47.61 | 19.6 s better 47.41 | 60.1 s better 45.24 | 60.1 s done 45.24
+ownu s82 | FIND trains more than needed | g2 st29 | 1 Ancient_Ring_Of_Skills hop 0 | step 6 of 14 at 1.63 h, takes 0.132 h | Astrology to 44, needed 40, 32 min in all
+ownu s82 | g2 st29 | 1 Ancient_Ring_Of_Skills | first 2.1 s 48.7 h, 6 plans, 45.2 h 14 steps | 60 s
+ownu s82 | FOUND in 14 steps: [["trains more than needed",1]]
+ownu s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.1 s, anew 0 s, 62 s of CPU
+owng s81 | STAGES 1.5 s first 18.87 | 6.6 s better 18.86 | 14.6 s better 18.61 | 23 s better 18.48 | 40.2 s done 18.48
+owng s81 | g12 m_thief-gp5m | 5000000 GP | first 1.5 s 18.9 h, 5 plans, 18.5 h 4 steps | 40 s
+owng s81 | FOUND in 4 steps: []
+owng s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.5 s, anew 0 s, 42 s of CPU
