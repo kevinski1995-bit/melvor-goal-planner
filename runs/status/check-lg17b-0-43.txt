@@ -1,0 +1,42 @@
+0 2026-12-29T11:41:00 machine 15
+bankb s82 | STAGES 7 s first 143.83 | 9.4 s better 136.80 | 16.6 s better 136.63 | 21.3 s better 135.96 | 44.1 s better 135.70 | 64.8 s better 135.43 | 76.1 s better 135.34 | 87.1 s better 133.23 | 102.3 s better 132.79 | 107.9 s done 132.80
+bankb s82 | FIND bank over full | g2 kko | all 60 hop 0 | step 194 of 334 at 67.75 h, takes 0.684 h | 84 of 83
+bankb s82 | FIND bank over full | g2 kko | all 60 hop 0 | step 252 of 334 at 90.78 h, takes 5.692 h | 84 of 83
+bankb s82 | FIND bank over full | g2 kko | all 60 hop 0 | step 283 of 334 at 104.13 h, takes 0.042 h | 84 of 83
+bankb s82 | FIND bank over full | g2 kko | all 60 hop 0 | step 291 of 334 at 107.17 h, takes 0.013 h | 84 of 83
+bankb s82 | FIND same twice | g2 kko | all 60 hop 0 | step 32 of 334 at 11.08 h, takes 0.117 h | differs in food,easy: GOLBIN until {"t":"gp","qty":97780} (7.0 min), then GOLBIN until {"t":"gp","qty":187609} (23.3 min)
+bankb s82 | FIND same twice | g2 kko | all 60 hop 0 | step 39 of 334 at 24.75 h, takes 0.377 h | differs in easy: GOLBIN until {"t":"gp","qty":3169547} (22.6 min), then GOLBIN until {"t":"gp","qty":3293724} (23.4 min)
+bankb s82 | FIND same twice | g2 kko | all 60 hop 0 | step 40 of 334 at 25.12 h, takes 0.39 h | differs in easy: GOLBIN until {"t":"gp","qty":3293724} (23.4 min), then GOLBIN until {"t":"gp","qty":3417913} (23.3 min)
+bankb s82 | FIND same twice | g2 kko | all 60 hop 0 | step 172 of 334 at 60.56 h, takes 1.195 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":975} (71.7 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1207} (20.5 min)
+bankb s82 | FIND tiny step | g2 kko | all 60 hop 0 | step 114 of 334 at 39.85 h, takes 0 h | GOLBIN until {"t":"gp","qty":12545} 1.1 s, n 1.0
+bankb s82 | FIND tiny step | g2 kko | all 60 hop 0 | step 180 of 334 at 63.32 h, takes 0.004 h | GOLBIN until {"t":"gp","qty":8133} 14.4 s, n 5.2
+bankb s82 | FIND collects too much | g2 kko | all 60 hop 0 | step 116 of 334 at 39.87 h, takes 1.247 h | Barbarian_Gloves 0, left over 1, 75 min
+bankb s82 | FIND collects too much | g2 kko | all 60 hop 0 | step 228 of 334 at 76.4 h, takes 0.124 h | Holy_Dust 775, left over 539, 6 min
+bankb s82 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 150 of 334 at 57.85 h, takes 0.288 h | Bronze_Bar: 184 sold at step 138, 17.3 min to collect 984
+bankb s82 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 179 of 334 at 63.14 h, takes 0.176 h | Tin_Ore: 140 sold at step 178, 10.6 min to collect 3207
+bankb s82 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 182 of 334 at 63.33 h, takes 0.467 h | Tin_Ore: 2 sold at step 181, 28.0 min to collect 3680
+bankb s82 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 203 of 334 at 70.86 h, takes 0.538 h | Steel_Bar: 21 sold at step 184, 32.3 min to collect 2179
+bankb s82 | FIND gloves in stock | g2 kko | all 60 hop 0 | step 31 of 334 at 11.08 h, takes 0 h | 1000 charges of Thieving_Gloves after 48 min of MAN for money, the next step uses 138
+bankb s82 | FIND made for nobody | g2 kko | all 60 hop 0 | step 116 of 334 at 39.87 h, takes 1.247 h | Barbarian_Gloves 1.00, 74.8 min
+bankb s82 | g2 kko | all 60 | first slots 48>49>63 7 s 143.8 h, 10 plans, 132.8 h 334 steps (of the first 20: 0 under a minute, 2 twice) | 108 s
+bankb s82 | FOUND in 334 steps: [["bank over full",4],["same twice",7],["tiny step",2],["collects too much",2],["sold, then collected",9],["gloves in stock",1],["made for nobody",1]]
+bankb s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 7 s, anew 0 s, 110 s of CPU
+bankn s82 | STAGES 5.9 s first 164.02 | 30.3 s better 166.25 | 35.4 s better 165.96 | 58 s better 165.63 | 60.9 s done 165.63
+bankn s82 | FIND same twice | g10 st29 | pool Fishing 10925000 + pool Woodcutting 2250000 + pool Mining 2750000 hop 0 | step 31 of 39 at 77.93 h, takes 0.875 h | differs in gear: Normal&Oak until {"t":"time"} (52.5 min), then Normal&Oak until {"t":"fill","skill":"Woodcutting","xp":2250000} (1874.9 min)
+bankn s82 | FIND collects too much | g10 st29 | pool Fishing 10925000 + pool Woodcutting 2250000 + pool Mining 2750000 hop 0 | step 13 of 39 at 6.5 h, takes 0.383 h | Burnt_Cave_Fish 1, left over 1, 23 min
+bankn s82 | g10 st29 | pool Fishing 10925000 + pool Woodcutting 2250000 + pool Mining 2750000 | first slots 67>68>72>77 5.9 s 164.0 h, 5 plans, 165.6 h 39 steps (of the first 20: 2 under a minute, 1 twice) | 61 s
+bankn s82 | FOUND in 39 steps: [["same twice",1],["collects too much",1]]
+bankn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 5.9 s, anew 0 s, 63 s of CPU
+banku s81 | STAGES 5.3 s first 218.66 | 9 s better 218.19 | 33 s better 215.70 | 37.7 s better 214.86 | 42.3 s better 214.45 | 58.9 s better 214.34 | 60.7 s better 213.99 | 63.3 s done 215.37
+banku s81 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 77 of 88 at 66.42 h, takes 0.064 h | differs in stock sells Barbarian_Gloves 3,Steel_Bar 3,Mithril_Bar 2,Adamantite_Bar 1,Topaz 38,Sapphire 31,Ruby 26,Emerald 19,Raw_Manta_Ray 18,Shark 1,Raw_Whale 3308,Diamond 8,Manta_Ray 274,Whale 1715: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":6352} (3.9 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":42886} (121.8 min)
+banku s81 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 6 of 88 at 0.73 h, takes 0.745 h | Astrology to 40, needed 20, 45 min in all
+banku s81 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 27 of 88 at 17.99 h, takes 1.043 h | Mining to 54, needed 50, 63 min in all
+banku s81 | g1 st29 | Summoning 99 | first slots 67>68>72 5.3 s 218.7 h, 8 plans, 215.4 h 88 steps (of the first 20: 2 under a minute, 0 twice) | 64 s
+banku s81 | FOUND in 88 steps: [["same twice",1],["trains more than needed",2]]
+banku s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.3 s, anew 0 s, 65 s of CPU
+bankx s81 | STAGES 8 s first 15.40 | 10.1 s better 13.85 | 14.4 s better 13.34 | 25.7 s better 13.29 | 31 s better 12.81 | 35.9 s better 12.68 | 41.3 s done 12.68
+bankx s81 | FIND same twice | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 17 of 42 at 1.31 h, takes 0.043 h | differs in plain: Chicken until {"t":"xp","skill":"Cooking","xp":3350.568812735171,"level":17} (2.6 min), then Chicken until {"t":"item","item":"Chicken","qty":44} (5.3 min)
+bankx s81 | FIND tiny step | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed hop 0 | step 12 of 42 at 1.03 h, takes 0.003 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2411,"level":15} 10.5 s, n 5.3
+bankx s81 | g7 kko | 300 Big_Bones + 100 Green_Dragonhide + 100 Snape_Grass_Seed | first 8 s 15.4 h, 7 plans, 12.7 h 42 steps (of the first 20: 2 under a minute, 1 twice) | 41 s
+bankx s81 | FOUND in 42 steps: [["same twice",1],["tiny step",1]]
+bankx s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 8 s, anew 0 s, 44 s of CPU
