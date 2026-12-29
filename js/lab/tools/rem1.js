@@ -1,0 +1,5 @@
+// rem1.js <js/> <plan> <secs> <seed> [out]: only the kind of work `remade` on a stored plan
+const J = process.argv[2], fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), H = 3600, secs = +process.argv[4]
+const d = JSON.parse(fs.readFileSync(process.argv[3])), G = T.goals[d.goal], P = new Search(T, G, +process.argv[5] || 1); P.loot = d.loot ?? G.loot ?? 1800; let p = P.plan(d.genes.map(x => C.from(x))); if (!P.repair(p, Infinity, 0, 0)) { console.log('does not play', p.why.kind); process.exit(1) } P.estimate(); const a = p.T, t0 = Date.now()
+while (Date.now() - t0 < 1000 * secs) { p = P.remade(p, 20, 1); console.log(((Date.now() - t0) / 1000).toFixed(0) + ' s', (p.T / H).toFixed(3), JSON.stringify(P.remade_.count)) }
+console.log(d.goal, (a / H).toFixed(3), '->', (p.T / H).toFixed(3)); if (process.argv[6] && p.T < a - 1) { const { way, events, ...z } = d; fs.writeFileSync(process.argv[6], JSON.stringify({ ...z, loot: P.loot, seconds: p.T, genes: p.genes.map(x => C.to(x)) })) }
