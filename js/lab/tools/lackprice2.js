@@ -1,0 +1,9 @@
+/* node lackprice.js <js/> <DUMP file> <n> <number of the lack> [more item names,..]: what the thing that is missing costs at that moment, by every source that is open */
+const [, , J, F, N, AT, MORE] = process.argv, L = require('/tmp/m17/gamelib.js'), D = L.dump(F, +N || 0), G = L.load(J, D), H = 3600, Q = G.Q, T = G.T, nm = w => String(T.items[w] || w).split(':').pop()
+const old = Q.fix.bind(Q); let n = 0; Q.fix = (pl, ...r) => { const w = (r.find(x => x && x.kind) || pl.why); if (++n === +AT) {
+  const [t, st] = pl.snap[pl.snap.length - 1]; console.log('lack', n, 'at', (t / H).toFixed(2), 'gene', w.k, w.kind, nm(w.what), w.amt, 'diet', w.diet, 'block', G.sh(G.C.to(pl.genes[w.k])).slice(0, 220), 'GP', st.gp | 0, 'coins', st.items[880] | 0, 'close', Q.close, 'levels', Q.levels(st).join(' '))
+  const show = (i, amt) => { console.log(nm(i), 'amount', amt, 'have', st.items[i], 'unit', Q.unit(i).toFixed(3), 'now', (Q.now(st, i, amt) / H).toFixed(3), 'h'); for (const s of Q.src(st, 'item', i).filter(y => process.env.ALL || y[2].every(q => Q.has(st, q))).sort((a, b) => a[1] - b[1]).slice(0, 5)) console.log('   ', s[0].key.replace(/melvor\w:/g, ''), s[1].toFixed(3), 's each', (s[1] * amt / H).toFixed(2), 'h', s[3] !== undefined ? 'v' + s[3] + ' ' + (s[0].combos && s[0].combos[s[3]] ? s[0].combos[s[3]].name : '') + ' ' + JSON.stringify(s[2]).slice(0, 90) + (typeof s[3] === 'number' && Q.vars[s[3]] ? Q.vars[s[3]].name : s[3]) : '')
+    for (const e of T.shop) if (e[0] === i || (e.gives || []).some && (e.gives || []).some(q => q[0] === i)) console.log('    shop', JSON.stringify(e).slice(0, 160)) }
+  if (typeof w.what === 'number') show(w.what, w.amt); for (const m of (MORE || '').split(',').filter(Boolean)) { const [a, q] = m.split('='), i = T.items.findIndex(x => x.split(':').pop() === a); show(i, +q || 1) } process.exit() }
+  return old(pl, ...r) }
+G.plan(D.genes, 60, Infinity)
