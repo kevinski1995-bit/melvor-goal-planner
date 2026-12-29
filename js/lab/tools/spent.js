@@ -1,0 +1,7 @@
+// spent.js <dist/> <goal:plan,..>: what the money of worker plans is spent on, and what the blocks for money bring by the hour
+const { load } = require('/tmp/m17/wk.js'), fs = require('fs'), H = 3600, all = JSON.parse(fs.readFileSync('/tmp/m17/ev/goalsq.json')), [, , D, list] = process.argv
+;(async () => { for (const z of list.split(',')) { const [name, file] = z.split(':'), { P, from, T } = await load(D, all[name], undefined, 1800, 5), d = JSON.parse(fs.readFileSync(file)); let p = P.plan(from(d.genes)); P.estimate(); if (!P.repair(p, Infinity, 0, 80)) { console.log(name, 'no'); continue }
+  const g = p.genes, S = p.snap, by = new Map(), add = (k, v, at) => { const e = by.get(k) || [0, 0, at, at]; e[0] += v; e[1]++; e[3] = at; by.set(k, e) }
+  g.forEach((x, k) => { const v = P.funds(S[k][1]) - P.funds(S[k + 1][1]), at = S[k][0] / H; if (x.k === 'do') { if (v > 100) add('in ' + String(x.a).split(':').pop(), v, at); return } if (!(v > 0)) return; const n = x.k === 'item' || x.k === 'glove' ? T.items[x.i].split(':').pop() : x.k === 'buy' ? T.boosts[x.g].key.split(':').pop() : x.k; add(x.k + ' ' + n, v, at) })
+  console.log(name, (p.T / H).toFixed(1), [...by].sort((a, b) => b[1][0] - a[1][0]).slice(0, 28).map(([n, e]) => n + ' ' + (e[0] / 1e6).toFixed(2) + 'M' + (e[1] > 1 ? ' x' + e[1] : '') + ' @' + e[2].toFixed(0) + (e[1] > 1 ? '-' + e[3].toFixed(0) : '')).join(', ')) }
+  process.exit() })()

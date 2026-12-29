@@ -1,0 +1,3 @@
+const fs = require('fs'), J = process.argv[2]; const { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'); const T = JSON.parse(fs.readFileSync(J + 'tables.json')); const C = new Conv(T);
+for (const f of process.argv.slice(3)) { const d = JSON.parse(fs.readFileSync(f)); const g = d.genes.map(x => C.from(x)); let n = 0, rows = 0, last = null; const by = {}; for (const x of g) { if (x.k === 'glove') { n++; by[x.i] = (by[x.i] || 0) + 1; if (!last || last.k !== 'glove') rows++ } last = x } console.log(f, 'genes', g.length, 'packs', n, 'rows', rows, JSON.stringify(by)) }
+console.log(JSON.stringify(T.gloves), T.permit);

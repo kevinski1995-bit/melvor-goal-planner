@@ -1,0 +1,13 @@
+// node -r cpuclock.js gpx.js <js/> <folder> <gp> <beginning,beginning+beginning,..> <secs> <out.json> [loot] [seed]: a goal of money alone (new character): every beginning is searched for some seconds, the best plan of all is kept in <out.json> (also between runs)
+const J = process.argv[2], D = process.argv[3], fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), H = 3600, X = +process.argv[4], secs = +process.argv[6], out = process.argv[7], loot = +process.argv[8] || 1800, seed = +process.argv[9] || 5
+const G = X > 0 ? { label: X + ' GP', xp: [], items: [], gp: X, mxp: [], buy: [], lost: [], own: [] } : JSON.parse(JSON.stringify(T.goals[process.argv[4]])); delete G.loot; T.step = 30
+const read = f => { try { return JSON.parse(fs.readFileSync(f)) } catch { return null } }
+for (const b of process.argv[5].split(',')) {
+  const t0 = Date.now(), P = new Search(T, G, seed); P.loot = loot; P.estimate(); const genes = []
+  for (const w of b.split('+').filter(z => z && z !== 'none')) { const [f, n] = w.split('@'); genes.push(...(f.includes('/') ? read(f) : read(D + '/' + f + '.json')).genes.slice(0, +n || 1e9).map(x => C.from(x)).filter(x => !(x.k === 'do' && x.u[0] === 'goal'))) }
+  let p = null; if (b === 'none') p = P.launch(Math.max(3, secs * 0.3)); else { p = P.plan(genes); const over = P.fresh_; P.fresh_ = true; let ok = false; try { ok = P.repair(p, Infinity, 0, 2000, { kept: [], far: 0.1, least: 3600 }) } catch (e) { console.log(b, 'throws', e.kind || e.message) } P.fresh_ = over; if (!ok) { console.log(b.padEnd(24), 'does not work:', p.why && p.why.kind); continue } }
+  const show = q => { const l = q.genes.map((x, k) => [(q.snap[k + 1] ? q.snap[k + 1][0] : q.T) - q.snap[k][0], x, k]).filter(z => z[1].k === 'do').sort((a, c) => c[0] - a[0]).slice(0, 5); return l.map(z => z[1].a.replace(/melvor[DF]:/g, '').slice(0, 24) + ' ' + z[1].u[0] + ' ' + (z[0] / H).toFixed(0) + 'h').join(', ') }
+  const first = p.T, end = Date.now() + 1000 * secs; while (Date.now() < end) { const q = P.strive(p, Math.min(10, (end - Date.now()) / 1000)); if (q && q.T < p.T) p = q }
+  console.log(X > 0 ? String(X / 1e6).padStart(5) + 'M' : process.argv[4].slice(0, 20), b.replace(/[^+]*\//g, '').padEnd(24), (first / H).toFixed(1), '->', (p.T / H).toFixed(2), 'h', ((Date.now() - t0) / 1000).toFixed(0) + ' s |', show(p))
+  const old = read(out); if (!old || p.T < old.seconds - 0.5) { fs.writeFileSync(out + '.tmp', JSON.stringify({ goal: X > 0 ? 'gp' : process.argv[4], seconds: p.T, loot, from: b, genes: p.genes.map(x => C.to(x)) })); fs.renameSync(out + '.tmp', out) }
+}

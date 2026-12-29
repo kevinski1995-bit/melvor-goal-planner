@@ -1,0 +1,4 @@
+/* node goalmiss.js <js/> <DUMP file> <n> <number of the lack>: which goals are not met at that moment, how much is missing, and what the blocks of the plan brought of it */
+const [, , J, F, N, AT] = process.argv, L = require('/tmp/m17/gamelib.js'), D = L.dump(F, +N || 0), G = L.load(J, D), H = 3600, Q = G.Q, T = G.T, nm = w => String(T.items[w] || w).split(':').pop()
+const old = Q.fix.bind(Q); let n = 0; Q.fix = (pl, ...r) => { if (++n === +AT) { const st = pl.snap[pl.snap.length - 1][1], g = G.goal || Q.goal; for (const [i, q] of g.items) { console.log(nm(i), 'have', st.items[i], 'of', q); for (let k = 0; k + 1 < pl.snap.length; k++) { const d = pl.snap[k + 1][1].items[i] - pl.snap[k][1].items[i], s = pl.snap[k + 1][0] - pl.snap[k][0]; if (Math.abs(d) > 1e-6) console.log('  block', k, G.sh(G.C.to(pl.genes[k])).slice(0, 90), 'brings', d.toFixed(3), 'in', (s / H).toFixed(2), 'h') } } process.exit() } return old(pl, ...r) }
+G.plan(D.genes, 60, Infinity)
