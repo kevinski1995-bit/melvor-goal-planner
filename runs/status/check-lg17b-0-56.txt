@@ -1,0 +1,33 @@
+0 2026-12-29T11:40:36 machine 0
+oldb s83 | STAGES 6.7 s first 133.77 | 16.8 s better 134.06 | 35.4 s better 130.52 | 46 s better 128.54 | 65.1 s better 128.63 | 84.5 s better 128.19 | 106 s done 128.16
+oldb s83 | FIND bank over full | g2 kko | all 60 hop 0 | step 245 of 334 at 84.35 h, takes 5.692 h | 83 of 82
+oldb s83 | FIND bank over full | g2 kko | all 60 hop 0 | step 276 of 334 at 98.35 h, takes 0.042 h | 83 of 82
+oldb s83 | FIND bank over full | g2 kko | all 60 hop 0 | step 282 of 334 at 101.49 h, takes 0.013 h | 83 of 82
+oldb s83 | FIND bank over full | g2 kko | all 60 hop 0 | step 288 of 334 at 103.93 h, takes 0.474 h | 83 of 82
+oldb s83 | FIND same twice | g2 kko | all 60 hop 0 | step 168 of 334 at 57.91 h, takes 0.383 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":434} (23.0 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1129} (62.4 min)
+oldb s83 | FIND same twice | g2 kko | all 60 hop 0 | step 231 of 334 at 76.71 h, takes 0.823 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (49.4 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (273.5 min)
+oldb s83 | FIND tiny step | g2 kko | all 60 hop 0 | step 329 of 334 at 127.53 h, takes 0.002 h | MARAUDER until {"t":"gp","qty":7910} 6.4 s, n 2.4
+oldb s83 | FIND collects too much | g2 kko | all 60 hop 0 | step 118 of 334 at 37.46 h, takes 2.205 h | Barbarian_Gloves 1, left over 1, 132 min
+oldb s83 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 62 of 334 at 23.89 h, takes 2.613 h | Stardust: 1 sold at step 33, 156.8 min to collect 200
+oldb s83 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 97 of 334 at 33.25 h, takes 0.032 h | Raw_Herring: 7 sold at step 36, 1.9 min to collect 300
+oldb s83 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 142 of 334 at 54.95 h, takes 0.108 h | Bronze_Bar: 311 sold at step 133, 6.5 min to collect 1001
+oldb s83 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 174 of 334 at 60.07 h, takes 0.095 h | Tin_Ore: 19 sold at step 171, 5.7 min to collect 3376
+oldb s83 | FIND made for nobody | g2 kko | all 60 hop 0 | step 118 of 334 at 37.46 h, takes 2.205 h | Barbarian_Gloves 1.00, 132.3 min
+oldb s83 | g2 kko | all 60 | first slots 48>51>62 6.7 s 133.8 h, 7 plans, 128.2 h 334 steps (of the first 20: 2 under a minute, 2 twice) | 106 s
+oldb s83 | FOUND in 334 steps: [["bank over full",4],["same twice",2],["tiny step",1],["collects too much",1],["sold, then collected",9],["made for nobody",1]]
+oldb s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 6.7 s, anew 0 s, 108 s of CPU
+oldn s82 | STAGES 3.4 s first 125.76 | 4.9 s better 121.43 | 19.4 s better 120.49 | 23.7 s better 119.85 | 32.4 s better 119.46 | 40.6 s better 117.79 | 52.8 s better 117.63 | 60.7 s done 117.43
+oldn s82 | g17 st29 | mastery Raw_Shark 99 + mastery Yew 90 + pool Fishing 5750000 + Woodcutting 90 | first slots 67>72 3.4 s 125.8 h, 8 plans, 117.4 h 25 steps (of the first 20: 0 under a minute, 3 twice) | 61 s
+oldn s82 | FOUND in 25 steps: []
+oldn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 3.4 s, anew 0 s, 63 s of CPU
+oldu s82 | STAGES 2 s first 49.10 | 6.6 s better 48.00 | 10.7 s better 47.86 | 15.2 s better 47.68 | 19.4 s better 47.65 | 48.6 s better 47.61 | 56.9 s better 47.51 | 60.1 s better 46.58 | 60.4 s done 46.00
+oldu s82 | FIND trains more than needed | g2 st29 | 1 Ancient_Ring_Of_Skills hop 0 | step 6 of 13 at 1.52 h, takes 0.132 h | Astrology to 44, needed 40, 32 min in all
+oldu s82 | g2 st29 | 1 Ancient_Ring_Of_Skills | first 2 s 49.1 h, 9 plans, 46.0 h 13 steps (of the first 20: 0 under a minute, 1 twice) | 61 s
+oldu s82 | FOUND in 13 steps: [["trains more than needed",1]]
+oldu s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2 s, anew 0 s, 62 s of CPU
+oldx s82 | STAGES 7.3 s first 71.57 | 8.8 s better 53.22 | 24.9 s better 53.18 | 33 s better 52.36 | 40 s done 52.36
+oldx s82 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 17 of 24 at 26.69 h, takes 3.141 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":19474} (188.5 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":33792} (223.3 min)
+oldx s82 | FIND trains more than needed | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 15 of 24 at 26.49 h, takes 0.2 h | Mining to 54, needed 50, 28 min in all
+oldx s82 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 7.3 s 71.6 h, 5 plans, 52.4 h 24 steps (of the first 20: 1 under a minute, 1 twice) | 40 s
+oldx s82 | FOUND in 24 steps: [["same twice",1],["trains more than needed",1]]
+oldx s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 7.3 s, anew 0 s, 42 s of CPU

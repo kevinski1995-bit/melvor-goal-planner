@@ -1,0 +1,51 @@
+0 2026-12-29T11:41:11 machine 0
+oldb s81 | STAGES 5.3 s first 133.73 | 6.5 s better 133.08 | 23.8 s better 132.49 | 35.9 s better 132.46 | 47.2 s better 128.89 | 66.9 s better 127.53 | 76 s better 127.83 | 85 s better 127.76 | 107.4 s done 127.54
+oldb s81 | FIND bank over full | g2 kko | all 60 hop 0 | step 211 of 313 at 75.77 h, takes 0.978 h | 81 of 80
+oldb s81 | FIND bank over full | g2 kko | all 60 hop 0 | step 213 of 313 at 76.75 h, takes 0.713 h | 81 of 80
+oldb s81 | FIND same twice | g2 kko | all 60 hop 0 | step 40 of 313 at 23.07 h, takes 0.038 h | differs in stock: Iron_Ore&Tin_Ore until {"t":"xp","skill":"Mining","xp":3393.20733,"level":17} (2.3 min), then Iron_Ore&Tin_Ore until {"t":"xp","skill":"Mining","xp":4470.001,"level":20} (4.1 min)
+oldb s81 | FIND same twice | g2 kko | all 60 hop 0 | step 106 of 313 at 38.97 h, takes 0.532 h | differs in gear,prayers,food,ch: combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1154,"level":10} (31.9 min), then combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1584.001,"level":12} (9.1 min)
+oldb s81 | FIND same twice | g2 kko | all 60 hop 0 | step 213 of 313 at 76.75 h, takes 0.713 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (42.8 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (273.5 min)
+oldb s81 | FIND tiny step | g2 kko | all 60 hop 0 | step 173 of 313 at 62.91 h, takes 0 h | Bronze_Arrowtips until {"t":"item","item":"Bronze_Arrowtips","qty":11} 1.5 s, n 1.0
+oldb s81 | FIND tiny step | g2 kko | all 60 hop 0 | step 227 of 313 at 84.31 h, takes 0.003 h | combat:GiantCrab:Rapid until {"t":"xp","skill":"Ranged","xp":13363,"level":30} 9.5 s, n 0.2
+oldb s81 | FIND tiny step | g2 kko | all 60 hop 0 | step 306 of 313 at 126.32 h, takes 0.004 h | FISHERMAN until {"t":"gp","qty":2650} 14.2 s, n 4.0
+oldb s81 | FIND collects too much | g2 kko | all 60 hop 0 | step 101 of 313 at 36.46 h, takes 1.581 h | Barbarian_Gloves 1, left over 1, 95 min
+oldb s81 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 179 of 313 at 64.56 h, takes 0.522 h | Steel_Bar: 30 sold at step 148, 31.3 min to collect 2179
+oldb s81 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 183 of 313 at 65.78 h, takes 0.931 h | Willow_Logs: 22 sold at step 148, 55.9 min to collect 5225
+oldb s81 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 192 of 313 at 68.23 h, takes 0.279 h | Silver_Bar: 1 sold at step 186, 16.7 min to collect 1004
+oldb s81 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 235 of 313 at 91.79 h, takes 0.265 h | Iron_Bar: 2 sold at step 186, 15.9 min to collect 2037
+oldb s81 | FIND made for nobody | g2 kko | all 60 hop 0 | step 101 of 313 at 36.46 h, takes 1.581 h | Barbarian_Gloves 1.00, 94.9 min
+oldb s81 | g2 kko | all 60 | first slots 48>60 5.3 s 133.7 h, 9 plans, 127.5 h 313 steps (of the first 20: 0 under a minute, 4 twice) | 108 s
+oldb s81 | FOUND in 313 steps: [["bank over full",2],["same twice",3],["tiny step",3],["collects too much",1],["sold, then collected",6],["made for nobody",1]]
+oldb s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.3 s, anew 0 s, 109 s of CPU
+oldn s82 | STAGES 13.1 s first 889.00 | 18.6 s better 875.80 | 26.3 s better 876.38 | 46 s better 872.24 | 76.6 s done 869.87
+oldn s82 | FIND same twice | g3 st29 | all 90 hop 0 | step 52 of 724 at 30.83 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+oldn s82 | FIND same twice | g3 st29 | all 90 hop 0 | step 207 of 724 at 159.32 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+oldn s82 | FIND same twice | g3 st29 | all 90 hop 0 | step 218 of 724 at 160.78 h, takes 0.18 h | differs in : Herblore_Potion until {"t":"mastery","action":"Herblore_Potion","skill":"Herblore","xp":5346332.001,"level":90} (10.8 min), then Herblore_Potion until {"t":"item","item":"Herblore_Potion_IV","qty":1} (0.0 min)
+oldn s82 | FIND same twice | g3 st29 | all 90 hop 0 | step 219 of 724 at 160.96 h, takes 0.001 h | differs in stock: Herblore_Potion until {"t":"item","item":"Herblore_Potion_IV","qty":1} (0.0 min), then Herblore_Potion until {"t":"item","item":"Herblore_Potion_IV","qty":2} (0.0 min)
+oldn s82 | FIND tiny step | g3 st29 | all 90 hop 0 | step 310 of 724 at 292.98 h, takes 0.001 h | Mithril_Battleaxe until {"t":"xp","skill":"Smithing","xp":203254,"level":57} 4.3 s, n 2.1
+oldn s82 | FIND tiny step | g3 st29 | all 90 hop 0 | step 716 of 724 at 865.14 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+oldn s82 | FIND collects too much | g3 st29 | all 90 hop 0 | step 193 of 724 at 144.06 h, takes 0.937 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+oldn s82 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 170 of 724 at 107.88 h, takes 0.127 h | Adamant_Arrows: 1459 sold at step 118, 7.6 min to collect 746
+oldn s82 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 255 of 724 at 263.19 h, takes 0.034 h | Herblore_Potion_IV: 1413 sold at step 235, 2.0 min to collect 3754
+oldn s82 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 492 of 724 at 504.54 h, takes 0.499 h | Rune_Arrows: 213 sold at step 217, 29.9 min to collect 17992
+oldn s82 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 599 of 724 at 652.64 h, takes 0.477 h | Magic_Logs: 408 sold at step 421, 28.6 min to collect 4539
+oldn s82 | g3 st29 | all 90 | first slots 67>11>47>78>92>104>117>132 13.1 s 889.0 h, 5 plans, 869.9 h 724 steps (of the first 20: 0 under a minute, 1 twice) | 77 s
+oldn s82 | FOUND in 724 steps: [["same twice",15],["tiny step",2],["collects too much",1],["sold, then collected",7]]
+oldn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 13.1 s, anew 0 s, 79 s of CPU
+chapn s82 | CHAP ["fill13",105.56,5.5,"rest late"]
+chapn s82 | STAGES 14 s first 115.99 | 17 s better 113.01 | 18.1 s better 108.76 | 19.1 s better 105.56 | 24.1 s better 95.29 | 41.7 s better 94.73 | 45.9 s better 94.60 | 60.7 s done 95.34
+chapn s82 | FIND earns too much | g12 st29 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + Thieving 90 + pool Thieving 5750000 hop 0 | step 49 of 49 at 65.79 h, takes 29.549 h | steps for GP 233 min bring 731214, 41452589 left at the end
+chapn s82 | g12 st29 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + Thieving 90 + pool Thieving 5750000 | first slots 67>68>80 14 s 116.0 h, 8 plans, 95.3 h 49 steps (of the first 20: 1 under a minute, 4 twice) | 61 s
+chapn s82 | FOUND in 49 steps: [["earns too much",1]]
+chapn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 14 s, anew 0 s, 63 s of CPU
+oldx s81 | STAGES 10 s first 80.16 | 18.3 s better 74.20 | 26.4 s better 73.53 | 36.5 s better 73.34 | 41.4 s better 73.17 | 44.1 s done 73.17
+oldx s81 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 73 of 117 at 20 h, takes 0.518 h | differs in food: GOLBIN_CHIEF until {"t":"gp","qty":254591} (31.1 min), then GOLBIN_CHIEF until {"t":"gp","qty":314179} (11.6 min)
+oldx s81 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 3 of 117 at 0.29 h, takes 0.004 h | MAN until {"t":"gp","qty":800} 13.3 s, n 2.9
+oldx s81 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 42 of 117 at 11.91 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":10001} 6.1 s, n 1.0
+oldx s81 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 37 of 117 at 7.49 h, takes 0.692 h | Strawberry_Seed 54, left over 208, 42 min
+oldx s81 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 117 of 117 at 54.3 h, takes 18.875 h | steps for GP 342 min bring 733720, 12757800 left at the end
+oldx s81 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 39 of 117 at 8.19 h, takes 0.276 h | Cooking to 45, needed 17, 18 min in all
+oldx s81 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 114 of 117 at 43.74 h, takes 10.557 h | Thieving to 80, needed 50, 1591 min in all
+oldx s81 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed | first slots 48>58 10 s 80.2 h, 6 plans, 73.2 h 117 steps (of the first 20: 4 under a minute, 0 twice) | 44 s
+oldx s81 | FOUND in 117 steps: [["same twice",1],["tiny step",2],["collects too much",1],["earns too much",1],["trains more than needed",2]]
+oldx s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 10 s, anew 0 s, 46 s of CPU
