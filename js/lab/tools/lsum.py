@@ -1,11 +1,20 @@
-# lsum.py <output of x_list.js> [n]: the longest steps, with the names of the things they are for
-import re, sys, json
-T=[]
-for l in open(sys.argv[1]):
-    m=re.match(r'(\d+) ([\d.]+)h ([\d.]+)min (\S+) ?(.*)',l)
-    if m: T.append((float(m[3]),m[1],m[2],m[4],m[5]))
-T.sort(reverse=True); print(len(T), 'steps', round(sum(t[0] for t in T)/60,1),'h')
-I=json.load(open('/tmp/m17/js57c/tables.json'))['items']
-for t in T[:int(sys.argv[2]) if len(sys.argv)>2 else 60]:
-    q=re.search(r'\["have",(\d+),([\d.]+)\]',t[3]); n=I[int(q[1])].split(':')[-1] if q else re.sub(r'^.*>','',t[3])[:34]
-    print(f"{t[0]:7.0f}min {t[1]:>5} {t[2]:>7}h {re.sub(r'>.*','',t[3])[:40]:40} {n[:34]:34} {float(q[2]) if q else 0:10.1f} | {t[4][:120]}")
+# lsum.py <files..>: long runs (letters l and q): the best plan after 60, 120, 240, 360, 480 s and at the end, one line per run and the means per label
+import sys,re,glob,collections
+D=collections.defaultdict(list)
+for a in sys.argv[1:]:
+    for f in glob.glob(a):
+        for l in open(f,errors='replace'):
+            m=re.match(r'(\w+[lq]) s(\d+) \| .*STAGES (.*)',l)
+            if not m: continue
+            st=re.findall(r'([\d.]+) s (\w+) ([\d.]+)',m[3])
+            if not st: continue
+            v=[]
+            for t in (30,60,120,240,360,480,9999):
+                w=None
+                for x,b,c in st:
+                    if float(x)<=t: w=float(c)
+                v.append(w)
+            D[m[1]].append((int(m[2]),float(st[0][0]),float(st[0][2]),v,float(st[-1][0])))
+for k in D:
+    for s,a,b,v,e in sorted(D[k]): print(k,s,'first %.1f s %.1f h |'%(a,b),' '.join('%.1f'%x if x else '-' for x in v),'| end %.0f s'%e)
+    n=len(D[k]); print(k,'mean of',n,'| first %.1f |'%(sum(x[2] for x in D[k])/n),' '.join('%.1f'%(sum(x[3][i] or 0 for x in D[k])/max(1,sum(1 for x in D[k] if x[3][i]))) for i in range(7)))
