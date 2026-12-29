@@ -1,0 +1,63 @@
+0 2026-12-29T14:25:40 machine 19
+upsb s82 | STAGES 13.6 s first 904.99 | 20.7 s better 899.50 | 30.8 s better 899.03 | 44.6 s better 891.21 | 53.8 s better 867.01 | 82.5 s better 861.69 | 101.5 s better 861.61 | 114.9 s done 858.74
+upsb s82 | FIND bank over full | g4 kko | all 90 hop 0 | step 263 of 792 at 160.24 h, takes 14.695 h | 99 of 98
+upsb s82 | FIND bank over full | g4 kko | all 90 hop 0 | step 381 of 792 at 325.24 h, takes 3.187 h | 116 of 115
+upsb s82 | FIND bank over full | g4 kko | all 90 hop 0 | step 523 of 792 at 485.19 h, takes 1.643 h | 137 of 136
+upsb s82 | FIND same twice | g4 kko | all 90 hop 0 | step 40 of 792 at 22.52 h, takes 0.191 h | differs in stock: Raw_Herring until {"t":"item","item":"Raw_Herring","qty":140} (11.5 min), then Raw_Herring until {"t":"item","item":"Raw_Herring","qty":681} (40.8 min)
+upsb s82 | FIND same twice | g4 kko | all 90 hop 0 | step 42 of 792 at 23.39 h, takes 0.102 h | differs in stock: Herring until {"t":"item","item":"Herring","qty":91} (6.1 min), then Herring until {"t":"item","item":"Herring","qty":271} (10.4 min)
+upsb s82 | FIND same twice | g4 kko | all 90 hop 0 | step 68 of 792 at 38.15 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+upsb s82 | FIND same twice | g4 kko | all 90 hop 0 | step 215 of 792 at 111.49 h, takes 2.312 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (138.7 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+upsb s82 | FIND tiny step | g4 kko | all 90 hop 0 | step 220 of 792 at 116.28 h, takes 0.002 h | Herblore_Potion until {"t":"gp","qty":300002} 7.1 s, n 3.5
+upsb s82 | FIND tiny step | g4 kko | all 90 hop 0 | step 247 of 792 at 158.61 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":271948} 6.7 s, n 2.4
+upsb s82 | FIND tiny step | g4 kko | all 90 hop 0 | step 255 of 792 at 158.95 h, takes 0 h | MERCHANT until {"t":"gp","qty":270501} 1.1 s, n 1.0
+upsb s82 | FIND tiny step | g4 kko | all 90 hop 0 | step 784 of 792 at 846.72 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+upsb s82 | FIND collects too much | g4 kko | all 90 hop 0 | step 232 of 792 at 141.33 h, takes 0.901 h | cleared:Undead_Graveyard 25, left over 25, 54 min
+upsb s82 | FIND collects too much | g4 kko | all 90 hop 0 | step 311 of 792 at 276.39 h, takes 0.025 h | Chaos_Rune 2179, left over 3472, 17 min
+upsb s82 | FIND collects too much | g4 kko | all 90 hop 0 | step 374 of 792 at 325.24 h, takes 0.002 h | Adamantite_Bar 61219, left over 23432, 245 min
+upsb s82 | FIND collects too much | g4 kko | all 90 hop 0 | step 661 of 792 at 637.68 h, takes 0.687 h | Yew_Longbow_U 1632, left over 559, 14 min
+upsb s82 | FIND earns too much | g4 kko | all 90 hop 0 | step 792 of 792 at 848.86 h, takes 9.879 h | steps for GP 4298 min bring 19604399, 25568410 left at the end
+upsb s82 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 177 of 792 at 91.73 h, takes 0.162 h | Crafting_Potion_II: 1 sold at step 177, 9.7 min to collect 293
+upsb s82 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 553 of 792 at 500.2 h, takes 0.505 h | Rune_Arrows: 373 sold at step 105, 30.3 min to collect 18211
+upsb s82 | FIND gloves in stock | g4 kko | all 90 hop 0 | step 267 of 792 at 174.94 h, takes 0 h | 1500 charges of Thieving_Gloves after 882 min of Herblore_Potion for money, the next step uses 703
+upsb s82 | g4 kko | all 90 | first slots 48>11>47>63>78>95>116 13.6 s 905.0 h, 8 plans, 858.7 h 792 steps (of the first 20: 0 under a minute, 3 twice) | 116 s
+upsb s82 | FOUND in 792 steps: [["bank over full",3],["same twice",23],["tiny step",4],["collects too much",4],["earns too much",1],["sold, then collected",2],["gloves in stock",1]]
+upsb s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 13.6 s, anew 0 s, 118 s of CPU
+roam79 | g79 new pools | pool Astrology 550000 | first 1.6 s 15.9 h, 3 plans, 15.9 h 1 steps | in 4: 15.8 -> 15.8 (0.2 s) | 1*!: 15.7 -> 15.7 (0.1 s) | 17 s
+roam79 | FIND tiny step | g191 mast_Air_Expert_Wizard_Bottoms99 step 30 of 31 pools | mastery Steel_Crossbow 99 + pool Runecrafting 10500000 hop 0 | step 92 of 110 at 108.96 h, takes 0.002 h | Gold_Bar until {"t":"gp","qty":18573} 8.0 s, n 4.0
+roam79 | FIND tiny step | g191 mast_Air_Expert_Wizard_Bottoms99 step 30 of 31 pools | mastery Steel_Crossbow 99 + pool Runecrafting 10500000 hop 0 | step 95 of 110 at 108.99 h, takes 0.002 h | Mithril_Ore&Coal_Ore until {"t":"gp","qty":17802} 7.7 s, n 3.7
+roam79 | FIND sold, then collected | g191 mast_Air_Expert_Wizard_Bottoms99 step 30 of 31 pools | mastery Steel_Crossbow 99 + pool Runecrafting 10500000 hop 0 | step 35 of 110 at 6.6 h, takes 0.397 h | Mithril_Ore: 1911 sold at step 32, 23.8 min to collect 1423
+roam79 | FIND sold, then collected | g191 mast_Air_Expert_Wizard_Bottoms99 step 30 of 31 pools | mastery Steel_Crossbow 99 + pool Runecrafting 10500000 hop 0 | step 84 of 110 at 106.51 h, takes 0.358 h | Gold_Ore: 139 sold at step 55, 21.5 min to collect 1188
+roam79 | FIND sold, then collected | g191 mast_Air_Expert_Wizard_Bottoms99 step 30 of 31 pools | mastery Steel_Crossbow 99 + pool Runecrafting 10500000 hop 0 | step 97 of 110 at 109 h, takes 0.868 h | Coal_Ore: 1 sold at step 96, 52.1 min to collect 52986
+roam79 | LONE {"from":595169.8588943718,"why":""}
+roam79 | FIND sold, then collected | g191 mast_Air_Expert_Wizard_Bottoms99 step 30 of 31 pools | mastery Steel_Crossbow 99 + pool Runecrafting 10500000 hop 1 | step 8 of 97 at 0.98 h, takes 0.054 h | Copper_Ore: 8 sold at step 2, 3.3 min to collect 79
+roam79 | LONE {"from":538700.2208777106,"why":""}
+roam79 | g191 mast_Air_Expert_Wizard_Bottoms99 step 30 of 31 pools | mastery Steel_Crossbow 99 + pool Runecrafting 10500000 | first slots 0>15 5.6 s 167.1 h, 3 plans, 166.8 h 110 steps (of the first 20: 2 under a minute, 1 twice) | 12*: 165.3 -> 164.6 (2.7 s) | in 33: 149.7 -> 148.2 (1.5 s) | 21 s
+roam79 | FIND tiny step | g303 kko pools | own astro:Iridan:u0:5 + Thieving 80 + 1000 Mist_Rune + pool Smithing 54625000 + own astro:Hyden:s2:4 hop 0 | step 74 of 109 at 134.49 h, takes 0.001 h | Bronze_Platebody until {"t":"xp","skill":"Smithing","xp":7028.001,"level":24} 1.9 s, n 1.0
+roam79 | FIND tiny step | g303 kko pools | own astro:Iridan:u0:5 + Thieving 80 + 1000 Mist_Rune + pool Smithing 54625000 + own astro:Hyden:s2:4 hop 0 | step 85 of 109 at 140.96 h, takes 0.004 h | Silver_Ore&Gold_Ore until {"t":"xp","skill":"Mining","xp":78571.2413443738,"level":47} 13.1 s, n 5.1
+roam79 | FIND earns too much | g303 kko pools | own astro:Iridan:u0:5 + Thieving 80 + 1000 Mist_Rune + pool Smithing 54625000 + own astro:Hyden:s2:4 hop 0 | step 109 of 109 at 202.2 h, takes 0.155 h | steps for GP 2715 min bring 1818241, 9438934 left at the end
+roam79 | LONE {"from":727601.6187697382,"why":""}
+roam79 | FIND earns too much | g303 kko pools | own astro:Iridan:u0:5 + Thieving 80 + 1000 Mist_Rune + pool Smithing 54625000 + own astro:Hyden:s2:4 hop 1 | step 110 of 110 at 201.05 h, takes 0.155 h | steps for GP 2505 min bring 0, 8502805 left at the end
+roam79 | LONE {"from":724221.5998445532,"why":""}
+roam79 | FIND earns too much | g303 kko pools | own astro:Iridan:u0:5 + Thieving 80 + 1000 Mist_Rune + pool Smithing 54625000 + own astro:Hyden:s2:4 hop 2 | step 112 of 112 at 200.91 h, takes 0.155 h | steps for GP 2513 min bring 0, 8327057 left at the end
+roam79 | g303 kko pools | own astro:Iridan:u0:5 + Thieving 80 + 1000 Mist_Rune + pool Smithing 54625000 + own astro:Hyden:s2:4 | first slots 48>11>55 6 s 206.1 h, 3 plans, 202.4 h 109 steps (of the first 20: 0 under a minute, 5 twice) | 2*!: 202.2 -> 201.2 (1.8 s) | 1*: 201.2 -> 201.1 (1.5 s) | 42 s
+roam79 | FOUND in 603 steps: [["tiny step",6],["sold, then collected",8],["earns too much",3]]
+roam79 | games 3 plans anew 6 bad 0 longer 0 mean change -0.24 %, small steps 2, played after a repair 0, twice 6, slowest first plan 6 s, anew 2.7 s, 82 s of CPU
+upsn s84 | STAGES 9.2 s first 142.22 | 12 s better 139.48 | 21.1 s better 135.60 | 26.2 s better 130.90 | 44.2 s better 128.08 | 53.8 s better 125.97 | 63 s better 120.55 | 67.9 s done 119.42
+upsn s84 | FIND same twice | g0 st29 | all 60 hop 0 | step 199 of 298 at 66.8 h, takes 0.765 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (45.9 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (272.8 min)
+upsn s84 | FIND same twice | g0 st29 | all 60 hop 0 | step 247 of 298 at 88.49 h, takes 0.885 h | differs in gear,pot,tabs,food,leave: combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":263939.21,"level":59} (53.1 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":273742,"level":60} (11.8 min)
+upsn s84 | FIND tiny step | g0 st29 | all 60 hop 0 | step 165 of 298 at 56.85 h, takes 0.003 h | Raw_Magic_Fish until {"t":"gp","qty":9092} 10.7 s, n 1.0
+upsn s84 | FIND tiny step | g0 st29 | all 60 hop 0 | step 169 of 298 at 56.98 h, takes 0.002 h | Oak_Longbow_U until {"t":"time"} 6.6 s, n 3.3
+upsn s84 | FIND collects too much | g0 st29 | all 60 hop 0 | step 58 of 298 at 15.47 h, takes 0.552 h | Raw_Salmon 406, left over 106, 9 min
+upsn s84 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 172 of 298 at 57.84 h, takes 0.304 h | Sapphire: 1 sold at step 143, 18.3 min to collect 181
+upsn s84 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 177 of 298 at 59.42 h, takes 0.152 h | Silver_Ore: 2 sold at step 166, 9.1 min to collect 502
+upsn s84 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 178 of 298 at 59.57 h, takes 0.279 h | Silver_Bar: 1 sold at step 166, 16.7 min to collect 1004
+upsn s84 | g0 st29 | all 60 | first slots 67>78 9.2 s 142.2 h, 8 plans, 119.4 h 298 steps (of the first 20: 1 under a minute, 0 twice) | 68 s
+upsn s84 | FOUND in 298 steps: [["same twice",2],["tiny step",2],["collects too much",1],["sold, then collected",3]]
+upsn s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 9.2 s, anew 0 s, 70 s of CPU
+upsz s83 | STAGES 14.3 s first 75.50 | 19.5 s better 65.55 | 28.2 s better 59.83 | 48.8 s better 59.42 | 53 s better 59.36 | 58.1 s better 58.72 | 60.8 s better 58.59 | 61.1 s done 58.59
+upsz s83 | FIND tiny step | g9 kko | 1 Teak_Logs + 1 Adamant_Helmet_T_G + 1 Adamant_Scimitar + 1 Iron_Arrows + 1 Iron_Boots + 1 Earth_Adept_Wizard_Robes + 1 Dust_Rune + 1 Silver_Sapphire_Ring + 1 Water_Expert_Wizard_Robes + 1 Rune_Throwing_Knife hop 0 | step 81 of 90 at 57.04 h, takes 0.001 h | Dust_Rune until {"t":"item","item":"Dust_Rune","qty":1} 2.0 s, n 1.0
+upsz s83 | FIND sold, then collected | g9 kko | 1 Teak_Logs + 1 Adamant_Helmet_T_G + 1 Adamant_Scimitar + 1 Iron_Arrows + 1 Iron_Boots + 1 Earth_Adept_Wizard_Robes + 1 Dust_Rune + 1 Silver_Sapphire_Ring + 1 Water_Expert_Wizard_Robes + 1 Rune_Throwing_Knife hop 0 | step 53 of 90 at 9.57 h, takes 0.094 h | Bones: 58 sold at step 33, 5.6 min to collect 273
+upsz s83 | FIND trains more than needed | g9 kko | 1 Teak_Logs + 1 Adamant_Helmet_T_G + 1 Adamant_Scimitar + 1 Iron_Arrows + 1 Iron_Boots + 1 Earth_Adept_Wizard_Robes + 1 Dust_Rune + 1 Silver_Sapphire_Ring + 1 Water_Expert_Wizard_Robes + 1 Rune_Throwing_Knife hop 0 | step 6 of 90 at 0.28 h, takes 0.131 h | Mining to 54, needed 40, 16 min in all
+upsz s83 | g9 kko | 1 Teak_Logs + 1 Adamant_Helmet_T_G + 1 Adamant_Scimitar + 1 Iron_Arrows + 1 Iron_Boots + 1 Earth_Adept_Wizard_Robes + 1 Dust_Rune + 1 Silver_Sapphire_Ring + 1 Water_Expert_Wizard_Robes + 1 Rune_Throwing_Knife | first 14.3 s 75.5 h, 8 plans, 58.6 h 90 steps (of the first 20: 2 under a minute, 0 twice) | 61 s
+upsz s83 | FOUND in 90 steps: [["tiny step",1],["sold, then collected",1],["trains more than needed",1]]
+upsz s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 14.3 s, anew 0 s, 63 s of CPU
