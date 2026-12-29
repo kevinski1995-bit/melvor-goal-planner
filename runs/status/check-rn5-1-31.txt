@@ -1,0 +1,62 @@
+0 2026-12-29T12:52:58 machine 3
+fixb s81 | STAGES 29.3 s first 1483.47 | 65.6 s better 1482.73 | 78.7 s better 1482.58 | 109.3 s done 1482.58
+fixb s81 | FIND two in one slot | g5 new | all 99 hop 0 | step 294 of 885 at 211.75 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+fixb s81 | FIND two in one slot | g5 new | all 99 hop 0 | step 855 of 885 at 1420.11 h, takes 0.833 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+fixb s81 | FIND two in one slot | g5 new | all 99 hop 0 | step 855 of 885 at 1420.11 h, takes 0.833 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+fixb s81 | FIND two in one slot | g5 new | all 99 hop 0 | step 855 of 885 at 1420.11 h, takes 0.833 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+fixb s81 | FIND same twice | g5 new | all 99 hop 0 | step 219 of 885 at 147.95 h, takes 0.954 h | differs in food,ch,meal: combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":246352.417,"level":58} (57.2 min), then combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":289300.81,"level":60} (87.2 min)
+fixb s81 | FIND same twice | g5 new | all 99 hop 0 | step 220 of 885 at 148.9 h, takes 1.453 h | differs in gear,food,ch,meal: combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":289300.81,"level":60} (87.2 min), then combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (40.8 min)
+fixb s81 | FIND same twice | g5 new | all 99 hop 0 | step 237 of 885 at 160.48 h, takes 6.434 h | differs in gear: Arachi until {"t":"item","item":"Stardust","qty":773} (386.0 min), then Arachi until {"t":"mastery","action":"Arachi","skill":"Astrology","xp":1986068,"level":80} (47.8 min)
+fixb s81 | FIND same twice | g5 new | all 99 hop 0 | step 434 of 885 at 554.86 h, takes 2.397 h | differs in gear: Qimican until {"t":"time"} (143.8 min), then Qimican until {"t":"mastery","action":"Qimican","skill":"Astrology","xp":1986068,"level":80} (652.4 min)
+fixb s81 | FIND tiny step | g5 new | all 99 hop 0 | step 571 of 885 at 845.62 h, takes 0 h | Pig until {"t":"time"} 0.7 s, n 1.0
+fixb s81 | FIND tiny step | g5 new | all 99 hop 0 | step 585 of 885 at 854.34 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+fixb s81 | FIND tiny step | g5 new | all 99 hop 0 | step 753 of 885 at 1157.26 h, takes 0.002 h | combat:FuriousHornedElite:Slash until {"t":"time"} 9.0 s, n 0.3
+fixb s81 | FIND collects too much | g5 new | all 99 hop 0 | step 296 of 885 at 220.92 h, takes 0.855 h | cleared:Undead_Graveyard 25, left over 25, 51 min
+fixb s81 | FIND collects too much | g5 new | all 99 hop 0 | step 642 of 885 at 921.31 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 288 min
+fixb s81 | FIND collects too much | g5 new | all 99 hop 0 | step 644 of 885 at 921.36 h, takes 0.336 h | cleared:Air_God_Dungeon 1, left over 1, 20 min
+fixb s81 | FIND earns too much | g5 new | all 99 hop 0 | step 885 of 885 at 1481.1 h, takes 1.473 h | steps for GP 7312 min bring 99992653, 82261829 left at the end
+fixb s81 | FIND sold, then collected | g5 new | all 99 hop 0 | step 141 of 885 at 58.38 h, takes 0.027 h | Bronze_Bar: 164 sold at step 114, 1.6 min to collect 8
+fixb s81 | FIND sold, then collected | g5 new | all 99 hop 0 | step 173 of 885 at 64.99 h, takes 5.363 h | Golden_Stardust: 7 sold at step 80, 321.8 min to collect 400
+fixb s81 | FIND sold, then collected | g5 new | all 99 hop 0 | step 197 of 885 at 110.98 h, takes 0.667 h | Stardust: 20 sold at step 80, 40.0 min to collect 160
+fixb s81 | FIND sold, then collected | g5 new | all 99 hop 0 | step 218 of 885 at 147.9 h, takes 0.048 h | Raw_Magic_Fish: 1035 sold at step 186, 2.9 min to collect 50
+fixb s81 | FIND made for nobody | g5 new | all 99 hop 0 | step 101 of 885 at 53.07 h, takes 0.329 h | Tin_Ore 477.27, 19.8 min
+fixb s81 | g5 new | all 99 | first slots 0>7>21>38>56>69>81>105>153 29.3 s 1483.5 h, 4 plans, 1482.6 h 885 steps (of the first 20: 0 under a minute, 2 twice) | 110 s
+fixb s81 | FOUND in 885 steps: [["two in one slot",6],["same twice",22],["tiny step",3],["collects too much",3],["earns too much",1],["sold, then collected",25],["made for nobody",1]]
+fixb s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 29.3 s, anew 0 s, 112 s of CPU
+roam67 | FIND tiny step | g67 pool_Agility_50 step 3 of 4 pools | 1x Miolite_Caves + 1 Mantalyme_Seed hop 0 | step 3 of 59 at 0.02 h, takes 0.001 h | MAN until {"t":"gp","qty":313} 1.9 s, n 1.0
+roam67 | FIND tiny step | g67 pool_Agility_50 step 3 of 4 pools | 1x Miolite_Caves + 1 Mantalyme_Seed hop 0 | step 37 of 59 at 3.4 h, takes 0.004 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2908.09772,"level":16} 14.2 s, n 7.1
+roam67 | FIND sold, then collected | g67 pool_Agility_50 step 3 of 4 pools | 1x Miolite_Caves + 1 Mantalyme_Seed hop 0 | step 21 of 59 at 1.53 h, takes 0.191 h | Raw_Chicken: 16 sold at step 20, 11.5 min to collect 84
+roam67 | FIND tiny step | g67 pool_Agility_50 step 3 of 4 pools | 1x Miolite_Caves + 1 Mantalyme_Seed hop 1 | step 2 of 56 at 0 h, takes 0.001 h | MAN until {"t":"gp","qty":313} 1.9 s, n 1.0
+roam67 | FIND tiny step | g67 pool_Agility_50 step 3 of 4 pools | 1x Miolite_Caves + 1 Mantalyme_Seed hop 1 | step 34 of 56 at 3.27 h, takes 0.004 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2908.09772,"level":16} 14.2 s, n 7.1
+roam67 | FIND sold, then collected | g67 pool_Agility_50 step 3 of 4 pools | 1x Miolite_Caves + 1 Mantalyme_Seed hop 1 | step 20 of 56 at 1.52 h, takes 0.191 h | Raw_Chicken: 16 sold at step 19, 11.5 min to collect 84
+roam67 | LONE {"from":20288.842116247764,"why":"short","at":20167.422871539693,"left":121.41924470807135,"what":"melvorD:Mantalyme_Seed"}
+roam67 | g67 pool_Agility_50 step 3 of 4 pools | 1x Miolite_Caves + 1 Mantalyme_Seed | first slots 0>7>13>20 3.4 s 10.0 h, 3 plans, 9.7 h 59 steps (of the first 20: 8 under a minute, 0 twice) | 1*: 9.7 -> 9.6 (1.2 s) | in 42* slots 20>24: 5.5 -> 5.6 (1 s) | 27 s
+roam67 | g179 item_Magic_Enhancement_1 step 7 of 65 pools | own astro:Iridan:u0:1 | first 0.9 s 2.1 h, 3 plans, 2.1 h 3 steps | 1! slots 0>6: 1.9 -> 1.9 (0.3 s) | 12 s
+roam67 | FIND same twice | g291 item_Dragon_Platebody step 106 of 172 | 1 Summoning_Familiar_Witch hop 0 | step 10 of 26 at 1.02 h, takes 0.008 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":357} (0.5 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":626} (0.9 min)
+roam67 | FIND trains more than needed | g291 item_Dragon_Platebody step 106 of 172 | 1 Summoning_Familiar_Witch hop 0 | step 21 of 26 at 2.17 h, takes 0.887 h | Summoning to 45, needed 15, 69 min in all
+roam67 | FIND trains more than needed | g291 item_Dragon_Platebody step 106 of 172 | 1 Summoning_Familiar_Witch hop 1 | step 19 of 24 at 2.01 h, takes 0.892 h | Summoning to 45, needed 15, 60 min in all
+roam67 | FIND trains more than needed | g291 item_Dragon_Platebody step 106 of 172 | 1 Summoning_Familiar_Witch hop 2 | step 16 of 21 at 1.61 h, takes 0.856 h | Summoning to 45, needed 15, 51 min in all
+roam67 | g291 item_Dragon_Platebody step 106 of 172 | 1 Summoning_Familiar_Witch | first slots 29>44 2.2 s 4.9 h, 5 plans, 3.9 h 26 steps (of the first 20: 7 under a minute, 1 twice) | in 4! slots 44>53: 3.7 -> 3.7 (1.1 s) | 6* slots 53>54: 3.6 -> 3.3 (0.7 s) | 18 s
+roam67 | FOUND in 209 steps: [["tiny step",5],["sold, then collected",2],["same twice",1],["trains more than needed",3]]
+roam67 | games 3 plans anew 5 bad 0 longer 0 mean change -1.55 %, small steps 15, played after a repair 0, twice 1, slowest first plan 3.4 s, anew 1.2 s, 60 s of CPU
+fixn s81 | STAGES 6.5 s first 216.21 | 10.1 s better 204.13 | 31.8 s better 201.96 | 45.3 s better 190.06 | 53 s better 187.45 | 61.4 s done 191.61
+fixn s81 | FIND same twice | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 83 of 105 at 40.74 h, takes 20.152 h | differs in food,ch: tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":365781} (1209.1 min), then tasks:Easy:Slash until {"t":"xp","skill":"Strength","xp":2625702.0391835463,"level":82} (152.9 min)
+fixn s81 | FIND same twice | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 103 of 105 at 145.45 h, takes 3.03 h | differs in food,ch: combat:HolyArcher:Stab until {"t":"xp","skill":"Attack","xp":1279394.6175774247,"level":75} (181.8 min), then combat:HolyArcher:Stab until {"t":"xp","skill":"Attack","xp":5346332.000028812,"level":90} (2369.5 min)
+fixn s81 | FIND collects too much | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 50 of 105 at 13.09 h, takes 0.939 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+fixn s81 | FIND earns too much | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 105 of 105 at 187.97 h, takes 3.641 h | steps for GP 352 min bring 1164, 756114 left at the end
+fixn s81 | FIND trains more than needed | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 11 of 105 at 1.69 h, takes 0.686 h | Astrology to 45, needed 40, 87 min in all
+fixn s81 | g7 st29 | Attack 90 + Strength 90 + Defence 90 | first slots 67>68>72>81 6.5 s 216.2 h, 6 plans, 191.6 h 105 steps (of the first 20: 1 under a minute, 0 twice) | 62 s
+fixn s81 | FOUND in 105 steps: [["same twice",2],["collects too much",1],["earns too much",1],["trains more than needed",1]]
+fixn s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.5 s, anew 0 s, 63 s of CPU
+fixn s83 | STAGES 6.7 s first 262.04 | 21 s better 256.41 | 34.8 s better 249.39 | 44.5 s better 249.05 | 60.4 s done 254.96
+fixn s83 | g9 st29 | pool Firemaking 4275000 + pool Cooking 7750000 | first slots 67>68>73 6.7 s 262.0 h, 5 plans, 255.0 h 51 steps (of the first 20: 0 under a minute, 4 twice) | 61 s
+fixn s83 | FOUND in 51 steps: []
+fixn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 6.7 s, anew 0 s, 62 s of CPU
+fixu s84 | STAGES 4 s first 218.66 | 7.1 s better 216.13 | 12 s better 214.03 | 36.8 s better 212.50 | 47.2 s better 210.64 | 52.9 s better 208.03 | 58.4 s better 207.45 | 63.4 s done 209.08
+fixu s84 | FIND names what is not there | g1 st29 | Summoning 99 hop 0 | step 39 of 77 at 26.45 h, takes 0.525 h | gear Pirates_Lost_Ring (0.99, later 1.01) for Raw_Anglerfish until {"t":"item","item":"Raw_Anglerfish","qty":329}
+fixu s84 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 56 of 77 at 37.73 h, takes 2.167 h | differs in stock: Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":7051303.796764836,"level":92} (130.0 min), then Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":8771558,"level":95} (459.0 min)
+fixu s84 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 31 of 77 at 23.19 h, takes 0.827 h | Cooking to 59, needed 55, 50 min in all
+fixu s84 | g1 st29 | Summoning 99 | first slots 67>68>73 4 s 218.7 h, 8 plans, 209.1 h 77 steps (of the first 20: 1 under a minute, 0 twice) | 64 s
+fixu s84 | FOUND in 77 steps: [["names what is not there",1],["same twice",1],["trains more than needed",1]]
+fixu s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4 s, anew 0 s, 66 s of CPU
+
