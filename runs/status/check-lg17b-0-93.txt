@@ -1,0 +1,35 @@
+0 2026-12-29T11:40:49 machine 9
+bankw s81 | STAGES 3 s first 62.12 | 7.5 s better 55.35 | 8.4 s better 55.30 | 24 s better 55.23 | 40.9 s better 55.13 | 46.2 s better 55.05 | 75.2 s better 54.68 | 77.1 s done 54.86
+bankw s81 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 50 of 94 at 18.18 h, takes 0.091 h | differs in : Iron_Ore&Copper_Ore until {"t":"marks","mark":"Mole","qty":1} (5.5 min), then Iron_Ore&Copper_Ore until {"t":"xp","skill":"Mining","xp":13363,"level":30} (23.3 min)
+bankw s81 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 77 of 94 at 29.31 h, takes 0.735 h | differs in tabs,plain: Lobster until {"t":"item","item":"Lobster","qty":625} (44.1 min), then Lobster until {"t":"marks","mark":"Pig","qty":6} (5.9 min)
+bankw s81 | FIND collects too much | g4 kko | Summoning 80 hop 0 | step 4 of 94 at 0 h, takes 0.167 h | Stardust 26, left over 10, 10 min
+bankw s81 | FIND earns too much | g4 kko | Summoning 80 hop 0 | step 94 of 94 at 35.15 h, takes 19.717 h | steps for GP 876 min bring 0, 19839 left at the end
+bankw s81 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 45 of 94 at 12.33 h, takes 1.946 h | Raw_Fanfish: 1117 sold at step 40, 116.8 min to collect 4467
+bankw s81 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 47 of 94 at 14.66 h, takes 3.394 h | Raw_Fanfish: 1916 sold at step 46, 203.6 min to collect 4319
+bankw s81 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 19 of 94 at 3.55 h, takes 0.149 h | Astrology to 44, needed 40, 23 min in all
+bankw s81 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 51 of 94 at 18.28 h, takes 0.388 h | Mining to 42, needed 30, 39 min in all
+bankw s81 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 35 of 94 at 7.34 h, takes 0.782 h | Woodcutting to 42, needed 35, 73 min in all
+bankw s81 | g4 kko | Summoning 80 | first slots 48>49>51 3 s 62.1 h, 8 plans, 54.9 h 94 steps (of the first 20: 0 under a minute, 3 twice) | 77 s
+bankw s81 | FOUND in 94 steps: [["same twice",2],["collects too much",1],["earns too much",1],["sold, then collected",2],["trains more than needed",3]]
+bankw s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 3 s, anew 0 s, 79 s of CPU
+bankw s84 | STAGES 4.2 s first 108.21 | 9.1 s better 106.62 | 58.1 s better 105.98 | 71.7 s better 105.90 | 79.5 s done 105.86
+bankw s84 | FIND tiny step | g3 kko | Slayer 80 hop 0 | step 111 of 122 at 41.96 h, takes 0.003 h | Raw_Shark until {"t":"gp","qty":100001} 9.3 s, n 1.1
+bankw s84 | FIND collects too much | g3 kko | Slayer 80 hop 0 | step 101 of 122 at 35.86 h, takes 0.788 h | cleared:Undead_Graveyard 25, left over 25, 47 min
+bankw s84 | FIND trains more than needed | g3 kko | Slayer 80 hop 0 | step 15 of 122 at 1.62 h, takes 1.305 h | Astrology to 50, needed 40, 124 min in all
+bankw s84 | g3 kko | Slayer 80 | first slots 48>51>58 4.2 s 108.2 h, 5 plans, 105.9 h 122 steps (of the first 20: 5 under a minute, 0 twice) | 80 s
+bankw s84 | FOUND in 122 steps: [["tiny step",1],["collects too much",1],["trains more than needed",1]]
+bankw s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 0 s, 81 s of CPU
+bankn s84 | STAGES 2.2 s first 155.80 | 8.5 s better 155.89 | 10.5 s better 155.89 | 29.8 s better 155.89 | 38.4 s better 153.77 | 47 s better 153.69 | 55.4 s better 153.45 | 61.2 s better 152.90 | 61.5 s done 152.90
+bankn s84 | FIND same twice | g5 st29 | Thieving 99 hop 0 | step 18 of 43 at 8.06 h, takes 2.619 h | differs in gear,easy: FISHERMAN until {"t":"gp","qty":3125555} (157.1 min), then FISHERMAN until {"t":"gp","qty":4819888} (208.7 min)
+bankn s84 | FIND earns too much | g5 st29 | Thieving 99 hop 0 | step 43 of 43 at 92.49 h, takes 60.411 h | steps for GP 1105 min bring 9394546, 130997368 left at the end
+bankn s84 | FIND sold, then collected | g5 st29 | Thieving 99 hop 0 | step 26 of 43 at 17.29 h, takes 0.216 h | Raw_Herring: 17 sold at step 8, 13.0 min to collect 300
+bankn s84 | FIND trains more than needed | g5 st29 | Thieving 99 hop 0 | step 24 of 43 at 15.43 h, takes 1.444 h | Astrology to 50, needed 40, 163 min in all
+bankn s84 | g5 st29 | Thieving 99 | first slots 67>68 2.2 s 155.8 h, 9 plans, 152.9 h 43 steps (of the first 20: 0 under a minute, 3 twice) | 62 s
+bankn s84 | FOUND in 43 steps: [["same twice",1],["earns too much",1],["sold, then collected",1],["trains more than needed",1]]
+bankn s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 2.2 s, anew 0 s, 63 s of CPU
+bankv s83 | STAGES 7.3 s first 114.56 | 10.9 s better 114.56 | 23.6 s better 109.48 | 34.2 s better 108.72 | 43.4 s better 106.03 | 47.9 s better 105.60 | 60.4 s done 105.86
+bankv s83 | FIND earns too much | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 Sourweed_Seed + 100 Mantalyme_Seed + 100 Lemontyle_Seed + 100 Oxilyme_Seed + 100 Poraxx_Seed + 100 Pigtayle_Seed + 100 Barrentoe_Seed hop 0 | step 31 of 31 at 62.4 h, takes 43.469 h | steps for GP 2369 min bring 17975454, 41226152 left at the end
+bankv s83 | FIND trains more than needed | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 Sourweed_Seed + 100 Mantalyme_Seed + 100 Lemontyle_Seed + 100 Oxilyme_Seed + 100 Poraxx_Seed + 100 Pigtayle_Seed + 100 Barrentoe_Seed hop 0 | step 24 of 31 at 25.02 h, takes 8.401 h | Thieving to 88, needed 50, 794 min in all
+bankv s83 | g0 stC46 | 100 Onion_Seed + 100 Potato_Seed + 100 Strawberry_Seed + 100 Cabbage_Seed + 100 Tomato_Seed + 100 Sweetcorn_Seed + 100 Cherry_Seeds + 100 Watermelon_Seed + 100 Snape_Grass_Seed + 100 Carrot_Seeds + 100 Oak_Tree_Seed + 100 Willow_Tree_Seed + 100 Maple_Tree_Seed + 100 Yew_Tree_Seed + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Garum_Seed + 100 Sourweed_Seed + 100 Mantalyme_Seed + 100 Lemontyle_Seed + 100 Oxilyme_Seed + 100 Poraxx_Seed + 100 Pigtayle_Seed + 100 Barrentoe_Seed | first slots 68>69>80 7.3 s 114.6 h, 7 plans, 105.9 h 31 steps (of the first 20: 0 under a minute, 3 twice) | 61 s
+bankv s83 | FOUND in 31 steps: [["earns too much",1],["trains more than needed",1]]
+bankv s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 7.3 s, anew 0 s, 62 s of CPU
