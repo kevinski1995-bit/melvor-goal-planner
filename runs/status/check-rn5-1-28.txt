@@ -1,0 +1,51 @@
+0 2026-12-29T12:55:26 machine 0
+newb s81 | STAGES 13 s first 866.40 | 25.3 s better 864.12 | 83.8 s better 868.45 | 100.1 s better 864.94 | 107.8 s done 864.55
+newb s81 | FIND bank over full | g4 kko | all 90 hop 0 | step 292 of 784 at 271.78 h, takes 8.139 h | 101 of 100
+newb s81 | FIND bank over full | g4 kko | all 90 hop 0 | step 526 of 784 at 498.1 h, takes 1.718 h | 143 of 142
+newb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 69 of 784 at 40.12 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+newb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 220 of 784 at 115.51 h, takes 2.958 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (177.5 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+newb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 356 of 784 at 319.89 h, takes 0.163 h | differs in gear,food,meal: SQUIRE until {"t":"item","item":"Knights_Cape","qty":1} (9.8 min), then SQUIRE until {"t":"xp","skill":"Thieving","xp":4385776,"level":88} (23.1 min)
+newb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 429 of 784 at 389.62 h, takes 0.08 h | differs in gear: Necromancer_Potion until {"t":"mastery","action":"Necromancer_Potion","skill":"Herblore","xp":4470.001,"level":20} (4.8 min), then Necromancer_Potion until {"t":"item","item":"Necromancer_Potion_II","qty":84} (2.6 min)
+newb s81 | FIND tiny step | g4 kko | all 90 hop 0 | step 776 of 784 at 861.16 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+newb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 236 of 784 at 147.47 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+newb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 369 of 784 at 330.27 h, takes 0.002 h | Adamantite_Bar 61219, left over 23541, 246 min
+newb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 662 of 784 at 651.95 h, takes 0.687 h | Yew_Longbow_U 1632, left over 559, 14 min
+newb s81 | FIND earns too much | g4 kko | all 90 hop 0 | step 784 of 784 at 863.16 h, takes 1.397 h | steps for GP 5255 min bring 37791477, 10173978 left at the end
+newb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 25 of 784 at 7.82 h, takes 1.888 h | Stardust: 98 sold at step 18, 113.3 min to collect 130
+newb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 226 of 784 at 121.2 h, takes 6.831 h | Golden_Stardust: 39 sold at step 18, 409.9 min to collect 300
+newb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 463 of 784 at 428.97 h, takes 0.032 h | Raw_Fanfish: 33 sold at step 461, 1.9 min to collect 1800
+newb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 489 of 784 at 453.05 h, takes 0.236 h | Adamantite_Bar: 1 sold at step 474, 14.2 min to collect 921
+newb s81 | FIND gloves in stock | g4 kko | all 90 hop 0 | step 262 of 784 at 180.11 h, takes 0 h | 1500 charges of Thieving_Gloves after 873 min of Herblore_Potion for money, the next step uses 703
+newb s81 | g4 kko | all 90 | first slots 48>49>51>64>80>95>122 13 s 866.4 h, 5 plans, 864.6 h 784 steps (of the first 20: 0 under a minute, 3 twice) | 108 s
+newb s81 | FOUND in 784 steps: [["bank over full",2],["same twice",14],["tiny step",1],["collects too much",3],["earns too much",1],["sold, then collected",12],["gloves in stock",1]]
+newb s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 13 s, anew 0 s, 110 s of CPU
+roam64 | FIND tiny step | g64 mast_Headless_Arrows50 step 3 of 18 pools | 1x Deep_Sea_Ship hop 0 | step 40 of 41 at 4.24 h, takes 0.002 h | combat:Cow:Block until {"t":"xp","skill":"Hitpoints","xp":5018.001,"level":21} 7.1 s, n 0.6
+roam64 | FIND trains more than needed | g64 mast_Headless_Arrows50 step 3 of 18 pools | 1x Deep_Sea_Ship hop 0 | step 28 of 41 at 1.86 h, takes 0.408 h | Fishing to 29, needed 20, 42 min in all
+roam64 | FIND tiny step | g64 mast_Headless_Arrows50 step 3 of 18 pools | 1x Deep_Sea_Ship hop 1 | step 37 of 38 at 4.18 h, takes 0.004 h | combat:Cow:Slash until {"t":"xp","skill":"Hitpoints","xp":5018.001,"level":21} 14.5 s, n 1.4
+roam64 | FIND trains more than needed | g64 mast_Headless_Arrows50 step 3 of 18 pools | 1x Deep_Sea_Ship hop 1 | step 18 of 38 at 1.07 h, takes 0.408 h | Fishing to 29, needed 20, 42 min in all
+roam64 | g64 mast_Headless_Arrows50 step 3 of 18 pools | 1x Deep_Sea_Ship | first slots 0>7>13 4.3 s 4.6 h, 2 plans, 4.6 h 41 steps (of the first 20: 4 under a minute, 0 twice) | 1*! slots 13>20: 4.6 -> 4.6 (1.1 s) | 21! slots 20>22: 2.9 -> 6.3 (4.8 s) | 18 s
+roam64 | g176 kko pools | Astrology 70 + mastery BoulderTrap 50 | first slots 48>49 1.9 s 46.6 h, 4 plans, 45.8 h 61 steps (of the first 20: 3 under a minute, 5 twice) | in 17!: 39.1 -> 39.0 (0.9 s) | 1*!: 38.9 -> 39.0 (1.2 s) | 64 s
+roam64 | FIND same twice | g288 own_astro_Iridan_u1_5 step 4 of 12 | 255 Steel_Platelegs + 1 Raw_Crab + 100000 GP hop 0 | step 34 of 36 at 4.49 h, takes 0.011 h | differs in : Gold_Bar until {"t":"gp","qty":5692} (0.7 min), then Gold_Bar until {"t":"time"} (20.0 min)
+roam64 | FIND tiny step | g288 own_astro_Iridan_u1_5 step 4 of 12 | 255 Steel_Platelegs + 1 Raw_Crab + 100000 GP hop 0 | step 22 of 36 at 1.54 h, takes 0 h | Bronze_Throwing_Knife until {"t":"xp","skill":"Smithing","xp":388,"level":5} 1.2 s, n 1.0
+roam64 | FIND same twice | g288 own_astro_Iridan_u1_5 step 4 of 12 | 255 Steel_Platelegs + 1 Raw_Crab + 100000 GP hop 1 | step 12 of 14 at 2.87 h, takes 0.008 h | differs in : Gold_Bar until {"t":"gp","qty":6739} (0.5 min), then Gold_Bar until {"t":"time"} (19.8 min)
+roam64 | FIND trains more than needed | g288 own_astro_Iridan_u1_5 step 4 of 12 | 255 Steel_Platelegs + 1 Raw_Crab + 100000 GP hop 1 | step 3 of 14 at 0.44 h, takes 0.388 h | Mining to 44, needed 40, 23 min in all
+roam64 | FIND same twice | g288 own_astro_Iridan_u1_5 step 4 of 12 | 255 Steel_Platelegs + 1 Raw_Crab + 100000 GP hop 2 | step 8 of 10 at 1.01 h, takes 0.008 h | differs in : Gold_Bar until {"t":"gp","qty":6743} (0.5 min), then Gold_Bar until {"t":"time"} (19.8 min)
+roam64 | g288 own_astro_Iridan_u1_5 step 4 of 12 | 255 Steel_Platelegs + 1 Raw_Crab + 100000 GP | first slots 0>6>15 5.2 s 5.8 h, 3 plans, 5.0 h 36 steps (of the first 20: 7 under a minute, 2 twice) | in 26 slots 15>14: 3.4 -> 3.3 (0.3 s) | 6: 1.5 -> 1.5 (0.2 s) | 31 s
+roam64 | FOUND in 307 steps: [["tiny step",3],["trains more than needed",3],["same twice",3]]
+roam64 | games 3 plans anew 6 bad 0 longer 0 mean change -0.38 %, small steps 14, played after a repair 0, twice 7, slowest first plan 5.2 s, anew 4.8 s, 116 s of CPU
+newn s81 | STAGES 2.5 s first 221.37 | 16.8 s better 204.75 | 28.6 s better 196.90 | 38.2 s better 196.41 | 42.4 s better 195.88 | 60.2 s done 199.09
+newn s81 | FIND trains more than needed | g6 st29 | Firemaking 99 + Woodcutting 99 hop 0 | step 44 of 46 at 136.25 h, takes 0.082 h | Herblore to 29, needed 20, 16 min in all
+newn s81 | g6 st29 | Firemaking 99 + Woodcutting 99 | first slots 67>68>72>73 2.5 s 221.4 h, 6 plans, 199.1 h 46 steps (of the first 20: 0 under a minute, 2 twice) | 61 s
+newn s81 | FOUND in 46 steps: [["trains more than needed",1]]
+newn s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 2.5 s, anew 0 s, 62 s of CPU
+newn s83 | STAGES 3.9 s first 36.46 | 7.5 s better 36.46 | 11.6 s better 34.89 | 46.7 s better 34.02 | 51 s better 33.88 | 62.7 s done 34.45
+newn s83 | FIND gloves in stock | g8 st29 | 20000000 GP hop 0 | step 40 of 43 at 17 h, takes 0 h | 21500 charges of Thieving_Gloves after 320 min of FISHERMAN for money, the next step uses 7476
+newn s83 | g8 st29 | 20000000 GP | first slots 67>68 3.9 s 36.5 h, 6 plans, 34.5 h 43 steps (of the first 20: 0 under a minute, 9 twice) | 63 s
+newn s83 | FOUND in 43 steps: [["gloves in stock",1]]
+newn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 9, slowest first plan 3.9 s, anew 0 s, 65 s of CPU
+newu s84 | STAGES 4.6 s first 182.02 | 8.3 s better 182.03 | 23.2 s better 180.35 | 27.6 s better 180.22 | 32.3 s better 179.74 | 36.8 s better 177.28 | 53.9 s better 176.85 | 58.3 s better 176.21 | 62.1 s done 176.99
+newu s84 | FIND tiny step | g0 st29 | pool Firemaking 4275000 hop 0 | step 24 of 47 at 14.41 h, takes 0 h | Iron_Javelin_Heads until {"t":"item","item":"Iron_Javelin_Heads","qty":2} 0.8 s, n 1.0
+newu s84 | g0 st29 | pool Firemaking 4275000 | first slots 67>68>72 4.6 s 182.0 h, 9 plans, 177.0 h 47 steps (of the first 20: 3 under a minute, 0 twice) | 62 s
+newu s84 | FOUND in 47 steps: [["tiny step",1]]
+newu s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 0 s, 64 s of CPU
+
