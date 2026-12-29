@@ -1,0 +1,4 @@
+// node cgat.js <js/> <folder> <goal> <block,..>: price of money by estimate(st) and quote(st) at a block of a plan, and what the best money method gives there
+const [, , J, D, g, ks] = process.argv, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), d = JSON.parse(fs.readFileSync(`${D}/${g}.json`)), G = T.goals[g], P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; P.estimate(); console.log('start cg', (1 / P.cg * 3600 / 1e6).toFixed(3), 'M GP/h')
+const p = P.plan(d.genes.map(x => C.from(x))); P.repair(p, Infinity, 0, 0)
+for (const k of ks.split(',').map(Number)) { const [t, st] = p.snap[k]; P.estimate(st); const a = P.cg, l = P.earners(st).sort((a, b) => a[1] - b[1])[0]; console.log(k, (t / 3600).toFixed(1) + 'h', 'estimate(st)', (1 / a * 3600 / 1e6).toFixed(3), 'M/h; best earner', l && l[0].key, l && (3600 / l[1] / 1e6).toFixed(3)) }

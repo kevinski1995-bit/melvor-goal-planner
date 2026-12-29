@@ -1,0 +1,6 @@
+// node unused2.js <js/> <folder>: raw variants of the skill actions in all stored plans, plans and blocks per part of the name
+const [, , J, D] = process.argv, fs = require('fs'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), V = new Map, W = new Map
+for (const f of fs.readdirSync(D)) { if (!f.endsWith('.json')) continue; const d = JSON.parse(fs.readFileSync(D + '/' + f)), g = f.slice(0, -5); for (const x of d.genes) if (x[0] === 'do' && !/^(combat|dungeon|tasks):/.test(x[1])) { const v = String(x[2] || '(plain)').replace(/melvor\w:/g, ''); (W.get(v) || W.set(v, new Set).get(v)).add(g); for (const w of v.split('+')) if (w) (V.get(w) || V.set(w, new Set).get(w)).add(g) } }
+const names = new Set; for (const k in T.acts) for (const c of T.acts[k].combos || []) for (const w of String(c.name || '').replace(/melvor\w:/g, '').split('+')) if (w) names.add(w)
+console.log('parts of names', names.size, 'never used:', [...names].filter(w => !V.has(w)).join(' ')); console.log([...V].sort((a, b) => b[1].size - a[1].size).map(([k, s]) => k + ' ' + s.size).join(', '))
+const pairs = [...W].filter(([v]) => v.split('+').filter(x => x).length > 1).sort((a, b) => b[1].size - a[1].size); console.log('joint', pairs.length, pairs.slice(0, 60).map(([k, s]) => k + ' ' + s.size).join(', '))

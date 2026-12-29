@@ -1,47 +1,37 @@
 'use strict'
-/* Exchanges in a stretch of a stored plan, found by a linear program (flow.js, engine/parts.py) and made into a plan by weave.js: the best that a few changed hours bring, one after the other. What makes the whole plan shorter stays.
-   The search changes one block at a time. An exchange changes many at once, for example tablets in blocks that run anyway in place of blocks that are only there to use them up.
-   node js/trade.js <goal> [seconds] [seed]        one stretch of the stored plan (runs/plans), a random one; FROM, TO = hours: this one; PLAN = another file, OUT = where the result goes then
-   node js/trade.js loop <i>/<n> [seconds]         one goal after the other, long ones more often. Needs python3 with highspy */
-const fs = require('fs'), path = require('path'), { execFileSync, spawnSync } = require('child_process'), D = path.join(__dirname, '../runs/plans'), hrs = t => (t / 3600).toFixed(2)
-
-/* opt: from, to (seconds), phases, tries, end (Date.now), care, least, log, found(plan). Returns the best plan */
-const trade = (P, p, opt) => {
-  const { model, solve, parts, cutsOf, fixedBlocks, isFixed } = require('./flow.js'), { weave } = require('./weave.js'), R = P.rng, N = p.genes.length, log = opt.log || 0, file = path.join(opt.dir || require('os').tmpdir(), 'trade' + process.pid), at = t => { const k = p.snap.findIndex(z => z[0] >= t); return k < 0 ? N : k }
-  const k0 = at(opt.from || 0), k1 = Math.max(k0 + 1, at(opt.to || Infinity)), cuts = cutsOf(P, p, k0, opt.phases || 4, Math.min(N, k1)), stat = { tried: 0, ok: 0, from: p.T, free: 0, lp: 0 }; for (let k = k0; k < cuts[cuts.length - 1]; k++) if (!isFixed(P, p.genes[k])) stat.free += p.snap[k + 1][0] - p.snap[k][0]
-  if (log) console.log('phases', cuts.map(k => hrs(p.snap[k][0])).join(' '), 'free', hrs(stat.free)); if (stat.free < 3600) return { p, stat }
-  const M = model(P, p, cuts, fixedBlocks(P, p, k0)), X = solve(M, file, 300, null, log > 1 ? log : 0, opt.care ?? 0.2); stat.lp = X.value; if (log) console.log('program', hrs(X.value), 'h', M.cost.length, 'columns'); if (X.value > 0.997 * stat.free) return { p, stat }
-  let b = p, kept = false, bad = 0; const base = file + '.base', most = Math.max(1, (stat.free - X.value) / 3600), sizes = [0.02, 0.04, 0.04, 0.08, 0.08, 0.16].map(f => Math.max(0.5, Math.min(24, f * 2 * most)))
-  try {
-    for (let n = 0; n < (opt.tries || 12) && bad < 7 && Date.now() < opt.end; n++) {
-      const delta = R.of(sizes), [Y] = parts(M, file, [{ delta, seed: R.int(1e6), care: opt.least ?? 0.15, base: kept ? base : null }], log > 1 ? log : 0), c0 = Date.now(), q = weave(P, p, Y, { log: log > 1 ? log - 1 : 0, secs: 240 }); stat.tried++
-      if (log) console.log(`exchange of ${delta.toFixed(1)} h: program ${hrs(stat.free)} -> ${hrs(Y.value * 3600)} h; plan ${q ? hrs(q.T) + ' h, ' + ((q.T - b.T) / 3600).toFixed(2) + ' h' : 'none'}; ${((Date.now() - c0) / 1000).toFixed(0)} s`)
-      if (q && q.T < b.T - 1) { b = q; opt.found?.(q); fs.writeFileSync(base, Buffer.from(Y.x.buffer)); kept = true; bad = 0; stat.ok++ } else bad++
-    }
-  } finally { for (const f of fs.readdirSync(path.dirname(file))) if (f.startsWith(path.basename(file) + '.')) try { fs.unlinkSync(path.join(path.dirname(file), f)) } catch { } } return { p: b, stat }
+/* Small exchanges that the linear program (flow.js, engine/parts.py) finds in the rest of a plan, put into the plan one after the other: blocks that lose time, new blocks where their goods were made before. The changed list is played on credit
+   (loan) and repaired with the plan as its origin; what makes the plan shorter stays, and the next exchange goes into that one.
+   node trade.js <goal> <plan.json> <out.json> <phases> <from hour> <minutes> [seed]      env CARE (0.2), LEAST (0.15), DELTA (2,4,8,16), JOBS (12), TO (hour), KEEP (file for the exchanges), USE (such a file: no program is solved) */
+const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { model, solve, parts, cutsOf, fixedBlocks, KIND, isFixed, several, hrs } = require('./flow.js'), { tasksOf } = require('./weave.js'), H = 3600
+const [, , goal, file, out, K = 4, from = 0, mins = 20, seed0 = 1] = process.argv, env = process.env, T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), d = JSON.parse(fs.readFileSync(file)), G = T.goals[goal], P = new Search(T, G, +seed0), nm = s => String(s).replace(/melvor[A-Za-z]*:/g, ''), t0 = Date.now(), sec = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s'
+P.loot = d.loot ?? G.loot ?? 1800; let p = P.plan(d.genes.map(x => C.from(x))); P.start_ = P.root(); if (!P.repair(p, Infinity, 0, 60)) { console.log('does not play'); process.exit(1) } P.estimate(); const p0 = p, first = p.T, save = () => fs.writeFileSync(out, JSON.stringify({ goal, seconds: p.T, genes: p.genes.map(x => C.to(x)), events: [], by: 'js', model: d.model, ...(d.loot ? { loot: d.loot } : {}), time: new Date().toISOString() }))
+const k0 = Math.max(0, p.snap.findIndex(z => z[0] >= +from * H)), to = p.snap.findIndex(z => z[0] >= (+env.TO || Infinity) * H), cuts = cutsOf(P, p, k0, +K, to > k0 ? to : p.genes.length), S0 = p0.snap, secs = k => S0[k + 1][0] - S0[k][0], free = k => { const x = p0.genes[k]; return x.k === 'do' && x.a !== 'AGI' && !isFixed(P, x) && secs(k) > 1 }
+console.log(goal, (p.T / H).toFixed(2), 'h, phases from', cuts.map(k => hrs(S0[k][0])).join(' '))
+let M = null; const tmp = '/tmp/trade' + process.pid, jobs = []; let seed = +seed0 * 1000
+const more = () => {      // the next exchanges
+  if (!M) { M = model(P, p0, cuts, fixedBlocks(P, p0, k0)); const X = solve(M, tmp, 300, null, 0, +(env.CARE || 0.2)); if (env.KEEPX) fs.writeFileSync(env.KEEPX, JSON.stringify({ ...X, x: undefined, ownl: [...X.own], near: [], price: X.price.map(z => Object.fromEntries(z)) })); let fr = 0; for (let k = k0; k < cuts[cuts.length - 1]; k++) if (!isFixed(P, p0.genes[k])) fr += secs(k); console.log(`free ${hrs(fr)} h in the plan, ${hrs(X.value)} h in the program, ${sec()}`) }
+  const D = (env.DELTA || '2,4,8,16').split(',').map(Number), l = []; for (let n = 0; n < +(env.JOBS || 12); n++) l.push({ delta: D[n % D.length], seed: seed++, care: +(env.LEAST || 0.15), base: null }); const Y = parts(M, tmp, l, 0); console.log(l.length, 'exchanges,', sec())
+  for (const y of Y) { const o = { K: y.K, cuts: y.cuts, used: y.used, job: y.job, value: y.value, rate: y.rate, miss: y.miss }; jobs.push(o); if (env.KEEP) fs.appendFileSync(env.KEEP, JSON.stringify(o) + '\n') }
 }
-/* where a stretch of len seconds starts: at random, rather where many hours may be exchanged at all (the best of three) */
-const place = (P, p, len) => {
-  const { isFixed } = require('./flow.js'), R = P.rng, N = p.genes.length, sum = new Float64Array(N + 1), at = t => { const k = p.snap.findIndex(z => z[0] >= t); return k < 0 ? N : k }; for (let k = 0; k < N; k++) sum[k + 1] = sum[k] + (isFixed(P, p.genes[k]) ? 0 : p.snap[k + 1][0] - p.snap[k][0])
-  let b = 0, w = -1; for (let z = 0; z < 3; z++) { const s = Math.max(0, R.next() * (p.T - 0.7 * len) - 0.15 * len), f = sum[at(s + len)] - sum[at(s)]; if (f > w) { w = f; b = s } } return b
+if (env.USE) for (const l of fs.readFileSync(env.USE, 'utf8').split('\n')) if (l) jobs.push(JSON.parse(l))
+const gain = (k, key) => { const A = S0[k][1], B = S0[k + 1][1]; return key === 'gp' ? P.funds(B) - P.funds(A) : key[0] === 'i' ? B.items[+key.slice(1)] - A.items[+key.slice(1)] : key[0] === 'x' ? B.xp[+key.slice(1)] - A.xp[+key.slice(1)] : 0 }
+const gene = (t, st) => {
+  if (t.kind === KIND.fight) { P.estimate(st); const b = P.sources(P.live(st), 'item', t.a).reduce((b, y) => !y[2].length && (!b || y[1] < b[1]) ? y : b, null); P.estimate(); return b ? P.do(b, ['have', t.a, st.items[t.a] + t.n]) : null }
+  const a = P.act(t.a), l = a.m >= 0 && !several(a) ? ['mxp', a.m] : ['xp', a.skill]; return { k: 'do', a: t.a, c: t.c, u: ['sec', t.kind === KIND.G ? 1 : 0, t.s, ...l], p: t.p, ...(t.w ? { w: t.w } : {}) }
 }
-module.exports = { trade }
-
-if (require.main === module) {
-  const [, , g, a, b] = process.argv
-  if (g === 'loop') {
-    const [i, n] = (a || '0/1').split('/').map(Number), secs = +b || 420, log = s => console.log(new Date().toISOString().slice(11, 19), s), load = f => { try { return JSON.parse(fs.readFileSync(path.join(D, f))) } catch { return null } }
-    try { execFileSync('python3', ['-c', 'import highspy'], { stdio: 'ignore' }) } catch { log('python3 with highspy is missing'); process.exit(3) } try { fs.writeFileSync('/proc/self/oom_score_adj', '700') } catch { }      // if the memory runs out, this one goes first, not the search beside it
-    const T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), big = ['all99', 'all90', 'all99', 'all80', 'all99', 'all70', 'all90', 'all99', 'all60'];      // (all99m and all99m_over take more memory than a machine with 16 GB has left beside the search)
-    for (let r = i, z = 0; ; r++) {
-      const long = fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), load(f)]).filter(([h, d]) => T.goals[h] && !T.goals[h].lib && d && d.seconds > 3e5 && !/^all/.test(h)).map(z => z[0]), h = r % 3 === 2 && long.length ? long[(i * 7 + z++ * n) % long.length] : big[(r + i * 3) % big.length], d = load(h + '.json'); if (!d) continue
-      const t = Date.now(), c = spawnSync('node', ['--max-old-space-size=4000', '--max-semi-space-size=64', __filename, h, String(secs), String((Date.now() % 1e6 | 0) + i)], { encoding: 'utf8', timeout: (secs + 900) * 1000, env: { ...process.env, LOG: '1' } }), e = load(h + '.json')
-      log(`${h.padEnd(10)} ${hrs(d.seconds)} -> ${hrs(e.seconds)} h, ${((Date.now() - t) / 1000).toFixed(0)} s | ${(c.stdout || '').trim().split('\n').slice(-1)[0].slice(0, 200)}${c.status ? ' FAIL ' + c.status + ' ' + (c.stderr || '').split('\n').filter(x => /Error|error/.test(x)).slice(0, 2).join(' ').slice(0, 300) : ''}`)
-    }
-  }
-  const { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js'), { share, shelves } = require('./spread.js'), T = JSON.parse(fs.readFileSync(path.join(__dirname, 'tables.json'))), C = new Conv(T), P = new Search(T, T.goals[g], (+b || 1)), R = P.rng, log = +(process.env.LOG || 1), src = process.env.PLAN || path.join(D, g + '.json'), d = JSON.parse(fs.readFileSync(src)), MODEL = modelOf(T.goals[g]); if (d.model !== MODEL) { console.log('stored under other rules'); process.exit(0) }
-  let p = P.plan(d.genes.map(x => C.from(x))); P.start_ = P.root(); P.start_.old = P.start_.items.slice(); if (!P.repair(p, Infinity, 0, 60)) { console.log('does not play'); process.exit(1) } p = shelves(P, P.strip(p)); const T0 = p.T, H = 3600, wide = p.T > 1e6 && R.next() < 0.2, len = Math.min(p.T, Math.max(60 * H, p.T * (wide ? 0.4 + 0.3 * R.next() : 0.12 + 0.2 * R.next()))), s = process.env.FROM !== undefined ? +process.env.FROM * H : place(P, p, len), e = process.env.TO ? +process.env.TO * H : process.env.FROM !== undefined ? Infinity : s + len
-  const out = process.env.OUT, save = q => { if (out) fs.writeFileSync(out, JSON.stringify({ goal: g, seconds: q.T, genes: q.genes.map(x => C.to(x)), events: C.events(P, q), way: C.way(P, q), by: 'js', model: MODEL, time: new Date().toISOString() })); else P.publish(q) }; if (!out) { share(P, C, g, D, MODEL); if (p.T < d.seconds - 1) P.publish(p) }
-  const r = trade(P, p, { from: s, to: e, phases: +(process.env.PHASES || (wide ? 6 : 4)), tries: +(process.env.TRIES || 14), end: Date.now() + (+a || 420) * 1000, care: +(process.env.CARE || R.of([0.2, 0.2, 0.1, 0.05])), least: +(process.env.LEAST || R.of([0.15, 0.15, 0.08, 0.04])), log, found: save })
-  console.log(`${hrs(s)} to ${hrs(Math.min(e, T0))} h: ${hrs(T0)} -> ${hrs(r.p.T)} h, free ${hrs(r.stat.free)}, program ${hrs(r.stat.lp)}, ${r.stat.ok} of ${r.stat.tried} exchanges`)
+const stat = { tried: 0, late: 0, none: 0, better: 0, gone: 0 }
+const put = (X, bare) => {      // an exchange goes into the plan: the shorter plan, or null
+  const at = new Map(p.genes.map((x, k) => [x, k])), share = new Map(), cut = []; for (const u of X.used) if (u.kind === KIND.own) share.set(u.j, Math.min(1, u.x / u.w)); let all = 0, miss = 0
+  for (let k = X.cuts[0]; k < X.cuts[X.K]; k++) if (free(k)) { const s = share.get(k) || 0; if (s > 0.995) continue; const t = (1 - s) * secs(k); all += t; const j = at.get(p0.genes[k]); if (j === undefined) { miss += t; continue } cut.push([k, s, t, j]) }
+  if (!cut.length || miss > 0.4 * all) { stat.gone++; return null }
+  const L = new Map(), low = Math.min(...cut.map(z => z[3])); const text = []; let add = 0
+  if (!bare) tasksOf(P, X).forEach((l, f) => { for (const t of l.values()) {
+    const w = cut.filter(z => z[0] >= X.cuts[f] && z[0] < X.cuts[f + 1]), c = w.length ? w : cut; let b = null; for (const z of c) { let v = 0; for (const [key, q] of t.E) if (q > 0) { const g = gain(z[0], key) * (1 - z[1]); if (g > 0) v += Math.min(1, g / q) } v += 1e-4 * z[2] / H; if (!b || v > b[0]) b = [v, z] }
+    const j = b[1][3], x = gene(t, p.snap[j][1]); if (!x) continue; if (!L.has(j)) L.set(j, []); L.get(j).push(x); add += t.s; text.push('+' + (t.kind === KIND.fight ? nm(T.items[t.a]) : nm(t.a)) + ' ' + hrs(t.s)) } })
+  const less = new Map(cut.map(z => [z[3], z[1]])), g = []; p.genes.forEach((x, j) => { if (L.has(j)) g.push(...L.get(j)); if (!less.has(j)) g.push(x); else if (less.get(j) > 0.02) g.push(P.bit(x, less.get(j) * (p.snap[j + 1][0] - p.snap[j][0]))) }); for (const z of cut.sort((x, y) => y[2] - x[2]).slice(0, 6)) text.push('-' + nm(p0.genes[z[0]].a) + ' ' + hrs(z[2]))
+  stat.tried++; const over = P.fresh_, temp = P.temp, was = P.score(p); let z = null, cr = 0; P.fresh_ = true; P.temp = 16; P.due = Date.now() + 90000; try { z = P.loan(g, 1500, p, low); if (z) { cr = z.from ? z.from.T : z.T; if (!P.repair(z, p.T + Math.max(60, 0.004 * p.T), low, 30 + 6 * (cut.length + text.length))) { stat[z.why && z.why.kind === 'late' ? 'late' : 'none']++; z = null } } } finally { P.fresh_ = over; P.temp = temp; P.due = 0 }
+  if (z && P.score(z) < was - 1) { stat.better++; console.log(`${sec()} ${bare ? 'bare ' : ''}delta ${X.job.delta}: ${(p.T / H).toFixed(2)} -> ${(z.T / H).toFixed(2)} h (credit ${((cr - p.T) / H).toFixed(2)}), cut ${hrs(all)} new ${hrs(add)}: ${text.join(' | ').slice(0, 260)}`); return z }
+  if (+env.LOG > 1) console.log(`${sec()} ${bare ? 'bare ' : ''}delta ${X.job.delta}: credit ${((cr - p.T) / H).toFixed(2)}, ${z ? 'repaired ' + ((z.T - p.T) / H).toFixed(2) : 'fails'}, cut ${hrs(all)} new ${hrs(add)}: ${text.join(' | ').slice(0, 200)}`); return null
 }
+let n = 0; while (Date.now() - t0 < +mins * 60000) { if (n >= jobs.length) { if (env.USE && !env.MORE) break; more(); P.estimate() } const X = jobs[n++]; for (const bare of [false, true]) { const z = put(X, bare); if (z) { p = z; save(); break } } }
+console.log(goal, (first / H).toFixed(2), '->', (p.T / H).toFixed(2), 'h', JSON.stringify(stat), sec())

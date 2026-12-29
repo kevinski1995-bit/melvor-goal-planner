@@ -1,0 +1,6 @@
+/* old notes against the replayed plan: XP of skill S before each gene that has a note of S */
+const [, , J, F, N, S, X] = process.argv, L = require('/tmp/m17/gamelib.js'), D = L.dump(F, +N || 0), G = L.load(J, D), H = 3600, Q = G.Q, T = G.T, s = T.skills.indexOf(S)
+let stop = null; const old = Q.fix.bind(Q); let n = 0; Q.fix = (pl, ...r) => { if (++n > +X) { stop = pl; throw new Error('stop') } return old(pl, ...r) }
+let p; try { p = G.plan(D.genes, 100)[1] } catch (e) { if (!stop) throw e; p = stop }
+const sh = g => G.sh(Array.isArray(g) ? g.slice(0, 4) : G.C.to(g).slice(0, 4)); const at = new Map(); p.genes.forEach((g, k) => { const x = sh(g).replace(/[\d.]+\]\]$/, ''); if (!at.has(x)) at.set(x, []); at.get(x).push(k) })
+let t = 0; D.genes.forEach((g, k) => { const x = sh(g).replace(/[\d.]+\]\]$/, ''), l = at.get(x), j = l && l.shift(); const snap = j !== undefined && p.snap[j], note = g[8] && g[8][0] === S ? g[8] : null; if (note || k > D.genes.length - 8 || k % 6 === 0) console.log(k, (t / H).toFixed(2), sh(g).slice(0, 70), note ? 'old ' + Math.round(note[1]) + ' -> ' + Math.round(note[2]) : '', snap ? 'new gene ' + j + ' at ' + (snap[0] / H).toFixed(2) + ' xp ' + snap[1].xp[s].toFixed(0) + ' gp ' + snap[1].gp.toFixed(0) + ' funds ' + Q.funds(snap[1]).toFixed(0) : '-'); t += D.dts[k] })
