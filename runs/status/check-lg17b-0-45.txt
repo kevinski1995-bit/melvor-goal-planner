@@ -1,0 +1,37 @@
+0 2026-12-29T11:43:45 machine 17
+bankb s82 | STAGES 5.9 s first 247.15 | 8.1 s better 243.46 | 21.1 s better 244.14 | 46.6 s better 244.07 | 57.9 s better 243.13 | 104.7 s done 243.10
+bankb s82 | FIND bank over full | g3 kko | all 70 hop 0 | step 147 of 406 at 54.4 h, takes 0.054 h | 69 of 68
+bankb s82 | FIND bank over full | g3 kko | all 70 hop 0 | step 148 of 406 at 54.46 h, takes 8.082 h | 69 of 68
+bankb s82 | FIND same twice | g3 kko | all 70 hop 0 | step 208 of 406 at 89.14 h, takes 0.058 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.5 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (385.3 min)
+bankb s82 | FIND same twice | g3 kko | all 70 hop 0 | step 267 of 406 at 132.27 h, takes 0.428 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1576} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+bankb s82 | FIND same twice | g3 kko | all 70 hop 0 | step 277 of 406 at 133.39 h, takes 0.485 h | differs in meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+bankb s82 | FIND same twice | g3 kko | all 70 hop 0 | step 283 of 406 at 135.55 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+bankb s82 | FIND tiny step | g3 kko | all 70 hop 0 | step 167 of 406 at 66.03 h, takes 0.004 h | Basic_Soup until {"t":"time"} 14.8 s, n 2.2
+bankb s82 | FIND collects too much | g3 kko | all 70 hop 0 | step 277 of 406 at 133.39 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+bankb s82 | FIND earns too much | g3 kko | all 70 hop 0 | step 406 of 406 at 242.68 h, takes 0.421 h | steps for GP 2225 min bring 7669817, 2783544 left at the end
+bankb s82 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 128 of 406 at 46.25 h, takes 0.032 h | Stardust: 49 sold at step 53, 1.9 min to collect 10
+bankb s82 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 196 of 406 at 82.65 h, takes 0.053 h | Iron_Ore: 9 sold at step 53, 3.2 min to collect 1107
+bankb s82 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 228 of 406 at 110.06 h, takes 0.175 h | Ruby: 7 sold at step 70, 10.5 min to collect 71
+bankb s82 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 260 of 406 at 127.81 h, takes 0.466 h | Raw_Shark: 11 sold at step 53, 28.0 min to collect 263
+bankb s82 | g3 kko | all 70 | first slots 48>71 5.9 s 247.2 h, 6 plans, 243.1 h 406 steps (of the first 20: 2 under a minute, 4 twice) | 105 s
+bankb s82 | FOUND in 406 steps: [["bank over full",2],["same twice",6],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",7]]
+bankb s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 5.9 s, anew 0 s, 106 s of CPU
+bankn s82 | STAGES 4.4 s first 92.86 | 15.3 s better 90.45 | 26.6 s better 86.62 | 40 s better 86.56 | 44.2 s better 86.44 | 60.4 s done 86.88
+bankn s82 | FIND collects too much | g11 st29 | pool Smithing 28750000 + pool Thieving 5750000 + Mining 80 hop 0 | step 16 of 33 at 22.58 h, takes 0.383 h | Burnt_Cave_Fish 1, left over 1, 23 min
+bankn s82 | FIND earns too much | g11 st29 | pool Smithing 28750000 + pool Thieving 5750000 + Mining 80 hop 0 | step 33 of 33 at 69.59 h, takes 17.291 h | steps for GP 1133 min bring 2124292, 2465999 left at the end
+bankn s82 | g11 st29 | pool Smithing 28750000 + pool Thieving 5750000 + Mining 80 | first slots 67>68 4.4 s 92.9 h, 6 plans, 86.9 h 33 steps (of the first 20: 2 under a minute, 0 twice) | 61 s
+bankn s82 | FOUND in 33 steps: [["collects too much",1],["earns too much",1]]
+bankn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 4.4 s, anew 0 s, 62 s of CPU
+banku s81 | STAGES 1.8 s first 48.67 | 6.8 s better 47.93 | 32 s better 46.79 | 40.4 s better 45.89 | 60.4 s done 45.89
+banku s81 | FIND trains more than needed | g2 st29 | 1 Ancient_Ring_Of_Skills hop 0 | step 8 of 14 at 2.24 h, takes 0.132 h | Astrology to 44, needed 40, 32 min in all
+banku s81 | g2 st29 | 1 Ancient_Ring_Of_Skills | first slots 67>68 1.8 s 48.7 h, 5 plans, 45.9 h 14 steps | 61 s
+banku s81 | FOUND in 14 steps: [["trains more than needed",1]]
+banku s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.8 s, anew 0 s, 62 s of CPU
+bankx s82 | STAGES 8.7 s first 74.12 | 19.4 s better 73.88 | 29.7 s better 73.54 | 34.1 s better 73.42 | 38.8 s better 73.14 | 41 s done 73.14
+bankx s82 | FIND same twice | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 27 of 115 at 6.68 h, takes 0.009 h | differs in food,meal: tasks:Easy:Stab until {"t":"item","item":"currency:SlayerCoins","qty":4684} (0.5 min), then tasks:Easy:Stab until {"t":"item","item":"currency:SlayerCoins","qty":5000} (4.2 min)
+bankx s82 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 25 of 115 at 5.06 h, takes 1.417 h | Raw_Beef 932, left over 890, 81 min
+bankx s82 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 115 of 115 at 54.43 h, takes 18.709 h | steps for GP 492 min bring 813438, 12918170 left at the end
+bankx s82 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 112 of 115 at 43.48 h, takes 10.949 h | Thieving to 80, needed 50, 1595 min in all
+bankx s82 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed | first slots 48>49>51>60 8.7 s 74.1 h, 6 plans, 73.1 h 115 steps (of the first 20: 1 under a minute, 0 twice) | 41 s
+bankx s82 | FOUND in 115 steps: [["same twice",1],["collects too much",1],["earns too much",1],["trains more than needed",1]]
+bankx s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.7 s, anew 0 s, 43 s of CPU
