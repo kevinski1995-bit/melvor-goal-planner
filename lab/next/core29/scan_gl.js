@@ -1,0 +1,6 @@
+'use strict'
+/* stored plans (folder) with steps for money that wear gloves with charges: node scan_gl.js <js/> <plans> */
+const fs = require('fs'), [, , js, dir] = process.argv, T = JSON.parse(fs.readFileSync('/tmp/m17/dist_199/tables.json')); const { Conv } = require(js + 'convert.js'); T.loot = T.stock = 1800; const C = new Conv(T), { Search } = require(js + 'search.js')
+const P = new Search(T, { xp: [], items: [], mxp: [], fill: [], own: [], buy: [], gp: 1 }, 1); let n = 0, plans = 0, steps = 0; const by = new Map(), ex = []
+for (const f of fs.readdirSync(dir)) { if (!f.endsWith('.json')) continue; let d; try { d = JSON.parse(fs.readFileSync(dir + '/' + f)) } catch { continue } if (!d.genes) continue; n++; let has = 0; for (const x of d.genes) if (x[0] === 'do' && x[3] && (x[3][0] === 'gp' || x[3][0] === 'sec' && x[3][1] === 1)) { const g = C.from(x), a = P.act(g.a), c = a && a.combos && a.combos[g.c || 0]; if (c && c.gl) { has++; const k = a.key + ' ' + c.name.split('+').pop(); by.set(k, (by.get(k) || 0) + 1) } } if (has) { plans++; steps += has; if (ex.length < 14) ex.push(f + ':' + has) } }
+console.log(n, 'plans,', plans, 'with', steps, 'such steps', [...by].sort((a, b) => b[1] - a[1]).slice(0, 14).map(z => z.join(' ')).join(', ')); console.log(ex.join(' '))
