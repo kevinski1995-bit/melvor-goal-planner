@@ -158,7 +158,9 @@ export async function setup(ctx) {
     skip() { const p = S.plan; if (p && p.ptr < p.blocks.length - 1) { p.ptr++; p.base = null; S.done++; advance(false); save(); ui.all() } },
   }
 
-  ctx.onCharacterLoaded(() => { slot = typeof currentCharacter === 'number' ? currentCharacter : 0 })
+  ctx.onCharacterLoaded(() => {
+    slot = typeof currentCharacter === 'number' ? currentCharacter : 0; try { const d = JSON.parse(localStorage.getItem(key())); if (d && d.auto && d.plan) auto.watch(d.plan.blocks[d.plan.ptr]) } catch { /* no stored plan */ }
+  })
   ctx.onInterfaceReady(async () => {
     const active = load(); ui = createUI({ S, G, X, act, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }

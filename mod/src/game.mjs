@@ -5,7 +5,7 @@ let meta, xpt, sell, keep, charges, most, S = { loot: {}, gath: {}, goals: [] }
 export const setState = (s) => { S = s }
 export function setMeta(m) { meta = m; xpt = m.xpt; charges = new Set(m.charges); sell = new Map(m.items.map((i, n) => [i, m.sell[n]])); keep = new Set(m.keep.map(i => m.items[i])); most = new Map(m.items.map((i, n) => [i, m.most[n]])) }
 /* pieces that a step for GP may use up */
-export const own = (id) => (most.get(id) === Infinity ? (S.loot[id] || 0) + (S.gath[id] || 0) : Infinity)
+export const own = (id) => (!most || most.get(id) === Infinity ? (S.loot[id] || 0) + (S.gath[id] || 0) : Infinity)
 /* pieces of an item that may be sold when there are q: what a step for GP has made (the stock from before never shrinks), and what is more than can be of any use. Goals keep their items */
 export function free(id, q) {
   if (!sell.get(id) || charges.has(id) || seed(id)) return 0; let k = Math.max(keep.has(id) ? 1 : 0, Math.min(most.get(id) ?? Infinity, q - (S.loot[id] || 0))); for (const g of S.goals) if (g.t === 'item' && g.item === id) k = Math.max(k, g.qty); return Math.max(0, q - k)
@@ -49,7 +49,8 @@ export function upgrade(key) {
   const m = /^(.+):([su])(\d+):(\d+)$/.exec(rest), o = m && game.astrology.actions.getObjectByID(m[1]), l = o && (m[2] === 's' ? o.standardModifiers : o.uniqueModifiers), mod = l && l[+m[3]]
   return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Astrology', obj: o, kind: k, star: m ? m[2] : '', n: m ? +m[3] + 1 : 0, rank: m ? +m[4] : 0, mod }
 }
-export const foods = () => meta.food, bones = () => meta.bones, chests = () => meta.chests, keeps = (id) => keep.has(id)
+export const foods = () => (meta ? meta.food : game.items.filter((i) => i instanceof FoodItem).map((i) => i.id)),      // (without tables: during the hours offline)
+   bones = () => meta.bones, chests = () => meta.chests, keeps = (id) => keep.has(id)
 export function owned(key) {
   const u = upgrade(key); if (!u.obj) return false
   if (u.kind === 'shop') return game.shop.getPurchaseCount(u.obj) > 0

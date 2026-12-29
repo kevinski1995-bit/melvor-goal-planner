@@ -4,7 +4,7 @@ const REALM = 'melvorD:Melvor'
 export function createAuto({ S, G, ctx, recalc, changed }) {
   const bank = () => game.bank, pl = () => game.combat.player, qty = (i) => (i ? bank().getQty(i) : 0), on = () => S.auto && !!S.plan
   /* a fight that the mod has started stays protected until it is over, also after a pause or when the plan is taken away in the middle of it */
-  let ours = false; const safely = () => { if (on()) return true; if (ours && game.activeAction !== game.combat && game.activeAction !== game.thieving) ours = false; return ours }
+  let ours = false, early = null; const safely = () => { if (on()) return true; if (ours && game.activeAction !== game.combat && game.activeAction !== game.thieving) ours = false; return ours }
   let key = '', refilled = null, fails = 0, ready = null, flee = false, fled = 0, mon = null, wait = 0, slow = 0, wentOut = 0, dry = 0, earn = 0, want = null, cause = null, cleared = -1, pile = 0, full = 0
   const purchase = (id) => game.shop.purchases.getObjectByID(id), realm = () => game.realms.getObjectByID(REALM)
   const pause = (why, x = {}) => { S.auto = false; S.why = { why, x }; settings(null); changed() }
@@ -144,7 +144,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   /* the plan counts single pieces of equipment as worn and up to three kinds of food as carried: with a full bank they go to places that are empty */
   function stow() {
-    if (game.activeAction === game.combat || fixed()) return; const b = bank(), p = pl(), set = p.selectedEquipmentSet, used = new Set(), l = S.plan ? S.plan.blocks.slice(S.plan.ptr) : [], held = l[0] && (l[0].money || l[0].stock); for (const x of l) for (const i of [...(x.inp || []), ...(x.cost || []).map((z) => z[0]), ...(x.mats || []).map((z) => z[0])]) used.add(i)
+    if (game.activeAction === game.combat || fixed()) return; const b = bank(), p = pl(), set = p.selectedEquipmentSet, used = new Set(), l = S.plan ? S.plan.blocks.slice(S.plan.ptr) : [], held = l[0] && frugal(l[0]); for (const x of l) for (const i of [...(x.inp || []), ...(x.cost || []).map((z) => z[0]), ...(x.mats || []).map((z) => z[0])]) used.add(i)
     for (const i of [...b.items.keys()]) {
       if (b.occupiedSlots < b.maximumSlots) return; if (used.has(i.id) || b.lockedItems.has(i)) continue
       if (i instanceof FoodItem) { const f = p.food, o = f.selectedSlot; if (held || !f.slots.some((z) => !(z.quantity > 0))) continue; p.equipFood(i, qty(i)); if (f.selectedSlot !== o && f.slots[o].quantity > 0) p.selectFood(o); continue }
@@ -189,11 +189,13 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   /* familiars and consumables that the block does not count on go back to the bank, they would be used up */
   function dismiss(ids) { const p = pl(), want = ids || []; for (const e of p.equipment.equippedArray) if ((e.slot.id.startsWith('melvorD:Summon') || e.slot.id === 'melvorD:Consumable') && e.quantity > 0 && !want.includes(e.item.id)) p.unequipItem(p.selectedEquipmentSet, e.slot) }
+  /* a step for GP eats only what was made for it, except a thief: the plan lets one eat from the stock (mayeat, cellar in planner.js) */
+  const frugal = (b) => !!(b.money || b.stock) && b.skill !== 'melvorD:Thieving'
   function food(b) {
-    const p = pl(), f = p.food, held = b.money || b.stock, worn = (i) => f.slots.reduce((n, z) => n + (z.item === i ? z.quantity : 0), 0), may = (i) => Math.min(more(i), held ? Math.floor(G.own(i.id) + 1e-6) - worn(i) : Infinity)      // a step for GP eats only what was made for it, and what later steps cook or trade (`leave`) is not eaten either
+    const p = pl(), f = p.food, held = frugal(b), worn = (i) => f.slots.reduce((n, z) => n + (z.item === i ? z.quantity : 0), 0), may = (i) => Math.min(more(i), held ? Math.floor(G.own(i.id) + 1e-6) - worn(i) : Infinity)      // what later steps cook or trade (`leave`) is not eaten either
     if (!fixed()) f.slots.forEach((z, k) => { if (z.quantity > 0 && (held && may(z.item) < 0 || stay(z.item) > qty(z.item))) { p.selectFood(k); p.unequipFood() } }); const cur = f.currentSlot, other = cur.quantity > 0 && !b.meal && (b.food || []).length > 0 && !b.food.includes(cur.item.id); if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1 && !other) return      // other: left from the step before, the plan wants another kind now
     if (b.meal) { const i = G.item(b.meal), k = f.slots.findIndex((s) => s.item === i && s.quantity > 0); if (k >= 0 && cur.item !== i) p.selectFood(k); if (i && Math.min(qty(i), may(i)) >= 1) { if (cur.item !== i && k < 0 && !f.slots.some((s) => s.quantity === 0)) p.unequipFood(); if (p.equipFood(i, Math.min(qty(i), may(i)))) { const n = f.slots.findIndex((s) => s.item === i); if (n >= 0) p.selectFood(n) } return } if (k >= 0) return }
-    const best = (b.food && b.food.length ? b.food : G.foods()).map(G.item).filter((i) => i && Math.min(qty(i), may(i)) >= 1).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0]; if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
+    const goals = new Set(S.goals.map((g) => g.item)), first = (l) => l.map(G.item).filter((i) => i && Math.min(qty(i), may(i)) >= 1).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0], best = b.food && b.food.length ? first(b.food) || (b.skill === 'melvorD:Thieving' && !f.slots.some((s) => s.quantity > 0) ? first(G.foods().filter((i) => !goals.has(i))) : undefined) : first(G.foods()); if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
     if (other && !f.slots.some((s) => s.item === best || s.quantity === 0)) p.unequipFood()
     if (cur.quantity > 0 && cur.item !== best && !f.slots.some((s) => s.item === best || s.quantity === 0)) return; if (p.equipFood(best, Math.min(qty(best), may(best)))) { const k = f.slots.findIndex((s) => s.item === best); if (k >= 0 && (other || !(f.currentSlot.quantity > 0))) p.selectFood(k) }
   }
@@ -295,7 +297,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       case 'melvorD:Fishing': { const r = s.areas.find((x) => x.fish.includes(a)); if (!r) return false; s.onAreaFishSelection(r, a); s.onAreaStartButtonClick(r); break }
       case 'melvorD:Firemaking': s.selectLog(a); s.burnLog(); fire(b); break
       case 'melvorD:Cooking': s.onRecipeSelectionClick(a); s.onActiveCookButtonClick(a.category); beside(b); break
-      case 'melvorD:Thieving': { food(b); thief(b); const r = s.areas.find((x) => x.npcs.includes(a)); if (!r) return false; s.startThieving(r, a); break }
+      case 'melvorD:Thieving': { food(b); thief(b); if (!steady(b, a)) return null; const r = s.areas.find((x) => x.npcs.includes(a)); if (!r) return false; s.startThieving(r, a); break }
       case 'melvorD:Astrology': s.studyConstellationOnClick(a); break
       default: if (b.kind === 'altmagic') { s.selectSpellOnClick(a); const t = game.smithing.actions.find((r) => r.product.id === b.product && r.category.id === 'melvorD:Bars'), i = G.target(b); if (t) s.selectBarOnClick(t); else if (i) s.selectItemOnClick(i); s.castButtonOnClick(); break }
         if (!s.selectRecipeOnClick) return false; s.selectRecipeOnClick(a)
@@ -392,6 +394,11 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const h = hits.get(b.mon); if (!b.dungeon && !b.tasks && !fled && (h ? p.hitpoints > h * 2.5 : !(b.food || []).length && p.hitpoints > p.stats.maxHitpoints * 0.2)) return true      // a weak foe, or one that the plan fights without food: hitpoints come back during the fight as well, and it is left before a hit that could kill
     if (cook(b) || aside(b)) return false; wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return false
   }
+  /* a thief without food starts only with hitpoints for several hits: it is stopped before one that could kill, and to start at once again would be the death of it (kko 29.12.) */
+  function steady(b, npc) {
+    const p = pl(), full = p.stats.maxHitpoints, m = blow(npc); if (p.food.currentSlot.quantity > 0 && m < full || p.hitpoints > Math.min(Math.max(m * 2.5, full * 0.5), full - 1) && p.hitpoints > m) return true
+    if (cook(b) || aside(b, Math.min(1, m * 3 / full))) return false; wait = Date.now() + 5000; S.note = 'a_heal'; if (Date.now() - dry > 60000) { dry = Date.now(); recalc() } return false
+  }
   /* too few hitpoints and no food: what there is of raw food is cooked, until it heals all hitpoints twice */
   const hits = new Map(); let brew = null
   function cook(b) {
@@ -403,9 +410,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     S.note = 'a_cook'; const full = qty(brew.product) * p.getFoodHealing(brew.product) >= p.stats.maxHitpoints * 2; if (full || game.activeAction !== s) { brew = null; free(); return false } return true
   }
   /* or else a later step that takes no hitpoints goes ahead, for as long as they need to come back (1 % in 10 seconds) */
-  function aside(b) {
+  function aside(b, to = 0.6) {
     const p = pl(), i = around({ ...S.plan, ptr: S.plan.blocks.indexOf(b) }, true); if (i < 0) return false
-    detour(b, { why: 'y_heal' }, Math.max(60, 1000 * (0.6 - p.hitpoints / p.stats.maxHitpoints))); return true
+    detour(b, { why: 'y_heal' }, Math.max(60, 1000 * (Math.max(0.6, to) - p.hitpoints / p.stats.maxHitpoints))); return true
   }
 
   /* the charges of the gloves can be used up a little before the step ends, since the plan counts in means: one more pack then, once in a step. With another pair for the end of the step they are meant to run out */
@@ -460,12 +467,14 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
 
   /* ---- staying alive */
+  /* the hardest hit of a victim, with the resistance as in the game */
+  const blow = (n) => Math.floor(Math.floor(n.maxHit * numberMultiplier) * (1 - pl().stats.getResistance(game.normalDamage) / 100))
   function threat() {
     if (game.activeAction === game.combat) {      // the attack that comes next is known from the moment its timer starts (guard is asked again then). A tenth of the hitpoints is for damage over time
       const e = game.combat.enemy, p = pl(); if (e.hitpoints <= 0) return 0; const least = p.stats.maxHitpoints * 0.1; if (e.nextAction === 'Nothing') return least
       const plain = e.stats.maxHit * (1 - Math.min(95, p.stats.getResistance(e.damageType)) / 100); try { const m = e.getAttackMaxDamage(e.nextAttack || game.normalAttack); return Math.max(least, e.nextAttack && e.nextAttack !== game.normalAttack ? m : Math.max(m, plain)) } catch { return Math.max(least, plain) }
     }
-    const t = game.thieving; return t && game.activeAction === t && t.currentNPC ? Math.floor(t.currentNPC.maxHit * numberMultiplier) : 0
+    const t = game.thieving; return t && game.activeAction === t && t.currentNPC ? blow(t.currentNPC) : 0
   }
   /* Eating starts the own attack anew, as with the button of the game. Right after the own attack nothing is lost by it, so there it eats ahead (`snack`). In between it eats only when a hit really is deadly, right before it (`save`, as the
      auto eat mods do). Without food, or where not even all hitpoints are enough, the fight is left as soon as a hit could kill (`guard`) */
@@ -474,7 +483,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* food in the hand: another kind that is carried, else (between fights) one from the bank */
   function armed(p) {
     if (p.food.currentSlot.quantity > 0) return true; if (fixed()) return p.modifiers.autoSwapFoodUnlocked > 0 && game.settings.enableAutoSwapFood && p.food.slots.some((s) => s.quantity > 0)
-    const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan && S.plan.blocks[S.plan.ptr] || {}); return p.food.currentSlot.quantity > 0
+    const k = p.food.slots.findIndex((s) => s.quantity > 0); if (k >= 0) p.selectFood(k); else food(S.plan && S.plan.blocks[S.plan.ptr] || early || {}); return p.food.currentSlot.quantity > 0
   }
   function save(amount) {
     if (meal || !safely()) return; const p = pl(), full = p.stats.maxHitpoints, m = p.hitpoints <= amount ? threat() : 0      // what comes in is never more than the hitpoints that are left. The own attack starts anew anyway, so it eats up: else the next hit is deadly again and the own attack never comes
@@ -502,7 +511,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   ctx.patch(Character, 'queueNextAction').after(function () { if (this === game.combat.enemy) try { guard() } catch (e) { console.warn('[Goal Planner]', e) } })
   const safe = (C, who) => ctx.patch(C, 'activeTick').replace(function (o, ...a) {
     if (on()) ours = true; if (safely()) { if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && game.combat.enemy.monster !== mon) { mon = game.combat.enemy.monster; try { guard() } catch { /* no enemy yet */ } } else if (who === 'combat' && game.combat.fightInProgress && !game.combat.paused && !flee) try { wane(); if (!flee) guard() } catch { /* no enemy now */ }      // at every tick: a stun, a slow or lost hitpoints can make the hit deadly that is already on its way
-      if (flee) { flee = false; if (this.stop() !== false) { if (planned) { planned = false; most = 0 } else fled++; return } flee = true } } return o(...a)
+      else if (who === 'thieving' && !flee) guard()      // hitpoints can shrink with other gear as well
+      if (flee && !(who === 'thieving' && this.isStunned)) { flee = false; if (this.stop() !== false) { if (planned) { planned = false; most = 0 } else fled++; return } flee = true } } return o(...a)
   })
   safe(CombatManager, 'combat'); safe(Thieving, 'thieving')
 
@@ -571,6 +581,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function around(p, calm = S.skip && S.skip.why === 'y_heal') { const l = p.blocks.map((b, i) => [b, i]).slice(p.ptr + 1).filter((z) => can(z[0]) && !(calm && (z[0].kind === 'combat' || z[0].skill === 'melvorD:Thieving'))), z = l.find((z) => G.activity(z[0]).state === 'match') || l.find((z) => z[0].kind !== 'combat') || l[0]; return z ? z[1] : -1 }
   return {
     tick() { try { if (S.plan) listed(S.plan); tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
+    /* the hours offline are played before the plan is loaded: what the automatic left running is protected there as well. b: its step */
+    watch(b) { ours = true; early = b },
     set(v) { off.clear(); S.skip = null; took = ''; sure = ''; began = 0; ran = null; work = ''; okay.clear(); if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
   }
 }
