@@ -1,10 +1,10 @@
 {
- "time": "2026-12-29T18:15",
- "stage": "check",
+ "time": "2026-12-29T18:20",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.3,
- "free": 8.4,
+ "jobs": 1,
+ "load": 5.8,
+ "free": 12,
  "lp": true,
  "trade": [
   "  code: 'ENOENT',",
@@ -15,8 +15,8 @@
   "Node.js v22.24.0"
  ],
  "plans": [
-  "17:27:36 cook40     3.320 -> 3.320 h 31 blocks 2219",
-  "17:28:25 cook50     5.568 -> 5.560 h 32 blocks 3209 near 5.6",
-  "17:28:28 all90      880.590 -> 879.689 h 804 blocks 140 | tidy 0.35/75 sooner 0.17/111 stretch 0.17/75 trim 0.09/7 forgo 0.07/48 looks 0.02/76 later 0.02/100 unload 0.01/53 kitchen 0.00/5 guards 0.00/6 omit 0.00/40 inves"
+  "17:28:28 all90      880.590 -> 879.689 h 804 blocks 140 | tidy 0.35/75 sooner 0.17/111 stretch 0.17/75 trim 0.09/7 forgo 0.07/48 looks 0.02/76 later 0.02/100 unload 0.01/53 kitchen 0.00/5 guards 0.00/6 omit 0.00/40 inves",
+  "18:20:02 round 0: 594 goals, 30 s each",
+  "18:20:33 cook60     11.057 -> 11.057 h 34 blocks 298"
  ]
 }
