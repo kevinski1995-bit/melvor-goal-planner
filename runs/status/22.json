@@ -1,10 +1,10 @@
 {
- "time": "2026-12-29T16:25",
- "stage": "check",
+ "time": "2026-12-29T16:30",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.4,
- "free": 6.2,
+ "jobs": 1,
+ "load": 4.5,
+ "free": 11.6,
  "lp": true,
  "trade": [
   "  code: 'ENOENT',",
@@ -15,8 +15,8 @@
   "Node.js v22.24.0"
  ],
  "plans": [
-  "16:02:19 mine20     0.406 -> 0.406 h 6 blocks 9676  0.4",
-  "16:04:34 mast_Iridan99 73.211 -> 73.175 h 18 blocks 24833 | strive 0.02/60 sooner 0.01/40 forgo 0.00/0 hoist 0.00/0 relay 0.00/0 guards 0.00/0 invest 0.00/15 anneal 0.00/19 looks 0.00/0 omit 0.00/0 coins 0.00/0 unload 0.",
-  "16:05:05 mine30     0.912 -> 0.912 h 7 blocks 4319"
+  "16:29:51 round 0: 594 goals, 30 s each",
+  "16:30:23 mine50     3.224 -> 3.224 h 14 blocks 2371",
+  "16:30:41 mine40     1.634 -> 1.634 h 10 blocks 8317 near 1.6"
  ]
 }
