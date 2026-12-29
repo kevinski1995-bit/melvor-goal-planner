@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T17:17",
- "stage": "check",
+ "time": "2026-12-29T17:22",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.8,
- "free": 12.9,
+ "jobs": 1,
+ "load": 5.7,
+ "free": 8.6,
  "plans": [
-  "16:36:46 astro60    6.080 -> 6.080 h 6 blocks 12727",
-  "16:36:50 own_astro_Arachi_s2_2 20.901 -> 20.901 h 26 blocks 9973",
-  "16:37:21 astro70    13.374 -> 13.374 h 7 blocks 9879"
+  "17:20:40 round 0: 594 goals, 30 s each",
+  "17:21:11 own_astro_Arachi_s2_3 20.901 -> 20.901 h 28 blocks 10260",
+  "17:21:32 astro80    30.429 -> 30.429 h 8 blocks 26385 astro90 30.4"
  ]
 }
