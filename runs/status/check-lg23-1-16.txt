@@ -1,0 +1,54 @@
+0 2026-12-29T16:06:58 machine 16
+ownb s82 | STAGES 9.1 s first 480.88 | 13.3 s better 475.46 | 37.2 s better 481.13 | 45.9 s better 480.04 | 53.1 s better 478.85 | 65.8 s better 477.18 | 86.2 s better 475.89 | 107.4 s done 475.81
+ownb s82 | FIND bank over full | g1 kko | all 80 hop 0 | step 366 of 627 at 202.75 h, takes 2.035 h | 120 of 119
+ownb s82 | FIND two in one slot | g1 kko | all 80 hop 0 | step 502 of 627 at 346.29 h, takes 0.762 h | Gloves: Gloves_of_Silence and Thieving_Gloves for SQUIRE until {"t":"item","item":"Knights_Cape","qty":1}
+ownb s82 | FIND same twice | g1 kko | all 80 hop 0 | step 55 of 627 at 26.26 h, takes 5.035 h | differs in stock,gear: Raw_Blowfish until {"t":"item","item":"Message_In_A_Bottle","qty":1} (302.1 min), then Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1111452.3973333205,"level":74} (292.2 min)
+ownb s82 | FIND same twice | g1 kko | all 80 hop 0 | step 414 of 627 at 242.86 h, takes 2.091 h | differs in easy,prayers,tabs,ch,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (125.5 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (30.9 min)
+ownb s82 | FIND same twice | g1 kko | all 80 hop 0 | step 442 of 627 at 276.7 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":201} (6.2 min)
+ownb s82 | FIND same twice | g1 kko | all 80 hop 0 | step 459 of 627 at 294.67 h, takes 3.434 h | differs in inp,product,each: SuperheatIII until {"t":"item","item":"Mithril_Bar","qty":19850} (206.0 min), then SuperheatIII until {"t":"item","item":"Iron_Bar","qty":3565} (37.0 min)
+ownb s82 | FIND tiny step | g1 kko | all 80 hop 0 | step 60 of 627 at 37.92 h, takes 0.001 h | GOLBIN until {"t":"xp","skill":"Thieving","xp":5018.001,"level":21} 4.0 s, n 1.0
+ownb s82 | FIND tiny step | g1 kko | all 80 hop 0 | step 243 of 627 at 132.69 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":2232} 6.1 s, n 2.6
+ownb s82 | FIND tiny step | g1 kko | all 80 hop 0 | step 247 of 627 at 132.98 h, takes 0.001 h | Willow_Shortbow until {"t":"time"} 3.6 s, n 1.8
+ownb s82 | FIND tiny step | g1 kko | all 80 hop 0 | step 603 of 627 at 445.19 h, takes 0.001 h | combat:PurpleGooMonster:Block until {"t":"xp","skill":"Prayer","xp":2673114.001,"level":83} 4.0 s, n 0.4
+ownb s82 | FIND collects too much | g1 kko | all 80 hop 0 | step 55 of 627 at 26.26 h, takes 5.035 h | Message_In_A_Bottle 1, left over 1, 302 min
+ownb s82 | FIND collects too much | g1 kko | all 80 hop 0 | step 270 of 627 at 137.92 h, takes 0.162 h | Burnt_Cave_Fish 0, left over 1, 10 min
+ownb s82 | FIND collects too much | g1 kko | all 80 hop 0 | step 403 of 627 at 237.84 h, takes 0.698 h | cleared:Undead_Graveyard 25, left over 25, 42 min
+ownb s82 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 230 of 627 at 118.75 h, takes 0.069 h | Steel_Bar: 2 sold at step 75, 4.1 min to collect 280
+ownb s82 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 234 of 627 at 119.21 h, takes 0.04 h | Mithril_Bar: 1 sold at step 75, 2.4 min to collect 163
+ownb s82 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 260 of 627 at 136.03 h, takes 0.608 h | Maple_Logs: 368 sold at step 236, 36.5 min to collect 2017
+ownb s82 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 393 of 627 at 230.89 h, takes 0.262 h | Raw_Shark: 334 sold at step 83, 15.7 min to collect 209
+ownb s82 | FIND tool later than it could be | g1 kko | all 80 hop 0 | step 73 of 627 at 41.24 h, takes 0 h | shop:Adamant_Fishing_Rod, 614.2 min of work before it
+ownb s82 | g1 kko | all 80 | first slots 48>23>59>80>99 9.1 s 480.9 h, 8 plans, 475.8 h 627 steps (of the first 20: 7 under a minute, 0 twice) | 108 s
+ownb s82 | FOUND in 627 steps: [["bank over full",1],["two in one slot",1],["same twice",5],["tiny step",4],["collects too much",3],["sold, then collected",8],["tool later than it could be",1]]
+ownb s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 9.1 s, anew 0 s, 110 s of CPU
+ownw s81 | STAGES 14.8 s first 309.83 | 22.2 s better 301.51 | 25.7 s better 301.53 | 38.4 s better 288.52 | 49.4 s better 283.11 | 61 s better 282.22 | 72.5 s better 279.07 | 80 s done 278.50
+ownw s81 | FIND bank over full | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 231 of 246 at 211.2 h, takes 1.395 h | 80 of 79
+ownw s81 | FIND bank over full | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 235 of 246 at 213.26 h, takes 0.542 h | 80 of 79
+ownw s81 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 63 of 246 at 15.26 h, takes 0.48 h | differs in easy,prayers,food,ch: combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":52022.2107021687,"level":43} (28.8 min), then combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":52312.17051132362,"level":43} (0.8 min)
+ownw s81 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 94 of 246 at 25.11 h, takes 3.544 h | differs in stock,prayers,sets,ch,easy: tasks:Easy:Slash until {"t":"xp","skill":"Slayer","xp":101333.001,"level":50} (212.6 min), then tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":75092} (239.1 min)
+ownw s81 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 163 of 246 at 120.13 h, takes 0.006 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":21.6773921,"level":1} (0.3 min), then Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.3 min)
+ownw s81 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 164 of 246 at 120.14 h, takes 0.022 h | differs in stock: Ent until {"t":"xp","skill":"Summoning","xp":105.763828,"level":2} (1.3 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":754} (0.8 min)
+ownw s81 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 139 of 246 at 51.92 h, takes 0.001 h | dungeon:Volcanic_Cave:Slash until {"t":"time"} 2.3 s, n 0.0
+ownw s81 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 131 of 246 at 45.31 h, takes 0.734 h | cleared:Undead_Graveyard 25, left over 25, 44 min
+ownw s81 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 204 of 246 at 145.59 h, takes 0.761 h | Raw_Cave_Fish 543, left over 150, 13 min
+ownw s81 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 246 of 246 at 256.1 h, takes 22.402 h | steps for GP 1019 min bring 22311, 1367225 left at the end
+ownw s81 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 74 of 246 at 17.64 h, takes 0.282 h | Gold_Ore: 277 sold at step 72, 16.9 min to collect 341
+ownw s81 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 87 of 246 at 22.4 h, takes 0.73 h | Gold_Ore: 221 sold at step 81, 43.8 min to collect 989
+ownw s81 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 124 of 246 at 44.23 h, takes 0.302 h | Gold_Bar: 225 sold at step 121, 18.1 min to collect 994
+ownw s81 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 137 of 246 at 50.27 h, takes 1.648 h | Amulet_of_Strength: 1 sold at step 128, 98.9 min to collect 100
+ownw s81 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 209 of 246 at 158.47 h, takes 0.153 h | Astrology to 66, needed 60, 86 min in all
+ownw s81 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 69 of 246 at 17.17 h, takes 0.064 h | Mining to 58, needed 40, 16 min in all
+ownw s81 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 192 of 246 at 140.3 h, takes 0.376 h | Cooking to 59, needed 55, 24 min in all
+ownw s81 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 167 of 246 at 120.44 h, takes 0.412 h | Woodcutting to 44, needed 35, 138 min in all
+ownw s81 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>59 14.8 s 309.8 h, 8 plans, 278.5 h 246 steps (of the first 20: 4 under a minute, 2 twice) | 80 s
+ownw s81 | FOUND in 246 steps: [["bank over full",2],["same twice",7],["tiny step",1],["collects too much",2],["earns too much",1],["sold, then collected",5],["trains more than needed",5]]
+ownw s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 2, slowest first plan 14.8 s, anew 0 s, 82 s of CPU
+ownu s84 | STAGES 2 s first 48.80 | 6.8 s better 48.07 | 11.1 s better 47.72 | 15.3 s better 47.42 | 60.1 s done 47.41
+ownu s84 | FIND trains more than needed | g2 st29 | 1 Ancient_Ring_Of_Skills hop 0 | step 5 of 11 at 1.52 h, takes 0.132 h | Astrology to 44, needed 40, 32 min in all
+ownu s84 | g2 st29 | 1 Ancient_Ring_Of_Skills | first 2 s 48.8 h, 5 plans, 47.4 h 11 steps | 60 s
+ownu s84 | FOUND in 11 steps: [["trains more than needed",1]]
+ownu s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 62 s of CPU
+owng s82 | STAGES 2 s first 7.32 | 6.7 s better 7.32 | 15 s better 7.28 | 23.4 s better 7.27 | 40.7 s done 7.27
+owng s82 | g10 m_early-gp1m | 1000000 GP | first 2 s 7.3 h, 5 plans, 7.3 h 5 steps | 41 s
+owng s82 | FOUND in 5 steps: []
+owng s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 43 s of CPU
