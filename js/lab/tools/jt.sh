@@ -1,0 +1,3 @@
+#!/bin/bash
+# jt.sh <dist name> <js> <letter> <secs> <status files with DUMP..>: every DUMP case of the roam test planned anew with a build; logs ev/jt_<letter>_<part>_<n>.log, plans ev/jt_<letter>_<part>_<n>_1.json
+D=$1; J=$2; L=$3; S=$4; shift 4; cd /tmp/m17; for f in "$@"; do p=$(basename $f .txt | sed 's/.*-//'); n=$(grep -ac "^DUMP H" $f); for ((i = 0; i < n; i++)); do LOG=$f NR=$i OUT=/tmp/m17/ev/jt_${L}_${p}_${i}_ node -r /tmp/m17/cpuclock.js --max-old-space-size=2600 trace2.js /tmp/m17/$D/ /tmp/m17/$J/ 0/1 1 $S 2>&1 | grep -v "DUMP\|^FIX" > ev/jt_${L}_${p}_$i.log; done; done; echo end > ev/jt_$L.end

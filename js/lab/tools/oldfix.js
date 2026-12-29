@@ -1,0 +1,6 @@
+/* node oldfix.js <js/> <file with DUMP lines> <n> [fixes] [limit factor]: the rest of the running plan as the worker gets it, every lack and what the repair does about it */
+const [, , J, F, N, X, LF] = process.argv, L = require('/tmp/m17/gamelib.js'), D = L.dump(F, +N || 0), G = L.load(J, D), H = 3600, Q = G.Q, T = G.T, nm = w => T.items[w] || w
+const old = Q.fix.bind(Q); let n = 0; Q.fix = (pl, ...r) => { const w = (r.find(x => x && x.kind) || pl.why), b = pl.genes.slice(), B = new Set(b), t = pl.snap.length ? (pl.snap[pl.snap.length - 1][0] / H).toFixed(2) : ''; const o = old(pl, ...r); const A = new Set(pl.genes); n++
+  const add = pl.genes.map((g, k) => [g, k]).filter(([g]) => !B.has(g)).map(([g, k]) => '+' + k + G.sh(G.C.to(g).slice(0, 5)).slice(0, 90)), del = b.map((g, k) => [g, k]).filter(([g]) => !A.has(g)).map(([g, k]) => '-' + k + G.sh(G.C.to(g).slice(0, 4)).slice(0, 70))
+  console.log(n, 'at', t, 'gene', w && w.k, w && w.kind, w && (w.kind === 'item' ? nm(w.what) : w.what), w && Math.round(w.amt * 100) / 100, '|', del.slice(0, 3).join(' '), add.slice(0, 4).join(' ')); return o }
+const [ok, p] = G.plan(D.genes, +X || 60, LF ? +LF * D.was : Infinity); console.log(ok, ok ? (p.T / H).toFixed(2) : '', 'was', (D.was / H).toFixed(2), 'genes', D.genes.length, '->', p.genes.length)

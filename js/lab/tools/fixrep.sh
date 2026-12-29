@@ -1,0 +1,3 @@
+#!/bin/bash
+# fixrep.sh <js> <out> <status files with DUMP..>: oldfix.js on every DUMP case, only what the repair asks for more than twice
+J=$1; O=$2; shift 2; cd /tmp/m17; : > $O; for f in "$@"; do p=$(basename $f .txt | sed 's/.*-//'); n=$(grep -ac "^DUMP H" $f); for ((i = 0; i < n; i++)); do timeout 100 node --max-old-space-size=2000 oldfix.js /tmp/m17/$J/ $f $i 200 > /tmp/m17/fixrep_$J.tmp 2>&1; echo "== $p $i $(tail -1 /tmp/m17/fixrep_$J.tmp | cut -c1-100) fixes $(grep -c ' gene ' /tmp/m17/fixrep_$J.tmp)" >> $O; grep ' gene ' /tmp/m17/fixrep_$J.tmp | awk '{print $4, $5, $6, $7}' | sed 's/ [0-9.]* |.*//' | awk '{print $2, $3}' | sort | uniq -c | sort -rn | awk '$1 > 2' | head -5 >> $O; done; done; echo end >> $O
