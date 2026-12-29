@@ -105,7 +105,7 @@ export async function setup(ctx) {
     else if (m.type === 'work') { S.info = { ...S.info, elapsed: m.elapsed }; ui.status() }
     else if (m.type === 'on') { S.info = { ...S.info, on: m.elapsed }; ui.status() }
     else if (m.type === 'try') { S.info = { ...S.info, tries: m.n }; ui.status() }
-    else if (m.type === 'reached') { if (S.auto) { for (const g of S.goals) if (g.t === 'gp') auto.cash(g.qty); auto.set(false) } S.plan = null; S.state = 'reached'; save(); ui.all() }
+    else if (m.type === 'reached') { if (S.auto) { for (const g of S.goals) if (g.t === 'gp') auto.cash(g.qty); auto.over(); auto.set(false) } S.plan = null; S.state = 'reached'; save(); ui.all() }
     else if (m.type === 'fail') { if (m.error) console.error('[Goal Planner]', m.error); if (S.aged && S.plan) { S.aged = false; calculate(true); return } if (S.plan) S.state = 'ready'; else { S.state = 'fail'; S.info = m; auto.set(false) } ui.all() }
   }
   /* moves on while the current block is finished; returns the number of finished blocks */

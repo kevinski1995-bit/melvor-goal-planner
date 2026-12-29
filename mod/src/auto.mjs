@@ -133,7 +133,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function room() {
     const b = bank(), free = () => b.maximumSlots - b.occupiedSlots, now = S.plan && S.plan.blocks[S.plan.ptr]; if (free() >= LOW) { if (S.firm) S.wide = true; return true } for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() >= LOW) return true }
     const l = loot(); l.sort((a, b) => anew.has(b.id) - anew.has(a.id)); while (l.length && free() < (S.firm ? LOW : 2)) away(l.shift()); if (free() >= LOW) return true
-    if (urgent()) slots(0, true); else if (free() < 5 && !(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0)
+    if (urgent()) slots(0, true); else if (free() < (S.firm ? 5 : 2) && !(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0)
     if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
   }
   /* until 10 slots were free once (S.wide), they come before everything else that costs GP, except when only GP are wanted and in the last hours of a plan, which they would only make longer. Later the plan buys them: it lies below 10 at times on purpose */
@@ -226,6 +226,11 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (stay(i) && !more(i)) { if (m.autoReusePotionsForAction(i.action)) { m.toggleAutoReusePotion(i.action); reuse.delete(i.action) } return }
     if (!m.isPotionActive(i) && qty(i) > 0) m.usePotion(i); if (!m.autoReusePotionsForAction(i.action)) { m.toggleAutoReusePotion(i.action); reuse.add(i.action) }
   }
+  /* a higher tier of a potion that only a Herblore Potion can bring by chance: no luck without one. With bad luck the ones of the plan run out: then any other tier that is there, and without one a new plan makes or buys more */
+  const chance = (b) => b.kind === 'artisan' && b.skill === 'melvorD:Herblore' && !!b.pot && !!b.cond && b.cond.t === 'item' && !!b.product && b.cond.item !== b.product
+  function dose(b) {
+    if (!chance(b)) return b.pot; const m = game.potions, has = (id) => { const i = G.item(id); return i && (more(i) > 0 || m.isPotionActive(i)) }; return has(b.pot) ? b.pot : ['IV', 'III', 'II', 'I'].map((n) => b.pot.replace(/_[IV]+$/, '_' + n)).find(has) || null
+  }
   function prayers(ids) {
     const p = pl(), want = new Set((ids || []).map((i) => game.prayers.getObjectByID(i)).filter(Boolean)); for (const x of [...p.activePrayers]) if (!want.has(x)) p.togglePrayer(x)
     if (!want.size) return; if (p.prayerPoints < 200) for (const i of G.bones().map(G.item).filter((i) => i && more(i) > 0 && !bank().lockedItems.has(i)).sort((x, y) => bank().getPrayerPointsPerBone(y) - bank().getPrayerPointsPerBone(x))) { const per = bank().getPrayerPointsPerBone(i); bank().buryItemOnClick(i, Math.min(more(i), Math.ceil((1000 - p.prayerPoints) / per))); if (p.prayerPoints >= 1000) break }
@@ -282,7 +287,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (t) { if (game.activeAction !== w || !w.activeTrees.has(t)) { if (!free()) return false; for (const x of [...w.activeTrees]) w.selectTree(x); w.selectTree(t) } return true }
     if (r && m.canMineOre(r)) { if (game.activeAction !== m || m.selectedRock !== r) { if (r.isRespawning) return true; if (!free()) return false; m.onRockClick(r) } return true }
     if (q) { const x = f.areas.find((y) => y.fish.includes(q)); if (!x || x.requiredItem && !pl().equipment.checkForItem(x.requiredItem)) return false; if (game.activeAction !== f || f.activeFish !== q) { if (!free()) return false; f.onAreaFishSelection(x, q); f.onAreaStartButtonClick(x) } return true }
-    return false
+    S.note = ''; return false
   }
 
   /* GP that need no place in the bank: the victim of Thieving with the most GP that cannot kill within the next two hits, or cost the hitpoints a fight needs next. With too few hitpoints for all of them there is wood to cut meanwhile */
@@ -298,7 +303,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   const free = () => { const a = game.activeAction; return !a || !a.isActive || a.stop() !== false }
   function start(b) {
     if (b.kind === 'combat') return fight(b); const s = b.kind === 'altmagic' ? game.altMagic : G.skill(b.skill), a = b.act && G.action(b.skill, b.act, b.kind); if (!free()) return false
-    collect(); dismiss(stacks(b)); equip((b.gear || []).filter((id) => !(b.late || []).includes(id) || can1(id)).concat(piles(b)), true, b.passive); if (!stocked(b) && fails < 6) { cause = { why: 'y_gear', i: stacks(b).find((i) => !there(G.item(i))) }; return false } potion(b.pot, s); supply(b, 0)
+    collect(); dismiss(stacks(b)); equip((b.gear || []).filter((id) => !(b.late || []).includes(id) || can1(id)).concat(piles(b)), true, b.passive); if (!stocked(b) && fails < 6) { cause = { why: 'y_gear', i: stacks(b).find((i) => !there(G.item(i))) }; return false } potion(dose(b), s); supply(b, 0)
     if (b.kind === 'course') { s.startAgilityOnClick(); return true } if (!a) return false; if (a.level > s.level) return false
     switch (b.skill) {
       case 'melvorD:Woodcutting': for (const t of [...s.activeTrees]) s.selectTree(t); for (const t of G.trees(b)) s.selectTree(t); break
@@ -438,7 +443,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
       if (c.paused) { const x = b.parts && phase(b); if (!x || dress(x)) { c.resumeDungeon(); guard() } }
       else if (!b.dungeon) { dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); prayers(b.prayers) } else if (!b.parts) { outfit(b); prayers(b.prayers) } else outfit(b, phase(b)); if (!b.parts) stance(b)
       if (!fixed()) food(b); else if (b.dungeon && !b.parts && c.areaProgress === 0 && healing(p0.food.currentSlot.item, b) < perRun(b) * 0.95) c.stop()      // before the next run: another kind of food
-    } else { supply(b, part); refill(b, part); dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(b.pot, b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
+    } else { supply(b, part); refill(b, part); dismiss(stacks(b)); equip((b.gear || []).concat(piles(b)), true, b.passive); if (b.skill === 'melvorD:Thieving') { food(b); thief(b) } if (b.skill === 'melvorD:Cooking') beside(b); if (b.turns && game.mining.isActive && game.mining.selectedRock && game.mining.selectedRock.isRespawning) turn() } potion(dose(b), b.kind === 'combat' ? game.combat : k); if (b.skill === 'melvorD:Firemaking' && b.kind !== 'combat') fire(b); pool(b)
   }
   /* chests and tokens count at once in the plan. Of a chest that is a goal as many stay as the goals ask for, all others are opened */
   function open() {
@@ -569,7 +574,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (b.k === 'buy') { const z = (b.herbs || []).find(([i, q]) => G.item(i) && qty(G.item(i)) < q); if (z) return detour(b, { why: 'y_herb', i: z[0], n: Math.ceil(z[1] - qty(G.item(z[0]))) }); if (!shop(b)) { earn = short(b); return failed(b) } fails = 0; return }
     if (b.dungeon === G.EVENT) { const r = event(b); if (r === false) failed(b); else if (r) fails = 0; return } if (b.kind === 'combat' && game.combat.isEventActive) return pause('a_event')      // the game allows no other fight as long as the event is on
     const part = G.progress(b, p.base || (p.base = G.baseline(b))).part
-    if ((out(b) || part < 0.98 && dips(b)) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
+    if ((out(b) || part < 0.98 && dips(b) || chance(b) && !dose(b)) && Date.now() - dry > 60000) { dry = Date.now(); recalc(); return }
     if (G.activity(b).state === 'match') { if (ready !== b) { ready = b; keep(b, part); slow = slow || Date.now() } else if (Date.now() - (b._t || 0) > 3000 || game.combat.paused) { if (unlucky(b)) return; Object.defineProperty(b, '_t', { value: Date.now(), writable: true, configurable: true, enumerable: false }); keep(b, part) } fails = 0; return }
     const r = start(b); if (r === null) return; ready = null; if (G.activity(b).state === 'match') { fails = 0; ready = b } else { earn = short(b); want = earn ? null : lacking(b); if (want && bring()) return; failed(b) }
   }
@@ -593,6 +598,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     tick() { try { if (S.plan) listed(S.plan); tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
     /* the hours offline are played before the plan is loaded: what the automatic left running is protected there as well. b: its step */
     watch(b) { ours = true; early = b },
+    /* the goals are reached and the last action goes on: gloves with charges and, outside of fights, tablets would be used up for nothing */
+    over() { try { equip([]); if (game.activeAction !== game.combat) dismiss([]) } catch (e) { console.error('[Goal Planner] over', e) } },
     set(v) { off.clear(); S.skip = null; took = ''; sure = ''; began = 0; ran = null; work = ''; okay.clear(); if (!v) settings(null); S.auto = v; S.why = null; fails = 0; fled = 0; wait = 0; key = ''; changed() }, cash,
   }
 }
