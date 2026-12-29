@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T11:40",
- "stage": "check",
+ "time": "2026-12-29T11:45",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.2,
- "free": 13.6,
+ "jobs": 1,
+ "load": 6.8,
+ "free": 9.4,
  "plans": [
-  "11:34:28 str50      7.214 -> 7.070 h 41 blocks 1605 near 9.0",
-  "11:34:34 str60      14.437 -> 14.356 h 60 blocks 220",
-  "11:35:20 mast_MARAUDER50 4.941 -> 4.917 h 27 blocks 2316  4.9"
+  "11:44:41 def10      0.288 -> 0.288 h 9 blocks 2800",
+  "11:45:04 mast_MINER50 31.167 -> 31.136 h 88 blocks 259",
+  "11:45:13 def20      0.979 -> 0.979 h 12 blocks 1506"
  ]
 }
