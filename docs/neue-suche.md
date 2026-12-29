@@ -1052,3 +1052,47 @@ Anlass: kko 27.12. 12:52/12:53 CET: Fehler sind bei langen Plänen offensichtlic
 - EIGENER BESTAND UND THIEVING GLOVES (p59m, `counted`): Im Kurztest zeigte All Skills 80 ab kkos nachgebautem Spielstand den ersten Plan erst nach 39 s. Alle zwölf Versuche von `refit` scheiterten: Ein Step sollte 971 Maple Logs vom Lumberjack holen, kko besitzt 1'044, die der Plan nicht anrühren darf (h, held). `rounds` zählte sie mit, hielt den Step für erledigt und strich die Packs als "für spätere Steps", der Step verlangte sie wieder, 300-mal. Jetzt zählt nur, was der Step selber gebracht hat (auch in `parcel`), und dieselbe Reihe wird höchstens dreimal gekürzt. Der Fehler ist alt, er trifft nur laufende Spielstände.
 - KURZTEST DES BAUS (dist_163/dist_164, t163.sh, 35 bis 62 s Suche): erster Plan nach 21.5 s bei All Skills 99 ab einem neuen Spiel (mit den alten Plänen und der neuen Regel 32 bis 40 s), 14 bis 21 s ab kkos Stand, 9.5 s bei 90, 7.6 s bei 80 (vorher 16 bis 25 s), 4 bis 7 s bei 60 und 70. Länge am Ende: 99 1'483 h neu und 1'478 bis 1'481 h ab kkos Stand, 90 863 h, 80 468 bis 476 h, 70 244 h, 60 130 bis 136 h, Attack/Strength/Defence 90 + Slayer 80 + Summoning 80 274 h ab kkos Stand und 278 h neu, 24 Seed-Sorten 107 h.
 - OFFEN: Ausserhalb des Workers passt `refit` den Plan für All Skills 80 in 1.3 s auf 467 h an kkos Stand an (x_refit.js), im Worker sind es nach 7.6 s 481 h. Der Unterschied ist nicht geklärt und wäre für laufende Spielstände rund 3 % wert.
+
+## 0.5.27: Die Bank des laufenden Spiels ist voll (29.12.)
+
+Anlass: kko, 29.12. 11:55 CET, "mein inventar ist voll" (87 von 87 Plätzen, Step 23 von 183, 67 gekaufte Plätze). Der nächste Platz kostet dort 329'811 GP, zehn kosten 4.5 Mio. GP, bei rund 320'000 GP/h. Die Grenze von `roomy` (5 min je Platz, 2.5 % des Plans) liess darum keinen einzigen frühen Kauf zu, der Plan kaufte erst nach 176 h.
+
+- `roomy` (p60a): Sind im Spiel jetzt weniger als LOW = 5 Plätze frei (`occ` gegen `slots`), kommen Plätze zuerst, in Teilen, die bald bezahlt sind: was rund 45 min bringen (mindestens einer), dann bis 5 frei sind, dann bis zum Polster von 10. Jeder Platz darf 1 h des Plans kosten (hinter dem fünften freien noch 30 min), alle zusammen höchstens 3 % des Plans. Ist ein Teil zu teuer, wird die Hälfte davon probiert (p60f). Eine Stunde Warten zählt dabei wie eine halbe Stunde Plan. Danach geht es mit den alten Grenzen weiter.
+- Spätere Käufe wachsen dadurch nicht mehr (p60b): Was der Plan später ohnehin kauft, gilt als sicher (`sure`), solange jeder Block Platz hat. Vorher fragte nach zehn frühen Plätzen ein anderer Block zuerst, und der spätere Kauf wuchs von 88 auf 92 Plätze zu je 1.2 Mio. GP. Fehlt einer, wird es einer mehr, nicht vier.
+- `relieve` (p60b): Der GP-Block vor dem nächsten späteren Kauf verdient um das weniger, was die frühen Plätze gekostet haben. Vorher lag dieses Geld bis zum Schluss ungenutzt da.
+- Plätze, die der Plan nicht ohnehin kauft und die auch das am Schluss übrige Geld nicht bezahlt, werden gar nicht erst probiert, wenn schon ihr Preis mit der schnellsten Geldmethode des Plans über der Grenze liegt.
+
+Messung am nachgebauten Spielstand mit kkos 28 Zielen (580 h): 1 Platz nach 41 min, 5 frei nach 6.4 h, 10 frei nach 14.5 h, Plan zuerst 1.4 % länger. Nach 60 s Suche mit drei Startzahlen im Mittel gleich lang wie vorher (598 h gegen 593 h bei zwei Startzahlen, Streuung ±4 %).
+Wirkt nur in laufenden Spielen mit `occ` und voller Bank; gespeicherte Pläne und firsts.json bleiben gleich.
+
+### Viele Ziele auf einmal: ein Ziel für sich allein planen (`chapter`, p60c, Vorlage pmc127)
+
+- FUND (kkos 28 Ziele, 10 min Suche, 524 h): 177 h davon nur für den Mastery-Pool Firemaking 95 %, und zwar 260'000 Normal Logs schlagen und verbrennen. Der erste Plan für mehr als acht Ziele kommt aus `bases` (ein gespeicherter Plan für eines der Items) und der Reparatur, und diese nimmt für den Pool das, was ihn im Augenblick am schnellsten füllt. Der gespeicherte Plan `pool_Firemaking_95` weiss es besser: zuerst mit Yew Logs auf Firemaking 99, danach gibt jede Aktion doppelt so viel in den Pool. Kein einzelner Suchzug findet das.
+- `chapter(p, secs, seeds, kinds)`: Nimmt die Blöcke heraus, die nur für ein Ziel da sind (Pool, Mastery, Level), macht den Rest schlank (`excess`, `forgo`), plant das Ziel vom Ende dieses Rests an wie in einem laufenden Spiel (`launch` mit dem gespeicherten Plan, dann `strive`) und hängt es hinten an. Der Teilplan hat 30 statt 230 Blöcke, die Suche darin ist viel schneller: 173 h -> 154 h in 25 s.
+- IM WORKER: bei mehr als acht Zielen gleich nach dem ersten Plan für Pool- und Mastery-Ziele (höchstens 20 s oder ein Viertel der Suchzeit, höchstens zwei), danach in der Dauersuche alle 20 Stücke, auch für Level. Übernommen wird nur, was kürzer ist.
+- Für Level-Ziele, die im Plan nebenbei erreicht werden (Summoning 99 durch Tablets beim Fischen), bringt es nichts: allein 218 h, im Plan 175 h. Darum am Anfang nur für Pools und Masteries.
+- GEMESSEN: kkos 28 Ziele, 60 s, drei Startzahlen: 598 h -> 579 h.
+
+### Dazu in 0.5.27
+
+- `simulate` begann nach einer Kürzung des Plans hinter dessen Ende und stürzte ab ("reading 'k'", selten, bei mehreren Zielen auf einmal). Der Anfang ist jetzt höchstens das Ende des Plans (p60e).
+- Vorlage pmc128: Pläne bis 450 Blöcke (vorher 300) bekommen die bessere Suche `strive` statt `grind` (Umgebungsvariable MANY beim Bauen). Gemessen vom gleichen Plan aus in 50 s: "all 60" ab kkos Stand (332 Blöcke, 142.0 h) 121.5 h gegen 130.8 h; "all 70" (436 und 507 Blöcke) gleich gut (±0.4 %). Aufgefallen, weil die frühen Bankplätze den Plan über 300 Blöcke schoben und er danach stehen blieb.
+- Was frühe Plätze in einem fertigen Plan wirklich kosten (x_room3.js, acht Pläne): 0.0 bis 2.7 %, im Mittel 1.4 %.
+- `chapter` und früh gekaufte Plätze (p60i): Bekam der Rest des Plans die Plätze ein wenig später als festgelegt (`slotsBy`), galt er als zu spät und das Ziel wurde gar nicht allein geplant (zwei von acht Proben, 658 h statt 555 h). Jetzt wird es ohne diese Regel nochmals versucht, `roomy` legt die Plätze danach neu fest.
+- Werkzeug `lint.sh <js>` (eslint, no-undef): findet Namen, die nirgends deklariert sind. `node --check` sieht sie nicht, und im Worker fängt der Suchzug den Fehler still ab. Nach jedem Patch laufen lassen.
+- VERGLEICH lg20 (57 Fälle, je 2 bis 8 Startzahlen, 40 bis 100 s, gegen 0.5.25): im Mittel +0.5 %, darin sind die früheren Bankplätze enthalten (sie allein: +1.4 %). kkos 28 Ziele 5.3 % kürzer (8 Startzahlen, 100 s), Teile davon (Pool mit Seeds usw.) 3.0 % kürzer, Kampfziele 1.4 % länger, 19 Zielgruppen ab kkos Stand 1.4 % länger.
+- 600 s Suche an kkos 28 Zielen, vier Startzahlen: 482 h. Ohne `sole`, p60i und die neuen Pool-Vorlagen 469 h, mit p60d 482 h: gleich im Rahmen der Streuung (rund 12 h je Lauf). Nach 60 s sind es 566 h, nach 120 s 530 h, nach 240 s 510 h, nach 360 s 492 h: bei solchen Zielen lohnt sich langes Suchen.
+- 336 Zufallsspiele: kein Spiel ohne Plan, kein Absturz, der erste Plan nach höchstens 36 s; 9 von rund 670 Umplanungen 1 bis 2 h länger.
+- BEKANNT, harmlos: `betimes` wirft bei Plänen mit einem einzigen Block "reading 'k'" (abgefangen in `groom`).
+- NÄCHSTES: mehrere Vorlagen auf einmal ins Rennen schicken (`bases`, pmc129): kkos 28 Ziele nach 60 s 516 und 545 h statt 568 und 578 h, noch nicht breit geprüft.
+
+### Eine Aktion für alle Steps eines Skills (`sole`, p60h)
+
+- FUND (Thieving 99 ab kkos Stand, Level 62): Je nach Startzahl endete die Suche bei 139 oder bei 148 bis 152 h. Der lange Plan stiehlt bis Level 92 beim Fisherman und danach beim Lumberjack, der kurze ab Level 65 beim Lumberjack. Jeder einzelne Step, der im langen Plan auf Lumberjack umgestellt wird, macht ihn 0.6 bis 3 h LÄNGER, alle zusammen 7.4 h KÜRZER: Jede Aktion hat ihre eigene Mastery, und die fängt bei 1 an.
+- `sole(p, secs, vain)`: nimmt je Skill alle Steps, die ihn trainieren, seinen Pool füllen oder mit ihm Geld verdienen, und gibt allen ab einer Stelle dieselbe Aktion (eine aus dem Plan oder eine der zwei schnellsten anderen; dreimal probiert: alle, die spätere Hälfte, das letzte Viertel). In `strive` nach jedem neuen besten Plan (höchstens 3 % der Zeit, solange es nichts bringt), in `grind` als eigene Arbeit.
+- `mainly` (für `branch`/`graft`: anderer Weg für das, womit der Plan die meiste Zeit verbringt) nahm immer nur den längsten Block. Jetzt eine der Aktionen, nach ihrer Zeit gewichtet; `graft` stellt dann alle Blöcke mit ihr um.
+- Gemessen, 60 s: Thieving 99 ab kkos Stand 140.9 / 141.2 / 142.9 / 142.3 h (vorher 138.7 bis 156.6 h).
+
+### Pläne für die Mastery-Pools neu gesucht
+
+Von den 66 gespeicherten Plänen für Mastery-Pools und Hitpoints 99 sind 64 kürzer (im Mittel 4.7 %, Smithing 95 % 100.8 -> 75.2 h, Firemaking 95 % 204.6 -> 188.9 h). Neu daran (renew3.js, mkrn5.js): als Anfang auch die Pläne für Level desselben Skills, und `strive` bis 500 Blöcke. firsts.json passt dazu (firsts64p).

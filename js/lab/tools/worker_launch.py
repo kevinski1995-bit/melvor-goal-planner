@@ -435,4 +435,18 @@ r("  let brisk = false, long = false, aired = 0; const post = (stage) => {",""" 
 r("best = P.groom(best, stage === 'first' ? 0.6 :","best = P.groom(best, stage === 'first' || long && rough ? 0.6 :")
 # the running plan lives on money that the rules no longer give (seeds are never sold): all its money steps get the way that earns fastest now, before it is judged whether it has fallen apart (Monkey 50: 75 h, repaired 284, so 153 after 1.4 s)
 r("if (P.jilt && p.T > 1.002 * m.was) p = P.jilt(p, w); if (P.score(p) < P.score(best)) best = p","if (P.jilt && p.T > 1.002 * m.was) p = P.jilt(p, w); if (P.score(p) < P.score(best)) best = p; if (P.regild && best.T > 1.05 * m.was) { p = P.regild(best, w); if (P.score(p) < P.score(best)) best = p }")
+# many goals: a mastery pool, a level or a mastery that is planned on its own from the end of the plan for the others, once at the start for each of the two that take longest, then now and then (chapter)
+r(" let alone_ = !!lonely"," const chapter = m.goals.length > 1 && P.chapter ? (secs, kinds) => { if (best.genes.length > 300) return false; try { const q = P.chapter(best, secs, (k, w, n) => { const g = k === 'fill' ? { t: 'pool', skill: T.skills[w], xp: n } : k === 'xp' ? { t: 'level', skill: T.skills[w], level: P.level(n + 1) } : k === 'mxp' ? { t: 'mastery', action: T.mids[w], level: P.level(n + 1) } : null; return g ? [...seedGenes([g]), ...firsts(g)].filter(l => l.length && l.length <= 300).slice(0, 2).map(from) : [] }, kinds); if (self.CHAP) self.CHAP(P.chapter_ && P.chapter_.log.at(-1)); if (q !== best) { best = q; return true } } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] chapter', e && e.stack || e) } return false } : null; let alone_ = !!lonely, begins = chapter && m.goals.length > 8 && m.budget > 20 ? Math.min(2, m.goals.filter(g => g.t === 'pool' || g.t === 'mastery').length) : 0")
+r("await pause(); if (me !== run) return; if (alone_ && el() > 0.33 * m.budget) {","await pause(); if (me !== run) return; if (begins > 0) { begins--; if (chapter(Math.min(20, 0.25 * m.budget), ['fill', 'mxp'])) { post('better'); continue } } if (alone_ && el() > 0.33 * m.budget) {")
+r("      if (lonely && n % 40 === 20) lonely(4); else if (brisk)","      if (lonely && n % 40 === 20) lonely(4); else if (chapter && n % 20 === 10) chapter(8); else if (brisk)")
+# strive instead of grind up to MANY steps (it was 300): "all 60" in the middle of a game has 290 to 330 of them, and after a minute it was 121 h with strive, 131 h with grind
+import re
+MANY=int(__import__('os').environ.get('MANY','450'))
+r("if (best.T <= 1.3 * m.was + 60) { long = best.genes.length > 300;","if (best.T <= 1.3 * m.was + 60) { long = best.genes.length > %d;"%MANY)
+r("if (old && !torn) { long = best.genes.length > 300;","if (old && !torn) { long = best.genes.length > %d;"%MANY)
+r("(every.length < 2 || best.genes.length <= 300)","(every.length < 2 || best.genes.length <= %d)"%MANY)
+r("if (!brisk && best && (best.genes.length > 300 || best.T >= 1.5e6) && !torn) long = true","if (!brisk && best && (best.genes.length > %d || best.T >= 1.5e6) && !torn) long = true"%MANY)
+r("if (!brisk && best && !torn && best.genes.length <= 300 && best.T < 1.5e6)","if (!brisk && best && !torn && best.genes.length <= %d && best.T < 1.5e6)"%MANY)
+r("if (best.genes.length > 300 || best.T >= 1.5e6) { long = true; limit = P.loot } }","if (best.genes.length > %d || best.T >= 1.5e6) { long = true; limit = P.loot } }"%MANY)
+r("(secs, kinds) => { if (best.genes.length > 300) return false;","(secs, kinds) => { if (best.genes.length > %d) return false;"%MANY)
 open(p,'w').write(s); print('ok')
