@@ -1,0 +1,54 @@
+0 2026-12-29T11:40:25 machine 5
+bankb s83 | STAGES 16.1 s first 869.24 | 27.6 s better 867.58 | 37.6 s better 869.36 | 83.6 s better 862.47 | 114.9 s better 862.67 | 129.5 s done 861.69
+bankb s83 | FIND bank over full | g4 kko | all 90 hop 0 | step 532 of 797 at 495.19 h, takes 1.718 h | 143 of 142
+bankb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 68 of 797 at 39.05 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+bankb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 215 of 797 at 107.89 h, takes 1.646 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (98.7 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+bankb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 279 of 797 at 176.25 h, takes 0.496 h | differs in stock: Normal until {"t":"item","item":"Normal_Logs","qty":1974} (29.8 min), then Normal until {"t":"item","item":"Normal_Logs","qty":4402} (69.9 min)
+bankb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 281 of 797 at 177.91 h, takes 0.026 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":732} (1.6 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":2467} (5.8 min)
+bankb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 133 of 797 at 61.05 h, takes 0.003 h | Iron_Helmet until {"t":"xp","skill":"Smithing","xp":9730,"level":27} 10.6 s, n 5.3
+bankb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 219 of 797 at 112.16 h, takes 0.003 h | Herblore_Potion until {"t":"gp","qty":30002} 10.7 s, n 5.4
+bankb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 246 of 797 at 154.38 h, takes 0.002 h | Herblore_Potion until {"t":"gp","qty":1948} 7.7 s, n 3.9
+bankb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 254 of 797 at 154.72 h, takes 0 h | MERCHANT until {"t":"gp","qty":501} 1.1 s, n 1.0
+bankb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 231 of 797 at 136.95 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+bankb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 313 of 797 at 273.85 h, takes 0.025 h | Chaos_Rune 2172, left over 3475, 17 min
+bankb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 374 of 797 at 323.95 h, takes 0.002 h | Adamantite_Bar 61218, left over 23422, 245 min
+bankb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 669 of 797 at 649.02 h, takes 0.687 h | Yew_Longbow_U 1632, left over 559, 14 min
+bankb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 301 of 797 at 272.26 h, takes 0.044 h | Herblore_Potion_IV: 6353 sold at step 285, 2.6 min to collect 80
+bankb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 493 of 797 at 449.08 h, takes 0.236 h | Adamantite_Bar: 1 sold at step 464, 14.2 min to collect 921
+bankb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 524 of 797 at 484.35 h, takes 0.393 h | Mithril_Bar: 1 sold at step 464, 23.6 min to collect 2478
+bankb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 558 of 797 at 509.69 h, takes 0.133 h | Runite_Bar: 2 sold at step 462, 8.0 min to collect 770
+bankb s83 | g4 kko | all 90 | first slots 48>51>11>47>62>75>92>122 16.1 s 869.2 h, 6 plans, 861.7 h 797 steps (of the first 20: 0 under a minute, 2 twice) | 130 s
+bankb s83 | FOUND in 797 steps: [["bank over full",1],["same twice",19],["tiny step",6],["collects too much",4],["sold, then collected",10]]
+bankb s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 16.1 s, anew 0 s, 132 s of CPU
+bankn s83 | STAGES 11.3 s first 157.46 | 13.5 s better 150.98 | 30.7 s better 143.89 | 53.7 s better 131.00 | 63.8 s better 130.30 | 68.9 s done 130.24
+bankn s83 | FIND same twice | g0 st29 | all 60 hop 0 | step 137 of 317 at 51.84 h, takes 0.337 h | differs in stock,gear: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":244} (20.2 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1586} (99.2 min)
+bankn s83 | FIND same twice | g0 st29 | all 60 hop 0 | step 195 of 317 at 70.59 h, takes 0.279 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Silver_Bar","qty":1004} (16.7 min), then SuperheatII until {"t":"item","item":"Mithril_Bar","qty":7} (0.1 min)
+bankn s83 | FIND same twice | g0 st29 | all 60 hop 0 | step 270 of 317 at 99.39 h, takes 0.779 h | differs in gear,pot,tabs,leave: combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":263939.21,"level":59} (46.7 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":273742,"level":60} (11.7 min)
+bankn s83 | FIND to and fro | g0 st29 | all 60 hop 0 | step 244 of 317 at 94.06 h, takes 0.094 h | Earth_Rune / Nature_Rune 5.6 0.6 0.0 0.1 min
+bankn s83 | FIND to and fro | g0 st29 | all 60 hop 0 | step 297 of 317 at 116.51 h, takes 0.05 h | Fire_Rune / Air_Rune 3.0 0.1 0.1 0.1 min
+bankn s83 | FIND tiny step | g0 st29 | all 60 hop 0 | step 94 of 317 at 39.88 h, takes 0.001 h | Raw_Magic_Fish until {"t":"gp","qty":6580} 2.5 s, n 1.0
+bankn s83 | FIND tiny step | g0 st29 | all 60 hop 0 | step 123 of 317 at 51.44 h, takes 0.001 h | Raw_Magic_Fish until {"t":"gp","qty":3273} 3.4 s, n 1.0
+bankn s83 | FIND tiny step | g0 st29 | all 60 hop 0 | step 165 of 317 at 61.36 h, takes 0.001 h | Raw_Magic_Fish until {"t":"gp","qty":285} 2.0 s, n 1.0
+bankn s83 | FIND tiny step | g0 st29 | all 60 hop 0 | step 187 of 317 at 69.02 h, takes 0 h | SuperheatII until {"t":"item","item":"Steel_Bar","qty":1} 0.8 s, n 1.0
+bankn s83 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 160 of 317 at 60.88 h, takes 0.145 h | Steel_Bar: 1 sold at step 149, 8.7 min to collect 534
+bankn s83 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 194 of 317 at 70.31 h, takes 0.281 h | Silver_Ore: 2 sold at step 181, 16.9 min to collect 503
+bankn s83 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 195 of 317 at 70.59 h, takes 0.279 h | Silver_Bar: 1 sold at step 181, 16.7 min to collect 1004
+bankn s83 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 263 of 317 at 97.77 h, takes 0.698 h | Raw_Anglerfish: 56 sold at step 261, 41.9 min to collect 454
+bankn s83 | FIND gloves in stock | g0 st29 | all 60 hop 0 | step 172 of 317 at 67.09 h, takes 0 h | 1500 charges of Smithing_Gloves after 24 min of MARAUDER for money, the next step uses 1256
+bankn s83 | FIND made for nobody | g0 st29 | all 60 hop 0 | step 188 of 317 at 69.02 h, takes 0.003 h | Headless_Bolts 320.00, 0.2 min
+bankn s83 | g0 st29 | all 60 | first slots 67>68>79 11.3 s 157.5 h, 6 plans, 130.2 h 317 steps (of the first 20: 4 under a minute, 2 twice) | 69 s
+bankn s83 | FOUND in 317 steps: [["same twice",3],["to and fro",2],["tiny step",6],["sold, then collected",4],["gloves in stock",1],["made for nobody",1]]
+bankn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 2, slowest first plan 11.3 s, anew 0 s, 71 s of CPU
+banku s82 | STAGES 6.5 s first 405.82 | 43.4 s better 407.65 | 49.7 s better 406.81 | 59.3 s better 401.46 | 63.4 s done 401.41
+banku s82 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 62 of 135 at 40.74 h, takes 3.738 h | differs in easy: Raw_Manta_Ray until {"t":"gp","qty":2923848} (224.3 min), then Raw_Manta_Ray until {"t":"gp","qty":4537648} (124.6 min)
+banku s82 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 86 of 135 at 65.31 h, takes 5.895 h | differs in easy: Raw_Manta_Ray until {"t":"time"} (353.7 min), then Raw_Manta_Ray until {"t":"time"} (191.5 min)
+banku s82 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 90 of 135 at 74.55 h, takes 0.914 h | differs in stock sells Manta_Ray 2299: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":26699} (54.9 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":42886} (54.0 min)
+banku s82 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 93 of 135 at 76.7 h, takes 1.936 h | differs in stock: Raw_Manta_Ray until {"t":"time"} (116.1 min), then Raw_Manta_Ray until {"t":"time"} (148.3 min)
+banku s82 | FIND bought for nobody | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 58 of 135 at 37.13 h, takes 0 h | Cooking_Gloves
+banku s82 | FIND bought for nobody | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 58 of 135 at 37.13 h, takes 0 h | Cooking_Gloves
+banku s82 | FIND bought for nobody | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 42 of 135 at 24.88 h, takes 0 h | Mining_Gloves
+banku s82 | FIND bought for nobody | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 42 of 135 at 24.88 h, takes 0 h | Mining_Gloves
+banku s82 | g4 st29 | pool Firemaking 4275000 + Summoning 99 | first slots 67>68>72>77 6.5 s 405.8 h, 5 plans, 401.4 h 135 steps (of the first 20: 1 under a minute, 1 twice) | 64 s
+banku s82 | FOUND in 135 steps: [["same twice",5],["bought for nobody",4]]
+banku s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 6.5 s, anew 0 s, 66 s of CPU
+

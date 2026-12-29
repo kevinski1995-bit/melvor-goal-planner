@@ -1,0 +1,58 @@
+0 2026-12-29T11:40:53 machine 5
+bankb s81 | STAGES 13.4 s first 866.40 | 54.7 s better 868.85 | 105.7 s better 876.70 | 114.4 s done 874.46
+bankb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 71 of 806 at 40.67 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+bankb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 220 of 806 at 119.13 h, takes 0.506 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (30.4 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+bankb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 253 of 806 at 164.95 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+bankb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 284 of 806 at 186.77 h, takes 0.496 h | differs in stock: Normal until {"t":"item","item":"Normal_Logs","qty":1474} (29.8 min), then Normal until {"t":"item","item":"Normal_Logs","qty":4486} (86.2 min)
+bankb s81 | FIND tiny step | g4 kko | all 90 hop 0 | step 644 of 806 at 600.22 h, takes 0.003 h | Rune_Arrowtips until {"t":"xp","skill":"Smithing","xp":5006149.367800104,"level":89} 11.9 s, n 5.9
+bankb s81 | FIND tiny step | g4 kko | all 90 hop 0 | step 800 of 806 at 867.43 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+bankb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 239 of 806 at 147.99 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+bankb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 320 of 806 at 279.77 h, takes 0.025 h | Chaos_Rune 2166, left over 3476, 17 min
+bankb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 382 of 806 at 328.58 h, takes 0.002 h | Adamantite_Bar 61218, left over 23549, 246 min
+bankb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 680 of 806 at 658.05 h, takes 0.687 h | Yew_Longbow_U 1632, left over 556, 14 min
+bankb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 170 of 806 at 93.36 h, takes 5.16 h | Stardust: 99 sold at step 21, 309.6 min to collect 310
+bankb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 229 of 806 at 122.37 h, takes 6.088 h | Golden_Stardust: 34 sold at step 21, 365.3 min to collect 300
+bankb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 308 of 806 at 278.19 h, takes 0.044 h | Herblore_Potion_IV: 705 sold at step 268, 2.6 min to collect 80
+bankb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 475 of 806 at 434.21 h, takes 0.208 h | Raw_Fanfish: 34 sold at step 473, 12.5 min to collect 1800
+bankb s81 | FIND gloves in stock | g4 kko | all 90 hop 0 | step 269 of 806 at 181.93 h, takes 0 h | 1000 charges of Thieving_Gloves after 161 min of MERCHANT for money, the next step uses 703
+bankb s81 | g4 kko | all 90 | first slots 48>49>51>71>82>93>125 13.4 s 866.4 h, 4 plans, 874.5 h 806 steps (of the first 20: 0 under a minute, 2 twice) | 116 s
+bankb s81 | FOUND in 806 steps: [["same twice",21],["tiny step",2],["collects too much",4],["sold, then collected",13],["gloves in stock",1]]
+bankb s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 13.4 s, anew 0 s, 118 s of CPU
+bankn s82 | [Goal Planner] search ended early TypeError: Cannot read properties of undefined (reading 'k')
+bankn s82 |     at GoalSearch.drawn (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:1734:204)
+bankn s82 |     at GoalSearch.room (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:1647:34)
+bankn s82 |     at GoalSearch.fits (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:1781:20)
+bankn s82 |     at GoalSearch.simulate (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:2102:149)
+bankn s82 |     at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:2562:18)
+bankn s82 |     at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:5827:68)
+bankn s82 |     at GoalSearch.ahead (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:3978:23)
+bankn s82 |     at go (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:4264:75)
+bankn s82 |     at GoalSearch.hoist (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:4274:71)
+bankn s82 |     at GoalSearch.race (eval at <anonymous> (/tmp/m17/logic.js:72:1), <anonymous>:5713:195)
+bankn s82 | STAGES 3.3 s first 155.83 | 11.1 s better 156.55 | 14.2 s better 156.61
+bankn s82 | FIND same twice | g5 st29 | Thieving 99 hop 0 | step 58 of 61 at 47.19 h, takes 37.934 h | differs in gear: FISHERMAN until {"t":"xp","skill":"Thieving","xp":5630614.58,"level":90} (2276.1 min), then FISHERMAN until {"t":"xp","skill":"Thieving","xp":6517253,"level":92} (664.6 min)
+bankn s82 | FIND earns too much | g5 st29 | Thieving 99 hop 0 | step 61 of 61 at 96.2 h, takes 60.411 h | steps for GP 841 min bring 4788215, 135324029 left at the end
+bankn s82 | FIND trains more than needed | g5 st29 | Thieving 99 hop 0 | step 30 of 61 at 13.5 h, takes 1.064 h | Astrology to 50, needed 40, 75 min in all
+bankn s82 | FIND gloves in stock | g5 st29 | Thieving 99 hop 0 | step 51 of 61 at 25.23 h, takes 0 h | 10500 charges of Thieving_Gloves after 154 min of FISHERMAN for money, the next step uses 5655
+bankn s82 | FIND made for nobody | g5 st29 | Thieving 99 hop 0 | step 24 of 61 at 6.42 h, takes 0.141 h | Stardust 10.00, 8.5 min
+bankn s82 | FIND tool later than it could be | g5 st29 | Thieving 99 hop 0 | step 1 of 61 at 0 h, takes 0 h | shop:Black_Fishing_Rod, 8.4 min of work before it
+bankn s82 | g5 st29 | Thieving 99 | first slots 67>68>27 3.3 s 155.8 h, 3 plans, 156.6 h 61 steps (of the first 20: 0 under a minute, 6 twice) | 32 s
+bankn s82 | FOUND in 61 steps: [["same twice",1],["earns too much",1],["trains more than needed",1],["gloves in stock",1],["made for nobody",1],["tool later than it could be",1]]
+bankn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3.3 s, anew 0 s, 35 s of CPU
+chapn s83 | STAGES 24.9 s first 291.13 | 27.6 s better 282.26 | 32 s better 277.47 | 43.3 s better 272.69 | 54.2 s better 270.42 | 63.5 s better 257.60 | 67.7 s done 254.59
+chapn s83 | FIND same twice | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 hop 0 | step 111 of 112 at 245.48 h, takes 6.084 h | differs in food,meal,easy: combat:EyeOfFear:Slash until {"t":"item","item":"Barrentoe_Seed","qty":87} (365.0 min), then combat:EyeOfFear:Slash until {"t":"item","item":"Barrentoe_Seed","qty":100} (181.8 min)
+chapn s83 | FIND collects too much | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 hop 0 | step 50 of 112 at 8.14 h, takes 0.845 h | cleared:Undead_Graveyard 25, left over 25, 51 min
+chapn s83 | FIND earns too much | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 hop 0 | step 112 of 112 at 251.56 h, takes 3.03 h | steps for GP 1300 min bring 4719345, 4689385 left at the end
+chapn s83 | FIND sold, then collected | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 hop 0 | step 52 of 112 at 10.34 h, takes 3.973 h | Amulet_of_Strength: 16 sold at step 47, 238.4 min to collect 100
+chapn s83 | FIND gloves in stock | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 hop 0 | step 76 of 112 at 52.68 h, takes 0 h | 7500 charges of Thieving_Gloves after 355 min of MAN for money, the next step uses 3662
+chapn s83 | FIND gloves in stock | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 hop 0 | step 80 of 112 at 55.39 h, takes 0 h | 4500 charges of Thieving_Gloves after 162 min of ASSISTANT_COOK for money, the next step uses 5065
+chapn s83 | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 | first slots 67>79 24.9 s 291.1 h, 7 plans, 254.6 h 112 steps (of the first 20: 2 under a minute, 0 twice) | 68 s
+chapn s83 | FOUND in 112 steps: [["same twice",1],["collects too much",1],["earns too much",1],["sold, then collected",1],["gloves in stock",2]]
+chapn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 24.9 s, anew 0 s, 71 s of CPU
+bankx s81 | STAGES 9.6 s first 30.45 | 26.8 s better 29.47 | 33.1 s better 29.09 | 38.1 s better 28.62 | 40.7 s better 28.52 | 42.4 s done 29.37
+bankx s81 | FIND same twice | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 37 of 90 at 5.19 h, takes 0.113 h | differs in stock: Beef_Pie until {"t":"item","item":"Beef_Pie","qty":45} (6.8 min), then Beef_Pie until {"t":"item","item":"Beef_Pie","qty":575} (71.6 min)
+bankx s81 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 90 of 90 at 28.2 h, takes 1.173 h | steps for GP 371 min bring 880076, 563673 left at the end
+bankx s81 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 82 of 90 at 20.02 h, takes 1.311 h | Thieving to 67, needed 61, 430 min in all
+bankx s81 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first slots 48>51 9.6 s 30.5 h, 6 plans, 29.4 h 90 steps (of the first 20: 2 under a minute, 0 twice) | 43 s
+bankx s81 | FOUND in 90 steps: [["same twice",1],["earns too much",1],["trains more than needed",1]]
+bankx s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 9.6 s, anew 0 s, 45 s of CPU
