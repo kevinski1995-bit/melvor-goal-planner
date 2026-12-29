@@ -1,0 +1,51 @@
+0 2026-12-29T12:52:09 machine 23
+newb s81 | STAGES 7.8 s first 244.68 | 19.6 s better 242.95 | 44 s better 246.62 | 57.1 s better 245.28 | 104.4 s done 245.23
+newb s81 | FIND bank over full | g3 kko | all 70 hop 0 | step 149 of 412 at 54.26 h, takes 0.001 h | 72 of 71
+newb s81 | FIND bank over full | g3 kko | all 70 hop 0 | step 154 of 412 at 54.9 h, takes 0.017 h | 72 of 71
+newb s81 | FIND bank over full | g3 kko | all 70 hop 0 | step 155 of 412 at 54.92 h, takes 0.015 h | 72 of 71
+newb s81 | FIND bank over full | g3 kko | all 70 hop 0 | step 156 of 412 at 54.93 h, takes 0.009 h | 72 of 71
+newb s81 | FIND same twice | g3 kko | all 70 hop 0 | step 214 of 412 at 91.13 h, takes 0.05 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.0 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (328.3 min)
+newb s81 | FIND same twice | g3 kko | all 70 hop 0 | step 272 of 412 at 135.11 h, takes 0.429 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1581} (25.7 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":708} (11.4 min)
+newb s81 | FIND same twice | g3 kko | all 70 hop 0 | step 282 of 412 at 136.23 h, takes 0.485 h | differs in food,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+newb s81 | FIND same twice | g3 kko | all 70 hop 0 | step 292 of 412 at 140.33 h, takes 0.531 h | differs in gear,plain,side: Fanfish until {"t":"xp","skill":"Cooking","xp":234338.087,"level":58} (31.9 min), then Fanfish until {"t":"item","item":"Fanfish","qty":602} (32.4 min)
+newb s81 | FIND collects too much | g3 kko | all 70 hop 0 | step 282 of 412 at 136.23 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+newb s81 | FIND earns too much | g3 kko | all 70 hop 0 | step 412 of 412 at 244.9 h, takes 0.329 h | steps for GP 2422 min bring 8913155, 2341037 left at the end
+newb s81 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 234 of 412 at 112.6 h, takes 0.262 h | Ruby: 2 sold at step 171, 15.7 min to collect 71
+newb s81 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 329 of 412 at 171.98 h, takes 0.372 h | Coal_Ore: 1 sold at step 171, 22.3 min to collect 12856
+newb s81 | g3 kko | all 70 | first slots 48>51>62>74 7.8 s 244.7 h, 5 plans, 245.2 h 412 steps (of the first 20: 0 under a minute, 1 twice) | 105 s
+newb s81 | FOUND in 412 steps: [["bank over full",7],["same twice",5],["collects too much",1],["earns too much",1],["sold, then collected",2]]
+newb s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 7.8 s, anew 0 s, 107 s of CPU
+roam62 | g62 own_astro_Qimican_u2_5 step 14 of 44 pools | Fishing 40 | first slots 0>9 1.7 s 3.3 h, 3 plans, 3.2 h 19 steps (of the first 20: 2 under a minute, 4 twice) | in 4: 3.2 -> 3.2 (0.6 s) | in 0!: 3.1 -> 3.1 (0.4 s) | 17 s
+roam62 | g174 mast_Air_Acolyte_Wizard_Boots99 step 4 of 12 | 1 Ranged_Assistance_Potion_I | first slots 0>9 1.7 s 2.1 h, 4 plans, 1.9 h 20 steps (of the first 20: 7 under a minute, 0 twice) | 7 slots 9>10: 1.8 -> 1.7 (0.6 s) | 2! slots 10>15: 1.7 -> 1.3 (2.7 s) | 18 s
+roam62 | FIND tiny step | g286 new pools | 1 Steel_Helmet_T_S + 1 Mithril_Shield_T_G hop 1 | step 9 of 40 at 0.44 h, takes 0.001 h | MAN until {"t":"gp","qty":2001} 4.9 s, n 1.1
+roam62 | FIND sold, then collected | g286 new pools | 1 Steel_Helmet_T_S + 1 Mithril_Shield_T_G hop 1 | step 14 of 40 at 1.03 h, takes 0.171 h | Silver_Ore: 277 sold at step 13, 10.3 min to collect 216
+roam62 | FIND sold, then collected | g286 new pools | 1 Steel_Helmet_T_S + 1 Mithril_Shield_T_G hop 1 | step 26 of 40 at 2 h, takes 0.767 h | Iron_Ore: 7 sold at step 13, 46.0 min to collect 1375
+roam62 | LONE {"from":19833.726067077,"why":"own","at":5486.049631526858,"left":14347.676435550144,"what":"melvorD:Mithril_Shield_T_G"}
+roam62 | FIND same twice | g286 new pools | 1 Steel_Helmet_T_S + 1 Mithril_Shield_T_G hop 2 | step 31 of 39 at 4.58 h, takes 0.142 h | differs in stock: Gold_Ore&Silver_Ore until {"t":"xp","skill":"Mining","xp":84596.83006368966,"level":48} (8.5 min), then Gold_Ore&Silver_Ore until {"t":"xp","skill":"Mining","xp":101333,"level":50} (25.6 min)
+roam62 | FIND sold, then collected | g286 new pools | 1 Steel_Helmet_T_S + 1 Mithril_Shield_T_G hop 2 | step 6 of 39 at 0.62 h, takes 0.171 h | Silver_Ore: 276 sold at step 5, 10.3 min to collect 216
+roam62 | FIND sold, then collected | g286 new pools | 1 Steel_Helmet_T_S + 1 Mithril_Shield_T_G hop 2 | step 16 of 39 at 1.28 h, takes 0.128 h | Silver_Ore: 22 sold at step 12, 7.7 min to collect 188
+roam62 | g286 new pools | 1 Steel_Helmet_T_S + 1 Mithril_Shield_T_G | first slots 0>10 6.9 s 22.5 h, 5 plans, 6.6 h 39 steps (of the first 20: 6 under a minute, 1 twice) | 5: 6.3 -> 6.0 (0.3 s) | 2*!: 5.6 -> 5.5 (1.1 s) | 28 s
+roam62 | FOUND in 209 steps: [["tiny step",1],["sold, then collected",6],["same twice",1]]
+roam62 | games 3 plans anew 6 bad 0 longer 0 mean change -1.44 %, small steps 15, played after a repair 0, twice 5, slowest first plan 6.9 s, anew 2.7 s, 66 s of CPU
+newn s81 | STAGES 2.7 s first 155.80 | 9.8 s better 154.78 | 11 s better 154.39 | 17 s better 154.82 | 22 s better 148.30 | 27.7 s better 146.23 | 38.3 s better 144.60 | 43.2 s better 144.29 | 56.4 s better 144.06 | 60.9 s better 143.81 | 61.6 s done 143.79
+newn s81 | FIND earns too much | g5 st29 | Thieving 99 hop 0 | step 64 of 64 at 99.11 h, takes 44.677 h | steps for GP 2603 min bring 48968864, 80375174 left at the end
+newn s81 | FIND sold, then collected | g5 st29 | Thieving 99 hop 0 | step 51 of 64 at 33.93 h, takes 0.279 h | Raw_Herring: 65 sold at step 38, 16.7 min to collect 300
+newn s81 | g5 st29 | Thieving 99 | first slots 67>69>71>79>107 2.7 s 155.8 h, 11 plans, 143.8 h 64 steps (of the first 20: 1 under a minute, 6 twice) | 62 s
+newn s81 | FOUND in 64 steps: [["earns too much",1],["sold, then collected",1]]
+newn s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 2.7 s, anew 0 s, 64 s of CPU
+newn s83 | STAGES 8.1 s first 216.21 | 12 s better 204.13 | 62.4 s better 203.96 | 62.9 s done 203.93
+newn s83 | FIND tool without use | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 14 of 113 at 1.78 h, takes 0 h | shop:Basic_Furnace
+newn s83 | FIND collects too much | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 41 of 113 at 17.02 h, takes 1.138 h | cleared:Undead_Graveyard 25, left over 25, 68 min
+newn s83 | FIND earns too much | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 113 of 113 at 158.68 h, takes 45.254 h | steps for GP 861 min bring 8651, 1852158 left at the end
+newn s83 | FIND sold, then collected | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 46 of 113 at 21.82 h, takes 3.898 h | Amulet_of_Strength: 35 sold at step 39, 233.9 min to collect 98
+newn s83 | g7 st29 | Attack 90 + Strength 90 + Defence 90 | first slots 67>68>72>77>78 8.1 s 216.2 h, 4 plans, 203.9 h 113 steps (of the first 20: 1 under a minute, 0 twice) | 63 s
+newn s83 | FOUND in 113 steps: [["tool without use",1],["collects too much",1],["earns too much",1],["sold, then collected",1]]
+newn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.1 s, anew 0 s, 66 s of CPU
+newu s83 | CHAP ["fill4",350.28,120.9,"rest",114.18,"alone",180.58,175.45,"together",287.32]
+newu s83 | STAGES 7.6 s first 379.75 | 13.1 s better 350.45 | 38.7 s better 286.69 | 49.8 s better 280.54 | 54.6 s better 275.67 | 59.1 s better 274.20 | 70.4 s done 270.83
+newu s83 | FIND collects too much | g5 st29 | pool Firemaking 4275000 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed hop 0 | step 24 of 115 at 3.35 h, takes 0.9 h | cleared:Undead_Graveyard 25, left over 25, 54 min
+newu s83 | FIND gloves in stock | g5 st29 | pool Firemaking 4275000 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed hop 0 | step 58 of 115 at 61.37 h, takes 0 h | 1000 charges of Thieving_Gloves after 16 min of MERCHANT for money, the next step uses 7731
+newu s83 | g5 st29 | pool Firemaking 4275000 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed | first slots 67>78 7.6 s 379.7 h, 7 plans, 270.8 h 115 steps (of the first 20: 1 under a minute, 0 twice) | 71 s
+newu s83 | FOUND in 115 steps: [["collects too much",1],["gloves in stock",1]]
+newu s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.6 s, anew 0 s, 73 s of CPU
+
