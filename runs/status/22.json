@@ -1,10 +1,10 @@
 {
- "time": "2026-12-29T16:55",
- "stage": "check",
+ "time": "2026-12-29T17:00",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.5,
- "free": 6.5,
+ "jobs": 1,
+ "load": 5.5,
+ "free": 14.8,
  "lp": true,
  "trade": [
   "  code: 'ENOENT',",
@@ -15,8 +15,8 @@
   "Node.js v22.24.0"
  ],
  "plans": [
-  "16:33:01 mine80     18.774 -> 18.763 h 26 blocks 1628",
   "16:33:50 mine90     36.809 -> 36.796 h 42 blocks 2326 near 39.4",
-  "16:34:00 mast_Iron_Crossbow99 131.336 -> 131.233 h 80 blocks 2968  131.3 | later 0.03/2 relay 0.00/1 anneal 0.00/45 guards 0.00/0 tidy 0.00/2 kitchen 0.00/0 unload 0.00/0 strive 0.00/15 forgo 0.00/2 invest 0.00/15 looks "
+  "16:34:00 mast_Iron_Crossbow99 131.336 -> 131.233 h 80 blocks 2968  131.3 | later 0.03/2 relay 0.00/1 anneal 0.00/45 guards 0.00/0 tidy 0.00/2 kitchen 0.00/0 unload 0.00/0 strive 0.00/15 forgo 0.00/2 invest 0.00/15 looks ",
+  "17:00:42 round 0: 594 goals, 30 s each"
  ]
 }
