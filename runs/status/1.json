@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T16:03",
- "stage": "check",
+ "time": "2026-12-29T16:08",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.3,
- "free": 9.3,
+ "jobs": 1,
+ "load": 5.8,
+ "free": 10.3,
  "plans": [
-  "15:57:19 def60      17.810 -> 17.808 h 59 blocks 873 near 18.7",
-  "15:57:21 def70      32.944 -> 32.808 h 105 blocks 165  32.9",
-  "15:58:10 hp20       1.362 -> 1.360 h 16 blocks 3146 near 1.6"
+  "15:58:10 hp20       1.362 -> 1.360 h 16 blocks 3146 near 1.6",
+  "16:07:02 round 0: 594 goals, 30 s each",
+  "16:07:53 hp30       3.473 -> 3.473 h 43 blocks 1728 near 3.6"
  ]
 }
