@@ -1,0 +1,42 @@
+0 2026-12-29T14:23:12 machine 9
+upsy s83 | STAGES 5.3 s first 375.28 | 20.7 s better 358.20 | 38.5 s better 343.82 | 43.6 s better 343.19 | 48.9 s better 340.83 | 54 s better 336.49 | 62.9 s better 335.04 | 67.7 s better 334.38 | 82.2 s better 333.00 | 87.2 s better 331.09 | 91.8 s better 330.78 | 97.8 s better 329.87 | 101.4 s done 329.72
+upsy s83 | FIND names what is not there | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 107 of 133 at 228.13 h, takes 0.272 h | gear Pirates_Lost_Ring (0.99, later 1.00) for Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":3866590.990186185,"level":86}
+upsy s83 | FIND same twice | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 107 of 133 at 228.13 h, takes 0.272 h | differs in stock: Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":3866590.990186185,"level":86} (16.3 min), then Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":8771558.001,"level":95} (1020.4 min)
+upsy s83 | FIND same twice | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 131 of 133 at 312.55 h, takes 0.431 h | differs in gear: Whale until {"t":"time"} (25.9 min), then Whale until {"t":"time"} (1004.1 min)
+upsy s83 | FIND collects too much | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 82 of 133 at 142.77 h, takes 0.402 h | Burnt_Cave_Fish 1, left over 1, 24 min
+upsy s83 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 122 of 133 at 266.27 h, takes 0.908 h | Raw_Shark: 3176 sold at step 18, 54.5 min to collect 1674
+upsy s83 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 125 of 133 at 270.74 h, takes 0.237 h | Raw_Cave_Fish: 800 sold at step 38, 14.2 min to collect 5783
+upsy s83 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 10 of 133 at 1.65 h, takes 1.282 h | Astrology to 55, needed 50, 122 min in all
+upsy s83 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 87 of 133 at 143.47 h, takes 0.114 h | Herblore to 27, needed 20, 18 min in all
+upsy s83 | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first 5.3 s 375.3 h, 13 plans, 329.7 h 133 steps (of the first 20: 0 under a minute, 1 twice) | 102 s
+upsy s83 | FOUND in 133 steps: [["names what is not there",1],["same twice",2],["collects too much",1],["sold, then collected",2],["trains more than needed",2]]
+upsy s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.3 s, anew 0 s, 103 s of CPU
+roam96 | LONE {"from":37124.091961550956,"why":""}
+roam96 | FIND trains more than needed | g96 mast_HeatTrap50 step 24 of 43 | 180 Bird_Nest + 1000000 GP hop 0 | step 4 of 16 at 0.95 h, takes 0.686 h | Astrology to 44, needed 40, 68 min in all
+roam96 | FIND trains more than needed | g96 mast_HeatTrap50 step 24 of 43 | 180 Bird_Nest + 1000000 GP hop 0 | step 14 of 16 at 3.01 h, takes 5.261 h | Woodcutting to 52, needed 50, 371 min in all
+roam96 | g96 mast_HeatTrap50 step 24 of 43 | 180 Bird_Nest + 1000000 GP | first 2.7 s 10.4 h, 4 plans, 10.2 h 16 steps (of the first 20: 0 under a minute, 1 twice) | in 8: 7.8 -> 3.5 (0.2 s) | 2*: 3.5 -> 3.3 (0.1 s) | 17 s
+roam96 | FIND sold, then collected | g208 new | Cooking 80 hop 0 | step 34 of 43 at 12.05 h, takes 0.203 h | Raw_Lobster: 827 sold at step 26, 12.2 min to collect 935
+roam96 | FIND sold, then collected | g208 new | Cooking 80 hop 0 | step 39 of 43 at 14.6 h, takes 14.934 h | Raw_Fanfish: 565 sold at step 38, 896.0 min to collect 13548
+roam96 | FIND trains more than needed | g208 new | Cooking 80 hop 0 | step 18 of 43 at 6.21 h, takes 1.532 h | Fishing to 77, needed 55, 240 min in all
+roam96 | FIND tiny step | g208 new | Cooking 80 hop 1 | step 40 of 43 at 29.13 h, takes 0.003 h | Raw_Fanfish until {"t":"gp","qty":70001} 11.6 s, n 2.2
+roam96 | FIND sold, then collected | g208 new | Cooking 80 hop 1 | step 33 of 43 at 11.05 h, takes 0.258 h | Raw_Lobster: 868 sold at step 24, 15.5 min to collect 935
+roam96 | FIND sold, then collected | g208 new | Cooking 80 hop 1 | step 38 of 43 at 13.66 h, takes 15.371 h | Raw_Fanfish: 577 sold at step 37, 922.3 min to collect 13236
+roam96 | FIND trains more than needed | g208 new | Cooking 80 hop 1 | step 16 of 43 at 6.06 h, takes 1.532 h | Fishing to 77, needed 55, 242 min in all
+roam96 | FIND tiny step | g208 new | Cooking 80 hop 2 | step 41 of 42 at 29.88 h, takes 0.003 h | Lobster until {"t":"xp","skill":"Cooking","xp":166636.001,"level":55} 10.5 s, n 2.1
+roam96 | g208 new | Cooking 80 | first 3 s 52.6 h, 3 plans, 52.7 h 43 steps (of the first 20: 0 under a minute, 1 twice) | 1: 52.5 -> 52.2 (0.8 s) | 4! slots 0>11: 52.0 -> 51.9 (0.9 s) | 18 s
+roam96 | g320 new | 1000000 GP | first 1.1 s 7.7 h, 3 plans, 7.7 h 13 steps (of the first 20: 1 under a minute, 1 twice) | 1: 7.7 -> 7.7 (0.3 s) | 3: 7.6 -> 7.7 (0.3 s) | 17 s
+roam96 | FOUND in 204 steps: [["trains more than needed",5],["sold, then collected",6],["tiny step",2]]
+roam96 | games 3 plans anew 6 bad 0 longer 0 mean change -9.90 %, small steps 1, played after a repair 0, twice 3, slowest first plan 3 s, anew 0.9 s, 54 s of CPU
+upsn s84 | STAGES 3 s first 125.67 | 4.6 s better 118.48 | 26.2 s better 117.68 | 60.7 s done 117.65
+upsn s84 | g17 st29 | mastery Raw_Shark 99 + mastery Yew 90 + pool Fishing 5750000 + Woodcutting 90 | first 3 s 125.7 h, 4 plans, 117.7 h 23 steps (of the first 20: 0 under a minute, 3 twice) | 61 s
+upsn s84 | FOUND in 23 steps: []
+upsn s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 3 s, anew 0 s, 63 s of CPU
+upsx s81 | STAGES 7.5 s first 71.93 | 9.4 s better 53.37 | 22.2 s better 52.84 | 26.7 s better 52.78 | 40.2 s done 52.78
+upsx s81 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 13 of 31 at 12.22 h, takes 0.174 h | differs in stock: Fire_Rune until {"t":"item","item":"Fire_Rune","qty":3682} (10.4 min), then Fire_Rune until {"t":"item","item":"Fire_Rune","qty":45164} (240.6 min)
+upsx s81 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 15 of 31 at 16.41 h, takes 0.26 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":1911} (15.6 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":2551} (6.6 min)
+upsx s81 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 16 of 31 at 16.67 h, takes 0.11 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":2551} (6.6 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":4664} (15.0 min)
+upsx s81 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 17 of 31 at 16.78 h, takes 0.25 h | differs in stock: Earth_Rune until {"t":"item","item":"Earth_Rune","qty":4664} (15.0 min), then Earth_Rune until {"t":"item","item":"Earth_Rune","qty":69678} (358.3 min)
+upsx s81 | FIND trains more than needed | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 23 of 31 at 31.91 h, takes 0.032 h | Mining to 54, needed 50, 18 min in all
+upsx s81 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 7.5 s 71.9 h, 5 plans, 52.8 h 31 steps (of the first 20: 0 under a minute, 4 twice) | 40 s
+upsx s81 | FOUND in 31 steps: [["same twice",4],["trains more than needed",1]]
+upsx s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 7.5 s, anew 0 s, 42 s of CPU
