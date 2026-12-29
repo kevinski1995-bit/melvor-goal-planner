@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T11:37",
- "stage": "check",
+ "time": "2026-12-29T11:42",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.8,
- "free": 12.4,
+ "jobs": 1,
+ "load": 6.7,
+ "free": 10.3,
  "plans": [
-  "11:31:11 item_Controlled_Heat_Potion_III 16.492 -> 16.436 h 44 blocks 1262 smith50@0.5 16.5",
   "11:31:32 wc99m      281.077 -> 281.027 h 86 blocks 1737 | invest 0.03/15 shift 0.02/15 hoist 0.00/4 rungs 0.00/16 relay 0.00/1 guards 0.00/0 kitchen 0.00/0 coins 0.00/0 later 0.00/1 unload 0.00/0 sooner 0.00/15 looks 0.0",
-  "11:32:25 mine99m_over 455.644 -> 455.488 h 123 blocks 564 | stretch 0.13/19 sooner 0.01/15 ladder 0.01/15 later 0.00/0 tidy 0.00/4 strive 0.00/15 hoist 0.00/10 relay 0.00/0 forgo 0.00/0 spread 0.00/15 looks 0.00/0 omit 0"
+  "11:32:25 mine99m_over 455.644 -> 455.488 h 123 blocks 564 | stretch 0.13/19 sooner 0.01/15 ladder 0.01/15 later 0.00/0 tidy 0.00/4 strive 0.00/15 hoist 0.00/10 relay 0.00/0 forgo 0.00/0 spread 0.00/15 looks 0.00/0 omit 0",
+  "11:41:17 round 0: 594 goals, 30 s each"
  ]
 }
