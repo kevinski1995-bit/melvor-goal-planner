@@ -1,0 +1,28 @@
+0 2026-12-29T16:05:27 machine 10
+roam34 | FIND trains more than needed | g34 mast_Redwood_Longbow99 step 69 of 77 | 100 Golden_Stardust + 1000000 GP hop 0 | step 2 of 3 at 3.47 h, takes 1.478 h | Astrology to 64, needed 60, 89 min in all
+roam34 | LONE {"from":14850.000000001002,"why":""}
+roam34 | FIND trains more than needed | g34 mast_Redwood_Longbow99 step 69 of 77 | 100 Golden_Stardust + 1000000 GP hop 1 | step 1 of 2 at 0 h, takes 1.478 h | Astrology to 64, needed 60, 89 min in all
+roam34 | g34 mast_Redwood_Longbow99 step 69 of 77 | 100 Golden_Stardust + 1000000 GP | first 4 s 7.6 h, 3 plans, 7.6 h 3 steps | 1: 4.1 -> 4.1 (0.2 s) | 21 s
+roam34 | FIND trains more than needed | g146 item_Shield_Of_Magic_Power step 500 of 618 pools | own astro:Vale:s0:8 + Firemaking 80 hop 0 | step 11 of 29 at 3.19 h, takes 0.133 h | Woodcutting to 68, needed 60, 185 min in all
+roam34 | FIND trains more than needed | g146 item_Shield_Of_Magic_Power step 500 of 618 pools | own astro:Vale:s0:8 + Firemaking 80 hop 0 | step 20 of 29 at 10.76 h, takes 0.396 h | Astrology to 85, needed 80, 77 min in all
+roam34 | g146 item_Shield_Of_Magic_Power step 500 of 618 pools | own astro:Vale:s0:8 + Firemaking 80 | first 1.8 s 48.1 h, 4 plans, 38.5 h 29 steps (of the first 20: 0 under a minute, 2 twice) | 7*: 36.8 -> 36.8 (1 s) | 5*: 35.1 -> 35.1 (0.3 s) | 27 s
+roam34 | g258 kko pools | Attack 20 + own astro:Deedree:u2:5 + own astro:Ameria:s1:3 + Runecrafting 60 + Attack 20 | first 2 s 84.2 h, 3 plans, 84.1 h 14 steps | 1!: 84.0 -> 84.0 (0.3 s) | 9*: 82.9 -> 82.9 (0.2 s) | 38 s
+roam34 | FOUND in 110 steps: [["trains more than needed",5]]
+roam34 | games 3 plans anew 5 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4 s, anew 1 s, 98 s of CPU
+roam82 | g82 kko | Agility 20 + Firemaking 40 | first 0.7 s 1.9 h, 4 plans, 1.8 h 12 steps (of the first 20: 0 under a minute, 1 twice) | 3!: 1.7 -> 1.8 (0.7 s) | 3: 1.8 -> 1.8 (0.2 s) | 35 s
+roam82 | g194 new | Astrology 80 | first 1.2 s 30.4 h, 3 plans, 30.4 h 8 steps | in 0: 30.4 -> 30.4 (0.1 s) | in 0*!: 30.3 -> 30.3 (0.1 s) | 16 s
+roam82 | FIND already reached | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 0 | step 175 of 175 at 38.98 h, takes 3.851 h | Willow until {"t":"xp","skill":"Woodcutting","xp":37224,"level":40} has 
+roam82 | FIND sold, then collected | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 0 | step 79 of 175 at 19.93 h, takes 0.16 h | Silver_Ore: 4 sold at step 31, 9.6 min to collect 868
+roam82 | FIND same twice | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 2 | step 17 of 109 at 1.78 h, takes 0.002 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":42} (0.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":77} (0.1 min)
+roam82 | FIND same twice | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 2 | step 18 of 109 at 1.78 h, takes 0.002 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":77} (0.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":731} (2.2 min)
+roam82 | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 | first slots 0>26>33 5.9 s 43.2 h, 3 plans, 42.8 h 175 steps (of the first 20: 0 under a minute, 3 twice) | in 64: 24.0 -> 23.8 (1.1 s) | 1: 23.8 -> 23.8 (1 s) | 33 s
+roam82 | FOUND in 455 steps: [["already reached",1],["sold, then collected",1],["same twice",2]]
+roam82 | games 3 plans anew 6 bad 0 longer 0 mean change -0.15 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.9 s, anew 1.1 s, 86 s of CPU
+ownu s82 | STAGES 3.9 s first 182.07 | 8.1 s better 181.30 | 12.8 s better 173.78 | 17.1 s better 173.27 | 21.2 s better 172.96 | 25.4 s better 172.77 | 30 s better 170.31 | 34.3 s better 170.00 | 38.5 s better 169.34 | 46.8 s better 168.91 | 60.5 s done 168.91
+ownu s82 | g0 st29 | pool Firemaking 4275000 | first 3.9 s 182.1 h, 11 plans, 168.9 h 49 steps (of the first 20: 3 under a minute, 0 twice) | 61 s
+ownu s82 | FOUND in 49 steps: []
+ownu s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 3.9 s, anew 0 s, 63 s of CPU
+owng s81 | STAGES 2.1 s first 7.32 | 6.5 s better 7.32 | 10.5 s better 7.28 | 26.8 s better 7.27 | 40.9 s done 7.28
+owng s81 | g10 m_early-gp1m | 1000000 GP | first 2.1 s 7.3 h, 5 plans, 7.3 h 4 steps | 41 s
+owng s81 | FOUND in 4 steps: []
+owng s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.1 s, anew 0 s, 43 s of CPU
