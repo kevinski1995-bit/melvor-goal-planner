@@ -1,0 +1,6 @@
+#!/bin/bash
+# relcommit.sh <folder with secured plans> <branch> <message>: release commit on a branch of its own (cloud-runs as it stands + all plans of the folder + the js files of gpd that differ + docs). The working tree and the index of gpn stay as they are, the machines do not restart
+P=$1; B=$2; M=$3; W=/tmp/m17/relw; rm -rf $W; mkdir -p $W/runs/plans $W/docs; cp $P/*.json $W/runs/plans/; cp /home/user/gpd/docs/neue-suche.md $W/docs/
+bash /tmp/shiplist.sh > /dev/null; for f in $(grep -v finale /tmp/shiplist); do mkdir -p $W/$(dirname $f); cp /home/user/gpd/$f $W/$f; done
+cd /home/user/gpn; export GIT_INDEX_FILE=/tmp/m17/rel.idx; rm -f $GIT_INDEX_FILE; H=$(git rev-parse HEAD); git read-tree $H; git --work-tree=$W add -f --ignore-removal -- $W 2>&1 | tail -2; T=$(git write-tree); C=$(printf '%s\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VAEDqkXBhEKicKKkTxtDhG\n' "$M" | git commit-tree $T -p $H)
+echo "base $H commit $C"; git diff --stat $H $C | tail -1; git diff --name-only $H $C | grep -v "^runs/plans" | tr '\n' ' '; echo; git push -q origin $C:refs/heads/$B 2>&1 | tail -2; git ls-remote origin refs/heads/$B; date -u

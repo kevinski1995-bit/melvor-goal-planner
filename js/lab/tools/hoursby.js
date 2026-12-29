@@ -1,0 +1,4 @@
+/* node hoursby.js <worker plan a .json> <worker plan b .json> [lines]: hours per action of two results of one3.sh */
+const fs = require('fs'), [, , A, B, N] = process.argv, rd = f => { const d = JSON.parse(fs.readFileSync(f)); return d.plan || d }, by = p => { const m = new Map(); for (const b of p.blocks) { if (!(b.dt > 0)) continue; const k = (b.act || b.k || '?').replace(/melvor[A-Z]\w*:/g, '') + (b.gp ? '' : ''); m.set(k, (m.get(k) || 0) + b.dt) } return m }
+const a = rd(A), b = rd(B), x = by(a), y = by(b), l = [...new Set([...x.keys(), ...y.keys()])].map(k => [k, x.get(k) || 0, y.get(k) || 0]).sort((p, q) => Math.abs(q[2] - q[1]) - Math.abs(p[2] - p[1])); console.log('hours', (a.seconds / 3600).toFixed(1), (b.seconds / 3600).toFixed(1), 'blocks', a.blocks.length, b.blocks.length)
+for (const [k, p, q] of l.slice(0, +N || 20)) console.log(((q - p) / 3600 > 0 ? '+' : '') + ((q - p) / 3600).toFixed(2), k, (p / 3600).toFixed(2), '->', (q / 3600).toFixed(2))

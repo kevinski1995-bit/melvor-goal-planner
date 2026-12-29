@@ -1,0 +1,3 @@
+// node bcost.js <js/> <boost key part>..: what a boost (shop upgrade, agility obstacle ..) costs and asks for
+const J = process.argv[2], fs = require('fs'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), n = i => (T.items[i] || i).replace(/^melvor\w:/, '')
+for (const w of process.argv.slice(3)) for (let g = 0; g < T.boosts.length; g++) { const b = T.boosts[g]; if (!String(b.key || b.id || b.name).includes(w)) continue; const { cost, reqs, gp, items, ...r } = b; console.log(g, b.key || b.id || b.name, 'gp', gp, 'cost', JSON.stringify(cost || items || r.cons || null).slice(0, 300).replace(/\[(\d+),/g, (m, i) => `[${n(+i)},`), 'reqs', JSON.stringify(reqs).slice(0, 300), 'keys', Object.keys(b).join(',')) }

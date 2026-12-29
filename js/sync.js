@@ -13,9 +13,10 @@ const sync = (other, code, fetched) => {
   unlock()
   if (!fetched) git('fetch', '-q', 'origin', other); const ref = 'origin/' + other, out = { plans: 0, code: false }; fs.mkdirSync(D, { recursive: true })
   if (code) { const t = git('rev-parse', ref + ':js').trim(), m = path.join(R, '.git', 'js_tree'), old = fs.existsSync(m) ? fs.readFileSync(m, 'utf8') : ''; if (t !== old) { git('checkout', ref, '--', 'js'); unpack(); fs.writeFileSync(m, t); out.code = true } }
-  const same = new Map(files('HEAD', 'runs/plans')), l = files(ref, 'runs/plans').filter(([f, sha]) => same.get(f) !== sha), B = blobs(l.map(z => z[1]))
+  let least = {}; try { least = JSON.parse(fs.readFileSync(path.join(__dirname, 'flags.json'))).least || {} } catch { }      // { goal: seconds }: a shorter plan is known not to play (made with an error that is mended now)
+  const wrong = d => d.seconds < (least[d.goal] || 0), same = new Map(files('HEAD', 'runs/plans')), l = files(ref, 'runs/plans').filter(([f, sha]) => same.get(f) !== sha), B = blobs(l.map(z => z[1]))
   for (const [f, sha] of l) {
-    const mine = path.join(R, f), d = B.get(sha); if (!d) continue; let o = null; try { o = JSON.parse(fs.readFileSync(mine)) } catch { }
+    const mine = path.join(R, f), d = B.get(sha); if (!d || wrong(d)) continue; let o = null; try { o = JSON.parse(fs.readFileSync(mine)) } catch { } if (o && wrong(o)) o = null
     if (!o || (d.model || 1) > (o.model || 1) || (d.model || 1) === (o.model || 1) && (d.seconds < o.seconds - 1e-6 || d.way?.at && !o.way?.at && d.seconds < o.seconds + 1e-6)) { fs.writeFileSync(mine + '.tmps', JSON.stringify(d)); fs.renameSync(mine + '.tmps', mine); out.plans++ }
   } return out
 }
@@ -32,5 +33,9 @@ const push = (branch, text) => { unlock(); const dirs = ['runs/plans', ...['runs
 module.exports = { sync, push, unpack, bounds, git }
 if (require.main === module) {
   const many = process.argv[2] === 'workers'; if (many) { unlock(); git('fetch', '-q', '--prune', 'origin') }      // all branches at once: one by one took a minute
-  for (const b of many ? git('for-each-ref', '--format=%(refname:lstrip=3)', 'refs/remotes/origin').split('\n').filter(b => /^(cloud-w|claude\/project-thread-|pc-runs)/.test(b)) : [process.argv[2]]) try { console.log(new Date().toISOString().slice(11, 19), b, JSON.stringify(sync(b, process.argv[3] === 'code', many)), 'bounds', bounds(b)) } catch (e) { console.log(b, 'not readable', String(e.message).slice(0, 200)) }
+  const F = path.join(R, '.git', 'synced.json'); let seen = {}; if (many) try { seen = JSON.parse(fs.readFileSync(F)) } catch { }      // the commit of each branch that was taken in last: a computer that has pushed nothing since then has nothing new (to compare 2'185 plans again took 4 s of work for each of 25 computers)
+  for (const b of many ? git('for-each-ref', '--format=%(refname:lstrip=3)', 'refs/remotes/origin').split('\n').filter(b => /^(cloud-w|claude\/project-thread-|pc-runs)/.test(b)) : [process.argv[2]]) try {
+    const at = many ? git('rev-parse', 'origin/' + b).trim() : ''; if (many && seen[b] === at) continue
+    console.log(new Date().toISOString().slice(11, 19), b, JSON.stringify(sync(b, process.argv[3] === 'code', many)), 'bounds', bounds(b)); if (many) { seen[b] = at; fs.writeFileSync(F, JSON.stringify(seen)) }
+  } catch (e) { console.log(b, 'not readable', String(e.message).slice(0, 200)) }
 }

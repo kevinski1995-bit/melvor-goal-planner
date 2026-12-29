@@ -1,0 +1,7 @@
+// node deferT.js <js> <plan result .json> <raw state .json> <goal>: how much longer the rest comes out after defer with other settings of the repair
+const src = require('fs').readFileSync('/tmp/m17/defer1.js', 'utf8'); const cut = src.indexOf('P.slims = true; T.step = 30;'); if (cut < 0) throw 'no'
+new Function('require', 'process', src.slice(0, cut) + `
+P.slims = true; T.step = 30; const m = x => (x / 60).toFixed(1); let depth = 0; const rep = Search.prototype.repair; const base = P.score(p)
+const sets = { a4: [4, false], b16: [16, false], c16f: [16, 'first'], d4n: [4, 'near'], e16n: [16, 'near'] }
+P.repair = function (q, lim, k, f, ...r) { if (depth) return rep.call(this, q, lim, k, f, ...r); depth = 1; const out = []; for (const s in sets) { const [t, w] = sets[s], z = { ...q, genes: q.genes.slice(), snap: q.snap.slice(), logs: q.logs.slice(), n: q.n.slice(), uses: q.uses.slice() }, o = this.temp, t0 = process.cpuUsage().user; this.temp = t; const ok = rep.call(this, z, p.T + 6 * 3600, w ? 0 : k, 200, w === 'first' ? this.firstly() : w === 'near' ? { kept: [], far: 0.1, least: 3600 } : false); this.temp = o; out.push(s + ' ' + (ok ? m(z.T - p.T) + 'm score ' + m(this.score(z) - this.score(p)) : JSON.stringify([z.why.kind, z.why.k])) + ' ' + ((process.cpuUsage().user - t0) / 1e6).toFixed(1) + 's') } console.log(out.join(' | ')); const ok = rep.call(this, q, lim, k, f, ...r); depth = 0; return ok }
+const q = P.defer(p, 60); console.log('end', m(q.T - p.T), m(P.score(q) - base), JSON.stringify(P.deferred))`)(require, process)

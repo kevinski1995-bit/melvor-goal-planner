@@ -1,0 +1,4 @@
+// lst.js <js/> <plan> <from block> <to block>: blocks in the outside format with start, length, funds, places
+const J = process.argv[2], fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), H = 3600, d = JSON.parse(fs.readFileSync(process.argv[3])), G = T.goals[d.goal], nm = x => String(x).replace(/melvor[A-Za-z]*:/g, '')
+const P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; const p = P.plan(d.genes.map(x => C.from(x))); P.repair(p, Infinity, 0, 0); const a = +process.argv[4], b = +process.argv[5]
+for (let k = a; k <= b && k < p.genes.length; k++) { const st = p.snap[k][1]; console.log(k, (p.snap[k][0] / H).toFixed(2), ((p.snap[k + 1][0] - p.snap[k][0]) / H).toFixed(2) + 'h', 'GP', P.funds(st).toExponential(3), 'coins', st.items[T.coins].toFixed(0), nm(JSON.stringify(C.to(p.genes[k]))).slice(0, 150)) }

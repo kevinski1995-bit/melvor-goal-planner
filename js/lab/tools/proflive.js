@@ -1,0 +1,10 @@
+/* node proflive.js <pid> [seconds] [n]: CPU profile of a running node process through the inspector: self time by function and line, and the share of the callers (inclusive) */
+const pid = +process.argv[2], S = +(process.argv[3] || 3), N = +(process.argv[4] || 14), http = require('http'); process.kill(pid, 'SIGUSR1')
+setTimeout(() => http.get('http://127.0.0.1:9229/json', r => { let s = ''; r.on('data', d => s += d); r.on('end', () => {
+  const ws = new WebSocket(JSON.parse(s)[0].webSocketDebuggerUrl); let id = 0; const send = (method, params = {}) => ws.send(JSON.stringify({ id: ++id, method, params }))
+  ws.onopen = () => { send('Profiler.enable'); send('Profiler.setSamplingInterval', { interval: 500 }); send('Profiler.start'); setTimeout(() => send('Profiler.stop'), 1000 * S) }
+  ws.onmessage = m => { const d = JSON.parse(m.data); if (!d.result || !d.result.profile) return; const p = d.result.profile, by = new Map(p.nodes.map(n => [n.id, n])), self = new Map(), incl = new Map(), par = new Map(); for (const n of p.nodes) for (const c of n.children || []) par.set(c, n.id)
+    const name = n => n.callFrame.functionName + ':' + (n.callFrame.lineNumber + 1), cnt = new Map(); for (const x of p.samples) cnt.set(x, (cnt.get(x) || 0) + 1); let all = 0
+    for (const [i, c] of cnt) { all += c; const n = by.get(i); self.set(name(n), (self.get(name(n)) || 0) + c); const seen = new Set(); for (let k = i; k !== undefined; k = par.get(k)) { const q = name(by.get(k)); if (!seen.has(q)) { seen.add(q); incl.set(q, (incl.get(q) || 0) + c) } } }
+    const top = M => [...M].sort((a, b) => b[1] - a[1]).slice(0, N).map(z => z[0] + ' ' + (100 * z[1] / all).toFixed(1)).join(' | '); const L = new Map(); let ticks = 0; for (const n of p.nodes) for (const t of n.positionTicks || []) { const q = n.callFrame.functionName + ':' + t.line; L.set(q, (L.get(q) || 0) + t.ticks); ticks += t.ticks } console.log('line ' + [...L].sort((a, b) => b[1] - a[1]).slice(0, N).map(z => z[0] + ' ' + (100 * z[1] / ticks).toFixed(1)).join(' | ')); console.log('self ' + top(self)); console.log('incl ' + top(incl)); ws.close(); process.exit(0) }
+}) }), 500)
