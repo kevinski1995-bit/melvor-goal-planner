@@ -1,10 +1,10 @@
 {
- "time": "2026-12-29T15:25",
+ "time": "2026-12-29T15:30",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4,
- "free": 8.5,
+ "load": 3.5,
+ "free": 8.1,
  "lp": true,
  "trade": [
   "  code: 'ENOENT',",
@@ -15,8 +15,8 @@
   "Node.js v22.24.0"
  ],
  "plans": [
-  "15:21:17 all99      1466.604 -> 1466.222 h 1059 blocks 152 | tidy 0.13/75 stretch 0.13/87 later 0.07/151 looks 0.03/76 hoist 0.02/63 trim 0.01/6 omit 0.00/42 unload 0.00/53 relay 0.00/14 sooner 0.00/75 kitchen 0.00/10 in",
-  "15:23:50 mast_Headless_Arrows99 55.598 -> 55.469 h 38 blocks 1527 | strive 0.11/46 sooner 0.02/15 forgo 0.00/1 later 0.00/0 omit 0.00/7 coins 0.00/0 relay 0.00/1 anneal 0.00/15 tidy 0.00/2 kitchen 0.00/0 trim 0.00/0 hois",
-  "15:24:42 hp70       53.871 -> 53.841 h 138 blocks 272 near 55.0"
+  "15:24:42 hp70       53.871 -> 53.841 h 138 blocks 272 near 55.0",
+  "15:26:58 hp80       96.192 -> 95.464 h 151 blocks 0 | omit 0.46/12 tidy 0.10/12 forgo 0.07/13 stretch 0.06/15 coins 0.02/2 sooner 0.01/31 strive 0.00/18 unload 0.00/0 relay 0.00/2 later 0.00/0 guards 0.00/0 trim 0.00/0 l",
+  "15:29:36 mast_HeatTrap99 123.746 -> 117.715 h 46 blocks 2050 mast_LavaWaterfallDodge99@47.4 120.2 | omit 0.98/2 strive 0.75/25 tidy 0.61/16 sooner 0.07/24 anneal 0.05/30 looks 0.00/0 trim 0.00/0 relay 0.00/0 guards 0.00/"
  ]
 }
