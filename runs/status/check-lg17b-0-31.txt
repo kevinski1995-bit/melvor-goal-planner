@@ -1,0 +1,59 @@
+0 2026-12-29T11:46:19 machine 3
+bankb s81 | STAGES 8.4 s first 244.68 | 20.6 s better 244.43 | 27.5 s better 243.44 | 46.7 s better 246.16 | 60.9 s better 245.88 | 80.7 s better 245.43 | 92.4 s better 243.01 | 104.7 s done 242.78
+bankb s81 | FIND same twice | g3 kko | all 70 hop 0 | step 205 of 402 at 92.16 h, takes 0.058 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":231} (3.5 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (385.3 min)
+bankb s81 | FIND same twice | g3 kko | all 70 hop 0 | step 262 of 402 at 131.75 h, takes 0.435 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Mithril_Bar","qty":1582} (26.1 min), then SuperheatII until {"t":"item","item":"Silver_Bar","qty":687} (11.4 min)
+bankb s81 | FIND same twice | g3 kko | all 70 hop 0 | step 272 of 402 at 132.87 h, takes 0.485 h | differs in food,ch,meal: dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":17} (29.1 min), then dungeon:Undead_Graveyard:Magic until {"t":"item","item":"cleared:Undead_Graveyard","qty":25} (13.6 min)
+bankb s81 | FIND same twice | g3 kko | all 70 hop 0 | step 278 of 402 at 134.99 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+bankb s81 | FIND tiny step | g3 kko | all 70 hop 0 | step 112 of 402 at 38.51 h, takes 0.004 h | Basic_Soup until {"t":"gp","qty":152338} 14.8 s, n 2.2
+bankb s81 | FIND tiny step | g3 kko | all 70 hop 0 | step 152 of 402 at 61.62 h, takes 0.001 h | Iron_Throwing_Knife until {"t":"xp","skill":"Smithing","xp":9479.992098059038,"level":26} 5.0 s, n 2.5
+bankb s81 | FIND collects too much | g3 kko | all 70 hop 0 | step 272 of 402 at 132.87 h, takes 0.485 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+bankb s81 | FIND earns too much | g3 kko | all 70 hop 0 | step 402 of 402 at 242.37 h, takes 0.407 h | steps for GP 2252 min bring 7938921, 2522267 left at the end
+bankb s81 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 82 of 402 at 30.18 h, takes 0.419 h | Stardust: 50 sold at step 78, 25.2 min to collect 40
+bankb s81 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 225 of 402 at 109.16 h, takes 0.228 h | Ruby: 2 sold at step 167, 13.7 min to collect 71
+bankb s81 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 275 of 402 at 133.84 h, takes 0.307 h | Basic_Soup: 5 sold at step 115, 18.4 min to collect 715
+bankb s81 | FIND sold, then collected | g3 kko | all 70 hop 0 | step 318 of 402 at 169.14 h, takes 0.38 h | Coal_Ore: 1 sold at step 167, 22.8 min to collect 12856
+bankb s81 | FIND made for nobody | g3 kko | all 70 hop 0 | step 71 of 402 at 22.37 h, takes 2.424 h | Barbarian_Gloves 1.00, 145.4 min
+bankb s81 | g3 kko | all 70 | first slots 48>51>72 8.4 s 244.7 h, 8 plans, 242.8 h 402 steps (of the first 20: 2 under a minute, 0 twice) | 105 s
+bankb s81 | FOUND in 402 steps: [["same twice",6],["tiny step",2],["collects too much",1],["earns too much",1],["sold, then collected",4],["made for nobody",1]]
+bankb s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 8.4 s, anew 0 s, 107 s of CPU
+bankn s82 | STAGES 19.9 s first 1499.82 | 30.4 s better 1489.20 | 40.7 s better 1489.56 | 65.3 s better 1483.69 | 70 s better 1480.17 | 84.3 s done 1479.59
+bankn s82 | FIND two in one slot | g4 st29 | all 99 hop 0 | step 222 of 820 at 192.48 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+bankn s82 | FIND bank over full | g4 st29 | all 99 hop 0 | step 629 of 820 at 1023.87 h, takes 0.001 h | 199 of 198
+bankn s82 | FIND bank over full | g4 st29 | all 99 hop 0 | step 630 of 820 at 1023.87 h, takes 0.006 h | 199 of 198
+bankn s82 | FIND two in one slot | g4 st29 | all 99 hop 0 | step 786 of 820 at 1410.2 h, takes 0.833 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+bankn s82 | FIND two in one slot | g4 st29 | all 99 hop 0 | step 786 of 820 at 1410.2 h, takes 0.833 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+bankn s82 | FIND two in one slot | g4 st29 | all 99 hop 0 | step 786 of 820 at 1410.2 h, takes 0.833 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+bankn s82 | FIND same twice | g4 st29 | all 99 hop 0 | step 134 of 820 at 76.09 h, takes 1.607 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (96.4 min), then Raw_Whale until {"t":"time"} (117.8 min)
+bankn s82 | FIND same twice | g4 st29 | all 99 hop 0 | step 149 of 820 at 128.08 h, takes 3.719 h | differs in gear,food,ch,meal: combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":219030.551,"level":57} (223.2 min), then combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":246352.417,"level":58} (49.8 min)
+bankn s82 | FIND same twice | g4 st29 | all 99 hop 0 | step 150 of 820 at 131.8 h, takes 0.831 h | differs in food,ch,meal: combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":246352.417,"level":58} (49.8 min), then combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":289300.81,"level":60} (77.5 min)
+bankn s82 | FIND same twice | g4 st29 | all 99 hop 0 | step 151 of 820 at 132.63 h, takes 1.292 h | differs in food,ch,meal: combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":289300.81,"level":60} (77.5 min), then combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (38.6 min)
+bankn s82 | FIND tiny step | g4 st29 | all 99 hop 0 | step 494 of 820 at 839.34 h, takes 0 h | Pig until {"t":"time"} 0.7 s, n 1.0
+bankn s82 | FIND tiny step | g4 st29 | all 99 hop 0 | step 508 of 820 at 847.93 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+bankn s82 | FIND tiny step | g4 st29 | all 99 hop 0 | step 673 of 820 at 1145.89 h, takes 0.002 h | combat:FuriousHornedElite:Slash until {"t":"time"} 9.0 s, n 0.3
+bankn s82 | FIND tiny step | g4 st29 | all 99 hop 0 | step 712 of 820 at 1202.58 h, takes 0.002 h | ACOLYTE until {"t":"gp","qty":27374} 6.3 s, n 3.4
+bankn s82 | FIND collects too much | g4 st29 | all 99 hop 0 | step 49 of 820 at 38.91 h, takes 0.484 h | Raw_Herring 612, left over 331, 16 min
+bankn s82 | FIND collects too much | g4 st29 | all 99 hop 0 | step 213 of 820 at 179.76 h, takes 0.253 h | Burnt_Cave_Fish 1, left over 1, 15 min
+bankn s82 | FIND collects too much | g4 st29 | all 99 hop 0 | step 223 of 820 at 201.65 h, takes 0.847 h | cleared:Undead_Graveyard 25, left over 25, 51 min
+bankn s82 | FIND collects too much | g4 st29 | all 99 hop 0 | step 565 of 820 at 913.93 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 288 min
+bankn s82 | FIND earns too much | g4 st29 | all 99 hop 0 | step 820 of 820 at 1477.8 h, takes 1.795 h | steps for GP 9829 min bring 175442033, 55185989 left at the end
+bankn s82 | FIND sold, then collected | g4 st29 | all 99 hop 0 | step 228 of 820 at 209.45 h, takes 1.45 h | Raw_Magic_Fish: 49 sold at step 203, 87.0 min to collect 2024
+bankn s82 | FIND sold, then collected | g4 st29 | all 99 hop 0 | step 272 of 820 at 359.63 h, takes 0.061 h | Iron_Arrows: 7 sold at step 201, 3.6 min to collect 2000
+bankn s82 | FIND sold, then collected | g4 st29 | all 99 hop 0 | step 342 of 820 at 533.39 h, takes 0.93 h | Steel_Bar: 12 sold at step 201, 55.8 min to collect 506
+bankn s82 | FIND sold, then collected | g4 st29 | all 99 hop 0 | step 358 of 820 at 537.19 h, takes 0.087 h | Steel_Arrows: 6 sold at step 201, 5.2 min to collect 2500
+bankn s82 | g4 st29 | all 99 | first slots 67>16>38>55>91>118>130>152>164>178 19.9 s 1499.8 h, 6 plans, 1479.6 h 820 steps (of the first 20: 0 under a minute, 1 twice) | 85 s
+bankn s82 | FOUND in 820 steps: [["two in one slot",6],["bank over full",2],["same twice",26],["tiny step",4],["collects too much",5],["earns too much",1],["sold, then collected",17]]
+bankn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 19.9 s, anew 0 s, 87 s of CPU
+chapn s82 | CHAP ["fill4",293.61,43.9,"rest",238.1,"alone",55.13,54.17,"together",292.28]
+chapn s82 | STAGES 11 s first 302.54 | 19.1 s better 294.65 | 48.7 s better 293.61 | 64.8 s better 291.40 | 65.4 s done 291.39
+chapn s82 | FIND collects too much | g15 st29 | pool Woodcutting 1125000 + pool Fishing 2875000 + pool Firemaking 1125000 + pool Cooking 3875000 + pool Mining 1375000 + pool Smithing 14375000 + pool Thieving 2875000 + pool Fletching 7125000 + pool Crafting 7125000 + pool Runecrafting 10500000 hop 0 | step 116 of 144 at 191.82 h, takes 0.383 h | Burnt_Cave_Fish 1, left over 1, 23 min
+chapn s82 | FIND earns too much | g15 st29 | pool Woodcutting 1125000 + pool Fishing 2875000 + pool Firemaking 1125000 + pool Cooking 3875000 + pool Mining 1375000 + pool Smithing 14375000 + pool Thieving 2875000 + pool Fletching 7125000 + pool Crafting 7125000 + pool Runecrafting 10500000 hop 0 | step 144 of 144 at 249.17 h, takes 42.224 h | steps for GP 806 min bring 0, 480193 left at the end
+chapn s82 | FIND sold, then collected | g15 st29 | pool Woodcutting 1125000 + pool Fishing 2875000 + pool Firemaking 1125000 + pool Cooking 3875000 + pool Mining 1375000 + pool Smithing 14375000 + pool Thieving 2875000 + pool Fletching 7125000 + pool Crafting 7125000 + pool Runecrafting 10500000 hop 0 | step 130 of 144 at 211.6 h, takes 0.08 h | Steel_Bar: 3 sold at step 14, 4.8 min to collect 188
+chapn s82 | g15 st29 | pool Woodcutting 1125000 + pool Fishing 2875000 + pool Firemaking 1125000 + pool Cooking 3875000 + pool Mining 1375000 + pool Smithing 14375000 + pool Thieving 2875000 + pool Fletching 7125000 + pool Crafting 7125000 + pool Runecrafting 10500000 | first slots 67>68>72>77 11 s 302.5 h, 5 plans, 291.4 h 144 steps (of the first 20: 0 under a minute, 2 twice) | 66 s
+chapn s82 | FOUND in 144 steps: [["collects too much",1],["earns too much",1],["sold, then collected",1]]
+chapn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 11 s, anew 0 s, 67 s of CPU
+bankx s81 | STAGES 7.5 s first 10.09 | 15.1 s better 9.96 | 21.5 s better 9.96 | 26.8 s better 9.60 | 32.6 s better 9.59 | 36.7 s better 9.57 | 42.3 s done 9.58
+bankx s81 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 8 of 66 at 0.74 h, takes 0.003 h | Bronze_Scimitar until {"t":"xp","skill":"Smithing","xp":650,"level":7} 11.3 s, n 5.6
+bankx s81 | FIND tiny step | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed hop 0 | step 38 of 66 at 4.16 h, takes 0.004 h | Iron_Gloves until {"t":"xp","skill":"Smithing","xp":2908.09772,"level":16} 14.2 s, n 7.1
+bankx s81 | g1 new | 50 Watermelon_Seed + 50 Snape_Grass_Seed + 30 Garum_Seed | first slots 0>8>15>18 7.5 s 10.1 h, 7 plans, 9.6 h 66 steps (of the first 20: 7 under a minute, 0 twice) | 42 s
+bankx s81 | FOUND in 66 steps: [["tiny step",2]]
+bankx s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 7, played after a repair 0, twice 0, slowest first plan 7.5 s, anew 0 s, 44 s of CPU
