@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T11:39",
- "stage": "check",
+ "time": "2026-12-29T11:44",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.7,
- "free": 10.7,
+ "jobs": 1,
+ "load": 5.9,
+ "free": 9.2,
  "plans": [
-  "11:32:39 gp1m       7.698 -> 7.698 h 15 blocks 5652  7.7",
-  "11:32:48 mast_Steel_Battleaxe99 60.979 -> 60.938 h 32 blocks 2249 | tidy 0.03/7 invest 0.01/30 strive 0.00/38 hoist 0.00/4 coins 0.00/0 looks 0.00/0 anneal 0.00/30 unload 0.00/0 relay 0.00/1 omit 0.00/3 kitchen 0.00/0 fo",
-  "11:33:11 att30      2.201 -> 2.201 h 18 blocks 1437"
+  "11:43:41 mast_Steel_Dagger99 31.379 -> 31.379 h 32 blocks 1342",
+  "11:43:41 att10      0.255 -> 0.255 h 11 blocks 9500  0.3",
+  "11:44:12 att40      4.258 -> 4.258 h 24 blocks 1097"
  ]
 }
