@@ -1,0 +1,25 @@
+0 2026-12-29T11:40:39 machine 1
+bankb s83 | STAGES 5.3 s first 141.09 | 8.1 s better 132.88 | 16.8 s better 133.66 | 29.4 s better 133.71 | 41.3 s better 132.29 | 60.4 s better 131.64 | 72 s better 131.59 | 82.7 s better 131.07 | 92.1 s better 131.01 | 105.4 s done 131.01
+bankb s83 | FIND same twice | g2 kko | all 60 hop 0 | step 157 of 291 at 63.26 h, takes 0.372 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":304} (22.3 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1398} (90.9 min)
+bankb s83 | FIND tiny step | g2 kko | all 60 hop 0 | step 1 of 291 at 0 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1101} 6.4 s, n 1.0
+bankb s83 | FIND collects too much | g2 kko | all 60 hop 0 | step 109 of 291 at 43.76 h, takes 1.77 h | Barbarian_Gloves 1, left over 1, 106 min
+bankb s83 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 266 of 291 at 117.88 h, takes 0.193 h | Willow_Logs: 1 sold at step 262, 11.6 min to collect 186
+bankb s83 | FIND made for nobody | g2 kko | all 60 hop 0 | step 109 of 291 at 43.76 h, takes 1.77 h | Barbarian_Gloves 1.00, 106.2 min
+bankb s83 | g2 kko | all 60 | first slots 48>49>60 5.3 s 141.1 h, 10 plans, 131.0 h 291 steps (of the first 20: 1 under a minute, 3 twice) | 106 s
+bankb s83 | FOUND in 291 steps: [["same twice",1],["tiny step",1],["collects too much",1],["sold, then collected",1],["made for nobody",1]]
+bankb s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5.3 s, anew 0 s, 107 s of CPU
+bankn s82 | STAGES 3.2 s first 125.67 | 4.6 s better 120.50 | 22.5 s better 120.19 | 36.5 s better 118.54 | 44.6 s better 118.31 | 60.4 s done 118.68
+bankn s82 | g17 st29 | mastery Raw_Shark 99 + mastery Yew 90 + pool Fishing 5750000 + Woodcutting 90 | first slots 67>68>77 3.2 s 125.7 h, 6 plans, 118.7 h 26 steps (of the first 20: 0 under a minute, 1 twice) | 61 s
+bankn s82 | FOUND in 26 steps: []
+bankn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.2 s, anew 0 s, 63 s of CPU
+banku s82 | STAGES 1.7 s first 49.10 | 6.5 s better 47.69 | 10.6 s better 47.41 | 60.2 s done 48.14
+banku s82 | FIND trains more than needed | g2 st29 | 1 Ancient_Ring_Of_Skills hop 0 | step 8 of 15 at 2.23 h, takes 0.132 h | Astrology to 44, needed 40, 32 min in all
+banku s82 | g2 st29 | 1 Ancient_Ring_Of_Skills | first slots 67>68 1.7 s 49.1 h, 4 plans, 48.1 h 15 steps | 60 s
+banku s82 | FOUND in 15 steps: [["trains more than needed",1]]
+banku s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.7 s, anew 0 s, 62 s of CPU
+bankx s82 | STAGES 6.8 s first 71.80 | 8.8 s better 53.75 | 20.4 s better 52.71 | 25.1 s better 52.62 | 33.5 s better 52.58 | 40.2 s done 52.57
+bankx s82 | FIND same twice | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 14 of 29 at 17.25 h, takes 2.458 h | differs in stock: Fire_Rune until {"t":"item","item":"Fire_Rune","qty":21966} (147.5 min), then Fire_Rune until {"t":"item","item":"Fire_Rune","qty":72168} (264.2 min)
+bankx s82 | FIND trains more than needed | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune hop 0 | step 21 of 29 at 26.6 h, takes 0.027 h | Mining to 54, needed 50, 33 min in all
+bankx s82 | g6 stC58 | 500 Blood_Rune + 1000 Death_Rune + 200 Ancient_Rune | first 6.8 s 71.8 h, 6 plans, 52.6 h 29 steps (of the first 20: 2 under a minute, 1 twice) | 40 s
+bankx s82 | FOUND in 29 steps: [["same twice",1],["trains more than needed",1]]
+bankx s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 6.8 s, anew 0 s, 42 s of CPU

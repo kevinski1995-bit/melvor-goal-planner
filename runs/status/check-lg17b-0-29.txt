@@ -1,0 +1,50 @@
+0 2026-12-29T11:41:19 machine 1
+bankb s81 | STAGES 5.3 s first 133.73 | 6.4 s better 133.07 | 22.5 s better 132.34 | 33.5 s better 130.56 | 44.6 s better 130.83 | 62.4 s better 130.49 | 71.6 s better 130.17 | 81.5 s better 127.65 | 100.4 s better 126.97 | 105.5 s done 126.97
+bankb s81 | FIND bank over full | g2 kko | all 60 hop 0 | step 241 of 290 at 97.08 h, takes 0.001 h | 81 of 80
+bankb s81 | FIND bank over full | g2 kko | all 60 hop 0 | step 242 of 290 at 97.08 h, takes 0.227 h | 81 of 80
+bankb s81 | FIND bank over full | g2 kko | all 60 hop 0 | step 248 of 290 at 98.94 h, takes 0.013 h | 81 of 80
+bankb s81 | FIND same twice | g2 kko | all 60 hop 0 | step 114 of 290 at 43.21 h, takes 0.436 h | differs in prayers,ch: combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1154,"level":10} (26.2 min), then combat:Tentacle:Rapid until {"t":"xp","skill":"Prayer","xp":1584.001,"level":12} (7.8 min)
+bankb s81 | FIND same twice | g2 kko | all 60 hop 0 | step 147 of 290 at 59.26 h, takes 0.383 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":434} (23.0 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1229} (71.2 min)
+bankb s81 | FIND same twice | g2 kko | all 60 hop 0 | step 149 of 290 at 60.83 h, takes 0.035 h | differs in stock: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":638} (2.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2455} (6.1 min)
+bankb s81 | FIND same twice | g2 kko | all 60 hop 0 | step 158 of 290 at 61.54 h, takes 0.711 h | differs in prayers,ch: combat:Tentacle:Stab until {"t":"xp","skill":"Attack","xp":37224,"level":40} (42.7 min), then combat:Tentacle:Stab until {"t":"item","item":"currency:SlayerCoins","qty":10000} (5.7 min)
+bankb s81 | FIND collects too much | g2 kko | all 60 hop 0 | step 105 of 290 at 41.12 h, takes 0.887 h | Barbarian_Gloves 0, left over 1, 53 min
+bankb s81 | FIND collects too much | g2 kko | all 60 hop 0 | step 245 of 290 at 98.35 h, takes 0.148 h | Smoke_Rune 457, left over 457, 9 min
+bankb s81 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 262 of 290 at 113.37 h, takes 0.158 h | Willow_Logs: 7 sold at step 258, 9.5 min to collect 194
+bankb s81 | FIND made for nobody | g2 kko | all 60 hop 0 | step 105 of 290 at 41.12 h, takes 0.887 h | Barbarian_Gloves 1.00, 53.2 min
+bankb s81 | g2 kko | all 60 | first slots 48>51>60 5.3 s 133.7 h, 10 plans, 127.0 h 290 steps (of the first 20: 0 under a minute, 2 twice) | 106 s
+bankb s81 | FOUND in 290 steps: [["bank over full",3],["same twice",7],["collects too much",2],["sold, then collected",1],["made for nobody",1]]
+bankb s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.3 s, anew 0 s, 108 s of CPU
+bankn s82 | STAGES 14.7 s first 889.00 | 20.2 s better 875.80 | 28 s better 876.38 | 68.9 s better 881.77 | 79.8 s done 872.79
+bankn s82 | FIND bank over full | g3 st29 | all 90 hop 0 | step 428 of 731 at 414.43 h, takes 0 h | 137 of 136
+bankn s82 | FIND bank over full | g3 st29 | all 90 hop 0 | step 429 of 731 at 414.43 h, takes 30.165 h | 137 of 136
+bankn s82 | FIND same twice | g3 st29 | all 90 hop 0 | step 53 of 731 at 30.88 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+bankn s82 | FIND same twice | g3 st29 | all 90 hop 0 | step 106 of 731 at 48.91 h, takes 1.617 h | differs in : MERCHANT until {"t":"gp","qty":5157404} (97.0 min), then MERCHANT until {"t":"time"} (30.5 min)
+bankn s82 | FIND same twice | g3 st29 | all 90 hop 0 | step 193 of 731 at 117.95 h, takes 2.538 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (152.3 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+bankn s82 | FIND same twice | g3 st29 | all 90 hop 0 | step 221 of 731 at 163.24 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+bankn s82 | FIND tiny step | g3 st29 | all 90 hop 0 | step 49 of 731 at 29.59 h, takes 0.003 h | Raw_Trout until {"t":"item","item":"Raw_Trout","qty":2} 9.2 s, n 2.4
+bankn s82 | FIND tiny step | g3 st29 | all 90 hop 0 | step 724 of 731 at 868.4 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+bankn s82 | FIND tiny step | g3 st29 | all 90 hop 0 | step 730 of 731 at 868.48 h, takes 0.002 h | Raw_Trout until {"t":"item","item":"Raw_Trout","qty":4} 6.9 s, n 2.2
+bankn s82 | FIND collects too much | g3 st29 | all 90 hop 0 | step 207 of 731 at 148.03 h, takes 0.937 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+bankn s82 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 177 of 731 at 102.91 h, takes 0.14 h | Adamant_Arrows: 4934 sold at step 76, 8.4 min to collect 746
+bankn s82 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 506 of 731 at 509.68 h, takes 0.499 h | Rune_Arrows: 1 sold at step 191, 29.9 min to collect 17969
+bankn s82 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 610 of 731 at 656.15 h, takes 0.546 h | Magic_Logs: 408 sold at step 430, 32.7 min to collect 4543
+bankn s82 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 650 of 731 at 731.93 h, takes 6.117 h | Raw_Cave_Fish: 99 sold at step 567, 367.0 min to collect 5013
+bankn s82 | g3 st29 | all 90 | first slots 67>11>47>80>91>104>116>135 14.7 s 889.0 h, 5 plans, 872.8 h 731 steps (of the first 20: 1 under a minute, 2 twice) | 80 s
+bankn s82 | FOUND in 731 steps: [["bank over full",2],["same twice",15],["tiny step",3],["collects too much",1],["sold, then collected",5]]
+bankn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 14.7 s, anew 0 s, 82 s of CPU
+chapn s82 | STAGES 15.1 s first 256.64 | 18.7 s better 251.09 | 29.2 s better 245.94 | 39.5 s better 239.36 | 58.3 s better 238.24 | 62.4 s better 238.15 | 64.4 s done 237.99
+chapn s82 | FIND same twice | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 hop 0 | step 89 of 140 at 77.89 h, takes 0.128 h | differs in easy,prayers: combat:Cow:Slash until {"t":"time"} (7.7 min), then combat:Cow:Slash until {"t":"time"} (33.4 min)
+chapn s82 | FIND same twice | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 hop 0 | step 104 of 140 at 85.18 h, takes 0.935 h | differs in stock: Beef_Pie until {"t":"time"} (56.1 min), then Beef_Pie until {"t":"time"} (3.1 min)
+chapn s82 | FIND collects too much | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 hop 0 | step 48 of 140 at 12.39 h, takes 0.809 h | cleared:Undead_Graveyard 25, left over 25, 49 min
+chapn s82 | g13 st29 | 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + pool Cooking 14725000 + Cooking 90 + Fishing 95 | first slots 67>68>79 15.1 s 256.6 h, 7 plans, 238.0 h 140 steps (of the first 20: 2 under a minute, 0 twice) | 65 s
+chapn s82 | FOUND in 140 steps: [["same twice",2],["collects too much",1]]
+chapn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 15.1 s, anew 0 s, 66 s of CPU
+bankx s81 | STAGES 9.9 s first 79.09 | 15.7 s better 76.10 | 23.6 s better 72.88 | 29.9 s better 72.79 | 34.3 s better 72.75 | 42.1 s done 73.42
+bankx s81 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 23 of 115 at 2.92 h, takes 0.004 h | Raw_Shark until {"t":"gp","qty":1964} 12.9 s, n 1.5
+bankx s81 | FIND tiny step | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 45 of 115 at 13.92 h, takes 0.003 h | Raw_Shark until {"t":"gp","qty":10001} 9.6 s, n 1.1
+bankx s81 | FIND collects too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 40 of 115 at 9.06 h, takes 0.692 h | Strawberry_Seed 54, left over 213, 42 min
+bankx s81 | FIND earns too much | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 115 of 115 at 53.71 h, takes 19.715 h | steps for GP 279 min bring 745975, 13916561 left at the end
+bankx s81 | FIND trains more than needed | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed hop 0 | step 113 of 115 at 43.73 h, takes 9.976 h | Thieving to 80, needed 50, 1563 min in all
+bankx s81 | g0 kko | 50 Magic_Tree_Seed + 50 Yew_Tree_Seed + 50 Barrentoe_Seed | first slots 48>49 9.9 s 79.1 h, 6 plans, 73.4 h 115 steps (of the first 20: 3 under a minute, 0 twice) | 42 s
+bankx s81 | FOUND in 115 steps: [["tiny step",2],["collects too much",1],["earns too much",1],["trains more than needed",1]]
+bankx s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 9.9 s, anew 0 s, 44 s of CPU
