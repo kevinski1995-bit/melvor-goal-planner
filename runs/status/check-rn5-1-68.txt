@@ -1,0 +1,62 @@
+0 2026-12-29T12:53:50 machine 12
+newy s81 | STAGES 4.6 s first 375.28 | 19.5 s better 347.48 | 37 s better 334.27 | 47.9 s better 333.35 | 52.8 s better 324.89 | 57.2 s better 321.88 | 61.6 s better 321.60 | 71.8 s better 320.67 | 76.3 s better 320.23 | 85.1 s better 319.86 | 101.8 s done 319.59
+newy s81 | FIND same twice | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 68 of 103 at 213.11 h, takes 0.942 h | differs in stock,gear: Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":3430515.4979366087,"level":85} (56.5 min), then Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":8771558,"level":95} (1136.9 min)
+newy s81 | FIND tiny step | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 94 of 103 at 256.14 h, takes 0.001 h | Fanfish until {"t":"xp","skill":"Cooking","xp":737627.001,"level":70} 3.0 s, n 1.0
+newy s81 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 79 of 103 at 247.96 h, takes 0.803 h | Raw_Shark: 3478 sold at step 20, 48.2 min to collect 1489
+newy s81 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 98 of 103 at 269.4 h, takes 0.203 h | Raw_Cave_Fish: 467 sold at step 36, 12.2 min to collect 1741
+newy s81 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 102 of 103 at 301.53 h, takes 0.892 h | Raw_Whale: 67 sold at step 100, 53.5 min to collect 5736
+newy s81 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 12 of 103 at 1 h, takes 0.51 h | Astrology to 55, needed 50, 55 min in all
+newy s81 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 56 of 103 at 139.8 h, takes 0.114 h | Herblore to 29, needed 20, 18 min in all
+newy s81 | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 51>57 4.6 s 375.3 h, 11 plans, 319.6 h 103 steps (of the first 20: 0 under a minute, 1 twice) | 102 s
+newy s81 | FOUND in 103 steps: [["same twice",1],["tiny step",1],["sold, then collected",3],["trains more than needed",2]]
+newy s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.6 s, anew 0 s, 104 s of CPU
+roam100 | FIND same twice | g100 new | Herblore 99 + Magic 70 + own astro:Deedree:u2:3 + 1 Dragon_Arrows + mastery Blue_Dhide_Body 60 hop 0 | step 47 of 108 at 85.04 h, takes 1.005 h | differs in : Deedree until {"t":"item","item":"Stardust","qty":61} (60.3 min), then Deedree until {"t":"time"} (9.7 min)
+roam100 | FIND same twice | g100 new | Herblore 99 + Magic 70 + own astro:Deedree:u2:3 + 1 Dragon_Arrows + mastery Blue_Dhide_Body 60 hop 0 | step 63 of 108 at 160.68 h, takes 0.01 h | differs in stock: Air_Rune until {"t":"item","item":"Air_Rune","qty":506} (0.6 min), then Air_Rune until {"t":"item","item":"Air_Rune","qty":653} (1.6 min)
+roam100 | FIND same twice | g100 new | Herblore 99 + Magic 70 + own astro:Deedree:u2:3 + 1 Dragon_Arrows + mastery Blue_Dhide_Body 60 hop 0 | step 65 of 108 at 160.72 h, takes 0.031 h | differs in stock: Nature_Rune until {"t":"item","item":"Nature_Rune","qty":57} (1.9 min), then Nature_Rune until {"t":"item","item":"Nature_Rune","qty":727} (9.1 min)
+roam100 | FIND same twice | g100 new | Herblore 99 + Magic 70 + own astro:Deedree:u2:3 + 1 Dragon_Arrows + mastery Blue_Dhide_Body 60 hop 0 | step 67 of 108 at 160.9 h, takes 0.028 h | differs in stock: JustLearning until {"t":"xp","skill":"Magic","xp":267.774218,"level":3} (1.7 min), then JustLearning until {"t":"xp","skill":"Magic","xp":3523,"level":18} (20.1 min)
+roam100 | FIND sold, then collected | g100 new | Herblore 99 + Magic 70 + own astro:Deedree:u2:3 + 1 Dragon_Arrows + mastery Blue_Dhide_Body 60 hop 0 | step 47 of 108 at 85.04 h, takes 1.005 h | Stardust: 35 sold at step 38, 60.3 min to collect 61
+roam100 | LONE {"from":710722.4755812862,"why":""}
+roam100 | g100 new | Herblore 99 + Magic 70 + own astro:Deedree:u2:3 + 1 Dragon_Arrows + mastery Blue_Dhide_Body 60 | first slots 0>16>22>29>35>42>48 4.3 s 210.7 h, 4 plans, 201.3 h 108 steps (of the first 20: 2 under a minute, 0 twice) | in 13: 199.1 -> 197.8 (1.3 s) | in 4!: 196.6 -> 197.4 (2.6 s) | 60 s
+roam100 | FIND trains more than needed | g212 kko | 5000000 GP + 1000 Golden_Stardust hop 0 | step 27 of 28 at 36.71 h, takes 17.055 h | Astrology to 83, needed 80, 1826 min in all
+roam100 | FIND trains more than needed | g212 kko | 5000000 GP + 1000 Golden_Stardust hop 0 | step 14 of 28 at 3.91 h, takes 0.557 h | Thieving to 55, needed 12, 70 min in all
+roam100 | FIND trains more than needed | g212 kko | 5000000 GP + 1000 Golden_Stardust hop 1 | step 8 of 20 at 2.4 h, takes 0.477 h | Thieving to 55, needed 12, 37 min in all
+roam100 | FIND trains more than needed | g212 kko | 5000000 GP + 1000 Golden_Stardust hop 2 | step 1 of 23 at 0 h, takes 0.31 h | Thieving to 55, needed 12, 19 min in all
+roam100 | g212 kko | 5000000 GP + 1000 Golden_Stardust | first slots 48>49>51 3.4 s 63.5 h, 3 plans, 65.0 h 28 steps | 1!: 64.5 -> 64.7 (0.7 s) | in 7: 62.2 -> 62.1 (0.4 s) | 19 s
+roam100 | FIND collects too much | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 0 | step 143 of 159 at 89.74 h, takes 0.711 h | cleared:Air_God_Dungeon 1, left over 1, 43 min
+roam100 | FIND collects too much | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 0 | step 147 of 159 at 90.45 h, takes 0.579 h | cleared:Water_God_Dungeon 1, left over 1, 35 min
+roam100 | FIND collects too much | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 0 | step 153 of 159 at 98.45 h, takes 0.661 h | cleared:Earth_God_Dungeon 1, left over 1, 40 min
+roam100 | FIND earns too much | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 0 | step 159 of 159 at 110.17 h, takes 0.083 h | steps for GP 252 min bring 0, 774010 left at the end
+roam100 | FIND sold, then collected | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 0 | step 69 of 159 at 21.62 h, takes 0.601 h | Gold_Ore: 160 sold at step 42, 36.1 min to collect 982
+roam100 | FIND sold, then collected | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 0 | step 125 of 159 at 73.61 h, takes 0.117 h | Silver_Ore: 141 sold at step 61, 7.0 min to collect 408
+roam100 | LONE {"from":367680.6789999286,"why":"short","at":367381.9059727809,"left":298.7730271476903,"what":"melvorF:Green_Dhide_Body"}
+roam100 | FIND collects too much | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 1 | step 108 of 124 at 81.48 h, takes 0.711 h | cleared:Air_God_Dungeon 1, left over 1, 43 min
+roam100 | FIND earns too much | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 1 | step 124 of 124 at 102.01 h, takes 0.083 h | steps for GP 196 min bring 0, 770152 left at the end
+roam100 | FIND sold, then collected | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 1 | step 33 of 124 at 12.7 h, takes 0.601 h | Gold_Ore: 159 sold at step 8, 36.1 min to collect 982
+roam100 | LONE {"from":367164.32704978343,"why":"short","at":366865.55402263574,"left":298.7730271476903,"what":"melvorF:Green_Dhide_Body"}
+roam100 | FIND earns too much | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon hop 2 | step 121 of 121 at 101.9 h, takes 0.083 h | steps for GP 196 min bring 0, 770010 left at the end
+roam100 | g324 own_agi_FrozenLakeCrossing step 27 of 186 | mastery Green_Dhide_Body 20 + 5x Fire_God_Dungeon | first slots 0>7>28>36 3.5 s 112.3 h, 3 plans, 110.3 h 159 steps | 34: 102.1 -> 102.1 (1.4 s) | 2: 102.0 -> 102.0 (3.2 s) | 74 s
+roam100 | FOUND in 756 steps: [["same twice",22],["sold, then collected",5],["trains more than needed",5],["collects too much",9],["earns too much",3]]
+roam100 | games 3 plans anew 6 bad 0 longer 0 mean change -0.13 %, small steps 2, played after a repair 0, twice 0, slowest first plan 4.3 s, anew 3.2 s, 155 s of CPU
+newn s82 | STAGES 2.4 s first 155.80 | 8.9 s better 153.04 | 10.2 s better 152.43 | 16.9 s better 151.94 | 21.4 s better 141.98 | 25.7 s better 141.83 | 38.6 s better 141.65 | 43.3 s better 141.54 | 60.6 s done 142.26
+newn s82 | FIND earns too much | g5 st29 | Thieving 99 hop 0 | step 45 of 45 at 74.88 h, takes 67.383 h | steps for GP 1319 min bring 10579455, 98638684 left at the end
+newn s82 | FIND sold, then collected | g5 st29 | Thieving 99 hop 0 | step 14 of 45 at 9.37 h, takes 0.258 h | Raw_Herring: 61 sold at step 9, 15.5 min to collect 300
+newn s82 | FIND gloves in stock | g5 st29 | Thieving 99 hop 0 | step 38 of 45 at 33.96 h, takes 0 h | 1500 charges of Thieving_Gloves after 613 min of LUMBERJACK for money, the next step uses 4303
+newn s82 | g5 st29 | Thieving 99 | first slots 67>68>73>89 2.4 s 155.8 h, 9 plans, 142.3 h 45 steps (of the first 20: 1 under a minute, 4 twice) | 61 s
+newn s82 | FOUND in 45 steps: [["earns too much",1],["sold, then collected",1],["gloves in stock",1]]
+newn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 2.4 s, anew 0 s, 62 s of CPU
+newn s84 | STAGES 6.1 s first 216.21 | 9.7 s better 203.81 | 32.7 s better 200.32 | 46.6 s better 192.44 | 49.4 s better 189.50 | 55.6 s better 188.16 | 64.6 s done 190.69
+newn s84 | FIND collects too much | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 54 of 94 at 19.59 h, takes 0.778 h | cleared:Undead_Graveyard 25, left over 25, 47 min
+newn s84 | FIND earns too much | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 94 of 94 at 172.43 h, takes 18.263 h | steps for GP 431 min bring 33057, 33726 left at the end
+newn s84 | FIND trains more than needed | g7 st29 | Attack 90 + Strength 90 + Defence 90 hop 0 | step 9 of 94 at 1.64 h, takes 0.686 h | Astrology to 45, needed 40, 87 min in all
+newn s84 | g7 st29 | Attack 90 + Strength 90 + Defence 90 | first slots 67>68>72>82 6.1 s 216.2 h, 7 plans, 190.7 h 94 steps (of the first 20: 1 under a minute, 0 twice) | 65 s
+newn s84 | FOUND in 94 steps: [["collects too much",1],["earns too much",1],["trains more than needed",1]]
+newn s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.1 s, anew 0 s, 66 s of CPU
+news s81 | STAGES 3.2 s first 97.47 | 13.6 s better 94.55 | 21.3 s better 93.79 | 25.5 s better 78.14 | 30.6 s better 77.94 | 39.5 s better 77.76 | 60.3 s done 77.82
+news s81 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 41 of 76 at 44.93 h, takes 0.21 h | differs in stock: Iron_Ore&Copper_Ore until {"t":"xp","skill":"Mining","xp":11287.44959509053,"level":28} (12.6 min), then Iron_Ore&Copper_Ore until {"t":"xp","skill":"Mining","xp":13363,"level":30} (6.7 min)
+news s81 | FIND same twice | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 48 of 76 at 45.68 h, takes 0.013 h | differs in stock,inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":243} (0.8 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":12312} (40.2 min)
+news s81 | FIND earns too much | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 76 of 76 at 77.58 h, takes 0.245 h | steps for GP 698 min bring 2496325, 6799127 left at the end
+news s81 | FIND trains more than needed | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 hop 0 | step 42 of 76 at 45.14 h, takes 0.111 h | Mining to 33, needed 30, 19 min in all
+news s81 | g2 stC52 | Summoning 70 + Thieving 80 + Woodcutting 80 | first slots 68>69>75 3.2 s 97.5 h, 7 plans, 77.8 h 76 steps (of the first 20: 1 under a minute, 5 twice) | 61 s
+news s81 | FOUND in 76 steps: [["same twice",2],["earns too much",1],["trains more than needed",1]]
+news s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 3.2 s, anew 0 s, 62 s of CPU
+
