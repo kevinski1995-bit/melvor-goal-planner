@@ -5,7 +5,7 @@ R={}; bad=[]; crash=[]
 for f in [x for d in sys.argv[1].split(',') for x in glob.glob(d if '*' in d else d+'/check-*.txt')]:
     cur=None; buf=collections.defaultdict(list)
     for l in open(f,errors='replace'):
-        m=re.match(r'(old|bank|chap|fix|tab|sol|new)([a-z]) s(\d+) \| (.*)',l)
+        m=re.match(r'(old|bank|chap|fix|tab|sol|new|bax|bay|baz|ups)([a-z]) s(\d+) \| (.*)',l)
         if not m: continue
         lab,let,seed,rest=m[1],m[2],int(m[3]),m[4]
         k=(lab,let,seed)
@@ -19,12 +19,13 @@ for f in [x for d in sys.argv[1].split(',') for x in glob.glob(d if '*' in d els
 print(len(R),'runs',len(bad),'bad',len(crash),'crash'); 
 for b in (bad+crash)[:8]: print('  ',b)
 det='-v' in sys.argv
-for new in [x for x in ('bank','chap','fix','tab','sol','new') if any(k[0]==x for k in R)]:
-    print('==',new,'against old'); allv=[]
+BASE=__import__('os').environ.get('BASE','old')
+for new in [x for x in ('bank','chap','fix','tab','sol','new','bax','bay','baz','ups') if x!=BASE and any(k[0]==x for k in R)]:
+    print('==',new,'against',BASE); allv=[]
     for let in sorted({k[1] for k in R}):
         per=collections.defaultdict(list)
         for (lab,l,c,s),v in R.items():
-            if lab==new and l==let and ('old',l,c,s) in R: o=R[('old',l,c,s)]; per[c].append((s,(v[2]/o[2]-1)*100,(v[1]/o[1]-1)*100,v[0]-o[0],o,v))
+            if lab==new and l==let and (BASE,l,c,s) in R: o=R[(BASE,l,c,s)]; per[c].append((s,(v[2]/o[2]-1)*100,(v[1]/o[1]-1)*100,v[0]-o[0],o,v))
         if not per: continue
         m=[sum(x[1] for x in v)/len(v) for v in per.values()]; m1=[sum(x[2] for x in v)/len(v) for v in per.values()]; dt=[x[3] for v in per.values() for x in v]; allv+=m
         print(f' {let}: {len(per)} cases {sum(map(len,per.values()))} pairs | end {sum(m)/len(m):+.2f} % first plan {sum(m1)/len(m1):+.2f} % first plan later by {sum(dt)/len(dt):+.1f} s (max {max(dt):+.1f})')

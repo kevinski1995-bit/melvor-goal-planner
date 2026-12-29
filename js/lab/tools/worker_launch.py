@@ -449,4 +449,29 @@ r("if (!brisk && best && (best.genes.length > 300 || best.T >= 1.5e6) && !torn) 
 r("if (!brisk && best && !torn && best.genes.length <= 300 && best.T < 1.5e6)","if (!brisk && best && !torn && best.genes.length <= %d && best.T < 1.5e6)"%MANY)
 r("if (best.genes.length > 300 || best.T >= 1.5e6) { long = true; limit = P.loot } }","if (best.genes.length > %d || best.T >= 1.5e6) { long = true; limit = P.loot } }"%MANY)
 r("(secs, kinds) => { if (best.genes.length > 300) return false;","(secs, kinds) => { if (best.genes.length > %d) return false;"%MANY)
+# many things at once: all the beginnings first, then the one action for what is missing at the end of the best of them, and up to three beginnings go into the race (launch), not only the shortest one. Which one is the best shows only after the superfluous steps are gone: kko's 28 goals
+# began with 633 or with 669 h, depending on how far the seconds went
+a=s.index("      const l = [0, 1].flatMap(n => m.goals.map(g => ground(g, n) || (n ? null : one(g)))"); b=s.index("return best ? [{ n: m.goals.length, l: best.genes.map(x => C.to(x)) }] : []",a); s=s[:a]+"""      const l = [0, 1].flatMap(n => m.goals.map(g => ground(g, n) || (n ? null : one(g))).filter(z => z && seeds[z[0]] && z[1] && z[1] <= 300).sort((a, b) => b[2] - a[2]).slice(0, n ? 3 : 4)), t0 = Date.now(), was = P.due, most = m.goals.length > 8 ? 9000 : 4000, found = []
+      const mend = (q, secs) => { P.due = Date.now() + 1000 * secs; try { return P.repair(q, Infinity, 0, 600) } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] bases', e && e.stack || e); return false } finally { P.due = was } }
+      for (const z of new Map(l.map(z => [z[0] + ' ' + z[1], z])).values()) { if (Date.now() - t0 > most) break; const g0 = from(seeds[z[0]].slice(0, z[1])), q = P.plan(g0); if (mend(q, 3)) found.push({ q, s: P.score(q), end: q.genes.findLastIndex(x => x.k === 'do' && g0.includes(x)), of: found.length }) }
+      const all = found.slice(); for (const f of found.slice().sort((a, b) => a.s - b.s)) { if (Date.now() - t0 > 1.2 * most) break; const { q, end } = f
+        /* what is still missing at the end of that beginning is often there at once with one action (Bob the Farmer has every seed), while the repair takes the quickest one for each thing, one after the other: that action until the slowest of them is there */
+        const st = end >= 0 && q.snap[end + 1][1], miss = st ? P.goal.items.filter(([i, n]) => st.items[i] < n - 1e-6) : []; if (miss.length < 2) continue; const by = new Map(), low = new Map()
+        for (const [i, n] of miss) { let b = 1e9; for (const s of P.src(st, 'item', i) || []) { if (s[2] && s[2].some(r => !P.has(st, r))) continue; const t = (n - st.items[i]) * s[1], k = s[0].key + '|' + (s[3] || 0), e = by.get(k) || { l: [], t: 0 }; by.set(k, e); b = Math.min(b, t); if (!e.l.includes(i)) e.l.push(i); if (t > e.t) Object.assign(e, { t, s, i, n }) } low.set(i, b) }
+        const ways = [...by.values()].filter(e => e.l.length > 1); for (const e of ways) e.sum = e.t + miss.reduce((a, z) => a + (e.l.includes(z[0]) ? 0 : low.get(z[0])), 0); const rank = new Set([...ways.slice().sort((a, b) => b.l.length - a.l.length || a.t - b.t).slice(0, 2), ...ways.slice().sort((a, b) => a.sum - b.sum).slice(0, 1)])      // (what a thief gets is priced for a new character, so not by the time alone)
+        const mix = P.jointly ? P.jointly(st, miss) : null; if (mix) { const p3 = P.plan([...q.genes.slice(0, end + 1).map(x => ({ ...x })), ...mix]); if (mend(p3, 2)) all.push({ q: p3, s: P.score(p3), of: f.of }) }      // the best mix of actions for all of them
+        for (const e of rank) { const p2 = P.plan([...q.genes.slice(0, end + 1).map(x => ({ ...x })), P.do(e.s, ['have', e.i, e.n])]); if (mend(p2, 2)) all.push({ q: p2, s: P.score(p2), of: f.of }) }
+      }
+      const out = []; for (const a of all.sort((a, b) => a.s - b.s)) if (out.length < BASES && a.s < 1.12 * all[0].s && !out.some(o => o.of === a.of)) out.push(a)
+      return out.map((a, base) => ({ n: m.goals.length, l: a.q.genes.map(x => C.to(x)), base }))"""+s[b+len("return best ? [{ n: m.goals.length, l: best.genes.map(x => C.to(x)) }] : []"):]
+s=s.replace("BASES",__import__('os').environ.get('BASES','2'))
+r("if (z && z.from) out.push({ l: c.l, t: z.from.T / par })","if (z && z.from) out.push({ l: c.l, t: z.from.T / par, base: c.base })")
+r("P.beyond = !!lead) ? [lead]","P.beyond = !!lead) ? [lead, ...good[0].base === undefined ? [] : good.slice(1).filter(c => c.base !== undefined).map(c => c.l)]")
+# strive instead of grind up to 450 steps also for plans over 416 h: with 28 goals of kko (600 h, 100 to 220 steps) grind stood still at 588 h (its pieces work on long steps), strive came to 468 to 490 h in the same 45 s
+LONG=__import__('os').environ.get('LONG','6e6'); assert s.count('1.5e6')==4; s=s.replace('1.5e6',LONG)
+# fewer than ten places free at the start: the quickest way to money first (upfront), before a plan is shown
+r("spared = RESERVE; const more = !!P.early_","spared = RESERVE; if (P.upfront && !P.extra) try { best = P.upfront(best, stage === 'first' ? 2 : 3) } catch (e) { P.fore = null; console.warn('[Goal Planner] upfront', e && e.stack || e) } const more = !!P.early_")
+r("p.slotsBy = P.slotsBy; p.beyond","p.slotsBy = P.slotsBy; p.fore = P.fore; p.beyond")
+# the steps for money of the first hours: the action that has the money there soonest (quickpay)
+r("console.error('groom', e) } tell();","console.error('groom', e) } if (P.quickpay && !P.extra) try { best = P.quickpay(best, stage === 'first' ? 0.6 : stage === 'done' ? 2 : 1) } catch (e) { console.warn('[Goal Planner] quickpay', e && e.stack || e) } tell();")
 open(p,'w').write(s); print('ok')

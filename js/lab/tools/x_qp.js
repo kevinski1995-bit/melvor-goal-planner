@@ -1,0 +1,2 @@
+'use strict'
+module.exports = ({ P, p, T, out, H }) => { const t = Date.now(), f = p => p.genes.map((x, k) => x.k === 'do' && x.u[0] === 'gp' && p.snap[k][0] < 24 * H ? (p.snap[k][0] / H).toFixed(1) + ' ' + x.a.split(':').pop() + ' ' + ((p.snap[k + 1][0] - p.snap[k][0]) / 60).toFixed(0) + 'm' : '').filter(x => x).join(' | '); out((p.T / H).toFixed(2), f(p)); const q = P.quickpay(p, +(process.env.SECS || 1)); out((q.T / H).toFixed(2), f(q)); out(Date.now() - t, 'ms', JSON.stringify(P.paying_)) }

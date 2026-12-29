@@ -1,0 +1,5 @@
+'use strict'
+/* what harness tries on plan p, one line each */
+module.exports = ({ P, p, out, nm, H }) => { P.leash = 0; const t0 = Date.now(), cn = x => { const A = P.act(x.a); return A.combos ? (A.combos[x.c || 0] || {}).name || '-' : 'var ' + (P.vars[x.c || 0] || {}).name }
+  let last = Date.now(); globalThis.HLOG = (p, k, x, c, l, ok, q) => { const n = Date.now(), D = p.snap[k + 1][0] - p.snap[k][0]; out(((n - t0) / 1000).toFixed(1) + 's', ((n - last)) + 'ms', 'at', (p.snap[k][0] / H).toFixed(0), (D / H).toFixed(1) + 'h', x.a.replace(/melvor\w:/g, ''), '|', cn(x), '->', cn({ ...x, c }), '|', ok ? (p.T / H).toFixed(2) + ' > ' + (q.T / H).toFixed(2) : 'NO ' + (q.why ? JSON.stringify([q.why.kind, q.why.k, q.why.what, q.why.amt]).slice(0, 80) : P.why ? JSON.stringify([P.why.kind, P.why.k, P.why.what]) : '')); last = Date.now() }
+  const q = P.harness(p, t0 + 1000 * +(process.env.SECS || 8)); out('harness', (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), ((Date.now() - t0) / 1000).toFixed(1) + ' s') }
