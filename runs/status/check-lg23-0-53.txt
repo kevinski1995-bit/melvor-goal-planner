@@ -1,0 +1,127 @@
+0 2026-12-29T15:56:22 machine 30
+grpb s83 | STAGES 12.5 s first 864.58 | 24.4 s better 863.55 | 80 s better 874.84 | 97.2 s better 872.40 | 109.3 s done 871.86
+grpb s83 | FIND bank over full | g4 kko | all 90 hop 0 | step 175 of 785 at 93.83 h, takes 1.955 h | 86 of 85
+grpb s83 | FIND bank over full | g4 kko | all 90 hop 0 | step 177 of 785 at 95.78 h, takes 0.482 h | 86 of 85
+grpb s83 | FIND bank over full | g4 kko | all 90 hop 0 | step 178 of 785 at 96.27 h, takes 2.196 h | 86 of 85
+grpb s83 | FIND bank over full | g4 kko | all 90 hop 0 | step 180 of 785 at 98.46 h, takes 0.001 h | 86 of 85
+grpb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 66 of 785 at 39.87 h, takes 0.062 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132394.47217163903,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+grpb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 212 of 785 at 114.83 h, takes 1.525 h | differs in product: Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332,"level":90} (91.5 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+grpb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 271 of 785 at 181.77 h, takes 0.529 h | differs in stock: Normal until {"t":"item","item":"Normal_Logs","qty":987} (31.7 min), then Normal until {"t":"item","item":"Normal_Logs","qty":4361} (98.2 min)
+grpb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 273 of 785 at 183.93 h, takes 0.026 h | differs in stock sells Herblore_Potion_IV 271: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":740} (1.6 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":2467} (5.8 min)
+grpb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 248 of 785 at 161.32 h, takes 0 h | MARAUDER until {"t":"gp","qty":501} 1.7 s, n 1.0
+grpb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 780 of 785 at 867.18 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+grpb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 227 of 785 at 143.71 h, takes 0.901 h | cleared:Undead_Graveyard 25, left over 25, 54 min
+grpb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 368 of 785 at 326.94 h, takes 0.003 h | Adamantite_Bar 61219, left over 23398, 245 min
+grpb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 663 of 785 at 658.12 h, takes 0.687 h | Yew_Longbow_U 1632, left over 559, 14 min
+grpb s83 | FIND earns too much | g4 kko | all 90 hop 0 | step 785 of 785 at 868.06 h, takes 3.798 h | steps for GP 5569 min bring 50375769, 12901424 left at the end
+grpb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 173 of 785 at 93.67 h, takes 0.162 h | Crafting_Potion_II: 9 sold at step 173, 9.7 min to collect 293
+grpb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 294 of 785 at 278.01 h, takes 0.025 h | Herblore_Potion_IV: 271 sold at step 274, 1.5 min to collect 5776
+grpb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 490 of 785 at 458.66 h, takes 0.236 h | Adamantite_Bar: 1 sold at step 472, 14.2 min to collect 921
+grpb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 520 of 785 at 493.97 h, takes 0.393 h | Mithril_Bar: 1 sold at step 472, 23.6 min to collect 2478
+grpb s83 | g4 kko | all 90 | first slots 48>11>47>65>81>97>126 12.5 s 864.6 h, 5 plans, 871.9 h 785 steps (of the first 20: 0 under a minute, 1 twice) | 110 s
+grpb s83 | FOUND in 785 steps: [["bank over full",8],["same twice",14],["tiny step",2],["collects too much",3],["earns too much",1],["sold, then collected",10]]
+grpb s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 12.5 s, anew 0 s, 112 s of CPU
+roam25 | FIND same twice | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 76 of 288 at 17.99 h, takes 0.042 h | differs in inp,product,each: SuperheatII until {"t":"item","item":"Bronze_Bar","qty":403} (2.5 min), then SuperheatII until {"t":"item","item":"Iron_Bar","qty":466} (6.4 min)
+roam25 | FIND same twice | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 192 of 288 at 50.96 h, takes 0.01 h | differs in inp,each,easy: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":793} (0.6 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":1952} (3.9 min)
+roam25 | FIND same twice | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 196 of 288 at 51.09 h, takes 0.054 h | differs in prayers,easy: combat:Plant:Stab until {"t":"time"} (3.3 min), then combat:Plant:Stab until {"t":"time"} (3.4 min)
+roam25 | FIND same twice | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 248 of 288 at 70.24 h, takes 0.006 h | differs in stock: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":766} (0.3 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":913} (0.5 min)
+roam25 | FIND to and fro | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 231 of 288 at 67.8 h, takes 0.018 h | Fire_Rune / Air_Rune 1.1 0.7 0.1 0.1 min
+roam25 | FIND tiny step | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 99 of 288 at 21.09 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+roam25 | FIND collects too much | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 95 of 288 at 20.66 h, takes 0.095 h | Coal_Ore 485, left over 478, 6 min
+roam25 | FIND sold, then collected | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 84 of 288 at 18.24 h, takes 0.356 h | Potatoes: 4 sold at step 62, 21.4 min to collect 428
+roam25 | FIND sold, then collected | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 236 of 288 at 68.21 h, takes 0.037 h | Potatoes: 4 sold at step 209, 2.2 min to collect 453
+roam25 | FIND sold, then collected | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 0 | step 250 of 288 at 70.25 h, takes 0.05 h | Raw_Shark: 34 sold at step 138, 3.0 min to collect 36
+roam25 | LONE {"from":347256.79421622003,"why":""}
+roam25 | FIND tiny step | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 1 | step 60 of 265 at 17.76 h, takes 0 h | Raw_Shark until {"t":"gp","qty":184403} 0.6 s, n 1.0
+roam25 | FIND tiny step | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 1 | step 97 of 265 at 22.75 h, takes 0.003 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 9.1 s, n 4.5
+roam25 | FIND tiny step | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 1 | step 101 of 265 at 23.17 h, takes 0 h | GOLBIN until {"t":"gp","qty":355} 0.6 s, n 1.0
+roam25 | FIND collects too much | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 1 | step 93 of 265 at 22.33 h, takes 0.1 h | Coal_Ore 482, left over 448, 6 min
+roam25 | FIND sold, then collected | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 1 | step 82 of 265 at 19.95 h, takes 0.356 h | Potatoes: 21 sold at step 61, 21.4 min to collect 428
+roam25 | FIND bought for nobody | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 1 | step 184 of 265 at 49.34 h, takes 0 h | Thieving_Gloves
+roam25 | FIND bought for nobody | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 1 | step 184 of 265 at 49.34 h, takes 0 h | Thieving_Gloves
+roam25 | FIND bought for nobody | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 1 | step 184 of 265 at 49.34 h, takes 0 h | Thieving_Gloves
+roam25 | LONE {"from":326750.13038634806,"why":""}
+roam25 | FIND collects too much | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 2 | step 78 of 260 at 30.76 h, takes 0.485 h | Potatoes 1589, left over 470, 10 min
+roam25 | FIND collects too much | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 hop 2 | step 87 of 260 at 32.33 h, takes 0.101 h | Coal_Ore 506, left over 474, 6 min
+roam25 | g25 kko | own astro:Deedree:s2:3 + all 50 + mastery Blue_Dhide_Vambraces 60 | first slots 48>61 7.2 s 115.4 h, 5 plans, 97.0 h 288 steps (of the first 20: 0 under a minute, 2 twice) | 8! slots 61>51: 96.8 -> 94.6 (3.7 s) | in 11: 91.8 -> 85.2 (1.4 s) | 71 s
+roam25 | FIND earns too much | g137 new pools | mastery Black_Dhide_Body 99 hop 0 | step 127 of 127 at 81.46 h, takes 38.045 h | steps for GP 112 min bring 92978, 184146 left at the end
+roam25 | FIND to and fro | g137 new pools | mastery Black_Dhide_Body 99 hop 1 | step 84 of 141 at 10.18 h, takes 0.026 h | MAN / Green_Dhide_Body 1.5 1.5 1.4 2.1 min
+roam25 | FIND earns too much | g137 new pools | mastery Black_Dhide_Body 99 hop 1 | step 141 of 141 at 76.38 h, takes 34.501 h | steps for GP 14 min bring 13887, 269744 left at the end
+roam25 | FIND to and fro | g137 new pools | mastery Black_Dhide_Body 99 hop 2 | step 65 of 117 at 8.95 h, takes 0.026 h | MAN / Green_Dhide_Body 1.6 1.5 1.4 2.1 min
+roam25 | g137 new pools | mastery Black_Dhide_Body 99 | first 4.4 s 119.5 h, 3 plans, 119.5 h 127 steps (of the first 20: 4 under a minute, 6 twice) | in 18*!: 110.4 -> 110.9 (3.7 s) | 23*! slots 0>6: 109.7 -> 108.7 (1.4 s) | 23 s
+roam25 | g249 item_Lethal_Toxins_Potion_I step 1 of 40 pools | Astrology 80 | first 1.3 s 30.4 h, 3 plans, 30.4 h 8 steps | 1: 30.2 -> 30.2 (0.1 s) | in 0*!: 30.1 -> 30.1 (0.1 s) | 17 s
+roam25 | FOUND in 1220 steps: [["same twice",15],["to and fro",3],["tiny step",7],["collects too much",4],["sold, then collected",16],["bought for nobody",3],["earns too much",2]]
+roam25 | games 3 plans anew 6 bad 0 longer 0 mean change -1.19 %, small steps 4, played after a repair 0, twice 8, slowest first plan 7.2 s, anew 3.7 s, 113 s of CPU
+roam97 | FIND two in one slot | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 288 of 300 at 481.88 h, takes 16.365 h | Platebody: Black_Dhide_Body_U and Adamant_Platebody_T_G for dungeon:Water_God_Dungeon:Slash until {"t":"item","item":"Cloudburst_Staff","qty":1}
+roam97 | FIND two in one slot | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 288 of 300 at 481.88 h, takes 16.365 h | Platelegs: Black_Dhide_Chaps_U and Ragnar_God_Platelegs for dungeon:Water_God_Dungeon:Slash until {"t":"item","item":"Cloudburst_Staff","qty":1}
+roam97 | FIND two in one slot | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 288 of 300 at 481.88 h, takes 16.365 h | Amulet: Silver_Ruby_Necklace and Silver_Topaz_Necklace for dungeon:Water_God_Dungeon:Slash until {"t":"item","item":"Cloudburst_Staff","qty":1}
+roam97 | FIND two in one slot | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 292 of 300 at 498.63 h, takes 0.217 h | Platebody: Adamant_Platebody_T_G and Black_Dhide_Body_U for dungeon:Into_the_Mist/mob:Block until {"t":"item","item":"cleared:Into_the_Mist/mob","qty":21}
+roam97 | FIND tiny step | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 20 of 300 at 1.97 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":1584.001,"level":12} 3.8 s, n 1.9
+roam97 | FIND tiny step | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 54 of 300 at 7.35 h, takes 0.004 h | Chicken until {"t":"xp","skill":"Cooking","xp":3115,"level":17} 14.7 s, n 1.8
+roam97 | FIND collects too much | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 161 of 300 at 94.08 h, takes 0.502 h | cleared:Undead_Graveyard 25, left over 25, 30 min
+roam97 | FIND collects too much | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 227 of 300 at 253.98 h, takes 0.249 h | cleared:Air_God_Dungeon 1, left over 1, 15 min
+roam97 | FIND collects too much | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 231 of 300 at 257.2 h, takes 0.467 h | cleared:Water_God_Dungeon 1, left over 1, 28 min
+roam97 | FIND collects too much | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 241 of 300 at 259.24 h, takes 0.545 h | cleared:Earth_God_Dungeon 1, left over 1, 33 min
+roam97 | FIND earns too much | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 300 of 300 at 500.73 h, takes 0.151 h | steps for GP 1269 min bring 242486, 13982083 left at the end
+roam97 | FIND sold, then collected | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 32 of 300 at 2.7 h, takes 1.116 h | Stardust: 4 sold at step 12, 67.0 min to collect 150
+roam97 | FIND sold, then collected | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 60 of 300 at 9.39 h, takes 2.158 h | Golden_Stardust: 1 sold at step 12, 129.5 min to collect 100
+roam97 | FIND sold, then collected | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 138 of 300 at 58.88 h, takes 3.386 h | Amulet_of_Strength: 1 sold at step 110, 203.2 min to collect 100
+roam97 | FIND sold, then collected | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 145 of 300 at 63.24 h, takes 0.125 h | Silver_Ore: 3 sold at step 130, 7.5 min to collect 179
+roam97 | FIND trains more than needed | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 59 of 300 at 7.54 h, takes 1.842 h | Astrology to 64, needed 60, 169 min in all
+roam97 | FIND trains more than needed | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 89 of 300 at 19.61 h, takes 0.186 h | Mining to 54, needed 50, 39 min in all
+roam97 | FIND trains more than needed | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 0 | step 200 of 300 at 214.25 h, takes 4.187 h | Runecrafting to 68, needed 65, 254 min in all
+roam97 | FIND tiny step | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 1 | step 17 of 296 at 1 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":1584.001,"level":12} 3.8 s, n 1.9
+roam97 | FIND earns too much | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 1 | step 296 of 296 at 478.81 h, takes 0.37 h | steps for GP 1197 min bring 237844, 13364425 left at the end
+roam97 | FIND trains more than needed | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 1 | step 86 of 296 at 18.71 h, takes 0.155 h | Mining to 54, needed 50, 37 min in all
+roam97 | FIND tiny step | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 2 | step 14 of 288 at 0.92 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":1584.001,"level":12} 3.8 s, n 1.9
+roam97 | FIND earns too much | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist hop 2 | step 288 of 288 at 457.13 h, takes 0.37 h | steps for GP 1184 min bring 250692, 13368145 left at the end
+roam97 | g97 mast_Seahorse50 step 24 of 33 | 1x Into_the_Mist | first slots 0>6>15>30>34>41>58>64>76 24.2 s 505.6 h, 3 plans, 500.9 h 300 steps (of the first 20: 6 under a minute, 1 twice) | 2: 499.9 -> 479.2 (9.6 s) | 1! slots 76>77: 479.1 -> 457.5 (4 s) | 98 s
+roam97 | FIND same twice | g209 mast_Water_Expert_Wizard_Robes50 step 14 of 44 pools | Strength 70 + own astro:Hyden:s1:1 hop 0 | step 43 of 94 at 73.33 h, takes 0.568 h | differs in stock,food,ch,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":245} (34.1 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":319} (8.9 min)
+roam97 | FIND same twice | g209 mast_Water_Expert_Wizard_Robes50 step 14 of 44 pools | Strength 70 + own astro:Hyden:s1:1 hop 0 | step 72 of 94 at 75.56 h, takes 0.327 h | differs in easy,prayers,ch: combat:Tentacle:Slash until {"t":"time"} (19.6 min), then combat:Tentacle:Slash until {"t":"item","item":"currency:SlayerCoins","qty":5084} (34.2 min)
+roam97 | FIND earns too much | g209 mast_Water_Expert_Wizard_Robes50 step 14 of 44 pools | Strength 70 + own astro:Hyden:s1:1 hop 0 | step 94 of 94 at 93.2 h, takes 3.192 h | steps for GP 416 min bring 0, 58472 left at the end
+roam97 | FIND same twice | g209 mast_Water_Expert_Wizard_Robes50 step 14 of 44 pools | Strength 70 + own astro:Hyden:s1:1 hop 1 | step 42 of 93 at 73.23 h, takes 0.568 h | differs in stock,food,ch,meal: combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":245} (34.1 min), then combat:Cow:Slash until {"t":"item","item":"Raw_Beef","qty":319} (8.9 min)
+roam97 | FIND same twice | g209 mast_Water_Expert_Wizard_Robes50 step 14 of 44 pools | Strength 70 + own astro:Hyden:s1:1 hop 1 | step 71 of 93 at 75.46 h, takes 0.327 h | differs in easy,prayers,ch: combat:Tentacle:Slash until {"t":"time"} (19.6 min), then combat:Tentacle:Slash until {"t":"item","item":"currency:SlayerCoins","qty":5084} (34.2 min)
+roam97 | g209 mast_Water_Expert_Wizard_Robes50 step 14 of 44 pools | Strength 70 + own astro:Hyden:s1:1 | first slots 0>12 2.2 s 97.1 h, 3 plans, 96.4 h 94 steps (of the first 20: 0 under a minute, 7 twice) | 1*: 96.3 -> 96.3 (0.8 s) | 12: 82.0 -> 82.0 (0.8 s) | 48 s
+roam97 | FIND part of a piece | g321 mast_Mithril_Gloves50 step 28 of 30 pools | 5000000 GP + mastery Herring 99 + mastery Iron_Arrowtips 80 + Slayer 80 + own astro:Ameria:u1:2 hop 0 | step 1 of 172 at 0 h, takes 0.402 h | 0.94 Adamant_Boots
+roam97 | LONE {"from":676325.5989011697,"why":""}
+roam97 | LONE {"from":662267.5668330464,"why":""}
+roam97 | FIND bank over full | g321 mast_Mithril_Gloves50 step 28 of 30 pools | 5000000 GP + mastery Herring 99 + mastery Iron_Arrowtips 80 + Slayer 80 + own astro:Ameria:u1:2 hop 2 | step 136 of 159 at 72 h, takes 34.847 h | 47 of 46
+roam97 | g321 mast_Mithril_Gloves50 step 28 of 30 pools | 5000000 GP + mastery Herring 99 + mastery Iron_Arrowtips 80 + Slayer 80 + own astro:Ameria:u1:2 | first slots 0>17>22>28>35 14 s 197.3 h, 4 plans, 189.0 h 172 steps (of the first 20: 0 under a minute, 1 twice) | 2* slots 35>43: 188.6 -> 187.7 (2.6 s) | in 3: 184.0 -> 183.3 (1.5 s) | 101 s
+roam97 | FOUND in 1654 steps: [["two in one slot",27],["tiny step",5],["collects too much",16],["earns too much",6],["sold, then collected",19],["trains more than needed",12],["same twice",11],["part of a piece",1],["bank over full",1]]
+roam97 | games 3 plans anew 6 bad 0 longer 0 mean change -0.83 %, small steps 6, played after a repair 0, twice 9, slowest first plan 24.2 s, anew 9.6 s, 250 s of CPU
+grpn s83 | STAGES 6.4 s first 162.67 | 30 s better 161.90 | 60.3 s better 161.43 | 60.5 s done 161.43
+grpn s83 | FIND collects too much | g10 st29 | pool Fishing 10925000 + pool Woodcutting 2250000 + pool Mining 2750000 hop 0 | step 5 of 33 at 0.07 h, takes 0.383 h | Burnt_Cave_Fish 1, left over 1, 23 min
+grpn s83 | FIND bought for nobody | g10 st29 | pool Fishing 10925000 + pool Woodcutting 2250000 + pool Mining 2750000 hop 0 | step 25 of 33 at 104.84 h, takes 0 h | Gem_Gloves
+grpn s83 | g10 st29 | pool Fishing 10925000 + pool Woodcutting 2250000 + pool Mining 2750000 | first 6.4 s 162.7 h, 4 plans, 161.4 h 33 steps (of the first 20: 3 under a minute, 3 twice) | 61 s
+grpn s83 | FOUND in 33 steps: [["collects too much",1],["bought for nobody",1]]
+grpn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 3, slowest first plan 6.4 s, anew 0 s, 62 s of CPU
+grpu s84 | STAGES 6.5 s first 388.18 | 24.7 s better 387.11 | 30.5 s better 377.35 | 34.8 s better 376.26 | 39.1 s better 375.14 | 44.1 s better 373.97 | 48.8 s better 373.14 | 60.8 s better 372.71 | 61.4 s done 372.71
+grpu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 46 of 133 at 25.96 h, takes 0.005 h | differs in stock: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":448} (0.3 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":1910} (4.9 min)
+grpu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 79 of 133 at 45.91 h, takes 1.002 h | differs in stock: Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":7142111.895361428,"level":92} (60.1 min), then Raw_Manta_Ray until {"t":"xp","skill":"Fishing","xp":8771558,"level":95} (423.9 min)
+grpu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 86 of 133 at 70.81 h, takes 0.999 h | differs in stock sells Raw_Manta_Ray 138,Shark 3,Diamond 20,Manta_Ray 2109: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":24250} (59.9 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":42886} (62.1 min)
+grpu s84 | FIND earns too much | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 133 of 133 at 316.09 h, takes 56.622 h | steps for GP 1681 min bring 0, 60584 left at the end
+grpu s84 | FIND sold, then collected | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 88 of 133 at 72.85 h, takes 8.35 h | Raw_Manta_Ray: 138 sold at step 87, 501.0 min to collect 11414
+grpu s84 | g4 st29 | pool Firemaking 4275000 + Summoning 99 | first slots 67>74 6.5 s 388.2 h, 9 plans, 372.7 h 133 steps (of the first 20: 1 under a minute, 0 twice) | 62 s
+grpu s84 | FOUND in 133 steps: [["same twice",3],["earns too much",1],["sold, then collected",1]]
+grpu s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.5 s, anew 0 s, 63 s of CPU
+grpz s83 | STAGES 14.3 s first 45.86 | 18.2 s better 45.29 | 22.5 s better 45.24 | 40.8 s better 39.85 | 45 s better 39.42 | 49.2 s better 39.22 | 57.8 s better 39.11 | 60.2 s better 39.07 | 60.4 s done 39.07
+grpz s83 | FIND earns too much | g4 st29 | 200 Oxilyme_Seed + 200 Lemontyle_Seed + 200 Pigtayle_Seed + 200 Willow_Tree_Seed + 200 Snape_Grass_Seed + 200 Sweetcorn_Seed + 200 Mantalyme_Seed + 200 Carrot_Seeds + 200 Strawberry_Seed + 200 Cabbage_Seed + 200 Maple_Tree_Seed + 200 Watermelon_Seed + Thieving 80 hop 0 | step 39 of 39 at 29.37 h, takes 9.697 h | steps for GP 243 min bring 1098963, 8814560 left at the end
+grpz s83 | g4 st29 | 200 Oxilyme_Seed + 200 Lemontyle_Seed + 200 Pigtayle_Seed + 200 Willow_Tree_Seed + 200 Snape_Grass_Seed + 200 Sweetcorn_Seed + 200 Mantalyme_Seed + 200 Carrot_Seeds + 200 Strawberry_Seed + 200 Cabbage_Seed + 200 Maple_Tree_Seed + 200 Watermelon_Seed + Thieving 80 | first 14.3 s 45.9 h, 9 plans, 39.1 h 39 steps (of the first 20: 1 under a minute, 9 twice) | 61 s
+grpz s83 | FOUND in 39 steps: [["earns too much",1]]
+grpz s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 9, slowest first plan 14.3 s, anew 0 s, 63 s of CPU
+owng s81 | STAGES 2 s first 19.15 | 6.2 s better 19.00 | 10.3 s better 18.81 | 37 s better 18.71 | 40.1 s done 18.71
+owng s81 | g12 m_thief-gp5m | 5000000 GP | first 2 s 19.2 h, 5 plans, 18.7 h 5 steps (of the first 20: 0 under a minute, 1 twice) | 40 s
+owng s81 | FOUND in 5 steps: []
+owng s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2 s, anew 0 s, 42 s of CPU
+upsg s84 | STAGES 7.3 s first 65.99 | 13.7 s better 66.03 | 50 s done 66.01
+upsg s84 | FIND tiny step | g1 new | all 50 hop 0 | step 1 of 268 at 0 h, takes 0.004 h | Deedree until {"t":"gp","qty":101} 14.6 s, n 4.9
+upsg s84 | FIND tiny step | g1 new | all 50 hop 0 | step 35 of 268 at 5.63 h, takes 0.002 h | Shrimp until {"t":"xp","skill":"Cooking","xp":388.001,"level":5} 6.8 s, n 3.4
+upsg s84 | FIND tiny step | g1 new | all 50 hop 0 | step 84 of 268 at 18.46 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":184718} 7.8 s, n 1.9
+upsg s84 | FIND tiny step | g1 new | all 50 hop 0 | step 133 of 268 at 24.77 h, takes 0.001 h | Iron_Platebody until {"t":"xp","skill":"Smithing","xp":10824,"level":28} 5.3 s, n 2.7
+upsg s84 | FIND collects too much | g1 new | all 50 hop 0 | step 222 of 268 at 45.96 h, takes 0.479 h | Barbarian_Gloves 0, left over 1, 29 min
+upsg s84 | FIND sold, then collected | g1 new | all 50 hop 0 | step 116 of 268 at 21.67 h, takes 0.4 h | Potatoes: 9 sold at step 76, 24.0 min to collect 428
+upsg s84 | FIND sold, then collected | g1 new | all 50 hop 0 | step 259 of 268 at 64.13 h, takes 0.14 h | Potatoes: 4 sold at step 234, 8.4 min to collect 413
+upsg s84 | g1 new | all 50 | first slots 0>31>33 7.3 s 66.0 h, 3 plans, 66.0 h 268 steps (of the first 20: 4 under a minute, 3 twice) | 50 s
+upsg s84 | FOUND in 268 steps: [["tiny step",5],["collects too much",1],["sold, then collected",2]]
+upsg s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 3, slowest first plan 7.3 s, anew 0 s, 52 s of CPU
+
