@@ -427,7 +427,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   /* the charges of the gloves can be used up a little before the step ends, since the plan counts in means: one more pack then, once in a step. With another pair for the end of the step they are meant to run out */
   function refill(b, part) {
     if (part > 0.98 || refilled === key) return; const l = b.gear || [], off = G.spare(l, b.passive), id = l.find((x) => G.charged(x) && !(game.itemCharges.getCharges(G.item(x)) > 0)); if (!id || off.length) return
-    const i = G.item(id), p = game.shop.purchases.find((x) => x.contains.itemCharges && x.contains.itemCharges.item === i); if (p && game.gp.amount >= gpOf(p, 1) && buy(p, 1)) refilled = key
+    const i = G.item(id), p = game.shop.purchases.find((x) => x.contains.itemCharges && x.contains.itemCharges.item === i), z = (b.needs || []).find((x) => x[0] === id); if (z && p && z[1] * (1 - part) < p.contains.itemCharges.quantity / 4) return      // a pack for a few last actions (Gem Gloves: 500'000 GP) is not worth it, the next search sees what is missing
+    if (p && game.gp.amount >= gpOf(p, 1) && buy(p, 1)) refilled = key
   }
 
   /* ---- while it runs */
