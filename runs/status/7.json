@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T15:23",
- "stage": "check",
+ "time": "2026-12-29T15:28",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 3.2,
- "free": 11.7,
+ "jobs": 1,
+ "load": 5.4,
+ "free": 7.8,
  "plans": [
-  "11:50:51 smith10    0.188 -> 0.188 h 6 blocks 16263  0.2",
-  "11:51:24 mast_Hard_Leather_Cowl99 49.922 -> 49.877 h 66 blocks 193",
-  "11:51:54 smith30    0.999 -> 0.999 h 12 blocks 3191"
+  "15:27:45 cook10     0.541 -> 0.541 h 6 blocks 8677",
+  "15:28:06 smith90    81.185 -> 79.195 h 176 blocks 736 | stretch 0.96/36 strive 0.89/45 tidy 0.07/10 sooner 0.06/15 hoist 0.00/4 guards 0.00/0 looks 0.00/1 forgo 0.00/2 invest 0.00/16 later 0.00/0 unload 0.00/0 coins 0.00",
+  "15:28:33 cook20     1.275 -> 1.275 h 8 blocks 17461 near 1.3"
  ]
 }
