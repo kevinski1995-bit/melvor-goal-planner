@@ -1,0 +1,39 @@
+0 2026-12-29T12:51:05 machine 18
+newy s82 | STAGES 4.3 s first 375.28 | 18.6 s better 357.75 | 37 s better 333.36 | 47.8 s better 332.83 | 57.9 s better 327.23 | 62.6 s better 325.11 | 67.3 s better 324.35 | 77 s better 323.66 | 101.9 s done 323.62
+newy s82 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 87 of 100 at 251.04 h, takes 0.808 h | Raw_Shark: 122 sold at step 32, 48.5 min to collect 1493
+newy s82 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 14 of 100 at 2.84 h, takes 0.307 h | Astrology to 55, needed 50, 95 min in all
+newy s82 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 35 of 100 at 12.68 h, takes 0.548 h | Mining to 30, needed 15, 33 min in all
+newy s82 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 68 of 100 at 141.82 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+newy s82 | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first 4.3 s 375.3 h, 9 plans, 323.6 h 100 steps (of the first 20: 0 under a minute, 2 twice) | 102 s
+newy s82 | FOUND in 100 steps: [["sold, then collected",1],["trains more than needed",3]]
+newy s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4.3 s, anew 0 s, 104 s of CPU
+roam106 | FIND same twice | g106 new | pool Woodcutting 4275000 + own astro:Vale:s1:3 hop 0 | step 9 of 25 at 0.62 h, takes 0.06 h | differs in stock,plain: Sardine until {"t":"xp","skill":"Cooking","xp":1154,"level":10} (3.6 min), then Sardine until {"t":"item","item":"Sardine","qty":136} (2.6 min)
+roam106 | FIND same twice | g106 new | pool Woodcutting 4275000 + own astro:Vale:s1:3 hop 1 | step 8 of 24 at 0.61 h, takes 0.06 h | differs in stock,plain: Sardine until {"t":"xp","skill":"Cooking","xp":1154,"level":10} (3.6 min), then Sardine until {"t":"item","item":"Sardine","qty":136} (2.6 min)
+roam106 | FIND same twice | g106 new | pool Woodcutting 4275000 + own astro:Vale:s1:3 hop 2 | step 4 of 20 at 0.4 h, takes 0.06 h | differs in stock,plain: Sardine until {"t":"xp","skill":"Cooking","xp":1154,"level":10} (3.6 min), then Sardine until {"t":"item","item":"Sardine","qty":136} (2.6 min)
+roam106 | g106 new | pool Woodcutting 4275000 + own astro:Vale:s1:3 | first 3.9 s 68.8 h, 3 plans, 68.4 h 25 steps (of the first 20: 3 under a minute, 3 twice) | 1*: 68.4 -> 68.4 (0.5 s) | 5: 68.2 -> 68.2 (0.3 s) | 39 s
+roam106 | FIND tiny step | g218 kko pools | 1 Water_Adept_Wizard_Hat hop 0 | step 10 of 11 at 1.84 h, takes 0.001 h | Water_Rune until {"t":"xp","skill":"Runecrafting","xp":33648,"level":39} 5.1 s, n 2.5
+roam106 | g218 kko pools | 1 Water_Adept_Wizard_Hat | first 1 s 2.3 h, 3 plans, 1.8 h 11 steps (of the first 20: 3 under a minute, 0 twice) | in 0: 1.8 -> 1.8 (0.2 s) | 2*!: 1.8 -> 1.7 (0.2 s) | 17 s
+roam106 | FIND same twice | g330 new | own astro:Ko:u1:3 + all 20 hop 0 | step 41 of 144 at 18.64 h, takes 0.001 h | differs in : Iron_Dagger until {"t":"item","item":"Iron_Dagger","qty":1} (0.0 min), then Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} (0.0 min)
+roam106 | FIND tiny step | g330 new | own astro:Ko:u1:3 + all 20 hop 0 | step 42 of 144 at 18.64 h, takes 0.001 h | Iron_Dagger until {"t":"xp","skill":"Smithing","xp":2107,"level":14} 1.8 s, n 1.0
+roam106 | FIND tiny step | g330 new | own astro:Ko:u1:3 + all 20 hop 0 | step 143 of 144 at 27.32 h, takes 0.001 h | Melee_Accuracy_Potion until {"t":"xp","skill":"Herblore","xp":2411,"level":15} 2.9 s, n 1.5
+roam106 | FIND tiny step | g330 new | own astro:Ko:u1:3 + all 20 hop 1 | step 70 of 80 at 4.58 h, takes 0.002 h | GOLBIN_CHIEF until {"t":"xp","skill":"Thieving","xp":4470,"level":20} 7.3 s, n 1.4
+roam106 | LONE {"from":14937.122878806791,"why":""}
+roam106 | g330 new | own astro:Ko:u1:3 + all 20 | first slots 0>21>27 2.8 s 27.4 h, 3 plans, 27.4 h 144 steps (of the first 20: 3 under a minute, 3 twice) | in 85 slots 27>28: 5.5 -> 5.6 (1.7 s) | 39* slots 28>29: 4.1 -> 4.1 (1.8 s) | 32 s
+roam106 | FOUND in 368 steps: [["same twice",13],["tiny step",8]]
+roam106 | games 3 plans anew 6 bad 0 longer 0 mean change 0.34 %, small steps 9, played after a repair 0, twice 6, slowest first plan 3.9 s, anew 1.8 s, 89 s of CPU
+newn s82 | STAGES 3.7 s first 36.46 | 7.4 s better 36.37 | 11.5 s better 35.18 | 54.6 s better 35.02 | 61.6 s done 34.90
+newn s82 | FIND gloves in stock | g8 st29 | 20000000 GP hop 0 | step 12 of 36 at 3.57 h, takes 0 h | 2500 charges of Thieving_Gloves after 37 min of GOLBIN_CHIEF for money, the next step uses 1863
+newn s82 | g8 st29 | 20000000 GP | first slots 67>68 3.7 s 36.5 h, 5 plans, 34.9 h 36 steps (of the first 20: 0 under a minute, 8 twice) | 62 s
+newn s82 | FOUND in 36 steps: [["gloves in stock",1]]
+newn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 8, slowest first plan 3.7 s, anew 0 s, 63 s of CPU
+newn s84 | STAGES 6.1 s first 163.44 | 30.1 s better 164.48 | 35.7 s better 163.03 | 60.8 s done 162.99
+newn s84 | g10 st29 | pool Fishing 10925000 + pool Woodcutting 2250000 + pool Mining 2750000 | first slots 67>68>74 6.1 s 163.4 h, 4 plans, 163.0 h 32 steps (of the first 20: 2 under a minute, 4 twice) | 61 s
+newn s84 | FOUND in 32 steps: []
+newn s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 6.1 s, anew 0 s, 62 s of CPU
+news s81 | STAGES 2.9 s first 57.35 | 4.8 s better 53.30 | 23.3 s better 50.24 | 37.1 s better 49.18 | 42.8 s better 47.64 | 57.1 s better 47.61 | 61.8 s done 47.61
+news s81 | FIND same twice | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 44 of 47 at 33.76 h, takes 4.068 h | differs in prayers,food,meal: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":202413.32120766016,"level":56} (244.1 min), then combat:GiantCrab:Block until {"t":"item","item":"currency:SlayerCoins","qty":130000} (84.7 min)
+news s81 | FIND trains more than needed | g7 stC52 | Attack 70 + Strength 70 + Defence 70 hop 0 | step 3 of 47 at 0.1 h, takes 0.545 h | Mining to 32, needed 30, 33 min in all
+news s81 | g7 stC52 | Attack 70 + Strength 70 + Defence 70 | first 2.9 s 57.4 h, 7 plans, 47.6 h 47 steps (of the first 20: 5 under a minute, 1 twice) | 62 s
+news s81 | FOUND in 47 steps: [["same twice",1],["trains more than needed",1]]
+news s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 2.9 s, anew 0 s, 63 s of CPU
+
