@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T17:52",
- "stage": "check",
+ "time": "2026-12-29T17:57",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8,
- "free": 11.9,
+ "jobs": 1,
+ "load": 5.7,
+ "free": 8.4,
  "plans": [
-  "17:26:00 summ30     3.232 -> 3.217 h 20 blocks 4294 dung_Bandit_Base_20@0.0 3.2",
-  "17:26:31 summ40     5.890 -> 5.869 h 43 blocks 671",
-  "17:27:01 own_astro_Arachi_s2_6 20.951 -> 20.949 h 23 blocks 14675"
+  "17:55:45 summ60     22.321 -> 21.346 h 53 blocks 477 | on top of it: own_astro_Qimican_s1_1 108.7 -> 108.7, own_astro_Qimican_s1_2 108.7 -> 108.7",
+  "17:56:11 summ70     38.722 -> 38.621 h 68 blocks 420",
+  "17:56:37 own_astro_Arachi_s2_8 39.439 -> 39.439 h 12 blocks 18927  39.4"
  ]
 }
