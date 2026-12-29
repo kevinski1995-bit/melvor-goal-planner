@@ -1,0 +1,31 @@
+0 2026-12-29T11:42:31 machine 22
+oldy s83 | STAGES 12.5 s first 289.22 | 14.4 s better 283.87 | 17.2 s better 282.89 | 19.5 s better 282.78 | 31 s better 264.68 | 41.9 s better 257.63 | 53.1 s better 250.31 | 73.9 s better 248.61 | 93.9 s better 247.49 | 104.9 s done 247.27
+oldy s83 | FIND same twice | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 52 of 183 at 12.45 h, takes 0.48 h | differs in easy,prayers,food: combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":64727.65222437566,"level":45} (28.8 min), then combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":65025.97685372062,"level":45} (0.8 min)
+oldy s83 | FIND same twice | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 75 of 183 at 20.86 h, takes 3.981 h | differs in stock,prayers,sets,ch,easy: tasks:Easy:Slash until {"t":"xp","skill":"Slayer","xp":101333.001,"level":50} (238.9 min), then tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":73406} (224.1 min)
+oldy s83 | FIND collects too much | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 99 of 183 at 32 h, takes 0.742 h | cleared:Undead_Graveyard 25, left over 25, 45 min
+oldy s83 | FIND earns too much | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 183 of 183 at 228.11 h, takes 19.158 h | steps for GP 154 min bring 11253, 667644 left at the end
+oldy s83 | FIND sold, then collected | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 69 of 183 at 18.52 h, takes 0.584 h | Gold_Ore: 257 sold at step 65, 35.0 min to collect 1052
+oldy s83 | FIND sold, then collected | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 95 of 183 at 31.47 h, takes 0.305 h | Gold_Bar: 2 sold at step 90, 18.3 min to collect 994
+oldy s83 | FIND sold, then collected | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 173 of 183 at 216.97 h, takes 1.949 h | Lobster: 300 sold at step 90, 116.9 min to collect 2484
+oldy s83 | FIND sold, then collected | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 180 of 183 at 228.04 h, takes 0.056 h | Raw_Shark: 107 sold at step 98, 3.4 min to collect 35
+oldy s83 | FIND trains more than needed | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 155 of 183 at 205.47 h, takes 0.227 h | Woodcutting to 41, needed 35, 102 min in all
+oldy s83 | FIND trains more than needed | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 177 of 183 at 220.83 h, takes 6.49 h | Fishing to 93, needed 85, 807 min in all
+oldy s83 | g0 kko2 | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 51>52>63 12.5 s 289.2 h, 10 plans, 247.3 h 183 steps (of the first 20: 5 under a minute, 1 twice) | 105 s
+oldy s83 | FOUND in 183 steps: [["same twice",2],["collects too much",1],["earns too much",1],["sold, then collected",4],["trains more than needed",2]]
+oldy s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 12.5 s, anew 0 s, 107 s of CPU
+oldn s83 | STAGES 6 s first 262.03 | 18.8 s better 252.38 | 33.8 s better 249.66 | 38.9 s better 249.10 | 47.4 s better 248.46 | 60.2 s better 248.12 | 60.4 s done 248.12
+oldn s83 | FIND same twice | g9 st29 | pool Firemaking 4275000 + pool Cooking 7750000 hop 0 | step 57 of 61 at 131.12 h, takes 42.273 h | differs in gear: Willow_Logs until {"t":"time"} (2536.4 min), then Willow_Logs until {"t":"fill","skill":"Firemaking","xp":4275000} (1060.1 min)
+oldn s83 | FIND collects too much | g9 st29 | pool Firemaking 4275000 + pool Cooking 7750000 hop 0 | step 40 of 61 at 11.37 h, takes 0.377 h | Burnt_Cave_Fish 1, left over 1, 23 min
+oldn s83 | g9 st29 | pool Firemaking 4275000 + pool Cooking 7750000 | first slots 67>68 6 s 262.0 h, 7 plans, 248.1 h 61 steps (of the first 20: 2 under a minute, 2 twice) | 61 s
+oldn s83 | FOUND in 61 steps: [["same twice",1],["collects too much",1]]
+oldn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 6 s, anew 0 s, 62 s of CPU
+oldu s84 | STAGES 3.3 s first 218.66 | 8.5 s better 216.21 | 14.9 s better 213.99 | 20.1 s better 212.64 | 24.7 s better 211.65 | 29.5 s better 211.52 | 33.6 s better 210.31 | 38.5 s better 209.33 | 43.4 s better 209.18 | 49 s better 208.85 | 65.7 s done 209.22
+oldu s84 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 58 of 89 at 40.04 h, takes 0.048 h | differs in stock sells Raw_Manta_Ray 373,Shark 1,Raw_Magic_Fish 221,Diamond 29,Manta_Ray 625,Whale 2: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":2364} (2.9 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":8385} (20.1 min)
+oldu s84 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 60 of 89 at 40.43 h, takes 2.077 h | differs in easy: Raw_Manta_Ray until {"t":"gp","qty":2518451} (124.6 min), then Raw_Manta_Ray until {"t":"gp","qty":2970584} (35.1 min)
+oldu s84 | FIND same twice | g1 st29 | Summoning 99 hop 0 | step 78 of 89 at 76.57 h, takes 1.871 h | differs in stock sells Manta_Ray 706: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":36710} (112.3 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":85031} (161.1 min)
+oldu s84 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 22 of 89 at 10.12 h, takes 1.043 h | Mining to 55, needed 50, 63 min in all
+oldu s84 | FIND trains more than needed | g1 st29 | Summoning 99 hop 0 | step 56 of 89 at 39.57 h, takes 0.176 h | Cooking to 59, needed 55, 21 min in all
+oldu s84 | g1 st29 | Summoning 99 | first slots 67>72>99 3.3 s 218.7 h, 11 plans, 209.2 h 89 steps (of the first 20: 2 under a minute, 1 twice) | 66 s
+oldu s84 | FOUND in 89 steps: [["same twice",3],["trains more than needed",2]]
+oldu s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.3 s, anew 0 s, 68 s of CPU
+
