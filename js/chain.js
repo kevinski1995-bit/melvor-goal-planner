@@ -4,10 +4,10 @@
 const fs = require('fs'), path = require('path'), { Search } = require('./search.js'), { Conv } = require('./convert.js'), { modelOf } = require('./core.js')
 /* one part of a large goal: what it brings for the other parts (experience in their skills, money) counts at the price it has there */
 class Part extends Search {
-  credit(p) { const w = this.worth_, e = p.snap[p.genes.length]?.[1], b = this.start_; if (!w || !e) return 0; let c = 0; for (const [s, x, y] of w.xp) if (b.xp[s] < x) c += y * (Math.min(e.xp[s], x) - b.xp[s]); if (w.gp) c += w.gp * Math.max(0, this.funds(e) - this.f0); return Math.min(c, 0.5 * p.T) }      // never a reason to do more than the part needs
-  score(p) { return p.T + this.block * p.genes.length - this.credit(p) }
-  repair(p, limit = Infinity, from, fixes) { return super.repair(p, limit === Infinity ? limit : limit + 1.5 * Math.max(0, this.last_ || 0) + 0.2 * Math.abs(limit), from, fixes) }
-  mutate(p) { this.last_ = this.credit(p); return super.mutate(p) }
+  merit(p) { const w = this.worth_, e = p.snap[p.genes.length]?.[1], b = this.start_; if (!w || !e) return 0; let c = 0; for (const [s, x, y] of w.xp) if (b.xp[s] < x) c += y * (Math.min(e.xp[s], x) - b.xp[s]); if (w.gp) c += w.gp * Math.max(0, this.funds(e) - this.f0); return Math.min(c, 0.5 * p.T) }      // never a reason to do more than the part needs
+  score(p) { return p.T + this.block * p.genes.length - this.merit(p) }
+  repair(p, limit = Infinity, from, fixes, fresh) { return super.repair(p, limit === Infinity ? limit : limit + 1.5 * Math.max(0, this.last_ || 0) + 0.2 * Math.abs(limit), from, fixes, fresh) }
+  mutate(p) { this.last_ = this.merit(p); return super.mutate(p) }
 }
 class Chain {
   constructor(T, goal, seed) { this.T = T; this.goal = goal; this.seed = seed; this.S = new Search(T, goal, seed); this.log = 0; this.gear = new Uint8Array(T.items.length); for (const e of T.eq) this.gear[e.i] = 1; for (const i of T.gearitems || []) this.gear[i] = 1 }

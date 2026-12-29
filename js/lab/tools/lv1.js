@@ -1,0 +1,7 @@
+/* long steps of a plan with variant names, rates (XP per hour of each combat skill, food per second, coins) : node lv1.js <js/> <plan file> <goal> [min hours] */
+const [, , J, F, G, L = '1'] = process.argv, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), H = 3600
+const d = JSON.parse(fs.readFileSync(F)), P = new Search(T, T.goals[G], 1); P.loot = d.loot ?? T.goals[G].loot ?? 1800; P.estimate(); const C = new Conv(T), p = P.plan(d.genes.map(x => C.from(x))); P.repair(p, Infinity, 0, 60)
+console.log(G, (p.T / H).toFixed(2), p.genes.length); const N = T.skills.map(s => s.replace(/^.*:/, '').slice(0, 4))
+p.genes.forEach((x, k) => { const [t, a] = p.snap[k], [t2, b] = p.snap[k + 1], D = t2 - t; if (D < +L * H) return; const v = x.k === 'do' ? P.vars[x.c || 0] : null, fight = x.k === 'do' && P.styleof(x) >= 0
+  const dx = a.xp.map((q, s) => [s, (b.xp[s] - q) / D * H]).filter(z => z[1] > 50).map(([s, q]) => N[s] + ' ' + (q / 1000).toFixed(1) + 'k'); const di = []; for (let i = 0; i < T.items.length; i++) { const q = (b.items[i] - a.items[i]) / D * H; if (Math.abs(q) > 0.5) di.push([Math.abs(q) * 1, T.items[i].replace(/^.*:/, '') + ' ' + (Math.abs(q) > 100 ? Math.round(q) : q.toFixed(1))]) }
+  di.sort((y, z) => z[0] - y[0]); console.log(`${k} h${(t / H).toFixed(1)} +${(D / H).toFixed(2)} ${x.k === 'do' ? x.a : x.k} ${v ? v.name : ''} | ${dx.join(' ')} | ${di.slice(0, 7).map(z => z[1]).join(' ')}`) })

@@ -1,0 +1,2 @@
+// ends.js <files..>: the end of each worker run in hours and how it came down
+for (const f of process.argv.slice(2)) { let d; try { d = JSON.parse(require('fs').readFileSync(f)) } catch { console.log(f, '-'); continue } const k = Object.keys(d).slice(0, 12); const s = d.seconds ?? d.T ?? d.best?.seconds ?? d.plan?.seconds; console.log(f.split('/').pop(), s ? (s / 3600).toFixed(2) : JSON.stringify(k).slice(0, 200), d.hist ? JSON.stringify(d.hist).slice(0, 160) : '') }

@@ -1,0 +1,6 @@
+// pcone.js <pc/js/> <plan> <monster:style text> <nth>: all numbers of the model for one fight of a stored plan
+const [, , J, g, txt, nth = 0] = process.argv, fs = require('fs'), { Planner } = require(J + 'planner.js'), { Conv } = require(J + 'convert.js'), { engineCfg } = require(J + 'enginecfg.js')
+const T = JSON.parse(fs.readFileSync(J + 'tables.json')), d = JSON.parse(fs.readFileSync(J + '../runs/plans/' + g + '.json')), P = new Planner(T, T.goals[g], 1), C = new Conv(T), pl = P.plan(d.genes.map(x => C.from(x))), nm = i => T.items[i].split(':').pop()
+P.simulate(pl); let n = 0
+pl.genes.forEach((x, k) => { if (x.k !== 'do') return; const a = P.act(x.a); if (a.kind !== 'combat' || !a.key.includes(txt)) return; if (n++ !== +nth) return
+  const st = P.copy(pl.snap[k][1]); let t = pl.snap[k][0], m = 0; P.watch = (s, r, dt) => { if (m++ > 1) return; const o = {}; for (const q in r) { const v = r[q]; o[q] = typeof v === 'object' && v ? JSON.stringify(v).slice(0, 120) : v } console.log(k, 'dt', dt, P.vars[x.c].name, JSON.stringify(o).slice(0, 2500)); const cfg = engineCfg(P, s, a, x.c, r, 24, []); console.log('cfg', JSON.stringify(cfg).slice(0, 1800)); console.log('prayer points', s.pp, s.pray, 'state keys', Object.keys(s).join(' ').slice(0, 300)) }; P.play(st, t, x, k, Infinity, []); P.watch = null })

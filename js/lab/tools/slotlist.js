@@ -1,0 +1,2 @@
+// slotlist.js <worker plan.json>: every purchase of bank slots with its time (h) and price
+const d = JSON.parse(require('fs').readFileSync(process.argv[2])); let t = 0, o = []; for (const b of d.blocks) { if (b.slots) o.push(`${((b.t || 0) / 3600).toFixed(1)}h:${b.slots}(${((b.gp || 0) / 1e6).toFixed(2)}M)`); t += b.sec || b.seconds || b.s || 0 } console.log(o.length, o.join(' ').slice(0, 1500), 'end', (t / 3600).toFixed(1))

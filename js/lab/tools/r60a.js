@@ -1,0 +1,3 @@
+const { open } = require('/tmp/m17/rsh.js'), H = 3600, { P, T, p, C } = open(process.argv[2], process.argv[3])
+const [rest, all] = P.goods(p); p.genes.forEach((x, k) => { if (x.k !== 'do' || !(p.snap[k + 1][0] - p.snap[k][0] > 600)) return; const a = P.act(x.a); console.log(k, x.a.split(':').pop(), 'inp', JSON.stringify((a.inp || []).map(y => [T.items[y[0]], y[1]])), 'toils', P.toils(x), 'rest', Math.round(rest[k]), 'all', Math.round(all[k]), 'funds', Math.round(P.funds(p.snap[k][1])), '->', Math.round(P.funds(p.snap[k + 1][1]))) })
+const l = P.vends(p); console.log(l.length, 'moves'); for (const z of l.slice(0, 12)) console.log(z[0].toFixed(0), z[1].slice(0, 120))

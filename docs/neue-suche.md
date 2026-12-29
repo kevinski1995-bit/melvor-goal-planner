@@ -1,0 +1,833 @@
+
+# Neue Suche
+
+## Kern für Mod 0.5.14 (8df3fc863, 25.12.2026 3:48 CET)
+
+- Enthält alles, was unten für 0.5.14 beschrieben ist: neue Suche für kurze (`launch`, `strive`) und lange Ziele (`refit`, `grind`), laufende Pläne (`fit`), `shed`, `belate`/`stale`/`abler`, die Korrektur an der Schrittgrenze (`sellTo`) und 2'185 Pläne nach zwei Runden in der Cloud (236'811 -> 221'674 h).
+- Geprüft: 318 Hauptpläne spielen gleich und halten die Verkaufsregel, 410 zufällige Ziele ohne Fehler, 14 Starts im echten Worker, Dauertests (16 Tage mit Zufall, 8 Neuplanungen alle 10 min: Ende bleibt bei 1'597.5 h).
+- Für den Mod: `worker_launch.py` auf worker.js anwenden (passt zur Fassung 934204dd3), js/firsts.json nach mod/firsts.json kopieren.
+
+## Kern für Mod 0.5.13 (9d698599a, 24.12.2026 14:21 CET)
+
+- `P.tidy(plan, sek)`: räumt Mini-Schritte weg (kleine und unnütze Blöcke, gleiche Aktion zweimal kurz hintereinander, zu früh Hergestelltes). Gibt nur einen Plan zurück, dessen `score` nicht schlechter ist. In `race` eingebaut (`P.noTidy = true` schaltet es ab).
+- `P.gather(plan, sek)`: Teil davon, fasst die gleiche Aktion mit etwas dazwischen zu einem Schritt zusammen.
+- `P.stead(..)`: Ist die Munition eines Kampfes aufgebraucht, geht er mit einer anderen Sorte weiter, die da ist und höchstens doppelt so lange braucht. Keine Schätzwerte mehr in `perform`.
+- Kampf-Schätzungen (`sources`) rechnen nur noch Kämpfe aus, die in der Nähe des besten liegen (`NEAR` 0.5).
+- `js/lab/` ist eine Fassung zum Ausprobieren mit eigenem Vergleich (`bench.js`). Nicht in den Mod übernehmen.
+## Neue Suche für kurze und mittlere Ziele (24.12.2026 nachmittags)
+
+Für alle Ziele, deren gespeicherte Pläne höchstens 300 Blöcke haben (nicht all99, all99m, dungeon). Lange Pläne laufen weiter wie bisher (adopt und Endlosschleife mit front/sift/tooled/lazy).
+
+- `P.launch(sek, versuche, seeds, say)`: gibt den besten Anfang zurück oder null (`P.why`). `seeds` = Liste von Block-Listen (nach `C.from`): gespeicherte Pläne zum Ziel (Level, Item, GP, Upgrade), bei mehreren Zielen zusätzlich die Pläne der einzelnen Ziele. `say(plan)` wird gerufen, sobald ein Plan da ist oder ein besserer; der erste kommt nach etwa 1 s. Empfohlen: `P.launch(6, 400, seeds, say)`.
+- `P.strive(plan, sek)`: sucht weiter und gibt den besten Plan zurück. Beliebig oft hintereinander aufrufen (3 bis 4 s je Aufruf); der Zustand der Suche liegt in `P.lines`.
+- `P.offer(seeds)`: gibt der Suche weitere fertige Pläne zum Ausprobieren, zum Beispiel nach einem Schritt im laufenden Spiel, wo `launch` nicht läuft.
+- Neue Namen in search.js: `launch, strive, offer, resume, brush, relay, stages, rivals, held, branch, mainly, graft, cross, sooner, roads, lines, mix, sway, dear_`. In planner.js: `fallow, same_, paidup`.
+- `fresh = false` beim Reparieren eines gespeicherten Plans genügt (0.3 bis 1.5 s) und gibt denselben Plan wie mit neuen Preisen.
+- "No plan found": acht Ursachen behoben (Zufallstest mit 1'020 Zielmischungen). Übrig bleiben Ziele, die es im Spiel nicht gibt: Potions I bis III nur, solange ihre Mastery unter 20/50/90 liegt (`P.brew(P.start_, i) >= 0` = nicht mehr herstellbar, sonst höchstens rund 205 Stück für I). Dafür sollte der Mod den Grund anzeigen.
+
+## Lange Ziele und laufende Pläne (24.12.2026 abends, für Mod 0.5.14)
+
+- `P.refit(genes, sek, say)`: macht einen gespeicherten langen Plan für den Spielstand passend. Der erste Versuch läuft mit den Preisen vom Anfang (`P.firstly()`), dann wird der Anfang (Ruten, frühe Plätze) für sich gesucht (`P.outset`), danach folgen weitere Versuche mit nahen Preisen und anderen Beute-Grenzen. `say` hört vom ersten Plan, bevor die Platzkäufe darin verkleinert werden (`P.hail`); bei "+ Masteries 99" mit Overflow (3'100 Schritte) kommt die erste Antwort so nach rund 45 bis 70 s statt 120 s.
+- Neuer Anfang trotz Pech (`outs.near`, 25.12. 3:35 CET): Wie lang der Rest nach einer Änderung wird, ist bei Plänen mit 2'000 Schritten um 10 bis 25 h Glückssache, und für `outset` reicht die Zeit dort nur für EINE Reparatur. In der Hälfte der Läufe von "+ Masteries 99" fiel der neue Anfang darum durch, und der Plan begann mit der Iron Fishing Rod, 11 min Raw Herring und 13 h Raw Blowfish statt mit 3 min Raw Shark und drei Ruten. Jetzt gehen alle weiteren Versuche von `refit` auch dann mit dem neuen Anfang weiter. Kommt keiner davon bis auf `cap` an den ersten Plan heran, bleibt der erste. Gemeldet wird ein solcher Plan erst, wenn er diese Grenze einhält.
+- `P.grind(plan, sek, mehr)`: sucht in kleinen Stücken weiter und gibt nie einen Plan zurück, der länger ist als der beste (Plandauer + `P.regain`).
+- Ein LAUFENDER Plan (`genes`, `was`) bekommt im Worker nur eine Reparatur mit `temp` 16 und wird sofort gemeldet. Ist er mehr als 0.05 % + 10 min länger als erwartet, folgt danach eine zweite mit nahen Preisen.
+- `P.each`: so viele Sekunden Plan darf ein früherer Bankplatz höchstens kosten (900).
+- `P.excess(plan, sek)`: kürzt, was der Plan herstellt oder verdient und nie braucht (`P.idle` findet es). Erst alles zusammen, dann einzeln, das Grösste zuerst, den Rest in Gruppen. Läuft in `grind`, `strive` und im Worker gleich nach der ersten Antwort eines laufenden Plans; `js/excess.js` macht es für gespeicherte Pläne. Wirkung: "Alle Skills + Masteries 99" mitten im Spiel 5'816 -> 5'737 h, Terran God Platebody 312 -> 281 h. `P.spilt(plan)` sagt, wie viele Sekunden das sind: Ab 0.2 % der Plandauer streichen `strive` und `grind` es sofort, noch vor allen anderen Arbeiten.
+- `P.knit(plan, sek)`: macht aus gleichen Aktionen hintereinander einen Schritt, wo der Plan dadurch nicht länger wird (zuerst die ersten 150 Blöcke, dann der Rest). Im Mod fasst `show` ausserdem Schritte mit gleicher Aktion und gleicher Ausrüstung für die Anzeige zusammen (`alike`); `g0` und `g1` umfassen dann mehrere Einträge aus `genes`.
+- Materialmengen für Pool-Schritte (`["pool", Skill, 0]`): gezählt wird nur, was der Pool wirklich bezahlen kann (`P.payable`), nicht alles, was an Mastery noch offen ist. Vorher holte ein Plan 100'000 Magic Logs für 7'000 gebrauchte (71 h).
+- Mehrere Erze abwechselnd (`core.shares`): Der gemessene Anteil je Kombination liegt in `T.reg.turns`, also für alle Suchen desselben Workers, nicht mehr nur für eine.
+- Fehlen Marks für ein Tablet-Paar (`P.spurn`): Lohnt sich das Suchen nicht, bekommt der Block das Paar nicht. Verglichen wird mit der Zeit, der XP und dem Wert aller Gegenstände, die das Paar bringt (bei Mole + Pig vor allem Kohle).
+
+## Was ein Plan stillschweigend voraussetzt (`lucky`, `secure`)
+
+Manche Ausrüstung kommt nebenbei und nur knapp: die War Axe mit 1.07 Stück im Mittel aus Kämpfen, die nach einer festen Zeit enden, oder Defence 60 für die Dragon-Rüstung mit 0.9 % Reserve. Verlangt wird sie von keinem Schritt, getragen aber über 100 Stunden. Fehlte in einem laufenden Spiel ein Prozent, kam sie nie, und der Rest des Plans wurde ohne jede Meldung 15 bis 30 h länger.
+
+- Schritte nach Zeit (`["sec", ..]`, rund ein Drittel der Stunden langer Pläne) begannen bei jeder Neuplanung mitten im Schritt von vorn. Jetzt steht hinter jedem Schritt der nächsten 48 h, wie viel XP der Skill vorher und nachher hat und wie lange er dauert (`noted`, Stelle 8 im Array). Kommt der Rest des Plans zurück, kürzt der Worker den laufenden Schritt und die alte Restdauer damit selbst (`going`). In der Anzeige haben diese Schritte ein festes Ziel (`fixed`): XP, Mastery, Stückzahl oder GP am Ende des Schritts. Feste Ziele auch in `genes` waren der erste Versuch: Bei einem Schritt, der seinen Vorrat genau aufbraucht, fehlte dann ein Millionstel Stück, und die Reparatur kostete bis zu 68 min (8 von 28 Abschnitten von "Alle Skills 99", Werkzeug `fixed2.js`).
+- `P.lucky(plan)`: findet solche Stücke und Levels. Bedingungen: mindestens eine Stunde getragen, nur knapp da (unter 3 Stück, unter 110 % der XP), und ein Stück kostet höchstens 5 % der Zeit, in der es getragen wird (Levels: 5 % der XP höchstens 1 %).
+- `P.secure(plan)`: setzt hinter den Block, der das Stück bringt, denselben Block mit dem Ziel "bis es da ist" (`["do", .., ["have", "melvorF:War_Axe", 1], ..]`). Er dauert 0 s, solange das Stück da ist, und erscheint nicht in `blocks`.
+- `clean` und `strip` setzen diese Blöcke selbst. `js/secure.js <Kopie der Pläne>` trägt sie in gespeicherte Pläne ein; die Dauer bleibt gleich.
+- Kauf-Schritte melden in `needs`, was dafür in der Bank liegen muss, ohne verbraucht zu werden (Clue Chasers Insignia).
+
+## Kleinkram verkaufen und neu sammeln statt Plätze kaufen (`shed`, Gen `anew`)
+
+- Anlass: Ab dem 118. gekauften Platz kostet jeder 5 Mio GP (0.96 h), und jeder Kauf nimmt 10 Plätze Polster dazu. Eine einzige zusätzliche Sorte in der Bank kostet darum spät im Spiel bis zu 11 Plätze, 5 bis 12 h. Darum sprang das Ende von "Alle Skills 99" bei Neuplanungen. Plätze machen 83 h der 1'618 h von "Alle Skills 99" aus und 247 h der 6'328 h mit Masteries.
+- Regel (Entscheid kko 23.12. 23:58 CET): Verkauft werden darf, was in höchstens 30 min wieder gesammelt ist und nur daliegt, bis ein viel späterer Block es braucht. Ausgenommen sind Stardust, Golden Stardust, Raw Poison Fish, Ausrüstung mit Bonus, seltene Funde und alter Bestand (`P.firms()`, `P.prize`, `P.small`).
+- Gen `["anew", item]`: steht direkt vor dem Block, der das Item wieder sammelt oder braucht. Dort ist der Bestand 0, und seit der letzten Verwendung braucht die Sorte keinen Platz. Vor diesem Gen sammelt keine Reparatur für später vor. Pläne ohne dieses Gen laufen unverändert. Pläne MIT dem Gen kann nur ein Kern ab dieser Fassung lesen, darum stehen in runs/plans keine.
+- `P.carried(plan)`: Sorten, die nur daliegen, mit der Zeit für das Neusammeln. `P.offload`: die Fenster (von Block bis Block), in denen sich genug davon zusammenlegen lässt, um einen ganzen Kauf zu sparen. `P.unship`: verkauft die Sorten eines Fensters, repariert, zählt nach, welche Sorten jetzt noch zu viel sind (bis 6 Runden, mit Reserve, denn EINE Sorte zu viel kostet den ganzen Kauf), und passt dann Platzkäufe und Geldblöcke an. Übernommen wird nur, was am Ende kürzer ist.
+- `P.minted`/`P.rebuy`: Das Geld für späte Plätze entsteht oft Hunderte Stunden vorher in EINEM Block. `rebuy` rechnet den Kontostand vor jedem Block nach und kürzt oder verschiebt die Geldblöcke, wo immer sie stehen: erst die letzten, dann die langsamsten, dann noch einmal, falls ein Nebenprodukt des gekürzten Blocks jetzt teuer gesammelt werden müsste.
+- Gemessen, "Alle Skills 99", 16 Tage gespielt mit Zufall, jeden Tag neu geplant: Ende nach 1'628 h statt 1'650 h (Start 1'615 h, der Rest ist Pech mit seltenen Funden wie dem Ancient Ring of Skills). Ab Stunde 879 jede Stunde neu geplant: 714.5 h statt 734 bis 747 h.
+- Für "+ Masteries 99" bringt es noch nichts: Die Schätzung verspricht 17 bis 24 h, aber das frühere Kürzen der Geldblöcke verschiebt Käufe und Nebenprodukte (z. B. 1'613 Snape Grass zu je 54 s), und das frisst den Gewinn.
+- Im Mod: `blocks[].anew` nennt die Items, die ab diesem Schritt neu gesammelt werden. Liegt eines noch da, ist der Sammelschritt sofort fertig.
+
+## Kleine Schritte am Anfang, die erst viel später gebraucht werden (`litter`, `defer`, 25.12.2026 nachts)
+
+- Anlass (kko 23.12. 21:08 CET: "macht zu viele kleinere Sachen, die die Bank am Anfang schnell füllen"): Die gespeicherten Pläne sind für einen neuen Charakter gerechnet. Der fängt am ersten Tag Shrimps, Sardinen und Heringe, weil sie dort XP bringen. Für einen laufenden Spielstand mit Fishing 73 bleiben davon nur die Stückzahlen übrig: 6 min Raw Shrimp, die der Plan erst nach 196 h braucht, 6 min Raw Sardine für Stunde 896.
+- `P.litter(plan)` zählt solche Schritte: in den ersten 48 h, kürzer als 30 min, sammeln nur ein Item, das erst über 2 h später gebraucht wird. Ausrüstung zählt nicht, ein Bonus soll so früh wie möglich da sein. Im Mod (`T.step` gesetzt) kostet jeder in `score` so viel wie zehn Aktionswechsel (`P.mess`: 5 min, bei sehr langen Plänen 0.005 % der Dauer, denn um so viel schwankt der Rest nach jeder Änderung).
+- `P.defer(plan, sek)` verschiebt sie alle auf einmal vor ihre erste Verwendung (vom letzten zum ersten, damit Erz mit seinem Barren mitwandert); sammelt dort schon ein Schritt dasselbe, fallen sie weg. Eine Reparatur, 2 bis 20 s; klappt es nicht oder kostet es Zeit, in Hälften. Läuft am Ende von `refit`, als erste Arbeit in `grind` und nach jedem neuen Anfang (`outset`).
+- Das allein reichte nicht (25.12. 3:06 CET, in einem von drei Läufen standen Sardine, Herring und Shrimp noch in den ersten 9 h): Der Rest eines Plans über 1'600 h kommt nach JEDER Änderung um 45 bis 100 min anders heraus, ein Gewinn von wenigen Minuten setzt sich nachträglich nicht durch. Darum wird jetzt schon die Liste bereinigt, aus der alle weiteren Versuche entstehen, dann trifft das Rauschen alle gleich:
+  - `P.belated(plan, schritte)` = die Schritte an den Ort ihrer ersten Verwendung, `P.belate(liste, plan)` = dasselbe in der Liste, aus der der Plan entstand (nach dem ersten Versuch von `refit`). `outset` sucht die ersten Stunden ohne sie, sie stehen dann im Rest.
+  - `P.stale(liste, stand)`: Geldschritte für etwas, das im Spiel (oder nach dem neuen Anfang) schon da ist, fallen weg oder werden um den Preis kürzer. Vorher: 9 min Raw Blowfish für 5'005 GP, obwohl die Black Fishing Rod seit Stunde 0.05 gekauft war. Gilt auch für laufende Pläne (`fit` in der Worker-Vorlage) und für Starts kurzer Ziele (`offer`).
+  - `P.bettered(plan)`: Geldschritte der ersten 48 h, die ein früherer desselben Skills in GP und XP schlägt, nehmen dessen Methode (Raw Shark statt Raw Blowfish, 200K statt 31K GP/h).
+  - `P.abler(schritt, stand)` (nur im laufenden Spiel, `P.under`): Ein Geldschritt unter 1 h, der nur sammelt, nimmt die Aktion desselben Skills, die im Spielstand offen ist und über 1.2-mal so viel GP und mehr XP bringt. Nötig, weil `bettered` nichts findet, solange kein besserer Schritt davor steht: Der gespeicherte Plan verdient die ersten Ruten mit Raw Blowfish, mit Fishing 73 ist aber Raw Shark offen (1.5 statt 9 min). `stale` wendet es auf jede Liste an, ausser bei laufenden Plänen (`stale(liste, stand, false)`), dort bleibt die Methode, die im Spiel angezeigt wird.
+  - `strive` und `grind` rufen `defer` auf, sobald ein neuer bester Plan mehr solche Schritte hat als der letzte (`crumbs`). Kurze Ziele: halb so viele kleine Schritte, Dauer gleich (30 Paare, 0.6 gegen 0.8 % über dem besten Ende ohne einen Ausreisser).
+- Gemessen mit dem nachgebauten Spielstand: "Alle Skills 99" 12 Schritte weniger am ersten Tag (+20 min auf 1'615 h, nach 2 min Suche im Worker 1'608 h statt 1'615 h), "+ Masteries 99" 9 Schritte weniger (56 min kürzer, 6'355 h).
+- Mit allen Regeln zusammen (25.12. 3:20 CET, nachgebauter Spielstand mit Fishing 73): Die ersten 7 h von "Alle Skills 99" sind 9 Schritte und 6 Käufe (vorher 17 kurze Schritte in 16 h), die von "+ Masteries 99" 8 Schritte. Erster Plan für "+ Masteries 99" 6'355 statt 6'388 h, nach 3 min 6'352 h. Übrig bleibt manchmal ein einzelner kleiner Schritt, dessen Verschieben im Rauschen untergeht.
+
+## Was beim Schneiden eines laufenden Plans verloren geht (`ord`, `t0`, 25.12.2026 nachts)
+
+- Der Mod schickt beim Neuplanen nur `genes` ab dem laufenden Schritt und den Spielstand. Alles, was der Plan vorher gesetzt hat und nicht im Spielstand steht, ist weg.
+- Pool-Reihenfolge: Welche Mastery der Pool zuerst bezahlt, setzt das Gen `ord`. Es stand oft weit vor dem Schnitt. Der Rest bezahlte darum andere Masteries, und "+ Masteries 99" sprang an einer Stelle um 31 h. Jetzt trägt jeder 'do'-Eintrag der nächsten 48 h und danach der erste jedes Skills an Stelle 9 die gültige Reihenfolge `[Skill, [Mastery, bis], ..]` (`sorted` in der Worker-Vorlage), und beim Empfang wird daraus wieder `ord` (`ranked`).
+- Zeitschritte: `perform` rechnet mit Schritten von `max(900 s, 2 % der Planzeit)`. Der Rest begann bei 0 mit feineren Schritten, am Ende fehlten irgendwo einige Stück, und die Reparatur verschob Käufe. Jetzt gilt `P.t0` = Zeit seit Planbeginn, der Worker meldet sie als `begun`, und sie steht als fünfter Wert an Stelle 8.
+- Prüfung: `node js/lab/tools/cuts.js <js> <Plan .json> <Zustand .json> <Ziel> <Punkte>` schneidet einen Plan an vielen Stellen und vergleicht, ob der Rest gleich läuft. "Alle Skills 99": 15 von 16 auf die Sekunde gleich (vorher 2 von 16). Bei "+ Masteries 99" scheitern Schnitte nur noch an überflüssigen Platzkäufen, die die Reparatur dann weglässt. Nach jeder neuen Gen-Art laufen lassen.
+- Gemessen, "+ Masteries 99" mit Overflow, alle 40 h neu geplant, mit Zufall: nach 280 h Ende bei 5'962 h (Start 6'004 h), vorher 6'004 bis 6'009 h.
+- Zehnmal feinere Zeitschritte ändern "Alle Skills 99" um +0.6 h und "+ Masteries 99" um -4.2 h (0.07 %). Die groben Schritte sind also genau genug.
+- Offen: Ganze Pläne halten für einfache Rüstung ohne Bonus (Leather, Green Wizard, Adamant) für immer Plätze frei, bis zu 17 Sorten. Der Rest eines laufenden Plans tut das nicht mehr. Eine andere Regel in `room` bringt "Alle Skills 99" nichts (1'616.4 statt 1'615.9 h) und braucht bei "+ Masteries 99" eine neue lange Suche (die blosse Reparatur endet bei 6'638 statt 6'328 h).
+
+## Neuplanung genau an der Schrittgrenze (`sellTo`, edges.js, 25.12.2026 3:35 CET)
+
+- Der Mod plant nach JEDEM Schritt neu, der Spielstand liegt also fast immer genau an einer Schrittgrenze. Im Dauertest N17 (alle 10 min) sprang das Ende beim vierten Mal um 8 h, und die ersten Schritte wechselten.
+- Ursache: Ein Geldziel war 249'607.99995 statt 249'608 GP. Nach dem Platzkauf blieben -0.00005 GP, der nächste Kauf (ein Sternbild ohne GP-Preis) meldete "zu wenig GP", und kein Geldschritt konnte das beheben, weil Verkäufliches unter 1 GP nicht verkauft wird. Die Reparatur gab auf, der Worker nahm einen neuen Plan aus der Sammlung.
+- Jetzt gilt in `sellTo` (planner.js): Ein Tausendstel GP zu wenig ist genug, und für einen Kauf wird auch Ware unter 1 GP verkauft. Gespeicherte Pläne spielen gleich.
+- Prüfung: `node js/lab/tools/edges.js <js> <Plan .json> <Zustand .json> <Ziel> <Teil/Teile> [erste] [weitere]` schneidet den Plan dort, wo ein Schritt endet (die ersten 60, dann 40 über den Rest verteilt), und repariert den Rest einmal wie `fit`. `WHOLE=1` rundet Stückzahlen und GP auf ganze Zahlen, `BACK=1` lässt den eben beendeten Schritt vorn stehen. `staleat.js` zeigt einen einzelnen Fall.
+
+## Reparatur langer Pläne nach einer Änderung (`close`, 25.12.2026 morgens, für Mod 0.5.15)
+
+- Befund: Eine winzige Änderung (10 min mehr, zwei Nachbarn vertauscht, ein kurzer Block weg) machte "Alle Skills 99" im Mittel 13.1 h länger, 11 von 48 Proben gingen nicht auf. Jetzt sind es 0.4 h und 1 von 96, bei "+ Masteries 99" 0.4 h statt 2.3 h und 0 von 48.
+- Der Modus gilt, wenn ein Plan aus einem alten entstand (`pl.from`, hier Plan B) und keine eigenen Preise mitbekommt. Er kennt aus Plan B, was jedes Ding dort wirklich gekostet hat (`costof`), was die späteren Blöcke noch brauchen (`heldby`) und wie es hier gleich zu machen wäre (`atonce`). `fairly` nimmt das Günstigste davon statt der Schätzung vom Start.
+- Fehlt wenig, läuft der Block ohne Trank, Tablet oder Gebet weiter (`e: 1`), wenn das weniger kostet als der Nachschub samt dem, was sonst nebenbei anfiele (`sideloss`, `forgone`, `eased`). Verlorene Erfahrung zählt voll, auch über die späteren Blöcke hinaus.
+- `unfought`: Ein Kampf ist keine Quelle für etwas, das eine Aktion als eigenes Produkt herstellt, ausser Plan B hat dafür gekämpft. `recipe(st, i, n, free)`: Slayer Coins, auf die spätere Blöcke zählen, sind für Knochen-Pakete nicht gratis.
+- `undressed`: Trug Plan B in einem Kampf Ausrüstung ab einem Level, das hier knapp verpasst ist, kommt dieses Level zuerst. Ohne das kämpfte ein Plan 100 h ohne Dragon-Rüstung, weil Defence 59 statt 60 war (+32 h).
+- `makeroom`, `crowds`, `berth`: Neue Beutesorten zählen mit dem Bankplatz, den sie für den Rest des Plans kosten.
+
+## Der laufende Plan auf Kredit (`loan`)
+
+- `P.loan(genes)` spielt die Liste eines laufenden Spiels und leiht an Ort und Stelle, was fehlt (Blöcke `{k: 'loan', t, i, n, own}`, nur innerhalb einer Reparatur). Das Ergebnis ist Plan B für die eigentliche Reparatur, die danach wie oben arbeitet, ohne `fresh` und ohne `tags`.
+- `B.T` minus geplante Restdauer ist echtes Pech (ein seltener Fund fängt neu an). Was die Reparatur darüber hinaus kostet, lässt sich mit `js/lab/tools/loanrep.js` Block für Block ansehen.
+- Worker: `lent` in `fit` (Vorlage js/lab/tools/worker_launch.py), der alte Weg nur, wenn das scheitert. 13 Spielstände von "Alle Skills 99": 12 gleich gut oder besser, 2- bis 6-mal schneller.
+
+## Was ohnehin gemacht wird, bringt auch Geld (`vend`, `doles`)
+
+- `vends(p)`: (h) ein Trainingsblock, dessen Ware niemand braucht, arbeitet eine Zeit lang für Geld; (m) ein Geldblock weicht einer Aktion, deren Erfahrung später gebraucht wird; (g) Handschuhe mit Ladungen für lange Blöcke. `vend` probiert sie der Reihe nach, `grind` hat das als eigene Arbeitsart. "Alle Skills 99": 1'604 h auf 1'591 h.
+- `doles(p)`: ohne mehr Platz im Mastery-Pool kosten die letzten Level (ab etwa 80 bis 94) mehr, als über 95 % in den Pool passt, also hilft der Pool dort nur der laufenden Aktion. Eine teure Aktion geht dann Level für Level, dazwischen füllt eine schnelle Aktion des Skills den Pool (`['fill', skill, xp]`, währenddessen nichts ausgeben). "+ Masteries 99" ohne Overflow-Mod: 6'328 h auf 6'256 h, fast alles davon Snape Grass für die Farming Potion.
+- Kräuter, die ein Hindernis kostet, kommen aus Farming (`T.boosts[].herbs`), sie brauchen weder Zeit noch Bankplatz.
+
+## Preise am Ort des Mangels (25.12.2026 vormittags, für Mod 0.5.15)
+
+Die Reparatur rechnete überall mit den Preisen vom Spielbeginn. Dort kostet ein GP 0.0738 s, spät im Spiel 0.0007 s. Fehlte spät etwas Crafting-XP, nahm sie deshalb 6.3 h `Leather_Chaps` (kaum Material) statt 1 h `Red_Dhide_Body` (teures Leder), und wegen 0.03 GP zu wenig strich sie ganze Zeitblöcke. Im Modus `close` (Plan aus einem alten Plan B entstanden) gilt jetzt:
+
+- `gpnow(pl)`: Sekunden je GP an dieser Stelle = beste Geldrate, die Plan B bis dahin hatte. `cg_` ist dieser Preis, solange `repair` einen Mangel behebt.
+- `lately(pl, st, i, n, g)`: Preis eines Items an dieser Stelle: Laden (`bargain`), der letzte Block von B, der es bis dahin (+ 1 h) machte, samt Material, sonst der schnellste Block, bei dem es nebenbei anfiel. NIE ein Preis aus einem späteren Teil des Plans: das kostete in einem Fall 18 h (Saphire).
+- `justly(pl, st, l, y, per, u, own)`: alle Quellen mit eigener Zeit + fehlendem Material neu bewertet (`trainer`, `gp`, `item`). Ein Geldblock zählt nur, was für ihn gemacht wurde (`own`). Abgebrochene Schätzungen zählen die 9-fache eigene Zeit, sonst sehen halb gerechnete Wege billig aus.
+- `keen`: Wahl der Quelle im Modus `close` mit höherer Temperatur (greedier), siehe Messung.
+
+Gemessen mit 48 kleinen Änderungen je Startwert (`nb2.sh`): "Alle Skills 99" kostet eine Änderung im Mittel 0.32 h statt 0.39 h, mit `keen = 12` 0.28 h (144 Proben); "+ Masteries 99" 0.59 h statt 0.71 h, und keine Probe scheitert mehr.
+
+## Grosse Käufe in Teilen (`thrifty`)
+
+- `p`: Ein grosser Materialkauf (über 1M GP) mit dem Block, der mehr als die Hälfte davon verbraucht, wird in 2, 3, 4, 6 oder 8 Teile zerlegt. Jeder Teil bezahlt den nächsten mit seiner Ware, dafür werden die Geldblöcke davor gekürzt. "Alle Skills 99": die 133'016 Red Dragonhide (73.2M GP) in 4 Teilen, 1'587.9 h auf 1'582.7 h.
+- `l`: Ein Kauf samt Verbraucher wartet, bis das Geld ohnehin da ist.
+- Gekürzt werden höchstens 3 Geldblöcke, und zwar die mit den höchsten NETTO-Kosten (Zeit minus Nachholen der Erfahrung, die sie brachten). Blöcke, deren eigene Mastery noch ein Ziel ist, bringen nichts.
+- Damit `makeup` bei geteilten Blöcken richtig rechnet, kennt Plan B auch die neuen Teile (`p.at`).
+
+## Krone aus zwei Teilen
+
+`sync` baut die Crown of Rhaelyx von selbst zusammen. Dabei blieb der Merker "zum Verkauf gemacht" (`free`) der Teile stehen, und bis zu 0.2 eines später gefundenen Jewel wurden verkauft. Seit js28i höchstens so viel, wie noch da ist (Fund von `stock_check.js`).
+
+## Was noch nicht offen ist, hatte keinen Preis (`quest`, 25.12.2026 vormittags, für Mod 0.5.15)
+
+Ein Kampf, dessen Gebiet, Slayer-Level oder Dungeon-Clears fehlen, liefert keine Quelle (`fightsOf`), also hiess der Preis seiner Beute "nie". Darum probierte kein Suchzug (`invest`, `arm`, `tardy`) je die Enhancements der Strongholds, Handschuhe der Gott-Dungeons und ähnliche Stücke. Betroffen war fast jeder lange Plan: Undead Enhancement 3 (Augmented) gibt +4 % XP auf alle Skills und kostet rund 21 h Kampf, der ohnehin trainiert, Dragon Enhancement 2 (Augmented) +4 % Mastery-XP für rund 32 h.
+
+- `quest(p, secs)` (search.js, Arbeit in `grind`, setzt fort, wo es aufhörte): (1) `bouts` gibt Kämpfen mit fester Zeit ihr XP-Ziel zurück, sonst werden sie durch bessere Ausrüstung nie kürzer. (2) `lacking` rechnet für die 320 längsten Blöcke, was jedes fehlende Stück und jedes fehlende Upgrade sparen würde. (3) An 13 Stellen des Plans suchen `route`/`uproute`/`askings` den schnellsten Weg auch durch verschlossene Orte; Kampf-XP wird gutgeschrieben, soweit später noch trainiert werden muss (`credits`). (4) Die besten Angebote werden eingesetzt (`errands`), repariert, aufgeräumt (`excess`) und behalten, wenn der Plan kürzer ist.
+- Was im Lager liegt, ist nur frei, soweit es bis zum Schluss niemand braucht (`W.low`). Slayer Coins sind in "Alle Skills 99" ganz für Gebetsknochen verplant: Die Necromancer Boots (250'000 Coins) kosten darum 25 h und sparen 1 h.
+- Superior-Stücke fallen nur mit 1 % je Clear. Undead Superior lohnt sich in keinem der langen Pläne.
+
+## Was die Reparatur bei grossen Umbauten falsch machte (25.12.2026, p29a bis p29q)
+
+Gefunden mit `late.js` (Liste von Schritten einsetzen, reparieren, zeigen wo die Zeit verloren geht) und `why2.js` (jeder Reparaturschritt).
+
+- `bygone`: Ein Rezept gibt das gesuchte Ding nicht mehr her (Mastery 99 macht aus Kochen perfekte Gerichte): Das Ziel des Blocks wird durch einen anderen Weg ersetzt statt der ganze Plan verworfen.
+- Der Geldteil eines Zeitblocks, der früher endet, weil sein Material ausgeht, wurde immer wieder verlängert.
+- `makeup` hob bei einem Geldblock mit Tablets den kleinen Betrag für die Tablets auf den Bedarf aller späteren Blöcke, was den nächsten Geldblock verlangte, und so fort.
+- `forfeit`: `tap` verkaufte Nebenprodukte (440 Magic Logs), deren Nachholen länger dauert als die gewonnene Zeit.
+- `recast` gilt auch für Blöcke mit fester Zeit und für Mastery-XP.
+- `there`: Eine Quelle, die weit vor dem Mangel liegt, wird nur vergrössert, wenn sie deutlich schneller ist. Sonst liegt die Ware Hunderte Stunden in der Bank, nimmt einen Platz mehr und löst 20 bis 60 weitere Schritte aus.
+- Fehlen wenige Slayer Coins, wird ein grosser Paketkauf kleiner statt ganz gestrichen.
+- Gehen einem Kampf die Gebetsknochen aus, verlangte die Reparatur die Sorte, die er zufällig selbst aufgesammelt hatte (116'000 gewöhnliche Knochen). Jetzt fragt er nach Gebetspunkten, und `marrow` nimmt die Sorte, die sie an dieser Stelle am schnellsten bringt.
+- `inways`: Auch fehlende Mastery wird mit den Preisen am Ort des Mangels bewertet, nicht mit denen vom Spielbeginn.
+- `scraps`: Fehlt etwas in grosser Menge, werden zuerst die Zutaten aufgebraucht, die für andere Rezepte desselben Dings herumliegen, erst der Rest kommt aus einem einzigen Rezept.
+- Der Pool zahlt nur GANZE Mastery-Level. Endet das Ziel eines Blocks mitten in einem Level, rechnete `helped` mit Hilfe, die es nie gibt, und der Block verlangte endlos 0.000001 Stück mehr.
+- `recast` zählt beim anderen Weg mit, was er NICHT mitbringt: Mastery, Pool und Skill-XP. Ein Bronze-Bar-Block von 65 h (Smithing-Mastery) wurde sonst durch einen Zauber von 35 h ersetzt, und 33 h Pool-Füllen kamen später dazu.
+
+- `forgone` verglich beim Wechsel auf eine andere AKTION deren Haupt-XP mit der des alten Skills (Fischen statt Holzfällen "verlor" keine Holzfäller-XP). Bei einem laufenden Plan machte das einen Umweg von 15 h nach einem einzigen Schritt (p29r).
+
+### Verkaufsregel: Charge Stones of Rhaelyx (p30e)
+
+`demand()` in core.js zählt, wie viel von jedem Item das Spiel noch gebrauchen kann. Die Charge Stones standen dort mit 1 (wie ein Ausrüstungsstück), dabei verbraucht die Crown of Rhaelyx sie (25 % Preservation, ein Stein hält 1'000 Aktionen). Alles über dem ersten wurde verkauft. Jetzt ohne Grenze. Gefunden von stock_check.js, weil ein Verkauf in die Zeit fiel, in der die Krone gerade Steine verbrauchte. Gespeicherte Pläne passt `mendall.js` an: Es spielt die Liste zuerst auf Kredit (`loan`), dieser Plan ist die Vorlage für die Reparatur ("Alle Skills 99" 1'546.5 -> 1'546.4 h statt 1'633 h mit der alten Reparatur).
+
+### Essen langer neuer Kämpfe (`dine`, `larder`, Gen-Feld `fed`)
+
+Ein eingesetzter Kampf von 100 Stunden ass der Reihe nach auf, was am meisten heilte: Haie für die Wolf-Tablets, Snape Grass für Tränke. Beides wurde danach teuer nachgeholt (bis 70 h).
+
+- `dine` teilt den Kampf in bis zu fünf Schritte. Jeder isst eine Sorte, die am Ende des Plans ohnehin übrig bleibt, und nur so viel davon.
+- Reicht das nicht, sucht `larder` die billigste Sorte je Lebenspunkt. Kocht oder fischt der alte Plan später mehr davon, als er je braucht, wird genau dieser Schritt vorgezogen (`sooner_`), und nur ein Fünftel der Zeit zählt als Preis, weil der spätere Schritt kürzer wird.
+- Eine Sorte, die niemand mehr herstellen kann (Mastery 99 gibt nur noch perfekte Gerichte), scheidet aus.
+- Beispiel "+ Masteries 99" ohne Overflow-Mod, 200 Clears von Volcanic Cave und Infernal Stronghold ab Stunde 2'300: Umweg vorher 54 h, danach 3 h. Nach 150 s `excess` ist der Plan 17 h kürzer als ohne die Dragon Enhancements.
+
+### Mehrere Zeitpunkte und genug Aufräumen (`quest`)
+
+- Derselbe Umbau kann an zwei ähnlichen Stellen um 15 h verschieden ausgehen. Grosse Angebote werden darum an bis zu fünf Zeitpunkten probiert, kleine an zwei.
+- Die erste Reparatur sagt wenig: 28 h länger und nach `excess` 17 h kürzer kam mehrmals vor. `quest` räumt deshalb weiter auf, solange jeder Abschnitt mindestens 12 % der Lücke schliesst.
+
+## Herausnehmen und neu aufbauen (`remade`, 25.12.2026 mittags)
+
+Alle bisherigen Züge ändern einen Schritt und reparieren den Rest. Ein langer Plan, bei dem keine einzelne Änderung mehr hilft, wird trotzdem noch kürzer, wenn mehrere zusammengehörige Schritte gleichzeitig verschwinden: alle Quellen eines Items in einem Abschnitt, alle Schritte einer Aktion, alle kleinen Schritte, oder ein ganzer Geldschritt.
+
+- Der Rest wird zuerst auf Kredit gespielt (`loan`): Alles, was fehlt, ist geliehen. Dieser Plan ist die Vorlage (`pl.from`), die Reparatur weiss damit, worauf jeder spätere Schritt zählt und was die Dinge an dieser Stelle kosten.
+- `loan(genes, most, old, from)` übernimmt die Stände von `old` bis zum ersten geänderten Schritt und spielt nur den Rest.
+- "Alle Skills 99", an dem die anderen Züge in 400 s noch 0.5 h fanden: 1'546.4 -> 1'543.8 h in 240 s. Am häufigsten half das Herausnehmen eines Geldschritts. "+ Masteries 99" 6'171.6 -> 6'170.9 h, mit Overflow-Mod 5'884.7 -> 5'882.7 h (je 240 s).
+- Arten: alle Schritte für ein Item, alle Schritte einer Aktion, alle kleinen, ein Geldschritt (doppelt so oft), Training eines Skills innert 10 h. Zeit in `grind`: 12 s im Mod, sonst je nach Länge des Plans bis 60 s.
+- Dasselbe Verfahren passt gespeicherte Pläne nach einer Regeländerung an (`mendall.js`): summ99m wurde dabei 7 h kürzer.
+
+### Schritte mit fester Dauer, denen das Material fehlt (`starved`)
+
+Ein Schritt mit fester Dauer hört still auf, wenn sein Material aufgebraucht ist. Verkauft die Reparatur dieses Material vorher (Raw Whale für einen Kauf bei Stunde 1'071), fehlte später die ganze Erfahrung, und nichts meldete es. `starved` vergleicht mit dem alten Plan und verlangt den Rest, wenn er billiger ist als das spätere Nachtrainieren.
+
+### Pool-Reihenfolge und Materialbedarf (`helped`, p30g)
+
+`ord` stellt eine Mastery bis zu einem Zielwert an die Spitze der Pool-Reihenfolge. War dieser Wert erreicht, hielt `helped` die Mastery weiterhin für die nächste und meinte, der Pool zahle gleich alles. Ein Schritt, dem das Material ausging, verlangte darum immer wieder ein Millionstel Stück. Jetzt gilt ein erreichter Eintrag nicht mehr, und der Pool zählt nur bis zum Zielwert des Eintrags. `loan` verdoppelt ausserdem die Menge, wenn derselbe Schritt dasselbe noch einmal verlangt.
+
+### Alles aus einem Zeitraum (`remade`, Sorte `span`)
+
+Zusätzlich nimmt `remade` alles heraus, was in einem zufälligen Zeitraum von 1, 3, 8 oder 20 Stunden beginnt (höchstens 24 Schritte, ohne Agility und ohne Schritte, die das Ziel selbst verlangt). Das ist die ergiebigste Sorte: 46 Versuche brachten bei "Alle Skills 99" 3 Treffer mit zusammen 3.6 h. In 240 s wurden aus 1'540.2 h so 1'538.1 h. Schlechtere Pläne zeitweise zu behalten (Abkühlung mit 0.3 h oder 1 h) brachte nichts.
+
+### Aufräumen fing jedes Mal vorne an (p30h)
+
+`sift`, `lazy` und `gather` probieren einen Schritt nach dem anderen. Bei langen Plänen reicht ein Arbeitsstück der Suche nur für rund zehn Versuche, und der nächste Aufruf begann wieder vorne. Jetzt merken sie sich, was schon vergeblich probiert wurde (`sifts`, `lazes`, `twins_`), bis einmal alles durch ist. `sift` sieht ausserdem auch Schritte mit fester Dauer an, die für Geld arbeiten oder trainieren.
+
+### Laufendes Spiel: was der Spielstand schon hinter sich hat (p30i)
+
+- `outrun`: Ein gespeicherter Plan beginnt mit einem neuen Charakter. Seine Schritte mit fester Dauer (Geld oder Training) werden zuerst von dort aus gespielt. Was dabei an Training herauskommt und im laufenden Spiel schon da ist, fällt weg, der angebrochene Schritt wird kürzer. Vorher begann der Plan bei Fishing 74 mit 7 min Raw Shrimp für 809 GP.
+- `leftover`: dasselbe für Geldschritte, deren Training schon erreicht ist.
+- `regain` (Zeit, um Verkauftes wieder zu sammeln) zählte Kräuter mit, die aus dem Farming kommen und nie knapp sind: 1'434 bis 1'629 h bei "+ Masteries 99", jetzt 40 h. Die Dauersuche vergleicht Pläne mit dieser Zahl.
+
+### Bankplätze zählen in Plan und Rest gleich (p30j, p30k)
+
+- `outdone` sagt, bis wann ein einfaches Ausrüstungsstück einen Platz braucht: bis ein besseres da ist, das man tragen kann. Die Stelle wurde durch Halbieren gesucht. Das stimmt nur, wenn das bessere Stück bleibt. Ein Dragon Dagger wird aber für ein Upgrade verbraucht und später noch einmal gemacht, und der ganze Plan und sein Rest fanden verschiedene Stellen. Jetzt gilt das erste Mal (je Stück einmal bestimmt, `dawn_`).
+- Ein Kauf muss den Bedarf plus 10 decken. Geprüft wird am ersten Schritt, der ohne ihn keinen Platz hätte, zuerst mit der vollen Zählung, dann mit einem halben Platz Nachsicht. Mit Nachsicht war manchmal ein anderer Schritt der erste, der einen Platz mehr braucht, und derselbe Kauf galt plötzlich als zu klein. Ein Rest, der weniger Plätze braucht als der ganze Plan, kaufte darum 11 Plätze mehr (90 min). Jetzt gilt: Was der vollen Zählung genügt, genügt auch der nachsichtigen.
+- Geprüft mit `cuts.js`: 94 von 94 Schnitten durch zwei Pläne spielen sich genau gleich weiter, `edges.js`: 41 von 41 Schrittgrenzen ohne Verlust.
+
+### Die ersten zwei Tage aufräumen (`specks`, `clearing`, p31a bis p31f)
+
+Der gespeicherte Plan "+ Masteries 99" begann im laufenden Spiel mit 15 kleinen Sammelschritten (Shrimps, Kupfer, Zinn, Bronze, 359 Wurfmesser, Kühe für 84 Fleisch). Jeder hängt am nächsten, darum fand das Verschieben einzelner Schritte (`defer`) nichts.
+
+- `specks(p)`: die kleinen Sammelschritte (unter 30 min, keine Ausrüstung) der ersten 48 h eines Plans.
+- `outrun` spielt den gespeicherten Plan ohnehin zuerst mit einem neuen Charakter. Ein kleiner Sammelschritt fällt jetzt vor der ersten Reparatur weg, wenn alles, was sein Material innert zwei Stunden braucht, im Spielstand schon erreicht ist (Training fertig, Ausbau vorhanden) oder selbst wegfällt. Gerechnet wird vom letzten Schritt zum ersten, so fallen ganze Ketten weg (Erz, Barren, Wurfmesser). Braucht ein anderer Schritt noch einen Teil davon, bleibt nur dieser Teil (6 statt 103 Shrimps, p31d). Was später noch nötig ist, holt die Reparatur dort, wo es gebraucht wird. Gemessen mit dem nachgebauten Spielstand, "+ Masteries 99", erster Plan: 6'174 h (+19 h Neusammeln) statt 6'190 h (+14 h). "Alle Skills 60, 70, 80, 90, 99" mit je einem oder zwei Startwerten: gleich gut im Rahmen des Rauschens (-0.3 % bis +0.9 %).
+- Erster Versuch von `refit` (p31c): Ist der gespeicherte Plan über 1'000 h lang, beginnt der erste Versuch gleich mit der 45-Minuten-Grenze für Beute. Sie war bei "Alle Skills 99" jedes Mal die beste, die anderen Grenzen folgen danach wie bisher. Das gilt auch, wenn der gespeicherte Plan mit einer höheren Grenze gemacht wurde (p31e): "+ Masteries 99" ohne Overflow-Mod begann sonst mit 90 Minuten und blieb dort, 6'163 h und 42 h Neusammeln statt 6'171 h und 18.5 h.
+- Im Mod verlangt ein Dungeon mehr Essen, als der gespeicherte Plan dabei hat. Darum ging "+ Masteries 99" ohne Overflow-Mod im Worker bei Stunde 2'300 nicht auf, und `outrun` liess dann den ganzen Plan, wie er war (Copper, Tin, Wurfmesser und 136 Shrimps in der ersten Stunde, 90-Minuten-Grenze). Jetzt nimmt es alles bis zu dieser Stelle (p31f). Erster Plan im echten Worker: 6'167 h und 18.7 h Neusammeln statt 6'168.5 h und 40 h. Gefunden, weil der Prüflauf mit dem fertigen Worker andere erste Schritte zeigte als der Test von `refit` allein: Immer beide ansehen.
+- `clearing(p)`: dasselbe für einen fertigen Plan. Alle kleinen Sammelschritte gehen auf einmal heraus, der Rest wird auf Kredit gespielt und repariert. Ein weggefallener Schritt darf höchstens 0.0025 % der Plandauer kosten. Nur im laufenden Spiel (`T.step`), einmal am Anfang der langen Suche.
+
+## Der Pool wartet auf eine bestimmte Mastery (`awaits`, 25.12.2026 nachmittags, für Mod 0.5.16)
+
+Gilt nur ohne Overflow-Mod. Dort zahlt der Pool nur, was über 95 % liegt, also höchstens 5 % des Pools auf einmal. Die letzten Level einer Mastery (je nach Skill ab 80 bis 94) kosten mehr und werden erst möglich, wenn die eigene Aktion einen Teil davon selbst trainiert hat.
+
+- **Befund** (`dtrace.js`): Bei "+ Masteries 99" stand die Magic Damage Potion an erster Stelle der Reihenfolge (`ord`). Ihr nächstes Level war zu teuer, also ging der gefüllte Pool an die nächste bezahlbare Mastery (Famished Potion und andere). Die Kette aus Füllen und Trainieren wurde dadurch 5.7 h länger statt 36.7 h kürzer.
+- **Neu:** Ein Eintrag der Reihenfolge kann den Merker `h` tragen: Gen `{k:'ord', m, x, h:1}`, aussen `['ord', id, x, 1]`, im Zustand `[m, x, 1]`. Solange dieser Eintrag offen ist, bekommt keine andere Mastery etwas. Einzige Ausnahme: Der Pool ist ganz voll und es läuft eine andere Aktion, dann bekommt die nächste in der Reihe ein Level, damit nichts überläuft. Kern: `awaits(st, s)` in planner.js, benutzt in `spendPool`, bei der Schrittlänge in `simulate` und in `helped`.
+- **`doles`** (search.js) setzt diesen Eintrag vor jede Kette. Material zählt nur noch, soweit es für die Mastery gesammelt oder gekauft wurde (übrige Tablets aus dem Summoning-Training kosten nichts), und alle Pool-XP der Kette werden gezählt (p32c).
+- **`vend`** (p32a): Die Namen der Suchzüge enthalten den Platz im Plan nicht mehr. Vorher wurden nach jedem Gewinn dieselben erfolglosen Züge unter neuem Namen noch einmal versucht. Jeder zweite Versuch wird zufällig gezogen, gewichtet mit der erhofften Zeit. Vorher begann jeder Prozess mit denselben paar Zügen, die immer scheitern.
+- **Ergebnis:** "+ Masteries 99" ohne Overflow-Mod 6'163.6 h -> 6'116.5 h (Magic Damage Potion -36.7 h, Famished Potion -7.2 h, der Rest Handschuhe und Kleinigkeiten). Mit Overflow-Mod ändert sich nichts, dort ist jedes Level sofort bezahlbar.
+- **Prüfung:** `pool_check.js` vergleicht jetzt auch wartende Einträge: 306'062 Vergleiche mit dem Spielcode, 0 Abweichungen.
+- **Mod:** Der Worker gibt den Merker als vierten Wert mit (`b.ord = [id, x, need, 1]`, Vorlage pmc35). Solange dieser Eintrag offen ist, darf der Mod den Pool an nichts anderes ausgeben.
+
+### Der erste Plan eines langen Ziels wird sofort aufgeräumt (p32e)
+
+`refit` passt den gespeicherten Plan zuerst grob an (Preise vom Spielbeginn). Dabei sammelt die Reparatur vieles doppelt: Bei "+ Masteries 99" ohne Overflow-Mod waren im ersten Versuch 149 h umsonst (Merchant 36 h, Court Jester 18 h und andere), im gespeicherten Plan 61 h. Aufgeräumt wurde bisher erst ganz am Ende, die Versuche wurden also mitsamt ihrem Ballast verglichen.
+
+Jetzt läuft `excess` nach jedem Versuch, der höchstens 1 % länger ist als der bisher beste (ein Achtel der Zeit, die der Versuch brauchte, 1 bis 8 s). "+ Masteries 99" ohne Overflow-Mod: zweite Meldung nach 76 s 6'153 h statt 6'190 h. "Alle Skills 99": 1'525.5 -> 1'523.0 h. Mit Overflow-Mod: 5'951.6 -> 5'938.8 h.
+
+Hinweis zum Teststand `st_k10.json` (nachgebaut aus einem Bild, Fishing 73): Er kennt keine Mastery-XP und keinen Pool. Laufende Pläne sind darin darum rund 50 h länger als der gespeicherte Plan eines neuen Charakters (Fishing +15 h, Cooking +13 h, siehe `hd3.js`). Das ist kein Fehler der Suche.
+
+### Lineares Programm als Suchzug: ohne Nutzen
+
+`js/trade.js` löst den Rest eines langen Plans als lineares Programm (flow.js) und baut die grössten Unterschiede als Tausch in den Plan ein. "+ Masteries 99" ohne Overflow ab Stunde 2'040: 3'288 h im Plan, 3'017 h im Programm. Von 24 Tauschvorschlägen wurden 10 mit der neuen Reparatur probiert, alle waren länger (0.6 bis 23 h) oder gingen nicht auf. Das Programm kennt keine Bankplätze, keine Reihenfolge und keine ganzen Mastery-Level. Es taugt nur als Hinweis, wo etwas zu holen ist: Der grösste Posten war Snape Grass (107 h Merchant), und genau dort setzt der wartende Pool an.
+
+## Knapper Vorrat für viele Schritte zugleich (`ration`, `unspent`, 25.12.2026 abends, für Mod 0.5.16)
+
+**Befund.** In langen Plänen liefen viele Kämpfe ohne oder mit schwachen Gebeten, obwohl bis zum Schluss Knochen für Millionen Gebetspunkte liegen blieben ("+ Masteries 99" mit Overflow-Mod: 505 h Kämpfe, 3.7 Mio Punkte übrig, allein SeethingHornedElite 60 h ohne Gebet). Einzelne Änderungen der Suche finden das kaum: Ein Kampf braucht Punkte, die ein anderer erst hergeben muss, und jeder der 3'000 Schritte kommt nur selten an die Reihe.
+
+**`ration(p, secs)`** verteilt Gebetspunkte und Kampftränke auf alle längeren Kämpfe zugleich:
+
+1. Je Kampf die sinnvollen Gebete (keines, einzelne, Paare) mit Dauer und Punktverbrauch, nur die untere Hülle davon.
+2. Punkte gehen dorthin, wo ein Punkt am meisten Sekunden spart, solange zu jedem späteren Zeitpunkt genug da ist. Dann die Tränke, dann Tablets, die niemand mehr braucht.
+3. Ein Kampf darf unterwegs wechseln (er wird geteilt), nur nicht bei Kämpfen, die weniger als 10 Stück holen.
+4. Alles auf einmal einsetzen, reparieren, sonst zuerst die eine, dann die andere Hälfte (`tryout`).
+
+**Was dabei falsch lief, bis es stimmte:**
+
+- *Knochen, die ein Rezept braucht.* Ein Kampf vergräbt die Sorte mit den meisten Punkten zuerst. So verschwanden Big Bones, Holy Dust und Ash, die 100 h später für Tränke und Urnen gebraucht wurden, und das Nachsammeln kostete 41 h statt der gesparten 9.5 h. Neu trägt der Block, was er liegen lässt: Feld `b = [[item, Stück], ..]`, im Planformat an Stelle 7 (wo beim Kochen die Beilagen stehen, dort dürfen beide Arten gemischt vorkommen). In `play` steht es in `lent`, Kampf und Verbrauch sehen nur, was darüber liegt.
+- *Leichte Blöcke (e) ohne Knochen.* Geht der Vorrat aus, läuft ein leichter Kampf ohne Gebet weiter. Die Hochrechnung Rate mal Zeit überschätzt darum den Verbrauch. Jetzt zählt, was laut Lagerbestand wirklich verbraucht wurde.
+- *Prayer-Level.* Prayer-XP kommen nur aus verbrauchten Punkten. Gibt ein früher Kampf Punkte ab, fehlt später das Level für Chivalry oder Piety. Solche Kämpfe bleiben, wie sie sind.
+- *Feste Mengen.* Ein späterer Schritt "bis 5'000 Stück" füllt auf, was vorher entnommen wurde, und macht den Gewinn zunichte. `drained` senkt diese Mengen um das Entnommene.
+- *Kleinere Bankplatz-Käufe.* Jede Reparatur versucht danach, Platzkäufe zu verkleinern (`slims`), das kostet 10 s. In `tryout` ist das aus, die Arbeit `banks` macht es später.
+
+**`unspent(p, secs)`** macht dasselbe für Training: Tränke, Tablets und Verbrauchssachen, die bis zum Schluss niemand braucht, gehen an die Schritte, denen sie am meisten bringen. Die Schätzung zieht ab, was nebenbei verloren geht: Mastery- und Skill-XP, Runen und Erze für später, GP. Ohne diesen Abzug sah es nach 20 h aus, echt sind es 3 bis 10 h: Wer schneller fertig ist, hat weniger Mastery-XP gesammelt. Eine Sorte, die bisher nie gebraucht wurde oder neu dazukommt, kostet einen Bankplatz (eine Stunde Abzug).
+
+**Ergebnis** (gespeicherte Pläne, je 30 bis 60 s Suche): "+ Masteries 99" mit Overflow-Mod 5'882.7 auf 5'856.9 h, ohne Overflow-Mod 6'116.5 auf 6'099.1 h, "Alle Skills 99" 1'535.6 auf 1'530.9 h. Beide Suchzüge sind Arbeiten in `grind` (je 12 s, gleich nach `excess`). Werkzeuge: `ratt.js` (ein Suchzug auf einem Plan, `UN=1` für `unspent`), `ratw2.js` (jede vorgeschlagene Änderung einzeln, Hoffnung gegen Wirklichkeit), `prleft.js` (freie Punkte je Knochensorte entlang des Plans).
+
+### Tablets vor das lange Training ziehen: ohne Nutzen
+
+In "+ Masteries 99" werden Hunderttausende Tablets für die Summoning-Masteries hergestellt, viele erst nach dem Training, dem sie geholfen hätten. Wären alle Reste vom Anfang an da, sähe `unspent` 64 h (mit Overflow-Mod) bis 91 h (ohne) Gewinn. Versuch (rat3.js): vor dem Verbraucher so viele Tablets herstellen, wie gebraucht werden, der spätere Trainingsschritt wird entsprechend kürzer. Es scheitert am Material: 25 Crow-Tablets brauchen 50 Kombinationsrunen, 25 Ent-Tablets 13 bis 50 Logs. Früh müssten die extra gesammelt werden. Mit den Kosten dafür bleiben 0.03 bis 0.5 h, einzelne Versuche ohne diese Kosten wurden 0.6 bis 70 h länger.
+
+Zweiter Versuch (`advance`, rat5.js): nur ganze Trainingsschritte nach vorn schieben, deren Material schon da liegt. Das kostet nichts, die Hochrechnung zeigte 9 h (mit Overflow-Mod) und 17 h (ohne). Übrig blieben 0.6 h mit Overflow-Mod, ohne ging keiner der drei Versuche auf: Die Schritte brauchen dieselben Vorräte, und wer nach vorn rückt, verschiebt Geld, Pool und spätere Mengen. Nicht eingebaut.
+
+## Bankplätze: Kaufen, was schon gekauft war, und einfache Ausrüstung (p34a, p34b)
+
+- **Käufe des laufenden Plans gelten (`P.sure`, p34a).** Der Rest eines Plans zählt manchmal ein bis zwei Sorten weniger als der ganze Plan: ein einfacher Schild, der vor dem Schnitt getragen wurde, oder alter Bestand, der fast aufgebraucht ist. Dann braucht ein anderer Block als Erster einen Platz, und der vorhandene Kauf ist gemessen am Polster von 10 zu klein. Die Reparatur kaufte 6 Plätze mehr, 3.5 h für nichts. Der Worker meldet jetzt die Platzkäufe des laufenden Plans als gültig, solange sie reichen. cuts.js: vorher 1 von 48 Schnitten anders, danach 0 von 80.
+- **Einfache Ausrüstung ohne Bonus (`plainly`, p34b).** Was einmal getragen wurde, behielt bisher seinen Platz, bis etwas Besseres da war, sonst bis zum Schluss: 20 Teile bei all99, 39 bei "+ Masteries 99". Nach den Regeln vom 23.12. (23:58) und 24.12. (9:50) darf gehen, was schnell wieder da ist, und das Mod verkauft solche Teile bei vollem Lager schon (`loot()` in auto.mjs). Jetzt zählt der Plan nach der letzten Verwendung keinen Platz mehr dafür. Teile mit Bonus, Ziele und seltene Funde bleiben wie bisher. Alle 2'185 gespeicherten Pläne: 34 brauchten danach eine Reparatur (zusammen 0.3 h länger, höchstens 1.4 h), 66 wurden sofort kürzer (zusammen 44 h, Slayer Platebody Master 11 h).
+- **Gesperrte Items (pmc37).** Was in der Bank gesperrt ist, verkauft das Mod nie. Der Worker gibt diesen Sorten jetzt fest einen Platz, bisher konnten sie als "schnell wieder da" durchgehen.
+
+### MODEL 19: nur noch Pläne, die mit diesen Regeln aufgehen (25.12.2026, 22 Uhr CET)
+
+Seit p34b hat ein Plan weniger Bankplätze, und einzelne ältere Pläne gehen mit den neuen Regeln nicht mehr auf, sehen aber um Hundertstel einer Stunde kürzer aus (item_Infernal_Cape 101.30 statt 101.38 h, item_Fighter_Amulet, range80, dazu dung_Hall_of_Wizards). `sync.js` nimmt immer den kürzeren und brachte sie nach jedem Ausliefern zurück. Darum haben Pläne jetzt die Modellnummer 19 (19.1 mit Masteries): Jeder Plan des Ordners wurde mit diesem Kern abgespielt, erst dann bekam er die Nummer (`bump.py`), und die höhere Nummer gewinnt beim Abgleich immer. Ein Plan, der sich nicht flicken liess, behält seine alte, zu kurze Zeit: `takein.sh` übernimmt solche nicht mehr.
+
+## Masteries von Hand statt nur den Pool füllen (`byhand`, p35a, p35b, 25.12.2026 abends, für Mod 0.5.16)
+
+Das lineare Programm (`flow.js weave`, ab Stunde 1'803 von "+ Masteries 99" mit Overflow-Mod) fand im Rest des Plans noch 121 von 3'178 h. Am meisten davon steckte ganz am Schluss: Der letzte Schritt vieler Skills füllt nur noch den Mastery-Pool (`['pool', s, 0]`), seine eigene Mastery ist längst fertig. Eine Aktion mit offener Mastery bringt dagegen die eigene und den Pool-Anteil, also 2.4- bis 3-mal so viel je Stunde. Material dafür liegt am Ende oft übrig.
+
+- **Obergrenze für den Pool (p35a).** Damit eine Mastery bis zum Schluss offen bleibt, darf der Pool sie nicht vorher ganz zahlen. Neuer Eintrag der Reihenfolge: `{k:'ord', m, x, z:1}`, aussen `['ord', id, x, 2]`, im Zustand `[m, x, 2]`. Der Pool zahlt diese Mastery an ihrem Platz nur bis x (immer eine Levelgrenze), den Rest erst, wenn im Skill nichts anderes mehr offen ist. Spätere Reihenfolgen lassen solche Einträge stehen. Das Mod braucht nichts Neues: Der Worker schreibt in `b.ord` die vollständige Reihenfolge des Skills. `pool_check.js` prüft auch diese Einträge: 1'278 Zustände, zusammen 295'864 Vergleiche mit dem Spielcode, 0 Abweichungen.
+- **`byhand(p, secs)`** (search.js, Arbeit in `grind`): sucht je Skill den letzten Füllschritt, dazu die Masteries, für die bis zum Ende Material übrig bleibt (kleinster Bestand ab dort), und trainiert die ergiebigsten von Hand. Der Pool zahlt sie vorher nur bis zu dem Level, ab dem die Handarbeit reicht. Tränke behalten das Level, das ihre Stufen verlangen.
+- **Ergebnis:** "+ Masteries 99" mit Overflow-Mod 5'855.7 -> 5'816.3 h, ohne 6'090.7 -> 6'079.9 h, in 40 bzw. 15 s. Hoffnung und Wirklichkeit liegen nahe beieinander (Herblore 15.6 und 14.2 h, Fletching 9.5 und 9.2 h). Bei einzelnen Mastery-Zielen ("Alle Herblore-Masteries") ist nichts zu holen, dort bleibt kein Material übrig.
+- **Fallen:** (1) Was der Pool wo zahlt, nur aus dem echten Abspielen nehmen (`paidby`), sonst zählt eigenes Training als Zahlung. (2) Füllschritte, die für genau diese Mastery da waren, fallen weg, sonst füllen sie den Pool für alle anderen. (3) Eigene Schritte `mxp m` nach der Obergrenze müssen gleich viel tun wie vorher (Ziel um das Fehlende senken). (4) Die Handarbeit bekommt eine feste Zeit, kein festes Ziel, weil der Pool x dann noch nicht erreicht haben muss.
+- **Ohne Nutzen, nicht nochmals versuchen:** Masteries, die der Plan eigens trainiert oder aus dem Pool zahlt, obwohl spätere Schritte derselben Aktion sie nebenbei auf 99 bringen (Cyclops, Knight, Iron Bar; 46 h mit und 67 h ohne Overflow-Mod). Diese Schritte bringen das Geld, das dann gebraucht wird, und eine hohe Mastery macht die späteren Schritte schneller. Weglassen oder durch eine andere Aktion ersetzen macht den Plan 0.3 bis 35 h länger (`twct.js`, 20 Versuche).
+- **Namen prüfen:** Eine Methode `brims` in search.js verdeckte still die gleichnamige in core.js. Aufgefallen ist es nur durch `over.py` und `names.py` (js/lab/tools), beide gehören vor jedes Ausliefern.
+
+## Mehrere Ziele zusammen: die Reihenfolge der Teile (`arrange`, p35d bis p35f, 25.12.2026 abends, für Mod 0.5.16)
+
+Für mehrere Ziele zusammen gibt es selten einen gespeicherten Plan. Bisher begann die Suche mit den Plänen der einzelnen Ziele, einer nach dem anderen, so wie sie eingetragen sind. Die Reihenfolge entscheidet aber viel: Strength vor Attack und Defence macht jeden späteren Kampf schneller, Cooking zuerst fischt sich einen Teil von Fishing gleich selbst, und Hitpoints kommen im Kampf nebenbei.
+
+- **`arrange(parts, secs)`** (search.js) spielt eine Reihenfolge auf Kredit (`loan`): Alles Fehlende wird geliehen und zu Preisen verrechnet. Das trifft die Zeit nach der echten Reparatur auf 2 % genau (24 Reihenfolgen von vier Kampfzielen verglichen) und kostet einen Bruchteil davon. Ablauf: jeder Teil allein, daraus eine Schätzung der besten Reihenfolge (was ein Teil für die Ziele der anderen schon tut), dann Teile verschieben, solange Zeit ist, zuletzt prüfen, ob ein Teil ganz wegfallen kann.
+- **Ergebnis mit neuem Charakter, eingetragene gegen beste Reihenfolge:** Attack, Strength, Defence, Hitpoints 90: 276 -> 251 h. Fishing, Cooking 99: 201 -> 182 h. Mining, Smithing 99: 204 -> 174 h. Woodcutting, Firemaking, Fletching 99: 413 -> 388 h. Magic, Prayer, Ranged 80: 245 -> 225 h. Agility 90, Herblore 99: 218 -> 210 h. Kein Unterschied bei Crafting und Runecrafting 99 und bei Astrology 99 mit Summoning 90.
+- **Auf Kredit ohne Tagespreise (p35e):** In einer laufenden Partie kostete das erste Abspielen 12.4 s, weil für jedes fehlende Material der günstigste Weg von heute gesucht wurde. Auf Kredit genügt der feste Preis (`unit`): 0.65 s, die Stunden bleiben gleich.
+- **Knochen für Gebete (p35f, Vorlage pmc40):** Ein Drittel der ganzen Rechenzeit bei Kampf-Zielen ging in eine einzige Frage: Welcher Kampf gibt mit dem Bone Necklace am günstigsten Prayer Points? Der Worker überschreibt `fightsOf` und liess dabei die gesuchte Art (`kind`) weg. Darum fand die Suche nie eine Quelle, und weil sie erst nach einigen Treffern aufhört, rechnete sie jedes Mal alle 784 Kämpfe durch. Mit der Art braucht sie 0.02 statt 15.7 s. Dieselbe Lücke traf im Mod Kills mit einer bestimmten Waffe, die Hälfte des Signet Rings und Slayer Coins aus Aufgaben (Monster ausserhalb der Slayer-Gebiete). `roughly` ordnet die Knochensorten ausserdem nach einer schnellen Schätzung und hört auf, sobald eine Sorte sicher teurer ist.
+- **Lehre:** Wer eine Methode im Worker überschreibt, muss alle Argumente weitergeben. Ein CPU-Profil des echten Workers (`ev/qprof.sh`, `prof4.py`) zeigte es sofort, die Testprogramme mit dem Kern allein nie.
+- **`restyle` (p35c, p37a, p37f):** Ein langer Kampf nimmt den Stil eines Kampfskills, der erst später trainiert wird. Bis p35 glich immer der nächste spätere Kampf dieses Skills aus, oft mit einem langsamen Gegner (20 h Giant Crab wurden mit 40 h Turkul Giant ausgeglichen), und der Versuch fiel durch. Jetzt drei Möglichkeiten: gar kein eigener Ausgleich (der letzte Kampf des Skills wird länger, was vorher ein Level braucht, meldet sich selbst), derselbe Kampf später, oder wie bisher. Dazu werden Kämpfe mit fester Dauer zuerst zu Kämpfen bis zur erreichten XP (`bouts`), sonst werden sie nicht kürzer, wenn ein anderer ihre XP übernimmt. Gemessen an fünf fertigen Plänen für Attack, Strength, Defence, Hitpoints 90 (218 bis 236 h): 3.0 bis 8.3 h kürzer, vorher 0.4 bis 1.4 h. Gespeicherte Pläne: all99 1'502.4 -> 1'490.6 h in 20 s, all99m 6'077.7 -> 6'071.4 h, item_Slayer_Platebody_Master 975.0 -> 972.1 h, pray99 263.5 -> 262.0 h. Darum läuft der Zug auch bei Zielen mit einem einzigen Kampfskill, sobald der Plan in zwei Stilen kämpft.
+- **`zeal` (p37c, p37e):** Lange Kämpfe mit anderen Gebeten, Tränken oder Tablets, nach Hoffnung geordnet: ersparte Zeit weniger rund 0.05 s je Gebetspunkt (spät im Plan kommen die Punkte aus den Slayer Coins der Kämpfe). Zufällige Wechsel fanden das in 100 s oft nicht (53 h Giant Crab ganz ohne Gebet). Fünf fertige Pläne: 1.8 bis 3.7 h kürzer in 3 bis 8 s. Läuft bei jedem neuen besten Plan kurz mit, höchstens ein Zehntel der Zeit.
+- **`rival` (p37i, p37j): ein anderer Gegner für lange Kämpfe.** Die Suche wählte Gegner mit den Preisen vom Start, und dort ist Essen teuer. So blieb sie bei Giant Crab (trifft kaum, 100 Tausend XP je Stunde), auch wenn später Essen für tausend Stunden in der Bank liegt und Furious Horned Elite 180 bis 280 Tausend bringt. Jetzt wird jeder lange Kampf mit allen Gegnern desselben Stils verglichen; Essen und Slayer Coins, die bis zum Schluss niemand braucht, kosten nichts, sonst eine Slayer Coin 0.08 s und ein Gebetspunkt 0.05 s. `dine` gibt dem neuen Kampf das übrige Essen. An drei fertigen Nahkampf-Plänen des echten Workers (224 bis 235 h): 3.0, 9.3 und 13.8 h kürzer in je 8 s; all99m_over 4.6 h, all99m 3.5 h, all99 0.8 h.
+  In "+ Masteries 99" bleibt Giant Crab trotzdem meistens richtig: Der Plan braucht 9.4 Millionen Slayer Coins (3.1 Millionen für Cyclops-Tablets, 2 Millionen für Resupply-Packungen, der Rest für Necromancer-Ausrüstung und Agility), und die gibt vor allem Giant Crab.
+- **Welche Gegner kommen überhaupt in Frage (p37m)?** Die erste Fassung von `rival` rechnete für jeden neuen Plan 40 lange Kämpfe gegen je 133 Gegner Schlag für Schlag durch: 4.2 s Rechenzeit, bevor der erste Versuch begann. In `strive` bekam der Zug nur 1 bis 2 s und kam darum NIE zu einem Versuch. Jetzt ordnet eine grobe Schätzung die Gegner je Stil und Level-Bereich (`near_`, bleibt für alle Pläne), genau gerechnet werden nur die besten 12, und der Preis fehlenden Essens wird erst für die besten 12 Vorschläge nachgeschlagen. LEHRE: Bei jedem Zug mit Vorauswahl messen, wann der ERSTE Versuch beginnt (`rvt2.js`), nicht nur, was er nach 8 s findet.
+- **`fray` (p37n): die vier Kampf-Züge der Reihe nach (`rival`, `restyle`, `zeal`, `ration`), bis vier hintereinander nichts mehr finden.** Jeder öffnet etwas für die anderen. An vier fertigen Plänen des echten Workers (Attack, Strength, Defence, Hitpoints 90; 215.6 bis 236.8 h) in je 30 bis 50 s auf 201.4 bis 211.2 h; der beste Wert eines Workers davor war 214.5 h. Läuft in `strive` nach dem ersten `forgo`, danach bei neuen besten Plänen mit begrenztem Anteil der Zeit (`thrives`, p37o: Arbeiten, die bei jedem neuen besten Plan laufen, bekommen wenig Zeit, solange sie weniger bringen als die anderen).
+- **`restyle` probiert zuerst, was sich lohnt (p37p):** Defence zu Strength fand in 0.6 s 4.8 h, Strength zu Defence in 1.7 s nichts. Wer härter trifft, trainiert danach alles schneller; Defence spart nur Essen.
+- **Kampf-Schätzungen (p38a, p38b):** In Nahkampf-Zielen gingen 60 bis 80 % der Rechenzeit in SCHÄTZUNGEN von Kämpfen, davon mehr als die Hälfte in `rank` (welche Gegner einer Slayer-Stufe lohnen, für jedes Gebet und jedes Ausrüstungsstück neu). Für Schätzungen (`this.blur`) gilt jetzt die Reihenfolge ohne Gebete bei ungefähr diesen Leveln, die Level werden gerundet (Angriff und Stärke auf 5, Defence und Hitpoints auf 8), und die Ausrüstung wird nicht für jedes Gebet neu gesucht. Wie ein Plan SPIELT (`blur` 0), ist davon unberührt. In 16 s 133 statt 59 Reparaturen. Echter Worker nach 100 s CPU, vier Startwerte: 214.4, 214.1, 214.6, 214.7 h (vor `rival`, Kern 37v: 234.0, 235.6, 231.5 h); die Läufe liegen jetzt auch viel näher beisammen. Werkzeug: `rvk.js` (welcher Teil des Schlüssels macht Kämpfe neu, und wer fragt danach).
+- **`ration` auch in kurzen Zielen (p37h):** Das Verteilen von Gebetspunkten und Tränken auf alle Kämpfe zugleich lief nur bei langen Plänen (`grind`). An drei fertigen Worker-Plänen brachte es je rund 5 h in einer Sekunde. Jetzt auch in `strive`, bei jedem neuen besten Plan.
+- **Was bleibt liegen? (`left.js`, js/lab/tools):** spielt den letzten Plan eines Worker-Laufs und lässt jede Art von Arbeit einmal frisch darauf los. Was dort noch Stunden findet, kommt im Worker zu selten dran. So wurden `ration` und `rival` gefunden.
+- **Phasen tauschen (`permute`, js/lab/tools/prm3.js): ohne Nutzen.** Ein ganzer langer Schritt samt Vorbereitung vor einen früheren gestellt, geordnet nach dem, was die Level versprechen. Vor `restyle` und `zeal` 0 bis 2 h, danach nichts mehr. Ein Versuch dauert bis 1 s, weil vorne Slayer-Level und Ausrüstung fehlen.
+- **Wie der Unterschied gefunden wurde:** Ein Lauf ergab 218 h, die anderen 232 bis 236 h. `rts.js` zeigt je langem Schritt Skill, Level und XP je Stunde: Der gute Plan trainierte Strength vor allem anderen (64 bis 92 Tausend XP je Stunde statt 51 bis 55 Tausend mit Attack bei Strength 70) und betete in jedem langen Kampf.
+- **Wo der Kredit in die Irre führt:** Teile, die sich Material teilen. Woodcutting, Firemaking, Fletching 99: Auf Kredit sieht Firemaking zuerst am besten aus (348 h), nach fünf Sekunden Suche bleiben 346 h. Woodcutting zuerst sieht mit 372 h schlechter aus, wird aber zu 328 h, weil die Baumstämme für die anderen beiden dann schon da sind und ganze Schritte wegfallen. Was ein Anfang wert ist, zeigt sich erst, wenn das Überflüssige weg ist.
+- **`foremost(runs)` (p35h):** "Hersteller zuerst". Gezählt werden die Sekunden, die ein Teil allein gespielt an den Skills der anderen Teile arbeitet; die Reihenfolge, bei der am meisten davon schon erledigt ist, kommt mit in den Vergleich.
+- **`derby(lists, secs, say)` (p35h):** Mehrere Anfänge treten gegeneinander an: die besten Reihenfolgen und die Liste ohne je einen Teil (die Reparatur ergänzt ihn mit dem, was dieser Charakter hat). Jeder wird spielbar gemacht und kurz gesucht (`strive`), die bessere Hälfte bekommt noch einmal so viel Zeit, bis einer übrig ist. Die anderen bleiben als Seitenlinien erhalten.
+- **Truhen als Ziel (p36a):** Was für Kämpfe ausgerechnet ist, gilt für den ganzen Prozess. Eine Truhe wird sonst sofort geöffnet, ausser sie ist selbst das Ziel. Lief im gleichen Prozess vorher ein Ziel mit dieser Truhe, sah das nächste Ziel deren Einträge (Hall of Wizards mit einem Schritt "bis die Magic Chest da ist", der allein nie endet). Die Truhen der Ziele gehören jetzt zum Schlüssel. `sync.js` nimmt von zwei Plänen den kürzeren, ohne ihn zu spielen. Damit der falsche Plan nicht zurückkommt, nennt `least` in `js/flags.json` je Ziel die Sekunden, unter denen ein Plan als falsch gilt (Hall of Wizards 14'300 s).
+
+## Preise schätzen kostet weniger (p36b, p36c, 25.12.2026 abends, für Mod 0.5.16)
+
+- **Befund:** Bei Zielen mit mehreren Skills gingen 30 bis 40 % der Rechenzeit in `estimate()`, das für einen Spielstand die Preise aller Items ausrechnet (100 bis 280 ms je Aufruf). Jede Reparatur fragt mehrmals danach.
+- **p36b:** Die bis zu 14 Runden über alle Rezepte laufen jetzt auf kurzen Zahlenlisten, Rezepte ohne geänderten Preis werden übersprungen, und die Runden enden, sobald sich nichts mehr ändert. 72 Spielstände verglichen: jeder Preis gleich. Die Hälfte des Signet-Rings wird nur noch ausgerechnet, wo die Quelle überhaupt in Frage kommt.
+- **p36c, `quote(st, far, near)`:** Preise eines Stands gelten auch für fast gleiche Stände (Gesamt-XP höchstens 8 % verschieden, kein Skill mehr als dreimal so weit). Die letzten 12 Preislisten bleiben liegen. Was über Kämpfe herausgefunden wurde (`live_`), gehört jetzt zur Preisliste und geht nicht mehr bei jedem Wechsel verloren.
+- **Ergebnis:** Woodcutting mit Firemaking und Fletching 9.2 -> 12.5 Reparaturen je Sekunde, vier Kampfskills 4.3 -> 4.8.
+
+## Gleiche Rechenzeit statt gleiche Uhrzeit (`kkoc.js`, `seedsc.sh`)
+
+Ein Suchlauf von 60 s ist auf einem ausgelasteten Rechner viel weniger wert als auf einem freien, und Vergleiche zweier Fassungen waren darum oft nur ein Vergleich der Auslastung. `kkoc.js` ersetzt im Worker `Date.now()` und `performance.now()` durch die verbrauchte CPU-Zeit. Danach hängt ein Ergebnis nur noch von der Startzahl ab. Ein einzelner Lauf sagt trotzdem wenig: Dasselbe Ziel endet je nach Startzahl um mehrere Prozent verschieden.
+
+## Was ein Teil für die anderen öffnet (`fitout`, p36e)
+
+- **Befund:** Mining und Smithing 99 endete nach 90 s mal bei 151 h, mal bei 168 h und blieb dort. Der gute Plan bringt Mining zuerst auf 99, kauft das Mining Skillcape und holt danach die Kohle doppelt so schnell. Der schlechte sammelt die Kohle vorher und trainiert Mining ganz am Schluss. Dazwischen liegt kein einzelner Schritt, der hilft. Kein gespeicherter Plan für ein einzelnes Ziel kennt das Skillcape, weil es dort nichts mehr nützt.
+- **`fitout(genes)`:** Die Liste mehrerer Teile wird auf Kredit gespielt. Was dann an einer Stelle offen steht (Level erreicht) und späteren Schritten mehr Zeit spart, als es kostet, wird dort gekauft. Mining zuerst: 164 h nach 11 s statt 188 h nach 30 s.
+- **Ohne Nutzen (nicht nochmals): `mingle`.** Ein kleines lineares Programm, das alle Schritte eines Sammel-Skills zugleich neu mischt (welche zwei Erze zusammen, wie lange), damit Material und XP am schnellsten zusammenkommen. Versprochen 19 bis 26 h, nach der Reparatur länger als vorher: Die Ausbeute einer Aktion hängt davon ab, wie lange sie vorher schon trainiert wurde (Mastery), und das sieht ein lineares Programm nicht.
+
+## Der erste Entwurf: Preise vom Zeitpunkt statt vom Start (p36g bis p36n, 25.12.2026 abends, für Mod 0.5.16)
+
+- **Befund:** Fehlt in einer Liste von Plänen ein Teil (Smithing 99 ohne Vorlage, Summoning von 75 auf 90), baut ihn die Reparatur selbst. Diese ersten Entwürfe waren oft doppelt so lang wie nötig, und die Suche danach holte das in einer Minute nicht auf. Ob ein Anfang im Vergleich (`derby`) gewinnt, hing damit an Zufällen des ersten Entwurfs statt an der Reihenfolge.
+- **Vorgehen (`jump.js`):** Direkt nach der ersten Reparatur alle einzelnen Änderungen probieren und die grössten Gewinne anzeigen. Ein Gewinn von vielen Stunden mit einer einzigen Änderung ist immer ein falscher Preis, kein Pech der Suche. `trnl.js` und `trc.js` zeigen dann, was die Preise von jeder Quelle halten.
+- **Tablets (p36g, `tabs` in `earners`):** Welche Aktion Tablets am besten verbraucht, stand einmal am Start fest (Shark ab Fishing 73, obwohl der Schritt mit Fishing 90 beginnt). Jetzt wird es am jeweiligen Stand ausgerechnet, je Skill die drei besten Aktionen. Summoning 75 bis 90: 95 statt 152 h.
+- **Weniger Zufall bei langen Schritten (p36h):** `trainer` wählt lange Trainingsschritte mit `pickLong`.
+- **Skills, die ihr Material selbst herstellen (p36j, p36k, `homemade`, `skilled`):** Smithing, Fletching und Runecrafting. Für jeden Abschnitt gelten die Preise der Level, bei denen er beginnt, mit allen Masteries auf mindestens 60. Bei Mastery 1 sieht ein Gold Bar für Smithing 90 bis 99 besser aus als ein Mithril Platebody (0.167 gegen 0.210 s je XP), bei Mastery 60 ist es umgekehrt (0.117).
+- **Was ein langer Schritt wirklich braucht (p36l, `really`):** Bestellt wurden 657'000 Iron Bars, 288'000 genügten, weil das Schmelzen selbst Smithing-XP gibt und Boni Material sparen. Bei Bestellungen ab 20 min wird der Schritt jetzt mit unbegrenztem Material gespielt und gezählt, was er verbraucht.
+- **Agility (p36m):** Wie weit der Parcours ausgebaut wird, entschied je Platz ein Zufall von 30 %. Jetzt entscheidet die Zeit: Kosten des Hindernisses gegen den Weg zum Ziel mit und ohne es. Agility 90 ohne Vorlage: 230 statt 562 h.
+- **Frische Preise (p36n, `fitted`):** Jeder Anfang wird zweimal spielbar gemacht, einmal mit den Preisen vom Start und einmal mit denen des Zeitpunkts, an dem etwas fehlt. Der kürzere zählt. Das zweite Mal kostet 0.2 bis 1.5 s, hilft fast überall und schadet nur bei Crafting mit Runecrafting (darum beide).
+- **Grosse Mengen (p36o, `scaled`, `bulk`):** Im Preis eines einzelnen Stücks ist der Weg zu einem noch gesperrten Material auf eine kleine Menge verteilt. 34'000 Mole-Tablets wurden darum aus 58'000 Copper Ore gemacht (45 h), weil Mithril bei Mining 10 teuer aussah. Bei Schritten über 1 h zählt der Weg (Mining 50: 3 h) jetzt einmal für die ganze Menge, zwei Stufen tief. Crafting mit Runecrafting, ein Teil fehlt: 393 -> 273 h.
+- **Was am Schluss liegt, zuerst (p36s, `fromstock`):** Fehlt am Ende des Plans noch ein Skill, braucht niemand mehr, was in der Bank liegt. Der neue Teil verbraucht zuerst das (Yew und Redwood Logs von Woodcutting 99 für Fletching und Firemaking), je Level-Abschnitt das Beste. Woodcutting mit Firemaking und Fletching, ein Teil fehlt: 426 bis 505 -> 398 bis 423 h, Pläne ein Level tiefer 431 -> 386 h.
+- **Nur einmal reparieren, was vollständig ist (p36p, `entire`):** Bringt eine Liste jedes Ziel schon selbst zu Ende, fehlen ihr nur Kleinigkeiten, und frische Preise ändern nichts. Dann genügt der erste Durchgang (spart 0.2 bis 1.5 s je Anfang).
+- **Ergebnis, erste Reparatur allein** (sechs Ziele mit zwei oder drei Skills, je alle Anfänge, Mittel aus drei Startzahlen, geometrisches Mittel über 43 Fälle): 342 -> 297 h mit den Preisen vom Start, 271 h mit frischen Preisen. Einzelne Fälle: Smithing 99 fehlt 560 -> 262 h, Agility 90 fehlt 562 -> 201 h, Fishing und Cooking 99 ohne jede Vorlage 496 -> 268 h, Woodcutting mit Firemaking und Fletching ohne Vorlage 888 -> 636 h.
+- **Noch falsch:** Mole-Tablets aus Tin Ore statt aus Mithril (70'000 Stück, die Menge zählt nicht mit), keine Pickaxe vor langem Mining, und ohne Vorlage weiter Iron Platebodies bis Smithing 99.
+- **Lehre:** Ein erster Entwurf, der 30 % zu lang ist, ist ein Preisfehler, und den zu beheben bringt mehr als jede Auswahl unter Anfängen. Preise gehören zum Zeitpunkt des Bedarfs (Level, Masteries), nicht zum Start.
+
+### Sechs Anfänge, und die gespeicherten Pläne ein Level tiefer (Vorlage pmc48)
+
+- Der Worker lässt für mehrere Ziele bis zu sechs Anfänge gegeneinander antreten: beste Reihenfolge auf Kredit, dieselbe mit den gespeicherten Plänen ein Level tiefer (Astrology 95 statt 99: das letzte Stück ergänzt die Reparatur mit dem, was die anderen Teile schon gebracht haben), umgekehrte Reihenfolge, die Liste ohne je einen Teil, Hersteller zuerst. Der zweite Arbeiter beginnt mit den übrigen.
+- Welcher Anfang gewinnt, ist von Ziel zu Ziel verschieden (je rund 20 s allein gemessen): Mining mit Smithing Reihenfolge auf Kredit, Crafting mit Runecrafting ohne Crafting, Astrology mit Summoning und Agility mit Herblore ein Level tiefer, Magic mit Prayer und Ranged die Reihenfolge Magic, Prayer, Ranged. "Hersteller zuerst" gewann nie allein.
+- **Im Vergleich keine eigenen Starts (p36n):** `strive` begann in jedem Anfang noch bis zu vier Pläne von Grund auf. In den wenigen Sekunden, die ein Anfang bekommt, ging damit das meiste verloren. Eigene Starts kommen jetzt erst beim Sieger.
+- **Zuerst aufräumen (p36q):** Die erste Reparatur bestellt Material für Schritte, die sie später ändert (43'000 Yew Logs zu viel, 21 h). `excess` läuft darum sofort nach jeder ersten Reparatur (höchstens 0.6 s).
+- **`leavings` (p36r):** Was bis zum Ende niemand braucht, ersetzt das Material eines anderen Rezepts desselben Skills. Für jeden längeren Trainingsschritt zählt seine Zeit samt der Zeit, die sein Material gekostet hat, gegen alle Rezepte, deren Material frei herumliegt. Das Sammeln davor wird entsprechend kleiner. Woodcutting, Firemaking, Fletching 99: 375 -> 314 h in 4 s statt 350 h.
+- **`outfitting` (p36r):** Werkzeuge und Boni für die längsten Schritte sofort nach dem Zusammensetzen. Ein Teil, den die Reparatur ergänzt, kennt sie nicht (Dragon Axe vor 60 h Redwood: 15 h).
+- Beides fand die Suche vorher auch, aber nur mit Glück nach 5 bis 15 s. Gemessen mit `jump.js`: Fast alle Gewinne über 5 h in den ersten 20 s waren einer dieser drei Fälle. `fm.js` vergleicht Abläufe für die ersten Sekunden (Mittel über alle Anfänge eines Ziels).
+- **Wo die beiden laufen (p36t):** Im Vergleich der Anfänge bekommt der erste Moment 15 % `leavings`, 20 % `outfitting`, 25 % `forgo` und 40 % `strive`. Danach stehen beide zuvorderst in der Arbeitsliste von `strive`. In `grind` nicht: An den gespeicherten Plänen All Skills 60 bis 99 fand `leavings` nichts.
+- **Skillcape zuerst (p36u, `capes`):** Ein Cape oder Werkzeug, dessen Level erst spät im Plan erreicht wird, sah kein Suchzug: `tardy`, `invest`, `hoist` und `quest` prüfen am Block, ob das Level schon da ist. Für jeden langen Schritt, der etwas anderes zum Zweck hat als diesen Skill, zählt jetzt, was das Teil sparen würde. Lohnt es sich, zieht der Zug das Training dieses Skills davor (mit und ohne die Geldschritte desselben Skills, deren XP danach nichts mehr wert wäre). Mining mit Smithing: Mining 99 vor 160'000 Coal, 168.4 -> 164.5 h.
+- **Handschuhe für lange Schritte (p36w, p36x):** `vends` bot Packungen nur Blöcken an, die gar keine Handschuhe hatten. Ein Block mit 31 Packungen für 6 seiner 59 h bekam nie mehr. Jetzt zählt die Zeit ohne Ladungen. Dazu legte die Reparatur für jede Packung einer Reihe einen eigenen Geldschritt an, 144 Packungen brauchten mehr Reparaturen als erlaubt. Jetzt deckt ein Geldschritt die ganze Reihe. Mining mit Smithing: 168.4 -> 154.1 h in 3 s, das war der Unterschied zwischen guten und schlechten Läufen.
+- **Wie man so eine Lücke findet:** zwei Pläne desselben Ziels nebeneinander (`cmpcap.js`, `sumw.py`: Stunden je Aktion und Käufe je Sorte). Was der gute hat und der schlechte nicht, zeigt den fehlenden Suchzug.
+- **Im ersten Moment `strive` statt `brush` (p36v):** in `derby`, gemessen mit `fm2.js` an sieben Zielen mit je sechs Anfängen: im Mittel 0.7 % kürzer (2.5 % kürzer bis 1.3 % länger) in weniger Zeit. Ganze Läufe über 100 s, je drei Zufallszahlen: Agility/Herblore 183.9 statt 187.2 h, Crafting/Runecrafting 227.6 statt 232.4 h.
+- **Ein halber Zug mindestens (p37d):** Dauerte die erste Reparatur einer Liste länger als ihr Zug, bekam sie gar keinen ersten Moment und verlor gegen aufgeräumte Listen.
+- **Der erste Plan erscheint früher (p36y, Vorlage pmc49):** Alle Listen wurden zusammengesetzt (`fitout`, je rund 1 s), bevor die erste spielbar gemacht wurde, und gezeigt wurde sie erst nach dem zweiten Durchgang mit frischen Preisen. Jetzt entsteht jede Liste, wenn sie dran ist, und die erste wird gezeigt, sobald sie aufgeht. Rechenzeit bis zum ersten Plan: drei Ziele 7 statt 15 s, vier Kampf-Ziele 11 statt 22 s.
+- **Der erste Moment kennt auch Handschuhe und Kämpfe (p39b):** je Anfang 10 % `leavings`, 10 % `outfitting`, 15 % `vend`, 20 % `fray`, 20 % `forgo`, der Rest `strive`. Gleich viel Rechenzeit, sechs Anfänge je Ziel (`fm3.js`): Nahkampf -3.1 %, Mining/Smithing -2.7 %, Slayer 80 + 5M GP -2.2 %, Magic/Prayer/Ranged -1.5 %, Crafting/Runecrafting +1.2 %. Vorher bekam `vend` höchstens 6 % der Zeit, bis es etwas fand (`thrives`), und Mining/Smithing lag darum 68 s lang 10 % zu hoch. Bei einzelnen Zielen gibt es keinen solchen Vergleich; dort bekommt `vend` jetzt in jedem Fall 4 s, bevor sein Anteil vom Erfolg abhängt (p39j): Smithing 80 nach 25 s 46.4 statt 51.7 h.
+- **Aussichtslose Anfänge fallen sofort weg (p39c, p39e):** Jede weitere Liste wird zuerst roh spielbar gemacht (rund 0.5 s, ohne `fitout`); was dann 35 % hinter dem besten Anfang liegt, ist weg. Vorher kostete jede solche Liste 8 bis 9 s (`fitout` 1 bis 5 s, zwei Durchgänge 4 bis 5 s). Wer fertig spielbar noch 15 % zurückliegt, bekommt keinen Zug, bleibt aber als Seitenlinie. Der zweite Durchgang mit frischen Preisen läuft nur noch für Listen, die 10 bis 40 % zurückliegen: Bei den anderen brachte er 0 bis 2 % oder nichts (`fitd.js`: 45 Listen).
+- **Übrige Vorlagen erst, wenn sonst nichts mehr geht (p39a):** Nach dem Vergleich der Anfänge machte `strive` weitere gespeicherte Pläne spielbar, sechs davon kosteten 21 von 27 s und brachten nichts. Jetzt erst nach sieben Arbeiten ohne Gewinn und für höchstens 6 % der Zeit. Eigene Linien (`line`) bekommen nach dem Vergleich halb so viel Zeit und `omit` höchstens 5 %, solange es nichts findet (p39g, p39h): In den Protokollen des Abends (12 Läufe zu 100 s) brachten die drei zusammen in 176 s nichts.
+- **Kampf-Ziele zuerst an die Kämpfe (p39d):** Kämpft ein Plan mehr als 40 % seiner Zeit, läuft `fray` vor dem langen ersten Durchgang von `forgo`. Parallele Suchen beginnen die Runde mit verschiedenen Zügen (p39f), sonst finden alle dasselbe.
+- **Parallele Suchen teilen sich die Anfänge (Vorlage pmc54):** Das Mod startet bis zu drei Suchen, und alle drei verglichen dieselben sechs Anfänge. Mit `mates` (Zahl der Suchen, vom Mod im Auftrag mitgeschickt) nimmt jede den aussichtsreichsten und dazu ihren Teil der übrigen. Ohne `mates` bleibt alles wie vorher. Messung mit `trio.sh`/`trio.py` (drei Suchen nebeneinander, der beste Plan zu jeder Zeit).
+- **Erste Suchzüge direkt nach dem Aufräumen (p36f):** Bei Plänen über 100 Schritten laufen die Züge, die fast immer etwas bringen, einmal gleich nach `forgo`.
+
+- **Kämpfe und anderes im Wechsel (p39k):** In Plänen unter 100 h zerlegte `fray` den Plan zuerst in viele Stücke, danach fanden die anderen Arbeiten weniger. Jetzt wechseln sich die Kämpfe mit den übrigen Arbeiten ab, je 2 s. Sieben Kampf-Ziele mit drei Startwerten: im Mittel 1.2 % kürzer.
+- **Anfänge, denen nur Handschuhe fehlen (p39l):** Ein Anfang, der 15 bis 60 % hinter dem besten liegt, bekommt eine Sekunde `vend`, bevor er wegfällt. Bei Crafting und Runecrafting fielen Anfänge mit 255 bis 273 h so auf 230 bis 246 h.
+
+## Material in Runden einkaufen (`parcel`, `parcels`, p39p, p39q, 26.12.2026, für Mod 0.5.16)
+
+- **Befund:** Ein langer Schritt bezahlte sein ganzes Material auf einmal. Für Crafting 63 bis 87 kaufte der Plan 74'000 Green Dragonhide für 14.4M GP und brauchte dafür vorher 15 h Herblore Potions. Die Bodies daraus sind aber überzählige Ausrüstung und dürfen verkauft werden, sie bringen mehr, als das Leder kostet (721'000 gegen 583'000 GP je Stunde).
+- **`parcel` (planner.js, in der Reparatur):** Fehlen GP für Material und bringt die Ware mindestens 40 % des Preises zurück, kauft der Plan nur, wofür das Geld reicht (mindestens so viel, dass höchstens etwa acht Runden daraus werden, und nie weniger als 20 min Arbeit), stellt her, verkauft und kauft weiter. Ein Kauf für mehrere Schritte wird geteilt, einer, der erst später gebraucht wird, rückt vor den Schritt, der ihn braucht. Das Geld für einen Kauf kommt nie aus einer Aktion, die denselben Kauf voraussetzt.
+- **`parcels` (search.js, Zug `r` in `vends`):** In fertigen Plänen werden alle Geldschritte zugleich so weit kürzer, wie das Guthaben und das noch gebundene Material es erlauben (Reserve 8 oder 25 % des höchsten Standes, der teuerste Geldschritt zuerst), und die Guthaben-Ziele aller späteren Geldschritte sinken um denselben Betrag. Bereits geteilte Schritte werden vorher wieder zusammengelegt. Einzeln ging es nicht: Teilt man nur einen Einkauf, braucht der nächste dasselbe Geld wieder. Alle Geldschritte ganz zu streichen war falsch (269 statt 217 h), die kleinen frühen bezahlen Werkzeuge.
+- **Ein paar Prozent GP fehlen (p39t):** Im Spiel liegt das Guthaben nie genau beim Erwarteten. Fehlt vor einem Einkauf wenig (bis etwa 40 %), kauft der Plan, was geht, macht weiter und kauft den Rest danach, statt für ein bis zwei Minuten etwas anderes für Geld zu tun. Geprüft mit `gpless.js` an einem Plan mit 35 Runden: bei 2 % und bei 10 % weniger GP vor jedem Einkauf bleibt der Plan gleich lang.
+- **Ergebnis:** Crafting und Runecrafting 99 in 0.3 s von 231.2 auf 216.6 h, nach 75 s Suche 206.7 h (bester Wert davor 222.5 h). Gespeicherte Pläne mit je einem Zug: Crafting 90 45.9 auf 41.9 h, Crafting 80 27.6 auf 23.6 h, Crafting 70 14.8 auf 13.1 h.
+
+## Training verdient nebenbei Geld, auch mit Tablets und für das GP-Ziel (p39u, p39v, 26.12.2026, für Mod 0.5.16)
+
+- **Befund:** "Multi Tree + 1M GP + Summoning 60" dauerte 23 bis 28 h. Der Plan fischte Raw Shark mit Tablets für Summoning-XP, behielt die Fische und fischte danach noch einmal so lange für Geld. `toils` erlaubte den Zug `h` (ein Trainingsschritt arbeitet eine Zeit lang für Geld) nur ohne Tablets und Tränke, und die letzten Schritte ("goal", dort wird das GP-Ziel verdient) zählten nicht als Geldschritte.
+- **Jetzt:** Auch Schritte mit Tablets oder Tränken dürfen verkaufen, was sie neu herstellen (der Verbrauch bleibt gleich, alter Bestand wird nicht angerührt). Ausgenommen sind Schritte mit Feld `b`, die Vorräte für später liegen lassen müssen. In `vends` zählen die Schlussschritte bei einem GP-Ziel mit.
+- **Ergebnis (drei Startwerte, 40 s):** 22.5, 17.7 und 17.4 h statt 22.9, 27.7 und 23.0 h.
+- **`renounce` war zu teuer:** 10 bis 12 der ersten 40 s. Jetzt höchstens 1.5 s und 6 % der Zeit, und ein Plan ohne den Skill, der nach der Reparatur mehr als 20 % (nach `excess` 12 %) zurückliegt, wird nicht mehr poliert.
+
+## Einen Nebenskill ganz aufgeben (`renounce`, `abandon`, `sidework`, p39m, p39r)
+
+- **Befund:** Die schwächeren Pläne für "Slayer 80 + 5M GP" und für Crafting/Runecrafting trainierten Herblore nur für Geld, weil die gespeicherten Pläne (neuer Charakter) das so machen. In einer laufenden Partie gibt es Besseres. Einzelne Züge sehen das nicht: Das Training lohnt sich wegen der Geldschritte, die Geldschritte wegen des Trainings.
+- **Der Zug:** alle Schritte des Skills fallen weg, sein Geld ist gesperrt (`barred`, auch in den Preisen), Käufe, die nur das verlorene Geld bezahlt hat, fallen einmal mit weg. Danach kurz polieren. Was bis 6 % hinter dem Plan liegt, läuft als eigene Linie weiter. In `strive` nach dem ersten Durchgang von `forgo`, im Vergleich der Anfänge als weiterer Anfang.
+- **Handschuhe kosten GP, nicht Zeit (p39n):** Für Geldmethoden rechnete die Schätzung den Preis der Handschuhe zum besten Stundenlohn um. Mithril mit Mining Gloves sah bei Mining 45 nach 157'000 GP je Stunde aus, nach Abzug der Handschuhe bleiben minus 6'000. Die Reparatur kaufte darum Packung um Packung. Jetzt zählt der Preis direkt gegen den Verdienst, und ein Geldschritt läuft ohne Handschuhe weiter, wenn eine Packung mehr kostet, als sie bringt.
+- **Gekauftes Material kostet keine Zeit je Stück (p39s):** Ein Kauf dauert eine Sekunde, egal wie viele Stück. Für Material, das selbst gekauftes Material braucht (Green Dragonhide = 100 GP und ein Leather), zählte die Schätzung zwei Sekunden je Stück, dadurch sahen Lederwaren als Geldmethode um fast die Hälfte schlechter aus.
+
+## Kleinschritte am Anfang, die nicht weggingen (p40a bis p40k, Vorlage pmc56, 26.12.2026, für Mod 0.5.16)
+
+- **Befund:** "Alle Skills + Masteries 99" zeigte in der nachgebauten Partie nach zwei Stunden 5 Raw Shrimp, 4 Shrimps, 3 Raw Beef und 2 Beef, zusammen 66 s. `clearing` nimmt solche Schritte alle auf einmal heraus und lässt die Reparatur zurückholen, was wirklich fehlt. Im Kern allein klappte das, im Worker brach die Reparatur jedes Mal ab.
+- **Ursache:** Ein Kampf, der nur eigens Gesammeltes verbrauchen darf (Merker h, alles, was für einen Geldschritt gesammelt wird), brauchte 1 HP Essen. `larder` legte dafür Essen an, aber ohne den Merker h. Es ging in den Bestand, den dieser Kampf nicht sieht. Also fehlte wieder ein Stück, und so weiter, bis die Zahl der Reparaturen aufgebraucht war. Jetzt trägt der neue Schritt den Merker auch (p40b), und isst ein anderer Schritt dazwischen von derselben Sorte, kommt das Essen direkt vor den Kampf (p40a).
+- **Essen für fast nichts (p40c):** Unter 300 HP zählt der Preis hier und jetzt. Ein Seahorse, von dem der Plan später Tausende hat, sah gratis aus und brauchte zuerst eine Message In A Bottle (6 h Fischen).
+- **Geldschritte, die selbst Kleinschritte nach sich ziehen (p40c):** Beim Aufräumen wird ein Geldschritt der ersten zwei Tage, der isst oder etwas verbraucht (MAN bestehlen, 12 min), durch den besten ersetzt, der nichts braucht (Raw Shark), wenn das kaum länger dauert.
+- **Zeitpunkt (p40d):** Das Aufräumen war die zweite Arbeit der Dauersuche. Bei langen Zielen dauern die ersten Versuche (`refit`) aber bis 100 s, es kam also erst nach Minuten dran. Jetzt läuft es am Ende von `refit`.
+- **Auch winzige Trainings- und Geldschritte (p40e, `folded`):** Trainingsschritte unter 2 min in den ersten 48 h (Headless Bolts 5 s bis Smithing 24, Iron Battleaxe 26 s bis Smithing 25, je ein neuer Bankplatz) übernimmt der Schritt desselben Skills davor (er geht so viel weiter), sonst der gleich danach, wenn seine Anforderungen schon erfüllt sind. Geldschritte unter 4 min (3 s fischen für eine Iron Pickaxe) übernimmt der Geldschritt davor, wenn er je Stunde mindestens 70 % so viel bringt; alle Geldziele dazwischen steigen um denselben Betrag. Zeitschritte von wenigen Sekunden fallen weg. Zuerst das (eine Reparatur), dann die Sammelschritte (`specks`, eine zweite), jedes für sich angenommen oder nicht. "Alle Skills 99": 12 Schritte weniger, Plan 50 s länger. "+ Masteries 99" mit Overflow: 5'894.91 -> 5'894.50 h.
+- **Wieder und auch in kurzen Zielen (p40f):** `grind` räumt nochmals auf, wenn neue Kleinschritte dazugekommen sind (`outset` stellt den Anfang eines anderen Plans davor, Zähler `S.tiny`). `strive` legt winzige Schritte zusammen, sobald der Plan eine Weile nicht besser wurde (nur `folded`, höchstens 2 bis 10 % der Zeit).
+- **Kleine Geldschritte ohne Vorgänger (p40h, `odd`):** "Alle Skills 60" begann mit 51 s Raw Shrimp, 14 s Shrimp, 19 s MAN für 1'001 GP. Ein Geldschritt unter 4 min, der isst oder etwas verbraucht und keinen Geldschritt vor sich hat, wird durch die beste Quelle ersetzt, die nichts braucht (6 s Raw Shark).
+- **Zwei Anfänge hintereinander (p40i):** `outset` stellt den Anfang eines anderen Plans vor den ganzen Plan. Fertiges Training dauert danach 0 s, die Geldschritte des alten Anfangs und Training, das nebenbei verdient (Ende 'sec' mit eigenem Merker), spielten aber nochmals. Solche Schritte gehen jetzt bis 4 min in einen früheren Geldschritt, vorher nur bis 1 min. "+ Masteries 99" mit Overflow: 60 statt 82 Schritte in den ersten 48 h.
+- **Futter für einen Geldschritt, den es nicht mehr gibt (p40k):** "Alle Skills 60" begann trotz allem mit 54 s Raw Shrimp und 14 s Shrimp: fünf Shrimps für einen Diebstahl, der das erste Geld bringen sollte. Das Geld kam inzwischen aus Raw Fanfish, der Diebstahl war weg, die Shrimps blieben. Jetzt fällt weg, was für einen Geldschritt gemacht wurde (h: 1), wenn bis zum nächsten verdienenden Schritt keiner davon etwas verbraucht. Ketten werden vom Ende her verfolgt. "Alle Skills 60": 130.9 h statt 133.8 h, der Plan beginnt mit Astrology.
+- **Ohne Nutzen (p40j):** `sift` über die ersten 3 bzw. 12 Stunden als eigene Arbeit in `strive`. Braucht 3 bis 7 s je Plan, bis es etwas findet, im echten Worker kein Unterschied.
+- **Nutzlose Käufe (p40g, in `idle` und `folded`):** Ein Teil des Agility-Kurses, den ein anderer am gleichen Platz innert 15 min ersetzt (Rope Climb, 17 s später Cargo Net: je 10'000 GP für nichts, in "Alle Skills 99" zweimal). Das passiert, wenn der Plan einer neuen Spielfigur auf eine laufende Partie übertragen wird: Was dazwischen trainiert wurde, ist schon erledigt, der Kauf bleibt stehen. Dazu Handschuh-Packungen und Material aus dem Laden, die am Ende übrig sind. `excess` nimmt alle zusammen heraus, bevor es einzelne Sammelschritte versucht. Zählt nur, wenn danach noch ein Geldschritt kommt: Am Ende langer Pläne liegen Hunderte Mio. GP herum, dort kostet Verschwendung keine Zeit.
+- **Anzeige (pmc55, pmc56):** Ein Schritt, der weniger sammelt, als eine einzelne Aktion verbraucht, wird für das Spiel auf eine ganze Aktion verlängert. Gemeint war der nächste Verbraucher, genommen wurde irgendein späterer: 4 Shrimps bei Stunde 2 wurden zu 50, weil ein Tablet bei Stunde 802 fünfzig Stück braucht. Jetzt zählt nur der nächste, und nur, wenn die Sorte bis dahin nicht noch einmal hergestellt wird.
+- **Lehre:** Scheitert ein Suchzug im Worker und klappt im Kern allein, die Folge der Reparaturen ausgeben (`rnc3.js`: jeder Aufruf von `fix` und `larder` mit dem, was fehlt, und dem, was eingesetzt wurde). Eine Zahl, die in jeder Zeile um 1 wächst, ist die Ursache.
+
+## Sehr grosse GP-Ziele (js/grounds.json, 26.12.2026, für Mod 0.5.16)
+
+- **Befund:** Red Party Hat (2'147'483'647 GP) stand bei 1'014 h, gebaut auf Herblore Potion IV (2.3M GP/h). `bases.js` bewertet Geld mit dem Preis am Start, darum kam nie ein Anfang infrage, dessen Geldquelle erst nach 250 h Training gut wird.
+- **Lösung:** zuerst Thieving 99 samt Masteries (Troll, Fisherman, Assistant Cook, Marauder, Golbin), Jester's Hat, Handschuhe, Skillcape und Ring of Wealth, etwa 262 h, bis dahin 294M GP nebenbei. Danach Court Jester mit 8.34M GP/h. Ergebnis 484.65 h, ein zweiter Lauf mit anderem Zufall 493.5 h. Raten mit `skill_check.js` gegen den Spielcode verglichen: 15 Stände, 0 Abweichungen.
+- **Grenze:** Bis etwa 500M GP bleibt Herblore besser (100M in 101 h, 300M in 192 h).
+- **Im Worker:** `ground()` nimmt für ein GP-Ziel die Anfänge der nächstliegenden Menge aus js/grounds.json. Für 1'000M und 2'147M stehen dort jetzt die ersten 1'246 Blöcke des Party-Hat-Plans. Nachgebaute Partie, 60 s: 1'000M GP 345.4 h statt 559.3 h, 2'147M GP 491.8 h statt 847.1 h, 500M GP 284.9 h.
+- **Methode (`gpx.js`):** einen starken fertigen Plan vor das Ziel stellen und `strive` 60 s laufen lassen. Lohnt sich bei jedem Einzelziel, dessen Plan auf der falschen Sache aufbaut. `mshare.js` zeigt, wie viel Zeit ein Plan für Geld braucht, `rate.js` die GP je Stunde eines Blocks und die besten Quellen an dieser Stelle. 39 weitere Pläne mit über 30 % Geldzeit angesehen: dort hilft der Umweg nicht.
+
+## Alter Bestand in Geldschritten (p41a, 26.12.2026, für Mod 0.5.16)
+
+- **Befund (`stock_check.js`):** Zwei gespeicherte Pläne machten mit Item Alchemy III Geld aus Fundstücken, die nicht für Geld gesammelt waren (66 Antique Vases in "+ Masteries 99", ein Amulet of Fishing in "Summoning + Masteries 99"). Die Vasen braucht im Spiel noch eine Township-Aufgabe (5'000 Stück).
+- **Ursache:** Ein Geldschritt sieht den zurückgehaltenen Bestand nicht (`hide`), das galt aber nur für Sachen mit unbegrenztem Nutzen. Was das Spiel nur in begrenzter Zahl braucht (`enough`), war in `free` vermerkt, und der Verbrauch ging zuerst an den alten Bestand.
+- **Jetzt:** Zutaten eines Geldschritts mit begrenztem Nutzen kommen nur aus dem, was für Geld gesammelt wurde, oder aus dem, was das Spiel nie mehr brauchen kann (`limited`). Betroffen waren genau diese zwei Pläne (+0.35 h und +0.09 h), alle anderen laufen auf die Sekunde gleich ab.
+
+## Lange Kampf-Pläne: Essen (26.12.2026)
+
+- In den längsten Item-Plänen (Ultima Godsword 787 h, Relentless Fury Gloves 1'373 h) kostet Essen 40 bis 60 % der Zeit. Es kommt aus Trout vom Raging Horned Elite, 1'000 HP (in Einheiten zu 10) in 270 bis 390 s. Andere Quellen sind nicht billiger: Whale mit Fishing 99 und Cooking 95 347 s, Lobster aus Basic Resupply (Slayer Coins vom Giant Crab) 640 bis 700 s.
+- Fernkampf 99 halbiert Zeit und Essen im Water God Dungeon (27 statt 53 min je Durchgang), das Training dafür kostet aber etwa 130 h. `rearm.js` (anderer Kampfstil samt Training und Ausrüstung) fand darum keinen kürzeren Plan. Die Schätzung des Trainings war sechsmal zu tief, weil sie mit der besten Ausrüstung für Level 99 rechnete.
+- `wearall.js` zeigt je Plan, welche Ausrüstung über alle Kämpfe mehr spart, als sie kostet. Meist fehlen nur Skillcapes und die Silver Diamond Necklace, zusammen 1 bis 3 %.
+
+## Prüfstand für laufende Pläne (js/lab/tools)
+
+- `roll.sh`: spielt einen Plan einige Stunden, plant im echten Worker neu, spielt weiter. Mit `mid16.js` und `LUCK=<Zahl>` fallen Drops und Marks zufällig statt im Mittel. Mit `mid17.js` und `PART=1` wird mitten in einem Schritt neu geplant, wie es das Spiel alle 10 min tut. Was ein Schritt ausdrücklich gesucht hat, ist danach sicher da, nur Nebenbei-Funde würfelt das Programm.
+- `idle1.js`: was ein Plan herstellt und nie braucht, Block für Block mit der Zeit dafür. `cmp2.js`: derselbe Plan mit zwei Fassungen des Kerns. `diffat.js` und `diffit.js`: welche Bestände an einem Block bzw. entlang des Plans abweichen.
+- Springt das Ende: `exact.js` (Rest gegen ganzen Plan, Block für Block), `agg.py` (Zeit je Aktion in zwei Plänen), `itm3.js` und `xps.js` (Stückzahl und XP entlang eines Plans), `kindsm.js` (welche Sorten am vollsten Punkt einen Platz brauchen).
+
+## Ausrüstung für alle Kämpfe zusammen (`armour`, p42a, 26.12.2026, für die Version nach 0.5.16)
+
+Ein Umhang oder ein Oberteil lohnt sich selten für einen einzelnen Kampf, oft aber für alle langen Kämpfe eines Plans zusammen. `armour` rechnet für jedes Stück aus, wie viele Sekunden es in allen langen Kämpfen spart (Kampfzeit plus Essen zum Preis dieses Moments), sucht den besten Zeitpunkt zum Beschaffen und passt den Plan an. Stichprobe über 16 fertige Pläne mit langen Kämpfen, je 12 s: zusammen 6'154.5 auf 6'111.8 h (0.7 %), zum Beispiel Ultima Godsword 787.1 auf 779.0 h (Attack und Defence Skillcape), Famished Potion 99 415.4 auf 411.3 h. Schwäche: Der Preis eines Stücks, das ein Gegner fallen lässt, ist die ganze Kampfzeit, obwohl dieser Kampf nebenbei trainiert. Das übernimmt `campaign`.
+
+## Alle langen Kämpfe zusammen neu verteilen (`campaign`, p43a bis p43d, 26.12.2026, für die Version nach 0.5.16)
+
+Befund: Sechs Läufe des echten Workers für dasselbe Ziel (Attack, Strength, Defence und Hitpoints 90, 100 s) endeten zwischen 196.9 und 212.0 h. Der Unterschied lag nicht in einem einzelnen Gegner, sondern darin, dass Kämpfe einander versorgen: Raging Horned Elite (Slayer 70) lässt etwa 1'000 Trout je Stunde fallen und eine War Axe, mit der Strength 27 % schneller geht. Holy Archer gibt mehr Erfahrung als der übliche Gegner, frisst aber viel. Giant Crab gibt die Slayer Coins, mit denen die letzten Kämpfe Essen und Knochen kaufen. Jeder einzelne Tausch (`rival`) sieht darum nach Verlust aus, erst mehrere zusammen gewinnen.
+
+`campaign` nimmt die höchstens zwölf längsten Kämpfe (über 20 min und über 1 % des Plans), teilt sehr lange in zwei bis vier Stücke und sucht vorwärts die beste Folge von Gegnern (Strahlsuche mit höchstens 200 Zwischenständen). Mitgerechnet werden, jeweils im Vergleich zum jetzigen Plan:
+
+- Essen: was der Gegner frisst, was er fallen lässt, was am Schluss ohnehin übrig bliebe. Fehlendes kostet seinen Preis zu diesem Zeitpunkt.
+- Slayer Coins und Knochen für die Gebete (gleich behandelt).
+- Ausrüstung, die ein Gegner fallen lässt und die spätere Kämpfe schneller macht, höchstens vier Stücke je Kampf.
+- Material und Ausrüstung, die der jetzige Gegner fallen lässt und die der Plan später braucht (p43d). Ohne diesen Posten wollte die Suche den Fire God Dungeon ersetzen, dessen Truhen das Material für das Ultima Godsword liefern.
+
+Die besten fünf Listen werden wirklich gebaut und repariert. Der letzte Kampf eines Plans hat ein offenes Ende (sein Ziel liegt weit über dem Ziel des Spielers), sein Ziel wird vor dem Teilen gekürzt.
+
+Ergebnis: fertige Pläne für Nahkampf 90 in 3 bis 5 s von 211.1 auf 204.5 h, 212.0 auf 206.0 h, 210.9 auf 203.7 h, 208.4 auf 201.9 h, 196.9 auf 195.8 h, einer unverändert. Im echten Worker mit gleicher Rechenzeit (Startzahlen 5, 6, 7): 191.9, 201.7 und 196.9 h statt 198.5, 196.9 und 208.4 h. `armour` ohne `campaign` war dort schlechter (211.1, 212.0, 210.9 h), `campaign` ohne `armour` lag dazwischen (198.9 und 206.4 h für die ersten zwei), zusammen sind sie am besten. Beide laufen in `fray`, `strive` und `grind`.
+
+Werkzeuge (js/lab/tools): cmpg.js (ein Zug auf einen fertigen Worker-Plan, mit Hoffnung und Ergebnis jedes Versuchs; FULL, FOOD und LIST zeigen, was die Vorhersage vergessen hat), campl.js (dasselbe für Pläne der Bibliothek), fighth.py (Stunden je Gegner in mehreren Plänen), foe.js, foodw.js, inblk.js.
+
+### Nachträge zu `campaign` (p43e bis p43g)
+
+- Lässt der jetzige Gegner ein Ausrüstungsstück als Erster fallen und tragen es spätere Kämpfe, fehlt es diesen, sobald andere Gegner an seine Stelle treten (p43e).
+- 400 statt 200 Zwischenstände (p43g). 1'200 brachten nichts mehr.
+- Vergleich an 110 Zufallszielen (js/lab/bench.js mit `rand110`, je 40 s, gleiche Startzahl, alter Kern js/lab/cores/41a): im Schnitt +0.14 %, 36 Ziele besser, 36 schlechter. Zwischen 10 und 40 h -0.45 %, über 40 h +0.96 % (Streuung ±1.4 %). Einzelne Ausreisser um 15 bis 35 % sind Zufall: Mit anderen Startzahlen liegen beide Kerne gleich.
+
+## Schätzpreise für Diebe mit der Ausrüstung, die sie tragen würden (p42b)
+
+`estimate` rechnete Thieving ohne Ausrüstung. Geld galt dadurch als 1.4- bis 5-mal zu teuer, und die Suche mied alles, was GP kostet. Jetzt gilt die beste vorhandene Ausrüstung für Geld. 16 Zufallsziele: im Schnitt 0.84 % kürzer.
+
+## Jeden Plan als Anfang für alle anderen (js/bases.js)
+
+`find` spielt jeden der 2'185 Pläne und schätzt von seinem Ende und von Punkten unterwegs aus, wie lange jedes andere Ziel noch dauert (Geld zum billigsten echten Geldweg des Moments). `try` stellt die besten Anfänge vor das Ziel und verbessert 30 s. Ergebnis des ersten vollständigen Laufs: 33 von 257 Plänen kürzer, am meisten Prayer Skillcape 251.5 auf 226.5 h (hinter Prayer 99), Slayer Upgrade Kit (Strong) 116.7 auf 101.4 h, Mastery Rune Crossbow Head 50 82.6 auf 68.1 h.
+
+## Training, das sein eigenes Material bezahlt (p45a, 26.12.2026)
+
+Das Zufallsziel "20 Mio. GP + Fishing 40" blieb in jedem dritten Lauf bei 41 bis 44 h stehen statt bei 38 h. Der Plan fischte 4.7 h Raw Shark für 809'000 GP und braute danach 11 h Fletching Potion. Deren Bowstrings (2 Stück zu 24 GP je Trank) werden während der Arbeit mit GP bezahlt. Die Tränke sind 1.76 Mio. GP wert, sie bezahlen ihr Material also doppelt. Zwei Stellen kannten den Fall nicht:
+
+1. `toils` (darf ein Trainingsschritt nebenbei für Geld arbeiten?) schloss jede Aktion mit Zutaten aus. Jetzt sind Zutaten erlaubt, die alle während der Arbeit mit GP gekauft werden (`this.mat`). Das verstösst nicht gegen die Verkaufsregel, denn verkauft wird nur, was der Schritt selbst neu herstellt.
+2. Die Züge 'h' von `vends` suchten nur Geldschritte NACH dem Training, die es ersetzen kann. Jetzt kürzen sie auch die Geldschritte davor um den Betrag, den das Training für sein Material braucht (`before`), ohne einen Kauf dazwischen zu gefährden.
+
+Ergebnis: 12 Startzahlen, je 8 s, 38.2 bis 39.4 h (vorher 38.8 bis 44.0 h). Von 198 gespeicherten Plänen mit solchen Schritten wurden 63 kürzer, am meisten Mastery Alchemists Bag 50 (45.6 auf 38.2 h), Mastery Salamander 50 (64.8 auf 61.5 h), Fishermans Potion IV (86.2 auf 82.4 h). Geprüft: Alle spielen gleich, keiner greift alten Bestand an.
+
+Gefunden durch einen Ausreisser: Zielpaare mit dem grössten Unterschied zwischen zwei Kernen ansehen, auch wenn der Unterschied Zufall ist. Der schlechte Lauf zeigt, welcher Zug fehlt.
+
+## Der letzte Schritt eines gespeicherten Plans (p46a, Vorlage pmc57, 26.12.2026)
+
+Ein Plan ist zu Ende, sobald sein Ziel erreicht ist. Der letzte Schritt darf darum mehr verlangen, ohne dass es etwas kostet, und die Suche verändert diese Zahl zufällig: "Agility 80" endete mit "Agility bis Level 90", "Slayer 10" mit dem 11'000-Fachen der nötigen Erfahrung. 240 der 2'185 Pläne waren so, 134 davon verlangten mehr als das 1.3-Fache.
+
+Steht ein solcher Plan vor den Schritten eines anderen Ziels, läuft er wirklich so weit. "Agility 80 + Mastery Magic Assistance Potion 60 + Octopus" begann mit 145 h, obwohl die Teile zusammen 80 h brauchen. Nach 60 s Suche waren es noch 82.7 bis 86.7 h.
+
+- `shut(p)` in planner.js: die Schritte eines gespielten Plans, der letzte endet dort, wo er wirklich endete. secure.js wendet es auf die Pläne für den Mod an, nest.js (`stand`, für js/bases.js) auf jeden ganzen Plan, der vor ein anderes Ziel gestellt wird.
+- `capped` in der Worker-Vorlage: Ein Plan für ein höheres Level als verlangt endet beim verlangten Level, wenn mehrere Ziele zusammen geplant werden. Dasselbe in js/lab/bench.js (`cap`).
+
+Ergebnis im echten Worker (60 s CPU, Startzahlen 5 und 6): Agility 80 + Mastery 60 + Octopus 78.1 und 78.2 h (vorher 86.7 und 82.7 h), Ranged 80 + 200 Body Rune + Teak Cooking Fire 56.4 h (vorher 65.2 und 59.3 h), Agility 90 + Mining 80 131.7 und 130.9 h (vorher 132.6 und 132.6 h).
+
+Prüfverfahren: comb.js (Pläne der Teile einfach hintereinander, im Spielstand der Tests), pairt.js (zufällige Paare gespeicherter Pläne, Zeit gegen die Summe), wcombo.sh und wcombo.py (zufällige Kombinationen und ihre Teile im echten Worker). Das Ganze darf nie länger dauern als die Summe der Teile. Wo doch, geht beim Zusammensetzen etwas kaputt.
+
+## Rechentempo: Node übersetzt immer wieder neu (p44a bis p44g, 26.12.2026)
+
+V8 übersetzt oft gebrauchte Funktionen in schnellen Code. Dieser gilt nur, solange die Objekte immer gleich aufgebaut sind. Begegnet er einem anderen Aufbau, wird er verworfen und neu übersetzt. In 100 s Suche gingen so 60 bis 90 s Rechenzeit in den Übersetzer (auf einem anderen Kern). Beseitigt:
+
+- 50 verschiedene Arten von Gegner-Objekten, 37 von Aktionen, 14 von Ausrüstung: `even` gibt allen Objekten einer Sorte dieselben Felder in derselben Reihenfolge (p44b).
+- 89 Felder des Such-Objekts, die erst unterwegs entstanden, und `delete` in `become` (p44c).
+- Listen mit ganzen Zahlen, Brüchen und Objekten gelten als drei Arten (p44e, p44f).
+- `T.auto` hatte vier Arten von Einträgen. Das allein warf `sync` 17-mal je Sekunde um (p44g).
+
+Die Pläne sind Bit für Bit dieselben (Prüfsumme mit bsame.js). Gleiche Arbeit in einem frischen Prozess: 22.8 statt 25.3 s Rechenzeit. Läuft der Code warm, braucht dieselbe Arbeit 9 s. Weitere Messwerte: Node 24 (liegt unter /opt/node24) braucht kalt 15.8 s und warm gleich viel. In einem echten Chromium 158 dauert dieselbe Arbeit kalt 9.6 s und warm 8.0 s Wanduhr (Node 22 allein auf dem Rechner: 9.9 und 7.0 s). Der Mod im Browser ist also nur in den ersten etwa 10 s langsamer.
+
+Regeln für neuen Code: Objekten alle Felder sofort und immer in derselben Reihenfolge geben, kein `delete`, in heissen Schleifen keine Funktionen wie `every` oder `filter`, keine Zerlegung mit `for (const [a, b] of …)`. Werkzeuge (js/lab/tools): bpass.js (gleiche Arbeit mehrmals mit leeren Speichern), bsame.js (Prüfsumme), chrome1.js (dasselbe in Chromium), tsopt.js (Übersetzungen und Verwerfungen des echten Workers), unopt.py (Zeitanteil ohne schnellen Code).
+
+## Verdienen lange Einzelziele zu viel Geld? (geprüft, nein)
+
+`own_agi_DragonFight` (778 h) stiehlt 87 h beim Merchant und nimmt dabei 115 Mio. GP ein, 42 Mio. davon gehen in Bankplätze, am Schluss bleiben 47 Mio. übrig. Das sah nach einem Kreislauf aus. Nachgerechnet (spentp.js, slotsp.js, cutx.js, job1.js): Ganz ohne Thieving dauert der Plan 1'102 h, mit halb so viel Thieving 790 h, mit einer höheren Grenze für neue Beute gleich lang. Das Thieving bringt auch Ausrüstung des Knight, die 9 h spart. Kein Handlungsbedarf, `renounce` braucht es in `grind` nicht.
+
+## Ausrüstung hinter verschlossenen Türen, auch für Einzelziele (p47a, p47b, 26.12.2026)
+
+`quest` sucht Ausrüstung und Upgrades, an die man heute noch nicht herankommt (fehlendes Slayer-Level, Dungeon-Clears, Laterne, Eintrittsmaterial). Bisher lief es nur in `grind`, also in langen Plänen, und hatte zwei Mängel:
+
+- `route` prüfte jeden Gegner nur ohne Gebete. Den Elder Vampire überlebt man ohne Gebete auch mit Level 99 nicht, der Weg zur Elder Crown hiess darum "keiner". Jetzt zählen auch die zwei besten Gebete, und wenn nichts anderes überlebt, die Kleidung, die Essen spart. Die Variante steht dann auch im neuen Schritt.
+- Dieselben Kämpfe und Wege wurden immer wieder nachgerechnet, eine Runde brauchte selbst in einem Plan mit 95 Schritten 29 s. Jetzt merkt sich `route` jeden Kampf eines Moments und jeden Weg, den keine Schleife abgeschnitten hat (`memo.hit` = woran ein Weg abbrach). Dieselbe Runde braucht 3 s und macht mehr Vorschläge.
+
+Damit ist `quest` auch ein Zug von `strive` (Pläne über 20 h). Probe an 60 gespeicherten Einzelzielen über 60 h, je höchstens 12 s: 19 kürzer, zusammen 7'816 -> 7'779 h. Am meisten: Elder Crown 205.2 -> 191.0 h (Adamant Helmet (T)(G): der Kampf gegen den Elder Vampire braucht 80 % weniger Essen), Earth Imbued Wand 212.8 -> 209.1 h, Deadeye Amulet 394.8 -> 389.4 h, Glacia Godsword 339.0 -> 334.7 h. js/one.js macht eine einzelne Art von Zug an allen gespeicherten Plänen (`node js/one.js <teil/teile> <sekunden> quest`).
+
+Geprüft, ohne Fund: Ausrüstung, die nur in Truhen liegt oder hinter solchen Gegnern (chestgear.js). In "Alle Skills 99" spart die Elder Crown höchstens 45 h und kostet dort 68 h, Fighter Ring, Godswords und die Superior-Enhancements kosten ein Vielfaches ihrer Ersparnis.
+
+## Viele Ziele auf einmal (p48a bis p49, Vorlagen pmc58 und pmc59, 26.12.2026)
+
+Bis hierher waren zwei bis fünf Ziele der Normalfall. Mit 22 einzelnen Skill-Zielen lief der Arbeitsspeicher voll, mit 200 Items kam gar kein Plan zustande.
+
+**Viele Skills (pmc58, `covers`).** Der Plan für alle Skills zusammen braucht nur ein Drittel bis die Hälfte der Summe der Einzelpläne (alle auf 99: 1'472 gegen rund 4'100 h). Ab vier Skill-Zielen spielt der Worker darum den Plan "alle Skills" des nächsthöheren Levels auf Kredit (`loan`) und vergleicht ihn mit den besten Reihenfolgen der Einzelpläne. Der kürzere gewinnt, bei kurzen Listen treten beide im Rennen (`derby`) an. Ist der grosse Plan der Anfang, steht zuerst Überflüssiges an (`this.beyond`: excess, forgo, omit). 22-mal Skill 99: nach 97 s 1'468 h statt 2'637 h. 11 Skills auf 70: 196 h aus den Einzelplänen, 235 h aus dem grossen Plan, darum der Vergleich statt einer Faustregel.
+
+**Mehr als 40 Ziele (pmc59, `amass`).** Alle Einzelpläne hintereinander sind für 200 Items 26'000 Schritte und 24'900 h. `amass` spielt sie der Reihe nach auf Kredit, die längsten zuerst, und lässt weg, was schon getan ist (`meets`: ein Ziel, das nebenbei erreicht wurde, braucht seinen Plan nicht mehr). Heraus kommt eine Liste mit 4'600 Schritten und 6'061 h in 15 s.
+
+- Dinge ohne Preis (die Quelle ist am Anfang verschlossen) oder einzelne Stücke aus Kämpfen kennt der Preis nicht. `guiding` merkt sich, welcher Plan sie wie herstellt, `hinted` und `guided` setzen diesen Schritt ein, statt den ersten besten Gegner zu nehmen.
+- Tränke tieferer Stufen gibt es nur, solange die Mastery tief ist. Ziele dieser Art kommen zuerst, und fehlt am Schluss doch einer, wird er dort gebraut, wo das Rezept ihn noch gab (`bygone`). Läuft ein Geldschritt in einem Zug durch die ganze Stufe, wird er geteilt. Der Mastery-Pool darf dabei nicht helfen, sonst ist die Stufe schon vorbei (p49h bis p49j).
+- Truhen und Schriftrollen, die selbst Ziel sind, blieben bisher alle für immer zu, ihr Inhalt war nie zu bekommen. Jetzt bleibt nur die verlangte Anzahl zu (`boxed`, `unopened`, p49c). Der Mod muss dasselbe tun: Truhen über die Zielmenge hinaus öffnen.
+- Zwei Agility-Hindernisse für denselben Platz (oder zwei Pillars) können nie zusammen stehen. Als gemeinsame Ziele zählt dort "einmal gebaut" (`gained`, p49l).
+
+**Was dabei an der Reparatur falsch war** (gilt auch für wenige Ziele):
+
+- Ein bestelltes Resupply-Paket für einen Geldschritt verlor seine Kennzeichnung "bestellt", wurde als zu teuer gestrichen und sofort wieder bestellt, ohne Ende (p49d).
+- Ein Kampf um Essen, der gar nicht zu gewinnen ist, galt als einer, der seine Beute aufisst. Er bekam 20, 40, … bis 130'000 Beef Pies (p49e, `lost`).
+- Ein einziger nutzloser Schritt ohne Fortschritt brach die ganze Reparatur ab. In zusammengesetzten Listen gibt er jetzt zuerst seine Untergrenzen auf und fällt dann weg (`barren`, p49f).
+- Ein Ausrüstungs-Set, das Bankplätze sparen soll, wurde vor dem Schritt bestellt, der sein Geld verdient und selbst einen Platz braucht: immer wieder, 2'000 Schritte lang. Nach zwei Versuchen werden Plätze gekauft (p49k).
+
+**Reihenfolge der Versuche (p49g, p49m).** Bei mehr als 40 Zielen spielt `refit` die Liste zuerst auf Kredit und repariert sie mit den wirklichen Preisen dieses Durchlaufs (200 Items: 50 s, mit den Preisen vom Start über 160 s). Bei weniger Zielen ist die gewohnte erste Reparatur besser (40 Items: 1'590 bis 1'700 h statt 1'886 h), der Kredit kommt dort nur dran, wenn sie scheitert.
+
+**Echter Worker, eine Suche (Rechenzeit in Sekunden):**
+
+| Ziele | Liste | erster Plan | später |
+|---|---|---|---|
+| 200 Items | 4'609 Schritte | 68 s, 6'259 h | 249 s, 5'730 h (alle Einzelpläne hintereinander: 24'857 h, vorher kein Plan) |
+| 300 gemischte | 5'237 Schritte | 95 s, 9'308 h | 352 s, 8'498 h |
+| 814 (664 Items, 100 Masteries, 50 Upgrades) | 11'431 Schritte | 231 s, 15'014 h | |
+
+Ein Plan mit 11'000 Schritten braucht im Worker rund 2.6 GB Speicher (je Schritt ein Zustand von 20 kB). Darum bekommen Reparaturen so langer Listen auch mehr Zeit (`P.until`: 0.1 s je Schritt, beim Weiterrechnen eines laufenden Plans 20 ms je Schritt, mindestens 60 s).
+
+## Schneller spielen und reparieren bei sehr langen Plänen (p50a bis p50e, 26.12.2026)
+
+Ein ganzer Plan "Alle Skills + Masteries 99" (3'194 Schritte) braucht 239 statt 365 ms, mit bitgleichem Ergebnis (`playx`, `csame`).
+
+- **Leine (`leash`, p50a).** Eine Reparatur bricht ab, sobald sie mehr als 4 h (oder 0.1 % des Plans) hinter dem Plan liegt, den sie schlagen soll (`pl.ref`). Auf all99m_over fallen so 16 bis 31 % der Versuche früh weg, kein einziger guter. Für Züge, die sich erst spät bezahlt machen (`quest`, `vista`), ist sie aus (`leash = 0`).
+- **Zurückgehaltener Bestand in Stücken (p50c).** `st.hold` ist eine Liste von 22 Stücken zu 64 Zahlen, die nie beschrieben werden. Zustände teilen sich, was gleich geblieben ist. Lesen nur mit `heldof(st, i)`. Die Vorlage des Workers liest seit pmc60 genauso.
+- **Gleiche Zustände wiederverwenden (p50d, p50e).** `again` und `reordered` übernehmen den Zustand davor, wenn ein Schritt nur die Reihenfolge des Pools ändert, `gearFor` merkt sich die Ausrüstung auch für Mastery- und Pool-Schritte.
+
+## Slayer: Monster mit dem Essen auswählen (`menus`, p51a, p51b, p51d)
+
+`places` wählte die Monster einer Task-Stufe nur nach XP je Kampfzeit. Das Essen fehlte in der Rechnung. Beispiel Slayer 99, Normal-Tasks: 0.68 Einheiten Essen je Sekunde, mit den Monstern der Variante `#food=2` nur 0.23, bei gleicher XP.
+
+- Neue Varianten `#food=n`: n Zehntelsekunden Arbeit je 10 Hitpoints Essen. Der Mod braucht dafür nichts Neues, die Liste der behaltenen Monster steht wie bisher in `b.sets`.
+- Der Tausch allein macht den Plan selten kürzer. Was er spart, bezahlt bessere Gebete und schnellere Gegner anderswo. Darum arbeitet `menus` die besten Vorschläge erst nach (`zeal`, `forgo`) und urteilt dann.
+
+## Was ein Weg wirklich kostet (`route`, p51e bis p51g)
+
+Slayer 99 dauerte 410 h, obwohl zwei Teile (Slayer Helmet und Platebody Strong, je +15 % Slayer-XP) den Plan auf 329 h bringen. `quest` kannte beide, rechnete aber die 25 Hard-Tasks für das Upgrade-Kit voll als Kosten (10.4 h je Kit). Diese Tasks geben selbst fast so viel XP wie das übrige Training.
+
+- `route` rechnet jetzt auch für Dinge mit einem gewöhnlichen Preis den Weg über die Kämpfe und zieht ab, was deren XP später erspart. Was schon da ist (15 von 25 Tasks), zählt nicht mehr mit.
+- Teile, für die noch Level fehlen (z. B. Defence 60), zählen in `lacking` mit, das Training kommt als Kosten dazu (`fitted_`).
+- Tempo: Kämpfe in zeitlicher Reihenfolge, und was in einem früheren Kampf nichts brachte, wird später nicht mehr geprüft. Zuerst fünf Zeitpunkte, dann nur die Nachbarn der besten. Erster Versuch nach 9 statt 21 s.
+- Elite-Teile (je +30 %) lohnen sich für Slayer 99 nicht: 30 Elite-Tasks brauchen rund 55 h und sehr viel Essen (bestenfalls 332 h).
+
+**Lehre:** Kosten immer netto rechnen. Ein Kampf oder eine Sammelaktion, die nebenbei trainiert, was das Ziel verlangt, kostet nur, was sie langsamer ist.
+
+## Tablets und Tränke, die noch verschlossen sind (`vista`, p51c)
+
+Die Quellen für Geld und Training zeigen nur Varianten, deren Marks, Summoning- und Herblore-Level schon da sind. Red Party Hat (2'147 Mio. GP) verdiente darum 4 bis 8 Mio. GP/h, obwohl Thieving mit Leprechaun + Monkey 15 bis 35 Mio. bringt (Synergie: gewöhnliche Beute wird zum 15-fachen Preis verkauft, gegen den Spielcode geprüft). 484.7 → 347.8 h.
+
+`vista` zählt über alle langen Schritte ausser Kämpfen zusammen, was eine verschlossene Variante sparen würde, rechnet dagegen, was sie zu öffnen kostet, stellt alle Schritte gemeinsam um, repariert und arbeitet nach. Regeln dabei:
+
+- Ein Geldschritt, der auch trainiert, zählt das ersparte spätere Training mit (`eased`).
+- Bei Schritten mit Material bleibt die Aktion, das Material liegt schon da.
+- Höhere Stufen eines Tranks brauchen ihre Mastery.
+- Es lohnt sich selten (Red Party Hat, Monkey 99), kostet aber wenig Rechenzeit.
+
+
+## Der letzte Kauf von Bankplätzen (`wider`, p51i)
+
+Jeder Kauf kommt mit einem Polster von +10. Kamen spät im Plan ein paar neue Item-Sorten dazu, kaufte die Reparatur noch einmal mit vollem Polster. In "Alle Skills 99" waren das für neun Sorten 18 Plätze zu je 5 Mio. GP, also 12 h. Das Polster des letzten Kaufs nützt niemandem mehr.
+
+- Folgt bis zum Ende kein weiterer Kauf, vergleicht `placing` zwei Wege: den Kauf davor um die fehlenden Plätze vergrössern oder neu kaufen. Es zählt die Zeit, die das Geld kostet, mit der GP-Rate des nächsten Geldschritts an der jeweiligen Stelle (`wider`).
+- Die Regel des Spielers bleibt: Jeder Kauf liegt um mindestens 10 über dem, was in dem Moment gebraucht wird.
+- Eine Änderung, die neun Sorten mehr mitbringt, kostet jetzt 9.5 statt 25.2 h.
+
+## Was Ausrüstung in einem Kampf spart (`lacking`, p51j)
+
+`lacking` schätzt mit der schnellen Kurzform des Kampfs. Meistens stimmt sie auf 1 %, in Einzelfällen wählt sie aber die falsche Waffe (Dragon Sword statt War Axe, 13 % weniger XP). Dann schien jedes Teil, das sie zufällig zur richtigen Waffe führte, Stunden zu sparen, und `quest` probierte es vergeblich. Jetzt rechnet `lacking` den Kampf einmal so, wie der Plan ihn spielt. Ist die Kurzform mehr als 1 % schlechter, werden in diesem Kampf alle Teile mit der genauen Rechnung verglichen.
+
+Teile, die ein höheres Level brauchen, wurden mit der heutigen Kleidung beim heutigen Level verglichen. Darum schien jedes von ihnen zu sparen, was schon das höhere Level allein bringt (in "Alle Skills 99" etwa 4 h). Jetzt steht auf beiden Seiten das gleiche Level (p51k).
+
+## Reihenfolge der Suchzüge für Kämpfe (`fray`, p51h)
+
+Sieben Züge kommen in `fray` reihum dran. Ein Zug, der gerade mindestens 0.2 % gewonnen hat und noch nicht fertig ist, darf jetzt weitermachen, bevor der nächste an der Reihe ist. Drei Nahkampf-Skills auf 90 (nachgebaute Partie, 100 s): im Schnitt 199.0 statt 206.4 h.
+
+## Dauertest mit zufälligen Partien (`roam.js`, `gap.js`, `quick.js`, 26.12.2026)
+
+Ein Plan ist im Spiel nie lange derselbe: Nach jedem Schritt wird der Rest neu geplant. `roam.js` spielt das in Tausenden Fällen nach: zufälliger Spielstand (neuer Charakter, nachgebaute Partie oder eine Stelle in einem gespeicherten Plan), ein bis fünf zufällige Ziele, erster Plan im echten Worker, danach weiterspielen (bis zum Ende eines Schritts oder mitten hinein, mit und ohne Zufall, mit Eingriffen des Spielers) und neu planen. Gemeldet werden fehlende Pläne, Abstürze, Pläne, die nicht laufen, und Pläne, die länger werden. `gap.js` vergleicht die schnelle Suche (40 s) mit einer langen (400 s), `quick.js` zwei Fassungen miteinander. Alle drei rechnen mit einer Uhr, die die Rechenzeit misst, und laufen über `js/lab/far.js` auf allen Umgebungen (Branch `lab`).
+
+Der Test muss das Spiel genau nachahmen, sonst findet er Fehler, die es nicht gibt: Verkauftes bringt GP, ein halb gespielter Schritt behält, wofür seine Ausrüstung gewählt wurde, Ziele, die man im Mod nicht wählen kann, gehören nicht hinein.
+
+### Was er gefunden hat
+
+- **Zweites Paar Handschuhe (p52a):** Fehlten für das zweite Paar 2'344 GP, sammelte der Plan 102'000. Jetzt zählt der Fehlbetrag ab dem laufenden Kauf.
+- **Reserve beim Essen (pmc63):** Pläne über 300 Schritte entstehen ohne die Reserve von 40 %. Fiel der Rest darunter, wurde er mit Reserve geprüft und bis zu 8 h länger. `spared` merkt sich, wie der gezeigte Plan entstand.
+- **Nur ein Weg beim Ausbessern (pmc63, pmc67):** Der Rest eines laufenden Plans wird jetzt auf Kredit, mit gierigen Preisen, mit den Preisen der jeweiligen Zeit und mit denen von heute ausgebessert. Der erste Weg, der nicht länger ist als erwartet, gilt. Jeder Versuch hat eine Zeitgrenze.
+- **Frühe Bankplätze (p52b, p52d, p52e, pmc64 bis pmc69):** `fuse` und `loose` strichen den letzten Kauf, wenn er nur für Beute war, die herumliegt. Von mehreren frühen Käufen blieb darum immer nur der erste. Jetzt bleiben sie, `roomy` schaut über den ganzen Plan statt 48 h, macht weiter, wo die Zeit aus war, und ein laufender Plan behält seine Käufe. Damit die Pläne nicht länger werden, kostet ein früher Platz höchstens 5 min Plan (vorher 15) und alle zusammen höchstens 2.5 %. Nahe und ferne Käufe müssen dieselbe Grenze haben, sonst wird der Rest bei jedem Neuplanen etwas länger.
+- **Tränke einer tieferen Stufe (p52c, pmc65):** Mit mehr Mastery gibt ein Rezept nur noch die nächste Stufe. `brewable(st, i)` sagt, wie viele es höchstens und wie viele es zu erwarten gibt (auch aus drei Tränken der Stufe davor). Mehr ist unmöglich und wird sofort gemeldet (`never` mit `most`).
+- **Mehrere Stück aus einer Kette von Aufwertungen (p52f):** Vier Mithril Platelegs (G) brauchen vier gewöhnliche. `demand` zählte für das ganze Spiel aber nur eines zum Tragen und eines zum Aufwerten, der Rest galt als überzähliges Duplikat und wurde verkauft, sobald GP fehlten. Die Reparatur lief im Kreis. Jetzt zählen die Mengen der Ziele mit, samt allem, woraus sie gemacht werden: 41 Iron Shields (G) 15.0 statt 1'163 h.
+- **Ganz neuer Charakter mit grossem Ziel (pmc61):** Nach dem ersten Plan lief die Suche ins Leere, weil jeder Neustart für einen Charakter ohne alles scheiterte.
+
+### Jedes Ziel zuerst für sich (pmc70 bis pmc75)
+
+Bei mehreren Zielen begann die Suche mit den gespeicherten Plänen der einzelnen Ziele. Die sind für einen neuen Charakter gemacht, und wo es für ein Ziel keinen gibt, für etwas anderes, das es unterwegs mitbringt. `alone` plant ein solches Ziel zuerst ein bis zwei Sekunden für sich, vom heutigen Spielstand aus: jedes Ziel ohne eigenen gespeicherten Plan, dazu Pool-Ziele und Ziele mit mehreren Stück (gespeichert ist nur der Plan für EIN Stück; Dungeons ausgenommen, dort verlängert die Reparatur den letzten Kampf). 1'000 Perfect Swing Potions II zusammen mit allen Skills auf 60 und Smithing 80 bekamen vorher gar keinen Plan. Seit pmc74 beginnt die Suche auch mit einem Dungeon unter mehreren Zielen auf dem schnellen Weg (`brisk`).
+
+Gemessen an 300 zufälligen Partien mit je zwei Zufallszahlen (Rechenzeit, gleicher Spielstand, ohne und mit `alone`): Der Plan nach 10 s ist im Schnitt 1.0 % kürzer, nach 20 s 0.4 %, nach 40 s gleich lang, am Ende 0.3 % kürzer; der erste Plan kommt nach 3.0 statt 2.1 s (Mitte), in 90 % der Fälle nach 8.8 statt 7.2 s. Mit längeren Plänen für die einzelnen Ziele (pmc71) wird es am Ende nicht besser, der erste Plan kommt noch später. Der Gewinn liegt also vor allem bei Zielen, für die es vorher keinen oder einen viel zu langen Plan gab. Grosse Unterschiede bei einzelnen Partien sind meist der Zeitpunkt, an dem `strive` beginnt: "1'000 Thieving Gloves + Alchemists Bag 60 + 1 Mio. GP" steht 35 s lang bei 120 h und fällt danach in 25 s auf 66 bis 82 h, mit und ohne `alone`.
+
+Handschuhe mit Ladungen und Skillcapes verkauft der Shop nur einmal (`isItemOwned`, `defaultBuyLimit`), zwei Stück davon kann niemand besitzen. Seit pmc77 meldet `lacks` solche Mengen sofort (`never`, `most` = 1).
+
+### Kämpfe, die nur in der Schätzung gewonnen werden (p52g, p52h)
+
+"5x Into the Mist + 7 Prayer Scrolls" für einen neuen Charakter bekam erst nach 99 s einen Plan. Zwei Ursachen, beide nur bei Gegnern, deren Angriffe die maximalen Lebenspunkte senken (Into the Mist, Event):
+
+- *Schätzung gegen genaue Rechnung.* `fight` mit einer `free`-Funktion rechnet grob (`rough`), beim Spielen Schlag für Schlag. In der Grobrechnung war Magic gegen die Nebel-Gegner gewonnen, beim Spielen verloren. `mend` ('no') wählte aus den Quellen immer wieder dieselben verlorenen Kämpfe, jede Runde kostete über eine Sekunde. Neu: `finiteTrue` = alles Verbrauchsmaterial vorhanden, aber genau gerechnet (Schlüssel 'E' im Speicher der Kämpfe). `futile(st, a, vi, lv, l)` prüft damit jede Wahl in 'no' und in `stronger`; `nearly`, `missing` und `sparing` rechnen genau (`nearly` findet jetzt "ein Level Magic fehlt"); `chances` rechnet bei solchen Gegnern jeden Treffer der Schätzung nach.
+- *Mit mehr Ausrüstung verloren.* Mit der Ragnar Godsword in der Bank ging der Kampf verloren, der mit der Glacia Godsword gewonnen war: Die zweite ist in allen Zahlen schlechter, betäubt aber den Gegner, und `gearUp` hatte sie als "in allem schlechter" weggelassen. Neuer letzter Versuch `tank` = 4, nur wenn alle bisherigen verloren sind: alle Waffen mit besonderem Angriff kommen dazu, jede wird im Kampf selbst verglichen, und die Kurzformel `tell` weiss, dass ein langer Kampf gegen solche Gegner wegen der sinkenden Lebenspunkte verloren geht. Kein Kampf, der heute gewonnen wird, ändert sich, gespeicherte Pläne spielen gleich.
+
+Zusammen mit pmc74: 5x Into the Mist + 7 Prayer Scrolls 629 statt 774 h (erster Plan nach 22 statt 99 s), 5x Into the Mist + Thieving 99 + Herblore 99 + Fletching 60 + 1 Mio. GP 809 statt 5'437 h (28 statt 116 s). Die Nebel-Kämpfe selbst gehen mit Slash oder Block bis zu 6-mal schneller als mit der bisher einzigen gewonnenen Art.
+
+### Hilfe, die es erst nach dem Sieg gibt (`walls`, p52i)
+
+Um einen verlorenen Kampf zu gewinnen, darf `chances` auch Ausrüstung vorschlagen, die heute noch niemand hergibt, solange ihr Gegner nicht stärker ist als der verlorene (`deep` <= `tall`). Ocean Song (100 Fragmente vom Kutul) war so ein Vorschlag für Into the Mist. Der Kutul ist schwächer, sein Gebiet öffnet sich aber erst, wenn Into the Mist einmal geschafft ist: Fragment, Dungeon, Waffe, Fragment, der Plan wuchs auf fast 4'000 Schritte und kostete 14 s. `walls(st, a)` liefert zu einem Kampf, was es erst nach dem Sieg gibt: was nur dort fällt, was nur an Orten fällt, die sich damit öffnen, und was daraus gekauft oder aufgewertet wird (Enhancements der eigenen Stufe, die Götter-Rüstungen hinter dem ersten Götter-Dungeon, die Infernal Claw hinter dem Griffin). Solche Stücke schlägt `chances` nicht mehr vor. Ist der Dungeon schon einmal geschafft, gilt die Sperre nicht.
+
+### Dungeon unter mehreren Zielen: schneller oder gründlicher Weg (pmc80)
+
+Zwei Wege führen zum ersten Plan. Der schnelle (`brisk`) lässt mehrere Reihenfolgen der gespeicherten Pläne gegeneinander antreten (`derby`) und geht dann in `strive`. Der gründliche passt den gespeicherten Plan als Ganzes an (`tried`, `refit`). Seit pmc74 ging ein Dungeon unter mehreren Zielen immer den schnellen Weg. 109 zufällige Partien mit je zwei Zufallszahlen (gleicher Spielstand, 40 s Rechenzeit, Werkzeug thresh.py) zeigen, dass die Länge entscheidet:
+
+| Schritte des fertigen Plans | Partien | schnell gegen gründlich am Ende, Mittel | Mitte |
+|---|---|---|---|
+| bis 50 | 11 | -3.2 % | -2.7 % |
+| 50 bis 100 | 18 | -4.3 % | -2.0 % |
+| 100 bis 150 | 19 | -0.5 % | -2.6 % |
+| 150 bis 200 | 16 | -14.1 % | -6.0 % |
+| 200 bis 250 | 10 | -18.0 % | +0.3 % |
+| 250 bis 300 | 10 | +11.0 % | +9.2 % |
+| 300 bis 400 | 11 | +5.6 % | +6.4 % |
+| darüber | 14 | +0.8 % | 0 |
+
+Lange Listen haben Into the Mist (295 Schritte), Stronghold of the Gods (314), Impending Darkness (631) und "alle Skills auf 50" (276). Regel seit pmc80: Mit einem Dungeon unter den Zielen gilt der schnelle Weg nur, solange keine Liste über 250 Schritte hat.
+
+### Reihenfolge von Ausrüstung, Gegnern und Gebeten (p52j, nicht übernommen)
+
+Der Sprung bei der Elder Crown (202 auf 190 h nach 25 s) kommt aus dem Zug `armour` von `fray`, der als letzter der sieben Züge dran ist. Mit `armour` an zweiter Stelle kommt er nach 12 s. 138 Vergleiche in der Cloud (Kampf-Ziele allein und zu zweit, zwei Zufallszahlen, 60 bis 100 s) zeigen keinen Unterschied: Mitte 0.0 % nach 10, 20, 40 s und am Ende, 23-mal über 1 % besser, 22-mal schlechter. Die alte Reihenfolge bleibt.
+
+### Weniger Arbeit je Ausbesserung bei vielen Zielen (p52k)
+
+`mends` und `mendin` bauten bei jedem Mangel zwei Mengen aus allen Blöcken, um zu sehen, was sich geändert hat (3 bis 10 ms bei 12'000 Blöcken). `differ(was, g)` geht vom Anfang und vom Ende her nach innen und vergleicht nur, was dazwischen liegt (unter 1 ms). Ergebnis gleich (csame.js).
+
+### Tränke einer niedrigen Stufe als Ziel (`putby`, p52l)
+
+814 Ziele auf einmal bekamen über 9 Minuten keinen Plan. Nach rund 1'000 Ausbesserungen fehlten nur noch Tränke niedriger Stufe (eine Ranged Assistance Potion II, eine Melee Strength Potion III). Mit hoher Mastery gibt das Rezept nur noch die nächste Stufe, `bygone` braute sie darum rechtzeitig vorher, aber spätere Kämpfe tranken sie aus, und am Ende drehte sich die Reparatur 17'000-mal im Kreis. Neu lassen alle Blöcke nach dem Moment, in dem das Ziel erfüllt war, so viele liegen (`b`, im Mod `leave`), und gehen mit der besseren Stufe weiter. Dazu eine Notbremse in `repair`: derselbe Mangel über 300-mal zur gleichen Zeit heisst, dass dieser Versuch gescheitert ist.
+
+### Gemeinsames Gedächtnis für genau gerechnete Kämpfe (p52m)
+
+Bei 814 Zielen vergingen bis zum ersten Plan 230 bis 255 s (Uhr = CPU-Zeit). Gemessen mit `js/lab/tools/phases.py` (Zeiten von `amass`, `loan`, `refit`, `arrange`, `hail`): Ziele zusammenlegen (`amass`) 57 s, Plan auf Kredit (`loan`) 46 s, Ausbessern mit 662 Eingriffen 148 s. Rund 90 % davon war `bout`, der Kampf Schlag für Schlag (einige ms je Kampf). Jede Suche hatte dafür ein eigenes Gedächtnis (`brawls`) von 5'000 Einträgen, das beim Überlaufen ganz geleert wurde, darum wurden dieselben Kämpfe immer wieder gerechnet. Jetzt teilen sich alle Suchen eines Prozesses eines von 2 x 20'000 Einträgen (`T.reg.brawls`, Klasse `Store`: alte Hälfte fällt weg, statt alles auf einmal). Weil `bout` bei gleichem Schlüssel immer dieselben Zufallszahlen nimmt, bleibt jedes Ergebnis gleich (csame.js: Prüfsumme gleich). Der Kredit-Plan dauert so 14 statt 46 s, der erste Plan kommt nach 173 statt 230 bis 255 s.
+
+### Pech bei einem seltenen Fund (`jilt`, p52n, Vorlage pmc85)
+
+Der Plan rechnet mit Mittelwerten: Hat ein Plan nebenbei schon 93 % eines Chapeau Noir "gesammelt", kostet der Rest nur noch 0.75 h. Im Spiel gibt es das Stück oder es gibt es nicht. Wer Pech hatte, dessen Rest fing beim Neuplanen wieder bei null an: 11.3 h Golbin statt 0.75 h, "Alle Skills 60" 121.3 statt 112.6 h (Fund aus dem Dauertest, Partie g5). Dass es sich ohne das Stück mehr lohnt, fand die Suche in 20 s nicht, weil `omit` immer nur EINEN Schritt herausnimmt. `jilt(plan, sek)` nimmt alle Schritte für ein Ausrüstungsstück auf einmal heraus, dazu die Kämpfe, die es tragen müssen (über `P.part`), und flickt zweimal: nahe am alten Plan und frei (dabei darf der Plan zwischendurch 6 % länger sein). Beispiel: 119.7 -> 117.4 h in 4 s. Der Worker ruft es gleich nach dem ersten Plan auf, wenn der Rest über 0.2 % länger ist als erwartet, für höchstens 2.5 s.
+
+### Ein Schritt verkauft sein eigenes Material (p52o)
+
+Fund aus dem Dauertest (Partie g187, "Summoning 80"): Der Schritt "3'605 Octopus-Tablets" braucht Raw Fanfish und Shards. Fehlt GP, verkauft das Nachspielen frei verkäufliche Sachen in fester Reihenfolge, die billigen zuerst, und das waren gerade die Fische, die der Schritt selbst braucht. Der Mangel heisst dann "572 Raw Fanfish". `really` rechnet nach, wie viel der Schritt bei unbegrenztem GP wirklich verbraucht (weniger, als da ist), und stufte den Mangel auf 5 % zurück. Das Ausbessern hob das Ziel darum 6- bis 10-mal um je 2 % an. Jetzt gilt der volle Mangel, wenn der Schritt das Material verkauft hat: 14 statt 28 Reparaturen, gleiches Ergebnis. Offen für ein späteres Modell: Eigenes Material zuletzt verkaufen (ändert, wie gespeicherte Pläne ablaufen).
+
+### Strive bis 450 Schritte bringt nichts (ab6, 26.12.)
+
+pmc86 (= pmc85, aber `strive` statt `grind` bis 450 statt 300 Schritte) gegen pmc85 an Partien mit 300 bis 460 Schritten, 60 s CPU: 138 Läufe: am Ende Mitte 0.00 %, Mittel -0.05 %, erster Plan gleich schnell. Bleibt bei 300.
+
+### Was im Dauertest "ohne Zufall" noch länger wird
+
+Drei Fälle nachverfolgt (g187, g883, g50): Der Spielstand kennt nur ganze Stücke, der Plan rechnet mit Mittelwerten. 0.28 "Message In A Bottle" oder 0.93 Marks für GolbinThief werden im Spielstand 0, und der Rest muss sie neu holen. Das ist kein Fehler der Suche. Wer die Zahlen von roam vergleicht, soll das wissen: "wie erwartet weitergespielt" enthält dieses Pech.
+
+### Release 0.5.17 auf eigenem Branch
+
+`relcommit.sh <Ordner mit gesicherten Plänen> <Branch> <Text>` baut den Release-Commit mit eigenem Index (GIT_INDEX_FILE): cloud-runs, wie es steht, dazu alle Pläne des Ordners, die geänderten Dateien aus gpd und diese Beschreibung. Der Arbeitsordner und cloud-runs bleiben unberührt, die Rechen-Umgebungen starten also nicht neu, und die Pläne des Release vermischen sich nicht mit neueren. 0.5.17 = d3f6bd1c5 auf `release-0.5.17`. Prüfung danach: `git archive` in einen leeren Ordner, Pläne und Kern Byte für Byte vergleichen, Dist daraus bauen und mit der getesteten vergleichen (war gleich).
+
+### plan_check verglich Kämpfe mit Gebeten, die der Plan nicht mehr hatte (26.12.)
+
+Blöcke mit `e` ("nur solange der Vorrat reicht") kämpfen am Ende ohne Gebete, Trank oder Tablets weiter. `P.watch` liefert dafür den richtigen Kampf, `plan_check` gab der Spiel-Engine aber die Variante des Blocks MIT Gebeten. Dadurch schienen einzelne Kämpfe 8 bis 25 % falsch. `fought` leitet jetzt aus dem Kampf ab, was wirklich verbraucht wird. Danach: str90 +0.2 % (vorher -2.5 %), keine Bemerkung mehr bei fünf geprüften Plänen.
+
+### Ohne Gebete weiterkämpfen kostet auch Essen (p52p, für die Version nach 0.5.17)
+
+`dear` entschied "ohne Gebete weiter", sobald das Holen der Punkte mehr als die halbe Kampfzeit kostet, und `spare` rechnete im Modus "close" nur die längere Kampfzeit. Ohne Schutz-Gebete kann ein Kampf aber 7-mal so viel Essen brauchen (Partie g1319: erste Reparatur 343.6 statt 252.1 h). `fodder(st, q, ch)` = Sekunden, um Essen für q HP zu holen (die drei billigsten, zum Preis von jetzt). `loss(c)` = längere Kampfzeit + Essen der Variante ohne; ist das teurer als das Holen, geht der Kampf nicht ohne weiter. Von 39 gespeicherten Fällen ändert sich nur dieser eine.
+
+
+### Essen, das länger gesammelt wird als gekämpft (p52q)
+
+Partie g1260 ("alle Skills 50 + Prayer 90 + Hitpoints 80"): Für einen Block "tasks:Elite:Slash" von 17.9 h holte die Reparatur 20'620 Trout (39.9 h). `hungry` gibt dem Mangel jetzt `diet` mit (Sekunden, die der Kampf noch dauert). Dauert das Essen über 1 h und mehr als 60 % davon, sucht `famine(pl, k, st, z, i, n)` einen anderen Kampf für dieselbe Erfahrung (die sechs billigsten Quellen, Kampf + Essen + Gebetspunkte zusammen, muss 20 % günstiger sein, höchstens dreimal je Ziel). Erster Plan 252 -> 223 h (Startwert 1261), am Ende 203.5 h. Bei Blöcken, die einen Gegenstand holen, gibt es keinen Ersatz-Kampf; dort hilft nur eine frische Suche (siehe unten).
+
+### Kauf, dem wenige GP fehlen (p52r)
+
+`parcel` schob einen Materialkauf, für den Geld fehlt, hinter alle Blöcke bis zum ersten, der das Material braucht. Zwei Fehler: (1) Stand ein Geldschritt dazwischen, hatte er sein Ziel ("so viel GP besitzen") jetzt ohne den Kauf fast erreicht und verdiente das Geld nie. Neu steigt sein Ziel um den Preis des Kaufs. (2) Sammelte ein Block dazwischen genau dieses Material, musste er plötzlich alles selbst holen. Dann bleibt der Kauf stehen. Fehlen höchstens 40 %, wird gekauft, was das Geld hergibt; der Rest meldet sich, wo er gebraucht wird. Anlass: g700, es fehlten 1'509 von 245'000 GP, Plan 23.4 statt 18.5 h, jetzt 18.7 h.
+
+### Laufender Plan, der zerfällt, wird auch gründlich neu gesucht (Vorlage pmc87)
+
+`torn` (der Rest ist nach dem Ausbessern über 30 % länger) bekam eine frische Suche nur auf dem schnellen Weg (`brisk`). Bei Listen über 300 Schritte oder einem Dungeon blieb es beim ausgebesserten Plan. Jetzt läuft dort auch `refit`. g1382 (Into the Mist, Essensvorrat weg): 510 -> 287 h nach 37 s, g1400: 395 -> 316 h nach 51 s.
+
+### Schnelle gegen lange Suche, 0.5.17 (gap2, 134 Partien)
+
+Eine Suche von 40 s gegen den besten bekannten Plan: Mitte 1.31 % (gap1: 1.89), Mittel 3.5 % (13.1), 90 % unter 10.0 % (15.8). Die bessere von zwei: Mitte 0.73 % (1.18), Mittel 2.5 % (6.8), 90 % unter 5.8 % (11.0).
+
+### Prüfaufbau: Ware mit Zielmenge nie verkaufen (roam_g, roam_h)
+
+`cut` verkaufte bei fast voller Bank liegende Ware, auch wenn sie das Ziel selbst war (g1797: 10 Dragonite_Ore). Der Mod tut das nie (`loot()` in auto.mjs nimmt Zielgegenstände aus). Behoben.
+
+### Mastery-Pool füllen: anderer Weg für die Hauptsache (p52s)
+
+`detour` in `strive` nimmt die längste Sache des Plans (`mainly`) und baut sie auf einem anderen Weg neu (`roads`, `graft`). Das galt für Gegenstände, GP und Erfahrung, nicht für Pool-Ziele. Ein einzelner Tausch der Aktion half dort nie: Der neue Weg braucht anderes Material, und das alte (52 h Kupfer und Zinn) blieb im Plan stehen, also war der Plan erst einmal länger. Jetzt gilt es auch für `fill` (Schlüssel -1000 - Skill), die heutige Aktion ist als Weg ausgeschlossen, und `excess` nimmt das alte Material sofort heraus. g7 (Smithing-Pool 54.6 Mio, vom schlechteren Plan aus, 60 s strive): 255.8 h ohne, 231.9 h mit (Silver statt Bronze Bars). Werkzeuge: pairby.js (Stunden je Tätigkeit im besseren und schlechteren Plan), pairstrive.js, ev/fillprice.js.
+
+Beide Startwerte nach 60 s: 237.8 und 228.2 h (vorher 255.8 h). g18 (Mining-Pool + 5 Mio GP) findet der alte Weg gleich gut (79.7 gegen 82.0 h, ein Lauf je Kern).
+
+### Dauertest roam5 fertig (0.5.17, zweiter Teil: 550 Partien, 1'575 Neuplanungen)
+
+Kein Absturz. Lief alles wie erwartet (502): neuer Rest im Mittel 1.02 % kürzer, 3.2 % der Fälle über 1 %, 0.8 % über 3 % länger. Mit Zufall (464): 0.45 % kürzer, 1.7 % über 3 % länger. Hat der Spieler zwischendurch anderes getan oder etwas verbraucht (452): 2.1 % länger, 14.8 % über 3 %. Erster Plan Mitte 3.3 s, 90 % 10.7 s, 99 % 34 s.
+
+### Halb so viel Zeit fürs Anfangsrennen (ab3b, 118 Partien x 2, pmc88)
+
+`derby` mit [0, 3, 9, 15, 18, 28, 30] statt [0, 4, 18, 30, 35, 55, 60] Sekunden: nach 40 s 0.59 % kürzer (Mitte 0.42 %, 83 besser, 41 schlechter um über 1 %), am Ende (60 s) 0.22 %. Am meisten bei Plänen von 50 bis 200 Schritten (1.2 bis 2.3 %).
+
+### Frische Suche neben einem laufenden Plan (fr.q, pmc88)
+
+Derselbe Spielstand dreimal, je 60 s: A mit laufendem Plan, B frisch ohne ihn, C mit laufendem Plan und anderem Startwert. Ist der ausgebesserte Rest höchstens 1 % länger als vorher (124 Stände), bringt B neben A 0.6 %, C neben A ebenso viel: Eine zweite normale Suche ist gleich gut. Ist er über 10 % länger, hilft die frische stark (g46: 404 statt 505 h). Darum gilt ein Plan jetzt ab 6 % + 5 min als auseinandergefallen (`torn`, vorher 30 %) und bekommt daneben einen neuen Anfang; der ausgebesserte wird bis 30 % sofort gezeigt.
+
+### Kampf für Prayer-XP ohne Knochen (p52t)
+
+Ein Block mit dem Zeichen "geht ohne weiter" (`e`) kämpfte bei fehlenden Knochen ohne Gebete weiter. Ist das Ziel des Blocks selbst Prayer-XP, kommt er dann nie an: Meldung `no`, die die Reparatur nicht beheben kann, der ganze laufende Plan war verloren (g998: 10.26 -> 10.82 h). Jetzt fehlen in diesem Fall die Knochen, der Rest läuft wieder (10.58 h allein durch die Reparatur).
+
+### Welche Arbeit in `strive` bringt wie viel (jobstat.js, 23 schlechtere Pläne aus gap2, 4 x 10 s)
+
+Gewinn je Sekunde: excess 3.8 %, press 0.65, forgo 0.51, vend 0.30, heat 0.28, renounce 0.22, tidy 0.21, cut 0.18, anneal 0.14, hoist 0.10, eigene Linien 0.04. Ab der 20. Sekunde bekommen anneal und Linien aber 60 bis 80 % der Zeit. Ob andere Anteile besser sind, prüft tune.js: zufällige Einstellungen (110 Werte: Häufigkeit und Dauer jeder Arbeit, Häufigkeit jedes Zugs von anneal, Temperaturen, Reihenfolge am Anfang), im echten Worker, ausgewertet mit einer Regression (tunesum.py).
+
+### Kurz aufräumen, bevor ein laufender Plan beurteilt wird (pmc90)
+
+Nach einer Störung (anderer Bestand, Pech, etwas fehlt) setzt die Reparatur ein, was fehlt, nimmt aber nichts heraus. `exfit.js` misst an 45 gesammelten Fällen, was 1 s `excess`, 1 s `cutback` und `tidy` danach bringen: g291 243.2 -> 104.1 h, g216 65.3 -> 3.6, g49 31.5 -> 27.7, g102 99.8 -> 87.9, g59 44.6 -> 40.6, g340 18.7 -> 16.2. Darum: Der ausgebesserte Plan wird bis 30 % sofort gezeigt, dann kommt dieses Aufräumen (höchstens 2.4 s, bis 300 Schritte), danach `jilt` (geht es ohne das Ausrüstungsstück besser, das jetzt teuer geworden ist?), und erst dann die Frage, ob er auseinandergefallen ist (`torn`). `jilt` stand vorher nur im Zweig für heile Pläne: "Alle Skills 60" mit Pech beim Chapeau Noir (10.5 h statt 0.75 h) blieb bei 121.3 h, ohne den Hut sind es 114.8 h.
+
+### "1'000'000 GP" zusammen mit einem Mastery-Ziel: alle Anfänge verloren (p52u)
+
+Der letzte Block der Bibliothekspläne gp100k und gp1m heisst "bis das Ziel erreicht ist". `play` hielt es für Fortschritt, dass die Aktion den Mastery-Pool ihres Skills füllt, sobald irgendein Mastery-Ziel gesetzt ist, auch in einem anderen Skill. "Von MAN stehlen, bis das Ziel erreicht ist" lief so 1e71 Sekunden, die Reparatur kann das nicht beheben (`no`), und jede Liste des Anfangsrennens war verloren (`fit none`). Jetzt zählt es nur, wenn in diesem Skill noch eine Mastery offen ist. 5 Mio. GP + Magic 99 + Mastery Earth Adept Wizard Bottoms 99 + 1 Mio. GP: erster Plan 347 h nach 10 s statt 388 h nach 14 s. In den Zufallspartien trifft das 39 von 1'590. Gefunden mit trace6.js (env DERBY=1: was jede Liste des Rennens ergibt), `fits.js` macht dasselbe für beliebig viele Zufallspartien.
+
+### Womit ein Plan für mehrere Ziele beginnt (fits.js, env SUBS=1)
+
+Bisher standen in jeder Liste des Rennens die Pläne aller Ziele (oder aller bis auf eines) hintereinander. Beispiele, bei denen weniger besser ist: Magic 99 allein, der Rest von der Reparatur dahinter gesetzt, 335.8 h statt 346.6 h für die beste Reihenfolge aller; g138 (zwei Sternbilder, Summoning-Pool, Mastery, Dungeon): 252.6 h aus zwei von fünf Plänen statt 347 h. SUBS=1 probiert alle einzeln und alle Paare; Auswertung fitsum.py.
+
+### Zwillinge: Ziele mit gleichem Aufbau (js/twins.js)
+
+Die Bibliothek hatte jeden Plan für sich gesucht. Mastery 99 von Earth Adept Wizard Bottoms brauchte 104 h (die Aktion selbst), die Robes mit demselben Rezept 128 h (alles aus dem Pool). `twins.js` überträgt die Pläne der ähnlichsten Ziele desselben Skills: Aktion, Produkt und (zweiter Versuch) Material samt dessen Aktion werden ausgetauscht, Mengen im Verhältnis, Levelschwelle angepasst; dann Reparatur, kurzes Aufräumen, die zwei besten je eine Weile `strive`. Probe: Robes 128.2 -> 103.5 h, Fire Adept Boots 128.5 -> 107.8 h; 6 zufällige Ziele: 4 kürzer, zusammen -1.2 %.
+
+### Mehrere Ziele: weglassen, was den Anfang nur länger macht (p52v bis p52y, Vorlage pmc92/pmc93)
+
+- Befund (fits.js mit SUBS=1, bisher 138 Partien): Bei 2 Zielen bringt es nichts, nur mit einem Teil der Zielpläne zu beginnen, bei 3 Zielen im Mittel 0.9 %, bei 5 Zielen 5.5 % (einzelne Fälle 15 bis 27 %). Ein Zielplan aus der Sammlung bringt Training und Käufe für eine neue Spielfigur mit, die der Plan eines anderen Ziels schon enthält.
+- `P.whittle(parts, order, secs, made)`: repariert die beste Reihenfolge und nimmt dann einen Zielplan nach dem anderen heraus (die teuersten zuerst), solange der Plan kürzer wird. Grenze ist immer der beste Plan bisher, darum kosten schlechte Versuche wenig. Zurück kommen die Blöcke, `null` heisst: nichts wegzulassen und nicht kürzer als `made`.
+- Der Worker stellt diesen Anfang an die zweite Stelle im Rennen (`derby`), wenn es mehrere Ziele gibt.
+- p52x: Derselbe Anfang gibt einfach repariert manchmal 222 h und sorgfältig repariert (Werkzeuge zuerst) 340 h, an anderer Stelle umgekehrt. Beides wurde schon gerechnet, jetzt gewinnt der kürzere.
+- p52y: Jede Liste hatte 3 s Zeit. Lange Listen (500 Blöcke) waren dann nicht fertig, alle fielen aus, der erste Plan war ein Notplan (Beispiel g294: 1'078 h statt 459 h). Die erste Liste bekommt jetzt Zeit nach ihrer Länge, die weiteren nach dem, was die erste brauchte. Das Rennen nimmt keine weiteren Listen mehr dazu, wenn seine Zeit vorbei ist (bei langen Listen nach dem Dreifachen der ersten). g294 mit zwei Startwerten: erster Plan 434/475 h, Ende 411/414 h.
+- Weitere Ausreisser, die damit erledigt sind: g1469 (alle Skills 30 + Mastery Minotaur) erster Plan aus dem Rennen 37.1 h, Ende 32.2 h (vorher 36.7 bis 48.4). g1541 (Volcanic Cave + alle Skills 20) erster Plan 24.2 h, Ende 20.5 h (vorher 24.7 bis 33.2).
+- Vergleich in der Cloud (Befehl 12, 240 Partien mit mindestens 3 Zielen, je zweimal; Stand nach 74 Partien): nach 10 s -1.5 %, nach 20 s -1.7 %, nach 40 s -0.5 %, am Ende -0.2 %, kein Fehler.
+- Beispiele (Uhr = CPU-Zeit): g124 (5M GP, Magic 99, Mastery 99, 1M GP, Astrology) erster Plan 335.5/344.8 h statt 347.8/345.4, nach 40 s 335.4/335.5 statt 341.3/339.3. g138 (fünf Ziele, Summoning-Pool) nach dem Rennen 201.4/200.2 h statt 212.1/211.1.
+
+### Neue Pläne in der Sammlung: Mastery-Pools und mehrfach geschaffte Dungeons (lib.json `pools`, `clears`)
+
+- Mastery-Pool war die einzige Zielart ohne gespeicherte Pläne: `pool_<Skill>_<Prozent>` für 14 Skills mit 10, 25, 50 und 95 % der Obergrenze ohne andere Mods.
+- Dungeons gab es nur einmal geschafft. Für 5x Earth God Dungeon am nachgebauten Spielstand war der Plan daraus 443 h lang (75'000 Raw Beef für das Essen), mit dem Plan des Water God Dungeon davor 140 h: Die bessere Ausrüstung lohnt sich erst bei mehreren Durchgängen. Neu: `dung_<Name>_5`, `_20` und `_100` (ohne Impending Darkness, Into the Mist nur 5).
+- `node js/lib.js goals` trägt die Ziele in die Tabellen ein (steht in lib.json), `node js/lib.js <Teil/Teile> <Sek>` macht erste Pläne für alle, die noch keinen haben. js/bases.js kennt jetzt auch Pool-Ziele.
+- Vorlage pmc94: `seedKeys` findet zu einem Pool-Ziel die Pläne mit dem nächsthöheren und nächsttieferen Prozentsatz, `capped` kürzt den letzten Schritt auf die gewünschte Menge.
+
+### Kill-Ziele mit einem Anfang aus der Sammlung (firsts.json `kills`, Vorlage pmc95)
+
+- Befund: Für "200 x Ragnar töten" am nachgebauten Spielstand suchte der Worker von null an: erster Plan nach 13 s 1'753 h, nach 155 s 1'060 h. Den Kampf hat die Sammlung längst (item_Ragnar_Godsword 302 h).
+- js/firsts.js zählt jetzt auch, in welchem Plan und nach wie vielen Schritten jedes Monster zum ersten Mal bekämpft wird (`kills: { monster: [plan, steps, seconds] }`, die Schritte VOR dem Kampf). In Dungeons zählen alle Monster des Dungeons. 12 Monster kämpft kein Plan, sie bekommen den Eintrag eines stärkeren (nach Kampfstufe).
+- Der Worker nimmt für Kill-Ziele diesen Anfang (`firsts`). Keine neue Schnittstelle, firsts.json hat nur ein Feld mehr.
+- Prüfprogramm: quick3.js (Zufallspartien mit KINDS=kills,xp,.., schickt vorher `sync` mit `hunt` wie der Mod).
+
+### Zwillinge, Ergebnis (js/twins.js, Cloud-Befehl 8, 26.12.)
+
+- 1'072 Ziele geprüft, 622 kürzer, zusammen 71'211 -> 67'968 h. Am stärksten bei Mastery 50 von Schmuck und Bolzen: Silver Topaz Necklace 32.3 -> 7.7 h, Gold Ruby Ring 42.6 -> 13.1 h, Ruby Bolts 45.8 -> 15.9 h.
+- prefix.py (js/lab/tools): Ziele, deren eigener Plan länger dauert als der Anfang eines anderen Plans, der dasselbe unterwegs hat.
+- Vorlage pmc96: Ein Monster, das es nur in einem Dungeon gibt (Ragnar: Fire God Dungeon), bekommt als Anfang die Pläne der Sammlung für so viele Durchgänge (`dung_<Name>_{5,20,100}`, `lair` in der Vorlage). Ihr letzter Schritt läuft weiter, bis die Kills da sind. Mit dem Plan für nur EINEN Durchgang kostet jeder weitere fast doppelt so viel Zeit (andere Ausrüstung lohnt sich erst bei vielen).
+
+### Township-Tasks als Ziele (js/lab/tools/tasks.json, taskq.js, mktasks.py; Vorlage pmc97, Patch p53a, own.js `real`)
+
+- Das Spiel hat 110 Tasks und 170 Casual Tasks. Als Ziele in den Zufallstests fehlten sie bisher ganz: "500 x Aeris töten", "1'000 Adamant Arrows + 1'000 Adamantite Bar", "10 x Ragnar", "Kills mit einer bestimmten Waffe". tasks.json hält alle 280 im Zielformat des Workers.
+- Ahrenia (Into the Mist) und Bane (Impending Darkness) waren als Kill-Ziel unbekannt, weil die Tabellen sie nur als Varianten führen (`mist:`, `sh:`, `dark:`). `real(x)` in own.js nennt das Monster des Spiels, `withKills` zählt jede Variante dafür, und die Meldung `meta` nennt jetzt auch diese Monster in `fights` und `monsters`.
+- p53a: Im Event Impending Darkness fehlte die Verbindung "dieser Kampf bringt den Kill". Für ein Monster, das nur dort kommt, hiess es "never". `byItem` kennt das Event jetzt als Quelle.
+- Die Sammlung bekommt eigene Pläne: `many_<Item>_<Menge>` (142), `task_<Id>t` (54, mehrere Dinge auf einmal), `dung_<Name>_500` (3). lib.json: `many`, `times`, `tasks`. js/firsts.js schreibt dazu `tasks`: Plan -> was er bringt. Der Worker nimmt so einen Plan als Anfang, wenn seine Teile unter den Zielen sind (0.7 bis 1.5fache Menge, `several`), und bei einem Ziel "Item x Menge" den Plan mit der nächsten Menge (`near('many_…')`).
+- Kills im Freien und Kills mit getragenem Teil haben keine eigenen Pläne, sie beginnen mit firsts.json `kills`.
+
+### Ergebnisse der grossen Vergleiche vom 26.12. abends (Cloud, Tag rel17)
+
+- Kampf-Ziele (p52p, p52q; 180 Partien x 2): 20 s -1.22 %, Ende -0.40 %. Pool-Ziele (p52s; 171 x 2): 40 s -0.55 %, Ende -0.36 %. GP-Ziel + Mastery-Ziel (p52u; 39 x 2): Ende -0.47 %, erster Plan 6.9 -> 5.9 s. Mehrere Ziele (p52v bis p52x; 240 x 2): 20 s -1.59 %, Ende -0.18 %. Nie ein Fehler ("bad 0").
+- fits (629 Partien, nur das Anfangsrennen): einzelne Zielpläne weglassen -0.71 %, Paare -0.62 %, beides -1.08 %; bei 5 Zielen -3.5 %.
+- fr.q: Neben einem heilen laufenden Plan bringt eine frische Suche nicht mehr als eine zweite normale. Ab 1.1 x der alten Dauer 5 bis 7 % kürzer, darum `torn` ab 6 % + 5 min.

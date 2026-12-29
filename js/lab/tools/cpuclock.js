@@ -1,0 +1,2 @@
+// cpuclock.js: Date.now and performance.now of this process = CPU time of the main thread: node -r /tmp/m17/cpuclock.js tool.js ..: results do not depend on what else runs
+if (!process.env.WALL) { const B = Date.now(), C0 = process.threadCpuUsage(), cpu = () => { const u = process.threadCpuUsage(); return (u.user - C0.user + u.system - C0.system) / 1000 }; Date.now = () => B + Math.floor(cpu()); performance.now = cpu; globalThis.cpu_ = cpu; process.cpuUsage = () => ({ user: cpu() * 1000, system: 0 }) }
