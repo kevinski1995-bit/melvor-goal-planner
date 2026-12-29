@@ -1,16 +1,22 @@
 {
- "time": "2026-12-24T11:23",
+ "time": "2026-12-29T11:35",
  "stage": "plans",
  "cores": 4,
  "jobs": 2,
- "load": 5.2,
- "free": 7.2,
+ "load": 3.8,
+ "free": 9.3,
  "lp": true,
  "trade": [
-  "11:20:56 all99      1618.76 -> 1618.76 h, 152 s | 155.47 to 437.15 h: 1618.76 -> 1618.76 h, free 261.15, program 260.58, 0 of 0 exchanges"
+  "  code: 'ENOENT',",
+  "  syscall: 'open',",
+  "  path: '22/30'",
+  "}",
+  "",
+  "Node.js v22.24.0"
  ],
  "plans": [
-  "11:18:23 round 0: 2729 goals, 30 s each",
-  "11:20:44 item_Slayer_Leather_Body_Basic - -> 49.808 h 167 blocks 82"
+  "11:33:45 mast_Gold_Ruby_Necklace99 123.777 -> 122.235 h 198 blocks 408 | forgo 0.67/27 tidy 0.44/29 sooner 0.33/15 omit 0.07/8 invest 0.02/21 hoist 0.01/2 strive 0.00/15 coins 0.00/0 guards 0.00/0 kitchen 0.00/0 trim 0.0",
+  "11:34:34 agi30      1.962 -> 1.962 h 5 blocks 11647 near 2.0",
+  "11:35:04 dragonaxe  52.622 -> 52.622 h 18 blocks 870"
  ]
 }
