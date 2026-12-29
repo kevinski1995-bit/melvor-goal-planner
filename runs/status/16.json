@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T16:20",
- "stage": "check",
+ "time": "2026-12-29T16:25",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.6,
- "free": 6.8,
+ "jobs": 1,
+ "load": 6.2,
+ "free": 12.5,
  "plans": [
-  "15:39:14 hp90       187.707 -> 187.154 h 162 blocks 405 near 199.4 | sooner 0.28/28 relay 0.13/11 stretch 0.10/19 tidy 0.04/14 hoist 0.01/6 unload 0.00/11 omit 0.00/7 kitchen 0.00/0 guards 0.00/0 trim 0.00/0 forgo 0.00/5",
-  "15:39:45 mast_Maple_Longbow_U50 8.970 -> 8.957 h 25 blocks 1334",
-  "15:40:37 range10    0.355 -> 0.355 h 10 blocks 6415  0.4"
+  "16:25:30 range20    0.993 -> 0.993 h 18 blocks 688",
+  "16:25:31 mast_Maple_Shortbow50 8.000 -> 7.988 h 35 blocks 831",
+  "16:25:32 range40    4.957 -> 4.957 h 39 blocks 155"
  ]
 }
