@@ -97,9 +97,9 @@ r("function short(pl, g, k) { const dt = pl.snap[k + 1][0] - pl.snap[k][0]; retu
 function fixed(P, pl) {
   const genes = pl.genes.map((g, k) => {
     if (g.k !== 'do' || g.u[0] !== 'sec' || g.pin || pl.snap[k][0] > 172800 || !(pl.snap[k + 1][0] - pl.snap[k][0] > 1)) return g; const a = pl.snap[k][1], b = pl.snap[k + 1][1], [, own, , kind, what] = g.u
-    if (own === 1) { const x = P.funds(b); return x > P.funds(a) + 1 ? { ...g, u: ['gp', 0, x + 1e-3] } : g }
+    if (own === 1) { const x = P.funds(b); return x > P.funds(a) + 1 ? { ...g, u: ['gp', 0, x + 1e-3], piece: 1 } : g }      // (piece: of a longer training, whose tablets it uses, see trappings)
     const t = kind === 'mxp' || kind === 'have' && b.items[what] - a.items[what] >= 30 ? kind : 'xp', w = t === 'xp' ? P.act(g.a).skill : what, l = { xp: 'xp', mxp: 'mxp', have: 'items' }[t]; return b[l][w] > a[l][w] + 1e-3 ? { ...g, u: [t, w, b[l][w] * (1 + 1e-9) + 1e-6] } : g      // (a few finds are a matter of luck: there the experience says when the time is over)
-  }); return { ...pl, genes }
+  }); return { ...pl, genes, plain: pl.genes }
 }
 /* what goes back to the game with a block of the next two days: the skill, its experience before and after the block, the time it takes and the time from the beginning of the whole plan on. The rest of the plan comes back with it (`going`) */
 function noted(P, pl, x, k) {
@@ -430,7 +430,7 @@ r("sell: T.sell, keep: T.keep,","sell: T.sell, keep: [...new Set([...T.keep, ix.
 # long plans: tidying a plan up and showing it takes four to eight seconds of the search. Not for one that is the same as the last one, not for one that is hardly shorter while its beginning is still being cleared up, and otherwise for a fifth of the time at most unless it is clearly shorter
 r("  let brisk = false, long = false, aired = 0; const post = (stage) => {","""  let brisk = false, long = false, aired = 0, shown = null, took = 0, last = -1e9; const post = (stage) => {
     if (long && stage === 'better' && !P.led && rough === marked && (best === shown || best.T > (rough ? 0.9995 : 0.995) * sent && (rough || el() - last < 4 * took))) return
-    const t1 = el(); try { return publish(stage) } finally { shown = best; last = el(); took = last - t1 }
+    const t1 = el(); try { return publish(stage) } catch (e) { if (stage === 'done') throw e; console.warn('[Goal Planner] plan not shown', e && (e.stack || e.kind) || e) } finally { shown = best; last = el(); took = last - t1 }      // (the search goes on, a later plan is shown)
   }, publish = (stage) => {""")
 r("best = P.groom(best, stage === 'first' ? 0.6 :","best = P.groom(best, stage === 'first' || long && rough ? 0.6 :")
 # the running plan lives on money that the rules no longer give (seeds are never sold): all its money steps get the way that earns fastest now, before it is judged whether it has fallen apart (Monkey 50: 75 h, repaired 284, so 153 after 1.4 s)
@@ -474,4 +474,9 @@ r("spared = RESERVE; const more = !!P.early_","spared = RESERVE; if (P.upfront &
 r("p.slotsBy = P.slotsBy; p.beyond","p.slotsBy = P.slotsBy; p.fore = P.fore; p.beyond")
 # the steps for money of the first hours: the action that has the money there soonest (quickpay)
 r("console.error('groom', e) } tell();","console.error('groom', e) } if (P.quickpay && !P.extra) try { best = P.quickpay(best, stage === 'first' ? 0.6 : stage === 'done' ? 2 : 1) } catch (e) { console.warn('[Goal Planner] quickpay', e && e.stack || e) } tell();")
+
+# a step that cannot be played the way it is shown (see fixed) is shown the way the plan has it: without that the whole search ended there
+r("try { P.play(st, t0, g, k, Infinity, steps) } catch (e) { if (!(e instanceof Short) || !steps.length) throw e } finally { P.watch = null; P.pre_ = null } if (!steps.length || b.dt < 0.5) return","""const was = pl.plain && pl.plain[k]; try { P.play(st, t0, g, k, Infinity, steps) } catch (e) {
+      if (!(e instanceof Short) || !steps.length && !(was && was !== g)) throw e; if (!steps.length) { const s2 = P.copy(s0); s2.cm = s0.cm; s2.ok = s0.ok; P.did = 0; P.pre_ = s0; try { P.play(s2, t0, was, k, Infinity, steps) } catch (x) { if (!(x instanceof Short)) throw x } }
+    } finally { P.watch = null; P.pre_ = null } if (!steps.length || b.dt < 0.5) return""")
 open(p,'w').write(s); print('ok')
