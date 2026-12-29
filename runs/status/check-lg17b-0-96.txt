@@ -1,0 +1,39 @@
+0 2026-12-29T11:44:37 machine 12
+oldw s82 | STAGES 4.9 s first 372.92 | 17.1 s better 355.24 | 28 s better 342.15 | 40.3 s better 331.08 | 51.3 s better 323.78 | 55.8 s better 321.72 | 60.5 s better 321.25 | 66.3 s better 320.66 | 78.6 s done 320.52
+oldw s82 | FIND same twice | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 49 of 119 at 82.06 h, takes 27.135 h | differs in : Yew&Redwood until {"t":"gp","qty":5888146} (1628.1 min), then Yew&Redwood until {"t":"time"} (138.3 min)
+oldw s82 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 104 of 119 at 248.97 h, takes 0.847 h | Raw_Shark: 38 sold at step 20, 50.8 min to collect 2248
+oldw s82 | FIND sold, then collected | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 116 of 119 at 267.85 h, takes 0.134 h | Raw_Cave_Fish: 605 sold at step 36, 8.1 min to collect 3163
+oldw s82 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 10 of 119 at 0.19 h, takes 0.213 h | Astrology to 55, needed 50, 24 min in all
+oldw s82 | FIND trains more than needed | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 81 of 119 at 146.3 h, takes 0.114 h | Herblore to 28, needed 20, 18 min in all
+oldw s82 | g1 kko | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 48>51 4.9 s 372.9 h, 9 plans, 320.5 h 119 steps (of the first 20: 0 under a minute, 2 twice) | 79 s
+oldw s82 | FOUND in 119 steps: [["same twice",1],["sold, then collected",2],["trains more than needed",2]]
+oldw s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4.9 s, anew 0 s, 81 s of CPU
+oldn s81 | STAGES 8 s first 157.46 | 9.8 s better 150.98 | 18.1 s better 148.27 | 24.1 s better 127.16 | 41.2 s better 126.79 | 53.7 s better 117.43 | 64.2 s better 116.85 | 68.7 s done 116.86
+oldn s81 | FIND same twice | g0 st29 | all 60 hop 0 | step 31 of 266 at 11.07 h, takes 0.147 h | differs in stock: Tin_Ore&Copper_Ore until {"t":"item","item":"Tin_Ore","qty":217} (8.8 min), then Tin_Ore&Copper_Ore until {"t":"item","item":"Tin_Ore","qty":1637} (56.9 min)
+oldn s81 | FIND same twice | g0 st29 | all 60 hop 0 | step 152 of 266 at 58.99 h, takes 0.267 h | differs in gear,inp,product,each: SuperheatII until {"t":"item","item":"Silver_Bar","qty":961} (16.0 min), then SuperheatII until {"t":"item","item":"Mithril_Bar","qty":5} (0.0 min)
+oldn s81 | FIND same twice | g0 st29 | all 60 hop 0 | step 178 of 266 at 65.62 h, takes 0.777 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (46.6 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (276.7 min)
+oldn s81 | FIND same twice | g0 st29 | all 60 hop 0 | step 219 of 266 at 85.06 h, takes 0.886 h | differs in gear,pot,tabs,food,leave: combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":263939.21,"level":59} (53.2 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":273742,"level":60} (11.6 min)
+oldn s81 | FIND tiny step | g0 st29 | all 60 hop 0 | step 146 of 266 at 57.26 h, takes 0.002 h | Oak_Longbow_U until {"t":"time"} 6.6 s, n 3.3
+oldn s81 | FIND tiny step | g0 st29 | all 60 hop 0 | step 215 of 266 at 84.87 h, takes 0.003 h | Nature_Rune until {"t":"xp","skill":"Runecrafting","xp":160700.8863308795,"level":54} 12.5 s, n 6.3
+oldn s81 | FIND collects too much | g0 st29 | all 60 hop 0 | step 222 of 266 at 86.15 h, takes 0.148 h | Smoke_Rune 457, left over 457, 9 min
+oldn s81 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 122 of 266 at 52.23 h, takes 0.146 h | Steel_Bar: 7 sold at step 73, 8.8 min to collect 533
+oldn s81 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 210 of 266 at 83.21 h, takes 0.589 h | Raw_Anglerfish: 91 sold at step 135, 35.3 min to collect 449
+oldn s81 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 226 of 266 at 89.01 h, takes 0.085 h | Raw_Fanfish: 66 sold at step 217, 5.1 min to collect 60
+oldn s81 | FIND made for nobody | g0 st29 | all 60 hop 0 | step 222 of 266 at 86.15 h, takes 0.148 h | Smoke_Rune 456.76, 8.9 min
+oldn s81 | g0 st29 | all 60 | first slots 67>78 8 s 157.5 h, 8 plans, 116.9 h 266 steps (of the first 20: 2 under a minute, 1 twice) | 69 s
+oldn s81 | FOUND in 266 steps: [["same twice",4],["tiny step",2],["collects too much",1],["sold, then collected",3],["made for nobody",1]]
+oldn s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 8 s, anew 0 s, 71 s of CPU
+oldn s83 | STAGES 13.5 s first 115.93 | 18.4 s better 99.68 | 23.7 s better 94.23 | 60.4 s done 94.21
+oldn s83 | FIND earns too much | g12 st29 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + Thieving 90 + pool Thieving 5750000 hop 0 | step 48 of 48 at 43.07 h, takes 51.138 h | steps for GP 510 min bring 3405758, 55402111 left at the end
+oldn s83 | g12 st29 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + Thieving 90 + pool Thieving 5750000 | first slots 67>68 13.5 s 115.9 h, 4 plans, 94.2 h 48 steps (of the first 20: 1 under a minute, 11 twice) | 61 s
+oldn s83 | FOUND in 48 steps: [["earns too much",1]]
+oldn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 11, slowest first plan 13.5 s, anew 0 s, 62 s of CPU
+oldu s84 | STAGES 5.6 s first 406.16 | 42.6 s better 397.79 | 48.3 s better 396.73 | 52.8 s better 395.89 | 57.6 s better 393.23 | 61 s better 391.96 | 62.6 s done 391.91
+oldu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 58 of 130 at 38.02 h, takes 2.077 h | differs in easy: Raw_Manta_Ray until {"t":"gp","qty":1467561} (124.6 min), then Raw_Manta_Ray until {"t":"gp","qty":1916806} (35.1 min)
+oldu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 79 of 130 at 62.81 h, takes 5.895 h | differs in easy: Raw_Manta_Ray until {"t":"time"} (353.7 min), then Raw_Manta_Ray until {"t":"time"} (191.5 min)
+oldu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 82 of 130 at 71.92 h, takes 0.927 h | differs in stock sells Manta_Ray 2218: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":19829} (55.6 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":42886} (76.9 min)
+oldu s84 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 86 of 130 at 74.46 h, takes 1.441 h | differs in stock: Raw_Manta_Ray until {"t":"time"} (86.5 min), then Raw_Manta_Ray until {"t":"time"} (177.9 min)
+oldu s84 | FIND sold, then collected | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 52 of 130 at 31.29 h, takes 0.235 h | Raw_Manta_Ray: 43 sold at step 36, 14.1 min to collect 76
+oldu s84 | g4 st29 | pool Firemaking 4275000 + Summoning 99 | first slots 67>72>104>120 5.6 s 406.2 h, 7 plans, 391.9 h 130 steps (of the first 20: 1 under a minute, 0 twice) | 63 s
+oldu s84 | FOUND in 130 steps: [["same twice",7],["sold, then collected",1]]
+oldu s84 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.6 s, anew 0 s, 64 s of CPU

@@ -1,0 +1,43 @@
+0 2026-12-29T11:43:48 machine 12
+oldy s81 | STAGES 5.2 s first 372.21 | 19.6 s better 359.82 | 37.4 s better 343.33 | 42.6 s better 343.12 | 53.7 s better 331.89 | 58.4 s better 330.70 | 62.9 s better 327.60 | 68 s better 326.86 | 72.5 s better 325.57 | 76.9 s better 324.85 | 101.7 s done 325.15
+oldy s81 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 87 of 106 at 248.91 h, takes 0.832 h | Raw_Shark: 3159 sold at step 21, 49.9 min to collect 1532
+oldy s81 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 98 of 106 at 260.6 h, takes 0.137 h | Raw_Cave_Fish: 495 sold at step 42, 8.2 min to collect 6135
+oldy s81 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 100 of 106 at 275.39 h, takes 0.067 h | Raw_Manta_Ray: 1282 sold at step 83, 4.0 min to collect 10719
+oldy s81 | FIND sold, then collected | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 103 of 106 at 304.01 h, takes 1.793 h | Raw_Whale: 67 sold at step 101, 107.6 min to collect 6225
+oldy s81 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 14 of 106 at 1.46 h, takes 1.444 h | Astrology to 56, needed 50, 136 min in all
+oldy s81 | FIND trains more than needed | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 hop 0 | step 63 of 106 at 140.61 h, takes 0.184 h | Herblore to 28, needed 20, 17 min in all
+oldy s81 | g1 kko2 | Firemaking 99 + Woodcutting 99 + Fishing 99 + Cooking 99 | first slots 51>57 5.2 s 372.2 h, 11 plans, 325.2 h 106 steps (of the first 20: 4 under a minute, 1 twice) | 102 s
+oldy s81 | FOUND in 106 steps: [["sold, then collected",4],["trains more than needed",2]]
+oldy s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 1, slowest first plan 5.2 s, anew 0 s, 104 s of CPU
+oldn s83 | STAGES 16.5 s first 1499.82 | 25.2 s better 1489.20 | 35.5 s better 1487.04 | 76.7 s better 1485.90 | 89.5 s done 1483.29
+oldn s83 | FIND two in one slot | g4 st29 | all 99 hop 0 | step 224 of 824 at 193.12 h, takes 9.17 h | Gloves: Gloves_of_Silence and Thieving_Gloves for LUMBERJACK until {"t":"time"}
+oldn s83 | FIND two in one slot | g4 st29 | all 99 hop 0 | step 790 of 824 at 1413.24 h, takes 0.833 h | Helmet: Dragon_Helmet_T_G and Priest_Hat for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldn s83 | FIND two in one slot | g4 st29 | all 99 hop 0 | step 790 of 824 at 1413.24 h, takes 0.833 h | Weapon: War_Axe and Warberd for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldn s83 | FIND two in one slot | g4 st29 | all 99 hop 0 | step 790 of 824 at 1413.24 h, takes 0.833 h | Amulet: Silver_Diamond_Necklace and Amulet_of_Fury for dungeon:Air_God_Dungeon:Block until {"t":"item","item":"Aeris_God_Helmet","qty":1}
+oldn s83 | FIND same twice | g4 st29 | all 99 hop 0 | step 135 of 824 at 86.35 h, takes 1.116 h | differs in : Raw_Whale until {"t":"gp","qty":820047} (66.9 min), then Raw_Whale until {"t":"time"} (117.8 min)
+oldn s83 | FIND same twice | g4 st29 | all 99 hop 0 | step 151 of 824 at 129.77 h, takes 3.719 h | differs in gear,food,ch,meal: combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":219030.551,"level":57} (223.2 min), then combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":246352.417,"level":58} (49.8 min)
+oldn s83 | FIND same twice | g4 st29 | all 99 hop 0 | step 152 of 824 at 133.49 h, takes 0.831 h | differs in food,ch,meal: combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":246352.417,"level":58} (49.8 min), then combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":289300.81,"level":60} (77.5 min)
+oldn s83 | FIND same twice | g4 st29 | all 99 hop 0 | step 153 of 824 at 134.32 h, takes 1.292 h | differs in food,ch,meal: combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":289300.81,"level":60} (77.5 min), then combat:ConfusedPirate:Slash until {"t":"xp","skill":"Strength","xp":310985.888,"level":61} (38.6 min)
+oldn s83 | FIND tiny step | g4 st29 | all 99 hop 0 | step 496 of 824 at 837.93 h, takes 0 h | Pig until {"t":"time"} 0.7 s, n 1.0
+oldn s83 | FIND tiny step | g4 st29 | all 99 hop 0 | step 510 of 824 at 846.51 h, takes 0.003 h | Mithril_Platebody until {"t":"time"} 9.6 s, n 4.8
+oldn s83 | FIND tiny step | g4 st29 | all 99 hop 0 | step 679 of 824 at 1149.32 h, takes 0.002 h | combat:FuriousHornedElite:Slash until {"t":"time"} 9.0 s, n 0.3
+oldn s83 | FIND tiny step | g4 st29 | all 99 hop 0 | step 718 of 824 at 1205.8 h, takes 0.002 h | ACOLYTE until {"t":"gp","qty":27374} 6.3 s, n 3.4
+oldn s83 | FIND collects too much | g4 st29 | all 99 hop 0 | step 215 of 824 at 180.53 h, takes 0.139 h | Burnt_Cave_Fish 1, left over 1, 8 min
+oldn s83 | FIND collects too much | g4 st29 | all 99 hop 0 | step 225 of 824 at 202.29 h, takes 0.848 h | cleared:Undead_Graveyard 25, left over 25, 51 min
+oldn s83 | FIND collects too much | g4 st29 | all 99 hop 0 | step 568 of 824 at 912.41 h, takes 0.056 h | cleared:Volcanic_Cave 100, left over 100, 288 min
+oldn s83 | FIND collects too much | g4 st29 | all 99 hop 0 | step 569 of 824 at 912.46 h, takes 0.294 h | cleared:Air_God_Dungeon 1, left over 1, 18 min
+oldn s83 | FIND earns too much | g4 st29 | all 99 hop 0 | step 824 of 824 at 1481.44 h, takes 1.846 h | steps for GP 10283 min bring 188326092, 55183804 left at the end
+oldn s83 | FIND sold, then collected | g4 st29 | all 99 hop 0 | step 220 of 824 at 193.02 h, takes 0.075 h | Raw_Skeleton_Fish: 45 sold at step 33, 4.5 min to collect 148
+oldn s83 | FIND sold, then collected | g4 st29 | all 99 hop 0 | step 230 of 824 at 210.1 h, takes 0.637 h | Raw_Magic_Fish: 49 sold at step 205, 38.2 min to collect 2018
+oldn s83 | FIND sold, then collected | g4 st29 | all 99 hop 0 | step 275 of 824 at 358.08 h, takes 0.061 h | Iron_Arrows: 7 sold at step 203, 3.6 min to collect 2000
+oldn s83 | FIND sold, then collected | g4 st29 | all 99 hop 0 | step 345 of 824 at 531.8 h, takes 1.016 h | Steel_Bar: 11 sold at step 203, 61.0 min to collect 506
+oldn s83 | FIND gloves in stock | g4 st29 | all 99 hop 0 | step 60 of 824 at 36.24 h, takes 0 h | 1000 charges of Thieving_Gloves after 16 min of Raw_Magic_Fish for money, the next step uses 485
+oldn s83 | g4 st29 | all 99 | first slots 67>68>16>38>55>79>93>118>130>153>166>182 16.5 s 1499.8 h, 5 plans, 1483.3 h 824 steps (of the first 20: 1 under a minute, 0 twice) | 90 s
+oldn s83 | FOUND in 824 steps: [["two in one slot",6],["same twice",26],["tiny step",5],["collects too much",4],["earns too much",1],["sold, then collected",17],["gloves in stock",1]]
+oldn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 16.5 s, anew 0 s, 92 s of CPU
+oldu s83 | STAGES 2 s first 49.10 | 6.6 s better 47.68 | 10.7 s better 47.51 | 60.2 s done 47.51
+oldu s83 | FIND trains more than needed | g2 st29 | 1 Ancient_Ring_Of_Skills hop 0 | step 6 of 11 at 1.52 h, takes 0.132 h | Astrology to 44, needed 40, 32 min in all
+oldu s83 | g2 st29 | 1 Ancient_Ring_Of_Skills | first 2 s 49.1 h, 4 plans, 47.5 h 11 steps | 60 s
+oldu s83 | FOUND in 11 steps: [["trains more than needed",1]]
+oldu s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2 s, anew 0 s, 62 s of CPU
+
