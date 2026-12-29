@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T15:52",
- "stage": "check",
+ "time": "2026-12-29T15:57",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.1,
- "free": 8.6,
+ "jobs": 1,
+ "load": 5.6,
+ "free": 8.7,
  "plans": [
-  "15:35:29 own_astro_Ameria_u2_4 73.392 -> 73.379 h 17 blocks 29775 | sooner 0.01/29 anneal 0.00/42 strive 0.00/30 hoist 0.00/1 later 0.00/0 invest 0.00/30 forgo 0.00/0 omit 0.00/0 trim 0.00/0 guards 0.00/0 kitchen 0.00/0 ",
-  "15:36:17 agi10      0.559 -> 0.559 h 5 blocks 9579 near 0.6",
-  "15:36:48 agi20      0.959 -> 0.959 h 5 blocks 5334"
+  "15:56:56 agi60      17.307 -> 17.307 h 24 blocks 3443 near 17.6",
+  "15:57:26 own_astro_Arachi_s0_7 21.167 -> 21.167 h 2 blocks 12677",
+  "15:57:49 own_astro_Ameria_u2_5 73.395 -> 73.395 h 12 blocks 33207 | tidy 0.00/1 kitchen 0.00/0 hoist 0.00/0 looks 0.00/0 strive 0.00/30 later 0.00/0 anneal 0.00/45 invest 0.00/31 guards 0.00/0 trim 0.00/0 forgo 0.00/0 re"
  ]
 }
