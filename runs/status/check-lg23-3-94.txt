@@ -1,0 +1,41 @@
+0 2026-12-29T16:37:45 machine 10
+roam34 | FIND same twice | g34 mast_Redwood_Longbow99 step 69 of 77 | 72 Wizards_Scroll + 1000000 GP hop 0 | step 57 of 64 at 18.1 h, takes 0.124 h | differs in food,ch,meal: combat:FrozenArcher:Slash until {"t":"xp","skill":"Hitpoints","xp":1665.9107627726917,"level":12} (7.4 min), then combat:FrozenArcher:Slash until {"t":"xp","skill":"Hitpoints","xp":2312.606834696761,"level":14} (13.0 min)
+roam34 | FIND same twice | g34 mast_Redwood_Longbow99 step 69 of 77 | 72 Wizards_Scroll + 1000000 GP hop 0 | step 58 of 64 at 18.22 h, takes 0.216 h | differs in food,ch,meal: combat:FrozenArcher:Slash until {"t":"xp","skill":"Hitpoints","xp":2312.606834696761,"level":14} (13.0 min), then combat:FrozenArcher:Slash until {"t":"xp","skill":"Hitpoints","xp":3115.001,"level":17} (14.1 min)
+roam34 | FIND tiny step | g34 mast_Redwood_Longbow99 step 69 of 77 | 72 Wizards_Scroll + 1000000 GP hop 0 | step 56 of 64 at 18.1 h, takes 0.003 h | Bronze_Gloves until {"t":"xp","skill":"Smithing","xp":512.001,"level":6} 12.4 s, n 6.2
+roam34 | LONE {"from":113293.35770940101,"why":""}
+roam34 | FIND tiny step | g34 mast_Redwood_Longbow99 step 69 of 77 | 72 Wizards_Scroll + 1000000 GP hop 1 | step 56 of 61 at 17.09 h, takes 0.003 h | Bronze_Gloves until {"t":"xp","skill":"Smithing","xp":512.001,"level":6} 12.4 s, n 6.2
+roam34 | LONE {"from":115081.63667669156,"why":""}
+roam34 | FIND tiny step | g34 mast_Redwood_Longbow99 step 69 of 77 | 72 Wizards_Scroll + 1000000 GP hop 2 | step 46 of 51 at 15.94 h, takes 0.003 h | Bronze_Gloves until {"t":"xp","skill":"Smithing","xp":512.001,"level":6} 12.4 s, n 6.2
+roam34 | g34 mast_Redwood_Longbow99 step 69 of 77 | 72 Wizards_Scroll + 1000000 GP | first slots 0>21 6.7 s 35.0 h, 4 plans, 31.6 h 64 steps (of the first 20: 4 under a minute, 6 twice) | 2: 31.5 -> 31.4 (1.4 s) | 12: 30.5 -> 30.5 (2.2 s) | 35 s
+roam34 | FIND trains more than needed | g146 item_Shield_Of_Magic_Power step 500 of 618 pools | own astro:Vale:s0:8 + Firemaking 80 hop 0 | step 1 of 26 at 0 h, takes 1.136 h | Astrology to 86, needed 80, 68 min in all
+roam34 | FIND trains more than needed | g146 item_Shield_Of_Magic_Power step 500 of 618 pools | own astro:Vale:s0:8 + Firemaking 80 hop 0 | step 8 of 26 at 4.66 h, takes 2.679 h | Woodcutting to 66, needed 60, 191 min in all
+roam34 | FIND trains more than needed | g146 item_Shield_Of_Magic_Power step 500 of 618 pools | own astro:Vale:s0:8 + Firemaking 80 hop 1 | step 6 of 24 at 0.51 h, takes 2.514 h | Woodcutting to 69, needed 60, 181 min in all
+roam34 | g146 item_Shield_Of_Magic_Power step 500 of 618 pools | own astro:Vale:s0:8 + Firemaking 80 | first 1.8 s 48.1 h, 5 plans, 40.4 h 26 steps (of the first 20: 0 under a minute, 1 twice) | 2*: 36.3 -> 35.4 (0.3 s) | in 12*!: 31.3 -> 30.9 (0.7 s) | 26 s
+roam34 | FIND trains more than needed | g258 kko pools | Attack 20 + own astro:Deedree:u2:5 + own astro:Ameria:s1:3 + Runecrafting 60 + Attack 20 hop 0 | step 12 of 18 at 8.49 h, takes 0.753 h | Astrology to 65, needed 20, 45 min in all
+roam34 | g258 kko pools | Attack 20 + own astro:Deedree:u2:5 + own astro:Ameria:s1:3 + Runecrafting 60 + Attack 20 | first 2 s 84.2 h, 3 plans, 84.0 h 18 steps (of the first 20: 0 under a minute, 1 twice) | 1!: 84.0 -> 84.0 (0.3 s) | 12*: 74.8 -> 74.8 (0.2 s) | 37 s
+roam34 | FOUND in 278 steps: [["same twice",2],["tiny step",3],["trains more than needed",5]]
+roam34 | games 3 plans anew 6 bad 0 longer 0 mean change -0.44 %, small steps 4, played after a repair 0, twice 8, slowest first plan 6.7 s, anew 2.2 s, 112 s of CPU
+roam82 | LONE {"from":6717.929020071008,"why":"short","at":2541.608490755273,"left":4176.320529315735,"what":"melvorD:Firemaking"}
+roam82 | g82 kko | Agility 20 + Firemaking 40 | first 0.7 s 1.9 h, 4 plans, 1.8 h 13 steps | 4!: 1.8 -> 1.9 (0.6 s) | 1: 1.9 -> 1.8 (0.1 s) | 36 s
+roam82 | g194 new | Astrology 80 | first 1.2 s 30.4 h, 3 plans, 30.4 h 8 steps | in 0: 30.4 -> 30.4 (0.1 s) | in 0*!: 30.3 -> 30.3 (0.1 s) | 17 s
+roam82 | FIND already reached | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 0 | step 174 of 174 at 39 h, takes 3.322 h | Oak until {"t":"xp","skill":"Woodcutting","xp":37224,"level":40} has 
+roam82 | FIND same twice | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 0 | step 3 of 174 at 0.12 h, takes 0.005 h | differs in : Gold_Bar until {"t":"gp","qty":8439} (0.3 min), then Gold_Bar until {"t":"time"} (3.1 min)
+roam82 | FIND tiny step | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 0 | step 13 of 174 at 1.08 h, takes 0.004 h | Ameria until {"t":"mastery","action":"Ameria","skill":"Astrology","xp":4470.001,"level":20} 14.5 s, n 4.8
+roam82 | FIND tiny step | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 0 | step 171 of 174 at 38.66 h, takes 0.003 h | Beef_Pie until {"t":"xp","skill":"Cooking","xp":37224,"level":40} 9.2 s, n 1.2
+roam82 | FIND sold, then collected | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 0 | step 81 of 174 at 19.9 h, takes 0.159 h | Silver_Ore: 1 sold at step 46, 9.5 min to collect 868
+roam82 | LONE {"from":84979.49627386729,"why":""}
+roam82 | FIND tiny step | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 1 | step 95 of 107 at 18.39 h, takes 0 h | Willow_Shortbow_U until {"t":"xp","skill":"Fletching","xp":37224,"level":40} 0.9 s, n 1.0
+roam82 | FIND tiny step | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 hop 2 | step 95 of 107 at 18.3 h, takes 0 h | Willow_Shortbow_U until {"t":"xp","skill":"Fletching","xp":37224,"level":40} 0.9 s, n 1.0
+roam82 | g306 mast_Iron_Crossbow_Head99 step 20 of 22 | 20000 GP + pool Woodcutting 90000 + all 40 | first slots 0>18>31 6 s 43.2 h, 3 plans, 42.3 h 174 steps (of the first 20: 3 under a minute, 4 twice) | in 66: 23.6 -> 23.4 (1.4 s) | 1: 23.3 -> 23.2 (1.2 s) | 34 s
+roam82 | FOUND in 447 steps: [["already reached",1],["same twice",1],["tiny step",4],["sold, then collected",1]]
+roam82 | games 3 plans anew 6 bad 0 longer 0 mean change -0.30 %, small steps 3, played after a repair 0, twice 4, slowest first plan 6 s, anew 1.4 s, 89 s of CPU
+ownu s82 | STAGES 4 s first 182.07 | 8.5 s better 180.38 | 13 s better 174.16 | 17.3 s better 173.63 | 30.6 s better 173.31 | 47.7 s better 171.95 | 56 s better 171.77 | 60.2 s better 171.55 | 60.4 s done 171.55
+ownu s82 | FIND same twice | g0 st29 | pool Firemaking 4275000 hop 0 | step 45 of 50 at 61.09 h, takes 6.934 h | differs in gear,bf,pot,easy: Yew_Logs until {"t":"xp","skill":"Firemaking","xp":1210421,"level":75} (416.0 min), then Yew_Logs until {"t":"xp","skill":"Firemaking","xp":10179836.2,"level":96} (2712.5 min)
+ownu s82 | FIND tiny step | g0 st29 | pool Firemaking 4275000 hop 0 | step 37 of 50 at 10.42 h, takes 0.003 h | combat:Chicken:Block until {"t":"item","item":"Raw_Chicken","qty":1} 11.7 s, n 1.8
+ownu s82 | g0 st29 | pool Firemaking 4275000 | first 4 s 182.1 h, 9 plans, 171.6 h 50 steps (of the first 20: 1 under a minute, 0 twice) | 61 s
+ownu s82 | FOUND in 50 steps: [["same twice",1],["tiny step",1]]
+ownu s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4 s, anew 0 s, 63 s of CPU
+owng s81 | STAGES 1.9 s first 7.32 | 6.9 s better 7.32 | 15 s better 7.30 | 23.3 s better 7.26 | 40.7 s done 7.26
+owng s81 | g10 m_early-gp1m | 1000000 GP | first 1.9 s 7.3 h, 5 plans, 7.3 h 4 steps | 41 s
+owng s81 | FOUND in 4 steps: []
+owng s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.9 s, anew 0 s, 43 s of CPU
