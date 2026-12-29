@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T17:19",
- "stage": "check",
+ "time": "2026-12-29T17:24",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.4,
- "free": 7.3,
+ "jobs": 1,
+ "load": 7.3,
+ "free": 11.6,
  "plans": [
-  "16:27:46 hp40       6.843 -> 6.828 h 39 blocks 954  6.8",
-  "16:27:49 hp50       14.143 -> 14.143 h 55 blocks 450",
-  "16:29:22 mast_Swordfish99 71.613 -> 71.392 h 33 blocks 3297 | tidy 0.15/7 sooner 0.03/42 anneal 0.02/45 hoist 0.02/3 omit 0.00/1 guards 0.00/0 forgo 0.00/1 later 0.00/1 trim 0.00/0 relay 0.00/1 coins 0.00/0 strive 0.00/1"
+  "16:29:22 mast_Swordfish99 71.613 -> 71.392 h 33 blocks 3297 | tidy 0.15/7 sooner 0.03/42 anneal 0.02/45 hoist 0.02/3 omit 0.00/1 guards 0.00/0 forgo 0.00/1 later 0.00/1 trim 0.00/0 relay 0.00/1 coins 0.00/0 strive 0.00/1",
+  "17:23:48 round 0: 594 goals, 30 s each",
+  "17:24:21 hp70       53.871 -> 53.871 h 139 blocks 10"
  ]
 }
