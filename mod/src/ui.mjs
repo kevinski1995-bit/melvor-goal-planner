@@ -173,7 +173,7 @@ export function createUI({ S, G, X, act, showBar }) {
     const id = `${b.g0}`, show = (o) => { body.classList.toggle('d-none', !o); hd.setAttribute('aria-expanded', o); if (o && !body.childNodes.length) { const d = details(b); body.append(...d, btn(t('open'), 'btn-dark', () => G.open(l.page))) } }
     hd.addEventListener('click', () => { open.has(id) ? open.delete(id) : open.add(id); show(open.has(id)) }); if (open.has(id)) show(true); li.append(hd, body); return li
   }
-  function notes() { E.notes.replaceChildren(h('summary', '', t('notes')), h('ul', '', [...(S.plan && S.plan.roomy ? [t('n_roomy')] : []), ...S.notes].map((n) => h('li', '', n)))); E.notes.classList.toggle('d-none', !S.notes.length) }
+  function notes() { E.notes.replaceChildren(h('summary', '', t('notes')), h('ul', '', [...(S.sold && S.sold.length ? [t('n_sold', { l: S.sold.map(([i, q]) => `${num(q)}× ${G.item(i) ? G.item(i).name : i}`).join(', ') })] : []), ...(S.plan && S.plan.roomy ? [t('n_roomy')] : []), ...S.notes].map((n) => h('li', '', n)))); E.notes.classList.toggle('d-none', !S.notes.length && !(S.sold && S.sold.length)) }
 
   /* ---- bar on the other pages */
   let barKey = ''
@@ -187,6 +187,6 @@ export function createUI({ S, G, X, act, showBar }) {
     const _ = bar._; _.dot.className = `gp-dot gp-${k}`; _.st.textContent = S.why ? autoText() : k === 'match' ? '' : s; _.m.replaceChildren(meter(G.shown(b, g).part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
   }
   const visible = () => !page.classList.contains('d-none')
-  const ui = { all() { goals(); status(); now(); next(); notes(); drawBar() }, status, bar: drawBar, tick() { if (visible()) tickNow(); drawBar() }, lack() { if (shown && form.t === 'task') drawForm() } }
+  const ui = { all() { goals(); status(); now(); next(); notes(); drawBar() }, status, notes, bar: drawBar, tick() { if (visible()) tickNow(); drawBar() }, lack() { if (shown && form.t === 'task') drawForm() } }
   return ui
 }

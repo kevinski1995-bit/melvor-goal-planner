@@ -111,24 +111,33 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     const walk = (x) => { if (typeof x === 'string') { if (!anew.has(x)) named.add(x) } else if (x && typeof x === 'object') for (const k in x) if (k !== 'sells' && k !== 'product' && k !== 'anew') walk(x[k]) }; p.blocks.slice(p.ptr).forEach((b, n) => { if (n) for (const i of b.anew || []) if (!named.has(i)) anew.add(i); walk(b) }); return named
   }
   /* new loot that no later step needs and that is quick to get again, the quickest first: only whole stacks, because only those free a slot. Of the stock from before the plan (S.old) only small amounts go that are quick to get again as well (kko 24.12. 9:50 CET), never dust, Raw Poison Fish and bonus pieces, see small in planner.js. What also stays: the last piece of anything with a bonus, the goals and what the running step makes */
+  /* equipment without any bonus (what has one is never in G.quick): ammunition, and pieces of which a better one of the same kind stays (the best that can be worn now, and the best of all). They go after everything else, ammunition first */
+  const ammo = (i) => !!(i.validSlots && i.validSlots.length && i.validSlots[0].localID === 'Quiver'), tier = (i) => (!(i instanceof EquipmentItem) ? 0 : ammo(i) ? 1 : 2)
+  const needs = (i) => (i.equipRequirements || []).filter((r) => r.type === 'SkillLevel'), family = (i) => [i.validSlots && i.validSlots[0] && i.validSlots[0].id, i.attackType, needs(i)[0] && needs(i)[0].skill.id].join('|')
+  const fitting = (i) => game.checkRequirements(i.equipRequirements || []), rank = (i) => [Math.max(0, ...needs(i).map((r) => r.level)), (i.equipmentStats || []).reduce((s, z) => s + (z.key === 'attackSpeed' ? 0 : z.value), 0)], above = (a, b) => { const x = rank(a), y = rank(b), k = x.findIndex((v, n) => v !== y[n]); return k >= 0 ? x[k] > y[k] : a.id > b.id }
+  function plain(i) { if (!(i instanceof EquipmentItem)) return false; if (ammo(i)) return true; const f = family(i); return [...bank().items.keys(), ...pl().equipmentSets.flatMap((s) => s.equipment.equippedArray.filter((e) => e.quantity > 0).map((e) => e.item))].some((j) => j !== i && j instanceof EquipmentItem && family(j) === f && (fitting(j) || !fitting(i)) && above(j, i)) }
   function loot() {
     if (!S.plan || !S.old || S.plan.part) return []; const now = S.plan.blocks[S.plan.ptr], need = wanted(), st = G.stock(), goals = new Set(G.plain(S.goals).map((g) => g.item))
-    return [...bank().items.keys()].filter((i) => { const q = G.quick.get(i.id); return q && qty(i) <= q[0] && !(S.old[i.id] > q[2]) && !G.keeps(i.id) && !G.charged(i.id) && !G.grown(i.id) && sellable(i) && !worn(i) && (st.get(i.id) || 0) >= qty(i) && !need.has(i.id) && !goals.has(i.id) && !(now && now.product === i.id) }).sort((a, b) => qty(a) * G.quick.get(a.id)[1] - qty(b) * G.quick.get(b.id)[1])
+    return [...bank().items.keys()].filter((i) => { const q = G.quick.get(i.id); return q && qty(i) <= q[0] && !(S.old[i.id] > q[2]) && (!G.keeps(i.id) || plain(i)) && !G.charged(i.id) && !G.grown(i.id) && sellable(i) && !worn(i) && (st.get(i.id) || 0) >= qty(i) && !need.has(i.id) && !goals.has(i.id) && !(now && now.product === i.id) }).sort((a, b) => tier(a) - tier(b) || qty(a) * G.quick.get(a.id)[1] - qty(b) * G.quick.get(b.id)[1])
   }
-  function away(i) { const q = qty(i); bank().processItemSale(i, q); if (S.loot[i.id]) S.loot[i.id] = Math.max(0, S.loot[i.id] - q); if (S.gath[i.id]) S.gath[i.id] = Math.max(0, S.gath[i.id] - q); if (S.mark && S.mark.st[i.id]) S.mark.st[i.id] -= q }
+  function away(i) {
+    const q = qty(i), had = (S.sold ||= []).find((z) => z[0] === i.id); S.sold = [[i.id, q + (had ? had[1] : 0)], ...S.sold.filter((z) => z !== had)].slice(0, 40); S.sale = true; bank().processItemSale(i, q); if (S.loot[i.id]) S.loot[i.id] = Math.max(0, S.loot[i.id] - q); if (S.gath[i.id]) S.gath[i.id] = Math.max(0, S.gath[i.id] - q); if (S.mark && S.mark.st[i.id]) S.mark.st[i.id] -= q
+  }
   /* the game sells nothing whose goods find no place in the bank */
   function fit(goods) {
     const b = bank(), lack = () => goods.filter((z) => !b.hasItem(z.item)).length - (b.maximumSlots - b.occupiedSlots); if (lack() <= 0) return true
     for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (lack() <= 0) return true } for (const i of loot()) if (!goods.some((z) => z.item === i)) { away(i); if (lack() <= 0) return true }
     stow(); if (lack() > 0) slots(lack()); return lack() <= 0
   }
-  const LOW = 5      // with fewer free slots than this, things without any use go and slots are bought with GP that the plan leaves over
+  const LOW = 10      // so many slots are to be free (kko 29.12.): with fewer, slots are bought as soon as there are the GP for one, before anything else, and things go that are without any use or quick to get again
   function room() {
-    const b = bank(), free = () => b.maximumSlots - b.occupiedSlots, now = S.plan && S.plan.blocks[S.plan.ptr]; if (free() >= LOW) return true; for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() >= LOW) return true }
-    for (const i of loot()) if (anew.has(i.id)) { away(i); if (free() >= LOW) return true }
-    if (!(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0); if (free() >= LOW) return true      // slots first, with GP that the plan leaves over; only without those does something go that is quick to get again
-    const l = loot(); while (l.length && free() < 2) away(l.shift()); if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
+    const b = bank(), free = () => b.maximumSlots - b.occupiedSlots, now = S.plan && S.plan.blocks[S.plan.ptr]; if (free() >= LOW) { if (S.firm) S.wide = true; return true } for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() >= LOW) return true }
+    const l = loot(); l.sort((a, b) => anew.has(b.id) - anew.has(a.id)); while (l.length && free() < (S.firm ? LOW : 2)) away(l.shift()); if (free() >= LOW) return true
+    if (urgent()) slots(0, true); else if (free() < 5 && !(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0)
+    if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
   }
+  /* until 10 slots were free once (S.wide), they come before everything else that costs GP, except when only GP are wanted and in the last hours of a plan, which they would only make longer. Later the plan buys them: it lies below 10 at times on purpose */
+  const urgent = () => !!S.plan && !S.wide && S.goals.some((g) => g.t !== 'gp') && S.plan.seconds - ((S.plan.blocks[S.plan.ptr] || {}).t || 0) > 7200
   /* plain weapons and armour without any bonus go once a piece is there and can be worn that beats them in everything: the planner does not count them in the bank any more */
   function outdone(free) {
     if (S.plan && S.plan.part) return; const l = S.plan ? S.plan.blocks.slice(S.plan.ptr) : [], st = G.stock(); for (const [id, better] of G.better) {
@@ -138,8 +147,8 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   /* slots that the plan has not counted: n of them and SPARE more, those only with GP that the plan does not spend before its next step for GP (it has its own spare slots in the steps for slots) */
   const SPARE = 10
-  function slots(n) {
-    const p = purchase(G.SLOT); if (!p) return; let left = game.gp.amount; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { if (b.money || b.cond && b.cond.t === 'gp') break; if (b.k === 'buy') left -= b.gp || 0 } for (const g of S.goals) if (g.t === 'gp') left -= g.qty
+  function slots(n, first) {
+    const p = purchase(G.SLOT), b = bank(); if (!p) return; if (first) { let q = LOW - (b.maximumSlots - b.occupiedSlots); while (q > 0 && gpOf(p, q) > game.gp.amount) q--; if (q > 0) buy(p, q); return } let left = game.gp.amount; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { if (b.money || b.cond && b.cond.t === 'gp') break; if (b.k === 'buy') left -= b.gp || 0 } for (const g of S.goals) if (g.t === 'gp') left -= g.qty
     let q = n + SPARE; while (q > n && gpOf(p, q) > left) q--; if (q > 0) buy(p, q)
   }
   /* the plan counts single pieces of equipment as worn and up to three kinds of food as carried: with a full bank they go to places that are empty */
