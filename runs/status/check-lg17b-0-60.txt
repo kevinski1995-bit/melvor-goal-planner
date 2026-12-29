@@ -1,0 +1,53 @@
+0 2026-12-29T11:44:24 machine 4
+oldb s83 | STAGES 13.1 s first 869.24 | 31.5 s better 870.08 | 61 s better 869.02 | 117.8 s done 873.71
+oldb s83 | FIND bank over full | g4 kko | all 90 hop 0 | step 144 of 814 at 67.52 h, takes 0.001 h | 85 of 84
+oldb s83 | FIND bank over full | g4 kko | all 90 hop 0 | step 155 of 814 at 71.23 h, takes 3.281 h | 85 of 84
+oldb s83 | FIND bank over full | g4 kko | all 90 hop 0 | step 156 of 814 at 74.52 h, takes 0.319 h | 85 of 84
+oldb s83 | FIND two in one slot | g4 kko | all 90 hop 0 | step 279 of 814 at 185.51 h, takes 0.527 h | Gloves: Gloves_of_Silence and Thieving_Gloves for MERCHANT until {"t":"time"}
+oldb s83 | FIND names what is not there | g4 kko | all 90 hop 0 | step 298 of 814 at 212.79 h, takes 53.19 h | gear Gold_Topaz_Ring (0.98, later 1.00) for MERCHANT until {"t":"xp","skill":"Thieving","xp":4339349.54,"level":87} easy
+oldb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 67 of 814 at 39.34 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+oldb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 102 of 814 at 47.76 h, takes 0.016 h | differs in inp,each: Arrow_Shafts until {"t":"xp","skill":"Fletching","xp":235.442757,"level":3} (0.9 min), then Arrow_Shafts until {"t":"item","item":"Arrow_Shafts","qty":7066} (3.2 min)
+oldb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 229 of 814 at 122.89 h, takes 2.238 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (134.3 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+oldb s83 | FIND same twice | g4 kko | all 90 hop 0 | step 291 of 814 at 189.89 h, takes 0.496 h | differs in stock: Normal until {"t":"item","item":"Normal_Logs","qty":1974} (29.8 min), then Normal until {"t":"item","item":"Normal_Logs","qty":4376} (69.2 min)
+oldb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 259 of 814 at 169.34 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":1948} 5.7 s, n 2.2
+oldb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 267 of 814 at 169.68 h, takes 0 h | MERCHANT until {"t":"gp","qty":501} 1.0 s, n 1.0
+oldb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 739 of 814 at 757 h, takes 0.001 h | combat:Plant:Block until {"t":"item","item":"Potatoes","qty":1} 5.2 s, n 1.0
+oldb s83 | FIND tiny step | g4 kko | all 90 hop 0 | step 808 of 814 at 872.52 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+oldb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 244 of 814 at 151.5 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+oldb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 388 of 814 at 330.25 h, takes 0.002 h | Adamantite_Bar 61218, left over 23430, 245 min
+oldb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 684 of 814 at 661.79 h, takes 0.687 h | Yew_Longbow_U 1632, left over 559, 14 min
+oldb s83 | FIND collects too much | g4 kko | all 90 hop 0 | step 806 of 814 at 859.03 h, takes 1.098 h | Cherry 51, left over 50, 66 min
+oldb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 192 of 814 at 99.68 h, takes 0.162 h | Crafting_Potion_II: 2 sold at step 192, 9.7 min to collect 293
+oldb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 314 of 814 at 279.52 h, takes 0.044 h | Herblore_Potion_IV: 271 sold at step 294, 2.7 min to collect 5925
+oldb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 481 of 814 at 437.29 h, takes 0.019 h | Raw_Fanfish: 34 sold at step 479, 1.2 min to collect 1796
+oldb s83 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 510 of 814 at 461.7 h, takes 0.236 h | Adamantite_Bar: 1 sold at step 479, 14.2 min to collect 921
+oldb s83 | g4 kko | all 90 | first slots 48>51>11>47>64>75>86>98>126 13.1 s 869.2 h, 4 plans, 873.7 h 814 steps (of the first 20: 0 under a minute, 1 twice) | 118 s
+oldb s83 | FOUND in 814 steps: [["bank over full",3],["two in one slot",1],["names what is not there",1],["same twice",20],["tiny step",4],["collects too much",4],["sold, then collected",13]]
+oldb s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 13.1 s, anew 0 s, 120 s of CPU
+oldn s83 | STAGES 9.1 s first 157.46 | 11.1 s better 150.98 | 20.2 s better 149.45 | 25.6 s better 128.94 | 45.5 s better 128.77 | 59.6 s better 117.29 | 65.7 s done 116.75
+oldn s83 | FIND bank over full | g0 st29 | all 60 hop 0 | step 90 of 294 at 21.68 h, takes 0.006 h | 88 of 87
+oldn s83 | FIND bank over full | g0 st29 | all 60 hop 0 | step 91 of 294 at 21.69 h, takes 0.316 h | 88 of 87
+oldn s83 | FIND bank over full | g0 st29 | all 60 hop 0 | step 151 of 294 at 54 h, takes 0.99 h | 99 of 98
+oldn s83 | FIND same twice | g0 st29 | all 60 hop 0 | step 199 of 294 at 67.44 h, takes 0.585 h | differs in pot,ch: combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":72094.2664,"level":46} (35.1 min), then combat:GiantCrab:Stab until {"t":"xp","skill":"Attack","xp":273742,"level":60} (272.8 min)
+oldn s83 | FIND same twice | g0 st29 | all 60 hop 0 | step 236 of 294 at 86.17 h, takes 0.885 h | differs in gear,pot,tabs,food,leave: combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":263939.21,"level":59} (53.1 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":273742,"level":60} (11.6 min)
+oldn s83 | FIND to and fro | g0 st29 | all 60 hop 0 | step 267 of 294 at 105.31 h, takes 0.012 h | Air_Rune / Fire_Rune 0.7 0.6 0.1 1.5 min
+oldn s83 | FIND to and fro | g0 st29 | all 60 hop 0 | step 272 of 294 at 105.41 h, takes 0.029 h | Air_Rune / Fire_Rune 1.7 0.0 0.1 0.3 min
+oldn s83 | FIND tiny step | g0 st29 | all 60 hop 0 | step 113 of 294 at 49.66 h, takes 0.001 h | Raw_Magic_Fish until {"t":"gp","qty":12011} 2.9 s, n 1.0
+oldn s83 | FIND collects too much | g0 st29 | all 60 hop 0 | step 84 of 294 at 21.28 h, takes 0.181 h | Barbarian_Gloves 0, left over 1, 11 min
+oldn s83 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 51 of 294 at 13.21 h, takes 1.286 h | Golden_Stardust: 1 sold at step 25, 77.1 min to collect 50
+oldn s83 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 147 of 294 at 53.75 h, takes 0.1 h | Steel_Bar: 8 sold at step 100, 6.0 min to collect 531
+oldn s83 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 174 of 294 at 60.1 h, takes 0.082 h | Silver_Ore: 2 sold at step 164, 4.9 min to collect 482
+oldn s83 | FIND sold, then collected | g0 st29 | all 60 hop 0 | step 175 of 294 at 60.18 h, takes 0.267 h | Silver_Bar: 1 sold at step 164, 16.0 min to collect 963
+oldn s83 | FIND made for nobody | g0 st29 | all 60 hop 0 | step 84 of 294 at 21.28 h, takes 0.181 h | Barbarian_Gloves 0.83, 10.9 min
+oldn s83 | g0 st29 | all 60 | first slots 67>78 9.1 s 157.5 h, 7 plans, 116.7 h 294 steps (of the first 20: 2 under a minute, 0 twice) | 66 s
+oldn s83 | FOUND in 294 steps: [["bank over full",3],["same twice",2],["to and fro",2],["tiny step",1],["collects too much",1],["sold, then collected",7],["made for nobody",1]]
+oldn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 9.1 s, anew 0 s, 68 s of CPU
+oldu s82 | STAGES 8.3 s first 405.72 | 47.9 s better 397.29 | 54.1 s better 396.54 | 60.4 s better 395.65 | 61.5 s done 395.65
+oldu s82 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 72 of 120 at 64.19 h, takes 5.895 h | differs in easy: Raw_Manta_Ray until {"t":"time"} (353.7 min), then Raw_Manta_Ray until {"t":"time"} (191.5 min)
+oldu s82 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 75 of 120 at 73.3 h, takes 0.886 h | differs in stock sells Manta_Ray 2259: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":24794} (53.2 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":42886} (60.3 min)
+oldu s82 | FIND collects too much | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 48 of 120 at 34.21 h, takes 1.387 h | Anglerfish 861, left over 891, 83 min
+oldu s82 | FIND sold, then collected | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 66 of 120 at 55.65 h, takes 1.143 h | Raw_Fanfish: 2470 sold at step 24, 68.6 min to collect 1333
+oldu s82 | g4 st29 | pool Firemaking 4275000 + Summoning 99 | first slots 67>72>104 8.3 s 405.7 h, 5 plans, 395.6 h 120 steps (of the first 20: 1 under a minute, 0 twice) | 62 s
+oldu s82 | FOUND in 120 steps: [["same twice",2],["collects too much",1],["sold, then collected",1]]
+oldu s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.3 s, anew 0 s, 64 s of CPU
+

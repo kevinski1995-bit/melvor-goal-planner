@@ -1,0 +1,43 @@
+0 2026-12-29T11:45:32 machine 4
+oldb s81 | STAGES 14.9 s first 866.40 | 60.1 s better 870.52 | 105.7 s better 873.21 | 113.7 s done 873.13
+oldb s81 | FIND bank over full | g4 kko | all 90 hop 0 | step 265 of 804 at 165.06 h, takes 0.186 h | 101 of 100
+oldb s81 | FIND bank over full | g4 kko | all 90 hop 0 | step 387 of 804 at 328.3 h, takes 3.187 h | 120 of 119
+oldb s81 | FIND bank over full | g4 kko | all 90 hop 0 | step 389 of 804 at 331.48 h, takes 0.023 h | 120 of 119
+oldb s81 | FIND bank over full | g4 kko | all 90 hop 0 | step 390 of 804 at 331.51 h, takes 0.049 h | 120 of 119
+oldb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 71 of 804 at 41.1 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+oldb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 219 of 804 at 115.59 h, takes 2.327 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (139.6 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+oldb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 282 of 804 at 184.1 h, takes 0.496 h | differs in stock: Normal until {"t":"item","item":"Normal_Logs","qty":1974} (29.8 min), then Normal until {"t":"item","item":"Normal_Logs","qty":4376} (69.2 min)
+oldb s81 | FIND same twice | g4 kko | all 90 hop 0 | step 284 of 804 at 185.75 h, takes 0.026 h | differs in stock sells Herblore_Potion_IV 272: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":732} (1.6 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":2467} (5.8 min)
+oldb s81 | FIND tiny step | g4 kko | all 90 hop 0 | step 224 of 804 at 120.65 h, takes 0.002 h | Herblore_Potion until {"t":"gp","qty":30002} 5.6 s, n 2.8
+oldb s81 | FIND tiny step | g4 kko | all 90 hop 0 | step 251 of 804 at 163.65 h, takes 0.002 h | Herblore_Potion until {"t":"gp","qty":1948} 7.7 s, n 3.9
+oldb s81 | FIND tiny step | g4 kko | all 90 hop 0 | step 259 of 804 at 163.99 h, takes 0 h | MERCHANT until {"t":"gp","qty":501} 1.1 s, n 1.0
+oldb s81 | FIND tiny step | g4 kko | all 90 hop 0 | step 442 of 804 at 403.71 h, takes 0.001 h | FISHERMAN until {"t":"gp","qty":552677} 4.6 s, n 2.0
+oldb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 236 of 804 at 147.96 h, takes 0.938 h | cleared:Undead_Graveyard 25, left over 25, 56 min
+oldb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 319 of 804 at 281.2 h, takes 0.042 h | Chaos_Rune 2263, left over 3474, 18 min
+oldb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 380 of 804 at 328.29 h, takes 0.002 h | Adamantite_Bar 61218, left over 23544, 246 min
+oldb s81 | FIND collects too much | g4 kko | all 90 hop 0 | step 673 of 804 at 661.52 h, takes 0.687 h | Yew_Longbow_U 1632, left over 559, 14 min
+oldb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 91 of 804 at 45.79 h, takes 1.766 h | Stardust: 5 sold at step 43, 106.0 min to collect 120
+oldb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 226 of 804 at 120.65 h, takes 7.876 h | Golden_Stardust: 6 sold at step 20, 472.6 min to collect 300
+oldb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 305 of 804 at 279.61 h, takes 0.044 h | Herblore_Potion_IV: 272 sold at step 285, 2.7 min to collect 5536
+oldb s81 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 440 of 804 at 397.76 h, takes 5.657 h | Raw_Fanfish: 427 sold at step 428, 339.4 min to collect 6711
+oldb s81 | g4 kko | all 90 | first slots 48>51>11>47>64>80>99>127 14.9 s 866.4 h, 4 plans, 873.1 h 804 steps (of the first 20: 0 under a minute, 2 twice) | 115 s
+oldb s81 | FOUND in 804 steps: [["bank over full",11],["same twice",19],["tiny step",5],["collects too much",4],["sold, then collected",12]]
+oldb s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 14.9 s, anew 0 s, 116 s of CPU
+oldn s82 | STAGES 2.5 s first 155.80 | 8.6 s better 148.90 | 9.7 s better 149.26 | 29.8 s better 149.06 | 39.1 s better 146.52 | 47.5 s better 146.47 | 56.4 s better 139.65 | 59.9 s better 139.65 | 61.2 s better 139.31 | 61.8 s done 139.22
+oldn s82 | FIND earns too much | g5 st29 | Thieving 99 hop 0 | step 39 of 39 at 77.21 h, takes 62.006 h | steps for GP 101 min bring 396527, 111247792 left at the end
+oldn s82 | FIND sold, then collected | g5 st29 | Thieving 99 hop 0 | step 9 of 39 at 0.89 h, takes 0.316 h | Raw_Herring: 20 sold at step 8, 19.0 min to collect 300
+oldn s82 | g5 st29 | Thieving 99 | first 2.5 s 155.8 h, 10 plans, 139.2 h 39 steps (of the first 20: 1 under a minute, 5 twice) | 62 s
+oldn s82 | FOUND in 39 steps: [["earns too much",1],["sold, then collected",1]]
+oldn s82 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 2.5 s, anew 0 s, 64 s of CPU
+chapn s83 | CHAP ["fill13",100.12,46.4,"rest late"]
+chapn s83 | STAGES 16.1 s first 115.99 | 20.6 s better 101.10 | 21.1 s better 100.12 | 26 s better 96.43 | 31.6 s better 94.30 | 35.9 s better 94.16 | 60.7 s done 96.11
+chapn s83 | FIND earns too much | g12 st29 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + Thieving 90 + pool Thieving 5750000 hop 0 | step 60 of 60 at 56.89 h, takes 39.22 h | steps for GP 2469 min bring 28998560, 42558371 left at the end
+chapn s83 | g12 st29 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + Thieving 90 + pool Thieving 5750000 | first slots 67>68>72>77>90 16.1 s 116.0 h, 7 plans, 96.1 h 60 steps (of the first 20: 1 under a minute, 9 twice) | 61 s
+chapn s83 | FOUND in 60 steps: [["earns too much",1]]
+chapn s83 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 9, slowest first plan 16.1 s, anew 0 s, 63 s of CPU
+oldx s81 | STAGES 9.3 s first 30.63 | 15.6 s better 28.79 | 36.4 s better 27.37 | 40.3 s better 26.32 | 41.3 s done 26.30
+oldx s81 | FIND earns too much | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 70 of 70 at 26.02 h, takes 0.278 h | steps for GP 92 min bring 224989, 424285 left at the end
+oldx s81 | FIND trains more than needed | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar hop 0 | step 32 of 70 at 12.92 h, takes 0.533 h | Thieving to 66, needed 61, 616 min in all
+oldx s81 | g2 kko | 100 Dragon_Bones + 300 Magic_Logs + 50 Runite_Bar | first 9.3 s 30.6 h, 5 plans, 26.3 h 70 steps (of the first 20: 0 under a minute, 10 twice) | 41 s
+oldx s81 | FOUND in 70 steps: [["earns too much",1],["trains more than needed",1]]
+oldx s81 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 10, slowest first plan 9.3 s, anew 0 s, 44 s of CPU
