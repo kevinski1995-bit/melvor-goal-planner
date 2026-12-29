@@ -1,0 +1,2 @@
+// x_len4.js: hours and steps of four plans in two folders
+const fs=require('fs');for(const g of ['craft80','dung_Air_God_Dungeon','fish70','item_Burning_Essence'])console.log(g,process.argv.slice(2).map(d=>{try{const p=JSON.parse(fs.readFileSync(d+'/'+g+'.json'));const t=p.seconds??p.T??p.total;return (t/3600).toFixed(3)+' h '+(p.genes||p.blocks||[]).length+' genes'}catch(e){return e.message.slice(0,60)}}).join(' | '))
