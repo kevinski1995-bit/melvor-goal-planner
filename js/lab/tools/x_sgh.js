@@ -1,0 +1,6 @@
+'use strict'
+/* strive on a plan with every attempt of harness in the log */
+module.exports = ({ P, p, out, H }) => { const cn = x => { const A = P.act(x.a); return A.combos ? (A.combos[x.c || 0] || {}).name || '-' : 'var ' + (P.vars[x.c || 0] || {}).name }, t0 = Date.now(); let last = t0
+  globalThis.HLOG = (p, k, x, c, l, ok, q) => { const n = Date.now(), D = p.snap[k + 1][0] - p.snap[k][0]; out('      H', ((n - t0) / 1000).toFixed(1) + 's', (n - last) + 'ms', 'at', (p.snap[k][0] / H).toFixed(0), (D / H).toFixed(1) + 'h', x.a.replace(/melvor\w:/g, ''), '|', cn(x), '->', cn({ ...x, c }), '|', ok ? (p.T / H).toFixed(2) + ' > ' + (q.T / H).toFixed(2) : 'NO ' + (q.why ? q.why.kind + ' ' + q.why.k : '')); last = n }
+  const h0 = P.harness; P.harness = function (p, end, n) { const t = Date.now(); last = t; const r = h0.call(this, p, end, n); out('   HARNESS', ((t - t0) / 1000).toFixed(1), 'for', ((Date.now() - t) / 1000).toFixed(1), 's of', ((end - t) / 1000).toFixed(1), (p.T / H).toFixed(2), '->', (r.T / H).toFixed(2)); return r }
+  const s = +(process.env.SECS || 40), R = +(process.env.R || 4); let q = p; for (let i = 0; i < R; i++) { q = P.strive(q, s / R, 1); out('PIECE', ((Date.now() - t0) / 1000).toFixed(1) + ' s', (q.T / H).toFixed(2), q.genes.length) } }

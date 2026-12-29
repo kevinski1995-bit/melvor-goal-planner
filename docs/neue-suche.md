@@ -1096,3 +1096,62 @@ Wirkt nur in laufenden Spielen mit `occ` und voller Bank; gespeicherte Pläne un
 ### Pläne für die Mastery-Pools neu gesucht
 
 Von den 66 gespeicherten Plänen für Mastery-Pools und Hitpoints 99 sind 64 kürzer (im Mittel 4.7 %, Smithing 95 % 100.8 -> 75.2 h, Firemaking 95 % 204.6 -> 188.9 h). Neu daran (renew3.js, mkrn5.js): als Anfang auch die Pläne für Level desselben Skills, und `strive` bis 500 Blöcke. firsts.json passt dazu (firsts64p).
+
+
+## 0.5.29: Zuerst zehn freie Plätze, viele Items auf einmal (29.12.)
+
+(0.5.28 brachte nur den Teil des Mods: zuerst verkaufen, bis zehn Plätze frei sind, dann kaufen. Der Kern war darin noch der von 0.5.27.)
+
+Anlass: kko, 29.12. 14:51 CET: "mit 0.27 hat es mir wieder mein inventar gefüllt. Ich möchte sicherstellen dass anfangs immer die effizienteste geldmachmethode verwendet wird um 10 inventarplätze an platz zu schaffen".
+
+### Was in der Bank zählt (`keeping`, `hoards`, p60m)
+
+- FUND: Der Kern zählte jede Sorte, die im Spiel jetzt einen Platz belegt (`occ`). Das Mod darf aber verkaufen, was nach kkos Regeln weg darf. An der nachgebauten echten Bank vom 29.12. (real29.json: 86 von 88 Plätzen belegt, 68 gekauft) müssen 54 Sorten bleiben (dazu 10, die der Kern als getragen zählt), 22 bis 24 dürfen weg. Der Plan kaufte also Plätze, die nach dem Verkauf niemand braucht.
+- `keeping(p)[k]`: Sorten, die im Augenblick k ihren Platz behalten, wenn weg ist, was weg darf. Dazu `hoards()`: was das Mod nie verkauft, obwohl der Kern es dürfte (Ernte wie Herbs und Crops, je Waffen- und Rüstungsart die zwei besten einfachen Teile). `roomy` rechnet überall damit.
+- Absprache mit dem Mod: Es verkauft in jedem Step zuerst, bis zehn Plätze frei sind, und kauft erst dann. Solange seit dem Setzen der Ziele nie zehn frei waren, kauft es jeden Platz, den es bezahlen kann (nicht unter 2 h Restplan).
+
+### Fehlen danach noch Plätze: zuerst Geld (`upfront`, `foremoney`, p60m, Vorlage pmc132)
+
+- Sind nach dem Verkauf weniger als zehn Plätze frei, beginnt der Plan mit dem schnellsten Weg zum Geld für diese Plätze, vor allem anderen. Der Weg wird als eigenes GP-Ziel gesucht (`launch` und `strive`, darum mit Werkzeugen und Gloves, wenn sie sich lohnen) und jeder Platz sofort gekauft, sobald er bezahlt ist (["slots", n, 1]).
+- Grenze: höchstens 10 % der Plandauer. Nichts bei Plänen unter 2 h, bei reinen GP-Zielen und bei neuen Charakteren mit genug Platz.
+- `fore = [Zeit, Plätze, 1]` steht als feste Vorgabe in `slotsBy` (Spielraum 5 %, mindestens 300 s), damit kein späterer Suchzug die Plätze wieder nach hinten schiebt; `outset` gibt sie an Teilpläne weiter.
+- GEMESSEN an kkos Stand: Der nächste Platz kostet 353'103 GP, acht Plätze 3'598'748 GP. Der schnellste Weg dahin ist Marauder (im Mittel 450'000 GP/h, 7.8 h), nicht Golbin Chief (196'000 GP/h). An zwei fertigen Plänen kostet die Regel -3.4 h und +2.2 h von rund 590 h.
+- `slotp[n]` ist der Preis der ersten n Plätze ZUSAMMEN, nicht des n-ten.
+- Test-Stände: real29.json (kkos Bank) und full29.json (dieselbe, aber alles Entbehrliche durch Sachen ersetzt, die bleiben müssen; x_mkfull.js).
+
+### Schnellstes Geld auch sonst am Anfang (`quickpay`, p60n, Vorlage pmc133)
+
+- GP-Steps ab 5 min in den ersten 24 h: Bis fünf andere Actions werden an ihrer Stelle durchgespielt, die kürzeste bleibt, solange der ganze Plan höchstens 60 s länger wird. In kkos Plan: Assistant Cook 155 min -> Marauder 96 min, der Plan 0.6 h kürzer.
+- Grund: Die Suche vergleicht nur ganze Pläne. Eine langsamere Geldmethode, die nebenbei ein wenig XP bringt, blieb darum oft stehen, obwohl es keinen Unterschied machte, und sah für den Spieler falsch aus.
+
+### Lange GP-Steps, die zuerst etwas bezahlen (`paying`, p60j)
+
+- Ein GP-Step von 28 h, an dessen Ende Tablets oder Gloves gekauft werden, die ihn selbst schneller machen: Er wird in Teile zerlegt, jeder Teil bezahlt die Ausrüstung des nächsten. Gemessen an einem Bob-Step von 28.7 h: 7.3 bis 8.1 h kürzer.
+
+### Gems aus dem Mining (`Gem Gloves`, p60k)
+
+- FUND: Als Quelle für Gems kannte der Kern nur den Zufallsfund beim Mining (1 %). Mit Gem Gloves (500'000 GP, 2'000 Charges) gibt jede Aktion einen Gem: Topaz 153.8 -> 6.9 s, Ruby 205 -> 19.7 s, Diamond 615 -> 68.9 s. Ein Devil-Tablet kostet damit 2.5 statt 17.1 s.
+- Gespeicherte Pläne, die Gems brauchen (Schmuck, Tablets), werden noch neu gesucht.
+
+### Viele Items auf einmal (`jointly`, p60l, Vorlagen pmc129 bis pmc131)
+
+- FUND: kkos 28 Ziele (24 Sorten Seeds) kommen aus denselben paar Actions. Der erste Plan nahm für jedes Item die Quelle, die für dieses Item allein die schnellste ist.
+- `jointly`: ein kleines lineares Programm: die Mischung der Actions, die alle fehlenden Items zusammen am schnellsten bringt. Erster Plan 661 statt 706 h.
+- Mehrere Anfänge gehen ins Rennen (`BASES`, Umgebungsvariable beim Bauen, jetzt 2). Gemessen (lg21, 600 s, kkos 28 Ziele, je vier Startzahlen): 1 Anfang 434 h, 2 Anfänge 426 h, 3 Anfänge 444 h, vorher 488 h.
+- Pläne über 416 h (1.5e6 s) bekamen die einfache Suche `grind`. Sie stand still (588.7 -> 587.6 h in 45 s), `strive` kam in derselben Zeit vom gleichen Plan auf 490 und 468 h. Grenze jetzt 6e6 s (`LONG`).
+- GEMESSEN: kkos 28 Ziele nach 60 s, drei Startzahlen: im Mittel 500 statt 591 h.
+
+### Vergleich lg22 (71 Fälle, 2 bis 8 Startzahlen, 40 bis 100 s, gegen 0.5.27)
+
+- Im Mittel 2.0 % kürzer, 44 Fälle besser, 13 schlechter (die schlechtesten: +4.6 % ein Paar, +3.8 % zwei Paare, +3.2 % zwei Paare). Der erste Plan kommt 1 s später.
+- kkos 28 Ziele ab der echten Bank vom 29.12. (real29, 100 s, acht Startzahlen): 512.4 -> 465.5 h (-8.7 %). Nach 600 s, vier Startzahlen: 449.2 -> 414.1 h.
+- Dieselben Ziele ab dem alten Stand (k29, 100 s, acht Startzahlen): 533.5 -> 461.2 h (-13.5 %), nach 600 s 487.8 -> 403.6 h.
+- Dieselben Ziele mit voller Bank, in der nichts weg darf (full29, drei Startzahlen): 530.9 -> 495.0 h, obwohl zuerst acht Plätze gekauft werden.
+- 16 Umplanungen mitten im Plan (volle Bank und echte Bank): keine Fehler, kein Plan länger.
+- 336 Zufallsspiele: kein Absturz. Fünf erste Pläne erst nach 45 bis 150 s; dieselben Spiele sind mit 0.5.27 gleich langsam. Eines davon (Earth_Shard, Step 141) ging im Kreis: Bank voll, schnellste Geldmethode Black Dragon, die selbst Pfeile und Essen braucht, also neue Plätze. Der Stand war aber unmöglich (154 Sorten auf 41 Plätzen, der Plan zählt nicht, was sein Ziel nie braucht). logic.js nimmt solchen Ständen jetzt so viele Sorten weg, bis alle Platz haben (`crowd`); damit steht der erste Plan nach 17 s.
+
+### Werkzeuge
+
+- x_acts.js (Stunden je Action und je Tablet-Paar), stg.sh (Stufen eines Laufs), x_free.js (freie Plätze über die Zeit), undump.js (DUMP-Zeile als Fall für logic.js), logic.js mit RLOG=<von,bis> (jeder Griff der Reparatur mit Nummer) und PROF mit Grund des Scheiterns.
+- NÄCHSTES: Tablets früher in alle langen Steps (`harness`, p60o): Am Plan nach 60 s (520 h) bringen 18 s `harness` am Stück 465 h, `strive` gibt ihm aber nur Stücke von 1.2 s, in denen es gerade vorbereitet ist.
+
