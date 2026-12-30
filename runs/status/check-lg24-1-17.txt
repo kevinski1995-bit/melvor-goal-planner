@@ -1,0 +1,39 @@
+0 2026-12-30T16:43:22 machine 11
+newb s303 | STAGES 14.5 s first 480.94 | 20.8 s better 469.82 | 85.9 s better 468.45 | 107.4 s done 466.98
+newb s303 | FIND same twice | g1 kko | all 80 hop 0 | step 56 of 603 at 26.58 h, takes 5.031 h | differs in stock,gear: Raw_Blowfish until {"t":"item","item":"Message_In_A_Bottle","qty":1} (301.8 min), then Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1126960.3850641774,"level":74} (292.2 min)
+newb s303 | FIND same twice | g1 kko | all 80 hop 0 | step 101 of 603 at 50.73 h, takes 0.124 h | differs in gear,food,easy: ASSISTANT_COOK until {"t":"time"} (7.5 min), then ASSISTANT_COOK until {"t":"time"} (23.3 min)
+newb s303 | FIND same twice | g1 kko | all 80 hop 0 | step 128 of 603 at 57.23 h, takes 0.635 h | differs in gear,food: ASSISTANT_COOK until {"t":"time"} (38.1 min), then ASSISTANT_COOK until {"t":"time"} (53.7 min)
+newb s303 | FIND same twice | g1 kko | all 80 hop 0 | step 398 of 603 at 235.58 h, takes 2.292 h | differs in easy,prayers,tabs,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (137.5 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (17.5 min)
+newb s303 | FIND collects too much | g1 kko | all 80 hop 0 | step 56 of 603 at 26.58 h, takes 5.031 h | Message_In_A_Bottle 1, left over 1, 302 min
+newb s303 | FIND collects too much | g1 kko | all 80 hop 0 | step 180 of 603 at 108.09 h, takes 0.414 h | Iron_Ore 1732, left over 681, 10 min
+newb s303 | FIND collects too much | g1 kko | all 80 hop 0 | step 251 of 603 at 130.26 h, takes 0.186 h | Burnt_Cave_Fish 0, left over 1, 11 min
+newb s303 | FIND collects too much | g1 kko | all 80 hop 0 | step 308 of 603 at 180.21 h, takes 0.286 h | Basic_Bag 10, left over 10, 17 min
+newb s303 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 180 of 603 at 108.09 h, takes 0.414 h | Iron_Ore: 452 sold at step 73, 24.8 min to collect 2014
+newb s303 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 244 of 603 at 128.68 h, takes 0.426 h | Maple_Logs: 368 sold at step 211, 25.6 min to collect 1782
+newb s303 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 308 of 603 at 180.21 h, takes 0.286 h | Basic_Bag: 5 sold at step 307, 17.2 min to collect 1
+newb s303 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 380 of 603 at 223.92 h, takes 0.316 h | Raw_Shark: 70 sold at step 45, 19.0 min to collect 209
+newb s303 | FIND bought for nobody | g1 kko | all 80 hop 0 | step 467 of 603 at 304.68 h, takes 0 h | Gem_Gloves
+newb s303 | FIND bought for nobody | g1 kko | all 80 hop 0 | step 467 of 603 at 304.68 h, takes 0 h | Gem_Gloves
+newb s303 | g1 kko | all 80 | first slots 48>23>59>89 14.5 s 480.9 h, 4 plans, 467.0 h 603 steps (of the first 20: 5 under a minute, 0 twice) | 108 s
+newb s303 | FOUND in 603 steps: [["same twice",8],["collects too much",5],["sold, then collected",7],["bought for nobody",2]]
+newb s303 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 14.5 s, anew 0 s, 110 s of CPU
+neww s303 | STAGES 16.1 s first 282.55 | 19.6 s better 275.25 | 25.7 s better 275.57 | 38.4 s better 267.57 | 50.1 s better 263.01 | 61.3 s better 262.64 | 78.4 s better 261.91 | 82.5 s done 261.54
+neww s303 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 68 of 226 at 14.11 h, takes 0.48 h | differs in easy,prayers,food,ch: combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":52952.47140804762,"level":43} (28.8 min), then combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":53242.43121720254,"level":43} (0.8 min)
+neww s303 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 83 of 226 at 16.86 h, takes 3.205 h | differs in easy,prayers,food,ch,meal: tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":29989} (192.3 min), then tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":30793} (5.2 min)
+neww s303 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 91 of 226 at 21.31 h, takes 3.278 h | differs in stock,gear,prayers,sets,ch,easy: tasks:Easy:Slash until {"t":"xp","skill":"Slayer","xp":101333.001,"level":50} (196.7 min), then tasks:Easy:Slash until {"t":"item","item":"currency:SlayerCoins","qty":65781} (197.6 min)
+neww s303 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 196 of 226 at 213.62 h, takes 0.41 h | differs in stock,tabs: Oak until {"t":"xp","skill":"Woodcutting","xp":49251.50212823547,"level":42} (24.6 min), then Oak until {"t":"xp","skill":"Woodcutting","xp":53762.9006,"level":43} (15.4 min)
+neww s303 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 73 of 226 at 15.66 h, takes 0 h | Silver_Ore&Tin_Ore until {"t":"gp","qty":427536} 1.6 s, n 1.0
+neww s303 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 57 of 226 at 8.01 h, takes 1.14 h | Raw_Beef 1313, left over 379, 20 min
+neww s303 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 116 of 226 at 34.2 h, takes 0.741 h | cleared:Undead_Graveyard 25, left over 25, 44 min
+neww s303 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 209 of 226 at 223.03 h, takes 5.18 h | Message_In_A_Bottle 1, left over 1, 311 min
+neww s303 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 226 of 226 at 236.87 h, takes 24.675 h | steps for GP 65 min bring 0, 246230 left at the end
+neww s303 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 108 of 226 at 28.8 h, takes 0.128 h | Silver_Ore: 1 sold at step 104, 7.7 min to collect 196
+neww s303 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 145 of 226 at 106.85 h, takes 2.306 h | Astrology to 66, needed 60, 327 min in all
+neww s303 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 200 of 226 at 216.79 h, takes 0.96 h | Mining to 50, needed 40, 74 min in all
+neww s303 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 197 of 226 at 214.03 h, takes 0.257 h | Woodcutting to 43, needed 35, 111 min in all
+neww s303 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 224 of 226 at 234.22 h, takes 2.642 h | Fishing to 95, needed 85, 429 min in all
+neww s303 | FIND made for nobody | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 209 of 226 at 223.03 h, takes 5.18 h | Message_In_A_Bottle 1.00, 310.8 min
+neww s303 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>60 16.1 s 282.6 h, 8 plans, 261.5 h 226 steps (of the first 20: 5 under a minute, 0 twice) | 83 s
+neww s303 | FOUND in 226 steps: [["same twice",5],["tiny step",1],["collects too much",3],["earns too much",1],["sold, then collected",1],["trains more than needed",4],["made for nobody",1]]
+neww s303 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 0, slowest first plan 16.1 s, anew 0 s, 85 s of CPU
+

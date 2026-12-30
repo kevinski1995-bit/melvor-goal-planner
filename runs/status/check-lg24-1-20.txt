@@ -1,0 +1,32 @@
+0 2026-12-30T16:42:51 machine 11
+newb s303 | STAGES 7.2 s first 135.42 | 10.3 s better 134.26 | 18 s better 131.55 | 25.7 s better 131.88 | 36.6 s better 129.43 | 45.6 s better 128.88 | 64.2 s better 127.36 | 70.5 s better 127.23 | 79.6 s better 126.92 | 109.6 s done 126.70
+newb s303 | FIND same twice | g2 kko | all 60 hop 0 | step 167 of 332 at 57.02 h, takes 0.014 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":254} (0.8 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":296} (0.1 min)
+newb s303 | FIND same twice | g2 kko | all 60 hop 0 | step 170 of 332 at 57.04 h, takes 0.006 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":406} (0.4 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":638} (0.8 min)
+newb s303 | FIND same twice | g2 kko | all 60 hop 0 | step 182 of 332 at 58.8 h, takes 0.065 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1349} (3.9 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1450} (0.3 min)
+newb s303 | FIND same twice | g2 kko | all 60 hop 0 | step 183 of 332 at 58.87 h, takes 0.006 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1450} (0.3 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":2053} (2.0 min)
+newb s303 | FIND collects too much | g2 kko | all 60 hop 0 | step 112 of 332 at 36.34 h, takes 2.051 h | Barbarian_Gloves 1, left over 1, 123 min
+newb s303 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 58 of 332 at 24.46 h, takes 2.611 h | Stardust: 2 sold at step 28, 156.6 min to collect 200
+newb s303 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 138 of 332 at 53.57 h, takes 0.023 h | Bronze_Bar: 93 sold at step 35, 1.4 min to collect 957
+newb s303 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 177 of 332 at 58.24 h, takes 0.198 h | Tin_Ore: 93 sold at step 176, 11.9 min to collect 3058
+newb s303 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 181 of 332 at 58.73 h, takes 0.072 h | Copper_Ore: 93 sold at step 176, 4.3 min to collect 2355
+newb s303 | FIND made for nobody | g2 kko | all 60 hop 0 | step 112 of 332 at 36.34 h, takes 2.051 h | Barbarian_Gloves 1.00, 123.0 min
+newb s303 | g2 kko | all 60 | first slots 48>49>60 7.2 s 135.4 h, 10 plans, 126.7 h 332 steps (of the first 20: 0 under a minute, 2 twice) | 110 s
+newb s303 | FOUND in 332 steps: [["same twice",7],["collects too much",1],["sold, then collected",7],["made for nobody",1]]
+newb s303 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 7.2 s, anew 0 s, 112 s of CPU
+neww s303 | STAGES 3.4 s first 60.21 | 10.9 s better 60.06 | 16.9 s better 58.12 | 22.8 s better 56.47 | 28 s better 55.47 | 33.7 s better 54.76 | 39.7 s better 53.67 | 46.4 s better 53.37 | 74.1 s better 53.20 | 78.7 s done 53.17
+neww s303 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 31 of 97 at 5.95 h, takes 0.255 h | differs in stock: Willow until {"t":"xp","skill":"Woodcutting","xp":12642.683850005584,"level":29} (15.3 min), then Willow until {"t":"xp","skill":"Woodcutting","xp":22406,"level":35} (31.1 min)
+neww s303 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 57 of 97 at 18.33 h, takes 0.003 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":56} (0.2 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":153} (0.3 min)
+neww s303 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 58 of 97 at 18.33 h, takes 0.005 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":153} (0.3 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1782} (5.4 min)
+neww s303 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 69 of 97 at 21.23 h, takes 0.009 h | differs in stock,inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1951} (0.6 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":3408} (4.9 min)
+neww s303 | FIND tiny step | g4 kko | Summoning 80 hop 0 | step 12 of 97 at 2.08 h, takes 0.002 h | Raw_Shark until {"t":"gp","qty":1001} 6.0 s, n 1.0
+neww s303 | FIND tiny step | g4 kko | Summoning 80 hop 0 | step 37 of 97 at 8.89 h, takes 0 h | Teak until {"t":"xp","skill":"Summoning","xp":388.001,"level":5} 1.1 s, n 1.0
+neww s303 | FIND collects too much | g4 kko | Summoning 80 hop 0 | step 3 of 97 at 0.4 h, takes 0.262 h | Stardust 16, left over 10, 10 min
+neww s303 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 45 of 97 at 9.66 h, takes 1.62 h | Raw_Fanfish: 1102 sold at step 40, 97.2 min to collect 2837
+neww s303 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 48 of 97 at 11.52 h, takes 3.172 h | Raw_Fanfish: 871 sold at step 46, 190.3 min to collect 4309
+neww s303 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 7 of 97 at 1.5 h, takes 0.148 h | Astrology to 44, needed 40, 33 min in all
+neww s303 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 52 of 97 at 16.06 h, takes 0.431 h | Mining to 45, needed 30, 26 min in all
+neww s303 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 95 of 97 at 34.69 h, takes 1.182 h | Fishing to 93, needed 85, 71 min in all
+neww s303 | g4 kko | Summoning 80 | first 3.4 s 60.2 h, 10 plans, 53.2 h 97 steps (of the first 20: 2 under a minute, 6 twice) | 79 s
+neww s303 | FOUND in 97 steps: [["same twice",5],["tiny step",2],["collects too much",1],["sold, then collected",2],["trains more than needed",3]]
+neww s303 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 6, slowest first plan 3.4 s, anew 0 s, 81 s of CPU
+
