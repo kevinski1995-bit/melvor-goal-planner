@@ -1,0 +1,2 @@
+'use strict'
+module.exports = ({ P, p, T, out, H }) => { const S = p.snap, k = 480; out(JSON.stringify(P.goal.fill), JSON.stringify(Object.keys(P.goal)), JSON.stringify(p.genes.slice(478).map(x => [x.k, x.a && x.a.replace(/melvor\w*:/g, ''), x.u, x.c]))); for (let j = 479; j <= S.length - 1; j++) out(j, (S[j][0] / H).toFixed(1), 'pool', S[j][1].pool[4].toFixed(0), 'xp', S[j][1].xp[4].toFixed(0), 'sum', S[j][1].xp[12].toFixed(0)); out('G FM', P.gXp[4]) }

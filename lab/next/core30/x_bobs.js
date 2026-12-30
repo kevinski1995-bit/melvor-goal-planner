@@ -1,0 +1,6 @@
+'use strict'
+/* steps that bring item ITEM (default Magic Tree Seeds) and take long: when, with what, how much of it, before and after Summoning LV */
+module.exports = ({ P, p, T, I, out, H }) => {
+  const SM = P.SUM, i = +(process.env.ITEM || 752), S = p.snap, x90 = P.X(+(process.env.LV || 90)), kS = S.findIndex(z => z[1].xp[SM] >= x90 - 1), g = {}; p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return; const d = S[k + 1][0] - S[k][0], got = S[k + 1][1].items[i] - S[k][1].items[i]; if (!(got > 0.05)) return; const c = P.act(x.a).combos?.[x.c || 0], n = (k < kS ? 'before ' : 'AFTER ') + x.a.replace(/^.*:/, '') + ' ' + (c ? c.name.replace('+Thieving_Gloves', '') : '') + ' ' + (x.h || x.u[0] === 'gp' ? '[GP]' : x.u[0] === 'have' ? 'have ' + T.items[x.u[1]].replace(/^.*:/, '') : x.u[0] + ' ' + (T.skills[x.u[1]] || '').replace(/^.*:/, '')); const z = g[n] ||= [0, 0]; z[0] += d / H; z[1] += got })
+  out((p.T / H).toFixed(1), 'h, ' + x90 + ' at', kS < 0 ? 'never' : (S[kS][0] / H).toFixed(0)); for (const [n, z] of Object.entries(g).sort((a, b) => b[1][1] - a[1][1]).slice(0, 9)) out('  ', z[0].toFixed(1).padStart(6), 'h', z[1].toFixed(1).padStart(6), (z[1] / z[0]).toFixed(2), n)
+}

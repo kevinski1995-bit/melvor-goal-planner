@@ -1,0 +1,3 @@
+'use strict'
+/* require(save2)(I, q): writes plan q in the format of saved plans to SAVE2 (state and goals from the plan xp2.js was called with) */
+module.exports = (I, q) => { if (!process.env.SAVE2) return; const fs = require('fs'), K = I.C(), d = JSON.parse(fs.readFileSync(process.argv[4])), genes = q.genes.flatMap(x => { const a = K.to(x); return Array.isArray(a[0]) ? a : x.rank ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note || null, x.rank]] : x.note ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note]] : [a] }); fs.writeFileSync(process.env.SAVE2, JSON.stringify({ ...d, blocks: undefined, seconds: q.T, genes })) }

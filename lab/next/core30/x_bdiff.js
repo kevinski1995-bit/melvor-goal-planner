@@ -1,0 +1,7 @@
+'use strict'
+/* the upgrades that act on KEY: which this plan owns at AT, one value each: what the rate would be without it (or with it, if it is missing) */
+module.exports = ({ P, p, T, I, out, H }) => {
+  const S = p.snap, key = P.keys.find(k => k.includes(process.env.KEY || 'BOB_THE_FARMER')), k = S.findIndex(z => z[0] >= +(process.env.AT || 0.47) * p.T), st0 = S[k][1], a = P.tier(st0, key); const val = st => { const g = P.gearFor(st, a, 0, ['gp', 0]), r = P.rec(st, a, 0, g); let v = r.gp; for (let m = 0; m < r.n; m++) if (r.iq[m] > 0) v += r.iq[m] * P.sell[r.it[m]]; return [r.gp * H / 1000, v * H / 1000, P.item(r, 752) * H] }
+  const v0 = val(st0), L = []; for (const [b, m] of a.boost) { const st = P.copy(st0); st.own = st0.own.slice(); st.own[b] = st.own[b] ? 0 : 1; st.cm = undefined; st.ok = 0; P.sync(st); const v = val(st); L.push([v[1] - v0[1], b, st0.own[b] ? 'owned' : 'MISSING', T.boosts[b].name || T.boosts[b].id || JSON.stringify(T.boosts[b]).slice(0, 60), JSON.stringify(m).slice(0, 90), v[2] - v0[2], JSON.stringify(T.boosts[b].reqs || []).slice(0, 60), T.boosts[b].gp]) } L.sort((x, y) => Math.abs(y[0]) - Math.abs(x[0]))
+  out((S[k][0] / H).toFixed(0), 'h', v0.map(x => x.toFixed(2)).join('/')); for (const z of L.slice(0, +(process.env.TOP || 16))) out(z[2], z[3], (z[0] > 0 ? '+' : '') + z[0].toFixed(0) + 'k', 'seeds', z[5].toFixed(2), z[4], 'reqs', z[6], 'gp', z[7])
+}

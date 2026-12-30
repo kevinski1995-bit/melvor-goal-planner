@@ -1,3 +1,11 @@
+# Stand 30.12.2026, 21:45 CET (zuerst lesen, darunter ältere Notizen)
+- 0.5.31 ist ausgeliefert: Kern js69i = release-0.5.31, Commit 42c18119db; Mod-Stand 501ab135c6 auf claude/project-thread-vate4l. Der nächste Kern setzt auf dem Mod-Stand auf (Mod-Thread, 21:17 CET).
+- Neuester Kern: js72c (dist_253) = js69i + p70a, p70b, p70c + p71a bis p71e + p72a, p72b. Bauen: `A268=a268k PLANS=pl71 FIRSTS=/tmp/m17/lab/firsts70.json bash mkk.sh <von> <patch.py,..> <nach> <dist> [pmc139.py]`.
+- Was drin ist, was geprüft ist und nicht lohnt: doc_0532.md.
+- Cloud: Tag lg28 = lg35.q (js72c gegen js69i, Bezeichnung tid, seit 21:38 CET). Danach flags_rn14c.json (Tag lg24, 60 Teile, rn14_2 bis rn14_13, rund 12 h).
+- Pläne pl71/np71 = pl70/np70 + bessere Hauptziele aus rn15.
+- Freie Namen: p73a.py, js73a, dist_254, pmc140, lg36, Tag lg29, pl72, bk34.sh.
+
 # Rechenkern nach 0.5.29: Tablets in allen langen Steps (Stand 29.12.2026, 20:25 CET, pausiert)
 
 Ausgeliefert ist 0.5.29 (Branch release-0.5.29, Commit 8ed8a217e4, js61h). Alles hier ist noch nicht ausgeliefert.

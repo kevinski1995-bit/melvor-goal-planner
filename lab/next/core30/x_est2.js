@@ -1,0 +1,9 @@
+'use strict'
+/* share of the time of strive that goes for estimate(): by the move that asked for it. SECS, MORE= entries kept, NEAR= tolerance */
+module.exports = ({ P, p, T, I, out, H }) => {
+  P.under = true; const now = () => performance.now(), M = new Map(), f = P.estimate.bind(P); let sum = 0, cnt = 0
+  P.estimate = (...a) => { const s = (new Error().stack.split('\n').slice(2).map(x => (x.match(/at (?:\w+\.)?(\w+)/) || [])[1]).filter(x => x && x !== 'strive' && x !== 'module' && x !== 'exports')), i = s.findIndex((x, n) => n > 0 && s[n + 1] === undefined), t = now(), r = f(...a); const d = now() - t; sum += d; cnt++; const top = s.slice(0, 12).filter(x => !['quote', 'repair', 'estimate', 'runInThisContext', 'Object'].includes(x)), name = top[top.length - 1] + '/' + top[0]; const e = M.get(name) || M.set(name, [0, 0]).get(name); e[0]++; e[1] += d; return r }
+  if (process.env.MORE) { const N = +process.env.MORE; let L = P.tariffs_ || []; const inner = Array.from(L); Object.defineProperty(P, 'tariffs_', { configurable: true, get() { return this.__l || (this.__l = keep([])) }, set(v) { this.__l = keep(v || []) } }); function keep(a) { return new Proxy(a, { set(o, k, v) { if (k === 'length' && v === 12 && o.length > 12) { if (o.length > N) o.length = N; return true } o[k] = v; return true } }) } }
+  let q = p; const t0 = Date.now(), end = t0 + 1000 * +(process.env.SECS || 40); while (Date.now() < end) { q = P.strive(q, Math.min(8, (end - Date.now()) / 1000 + 0.5), 0) || q; out(((Date.now() - t0) / 1000).toFixed(0) + ' s', (q.T / H).toFixed(1), 'estimate', cnt, (sum / 1000).toFixed(1) + ' s', (100 * sum / (Date.now() - t0)).toFixed(0) + ' %') }
+  for (const [n, e] of [...M].sort((a, b) => b[1][1] - a[1][1]).slice(0, 16)) out(String(e[0]).padStart(5), (e[1] / 1000).toFixed(2).padStart(6), 's', n)
+}

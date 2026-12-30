@@ -1,0 +1,9 @@
+'use strict'
+/* what the tiny steps (under MAX s) of a plan are worth: each left out for once; then all that save less than LOSS s left out one after the other */
+module.exports = ({ P, p, T, I, out, H }) => {
+  P.under = true; const max = +(process.env.MAX || 120), loss = +(process.env.LOSS || 90), dur = (p, k) => p.snap[k + 1][0] - p.snap[k][0], tiny = p => p.genes.map((x, k) => k).filter(k => p.genes[k].k === 'do' && p.genes[k].a !== 'AGI' && dur(p, k) < max && !p.genes[k].pin), nm = x => x.a.replace(/^.*:/, '') + ' ' + (x.u[0] === 'have' ? T.items[x.u[1]].replace(/^.*:/, '') : x.u[0]) + ' ' + Math.round(x.u[2])
+  out('step', T.step, 'plan', (p.T / H).toFixed(2), 'score', (P.score(p) / H).toFixed(2), 'turns', P.turns(p), 'tiny', tiny(p).length, 'genes', p.genes.length); const h = [], t0 = Date.now(), rows = []
+  for (const k of tiny(p)) { const q = P.clone(p); q.genes = p.genes.filter((x, j) => j !== k); const ok = P.repair(q, p.T + 1800, k, 40); const d = ok ? q.T - p.T : Infinity; rows.push([d, k, dur(p, k), nm(p.genes[k]), ok ? q.genes.length - p.genes.length : 0]) }
+  rows.sort((a, b) => a[0] - b[0]); for (const r of rows) out(r[0] === Infinity ? 'no' : r[0].toFixed(0) + ' s', 'gene', r[1], 'takes', r[2].toFixed(0), 's', r[3], r[4]); out('secs', ((Date.now() - t0) / 1000).toFixed(1))
+  let q = p; const t1 = Date.now(); for (const past = new Set(); ;) { const k = tiny(q).find(k => !past.has(q.genes[k])); if (k === undefined) break; past.add(q.genes[k]); const y = P.clone(q); y.genes = q.genes.filter((x, j) => j !== k); if (P.repair(y, q.T + loss, k, 40) && P.turns(y) < P.turns(q)) q = y } out('all with less than', loss, 's:', (q.T / H).toFixed(2), 'turns', P.turns(q), 'tiny', tiny(q).length, 'genes', q.genes.length, 'secs', ((Date.now() - t1) / 1000).toFixed(1))
+}

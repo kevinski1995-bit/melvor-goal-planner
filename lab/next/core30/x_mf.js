@@ -1,0 +1,6 @@
+'use strict'
+/* where the Magic Tree Seeds (item 752) come from: seeds and hours by action, and rates */
+module.exports = ({ P, p, T, I, out, H }) => {
+  const i = +(process.env.ITEM || 752), by = new Map(); p.genes.forEach((x, k) => { if (x.k !== 'do') return; const [t, s] = p.snap[k], [t2, s2] = p.snap[k + 1], d = s2.items[i] - s.items[i]; if (Math.abs(d) < 1e-6) return; const a = P.act(x.a), n = (a.name || x.a) + ' ' + (a.combos && a.combos[x.c || 0] ? a.combos[x.c || 0].name : (x.c && P.vars[x.c] ? P.vars[x.c].name || '' : '')); const e = by.get(n) || by.set(n, [0, 0, 0]).get(n); e[0] += d; e[1] += (t2 - t) / H; e[2] += (s2.gp - s.gp) }); for (const [n, e] of [...by].sort((a, b) => b[1][0] - a[1][0])) out(n.slice(0, 60).padEnd(60), e[0].toFixed(1).padStart(7), 'seeds', e[1].toFixed(1).padStart(6), 'h', (e[0] / e[1]).toFixed(2), 'per h')
+  const L = process.env.SHOW ? 1 : 0; if (L) p.genes.forEach((x, k) => { if (x.k === 'do' && /MasterFarmer/.test(x.a)) { const [t, s] = p.snap[k], [t2, s2] = p.snap[k + 1]; out((t / H).toFixed(1), ((t2 - t) / H).toFixed(2), x.a, JSON.stringify(x.u), 'seeds', s.items[i].toFixed(1), '->', s2.items[i].toFixed(1), 'levels', P.levels(s).join()) } })
+}
