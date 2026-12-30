@@ -1,0 +1,6 @@
+'use strict'
+/* node replay.js <js/> <plans> <part/parts> <out.json>: every plan of a folder played by this core: how many take the time they say, and which do not */
+const [, , J, D, part, out] = process.argv, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), H = 3600; T.loot = T.stock = 1800
+const C = new Conv(T), [i0, n0] = part.split('/').map(Number), r = { same: 0, near: [], far: [], bad: [] }; fs.readdirSync(D).filter(f => f.endsWith('.json')).sort().forEach((f, k) => { if (k % n0 !== i0) return; const d = JSON.parse(fs.readFileSync(D + '/' + f)), G = T.goals[d.goal], P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; let t = null, why = ''; try { const p = P.plan(d.genes.map(x => C.from(x))); P.simulate(p); t = p.T } catch (e) { why = JSON.stringify(e).slice(0, 90) }
+  const g = f.slice(0, -5); if (t === null) r.bad.push([g, d.seconds / H, why]); else if (Math.abs(t - d.seconds) < 0.5) r.same++; else (Math.abs(t / d.seconds - 1) < 1e-3 ? r.near : r.far).push([g, d.seconds / H, t / H]) })
+fs.writeFileSync(out, JSON.stringify(r)); console.log(part, 'same', r.same, 'near', r.near.length, 'far', r.far.length, 'bad', r.bad.length)

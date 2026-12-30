@@ -1,0 +1,2 @@
+// a plan of the mod's worker (o_*.json) with its state file in the format of xp2.js: node mk29.js <o.json> <state.json> <out>
+const fs=require('fs'),r=JSON.parse(fs.readFileSync(process.argv[2])),s=JSON.parse(fs.readFileSync(process.argv[3]));const p=r.plan;fs.writeFileSync(process.argv[4],JSON.stringify({...p,state:s.state,goals:s.goals,pools:s.pools,name:'x'}));console.log((p.seconds/3600).toFixed(1),p.genes.length)

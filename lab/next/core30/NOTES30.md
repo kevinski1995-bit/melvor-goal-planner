@@ -54,3 +54,13 @@ p68a (js68b, Versuch): Gloves mit Charges mitten im Step nachkaufen. Pläne habe
 - Cloud: lg31 (Tag lg25, 48 Teile, flags_lg31.json) seit 19:00 CET: Label ups = js69f, own = 0.5.30, Buchstabe l = kkos 28 Ziele mit 250 s. Danach zurück auf flags_rn14b.json (Tag lg24, rn14_2 bis rn14_13 rechnen dann mit js69f).
 
 Ideen danach: Pig Tablets aus den Seahorses, die der Ring-Step nebenbei fängt und brät (25'000 bis 32'000 bleiben liegen), den Ring-Step dafür in zwei Teile teilen; `seize` in `strive` einhängen.
+
+## Stand 30.12. 19:55 CET: js69i + pmc139 + Tasks-Änderung = Kandidat für die nächste Version
+
+- lg31 (js69f gegen 0.5.30, 156 Läufe, kein Absturz): h 464.6 -> 391.0 h (12 von 12 besser), l (250 s) 428.7 -> 372.8 h, r -14.0 %, k -10.9 %, f -8.6 %, w0 +1.3 % (Streuung), übrige 26 Fälle -0.5 %.
+- det_check js69f: 2'053 Pläne spielen gleich, 0 nicht.
+- Township Tasks: `chores` (worker_task.py) nahm in langen Plänen 27 % der Zeit und versuchte klare Gewinne erst am Ende. a268k/worker_task.py: `duties` gibt nach dem ersten Blick 10 % (3 %, solange viel Summoning absichtlich trainiert wird), Gewinne über 1 % des Plans sofort. Vergleich tk1 (Cloud, 36 Läufe, Tag tk1).
+- p69d: `skins`: Leather in der Bank geht zuerst weg, wenn Hides nebenbei gekauft werden (`skinned`, auch bei Upgrades und Käufen). rebase3.js stellt alte Pläne exakt um (GP-Ziele steigen um das, was die Hides im Lager gekostet haben). 217 Pläne, danach 2'298 von 2'298 gleich gespielt. pl70 = pl69 + rc1 + rc2 (pl69 = pl68 + 76 bessere aus rn14_1).
+- p69e: `grind` bleibt bei der Arbeit, die am meisten bringt, auch wenn etwas Erzwungenes (excess, defer, outset) dazwischenkommt. w0: 254 und 259 statt 262 und 263 h.
+- Bau: js69f -> p69d -> js69h (dist_240) -> p69e -> js69i (dist_241). dist_242 = js69i + pmc139 + a268k + pl70 + firsts70 (mit mkdistk.sh, A268=a268k).
+- Cloud danach: lg32.q (letzte Probe, 78 Läufe, Label rel), rn15.q (Hauptziele, drei Seeds, 36 Läufe), dann rn14_1 fertig (Tag lg24) und rn14_2 bis 13 mit js69i und pl70.

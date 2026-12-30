@@ -1181,3 +1181,48 @@ Anlass: kko, 29.12. 15:48 CET: "can you check if thieving is really the best way
   - lg27 (js61h, der ausgelieferte Kern): kkos Ziele mit zwölf neuen Startzahlen an drei nachgebauten Spielständen (34 Paare): im Mittel +0.5 % bei einer Streuung von 8 % je Paar, also kein Unterschied; der erste Plan 2 bis 4 % kürzer. 324 Zufallsspiele (über 600 neu berechnete Pläne) ohne Absturz; 11 auffällige sind unmögliche Ziele (1'000 Smithing Gloves, Lemon Cake) oder sehr grosse mit erstem Plan nach 32 bis 47 s
 - GESPEICHERTE PLÄNE: 208 Pläne mit Potions neu gesucht (rn6, rn7, rn9, rn10: aus mehreren Anfängen, drei bis vier Startzahlen); 1'291 weitere durch die neue Geldwahl und 25 s Suche kürzer (gild8.js, im Mittel 0.8 %), 94 davon um mehr als 1.5 %, vor allem Ziele mit Gems, die jetzt Gem Gloves nehmen (Emerald Bolts 50: 28.6 h statt 60.5 h, Topaz Bolts 99: 125.8 h statt 183.9 h). Alle 2'298 Pläne gehen mit den neuen Regeln auf (mend8.js, LOOK=1).
 - LEHRE: Eine einzelne Änderung am Anfang wird erst nach der Reparatur des Rests beurteilt. Sieht etwas offensichtlich Besseres viel länger aus, zuerst nachsehen, WO der Rest länger wird (x_div.js mit DIFF=1, x_tab.js, x_tab2.js): Es war jedes Mal ein Fehler im Rest.
+## 0.5.31: Tablets in allen langen Steps (30.12.)
+
+Anlass: kko, 27.12. 11:15 CET: "Summoning muss langfristig ja indirekt gelevelt werden. Nicht durch das erstellen von Tablets sondern durch nutzen der Tablets in anderen Tasks. Ich fühle es wird aber noch nicht richtig angewendet/berücksichtigt."
+
+Massstab sind kkos 28 Ziele auf dem nachgebauten Spielstand mit echter Bank (r30cases): 24 Seeds zu je 100, Bob's Gloves, Bob's Rake, Firemaking-Pool 4'275'000, Summoning 99, Ancient Ring of Skills.
+
+### Fakten
+- Ein Tablet je Action. XP je Tablet = Dauer der Action in s x 10 x L / (L + 10). XP pro Stunde hängen darum kaum von der Action ab, der Verbrauch an Tablets schon.
+- Zum Anziehen braucht ein Tablet kein Level (equipRequirements ist leer), nur zum Herstellen. Wer Leprechaun Tablets besitzt, darf sie vor Summoning 45 benutzen.
+- Devil und Dragon gehen erst ab Summoning 90 (5'346'332 XP). Firemaking hat nur Devil, Bob the Farmer Leprechaun (45), Yak (65) und Devil.
+
+### Regeln (search.js, wo nichts anderes steht)
+- `harness` für lange Pläne (`lengthy`: über 100 h und 150 Genes): sechzehn lange Steps auf einmal, jeder mit den zwei besten Tablets, jeder Versuch ganz nachgespielt. Zuerst Tablets, die schon da sind (`ownwares`), dann solche aus dem, was unbenutzt in der Bank liegt (`athand`), dann in Stücken, die sich selbst bezahlen (`paying`), zuletzt der ganze Step.
+- `cleft`: Reihenfolge der langen Steps. Zuerst alles andere, dann Training bis zum Level des einzigen Tablets eines Skills, dann dessen lange Steps damit, der Rest des Trainings am Schluss. Was ein Level dieses Skills verlangt (Firemaking Skillcape), rückt mit nach hinten, und was mehr Summoning verlangt, als dann da ist (Summoning Skillcape, Level 99), ans Ende (`aloft`). Vorher musste das Training dafür ganz nach vorne: 436.5 h, danach 389 h nach 48 s.
+- `lessen`: Training wird kürzer, sobald Tablets in anderen Steps die XP bringen.
+- `serves`: ein GP-Step, dessen GP nie gebraucht werden, ist für die XP da und bekommt dieses Ziel. 13 h Raw Manta Ray blieben sonst stehen.
+- `quarry`: ein seltener Fund, den bisher das lange Training nebenbei brachte (Ancient Ring of Skills), bekommt einen eigenen Step mit der gespielt schnellsten Action. planner.js `worth`: bei Funden über 20 h zählt die Chance, nicht die XP.
+- `medley`: Tablets mit mehreren Rezepten (Devil aus fünf Gems) werden aus allem gemacht, was übrig bleibt.
+- `amends`: nach einem grossen Umbau (42 h Bob the Farmer mit eigenen Leprechaun Tablets) wird der Plan erst besser, wenn weg ist, was niemand mehr braucht (`excess`), und das Geld von dort kommt, wo es jetzt nebenbei anfällt (`vend`): 365.8 -> 376.9 -> 370.1 -> 362.1 h. Das dauert 3 bis 6 s. Fehlt einem Aufruf die Zeit, merkt er sich das (`wish_`), und der nächste bekommt 8 s.
+- `quickpay` tauscht auch GP-Steps mit fester Dauer aus. In kkos Plan stand Raw Blowfish mit 87'000 GP/h, der Marauder bringt 305'000.
+- Dragonhides stehen in `mats`: der Plan kauft sie nebenbei, samt Leather (Crafting 90: 10 statt 94 Steps, 32.3 statt 35.6 h). Im Mod muss `supply` zuerst Leather kaufen.
+- `skins` (p69d): Leather, das in der Bank liegt (Cows), geht zuerst weg, erst danach wird es mitgekauft. Ohne das zahlten Pläne mit vielen Kämpfen für Leather, das sie schon hatten (alle Skills und Masteries 99 mit Overflow 5'779 statt 5'632 h). Alte Pläne, die Hides vorher kauften, stellt `rebase3.js` um: die GP dafür liegen bis zum Gebrauch noch da, also steigt das Ziel jedes GP-Steps dazwischen um genau diesen Betrag.
+- Gloves mit Charges fallen in GP-Steps weg, wenn sie sich nicht bezahlen (planner.js `wasteful`, `ungloved`).
+- Township Tasks (mod/tools/worker_task.py, `duties`): in langen Plänen bekommt `chores` nach dem ersten Blick rund 10 % der Zeit (3 %, solange viel Summoning absichtlich trainiert wird), und ein klarer Gewinn (über 1 % des Plans) wird sofort versucht statt erst am Ende der Liste. Vorher nahm `chores` 27 % der Zeit genau in der Phase, in der die Tablets 14 bis 78 h je Aufruf bringen.
+- Vorlage pmc139: bei Plänen über 100 h Stücke von 8 statt 4 s, sonst kommt `harness` nie ans Ende.
+
+### Verworfen
+- Gloves mitten im Step nachkaufen (p68a): Pläne mit 107 bis 158 statt 360 bis 450 Genes, aber 30 bis 60 h länger. Viele Regeln der Suche hängen an der Zahl der Genes.
+- Alle Tablets auf einmal nach festen Preisen: 433 bis 600 h.
+- Octopus und Pig Tablets aus den Seahorses, die der Ring-Step selbst fängt: ein Tablet braucht einen ganzen Fisch, der halbe Step liefe ohne Tablets. Raw Manta Ray gibt 16 Tablets je Fisch.
+
+### Vergleich
+Zuletzt lg31 in der Cloud (js69f gegen 0.5.30, 156 Läufe, je Zeile dieselben Startzahlen, Zeit der Suche in CPU-Sekunden):
+
+| Fall | Suche | Läufe | 0.5.30 | neu | |
+|---|---|---|---|---|---|
+| 28 Ziele, echte Bank, r30cases | 100 s | 12 | 464.6 h | 391.0 h | -15.7 %, alle 12 besser |
+| dasselbe, längere Suche | 250 s | 12 | 428.7 h | 372.8 h | -12.7 %, 11 von 12 besser |
+| ähnlicher Stand, r29cases | 100 s | 12 | 474.0 h | 405.4 h | -14.0 % |
+| ähnlicher Stand, k29cases | 100 s | 12 | 473.5 h | 418.6 h | -10.9 % |
+| ähnlicher Stand, f29cases | 100 s | 12 | 517.6 h | 468.3 h | -8.6 % |
+| Attack, Strength, Defence 90, Slayer und Summoning 80 (w0) | 75 s | 9 | 256.3 h | 259.6 h | +1.3 % (Streuung) |
+| übrige 26 Fälle | | 2 bis 9 | | | -0.5 %, keiner über +0.9 % |
+
+Alle 32 Fälle: -2.3 % im Mittel, 19 besser, 5 länger. Kein Absturz.
