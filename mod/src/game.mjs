@@ -111,11 +111,13 @@ export function snapshot(minFood, ch) {
   for (const id of meta.marks) { const a = game.summoning.actions.getObjectByID(id), n = a ? game.summoning.getMarkCount(a) : 0; if (n) s.marks[id] = n }
   for (const [k] of meta.boosts) if (owned(k)) s.own.push(k)
   /* slots of the bank that do not come from the shop count as tokens; obstacles: how often they were built and which ones stand */
-  const own = slots(), tok = game.bank.maximumSlots - 20 - own - (s.own.some((k) => /PillarofGenerosity/.test(k)) ? 10 : 0); s.bank = own; s.occ = game.bank.occupiedSlots; if (tok > 0 && meta.items.includes(TOKEN)) s.items[TOKEN] = (s.items[TOKEN] || 0) + tok
+  const own = slots(), tok = given(own); s.bank = own; s.occ = game.bank.occupiedSlots; if (tok > 0 && meta.items.includes(TOKEN)) s.items[TOKEN] = (s.items[TOKEN] || 0) + tok
   s.built = meta.boosts.filter((b) => b[1] === 'agility').map(([k]) => { const u = upgrade(k), on = s.own.includes(k); return [k, u.obj && u.kind === 'agi' ? game.agility.getObstacleBuildCount(u.obj) : on ? 1 : 0, on] }).filter((z) => z[1] || z[2])
   s.loot = { ...S.loot }; s.gath = { ...S.gath }; if (S.old) s.old = { ...S.old }
   return s
 }
+/* slots that were not bought: tokens that were used, or another mod. They stand as tokens in what the planner gets, but none of them can be given away */
+const given = (own) => Math.max(0, game.bank.maximumSlots - 20 - own - (meta.boosts.some(([k]) => /PillarofGenerosity/.test(k) && owned(k)) ? 10 : 0))
 /* consumables that only the town gives: how many there are of each kind */
 export function gifts() { const st = stock(), o = {}; for (const id of meta.extras || []) { const q = st.get(id); if (q >= 1) o[id] = q } return o }
 /* base values of the running game in the order of the tables; null = not known here */
@@ -262,7 +264,7 @@ export function jobs(goals) {
   for (const k of tasks()) {
     const asked = mine.some((g) => g.task === k.id && !!g.casual === k.casual); if (!asked && !free) continue; const l = parts(k.task, st); if (!l.every((p) => p.can)) continue; if (!asked && l.some((p) => p.kind === 'item' && seed(p.id))) continue
     const { l: give, gp } = gives(k.task, k.casual); if (!asked && !give.length && !(gp > 0)) continue
-    out.push({ key: keyOf(k.task, k.casual), asked, cost: l.filter((p) => p.kind === 'item').map((p) => [p.id, p.need, p.need + p.stay]), kills: l.filter((p) => p.kind === 'kills' && p.have < p.need).map((p) => [p.id, p.all]), xp: l.filter((p) => p.kind === 'xp' && p.have < p.need).map((p) => [p.id, p.all]), give, gp })
+    out.push({ key: keyOf(k.task, k.casual), asked, cost: l.filter((p) => p.kind === 'item').map((p) => [p.id, p.need, p.need + p.stay + (p.id === TOKEN ? given(slots()) : 0)]), kills: l.filter((p) => p.kind === 'kills' && p.have < p.need).map((p) => [p.id, p.all]), xp: l.filter((p) => p.kind === 'xp' && p.have < p.need).map((p) => [p.id, p.all]), give, gp })
   } return out
 }
 /* the goals for the planner once more, with every chosen task that it knows as one thing (it takes its items away and brings its reward); null: there is none */

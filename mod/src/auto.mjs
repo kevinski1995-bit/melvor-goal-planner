@@ -77,7 +77,13 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function claim() {
     if (game.isGolbinRaid) return; for (const g of S.goals) { if (g.t !== 'task' || g.done) continue; const k = G.openTask(g); if (!k || late.get(k.id) > Date.now() || !k.task.goals.checkIfMet() || !G.parts(k.task).every((p) => p.have >= p.need)) continue
       const c = cause; let r = false; try { r = hand(G.jobKey(k)) } catch (e) { console.warn('[Goal Planner]', e) } cause = c; if (r) g.done = true; else late.set(k.id, Date.now() + 20000) }
+    /* tasks of the plan that come before its next action: one that does not work yet does not keep the others waiting */
+    for (const b of S.plan && S.plan.blocks.slice(S.plan.ptr) || []) {
+      if (b.k !== 'buy') break; for (const k of b.own || []) { if (!k.startsWith('task:') || late.get(k) > Date.now()) continue; const j = G.jobOf(k); if (!j || !j.task.goals.checkIfMet()) continue; const c = cause; let r = false; try { r = hand(k) } catch (e) { console.warn('[Goal Planner]', e) } cause = c; if (!r) late.set(k, Date.now() + 20000) }
+    }
   }
+  /* bank slot tokens that a task of the plan or a chosen one asks for: they are not used up for slots */
+  const owed = () => { const l = new Set(); for (const g of S.goals) { const k = g.t === 'task' && !g.done && G.openTask(g); if (k) l.add(k.task) } for (const b of S.plan && S.plan.blocks || []) for (const k of b.own || []) { const j = k.startsWith('task:') && G.jobOf(k); if (j) l.add(j.task) } let n = 0; for (const t of l) for (const o of t.goals.allGoals) if (o.item && !o.monster && o.item.id === G.TOKEN) n += o.quantity; return n }
   const late = new Map()
   function own(k, b) {
     if (k.startsWith('task:')) { const r = hand(k); if (r) for (const g of S.goals) if (g.t === 'task' && !g.done && !G.openTask(g)) g.done = true; return r }
@@ -464,7 +470,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function open() {
     const kept = new Map(); for (const g of G.plain(S.goals)) if (g.t === 'item') kept.set(g.item, (kept.get(g.item) || 0) + g.qty)
     for (const i of new Set([...G.chests().map(G.item), ...[...bank().items.keys()].filter((i) => i instanceof OpenableItem && /_Enhancement_Scroll/.test(i.id))])) if (i && qty(i) > (kept.get(i.id) || 0) && !bank().lockedItems.has(i) && bank().maximumSlots > bank().occupiedSlots) try { bank().processItemOpen(i, Math.floor(qty(i) - (kept.get(i.id) || 0))) } catch { /* the first find has no place in the bank: next time */ }
-    for (const i of G.readings().map(G.item)) if (i && qty(i) > 0 && !G.isRead(i.id)) bank().readItemOnClick(i); const tok = G.item(G.TOKEN); if (tok && qty(tok) > 0 && !S.goals.some((g) => g.t === 'item' && g.item === tok.id)) bank().claimItemOnClick(tok, qty(tok))
+    for (const i of G.readings().map(G.item)) if (i && qty(i) > 0 && !G.isRead(i.id)) bank().readItemOnClick(i); const tok = G.item(G.TOKEN); if (tok && qty(tok) > 0 && !S.goals.some((g) => g.t === 'item' && g.item === tok.id)) { const n = qty(tok) - owed(); if (n > 0) bank().claimItemOnClick(tok, n) }
     const [cr, ...two] = G.crown().map(G.item), up = cr && upgradeOf(cr); if (up && G.stock().get(cr.id) === undefined && two.every((i) => i && qty(i) > 0 && !S.goals.some((g) => g.t === 'item' && g.item === i.id)) && bank().getMaxUpgradeQuantity(up) >= 1) bank().upgradeItemOnClick(up, 1)      // the crown of its two parts
     for (const i of [...bank().items.keys()]) if (i instanceof MasteryTokenItem && !bank().lockedItems.has(i) && i.skill.hasMastery && i.skill.isUnlocked !== false && i.skill.getMasteryPoolXP(i.realm) < 0.98 * i.skill.getMasteryPoolCap(i.realm)) bank().claimMasteryTokenOnClick(i, qty(i))
   }
