@@ -700,7 +700,7 @@ class Planner extends Core {
       const b = T.boosts[h], agi = b.kind === 'agility'; if (!b.ok || this.noBuy[h]) throw new Short(k, 'no'); if (agi) { const n = this.obstSlot[h] < 0 ? this.course_ : this.obstSlot[h]; for (let q = 0; q < n; q++) if (!T.obst[q].some(o => st.bt[o] & 128)) throw new Short(k, 'slot', q) }
       for (const z of b.reqs) need(z); let { gp, cost } = this.bill(st, h); for (const [i, q] of cost) if (st.items[i] < q - 1e-9) { if (this.mat[i]) gp += this.mat[i] * (q - st.items[i]); else throw new Short(k, 'item', i, q - st.items[i]) }   // shop materials are paid in GP
       if (!this.sellTo(st, gp)) throw new Short(k, 'gp', 0, gp - this.funds(st)); st.gp -= gp; for (const [i, q] of cost) this.use(st, i, q); st.log.push(['buy', h])
-      if (agi) this.build(st, h); else { st.own[h] = 1; st.cm = undefined; st.ok = 0; this.lapC = null } this.sync(st)
+      if (agi) this.build(st, h); else { st.own[h] = 1; st.cm = undefined; st.ok = 0; this.lapC = null; if (b.give) { st.gp += b.gain; for (const [i, q] of b.give) { st.items[i] += q; this.note(i) } } } this.sync(st)
     }
   }
   // ---- whole plans

@@ -1478,7 +1478,7 @@ class Search extends Planner {
   /* tools, upgrades and constellations as early as they pay: each purchase is tried at some places from where its levels are reached on, what is missing for it is earned right before. In pieces: goes on where it stopped (this.queue_) */
   sooner(p, secs) {
     const T = this.T, end = Date.now() + secs * 1000, when = p => { const m = new Map(); p.logs.forEach((l, k) => { for (const z of l) if (z[0] === 'buy' && !m.has(z[1])) m.set(z[1], k) }); return m }; let at = when(p)
-    if (!this.queue_ || !this.queue_.length) this.queue_ = [...[...at.keys()].sort((a, b) => T.boosts[b].gp - T.boosts[a].gp), ...T.boosts.map((b, g) => g).filter(g => T.boosts[g].ok && T.boosts[g].kind === 'shop' && !at.has(g))]
+    if (!this.queue_ || !this.queue_.length) this.queue_ = [...[...at.keys()].sort((a, b) => T.boosts[b].gp - T.boosts[a].gp), ...T.boosts.map((b, g) => g).filter(g => T.boosts[g].ok && T.boosts[g].kind === 'shop' && !T.boosts[g].give && !at.has(g))]
     while (this.queue_.length && Date.now() < end) {
       const g = this.queue_.shift(), b = T.boosts[g], last = at.has(g) ? at.get(g) : p.genes.length, ks = [], near = (s, q) => q[0] > 1 || this.has(s, q); if (this.start_.own[g] || !b.ok || b.kind === 'auto' || b.kind === 'pet' || this.obstSlot && this.obstSlot[g] >= 0 && !at.has(g)) continue
       for (let k = 0; k < last; k++) { const s = p.snap[k][1]; if (p.genes[k].k === 'do' && b.reqs.every(q => near(s, q)) && b.anc.every(x => s.own[x] || T.boosts[x].reqs.every(q => near(s, q)))) ks.push(k) }

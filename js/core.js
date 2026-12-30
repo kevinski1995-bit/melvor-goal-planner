@@ -197,7 +197,7 @@ class Core {
     for (const l of [T.food, T.bonepts, T.open, T.mat]) for (const z of l) all(z[0]); for (const l of [T.cpots, T.ccons, T.cfam]) for (const z of l) all(z.i); for (const s of T.spells) for (const z of s.runes) all(z[0]); for (const l of [T.auras, T.curses]) for (const z of l) for (const r of z.runes || []) all(r[0])
     all(T.charge); for (const e of T.eq) if (e.slot === 'Quiver' || e.thrown || e.slot === 'Consumable') all(e.i); for (const [i, q] of T.useful || []) n[i] += q < 0 ? Infinity : q
     for (const i of [...T.keep, ...T.gearitems, ...T.eq.map(e => e.i)]) n[i] = Math.max(1, n[i])
-    for (const b of T.boosts) for (const [i, q] of b.cost) n[i] += q
+    for (const b of T.boosts) if (!b.give || b.asked) for (const [i, q] of b.cost) n[i] += q
     for (const [i, q] of goal && goal.items || []) n[i] = Math.max(n[i], q)
     const own = n.slice(); for (let k = 0; k < 12; k++) { const m = own.slice(); for (const [i, , q, , cost] of T.shop) if (n[i] > 0) for (const [j, x] of cost) m[j] += x * Math.ceil(n[i] / q); let same = true; for (let i = 0; i < n.length; i++) if (n[i] !== m[i]) { n[i] = m[i]; same = false } if (same) break } return n      // upgrades of upgrades
   }

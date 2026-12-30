@@ -42,7 +42,7 @@ export function bonfire(b) {
 const loose = (reg, key) => reg.getObjectByID(key) || reg.getObjectByID('melvorF:' + key) || reg.getObjectByID('melvorD:' + key)
 /* upgrade key -> {name, media, page, rank} */
 export function upgrade(key) {
-  const i = key.indexOf(':'), k = key.slice(0, i), rest = key.slice(i + 1)
+  const i = key.indexOf(':'), k = key.slice(0, i), rest = key.slice(i + 1); if (k === 'task') { const j = jobOf(key); return { name: 'Township Task', media: media(skill('melvorD:Township')), page: 'melvorD:Township', obj: j && j.task, job: j, kind: k } }
   if (k === 'shop') { const p = game.shop.purchases.getObjectByID(rest); return { name: p ? p.name : rest, media: media(p), page: 'melvorD:Shop', obj: p, kind: k } }
   if (k === 'agi') { const o = game.agility.actions.getObjectByID(rest); return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Agility', obj: o, kind: k, slot: o ? o.category + 1 : 0 } }
   if (k === 'pillar') { const o = loose(game.agility.pillars, rest); return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Agility', obj: o, kind: k } }
@@ -52,6 +52,7 @@ export function upgrade(key) {
 export const foods = () => (meta ? meta.food : game.items.filter((i) => i instanceof FoodItem).map((i) => i.id)),      // (without tables: during the hours offline)
    bones = () => meta.bones, chests = () => meta.chests, keeps = (id) => keep.has(id)
 export function owned(key) {
+  if (key.startsWith('task:')) return !jobOf(key)      // a task that is gone has been handed in
   const u = upgrade(key); if (!u.obj) return false
   if (u.kind === 'shop') return game.shop.getPurchaseCount(u.obj) > 0
   if (u.kind === 'agi') return [...courses()].some((c) => [...c.builtObstacles.values()].includes(u.obj))
@@ -229,18 +230,43 @@ export function tasks() {
   const t = game.township; if (!t || !t.tasks) return []; const c = t.casualTasks ? t.casualTasks.currentCasualTasks : []
   return [...c.map((k) => ({ id: k.id, casual: true, task: k })), ...t.tasks.tasks.allObjects.filter((k) => !t.tasks.completedTasks.has(k) && k.goals.allGoals.length).map((k) => ({ id: k.id, casual: false, cat: k.category, task: k }))]
 }
-const task = (g) => { const t = game.township; if (!t || !t.tasks) return null; if (g.casual) return t.casualTasks.currentCasualTasks.find((k) => k.id === g.task); const k = t.tasks.tasks.getObjectByID(g.task); return k && !t.tasks.completedTasks.has(k) ? k : null }
+const task = (g) => { const t = game.township; if (!t || !t.tasks || g.done) return null; if (g.casual) return t.casualTasks.currentCasualTasks.find((k) => k.id === g.task); const k = t.tasks.tasks.getObjectByID(g.task); return k && !t.tasks.completedTasks.has(k) ? k : null }
 export const openTask = (g) => { const k = task(g); return k ? { id: k.id, casual: !!g.casual, cat: k.category, task: k } : null }
+/* Equipment that is of use keeps one piece when a task takes some (kko 30.12.): what has a bonus of its own, what is worn in any set, and what nothing makes or sells. Plain pieces go as a whole, ammunition and tablets as well */
+let made = null; const makes_ = (i) => { if (!made) { made = new Set(); for (const s of [game.smithing, game.fletching, game.crafting, game.runecrafting]) if (s) for (const a of s.actions.allObjects) made.add(a.product); for (const p of game.shop.purchases.allObjects) for (const z of p.contains.items) made.add(z.item); for (const l of game.bank.itemUpgrades.values()) for (const u of l) made.add(u.upgradedItem) } return made.has(i) }
+const clad = new Set(), some = (l) => !!l && (l.length > 0 || l.size > 0)
+export const dear = (i) => i instanceof EquipmentItem && some(i.validSlots) && !i.validSlots.some((z) => z.allowQuantity) && (some(i.modifiers) || some(i.conditionalModifiers) || some(i.specialAttacks) || some(i.combatEffects) || !!i.providedRunes && some(i.providedRunes) || clad.has(i) || game.combat.player.equipmentSets.some((s) => s.equipment.checkForItem(i)) && !!clad.add(i) || !makes_(i))      // (clad: once worn it stays of use, so that the tasks do not change with every step)
+const single = (i) => { const l = game.shop.purchases.allObjects.filter((p) => p.contains.items.some((z) => z.item === i)); return l.length > 0 && l.every((p) => p.defaultBuyLimit === 1) }
 /* what a task asks for: {kind, id, have, need, all: the same as a total of the character, can}. Casual tasks count from the moment they came up. Items have to lie in the bank, worn ones do not count */
 export function parts(k, st = stock()) {
   const casual = game.township.casualTasks.currentCasualTasks.includes(k)
   return k.goals.allGoals.map((o) => {
-    const need = o.quantity; if (o.item) { const have = game.bank.getQty(o.item); return { kind: 'item', id: o.item.id, obj: o.item, have, need, all: need + Math.max(0, (st.get(o.item.id) || 0) - have), can: meta.items.includes(o.item.id) } }
+    const need = o.quantity; if (o.item) { const q = game.bank.getQty(o.item), all = st.get(o.item.id) || 0, stay = dear(o.item) && !k.rewards?.items.some((z) => z.item === o.item) ? 1 : 0, have = Math.max(0, Math.min(q, Math.floor(all + 1e-6) - stay)), once = stay > 0 && single(o.item); return { kind: 'item', id: o.item.id, obj: o.item, have, need, stay, once, all: need + Math.max(stay, all - q), can: meta.items.includes(o.item.id) && !once } }
     if (o.monster) { const n = kills(o.monster.id), own = casual && !o.items, have = own || o.items ? o.progress : n; return { kind: 'kills', id: o.monster.id + (o.items ? `@${o.items[0].id}` : ''), obj: o.monster, have, need, all: own ? n + Math.max(0, need - have) : need, can: meta.fights.includes(o.monster.id) && (!o.items || o.items.length === 1 && meta.items.includes(o.items[0].id)), items: o.items } }
     if (o.skill) { const have = casual ? o.progress : o.skill.xp, s = meta.skills.indexOf(o.skill.id); return { kind: 'xp', id: o.skill.id, obj: o.skill, have, need, all: casual ? o.skill.xp + Math.max(0, need - have) : need, can: s >= 0 && meta.levels[s] > 1 } }
     return { kind: 'other', id: '', obj: k, have: o.checkIfMet() ? 1 : 0, need: 1, all: 1, can: false }
   })
 }
+/* The tasks for the planner, each as something that is bought once: its price are the items, it asks for kills and XP, and it brings what the game gives for it. The chosen ones, and all others that are open: where what one of them brings makes the plan shorter, it is handed
+   in as well. Of those that are not chosen none that takes seeds (kko 27.12.) */
+const keyOf = (k, casual) => `task:${casual ? 'c' : 't'}:${k.id}`, taskOf = (key) => { const [, c, ...id] = key.split(':'), g = { task: id.join(':'), casual: c === 'c' }; return { ...g, k: task(g) } }
+export const jobKey = (k) => keyOf(k.task, k.casual)
+export const jobOf = (key) => { const z = taskOf(key); return z.k && { task: z.k, casual: z.casual, cat: z.k.category } }
+export function gives(k, casual) {      // [[item, number], ..] and GP
+  const l = [], t = game.township; let gp = 0; if (!k.rewards) return { l, gp }; const plus = (c) => { try { return game.modifiers.getValue('melvorD:flatCurrencyGain', c.modQuery) || 0 } catch { return 0 } }
+  for (const { currency: c, quantity } of casual ? t.casualTasks.mapCurrencyRewards(k.rewards.currencies) : k.rewards.currencies) if (c === game.gp) gp += quantity + plus(c); else if (c === game.slayerCoins) l.push(['currency:SlayerCoins', quantity + plus(c)])
+  for (const z of k.rewards.items) l.push([z.item.id, z.quantity]); return { l, gp }
+}
+export function jobs(goals) {
+  if (!meta || !meta.tasks) return []; const t = game.township, st = stock(), mine = goals.filter((g) => g.t === 'task' && task(g)), out = []; const free = !!t && !!t.townData && t.townData.townCreated && t.isUnlocked !== false
+  for (const k of tasks()) {
+    const asked = mine.some((g) => g.task === k.id && !!g.casual === k.casual); if (!asked && !free) continue; const l = parts(k.task, st); if (!l.every((p) => p.can)) continue; if (!asked && l.some((p) => p.kind === 'item' && seed(p.id))) continue
+    const { l: give, gp } = gives(k.task, k.casual); if (!asked && !give.length && !(gp > 0)) continue
+    out.push({ key: keyOf(k.task, k.casual), asked, cost: l.filter((p) => p.kind === 'item').map((p) => [p.id, p.need, p.need + p.stay]), kills: l.filter((p) => p.kind === 'kills' && p.have < p.need).map((p) => [p.id, p.all]), xp: l.filter((p) => p.kind === 'xp' && p.have < p.need).map((p) => [p.id, p.all]), give, gp })
+  } return out
+}
+/* the goals for the planner once more, with every chosen task that it knows as one thing (it takes its items away and brings its reward); null: there is none */
+export const aims = (goals, l) => { const own = goals.map((g) => (g.t === 'task' && task(g) ? `task:${g.casual ? 'c' : 't'}:${g.task}` : '')), has = new Set(l.map((x) => x.key)); if (!own.some((k) => has.has(k))) return null; return [...plain(goals.filter((_, n) => !has.has(own[n]))), ...[...new Set(own)].filter((k) => has.has(k)).map((key) => ({ t: 'own', key }))] }
 /* the pool of a skill: XP for so many percent, and how far the game lets it grow (mods can raise that) */
 export const poolXP = (g) => g.pct * skill(g.skill).getBaseMasteryPoolCap(realm()) / 100
 export const poolTop = (id) => { const k = skill(id), r = realm(); return Math.max(1, Math.floor(100 * k.getMasteryPoolCap(r) / k.getBaseMasteryPoolCap(r) + 1e-9)) }

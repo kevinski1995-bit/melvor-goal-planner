@@ -27,4 +27,14 @@ const withKills = (T, ids) => {
     for (const m of l) if (!piece) m.kill = k; else if (!(m.killw ||= []).some(z => z[1] === i)) m.killw.push([k, i])
   } return un
 }
-module.exports = { withOwn, withKills, real }
+/* Tasks of the town as something that is bought once: the price are the items that are handed in, it asks for kills and experience, and it brings items (give) and GP (gain). withTasks(T, [{ key: 'task:melvorF:Easy0', asked: 1, cost: [[id, n, how many have to be there]],
+   kills: [[monster, n]], xp: [[skill, xp]], give: [[id, n]], gp }]), after withKills and before anything else uses the tables. asked: a goal of the player. A task that no plan can use is left out; T.jobs = the numbers of the others in T.boosts */
+const withTasks = (T, l) => {
+  if (T.linked || T.reg) throw new Error('the tables are in use already'); T.jobs = []; const at = id => T.items.indexOf(id), un = []
+  for (const x of l) {
+    const cost = x.cost.map(([i, q]) => [at(i), q]), reqs = [...x.cost.filter(z => z[2] > z[1]).map(z => [2, at(z[0]), z[2]]), ...x.kills.map(([m, q]) => [2, at('kills:' + m), q]), ...x.xp.map(([s, q]) => [0, T.skills.indexOf(s), q])]; if (cost.some(z => z[0] < 0) || reqs.some(z => z[1] < 0)) { un.push(x.key); continue }
+    const give = x.give.map(([i, q]) => [at(i), q]).filter(z => z[0] >= 0); if (!x.asked && !give.length && !(x.gp > 0)) continue
+    T.jobs.push(T.boosts.length); T.boosts.push({ key: x.key, kind: 'shop', group: '', gp: 0, cost, reqs, anc: [], ok: 1, general: 0, order: 3000 + T.boosts.length, cm: [], give, gain: x.gp || 0, ...(x.asked ? { asked: 1 } : {}) })
+  } return un
+}
+module.exports = { withOwn, withKills, withTasks, real }

@@ -20,16 +20,16 @@ export function createUI({ S, G, X, act, showBar }) {
       case 'task': { const k = G.openTask(g); return [G.skill('melvorD:Township').media, k ? `${taskKind(k)}: ${G.parts(k.task).map(partText).join(', ')}` : t('taskGone')] }
     } return ['', '?']
   }
-  const taskKind = (k) => k.casual ? t('casual') : k.cat.name, partText = (p) => p.kind === 'xp' ? `${num(p.need)} ${p.obj.name} XP` : p.kind === 'kills' ? t('kill', { n: num(p.need), s: p.obj.name }) + (p.items ? t('wearing', { x: p.items.map((i) => i.name).join(', ') }) : '') : p.kind === 'item' ? `${num(p.need)}× ${p.obj.name}` : t('taskOther')
-  const upName = (u) => u.kind === 'astro' ? `${u.name}: ${u.star === 'u' ? t('unique') : t('star')} ${u.n}, ${t('rank')} ${u.rank}` : u.name
+  const taskKind = (k) => k.casual ? t('casual') : k.cat.name, partText = (p) => p.kind === 'xp' ? `${num(p.need)} ${p.obj.name} XP` : p.kind === 'kills' ? t('kill', { n: num(p.need), s: p.obj.name }) + (p.items ? t('wearing', { x: p.items.map((i) => i.name).join(', ') }) : '') : p.kind === 'item' ? `${num(p.need)}× ${p.obj.name}${p.stay ? ` (${t('stays')})` : ''}` : t('taskOther')
+  const upName = (u) => u.kind === 'task' ? u.job ? `${taskKind(u.job)}: ${G.parts(u.job.task).map(partText).join(', ')}` : t('taskGone') : u.kind === 'astro' ? `${u.name}: ${u.star === 'u' ? t('unique') : t('star')} ${u.n}, ${t('rank')} ${u.rank}` : u.name
   /* why a goal is out of reach: what is missing for what, and where the last thing comes from in this game */
   const never = (l) => {
     const nm = ([k, id]) => k === 'item' ? id === 'skill:melvorD:Township' ? 'Township' : itemName(id) : k === 'skill' ? G.skill(id).name : k === 'own' ? upName(G.upgrade(id)) : k === 'mastery' ? `Mastery (${id.split(':')[1].replace(/_/g, ' ')})` : id.split(':').pop().replace(/_/g, ' '), end = l[l.length - 1], o = G.origin(...end)
     return h('span', '', l.slice(1).map((x, n) => t('needs', { x: nm(l[n]), y: nm(x) })).join(' '), l.length > 1 ? ' ' : '', t(`n_${o}`, { x: nm(end) }))
   }
-  const verb = (b, l) => b.k === 'buy' ? (l.up ? { shop: t('buy'), agi: t('build'), pillar: t('build'), astro: t('buy') }[l.up.kind] : t('buy')) : b.kind === 'course' ? '' : b.kind === 'combat' ? t(b.dungeon ? 'dungeon' : 'fight') : l.skill
+  const verb = (b, l) => b.k === 'buy' ? (l.up ? { shop: t('buy'), agi: t('build'), pillar: t('build'), astro: t('buy'), task: t('handOver') }[l.up.kind] : t('buy')) : b.kind === 'course' ? '' : b.kind === 'combat' ? t(b.dungeon ? 'dungeon' : 'fight') : l.skill
   const name = (b, l) => b.k !== 'buy' ? (b.kind === 'course' ? t('course') : l.name) : b.slots ? t('slots', { n: num(b.qty) }) : b.raze !== undefined ? t('raze', { n: b.raze + 1 }) : b.own ? upName(l.up) + (b.own.length > 1 ? ` (+${b.own.length - 1})` : '') : b.charges ? `${l.name} (${num(b.qty)} ${t('charges')})` : `${num(Math.ceil(b.qty))}× ${l.name}`
-  const label = (b, l) => { const v = verb(b, l), n = name(b, l); return b.k === 'buy' ? `${n}` : v && v !== n ? `${v}: ${n}` : n }
+  const label = (b, l) => { const v = verb(b, l), n = name(b, l); return b.k === 'buy' ? (l.up && l.up.kind === 'task' ? `${v}: ${n}` : `${n}`) : v && v !== n ? `${v}: ${n}` : n }
   const cond = (b) => {
     const c = b.cond; if (b.slots) return t('c_slots', { n: num(b.slots) }); if (!c) return b.gp >= 1 ? `${num(b.gp)} GP` : ''; switch (c.t) {
       case 'xp': return t('c_xp', { s: G.skill(c.skill).name, n: c.level }); case 'item': return t(c.item.startsWith('cleared:') ? 'c_clear' : c.item.startsWith('kills:') ? 'c_kills' : 'c_item', { n: num(c.qty), s: itemName(c.item) }); case 'gp': return t('c_gp', { n: num(c.qty) }); case 'mastery': return G.feeds(b) ? t('c_feed', { n: c.level, s: (G.action(c.skill, c.action) || { name: c.action.split(':').pop() }).name }) : t('c_mastery', { n: c.level })
@@ -41,7 +41,7 @@ export function createUI({ S, G, X, act, showBar }) {
   const chips = (l, max = 24) => [l.slice(0, max).map(([id, q]) => h('span', 'gp-chip', img(itemPic(id), 'gp-i-s'), q ? `${num(q)}× ` : '', itemName(id))), l.length > max ? h('span', 'gp-dim', t('more', { n: l.length - max })) : null]
   function details(b, live_) {
     const r = [], row = (k, ...v) => { if (v.flat(9).filter(Boolean).length) r.push(h('div', 'gp-row', h('span', 'gp-k', t(k)), h('span', 'gp-v', ...v))) }, ids = (l) => chips((l || []).map((i) => [i, 0]))
-    if (b.k === 'buy') row('d_cost', b.gp >= 1 && h('span', 'gp-chip', img(G.GP(), 'gp-i-s'), num(b.gp)), chips((b.cost || []).concat(b.herbs || []).filter((c) => c[1] > 0))); if (b.sale) r.push(h('div', 'gp-hint', t('d_sale'))); if (b.item === 'melvorD:Clue_Chasers_Insignia') r.push(h('div', 'gp-hint', t('d_clue')))
+    if (b.k === 'buy') row('d_cost', b.gp >= 1 && h('span', 'gp-chip', img(G.GP(), 'gp-i-s'), num(b.gp)), chips((b.cost || []).concat(b.herbs || []).filter((c) => c[1] > 0))); if (b.give || b.gain) row('d_give', b.gain >= 1 && h('span', 'gp-chip', img(G.GP(), 'gp-i-s'), num(b.gain)), chips(b.give || [])); if (b.sale) r.push(h('div', 'gp-hint', t('d_sale'))); if (b.item === 'melvorD:Clue_Chasers_Insignia') r.push(h('div', 'gp-hint', t('d_clue')))
     if (b.sets && b.tasks) row('d_kill', b.sets.filter((x, n) => b.sets.findIndex((y) => y.mon === x.mon) === n).slice(0, 40).map((x) => { const m = game.monsters.getObjectByID(x.mon); return m && h('span', 'gp-chip', img(m.media, 'gp-i-s'), m.name, x.long ? ` (${t('d_long')})` : '') }))
     if (b.turns) r.push(h('div', 'gp-hint', t('d_turns')))
     if (b.parts) { for (const x of b.parts) r.push(h('div', 'gp-part', h('b', '', t(`p_${x.phase}`)), h('span', 'gp-dim', dur(x.dt))), ...details({ ...x, k: 'part' })); r.push(h('div', 'gp-hint', t('p_hint'))) } else if (b.style) { const s = game.attackStyles.getObjectByID(b.style); if (s) row('d_style', s.name) } if ((b.spell || b.aurora || b.curse) && !b.parts) row('d_spell', [b.spell && game.attackSpells.getObjectByID(b.spell), G.aurora(b.aurora), G.curse(b.curse)].filter(Boolean).map((s) => h('span', 'gp-chip', img(s.media, 'gp-i-s'), s.name)))
@@ -98,9 +98,9 @@ export function createUI({ S, G, X, act, showBar }) {
   /* open tasks of the town by kind: what is asked for, how far it is, and a button of its own for each */
   function taskList(f, up) {
     const l = G.tasks(), kind = (k) => k.casual ? 'casual' : k.cat.id, kinds = new Map(); for (const k of l) { const q = kinds.get(kind(k)) || [taskKind(k), 0]; q[1]++; kinds.set(kind(k), q) } if (!l.length) return h('p', 'gp-dim', t('noTasks'))
-    if (!kinds.has(f.kind)) f.kind = [...kinds.keys()][0]; const st = G.stock(), has = (k) => S.goals.some((g) => g.t === 'task' && g.task === k.id && !!g.casual === k.casual), goal = (k) => ({ t: 'task', task: k.id, casual: k.casual })
+    if (!kinds.has(f.kind)) f.kind = [...kinds.keys()][0]; const st = G.stock(), has = (k) => S.goals.some((g) => g.t === 'task' && !g.done && g.task === k.id && !!g.casual === k.casual), goal = (k) => ({ t: 'task', task: k.id, casual: k.casual })
     if (f.asked !== f.kind) { f.asked = f.kind; act.ask(l.filter((k) => kind(k) === f.kind).flatMap((k) => G.parts(k.task, st)).filter((p) => p.kind === 'item' && p.can).map((p) => [p.id, p.all])) } const lack = S.lack || {}      // the planner looks which items are out of reach
-    const rows = l.filter((k) => kind(k) === f.kind).map((k) => [k, G.parts(k.task, st)]), why = (l) => l.filter((p) => (!p.can || lack[p.id]) && p.have < p.need).map((p) => p.can ? never(lack[p.id]) : t('noPart', { x: p.obj.name }))[0], can = rows.filter(([k, l]) => !why(l) && !has(k))
+    const rows = l.filter((k) => kind(k) === f.kind).map((k) => [k, G.parts(k.task, st)]), why = (l) => l.filter((p) => (!p.can || lack[p.id]) && p.have < p.need).map((p) => p.can ? never(lack[p.id]) : p.once ? t('onePart', { x: p.obj.name }) : t('noPart', { x: p.obj.name }))[0], can = rows.filter(([k, l]) => !why(l) && !has(k))
     return [h('label', 'gp-f', h('span', '', t('t_task')), sel([...kinds].map(([k, [n, q]]) => [k, `${n} (${q})`]), f.kind, (v) => up({ kind: v }))), can.length > 1 ? btn(t('addAll', { n: can.length }), 'btn-secondary', () => act.add(...can.map(([k]) => goal(k)))) : null,
       h('div', 'gp-tasks', rows.map(([k, l]) => { const no = why(l), b = has(k) ? h('span', 'gp-dim', t('added')) : no ? h('span', 'gp-dim', no) : btn(t('add'), 'btn-success', () => act.add(goal(k)))
         return h('div', 'gp-task', h('div', 'gp-task-t', l.map((p) => h('div', '', p.obj.media ? img(p.obj.media, 'gp-i-s') : null, `${partText(p)} `, h('span', 'gp-dim', `(${num(Math.min(p.have, p.need))})`)))), b) }))]
@@ -138,7 +138,7 @@ export function createUI({ S, G, X, act, showBar }) {
   }
   const left = (p, part) => { const b = p.blocks[p.ptr]; return b ? p.seconds - b.t - b.dt * part : 0 }
   function state(b) {
-    if (b.k === 'buy') { const u = b.own && G.upgrade(b.own[0]); return ['buy', t(!u ? b.cost && b.cost.length && b.gp < 1 ? 's_make' : 's_buy' : u.kind === 'shop' ? 's_buy' : u.kind === 'astro' ? 's_star' : 's_build')] }
+    if (b.k === 'buy') { const u = b.own && G.upgrade(b.own[0]); return ['buy', t(!u ? b.cost && b.cost.length && b.gp < 1 ? 's_make' : 's_buy' : u.kind === 'task' ? 's_hand' : u.kind === 'shop' ? 's_buy' : u.kind === 'astro' ? 's_star' : 's_build')] }
     const a = G.activity(b); return [a.state, a.state === 'other' ? t('s_other', { x: a.name }) : t(`s_${a.state}`)]
   }
 
@@ -152,7 +152,7 @@ export function createUI({ S, G, X, act, showBar }) {
     const p = S.meta && S.plan, b = p && p.blocks[p.ptr]; live = {}; if (!b) { E.now.replaceChildren(); return }
     const l = G.look(b), part = h('div'), row = autoRow(), txt = h('span', 'gp-left'), dot = h('span', 'gp-dot'), stt = h('span'), tot = h('span'), at = h('span'); live = { b, part, txt, dot, stt, tot, at, auto: live.auto }
     E.now.replaceChildren(h('div', 'gp-box gp-now', h('div', 'gp-h', h('h3', '', t('now')), h('span', 'gp-dim', t('stepOf', { a: S.done + 1, b: S.done + p.blocks.length - p.ptr }))), row,
-      h('div', 'gp-now-m', icon(b, l, 'gp-pic-l'), h('div', 'gp-now-t', h('div', 'gp-title', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('div', '', cond(b)), h('div', 'gp-state', dot, stt)), h('div', 'gp-btns', btn(t('open'), 'btn-info', () => G.open(l.page)), p.ptr < p.blocks.length - 1 && btn(t('skip'), 'btn-dark', act.skip))),
+      h('div', 'gp-now-m', icon(b, l, 'gp-pic-l'), h('div', 'gp-now-t', h('div', 'gp-title', b.k === 'buy' && !(l.up && l.up.kind === 'task') ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('div', '', cond(b)), h('div', 'gp-state', dot, stt)), h('div', 'gp-btns', btn(t('open'), 'btn-info', () => G.open(l.page)), p.ptr < p.blocks.length - 1 && btn(t('skip'), 'btn-dark', act.skip))),
       part, txt, ...details(b, true), h('div', 'gp-sum', h('div', '', h('span', 'gp-dim', t('leftAll')), tot), h('div', '', h('span', 'gp-dim', t('doneAt')), at)))); tickNow()
   }
   /* how far a step is: the number of things, or the actions since it began */
@@ -169,7 +169,7 @@ export function createUI({ S, G, X, act, showBar }) {
     E.next.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', `${t('next')} (${num(l.length)})`)), !l.length && h('p', 'gp-dim mb-0', t('nothingNext')), h('ol', 'gp-list', l.slice(0, n).map((b, i) => step(b, from + i, S.done + i + 2, t0))), n < l.length && btn(t('showAll', { n: num(l.length) }), 'btn-secondary', () => { all = true; next() })))
   }
   function step(b, k, no, t0) {
-    const l = G.look(b), li = h('li', b.k === 'buy' ? 'gp-step gp-step-b' : 'gp-step'), body = h('div', 'gp-body d-none'), hd = h('button', 'gp-step-h', h('span', 'gp-no', no), icon(b, l), h('span', 'gp-step-t', h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('span', 'gp-dim', cond(b)), apart(b)), h('span', 'gp-time', h('span', '', b.k === 'buy' ? '' : dur(b.dt)), h('span', 'gp-dim', t('in', { x: dur(b.t - t0) })))); hd.type = 'button'; hd.setAttribute('aria-expanded', 'false')
+    const l = G.look(b), li = h('li', b.k === 'buy' ? 'gp-step gp-step-b' : 'gp-step'), body = h('div', 'gp-body d-none'), hd = h('button', 'gp-step-h', h('span', 'gp-no', no), icon(b, l), h('span', 'gp-step-t', h('b', '', b.k === 'buy' && !(l.up && l.up.kind === 'task') ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('span', 'gp-dim', cond(b)), apart(b)), h('span', 'gp-time', h('span', '', b.k === 'buy' ? '' : dur(b.dt)), h('span', 'gp-dim', t('in', { x: dur(b.t - t0) })))); hd.type = 'button'; hd.setAttribute('aria-expanded', 'false')
     const id = `${b.g0}`, show = (o) => { body.classList.toggle('d-none', !o); hd.setAttribute('aria-expanded', o); if (o && !body.childNodes.length) { const d = details(b); body.append(...d, btn(t('open'), 'btn-dark', () => G.open(l.page))) } }
     hd.addEventListener('click', () => { open.has(id) ? open.delete(id) : open.add(id); show(open.has(id)) }); if (open.has(id)) show(true); li.append(hd, body); return li
   }
@@ -182,7 +182,7 @@ export function createUI({ S, G, X, act, showBar }) {
     const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), key = `${p.id}|${p.ptr}|${p.seconds}|${S.auto}|${t('now')}`
     if (key !== barKey) {
       barKey = key; const l = G.look(b), [gm, gs] = goalLook(S.goals[0]), nx = p.blocks.slice(p.ptr + 1, p.ptr + 6), all_ = h('span', 'gp-dim'), st = h('span', 'gp-dim'), dot = h('span'), m = h('div', 'gp-bar-m'), lf = h('span', 'gp-bar-l'); bar._ = { all_, st, dot, m, lf }
-      bar.replaceChildren(h('div', 'gp-bar-g', img(gm, 'gp-i', gs), h('div', '', h('b', '', gs + (S.goals.length > 1 ? ` +${S.goals.length - 1}` : '')), all_)), h('div', 'gp-bar-c', icon(b, l), h('div', 'gp-bar-t', h('div', '', dot, h('b', '', b.k === 'buy' ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), ' ', h('span', 'gp-dim', cond(b))), m, st), lf), nx.length > 0 && h('div', 'gp-bar-n', h('span', 'gp-dim', t('after')), nx.map((x) => { const q = G.look(x); return img(q.media, 'gp-i', `${label(x, q)} ${cond(x)}`) })), autoBtn())
+      bar.replaceChildren(h('div', 'gp-bar-g', img(gm, 'gp-i', gs), h('div', '', h('b', '', gs + (S.goals.length > 1 ? ` +${S.goals.length - 1}` : '')), all_)), h('div', 'gp-bar-c', icon(b, l), h('div', 'gp-bar-t', h('div', '', dot, h('b', '', b.k === 'buy' && !(l.up && l.up.kind === 'task') ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), ' ', h('span', 'gp-dim', cond(b))), m, st), lf), nx.length > 0 && h('div', 'gp-bar-n', h('span', 'gp-dim', t('after')), nx.map((x) => { const q = G.look(x); return img(q.media, 'gp-i', `${label(x, q)} ${cond(x)}`) })), autoBtn())
     }
     const _ = bar._; _.dot.className = `gp-dot gp-${k}`; _.st.textContent = S.why ? autoText() : k === 'match' ? '' : s; _.m.replaceChildren(meter(G.shown(b, g).part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
   }

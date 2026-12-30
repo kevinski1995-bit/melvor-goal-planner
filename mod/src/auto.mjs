@@ -65,7 +65,22 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     return () => { if (was && qty(was) > 0) p.equipItem(was, set, slot, 1); else p.unequipItem(set, slot) }
   }
   function upgradeOf(i) { for (const l of bank().itemUpgrades.values()) for (const u of l) if (u.upgradedItem === i) return u; return null }
+  /* hands in a task of the town with the method of the game: what is worn comes to the bank first, and what it brings needs its place there. What comes in is stock, also in the middle of a step for GP */
+  function hand(key) {
+    const j = G.jobOf(key), t = game.township; if (!j) return true; const l = j.task.goals.allGoals.filter((o) => o.item && !o.monster && !o.skill), st = G.stock(); if (l.some((o) => G.dear(o.item) && (st.get(o.item.id) || 0) < o.quantity + 1 && !j.task.rewards.items.some((z) => z.item === o.item))) return false      // of equipment with a use one piece stays
+    fetch(l, {}); for (const o of l) for (let n = 0; n < 8 && qty(o.item) < o.quantity; n++) { const q = qty(o.item); bring_(o.item); if (qty(o.item) <= q) break } if (!j.task.goals.checkIfMet()) return false
+    if (!fit(j.task.rewards.items)) { cause = { why: 'y_full' }; return false } const ids = [...l.map((o) => o.item), ...j.task.rewards.items.map((z) => z.item)], was = ids.map(qty), done = t.casualTasks.casualTasksCompleted
+    j.casual ? t.casualTasks.completeTask(j.task) : t.tasks.completeTask(j.task); if (G.jobOf(key) && !(j.casual && t.casualTasks.casualTasksCompleted > done)) return false
+    ids.forEach((i, n) => { const d = qty(i) - was[n]; if (ids.indexOf(i) !== n || !d) return; if (S.mark) S.mark.st[i.id] = (S.mark.st[i.id] || 0) + d; if (S.old) S.old[i.id] = Math.max(0, (S.old[i.id] || 0) + d) }); S.handed = [key, ...(S.handed || [])].slice(0, 20); return true
+  }
+  /* chosen tasks are handed in as soon as they are met, whatever is running */
+  function claim() {
+    if (game.isGolbinRaid) return; for (const g of S.goals) { if (g.t !== 'task' || g.done) continue; const k = G.openTask(g); if (!k || late.get(k.id) > Date.now() || !k.task.goals.checkIfMet() || !G.parts(k.task).every((p) => p.have >= p.need)) continue
+      const c = cause; let r = false; try { r = hand(G.jobKey(k)) } catch (e) { console.warn('[Goal Planner]', e) } cause = c; if (r) g.done = true; else late.set(k.id, Date.now() + 20000) }
+  }
+  const late = new Map()
   function own(k, b) {
+    if (k.startsWith('task:')) { const r = hand(k); if (r) for (const g of S.goals) if (g.t === 'task' && !g.done && !G.openTask(g)) g.done = true; return r }
     const u = G.upgrade(k), o = u.obj; if (!o) return false
     if (u.kind === 'shop') { fetch(game.shop.getPurchaseCosts(o, 1).getItemQuantityArray(), b); raise(gpOf(o, 1), b); return buy(o) > 0 }
     if (u.kind === 'agi' || u.kind === 'pillar') {
@@ -595,7 +610,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   function around(p, calm = S.skip && S.skip.why === 'y_heal') { const l = p.blocks.map((b, i) => [b, i]).slice(p.ptr + 1).filter((z) => can(z[0]) && !(calm && (z[0].kind === 'combat' || z[0].skill === 'melvorD:Thieving'))), z = l.find((z) => G.activity(z[0]).state === 'match') || l.find((z) => z[0].kind !== 'combat') || l[0]; return z ? z[1] : -1 }
   return {
-    tick() { try { if (S.plan) listed(S.plan); tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
+    claim, tick() { try { if (S.plan) listed(S.plan); tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
     /* the hours offline are played before the plan is loaded: what the automatic left running is protected there as well. b: its step */
     watch(b) { ours = true; early = b },
     /* the goals are reached and the last action goes on: gloves with charges and, outside of fights, tablets would be used up for nothing */
