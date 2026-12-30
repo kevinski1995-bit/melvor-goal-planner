@@ -1,0 +1,32 @@
+0 2026-12-30T16:41:49 machine 0
+newb s301 | STAGES 11.9 s first 479.74 | 15.1 s better 475.20 | 28.8 s better 478.11 | 65.5 s better 478.84 | 82.9 s better 478.07 | 95.1 s better 476.68 | 107.4 s done 476.67
+newb s301 | FIND same twice | g1 kko | all 80 hop 0 | step 59 of 609 at 33.45 h, takes 2.167 h | differs in stock,gear: Raw_Blowfish until {"t":"item","item":"Message_In_A_Bottle","qty":1} (130.0 min), then Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1716126.754181305,"level":78} (292.2 min)
+newb s301 | FIND same twice | g1 kko | all 80 hop 0 | step 390 of 609 at 242.15 h, takes 2.144 h | differs in easy,prayers,tabs,ch,leave: dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"xp","skill":"Ranged","xp":863676.817,"level":71} (128.6 min), then dungeon:StrongholdOfTheUndead/Augmented:Rapid until {"t":"item","item":"Undead_Enhancement_3_Augmented","qty":1} (27.4 min)
+newb s301 | FIND same twice | g1 kko | all 80 hop 0 | step 420 of 609 at 276.02 h, takes 0.589 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (35.3 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":201} (6.2 min)
+newb s301 | FIND same twice | g1 kko | all 80 hop 0 | step 439 of 609 at 293.93 h, takes 3.434 h | differs in inp,product,each: SuperheatIII until {"t":"item","item":"Mithril_Bar","qty":19850} (206.0 min), then SuperheatIII until {"t":"item","item":"Iron_Bar","qty":3567} (37.0 min)
+newb s301 | FIND tiny step | g1 kko | all 80 hop 0 | step 608 of 609 at 475.29 h, takes 0.001 h | Silver_Ore until {"t":"item","item":"Silver_Ore","qty":2} 3.0 s, n 1.5
+newb s301 | FIND collects too much | g1 kko | all 80 hop 0 | step 59 of 609 at 33.45 h, takes 2.167 h | Message_In_A_Bottle 0, left over 1, 130 min
+newb s301 | FIND collects too much | g1 kko | all 80 hop 0 | step 254 of 609 at 138.29 h, takes 0.189 h | Burnt_Cave_Fish 0, left over 1, 11 min
+newb s301 | FIND collects too much | g1 kko | all 80 hop 0 | step 379 of 609 at 237.11 h, takes 0.698 h | cleared:Undead_Graveyard 25, left over 25, 42 min
+newb s301 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 224 of 609 at 122.05 h, takes 0.069 h | Steel_Bar: 4 sold at step 77, 4.2 min to collect 280
+newb s301 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 228 of 609 at 122.54 h, takes 0.04 h | Mithril_Bar: 2 sold at step 77, 2.4 min to collect 163
+newb s301 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 247 of 609 at 136.72 h, takes 0.418 h | Maple_Logs: 368 sold at step 239, 25.1 min to collect 1782
+newb s301 | FIND sold, then collected | g1 kko | all 80 hop 0 | step 373 of 609 at 230.59 h, takes 0.052 h | Raw_Shark: 5319 sold at step 77, 3.1 min to collect 209
+newb s301 | g1 kko | all 80 | first slots 48>23>61>82>98 11.9 s 479.7 h, 7 plans, 476.7 h 609 steps (of the first 20: 4 under a minute, 0 twice) | 108 s
+newb s301 | FOUND in 609 steps: [["same twice",5],["tiny step",1],["collects too much",3],["sold, then collected",7]]
+newb s301 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 0, slowest first plan 11.9 s, anew 0 s, 110 s of CPU
+neww s301 | STAGES 15.4 s first 289.12 | 19.5 s better 286.99 | 24.6 s better 274.40 | 38.6 s better 268.88 | 59 s better 265.66 | 79.8 s done 264.28
+neww s301 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 69 of 217 at 12.79 h, takes 0.48 h | differs in easy,prayers,food: combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":48170.73780455702,"level":42} (28.8 min), then combat:AdamantKnight:Slash until {"t":"xp","skill":"Strength","xp":48459.99141389166,"level":42} (0.8 min)
+neww s301 | FIND same twice | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 196 of 217 at 220.85 h, takes 0.48 h | differs in tabs,easy: Raw_Cave_Fish until {"t":"xp","skill":"Fishing","xp":1784934.671308593,"level":78} (28.8 min), then Raw_Cave_Fish until {"t":"item","item":"Raw_Cave_Fish","qty":2936} (249.7 min)
+neww s301 | FIND tiny step | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 136 of 217 at 47.37 h, takes 0.001 h | dungeon:Volcanic_Cave:Slash until {"t":"xp","skill":"Strength","xp":788276.636271236,"level":70} 2.3 s, n 0.0
+neww s301 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 129 of 217 at 41.31 h, takes 0.727 h | cleared:Undead_Graveyard 25, left over 25, 44 min
+neww s301 | FIND collects too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 204 of 217 at 227.51 h, takes 0.269 h | Lobster 177, left over 75, 7 min
+neww s301 | FIND earns too much | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 217 of 217 at 236.31 h, takes 27.971 h | steps for GP 630 min bring 35366, 37521 left at the end
+neww s301 | FIND sold, then collected | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 204 of 217 at 227.51 h, takes 0.269 h | Lobster: 200 sold at step 128, 16.1 min to collect 223
+neww s301 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 155 of 217 at 111.9 h, takes 2.856 h | Astrology to 67, needed 60, 345 min in all
+neww s301 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 189 of 217 at 217.34 h, takes 0.72 h | Woodcutting to 43, needed 35, 96 min in all
+neww s301 | FIND trains more than needed | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 hop 0 | step 211 of 217 at 231.78 h, takes 4.044 h | Fishing to 95, needed 85, 271 min in all
+neww s301 | g0 kko | Attack 90 + Strength 90 + Defence 90 + Slayer 80 + Summoning 80 | first slots 48>59 15.4 s 289.1 h, 6 plans, 264.3 h 217 steps (of the first 20: 5 under a minute, 1 twice) | 80 s
+neww s301 | FOUND in 217 steps: [["same twice",2],["tiny step",1],["collects too much",2],["earns too much",1],["sold, then collected",1],["trains more than needed",3]]
+neww s301 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 15.4 s, anew 0 s, 82 s of CPU
+

@@ -1,0 +1,31 @@
+0 2026-12-30T16:41:45 machine 0
+newb s301 | STAGES 7.2 s first 135.42 | 10.6 s better 134.26 | 18.9 s better 133.97 | 26.9 s better 133.75 | 38.5 s better 133.36 | 47.7 s better 131.79 | 56.2 s better 131.46 | 65.3 s better 131.23 | 71.1 s better 131.06 | 88.4 s better 130.93 | 93.7 s better 130.84 | 99.7 s better 130.73 | 110.5 s done 129.56
+newb s301 | FIND same twice | g2 kko | all 60 hop 0 | step 151 of 311 at 58.82 h, takes 0.333 h | differs in stock: Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":304} (20.0 min), then Raw_Fanfish until {"t":"item","item":"Raw_Fanfish","qty":1221} (62.1 min)
+newb s301 | FIND same twice | g2 kko | all 60 hop 0 | step 159 of 311 at 60.99 h, takes 0.067 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1381} (4.0 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1500} (0.4 min)
+newb s301 | FIND same twice | g2 kko | all 60 hop 0 | step 160 of 311 at 61.06 h, takes 0.007 h | differs in inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":1500} (0.4 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":2053} (1.8 min)
+newb s301 | FIND same twice | g2 kko | all 60 hop 0 | step 210 of 311 at 73.95 h, takes 0.434 h | differs in easy,prayers,pot,food,ch,leave: combat:GiantCrab:Slash until {"t":"xp","skill":"Prayer","xp":37224,"level":40} (26.0 min), then combat:GiantCrab:Slash until {"t":"xp","skill":"Strength","xp":226169.46,"level":58} (208.7 min)
+newb s301 | FIND tiny step | g2 kko | all 60 hop 0 | step 254 of 311 at 98.54 h, takes 0.001 h | MARAUDER until {"t":"gp","qty":101304} 2.5 s, n 1.0
+newb s301 | FIND collects too much | g2 kko | all 60 hop 0 | step 106 of 311 at 40.85 h, takes 0.298 h | Barbarian_Gloves 0, left over 1, 18 min
+newb s301 | FIND earns too much | g2 kko | all 60 hop 0 | step 311 of 311 at 128.96 h, takes 0.61 h | steps for GP 480 min bring 1081192, 319610 left at the end
+newb s301 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 151 of 311 at 58.82 h, takes 0.333 h | Raw_Fanfish: 186 sold at step 26, 20.0 min to collect 304
+newb s301 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 178 of 311 at 66.4 h, takes 0.527 h | Steel_Bar: 1 sold at step 163, 31.6 min to collect 2179
+newb s301 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 184 of 311 at 68.13 h, takes 0.902 h | Willow_Logs: 15 sold at step 159, 54.1 min to collect 5225
+newb s301 | FIND sold, then collected | g2 kko | all 60 hop 0 | step 195 of 311 at 70.54 h, takes 0.256 h | Silver_Bar: 1 sold at step 192, 15.4 min to collect 924
+newb s301 | FIND made for nobody | g2 kko | all 60 hop 0 | step 106 of 311 at 40.85 h, takes 0.298 h | Barbarian_Gloves 1.00, 17.9 min
+newb s301 | g2 kko | all 60 | first slots 48>59 7.2 s 135.4 h, 13 plans, 129.6 h 311 steps (of the first 20: 0 under a minute, 5 twice) | 111 s
+newb s301 | FOUND in 311 steps: [["same twice",4],["tiny step",1],["collects too much",1],["earns too much",1],["sold, then collected",6],["made for nobody",1]]
+newb s301 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 7.2 s, anew 0 s, 113 s of CPU
+neww s301 | STAGES 3.7 s first 60.01 | 9.6 s better 59.89 | 14.8 s better 57.61 | 20.2 s better 56.54 | 25.9 s better 55.03 | 31.3 s better 53.62 | 36.7 s better 53.57 | 41.9 s better 52.92 | 47.6 s better 52.58 | 77.9 s done 52.57
+neww s301 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 41 of 77 at 10.71 h, takes 0.012 h | differs in stock,inp,each: Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":221} (0.7 min), then Mole until {"t":"item","item":"Summoning_Familiar_Mole","qty":439} (0.7 min)
+neww s301 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 64 of 77 at 28.64 h, takes 0.623 h | differs in tabs,easy: Raw_Lobster until {"t":"item","item":"Raw_Lobster","qty":512} (37.4 min), then Raw_Lobster until {"t":"item","item":"Raw_Lobster","qty":527} (1.2 min)
+neww s301 | FIND tiny step | g4 kko | Summoning 80 hop 0 | step 71 of 77 at 30.35 h, takes 0.003 h | Raw_Cave_Fish until {"t":"xp","skill":"Fishing","xp":3258594.001,"level":85} 11.0 s, n 1.7
+neww s301 | FIND collects too much | g4 kko | Summoning 80 hop 0 | step 62 of 77 at 28.21 h, takes 0.412 h | Lobster 280, left over 90, 8 min
+neww s301 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 34 of 77 at 8.49 h, takes 0.285 h | Raw_Fanfish: 1045 sold at step 33, 17.1 min to collect 1602
+neww s301 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 6 of 77 at 1.5 h, takes 0.148 h | Astrology to 44, needed 40, 33 min in all
+neww s301 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 39 of 77 at 9.96 h, takes 0.432 h | Mining to 42, needed 30, 26 min in all
+neww s301 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 72 of 77 at 30.35 h, takes 1.625 h | Fishing to 93, needed 85, 183 min in all
+neww s301 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 58 of 77 at 26.24 h, takes 0.72 h | Cooking to 49, needed 40, 43 min in all
+neww s301 | g4 kko | Summoning 80 | first 3.7 s 60.0 h, 10 plans, 52.6 h 77 steps (of the first 20: 5 under a minute, 1 twice) | 78 s
+neww s301 | FOUND in 77 steps: [["same twice",2],["tiny step",1],["collects too much",1],["sold, then collected",1],["trains more than needed",4]]
+neww s301 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 5, played after a repair 0, twice 1, slowest first plan 3.7 s, anew 0 s, 80 s of CPU
+
