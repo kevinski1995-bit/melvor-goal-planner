@@ -34,9 +34,9 @@ r("  /* tools, upgrades and constellations as early as they pay:","""  /* Tasks 
         let lose = 5; for (const [i, q] of b.cost) lose += Math.max(0, q - top[i]) * this.each_(i); for (const [t, i, q] of b.reqs) if (t === 2) lose += Math.max(0, q - top[i]) * this.unit(i); else if (t === 0 && last.xp[i] < q) lose += this.train_t(last, i, q); let hope = 0; const worth = (i, q) => { if (want.has(i)) hope += Math.min(q, want.get(i)) * Math.min(1e6, this.unit(i)) }; for (const [i, q] of b.give) { worth(i, q); for (const [c, l] of T.open) if (c === i) for (const [j, x] of l) worth(j, q * x) } if (lose < p.T) C.todo.push([lose, g, hope + (cash ? b.gain * this.cg : 0) - lose]) } C.todo.sort((x, y) => y[2] - x[2]); C.todo.length = Math.min(C.todo.length, N > 80 ? 20 : 40)
       const free = [], at = p.genes.findIndex(x => !(x.k === 'buy' && J.includes(x.g))), st = S[Math.max(0, at)][1], have = Float64Array.from(st.items); for (let old = -1; old < free.length;) { old = free.length; for (const g of L) { const b = T.boosts[g]; if (free.includes(g) || b.cost.length && !(Math.max((cash ? b.gain * this.cg : 0), ...C.todo.map(z => z[1] === g ? z[2] : 0)) > 120) || !b.cost.every(([i, q]) => have[i] >= q && !want.has(i)) || !b.reqs.every(y => y[0] === 2 ? have[y[1]] >= y[2] : this.has(st, y))) continue; free.push(g); for (const [i, q] of b.cost) have[i] -= q; for (const [i, q] of b.give) have[i] += q } } if (free.length) { let q = this.clone(p); q.genes.splice(Math.max(0, at), 0, ...free.map(g => ({ k: 'buy', g }))); if (this.repair(q, p.T, 0, 40) && this.score(q = slim(q, 2 * each)) < this.score(p) - 1) { p = q; C.T = p.T; this.gain_ = true; C.todo = C.todo.filter(z => !free.includes(z[1])) } }      // (what can be handed in now and takes nothing that the plan uses: all at once, one can bring what the next one asks for. For next to nothing no items are given away)
     }
-    let big = C.best.some(z => z[0] > 0.1 * p.T); while (C.todo.length && !big && Date.now() < end) {
+    const much = this.lengthy(p) ? 0.01 : 0.1; let big = C.best.some(z => z[0] > much * p.T); while (C.todo.length && !big && Date.now() < end) {
       const [lose, g] = C.todo.shift(), b = T.boosts[g], { cost, reqs } = b; if (p.genes.some(x => x.k === 'buy' && x.g === g)) continue; let q = this.clone(p); q.genes.unshift({ k: 'buy', g }); this.usesOf.clear(); b.cost = []; b.reqs = []; try { if (this.repair(q, p.T, 0, 40)) q = slim(q, each); else q = null } finally { b.cost = cost; b.reqs = reqs; this.usesOf.clear() }
-      const win = q ? p.T - q.T : 0; if (win > 5 && win > 0.5 * lose) { C.best.push([win - lose, g, win]); big = win - lose > 0.1 * p.T }
+      const win = q ? p.T - q.T : 0; if (win > 5 && win > 0.5 * lose) { C.best.push([win - lose, g, win]); big = win - lose > much * p.T }
     } C.best.sort((x, y) => x[0] - y[0])
     while ((big || !C.todo.length) && C.best.length && Date.now() < end) {
       const [, g, win] = C.best.pop(); big = false; const b = T.boosts[g]; if (p.genes.some(x => x.k === 'buy' && x.g === g)) continue; let best = null; const n = p.genes.length, take = q => { if (q && this.score(q) < this.score(best || p) - 1) best = q }, all = k => { const s = p.snap[k][1]; return b.reqs.every(z => this.has(s, z)) && b.cost.every(z => s.items[z[0]] >= z[1] - 1e-9) }; let k0 = 0; while (k0 < n && !all(k0)) k0++
@@ -46,8 +46,10 @@ r("  /* tools, upgrades and constellations as early as they pay:","""  /* Tasks 
       if (best) { const c = this.plan(this.clean(best)); p = this.repair(c, best.T * 1.001 + 1, 0, 20) && this.score(c) <= this.score(best) ? c : best; this.gain_ = true; for (const z of C.best) z[0] *= 0.999 }
     } if (!C.todo.length && !C.best.length) C.todo = null; return p
   }
-  strive(p, secs, ...a) { return super.strive(this.chores(p, Math.max(1, 0.3 * secs)), secs, ...a) }
-  grind(p, secs, ...a) { return super.grind(this.chores(p, Math.max(2, 0.3 * secs)), secs, ...a) }
+  /* a long plan gains far more from better steps than from rewards. So after the first look the tasks get a tenth of the time there, and still less as long as much is trained on purpose (tablets in the other steps bring that by the way) */
+  duties(p, secs, least) { const C = this.chores_, long = C && C.T < Infinity && this.lengthy(p); if (long && (C.used || 0) > (this.drilled(p) > 0.1 ? 0.03 : 0.1) * (C.all = (C.all || 0) + secs)) return p; const t = Date.now(); p = this.chores(p, Math.max(least, 0.3 * secs)); if (long) C.used = (C.used || 0) + (Date.now() - t) / 1000; return p }
+  strive(p, secs, ...a) { return super.strive(this.duties(p, secs, 1), secs, ...a) }
+  grind(p, secs, ...a) { return super.grind(this.duties(p, secs, 2), secs, ...a) }
   /* tools, upgrades and constellations as early as they pay:""")
 r("  early(p, secs) {\n","  early(p, secs) {\n    p = this.chores(p, 0.4 * secs)\n")
 # the chosen tasks are handed in: one thing each instead of the items, kills and XP they ask for

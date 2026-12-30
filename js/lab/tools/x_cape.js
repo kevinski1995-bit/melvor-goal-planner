@@ -1,0 +1,4 @@
+'use strict'
+/* what in the plan asks for a level of Summoning above the one it has before its long training */
+module.exports = ({ P, p, T, out, H }) => { const SM = P.SUM; out('names', T.boosts.map((b, i) => [b.key, i]).filter(z => /Skillcape/.test(z[0])).slice(0, 3).join(' '), 'shop', T.shop.filter(z => /Skillcape/.test(T.items[z[0]])).length, 'gItem', !!P.gItem)
+  p.genes.forEach((x, k) => { const r = x.k === 'buy' ? T.boosts[x.g].reqs : x.k === 'item' ? P.shop.get(x.i)?.[3] : x.k === 'do' && x.a !== 'AGI' ? P.act(x.a).reqs : null; const q = r && r.find(q => q[0] === 0 && q[1] === SM && q[2] > 1e6); if (q) out(k, (p.snap[k][0] / H).toFixed(1), x.k, x.k === 'buy' ? T.boosts[x.g].key : x.k === 'item' ? T.items[x.i] : x.a, 'level', P.level(q[2]), 'there', P.level(p.snap[k][1].xp[SM])) }) }

@@ -1,0 +1,4 @@
+'use strict'
+/* seize on plan p: every try (n item or boost, block, the level it was cut at) */
+module.exports = ({ P, p, T, out, H }) => { const nm = s => String(s).replace(/melvor[A-Za-z]*:/g, ''); P.seizes_ = { tried: 0, ok: 0, s: 0, log: (e, i, q, a, b) => out('  ', e.n[0] === 'i' ? nm(T.items[+e.n.slice(1)]) : nm(T.boosts[+e.n.slice(1)].key), 'at', e.j, 'could save', (e.all / 60).toFixed(0), 'min | before', i, q ? 'cut at ' + nm(T.skills[q[1][1]]) + ' ' + P.level(q[1][2]) : '', typeof a === 'string' ? a : (a / H).toFixed(2) + ' -> ' + (b / H).toFixed(2)) }
+  const t = Date.now(); let q = P.seize(p, +(process.env.SECS || 20)); out('seize', (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), 'tried', P.seizes_.tried, 'ok', P.seizes_.ok, ((Date.now() - t) / 1000).toFixed(1), 's'); global.kept_ = q }

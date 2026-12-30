@@ -1,0 +1,9 @@
+'use strict'
+/* where the GP of a plan go: per kind of purchase, and how the balance moves over the plan (Summoning level, GP made and spent per piece of the plan) */
+module.exports = ({ P, p, T, out, H }) => {
+  const nm = s => String(s).replace(/melvor[A-Za-z]*:/g, ''), SM = P.SUM, G = p.genes, S = p.snap, by = new Map(), made = new Map(), lines = []; let last = 0, acc = [0, 0], at = 0
+  const add = (m, k, v) => m.set(k, (m.get(k) || 0) + v)
+  for (let k = 0; k < G.length; k++) { const x = G[k], d = S[k + 1][1].gp - S[k][1].gp, t = S[k + 1][0] - S[k][0]; let n; if (x.k === 'do' && x.a !== 'AGI') { const a = P.act(x.a), c = (a.combos || [])[x.c || 0]; n = (d < 0 ? 'step ' : '') + nm(x.a) + (c && c.tabs && c.tabs.length ? '+' + c.tabs.map(z => nm(T.items[z[0]]).replace('Summoning_Familiar_', '')).join('+') : '') + (P.earns(x.u) ? ' [GP]' : '') } else n = x.k === 'slots' ? 'slots' : x.k === 'buy' ? 'boost ' + nm(T.boosts[x.g].id || T.boosts[x.g].name || x.g) : x.k === 'item' ? 'item ' + nm(T.items[x.i]) : x.k === 'AGI' || x.a === 'AGI' ? 'AGI' : x.k; if (d < 0) add(by, n, -d); else add(made, n, d)
+    if (d > 0) acc[0] += d; else acc[1] -= d; const L = P.level(S[k + 1][1].xp[SM]); if (S[k + 1][0] - last > (+process.env.EACH || 10) * H || k === G.length - 1) { out('  ' + (S[k + 1][0] / H).toFixed(0).padStart(4) + ' h  Summoning ' + L + '  made ' + (acc[0] / 1e6).toFixed(2) + 'M  spent ' + (acc[1] / 1e6).toFixed(2) + 'M  has ' + (S[k + 1][1].gp / 1e6).toFixed(2) + 'M  block ' + k); acc = [0, 0]; last = S[k + 1][0] } }
+  const show = (m, h) => { out(h, (([...m.values()].reduce((a, b) => a + b, 0)) / 1e6).toFixed(2) + 'M'); for (const [n, v] of [...m].sort((a, b) => b[1] - a[1]).slice(0, +process.env.TOP || 22)) out('   ' + (v / 1e6).toFixed(2).padStart(7) + 'M ' + n) }; show(by, 'SPENT'); show(made, 'MADE')
+}

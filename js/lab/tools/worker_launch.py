@@ -479,4 +479,9 @@ r("console.error('groom', e) } tell();","console.error('groom', e) } if (P.quick
 r("try { P.play(st, t0, g, k, Infinity, steps) } catch (e) { if (!(e instanceof Short) || !steps.length) throw e } finally { P.watch = null; P.pre_ = null } if (!steps.length || b.dt < 0.5) return","""const was = pl.plain && pl.plain[k]; try { P.play(st, t0, g, k, Infinity, steps) } catch (e) {
       if (!(e instanceof Short) || !steps.length && !(was && was !== g)) throw e; if (!steps.length) { const s2 = P.copy(s0); s2.cm = s0.cm; s2.ok = s0.ok; P.did = 0; P.pre_ = s0; try { P.play(s2, t0, was, k, Infinity, steps) } catch (x) { if (!(x instanceof Short)) throw x } }
     } finally { P.watch = null; P.pre_ = null } if (!steps.length || b.dt < 0.5) return""")
+# Dragonhides are bought by the way with GP and Leather, which comes from the shop as well: the GP for one of them with its Leather
+r("const z = P.shop.get(ix.item.get(i)); return z ? z[1] : 0 }))","const z = P.shop.get(ix.item.get(i)); return z ? z[1] + z[4].reduce((s, [j, x]) => s + x * (P.mat[j] || 0), 0) : 0 }))")
+# a long plan gets pieces of eight seconds in strive as well: a try with tablets for its long steps (harness) needs five or six at a time, and in pieces of four, or three after the first search, it never came to an end
+r("best = P.strive(best, Math.min(4, Math.max(1, m.budget - el())))","best = P.strive(best, Math.min(best.T > 360000 ? 8 : 4, Math.max(1, m.budget - el())))")
+r("else if (brisk) best = P.strive(best, 3)","else if (brisk) best = P.strive(best, best.T > 360000 ? 8 : 3)")
 open(p,'w').write(s); print('ok')

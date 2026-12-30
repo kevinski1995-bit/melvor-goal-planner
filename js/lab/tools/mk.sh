@@ -1,0 +1,3 @@
+#!/bin/bash
+# mk.sh <from js> <patches, with commas> <to js, new name> <dist, new name> [template]: patched copy, checks, build. The two targets must not exist yet
+cd /tmp/m17; if [ -e "$3" ] || [ -e "$4" ]; then echo "$3 or $4 exists"; exit 1; fi; cp -r "$1" "$3"; for p in ${2//,/ }; do python3 $p "$3" | tr '\n' ' ' || exit 1; done; for f in search.js planner.js convert.js; do node --check "$3/$f" || exit 1; done; bash lint.sh "$3"; python3 dup.py "$3" | tail -1; python3 over.py "$3" 2>/dev/null | head -1 | cut -c1-160; PLANS=${PLANS:-pl66} FIRSTS=${FIRSTS:-/tmp/m17/lab/firsts66.json} PATCH=/tmp/m17/${5:-pmc139.py} bash mkdisti.sh "/tmp/m17/$3" "/tmp/m17/$4" 2>&1 | tail -1 | cut -c1-160
