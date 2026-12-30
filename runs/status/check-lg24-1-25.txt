@@ -1,0 +1,38 @@
+0 2026-12-30T16:47:37 machine 1
+newb s302 | STAGES 14.7 s first 911.29 | 22.6 s better 902.10 | 33.5 s better 901.51 | 44.5 s better 876.39 | 68.5 s better 864.86 | 93.9 s better 861.42 | 98.5 s better 861.92 | 112 s done 859.97
+newb s302 | FIND same twice | g4 kko | all 90 hop 0 | step 68 of 804 at 37.99 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+newb s302 | FIND same twice | g4 kko | all 90 hop 0 | step 230 of 804 at 111.91 h, takes 0.292 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (17.5 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+newb s302 | FIND same twice | g4 kko | all 90 hop 0 | step 260 of 804 at 157.1 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+newb s302 | FIND same twice | g4 kko | all 90 hop 0 | step 374 of 804 at 314.15 h, takes 0.549 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (32.9 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+newb s302 | FIND tiny step | g4 kko | all 90 hop 0 | step 797 of 804 at 855.44 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+newb s302 | FIND collects too much | g4 kko | all 90 hop 0 | step 99 of 804 at 44.63 h, takes 0.278 h | Bronze_Bar 1537, left over 484, 14 min
+newb s302 | FIND collects too much | g4 kko | all 90 hop 0 | step 246 of 804 at 139.7 h, takes 0.901 h | cleared:Undead_Graveyard 25, left over 25, 54 min
+newb s302 | FIND collects too much | g4 kko | all 90 hop 0 | step 307 of 804 at 273.16 h, takes 0.381 h | Herblore_Potion_IV 685, left over 605, 20 min
+newb s302 | FIND collects too much | g4 kko | all 90 hop 0 | step 381 of 804 at 324.57 h, takes 0.002 h | Adamantite_Bar 61218, left over 23451, 245 min
+newb s302 | FIND earns too much | g4 kko | all 90 hop 0 | step 804 of 804 at 857.43 h, takes 2.539 h | steps for GP 4907 min bring 33614739, 14376025 left at the end
+newb s302 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 189 of 804 at 93.51 h, takes 0.162 h | Crafting_Potion_II: 9 sold at step 189, 9.7 min to collect 293
+newb s302 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 307 of 804 at 273.16 h, takes 0.381 h | Herblore_Potion_IV: 272 sold at step 288, 22.8 min to collect 5574
+newb s302 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 443 of 804 at 386.28 h, takes 0.633 h | Raw_Fanfish: 207 sold at step 442, 38.0 min to collect 7581
+newb s302 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 500 of 804 at 445.36 h, takes 0.234 h | Adamantite_Bar: 1 sold at step 470, 14.0 min to collect 921
+newb s302 | FIND made for nobody | g4 kko | all 90 hop 0 | step 128 of 804 at 60.49 h, takes 0.24 h | Chicken 87.00, 14.4 min
+newb s302 | g4 kko | all 90 | first slots 48>11>47>63>75>94>120 14.7 s 911.3 h, 8 plans, 860.0 h 804 steps (of the first 20: 0 under a minute, 2 twice) | 113 s
+newb s302 | FOUND in 804 steps: [["same twice",13],["tiny step",1],["collects too much",6],["earns too much",1],["sold, then collected",12],["made for nobody",1]]
+newb s302 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 14.7 s, anew 0 s, 114 s of CPU
+newn s302 | STAGES 15 s first 882.12 | 29.2 s better 883.21 | 40.3 s better 871.55 | 69 s better 870.35 | 79.8 s done 869.16
+newn s302 | FIND same twice | g3 st29 | all 90 hop 0 | step 50 of 729 at 28.06 h, takes 0.406 h | differs in gear: MARAUDER until {"t":"gp","qty":209117} (24.4 min), then MARAUDER until {"t":"gp","qty":458140} (35.8 min)
+newn s302 | FIND same twice | g3 st29 | all 90 hop 0 | step 52 of 729 at 29.06 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+newn s302 | FIND same twice | g3 st29 | all 90 hop 0 | step 325 of 729 at 289.03 h, takes 0.547 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (32.8 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+newn s302 | FIND same twice | g3 st29 | all 90 hop 0 | step 327 of 729 at 289.74 h, takes 0.543 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":3063} (32.6 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":31027} (293.7 min)
+newn s302 | FIND tiny step | g3 st29 | all 90 hop 0 | step 207 of 729 at 146.17 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":40003} 8.1 s, n 3.4
+newn s302 | FIND tiny step | g3 st29 | all 90 hop 0 | step 212 of 729 at 157.47 h, takes 0.001 h | MERCHANT until {"t":"gp","qty":1939} 5.3 s, n 2.2
+newn s302 | FIND tiny step | g3 st29 | all 90 hop 0 | step 218 of 729 at 157.5 h, takes 0 h | MERCHANT until {"t":"gp","qty":501} 1.1 s, n 1.0
+newn s302 | FIND tiny step | g3 st29 | all 90 hop 0 | step 719 of 729 at 858.67 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+newn s302 | FIND collects too much | g3 st29 | all 90 hop 0 | step 197 of 729 at 142.65 h, takes 0.9 h | cleared:Undead_Graveyard 25, left over 25, 54 min
+newn s302 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 150 of 729 at 85.33 h, takes 0.162 h | Crafting_Potion_II: 10 sold at step 150, 9.7 min to collect 293
+newn s302 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 500 of 729 at 497.52 h, takes 0.496 h | Rune_Arrows: 16 sold at step 215, 29.8 min to collect 17896
+newn s302 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 602 of 729 at 643.85 h, takes 0.292 h | Magic_Logs: 436 sold at step 558, 17.5 min to collect 4393
+newn s302 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 645 of 729 at 717.53 h, takes 5.574 h | Raw_Cave_Fish: 95 sold at step 561, 334.4 min to collect 5011
+newn s302 | g3 st29 | all 90 | first slots 67>11>47>78>91>105>132 15 s 882.1 h, 5 plans, 869.2 h 729 steps | 80 s
+newn s302 | FOUND in 729 steps: [["same twice",12],["tiny step",4],["collects too much",1],["sold, then collected",7]]
+newn s302 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 15 s, anew 0 s, 82 s of CPU
+
