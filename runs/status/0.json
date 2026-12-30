@@ -1,13 +1,13 @@
 {
- "time": "2026-12-30T19:30",
- "stage": "check",
+ "time": "2026-12-30T19:35",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.6,
- "free": 8.4,
+ "jobs": 1,
+ "load": 6,
+ "free": 8.5,
  "plans": [
-  "18:42:58 item_Diamond_Bolts 39.549 -> 39.549 h 139 blocks 11",
-  "19:07:59 round 0: 594 goals, 30 s each",
-  "19:08:32 item_Diamond_Luck_Potion_I 31.875 -> 31.875 h 34 blocks 330"
+  "19:32:37 round 0: 594 goals, 30 s each",
+  "19:35:08 item_Diamond_Luck_Potion_II 57.413 -> 57.234 h 86 blocks 339 | relay 0.08/11 omit 0.06/13 tidy 0.02/20 sooner 0.01/15 forgo 0.00/3 anneal 0.00/30 kitchen 0.00/1 unload 0.00/0 strive 0.00/16 hoist 0.00/3 trim 0.0",
+  "19:35:12 item_Burning_Madness_Ring 1051.874 -> 1049.671 h 518 blocks 5 | tidy 0.65/15 later 0.18/15 looks 0.16/15 stretch 0.09/18 sooner 0.01/15 trim 0.01/2 kitchen 0.00/2 hoist 0.00/19 forgo 0.00/15 invest 0.00/16 guard"
  ]
 }
