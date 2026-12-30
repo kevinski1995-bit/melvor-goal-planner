@@ -1,0 +1,56 @@
+0 2026-12-30T19:32:43 machine 1
+relb s301 | STAGES 15.4 s first 887.59 | 20.9 s better 884.53 | 30 s better 885.73 | 40.7 s better 883.30 | 59.1 s better 877.05 | 81.9 s better 877.08 | 99.6 s better 872.22 | 113.1 s done 871.72
+relb s301 | FIND bank over full | g4 kko | all 90 hop 0 | step 253 of 770 at 176.86 h, takes 11.434 h | 102 of 101
+relb s301 | FIND same twice | g4 kko | all 90 hop 0 | step 67 of 770 at 38.03 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132393.39480427583,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+relb s301 | FIND same twice | g4 kko | all 90 hop 0 | step 209 of 770 at 115.49 h, takes 2.306 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (138.4 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+relb s301 | FIND same twice | g4 kko | all 90 hop 0 | step 268 of 770 at 192.26 h, takes 0.496 h | differs in stock: Normal until {"t":"item","item":"Normal_Logs","qty":1974} (29.8 min), then Normal until {"t":"item","item":"Normal_Logs","qty":4376} (69.2 min)
+relb s301 | FIND same twice | g4 kko | all 90 hop 0 | step 270 of 770 at 193.91 h, takes 0.026 h | differs in stock sells Bobbys_Pocket 36: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":732} (1.6 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":2467} (5.8 min)
+relb s301 | FIND tiny step | g4 kko | all 90 hop 0 | step 215 of 770 at 120.28 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":30002} 7.2 s, n 2.7
+relb s301 | FIND tiny step | g4 kko | all 90 hop 0 | step 239 of 770 at 162.47 h, takes 0.002 h | MERCHANT until {"t":"gp","qty":1948} 6.6 s, n 2.4
+relb s301 | FIND tiny step | g4 kko | all 90 hop 0 | step 247 of 770 at 162.81 h, takes 0 h | MERCHANT until {"t":"gp","qty":608} 1.5 s, n 1.0
+relb s301 | FIND tiny step | g4 kko | all 90 hop 0 | step 764 of 770 at 866.68 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+relb s301 | FIND collects too much | g4 kko | all 90 hop 0 | step 227 of 770 at 145.26 h, takes 0.901 h | cleared:Undead_Graveyard 25, left over 25, 54 min
+relb s301 | FIND collects too much | g4 kko | all 90 hop 0 | step 336 of 770 at 303.36 h, takes 1.716 h | Coal_Ore 80556, left over 43271, 109 min
+relb s301 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 175 of 770 at 93.83 h, takes 0.162 h | Crafting_Potion_II: 1 sold at step 175, 9.7 min to collect 293
+relb s301 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 455 of 770 at 433.5 h, takes 0.038 h | Raw_Crab: 26 sold at step 452, 2.3 min to collect 81
+relb s301 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 484 of 770 at 455.3 h, takes 0.231 h | Adamantite_Bar: 5 sold at step 450, 13.9 min to collect 905
+relb s301 | FIND sold, then collected | g4 kko | all 90 hop 0 | step 512 of 770 at 485.28 h, takes 0.396 h | Mithril_Bar: 1 sold at step 452, 23.7 min to collect 2478
+relb s301 | g4 kko | all 90 | first slots 48>12>47>65>81>96>123 15.4 s 887.6 h, 8 plans, 871.7 h 770 steps (of the first 20: 0 under a minute, 1 twice) | 114 s
+relb s301 | FOUND in 770 steps: [["bank over full",1],["same twice",16],["tiny step",4],["collects too much",2],["sold, then collected",11]]
+relb s301 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 15.4 s, anew 0 s, 115 s of CPU
+relw s301 | STAGES 3.1 s first 60.06 | 9.9 s better 59.94 | 15.7 s better 58.33 | 22.6 s better 57.18 | 28.2 s better 56.08 | 33.2 s better 55.17 | 38.6 s better 54.51 | 44 s better 54.37 | 49.5 s better 53.77 | 54.7 s better 53.57 | 59.7 s better 53.49 | 64.8 s better 52.93 | 70 s better 52.81 | 74.9 s better 52.75 | 79 s done 52.75
+relw s301 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 34 of 98 at 6.3 h, takes 0.136 h | differs in stock: Copper_Ore&Iron_Ore until {"t":"item","item":"Copper_Ore","qty":326} (8.2 min), then Copper_Ore&Iron_Ore until {"t":"item","item":"Copper_Ore","qty":363} (1.7 min)
+relw s301 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 75 of 98 at 28.21 h, takes 0.03 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2248} (1.8 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2492} (0.8 min)
+relw s301 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 76 of 98 at 28.24 h, takes 0.014 h | differs in inp,each sells Raw_Magic_Fish 118: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2492} (0.8 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":12194} (32.3 min)
+relw s301 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 77 of 98 at 28.25 h, takes 0.539 h | differs in inp,each sells Raw_Magic_Fish 125: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":12194} (32.3 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":14261} (6.9 min)
+relw s301 | FIND collects too much | g4 kko | Summoning 80 hop 0 | step 6 of 98 at 0.4 h, takes 0.262 h | Stardust 16, left over 10, 10 min
+relw s301 | FIND collects too much | g4 kko | Summoning 80 hop 0 | step 74 of 98 at 26.94 h, takes 1.262 h | Raw_Cave_Fish 1804, left over 581, 49 min
+relw s301 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 41 of 98 at 7.81 h, takes 1.546 h | Raw_Fanfish: 558 sold at step 30, 92.7 min to collect 1387
+relw s301 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 74 of 98 at 26.94 h, takes 1.262 h | Raw_Cave_Fish: 184 sold at step 49, 75.7 min to collect 1553
+relw s301 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 10 of 98 at 1.5 h, takes 0.148 h | Astrology to 44, needed 40, 33 min in all
+relw s301 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 46 of 98 at 12.56 h, takes 0.078 h | Mining to 43, needed 30, 21 min in all
+relw s301 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 56 of 98 at 13.32 h, takes 1.197 h | Fishing to 93, needed 85, 72 min in all
+relw s301 | g4 kko | Summoning 80 | first 3.1 s 60.1 h, 15 plans, 52.7 h 98 steps (of the first 20: 2 under a minute, 4 twice) | 79 s
+relw s301 | FOUND in 98 steps: [["same twice",8],["collects too much",2],["sold, then collected",2],["trains more than needed",3]]
+relw s301 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 4, slowest first plan 3.1 s, anew 0 s, 81 s of CPU
+reln s301 | STAGES 11 s first 258.65 | 16.1 s better 254.95 | 29.6 s better 245.06 | 37.5 s better 241.21 | 53.1 s better 238.41 | 56.7 s better 239.55 | 64.4 s better 237.40 | 69 s done 237.19
+reln s301 | FIND bank over full | g1 st29 | all 70 hop 0 | step 275 of 362 at 158.68 h, takes 0.033 h | 108 of 107
+reln s301 | FIND bank over full | g1 st29 | all 70 hop 0 | step 276 of 362 at 158.71 h, takes 0.039 h | 108 of 107
+reln s301 | FIND bank over full | g1 st29 | all 70 hop 0 | step 331 of 362 at 206.41 h, takes 5.274 h | 108 of 107
+reln s301 | FIND same twice | g1 st29 | all 70 hop 0 | step 12 of 362 at 1.44 h, takes 0.107 h | differs in gear,easy: MARAUDER until {"t":"gp","qty":126221} (6.4 min), then MARAUDER until {"t":"gp","qty":333436} (25.7 min)
+reln s301 | FIND same twice | g1 st29 | all 70 hop 0 | step 166 of 362 at 82.9 h, takes 0.08 h | differs in stock: Rune_Essence until {"t":"item","item":"Rune_Essence","qty":461} (4.8 min), then Rune_Essence until {"t":"item","item":"Rune_Essence","qty":24519} (325.2 min)
+reln s301 | FIND same twice | g1 st29 | all 70 hop 0 | step 233 of 362 at 126.64 h, takes 0.537 h | differs in gear,food,ch,combo,meal: dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_1","qty":1} (32.2 min), then dungeon:StrongholdOfTheUndead/Standard:Magic until {"t":"item","item":"Undead_Enhancement_3","qty":1} (99.8 min)
+reln s301 | FIND same twice | g1 st29 | all 70 hop 0 | step 317 of 362 at 192.36 h, takes 10.689 h | differs in easy,tabs,leave: combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":725206.715,"level":69} (641.4 min), then combat:GiantCrab:Block until {"t":"xp","skill":"Defence","xp":737627,"level":70} (12.8 min)
+reln s301 | FIND tiny step | g1 st29 | all 70 hop 0 | step 106 of 362 at 39.03 h, takes 0.001 h | Iron_Throwing_Knife until {"t":"xp","skill":"Smithing","xp":28884.372335215794,"level":37} 5.0 s, n 2.5
+reln s301 | FIND tiny step | g1 st29 | all 70 hop 0 | step 271 of 362 at 157.71 h, takes 0.001 h | combat:HillGiant:Block until {"t":"xp","skill":"Defence","xp":30460.5516,"level":38} 3.7 s, n 0.3
+reln s301 | FIND collects too much | g1 st29 | all 70 hop 0 | step 229 of 362 at 125.28 h, takes 0.712 h | cleared:Undead_Graveyard 25, left over 25, 43 min
+reln s301 | FIND collects too much | g1 st29 | all 70 hop 0 | step 240 of 362 at 130.81 h, takes 0.144 h | Maple_Logs 91, left over 175, 9 min
+reln s301 | FIND sold, then collected | g1 st29 | all 70 hop 0 | step 184 of 362 at 102.44 h, takes 0.369 h | Silver_Ore: 226 sold at step 122, 22.1 min to collect 848
+reln s301 | FIND sold, then collected | g1 st29 | all 70 hop 0 | step 279 of 362 at 158.82 h, takes 0.396 h | Coal_Ore: 3 sold at step 122, 23.7 min to collect 12856
+reln s301 | FIND sold, then collected | g1 st29 | all 70 hop 0 | step 338 of 362 at 212.97 h, takes 0.018 h | Gold_Ore: 43 sold at step 293, 1.1 min to collect 279
+reln s301 | FIND sold, then collected | g1 st29 | all 70 hop 0 | step 346 of 362 at 220.12 h, takes 0.369 h | Dragon_Arrows: 3417 sold at step 293, 22.1 min to collect 241
+reln s301 | FIND made for nobody | g1 st29 | all 70 hop 0 | step 346 of 362 at 220.12 h, takes 0.369 h | Dragon_Arrows 241.00, 22.1 min
+reln s301 | FIND made for nobody | g1 st29 | all 70 hop 0 | step 50 of 362 at 20.17 h, takes 2.179 h | Barbarian_Gloves 1.00, 130.7 min
+reln s301 | g1 st29 | all 70 | first slots 67>87 11 s 258.6 h, 8 plans, 237.2 h 362 steps (of the first 20: 1 under a minute, 1 twice) | 69 s
+reln s301 | FOUND in 362 steps: [["bank over full",3],["same twice",4],["tiny step",2],["collects too much",2],["sold, then collected",4],["made for nobody",2]]
+reln s301 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 11 s, anew 0 s, 71 s of CPU
