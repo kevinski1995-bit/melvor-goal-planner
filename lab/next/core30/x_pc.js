@@ -1,0 +1,7 @@
+'use strict'
+/* combat potions for block BL: gain in rate, how many, what they cost (now) and save, minutes */
+module.exports = ({ P, p, T, out, nm, H, f }) => {
+  const BL = (process.env.BL || '').split(',').filter(Boolean).map(Number); P.estimate(p.snap[0][1]); out(f.split('/').pop(), (p.T / H).toFixed(3))
+  for (const k of BL) { const x = p.genes[k], d = p.snap[k + 1][0] - p.snap[k][0], s = p.snap[k][1], a = P.act(x.a), lv = P.levels(s), eq = P.worn(s), ek = eq.join(','), v = P.vars[x.c || 0], r0 = P.bouted(s, a, lv, eq, ek, () => 1, x.c || 0); out('  ', k, nm(x).slice(0, 70), (d / H).toFixed(2), 'h', 'kill/h', r0 && (r0.kps * H).toFixed(1), 'need', r0 && r0.need, 'cf', P.cf); if (!r0) continue; const w0 = P.worth(a, r0, x.u) / (1 + (r0.need || 0) * P.cf), l = []
+    for (let n = 0; n < T.cpots.length; n++) { const i = T.cpots[n].i, c = P.vary(v, { pot: n }), r = P.bouted(s, a, lv, eq, ek, () => 1, c); if (!r) continue; const w = P.worth(a, r, x.u) / (1 + (r.need || 0) * P.cf), m = w / w0; let q = 0; for (const z of r.neg) if (r.it[z] === i) q -= r.iq[z]; if (!(m > 1.002)) continue; const D = d / m, t = P.during(s, () => P.now(s, i, q * D)); l.push([d - D - t, T.items[i].split(':').pop(), m, q * D, (d - D) / 60, t / 60]) }
+    for (const z of l.sort((a, b) => b[0] - a[0]).slice(0, 12)) out('      ', z[1].padEnd(30), 'rate x' + z[2].toFixed(3), Math.round(z[3]) + ' potions', 'save ' + z[4].toFixed(0) + ' min, cost ' + z[5].toFixed(0) + ' min') } }

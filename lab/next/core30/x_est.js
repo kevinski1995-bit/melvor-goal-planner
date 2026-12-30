@@ -1,0 +1,9 @@
+'use strict'
+/* what the estimate of combos_ for one block (K) is made of */
+module.exports = ({ P, p, T, I, out, nm, H, f, d }) => {
+  const S = P.SUM, short = s => String(s).split(':').pop().replace('Summoning_Familiar_', ''), k = +process.env.K, x = p.genes[k], a = P.tier(p.snap[k][1], x.a), s = p.snap[k][1], D = p.snap[k + 1][0] - p.snap[k][0]
+  const cost = P.costs(p, k), price = P.worth_ ? new Map(P.worth_.xp.map(z => [z[0], z[2]])) : cost.xp, gr = P.gearFor(s, a, 0, x.u); out(f.split('/').pop(), 'block', k, x.a, JSON.stringify(x.u), (D / H).toFixed(2) + ' h', 'price per Summoning XP', price.get(S), 'Summoning', P.level(s.xp[S]), 's per GP', cost.gp)
+  const v0 = P.worth(a, P.rec(s, a, 0, gr), x.u)
+  a.combos.forEach((c, n) => { if (process.env.C && !process.env.C.split(',').includes(String(n))) return; const r = P.rec(s, a, n, gr), v = P.worth(a, r, x.u); const parts = []; let w = 1; for (const z of r.neg) if (z !== r.fd) { const q = P.price_(p, cost, r.it[z], -r.iq[z] * D); parts.push(short(T.items[r.it[z]]) + ' ' + (-r.iq[z] * D).toFixed(0) + ' at ' + q.toPrecision(3) + ' s = ' + (-r.iq[z] * D * q / H).toFixed(2) + ' h'); w += -r.iq[z] * q } for (const [q, y] of r.xp2) { parts.push('XP ' + short(T.skills[q]) + ' ' + (y * D / 1000).toFixed(0) + 'k = ' + (y * D * (price.get(q) || 0) / H).toFixed(2) + ' h'); w -= y * (price.get(q) || 0) }
+    const lv = Math.max(0, ...c.tabs.map(z => P.X(z[2]))) - s.xp[S]; out('  c', n, c.name, 'v/v0', (v / v0).toFixed(3), 'w', w.toFixed(3), '|', parts.join(', '), '| reqs', (P.ulock(s, c.reqs) / H).toFixed(2) + ' h', JSON.stringify(c.reqs), 'level', (lv > 0 ? 0.5 * lv * (price.get(S) || 0) / H : 0).toFixed(2) + ' h', 'sum', ((D * v0 / v * w + P.ulock(s, c.reqs) + (lv > 0 ? 0.5 * lv * (price.get(S) || 0) : 0)) / H).toFixed(2)) })
+}

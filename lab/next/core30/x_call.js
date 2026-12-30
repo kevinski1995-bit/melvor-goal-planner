@@ -1,0 +1,4 @@
+'use strict'
+/* one kind of move of the search on a long plan: CALL=sprees SECS=60 (ROUNDS times): what it brings */
+module.exports = ({ P, p, T, out, nm, H, f, d }) => { if (process.env.LOGP) P.pavelog = l => out('   ', ...l); const M = process.env.CALL, S = +(process.env.SECS || 30), v = process.env.VAIN === 'set' ? new Set() : process.env.VAIN === 'weak' ? new WeakMap() : new Map(); for (let r = 0; r < +(process.env.ROUNDS || 1); r++) { const t0 = Date.now(), T0 = p.T, q = P[M](p, S, v); out(M, r, (T0 / H).toFixed(3), '->', (q.T / H).toFixed(3), ((T0 - q.T) / 60).toFixed(1) + ' min', ((Date.now() - t0) / 1000).toFixed(1) + ' s', v.size, v.part || ''); p = q }
+  if (process.env.OUT) { const C = new (require(process.argv[3] + 'convert.js').Conv)(T); require('fs').writeFileSync(process.env.OUT, JSON.stringify({ ...d, seconds: p.T, genes: p.genes.map(x => C.to(x)) })) } }

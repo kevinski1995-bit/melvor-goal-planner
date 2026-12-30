@@ -1,0 +1,7 @@
+'use strict'
+/* where Summoning experience could come from at the steps that give it (SK other skill): the steps with more than MIN minutes that bring it, and at each of them the TOP best sources by the prices of that moment */
+module.exports = ({ P, p, T, I, out, nm, H }) => {
+  P.offer(); const S = T.skills.indexOf('melvorD:' + (process.env.SK || 'Summoning')), min = +(process.env.MIN || 30), top = +(process.env.TOP || 12), only = (process.env.AT || '').split(',').filter(z => z).map(Number)
+  p.genes.forEach((x, k) => { const d = p.snap[k + 1][0] - p.snap[k][0], y = p.snap[k + 1][1].xp[S] - p.snap[k][1].xp[S]; if (only.length ? !only.includes(k) : !(y > 0 && d > 60 * min)) return; const a = x.a === 'AGI' ? null : P.act(x.a); out(k, (p.snap[k][0] / H).toFixed(1) + ' h', nm(x).slice(0, 60), (d / 60).toFixed(0) + ' min', (y / 1000).toFixed(0) + 'k', (y / d * 3.6).toFixed(1) + 'k/h', a && a.combos ? a.combos[x.c || 0].name : '')
+    if (!only.length && k !== +process.env.BIG) return; P.look(p); P.glance(p, k); const st = p.snap[k][1], l = P.src(st, 'xp', S).slice().sort((a, b) => a[1] - b[1]); out('   sources', l.length); for (const z of l.slice(0, top)) out('     ', (3.6 / z[1]).toFixed(1) + 'k/h', z[0].key, z[3] ? (z[0].combos ? z[0].combos[z[3]].name : '+' + z[3]) : '', 'lacks', JSON.stringify(z[2].filter(r => !P.has(st, r))).slice(0, 120), 'unlock', P.ulock(st, z[2]) < 1e12 ? (P.ulock(st, z[2]) / 60).toFixed(0) + ' min' : 'no') })
+}

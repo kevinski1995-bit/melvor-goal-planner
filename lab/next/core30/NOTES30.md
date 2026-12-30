@@ -28,3 +28,13 @@ Jeder Patch nimmt den Ordner als Argument; jeder Schritt bekam einen eigenen Ord
 4. rn12 (Cloud, tag lg23, Befehl 12) lief bei der Pause noch, Teile holen mit mon3.sh, bessere Pläne mit take4.py nach pl67/np67 (108 bessere Pläne liegen in np67.tgz).
 5. Drei Hinweise aus dem Vollversionstest: langsame GP-Steps am Anfang (Raw Blowfish, Teak), Crafting 90 mit vielen kleinen Käufen, Thieving Gloves im Marauder-Step (`wasteful` bei gesperrten Tablets).
 6. Danach Firsts, Seed-Prüfung, LOOK-Scan, Auslieferung.
+
+## Stand 30.12. 17:40 CET (kko 16:16 CET: etwa 5 Cloud-Sitzungen, Teile 0, 1, 11)
+
+Kette nach js65c: `p63a.py <js> a268` (js66a, die vier Änderungen aus 0.5.30) -> p66a (js67a, `lessen`: Training wird gekürzt, wenn Tablets die XP bringen) -> p66b (js67b, `likewise`, `quarry`) -> p66c (js67c, Cape rückt mit Firemaking nach hinten, `athand`) -> p67a (quickpay auch für GP-Steps mit fester Dauer) -> p67b (`ungloved` nach Namensteilen) -> p67c (Dragonhides samt Leather nebenbei gekauft: T.chained, `byway`) -> p67d (packpays/wasteful fragen nach der wirklich gespielten Variante) -> p67e (gloveless mit 60 s Spielraum) = js68a.
+Vorlage pmc136 (Preis einer Hide samt Leather). Bau: `PLANS=pl66 FIRSTS=/tmp/m17/lab/firsts66.json PATCH=/tmp/m17/pmc136.py bash mkdisti.sh <js> <dist>`. dist_227 = js68a.
+Pläne: pl68 = pl67 mit rebase.js unter js68a nachgespielt (154 mit Hides umgebaut, Liste hides.txt).
+
+Messwerte: lg29 (js66a gegen 0.5.30, 258 Läufe): h -10.0 %, k -6.8, r -6.8, f -4.9, alle übrigen +-1 %. js67c vier volle Läufe: 411.8 / 373.1 / 419.6 / 374.0 h (101, 102, 104, 5).
+
+p68a (js68b, Versuch): Gloves mit Charges mitten im Step nachkaufen. Pläne haben 107 bis 158 statt 360 bis 450 Genes, werden aber länger: 421 / 478 / 442 / 457 h. p68b senkt die Schwelle von `lengthy`. pmc137 gibt dem Mod `b.pairs`.

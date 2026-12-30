@@ -1,0 +1,5 @@
+'use strict'
+/* harness with a log of its tries: SECS */
+module.exports = ({ P, p, T, out, nm, H }) => { P.estimate(p.snap[0][1]); const t0 = Date.now(), el = () => ((Date.now() - t0) / 1000).toFixed(1), rp = P.repair, qt = P.quote; let tq = 0, nq = 0, inr = false; P.quote = function (...a) { const t = Date.now(), r = qt.apply(this, a); if (!inr) { const d = Date.now() - t; tq += d; if (d > 20) nq++ } return r }
+  P.repair = function (q, l, k, n) { const t = Date.now(), i = inr; inr = true; const r = rp.call(this, q, l, k, n); inr = i; if (!i) out(el(), 'repair', r ? 'OK ' + (q.T / H).toFixed(2) : 'no', 'from', k, 'fixes', n, (Date.now() - t) + ' ms', 'prices so far', tq, 'ms', nq, r ? '' : JSON.stringify(q.why && { kind: q.why.kind, what: q.why.kind === 'item' ? T.items[q.why.what] : q.why.what, k: q.why.k, of: q.genes.length }).slice(0, 120)); return r }
+  const q = P.harness(p, Date.now() + 1000 * (+process.env.SECS || 50)); out('done', el(), (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2)) }

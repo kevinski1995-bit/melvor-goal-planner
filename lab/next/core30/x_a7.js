@@ -1,0 +1,3 @@
+'use strict'
+module.exports = ({ P, p, T, out, nm, H, f }) => { P.estimate(p.snap[0][1]); const t = (n, genes) => { const q = P.clone(p); q.genes = genes; const le = P.leash; P.leash = 0; const ok = P.repair(q, p.T + 20 * H, 30, 200); P.leash = le; out(n, ok ? (q.T / H).toFixed(2) + ' h' : 'no ' + JSON.stringify(q.why && q.why.kind)); if (ok) { let r = P.strive(q, 6); out('   strive', (r.T / H).toFixed(2)); return r } return null }
+  out((p.T / H).toFixed(2)); const g = p.genes; t('without tasks and packs', [...g.slice(0, 36), ...g.slice(41)].filter(x => !(x.k === 'item' && /Resupply/.test(T.items[x.i])))); t('without tasks, pack stays', [...g.slice(0, 39), ...g.slice(41)]); let r = P.strive(p, 6); out('strive on the plan itself', (r.T / H).toFixed(2)) }

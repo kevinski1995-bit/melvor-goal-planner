@@ -1,0 +1,3 @@
+'use strict'
+/* groom with much time on a finished plan: which part of it still gains */
+module.exports = ({ P, p, T, I, out, nm, H, f }) => { let q = p; const t0 = Date.now(); for (const n of ['betimes', 'waste', 'pieces', 'purpose', 'gather', 'lazy', 'useless']) { const r = n === 'gather' ? P.gather(q, 5, 1e9) : n === 'lazy' ? P.lazy(q, 5, 1e9, 300) : P[n](q, 5); if (r !== q) { out('  ', f.split('/').pop(), n, (q.T / H).toFixed(3), '->', (r.T / H).toFixed(3), q.genes.length, '->', r.genes.length); q = r } } out(f.split('/').pop(), (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), ((Date.now() - t0) / 1000).toFixed(1) + ' s') }

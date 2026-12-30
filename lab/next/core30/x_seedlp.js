@@ -1,0 +1,8 @@
+'use strict'
+/* rates of everything the goal asks for from every thief's victim and every foe at the blocks AT=k,k (or at shares F=0.2,0.5 of the time): written to OUT as JSON for the linear program (seedlp.py) */
+module.exports = ({ P, p, T, out, nm, H }) => {
+  const sh = s => String(s).replace(/melvor[A-Z]\w*:/g, ''), S = p.snap, G = P.goal.items, N = p.genes.length, ks = process.env.AT ? process.env.AT.split(',').map(Number) : (process.env.F || '0.1,0.25,0.5,0.75,0.95').split(',').map(f => S.findIndex(z => z[0] >= +f * p.T)), res = []
+  for (const k of ks) { const st = P.copy(S[k][1]), L = []; for (const b of T.acts) { if (!T.tiers[b.key] || b.skill !== 13 && b.kind !== 'combat') continue; const a = P.tier(st, b.key); if (!a || a.reqs && a.reqs.some(r => !P.has(st, r))) continue
+      for (let c = 0; c < Math.min(16, (a.combos || [0]).length || 1); c++) { try { const g = P.gearFor(st, a, c, ['have', G[0][0], 1e9]), r = P.rec(st, a, c, g), y = {}; let any = false; for (let n = 0; n < r.n; n++) if (r.iq[n] > 0 && G.some(z => z[0] === r.it[n])) { y[sh(T.items[r.it[n]])] = r.iq[n] * H; any = true } if (any) L.push({ a: sh(b.key) + (c ? '+' + sh(a.combos[c].name || c) : ''), y, xp: r.xp ? r.xp[13] * H : 0, gp: r.gp * H }) } catch (e) { } } }
+    res.push({ k, h: S[k][0] / H, th: P.level(st.xp[13]), has: Object.fromEntries(G.map(([i]) => [sh(T.items[i]), st.items[i]])), L }); out('at', k, (S[k][0] / H).toFixed(1), 'h Thieving', P.level(st.xp[13]), 'sources', L.length) }
+  require('fs').writeFileSync(process.env.OUT, JSON.stringify({ T: p.T / H, goal: Object.fromEntries(G.map(([i, q]) => [sh(T.items[i]), q])), res })) }

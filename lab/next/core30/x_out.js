@@ -1,0 +1,3 @@
+'use strict'
+/* what outlay of the steps AT=k,k is made of: every input with its amount, the price by the plan (costof), the static one (unit) */
+module.exports = ({ P, p, T, out, nm, H }) => { const S = p.snap, sh = s => String(s).replace(/melvor[A-Za-z]*:/g, ''); P.look(p); for (const k of (process.env.AT || '').split(',').map(Number)) { const x = p.genes[k], A = S[k][1].items, B = S[k + 1][1].items; out(k, nm(x), ((S[k + 1][0] - S[k][0]) / H).toFixed(2), 'h, outlay', (P.outlay(p, k) / H).toFixed(2), 'h'); for (let i = 0; i < P.nI; i++) { const q = A[i] - B[i]; if (q > 0.5) out('    ', sh(T.items[i]), q.toFixed(0), 'costof', P.costof(p, i).toFixed(2), 'unit', P.unit(i).toFixed(2), '=', (q * P.costof(p, i) / H).toFixed(2) + 'h') } } }

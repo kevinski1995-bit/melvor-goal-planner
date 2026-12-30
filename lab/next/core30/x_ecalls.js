@@ -1,0 +1,7 @@
+'use strict'
+/* how often P.earners is asked during SEC= seconds of the usual search, for how many states, and what other keys would cost */
+module.exports = ({ P, p, T, out, H }) => {
+  const f = P.earners.bind(P), S = new WeakSet(), W = new Set(), M = new Set(), Q = new Set(), O = new Set(); let n = 0, d = 0, ms = 0, miss = 0; const th = T.acts.filter(a => a.kind === 'thieving').map(a => a.mid ?? -1), g = T.acts.filter(a => a.kind !== 'combat' && a.mid >= 0).map(a => a.mid)
+  P.earners = st => { n++; if (!S.has(st)) { S.add(st); d++ } const k0 = P.earn_ ? P.earn_.size : 0, t0 = performance.now(), r = f(st); ms += performance.now() - t0; const k = P.levels(st).map(l => l < 8 ? l : 8 + (l >> 2)).join() + '|' + st.own.join('') + '|' + Array.from(st.marks, m => m < 1 ? 0 : m < 16 ? 1 : m < 46 ? 2 : m < 91 ? 3 : 4).join(''); O.add(k); const w = k + '|' + P.worn(st).k; W.add(w); const m = th.map(i => i < 0 ? 0 : P.level(st.mxp[i]) >> 4).join(''); M.add(w + '|' + m); Q.add(w + '|' + g.map(i => P.level(st.mxp[i]) >> 4).join('')); return r }
+  const t0 = Date.now(), s = +process.env.SEC || 10; P.strive(p, s, () => {}); out('strive', ((Date.now() - t0) / 1000).toFixed(1), 's: calls', n, 'states', d, 'time in it', ms.toFixed(0), 'ms; keys as now', O.size, '+ gear', W.size, '+ thieving masteries/16', M.size, '+ all masteries/16', Q.size, 'mids', th.filter(x => x >= 0).length, g.length)
+}

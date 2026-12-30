@@ -1,0 +1,8 @@
+'use strict'
+/* mastery experience: when a long plan gets what raises it (items, pets, obstacles, pillars), and in how many of its hours it is really at work */
+module.exports = ({ P, p, T, out, nm, H }) => { const S = p.snap, N = p.genes.length, sh = s => String(s).replace(/melvor[A-Z]\w*:/g, '')
+  const names = (process.env.WHAT || 'Ancient_Ring_Of_Mastery,Clown_Hat,Dragon_Enhancement_2,Dragon_Enhancement_2_Augmented,Dragon_Enhancement_Superior,Ty,Saki,PillarofSkilling,BoulderMove,TreeHang,TreeClimb,WaterJump,WaterTrap,ALovelyJog,LavaJump,Maximum_Skillcape,Golbin_Mask,Warm_Beanie').split(',')
+  for (const w of names) { const it = T.items.findIndex(x => sh(x) === w), b = T.boosts ? T.boosts.findIndex(x => sh(x.key || x.id || x.name || '').split(':').pop() === w) : -1; let at = null, use = 0, tot = 0, first = null, own = null
+    for (let k = 0; k < N; k++) { const D = S[k + 1][0] - S[k][0], st = S[k][1], x = p.genes[k]; if (it >= 0 && at === null && S[k + 1][1].items[it] > 0) at = S[k + 1][0]; if (b >= 0 && own === null && S[k + 1][1].own[b]) own = S[k + 1][0]; if (!(D > 0) || x.k !== 'do') continue; tot += D; if (it >= 0 && x.a !== 'AGI') { const a = P.act(x.a); if (a.kind === 'combat') continue; let g = []; try { g = P.gearFor(st, P.tier(st, x.a), x.c || 0, x.u) } catch (e) { } if (g.some && g.some(q => (Array.isArray(q) ? q[0] : q) === it || sh(T.items[q]) === w)) { use += D; if (first === null) first = S[k][0] } } else if (b >= 0 && st.own[b]) use += D }
+    out(w.padEnd(32), 'item', it, 'own', b, 'there at', at === null ? own === null ? '-' : (own / H).toFixed(1) : (at / H).toFixed(1), 'h; at work', (use / H).toFixed(1), 'of', (tot / H).toFixed(1), 'h', first === null ? '' : 'from ' + (first / H).toFixed(1)) }
+}

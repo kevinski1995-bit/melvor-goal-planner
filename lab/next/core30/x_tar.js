@@ -1,0 +1,3 @@
+'use strict'
+/* tarry with SECS: before, after, every try */
+module.exports = ({ P, p, T, out, nm, H, f }) => { P.estimate(p.snap[0][1]); const st = { from: p.T, tried: 0, ok: 0, hoped: 0, log: (t, z, q, p) => out('    try', t ? ((t - p.T) / 60).toFixed(1) + ' min' : 'no ' + (q.why ? q.why.kind + ' ' + (T.items[q.why.what] || q.why.what) + ' at block ' + q.why.k : ''), 'hoped', (z.hope / 60).toFixed(0), 'block', z.k, nm(p.genes[z.k]).slice(0, 50), '->', z.b, (100 * z.f).toFixed(0) + '% at', z.m, 'of', p.genes.length) }, t = Date.now(), q = P.tarry(p, +process.env.SECS || 5, st); out(f.split('/').pop(), (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), 'h', Date.now() - t, 'ms', st.tried, 'tried', st.ok, 'ok') }

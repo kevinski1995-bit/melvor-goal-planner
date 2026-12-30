@@ -1,0 +1,3 @@
+'use strict'
+/* what `useless` takes away from a stored plan */
+module.exports = ({ P, p, T, out, nm, H }) => { const t = Date.now(), T0 = p.T, was = new Set(p.genes); const q = P.useless(p, +(process.env.SECS || 20)), left = new Set(q.genes); out('before', (T0 / H).toFixed(3), 'after', (q.T / H).toFixed(3), 'genes', p.genes.length, '->', q.genes.length, ((Date.now() - t) / 1000).toFixed(1) + ' s', JSON.stringify(P.useless_)); let n = 0; p.genes.forEach((x, k) => { if (!left.has(x) && n++ < 60) out('  gone', k, (p.snap[k][0] / H).toFixed(1) + 'h', nm(x).slice(0, 60), 'paid', Math.round((P.funds(p.snap[k][1]) - P.funds(p.snap[k + 1][1])) / 1000) + 'k') }) }

@@ -1,0 +1,4 @@
+'use strict'
+module.exports = ({ P, p, T, out, H }) => {
+  p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || !x.c) return; const st = p.snap[k][1], a = P.tier(st, x.a), w = P.what(st, a, x.c, new Set(), x.u), j = P.ungloved(a, x.c); out('what', w, a.combos[w].name, 'ungloved of x.c', j, 'e', x.e, JSON.stringify(x).slice(0, 200)); const q = P.clone(p); q.genes = p.genes.slice(); q.genes[k] = { ...x, c: j, e: x.e }; const ok = P.repair(q, p.T + 3600, k, 40); out('ok', ok, ok ? (q.T - p.T).toFixed(0) + ' s' : JSON.stringify(q.why), q.genes.length); const q2 = P.clone(p); q2.genes = p.genes.slice(); q2.genes[k] = { ...x, c: 0, e: undefined }; const ok2 = P.repair(q2, p.T + 3600, k, 40); out('plain ok', ok2, ok2 ? (q2.T - p.T).toFixed(0) + ' s' : JSON.stringify(q2.why)); const a1 = q.snap && q.snap[q.snap.length - 1], b1 = q2.snap && q2.snap[q2.snap.length - 1]; out('gloves left', a1 && a1[1].items[736], b1 && b1[1].items[736], P.play && '') })
+}

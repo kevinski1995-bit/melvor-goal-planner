@@ -1,0 +1,1 @@
+module.exports = ({ P, p, T, out, nm, H }) => { const SK = T.skills.map(s => s.replace(/^.*:/, '')); for (const n of (process.env.SK || 'Smithing').split(',')) { const s = SK.indexOf(n), l = P.src_.xp.get(s) || []; out(n, l.length, l.slice(0, 60).map(z => z[0].key.replace(/^.*:/, '') + '+' + (z[3] || 0) + ' ' + z[1].toExponential(1) + ' L' + z[0].level).join(' | ')) } }

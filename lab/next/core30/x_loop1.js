@@ -1,0 +1,6 @@
+'use strict'
+/* x_loop1.js <js/> <folder> <goal> [fix no]: stops the repair at a given fix and says what the block at fault asks for (combat: what is worn, prayers, potions) */
+const [, , J, D, g, at = 60] = process.argv, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), H = 3600; T.loot = T.stock = 1800; const C = new Conv(T), d = JSON.parse(fs.readFileSync(D + '/' + g + '.json')), G = T.goals[d.goal], P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; P.estimate()
+const p = P.plan(d.genes.map(x => C.from(x))); let n = 0; const m = P.mend
+P.mend = function (pl, z) { if (++n >= +at) { const x = pl.genes[z.k], st = (pl.snap[z.k] || [])[1]; console.log(JSON.stringify({ ...z, st: 0, at: 0, list: z.list && z.list.length }).slice(0, 400)); console.log('gene', JSON.stringify(x).slice(0, 700)); const a = this.act(x.a); console.log('act', JSON.stringify(a, (k, v) => Array.isArray(v) && v.length > 12 ? 'A' + v.length : v).slice(0, 900)); if (st) console.log('prayer level', this.level(st.xp[21]), 'xp', st.xp[21], 'hp', this.level(st.xp[19])); const c = a.combos && a.combos[x.c || 0]; console.log('combo', JSON.stringify(c).slice(0, 600)); process.exit() } return m.call(this, pl, z) }
+console.log(P.repair(p, Infinity, 0, 3000), n)

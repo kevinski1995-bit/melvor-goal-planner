@@ -1,0 +1,7 @@
+'use strict'
+/* the recipes of a tablet (TAB=Ent) at hour AT of the plan: material per tablet, seconds to get it with the best source as it is estimated and as it plays (N tablets) */
+module.exports = ({ P, p, T, out, H }) => {
+  const nm = s => String(s).replace(/melvor[A-Za-z]*:/g, ''), k = Math.max(0, p.snap.findIndex(z => z[0] >= H * (+process.env.AT || 240))), st = p.snap[k][1], tab = T.items.findIndex(i => i.endsWith('Familiar_' + (process.env.TAB || 'Ent'))), N = +process.env.N || 20000; P.glance(p, k); out('at step', k, 'Woodcutting', P.level(st.xp[14]), 'Fishing', P.level(st.xp[5]), 'Mining', P.level(st.xp[9]), 'Summoning', P.level(st.xp[P.SUM]), 'has', Math.round(st.items[tab]))
+  for (const a of T.acts) { if (a.kind !== 'artisan' || !a.out.length || a.out[0][0] !== tab) continue; const r = P.rec(st, a, 0, P.gearFor(st, a, 0, ['have', tab, 1])); if (!r) { out(nm(a.key || a.name), 'no'); continue } const q = P.item(r, tab), L = []; for (let n = 0; n < r.n; n++) if (r.iq[n] < 0) L.push([r.it[n], -r.iq[n] / q])
+    out(nm(a.key || a.name), 'making', (1 / q).toFixed(2), 's a tablet, GP', (-r.gp / q).toFixed(0), L.map(([i, w]) => { const s = (P.src(st, 'item', i) || []).filter(z => z[1] < 1e9).sort((x, y) => x[1] - y[1])[0]; return `${nm(T.items[i])} ${w.toFixed(3)} (${Math.round(st.items[i])} there, ${s ? (s[1] * w).toFixed(2) + ' s by ' + nm(s[0].key || s[0].name) : '-'})` }).join(', ')) }
+}

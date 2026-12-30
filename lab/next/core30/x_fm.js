@@ -1,0 +1,7 @@
+'use strict'
+/* what variants with tablets would cost in the long steps of a skill (S=4), and what they need */
+module.exports = ({ P, p, out, nm, H }) => { const T = P.T, SM = P.SUM, S = p.snap, s0 = +(process.env.S || 4), I = i => (T.items[i] || i).replace(/melvor.:/, '')
+  P.leash = 0; p.genes.forEach((x, k) => { const D = S[k + 1][0] - S[k][0]; if (x.k !== 'do' || x.a === 'AGI' || D < 7200 || P.act(x.a).skill !== s0) return; const a = P.act(x.a), st = S[k][1]; out((S[k][0] / H).toFixed(1), (D / H).toFixed(1) + ' h', a.key, 'c', x.c, JSON.stringify(x.u), 'variants', a.combos.length)
+    P.glance(p, k); const l = P.combos_(p, k), seen = new Set(); out('   now', (l.find(z => z[1] === (x.c || 0)) || [])[0]?.toFixed(0)); for (const [t, c] of l.slice().sort((a, b) => a[0] - b[0])) { const z = a.combos[c], n = (z.tabs || []).map(q => I(q[0])).join('+'); if (!n || seen.has(n)) continue; seen.add(n); if (seen.size > 7) break; const r = P.rec(st, a, c, []), sx = r && r.xp2.filter(e => e[0] === SM).reduce((t, e) => t + e[1], 0); out('   ', (t / H).toFixed(1) + ' h', c, n, z.name || '', 'Summoning', sx ? (sx * H / 1e3).toFixed(1) + 'k/h' : r ? 0 : 'no rec', 'missing', z.reqs.filter(q => !P.has(st, q)).map(q => q[0] + ':' + (q[0] === 3 ? T.marks[q[1]] : q[0] === 0 ? T.skills[q[1]] : I(q[1])) + ' ' + q[2]).join(', ')) }
+    const all = new Map(); a.combos.forEach((z, c) => { for (const q of z.tabs || []) all.set(I(q[0]), (all.get(I(q[0])) || 0) + 1) }); out('   tablets of all variants', [...all].map(z => z.join(' ')).join(', ')) })
+}

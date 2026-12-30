@@ -1,0 +1,3 @@
+'use strict'
+/* strive or grind on a plan: how far does each get in SECS seconds */
+module.exports = ({ P, p, out, H }) => { const s = +(process.env.SECS || 40), t0 = Date.now(); out('steps', p.genes.length, (p.T / H).toFixed(2), 'slotsBy', JSON.stringify(P.slotsBy || null)); let q = p; for (let i = 0; i < +(process.env.R || 4); i++) { if (process.env.HOW === 'grind') { const r = P.grind(q, s / 4); q = r.p || r } else q = P.strive(q, s / 4, process.env.LOG ? 1 : 0); if (process.env.LOG && P.lines) out('count', Object.entries(P.lines.count || {}).map(([m, c]) => m + ' ' + c[0] + 'x ' + c[1].toFixed(1) + 's ' + (100 * c[2]).toFixed(2) + '%').join(' | ')); out(process.env.HOW, ((Date.now() - t0) / 1000).toFixed(1) + ' s', (q.T / H).toFixed(2), q.genes.length) } }

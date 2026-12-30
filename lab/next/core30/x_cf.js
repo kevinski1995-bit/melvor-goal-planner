@@ -1,0 +1,4 @@
+'use strict'
+/* what food costs: the price of a hitpoint after look, glance and quote at some blocks, and what the quickest food really takes there */
+module.exports = ({ P, p, T, out, nm, H }) => { for (const k of process.env.AT.split(',').map(Number)) { const s = p.snap[k][1]; const L = []; P.look(p, k); L.push(['look', P.cf]); P.glance(p, k); L.push(['glance', P.cf]); P.quote(s, 20, 0.35); L.push(['quote', P.cf]); out('at', k, (p.snap[k][0] / H).toFixed(0) + ' h', L.map(z => z[0] + ' ' + z[1].toFixed(4)).join(', '), 'fishing', P.level(s.xp[5]), 'cooking', P.level(s.xp[2])); P.look(p, k)
+    const l = []; for (const [i] of T.food) { const q = P.foodHeal[i]; if (!(q > 0)) continue; let c; try { c = P.now(s, i, 1000) / 1000 } catch (e) { continue } l.push([c / q, i, c, q]) } l.sort((a, b) => a[0] - b[0]); for (const [c, i, t, q] of l.slice(0, 6)) out('    ', T.items[i], 'heals', q, 'takes', t.toFixed(1) + ' s', '=', c.toFixed(4), 's per hitpoint') } P.look(p) }

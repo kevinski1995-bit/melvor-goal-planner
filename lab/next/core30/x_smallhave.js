@@ -1,0 +1,4 @@
+// genes only: 'have' ends by fights/thieving of lumpy things in a plan of the collection
+const js=process.argv[2], fs=require('fs'); const T=JSON.parse(fs.readFileSync('/tmp/m17/js56i/tables.json')); const {Conv}=require('/tmp/m17/js56i/convert.js'), C=new Conv(T); const H=T.heap;
+const heapOf=a=>{ const k=a.mon||a.key; return H[k]||(a.mon!==undefined?H[k.slice(k.lastIndexOf(':',k.lastIndexOf(':')-1)+1)]:undefined) };
+for(const f of process.argv.slice(2)){ const d=JSON.parse(fs.readFileSync(f)); let n=0; for(const g0 of d.genes){ const g=C.from(g0); if(g.k!=='do'||g.u[0]!=='have'||g.a==='AGI'){ n++; continue } const a=T.acts[T.tiers[g.a][0]], l=heapOf(a); if(l) for(let k=0;k<l.length;k+=3) if(l[k]===g.u[1]) console.log(f.split('/').slice(-2).join('/'),'step',n,g.a,g.u[2].toFixed(1),T.items[g.u[1]].split(':').pop(),'b',l[k+1]); n++ } }

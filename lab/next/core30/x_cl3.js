@@ -1,0 +1,6 @@
+'use strict'
+module.exports = ({ P, p, T, out, H }) => {
+  const nm = s => String(s).replace(/melvor[A-Za-z]*:/g, ''), sum = q => { const M = new Map(); q.genes.forEach((x, k) => { const d = q.snap[k + 1][0] - q.snap[k][0], key = x.k !== 'do' ? 'buy' : nm(x.a) + (x.a !== 'AGI' && P.act(x.a).combos ? ' ' + (P.act(x.a).combos[x.c || 0].name || '') : '') + (P.earns(x.u) ? ' [GP]' : ''); M.set(key, (M.get(key) || 0) + d / H) }); return M }
+  const l = P.clean(p), q = P.plan(l), ok = P.repair(q, 1.1 * p.T, 0, 300); out(ok, p.T / H, q.T / H); const a = sum(p), b = sum(q); for (const k of [...new Set([...a.keys(), ...b.keys()])].sort((x, y) => Math.abs((b.get(y) || 0) - (a.get(y) || 0)) - Math.abs((b.get(x) || 0) - (a.get(x) || 0))).slice(0, 14)) out((a.get(k) || 0).toFixed(1).padStart(6), (b.get(k) || 0).toFixed(1).padStart(6), k)
+  q.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return; const d = (q.snap[k + 1][0] - q.snap[k][0]) / H, c = P.act(x.a).combos?.[x.c || 0]; if (d > 1 && /BOB|MARAU|CHEF|GOLB/.test(x.a)) out(k, (q.snap[k][0] / H).toFixed(1), d.toFixed(2), nm(x.a), c.name, JSON.stringify(x.u), 'e', x.e, 'gp', q.snap[k][1].gp.toFixed(0), '->', q.snap[k + 1][1].gp.toFixed(0), 'gl', q.snap[k][1].items[736].toFixed(0), '->', q.snap[k + 1][1].items[736].toFixed(0), 'packs', (q.logs[k] || []).filter(z => z[0] === 'glove').length) })
+}

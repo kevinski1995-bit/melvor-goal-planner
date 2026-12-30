@@ -1,0 +1,6 @@
+'use strict'
+/* GP over time in plan p: what every 5 % of the time earns and spends, by step; and the price of a GP by costs */
+module.exports = ({ P, p, out, nm, H }) => { const S = p.snap, step = +(process.env.STEP || 20); let t = 0; const cells = []
+  p.genes.forEach((x, k) => { const A = S[k], B = S[k + 1], d = B[0] - A[0], g = B[1].gp - A[1].gp; cells.push([A[0], d, g, k]) })
+  const T = p.T / H; for (let h = 0; h < T; h += step) { const l = cells.filter(c => c[0] / H >= h && c[0] / H < h + step), up = l.filter(c => c[2] > 0), dn = l.filter(c => c[2] < 0), k = l.length ? l[0][3] : -1; let pr = 0; if (k >= 0) { P.glance(p, k); pr = P.costs(p, k).gp } const name = c => { const x = p.genes[c[3]]; return (x.k === 'do' ? x.a : x.k === 'buy' ? 'buy ' + (nm(x.g) || x.g) : x.k).toString().replace(/melvor\w:/g, '').slice(0, 40) + ' ' + Math.round(c[2] / 1000) + 'k' }
+    out((h + '-' + (h + step) + ' h').padEnd(11), 'GP', Math.round((k >= 0 ? S[k][1].gp : 0) / 1000) + 'k', 'price/GP', pr ? (3600 / pr / 1000).toFixed(0) + 'k GP/h' : 0, '| in', Math.round(up.reduce((s, c) => s + c[2], 0) / 1000) + 'k', up.sort((a, b) => b[2] - a[2]).slice(0, 3).map(name).join(', '), '| out', Math.round(dn.reduce((s, c) => s + c[2], 0) / 1000) + 'k', dn.sort((a, b) => a[2] - b[2]).slice(0, 3).map(name).join(', ')) } }

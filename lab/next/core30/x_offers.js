@@ -1,0 +1,9 @@
+'use strict'
+/* the tablets that harness offers for the long steps of plan p: predicted saving against what comes out with a wide limit */
+module.exports = ({ P, p, out, nm, H }) => { P.leash = 0; const SM = P.SUM, dur = (q, k) => q.snap[k + 1][0] - q.snap[k][0], mine = x => x.k === 'do' && x.u[0] === 'xp' && x.u[1] === SM, spent = q => q.genes.reduce((t, x, k) => mine(x) ? t + dur(q, k) : t, 0), top = +(process.env.TOP || 16), only = process.env.ONLY ? new RegExp(process.env.ONLY) : null
+  const cn = x => { const A = P.act(x.a); return A.combos ? (A.combos[x.c || 0] || {}).name || '-' : 'var ' + (P.vars[x.c || 0] || {}).name }
+  out('T', (p.T / H).toFixed(2), 'Summoning on purpose', (spent(p) / H).toFixed(2), 'h, score', (P.score(p) / H).toFixed(2))
+  const O = p.genes.map((x, k) => k).filter(k => { const x = p.genes[k]; return x.k === 'do' && x.a !== 'AGI' && !mine(x) && P.act(x.a).kind !== 'combat' && (P.act(x.a).combos || []).length > 1 && (!only || only.test(x.a)) }).sort((a, b) => dur(p, b) - dur(p, a)).slice(0, top).sort((a, b) => a - b), t0 = Date.now()
+  for (const k of O) { if (Date.now() - t0 > 1000 * +(process.env.SECS || 60)) break; const x = p.genes[k]; P.glance(p, k); const l = P.combos_(p, k), now = l.find(z => z[1] === (x.c || 0)), w0 = now ? now[0] : dur(p, k), M = l.filter(z => z[1] !== (x.c || 0)).sort((a, b) => a[0] - b[0]).slice(0, +(process.env.N || 3))
+    out('at', (p.snap[k][0] / H).toFixed(0), (dur(p, k) / H).toFixed(1) + 'h', x.a.replace(/melvor\w:/g, ''), '|', cn(x))
+    for (const [t, c] of M) { const q = P.clone(p); q.genes.splice(k, 1, { ...x, c, e: undefined }); P.glance(p, k); const t1 = Date.now(), ok = P.repair(q, p.T * 1.15, k, 60); out('      ', cn({ ...x, c }), 'predicted', ((w0 - t) / H).toFixed(2), 'h, real', ok ? ((p.T - q.T) / H).toFixed(2) + ' h, Summoning on purpose ' + (spent(q) / H).toFixed(2) : 'NO ' + (q.why ? q.why.kind + ' ' + q.why.k : ''), Date.now() - t1, 'ms') } } }

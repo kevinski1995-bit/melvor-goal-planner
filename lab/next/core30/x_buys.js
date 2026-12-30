@@ -1,0 +1,6 @@
+'use strict'
+/* what a long plan buys and when: obstacles, pillars, shop upgrades; with the time from which on it would have been possible by level, and what it costs */
+module.exports = ({ P, p, T, out, nm, H }) => { const S = p.snap, N = p.genes.length, sh = s => String(s).replace(/melvor[A-Z]\w*:/g, '')
+  p.genes.forEach((x, k) => { if (x.k !== 'buy') return; const b = T.boosts[x.g], st = S[k][1], rq = (b.reqs || b.req || []), lv = rq.filter(r => r[0] === 0); let from = 0; if (lv.length) for (let j = 0; j <= N; j++) if (lv.every(r => S[j][1].xp[r[1]] >= r[2] - 1e-6)) { from = S[j][0]; break }
+    if (process.env.RE && !new RegExp(process.env.RE).test(b.key)) return; const d = (S[k][0] - from) / H; if (d < +(process.env.LATE || 0)) return
+    out(String(k).padStart(5), (S[k][0] / H).toFixed(1).padStart(8), 'h, level there at', (from / H).toFixed(1).padStart(7), 'h', sh(b.key).slice(0, 44).padEnd(44), lv.map(r => T.skills[r[1]].split(':')[1].slice(0, 6) + ' ' + P.level(r[2])).join(' '), '|', 'gp', Math.round((b.gp || b.cost || 0) / 1000) + 'k', (b.items || b.inp || []).map(q => Math.round(q[1]) + ' ' + sh(T.items[q[0]])).join(', ').slice(0, 120), '| has', Math.round(P.funds(st) / 1000) + 'k') }) }

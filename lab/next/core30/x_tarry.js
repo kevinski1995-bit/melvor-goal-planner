@@ -1,0 +1,3 @@
+'use strict'
+/* the method tarry (never called so far) on a plan */
+module.exports = ({ P, p: p0, T, out, H }) => { const SK = T.skills.map(s => s.replace(/^.*:/, '')); let t0 = Date.now(); const stat = { from: p0.T, tried: 0, ok: 0, hoped: 0, log: (t, z, q, p) => out('  try', z.k, (p.snap[z.k][0] / H).toFixed(1), z.b, 'at', z.m, 'f', z.f.toFixed(2), 'hope', (z.hope / 60).toFixed(0), 'min |', t ? ((t - p.T) / 60).toFixed(1) : 'fails ' + JSON.stringify(q.why || {}).slice(0, 80)) }; const p = P.tarry(p0, +(process.env.SECS || 30), stat); out('tarry', (p0.T / H).toFixed(2), '->', (p.T / H).toFixed(2), 'tried', stat.tried, 'ok', stat.ok, 'hoped', (stat.hoped / 60).toFixed(0), ((Date.now() - t0) / 1000).toFixed(1) + ' s') }

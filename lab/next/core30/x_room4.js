@@ -1,0 +1,3 @@
+'use strict'
+/* the rule for a full bank with the prices of several moments */
+module.exports = ({ P, p, out, H, d }) => { const N = p.genes.length; for (const h of [-1, 0, 4, 10, 30, 1e9]) { if (h >= 0) { const k = Math.max(0, p.snap.findIndex((z, i) => z[0] >= h * H)); P.estimate(p.snap[h > 1e8 ? N : k][1]) } const t = Date.now(), q = P.roomy(p, 8, 300, 0.025, 1e6, false); out((d.name || '').padEnd(12), 'prices of', h, (p.T / H).toFixed(2), (q.T / H).toFixed(2), ((q.T / p.T - 1) * 100).toFixed(2) + ' %', ((Date.now() - t) / 1000).toFixed(1) + ' s', P.early_.bought.map(z => z[0] + 'h:' + z[1] + ' (' + z[2] + 'm)').join(' '), P.early_.open ? 'open' : '') } }

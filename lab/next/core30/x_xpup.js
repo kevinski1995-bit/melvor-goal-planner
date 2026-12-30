@@ -1,0 +1,4 @@
+'use strict'
+/* where the XP of skill SK comes from: blocks FROM..TO hours, sum per action */
+module.exports = ({ P, p, T, out, nm, H }) => { const S = p.snap, s = +process.env.SK, a = +(process.env.FROM || 0) * H, b = +(process.env.TO || 1e9) * H, sh = s => String(s).replace(/melvor[A-Z]\w*:/g, ''), m = new Map(); p.genes.forEach((x, k) => { const d = S[k + 1][1].xp[s] - S[k][1].xp[s]; if (!(d > 0) || S[k][0] < a || S[k][0] > b) return; const n = x.k === 'do' ? sh(x.a) + '+' + (x.c || 0) : nm(x), z = m.get(n) || [0, 0, 0, S[k][0]]; z[0] += d; z[1]++; z[2] += S[k + 1][0] - S[k][0]; m.set(n, z) })
+  for (const [n, z] of [...m].sort((x, y) => y[1][0] - x[1][0]).slice(0, +process.env.N || 25)) out(String(Math.round(z[0])).padStart(9), 'xp', String(z[1]).padStart(3) + 'x', (z[2] / H).toFixed(2).padStart(7) + 'h', 'first at', (z[3] / H).toFixed(1), n) }

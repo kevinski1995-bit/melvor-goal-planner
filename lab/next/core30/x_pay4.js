@@ -1,0 +1,8 @@
+'use strict'
+/* like x_parts, with a listing of what the plan looks like around the step */
+module.exports = ({ P, p, out, nm, H }) => { P.leash = 0; const SM = P.SUM, dur = (q, k) => q.snap[k + 1][0] - q.snap[k][0], mine = x => x.k === 'do' && x.u[0] === 'xp' && x.u[1] === SM, spent = q => q.genes.reduce((t, x, k) => mine(x) ? t + dur(q, k) : t, 0)
+  const at = +process.env.AT * H, k = p.genes.findIndex((x, k) => x.k === 'do' && x.a !== 'AGI' && p.snap[k][0] <= at && p.snap[k + 1][0] > at), x = p.genes[k], A = P.act(x.a), D = dur(p, k), n = +(process.env.N || 4), a = p.snap[k][1], c = A.combos.findIndex(z => z.name === process.env.NAME)
+  const show = (q, from, to) => { let g = 0; for (let j = 0; j < q.genes.length; j++) { const t = q.snap[j][0] / H, y = q.genes[j]; if (t < from || t > to) continue; if (y.k === 'glove') { g++; continue } if (g) { out('      ', g, 'gloves'); g = 0 } out('      ', t.toFixed(1), (dur(q, j) / H).toFixed(2) + 'h', y.k === 'do' ? y.a.replace(/melvor\w:/g, '') + ' ' + JSON.stringify(y.u) + ' ' + ((P.act(y.a).combos || [])[y.c || 0] || {}).name : y.k + ' ' + JSON.stringify(y).slice(0, 80), 'GP', Math.round(q.snap[j + 1][1].gp / 1000) + 'k') } }
+  out('before'); show(p, +process.env.AT - 12, +process.env.AT + 1)
+  const l = []; for (let j = 1; j <= n; j++) l.push({ ...x, c, e: undefined, u: j < n ? ['have', x.u[1], a.items[x.u[1]] + j / n * (x.u[2] - a.items[x.u[1]]), ...x.u.slice(3)] : x.u })
+  const q = P.clone(p); q.genes.splice(k, 1, ...l); P.glance(p, k); const ok = P.repair(q, p.T * 1.2, k, 120); out('after', ok, ((p.T - q.T) / H).toFixed(2)); show(q, +process.env.AT - 12, +process.env.AT + 26) }

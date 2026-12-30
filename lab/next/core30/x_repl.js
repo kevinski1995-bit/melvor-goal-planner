@@ -1,0 +1,6 @@
+'use strict'
+/* plan with gene K replaced by gene of step L (action) with the own end, or gene J moved before K: how long after the repair */
+module.exports = ({ P, p, out, H, nm, T }) => { P.leash = 0; const K = +process.env.K, fish = p.genes.find(x => x.k === 'do' && x.a.includes(process.env.A || 'Raw_Magic_Fish') && x.u[0] === 'gp'), x = p.genes[K]; const pr = P.prices(p.snap[K][1]); out('price', process.env.I, pr[+process.env.I], 'free', p.snap[K + 1][1].free?.[+process.env.I]);
+  const tryit = (label, genes, from) => { const q = P.clone(p); q.genes = genes; const t = Date.now(), ok = P.repair(q, p.T * 1.3, from, 200); out(label, ok, (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), 'score', (P.score(p) / H).toFixed(2), ok ? (P.score(q) / H).toFixed(2) : JSON.stringify(q.why || P.why), ((Date.now() - t) / 1000).toFixed(1) + ' s') }
+  const g = p.genes.slice(); g[K] = { ...x, a: fish.a, c: fish.c, e: undefined, fed: undefined, b: undefined, w: undefined }; tryit('other action', g, K)
+  if (process.env.J) { const J = +process.env.J, h = p.genes.slice(), [y] = h.splice(J, 1); h.splice(K, 0, y); tryit('collected first', h, K); const h2 = h.slice(); h2.splice(K + 1, 1); tryit('collected first, no step for GP', h2, K) } }

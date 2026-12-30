@@ -1,0 +1,14 @@
+'use strict'
+/* columns for the exact best way to GP at the start of plan p (kko's state): every action of the game that is open there, every variant, with and without gear, every fight -> /tmp/lp_<TAG>.json for lpgp.py */
+const fs = require('fs')
+module.exports = ({ P, p, T, out, H }) => { for (const K of (process.env.KS || process.env.K || '0').split(',')) {
+  const kk = K.endsWith('h') ? Math.max(0, p.snap.findIndex(z => z[0] >= 3600 * parseFloat(K)) ) : +K, st = P.copy(p.snap[kk][1]), pr = P.prices(st), u = ['gp', 0, 1], cols = [], seen = new Set(), t0 = Date.now(); if (process.env.FISH) st.xp[5] = P.X(+process.env.FISH) + 1; P.src(st, 'gp')
+  const put = (key, r, c, gear, kind) => { if (!r || typeof r === 'string') return; const it = []; for (let n = 0; n < r.n; n++) if (r.iq[n] && n !== r.fd) it.push([r.it[n], r.iq[n]]); cols.push({ key, c, gear, kind, gp: r.gp, need: r.need || 0, die: r.die || 0, it }) }
+  let n1 = 0, n2 = 0; for (const a0 of T.acts) {
+    if (a0.kind === 'combat' || a0.kind === 'agility') continue; const a = a0; if (!a.reqs.every(q => q[0] !== 9 && P.has(st, q))) continue; n1++
+    const l = a.combos || [null]; l.forEach((x, c) => { if (x && !x.reqs.every(z => P.has(st, z))) return; const G = [[]]; try { const g = P.gearFor(st, a, c, u); if (g.length) G.push(g) } catch (e) { } for (const g of G) { let r; try { r = P.rec(st, a, c, g) } catch (e) { continue } put(a.key + (x && c ? '+' + x.name : ''), r, c, g.map(y => T.items[y[0]].split(':').pop()).join('+'), T.skills[a.skill].split(':')[1]) } })
+  }
+  const why = new Map(); for (const a of T.acts) { if (a.kind !== 'combat' || !a.reqs.every(q => q[0] !== 9 && P.has(st, q))) continue; n2++; let r; try { r = P.fight(st, a, undefined, undefined, undefined, null, 0) } catch (e) { r = 'ERR ' + e.message } if (typeof r === 'string') { why.set(r, (why.get(r) || 0) + 1); continue } put(a.key, r, 0, '', 'Combat') }
+  const shop = [...P.shop].map(([i, z]) => ({ i, gp: z[1], q: z[2], ok: z[3].every(q => P.has(st, q)), cost: z[4] })).filter(z => z.ok), glove = [...P.glove].map(([i, z]) => ({ i, gp: P.glovePrice(st, i), q: z[2] })), mat = Array.from(P.mat)
+  fs.writeFileSync(`/tmp/lp_${process.env.TAG || 'kko'}${process.env.KS ? K : ''}.json`, JSON.stringify({ cols, shop, glove, food: T.food, sell: Array.from(pr), items: T.items, mat, stock: Array.from(st.items) })); let b = null; for (const z of P.src(st, 'gp')) if (z[1] > 0 && z[2].every(q => P.has(st, q)) && (!b || z[1] < b[1])) b = z; out('at', (p.snap[kk][0] / H).toFixed(1), 'h: planner ranks first', b[0].key, b[3] || '', (3.6 / b[1]).toFixed(0) + 'k/h |', n1, 'actions open,', n2, 'fights open,', cols.length, 'columns', ((Date.now() - t0) / 1000).toFixed(1), 's; fights not possible:', [...why].sort((a, b) => b[1] - a[1]).slice(0, 5).map(z => z.join(' ')).join(', '))
+} }

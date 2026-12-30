@@ -1,0 +1,5 @@
+'use strict'
+/* the first ways to GP that src gives at KS=, open and locked, with the time for it */
+module.exports = ({ P, p, T, out, H }) => { for (const K of (process.env.KS || '0').split(',')) {
+  const kk = K.endsWith('h') ? Math.max(0, p.snap.findIndex(z => z[0] >= 3600 * parseFloat(K))) : +K, st = P.copy(p.snap[kk][1]), ok = z => (z[2] || []).every(q => P.has(st, q)), t0 = performance.now(), l = P.src(st, 'gp', 0).filter(z => z[1] > 0), ms = performance.now() - t0, t1 = performance.now(); P.src(st, 'gp', 0); const m2 = performance.now() - t1, nm = z => z[0].key.split(':').slice(-2).join(':').replace('melvorF:', '').replace('melvorD:', '') + (z[3] ? '+' + z[3] : '') + ' ' + (3.6 / z[1]).toFixed(0) + 'k'
+  out('at', (p.snap[kk][0] / H).toFixed(1), ms.toFixed(1) + '/' + m2.toFixed(1) + ' ms | open:', l.filter(ok).sort((a, b) => a[1] - b[1]).slice(0, 6).map(nm).join(', '), '| locked:', l.filter(z => !ok(z)).sort((a, b) => a[1] - b[1]).slice(0, 6).map(z => nm(z) + ' in ' + (P.ulock(st, z[2]) / 3600).toFixed(1) + 'h').join(', ')) } }

@@ -1,0 +1,4 @@
+'use strict'
+/* XP of the skills in SK (numbers) before and after the blocks FROM..TO, and the goal */
+module.exports = ({ P, p, T, out, nm, H, f }) => { const G = P.goal; out('goal xp', JSON.stringify(G.xp.map(z => [T.skills[z[0]], P.level(z[1] + 1), Math.round(z[1])])), 'items', JSON.stringify(G.items.map(z => [T.items[z[0]], z[1]])), 'gp', G.gp, 'own', (G.own || []).length)
+  const SK = (process.env.SK || '').split(',').filter(Boolean).map(Number); for (let k = +process.env.FROM || 0; k < Math.min(p.genes.length, +process.env.TO || 1e9); k++) { const a = p.snap[k], b = p.snap[k + 1]; if (b[0] - a[0] < 1) continue; out(k, nm(p.genes[k]).slice(0, 60), ((b[0] - a[0]) / H).toFixed(2), 'h', SK.map(s => T.skills[s].split(':').pop() + ' ' + Math.round(a[1].xp[s]) + ' -> ' + Math.round(b[1].xp[s])).join(', ')) } }

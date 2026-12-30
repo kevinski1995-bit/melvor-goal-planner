@@ -1,0 +1,4 @@
+'use strict'
+/* AT=k: the step taken out, and what the repair puts in instead, with the step that asked for it */
+module.exports = ({ P, p, T, out, nm, H }) => { const k = +process.env.AT, x = p.genes[k]; P.leash = 0; const q = P.clone(p); q.genes = p.genes.filter(y => y !== x); P.due = Date.now() + 9000; const ok = P.repair(q, p.T + 7200, k, 60); P.due = 0; const old = new Set(p.genes); out('without', k, nm(x), ((p.snap[k + 1][0] - p.snap[k][0]) / H).toFixed(2), 'h', ok ? 'got ' + ((p.T - q.T) / 60).toFixed(1) + ' min' : JSON.stringify(q.why && [q.why.kind, q.why.k, q.why.what]))
+  q.genes.forEach((y, j) => { if (old.has(y) || j + 1 >= q.snap.length) return; let n = j + 1; while (n < q.genes.length && !old.has(q.genes[n])) n++; const h = q.snap[j + 1][0] - q.snap[j][0]; out('  new', j, 'at', (q.snap[j][0] / H).toFixed(1), 'h', nm(y).slice(0, 70), (h / 60).toFixed(1), 'min | before', q.genes[n] ? nm(q.genes[n]).slice(0, 80) : '-') }) }

@@ -1,0 +1,6 @@
+'use strict'
+/* places the plan itself needs (room), what lies around (filled) and the slots, along the plan; how many of the kinds at the start could be sold (small, stays) */
+module.exports = ({ P, p, T, out, nm, H }) => { const S = p.snap, N = p.genes.length, R = P.room(p), A = p.kinds.slice(), nmx = i => T.items[i].replace(/melvor\w*:/, ''); let last = -1; out('plan', (p.T / H).toFixed(2), 'h occ', P.occ, 'loot', P.loot, 'stock', T.stock)
+  let w = 0, row = []; for (let k = 0; k < N; k++) if (p.genes[k].k === 'do') { w = Math.max(w, R[k]); if (S[k][0] / H > last) { row.push(`${(S[k][0] / H).toFixed(1)}h need ${R[k]} filled ${P.filled(S[k][1]).toFixed(0)} slots ${P.slots(S[k][1])}`); last = Math.max(1, S[k][0] / H * 1.35) } } out('  ' + row.join('\n  '))
+  const st = S[0][1], L = [], free = [], keep = []; for (let i = 0; i < P.nI; i++) if (st.items[i] >= 1 - 1e-9 && /^melvor/.test(T.items[i])) { const s = P.small(i, st.items[i]), y = P.stays(i, st.items[i]); (s ? free : keep).push(nmx(i) + ':' + Math.round(st.items[i]) + (y ? '' : '~') + (T.again && T.again[i] > 0 ? '/' + Math.round(Math.min(st.items[i], P.enough[i] > 0 ? P.enough[i] : 1e9) * T.again[i] / 60) + 'm' : '')) }
+  out('may go now (' + free.length + '):', free.join(' ')); out('stay (' + keep.length + '):', keep.join(' ')) }

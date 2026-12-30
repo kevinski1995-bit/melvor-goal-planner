@@ -1,0 +1,3 @@
+'use strict'
+/* what the tidying up at the end does to a plan: SECS, then the first N steps before and after and the late purchases */
+module.exports = ({ P, p, T, out, nm, H }) => { const N = +(process.env.N || 25), show = p => p.genes.slice(0, N).forEach((x, k) => out('  ', k, (p.snap[k][0] / H).toFixed(2), ((p.snap[k + 1][0] - p.snap[k][0]) / 60).toFixed(1) + 'm', nm(x).slice(0, 80))); if (process.env.BOTH) show(p); const t0 = Date.now(), q = P.groom(p, +(process.env.SECS || 20), 1e9) || p; out('groom', (p.T / H).toFixed(3), '->', (q.T / H).toFixed(3), p.genes.length, '->', q.genes.length, 'genes', ((Date.now() - t0) / 1000).toFixed(1) + ' s', 'useless', JSON.stringify(P.useless_), 'waste', JSON.stringify(P.waste_), 'tools', JSON.stringify(P.betimes_)); show(q) }

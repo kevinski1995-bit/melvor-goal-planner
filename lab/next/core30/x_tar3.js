@@ -1,0 +1,6 @@
+'use strict'
+/* the NTH try of tarry with a wide limit: every fix of its repair */
+module.exports = ({ P, p, T, out, nm, H, f }) => { P.estimate(p.snap[0][1]); const rp = P.repair, fx = P.fix; let n = 0; const NTH = +(process.env.NTH || 1), LIM = +(process.env.LIM || 20)
+  P.repair = function (q, l, k, m) { if (++n !== NTH) return n > NTH ? false : rp.call(this, q, l, k, m); out('from', k, 'gene', nm(p.genes[k])); let c = 0
+    P.fix = function (pl, e) { const L = pl.genes.length, was = pl.genes.slice(), t = pl.snap[Math.min(e.k, pl.snap.length - 1)][0] / H, r = fx.call(this, pl, e), B = pl.genes; let i = 0; while (i < was.length && i < B.length && was[i] === B[i]) i++; let j = 0; while (j < was.length - i && j < B.length - i && was[was.length - 1 - j] === B[B.length - 1 - j]) j++; if (++c < +(process.env.MAX || 30)) out('  fix', c, e.kind, T.items[e.what] || e.what, 'amt', (e.amt || 0).toFixed(1), 'at', e.k, t.toFixed(1) + ' h', was[e.k] ? nm(was[e.k]).slice(0, 60) : '-', '=> at', i, was.slice(i, was.length - j).map(nm).join(';').slice(0, 100) || '-', '->', B.slice(i, B.length - j).map(nm).join(' ; ').slice(0, 330)); return r }
+    const lash = this.leash; const ok = rp.call(this, q, p.T + LIM * H, k, m); P.fix = fx; out('repair', ok, ok ? ((q.T - p.T) / 60).toFixed(1) + ' min' : q.why && q.why.kind); return false }; P.tarry(p, 5); P.repair = rp }

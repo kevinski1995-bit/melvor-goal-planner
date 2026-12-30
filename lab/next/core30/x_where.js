@@ -1,0 +1,3 @@
+'use strict'
+/* where an item (ITEM=a,b) comes from and what it goes for */
+module.exports = ({ P, p, T, out, nm, H }) => { const S = p.snap; for (const n of process.env.ITEM.split(',')) { const i = T.items.findIndex(x => x.replace(/^.*:/, '') === n); out(n, 'sells for', P.sell[i], 'useful', T.useful && T.useful.includes ? T.useful.includes(i) : '', 'left', S[S.length - 1][1].items[i].toFixed(0)); p.genes.forEach((x, k) => { const q = S[k + 1][1].items[i] - S[k][1].items[i]; if (Math.abs(q) > 0.5) out('  ', k, (S[k][0] / H).toFixed(1) + 'h', ((S[k + 1][0] - S[k][0]) / 60).toFixed(1) + 'min', x.k === 'do' ? nm(x).slice(0, 80) : x.k, q.toFixed(0), 'gp', (S[k + 1][1].gp - S[k][1].gp).toFixed(0)) }) } }
