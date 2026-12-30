@@ -48,13 +48,20 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   const seller = (i) => game.shop.purchases.filter((p) => p.contains.items.length === 1 && p.contains.items[0].item === i && !p.contains.itemCharges && game.checkRequirements(p.purchaseRequirements))[0]
   const gpOf = (p, n) => { const c = game.shop.getPurchaseCosts(p, n); return c.getCurrencyQuantityArray().filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0) }
+  /* a purchase together with the goods it costs that the shop sells as well (dragonhides cost leather): as many as the GP pay for with those goods, one at least. What lies in the bank of them goes first, the plan counts it like that */
+  const whole = (p, n) => gpOf(p, n) + game.shop.getPurchaseCosts(p, n).getItemQuantityArray().reduce((s, z) => { const m = z.quantity - qty(z.item), q = m > 0 && seller(z.item); return s + (q ? gpOf(q, Math.ceil(m / q.contains.items[0].quantity)) : 0) }, 0)
+  function order(p, n, b) {
+    const l = (k) => game.shop.getPurchaseCosts(p, k).getItemQuantityArray(); if (!l(1).length) { raise(gpOf(p, n), b); return buy(p, n) }
+    raise(whole(p, n), b); let lo = 1, hi = Math.max(1, n); while (lo < hi) { const m = Math.ceil((lo + hi) / 2); if (whole(p, m) <= game.gp.amount) lo = m; else hi = m - 1 }
+    fetch(l(lo), b); raise(gpOf(p, lo), b); return buy(p, lo)
+  }
   /* what a purchase costs in goods has to lie in the bank: food and ammunition that are carried are put down, and what the shop sells is bought (the planner counts it with its price) */
   function fetch(l, b) {
     for (const { item: i, quantity: q } of l) {
       if (qty(i) < q && game.activeAction !== game.combat) {
         const p = pl(), f = p.food, n = f.slots.findIndex((z) => z.item === i && z.quantity > 0), at = p.equipment.getSlotOfItem(i); if (n >= 0) { const o = f.selectedSlot; p.selectFood(n); p.unequipFood(); if (o !== n) p.selectFood(o) } if (at) p.unequipItem(p.selectedEquipmentSet, at)
       }
-      const m = q - qty(i), p = m > 0 && seller(i); if (!p) continue; const n = Math.ceil(m / p.contains.items[0].quantity); raise(gpOf(p, n), b); buy(p, n)
+      const m = q - qty(i), p = m > 0 && seller(i); if (!p) continue; order(p, Math.ceil(m / p.contains.items[0].quantity), b)
     }
   }
   /* the planner counts on the piece of equipment that makes obstacles cheaper, so it is worn for the moment of building. Returns a function that puts back what was worn */
@@ -113,7 +120,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (b.item === CLUE) return clue(); const up = G.bought(b.item), i = G.item(b.item) || !up && G.chest(b.item); if (up) { const n = b.item.startsWith('pack:') ? Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6) : 1; raise(gpOf(up, n), b); const got = buy(up, n); if (got && b.item.startsWith('pack:')) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + got; if (got && b.sale) for (const z of up.contains.items) S.loot[z.item.id] = (S.loot[z.item.id] || 0) + got * z.quantity; return got > 0 } if (!i) return false
     if (b.charges) { const p = game.shop.purchases.find((p) => p.contains.itemCharges && p.contains.itemCharges.item === i); if (!p) return false; const n = Math.max(1, Math.round(b.qty / p.contains.itemCharges.quantity)); raise(gpOf(p, n), b); const got = buy(p, n); if (got && got < n) b.qty = got * p.contains.itemCharges.quantity; return got > 0 }      // too few GP: as many packs as they buy, and the plan goes on
     const miss = Math.ceil(b.until - (G.stock().get(b.item) || 0) - 1e-6), p = seller(i); if (miss <= 0) return true
-    if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); fetch(game.shop.getPurchaseCosts(p, n).getItemQuantityArray(), b); raise(gpOf(p, n), b); const got = buy(p, n); if (got && b.stock) S.gath[i.id] = (S.gath[i.id] || 0) + got * p.contains.items[0].quantity; if (got && got < n && n - got <= n / 10) b.until = G.stock().get(b.item) || 0; return got > 0 }      // bought for a step for GP
+    if (p) { const n = Math.ceil(miss / p.contains.items[0].quantity); const got = order(p, n, b); if (got && b.stock) S.gath[i.id] = (S.gath[i.id] || 0) + got * p.contains.items[0].quantity; if (got && got < n && n - got <= n / 10) b.until = G.stock().get(b.item) || 0; return got > 0 }      // bought for a step for GP
     const u = upgradeOf(i); if (!u) return false; const n = Math.ceil(miss / u.upgradedQuantity); fetch(u.itemCosts.map((z) => ({ item: z.item, quantity: z.quantity * n })), b); raise(n * u.currencyCosts.filter((z) => z.currency === game.gp).reduce((s, z) => s + z.quantity, 0), b)
     if (bank().getMaxUpgradeQuantity(u) < 1) return false; const q0 = qty(i); bank().upgradeItemOnClick(u, n); if (b.item.startsWith('pack:')) { if (qty(i) > q0) (S.packs ||= {})[b.item] = (S.packs[b.item] || 0) + qty(i) - q0 } else if (b.stock && qty(i) > q0) S.gath[i.id] = (S.gath[i.id] || 0) + qty(i) - q0; return true      // chests that the plan counts as opened
   }
@@ -121,7 +128,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   function supply(b, part) {
     if (!(b.n > 0)) return; for (const [id, all] of b.needs || []) {
       if (!(b.mats || []).some((m) => m[0] === id)) continue; const i = G.item(id), per = all / b.n, have = qty(i); if (!i || have >= per * 3 && have >= 1) continue; const p = seller(i); if (!p) continue
-      const want = Math.max(Math.ceil(per * 5), Math.ceil(all * (1 - part)) - have), n = Math.ceil(want / p.contains.items[0].quantity); raise(gpOf(p, n), b); buy(p, n)
+      const want = Math.max(Math.ceil(per * 5), Math.ceil(all * (1 - part)) - have), n = Math.ceil(want / p.contains.items[0].quantity); order(p, n, b)
     }
   }
   /* every item that the plan still speaks of, in whatever role; what a step makes or sells does not count by itself */
