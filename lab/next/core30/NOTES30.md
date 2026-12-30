@@ -38,3 +38,19 @@ Pläne: pl68 = pl67 mit rebase.js unter js68a nachgespielt (154 mit Hides umgeba
 Messwerte: lg29 (js66a gegen 0.5.30, 258 Läufe): h -10.0 %, k -6.8, r -6.8, f -4.9, alle übrigen +-1 %. js67c vier volle Läufe: 411.8 / 373.1 / 419.6 / 374.0 h (101, 102, 104, 5).
 
 p68a (js68b, Versuch): Gloves mit Charges mitten im Step nachkaufen. Pläne haben 107 bis 158 statt 360 bis 450 Genes, werden aber länger: 421 / 478 / 442 / 457 h. p68b senkt die Schwelle von `lengthy`. pmc137 gibt dem Mod `b.pairs`.
+
+## Stand 30.12. 19:05 CET: js69f + pmc139 = Kandidat für die nächste Version
+
+- lg30 (js68a gegen 0.5.30, 129 Läufe): h -12.6 % (464.6 -> 404.4 h), k -12.2, r -10.2, f -5.2, alle übrigen Ziele gleich (w0 +1.9 %, w4 +2.4 % mit nur drei Seeds).
+- p68a/p68b (Gloves mitten im Step) endgültig verworfen: 30 bis 60 h länger.
+- pmc138/pmc139: bei Plänen über 100 h sucht der Worker in Stücken von 8 statt 4 s, sonst kommt `harness` nie ans Ende (250 s: 370.7 / 365.8 / 436.5 / 352.4 h mit Seeds 101, 102, 104, 5).
+- p69a (`seize`): was hilft und ein Level braucht, das der Plan nebenbei erreicht, kommt sofort dann, auch mitten in einem Step. Bringt rund 0.1 %, wird noch nirgends aufgerufen.
+- p69b (`aloft`): Summoning Skillcape (Level 99) stand vor dem Firemaking, das Training musste darum ganz nach vorne (436.5 h). Käufe, die mehr verlangen, als dann da ist, kommen ans Ende: 389 h nach 48 s.
+- p69c: 42 h Bob the Farmer ohne eigene Leprechaun Tablets. Drei Ursachen: (1) 13 h Raw Manta Ray galten als GP-Step, deren GP nie gebraucht wurden (`serves` gibt ihnen jetzt das Ziel Summoning), (2) der Umbau
+  braucht 3 bis 6 s: Reparatur 376.9, `excess` 370.1, `vend` 362.1 h (`amends`), (3) Pläne mit unter einem Zehntel Training bekamen nur Aufrufe von 1.2 s, die in der Reihenfolge der Steps hängen blieben
+  (`direct`: erster Blick nur auf die Tablets, bei grossem Gewinn `wish_` und ein Aufruf von 8 s). r231_102: 365.8 -> 355.4 und 356.6 h in 56 s, ohne p69c 362.4 und 364.7 h.
+- Spielcode geprüft: Tablets haben keine Anforderung zum Anziehen (equipRequirements leer), nur zum Herstellen. Vorhandene Leprechaun Tablets darf der Plan also schon vor Summoning 45 benutzen.
+- Bau: `bash mk.sh <js alt> <patches> <js neu> <dist neu>`. dist_237 = js69f + pmc139 (js68a -> p69a -> p69b -> p69c).
+- Cloud: lg31 (Tag lg25, 48 Teile, flags_lg31.json) seit 19:00 CET: Label ups = js69f, own = 0.5.30, Buchstabe l = kkos 28 Ziele mit 250 s. Danach zurück auf flags_rn14b.json (Tag lg24, rn14_2 bis rn14_13 rechnen dann mit js69f).
+
+Ideen danach: Pig Tablets aus den Seahorses, die der Ring-Step nebenbei fängt und brät (25'000 bis 32'000 bleiben liegen), den Ring-Step dafür in zwei Teile teilen; `seize` in `strive` einhängen.

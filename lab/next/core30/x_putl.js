@@ -1,0 +1,9 @@
+'use strict'
+/* what harness does for block K with variant V (name), stage by stage, with more time for excess (EX= seconds) */
+module.exports = ({ P, p, T, out, H }) => {
+  const G = p.genes, SM = P.SUM, K = process.env.K.split(',').map(Number); let base = p; for (const k0 of K) { const x = G[k0], k = base.genes.indexOf(x); if (k < 0) { out('gone', k0); continue } const cs = P.act(x.a).combos, c = cs.findIndex(z => z.name === process.env.V), t00 = Date.now(); P.glance(base, k); let best = null
+    for (const m of (process.env.M || '0,3,1,2').split(',').map(Number)) { const l = m === 0 ? P.ownwares(base, k, c) : m === 3 ? P.athand(base, k, c) : m === 1 ? P.paying(base, k, c) : [{ ...x, c, e: undefined }]; if (!l) { out(' mode', m, 'no list'); continue } const q = P.clone(base); q.genes.splice(k, 1, ...l); P.bold = true; let t = Date.now(), ok; try { ok = P.repair(q, 1.3 * base.T, k, 300) } finally { P.bold = false } if (!ok) { out(' mode', m, 'no', JSON.stringify(q.why || P.why).slice(0, 160)); continue }
+      const a = q.T, t1 = Date.now(), z = P.lessen(q) || q, b = z.T, t2 = Date.now(), e = P.excess(z, +(process.env.EX || 1.5)), t3 = Date.now(), f = P.forgo(e, 0.8, () => {}).p; out(' mode', m, 'blocks', l.length, 'repair', (a / H).toFixed(2), t1 - t, 'ms lessen', (b / H).toFixed(2), 'excess', (e.T / H).toFixed(2), t3 - t2, 'ms forgo', (f.T / H).toFixed(2), Date.now() - t3, 'ms'); if (!best || f.T < best.T) best = f }
+    if (best && best.T < base.T * (+process.env.WORSE || 1)) { out('block', k0, (base.T / H).toFixed(2), '->', (best.T / H).toFixed(2), Date.now() - t00, 'ms'); base = best } else out('block', k0, 'nothing', best && (best.T / H).toFixed(2)) }
+  global.kept_ = base; if (process.env.GO) { P.under = true; let y = base; for (let t = 0; t < +process.env.GO; t += 8) { y = P.strive(y, 8); out('  go', t + 8, (y.T / H).toFixed(2)) } global.kept_ = y }
+}

@@ -1,0 +1,6 @@
+'use strict'
+/* the step that brings an item with a bonus (I=Ring_Of_Wealth) moved before other steps (AT=67,88,..): how long the plan gets */
+module.exports = ({ P, p, T, out, H }) => {
+  const nm = s => String(s).replace(/melvor[A-Za-z]*:/g, ''), it = T.items.findIndex(x => x.endsWith(':' + (process.env.I || 'Ring_Of_Wealth'))), G = p.genes; let k0 = G.findIndex((x, k) => p.snap[k][1].items[it] < 0.999 && p.snap[k + 1][1].items[it] >= 0.999); out('at', k0, JSON.stringify(G[k0]).slice(0, 120), 'T', (p.T / H).toFixed(2))
+  for (const k of (process.env.AT || '67,88,118,180,202').split(',').map(Number)) { const x = G[k0].u && G[k0].u[0] === 'have' && G[k0].u[1] === it ? G[k0] : { k: 'do', a: 'melvorF:COURT_JESTER', c: 0, u: ['have', it, 1] }, q = P.clone(p); q.genes = G.filter((z, j) => !(j === k0 && z === x)); q.genes.splice(k, 0, { ...x }); const t0 = Date.now(), ok = P.repair(q, 1.1 * p.T, Math.min(k, k0), 60), t1 = Date.now(); let y = ok ? P.excess(q, 0.6) : null; if (y) y = P.forgo(y, 0.6, () => {}).p; out('before', k, nm(G[k].a || G[k].k), 'at', (p.snap[k][0] / H).toFixed(1), 'h:', ok ? (q.T / H).toFixed(2) + ' -> ' + (y.T / H).toFixed(2) : 'no ' + (q.why && q.why.kind), 'step', ok ? ((q.snap[k + 1][0] - q.snap[k][0]) / H).toFixed(2) + ' h' : '', t1 - t0, 'ms') }
+}

@@ -1,0 +1,5 @@
+'use strict'
+/* what makes and what uses the items named in I= (regex on ids), summed by action */
+module.exports = ({ P, p, T, out, H }) => {
+  const nm = s => String(s).replace(/melvor[A-Za-z]*:/g, '').replace(/Summoning_Familiar_/g, ''), R = new RegExp(process.env.I); T.items.forEach((id, i) => { if (!R.test(nm(id))) return; const m = new Map(); let any = 0; p.genes.forEach((x, k) => { const d = p.snap[k + 1][1].items[i] - p.snap[k][1].items[i]; if (Math.abs(d) < 0.5) return; let n = x.k; if (x.k === 'do' && x.a !== 'AGI') { const a = P.act(x.a), c = (a.combos || [])[x.c || 0]; n = nm(x.a) + (c && c.tabs && c.tabs.length ? '+' + c.tabs.map(z => nm(T.items[z[0]])).join('+') : '') } const z = m.get(n) || [0, 0]; z[0] += d; z[1] += p.snap[k + 1][0] - p.snap[k][0]; m.set(n, z); any = Math.max(any, Math.abs(d)) }); if (any < (+process.env.LEAST || 20)) return; out(nm(id), 'start', p.snap[0][1].items[i].toFixed(0), 'end', p.snap[p.snap.length - 1][1].items[i].toFixed(0), '|', [...m].sort((a, b) => b[1][0] - a[1][0]).map(([n, z]) => n + ' ' + (z[0] > 0 ? '+' : '') + z[0].toFixed(0) + ' (' + (z[1] / H).toFixed(1) + ' h)').join(' | ')) })
+}
