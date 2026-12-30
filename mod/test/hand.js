@@ -3,8 +3,8 @@
 const { open, start } = require('./game.js'), { loadMod, wait, ok, zip, result } = require('./live.js')
 ;(async () => {
   const { browser, page, errors } = await open(), log = []; page.on('console', (m) => { if (/Goal Planner/.test(m.text())) { log.push(m.text().slice(0, 500)); console.log(m.text().slice(0, 500)) } }); await loadMod(page, process.env.ZIP || zip, 1); await start(page); await wait(page, 'S => S.state === "idle"')
-  console.log(await page.evaluate(() => {
-    const G = window.PLN = mod.api.goalPlanner, S = window.S = G.state(), t = game.township, it = window.it = (i) => game.items.getObjectByID(i.includes(':') ? i : 'melvorD:' + i); window.add = (i, n) => game.bank.addItem(it(i), n, true, true, true); window.qty = (i) => game.bank.getQty(it(i))
+  const tasks_ = () => {
+    const G = window.PLN = mod.api.goalPlanner, S = window.S = G && G.state(), t = game.township, it = window.it = (i) => game.items.getObjectByID(i.includes(':') ? i : 'melvorD:' + i); window.add = (i, n) => game.bank.addItem(it(i), n, true, true, true); window.qty = (i) => game.bank.getQty(it(i))
     try { t.setUnlock ? t.setUnlock(true) : 0 } catch (e) { console.log(e.message) } t.townData.townCreated = true; if (!t.isUnlocked) Object.defineProperty(t, 'isUnlocked', { get: () => true })
     if (!t.tasks.categories.size) t.tasks.registerCategories(game.registeredNamespaces.getNamespace('melvorF') || game.registeredNamespaces.registerNamespace('melvorF', 'x', false), [{ id: 'Easy', name: 'Easy', media: 'assets/media/main/question.png', bgClass: 'x' }])
     const ns = game.registeredNamespaces.getNamespace('melvorF'), rw = (items, gp = 0) => ({ items: items.map(([id, quantity]) => ({ id: 'melvorD:' + id, quantity })), currencies: gp ? [{ id: 'melvorD:GP', quantity: gp }] : [], skillXP: [], townshipResources: [] })
@@ -12,7 +12,7 @@ const { open, start } = require('./game.js'), { loadMod, wait, ok, zip, result }
     window.task = (...a) => { const d = mk(...a); t.tasks.registerTasks(ns, [d]); const k = t.tasks.tasks.getObjectByID(ns.name + ':' + d.id); k.category.totalTasks++; window.done ||= {}; const h = (m) => t.tasks.onTaskMet(k, m); k.goals.onMetChanged(h); t.tasks._taskUnlisteners.set(k, () => k.goals.offMetChanged(h)); return k.id }
     window.casual = (id, goals, rewards) => { const d = mk(id, goals, rewards); d.requirements = []; const k = new TownshipCasualTask(ns, d, game); t.casualTasks.currentCasualTasks.push(k); return k.id }
     window.rw = rw; window.handed = (id) => t.tasks.completedTasks.has(t.tasks.tasks.getObjectByID(id)); return [t.isUnlocked, t.tasks.categories.size, t.tasks.tasks.size, game.items.allObjects.filter((i) => i instanceof EquipmentItem && i.modifiers && i.modifiers.length).slice(0, 12).map((i) => i.id)]
-  }))
+  }; console.log(await page.evaluate(tasks_))
   /* 1: chosen, all of it is there but not wanted elsewhere; and one that is handed in later by itself */
   await page.evaluate(() => { window.A = task('A', { items: [['Normal_Logs', 20]] }, rw([['Shrimp', 50]], 700)); window.B = task('B', { items: [['Oak_Logs', 30]] }, rw([['Shrimp', 5]])); add('Normal_Logs', 25); window.gp0 = game.gp.amount; S.goals.push({ t: 'level', skill: 'melvorD:Woodcutting', level: 30 }, { t: 'task', task: A, casual: false }); PLN.act.auto(true) })
   await wait(page, 'S => handed(A)', 20000).then(() => ok(true, 'a chosen task is handed in'), () => ok(false, 'a chosen task is handed in')); await page.waitForTimeout(2500)
@@ -30,5 +30,7 @@ const { open, start } = require('./game.js'), { loadMod, wait, ok, zip, result }
   const e = await page.evaluate(() => [S.state, S.auto, qty('Willow_Logs'), handed(F), handed(B), S.note, S.skip]); console.log(JSON.stringify(e)); ok(e[0] === 'reached' && !e[1] && e[2] >= 2000 && !e[3] && !e[4], 'goal reached with it, the other tasks stay')
   /* 5: only a task as goal */
   await page.evaluate(() => { PLN.act.clear(); S.goals.push({ t: 'task', task: B, casual: false }); add('Oak_Logs', 10); PLN.act.plan(); PLN.act.auto(true) }); await wait(page, 'S => S.plan', 60000).catch(() => {}); console.log(JSON.stringify(await page.evaluate(() => S.plan ? S.plan.blocks.map((b) => [b.act || b.own || b.item, b.cond]) : [S.state, S.info]))); await page.evaluate(() => add('Oak_Logs', 20)); await wait(page, 'S => S.state === "reached" && handed(B)', 30000).then(() => ok(true, 'the last goal'), () => ok(false, 'the last goal'))
+  /* 6: right after a new start of the game a chosen task is shown before the tables of the planner are there (a fault there stopped the automatic for good) */
+  const bare = await page.evaluate(async (src) => { try { const M = await import(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))); const k = game.township.tasks.tasks.getObjectByID(C); return [M.stock().size > 0, M.parts(k).map((p) => p.can)] } catch (e) { return String(e.stack) } }, require('fs').readFileSync(require('path').join(__dirname, '../dist/game.mjs'), 'utf8')); console.log(JSON.stringify(bare)); ok(Array.isArray(bare) && bare[0] && bare[1][0], 'tasks can be shown before the tables are there')
   ok(!errors.length && !log.length, 'no errors ' + errors.concat(log).join(' | ')); await browser.close(); process.exit(result() ? 1 : 0)
 })().catch((e) => { console.log(e); process.exit(1) })

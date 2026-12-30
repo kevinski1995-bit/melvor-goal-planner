@@ -84,6 +84,7 @@ export function stock() {
   game.bank.items.forEach((b, i) => add(i, b.quantity))
   const p = game.combat.player; for (const s of p.equipmentSets) for (const e of Object.values(s.equipment.equippedItems)) if (!e.isEmpty && !e.occupiedBy) add(e.item, e.quantity)
   for (const f of p.food.slots) add(f.item, f.quantity)
+  if (!meta) return m      // (right after the start: the tables are still being read)
   for (const id of charges) { const i = item(id); if (i) { const c = game.itemCharges.getCharges(i); if (c > 0) m.set(id, c); else m.delete(id) } }
   m.set('currency:SlayerCoins', game.slayerCoins.amount)
   for (const o of runs()) { const n = clears(o.id); if (n) m.set('cleared:' + o.id, n) }
@@ -240,12 +241,13 @@ const clad = new Set(), some = (l) => !!l && (l.length > 0 || l.size > 0)
 export const dear = (i) => i instanceof EquipmentItem && some(i.validSlots) && !i.validSlots.some((z) => z.allowQuantity) && (some(i.modifiers) || some(i.conditionalModifiers) || some(i.specialAttacks) || some(i.combatEffects) || !!i.providedRunes && some(i.providedRunes) || clad.has(i) || game.combat.player.equipmentSets.some((s) => s.equipment.checkForItem(i)) && !!clad.add(i) || !makes_(i))      // (clad: once worn it stays of use, so that the tasks do not change with every step)
 const single = (i) => { const l = game.shop.purchases.allObjects.filter((p) => p.contains.items.some((z) => z.item === i)); return l.length > 0 && l.every((p) => p.defaultBuyLimit === 1) }
 /* what a task asks for: {kind, id, have, need, all: the same as a total of the character, can}. Casual tasks count from the moment they came up. Items have to lie in the bank, worn ones do not count */
+const BARE = { items: { includes: () => true }, fights: { includes: () => true }, skills: { indexOf: () => 0 }, levels: [99] }      // before the tables are there nothing is known to be out of reach
 export function parts(k, st = stock()) {
-  const casual = game.township.casualTasks.currentCasualTasks.includes(k)
+  const T = meta || BARE, casual = game.township.casualTasks.currentCasualTasks.includes(k)
   return k.goals.allGoals.map((o) => {
-    const need = o.quantity; if (o.item) { const q = game.bank.getQty(o.item), all = st.get(o.item.id) || 0, stay = dear(o.item) && !k.rewards?.items.some((z) => z.item === o.item) ? 1 : 0, have = Math.max(0, Math.min(q, Math.floor(all + 1e-6) - stay)), once = stay > 0 && single(o.item); return { kind: 'item', id: o.item.id, obj: o.item, have, need, stay, once, all: need + Math.max(stay, all - q), can: meta.items.includes(o.item.id) && !once } }
-    if (o.monster) { const n = kills(o.monster.id), own = casual && !o.items, have = own || o.items ? o.progress : n; return { kind: 'kills', id: o.monster.id + (o.items ? `@${o.items[0].id}` : ''), obj: o.monster, have, need, all: own ? n + Math.max(0, need - have) : need, can: meta.fights.includes(o.monster.id) && (!o.items || o.items.length === 1 && meta.items.includes(o.items[0].id)), items: o.items } }
-    if (o.skill) { const have = casual ? o.progress : o.skill.xp, s = meta.skills.indexOf(o.skill.id); return { kind: 'xp', id: o.skill.id, obj: o.skill, have, need, all: casual ? o.skill.xp + Math.max(0, need - have) : need, can: s >= 0 && meta.levels[s] > 1 } }
+    const need = o.quantity; if (o.item) { const q = game.bank.getQty(o.item), all = st.get(o.item.id) || 0, stay = dear(o.item) && !k.rewards?.items.some((z) => z.item === o.item) ? 1 : 0, have = Math.max(0, Math.min(q, Math.floor(all + 1e-6) - stay)), once = stay > 0 && single(o.item); return { kind: 'item', id: o.item.id, obj: o.item, have, need, stay, once, all: need + Math.max(stay, all - q), can: T.items.includes(o.item.id) && !once } }
+    if (o.monster) { const n = kills(o.monster.id), own = casual && !o.items, have = own || o.items ? o.progress : n; return { kind: 'kills', id: o.monster.id + (o.items ? `@${o.items[0].id}` : ''), obj: o.monster, have, need, all: own ? n + Math.max(0, need - have) : need, can: T.fights.includes(o.monster.id) && (!o.items || o.items.length === 1 && T.items.includes(o.items[0].id)), items: o.items } }
+    if (o.skill) { const have = casual ? o.progress : o.skill.xp, s = T.skills.indexOf(o.skill.id); return { kind: 'xp', id: o.skill.id, obj: o.skill, have, need, all: casual ? o.skill.xp + Math.max(0, need - have) : need, can: s >= 0 && T.levels[s] > 1 } }
     return { kind: 'other', id: '', obj: k, have: o.checkIfMet() ? 1 : 0, need: 1, all: 1, can: false }
   })
 }
