@@ -1,0 +1,3 @@
+'use strict'
+/* length, actions changed, tiny steps, blind hours of a plan, one line (for lists of plans) */
+module.exports = ({ P, p, T, out, H, f }) => { P.under = true; T.step = P.T.step = 30; let b = 0; p.genes.forEach((x, k) => { if (x.k === 'do' && x.a !== 'AGI' && x.u[0] === 'sec' && !x.u[1] && x.u.length < 4) b += p.snap[k + 1][0] - p.snap[k][0] }); const d = p.genes.map((x, k) => x.k === 'do' ? p.snap[k + 1][0] - p.snap[k][0] : 0), t = [15, 60, 120, 300].map(m => d.filter(z => z > 1 && z < m).length); out('COUNT', f, (p.T / H).toFixed(2), 'genes', p.genes.length, 'do', d.filter(z => z > 1).length, 'under 15/60/120/300 s', t.join(' '), 'turns', P.turns(p).toFixed ? P.turns(p).toFixed(0) : P.turns(p), 'crumbs', P.crumbs(p), 'blind h', (b / H).toFixed(1)) }

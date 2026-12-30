@@ -1,0 +1,10 @@
+'use strict'
+/* after avow and harness: leave out the long step of GREP= and look at what the rest does about it */
+module.exports = ({ P, p, T, out, H }) => {
+  P.under = true; const re = new RegExp(process.env.GREP || 'Raw_Shark'), sn = s => String(s).replace(/melvor\w:/g, ''), nm = x => x.k === 'do' ? sn(x.a) + (x.a !== 'AGI' && P.act(x.a).combos ? P.act(x.a).combos[x.c || 0].name : '') + '>' + x.u.slice(0, 2).map((z, i) => i && x.u[0] === 'have' ? sn(T.items[z]) : i && x.u[0] === 'xp' ? sn(T.skills[z]) : z).join(' ') : x.k + ':' + (x.i !== undefined ? sn(T.items[x.i]) : x.g !== undefined ? sn(T.boosts[x.g].key) : x.n || '')
+  let q = P.avow(p); q = P.harness(q, Date.now() + 5000); const k = q.genes.findIndex((x, k) => x.k === 'do' && re.test(x.a) && q.snap[k + 1][0] - q.snap[k][0] > 3600); out('step', k, nm(q.genes[k]), ((q.snap[k + 1][0] - q.snap[k][0]) / H).toFixed(2), 'h of', (q.T / H).toFixed(2))
+  q.genes.forEach((x, j) => { const d = (q.snap[j + 1][0] - q.snap[j][0]) / H; if (j >= k - 3 && (d > 0.2 || j < k + 6)) out('   ', j, (q.snap[j][0] / H).toFixed(2), d.toFixed(2), nm(x), JSON.stringify(x.u || '').slice(0, 60), 'uses', [...(q.uses[j] || [])].slice(0, 6).map(i => sn(T.items[i])).join(',')) })
+  const y = P.clone(q); y.genes.splice(k, 1); const ok = P.repair(y, 2 * q.T, k, 300); out('without', ok, (y.T / H).toFixed(2), y.genes.length, JSON.stringify(y.why || '').slice(0, 200)); if (!ok) return
+  const sum = p => { const m = new Map(); p.genes.forEach((x, j) => { const n = nm(x); m.set(n, (m.get(n) || 0) + (p.snap[j + 1][0] - p.snap[j][0]) / H) }); return m }, A = sum(q), B = sum(y); for (const [n, t] of B) if (Math.abs(t - (A.get(n) || 0)) > 0.1) out('   ', (t - (A.get(n) || 0)).toFixed(2), n); for (const [n, t] of A) if (!B.has(n) && t > 0.1) out('   ', (-t).toFixed(2), n)
+  for (const [n, f] of [['excess', z => P.excess(z, 2)], ['harness', z => P.harness(z, Date.now() + 4000)], ['vend', z => P.vend(z, 2)], ['forgo', z => P.forgo(z, 2, () => {}).p]]) { const z = f(y); out('   then', n, (z.T / H).toFixed(2)) }
+}

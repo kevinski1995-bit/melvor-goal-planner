@@ -1,10 +1,12 @@
-# Stand 30.12.2026, 21:45 CET (zuerst lesen, darunter ältere Notizen)
+# Stand 30.12.2026, 23:16 CET (zuerst lesen, darunter ältere Notizen)
 - 0.5.31 ist ausgeliefert: Kern js69i = release-0.5.31, Commit 42c18119db; Mod-Stand 501ab135c6 auf claude/project-thread-vate4l. Der nächste Kern setzt auf dem Mod-Stand auf (Mod-Thread, 21:17 CET).
-- Neuester Kern: js72c (dist_253) = js69i + p70a, p70b, p70c + p71a bis p71e + p72a, p72b. Bauen: `A268=a268k PLANS=pl71 FIRSTS=/tmp/m17/lab/firsts70.json bash mkk.sh <von> <patch.py,..> <nach> <dist> [pmc139.py]`.
+- Kette: js69i + p70a, p70b, p70c + p71a bis p71e + p72a, p72b + p73a, p73b, p73c (js73h) + p74a (js74a) + p74b (js74b) + p74c (js74c, dist_264) + p74d mit BOLD=1 SIDE=0 (js74e, dist_269) + p74f (js74j, dist_274) + p74h (js74l, dist_276) + p74i (js74m, dist_277) + p74j (js74n, dist_278, noch in Prüfung).
+  p74e = Vorstufe von p74f, p74g = Vorstufe von p74h (fehlerhaft: `wage` gab es schon), beide nicht verwenden. Bauen immer nacheinander, nie zwei zugleich (gemeinsamer Zwischenordner): `A268=a268k PLANS=pl70 FIRSTS=/tmp/m17/lab/firsts70.json bash mkk.sh <von> <patch.py,..> <nach> <dist> [pmc139.py]`.
 - Was drin ist, was geprüft ist und nicht lohnt: doc_0532.md.
-- Cloud: Tag lg28 = lg35.q (js72c gegen js69i, Bezeichnung tid, seit 21:38 CET). Danach flags_rn14c.json (Tag lg24, 60 Teile, rn14_2 bis rn14_13, rund 12 h).
+- Cloud: Tag lg30 = lg37.q (206 Läufe: js74j = mak, js74l = gem, gleiche Fälle wie lg36 = avo, js74a; seit 23:10 CET). Auswertung: `BASE=avo python3 lgsum.py "/tmp/lg30,/tmp/lg29" -v`. Danach die übrigen gespeicherten Pläne mit dem neuen Kern (`FIRST=ev/blindlist71.txt python3 mkrn16.py <js> pl71 rn16 73,74 60 60`).
+- Lokal: s2runc.sh (Dateiname mit Falldatei, s2runb.sh überschrieb gleiche Nummern verschiedener Falldateien), q2.sh bis q4.sh = Warteschlangen.
 - Pläne pl71/np71 = pl70/np70 + bessere Hauptziele aus rn15.
-- Freie Namen: p73a.py, js73a, dist_254, pmc140, lg36, Tag lg29, pl72, bk34.sh.
+- Freie Namen: p75a.py, js75a, dist_279, pmc140, lg38, Tag lg31, pl72, bk35.sh.
 
 # Rechenkern nach 0.5.29: Tablets in allen langen Steps (Stand 29.12.2026, 20:25 CET, pausiert)
 

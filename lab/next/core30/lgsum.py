@@ -5,7 +5,7 @@ R={}; bad=[]; crash=[]
 for f in [x for d in sys.argv[1].split(',') for x in glob.glob(d if '*' in d else d+'/check-*.txt')]:
     cur=None; buf=collections.defaultdict(list)
     for l in open(f,errors='replace'):
-        m=re.match(r'(old|bank|chap|fix|tab|sol|new|bax|bay|baz|ups|own|grp|rel|hot|qik|bob|tid)([a-z]) s(\d+) \| (.*)',l)
+        m=re.match(r'(old|bank|chap|fix|tab|sol|new|bax|bay|baz|ups|own|grp|rel|hot|qik|bob|tid|avo|mak|gem|zap)([a-z]) s(\d+) \| (.*)',l)
         if not m: continue
         lab,let,seed,rest=m[1],m[2],int(m[3]),m[4]
         k=(lab,let,seed)
@@ -20,7 +20,7 @@ print(len(R),'runs',len(bad),'bad',len(crash),'crash');
 for b in (bad+crash)[:8]: print('  ',b)
 det='-v' in sys.argv
 BASE=__import__('os').environ.get('BASE','old')
-for new in [x for x in ('bank','chap','fix','tab','sol','new','bax','bay','baz','ups','own','grp','rel','hot','qik','bob','tid') if x!=BASE and any(k[0]==x for k in R)]:
+for new in [x for x in ('bank','chap','fix','tab','sol','new','bax','bay','baz','ups','own','grp','rel','hot','qik','bob','tid','avo','mak','gem','zap') if x!=BASE and any(k[0]==x for k in R)]:
     print('==',new,'against',BASE); allv=[]
     for let in sorted({k[1] for k in R}):
         per=collections.defaultdict(list)
