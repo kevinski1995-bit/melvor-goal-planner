@@ -138,8 +138,8 @@ export function createUI({ S, G, X, act, showBar }) {
   }
   const left = (p, part) => { const b = p.blocks[p.ptr]; return b ? p.seconds - b.t - b.dt * part : 0 }
   function state(b) {
-    if (b.k === 'buy') { const u = b.own && G.upgrade(b.own[0]); return ['buy', t(!u ? b.cost && b.cost.length && b.gp < 1 ? 's_make' : 's_buy' : u.kind === 'task' ? 's_hand' : u.kind === 'shop' ? 's_buy' : u.kind === 'astro' ? 's_star' : 's_build')] }
-    const a = G.activity(b); return [a.state, a.state === 'other' ? t('s_other', { x: a.name }) : t(`s_${a.state}`)]
+    if (b.k === 'buy') { if (S.auto) return ['buy', t('s_does')]; const u = b.own && G.upgrade(b.own[0]); return ['buy', t(!u ? b.cost && b.cost.length && b.gp < 1 ? 's_make' : 's_buy' : u.kind === 'task' ? 's_hand' : u.kind === 'shop' ? 's_buy' : u.kind === 'astro' ? 's_star' : 's_build')] }
+    const a = G.activity(b); return [a.state, a.state === 'idle' && S.auto ? t('s_starts') : a.state === 'other' ? t('s_other', { x: a.name }) : t(`s_${a.state}`)]
   }
 
   /* ---- working on its own */
