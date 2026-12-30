@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mklg33.py <parts> <out.q> <dist> <js>: p70a + p70b (tablets have their next turn as soon as they gained more than the rest since; bonuses as soon as their level is there): h l 12 seeds, r 6, w0 9, k f 4, others 2 or 3, label hot. From mklg32: last check before the release (label rel): the lines of lg31 for the new core (ups) with the same seeds, fewer of them: h k r f 4 seeds, w0 b1 6, all others 2 (3 where there were 3). mklg33.py 36 lg33.q dist_244 js70b"""
+"""mklg33.py <parts> <out.q> <dist> <js>: p70a + p70b + p70c (tablets have their next turn as soon as they gained more than the rest since; bonuses as soon as their level is there): h l 12 seeds, r 6, w0 9, k f 4, others 2 or 3, label hot. From mklg32: last check before the release (label rel): the lines of lg31 for the new core (ups) with the same seeds, fewer of them: h k r f 4 seeds, w0 b1 6, all others 2 (3 where there were 3). mklg33.py 36 lg33.q dist_245 js70c"""
 import re,sys
 N=int(sys.argv[1]); D,J=sys.argv[3:5]; L=[l for l in open('/tmp/m17/lg31.q').read().split('\n') if '/ups' in l]; out=[]
 for l in L:
