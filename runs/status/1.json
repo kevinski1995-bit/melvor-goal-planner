@@ -1,13 +1,13 @@
 {
- "time": "2026-12-30T20:01",
- "stage": "check",
+ "time": "2026-12-30T20:06",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 5.9,
- "free": 13.7,
+ "jobs": 1,
+ "load": 5.1,
+ "free": 7.9,
  "plans": [
-  "19:35:30 fletch10   0.308 -> 0.308 h 4 blocks 5231",
-  "19:36:12 fletch40   2.678 -> 2.678 h 20 blocks 4621 near 2.7",
-  "19:36:12 fire90     69.175 -> 68.873 h 102 blocks 858 | stretch 0.27/59 trim 0.01/0 omit 0.01/6 strive 0.00/15 coins 0.00/1 looks 0.00/0 forgo 0.00/3 invest 0.00/17 relay 0.00/1 hoist 0.00/5 sooner 0.00/15 unload 0.00/0 "
+  "20:04:19 craft10    0.157 -> 0.157 h 3 blocks 4196",
+  "20:05:32 fletch90   90.318 -> 90.212 h 74 blocks 1805  90.3 | tidy 0.02/6 sooner 0.01/18 anneal 0.01/25 forgo 0.00/6 strive 0.00/48 relay 0.00/6 guards 0.00/0 later 0.00/1 coins 0.00/0 unload 0.00/0 trim 0.00/0 looks 0.0",
+  "20:06:02 item_Famished_Potion_I 19.386 -> 19.247 h 108 blocks 86"
  ]
 }
