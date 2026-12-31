@@ -1,0 +1,13 @@
+0 2026-12-31T09:56:39 machine 34
+CMP49 few 8 41 401
+STAGES 3 s first 1152.02 | 5.7 s better 727.49 | 23.5 s better 440.24 | 39.1 s better 430.84 | 49.3 s better 411.91 | 57.9 s better 410.16 | 69.9 s better 401.25 | 78.8 s better 400.34 | 80.6 s done 400.33
+g8 st29_fk | Herblore 99 + Fishing 99 | first slots 67>73>76>85 3 s 1152.0 h, 9 plans, 400.3 h 90 steps (of the first 20: 0 under a minute, 4 twice) | 5*: 400.1 -> 394.0 (2.7 s) | 94 s
+games 1 plans anew 1 bad 0 longer 0 mean change -1.54 %, small steps 0, played after a repair 0, twice 4, slowest first plan 3 s, anew 2.7 s, 96 s of CPU
+CMP49 few2 8 41 401
+STAGES 3.5 s first 673.69 | 6.7 s better 489.68 | 17.7 s better 303.25 | 25.2 s better 295.98 | 43.2 s better 294.57 | 80 s better 294.29 | 80.6 s done 294.29
+g8 real29_fk | Herblore 92 + Mining 70 + Runecrafting 99 | first slots 68>75>82 3.5 s 673.7 h, 7 plans, 294.3 h 118 steps | 3*: 292.5 -> 292.9 (3.1 s) | 94 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.15 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 3.1 s, 96 s of CPU
+CMP49 hb 8 41 401
+STAGES 6.7 s first 122.63 | 15.6 s better 119.58 | 25.3 s better 108.32 | 46.3 s better 103.48 | 74.1 s better 103.14 | 84.4 s done 102.95
+g8 st29_fk | all 60 | first 6.7 s 122.6 h, 6 plans, 103.0 h 280 steps (of the first 20: 1 under a minute, 0 twice) | 2* slots 67>68: 102.1 -> 102.4 (3 s) | 102 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.33 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.7 s, anew 3 s, 103 s of CPU
