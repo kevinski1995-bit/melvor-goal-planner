@@ -1,0 +1,17 @@
+0 2026-12-31T13:50:25 machine 5
+CMP64 hb 12 43 441
+STAGES 6.7 s first 59.77 | 12.3 s better 59.39 | 22.6 s better 59.12 | 37.3 s better 58.37 | 41.7 s better 56.85 | 48.1 s better 54.04 | 52.6 s better 53.69 | 58.5 s better 53.43 | 73.4 s better 52.94 | 95.5 s better 52.73 | 103.4 s done 52.73
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6.7 s, anew 0 s, 106 s of CPU
+CMP64 hard7 1 44 441
+STAGES 3.9 s first 623.05 | 5.9 s first 622.98 | 35 s better 584.37 | 55.2 s better 561.41 | 70.1 s better 528.17 | 96.3 s better 527.13 | 104.5 s done 526.18
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.9 s, anew 0 s, 108 s of CPU
+HOP64 hb 2 64 441
+STAGES 3.1 s first 181.24 | 10.8 s better 179.56 | 42.9 s done 179.59
+g2 real29b_fk | Herblore 90 | first slots 68>74>82 3.1 s 181.2 h, 3 plans, 179.6 h 117 steps | in 47: 153.9 -> 153.9 (1.9 s) | 11*: 152.4 -> 152.4 (1.6 s) | 2: 151.5 -> 151.5 (1.1 s) | 94 s
+FOUND in 333 steps: [["same twice",3],["collects too much",2],["earns too much",3],["trains more than needed",9],["gloves in stock",1],["made for nobody",1],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.1 s, anew 1.9 s, 96 s of CPU
+HOP64 hard7 3 67 441
+STAGES 6.1 s first 458.50 | 12.4 s first 458.97 | 32.1 s better 458.31 | 47.2 s done 457.90
+g3 full29_fk | Herblore 99 + Cooking 99 + Runecrafting 80 | first slots 68>70>71>72>73>74>75>76>77>88>92>99 6.1 s 458.5 h, 4 plans, 457.9 h 204 steps (of the first 20: 0 under a minute, 8 twice) | 4: 456.1 -> 452.7 (3.6 s) | 2*: 451.8 -> 450.0 (3.6 s) | 3: 449.0 -> 448.7 (3.2 s) | 111 s
+FOUND in 825 steps: [["same twice",1],["collects too much",16],["earns too much",4],["sold, then collected",8],["trains more than needed",12],["made for nobody",6],["bank over full",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.40 %, small steps 0, played after a repair 0, twice 8, slowest first plan 6.1 s, anew 3.6 s, 113 s of CPU
