@@ -1,0 +1,23 @@
+0 2026-12-31T13:30:59 machine 42
+CMP63 few 4 41 437
+STAGES 16.1 s first 1218.37 | 24.7 s first 1216.21 | 32.2 s better 1205.33 | 49 s better 1198.16 | 106.8 s done 1198.16
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 16.1 s, anew 0 s, 109 s of CPU
+CMP63 few2 5 41 437
+STAGES 4.3 s first 219.11 | 34.5 s better 204.83 | 45.2 s better 198.19 | 56.4 s better 195.84 | 65.2 s better 192.36 | 74.8 s better 190.38 | 84.8 s better 184.89 | 101.2 s better 184.22 | 102.8 s done 184.22
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.3 s, anew 0 s, 105 s of CPU
+CMP63 herbfarm3 5 42 437
+STAGES 13.9 s first 1561.64 | 17.8 s first 1561.48 | 25.3 s better 1508.77 | 37.5 s better 1499.49 | 66.1 s better 1495.95 | 100.3 s better 1495.14 | 107.6 s done 1494.42
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 13.9 s, anew 0 s, 110 s of CPU
+CMP63 hard7 1 42 437
+STAGES 3 s first 623.05 | 4.6 s first 622.98 | 33 s better 513.12 | 45.6 s better 507.00 | 74.3 s better 493.44 | 93.9 s better 484.00 | 102.5 s done 481.51
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3 s, anew 0 s, 105 s of CPU
+HOP63 few 2 34 437
+STAGES 1.9 s first 320.01 | 3.8 s first 317.11 | 20.3 s better 281.85 | 29.1 s better 277.27 | 44.7 s done 276.65
+g2 real29b_farm2 | Herblore 90 + Thieving 99 + Mining 90 | first slots 68>74>82 1.9 s 320.0 h, 5 plans, 276.6 h 119 steps (of the first 20: 0 under a minute, 5 twice) | in 81*: 214.0 -> 212.3 (2 s) | 1!: 212.0 -> 210.2 (2.2 s) | 10: 208.4 -> 207.8 (2 s) | 100 s
+FOUND in 309 steps: [["same twice",2],["collects too much",2],["earns too much",4],["sold, then collected",1],["trains more than needed",2],["gloves in stock",1],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.38 %, small steps 0, played after a repair 0, twice 5, slowest first plan 1.9 s, anew 2.2 s, 102 s of CPU
+HOP63 hard7 4 35 437
+STAGES 8.2 s first 359.58 | 23.8 s better 298.68 | 43.3 s better 292.97 | 46.6 s done 292.06
+g4 st29_fk | Herblore 78 + Prayer 60 + Summoning 99 + Smithing 80 | first slots 67>68>74>80 8.2 s 359.6 h, 4 plans, 292.1 h 158 steps (of the first 20: 2 under a minute, 0 twice) | 4*: 291.2 -> 291.0 (2 s) | 1*: 290.9 -> 290.7 (2.4 s) | in 0: 290.4 -> 289.8 (2.4 s) | 101 s
+FOUND in 638 steps: [["same twice",10],["sold, then collected",7],["trains more than needed",12],["gloves in stock",4],["earns too much",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.12 %, small steps 2, played after a repair 0, twice 0, slowest first plan 8.2 s, anew 2.4 s, 103 s of CPU

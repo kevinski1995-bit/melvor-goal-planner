@@ -1,0 +1,23 @@
+0 2026-12-31T13:31:24 machine 42
+CMP63 hb 9 41 437
+STAGES 11.5 s first 121.11 | 19.7 s better 116.91 | 44.2 s better 114.89 | 62.5 s better 114.16 | 71.4 s better 113.99 | 105 s better 113.51 | 107.8 s done 113.51
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 11.5 s, anew 0 s, 110 s of CPU
+CMP63 allfarm 0 41 437
+STAGES 13 s first 1567.12 | 18.8 s first 1560.17 | 29.3 s better 1516.41 | 69 s better 1504.55 | 93.2 s better 1502.31 | 107.4 s done 1501.99
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 13 s, anew 0 s, 110 s of CPU
+CMP63 few2 32 41 437
+STAGES 7.4 s first 408.05 | 38.2 s better 350.80 | 52.1 s better 333.19 | 60.6 s better 332.00 | 75.3 s better 330.07 | 87.2 s better 327.47 | 103.6 s better 325.12 | 107.2 s done 325.22
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 7.4 s, anew 0 s, 109 s of CPU
+CMP63 few 10 42 437
+STAGES 1.8 s first 328.11 | 3.7 s first 327.41 | 20.5 s better 288.24 | 27.6 s better 284.50 | 37.7 s better 279.52 | 47.6 s better 279.89 | 58.2 s better 278.95 | 68 s better 276.65 | 97.5 s better 272.27 | 102.1 s better 270.57 | 104.4 s done 269.77
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 1.8 s, anew 0 s, 106 s of CPU
+HOP63 hb 7 33 437
+STAGES 7 s first 98.92 | 13.9 s better 98.82 | 28.4 s better 98.70 | 45.5 s done 98.69
+BAD crash g7 real29_fk | all 60 | {"k":66,"kind":"item","what":34,"amt":50.11243690381927}
+HOP63 allfarm 11 32 437
+STAGES 7.9 s first 483.54 | 19.6 s first 457.54 | 41 s better 453.04 | 50.4 s better 440.30 | 110.5 s done 439.00
+BAD g11 full29_fk | all 80 | hop 3 at step 66: longer 403.64 -> 409.93 h
+DUMP too long 15612
+g11 full29_fk | all 80 | first slots 68>69>70>71>72>73>74>75>86>108 7.9 s 483.5 h, 5 plans, 439.0 h 531 steps (of the first 20: 1 under a minute, 6 twice) | 4*: 438.1 -> 437.6 (3 s) | 2*: 436.7 -> 436.7 (3.1 s) | 66 slots 108>111: 403.6 -> 409.9 (4.1 s) | 187 s
+FOUND in 2001 steps: [["names what is not there",4],["bank over full",3],["same twice",25],["tiny step",6],["collects too much",19],["sold, then collected",5],["made for nobody",6],["to and fro",3]]
+games 1 plans anew 3 bad 1 longer 1 mean change 0.48 %, small steps 1, played after a repair 0, twice 6, slowest first plan 7.9 s, anew 4.1 s, 189 s of CPU
