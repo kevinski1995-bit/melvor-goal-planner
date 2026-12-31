@@ -9,11 +9,11 @@ export function createTown({ S, G, budget, share, keep, want = () => 0, chores =
   const there = () => { const t = T(); return !!(t && t.isUnlocked && t.townData && t.townData.townCreated && t.biomes.size > 0) }
   const raw = (r) => r.type !== CASH && r.storageType === 'Normal', ground = (b) => !(b.abyssalTier > 0)
 
-  /* ---- money. budget() of the plan: {free: GP that no step and no goal needs, aim: next target for GP}; null: the plan is still a draft. share(): part of all GP that come in which the town gets in any case, lent beforehand up to the next target: no goal takes longer by more than that */
-  const purse = () => { const b = budget(), o = own(); if (!b) return { free: 0, all: 0 }; const free = Math.max(0, b.free - keep()); return { free, credit: share() * b.aim, all: Math.max(0, Math.min(game.gp.amount - keep(), Math.max(free, o.pot + share() * b.aim))) } }
+  /* ---- money. budget() of the plan: {free: GP that no step and no goal needs, aim: next target for GP, need: GP that the steps before it pay}; null: the plan is still a draft. share(): part of all GP that come in which the town gets in any case, lent beforehand up to the next target: no goal takes longer by more than that */
+  const purse = () => { const b = budget(), o = own(); if (!b) return { free: 0, all: 0 }; const free = Math.max(0, b.free - keep()); return { free, credit: share() * b.aim, all: Math.max(0, Math.min(game.gp.amount - keep() - (b.need || 0), Math.max(free, o.pot + share() * b.aim))) } }
   /* f spends GP or brings some: what the goals did not need is a gift, the rest goes on the account of the town */
   function book(f) { const o = own(), { free, credit = 0 } = purse(), a = game.gp.amount, r = f(), d = game.gp.amount - a; if (d < 0) { o.spent -= d; o.pot = Math.max(Math.min(o.pot, -credit), o.pot - Math.max(0, -d - free)) } else { o.earned += d; o.pot += d } seen = game.gp.amount; return r }
-  let seen = null; const tithe = () => { const a = game.gp.amount; if (seen !== null && a > seen) own().pot += share() * (a - seen); seen = a }
+  let seen = null; const tithe = () => { const a = game.gp.amount; if (seen !== null && a > seen) own().pot += share() * (a - seen); seen = a; if (own().pot > a) own().pot = a }      // where the plan has spent some of the account, what the goals earn next is not the town's
 
   /* GP per hour: what the repairs of everything built cost on average, and what is left with the taxes and what the trader has brought lately */
   /* the trader works however worn the posts are; a post only makes it cheaper, and with a small town that is less than what its repair costs */
