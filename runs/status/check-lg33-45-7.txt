@@ -1,0 +1,6 @@
+0 2026-12-31T09:05:36 machine 7
+GAP88 hb 1 31 398
+STAGES 4.3 s first 123.96 | 8.1 s better 122.69 | 10.6 s better 117.27 | 40.4 s done 117.27
+g1 st29_fk | Herblore 85 | first 4.3 s 124.0 h, 4 plans, 117.3 h 72 steps (of the first 20: 0 under a minute, 4 twice) | 1: 116.4 -> 116.4 (1.4 s) | 4!: 116.2 -> 119.7 (2.2 s) | 4!: 118.4 -> 120.3 (2.7 s) | 80 s
+FOUND in 283 steps: [["collects too much",1],["earns too much",4],["trains more than needed",3],["made for nobody",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 4.3 s, anew 2.7 s, 82 s of CPU
