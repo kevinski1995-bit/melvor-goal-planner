@@ -1,0 +1,12 @@
+0 2026-12-31T14:52:15 machine 28
+CMP68 few2 29 93 456
+STAGES 8 s first 598.30 | 40 s better 457.41 | 57.5 s better 437.73 | 66.3 s better 430.65 | 75.4 s better 423.08 | 86.3 s better 422.04 | 97.4 s better 416.38 | 101.5 s done 416.37
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 8 s, anew 0 s, 104 s of CPU
+CMP68 few2 29 95 456
+STAGES 7.2 s first 606.28 | 34.7 s better 449.31 | 40.2 s better 447.72 | 51 s better 446.56 | 61.5 s better 442.92 | 70 s better 438.23 | 79.9 s better 432.67 | 97 s better 431.05 | 107.8 s better 429.23 | 110.7 s done 430.70
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 7.2 s, anew 0 s, 113 s of CPU
+HOP68 s99 14 82 455
+STAGES 5.6 s first 352.21 | 31.6 s better 348.36 | 32.3 s done 348.38
+g14 real29b_fk | Runecrafting 85 + 10000000 GP + Attack 85 + Summoning 99 | first slots 68>74 5.6 s 352.2 h, 3 plans, 348.4 h 97 steps (of the first 20: 1 under a minute, 0 twice) | 10*: 345.7 -> 339.6 (2.4 s) | 30*!: 324.3 -> 309.1 (2.8 s) | in 32*!: 139.5 -> 133.4 (1.6 s) | 1: 132.8 -> 128.2 (0.6 s) | 87 s
+FOUND in 417 steps: [["same twice",6],["trains more than needed",1],["bought for nobody",2],["tool later than it could be",2],["tiny step",2],["sold, then collected",3],["part of a piece",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.31 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.6 s, anew 2.8 s, 89 s of CPU
