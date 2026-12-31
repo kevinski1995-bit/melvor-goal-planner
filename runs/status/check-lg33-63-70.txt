@@ -1,0 +1,18 @@
+0 2026-12-31T13:29:24 machine 34
+CMP63 few 13 41 428
+STAGES 7.2 s first 1292.90 | 11.2 s first 1292.27 | 51.6 s better 1286.38 | 72.3 s better 1276.70 | 108.2 s done 1276.60
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 7.2 s, anew 0 s, 110 s of CPU
+CMP63 few2 14 41 428
+STAGES 5 s first 280.31 | 28.5 s better 259.00 | 44.7 s better 256.47 | 64.6 s better 253.64 | 85.2 s better 250.42 | 103 s better 243.19 | 104.4 s done 243.19
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5 s, anew 0 s, 107 s of CPU
+CMP63 hb 6 42 428
+STAGES 6.2 s first 98.92 | 13 s better 98.74 | 62.9 s better 98.49 | 85.4 s better 98.27 | 90 s better 98.20 | 103.4 s done 98.20
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.2 s, anew 0 s, 106 s of CPU
+CMP63 pairs 4 42 428
+STAGES 4.2 s first 413.39 | 102.1 s done 413.37
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 0 s, 104 s of CPU
+HOP63 few 11 34 428
+STAGES 15.8 s first 1304.54 | 26 s first 1304.54 | 51.4 s done 1304.03
+g11 st29_fk | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 67>81>92>109>124>140>168 15.8 s 1304.5 h, 3 plans, 1304.0 h 433 steps | 7* slots 168>166: 1303.0 -> 1298.0 (7.8 s) | 1*: 1297.7 -> 1297.7 (4.6 s) | 14 slots 166>179: 1292.8 -> 1289.5 (9.3 s) | 136 s
+FOUND in 1700 steps: [["two in one slot",214],["same twice",30],["tiny step",27],["collects too much",20],["trains more than needed",16],["earns too much",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.21 %, small steps 0, played after a repair 0, twice 0, slowest first plan 15.8 s, anew 9.3 s, 138 s of CPU
