@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T14:51",
- "stage": "check",
+ "time": "2026-12-31T14:56",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
+ "jobs": 1,
  "load": 5.3,
- "free": 11.7,
+ "free": 8.1,
  "plans": [
-  "14:41:04 astro10    0.192 -> 0.192 h 1 blocks 37531",
-  "14:41:33 astro20    0.405 -> 0.405 h 2 blocks 103459 near 0.4",
-  "14:41:37 item_Gentle_Hands_Potion_III 34.570 -> 34.295 h 111 blocks 79"
+  "14:54:59 item_Gentle_Hands_Potion_IV 111.166 -> 111.106 h 39 blocks 1775  111.2 | strive 0.05/61 omit 0.01/3 hoist 0.00/3 trim 0.00/0 guards 0.00/0 anneal 0.00/15 kitchen 0.00/0 forgo 0.00/8 relay 0.00/0 later 0.00/0 inv",
+  "14:55:29 summ10     0.942 -> 0.942 h 8 blocks 2488",
+  "14:55:59 summ20     1.770 -> 1.770 h 17 blocks 2022"
  ]
 }
