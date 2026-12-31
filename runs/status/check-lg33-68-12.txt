@@ -1,0 +1,12 @@
+0 2026-12-31T14:49:18 machine 12
+CMP68 few2 29 93 449
+STAGES 7.4 s first 598.31 | 37.6 s better 455.16 | 43.8 s better 449.44 | 61.8 s better 447.83 | 71.7 s better 444.98 | 82.6 s better 433.75 | 91.6 s better 430.28 | 102.8 s better 421.31 | 105.8 s done 420.73
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 7.4 s, anew 0 s, 108 s of CPU
+CMP68 few2 29 95 449
+STAGES 7.4 s first 598.60 | 40.9 s better 450.41 | 58.9 s better 447.75 | 70 s better 446.63 | 87.5 s better 434.25 | 100.5 s better 431.73 | 105 s done 429.69
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 7.4 s, anew 0 s, 107 s of CPU
+HOP68 s99 12 82 455
+STAGES 10.4 s first 273.24 | 31.8 s better 260.37 | 33.9 s done 258.26
+g12 full29_fk | Cooking 85 + Summoning 99 + Crafting 80 + Fishing 99 | first slots 68>69>70>71>72>73>74 10.4 s 273.2 h, 3 plans, 258.3 h 116 steps (of the first 20: 2 under a minute, 5 twice) | 4! slots 74>68: 257.4 -> 251.9 (3 s) | in 84*!: 161.9 -> 154.1 (1.5 s) | 5*: 153.0 -> 152.1 (1.1 s) | 1!: 151.6 -> 150.3 (2 s) | 113 s
+FOUND in 363 steps: [["same twice",20],["tiny step",4],["earns too much",2],["sold, then collected",4],["trains more than needed",2],["made for nobody",2],["bought for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.14 %, small steps 2, played after a repair 0, twice 5, slowest first plan 10.4 s, anew 3 s, 115 s of CPU
