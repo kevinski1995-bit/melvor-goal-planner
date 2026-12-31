@@ -1,0 +1,13 @@
+0 2026-12-31T09:56:39 machine 8
+CMP49 few 13 41 401
+STAGES 22.1 s first 1399.40 | 32.4 s better 1392.24 | 61.6 s better 1352.22 | 64.5 s better 1351.51 | 81.4 s better 1350.73 | 88 s done 1350.38
+g13 st29_fk | 1x Impending_Darkness + Herblore 90 | first slots 67>78>89>104>119>134>149 22.1 s 1399.4 h, 6 plans, 1350.4 h 433 steps (of the first 20: 1 under a minute, 0 twice) | 1 slots 149>142: 1350.0 -> 1341.5 (5.2 s) | 117 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.63 %, small steps 1, played after a repair 0, twice 0, slowest first plan 22.1 s, anew 5.2 s, 119 s of CPU
+CMP49 few2 13 41 401
+STAGES 2.9 s first 323.07 | 7.9 s better 310.42 | 18.4 s better 201.95 | 27.6 s better 186.12 | 46.9 s better 159.51 | 56.8 s better 157.95 | 74.7 s better 157.58 | 80.9 s better 156.43 | 81.2 s done 156.43
+g13 real29_fk | Herblore 85 + Mining 85 | first slots 68>74 2.9 s 323.1 h, 9 plans, 156.4 h 68 steps (of the first 20: 1 under a minute, 0 twice) | 1: 155.9 -> 155.9 (1.6 s) | 94 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.02 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.9 s, anew 1.6 s, 96 s of CPU
+CMP49 herbfarm3 3 41 401
+STAGES 4.5 s first 79.24 | 80.7 s done 79.20
+g3 real29b_farm2 | Herblore 80 + Thieving 80 | first slots 68>80 4.5 s 79.2 h, 2 plans, 79.2 h 81 steps (of the first 20: 0 under a minute, 10 twice) | 13*: 75.5 -> 75.8 (2.1 s) | 94 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.31 %, small steps 0, played after a repair 0, twice 10, slowest first plan 4.5 s, anew 2.1 s, 96 s of CPU
