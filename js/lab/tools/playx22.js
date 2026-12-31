@@ -1,6 +1,6 @@
 /* the state before gene J of a plan, and before the same gene of the plan cut at block K: what differs. K=29 J=49 */
 module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
-  const G = goalOf(d.goals), mk = (state, genes, begun) => { WT.farm = state.farm || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; const p = P.plan(genes.map(x => WC.from(x))); P.slims = false; P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); return [P, p] }
+  const G = goalOf(d.goals), mk = (state, genes, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; const p = P.plan(genes.map(x => WC.from(x))); P.slims = false; P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); return [P, p] }
   const [P, p] = mk(d.state, d.plan.genes, d.plan.begun), ok = P.repair(p, Infinity, 0, 0); out('plan', ok, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes'); if (!ok) return
   const K = +process.env.K, J = +process.env.J, m = cut(P, p, K, 0, false, d.state), [Q, q] = mk(m.state, m.genes, P.t0 + p.snap[K][0]); Q.repair(q, Infinity, 0, 0)
   const a = p.snap[J][1], b = q.snap[J - K] && q.snap[J - K][1]; if (!b) return out('the cut plan does not come so far', q.snap.length)

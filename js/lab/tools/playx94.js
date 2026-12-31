@@ -1,0 +1,10 @@
+/* what is on loan when the list of a running plan (PLAYB: state after a cut, plan = the old rest) is played on its state: block, hours, kind, what, amount; then the mended plan. WHOLE=1: whole_ as in the worker */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.t0 = 0
+  const nm = i => T.items[i].split(':')[1], J = x => (x.a || x.g !== undefined && (T.boosts[x.g] || {}).key || x.k) + (x.c ? '#' + x.c : '') + ' ' + JSON.stringify(x.u ? x.u.map((y, i) => i === 1 && x.u[0] === 'have' ? nm(y) : i === 1 && x.u[0] === 'xp' ? T.skills[y].slice(8) : typeof y === 'number' ? +y.toFixed(1) : y) : x.n || x.i || '')
+  P.estimate(); P.fresh_ = true; P.whole_ = !!process.env.WHOLE; P.temp = 16; P.until = Date.now() + 30000; const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const q = P.loan(P.plan(P.stale(g, P.start_, false)).genes); if (!q) return out('no loan')
+  const B = q.from; out('old', (d.plan.seconds / H).toFixed(2), 'with the loan', (B.T / H).toFixed(2), 'genes', g.length, 'blocks', B.genes.length); const sum = new Map(); let n = 0
+  B.genes.forEach((x, k) => { if (x.k !== 'loan') return; const w = x.t + ' ' + (x.t === 'item' ? nm(x.i) : x.t === 'xp' ? T.skills[x.i] : x.i), z = sum.get(w) || [0, k, 0]; z[0] += x.n; z[2]++; sum.set(w, z); if (n++ < +(process.env.N || 25)) out('loan at', k, (B.snap[k][0] / H).toFixed(2) + ' h', w, (+x.n).toFixed(2), 'for', J(B.genes[k + 1] || {}).slice(0, 90)) })
+  for (const [w, z] of [...sum].sort((a, b) => b[1][0] - a[1][0]).slice(0, 30)) out('SUM', w, z[0].toFixed(2), 'times', z[2], 'first at', (B.snap[z[1]][0] / H).toFixed(2) + ' h')
+  if (process.env.MEND) { const ok = P.repair(q, Infinity, 0, 2500); out('mended', ok, ok ? (q.T / H).toFixed(2) : '') }
+}

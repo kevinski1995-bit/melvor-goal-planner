@@ -1,0 +1,7 @@
+/* the herb plots at the start of the plan and in the state at the cut K: level, experience, masteries, and what the forecast says from there. K=43 */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), mk = (state, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; return P }
+  const P = mk(d.state, d.plan.begun), p = P.plan(d.plan.genes.map(x => WC.from(x))); P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); if (!P.repair(p, Infinity, 0, 0)) return out('no')
+  const lv = x => T.xpt.filter(y => y <= x).length, show = (t, F) => { const l = F.grow.map(g => ({ ...g, i: T.items.indexOf(g.item) })), w = P.risen(F, l); out('at', (t / H).toFixed(1), 'level', F.level, 'xp', Math.round(F.xp), 'rate/h', Math.round((F.rate || 0) * 3600), 'free', F.free.length, 'more', JSON.stringify(F.more), 'ready', (F.ready || []).length); out('   ', F.grow.map(g => `${g.item.replace(/^.*:|_Herb$/g, '')} L${g.level} M${lv(g.mxp || 0)} y${(+g.yield).toFixed(1)} ${(g.ms / 6e4).toFixed(0)}min`).join(', ')); out('    forecast', [65, 70, 75, 80, 85].map(z => z + ': ' + ((t + w(z)) / H).toFixed(1)).join(', ')) }
+  show(0, d.state.farm); for (const K of process.env.K.split(',').map(Number)) { const m = cut(P, p, K, 0, false, d.state); show(p.snap[K][0], m.state.farm) }
+}

@@ -1,0 +1,10 @@
+/* what each asking of the plots for one herb brought, in a plan and in the plan cut at K and mended: HERB=Poraxx_Herb K=53 FIXES=60 */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), mk = (state, genes, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; const p = P.plan(genes.map(x => WC.from(x))); P.slims = false; P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); return [P, p] }
+  const [P, p] = mk(d.state, d.plan.genes, d.plan.begun), ok = P.repair(p, Infinity, 0, 0); out('plan', ok, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes'); if (!ok) return
+  const K = +process.env.K, m = cut(P, p, K, 0, false, d.state), [Q, q] = mk(m.state, m.genes, P.t0 + p.snap[K][0]), f = Q.repair(q, Infinity, 0, +(process.env.FIXES || 60)); out('cut', f, (q.T / H).toFixed(2), 'was', (m.seconds / H).toFixed(2))
+  const i = T.items.findIndex(x => x.endsWith(process.env.HERB)), t0 = p.snap[K][0] / H, show = (P, p, off, name) => { const z = P.farm.of.get(i); out(name, 'herb', T.items[i], 'from', (z.from / H).toFixed(1), 'plots', P.farm.start.f.map(x => (x / H + off).toFixed(1)).join(), 'mxp at start', Math.round(z.x), 'y', JSON.stringify(z.at(P.level(z.x))).slice(0, 100))
+    const E = p.snap[p.snap.length - 1][1].fm, R = []; for (let o = E.o; o; o = o[0]) R.push(o); R.reverse(); let last = ''; for (const o of R) { const w = `${T.items[o[1]].slice(8)}`; if (o[1] !== i && !process.env.ALL) continue; out('   ', w, 'got', Math.round(o[2]), 'harvests', o[3], 'planted', (o[4] / H + off).toFixed(1), 'ripe', (o[5] / H + off).toFixed(1), 'asked at', (o[6] / H + off).toFixed(1)) }
+    out('    seeds list at the end', JSON.stringify(E.s[z.j].map((x, k) => k % 2 ? Math.round(x) : +(x / H + off).toFixed(1))).slice(0, 300), 'n', E.n[z.j]) }
+  show(P, p, 0, 'plan'); show(Q, q, t0, 'cut')
+}

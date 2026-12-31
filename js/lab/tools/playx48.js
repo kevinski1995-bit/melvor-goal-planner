@@ -1,0 +1,9 @@
+/* hours of a plan by action with what each brings (experience of the skills of the goal, herbs used and got). TOP=40 */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals), mk = (state, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; return P }
+  const P = mk(d.state, d.plan.begun), p = P.plan(d.plan.genes.map(x => WC.from(x))); P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); if (!P.repair(p, Infinity, 0, 0)) return out('no'); out('plan', (p.T / H).toFixed(2))
+  const nm = g => { if (g.k !== 'do') return g.k; const a = P.act(g.a), c = a.combos && a.combos[g.c || 0]; return g.a.split(':').pop() + (c && c.tabs && c.tabs.length ? ' [' + c.tabs.map(t => T.items[t[0]].split(':').pop().replace(/Summoning_Familiar_/, '')).join('+') + ']' : '') + (c && c.pot ? ' {' + T.items[c.pot[0]].split(':').pop() + '}' : '') }
+  const S = p.snap, M = new Map(), sk = P.goal.xp.map(z => z[0]), leaf = [...P.farm.of.keys()]; p.genes.forEach((g, k) => { const a = S[k][1], b = S[k + 1][1], n = nm(g), o = M.get(n) || { t: 0, x: sk.map(() => 0), h: new Map() }; M.set(n, o); o.t += S[k + 1][0] - S[k][0]; sk.forEach((s, j) => o.x[j] += b.xp[s] - a.xp[s]); for (const i of leaf) { const q = b.items[i] - a.items[i]; if (Math.abs(q) > 20) o.h.set(i, (o.h.get(i) || 0) + q) } })
+  out('hours | per hour ' + sk.map(s => T.skills[s].split(':').pop()).join(', ') + ' | herbs')
+  for (const [n, o] of [...M].sort((x, y) => y[1].t - x[1].t).slice(0, +(process.env.TOP || 40))) out((o.t / H).toFixed(2).padStart(7), n.padEnd(38), o.x.map(x => (x / o.t * H / 1000).toFixed(1) + 'k (' + (x / 1e6).toFixed(2) + 'M)').join(' '), [...o.h].map(([i, q]) => T.items[i].split(':').pop().replace('_Herb', '') + ' ' + Math.round(q)).join(', '))
+}
