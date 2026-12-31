@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T07:28",
+ "time": "2026-12-31T07:33",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.9,
- "free": 4.9,
+ "load": 5.1,
+ "free": 5.3,
  "plans": [
-  "07:26:37 range30    2.321 -> 2.321 h 14 blocks 2967  2.3",
-  "07:26:59 range40    4.957 -> 4.957 h 39 blocks 697",
-  "07:27:57 all99      1462.912 -> 1462.807 h 1028 blocks 195 | tidy 0.07/130 stretch 0.02/77 later 0.01/135 looks 0.00/152 hoist 0.00/99 kitchen 0.00/34 unload 0.00/53 trim 0.00/6 forgo 0.00/87 coins 0.00/18 relay 0.00/19"
+  "07:31:45 mast_RaftBuilding50 84.705 -> 84.681 h 18 blocks 3789 near 84.7 | sooner 0.02/44 unload 0.00/0 tidy 0.00/2 forgo 0.00/1 omit 0.00/3 looks 0.00/0 relay 0.00/0 strive 0.00/30 anneal 0.00/36 guards 0.00/0 hoist 0.0",
+  "07:32:39 range70    29.690 -> 29.689 h 155 blocks 153  29.7",
+  "07:33:14 range80    53.911 -> 53.908 h 189 blocks 42"
  ]
 }
