@@ -1,0 +1,6 @@
+0 2026-12-31T04:44:25 machine 0
+jsra s2 | STAGES 16.9 s first 421.39 | 23.5 s better 418.28 | 67.9 s better 415.39 | 104.5 s better 413.03 | 110 s done 413.03
+jsra s2 | g8 real29b_fk | all 80 | first slots 68>93 16.9 s 421.4 h, 5 plans, 413.0 h 525 steps (of the first 20: 1 under a minute, 0 twice) | 111 s
+jsrm s3 |   NOTE 41.0 sow 9.0 s 235.60 -> 235.60 418
+jsrm s3 | STAGES 10.2 s first 232.88 | 44.5 s better 232.12 | 76.6 s done 231.83
+jsrm s3 | g6 real29b_farm2 | all 70 | first slots 68>69>75>79 10.2 s 232.9 h, 3 plans, 231.8 h 342 steps (of the first 20: 2 under a minute, 2 twice) | 77 s
