@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T14:40",
- "stage": "plans",
+ "time": "2026-12-31T14:45",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 5.3,
- "free": 7,
+ "jobs": 4,
+ "load": 8.1,
+ "free": 8.2,
  "plans": [
-  "14:35:18 wc80       39.466 -> 39.466 h 50 blocks 1126",
   "14:36:11 mast_Black_Dhide_Body50 49.107 -> 48.369 h 126 blocks 302  48.6",
-  "14:37:27 wc90       78.640 -> 78.619 h 47 blocks 4174 near 78.6 | forgo 0.00/1 hoist 0.00/2 guards 0.00/0 unload 0.00/0 trim 0.00/0 strive 0.00/44 looks 0.00/0 sooner 0.00/18 tidy 0.00/1 relay 0.00/3 anneal 0.00/30 omit "
+  "14:37:27 wc90       78.640 -> 78.619 h 47 blocks 4174 near 78.6 | forgo 0.00/1 hoist 0.00/2 guards 0.00/0 unload 0.00/0 trim 0.00/0 strive 0.00/44 looks 0.00/0 sooner 0.00/18 tidy 0.00/1 relay 0.00/3 anneal 0.00/30 omit ",
+  "14:40:30 all30      22.081 -> 21.905 h 186 blocks 930"
  ]
 }
