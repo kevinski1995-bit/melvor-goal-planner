@@ -1,0 +1,10 @@
+0 2026-12-31T09:56:12 machine 3
+CMP49 few 10 42 407
+STAGES 3.9 s first 327.48 | 20.3 s better 289.38 | 27.4 s better 287.82 | 47.8 s better 280.00 | 65.9 s better 279.06 | 76 s better 273.38 | 81.1 s better 272.37 | 82.6 s done 272.09
+g10 st29_fk | Herblore 90 + Thieving 99 + Mining 90 | first slots 67>74>85 3.9 s 327.5 h, 8 plans, 272.1 h 123 steps (of the first 20: 1 under a minute, 3 twice) | in 20*: 263.9 -> 263.8 (2.9 s) | 97 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.07 %, small steps 1, played after a repair 0, twice 3, slowest first plan 3.9 s, anew 2.9 s, 98 s of CPU
+CMP49 few2 28 41 407
+BAD g28 full29_fk | 1x Impending_Darkness + Summoning 60 + Attack 70 + Firemaking 99 + Crafting 60 | first plan only after 48.1 s
+STAGES 48.1 s first 1489.14 | 71.8 s better 1464.02 | 147.3 s done 1447.01
+g28 full29_fk | 1x Impending_Darkness + Summoning 60 + Attack 70 + Firemaking 99 + Crafting 60 | first slots 68>69>70>71>72>73>74>75>76>77>78>89>101>114>126>151 48.1 s 1489.1 h, 3 plans, 1447.0 h 527 steps (of the first 20: 1 under a minute, 10 twice) | in 18! slots 151>149: 1439.0 -> 1405.9 (8.2 s) | 203 s
+games 1 plans anew 1 bad 1 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 10, slowest first plan 48.1 s, anew 8.2 s, 205 s of CPU

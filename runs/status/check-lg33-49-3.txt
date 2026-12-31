@@ -1,0 +1,13 @@
+0 2026-12-31T09:56:19 machine 3
+CMP49 few 1 41 407
+STAGES 3.7 s first 596.22 | 19.6 s better 512.52 | 31.1 s better 491.56 | 56.7 s better 486.40 | 66.8 s better 484.59 | 81.8 s done 484.59
+g1 real29b_farm2 | Herblore 99 + Summoning 99 | first slots 68>80 3.7 s 596.2 h, 6 plans, 484.6 h 150 steps (of the first 20: 1 under a minute, 0 twice) | 31*: 469.9 -> 473.0 (2.3 s) | 99 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.67 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.7 s, anew 2.3 s, 101 s of CPU
+CMP49 few2 1 41 407
+STAGES 9.3 s first 236.50 | 38.3 s better 194.31 | 80.1 s better 194.18 | 81.9 s done 194.18
+g1 full29_fk | Herblore 85 + Astrology 60 + Runecrafting 60 + Fletching 60 + Woodcutting 85 | first slots 68>69>70>71>72>73>74>75>81>84>97 9.3 s 236.5 h, 4 plans, 194.2 h 136 steps (of the first 20: 0 under a minute, 14 twice) | 38*: 181.9 -> 181.1 (1.5 s) | 96 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.45 %, small steps 0, played after a repair 0, twice 14, slowest first plan 9.3 s, anew 1.5 s, 97 s of CPU
+CMP49 hb 1 41 407
+STAGES 4 s first 123.75 | 7.4 s better 121.00 | 9.7 s better 117.27 | 75.6 s better 117.13 | 80.5 s done 117.12
+g1 st29_fk | Herblore 85 | first 4 s 123.7 h, 5 plans, 117.1 h 74 steps (of the first 20: 0 under a minute, 6 twice) | 13*!: 113.1 -> 114.5 (1.6 s) | 94 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 4 s, anew 1.6 s, 96 s of CPU
