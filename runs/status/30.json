@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T14:27",
- "stage": "check",
+ "time": "2026-12-31T14:32",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 6.5,
- "free": 10.4,
+ "jobs": 1,
+ "load": 5,
+ "free": 8.3,
  "plans": [
-  "14:22:39 rune40     1.977 -> 1.977 h 12 blocks 3558",
-  "14:22:39 rune20     0.394 -> 0.394 h 10 blocks 6301",
-  "14:22:39 rune30     0.888 -> 0.888 h 10 blocks 5853"
+  "14:31:55 mast_Dragon_Javelin_Heads99 145.631 -> 144.443 h 305 blocks 1057  145.6 | stretch 1.17/59 later 0.02/6 trim 0.00/0 hoist 0.00/9 invest 0.00/17 kitchen 0.00/0 looks 0.00/0 sooner 0.00/15 guards 0.00/0 unload 0.00",
+  "14:32:40 mast_Dragon_Platebody99 152.283 -> 151.232 h 370 blocks 1007  152.3 | stretch 0.62/42 later 0.29/2 tidy 0.18/13 forgo 0.04/13 trim 0.01/0 hoist 0.00/10 invest 0.00/43 guards 0.00/0 looks 0.00/0 coins 0.00/0 soon",
+  "14:32:44 herb10     1.642 -> 1.638 h 18 blocks 3192 near 1.7"
  ]
 }
