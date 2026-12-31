@@ -1,0 +1,12 @@
+0 2026-12-31T14:48:32 machine 10
+CMP68 s99 10 93 455
+STAGES 8.3 s first 299.63 | 30 s better 279.84 | 48.7 s better 273.74 | 68.1 s better 272.39 | 88.8 s better 272.02 | 104.8 s done 272.39
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 8.3 s, anew 0 s, 107 s of CPU
+CMP68 s99 10 95 455
+STAGES 7.3 s first 305.31 | 30.1 s better 277.98 | 47.7 s better 276.29 | 58.3 s better 274.94 | 84.5 s better 273.55 | 102 s done 273.43
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 7.3 s, anew 0 s, 104 s of CPU
+HOP68 few 5 84 455
+STAGES 11.5 s first 1292.62 | 16.3 s first 1292.58 | 60.3 s better 1289.48 | 68 s done 1289.19
+g5 real29b_farm2 | 1x Impending_Darkness + Herblore 90 | first slots 68>74>83>96>110>123>144 11.5 s 1292.6 h, 4 plans, 1289.2 h 517 steps (of the first 20: 1 under a minute, 0 twice) | in 585*!: 764.0 -> 775.8 (11.5 s) | in 21*: 722.6 -> 713.8 (3.7 s) | 43: 336.2 -> 334.6 (8.1 s) | 5*: 216.2 -> 215.5 (4.9 s) | 148 s
+FOUND in 1054 steps: [["two in one slot",208],["same twice",14],["tiny step",9],["collects too much",12],["sold, then collected",1],["trains more than needed",8],["gloves in stock",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.50 %, small steps 1, played after a repair 0, twice 0, slowest first plan 11.5 s, anew 11.5 s, 150 s of CPU
