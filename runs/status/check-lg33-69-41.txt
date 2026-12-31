@@ -1,0 +1,47 @@
+0 2026-12-31T15:19:31 machine 5
+CMP69 near2 13 96 457
+STAGES 7.8 s first 1279.11 | 13.6 s first 1278.59 | 64.7 s better 1274.97 | 96.6 s better 1271.18 | 110.9 s done 1271.09
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 7.8 s, anew 0 s, 114 s of CPU
+CMP69 few2 23 96 457
+STAGES 4.1 s first 501.76 | 6.8 s first 497.44 | 48.9 s better 445.62 | 60.7 s better 440.66 | 88.5 s better 422.34 | 106 s done 420.58
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.1 s, anew 0 s, 109 s of CPU
+CMP69 near2 16 97 457
+STAGES 12.1 s first 317.92 | 24.7 s better 315.40 | 57.3 s better 313.50 | 107.3 s done 313.57
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 12.1 s, anew 0 s, 111 s of CPU
+CMP69 few2 26 97 457
+STAGES 4.7 s first 237.04 | 18.1 s better 218.22 | 30.7 s better 215.88 | 41.1 s better 213.75 | 60.6 s better 213.55 | 86.7 s better 212.54 | 101.6 s done 212.54
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 4.7 s, anew 0 s, 104 s of CPU
+HOP69 few2 16 92 457
+STAGES 29 s first 1275.79 | 34.2 s first 1273.96 | 61 s done 1273.78
+g16 real29b_fk | 1x Impending_Darkness + Fletching 60 + Woodcutting 85 | first slots 68>79>80>94>108>121>141 29 s 1275.8 h, 3 plans, 1273.8 h 451 steps (of the first 20: 2 under a minute, 2 twice) | in 284 slots 141>152: 838.5 -> 829.1 (20.5 s) | 1*: 829.1 -> 822.7 (5.7 s) | 1!: 822.5 -> 848.1 (16.2 s) | in 82: 415.5 -> 414.1 (7.6 s) | 170 s
+FOUND in 1132 steps: [["two in one slot",149],["same twice",14],["tiny step",17],["collects too much",18],["trains more than needed",7],["made for nobody",2],["part of a piece",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.56 %, small steps 2, played after a repair 0, twice 2, slowest first plan 29 s, anew 20.5 s, 172 s of CPU
+CUT69 h14_61 0/1 81
+plan true 326.11 h 81 genes waits 
+K 10 rest 324.26 mended 324.29 whilst 324.29 waits 0 -> 0 0 ms ok 324.29
+K 20 rest 321.99 mended 322.25 whilst 322.25 waits 0 -> 0 0 ms ok 322.25
+K 30 rest 317.45 mended 317.78 whilst 317.78 waits 0 -> 0 0 ms ok 317.78
+K 40 rest 308.23 mended 309.07 whilst 309.07 waits 0 -> 0 0 ms ok 309.07
+K 50 rest 250.84 mended 251.67 whilst 251.67 waits 0 -> 0 0 ms ok 251.67
+K 60 rest 246.89 mended 253.69 whilst 253.69 waits 0 -> 0 0 ms ok 253.69
+K 70 rest 190.64 mended 199.01 whilst 199.01 waits 0 -> 0 0 ms ok 199.01
+K 80 rest 65.78 mended 65.78 whilst 65.78 waits 0 -> 0 0 ms ok 65.78
+SUM 8 cuts, 0 shorter; mended 0.99 % -> whilst 0.99 % longer than the rest, 0 ms each
+CUT69 n6_162 1/7 1031
+plan true 1545.38 h 1031 genes waits 198
+K 20 rest 1515.53 mended 1515.17 whilst 1515.17 waits 0 -> 0 0 ms ok 1515.17
+K 90 rest 1492.99 mended 1492.65 whilst 1492.65 waits 1 -> 1 12630 ms ok 1492.65
+K 160 rest 1417.54 mended 1417.93 whilst 1417.93 waits 1 -> 1 12357 ms ok 1417.93
+K 230 rest 1374.87 mended 1376.13 whilst 1376.13 waits 0 -> 0 0 ms ok 1376.13
+K 300 rest 1136.24 mended 1137.61 whilst 1137.61 waits 0 -> 0 0 ms ok 1137.61
+K 370 rest 1011.05 mended 1012.42 whilst 1012.42 waits 0 -> 0 0 ms ok 1012.42
+K 440 rest 860.52 mended 863.11 whilst 863.11 waits 0 -> 0 0 ms ok 863.11
+K 510 rest 809.99 mended 823.64 whilst 823.64 waits 0 -> 0 0 ms ok 823.64
+K 580 rest 748.83 mended 759.56 whilst 759.56 waits 0 -> 0 0 ms ok 759.56
+K 650 rest 721.84 mended 716.96 whilst 716.96 waits 0 -> 0 0 ms ok 716.96
+K 720 rest 616.45 mended 612.53 whilst 612.53 waits 0 -> 0 0 ms ok 612.53
+K 790 rest 512.90 mended 508.90 whilst 508.90 waits 0 -> 0 0 ms ok 508.90
+K 860 rest 421.39 mended 416.63 whilst 416.63 waits 0 -> 0 0 ms ok 416.63
+K 930 rest 273.53 mended 270.26 whilst 270.26 waits 0 -> 0 0 ms ok 270.26
+K 1000 rest 132.31 mended 131.23 whilst 131.23 waits 0 -> 0 0 ms ok 131.23
+SUM 15 cuts, 0 shorter; mended -0.10 % -> whilst -0.10 % longer than the rest, 1666 ms each
