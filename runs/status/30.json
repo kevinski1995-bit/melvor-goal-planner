@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T12:02",
- "stage": "check",
+ "time": "2026-12-31T12:07",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 7.3,
- "free": 9.3,
+ "jobs": 1,
+ "load": 5.5,
+ "free": 9,
  "plans": [
-  "11:16:30 mast_Cherry_Cupcake99 176.121 -> 176.118 h 53 blocks 1417 | hoist 0.00/5 relay 0.00/0 unload 0.00/0 looks 0.00/0 invest 0.00/30 guards 0.00/0 later 0.00/0 trim 0.00/0 coins 0.00/0 omit 0.00/4 strive 0.00/46 forg",
-  "11:16:56 mast_Chicken99 52.031 -> 52.022 h 43 blocks 1119",
-  "11:17:26 cook30     2.338 -> 2.338 h 16 blocks 5003"
+  "12:06:20 cook40     3.320 -> 3.318 h 31 blocks 1683 near 3.3",
+  "12:06:35 cook80     52.000 -> 51.261 h 64 blocks 488",
+  "12:07:05 cook70     23.654 -> 23.654 h 49 blocks 517"
  ]
 }
