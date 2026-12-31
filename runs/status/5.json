@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T11:08",
- "stage": "check",
+ "time": "2026-12-31T11:13",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 10.2,
- "free": 9.9,
+ "jobs": 1,
+ "load": 5.6,
+ "free": 13.5,
  "plans": [
-  "11:02:32 cook90     105.915 -> 105.880 h 101 blocks 3489 | strive 0.01/30 tidy 0.01/11 sooner 0.01/45 forgo 0.00/3 unload 0.00/0 hoist 0.00/4 coins 0.00/0 guards 0.00/0 looks 0.00/0 trim 0.00/0 anneal 0.00/15 invest 0.00",
-  "11:03:03 mast_RooftopRun50 21.743 -> 21.675 h 86 blocks 186",
-  "11:03:23 fletch20   0.732 -> 0.732 h 8 blocks 5067  0.7"
+  "11:12:37 round 0: 594 goals, 30 s each",
+  "11:13:11 fletch50   4.654 -> 4.654 h 42 blocks 506",
+  "11:13:11 fletch60   9.397 -> 9.397 h 42 blocks 268"
  ]
 }
