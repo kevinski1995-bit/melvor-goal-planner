@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T05:11",
- "stage": "check",
+ "time": "2026-12-31T05:16",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.7,
- "free": 10.7,
+ "jobs": 1,
+ "load": 5.4,
+ "free": 8.3,
  "plans": [
-  "23:05:08 herb20     1.962 -> 1.959 h 22 blocks 3407  2.0",
-  "23:05:40 item_Fine_Poison_Powder 44.328 -> 44.181 h 131 blocks 23",
-  "23:06:29 herb30     3.073 -> 3.064 h 28 blocks 3440 near 3.7"
+  "05:13:52 round 0: 594 goals, 30 s each",
+  "05:14:25 herb40     6.213 -> 6.213 h 27 blocks 608",
+  "05:16:17 item_Fire_Chest 101.463 -> 101.320 h 253 blocks 40 | strive 0.04/15 forgo 0.03/15 trim 0.02/2 stretch 0.01/22 hoist 0.01/5 later 0.01/0 unload 0.01/11 guards 0.00/1 coins 0.00/0 sooner 0.00/16 omit 0.00/15 kitch"
  ]
 }
