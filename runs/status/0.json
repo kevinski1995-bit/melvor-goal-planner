@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:21",
- "stage": "plans",
+ "time": "2026-12-31T10:26",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 5.3,
- "free": 12.5,
+ "jobs": 2,
+ "load": 4.4,
+ "free": 11.5,
  "plans": [
-  "10:20:28 round 0: 594 goals, 30 s each",
   "10:20:59 fire60     7.853 -> 7.853 h 21 blocks 2212",
-  "10:21:00 fire50     3.456 -> 3.456 h 20 blocks 3040"
+  "10:21:00 fire50     3.456 -> 3.456 h 20 blocks 3040",
+  "10:21:17 fire30     0.593 -> 0.593 h 9 blocks 9950 near 0.6"
  ]
 }
