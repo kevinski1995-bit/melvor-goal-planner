@@ -1,0 +1,14 @@
+0 2026-12-31T14:20:18 machine 8
+CMP66 few2 13 45 441
+STAGES 4 s first 146.43 | 42.5 s better 142.72 | 63 s better 140.69 | 82.2 s better 139.46 | 91.1 s better 138.94 | 102.7 s better 137.89 | 106.3 s done 137.89
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 4 s, anew 0 s, 108 s of CPU
+HOP66 hard7 1 73 441
+STAGES 3.3 s first 623.05 | 5.1 s first 622.98 | 35.4 s better 541.58 | 50.8 s better 520.56 | 61.5 s done 518.86
+g1 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | first slots 68>79>91 3.3 s 623.0 h, 5 plans, 518.9 h 180 steps (of the first 20: 2 under a minute, 0 twice) | 3* slots 91>97: 510.8 -> 504.9 (4.2 s) | in 50*: 485.2 -> 469.5 (4.2 s) | 3*: 463.7 -> 456.0 (2.6 s) | 124 s
+FOUND in 552 steps: [["same twice",5],["tiny step",4],["collects too much",11],["earns too much",4],["sold, then collected",3],["trains more than needed",11],["made for nobody",1],["tool later than it could be",1],["tool without use",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -2.03 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3.3 s, anew 4.2 s, 126 s of CPU
+HOP66 few2 26 76 441
+STAGES 4.2 s first 237.04 | 17.6 s better 219.05 | 28.4 s better 217.56 | 38.3 s better 214.65 | 40.9 s done 214.62
+g26 real29b_fk | Herblore 92 + Cooking 70 + Fishing 70 | first slots 68>78 4.2 s 237.0 h, 5 plans, 214.6 h 119 steps | 3*: 214.6 -> 214.5 (2 s) | 1*: 214.5 -> 214.3 (2.1 s) | 3: 211.1 -> 210.6 (2.2 s) | 96 s
+FOUND in 474 steps: [["same twice",9],["collects too much",7],["earns too much",4],["trains more than needed",12],["gloves in stock",4],["made for nobody",3],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.11 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 2.2 s, 98 s of CPU
