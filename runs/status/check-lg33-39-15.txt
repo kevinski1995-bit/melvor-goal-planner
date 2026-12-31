@@ -1,0 +1,16 @@
+0 2026-12-31T07:57:08 machine 30
+ROAM 15
+g15 kko | all 60 + mastery Mystic_Air_Staff 50 | first slots 48>55>61 5.2 s 221.7 h, 3 plans, 214.0 h 357 steps (of the first 20: 1 under a minute, 2 twice) | 45 slots 61>64: 202.7 -> 201.2 (4.2 s) | 146* slots 64>65: 150.0 -> 150.2 (3.8 s) | 64 s
+BAD g87 new pools | 1000 Bird_Nest_Potion_I + own shop:Redwood_Cooking_Fire + Crafting 99 + 1 Sweetcorn + 5000000 GP | fail {"type":"fail","id":4,"kind":"never","chain":[["item","melvorF:Bird_Nest_Potion_I"]],"most":414}
+DUMP H4sIAAAAAAACA6WSwW7CMAyG38XnHMqBA7ltQ4gdNk1j0g4IVaE1IWoSd4mBIdR3n0oLI3S3RVVkfbL9+099gsiKEeQJvuv2dmj3FKbyQRtr+AgyE78sciBLOqVPRJXxOmVBbfgezkxAp6ohjtsBs8jFgM4xrC0FTOCL0qZIifH3le87j8VfMy2c4YHOYuccDXp8bA3u7+EnUVnseOhVBXfPHphVUaVKHNBr3iZwihv0Repybrgm4zmCHI3G4xtnymssk9y3oI4YUh3bo0aAO//oRkBNZLvIMLrYhU6Fqg/p4EEuVwJ0fW62Vr6bnoruwdc7Y7lNaQRoUjaCXJ6AQZ4bQtcXZD/FTD6aUOavGDl/Izbk82cQ8NUu2SjLskZ0ta2sgAqPICFuqZZXq1geiMq8X7i83Se4VFncowUBsTLWXjVvNlH0KXIyudT8NeVULg6IXFDw1+Eu+bq+oHF2Ps2qe8XW+CgT//5WzQ9ngcIEkAMAAA==
+g159 kko | 1x StrongholdOfDragons | first slots 48>12>38>50>60>64>72 7.6 s 243.0 h, 3 plans, 242.3 h 161 steps (of the first 20: 3 under a minute, 1 twice) | 1: 242.1 -> 239.2 (3.2 s) | 90!: 213.3 -> 191.0 (2.9 s) | 42 s
+g231 pool_Fishing_25 step 3 of 15 | pool Woodcutting 4275000 | first 1.7 s 66.7 h, 3 plans, 66.7 h 19 steps (of the first 20: 1 under a minute, 3 twice) | 2!: 66.5 -> 66.7 (0.9 s) | in 1*: 66.2 -> 66.2 (0.4 s) | 17 s
+FOUND in 1285 steps: [["bank over full",2],["same twice",24],["tiny step",7],["collects too much",12],["sold, then collected",16],["made for nobody",1],["tool later than it could be",1],["earns too much",3],["trains more than needed",2]]
+games 4 plans anew 6 bad 1 longer 0 mean change -0.29 %, small steps 5, played after a repair 0, twice 6, slowest first plan 7.6 s, anew 4.2 s, 126 s of CPU
+HOPS allfarm 11 1
+STAGES 16.2 s first 469.44 | 44.2 s better 465.96 | 92.5 s better 460.47 | 98.1 s done 460.46
+BAD g11 full29_fk | all 80 | hop 2 at step 170 (in it) chance: longer 324.68 -> 344.01 h
+DUMP too long 14732
+g11 full29_fk | all 80 | first slots 68>69>70>71>72>73>74>75>90>101>112 16.2 s 469.4 h, 4 plans, 460.5 h 505 steps (of the first 20: 1 under a minute, 6 twice) | 8* slots 112>107: 457.7 -> 440.1 (3.9 s) | in 170* slots 107>118: 324.7 -> 344.0 (5.7 s) | 145 s
+FOUND in 1351 steps: [["same twice",20],["tiny step",8],["collects too much",10],["sold, then collected",5],["made for nobody",5],["names what is not there",1],["bank over full",4]]
+games 1 plans anew 2 bad 1 longer 1 mean change 1.05 %, small steps 1, played after a repair 0, twice 6, slowest first plan 16.2 s, anew 5.7 s, 147 s of CPU
