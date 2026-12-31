@@ -1,0 +1,17 @@
+0 2026-12-31T14:32:04 machine 3
+CMP66 hard7 1 45 446
+STAGES 3.5 s first 623.05 | 6.1 s first 622.90 | 39.4 s better 540.40 | 50 s better 492.40 | 74.5 s better 482.17 | 97.1 s better 479.28 | 104.8 s done 473.37
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 0 s, 107 s of CPU
+CMP66 few2 31 45 446
+STAGES 5.3 s first 341.47 | 36.4 s better 286.56 | 48.7 s better 273.79 | 90.4 s better 272.24 | 103.7 s done 271.22
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 5.3 s, anew 0 s, 106 s of CPU
+HOP66 few2 1 76 446
+STAGES 9.2 s first 227.15 | 33.6 s better 205.08 | 41.3 s better 193.87 | 42.2 s done 193.88
+g1 full29_fk | Herblore 85 + Astrology 60 + Runecrafting 60 + Fletching 60 + Woodcutting 85 | first slots 68>69>70>71>72>73>74>75>76>84>97 9.2 s 227.2 h, 4 plans, 193.9 h 138 steps (of the first 20: 0 under a minute, 15 twice) | in 182*: 127.3 -> 126.9 (1.2 s) | 1: 126.7 -> 113.2 (0.6 s) | 2! slots 97>84: 110.0 -> 108.4 (1.5 s) | 146 s
+FOUND in 331 steps: [["collects too much",1],["trains more than needed",2],["bought for nobody",5],["made for nobody",1],["tiny step",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -3.68 %, small steps 0, played after a repair 0, twice 15, slowest first plan 9.2 s, anew 1.5 s, 148 s of CPU
+HOP66 herbfarm3 7 77 446
+STAGES 7.8 s first 6107.97 | 16.9 s first 6107.97 | 109.3 s done 6107.94
+g7 real29b_farm2 | all 99 | first slots 68>80>91>105>137>176>209>221>234>247>263>277>302>326>339>351>364>375>417>431 7.8 s 6108.0 h, 3 plans, 6107.9 h 2134 steps (of the first 20: 1 under a minute, 2 twice) | in 225: 5825.9 -> 5869.4 (18.8 s) | in 605*! slots 431>428: 4759.3 -> 4697.4 (34.2 s) | in 68 slots 428>425: 4686.7 -> 4675.7 (21.3 s) | 387 s
+FOUND in 7514 steps: [["two in one slot",440],["same twice",394],["to and fro",2],["tiny step",140],["collects too much",121],["earns too much",2],["sold, then collected",127],["made for nobody",36],["bank over full",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.17 %, small steps 1, played after a repair 0, twice 2, slowest first plan 7.8 s, anew 34.2 s, 389 s of CPU
