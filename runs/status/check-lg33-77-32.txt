@@ -1,0 +1,21 @@
+0 2026-12-31T17:50:23 machine 28
+CUT77 a5_131 1/6 877
+plan false Infinity h 876 genes waits
+CUT77 k8_170 4/6 910
+plan true 1406.18 h 910 genes waits 
+K 50 rest 1392.95 mended 1393.05 reseed 1393.05 0 ms whilst 1393.05 shed 1393.05 0 ms  waits 0 -> 0 0 ms ok 1393.05
+K 110 rest 1376.26 mended 1377.44 reseed 1377.44 0 ms whilst 1377.44 shed 1377.44 0 ms  waits 0 -> 0 4 ms ok 1377.44
+K 170 rest 1359.15 mended 1362.85 reseed 1362.85 0 ms whilst 1362.85 shed 1362.85 8712 ms 1362.85>1362.85>1362.85>1362.85, recover 1362.85 8712 waits 0 -> 0 0 ms ok 1362.85
+K 230 rest 1333.97 mended 1336.22 reseed 1336.22 0 ms whilst 1336.22 shed 1336.22 0 ms  waits 0 -> 0 0 ms ok 1336.22
+K 290 rest 1311.05 mended 1313.63 reseed 1313.63 0 ms whilst 1313.63 shed 1313.63 0 ms  waits 0 -> 0 0 ms ok 1313.63
+K 350 rest 1261.14 mended 1262.59 reseed 1262.59 0 ms whilst 1262.59 shed 1262.59 0 ms  waits 0 -> 0 0 ms ok 1262.59
+K 410 rest 1122.98 mended 1123.05 reseed 1123.05 0 ms whilst 1123.05 shed 1123.05 0 ms  waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 470 rest 1015.74 mended 1016.10 reseed 1016.10 0 ms whilst 1016.10 shed 1016.10 0 ms  waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 530 rest 834.13 mended 834.59 reseed 834.59 0 ms whilst 834.59 shed 834.59 0 ms  waits 0 -> 0 0 ms ok 834.59
+K 590 rest 822.81 mended 823.51 reseed 823.51 0 ms whilst 823.51 shed 823.51 0 ms  waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 650 rest 774.96 mended 777.29 reseed 777.29 0 ms whilst 777.29 shed 777.15 4294 ms 777.29>777.29>777.29>777.29>777.19>777.19>777.15>777.15>777.15>777.15>777.15>777.15>777.15, recover 777.15 4294 waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 710 rest 664.03 mended 654.07 reseed 654.07 0 ms whilst 654.07 shed 654.07 0 ms  waits 0 -> 0 0 ms ok 654.07
+K 770 rest 154.97 mended 154.12 reseed 154.12 0 ms whilst 154.12 shed 154.12 0 ms  waits 0 -> 0 0 ms ok 154.12
+K 830 rest 99.71 mended 99.11 reseed 99.11 0 ms whilst 99.11 shed 99.11 0 ms  waits 0 -> 0 0 ms ok 99.11
+K 890 rest 16.18 mended 16.02 reseed 16.02 0 ms whilst 16.02 shed 16.02 0 ms  waits 0 -> 0 0 ms ok 16.02
+SUM 15 cuts, 0 shorter, 0 with more seeds; mended -0.15 % -> whilst -0.15 % longer than the rest, with shed -0.16 %, 0 ms each
