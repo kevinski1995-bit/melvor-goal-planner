@@ -1,0 +1,15 @@
+0 2026-12-31T09:00:34 machine 1
+ROAM 37
+g37 item_Ancient_Platebody step 54 of 173 pools | mastery Leather_Gloves 10 | first 1 s 0.1 h, 3 plans, 0.1 h 1 steps | 8 s
+g109 kko | mastery Qimican 80 + Woodcutting 99 + 1x Undead_Graveyard | first 2.7 s 252.9 h, 4 plans, 243.6 h 52 steps (of the first 20: 0 under a minute, 6 twice) | 27: 133.8 -> 133.7 (0.4 s) | 22*: 94.0 -> 94.0 (0.1 s) | 36 s
+g181 mast_Air_Acolyte_Wizard_Boots99 step 11 of 15 | Runecrafting 70 | first 1.8 s 14.1 h, 4 plans, 14.0 h 7 steps | 2*!: 11.5 -> 11.5 (0.1 s) | in 2!: 7.8 -> 7.8 (0.2 s) | 16 s
+BAD g253 kko | Slayer 60 + 5x Impending_Darkness + all 70 + 1x Spider_Forest + own astro:Qimican:s0:4 | no end after 176 s
+BAD g253 kko | Slayer 60 + 5x Impending_Darkness + all 70 + 1x Spider_Forest + own astro:Qimican:s0:4 | first plan only after 76.4 s
+g253 kko | Slayer 60 + 5x Impending_Darkness + all 70 + 1x Spider_Forest + own astro:Qimican:s0:4 | first slots 48>59>70>83>94>105>116>128>157>172>184 76.4 s 1838.7 h, 2 plans, 1593.6 h 915 steps (of the first 20: 6 under a minute, 0 twice) | in 83 slots 184>157: 1570.8 -> 1391.0 (37.2 s) | in 244*!: 1040.3 -> 1052.4 (7 s) | 406 s
+FOUND in 2307 steps: [["two in one slot",281],["bank over full",4],["same twice",36],["to and fro",2],["tiny step",47],["collects too much",47],["earns too much",2],["sold, then collected",18],["made for nobody",58],["tool later than it could be",26],["bought for nobody",3]]
+games 4 plans anew 6 bad 2 longer 0 mean change -1.93 %, small steps 6, played after a repair 0, twice 6, slowest first plan 76.4 s, anew 37.2 s, 470 s of CPU
+HOPS allfarm 1 2
+STAGES 26 s first 1568.41 | 76.1 s better 1522.47 | 110.5 s better 1502.83 | 118.8 s done 1502.83
+g1 real29_fk | all 99 | first slots 68>85>101>125>143>191 26 s 1568.4 h, 4 plans, 1502.8 h 804 steps (of the first 20: 6 under a minute, 0 twice) | 225* slots 191>187: 1180.5 -> 1180.7 (6.8 s) | 1* slots 187>184: 1180.0 -> 1175.9 (3.6 s) | 202 s
+FOUND in 1997 steps: [["bank over full",1],["two in one slot",15],["same twice",68],["tiny step",17],["collects too much",16],["sold, then collected",29],["made for nobody",1]]
+games 1 plans anew 2 bad 0 longer 0 mean change -0.17 %, small steps 6, played after a repair 0, twice 0, slowest first plan 26 s, anew 6.8 s, 204 s of CPU
