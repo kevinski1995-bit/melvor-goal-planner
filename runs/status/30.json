@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T17:17",
- "stage": "check",
+ "time": "2026-12-31T17:22",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 5.1,
- "free": 11.3,
+ "jobs": 1,
+ "load": 5.6,
+ "free": 9.1,
  "plans": [
-  "16:55:37 mast_Iron_Scimitar99 30.030 -> 29.978 h 24 blocks 1669",
-  "17:07:24 all99m     5916.744 -> 5916.451 h 3014 blocks 38 | stretch 0.12/77 rungs 0.11/75 trim 0.06/76 tidy 0.01/75 sooner 0.00/75 kitchen 0.00/77 rotate 0.00/76 omit 0.00/76 unload 0.00/55 shift 0.00/79 coins 0.00/0 hoi",
-  "17:07:41 all99      1457.787 -> 1457.767 h 1030 blocks 84 | tidy 0.01/70 later 0.01/150 stretch 0.00/79 omit 0.00/39 coins 0.00/14 unload 0.00/53 hoist 0.00/61 forgo 0.00/71 kitchen 0.00/21 sooner 0.00/75 looks 0.00/76 t"
+  "17:21:45 wc10       0.092 -> 0.092 h 3 blocks 10658",
+  "17:22:16 wc30       0.838 -> 0.838 h 9 blocks 5750",
+  "17:22:29 mast_Iron_Sword99 20.308 -> 20.297 h 21 blocks 3583  20.3"
  ]
 }
