@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T06:13",
- "stage": "check",
+ "time": "2026-12-31T06:18",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 6.4,
- "free": 5.5,
+ "jobs": 1,
+ "load": 6.7,
+ "free": 10,
  "plans": [
-  "06:07:39 craft70    12.588 -> 12.492 h 91 blocks 1561 mast_Red_Dhide_Shield50 12.5",
-  "06:08:10 craft80    19.628 -> 19.628 h 102 blocks 181",
-  "06:08:41 mast_Fire_Rune99 19.039 -> 19.039 h 14 blocks 2611"
+  "06:18:15 rune50     4.592 -> 4.592 h 18 blocks 2142",
+  "06:18:32 rune40     1.977 -> 1.976 h 12 blocks 8443  2.0",
+  "06:18:37 mast_Fishermans_Potion99 126.365 -> 125.933 h 61 blocks 518 | tidy 0.17/22 sooner 0.17/36 strive 0.05/15 trim 0.03/0 omit 0.01/7 forgo 0.00/2 hoist 0.00/7 anneal 0.00/25 guards 0.00/0 looks 0.00/0 coins 0.00/0 l"
  ]
 }
