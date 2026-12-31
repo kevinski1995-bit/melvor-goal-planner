@@ -1,0 +1,13 @@
+0 2026-12-31T10:43:18 machine 5
+CMP53 stock 6 43 417
+STAGES 5.5 s first 319.06 | 10.3 s better 311.67 | 63.4 s done 311.60
+g6 fa_two | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>70>75>82>84 5.5 s 319.1 h, 3 plans, 311.6 h 238 steps (of the first 20: 1 under a minute, 4 twice) | in 173 slots 84>90: 259.6 -> 259.8 (2.9 s) | 76 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.05 %, small steps 1, played after a repair 0, twice 4, slowest first plan 5.5 s, anew 2.9 s, 78 s of CPU
+CMP53 allfarm 0 43 417
+STAGES 16.2 s first 1567.12 | 22.4 s first 1560.17 | 35.8 s better 1516.41 | 73.3 s better 1502.61 | 118.6 s done 1502.61
+g0 real29b_fk | all 99 | first slots 68>84>116>135>147>189 16.2 s 1567.1 h, 5 plans, 1502.6 h 827 steps (of the first 20: 6 under a minute, 0 twice) | 3*: 1502.4 -> 1502.3 (3.6 s) | 144 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.01 %, small steps 6, played after a repair 0, twice 0, slowest first plan 16.2 s, anew 3.6 s, 146 s of CPU
+CMP53 allfarm 16 44 417
+STAGES 7.7 s first 6107.97 | 15.4 s first 6107.97 | 121.5 s done 6106.82
+g16 real29b_fk | all 99 | first slots 68>80>91>105>137>176>209>221>234>247>263>277>302>326>339>351>364>375>417>431 7.7 s 6108.0 h, 3 plans, 6106.8 h 2134 steps (of the first 20: 1 under a minute, 2 twice) | 2: 6106.5 -> 6113.5 (19.1 s) | 194 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.11 %, small steps 1, played after a repair 0, twice 2, slowest first plan 7.7 s, anew 19.1 s, 197 s of CPU
