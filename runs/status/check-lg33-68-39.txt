@@ -1,0 +1,15 @@
+0 2026-12-31T14:52:57 machine 3
+CMP68 few2 11 94 449
+STAGES 2.1 s first 331.14 | 7.9 s first 328.76
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 8, slowest first plan 2.1 s, anew 0 s, 34 s of CPU
+HOP68 few2 3 81 455
+STAGES 2.8 s first 487.71 | 4.2 s first 487.70 | 34.9 s better 429.37 | 39.4 s done 429.13
+g3 st29_fk | Herblore 99 + Crafting 60 + Prayer 80 + Firemaking 70 | first slots 67>80>86 2.8 s 487.7 h, 4 plans, 429.1 h 225 steps (of the first 20: 4 under a minute, 1 twice) | in 93!: 391.0 -> 400.1 (4.6 s) | 1*!: 400.0 -> 405.3 (4 s) | 3!: 405.3 -> 417.5 (3.5 s) | 39*: 349.2 -> 349.0 (2.9 s) | 103 s
+FOUND in 828 steps: [["same twice",10],["collects too much",15],["earns too much",5],["sold, then collected",2],["trains more than needed",13],["made for nobody",6]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.01 %, small steps 4, played after a repair 0, twice 1, slowest first plan 2.8 s, anew 4.6 s, 105 s of CPU
+HOP68 few 16 84 455
+BAD g16 real29b | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first plan only after 30.4 s
+STAGES 30.4 s first 1307.90 | 40.6 s first 1304.47 | 76.9 s done 1279.91
+g16 real29b | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 68>79>91>104>119>132>162 30.4 s 1307.9 h, 3 plans, 1279.9 h 449 steps (of the first 20: 0 under a minute, 1 twice) | 59 slots 162>163: 1246.7 -> 1249.7 (32.9 s) | in 48*: 982.8 -> 979.8 (28.4 s) | 169 slots 163>169: 851.6 -> 834.3 (20.9 s) | 1*: 831.7 -> 830.6 (7.7 s) | 260 s
+FOUND in 1541 steps: [["two in one slot",424],["bank over full",3],["same twice",23],["tiny step",22],["collects too much",31],["trains more than needed",9],["made for nobody",6]]
+games 1 plans anew 4 bad 1 longer 0 mean change -0.56 %, small steps 0, played after a repair 0, twice 1, slowest first plan 30.4 s, anew 32.9 s, 262 s of CPU
