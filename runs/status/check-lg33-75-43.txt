@@ -1,0 +1,16 @@
+0 2026-12-31T17:37:28 machine 7
+HOP75 s99 7 82 478
+STAGES 4.7 s first 370.67 | 21.4 s better 311.74 | 32.5 s better 306.86 | 33.8 s done 306.80
+g7 st29_fk | Woodcutting 85 + Summoning 99 + Attack 75 + Smithing 70 | first slots 67>73>82 4.7 s 370.7 h, 4 plans, 306.8 h 137 steps (of the first 20: 1 under a minute, 0 twice) | in 5*!: 306.7 -> 289.8 (6.9 s) | 1*: 289.3 -> 282.5 (1.9 s) | in 113! slots 82>73: 51.6 -> 51.1 (2.4 s) | 1*: 50.2 -> 50.2 (1.5 s) | 89 s
+FOUND in 492 steps: [["same twice",13],["collects too much",5],["sold, then collected",5],["made for nobody",5],["trains more than needed",2],["earns too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.59 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.7 s, anew 6.9 s, 90 s of CPU
+HOP75 few2 1 101 478
+STAGES 9.6 s first 218.06 | 31.5 s better 191.76 | 32.6 s done 191.73
+g1 full29_fk | Herblore 85 + Astrology 60 + Runecrafting 60 + Fletching 60 + Woodcutting 85 | first slots 68>69>70>71>72>73>74>75>76>84>90>96 9.6 s 218.1 h, 3 plans, 191.7 h 151 steps (of the first 20: 0 under a minute, 12 twice) | 18*!: 183.8 -> 180.2 (2.6 s) | 1: 180.0 -> 178.9 (1.7 s) | 2*: 178.3 -> 178.2 (2 s) | in 0!: 177.5 -> 178.6 (5.7 s) | 87 s
+FOUND in 694 steps: [["same twice",8],["collects too much",8],["trains more than needed",10],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.16 %, small steps 0, played after a repair 0, twice 12, slowest first plan 9.6 s, anew 5.7 s, 89 s of CPU
+HOP75 few 14 104 478
+STAGES 4.3 s first 533.91 | 13.9 s better 527.25 | 35.8 s better 501.06 | 43.7 s better 496.88 | 44.6 s done 496.84
+g14 st29_fk | Herblore 99 + Agility 90 + Astrology 99 | first slots 67>69>80>88 4.3 s 533.9 h, 5 plans, 496.8 h 113 steps | 1: 496.2 -> 490.1 (1.9 s) | 30: 434.1 -> 422.3 (1.7 s) | in 15*: 294.3 -> 293.8 (2 s) | 5*: 293.6 -> 293.1 (1.2 s) | 103 s
+FOUND in 421 steps: [["collects too much",6],["earns too much",4],["trains more than needed",8],["made for nobody",2],["bought for nobody",81]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.07 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.3 s, anew 2 s, 105 s of CPU
