@@ -935,7 +935,7 @@ class Search extends Planner {
   carried(p, most = this.loot) {
     const R = this.room(p), A = p.kinds, F = this.floor_, G = p.genes, N = G.length, S = p.snap, old = this.start_.old || this.start_.items, again = this.T.again || [], out = [], firm = this.firms()
     for (let z = 0; z < A.length; z++) {
-      const i = A[z]; if (!(F[z] >= 0) || this.place[i] >= 0 && !this.stack[i] || this.prize[i] || !(again[i] > 0) || firm.has(i) || old[i] > 1e-9 && (this.enough[i] > 0 || this.keep[i] > 0) && !this.small(i, old[i])) continue
+      const i = A[z]; if (!(F[z] >= 0) || this.place[i] >= 0 && !this.stack[i] || this.prize[i] || !(again[i] > 0) || firm.has(i) || this.farm !== null && this.leaf[i] || old[i] > 1e-9 && (this.enough[i] > 0 || this.keep[i] > 0) && !this.small(i, old[i])) continue
       let u = -1, low = S[N][1].items[i], min = 0; for (let k = N - 1; k >= 0; k--) {      // u: the next block that uses it or fills up to an amount of it; low: the least there is from here on; min: the least after u
         const x = G[k], a = S[k][1].items[i]; if (x.k === 'anew' && x.i === i) { u = -1; low = Infinity; continue }
         const own = x.k === 'do' && x.u[0] === 'have' && x.u[1] === i || x.k === 'item' && x.i === i, stop = own || p.uses[k].includes(i)
@@ -1889,8 +1889,8 @@ class Search extends Planner {
   /* A running plan that has come out longer than it was, by a trifle that the step before brought or did not bring: the quick remedies one after the other, until it is as long as before. What waits for the plots does something else meanwhile (whilst); every step is dressed for what its materials cost as well (attire);
      small things that are only used much later make room in the bank instead of ten new slots (shed); what nobody needs any more falls away (excess, vend) */
   recover(p, was, secs = 6) {
-    const end = Date.now() + 1000 * secs, L = [q => this.farm === null ? q : this.whilst(q, 1.5), q => this.attire(q, 1.2), q => q.genes.some(x => x.k === 'slots') ? this.shed(q, 1.5) : q, q => this.excess(q, 0.6), q => this.vend(q, 0.5)], stat = this.recovered = [Math.round(p.T)]
-    for (const f of L) { if (!(p.T > 1.002 * was + 30) || Date.now() > end) break; const q = f(p); if (q && this.score(q) < this.score(p)) p = q; stat.push(Math.round(p.T)) } return p
+    const end = Date.now() + 1000 * secs, L = [q => this.farm === null ? q : this.whilst(q, 1.5), q => this.attire(q, 1.2), q => q.genes.some(x => x.k === 'slots') ? this.banks(q, 1.2) : q, q => q.genes.some(x => x.k === 'slots') ? this.shed(q, 1.5) : q, q => this.excess(q, 0.6), q => this.vend(q, 0.5)], stat = this.recovered = [Math.round(p.T)]
+    const over = this.fresh_, temp = this.temp; try { for (const [a, b] of [[true, 16], [over, temp]]) { this.fresh_ = a; this.temp = b; for (const f of L) { if (!(p.T > 1.002 * was + 30) || Date.now() > end) break; const q = f(p); if (q && this.score(q) < this.score(p)) p = q; stat.push(Math.round(p.T)) } } } finally { this.fresh_ = over; this.temp = temp } return p
   }
   /* Herbs that were stolen for hours because the seeds do not do until the plots keep themselves up: from about the fortieth crop of a kind on these bring back what they take, and one seed less than planned is enough to never get there. A few more seeds, asked for early, cost minutes.
      raw: gives the steps as they were before the repair that has put the stealing in, with what it bought for it (without: the steps of p, less the stealing) */
