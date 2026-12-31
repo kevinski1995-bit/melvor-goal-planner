@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T21:18",
- "stage": "check",
+ "time": "2026-12-31T21:23",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.5,
- "free": 14.3,
+ "load": 5.8,
+ "free": 9,
  "plans": [
-  "19:55:52 astro20    0.405 -> 0.405 h 2 blocks 92550 agi99m 0.4",
-  "19:56:22 item_Elementalist_Gloves 26.760 -> 26.760 h 74 blocks 76",
-  "19:57:10 astro30    0.758 -> 0.758 h 3 blocks 85965 near 0.8"
+  "21:22:47 item_Famished_Potion_II 22.646 -> 22.645 h 105 blocks 21",
+  "21:23:24 agi80      63.256 -> 63.256 h 52 blocks 1725 near 63.4 | hoist 0.00/4 anneal 0.00/30 strive 0.00/40 sooner 0.00/37 later 0.00/0 invest 0.00/15 looks 0.00/0 relay 0.00/0 trim 0.00/0 omit 0.00/1 unload 0.00/0 forg",
+  "21:23:28 agi90      124.905 -> 124.882 h 54 blocks 1416 mast_OceanRafting99 124.9 | sooner 0.00/61 unload 0.00/0 later 0.00/0 strive 0.00/15 anneal 0.00/30 looks 0.00/0 tidy 0.00/10 relay 0.00/0 coins 0.00/0 guards 0.00/"
  ]
 }
