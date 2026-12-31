@@ -1,0 +1,11 @@
+0 2026-12-31T18:39:57 machine 13
+HOP78 few2 13 101 484
+STAGES 6.2 s first 146.43 | 39 s better 139.87 | 43.9 s done 139.87
+g13 real29_fk | Herblore 85 + Mining 85 | first slots 68>82 6.2 s 146.4 h, 3 plans, 139.9 h 104 steps (of the first 20: 0 under a minute, 6 twice) | 236*!: 54.4 -> 63.0 (7 s) | 2!: 63.0 -> 66.2 (3.7 s) | in 6*: 64.4 -> 64.3 (1.7 s) | in 6*: 50.7 -> 50.8 (1.9 s) | 220 s
+FOUND in 211 steps: [["collects too much",1],["trains more than needed",4],["bought for nobody",2],["made for nobody",1],["same twice",2],["earns too much",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.03 %, small steps 0, played after a repair 0, twice 6, slowest first plan 6.2 s, anew 7 s, 223 s of CPU
+HOP78 near2 4 105 484
+STAGES 8.4 s first 1570.31 | 13.5 s first 1570.31 | 113.6 s better 1558.32 | 121.9 s done 1558.32
+g4 real29b_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>86>117>135>191 8.4 s 1570.3 h, 4 plans, 1558.3 h 813 steps (of the first 20: 6 under a minute, 0 twice) | 3* slots 191>187: 1558.1 -> 1550.7 (9.2 s) | 229 slots 187>184: 1224.8 -> 1218.5 (15 s) | 22*! slots 184>192: 1158.8 -> 1279.0 (24 s) | 188*! slots 192>167: 999.4 -> 1107.1 (37.2 s) | 522 s
+FOUND in 3496 steps: [["two in one slot",25],["same twice",123],["tiny step",44],["collects too much",28],["sold, then collected",58],["bank over full",7],["made for nobody",5]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.25 %, small steps 6, played after a repair 0, twice 0, slowest first plan 8.4 s, anew 37.2 s, 526 s of CPU
