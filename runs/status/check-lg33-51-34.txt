@@ -1,0 +1,37 @@
+0 2026-12-31T10:31:19 machine 34
+CMP51 few 10 41 415h
+ST 3.0 bare 0.8 - -> 328.18
+ST 3.3 clean 0.1 328.18 -> 328.18
+ST 5.2 shed 0.0 327.48 -> 327.48
+ST 5.8 excess 0.6 327.48 -> 313.73
+ST 26.3 beside 20.6 313.73 -> 285.97
+GR 30 excess 286.95 -> 285.70 0.3 s
+GR 39 sow 285.70 -> 278.01 8.9 s
+GR 49 sow 277.37 -> 277.37 8.0 s
+GR 51 armour 277.37 -> 273.86 1.9 s
+GR 56 outset 273.86 -> 272.02 4.5 s
+GR 60 clearing 271.86 -> 271.86 0.1 s
+GR 64 sole 271.86 -> 271.86 4.1 s
+GR 67 outset 271.86 -> 271.60 2.8 s
+GR 75 assay 271.26 -> 270.57 5.6 s
+GR 76 excess 270.57 -> 270.53 0.3 s
+GR 81 attire 270.54 -> 270.54 3.2 s
+GR 84 outset 270.54 -> 270.72 3.2 s
+GR 84 clearing 270.72 -> 270.65 0.1 s
+GR 86 sift 270.65 -> 270.65 1.1 s
+GR 92 outset 270.72 -> 270.72 4.0 s
+GR 96 sooner 270.72 -> 270.24 4.1 s
+GR 101 sooner 269.99 -> 269.91 2.4 s
+STAGES 2.2 s first 328.18 | 4.2 s first 327.48 | 20.9 s better 291.46 | 28.6 s better 286.17 | 40.3 s better 276.54 | 58.4 s better 270.96 | 68.6 s better 270.28 | 87.3 s better 269.82 | 97.7 s better 269.15 | 105.6 s done 268.41
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 2.2 s, anew 0 s, 108 s of CPU
+CMP51 dark3 28 41 415h
+ST 5.3 bare 3.1 - -> 656.34
+ST 6.1 clean 0.2 656.34 -> 656.34
+ST 18.4 shed 9.1 656.28 -> 655.63
+ST 19.1 excess 0.7 655.63 -> 655.45
+ST 34.1 full 15.0 655.45 -> 652.86
+ST 58.4 mix1 18.8 652.78 -> 652.78
+ST 92.0 mix2 33.6 652.78 -> 652.78
+ST 113.2 mix3 21.2 652.78 -> 652.78
+STAGES 5 s first 656.34 | 8.5 s first 656.28 | 38.7 s better 652.78 | 118.3 s done 652.65
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 5 s, anew 0 s, 121 s of CPU
