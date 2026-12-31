@@ -1,0 +1,14 @@
+0 2026-12-31T14:51:27 machine 9
+CMP68 s99 10 94 449
+STAGES 7.7 s first 306.22 | 35.5 s better 297.30 | 46.8 s better 282.04 | 58.3 s better 281.13 | 78.1 s better 279.18 | 87.3 s better 276.68 | 103 s done 276.63
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 7.7 s, anew 0 s, 105 s of CPU
+HOP68 few2 27 81 455
+STAGES 4.1 s first 458.46 | 9.2 s first 458.10 | 35.4 s done 456.89
+g27 full29_fk | Herblore 99 + Cooking 99 + Runecrafting 80 | first slots 68>70>71>72>73>74>75>76>77>83>88>92>99>101 4.1 s 458.5 h, 3 plans, 456.9 h 225 steps (of the first 20: 0 under a minute, 9 twice) | 4: 455.1 -> 452.5 (2.6 s) | 117*: 242.1 -> 238.0 (1.8 s) | 47! slots 101>98: 200.0 -> 204.4 (2.9 s) | 2*: 204.2 -> 200.6 (0.8 s) | 94 s
+FOUND in 696 steps: [["collects too much",9],["earns too much",2],["sold, then collected",4],["trains more than needed",8],["made for nobody",2],["to and fro",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.00 %, small steps 0, played after a repair 0, twice 9, slowest first plan 4.1 s, anew 2.9 s, 95 s of CPU
+HOP68 pairs 0 87 455
+STAGES 3.2 s first 200.30 | 30.8 s done 200.30
+g0 real29b_fk | Summoning 99 | first 3.2 s 200.3 h, 2 plans, 200.3 h 54 steps (of the first 20: 1 under a minute, 0 twice) | 1: 200.0 -> 200.0 (1.6 s) | in 12*!: 197.4 -> 196.7 (2.9 s) | in 1!: 196.4 -> 208.8 (2.6 s) | 1*!: 204.5 -> 209.3 (1.8 s) | 85 s
+FOUND in 241 steps: [["same twice",7],["trains more than needed",2],["bought for nobody",2],["tool later than it could be",2],["earns too much",2],["sold, then collected",1],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 2.9 s, 86 s of CPU
