@@ -1,0 +1,11 @@
+0 2026-12-31T22:43:57 machine 3
+HOP90 s99 1 82 535
+STAGES 7.6 s first 464.91 | 37.6 s better 440.51 | 42.8 s done 436.57
+g1 real29_fk | Agility 90 + Herblore 90 + Summoning 99 + Ranged 75 | first slots 68>86>93>99 7.6 s 464.9 h, 3 plans, 436.6 h 222 steps (of the first 20: 1 under a minute, 0 twice) | in 37: 318.3 -> 315.0 (2.3 s) | 1: 314.9 -> 313.3 (1.8 s) | 1*: 312.9 -> 312.3 (1.6 s) | 24: 307.3 -> 306.5 (1.6 s) | 104 s
+FOUND in 870 steps: [["same twice",8],["tiny step",2],["collects too much",7],["earns too much",1],["trains more than needed",6],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.51 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.6 s, anew 2.3 s, 106 s of CPU
+HOP90 pairs 12 87 535
+STAGES 3.8 s first 288.92 | 32.2 s done 288.91
+g12 real29b_fk | Summoning 99 + Woodcutting 99 | first 3.8 s 288.9 h, 2 plans, 288.9 h 98 steps (of the first 20: 1 under a minute, 0 twice) | 19*: 281.3 -> 284.8 (4 s) | 1!: 284.6 -> 295.8 (4.5 s) | in 23: 267.1 -> 265.3 (2 s) | 1!: 265.2 -> 267.8 (2.3 s) | 86 s
+FOUND in 394 steps: [["same twice",19],["collects too much",1],["sold, then collected",6],["trains more than needed",6],["earns too much",2],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.13 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.8 s, anew 4.5 s, 88 s of CPU
