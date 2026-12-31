@@ -1,0 +1,21 @@
+0 2026-12-31T17:47:40 machine 5
+HOP75 few2 5 81 478
+STAGES 6.8 s first 219.11 | 33.8 s done 219.21
+g5 real29b_fk | Herblore 88 + 10000000 GP + Fletching 80 | first slots 68>74>84 6.8 s 219.1 h, 2 plans, 219.2 h 160 steps | 44*: 193.1 -> 183.3 (3.2 s) | 4!: 182.8 -> 186.4 (4.9 s) | 1*: 186.4 -> 183.0 (2.2 s) | 4*: 182.2 -> 181.0 (2.6 s) | 103 s
+FOUND in 657 steps: [["same twice",1],["tiny step",7],["trains more than needed",11],["gloves in stock",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.88 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6.8 s, anew 4.9 s, 105 s of CPU
+HOP75 near2 0 85 478
+STAGES 17.2 s first 6124.18 | 35.4 s first 6124.18 | 141.9 s better 6110.53 | 163.4 s done 6110.53
+g0 real29b_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>80>91>105>137>176>209>221>234>247>263>277>302>326>339>351>364>375>418>430>441 17.2 s 6124.2 h, 4 plans, 6110.5 h 2117 steps (of the first 20: 1 under a minute, 2 twice) | in 446*!: 5176.5 -> 5295.6 (68.4 s) | 93*! slots 441>431: 5102.7 -> 5216.6 (68.5 s) | 864: 4676.7 -> 4647.9 (22.9 s) | 4*!: 4647.0 -> 4834.9 (45.1 s) | 750 s
+FOUND in 8911 steps: [["two in one slot",664],["same twice",424],["tiny step",185],["collects too much",136],["earns too much",3],["sold, then collected",118],["made for nobody",23],["tool later than it could be",5]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.15 %, small steps 1, played after a repair 0, twice 2, slowest first plan 17.2 s, anew 68.5 s, 752 s of CPU
+HOP75 few2 35 101 478
+STAGES 6.7 s first 272.90 | 25.3 s better 239.94 | 37.9 s better 239.78 | 38.5 s done 239.78
+g35 st29_fk | Herblore 88 + 10000000 GP + Fletching 80 + Attack 70 | first slots 67>80 6.7 s 272.9 h, 4 plans, 239.8 h 93 steps (of the first 20: 2 under a minute, 0 twice) | 43: 131.6 -> 127.1 (2.1 s) | in 3*: 120.7 -> 108.4 (1.4 s) | in 2*: 105.4 -> 103.2 (1.6 s) | 7! slots 80>73: 101.2 -> 97.2 (1.8 s) | 92 s
+FOUND in 297 steps: [["tiny step",2],["trains more than needed",18],["gloves in stock",1],["made for nobody",1],["same twice",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -3.93 %, small steps 2, played after a repair 0, twice 0, slowest first plan 6.7 s, anew 2.1 s, 94 s of CPU
+HOP75 pairs 16 107 478
+STAGES 6 s first 253.12 | 14.7 s better 252.79 | 32.2 s done 252.58
+g16 real29b_fk | Summoning 99 + Smithing 99 | first slots 68>69>74>75 6 s 253.1 h, 3 plans, 252.6 h 180 steps (of the first 20: 2 under a minute, 2 twice) | 47*! slots 75>74: 230.0 -> 254.8 (6.7 s) | in 20!: 236.7 -> 237.3 (5.3 s) | 1: 236.8 -> 221.9 (2.9 s) | 2! slots 74>69: 221.4 -> 220.1 (6.5 s) | 130 s
+FOUND in 725 steps: [["same twice",58],["earns too much",4],["sold, then collected",38],["trains more than needed",8],["gloves in stock",5],["made for nobody",23],["bought for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.58 %, small steps 2, played after a repair 0, twice 2, slowest first plan 6 s, anew 6.7 s, 132 s of CPU
