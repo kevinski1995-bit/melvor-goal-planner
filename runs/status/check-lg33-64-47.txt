@@ -1,0 +1,17 @@
+0 2026-12-31T13:54:21 machine 11
+CMP64 hard7 1 43 441
+STAGES 3.4 s first 623.05 | 5.6 s first 622.90 | 37.6 s better 501.92 | 52.7 s better 491.42 | 70.9 s better 488.68 | 93.9 s better 487.62 | 103.9 s done 487.55
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.4 s, anew 0 s, 106 s of CPU
+CMP64 hard7 4 44 441
+STAGES 8 s first 363.66 | 24.6 s better 304.57 | 46.8 s better 289.86 | 59.7 s better 278.41 | 76.7 s better 276.38 | 87 s better 276.05 | 102.6 s done 275.94
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 8 s, anew 0 s, 105 s of CPU
+HOP64 hb 5 64 441
+STAGES 1.3 s first 252.40 | 2.6 s first 252.29 | 5.6 s better 248.08 | 29.6 s better 247.76 | 41 s better 246.99 | 42.3 s done 246.99
+g5 st29_fk | Herblore 95 | first slots 67>74>82 1.3 s 252.4 h, 6 plans, 247.0 h 130 steps (of the first 20: 3 under a minute, 1 twice) | 6*!: 245.4 -> 255.0 (2.1 s) | 1: 246.8 -> 243.9 (2 s) | 46!: 224.0 -> 224.8 (2 s) | 94 s
+FOUND in 462 steps: [["collects too much",10],["earns too much",4],["trains more than needed",10],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.40 %, small steps 3, played after a repair 0, twice 1, slowest first plan 1.3 s, anew 2.1 s, 96 s of CPU
+HOP64 hard7 6 67 441
+STAGES 4.5 s first 540.43 | 13.6 s better 537.72 | 30.8 s better 513.11 | 45.9 s better 507.62 | 48.4 s done 506.94
+g6 st29_fk | Herblore 99 + Agility 90 + Astrology 99 | first slots 67>68>74>80 4.5 s 540.4 h, 5 plans, 506.9 h 110 steps | in 23: 487.7 -> 468.9 (2 s) | 30! slots 80>83: 245.4 -> 295.4 (3.1 s) | 5!: 295.4 -> 299.1 (3.2 s) | 146 s
+FOUND in 358 steps: [["collects too much",5],["earns too much",4],["trains more than needed",10],["made for nobody",1],["same twice",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -1.29 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.5 s, anew 3.2 s, 147 s of CPU
