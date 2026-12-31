@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T16:20",
- "stage": "plans",
+ "time": "2026-12-31T16:25",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.8,
- "free": 5.9,
+ "jobs": 4,
+ "load": 9.4,
+ "free": 10.2,
  "plans": [
-  "16:14:33 wc10       0.092 -> 0.092 h 3 blocks 8342",
   "16:19:30 all99m     5884.254 -> 5883.265 h 3075 blocks 18 | spread 2.51/78 ladder 0.51/75 trim 0.35/75 tidy 0.12/76 sooner 0.00/75 coins 0.00/0 relay 0.00/0 stretch 0.00/81 forgo 0.00/75 rungs 0.00/75 rotate 0.00/78 late",
-  "16:20:01 wc30       0.838 -> 0.838 h 9 blocks 3593"
+  "16:20:01 wc30       0.838 -> 0.838 h 9 blocks 3593",
+  "16:20:14 all99      1461.653 -> 1461.341 h 1011 blocks 63 | tidy 0.23/77 looks 0.07/143 sooner 0.01/75 forgo 0.00/70 hoist 0.00/59 later 0.00/70 unload 0.00/54 trim 0.00/3 omit 0.00/42 coins 0.00/16 relay 0.00/28 invest "
  ]
 }
