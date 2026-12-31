@@ -1,0 +1,15 @@
+0 2026-12-31T06:50:58 machine 28
+ROAM 14
+g14 kko | 1000 Controlled_Heat_Potion_IV | first 3.8 s 126.3 h, 4 plans, 114.9 h 45 steps | 4*: 114.8 -> 112.2 (0.9 s) | 2*!: 112.1 -> 112.1 (1 s) | 20 s
+g86 kko | 1000 Bag_of_Flour + own astro:Ko:s0:4 | first 2.9 s 2.2 h, 3 plans, 2.2 h 10 steps (of the first 20: 1 under a minute, 1 twice) | 1*: 2.0 -> 2.0 (0.2 s) | 1*: 1.8 -> 1.8 (0.2 s) | 23 s
+g158 mast_Rune_Battleaxe99 step 59 of 74 | mastery Mithril_Helmet 10 + all 20 | first slots 0>31 3.5 s 14.3 h, 6 plans, 9.5 h 119 steps (of the first 20: 1 under a minute, 0 twice) | 12*! slots 31>38: 8.6 -> 8.6 (2.2 s) | in 59*: 4.9 -> 4.9 (2 s) | 42 s
+BAD g230 mast_Air_Rune99 step 3 of 11 | 1000000 GP + all 80 | hop 2 at step 367 chance: longer 281.19 -> 298.46 h
+DUMP too long 12308
+g230 mast_Air_Rune99 step 3 of 11 | 1000000 GP + all 80 | first slots 0>22>35>81 8.2 s 728.6 h, 4 plans, 463.4 h 569 steps (of the first 20: 3 under a minute, 4 twice) | 3: 463.2 -> 463.0 (2.6 s) | 367* slots 81>98: 281.2 -> 298.5 (6.7 s) | 80 s
+FOUND in 1794 steps: [["same twice",24],["trains more than needed",10],["tiny step",14],["earns too much",2],["sold, then collected",12],["bank over full",5],["two in one slot",1],["bought for nobody",1]]
+games 4 plans anew 8 bad 1 longer 1 mean change 0.47 %, small steps 5, played after a repair 0, twice 5, slowest first plan 8.2 s, anew 6.7 s, 167 s of CPU
+HOPS allfarm 10 1
+STAGES 10.4 s first 459.36 | 35 s better 453.25 | 52.5 s better 447.94 | 66.5 s better 439.39 | 72 s done 439.39
+g10 st29_fk | all 80 | first slots 67>78>97 10.4 s 459.4 h, 5 plans, 439.4 h 519 steps (of the first 20: 1 under a minute, 0 twice) | 93* slots 97>93: 362.0 -> 348.9 (3.5 s) | 1*! slots 93>90: 348.5 -> 348.6 (3.4 s) | 129 s
+FOUND in 1416 steps: [["bank over full",4],["same twice",41],["tiny step",7],["collects too much",12],["earns too much",1],["sold, then collected",2],["made for nobody",6]]
+games 1 plans anew 2 bad 0 longer 0 mean change -1.81 %, small steps 1, played after a repair 0, twice 0, slowest first plan 10.4 s, anew 3.5 s, 131 s of CPU
