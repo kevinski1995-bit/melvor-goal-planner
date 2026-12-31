@@ -1,0 +1,9 @@
+0 2026-12-31T10:17:50 machine 13
+CMP50 few 5 41 415
+STAGES 23.1 s first 1292.62 | 31.5 s first 1292.58 | 88.5 s better 1290.64 | 130 s better 1288.73 | 140.7 s done 1288.41
+g5 real29b_farm2 | 1x Impending_Darkness + Herblore 90 | first slots 68>74>83>96>110>123>144 23.1 s 1292.6 h, 5 plans, 1288.4 h 515 steps (of the first 20: 1 under a minute, 0 twice) | 4*: 1288.3 -> 1288.2 (9.3 s) | 165 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 23.1 s, anew 9.3 s, 168 s of CPU
+CMP50 few2 15 41 415
+STAGES 5.5 s first 640.51 | 7.7 s first 640.44 | 41.5 s better 550.03 | 53.1 s better 540.27 | 66.4 s better 534.69 | 90.7 s better 525.05 | 106.7 s done 523.03
+g15 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | first slots 68>72>73>79>84>93>99 5.5 s 640.5 h, 7 plans, 523.0 h 174 steps (of the first 20: 2 under a minute, 0 twice) | 7!: 522.3 -> 522.6 (3.6 s) | 125 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.5 s, anew 3.6 s, 127 s of CPU
