@@ -1,0 +1,26 @@
+0 2026-12-31T10:28:45 machine 9
+CMP51 allfarm 9 41 415h
+ST 3.6 bare 2.0 - -> 425.47
+ST 4.1 clean 0.2 425.47 -> 424.78
+ST 10.2 shed 4.1 424.78 -> 422.85
+ST 14.2 excess 4.0 422.85 -> 422.02
+ST 24.5 full 10.4 422.02 -> 422.01
+ST 46.3 mix1 17.3 421.88 -> 421.88
+ST 54.5 mix2 8.3 421.88 -> 413.78
+GR 73 sow 418.08 -> 418.08 12.5 s
+GR 75 armour 418.08 -> 418.08 2.3 s
+GR 81 tabs 418.08 -> 418.08 5.7 s
+GR 88 outset 418.08 -> 418.08 6.8 s
+GR 97 outset 418.08 -> 418.08 7.6 s
+GR 100 sole 418.08 -> 418.08 2.6 s
+STAGES 3.3 s first 425.47 | 5.4 s first 424.78 | 28.4 s better 421.88 | 58.1 s better 413.78 | 105.3 s done 413.78
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.3 s, anew 0 s, 108 s of CPU
+CMP51 hb 3 41 415h
+ST 2.0 bare 0.3 - -> 192.94
+ST 2.1 clean 0.1 192.94 -> 192.94
+ST 8.4 full 4.7 192.95 -> 187.25
+ST 11.9 mix1 2.5 187.50 -> 178.58
+ST 20.1 mix2 6.8 178.57 -> 178.57
+ST 25.3 mix3 5.2 178.57 -> 178.57
+STAGES 2.9 s first 192.95 | 8.6 s better 187.50 | 12.4 s better 178.57 | 33.9 s better 178.14 | 42.7 s better 177.08 | 52.3 s better 176.97 | 101.6 s done 176.95
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 9, slowest first plan 2.9 s, anew 0 s, 104 s of CPU

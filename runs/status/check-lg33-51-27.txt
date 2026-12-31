@@ -1,0 +1,24 @@
+0 2026-12-31T10:30:07 machine 9
+CMP51 few 3 41 415h
+ST 32.8 bare 31.2 - -> 1320.37
+ST 33.5 clean 0.2 1320.37 -> 1320.38
+ST 44.8 shed 2.1 1319.57 -> 1315.56
+ST 45.2 excess 0.4 1315.56 -> 1315.56
+ST 47.6 beside 2.4 1315.56 -> 1315.56
+GR 61 sow 1318.62 -> 1318.62 13.3 s
+GR 74 sow 1318.62 -> 1318.62 12.8 s
+GR 78 armour 1318.62 -> 1318.62 4.4 s
+GR 86 ration 1318.62 -> 1318.62 7.8 s
+GR 100 outset 1318.61 -> 1317.76 10.3 s
+GR 101 excess 1317.76 -> 1317.67 1.2 s
+STAGES 32.6 s first 1320.37 | 42 s first 1319.57 | 89.2 s better 1315.56 | 109.5 s done 1315.56
+games 1 plans anew 0 bad 1 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 32.6 s, anew 0 s, 112 s of CPU
+CMP51 dark3 14 41 415h
+ST 28.5 bare 26.8 - -> 2287.29
+ST 30.4 clean 0.9 2287.29 -> 2287.29
+ST 57.4 shed 22.4 2286.96 -> 2223.08
+ST 74.3 excess 10.2 2212.98 -> 2197.43
+ST 111.1 full 36.8 2197.43 -> 2181.07
+ST 167.2 mix1 49.1 2180.49 -> 2062.72
+STAGES 28.7 s first 2287.29 | 34.1 s first 2286.96 | 63.3 s better 2212.98 | 117.2 s better 2180.49 | 171 s better 2062.35 | 183.3 s done 2062.01
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 6, played after a repair 0, twice 0, slowest first plan 28.7 s, anew 0 s, 186 s of CPU
