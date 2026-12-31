@@ -1,0 +1,13 @@
+0 2026-12-31T09:56:08 machine 5
+CMP49 few 2 41 407
+STAGES 4.5 s first 316.63 | 22.8 s better 280.92 | 31.3 s better 276.97 | 45.4 s better 274.87 | 64.5 s better 274.70 | 82.1 s better 274.27 | 85.8 s done 274.62
+g2 real29b_farm2 | Herblore 90 + Thieving 99 + Mining 90 | first slots 68>84 4.5 s 316.6 h, 7 plans, 274.6 h 119 steps (of the first 20: 0 under a minute, 2 twice) | 1: 273.4 -> 273.4 (2.7 s) | 105 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4.5 s, anew 2.7 s, 107 s of CPU
+CMP49 few2 2 41 407
+STAGES 6.7 s first 428.71 | 29.2 s better 322.45 | 47.7 s better 305.01 | 70.4 s better 294.83 | 87.6 s done 293.66
+g2 real29_fk | Herblore 92 + Prayer 60 + Ranged 90 | first slots 68>77>83>91>104 6.7 s 428.7 h, 5 plans, 293.7 h 184 steps (of the first 20: 0 under a minute, 2 twice) | 5: 291.0 -> 284.6 (4.2 s) | 105 s
+games 1 plans anew 1 bad 0 longer 0 mean change -2.18 %, small steps 0, played after a repair 0, twice 2, slowest first plan 6.7 s, anew 4.2 s, 107 s of CPU
+CMP49 hb 2 41 407
+STAGES 2.8 s first 181.25 | 8.6 s better 179.68 | 58.6 s better 179.45 | 81 s done 179.24
+g2 real29b_fk | Herblore 90 | first slots 68>74>82 2.8 s 181.3 h, 4 plans, 179.2 h 120 steps | 4: 179.1 -> 179.2 (2.1 s) | 95 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.06 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.8 s, anew 2.1 s, 97 s of CPU
