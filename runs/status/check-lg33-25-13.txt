@@ -1,0 +1,7 @@
+0 2026-12-31T04:51:31 machine 13
+jsra s1 |   NOTE 43.4 sow 6.7 s 236.65 -> 236.65 436
+jsra s1 | STAGES 15.3 s first 233.52 | 70.4 s better 232.83 | 109 s done 232.50
+jsra s1 | g13 real29_fk | all 70 | first slots 68>69>79 15.3 s 233.5 h, 3 plans, 232.5 h 350 steps (of the first 20: 2 under a minute, 3 twice) | 110 s
+jsqm s3 | BAD g7 real29b_farm2 | all 99 | first plan only after 66.7 s
+jsqm s3 | STAGES 66.7 s first 7789.11 | 113.1 s better 7770.68 | 171.1 s better 7766.84 | 233.3 s better 7744.14 | 251.1 s better 7737.42 | 294.7 s done 7729.58
+jsqm s3 | g7 real29b_farm2 | all 99 | first slots 68>14>25>39>81>101>118>143>166>181>198>214>232>244>270>304>323>345>365>384>413 66.7 s 7789.1 h, 6 plans, 7729.6 h 2145 steps (of the first 20: 2 under a minute, 2 twice) | 297 s
