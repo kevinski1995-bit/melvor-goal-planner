@@ -11,7 +11,7 @@ export function serves(blocks, goals, xpFor, helps = () => [], plots = () => fal
     case 'level': case 'xp': { const t = g.xp || xpFor(g.level), l = train.get(g.skill) || []; l.push([t, [n]]); train.set(g.skill, l.sort((a, b) => a[0] - b[0])); break }
     case 'mastery': case 'pool': first(item, `${g.t}:${g.skill}`, n)
   } }
-  const use = new Map(), skill = new Map(); let cash
+  const use = new Map(), skill = new Map(); let cash, most = 0      // GP are earned for the dearest purchase before the next time that GP are earned
   /* a goal on experience counts for a step that starts below it */
   const level = (s, xp) => { const l = train.get(s); const z = l && l.find((x) => xp < x[0] - 1); return z && z[1] }, get = (m, k) => m.get(k), pick = (...l) => l.find((n) => n !== undefined)
   for (let i = blocks.length - 1; i >= 0; i--) {
@@ -29,11 +29,11 @@ export function serves(blocks, goals, xpFor, helps = () => [], plots = () => fal
     }
     /* a step of the skill that the goal is about needs no reason */
     const [key, via] = n || [SHARED], me = [key, i]; out[i] = [key, via !== undefined && b.skill && mine.has(`${key}|${b.skill}`) ? undefined : via]
-    if (b.k === 'buy') { if (b.gp > 0) cash = me } else if (b.skill) { skill.set(b.skill, me); if (c.skill) skill.set(c.skill, me) }
+    if (b.k === 'buy') { if (b.gp > 0 && b.gp >= most) { cash = me; most = b.gp } } else if (b.skill) { if (b.money) most = 0; skill.set(b.skill, me); if (c.skill) skill.set(c.skill, me) }
     for (const [k] of (b.needs || []).concat(b.cost || [])) use.set(k, me); for (const k of (b.gear || []).concat(b.tabs || [], b.pot || [])) use.set(k, me)
   }
   /* a purchase for all goals between two steps of one goal does not break up its group */
-  for (let i = 0; i < out.length; i++) if (out[i][0] === SHARED) { let j = i, buys = true; for (; j < out.length && out[j][0] === SHARED; j++) buys &&= blocks[j].k === 'buy'; if (buys && i && j < out.length && out[i - 1][0] === out[j][0]) for (let k = i; k < j; k++) out[k] = [out[j][0], SHARED]; i = j }
+  for (let i = 0; i < out.length; i++) if (out[i][0] === SHARED) { let j = i, buys = true; for (; j < out.length && out[j][0] === SHARED; j++) buys &&= blocks[j].k === 'buy'; if (buys && i && j < out.length && out[i - 1][0] === out[j][0]) for (let k = i; k < j; k++) out[k] = [out[j][0], out[k][1] ?? SHARED]; i = j }
   return out
 }
 /* neighbours with the same goal: [[goal, first step, how many], ...] */
