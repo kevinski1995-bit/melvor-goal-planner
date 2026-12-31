@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T09:12",
- "stage": "check",
+ "time": "2026-12-31T09:17",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8,
- "free": 8.6,
+ "jobs": 1,
+ "load": 5.9,
+ "free": 7.9,
  "plans": [
-  "08:44:38 att40      4.258 -> 4.219 h 24 blocks 2923 near 5.0",
-  "08:46:55 mast_Adamantite_Ore99 86.025 -> 86.025 h 26 blocks 2876 | omit 0.00/2 anneal 0.00/15 tidy 0.00/1 guards 0.00/0 strive 0.00/45 looks 0.00/0 relay 0.00/2 coins 0.00/0 trim 0.00/0 hoist 0.00/3 forgo 0.00/1 invest 0",
-  "08:47:47 att50      8.625 -> 8.594 h 58 blocks 1474  8.6"
+  "09:16:38 att90      104.491 -> 103.707 h 123 blocks 294 near 124.1 | stretch 0.78/36 unload 0.01/11 kitchen 0.00/0 tidy 0.00/11 looks 0.00/4 trim 0.00/0 hoist 0.00/7 forgo 0.00/5 later 0.00/0 sooner 0.00/16 omit 0.00/10 ",
+  "09:17:26 str10      0.231 -> 0.230 h 11 blocks 8788 near 0.2",
+  "09:17:39 att80      57.480 -> 56.592 h 124 blocks 580 all80@1.4 57.3 | forgo 0.37/13 stretch 0.17/32 invest 0.09/34 relay 0.04/6 strive 0.02/15 hoist 0.02/10 sooner 0.01/15 omit 0.00/5 looks 0.00/1 unload 0.00/0 later 0."
  ]
 }
