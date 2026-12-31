@@ -1,0 +1,11 @@
+0 2026-12-31T23:34:30 machine 6
+HOP92 few2 6 81 542
+STAGES 6.9 s first 157.47 | 29.7 s better 137.93 | 38.3 s better 130.97 | 42.2 s done 126.76
+g6 full29_fk | Herblore 78 + Agility 75 + Runecrafting 60 | first slots 68>69>70>71>72>73>74>75>81>88>94 6.9 s 157.5 h, 4 plans, 126.8 h 107 steps (of the first 20: 1 under a minute, 6 twice) | 47*: 101.7 -> 99.1 (1.4 s) | 1: 99.0 -> 93.9 (1.6 s) | 2! slots 94>75: 93.1 -> 100.6 (5.9 s) | 12: 95.9 -> 94.4 (0.9 s) | 138 s
+FOUND in 406 steps: [["same twice",2],["tiny step",2],["collects too much",2],["made for nobody",1],["earns too much",2],["trains more than needed",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -2.29 %, small steps 1, played after a repair 0, twice 6, slowest first plan 6.9 s, anew 5.9 s, 140 s of CPU
+HOP92 few 15 84 542
+STAGES 3 s first 603.17 | 4.6 s first 602.85 | 26.6 s better 418.68 | 38.8 s better 417.71 | 46.8 s better 397.38 | 47.4 s done 397.09
+g15 st29_fk | Herblore 95 + Woodcutting 99 + Fletching 99 + Crafting 90 | first slots 67>73>79 3 s 603.2 h, 6 plans, 397.1 h 94 steps (of the first 20: 2 under a minute, 1 twice) | 18*!: 380.9 -> 376.7 (1.3 s) | 1: 376.7 -> 374.4 (1.6 s) | in 105: 303.0 -> 301.2 (0.8 s) | 1!: 301.0 -> 310.8 (2.7 s) | 100 s
+FOUND in 427 steps: [["collects too much",2],["earns too much",2],["trains more than needed",3],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.30 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3 s, anew 2.7 s, 102 s of CPU
