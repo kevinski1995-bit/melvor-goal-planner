@@ -1,0 +1,6 @@
+0 2026-12-31T15:56:02 machine 5
+HOP71 hb 7 89 461
+STAGES 9.4 s first 98.92 | 17.2 s better 98.73 | 37.3 s done 98.71
+g7 real29_fk | all 60 | first slots 68>71 9.4 s 98.9 h, 3 plans, 98.7 h 247 steps | 1: 98.1 -> 98.1 (3.2 s) | 1*: 98.0 -> 98.1 (7.8 s) | 5*: 97.7 -> 97.7 (2 s) | 2: 97.3 -> 97.3 (2.6 s) | 111 s
+FOUND in 1225 steps: [["bank over full",20],["same twice",10],["tiny step",5],["collects too much",1],["made for nobody",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.02 %, small steps 0, played after a repair 0, twice 0, slowest first plan 9.4 s, anew 7.8 s, 114 s of CPU
