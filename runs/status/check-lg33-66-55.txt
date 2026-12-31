@@ -1,0 +1,14 @@
+0 2026-12-31T14:29:34 machine 1
+CMP66 few2 19 45 446
+STAGES 4.7 s first 244.07 | 19.4 s better 205.36 | 24.3 s better 196.84 | 29.6 s better 196.01 | 73 s better 191.41 | 98.3 s better 190.69 | 102.5 s done 190.61
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 4.7 s, anew 0 s, 105 s of CPU
+HOP66 hard7 6 73 446
+STAGES 4.9 s first 540.43 | 13.1 s better 537.94 | 31.8 s better 513.23 | 48.2 s better 508.35 | 49.9 s done 508.22
+g6 st29_fk | Herblore 99 + Agility 90 + Astrology 99 | first slots 67>68>74>80>85 4.9 s 540.4 h, 5 plans, 508.2 h 104 steps | 1*: 499.4 -> 480.0 (2.3 s) | in 6*: 479.6 -> 475.9 (1.7 s) | 24!: 355.5 -> 349.2 (2.3 s) | 103 s
+FOUND in 353 steps: [["collects too much",4],["earns too much",3],["trains more than needed",8],["made for nobody",1],["same twice",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -1.55 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.9 s, anew 2.3 s, 105 s of CPU
+HOP66 few2 32 76 446
+STAGES 8.2 s first 408.05 | 35.6 s better 361.51 | 49.6 s better 328.14 | 58.4 s better 327.86 | 61.3 s done 327.81
+g32 real29b_fk | Herblore 92 + Smithing 99 + Astrology 80 + Mining 70 + Prayer 60 | first slots 68>74>84>96>102 8.2 s 408.0 h, 5 plans, 327.8 h 198 steps (of the first 20: 1 under a minute, 1 twice) | 7*: 319.5 -> 306.4 (3.4 s) | in 8: 295.9 -> 293.1 (2.5 s) | 1*: 291.8 -> 290.2 (4.2 s) | 128 s
+FOUND in 742 steps: [["same twice",2],["collects too much",19],["sold, then collected",8],["trains more than needed",12],["bought for nobody",207],["made for nobody",7]]
+games 1 plans anew 3 bad 0 longer 0 mean change -1.87 %, small steps 1, played after a repair 0, twice 1, slowest first plan 8.2 s, anew 4.2 s, 130 s of CPU

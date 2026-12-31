@@ -1,0 +1,17 @@
+0 2026-12-31T14:31:25 machine 1
+CMP66 hard7 0 45 446
+STAGES 9.9 s first 413.31 | 29.2 s better 362.16 | 51.4 s better 350.22 | 73.2 s better 349.25 | 93.5 s better 335.64 | 103.4 s done 335.33
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 9.9 s, anew 0 s, 106 s of CPU
+CMP66 few2 30 45 446
+STAGES 6.9 s first 364.44 | 23.9 s better 293.57 | 42.8 s better 287.59 | 63.1 s better 286.08 | 103.3 s done 285.18
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 6.9 s, anew 0 s, 106 s of CPU
+HOP66 few2 0 76 446
+STAGES 4.9 s first 424.06 | 12 s better 223.55 | 17.6 s better 179.14 | 42.1 s done 179.11
+g0 real29b_fk | Herblore 78 + Mining 85 + Agility 90 | first slots 68>83 4.9 s 424.1 h, 4 plans, 179.1 h 86 steps | in 7*!: 171.5 -> 171.6 (1.8 s) | in 40: 31.0 -> 28.4 (0.6 s) | 1*: 27.9 -> 24.9 (0.7 s) | 93 s
+FOUND in 251 steps: [["same twice",5],["collects too much",7],["trains more than needed",4],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -6.40 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.9 s, anew 1.8 s, 94 s of CPU
+HOP66 herbfarm3 6 77 446
+STAGES 6.2 s first 220.93 | 10.6 s better 218.94 | 45.5 s done 218.89
+g6 real29b_farm2 | all 70 | first slots 68>69>75>84 6.2 s 220.9 h, 3 plans, 218.9 h 311 steps (of the first 20: 0 under a minute, 2 twice) | 3! slots 84>77: 218.7 -> 225.4 (4.9 s) | 66*: 194.9 -> 194.8 (2.6 s) | 1: 194.3 -> 194.3 (2.3 s) | 138 s
+FOUND in 1119 steps: [["same twice",5],["collects too much",5],["sold, then collected",10],["made for nobody",2],["bank over full",1],["earns too much",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.02 %, small steps 0, played after a repair 0, twice 2, slowest first plan 6.2 s, anew 4.9 s, 140 s of CPU
