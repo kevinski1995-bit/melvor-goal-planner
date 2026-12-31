@@ -1,0 +1,23 @@
+0 2026-12-31T13:31:58 machine 9
+CMP63 few 9 41 437
+STAGES 3.3 s first 466.52 | 5.6 s first 458.20 | 21.5 s better 432.72 | 41.5 s better 429.04 | 60.7 s better 412.31 | 78.8 s better 411.09 | 96.2 s better 410.28 | 104 s done 410.27
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.3 s, anew 0 s, 106 s of CPU
+CMP63 few2 10 41 437
+STAGES 20.3 s first 1218.54 | 24.3 s first 1217.74 | 51.2 s better 1216.86 | 109.8 s done 1216.52
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 20.3 s, anew 0 s, 112 s of CPU
+CMP63 hb 2 42 437
+STAGES 3.5 s first 181.24 | 11.8 s better 179.56 | 102.9 s done 179.59
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 0 s, 105 s of CPU
+CMP63 hard7 6 42 437
+STAGES 4.4 s first 540.43 | 13.8 s better 537.72 | 29.1 s better 513.59 | 44.8 s better 495.19 | 63 s better 486.07 | 71.6 s better 469.43 | 80.5 s better 465.39 | 89.1 s better 461.89 | 97.9 s better 461.31 | 101 s done 461.37
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.4 s, anew 0 s, 103 s of CPU
+HOP63 few 7 34 437
+STAGES 2.2 s first 603.63 | 3.8 s first 603.63 | 21.7 s better 432.44 | 35.2 s better 423.03 | 44 s better 417.23 | 48 s done 417.22
+g7 real29b_farm2 | Herblore 95 + Woodcutting 99 + Fletching 99 + Crafting 90 | first 2.2 s 603.6 h, 6 plans, 417.2 h 135 steps (of the first 20: 0 under a minute, 1 twice) | in 2* slots 68>74: 413.9 -> 399.5 (2.3 s) | 1: 398.5 -> 398.0 (1.7 s) | 4*: 397.9 -> 397.6 (1.8 s) | 102 s
+FOUND in 461 steps: [["collects too much",8],["sold, then collected",1],["trains more than needed",8],["bought for nobody",185],["made for nobody",4],["tool later than it could be",1],["earns too much",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -1.22 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2.2 s, anew 2.3 s, 104 s of CPU
+HOP63 pairs 3 36 437
+STAGES 4.7 s first 264.46 | 42.7 s done 264.44
+g3 real29b_fk | Summoning 99 + Herblore 90 | first slots 68>69>80 4.7 s 264.5 h, 2 plans, 264.4 h 143 steps (of the first 20: 0 under a minute, 1 twice) | 3*!: 261.2 -> 262.7 (3.2 s) | 1!: 259.5 -> 288.4 (12.5 s) | 25: 270.3 -> 269.9 (3.4 s) | 155 s
+FOUND in 558 steps: [["same twice",7],["collects too much",4],["trains more than needed",4],["made for nobody",1],["tiny step",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.06 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.7 s, anew 12.5 s, 157 s of CPU
