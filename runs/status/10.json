@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T16:53",
- "stage": "check",
+ "time": "2026-12-31T16:58",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 3.2,
- "free": 13.8,
+ "load": 5.9,
+ "free": 11.2,
  "plans": [
-  "16:22:43 all90      879.484 -> 879.357 h 841 blocks 187 | stretch 0.13/159 forgo 0.00/99 relay 0.00/4 hoist 0.00/34 kitchen 0.00/8 omit 0.00/60 unload 0.00/63 looks 0.00/75 invest 0.00/76 tidy 0.00/75 coins 0.00/0 guards",
-  "16:23:27 item_Water_Imbued_Wand 178.684 -> 178.487 h 191 blocks 50 behind item_Cape_Of_Prat 185.1 | tidy 0.05/15 forgo 0.04/10 sooner 0.03/17 hoist 0.02/12 trim 0.02/0 later 0.01/0 omit 0.01/15 stretch 0.01/19 coins 0.00",
-  "16:23:58 herb20     1.962 -> 1.962 h 22 blocks 1340"
+  "16:58:33 herb40     6.213 -> 6.213 h 27 blocks 228",
+  "16:58:53 herb50     8.006 -> 8.006 h 31 blocks 634 near 8.4",
+  "16:58:55 herb30     3.066 -> 3.064 h 26 blocks 978  3.1"
  ]
 }
