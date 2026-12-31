@@ -1,0 +1,6 @@
+0 2026-12-31T15:51:20 machine 4
+HOP71 allfarm 8 88 461
+STAGES 4.4 s first 404.35 | 6.7 s first 404.35 | 36.5 s done 404.22
+g8 real29b_fk | all 80 | first slots 68>84 4.4 s 404.4 h, 3 plans, 404.2 h 464 steps (of the first 20: 1 under a minute, 0 twice) | 1*: 403.6 -> 403.6 (3.2 s) | in 142!: 320.0 -> 328.8 (9.8 s) | 1: 328.6 -> 328.7 (3.2 s) | 223: 163.0 -> 162.4 (3.1 s) | 121 s
+FOUND in 1753 steps: [["two in one slot",2],["same twice",38],["collects too much",10],["sold, then collected",2],["made for nobody",4],["tiny step",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.09 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.4 s, anew 9.8 s, 123 s of CPU

@@ -1,0 +1,6 @@
+0 2026-12-31T15:50:37 machine 4
+HOP71 few2 26 92 461
+STAGES 4.8 s first 233.39 | 18.1 s better 232.27 | 28.5 s better 216.63 | 31.2 s done 216.63
+g26 real29b_fk | Herblore 92 + Cooking 70 + Fishing 70 | first slots 68>82>88 4.8 s 233.4 h, 4 plans, 216.6 h 148 steps | 4*: 216.5 -> 216.6 (4.7 s) | 19!: 196.7 -> 196.9 (3.5 s) | 126*: 151.9 -> 151.1 (1 s) | 1: 150.5 -> 147.5 (1.1 s) | 85 s
+FOUND in 576 steps: [["same twice",3],["tiny step",10],["collects too much",5],["earns too much",3],["trains more than needed",12],["gloves in stock",3],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.61 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.8 s, anew 4.7 s, 87 s of CPU
