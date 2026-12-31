@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T19:48",
- "stage": "check",
+ "time": "2026-12-31T19:53",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.7,
- "free": 13.7,
+ "load": 4.5,
+ "free": 12.5,
  "plans": [
-  "19:22:57 all20      11.255 -> 11.239 h 151 blocks 1161",
-  "19:25:14 mast_Unicorn50 90.217 -> 85.309 h 140 blocks 87 | trim 1.71/1 strive 1.00/15 tidy 0.83/25 hoist 0.36/8 stretch 0.26/18 omit 0.23/9 coins 0.19/1 sooner 0.15/30 later 0.11/1 invest 0.07/15 guards 0.00/0 relay 0.00",
-  "19:28:17 all30      22.189 -> 22.088 h 197 blocks 509"
+  "19:52:54 round 0: 594 goals, 30 s each",
+  "19:53:26 slay20     2.172 -> 2.172 h 23 blocks 360",
+  "19:53:28 slay10     0.773 -> 0.773 h 17 blocks 573"
  ]
 }
