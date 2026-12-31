@@ -1,0 +1,17 @@
+0 2026-12-31T13:49:55 machine 10
+CMP64 hard7 1 43 437
+STAGES 2.9 s first 623.05 | 4.4 s first 622.98 | 33.4 s better 545.39 | 43.8 s better 529.41 | 67.3 s better 518.45 | 103.1 s better 516.27 | 104.7 s done 516.27
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.9 s, anew 0 s, 107 s of CPU
+CMP64 hard7 4 44 437
+STAGES 8.4 s first 352.68 | 23 s better 300.05 | 42.1 s better 288.38 | 52.7 s better 285.91 | 62.7 s better 284.00 | 73.7 s better 280.68 | 93 s better 279.54 | 105.2 s done 279.54
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 8.4 s, anew 0 s, 107 s of CPU
+HOP64 hb 5 64 437
+STAGES 1.4 s first 252.40 | 2.6 s first 252.29 | 5.4 s better 248.08 | 29.4 s better 247.86 | 41.8 s done 247.86
+g5 st29_fk | Herblore 95 | first slots 67>74>82 1.4 s 252.4 h, 5 plans, 247.9 h 115 steps (of the first 20: 3 under a minute, 0 twice) | 6*!: 246.2 -> 251.1 (1.8 s) | 1: 243.0 -> 242.3 (2.1 s) | 52!: 220.6 -> 219.6 (1.4 s) | 92 s
+FOUND in 450 steps: [["collects too much",10],["earns too much",4],["trains more than needed",10],["made for nobody",2],["tiny step",4]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.09 %, small steps 3, played after a repair 0, twice 0, slowest first plan 1.4 s, anew 2.1 s, 94 s of CPU
+HOP64 hard7 6 67 437
+STAGES 4.1 s first 540.43 | 11.8 s better 535.58 | 28 s better 509.83 | 41.9 s better 500.06 | 42.6 s done 500.06
+g6 st29_fk | Herblore 99 + Agility 90 + Astrology 99 | first slots 67>68>74>80>84 4.1 s 540.4 h, 5 plans, 500.1 h 104 steps (of the first 20: 0 under a minute, 1 twice) | in 21: 480.9 -> 461.1 (1.6 s) | 69!: 194.2 -> 201.3 (1.3 s) | 218*: 123.4 -> 118.4 (0.5 s) | 91 s
+FOUND in 265 steps: [["collects too much",3],["earns too much",3],["trains more than needed",6],["made for nobody",1],["tiny step",4]]
+games 1 plans anew 3 bad 0 longer 0 mean change -2.72 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.1 s, anew 1.6 s, 92 s of CPU
