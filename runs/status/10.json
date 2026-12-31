@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T13:33",
- "stage": "check",
+ "time": "2026-12-31T13:38",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.5,
- "free": 13.7,
+ "load": 5.3,
+ "free": 7.3,
  "plans": [
-  "13:12:56 all90      879.557 -> 879.487 h 840 blocks 127 | stretch 0.02/81 trim 0.02/5 later 0.01/111 sooner 0.00/75 looks 0.00/160 omit 0.00/41 forgo 0.00/75 hoist 0.00/41 unload 0.00/56 relay 0.00/1 guards 0.00/2 kitche",
-  "13:13:06 smith30    0.999 -> 0.999 h 12 blocks 2352",
-  "13:13:30 smith60    10.389 -> 9.745 h 27 blocks 747 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays"
+  "13:36:22 smith80    47.625 -> 46.405 h 68 blocks 1432 near 56.5",
+  "13:37:03 item_Twin_Exiles 113.155 -> 112.766 h 146 blocks 198 | omit 0.17/23 invest 0.10/15 stretch 0.05/20 sooner 0.02/15 tidy 0.02/13 forgo 0.01/7 unload 0.01/11 strive 0.00/17 looks 0.00/0 relay 0.00/5 hoist 0.00/9 ki",
+  "13:37:33 cook10     0.541 -> 0.541 h 6 blocks 6756"
  ]
 }
