@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T17:53",
- "stage": "check",
+ "time": "2026-12-31T17:58",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.2,
- "free": 14.2,
+ "load": 6.2,
+ "free": 8.5,
  "plans": [
-  "17:05:06 fletch30   1.416 -> 1.416 h 17 blocks 6984  1.4",
-  "17:05:37 pool_Woodcutting_50 43.015 -> 43.010 h 22 blocks 1000",
-  "17:06:07 craft20    0.418 -> 0.418 h 7 blocks 1829"
+  "17:57:12 pool_Woodcutting_95 67.878 -> 67.286 h 28 blocks 3191 | strive 0.45/65 tidy 0.11/5 omit 0.02/3 sooner 0.01/16 anneal 0.00/15 invest 0.00/30 forgo 0.00/0 guards 0.00/0 kitchen 0.00/0 relay 0.00/1 coins 0.00/0 tri",
+  "17:57:41 att60      16.062 -> 16.062 h 62 blocks 226",
+  "17:58:18 dung_Chicken_Coop_5 1.312 -> 1.168 h 44 blocks 1354 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays"
  ]
 }
