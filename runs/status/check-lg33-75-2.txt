@@ -1,0 +1,21 @@
+0 2026-12-31T17:35:51 machine 2
+HOP75 few2 2 81 478
+STAGES 6.7 s first 428.98 | 29.7 s better 320.05 | 39.7 s done 320.05
+g2 real29_fk | Herblore 92 + Prayer 60 + Ranged 90 | first slots 68>69>82 6.7 s 429.0 h, 3 plans, 320.1 h 179 steps (of the first 20: 0 under a minute, 1 twice) | 3 slots 82>95: 319.7 -> 311.5 (2.9 s) | 48: 285.9 -> 283.2 (2.7 s) | in 67!: 219.8 -> 214.0 (1.3 s) | 1!: 213.9 -> 235.3 (6.3 s) | 173 s
+FOUND in 633 steps: [["same twice",13],["collects too much",8],["earns too much",5],["trains more than needed",22],["made for nobody",2],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.87 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6.7 s, anew 6.3 s, 175 s of CPU
+HOP75 few 15 84 478
+STAGES 3.1 s first 603.17 | 4.3 s first 603.09 | 27.9 s better 419.59 | 40.7 s better 415.72 | 48 s better 401.72 | 51.5 s done 401.50
+g15 st29_fk | Herblore 95 + Woodcutting 99 + Fletching 99 + Crafting 90 | first slots 67>74>82 3.1 s 603.2 h, 6 plans, 401.5 h 104 steps (of the first 20: 0 under a minute, 2 twice) | 19*!: 385.4 -> 386.7 (7.1 s) | in 129: 334.3 -> 331.7 (0.8 s) | 1!: 331.6 -> 337.3 (3.4 s) | 28: 207.3 -> 203.1 (1.5 s) | 105 s
+FOUND in 343 steps: [["collects too much",4],["trains more than needed",4],["bought for nobody",155],["made for nobody",2],["same twice",1],["earns too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.70 %, small steps 0, played after a repair 0, twice 2, slowest first plan 3.1 s, anew 7.1 s, 107 s of CPU
+HOP75 few2 32 101 478
+STAGES 7.7 s first 408.05 | 47.4 s better 303.58 | 69 s done 303.58
+g32 real29b_fk | Herblore 92 + Smithing 99 + Astrology 80 + Mining 70 + Prayer 60 | first slots 68>69>76>83>89>97 7.7 s 408.1 h, 3 plans, 303.6 h 208 steps | in 23: 289.3 -> 272.6 (2.5 s) | 1*!: 271.9 -> 272.0 (3.6 s) | 1!: 268.9 -> 270.3 (6.9 s) | 1*: 266.1 -> 266.0 (2.3 s) | 133 s
+FOUND in 1018 steps: [["same twice",16],["collects too much",5],["earns too much",1],["sold, then collected",14],["trains more than needed",25],["gloves in stock",7],["made for nobody",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.46 %, small steps 0, played after a repair 0, twice 0, slowest first plan 7.7 s, anew 6.9 s, 135 s of CPU
+HOP75 pairs 10 107 478
+STAGES 4.5 s first 228.86 | 28.3 s better 227.81 | 31.3 s done 227.81
+g10 real29b_fk | Summoning 99 + Cooking 99 | first slots 68>69>71>77 4.5 s 228.9 h, 3 plans, 227.8 h 137 steps (of the first 20: 0 under a minute, 1 twice) | 1*!: 227.6 -> 229.6 (4.7 s) | 1*!: 228.8 -> 247.0 (4.7 s) | 2*: 245.9 -> 243.5 (1.7 s) | 4: 243.3 -> 237.4 (1.7 s) | 110 s
+FOUND in 734 steps: [["same twice",47],["sold, then collected",7],["trains more than needed",10],["tiny step",4],["collects too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.85 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.5 s, anew 4.7 s, 112 s of CPU
