@@ -25,8 +25,18 @@ const format = (P, p, st, k, s0) => {
   { const pr = P.prices(st); let v = 0; T.items.forEach((n, i) => { const f = st.free && st.free[i] || 0; if (f > 0 && pr[i] > 0) v += pr[i] * Math.max(0, Math.min(f, st.items[i]) - (o.loot[n] || 0)) }); o.gp = fl(st.gp + v) }      // (goods for sale below one piece)
   o.occ = Math.min(P.slots(st), Math.round(P.filled(st))); return o
 }
+/* the herb plots at time t of plan p, as the mod reports them: what has grown by then for later steps is in the bank, one crop stands on every plot */
+const farmed = (P, p, st, t, F) => {
+  const rows = [], I = i => T.items.indexOf(i), l = F.grow.map(g => ({ ...g, i: I(g.item), seed: I(g.seed) })), when = P.risen(F, l), S = p.snap[p.genes.length][1].fm; let L = F.level; while (L < 99 && when(L + 1) <= t) L++
+  for (let o = S && S.o; o; o = o[0]) rows.push(o); rows.reverse(); const N = F.free.length + (F.more || []).filter(z => z[0] <= L).length, n0 = new Map(), n1 = new Map(), ready = []; let cur = null
+  for (const [, i, got, k, first, ripe, asked] of rows) { const z = P.farm.of.get(i), a = n0.get(i) || 0, sh = asked <= t ? 1 : Math.max(0, Math.min(1, (t - first) / Math.max(1, ripe - first))), done = Math.floor(k * sh + 1e-6); n0.set(i, a + k); if (!done && !(sh > 0)) continue; n1.set(i, (n1.get(i) || 0) + done)
+    if (asked > t) { P.tended(z, a + k); st.items[i] += got * done / k; st.items[z.seed] = Math.max(0, st.items[z.seed] - (z.B[a + done] - z.B[a])); if (sh < 1 && done < k) cur = [i, got / k, z.S[a + done], z] } }
+  const free = Array.from({ length: N }, (_, n) => cur ? Math.round(cur[2] * (n + 0.5) / N) : 0); if (cur) { for (const x of free) ready.push([T.items[cur[0]], x, Math.round(cur[1])]); st.items[cur[3].seed] = Math.max(0, st.items[cur[3].seed] - cur[3].per * N) }
+  const lv = x => T.xpt.filter(y => y <= x).length, shape = M => (5 + 0.4 * M) * (M >= 99 ? 1.2 : 1); return { on: true, level: L, xp: L > F.level ? X(L) : F.xp, free, ready, more: (F.more || []).filter(z => z[0] > L), grow: l.map(({ i, seed, ...g }) => { let x = g.mxp || 0; const M0 = lv(x), z = P.farm.of.get(i); for (let n = 0; z && n < (n1.get(i) || 0); n++) { const M = lv(x), { y, s } = z.at(M); x += (P.farm.base + 2.4 * M) * s * y / 6000 } return { ...g, seed: T.items[seed], mxp: Math.floor(x), yield: g.yield * shape(lv(x)) / shape(M0) } }) }
+}
 const cut = (P, p, k, share, luck, s0) => {
   let [t, st0] = p.snap[k]; const st = P.copy(st0), g = p.genes[k], dt = p.snap[k + 1][0] - t; if (share > 0 && dt * share > 1 && g.k === 'do') { st.cm = undefined; st.ok = 0; P.play(st, t, { ...g, u: g.u[0] === 'sec' ? ['sec', g.u[1], dt * share, ...g.u.slice(3)] : ['sec', g.u[0] === 'gp' ? 1 : 0, dt * share, ...(['have', 'xp', 'mxp', 'marks', 'pool'].includes(g.u[0]) ? [g.u[0], g.u[1]] : [])] }, k, Infinity, null); t += dt * share }
+  const farm = s0 && s0.farm && P.farm ? farmed(P, p, st, t, s0.farm) : null;
   st.items = Array.from(st.items); st.hold = Array.from({ length: P.nI }, (_, i) => P.heldof(st, i) || 0); st.free = Array.from(st.free || new Array(P.nI).fill(0)); st.marks = Array.from(st.marks)
   { const later = new Set(), anew = new Set(), lying = new Set(P.lying), l = []; for (let j = k; j < p.genes.length; j++) { const g = p.genes[j]; if (g.k === 'anew' && !later.has(g.i)) anew.add(g.i); for (const i of p.uses[j] || []) if (!anew.has(i)) later.add(i) }
     T.items.forEach((_, i) => { if (lying.has(i) && st.items[i] > 1e-9 && !later.has(i) && !P.stays(i, st.items[i]) && !P.goal.items.some(z => z[0] === i)) l.push([i, (T.again && T.again[i] > 0 ? T.again[i] : 0) * Math.min(st.items[i], P.enough[i])]) }); l.sort((a, b) => a[1] - b[1]); while (l.length && P.filled(st) > P.slots(st) - 2) { const [i] = l.shift(); st.gp += (P.prices(st)[i] || 0) * st.items[i]; st.items[i] = 0; st.free[i] = 0 } }
@@ -37,7 +47,7 @@ const cut = (P, p, k, share, luck, s0) => {
     T.marks.forEach((m, i) => { const n = st.marks[i], g = Math.min(n, near(s => s.marks, i, x => x.u[0] === 'marks' && x.u[1] === i)); if (g > 1e-6 && n < 60) st.marks[i] = Math.max(n > 1 ? 1 : 0, n - g + poisson(g)) })
   }
   const K = self.in_.C(), genes = p.genes.slice(k).flatMap(x => { const a = K.to(x); return Array.isArray(a[0]) ? a : x.rank ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note || null, x.rank]] : x.note ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note]] : [a] })
-  return { state: format(P, p, st, k, s0), genes, seconds: p.T - t, was: p.T - p.snap[k][0], limit: P.loot, dts: p.genes.slice(k).map((_, j) => Math.round((j ? p.snap[k + j + 1][0] - p.snap[k + j][0] : p.snap[k + 1][0] - t))) }
+  return { state: { ...format(P, p, st, k, s0), ...farm && { farm } }, genes, seconds: p.T - t, was: p.T - p.snap[k][0], limit: P.loot, dts: p.genes.slice(k).map((_, j) => Math.round((j ? p.snap[k + j + 1][0] - p.snap[k + j][0] : p.snap[k + 1][0] - t))) }
 }
 /* the player does something else for a while: sells things, spends GP, trains and collects at will */
 const other = s => {

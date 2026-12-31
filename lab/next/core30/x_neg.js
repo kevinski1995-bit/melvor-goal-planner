@@ -1,0 +1,4 @@
+'use strict'
+/* stocks below zero in a plan, and in the tries of sow */
+module.exports = ({ P, p, out, H, I, T, nm }) => { require('/tmp/m17/sowlib5.js')(P, () => {}); P.loot = 1800; let seen = 0; const look = q => { for (let k = 1; k < q.snap.length && seen < 6; k++) { const a = q.snap[k - 1][1].items, b = q.snap[k][1].items; for (let i = 0; i < b.length; i++) if (b[i] < -0.5 && !(a[i] < -0.5) && seen < 6) { seen++; out('below zero', T.items[i], b[i].toFixed(1), 'was', a[i].toFixed(1), 'at', k - 1, nm(q.genes[k - 1]).slice(0, 80), JSON.stringify(q.genes[k - 1]).slice(0, 200), 'dt', (q.snap[k][0] - q.snap[k - 1][0]).toFixed(1)) } } }; look(p)
+  const rep = P.repair; let depth = 0; P.repair = function (q, limit, from, fixes, fresh) { if (depth) return rep.call(this, q, limit, from, fixes, fresh); depth++; try { const ok = rep.call(this, q, limit, from, fixes, fresh); if (!ok) look(q); return ok } finally { depth-- } }; return P.sow(p, +(process.env.SECS || 6)) }

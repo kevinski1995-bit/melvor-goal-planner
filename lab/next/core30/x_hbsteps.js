@@ -1,0 +1,3 @@
+'use strict'
+/* all Herblore steps of a plan: hour, minutes, what, end; and what Strawberry seeds etc. come from. MIN= minutes */
+module.exports = ({ P, p, T, out, H }) => { const S = p.snap, HB = P.T.skills.indexOf('melvorD:Herblore'), f = v => (v / H).toFixed(1); p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return; const a = P.act(x.a); if (a.skill !== HB || a.kind === 'combat') return; const d = (S[k + 1][0] - S[k][0]) / 60; if (d < +(process.env.MIN || 5)) return; out('  h', f(S[k][0]).padStart(7), d.toFixed(0).padStart(6), 'min', x.a.split(':')[1].padEnd(24), JSON.stringify(x.u.slice(0, 3)).slice(0, 40)) }) }

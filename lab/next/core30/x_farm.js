@@ -1,10 +1,6 @@
 'use strict'
-/* the last seeds from the Master Farmer instead of Bob: CUT = share of the seeds that Bob brings from step FROM on */
-module.exports = ({ P, p, T, I, out, H }) => {
-  P.under = true; const i = 752, N = p.genes.length, sEnd = p.snap[N][1], src = P.src(sEnd, 'item', i).filter(z => z[1] < 1e9).sort((a, b) => a[1] - b[1]).slice(0, 8); for (const z of src) out((3600 / z[1]).toFixed(2), 'per h', z[0].key || z[0].name, z[3] || 0, z[2].filter(q => !P.has(sEnd, q)).length, 'missing')
-  const mf = p.genes.find(x => x.k === 'do' && /MasterFarmer/.test(x.a)); out('there', JSON.stringify(mf).slice(0, 200))
-  for (const keep of (process.env.KEEP || '80,70,60,50').split(',').map(Number)) {
-    const t = Date.now(), q = P.clone(p), G = []; let k0 = -1; p.genes.forEach((x, k) => { const a = p.snap[k][1].items[i], b = p.snap[k + 1][1].items[i]; if (x.k === 'do' && /BOB/.test(x.a) && b > keep + 1e-6 && b > a + 1e-6) { if (k0 < 0) k0 = k; if (a < keep - 0.5) G.push({ ...x, u: ['have', i, keep] }) } else G.push(x) }); const { e, h, f, b, u, sd, piece, ...m } = mf; G.push({ ...m, u: ['have', i, 100] }); q.genes = G; P.bold = true; let ok; try { ok = P.repair(q, 1.5 * p.T, k0, 1500) } finally { P.bold = false }
-    if (!ok) { out(keep, 'no', q.why && q.why.kind); continue } const a = q.T; let y = P.excess(q, 1.5); const b1 = y.T; y = P.vend(y, 1.5); const c = y.T; y = P.forgo(y, 2, () => {}).p; out('Bob until', keep, 'seeds:', (p.T / H).toFixed(1), '->', (a / H).toFixed(1), 'excess', (b1 / H).toFixed(1), 'vend', (c / H).toFixed(1), 'forgo', (y.T / H).toFixed(1), ((Date.now() - t) / 1000).toFixed(1) + ' s'); if (process.env.DIFF) require('/tmp/m17/hours.js')(P, p, y, out); if (process.env.SAVE2) require('/tmp/m17/save2.js')(I, y)
-  }
-}
+/* what the plots grow in a plan, and where its herbs come from */
+module.exports = ({ P, p, T, out, H, nm }) => { const l = []; for (let o = p.snap[p.genes.length][1].fm && p.snap[p.genes.length][1].fm.o; o; o = o[0]) l.push(o); out('plots', P.farm ? P.farm.start.f.length : 'none', 'harvests', l.length)
+  const sum = new Map(); for (const [, i, n, k, a, b, t] of l.reverse()) { const z = sum.get(i) || [0, 0, 1e9, 0]; z[0] += n; z[1] += k; z[2] = Math.min(z[2], a / H); z[3] = Math.max(z[3], b / H); sum.set(i, z); if (process.env.ALL) out('  ', T.items[i], n.toFixed(0), 'in', k, 'harvests', (a / H).toFixed(2), '->', (b / H).toFixed(2), 'asked at', (t / H).toFixed(2)) }
+  for (const [i, z] of sum) out('FARM', T.items[i], z[0].toFixed(0), 'herbs', z[1], 'harvests', z[2].toFixed(2), '->', z[3].toFixed(2), 'h')
+  const made = new Map(); p.genes.forEach((x, k) => { const A = p.snap[k], B = p.snap[k + 1]; T.items.forEach((id, i) => { if (!/_Herb$/.test(id)) return; const q = B[1].items[i] - A[1].items[i]; if (q > 0.5) { const n = nm(x).slice(0, 40), m = made.get(n) || {}; m[id.split(':')[1].slice(0, -5)] = Math.round((m[id.split(':')[1].slice(0, -5)] || 0) + q); m.h = +((m.h || 0) + (B[0] - A[0]) / H).toFixed(2); made.set(n, m) } }) }); for (const [n, m] of made) out('FROM', n, JSON.stringify(m)) }

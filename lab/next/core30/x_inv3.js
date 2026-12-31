@@ -1,0 +1,3 @@
+'use strict'
+/* harness TABS s on a plan, then excess, forgo; N times: how long the plan is after each */
+module.exports = ({ P, p, T, I, out, nm, H }) => { P.under = true; const SM = P.SUM, xp = y => (y.snap[y.snap.length - 1][1].xp[SM] / 1e6).toFixed(2); let y = p; for (let n = 0; n < +(process.env.N || 3); n++) { let t = Date.now(); const a = y.T; y = P.harness(y, Date.now() + 1000 * +(process.env.TABS || 6)); const b = y.T, t1 = Date.now(); y = P.vend(y, 1.2); y = P.excess(y, 1); y = P.forgo(y, 1.2, () => {}).p; out(n, (a / H).toFixed(2), '->', (b / H).toFixed(2), ((t1 - t) / 1000).toFixed(1) + ' s ->', (y.T / H).toFixed(2), 'XP', xp(y), ((Date.now() - t1) / 1000).toFixed(1) + ' s', y.genes.length) } if (process.env.SAVE2) require('/tmp/m17/save2.js')(I, y) }

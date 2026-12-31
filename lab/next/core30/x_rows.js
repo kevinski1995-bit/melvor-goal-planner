@@ -1,0 +1,3 @@
+'use strict'
+/* when the plan gets each of the items ITEMS (numbers) for the first time, and with what; and what the gear of T.gear says about them */
+module.exports = ({ P, p, T, out, H, nm }) => { for (const i of (process.env.ITEMS || '12').split(',').map(Number)) { let at = -1; p.genes.forEach((x, k) => { if (at < 0 && p.snap[k + 1][1].items[i] >= 0.999 && !(p.snap[k][1].items[i] >= 0.999)) { at = k; out(T.items[i], 'from step', k, 'at', (p.snap[k][0] / H).toFixed(1), 'h, takes', ((p.snap[k + 1][0] - p.snap[k][0]) / H).toFixed(2), 'h', nm(x)) } }); if (at < 0) out(T.items[i], 'never; start', p.snap[0][1].items[i], 'end', p.snap[p.genes.length][1].items[i]) } }

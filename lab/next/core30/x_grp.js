@@ -1,0 +1,4 @@
+'use strict'
+/* hours by kind of action: money steps ([GP]), herbs, the rest; one line, to lay two plans side by side */
+module.exports = ({ P, p, T, out, H }) => { const m = new Map(); let gp = 0, gain = new Map(); p.genes.forEach((x, k) => { const d = (p.snap[k + 1][0] - p.snap[k][0]) / H; if (d < 1e-6) return; const money = x.u && (x.u[0] === 'gp' || x.h || x.u[0] === 'sec' && x.u[1] === 1); const n = x.k === 'do' ? (x.a === 'AGI' ? 'AGI' : x.a.replace(/melvor\w*:/g, '')).replace(/#\d+$/, '') + (money ? ' [GP]' : '') : x.k; m.set(n, (m.get(n) || 0) + d); if (money) gp += d; const g = p.snap[k + 1][1].gp - p.snap[k][1].gp; if (g > 0) gain.set(n, (gain.get(n) || 0) + g) })
+  out('T', (p.T / H).toFixed(1), 'genes', p.genes.length, 'money steps', gp.toFixed(1), 'h'); for (const [n, d] of [...m].sort((a, b) => b[1] - a[1]).slice(0, +(process.env.N || 34))) out(d.toFixed(1).padStart(7), n, gain.has(n) ? '  +' + (gain.get(n) / 1e6).toFixed(1) + 'M GP' : '') }

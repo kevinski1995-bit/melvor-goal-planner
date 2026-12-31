@@ -1,0 +1,3 @@
+'use strict'
+module.exports = ({ P, p, out, H }) => { let Short = null; const st = P.copy(P.start_), b = p.genes.find(x => x.k === 'do' && x.a !== 'AGI' && P.act(x.a).skill === 7 && P.act(x.a).inp.some(z => z[0] >= 761 && z[0] <= 768)); for (const i of P.T.items.keys()) if (P.leaf[i]) st.items[i] = 0; const fm = st.fm; st.fm = { ...fm, f: [] }; try { P.perform(st, 0, { ...b, u: ['sec', 1, 3600] }, 0, Infinity, null) } catch (e) { Short = e.constructor } out('Short', Short && Short.name)
+  require('/tmp/m17/sowlib.js')(P, Short); P.loot = 1800; const secs = +(process.env.SECS || 40), q = P.sow(p, secs, (...l) => out(...l)); out('sow', (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2)); return q }

@@ -1,0 +1,3 @@
+'use strict'
+/* the move bide on a plan: SECS a call, N calls, what each gains; then with STRIVE seconds from both */
+module.exports = ({ P, p, T, out, nm, H, I }) => { P.under = true; let q = p; for (let n = 0; n < +(process.env.N || 4); n++) { const t = Date.now(), y = P.bide(q, +(process.env.SECS || 4)); out('bide', (q.T / H).toFixed(2), '->', (y.T / H).toFixed(2), ((Date.now() - t) / 1000).toFixed(1) + ' s', y.genes.length); if (y === q) break; const old = new Set(q.genes); y.genes.forEach((x, k) => { const d = y.snap[k + 1][0] - y.snap[k][0]; if (!old.has(x) && d > 900) out('   new', k, (y.snap[k][0] / H).toFixed(1), (d / H).toFixed(2), 'h', nm(x)) }); q = y } if (process.env.SAVE2) require('/tmp/m17/save2.js')(I, q) }

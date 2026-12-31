@@ -1,0 +1,3 @@
+#!/bin/bash
+# s2runh.sh <hook> <case file> <index> <secs> "<seeds>" <dist> <js> <label=ENV=value> ..: as s2runc.sh with logic_h.js, one label for each setting of an environment variable
+HK=$1; CF=$2; CN=$(basename $2 .json); IX=$3; SE=$4; SD=$5; D=$6; J=$7; shift 7; for z in "$@"; do for s in $SD; do echo "${z%%=*} ${z#*=} $s"; done; done | sort -k3,3n | xargs -P ${PAR:-4} -L 1 bash -c 'env $1 HOOK='$HK' CHECK=4 STAGES=1 SAVE1=/tmp/m17/ev/s2c/$0_'$CN$IX'_$2.json CASES='$CF' ONLY='$IX' node -r /tmp/m17/cpuclock.js --max-old-space-size=2800 logic_h.js /tmp/m17/'$D'/ /tmp/m17/'$J'/ 0/1 2000 '$SE' 15 0 $2 2>&1 | grep -v "^LONE" | cut -c1-900 > /tmp/m17/ev/s2c/$0_'$CN$IX'_$2.txt'

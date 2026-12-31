@@ -1,0 +1,6 @@
+'use strict'
+/* st1.js <js/> <stored plan .json>: a stored plan played, then the module XP gets it ({P, p, T, out, nm, H}) */
+const [, , JS, F] = process.argv, { Search } = require(JS + 'search.js'), { Conv } = require(JS + 'convert.js'), fs = require('fs'), T = JSON.parse(fs.readFileSync(JS + 'tables.json')); T.loot = T.stock = 1800
+const C = new Conv(T), d = JSON.parse(fs.readFileSync(F)), G = T.goals[d.goal], P = new Search(T, G, +(process.env.SEED || 1)); P.loot = d.loot ?? G.loot ?? 1800; P.estimate(); const p = P.plan(d.genes.map(x => C.from(x))); P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); if (!P.repair(p, Infinity, 0, 60)) { console.log('does not play', JSON.stringify(p.why || P.why)); process.exit(1) }
+const short = s => String(s).replace(/melvor\w*:/g, ''), out = (...a) => console.log(...a), nm = x => x.k === 'do' ? short(x.a) + (x.c ? '+' + x.c : '') + '>' + short(JSON.stringify(x.u.slice(0, 3))) : x.k + (x.i !== undefined ? ':' + short(T.items[x.i]) : x.g !== undefined ? ':' + short(T.boosts[x.g].key) : x.n || '')
+out(F.split('/').pop(), (p.T / 3600).toFixed(2), 'h', p.genes.length); if (process.env.XP) require(process.env.XP)({ P, p, T, out, nm, H: 3600, C, d })

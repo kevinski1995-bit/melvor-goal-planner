@@ -1,0 +1,5 @@
+'use strict'
+/* where herb seeds and herbs come from at a state of the plan: price in seconds and the best sources */
+module.exports = ({ P, p, out, H, nm }) => { const T = P.T
+  for (const at of (process.env.AT || '0,200').split(',').map(Number)) { const k = Math.max(0, p.snap.findIndex(z => z[0] >= at * H)), st = p.snap[k][1]; P.estimate(st); out('state', at, 'h: Thieving', P.level(st.xp[13]), 'Herblore', P.level(st.xp[7]))
+    for (const h of ['melvorD:Garum', 'melvorD:Sourweed', 'melvorD:Mantalyme', 'melvorD:Lemontyle', 'melvorD:Oxilyme', 'melvorF:Poraxx', 'melvorF:Pigtayle', 'melvorF:Barrentoe']) for (const w of ['_Seed', '_Herb']) { const i = T.items.indexOf(h + w), l = (P.src_.item.get(i) || []).slice().sort((a, b) => a[1] - b[1]).slice(0, 3); out((h + w).split(':')[1].padEnd(16), 'price', P.ci[i].toFixed(1).padStart(7), 's  have', st.items[i].toFixed(0), l.map(z => z[0].key.split(':').pop().slice(0, 18) + ' ' + z[1].toFixed(1) + (z[2].some(q => !P.has(st, q)) ? '*' : '')).join(', ')) } } }

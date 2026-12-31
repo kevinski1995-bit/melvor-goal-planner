@@ -61,11 +61,23 @@ const even = (l, more = []) => { const keys = [...new Set([...l.flatMap(o => Obj
 const general = (x, seen = new Set()) => { const todo = [x]; while (todo.length) { const o = todo.pop(); if (seen.has(o)) continue; seen.add(o); if (Array.isArray(o)) { if (Object.isFrozen(o)) { /* a test that nothing writes to them */ } else if (o.length) { const z = o[0]; o[0] = null; o[0] = z } else { o.push(null); o.pop() } for (let n = 0; n < o.length; n++) if (o[n] !== null && typeof o[n] === 'object') todo.push(o[n]) } else for (const k of Object.keys(o)) if (o[k] !== null && typeof o[k] === 'object') todo.push(o[k]) } }
 const alike = T => {
   general(T)
-  for (const k of ['step', 'loot', 'stock', 'pools', 'most', 'found', 'mine', 'shop', 'packs', 'price', 'pace', 'event', 'killw', 'wear_', 'mneed_', 'mfix_', 'play', 'extras']) if (!(k in T)) T[k] = undefined
+  for (const k of ['farm', 'step', 'loot', 'stock', 'pools', 'most', 'found', 'mine', 'shop', 'packs', 'price', 'pace', 'event', 'killw', 'wear_', 'mneed_', 'mfix_', 'play', 'extras']) if (!(k in T)) T[k] = undefined
   T.acts = even(T.acts, ['idx', 'owns_', 'wear', 'foeM', 'two', 'turns', 'subs_', 'boost', 'mast', 'pool', 'fams', 'gear', 'combos', 'sets', 'rare', 'dun', 'ramp', 'up', 'swap']); for (const a of T.acts) if (a.combos) a.combos = even(a.combos, ['parts_', 'name', 'reqs', 'tabs', 'mods', 'use', 'cons', 'pot', 'gl'])
   T.eq = even(T.eq, ['vec', 'pvec', 'spx', 'by_', 'wm', 'wx']); T.spells = even(T.spells); T.dung = even(T.dung, ['by']); T.boosts = even(T.boosts); if (T.auto) T.auto = even(T.auto); const k = Object.keys(T.mon); even(Object.values(T.mon), ['worth_', 'dr_', 'heals']).forEach((m, n) => { T.mon[k[n]] = m })
 }
 const nostats = () => ({ attackSpeed: 0, stabAttackBonus: 0, slashAttackBonus: 0, blockAttackBonus: 0, rangedAttackBonus: 0, magicAttackBonus: 0, meleeStrengthBonus: 0, rangedStrengthBonus: 0, magicDamageBonus: 0, meleeDefenceBonus: 0, rangedDefenceBonus: 0, magicDefenceBonus: 0, damageReduction: 0 })
+/* The herb that each potion takes, and how many: [kind, pieces]. The tables leave them out, since Farming is not planned (extend3.js: grown). Bear tablets take one kind of eight, the bag one Sourweed */
+/* Farming experience of one herb, in that order */
+const HERBXP = [9, 12, 16, 28, 35, 48, 69, 92]
+const HERBS = ['melvorD:Garum', 'melvorD:Sourweed', 'melvorD:Mantalyme', 'melvorD:Lemontyle', 'melvorD:Oxilyme', 'melvorF:Poraxx', 'melvorF:Pigtayle', 'melvorF:Barrentoe']
+const BREWS = { Melee_Accuracy: [0, 1], Melee_Evasion: [0, 1], Bird_Nest: [0, 1], Ranged_Assistance: [1, 1], Controlled_Heat: [1, 2], Hinder: [1, 1], Magic_Assistance: [2, 1], Generous_Cook: [2, 1], Seeing_Gold: [2, 1], Regeneration: [3, 1], Fishermans: [3, 2], Gentle_Hands: [3, 1], Fletching: [3, 2], Crafting: [3, 1], Famished: [3, 1], Secret_Stardust: [3, 2],
+  Perfect_Swing: [4, 1], Ranged_Strength: [4, 2], Divine: [4, 1], Lucky_Herb: [4, 2], Necromancer: [4, 2], Melee_Strength: [5, 1], Elemental: [5, 1], Magic_Damage: [5, 1], Performance_Enhancing: [5, 2], Lethal_Toxins: [5, 2], Farming: [6, 1], Herblore: [6, 3], Diamond_Luck: [7, 1], Damage_Reduction: [7, 2] }
+/* with T.farm (from a running game: what stands on the plots and what they yield) herbs are goods like all others: every recipe asks for its own, and obstacles cost them. Without it they are free as before */
+const sown = T => {
+  const on = !!T.farm; if (!!T.sown === on || !T.linked) return; Object.defineProperty(T, 'sown', { value: on, enumerable: false, configurable: true }); const I = HERBS.map(h => T.items.indexOf(h + '_Herb')), H = T.skills.indexOf('melvorD:Herblore')
+  for (const a of T.acts) { if (a.kind !== 'artisan' || !a.inp) continue; const b = a.skill === H ? BREWS[a.name.replace(/_Potion~?$/, '')] : /:Bear~?$/.test(a.key) ? [0, 50] : /:Alchemists_Bag$/.test(a.key) ? [1, 1] : null; if (!b || I[b[0]] < 0) continue; const i = I[b[0]], own = a.inp.filter(z => z[0] !== i); a.inp = on ? [[i, b[1], 0, 0, 0], ...own] : own; general(a.inp) }
+  for (const b of T.boosts) if (b.herbs) { const l = b.cost.filter(z => !I.includes(z[0])); b.cost = on ? [...l, ...b.herbs] : l; general(b.cost) }
+}
 const link = T => {
   if (!T.ext || T.linked) return T; alike(T); for (const a of T.acts) if (a.pair) { const [x, y] = a.pair.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'fams', 'gear', 'combos', 'sets', 'rare']) if (x[k]) a[k] = x[k]; a.two = [x, y] } else if (a.rota) { a.turns = a.rota.map(n => T.acts[n]); for (const k of ['boost', 'mast', 'pool', 'fams', 'gear', 'combos', 'sets', 'rare']) if (a.turns[0][k]) a[k] = a.turns[0][k] }
   const c = [{ name: '', reqs: [], tabs: [], mods: [], use: [], cons: [] }, ...T.agipot]; for (const n of Object.values(T.obs)) if (n !== null && T.acts[n]) T.acts[n].combos = c; Object.defineProperty(T, 'laps', { value: c, enumerable: false }); Object.defineProperty(T, 'linked', { value: true, enumerable: false }); return T
@@ -98,19 +110,19 @@ class Core {
       this.fights = this.sc = this.xc = this.gene = this.steps = this.course = this.FM = this.goal = this.gItem = this.gXp = this.keep = this.noBuy = this.lev_ = this.lying = this.place = this.holds = this.meals = this.stack = this.worn_ =
       this.slotp = this.more = this.tokenI = this.giver = this.lapC = this.autoS_ = this.dishes_ = this.shelter_ = this.wards_ = this.tc = this.tl_ = this.turn_ = this.mc = this.lv_ = this.eqs_ = this.eqi_ = this.wo_ = this.need_ =
       this.regrow_ = this.brawls = this.piles = this.spw = this.daze_ = this.extraW = this.rough = this.eqAt = this.priceM = this.s = this.under = this.lent = this.less = this.rng = this.start_ = this.temp = this.keen = this.thrift =
-      this.asked_ = this.slims = this.beat = this.cushion = this.give = this.block = this.t0 = this.spill = this.keys = this.src_ = this.live_ = this.gearC = this.garb = this.due = this.upto = this.stings = this.thorns = this.boostsOf =
+      this.asked_ = this.blends_ = this.slims = this.beat = this.cushion = this.give = this.block = this.t0 = this.spill = this.keys = this.src_ = this.live_ = this.gearC = this.garb = this.due = this.upto = this.stings = this.thorns = this.boostsOf =
       this.agiB = this.tries = this.stat_ = this.usesOf = this.food = this.stamp = this.usl = this.usedAt_ = this.loot = this.won = this.prize = this.fixed_ = this.mains_ = this.limited_ = this.meal = this.ward = this.side = this.pre_ =
       this.was_ = this.did = this.lifted = this.dawn_ = this.floor_ = this.raw_ = this.firm_ = this.lease = this.worths = this.brings_ = this.lies_ = this.paid_ = this.wage_ = this.slims_ = this.mast_ = this.ord_ = this.cooks_ = this.flesh_
       = this.age_ = this.tab = this.ci = this.cb = this.cm = this.cg = this.cf = this.fill_ = this.mway = this.mcost = this.finite = this.finiteOpen = this.finiteTrue = this.coals_ = this.typ_ = this.gates = this.alive_ = this.fights_ = this.byItem =
-      this.byXp = this.conf = this.easy_ = this.blur = this.makers_ = this.walls_ = this.low_ = this.pairs_ = this.brews = this.able_ = this.earn_ = this.packOf = this.behind_ = this.bulk_ = this.home_ = this.longrun = this.tariffs_ = this.tariffs2_ =
+      this.byXp = this.conf = this.easy_ = this.blur = this.makers_ = this.walls_ = this.low_ = this.pairs_ = this.brews = this.able_ = this.earn_ = this.packOf = this.behind_ = this.bulk_ = this.home_ = this.longrun = this.tariffs_ = this.shelf_ = this.avowed_ = this.crumbs_ = this.wars_ = this.tariffs2_ =
       this.ban = this.berth = this.close = this.lifts_ = this.cleared_ = this.redone = this.pulled_ = this.adv_ = this.asks_ = this.same_ = this.stuck_ = this.tight = this.purse = this.back_ = this.shut_ = this.alt_ = this.clad_ =
       this.again_ = this.hail = this.cg_ = this.lends = this.eqm_ = this.lat_ = this.dear_ = this.leak_ = this.obstOf = this.why = this.win = this.pr_ = this.united = this.show = this.guests = this.slotsBy = this.tags = this.given_ =
       this.swell = this.fresh_ = this.whole_ = this.sifted = this.sifts = this.fronted = this.dusted = this.outs = this.least_ = this.leap_ = this.limits_ = this.vended = this.knits = this.others = this.held_ = this.exceeded = this.rest_ =
       this.gone_ = this.weighed = this.unloaded = this.devoured = this.yield_ = this.kind_ = this.hasty = this.trainable = this.geared = this.tools = this.gathered = this.twins_ = this.banked_ = this.banked = this.sum_ = this.madeof_ =
       this.earnt_ = this.gloveless_ = this.worn_out = this.swift_ = this.paying_ = this.fore = this.fores_ = this.fronts = this.hoard_ = this.deferred = this.sheds = this.shunned_ = this.waited = this.lazes = this.tidied = this.roomed = this.early_ = this.prime_ = this.hoisted = this.usual_ = this.just_ = this.trod = this.queue_ = this.lines = this.mix = this.par = this.arranged =
-      this.span_ = this.fits_ = this.led = this.remade_ = this.quest_ = this.vista_ = this.menus_ = this.netto = this.bym_ = this.pb_ = this.paid = this.byhand_ = this.stances_ = this.restyle_ = this.styled_ = this.vied = this.zeal_ = this.barred = this.part = this.renounced =
-      this.grain = this.armed = this.fought = this.vying = this.guides = this.near_ = this.worns_ = this.bones_ = this.foes_ = this.rival_ = this.wearq_ = this.mp_ = this.leavings_ = this.capes_ = this.capeoff = this.unspent_ = this.rationed = this.mill = this.fresher = undefined
-    this.T = link(T); const nI = T.items.length, nS = T.skills.length
+      this.span_ = this.fits_ = this.led = this.remade_ = this.quest_ = this.curbs_ = this.bided_ = this.vista_ = this.menus_ = this.netto = this.bym_ = this.pb_ = this.paid = this.byhand_ = this.stances_ = this.restyle_ = this.styled_ = this.vied = this.zeal_ = this.barred = this.part = this.renounced =
+      this.grain = this.armed = this.fought = this.vying = this.guides = this.near_ = this.worns_ = this.bones_ = this.foes_ = this.rival_ = this.wearq_ = this.mp_ = this.leavings_ = this.capes_ = this.capeoff = this.unspent_ = this.rationed = this.mill = this.fresher = this.farm = this.tilth = this.hour_ = this.past = this.sows_ = undefined
+    this.T = link(T); sown(T); const nI = T.items.length, nS = T.skills.length; this.xpt = Float64Array.from(T.xpt); this.tilth = 0.3; this.past = 0; this.farm = T.farm ? this.fields(T.farm) : null
     this.nI = nI; this.nS = nS; this.nM = T.mids.length; this.nF = T.marks.length; this.nB = T.boosts.length
     /* summoning: a second mark can only be found once a tablet of the familiar was found. st.marks: up to 1 the first mark (1 = found, no tablet yet), more than 1 once a tablet was made. Mastery says nothing about it, the pool can pay for it before.
        T.found: one value per familiar (order of T.marks) from the save of a running game, 1 = a tablet was found at some time (game.stats.itemFindCount), also one from a Township task */
@@ -188,7 +200,7 @@ class Core {
   }
   slots(st) { return 20 + (this.lease || 0) + st.bank + (this.tokenI >= 0 ? Math.floor(st.items[this.tokenI] + 1e-6) : 0) + (this.giver >= 0 && st.own[this.giver] ? 10 : 0) }
   root() {
-    const z = n => dbls(null, n), s = { bank: 0, xp: z(this.nS), mxp: z(this.nM), pool: z(this.nS), items: z(this.nI), marks: z(this.nF), own: new Uint8Array(this.nB), bt: new Uint8Array(this.nB), free: z(this.nI), hold: this.heaped(null), gp: 0, log: [], lax: 1 }
+    const z = n => dbls(null, n), s = { bank: 0, xp: z(this.nS), mxp: z(this.nM), pool: z(this.nS), items: z(this.nI), marks: z(this.nF), own: new Uint8Array(this.nB), bt: new Uint8Array(this.nB), free: z(this.nI), hold: this.heaped(null), gp: 0, log: [], lax: 1, fm: this.farm ? this.farm.start : null, hr: 0 }
     for (const [k, x] of this.T.root.xp) s.xp[k] = x; return s
   }
   /* the most of each item that any goal can still use: without limit what recipes, fights or other skills use up, one piece of equipment, and what all purchases and upgrades together cost. Only what is above that may be sold, or what a block for money has made */
@@ -215,13 +227,50 @@ class Core {
     const a = st.mxp, b = s0.mxp, n = a.length; let i = 0; while (i < n && a[i] === b[i]) i++; if (i === n) st.mxp = b
     if (st.own !== s0.own && s0.ab) { const a = st.own, b = s0.own, c = st.bt, d = s0.bt, n = a.length; let i = 0; while (i < n && a[i] === b[i] && c[i] === d[i]) i++; if (i === n) { st.own = b; st.bt = d; st.ab = s0.ab } }
   }
+  /* T.farm: { on, free: [seconds until each herb plot is empty, ..], grow: [{ item, seed, per: seeds for one plot, yield: herbs of one harvest as of now, ms, back: seeds it gives back, mxp }, ..], ready: [[item, seconds, how many], ..] }
+     The yield grows with the mastery (0.4 more each level before all boni, a fifth more at 99, where it also grows a tenth quicker), and so do the seeds that come back */
+  fields(F) {
+    const T = this.T, on = F.on !== false, ix = x => typeof x === 'number' ? x : T.items.indexOf(x), of = new Map(), lv = x => this.level(x), l = (on && F.grow || []).map(g => ({ ...g, i: ix(g.item), seed: ix(g.seed) })).filter(g => g.i >= 0 && g.seed >= 0 && g.yield > 0 && g.ms > 0), when = this.risen(F, l), late = g => g.level > F.level ? when(g.level) : 0
+    l.forEach((g, j) => { const L = lv(g.mxp || 0), shape = M => (5 + 0.4 * M) * (M >= 99 ? 1.2 : 1); if (late(g) < 2e7) of.set(g.i, { j, from: late(g), seed: g.seed, per: g.per || 2, x: g.mxp || 0, at: M => ({ y: g.yield * shape(M) / shape(L), s: g.ms / 1000 * (M >= 99 && L < 99 ? 0.9 : 1), b: M > 15 ? (M + (M >= 99 ? 21 : 0)) / 30 : 0 }), Y: [0], B: [0], S: [] }) })
+    const f = [...on && F.free || [], ...on && (F.free || []).length ? (F.more || []).filter(z => z[0] > F.level).map(z => when(z[0])).filter(t => t < 2e7) : []].map(x => Math.max(0, +x || 0)).sort((a, b) => a - b), mean = l.length ? l.reduce((t, g) => t + lv(g.mxp || 0), 0) / l.length : 1
+    return { of, base: 20 * mean / 99, start: { f, n: l.map(() => 0), s: l.map(() => -1), d: (F.ready || []).map(z => [+z[1] || 0, ix(z[0]), +z[2] || 0]).filter(z => z[1] >= 0 && z[2] > 0), o: null } }
+  }
+  /* seconds until Farming has a level, if the plots for herbs always grow what gives them the most experience, and everything else goes on as it does (F.rate: its experience per second). A tenth longer, for the seeds have to be there first */
+  risen(F, l) {
+    const X = this.T.xpt, at = new Map(), N = (F.free || []).length, h = l.map(g => ({ x: HERBXP[HERBS.indexOf(this.T.items[g.i].replace(/_Herb$/, ''))] || 0, L: g.level || 1, s: g.ms / 1000, y: g.yield / (5 + 0.4 * this.level(g.mxp || 0)), m: g.mxp || 0 })), rate = +F.rate || 0; let xp = Math.max(F.xp || 0, X[F.level - 1] || 0), t = 0, L = F.level
+    for (let n = 0; n < 4000 && L < 85 && t < 2e7; n++) {
+      let b = null, v = 0; for (const z of h) if (z.L <= L && N) { const M = this.level(z.m), w = z.x * z.y * (5 + 0.4 * M) / z.s; if (w > v) { v = w; b = z } } if (!b && !rate) break; const s = b ? b.s : 7200; t += s; xp += rate * s
+      if (b) { const M = this.level(b.m), y = b.y * (5 + 0.4 * M) * (M >= 99 ? 1.2 : 1); xp += N * b.x * y; b.m += N * (10 + 2.4 * M) * s * y / 6000 } while (L < 99 && xp >= X[L]) at.set(++L, 1.1 * t)
+    } return L => L <= F.level ? 0 : at.get(L) ?? Infinity
+  }
+  /* harvests of the herb z from its first one on: Y herbs together, B seeds used up together, S how long each grows. Mastery experience as in the game: 24 recipes, a third of growing time x quantity */
+  tended(z, n) {
+    while (z.S.length < n) { const M = this.level(z.x), { y, s, b } = z.at(M), k = z.S.length; z.S.push(s); z.Y.push(z.Y[k] + y); z.B.push(z.B[k] + z.per - b); z.x += (this.farm.base + 2.4 * M) * s * y / 6000 }
+  }
+  /* herb i up to `need` pieces from the plots, as far as they could be ripe at time t: with the plots as they were left by what was asked for before, and with seeds. true: some came. st.fm: f = when each plot is empty again, n = harvests of each herb so far, s = since when there are seeds of it (-1: none yet), d = crops that stood there at the start, o = the list
+     for whoever plants: [what came before, herb, pieces, harvests, first planted, ripe, asked for]. Nothing in it is ever written to */
+  reap(st, i, need, t) {
+    let m = st.fm; const h = st.items[i]; if (!m || !(need > h + 1e-9)) return false; if (m.d.length) { let q = 0; const d = m.d.filter(z => z[1] !== i || z[0] > t || (q += z[2], false)); if (q > 0) { st.items[i] += q; m = st.fm = { ...m, d } } }
+    const z = this.farm.of.get(i), want = need - st.items[i]; if (!z || !(want > 1e-9) || m.s[z.j] < 0 || !m.f.length) return st.items[i] > h + 1e-9
+    const n0 = m.n[z.j], from = Math.max(m.s[z.j], z.from), G = m.f.map(x => Math.max(x, from)); this.tended(z, n0 + 1); const s = z.S[n0], can = T => { let c = 0; for (const x of G) if (T - x > s * (1 - 1e-9)) c += Math.floor((T - x) / s + 1e-9); return c }; const all = can(t); if (!all) return st.items[i] > h + 1e-9
+    let k = 0; const a = st.items[z.seed] - this.saved(z); this.tended(z, n0 + Math.min(all, 5000)); while (k < all && k < 5000 && z.Y[n0 + k] - z.Y[n0] < want && a - (z.B[n0 + k] - z.B[n0]) >= z.per - 1e-6) k++; if (!k) return st.items[i] > h + 1e-9
+    let T1 = t; if (k < all) { let lo = 0; for (let n = 0; n < 40; n++) { const x = (lo + T1) / 2; if (can(x) >= k) T1 = x; else lo = x } } const c = G.map(x => T1 - x > s * (1 - 1e-9) ? Math.floor((T1 - x) / s + 1e-9) : 0); let over = c.reduce((p, q) => p + q, 0) - k; for (const n of G.map((x, n) => n).sort((p, q) => G[q] + c[q] * s - G[p] - c[p] * s)) if (over > 0 && c[n]) { c[n]--; over-- }
+    const got = z.Y[n0 + k] - z.Y[n0], first = Math.min(...G.filter((x, n) => c[n])), n1 = m.n.slice(); n1[z.j] += k; st.items[i] += got; st.items[z.seed] = Math.max(0, st.items[z.seed] - (z.B[n0 + k] - z.B[n0]))
+    st.fm = { f: G.map((x, n) => c[n] ? x + c[n] * s : m.f[n]).sort((p, q) => p - q), n: n1, s: m.s, d: m.d, o: [m.o, i, got, k, first, Math.max(...G.map((x, n) => c[n] ? x + c[n] * s : 0)), t] }; if (this.usl) this.note(i); return true
+  }
+  /* seeds that the goal asks for are not planted */
+  saved(z) { return this.gItem ? this.gItem[z.seed] || 0 : 0 }
+  /* since when there are seeds of each herb */
+  sprout(st, t) { const m = st.fm; let s = null; for (const z of this.farm.of.values()) if (m.s[z.j] < 0 && st.items[z.seed] - this.saved(z) >= z.per - 1e-9) (s ||= m.s.slice())[z.j] = t; if (s) st.fm = { ...m, s } }
+  /* seconds of the plan that one piece of herb i costs, if the plots are what everything waits for (tilth: how much of that is so) */
+  tilled(z, st) { const m = st.fm || this.farm.start; if (!m.f.length || z.from > (st.hr || 0) + 3600) return BIG; const n = m.n[z.j]; this.tended(z, n + 1); return this.tilth * z.S[n] / ((z.Y[n + 1] - z.Y[n]) * m.f.length) + 0.02 }
   /* copy of a state. free is shared until one of the two writes to it (see mine) */
   copy(s) {
     const B = this.nB, h = s.hold; let b; if (s.ab) b = s.ab.slice(0); else { b = new ArrayBuffer(2 * B); new Uint8Array(b, 0, B).set(s.own); new Uint8Array(b, B, B).set(s.bt || this.standing(s)) }
-    s.sf = 1; return { bank: s.bank, free: s.free, sf: 1, hold: h && h.length < this.nI ? h : this.heaped(h), ord: s.ord, xp: twin(s.xp), mxp: twin(s.mxp), pool: twin(s.pool), items: twin(s.items), marks: twin(s.marks), own: new Uint8Array(b, 0, B), bt: new Uint8Array(b, B, B), mo: s.mo, gp: s.gp, cm: undefined, ok: 0, log: [], ab: b, old: s.old, lax: s.lax }
+    s.sf = 1; return { bank: s.bank, free: s.free, sf: 1, hold: h && h.length < this.nI ? h : this.heaped(h), ord: s.ord, xp: twin(s.xp), mxp: twin(s.mxp), pool: twin(s.pool), items: twin(s.items), marks: twin(s.marks), own: new Uint8Array(b, 0, B), bt: new Uint8Array(b, B, B), mo: s.mo, gp: s.gp, cm: undefined, ok: 0, log: [], ab: b, old: s.old, lax: s.lax, fm: s.fm, hr: s.hr }
   }
   /* the same for a block that changes nothing but the order of the pool: every list is that of s */
-  again(s) { s.sf = 1; return { bank: s.bank, free: s.free, sf: 1, hold: s.hold, ord: s.ord, xp: s.xp, mxp: s.mxp, pool: s.pool, items: s.items, marks: s.marks, own: s.own, bt: s.bt, mo: s.mo, gp: s.gp, cm: undefined, ok: 0, log: [], ab: s.ab, old: s.old, lax: s.lax } }
+  again(s) { s.sf = 1; return { bank: s.bank, free: s.free, sf: 1, hold: s.hold, ord: s.ord, xp: s.xp, mxp: s.mxp, pool: s.pool, items: s.items, marks: s.marks, own: s.own, bt: s.bt, mo: s.mo, gp: s.gp, cm: undefined, ok: 0, log: [], ab: s.ab, old: s.old, lax: s.lax, fm: s.fm, hr: s.hr } }
   mine(st, i, x) { if (st.free[i] === x) return; if (st.sf) { st.free = twin(st.free); st.sf = 0 } st.free[i] = x }
   has(st, r) { const [t, i, x] = r; return t === 0 ? st.xp[i] >= x : t === 1 ? st.mxp[i] >= x - 1e-6 : t === 2 ? st.items[i] >= x - 1e-9 : t === 3 ? st.marks[i] >= x : t === 4 ? st.own[i] > 0 : t === 5 ? this.total(st, i) >= x : false }      // 4: a purchase or constellation that is owned, 5: all mastery levels of a skill together
   total(st, s) { let t = 0; for (const m of this.mOf[s]) { const x = st.mxp[m]; t += x > 0 ? this.level(x) : 1 } return t }

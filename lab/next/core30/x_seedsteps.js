@@ -1,0 +1,3 @@
+'use strict'
+/* steps of thieving in the plan: at, hours, what for, variant */
+module.exports = ({ P, p, T, out, H, nm }) => { p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return; const a = P.act(x.a), d = (p.snap[k + 1][0] - p.snap[k][0]) / H; if (a.kind !== 'thieving' || d < 0.5) return; out(String(k).padStart(4), (p.snap[k][0] / H).toFixed(1).padStart(6), d.toFixed(1).padStart(5) + ' h', x.a.replace(/melvor\w:/, '').padEnd(16), String(a.combos[x.c || 0].name).padEnd(42), JSON.stringify(x.u).slice(0, 60), x.h ? 'h' : '', 'Sum', P.level(p.snap[k][1].xp[P.SUM]), 'MTS', (p.snap[k][1].items[752] || 0).toFixed(1) + '>' + (p.snap[k + 1][1].items[752] || 0).toFixed(1), 'GP', ((P.funds(p.snap[k + 1][1]) - P.funds(p.snap[k][1])) / 1e6).toFixed(1) + 'M') }) }

@@ -1,0 +1,13 @@
+'use strict'
+/* what an hour with the Merchant and the brewing of all its herbs brings: at the state of the plan at hour AT */
+module.exports = ({ P, p, out, H, nm }) => { const T = P.T
+  const at = +(process.env.AT || 450), k = Math.max(0, p.snap.findIndex(z => z[0] > at * H) - 1), st = p.snap[k][1]; P.glance ? P.glance(p, k) : P.estimate(st); out('state', at, 'Herblore', P.level(st.xp[7]), 'Thieving', P.level(st.xp[13]))
+  const m = T.acts.find(a => /:MERCHANT$/.test(a.key)) || T.acts.find(a => /MERCHANT/.test(a.key)), g = P.gearFor(st, m, 0, ['xp', 13, 1e9]), r = P.at(P.ctx(st, m, 0, g), st), rows = [], herb = {}
+  for (let z = 0; z < r.n; z++) if (/_Herb$/.test(T.items[r.it[z]]) && r.iq[z] > 0) herb[r.it[z]] = r.iq[z] * 3600
+  out('Merchant per h', Object.entries(herb).map(([i, q]) => T.items[i].split(':')[1].slice(0, -5) + ' ' + q.toFixed(0)).join(', '), 'xp', (r.xp * 3600).toFixed(0))
+  const L = P.level(st.xp[7]); for (const a of T.acts) if (a.skill === 7 && a.kind === 'artisan' && a.reqs.every(q => q[0] !== 0 || q[2] <= st.xp[q[1]]) && !(a.key.endsWith('~'))) { const b = P.at(P.ctx(st, a, 0, P.gearFor(st, a, 0, ['xp', 7, 1e9])), st), h = a.inp.find(z => /_Herb$/.test(T.items[z[0]])); if (!h) continue
+    let c = 0, o = ''; for (let z = 0; z < b.n; z++) if (b.iq[z] < 0 && b.it[z] !== h[0]) { c += -b.iq[z] * P.unit(b.it[z]); o = T.items[b.it[z]].split(':')[1] + ' ' + P.unit(b.it[z]).toFixed(2) + ' s' } const q = -P.item(b, h[0]); rows.push([h[0], a.name, b.xp / q, q * 3600, 1 + c, b.xp * 3600, o]) }
+  rows.sort((x, y) => x[0] - y[0] || y[2] - x[2]); const seen = new Map(); for (const z of rows) { const n = seen.get(z[0] + z[1]); if (n) continue; seen.set(z[0] + z[1], 1); out(T.items[z[0]].split(':')[1].slice(0, -5).padEnd(10), z[1].slice(0, 26).padEnd(27), 'XP/herb', z[2].toFixed(1).padStart(6), 'herbs/h', z[3].toFixed(0).padStart(6), 'time x', z[4].toFixed(2), 'XP/h', z[5].toFixed(0).padStart(7), 'with 2nd', (z[5] / z[4]).toFixed(0).padStart(7), z[6]) }
+  /* best mix: every herb of one hour goes into the potion that pays most at the rate R (XP per hour of the whole): find R */
+  let R = 1e4; for (let n = 0; n < 60; n++) { let xp = 0, t = 1; for (const i in herb) { let b = 0, bt = 0, bx = 0; for (const z of rows) if (z[0] === +i) { const h = herb[i] / z[3] * z[4], x = herb[i] * z[2], v = x - R * h; if (v > b) { b = v; bt = h; bx = x } } xp += bx; t += bt } R = xp / t; if (n === 59) out('best mix', R.toFixed(0), 'XP/h, an hour of Merchant needs', (t - 1).toFixed(2), 'h of brewing', 'level 99 from here', ((13034431 - st.xp[7]) / R).toFixed(1), 'h') }
+}

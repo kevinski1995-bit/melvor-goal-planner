@@ -1,0 +1,3 @@
+'use strict'
+module.exports = ({ P, p, out, H, T }) => { const N = p.genes.length, E = p.snap[N][1]; P.glance(p, N - 1); for (const a of P.T.acts) if (/MERCHANT|DRUID/.test(a.name)) { let m = '?'; try { m = [...P.mains(a.key)].join() } catch (e) { m = e.message } out(a.name, a.key, a.kind, 'mains', m, 'req', a.reqs.every(q => P.has(E, q))); try { const r = P.at(P.ctx(E, a, 0, []), E); const l = []; for (let n = 0; n < r.n; n++) l.push(T.items[r.it[n]].replace(/.*:/, '') + ' ' + r.iq[n].toFixed(5)); out(r.n, l.join(' ').slice(0, 300)) } catch (e) { out(e.message) } }
+  for (const z of (P.src(E, 'item', 764) || []).slice(0, 5)) out('src lemontyle', z[0].name, z[1], z[3]) }

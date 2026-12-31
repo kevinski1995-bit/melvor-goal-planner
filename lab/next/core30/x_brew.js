@@ -1,0 +1,3 @@
+'use strict'
+/* the Herblore steps of a plan: when, how many actions, what comes out, and the total by potion */
+module.exports = ({ P, p, T, out, H, nm }) => { const m = new Map(); p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return; const a = P.act(x.a); if (a.skill !== P.brewer) return; const d = p.snap[k + 1][0] - p.snap[k][0], o = a.out[0][0], y = p.snap[k + 1][1].items[o] - p.snap[k][1].items[o], n = p.n[k]; out('  ', (p.snap[k][0] / H).toFixed(1).padStart(6), (d / 60).toFixed(1).padStart(6) + ' min', nm(x).slice(0, 70).padEnd(70), 'actions', (n || 0).toFixed ? (n || 0).toFixed(0) : n, 'potions', y.toFixed(0)) }) }

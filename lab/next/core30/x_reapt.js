@@ -1,0 +1,2 @@
+'use strict'
+module.exports = ({ P, p, out, H, T, nm }) => { const k = +process.env.AT, [t, s] = p.snap[k], z = P.farm.of.get(767); const st = P.copy(s); out('z', JSON.stringify({ j: z.j, from: z.from / H, per: z.per, Y: z.Y.slice(0, 6), B: z.B.slice(0, 40).map(x => +x.toFixed(1)), n: z.Y.length })); const ok = P.reap(st, 767, 40686, t); out('reap', ok, st.items[767].toFixed(0), st.fm.n.join(' '), 'seeds', st.items[z.seed].toFixed(1)); let q = 0; for (const x of z.B) q = Math.max(q, x); out('most seeds', q.toFixed(1)); const g = p.genes[k]; out(JSON.stringify(g)) }

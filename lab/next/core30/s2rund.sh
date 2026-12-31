@@ -1,0 +1,3 @@
+# s2runc.sh: as s2runb.sh, but the name of the case file is part of the file names (two case files with the same index wrote over each other)
+# s2run.sh <case file> <index> <secs> <seeds> <label dist js> ..: runs of one case with several cores, 4 at a time, into ev/s2c/<label>_<index>_<seed>.txt
+CF=$1; CN=$(basename $1 .json); IX=$2; SE=$3; SD=$4; shift 4; while [ $# -gt 0 ]; do for s in $SD; do echo "$1 $2 $3 $s"; done; shift 3; done | sort -k4,4n | xargs -P ${PAR:-4} -L 1 bash -c 'CHECK=4 STAGES=1 SAVE1=/tmp/m17/ev/s2c/$0_'$CN$IX'_$3.json CASES='$CF' ONLY='$IX' node -r /tmp/m17/cpuclock.js --max-old-space-size=2800 logic.js /tmp/m17/$1/ /tmp/m17/$2/ 0/1 2000 '$SE' 15 0 $3 2>&1 | grep -v "^LONE" | cut -c1-900 > /tmp/m17/ev/s2c/$0_'$CN$IX'_$3.txt'

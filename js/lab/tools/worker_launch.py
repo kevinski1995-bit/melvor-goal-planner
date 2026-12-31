@@ -484,4 +484,19 @@ r("const z = P.shop.get(ix.item.get(i)); return z ? z[1] : 0 }))","const z = P.s
 # a long plan gets pieces of eight seconds in strive as well: a try with tablets for its long steps (harness) needs five or six at a time, and in pieces of four, or three after the first search, it never came to an end
 r("best = P.strive(best, Math.min(4, Math.max(1, m.budget - el())))","best = P.strive(best, Math.min(best.T > 360000 ? 8 : 4, Math.max(1, m.budget - el())))")
 r("else if (brisk) best = P.strive(best, 3)","else if (brisk) best = P.strive(best, best.T > 360000 ? 8 : 3)")
+# showing a long plan costs two to five seconds (early slots, small steps, quick purchases) after every piece of eight: a fifth of the search. A better plan is shown at once when it is a twentieth shorter, a little better one after a while
+r("    if (long && stage === 'better' && !P.led && rough === marked && (best === shown ||","    if (brisk && best && best.T > 360000 && stage === 'better' && !P.led && rough === marked && (best === shown || best.T > sent * (el() - last < 3 * took ? 0.95 : el() - last < 8 * took ? 0.997 : 0.9995))) return\n    if (long && stage === 'better' && !P.led && rough === marked && (best === shown ||")
+# 0.5.33: herbs from the plots that SEMI Auto Farming keeps busy (m.state.farm, see js/core.js: fields). Without them herbs are free as before, and the plan says so
+r("T.pools = m.pools; T.found = m.found; const me = ++run,","T.pools = m.pools; T.found = m.found; T.farm = tilled(m); const me = ++run,")
+r("  T.pools = m.pools; T.found = m.found; const p = new GoalSearch(","  T.pools = m.pools; T.found = m.found; T.farm = tilled(m); const p = new GoalSearch(")
+r("function root(P, s) {\n","""const tilled = m => m.state && m.state.farm && m.state.farm.on ? m.state.farm : undefined
+/* what the plots are to grow for plan p, in the order it is asked for: [[herb, pieces, harvests, seconds until the first of them are needed, step (index in genes)], ..] */
+function planted(P, p) {
+  if (!P.farm) return { herbs: 'open' }; const l = [], S = p.snap, N = p.genes.length, t0 = S[0][1].hr || 0, out = []; for (let o = S[N][1].fm.o; o; o = o[0]) l.push(o)
+  let j = 0; for (const [, i, n, k, , , t] of l.reverse()) { while (j < N - 1 && S[j + 1][0] < t - t0 - 1e-3) j++; const b = out.find(b => b[0] === T.items[i] && b[4] === j); if (b) { b[1] += n; b[2] += k } else out.push([T.items[i], n, k, t - t0, j]) }
+  return { farm: out.map(([i, n, k, t, j]) => [i, Math.ceil(n - 1e-6), k, Math.round(t), j]) }
+}
+function root(P, s) {
+""")
+r("begun: P.t0, loot: P.loot,","begun: P.t0, ...planted(P, won), loot: P.loot,")
 open(p,'w').write(s); print('ok')
