@@ -121,7 +121,7 @@ export async function setup(ctx) {
     if (n) { S.done += refine ? n : 0; if (refine) { save(); calculate(false) } } return n
   }
   const farm = createFarm({ S, G, ctx, steers: () => get('farm', true) !== false, gpOf: () => auto.surplus() })
-  const shot = (...a) => { const s = G.snapshot(...a); try { s.farm = farm.state() || { on: false } } catch (e) { console.warn('[Goal Planner] farming', e); s.farm = { on: false } } try { const l = town.flow(); if (l.length) s.income = l } catch (e) { console.warn('[Goal Planner] township', e) } return s }      // the game as it is, with what grows on the plots
+  const shot = (...a) => { const s = G.snapshot(...a); try { s.farm = farm.state() || { on: false } } catch (e) { console.warn('[Goal Planner] farming', e); s.farm = { on: false } } if (S.wide) s.wide = true; try { const l = town.flow(); if (l.length) s.income = l } catch (e) { console.warn('[Goal Planner] township', e) } return s }      // the game as it is, with what grows on the plots
   const auto = createAuto({ S, G, ctx, recalc: () => calculate(false), farm, changed: () => { save(); ui && ui.all() } })
   /* what Township may spend: GP that neither a step nor a goal needs. A step for GP runs up to a fixed amount, so while one is ahead only what goes beyond that is free. Without a plan nothing is: the player may save for something */
   function budget() {
