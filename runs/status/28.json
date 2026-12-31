@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T11:08",
- "stage": "check",
+ "time": "2026-12-31T11:13",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.3,
- "free": 8.4,
+ "jobs": 1,
+ "load": 6,
+ "free": 9.3,
  "plans": [
-  "11:01:29 range40    4.957 -> 4.957 h 39 blocks 248",
-  "11:02:20 range30    2.321 -> 2.321 h 14 blocks 3060  2.3",
-  "11:02:52 item_Seeing_Gold_Potion_IV 19.465 -> 19.142 h 79 blocks 497"
+  "11:12:10 range80    53.824 -> 53.818 h 190 blocks 13",
+  "11:12:30 range60    17.839 -> 17.839 h 118 blocks 99  17.8",
+  "11:13:01 mine10     0.132 -> 0.132 h 3 blocks 6439"
  ]
 }
