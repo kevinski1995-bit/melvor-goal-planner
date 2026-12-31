@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T23:37",
- "stage": "check",
+ "time": "2026-12-31T23:42",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 6.4,
- "free": 9.7,
+ "jobs": 1,
+ "load": 6,
+ "free": 10.2,
  "plans": [
-  "23:16:10 all99m     5869.347 -> 5866.593 h 3101 blocks 60 | trim 0.88/75 looks 0.63/77 ladder 0.45/75 forgo 0.35/75 rungs 0.21/76 stretch 0.13/83 shift 0.09/76 kitchen 0.01/77 tidy 0.00/75 hoist 0.00/79 relay 0.00/0 guar",
-  "23:16:22 range10    0.355 -> 0.355 h 10 blocks 6135  0.4",
-  "23:16:52 range20    0.993 -> 0.993 h 17 blocks 2003"
+  "23:40:50 round 0: 594 goals, 30 s each",
+  "23:41:22 range40    4.957 -> 4.957 h 39 blocks 359",
+  "23:41:43 range30    2.321 -> 2.321 h 14 blocks 2205  2.3"
  ]
 }
