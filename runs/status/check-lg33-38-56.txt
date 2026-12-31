@@ -1,0 +1,6 @@
+0 2026-12-31T07:46:50 machine 2
+HOP allfarm.json 4 dist_378 34
+STAGES 6.2 s first 851.34 | 36.7 s better 850.42 | 110.3 s done 850.41
+g4 real29b_fk | all 90 | first slots 68>70>81>94>118 6.2 s 851.3 h, 3 plans, 850.4 h 791 steps (of the first 20: 1 under a minute, 2 twice) | 762*! slots 118>121: 200.5 -> 226.1 (9.1 s) | 2: 226.0 -> 219.1 (2.4 s) | 49*: 157.0 -> 157.0 (2.4 s) | 1!: 156.1 -> 181.1 (6.5 s) | 303 s
+FOUND in 1310 steps: [["same twice",23],["tiny step",5],["collects too much",2],["sold, then collected",13],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.78 %, small steps 1, played after a repair 0, twice 2, slowest first plan 6.2 s, anew 9.1 s, 304 s of CPU
