@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:56",
- "stage": "check",
+ "time": "2026-12-31T11:01",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 6.5,
- "free": 4.6,
+ "jobs": 1,
+ "load": 6,
+ "free": 8.8,
  "plans": [
-  "10:34:58 fletch80   45.909 -> 45.909 h 44 blocks 406",
-  "10:35:16 fletch70   20.600 -> 20.597 h 42 blocks 1955 near 21.2",
-  "10:35:47 craft10    0.157 -> 0.157 h 3 blocks 6006"
+  "10:59:25 craft40    2.031 -> 2.031 h 14 blocks 3192  2.0",
+  "11:00:14 craft50    4.495 -> 4.495 h 14 blocks 3808 near 4.5",
+  "11:01:04 item_Fire_Expert_Wizard_Robes 71.104 -> 71.076 h 36 blocks 3096 | strive 0.03/61 hoist 0.00/2 omit 0.00/9 invest 0.00/31 unload 0.00/0 anneal 0.00/15 coins 0.00/0 kitchen 0.00/0 later 0.00/0 trim 0.00/0 looks 0."
  ]
 }
