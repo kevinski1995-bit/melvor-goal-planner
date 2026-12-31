@@ -1,0 +1,44 @@
+0 2026-12-31T23:04:35 machine 9
+HOP90 few2 9 81 535
+STAGES 1.7 s first 361.40 | 4.3 s first 360.93 | 33.4 s better 360.09 | 37.6 s done 360.09
+g9 st29_fk | Herblore 99 + Astrology 60 + Runecrafting 60 + Slayer 60 | first slots 67>74>82 1.7 s 361.4 h, 4 plans, 360.1 h 126 steps (of the first 20: 2 under a minute, 0 twice) | 8!: 357.8 -> 356.5 (2.9 s) | in 235 slots 82>74: 243.0 -> 238.8 (1.1 s) | 1*!: 238.6 -> 242.1 (1.7 s) | 3*: 242.0 -> 239.1 (0.8 s) | 91 s
+FOUND in 319 steps: [["same twice",2],["collects too much",6],["earns too much",2],["trains more than needed",2],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.73 %, small steps 2, played after a repair 0, twice 0, slowest first plan 1.7 s, anew 2.9 s, 92 s of CPU
+HOP90 near2 0 85 535
+STAGES 20 s first 6194.84 | 45.5 s first 6180.77 | 143.4 s better 6172.03 | 181.8 s done 6171.08
+[Goal Planner] whilst TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.whilst (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:5482:213)
+    at eval (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:5518:83)
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4607:163)
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4607:163)
+g0 real29b_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>81>93>105>137>176>209>221>234>247>263>277>302>326>339>351>364>375>417>431 20 s 6194.8 h, 4 plans, 6171.1 h 2097 steps (of the first 20: 1 under a minute, 2 twice) | in 441*!: 5238.0 -> 5309.0 (76.9 s) | 2*!: 5307.9 -> 5385.2 (42.2 s) | 9*! slots 431>426: 5385.1 -> 5394.9 (60.1 s) | 10*! slots 426>425: 5392.1 -> 5531.1 (38.4 s) | 828 s
+FOUND in 9909 steps: [["two in one slot",573],["same twice",487],["tiny step",199],["collects too much",153],["earns too much",4],["sold, then collected",217],["made for nobody",31],["to and fro",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 20 s, anew 76.9 s, 830 s of CPU
