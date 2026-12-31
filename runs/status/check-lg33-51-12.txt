@@ -1,0 +1,14 @@
+0 2026-12-31T10:28:19 machine 12
+CMP51 allfarm 12 41 415h
+ST 3.2 bare 1.2 - -> 221.77
+ST 4.1 clean 0.9 221.77 -> 220.97
+ST 14.3 full 6.9 220.93 -> 220.77
+ST 24.4 mix1 6.1 220.75 -> 218.94
+ST 38.9 mix2 10.6 218.94 -> 218.94
+STAGES 6.5 s first 220.93 | 17.4 s better 220.75 | 27.4 s better 218.94 | 105.5 s better 218.58 | 109.8 s done 218.57
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 6.5 s, anew 0 s, 112 s of CPU
+CMP51 hb 6 41 415h
+ST 10.0 full 3.3 98.90 -> 98.82
+ST 16.9 mix1 3.5 98.82 -> 98.82
+STAGES 5.9 s first 98.90 | 12.5 s better 98.82 | 24 s better 98.70 | 39.4 s better 98.53 | 44.7 s better 98.47 | 72.1 s better 98.39 | 83 s better 98.34 | 104.8 s done 98.34
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.9 s, anew 0 s, 107 s of CPU
