@@ -1,0 +1,11 @@
+0 2026-12-31T19:46:31 machine 28
+HOP81 few2 14 81 499
+STAGES 5.3 s first 281.45 | 32.6 s better 264.83 | 35.3 s done 264.65
+g14 st29_fk | Herblore 92 + Mining 70 + Fishing 90 + Ranged 70 | first slots 67>70>80>90 5.3 s 281.4 h, 3 plans, 264.6 h 157 steps (of the first 20: 2 under a minute, 1 twice) | 5*: 264.5 -> 263.3 (3 s) | 19: 256.2 -> 249.9 (3.2 s) | 1*!: 249.9 -> 242.3 (5.7 s) | in 42: 195.8 -> 194.4 (2.8 s) | 102 s
+FOUND in 676 steps: [["same twice",2],["collects too much",9],["earns too much",5],["trains more than needed",11],["made for nobody",6],["sold, then collected",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.90 %, small steps 2, played after a repair 0, twice 1, slowest first plan 5.3 s, anew 5.7 s, 104 s of CPU
+HOP81 near2 5 85 499
+STAGES 7.2 s first 1582.27 | 13.3 s first 1582.06 | 78.9 s better 1572.23 | 122.5 s done 1572.23
+g5 real29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>83>118>135>184 7.2 s 1582.3 h, 4 plans, 1572.2 h 833 steps | 811* slots 184>190: 424.1 -> 418.8 (5.5 s) | 34 slots 190>193: 411.5 -> 410.2 (4.1 s) | 79: 225.2 -> 218.2 (2.4 s) | 2*: 210.5 -> 209.5 (2.2 s) | 186 s
+FOUND in 1212 steps: [["names what is not there",1],["bank over full",1],["two in one slot",20],["same twice",32],["to and fro",4],["tiny step",10],["collects too much",8],["sold, then collected",14],["earns too much",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.28 %, small steps 0, played after a repair 0, twice 0, slowest first plan 7.2 s, anew 5.5 s, 189 s of CPU
