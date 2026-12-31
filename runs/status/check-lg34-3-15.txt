@@ -1,0 +1,11 @@
+0 2026-12-31T18:57:27 machine 30
+HOP79 few2 15 81 491
+STAGES 3.1 s first 640.51 | 5.3 s first 628.16 | 34.7 s better 520.12 | 55.5 s better 516.18 | 63.1 s done 516.05
+g15 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | first slots 68>69>77>86 3.1 s 640.5 h, 5 plans, 516.1 h 199 steps | 2: 513.0 -> 510.3 (2.9 s) | 4*!: 510.0 -> 510.5 (7.7 s) | in 110*: 413.8 -> 406.4 (2.1 s) | 19!: 380.9 -> 384.7 (5.2 s) | 143 s
+FOUND in 797 steps: [["tiny step",3],["collects too much",13],["earns too much",5],["sold, then collected",6],["trains more than needed",20],["made for nobody",3],["same twice",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.58 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.1 s, anew 7.7 s, 145 s of CPU
+HOP79 near2 6 85 491
+STAGES 6.5 s first 1573.12 | 9.9 s first 1573.01 | 18.2 s better 1563.44 | 25.8 s better 1551.39 | 142.4 s done 1550.91
+g6 st29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 67>78>97>117>139>181 6.5 s 1573.1 h, 5 plans, 1550.9 h 815 steps (of the first 20: 0 under a minute, 1 twice) | 10! slots 181>182: 1537.0 -> 1552.1 (19 s) | in 103* slots 182>181: 1509.5 -> 1509.0 (18.5 s) | 1* slots 181>180: 1508.1 -> 1506.7 (3.6 s) | in 2*! slots 180>179: 1501.8 -> 1518.5 (17.1 s) | 353 s
+FOUND in 3816 steps: [["two in one slot",25],["same twice",151],["tiny step",45],["collects too much",35],["sold, then collected",92],["bank over full",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.03 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6.5 s, anew 19 s, 354 s of CPU
