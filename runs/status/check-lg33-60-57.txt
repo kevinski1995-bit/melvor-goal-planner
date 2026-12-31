@@ -1,0 +1,18 @@
+0 2026-12-31T12:34:13 machine 3
+ROAM 57
+g57 kko | 100000000 GP + 100 Iron_Platelegs_T_S | first 5.2 s 136.2 h, 4 plans, 126.7 h 45 steps (of the first 20: 2 under a minute, 5 twice) | 4: 126.3 -> 124.4 (1.3 s) | 1*: 123.8 -> 123.8 (0.8 s) | 35 s
+g129 new | Smithing 20 + 1 Hard_Leather_Boots + 1 Water_Expert_Wizard_Hat | first 2.2 s 22.2 h, 3 plans, 22.2 h 47 steps (of the first 20: 3 under a minute, 2 twice) | 1! slots 0>6: 22.1 -> 22.0 (0.9 s) | 2*! slots 6>10: 21.8 -> 21.9 (1 s) | 40 s
+g201 kko | Hitpoints 60 + Defence 40 + 1 Adamant_Platelegs_T_S + 1 Elemental_Potion_III + Strength 60 | first 3.4 s 38.5 h, 4 plans, 35.6 h 82 steps (of the first 20: 8 under a minute, 0 twice) | in 28: 29.5 -> 29.3 (0.6 s) | in 15*: 22.4 -> 22.3 (0.5 s) | 46 s
+g273 new pools | 100000 GP + Herblore 50 | first 2.7 s 10.2 h, 4 plans, 9.0 h 30 steps (of the first 20: 4 under a minute, 0 twice) | 1*: 8.7 -> 8.7 (0.5 s) | 2*: 8.7 -> 8.7 (0.4 s) | 55 s
+FOUND in 521 steps: [["trains more than needed",12],["same twice",7],["tiny step",12],["sold, then collected",1]]
+games 4 plans anew 8 bad 0 longer 0 mean change -0.37 %, small steps 17, played after a repair 0, twice 7, slowest first plan 5.2 s, anew 1.3 s, 177 s of CPU
+HOPS herbfarm3 5 22
+STAGES 13.3 s first 1561.64 | 17 s first 1561.48 | 25.9 s better 1508.80 | 38.5 s better 1497.57 | 68.5 s better 1495.39 | 77.3 s done 1495.38
+g5 real29b_farm2 | all 99 | first slots 68>83>116>135>147>186 13.3 s 1561.6 h, 6 plans, 1495.4 h 799 steps (of the first 20: 6 under a minute, 0 twice) | 3: 1495.2 -> 1494.3 (3.4 s) | 1*: 1494.2 -> 1494.2 (3.1 s) | 137 s
+FOUND in 2386 steps: [["two in one slot",15],["same twice",73],["tiny step",18],["collects too much",24],["sold, then collected",24],["made for nobody",3]]
+games 1 plans anew 2 bad 0 longer 0 mean change -0.03 %, small steps 6, played after a repair 0, twice 0, slowest first plan 13.3 s, anew 3.4 s, 139 s of CPU
+GAP88 few 1 51 398
+STAGES 1.4 s first 397.53 | 3.5 s first 397.53 | 45.2 s done 397.27
+g1 real29b_farm2 | Herblore 99 + Summoning 99 | first slots 68>74>82 1.4 s 397.5 h, 3 plans, 397.3 h 156 steps (of the first 20: 1 under a minute, 0 twice) | 12*: 394.4 -> 401.3 (4.2 s) | 1: 401.2 -> 401.2 (2.1 s) | 1*: 401.2 -> 401.3 (2.1 s) | 89 s
+FOUND in 583 steps: [["same twice",23],["collects too much",8],["earns too much",4],["trains more than needed",8],["gloves in stock",4],["made for nobody",4]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.59 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.4 s, anew 4.2 s, 91 s of CPU
