@@ -1,0 +1,12 @@
+0 2026-12-31T14:48:19 machine 6
+CMP68 s99 5 93 449
+STAGES 4.2 s first 326.66 | 23.8 s better 275.63 | 42.1 s better 272.74 | 52.9 s better 270.06 | 63.8 s better 268.43 | 74.2 s better 264.92 | 97.6 s better 255.64 | 104.7 s done 254.22
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 0 s, 107 s of CPU
+CMP68 s99 5 95 449
+STAGES 4.2 s first 326.66 | 25.4 s better 284.73 | 44.4 s better 279.55 | 55.5 s better 269.45 | 64.9 s better 268.76 | 74.9 s better 263.51 | 84.5 s better 262.21 | 104.9 s better 253.09 | 108.4 s done 253.58
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4.2 s, anew 0 s, 111 s of CPU
+HOP68 few 1 84 455
+STAGES 1.5 s first 397.53 | 3.6 s first 397.53 | 18.2 s better 397.20 | 32.3 s done 397.20
+g1 real29b_farm2 | Herblore 99 + Summoning 99 | first slots 68>74>82 1.5 s 397.5 h, 4 plans, 397.2 h 149 steps (of the first 20: 1 under a minute, 0 twice) | 3*!: 397.1 -> 406.2 (6.5 s) | 49!: 369.5 -> 372.3 (3.8 s) | 1: 370.8 -> 370.8 (1.9 s) | 1: 370.0 -> 370.0 (1.5 s) | 93 s
+FOUND in 640 steps: [["same twice",17],["collects too much",7],["earns too much",5],["trains more than needed",10],["gloves in stock",1],["made for nobody",5],["sold, then collected",1],["bought for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.5 s, anew 6.5 s, 95 s of CPU
