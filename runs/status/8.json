@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T06:48",
- "stage": "check",
+ "time": "2026-12-31T06:53",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.7,
- "free": 10.9,
+ "jobs": 1,
+ "load": 6.2,
+ "free": 10.8,
  "plans": [
-  "06:21:40 wc70       20.876 -> 20.876 h 33 blocks 2852  20.9",
   "06:22:09 own_astro_Deedree_u0_4 31.250 -> 31.250 h 2 blocks 8782",
-  "06:22:58 wc80       39.505 -> 39.467 h 50 blocks 2438 near 40.2"
+  "06:22:58 wc80       39.505 -> 39.467 h 50 blocks 2438 near 40.2",
+  "06:51:53 round 0: 594 goals, 30 s each"
  ]
 }
