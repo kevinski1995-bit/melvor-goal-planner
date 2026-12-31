@@ -1,0 +1,11 @@
+0 2026-12-31T19:43:43 machine 34
+HOP81 few2 33 81 499
+STAGES 2.4 s first 372.80 | 8.6 s first 378.39 | 29.8 s better 365.01 | 33.1 s done 364.93
+g33 full29_fk | Herblore 99 + Smithing 80 | first slots 68>69>70>71>72>73>74>75>76>82 2.4 s 372.8 h, 4 plans, 364.9 h 155 steps (of the first 20: 0 under a minute, 9 twice) | in 57: 340.2 -> 340.1 (2.5 s) | in 0*: 339.7 -> 339.7 (2.3 s) | 471* slots 82>76: 170.6 -> 163.8 (1 s) | 1: 153.4 -> 150.2 (0.9 s) | 92 s
+FOUND in 438 steps: [["same twice",4],["collects too much",8],["earns too much",3],["trains more than needed",9],["part of a piece",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.54 %, small steps 0, played after a repair 0, twice 9, slowest first plan 2.4 s, anew 2.5 s, 93 s of CPU
+HOP81 pairs 4 87 499
+STAGES 6.1 s first 414.24 | 17.8 s better 413.77 | 33 s done 413.76
+g4 real29b_fk | Herblore 99 + Cooking 99 | first slots 68>76>83>92>99 6.1 s 414.2 h, 3 plans, 413.8 h 188 steps (of the first 20: 0 under a minute, 1 twice) | in 72*!: 295.4 -> 311.6 (8.5 s) | in 61*! slots 99>82: 233.8 -> 279.6 (4.4 s) | 1*: 275.9 -> 273.1 (1.7 s) | 8*: 270.9 -> 270.9 (1.6 s) | 131 s
+FOUND in 585 steps: [["collects too much",4],["earns too much",5],["sold, then collected",2],["trains more than needed",8],["gloves in stock",1],["made for nobody",1],["tiny step",1],["same twice",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.26 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6.1 s, anew 8.5 s, 133 s of CPU
