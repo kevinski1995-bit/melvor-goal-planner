@@ -1,0 +1,13 @@
+0 2026-12-31T08:55:13 machine 2
+ROAM 20
+g20 new | Hitpoints 40 + own astro:Tellus:u0:5 | first 1.9 s 68.8 h, 3 plans, 68.8 h 44 steps (of the first 20: 2 under a minute, 1 twice) | 1: 68.6 -> 68.6 (0.5 s) | 8*! slots 0>12: 44.2 -> 44.1 (1.3 s) | 39 s
+g92 kko pools | mastery Black_Dhide_Shield 10 | first 3.6 s 26.0 h, 4 plans, 24.6 h 44 steps (of the first 20: 2 under a minute, 0 twice) | 12!: 23.8 -> 24.9 (1.6 s) | 1: 24.9 -> 23.9 (0.9 s) | 21 s
+g164 kko pools | own shop:Extra_Equipment_Set_I + 20000 GP + Agility 20 | first 3.9 s 30.3 h, 3 plans, 30.2 h 45 steps (of the first 20: 1 under a minute, 10 twice) | in 27!: 15.5 -> 16.3 (1.5 s) | 15*: 11.7 -> 11.7 (0.6 s) | 45 s
+g236 new pools | 75 Adamant_Javelin | first slots 0>9>11 3.7 s 20.9 h, 3 plans, 20.9 h 72 steps (of the first 20: 7 under a minute, 1 twice) | 1: 20.9 -> 20.9 (0.8 s) | 8: 19.7 -> 19.7 (0.6 s) | 20 s
+FOUND in 512 steps: [["same twice",5],["tiny step",4],["trains more than needed",6],["sold, then collected",2]]
+games 4 plans anew 8 bad 0 longer 0 mean change -0.51 %, small steps 12, played after a repair 0, twice 12, slowest first plan 3.9 s, anew 1.6 s, 127 s of CPU
+HOPS herbfarm3 0 1
+STAGES 2.8 s first 335.05 | 42 s done 335.03
+g0 real29b_farm2 | Herblore 99 | first slots 68>74>82 2.8 s 335.0 h, 2 plans, 335.0 h 132 steps (of the first 20: 1 under a minute, 0 twice) | 12*!: 329.2 -> 335.9 (12.8 s) | in 142: 281.6 -> 279.4 (1.2 s) | 87 s
+FOUND in 328 steps: [["same twice",4],["tiny step",2],["collects too much",4],["earns too much",2],["trains more than needed",6],["part of a piece",1],["made for nobody",1],["gloves in stock",1]]
+games 1 plans anew 2 bad 0 longer 0 mean change -0.39 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.8 s, anew 12.8 s, 89 s of CPU
