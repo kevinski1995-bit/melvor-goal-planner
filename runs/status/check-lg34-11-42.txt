@@ -1,0 +1,11 @@
+0 2026-12-31T21:05:28 machine 8
+HOP85 s99 6 102 512
+STAGES 12.3 s first 480.35 | 61.6 s better 372.47 | 66.6 s done 366.66
+g6 real29b_fk | Summoning 99 + Herblore 60 + Magic 75 + Firemaking 90 + Smithing 85 | first slots 68>69>75>82>88>94 12.3 s 480.4 h, 3 plans, 366.7 h 186 steps (of the first 20: 1 under a minute, 0 twice) | in 7*: 364.8 -> 348.3 (3.8 s) | 20: 334.7 -> 332.5 (2.3 s) | 26*: 318.5 -> 316.4 (7 s) | 2: 316.1 -> 315.9 (1.6 s) | 125 s
+FOUND in 706 steps: [["same twice",13],["collects too much",4],["earns too much",5],["sold, then collected",12],["trains more than needed",19],["bought for nobody",1],["made for nobody",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.48 %, small steps 1, played after a repair 0, twice 0, slowest first plan 12.3 s, anew 7 s, 127 s of CPU
+HOP85 kk1 6 108 512
+STAGES 5.9 s first 311.37 | 19.3 s better 311.18 | 37.8 s better 310.95 | 65.6 s done 310.74
+g6 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Firemaking 99 | first slots 68>74>81>82 5.9 s 311.4 h, 4 plans, 310.7 h 235 steps (of the first 20: 1 under a minute, 5 twice) | 3! slots 82>84: 310.6 -> 333.3 (10.9 s) | 5!: 332.7 -> 334.0 (10.3 s) | 2*: 333.6 -> 332.9 (2.9 s) | 1*: 331.7 -> 330.2 (3.2 s) | 209 s
+FOUND in 1216 steps: [["same twice",68],["sold, then collected",13],["tiny step",3],["made for nobody",3],["collects too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.17 %, small steps 1, played after a repair 0, twice 5, slowest first plan 5.9 s, anew 10.9 s, 211 s of CPU
