@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T23:30",
- "stage": "check",
+ "time": "2026-12-31T23:35",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.4,
- "free": 7.9,
+ "jobs": 1,
+ "load": 5.4,
+ "free": 13.3,
  "plans": [
-  "23:14:15 all99m     5880.634 -> 5877.261 h 3079 blocks 22 | trim 2.14/76 shift 1.31/82 ladder 0.48/77 stretch 0.48/82 tidy 0.26/77 rungs 0.01/75 unload 0.00/53 forgo 0.00/77 omit 0.00/76 looks 0.00/77 later 0.00/59",
   "23:15:01 mine99m_over 455.502 -> 455.414 h 118 blocks 515 | strive 0.04/16 ladder 0.03/15 later 0.01/1 stretch 0.00/15 forgo 0.00/1 spread 0.00/15 tidy 0.00/3 trim 0.00/0 rotate 0.00/0 relay 0.00/0 unload 0.00/0 invest 0",
-  "23:15:07 mast_Air_Acolyte_Wizard_Boots99 38.996 -> 38.373 h 21 blocks 4659  38.4"
+  "23:15:07 mast_Air_Acolyte_Wizard_Boots99 38.996 -> 38.373 h 21 blocks 4659  38.4",
+  "23:34:57 round 0: 594 goals, 30 s each"
  ]
 }
