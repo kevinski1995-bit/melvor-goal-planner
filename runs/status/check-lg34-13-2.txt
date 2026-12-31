@@ -1,0 +1,10 @@
+0 2026-12-31T21:40:48 machine 2
+ORDER new526 farmkko 1 250 40 | PLAN 42.8 s done 311.54 h 434 genes, roomy false | slots 48: | ORD 311.54 h 434 steps 28 goals jumps 12 long 10 mean 64.82 h early 14.98 h | 6.6:319.11 12.3:311.63 42.8:311.54
+ORDER new526 few 17 250 40 | PLAN 55.1 s done 1140.75 h 444 genes, roomy false | slots 13 | ORD 1140.75 h 444 steps 2 goals jumps 6 long 4 mean 724.87 h early 181.41 h | 12.4:1293.33 17.6:1292.57 41.4:1141.53 55.1:1140.75
+ORDER new526 hard7 4 251 40 | PLAN 45.0 s done 266.85 h 185 genes, roomy false | slots 74: | ORD 266.85 h 185 steps 4 goals jumps 2 long 2 mean 206.64 h early 16.29 h | 8.6:346.25 26.5:273.39 41.7:266.87 45.0:266.85
+ORDER new526 s99 3 251 40 | PLAN 42.5 s done 234.07 h 111 genes, roomy false | slots 80: | ORD 234.07 h 111 steps 5 goals jumps 0 long 0 mean 170.66 h early 0.00 h | 4.1:245.67 14.7:243.46 24.3:238.38 33.8:237.10 41.4:233.78 42.5:234.07 
+[Goal Planner] serial TypeError: Cannot read properties of undefined (reading 'k')
+ORDER new526 few2 25 252 40 | PLAN 40.6 s done 155.41 h 240 genes, roomy false | slots 156 | ORD 155.41 h 240 steps 3 goals jumps 1 long 1 mean 78.37 h early 0.86 h | 4.5:170.17 16.7:156.73 20.6:156.32 25.3:155.44 40.6:155.41
+ORDER new526 farmkko 0 253 40 | PLAN 42.8 s done 310.85 h 433 genes, roomy false | slots 41: | ORD 310.85 h 433 steps 28 goals jumps 16 long 14 mean 59.97 h early 19.84 h | 5.6:311.33 18.5:310.85 42.8:310.85
+ORDER new526 few 15 253 40 | PLAN 50.1 s done 401.62 h 119 genes, roomy false | slots 65: | ORD 401.62 h 119 steps 4 goals jumps 3 long 3 mean 295.01 h early 3.83 h | 3.3:603.90 5.2:603.54 28.1:419.73 40.4:417.87 48.5:401.69 50.1:401.62
+G16 526 1 56 5.0:386.21(357) 22.5:383.75(373) 49.5:382.23(347)
