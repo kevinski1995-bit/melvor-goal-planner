@@ -1,0 +1,11 @@
+0 2026-12-31T18:00:36 machine 6
+HOP76 few2 6 81 479
+STAGES 6.5 s first 157.80 | 16.3 s better 138.54 | 33.5 s better 119.45 | 46.1 s better 117.92 | 46.5 s done 117.92
+g6 full29_fk | Herblore 78 + Agility 75 + Runecrafting 60 | first slots 68>69>70>71>72>73>74>75>81>88 6.5 s 157.8 h, 5 plans, 117.9 h 79 steps (of the first 20: 1 under a minute, 6 twice) | 33*: 95.3 -> 85.8 (0.7 s) | in 6!: 83.3 -> 88.8 (4.9 s) | in 31!: 47.1 -> 45.9 (2.2 s) | 1* slots 88>81: 45.9 -> 45.3 (1 s) | 129 s
+FOUND in 280 steps: [["collects too much",1],["made for nobody",1],["trains more than needed",3],["same twice",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -2.83 %, small steps 1, played after a repair 0, twice 6, slowest first plan 6.5 s, anew 4.9 s, 131 s of CPU
+HOP76 near2 1 85 479
+STAGES 17.7 s first 6131.23 | 30.8 s first 6127.40 | 122.9 s better 6117.68 | 140 s done 6117.68
+g1 real29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>81>92>105>137>176>210>221>235>247>265>277>303>328>340>351>364>375>418>431 17.7 s 6131.2 h, 4 plans, 6117.7 h 2126 steps (of the first 20: 1 under a minute, 2 twice) | 2*!: 6117.4 -> 6170.8 (49.1 s) | 2*!: 6169.7 -> 6170.2 (44.7 s) | 528*! slots 431>419: 5088.9 -> 5371.0 (65.6 s) | 2 slots 419>420: 5369.8 -> 5365.2 (21.1 s) | 710 s
+FOUND in 10065 steps: [["two in one slot",558],["same twice",518],["to and fro",3],["tiny step",185],["collects too much",157],["earns too much",5],["sold, then collected",191],["made for nobody",40],["bank over full",1],["gloves in stock",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.02 %, small steps 1, played after a repair 0, twice 2, slowest first plan 17.7 s, anew 65.6 s, 712 s of CPU
