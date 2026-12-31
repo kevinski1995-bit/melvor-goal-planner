@@ -89,6 +89,15 @@ export function createAuto({ S, G, ctx, recalc, changed, farm }) {
       if (b.k !== 'buy') break; for (const k of b.own || []) { if (!k.startsWith('task:') || late.get(k) > Date.now()) continue; const j = G.jobOf(k); if (!j || !j.task.goals.checkIfMet()) continue; const c = cause; let r = false; try { r = hand(k) } catch (e) { console.warn('[Goal Planner]', e) } cause = c; if (!r) late.set(k, Date.now() + 20000) }
     }
   }
+  /* for the lane of Township: hands in one casual task that is met and that neither a goal nor the plan has. Tasks for kills cost nothing. Items go only if they may be sold too (no use, or loot of now); if the player allows it, all of which there is more than the plan and the goals need, never seeds or locked ones, and not where the items are worth more than what it brings. Of equipment with a use one piece stays, as always */
+  function chores(items, want) {
+    const t = game.township; if (game.isGolbinRaid || !t.casualTasks) return false; const mine = new Set(S.goals.filter((g) => g.t === 'task' && g.casual).map((g) => g.task)); for (const b of S.plan && S.plan.blocks || []) for (const k of b.own || []) if (k.startsWith('task:c:')) mine.add(k.slice(7))
+    for (const k of [...t.casualTasks.currentCasualTasks]) {
+      if (mine.has(k.id) || late.get(k.id) > Date.now() || !k.goals.checkIfMet()) continue; const l = k.goals.allGoals.filter((o) => o.item && !o.monster && !o.skill), gp = G.gives(k, true).gp; if (!items && l.some((o) => G.free(o.item.id, qty(o.item)) < o.quantity)) continue
+      if (l.some((o) => G.seed(o.item.id) || o.item.id === G.TOKEN || bank().lockedItems.has(o.item) || qty(o.item) - want(o.item.id) < o.quantity) || l.reduce((s, o) => s + (o.item.sellsFor && o.item.sellsFor.currency === game.gp ? o.item.sellsFor.quantity * o.quantity : 0), 0) > gp) continue
+      const c = cause; let r = false; try { r = hand(`task:c:${k.id}`) } catch (e) { console.warn('[Goal Planner]', e) } cause = c; if (r) return true; late.set(k.id, Date.now() + 600000)
+    } return false
+  }
   /* bank slot tokens that a task of the plan or a chosen one asks for: they are not used up for slots */
   const owed = () => { const l = new Set(); for (const g of S.goals) { const k = g.t === 'task' && !g.done && G.openTask(g); if (k) l.add(k.task) } for (const b of S.plan && S.plan.blocks || []) for (const k of b.own || []) { const j = k.startsWith('task:') && G.jobOf(k); if (j) l.add(j.task) } let n = 0; for (const t of l) for (const o of t.goals.allGoals) if (o.item && !o.monster && o.item.id === G.TOKEN) n += o.quantity; return n }
   const late = new Map()
@@ -627,7 +636,7 @@ export function createAuto({ S, G, ctx, recalc, changed, farm }) {
   }
   function around(p, calm = S.skip && S.skip.why === 'y_heal') { const l = p.blocks.map((b, i) => [b, i]).slice(p.ptr + 1).filter((z) => can(z[0]) && !(calm && (z[0].kind === 'combat' || z[0].skill === 'melvorD:Thieving'))), z = l.find((z) => G.activity(z[0]).state === 'match') || l.find((z) => z[0].kind !== 'combat') || l[0]; return z ? z[1] : -1 }
   return {
-    claim, surplus, tick() { try { if (S.plan) listed(S.plan); tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
+    claim, chores, surplus, tick() { try { if (S.plan) listed(S.plan); tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
     /* the hours offline are played before the plan is loaded: what the automatic left running is protected there as well. b: its step */
     watch(b) { ours = true; early = b },
     /* the goals are reached and the last action goes on: gloves with charges and, outside of fights, tablets would be used up for nothing */

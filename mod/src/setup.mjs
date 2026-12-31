@@ -13,6 +13,7 @@ export async function setup(ctx) {
     { type: 'dropdown', name: 'threads', label: t('set_threads'), default: '0', options: [['0', t('auto_n')], ...['1', '2', '3', '4'].map((n) => [n, n])].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => ready_ && help(), 0) },
     { type: 'switch', name: 'farm', label: t('set_farm'), hint: t('set_farm_h'), default: true },
     { type: 'dropdown', name: 'town', label: t('set_town'), hint: t('set_town_h'), default: '0', options: ['0', '1', '2', '5', '10'].map((n) => ({ value: n, display: `${n} %` })) },
+    { type: 'switch', name: 'casual', label: t('set_casual'), hint: t('set_casual_h'), default: false },
     { type: 'number', name: 'keep', label: t('set_keep'), hint: t('set_keep_h'), default: 0, min: 0 },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
   ])
@@ -129,7 +130,9 @@ export async function setup(ctx) {
     const h = p.blocks.slice(p.ptr, p.ptr + 2).map((b) => b.hold), next = p.blocks.slice(p.ptr).find((b) => b.cond && b.cond.t === 'gp'); if (h.length && h.every((x) => x >= 0)) return { free: game.gp.amount - Math.max(...h, goal), aim: next ? next.cond.qty : goal }      // hold: what has to be there at the start of a step so that the rest goes as planned
     for (const b of p.blocks.slice(p.ptr)) { if (b.cond && b.cond.t === 'gp') return { free: left - b.cond.qty, aim: b.cond.qty }; if (b.k === 'buy') left -= b.gp || 0 } return { free: p.part ? 0 : left, aim: goal }
   }
-  const town = createTown({ S, G, budget, share: () => +get('town', '0') / 100, keep: () => Math.max(0, +get('keep', 0) || 0), changed: () => { save(); ui && ui.town() } })
+  /* how many pieces of an item the goals and the steps from here on use */
+  function want(id) { if (!S.plan && S.goals.some((g) => !g.done)) return Infinity; let n = 0; for (const g of S.goals) if (g.t === 'item' && g.item === id) n += g.qty; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { for (const [i, q] of (b.needs || []).concat(b.cost || [], b.herbs || [])) if (i === id) n += q; if (b.cond && b.cond.t === 'item' && b.cond.item === id) n = Math.max(n, b.cond.qty) } return S.plan && S.plan.part ? Infinity : n }
+  const town = createTown({ S, G, budget, share: () => +get('town', '0') / 100, keep: () => Math.max(0, +get('keep', 0) || 0), want, chores: () => auto.chores(get('casual', false) === true, want), changed: () => { save(); ui && ui.town() } })
   /* all goals can be reached in the middle of a block, for example by a better drop than expected */
   function met() { if (!S.goals.length) return false; const st = G.stock(); return G.plain(S.goals).every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
@@ -158,6 +161,8 @@ export async function setup(ctx) {
     if (!loadingOfflineProgress && S.goals.length) { const n = S.goals.filter((g) => g.done).length; if (S.auto) auto.claim(); for (const g of S.goals) if (g.t === 'task' && !g.done && !G.openTask(g)) g.done = true; if (S.goals.filter((g) => g.done).length > n) { save(); ui.all(); if ((S.plan || S.state === 'work') && !met()) calculate(false) } }      // a casual task can come up again later: this goal was the one that is gone
     if (S.plan && !loadingOfflineProgress) { if (met()) { id++; all({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); if (S.sale) { S.sale = false; save(); ui.notes() } if (!S.firm && !S.plan.rough && Date.now() - S.drafted > 2000 * S.settle) S.firm = true; auto.tick(); if (S.state === 'ready' && S.info.on && Date.now() - S.began > (news ? 60000 : EVERY)) calculate(false, true) } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() } else if (S.state === 'ready') ui.status(); ui.town()
   }
+  /* the town repaired as a whole, by the player or by a mod like Semi Auto Township (every hour, also while the game was closed): paid by the town like its own repairs */
+  ctx.patch(Township, 'subtractRepairAllCosts').replace(function (pay, costs) { let done = false; const f = () => { done = true; return pay(costs) }; try { return town.pays(f) } catch (e) { if (done) throw e; console.warn('[Goal Planner] township', e); return f() } })
   ctx.patch(Skill, 'addXP').after(function (r, n, a) { try { if (ready_) G.count(this.id, a) } catch (e) { console.warn('[Goal Planner]', e) } return r })
   /* the goals have changed: a plan that is there goes on for the few seconds in which more is chosen, then it is made anew by itself. less: something was taken away or changed, so nothing of the old plan may stay */
   let wait_ = 0, less_ = false
@@ -183,5 +188,5 @@ export async function setup(ctx) {
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }
     ready_ = true; setInterval(beat, 1000)
   })
-  ctx.api({ state: () => S, act, farm, town, budget, progress: G.progress, baseline: G.baseline })
+  ctx.api({ state: () => S, act, farm, town, budget, want, chores: (items) => auto.chores(items, want), progress: G.progress, baseline: G.baseline })
 }

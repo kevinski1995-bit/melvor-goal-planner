@@ -4,7 +4,7 @@
 const W = { k: 1.29, cut: 0.000945, res: 0.293, H: 41, V: 0.523, G: 0.0925, edu: 0.419, look: 5 }, DAYS = 3, HOLD = 720, GIFT = 1e6      // with about a million GP a town of level 15 or more gets its first trading post and pays for all the rest itself
 /* what brings GP but nothing for the growth, in this order: cheaper repairs, better prices of the trader, worship, taxes. Anything the list does not name comes last */
 const RANK = (b, p) => (b.id === 'melvorF:Farmers_Market' ? 0 : b.id === POST ? 1 : p.worship > 0 ? 2 : b.id === 'melvorF:Cemetery' ? 3 : b.id === HALL ? 4 : 5), POST = 'melvorF:Trading_Post', HALL = 'melvorF:Town_Hall', GP = 'melvorF:GP', CASH = 0
-export function createTown({ S, G, budget, share, keep, changed, now = () => Date.now() }) {
+export function createTown({ S, G, budget, share, keep, want = () => 0, chores = () => false, changed, now = () => Date.now() }) {
   const T = () => game.township, own = () => (S.town ||= { on: false, pot: 0, spent: 0, earned: 0, at: null }), on = () => !!(S.town && S.town.on)
   const there = () => { const t = T(); return !!(t && t.isUnlocked && t.townData && t.townData.townCreated && t.biomes.size > 0) }
   const raw = (r) => r.type !== CASH && r.storageType === 'Normal', ground = (b) => !(b.abyssalTier > 0)
@@ -94,7 +94,12 @@ export function createTown({ S, G, budget, share, keep, changed, now = () => Dat
 
   /* ---- the trader: resources that nothing will need any more become items, and those are sold at once. What was in the bank before is not touched */
   const trades = () => { const t = T(), p = t.buildings.getObjectByID(POST); return !!p && t.countNumberOfBuildings(p) > 0 }
-  const offer = (r) => { const t = T(), b = game.bank; return t.getResourceItemConversionsFromTownship(r).filter((c) => game.checkRequirements(c.unlockRequirements, false) && c.item.sellsFor && c.item.sellsFor.currency === game.gp && c.item.sellsFor.quantity > 0 && !G.seed(c.item.id) && !b.lockedItems.has(c.item) && (b.getQty(c.item) > 0 || b.occupiedSlots < b.maximumSlots)).map((c) => [c, t.getBaseConvertFromTownshipRatio(c)]).map(([c, k]) => ({ c, k, v: c.item.sellsFor.quantity / k })).sort((a, b) => b.v - a.v)[0] }
+  /* boxes hold things that sell for more than the box: they are opened when all kinds in it find a place in the bank. Seeds and locked items count nothing, they stay */
+  const inside = (i) => (i.dropTable && i.dropTable.sortedDropsArray && !i.keyItem ? i.dropTable.sortedDropsArray : []), fair = (i) => i.sellsFor && i.sellsFor.currency === game.gp && i.sellsFor.quantity > 0 && !G.seed(i.id) && !game.bank.lockedItems.has(i)
+  function worth(i) { const l = inside(i), b = game.bank, v = i.sellsFor.quantity; if (!l.length) return v; if (want(l[0].item.id) === Infinity) return v; const w = l.reduce((s, d) => s + d.weight, 0), x = l.reduce((s, d) => s + (fair(d.item) ? d.weight * d.item.sellsFor.quantity * (d.minQuantity + d.maxQuantity) / 2 : 0), 0) / w; return x > v && b.maximumSlots - b.occupiedSlots > new Set(l.map((d) => d.item).filter((o) => !b.getQty(o))).size ? x : v }
+  /* n boxes that have just come in: what is in them is sold, except for what the plan and the goals still lack. Boxes that were there before stay closed */
+  function unpack(i, n) { const b = game.bank, l = [...new Set(inside(i).map((d) => d.item))], was = l.map((o) => b.getQty(o)); b.processItemOpen(i, n); l.forEach((o, k) => { const q = b.getQty(o) - was[k] - Math.max(0, Math.min(b.getQty(o) - was[k], Math.ceil(want(o.id) - was[k]))); if (q > 0 && fair(o)) b.processItemSale(o, q) }) }
+  const offer = (r) => { const t = T(), b = game.bank; return t.getResourceItemConversionsFromTownship(r).filter((c) => game.checkRequirements(c.unlockRequirements, false) && c.item.sellsFor && c.item.sellsFor.currency === game.gp && c.item.sellsFor.quantity > 0 && !G.seed(c.item.id) && !b.lockedItems.has(c.item) && (b.getQty(c.item) > 0 || b.occupiedSlots < b.maximumSlots)).map((c) => [c, t.getBaseConvertFromTownshipRatio(c)]).map(([c, k]) => ({ c, k, v: worth(c.item) / k })).sort((a, b) => b.v - a.v)[0] }
   const spare = (m, poor) => {
     /* GP are what is missing: as much is sold as leaves GP and resources for the same part f of all that can be built at this level */
     if (poor) {
@@ -113,7 +118,7 @@ export function createTown({ S, G, budget, share, keep, changed, now = () => Dat
   let made = 0
   function trade(m, poor) {
     const t = T(), b = game.bank, keeps = t.convertQty, l = spare(m, poor); let lack = Math.min(Math.max(0, reserve() - purse().all), upkeep() * 4)
-    const swap = (r, q) => { const o = trades() && offer(r), n = o ? Math.floor(Math.min(q, r.amount) / o.k) : 0; if (n < 1) return; const i = o.c.item, a = b.getQty(i); t.convertQty = n; t.processConversionFromTownship(o.c, r); const got = b.getQty(i) - a; if (got > 0) { const g = game.gp.amount; book(() => b.processItemSale(i, got)); made += game.gp.amount - g; lack -= game.gp.amount - g } }
+    const swap = (r, q) => { const o = trades() && offer(r), n = o ? Math.floor(Math.min(q, r.amount) / o.k) : 0; if (n < 1) return; const i = o.c.item, a = b.getQty(i); t.convertQty = n; t.processConversionFromTownship(o.c, r); const got = b.getQty(i) - a; if (got > 0) { const g = game.gp.amount; book(() => { if (worth(i) > i.sellsFor.quantity) unpack(i, got); const left = b.getQty(i) - a; if (left > 0) b.processItemSale(i, left) }); made += game.gp.amount - g; lack -= game.gp.amount - g } }
     try {
       for (const [r, q] of l) swap(r, q)
       /* the repairs have to be paid: then something goes that the growth would have used, first what there is most of */
@@ -124,18 +129,21 @@ export function createTown({ S, G, budget, share, keep, changed, now = () => Dat
 
   /* ---- once per hour of the town, and every ten minutes for GP that came in meanwhile: one piece of work per call, so that the game never stands still */
   const EVERY = 600000; let at = -1, since = 0, stage = 0, next = null, rate = 0, had = 0
+  /* the taxes since the last look, also those of the hours while the game was closed */
+  function taxes() { const t = T(), o = own(), n = o.at === null ? 0 : t.totalTicks - o.at; if (n) { const g = Math.max(0, n) * t.getGPGainRate(); o.pot += g; o.earned += g; seen = seen === null ? null : seen + g } o.at = t.totalTicks; tithe() }
+  const pays = (f) => { if (!on() || !there()) return f(); taxes(); return book(f) }      // someone else pays for the town
   function tick() {
-    if (!on() || !there()) return; const t = T(), o = own(), n = o.at === null ? 0 : t.totalTicks - o.at
-    if (n) { const g = Math.max(0, n) * t.getGPGainRate(); o.pot += g; o.earned += g; seen = seen === null ? null : seen + g } o.at = t.totalTicks; tithe()
+    if (!on() || !there()) return; const t = T(), o = own(); taxes()
     if (at !== t.totalTicks) { if (at >= 0 && t.totalTicks > at) o.sold = (o.sold || 0) * 0.95 + made * 0.05; made = 0; mend = Math.max(1000, game.gp.amount / 1000) }
     if (at !== t.totalTicks || now() - since > EVERY) { at = t.totalTicks; since = now(); stage = 1; heal() } else if (!stage && next && next.poor && purse().all > 1.05 * had) stage = 2; if (!stage) return
-    if (stage === 1) { if (!repair(3)) stage = 2; return }
+    if (stage === 1) { if (!repair(3)) stage = 2; return } if (book(chores)) return      // casual tasks that are met: what they bring belongs to the town
     const m = read(), c = choose(m, purse().all); next = c; if (c.e && build(c.e, c.n) > 0) return
-    had = purse().all; trade(m, c.poor); stage = 0; rate = income(); changed()
+    had = purse().all; trade(m, c.poor); stage = 0; rate = income(); const z = t.townData.season; if (z && z.order < 4) (o.year ||= {})[z.id] = Math.round(rate); changed()
   }
   /* for the planner: [[second from now, GP per hour], ..], taxes less repairs as the mean of the four seasons. Empty as long as the town builds with what it earns */
   function flow() {
-    if (!there() || on() && (!next || next.first)) return []; const t = T(), of = (z) => (z && z.stats && z.stats.modifiers || []).reduce((n, m) => n + (m.modifier && /:townshipGPProduction$/.test(m.modifier.id) ? m.value : 0), 0), tax = t.getGPGainRate(), m = 100 + game.modifiers.townshipGPProduction, l = t.seasons.filter((z) => z.order < 4)
+    if (!there() || on() && (!next || next.first)) return []; const t = T(), of = (z) => (z && z.stats && z.stats.modifiers || []).reduce((n, m) => n + (m.modifier && /:townshipGPProduction$/.test(m.modifier.id) ? m.value : 0), 0), tax = t.getGPGainRate(), m = 100 + game.modifiers.townshipGPProduction, l = t.seasons.filter((z) => z.order < 4), y = on() && own().year || {}
+    if (l.length && l.every((z) => z.id in y)) { const g = Math.round(l.reduce((n, z) => n + y[z.id], 0) / l.length); return g > 0 ? [[0, g]] : [] }      // the population changes with the season too: once all four were seen, what they brought
     const mean = m > 0 && l.length ? tax * (m - of(t.townData.season) + l.reduce((n, z) => n + of(z), 0) / l.length) / m : tax, g = Math.round(mean - (tax - income())); return g > 0 ? [[0, g]] : []
   }
   /* for the screen. wait: what the next building lacks, [resource, how much, seconds] */
@@ -144,5 +152,5 @@ export function createTown({ S, G, budget, share, keep, changed, now = () => Dat
     if (e) { for (const [r, q] of e.c.m) if (r.amount < q) wait.push([r, q - r.amount, r.generation > 0 ? (q - r.amount) / r.generation * 3600 : Infinity]); gp = Math.max(0, e.c.gp + (e.b.id === POST && !trades() ? 0 : reserve()) - purse().all) }
     return { on: on(), level: t.level, pop: t.currentPopulation, health: t.townData.health, tax: t.getGPGainRate(), net: (on() ? rate : income()) + (on() ? o.sold || 0 : 0), spent: o.spent, earned: o.earned, pot: Math.max(0, Math.min(o.pot, game.gp.amount)), ask: on() && !trades() && purse().all < GIFT * 0.7, next: e, wait, gp, busy: stage > 0 }
   }
-  return { GIFT, give(n = GIFT) { own().pot = Math.max(0, own().pot) + n; at = -1; changed() }, there, on, tick, look, income, flow, set(v) { const o = own(); o.on = v; o.at = v ? T().totalTicks : null; at = -1; stage = 0; next = null; seen = null; changed() } }
+  return { GIFT, give(n = GIFT) { own().pot = Math.max(0, own().pot) + n; at = -1; changed() }, there, on, tick, look, income, flow, pays, set(v) { const o = own(); o.on = v; o.at = v ? T().totalTicks : null; at = -1; stage = 0; next = null; seen = null; changed() } }
 }
