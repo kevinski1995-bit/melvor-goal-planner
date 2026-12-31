@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T11:18",
- "stage": "plans",
+ "time": "2026-12-31T11:23",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.9,
- "free": 7.2,
+ "jobs": 4,
+ "load": 7.3,
+ "free": 7,
  "plans": [
-  "11:17:11 mine30     0.912 -> 0.912 h 6 blocks 3225",
   "11:17:43 item_Silver_Diamond_Necklace 20.533 -> 20.533 h 118 blocks 292",
-  "11:17:57 mine40     1.634 -> 1.634 h 10 blocks 5290  1.6"
+  "11:17:57 mine40     1.634 -> 1.634 h 10 blocks 5290  1.6",
+  "11:18:29 mine50     3.219 -> 3.219 h 14 blocks 1844"
  ]
 }
