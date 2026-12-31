@@ -1,0 +1,16 @@
+0 2026-12-31T17:16:21 machine 8
+HOP74 few2 26 81 475
+STAGES 3.8 s first 233.39 | 18.6 s better 232.27 | 29.3 s better 216.71 | 32.3 s done 216.73
+g26 real29b_fk | Herblore 92 + Cooking 70 + Fishing 70 | first slots 68>85 3.8 s 233.4 h, 4 plans, 216.7 h 148 steps (of the first 20: 1 under a minute, 0 twice) | 4*!: 216.6 -> 217.2 (5.6 s) | 7: 208.6 -> 209.2 (4.3 s) | 302*: 103.8 -> 99.5 (0.9 s) | 19: 61.1 -> 58.0 (1.5 s) | 88 s
+FOUND in 515 steps: [["same twice",2],["tiny step",3],["collects too much",4],["earns too much",3],["trains more than needed",9],["gloves in stock",3],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -2.25 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.8 s, anew 5.6 s, 89 s of CPU
+HOP74 farmkko 3 86 475
+STAGES 10.6 s first 337.19 | 16.5 s better 328.61 | 36.7 s done 328.65
+g3 full29_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>69>70>71>72>73>75>82>97 10.6 s 337.2 h, 3 plans, 328.7 h 271 steps (of the first 20: 1 under a minute, 7 twice) | in 298 slots 97>98: 195.5 -> 193.7 (1.8 s) | 1*: 193.7 -> 193.6 (1.5 s) | 1: 192.8 -> 192.5 (1.3 s) | in 21: 149.1 -> 149.0 (2 s) | 89 s
+FOUND in 575 steps: [["same twice",48],["collects too much",5],["sold, then collected",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.29 %, small steps 1, played after a repair 0, twice 7, slowest first plan 10.6 s, anew 2 s, 91 s of CPU
+HOP74 hard7 4 103 475
+STAGES 7.8 s first 363.66 | 27.6 s better 278.99 | 32.1 s done 273.81
+g4 st29_fk | Herblore 78 + Prayer 60 + Summoning 99 + Smithing 80 | first slots 67>68>75>79 7.8 s 363.7 h, 3 plans, 273.8 h 157 steps (of the first 20: 1 under a minute, 1 twice) | 6* slots 79>80: 273.6 -> 272.6 (2.3 s) | 47 slots 80>79: 237.6 -> 239.4 (3.9 s) | in 0: 239.4 -> 239.0 (1 s) | in 7*: 236.3 -> 235.9 (0.9 s) | 86 s
+FOUND in 591 steps: [["same twice",10],["earns too much",4],["sold, then collected",6],["trains more than needed",14],["bought for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.01 %, small steps 1, played after a repair 0, twice 1, slowest first plan 7.8 s, anew 3.9 s, 88 s of CPU
