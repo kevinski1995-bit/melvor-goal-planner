@@ -1,0 +1,10 @@
+/* when the plots at Farming 65, 75, 85 open: as the plan takes it (risen) and by the crops that it really grows; how many crops of each herb */
+const XPH = { Garum: 9, Sourweed: 12, Mantalyme: 16, Lemontyle: 28, Oxilyme: 35, Poraxx: 48, Pigtayle: 69, Barrentoe: 92 }
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = d.plan.begun || 0; const p = P.plan(d.plan.genes.map(x => WC.from(x))); P.slims = false; const ok = P.repair(p, Infinity, 0, 0); if (!ok) return out('does not play')
+  const F = d.state.farm, X = T.xpt, l = F.grow.map(g => ({ ...g, i: T.items.indexOf(g.item) })), when = P.risen(F, l), R = []; for (let o = p.snap[p.genes.length][1].fm.o; o; o = o[0]) R.push(o)
+  const ev = [], n = {}, hrs = {}; for (const [, i, q, k, , , , pl] of R) { const nm = T.items[i].replace(/^.*:|_Herb$/g, ''); n[nm] = (n[nm] || 0) + k; for (let c = 0; c < k; c++) { ev.push([pl[2 * c + 1], q / k * XPH[nm]]); hrs[nm] = (hrs[nm] || 0) + (pl[2 * c + 1] - pl[2 * c]) / H } }
+  ev.sort((a, b) => a[0] - b[0]); const rate = +F.rate || 0; let xp = Math.max(F.xp || 0, X[F.level - 1]), t = 0, L = F.level; const at = {}; for (const [s, q] of ev) { xp += rate * (s - t) + q; t = s; while (L < 99 && xp >= X[L]) at[++L] = s }
+  out((p.T / H).toFixed(1), 'h, Farming', F.level, 'plots', F.free.length, '| crops', JSON.stringify(n), '| hours of plots', JSON.stringify(Object.fromEntries(Object.entries(hrs).map(([k, v]) => [k, Math.round(v)]))), '| level at the end', L, 'taken', [70, 75, 80, 81, 82, 83, 84, 85].filter(z => when(z) < p.T).length ? Math.max(...[...Array(35).keys()].map(z => z + 65).filter(z => when(z) < p.T)) : F.level)
+  for (const [z] of F.more || []) out('   plot at', z, 'taken for', isFinite(when(z)) ? (when(z) / H).toFixed(1) : 'never', 'h, by the crops', at[z] ? (at[z] / H).toFixed(1) : 'never', 'h')
+}

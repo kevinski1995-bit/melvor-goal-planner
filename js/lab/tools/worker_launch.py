@@ -98,7 +98,7 @@ function fixed(P, pl) {
   const genes = pl.genes.map((g, k) => {
     if (g.k !== 'do' || g.u[0] !== 'sec' || g.pin || pl.snap[k][0] > 172800 || !(pl.snap[k + 1][0] - pl.snap[k][0] > 1)) return g; const a = pl.snap[k][1], b = pl.snap[k + 1][1], [, own, , kind, what] = g.u
     if (own === 1) { const x = P.funds(b); return x > P.funds(a) + 1 ? { ...g, u: ['gp', 0, x + 1e-3], piece: 1 } : g }      // (piece: of a longer training, whose tablets it uses, see trappings)
-    const t = kind === 'mxp' || kind === 'have' && b.items[what] - a.items[what] >= 30 ? kind : 'xp', w = t === 'xp' ? P.act(g.a).skill : what, l = { xp: 'xp', mxp: 'mxp', have: 'items' }[t]; return b[l][w] > a[l][w] + 1e-3 ? { ...g, u: [t, w, b[l][w] * (1 + 1e-9) + 1e-6] } : g      // (a few finds are a matter of luck: there the experience says when the time is over)
+    const t = kind === 'mxp' || kind === 'have' && b.items[what] - a.items[what] >= 30 && !(P.farm && P.leaf[what]) ? kind : 'xp', w = t === 'xp' ? P.act(g.a).skill : what, l = { xp: 'xp', mxp: 'mxp', have: 'items' }[t]; return b[l][w] > a[l][w] + 1e-3 ? { ...g, u: [t, w, b[l][w] * (1 + 1e-9) + 1e-6] } : g      // (a few finds are a matter of luck: there the experience says when the time is over. So it does for herbs, when the plots bring some of them at the same time: `have` would be reached by those)
   }); return { ...pl, genes, plain: pl.genes }
 }
 /* what goes back to the game with a block of the next two days: the skill, its experience before and after the block, the time it takes and the time from the beginning of the whole plan on. The rest of the plan comes back with it (`going`) */
@@ -476,7 +476,7 @@ r("p.slotsBy = P.slotsBy; p.beyond","p.slotsBy = P.slotsBy; p.fore = P.fore; p.b
 r("console.error('groom', e) } tell();","console.error('groom', e) } if (P.quickpay && !P.extra) try { best = P.quickpay(best, stage === 'first' ? 0.6 : stage === 'done' ? 2 : 1) } catch (e) { console.warn('[Goal Planner] quickpay', e && e.stack || e) } tell();")
 
 # a step that cannot be played the way it is shown (see fixed) is shown the way the plan has it: without that the whole search ended there
-r("try { P.play(st, t0, g, k, Infinity, steps) } catch (e) { if (!(e instanceof Short) || !steps.length) throw e } finally { P.watch = null; P.pre_ = null } if (!steps.length || b.dt < 0.5) return","""const was = pl.plain && pl.plain[k]; try { P.play(st, t0, g, k, Infinity, steps) } catch (e) {
+r("try { P.play(st, t0, g, k, Infinity, steps) } catch (e) { if (!(e instanceof Short) || !steps.length) throw e } finally { P.watch = null; P.pre_ = null } if (!steps.length || b.dt < 0.5) return","""let again = false; const was = pl.plain && pl.plain[k]; try { P.play(st, t0, g, k, Infinity, steps); if (!steps.length && b.dt >= 0.5 && was && was !== g) { again = true; throw new Short(k, 'again') } } catch (e) {
       if (!(e instanceof Short) || !steps.length && !(was && was !== g)) throw e; if (!steps.length) { const s2 = P.copy(s0); s2.cm = s0.cm; s2.ok = s0.ok; P.did = 0; P.pre_ = s0; try { P.play(s2, t0, was, k, Infinity, steps) } catch (x) { if (!(x instanceof Short)) throw x } }
     } finally { P.watch = null; P.pre_ = null } if (!steps.length || b.dt < 0.5) return""")
 # Dragonhides are bought by the way with GP and Leather, which comes from the shop as well: the GP for one of them with its Leather
@@ -558,4 +558,6 @@ const mixture = (goals, farm) => {
   }
   return l.filter(z => !own || mine(z)).sort((a, b) => b.n - a.n || a.far - b.far).slice(0, 4).map(whole)
 }"""+s[_j:]
+# (168) a step that brings herbs from somewhere else while the plots bring some too ends by its experience (`fixed`); a step whose own end is there at once is shown as the planner played it (`was`), never left out
+r("[u[0]]?.() || { t: 'time' }","[again ? 'sec' : u[0]]?.() || { t: 'time' }")
 open(p,'w').write(s); print('ok')

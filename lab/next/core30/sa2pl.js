@@ -1,0 +1,2 @@
+// a file of SAVEALL (logic.js) in the format of SAVE1 (for PLAYB): node sa2pl.js <in> <out>
+const fs = require('fs'), [, , a, b] = process.argv, d = JSON.parse(fs.readFileSync(a)); fs.writeFileSync(b, JSON.stringify({ name: d.name, goals: d.goals, pools: d.pools, state: d.state, plan: { genes: d.genes, begun: d.begun, loot: d.loot, seconds: d.seconds } })); console.log(b, d.genes.length, (d.seconds / 3600).toFixed(2))
