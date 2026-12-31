@@ -1,0 +1,13 @@
+0 2026-12-31T05:39:16 machine 9
+ROAM 27
+g27 kko | 1000000 GP + pool Crafting 14250000 + 20000000 GP + 96 Diamond_Luck_Potion_II + pool Agility 6375000 | first 14.5 s 163.7 h, 4 plans, 129.0 h 65 steps (of the first 20: 2 under a minute, 2 twice) | 2: 128.9 -> 126.8 (0.9 s) | 2*: 126.8 -> 126.4 (0.6 s) | 56 s
+g99 kko | Magic 80 + all 70 + Herblore 90 | first slots 48>71 6.1 s 324.6 h, 3 plans, 309.5 h 432 steps (of the first 20: 1 under a minute, 2 twice) | in 183! slots 71>72: 248.2 -> 253.0 (4.1 s) | 1: 252.9 -> 252.7 (3.1 s) | 73 s
+g171 kko | 1x Into_the_Mist + 1x StrongholdOfDragons + 100 Ruby_Bolts | first slots 48>22>40>62>73>85 19.8 s 551.7 h, 4 plans, 528.1 h 285 steps (of the first 20: 4 under a minute, 2 twice) | 1*: 528.0 -> 529.0 (4 s) | 1*: 528.8 -> 523.8 (3.4 s) | 62 s
+g243 astro20 step 1 of 2 pools | mastery Devil 60 | first slots 0>8 3.8 s 132.1 h, 3 plans, 127.3 h 118 steps (of the first 20: 2 under a minute, 5 twice) | in 38*! slots 8>17: 112.4 -> 110.8 (4.3 s) | 10*! slots 17>20: 110.1 -> 121.0 (4.2 s) | 32 s
+FOUND in 2290 steps: [["same twice",42],["tiny step",7],["bank over full",3],["collects too much",24],["sold, then collected",16],["made for nobody",2],["tool later than it could be",2],["earns too much",6],["two in one slot",72],["trains more than needed",9],["bought for nobody",1]]
+games 4 plans anew 8 bad 0 longer 0 mean change -0.35 %, small steps 9, played after a repair 0, twice 11, slowest first plan 19.8 s, anew 4.3 s, 226 s of CPU
+HOPS herbfarm3 7 1
+STAGES 22.6 s first 6170.66 | 117.7 s better 6144.78 | 131.7 s done 6144.78
+g7 real29b_farm2 | all 99 | first slots 68>94>105>138>177>210>222>234>245>265>276>303>328>339>350>361>372>418>430 22.6 s 6170.7 h, 3 plans, 6144.8 h 2150 steps (of the first 20: 0 under a minute, 3 twice) | 2*: 6144.3 -> 6144.2 (17 s) | 1: 6143.0 -> 6142.1 (16.1 s) | 277 s
+FOUND in 6419 steps: [["two in one slot",339],["same twice",331],["to and fro",3],["tiny step",119],["collects too much",113],["earns too much",3],["sold, then collected",115],["made for nobody",31]]
+games 1 plans anew 2 bad 0 longer 0 mean change -0.01 %, small steps 0, played after a repair 0, twice 3, slowest first plan 22.6 s, anew 17 s, 278 s of CPU
