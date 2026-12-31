@@ -1,0 +1,12 @@
+0 2026-12-31T14:47:15 machine 2
+CMP68 s99 3 93 456
+STAGES 4.2 s first 241.47 | 24.1 s better 235.62 | 32.6 s better 234.00 | 42.6 s better 228.69 | 52.6 s better 228.17 | 91.9 s better 226.56 | 101.4 s done 226.43
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 4.2 s, anew 0 s, 103 s of CPU
+CMP68 s99 3 95 456
+STAGES 4 s first 242.99 | 14 s better 236.39 | 23 s better 228.09 | 31.6 s better 226.95 | 40.4 s better 226.60 | 51.9 s better 226.36 | 60.9 s better 225.24 | 70.9 s better 224.52 | 80 s better 224.18 | 103.6 s done 224.16
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 7, slowest first plan 4 s, anew 0 s, 106 s of CPU
+HOP68 hard7 4 83 455
+STAGES 7.5 s first 363.66 | 24.6 s better 273.71 | 32.4 s done 272.89
+g4 st29_fk | Herblore 78 + Prayer 60 + Summoning 99 + Smithing 80 | first slots 67>68 7.5 s 363.7 h, 3 plans, 272.9 h 149 steps (of the first 20: 1 under a minute, 0 twice) | 5 slots 68>74: 272.7 -> 271.0 (1.8 s) | in 87: 126.7 -> 126.7 (0.7 s) | 1: 126.6 -> 126.5 (0.6 s) | in 16: 101.7 -> 101.5 (0.5 s) | 86 s
+FOUND in 482 steps: [["same twice",7],["sold, then collected",2],["trains more than needed",6],["gloves in stock",2],["earns too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.24 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.5 s, anew 1.8 s, 87 s of CPU
