@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T15:11",
- "stage": "check",
+ "time": "2026-12-31T15:16",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.3,
- "free": 10.2,
+ "jobs": 1,
+ "load": 5.3,
+ "free": 9,
  "plans": [
-  "13:38:48 agi60      17.307 -> 17.307 h 24 blocks 1624",
-  "13:41:22 mast_Whale50 152.396 -> 152.365 h 84 blocks 2692 near 157.8 | strive 0.03/61 tidy 0.00/8 forgo 0.00/2 invest 0.00/24 relay 0.00/3 coins 0.00/0 looks 0.00/0 anneal 0.00/15 unload 0.00/0 omit 0.00/3 sooner 0.00/15",
-  "13:41:52 agi50      9.743 -> 9.743 h 16 blocks 1865"
+  "15:15:12 mast_Willow_Logs50 7.105 -> 7.101 h 20 blocks 2435",
+  "15:15:34 agi70      34.824 -> 34.820 h 40 blocks 2620  34.8",
+  "15:16:22 mast_Yew50 13.140 -> 13.104 h 29 blocks 6194 near 16.6"
  ]
 }
