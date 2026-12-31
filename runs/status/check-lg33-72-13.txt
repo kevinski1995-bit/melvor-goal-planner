@@ -1,0 +1,73 @@
+0 2026-12-31T16:31:39 machine 13
+CUT72 a1_132 2/7 1099
+plan true 1486.11 h 1099 genes waits 191
+K 30 rest 1442.62 mended 1442.18 reseed 1442.18 4 ms whilst 1442.18 shed 1442.18 0 ms  waits 1 -> 1 8311 ms ok 1442.18
+K 100 rest 1425.06 mended 1420.61 reseed 1420.61 0 ms whilst 1420.61 shed 1420.61 0 ms  waits 1 -> 1 3461 ms ok 1420.61
+K 170 rest 1331.82 mended 1332.01 reseed 1332.01 2 ms whilst 1332.01 shed 1332.01 0 ms  waits 1 -> 1 9659 ms ok 1332.01
+K 240 rest 1162.11 mended 1161.42 reseed 1161.42 1 ms whilst 1161.42 shed 1161.42 0 ms  waits 0 -> 0 0 ms ok 1161.42
+K 310 rest 999.10 mended 996.96 reseed 996.96 0 ms whilst 996.96 shed 996.96 0 ms  waits 0 -> 0 0 ms ok 996.96
+K 380 rest 914.03 mended 909.17 reseed 909.17 4 ms whilst 909.17 shed 909.17 0 ms  waits 0 -> 0 0 ms ok 909.17
+K 450 rest 756.97 mended 752.92 reseed 752.92 3 ms whilst 752.92 shed 752.92 0 ms  waits 0 -> 0 1 ms ok 752.92
+K 520 rest 684.34 mended 706.03 reseed 706.03 0 ms whilst 706.03 shed 706.03 8141 ms 706.03>706.03>706.03>706.03, recover 706.03 8141 waits 0 -> 0 0 ms ok 706.03
+K 590 rest 659.96 mended 654.58 reseed 654.58 0 ms whilst 654.58 shed 654.58 0 ms  waits 0 -> 0 0 ms ok 654.58
+K 660 rest 619.23 mended 613.95 reseed 613.95 0 ms whilst 613.95 shed 613.95 0 ms  waits 0 -> 0 0 ms ok 613.95
+K 730 rest 606.17 mended 600.99 reseed 600.99 0 ms whilst 600.99 shed 600.99 0 ms  waits 0 -> 0 0 ms ok 600.99
+K 800 rest 520.21 mended 516.89 reseed 516.89 0 ms whilst 516.89 shed 516.89 0 ms  waits 0 -> 0 0 ms ok 516.89
+K 870 rest 389.35 mended 382.71 reseed 382.71 3 ms whilst 382.71 shed 382.71 0 ms  waits 0 -> 0 0 ms ok 382.71
+K 940 rest 330.95 mended 325.42 reseed 325.42 0 ms whilst 325.42 shed 325.42 0 ms  waits 0 -> 0 0 ms ok 325.42
+K 1010 rest 195.46 mended 192.19 reseed 192.19 0 ms whilst 192.19 shed 192.19 0 ms  waits 0 -> 0 0 ms ok 192.19
+K 1080 rest 51.57 mended 50.62 reseed 50.62 0 ms whilst 50.62 shed 50.62 0 ms  waits 0 -> 0 0 ms ok 50.62
+SUM 16 cuts, 0 shorter, 0 with more seeds; mended -0.53 % -> whilst -0.53 % longer than the rest, with shed -0.53 %, 1340 ms each
+CUT72 k22_170 3/5 700
+plan true 475.76 h 700 genes waits 
+K 40 rest 467.35 mended 465.33 reseed 465.33 0 ms whilst 465.33 shed 465.33 0 ms  waits 0 -> 0 0 ms ok 465.33
+K 90 rest 447.27 mended 447.15 reseed 447.15 0 ms whilst 447.15 shed 447.15 0 ms  waits 0 -> 0 0 ms ok 447.15
+K 140 rest 438.07 mended 438.02 reseed 438.02 1 ms whilst 438.02 shed 438.02 0 ms  waits 0 -> 0 1 ms ok 438.02
+K 190 rest 422.97 mended 419.34 reseed 419.34 0 ms whilst 419.34 shed 419.34 0 ms  waits 0 -> 0 0 ms ok 419.34
+K 240 rest 398.03 mended 395.44 reseed 395.44 0 ms whilst 395.44 shed 395.44 0 ms  waits 0 -> 0 0 ms ok 395.44
+K 290 rest 379.54 mended 377.26 reseed 377.26 0 ms whilst 377.26 shed 377.26 0 ms  waits 0 -> 0 0 ms ok 377.26
+K 340 rest 329.36 mended 326.93 reseed 326.93 0 ms whilst 326.93 shed 326.93 0 ms  waits 0 -> 0 3 ms ok 326.93
+K 390 rest 284.36 mended 282.53 reseed 282.53 0 ms whilst 282.53 shed 282.53 0 ms  waits 0 -> 0 0 ms ok 282.53
+K 440 rest 132.07 mended 131.77 reseed 131.77 0 ms whilst 131.77 shed 131.77 0 ms  waits 0 -> 0 0 ms ok 131.77
+K 490 rest 123.64 mended 123.14 reseed 123.14 0 ms whilst 123.14 shed 123.14 0 ms  waits 0 -> 0 0 ms ok 123.14
+K 540 rest 107.79 mended 107.29 reseed 107.29 0 ms whilst 107.29 shed 107.29 0 ms  waits 0 -> 0 0 ms ok 107.29
+K 590 rest 94.04 mended 93.55 reseed 93.55 0 ms whilst 93.55 shed 93.55 0 ms  waits 0 -> 0 0 ms ok 93.55
+K 640 rest 63.47 mended 62.96 reseed 62.96 0 ms whilst 62.96 shed 62.96 0 ms  waits 0 -> 0 0 ms ok 62.96
+K 690 rest 11.67 mended 11.67 reseed 11.67 0 ms whilst 11.67 shed 11.67 0 ms  waits 0 -> 0 0 ms ok 11.67
+SUM 14 cuts, 0 shorter, 0 with more seeds; mended -0.45 % -> whilst -0.45 % longer than the rest, with shed -0.45 %, 0 ms each
+CUT72 h5_74 0/2 452
+plan true 382.59 h 452 genes waits 
+K 10 rest 381.44 mended 381.84 reseed 381.84 0 ms whilst 381.84 shed 381.84 0 ms  waits 0 -> 0 0 ms ok 381.84
+K 30 rest 377.42 mended 377.58 reseed 377.58 0 ms whilst 377.58 shed 377.58 0 ms  waits 0 -> 0 0 ms ok 377.58
+K 50 rest 369.50 mended 369.53 reseed 369.53 0 ms whilst 369.53 shed 369.53 0 ms  waits 0 -> 0 0 ms ok 369.53
+K 70 rest 365.75 mended 366.35 reseed 366.35 0 ms whilst 366.35 shed 366.35 0 ms  waits 0 -> 0 0 ms ok 366.35
+K 90 rest 358.33 mended 358.64 reseed 358.64 0 ms whilst 358.64 shed 358.64 0 ms  waits 0 -> 0 0 ms ok 358.64
+K 110 rest 352.68 mended 353.19 reseed 353.19 0 ms whilst 353.19 shed 353.19 0 ms  waits 0 -> 0 0 ms ok 353.19
+K 130 rest 350.15 mended 350.38 reseed 350.38 0 ms whilst 350.38 shed 350.38 0 ms  waits 0 -> 0 0 ms ok 350.38
+K 150 rest 339.58 mended 338.61 reseed 338.61 0 ms whilst 338.61 shed 338.61 0 ms  waits 0 -> 0 0 ms ok 338.61
+K 170 rest 332.66 mended 333.27 reseed 333.27 0 ms whilst 333.27 shed 333.27 0 ms  waits 0 -> 0 0 ms ok 333.27
+K 190 rest 327.55 mended 328.08 reseed 328.08 0 ms whilst 328.08 shed 328.08 0 ms  waits 0 -> 0 0 ms ok 328.08
+K 210 rest 320.34 mended 320.93 reseed 320.93 0 ms whilst 320.93 shed 320.93 0 ms  waits 0 -> 0 0 ms ok 320.93
+K 230 rest 310.87 mended 311.48 reseed 311.48 0 ms whilst 311.48 shed 311.48 0 ms  waits 0 -> 0 0 ms ok 311.48
+K 250 rest 306.49 mended 307.06 reseed 307.06 0 ms whilst 307.06 shed 307.06 0 ms  waits 0 -> 0 0 ms ok 307.06
+K 270 rest 292.22 mended 292.48 reseed 292.48 0 ms whilst 292.48 shed 292.48 0 ms  waits 0 -> 0 0 ms ok 292.48
+K 290 rest 246.40 mended 246.65 reseed 246.65 0 ms whilst 246.65 shed 246.65 0 ms  waits 0 -> 0 0 ms ok 246.65
+K 310 rest 218.18 mended 218.30 reseed 218.30 0 ms whilst 218.30 shed 218.30 0 ms  waits 0 -> 0 0 ms ok 218.30
+K 330 rest 200.76 mended 201.47 reseed 201.47 0 ms whilst 201.47 shed 201.46 6608 ms 201.47>201.47>201.47>201.47>201.47>201.46>201.46>201.46>201.46>201.46>201.46>201.46, recover 201.46 6608 waits 0 -> 0 0 ms ok 201.47
+K 350 rest 198.42 mended 198.80 reseed 198.80 2 ms whilst 198.80 shed 198.80 0 ms  waits 0 -> 0 0 ms ok 198.80
+K 370 rest 187.74 mended 187.73 reseed 187.73 0 ms whilst 187.73 shed 187.73 0 ms  waits 0 -> 0 0 ms ok 187.73
+K 390 rest 186.66 mended 187.05 reseed 187.05 0 ms whilst 187.05 shed 187.02 1289 ms 187.05>187.05>187.05>187.05>187.05>187.05>187.02, recover 187.02 1289 waits 0 -> 0 0 ms ok 187.05
+K 410 rest 186.66 mended 187.05 reseed 187.05 0 ms whilst 187.05 shed 187.02 1142 ms 187.05>187.05>187.05>187.05>187.05>187.05>187.02, recover 187.02 1142 waits 0 -> 0 0 ms ok 187.05
+K 430 rest 166.35 mended 166.34 reseed 166.34 0 ms whilst 166.34 shed 166.34 0 ms  waits 0 -> 0 0 ms ok 166.34
+K 450 rest 70.68 mended 70.68 reseed 70.68 4 ms whilst 70.68 shed 70.68 0 ms  waits 0 -> 0 0 ms ok 70.68
+SUM 23 cuts, 0 shorter, 0 with more seeds; mended 0.11 % -> whilst 0.11 % longer than the rest, with shed 0.10 %, 0 ms each
+HOP72 few 6 84 468
+STAGES 6.8 s first 512.28 | 38.1 s better 495.88 | 47.5 s better 482.30 | 49.8 s done 480.59
+BAD g6 real29b_farm2 | Herblore 99 + Agility 90 + Astrology 99 | hop 4 at step 146 (in it) other things done: longer 153.61 -> 255.88 h
+DUMP H4sIAAAAAAACA+07bW/bPJL/RV9XEMghhy/65qRJ272m7SV5rlgEgcDYjC1ElgxKTpor+t8PlO2IsiU33edZ3N4hTREEnOHMcDicN1I/oroxjY3SH9H3lf+9tMVj5d6lk3le5M1zlCLjgjFICCGEIioedzh146qimj9HKWWEcc5oiwZaYod1WlUPeTn3OCgoJsCE4iiICFCcuW9aHElAd+PnubNLs5vNhApB9aIdZ4QILUgiGAfFiOohFbaZbtBUMPzBuruicjZKaSjohZnn0yglwUhetpNBMsm9CihFKXssLtelnb6ITxmVCdWcAEpFMVzL1TJvNqJookEnIBgBpjiSQKNX6+Wy2vBEKrvx60VuHzccFFFcyURJwTRQDJC+VdVsum62ilQ8AJ0bt2yHOZEEghVOmsZMH9q9oQoSRRkjRFINEAjVOFvOm0WUckCiWaIkUQylDvXwzt7bcmo9ByV4IgVp//FQwA95s6rysqmjlGrNuEyEIlQi04wG/C5NObez3kZ8debZuiilHIElDBEkoNBasUDMYoPDKUidKMWF4qAR8GccLUPjPk9PjZtXn23j1YSMCZl4G1JKduZwnp6YwpRTe2LN8ije17z5+3q5Oorz3qw2OBQI05xjQrgmGhVlHdJFtS4bk5enRb68645Uh3DtrN1KNQT+YE1z7cwqShUlVEmeEAFCcyDQIb2zduasnw/eoqlWSlGkKEkgyUeXz0wZpUzyBLhmkgiuUJNuM8/TydK63ESpQpVQRMmQaiU5DVCurXPGm6ygiVYCpZQoOecdxn+ZwkYpEH+ACVcoGQeipegwrp6LwrMBQI6JIIhcK0CtA5yJM9NFHqWMCuAqQSYJl5xQEsjyH5WnoRGUTDgQBpwjx1DWoljXUSqEEiB5wiRjgkqiA5wPzzNbRqlXBKUi4VxpKglVHcZ/5st86jUnufZMEipBMUVCP2DNonJ163yEVphorTVjTAOR4Rl4yj5Y5zaHlgPTCUEQShGgDPt4V6ZYVmWUCgVCJEx7BQnNNOyhvTDmwJRWiUBArqgE3ndn2Vldb86yIgJBJhQFE5ST8LyfVquVddkX70WRJFRyxbn3jciQBgJ+dFW5wQLAhEnJFBJKfAzgITVTbLA4S5gQlCKlUqLq7PtdepUXjzuWgKBBJIKDFsgpV8Fi31fFbIOlCABPEFFTqQgDEbr2ZuHyLVOaaIZMEZREaypFsOcXeTnLvFailDEqaSIoQYJCAR5IdmJclIJCyaVMOGeEUKV5YIQXk89RyhUHRkjgaL6cZNcfzrLzyeXF2WWUCorhKTr9cHYepaAVEpUwTRgS5DIwum9fNnR7rv08ff/l08nHz9nph49+PiO852sml5M/3nlulEjmzRCAEo6csXDxZ5enHyafr6NUay2FhgRB+aAlAvanX/64vM7+fnZ17ckxAphorokUREgqUPyMo1VVFYPJBSC2YWIwp0BGuBAsISCVIIyJgZwCBZU60UIIyjinXA9kCFRwVCoBiUiF4oTAYYRnIBXShBGppBbIemdsL8SDYgknXFIiWmUMxXjKmVT+XBC5sSs+FMyRCuHPrJZUSy0o/IyjvLHLuqescprbssku83KefbnPLkzdWOdzro7kF/OQfarmtfeBOlTChVkVdgsKY+x1tTL/HaU0HLsyq9Uibw8hDVd/99wfOVtaZ4qZP6tB/M/Nsipn3tsH3G1dm7nNPpbZJDupmsZ7+/BEL4zzyQfsebQLUzYmuzSecZhvlvPCuvu8XkQpCN2fc27KDYQiDTOcvkcDxDAvCr0YqCF/JHs5XOCBBFVy2AOgDEl13ojq0EtNZmZpyiZv7NZXBUf+qjFutq6bKNWgA32dmHlW3WfnRbV2Uco4JX0dnC7y6YMPUZT0ssdqaZrK1t7zB9S+Vs12mFLGe/meebrzwcfDQAVMThfWufbchrv4ZG0zrZxPGEIXe2qcqxq/7iDiT1beIL/mtvU8e9t0Nc2XeeN1GJJvrC2y90X12IoaHHBrmoV1flBhz+y2vn3iXPXkY3roYN45M6/KF5gO8yt/KLKTqmjaSQGkle7UVXV9Vz1FaZB7tNu7PRHtEY3SINvamoU/Q9lnO30oTGuEBwg7Ah2ODhT5pcyrMruyPimWgYe/MO6hXpqyzq7yeV5EKd/f3O2knqFclWZls/fO1H53SbCWd/ljXtrsa9V4fh8/tulqB/5sp65a+uzTveBEKQuTtV35kp2bZV7kxmWf7MrZ6cKsvVUKEYSg04VZWbPOPle5C3Ti7ebuznuNjeyhpW3MrwX0TeFbXhTVU+YT5O00YPtOMAAGtvIP25+2Vw6GsED2yV1duTu/0KtFbr0vDA22Wrsna2c+gbvzqaAK3Nsnu6zK5rmwWyhDEe7097x4Xu5goLQM6xHnbNlUL1Cigih8Yd10Ycqmzr5at8x9adM3UltmnVtBQmkcTQtrnJ2lO+5/lDNrZt40Hu2zcV4duI/lnZOryvmiKmZf7q8XdjMp9PvnO0Jn5cJby9JHL+iZ/QACzSbruf+rt0HDtELUYJ+/mca6pS18Mgwg42i69iqbPm9rw9MqL73NY3i4Ntv8zZSz7MTUvgEwtJW7cxTOKxvTbtYGRg93cQ9wnn6tnPn+fTseRANfRM4b461iyyiOGlM/1OmZqZ9bdaxs87JP15vg3w2dp1e+SN0ba1OpHv/ufPrIO8tOirVP3zuETxuXmp1UM88De4nwxql2XpBS5Utr74TC4vp9VdzlpU9y7nvML6o2+v+Mo+qpjNKbqF5Uq5c1TdZNlZ2ZJrvOrcs+RnEf3JYRk+92f3wTHAYA7YRtCphdVrPhiUcQTgozfTiGsFPIEZRtjD+G0kaWI/B2HV/z6YMZW/wIcCP/CHAn+wh4J/cI+HPllqbItkl45rt0URwZb25pV2+nNUnpyDiMjLPBcTpCh47QgRF8GMVnI+N8ZBxHxsXIuBwZV0Pj6xG9rUf0th7R25oMy78mA/JvOxfDmxYA4RiQHQPyY8CjAoljQHkMqEaB62PrXB9b507d8zw96Cf2h8MOYh+y6xn2R3ddwv5o2PXrQ14afv3hy6q6b6rV5bqMDuLGYdQYihlxtDDF/aAEt3E0X7W92TtTPvjsJo7u1nnRROnNzYhSaNy4tb2Nb8a1M4zyoqZh8Iu+hsH9fmpM43tT1AdYPfUOE+r0PAwPFb7FuI2jovLFz4+Boi4M/AepGXD5M47mxvfbf+zX64PV+kGxPlSr06FykPGhajC8KunXgmGRtSsFe6VFVwlSOCwE8TUF1bGiple6yF+WEr+Xp1Ol9HierpCNpemK4HiWjvJXSfr/5yxcjuW+qP/KDNfnlH5z/8VNs67x9foW15F21rGuVdeAEpSPNaCG208q7Hb0O0bA9MAJ5n+qC/PXN1v+VEul3y3hONIR0fBPdS32mxPsX9Cc4K9pQRx4L6H5uPOiih+JOJSK0VJZy/+lSnmvHv4ZR/fV2veXb0j8qp/bOKqm002Ccm/c0nsH75J8eI6jwj7aIkqViNt3D0wqqbyS7tu70RuUqOPRX5IwGUuBKqaUgbiNI2eNL5hvbvbdXav/zSxKpE8c/u8itMs+itCq5AhCq64W4zaOlu0LjBufUDqfA9z8aO8+orRrnRu3Xm6nRiu7Ce3P2zhOEu/K6ihFvr1C2u4p9ampf9NAtvf+JI7q1or2CLem9TM+YNs/Wb/DGX/Nun9OBrh3p2WYPcCOvYQ+ezhgD+0jkD0J9o7jgAh77uOIBjTpi8BeoYGO+hj/Xnp1hDslqs8eya/Z91zOAfM9gz3kLZP2Km97adLjLg64gybEv6fZE6KfDA3JsPN+v9QAiL4G5C81sO9bB9jv5bDH+PO9I6Bewb8jvxHg9qcveGzpE4ubm2jm68/By+U4+tvu7nSXicQ30cI82mDGLuP7Zk3RLKKY3vr/e2TPjGsWm2v9OPJEvq+ikQvfGFqPtk9j72JxQ6Unyj6GbzuLIWF8/+yVsnAuyRAJ368NSewJEoCBgL/oRsq4VoJouhOpLqqmjmJFA/LTanlnuqz8ypr5uih8JXsX7lFhXN48+zzzelGt54vmby8PiZYrVz3aWXZp7wv7fWDDvHB+52PFEy6lBikRCFeM3cb8cJ2585dkdbO9gBrS2MvrvpgpNaSsC1tYm02m07Uz0+dXUaIU+Tips0dT+5zzNZSA00GL3Dx6yyZ1ndeNr7FeRU2qzbPELcW79fNeL+hiPTt15qmI/iKGwBXFHjfvO7pmyt7xfEP7d0Hrm+3uXc8rPOphRuLfNyQg/BNDKZUcdmpX1rZEfS33KsPyoVwlhKEUKIEN0fy0nj48t0L0SdZ2GsWM+cdvijOigKFUCmMSj3AbIr57g/wqaZERRlgiEaQGQVH9JQFCIEkU+idWxL9zFPgnXT1jWomEKIXgHaqSbwf3De0N7Q3tDe0N7Q3tDe0N7Q3tDe0N7Q3tDe2t83HYS+7dBWgA5b+YpIQxwgQM9hbPivZxhCkGOhQoqSIJcsnbL3+B/WaH4mj7QzABiVaSomKoBBO/R3v7gfAAYUUgEYIqwrWg6D8i+w3Cv98EoSzxikapuPDfgtI/1wOhCoHSBAFAAkXFf2PTxnrBIJnSFBPJGFDUcojkDv11FLef8npCt/66ZFqV/g0BImjtP6lvP2tvn/s/mXacKaYSLTnzC/MfEBR5+5yIto8/Zv5JxQ0AQEyRxJypmEmM0X+UFpMYifIsYypoDJTGAiEmMRDCRu7SKRB/NQxSirbNFgv/uh784wAE/cr7+H/zH8pAc9aeURoLrxoJGMsYVAxIFOMxV8Rf9c8rU9TtbXUTpdtrrziqH/KiCG4Zu83d3Yxp7W/ajs3ZfRXZTSG/nPLytWTI5/bn/wBcVsMG10EAAA==
+g6 real29b_farm2 | Herblore 99 + Agility 90 + Astrology 99 | first slots 68>74>81 6.8 s 512.3 h, 4 plans, 480.6 h 105 steps | 7*!: 473.2 -> 471.0 (6.1 s) | 2*: 468.6 -> 467.5 (3.3 s) | in 40: 330.7 -> 327.7 (3 s) | in 146! slots 81>82: 153.6 -> 255.9 (18.6 s) | 175 s
+FOUND in 447 steps: [["tiny step",3],["collects too much",6],["earns too much",4],["trains more than needed",9],["made for nobody",2]]
+games 1 plans anew 4 bad 1 longer 1 mean change -0.29 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6.8 s, anew 18.6 s, 178 s of CPU
+CMP70 herbfarm3 4 98 468
+STAGES 5 s first 22.20 | 100.6 s done 22.20
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5 s, anew 0 s, 105 s of CPU
