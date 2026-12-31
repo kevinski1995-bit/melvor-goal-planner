@@ -1,0 +1,16 @@
+0 2026-12-31T17:20:42 machine 4
+HOP74 s99 4 82 475
+STAGES 16.3 s first 371.63 | 38.6 s better 359.30 | 39.5 s done 359.29
+g4 full29_fk | Strength 60 + Crafting 75 + Summoning 99 + 10000000 GP + Ranged 85 | first slots 68>69>70>71>72>73>76>77 16.3 s 371.6 h, 3 plans, 359.3 h 84 steps (of the first 20: 0 under a minute, 7 twice) | in 38 slots 77>91: 227.1 -> 223.2 (1.4 s) | in 42*: 187.6 -> 186.4 (2 s) | in 8: 162.4 -> 162.7 (2.1 s) | 1*: 162.6 -> 162.6 (1.2 s) | 94 s
+FOUND in 185 steps: [["sold, then collected",1],["trains more than needed",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.53 %, small steps 0, played after a repair 0, twice 7, slowest first plan 16.3 s, anew 2.1 s, 97 s of CPU
+HOP74 kk1 12 88 475
+STAGES 2.1 s first 581.21 | 6.1 s first 581.21 | 39.1 s done 580.51
+g12 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Magic 99 | first slots 68>82 2.1 s 581.2 h, 3 plans, 580.5 h 336 steps (of the first 20: 1 under a minute, 1 twice) | in 96*: 505.9 -> 506.3 (3 s) | 1!: 499.4 -> 549.4 (10.9 s) | in 38*!: 424.0 -> 443.7 (12.3 s) | 6 slots 82>84: 443.3 -> 431.4 (2.9 s) | 181 s
+FOUND in 1278 steps: [["same twice",82],["collects too much",2],["sold, then collected",24],["bank over full",3],["bought for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.66 %, small steps 1, played after a repair 0, twice 1, slowest first plan 2.1 s, anew 12.3 s, 183 s of CPU
+HOP74 few 11 104 475
+STAGES 19.3 s first 1297.59 | 21.8 s first 1296.97 | 45.6 s better 1275.05 | 63.1 s done 1272.06
+g11 st29_fk | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 67>85>99>110>125>144>165 19.3 s 1297.6 h, 4 plans, 1272.1 h 436 steps | 1: 1271.1 -> 1270.3 (8.2 s) | 116!: 937.2 -> 965.6 (47.3 s) | 7: 962.2 -> 962.3 (17.7 s) | in 20! slots 165>142: 959.9 -> 987.5 (26.1 s) | 290 s
+FOUND in 1885 steps: [["two in one slot",268],["bank over full",6],["same twice",30],["tiny step",34],["collects too much",27],["earns too much",2],["sold, then collected",2],["trains more than needed",14],["made for nobody",5]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.02 %, small steps 0, played after a repair 0, twice 0, slowest first plan 19.3 s, anew 47.3 s, 291 s of CPU
