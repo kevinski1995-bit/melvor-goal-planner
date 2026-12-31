@@ -1,0 +1,6 @@
+0 2026-12-31T21:01:00 machine 12
+HOP85 few 4 104 512
+STAGES 14 s first 1218.54 | 17.9 s first 1218.50 | 34.6 s better 1215.60 | 46.7 s done 1213.57
+g4 real29b_farm2 | 1x Impending_Darkness + Slayer 60 | first slots 68>82>94>107>138 14 s 1218.5 h, 4 plans, 1213.6 h 423 steps (of the first 20: 1 under a minute, 1 twice) | 103* slots 138>146: 1061.1 -> 1062.1 (10 s) | 2*!: 1057.6 -> 1062.2 (17.4 s) | in 159: 819.9 -> 821.5 (12.1 s) | in 16* slots 146>160: 779.1 -> 782.4 (15.7 s) | 177 s
+FOUND in 1433 steps: [["two in one slot",173],["same twice",9],["tiny step",23],["collects too much",28],["trains more than needed",11],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.18 %, small steps 1, played after a repair 0, twice 1, slowest first plan 14 s, anew 17.4 s, 178 s of CPU
