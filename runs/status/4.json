@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T09:22",
+ "time": "2026-12-31T09:27",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.3,
- "free": 7.6,
+ "load": 4.5,
+ "free": 6.1,
  "plans": [
-  "09:21:48 range60    17.839 -> 17.839 h 118 blocks 204  17.8",
   "09:21:57 mast_Rune_Javelin_Heads50 46.302 -> 46.140 h 95 blocks 236",
-  "09:22:51 range80    53.911 -> 53.832 h 192 blocks 106  53.9"
+  "09:22:51 range80    53.911 -> 53.832 h 192 blocks 106  53.9",
+  "09:25:28 range90    116.140 -> 115.680 h 177 blocks 169 | tidy 0.14/14 stretch 0.13/20 strive 0.07/15 trim 0.07/0 forgo 0.04/11 sooner 0.01/15 unload 0.01/11 relay 0.00/4 later 0.00/0 guards 0.00/0 invest 0.00/15 looks 0"
  ]
 }
