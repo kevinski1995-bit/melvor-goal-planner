@@ -1,0 +1,19 @@
+0 2026-12-31T14:23:54 machine 34
+CMP66 pairs 2 45 441
+STAGES 5 s first 212.51 | 102 s done 212.47
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 5 s, anew 0 s, 104 s of CPU
+HOP66 hard7 1 71 441
+STAGES 3.3 s first 623.05 | 5.9 s first 622.90 | 37.5 s better 514.95 | 56.6 s better 508.25 | 63.8 s done 508.21
+g1 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | first slots 68>69>75>90>99>105>111 3.3 s 623.0 h, 5 plans, 508.2 h 232 steps | in 40*: 492.2 -> 469.8 (3.1 s) | 1!: 469.5 -> 489.7 (5.7 s) | in 81: 398.2 -> 396.2 (1.9 s) | 119 s
+FOUND in 727 steps: [["tiny step",3],["collects too much",10],["earns too much",4],["sold, then collected",4],["trains more than needed",12],["made for nobody",3],["two in one slot",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -1.69 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.3 s, anew 5.7 s, 120 s of CPU
+HOP66 few2 9 76 441
+STAGES 1.9 s first 361.40 | 3.7 s first 361.20 | 42.3 s better 352.12 | 43.5 s done 352.11
+g9 st29_fk | Herblore 99 + Astrology 60 + Runecrafting 60 + Slayer 60 | first slots 67>74>82 1.9 s 361.4 h, 4 plans, 352.1 h 123 steps (of the first 20: 2 under a minute, 0 twice) | 17*: 336.8 -> 336.7 (1.8 s) | 505*: 115.6 -> 114.6 (0.8 s) | in 8: 76.3 -> 75.9 (0.5 s) | 95 s
+FOUND in 256 steps: [["same twice",2],["collects too much",4],["earns too much",2],["trains more than needed",2],["made for nobody",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.48 %, small steps 2, played after a repair 0, twice 0, slowest first plan 1.9 s, anew 1.8 s, 97 s of CPU
+HOP66 few 9 80 441
+STAGES 3.5 s first 466.52 | 5.7 s first 458.20 | 21.4 s better 432.72 | 42.9 s better 429.19 | 45 s done 428.97
+g9 st29_fk | Herblore 99 + Summoning 99 | first slots 67>80 3.5 s 466.5 h, 5 plans, 429.0 h 156 steps (of the first 20: 1 under a minute, 0 twice) | 43*: 383.1 -> 381.4 (3.4 s) | in 12!: 340.4 -> 340.9 (3.7 s) | 1: 340.5 -> 339.5 (2.1 s) | 98 s
+FOUND in 483 steps: [["same twice",8],["collects too much",5],["earns too much",4],["trains more than needed",10],["made for nobody",4]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.25 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.5 s, anew 3.7 s, 100 s of CPU
