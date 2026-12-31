@@ -1,0 +1,11 @@
+0 2026-12-31T21:02:25 machine 1
+HOP85 few2 18 101 512
+STAGES 12.1 s first 726.29 | 26.3 s better 473.39 | 54.3 s better 462.21 | 63.4 s done 458.69
+g18 real29_fk | Herblore 78 + Agility 99 + Fletching 60 + Magic 80 + Ranged 90 | first slots 68>70>81 12.1 s 726.3 h, 4 plans, 458.7 h 222 steps (of the first 20: 0 under a minute, 1 twice) | in 13! slots 81>111: 450.9 -> 450.1 (9.7 s) | in 39: 411.4 -> 405.9 (7.8 s) | 1*: 405.4 -> 404.1 (4.5 s) | 124*: 261.5 -> 261.3 (1.1 s) | 129 s
+FOUND in 749 steps: [["same twice",14],["tiny step",1],["collects too much",12],["earns too much",4],["trains more than needed",7],["made for nobody",7],["tool later than it could be",4],["bank over full",2],["sold, then collected",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.44 %, small steps 0, played after a repair 0, twice 1, slowest first plan 12.1 s, anew 9.7 s, 131 s of CPU
+HOP85 near2 9 105 512
+STAGES 8.3 s first 1067.87 | 13.7 s first 1059.18 | 51.3 s better 1041.89 | 89.9 s better 1035.73 | 109.6 s done 1035.31
+g9 st29_fk | all 90 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 67>82>90>101>105>118 8.3 s 1067.9 h, 5 plans, 1035.3 h 933 steps (of the first 20: 1 under a minute, 1 twice) | 3!: 1035.1 -> 1027.9 (13.8 s) | 1: 1027.8 -> 1026.1 (5.5 s) | 1*: 1025.7 -> 1025.1 (4.4 s) | in 214*! slots 118>115: 905.3 -> 911.0 (13.7 s) | 300 s
+FOUND in 4469 steps: [["same twice",82],["to and fro",8],["tiny step",8],["collects too much",5],["sold, then collected",78],["gloves in stock",7],["tool later than it could be",1],["bank over full",7],["bought for nobody",3],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.06 %, small steps 1, played after a repair 0, twice 1, slowest first plan 8.3 s, anew 13.8 s, 301 s of CPU
