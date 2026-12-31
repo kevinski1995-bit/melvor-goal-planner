@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T23:05",
- "stage": "check",
+ "time": "2026-12-31T23:10",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 9.6,
- "free": 12.7,
+ "jobs": 1,
+ "load": 5.6,
+ "free": 8.5,
  "plans": [
-  "22:23:06 item_Guardian_Amulet 336.066 -> 336.029 h 176 blocks 67 | looks 0.02/4 tidy 0.01/12 omit 0.00/12 unload 0.00/11 trim 0.00/1 kitchen 0.00/0 forgo 0.00/15 strive 0.00/17 guards 0.00/0 relay 0.00/5 sooner 0.00/15 h",
-  "22:25:02 item_Gods_Enhancement_Superior 941.325 -> 934.503 h 477 blocks 46  939.1 | looks 2.13/15 stretch 2.00/20 guards 0.36/3 later 0.11/7 kitchen 0.02/2 trim 0.00/5 omit 0.00/18 unload 0.00/11 relay 0.00/15 forgo 0.00",
-  "22:25:31 all90      877.897 -> 877.889 h 816 blocks 160 | tidy 0.01/75 stretch 0.00/163 looks 0.00/75 omit 0.00/39 trim 0.00/3 hoist 0.00/28 unload 0.00/61 coins 0.00/0 invest 0.00/77 later 0.00/66 guards 0.00/14 kitchen"
+  "23:07:45 mast_Earth_Expert_Wizard_Boots50 40.604 -> 40.443 h 34 blocks 273",
+  "23:09:13 item_Burning_Madness_Gloves 1268.391 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)",
+  "23:10:31 item_Relentless_Fury_Gloves 1331.479 -> 1330.013 h 658 blocks 49 | tidy 0.58/16 stretch 0.35/29 forgo 0.24/15 later 0.07/8 coins 0.00/0 looks 0.00/13 guards 0.00/2 unload 0.00/12 relay 0.00/16 hoist 0.00/17 soon"
  ]
 }
