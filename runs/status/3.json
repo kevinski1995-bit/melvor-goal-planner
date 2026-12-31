@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T13:28",
- "stage": "check",
+ "time": "2026-12-31T13:33",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.2,
- "free": 10.3,
+ "jobs": 1,
+ "load": 5.5,
+ "free": 12.6,
  "plans": [
-  "13:11:45 item_Rune_Javelin 17.012 -> 16.997 h 73 blocks 115",
-  "13:12:13 mine10     0.132 -> 0.132 h 3 blocks 6541",
-  "13:12:36 mine30     0.912 -> 0.912 h 6 blocks 7950 mine80 0.9"
+  "13:32:26 round 0: 594 goals, 30 s each",
+  "13:32:59 mine60     5.136 -> 5.136 h 19 blocks 953",
+  "13:32:59 mine50     3.224 -> 3.224 h 14 blocks 2040"
  ]
 }
