@@ -138,8 +138,9 @@ export async function setup(ctx) {
       if (q > 0) l[id] = q; else delete l[id] }
   }
   let last = 0, seen = null, news = false      // news: something was found that the plan did not count on yet
+  let farms = ''
   function beat() {
-    if (!ui || !ready_ || Date.now() - last < 900) return; last = Date.now()
+    if (!ui || !ready_ || Date.now() - last < 900) return; last = Date.now(); const fm = `${farm.there()}${farm.enabled()}`; if (fm !== farms) { farms = fm; if (S.live) { notes(); ui.notes() } }
     if (!loadingOfflineProgress) { G.remember(); tally() }
     if (S.plan && !loadingOfflineProgress) { const f = G.luck(); if (seen && [...f].some((x) => !seen.has(x))) news = true; seen = f }
     if (!loadingOfflineProgress && S.goals.length) { const n = S.goals.filter((g) => g.done).length; if (S.auto) auto.claim(); for (const g of S.goals) if (g.t === 'task' && !g.done && !G.openTask(g)) g.done = true; if (S.goals.filter((g) => g.done).length > n) { save(); ui.all(); if ((S.plan || S.state === 'work') && !met()) calculate(false) } }      // a casual task can come up again later: this goal was the one that is gone

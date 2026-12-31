@@ -16,7 +16,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 
   const best = await F(() => game.farming.actions.allObjects.filter((a) => a.category.id === 'melvorD:Herb').map((a) => a.product.localID))
   /* 1. without goals nothing changes */
-  await on('auto-farm-melvord-herb-enabled'); await page.waitForTimeout(1500); const a = await plots('melvorD:Herb'); ok(a.length === 6 && a.every((x) => x === 'Oxilyme_Herb'), 'without goals: its own order ' + a); ok(await F(() => mod.api.goalPlanner.farm.enabled()), 'herbs are switched on')
+  await on('auto-farm-melvord-herb-enabled'); await page.waitForTimeout(1500); const a = await plots('melvorD:Herb'); ok(a.length === 6 && a.every((x) => x === 'Oxilyme_Herb'), 'without goals: its own order ' + a); ok(await F(() => mod.api.goalPlanner.farm.enabled()), 'herbs are switched on'); ok(await S(page, 'S => S.notes.some((n) => /harvests and plants/.test(n))'), 'the notes say so')
   /* 2. a goal on seeds: they stay in the bank */
   const seed = await F(() => game.farming.actions.getObjectByID('melvorD:Oxilyme_Herb').seedCost.item.id), had = await seeds('melvorD:Oxilyme_Herb')
   await F((seed) => { const s = mod.api.goalPlanner.state(); s.goals.push({ t: 'item', item: seed, qty: 100 }) }, seed); await grown(); const b = await plots('melvorD:Herb'); ok(b.length === 6 && b.every((x) => x === 'Lemontyle_Herb') && await seeds('melvorD:Oxilyme_Herb') >= had, `goal on seeds: kept (${had}), others are planted: ${b}`)

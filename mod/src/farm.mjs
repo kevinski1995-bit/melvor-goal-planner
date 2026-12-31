@@ -24,7 +24,7 @@ export function createFarm({ S, G, ctx, steers }) {
   function wants() {
     const p = S.plan, have = new Map(), l = new Map(), left = (i) => { if (!have.has(i)) have.set(i, bank().getQty(G.item(i)) + growing().reduce((n, z) => n + (z[0] === i ? z[2] : 0), 0)); return have.get(i) }
     const need = (i, q) => { if (!G.item(i) || !(q > 0)) return; const o = left(i), e = l.get(i) || [i, 0, 0]; e[1] += q; e[2] += Math.max(0, q - o); have.set(i, Math.max(0, o - q)); l.set(i, e) }
-    if (p) p.blocks.slice(p.ptr).forEach((b, n) => { const part = n || !p.base ? 0 : G.progress(b, p.base).part || 0; for (const [i, q] of G.herbs(b).concat(b.herbs || [])) need(i, q * (1 - part)) })
+    if (p) p.blocks.slice(p.ptr).forEach((b, n) => { const part = n || !p.base ? 0 : G.progress(b, p.base).part || 0; for (const [i, q] of G.herbs(b).concat(b.herbs || [], (b.needs || []).filter((z) => /_Herb$/.test(z[0])))) need(i, q * (1 - part)) })
     for (const g of S.goals) if (g.t === 'item' && /_Herb$/.test(g.item)) need(g.item, g.qty)
     return [...l.values()]
   }
@@ -48,12 +48,14 @@ export function createFarm({ S, G, ctx, steers }) {
   /* for the planner: what the plots can bring. null: nothing plants on its own */
   function state() {
     if (!there() || !enabled()) return null; const k = f(), l = plots(), open = l.filter((p) => p.state > 0), realm = (x) => x.realm.isUnlocked; if (!open.length) return null
-    return { on: true, level: k.level, plots: open.length, more: l.filter((p) => !p.state && !p.abyssalLevel).map((p) => [p.level, p.currencyCosts.reduce((n, c) => n + (c.currency === game.gp ? c.quantity : 0), 0)]).sort((a, b) => a[0] - b[0]), grow: recipes().filter(realm).map((a) => ({ item: a.product.id, seed: a.seedCost.item.id, per: k.getRecipeSeedCost(a), yield: harvest(a), ms: k.getRecipeInterval(a), level: a.level, mastery: k.getMasteryLevel(a) })), ready: growing() }
+    /* free: seconds until each plot can be planted. yield: of one harvest now; it grows with the mastery (mxp). back: seeds that come back */
+    const back = (a) => { const n = game.modifiers.getValue('melvorD:farmingSeedReturn', k.getActionModifierQuery(a)); return a.category.returnSeeds && n > 1 ? n / 2 : 0 }
+    return { on: true, level: k.level, xp: k.xp, free: open.map((p) => (p.state === GROWING ? f().getPlotGrowthTime(p) / 1000 : 0)).sort((a, b) => a - b), more: l.filter((p) => !p.state && !p.abyssalLevel).map((p) => [p.level, p.currencyCosts.reduce((n, c) => n + (c.currency === game.gp ? c.quantity : 0), 0)]).sort((a, b) => a[0] - b[0]), grow: recipes().filter(realm).map((a) => ({ item: a.product.id, seed: a.seedCost.item.id, per: k.getRecipeSeedCost(a), yield: harvest(a), back: back(a), ms: k.getRecipeInterval(a), level: a.level, mxp: k.getMasteryXP(a) })), ready: growing() }
   }
   /* herbs of a step: what is there, what grows, and how long the plots need for the rest when they grow nothing else. null: the seeds for it are missing */
   function outlook(i, q) {
     const a = recipes().find((r) => r.product.id === i), n = plots().filter((p) => p.state > 0).length, g = growing().filter((z) => z[0] === i).reduce((s, z) => s + z[2], 0), have = bank().getQty(G.item(i)), miss = Math.max(0, q - have - g); if (!a) return { have, grows: g, miss }
-    const per = f().getRecipeSeedCost(a), rounds = Math.ceil(miss / harvest(a)), seeds = bank().getQty(a.seedCost.item) - (kept().get(a.seedCost.item.id) || 0); return { have, grows: g, miss, seed: a.seedCost.item.id, more: Math.max(0, rounds * per - Math.max(0, seeds)), s: n ? Math.ceil(rounds / n) * f().getRecipeInterval(a) / 1000 : Infinity }
+    const per = f().getRecipeSeedCost(a), rounds = Math.ceil(miss / harvest(a)), seeds = bank().getQty(a.seedCost.item) - (kept().get(a.seedCost.item.id) || 0); return { have, grows: g, miss, seed: a.seedCost.item.id, more: Math.max(0, rounds * per - Math.max(0, seeds)), level: a.level > f().level ? a.level : 0, s: n ? Math.ceil(rounds / n) * f().getRecipeInterval(a) / 1000 : Infinity }
   }
   return { there, enabled, kept, wants, choose, state, outlook, last: () => last }
 }
