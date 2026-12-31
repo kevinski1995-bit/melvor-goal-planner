@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T08:48",
- "stage": "plans",
+ "time": "2026-12-31T08:53",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 5.7,
- "free": 10,
+ "jobs": 4,
+ "load": 7.5,
+ "free": 9,
  "plans": [
-  "08:47:44 mine30     0.912 -> 0.912 h 7 blocks 6342 mine50 0.9",
   "08:48:14 mine40     1.634 -> 1.634 h 10 blocks 5019 near 1.6",
-  "08:48:16 mine50     3.224 -> 3.224 h 14 blocks 2026"
+  "08:48:16 mine50     3.224 -> 3.224 h 14 blocks 2026",
+  "08:48:23 range90    116.140 -> 115.994 h 191 blocks 84 | hoist 0.04/15 omit 0.04/15 strive 0.02/17 sooner 0.02/15 looks 0.01/2 stretch 0.01/20 forgo 0.01/15 later 0.00/0 guards 0.00/0 coins 0.00/1 trim 0.00/1 kitchen 0.0"
  ]
 }
