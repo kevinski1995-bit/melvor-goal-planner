@@ -1,0 +1,7 @@
+0 2026-12-31T04:34:14 machine 34
+jsra s2 | BAD g6 st29_fk | all 90 | first plan only after 41 s
+jsra s2 | STAGES 41 s first 912.57 | 59.4 s better 903.55 | 112.8 s done 902.77
+jsra s2 | g6 st29_fk | all 90 | first slots 67>78>90>104>124 41 s 912.6 h, 3 plans, 902.8 h 745 steps (of the first 20: 2 under a minute, 3 twice) | 114 s
+jsrm s2 |   NOTE 36.3 sow 9.0 s 235.58 -> 235.58 416
+jsrm s2 | STAGES 9.3 s first 232.88 | 40.1 s better 232.68 | 70.3 s better 232.05 | 74.1 s done 232.03
+jsrm s2 | g6 real29b_farm2 | all 70 | first slots 68>69>75>79 9.3 s 232.9 h, 4 plans, 232.0 h 338 steps (of the first 20: 0 under a minute, 3 twice) | 75 s
