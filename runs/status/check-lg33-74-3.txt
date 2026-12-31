@@ -1,0 +1,22 @@
+0 2026-12-31T17:20:35 machine 3
+HOP74 few2 3 81 475
+STAGES 2.6 s first 487.71 | 3.9 s first 487.70 | 34.3 s better 416.75 | 39.3 s done 411.74
+g3 st29_fk | Herblore 99 + Crafting 60 + Prayer 80 + Firemaking 70 | first slots 67>78>82 2.6 s 487.7 h, 4 plans, 411.7 h 229 steps (of the first 20: 4 under a minute, 0 twice) | in 88!: 382.9 -> 391.4 (9.4 s) | 171! slots 82>99: 267.7 -> 284.4 (7.2 s) | 17: 278.9 -> 278.5 (1.3 s) | 4!: 277.3 -> 282.2 (4.9 s) | 126 s
+FOUND in 655 steps: [["same twice",3],["tiny step",2],["collects too much",5],["earns too much",5],["sold, then collected",2],["trains more than needed",6],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.03 %, small steps 4, played after a repair 0, twice 0, slowest first plan 2.6 s, anew 9.4 s, 128 s of CPU
+HOP74 few 16 84 475
+BAD g16 real29b | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first plan only after 31.4 s
+STAGES 31.4 s first 1307.90 | 41.3 s first 1304.47 | 77.4 s done 1279.99
+g16 real29b | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 68>79>91>104>119>133>162 31.4 s 1307.9 h, 3 plans, 1280.0 h 449 steps (of the first 20: 0 under a minute, 1 twice) | 59: 1246.8 -> 1249.8 (35.7 s) | in 48*: 982.9 -> 979.9 (25.8 s) | 167: 851.7 -> 834.3 (18.7 s) | 1*: 831.8 -> 830.7 (6.9 s) | 247 s
+FOUND in 1540 steps: [["two in one slot",424],["bank over full",5],["same twice",21],["tiny step",22],["collects too much",31],["trains more than needed",9],["made for nobody",6]]
+games 1 plans anew 4 bad 1 longer 0 mean change -0.56 %, small steps 0, played after a repair 0, twice 1, slowest first plan 31.4 s, anew 35.7 s, 249 s of CPU
+HOP74 few2 33 101 475
+STAGES 2.2 s first 372.80 | 8.7 s first 378.18 | 29.6 s better 365.01 | 32.9 s done 364.93
+g33 full29_fk | Herblore 99 + Smithing 80 | first slots 68>69>70>71>72>73>74>75>76>82 2.2 s 372.8 h, 4 plans, 364.9 h 155 steps (of the first 20: 0 under a minute, 9 twice) | 4: 364.0 -> 364.0 (3 s) | 4*: 362.1 -> 362.0 (2.6 s) | 2: 361.8 -> 361.8 (2.5 s) | 54*!: 334.6 -> 335.0 (7 s) | 93 s
+FOUND in 718 steps: [["same twice",6],["collects too much",15],["earns too much",4],["trains more than needed",14],["part of a piece",2],["made for nobody",5]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.02 %, small steps 0, played after a repair 0, twice 9, slowest first plan 2.2 s, anew 7 s, 94 s of CPU
+HOP74 pairs 12 107 475
+STAGES 3.6 s first 288.92 | 32.5 s done 288.92
+g12 real29b_fk | Summoning 99 + Woodcutting 99 | first 3.6 s 288.9 h, 2 plans, 288.9 h 100 steps (of the first 20: 1 under a minute, 0 twice) | 2*: 287.5 -> 287.5 (1.7 s) | 16: 281.4 -> 281.4 (1.4 s) | 1*: 281.3 -> 281.3 (1 s) | in 38*!: 252.2 -> 258.7 (2.3 s) | 85 s
+FOUND in 423 steps: [["same twice",27],["collects too much",2],["sold, then collected",2],["trains more than needed",7],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 2.3 s, 87 s of CPU
