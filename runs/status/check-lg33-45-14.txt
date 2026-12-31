@@ -1,0 +1,6 @@
+0 2026-12-31T09:06:48 machine 28
+GAP88 hb 8 31 398
+STAGES 6.4 s first 123.21 | 15.1 s better 120.13 | 23.9 s better 110.03 | 42.5 s better 109.01 | 46.7 s done 108.98
+g8 st29_fk | all 60 | first slots 67>68>74 6.4 s 123.2 h, 5 plans, 109.0 h 285 steps (of the first 20: 1 under a minute, 1 twice) | 2: 108.1 -> 108.1 (2.3 s) | 1: 107.8 -> 107.8 (1.9 s) | in 61!: 87.4 -> 96.8 (7.6 s) | 153 s
+FOUND in 1101 steps: [["same twice",5],["tiny step",9],["collects too much",3],["gloves in stock",3],["made for nobody",9],["sold, then collected",6],["bought for nobody",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 6.4 s, anew 7.6 s, 155 s of CPU
