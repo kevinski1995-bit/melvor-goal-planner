@@ -1,0 +1,12 @@
+0 2026-12-31T14:54:20 machine 9
+CMP68 s99 10 93 449
+STAGES 8 s first 306.22 | 33.3 s better 276.47 | 52.6 s better 274.79 | 70.5 s better 273.98 | 90.4 s better 273.62 | 103.3 s done 273.69
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 8 s, anew 0 s, 105 s of CPU
+CMP68 s99 10 95 449
+STAGES 7.8 s first 305.31 | 32.9 s better 294.17 | 54.2 s better 274.52 | 72.3 s better 273.03 | 95.1 s better 271.04 | 104.3 s done 270.82
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 7.8 s, anew 0 s, 107 s of CPU
+HOP68 few 4 84 455
+STAGES 16.8 s first 1218.37 | 25.5 s first 1216.21 | 32 s better 1205.36 | 43.2 s done 1198.10
+g4 real29b_farm2 | 1x Impending_Darkness + Slayer 60 | first slots 68>81>93>105>113>131 16.8 s 1218.4 h, 4 plans, 1198.1 h 448 steps (of the first 20: 1 under a minute, 1 twice) | 10*: 1195.1 -> 1194.8 (4.5 s) | 87 slots 131>143: 1093.9 -> 1085.2 (12 s) | 1*: 1082.9 -> 1082.5 (5.8 s) | 95! slots 143>124: 839.1 -> 885.8 (18.9 s) | 231 s
+FOUND in 1946 steps: [["two in one slot",249],["same twice",18],["tiny step",42],["collects too much",30],["trains more than needed",25],["bought for nobody",3],["made for nobody",6],["sold, then collected",2],["tool later than it could be",13]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.22 %, small steps 1, played after a repair 0, twice 1, slowest first plan 16.8 s, anew 18.9 s, 232 s of CPU
