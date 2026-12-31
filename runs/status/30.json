@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T15:17",
- "stage": "check",
+ "time": "2026-12-31T15:22",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 5.2,
- "free": 9.5,
+ "jobs": 1,
+ "load": 6,
+ "free": 10,
  "plans": [
-  "14:56:31 agi50      9.739 -> 9.739 h 19 blocks 3763  9.7",
-  "14:57:02 agi60      17.307 -> 17.307 h 25 blocks 1324",
-  "14:57:33 mast_Dragonite_Bar99 92.724 -> 92.309 h 149 blocks 1190 | hoist 0.23/12 stretch 0.16/35 strive 0.01/16 forgo 0.01/5 trim 0.00/0 guards 0.00/0 sooner 0.00/15 later 0.00/0 looks 0.00/0 unload 0.00/0 tidy 0.00/2 om"
+  "14:57:33 mast_Dragonite_Bar99 92.724 -> 92.309 h 149 blocks 1190 | hoist 0.23/12 stretch 0.16/35 strive 0.01/16 forgo 0.01/5 trim 0.00/0 guards 0.00/0 sooner 0.00/15 later 0.00/0 looks 0.00/0 unload 0.00/0 tidy 0.00/2 om",
+  "15:21:05 round 0: 594 goals, 30 s each",
+  "15:21:58 agi70      34.837 -> 34.833 h 39 blocks 1737  34.8"
  ]
 }
