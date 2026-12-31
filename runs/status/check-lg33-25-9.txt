@@ -1,0 +1,6 @@
+0 2026-12-31T04:41:41 machine 9
+jsra s1 | STAGES 16.2 s first 440.16 | 64.7 s better 438.80 | 77.5 s better 428.26 | 91.8 s better 425.37 | 107.3 s done 423.89
+jsra s1 | g9 real29_fk | all 80 | first slots 68>80>96 16.2 s 440.2 h, 5 plans, 423.9 h 523 steps (of the first 20: 2 under a minute, 1 twice) | 108 s
+jsqm s1 | BAD g7 real29b_farm2 | all 99 | first plan only after 42 s
+jsqm s1 | STAGES 42 s first 7789.11 | 76.2 s better 7770.68 | 128.9 s better 7766.82 | 180 s better 7732.22 | 222.5 s better 7731.32 | 256.5 s done 7730.64
+jsqm s1 | g7 real29b_farm2 | all 99 | first slots 68>14>25>39>81>93>105>117>142>168>181>201>213>231>245>263>284>300>333>356>376>407 42 s 7789.1 h, 6 plans, 7730.6 h 2118 steps (of the first 20: 1 under a minute, 2 twice) | 259 s
