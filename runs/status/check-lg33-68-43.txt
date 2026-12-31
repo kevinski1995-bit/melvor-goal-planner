@@ -1,0 +1,14 @@
+0 2026-12-31T15:00:17 machine 7
+CMP68 few2 17 94 455
+STAGES 8.9 s first 251.55 | 32.3 s better 248.92 | 51.4 s better 247.52 | 68.8 s better 238.87 | 77.5 s better 237.54 | 86 s better 237.10 | 101.8 s done 237.10
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 7, slowest first plan 8.9 s, anew 0 s, 104 s of CPU
+HOP68 few2 7 81 455
+STAGES 4.4 s first 264.33 | 19.1 s better 222.88 | 31.8 s better 221.29 | 32.7 s done 221.27
+g7 real29_fk | Herblore 85 + Astrology 99 | first slots 68>79 4.4 s 264.3 h, 4 plans, 221.3 h 97 steps (of the first 20: 0 under a minute, 4 twice) | 2!: 220.5 -> 218.5 (2.1 s) | in 31*! slots 79>68: 208.7 -> 231.6 (4.3 s) | 20*: 188.6 -> 182.3 (0.9 s) | in 1: 182.2 -> 182.2 (0.8 s) | 127 s
+FOUND in 361 steps: [["tiny step",2],["trains more than needed",5],["collects too much",1],["earns too much",3],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.84 %, small steps 0, played after a repair 0, twice 4, slowest first plan 4.4 s, anew 4.3 s, 129 s of CPU
+HOP68 near2 2 85 455
+STAGES 16 s first 6146.70 | 27.8 s first 6146.59 | 138.5 s better 6122.24 | 157.3 s done 6121.16
+g2 st29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 67>80>91>105>137>176>209>221>234>247>266>277>304>329>340>351>364>375>419>431 16 s 6146.7 h, 4 plans, 6121.2 h 2124 steps (of the first 20: 0 under a minute, 2 twice) | 3*: 6120.0 -> 6121.3 (22.2 s) | 337*!: 5433.1 -> 5587.8 (45.9 s) | 1! slots 431>423: 5586.5 -> 5571.9 (47.2 s) | 181*: 5110.7 -> 5116.4 (27.4 s) | 598 s
+FOUND in 9666 steps: [["two in one slot",523],["bank over full",5],["same twice",479],["to and fro",5],["tiny step",178],["collects too much",136],["earns too much",5],["sold, then collected",151],["gloves in stock",2],["made for nobody",39]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.03 %, small steps 0, played after a repair 0, twice 2, slowest first plan 16 s, anew 47.2 s, 600 s of CPU
