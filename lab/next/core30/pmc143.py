@@ -508,7 +508,7 @@ const mixture = goals => {
 }
 /* shipped plans that fit: exact ones, else the next higher and lower level */""")
 r("let milled = null      //","const mixed = new Set()      // for which goals that was tried\nlet milled = null      //")
-r("if (m.alt) take(tried(m.alt)); const old = !!best\n","""if (m.alt) take(tried(m.alt)); const mix = mixture(m.goals), blend = () => { mixed.add(JSON.stringify(m.goals)); try { let p = tried(mix); if (!p) return; const n = p.genes.length / 200; p = P.excess(p, n); p = P.vend(p, n); if (P.forgo) p = P.forgo(p, n).p || p; take(p) } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] mixture', e && e.stack || e) } }; if (mix && !best) blend(); const old = !!best
+r("if (m.alt) take(tried(m.alt)); const old = !!best\n","""if (m.alt) take(tried(m.alt)); const mix = Object.values(m.state.xp).filter(x => x > P.X(30)).length > 4 ? mixture(m.goals) : null, blend = () => { mixed.add(JSON.stringify(m.goals)); try { let p = tried(mix); if (!p) return; const n = p.genes.length / 200; p = P.excess(p, n); p = P.vend(p, n); if (P.forgo) p = P.forgo(p, n).p || p; take(p) } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] mixture', e && e.stack || e) } }; if (mix && !best) blend(); const old = !!best
 """)
 r("    const firsts = g => { const F = T.firsts || {}, G =","    if (mix && old && !torn && !mixed.has(JSON.stringify(m.goals))) { const was = best; blend(); if (best !== was) { long = best.genes.length > 450; post('better'); await pause(); if (me !== run) return } }\n    const firsts = g => { const F = T.firsts || {}, G =")
 open(p,'w').write(s); print('ok')

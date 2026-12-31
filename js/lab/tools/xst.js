@@ -1,0 +1,4 @@
+'use strict'
+/* node xst.js <js/> <plans dir> <goal>: a stored plan of a new character for the tools x_*.js (XP=<tool>) */
+const [, , J, D, g] = process.argv, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), H = 3600; T.loot = T.stock = 1800; const C = new Conv(T), d = JSON.parse(fs.readFileSync(`${D}/${g}.json`)), G = T.goals[d.goal], P = new Search(T, G, 1); P.loot = d.loot ?? G.loot ?? 1800; P.estimate(); const p = P.plan(d.genes.map(x => C.from(x))); if (!P.repair(p, Infinity, 0, 300)) { console.log('does not play', JSON.stringify(p.why)); process.exit() }
+const out = (...a) => console.log(a.join(' ')); out(g, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes'); require(process.env.XP)({ P, p, T, out, H, nm: i => T.items[i], I: { C: () => C }, f: v => (v / H).toFixed(2), d })

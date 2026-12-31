@@ -1,0 +1,6 @@
+/* how long one replay of a plan takes, and what of it goes into the plots */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = 0; const p = P.plan(d.plan.genes.map(x => WC.from(x))); P.slims = false; P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots'))
+  const ok = P.repair(p, Infinity, 0, 0); out('plan', ok, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes', p.why ? JSON.stringify([p.why.kind, T.items[p.why.what], p.why.k]) : ''); if (!ok) { P.repair(p, Infinity, 0, 900); out('after repair', (p.T / H).toFixed(2)) }
+  let calls = 0, ms = 0; const reap = P.reap; const time = f => { const t = process.hrtime.bigint(); f(); return Number(process.hrtime.bigint() - t) / 1e6 }; const a = []; for (let n = 0; n < 12; n++) a.push(time(() => P.simulate(p, 0, Infinity))); P.reap = function (...x) { calls++; const t = process.hrtime.bigint(), r = reap.apply(this, x); ms += Number(process.hrtime.bigint() - t) / 1e6; return r }; P.simulate(p, 0, Infinity); out('replay ms', a.slice(4).map(x => x.toFixed(1)).join(' '), 'reap calls', calls, 'ms', ms.toFixed(2))
+}

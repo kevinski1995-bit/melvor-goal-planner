@@ -110,7 +110,7 @@ class Core {
       this.fights = this.sc = this.xc = this.gene = this.steps = this.course = this.FM = this.goal = this.gItem = this.gXp = this.keep = this.noBuy = this.lev_ = this.lying = this.place = this.holds = this.meals = this.stack = this.worn_ =
       this.slotp = this.more = this.tokenI = this.giver = this.lapC = this.autoS_ = this.dishes_ = this.shelter_ = this.wards_ = this.tc = this.tl_ = this.turn_ = this.mc = this.lv_ = this.eqs_ = this.eqi_ = this.wo_ = this.need_ =
       this.regrow_ = this.brawls = this.piles = this.spw = this.daze_ = this.extraW = this.rough = this.eqAt = this.priceM = this.s = this.under = this.lent = this.less = this.rng = this.start_ = this.temp = this.keen = this.thrift =
-      this.asked_ = this.blends_ = this.slims = this.beat = this.cushion = this.give = this.block = this.t0 = this.spill = this.keys = this.src_ = this.live_ = this.gearC = this.garb = this.due = this.upto = this.stings = this.thorns = this.boostsOf =
+      this.seeded_ = this.asked_ = this.blends_ = this.slims = this.beat = this.cushion = this.give = this.block = this.t0 = this.spill = this.keys = this.src_ = this.live_ = this.gearC = this.garb = this.due = this.upto = this.stings = this.thorns = this.boostsOf =
       this.agiB = this.tries = this.stat_ = this.usesOf = this.food = this.stamp = this.usl = this.usedAt_ = this.loot = this.won = this.prize = this.fixed_ = this.mains_ = this.limited_ = this.meal = this.ward = this.side = this.pre_ =
       this.was_ = this.did = this.lifted = this.dawn_ = this.floor_ = this.raw_ = this.firm_ = this.lease = this.worths = this.brings_ = this.lies_ = this.paid_ = this.wage_ = this.slims_ = this.mast_ = this.ord_ = this.cooks_ = this.flesh_
       = this.age_ = this.tab = this.ci = this.cb = this.cm = this.cg = this.cf = this.fill_ = this.mway = this.mcost = this.finite = this.finiteOpen = this.finiteTrue = this.coals_ = this.typ_ = this.gates = this.alive_ = this.fights_ = this.byItem =
@@ -120,8 +120,8 @@ class Core {
       this.swell = this.fresh_ = this.whole_ = this.sifted = this.sifts = this.fronted = this.dusted = this.outs = this.least_ = this.leap_ = this.limits_ = this.vended = this.knits = this.others = this.held_ = this.exceeded = this.rest_ =
       this.gone_ = this.weighed = this.unloaded = this.devoured = this.yield_ = this.kind_ = this.hasty = this.trainable = this.geared = this.tools = this.gathered = this.twins_ = this.banked_ = this.banked = this.sum_ = this.madeof_ =
       this.earnt_ = this.gloveless_ = this.worn_out = this.swift_ = this.paying_ = this.fore = this.fores_ = this.fronts = this.hoard_ = this.deferred = this.sheds = this.shunned_ = this.waited = this.lazes = this.tidied = this.roomed = this.early_ = this.prime_ = this.hoisted = this.usual_ = this.just_ = this.trod = this.queue_ = this.lines = this.mix = this.par = this.arranged =
-      this.span_ = this.fits_ = this.led = this.remade_ = this.quest_ = this.curbs_ = this.bided_ = this.vista_ = this.menus_ = this.netto = this.bym_ = this.pb_ = this.paid = this.byhand_ = this.stances_ = this.restyle_ = this.styled_ = this.vied = this.zeal_ = this.barred = this.part = this.renounced =
-      this.grain = this.armed = this.fought = this.vying = this.guides = this.near_ = this.worns_ = this.bones_ = this.foes_ = this.rival_ = this.wearq_ = this.mp_ = this.leavings_ = this.capes_ = this.capeoff = this.unspent_ = this.rationed = this.mill = this.fresher = this.farm = this.tilth = this.hour_ = this.past = this.sows_ = undefined
+      this.span_ = this.fits_ = this.led = this.remade_ = this.quest_ = this.curbs_ = this.bided_ = this.vista_ = this.gleaned_ = this.tonics_ = this.kinds_ = this.like_ = this.menus_ = this.netto = this.bym_ = this.pb_ = this.paid = this.byhand_ = this.stances_ = this.restyle_ = this.styled_ = this.vied = this.zeal_ = this.barred = this.part = this.renounced =
+      this.grain = this.armed = this.fought = this.vying = this.guides = this.near_ = this.worns_ = this.bones_ = this.foes_ = this.rival_ = this.wearq_ = this.mp_ = this.leavings_ = this.capes_ = this.capeoff = this.unspent_ = this.rationed = this.mill = this.fresher = this.farm = this.tilth = this.air_ = this.flush = this.brews_ = this.hour_ = this.past = this.sows_ = undefined
     this.T = link(T); sown(T); const nI = T.items.length, nS = T.skills.length; this.xpt = Float64Array.from(T.xpt); this.tilth = 0.3; this.past = 0; this.farm = T.farm ? this.fields(T.farm) : null
     this.nI = nI; this.nS = nS; this.nM = T.mids.length; this.nF = T.marks.length; this.nB = T.boosts.length
     /* summoning: a second mark can only be found once a tablet of the familiar was found. st.marks: up to 1 the first mark (1 = found, no tablet yet), more than 1 once a tablet was made. Mastery says nothing about it, the pool can pay for it before.
@@ -173,8 +173,9 @@ class Core {
     this.goal = g; for (const [s, x] of g.fill || []) if (!(x <= this.cap[s] * Math.max(1, this.brim[s]) + 1e-3)) throw new Error(`the mastery pool of ${this.T.skills[s]} never holds ${x}`)
     this.gItem = new Float64Array(this.nI); for (const [i, q] of g.items) this.gItem[i] = q
     this.gXp = new Float64Array(this.nS); for (const [s, x] of g.xp) this.gXp[s] = x
+    if (this.farm) { const H = this.brewer, made = new Set(); for (const a of this.T.acts) if (a.skill === H) for (const z of a.out || []) made.add(z[0]); this.brews_ = this.gXp[H] > 0 || (g.mxp || []).some(z => this.T.mskill[z[0]] === H) || (g.fill || []).some(z => z[0] === H) || g.items.some(z => this.leaf[z[0]] || made.has(z[0])); this.tilth = this.brews_ ? 0.3 : 0.01 }      // (does the goal ask for Herblore or for herbs?)
     this.keep = new Float64Array(this.nI); for (const i of [...this.T.keep, ...this.T.read || []]) this.keep[i] = 1
-    for (const [i, q] of g.items) this.keep[i] = Math.max(q, this.keep[i]); for (const [i] of this.T.gloves) this.keep[i] = BIG; for (let i = 0; i < this.nI; i++) if (this.grain[i]) this.keep[i] = BIG
+    for (const [i, q] of g.items) this.keep[i] = Math.max(q, this.keep[i]); for (const [i] of this.T.gloves) this.keep[i] = BIG; for (let i = 0; i < this.nI; i++) if (this.grain[i]) this.keep[i] = BIG; if (this.farm && this.brews_) for (const i of this.farm.of.keys()) this.keep[i] = BIG      // (herbs: every one that is sold has to grow once more)
     this.noBuy = new Uint8Array(this.nB); for (const b of g.buy || []) this.noBuy[b] = 1
   }
   glovePrice(st, i) { return this.glove.get(i)[1] * (this.permit >= 0 && st.items[this.permit] >= 1 ? 0.9 : 1) }
@@ -233,7 +234,8 @@ class Core {
     const T = this.T, on = F.on !== false, ix = x => typeof x === 'number' ? x : T.items.indexOf(x), of = new Map(), lv = x => this.level(x), l = (on && F.grow || []).map(g => ({ ...g, i: ix(g.item), seed: ix(g.seed) })).filter(g => g.i >= 0 && g.seed >= 0 && g.yield > 0 && g.ms > 0), when = this.risen(F, l), late = g => g.level > F.level ? when(g.level) : 0
     l.forEach((g, j) => { const L = lv(g.mxp || 0), shape = M => (5 + 0.4 * M) * (M >= 99 ? 1.2 : 1); if (late(g) < 2e7) of.set(g.i, { j, from: late(g), seed: g.seed, per: g.per || 2, x: g.mxp || 0, at: M => ({ y: g.yield * shape(M) / shape(L), s: g.ms / 1000 * (M >= 99 && L < 99 ? 0.9 : 1), b: M > 15 ? (M + (M >= 99 ? 21 : 0)) / 30 : 0 }), Y: [0], B: [0], S: [] }) })
     const f = [...on && F.free || [], ...on && (F.free || []).length ? (F.more || []).filter(z => z[0] > F.level).map(z => when(z[0])).filter(t => t < 2e7) : []].map(x => Math.max(0, +x || 0)).sort((a, b) => a - b), mean = l.length ? l.reduce((t, g) => t + lv(g.mxp || 0), 0) / l.length : 1
-    return { of, base: 20 * mean / 99, start: { f, n: l.map(() => 0), s: l.map(() => -1), d: (F.ready || []).map(z => [+z[1] || 0, ix(z[0]), +z[2] || 0]).filter(z => z[1] >= 0 && z[2] > 0), o: null } }
+    const base = 20 * mean / 99, d = (F.ready || []).map(z => [+z[1] || 0, ix(z[0]), +z[2] || 0, 0]).filter(z => z[1] >= 0 && z[2] > 0).sort((a, b) => a[0] - b[0]); for (const z of d) { const g = of.get(z[1]); if (!g) continue; const M = lv(g.x), { s, b } = g.at(M); z[3] = b; g.x += (base + 2.4 * M) * s * z[2] / 6000 }
+    return { of, base, start: { f, n: l.map(() => 0), s: l.map(() => []), d, o: null } }
   }
   /* seconds until Farming has a level, if the plots for herbs always grow what gives them the most experience, and everything else goes on as it does (F.rate: its experience per second). A tenth longer, for the seeds have to be there first */
   risen(F, l) {
@@ -247,23 +249,47 @@ class Core {
   tended(z, n) {
     while (z.S.length < n) { const M = this.level(z.x), { y, s, b } = z.at(M), k = z.S.length; z.S.push(s); z.Y.push(z.Y[k] + y); z.B.push(z.B[k] + z.per - b); z.x += (this.farm.base + 2.4 * M) * s * y / 6000 }
   }
-  /* herb i up to `need` pieces from the plots, as far as they could be ripe at time t: with the plots as they were left by what was asked for before, and with seeds. true: some came. st.fm: f = when each plot is empty again, n = harvests of each herb so far, s = since when there are seeds of it (-1: none yet), d = crops that stood there at the start, o = the list
-     for whoever plants: [what came before, herb, pieces, harvests, first planted, ripe, asked for]. Nothing in it is ever written to */
+  /* herb i up to `need` pieces from the plots, as far as they could be ripe at time t: with the plots as they were left by what was asked for before, and with the seeds that were there when they are planted. true: some came. st.fm: f = when each plot is empty again, n = harvests of each herb so far,
+     s = since when there are how many of its seeds (see sprout), d = crops that stood there at the start, o = the list for whoever plants: [what came before, herb, pieces, harvests, first planted, ripe, asked for]. Nothing in it is ever written to */
   reap(st, i, need, t) {
-    let m = st.fm; const h = st.items[i]; if (!m || !(need > h + 1e-9)) return false; if (m.d.length) { let q = 0; const d = m.d.filter(z => z[1] !== i || z[0] > t || (q += z[2], false)); if (q > 0) { st.items[i] += q; m = st.fm = { ...m, d } } }
-    const z = this.farm.of.get(i), want = need - st.items[i]; if (!z || !(want > 1e-9) || m.s[z.j] < 0 || !m.f.length) return st.items[i] > h + 1e-9
-    const n0 = m.n[z.j], from = Math.max(m.s[z.j], z.from), G = m.f.map(x => Math.max(x, from)); this.tended(z, n0 + 1); const s = z.S[n0], can = T => { let c = 0; for (const x of G) if (T - x > s * (1 - 1e-9)) c += Math.floor((T - x) / s + 1e-9); return c }; const all = can(t); if (!all) return st.items[i] > h + 1e-9
-    let k = 0; const a = st.items[z.seed] - this.saved(z); this.tended(z, n0 + Math.min(all, 5000)); while (k < all && k < 5000 && z.Y[n0 + k] - z.Y[n0] < want && a - (z.B[n0 + k] - z.B[n0]) >= z.per - 1e-6) k++; if (!k) return st.items[i] > h + 1e-9
-    let T1 = t; if (k < all) { let lo = 0; for (let n = 0; n < 40; n++) { const x = (lo + T1) / 2; if (can(x) >= k) T1 = x; else lo = x } } const c = G.map(x => T1 - x > s * (1 - 1e-9) ? Math.floor((T1 - x) / s + 1e-9) : 0); let over = c.reduce((p, q) => p + q, 0) - k; for (const n of G.map((x, n) => n).sort((p, q) => G[q] + c[q] * s - G[p] - c[p] * s)) if (over > 0 && c[n]) { c[n]--; over-- }
-    const got = z.Y[n0 + k] - z.Y[n0], first = Math.min(...G.filter((x, n) => c[n])), n1 = m.n.slice(); n1[z.j] += k; st.items[i] += got; st.items[z.seed] = Math.max(0, st.items[z.seed] - (z.B[n0 + k] - z.B[n0]))
-    st.fm = { f: G.map((x, n) => c[n] ? x + c[n] * s : m.f[n]).sort((p, q) => p - q), n: n1, s: m.s, d: m.d, o: [m.o, i, got, k, first, Math.max(...G.map((x, n) => c[n] ? x + c[n] * s : 0)), t] }; if (this.usl) this.note(i); return true
+    let m = st.fm; const h = st.items[i], z = this.farm.of.get(i); if (!m || !(need > h + 1e-9)) return false; if (m.d.length) {
+      const d = []; let q = 0, l = z ? m.s[z.j] : null; for (const y of m.d) if (y[1] !== i || y[0] > t) d.push(y); else { q += y[2]; if (z && y[3] > 0) { l = this.regained(z, l, y[0], y[3], st.items[z.seed] - this.saved(z)); st.items[z.seed] += y[3] } }
+      if (q > 0) { st.items[i] += q; const s = m.s.slice(); if (z) s[z.j] = l; m = st.fm = { ...m, d, s } } }
+    const want = need - st.items[i], L = z ? m.s[z.j] : [], N = m.f.length; if (!L.length || !(want > 1e-9) || !N) return st.items[i] > h + 1e-9
+    const n0 = m.n[z.j], a = st.items[z.seed] - this.saved(z), x = m.f.slice(), ends = [], top = t + 1e-6; this.tended(z, n0 + 1); const b0 = z.B[n0], y1 = z.Y[n0] + want; let k = 0, r = 0, e = 0, now = Math.max(L[0], z.from), lo = Infinity, hi = 0      // plot by plot. k: harvests planted, r: of them ripe, e: seeds since then, now: when the next one is planted
+    while (k < 5000 && z.Y[n0 + k] < y1) {
+      let n = 0; for (let j = 1; j < N; j++) if (x[j] < x[n]) n = j; if (x[n] > now) now = x[n]; if (z.S.length < n0 + k + 2) this.tended(z, n0 + k + 64)
+      while (now < top) { while (e + 2 < L.length && L[e + 2] <= now) e += 2; while (r < k && ends[r] <= now + 1e-6) r++; if (Math.min(L[e + 1], a) - z.B[n0 + r] + b0 - z.per * (k - r) >= z.per - 1e-6) break; now = Math.min(r < k ? ends[r] : Infinity, e + 2 < L.length ? L[e + 2] : Infinity) }      // no seed: until the next harvest, or until some come
+      const y = now + z.S[n0 + k]; if (!(y <= top)) break; x[n] = y; ends.push(y); k++; if (now < lo) lo = now; if (y > hi) hi = y
+    } if (!k) return st.items[i] > h + 1e-9
+    const got = z.Y[n0 + k] - z.Y[n0], used = z.B[n0 + k] - b0, n1 = m.n.slice(), s1 = m.s.slice(); n1[z.j] += k; st.items[i] += got; st.items[z.seed] = Math.max(0, st.items[z.seed] - used)
+    if (used < 0) s1[z.j] = this.regained(z, L, hi, -used, a); else { const o = s1[z.j] = []; for (let e = 0; e < L.length; e += 2) { const q = Math.min(L[e + 1], a) - used; if (q >= z.per - 1e-9 && !(o.length && q <= o[o.length - 1])) o.push(L[e], q) } }
+    st.fm = { f: x.sort((p, q) => p - q), n: n1, s: s1, d: m.d, o: [m.o, i, got, k, lo, hi, t] }; if (this.usl) this.note(i); return true
   }
-  /* seeds that the goal asks for are not planted */
-  saved(z) { return this.gItem ? this.gItem[z.seed] || 0 : 0 }
-  /* since when there are seeds of each herb */
-  sprout(st, t) { const m = st.fm; let s = null; for (const z of this.farm.of.values()) if (m.s[z.j] < 0 && st.items[z.seed] - this.saved(z) >= z.per - 1e-9) (s ||= m.s.slice())[z.j] = t; if (s) st.fm = { ...m, s } }
+  /* b more seeds of the herb z from the time t on, in its list l (see sprout). q: how many there are, if the list is empty */
+  regained(z, l, t, b, q) {
+    let o = [], w = l.length ? 0 : q, on = false; for (let e = 0; e <= l.length; e += 2) { const end = e === l.length; if (!on && (end || l[e] >= t)) { on = true; if ((end || l[e] > t) && w + b >= z.per - 1e-9) o.push(t, w + b) } if (!end) { w = l[e + 1]; o.push(l[e], on ? w + b : w) } }
+    if (o.length > 100) { const y = [o[0], o[1]]; for (let e = 2; e < o.length; e += 2) if (e === o.length - 2 || o[e + 1] >= 1.2 * y[y.length - 1]) y.push(o[e], o[e + 1]); o = y } return o
+  }
+  /* seeds that the goal asks for are not planted, unless they come back in heaps (flush) */
+  saved(z) { return this.gItem && !(this.flush && this.flush.has(z.seed)) ? this.gItem[z.seed] || 0 : 0 }
+  /* things the goal asks for that come in heaps with another one it asks for: 100 Barrentoe Seeds from Bob the Farmer bring thousands of Garum Seeds. (once, from the start of the plan) */
+  flushed(st) {
+    const L = this.goal.items.map(([i, q]) => [i, q - st.items[i]]), F = this.flush = new Set(); this.prices(st); if (L.length > 1) { const own = new Set([...this.farm.of.values()].map(z => z.seed)), R = this.T.acts.filter(a => a.kind === 'thieving').map(a => { const r = this.rec(st, a, 0, []), m = new Map(); if (r) for (let n = 0; n < r.n; n++) if (r.iq[n] > 0) m.set(r.it[n], (m.get(r.it[n]) || 0) + r.iq[n]); return m })
+      for (const [i, q] of L) if (q > 0) { let b = null, v = 0; for (const m of R) if ((m.get(i) || 0) > v) { v = m.get(i); b = m } if (b) for (const [j, w] of this.goal.items) if (j !== i && own.has(j) && (b.get(j) || 0) * q / v > 3 * w) F.add(j) } }
+  }
+  /* since when there are how many seeds of each herb: [time, seeds, time, seeds, ..], both rising. The last pair is what there is now; of those before only the ones that made a difference (a fifth more). What a step brings comes bit by bit while it runs (s0, t0: before it) */
+  sprout(st, t, s0, t0) {
+    const m = st.fm; let s = null; for (const z of this.farm.of.values()) {
+      const a = st.items[z.seed] - this.saved(z), l = m.s[z.j], n = l.length, q = n ? l[n - 1] : 0; if (!(a >= z.per - 1e-9 && a > q + 1e-6)) continue; const o = n > 2 && q < 1.2 * l[n - 3] + 0.5 ? l.slice(0, n - 2) : l.slice()
+      if (s0 && t - t0 > 600) { const b = Math.max(q, s0.items[z.seed] - this.saved(z)); if (a - b > 1) for (const f of [0.125, 0.25, 0.5]) { const x = b + f * (a - b); if (x >= z.per && x > (o.length ? 1.2 * o[o.length - 1] : 0)) o.push(t0 + f * (t - t0), x) } }
+      o.push(t, a); (s ||= m.s.slice())[z.j] = o
+    } if (s) st.fm = { ...m, s }
+  }
+  /* how much the time of the plots counts at time t: next to nothing as long as all that is asked for from then on lies ripe for hours (air_, from furrow: t = when something is asked for, a = the least time that it and all later things lie there, d = when that is enough) */
+  hurried(t) { const A = this.air_; if (!A) return 1; let lo = 0, hi = A.t.length; while (lo < hi) { const m = (lo + hi) >> 1; if (A.t[m] < t) lo = m + 1; else hi = m } return lo < A.t.length ? Math.max(0.03, 1 - A.a[lo] / A.d) : 0.03 }
   /* seconds of the plan that one piece of herb i costs, if the plots are what everything waits for (tilth: how much of that is so) */
-  tilled(z, st) { const m = st.fm || this.farm.start; if (!m.f.length || z.from > (st.hr || 0) + 3600) return BIG; const n = m.n[z.j]; this.tended(z, n + 1); return this.tilth * z.S[n] / ((z.Y[n + 1] - z.Y[n]) * m.f.length) + 0.02 }
+  tilled(z, st) { const m = st.fm || this.farm.start; if (!m.f.length || z.from > (st.hr || 0) + 3600) return BIG; const n = m.n[z.j]; this.tended(z, n + 1); return this.tilth * this.hurried(st.hr || 0) * z.S[n] / ((z.Y[n + 1] - z.Y[n]) * Math.min(m.f.length, Math.max(1, (st.items[z.seed] - this.saved(z)) / z.per))) + 0.02 }
   /* copy of a state. free is shared until one of the two writes to it (see mine) */
   copy(s) {
     const B = this.nB, h = s.hold; let b; if (s.ab) b = s.ab.slice(0); else { b = new ArrayBuffer(2 * B); new Uint8Array(b, 0, B).set(s.own); new Uint8Array(b, B, B).set(s.bt || this.standing(s)) }

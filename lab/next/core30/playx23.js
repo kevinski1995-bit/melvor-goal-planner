@@ -1,0 +1,6 @@
+/* what one gene of a plan changes: items before and after. J=<gene> */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), mk = (state, genes, begun) => { WT.farm = state.farm || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; const p = P.plan(genes.map(x => WC.from(x))); P.slims = false; P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); return [P, p] }
+  const [P, p] = mk(d.state, d.plan.genes, d.plan.begun), ok = P.repair(p, Infinity, 0, 0); out('plan', ok, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes'); if (!ok) return
+  for (const J of process.env.J.split(',').map(Number)) { const [t0, a] = p.snap[J], [t1, b] = p.snap[J + 1]; out('gene', J, JSON.stringify(p.genes[J]).slice(0, 200), ((t1 - t0) / H).toFixed(2), 'h'); T.items.forEach((s, i) => { const x = b.items[i] - a.items[i]; if (Math.abs(x) > 0.5) out('   ', s, a.items[i].toFixed(1), '->', b.items[i].toFixed(1)) }); out('   gp', Math.round(a.gp), '->', Math.round(b.gp), 'uses', [...(p.uses[J] || [])].map(i => T.items[i]).join(' ').slice(0, 300)); const L = p.logs && p.logs[J]; if (L) out('   log', JSON.stringify(L).slice(0, 500)) }
+}

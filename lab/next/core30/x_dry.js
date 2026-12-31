@@ -1,0 +1,10 @@
+'use strict'
+/* a plan with farm: all potions out of it first, brewing for the experience to the end (sow), then what pays comes back (tonics). LOW=<level>: only potions whose brewing needs at least that level of Herblore at the time; OUT= the plan */
+module.exports = ({ P, p, T, out, H }) => {
+  const f = v => (v / H).toFixed(2), secs = +(process.env.SECS || 20), t0 = Date.now(), el = () => ((Date.now() - t0) / 1000).toFixed(1) + ' s', same = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null); let n = 0
+  const strip = x => { if (x.k !== 'do' || x.a === 'AGI' || !x.c) return x; const a = P.act(x.a); if (a.kind === 'combat') { const v = P.vars[x.c]; if (!(v.pot >= 0)) return x; n++; return { ...x, c: P.vary(v, { pot: -1 }) } } if (!a.combos) return x; const c = a.combos[x.c]; if (!c || !c.pot) return x; const y = a.combos.findIndex(z => !z.pot && same(z.tabs, c.tabs) && z.gl === c.gl && same(z.cons, c.cons) && (z.bf || 0) === (c.bf || 0)); if (y < 0) { out('no twin', x.a, c.name); return x } n++; return { ...x, c: y } }
+  const pots = new Set(T.items.map((s, i) => [s, i]).filter(z => /_Potion_(I|II|III|IV)$/.test(z[0])).map(z => z[1])); let q = P.clone(p); q.genes = p.genes.map(strip).filter(x => !(x.k === 'do' && x.a !== 'AGI' && x.u[0] === 'have' && pots.has(x.u[1]))); out('stripped', n, 'steps, genes', p.genes.length, '->', q.genes.length)
+  P.due = 0; if (!P.repair(q, 1.5 * p.T, 0, 1500)) { out('no repair', JSON.stringify(P.why).slice(0, 200)); return } out('bare', f(p.T), '->', f(q.T), el()); q = P.excess(q, 2); out('excess', f(q.T), el())
+  for (let i = 0; i < 2; i++) { P.sows_ = undefined; const r = P.sow(q, secs); out('sow', f(r.T), r.genes.length, el(), P.sows_ ? [...P.sows_.keys()].join(' | ') : ''); if (r === q) break; q = r }
+  q = P.excess(q, 2); q = P.vend(q, 3); q = P.forgo(q, 5).p || q; out('polished', f(q.T), el()); const w = +(process.env.TSECS || 15); P.due = Date.now() + 3000 * w; q = P.tonics(q, w); P.due = 0; out('tonics', f(q.T), el())
+  if (process.env.DIFF) require('/tmp/m17/hours.js')(P, p, q, out, +process.env.DIFF); if (process.env.OUT) global.kept_ = q }

@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""p83g.py <js folder>: (on js83f) the plots, two faults: crops that stand there when a plan begins give back seeds too (without them every new plan of a running game had none left and stole its herbs), and with few seeds only so many plots can grow at the same time"""
+import sys
+D=sys.argv[1].rstrip('/')+'/'
+def r(f,a,b,n=1):
+    s=open(D+f).read(); assert s.count(a)==n,(f,a[:70],s.count(a)); open(D+f,'w').write(s.replace(a,b))
+r('core.js',"d: (F.ready || []).map(z => [+z[1] || 0, ix(z[0]), +z[2] || 0]).filter(z => z[1] >= 0 && z[2] > 0), o: null } }","d: (F.ready || []).map(z => { const g = of.get(ix(z[0])); return [+z[1] || 0, ix(z[0]), +z[2] || 0, g ? g.at(lv(g.x)).b : 0] }).filter(z => z[1] >= 0 && z[2] > 0), o: null } }")
+r('core.js',"if (m.d.length) { let q = 0; const d = m.d.filter(z => z[1] !== i || z[0] > t || (q += z[2], false)); if (q > 0) { st.items[i] += q; m = st.fm = { ...m, d } } }",
+"if (m.d.length) { let q = 0, b = 0, t0 = t; const d = m.d.filter(z => z[1] !== i || z[0] > t || (q += z[2], b += z[3], t0 = Math.min(t0, z[0]), false)); if (q > 0) { st.items[i] += q; m = st.fm = { ...m, d }; const z = this.farm.of.get(i); if (z && b > 0) { st.items[z.seed] += b; if (m.s[z.j] < 0 && st.items[z.seed] - this.saved(z) >= z.per - 1e-9) { const s = m.s.slice(); s[z.j] = t0; m = st.fm = { ...m, s } } } } }")
+r('core.js',"this.tended(z, n0 + 1); const s = z.S[n0], can = T =>","this.tended(z, n0 + 1); const s = z.S[n0], a = st.items[z.seed] - this.saved(z), few = Math.floor(a / z.per + 1e-6); if (few < 1) return st.items[i] > h + 1e-9; if (few < G.length) { const g = 1 - (z.B[n0 + 1] - z.B[n0]) / z.per; for (let n = few; n < G.length; n++) G[n] = g > 1.02 ? G[n] + s * Math.ceil(Math.log((n + 1) / few) / Math.log(g)) : 1e15 } const can = T =>")      # few: so many plots at once, more as the seeds multiply
+r('core.js',"let k = 0; const a = st.items[z.seed] - this.saved(z); this.tended(z, n0 + Math.min(all, 5000));","let k = 0; this.tended(z, n0 + Math.min(all, 5000));")
+r('core.js',"return this.tilth * z.S[n] / ((z.Y[n + 1] - z.Y[n]) * m.f.length) + 0.02 }","return this.tilth * z.S[n] / ((z.Y[n + 1] - z.Y[n]) * Math.min(m.f.length, Math.max(1, (st.items[z.seed] - this.saved(z)) / z.per))) + 0.02 }")
+r('search.js',"seedling(z, st, herbs) { const n0 = (st.fm || this.farm.start).n[z.j]; let n = n0, q = 0; do { if (z.Y.length <= n + 1) this.tended(z, n + 32); q = Math.max(q, z.B[n] - z.B[n0] + z.per); n++ }","seedling(z, st, herbs) { const n0 = (st.fm || this.farm.start).n[z.j], N = this.farm.start.f.length; let n = n0, q = 0; do { if (z.Y.length <= n + 1) this.tended(z, n + 32); q = Math.max(q, z.B[n] - z.B[n0] + z.per * Math.min(N, n - n0 + 1)); n++ }")

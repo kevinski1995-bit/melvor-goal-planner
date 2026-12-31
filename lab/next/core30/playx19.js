@@ -1,0 +1,5 @@
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = 0; P.each = 900; P.estimate(); P.slims = false; P.temp = 4; const p = P.plan(P.stale(d.plan.genes.map(x => WC.from(x)), P.start_, false)), ch = P.choose; let n = 0
+  P.choose = function (st, l, amt, ...r) { const z = ch.call(this, st, l, amt, ...r); if (l.of && l.of[0] === 'marks' && n++ < 3) { out('choose marks', l.of[1], 'amt', amt, 'WC xp', Math.round(st.xp[14]), 'picked', z && this.named(z[0]) + (z[3] ? '#' + z[3] : ''), 'temp', this.temp, 'sway', this.sway); for (const y of [...l].sort((a, b) => a[1] + this.ulock(st, a[2]) - b[1] - this.ulock(st, b[2])).slice(0, 9)) out('    ', this.named(y[0]) + (y[3] ? '#' + y[3] : ''), 's', Math.round(y[1]), 'unlock', Math.round(this.ulock(st, y[2])), 'reqs', JSON.stringify(y[2]).slice(0, 80)) } return z }
+  P.repair(p, Infinity, 0, 2)
+}

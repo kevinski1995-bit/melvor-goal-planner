@@ -1,0 +1,8 @@
+/* the rest of a running plan (DUMP form) repaired from its real state, then `sow` alone (SECS=), with its tries */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = 0; P.estimate()
+  const nm = g => g ? g.k === 'do' ? g.a.split(':').slice(-2).join(':') + (g.c ? '#' + g.c : '') + '>' + g.u.map(y => typeof y === 'number' && y > 100 ? Math.round(y) : y).join(',') : JSON.stringify(g).slice(0, 60) : 'end'
+  let p = P.plan(d.plan.genes.map(x => WC.from(x))); P.slims = false; P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); let t = Date.now(); const ok = P.repair(p, Infinity, 0, 60); out('was', (d.plan.seconds / H).toFixed(2), 'h, repaired', ok, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes', Date.now() - t, 'ms')
+  const rep = P.repair; let lv = 0; P.repair = function (q, lim, from, fx, ...r) { const t1 = Date.now(); lv++; const o = rep.call(this, q, lim, from, fx, ...r); lv--; if (!lv && fx > 100) out('   try', o, o ? (q.T / H).toFixed(2) : q.why ? `${q.why.kind} ${T.items[q.why.what] || q.why.what} k ${q.why.k} at ${q.snap[q.why.k] ? (q.snap[q.why.k][0] / H).toFixed(1) : '?'}` : 'late', Date.now() - t1, 'ms sow', q.genes.filter(x => x.k === 'sow').map(x => T.items[x.i].slice(8, -5) + ' ' + x.n).join(' ')); return o }
+  for (let i = 0; i < +(process.env.N || 3); i++) { t = Date.now(); const q = P.sow(p, +(process.env.SECS || 8)); out('sow', i, (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), 'h', Date.now() - t, 'ms'); if (q === p) break; p = q }
+}

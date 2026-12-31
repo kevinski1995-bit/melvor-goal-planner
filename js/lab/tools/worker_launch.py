@@ -312,7 +312,7 @@ r("[0, 4, 18, 30, 35, 55, 60]", "[0, 3, 9, 15, 18, 28, 30]")
 # (jilt: a Chapeau Noir that was not found would take ten hours more: 121.3 h with it, 114.8 without; 2.5 s were not enough for its 300 steps), before it is judged whether the plan has fallen apart (exfit.js, 36 cases that got longer: 243 -> 104 h, 65 -> 3.6, 31.5 -> 27.7, 99.8 -> 87.9, .. in two or three seconds)
 r("    const torn = m.was > 0 &&", """    let said = false; if (old && m.was > 0 && best.T > 1.002 * m.was + 30) { if (best.T <= 1.3 * m.was + 60) { long = best.genes.length > 300; post('first'); said = true; await pause(); if (me !== run) return }
       const w = Math.min(10, Math.max(2.5, best.genes.length / 50)); P.due = Date.now() + 3000 + 1000 * w; try { let p = best; if (p.genes.length <= 300) p = P.tidy(P.cutback(P.excess(p, 0.6), 1.2, 0.03), 0.6); if (P.jilt && p.T > 1.002 * m.was) p = P.jilt(p, w); if (P.score(p) < P.score(best)) best = p } finally { P.due = 0 } }
-    const torn = m.was > 0 &&""")
+    let torn = m.was > 0 &&""")
 r("if (old && !torn) { long = best.genes.length > 300; post('first'); await pause(); if (P.jilt && best.T > 1.002 * m.was) { const z = P.jilt(best, 2.5); if (z !== best) { best = z; post('better'); await pause() } if (me !== run) return }", "if (old && !torn) { long = best.genes.length > 300; post(said ? 'better' : 'first'); await pause(); if (me !== run) return;")
 r("else if (old && best.T <= 1.3 * m.was + 60) { post('first'); await pause(); if (me !== run) return }", "else if (old) { long = false; if (best.T <= 1.3 * m.was + 60) { post(said ? 'better' : 'first'); await pause(); if (me !== run) return } }")
 # pmc93: the second beginning in the race of several goals: the best order without the parts that only make the plan longer (whittle)
@@ -494,9 +494,68 @@ r("function root(P, s) {\n","""const tilled = m => m.state && m.state.farm && m.
 function planted(P, p) {
   if (!P.farm) return { herbs: 'open' }; const l = [], S = p.snap, N = p.genes.length, t0 = S[0][1].hr || 0, out = []; for (let o = S[N][1].fm.o; o; o = o[0]) l.push(o)
   let j = 0; for (const [, i, n, k, , , t] of l.reverse()) { while (j < N - 1 && S[j + 1][0] < t - t0 - 1e-3) j++; const b = out.find(b => b[0] === T.items[i] && b[4] === j); if (b) { b[1] += n; b[2] += k } else out.push([T.items[i], n, k, t - t0, j]) }
-  return { farm: out.map(([i, n, k, t, j]) => [i, Math.ceil(n - 1e-6), k, Math.round(t), j]) }
+  const spare = [...P.flush || []].map(i => T.items[i]); return { ...spare.length ? { spare } : {}, farm: out.map(([i, n, k, t, j]) => [i, Math.ceil(n - 1e-6), k, Math.round(t), j]) }
 }
 function root(P, s) {
 """)
 r("begun: P.t0, loot: P.loot,","begun: P.t0, ...planted(P, won), loot: P.loot,")
+
+# (145) the first plan is shown before it is polished
+# (143) a shipped plan for a mixture of goals like these (T.firsts.mixes: { for: [[thing, amount], ..], genes }): made to fit first of all, and once beside a plan that runs already
+r("/* shipped plans that fit: exact ones, else the next higher and lower level */","""/* the shipped plans for a mixture of goals like these ones, the closest first: all their levels and pools have to be asked for, and most of their things. What nobody asks for falls away. farm: 1 = made with herbs from the plots, only for players with SEMI Auto Farming */
+const mixture = (goals, farm) => {
+  const F = T.firsts && T.firsts.mixes; if (!F || goals.length < 2 && goals[0].t !== 'all') return []; const want = new Map(goals.map(g => g.t === 'all' ? ['all:' + g.level + (g.mastery ? 'm' : ''), 1] : g.t === 'item' ? [g.item, g.qty] : g.t === 'level' ? ['skill:' + g.skill, T.xpt[g.level - 1]] : g.t === 'xp' ? ['skill:' + g.skill, g.xp] : g.t === 'pool' ? ['pool:' + g.skill, g.xp] : ['', 0])), l = []
+  for (const z of F) { if (z.farm && !farm) continue; let n = 0, ok = true; for (const [x, q] of z.for) { const w = want.get(x); if (w > 0.7 * q && w < 1.5 * q) n++; else if (/^(skill|pool|all):/.test(x)) ok = false } if (ok && n >= 0.6 * z.for.length && n >= 0.6 * goals.length) l.push([n, z.genes]) } return l.sort((a, b) => b[0] - a[0]).map(z => z[1])
+}
+/* shipped plans that fit: exact ones, else the next higher and lower level */""")
+r("let milled = null      //","const mixed = new Set()      // for which goals that was tried\nlet milled = null      //")
+r("if (m.alt) take(tried(m.alt)); const old = !!best\n","""if (m.alt) take(tried(m.alt)); const aims = JSON.stringify(m.goals), mixs = Object.values(m.state.xp).filter(x => x > P.X(30)).length > 4 ? mixture(m.goals, m.state.farm && m.state.farm.on) : [], polish = (p, n) => { p = P.excess(p, n); p = P.vend(p, n); if (P.forgo) p = P.forgo(p, n).p || p; take(p) }, blend = (g, n = 0) => { try { const p = typeof g === 'function' ? g() : Array.isArray(g) ? tried(g) : g; if (p) polish(p, n || p.genes.length / 200) } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] mixture', e && e.stack || e) } }; let begun = null, half = false; if (mixs.length && !best) { begun = mixs.shift(); mixed.add(aims); try { if (begun.length > 300) { if (RESERVE !== 1) P = make(1); take(fit(begun, 0, 0, Infinity, 1)); half = !!best } } catch (e) { if (!(e instanceof Short)) console.warn('[Goal Planner] mixture', e && e.stack || e) } if (!best) blend(begun, 0.5) } const old = !!best
+""")
+r("    const firsts = g => { const F = T.firsts || {}, G =","    if (old && (begun || mixs.length && (torn || !mixed.has(aims)))) { mixed.add(aims); for (const g of begun ? [half ? () => fit(begun, 0, 0, Infinity, 2) : best, ...mixs] : mixs) { const was = best; blend(g); if (best !== was) { long = best.genes.length > 450; post('better') } await pause(); if (me !== run) return } if (torn && best.T <= 1.06 * m.was + 300) torn = false }\n    const firsts = g => { const F = T.firsts || {}, G =")
+r("const led = P.led; if (stage === 'better' && best.T > sent * 0.9995","if (P.honest) try { best = P.honest(best); if (P.trimmed) best = P.trimmed(best) } catch (e) { console.warn('[Goal Planner] honest', e && e.stack || e) } const led = P.led; if (stage === 'better' && best.T > sent * 0.9995")
+# (146) a long plan of a mixture is shown after its first repair (part 1); the second way of making it fit (part 2) and the polish come after that
+r("const fit = (l, was = 0, turn = 0, most = Infinity) => {","const fit = (l, was = 0, turn = 0, most = Infinity, part = 0) => {")
+r("let p = turn === 2 ? null : was > 0 && lent()","let p = part === 2 ? best : turn === 2 ? null : was > 0 && lent()")
+r("if (far && !(p && (turn === 1 ||","if (far && part !== 1 && !(p && (turn === 1 ||")
+r("if (!p) return null; const q = P.plan(P.clean(p)); return","if (!p || part === 1) return p; const q = P.plan(P.clean(p)); return")
+# (148) with plots the stored plan keeps the lengths of its timed steps, except where P.trimmed cut them
+r("C.to(short(pl, g, k))","C.to(P.farm === null || P.farm === undefined ? short(pl, g, k) : g)")
+# (149) with plots a single goal can have a plan of its own too (Herblore 99: the plans for a new character know nothing of plots)
+r("if (!F || goals.length < 2 && goals[0].t !== 'all') return [];","if (!F || goals.length < 2 && goals[0].t !== 'all' && !farm) return [];")
+# (150) a player with plots starts from the plans that were made with plots, as soon as there is one for these goals
+r("if (ok && n >= 0.6 * z.for.length && n >= 0.6 * goals.length) l.push([n, z.genes]) } return l.sort(","if (ok && n >= 0.6 * z.for.length && n >= 0.6 * goals.length) l.push([n, z.genes, !!z.farm]) } const own = l.some(z => z[2]); return l.filter(z => !own || z[2]).sort(")
+# (153) a goal of all skills outweighs every other one: only plans with that goal count, how many of the other goals they have too only says which one is first. Without a plan for exactly this level one of the next lower level is the start, then one of the next higher. Training to the plan's level ends at the wanted one (a lower one: whatever goes beyond it)
+r("const mixture = (goals, farm) => {","""const suit = (genes, of) => { const w = x => { if (!Array.isArray(x)) return x; if (x[0] === 'xp' && typeof x[1] === 'string' && x[2] > 0) { const [a, b] = of(x[1]); if (a > 0 && b > 0 && (b < a - 2 ? x[2] > b : b > a + 2 && Math.abs(x[2] - a) < 2)) return [x[0], x[1], b, ...x.slice(3)] } return x.map(w) }; return w(genes) }
+const mixture = (goals, farm) => {""")
+r("if (!F || goals.length < 2 && goals[0].t !== 'all' && !farm) return [];","if (!F || goals.length < 2 && goals[0].t !== 'all' && !farm) return []; const top = goals.filter(g => g.t === 'all').sort((a, b) => (b.mastery ? 1 : 0) - (a.mastery ? 1 : 0) || b.level - a.level)[0], all = z => z.for.some(x => x[0].startsWith('all:')); if (top) goals = goals.filter(g => g.t !== 'all' || g === top);")
+r("for (const z of F) { if (z.farm && !farm) continue; let n = 0, ok = true;","for (const z of F) { if (z.farm && !farm || top && !all(z)) continue; let n = 0, ok = true;")
+r("if (w > 0.7 * q && w < 1.5 * q) n++;","if (/^skill:/.test(x) ? w > 0.6 * q && w < 1.7 * q : w > 0.7 * q && w < 1.5 * q) n++;")
+r("if (ok && n >= 0.6 * z.for.length && n >= 0.6 * goals.length) l.push([n, z.genes, !!z.farm]) }","if (ok && n >= 0.6 * z.for.length && (top || n >= 0.6 * goals.length)) l.push([n, suit(z.genes, s => [(z.for.find(x => x[0] === 'skill:' + s) || [])[1], want.get('skill:' + s)]), !!z.farm]) }")
+r("const own = l.some(z => z[2]); return","if (!l.length && top && !top.mastery && farm) { const X = L => T.xpt[L - 1], near = F.filter(z => z.farm && z.for.length === 1 && /^all:\\d+$/.test(z.for[0][0])).map(z => [+z.for[0][0].slice(4), z.genes]), low = Math.max(...near.map(z => z[0]).filter(L => L < top.level && X(top.level) < 1.7 * X(L))), up = Math.min(...near.map(z => z[0]).filter(L => L > top.level && X(L) < 1.7 * X(top.level))); for (const L of [low, up]) { const z = near.find(z => z[0] === L); if (z) l.push([-L, suit(z[1], () => [X(L), X(top.level)]), true]) } } const own = l.some(z => z[2]); return")
+# (159) dungeons and events as goals of a mixture too
+r("g.t === 'pool' ? ['pool:' + g.skill, g.xp] : ['', 0]","g.t === 'pool' ? ['pool:' + g.skill, g.xp] : g.t === 'dungeon' ? ['dungeon:' + g.dungeon, g.qty] : ['', 0]")
+r("else if (/^(skill|pool|all):/.test(x)) ok = false","else if (/^(skill|pool|all|dungeon):/.test(x)) ok = false")
+# (160) `mixture` written anew: a long goal that a stored plan does not have (over 250 steps, e.g. an event) comes with its own stored plan, right after it; (161) two mixtures one after the other when the second takes long too (mixes[..].secs)
+_i=s.index('const suit = '); _j=s.index('\n}',s.index('const mixture = ',_i))+2
+_c=s.rfind('/* the shipped plans for a mixture of goals like these ones',0,_i); assert 0<_i-_c<700
+s=s[:_c]+r"""/* the name that a mixture has for a goal, and its amount */
+const named = g => g.t === 'all' ? ['all:' + g.level + (g.mastery ? 'm' : ''), 1] : g.t === 'item' ? [g.item, g.qty] : g.t === 'level' ? ['skill:' + g.skill, T.xpt[g.level - 1]] : g.t === 'xp' ? ['skill:' + g.skill, g.xp] : g.t === 'pool' ? ['pool:' + g.skill, g.xp] : g.t === 'dungeon' ? ['dungeon:' + g.dungeon, g.qty] : ['', 0]
+/* a stored plan for another level: training to the plan's level ends at the wanted one, for a lower one so does whatever goes beyond it */
+const suit = (genes, of) => { const w = x => { if (!Array.isArray(x)) return x; if (x[0] === 'xp' && typeof x[1] === 'string' && x[2] > 0) { const [a, b] = of(x[1]); if (a > 0 && b > 0 && (b < a - 2 ? x[2] > b : b > a + 2 && Math.abs(x[2] - a) < 2)) return [x[0], x[1], b, ...x.slice(3)] } return x.map(w) }; return w(genes) }
+/* the shipped plans for a mixture of goals like these ones, the closest first: all their levels, pools and dungeons have to be asked for, and most of their things. What nobody asks for falls away. farm: 1 = made with herbs from the plots: first of all for players with SEMI Auto Farming, for others when there is nothing else (never for Herblore: their herbs have no end). A goal of all skills outweighs every other one: only plans with it count then, and without one for exactly this level the start is one of the next lower level, then one of the next higher */
+const mixture = (goals, farm) => {
+  const F = (T.firsts && T.firsts.mixes || []).filter(z => farm || !z.farm || !z.for.some(x => x[0] === 'skill:melvorD:Herblore')), X = L => T.xpt[L - 1], mine = z => !!z.farm === !!farm, l = []; if (!F.length || goals.length < 2 && !farm) return []
+  const top = goals.filter(g => g.t === 'all').sort((a, b) => (b.mastery ? 1 : 0) - (a.mastery ? 1 : 0) || b.level - a.level)[0]; if (top) goals = goals.filter(g => g.t !== 'all' || g === top)
+  const want = new Map(goals.map(named)), hit = (x, q) => { const w = want.get(x); return /^skill:/.test(x) ? w > 0.6 * q && w < 1.7 * q : w > 0.7 * q && w < 1.5 * q }, count = z => { let n = 0; for (const [x, q] of z.for) if (hit(x, q)) n++; else if (/^(skill|pool|all|dungeon):/.test(x)) return 0; return n >= 0.6 * z.for.length ? n : 0 }
+  const far = z => z.for.reduce((s, [x, q]) => s + (hit(x, q) ? Math.abs(Math.log(want.get(x) / q)) : 0), 0), fit = z => suit(z.genes, s => [(z.for.find(x => x[0] === 'skill:' + s) || [])[1], want.get('skill:' + s)])
+  for (const z of F) { const n = top && !z.for.some(x => x[0].startsWith('all:')) ? 0 : count(z); if (n && (top || n >= 0.6 * goals.length)) l.push({ n, far: far(z), genes: fit(z), secs: z.secs, farm: !!z.farm, has: new Set(z.for.map(x => x[0])) }) }
+  if (!l.length && top && !top.mastery) { const near = F.filter(z => z.farm && z.for.length === 1 && /^all:\d+$/.test(z.for[0][0])).map(z => [+z.for[0][0].slice(4), z]), low = Math.max(...near.map(z => z[0]).filter(L => L < top.level && X(top.level) < 1.7 * X(L))), up = Math.min(...near.map(z => z[0]).filter(L => L > top.level && X(L) < 1.7 * X(top.level))); for (const L of [low, up]) { const z = near.find(z => z[0] === L); if (z) l.push({ n: -L, far: 0, genes: suit(z[1].genes, () => [X(L), X(top.level)]), secs: z[1].secs, farm: true, has: new Set([named(top)[0]]) }) } }
+  /* the goals that a plan does not have: stored plans of their own that take more than 0.3 of its time are put beside it (before a plan for all skills, what they train is done then; for every other such plan behind it), and the plan of a single goal of over 250 steps comes last. Whatever is smaller the repair finds better places for */
+  const own = l.some(mine), whole = (z, k) => {
+    let left = goals.map(g => [g, ...named(g)]).filter(([g, x, q]) => !z.has.has(x) && !(top && /^(level|xp)$/.test(g.t) && q <= X(top.level))); const parts = [z]
+    for (; ;) { const N = new Set(left.map(y => y[1])), c = F.map(y => [y.for.filter(([x, q]) => N.has(x) && hit(x, q)).length, y]).filter(([n, y]) => n && n >= 0.6 * y.for.length && count(y)).sort((a, b) => b[0] - a[0] || mine(b[1]) - mine(a[1]) || far(a[1]) - far(b[1])); if (!c.length) break; const e = c.filter(y => y[0] === c[0][0] && mine(y[1]) === mine(c[0][1])), y = e[k % e.length][1], has = new Set(y.for.map(x => x[0])); left = left.filter(x => !has.has(x[1])); if (y.secs > 0.3 * z.secs) parts.push({ genes: fit(y), secs: y.secs }) }
+    return [...(top && k % 2 === 0 ? parts.reverse() : parts).flatMap(y => y.genes), ...left.map(y => seedGenes([y[0]])[0] || []).filter(o => o.length > 250).flat()]
+  }
+  return l.filter(z => !own || mine(z)).sort((a, b) => b.n - a.n || a.far - b.far).slice(0, 4).map(whole)
+}"""+s[_j:]
 open(p,'w').write(s); print('ok')

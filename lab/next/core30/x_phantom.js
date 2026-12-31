@@ -1,0 +1,5 @@
+'use strict'
+/* steps that name a potion or tablets that are not there when they begin (and do not come during it): the play goes on without them, the list for the player should not name them */
+module.exports = ({ P, p, T, out, H }) => { const nm = i => T.items[i].split(':')[1]; let n = 0, h = 0, m = 0
+  p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || !x.c) return; const a = P.act(x.a), s0 = p.snap[k][1], s1 = p.snap[k + 1][1], t = p.snap[k + 1][0] - p.snap[k][0], L = []; if (a.kind === 'combat') { const v = P.vars[x.c]; if (v.pot >= 0) L.push(T.cpots[v.pot].i); for (const f of v.fam || []) L.push(['fam', f]) } else if (a.combos && a.combos[x.c]) { const c = a.combos[x.c]; if (c.pot) L.push(c.pot[0]); for (const q of c.tabs) L.push(q[0]) }
+    for (const i of L) if (typeof i === 'number' && s0.items[i] < 1 && s1.items[i] < 1) { n++; h += t; out(k, (p.snap[k][0] / H).toFixed(1), (t / 60).toFixed(1) + "'", x.a.replace(/melvor\w*:/g, ''), nm(i), 'e' + (x.e || 0), 'stock', s0.items[i].toFixed(1), '>', s1.items[i].toFixed(1)) } else if (typeof i === 'number') m++ }); out('phantoms', n, (h / H).toFixed(1) + ' h', 'real', m) }

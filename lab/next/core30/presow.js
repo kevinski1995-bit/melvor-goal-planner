@@ -1,0 +1,4 @@
+'use strict'
+/* node presow.js <js/> <log with NOTE PRESOW> <plan file with the same start state and goals> <out>: the plan that the move sow got in the worker, as a plan file */
+const fs = require('fs'), [, , js, log, like, out] = process.argv, { Conv } = require(js + 'convert.js'), T = JSON.parse(fs.readFileSync(js + 'tables.json')); T.loot = T.stock = 1800; const C = new Conv(T)
+const l = fs.readFileSync(log, 'utf8').split('\n').filter(x => x.includes('NOTE PRESOW ')), g = JSON.parse(l[0].slice(l[0].indexOf('PRESOW ') + 7)), d = JSON.parse(fs.readFileSync(like)); d.genes = g.map(x => { if (x.vn) { const { vn, ...y } = x; y.c = C.core().variantOf(vn); return C.to(y) } return C.to(x) }); delete d.blocks; fs.writeFileSync(out, JSON.stringify(d)); console.log(g.length, 'genes', Object.keys(d).join(' '))

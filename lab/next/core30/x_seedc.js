@@ -1,0 +1,5 @@
+'use strict'
+module.exports = ({ P, p, T, out, H }) => {
+  const S = p.snap; let k = p.genes.findIndex(x => x.k === 'do' && /FierceDevil/.test(x.a)); const f = [...P.farm.of.values()].find(f => /Poraxx/.test(T.items[f.seed])), n = S[k + 1][1].items[f.seed]; out('k', k, 'aim', JSON.stringify(p.genes[k].u), 'from', S[k][0], 'to', S[k + 1][0], 'seeds', S[k][1].items[f.seed], n)
+  const r = P.clone(p); r.genes = p.genes.map((x, j) => j === k ? { ...x, u: ["have", f.seed, n * (1 - 1e-6)] } : x); P.slims = false; P.given_ = true; let e = null; try { P.simulate(r, k, 1e14) } catch (x) { e = x } out('played', r.snap.length, 'of', r.genes.length, e ? e.kind + ' ' + e.k : 'T ' + r.T + ' of ' + p.T, 'step ends', r.snap[k + 1][0], 'seeds', r.snap[k + 1][1].items[f.seed]); let c = 0; for (let j = k + 1; j < r.snap.length && c < 12; j++) if (Math.abs(r.snap[j][0] - S[j][0]) > 5) { out('  differs at', j, (S[j][0] / H).toFixed(3), (r.snap[j][0] / H).toFixed(3), JSON.stringify(p.genes[j - 1]).slice(0, 160)); c++; j += 40 }
+}

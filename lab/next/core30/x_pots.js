@@ -1,0 +1,6 @@
+'use strict'
+/* which potions the steps of a plan wear: hours, number of steps, first and last hour; and all steps of brewing with their aims */
+module.exports = ({ P, p, T, out, H }) => { const m = new Map(), nm = i => T.items[i].split(':')[1]
+  p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return; const a = P.act(x.a), t0 = p.snap[k][0], t = p.snap[k + 1][0] - t0, z = !x.c ? -1 : a.kind === 'combat' ? (P.vars[x.c].pot >= 0 ? T.cpots[P.vars[x.c].pot].i : -1) : a.combos && a.combos[x.c] && a.combos[x.c].pot ? a.combos[x.c].pot[0] : -1; if (z >= 0) { const e = m.get(z) || [0, 0, t0, 0]; e[0] += t; e[1]++; e[3] = t0; m.set(z, e) } })
+  for (const [z, e] of [...m].sort((a, b) => b[1][0] - a[1][0])) out(nm(z), (e[0] / H).toFixed(2) + ' h', e[1] + ' steps', 'from', (e[2] / H).toFixed(1), 'to', (e[3] / H).toFixed(1))
+  p.genes.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI') return; const a = P.act(x.a); if (a.skill !== 7) return; out('  brew', k, (p.snap[k][0] / H).toFixed(1), ((p.snap[k + 1][0] - p.snap[k][0]) / 60).toFixed(0) + "'", x.a.replace(/melvor\w*:/g, ''), JSON.stringify(x.u), 'level', P.level(p.snap[k][1].xp[7]), '>', P.level(p.snap[k + 1][1].xp[7]), x.h ? 'h' : '', x.e ? 'e' : '') }) }
