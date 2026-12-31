@@ -1,0 +1,14 @@
+0 2026-12-31T16:50:29 machine 0
+HOP73 few2 0 81 472
+STAGES 5.3 s first 424.23 | 14.1 s better 214.80 | 21.5 s better 171.44 | 38 s done 171.44
+g0 real29b_fk | Herblore 78 + Mining 85 + Agility 90 | first slots 68>83 5.3 s 424.2 h, 4 plans, 171.4 h 66 steps (of the first 20: 0 under a minute, 1 twice) | 1*: 171.3 -> 168.5 (1.4 s) | 1!: 168.2 -> 170.2 (4.7 s) | 5*: 168.0 -> 167.8 (1.4 s) | in 18: 150.2 -> 150.1 (0.7 s) | 93 s
+FOUND in 308 steps: [["collects too much",6],["earns too much",5],["trains more than needed",5],["made for nobody",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.44 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.3 s, anew 4.7 s, 95 s of CPU
+HOP73 few 13 84 472
+STAGES 5.1 s first 1292.90 | 8.8 s first 1292.13 | 46.2 s better 1288.91 | 54 s done 1287.52
+g13 st29_fk | 1x Impending_Darkness + Herblore 90 | first slots 67>74>82>96>111>127>148 5.1 s 1292.9 h, 4 plans, 1287.5 h 503 steps (of the first 20: 0 under a minute, 1 twice) | in 320: 1140.3 -> 1132.5 (4.7 s) | in 86*: 1029.2 -> 1030.5 (8.4 s) | 1!: 1030.3 -> 1031.7 (9.1 s) | 2!: 1027.6 -> 1050.4 (15.9 s) | 162 s
+FOUND in 1899 steps: [["two in one slot",264],["same twice",16],["tiny step",33],["collects too much",24],["trains more than needed",16],["gloves in stock",1],["made for nobody",1],["part of a piece",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.14 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.1 s, anew 15.9 s, 163 s of CPU
+CMP70 farmkko 3 98 472
+STAGES 9.9 s first 337.19 | 15.5 s better 328.61 | 62.3 s better 329.21 | 90.8 s better 328.71 | 100.1 s better 328.67 | 103.4 s done 329.15
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 12, slowest first plan 9.9 s, anew 0 s, 106 s of CPU
