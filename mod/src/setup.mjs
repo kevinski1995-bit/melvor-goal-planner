@@ -2,7 +2,7 @@
    This file: life cycle, background thread, state of the plan. Reading the game: game.mjs, screen: ui.mjs, planner: worker.js */
 const VERSION = '__VERSION__', TABLES = '1.3.1'
 export async function setup(ctx) {
-  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { createFarm } = await ctx.loadModule('farm.mjs'), { t } = X
+  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { createFarm } = await ctx.loadModule('farm.mjs'), A = await ctx.loadModule('aim.mjs'), { t } = X
   await ctx.gameData.addPackage({ $schema: '', namespace: 'goalPlanner', data: { pages: [{ id: 'Planner', customName: 'Goal Planner', media: 'melvor:assets/media/main/milestones_header.png', containerID: 'goal-planner-container', headerBgClass: 'bg-astrology', hasGameGuide: false, canBeDefault: true, sidebarItem: { categoryID: '', icon: 'melvor:assets/media/main/milestones_header.png', after: 'melvorD:Bank' } }] } })
 
   const sec = ctx.settings.section('Goal Planner'), get = (k, d) => sec.get(k) ?? d
@@ -169,7 +169,7 @@ export async function setup(ctx) {
     slot = typeof currentCharacter === 'number' ? currentCharacter : 0; try { const d = JSON.parse(localStorage.getItem(key())); if (d && d.auto && d.plan) auto.watch(d.plan.blocks[d.plan.ptr]) } catch { /* no stored plan */ }
   })
   ctx.onInterfaceReady(async () => {
-    const active = load(); ui = createUI({ S, G, X, act, farm, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
+    const active = load(); ui = createUI({ S, G, X, A, act, farm, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }
     ready_ = true; setInterval(beat, 1000)
   })

@@ -1,6 +1,6 @@
 /* The screen: a page of its own (goals, current step, all further steps) and a bar on every other page. Pictures come from the game. */
-export function createUI({ S, G, X, act, farm, showBar }) {
-  const { t, num, dur, clock } = X
+export function createUI({ S, G, X, A, act, farm, showBar }) {
+  const { t, num, dur, clock } = X, { serves, split, runs } = A
   const h = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; for (const k of kids.flat(9)) if (k !== null && k !== undefined && k !== false) e.append(k); return e }
   const img = (src, cls = 'gp-i', title) => { const e = h('img', cls); e.src = src; e.alt = title || ''; if (title) e.title = title; return e }
   const btn = (txt, cls, f) => { const b = h('button', `btn btn-sm ${cls}`, txt); b.type = 'button'; b.addEventListener('click', f); return b }
@@ -28,13 +28,13 @@ export function createUI({ S, G, X, act, farm, showBar }) {
     return h('span', '', l.slice(1).map((x, n) => t('needs', { x: nm(l[n]), y: nm(x) })).join(' '), l.length > 1 ? ' ' : '', t(`n_${o}`, { x: nm(end) }))
   }
   const verb = (b, l) => b.k === 'buy' ? (l.up ? { shop: t('buy'), agi: t('build'), pillar: t('build'), astro: t('buy'), task: t('handOver') }[l.up.kind] : t('buy')) : b.kind === 'course' ? '' : b.kind === 'combat' ? t(b.dungeon ? 'dungeon' : 'fight') : l.skill
-  const name = (b, l) => b.k !== 'buy' ? (b.kind === 'course' ? t('course') : l.name) : b.slots ? t('slots', { n: num(b.qty) }) : b.raze !== undefined ? t('raze', { n: b.raze + 1 }) : b.own ? upName(l.up) + (b.own.length > 1 ? ` (+${b.own.length - 1})` : '') : b.charges ? `${l.name} (${num(b.qty)} ${t('charges')})` : `${num(Math.ceil(b.qty))}× ${l.name}`
+  const name = (b, l) => b.k !== 'buy' ? (b.kind === 'course' ? t('course') : l.name) : b.slots ? t(Math.round(b.qty) === 1 ? 'slots1' : 'slots', { n: num(b.qty) }) : b.raze !== undefined ? t('raze', { n: b.raze + 1 }) : b.own ? upName(l.up) + (b.own.length > 1 ? ` (+${b.own.length - 1})` : '') : b.charges ? `${l.name} (${num(b.qty)} ${t('charges')})` : `${num(Math.ceil(b.qty))}× ${l.name}`
   const label = (b, l) => { const v = verb(b, l), n = name(b, l); return b.k === 'buy' ? (l.up && l.up.kind === 'task' ? `${v}: ${n}` : `${n}`) : v && v !== n ? `${v}: ${n}` : n }
   /* seeds and herbs that a step fetches only for the plots or the potions: nothing else in the plan says what for */
   const forPlots = (b) => { const c = b.cond; return farm.list() && c && c.t === 'item' && !S.goals.some((g) => g.t === 'item' && g.item === c.item) && G.seed(c.item) }
   const cond = (b) => (forPlots(b) ? t('c_plots', { x: until(b) }) : until(b))
   const until = (b) => {
-    const c = b.cond; if (b.slots) return t('c_slots', { n: num(b.slots) }); if (!c) return b.gp >= 1 ? `${num(b.gp)} GP` : ''; switch (c.t) {
+    const c = b.cond; if (b.slots) return t('c_slots', { n: num(G.places(b.slots)) }); if (!c) return b.gp >= 1 ? `${num(b.gp)} GP` : ''; switch (c.t) {
       case 'xp': return t('c_xp', { s: G.skill(c.skill).name, n: c.level }); case 'item': return t(c.item.startsWith('cleared:') ? 'c_clear' : c.item.startsWith('kills:') ? 'c_kills' : 'c_item', { n: num(c.qty), s: itemName(c.item) }); case 'gp': return t('c_gp', { n: num(c.qty) }); case 'mastery': return G.feeds(b) ? t('c_feed', { n: c.level, s: (G.action(c.skill, c.action) || { name: c.action.split(':').pop() }).name }) : t('c_mastery', { n: c.level })
       case 'marks': return t('c_marks', { n: num(c.qty), s: (game.summoning.actions.getObjectByID(c.mark) || { name: c.mark.split(':').pop() }).name }); case 'fill': return t('c_fill', { s: G.skill(c.skill).name, n: num(Math.round(1000 * c.xp / G.poolXP({ skill: c.skill, pct: 100 })) / 10) }); case 'pool': return c.rest >= 1 ? t('c_rest', { n: num(Math.round(c.rest)), s: G.skill(c.skill).name }) : t('c_pool')
     } return t('c_time', { x: dur(b.dt) })
@@ -155,9 +155,9 @@ export function createUI({ S, G, X, act, farm, showBar }) {
   /* ---- current step and all further ones */
   function now() {
     const p = S.meta && S.plan, b = p && p.blocks[p.ptr]; live = {}; if (!b) { E.now.replaceChildren(); return }
-    const l = G.look(b), part = h('div'), row = autoRow(), txt = h('span', 'gp-left'), dot = h('span', 'gp-dot'), stt = h('span'), tot = h('span'), at = h('span'); live = { b, part, txt, dot, stt, tot, at, auto: live.auto }
+    const l = G.look(b), aim = aimOf(p.ptr), part = h('div'), row = autoRow(), txt = h('span', 'gp-left'), dot = h('span', 'gp-dot'), stt = h('span'), tot = h('span'), at = h('span'); live = { b, part, txt, dot, stt, tot, at, auto: live.auto }
     E.now.replaceChildren(h('div', 'gp-box gp-now', h('div', 'gp-h', h('h3', '', t('now')), h('span', 'gp-dim', t('stepOf', { a: S.done + 1, b: S.done + p.blocks.length - p.ptr }))), row,
-      h('div', 'gp-now-m', icon(b, l, 'gp-pic-l'), h('div', 'gp-now-t', h('div', 'gp-title', b.k === 'buy' && !(l.up && l.up.kind === 'task') ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('div', '', cond(b)), h('div', 'gp-state', dot, stt)), h('div', 'gp-btns', btn(t('open'), 'btn-info', () => G.open(l.page)), p.ptr < p.blocks.length - 1 && btn(t('skip'), 'btn-dark', act.skip))),
+      h('div', 'gp-now-m', icon(b, l, 'gp-pic-l'), h('div', 'gp-now-t', h('div', 'gp-title', b.k === 'buy' && !(l.up && l.up.kind === 'task') ? `${verb(b, l)}: ${label(b, l)}` : label(b, l)), h('div', '', cond(b)), aim && h('div', 'gp-aim gp-dim', t('forGoal'), ' ', img(aim[0], 'gp-i-s'), aim[1]), h('div', 'gp-state', dot, stt)), h('div', 'gp-btns', btn(t('open'), 'btn-info', () => G.open(l.page)), p.ptr < p.blocks.length - 1 && btn(t('skip'), 'btn-dark', act.skip))),
       part, txt, ...details(b, true), h('div', 'gp-sum', h('div', '', h('span', 'gp-dim', t('leftAll')), tot), h('div', '', h('span', 'gp-dim', t('doneAt')), at)))); tickNow()
   }
   /* how far a step is: the number of things, or the actions since it began */
@@ -169,9 +169,32 @@ export function createUI({ S, G, X, act, farm, showBar }) {
     const p = S.meta && S.plan, b = live.b; if (!b) return; const g = G.progress(b, p.base || (p.base = G.baseline(b))), [k, s] = state(b), w = left(p, g.part); live.dot.className = `gp-dot gp-${k}`; live.stt.textContent = s; live.auto.textContent = autoText()
     const z = G.shown(b, g); live.part.replaceChildren(meter(z.part, 'gp-meter-l')); live.txt.textContent = b.k === 'buy' ? '' : `${reach(b, z)}, ${t('left', { x: dur(b.dt * (1 - g.part)) })}`; live.tot.textContent = dur(w); live.at.textContent = clock(Date.now() + w * 1000)
   }
+  /* the steps that follow each other for the same goal are one group that can be opened and closed. The order stays as it is done, so a goal can come more than once. The first group is open, and what the player opens or closes stays like that, also in a new plan: fold: {name of the goal and which of its groups in this plan: {open, all}} */
+  let fold = new Map(), last = null
+  const goalOf = (key) => { const [n, s] = key.split(' '), g = S.goals[n], [m, x] = s ? goalLook({ t: 'level', skill: s, level: g.level }) : goalLook(g); return [m, x, `${JSON.stringify(g)} ${s || ''}`] }
+  function parts() {
+    const p = S.plan, k = JSON.stringify(S.goals); if (!last || last.p !== p || last.k !== k) {
+      const keys = S.goals.length ? serves(p.blocks, split(S.goals, S.meta.allSkills || [], G.plain), G.xpFor) : [], l = keys.some((x) => x !== undefined) ? runs(keys) : [], nth = new Map(), o = { p, k, keys, ptr: p.ptr, old: !!last && last.p === p, l: l.map(([key, i, n]) => { const id = goalOf(key)[2], c = nth.get(id) || 0; nth.set(id, c + 1); return { key, i, n, id, c } }) }
+      if (last) { const f = new Map(); for (const z of last.l) { const v = fold.get(`${z.id}#${z.c}`), c = z.c - last.l.filter((y) => y.id === z.id && y.i + y.n <= last.ptr).length; if (v && c >= 0) f.set(`${z.id}#${c}`, v) } fold = f } last = o
+    } last.ptr = p.ptr; return last
+  }
+  const aimOf = (n) => { const z = S.goals.length > 1 || S.goals.some((g) => g.t === 'all') ? parts().keys[n] : undefined; return z === undefined ? null : goalOf(z) }
   function next() {
-    const p = S.meta && S.plan; if (!p) { E.next.replaceChildren(); return } const from = p.ptr + 1, l = rows(p.blocks.slice(from)), n = all ? l.length : Math.min(25, l.length), t0 = p.blocks[p.ptr] ? p.blocks[p.ptr].t : 0
-    E.next.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', `${t('next')} (${num(p.blocks.length - from)})`)), !l.length && h('p', 'gp-dim mb-0', t('nothingNext')), h('ol', 'gp-list', l.slice(0, n).map(([i, z]) => step(z, S.done + i + 2, t0))), n < l.length && btn(t('showAll', { n: num(l.length) }), 'btn-secondary', () => { all = true; next() })))
+    const p = S.meta && S.plan; if (!p) { E.next.replaceChildren(); return } const from = p.ptr + 1, t0 = p.blocks[p.ptr] ? p.blocks[p.ptr].t : 0, g = parts(), split_ = new Set(g.keys.slice(p.ptr)).size > 1, box = h('div', 'gp-box'), hd = h('div', 'gp-h', h('h3', '', `${t('next')} (${num(p.blocks.length - from)})`))
+    const list = (i, k, more, f) => { const l = rows(p.blocks.slice(i, i + k)), n = more ? l.length : Math.min(25, l.length); return [h('ol', 'gp-list', l.slice(0, n).map(([j, z]) => step(z, S.done + i - p.ptr + j + 1, t0))), n < l.length && btn(t('showAll', { n: num(k) }), 'btn-secondary', f)] }
+    if (!split_) box.append(hd, ...(from < p.blocks.length ? list(from, p.blocks.length - from, all, () => { all = true; next() }).filter(Boolean) : [h('p', 'gp-dim mb-0', t('nothingNext'))]))
+    else {
+      const l = g.l.filter((z) => z.i + z.n > from).map((z) => { const i = Math.max(z.i, from); return { ...z, i, n: z.i + z.n - i } }), sets = [], every = btn('', 'btn-dark', () => { const o = !sets.every((x) => x.on()); for (const x of sets) x.set(o); name_() }), name_ = () => { every.textContent = t(sets.every((x) => x.on()) ? 'closeAll' : 'openAll') }
+      const els = l.map((z, m) => {
+        const [pic, nm] = goalOf(z.key), bs = p.blocks.slice(z.i, z.i + z.n), id = `${z.id}#${z.c}`, no = S.done + z.i - p.ptr + 1, st = () => fold.get(id) || {}, body = h('div', 'gp-group-b d-none'), b = h('button', 'gp-group-h', h('span', 'gp-caret'), img(pic, 'gp-pic'), h('span', 'gp-step-t', h('b', '', nm), h('span', 'gp-dim', z.n > 1 ? t('gSteps', { a: num(no), b: num(no + z.n - 1), n: num(z.n) }) : `${t('gStep', { a: num(no) })}: ${((x, q) => `${x.k === 'buy' && !(q.up && q.up.kind === 'task') ? `${verb(x, q)}: ` : ''}${label(x, q)} ${cond(x)}`)(bs[0], G.look(bs[0]))}`)), h('span', 'gp-time', h('span', '', dur(bs.reduce((s, x) => s + x.dt, 0))), h('span', 'gp-dim', t('in', { x: dur(bs[0].t - t0) })))); b.type = 'button'
+        const on = () => st().open ?? m === 0, fill = () => body.replaceChildren(...list(z.i, z.n, st().all, () => { fold.set(id, { ...st(), all: true }); fill() }).filter(Boolean)), show = () => { const o = on(); body.classList.toggle('d-none', !o); b.setAttribute('aria-expanded', o); if (o && !body.childNodes.length) fill() }, set = (o) => { fold.set(id, { ...st(), open: o }); show() }
+        b.addEventListener('click', () => { set(!on()); name_() }); show(); sets.push({ on, set }); return h('div', 'gp-group', b, body)
+      }); if (sets.length > 1) { name_(); hd.append(every) }
+      /* goals that no step is made for: what they need comes in while other steps go on. old: the goals have changed, the plan has not yet */
+      const st = G.stock(), used = new Set(g.keys.slice(p.ptr).map((k) => k.split(' ')[0])), by = g.old ? [] : S.goals.filter((x, n) => { if (used.has(`${n}`) || x.t === 'all') return false; const [a, b] = G.goalPart(x, st); return a < b }).map((x) => goalLook(x))
+      box.append(hd, ...(l.length ? els : [h('p', 'gp-dim mb-0', t('nothingNext'))])); if (by.length) box.append(h('div', 'gp-along', h('span', 'gp-dim', t('along')), by.map(([m, x]) => h('span', 'gp-chip', img(m, 'gp-i-s'), x))))
+    }
+    E.next.replaceChildren(box)
   }
   /* what a step uses up besides its goods: the potion and the familiars, as pictures in the list */
   const aids = (b) => { const l = [b.pot, ...(b.tabs || [])].map((i) => i && G.item(i)).filter(Boolean); return l.length > 0 && h('span', 'gp-aids', l.map((i) => { const e = img(i.media, 'gp-i-s'); e.title = i.name; return e })) }

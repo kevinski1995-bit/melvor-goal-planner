@@ -74,6 +74,8 @@ export const aurora = (id) => id && loose(game.auroraSpells, id), curse = (id) =
 export const bought = (id) => { if (id.startsWith('pet:')) return game.shop.purchases.find((p) => p.contains.pet && p.contains.pet.id === id.slice(4)); const m = /^(?:upgrade|pack):(.+)$/.exec(id); return m ? loose(game.shop.purchases, m[1]) : undefined }
 export const chest = (id) => id.startsWith('pack:') ? item(id.slice(5)) : undefined      // a chest that is made of shards in the bank and opened at once
 export const SLOT = 'melvorD:Extra_Bank_Slot', TOKEN = 'melvorF:Bank_Slot_Token', slots = () => { const p = game.shop.purchases.getObjectByID(SLOT); return p ? game.shop.getPurchaseCount(p) : 0 }      // slots of the bank that were bought
+/* a number of bought slots as the bank shows it: with those of the start, of tokens and of whatever else gives some */
+export const places = (n) => n + game.bank.maximumSlots - slots()
 export const readings = () => meta.read, crown = () => meta.crown, isRead = (id) => (id === 'melvorF:Merchants_Permit' ? !!game.merchantsPermitRead : !!game.fishing.secretAreaUnlocked)
 const pet = (id) => game.pets.getObjectByID(id.slice(4))
 const courses = () => game.agility.courses.values()
@@ -186,7 +188,7 @@ export function makes(b, id) {
 export const feeds = (b) => !!(b.cond && b.cond.t === 'mastery' && b.act && b.kind !== 'course' && !b.act.split('&').includes(b.cond.action))
 export function progress(b, base, st = stock()) {
   if (b.k === 'buy') {
-    if (b.slots) { const q = slots(); return { done: q >= b.slots, part: q >= b.slots ? 1 : 0, now: q, goal: b.slots } }
+    if (b.slots) { const q = slots(); return { done: q >= b.slots, part: q >= b.slots ? 1 : 0, now: places(q), goal: places(b.slots) } }
     if (b.raze !== undefined) { const n = [...courses()].some((c) => c.builtObstacles.has(b.raze)) ? 0 : 1; return { done: n === 1, part: n, now: n, goal: 1 } }
     if (b.own) { const n = b.own.filter(owned).length; return { done: n === b.own.length, part: n / b.own.length, now: n, goal: b.own.length } }
     const q = st.get(b.item) || 0, goal = b.charges ? base.q + b.qty * 0.9 : Math.floor(b.until + 1e-6); return { done: q >= goal, part: q >= goal ? 1 : 0, now: q, goal }
