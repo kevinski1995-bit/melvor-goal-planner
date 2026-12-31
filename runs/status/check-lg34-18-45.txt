@@ -1,0 +1,12 @@
+0 2026-12-31T22:46:28 machine 11
+HOP90 s99 9 82 535
+STAGES 5.2 s first 464.60 | 31.8 s better 383.53 | 36.8 s done 382.04
+g9 real29_fk | Summoning 99 + Fletching 90 + Attack 90 | first slots 68>69>75 5.2 s 464.6 h, 3 plans, 382.0 h 162 steps (of the first 20: 2 under a minute, 0 twice) | 1*!: 381.8 -> 379.8 (9.8 s) | 1: 379.6 -> 371.8 (1.8 s) | in 47*: 356.0 -> 351.0 (1.8 s) | 1: 350.0 -> 349.7 (1.4 s) | 98 s
+FOUND in 661 steps: [["same twice",14],["tiny step",9],["collects too much",8],["earns too much",1],["sold, then collected",3],["trains more than needed",7],["bought for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.88 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.2 s, anew 9.8 s, 100 s of CPU
+HOP90 kk1 15 88 535
+CHAP ["fill4",488.28,90.3,"rest",424.12,"alone",113.82,113.82,"together late"]
+STAGES 8.1 s first 488.61 | 21.4 s better 488.28 | 38.7 s done 485.28
+g15 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Defence 99 | first slots 68>69>76>87 8.1 s 488.6 h, 3 plans, 485.3 h 226 steps (of the first 20: 1 under a minute, 0 twice) | in 284*: 138.9 -> 137.1 (2.2 s) | 2: 132.8 -> 132.9 (1.5 s) | 1*: 128.9 -> 128.8 (1.6 s) | 60*: 100.2 -> 100.2 (1.1 s) | 93 s
+FOUND in 345 steps: [["same twice",39],["collects too much",2],["earns too much",2],["sold, then collected",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.33 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.1 s, anew 2.2 s, 95 s of CPU
