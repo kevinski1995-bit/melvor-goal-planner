@@ -1,0 +1,10 @@
+0 2026-12-31T10:20:36 machine 4
+CMP50 few 1 41 407
+STAGES 3.8 s first 596.14 | 18.9 s better 487.71 | 31.2 s better 475.72 | 41.4 s better 456.80 | 61.3 s better 451.44 | 72.1 s better 447.55 | 83.4 s better 431.88 | 104.6 s better 430.10 | 107.9 s done 430.17
+BAD g1 real29b_farm2 | Herblore 99 + Summoning 99 | hop 1 at step 51 chance: longer 406.96 -> 447.87 h
+g1 real29b_farm2 | Herblore 99 + Summoning 99 | first slots 68>69>76>82>84>93>96>102>108 3.8 s 596.1 h, 9 plans, 430.2 h 222 steps (of the first 20: 1 under a minute, 3 twice) | 51*: 407.0 -> 447.9 (2.8 s) | 169 s
+games 1 plans anew 1 bad 1 longer 1 mean change 10.05 %, small steps 1, played after a repair 0, twice 3, slowest first plan 3.8 s, anew 2.8 s, 170 s of CPU
+CMP50 few2 3 41 407
+STAGES 4.1 s first 485.20 | 32.6 s better 418.59 | 58.1 s better 412.91 | 86.1 s better 407.77 | 104.5 s done 407.04
+g3 st29_fk | Herblore 99 + Crafting 60 + Prayer 80 + Firemaking 70 | first slots 67>79 4.1 s 485.2 h, 5 plans, 407.0 h 231 steps (of the first 20: 1 under a minute, 0 twice) | 33*: 399.2 -> 400.8 (2.8 s) | 122 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.40 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.1 s, anew 2.8 s, 123 s of CPU
