@@ -1,0 +1,15 @@
+0 2026-12-31T14:55:13 machine 4
+CMP68 s99 4 94 455
+STAGES 16.6 s first 421.06 | 46.9 s better 418.16 | 146.3 s done 418.16
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 16.6 s, anew 0 s, 149 s of CPU
+HOP68 few2 22 81 455
+BAD g22 full29_fk | 5x Impending_Darkness + Magic 60 + Crafting 99 + Runecrafting 80 | first plan only after 30.9 s
+STAGES 30.9 s first 1446.30 | 44.5 s first 1445.79 | 70.2 s better 1429.52 | 88.8 s done 1428.89
+g22 full29_fk | 5x Impending_Darkness + Magic 60 + Crafting 99 + Runecrafting 80 | first slots 68>69>70>71>72>73>74>75>76>77>78>89>109>123>139>150>180 30.9 s 1446.3 h, 4 plans, 1428.9 h 499 steps (of the first 20: 0 under a minute, 10 twice) | 441 slots 180>188: 200.9 -> 193.1 (15.1 s) | 62!: 86.6 -> 92.6 (56.1 s) | 2: 90.0 -> 86.0 (8.2 s) | 13: 64.0 -> 62.1 (3.6 s) | 298 s
+FOUND in 663 steps: [["two in one slot",262],["bank over full",3],["same twice",8],["tiny step",8],["collects too much",6],["earns too much",1],["trains more than needed",3],["bought for nobody",1],["made for nobody",2]]
+games 1 plans anew 4 bad 1 longer 0 mean change -2.82 %, small steps 0, played after a repair 0, twice 10, slowest first plan 30.9 s, anew 56.1 s, 300 s of CPU
+HOP68 near2 17 85 455
+STAGES 8.7 s first 372.93 | 25.8 s better 354.88 | 36.9 s done 354.75
+g17 st29_fk | all 75 | first slots 67>68>75>87 8.7 s 372.9 h, 3 plans, 354.7 h 331 steps (of the first 20: 1 under a minute, 1 twice) | in 29: 332.4 -> 332.3 (2.6 s) | 1*! slots 87>86: 332.0 -> 330.5 (2.8 s) | 2: 330.1 -> 329.4 (2.2 s) | in 92*: 274.9 -> 274.7 (2.5 s) | 107 s
+FOUND in 1430 steps: [["same twice",19],["collects too much",6],["earns too much",5],["sold, then collected",10],["made for nobody",6]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.09 %, small steps 1, played after a repair 0, twice 1, slowest first plan 8.7 s, anew 2.8 s, 108 s of CPU
