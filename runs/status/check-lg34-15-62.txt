@@ -1,0 +1,6 @@
+0 2026-12-31T22:04:03 machine 11
+ORDER t526 few 5 261 40 | PLAN 77.1 s done 1287.40 h 761 genes, roomy false | slots 15 | ORD 1287.40 h 761 steps 2 goals jumps 0 long 0 mean 733.59 h early 0.00 h | 10.9:1291.86 15.4:1291.69 57.3:1288.50 77.1:1287.40
+ORDER t526 few 7 263 40 | PLAN 53.1 s done 402.31 h 132 genes, roomy false | slots 96: | ORD 402.39 h 133 steps 4 goals jumps 0 long 0 mean 296.22 h early 0.00 h | 3.4:595.38 5.3:595.28 30.5:427.88 41.1:411.42 51.0:403.36 53.1:402.31
+ORDER t526 s99 3 265 40 | PLAN 42.1 s done 230.12 h 122 genes, roomy false | slots  |  | ORD 230.12 h 122 steps 5 goals jumps 0 long 0 mean 193.30 h early 0.00 h | 4.4:242.90 15.3:240.74 25.3:231.15 34.6:230.28 41.0:230.12 42.1:230.12 
+[Goal Planner] serial TypeError: Cannot read properties of undefined (reading 'k')
+ORDER t526 few2 25 267 40 | PLAN 41.1 s done 145.88 h 178 genes, roomy false | slots 141 | ORD 145.88 h 178 steps 3 goals jumps 1 long 1 mean 69.22 h early 0.91 h | 4.7:173.51 19.5:152.74 23.3:147.18 40.5:146.26 41.1:145.88
