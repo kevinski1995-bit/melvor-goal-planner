@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T16:08",
+ "time": "2026-12-31T16:13",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.8,
- "free": 5.7,
+ "load": 5.7,
+ "free": 5.4,
  "plans": [
-  "16:03:45 item_Bobs_Rake 8.994 -> 8.944 h 65 blocks 434",
-  "16:04:13 item_Ancient_Platelegs_T_G 146.437 -> 142.053 h 184 blocks 0 behind item_Ancient_Platebody_T_G 142.3 | tidy 0.11/14 strive 0.05/16 kitchen 0.03/1 forgo 0.01/14 stretch 0.01/16 trim 0.00/5 sooner 0.00/15 hoist 0.",
-  "16:08:35 item_Dragon_Enhancement_Superior 683.600 -> 680.748 h 294 blocks 88 behind dung_StrongholdOfDragons_100 706.7 | stretch 1.28/22 forgo 0.85/15 unload 0.57/11 tidy 0.07/17 looks 0.04/10 sooner 0.04/15 trim 0.00/1 "
+  "16:10:44 item_Bone_Necklace 33.362 -> 33.362 h 120 blocks 94",
+  "16:11:28 item_Gods_Enhancement_Superior 943.923 -> 939.654 h 472 blocks 15  943.2 | stretch 2.92/19 later 0.29/7 tidy 0.23/15 trim 0.13/3 sooner 0.01/17 hoist 0.00/15 invest 0.00/16 omit 0.00/16 guards 0.00/1 forgo 0.00/",
+  "16:12:49 item_Burning_Madness_Gloves 1262.672 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)"
  ]
 }
