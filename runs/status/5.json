@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T15:58",
- "stage": "check",
+ "time": "2026-12-31T16:03",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.1,
- "free": 13.9,
+ "load": 5.7,
+ "free": 8.9,
  "plans": [
-  "15:25:02 summ40     5.871 -> 5.870 h 32 blocks 2239 near 6.6",
-  "15:27:26 mast_SpikeJump50 84.723 -> 84.723 h 12 blocks 3467  84.7 | hoist 0.00/1 tidy 0.00/4 forgo 0.00/1 omit 0.00/3 trim 0.00/0 invest 0.00/4 coins 0.00/0 kitchen 0.00/0 anneal 0.00/27 sooner 0.00/50 relay 0.00/0 guard",
-  "15:28:14 summ70     38.654 -> 38.321 h 69 blocks 1495 near 41.9"
+  "16:02:40 magic40    3.789 -> 3.787 h 35 blocks 389",
+  "16:02:55 magic30    2.101 -> 2.101 h 32 blocks 1714  2.1",
+  "16:03:11 mast_Staff_of_Air50 7.500 -> 7.494 h 17 blocks 1710"
  ]
 }
