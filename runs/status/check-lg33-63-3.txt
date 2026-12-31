@@ -1,0 +1,21 @@
+0 2026-12-31T13:32:24 machine 3
+CMP63 herbfarm3 1 41 437
+STAGES 3.7 s first 39.25 | 100.2 s done 39.25
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3.7 s, anew 0 s, 103 s of CPU
+CMP63 few 15 41 437
+STAGES 2.2 s first 603.98 | 3.8 s first 603.88 | 22.9 s better 428.67 | 33.4 s better 417.64 | 37.7 s better 410.50 | 48.2 s better 403.61 | 69 s better 401.15 | 86.4 s better 387.68 | 102.1 s better 386.75 | 105.3 s done 387.45
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.2 s, anew 0 s, 107 s of CPU
+CMP63 few2 16 41 437
+STAGES 23.1 s first 1275.79 | 28.4 s first 1273.96 | 57 s better 1272.98 | 75.7 s better 1250.89 | 108.9 s better 1250.03 | 117.2 s done 1249.70
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 23.1 s, anew 0 s, 120 s of CPU
+CMP63 hb 8 42 437
+STAGES 7.7 s first 122.63 | 16.8 s better 119.78 | 26 s better 110.74 | 45.6 s better 106.42 | 66.9 s better 103.48 | 94 s better 103.02 | 107.8 s done 103.02
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.7 s, anew 0 s, 110 s of CPU
+CMP63 pairs 6 42 437
+STAGES 3.3 s first 391.67 | 47.6 s better 391.03 | 106.5 s done 391.03
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.3 s, anew 0 s, 109 s of CPU
+HOP63 few 13 34 437
+STAGES 7.8 s first 1292.90 | 11.9 s first 1292.27 | 52.4 s better 1284.54 | 59.6 s done 1284.00
+g13 st29_fk | 1x Impending_Darkness + Herblore 90 | first slots 67>74>82>95>109>124>145 7.8 s 1292.9 h, 4 plans, 1284.0 h 503 steps (of the first 20: 0 under a minute, 2 twice) | 6! slots 145>130: 1274.1 -> 1276.3 (8.7 s) | 412! slots 130>149: 856.5 -> 884.4 (13.7 s) | in 4*!: 882.7 -> 894.3 (9 s) | 189 s
+FOUND in 1651 steps: [["two in one slot",214],["bank over full",1],["same twice",16],["tiny step",28],["collects too much",23],["trains more than needed",14],["gloves in stock",2],["made for nobody",2],["part of a piece",1],["sold, then collected",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 7.8 s, anew 13.7 s, 191 s of CPU

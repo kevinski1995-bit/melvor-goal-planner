@@ -1,0 +1,24 @@
+0 2026-12-31T13:30:55 machine 3
+CMP63 hb 2 41 437
+STAGES 3 s first 181.24 | 10.4 s better 179.57 | 82.2 s better 179.45 | 99.9 s better 179.00 | 103 s done 179.01
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3 s, anew 0 s, 105 s of CPU
+CMP63 hard7 6 41 437
+STAGES 4.3 s first 540.43 | 12.5 s better 535.52 | 29.8 s better 521.76 | 46.3 s better 518.72 | 56.9 s better 500.22 | 76.6 s better 477.47 | 85.5 s better 474.88 | 94.7 s better 469.27 | 100.5 s better 462.23 | 101.5 s done 462.23
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 4.3 s, anew 0 s, 103 s of CPU
+CMP63 few2 25 41 437
+STAGES 4.3 s first 168.85 | 19.1 s better 154.13 | 32.6 s better 153.97 | 52.2 s better 153.67 | 78.8 s better 151.88 | 88.8 s better 150.99 | 102.4 s done 150.95
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 4.3 s, anew 0 s, 105 s of CPU
+CMP63 few 3 42 437
+BAD g3 real29b_farm2 | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first plan only after 45.2 s
+STAGES 45.2 s first 1320.37 | 59.1 s first 1319.57 | 110.3 s done 1315.56
+games 1 plans anew 0 bad 1 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 45.2 s, anew 0 s, 113 s of CPU
+HOP63 hb 0 33 437
+STAGES 4.2 s first 120.31 | 12.3 s better 119.68 | 41.1 s done 119.63
+g0 real29b_fk | Herblore 85 | first 4.2 s 120.3 h, 3 plans, 119.6 h 87 steps (of the first 20: 1 under a minute, 0 twice) | in 5: 118.3 -> 118.4 (2.3 s) | 2*: 118.3 -> 118.2 (1.5 s) | in 10: 113.5 -> 113.4 (1 s) | 92 s
+FOUND in 324 steps: [["same twice",2],["collects too much",1],["earns too much",4],["trains more than needed",7],["made for nobody",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.01 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 2.3 s, 94 s of CPU
+HOP63 allfarm 4 32 437
+STAGES 3.3 s first 836.27 | 6.3 s first 835.53 | 38.1 s better 834.87 | 57.6 s done 834.85
+g4 real29b_fk | all 90 | first slots 68>72>84>95>118 3.3 s 836.3 h, 4 plans, 834.9 h 762 steps (of the first 20: 2 under a minute, 2 twice) | in 338* slots 118>120: 626.2 -> 621.9 (7 s) | 2*: 619.4 -> 619.4 (3.1 s) | 276* slots 120>126: 320.0 -> 326.1 (10.2 s) | 134 s
+FOUND in 1884 steps: [["bank over full",4],["two in one slot",1],["same twice",20],["tiny step",15],["collects too much",1],["sold, then collected",11],["earns too much",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.40 %, small steps 2, played after a repair 0, twice 2, slowest first plan 3.3 s, anew 10.2 s, 136 s of CPU
