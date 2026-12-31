@@ -1,0 +1,20 @@
+0 2026-12-31T12:41:57 machine 6
+ROAM 24
+g24 new | 1 Adamant_Dagger + 1 Whetstone | first 5.1 s 23.8 h, 3 plans, 23.1 h 68 steps (of the first 20: 2 under a minute, 1 twice) | 7! slots 0>6: 22.9 -> 22.5 (2.2 s) | 1*! slots 6>13: 21.1 -> 21.1 (2.6 s) | 36 s
+g96 own_astro_Tellus_s1_1 step 14 of 18 | Mining 99 | first 2.8 s 70.8 h, 3 plans, 70.7 h 36 steps (of the first 20: 1 under a minute, 9 twice) | in 5*: 69.0 -> 69.2 (1.6 s) | in 8!: 67.1 -> 67.1 (1.6 s) | 26 s
+BAD g168 new pools | all 30 + 1x StrongholdOfTheGods + all 30 + Astrology 50 + Smithing 30 | no end after 126 s
+BAD g168 new pools | all 30 + 1x StrongholdOfTheGods + all 30 + Astrology 50 + Smithing 30 | first plan only after 32.6 s
+g168 new pools | all 30 + 1x StrongholdOfTheGods + all 30 + Astrology 50 + Smithing 30 | first slots 0>6>23>41>71 32.6 s 510.1 h, 1 plans, 510.1 h 406 steps (of the first 20: 3 under a minute, 5 twice) | 1: 510.0 -> 507.9 (5.1 s) | in 61 slots 71>72: 502.0 -> 502.5 (10.5 s) | 169 s
+g240 kko | 1 Meat_Pizza_Slice + Smithing 99 | first 8 s 124.7 h, 3 plans, 121.9 h 136 steps (of the first 20: 2 under a minute, 2 twice) | 93*: 73.1 -> 72.7 (1.4 s) | in 26*: 54.4 -> 54.4 (1.1 s) | 52 s
+FOUND in 1627 steps: [["tiny step",21],["earns too much",9],["same twice",21],["bank over full",5],["two in one slot",69],["collects too much",15],["sold, then collected",14],["made for nobody",6],["bought for nobody",1],["tool later than it could be",1],["part of a piece",1],["trains more than needed",6]]
+games 4 plans anew 8 bad 2 longer 0 mean change -0.09 %, small steps 8, played after a repair 0, twice 17, slowest first plan 32.6 s, anew 10.5 s, 288 s of CPU
+HOPS herbfarm3 4 21
+STAGES 4.4 s first 22.20 | 40.4 s done 22.20
+g4 real_h72 | Herblore 78 | first 4.4 s 22.2 h, 2 plans, 22.2 h 67 steps (of the first 20: 0 under a minute, 4 twice) | 63!: 9.8 -> 14.0 (4.1 s) | 3!: 13.5 -> 14.0 (1.7 s) | 73 s
+FOUND in 147 steps: [["trains more than needed",4],["made for nobody",1],["earns too much",2]]
+games 1 plans anew 2 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 4.4 s, anew 4.1 s, 75 s of CPU
+GAP88 allfarm 0 51 398
+STAGES 25.8 s first 1567.12 | 37.1 s first 1560.17 | 56.8 s better 1516.41 | 106.9 s better 1509.80 | 115.6 s done 1509.80
+g0 real29b_fk | all 99 | first slots 68>86>117>136>193 25.8 s 1567.1 h, 5 plans, 1509.8 h 829 steps (of the first 20: 6 under a minute, 0 twice) | 771 slots 193>199: 543.2 -> 537.3 (8.5 s) | 2*! slots 199>193: 536.8 -> 629.8 (22.2 s) | in 267*: 519.9 -> 519.9 (4.4 s) | 297 s
+FOUND in 1699 steps: [["two in one slot",17],["same twice",56],["tiny step",18],["collects too much",16],["sold, then collected",18],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.36 %, small steps 6, played after a repair 0, twice 0, slowest first plan 25.8 s, anew 22.2 s, 299 s of CPU
