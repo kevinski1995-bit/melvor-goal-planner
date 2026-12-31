@@ -1,0 +1,12 @@
+0 2026-12-31T10:24:23 machine 1
+CMP51 few 13 41 415h
+ST 6.3 bare 4.9 - -> 1292.90
+ST 8.8 clean 2.0 1292.90 -> 1292.94
+ST 14.6 shed 3.9 1292.13 -> 1292.13
+ST 18.7 excess 4.1 1292.13 -> 1289.25
+ST 48.4 full 29.7 1289.25 -> 1277.33
+GR 51 excess 1280.69 -> 1280.69 2.1 s
+GR 77 sow 1280.69 -> 1255.15 26.9 s
+GR 104 sow 1254.14 -> 1254.14 21.5 s
+STAGES 6.1 s first 1292.90 | 10 s first 1292.13 | 38.6 s better 1280.32 | 81.8 s better 1250.72 | 109.2 s done 1248.80
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6.1 s, anew 0 s, 112 s of CPU
