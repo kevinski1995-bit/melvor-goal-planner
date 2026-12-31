@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T06:13",
- "stage": "check",
+ "time": "2026-12-31T06:18",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 6.2,
- "free": 5.5,
+ "jobs": 1,
+ "load": 6.5,
+ "free": 9.3,
  "plans": [
-  "06:07:22 att70      28.927 -> 28.893 h 103 blocks 140",
-  "06:07:53 mast_Necromancer_Potion50 17.867 -> 17.831 h 111 blocks 292",
-  "06:08:09 all99m     5918.974 -> 5916.680 h 3082 blocks 44 | stretch 2.49/79 forgo 0.55/75 trim 0.34/41 tidy 0.31/75 sooner 0.11/75 ladder 0.09/75 invest 0.06/75 spread 0.00/84 later 0.00/76 guards 0.00/83 rungs 0.00/76 r"
+  "06:16:31 str20      0.745 -> 0.743 h 14 blocks 3732 str10@0.1 0.7",
+  "06:17:02 mast_Normal_Shortbow50 2.058 -> 2.065 h 9 blocks 2460",
+  "06:17:54 str30      1.824 -> 1.823 h 17 blocks 3426  1.8"
  ]
 }
