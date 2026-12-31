@@ -1,0 +1,60 @@
+0 2026-12-31T16:46:36 machine 8
+CUT72 a4_130 1/6 923
+plan true 835.59 h 925 genes waits 
+K 20 rest 831.18 mended 831.13 reseed 831.13 0 ms whilst 831.13 shed 831.13 0 ms  waits 0 -> 0 0 ms ok 831.13
+K 80 rest 801.59 mended 801.68 reseed 801.68 0 ms whilst 801.68 shed 801.68 0 ms  waits 0 -> 0 0 ms ok 801.68
+K 140 rest 785.30 mended 785.15 reseed 785.15 0 ms whilst 785.15 shed 785.15 0 ms  waits 0 -> 0 0 ms ok 785.15
+K 200 rest 727.05 mended 727.18 reseed 727.18 0 ms whilst 727.18 shed 727.18 0 ms  waits 0 -> 0 4 ms ok 727.18
+K 260 rest 701.99 mended 702.49 reseed 702.49 0 ms whilst 702.49 shed 702.49 0 ms  waits 0 -> 0 1 ms ok 702.49
+K 320 rest 644.60 mended 643.88 reseed 643.88 1 ms whilst 643.88 shed 643.88 0 ms  waits 0 -> 0 0 ms ok 643.88
+K 380 rest 598.78 mended 600.07 reseed 600.07 0 ms whilst 600.07 shed 600.05 6511 ms 600.07>600.07>600.07>600.07>600.05, recover 600.05 6511 waits 0 -> 0 4 ms ok 600.07
+K 440 rest 544.96 mended 560.64 reseed 560.64 0 ms whilst 560.64 shed 545.20 4621 ms 560.64>560.64>560.64>545.20, recover 545.20 4621 waits 0 -> 0 2 ms ok 560.64
+K 500 rest 447.40 mended 447.26 reseed 447.26 1 ms whilst 447.26 shed 447.26 0 ms  waits 0 -> 0 0 ms ok 447.26
+K 560 rest 404.81 mended 408.13 reseed 408.13 0 ms whilst 408.13 shed 407.52 7904 ms 408.13>408.13>408.13>408.13>408.13>407.57>407.52>407.52>407.52, recover 407.52 7904 waits 0 -> 0 0 ms ok 408.13
+K 620 rest 335.27 mended 336.66 reseed 336.66 0 ms whilst 336.66 shed 336.10 6402 ms 336.66>336.66>336.66>336.66>336.66>336.10>336.10>336.10>336.10, recover 336.10 6402 waits 0 -> 0 0 ms ok 336.66
+K 680 rest 258.16 mended 255.30 reseed 255.30 0 ms whilst 255.30 shed 255.30 0 ms  waits 0 -> 0 0 ms ok 255.30
+K 740 rest 212.39 mended 209.75 reseed 209.75 0 ms whilst 209.75 shed 209.75 0 ms  waits 0 -> 0 0 ms ok 209.75
+K 800 rest 131.39 mended 131.04 reseed 131.04 0 ms whilst 131.04 shed 131.04 0 ms  waits 0 -> 0 0 ms ok 131.04
+K 860 rest 56.94 mended 56.39 reseed 56.39 0 ms whilst 56.39 shed 56.39 0 ms  waits 0 -> 0 0 ms ok 56.39
+K 920 rest 5.42 mended 5.41 reseed 5.41 0 ms whilst 5.41 shed 5.41 0 ms  waits 0 -> 0 0 ms ok 5.41
+SUM 16 cuts, 0 shorter, 0 with more seeds; mended 0.03 % -> whilst 0.03 % longer than the rest, with shed -0.17 %, 1 ms each
+CUT72 k6_170 0/2 483
+plan true 1295.00 h 483 genes waits 77 83 89
+K 10 rest 1293.37 mended 1294.42 reseed 1294.42 4373 ms whilst 1294.42 shed 1294.42 0 ms  waits 3 -> 3 7534 ms ok 1294.42
+K 30 rest 1284.21 mended 1284.65 reseed 1284.65 2643 ms whilst 1284.65 shed 1284.65 0 ms  waits 4 -> 4 3262 ms ok 1284.65
+K 50 rest 1271.74 mended 1272.85 reseed 1272.85 2982 ms whilst 1272.85 shed 1272.85 0 ms  waits 3 -> 3 9386 ms ok 1272.85
+K 70 rest 1238.62 mended 1238.72 reseed 1238.72 3789 ms whilst 1238.72 shed 1238.72 0 ms  waits 3 -> 3 3312 ms ok 1238.72
+K 90 rest 1045.55 mended 1046.61 reseed 1046.61 0 ms whilst 1046.61 shed 1046.61 0 ms  waits 0 -> 0 0 ms ok 1046.61
+K 110 rest 862.52 mended 863.57 reseed 863.57 3 ms whilst 863.57 shed 863.57 0 ms  waits 0 -> 0 0 ms ok 863.57
+K 130 rest 855.92 mended 857.20 reseed 857.20 0 ms whilst 857.20 shed 857.20 0 ms  waits 0 -> 0 0 ms ok 857.20
+K 150 rest 853.07 mended 854.36 reseed 854.36 0 ms whilst 854.36 shed 854.36 0 ms  waits 0 -> 0 0 ms ok 854.36
+K 170 rest 850.89 mended 852.21 reseed 852.21 0 ms whilst 852.21 shed 852.21 0 ms  waits 0 -> 0 0 ms ok 852.21
+K 190 rest 841.20 mended 842.53 reseed 842.53 0 ms whilst 842.53 shed 842.53 0 ms  waits 0 -> 0 0 ms ok 842.53
+K 210 rest 831.23 mended 833.68 reseed 833.68 0 ms whilst 833.68 shed 833.68 10297 ms 833.68>833.68>833.68>833.68, recover 833.68 10297 waits 0 -> 0 0 ms ok 833.68
+K 230 rest 810.87 mended 812.46 reseed 812.46 0 ms whilst 812.46 shed 812.46 0 ms  waits 0 -> 0 0 ms ok 812.46
+K 250 rest 799.70 mended 801.45 reseed 801.45 0 ms whilst 801.45 shed 801.45 9427 ms 801.45>801.45>801.45>801.45, recover 801.45 9427 waits 0 -> 0 0 ms ok 801.45
+K 270 rest 764.11 mended 786.78 reseed 786.78 1 ms whilst 786.78 shed 786.78 8472 ms 786.78>786.78>786.78>786.78, recover 786.78 8472 waits 0 -> 0 0 ms ok 786.78
+K 290 rest 732.71 mended 724.86 reseed 724.86 4 ms whilst 724.86 shed 724.86 0 ms  waits 0 -> 0 0 ms ok 724.86
+K 310 rest 683.00 mended 696.54 reseed 696.54 0 ms whilst 696.54 shed 696.54 8419 ms 696.54>696.54>696.54>696.54, recover 696.54 8419 waits 0 -> 0 0 ms ok 696.54
+K 330 rest 606.55 mended 628.22 reseed 628.22 0 ms whilst 628.22 shed 628.22 7315 ms 628.22>628.22>628.22>628.22, recover 628.22 7315 waits 0 -> 0 0 ms ok 628.22
+K 350 rest 341.72 mended 336.79 reseed 336.79 0 ms whilst 336.79 shed 336.79 0 ms  waits 0 -> 0 0 ms ok 336.79
+K 370 rest 164.58 mended 161.67 reseed 161.67 0 ms whilst 161.67 shed 161.67 0 ms  waits 0 -> 0 0 ms ok 161.67
+K 390 rest 164.58 mended 161.67 reseed 161.67 0 ms whilst 161.67 shed 161.67 0 ms  waits 0 -> 0 0 ms ok 161.67
+K 410 rest 111.09 mended 108.25 reseed 108.25 0 ms whilst 108.25 shed 108.25 0 ms  waits 0 -> 0 0 ms ok 108.25
+K 430 rest 97.37 mended 95.16 reseed 95.16 0 ms whilst 95.16 shed 95.16 0 ms  waits 0 -> 0 0 ms ok 95.16
+K 450 rest 60.69 mended 59.49 reseed 59.49 0 ms whilst 59.49 shed 59.49 0 ms  waits 0 -> 0 0 ms ok 59.49
+K 470 rest 18.12 mended 16.94 reseed 16.94 0 ms whilst 16.94 shed 16.94 0 ms  waits 0 -> 0 0 ms ok 16.94
+SUM 24 cuts, 0 shorter, 0 with more seeds; mended -0.38 % -> whilst -0.38 % longer than the rest, with shed -0.38 %, 979 ms each
+HOP72 few2 6 81 468
+STAGES 6.8 s first 332.26 | 21.5 s better 155.54 | 33.5 s better 146.30 | 44.6 s better 132.59 | 51.6 s done 129.03
+g6 full29_fk | Herblore 78 + Agility 75 + Runecrafting 60 | first slots 68>70>71>72>73>74>75>76>82 6.8 s 332.3 h, 5 plans, 129.0 h 100 steps (of the first 20: 1 under a minute, 6 twice) | 58*!: 96.0 -> 106.1 (6.7 s) | in 43!: 49.6 -> 48.9 (1.9 s) | 1!: 48.7 -> 49.8 (4.7 s) | 36*!: 41.8 -> 54.6 (5.1 s) | 155 s
+FOUND in 368 steps: [["collects too much",1],["earns too much",5],["made for nobody",1],["same twice",4],["tiny step",1],["trains more than needed",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 6.8 s, anew 6.7 s, 157 s of CPU
+HOP72 near2 1 85 468
+STAGES 13.6 s first 6131.23 | 26.7 s first 6127.40 | 121.1 s better 6117.68 | 138.4 s done 6117.68
+g1 real29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>81>92>105>137>176>210>221>235>247>265>277>303>328>340>351>364>375>418>431 13.6 s 6131.2 h, 4 plans, 6117.7 h 2126 steps (of the first 20: 1 under a minute, 2 twice) | 2*!: 6117.4 -> 6052.9 (64.2 s) | 3*! slots 431>429: 6051.8 -> 6040.1 (20.9 s) | 524*: 4960.5 -> 4960.1 (16.3 s) | in 3: 4960.0 -> 4958.6 (15.6 s) | 459 s
+FOUND in 9756 steps: [["two in one slot",558],["same twice",485],["to and fro",4],["tiny step",178],["collects too much",143],["earns too much",5],["sold, then collected",222],["made for nobody",20],["bank over full",12]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.01 %, small steps 1, played after a repair 0, twice 2, slowest first plan 13.6 s, anew 64.2 s, 461 s of CPU
+CMP70 few 10 98 468
+STAGES 2.7 s first 327.58 | 4.6 s first 326.88 | 30.3 s better 285.35 | 45.4 s better 278.60 | 57.3 s better 271.48 | 76.1 s better 268.82 | 87.7 s better 267.71 | 97.4 s better 268.12 | 101.5 s done 267.92
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 5, slowest first plan 2.7 s, anew 0 s, 104 s of CPU
