@@ -1,0 +1,9 @@
+0 2026-12-31T10:25:16 machine 30
+CMP51 few2 9 41 415h
+ST 2.1 bare 0.6 - -> 361.40
+ST 2.4 clean 0.0 361.40 -> 361.40
+ST 4.0 shed 0.0 361.20 -> 361.20
+ST 4.6 excess 0.6 361.20 -> 361.17
+ST 23.3 beside 18.7 361.17 -> 361.05
+STAGES 1.6 s first 361.40 | 3.3 s first 361.20 | 26 s better 360.32 | 54.5 s better 357.90 | 98.7 s better 357.30 | 101.8 s done 357.23
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 1.6 s, anew 0 s, 104 s of CPU
