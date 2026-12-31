@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T09:53",
- "stage": "check",
+ "time": "2026-12-31T09:58",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8,
- "free": 9.8,
+ "jobs": 1,
+ "load": 5,
+ "free": 12.8,
  "plans": [
-  "09:46:38 item_Sanguine_Blade 164.131 -> 162.157 h 204 blocks 104 | tidy 0.59/15 omit 0.38/15 sooner 0.33/5 stretch 0.26/17 strive 0.21/16 unload 0.14/11 kitchen 0.06/1 hoist 0.00/15 trim 0.00/1 coins 0.00/0 invest 0.00/1",
   "09:47:50 item_Scaled_Shield 78.781 -> 75.718 h 134 blocks 95 | strive 1.93/15 unload 0.39/7 forgo 0.29/15 looks 0.19/2 tidy 0.15/13 sooner 0.05/15 stretch 0.02/17 trim 0.02/0 omit 0.01/9 later 0.00/0 invest 0.00/30 relay",
-  "09:48:20 def20      0.979 -> 0.979 h 12 blocks 1702"
+  "09:48:20 def20      0.979 -> 0.979 h 12 blocks 1702",
+  "09:57:54 round 0: 594 goals, 30 s each"
  ]
 }
