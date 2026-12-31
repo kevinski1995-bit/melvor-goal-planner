@@ -12,7 +12,7 @@ export async function setup(ctx) {
     { type: 'dropdown', name: 'loot', label: t('set_loot'), default: '30', options: [['0', t('never')], ['10', t('min', { n: 10 })], ['30', t('min', { n: 30 })], ['60', t('min', { n: 60 })], ['120', t('min', { n: 120 })]].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => { if (S.plan) { delete S.plan.loot; calculate(false) } }, 0) },
     { type: 'dropdown', name: 'threads', label: t('set_threads'), default: '0', options: [['0', t('auto_n')], ...['1', '2', '3', '4'].map((n) => [n, n])].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => ready_ && help(), 0) },
     { type: 'switch', name: 'farm', label: t('set_farm'), hint: t('set_farm_h'), default: true },
-    { type: 'dropdown', name: 'town', label: t('set_town'), hint: t('set_town_h'), default: '2', options: ['0', '1', '2', '5', '10'].map((n) => ({ value: n, display: `${n} %` })) },
+    { type: 'dropdown', name: 'town', label: t('set_town'), hint: t('set_town_h'), default: '0', options: ['0', '1', '2', '5', '10'].map((n) => ({ value: n, display: `${n} %` })) },
     { type: 'number', name: 'keep', label: t('set_keep'), hint: t('set_keep_h'), default: 0, min: 0 },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
   ])
@@ -123,13 +123,13 @@ export async function setup(ctx) {
   const farm = createFarm({ S, G, ctx, steers: () => get('farm', true) !== false, gpOf: () => auto.surplus() })
   const shot = (...a) => { const s = G.snapshot(...a); try { s.farm = farm.state() || { on: false } } catch (e) { console.warn('[Goal Planner] farming', e); s.farm = { on: false } } try { const l = town.flow(); if (l.length) s.income = l } catch (e) { console.warn('[Goal Planner] township', e) } return s }      // the game as it is, with what grows on the plots
   const auto = createAuto({ S, G, ctx, recalc: () => calculate(false), farm, changed: () => { save(); ui && ui.all() } })
-  /* what Township may spend: GP that neither a step nor a goal needs. A step for GP runs up to a fixed amount, so while one is ahead only what goes beyond that is free */
+  /* what Township may spend: GP that neither a step nor a goal needs. A step for GP runs up to a fixed amount, so while one is ahead only what goes beyond that is free. Without a plan nothing is: the player may save for something */
   function budget() {
-    const goal = S.goals.reduce((n, g) => n + (g.t === 'gp' ? g.qty : 0), 0), p = S.plan; let left = game.gp.amount - goal; if (!p) return S.state === 'work' ? null : { free: left, aim: goal }; if (!S.firm) return null
+    const goal = S.goals.reduce((n, g) => n + (g.t === 'gp' ? g.qty : 0), 0), p = S.plan; let left = game.gp.amount - goal; if (!p) return { free: 0, aim: 0 }; if (!S.firm) return null
     const h = p.blocks.slice(p.ptr, p.ptr + 2).map((b) => b.hold), next = p.blocks.slice(p.ptr).find((b) => b.cond && b.cond.t === 'gp'); if (h.length && h.every((x) => x >= 0)) return { free: game.gp.amount - Math.max(...h, goal), aim: next ? next.cond.qty : goal }      // hold: what has to be there at the start of a step so that the rest goes as planned
     for (const b of p.blocks.slice(p.ptr)) { if (b.cond && b.cond.t === 'gp') return { free: left - b.cond.qty, aim: b.cond.qty }; if (b.k === 'buy') left -= b.gp || 0 } return { free: p.part ? 0 : left, aim: goal }
   }
-  const town = createTown({ S, G, budget, share: () => +get('town', '2') / 100, keep: () => Math.max(0, +get('keep', 0) || 0), changed: () => { save(); ui && ui.town() } })
+  const town = createTown({ S, G, budget, share: () => +get('town', '0') / 100, keep: () => Math.max(0, +get('keep', 0) || 0), changed: () => { save(); ui && ui.town() } })
   /* all goals can be reached in the middle of a block, for example by a better drop than expected */
   function met() { if (!S.goals.length) return false; const st = G.stock(); return G.plain(S.goals).every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
