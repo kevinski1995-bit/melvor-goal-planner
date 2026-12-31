@@ -1,0 +1,17 @@
+0 2026-12-31T17:36:56 machine 9
+HOP75 s99 9 82 478
+STAGES 5.4 s first 494.47 | 26.9 s better 431.67 | 34.6 s done 427.27
+g9 real29_fk | Summoning 99 + Fletching 90 + Attack 90 | first slots 68>69>80 5.4 s 494.5 h, 3 plans, 427.3 h 178 steps (of the first 20: 2 under a minute, 1 twice) | 1*! slots 80>77: 427.0 -> 427.2 (9 s) | 1 slots 77>69: 427.1 -> 383.8 (1.9 s) | in 38*! slots 69>70: 368.6 -> 367.3 (6 s) | in 43*: 326.2 -> 314.9 (1.3 s) | 94 s
+FOUND in 749 steps: [["tool without use",1],["same twice",24],["tiny step",2],["collects too much",10],["sold, then collected",4],["trains more than needed",6],["tool later than it could be",1],["earns too much",3],["part of a piece",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change -3.40 %, small steps 2, played after a repair 0, twice 1, slowest first plan 5.4 s, anew 9 s, 96 s of CPU
+HOP75 few2 3 101 478
+STAGES 2.5 s first 487.71 | 3.9 s first 487.70 | 32.6 s better 416.71 | 37.6 s done 411.89
+g3 st29_fk | Herblore 99 + Crafting 60 + Prayer 80 + Firemaking 70 | first slots 67>78>82 2.5 s 487.7 h, 4 plans, 411.9 h 230 steps (of the first 20: 3 under a minute, 0 twice) | in 46: 400.6 -> 398.8 (2.4 s) | 110*: 302.5 -> 298.0 (1.7 s) | in 277 slots 82>79: 203.7 -> 164.6 (1.8 s) | 96*: 115.9 -> 115.7 (0.9 s) | 98 s
+FOUND in 530 steps: [["same twice",2],["tiny step",2],["collects too much",4],["earns too much",2],["sold, then collected",5],["trains more than needed",5],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -5.30 %, small steps 3, played after a repair 0, twice 0, slowest first plan 2.5 s, anew 2.4 s, 100 s of CPU
+HOP75 few 16 104 478
+BAD g16 real29b | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first plan only after 33.7 s
+STAGES 33.7 s first 1307.90 | 45.9 s first 1304.47 | 86.8 s done 1279.99
+g16 real29b | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 68>79>91>104>119>133>162 33.7 s 1307.9 h, 3 plans, 1280.0 h 449 steps (of the first 20: 0 under a minute, 1 twice) | 2*: 1279.9 -> 1279.8 (14.7 s) | 117: 978.2 -> 978.4 (41.2 s) | in 3*! slots 162>154: 976.9 -> 985.4 (34.6 s) | 5!: 982.5 -> 994.3 (18.1 s) | 341 s
+FOUND in 1941 steps: [["two in one slot",439],["bank over full",3],["same twice",32],["tiny step",34],["collects too much",33],["trains more than needed",12],["made for nobody",9],["bought for nobody",1],["part of a piece",1],["tool later than it could be",1]]
+games 1 plans anew 4 bad 1 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 33.7 s, anew 41.2 s, 343 s of CPU
