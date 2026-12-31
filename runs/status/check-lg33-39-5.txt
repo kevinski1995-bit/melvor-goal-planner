@@ -1,0 +1,13 @@
+0 2026-12-31T08:03:01 machine 5
+ROAM 5
+g5 new pools | Hitpoints 40 | first 3.8 s 6.7 h, 3 plans, 6.7 h 40 steps (of the first 20: 3 under a minute, 0 twice) | 3*: 6.7 -> 6.7 (0.6 s) | in 14*! slots 0>6: 5.5 -> 5.4 (2.2 s) | 22 s
+g77 new | Fishing 80 + mastery Steel_Javelin_Heads 99 | first 2.1 s 73.2 h, 6 plans, 64.1 h 58 steps (of the first 20: 1 under a minute, 8 twice) | 9*: 63.6 -> 63.7 (1.5 s) | 1: 63.6 -> 63.7 (1.4 s) | 31 s
+g149 kko | 147 Hinder_Potion_IV | first 2.6 s 122.3 h, 3 plans, 121.0 h 36 steps (of the first 20: 1 under a minute, 0 twice) | 13*!: 117.7 -> 116.3 (2.6 s) | in 2: 116.0 -> 115.3 (1.2 s) | 22 s
+g221 new pools | all 20 + Defence 60 | first slots 0>25 2.7 s 23.9 h, 3 plans, 23.5 h 154 steps (of the first 20: 3 under a minute, 0 twice) | in 11*!: 22.8 -> 22.5 (1.7 s) | 74! slots 25>26: 17.0 -> 17.7 (6.9 s) | 56 s
+FOUND in 715 steps: [["same twice",10],["tiny step",14],["sold, then collected",3],["trains more than needed",3],["earns too much",2]]
+games 4 plans anew 8 bad 0 longer 0 mean change -0.03 %, small steps 8, played after a repair 0, twice 8, slowest first plan 3.8 s, anew 6.9 s, 132 s of CPU
+HOPS allfarm 1 1
+STAGES 27.3 s first 1509.98 | 74.4 s better 1507.94 | 104.7 s better 1505.82 | 113.3 s done 1505.80
+g1 real29_fk | all 99 | first slots 68>91>126>144>183 27.3 s 1510.0 h, 4 plans, 1505.8 h 834 steps (of the first 20: 1 under a minute, 1 twice) | in 383! slots 183>180: 942.3 -> 1031.1 (8.9 s) | 2! slots 180>160: 1024.9 -> 1017.2 (4.7 s) | 315 s
+FOUND in 1916 steps: [["bank over full",2],["two in one slot",15],["same twice",54],["to and fro",2],["tiny step",14],["collects too much",20],["sold, then collected",29],["made for nobody",5],["earns too much",2],["part of a piece",1]]
+games 1 plans anew 2 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 27.3 s, anew 8.9 s, 317 s of CPU
