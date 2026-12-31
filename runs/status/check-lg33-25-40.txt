@@ -1,0 +1,9 @@
+0 2026-12-31T04:37:34 machine 4
+jsra s2 |   NOTE 33.3 sow 7.2 s 235.02 -> 235.02 430
+jsra s2 | STAGES 8.5 s first 232.45 | 37.2 s better 232.06 | 81.7 s better 230.87 | 104.8 s done 230.78
+jsra s2 | g12 real29b_fk | all 70 | first slots 68>69>78 8.5 s 232.5 h, 4 plans, 230.8 h 335 steps (of the first 20: 0 under a minute, 3 twice) | 105 s
+jsrm s1 |   NOTE 16.5 sow 7.9 s 624.90 -> 474.54 329
+jsrm s1 |   NOTE 34.5 sow 8.3 s 455.50 -> 455.50 202
+jsrm s1 |   NOTE 59.6 sow 7.9 s 395.90 -> 395.90 228
+jsrm s1 | STAGES 2.8 s first 689.55 | 7.1 s better 625.20 | 15.7 s better 471.95 | 24.5 s better 454.97 | 41.8 s better 426.32 | 50.4 s better 395.29 | 61 s better 386.89 | 61.8 s done 387.19
+jsrm s1 | g0 real29b_farm2 | Herblore 99 | first slots 68>74>80>93 2.8 s 689.6 h, 8 plans, 387.2 h 139 steps (of the first 20: 0 under a minute, 8 twice) | 62 s
