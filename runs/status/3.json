@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T05:12",
- "stage": "check",
+ "time": "2026-12-31T05:17",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 10,
- "free": 11.4,
+ "jobs": 1,
+ "load": 6.1,
+ "free": 7.9,
  "plans": [
-  "00:06:06 summ99m    1654.654 -> 1654.631 h 1053 blocks 16  1654.7 | trim 0.02/15 tidy 0.00/15 later 0.00/17 rotate 0.00/15 spread 0.00/15 shift 0.00/16 relay 0.00/0 unload 0.00/13 kitchen 0.00/15 coins 0.00/1 omit 0.00/1",
-  "00:06:46 item_Ocean_Song 940.350 -> 938.108 h 449 blocks 45 | trim 2.05/2 sooner 0.08/15 coins 0.06/5 later 0.01/5 tidy 0.01/15 looks 0.00/12 guards 0.00/7 invest 0.00/15 omit 0.00/15 unload 0.00/12 hoist 0.00/20 kitchen",
-  "00:07:52 wc99m      281.077 -> 280.733 h 98 blocks 2271  281.1 | shift 0.13/15 later 0.12/1 invest 0.06/15 hoist 0.03/2 sooner 0.02/15 anneal 0.00/15 coins 0.00/0 relay 0.00/1 tidy 0.00/3 guards 0.00/0 trim 0.00/0 strive"
+  "05:17:14 smith99m_over 744.476 -> 744.263 h 614 blocks 168  744.4 | stretch 0.15/18 sooner 0.02/15 tidy 0.01/14 rungs 0.00/15 omit 0.00/13 forgo 0.00/12 hoist 0.00/11 relay 0.00/3 rotate 0.00/0 spread 0.00/0 shift 0.00/1",
+  "05:17:25 item_Ocean_Song_Fragment 473.909 -> 473.307 h 307 blocks 62 | later 0.50/2 forgo 0.09/18 trim 0.01/7 unload 0.00/11 omit 0.00/15 tidy 0.00/15 relay 0.00/10 coins 0.00/0 invest 0.00/16 sooner 0.00/15 kitchen 0.00",
+  "05:17:47 item_Paladin_Gloves 18.286 -> 18.230 h 81 blocks 30"
  ]
 }
