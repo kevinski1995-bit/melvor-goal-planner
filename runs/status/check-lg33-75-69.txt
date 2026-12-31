@@ -1,0 +1,16 @@
+0 2026-12-31T17:37:30 machine 30
+HOP75 few 10 84 478
+STAGES 2.5 s first 327.58 | 4.3 s first 325.93 | 27.5 s better 283.22 | 33.5 s done 281.20
+g10 st29_fk | Herblore 90 + Thieving 99 + Mining 90 | first slots 67>74>82 2.5 s 327.6 h, 4 plans, 281.2 h 97 steps (of the first 20: 0 under a minute, 5 twice) | 6*: 279.1 -> 278.0 (1.6 s) | in 4*: 263.7 -> 263.9 (1.7 s) | in 4*! slots 82>78: 262.3 -> 274.6 (3.5 s) | 7: 274.3 -> 263.4 (2.8 s) | 182 s
+FOUND in 453 steps: [["collects too much",4],["earns too much",3],["trains more than needed",5],["bought for nobody",1],["made for nobody",2],["same twice",2],["sold, then collected",4],["gloves in stock",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.06 %, small steps 0, played after a repair 0, twice 5, slowest first plan 2.5 s, anew 3.5 s, 184 s of CPU
+HOP75 few2 27 101 478
+STAGES 6.4 s first 458.46 | 11.1 s first 458.82 | 35.6 s done 458.07
+g27 full29_fk | Herblore 99 + Cooking 99 + Runecrafting 80 | first slots 68>69>70>71>72>73>74>75>76>77>88>92>99 6.4 s 458.5 h, 3 plans, 458.1 h 221 steps (of the first 20: 0 under a minute, 8 twice) | 3*: 457.9 -> 457.9 (3.9 s) | 2*!: 457.1 -> 456.2 (5.5 s) | 1*!: 455.7 -> 449.8 (2.4 s) | in 134*!: 251.0 -> 245.9 (1.3 s) | 94 s
+FOUND in 982 steps: [["same twice",3],["collects too much",16],["earns too much",5],["sold, then collected",20],["trains more than needed",12],["made for nobody",4],["bought for nobody",95]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 8, slowest first plan 6.4 s, anew 5.5 s, 96 s of CPU
+HOP75 pairs 0 107 478
+STAGES 3.3 s first 200.30 | 30.9 s done 200.30
+g0 real29b_fk | Summoning 99 | first 3.3 s 200.3 h, 2 plans, 200.3 h 54 steps (of the first 20: 1 under a minute, 0 twice) | in 13*: 196.9 -> 198.5 (3.2 s) | 4: 193.8 -> 193.9 (1.2 s) | 1*: 193.6 -> 192.3 (0.8 s) | 1*: 191.7 -> 191.5 (0.8 s) | 85 s
+FOUND in 205 steps: [["same twice",7],["trains more than needed",2],["bought for nobody",3],["tool later than it could be",1],["earns too much",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.01 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.3 s, anew 3.2 s, 87 s of CPU
