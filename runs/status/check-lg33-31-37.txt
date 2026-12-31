@@ -1,0 +1,15 @@
+0 2026-12-31T05:40:15 machine 1
+ROAM 37
+g37 new pools | all 40 + Herblore 60 | first slots 0>14>30 3.5 s 53.2 h, 5 plans, 43.2 h 196 steps (of the first 20: 3 under a minute, 4 twice) | 4*: 43.0 -> 43.0 (1.5 s) | 1*!: 42.8 -> 42.5 (3 s) | 70 s
+g109 item_Adamant_Javelin_Heads step 41 of 47 | Cooking 70 | first 1.8 s 22.6 h, 3 plans, 22.6 h 31 steps (of the first 20: 4 under a minute, 0 twice) | 4: 22.1 -> 22.1 (0.2 s) | in 2: 21.5 -> 21.5 (0.3 s) | 17 s
+g181 kko | Crafting 80 + own shop:Extra_Equipment_Set_II | first 1.9 s 56.7 h, 3 plans, 56.3 h 68 steps (of the first 20: 2 under a minute, 0 twice) | in 2: 56.0 -> 56.0 (0.9 s) | 1!: 56.0 -> 56.1 (1.8 s) | 37 s
+g253 mast_Shark99 step 4 of 48 | Runecrafting 80 | first slots 0>6 2.6 s 42.0 h, 3 plans, 42.0 h 28 steps (of the first 20: 2 under a minute, 1 twice) | 1! slots 6>9: 41.8 -> 41.8 (1.8 s) | in 5*: 39.8 -> 39.8 (0.2 s) | 18 s
+FOUND in 915 steps: [["earns too much",6],["same twice",9],["tiny step",2]]
+games 4 plans anew 8 bad 0 longer 0 mean change -0.03 %, small steps 11, played after a repair 0, twice 5, slowest first plan 3.5 s, anew 3 s, 144 s of CPU
+HOPS allfarm 1 2
+STAGES 15.8 s first 1537.47 | 57.8 s better 1525.17 | 87.9 s better 1511.46 | 95.9 s done 1511.46
+BAD g1 real29_fk | all 99 | hop 2 at step 227 (in it): longer 1320.33 -> 1334.30 h
+DUMP too long 20828
+g1 real29_fk | all 99 | first slots 68>91>123>144>155>167>186 15.8 s 1537.5 h, 4 plans, 1511.5 h 775 steps | 1* slots 186>171: 1511.2 -> 1497.2 (6.4 s) | in 227 slots 171>182: 1320.3 -> 1334.3 (6.3 s) | 162 s
+FOUND in 2172 steps: [["two in one slot",15],["same twice",78],["tiny step",19],["collects too much",19],["earns too much",3],["sold, then collected",28],["made for nobody",9],["bought for nobody",52]]
+games 1 plans anew 2 bad 1 longer 1 mean change 0.06 %, small steps 0, played after a repair 0, twice 0, slowest first plan 15.8 s, anew 6.4 s, 164 s of CPU
