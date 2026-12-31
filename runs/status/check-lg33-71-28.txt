@@ -1,0 +1,6 @@
+0 2026-12-31T15:52:22 machine 10
+HOP71 hb 12 89 461
+STAGES 5.5 s first 59.45 | 10.1 s better 58.46 | 20 s better 58.25 | 27.4 s better 57.53 | 30.5 s better 57.20 | 32.3 s done 57.20
+g12 st29_fk | all 50 | first 5.5 s 59.4 h, 6 plans, 57.2 h 152 steps | 1!: 56.3 -> 55.3 (7 s) | 1: 54.3 -> 54.2 (2 s) | in 0*: 53.9 -> 53.9 (1.8 s) | 3*: 53.7 -> 53.6 (1.9 s) | 94 s
+FOUND in 783 steps: [["same twice",8],["collects too much",1],["made for nobody",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.09 %, small steps 0, played after a repair 0, twice 0, slowest first plan 5.5 s, anew 7 s, 96 s of CPU
