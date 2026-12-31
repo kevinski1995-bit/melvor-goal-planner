@@ -1,0 +1,34 @@
+0 2026-12-31T00:10:14 machine 30
+GILD crb dung_StrongholdOfDragons 2 209.487 now 209.487 176 clean 209.487 178 gloves 209.487 money 209.875 search 209.617 tidy 209.615 as it was 103 s
+temw s403 | STAGES 4.3 s first 60.37 | 10.4 s better 58.76 | 15.6 s better 56.47 | 23.8 s better 55.11 | 28.8 s better 54.24 | 34 s better 53.76 | 39.2 s better 52.89 | 49.3 s better 52.86 | 54.2 s better 52.83 | 59.7 s better 52.44 | 63.9 s done 52.44
+temw s403 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 27 of 94 at 7.92 h, takes 0.001 h | differs in inp,each: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":24} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":90} (0.2 min)
+temw s403 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 63 of 94 at 24.61 h, takes 0.001 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":24} (0.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":41} (0.1 min)
+temw s403 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 64 of 94 at 24.61 h, takes 0.001 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":41} (0.1 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":50} (0.0 min)
+temw s403 | FIND same twice | g4 kko | Summoning 80 hop 0 | step 65 of 94 at 24.61 h, takes 0.001 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":50} (0.0 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":57} (0.0 min)
+temw s403 | FIND collects too much | g4 kko | Summoning 80 hop 0 | step 3 of 94 at 0.4 h, takes 0.262 h | Stardust 16, left over 10, 10 min
+temw s403 | FIND collects too much | g4 kko | Summoning 80 hop 0 | step 87 of 94 at 28.63 h, takes 1.659 h | Raw_Cave_Fish 960, left over 734, 76 min
+temw s403 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 41 of 94 at 8.76 h, takes 2.552 h | Raw_Fanfish: 1108 sold at step 27, 153.1 min to collect 4269
+temw s403 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 71 of 94 at 24.64 h, takes 0.667 h | Raw_Fanfish: 443 sold at step 48, 40.0 min to collect 5141
+temw s403 | FIND sold, then collected | g4 kko | Summoning 80 hop 0 | step 87 of 94 at 28.63 h, takes 1.659 h | Raw_Cave_Fish: 342 sold at step 48, 99.5 min to collect 960
+temw s403 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 8 of 94 at 1.5 h, takes 0.15 h | Astrology to 44, needed 40, 33 min in all
+temw s403 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 25 of 94 at 7.31 h, takes 0.446 h | Woodcutting to 31, needed 25, 27 min in all
+temw s403 | FIND trains more than needed | g4 kko | Summoning 80 hop 0 | step 46 of 94 at 12.7 h, takes 0.424 h | Mining to 41, needed 30, 26 min in all
+temw s403 | g4 kko | Summoning 80 | first 4.3 s 60.4 h, 11 plans, 52.4 h 94 steps (of the first 20: 3 under a minute, 5 twice) | 64 s
+temw s403 | FOUND in 94 steps: [["same twice",15],["collects too much",2],["sold, then collected",3],["trains more than needed",3]]
+temw s403 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 5, slowest first plan 4.3 s, anew 0 s, 67 s of CPU
+crbn s403 | STAGES 15.4 s first 885.31 | 30.2 s better 884.39 | 45.6 s better 875.69 | 85 s better 882.49 | 98.7 s done 882.78
+crbn s403 | FIND bank over full | g3 st29 | all 90 hop 0 | step 235 of 744 at 164.88 h, takes 9.336 h | 112 of 111
+crbn s403 | FIND same twice | g3 st29 | all 90 hop 0 | step 63 of 744 at 31 h, takes 0.061 h | differs in stock: Maple until {"t":"xp","skill":"Woodcutting","xp":132392.088,"level":52} (3.7 min), then Maple until {"t":"xp","skill":"Woodcutting","xp":163044.335,"level":54} (67.5 min)
+crbn s403 | FIND same twice | g3 st29 | all 90 hop 0 | step 202 of 744 at 110.42 h, takes 2.254 h | differs in : Fletching_Potion until {"t":"mastery","action":"Fletching_Potion","skill":"Herblore","xp":5346332.001,"level":90} (135.2 min), then Fletching_Potion until {"t":"item","item":"Fletching_Potion_IV","qty":9} (0.3 min)
+crbn s403 | FIND same twice | g3 st29 | all 90 hop 0 | step 227 of 744 at 155.72 h, takes 0.002 h | differs in stock: Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":40} (0.1 min), then Ent until {"t":"item","item":"Summoning_Familiar_Ent","qty":312} (0.9 min)
+crbn s403 | FIND same twice | g3 st29 | all 90 hop 0 | step 335 of 744 at 286.51 h, takes 0.548 h | differs in gear: Elemental_Potion until {"t":"mastery","action":"Elemental_Potion","skill":"Herblore","xp":101333.001,"level":50} (32.9 min), then Elemental_Potion until {"t":"item","item":"Elemental_Potion_III","qty":323} (10.1 min)
+crbn s403 | FIND tiny step | g3 st29 | all 90 hop 0 | step 727 of 744 at 872.7 h, takes 0.001 h | Alchemists_Bag until {"t":"xp","skill":"Crafting","xp":5346332,"level":90} 4.9 s, n 1.6
+crbn s403 | FIND collects too much | g3 st29 | all 90 hop 0 | step 217 of 744 at 140.94 h, takes 0.9 h | cleared:Undead_Graveyard 25, left over 25, 54 min
+crbn s403 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 168 of 744 at 81.11 h, takes 0.163 h | Crafting_Potion_II: 1 sold at step 168, 9.8 min to collect 294
+crbn s403 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 505 of 744 at 510.01 h, takes 0.496 h | Rune_Arrows: 1359 sold at step 87, 29.8 min to collect 17884
+crbn s403 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 603 of 744 at 658.36 h, takes 0.227 h | Magic_Logs: 436 sold at step 435, 13.6 min to collect 4366
+crbn s403 | FIND sold, then collected | g3 st29 | all 90 hop 0 | step 646 of 744 at 731.85 h, takes 6.115 h | Raw_Cave_Fish: 100 sold at step 563, 366.9 min to collect 5013
+crbn s403 | FIND tool later than it could be | g3 st29 | all 90 hop 0 | step 413 of 744 at 420.59 h, takes 0 h | shop:Dragon_Fishing_Rod, 278.9 min of work before it
+crbn s403 | g3 st29 | all 90 | first slots 67>68>69>80>91>104>116>127>138 15.4 s 885.3 h, 5 plans, 882.8 h 744 steps (of the first 20: 1 under a minute, 2 twice) | 99 s
+crbn s403 | FOUND in 744 steps: [["bank over full",1],["same twice",17],["tiny step",1],["collects too much",1],["sold, then collected",8],["tool later than it could be",1]]
+crbn s403 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 15.4 s, anew 0 s, 102 s of CPU
