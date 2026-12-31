@@ -1,0 +1,15 @@
+0 2026-12-31T05:37:12 machine 9
+ROAM 9
+g9 kko pools | 1x Into_the_Mist | first slots 48>22>49>59>74 17.1 s 494.9 h, 5 plans, 489.7 h 252 steps (of the first 20: 1 under a minute, 1 twice) | 1*: 489.5 -> 489.5 (3.5 s) | 1*: 489.3 -> 488.2 (3.7 s) | 76 s
+g81 mast_Raw_Manta_Ray50 step 19 of 37 | Astrology 99 | first 1.4 s 147.7 h, 3 plans, 147.7 h 22 steps (of the first 20: 0 under a minute, 2 twice) | 1*: 147.7 -> 147.7 (0.6 s) | in 12*: 140.0 -> 140.0 (0.2 s) | 17 s
+g153 smith40 step 2 of 12 | 20000 GP | first 0.8 s 0.7 h, 4 plans, 0.7 h 3 steps | 1*: 0.5 -> 0.5 (0.1 s) | 2: 0.5 -> 0.5 (0.1 s) | 16 s
+g225 kko | 1000 Sardine | first 0.6 s 2.0 h, 3 plans, 2.0 h 5 steps | in 1: 1.9 -> 1.9 (0.2 s) | 1*: 1.9 -> 1.9 (0.2 s) | 18 s
+FOUND in 825 steps: [["bank over full",10],["two in one slot",27],["collects too much",12],["earns too much",3],["sold, then collected",10],["trains more than needed",9],["same twice",1],["tiny step",1]]
+games 4 plans anew 8 bad 0 longer 0 mean change -0.02 %, small steps 1, played after a repair 0, twice 3, slowest first plan 17.1 s, anew 3.7 s, 129 s of CPU
+HOPS allfarm 5 1
+STAGES 17.3 s first 892.03 | 60.9 s better 881.70 | 97.6 s done 881.53
+BAD g5 real29_fk | all 90 | hop 1 at step 5: longer 880.67 -> 925.89 h
+DUMP too long 20052
+g5 real29_fk | all 90 | first slots 68>69>70>81>92>105>123>134 17.3 s 892.0 h, 3 plans, 881.5 h 705 steps (of the first 20: 0 under a minute, 4 twice) | 5: 880.7 -> 925.9 (3.8 s) | in 94* slots 134>128: 878.1 -> 875.5 (68.7 s) | 246 s
+FOUND in 2031 steps: [["same twice",41],["tiny step",9],["collects too much",11],["sold, then collected",19],["gloves in stock",2],["made for nobody",9],["bank over full",2],["tool later than it could be",12]]
+games 1 plans anew 2 bad 1 longer 1 mean change 2.42 %, small steps 0, played after a repair 0, twice 4, slowest first plan 17.3 s, anew 68.7 s, 248 s of CPU
