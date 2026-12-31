@@ -1,0 +1,9 @@
+0 2026-12-31T16:49:52 machine 3
+HOP73 hard7 5 83 472
+STAGES 2.9 s first 397.53 | 5 s first 397.53 | 31.9 s done 397.43
+g5 real29b_farm2 | Herblore 99 + Summoning 99 | first slots 68>74>82 2.9 s 397.5 h, 3 plans, 397.4 h 151 steps (of the first 20: 1 under a minute, 0 twice) | 26: 382.0 -> 382.5 (4.9 s) | 1!: 381.1 -> 402.8 (14.1 s) | 1*: 402.0 -> 401.9 (3.1 s) | 2*!: 401.3 -> 400.2 (8.6 s) | 144 s
+FOUND in 730 steps: [["same twice",14],["collects too much",11],["earns too much",5],["trains more than needed",10],["gloves in stock",2],["made for nobody",6],["tiny step",7],["sold, then collected",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.03 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.9 s, anew 14.1 s, 146 s of CPU
+CMP70 hard7 3 98 472
+STAGES 6.1 s first 458.50 | 11 s first 458.72 | 23.5 s better 458.36 | 35.4 s better 449.92 | 45.9 s better 444.62 | 60 s better 442.11 | 102.3 s better 441.77 | 105 s done 441.77
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 6.1 s, anew 0 s, 107 s of CPU
