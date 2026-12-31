@@ -1,0 +1,6 @@
+0 2026-12-31T09:01:51 machine 34
+GAP88 hb 4 32 398
+STAGES 2.8 s first 250.87 | 41.7 s done 250.84
+g4 real29b_fk | Herblore 95 | first slots 68>74>82 2.8 s 250.9 h, 2 plans, 250.8 h 120 steps | in 58*: 220.9 -> 220.7 (1.7 s) | in 24!: 216.1 -> 224.1 (1.5 s) | 306*: 68.9 -> 68.2 (0.5 s) | 88 s
+FOUND in 261 steps: [["same twice",3],["tiny step",1],["collects too much",2],["earns too much",3],["trains more than needed",4],["made for nobody",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.39 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.8 s, anew 1.7 s, 90 s of CPU
