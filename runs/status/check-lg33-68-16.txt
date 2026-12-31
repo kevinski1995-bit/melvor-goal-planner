@@ -1,0 +1,12 @@
+0 2026-12-31T14:47:30 machine 34
+CMP68 few2 35 93 455
+STAGES 5.2 s first 273.29 | 22.5 s better 255.43 | 40.4 s better 251.89 | 60.8 s better 210.70 | 80.5 s better 196.67 | 97.1 s better 196.30 | 102.7 s done 196.30
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 5.2 s, anew 0 s, 105 s of CPU
+CMP68 few2 35 95 455
+STAGES 5.3 s first 273.29 | 22.5 s better 255.73 | 39 s better 252.24 | 58.1 s better 240.98 | 67.5 s better 234.70 | 76.1 s better 223.72 | 84.5 s better 208.46 | 93.3 s better 205.36 | 104.2 s better 204.30 | 105.2 s done 204.30
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 5.3 s, anew 0 s, 107 s of CPU
+HOP68 hard7 0 83 455
+STAGES 9.3 s first 413.31 | 30.7 s better 362.76 | 32.9 s done 361.29
+g0 full29_fk | Herblore 78 + Firemaking 70 + Attack 90 + Summoning 99 | first slots 68>69>70>71>72>73>83 9.3 s 413.3 h, 3 plans, 361.3 h 148 steps (of the first 20: 0 under a minute, 3 twice) | 17*! slots 83>77: 356.6 -> 342.6 (3.4 s) | 79! slots 77>82: 198.9 -> 200.7 (6.7 s) | in 43*: 151.7 -> 151.1 (0.8 s) | 1: 134.9 -> 134.4 (0.8 s) | 89 s
+FOUND in 372 steps: [["same twice",10],["collects too much",5],["sold, then collected",1],["trains more than needed",6],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.19 %, small steps 0, played after a repair 0, twice 3, slowest first plan 9.3 s, anew 6.7 s, 91 s of CPU
