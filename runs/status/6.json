@@ -1,10 +1,10 @@
 {
- "time": "2026-12-31T23:15",
- "stage": "plans",
+ "time": "2026-12-31T23:20",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.9,
- "free": 5.9,
+ "jobs": 4,
+ "load": 8.9,
+ "free": 8.6,
  "plans": [
   "23:14:15 all99m     5880.634 -> 5877.261 h 3079 blocks 22 | trim 2.14/76 shift 1.31/82 ladder 0.48/77 stretch 0.48/82 tidy 0.26/77 rungs 0.01/75 unload 0.00/53 forgo 0.00/77 omit 0.00/76 looks 0.00/77 later 0.00/59",
   "23:15:01 mine99m_over 455.502 -> 455.414 h 118 blocks 515 | strive 0.04/16 ladder 0.03/15 later 0.01/1 stretch 0.00/15 forgo 0.00/1 spread 0.00/15 tidy 0.00/3 trim 0.00/0 rotate 0.00/0 relay 0.00/0 unload 0.00/0 invest 0",
