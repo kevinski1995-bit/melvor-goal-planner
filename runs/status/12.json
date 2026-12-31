@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T23:10",
+ "time": "2026-12-31T23:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.6,
- "free": 8.5,
+ "load": 5.4,
+ "free": 6.1,
  "plans": [
-  "23:07:45 mast_Earth_Expert_Wizard_Boots50 40.604 -> 40.443 h 34 blocks 273",
-  "23:09:13 item_Burning_Madness_Gloves 1268.391 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)",
-  "23:10:31 item_Relentless_Fury_Gloves 1331.479 -> 1330.013 h 658 blocks 49 | tidy 0.58/16 stretch 0.35/29 forgo 0.24/15 later 0.07/8 coins 0.00/0 looks 0.00/13 guards 0.00/2 unload 0.00/12 relay 0.00/16 hoist 0.00/17 soon"
+  "23:14:40 item_Relentless_Fury_Ring 1072.107 -> 1064.155 h 571 blocks 115 | trim 6.37/6 forgo 0.83/16 stretch 0.26/19 unload 0.14/14 looks 0.10/4 hoist 0.00/15 invest 0.00/18 coins 0.00/2 omit 0.00/16 relay 0.00/7 guards ",
+  "23:14:41 item_Spiked_Shell_Gloves 1064.067 -> 1062.718 h 541 blocks 45 | stretch 1.17/21 later 0.09/15 guards 0.07/2 tidy 0.02/17 looks 0.00/15 invest 0.00/17 hoist 0.00/19 unload 0.00/12 coins 0.00/7 relay 0.00/11 kitch",
+  "23:15:12 mast_Earth_Expert_Wizard_Hat50 36.552 -> 36.293 h 33 blocks 568"
  ]
 }
