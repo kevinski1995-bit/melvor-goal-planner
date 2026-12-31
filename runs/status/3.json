@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T12:53",
- "stage": "check",
+ "time": "2026-12-31T12:58",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 9.6,
- "free": 5.2,
+ "jobs": 1,
+ "load": 5.5,
+ "free": 7.9,
  "plans": [
-  "12:11:15 hp50       14.129 -> 14.127 h 55 blocks 1106  14.1",
-  "12:11:47 hp60       26.259 -> 26.251 h 91 blocks 150",
-  "12:12:42 hp70       53.871 -> 53.835 h 136 blocks 286  53.9"
+  "12:57:26 range20    0.991 -> 0.991 h 15 blocks 2167",
+  "12:57:43 hp80       95.162 -> 94.996 h 144 blocks 343 | kitchen 0.09/1 strive 0.04/15 looks 0.03/1 stretch 0.01/19 tidy 0.00/11 hoist 0.00/11 invest 0.00/28 trim 0.00/0 coins 0.00/0 later 0.00/0 relay 0.00/5 guards 0.00/",
+  "12:57:50 item_Ring_Of_Barrage 49.348 -> 49.340 h 146 blocks 11"
  ]
 }
