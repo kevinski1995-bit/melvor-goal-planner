@@ -1,0 +1,6 @@
+0 2026-12-31T18:23:35 machine 34
+HOP78 s99 14 102 484
+STAGES 4.6 s first 352.11 | 27.3 s better 340.09 | 31.1 s done 332.01
+g14 real29b_fk | Runecrafting 85 + 10000000 GP + Attack 85 + Summoning 99 | first slots 68>78 4.6 s 352.1 h, 3 plans, 332.0 h 104 steps (of the first 20: 1 under a minute, 0 twice) | 1! slots 78>79: 331.7 -> 327.5 (6.5 s) | in 115! slots 79>68: 234.8 -> 240.0 (7.5 s) | in 2*: 238.4 -> 238.3 (2.4 s) | 15*: 231.1 -> 230.9 (0.7 s) | 150 s
+FOUND in 450 steps: [["same twice",24],["trains more than needed",4],["tool later than it could be",1],["sold, then collected",3],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.04 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 7.5 s, 152 s of CPU
