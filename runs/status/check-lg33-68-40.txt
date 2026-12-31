@@ -1,0 +1,14 @@
+0 2026-12-31T14:57:02 machine 4
+CMP68 few2 11 94 455
+STAGES 1.7 s first 331.14 | 7.3 s first 329.01 | 29.9 s better 311.38 | 47.7 s better 307.26 | 67.5 s better 306.56 | 84.2 s better 306.10 | 101.5 s done 305.97
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 8, slowest first plan 1.7 s, anew 0 s, 104 s of CPU
+HOP68 few2 4 81 455
+STAGES 13 s first 1304.54 | 22.7 s first 1304.54 | 42.4 s done 1304.03
+g4 st29_fk | 5x Impending_Darkness + Ranged 70 | first slots 67>81>92>109>124>140>168 13 s 1304.5 h, 3 plans, 1304.0 h 433 steps | 7* slots 168>166: 1303.0 -> 1298.1 (7.2 s) | in 81*! slots 166>163: 1041.8 -> 1151.7 (41.9 s) | 1*!: 1149.2 -> 1158.3 (36.3 s) | 1*: 1158.3 -> 1158.2 (9.8 s) | 421 s
+FOUND in 1894 steps: [["two in one slot",263],["same twice",28],["tiny step",35],["collects too much",25],["trains more than needed",17],["earns too much",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.10 %, small steps 0, played after a repair 0, twice 0, slowest first plan 13 s, anew 41.9 s, 423 s of CPU
+HOP68 few 17 84 455
+STAGES 12.3 s first 1318.87 | 15.1 s first 1318.46 | 30.9 s better 1146.67 | 39.9 s done 1146.57
+g17 real29b | 1x Impending_Darkness + Slayer 60 | first slots 68>79>92>103>127 12.3 s 1318.9 h, 4 plans, 1146.6 h 432 steps (of the first 20: 2 under a minute, 1 twice) | 4!: 1146.4 -> 1144.0 (8.4 s) | 152!: 844.7 -> 860.5 (16.7 s) | 158: 695.9 -> 684.0 (7.3 s) | 1* slots 127>133: 683.5 -> 682.8 (3.4 s) | 158 s
+FOUND in 1444 steps: [["two in one slot",173],["same twice",12],["tiny step",27],["collects too much",18],["sold, then collected",1],["trains more than needed",20],["made for nobody",1],["part of a piece",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.45 %, small steps 2, played after a repair 0, twice 1, slowest first plan 12.3 s, anew 16.7 s, 159 s of CPU
