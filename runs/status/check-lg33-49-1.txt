@@ -1,0 +1,14 @@
+0 2026-12-31T09:59:35 machine 1
+CMP49 few 0 41 407
+STAGES 3.2 s first 395.94 | 22.4 s better 384.62 | 39.8 s better 382.00 | 50.7 s better 381.52 | 67.3 s better 381.14 | 81.6 s done 381.14
+g0 real29b_farm2 | Herblore 99 + Fishing 99 | first slots 68>74>82 3.2 s 395.9 h, 6 plans, 381.1 h 121 steps (of the first 20: 0 under a minute, 2 twice) | 3: 381.0 -> 380.6 (3.8 s) | 97 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.09 %, small steps 0, played after a repair 0, twice 2, slowest first plan 3.2 s, anew 3.8 s, 99 s of CPU
+CMP49 few2 0 41 407
+STAGES 4.8 s first 424.06 | 11.5 s better 227.06 | 16.7 s better 178.51 | 40.5 s better 178.17 | 57.9 s better 177.18 | 80.7 s done 177.17
+BAD g0 real29b_fk | Herblore 78 + Mining 85 + Agility 90 | hop 1 at step 4: longer 169.18 -> 172.91 h
+g0 real29b_fk | Herblore 78 + Mining 85 + Agility 90 | first slots 68>84 4.8 s 424.1 h, 6 plans, 177.2 h 85 steps (of the first 20: 0 under a minute, 1 twice) | 4: 169.2 -> 172.9 (3.1 s) | 94 s
+games 1 plans anew 1 bad 1 longer 1 mean change 2.20 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.8 s, anew 3.1 s, 96 s of CPU
+CMP49 hb 0 41 407
+STAGES 4.3 s first 120.31 | 11.5 s better 119.78 | 64.7 s better 119.68 | 80.6 s done 119.68
+g0 real29b_fk | Herblore 85 | first 4.3 s 120.3 h, 4 plans, 119.7 h 85 steps | 1: 119.1 -> 119.1 (1.6 s) | 94 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.02 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.3 s, anew 1.6 s, 96 s of CPU
