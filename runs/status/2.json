@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T13:34",
+ "time": "2026-12-31T13:39",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.6,
- "free": 13.3,
+ "load": 5,
+ "free": 7,
  "plans": [
-  "13:13:13 range10    0.355 -> 0.355 h 10 blocks 6626  0.4",
-  "13:13:51 all99      1459.476 -> 1459.404 h 1012 blocks 108 | tidy 0.07/84 stretch 0.01/76 looks 0.00/75 invest 0.00/82 later 0.00/69 relay 0.00/14 guards 0.00/2 hoist 0.00/116 omit 0.00/40 forgo 0.00/75 trim 0.00/6 kitch",
-  "13:33:44 round 0: 594 goals, 30 s each"
+  "13:37:16 range80    53.905 -> 53.812 h 188 blocks 181  53.9",
+  "13:37:46 item_Deadeye_Ring 166.229 -> 159.946 h 166 blocks 84 behind item_Aeris_God_Platelegs 170.4 | omit 5.60/17 tidy 0.29/12 strive 0.18/15 forgo 0.11/8 stretch 0.08/20 looks 0.01/0 later 0.01/2 sooner 0.00/15 hoist 0",
+  "13:38:17 item_Desert_Shortbow 27.392 -> 27.366 h 83 blocks 237"
  ]
 }
