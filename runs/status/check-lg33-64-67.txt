@@ -1,0 +1,20 @@
+0 2026-12-31T13:57:44 machine 13
+CMP64 herbfarm3 0 44 441
+STAGES 2.5 s first 335.05 | 4.4 s first 334.90 | 17.9 s better 334.43 | 54.8 s better 333.91 | 102.5 s done 333.88
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.5 s, anew 0 s, 106 s of CPU
+HOP64 herbfarm3 3 61 441
+STAGES 5.4 s first 79.24 | 49.9 s done 79.23
+g3 real29b_farm2 | Herblore 80 + Thieving 80 | first slots 68>80 5.4 s 79.2 h, 2 plans, 79.2 h 80 steps (of the first 20: 0 under a minute, 10 twice) | in 64*: 66.1 -> 66.1 (4 s) | 1: 63.6 -> 63.6 (1.7 s) | 3!: 62.2 -> 66.8 (3.5 s) | 141 s
+FOUND in 249 steps: [["trains more than needed",1],["earns too much",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.03 %, small steps 0, played after a repair 0, twice 10, slowest first plan 5.4 s, anew 4 s, 144 s of CPU
+HOP64 hb 1 65 441
+STAGES 5.1 s first 125.20 | 12.8 s better 124.37 | 16.4 s better 117.27 | 40.8 s done 117.27
+g1 st29_fk | Herblore 85 | first 5.1 s 125.2 h, 4 plans, 117.3 h 72 steps (of the first 20: 0 under a minute, 4 twice) | 1*: 116.4 -> 116.4 (2.2 s) | 4!: 116.2 -> 119.7 (6.2 s) | 74: 91.3 -> 91.4 (2.3 s) | 92 s
+FOUND in 252 steps: [["collects too much",1],["earns too much",4],["trains more than needed",4],["made for nobody",1],["same twice",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.04 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.1 s, anew 6.2 s, 95 s of CPU
+HOP64 allfarm 1 70 441
+BAD g1 real29_fk | all 99 | first plan only after 31.5 s
+STAGES 31.5 s first 1547.68 | 45.3 s first 1544.64 | 62.3 s better 1516.97 | 77 s better 1506.56 | 113.2 s better 1504.19 | 186.4 s done 1504.19
+g1 real29_fk | all 99 | first slots 68>83>116>139>189 31.5 s 1547.7 h, 6 plans, 1504.2 h 826 steps (of the first 20: 6 under a minute, 0 twice) | in 816* slots 189>195: 448.7 -> 443.8 (6.5 s) | 1*! slots 195>199: 443.3 -> 577.8 (19.9 s) | in 25: 521.9 -> 453.0 (5.4 s) | 376 s
+FOUND in 1418 steps: [["two in one slot",14],["same twice",39],["tiny step",10],["collects too much",7],["sold, then collected",12],["made for nobody",2],["earns too much",2]]
+games 1 plans anew 3 bad 1 longer 0 mean change -4.76 %, small steps 6, played after a repair 0, twice 0, slowest first plan 31.5 s, anew 19.9 s, 380 s of CPU
