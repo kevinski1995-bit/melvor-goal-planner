@@ -1,0 +1,69 @@
+0 2026-12-31T15:18:27 machine 9
+CMP69 near2 6 96 457
+STAGES 7.2 s first 1610.15 | 10.2 s first 1608.92 | 18 s better 1562.28 | 26.3 s better 1551.63 | 65.9 s better 1532.96 | 119.3 s done 1532.86
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 7.2 s, anew 0 s, 122 s of CPU
+CMP69 few2 16 96 457
+STAGES 20.1 s first 1275.79 | 24.8 s first 1273.96 | 54.3 s better 1267.17 | 73.7 s better 1243.98 | 107.7 s better 1238.28 | 117.2 s done 1238.12
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 20.1 s, anew 0 s, 119 s of CPU
+CMP69 near2 9 97 457
+STAGES 7.7 s first 1065.18 | 11.6 s first 1056.88 | 43.3 s better 1049.28 | 87 s better 1043.41 | 105.3 s better 1039.76 | 110.4 s done 1039.71
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 7.7 s, anew 0 s, 113 s of CPU
+CMP69 few2 19 97 457
+STAGES 4.1 s first 244.37 | 25.1 s better 210.52 | 30.3 s better 198.47 | 33.7 s better 197.98 | 52.9 s better 197.71 | 61.3 s better 197.10 | 70.2 s better 195.03 | 79.8 s better 194.91 | 96.1 s better 194.72 | 100.5 s done 194.72
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 4.1 s, anew 0 s, 103 s of CPU
+HOP69 hard7 1 91 457
+STAGES 3.2 s first 623.05 | 5.6 s first 622.90 | 48.4 s better 500.49 | 68.9 s done 501.00
+BAD g1 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | hop 3 at step 22 other things done: longer 164.78 -> 280.62 h
+DUMP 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
+g1 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | first slots 68>74>87 3.2 s 623.0 h, 4 plans, 501.0 h 208 steps | 378 slots 87>96: 365.6 -> 360.5 (1.8 s) | 58: 262.4 -> 259.8 (0.9 s) | 22! slots 96>87: 164.8 -> 280.6 (12.9 s) | 1: 280.4 -> 279.3 (1.1 s) | 153 s
+FOUND in 530 steps: [["tool without use",1],["same twice",1],["collects too much",6],["earns too much",2],["trains more than needed",9],["made for nobody",4],["bought for nobody",135],["tiny step",2]]
+games 1 plans anew 4 bad 1 longer 1 mean change -0.70 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 12.9 s, 155 s of CPU
+CUT69 a9_132 0/2 583
+plan true 414.36 h 583 genes waits 
+K 10 rest 409.78 mended 409.75 whilst 409.75 waits 0 -> 0 4 ms ok 409.75
+K 30 rest 389.98 mended 389.95 whilst 389.95 waits 0 -> 0 0 ms ok 389.95
+K 50 rest 386.57 mended 386.98 whilst 386.98 waits 0 -> 0 0 ms ok 386.98
+K 70 rest 372.19 mended 371.09 whilst 371.09 waits 0 -> 0 0 ms ok 371.09
+K 90 rest 338.23 mended 338.36 whilst 338.36 waits 0 -> 0 0 ms ok 338.36
+K 110 rest 330.68 mended 331.05 whilst 331.05 waits 0 -> 0 0 ms ok 331.05
+K 130 rest 324.01 mended 322.97 whilst 322.97 waits 0 -> 0 0 ms ok 322.97
+K 150 rest 322.39 mended 321.34 whilst 321.34 waits 0 -> 0 0 ms ok 321.34
+K 170 rest 320.69 mended 319.64 whilst 319.64 waits 0 -> 0 0 ms ok 319.64
+K 190 rest 294.46 mended 293.61 whilst 293.61 waits 0 -> 0 0 ms ok 293.61
+K 210 rest 286.33 mended 285.51 whilst 285.51 waits 0 -> 0 0 ms ok 285.51
+K 230 rest 271.19 mended 270.40 whilst 270.40 waits 0 -> 0 0 ms ok 270.40
+K 250 rest 264.33 mended 263.56 whilst 263.56 waits 0 -> 0 0 ms ok 263.56
+K 270 rest 258.06 mended 257.27 whilst 257.27 waits 0 -> 0 0 ms ok 257.27
+K 290 rest 239.80 mended 239.03 whilst 239.03 waits 0 -> 0 0 ms ok 239.03
+K 310 rest 227.61 mended 226.87 whilst 226.87 waits 0 -> 0 0 ms ok 226.87
+K 330 rest 202.53 mended 201.98 whilst 201.98 waits 0 -> 0 0 ms ok 201.98
+K 350 rest 177.93 mended 177.25 whilst 177.25 waits 0 -> 0 0 ms ok 177.25
+K 370 rest 170.71 mended 170.01 whilst 170.01 waits 0 -> 0 0 ms ok 170.01
+K 390 rest 157.22 mended 156.54 whilst 156.54 waits 0 -> 0 0 ms ok 156.54
+K 410 rest 135.48 mended 135.23 whilst 135.23 waits 0 -> 0 0 ms ok 135.23
+K 430 rest 122.44 mended 122.19 whilst 122.19 waits 0 -> 0 0 ms ok 122.19
+K 450 rest 122.17 mended 121.93 whilst 121.93 waits 0 -> 0 0 ms ok 121.93
+K 470 rest 115.04 mended 114.81 whilst 114.81 waits 0 -> 0 0 ms ok 114.81
+K 490 rest 99.80 mended 99.57 whilst 99.57 waits 0 -> 0 0 ms ok 99.57
+K 510 rest 77.88 mended 77.93 whilst 77.93 waits 0 -> 0 0 ms ok 77.93
+K 530 rest 54.12 mended 53.90 whilst 53.90 waits 0 -> 0 0 ms ok 53.90
+K 550 rest 25.64 mended 25.63 whilst 25.63 waits 0 -> 0 0 ms ok 25.63
+K 570 rest 20.04 mended 20.04 whilst 20.04 waits 0 -> 0 0 ms ok 20.04
+SUM 29 cuts, 0 shorter; mended -0.21 % -> whilst -0.21 % longer than the rest, 0 ms each
+CUT69 n12_160 4/7 1019
+plan true 1257.75 h 1018 genes waits 
+K 50 rest 1226.53 mended 1225.48 whilst 1225.48 waits 0 -> 0 0 ms ok 1225.10
+K 120 rest 1208.56 mended 1207.89 whilst 1207.89 waits 0 -> 0 0 ms ok 1207.53
+K 190 rest 1134.52 mended 1130.46 whilst 1130.46 waits 1 -> 1 5002 ms ok 1130.46
+K 260 rest 1105.77 mended 1101.92 whilst 1101.92 waits 1 -> 1 4284 ms ok 1101.92
+K 330 rest 1033.92 mended 1035.04 whilst 1035.04 waits 1 -> 1 4389 ms ok 1035.04
+K 400 rest 959.18 mended 960.99 whilst 960.99 waits 1 -> 1 5029 ms ok 960.99
+K 470 rest 874.40 mended 878.14 whilst 878.14 waits 0 -> 0 0 ms ok 878.14
+K 540 rest 770.57 mended 776.11 whilst 776.11 waits 0 -> 0 0 ms ok 776.11
+K 610 rest 673.99 mended 677.36 whilst 677.36 waits 0 -> 0 0 ms ok 677.36
+K 680 rest 591.92 mended 581.77 whilst 581.77 waits 0 -> 0 0 ms ok 581.77
+K 750 rest 473.59 mended 465.44 whilst 465.44 waits 0 -> 0 4 ms ok 465.44
+K 820 rest 367.77 mended 361.86 whilst 361.86 waits 0 -> 0 0 ms ok 361.86
+K 890 rest 235.30 mended 231.34 whilst 231.34 waits 0 -> 0 0 ms ok 231.34
+K 960 rest 166.72 mended 164.15 whilst 164.15 waits 0 -> 0 0 ms ok 164.15
+SUM 14 cuts, 0 shorter; mended -0.51 % -> whilst -0.51 % longer than the rest, 1336 ms each
