@@ -1,0 +1,14 @@
+0 2026-12-31T14:22:39 machine 12
+CMP66 few2 5 45 441
+STAGES 5.4 s first 219.11 | 34.1 s better 208.19 | 44.4 s better 190.99 | 55.3 s better 190.58 | 67.3 s better 189.54 | 87.1 s better 183.22 | 104.9 s done 182.71
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.4 s, anew 0 s, 107 s of CPU
+HOP66 hard7 1 72 441
+STAGES 3.1 s first 623.05 | 5.5 s first 622.90 | 34.6 s better 521.50 | 46.6 s better 513.66 | 58.2 s done 513.39
+g1 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | first slots 68>79>92 3.1 s 623.0 h, 5 plans, 513.4 h 197 steps (of the first 20: 2 under a minute, 1 twice) | 162 slots 92>98: 266.8 -> 259.1 (1.8 s) | 4*! slots 98>110: 258.9 -> 253.2 (1.8 s) | 3! slots 110>101: 252.3 -> 255.3 (3.5 s) | 109 s
+FOUND in 443 steps: [["same twice",4],["tiny step",1],["collects too much",12],["earns too much",2],["sold, then collected",3],["trains more than needed",8],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.95 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.1 s, anew 3.5 s, 110 s of CPU
+HOP66 few2 18 76 441
+STAGES 12.7 s first 751.82 | 31.4 s better 670.31 | 48.6 s better 526.44 | 62.8 s done 522.01
+g18 real29_fk | Herblore 78 + Agility 99 + Fletching 60 + Magic 80 + Ranged 90 | first slots 68>69>75>81>88 12.7 s 751.8 h, 4 plans, 522.0 h 227 steps (of the first 20: 0 under a minute, 2 twice) | 2* slots 88>89: 521.6 -> 456.3 (2.2 s) | 4*: 455.4 -> 453.4 (3.7 s) | 48*!: 424.4 -> 420.4 (3 s) | 120 s
+FOUND in 738 steps: [["same twice",11],["collects too much",5],["earns too much",4],["sold, then collected",4],["trains more than needed",10],["part of a piece",2],["made for nobody",3],["tool later than it could be",1],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -4.32 %, small steps 0, played after a repair 0, twice 2, slowest first plan 12.7 s, anew 3.7 s, 122 s of CPU
