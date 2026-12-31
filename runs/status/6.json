@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T12:08",
- "stage": "check",
+ "time": "2026-12-31T12:13",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 3.8,
- "free": 13.8,
+ "load": 5.4,
+ "free": 8.4,
  "plans": [
-  "11:15:40 astro20    0.405 -> 0.405 h 2 blocks 18496",
-  "11:16:29 astro30    0.758 -> 0.758 h 3 blocks 45887 near 0.8",
-  "11:17:36 mast_Rune_Crossbow_Head99 92.729 -> 92.117 h 151 blocks 1099  92.7 | stretch 0.39/29 hoist 0.07/4 tidy 0.06/11 strive 0.06/32 sooner 0.01/16 forgo 0.01/4 trim 0.00/1 omit 0.00/23 coins 0.00/0 relay 0.00/1 kitche"
+  "12:11:41 mast_Rune_Dagger99 68.841 -> 68.622 h 133 blocks 194 | tidy 0.10/10 hoist 0.06/14 trim 0.02/0 relay 0.01/10 forgo 0.01/9 stretch 0.01/18 strive 0.00/15 omit 0.00/15 coins 0.00/0 kitchen 0.00/0 looks 0.00/0 guard",
+  "12:12:30 astro80    30.429 -> 30.429 h 8 blocks 18219 near 30.4",
+  "12:13:01 astro70    13.374 -> 13.374 h 7 blocks 6040"
  ]
 }
