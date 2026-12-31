@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T05:38",
- "stage": "check",
+ "time": "2026-12-31T05:43",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8,
- "free": 5.9,
+ "jobs": 1,
+ "load": 7.1,
+ "free": 13.3,
  "plans": [
-  "05:16:51 fire80     35.982 -> 35.962 h 67 blocks 1539  36.0",
   "05:17:20 fletch10   0.308 -> 0.308 h 4 blocks 5536",
-  "05:17:38 mast_Fire_Adept_Wizard_Hat99 107.784 -> 107.580 h 31 blocks 3439 | strive 0.20/30 tidy 0.00/1 sooner 0.00/30 trim 0.00/0 relay 0.00/0 anneal 0.00/38 forgo 0.00/1 hoist 0.00/2 later 0.00/0 looks 0.00/0 coins 0.00"
+  "05:17:38 mast_Fire_Adept_Wizard_Hat99 107.784 -> 107.580 h 31 blocks 3439 | strive 0.20/30 tidy 0.00/1 sooner 0.00/30 trim 0.00/0 relay 0.00/0 anneal 0.00/38 forgo 0.00/1 hoist 0.00/2 later 0.00/0 looks 0.00/0 coins 0.00",
+  "05:43:24 round 0: 594 goals, 30 s each"
  ]
 }
