@@ -1,0 +1,30 @@
+0 2026-12-31T17:48:23 machine 42
+CUT77 h14_61 0/1 81
+plan true 326.11 h 81 genes waits 
+K 10 rest 324.26 mended 324.29 reseed 324.29 0 ms whilst 324.29 waits 0 -> 0 0 ms ok 324.29
+K 20 rest 321.99 mended 322.25 reseed 322.25 0 ms whilst 322.25 waits 0 -> 0 0 ms ok 322.25
+K 30 rest 317.45 mended 317.78 reseed 317.78 0 ms whilst 317.78 waits 0 -> 0 0 ms ok 317.78
+K 40 rest 308.23 mended 309.07 reseed 309.07 0 ms whilst 309.07 waits 0 -> 0 0 ms ok 309.07
+K 50 rest 250.84 mended 251.67 reseed 251.67 0 ms whilst 251.67 waits 0 -> 0 0 ms ok 251.67
+K 60 rest 246.89 mended 253.09 reseed 253.09 0 ms whilst 253.09 waits 0 -> 0 0 ms ok 253.09
+K 70 rest 190.64 mended 198.65 reseed 198.65 0 ms whilst 198.65 waits 0 -> 0 0 ms ok 198.65
+K 80 rest 65.78 mended 65.78 reseed 65.78 0 ms whilst 65.78 waits 0 -> 0 0 ms ok 65.78
+SUM 8 cuts, 0 shorter, 0 with more seeds; mended 0.94 % -> whilst 0.94 % longer than the rest, with shed 0.94 %, 0 ms each
+CUT77 n6_162 1/7 1031
+plan true 1545.41 h 1031 genes waits 198
+K 20 rest 1515.56 mended 1514.68 reseed 1514.68 0 ms whilst 1514.68 shed 1514.68 0 ms  waits 0 -> 0 0 ms ok 1514.68
+K 90 rest 1493.02 mended 1492.54 reseed 1492.54 0 ms whilst 1492.54 shed 1492.54 0 ms  waits 1 -> 1 4708 ms ok 1492.54
+K 160 rest 1417.57 mended 1417.56 reseed 1417.56 4 ms whilst 1417.56 shed 1417.56 0 ms  waits 1 -> 1 3899 ms ok 1417.56
+K 230 rest 1374.90 mended 1375.53 reseed 1375.53 0 ms whilst 1375.53 shed 1375.53 0 ms  waits 0 -> 0 0 ms ok 1375.53
+K 300 rest 1136.27 mended 1136.87 reseed 1136.87 1 ms whilst 1136.87 shed 1136.87 0 ms  waits 0 -> 0 0 ms ok 1136.87
+K 370 rest 1011.08 mended 1011.13 reseed 1011.13 0 ms whilst 1011.13 shed 1011.13 0 ms  waits 0 -> 0 2 ms ok 1011.13
+K 440 rest 860.55 mended 856.28 reseed 856.28 0 ms whilst 856.28 shed 856.28 0 ms  waits 0 -> 0 0 ms ok 856.28
+K 510 rest 810.02 mended 821.14 reseed 821.14 0 ms whilst 821.14 shed 820.57 6456 ms 821.14>821.14>821.14>821.14>820.60>820.57>820.57, recover 820.57 6456 waits 0 -> 0 0 ms ok 821.14
+K 580 rest 748.86 mended 759.91 reseed 759.91 0 ms whilst 759.91 shed 752.39 6394 ms 759.91>759.91>759.91>759.91>752.55>752.39>752.39, recover 752.39 6394 waits 0 -> 0 0 ms ok 759.91
+K 650 rest 721.87 mended 716.90 reseed 716.90 0 ms whilst 716.90 shed 716.90 0 ms  waits 0 -> 0 0 ms ok 716.90
+K 720 rest 616.48 mended 612.56 reseed 612.56 0 ms whilst 612.56 shed 612.56 0 ms  waits 0 -> 0 0 ms ok 612.56
+K 790 rest 512.93 mended 508.93 reseed 508.93 0 ms whilst 508.93 shed 508.93 0 ms  waits 0 -> 0 0 ms ok 508.93
+K 860 rest 421.41 mended 416.65 reseed 416.65 0 ms whilst 416.65 shed 416.65 0 ms  waits 0 -> 0 0 ms ok 416.65
+K 930 rest 273.55 mended 270.28 reseed 270.28 0 ms whilst 270.28 shed 270.28 0 ms  waits 0 -> 0 0 ms ok 270.28
+K 1000 rest 132.31 mended 131.22 reseed 131.22 0 ms whilst 131.22 shed 131.22 0 ms  waits 0 -> 0 0 ms ok 131.22
+SUM 15 cuts, 0 shorter, 0 with more seeds; mended -0.19 % -> whilst -0.19 % longer than the rest, with shed -0.26 %, 574 ms each
