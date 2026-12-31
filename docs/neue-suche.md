@@ -1497,3 +1497,46 @@ Eine Suche allein gegen zwei und drei: nach 30 s 1.6 bis 3.6 % besser, nach 60 s
 
 ### Streuung (spread.py, alle Vergleichsläufe des Tages, 124 Fälle)
 Nach 100 s im Mittel 2.0 % hinter dem besten bekannten Plan, 16 Fälle über 5 %, fast alle mit Herblore oder Summoning 99. Bei diesen bringt im `grind` vor allem `tabs` (harness) etwas: 158 s für 44 bzw. 26 h; `sow`, `renounce`, `line`, `bide` nichts.
+
+
+## 0.5.39 (Rechenkern js86A, Vorlage pmc196): Ziele nacheinander, Denkfehler 60 bis 73
+
+### Endziele nacheinander (Wunsch kko 31.12. 19:31 CET)
+Bei mehreren Zielen zählt weiter nur die ganze Dauer. Unter gleich langen Reihenfolgen gewinnt die, die ein Ziel nach dem anderen fertig macht.
+- `lineage(p)` (search.js): für jeden Step, welchen Zielen er dient. Rückwärts gerechnet: ein Step dient einem Ziel, wenn ein späterer Step dieses Ziels ihn braucht (XP, Mastery, Items, Marks, Käufe, GP).
+- `attained(p)`: nach wie vielen Sekunden jedes Ziel für immer erreicht ist.
+- `serial(p, secs)`: verschiebt Steps und ganze Gruppen so, dass die Ziele in der Reihenfolge fertig werden, in der sie am schnellsten erreicht sind. Jede Änderung wird mit dem ganzen Plan gespielt und nur behalten, wenn er höchstens 0.5 s länger wird. Läuft vor jedem Anzeigen (0.5 s beim ersten Plan, 0.6 s dazwischen, am Schluss 3 bis 8 s je nach Länge). Mit 16 Zielen kostete jedes Anzeigen vorher 2.1 s, und die Suche war dadurch 4 s im Rückstand.
+- `headed` (Vorlage): die Nachricht an den Mod trägt `plan.ends` = [[Nummer des Ziels in `aims` oder `goals`, Sekunden], ..] in der Reihenfolge, in der sie erreicht werden, und je Block `aims` (bis zu drei Ziele, das zuerst erreichte vorn), `hold` (GP, die am Anfang des Blocks da sein müssen, damit der Rest aufgeht), `why` (Nummer des späteren Blocks, für den er da ist) und `whyby` ([Art, Name], Art: xp, mxp, item, marks, own, gp).
+- Vergleich im ganzen Worker gegen den ausgelieferten Kern 0.5.34 (cmp82o: 57 Listen mit 2 bis 29 Zielen, je 4 Startzahlen, 40 s, ordrun.sh und ordsum.py): Dauer 588.9 -> 586.4 h (-0.49 % ± 0.22), Rücksprünge zu einem schon begonnenen Ziel 12.8 -> 7.1 (nur Steps ab einer Minute 8.4 -> 5.6), mittlere Zeit bis zu einem Ziel 403.2 -> 393.5 h, der erste Plan nach 12.5 -> 9.8 s, immer ein Plan. Nur das Ordnen allein (cmp80, 55 Listen): Dauer +0.16 % ± 0.33, Rücksprünge 12.5 -> 8.1. kkos 28 Ziele: 311.0 h wie vorher, 33.5 -> 17.2 Rücksprünge.
+- Was übrig bleibt, spart Zeit: Astrology 99 vor Summoning 99 kostet 5.6 h (der Ancient Ring of Skills kommt aus dem Summoning-Teil), die Rune Axe wird 1.8 h vor dem ersten Ziel gekauft, das sie nicht braucht.
+
+### Kleine Steps
+`lazy` (ein kleiner Step fällt weg, wenn ein späterer dasselbe tut, sonst rückt er direkt vor den Step, der ihn braucht) galt nicht für GP-Steps: "MARAUDER bis 26'839 GP" (43 s), "Iridan bis Astrology 20", "MARAUDER bis 35'435 GP" .. Jetzt schon, und `herd` geht damit vor dem Anzeigen über den ganzen Plan (vorher nur die ersten 24 h). "28 Ziele + Alle Skills 99": 1'051 -> 1'025 Steps und 409 s kürzer, "Alle Skills mit Masteries 99" 2 h kürzer. Klein heisst bis 30 min (vorher 15): die Kette Iron Ore, Bars, 590 Iron Throwing Knives, Cow bis Ranged 14 im Fall mit 16 Zielen hing an einem Step von 17 min und diente nur dem Tree Hop (Agility, Ranged 20) 200 h später. Was nicht wegfallen konnte, weil ein anderer Step es gleich dort brauchte, wird nochmals versucht, sobald der weg oder verschoben ist. Der Plan wird dabei nie mehr als 5 s länger. Fall mit 16 Zielen: 408 -> 372 Steps und 2.4 h kürzer. `herd` ist auch eine Arbeit der Suche (4 s).
+
+### Denkfehler
+- 60 `reap` (core.js): Herbs, die erst ein später Step verlangt, wurden auch in frühere Lücken der Plots gesetzt, aber mit der Mastery vom Ende gerechnet und mit Seeds, die an dieser Stelle schon gesetzt sind. Mit drei Poraxx Seeds zählte der Plan 40'242 Herbs, möglich sind 32'000, jetzt 31'893. Betroffen sind 8 der 79 gespeicherten Mischungen ("Alle Skills 70" bis 3 % zu optimistisch).
+- 61 bis 65 (nach einem Schnitt mitten im Spiel): Training, das ein späterer Step ohnehin bringt, wurde vor einen Kauf gestellt (`holdoff_`), Reste kurzer Steps wurden zu ganzen, ein Kampf ohne sein Familiar galt als verloren.
+- 66 `recast`: fehlten 10 % der Herbs eines langen Herblore-Steps, wurde der ganze Step durch eine schlechtere Potion ersetzt. Die 88'000 Herbs, die bis dahin auf den Plots wachsen, zählten nicht mit. Jetzt zählen sie, und geteilt wird nur, wo etwas fehlt (`halved`, `partway`).
+- 67 `sated`: fehlte Food für ein Event, das der Kampf davor liefert, wurde ein neuer Kampf eingesetzt statt der vorhandene verlängert (505 statt 583 h).
+- 68 `round`: nach dem ersten Sieg gegen Impending Darkness gibt es ein Shield of Magic Power. Die Suche nach dem besten Equipment nahm es, und mit der Waffe in einer Hand ging der Kampf verloren. Jetzt wird er ohne das nachgerechnet, was das Event selbst bringt.
+- 69 `asprice`: was am Anfang niemand holen kann, hat keinen Preis (Water Shards aus dem Water God Dungeon). Ein Water Chest (100 Shards = 35 Ancient Runes) galt darum als unendlich teuer, und für 28 fehlende Runes wurde Runecrafting auf 85 trainiert (17 bis 27 h).
+- 70 `weeded`: einem Herblore-Step gingen ein paar Sekunden vor seinem Ende die Herbs aus, und dafür wurde ein Feld einer Sorte gesetzt, die kaum etwas bringt. Es verdrängte 850 Poraxx Herbs für den nächsten Step, und die kamen dann 2 bis 3 h lang vom Merchant. Jetzt endet der Step dort, wo seine Herbs aufgebraucht sind.
+- 71 `makeup` (planner.js): fehlten einem Step Herbs, zählte er den Bestand gegen alles, was die Steps danach brauchen, aber nicht, was die Plots bis dahin bringen. Folge: 3 h Master Farmer für Herbs, die schon standen (herbfarm3_3 an 10 von 10 Stellen 1.5 bis 3 h länger).
+- 72 `slowed` und `what`: der letzte Step endet, wenn das ganze Ziel erreicht ist (Summoning 99). Fehlten ihm 4 bis 12 Octopus Tablets, wählte er seine Variante nach den XP des eigenen Skills und lief ohne Octopus: halb so viel Summoning-XP. Jetzt zählt, wie lange er bis zum Ziel braucht (kk1_17 an 3 Stellen 3.6 bis 4.7 h kürzer).
+- 73 `coined`: fehlten Slayer Coins, wurde ein neuer Slayer-Step mit den meisten Coins je Stunde eingesetzt. Jetzt schaut er zuerst, ob ein früherer Slayer-Step andere Monster nehmen kann, die bei fast gleicher Zeit mehr Coins bringen, samt Food, Pfeilen und Bones, die dann fehlen (kk1_17 K 88: 333.6 -> 328.8 h).
+
+### Kämpfe ohne Food gemerkt (`bout`, core.js)
+Food und Bones sind für einen Kampf erst wichtig, wenn feststeht, wie viel geheilt werden muss. Gerechnet wurde er trotzdem für jede Sorte neu, Schlag für Schlag. Impending Darkness isst eine Sorte nach der andern auf: von 21'229 Kämpfen waren 7'992 nur solche Wiederholungen. Jetzt steht das Ergebnis unter einem Schlüssel ohne Food und Bones, und die Kämpfe des Events haben einen eigenen Speicher. Einen Plan nach einem Schnitt anpassen dauert 11 statt 24 s (gleiches Ergebnis), der erste Plan im Worker kommt nach 51 statt 92 s und ist mit 794 statt 813 h so lang wie der alte.
+
+### Prüfung nach Schnitten (cmp84, 218 Listen, 3'541 Schnitte, Stand Denkfehler 72)
+Im Mittel 0.64 % kürzer als geplant, 32 über 1 % (am 31.12. morgens 114), 4 über 5 % (15), immer ein Plan. Übrig: Listen mit "Alle Skills mit Masteries 99" (bis 1.7 %) und fehlende Bank Slots: ein einziger kostet mitten im Spiel 12 bis 15 h GP-Steps, weil mit dem Polster gleich 11 gekauft werden (Denkfehler 74 und 75, nächster Kern).
+
+### Der Fall mit 16 Zielen (Vollversion, mod/test/data/goals16.json)
+msgrun.js, 40 s, je 7 bis 8 Startzahlen, alt = Kern 0.5.34: von Grund auf 362.3 ± 0.8 -> 359.3 ± 0.8 h (426 -> 378 Steps), mitten im Plan 380.9 -> 379.5 ± 0.6 h (380 -> 352 Steps). Frühe kleine Steps wie "Bronze Throwing Knives, Chicken bis Ranged 4" braucht vor dem späteren Kauf niemand: sie laufen nur mit, `herd` rückt sie jetzt vor den Step, der sie braucht, oder lässt sie weg.
+
+### Prüfprogramme
+- cutg2.sh, kall.sh, ks.sh: Schnitte wie im Worker (Kredit, `whole_`), cutstat2.py vergleicht mit dem längeren von Rest und Kredit (ein längerer Kredit fällt dabei nicht auf: playx122.js zeigt, wo er länger ist als der Rest).
+- playx110.js (x110.sh, immer mit T0=1): jede Reparatur nach einem Schnitt, CHO= und WHY= zeigen, warum ein Weg gewählt wurde. playx111.js: ein verlorener Kampf. playx113.js: Quellen und Preise eines Items an einer Stelle des Plans, playx115.js: was es in Packs gibt.
+- ordrun.sh, ordsum.py, series0.js bis series2.js, playx106.js bis playx109.js: Rücksprünge. playx112.js, playx114.js: kleine Steps.
+- msgrun.js: eine aufgenommene Nachricht des Mods an den Worker (mod/test/data/goals16.json). playx116.js: wo die Zeit eines Events hingeht. playx117.js: welches Food ein laufender Plan isst und was ihm fehlt. playx118.js bis playx121.js: Blöcke von Plan, Kredit und repariertem Plan nebeneinander, mit dem Bestand eines Items. playx123.js: welche Sorten nach einem Schnitt einen Bank Slot brauchen, die vorher keinen brauchten.
+- FALLE: playx98.js rechnet mit t0 = 0, der Worker mit der Uhrzeit des Plans. Das ändert die Länge der Zeitschritte und manchmal das Ergebnis.

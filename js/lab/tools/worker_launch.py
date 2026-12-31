@@ -627,4 +627,28 @@ r180("console.warn('[Goal Planner] loan', e && e.stack || e); p = null } P.fresh
 r180("const won = fixed(P, best); sent = won.T;", "const out = pieces(P, best), won = fixed(P, out); sent = won.T;")
 r180("genes: sorted(P, best), masteries:", "genes: sorted(P, out), masteries:")
 r180("function fixed(P, pl) {\n", "function pieces(P, pl) { if (P.pieced) try { return P.pieced(pl) } catch (e) { console.warn('[Goal Planner] pieced', e && e.stack || e) } return pl }\nfunction fixed(P, pl) {\n")
+# pmc192: the goals of the player one after another as far as that costs no time (serial, p86a, kko 31.12. 19:31 CET). What the game gets: `ends`: [[number of the goal in the list the worker was given (aims or goals), seconds until it is reached], ..] in the order in which they are reached; per block `aims`: the goals it serves (at most three, the first one reached first), and `hold`: the GP that have to be there at its start, or the rest takes longer than computed (what is there beyond the hold of this and of the next block is free). state.wide: 10 slots were free once, no money for slots in front any more
+r180("  }, publish = (stage) => { spared = RESERVE; if (P.upfront && !P.extra && !bare) try {", "  }, publish = (stage) => { spared = RESERVE; if (P.upfront && !P.extra && !bare && !m.state.wide) try {")
+r180("console.warn('[Goal Planner] quickpay', e && e.stack || e) } tell();", "console.warn('[Goal Planner] quickpay', e && e.stack || e) } if (P.serial && P.finals && !P.extra && !bare) try { best = P.serial(best, stage === 'first' ? 0.5 : stage === 'done' ? Math.min(8, 3 + best.genes.length / 200) : 0.6) } catch (e) { console.warn('[Goal Planner] serial', e && e.stack || e) } tell();")
+r180("p.occ = m.state.occ || 0; p.mate = m.mate || 0;", "p.occ = m.state.occ || 0; p.mate = m.mate || 0; if (aim === goal) p.finals = finals;")
+r180("core = new Core(T, goal); const make = (spare, aim = goal) => {", "core = new Core(T, goal), finals = (l => l.length > 1 ? l.map(g => goalOf([g])) : undefined)(m.aims || m.goals); const make = (spare, aim = goal) => {")
+r180("blocks: phases(show(P, won)),", "...headed(P, won, phases(show(P, won))),")
+r180("function fixed(P, pl) {\n", """/* the blocks of a plan with what the game shows and keeps: which goals each one serves, when each goal is reached, and the GP that the rest of the plan counts on */
+function headed(P, pl, blocks) {
+  const S = pl.snap, N = pl.genes.length, free = new Float64Array(N + 1); let low = S[N][1].gp - (P.goal.gp || 0); for (let k = N; k >= 0; k--) { if (k < N) { low = Math.min(low, S[k][1].gp); const x = pl.genes[k]; if (x.k === 'do' && x.u[0] === 'gp') low = 0 } free[k] = Math.max(0, low) } for (const b of blocks) b.hold = Math.max(0, Math.ceil(S[b.g0][1].gp - free[b.g0] - 1e-6))
+  if (!P.finals || !P.lineage) return { blocks }; try {
+    P.tell_ = true; const at = P.attained(pl), L = P.lineage(pl), W = P.links_ || []; P.tell_ = undefined; const o = at.map((t, j) => [j, t]).sort((a, b) => a[1] - b[1] || a[0] - b[0]), pos = []; o.forEach(([j], n) => { pos[j] = n }); for (const b of blocks) { const l = new Set(); for (let k = b.g0; k < b.g1; k++) for (const j of L[k]) l.add(j); b.aims = [...l].sort((x, y) => pos[x] - pos[y]).slice(0, 3) }
+    // the later step that each one is there for: by what it ends with, else by what it brings on the side
+    const T = P.T, bl = new Int32Array(N).fill(-1), nm = [T.skills, T.mids, T.items, T.marks, T.boosts.map(b => b.key)], kd = { xp: 0, mxp: 1, have: 2, marks: 3, gp: 5 }, word = ['xp', 'mxp', 'item', 'marks', 'own', 'gp']; blocks.forEach((b, j) => { for (let k = b.g0; k < b.g1; k++) bl[k] = j })
+    blocks.forEach((b, j) => {
+      const l = []; for (let k = b.g0; k < b.g1; k++) for (const z of W[k] || []) if (bl[z[0]] > j) l.push(z); if (!l.length) return; const x = pl.genes[b.g1 - 1], u = x.u && (x.u[0] === 'sec' ? x.u.slice(3) : x.u), t = u ? kd[u[0]] : undefined
+      const own = t === undefined ? [] : l.filter(z => z[1] === t && (t === 5 || z[2] === u[1])), sum = new Map(); for (const z of own.length ? own : u && !(x.u[0] === 'sec' && x.u[1] === 1) ? [] : l) { const id = bl[z[0]] + '|' + z[1] + '|' + z[2], y = sum.get(id); if (!y) sum.set(id, z.slice()); else if (z[1] === 2) y[3] += z[3]; else y[3] = Math.max(y[3], z[3]) }
+      let best = null; for (const z of sum.values()) if (!best || z[3] > best[3] * (1 + 1e-9)) best = z; if (best) { b.why = bl[best[0]]; b.whyby = best[1] === 5 ? ['gp'] : [word[best[1]], nm[best[1]][best[2]]] }
+    })
+    return { blocks, ends: o.map(([j, t]) => [j, +t.toFixed(1)]) }
+  } catch (e) { console.warn('[Goal Planner] headed', e && e.stack || e); return { blocks } }
+}
+function fixed(P, pl) {
+""")
+r("if (P.honest) try","if (P.herd && !bare) try { best = P.herd(best, stage === 'done' ? Math.min(6, 2 + best.genes.length / 100) : stage === 'first' ? 0.3 : 0.5) } catch (e) { console.warn('[Goal Planner] herd', e && e.stack || e) } if (P.honest) try")
 open(p,'w').write(s); print('ok')

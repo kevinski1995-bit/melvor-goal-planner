@@ -1,0 +1,7 @@
+/* does a stored plan still play with this core? as it is, else what is missing and how long it is once mended (FIXES=). PLAYB: {state, plan, goals} */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const mk = () => { const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.t0 = d.plan.begun || 0; P.slims = false; return P }
+  const P = mk(), g = d.plan.genes.map(x => WC.from(x)), p = P.plan(g.slice()); P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); if (P.repair(p, Infinity, 0, 0)) return out('PLAYS stored', (d.plan.seconds / H).toFixed(2), 'played', (p.T / H).toFixed(2))
+  const w = p.why || {}, miss = { k: w.k, of: g.length, kind: w.kind, what: w.kind === 'item' ? T.items[w.what] : w.what, amt: w.amt && +w.amt.toFixed(1), at: p.snap.length ? +(p.snap[p.snap.length - 1][0] / H).toFixed(1) : 0 }, Q = mk(); Q.slims = true; Q.estimate(); Q.until = Date.now() + 40000; const q = Q.plan(d.plan.genes.map(x => WC.from(x))); Q.sure = new WeakSet(q.genes.filter(x => x.k === 'slots')); const ok = Q.repair(q, Infinity, 0, +(process.env.FIXES || 3000)); let r = q; if (ok && process.env.REC) { r = Q.recover(q, d.plan.seconds) || q }
+  out('MISSING', JSON.stringify(miss), 'stored', (d.plan.seconds / H).toFixed(2), 'mended', ok ? (q.T / H).toFixed(2) : 'no', ok && process.env.REC ? 'recovered ' + (r.T / H).toFixed(2) : '')
+}
