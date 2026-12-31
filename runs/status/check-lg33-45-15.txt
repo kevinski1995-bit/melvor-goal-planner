@@ -1,0 +1,6 @@
+0 2026-12-31T09:05:33 machine 30
+GAP88 hb 9 31 398
+STAGES 10.5 s first 121.14 | 19 s better 117.62 | 44.9 s better 113.72 | 48.3 s done 112.23
+g9 full29_fk | all 60 | first slots 68>69>70>71>72>73>74>75>86 10.5 s 121.1 h, 4 plans, 112.2 h 266 steps (of the first 20: 0 under a minute, 6 twice) | 4*! slots 86>77: 112.0 -> 114.5 (8 s) | 1* slots 77>73: 114.4 -> 108.4 (1.9 s) | 48*: 83.7 -> 82.2 (1.2 s) | 93 s
+FOUND in 940 steps: [["same twice",9],["tiny step",2],["collects too much",3],["made for nobody",6],["bank over full",4]]
+games 1 plans anew 3 bad 0 longer 0 mean change -2.34 %, small steps 0, played after a repair 0, twice 6, slowest first plan 10.5 s, anew 8 s, 95 s of CPU
