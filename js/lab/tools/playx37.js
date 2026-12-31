@@ -1,0 +1,13 @@
+/* a plan cut at several places: how long the rest gets by each way of mending it that the worker has (fit): on credit, at the prices of the start, at those of the time. KS=1,15,23 */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  let SD = 1; const G = goalOf(d.goals), mk = (state, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, SD, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; P.slims = !!process.env.SLIMS; if (process.env.EACH_) P.each = 900; return P }
+  const plan = (P, genes) => { const g = genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); return P.plan(P.stale ? P.stale(g, P.start_, false) : g) }
+  const P = mk(d.state, d.plan.begun), p = plan(P, d.plan.genes), ok = P.repair(p, Infinity, 0, 0); out('plan', ok, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes'); if (!ok) return
+  const big = p.genes.map((x, k) => k).filter(k => p.genes[k].k === 'do' && p.snap[k + 1][0] - p.snap[k][0] >= 30).map(k => k + 1), KS = process.env.KS ? process.env.KS.split(',').map(Number) : big.filter((k, n) => n % +(process.env.STEP || 5) === 0 && k < p.genes.length)
+  const sum = {}; for (const K of KS) { const m = cut(P, p, K, 0, false, d.state), was = m.seconds, res = [], far = m.genes.length > 300
+    const ways = { quick: Q => { const q = plan(Q, m.genes); return Q.repair(q, Infinity, 0, 60) ? q : null }, loan: Q => { Q.fresh_ = true; Q.temp = 16; let q = null; try { q = Q.loan(plan(Q, m.genes).genes); if (q && !Q.repair(q, Infinity, 0, 2500)) q = null } catch (e) { q = null } Q.fresh_ = false; Q.temp = 4; return q },
+      firstly: Q => { const q = plan(Q, m.genes); Q.fresh_ = far; Q.temp = 16; return Q.repair(q, Infinity, 0, 2500, Q.firstly()) ? q : null }, prices: Q => { const q = plan(Q, m.genes); Q.fresh_ = far; Q.temp = 16; return Q.repair(q, Infinity, 0, 2500, false) ? q : null } }
+    for (const [n, f] of Object.entries(ways)) for (SD of (process.env.SEEDS || '1').split(',').map(Number)) { const Q = mk(m.state, P.t0 + p.snap[K][0]); Q.estimate(); const t = Date.now(), q = f(Q), s = (Date.now() - t) / 1000; res.push(`${n} ${q ? (q.T / H).toFixed(2) : 'none'} (${s.toFixed(1)} s)`); const z = sum[n] ||= [0, 0, 0, 0]; z[0]++; if (q) { z[1] += q.T / was - 1; if (q.T > 1.01 * was + 900) z[2]++ } else z[3]++ }
+    out('K', K, 'at', (p.snap[K][0] / H).toFixed(1), 'rest', (was / H).toFixed(2), '|', res.join(' | ')) }
+  out('mean', Object.entries(sum).map(([n, z]) => `${n} ${(100 * z[1] / Math.max(1, z[0] - z[3])).toFixed(2)} % longer ${z[2]} none ${z[3]} of ${z[0]}`).join(' | '))
+}

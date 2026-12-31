@@ -1,0 +1,13 @@
+/* why a fight of a running plan is not possible: the state right before it, and the same fight with parts of its variant left out (PLAYB = {state, goals, plan}) */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot || 1800; P.t0 = 0
+  const p = P.plan(d.plan.genes.map(x => WC.from(x))); let e = null; try { P.simulate(p, 0, Infinity) } catch (x) { if (x.kind === undefined) throw x; e = x } if (!e) return out('plays', (p.T / H).toFixed(2)); const k = e.k, g = p.genes[k], st = p.snap[k][1]; out('SHORT', e.kind, e.what, T.items[e.what] || '', 'amt', e.amt, 'at', k, g.a, JSON.stringify(g.u), 'c', g.c)
+  const a = P.act(g.a), v = P.vars[g.c || 0]; out('variant', JSON.stringify(v).slice(0, 500), 'prayers', (v.pr || []).map(n => T.prayers[n].id).join()); if (v.wear !== undefined) out('wear', JSON.stringify(v.wear), [].concat(v.wear).map(i => T.items[i] || i).join())
+  const show = r => typeof r === 'string' ? r : r ? 'ok ' + JSON.stringify({ t: r.t, dt: r.dt, win: r.win, food: r.food, n: r.n }).slice(0, 200) : String(r)
+  const lv = P.levels(st), eq = P.worn(st); out('levels', P.cs.map((s, i) => T.skills[s] + ' ' + lv[i]).join(', ')); out('own', eq.map(x => Array.isArray(x) ? x.map(i => T.items[i] || i).join('+') : T.items[x] || x).join(', ').slice(0, 900))
+  out('weapons', eq.map(x => P.T.eq.find(z => z.i === x)).filter(z => z && z.slot === 'Weapon').map(z => T.items[z.i].split(':')[1] + '/' + z.atype + (z.needs ? '/' + z.needs : '')).join(', ').slice(0, 1500))
+  const tries = { all: v, 'no task': P.vary(v, { task: 0 }), 'no wear': P.vary(v, { wear: [] }), 'no potion': P.vary(v, { pot: -1 }), 'no prayers': P.vary(v, { pr: [] }), 'nothing but the task': P.vary(v, { wear: [], pot: -1, pr: [] }), 'nothing': P.vary(v, { wear: [], pot: -1, pr: [], task: 0 }) }
+  for (const [n, w] of Object.entries(tries)) { let r; try { r = P.fight(st, a, lv, eq, eq.k ?? eq.join(), null, n === 'all' ? g.c || 0 : typeof w === 'number' ? w : P.vars.indexOf(w)) } catch (x) { r = 'error ' + (x.kind || x.message) } out(n, show(r)) }
+  if (typeof P.fight(st, a, lv, eq, eq.k ?? eq.join(), null, P.vary(v, { wear: [], task: 0 })) !== 'string') { const r = P.fight(st, a, lv, eq, eq.k ?? eq.join(), null, P.vary(v, { wear: [], task: 0 })); out('worn without wear', Object.keys(r).join(), JSON.stringify(r.gear || r.eq || r.set || '').slice(0, 300)) }
+  for (const i of [].concat(v.wear ?? [])) out('stock', T.items[i], st.items[i])
+}

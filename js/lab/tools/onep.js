@@ -1,0 +1,3 @@
+/* node onep.js <js/> <plans/> name name ..: does a stored plan play with this core, and how long */
+const [, , J, D, ...N] = process.argv, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json', 'utf8')), C = new Conv(T)
+for (const n of N) { const d = JSON.parse(fs.readFileSync(D + n + '.json')), P = new Search(T, T.goals[n], 1), q = P.plan(d.genes.map(x => C.from(x))); let r; try { r = (P.simulate(q) / 3600).toFixed(3) } catch (e) { r = `${e.kind} at ${e.k} ${T.items[e.what] || e.what} ${JSON.stringify(e.list || '')}` } console.log(n, 'stored', (d.seconds / 3600).toFixed(3), 'now', r, 'genes', d.genes.length, 'loot', T.goals[n].loot) }

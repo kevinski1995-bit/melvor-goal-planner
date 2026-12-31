@@ -1,0 +1,16 @@
+/* a plan cut at K and mended: what sow, till and moving the last trainings before the wait for herbs bring. K=53 */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), mk = (state, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; P.slims = false; return P }
+  const plan = (P, genes) => { const g = genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); return P.plan(g) }
+  const P = mk(d.state, d.plan.begun), p = plan(P, d.plan.genes), ok = P.repair(p, Infinity, 0, 0); out('plan', ok, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes'); if (!ok) return
+  const nm = g => g.k === 'do' ? g.a.split(':').pop() + '#' + (g.c || 0) + '>' + g.u.map((y, j) => typeof y === 'number' && y > 100 && j !== 1 ? Math.round(y) : j === 1 && g.u[0] === 'have' ? T.items[y].split(':').pop() : j === 1 && g.u[0] === 'xp' ? T.skills[y].split(':').pop() : y).join(',') : g.k
+  const show = (Q, q, n = 12) => { for (let k = 0; k < q.genes.length; k++) { const dt = (q.snap[k + 1][0] - q.snap[k][0]) / H; if (k >= q.genes.length - n && dt > 0.02 || q.genes[k].k === 'do' && q.genes[k].u[0] === 'have' && Q.leaf[q.genes[k].u[1]] && dt > 0.3) out('   ', k, 'at', (q.snap[k][0] / H).toFixed(1), 'takes', dt.toFixed(2), nm(q.genes[k]), 'p', q.genes[k].p) } }
+  for (const K of process.env.K.split(',').map(Number)) { const m = cut(P, p, K, 0, false, d.state), t = p.snap[K][0], Q = mk(m.state, P.t0 + t); Q.estimate(); Q.fresh_ = true; Q.temp = 16; let q = Q.loan(plan(Q, m.genes).genes); if (!q || !Q.repair(q, Infinity, 0, 2500)) { out('K', K, 'not mended'); continue } Q.fresh_ = false; Q.temp = 4
+    out('K', K, 'rest', (m.seconds / H).toFixed(2), 'mended', (q.T / H).toFixed(2), 'gleans', Q.gleans(q).toFixed(3), 'stolen', Q.stolen(q).toFixed(3)); show(Q, q)
+    let t1 = Date.now(); const a = Q.sow(q, 20); out('sow', (a.T / H).toFixed(2), ((Date.now() - t1) / 1000).toFixed(1), 's'); if (a !== q) show(Q, a)
+    /* by hand: the last training (and what is made for it) before the wait for herbs, as much experience as it gives now */
+    const waits = q.genes.map((g, k) => k).filter(k => q.genes[k].k === 'do' && q.genes[k].u[0] === 'have' && Q.leaf[q.genes[k].u[1]] && q.snap[k + 1][0] - q.snap[k][0] > 1800); t1 = Date.now()
+    for (const w of waits) for (let j = q.genes.length - 1; j > w; j--) { const x = q.genes[j]; if (x.k !== 'do' || x.u[0] !== 'xp' || x.u[1] === Q.brewer || !(q.snap[j + 1][0] - q.snap[j][0] > 900)) continue; const s = x.u[1], A = q.snap[j + 1][1].xp[s] - q.snap[j][1].xp[s]
+      let j0 = j; while (j0 - 1 > w && q.genes[j0 - 1].k === 'do' && q.genes[j0 - 1].u[0] === 'have' && !Q.leaf[q.genes[j0 - 1].u[1]] && Q.act(q.genes[j0 - 1].a).skill !== Q.brewer) j0--
+      const blk = q.genes.slice(j0, j).concat([{ ...x, u: ['xp', s, q.snap[w][1].xp[s] + A * 1.002] }]), g = [...q.genes.slice(0, w), ...blk, ...q.genes.slice(w, j0), ...q.genes.slice(j + 1)], r = Q.plan(g), f = Q.repair(r, Infinity, w, 300); out('hand: gene', j0 + '..' + j, nm(x), 'before', w, nm(q.genes[w]), f ? (r.T / H).toFixed(2) : 'none', ((Date.now() - t1) / 1000).toFixed(1), 's'); if (f && r.T < q.T - 600) show(Q, r) } }
+}

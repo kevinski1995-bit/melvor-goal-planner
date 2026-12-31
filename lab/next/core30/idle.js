@@ -1,0 +1,9 @@
+/* the kinds that lie there to the end (idling), what offload makes of them, and shed: SECS= */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals), nm = i => T.items[i].split(':')[1]; WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.t0 = d.plan.begun || 0; P.reserve = +(process.env.RES || 1)
+  let p = P.plan(d.plan.genes.map(x => WC.from(x))); if (!P.repair(p, Infinity, 0, +(process.env.FIX || 0))) return out('IDLE does not play'); P.goalquote && 0
+  const D = P.dues(p), t0 = Date.now(), L = P.idling(p, D), ms = Date.now() - t0, C = P.carried(p); out('IDLE', (p.T / H).toFixed(2), 'h', p.genes.length, 'steps, slots', p.snap[p.genes.length][1].bank, 'idling', L.length, 'carried', C.length, ms, 'ms; bills', P.bills(D).map(z => z.slice(0, 3).join('>') + ' ' + (z[3] / H).toFixed(1) + 'h').join(', '))
+  if (process.env.LIST) for (const [i, k, , s, , [, y]] of L.sort((a, b) => a[3] - b[3])) out('  KIND', nm(i), p.snap[k][1].items[i].toFixed(0), 'at', k, 'net', (s / 60).toFixed(1), 'min', y.a.split(':')[1], (y.u[2] / 60).toFixed(1), 'min')
+  const W = P.offload(D, [...C, ...L], 60); out('OFFER', W.length, W.slice(0, 5).map(w => [w.from, w.to, w.base, w.goal, w.l.length, w.l.filter(x => x >= C.length).length, (w.gain / H).toFixed(2), (w.net / H).toFixed(2)].join('/')).join(' '))
+  const t1 = Date.now(), q = P.shed(p, +(process.env.SECS || 10)), st = P.sheds; out('SHED', ((Date.now() - t1) / 1000).toFixed(1), 's', (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), 'score', (P.score(p) / H).toFixed(2), (P.score(q) / H).toFixed(2), 'tried', st.tried, 'ok', st.ok, 'slots', q.snap[q.genes.length][1].bank, JSON.stringify((st.tries || []).slice(0, 8)).slice(0, 700))
+}

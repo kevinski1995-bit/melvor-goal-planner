@@ -1,0 +1,12 @@
+/* a plan cut at each K and mended as the worker does (loan): what `whilst` makes of it. KS=53,55 or STEP=4, PART=0/3: every third of them; MIN= only waits */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  if (process.env.WAYS) globalThis.WAYS = process.env.WAYS.split(',').map(Number)
+  const G = goalOf(d.goals), mk = (state, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; P.reserve = +(process.env.RES || 1.4); P.quote && 0; return P }
+  const plan = (P, genes) => { const g = genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); return P.plan(g) }
+  const P = mk(d.state, d.plan.begun), p = plan(P, d.plan.genes), ok = P.repair(p, Infinity, 0, 0); out('plan', ok, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes', 'waits', P.waits_(p).join(' ')); if (!ok) return
+  const KS = (process.env.KS ? process.env.KS.split(',').map(Number) : Array.from({ length: Math.floor((p.genes.length - 1) / +(process.env.STEP || 8)) }, (_, i) => (i + 1) * +(process.env.STEP || 8))).filter((_, i) => !process.env.PART || i % +process.env.PART.split('/')[1] === +process.env.PART.split('/')[0]); let n = 0, sum = 0, a0 = 0, a1 = 0, ms = 0
+  for (const K of KS) { let m; try { m = cut(P, p, K, 0, false, d.state) } catch (e) { continue } const t = p.snap[K][0], Q = mk(m.state, P.t0 + t); Q.estimate(); Q.fresh_ = true; Q.temp = 16; let q = Q.loan(plan(Q, m.genes).genes); if (!q || !Q.repair(q, Infinity, 0, 600)) { out('K', K, 'no plan'); continue } Q.fresh_ = false
+    const t1 = Date.now(), W = Q.waits_(q), z = Q.whilst(q, +(process.env.SECS || 3)), dt = Date.now() - t1; const Z = mk(m.state, P.t0 + t), y = Z.plan(z.genes), good = Z.repair(y, Infinity, 0, 0); n++; ms += dt; a0 += q.T / m.seconds - 1; a1 += z.T / m.seconds - 1; if (z !== q) sum++
+    if (z !== q || process.env.ALL) out('K', K, 'rest', (m.seconds / H).toFixed(2), 'mended', (q.T / H).toFixed(2), 'whilst', (z.T / H).toFixed(2), 'waits', W.length, '->', Q.waits_(z).length, dt, 'ms', good ? 'ok ' + (y.T / H).toFixed(2) : 'DOES NOT PLAY ALONE') }
+  out('SUM', n, 'cuts,', sum, 'shorter; mended', (100 * a0 / n).toFixed(2), '% -> whilst', (100 * a1 / n).toFixed(2), '% longer than the rest,', (ms / n).toFixed(0), 'ms each')
+}

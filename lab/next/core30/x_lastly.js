@@ -1,0 +1,3 @@
+'use strict'
+/* the block for the GP of a goal at the end: how many fixes, which limit */
+module.exports = ({ P, p, T, out, H }) => { const k = p.genes.findIndex(x => x.k === 'do' && x.u[0] === 'goal'), x = p.genes[k]; for (const [from, lim, fix, fresh] of [[k, p.T - 1, 200], [k, p.T - 1, 800], [k, 1.05 * p.T, 200], [k, p.T - 1, 200, true]]) { const q = P.clone(p), t = Date.now(); q.genes = [...p.genes.slice(0, k), ...p.genes.slice(k + 1), x]; const ok = P.repair(q, lim, from, fix, fresh || false); out(from, (lim / H).toFixed(1), fix, !!fresh, ok ? (q.T / H).toFixed(2) : 'failed ' + (q.why && q.why.kind) + ' at ' + (q.why && q.why.k) + ' ' + (q.why && T.items[q.why.what]), Date.now() - t, 'ms', q.genes.length, 'genes') } }

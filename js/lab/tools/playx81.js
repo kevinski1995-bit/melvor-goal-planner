@@ -1,0 +1,7 @@
+/* siege(): how many fights, how long, which pieces: at the state of a running plan (PLAYB) or at its block AT= */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = 1800; P.estimate(); const st = P.start_
+  let n = 0, t = 0; const fight = P.fight; P.fight = function (...l) { const t0 = Date.now(), r = fight.apply(this, l); n++; const dt = Date.now() - t0; t += dt; if (process.env.LOG) out('   fight', n, dt, 'ms', typeof r === 'string' ? r : 'won', 'gear', l[3] && l[3].length, 'levels', Array.from(l[2]).join(',')); return r }
+  const acts = T.acts.map((a, i) => i).filter(i => T.acts[i].event); out('event acts', acts.length, acts.slice(0, 6).map(i => T.acts[i].key).join(' ')); const W = P.act ? P.act(d.plan.genes.map(x => WC.from(x)).find(x => x.k === 'do' && x.a !== 'AGI' && P.act(x.a).event).a) : null
+  for (let r = 0; r < +(process.env.N || 2); r++) { n = t = 0; const t0 = Date.now(), z = P.siege(st, W); out('siege', W.key, Date.now() - t0, 'ms', n, 'fights', t, 'ms; own', P.worn(st).length, 'levels', Array.from(P.levels(st)).join(','), z.length ? 'get ' + z[0][2].map(i => T.items[i].split(':')[1]).join(' ') + ' | train ' + JSON.stringify(z[0][1].map(([s, x]) => T.skills[s].slice(8) + ' ' + P.level(x))) : 'none') }
+}
