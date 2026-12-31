@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T07:18",
+ "time": "2026-12-31T07:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.8,
- "free": 5.5,
+ "load": 5,
+ "free": 5.4,
  "plans": [
-  "07:15:14 pool_Cooking_50 68.038 -> 65.302 h 17 blocks 4059 | hoist 0.04/5 later 0.00/0 looks 0.00/0 relay 0.00/0 omit 0.00/1 anneal 0.00/30 coins 0.00/0 unload 0.00/0 trim 0.00/0 sooner 0.00/15 kitchen 0.00/0 strive 0.00",
-  "07:16:37 hp99       349.316 -> 346.429 h 177 blocks 266 near 400.8 | hoist 1.67/14 invest 0.38/15 unload 0.25/11 sooner 0.19/15 omit 0.15/13 tidy 0.09/17 stretch 0.08/19 looks 0.07/2 forgo 0.01/15 trim 0.00/0 kitchen 0.0",
-  "07:16:48 all90      877.099 -> 876.836 h 820 blocks 231 | stretch 0.18/154 sooner 0.03/82 tidy 0.03/75 later 0.01/77 unload 0.01/57 looks 0.00/75 hoist 0.00/56 trim 0.00/10 forgo 0.00/52 relay 0.00/2 omit 0.00/79 coins 0"
+  "07:22:03 smith99    132.615 -> 129.948 h 219 blocks 356 | strive 1.67/22 stretch 0.21/21 omit 0.18/22 sooner 0.16/15 tidy 0.14/12 relay 0.12/3 hoist 0.06/15 forgo 0.04/5 trim 0.03/0 invest 0.02/15 looks 0.01/2 later 0.01",
+  "07:22:03 mine99     72.116 -> 72.116 h 50 blocks 2213 near 72.2 | hoist 0.00/18 invest 0.00/30 trim 0.00/0 tidy 0.00/5 later 0.00/0 sooner 0.00/15 looks 0.00/0 omit 0.00/5 kitchen 0.00/0 unload 0.00/0 anneal 0.00/40 forg",
+  "07:22:54 pool_Crafting_10 19.130 -> 19.130 h 20 blocks 1371  19.1"
  ]
 }
