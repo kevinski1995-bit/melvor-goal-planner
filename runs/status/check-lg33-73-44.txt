@@ -1,0 +1,9 @@
+0 2026-12-31T16:53:24 machine 8
+HOP73 s99 8 82 472
+STAGES 8.9 s first 296.60 | 31.1 s better 289.81 | 32.5 s done 289.81
+g8 full29_fk | Smithing 75 + Firemaking 85 + Summoning 99 | first slots 68>69>70>71>72>73>74 8.9 s 296.6 h, 3 plans, 289.8 h 127 steps (of the first 20: 0 under a minute, 4 twice) | 2 slots 74>73: 288.9 -> 287.0 (2 s) | 2*! slots 73>76: 286.1 -> 276.6 (8.1 s) | in 20: 267.1 -> 260.2 (2.2 s) | 1* slots 76>70: 260.0 -> 256.8 (7.4 s) | 138 s
+FOUND in 750 steps: [["same twice",34],["tiny step",1],["sold, then collected",14],["trains more than needed",8],["collects too much",4],["made for nobody",1],["earns too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.13 %, small steps 0, played after a repair 0, twice 4, slowest first plan 8.9 s, anew 8.1 s, 139 s of CPU
+CMP70 allfarm 6 98 472
+STAGES 11.9 s first 864.27 | 15.6 s first 863.42 | 60.7 s better 861.40 | 84.5 s better 860.46 | 110.7 s done 860.39
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 11.9 s, anew 0 s, 114 s of CPU
