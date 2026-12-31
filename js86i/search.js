@@ -3175,9 +3175,9 @@ class Search extends Planner {
     const N = p.genes.length, S = p.snap, g = p.genes, to = new Map(), memo = this.pieced_ ||= new WeakMap(), no = this.unpieced_ ||= new WeakSet(); if (!(S.length > N)) return p; const old = memo.get(p); if (old) return old
     const level = (s, v) => [this.level(v - 3), this.level(v + 3)].some(L => Math.abs(this.X(L) - v) < 3) || this.goal.xp.some(z => z[0] === s && Math.abs(z[1] - v) < 3)
     g.forEach((x, k) => {
-      if (x.k !== 'do' || x.a === 'AGI' || x.u[0] !== 'xp' || x.tl || no.has(x) || level(x.u[1], x.u[2])) return; const a = S[k][1].items, b = S[k + 1][1].items, l = []; for (const i of this.mains(x.a)) {
-        const m = b[i] - a[i]; if (!(m > 1)) continue; let low = b[i]; for (let j = k + 1; j < N; j++) { const v = S[j + 1][1].items[i]; if (v > S[j][1].items[i] + 1e-6 && g[j].k === 'do' && g[j].a !== 'AGI' && this.mains(g[j].a).has(i)) break; if (v < low) low = v } if (b[i] - low > 0.5 * m) l.push(i) }      // (used before more of it is made)
-      if (l.length === 1) to.set(k, ['have', l[0], b[l[0]] - (x.h ? this.heldof(S[k][1], l[0]) : 0)]) })
+      if (x.k !== 'do' || x.a === 'AGI' || x.u[0] !== 'xp' || x.tl || no.has(x) || level(x.u[1], x.u[2])) return; const a = S[k][1].items, b = S[k + 1][1].items; let i = -1, m = 1, used = 0; for (const z of this.mains(x.a)) if (b[z] - a[z] > m) { i = z; m = b[z] - a[z] }      // (what it makes the most of)
+      if (i < 0) return; for (let j = k + 1; j < N; j++) { const u = S[j][1].items[i], v = S[j + 1][1].items[i]; if (v > u + 1e-6 && g[j].k === 'do' && g[j].a !== 'AGI' && this.mains(g[j].a).has(i)) break; if (v < u && p.uses[j] && p.uses[j].includes(i)) used += u - v }
+      if (used > 0.5 * m) to.set(k, ['have', i, b[i] - (x.h ? this.heldof(S[k][1], i) : 0)]) })      // (used, not sold, before more of it is made)
     const slims = this.slims, given = this.given_; this.slims = false; this.given_ = true; let q = p; const go = L => { if (!L.length) return; const r = this.clone(q); r.genes = q.genes.map((x, k) => L.includes(k) ? { ...x, u: to.get(k) } : x); let ok = false; try { this.simulate(r, L[0], q.T + 60); ok = Math.abs(r.T - q.T) < 1 && r.genes.length === q.genes.length } catch (e) { if (!(e instanceof Short)) throw e } if (ok) q = r; else if (L.length > 1) { const h = L.length >> 1; go(L.slice(0, h)); go(L.slice(h)) } else no.add(g[L[0]]) }
     try { go([...to.keys()]) } finally { this.slims = slims; this.given_ = given } memo.set(p, q); return q
   }
@@ -3185,7 +3185,7 @@ class Search extends Planner {
   honest(p) {
     if (!(p.snap.length > p.genes.length)) return p; p = this.seeded(p); const T = this.T, S = p.snap, none = new Set(), l = new Map(); p.genes.forEach((x, k) => {
       if (x.k !== 'do' || x.a === 'AGI' || !x.c || !x.e) return; const a = this.act(x.a), st = S[k][1]; let c = x.c; if (!a) return
-      if (a.kind === 'combat') { let v = this.vars[c]; if (v.pot >= 0 && !(st.items[T.cpots[v.pot].i] > 1e-9)) v = this.vars[c = this.vary(v, { pot: -1 })]; if (v.fam.length && v.fam.some(f => !(st.items[T.cfam[f].i] > 1e-9))) c = this.vary(v, { fam: [] }) } else if (a.combos && a.combos[c] && this.supplies(a, c).some(i => !(st.items[i] > 1e-9))) c = this.what(st, a, c, none, x.u)
+      if (a.kind === 'combat') { let v = this.vars[c]; if (v.pot >= 0 && !(st.items[T.cpots[v.pot].i] > 1e-9)) v = this.vars[c = this.vary(v, { pot: -1 })]; if (v.fam.length && v.fam.some(f => !(st.items[T.cfam[f].i] > 1e-9))) c = this.vary(v, { fam: v.fam.filter(f => st.items[T.cfam[f].i] > 1e-9) }) } else if (a.combos && a.combos[c] && this.supplies(a, c).some(i => !(st.items[i] > 1e-9))) c = this.what(st, a, c, none, x.u)
       if (c !== x.c) l.set(k, c) }); if (!l.size) return p
     const slims = this.slims, given = this.given_; this.slims = false; this.given_ = true; let q = p; const go = L => { if (!L.length) return; const r = this.clone(q); r.genes = q.genes.map((x, k) => L.includes(k) ? { ...x, c: l.get(k) } : x); let ok = false; try { this.simulate(r, L[0], q.T + 60); ok = Math.abs(r.T - q.T) < 1 } catch (e) { if (!(e instanceof Short)) throw e } if (ok) q = r; else if (L.length > 1) { const h = L.length >> 1; go(L.slice(0, h)); go(L.slice(h)) } }
     try { go([...l.keys()]) } finally { this.slims = slims; this.given_ = given } return q
