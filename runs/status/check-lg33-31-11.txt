@@ -1,0 +1,15 @@
+0 2026-12-31T05:36:42 machine 11
+ROAM 11
+g11 mast_Meat_Pizza_Slice99 step 57 of 61 | all 20 | first slots 0>11>17>23 4.6 s 7.3 h, 3 plans, 7.2 h 89 steps (of the first 20: 5 under a minute, 0 twice) | 18! slots 23>19: 6.0 -> 5.8 (3.2 s) | in 2*! slots 19>17: 5.3 -> 5.6 (5.7 s) | 29 s
+g83 own_astro_Qimican_u0_2 step 8 of 16 pools | 5x Chicken_Coop + 90 Dragon_Arrowtips | first slots 0>15 7.7 s 136.7 h, 6 plans, 102.4 h 185 steps (of the first 20: 11 under a minute, 1 twice) | 1 slots 15>21: 102.2 -> 101.5 (1.8 s) | in 20 slots 21>23: 98.8 -> 98.6 (2.6 s) | 85 s
+g155 new | own astro:Syllia:u2:1 + 1x Miolite_Caves | first slots 0>10>12 2.1 s 84.7 h, 3 plans, 84.3 h 70 steps (of the first 20: 3 under a minute, 4 twice) | 16: 39.7 -> 38.9 (0.3 s) | 10*: 8.7 -> 8.7 (0.6 s) | 34 s
+g227 new | Agility 50 + mastery Bird_Nest_Potion 20 | first slots 0>6 1.7 s 16.5 h, 4 plans, 12.9 h 36 steps (of the first 20: 3 under a minute, 1 twice) | in 13*: 11.6 -> 11.5 (0.7 s) | in 0: 11.5 -> 11.5 (0.6 s) | 25 s
+FOUND in 996 steps: [["same twice",11],["tiny step",8],["sold, then collected",14],["collects too much",1],["earns too much",8],["trains more than needed",16]]
+games 4 plans anew 8 bad 0 longer 0 mean change -0.51 %, small steps 22, played after a repair 0, twice 6, slowest first plan 7.7 s, anew 5.7 s, 175 s of CPU
+HOPS allfarm 7 1
+STAGES 26.6 s first 936.27 | 45.8 s better 887.70 | 103.9 s done 886.46
+BAD g7 full29_fk | all 90 | hop 1 at step 5 chance: longer 886.33 -> 952.20 h
+DUMP too long 23252
+g7 full29_fk | all 90 | first slots 68>69>70>71>72>73>74>75>76>77>78>92>112>131 26.6 s 936.3 h, 3 plans, 886.5 h 811 steps (of the first 20: 0 under a minute, 8 twice) | 5* slots 131>135: 886.3 -> 952.2 (5.1 s) | in 123! slots 135>123: 905.2 -> 889.4 (5.6 s) | 251 s
+FOUND in 2321 steps: [["same twice",41],["tiny step",4],["collects too much",5],["sold, then collected",13],["bought for nobody",1],["made for nobody",5],["bank over full",2],["earns too much",1]]
+games 1 plans anew 2 bad 1 longer 1 mean change 3.72 %, small steps 0, played after a repair 0, twice 8, slowest first plan 26.6 s, anew 5.6 s, 253 s of CPU
