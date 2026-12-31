@@ -1,0 +1,19 @@
+0 2026-12-31T13:51:32 machine 6
+CMP64 pairs 2 43 437
+STAGES 5.3 s first 212.51 | 81.6 s better 212.40 | 100.8 s done 212.42
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 3, slowest first plan 5.3 s, anew 0 s, 103 s of CPU
+HOP64 herbfarm3 0 61 437
+STAGES 1.3 s first 335.05 | 2.7 s first 334.90 | 12.8 s better 334.44 | 40.5 s better 334.00 | 41.3 s done 334.00
+g0 real29b_farm2 | Herblore 99 | first slots 68>74>82 1.3 s 335.0 h, 5 plans, 334.0 h 122 steps | 49!: 303.3 -> 306.7 (1.9 s) | in 119!: 274.0 -> 275.7 (1.6 s) | 298: 203.1 -> 202.9 (0.9 s) | 92 s
+FOUND in 334 steps: [["same twice",4],["collects too much",4],["earns too much",3],["trains more than needed",8],["made for nobody",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.03 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.3 s, anew 1.9 s, 94 s of CPU
+HOP64 hb 12 64 437
+STAGES 5.2 s first 59.45 | 9.6 s better 58.85 | 19.1 s better 58.69 | 25.2 s better 58.51 | 29.6 s better 58.21 | 34 s better 57.74 | 38.4 s better 56.64 | 40.7 s better 55.59 | 42.8 s done 55.55
+g12 st29_fk | all 50 | first 5.2 s 59.4 h, 9 plans, 55.6 h 163 steps | in 16: 50.8 -> 48.9 (2.2 s) | 1*: 48.8 -> 47.6 (1.8 s) | 1!: 47.6 -> 46.7 (3.7 s) | 121 s
+FOUND in 638 steps: [["same twice",24],["collects too much",3],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -2.11 %, small steps 0, played after a repair 0, twice 0, slowest first plan 5.2 s, anew 3.7 s, 122 s of CPU
+HOP64 pairs 3 69 437
+STAGES 4.8 s first 264.46 | 43.9 s done 264.42
+g3 real29b_fk | Summoning 99 + Herblore 90 | first slots 68>69>80 4.8 s 264.5 h, 2 plans, 264.4 h 143 steps (of the first 20: 0 under a minute, 1 twice) | in 2*!: 261.5 -> 261.6 (4.3 s) | 2!: 261.4 -> 269.4 (4.5 s) | 100: 162.7 -> 158.6 (0.5 s) | 95 s
+FOUND in 468 steps: [["same twice",6],["collects too much",4],["trains more than needed",4],["made for nobody",1],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.82 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.8 s, anew 4.5 s, 97 s of CPU
