@@ -1,0 +1,6 @@
+0 2026-12-31T09:07:03 machine 11
+GAP88 allfarm 9 31 398
+STAGES 10.3 s first 425.49 | 29.1 s better 423.20 | 61 s better 415.04 | 66.2 s done 415.04
+g9 real29_fk | all 80 | first slots 68>79>91 10.3 s 425.5 h, 4 plans, 415.0 h 477 steps (of the first 20: 1 under a minute, 0 twice) | 1*! slots 91>86: 414.8 -> 420.0 (5 s) | 319! slots 86>94: 207.7 -> 229.2 (7.2 s) | 2 slots 94>93: 228.9 -> 226.5 (3.1 s) | 224 s
+FOUND in 1438 steps: [["bank over full",2],["same twice",15],["tiny step",5],["collects too much",11],["sold, then collected",2],["made for nobody",5],["names what is not there",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.36 %, small steps 1, played after a repair 0, twice 0, slowest first plan 10.3 s, anew 7.2 s, 226 s of CPU
