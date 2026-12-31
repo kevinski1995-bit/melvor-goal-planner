@@ -1,0 +1,13 @@
+0 2026-12-31T09:36:38 machine 0
+CMP47 allfarm 9 41 398
+STAGES 7.8 s first 425.49 | 22.9 s better 424.24 | 59.1 s better 415.05 | 65.4 s done 415.05
+g9 real29_fk | all 80 | first slots 68>79>91 7.8 s 425.5 h, 4 plans, 415.0 h 477 steps (of the first 20: 1 under a minute, 0 twice) | 1* slots 91>92: 414.8 -> 415.6 (2.5 s) | in 85*! slots 92>87: 350.0 -> 352.2 (7.2 s) | 109 s
+games 1 plans anew 2 bad 0 longer 0 mean change 0.09 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.8 s, anew 7.2 s, 110 s of CPU
+CMP47 near2 5 41 398
+STAGES 16.2 s first 1581.84 | 52.8 s better 1580.19 | 160.1 s done 1580.36
+g5 real29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>85>100>124>142>189 16.2 s 1581.8 h, 3 plans, 1580.4 h 803 steps (of the first 20: 6 under a minute, 0 twice) | 3* slots 189>187: 1580.2 -> 1575.3 (3.7 s) | 396! slots 187>166: 938.3 -> 961.6 (6.2 s) | 221 s
+games 1 plans anew 2 bad 0 longer 0 mean change -0.15 %, small steps 6, played after a repair 0, twice 0, slowest first plan 16.2 s, anew 6.2 s, 222 s of CPU
+CMP47 hb 11 42 398
+STAGES 3.8 s first 44.01 | 61.4 s done 44.00
+g11 real29_fk | all 50 | first 3.8 s 44.0 h, 2 plans, 44.0 h 130 steps | 6: 43.8 -> 43.8 (1.5 s) | 90*: 19.7 -> 19.5 (1.1 s) | 88 s
+games 1 plans anew 2 bad 0 longer 0 mean change -0.56 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.8 s, anew 1.5 s, 90 s of CPU

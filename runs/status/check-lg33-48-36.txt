@@ -1,0 +1,14 @@
+0 2026-12-31T09:39:33 machine 0
+CMP47 allfarm 18 41 398
+BAD g18 st29_fk | all 99 | first plan only after 45.5 s
+STAGES 45.5 s first 6165.95 | 136.9 s better 6148.32 | 151.3 s done 6148.32
+g18 st29_fk | all 99 | first slots 67>80>91>105>137>176>211>222>236>248>266>278>301>327>342>353>364>375>417>433 45.5 s 6166.0 h, 3 plans, 6148.3 h 2139 steps (of the first 20: 0 under a minute, 2 twice) | in 24*!: 6132.9 -> 6136.0 (23.6 s) | in 1940*: 2398.6 -> 2398.5 (6.6 s) | 268 s
+games 1 plans anew 2 bad 1 longer 0 mean change -0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 45.5 s, anew 23.6 s, 270 s of CPU
+CMP47 allfarm 8 42 398
+STAGES 3.2 s first 404.91 | 66.4 s done 404.76
+g8 real29b_fk | all 80 | first slots 68>84 3.2 s 404.9 h, 2 plans, 404.8 h 460 steps (of the first 20: 1 under a minute, 0 twice) | 7: 404.3 -> 404.2 (3.1 s) | in 275: 231.1 -> 231.3 (5.4 s) | 105 s
+games 1 plans anew 2 bad 0 longer 0 mean change 0.04 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 5.4 s, 107 s of CPU
+CMP47 near2 4 42 398
+STAGES 5.4 s first 1570.20 | 148.3 s done 1569.74
+g4 real29b_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>82>98>123>139>181 5.4 s 1570.2 h, 2 plans, 1569.7 h 827 steps (of the first 20: 1 under a minute, 0 twice) | in 64*: 1526.3 -> 1529.7 (4.3 s) | 1! slots 181>180: 1529.7 -> 1582.4 (8 s) | 232 s
+games 1 plans anew 2 bad 0 longer 0 mean change 0.11 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.4 s, anew 8 s, 234 s of CPU
