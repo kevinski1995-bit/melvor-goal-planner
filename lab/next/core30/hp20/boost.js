@@ -1,0 +1,1 @@
+const js = process.argv[2]; const T = require(js + 'tables.json'); for (const i of process.argv[3].split(',').map(Number)) { const b = T.boosts[i]; console.log(i, b && b.key, b && JSON.stringify({ cost: b.cost, gp: b.gp, ok: b.ok }).slice(0, 200)) }

@@ -1,0 +1,2 @@
+const T=JSON.parse(require('fs').readFileSync('/tmp/m17/js85s/tables.json')); const nm=i=>T.items[i].split(':')[1]; const s=new Set(); for(const a of T.acts){ if(a.skill!==7) continue; const k=a.key.split(':')[1]; if(s.has(k)) continue; s.add(k); console.log(k, JSON.stringify(a.reqs).slice(0,40), 'xp', a.xp??a.x??'', Object.keys(a).join(',').slice(0,120), JSON.stringify(a.herb??a.leaf??'').slice(0,40)); if (s.size>3) break }
+console.log(Object.keys(T).join(' ').slice(0,900)); console.log(JSON.stringify(T.herbs??T.plots??T.farm??'').slice(0,400))

@@ -1,0 +1,2 @@
+/* PRE= for firstly.js: says what the job plates costs and brings in the search */
+module.exports = c => { const a = "plates: [6, (p, s) => this.plates(p, s)]"; if (c.split(a).length !== 2) throw Error('no plates'); return c.replace(a, "plates: [6, (p, s) => { const t = Date.now(), q = this.plates(p, s); console.log('PLATES at', p.genes.length, 'genes share', s, 'took', Date.now() - t, 'ms brought', ((p.T - q.T) / 60).toFixed(1), 'min', JSON.stringify(this.plated || '')); return q }]") }

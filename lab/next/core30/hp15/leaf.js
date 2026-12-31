@@ -1,0 +1,9 @@
+/* v14: what herbs lie there at the start of the last brew and which potions could use them: XP per hour with what is there */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals), nm = i => T.items[i].split(':')[1]
+  WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.t0 = d.plan.begun || 0; P.estimate()
+  const raw = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(raw.filter(x => x.k === 'slots')); const p = P.plan(P.stale(raw, P.start_, false)); P.fresh_ = true; P.temp = 16; P.until = Date.now() + 40000; const q = P.loan(p.genes); if (!q || !P.repair(q, Infinity, 0, 2500)) return out('no rest')
+  const S = q.snap, N = q.genes.length, K = +(process.env.K || 362), st = S[K][1], en = S[N][1]; out('herbs at', K, [...P.farm.of.keys()].map(i => nm(i) + ' ' + Math.round(st.items[i]) + ' (end ' + Math.round(en.items[i]) + ')').join(', ')); out('herblore xp', st.xp[7], 'level', P.level(st.xp[7]), 'gp', Math.round(P.funds(st)), 'end gp', Math.round(P.funds(en)))
+  const g0 = P.quote(st); P.glance && 0; const L = []; for (const a of T.acts) { if (a.skill !== 7 || !a.reqs.every(q => P.has(st, q))) continue; const r = P.rec(st, P.T.acts[a.n ?? T.acts.indexOf(a)] || a, 0, []); if (!r) continue; const x = P.xpr(a, r, 7), herbs = (a.inp || []).map(z => nm(z[0]) + 'x' + z[1] + ' (' + Math.round(en.items[z[0]]) + ')').join('+'), h = (a.inp || []).find(z => P.farm.of.has(z[0])); L.push([x * H, a.key.split(':')[1], herbs, h ? (x / (r.iq[[...Array(r.n).keys()].find(z => r.it[z] === h[0])] * -1)).toFixed(1) + ' xp per herb' : '']) }
+  L.sort((a, b) => b[0] - a[0]); for (const l of L.slice(0, 14)) out(Math.round(l[0]), ...l.slice(1))
+}

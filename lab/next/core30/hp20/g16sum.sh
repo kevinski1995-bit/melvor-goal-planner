@@ -1,0 +1,3 @@
+#!/bin/bash
+# g16sum.sh <command number>: mean of the G16 lines by build and message: runs, last duration, steps, seconds; first plan
+grep -a -h "^G16" /tmp/lg34/check-lg34-$1-*.txt < /dev/null | awk '{n=split($0,a," "); split(a[n],b,":"); split(b[2],c,"("); split(a[5],f,":"); split(f[2],h,"("); k=$2" "$3; s[k]+=c[1]; ss[k]+=c[1]*c[1]; q[k]+=c[2]; m[k]++; t[k]+=b[1]; f1[k]+=f[1]; f2[k]+=h[1]} END {for (k in s) {M=s[k]/m[k]; printf "%s n %d last %.2f h ±%.2f, %.0f steps, at %.1f s, first %.1f s %.2f h\n", k, m[k], M, sqrt((ss[k]/m[k]-M*M)/(m[k]>1?m[k]-1:1)), q[k]/m[k], t[k]/m[k], f1[k]/m[k], f2[k]/m[k]}}' | sort
