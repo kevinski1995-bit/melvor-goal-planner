@@ -1,0 +1,9 @@
+0 2026-12-31T09:34:32 machine 42
+CMP47 hb 11 41 401
+STAGES 4.7 s first 44.01 | 31 s better 43.97 | 64.4 s done 43.97
+g11 real29_fk | all 50 | first 4.7 s 44.0 h, 3 plans, 44.0 h 130 steps | in 52!: 30.5 -> 31.1 (3.6 s) | in 54*!: 16.6 -> 19.2 (2.3 s) | 92 s
+games 1 plans anew 2 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.7 s, anew 3.6 s, 94 s of CPU
+CMP47 hb 1 42 401
+STAGES 4.5 s first 123.75 | 7.9 s better 123.31 | 10.8 s better 117.27 | 60.4 s done 117.27
+g1 st29_fk | Herblore 85 | first 4.5 s 123.7 h, 4 plans, 117.3 h 72 steps (of the first 20: 0 under a minute, 4 twice) | 1*!: 116.4 -> 123.0 (4.4 s) | 2*: 122.8 -> 122.6 (2.6 s) | 90 s
+games 1 plans anew 2 bad 0 longer 0 mean change -0.09 %, small steps 0, played after a repair 0, twice 4, slowest first plan 4.5 s, anew 4.4 s, 93 s of CPU
