@@ -1,0 +1,9 @@
+0 2026-12-31T10:40:19 machine 11
+CMP53 stock 4 45 417
+STAGES 2.3 s first 29.72 | 3.9 s better 27.95 | 28.2 s better 27.88 | 56.2 s better 27.84 | 60.6 s done 27.84
+g4 fa_many | Woodcutting 75 + Mining 70 | first 2.3 s 29.7 h, 5 plans, 27.8 h 30 steps (of the first 20: 0 under a minute, 2 twice) | in 6*: 26.2 -> 26.3 (1.6 s) | 72 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.25 %, small steps 0, played after a repair 0, twice 2, slowest first plan 2.3 s, anew 1.6 s, 74 s of CPU
+CMP53 allfarm 12 43 417
+STAGES 7.6 s first 220.93 | 11.9 s better 218.94 | 105.5 s done 218.88
+g12 real29b_fk | all 70 | first slots 68>69>75>84 7.6 s 220.9 h, 3 plans, 218.9 h 311 steps (of the first 20: 0 under a minute, 2 twice) | 55!: 198.2 -> 204.0 (5.2 s) | 124 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 7.6 s, anew 5.2 s, 127 s of CPU
