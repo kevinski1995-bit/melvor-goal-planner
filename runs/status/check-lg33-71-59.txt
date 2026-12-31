@@ -1,0 +1,7 @@
+0 2026-12-31T15:59:46 machine 5
+HOP71 few2 28 92 461
+BAD g28 full29_fk | 1x Impending_Darkness + Summoning 60 + Attack 70 + Firemaking 99 + Crafting 60 | first plan only after 46.6 s
+STAGES 46.6 s first 1482.69 | 71.2 s first 1468.93 | 90.7 s better 1451.53 | 159.6 s done 1448.84
+g28 full29_fk | 1x Impending_Darkness + Summoning 60 + Attack 70 + Firemaking 99 + Crafting 60 | first slots 68>69>70>71>72>73>74>75>76>77>78>95>108>124>152 46.6 s 1482.7 h, 4 plans, 1448.8 h 497 steps (of the first 20: 2 under a minute, 9 twice) | 5: 1448.0 -> 1447.5 (5.3 s) | in 107*! slots 152>144: 1283.9 -> 1290.7 (21.5 s) | 1 slots 144>151: 1290.1 -> 1294.1 (12.5 s) | 1*: 1291.4 -> 1286.5 (6 s) | 314 s
+FOUND in 2107 steps: [["two in one slot",264],["same twice",17],["tiny step",41],["collects too much",35],["trains more than needed",28],["made for nobody",6],["part of a piece",2],["sold, then collected",2],["bought for nobody",1]]
+games 1 plans anew 4 bad 1 longer 0 mean change -0.03 %, small steps 2, played after a repair 0, twice 9, slowest first plan 46.6 s, anew 21.5 s, 317 s of CPU
