@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T11:08",
- "stage": "check",
+ "time": "2026-12-31T11:13",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.2,
- "free": 8.2,
+ "jobs": 1,
+ "load": 6.2,
+ "free": 9.3,
  "plans": [
-  "11:00:38 wc90       78.640 -> 78.640 h 46 blocks 3402 | kitchen 0.00/0 guards 0.00/0 hoist 0.00/7 anneal 0.00/30 trim 0.00/0 strive 0.00/45 tidy 0.00/1 invest 0.00/15 later 0.00/0 coins 0.00/0 unload 0.00/0 forgo 0.00/1 ",
-  "11:01:43 all20      11.254 -> 11.253 h 154 blocks 978",
-  "11:02:55 mast_Hinder_Potion99 194.065 -> 193.803 h 155 blocks 93 | stretch 0.10/18 strive 0.05/15 tidy 0.04/28 sooner 0.03/15 trim 0.02/0 forgo 0.02/11 kitchen 0.00/1 invest 0.00/16 coins 0.00/3 later 0.00/0 looks 0.00/0"
+  "11:12:56 slay10     0.774 -> 0.774 h 17 blocks 2827 near 0.9",
+  "11:12:59 pray10     2.821 -> 2.820 h 35 blocks 1027  2.8",
+  "11:13:52 slay20     2.166 -> 2.164 h 23 blocks 1418  2.2"
  ]
 }
