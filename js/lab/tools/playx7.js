@@ -1,0 +1,9 @@
+/* what a hop makes of the stock of one item (IT=): held, free, gathered; K= block */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, fs, cut }) => {
+  const G = goalOf(d.goals), mk = (state, genes, begun) => { WT.farm = state.farm || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; const p = P.plan(genes.map(x => WC.from(x))); P.slims = false; P.sure = new WeakSet(p.genes.filter(x => x.k === 'slots')); return [P, p] }
+  const [P, p] = mk(d.state, d.plan.genes, 0); const ok = P.repair(p, Infinity, 0, 0); out('plan', ok, (p.T / H).toFixed(2)); const i = T.items.indexOf(process.env.IT), k = +process.env.K
+  for (const j of [0, 1, 2, k]) { const st = p.snap[j][1]; out('snap', j, 'items', st.items[i], 'held', P.heldof(st, i), 'free', st.free && st.free[i]) }
+  const m = cut(P, p, k, 0, false, d.state), s = m.state; out('state', 'items', s.items[T.items[i]], 'loot', s.loot[T.items[i]], 'gath', s.gath[T.items[i]], 'old', s.old && s.old[T.items[i]])
+  const [Q, q] = mk(m.state, m.genes, p.snap[k][0]); const ok2 = Q.repair(q, Infinity, 0, 0); out('rest', ok2, q.snap.length); const s0 = q.snap[0][1]; out('here', 'items', s0.items[i], 'held', Q.heldof(s0, i), 'free', s0.free && s0.free[i])
+  const g = p.genes.findIndex((x, n) => n > k && x.k === 'do' && x.u[0] === 'have' && x.u[1] === i); out('gene', g, JSON.stringify(p.genes[g]).slice(0, 200)); for (const [R, r, j, w] of [[P, p, g, 'plan'], [Q, q, g - k, 'here']]) { if (!r.snap[j + 1]) continue; const a = r.snap[j][1], b = r.snap[j + 1][1]; out(w, 'before', a.items[i].toFixed(1), 'held', R.heldof(a, i).toFixed(1), 'after', b.items[i].toFixed(1), 'held', R.heldof(b, i).toFixed(1), 'apart', R.apart(r.genes[j]), 'counted before', R.counted(a, r.genes[j])) }
+}
