@@ -1,0 +1,17 @@
+0 2026-12-31T17:39:27 machine 34
+HOP75 few2 34 81 478
+BAD g34 real29_fk | 5x Impending_Darkness + Agility 90 + Woodcutting 99 | first plan only after 53.5 s
+STAGES 53.5 s first 1499.13 | 61.6 s first 1498.35 | 68.5 s better 1466.79 | 172.7 s done 1466.79
+g34 real29_fk | 5x Impending_Darkness + Agility 90 + Woodcutting 99 | first slots 68>81>95>109>121>132>164 53.5 s 1499.1 h, 4 plans, 1466.8 h 456 steps (of the first 20: 0 under a minute, 1 twice) | 3: 1466.7 -> 1465.6 (11.5 s) | 3: 1465.3 -> 1468.1 (8.7 s) | 2*: 1466.8 -> 1465.8 (12.1 s) | 2*: 1463.5 -> 1463.6 (6.4 s) | 301 s
+FOUND in 2226 steps: [["two in one slot",531],["same twice",45],["tiny step",39],["collects too much",25],["earns too much",5],["trains more than needed",15],["made for nobody",2],["sold, then collected",6],["bought for nobody",1]]
+games 1 plans anew 4 bad 1 longer 0 mean change 0.01 %, small steps 0, played after a repair 0, twice 1, slowest first plan 53.5 s, anew 12.1 s, 303 s of CPU
+HOP75 pairs 14 87 478
+STAGES 3.6 s first 326.11 | 31.2 s done 326.11
+g14 real29b_fk | Summoning 99 + Astrology 99 | first 3.6 s 326.1 h, 2 plans, 326.1 h 78 steps (of the first 20: 2 under a minute, 1 twice) | 3!: 325.9 -> 334.5 (4.9 s) | 1*: 334.3 -> 334.0 (1.7 s) | 1*: 333.5 -> 331.6 (2 s) | 2!: 331.4 -> 338.5 (5.6 s) | 85 s
+FOUND in 401 steps: [["same twice",26],["collects too much",5],["earns too much",5],["tiny step",3],["sold, then collected",2],["trains more than needed",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.17 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.6 s, anew 5.6 s, 87 s of CPU
+HOP75 few 5 104 478
+STAGES 13.1 s first 1292.62 | 18.1 s first 1292.58 | 56.9 s better 1285.22 | 66.3 s done 1284.98
+g5 real29b_farm2 | 1x Impending_Darkness + Herblore 90 | first slots 68>74>83>96>110>123>144 13.1 s 1292.6 h, 4 plans, 1285.0 h 509 steps | in 258: 1158.1 -> 1148.4 (8.7 s) | 1 slots 144>155: 1148.4 -> 1149.6 (10 s) | 1*!: 1149.2 -> 1177.0 (17.6 s) | 1: 1176.2 -> 1172.9 (7.2 s) | 183 s
+FOUND in 2120 steps: [["two in one slot",255],["same twice",20],["tiny step",35],["collects too much",29],["sold, then collected",2],["trains more than needed",24],["gloves in stock",1],["made for nobody",1],["bank over full",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.25 %, small steps 0, played after a repair 0, twice 0, slowest first plan 13.1 s, anew 17.6 s, 185 s of CPU
