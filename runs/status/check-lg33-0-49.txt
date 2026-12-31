@@ -1,0 +1,15 @@
+0 2026-12-31T00:08:55 machine 13
+GILD crb item_Ancient_Platebody 2 142.141 now 142.141 166 clean 142.141 171 gloves 142.141 money 142.187 search 142.159 tidy 142.159 as it was 104 s
+crbs s404 | STAGES 4.4 s first 53.54 | 19.8 s better 49.07 | 35.7 s better 47.61 | 47.7 s better 46.97 | 58 s better 46.46 | 60.8 s done 46.44
+crbs s404 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 74 of 88 at 33.66 h, takes 0.071 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2208} (4.2 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2414} (0.7 min)
+crbs s404 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 75 of 88 at 33.73 h, takes 0.011 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2414} (0.7 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2515} (0.3 min)
+crbs s404 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 76 of 88 at 33.75 h, takes 0.006 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2515} (0.3 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2779} (0.9 min)
+crbs s404 | FIND same twice | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 77 of 88 at 33.75 h, takes 0.015 h | differs in inp,each: Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":2779} (0.9 min), then Octopus until {"t":"item","item":"Summoning_Familiar_Octopus","qty":3293} (1.7 min)
+crbs s404 | FIND tiny step | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 6 of 88 at 0.29 h, takes 0.004 h | Raw_Blowfish until {"t":"xp","skill":"Fishing","xp":1154,"level":10} 13.7 s, n 2.6
+crbs s404 | FIND earns too much | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 88 of 88 at 41.25 h, takes 5.193 h | steps for GP 1633 min bring 0, 59925 left at the end
+crbs s404 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 21 of 88 at 5.96 h, takes 0.167 h | Stardust: 3 sold at step 11, 10.0 min to collect 10
+crbs s404 | FIND sold, then collected | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 65 of 88 at 30.19 h, takes 0.355 h | Raw_Fanfish: 629 sold at step 44, 21.3 min to collect 627
+crbs s404 | FIND gloves in stock | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 hop 0 | step 60 of 88 at 29.2 h, takes 0 h | 1000 charges of Mining_Gloves after 67 min of Mahogany&Yew for money, the next step uses 660
+crbs s404 | g0 new | Summoning 60 + Woodcutting 75 + Fishing 75 | first slots 0>6 4.4 s 53.5 h, 6 plans, 46.4 h 88 steps (of the first 20: 1 under a minute, 6 twice) | 61 s
+crbs s404 | FOUND in 88 steps: [["same twice",4],["tiny step",1],["earns too much",1],["sold, then collected",2],["gloves in stock",1]]
+crbs s404 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 4.4 s, anew 0 s, 64 s of CPU
