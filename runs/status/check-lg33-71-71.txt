@@ -1,0 +1,6 @@
+0 2026-12-31T15:54:43 machine 42
+HOP71 near2 16 93 461
+STAGES 9.9 s first 317.92 | 21.5 s better 317.74 | 39 s done 315.31
+g16 real29b_fk | all 75 | first slots 68>69>70>84 9.9 s 317.9 h, 3 plans, 315.3 h 342 steps (of the first 20: 0 under a minute, 2 twice) | in 88!: 280.2 -> 286.3 (10.4 s) | in 166* slots 84>85: 169.9 -> 167.8 (2.4 s) | 1!: 167.3 -> 178.4 (7.3 s) | 35*!: 122.5 -> 132.3 (4.4 s) | 209 s
+FOUND in 926 steps: [["same twice",6],["collects too much",2],["earns too much",5],["sold, then collected",8],["bought for nobody",1],["made for nobody",1],["tiny step",2],["names what is not there",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.31 %, small steps 0, played after a repair 0, twice 2, slowest first plan 9.9 s, anew 10.4 s, 211 s of CPU
