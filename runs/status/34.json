@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T08:38",
- "stage": "check",
+ "time": "2026-12-31T08:43",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 6.6,
- "free": 5.1,
+ "jobs": 1,
+ "load": 5.8,
+ "free": 8.5,
  "plans": [
-  "07:26:16 astro60    6.080 -> 6.080 h 6 blocks 7823",
-  "07:27:38 mast_Gold_Emerald_Ring99 123.765 -> 121.963 h 200 blocks 191 | sooner 0.98/24 stretch 0.36/37 tidy 0.19/11 hoist 0.13/3 looks 0.06/0 omit 0.04/12 forgo 0.03/12 trim 0.01/0 strive 0.01/15 later 0.00/4 guards 0.00",
-  "07:28:10 astro70    13.374 -> 13.374 h 7 blocks 11362"
+  "08:42:45 summ30     3.232 -> 3.213 h 26 blocks 1028",
+  "08:43:22 summ50     11.316 -> 11.085 h 45 blocks 1265  11.2",
+  "08:43:33 mast_Gold_Ruby_Ring99 123.877 -> 121.869 h 194 blocks 336 | sooner 1.07/52 stretch 0.51/19 hoist 0.13/8 tidy 0.11/11 invest 0.10/15 strive 0.09/15 forgo 0.00/4 omit 0.00/6 later 0.00/3 looks 0.00/0 unload 0.00/0"
  ]
 }
