@@ -43,9 +43,10 @@ export function createFarm({ S, G, ctx, steers, gpOf }) {
     const n = 5 - bank().getQty(i), o = game.shop.buyQuantity; if (s && n > 0 && (n < 5 || bank().occupiedSlots < bank().maximumSlots) && game.shop.getPurchaseCosts(s, 50 * n).checkIfOwned()) { game.shop.buyQuantity = n; try { game.shop.buyItemOnClick(s, true) } finally { game.shop.buyQuantity = o } } if (bank().getQty(i) > 0) k.compostPlot(plot, i, 5)
   }
   let last = null
+  function put(plant, r, plot) { const i = r.seedCost.item, n = bank().getQty(i), x = plant(r, plot); G.sow(i.id, Math.max(0, n - bank().getQty(i))); return x }
   ctx.patch(Farming, 'plantRecipe').replace(function (plant, a, plot) {
-    const e = window.event; if (e && /click|key|pointer|touch/.test(e.type) || !S.goals.length || !S.meta) return plant(a, plot)      // the player plants it
-    let r = a; try { r = choose(a, plot); if (r && r !== a) compost(r, plot); last = { from: a.id, to: r && r.id }; const l = list(); if (l && r && plot.category.id === HERB) { const m = sown.get(l) || new Map(); m.set(r.product.id, (m.get(r.product.id) || 0) + 1); sown.set(l, m) } } catch (x) { console.warn('[Goal Planner] farming', x); r = a } if (r) return plant(r, plot)
+    const e = window.event; if (e && /click|key|pointer|touch/.test(e.type) || !S.goals.length || !S.meta) return put(plant, a, plot)      // the player plants it
+    let r = a; try { r = choose(a, plot); if (r && r !== a) compost(r, plot); last = { from: a.id, to: r && r.id }; const l = list(); if (l && r && plot.category.id === HERB) { const m = sown.get(l) || new Map(); m.set(r.product.id, (m.get(r.product.id) || 0) + 1); sown.set(l, m) } } catch (x) { console.warn('[Goal Planner] farming', x); r = a } if (r) return put(plant, r, plot)
   })
 
   const price = (p) => p.currencyCosts.reduce((n, c) => n + (c.currency === game.gp ? c.quantity : Infinity), 0) + (p.itemCosts.length ? Infinity : 0)

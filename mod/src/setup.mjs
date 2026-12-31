@@ -173,5 +173,5 @@ export async function setup(ctx) {
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }
     ready_ = true; setInterval(beat, 1000)
   })
-  ctx.api({ state: () => S, act, farm })
+  ctx.api({ state: () => S, act, farm, progress: G.progress, baseline: G.baseline })
 }

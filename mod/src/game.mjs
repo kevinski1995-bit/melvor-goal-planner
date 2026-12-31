@@ -166,7 +166,10 @@ export let quick = new Map(); export const setQuick = (l) => { quick = new Map((
 export let better = []; export const setBetter = (l) => { better = l || [] }      // see outdone() in auto.mjs
 let want = null; export const setWant = (m) => { want = m }
 function unpaid(s) { let r = 0; const l = want && want[s] || meta.mids.filter((z) => z[1] === s).map((z) => [z[0], xpFor(99)]); for (const [id, x] of l) r += Math.max(0, x - mastery(s, id)); const k = skill(s), m = game.realms.getObjectByID(REALM); return r - Math.max(0, k.getMasteryPoolXP(m) - 0.95 * k.getBaseMasteryPoolCap(m)) }
-export function baseline(b) { const st = stock(); return { xp: b.skill ? skill(b.skill).xp : 0, cond: value(b, st), q: b.item ? st.get(b.item) || 0 : 0, time: Date.now() } }
+/* seeds that went into the ground since the page is open: a step that gathers seeds for the plots counts them as well, SEMI Auto Farming plants them at once */
+const sown = new Map(); export const sow = (id, n) => sown.set(id, (sown.get(id) || 0) + n)
+const gone = (b) => (b.cond && b.cond.t === 'item' && sown.get(b.cond.item)) || 0
+export function baseline(b) { const st = stock(); return { sown: gone(b), xp: b.skill ? skill(b.skill).xp : 0, cond: value(b, st), q: b.item ? st.get(b.item) || 0 : 0, time: Date.now() } }
 function value(b, st) {
   const c = b.cond; if (!c) return 0
   switch (c.t) { case 'xp': return skill(c.skill).xp; case 'item': return st.get(c.item) || 0; case 'gp': return funds(st); case 'mastery': return mastery(c.skill, c.action); case 'marks': { const a = game.summoning.actions.getObjectByID(c.mark); return a ? game.summoning.getMarkCount(a) : 0 } case 'pool': return unpaid(c.skill); case 'fill': return skill(c.skill).getMasteryPoolXP(realm()) }
@@ -191,17 +194,17 @@ export function progress(b, base, st = stock()) {
   const c = b.cond
   if (c.t === 'time') { const x = skill(b.skill).xp - base.xp; return { done: x >= b.xp * 0.999, part: Math.max(0, Math.min(1, b.xp > 0 ? x / b.xp : 1)), now: x, goal: b.xp } }
   if (c.t === 'pool') { const v = value(b, st), goal = Math.max(c.rest || 0, 0.5), done = v <= goal; return { done, part: done ? 1 : Math.max(0, Math.min(1, (base.cond - v) / Math.max(1e-9, base.cond - goal))), now: v, goal } }
-  const v = value(b, st), goal = c.t === 'fill' ? c.xp - 0.5 : c.t === 'xp' || c.t === 'mastery' ? Math.max(c.xp - 0.01, Math.min(c.xp, xpFor(level(c.xp)))) : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
+  const v = value(b, st) + Math.max(0, gone(b) - (base.sown ?? gone(b))), goal = c.t === 'fill' ? c.xp - 0.5 : c.t === 'xp' || c.t === 'mastery' ? Math.max(c.xp - 0.01, Math.min(c.xp, xpFor(level(c.xp)))) : c.qty; return { done: v >= goal, part: v >= goal ? 1 : Math.max(0, Math.min(1, (v - base.cond) / Math.max(1e-9, goal - base.cond))), now: v, goal }
 }
 /* what the screen shows of a step. A new plan starts to count at the moment it was made for, but the same step goes on: S.steps remembers when each one began, whatever plan it is in, until it is finished */
 const stepKey = (b) => { const c = b.cond || {}; return [b.kind, b.mon || b.dungeon || b.act, c.t, c.item || c.action || c.mark || c.skill || ''].join('|') }
 const runs_ = (b) => (b.dungeon ? clears(b.dungeon) : b.mon ? kills(b.mon) : 0)
 export function begun(b) {
-  const l = S.steps ||= {}, k = stepKey(b); if (!l[k]) { const old = Object.keys(l); if (old.length > 7) delete l[old[0]]; l[k] = { v: value(b, stock()), n: 0, runs: runs_(b) } } return l[k]
+  const l = S.steps ||= {}, k = stepKey(b); if (!l[k]) { const old = Object.keys(l); if (old.length > 7) delete l[old[0]]; l[k] = { v: value(b, stock()), sown: gone(b), n: 0, runs: runs_(b) } } return l[k]
 }
 export const finished = (b) => { if (b.k !== 'buy' && S.steps) delete S.steps[stepKey(b)] }
 /* how often a step for an item was tried without getting a single one: a rare find, which the planner counts with its mean */
-export function dry(b) { if (b.k !== 'do' || !b.cond || b.cond.t !== 'item') return 0; const s = begun(b); return value(b, stock()) > s.v + 1e-6 ? 0 : b.kind === 'combat' ? runs_(b) - s.runs : s.n }
+export function dry(b) { if (b.k !== 'do' || !b.cond || b.cond.t !== 'item') return 0; const s = begun(b); return value(b, stock()) + Math.max(0, gone(b) - (s.sown || 0)) > s.v + 1e-6 ? 0 : b.kind === 'combat' ? runs_(b) - s.runs : s.n }
 /* one action of a skill is over; two trees or rocks at once count by the first tree and by every rock */
 export function count(skillId, a) {
   const b = S.plan && S.plan.blocks[S.plan.ptr]; if (!b || b.k === 'buy' || b.kind === 'combat' || b.kind === 'course' || b.skill !== skillId || activity(b).state !== 'match') return
