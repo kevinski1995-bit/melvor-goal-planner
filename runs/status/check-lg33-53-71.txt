@@ -1,0 +1,9 @@
+0 2026-12-31T10:39:47 machine 42
+CMP53 stock 0 46 417
+STAGES 3.1 s first 38.60 | 5.2 s better 33.35 | 25.2 s better 29.88 | 36.7 s better 29.60 | 46.3 s better 29.39 | 54.8 s better 29.35 | 60.6 s done 29.35
+g0 fa_hand | Attack 60 + Thieving 75 + Mining 60 | first 3.1 s 38.6 h, 7 plans, 29.3 h 32 steps (of the first 20: 0 under a minute, 9 twice) | 65: 5.5 -> 5.5 (0.6 s) | 72 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.00 %, small steps 0, played after a repair 0, twice 9, slowest first plan 3.1 s, anew 0.6 s, 74 s of CPU
+CMP53 allfarm 15 43 417
+STAGES 11.7 s first 249.87 | 37.9 s better 247.86 | 92.8 s better 246.76 | 105.6 s done 246.72
+g15 full29_fk | all 70 | first slots 68>69>70>71>72>73>74>75>76>77>78>92 11.7 s 249.9 h, 4 plans, 246.7 h 336 steps (of the first 20: 0 under a minute, 9 twice) | in 187!: 127.1 -> 133.0 (3.2 s) | 119 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 9, slowest first plan 11.7 s, anew 3.2 s, 121 s of CPU
