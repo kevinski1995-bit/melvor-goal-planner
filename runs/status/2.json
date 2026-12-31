@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T07:14",
+ "time": "2026-12-31T07:19",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5,
- "free": 5.4,
+ "load": 5.6,
+ "free": 5.9,
  "plans": [
-  "07:11:50 item_Relentless_Fury_Gloves 1343.729 -> 1330.464 h 614 blocks 32 behind dung_Impending_Darkness 1331.9 | trim 0.74/3 stretch 0.68/22 tidy 0.01/15 forgo 0.00/16 kitchen 0.00/1 guards 0.00/0 coins 0.00/15 looks 0.",
-  "07:12:21 item_Bird_Nest_Potion_III 9.688 -> 9.688 h 34 blocks 683",
-  "07:13:40 item_Burning_Madness_Gloves 1268.720 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)"
+  "07:16:34 item_Relentless_Fury_Ring 1103.545 -> 1102.632 h 575 blocks 25  1103.5 | stretch 0.46/17 later 0.20/12 looks 0.11/16 sooner 0.09/15 trim 0.00/2 tidy 0.00/15 relay 0.00/8 kitchen 0.00/3 unload 0.00/12 invest 0.00",
+  "07:16:39 item_Poison_Virulence_Gloves 1024.259 -> 1023.396 h 499 blocks 0 behind item_Desecrated_Bones 1143.5 | looks 0.33/13 relay 0.26/15 trim 0.13/3 tidy 0.05/15 hoist 0.03/15 sooner 0.02/16 forgo 0.00/15 coins 0.00/0",
+  "07:18:50 item_Bird_Nest_Potion_IV 112.222 -> 112.071 h 48 blocks 606 | hoist 0.09/9 strive 0.04/32 invest 0.01/30 forgo 0.01/3 tidy 0.00/8 omit 0.00/5 trim 0.00/0 anneal 0.00/30 coins 0.00/1 guards 0.00/0 relay 0.00/1 la"
  ]
 }
