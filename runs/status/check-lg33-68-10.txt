@@ -1,0 +1,12 @@
+0 2026-12-31T14:49:34 machine 10
+CMP68 few2 23 93 455
+STAGES 2.2 s first 501.76 | 3.8 s first 501.63 | 39.7 s better 411.11 | 59.1 s better 409.92 | 81.8 s better 397.64 | 108.5 s done 397.49
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 2.2 s, anew 0 s, 111 s of CPU
+CMP68 few2 23 95 455
+STAGES 2.5 s first 501.76 | 4.5 s first 497.44 | 42.1 s better 452.38 | 61.4 s better 435.20 | 79.7 s better 434.11 | 89 s better 433.55 | 99.1 s better 428.85 | 102 s done 428.85
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 2.5 s, anew 0 s, 104 s of CPU
+HOP68 s99 10 82 455
+STAGES 7.1 s first 305.31 | 27.1 s better 278.18 | 33.2 s done 277.63
+g10 real29b_fk | Firemaking 99 + Summoning 99 + 10000000 GP + Smithing 70 + Ranged 70 | first slots 68>69>71>75>78 7.1 s 305.3 h, 3 plans, 277.6 h 237 steps (of the first 20: 3 under a minute, 2 twice) | 58!: 248.5 -> 273.8 (6.6 s) | 47*!: 223.7 -> 220.2 (5 s) | in 5: 216.6 -> 209.2 (1.7 s) | 9*!: 180.8 -> 207.0 (6.7 s) | 199 s
+FOUND in 904 steps: [["same twice",64],["tiny step",3],["sold, then collected",27],["trains more than needed",15],["bought for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.86 %, small steps 3, played after a repair 0, twice 2, slowest first plan 7.1 s, anew 6.7 s, 201 s of CPU
