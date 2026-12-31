@@ -1,0 +1,9 @@
+0 2026-12-31T16:50:40 machine 13
+HOP73 s99 13 82 472
+STAGES 8.5 s first 353.44 | 25.9 s better 353.16 | 31.9 s done 352.83
+g13 real29_fk | Summoning 99 + Magic 80 + Fletching 80 | first slots 68>74 8.5 s 353.4 h, 3 plans, 352.8 h 111 steps (of the first 20: 1 under a minute, 2 twice) | 2!: 352.6 -> 352.3 (4 s) | in 0*! slots 74>68: 351.1 -> 349.1 (8.6 s) | 3: 348.9 -> 344.7 (1.2 s) | 2: 344.2 -> 341.8 (1.2 s) | 90 s
+FOUND in 577 steps: [["same twice",20],["collects too much",6],["earns too much",4],["sold, then collected",4],["trains more than needed",10],["tiny step",1],["gloves in stock",1],["bought for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.48 %, small steps 1, played after a repair 0, twice 2, slowest first plan 8.5 s, anew 8.6 s, 93 s of CPU
+CMP70 allfarm 11 98 472
+STAGES 13.2 s first 485.36 | 27 s first 449.98 | 122 s done 461.36
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 13.2 s, anew 0 s, 126 s of CPU
