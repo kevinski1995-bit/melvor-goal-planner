@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T08:37",
- "stage": "check",
+ "time": "2026-12-31T08:42",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.2,
- "free": 5.2,
+ "jobs": 1,
+ "load": 5.6,
+ "free": 8.2,
  "plans": [
-  "07:29:18 magic70    37.464 -> 37.452 h 33 blocks 1547",
-  "07:30:14 mast_Magic_Damage_Potion99 319.338 -> 318.209 h 606 blocks 2606 | stretch 0.85/56 hoist 0.18/10 tidy 0.07/21 later 0.03/2 coins 0.00/0 sooner 0.00/22 invest 0.00/17 relay 0.00/1 looks 0.00/1 kitchen 0.00/0 unloa",
-  "07:31:35 all99      1446.848 -> 1446.613 h 1010 blocks 120 | tidy 0.10/75 stretch 0.08/82 sooner 0.05/97 looks 0.01/151 later 0.00/68 coins 0.00/10 guards 0.00/5 omit 0.00/37 hoist 0.00/66 forgo 0.00/61 unload 0.00/54 re"
+  "08:41:10 magic90    165.971 -> 165.950 h 94 blocks 922  166.0 | later 0.01/1 forgo 0.01/2 omit 0.00/16 strive 0.00/47 tidy 0.00/9 unload 0.00/0 trim 0.00/0 sooner 0.00/15 kitchen 0.00/0 hoist 0.00/11 anneal 0.00/15 relay",
+  "08:41:55 fish10     0.293 -> 0.293 h 5 blocks 19565 near 0.3",
+  "08:42:48 fish20     0.700 -> 0.700 h 8 blocks 11417  0.7"
  ]
 }
