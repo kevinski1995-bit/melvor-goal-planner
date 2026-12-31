@@ -1,0 +1,25 @@
+0 2026-12-31T10:31:04 machine 2
+CMP51 farmkko 0 41 415h
+ST 2.1 bare 0.3 - -> 310.80
+ST 2.5 clean 0.4 310.80 -> 310.80
+ST 11.1 full 5.7 311.35 -> 311.14
+ST 22.5 mix1 8.0 311.14 -> 311.14
+ST 30.8 mix2 8.3 311.14 -> 311.14
+ST 36.3 mix3 5.5 311.14 -> 311.14
+STAGES 4.6 s first 311.35 | 13.7 s better 311.14 | 102.9 s done 310.99
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 6, slowest first plan 4.6 s, anew 0 s, 105 s of CPU
+CMP51 dark3 0 41 415h
+ST 18.1 bare 16.1 - -> 1219.98
+ST 20.8 clean 2.4 1219.98 -> 1219.98
+ST 25.2 shed 1.8 1219.66 -> 1219.54
+ST 27.6 excess 2.4 1219.54 -> 1218.68
+ST 47.1 full 19.4 1218.68 -> 1218.01
+GR 53 excess 1220.59 -> 1220.44 1.4 s
+GR 66 sow 1220.44 -> 1220.44 12.8 s
+GR 83 afresh 1220.44 -> 1220.44 17.7 s
+GR 92 armour 1220.19 -> 1220.19 5.4 s
+GR 97 outset 1220.19 -> 1220.19 4.5 s
+GR 99 excess 1220.19 -> 1220.19 2.0 s
+GR 102 vista 1220.19 -> 1220.19 3.0 s
+STAGES 17.6 s first 1219.98 | 22.6 s first 1219.66 | 50.8 s better 1217.39 | 107.8 s done 1216.88
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 17.6 s, anew 0 s, 110 s of CPU
