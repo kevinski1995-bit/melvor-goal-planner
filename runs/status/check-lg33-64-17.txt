@@ -1,0 +1,22 @@
+0 2026-12-31T13:53:09 machine 42
+CMP64 hb 0 43 441
+STAGES 4.3 s first 120.31 | 50.2 s better 120.05 | 84.4 s better 119.88 | 103.2 s done 119.87
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 4.3 s, anew 0 s, 106 s of CPU
+CMP64 hb 3 44 441
+STAGES 3 s first 192.95 | 4.7 s better 178.90 | 8.3 s better 177.36 | 34.5 s better 177.18 | 68.6 s better 177.04 | 77 s better 176.92 | 100.8 s done 176.91
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 7, slowest first plan 3 s, anew 0 s, 103 s of CPU
+HOP64 herbfarm3 6 62 441
+STAGES 5.4 s first 220.93 | 9.6 s better 218.94 | 46.5 s done 218.89
+g6 real29b_farm2 | all 70 | first slots 68>69>75>84 5.4 s 220.9 h, 3 plans, 218.9 h 311 steps (of the first 20: 0 under a minute, 2 twice) | in 3: 218.6 -> 218.6 (2.9 s) | in 86: 174.6 -> 174.7 (2.5 s) | 3*: 174.7 -> 174.6 (2.2 s) | 106 s
+FOUND in 1079 steps: [["same twice",6],["collects too much",6],["sold, then collected",17],["made for nobody",2],["tiny step",3],["earns too much",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.4 s, anew 2.9 s, 108 s of CPU
+HOP64 hb 12 65 441
+STAGES 5.1 s first 59.45 | 9.5 s better 59.02 | 15.1 s better 57.98 | 22.4 s better 57.58 | 29.2 s better 56.50 | 34.1 s better 54.63 | 39.3 s better 53.64 | 44.5 s done 53.64
+g12 st29_fk | all 50 | first 5.1 s 59.4 h, 8 plans, 53.6 h 149 steps (of the first 20: 2 under a minute, 0 twice) | 18*: 49.4 -> 47.6 (2 s) | in 1: 47.4 -> 45.1 (1.5 s) | 18!: 38.5 -> 40.8 (4.1 s) | 99 s
+FOUND in 539 steps: [["same twice",6],["tiny step",3],["sold, then collected",4],["made for nobody",2],["collects too much",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -2.83 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.1 s, anew 4.1 s, 101 s of CPU
+HOP64 allfarm 12 70 441
+STAGES 6.3 s first 220.93 | 10.7 s better 218.94 | 45.4 s done 218.89
+g12 real29b_fk | all 70 | first slots 68>69>75>84 6.3 s 220.9 h, 3 plans, 218.9 h 311 steps (of the first 20: 0 under a minute, 2 twice) | 65: 190.8 -> 190.8 (4.1 s) | 3*!: 190.5 -> 199.9 (13.7 s) | 8*!: 197.4 -> 200.1 (3 s) | 138 s
+FOUND in 1049 steps: [["same twice",5],["collects too much",5],["sold, then collected",9],["made for nobody",1],["tiny step",3],["earns too much",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 6.3 s, anew 13.7 s, 140 s of CPU
