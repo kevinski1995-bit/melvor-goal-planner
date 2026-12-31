@@ -1,0 +1,13 @@
+0 2026-12-31T07:57:09 machine 7
+ROAM 7
+g7 own_astro_Terra_u1_5 step 0 of 13 | all 40 + pool Cooking 310000 | first slots 0>13>31 4.1 s 44.4 h, 3 plans, 43.0 h 196 steps (of the first 20: 3 under a minute, 3 twice) | 67*: 24.4 -> 24.4 (1.3 s) | 1! slots 31>38: 24.3 -> 28.1 (7.5 s) | 89 s
+g79 own_agi_CliffBalance step 93 of 95 | own astro:Ko:s0:2 + pool Smithing 54625000 | first slots 0>8 4.8 s 68.6 h, 3 plans, 67.7 h 38 steps (of the first 20: 1 under a minute, 0 twice) | in 10*: 64.8 -> 64.7 (1 s) | in 4*: 64.1 -> 64.1 (0.8 s) | 38 s
+g151 mast_Rune_Essence99 step 0 of 12 | own astro:Tellus:u2:5 + Mining 60 + all 80 | first slots 0>25>46>60>78 12.2 s 531.9 h, 2 plans, 531.6 h 578 steps (of the first 20: 2 under a minute, 5 twice) | 1: 531.4 -> 528.5 (3 s) | in 136: 408.8 -> 410.6 (2.1 s) | 63 s
+g223 kko pools | Crafting 80 + pool Fletching 7125000 + mastery Steel_Gloves 99 | first 2.3 s 111.7 h, 4 plans, 108.0 h 39 steps (of the first 20: 1 under a minute, 3 twice) | 3: 107.8 -> 107.7 (0.4 s) | in 7: 57.3 -> 56.3 (0.6 s) | 35 s
+FOUND in 2297 steps: [["earns too much",1],["sold, then collected",15],["collects too much",12],["same twice",12],["gloves in stock",4],["tiny step",3],["bank over full",8]]
+games 4 plans anew 8 bad 0 longer 0 mean change -0.28 %, small steps 7, played after a repair 0, twice 11, slowest first plan 12.2 s, anew 7.5 s, 228 s of CPU
+HOPS allfarm 3 1
+STAGES 25.2 s first 1565.74 | 71.6 s better 1558.17 | 112.6 s done 1558.14
+g3 full29_fk | all 99 | first slots 68>69>70>71>72>73>74>75>76>77>78>89>100>117>128>140>151>162>179>192>204 25.2 s 1565.7 h, 3 plans, 1558.1 h 834 steps (of the first 20: 0 under a minute, 9 twice) | 4* slots 204>202: 1557.8 -> 1553.3 (3.8 s) | 2* slots 202>199: 1553.1 -> 1544.4 (3.9 s) | 179 s
+FOUND in 2536 steps: [["names what is not there",3],["bank over full",14],["two in one slot",15],["same twice",67],["tiny step",33],["collects too much",23],["sold, then collected",61],["made for nobody",3],["to and fro",1]]
+games 1 plans anew 2 bad 0 longer 0 mean change -0.43 %, small steps 0, played after a repair 0, twice 9, slowest first plan 25.2 s, anew 3.9 s, 180 s of CPU
