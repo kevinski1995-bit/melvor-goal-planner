@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T09:18",
- "stage": "check",
+ "time": "2026-12-31T09:23",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 6,
- "free": 11.5,
+ "jobs": 1,
+ "load": 5.3,
+ "free": 7.2,
  "plans": [
-  "08:46:32 gp100k     1.892 -> 1.892 h 10 blocks 2975",
-  "08:47:23 att10      0.255 -> 0.255 h 11 blocks 7522  0.3",
-  "08:47:54 item_Ring_Of_Wealth 52.348 -> 52.341 h 154 blocks 68"
+  "09:22:22 item_Runecrafting_Skillcape 135.376 -> 135.175 h 34 blocks 586 | sooner 0.09/35 strive 0.08/26 tidy 0.02/9 later 0.01/0 hoist 0.00/7 looks 0.00/0 coins 0.00/0 omit 0.00/9 trim 0.00/0 guards 0.00/0 kitchen 0.00/0",
+  "09:22:49 str30      1.824 -> 1.824 h 17 blocks 1350",
+  "09:23:14 item_Sand_Treaders 18.255 -> 18.249 h 68 blocks 622  18.3"
  ]
 }
