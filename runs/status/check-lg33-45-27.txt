@@ -1,0 +1,8 @@
+0 2026-12-31T09:07:32 machine 9
+GAP88 allfarm 7 31 398
+STAGES 25.6 s first 897.65 | 43.6 s better 890.30 | 96 s done 886.99
+BAD g7 full29_fk | all 90 | hop 1 at step 268 (in it): longer 736.75 -> 750.82 h
+DUMP too long 20800
+g7 full29_fk | all 90 | first slots 68>69>70>71>72>73>74>75>76>87>99>128 25.6 s 897.6 h, 3 plans, 887.0 h 831 steps (of the first 20: 1 under a minute, 8 twice) | in 268 slots 128>129: 736.8 -> 750.8 (7.8 s) | 2: 750.8 -> 743.7 (3.3 s) | 233: 520.6 -> 495.7 (4.2 s) | 178 s
+FOUND in 2471 steps: [["same twice",50],["tiny step",18],["collects too much",3],["sold, then collected",7],["gloves in stock",1],["bank over full",27],["earns too much",2]]
+games 1 plans anew 3 bad 1 longer 1 mean change -1.28 %, small steps 1, played after a repair 0, twice 8, slowest first plan 25.6 s, anew 7.8 s, 180 s of CPU
