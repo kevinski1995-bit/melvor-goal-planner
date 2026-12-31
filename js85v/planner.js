@@ -1581,6 +1581,13 @@ class Planner extends Core {
     const L = [['wear', []], ['con', -1], ['fam', []], ['pot', -1], ['aur', -1], ['cur', -1], ['pr', []], ['spl', -1]].filter(([n, o]) => Array.isArray(o) ? v[n].length : v[n] !== o); for (const [n, o] of L) { const c = this.vary(v, { [n]: o }); if (can(c)) return c }
     const o = {}; for (const [n, y] of L) { o[n] = y; const c = this.vary(v, o); if (can(c)) return c } return -1
   }
+  /* A plan of a running game that is made over: block k makes something for the blocks behind it and ends at an XP value that is neither a level nor a goal (a search let it end there). The blocks before it brought less XP than planned, now it has to bring that, too, and lacks something dear for it. What is needed of its product until more of it is made is enough, the training behind it brings the XP. Returns the shorter block or null */
+  suffice(pl, k, st) {
+    const x = pl.genes[k], B = pl.from, u = x.u; if (x.k !== 'do' || x.a === 'AGI' || u[0] !== 'xp' || !B || !(B.snap.length > B.genes.length)) return null; const s = u[1], v = u[2], N = B.genes.length; for (const L of [this.level(v - 3), this.level(v + 3)]) if (Math.abs(this.X(L) - v) < 3) return null
+    if (!pl.genes.some((y, n) => n > k && y.k === 'do' && y.u[0] === 'xp' && y.u[1] === s && y.u[2] > v)) return null; const j = (B.at ||= new Map(B.genes.map((x, n) => [x, n]))).get(x), w = v - st.xp[s]; if (j === undefined || !(w > 0)) return null; const a = B.snap[j][1].items, b = B.snap[j + 1][1].items; let over = 1, used = false
+    for (const i of this.mains(x.a)) { const m = b[i] - a[i]; if (!(m > 1e-6)) continue; let low = b[i]; for (let n = j + 1; n < N; n++) { const y = B.genes[n]; if (y.k === 'do' && y.a !== 'AGI' && this.act(y.a).kind !== 'combat' && this.mains(y.a).has(i)) break; const z = B.snap[n + 1][1].items[i]; if (z < low - 1e-6) used = true; low = Math.min(low, z) } over = Math.min(over, Math.max(0, low) / m) }
+    if (!used || !(over > 0.2)) return null; const to = st.xp[s] + Math.max(1, 1.02 * (1 - over) * w); return { ...x, u: ['xp', s, to] }
+  }
   barren(pl, k) { const g = pl.genes, x = g[k]; if (!x) return false; if (x.b) { const { b, ...y } = x; g[k] = y } else g.splice(k, 1); return true }
   /* block k is a fight that is lost (a plan made under other rules, this.firm): training goes on in another way, what has to be won needs more levels or better gear first, and the rest is left out */
   beaten(pl, k) {
@@ -1711,6 +1718,7 @@ class Planner extends Core {
         if (this.close && x.k === 'do' && this.apart(x)) { const f = l.filter(y => this.light(y) && y[2].every(q => this.has(st, q))); if (f.length) l = f }      // (tablets for a block that works for money: their price is not earned with tablets)
         if (pl.from && !this.fresh_) l = this.thanks(pl, k, st, l, amt - this.funds(st)); const a = this.choose(st, l, amt - this.funds(st), null, true), y = this.wares.length ? this.trade(st, amt - this.funds(st)) : null; if (y && (!a || y[0] < a[1] * (amt - this.funds(st)) * (0.3 + this.rng.next()))) return ins([y[1]]); return a ? ins([this.do(a, ['gp', 0, amt])]) : null }
       case 'item': {
+        if (this.fresh_ && g[k] && amt * Math.min(BIG, this.unit(what)) > 600) { const y = this.suffice(pl, k, st); if (y) { g[k] = y; return k } }
         if (z.diet > 1800 && g[k] && g[k].k === 'do') { const y = this.famine(pl, k, st, z, what, amt); if (y) { g[k] = y; return k } }
         if (g[k] && g[k].k === 'do' && g[k].a !== 'AGI' && amt * this.unit(what) > 1200) amt = this.really(st, pl.snap[k][0], g[k], what, amt)
         if (z.spare !== undefined && g[k].k === 'do' && !g[k].e && !(this.bold && this.tabOf.includes(what)) && !(1.2 * this.fairly(pl, st, what, amt) + 60 < z.spare + this.sideloss(pl, z, st))) { g[k] = { ...g[k], e: 1 }; return k }      // (it goes on without: less is lost than it takes to get more of it)

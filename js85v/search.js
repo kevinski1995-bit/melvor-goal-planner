@@ -3169,6 +3169,18 @@ class Search extends Planner {
     this.slims = false; this.given_ = true; const go = L => { if (!L.length) return; const r = this.clone(q); r.genes = q.genes.map((x, k) => L.includes(k) ? { ...x, u: to.get(k) } : x); let ok = false; try { this.simulate(r, L[0], q.T + 60); ok = Math.abs(r.T - q.T) < 1 && r.genes.length === q.genes.length } catch (e) { if (!(e instanceof Short)) throw e } if (ok) q = r; else if (L.length > 1) { const h = L.length >> 1; go(L.slice(0, h)); go(L.slice(h)) } }
     try { go([...to.keys()]) } finally { this.slims = slims; this.given_ = given } return q
   }
+  /* Some steps make what later steps use (tablets, runes, bars), but end at an XP value that is neither a level nor a goal, because a search let them end there. For the player they end with the number of pieces: the plan plays the same, but planned again in the middle of the game, with a little more or less XP than
+     thought, it still makes what the steps behind it use, and the training behind it brings the XP */
+  pieced(p) {
+    const N = p.genes.length, S = p.snap, g = p.genes, to = new Map(), memo = this.pieced_ ||= new WeakMap(), no = this.unpieced_ ||= new WeakSet(); if (!(S.length > N)) return p; const old = memo.get(p); if (old) return old
+    const level = (s, v) => [this.level(v - 3), this.level(v + 3)].some(L => Math.abs(this.X(L) - v) < 3) || this.goal.xp.some(z => z[0] === s && Math.abs(z[1] - v) < 3)
+    g.forEach((x, k) => {
+      if (x.k !== 'do' || x.a === 'AGI' || x.u[0] !== 'xp' || x.tl || no.has(x) || level(x.u[1], x.u[2])) return; const a = S[k][1].items, b = S[k + 1][1].items, l = []; for (const i of this.mains(x.a)) {
+        const m = b[i] - a[i]; if (!(m > 1)) continue; let low = b[i]; for (let j = k + 1; j < N; j++) { const v = S[j + 1][1].items[i]; if (v > S[j][1].items[i] + 1e-6 && g[j].k === 'do' && g[j].a !== 'AGI' && this.mains(g[j].a).has(i)) break; if (v < low) low = v } if (b[i] - low > 0.5 * m) l.push(i) }      // (used before more of it is made)
+      if (l.length === 1) to.set(k, ['have', l[0], b[l[0]] - (x.h ? this.heldof(S[k][1], l[0]) : 0)]) })
+    const slims = this.slims, given = this.given_; this.slims = false; this.given_ = true; let q = p; const go = L => { if (!L.length) return; const r = this.clone(q); r.genes = q.genes.map((x, k) => L.includes(k) ? { ...x, u: to.get(k) } : x); let ok = false; try { this.simulate(r, L[0], q.T + 60); ok = Math.abs(r.T - q.T) < 1 && r.genes.length === q.genes.length } catch (e) { if (!(e instanceof Short)) throw e } if (ok) q = r; else if (L.length > 1) { const h = L.length >> 1; go(L.slice(0, h)); go(L.slice(h)) } else no.add(g[L[0]]) }
+    try { go([...to.keys()]) } finally { this.slims = slims; this.given_ = given } memo.set(p, q); return q
+  }
   /* the same plan, but every step names only the potion and the tablets that are there when it begins: it would go on without them anyway (e), and the player's list should not show what nobody has made */
   honest(p) {
     if (!(p.snap.length > p.genes.length)) return p; p = this.seeded(p); const T = this.T, S = p.snap, none = new Set(), l = new Map(); p.genes.forEach((x, k) => {
