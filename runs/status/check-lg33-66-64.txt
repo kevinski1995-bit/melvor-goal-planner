@@ -1,0 +1,15 @@
+0 2026-12-31T14:19:51 machine 10
+CMP66 few2 25 45 441
+STAGES 4.2 s first 169.09 | 17.8 s better 153.13 | 26.7 s better 152.03 | 35.4 s better 151.94 | 53.3 s better 148.83 | 62.4 s better 148.62 | 79.5 s better 148.30 | 100.9 s done 148.30
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 0 s, 103 s of CPU
+HOP66 pairs 1 75 441
+STAGES 1.6 s first 397.53 | 3.6 s first 397.53 | 42.6 s better 397.19 | 44.6 s done 397.15
+g1 real29b_fk | Summoning 99 + Herblore 99 | first slots 68>74>82 1.6 s 397.5 h, 4 plans, 397.2 h 156 steps (of the first 20: 1 under a minute, 0 twice) | 3*!: 397.1 -> 397.8 (3.8 s) | in 9: 396.3 -> 395.6 (1.8 s) | 440*: 121.9 -> 121.9 (0.7 s) | 128 s
+FOUND in 474 steps: [["same twice",10],["collects too much",7],["earns too much",3],["trains more than needed",6],["gloves in stock",3],["made for nobody",3],["sold, then collected",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.06 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.6 s, anew 3.8 s, 130 s of CPU
+HOP66 herbfarm3 2 77 441
+CHAP ["fill4",334.47,90.5,"rest late"]
+STAGES 5.8 s first 334.67 | 19.9 s better 334.47 | 43.4 s done 333.15
+g2 real29b_farm2 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Herblore 80 | first slots 68>72>78>79>91 5.8 s 334.7 h, 3 plans, 333.2 h 233 steps (of the first 20: 1 under a minute, 3 twice) | 4 slots 91>86: 332.9 -> 330.2 (2.9 s) | 2: 330.0 -> 329.9 (2.7 s) | in 18: 325.6 -> 325.3 (2.3 s) | 101 s
+FOUND in 897 steps: [["same twice",72],["sold, then collected",11],["gloves in stock",5]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.30 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5.8 s, anew 2.9 s, 103 s of CPU

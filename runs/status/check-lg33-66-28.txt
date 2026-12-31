@@ -1,0 +1,14 @@
+0 2026-12-31T14:20:12 machine 10
+CMP66 few2 3 45 441
+STAGES 2.5 s first 487.71 | 4.2 s first 487.70 | 33.3 s better 427.57 | 57.5 s better 414.40 | 93.7 s better 413.45 | 104.5 s done 406.67
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.5 s, anew 0 s, 106 s of CPU
+HOP66 hard7 0 72 441
+STAGES 9.5 s first 413.27 | 28.6 s better 357.71 | 47.8 s done 351.97
+g0 full29_fk | Herblore 78 + Firemaking 70 + Attack 90 + Summoning 99 | first slots 68>69>70>71>72>73>78 9.5 s 413.3 h, 3 plans, 352.0 h 156 steps (of the first 20: 1 under a minute, 4 twice) | 58*: 333.5 -> 329.6 (3 s) | 81* slots 78>84: 155.1 -> 155.6 (2.4 s) | 13: 130.0 -> 130.0 (1.6 s) | 101 s
+FOUND in 314 steps: [["same twice",8],["collects too much",4],["earns too much",1],["sold, then collected",1],["trains more than needed",2],["bank over full",5]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.27 %, small steps 1, played after a repair 0, twice 4, slowest first plan 9.5 s, anew 3 s, 103 s of CPU
+HOP66 few2 17 76 441
+STAGES 8.6 s first 251.57 | 33.3 s better 248.86 | 41.6 s done 247.35
+g17 full29_fk | Herblore 88 + 10000000 GP + Magic 80 | first slots 68>69>70>71>72>73>74>75>84>92 8.6 s 251.6 h, 3 plans, 247.4 h 158 steps (of the first 20: 0 under a minute, 6 twice) | in 31!: 232.3 -> 226.2 (2.9 s) | in 112! slots 92>84: 139.6 -> 157.3 (1.7 s) | 6: 157.0 -> 155.8 (0.8 s) | 139 s
+FOUND in 391 steps: [["trains more than needed",9],["gloves in stock",2],["made for nobody",4],["same twice",7],["tiny step",7],["bought for nobody",5]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.25 %, small steps 0, played after a repair 0, twice 6, slowest first plan 8.6 s, anew 2.9 s, 141 s of CPU
