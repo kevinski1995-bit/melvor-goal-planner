@@ -1,0 +1,12 @@
+0 2026-12-31T14:48:30 machine 13
+CMP68 s99 14 93 455
+STAGES 6.2 s first 352.21 | 39.3 s better 349.23 | 47.9 s better 347.41 | 58.7 s better 339.66 | 67.1 s better 337.48 | 76.1 s better 336.71 | 86.5 s better 325.22 | 95.6 s better 317.34 | 100.6 s better 316.11 | 103 s done 315.01
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.2 s, anew 0 s, 107 s of CPU
+CMP68 s99 14 95 455
+STAGES 6.9 s first 352.21 | 40.4 s better 349.23 | 51 s better 344.56 | 60.5 s better 340.40 | 79.3 s better 339.68 | 89.2 s better 336.86 | 100.4 s better 334.90 | 101.5 s done 334.90
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.9 s, anew 0 s, 105 s of CPU
+HOP68 few 8 84 455
+STAGES 3.4 s first 359.47 | 6.1 s first 359.47 | 34.5 s done 359.33
+g8 st29_fk | Herblore 99 + Fishing 99 | first slots 67>74>82 3.4 s 359.5 h, 3 plans, 359.3 h 157 steps (of the first 20: 1 under a minute, 1 twice) | in 87*!: 310.2 -> 306.3 (3.1 s) | in 365: 41.3 -> 41.0 (1.6 s) | in 11: 1.5 -> 1.5 (1.2 s) | 1*: 0.9 -> 0.9 (0.8 s) | 91 s
+FOUND in 284 steps: [["same twice",3],["collects too much",4],["earns too much",2],["trains more than needed",4],["gloves in stock",1],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.18 %, small steps 1, played after a repair 0, twice 1, slowest first plan 3.4 s, anew 3.1 s, 94 s of CPU
