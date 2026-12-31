@@ -1,0 +1,64 @@
+0 2026-12-31T15:17:26 machine 10
+CMP69 near2 16 96 456
+STAGES 8.4 s first 320.86 | 66.2 s better 320.10 | 107 s done 319.98
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 8.4 s, anew 0 s, 109 s of CPU
+CMP69 few2 26 96 456
+STAGES 3 s first 237.04 | 15.6 s better 219.35 | 25.1 s better 214.61 | 34.2 s better 210.92 | 43.2 s better 210.04 | 61.3 s better 209.84 | 94.3 s better 209.47 | 100.8 s done 209.50
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3 s, anew 0 s, 103 s of CPU
+CMP69 herbfarm3 1 97 456
+STAGES 3.6 s first 39.25 | 100.3 s done 39.24
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3.6 s, anew 0 s, 103 s of CPU
+CMP69 few2 29 97 456
+STAGES 7.6 s first 601.96 | 36.4 s better 442.28 | 42.5 s better 441.24 | 62.3 s better 439.37 | 81.7 s better 422.26 | 101.2 s better 410.69 | 103.3 s done 410.67
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 7.6 s, anew 0 s, 106 s of CPU
+HOP69 few2 26 92 457
+STAGES 4.3 s first 237.04 | 19 s better 236.04 | 30.2 s better 216.34 | 31.1 s done 216.31
+g26 real29b_fk | Herblore 92 + Cooking 70 + Fishing 70 | first slots 68>82 4.3 s 237.0 h, 4 plans, 216.3 h 141 steps | 4*: 216.2 -> 217.0 (2.4 s) | 19!: 204.3 -> 199.5 (2.5 s) | 81*: 178.0 -> 177.8 (1 s) | in 128: 99.9 -> 97.9 (1.1 s) | 88 s
+FOUND in 541 steps: [["same twice",5],["collects too much",4],["earns too much",3],["trains more than needed",11],["gloves in stock",3],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.42 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.3 s, anew 2.5 s, 90 s of CPU
+CUT69 h1_64 1/2 534
+plan true 397.53 h 534 genes waits 323 351 439 446 513
+K 20 rest 385.68 mended 391.19 whilst 387.32 waits 6 -> 5 2007 ms ok 387.32
+K 40 rest 371.96 mended 382.49 whilst 373.09 waits 6 -> 5 3203 ms ok 373.09
+K 60 rest 322.11 mended 327.16 whilst 327.16 waits 5 -> 5 3015 ms ok 327.16
+K 80 rest 316.42 mended 321.46 whilst 321.46 waits 5 -> 5 2525 ms ok 321.46
+K 100 rest 305.90 mended 318.95 whilst 306.76 waits 6 -> 5 3218 ms ok 306.76
+K 120 rest 305.90 mended 318.95 whilst 306.76 waits 6 -> 5 3028 ms ok 306.76
+K 140 rest 305.90 mended 318.95 whilst 306.76 waits 6 -> 5 3026 ms ok 306.76
+K 160 rest 305.90 mended 318.95 whilst 306.76 waits 6 -> 5 3165 ms ok 306.76
+K 180 rest 305.90 mended 318.95 whilst 306.76 waits 6 -> 5 3079 ms ok 306.76
+K 200 rest 251.29 mended 251.29 whilst 251.29 waits 5 -> 5 2129 ms ok 251.29
+K 220 rest 251.29 mended 251.29 whilst 251.29 waits 5 -> 5 1616 ms ok 251.29
+K 240 rest 251.29 mended 251.29 whilst 251.29 waits 5 -> 5 1582 ms ok 251.29
+K 260 rest 251.29 mended 251.29 whilst 251.29 waits 5 -> 5 1435 ms ok 251.29
+K 280 rest 251.29 mended 251.29 whilst 251.29 waits 5 -> 5 1364 ms ok 251.29
+K 300 rest 251.29 mended 251.29 whilst 251.29 waits 5 -> 5 1291 ms ok 251.29
+K 320 rest 251.29 mended 251.29 whilst 251.29 waits 5 -> 5 1508 ms ok 251.29
+K 340 rest 227.69 mended 227.69 whilst 227.69 waits 4 -> 4 1720 ms ok 227.69
+K 360 rest 200.87 mended 204.94 whilst 201.36 waits 4 -> 3 490 ms ok 201.36
+K 380 rest 169.62 mended 169.62 whilst 169.62 waits 3 -> 3 775 ms ok 169.62
+K 400 rest 169.62 mended 169.62 whilst 169.62 waits 3 -> 3 528 ms ok 169.62
+K 420 rest 169.62 mended 169.62 whilst 169.62 waits 3 -> 3 554 ms ok 169.62
+K 440 rest 143.75 mended 143.75 whilst 143.75 waits 2 -> 2 467 ms ok 143.75
+K 460 rest 121.10 mended 121.10 whilst 121.10 waits 1 -> 1 346 ms ok 121.10
+K 480 rest 121.10 mended 121.10 whilst 121.10 waits 1 -> 1 270 ms ok 121.10
+K 500 rest 121.10 mended 121.10 whilst 121.10 waits 1 -> 1 328 ms ok 121.10
+K 520 rest 91.96 mended 91.96 whilst 91.96 waits 0 -> 0 0 ms ok 91.96
+SUM 26 cuts, 8 shorter; mended 1.18 % -> whilst 0.21 % longer than the rest, 1641 ms each
+CUT69 n6_162 6/7 1031
+plan true 1545.38 h 1031 genes waits 198
+K 70 rest 1494.33 mended 1505.30 whilst 1505.30 waits 1 -> 1 8453 ms ok 1505.30
+K 140 rest 1428.48 mended 1428.97 whilst 1428.97 waits 1 -> 1 5580 ms ok 1428.97
+K 210 rest 1390.76 mended 1391.78 whilst 1391.78 waits 0 -> 0 0 ms ok 1391.78
+K 280 rest 1177.62 mended 1178.19 whilst 1178.19 waits 0 -> 0 2 ms ok 1178.19
+K 350 rest 1066.25 mended 1067.11 whilst 1067.11 waits 0 -> 0 3 ms ok 1067.11
+K 420 rest 959.32 mended 960.51 whilst 960.51 waits 0 -> 0 0 ms ok 960.51
+K 490 rest 815.96 mended 826.82 whilst 826.82 waits 0 -> 0 0 ms ok 826.82
+K 560 rest 757.43 mended 771.64 whilst 771.64 waits 0 -> 0 0 ms ok 771.64
+K 630 rest 727.30 mended 722.30 whilst 722.30 waits 0 -> 0 0 ms ok 722.30
+K 700 rest 664.99 mended 660.74 whilst 660.74 waits 0 -> 0 0 ms ok 660.74
+K 770 rest 526.70 mended 522.74 whilst 522.74 waits 0 -> 0 0 ms ok 522.74
+K 840 rest 421.40 mended 416.64 whilst 416.64 waits 0 -> 0 0 ms ok 416.64
+K 910 rest 317.37 mended 313.41 whilst 313.41 waits 0 -> 0 0 ms ok 313.41
+K 980 rest 173.72 mended 171.65 whilst 171.65 waits 0 -> 0 0 ms ok 171.65
+SUM 14 cuts, 0 shorter; mended -0.10 % -> whilst -0.10 % longer than the rest, 1003 ms each
