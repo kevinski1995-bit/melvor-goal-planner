@@ -1,0 +1,17 @@
+0 2026-12-31T13:50:25 machine 9
+CMP64 hb 5 43 441
+STAGES 1.2 s first 252.40 | 2.7 s first 252.29 | 5.6 s better 248.08 | 27.1 s better 247.86 | 35.9 s better 246.96 | 70.3 s better 246.75 | 100.9 s done 246.74
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 1.2 s, anew 0 s, 103 s of CPU
+CMP64 hb 8 44 441
+STAGES 7 s first 122.63 | 16.2 s better 119.78 | 26.1 s better 106.68 | 45.9 s better 105.96 | 77.6 s better 105.89 | 97.9 s better 105.53 | 105.2 s done 104.78
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7 s, anew 0 s, 107 s of CPU
+HOP64 herbfarm3 3 63 441
+STAGES 4.2 s first 79.23 | 42.3 s done 79.23
+g3 real29b_farm2 | Herblore 80 + Thieving 80 | first slots 68>80 4.2 s 79.2 h, 2 plans, 79.2 h 80 steps (of the first 20: 0 under a minute, 10 twice) | 2: 78.9 -> 79.0 (2.6 s) | 3*: 78.0 -> 77.8 (1.7 s) | in 1*! slots 80>81: 77.5 -> 84.2 (2.8 s) | 129 s
+FOUND in 304 steps: [["trains more than needed",4],["same twice",2],["earns too much",1],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.07 %, small steps 0, played after a repair 0, twice 10, slowest first plan 4.2 s, anew 2.8 s, 131 s of CPU
+HOP64 hard7 3 66 441
+STAGES 4.3 s first 458.50 | 9.2 s first 458.85 | 22.3 s better 458.36 | 46.3 s better 454.28 | 48.3 s done 454.28
+g3 full29_fk | Herblore 99 + Cooking 99 + Runecrafting 80 | first slots 68>70>71>72>73>74>75>76>77>88>92>99 4.3 s 458.5 h, 5 plans, 454.3 h 209 steps (of the first 20: 0 under a minute, 8 twice) | 4!: 452.5 -> 443.8 (4.1 s) | 1*!: 443.7 -> 433.0 (4.4 s) | 2*: 433.0 -> 431.6 (2.8 s) | 105 s
+FOUND in 809 steps: [["same twice",4],["tiny step",4],["collects too much",16],["earns too much",4],["sold, then collected",12],["trains more than needed",12],["made for nobody",4],["bank over full",1],["gloves in stock",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.11 %, small steps 0, played after a repair 0, twice 8, slowest first plan 4.3 s, anew 4.4 s, 106 s of CPU

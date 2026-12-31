@@ -1,0 +1,23 @@
+0 2026-12-31T13:53:08 machine 9
+CMP64 herbfarm3 4 43 441
+STAGES 3.3 s first 22.20 | 90.5 s better 22.18 | 100.3 s done 22.18
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 3.3 s, anew 0 s, 102 s of CPU
+CMP64 herbfarm3 7 44 441
+STAGES 6.7 s first 6107.97 | 15.7 s first 6107.97 | 141.9 s done 6107.94
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 6.7 s, anew 0 s, 145 s of CPU
+HOP64 herbfarm3 2 62 441
+CHAP ["fill4",334.47,90.5,"rest late"]
+STAGES 5.5 s first 334.67 | 19.6 s better 334.47 | 44 s done 334.46
+g2 real29b_farm2 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Herblore 80 | first slots 68>72>78>79>91 5.5 s 334.7 h, 3 plans, 334.5 h 236 steps (of the first 20: 1 under a minute, 3 twice) | 26*!: 329.8 -> 340.1 (3.8 s) | 1! slots 91>96: 340.0 -> 358.4 (4.3 s) | 150*! slots 96>98: 284.0 -> 319.8 (3.3 s) | 171 s
+FOUND in 801 steps: [["same twice",53],["sold, then collected",11],["gloves in stock",3],["collects too much",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5.5 s, anew 4.3 s, 173 s of CPU
+HOP64 hb 8 65 441
+STAGES 6.9 s first 122.59 | 15.4 s better 121.66 | 25 s better 108.65 | 43.8 s better 105.95 | 47.8 s done 106.27
+g8 st29_fk | all 60 | first slots 67>68>70 6.9 s 122.6 h, 5 plans, 106.3 h 290 steps (of the first 20: 1 under a minute, 0 twice) | 2*!: 105.4 -> 108.1 (3.4 s) | 1 slots 70>67: 107.2 -> 105.5 (2 s) | 1*!: 105.4 -> 106.0 (5.6 s) | 115 s
+FOUND in 1157 steps: [["same twice",2],["tiny step",16],["collects too much",8],["made for nobody",13],["gloves in stock",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.52 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.9 s, anew 5.6 s, 116 s of CPU
+HOP64 allfarm 8 70 441
+STAGES 1.8 s first 404.91 | 4.4 s first 404.64 | 45.7 s done 404.56
+g8 real29b_fk | all 80 | first slots 68>83 1.8 s 404.9 h, 3 plans, 404.6 h 455 steps (of the first 20: 1 under a minute, 0 twice) | 396*: 127.6 -> 127.9 (3.7 s) | 1*!: 127.8 -> 132.6 (4.2 s) | 14* slots 83>84: 128.6 -> 128.9 (1.9 s) | 98 s
+FOUND in 703 steps: [["two in one slot",1],["same twice",11],["collects too much",3],["earns too much",1],["sold, then collected",1],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.16 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.8 s, anew 4.2 s, 100 s of CPU
