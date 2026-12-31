@@ -1,0 +1,11 @@
+0 2026-12-31T18:36:25 machine 7
+HOP78 s99 5 102 484
+STAGES 4.1 s first 326.66 | 30.4 s better 290.17 | 32.7 s done 289.70
+g5 real29_fk | 10000000 GP + Mining 90 + Summoning 99 + Thieving 80 | first slots 68>75 4.1 s 326.7 h, 3 plans, 289.7 h 128 steps (of the first 20: 0 under a minute, 5 twice) | 1*! slots 75>74: 289.5 -> 287.3 (7.3 s) | 9: 286.2 -> 286.7 (2.5 s) | 2*: 286.5 -> 273.0 (2.1 s) | 1*: 272.8 -> 268.2 (1.7 s) | 92 s
+FOUND in 528 steps: [["same twice",23],["sold, then collected",3],["trains more than needed",7],["made for nobody",2],["bought for nobody",1],["tiny step",1],["gloves in stock",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.56 %, small steps 0, played after a repair 0, twice 5, slowest first plan 4.1 s, anew 7.3 s, 95 s of CPU
+HOP78 kk1 3 108 484
+STAGES 1.6 s first 378.72 | 3.4 s first 378.72 | 34.6 s done 378.73
+g3 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Smithing 99 | first slots 68>87 1.6 s 378.7 h, 3 plans, 378.7 h 280 steps (of the first 20: 3 under a minute, 2 twice) | in 79!: 348.3 -> 376.7 (8.9 s) | 2!: 376.7 -> 377.7 (8.4 s) | 237: 235.8 -> 231.0 (3.2 s) | 143*: 70.1 -> 67.6 (2.3 s) | 167 s
+FOUND in 975 steps: [["same twice",85],["sold, then collected",11],["collects too much",1],["gloves in stock",2],["tool later than it could be",1],["earns too much",1],["bought for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.42 %, small steps 3, played after a repair 0, twice 2, slowest first plan 1.6 s, anew 8.9 s, 169 s of CPU
