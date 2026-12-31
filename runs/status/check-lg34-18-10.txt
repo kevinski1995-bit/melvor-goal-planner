@@ -1,0 +1,55 @@
+0 2026-12-31T23:01:54 machine 10
+HOP90 few2 10 81 535
+STAGES 12.7 s first 1218.10 | 16.9 s first 1217.71 | 36.3 s better 1213.87 | 47.9 s done 1212.87
+g10 real29b_fk | 1x Impending_Darkness + Attack 70 | first slots 68>81>95>109>132 12.7 s 1218.1 h, 4 plans, 1212.9 h 419 steps (of the first 20: 1 under a minute, 1 twice) | in 146* slots 132>146: 869.7 -> 861.3 (8.8 s) | in 31: 857.3 -> 856.3 (6.3 s) | 1* slots 146>148: 856.3 -> 855.5 (5.4 s) | 1*: 855.0 -> 855.1 (6.5 s) | 155 s
+FOUND in 1439 steps: [["two in one slot",179],["same twice",13],["tiny step",33],["collects too much",29],["trains more than needed",9],["bought for nobody",1],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.29 %, small steps 1, played after a repair 0, twice 1, slowest first plan 12.7 s, anew 8.8 s, 156 s of CPU
+HOP90 near2 1 85 535
+STAGES 13.7 s first 6127.48 | 32 s first 6125.81 | 131.1 s better 6111.78 | 168.1 s done 6110.54
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4607:163)
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4607:163)
+[Goal Planner] whilst TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.whilst (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:5482:213)
+    at eval (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:5518:83)
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4607:163)
+g1 real29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>80>91>105>137>176>209>221>234>247>263>277>302>326>339>351>364>375>417>431 13.7 s 6127.5 h, 4 plans, 6110.5 h 2120 steps (of the first 20: 1 under a minute, 2 twice) | 2*!: 6110.2 -> 6141.3 (35.5 s) | 312*: 5551.8 -> 5570.9 (36.7 s) | 1! slots 431>426: 5570.8 -> 5603.0 (53.1 s) | 2*!: 5602.9 -> 5717.1 (50.3 s) | 682 s
+FOUND in 9882 steps: [["two in one slot",560],["same twice",512],["to and fro",8],["tiny step",192],["collects too much",159],["earns too much",2],["sold, then collected",130],["made for nobody",22],["bank over full",3],["gloves in stock",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.09 %, small steps 1, played after a repair 0, twice 2, slowest first plan 13.7 s, anew 53.1 s, 683 s of CPU
