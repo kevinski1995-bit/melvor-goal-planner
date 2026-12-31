@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T19:22",
- "stage": "check",
+ "time": "2026-12-31T00:08",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 9,
- "free": 11.2,
+ "jobs": 1,
+ "load": 5.5,
+ "free": 7.2,
  "plans": [
-  "18:02:56 mast_Mithril_Dagger99 40.588 -> 40.563 h 40 blocks 782",
-  "18:05:13 def90      115.787 -> 115.785 h 150 blocks 0 | unload 0.00/19 tidy 0.00/11 kitchen 0.00/0 looks 0.00/7 forgo 0.00/10 stretch 0.00/17 coins 0.00/3 relay 0.00/3 sooner 0.00/15 later 0.00/0 hoist 0.00/6 guards 0.00",
-  "18:06:05 hp20       1.362 -> 1.360 h 16 blocks 3216  1.4"
+  "00:05:33 hp60       26.304 -> 26.260 h 92 blocks 648  26.3",
+  "00:06:06 hp70       53.871 -> 53.871 h 139 blocks 32",
+  "00:06:29 mast_Mithril_Helmet99 62.567 -> 62.537 h 35 blocks 630 | invest 0.02/46 forgo 0.01/5 sooner 0.00/43 tidy 0.00/1 looks 0.00/0 later 0.00/0 guards 0.00/0 unload 0.00/0 anneal 0.00/16 kitchen 0.00/0 hoist 0.00/2 st"
  ]
 }
