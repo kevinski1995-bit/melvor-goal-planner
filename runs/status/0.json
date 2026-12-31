@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T06:11",
- "stage": "check",
+ "time": "2026-12-31T06:16",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.6,
- "free": 5.4,
+ "jobs": 1,
+ "load": 5.8,
+ "free": 8.7,
  "plans": [
-  "06:02:02 all40      46.670 -> 46.651 h 206 blocks 1394",
-  "06:02:17 str10      0.231 -> 0.231 h 11 blocks 10413 near 0.2",
-  "06:05:03 item_Dragon_Enhancement_Scroll_Augmented 265.056 -> 258.255 h 211 blocks 83 astro50@2.9 263.2 | hoist 2.78/13 coins 0.94/14 forgo 0.52/15 sooner 0.43/15 strive 0.16/17 later 0.10/0 unload 0.02/11 omit 0.02/15 tr"
+  "06:13:59 str20      0.745 -> 0.745 h 16 blocks 1704",
+  "06:15:42 item_Dragon_Javelin 228.897 -> 228.782 h 277 blocks 180 | later 0.05/4 stretch 0.04/17 strive 0.02/31 tidy 0.00/10 unload 0.00/0 sooner 0.00/15 invest 0.00/30 kitchen 0.00/0 looks 0.00/1 omit 0.00/15 relay 0.00/",
+  "06:16:03 att80      57.480 -> 57.368 h 108 blocks 189 | stretch 0.10/19 strive 0.01/15 tidy 0.00/11 sooner 0.00/31 forgo 0.00/7 invest 0.00/29 relay 0.00/2 looks 0.00/0 coins 0.00/0 unload 0.00/0 later 0.00/0 trim 0.00/0"
  ]
 }
