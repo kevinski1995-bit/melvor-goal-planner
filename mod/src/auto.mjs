@@ -256,8 +256,12 @@ export function createAuto({ S, G, ctx, recalc, changed, farm }) {
   }
   /* a higher tier of a potion that only a Herblore Potion can bring by chance: no luck without one. With bad luck the ones of the plan run out: then any other tier that is there, and without one a new plan makes or buys more */
   const chance = (b) => b.kind === 'artisan' && b.skill === 'melvorD:Herblore' && !!b.pot && !!b.cond && b.cond.t === 'item' && !!b.product && b.cond.item !== b.product
+  /* what goals and later steps want of a potion stays there */
+  const booked = (id) => S.goals.reduce((n, g) => n + (g.t === 'item' && g.item === id ? g.qty : 0), 0) + (S.plan ? S.plan.blocks.slice(S.plan.ptr + 1).reduce((n, b) => n + ((b.needs || []).find((z) => z[0] === id) || [0, 0])[1], 0) : 0)
+  /* the potion of a block. Its tier is used up: one that is active goes on, then any other tier that nobody else needs, the best first */
   function dose(b) {
-    if (!chance(b)) return b.pot; const m = game.potions, has = (id) => { const i = G.item(id); return i && (more(i) > 0 || m.isPotionActive(i)) }; return has(b.pot) ? b.pot : ['IV', 'III', 'II', 'I'].map((n) => b.pot.replace(/_[IV]+$/, '_' + n)).find(has) || null
+    if (!b.pot) return b.pot; const m = game.potions, luck = chance(b), left = (i) => i && (more(i) > 0 || m.isPotionActive(i)), own = G.item(b.pot); if (left(own)) return b.pot; const l = ['IV', 'III', 'II', 'I'].map((n) => b.pot.replace(/_[IV]+$/, '_' + n)).filter((id) => id !== b.pot && G.item(id))
+    return l.find((id) => m.isPotionActive(G.item(id))) || l.find((id) => more(G.item(id)) - (luck ? 0 : Math.ceil(booked(id) - 1e-6)) > 0) || (luck ? null : b.pot)
   }
   function prayers(ids) {
     const p = pl(), want = new Set((ids || []).map((i) => game.prayers.getObjectByID(i)).filter(Boolean)); for (const x of [...p.activePrayers]) if (!want.has(x)) p.togglePrayer(x)

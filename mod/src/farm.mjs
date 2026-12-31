@@ -13,10 +13,10 @@ export function createFarm({ S, G, ctx, steers, gpOf }) {
   }
   const growing = (c = HERB) => plots(c).filter((p) => (p.state === GROWING || p.state === GROWN) && p.plantedRecipe).map((p) => [p.plantedRecipe.product.id, p.state === GROWN ? 0 : f().getPlotGrowthTime(p) / 1000, harvest(p.plantedRecipe)])
 
-  /* seeds that must not be planted: a goal asks for them, or a step uses them up (a task that is handed in, an obstacle) */
+  /* seeds that must not be planted: a goal asks for them, or a step uses them up (a task that is handed in, an obstacle). `spare` of the plan: seeds of goals that it brings in plenty later on, they may be planted now */
   function kept() {
     const m = new Map(), add = (i, q) => G.seed(i) && q > 0 && m.set(i, (m.get(i) || 0) + q), p = S.plan
-    for (const g of S.goals) if (g.t === 'item') add(g.item, g.qty)
+    for (const g of S.goals) if (g.t === 'item' && !(p && p.spare || []).includes(g.item)) add(g.item, g.qty)
     if (p) for (const b of p.blocks.slice(p.ptr)) for (const [i, q] of (b.needs || []).concat(b.cost || [])) add(i, q)
     return m
   }
