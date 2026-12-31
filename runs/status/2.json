@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T13:29",
- "stage": "check",
+ "time": "2026-12-31T13:34",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.3,
- "free": 10.8,
+ "jobs": 1,
+ "load": 5.6,
+ "free": 13.3,
  "plans": [
-  "13:12:22 hp80       95.306 -> 94.961 h 148 blocks 469 near 108.3 | strive 0.14/15 stretch 0.07/19 kitchen 0.04/0 looks 0.02/2 relay 0.02/2 omit 0.02/6 sooner 0.01/31 tidy 0.01/12 coins 0.01/2 unload 0.01/11 hoist 0.00/9 ",
   "13:13:13 range10    0.355 -> 0.355 h 10 blocks 6626  0.4",
-  "13:13:51 all99      1459.476 -> 1459.404 h 1012 blocks 108 | tidy 0.07/84 stretch 0.01/76 looks 0.00/75 invest 0.00/82 later 0.00/69 relay 0.00/14 guards 0.00/2 hoist 0.00/116 omit 0.00/40 forgo 0.00/75 trim 0.00/6 kitch"
+  "13:13:51 all99      1459.476 -> 1459.404 h 1012 blocks 108 | tidy 0.07/84 stretch 0.01/76 looks 0.00/75 invest 0.00/82 later 0.00/69 relay 0.00/14 guards 0.00/2 hoist 0.00/116 omit 0.00/40 forgo 0.00/75 trim 0.00/6 kitch",
+  "13:33:44 round 0: 594 goals, 30 s each"
  ]
 }
