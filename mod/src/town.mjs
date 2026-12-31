@@ -20,8 +20,8 @@ export function createTown({ S, G, budget, share, keep, changed, now = () => Dat
   const idle = (b) => { if (b.id !== POST) return false; const n = T().countNumberOfBuildings(b), gp = T().getBuildingCostsForBiome(b, b.biomes[0]).reduce((s, z) => s + (z.resource.id === GP ? z.quantity : 0), 0); return (own().sold || 0) * 0.0033 / Math.max(0.3, 1 - 0.0033 * n) < gp * 0.0025 / 3 * Math.max(0, 1 + game.modifiers.townshipRepairCost / 100) }
   const upkeep = () => { const t = T(); let r = 0; for (const x of t.biomes.allObjects) for (const [b, n] of x.buildingsBuilt) if (n > 0 && b.canDegrade && !idle(b) && !t.hasBuildingBeenUpgraded(b, x)) for (const { resource: z, quantity: q } of t.getBuildingCostsForBiome(b, x)) if (z.id === GP) r += q * n * 0.0025 / 3 * Math.max(0, 1 + game.modifiers.townshipRepairCost / 100); return r }
   const income = () => T().getGPGainRate() - upkeep(), balance = () => income() + (own().sold || 0)
-  /* GP that stay for the repairs: of a month as long as the town cannot pay them itself, otherwise of three days. Without that it grows until it can no longer be kept up, and then falls apart */
-  const reserve = () => upkeep() * (balance() < 0 ? HOLD : 24 * DAYS)
+  /* GP that stay for the repairs: of three days, and of a month for the part that the town cannot pay itself. Without that it grows until it can no longer be kept up, and then falls apart */
+  const reserve = () => upkeep() * 24 * DAYS + Math.max(0, -balance()) * HOLD
 
   /* ---- the town as it is */
   const costs = (b, x) => { const m = new Map(); let gp = 0, odd = false; for (const { resource: r, quantity: q } of T().getBuildingCostsForBiome(b, x)) if (r.id === GP) gp += q; else if (raw(r)) m.set(r, T().modifyBuildingResourceCost(q)); else odd = true; return { m, gp, odd } }
@@ -33,28 +33,31 @@ export function createTown({ S, G, budget, share, keep, changed, now = () => Dat
       const e = { b, x, p, c, n, max: b.maxUpgrades, makes, lv: Math.max(t.populationForTier[b.tier].level, t.populationForTier[x.tier].level) }; e.grows = makes.some((z) => z[1] > 0) || p.population > 0 || p.happiness > 0 || p.education > 0 || p.storage > 0; l.push(e); at.set(b.id + x.id, e)
     }
     for (const e of l) { e.from = e.b.upgradesFrom && at.get(e.b.upgradesFrom.id + e.x.id); if (e.from) e.from.to = e }
-    return { t, res, l, gain, level: t.level, pop: t.currentPopulation, happy: Math.max(0.1, 1 + t.currentHappiness / 100), used: t.getUsedStorage(), room: t.getMaxStorage() }
+    /* what the repairs of the next days take and what is broken now: never used for new buildings, never sold */
+    const keep_ = new Map(res.map((r) => [r, 0])); for (const e of l) if (e.n && e.b.canDegrade && !(e.to && e.n >= e.max)) for (const [r, q] of e.c.m) keep_.set(r, keep_.get(r) + e.n * q * 0.0025 / 3 * 24 * DAYS); for (const [r, q] of t.getTotalRepairCosts()) if (keep_.has(r)) keep_.set(r, keep_.get(r) + q)
+    return { t, res, l, gain, keep: keep_, level: t.level, pop: t.currentPopulation, happy: Math.max(0.1, 1 + t.currentHappiness / 100), used: t.getUsedStorage(), room: t.getMaxStorage() }
   }
   const ready = (m, e) => e.n < e.max && (!e.from || e.from.n >= e.from.max) && m.t.isBiomeUnlocked(e.x) && m.t.canBuildTierOfBuilding(e.b)
   /* resources for everything of a kind that is still to be built up to a level */
   function demand(m, level, which) { const d = new Map(m.res.map((r) => [r, 0])); for (const e of m.l) if (e.n < e.max && e.lv <= level && which(e)) for (const [r, q] of e.c.m) d.set(r, d.get(r) + (e.max - e.n) * q); return d }
 
   /* ---- what to build next: the building whose use for population and scarce resources is highest for its price. A better one that lacks something keeps part of the resources for itself */
+  const first = (m) => (trades() ? null : m.l.filter((e) => e.b.id === POST && e.lv <= m.level + 5).sort((a, b) => a.c.gp - b.c.gp || a.c.m.size - b.c.m.size)[0])
   function choose(m, all) {
     /* the first trading post comes before everything else: with it the town can pay for itself */
-    const post = trades() ? null : m.l.filter((e) => e.b.id === POST && e.lv <= m.level + 5).sort((a, b) => a.c.gp - b.c.gp || a.c.m.size - b.c.m.size)[0]; let gp = Math.max(0, all - reserve())
+    const post = first(m); let gp = Math.max(0, all - reserve())
     if (post && post.c.gp > all && m.level >= 25) gp = 0      // it saves for that
     if (post && post.c.gp <= all) {
       if (ready(m, post) && [...post.c.m].every(([r, q]) => q <= r.amount)) return { e: post, n: 1, first: post, poor: false }; const left = all - post.c.gp; gp = Math.max(0, gp - post.c.gp)
       /* what it is made of has to come within two days */
       for (const [r, q] of post.c.m) if ((q - r.amount) / Math.max(0.01, r.generation) > 48) { const of = (e) => (e.makes.find((z) => z[0] === r) || [0, 0])[1], e = m.l.filter((e) => of(e) > 0 && e.c.gp <= left && ready(m, e) && [...e.c.m].every(([x, k]) => k <= x.amount)).sort((a, b) => of(b) / b.c.gp - of(a) / a.c.gp)[0]; if (e) return { e, n: 1, first: e, poor: false } }
     }
-    const d = new Map(m.res.map((r) => [r, 0])), pr = new Map(), stock = (r) => r.amount; let top = 0, unit = 0
+    const d = new Map(m.res.map((r) => [r, 0])), pr = new Map(), stock = (r) => Math.max(0, r.amount - m.keep.get(r)); let top = 0, unit = 0
     for (const e of m.l) if (e.grows && e.n < e.max && e.lv <= m.level + W.look) { const w = e.p.population || e.p.happiness ? 1 : e.p.education ? 0.6 : e.p.storage ? 0.02 : 0.3; for (const [r, q] of e.c.m) d.set(r, d.get(r) + (e.max - e.n) * w * q) }
     for (const r of m.res) { const x = Math.max(0, d.get(r) - stock(r)) / (Math.max(0, r.generation) + 3); pr.set(r, x); top = Math.max(top, x) }
     for (const r of m.res) { pr.set(r, 0.02 + Math.pow(pr.get(r) / (top || 1), W.k)); unit += Math.max(0, r.generation) / m.gain.get(r) * pr.get(r) / 100 }
     const val = (e) => e.makes.reduce((v, [r, q]) => v + q * pr.get(r) * W.H, 0) + (e.p.population * m.happy + e.p.happiness / 100 * m.pop / m.happy) * W.V * W.H / 50 + e.p.education * unit * W.H * W.edu, cost = (e) => { let v = e.c.gp * W.G; for (const [r, q] of e.c.m) v += q * pr.get(r); return Math.max(v, 1e-9) }
-    const l = [], held = new Map(m.res.map((r) => [r, post && post.c.gp <= all ? post.c.m.get(r) || 0 : 0])); let first = null, poor = false
+    const l = [], held = new Map(m.res.map((r) => [r, post && post.c.gp <= all ? post.c.m.get(r) || 0 : 0])); let best = null, poor = false
     for (const e of m.l) if (e.grows && ready(m, e)) {
       let v = val(e), c = cost(e); if (e.to && e.to.lv <= m.level + 3) { const v2 = v * e.max + val(e.to) * e.to.max, c2 = c * e.max + cost(e.to) * e.to.max; if (v2 / c2 > v / c) { v = v2; c = c2 } }
       if (e.p.storage && m.room < 1e11 && m.used > 0.6 * m.room) v += e.p.storage * W.H / 2000; if (v > 0) l.push([v / c, e])
@@ -62,17 +65,17 @@ export function createTown({ S, G, budget, share, keep, changed, now = () => Dat
     l.sort((a, b) => b[0] - a[0]); const cap = m.room < 1e11 ? m.room : Infinity
     for (const [s, e] of l) {
       if (s < l[0][0] * W.cut) break; if ([...e.c.m.values()].some((q) => q > cap)) continue
-      const fits = (n) => e.c.gp * n <= gp && [...e.c.m].every(([r, q]) => q * n <= stock(r) - held.get(r)); if (fits(1)) { let n = 1; while (n < Math.min(5, e.max - e.n) && fits(n + 1)) n++; return { e, n, first: first || e, poor } }
-      if (e.c.gp > gp && [...e.c.m].every(([r, q]) => q <= stock(r) - held.get(r))) poor = true; first ||= e; for (const [r, q] of e.c.m) held.set(r, held.get(r) + q * W.res)
+      const fits = (n) => e.c.gp * n <= gp && [...e.c.m].every(([r, q]) => q * n <= stock(r) - held.get(r)); if (fits(1)) { let n = 1; while (n < Math.min(5, e.max - e.n) && fits(n + 1)) n++; return { e, n, first: best || e, poor } }
+      if (e.c.gp > gp && [...e.c.m].every(([r, q]) => q <= stock(r) - held.get(r))) poor = true; best ||= e; for (const [r, q] of e.c.m) held.set(r, held.get(r) + q * W.res)
     }
     /* what only brings GP waits until the growth does not need its resources any more */
     const need = demand(m, m.level + W.look, (e) => e.grows), more = m.l.filter((e) => !e.grows && !(e.n && idle(e.b)) && ready(m, e) && !(e.p.worship > 0 && !m.t.townData.worship.checkpoints.some((c) => Object.keys(c).length))).map((e) => [RANK(e.b, e.p), e]).sort((a, b) => a[0] - b[0] || a[1].c.gp - b[1].c.gp)
     for (const [, e] of more) {
-      const fits = (n) => e.c.gp * n <= gp && [...e.c.m].every(([r, q]) => q * n <= stock(r) - need.get(r)); if (fits(1)) { let n = 1; while (n < Math.min(10, e.max - e.n) && fits(n + 1)) n++; return { e, n, first: first || e, poor } }
-      if ([...e.c.m].every(([r, q]) => q <= stock(r) - need.get(r))) { poor = true; first ||= e; break }      // only GP are missing: nothing further down the list may take them away
-      first ||= e
+      const fits = (n) => e.c.gp * n <= gp && [...e.c.m].every(([r, q]) => q * n <= stock(r) - need.get(r)); if (fits(1)) { let n = 1; while (n < Math.min(10, e.max - e.n) && fits(n + 1)) n++; return { e, n, first: best || e, poor } }
+      if ([...e.c.m].every(([r, q]) => q <= stock(r) - need.get(r))) { poor = true; best ||= e; break }      // only GP are missing: nothing further down the list may take them away
+      best ||= e
     }
-    return { e: null, n: 0, first, poor }
+    return { e: null, n: 0, first: best, poor }
   }
 
   /* ---- doing it, with the methods of the game. The biome and the quantity that the player has chosen stay */
@@ -95,21 +98,27 @@ export function createTown({ S, G, budget, share, keep, changed, now = () => Dat
   const spare = (m, poor) => {
     /* GP are what is missing: as much is sold as leaves GP and resources for the same part f of all that can be built at this level */
     if (poor) {
-      const d = demand(m, m.level, (e) => e.grows), cash = m.l.reduce((s, e) => s + (e.grows && e.n < e.max && e.lv <= m.level ? (e.max - e.n) * e.c.gp : 0), 0), have = Math.max(0, purse().all - reserve()), v = new Map(m.res.map((r) => { const o = offer(r); return [r, o ? o.v : 0] })), over = (r, f) => Math.max(0, r.amount - f * d.get(r))
+      const d = demand(m, m.level, (e) => e.grows), cash = m.l.reduce((s, e) => s + (e.grows && e.n < e.max && e.lv <= m.level ? (e.max - e.n) * e.c.gp : 0), 0), have = Math.max(0, purse().all - reserve()), v = new Map(m.res.map((r) => { const o = offer(r); return [r, o ? o.v : 0] })), over = (r, f) => Math.max(0, r.amount - m.keep.get(r) - f * d.get(r))
       if (cash > 0) { let a = 0, b = 1; for (let i = 0; i < 20; i++) { const f = (a + b) / 2; if (have + m.res.reduce((s, r) => s + over(r, f) * v.get(r), 0) > f * cash) a = f; else b = f } let need = a * cash - have; const l = []; for (const r of [...m.res].sort((x, y) => over(y, a) - over(x, a))) { if (need <= 0) break; if (!(v.get(r) > 0)) continue; const q = Math.floor(Math.min(over(r, a), need / v.get(r) + 1)); if (q > 0) { l.push([r, q]); need -= q * v.get(r) } } return l }
     }
-    const d = demand(m, poor ? m.level : m.level + W.look, (e) => e.grows || !poor), full = m.used > 0.9 * m.room, hold = new Map(d), built = new Map(m.res.map((r) => [r, 0])); for (const e of m.l) if (e.n && !(e.to && e.n >= e.max)) for (const [r, q] of e.c.m) built.set(r, built.get(r) + e.n * q)
-    for (const r of m.res) hold.set(r, d.get(r) + built.get(r) * 0.0025 / 3 * 24 * DAYS); const l = m.res.map((r) => [r, Math.floor(r.amount - hold.get(r))]).filter((z) => z[1] > 0)
-    if (!l.length && full) { const r = [...m.res].sort((a, b) => b.amount / (hold.get(b) + 1) - a.amount / (hold.get(a) + 1))[0]; l.push([r, Math.floor(Math.min(r.amount, m.used - 0.8 * m.room))]) } return l
+    const d = demand(m, poor ? m.level : m.level + W.look, (e) => e.grows || !poor)
+    return m.res.map((r) => [r, Math.floor(r.amount - d.get(r) - m.keep.get(r))]).filter((z) => z[1] > 0)
+  }
+  /* a full store takes in nothing any more, not even what the repairs need: above four fifths it is cleared to three fifths, so that of everything the same part f of what is still to be built stays. What the trader does not take yet is thrown away */
+  function clear(m, swap) {
+    const t = T(), post = first(m); if (t.getUsedStorage() < 0.8 * m.room) return; const near = demand(m, m.level + W.look, (e) => e.grows), far = demand(m, 999, () => true), stay = (r, f) => Math.min(r.amount, m.keep.get(r) + (post ? post.c.m.get(r) || 0 : 0) + f * (near.get(r) + 0.02 * far.get(r) + 1)); let a = 0, b = 1e6
+    for (let i = 0; i < 60; i++) { const f = (a + b) / 2; if (m.res.reduce((s, r) => s + stay(r, f), 0) > 0.6 * m.room) b = f; else a = f }
+    for (const r of m.res) { const q = Math.floor(r.amount - stay(r, a)); if (q > 0) { const n = r.amount; swap(r, q); if (n - r.amount < q - 1000) t.processYeet(r, q - (n - r.amount)) } }
   }
   let made = 0
   function trade(m, poor) {
-    if (!trades()) return; const t = T(), b = game.bank, keeps = t.convertQty, l = spare(m, poor); let lack = Math.min(Math.max(0, reserve() - purse().all), upkeep() * 4)
-    const swap = (r, q) => { const o = offer(r), n = o ? Math.floor(Math.min(q, r.amount) / o.k) : 0; if (n < 1) return; const i = o.c.item, a = b.getQty(i); t.convertQty = n; t.processConversionFromTownship(o.c, r); const got = b.getQty(i) - a; if (got > 0) { const g = game.gp.amount; book(() => b.processItemSale(i, got)); made += game.gp.amount - g; lack -= game.gp.amount - g } }
+    const t = T(), b = game.bank, keeps = t.convertQty, l = spare(m, poor); let lack = Math.min(Math.max(0, reserve() - purse().all), upkeep() * 4)
+    const swap = (r, q) => { const o = trades() && offer(r), n = o ? Math.floor(Math.min(q, r.amount) / o.k) : 0; if (n < 1) return; const i = o.c.item, a = b.getQty(i); t.convertQty = n; t.processConversionFromTownship(o.c, r); const got = b.getQty(i) - a; if (got > 0) { const g = game.gp.amount; book(() => b.processItemSale(i, got)); made += game.gp.amount - g; lack -= game.gp.amount - g } }
     try {
       for (const [r, q] of l) swap(r, q)
       /* the repairs have to be paid: then something goes that the growth would have used, first what there is most of */
       if (lack > 0) for (const r of [...m.res].sort((a, b) => b.amount - a.amount)) { const o = lack > 0 && offer(r); if (o) swap(r, Math.min(r.amount * 0.3, lack / o.v + o.k)) }
+      clear(m, swap)
     } finally { t.convertQty = keeps }
   }
 
