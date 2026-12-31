@@ -1,0 +1,11 @@
+#!/bin/bash
+# rel34.sh <js> <template .py> <firsts.json> "<patch names>": the core for 0.5.34: copies everything to gpd and commits it on branch release-0.5.34 (parent: the mod branch with 0.5.33; PLANS=<folder> with the changed plans; DRY=1: only tries; TASK=<file>: also mod/tools/worker_task.py; PRE=1: branch release-0.5.34-pre, without docs)
+J=/tmp/m17/$1; TP=/tmp/m17/$2; G=/home/user/gpd; cd /tmp/m17; PARENT=${PARENT:-d68a861c80}; PARENT=$(git -C /home/user/gpn rev-parse $PARENT) || exit 1
+TO="logic.js logic_runs.js logic_pb.js logic_mix.js cmem.js snapat.py snapat.js snapsum.js snapsum2.js storecnt.py storecnt.js gctest3.py instd.py membase.js stlog.py stsum.py spread.py cmp4x.py mxtake.py finsum.py gapchk.js blk.js mixchk.sh playx12.js x_herbs.js x_mix.js x_steps_of.js x_dosow.js x_leave.js x_leftherb.js x_swl.js x_mv.js cmpsk4.sh fixms.py t_mix.js t_mix2.js rel34.sh"
+PA="p83p p83q p83r p83s p83t p83u p83w p83x p83y p83z p84a p84b p84c p84d $4"
+cp $J/search.js $J/planner.js $J/core.js $J/own.js $G/js/; cp $TP $G/js/lab/tools/worker_launch.py; cp /tmp/m17/lab/$3 $G/js/firsts.json; [ -n "$TASK" ] && mkdir -p $G/mod/tools && cp $TASK $G/mod/tools/worker_task.py
+for f in $TO; do cp /tmp/m17/$f $G/js/lab/tools/ || echo "missing $f"; done; for f in $PA; do cp /tmp/m17/$f.py $G/lab/next/patches/ || echo "missing $f"; done; cp $TP $G/lab/next/patches/
+DOC=docs/neue-suche.md; if [ -n "$PRE" ]; then DOC=; else python3 -c "
+p='$G/docs/neue-suche.md'; s=open(p).read(); i=s.find('\n## 0.5.34 '); s=s if i<0 else s[:i+1]; open(p,'w').write(s+open('/tmp/m17/doc_0534.md').read())"; fi
+F="js/search.js js/planner.js js/core.js js/own.js js/firsts.json $DOC js/lab/tools/worker_launch.py ${TASK:+mod/tools/worker_task.py}"; for f in $TO; do F="$F js/lab/tools/$f"; done; for f in $PA; do F="$F lab/next/patches/$f.py"; done; F="$F lab/next/patches/$(basename $TP)"
+mkdir -p /tmp/m17/noplans; DRY=$DRY bash relcommit4.sh release-0.5.34${PRE:+-pre} $PARENT "Goal Planner core 0.5.34${PRE:+ (preview)}: the first plan comes two to three times sooner, half the memory (two searches for long plans), doubled equipment takes no bank slot, potions of the bank are used at once, brewing in bulk is priced with what is learnt on the way, more stored plans for several goals (js/firsts.json, mixes)" ${PLANS:-/tmp/m17/noplans} $F

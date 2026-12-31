@@ -1,0 +1,6 @@
+'use strict'
+/* what n pieces of an item really cost from the end of a plan on (or from its start: AT=0), found by planning them: ITEMS=Body_Rune,Leather N=100000 */
+module.exports = ({ P, p, T, H, nm }) => { const N = p.genes.length, st = p.snap[process.env.AT === '0' ? 0 : N][1], n = +process.env.N || 100000, t0 = P.start_
+  const S0 = st; for (const name of (process.env.ITEMS || 'Body_Rune').split(',')) { const i = T.items.findIndex(x => x.endsWith(':' + name)); P.glance(p, N - 1); const fixed = P.mat[i] ? P.mat[i] * P.cg : P.ci[i]; const t = Date.now()
+    let a = null; const s = P.choose(S0, P.src(S0, 'have', i), n, null); if (!s && !P.mat[i]) { console.log(name, 'no source'); continue }
+    const was = P.start_; P.start_ = S0; let q; try { q = P.plan([P.do(s, ['have', i, S0.items[i] + n])]); const ok = P.repair(q, Infinity, 0, 300); console.log(name.padEnd(18), 'fixed price', fixed.toFixed(2).padStart(9), 's a piece; planned', ok ? (q.T / n).toFixed(3) : 'failed', 's a piece,', ok ? (q.T / H).toFixed(1) + ' h in ' + q.genes.length + ' steps' : JSON.stringify(P.why || ''), 'took', Date.now() - t, 'ms') } catch (e) { console.log(name, 'error', e.message || e.kind) } finally { P.start_ = was } } }
