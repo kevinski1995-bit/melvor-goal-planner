@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T07:09",
+ "time": "2026-12-31T07:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.4,
- "free": 5.8,
+ "load": 5,
+ "free": 5.4,
  "plans": [
-  "07:07:08 item_Gods_Enhancement_Superior 947.208 -> 943.491 h 472 blocks 30 | looks 2.21/16 later 1.09/7 trim 0.28/6 tidy 0.10/15 stretch 0.04/19 forgo 0.00/15 hoist 0.00/17 coins 0.00/0 omit 0.00/15 invest 0.00/20 guards",
-  "07:07:25 all99m     5882.369 -> 5882.003 h 2985 blocks 31 | rungs 0.20/76 stretch 0.17/80 spread 0.00/79 kitchen 0.00/79 guards 0.00/80 looks 0.00/80 coins 0.00/0 hoist 0.00/81 relay 0.00/0 invest 0.00/97 forgo 0.00/75 o",
-  "07:07:44 item_Bird_Nest_Potion_II 3.120 -> 2.998 h 29 blocks 1072 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays"
+  "07:11:50 item_Relentless_Fury_Gloves 1343.729 -> 1330.464 h 614 blocks 32 behind dung_Impending_Darkness 1331.9 | trim 0.74/3 stretch 0.68/22 tidy 0.01/15 forgo 0.00/16 kitchen 0.00/1 guards 0.00/0 coins 0.00/15 looks 0.",
+  "07:12:21 item_Bird_Nest_Potion_III 9.688 -> 9.688 h 34 blocks 683",
+  "07:13:40 item_Burning_Madness_Gloves 1268.720 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)"
  ]
 }
