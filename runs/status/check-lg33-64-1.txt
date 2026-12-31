@@ -1,0 +1,24 @@
+0 2026-12-31T13:58:56 machine 1
+CMP64 herbfarm3 0 43 441
+STAGES 1.3 s first 335.05 | 3.2 s first 334.90 | 13.2 s better 334.44 | 39 s better 334.01 | 100.5 s better 333.83 | 102.1 s done 333.84
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 1.3 s, anew 0 s, 104 s of CPU
+CMP64 herbfarm3 3 44 441
+STAGES 4.6 s first 79.23 | 100.5 s done 79.20
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 10, slowest first plan 4.6 s, anew 0 s, 103 s of CPU
+HOP64 herbfarm3 6 61 441
+STAGES 6.1 s first 220.93 | 10.6 s better 218.94 | 45.3 s done 218.89
+g6 real29b_farm2 | all 70 | first slots 68>69>75>84 6.1 s 220.9 h, 3 plans, 218.9 h 311 steps (of the first 20: 0 under a minute, 2 twice) | 3*: 218.7 -> 218.7 (3.1 s) | 1: 218.6 -> 218.6 (2.4 s) | in 204: 112.0 -> 111.8 (3 s) | 105 s
+FOUND in 1043 steps: [["same twice",7],["collects too much",6],["sold, then collected",16],["made for nobody",3],["earns too much",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.07 %, small steps 0, played after a repair 0, twice 2, slowest first plan 6.1 s, anew 3.1 s, 106 s of CPU
+HOP64 hb 4 65 441
+STAGES 1.4 s first 250.87 | 2.8 s first 250.87 | 41.6 s done 250.50
+g4 real29b_fk | Herblore 95 | first slots 68>74>82 1.4 s 250.9 h, 3 plans, 250.5 h 128 steps | 5!: 250.4 -> 254.1 (3.9 s) | 1!: 253.9 -> 256.1 (2.3 s) | in 246*: 174.0 -> 169.4 (1 s) | 95 s
+FOUND in 431 steps: [["collects too much",5],["earns too much",3],["trains more than needed",6],["gloves in stock",2],["made for nobody",2],["same twice",1],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.89 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.4 s, anew 3.9 s, 97 s of CPU
+HOP64 allfarm 4 70 441
+STAGES 3 s first 836.27 | 6.2 s first 835.53 | 36.8 s better 834.87 | 55.7 s done 834.85
+BAD g4 real29b_fk | all 90 | hop 2 at step 280: longer 187.78 -> 204.02 h
+DUMP too long 13392
+g4 real29b_fk | all 90 | first slots 68>72>84>95>118 3 s 836.3 h, 4 plans, 834.9 h 762 steps (of the first 20: 2 under a minute, 2 twice) | 648*! slots 118>122: 313.2 -> 359.8 (11.7 s) | 280: 187.8 -> 204.0 (2.4 s) | 3*!: 198.1 -> 226.3 (6.2 s) | 304 s
+FOUND in 1334 steps: [["bank over full",2],["two in one slot",1],["same twice",13],["tiny step",14],["collects too much",1],["sold, then collected",5],["to and fro",1],["made for nobody",1]]
+games 1 plans anew 3 bad 1 longer 1 mean change 2.88 %, small steps 2, played after a repair 0, twice 2, slowest first plan 3 s, anew 11.7 s, 306 s of CPU
