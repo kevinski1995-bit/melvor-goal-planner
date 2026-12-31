@@ -1,0 +1,15 @@
+0 2026-12-31T16:52:08 machine 4
+HOP73 few2 22 81 472
+BAD g22 full29_fk | 5x Impending_Darkness + Magic 60 + Crafting 99 + Runecrafting 80 | first plan only after 50.5 s
+STAGES 50.5 s first 1446.30 | 64.8 s first 1445.79 | 75 s better 1432.73 | 90.3 s done 1432.17
+g22 full29_fk | 5x Impending_Darkness + Magic 60 + Crafting 99 + Runecrafting 80 | first slots 68>69>70>71>72>73>74>75>76>77>78>90>109>123>139>151>180 50.5 s 1446.3 h, 4 plans, 1432.2 h 494 steps (of the first 20: 0 under a minute, 10 twice) | 433 slots 180>188: 200.8 -> 193.0 (15.3 s) | 61!: 84.1 -> 89.8 (43.9 s) | 1: 88.6 -> 87.0 (8.1 s) | 21: 62.2 -> 52.4 (5.2 s) | 284 s
+FOUND in 668 steps: [["two in one slot",273],["same twice",7],["to and fro",2],["tiny step",7],["collects too much",6],["earns too much",1],["trains more than needed",3],["bought for nobody",1],["made for nobody",2]]
+games 1 plans anew 4 bad 1 longer 0 mean change -5.35 %, small steps 0, played after a repair 0, twice 10, slowest first plan 50.5 s, anew 43.9 s, 286 s of CPU
+HOP73 near2 17 85 472
+STAGES 9.9 s first 369.97 | 26 s better 358.81 | 38.3 s done 357.81
+g17 st29_fk | all 75 | first slots 67>68>87 9.9 s 370.0 h, 3 plans, 357.8 h 334 steps (of the first 20: 1 under a minute, 1 twice) | in 29 slots 87>86: 333.5 -> 329.1 (3.8 s) | 1*!: 328.9 -> 329.3 (10.8 s) | 2: 329.0 -> 328.6 (2.1 s) | 38*!: 317.3 -> 315.4 (3.1 s) | 115 s
+FOUND in 1535 steps: [["bank over full",6],["same twice",9],["collects too much",14],["earns too much",5],["sold, then collected",23],["bought for nobody",1],["made for nobody",9],["tiny step",7]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.36 %, small steps 1, played after a repair 0, twice 1, slowest first plan 9.9 s, anew 10.8 s, 117 s of CPU
+CMP70 s99 6 98 472
+STAGES 9.4 s first 430.10 | 46.3 s better 347.97 | 58.3 s better 345.31 | 67.7 s better 343.53 | 88.2 s better 343.14 | 99.5 s better 341.76 | 103.2 s done 341.87
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 9.4 s, anew 0 s, 105 s of CPU
