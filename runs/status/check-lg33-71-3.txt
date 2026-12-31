@@ -1,0 +1,6 @@
+0 2026-12-31T15:52:50 machine 3
+HOP71 allfarm 7 88 461
+STAGES 7.4 s first 874.42 | 12.8 s first 872.81 | 54.2 s better 872.13 | 61 s done 871.55
+g7 full29_fk | all 90 | first slots 68>69>70>71>72>73>74>75>76>87>99>110>121>135 7.4 s 874.4 h, 4 plans, 871.5 h 787 steps (of the first 20: 1 under a minute, 8 twice) | in 37! slots 135>121: 859.1 -> 852.8 (10.2 s) | in 126*! slots 121>111: 799.1 -> 782.8 (6.6 s) | in 21*! slots 111>109: 754.4 -> 766.9 (12.5 s) | 74*: 704.6 -> 714.3 (12.5 s) | 213 s
+FOUND in 3484 steps: [["bank over full",1],["same twice",57],["tiny step",20],["collects too much",6],["sold, then collected",16],["earns too much",3],["made for nobody",1],["names what is not there",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.35 %, small steps 1, played after a repair 0, twice 8, slowest first plan 7.4 s, anew 12.5 s, 215 s of CPU
