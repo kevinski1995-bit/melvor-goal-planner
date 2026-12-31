@@ -1,0 +1,15 @@
+0 2026-12-31T14:50:03 machine 34
+CMP68 s99 15 94 455
+STAGES 4 s first 418.32 | 5.6 s first 417.98 | 45.9 s better 347.77 | 56.7 s better 338.65 | 68.3 s better 334.09 | 88.6 s better 328.45 | 99.5 s better 318.30 | 102.3 s done 318.11
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 4 s, anew 0 s, 104 s of CPU
+HOP68 few2 34 81 455
+BAD g34 real29_fk | 5x Impending_Darkness + Agility 90 + Woodcutting 99 | first plan only after 35.2 s
+STAGES 35.2 s first 1499.13 | 42.2 s first 1498.34 | 53.6 s better 1466.85 | 141.7 s better 1456.63 | 156 s done 1452.92
+g34 real29_fk | 5x Impending_Darkness + Agility 90 + Woodcutting 99 | first slots 68>82>94>108>120>135>146>172 35.2 s 1499.1 h, 5 plans, 1452.9 h 507 steps | 3 slots 172>169: 1452.9 -> 1439.5 (17.5 s) | 1 slots 169>167: 1439.3 -> 1410.8 (10.4 s) | 1*: 1409.4 -> 1409.4 (6.2 s) | 2*: 1409.0 -> 1409.0 (6.5 s) | 288 s
+FOUND in 2452 steps: [["two in one slot",800],["same twice",39],["tiny step",40],["collects too much",33],["trains more than needed",26],["bank over full",21],["earns too much",3]]
+games 1 plans anew 4 bad 1 longer 0 mean change -0.72 %, small steps 0, played after a repair 0, twice 0, slowest first plan 35.2 s, anew 17.5 s, 290 s of CPU
+HOP68 pairs 14 87 455
+STAGES 3.6 s first 326.11 | 33.7 s done 326.11
+g14 real29b_fk | Summoning 99 + Astrology 99 | first 3.6 s 326.1 h, 2 plans, 326.1 h 78 steps (of the first 20: 2 under a minute, 1 twice) | 3!: 325.9 -> 334.0 (3.6 s) | 1*: 333.7 -> 330.9 (1.2 s) | 1*: 330.4 -> 330.3 (1.2 s) | 2!: 330.1 -> 336.7 (4.4 s) | 89 s
+FOUND in 406 steps: [["same twice",36],["collects too much",5],["earns too much",5],["tiny step",4],["sold, then collected",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.23 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.6 s, anew 4.4 s, 91 s of CPU

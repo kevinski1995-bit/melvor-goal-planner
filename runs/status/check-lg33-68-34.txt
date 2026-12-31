@@ -1,0 +1,12 @@
+0 2026-12-31T14:51:15 machine 34
+CMP68 s99 15 93 455
+STAGES 4.6 s first 418.32 | 6.3 s first 417.98 | 48.8 s better 326.81 | 57.9 s better 321.53 | 77.7 s better 310.07 | 87.6 s better 302.20 | 96.5 s better 301.81 | 102.8 s better 301.26 | 106.9 s done 299.31
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 4.6 s, anew 0 s, 109 s of CPU
+CMP68 s99 15 95 455
+STAGES 3.9 s first 418.32 | 5.6 s first 417.98 | 45.8 s better 329.05 | 66 s better 321.70 | 76 s better 312.98 | 86.6 s better 308.25 | 103.7 s better 305.19 | 107 s done 305.19
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 4, played after a repair 0, twice 2, slowest first plan 3.9 s, anew 0 s, 109 s of CPU
+HOP68 few 11 84 455
+STAGES 14.3 s first 1304.54 | 24.5 s first 1304.54 | 38 s done 1304.03
+g11 st29_fk | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 67>81>92>109>124>140>168 14.3 s 1304.5 h, 3 plans, 1304.0 h 433 steps | 7! slots 168>166: 1303.0 -> 1298.3 (17.1 s) | 1!: 1298.0 -> 1296.4 (5.1 s) | 50*!: 1251.3 -> 1281.3 (40.2 s) | in 166*: 833.7 -> 840.0 (54.3 s) | 299 s
+FOUND in 1888 steps: [["two in one slot",270],["same twice",36],["tiny step",34],["collects too much",28],["trains more than needed",14],["earns too much",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.19 %, small steps 0, played after a repair 0, twice 0, slowest first plan 14.3 s, anew 54.3 s, 300 s of CPU
