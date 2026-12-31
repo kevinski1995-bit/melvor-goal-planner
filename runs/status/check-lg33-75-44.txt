@@ -1,0 +1,16 @@
+0 2026-12-31T17:54:02 machine 8
+HOP75 s99 8 82 478
+STAGES 9.4 s first 294.27 | 31.1 s better 290.10 | 32.3 s done 290.08
+g8 full29_fk | Smithing 75 + Firemaking 85 + Summoning 99 | first slots 68>69>70>71>72>73>74 9.4 s 294.3 h, 3 plans, 290.1 h 117 steps (of the first 20: 1 under a minute, 4 twice) | 2 slots 74>73: 289.2 -> 287.4 (1.5 s) | 2*! slots 73>70: 286.5 -> 286.0 (6.3 s) | in 10 slots 70>69: 277.7 -> 257.3 (1.6 s) | 2*! slots 69>70: 256.6 -> 260.7 (7.9 s) | 87 s
+FOUND in 669 steps: [["same twice",27],["sold, then collected",18],["trains more than needed",9],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.99 %, small steps 1, played after a repair 0, twice 4, slowest first plan 9.4 s, anew 7.9 s, 89 s of CPU
+HOP75 few2 2 101 478
+STAGES 7.1 s first 429.16 | 31.7 s better 314.19 | 50.9 s done 314.19
+g2 real29_fk | Herblore 92 + Prayer 60 + Ranged 90 | first slots 68>69>84 7.1 s 429.2 h, 3 plans, 314.2 h 186 steps (of the first 20: 0 under a minute, 1 twice) | in 56*! slots 84>101: 285.9 -> 277.3 (6.5 s) | 44*: 226.7 -> 222.8 (1.4 s) | 3*: 209.1 -> 208.6 (1.4 s) | in 22*! slots 101>82: 167.9 -> 172.5 (5.6 s) | 117 s
+FOUND in 546 steps: [["same twice",11],["collects too much",13],["earns too much",4],["trains more than needed",22],["made for nobody",1],["gloves in stock",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.49 %, small steps 0, played after a repair 0, twice 1, slowest first plan 7.1 s, anew 6.5 s, 119 s of CPU
+HOP75 few 15 104 478
+STAGES 3.1 s first 603.17 | 4.3 s first 603.09 | 29.7 s better 419.92 | 42 s better 416.85 | 48.7 s better 402.28 | 53 s done 401.83
+g15 st29_fk | Herblore 95 + Woodcutting 99 + Fletching 99 + Crafting 90 | first slots 67>74>82 3.1 s 603.2 h, 6 plans, 401.8 h 90 steps (of the first 20: 2 under a minute, 1 twice) | in 4*: 399.4 -> 398.7 (4.3 s) | in 46*: 351.2 -> 349.5 (0.8 s) | 1!: 345.1 -> 343.6 (0.9 s) | 19: 312.6 -> 312.1 (0.6 s) | 110 s
+FOUND in 325 steps: [["collects too much",4],["trains more than needed",4],["bought for nobody",143],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.21 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.1 s, anew 4.3 s, 111 s of CPU
