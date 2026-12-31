@@ -1,0 +1,16 @@
+0 2026-12-31T17:18:44 machine 2
+HOP74 s99 2 82 475
+STAGES 5.2 s first 295.52 | 20.6 s better 259.02 | 30.8 s better 257.74 | 31.1 s done 257.74
+g2 real29b_fk | Strength 75 + Smithing 75 + Summoning 99 | first 5.2 s 295.5 h, 4 plans, 257.7 h 70 steps (of the first 20: 1 under a minute, 0 twice) | 2: 257.4 -> 257.4 (2 s) | 8*: 255.2 -> 255.3 (1.6 s) | in 8*: 249.3 -> 250.2 (4.3 s) | 2!: 250.2 -> 255.0 (5.1 s) | 84 s
+FOUND in 323 steps: [["same twice",11],["earns too much",3],["trains more than needed",8]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.10 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.2 s, anew 5.1 s, 86 s of CPU
+HOP74 kk1 6 88 475
+STAGES 5.3 s first 311.41 | 19.1 s better 311.21 | 61.3 s done 311.21
+g6 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Firemaking 99 | first slots 68>74>81>82 5.3 s 311.4 h, 3 plans, 311.2 h 229 steps (of the first 20: 1 under a minute, 6 twice) | 3*: 311.0 -> 311.0 (3 s) | in 90* slots 82>81: 287.0 -> 288.4 (6.1 s) | 136: 239.8 -> 237.3 (2 s) | 2*! slots 81>82: 237.3 -> 262.8 (8.4 s) | 156 s
+FOUND in 892 steps: [["same twice",89],["sold, then collected",11],["gloves in stock",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.14 %, small steps 1, played after a repair 0, twice 6, slowest first plan 5.3 s, anew 8.4 s, 158 s of CPU
+HOP74 few 9 104 475
+STAGES 5.4 s first 445.34 | 7.5 s first 427.01 | 28.4 s better 420.23 | 33.6 s done 419.23
+g9 st29_fk | Herblore 99 + Summoning 99 | first slots 67>74>82 5.4 s 445.3 h, 4 plans, 419.2 h 153 steps (of the first 20: 1 under a minute, 0 twice) | 1*: 417.5 -> 417.5 (3.4 s) | 12!: 415.7 -> 414.0 (5.1 s) | 1*!: 413.0 -> 412.6 (4.1 s) | in 31: 384.7 -> 382.2 (4.2 s) | 98 s
+FOUND in 714 steps: [["same twice",5],["collects too much",8],["earns too much",5],["trains more than needed",12],["gloves in stock",5],["made for nobody",6],["sold, then collected",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.16 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.4 s, anew 5.1 s, 100 s of CPU
