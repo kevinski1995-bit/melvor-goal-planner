@@ -1,0 +1,14 @@
+0 2026-12-31T16:57:10 machine 5
+HOP73 few2 5 81 472
+STAGES 8.3 s first 219.11 | 32.5 s better 205.34 | 34.6 s done 205.38
+g5 real29b_fk | Herblore 88 + 10000000 GP + Fletching 80 | first slots 68>82 8.3 s 219.1 h, 3 plans, 205.4 h 150 steps | 43*: 179.7 -> 178.1 (2.2 s) | 2*: 177.7 -> 174.9 (2.5 s) | 109*: 155.4 -> 150.6 (2.1 s) | 66*: 78.9 -> 71.3 (1.4 s) | 93 s
+FOUND in 517 steps: [["same twice",1],["tiny step",6],["trains more than needed",10],["gloves in stock",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -3.79 %, small steps 0, played after a repair 0, twice 0, slowest first plan 8.3 s, anew 2.5 s, 96 s of CPU
+HOP73 near2 0 85 472
+STAGES 16.4 s first 6124.18 | 35.4 s first 6124.18 | 125.5 s better 6110.53 | 144.6 s done 6110.53
+g0 real29b_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>80>91>105>137>176>209>221>234>247>263>277>302>326>339>351>364>375>418>430>441 16.4 s 6124.2 h, 4 plans, 6110.5 h 2117 steps (of the first 20: 1 under a minute, 2 twice) | in 446*!: 5176.5 -> 5280.4 (73.4 s) | 94*: 5085.4 -> 5073.6 (17.6 s) | 2: 5064.5 -> 5060.5 (15.6 s) | in 1352* slots 441>431: 2441.9 -> 2455.1 (20.6 s) | 461 s
+FOUND in 8063 steps: [["two in one slot",483],["same twice",395],["tiny step",153],["collects too much",104],["earns too much",4],["sold, then collected",106],["made for nobody",19]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.06 %, small steps 1, played after a repair 0, twice 2, slowest first plan 16.4 s, anew 73.4 s, 463 s of CPU
+CMP70 few 8 98 472
+STAGES 3.9 s first 354.55 | 5.4 s first 354.39 | 19.1 s better 353.55 | 46.5 s better 353.31 | 65.7 s better 352.99 | 102.6 s done 352.98
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.9 s, anew 0 s, 105 s of CPU
