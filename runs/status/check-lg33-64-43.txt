@@ -1,0 +1,17 @@
+0 2026-12-31T13:52:27 machine 7
+CMP64 hb 13 43 441
+STAGES 10.5 s first 50.20 | 15.6 s better 50.04 | 76.5 s better 49.78 | 107.4 s done 49.78
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 10.5 s, anew 0 s, 110 s of CPU
+CMP64 hard7 2 44 441
+STAGES 12.9 s first 733.11 | 31.4 s better 663.64 | 52.9 s better 599.67 | 81.8 s better 599.24 | 104.6 s better 592.69 | 109.8 s done 591.23
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 12.9 s, anew 0 s, 112 s of CPU
+HOP64 hb 3 64 441
+STAGES 2.8 s first 192.95 | 4.5 s better 178.90 | 7.9 s better 177.36 | 34.9 s better 176.98 | 41.3 s done 176.97
+g3 st29_fk | Herblore 90 | first 2.8 s 192.9 h, 5 plans, 177.0 h 93 steps (of the first 20: 0 under a minute, 9 twice) | 2*: 175.5 -> 175.5 (1.8 s) | in 141: 125.8 -> 125.8 (1.1 s) | 65!: 46.4 -> 53.3 (0.7 s) | 92 s
+FOUND in 244 steps: [["collects too much",2],["earns too much",2],["trains more than needed",7],["made for nobody",2],["same twice",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.02 %, small steps 0, played after a repair 0, twice 9, slowest first plan 2.8 s, anew 1.8 s, 94 s of CPU
+HOP64 hard7 4 67 441
+STAGES 7.5 s first 363.66 | 23.7 s better 295.42 | 42.6 s better 288.99 | 46.2 s done 288.92
+g4 st29_fk | Herblore 78 + Prayer 60 + Summoning 99 + Smithing 80 | first slots 67>68>74>80 7.5 s 363.7 h, 4 plans, 288.9 h 161 steps (of the first 20: 3 under a minute, 0 twice) | 4*: 288.9 -> 285.6 (2.2 s) | in 11! slots 80>78: 283.5 -> 334.0 (22.1 s) | in 75*!: 267.9 -> 258.3 (3.1 s) | 144 s
+FOUND in 552 steps: [["same twice",10],["earns too much",3],["sold, then collected",4],["trains more than needed",11],["collects too much",4],["gloves in stock",1],["made for nobody",5]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.38 %, small steps 3, played after a repair 0, twice 0, slowest first plan 7.5 s, anew 22.1 s, 146 s of CPU
