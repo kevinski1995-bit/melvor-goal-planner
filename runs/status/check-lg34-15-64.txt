@@ -1,0 +1,5 @@
+0 2026-12-31T22:23:19 machine 13
+ORDER t512 few2 16 261 40 | PLAN 72.2 s done 1274.46 h 479 genes, roomy false | slots 10 | ORD 1274.46 h 479 steps 3 goals jumps 0 long 0 mean 1236.68 h early 0.00 h | 32.3:1276.53 40.2:1276.30 72.2:1274.46
+ORDER t512 few 5 263 40 | PLAN 105.5 s done 1289.26 h 783 genes, roomy false | slots 1 | ORD 1289.26 h 783 steps 2 goals jumps 0 long 0 mean 734.51 h early 0.00 h | 23.7:1292.12 33.1:1291.95 105.5:1289.26
+ORDER t512 few 7 265 40 | PLAN 64.7 s done 422.65 h 281 genes, roomy false | slots 223 | ORD 422.77 h 281 steps 4 goals jumps 17 long 9 mean 298.32 h early 54.89 h | 5.8:592.41 8.1:592.26 42.7:431.57 62.2:424.81 64.7:422.65
+ORDER t512 s99 3 267 40 | PLAN 41.3 s done 236.98 h 107 genes, roomy false | slots  |  | ORD 236.98 h 107 steps 5 goals jumps 0 long 0 mean 189.31 h early 0.00 h | 5.6:244.51 22.8:241.97 33.4:237.19 41.3:236.98
