@@ -1,0 +1,11 @@
+0 2026-12-31T18:37:02 machine 2
+HOP78 few2 2 101 484
+STAGES 10.6 s first 429.28 | 38.2 s better 311.95 | 51.4 s better 308.57 | 61.9 s better 303.42 | 66.2 s done 302.05
+g2 real29_fk | Herblore 92 + Prayer 60 + Ranged 90 | first slots 68>69>83 10.6 s 429.3 h, 5 plans, 302.1 h 180 steps | in 56*! slots 83>89: 272.6 -> 272.6 (11.8 s) | in 9*: 269.6 -> 265.5 (2.4 s) | 1: 265.4 -> 260.6 (2.3 s) | 1: 260.4 -> 260.3 (1.8 s) | 126 s
+FOUND in 623 steps: [["same twice",3],["collects too much",11],["earns too much",5],["trains more than needed",10],["made for nobody",1],["bank over full",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.85 %, small steps 0, played after a repair 0, twice 0, slowest first plan 10.6 s, anew 11.8 s, 128 s of CPU
+HOP78 few 11 104 484
+STAGES 27.9 s first 1304.54 | 34.9 s first 1304.54 | 48.2 s done 1304.03
+g11 st29_fk | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 67>81>92>109>124>140>168 27.9 s 1304.5 h, 3 plans, 1304.0 h 433 steps | 7 slots 168>166: 1303.0 -> 1298.0 (9 s) | 111! slots 166>155: 863.2 -> 868.9 (21 s) | 1* slots 155>166: 868.1 -> 868.0 (7.9 s) | 10*! slots 166>149: 865.3 -> 937.2 (15.5 s) | 290 s
+FOUND in 1874 steps: [["two in one slot",260],["same twice",24],["tiny step",32],["collects too much",27],["trains more than needed",15],["earns too much",1],["to and fro",1],["made for nobody",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.10 %, small steps 0, played after a repair 0, twice 0, slowest first plan 27.9 s, anew 21 s, 292 s of CPU
