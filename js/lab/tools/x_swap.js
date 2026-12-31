@@ -1,10 +1,12 @@
 'use strict'
-/* step K= of plan p with the way to money A= instead: which later steps take longer or shorter then */
-module.exports = ({ P, p, T, out, H }) => {
-  const nm = x => x.k === 'do' ? x.a.split(':').slice(-1)[0] + (x.c ? '#' + x.c : '') + '>' + JSON.stringify(x.u).slice(0, 60) : x.k + (x.n || (x.g !== undefined ? T.boosts[x.g].key : x.i !== undefined ? ' ' + T.items[x.i].split(':').pop() : '')); P.under = true
-  const k = +process.env.K, x = p.genes[k], [t, st] = p.snap[k], z = P.during(st, () => P.src(st, 'gp', 0)).filter(z => z[0].key.includes(process.env.A) && z[2].every(q => P.has(st, q))).sort((a, b) => a[1] - b[1])[0]; if (!z) return out('not open')
-  const y = P.do(z, x.u), q = P.clone(p); q.genes = p.genes.map(g => g === x ? y : g); const ok = P.repair(q, p.T + 36000, k, 60); out(nm(x), '->', nm(y), ok ? ((q.T - p.T) / 60).toFixed(1) + ' min for the plan' : 'no'); if (!ok) return
-  const D = (p, m) => { const M = new Map(); p.genes.forEach((g, i) => M.set(g, p.snap[i + 1][0] - p.snap[i][0])); return M }, a = D(p), b = D(q), L = []; for (const [g, d] of a) { const e = g === x ? b.get(y) : b.get(g); if (e === undefined) L.push([-d, 'gone ' + nm(g), d, 0]); else if (Math.abs(e - d) > 90) L.push([e - d, nm(g) + (g === x ? ' (the step)' : ''), d, e]) } for (const [g, e] of b) if (!a.has(g) && g !== y) L.push([e, 'new ' + nm(g), 0, e])
-  L.sort((x, y) => Math.abs(y[0]) - Math.abs(x[0])); for (const [w, n, d, e] of L.slice(0, +(process.env.N || 22))) out((w > 0 ? '+' : '') + (w / 60).toFixed(1).padStart(7), 'min', n, (d / 60).toFixed(0) + ' -> ' + (e / 60).toFixed(0))
-  const S = p.snap[p.genes.length][1], E = q.snap[q.genes.length][1]; out('at the end', T.skills.map((s, i) => [s.split(':').pop(), P.level(S.xp[i]), P.level(E.xp[i])]).filter(z => z[1] !== z[2]).map(z => z.join(' ')).join(', '), '| gp', (P.funds(S) / 1e3).toFixed(0) + 'k -> ' + (P.funds(E) / 1e3).toFixed(0) + 'k')
+/* other action for the steps GENES: KEY, VAR (name of the variant), F = factor for the seconds; then excess, vend, medley, forgo. SAVE2 */
+module.exports = ({ P, p, T, I, out, H }) => {
+  P.under = true; const SM = P.SUM, S = p.snap, L = process.env.GENES ? process.env.GENES.split(',').map(Number) : p.genes.map((x, k) => k).filter(k => p.genes[k].k === 'do' && p.genes[k].a.includes(process.env.OLD) && (!process.env.OLDV || P.act(p.genes[k].a).combos?.[p.genes[k].c || 0].name === process.env.OLDV) && S[k + 1][0] - S[k][0] > (+(process.env.MIN || 1)) * H && (!process.env.ENDS || process.env.ENDS.split(',').includes(p.genes[k].u[0]))), key = process.env.KEY, dur = k => S[k + 1][0] - S[k][0]
+  for (const k of L) out(k, (S[k][0] / H).toFixed(1), (dur(k) / H).toFixed(2), 'h', JSON.stringify(p.genes[k]), 'XP/h', ((S[k + 1][1].xp[SM] - S[k][1].xp[SM]) / dur(k) * H / 1000).toFixed(1), 'GP/h', ((P.funds(S[k + 1][1]) - P.funds(S[k][1])) / dur(k) * H / 1000).toFixed(0))
+  const acts = T.acts.filter(a => a.key.includes(key)); for (const a of acts.slice(0, 3)) for (const name of process.env.VAR.split(',')) {
+    const c = a.combos ? a.combos.findIndex(z => z.name === name) : -1; if (c < 0) { out('no', a.key, name); continue }
+    const t = Date.now(), q = P.clone(p); for (const f of (process.env.F || '1').split(',').map(Number)) { q.genes = p.genes.map((x, k) => L.includes(k) ? { ...x, a: a.key, c, u: x.u[0] === 'sec' ? [...x.u.slice(0, 2), x.u[2] * f, ...x.u.slice(3)] : x.u } : x)
+    P.bold = true; let ok; try { ok = P.repair(q, 1.5 * p.T, L[0], 900) } finally { P.bold = false } if (!ok) { out(a.key, name, f, 'no', q.why && q.why.kind, q.why && q.why.k); continue }
+    const r = [q.T]; let y = P.excess(q, 2); r.push(y.T); y = P.vend(y, 2); r.push(y.T); y = P.medley(y, Date.now() + 1500); r.push(y.T); y = P.forgo(y, 2.5, () => {}).p; r.push(y.T); out(a.key, name, f, (p.T / H).toFixed(1), '->', r.map(x => (x / H).toFixed(1)).join(' > '), ((Date.now() - t) / 1000).toFixed(1) + ' s', y.genes.length); if (process.env.DIFF) require('/tmp/m17/hours.js')(P, p, y, out, 0.6); if (process.env.SAVE2) require('/tmp/m17/save2.js')(I, y) }
+  }
 }
