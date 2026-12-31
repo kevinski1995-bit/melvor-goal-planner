@@ -1,5 +1,5 @@
 /* The screen: a page of its own (goals, current step, all further steps) and a bar on every other page. Pictures come from the game. */
-export function createUI({ S, G, X, A, act, farm, showBar }) {
+export function createUI({ S, G, X, A, act, farm, town, showBar }) {
   const { t, num, dur, clock } = X, { serves, split, runs } = A
   const h = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; for (const k of kids.flat(9)) if (k !== null && k !== undefined && k !== false) e.append(k); return e }
   const img = (src, cls = 'gp-i', title) => { const e = h('img', cls); e.src = src; e.alt = title || ''; if (title) e.title = title; return e }
@@ -7,7 +7,7 @@ export function createUI({ S, G, X, A, act, farm, showBar }) {
   const page = h('div', 'content d-none'); page.id = 'goal-planner-container'; const bar = h('div', 'gp-bar d-none'); bar.setAttribute('role', 'button'); bar.tabIndex = 0
   const main = document.getElementById('main-container'), head = document.getElementById('page-header'); main.append(page)
   const toPage = () => { G.open('goalPlanner:Planner'); drawBar() }; bar.addEventListener('click', toPage); bar.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === bar) toPage() })
-  const E = { goals: h('div', 'gp-box'), status: h('div', 'gp-status'), now: h('div'), next: h('div'), notes: h('details', 'gp-notes') }; page.append(h('div', 'gp-page', E.goals, E.status, E.now, E.next, E.notes))
+  const E = { goals: h('div', 'gp-box'), status: h('div', 'gp-status'), now: h('div'), next: h('div'), town: h('div'), notes: h('details', 'gp-notes') }; page.append(h('div', 'gp-page', E.goals, E.status, E.now, E.next, E.town, E.notes))
   let form = { t: 'level' }, shown = false, first = true, sure = 0, marks = [], all = false, open = new Set(), live = {}
 
   /* ---- words for goals and blocks */
@@ -207,6 +207,15 @@ export function createUI({ S, G, X, A, act, farm, showBar }) {
   }
   function notes() { E.notes.replaceChildren(h('summary', '', t('notes')), h('ul', '', [...(S.sold && S.sold.length ? [t('n_sold', { l: S.sold.map(([i, q]) => `${num(q)}× ${G.item(i) ? G.item(i).name : i}`).join(', ') })] : []), ...(S.plan && S.plan.roomy ? [t('n_roomy')] : []), ...S.notes].map((n) => h('li', '', n)))); E.notes.classList.toggle('d-none', !S.notes.length && !(S.sold && S.sold.length)) }
 
+  /* ---- Township: a lane of its own below the steps. It is only drawn again when something in it has changed */
+  let townKey = ''
+  function drawTown() {
+    const l = town.look(); if (!l) { townKey = ''; E.town.replaceChildren(); return } const e = l.next, x = l.wait.reduce((a, b) => (!a || b[2] > a[2] ? b : a), null), row = (k, v) => h('div', 'gp-row', h('span', 'gp-k', t(k)), h('span', 'gp-v', v))
+    const what = !l.on ? '' : !e ? t(l.busy ? 'tw_busy' : 'tw_all') : t('tw_build', { b: e.b.name, x: e.x.name }), why = !e || !l.on ? '' : x ? t('tw_wait', { n: num(Math.ceil(x[1])), r: x[0].name }) + (x[2] < Infinity ? ` (${t('in', { x: dur(Math.ceil(x[2] / 3600) * 3600) })})` : '') : l.gp > 0 ? t('tw_gp', { n: num(Math.ceil(l.gp)) }) : ''
+    const lines = [t('tw_now', { l: l.level, p: num(l.pop), h: num(Math.round(l.health)) }), t('tw_rate', { n: num(Math.round(l.net)) }), what, why, l.on || l.spent ? t('tw_book', { a: num(Math.round(l.spent)), b: num(Math.round(l.earned)) }) : ''], key = JSON.stringify([l.on, lines]); if (key === townKey && E.town.firstChild) return; townKey = key
+    E.town.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', img(G.skill('melvorD:Township').media, 'gp-i-s'), 'Township'), btn(t(l.on ? 'a_pause' : 'tw_start'), l.on ? 'btn-dark' : 'btn-success', () => { town.set(!l.on); drawTown() })), h('div', 'gp-dim', t(l.on ? 'tw_on' : 'tw_off')), row('tw_town', lines[0]), row('tw_gain', lines[1]), what && row('tw_next', why ? `${what}, ${why}` : what), lines[4] && row('tw_money', lines[4])))
+  }
+
   /* ---- bar on the other pages */
   let barKey = ''
   /* the bar sits in the coloured header of the page, between the name of the page and the buttons on the right, as far as there is room for it (other mods put buttons there too); otherwise in a row of its own below. wide: how much of it fits */
@@ -227,6 +236,6 @@ export function createUI({ S, G, X, A, act, farm, showBar }) {
     const _ = bar._; bar.lastChild.title = S.auto ? '' : t('a_start'); _.dot.className = `gp-dot gp-${k}`; _.st.textContent = S.why ? autoText() : k === 'match' ? '' : s; _.m.replaceChildren(meter(G.shown(b, g).part)); _.lf.textContent = b.k === 'buy' ? '' : t('left', { x: dur(b.dt * (1 - g.part)) }); _.all_.textContent = `${t('leftAll')} ${dur(left(p, g.part))}`
   }
   const visible = () => !page.classList.contains('d-none')
-  const ui = { all() { goals(); status(); now(); next(); notes(); drawBar() }, status, notes, bar: drawBar, tick() { if (visible()) tickNow(); drawBar() }, lack() { if (shown && form.t === 'task') drawForm() } }
+  const ui = { all() { goals(); status(); now(); next(); drawTown(); notes(); drawBar() }, status, notes, bar: drawBar, town() { if (visible()) drawTown() }, tick() { if (visible()) tickNow(); drawBar() }, lack() { if (shown && form.t === 'task') drawForm() } }
   return ui
 }

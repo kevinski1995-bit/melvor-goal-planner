@@ -2,7 +2,7 @@
    This file: life cycle, background thread, state of the plan. Reading the game: game.mjs, screen: ui.mjs, planner: worker.js */
 const VERSION = '__VERSION__', TABLES = '1.3.1'
 export async function setup(ctx) {
-  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { createFarm } = await ctx.loadModule('farm.mjs'), A = await ctx.loadModule('aim.mjs'), { t } = X
+  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { createFarm } = await ctx.loadModule('farm.mjs'), { createTown } = await ctx.loadModule('town.mjs'), A = await ctx.loadModule('aim.mjs'), { t } = X
   await ctx.gameData.addPackage({ $schema: '', namespace: 'goalPlanner', data: { pages: [{ id: 'Planner', customName: 'Goal Planner', media: 'melvor:assets/media/main/milestones_header.png', containerID: 'goal-planner-container', headerBgClass: 'bg-astrology', hasGameGuide: false, canBeDefault: true, sidebarItem: { categoryID: '', icon: 'melvor:assets/media/main/milestones_header.png', after: 'melvorD:Bank' } }] } })
 
   const sec = ctx.settings.section('Goal Planner'), get = (k, d) => sec.get(k) ?? d
@@ -12,6 +12,8 @@ export async function setup(ctx) {
     { type: 'dropdown', name: 'loot', label: t('set_loot'), default: '30', options: [['0', t('never')], ['10', t('min', { n: 10 })], ['30', t('min', { n: 30 })], ['60', t('min', { n: 60 })], ['120', t('min', { n: 120 })]].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => { if (S.plan) { delete S.plan.loot; calculate(false) } }, 0) },
     { type: 'dropdown', name: 'threads', label: t('set_threads'), default: '0', options: [['0', t('auto_n')], ...['1', '2', '3', '4'].map((n) => [n, n])].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => ready_ && help(), 0) },
     { type: 'switch', name: 'farm', label: t('set_farm'), hint: t('set_farm_h'), default: true },
+    { type: 'dropdown', name: 'town', label: t('set_town'), hint: t('set_town_h'), default: '2', options: ['0', '1', '2', '5', '10'].map((n) => ({ value: n, display: `${n} %` })) },
+    { type: 'number', name: 'keep', label: t('set_keep'), hint: t('set_keep_h'), default: 0, min: 0 },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
   ])
 
@@ -23,12 +25,12 @@ export async function setup(ctx) {
   const NEAR = 200, save = () => {
     try { ctx.characterStorage.setItem('goals', S.goals); ctx.characterStorage.setItem('active', !!S.plan) } catch (e) { console.warn('[Goal Planner]', e); try { ctx.characterStorage.removeItem('goals') } catch { /* nothing there */ } }      // too many goals for that store: no old list may stay there
     /* the browser gives a page about 5 million characters, and the saves of the game need them too. Of a long plan only the next steps are stored: the first answer of the planner after loading brings the others back */
-    const p = S.plan, cut = p && p.blocks.length > p.ptr + NEAR ? { ...p, part: true, blocks: p.blocks.slice(0, p.ptr + NEAR) } : p, all_ = { v: VERSION, goals: S.goals, done: S.done, plan: cut, auto: S.auto, loot: S.loot, gath: S.gath, old: S.old, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs, steps: S.steps, wide: S.wide, sold: S.sold }
-    try { if (S.goals.length || Object.keys(S.loot).length) localStorage.setItem(key(), JSON.stringify(all_)); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e); try { localStorage.removeItem(key()); localStorage.setItem(key(), JSON.stringify({ ...all_, plan: null })) } catch { /* no room at all: the goals are in the save as well */ } }
+    const p = S.plan, cut = p && p.blocks.length > p.ptr + NEAR ? { ...p, part: true, blocks: p.blocks.slice(0, p.ptr + NEAR) } : p, all_ = { v: VERSION, goals: S.goals, done: S.done, plan: cut, auto: S.auto, loot: S.loot, gath: S.gath, old: S.old, packs: S.packs, mark: S.mark, better: S.better, prefs: S.prefs, steps: S.steps, wide: S.wide, sold: S.sold, town: S.town }
+    try { if (S.goals.length || Object.keys(S.loot).length || S.town) localStorage.setItem(key(), JSON.stringify(all_)); else localStorage.removeItem(key()) } catch (e) { console.warn('[Goal Planner] plan not stored', e); try { localStorage.removeItem(key()); localStorage.setItem(key(), JSON.stringify({ ...all_, plan: null })) } catch { /* no room at all: the goals are in the save as well */ } }
   }
   const plays = (v) => { const [a, b, c] = String(v).split('.').map(Number); return a === 0 && b === 5 && c >= 18 }      // same model and same form of the plans
   const load = () => {
-    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.old = d && d.old || null; S.packs = d && d.packs || {}; S.mark = d && d.mark || null; S.better = d && d.better || 0; S.prefs = d && d.prefs || null; S.steps = d && d.steps || {}; S.wide = !!(d && d.wide); S.sold = d && d.sold || []; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
+    let d = null; try { d = JSON.parse(localStorage.getItem(key())) } catch { /* no stored plan */ } const own = ctx.characterStorage.getItem('goals'); S.loot = d && d.loot || {}; S.gath = d && d.gath || {}; S.old = d && d.old || null; S.packs = d && d.packs || {}; S.mark = d && d.mark || null; S.better = d && d.better || 0; S.prefs = d && d.prefs || null; S.steps = d && d.steps || {}; S.wide = !!(d && d.wide); S.sold = d && d.sold || []; S.town = d && d.town || null; S.goals = own || (d && Array.isArray(d.goals) ? d.goals : [])
     if (d && d.plan && JSON.stringify(d.goals) === JSON.stringify(S.goals)) { S.auto = !!d.auto; S.aged = d.v !== VERSION; if (S.aged && !(plays(d.v) && Array.isArray(d.plan.genes) && Array.isArray(d.plan.blocks) && d.plan.blocks[d.plan.ptr])) { S.aged = false; return true } S.plan = d.plan; if (S.plan) G.setWant(S.plan.masteries); S.done = d.done || 0 }      // the plan of a version whose plans the planner can still play goes on from where it is (S.aged: its blocks are made anew at once), any other is made anew
     return own ? !!ctx.characterStorage.getItem('active') : !!S.plan
   }
@@ -119,8 +121,15 @@ export async function setup(ctx) {
     if (n) { S.done += refine ? n : 0; if (refine) { save(); calculate(false) } } return n
   }
   const farm = createFarm({ S, G, ctx, steers: () => get('farm', true) !== false, gpOf: () => auto.surplus() })
-  const shot = (...a) => { const s = G.snapshot(...a); try { s.farm = farm.state() || { on: false } } catch (e) { console.warn('[Goal Planner] farming', e); s.farm = { on: false } } return s }      // the game as it is, with what grows on the plots
+  const shot = (...a) => { const s = G.snapshot(...a); try { s.farm = farm.state() || { on: false } } catch (e) { console.warn('[Goal Planner] farming', e); s.farm = { on: false } } try { const l = town.flow(); if (l.length) s.income = l } catch (e) { console.warn('[Goal Planner] township', e) } return s }      // the game as it is, with what grows on the plots
   const auto = createAuto({ S, G, ctx, recalc: () => calculate(false), farm, changed: () => { save(); ui && ui.all() } })
+  /* what Township may spend: GP that neither a step nor a goal needs. A step for GP runs up to a fixed amount, so while one is ahead only what goes beyond that is free */
+  function budget() {
+    const goal = S.goals.reduce((n, g) => n + (g.t === 'gp' ? g.qty : 0), 0), p = S.plan; let left = game.gp.amount - goal; if (!p) return S.state === 'work' ? null : { free: left, aim: goal }; if (!S.firm) return null
+    const h = p.blocks.slice(p.ptr, p.ptr + 2).map((b) => b.hold), next = p.blocks.slice(p.ptr).find((b) => b.cond && b.cond.t === 'gp'); if (h.length && h.every((x) => x >= 0)) return { free: game.gp.amount - Math.max(...h, goal), aim: next ? next.cond.qty : goal }      // hold: what has to be there at the start of a step so that the rest goes as planned
+    for (const b of p.blocks.slice(p.ptr)) { if (b.cond && b.cond.t === 'gp') return { free: left - b.cond.qty, aim: b.cond.qty }; if (b.k === 'buy') left -= b.gp || 0 } return { free: p.part ? 0 : left, aim: goal }
+  }
+  const town = createTown({ S, G, budget, share: () => +get('town', '2') / 100, keep: () => Math.max(0, +get('keep', 0) || 0), changed: () => { save(); ui && ui.town() } })
   /* all goals can be reached in the middle of a block, for example by a better drop than expected */
   function met() { if (!S.goals.length) return false; const st = G.stock(); return G.plain(S.goals).every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
@@ -140,13 +149,14 @@ export async function setup(ctx) {
       if (q > 0) l[id] = q; else delete l[id] }
   }
   let last = 0, seen = null, news = false      // news: something was found that the plan did not count on yet
-  let farms = ''
+  let farms = '', tough = 0      // tough: how often in a row the lane for Township has failed
   function beat() {
     if (!ui || !ready_ || Date.now() - last < 900) return; last = Date.now(); const fm = `${farm.there()}${farm.enabled()}`; if (fm !== farms) { farms = fm; if (S.live) { notes(); ui.notes() } if (S.plan && !loadingOfflineProgress && S.sown !== !!farm.state()) calculate(false) }
     if (!loadingOfflineProgress) { G.remember(); tally() }
+    if (!loadingOfflineProgress) try { town.tick(); tough = 0 } catch (e) { console.warn('[Goal Planner] township', e); if (++tough > 5) { tough = 0; town.set(false) } }
     if (S.plan && !loadingOfflineProgress) { const f = G.luck(); if (seen && [...f].some((x) => !seen.has(x))) news = true; seen = f }
     if (!loadingOfflineProgress && S.goals.length) { const n = S.goals.filter((g) => g.done).length; if (S.auto) auto.claim(); for (const g of S.goals) if (g.t === 'task' && !g.done && !G.openTask(g)) g.done = true; if (S.goals.filter((g) => g.done).length > n) { save(); ui.all(); if ((S.plan || S.state === 'work') && !met()) calculate(false) } }      // a casual task can come up again later: this goal was the one that is gone
-    if (S.plan && !loadingOfflineProgress) { if (met()) { id++; all({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); if (S.sale) { S.sale = false; save(); ui.notes() } if (!S.firm && !S.plan.rough && Date.now() - S.drafted > 2000 * S.settle) S.firm = true; auto.tick(); if (S.state === 'ready' && S.info.on && Date.now() - S.began > (news ? 60000 : EVERY)) calculate(false, true) } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() } else if (S.state === 'ready') ui.status()
+    if (S.plan && !loadingOfflineProgress) { if (met()) { id++; all({ type: 'stop' }); receive({ type: 'reached' }); return } if (!advance()) ui.tick(); if (S.sale) { S.sale = false; save(); ui.notes() } if (!S.firm && !S.plan.rough && Date.now() - S.drafted > 2000 * S.settle) S.firm = true; auto.tick(); if (S.state === 'ready' && S.info.on && Date.now() - S.began > (news ? 60000 : EVERY)) calculate(false, true) } if (S.state === 'work') { S.info.elapsed = Math.min(S.budget || 0, (Date.now() - S.began) / 1000); ui.status() } else if (S.state === 'ready') ui.status(); ui.town()
   }
   ctx.patch(Skill, 'addXP').after(function (r, n, a) { try { if (ready_) G.count(this.id, a) } catch (e) { console.warn('[Goal Planner]', e) } return r })
   /* the goals have changed: a plan that is there goes on for the few seconds in which more is chosen, then it is made anew by itself. less: something was taken away or changed, so nothing of the old plan may stay */
@@ -169,9 +179,9 @@ export async function setup(ctx) {
     slot = typeof currentCharacter === 'number' ? currentCharacter : 0; try { const d = JSON.parse(localStorage.getItem(key())); if (d && d.auto && d.plan) auto.watch(d.plan.blocks[d.plan.ptr]) } catch { /* no stored plan */ }
   })
   ctx.onInterfaceReady(async () => {
-    const active = load(); ui = createUI({ S, G, X, A, act, farm, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
+    const active = load(); ui = createUI({ S, G, X, A, act, farm, town, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }
     ready_ = true; setInterval(beat, 1000)
   })
-  ctx.api({ state: () => S, act, farm, progress: G.progress, baseline: G.baseline })
+  ctx.api({ state: () => S, act, farm, town, budget, progress: G.progress, baseline: G.baseline })
 }
