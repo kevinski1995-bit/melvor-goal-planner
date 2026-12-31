@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:26",
- "stage": "check",
+ "time": "2026-12-31T10:31",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 4.4,
- "free": 11.5,
+ "jobs": 1,
+ "load": 5.2,
+ "free": 8,
  "plans": [
-  "10:20:59 fire60     7.853 -> 7.853 h 21 blocks 2212",
-  "10:21:00 fire50     3.456 -> 3.456 h 20 blocks 3040",
-  "10:21:17 fire30     0.593 -> 0.593 h 9 blocks 9950 near 0.6"
+  "10:30:12 item_Fire_Expert_Wizard_Bottoms 56.309 -> 56.156 h 29 blocks 2584 | strive 0.07/48 tidy 0.05/4 sooner 0.02/25 omit 0.01/6 hoist 0.01/4 trim 0.00/0 invest 0.00/15 looks 0.00/0 kitchen 0.00/0 coins 0.00/0 relay 0.",
+  "10:30:42 fletch60   9.373 -> 9.353 h 47 blocks 1253",
+  "10:30:52 fletch40   2.676 -> 2.675 h 20 blocks 7835  2.7"
  ]
 }
