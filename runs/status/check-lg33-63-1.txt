@@ -1,0 +1,21 @@
+0 2026-12-31T13:30:31 machine 1
+CMP63 herbfarm3 0 41 437
+STAGES 1.2 s first 335.05 | 2.7 s first 334.90 | 12.3 s better 334.44 | 46.3 s better 333.86 | 101.6 s done 333.87
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 1.2 s, anew 0 s, 104 s of CPU
+CMP63 few 14 41 437
+STAGES 4.3 s first 540.44 | 11.8 s better 538.03 | 29.1 s better 521.06 | 38.4 s better 517.06 | 46 s better 497.78 | 55.9 s better 495.48 | 66 s better 492.94 | 74.3 s better 491.22 | 99.9 s better 481.86 | 102.8 s done 478.90
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.3 s, anew 0 s, 105 s of CPU
+CMP63 few2 15 41 437
+STAGES 3.2 s first 640.51 | 5.5 s first 628.16 | 33.9 s better 559.86 | 42.9 s better 545.55 | 56.3 s better 540.91 | 74.8 s better 537.18 | 84.5 s better 529.90 | 93.2 s better 525.09 | 101.6 s better 523.32 | 105.2 s done 524.34
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 0 s, 107 s of CPU
+CMP63 hb 7 42 437
+STAGES 6.2 s first 98.90 | 13 s better 98.82 | 25.2 s better 98.70 | 45.5 s better 98.53 | 51.9 s better 98.40 | 103.4 s done 98.40
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.2 s, anew 0 s, 105 s of CPU
+CMP63 pairs 5 42 437
+STAGES 4.3 s first 463.80 | 12.9 s better 463.48 | 52.6 s better 462.83 | 101.8 s done 462.62
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.3 s, anew 0 s, 104 s of CPU
+HOP63 few 12 34 437
+STAGES 5.7 s first 1179.90 | 9.3 s first 1177.73 | 46.4 s done 1177.46
+g12 st29_fk | 1x Impending_Darkness + Slayer 60 | first slots 67>78>94>109>123>144 5.7 s 1179.9 h, 3 plans, 1177.5 h 432 steps (of the first 20: 1 under a minute, 2 twice) | 9*: 1176.1 -> 1176.1 (6 s) | 2*!: 1174.8 -> 1203.9 (17.2 s) | 68*: 1113.1 -> 1111.9 (14.5 s) | 156 s
+FOUND in 1649 steps: [["two in one slot",215],["same twice",18],["tiny step",32],["collects too much",25],["trains more than needed",23],["made for nobody",5],["tool later than it could be",1],["sold, then collected",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.04 %, small steps 1, played after a repair 0, twice 2, slowest first plan 5.7 s, anew 17.2 s, 158 s of CPU
