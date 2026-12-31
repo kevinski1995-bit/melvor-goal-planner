@@ -1,0 +1,9 @@
+0 2026-12-31T16:47:36 machine 11
+HOP73 few 6 84 472
+STAGES 4.2 s first 512.28 | 34.4 s better 498.16 | 39.7 s better 481.89 | 40.8 s done 480.84
+g6 real29b_farm2 | Herblore 99 + Agility 90 + Astrology 99 | first slots 68>74>81 4.2 s 512.3 h, 4 plans, 480.8 h 99 steps | 7*: 472.1 -> 472.4 (2.7 s) | in 26!: 353.0 -> 350.6 (3.3 s) | 15*: 266.8 -> 265.0 (1 s) | in 109: 156.8 -> 151.4 (0.7 s) | 93 s
+FOUND in 324 steps: [["collects too much",3],["earns too much",4],["trains more than needed",9],["made for nobody",2],["same twice",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.02 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 3.3 s, 94 s of CPU
+CMP70 herbfarm3 4 98 472
+STAGES 3.5 s first 22.20 | 101.3 s done 22.20
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 3.5 s, anew 0 s, 104 s of CPU

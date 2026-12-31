@@ -1,0 +1,9 @@
+0 2026-12-31T16:47:45 machine 11
+HOP73 s99 11 82 472
+STAGES 4.6 s first 658.05 | 26.7 s better 430.61 | 33.9 s done 424.84
+g11 st29_fk | Ranged 80 + Strength 85 + Cooking 85 + Attack 90 + Summoning 99 | first slots 67>68 4.6 s 658.1 h, 3 plans, 424.8 h 148 steps (of the first 20: 1 under a minute, 0 twice) | 103! slots 68>75: 289.4 -> 277.7 (2.7 s) | 2*!: 277.1 -> 263.7 (0.7 s) | in 2: 263.3 -> 261.5 (0.7 s) | 1: 261.3 -> 257.2 (0.6 s) | 87 s
+FOUND in 345 steps: [["same twice",17],["collects too much",1],["trains more than needed",5],["tiny step",2],["earns too much",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.56 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 2.7 s, 89 s of CPU
+CMP70 allfarm 9 98 472
+STAGES 5.9 s first 425.47 | 8 s first 424.78 | 17.3 s better 414.36 | 35 s better 412.01 | 105.3 s done 412.01
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.9 s, anew 0 s, 108 s of CPU
