@@ -1,0 +1,14 @@
+0 2026-12-31T14:25:05 machine 3
+CMP66 pairs 4 45 446
+STAGES 4 s first 413.31 | 102.3 s done 413.30
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4 s, anew 0 s, 105 s of CPU
+HOP66 hard7 3 71 446
+STAGES 3.7 s first 458.50 | 8.7 s first 458.84 | 47.6 s done 444.32
+g3 full29_fk | Herblore 99 + Cooking 99 + Runecrafting 80 | first slots 68>69>70>71>72>73>74>75>91 3.7 s 458.5 h, 3 plans, 444.3 h 197 steps (of the first 20: 0 under a minute, 6 twice) | in 16*: 437.8 -> 437.2 (2.8 s) | in 51* slots 91>97: 331.9 -> 318.0 (1.5 s) | in 1*: 317.7 -> 317.6 (1.7 s) | 100 s
+FOUND in 629 steps: [["collects too much",6],["earns too much",4],["sold, then collected",5],["trains more than needed",10],["made for nobody",2],["bank over full",5],["tiny step",4]]
+games 1 plans anew 3 bad 0 longer 0 mean change -1.45 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3.7 s, anew 2.8 s, 103 s of CPU
+HOP66 few2 12 76 446
+STAGES 8.9 s first 414.12 | 27 s better 356.36 | 50 s done 338.41
+g12 full29_fk | Herblore 78 + Firemaking 70 + Attack 90 + Summoning 99 | first slots 68>69>70>71>72>73>76>82>89 8.9 s 414.1 h, 3 plans, 338.4 h 163 steps (of the first 20: 1 under a minute, 4 twice) | 6 slots 89>82: 335.7 -> 333.6 (2.2 s) | 2*!: 332.6 -> 345.4 (6.4 s) | 73*!: 202.4 -> 215.7 (4.1 s) | 117 s
+FOUND in 535 steps: [["same twice",46],["tiny step",1],["collects too much",3],["trains more than needed",2],["earns too much",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.21 %, small steps 1, played after a repair 0, twice 4, slowest first plan 8.9 s, anew 6.4 s, 119 s of CPU
