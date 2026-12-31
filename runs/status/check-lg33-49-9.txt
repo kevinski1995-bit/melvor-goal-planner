@@ -1,0 +1,16 @@
+0 2026-12-31T09:57:40 machine 9
+CMP49 few 4 41 407
+BAD g4 real29b_farm2 | 1x Impending_Darkness + Slayer 60 | first plan only after 36.9 s
+STAGES 36.9 s first 1220.36 | 69.5 s better 1219.69 | 86.9 s done 1219.25
+BAD g4 real29b_farm2 | 1x Impending_Darkness + Slayer 60 | hop 1 at step 241 (in it): longer 850.84 -> 869.06 h
+g4 real29b_farm2 | 1x Impending_Darkness + Slayer 60 | first slots 68>83>97>109>123>144 36.9 s 1220.4 h, 3 plans, 1219.3 h 437 steps (of the first 20: 2 under a minute, 1 twice) | in 241 slots 144>151: 850.8 -> 869.1 (58.8 s) | 170 s
+games 1 plans anew 1 bad 2 longer 1 mean change 2.14 %, small steps 2, played after a repair 0, twice 1, slowest first plan 36.9 s, anew 58.8 s, 172 s of CPU
+CMP49 few2 4 41 407
+BAD g4 st29_fk | 5x Impending_Darkness + Ranged 70 | first plan only after 40.7 s
+STAGES 40.7 s first 1304.47 | 87 s done 1303.96
+g4 st29_fk | 5x Impending_Darkness + Ranged 70 | first slots 67>81>92>109>124>140>168 40.7 s 1304.5 h, 2 plans, 1304.0 h 433 steps | in 224 slots 168>177: 827.5 -> 825.7 (19.5 s) | 135 s
+games 1 plans anew 1 bad 1 longer 0 mean change -0.22 %, small steps 0, played after a repair 0, twice 0, slowest first plan 40.7 s, anew 19.5 s, 137 s of CPU
+CMP49 hb 4 41 407
+STAGES 2.9 s first 250.87 | 37.7 s better 250.70 | 82.2 s done 250.58
+g4 real29b_fk | Herblore 95 | first slots 68>74>82 2.9 s 250.9 h, 3 plans, 250.6 h 121 steps (of the first 20: 1 under a minute, 0 twice) | in 142: 204.8 -> 204.4 (1.4 s) | 96 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.19 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.9 s, anew 1.4 s, 98 s of CPU
