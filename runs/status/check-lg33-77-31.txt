@@ -1,0 +1,21 @@
+0 2026-12-31T18:05:04 machine 13
+CUT77 a5_131 0/6 877
+plan false Infinity h 876 genes waits
+CUT77 k8_170 3/6 910
+plan true 1406.18 h 910 genes waits 
+K 40 rest 1397.40 mended 1398.05 reseed 1398.05 0 ms whilst 1398.05 shed 1398.05 0 ms  waits 0 -> 0 0 ms ok 1398.05
+K 100 rest 1377.75 mended 1378.58 reseed 1378.58 1 ms whilst 1378.58 shed 1378.58 0 ms  waits 0 -> 0 0 ms ok 1378.58
+K 160 rest 1361.78 mended 1364.94 reseed 1364.94 0 ms whilst 1364.94 shed 1364.94 9215 ms 1364.94>1364.94>1364.94, recover 1364.94 9215 waits 0 -> 0 0 ms ok 1364.94
+K 220 rest 1337.14 mended 1339.63 reseed 1339.63 0 ms whilst 1339.63 shed 1339.63 0 ms  waits 0 -> 0 0 ms ok 1339.63
+K 280 rest 1313.01 mended 1315.59 reseed 1315.59 4 ms whilst 1315.59 shed 1315.59 0 ms  waits 0 -> 0 0 ms ok 1315.59
+K 340 rest 1265.20 mended 1266.53 reseed 1266.53 0 ms whilst 1266.53 shed 1266.53 0 ms  waits 0 -> 0 0 ms ok 1266.53
+K 400 rest 1167.87 mended 1168.23 reseed 1168.23 0 ms whilst 1168.23 shed 1168.23 0 ms  waits 0 -> 0 0 ms ok 1168.23
+K 460 rest 1033.46 mended 1033.82 reseed 1033.82 0 ms whilst 1033.82 shed 1033.82 0 ms  waits 0 -> 0 4 ms DOES NOT PLAY ALONE
+K 520 rest 834.66 mended 835.12 reseed 835.12 0 ms whilst 835.12 shed 835.12 0 ms  waits 0 -> 0 0 ms ok 835.12
+K 580 rest 827.71 mended 828.43 reseed 828.43 0 ms whilst 828.43 shed 828.43 0 ms  waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 640 rest 783.34 mended 785.65 reseed 785.65 0 ms whilst 785.65 shed 785.65 7222 ms 785.65>785.65>785.65>785.65, recover 785.65 7222 waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 700 rest 674.65 mended 664.65 reseed 664.65 0 ms whilst 664.65 shed 664.65 0 ms  waits 0 -> 0 0 ms ok 664.65
+K 760 rest 288.16 mended 287.23 reseed 287.23 0 ms whilst 287.23 shed 287.23 0 ms  waits 0 -> 0 0 ms ok 287.23
+K 820 rest 99.71 mended 99.11 reseed 99.11 0 ms whilst 99.11 shed 99.11 0 ms  waits 0 -> 0 0 ms ok 99.11
+K 880 rest 16.18 mended 16.02 reseed 16.02 0 ms whilst 16.02 shed 16.02 0 ms  waits 0 -> 0 0 ms ok 16.02
+SUM 15 cuts, 0 shorter, 0 with more seeds; mended -0.14 % -> whilst -0.14 % longer than the rest, with shed -0.14 %, 0 ms each
