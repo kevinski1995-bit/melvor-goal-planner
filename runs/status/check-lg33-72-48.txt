@@ -1,0 +1,37 @@
+0 2026-12-31T16:31:10 machine 12
+CUT72 h0_63 0/1 57
+plan true 200.30 h 57 genes waits 
+K 10 rest 197.58 mended 197.87 reseed 197.87 4 ms whilst 197.87 waits 0 -> 0 0 ms ok 197.87
+K 20 rest 190.58 mended 209.27 reseed 209.27 0 ms whilst 209.27 waits 0 -> 0 0 ms ok 209.27
+K 30 rest 183.91 mended 214.42 reseed 214.42 0 ms whilst 214.42 waits 0 -> 0 0 ms ok 214.42
+K 40 rest 178.60 mended 178.59 reseed 178.59 0 ms whilst 178.59 waits 0 -> 0 0 ms ok 178.59
+K 50 rest 156.86 mended 157.44 reseed 157.44 0 ms whilst 157.44 waits 0 -> 0 0 ms ok 157.44
+SUM 5 cuts, 0 shorter, 0 with more seeds; mended 5.38 % -> whilst 5.38 % longer than the rest, with shed 5.38 %, 0 ms each
+CUT72 n4_160 3/7 1046
+plan true 1565.38 h 1046 genes waits 
+K 40 rest 1531.22 mended 1530.45 reseed 1530.45 0 ms whilst 1530.45 shed 1530.45 0 ms  waits 0 -> 0 0 ms ok 1530.45
+K 110 rest 1453.25 mended 1453.58 reseed 1453.58 1 ms whilst 1453.58 shed 1453.58 0 ms  waits 0 -> 0 0 ms ok 1453.58
+K 180 rest 1403.91 mended 1407.17 reseed 1407.17 0 ms whilst 1407.17 shed 1406.35 10109 ms 1407.17>1407.17>1407.17>1407.17>1406.35, recover 1406.35 10109 waits 0 -> 0 0 ms ok 1407.17
+K 250 rest 1215.34 mended 1217.18 reseed 1217.18 4 ms whilst 1217.18 shed 1217.18 0 ms  waits 0 -> 0 0 ms ok 1217.18
+K 320 rest 1072.30 mended 1070.60 reseed 1070.60 0 ms whilst 1070.60 shed 1070.60 0 ms  waits 0 -> 0 0 ms ok 1070.60
+K 390 rest 986.40 mended 985.52 reseed 985.52 0 ms whilst 985.52 shed 985.52 0 ms  waits 0 -> 0 0 ms ok 985.52
+K 460 rest 827.54 mended 835.03 reseed 835.03 0 ms whilst 835.03 shed 830.92 6670 ms 835.03>835.03>835.03>835.03>832.30>830.92, recover 830.92 6670 waits 0 -> 0 0 ms ok 835.03
+K 530 rest 760.15 mended 766.83 reseed 766.83 0 ms whilst 766.83 shed 764.51 7435 ms 766.83>766.83>766.83>766.83>764.53>764.51>764.51>764.51>764.51, recover 764.51 7435 waits 0 -> 0 0 ms ok 766.83
+K 600 rest 739.89 mended 748.06 reseed 748.06 0 ms whilst 748.06 shed 746.19 6438 ms 748.06>748.06>748.06>748.06>746.19>746.19>746.19>746.19>746.19, recover 746.19 6438 waits 0 -> 0 0 ms ok 748.06
+K 670 rest 692.43 mended 686.65 reseed 686.65 0 ms whilst 686.65 shed 686.65 0 ms  waits 0 -> 0 0 ms ok 686.65
+K 740 rest 584.25 mended 579.49 reseed 579.49 2 ms whilst 579.49 shed 579.49 0 ms  waits 0 -> 0 0 ms ok 579.49
+K 810 rest 431.92 mended 427.09 reseed 427.09 0 ms whilst 427.09 shed 427.09 0 ms  waits 0 -> 0 0 ms ok 427.09
+K 880 rest 411.92 mended 407.28 reseed 407.28 0 ms whilst 407.28 shed 407.28 0 ms  waits 0 -> 0 0 ms ok 407.28
+K 950 rest 259.00 mended 256.06 reseed 256.06 0 ms whilst 256.06 shed 256.06 0 ms  waits 0 -> 0 0 ms ok 256.06
+K 1020 rest 126.48 mended 125.36 reseed 125.36 0 ms whilst 125.36 shed 125.36 0 ms  waits 0 -> 0 0 ms ok 125.36
+SUM 15 cuts, 0 shorter, 0 with more seeds; mended -0.19 % -> whilst -0.19 % longer than the rest, with shed -0.27 %, 0 ms each
+HOP72 few2 28 81 468
+STAGES 27.8 s first 1498.23 | 44.9 s first 1494.35 | 63.6 s better 1432.83 | 134.9 s done 1420.55
+g28 full29_fk | 1x Impending_Darkness + Summoning 60 + Attack 70 + Firemaking 99 + Crafting 60 | first slots 68>69>70>71>72>73>74>75>76>77>78>79>80>94>106>118>148 27.8 s 1498.2 h, 4 plans, 1420.5 h 527 steps (of the first 20: 0 under a minute, 12 twice) | 11!: 1416.8 -> 1404.4 (10.4 s) | 1* slots 148>145: 1404.2 -> 1398.3 (10 s) | in 166*! slots 145>151: 1230.7 -> 1255.5 (17.4 s) | in 5*: 1253.5 -> 1243.4 (4.7 s) | 270 s
+FOUND in 2291 steps: [["two in one slot",261],["same twice",17],["tiny step",37],["collects too much",36],["earns too much",1],["sold, then collected",1],["trains more than needed",24],["made for nobody",7]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.31 %, small steps 0, played after a repair 0, twice 12, slowest first plan 27.8 s, anew 17.4 s, 272 s of CPU
+HOP72 pairs 2 87 468
+STAGES 5 s first 212.51 | 27.7 s better 212.39 | 30.9 s done 212.39
+g2 real29b_fk | Summoning 99 + Herblore 78 | first slots 68>74>79 5 s 212.5 h, 3 plans, 212.4 h 96 steps (of the first 20: 2 under a minute, 2 twice) | 3*!: 212.1 -> 218.6 (6.1 s) | 3*! slots 79>74: 217.9 -> 225.8 (6.3 s) | 4*!: 223.5 -> 225.2 (4.3 s) | 46*: 182.1 -> 186.7 (2.4 s) | 86 s
+FOUND in 425 steps: [["same twice",14],["collects too much",3],["earns too much",4],["trains more than needed",5],["made for nobody",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.62 %, small steps 2, played after a repair 0, twice 2, slowest first plan 5 s, anew 6.3 s, 87 s of CPU
