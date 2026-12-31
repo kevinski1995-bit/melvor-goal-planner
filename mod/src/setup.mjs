@@ -2,11 +2,11 @@
    This file: life cycle, background thread, state of the plan. Reading the game: game.mjs, screen: ui.mjs, planner: worker.js */
 const VERSION = '__VERSION__', TABLES = '1.3.1'
 export async function setup(ctx) {
-  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { createFarm } = await ctx.loadModule('farm.mjs'), { createTown } = await ctx.loadModule('town.mjs'), A = await ctx.loadModule('aim.mjs'), { t } = X
-  await ctx.gameData.addPackage({ $schema: '', namespace: 'goalPlanner', data: { pages: [{ id: 'Planner', customName: 'Goal Planner', media: 'melvor:assets/media/main/milestones_header.png', containerID: 'goal-planner-container', headerBgClass: 'bg-astrology', hasGameGuide: false, canBeDefault: true, sidebarItem: { categoryID: '', icon: 'melvor:assets/media/main/milestones_header.png', after: 'melvorD:Bank' } }] } })
+  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { createFarm } = await ctx.loadModule('farm.mjs'), { createTown } = await ctx.loadModule('town.mjs'), { createGuide } = await ctx.loadModule('guide.mjs'), A = await ctx.loadModule('aim.mjs'), { t } = X
+  await ctx.gameData.addPackage({ $schema: '', namespace: 'goalPlanner', data: { pages: [{ id: 'Planner', customName: 'Goal Planner', media: 'melvor:assets/media/main/milestones_header.png', containerID: 'goal-planner-container', headerBgClass: 'bg-astrology', hasGameGuide: true, canBeDefault: true, sidebarItem: { categoryID: '', icon: 'melvor:assets/media/main/milestones_header.png', after: 'melvorD:Bank' } }] } })
 
   const sec = ctx.settings.section('Goal Planner'), get = (k, d) => sec.get(k) ?? d
-  sec.add([
+  const sets = [
     { type: 'dropdown', name: 'time', label: t('set_time'), default: '120', options: [['30', t('sec', { n: 30 })], ['120', t('min', { n: 2 })], ['300', t('min', { n: 5 })], ['900', t('min', { n: 15 })]].map(([value, display]) => ({ value, display })) },
     { type: 'switch', name: 'on', label: t('set_on'), default: true, onChange: () => setTimeout(() => S.state === 'ready' && calculate(false, true), 0) },
     { type: 'dropdown', name: 'loot', label: t('set_loot'), default: '30', options: [['0', t('never')], ['10', t('min', { n: 10 })], ['30', t('min', { n: 30 })], ['60', t('min', { n: 60 })], ['120', t('min', { n: 120 })]].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => { if (S.plan) { delete S.plan.loot; calculate(false) } }, 0) },
@@ -16,7 +16,9 @@ export async function setup(ctx) {
     { type: 'switch', name: 'casual', label: t('set_casual'), hint: t('set_casual_h'), default: false },
     { type: 'number', name: 'keep', label: t('set_keep'), hint: t('set_keep_h'), default: 0, min: 0 },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
-  ])
+  ]; sec.add(sets)
+  /* the settings with what is chosen now, for the guide */
+  const prefs = { get, list: () => sets.map((x) => { const v = get(x.name, x.default); return [x.label, x.type === 'switch' ? t(v ? 'on_' : 'off_') : x.type === 'dropdown' ? (x.options.find((o) => o.value === String(v)) || { display: String(v) }).display : X.num(+v || 0)] }) }
 
   /* S: everything the screen shows. plan = {seconds, blocks, genes, ptr, base, firstSeconds, made}; blocks before ptr are done */
   const S = { version: VERSION, goals: [], plan: null, state: 'loading', info: {}, meta: null, notes: [], done: 0, auto: false, why: null, note: '', loot: {}, gath: {}, old: null, packs: {}, mark: null, prefs: null, steps: {}, settle: 30, firm: false, heard: 0 }; G.setState(S)      // settle: seconds that a step has to stay the next one before it is taken up. firm: the plan is no first draft any more
@@ -189,7 +191,7 @@ export async function setup(ctx) {
     slot = typeof currentCharacter === 'number' ? currentCharacter : 0; try { const d = JSON.parse(localStorage.getItem(key())); if (d && d.auto && d.plan) auto.watch(d.plan.blocks[d.plan.ptr]) } catch { /* no stored plan */ }
   })
   ctx.onInterfaceReady(async () => {
-    const active = load(); ui = createUI({ S, G, X, A, act, farm, town, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
+    const active = load(); ui = createUI({ S, G, X, A, act, farm, town, showBar: () => get('bar', true) !== false, guide: createGuide({ S, G, X, farm, town, prefs, kinds: X.KINDS, low: auto.LOW, version: VERSION }) }); start(); ui.all(); await ready
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }
     ready_ = true; setInterval(beat, 1000)
   })

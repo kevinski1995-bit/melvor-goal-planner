@@ -1,5 +1,5 @@
 /* The screen: a page of its own (goals, current step, all further steps) and a bar on every other page. Pictures come from the game. */
-export function createUI({ S, G, X, A, act, farm, town, showBar }) {
+export function createUI({ S, G, X, A, act, farm, town, showBar, guide }) {
   const { t, num, dur, clock } = X, { SHARED, serves, told, times, split, runs, chapters } = A
   const h = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; for (const k of kids.flat(9)) if (k !== null && k !== undefined && k !== false) e.append(k); return e }
   const img = (src, cls = 'gp-i', title) => { const e = h('img', cls); e.src = src; e.alt = title || ''; if (title) e.title = title; return e }
@@ -125,7 +125,7 @@ export function createUI({ S, G, X, A, act, farm, town, showBar }) {
       case 'all': { const c = h('input'); c.type = 'checkbox'; c.checked = !!f.mastery; c.addEventListener('change', () => up({ mastery: c.checked, ...(c.checked ? { level: 99 } : {}) })); out.push(lev(), h('label', 'gp-f gp-f-c', c, h('span', '', t('withMastery')))); ok = () => ({ t: 'all', level: f.mastery ? 99 : f.level, mastery: !!f.mastery }); break }
     }
     const add = ok && btn(t('add'), 'btn-success', () => { const g = ok(), n = S.goals.findIndex((x) => x.t === g.t); n < 0 ? act.add(g) : act.put(n, g) })
-    return h('div', 'gp-form', h('div', 'gp-tabs', ['level', 'item', 'gp', 'mastery', 'pool', 'dungeon', 'own', 'task', 'all'].map((k) => btn(t(`t_${k}`), f.t === k ? 'btn-info' : 'btn-dark', () => up({ t: k })))), ok || f.t === 'task' ? null : h('p', 'gp-dim', t('pickHint')), h('div', 'gp-fields', out), add && h('div', 'gp-btns', add))
+    return h('div', 'gp-form', h('div', 'gp-tabs', X.KINDS.map((k) => btn(t(`t_${k}`), f.t === k ? 'btn-info' : 'btn-dark', () => up({ t: k })))), ok || f.t === 'task' ? null : h('p', 'gp-dim', t('pickHint')), h('div', 'gp-fields', out), add && h('div', 'gp-btns', add))
   }
 
   /* ---- calculation */
@@ -257,5 +257,6 @@ export function createUI({ S, G, X, A, act, farm, town, showBar }) {
   }
   const visible = () => !page.classList.contains('d-none')
   const ui = { all() { goals(); status(); now(); next(); drawTown(); notes(); drawBar() }, status, notes, bar: drawBar, town() { if (visible()) drawTown() }, tick() { if (visible()) tickNow(); drawBar() }, lack() { if (shown && form.t === 'task') drawForm() } }
+  new MutationObserver(() => visible() && guide.shown()).observe(page, { attributes: true, attributeFilter: ['class'] }); guide.shown()
   return ui
 }
