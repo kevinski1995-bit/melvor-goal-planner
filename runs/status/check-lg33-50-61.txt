@@ -1,0 +1,9 @@
+0 2026-12-31T10:19:33 machine 7
+CMP50 few 2 41 415
+STAGES 1.5 s first 320.08 | 3.1 s first 316.28 | 20.2 s better 282.02 | 28.5 s better 276.05 | 51.8 s better 275.53 | 71 s better 275.23 | 89.1 s better 274.93 | 103.5 s better 272.87 | 105.8 s done 272.54
+g2 real29b_farm2 | Herblore 90 + Thieving 99 + Mining 90 | first slots 68>74>84 1.5 s 320.1 h, 9 plans, 272.5 h 124 steps (of the first 20: 0 under a minute, 4 twice) | 2: 269.7 -> 271.2 (2.6 s) | 123 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.56 %, small steps 0, played after a repair 0, twice 4, slowest first plan 1.5 s, anew 2.6 s, 124 s of CPU
+CMP50 few2 6 41 415
+STAGES 9.6 s first 186.65 | 21.5 s better 141.00 | 28.7 s better 130.21 | 45.2 s better 129.67 | 58.3 s better 126.30 | 66.8 s better 117.47 | 76.2 s better 115.81 | 85.1 s better 113.70 | 95.1 s better 110.78 | 101.2 s done 110.60
+g6 full29_fk | Herblore 78 + Agility 75 + Runecrafting 60 | first slots 68>69>70>71>72>73>74>75>81 9.6 s 186.6 h, 10 plans, 110.6 h 126 steps (of the first 20: 0 under a minute, 16 twice) | 41*: 99.1 -> 97.3 (3.2 s) | 116 s
+games 1 plans anew 1 bad 0 longer 0 mean change -1.78 %, small steps 0, played after a repair 0, twice 16, slowest first plan 9.6 s, anew 3.2 s, 118 s of CPU
