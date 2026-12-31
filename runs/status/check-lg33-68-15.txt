@@ -1,0 +1,12 @@
+0 2026-12-31T14:52:27 machine 30
+CMP68 few2 35 93 449
+STAGES 5.5 s first 273.26 | 23.6 s better 235.47 | 32.7 s better 227.50 | 54.1 s better 227.10 | 71 s better 226.60 | 79.7 s better 224.14 | 88.8 s better 222.93 | 98 s better 206.42 | 102.7 s done 205.77
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 5.5 s, anew 0 s, 105 s of CPU
+CMP68 few2 35 95 449
+STAGES 5.3 s first 273.29 | 21.9 s better 238.98 | 31 s better 235.10 | 36.4 s better 229.07 | 54.7 s better 215.67 | 71.9 s better 215.17 | 81.7 s better 213.42 | 90.3 s better 211.63 | 99.4 s better 211.32 | 101.4 s done 211.32
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5.3 s, anew 0 s, 103 s of CPU
+HOP68 s99 15 82 455
+STAGES 3.9 s first 418.32 | 5.5 s first 417.98 | 45.8 s better 346.88 | 48.2 s done 346.83
+g15 st29_fk | Herblore 60 + 10000000 GP + Thieving 99 + Summoning 99 + Smithing 90 | first slots 67>75>86 3.9 s 418.3 h, 4 plans, 346.8 h 219 steps (of the first 20: 2 under a minute, 1 twice) | 3*: 346.6 -> 339.6 (2.4 s) | 1: 338.8 -> 335.8 (2 s) | in 124!: 245.3 -> 262.3 (3.9 s) | in 108: 181.3 -> 166.3 (1.4 s) | 158 s
+FOUND in 845 steps: [["same twice",39],["sold, then collected",15],["trains more than needed",2],["gloves in stock",3],["made for nobody",9]]
+games 1 plans anew 4 bad 0 longer 0 mean change -2.80 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.9 s, anew 3.9 s, 160 s of CPU
