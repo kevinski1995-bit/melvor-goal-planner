@@ -1,0 +1,20 @@
+0 2026-12-31T21:11:33 machine 7
+HOP85 s99 5 102 512
+[Goal Planner] serial TypeError: Cannot read properties of undefined (reading 'k')
+    at shifted (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:4608:68)
+    at play (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:4618:122)
+    at gather (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:4627:120)
+    at GoalSearch.serial (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:4638:271)
+    at publish (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:7351:1234)
+    at post (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:7350:35)
+    at plan (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:7406:450)
+    at eval (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:7564:424)
+STAGES 4.1 s first 316.25 | 28 s better 282.38 | 31.5 s done 282.30
+g5 real29_fk | 10000000 GP + Mining 90 + Summoning 99 + Thieving 80 | first slots 68>74>86>92 4.1 s 316.2 h, 3 plans, 282.3 h 85 steps (of the first 20: 1 under a minute, 0 twice) | 2*!: 282.0 -> 263.8 (2 s) | in 25: 242.2 -> 236.1 (2.9 s) | 1*: 235.6 -> 234.9 (1.3 s) | 1*: 234.9 -> 234.4 (1.7 s) | 88 s
+FOUND in 407 steps: [["same twice",25],["trains more than needed",2],["bought for nobody",1],["sold, then collected",6]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.75 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.1 s, anew 2.9 s, 90 s of CPU
+HOP85 kk1 3 108 512
+STAGES 1.7 s first 378.72 | 4.8 s first 378.72 | 35.5 s done 378.72
+g3 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Smithing 99 | first slots 68>87 1.7 s 378.7 h, 3 plans, 378.7 h 283 steps (of the first 20: 2 under a minute, 4 twice) | in 79! slots 87>98: 348.3 -> 364.0 (8.9 s) | 1! slots 98>93: 363.5 -> 369.7 (10.9 s) | 170! slots 93>96: 290.1 -> 302.3 (6.9 s) | in 8: 273.9 -> 264.3 (2.6 s) | 155 s
+FOUND in 1023 steps: [["same twice",91],["sold, then collected",13],["collects too much",2],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.88 %, small steps 2, played after a repair 0, twice 4, slowest first plan 1.7 s, anew 10.9 s, 156 s of CPU
