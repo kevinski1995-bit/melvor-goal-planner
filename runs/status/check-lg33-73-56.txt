@@ -1,0 +1,9 @@
+0 2026-12-31T16:49:45 machine 2
+HOP73 hard7 4 83 472
+STAGES 7.9 s first 363.66 | 26.3 s better 274.72 | 31.9 s done 273.76
+g4 st29_fk | Herblore 78 + Prayer 60 + Summoning 99 + Smithing 80 | first slots 67>68 7.9 s 363.7 h, 3 plans, 273.8 h 146 steps (of the first 20: 1 under a minute, 0 twice) | 5 slots 68>69: 273.6 -> 272.1 (2.5 s) | in 90 slots 69>79: 128.2 -> 127.5 (0.8 s) | 1 slots 79>80: 127.4 -> 127.4 (1 s) | in 15: 96.2 -> 96.1 (0.9 s) | 87 s
+FOUND in 492 steps: [["same twice",7],["earns too much",1],["sold, then collected",2],["trains more than needed",6]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.32 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.9 s, anew 2.5 s, 89 s of CPU
+CMP70 hard7 2 98 472
+STAGES 13.3 s first 733.11 | 30.4 s better 663.73 | 49.3 s better 527.11 | 74.1 s better 490.82 | 85.6 s better 478.57 | 97.5 s better 470.81 | 104.2 s done 470.76
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 13.3 s, anew 0 s, 107 s of CPU
