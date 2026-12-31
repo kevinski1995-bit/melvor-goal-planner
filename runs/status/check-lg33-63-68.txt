@@ -1,0 +1,18 @@
+0 2026-12-31T13:28:21 machine 28
+CMP63 few 12 41 428
+STAGES 5.4 s first 1180.20 | 8.8 s first 1178.00 | 80 s better 1176.91 | 106.9 s done 1176.91
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 5.4 s, anew 0 s, 109 s of CPU
+CMP63 few2 13 41 428
+STAGES 4.4 s first 146.43 | 42.4 s better 142.63 | 62.3 s better 139.60 | 79.2 s better 135.10 | 101.5 s better 135.03 | 102.7 s done 135.03
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 4.4 s, anew 0 s, 105 s of CPU
+CMP63 hb 5 42 428
+STAGES 1.5 s first 252.40 | 2.9 s first 252.30 | 6 s better 248.20 | 29.8 s better 247.97 | 46.8 s better 247.33 | 57.2 s better 247.06 | 102.1 s done 247.00
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 1.5 s, anew 0 s, 104 s of CPU
+CMP63 pairs 3 42 428
+STAGES 5.1 s first 264.48 | 70.9 s better 264.34 | 103 s done 264.30
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.1 s, anew 0 s, 105 s of CPU
+HOP63 few 10 34 428
+STAGES 1.7 s first 328.11 | 3.5 s first 327.41 | 19.9 s better 287.32 | 27.2 s better 283.63 | 36.8 s better 280.80 | 42.4 s better 280.84 | 44.7 s done 280.89
+g10 st29_fk | Herblore 90 + Thieving 99 + Mining 90 | first slots 67>74>85 1.7 s 328.1 h, 7 plans, 280.9 h 115 steps (of the first 20: 0 under a minute, 4 twice) | 1*: 280.1 -> 278.6 (2.2 s) | 18: 275.9 -> 272.5 (1.9 s) | 1: 271.3 -> 270.5 (1.8 s) | 100 s
+FOUND in 422 steps: [["same twice",1],["collects too much",6],["earns too much",4],["sold, then collected",2],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.68 %, small steps 0, played after a repair 0, twice 4, slowest first plan 1.7 s, anew 2.2 s, 101 s of CPU
