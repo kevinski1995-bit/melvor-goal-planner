@@ -1,0 +1,18 @@
+0 2026-12-31T12:33:06 machine 34
+ROAM 34
+g34 mast_Salmon50 step 23 of 32 pools | 1000000 GP | first 1.9 s 7.4 h, 4 plans, 7.4 h 3 steps | 2: 7.0 -> 7.0 (0.2 s) | 13 s
+g106 kko pools | pool Cooking 7750000 | first 2.1 s 64.2 h, 4 plans, 64.2 h 18 steps | 3!: 63.8 -> 63.8 (0.3 s) | in 0: 63.5 -> 63.5 (0.2 s) | 17 s
+g178 kko | Attack 60 + own astro:Ameria:u0:4 | first 2 s 45.5 h, 3 plans, 45.0 h 37 steps (of the first 20: 2 under a minute, 0 twice) | in 2: 45.0 -> 45.0 (0.4 s) | 1: 44.9 -> 44.9 (0.5 s) | 41 s
+g250 item_Amulet_of_Magic step 31 of 36 pools | 5000000 GP | first 2.3 s 22.2 h, 3 plans, 22.2 h 17 steps | in 0*!: 22.2 -> 22.4 (1.1 s) | 6*: 22.0 -> 22.0 (0.7 s) | 18 s
+FOUND in 213 steps: [["trains more than needed",5],["same twice",8]]
+games 4 plans anew 7 bad 0 longer 0 mean change -0.01 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.3 s, anew 1.1 s, 91 s of CPU
+HOPS farmkko 2 22
+STAGES 3.9 s first 353.61 | 6 s first 353.57 | 12.5 s better 345.86 | 17.1 s better 315.18 | 45.1 s done 314.91
+g2 st29_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 67>81 3.9 s 353.6 h, 5 plans, 314.9 h 244 steps (of the first 20: 2 under a minute, 2 twice) | 336 slots 81>82: 136.5 -> 136.2 (3.2 s) | 12*: 133.2 -> 133.2 (2.1 s) | 78 s
+FOUND in 342 steps: [["same twice",42],["collects too much",2],["sold, then collected",1]]
+games 1 plans anew 2 bad 0 longer 0 mean change -0.13 %, small steps 2, played after a repair 0, twice 2, slowest first plan 3.9 s, anew 3.2 s, 80 s of CPU
+GAP88 allfarm 10 51 398
+STAGES 5.7 s first 439.79 | 8.9 s first 435.38 | 14.4 s better 411.93 | 46.5 s done 411.91
+g10 st29_fk | all 80 | first slots 67>87 5.7 s 439.8 h, 4 plans, 411.9 h 495 steps (of the first 20: 2 under a minute, 0 twice) | 4*: 411.8 -> 411.9 (2.6 s) | 1*!: 411.9 -> 414.9 (2.9 s) | in 143*: 328.6 -> 329.6 (3 s) | 110 s
+FOUND in 1772 steps: [["bank over full",4],["names what is not there",2],["same twice",38],["collects too much",14],["sold, then collected",3],["made for nobody",9],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.11 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.7 s, anew 3 s, 112 s of CPU
