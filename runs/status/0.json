@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:01",
+ "time": "2026-12-31T10:06",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 6.1,
- "free": 8.7,
+ "load": 4.9,
+ "free": 7,
  "plans": [
-  "10:00:01 cook30     2.351 -> 2.351 h 15 blocks 5930 near 2.4",
-  "10:00:14 cook60     11.057 -> 11.057 h 34 blocks 929",
-  "10:00:44 cook70     23.655 -> 23.655 h 48 blocks 958"
+  "10:03:43 fire10     0.084 -> 0.084 h 2 blocks 32544 near 0.1",
+  "10:03:50 item_Fine_Poison_Powder 44.328 -> 44.225 h 136 blocks 21",
+  "10:04:21 fire20     0.244 -> 0.244 h 8 blocks 12397"
  ]
 }
