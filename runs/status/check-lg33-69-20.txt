@@ -1,0 +1,55 @@
+0 2026-12-31T15:33:44 machine 2
+CMP69 near2 3 96 456
+STAGES 22.4 s first 6163.93 | 53.4 s first 6174.19 | 170 s done 6150.72
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 12, slowest first plan 22.4 s, anew 0 s, 173 s of CPU
+CMP69 few2 13 96 456
+STAGES 4.2 s first 146.43 | 33.9 s better 139.87 | 95.4 s better 139.78 | 103.2 s done 139.78
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 4.2 s, anew 0 s, 105 s of CPU
+CMP69 near2 6 97 456
+STAGES 7.8 s first 1610.15 | 10.7 s first 1608.92 | 18.5 s better 1562.28 | 59.6 s better 1557.82 | 119.8 s done 1557.74
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 7.8 s, anew 0 s, 122 s of CPU
+CMP69 few2 16 97 456
+STAGES 21.1 s first 1275.79 | 25.9 s first 1273.96 | 56.7 s better 1272.98 | 99.1 s better 1264.13 | 106.3 s done 1264.13
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 21.1 s, anew 0 s, 108 s of CPU
+HOP69 herbfarm3 2 90 457
+CHAP ["fill4",334.47,90.5,"rest late"]
+STAGES 5.5 s first 334.67 | 19 s better 334.47 | 34 s done 334.30
+g2 real29b_farm2 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Herblore 80 | first slots 68>72>78>79>91 5.5 s 334.7 h, 3 plans, 334.3 h 236 steps (of the first 20: 1 under a minute, 3 twice) | 247: 236.5 -> 236.5 (1.8 s) | 9: 218.3 -> 217.8 (1.9 s) | 28*: 161.0 -> 161.0 (1.4 s) | 12*: 155.2 -> 155.3 (1.4 s) | 86 s
+FOUND in 518 steps: [["same twice",48],["sold, then collected",4],["gloves in stock",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.04 %, small steps 1, played after a repair 0, twice 3, slowest first plan 5.5 s, anew 1.9 s, 88 s of CPU
+CUT69 a5_131 1/6 877
+plan true 839.26 h 876 genes waits 
+K 20 rest 829.34 mended 828.93 whilst 828.93 waits 0 -> 0 0 ms ok 828.93
+K 80 rest 802.51 mended 801.93 whilst 801.93 waits 0 -> 0 4 ms ok 801.93
+K 140 rest 788.03 mended 787.10 whilst 787.10 waits 0 -> 0 2 ms ok 787.10
+K 200 rest 718.51 mended 716.82 whilst 716.82 waits 0 -> 0 0 ms ok 716.82
+K 260 rest 695.77 mended 693.78 whilst 693.78 waits 0 -> 0 1 ms ok 693.78
+K 320 rest 629.05 mended 627.42 whilst 627.42 waits 0 -> 0 0 ms ok 627.42
+K 380 rest 585.63 mended 584.09 whilst 584.09 waits 0 -> 0 4 ms ok 584.09
+K 440 rest 487.96 mended 487.97 whilst 487.97 waits 0 -> 0 0 ms ok 487.97
+K 500 rest 430.09 mended 433.67 whilst 433.67 waits 0 -> 0 0 ms ok 433.67
+K 560 rest 368.61 mended 367.36 whilst 367.36 waits 0 -> 0 0 ms ok 367.36
+K 620 rest 302.73 mended 299.43 whilst 299.43 waits 0 -> 0 0 ms ok 299.43
+K 680 rest 216.37 mended 213.50 whilst 213.50 waits 0 -> 0 0 ms ok 213.50
+K 740 rest 129.98 mended 128.91 whilst 128.91 waits 0 -> 0 0 ms ok 128.91
+K 800 rest 71.75 mended 70.82 whilst 70.82 waits 0 -> 0 0 ms ok 70.82
+K 860 rest 28.08 mended 27.95 whilst 27.95 waits 0 -> 0 0 ms ok 27.95
+SUM 15 cuts, 0 shorter; mended -0.38 % -> whilst -0.38 % longer than the rest, 1 ms each
+CUT69 k8_170 4/6 910
+plan true 1406.18 h 910 genes waits 
+K 50 rest 1392.95 mended 1393.13 whilst 1393.13 waits 0 -> 0 0 ms ok 1393.13
+K 110 rest 1376.26 mended 1377.54 whilst 1377.54 waits 0 -> 0 2 ms ok 1377.54
+K 170 rest 1359.15 mended 1362.95 whilst 1362.95 waits 0 -> 0 0 ms ok 1362.95
+K 230 rest 1333.97 mended 1336.26 whilst 1336.26 waits 0 -> 0 0 ms ok 1336.26
+K 290 rest 1311.05 mended 1313.66 whilst 1313.66 waits 0 -> 0 0 ms ok 1313.66
+K 350 rest 1261.14 mended 1262.61 whilst 1262.61 waits 0 -> 0 0 ms ok 1262.61
+K 410 rest 1122.98 mended 1123.04 whilst 1123.04 waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 470 rest 1015.74 mended 1016.12 whilst 1016.12 waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 530 rest 834.13 mended 834.59 whilst 834.59 waits 0 -> 0 0 ms ok 834.59
+K 590 rest 822.81 mended 823.51 whilst 823.51 waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 650 rest 774.96 mended 777.29 whilst 777.29 waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 710 rest 664.03 mended 653.91 whilst 653.91 waits 0 -> 0 0 ms ok 653.91
+K 770 rest 154.97 mended 154.12 whilst 154.12 waits 0 -> 0 0 ms ok 154.12
+K 830 rest 99.71 mended 99.11 whilst 99.11 waits 0 -> 0 3 ms ok 99.11
+K 890 rest 16.18 mended 16.02 whilst 16.02 waits 0 -> 0 0 ms ok 16.02
+SUM 15 cuts, 0 shorter; mended -0.15 % -> whilst -0.15 % longer than the rest, 0 ms each
