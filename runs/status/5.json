@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T18:03",
- "stage": "check",
+ "time": "2026-12-31T18:08",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 4.5,
- "free": 14,
+ "jobs": 1,
+ "load": 6.7,
+ "free": 10,
  "plans": [
-  "17:00:32 wc10       0.092 -> 0.092 h 3 blocks 11456",
-  "17:01:24 thiev80    50.389 -> 50.367 h 147 blocks 866  50.4",
-  "17:02:02 mast_TreeBalance50 20.702 -> 19.724 h 56 blocks 705 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays"
+  "18:06:47 mast_TreeClimb50 28.454 -> 27.960 h 81 blocks 179",
+  "18:07:05 wc30       0.838 -> 0.838 h 9 blocks 4285 near 0.8",
+  "18:07:07 wc50       4.839 -> 4.839 h 13 blocks 4153  4.8"
  ]
 }
