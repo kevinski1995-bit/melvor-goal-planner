@@ -130,9 +130,14 @@ export async function setup(ctx) {
     const h = p.blocks.slice(p.ptr, p.ptr + 2).map((b) => b.hold), next = p.blocks.slice(p.ptr).find((b) => b.cond && b.cond.t === 'gp'); if (h.length && h.every((x) => x >= 0)) return { free: game.gp.amount - Math.max(...h, goal), aim: next ? next.cond.qty : goal, need, lack }      // hold: what has to be there at the start of a step so that the rest goes as planned
     for (const b of p.blocks.slice(p.ptr)) { if (b.cond && b.cond.t === 'gp') return { free: left - b.cond.qty, aim: b.cond.qty, need, lack }; if (b.k === 'buy') left -= b.gp || 0 } return { free: p.part ? 0 : left, aim: goal, need }
   }
+  /* how much longer the goals take when n GP are given away now, as a part of the time that is left. The pace is that up to the next step for GP: what is missing for it by the time until it is done. Without goals nothing takes longer, but the player may save for something: a tenth of what is there. null: not known now */
+  function strain(n) {
+    const p = S.plan, l = p ? p.blocks.slice(p.ptr) : [], b = budget(); if (!l.length) return S.goals.some((g) => !g.done) ? null : n / Math.max(1, game.gp.amount); if (!b || p.rough) return null
+    let all = 0, till = null; l.forEach((x, i) => { const dt = (x.dt || 0) * (i || !p.base ? 1 : 1 - (G.progress(x, p.base).part || 0)); all += dt; if (till === null && x.cond && x.cond.t === 'gp') till = all }); return till === null || !(b.lack > 0) ? 0 : all > 0 ? n / b.lack * till / all : null
+  }
   /* how many pieces of an item the goals and the steps from here on use */
   function want(id) { if (!S.plan && S.goals.some((g) => !g.done)) return Infinity; let n = 0; for (const g of S.goals) if (g.t === 'item' && g.item === id) n += g.qty; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { for (const [i, q] of (b.needs || []).concat(b.cost || [], b.herbs || [])) if (i === id) n += q; if (b.cond && b.cond.t === 'item' && b.cond.item === id) n = Math.max(n, b.cond.qty) } return S.plan && S.plan.part ? Infinity : n }
-  const town = createTown({ S, G, budget, share: () => +get('town', '0') / 100, keep: () => Math.max(0, +get('keep', 0) || 0), want, chores: () => auto.chores(get('casual', false) === true, want), changed: () => { save(); ui && ui.town() } })
+  const town = createTown({ S, G, budget, strain, share: () => +get('town', '0') / 100, keep: () => Math.max(0, +get('keep', 0) || 0), want, chores: () => auto.chores(get('casual', false) === true, want), changed: () => { save(); ui && ui.town() } })
   /* all goals can be reached in the middle of a block, for example by a better drop than expected */
   function met() { if (!S.goals.length) return false; const st = G.stock(); return G.plain(S.goals).every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
@@ -188,5 +193,5 @@ export async function setup(ctx) {
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }
     ready_ = true; setInterval(beat, 1000)
   })
-  ctx.api({ state: () => S, act, farm, town, budget, want, chores: (items) => auto.chores(items, want), progress: G.progress, baseline: G.baseline })
+  ctx.api({ state: () => S, act, farm, town, budget, strain, want, chores: (items) => auto.chores(items, want), progress: G.progress, baseline: G.baseline })
 }

@@ -1,10 +1,10 @@
 /* Township beside the plan, a lane of its own: heals, repairs, builds and sells what is left over, once per hour of the town. It never becomes a step.
    The goals come first: it spends what the plan does not need, what the town has earned itself, and a small share of what comes in, so that a small town can begin.
    All numbers come from the game (buildings, costs, bonuses), so expansions count as well. The weights in W were found by simulating towns from level 1 to 99 */
-const W = { k: 1.29, cut: 0.000945, res: 0.293, H: 41, V: 0.523, G: 0.0925, edu: 0.419, look: 5 }, DAYS = 3, HOLD = 720, GIFT = 1e6      // with about a million GP a town of level 15 or more gets its first trading post and pays for all the rest itself
+const W = { k: 1.29, cut: 0.000945, res: 0.293, H: 41, V: 0.523, G: 0.0925, edu: 0.419, look: 5 }, DAYS = 3, HOLD = 720, GIFT = 1e6, SLOW = 0.02, WEALTH = 0.1      // with about a million GP a town of level 15 or more gets its first trading post and pays for all the rest itself
 /* what brings GP but nothing for the growth, in this order: cheaper repairs, better prices of the trader, worship, taxes. Anything the list does not name comes last */
 const RANK = (b, p) => (b.id === 'melvorF:Farmers_Market' ? 0 : b.id === POST ? 1 : p.worship > 0 ? 2 : b.id === 'melvorF:Cemetery' ? 3 : b.id === HALL ? 4 : 5), POST = 'melvorF:Trading_Post', HALL = 'melvorF:Town_Hall', GP = 'melvorF:GP', CASH = 0
-export function createTown({ S, G, budget, share, keep, want = () => 0, chores = () => false, changed, now = () => Date.now() }) {
+export function createTown({ S, G, budget, strain = () => null, share, keep, want = () => 0, chores = () => false, changed, now = () => Date.now() }) {
   const T = () => game.township, own = () => (S.town ||= { on: false, pot: 0, spent: 0, earned: 0, at: null }), on = () => !!(S.town && S.town.on)
   const there = () => { const t = T(); return !!(t && t.isUnlocked && t.townData && t.townData.townCreated && t.biomes.size > 0) }
   const raw = (r) => r.type !== CASH && r.storageType === 'Normal', ground = (b) => !(b.abyssalTier > 0)
@@ -135,11 +135,18 @@ export function createTown({ S, G, budget, share, keep, want = () => 0, chores =
   function tick() {
     if (!on() || !there()) return; const t = T(), o = own(); taxes()
     if (at !== t.totalTicks) { if (at >= 0 && t.totalTicks > at) o.sold = (o.sold || 0) * 0.95 + made * 0.05; made = 0; mend = Math.max(1000, game.gp.amount / 1000) }
-    if (at !== t.totalTicks || now() - since > EVERY) { at = t.totalTicks; since = now(); stage = 1; heal() } else if (!stage && next && next.poor && purse().all > 1.05 * had) stage = 2; if (!stage) return
+    if (at !== t.totalTicks || now() - since > EVERY) { at = t.totalTicks; since = now(); stage = 1; heal(); const z = start(); if (z && z.ok) { give(); at = t.totalTicks; o.took = Date.now() } } else if (!stage && next && next.poor && purse().all > 1.05 * had) stage = 2; if (!stage) return
     if (stage === 1) { if (!repair(3)) stage = 2; return } if (book(chores)) return      // casual tasks that are met: what they bring belongs to the town
     const m = read(), c = choose(m, purse().all); next = c; if (c.e && build(c.e, c.n) > 0) return
     had = purse().all; trade(m, c.poor); stage = 0; rate = income(); const z = t.townData.season; if (z && z.order < 4) (o.year ||= {})[z.id] = Math.round(rate); changed()
   }
+  /* the money to start with, once for each town and only as long as it has no trading post: taken without being asked as soon as the goals take at most SLOW longer for it (kko 31.12.), and only from what the next steps do not pay. Not where the player gave it by hand (`given`; before 0.5.40 seen from what the town spent beyond its own) */
+  const asks = () => on() && !trades() && purse().all < GIFT * 0.7, had_ = (o) => !!(o.given || o.pot + o.spent - o.earned > GIFT / 2)
+  function start() {
+    const o = own(); if (!asks() || had_(o)) return null; const b = budget(), s = b ? strain(GIFT) : null, idle = !S.goals.some((g) => !g.done), short = b ? Math.max(0, GIFT + keep() + (b.need || 0) - game.gp.amount) : null
+    return { slow: s, idle, short, ok: s !== null && s <= (idle ? WEALTH : SLOW) && short === 0 }
+  }
+  const give = (n = GIFT) => { const o = own(); o.pot = Math.max(0, o.pot) + n; o.gift = (o.gift || 0) + n; o.given = true; at = -1; changed() }
   /* for the planner: [[second from now, GP per hour], ..], taxes less repairs as the mean of the four seasons. Empty as long as the town builds with what it earns */
   function flow() {
     if (!there() || on() && (!next || next.first)) return []; const t = T(), of = (z) => (z && z.stats && z.stats.modifiers || []).reduce((n, m) => n + (m.modifier && /:townshipGPProduction$/.test(m.modifier.id) ? m.value : 0), 0), tax = t.getGPGainRate(), m = 100 + game.modifiers.townshipGPProduction, l = t.seasons.filter((z) => z.order < 4), y = on() && own().year || {}
@@ -150,7 +157,7 @@ export function createTown({ S, G, budget, share, keep, want = () => 0, chores =
   function look() {
     if (!there()) return null; const t = T(), o = own(), e = next && next.first && next.first.n < next.first.max ? next.first : null, wait = []; let gp = 0
     if (e) { for (const [r, q] of e.c.m) if (r.amount < q) wait.push([r, q - r.amount, r.generation > 0 ? (q - r.amount) / r.generation * 3600 : Infinity]); gp = Math.max(0, e.c.gp + (e.b.id === POST && !trades() ? 0 : reserve()) - purse().all) }
-    return { on: on(), level: t.level, pop: t.currentPopulation, health: t.townData.health, tax: t.getGPGainRate(), net: (on() ? rate : income()) + (on() ? o.sold || 0 : 0), spent: o.spent, earned: o.earned, pot: Math.max(0, Math.min(o.pot, game.gp.amount)), ask: on() && !trades() && purse().all < GIFT * 0.7, next: e, wait, gp, busy: stage > 0 }
+    return { on: on(), level: t.level, pop: t.currentPopulation, health: t.townData.health, tax: t.getGPGainRate(), net: (on() ? rate : income()) + (on() ? o.sold || 0 : 0), spent: o.spent, earned: o.earned, pot: Math.max(0, Math.min(o.pot, game.gp.amount)), ask: asks(), start: start(), took: o.took || null, next: e, wait, gp, busy: stage > 0 }
   }
-  return { GIFT, give(n = GIFT) { own().pot = Math.max(0, own().pot) + n; own().gift = (own().gift || 0) + n; at = -1; changed() }, there, on, tick, look, income, flow, pays, set(v) { const o = own(); o.on = v; o.at = v ? T().totalTicks : null; at = -1; stage = 0; next = null; seen = null; changed() } }
+  return { GIFT, SLOW, WEALTH, give, there, on, tick, look, income, flow, pays, set(v) { const o = own(); o.on = v; o.at = v ? T().totalTicks : null; at = -1; stage = 0; next = null; seen = null; changed() } }
 }
