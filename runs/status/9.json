@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T14:53",
- "stage": "check",
+ "time": "2026-12-31T14:58",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 3.3,
- "free": 11.2,
+ "jobs": 1,
+ "load": 5.2,
+ "free": 8.2,
  "plans": [
-  "14:40:39 pool_Smithing_10 17.964 -> 17.672 h 27 blocks 1234",
-  "14:42:48 item_Poison_Essence 651.915 -> 649.561 h 469 blocks 53 | tidy 0.80/15 unload 0.73/11 stretch 0.34/18 forgo 0.26/16 kitchen 0.13/4 sooner 0.10/15 invest 0.00/18 omit 0.00/15 coins 0.00/0 relay 0.00/6 later 0.00/6",
-  "14:43:00 item_Desecrated_Bones 881.154 -> 880.608 h 502 blocks 21 | stretch 0.27/22 kitchen 0.03/4 forgo 0.03/15 guards 0.01/2 tidy 0.01/15 looks 0.00/11 invest 0.00/18 relay 0.00/7 hoist 0.00/15 trim 0.00/1 sooner 0.00/"
+  "14:55:36 round 0: 594 goals, 30 s each",
+  "14:56:28 pool_Smithing_25 33.325 -> 27.517 h 71 blocks 427 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "14:58:13 item_Spiked_Shell_Ring 1043.832 -> 1041.674 h 521 blocks 27 | stretch 1.37/15 tidy 0.76/10 trim 0.02/1 later 0.01/8 looks 0.00/14 omit 0.00/16 hoist 0.00/16 forgo 0.00/16 unload 0.00/11 invest 0.00/15 guards 0.0"
  ]
 }
