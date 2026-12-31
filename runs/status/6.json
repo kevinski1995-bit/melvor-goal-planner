@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T09:18",
- "stage": "check",
+ "time": "2026-12-31T09:23",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.7,
- "free": 12.8,
+ "jobs": 1,
+ "load": 6,
+ "free": 9.8,
  "plans": [
-  "08:45:16 craft30    0.957 -> 0.957 h 7 blocks 1465",
-  "08:45:30 mast_Raw_Salmon99 36.683 -> 36.683 h 16 blocks 1634",
-  "08:48:11 fletch90   90.318 -> 90.208 h 74 blocks 339  90.3 | tidy 0.09/9 sooner 0.02/50 strive 0.00/19 anneal 0.00/15 coins 0.00/0 looks 0.00/0 kitchen 0.00/0 omit 0.00/15 relay 0.00/3 invest 0.00/15 later 0.00/2 forgo 0"
+  "09:22:52 craft80    19.628 -> 19.628 h 102 blocks 107",
+  "09:23:04 craft90    38.989 -> 38.980 h 100 blocks 1062",
+  "09:23:11 mast_Raw_Seahorse99 46.302 -> 46.290 h 28 blocks 5673  46.3"
  ]
 }
