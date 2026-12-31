@@ -1,0 +1,6 @@
+0 2026-12-31T21:01:21 machine 8
+HOP85 few 0 104 512
+STAGES 3.1 s first 354.85 | 5.5 s first 354.78 | 37.3 s done 353.77
+g0 real29b_farm2 | Herblore 99 + Fishing 99 | first slots 68>74>82 3.1 s 354.8 h, 3 plans, 353.8 h 167 steps (of the first 20: 1 under a minute, 2 twice) | 1*!: 353.6 -> 357.0 (10.8 s) | in 43*: 338.2 -> 337.0 (2.8 s) | 24: 322.2 -> 322.0 (2.6 s) | 3*: 321.2 -> 321.1 (2.3 s) | 110 s
+FOUND in 626 steps: [["same twice",3],["collects too much",7],["earns too much",5],["trains more than needed",8],["part of a piece",3],["made for nobody",4],["sold, then collected",1],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.10 %, small steps 1, played after a repair 0, twice 2, slowest first plan 3.1 s, anew 10.8 s, 111 s of CPU
