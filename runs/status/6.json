@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T22:25",
- "stage": "plans",
+ "time": "2026-12-31T22:30",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.8,
- "free": 5.3,
+ "jobs": 3,
+ "load": 9.9,
+ "free": 14.3,
  "plans": [
-  "22:21:39 all90      879.175 -> 879.141 h 842 blocks 108 | tidy 0.03/75 stretch 0.01/84 later 0.00/57 forgo 0.00/139 looks 0.00/76 hoist 0.00/17 relay 0.00/1 trim 0.00/2 sooner 0.00/108 coins 0.00/0 omit 0.00/46 invest 0.",
   "22:22:43 craft99m   872.540 -> 872.485 h 218 blocks 203 | ladder 0.04/15 shift 0.01/15 spread 0.00/15 omit 0.00/7 strive 0.00/15 forgo 0.00/2 looks 0.00/1 kitchen 0.00/0 unload 0.00/0 sooner 0.00/16 hoist 0.00/3 guards 0",
-  "22:23:53 mast_ALovelyJog99 123.680 -> 123.647 h 20 blocks 2173 | sooner 0.02/42 strive 0.01/31 invest 0.00/29 hoist 0.00/1 unload 0.00/0 omit 0.00/0 kitchen 0.00/0 looks 0.00/0 anneal 0.00/30 guards 0.00/0 relay 0.00/0 f"
+  "22:23:53 mast_ALovelyJog99 123.680 -> 123.647 h 20 blocks 2173 | sooner 0.02/42 strive 0.01/31 invest 0.00/29 hoist 0.00/1 unload 0.00/0 omit 0.00/0 kitchen 0.00/0 looks 0.00/0 anneal 0.00/30 guards 0.00/0 relay 0.00/0 f",
+  "22:25:21 fire99m    803.221 -> 801.891 h 173 blocks 494  802.7 | tidy 0.35/10 strive 0.24/15 shift 0.08/17 hoist 0.05/7 sooner 0.04/16 omit 0.03/2 looks 0.02/2 later 0.01/6 invest 0.00/16 ladder 0.00/15 rotate 0.00/16 tr"
  ]
 }
