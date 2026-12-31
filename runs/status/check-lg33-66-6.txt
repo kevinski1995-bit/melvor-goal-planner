@@ -1,0 +1,17 @@
+0 2026-12-31T14:24:25 machine 6
+CMP66 hard7 3 45 441
+STAGES 4.3 s first 458.50 | 10.1 s first 459.03 | 26.6 s better 458.42 | 55 s better 455.34 | 85.7 s better 454.72 | 104.6 s better 450.50 | 107.3 s done 450.50
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 8, slowest first plan 4.3 s, anew 0 s, 110 s of CPU
+CMP66 few2 33 45 441
+STAGES 2.8 s first 372.80 | 10 s first 378.18 | 35.6 s better 364.37 | 56.7 s better 355.11 | 101.6 s done 354.96
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 8, slowest first plan 2.8 s, anew 0 s, 104 s of CPU
+HOP66 few2 3 76 441
+STAGES 2.7 s first 487.71 | 4.2 s first 487.70 | 37.1 s better 430.33 | 47 s done 427.09
+g3 st29_fk | Herblore 99 + Crafting 60 + Prayer 80 + Firemaking 70 | first slots 67>78 2.7 s 487.7 h, 4 plans, 427.1 h 214 steps (of the first 20: 3 under a minute, 1 twice) | 27* slots 78>79: 421.1 -> 410.0 (2.7 s) | 4: 408.3 -> 407.7 (2.5 s) | 24!: 400.8 -> 404.4 (4.3 s) | 116 s
+FOUND in 839 steps: [["same twice",5],["collects too much",15],["earns too much",4],["sold, then collected",17],["trains more than needed",12],["made for nobody",8],["tiny step",4]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.93 %, small steps 3, played after a repair 0, twice 1, slowest first plan 2.7 s, anew 4.3 s, 117 s of CPU
+HOP66 hb 5 78 441
+STAGES 1.3 s first 252.40 | 2.7 s first 252.29 | 5.7 s better 248.08 | 29.9 s better 247.86 | 38.7 s better 246.96 | 40.9 s done 246.96
+g5 st29_fk | Herblore 95 | first slots 67>74>82 1.3 s 252.4 h, 6 plans, 247.0 h 123 steps (of the first 20: 3 under a minute, 0 twice) | 6*: 245.3 -> 245.6 (2.2 s) | in 2: 240.7 -> 240.2 (2 s) | in 8*!: 236.6 -> 237.1 (2.5 s) | 93 s
+FOUND in 487 steps: [["collects too much",8],["earns too much",4],["trains more than needed",11],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.04 %, small steps 3, played after a repair 0, twice 0, slowest first plan 1.3 s, anew 2.5 s, 96 s of CPU
