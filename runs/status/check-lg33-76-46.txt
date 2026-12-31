@@ -1,0 +1,6 @@
+0 2026-12-31T17:43:55 machine 10
+HOP76 s99 10 82 479
+STAGES 7 s first 305.31 | 33.2 s better 294.30 | 36.1 s done 295.30
+g10 real29b_fk | Firemaking 99 + Summoning 99 + 10000000 GP + Smithing 70 + Ranged 70 | first slots 68>69>71>75>78 7 s 305.3 h, 3 plans, 295.3 h 233 steps (of the first 20: 3 under a minute, 1 twice) | 63! slots 78>75: 264.4 -> 257.3 (9.3 s) | 39*: 175.9 -> 162.0 (1.4 s) | 6*!: 161.1 -> 187.6 (6.5 s) | in 4!: 186.4 -> 188.8 (5.2 s) | 148 s
+FOUND in 796 steps: [["same twice",61],["tiny step",2],["sold, then collected",21],["trains more than needed",12],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.98 %, small steps 3, played after a repair 0, twice 1, slowest first plan 7 s, anew 9.3 s, 149 s of CPU
