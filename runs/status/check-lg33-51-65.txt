@@ -1,0 +1,18 @@
+0 2026-12-31T10:24:42 machine 11
+CMP51 few2 23 41 415h
+ST 3.1 bare 1.4 - -> 501.76
+ST 3.5 clean 0.1 501.76 -> 501.76
+ST 6.1 shed 1.2 501.63 -> 501.63
+ST 7.3 excess 1.2 501.63 -> 497.34
+ST 40.2 beside 32.9 497.34 -> 458.44
+GR 59 sow 458.01 -> 458.01 14.8 s
+GR 64 sow 458.00 -> 425.06 3.7 s
+GR 66 excess 425.06 -> 419.86 2.2 s
+GR 80 sow 419.86 -> 419.71 13.5 s
+GR 91 sow 419.16 -> 419.16 9.6 s
+GR 93 excess 419.16 -> 419.04 0.8 s
+GR 98 outset 419.18 -> 419.73 4.8 s
+GR 99 excess 419.73 -> 419.43 0.5 s
+GR 101 excess 418.98 -> 418.61 0.7 s
+STAGES 2.6 s first 501.76 | 4.2 s first 501.63 | 43.1 s better 456.74 | 81 s better 417.97 | 99.9 s better 417.82 | 103.4 s done 417.44
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2.6 s, anew 0 s, 105 s of CPU

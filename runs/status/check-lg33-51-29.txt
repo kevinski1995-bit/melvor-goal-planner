@@ -1,0 +1,29 @@
+0 2026-12-31T10:26:50 machine 11
+CMP51 few 5 41 415h
+ST 12.6 bare 11.0 - -> 1292.62
+ST 14.9 clean 1.9 1292.62 -> 1292.62
+ST 20.4 shed 2.9 1292.58 -> 1292.58
+ST 24.7 excess 4.3 1292.58 -> 1290.80
+ST 54.8 full 30.1 1290.80 -> 1290.03
+GR 67 excess 1291.31 -> 1290.28 6.3 s
+GR 70 excess 1290.28 -> 1290.23 2.7 s
+GR 96 sow 1290.23 -> 1255.12 26.3 s
+GR 103 excess 1253.26 -> 1251.00 1.9 s
+STAGES 12.3 s first 1292.62 | 16.8 s first 1292.58 | 60 s better 1287.64 | 100 s better 1249.94 | 112.9 s done 1248.84
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 12.3 s, anew 0 s, 115 s of CPU
+CMP51 dark3 18 41 415h
+ST 3.5 bare 1.8 - -> 498.29
+ST 4.2 clean 0.4 498.29 -> 497.55
+ST 6.5 shed 0.6 497.60 -> 496.57
+ST 10.7 excess 4.2 496.57 -> 493.97
+ST 19.1 full 8.4 493.97 -> 493.21
+ST 40.7 mix1 17.8 488.09 -> 488.09
+ST 59.1 mix2 18.4 488.09 -> 488.09
+ST 74.1 mix3 15.0 488.09 -> 488.09
+GR 81 excess 489.97 -> 486.19 6.5 s
+GR 81 defer 486.19 -> 486.08 0.0 s
+GR 82 excess 486.08 -> 486.07 1.7 s
+GR 98 sow 486.08 -> 486.08 12.1 s
+GR 101 outset 486.08 -> 488.27 2.7 s
+STAGES 3 s first 498.29 | 5.2 s first 497.60 | 22.1 s better 488.09 | 85.2 s better 484.35 | 102.7 s done 484.35
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 3 s, anew 0 s, 105 s of CPU
