@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T18:23",
- "stage": "check",
+ "time": "2026-12-31T18:28",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 5.3,
- "free": 13.2,
+ "jobs": 1,
+ "load": 4.4,
+ "free": 12.6,
  "plans": [
-  "18:03:22 fletch80   45.908 -> 45.908 h 44 blocks 696",
-  "18:06:09 item_Stormsnap 263.812 -> 262.165 h 223 blocks 102  263.7 | stretch 0.91/21 strive 0.31/17 coins 0.13/12 omit 0.10/11 sooner 0.08/15 tidy 0.04/14 hoist 0.00/14 looks 0.00/8 guards 0.00/0 relay 0.00/5 invest 0.00",
-  "18:06:39 craft30    0.957 -> 0.957 h 7 blocks 1319"
+  "18:06:39 craft30    0.957 -> 0.957 h 7 blocks 1319",
+  "18:27:58 round 0: 594 goals, 30 s each",
+  "18:28:30 craft40    2.031 -> 2.031 h 14 blocks 1052"
  ]
 }
