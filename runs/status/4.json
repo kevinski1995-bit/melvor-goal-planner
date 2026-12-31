@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T06:12",
- "stage": "check",
+ "time": "2026-12-31T06:17",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.1,
- "free": 5,
+ "jobs": 1,
+ "load": 6,
+ "free": 7.7,
  "plans": [
-  "06:04:45 mast_Mithril_Helmet50 6.061 -> 6.057 h 27 blocks 1527",
-  "06:05:10 all99m     5910.363 -> 5907.450 h 3050 blocks 33 | trim 1.57/76 tidy 0.49/77 unload 0.26/63 looks 0.24/78 rungs 0.20/75 stretch 0.03/85 omit 0.00/75 relay 0.00/0 guards 0.00/75 later 0.00/75 invest 0.00/77 hoist",
-  "06:06:25 item_Tough_Shell 841.235 -> 840.290 h 425 blocks 49  841.2 | stretch 0.57/16 trim 0.16/2 unload 0.10/11 tidy 0.06/15 sooner 0.03/15 forgo 0.00/16 relay 0.00/11 hoist 0.00/15 invest 0.00/17 guards 0.00/0 coins 0."
+  "06:15:39 mast_Mithril_Javelin_Heads50 6.498 -> 6.479 h 37 blocks 745",
+  "06:17:25 item_Warlock_Amulet 417.470 -> 408.290 h 213 blocks 198 | hoist 3.99/12 stretch 1.85/19 omit 1.16/8 coins 0.91/12 tidy 0.71/13 forgo 0.29/11 strive 0.16/15 invest 0.08/15 sooner 0.02/15 relay 0.01/2 looks 0.00/1",
+  "06:17:47 item_Deadeye_Amulet 387.880 -> 387.488 h 234 blocks 59  387.8 | sooner 0.09/15 tidy 0.09/13 coins 0.03/5 unload 0.03/11 hoist 0.03/8 strive 0.03/17 kitchen 0.02/1 forgo 0.01/11 omit 0.00/12 later 0.00/1 trim 0.0"
  ]
 }
