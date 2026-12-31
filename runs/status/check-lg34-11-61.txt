@@ -1,0 +1,6 @@
+0 2026-12-31T21:06:15 machine 10
+HOP85 few 2 104 512
+STAGES 2.5 s first 319.42 | 4.6 s first 315.60 | 34 s better 291.93 | 36.5 s done 291.97
+g2 real29b_farm2 | Herblore 90 + Thieving 99 + Mining 90 | first slots 68>74>82 2.5 s 319.4 h, 4 plans, 292.0 h 137 steps (of the first 20: 0 under a minute, 1 twice) | 1: 291.7 -> 291.6 (3 s) | 4*: 291.5 -> 283.1 (2.8 s) | 3 slots 82>91: 283.0 -> 282.2 (1.6 s) | 24!: 256.5 -> 254.3 (2.4 s) | 103 s
+FOUND in 477 steps: [["tiny step",2],["collects too much",7],["earns too much",4],["trains more than needed",2],["gloves in stock",2],["made for nobody",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.80 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2.5 s, anew 3 s, 105 s of CPU
