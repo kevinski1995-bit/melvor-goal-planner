@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T08:38",
- "stage": "check",
+ "time": "2026-12-31T08:43",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 6.5,
- "free": 5.1,
+ "jobs": 1,
+ "load": 6.4,
+ "free": 9.9,
  "plans": [
-  "07:31:51 all99      1462.715 -> 1462.458 h 1044 blocks 86 | trim 0.13/2 stretch 0.08/82 tidy 0.03/75 sooner 0.01/92 invest 0.01/77 later 0.00/76 hoist 0.00/75 unload 0.00/54 forgo 0.00/75 kitchen 0.00/17 omit 0.00/59 gua",
-  "07:32:21 fletch10   0.308 -> 0.308 h 4 blocks 3551",
-  "07:33:10 fletch20   0.732 -> 0.732 h 8 blocks 6697 near 0.7"
+  "08:42:13 fletch60   9.397 -> 9.318 h 51 blocks 2171 near 9.3",
+  "08:43:05 fire90     69.175 -> 69.047 h 100 blocks 675 near 76.1 | stretch 0.11/57 strive 0.01/15 tidy 0.00/10 invest 0.00/19 forgo 0.00/4 later 0.00/0 guards 0.00/0 kitchen 0.00/0 sooner 0.00/15 unload 0.00/0 coins 0.00/",
+  "08:43:05 mast_Raw_Magic_Fish99 58.821 -> 58.821 h 26 blocks 5645 | tidy 0.00/2 hoist 0.00/4 strive 0.00/49 guards 0.00/0 sooner 0.00/16 kitchen 0.00/0 anneal 0.00/45 relay 0.00/2 trim 0.00/0 unload 0.00/0 looks 0.00/0 la"
  ]
 }
