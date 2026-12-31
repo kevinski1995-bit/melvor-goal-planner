@@ -1,0 +1,20 @@
+0 2026-12-31T10:26:11 machine 13
+CMP51 few 7 41 415h
+ST 5.0 bare 2.1 - -> 603.63
+ST 5.6 clean 0.1 603.63 -> 603.63
+ST 7.4 shed 0.0 603.63 -> 603.63
+ST 8.2 excess 0.8 603.63 -> 603.59
+ST 45.0 beside 36.8 603.59 -> 397.12
+STAGES 4 s first 603.63 | 6 s first 603.63 | 28.5 s better 431.37 | 38.1 s better 407.80 | 48.6 s better 395.13 | 102.8 s done 397.08
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4 s, anew 0 s, 107 s of CPU
+CMP51 dark3 22 41 415h
+ST 4.0 bare 1.1 - -> 475.76
+ST 6.1 clean 1.4 475.76 -> 475.76
+ST 15.6 shed 6.1 475.76 -> 475.42
+ST 21.3 excess 5.7 475.42 -> 475.19
+ST 35.4 full 14.0 475.19 -> 475.15
+ST 73.6 mix1 33.2 475.10 -> 475.10
+ST 100.1 mix2 26.6 475.10 -> 475.10
+ST 129.0 mix3 28.9 475.10 -> 475.10
+STAGES 3.4 s first 475.76 | 8.2 s first 475.76 | 38.9 s better 475.10 | 133.2 s done 475.05
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 3.4 s, anew 0 s, 137 s of CPU
