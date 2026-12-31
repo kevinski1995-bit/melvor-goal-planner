@@ -1,0 +1,22 @@
+0 2026-12-31T14:02:04 machine 1
+CMP64 hb 1 43 441
+STAGES 4.5 s first 124.32 | 9.1 s better 121.88 | 11.4 s better 117.27 | 35.2 s better 117.02 | 52.2 s better 116.86 | 100.3 s done 116.86
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 4.5 s, anew 0 s, 102 s of CPU
+CMP64 hb 4 44 441
+STAGES 1.6 s first 250.87 | 3.3 s first 250.87 | 33.6 s better 250.71 | 60.2 s better 250.56 | 101.1 s done 250.52
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 1.6 s, anew 0 s, 103 s of CPU
+HOP64 herbfarm3 7 62 441
+STAGES 7.3 s first 6107.97 | 15.4 s first 6107.97 | 104.3 s done 6107.94
+g7 real29b_farm2 | all 99 | first slots 68>80>91>105>137>176>209>221>234>247>263>277>302>326>339>351>364>375>417>431 7.3 s 6108.0 h, 3 plans, 6107.9 h 2134 steps (of the first 20: 1 under a minute, 2 twice) | in 360!: 5337.9 -> 5490.6 (43 s) | 194: 5299.3 -> 5299.2 (17.1 s) | 1*!: 5289.0 -> 5448.3 (36 s) | 456 s
+FOUND in 7662 steps: [["two in one slot",444],["same twice",406],["to and fro",4],["tiny step",139],["collects too much",124],["earns too much",4],["sold, then collected",194],["made for nobody",25]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 7.3 s, anew 43 s, 458 s of CPU
+HOP64 hb 13 65 441
+STAGES 10.1 s first 50.25 | 14.7 s better 50.03 | 45.1 s done 50.02
+g13 full29_fk | all 50 | first slots 68>69>70>71>72>73 10.1 s 50.2 h, 3 plans, 50.0 h 148 steps (of the first 20: 0 under a minute, 5 twice) | 5 slots 73>69: 49.1 -> 46.1 (2.4 s) | in 100*!: 20.5 -> 22.0 (2 s) | in 19*! slots 69>70: 7.2 -> 14.4 (12.8 s) | 117 s
+FOUND in 411 steps: [["bank over full",10],["collects too much",8],["made for nobody",4],["tiny step",5]]
+games 1 plans anew 3 bad 0 longer 0 mean change -2.06 %, small steps 0, played after a repair 0, twice 5, slowest first plan 10.1 s, anew 12.8 s, 119 s of CPU
+HOP64 allfarm 13 70 441
+STAGES 5.6 s first 220.93 | 10 s better 218.94 | 45.5 s done 218.89
+g13 real29_fk | all 70 | first slots 68>69>75>84 5.6 s 220.9 h, 3 plans, 218.9 h 311 steps (of the first 20: 0 under a minute, 2 twice) | 3!: 218.7 -> 222.2 (4.7 s) | in 243!: 99.4 -> 124.3 (6 s) | 1*: 123.6 -> 110.4 (1.5 s) | 149 s
+FOUND in 835 steps: [["same twice",4],["collects too much",4],["sold, then collected",12],["made for nobody",2],["tiny step",2],["earns too much",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -3.57 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.6 s, anew 6 s, 151 s of CPU
