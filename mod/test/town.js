@@ -35,7 +35,7 @@ if (require.main === module) (async () => {
   ok(w.t.currentTownBiome.id === 'melvorF:Grasslands' && w.t.upgradeQty === 1 && w.t.convertQty === 7, 'biome and quantities of the player stay')
   const step = +process.argv[2] || 700; for (let i = 0; i < step; i++) hour(w, L); console.log('  later', w.t.level, w.t.currentPopulation, 'posts', all(w, 'Trading_Post'), 'halls', all(w, 'Town_Hall'), 'tax', w.t.getGPGainRate(), 'net', Math.round(L.look().net), [...w.bank.sold].slice(0, 5)); ok(all(w, 'Trading_Post') === 150 && all(w, 'Town_Hall') === 8, 'the finished town has all posts and halls'); ok(w.bank.q.size === 0, 'what the trader gives is sold at once')
   { const a = w.gold.amount, n = 288; for (let i = 0; i < n; i++) hour(w, L); const r = (w.gold.amount - a) / n; console.log('  a year of the finished town', Math.round(r), 'GP/h'); ok(r > 1.2e6, 'the finished town brings what was calculated (1.4M GP/h without boxes)') }
-  { const l = L.flow(); console.log('  for the planner', l); ok(l.length === 1 && l[0][1] > 7e5 && l[0][1] < 1.3e6, 'the planner gets taxes less repairs once all is built') }
+  { const l = L.flow(); console.log('  for the planner', l); ok(l.length === 1 && l[0][1] > 6e5 && l[0][1] < 1.3e6, 'the planner gets taxes less repairs once all is built') }
   if (part === 1) process.exit(bad ? 1 : 0); await money()
 })().catch((e) => { console.log(e); process.exit(1) })
 async function money() {

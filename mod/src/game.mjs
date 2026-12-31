@@ -49,6 +49,11 @@ export function upgrade(key) {
   const m = /^(.+):([su])(\d+):(\d+)$/.exec(rest), o = m && game.astrology.actions.getObjectByID(m[1]), l = o && (m[2] === 's' ? o.standardModifiers : o.uniqueModifiers), mod = l && l[+m[3]]
   return { name: o ? o.name : rest, media: media(o), page: 'melvorD:Astrology', obj: o, kind: k, star: m ? m[2] : '', n: m ? +m[3] + 1 : 0, rank: m ? +m[4] : 0, mod }
 }
+/* the skills that a purchase makes better, from the modifiers of the game. Empty: it helps in all of them, or cannot be told */
+export function helps(b) {
+  const o = new Set(); for (const k of b.own || []) { const u = upgrade(k), x = u.kind === 'astro' ? u.mod : u.obj, l = x ? [x.modifiers, x.stats && x.stats.modifiers, x.contains && x.contains.stats && x.contains.stats.modifiers].flatMap((z) => z || []) : []; for (const m of l) if (m.skill) o.add(m.skill.id) }
+  return [...o]
+}
 export const foods = () => (meta ? meta.food : game.items.filter((i) => i instanceof FoodItem).map((i) => i.id)),      // (without tables: during the hours offline)
    bones = () => meta.bones, chests = () => meta.chests, keeps = (id) => keep.has(id)
 export function owned(key) {

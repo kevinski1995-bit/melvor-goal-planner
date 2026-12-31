@@ -1,6 +1,6 @@
 /* Goal Planner for Melvor Idle: choose goals, get the fastest plan the planner finds, follow it block by block.
    This file: life cycle, background thread, state of the plan. Reading the game: game.mjs, screen: ui.mjs, planner: worker.js */
-const VERSION = '__VERSION__', TABLES = '1.3.1'
+const VERSION = '__VERSION__', TABLES = '1.3.1', LANE = false      // LANE: the lane for Township (town.mjs), away until it no longer builds more than it can keep up
 export async function setup(ctx) {
   const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { createFarm } = await ctx.loadModule('farm.mjs'), { createTown } = await ctx.loadModule('town.mjs'), A = await ctx.loadModule('aim.mjs'), { t } = X
   await ctx.gameData.addPackage({ $schema: '', namespace: 'goalPlanner', data: { pages: [{ id: 'Planner', customName: 'Goal Planner', media: 'melvor:assets/media/main/milestones_header.png', containerID: 'goal-planner-container', headerBgClass: 'bg-astrology', hasGameGuide: false, canBeDefault: true, sidebarItem: { categoryID: '', icon: 'melvor:assets/media/main/milestones_header.png', after: 'melvorD:Bank' } }] } })
@@ -12,8 +12,8 @@ export async function setup(ctx) {
     { type: 'dropdown', name: 'loot', label: t('set_loot'), default: '30', options: [['0', t('never')], ['10', t('min', { n: 10 })], ['30', t('min', { n: 30 })], ['60', t('min', { n: 60 })], ['120', t('min', { n: 120 })]].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => { if (S.plan) { delete S.plan.loot; calculate(false) } }, 0) },
     { type: 'dropdown', name: 'threads', label: t('set_threads'), default: '0', options: [['0', t('auto_n')], ...['1', '2', '3', '4'].map((n) => [n, n])].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => ready_ && help(), 0) },
     { type: 'switch', name: 'farm', label: t('set_farm'), hint: t('set_farm_h'), default: true },
-    { type: 'dropdown', name: 'town', label: t('set_town'), hint: t('set_town_h'), default: '2', options: ['0', '1', '2', '5', '10'].map((n) => ({ value: n, display: `${n} %` })) },
-    { type: 'number', name: 'keep', label: t('set_keep'), hint: t('set_keep_h'), default: 0, min: 0 },
+    ...(!LANE ? [] : [{ type: 'dropdown', name: 'town', label: t('set_town'), hint: t('set_town_h'), default: '0', options: ['0', '1', '2', '5', '10'].map((n) => ({ value: n, display: `${n} %` })) },
+    { type: 'number', name: 'keep', label: t('set_keep'), hint: t('set_keep_h'), default: 0, min: 0 }]),
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
   ])
 
@@ -129,7 +129,7 @@ export async function setup(ctx) {
     const h = p.blocks.slice(p.ptr, p.ptr + 2).map((b) => b.hold), next = p.blocks.slice(p.ptr).find((b) => b.cond && b.cond.t === 'gp'); if (h.length && h.every((x) => x >= 0)) return { free: game.gp.amount - Math.max(...h, goal), aim: next ? next.cond.qty : goal }      // hold: what has to be there at the start of a step so that the rest goes as planned
     for (const b of p.blocks.slice(p.ptr)) { if (b.cond && b.cond.t === 'gp') return { free: left - b.cond.qty, aim: b.cond.qty }; if (b.k === 'buy') left -= b.gp || 0 } return { free: p.part ? 0 : left, aim: goal }
   }
-  const town = createTown({ S, G, budget, share: () => +get('town', '2') / 100, keep: () => Math.max(0, +get('keep', 0) || 0), changed: () => { save(); ui && ui.town() } })
+  const town = !LANE ? { there: () => false, on: () => false, tick() {}, look: () => null, income: () => 0, flow: () => [], set() {} } : createTown({ S, G, budget, share: () => +get('town', '0') / 100, keep: () => Math.max(0, +get('keep', 0) || 0), changed: () => { save(); ui && ui.town() } })
   /* all goals can be reached in the middle of a block, for example by a better drop than expected */
   function met() { if (!S.goals.length) return false; const st = G.stock(); return G.plain(S.goals).every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
   /* book of what the steps for GP have made (loot) and of what was gathered for them (gath): only loot is sold, and these steps use up nothing else from the bank */
