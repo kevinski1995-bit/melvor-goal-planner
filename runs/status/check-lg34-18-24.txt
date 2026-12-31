@@ -1,0 +1,55 @@
+0 2026-12-31T22:58:05 machine 7
+HOP90 few2 24 81 535
+STAGES 2.5 s first 412.70 | 9.3 s better 206.45 | 15.3 s better 179.52 | 40 s better 167.88 | 42.7 s better 166.64 | 43.1 s done 167.05
+g24 real29_fk | Herblore 78 + Runecrafting 99 | first slots 68>69 2.5 s 412.7 h, 6 plans, 167.1 h 67 steps (of the first 20: 0 under a minute, 2 twice) | 32*!: 40.2 -> 47.6 (5 s) | in 0: 47.4 -> 47.3 (1.6 s) | 1: 47.3 -> 47.3 (1.5 s) | 1: 46.9 -> 45.8 (1.5 s) | 144 s
+FOUND in 325 steps: [["trains more than needed",6],["earns too much",3],["same twice",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.68 %, small steps 0, played after a repair 0, twice 2, slowest first plan 2.5 s, anew 5 s, 146 s of CPU
+HOP90 near2 15 85 535
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4607:163)
+STAGES 5.5 s first 640.68 | 9.2 s first 640.28 | 37 s better 639.48 | 49.3 s done 639.44
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4607:163)
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4607:163)
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:4607:163)
+g15 st29_fk | all 85 | first slots 67>78>100 5.5 s 640.7 h, 4 plans, 639.4 h 518 steps (of the first 20: 2 under a minute, 0 twice) | 130 slots 100>109: 547.9 -> 547.4 (5.6 s) | in 77*: 470.1 -> 469.2 (5.6 s) | 15: 453.7 -> 449.8 (5.3 s) | 1*!: 449.7 -> 472.2 (11.4 s) | 152 s
+FOUND in 1774 steps: [["bank over full",4],["same twice",18],["tiny step",18],["collects too much",7],["earns too much",2],["sold, then collected",42],["gloves in stock",1],["bought for nobody",3],["names what is not there",3],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.29 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5.5 s, anew 11.4 s, 153 s of CPU
