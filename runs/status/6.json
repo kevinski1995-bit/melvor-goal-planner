@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T21:10",
- "stage": "check",
+ "time": "2026-12-31T21:15",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.4,
- "free": 9.8,
+ "jobs": 1,
+ "load": 6,
+ "free": 9.9,
  "plans": [
-  "19:57:38 att99      178.698 -> 178.651 h 130 blocks 481  178.7 | hoist 0.03/18 stretch 0.02/18 tidy 0.00/15 trim 0.00/0 strive 0.00/15 forgo 0.00/5 unload 0.00/11 guards 0.00/0 kitchen 0.00/0 sooner 0.00/16 coins 0.00/0 ",
   "19:58:00 def99      193.199 -> 192.925 h 158 blocks 284 | stretch 0.27/28 tidy 0.00/12 strive 0.00/15 trim 0.00/0 forgo 0.00/4 kitchen 0.00/0 omit 0.00/10 relay 0.00/3 sooner 0.00/15 unload 0.00/11 invest 0.00/15 later 0",
-  "20:00:11 mast_Teak99 88.207 -> 88.078 h 18 blocks 7747 near 90.1 | sooner 0.09/50 forgo 0.03/1 strive 0.01/30 omit 0.00/1 relay 0.00/0 coins 0.00/0 anneal 0.00/30 later 0.00/0 unload 0.00/0 guards 0.00/0 tidy 0.00/2 trim"
+  "20:00:11 mast_Teak99 88.207 -> 88.078 h 18 blocks 7747 near 90.1 | sooner 0.09/50 forgo 0.03/1 strive 0.01/30 omit 0.00/1 relay 0.00/0 coins 0.00/0 anneal 0.00/30 later 0.00/0 unload 0.00/0 guards 0.00/0 tidy 0.00/2 trim",
+  "21:13:34 round 0: 594 goals, 30 s each"
  ]
 }
