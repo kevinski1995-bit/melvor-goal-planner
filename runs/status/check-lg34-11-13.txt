@@ -1,0 +1,11 @@
+0 2026-12-31T21:20:47 machine 13
+HOP85 few2 13 101 512
+STAGES 6.6 s first 146.29 | 37.8 s better 139.95 | 40.2 s done 140.01
+g13 real29_fk | Herblore 85 + Mining 85 | first slots 68>82 6.6 s 146.3 h, 3 plans, 140.0 h 106 steps (of the first 20: 0 under a minute, 6 twice) | 174*: 58.4 -> 54.3 (1 s) | 1*: 53.7 -> 53.4 (0.6 s) | 2: 49.7 -> 49.7 (0.8 s) | 1: 41.0 -> 40.6 (0.3 s) | 93 s
+FOUND in 179 steps: [["collects too much",1],["trains more than needed",1],["bought for nobody",3],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -2.09 %, small steps 0, played after a repair 0, twice 6, slowest first plan 6.6 s, anew 1 s, 96 s of CPU
+HOP85 near2 4 105 512
+STAGES 9.1 s first 1570.31 | 15.3 s first 1570.23 | 96 s better 1569.14 | 132 s better 1557.57 | 156.3 s done 1557.07
+g4 real29b_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>86>100>123>138>189 9.1 s 1570.3 h, 5 plans, 1557.1 h 802 steps (of the first 20: 6 under a minute, 0 twice) | 3* slots 189>187: 1556.9 -> 1551.0 (8.8 s) | 218 slots 187>184: 1228.4 -> 1223.4 (6.8 s) | 21* slots 184>185: 1156.1 -> 1156.4 (7.7 s) | 1* slots 185>183: 1156.3 -> 1152.7 (6.1 s) | 321 s
+FOUND in 3226 steps: [["bank over full",12],["two in one slot",47],["same twice",120],["tiny step",36],["collects too much",26],["sold, then collected",41],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.27 %, small steps 6, played after a repair 0, twice 0, slowest first plan 9.1 s, anew 8.8 s, 324 s of CPU
