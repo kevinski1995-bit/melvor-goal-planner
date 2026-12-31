@@ -1,0 +1,11 @@
+0 2026-12-31T22:58:12 machine 8
+HOP90 few2 8 81 535
+STAGES 6.6 s first 327.30 | 30 s better 309.77 | 41 s better 298.29 | 46.9 s done 298.27
+g8 real29_fk | Herblore 92 + Mining 70 + Runecrafting 99 | first slots 68>69>79 6.6 s 327.3 h, 4 plans, 298.3 h 109 steps | in 5: 296.5 -> 290.5 (2.8 s) | 33!: 161.0 -> 160.8 (3.2 s) | 16: 145.1 -> 144.1 (2.3 s) | 2* slots 79>69: 143.5 -> 143.5 (2.2 s) | 109 s
+FOUND in 531 steps: [["collects too much",5],["earns too much",5],["trains more than needed",15],["made for nobody",2],["same twice",4],["sold, then collected",2],["gloves in stock",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.66 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6.6 s, anew 3.2 s, 111 s of CPU
+HOP90 few 17 84 535
+STAGES 16.3 s first 1317.74 | 21.5 s first 1317.16 | 36.6 s better 1153.38 | 62.8 s done 1152.83
+g17 real29b | 1x Impending_Darkness + Slayer 60 | first slots 68>79>93>124 16.3 s 1317.7 h, 4 plans, 1152.8 h 438 steps (of the first 20: 2 under a minute, 1 twice) | 4! slots 124>122: 1152.6 -> 1151.2 (14.6 s) | 147! slots 122>118: 851.3 -> 917.2 (31.9 s) | in 28* slots 118>133: 915.9 -> 900.8 (10.3 s) | in 94!: 845.6 -> 880.7 (29.9 s) | 327 s
+FOUND in 1759 steps: [["bank over full",1],["two in one slot",162],["same twice",19],["tiny step",38],["collects too much",26],["sold, then collected",4],["trains more than needed",10],["made for nobody",5],["bought for nobody",1],["tool later than it could be",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.41 %, small steps 2, played after a repair 0, twice 1, slowest first plan 16.3 s, anew 31.9 s, 328 s of CPU
