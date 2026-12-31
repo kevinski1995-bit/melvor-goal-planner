@@ -1,0 +1,14 @@
+0 2026-12-31T09:38:28 machine 8
+CMP47 allfarm 13 41 398
+STAGES 10 s first 220.79 | 20.3 s better 220.45 | 33.1 s better 219.47 | 65.9 s done 219.31
+g13 real29_fk | all 70 | first slots 68>69>70>84 10 s 220.8 h, 4 plans, 219.3 h 314 steps (of the first 20: 0 under a minute, 2 twice) | 3: 219.1 -> 219.3 (3.4 s) | in 5*: 217.7 -> 217.7 (3.3 s) | 106 s
+games 1 plans anew 2 bad 0 longer 0 mean change 0.04 %, small steps 0, played after a repair 0, twice 2, slowest first plan 10 s, anew 3.4 s, 108 s of CPU
+CMP47 allfarm 3 42 398
+BAD g3 full29_fk | all 99 | first plan only after 36 s
+STAGES 36 s first 1565.14 | 87.8 s better 1553.24 | 131.8 s better 1539.05 | 140.8 s done 1533.15
+g3 full29_fk | all 99 | first slots 68>69>70>71>72>73>74>75>76>77>78>89>102>116>132>143>154>197 36 s 1565.1 h, 4 plans, 1533.2 h 817 steps (of the first 20: 0 under a minute, 9 twice) | 142*! slots 197>200: 1373.7 -> 1395.0 (8.2 s) | 2: 1375.6 -> 1374.8 (4 s) | 208 s
+games 1 plans anew 2 bad 1 longer 0 mean change -0.03 %, small steps 0, played after a repair 0, twice 9, slowest first plan 36 s, anew 8.2 s, 210 s of CPU
+CMP47 dark3 17 42 398
+STAGES 6.9 s first 481.50 | 68.6 s done 479.53
+g17 real29_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Herblore 99 | first slots 68>72>99 6.9 s 481.5 h, 2 plans, 479.5 h 280 steps (of the first 20: 1 under a minute, 1 twice) | in 11: 472.1 -> 472.6 (3.8 s) | 3: 472.6 -> 472.6 (2.4 s) | 102 s
+games 1 plans anew 2 bad 0 longer 0 mean change 0.06 %, small steps 1, played after a repair 0, twice 1, slowest first plan 6.9 s, anew 3.8 s, 103 s of CPU
