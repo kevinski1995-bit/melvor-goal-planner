@@ -1,0 +1,16 @@
+0 2026-12-31T17:20:41 machine 10
+HOP74 s99 10 82 475
+STAGES 8.1 s first 301.44 | 29.3 s better 288.23 | 37 s done 286.65
+g10 real29b_fk | Firemaking 99 + Summoning 99 + 10000000 GP + Smithing 70 + Ranged 70 | first slots 68>69 8.1 s 301.4 h, 3 plans, 286.7 h 236 steps (of the first 20: 1 under a minute, 0 twice) | 69! slots 69>88: 259.1 -> 271.8 (12.9 s) | in 41: 234.2 -> 232.5 (3.1 s) | 3*: 232.5 -> 230.4 (2.3 s) | in 63*: 149.5 -> 147.0 (3.2 s) | 100 s
+FOUND in 832 steps: [["same twice",73],["tiny step",1],["sold, then collected",28],["trains more than needed",11],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.80 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.1 s, anew 12.9 s, 102 s of CPU
+HOP74 few2 4 101 475
+STAGES 23.2 s first 1304.54 | 28.9 s first 1304.54 | 41.3 s done 1304.03
+g4 st29_fk | 5x Impending_Darkness + Ranged 70 | first slots 67>81>92>109>124>140>168 23.2 s 1304.5 h, 3 plans, 1304.0 h 433 steps | 7* slots 168>166: 1303.0 -> 1298.0 (10.1 s) | 1*: 1297.7 -> 1297.7 (4.7 s) | 2: 1297.3 -> 1297.3 (6.6 s) | 132* slots 166>165: 857.6 -> 855.1 (14.8 s) | 141 s
+FOUND in 2004 steps: [["two in one slot",268],["same twice",40],["tiny step",34],["collects too much",25],["trains more than needed",18],["earns too much",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.17 %, small steps 0, played after a repair 0, twice 0, slowest first plan 23.2 s, anew 14.8 s, 142 s of CPU
+HOP74 few 17 104 475
+STAGES 17.4 s first 1318.87 | 21.8 s first 1318.46 | 40.9 s better 1168.66 | 50.8 s done 1168.53
+g17 real29b | 1x Impending_Darkness + Slayer 60 | first slots 68>79>92>104>127 17.4 s 1318.9 h, 4 plans, 1168.5 h 436 steps (of the first 20: 2 under a minute, 1 twice) | 4 slots 127>128: 1168.3 -> 1146.4 (4.8 s) | in 259 slots 128>138: 758.5 -> 758.6 (23.3 s) | 32*! slots 138>151: 696.7 -> 749.1 (32.1 s) | 27: 673.7 -> 666.6 (4.3 s) | 220 s
+FOUND in 1333 steps: [["two in one slot",148],["same twice",14],["tiny step",22],["collects too much",20],["sold, then collected",1],["trains more than needed",16],["bought for nobody",1],["bank over full",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.73 %, small steps 2, played after a repair 0, twice 1, slowest first plan 17.4 s, anew 32.1 s, 222 s of CPU
