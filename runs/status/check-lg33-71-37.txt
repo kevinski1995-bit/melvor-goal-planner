@@ -1,0 +1,6 @@
+0 2026-12-31T15:52:20 machine 1
+HOP71 herbfarm3 7 90 461
+STAGES 7.8 s first 6107.97 | 17.4 s first 6107.97 | 113.1 s done 6107.94
+g7 real29b_farm2 | all 99 | first slots 68>80>91>105>137>176>209>221>234>247>263>277>302>326>339>351>364>375>417>431 7.8 s 6108.0 h, 3 plans, 6107.9 h 2134 steps (of the first 20: 1 under a minute, 2 twice) | 2*: 6107.6 -> 6115.9 (34.4 s) | 683* slots 431>430: 4905.7 -> 4892.3 (32.9 s) | 1735*: 1613.3 -> 1613.6 (5.4 s) | 221*: 965.7 -> 969.8 (8.4 s) | 329 s
+FOUND in 6673 steps: [["two in one slot",349],["same twice",315],["to and fro",2],["tiny step",109],["collects too much",95],["earns too much",3],["sold, then collected",102],["made for nobody",21]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.07 %, small steps 1, played after a repair 0, twice 2, slowest first plan 7.8 s, anew 34.4 s, 331 s of CPU
