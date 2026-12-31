@@ -1,0 +1,26 @@
+0 2026-12-31T14:25:31 machine 42
+CMP66 pairs 2 45 446
+STAGES 5 s first 212.51 | 84.8 s better 212.32 | 100.6 s done 212.30
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 5 s, anew 0 s, 103 s of CPU
+HOP66 hard7 1 71 446
+STAGES 3.1 s first 623.05 | 5.4 s first 622.90 | 39 s better 515.57 | 59.1 s better 509.23 | 65.8 s done 506.47
+g1 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | first slots 68>69>75>83>96>103>109 3.1 s 623.0 h, 5 plans, 506.5 h 203 steps (of the first 20: 2 under a minute, 1 twice) | in 43*!: 490.3 -> 482.9 (6.7 s) | 1: 481.4 -> 479.1 (2.9 s) | in 83: 400.2 -> 391.2 (2.2 s) | 125 s
+FOUND in 651 steps: [["same twice",2],["collects too much",8],["earns too much",4],["sold, then collected",3],["trains more than needed",15],["made for nobody",2],["tool later than it could be",1],["tiny step",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.90 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.1 s, anew 6.7 s, 127 s of CPU
+HOP66 few2 9 76 446
+STAGES 2.4 s first 361.40 | 4.3 s first 361.20 | 42.7 s better 360.45 | 43.9 s done 360.45
+[Goal Planner] search ended early TypeError: Cannot read properties of undefined (reading 'length')
+    at GoalSearch.gearFor (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:1541:17)
+    at GoalSearch.closing (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:5211:219)
+    at GoalSearch.whilst (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:5201:300)
+    at GoalSearch.strive (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:5625:210)
+    at GoalSearch.strive (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6756:40)
+    at plan (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7287:951)
+g9 st29_fk | Herblore 99 + Astrology 60 + Runecrafting 60 + Slayer 60 | first slots 67>74>82 2.4 s 361.4 h, 4 plans, 360.5 h 137 steps (of the first 20: 1 under a minute, 0 twice) | 19*: 338.0 -> 338.5 (2.3 s) | 511*: 141.5 -> 132.9 (0.9 s) | 14*!: 83.3 -> 83.4 (0.9 s) | 87 s
+FOUND in 288 steps: [["same twice",3],["collects too much",4],["earns too much",2],["trains more than needed",2],["made for nobody",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -1.96 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 2.3 s, 89 s of CPU
+HOP66 few 9 80 446
+STAGES 3.2 s first 466.52 | 5.5 s first 461.13 | 22.3 s better 431.88 | 42.8 s done 431.67
+g9 st29_fk | Herblore 99 + Summoning 99 | first slots 67>80 3.2 s 466.5 h, 4 plans, 431.7 h 169 steps (of the first 20: 1 under a minute, 0 twice) | 43*: 406.0 -> 405.5 (4 s) | 1*!: 405.5 -> 403.4 (2.3 s) | in 272*: 237.1 -> 235.3 (1.3 s) | 93 s
+FOUND in 482 steps: [["same twice",12],["collects too much",4],["earns too much",3],["trains more than needed",7],["gloves in stock",2],["made for nobody",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.30 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 4 s, 95 s of CPU
