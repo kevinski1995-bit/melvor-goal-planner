@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T13:30",
- "stage": "check",
+ "time": "2026-12-31T13:35",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.2,
- "free": 9.6,
+ "jobs": 1,
+ "load": 6.1,
+ "free": 12.2,
  "plans": [
-  "13:14:07 mast_Air_Expert_Wizard_Robes50 40.878 -> 40.644 h 40 blocks 2133  40.7",
-  "13:14:36 magic90    165.961 -> 165.960 h 81 blocks 419 behind item_Air_Expert_Wizard_Robes 166.2 | strive 0.00/30 tidy 0.00/10 anneal 0.00/33 relay 0.00/2 later 0.00/0 guards 0.00/0 hoist 0.00/11 sooner 0.00/16 trim 0.00",
-  "13:15:24 fish30     1.713 -> 1.714 h 10 blocks 7663 near 1.7"
+  "13:15:24 fish30     1.713 -> 1.714 h 10 blocks 7663 near 1.7",
+  "13:34:41 round 0: 594 goals, 30 s each",
+  "13:35:12 fish50     5.874 -> 5.874 h 19 blocks 2396"
  ]
 }
