@@ -1,0 +1,24 @@
+0 2026-12-31T13:30:52 machine 5
+CMP63 herbfarm3 2 41 437
+STAGES 7.3 s first 334.67 | 24.5 s better 334.46 | 65.3 s better 334.08 | 103.8 s done 333.40
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 5, slowest first plan 7.3 s, anew 0 s, 107 s of CPU
+CMP63 few 16 41 437
+BAD g16 real29b | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first plan only after 43.2 s
+STAGES 43.2 s first 1307.90 | 62.9 s first 1304.47 | 122.5 s done 1279.91
+games 1 plans anew 0 bad 1 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 43.2 s, anew 0 s, 129 s of CPU
+CMP63 few2 17 41 437
+STAGES 10.6 s first 251.60 | 44.6 s better 248.57 | 65 s better 240.10 | 74.5 s better 236.68 | 85.3 s better 235.56 | 100.8 s better 233.22 | 101.3 s done 233.22
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 10.6 s, anew 0 s, 104 s of CPU
+CMP63 hb 9 42 437
+STAGES 13 s first 121.19 | 21.8 s better 116.91 | 49.7 s better 112.92 | 71.9 s better 112.16 | 104.2 s done 112.16
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 5, slowest first plan 13 s, anew 0 s, 107 s of CPU
+HOP63 herbfarm3 0 31 437
+STAGES 1.4 s first 335.05 | 3.2 s first 334.90 | 13.5 s better 334.44 | 42.4 s better 334.04 | 43.8 s done 334.05
+g0 real29b_farm2 | Herblore 99 | first slots 68>74>82 1.4 s 335.0 h, 5 plans, 334.1 h 124 steps (of the first 20: 0 under a minute, 1 twice) | in 33*: 317.4 -> 317.2 (1.9 s) | in 475*: 151.7 -> 149.6 (1.1 s) | 39*!: 4.4 -> 4.1 (0.5 s) | 96 s
+FOUND in 294 steps: [["same twice",2],["collects too much",4],["earns too much",3],["trains more than needed",6],["made for nobody",1],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.48 %, small steps 0, played after a repair 0, twice 1, slowest first plan 1.4 s, anew 1.9 s, 98 s of CPU
+HOP63 few 14 34 437
+STAGES 4.6 s first 540.44 | 12.7 s better 538.03 | 28 s better 521.22 | 43.8 s better 498.14 | 45 s done 497.96
+g14 st29_fk | Herblore 99 + Agility 90 + Astrology 99 | first slots 67>68>74>80 4.6 s 540.4 h, 5 plans, 498.0 h 98 steps | 6: 488.9 -> 474.5 (1.9 s) | 1*: 474.2 -> 480.5 (1.8 s) | 1*: 480.1 -> 475.5 (1.5 s) | 95 s
+FOUND in 354 steps: [["same twice",3],["collects too much",5],["earns too much",4],["trains more than needed",4],["made for nobody",1],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.85 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 1.9 s, 97 s of CPU
