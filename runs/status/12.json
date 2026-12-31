@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T06:48",
- "stage": "check",
+ "time": "2026-12-31T06:53",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.5,
- "free": 8.8,
+ "jobs": 1,
+ "load": 6.3,
+ "free": 9.9,
  "plans": [
-  "06:20:44 hp70       53.871 -> 53.836 h 141 blocks 225  53.9",
-  "06:20:47 mast_Rune_Essence50 1.512 -> 1.512 h 1 blocks 8439",
-  "06:23:03 hp80       96.192 -> 95.558 h 154 blocks 274 | forgo 0.42/24 stretch 0.09/19 coins 0.05/2 strive 0.04/16 tidy 0.02/11 unload 0.00/11 omit 0.00/13 sooner 0.00/15 relay 0.00/2 invest 0.00/15 kitchen 0.00/0 guards "
+  "06:52:42 mast_Rune_Gloves50 37.655 -> 37.654 h 79 blocks 170",
+  "06:52:57 range10    0.355 -> 0.355 h 10 blocks 5015 near 0.4",
+  "06:53:00 range20    0.993 -> 0.994 h 13 blocks 2728  1.0"
  ]
 }
