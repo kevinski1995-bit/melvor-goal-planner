@@ -1,0 +1,9 @@
+0 2026-12-31T10:21:28 machine 42
+CMP50 allfarm 0 41 415
+STAGES 14.9 s first 1567.12 | 21 s first 1560.17 | 64.2 s better 1505.08 | 114.6 s done 1504.49
+g0 real29b_fk | all 99 | first slots 68>81>113>139>184 14.9 s 1567.1 h, 4 plans, 1504.5 h 813 steps | 2: 1504.2 -> 1504.0 (3.9 s) | 145 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.01 %, small steps 0, played after a repair 0, twice 0, slowest first plan 14.9 s, anew 3.9 s, 147 s of CPU
+CMP50 few 16 41 415
+STAGES 27 s first 1307.90 | 37.9 s first 1304.47 | 66.8 s better 1279.75 | 113.4 s done 1279.13
+g16 real29b | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 68>79>91>105>120>134>163 27 s 1307.9 h, 4 plans, 1279.1 h 448 steps (of the first 20: 0 under a minute, 1 twice) | 4 slots 163>162: 1279.1 -> 1278.7 (8.4 s) | 147 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.03 %, small steps 0, played after a repair 0, twice 1, slowest first plan 27 s, anew 8.4 s, 149 s of CPU
