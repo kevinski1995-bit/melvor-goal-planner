@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T19:23",
- "stage": "check",
+ "time": "2026-12-31T19:29",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.6,
- "free": 15,
+ "load": 5.7,
+ "free": 7.7,
  "plans": [
-  "18:00:54 astro60    6.080 -> 6.080 h 6 blocks 11335",
-  "18:08:07 all99      1458.893 -> 1458.757 h 1039 blocks 120 | trim 0.06/6 sooner 0.03/137 tidy 0.03/76 looks 0.00/83 stretch 0.00/80 forgo 0.00/75 later 0.00/76 relay 0.00/13 hoist 0.00/64 kitchen 0.00/7 coins 0.00/9 omit",
-  "18:08:37 astro70    13.374 -> 13.374 h 7 blocks 13035"
+  "19:28:04 summ60     21.342 -> 21.169 h 60 blocks 2040  21.2",
+  "19:28:13 mast_Adamant_Helmet50 16.559 -> 16.558 h 54 blocks 539",
+  "19:28:45 summ70     38.160 -> 38.155 h 54 blocks 473"
  ]
 }
