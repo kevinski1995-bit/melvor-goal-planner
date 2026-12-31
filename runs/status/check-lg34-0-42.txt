@@ -1,0 +1,48 @@
+0 2026-12-31T18:15:29 machine 8
+CUTG78 few_6_121 484
+STAGES 4.6 s first 512.28 | 35 s better 498.81 | 41.4 s better 481.82 | 43.2 s done 480.27
+g6 real29b_farm2 | Herblore 99 + Agility 90 + Astrology 99 | first slots 68>74>81 4.6 s 512.3 h, 4 plans, 480.3 h 104 steps | 44 s
+plan false Infinity h 185 genes waits
+CUTG78 pairs_7_121 484
+STAGES 3.3 s first 354.85 | 5.1 s first 354.85 | 31.8 s done 354.85
+g7 real29b_fk | Herblore 99 + Fishing 99 | first slots 68>74>82 3.3 s 354.8 h, 3 plans, 354.9 h 160 steps (of the first 20: 0 under a minute, 2 twice) | 32 s
+plan true 354.85 h 567 genes waits 490 543 557
+K 33 rest 339.65 mended 339.93 reseed 339.93 915 ms whilst 339.93 shed 339.93 0 ms  waits 1 -> 1 1108 ms ok 339.93
+K 66 rest 321.65 mended 322.13 reseed 322.13 496 ms whilst 322.13 shed 322.13 0 ms  waits 1 -> 1 469 ms ok 322.13
+K 99 rest 309.54 mended 309.21 reseed 309.21 291 ms whilst 309.21 shed 309.21 0 ms  waits 1 -> 1 420 ms ok 309.21
+K 132 rest 298.31 mended 298.02 reseed 298.02 211 ms whilst 298.02 shed 298.02 0 ms  waits 1 -> 1 640 ms ok 298.02
+K 165 rest 286.00 mended 285.73 reseed 285.73 94 ms whilst 285.73 shed 285.73 0 ms  waits 1 -> 1 769 ms ok 285.73
+K 198 rest 284.90 mended 284.91 reseed 284.91 87 ms whilst 284.91 shed 284.91 0 ms  waits 1 -> 1 635 ms ok 284.91
+K 231 rest 284.90 mended 284.91 reseed 284.91 75 ms whilst 284.91 shed 284.91 0 ms  waits 1 -> 1 453 ms ok 284.91
+K 264 rest 251.44 mended 251.77 reseed 251.77 122 ms whilst 251.77 shed 251.77 0 ms  waits 1 -> 1 765 ms ok 251.77
+K 297 rest 226.74 mended 227.27 reseed 227.27 85 ms whilst 227.27 shed 227.27 815 ms 227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27, recover 227.27 815 waits 1 -> 1 411 ms ok 227.27
+K 330 rest 226.74 mended 227.27 reseed 227.27 73 ms whilst 227.27 shed 227.27 526 ms 227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27, recover 227.27 526 waits 1 -> 1 189 ms ok 227.27
+K 363 rest 226.74 mended 227.27 reseed 227.27 65 ms whilst 227.27 shed 227.27 478 ms 227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27, recover 227.27 478 waits 1 -> 1 184 ms ok 227.27
+K 396 rest 226.74 mended 227.27 reseed 227.27 63 ms whilst 227.27 shed 227.27 504 ms 227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27, recover 227.27 504 waits 1 -> 1 241 ms ok 227.27
+K 429 rest 226.74 mended 227.27 reseed 227.27 58 ms whilst 227.27 shed 227.27 485 ms 227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27, recover 227.27 485 waits 1 -> 1 183 ms ok 227.27
+K 462 rest 226.74 mended 227.27 reseed 227.27 57 ms whilst 227.27 shed 227.27 455 ms 227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27>227.27, recover 227.27 455 waits 1 -> 1 181 ms ok 227.27
+K 495 rest 132.34 mended 132.86 reseed 132.86 0 ms whilst 132.86 shed 132.86 209 ms 132.86>132.86>132.86>132.86>132.86>132.86>132.86>132.86>132.86>132.86>132.86>132.86>132.86, recover 132.86 209 waits 0 -> 0 1 ms ok 132.86
+K 528 rest 79.57 mended 79.65 reseed 79.65 0 ms whilst 79.65 shed 79.65 0 ms  waits 0 -> 0 0 ms ok 79.65
+K 561 rest 1.15 mended 1.15 reseed 1.15 0 ms whilst 1.15 shed 1.15 0 ms  waits 0 -> 0 0 ms ok 1.15
+SUM 17 cuts, 0 shorter, 0 with more seeds; mended 0.12 % -> whilst 0.12 % longer than the rest, with shed 0.12 %, 391 ms each
+CUTG78 s99_10_121 484
+STAGES 10.3 s first 300.24 | 37.7 s better 294.96 | 47.4 s done 294.64
+g10 real29b_fk | Firemaking 99 + Summoning 99 + 10000000 GP + Smithing 70 + Ranged 70 | first slots 68>69>71>74 10.3 s 300.2 h, 3 plans, 294.6 h 274 steps | 48 s
+plan true 294.48 h 301 genes waits 
+K 18 rest 282.48 mended 282.47 reseed 282.47 0 ms whilst 282.47 shed 282.47 0 ms  waits 0 -> 0 0 ms ok 282.47
+K 36 rest 273.38 mended 273.36 reseed 273.36 0 ms whilst 273.36 shed 273.36 0 ms  waits 0 -> 0 0 ms ok 273.36
+K 54 rest 269.40 mended 268.91 reseed 268.91 0 ms whilst 268.91 shed 268.91 0 ms  waits 0 -> 0 0 ms ok 268.91
+K 72 rest 265.42 mended 264.94 reseed 264.94 0 ms whilst 264.94 shed 264.94 0 ms  waits 0 -> 0 1 ms ok 264.94
+K 90 rest 258.75 mended 258.70 reseed 258.70 4 ms whilst 258.70 shed 258.70 0 ms  waits 0 -> 0 0 ms ok 258.70
+K 108 rest 240.54 mended 240.58 reseed 240.58 4 ms whilst 240.58 shed 240.58 0 ms  waits 0 -> 0 0 ms ok 240.58
+K 126 rest 231.15 mended 231.38 reseed 231.38 0 ms whilst 231.38 shed 231.38 0 ms  waits 0 -> 0 0 ms ok 231.38
+K 144 rest 220.83 mended 289.06 reseed 289.06 0 ms whilst 289.06 shed 224.93 3746 ms 289.06>289.06>289.06>288.56>288.56>286.02>266.96>266.96>266.56>266.56>266.56>266.56>224.93, recover 224.93 3746 waits 0 -> 0 0 ms ok 289.06
+K 162 rest 214.90 mended 283.79 reseed 283.79 0 ms whilst 283.79 shed 226.77 3881 ms 283.79>283.79>228.19>227.15>227.15>227.00>226.89>226.89>226.89>226.89>226.89>226.77>226.77, recover 226.77 3881 waits 0 -> 0 0 ms ok 283.79
+K 180 rest 209.61 mended 279.66 reseed 279.66 2 ms whilst 279.66 shed 221.01 4015 ms 279.66>279.66>226.92>226.26>226.26>226.11>221.24>221.24>221.14>221.14>221.14>221.01>221.01, recover 221.01 4015 waits 0 -> 0 0 ms ok 279.66
+K 198 rest 147.97 mended 148.22 reseed 148.22 0 ms whilst 148.22 shed 148.22 0 ms  waits 0 -> 0 0 ms ok 148.22
+K 216 rest 136.83 mended 177.96 reseed 177.96 0 ms whilst 177.96 shed 136.53 1434 ms 177.96>177.96>177.96>177.96>177.96>177.63>136.53, recover 136.53 1434 waits 0 -> 0 0 ms ok 177.96
+K 234 rest 118.99 mended 118.88 reseed 118.88 0 ms whilst 118.88 shed 118.88 0 ms  waits 0 -> 0 0 ms ok 118.88
+K 252 rest 86.08 mended 116.56 reseed 116.56 0 ms whilst 116.56 shed 79.43 1285 ms 116.56>116.56>116.56>116.56>116.56>79.43, recover 79.43 1285 waits 0 -> 0 0 ms ok 116.56
+K 270 rest 37.81 mended 34.87 reseed 34.87 0 ms whilst 34.87 shed 34.87 0 ms  waits 0 -> 0 0 ms ok 34.87
+K 288 rest 27.27 mended 25.27 reseed 25.27 0 ms whilst 25.27 shed 25.27 0 ms  waits 0 -> 0 0 ms ok 25.27
+SUM 16 cuts, 0 shorter, 0 with more seeds; mended 9.16 % -> whilst 9.16 % longer than the rest, with shed -0.65 %, 0 ms each
