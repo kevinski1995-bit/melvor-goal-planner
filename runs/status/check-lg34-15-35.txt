@@ -1,0 +1,11 @@
+0 2026-12-31T21:56:29 machine 1
+HOP88 few2 35 101 526
+STAGES 6 s first 271.14 | 23.1 s better 240.12 | 37.6 s better 236.33 | 38.3 s done 236.33
+g35 st29_fk | Herblore 88 + 10000000 GP + Fletching 80 + Attack 70 | first slots 67>74>85 6 s 271.1 h, 4 plans, 236.3 h 85 steps (of the first 20: 1 under a minute, 0 twice) | 40: 127.9 -> 118.8 (1.5 s) | in 103*: 111.1 -> 97.5 (0.7 s) | 1*: 75.0 -> 74.9 (0.7 s) | in 39*: 60.1 -> 58.3 (0.7 s) | 90 s
+FOUND in 272 steps: [["trains more than needed",14],["made for nobody",1],["same twice",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -5.56 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6 s, anew 1.5 s, 92 s of CPU
+HOP88 pairs 8 107 526
+STAGES 4.9 s first 242.31 | 10.6 s better 242.16 | 33.8 s done 241.90
+g8 real29b_fk | Summoning 99 + Firemaking 99 | first slots 68>69>71 4.9 s 242.3 h, 3 plans, 241.9 h 182 steps (of the first 20: 1 under a minute, 0 twice) | 12!: 239.0 -> 240.6 (9.5 s) | in 22!: 229.7 -> 232.1 (8 s) | 1*: 231.8 -> 231.5 (2.2 s) | 15* slots 71>69: 218.9 -> 218.2 (3.7 s) | 94 s
+FOUND in 782 steps: [["same twice",62],["collects too much",3],["earns too much",5],["sold, then collected",26],["trains more than needed",11],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.11 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.9 s, anew 9.5 s, 96 s of CPU
