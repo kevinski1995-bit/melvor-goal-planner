@@ -1,0 +1,14 @@
+0 2026-12-31T09:48:37 machine 3
+CMP47 allfarm 19 41 401
+BAD g19 full29_fk | all 99 | first plan only after 105.4 s
+STAGES 105.4 s first 6256.49 | 216.4 s done 6228.62
+g19 full29_fk | all 99 | first slots 68>69>70>71>72>73>74>75>76>77>78>79>80>91>104>116>138>179>212>224>235>247>265>278>302>327>344>357>370>413>424>439 105.4 s 6256.5 h, 2 plans, 6228.6 h 2155 steps (of the first 20: 0 under a minute, 12 twice) | 2* slots 439>435: 6227.7 -> 6229.6 (36.6 s) | in 302*: 5818.7 -> 5827.4 (21.9 s) | 413 s
+games 1 plans anew 2 bad 1 longer 0 mean change 0.09 %, small steps 0, played after a repair 0, twice 12, slowest first plan 105.4 s, anew 36.6 s, 415 s of CPU
+CMP47 allfarm 9 42 401
+STAGES 8.5 s first 424.78 | 30.8 s better 421.66 | 65.9 s better 413.78 | 71.1 s done 413.78
+g9 real29_fk | all 80 | first slots 68>79>90 8.5 s 424.8 h, 4 plans, 413.8 h 475 steps (of the first 20: 1 under a minute, 0 twice) | in 366*! slots 90>91: 169.7 -> 189.8 (6.1 s) | 1!: 188.0 -> 201.5 (5.1 s) | 227 s
+games 1 plans anew 2 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.5 s, anew 6.1 s, 229 s of CPU
+CMP47 near2 5 42 401
+STAGES 13.7 s first 1582.60 | 31.4 s better 1575.93 | 58.4 s better 1574.78 | 175.3 s done 1574.78
+g5 real29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>84>116>134>180 13.7 s 1582.6 h, 4 plans, 1574.8 h 837 steps (of the first 20: 1 under a minute, 0 twice) | 3*: 1574.6 -> 1573.4 (5.2 s) | in 125*! slots 180>184: 1440.8 -> 1489.2 (6.6 s) | 362 s
+games 1 plans anew 2 bad 0 longer 0 mean change -0.04 %, small steps 1, played after a repair 0, twice 0, slowest first plan 13.7 s, anew 6.6 s, 364 s of CPU
