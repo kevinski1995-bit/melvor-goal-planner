@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T18:41",
- "stage": "plans",
+ "time": "2026-12-31T18:46",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 4.9,
- "free": 5.6,
+ "jobs": 4,
+ "load": 7.7,
+ "free": 11,
  "plans": [
-  "18:35:29 item_Knights_Sigil 25.064 -> 25.057 h 83 blocks 576",
   "18:36:00 dung_StrongholdOfTheUndead 7.196 -> 7.196 h 50 blocks 506",
-  "18:41:18 all99      1457.576 -> 1457.305 h 1051 blocks 133 | looks 0.13/75 tidy 0.04/114 sooner 0.03/75 trim 0.03/1 later 0.02/76 stretch 0.02/77 forgo 0.00/126 invest 0.00/83 relay 0.00/18 coins 0.00/21 kitchen 0.00/5 g"
+  "18:41:18 all99      1457.576 -> 1457.305 h 1051 blocks 133 | looks 0.13/75 tidy 0.04/114 sooner 0.03/75 trim 0.03/1 later 0.02/76 stretch 0.02/77 forgo 0.00/126 invest 0.00/83 relay 0.00/18 coins 0.00/21 kitchen 0.00/5 g",
+  "18:41:52 dung_StrongholdOfMagic 24.462 -> 24.443 h 73 blocks 161"
  ]
 }
