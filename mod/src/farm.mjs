@@ -1,0 +1,59 @@
+/* Works together with the mod SEMI Auto Farming, which harvests and plants on its own: seeds that a goal or a step needs stay in the bank, and the herb plots get the herbs that the plan needs first.
+   Only what it plants is chosen here. Without that mod nothing of this happens, and what the player plants by hand is never touched */
+const HERB = 'melvorD:Herb', COMPOST = 'melvorD:Compost', EMPTY = 1, GROWING = 2, GROWN = 3
+export function createFarm({ S, G, ctx, steers }) {
+  const f = () => game.farming, bank = () => game.bank, tag = (c) => `auto-farm-${c.replace(/[:_]/g, '-').toLowerCase()}`, el = (id) => document.getElementById(id)
+  /* SEMI Auto Farming has no interface for other mods: whether it is there and what is switched on shows its form on the Farming page */
+  const there = () => !!el('auto-farm'), enabled = (c = HERB) => { const e = el(`${tag(c)}-enabled`); return !!e && e.checked }, fixed = (c) => { const e = el(`${tag(c)}-prioritytype-replant`); return !!e && e.checked }
+  const plots = (c = HERB) => f().plots.allObjects.filter((p) => p.category.id === c), recipes = (c = HERB) => f().actions.allObjects.filter((a) => a.category.id === c)
+  /* what one harvest brings on average, without the extra gear that SEMI Auto Farming puts on for it */
+  function harvest(a) {
+    const k = f(), q = k.getActionModifierQuery(a), n = Math.floor((a.baseQuantity + k.getFlatBasePrimaryProductQuantityModifier(a.product, q)) * (1 + k.getBasePrimaryProductQuantityModifier(a.product, q) / 100)), m = game.modifiers
+    return Math.max(1, n * (1 + Math.min(100, k.getDoublingChance(a)) / 100) * a.category.harvestMultiplier * 2 ** (m.getValue('melvorD:doubleItemsSkill', q) + m.getValue('melvorD:bypassDoubleItemsSkill', q)) + k.getFlatAdditionalPrimaryProductQuantity(a.product, q))
+  }
+  const growing = (c = HERB) => plots(c).filter((p) => (p.state === GROWING || p.state === GROWN) && p.plantedRecipe).map((p) => [p.plantedRecipe.product.id, p.state === GROWN ? 0 : f().getPlotGrowthTime(p) / 1000, harvest(p.plantedRecipe)])
+
+  /* seeds that must not be planted: a goal asks for them, or a step uses them up (a task that is handed in, an obstacle) */
+  function kept() {
+    const m = new Map(), add = (i, q) => G.seed(i) && q > 0 && m.set(i, (m.get(i) || 0) + q), p = S.plan
+    for (const g of S.goals) if (g.t === 'item') add(g.item, g.qty)
+    if (p) for (const b of p.blocks.slice(p.ptr)) for (const [i, q] of (b.needs || []).concat(b.cost || [])) add(i, q)
+    return m
+  }
+  /* herbs that the steps from here on use, in the order of the steps: [herb, all of it, how much is still missing with what is in the bank and on the plots] */
+  function wants() {
+    const p = S.plan, have = new Map(), l = new Map(), left = (i) => { if (!have.has(i)) have.set(i, bank().getQty(G.item(i)) + growing().reduce((n, z) => n + (z[0] === i ? z[2] : 0), 0)); return have.get(i) }
+    const need = (i, q) => { if (!G.item(i) || !(q > 0)) return; const o = left(i), e = l.get(i) || [i, 0, 0]; e[1] += q; e[2] += Math.max(0, q - o); have.set(i, Math.max(0, o - q)); l.set(i, e) }
+    if (p) p.blocks.slice(p.ptr).forEach((b, n) => { const part = n || !p.base ? 0 : G.progress(b, p.base).part || 0; for (const [i, q] of G.herbs(b).concat(b.herbs || [])) need(i, q * (1 - part)) })
+    for (const g of S.goals) if (g.t === 'item' && /_Herb$/.test(g.item)) need(g.item, g.qty)
+    return [...l.values()]
+  }
+  /* the seed for a plot instead of the one that SEMI Auto Farming has picked; null: leave it empty for now */
+  function choose(a, plot) {
+    const c = plot.category.id, k = f(), keep = kept(), ok = (r) => k.level >= r.level && k.abyssalLevel >= r.abyssalLevel && r.realm.isUnlocked && bank().getQty(r.seedCost.item) - (keep.get(r.seedCost.item.id) || 0) >= k.getRecipeSeedCost(r)
+    if (c === HERB && steers() && !fixed(c)) for (const [i, , miss] of wants()) if (miss > 0) { const r = recipes(c).find((x) => x.product.id === i); if (r && ok(r)) return r }
+    if (ok(a)) return a; return fixed(c) ? null : recipes(c).filter(ok).sort((x, y) => y.level - x.level)[0] || null
+  }
+  /* it has put compost on the plot for the seed it had picked: another one can need it more */
+  function compost(r, plot) {
+    const k = f(), i = game.items.getObjectByID(COMPOST), s = game.shop.purchases.getObjectByID(COMPOST); if (!i || plot.compostLevel >= 100 || k.getMasteryLevel(r) >= 50 || game.modifiers.getValue('melvorD:farmingCropsCannotDie', k.getActionModifierQuery(r)) > 0) return
+    const n = 5 - bank().getQty(i), o = game.shop.buyQuantity; if (s && n > 0 && (n < 5 || bank().occupiedSlots < bank().maximumSlots) && game.shop.getPurchaseCosts(s, 50 * n).checkIfOwned()) { game.shop.buyQuantity = n; try { game.shop.buyItemOnClick(s, true) } finally { game.shop.buyQuantity = o } } if (bank().getQty(i) > 0) k.compostPlot(plot, i, 5)
+  }
+  let last = null
+  ctx.patch(Farming, 'plantRecipe').replace(function (plant, a, plot) {
+    const e = window.event; if (e && /click|key|pointer|touch/.test(e.type) || !S.goals.length || !S.meta) return plant(a, plot)      // the player plants it
+    let r = a; try { r = choose(a, plot); if (r && r !== a) compost(r, plot); last = { from: a.id, to: r && r.id } } catch (x) { console.warn('[Goal Planner] farming', x); r = a } if (r) return plant(r, plot)
+  })
+
+  /* for the planner: what the plots can bring. null: nothing plants on its own */
+  function state() {
+    if (!there() || !enabled()) return null; const k = f(), l = plots(), open = l.filter((p) => p.state > 0), realm = (x) => x.realm.isUnlocked; if (!open.length) return null
+    return { on: true, level: k.level, plots: open.length, more: l.filter((p) => !p.state && !p.abyssalLevel).map((p) => [p.level, p.currencyCosts.reduce((n, c) => n + (c.currency === game.gp ? c.quantity : 0), 0)]).sort((a, b) => a[0] - b[0]), grow: recipes().filter(realm).map((a) => ({ item: a.product.id, seed: a.seedCost.item.id, per: k.getRecipeSeedCost(a), yield: harvest(a), ms: k.getRecipeInterval(a), level: a.level, mastery: k.getMasteryLevel(a) })), ready: growing() }
+  }
+  /* herbs of a step: what is there, what grows, and how long the plots need for the rest when they grow nothing else. null: the seeds for it are missing */
+  function outlook(i, q) {
+    const a = recipes().find((r) => r.product.id === i), n = plots().filter((p) => p.state > 0).length, g = growing().filter((z) => z[0] === i).reduce((s, z) => s + z[2], 0), have = bank().getQty(G.item(i)), miss = Math.max(0, q - have - g); if (!a) return { have, grows: g, miss }
+    const per = f().getRecipeSeedCost(a), rounds = Math.ceil(miss / harvest(a)), seeds = bank().getQty(a.seedCost.item) - (kept().get(a.seedCost.item.id) || 0); return { have, grows: g, miss, seed: a.seedCost.item.id, more: Math.max(0, rounds * per - Math.max(0, seeds)), s: n ? Math.ceil(rounds / n) * f().getRecipeInterval(a) / 1000 : Infinity }
+  }
+  return { there, enabled, kept, wants, choose, state, outlook, last: () => last }
+}

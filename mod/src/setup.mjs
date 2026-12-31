@@ -2,7 +2,7 @@
    This file: life cycle, background thread, state of the plan. Reading the game: game.mjs, screen: ui.mjs, planner: worker.js */
 const VERSION = '__VERSION__', TABLES = '1.3.1'
 export async function setup(ctx) {
-  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { t } = X
+  const G = await ctx.loadModule('game.mjs'), X = await ctx.loadModule('text.mjs'), { createUI } = await ctx.loadModule('ui.mjs'), { createAuto } = await ctx.loadModule('auto.mjs'), { createFarm } = await ctx.loadModule('farm.mjs'), { t } = X
   await ctx.gameData.addPackage({ $schema: '', namespace: 'goalPlanner', data: { pages: [{ id: 'Planner', customName: 'Goal Planner', media: 'melvor:assets/media/main/milestones_header.png', containerID: 'goal-planner-container', headerBgClass: 'bg-astrology', hasGameGuide: false, canBeDefault: true, sidebarItem: { categoryID: '', icon: 'melvor:assets/media/main/milestones_header.png', after: 'melvorD:Bank' } }] } })
 
   const sec = ctx.settings.section('Goal Planner'), get = (k, d) => sec.get(k) ?? d
@@ -11,6 +11,7 @@ export async function setup(ctx) {
     { type: 'switch', name: 'on', label: t('set_on'), default: true, onChange: () => setTimeout(() => S.state === 'ready' && calculate(false, true), 0) },
     { type: 'dropdown', name: 'loot', label: t('set_loot'), default: '30', options: [['0', t('never')], ['10', t('min', { n: 10 })], ['30', t('min', { n: 30 })], ['60', t('min', { n: 60 })], ['120', t('min', { n: 120 })]].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => { if (S.plan) { delete S.plan.loot; calculate(false) } }, 0) },
     { type: 'dropdown', name: 'threads', label: t('set_threads'), default: '0', options: [['0', t('auto_n')], ...['1', '2', '3', '4'].map((n) => [n, n])].map(([value, display]) => ({ value, display })), onChange: () => setTimeout(() => ready_ && help(), 0) },
+    { type: 'switch', name: 'farm', label: t('set_farm'), hint: t('set_farm_h'), default: true },
     { type: 'switch', name: 'bar', label: t('set_bar'), default: true, onChange: () => setTimeout(() => ui && ui.bar(), 0) },
   ])
 
@@ -67,7 +68,7 @@ export async function setup(ctx) {
   let job = null, top = Infinity; const whole = (p) => p.seconds + (p.sold || 0)      // sold: the seconds to collect again what the plan sells for the room, plans are compared with them
   const all = (m) => { worker.postMessage(m); for (const h of mates) if (h.up) h.w.postMessage(m) }
   function notes() {
-    const l = [t('n_lucky'), t('n_farm'), t('n_eat'), t('n_sell')], v = typeof gameVersion === 'string' ? gameVersion.replace(/^v/, '') : (/v([\d.]+)/.exec(typeof gameTitle === 'string' ? gameTitle : '') || [])[1]
+    const l = [t('n_lucky'), t(farm.there() ? farm.enabled() ? 'n_farm2' : 'n_farm1' : 'n_farm'), t('n_eat'), t('n_sell')], v = typeof gameVersion === 'string' ? gameVersion.replace(/^v/, '') : (/v([\d.]+)/.exec(typeof gameTitle === 'string' ? gameTitle : '') || [])[1]
     if (v && !v.startsWith(TABLES)) l.unshift(t('n_version', { a: TABLES, b: v })); if (S.changed) l.push(t('n_changed', { n: S.changed }))
     const off = S.live.no.skills.map((s) => G.skill(s)).filter(Boolean).map((s) => s.name); if (off.length) l.push(t('n_off', { x: off.join(', ') }))
     for (const s in S.live.extra) { const e = S.live.extra[s]; l.push(t('n_extra', { s: G.skill(s).name, x: e.slice(0, 5).join(', ') + (e.length > 5 ? ' …' : '') })) } S.notes = l
@@ -116,6 +117,7 @@ export async function setup(ctx) {
     const b = p.blocks[p.ptr]; if (!n && refine && b && G.stuck(b, st) && Date.now() - lastStuck > 20000 && (S.state !== 'work' || Date.now() - S.began > 60000)) { lastStuck = Date.now(); S.retry = (S.retry || 0) + 1; calculate(false) }
     if (n) { S.done += refine ? n : 0; if (refine) { save(); calculate(false) } } return n
   }
+  const farm = createFarm({ S, G, ctx, steers: () => get('farm', true) !== false })
   const auto = createAuto({ S, G, ctx, recalc: () => calculate(false), changed: () => { save(); ui && ui.all() } })
   /* all goals can be reached in the middle of a block, for example by a better drop than expected */
   function met() { if (!S.goals.length) return false; const st = G.stock(); return G.plain(S.goals).every((g) => { const [a, b] = G.goalPart(g, st); return a >= b }) }
@@ -164,9 +166,9 @@ export async function setup(ctx) {
     slot = typeof currentCharacter === 'number' ? currentCharacter : 0; try { const d = JSON.parse(localStorage.getItem(key())); if (d && d.auto && d.plan) auto.watch(d.plan.blocks[d.plan.ptr]) } catch { /* no stored plan */ }
   })
   ctx.onInterfaceReady(async () => {
-    const active = load(); ui = createUI({ S, G, X, act, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
+    const active = load(); ui = createUI({ S, G, X, act, farm, showBar: () => get('bar', true) !== false }); start(); ui.all(); await ready
     if (S.plan) { S.first = S.plan.seconds; advance(false); S.plan.ptr < S.plan.blocks.length || active ? calculate(false) : act.end() } else if (active && S.goals.length) calculate(true); else { S.state = 'idle'; ui.all() }
     ready_ = true; setInterval(beat, 1000)
   })
-  ctx.api({ state: () => S, act })
+  ctx.api({ state: () => S, act, farm })
 }
