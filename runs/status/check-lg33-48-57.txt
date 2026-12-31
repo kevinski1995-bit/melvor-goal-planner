@@ -1,0 +1,10 @@
+0 2026-12-31T09:40:52 machine 3
+CMP47 hb 4 41 401
+STAGES 2.8 s first 250.87 | 39.3 s better 250.70 | 62.6 s done 250.71
+g4 real29b_fk | Herblore 95 | first slots 68>74>82 2.8 s 250.9 h, 3 plans, 250.7 h 117 steps | in 143: 199.0 -> 199.0 (1.5 s) | 2*: 193.7 -> 193.7 (1.2 s) | 90 s
+games 1 plans anew 2 bad 0 longer 0 mean change -0.02 %, small steps 0, played after a repair 0, twice 0, slowest first plan 2.8 s, anew 1.5 s, 92 s of CPU
+CMP47 allfarm 18 42 401
+BAD g18 st29_fk | all 99 | first plan only after 44.7 s
+STAGES 44.7 s first 6123.11 | 133 s better 6118.01 | 148.1 s done 6118.01
+g18 st29_fk | all 99 | first slots 67>80>91>105>137>176>209>221>234>247>266>277>306>331>342>353>364>375>417>431 44.7 s 6123.1 h, 3 plans, 6118.0 h 2129 steps (of the first 20: 0 under a minute, 2 twice) | 443*!: 5212.2 -> 5489.6 (28.9 s) | 45!: 5478.0 -> 5755.3 (31.7 s) | 442 s
+games 1 plans anew 2 bad 1 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 44.7 s, anew 31.7 s, 443 s of CPU
