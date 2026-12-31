@@ -1,0 +1,7 @@
+0 2026-12-31T04:47:17 machine 0
+jsra s1 | BAD g18 st29_fk | all 99 | first plan only after 51.7 s
+jsra s1 | STAGES 51.7 s first 7632.13 | 87.5 s better 7598.98 | 221.9 s better 7598.01 | 245.5 s done 7597.14
+jsra s1 | g18 st29_fk | all 99 | first slots 67>14>25>39>83>100>116>133>148>170>183>201>214>232>247>264>288>307>336>358>380>411 51.7 s 7632.1 h, 4 plans, 7597.1 h 2150 steps (of the first 20: 1 under a minute, 2 twice) | 248 s
+jsrm s2 | BAD g5 real29b_farm2 | all 99 | first plan only after 43.7 s
+jsrm s2 | STAGES 43.7 s first 1528.17 | 58.5 s better 1512.26 | 93.7 s better 1507.96 | 129.4 s done 1507.95
+jsrm s2 | g5 real29b_farm2 | all 99 | first slots 68>88>120>140>151>163>183 43.7 s 1528.2 h, 4 plans, 1507.9 h 774 steps | 130 s
