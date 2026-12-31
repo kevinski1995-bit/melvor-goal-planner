@@ -1,0 +1,10 @@
+/* a plan cut at K, with the plots of Farming 75 and 85 opening when the plan itself thought (not as they look from the cut), and with the masteries of the herbs as the plan's forecast has them. K= */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), mk = (state, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = d.plan.loot || 1800; P.tags = {}; P.t0 = begun || 0; P.slims = false; return P }
+  const plan = (P, genes) => { const g = genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); return P.plan(g) }
+  const P = mk(d.state, d.plan.begun), p = plan(P, d.plan.genes), ok = P.repair(p, Infinity, 0, 0); out('plan', ok, (p.T / H).toFixed(2), 'h', p.genes.length, 'genes'); if (!ok) return; const ix = x => T.items.indexOf(x), li = F => F.grow.map(g => ({ ...g, i: ix(g.item), seed: ix(g.seed) })), when = P.risen(d.state.farm, li(d.state.farm))
+  for (const K of process.env.K.split(',').map(Number)) { const m = cut(P, p, K, 0, false, d.state), t = p.snap[K][0], F = m.state.farm, R = [], go = (n, farm) => { const s = { ...m.state, farm }, Q = mk(s, P.t0 + t); Q.estimate(); let q = null; try { Q.fresh_ = true; Q.temp = 16; q = Q.loan(plan(Q, m.genes).genes); if (q && !Q.repair(q, Infinity, 0, 2500)) q = null } catch (e) { q = null } R.push(n + ' ' + (q ? (q.T / H).toFixed(2) : 'none')) }
+    go('as it is', F); go('plots as the plan thought', { ...F, free: [...F.free, ...(F.more || []).map(z => Math.max(0, when(z[0]) - t))], more: [] })
+    const f2 = JSON.parse(JSON.stringify(m.state.items)); m.state.items['melvorD:Amulet_of_Fishing'] = 0; delete m.state.items['melvorD:Amulet_of_Fishing']; go('no amulet', F); go('both', { ...F, free: [...F.free, ...(F.more || []).map(z => Math.max(0, when(z[0]) - t))], more: [] }); m.state.items = f2
+    out('K', K, 'at', (t / H).toFixed(1), 'rest', (m.seconds / H).toFixed(2), '|', R.join(' | ')) }
+}

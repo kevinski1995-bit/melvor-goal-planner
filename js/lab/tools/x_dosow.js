@@ -1,0 +1,3 @@
+'use strict'
+/* P.sow of the build itself on a plan, SECS seconds; then the moves that follow in the search for LATER seconds (strive); SAVE2=<file> */
+module.exports = ({ P, p, out, H, I }) => { P.loot = 1800; const secs = +(process.env.SECS || 20), t = Date.now(); let q = P.sow(p, secs); out('sow', (p.T / H).toFixed(2), '->', (q.T / H).toFixed(2), 'in', ((Date.now() - t) / 1000).toFixed(1), 's'); if (+process.env.LATER) { const w = P.strive(q, +process.env.LATER); out('strive', (q.T / H).toFixed(2), '->', (w.T / H).toFixed(2)); q = w } if (process.env.SOWN) q = globalThis.SOWN[+process.env.SOWN - 1]; if (process.env.SAVE2) require('/tmp/m17/save2.js')(I, q); return q }

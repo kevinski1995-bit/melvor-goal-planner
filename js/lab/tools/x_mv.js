@@ -1,0 +1,4 @@
+'use strict'
+/* several moves of the search one after the other, each from the plan it is given (KEEP=1: from the best so far): MOVES=harness:40,sow:20,tonics:10 */
+module.exports = ({ P, p, T, out, H, I }) => { P.under = true; let best = p; for (const z of process.env.MOVES.split(',')) { const [m, s] = z.split(':'), b = process.env.KEEP ? best : p, t = Date.now(); P.estimate(b.snap[0][1]); let q; try { q = m === 'harness' ? P.harness(b, t + 1000 * s) : m === 'medley' ? P.medley(b, t + 1000 * s) : m === 'forgo' ? P.forgo(b, +s, () => {}).p : P[m](b, +s) } catch (e) { out(m, 'fault', e.message); continue } if (q && q.p) q = q.p; if (!q || !q.T) { out(m, 'nothing'); continue } out(m.padEnd(10), (b.T / H).toFixed(2), '->', (q.T / H).toFixed(2), ((Date.now() - t) / 1000).toFixed(1) + ' s', q.genes.length); if (P.score(q) < P.score(best)) best = q }
+  if (process.env.SAVE2) require('/tmp/m17/save2.js')(I, best) }
