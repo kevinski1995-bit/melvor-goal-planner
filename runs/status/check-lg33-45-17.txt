@@ -1,0 +1,6 @@
+0 2026-12-31T09:02:28 machine 42
+GAP88 hb 11 31 398
+STAGES 4 s first 44.01 | 41.3 s done 43.99
+g11 real29_fk | all 50 | first 4 s 44.0 h, 2 plans, 44.0 h 129 steps | 6*!: 43.8 -> 44.3 (3.4 s) | 2*: 43.7 -> 43.7 (1.8 s) | 74: 24.8 -> 24.6 (1.2 s) | 83 s
+FOUND in 432 steps: [["collects too much",6],["made for nobody",5]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.23 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4 s, anew 3.4 s, 85 s of CPU
