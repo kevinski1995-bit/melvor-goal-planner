@@ -1,0 +1,11 @@
+0 2026-12-31T17:47:17 machine 11
+HOP76 few2 29 81 479
+STAGES 10.2 s first 529.04 | 37.1 s better 460.17 | 39.6 s done 459.75
+g29 real29_fk | Herblore 70 + 10000000 GP + Summoning 99 + Thieving 80 + Cooking 85 + Fletching 99 | first slots 68>75>83>89 10.2 s 529.0 h, 3 plans, 459.8 h 147 steps (of the first 20: 1 under a minute, 0 twice) | 2!: 458.9 -> 446.4 (6.3 s) | in 36* slots 89>83: 410.6 -> 400.6 (6.5 s) | 1*: 400.6 -> 396.5 (1.5 s) | 7!: 395.1 -> 405.6 (5.2 s) | 96 s
+FOUND in 618 steps: [["same twice",8],["trains more than needed",6],["made for nobody",4],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.86 %, small steps 1, played after a repair 0, twice 0, slowest first plan 10.2 s, anew 6.5 s, 99 s of CPU
+HOP76 pairs 4 87 479
+STAGES 6 s first 413.36 | 31.9 s done 413.34
+g4 real29b_fk | Herblore 99 + Cooking 99 | first slots 68>76>83>92>99 6 s 413.4 h, 2 plans, 413.3 h 187 steps (of the first 20: 0 under a minute, 1 twice) | in 65*!: 293.8 -> 309.2 (7.5 s) | in 53*: 243.0 -> 243.0 (2 s) | 272: 18.9 -> 17.7 (0.6 s) | in 12*!: 13.5 -> 13.6 (1.1 s) | 87 s
+FOUND in 505 steps: [["collects too much",5],["earns too much",4],["sold, then collected",5],["trains more than needed",8],["made for nobody",1],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.53 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6 s, anew 7.5 s, 89 s of CPU
