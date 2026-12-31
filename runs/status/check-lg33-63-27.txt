@@ -1,0 +1,24 @@
+0 2026-12-31T13:34:02 machine 9
+CMP63 hb 5 41 437
+STAGES 1.3 s first 252.40 | 2.8 s first 252.29 | 5.7 s better 248.08 | 28.1 s better 247.86 | 60 s better 247.63 | 68.7 s better 247.41 | 101.2 s done 247.41
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 1.3 s, anew 0 s, 104 s of CPU
+CMP63 pairs 3 41 437
+STAGES 5.3 s first 264.46 | 103.4 s done 264.43
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.3 s, anew 0 s, 106 s of CPU
+CMP63 few2 28 41 437
+BAD g28 full29_fk | 1x Impending_Darkness + Summoning 60 + Attack 70 + Firemaking 99 + Crafting 60 | first plan only after 34.3 s
+STAGES 34.3 s first 1482.69 | 46.7 s first 1476.05 | 62.6 s better 1458.78 | 139.1 s done 1454.66
+games 1 plans anew 0 bad 1 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 10, slowest first plan 34.3 s, anew 0 s, 141 s of CPU
+CMP63 few 6 42 437
+STAGES 3.2 s first 512.28 | 26.5 s better 495.40 | 32.4 s better 481.77 | 51.9 s better 475.90 | 61.3 s better 473.54 | 77.7 s better 472.41 | 101 s done 472.34
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 0 s, 103 s of CPU
+HOP63 hb 3 33 437
+STAGES 2.5 s first 192.97 | 3.9 s better 178.90 | 7.5 s better 177.36 | 34.4 s better 176.98 | 40.9 s done 176.96
+g3 st29_fk | Herblore 90 | first 2.5 s 193.0 h, 5 plans, 177.0 h 88 steps (of the first 20: 0 under a minute, 6 twice) | 4: 172.2 -> 172.2 (1.7 s) | 4: 171.3 -> 171.3 (1.6 s) | in 74*!: 143.9 -> 155.5 (1.8 s) | 111 s
+FOUND in 324 steps: [["collects too much",1],["earns too much",3],["trains more than needed",10],["made for nobody",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 2.5 s, anew 1.8 s, 112 s of CPU
+HOP63 allfarm 7 32 437
+STAGES 7.3 s first 890.43 | 13 s first 888.69 | 27.3 s better 885.73 | 45.9 s better 860.26 | 85.1 s better 856.00 | 115.2 s done 855.94
+g7 full29_fk | all 90 | first slots 68>69>70>71>72>73>74>75>76>77>78>89>101>124 7.3 s 890.4 h, 6 plans, 855.9 h 818 steps (of the first 20: 0 under a minute, 9 twice) | 99*: 811.2 -> 803.9 (6.5 s) | in 294*: 621.5 -> 627.7 (5.4 s) | 1: 627.6 -> 622.1 (4.7 s) | 231 s
+FOUND in 2556 steps: [["same twice",44],["tiny step",13],["collects too much",3],["sold, then collected",21],["bought for nobody",2],["bank over full",7]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.26 %, small steps 0, played after a repair 0, twice 9, slowest first plan 7.3 s, anew 6.5 s, 232 s of CPU
