@@ -1,0 +1,16 @@
+0 2026-12-31T17:19:26 machine 0
+HOP74 hard7 2 83 475
+STAGES 13.3 s first 733.11 | 30.4 s better 663.73 | 49.8 s better 475.00 | 67.4 s done 474.45
+g2 real29_fk | Herblore 78 + Agility 99 + Fletching 60 + Magic 80 + Ranged 90 | first slots 68>17>82 13.3 s 733.1 h, 4 plans, 474.5 h 254 steps (of the first 20: 0 under a minute, 2 twice) | 5 slots 82>101: 473.1 -> 455.4 (4.2 s) | 5*: 453.6 -> 447.3 (2.2 s) | 2*: 445.2 -> 432.1 (2.1 s) | in 0*: 432.0 -> 423.6 (1.8 s) | 138 s
+FOUND in 981 steps: [["same twice",24],["to and fro",1],["collects too much",22],["earns too much",5],["sold, then collected",5],["trains more than needed",12],["bought for nobody",44],["made for nobody",14],["tool later than it could be",1],["bank over full",3],["tiny step",6]]
+games 1 plans anew 4 bad 0 longer 0 mean change -2.50 %, small steps 0, played after a repair 0, twice 2, slowest first plan 13.3 s, anew 4.2 s, 140 s of CPU
+HOP74 few2 12 101 475
+STAGES 9.9 s first 412.10 | 34.8 s better 332.86 | 39 s done 332.94
+g12 full29_fk | Herblore 78 + Firemaking 70 + Attack 90 + Summoning 99 | first slots 68>69>70>71>72>73>74>79>95 9.9 s 412.1 h, 3 plans, 332.9 h 156 steps (of the first 20: 1 under a minute, 6 twice) | 2! slots 95>83: 332.1 -> 352.8 (16.7 s) | in 58* slots 83>81: 292.3 -> 290.1 (4.5 s) | 63*!: 179.6 -> 173.2 (6.1 s) | 22!: 23.3 -> 22.9 (1.6 s) | 156 s
+FOUND in 547 steps: [["same twice",11],["collects too much",6],["earns too much",2],["trains more than needed",11],["bank over full",2],["sold, then collected",1],["tiny step",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.18 %, small steps 1, played after a repair 0, twice 6, slowest first plan 9.9 s, anew 16.7 s, 158 s of CPU
+HOP74 near2 7 105 475
+STAGES 9.7 s first 1630.27 | 19.8 s first 1639.40 | 48.7 s better 1614.52 | 67.6 s better 1603.75 | 155.9 s done 1603.17
+g7 full29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>69>70>71>72>73>74>75>76>77>78>95>111>128>142>154>179>200 9.7 s 1630.3 h, 5 plans, 1603.2 h 827 steps (of the first 20: 0 under a minute, 9 twice) | in 288* slots 200>198: 1151.6 -> 1150.0 (5.1 s) | 523*: 482.9 -> 481.2 (5.6 s) | 1: 480.0 -> 479.3 (2.2 s) | 35*: 425.9 -> 425.0 (3.4 s) | 229 s
+FOUND in 1779 steps: [["bank over full",4],["two in one slot",24],["same twice",60],["tiny step",15],["collects too much",12],["sold, then collected",25],["earns too much",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.21 %, small steps 0, played after a repair 0, twice 9, slowest first plan 9.7 s, anew 5.6 s, 231 s of CPU
