@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T13:03",
- "stage": "check",
+ "time": "2026-12-31T13:08",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 9.8,
- "free": 6.1,
+ "jobs": 1,
+ "load": 5.7,
+ "free": 8.6,
  "plans": [
-  "12:11:48 fletch90   90.318 -> 90.243 h 74 blocks 359  90.3 | tidy 0.05/16 sooner 0.02/30 hoist 0.00/0 strive 0.00/15 later 0.00/1 guards 0.00/0 omit 0.00/25 relay 0.00/5 forgo 0.00/9 anneal 0.00/15 trim 0.00/0 invest 0.0",
-  "12:12:14 craft80    19.628 -> 19.623 h 101 blocks 790 item_Gold_Diamond_Necklace 19.6",
-  "12:12:46 craft90    38.717 -> 38.717 h 108 blocks 58"
+  "13:06:53 rune70     23.008 -> 23.008 h 28 blocks 994",
+  "13:07:25 mast_Sapphire_Bolts50 16.359 -> 16.349 h 41 blocks 753",
+  "13:07:29 rune80     42.206 -> 42.186 h 26 blocks 1455  42.2"
  ]
 }
