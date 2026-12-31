@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T09:38",
- "stage": "check",
+ "time": "2026-12-31T09:43",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 3.5,
- "free": 11,
+ "jobs": 1,
+ "load": 6.4,
+ "free": 9.2,
  "plans": [
-  "09:22:14 smith60    10.389 -> 10.389 h 16 blocks 1968 near 10.6",
-  "09:24:31 mast_Redwood_Longbow50 148.304 -> 147.178 h 100 blocks 995 | tidy 0.79/11 strive 0.28/32 stretch 0.05/26 sooner 0.00/15 forgo 0.00/3 hoist 0.00/1 guards 0.00/1 later 0.00/1 coins 0.00/0 omit 0.00/12 kitchen 0.00",
-  "09:25:23 smith70    20.829 -> 20.747 h 40 blocks 1369  20.8"
+  "09:41:14 cook10     0.541 -> 0.541 h 6 blocks 3619",
+  "09:41:24 smith80    49.784 -> 49.713 h 95 blocks 121",
+  "09:42:15 cook20     1.275 -> 1.265 h 14 blocks 5773 mast_Trout50 1.3"
  ]
 }
