@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:53",
- "stage": "check",
+ "time": "2026-12-31T10:58",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 4.5,
- "free": 7.2,
+ "jobs": 1,
+ "load": 5.7,
+ "free": 7,
  "plans": [
-  "10:31:53 round 0: 594 goals, 30 s each",
-  "10:32:25 dung_Miolite_Caves 9.456 -> 9.440 h 67 blocks 89",
-  "10:32:48 dung_Dragons_Den 10.459 -> 10.459 h 93 blocks 367  10.5"
+  "10:57:15 dung_Fire_God_Dungeon 98.435 -> 98.071 h 192 blocks 104 | stretch 0.31/16 strive 0.03/18 tidy 0.01/12 hoist 0.01/3 looks 0.00/13 forgo 0.00/15 unload 0.00/11 kitchen 0.00/0 trim 0.00/4 guards 0.00/1 coins 0.00/0",
+  "10:57:58 item_Bandit_Chest 3.237 -> 2.733 h 32 blocks 1603  3.2 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "10:58:30 dung_StrongholdOfTheUndead 7.250 -> 7.187 h 55 blocks 399"
  ]
 }
