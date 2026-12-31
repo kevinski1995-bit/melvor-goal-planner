@@ -1,0 +1,14 @@
+0 2026-12-31T10:44:59 machine 10
+CMP53 stock 2 44 415
+STAGES 4.7 s first 71.36 | 7.6 s better 64.33 | 9.3 s better 60.33 | 12.4 s better 53.45 | 22.8 s better 49.60 | 27.9 s better 49.55 | 33.4 s better 48.56 | 37.8 s better 48.45 | 42.4 s better 48.19 | 47.4 s better 47.69 | 61.2 s done 47.72
+g2 fa_two | Firemaking 75 + Thieving 75 + Woodcutting 70 + Cooking 70 | first slots 68>74 4.7 s 71.4 h, 11 plans, 47.7 h 89 steps (of the first 20: 2 under a minute, 2 twice) | 1: 47.7 -> 47.5 (1.4 s) | 75 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.34 %, small steps 2, played after a repair 0, twice 2, slowest first plan 4.7 s, anew 1.4 s, 76 s of CPU
+CMP53 allfarm 3 43 415
+STAGES 16.5 s first 1628.81 | 28.5 s first 1627.36 | 89.9 s better 1617.38 | 124.6 s better 1542.25 | 133.1 s done 1536.21
+g3 full29_fk | all 99 | first slots 68>69>70>71>72>73>74>75>76>77>78>90>102>127>138>149>179>201 16.5 s 1628.8 h, 5 plans, 1536.2 h 820 steps (of the first 20: 0 under a minute, 9 twice) | 4* slots 201>200: 1535.3 -> 1532.7 (4.4 s) | 163 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.17 %, small steps 0, played after a repair 0, twice 9, slowest first plan 16.5 s, anew 4.4 s, 165 s of CPU
+CMP53 allfarm 19 44 415
+BAD g19 full29_fk | all 99 | first plan only after 31.6 s
+STAGES 31.6 s first 6233.51 | 58.4 s first 6261.50 | 167.6 s better 6252.52 | 183 s done 6252.52
+g19 full29_fk | all 99 | first slots 68>69>70>71>72>73>74>75>76>77>78>79>80>91>104>118>141>176>214>228>241>253>264>278>301>328>347>359>379>418>432 31.6 s 6233.5 h, 4 plans, 6252.5 h 2153 steps (of the first 20: 0 under a minute, 12 twice) | 2 slots 432>431: 6251.6 -> 6250.4 (20.9 s) | 252 s
+games 1 plans anew 1 bad 1 longer 0 mean change -0.02 %, small steps 0, played after a repair 0, twice 12, slowest first plan 31.6 s, anew 20.9 s, 254 s of CPU
