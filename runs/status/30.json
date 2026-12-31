@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T16:12",
+ "time": "2026-12-31T16:17",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.8,
- "free": 6,
+ "load": 5.1,
+ "free": 5.8,
  "plans": [
-  "16:07:05 summ60     21.289 -> 21.193 h 56 blocks 953",
-  "16:07:35 mast_Iron_2H_Sword99 38.135 -> 38.133 h 25 blocks 1175",
-  "16:08:06 summ70     38.050 -> 37.882 h 53 blocks 563"
+  "16:17:12 summ90     121.931 -> 120.518 h 116 blocks 1758 | stretch 0.94/60 hoist 0.45/12 invest 0.01/21 strive 0.01/15 tidy 0.00/6 unload 0.00/0 relay 0.00/1 kitchen 0.00/0 coins 0.00/0 omit 0.00/5 sooner 0.00/15 later 0",
+  "16:17:22 all90      875.098 -> 875.005 h 867 blocks 141 | stretch 0.05/160 tidy 0.03/75 trim 0.01/6 sooner 0.01/75 later 0.00/76 looks 0.00/75 unload 0.00/58 forgo 0.00/51 invest 0.00/81 omit 0.00/110 guards 0.00/4 kitch",
+  "16:17:40 magic10    0.529 -> 0.528 h 18 blocks 6349 herb60@0.0 0.5"
  ]
 }
