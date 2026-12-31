@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:53",
- "stage": "check",
+ "time": "2026-12-31T10:58",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 6.8,
- "free": 4.5,
+ "jobs": 1,
+ "load": 7.4,
+ "free": 12.9,
  "plans": [
-  "10:31:43 fire30     0.593 -> 0.593 h 9 blocks 2155",
-  "10:32:15 fire50     3.462 -> 3.459 h 19 blocks 2706",
-  "10:33:04 mast_RockClimb50 21.585 -> 21.577 h 81 blocks 571 near 22.0"
+  "10:33:04 mast_RockClimb50 21.585 -> 21.577 h 81 blocks 571 near 22.0",
+  "10:57:36 round 0: 594 goals, 30 s each",
+  "10:58:08 fire60     7.853 -> 7.852 h 21 blocks 951"
  ]
 }
