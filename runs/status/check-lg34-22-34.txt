@@ -1,0 +1,11 @@
+0 2026-12-31T23:36:02 machine 0
+HOP92 few2 34 81 542
+STAGES 18.5 s first 1455.32 | 25.2 s first 1454.23 | 76 s better 1381.57 | 97.5 s done 1380.65
+g34 real29_fk | 5x Impending_Darkness + Agility 90 + Woodcutting 99 | first slots 68>79>90>102>116>133>165 18.5 s 1455.3 h, 4 plans, 1380.6 h 457 steps | 4: 1380.5 -> 1380.3 (6.1 s) | 1: 1380.1 -> 1379.6 (10.2 s) | 1* slots 165>162: 1379.3 -> 1378.9 (6.4 s) | 1*: 1378.2 -> 1378.2 (6 s) | 260 s
+FOUND in 2245 steps: [["two in one slot",275],["same twice",47],["tiny step",44],["collects too much",27],["sold, then collected",6],["trains more than needed",15],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.02 %, small steps 0, played after a repair 0, twice 0, slowest first plan 18.5 s, anew 10.2 s, 262 s of CPU
+HOP92 pairs 6 87 542
+STAGES 3.8 s first 391.81 | 31.5 s done 391.84
+g6 real29b_fk | Herblore 99 + Astrology 99 | first slots 68>75>81 3.8 s 391.8 h, 2 plans, 391.8 h 131 steps (of the first 20: 0 under a minute, 3 twice) | 15: 382.3 -> 381.9 (3.2 s) | 27: 306.1 -> 303.3 (2.4 s) | 3: 297.8 -> 297.7 (1.6 s) | 2!: 296.8 -> 296.9 (3.4 s) | 88 s
+FOUND in 541 steps: [["collects too much",2],["earns too much",5],["trains more than needed",10],["made for nobody",2],["same twice",2],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.26 %, small steps 0, played after a repair 0, twice 3, slowest first plan 3.8 s, anew 3.4 s, 89 s of CPU
