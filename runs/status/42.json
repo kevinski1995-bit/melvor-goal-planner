@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T15:18",
- "stage": "check",
+ "time": "2026-12-31T15:23",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.5,
- "free": 14.3,
+ "load": 4.8,
+ "free": 8.2,
  "plans": [
-  "14:57:40 wc99m      280.868 -> 280.810 h 86 blocks 524 | sooner 0.03/15 later 0.02/1 invest 0.00/15 omit 0.00/2 shift 0.00/15 looks 0.00/0 anneal 0.00/15 tidy 0.00/7 unload 0.00/0 trim 0.00/0 rotate 0.00/0 forgo 0.00/1 r",
-  "14:58:06 mine99m_over 455.515 -> 455.492 h 117 blocks 1463  455.5 | ladder 0.01/15 spread 0.01/15 stretch 0.00/18 shift 0.00/15 tidy 0.00/5 unload 0.00/0 hoist 0.00/3 later 0.00/0 trim 0.00/0 omit 0.00/1 coins 0.00/0 for",
-  "14:58:12 item_Blue_Dhide_Chaps 10.742 -> 10.738 h 66 blocks 621"
+  "15:22:21 smith99m_over 744.007 -> 743.743 h 618 blocks 0 | forgo 0.14/12 trim 0.06/1 looks 0.04/15 hoist 0.02/9 sooner 0.00/8 rungs 0.00/15 ladder 0.00/15 coins 0.00/1 shift 0.00/15 invest 0.00/21 unload 0.00/11 omit 0.0",
+  "15:22:32 fire99m_over 779.042 -> 778.515 h 174 blocks 514  779.0 | stretch 0.20/20 tidy 0.16/10 shift 0.11/15 sooner 0.06/15 omit 0.00/3 strive 0.00/15 forgo 0.00/1 looks 0.00/1 coins 0.00/0 hoist 0.00/6 spread 0.00/16 l",
+  "15:22:54 item_Blue_Dhide_Vambraces 10.771 -> 10.771 h 65 blocks 716"
  ]
 }
