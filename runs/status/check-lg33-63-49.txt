@@ -1,0 +1,23 @@
+0 2026-12-31T13:34:43 machine 13
+CMP63 few 2 41 437
+STAGES 3.4 s first 320.01 | 5.8 s first 318.50 | 27 s better 289.29 | 37.5 s better 285.02 | 56 s better 281.75 | 75.3 s better 279.02 | 93.8 s better 278.03 | 103.1 s better 278.38 | 107.3 s done 278.38
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 7, slowest first plan 3.4 s, anew 0 s, 111 s of CPU
+CMP63 few2 3 41 437
+STAGES 4.7 s first 487.71 | 6.8 s first 487.70 | 45 s better 431.94 | 71 s better 422.71 | 91.9 s better 415.94 | 106.7 s done 415.12
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 4.7 s, anew 0 s, 110 s of CPU
+CMP63 herbfarm3 3 42 437
+STAGES 5.2 s first 79.24 | 100.7 s done 79.23
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 10, slowest first plan 5.2 s, anew 0 s, 104 s of CPU
+CMP63 few 17 42 437
+STAGES 28 s first 1318.87 | 34.6 s first 1318.46 | 57.6 s better 1168.66 | 90.3 s better 1167.95 | 109.4 s done 1167.95
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 28 s, anew 0 s, 113 s of CPU
+HOP63 few 0 34 437
+STAGES 3.1 s first 354.85 | 6.7 s first 354.85 | 45.1 s done 354.86
+g0 real29b_farm2 | Herblore 99 + Fishing 99 | first slots 68>74>82 3.1 s 354.8 h, 3 plans, 354.9 h 159 steps (of the first 20: 0 under a minute, 2 twice) | 1*: 354.7 -> 354.9 (3.2 s) | in 71*: 318.7 -> 318.4 (3 s) | in 4! slots 82>96: 313.3 -> 331.0 (3.4 s) | 134 s
+FOUND in 531 steps: [["same twice",10],["collects too much",6],["earns too much",3],["sold, then collected",1],["trains more than needed",6],["part of a piece",8],["made for nobody",4],["tiny step",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 3.1 s, anew 3.4 s, 137 s of CPU
+HOP63 hard7 2 35 437
+STAGES 21.8 s first 736.22 | 44.8 s better 496.49 | 64.7 s done 495.48
+g2 real29_fk | Herblore 78 + Agility 99 + Fletching 60 + Magic 80 + Ranged 90 | first slots 68>69>74>80>86 21.8 s 736.2 h, 3 plans, 495.5 h 254 steps (of the first 20: 1 under a minute, 2 twice) | 257: 337.1 -> 306.2 (2 s) | 14: 273.5 -> 271.8 (4.4 s) | 14: 267.0 -> 266.7 (1.4 s) | 116 s
+FOUND in 406 steps: [["same twice",8],["tiny step",4],["collects too much",7],["earns too much",4],["sold, then collected",4],["trains more than needed",3],["made for nobody",4],["tool later than it could be",4]]
+games 1 plans anew 3 bad 0 longer 0 mean change -3.28 %, small steps 1, played after a repair 0, twice 2, slowest first plan 21.8 s, anew 4.4 s, 119 s of CPU
