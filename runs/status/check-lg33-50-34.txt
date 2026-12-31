@@ -1,0 +1,10 @@
+0 2026-12-31T10:25:42 machine 34
+CMP50 allfarm 9 41 407
+STAGES 8.8 s first 424.78 | 31.6 s better 421.59 | 66 s better 413.78 | 105.9 s done 413.78
+g9 real29_fk | all 80 | first slots 68>79>90 8.8 s 424.8 h, 4 plans, 413.8 h 475 steps (of the first 20: 1 under a minute, 0 twice) | 1* slots 90>88: 413.5 -> 412.5 (2.6 s) | 129 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.24 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.8 s, anew 2.6 s, 131 s of CPU
+CMP50 dark3 14 41 407
+BAD g14 st29_fk | all 99 + 5x Impending_Darkness | first plan only after 102.7 s
+STAGES 102.7 s first 2284.30 | 125.6 s better 2212.83 | 156.2 s better 2185.54 | 257.8 s better 2060.33 | 270 s done 2058.73
+g14 st29_fk | all 99 + 5x Impending_Darkness | first slots 67>88>121>138>149>180>197>209>222 102.7 s 2284.3 h, 5 plans, 2058.7 h 1029 steps (of the first 20: 6 under a minute, 0 twice) | 513* slots 222>220: 1245.9 -> 1232.8 (11.6 s) | 377 s
+games 1 plans anew 1 bad 1 longer 0 mean change -1.05 %, small steps 6, played after a repair 0, twice 0, slowest first plan 102.7 s, anew 11.6 s, 380 s of CPU
