@@ -1,0 +1,15 @@
+0 2026-12-31T06:50:14 machine 11
+ROAM 47
+g47 mast_WIZARD50 step 138 of 220 pools | Strength 50 | first 1.8 s 5.2 h, 3 plans, 5.1 h 14 steps (of the first 20: 2 under a minute, 1 twice) | in 2*!: 5.1 -> 5.2 (1.1 s) | 2*: 5.0 -> 4.9 (0.4 s) | 18 s
+g119 smith10 step 2 of 6 | pool Runecrafting 840000 + 1 Green_Dhide_Shield | first 3.2 s 14.4 h, 4 plans, 13.6 h 24 steps (of the first 20: 5 under a minute, 1 twice) | in 1*: 13.6 -> 13.6 (0.3 s) | 3*: 13.6 -> 13.6 (0.4 s) | 22 s
+g191 new pools | 44 Gold_Sapphire_Necklace + Hitpoints 50 + Mining 40 | first slots 0>10>11 3.4 s 19.6 h, 4 plans, 18.1 h 70 steps (of the first 20: 4 under a minute, 0 twice) | 1*: 18.0 -> 18.0 (0.5 s) | 5*: 17.7 -> 17.7 (0.6 s) | 41 s
+g263 mast_Mahogany50 step 9 of 31 | own astro:Tellus:s2:8 + Woodcutting 20 + 1 Air_Adept_Wizard_Boots + mastery Normal_Shortbow_U 20 + Firemaking 60 | first 2.2 s 54.7 h, 3 plans, 54.2 h 30 steps (of the first 20: 1 under a minute, 0 twice) | 18! slots 0>6: 23.0 -> 22.5 (1.1 s) | 3*! slots 6>12: 21.8 -> 21.8 (1.1 s) | 36 s
+FOUND in 392 steps: [["earns too much",5],["tiny step",4],["sold, then collected",5],["trains more than needed",3]]
+games 4 plans anew 8 bad 0 longer 0 mean change -0.40 %, small steps 12, played after a repair 0, twice 2, slowest first plan 3.4 s, anew 1.1 s, 120 s of CPU
+HOPS allfarm 11 2
+STAGES 15.7 s first 488.85 | 27.9 s better 479.95 | 50.4 s better 479.39 | 92.5 s done 479.39
+BAD g11 full29_fk | all 80 | hop 1 at step 168 chance: longer 327.56 -> 349.76 h
+DUMP too long 14988
+g11 full29_fk | all 80 | first slots 68>69>70>71>72>73>74>75>86>97>119 15.7 s 488.8 h, 4 plans, 479.4 h 544 steps (of the first 20: 1 under a minute, 6 twice) | 168* slots 119>131: 327.6 -> 349.8 (3.3 s) | 1* slots 131>130: 349.7 -> 343.5 (2.5 s) | 185 s
+FOUND in 1287 steps: [["bank over full",2],["same twice",27],["tiny step",13],["collects too much",8],["sold, then collected",3],["made for nobody",3]]
+games 1 plans anew 2 bad 1 longer 1 mean change 2.51 %, small steps 1, played after a repair 0, twice 6, slowest first plan 15.7 s, anew 3.3 s, 186 s of CPU
