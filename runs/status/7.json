@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T00:07",
- "stage": "plans",
+ "time": "2026-12-31T00:12",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 5.2,
- "free": 7.6,
+ "jobs": 2,
+ "load": 7.8,
+ "free": 13.2,
  "plans": [
-  "00:05:58 mast_KING99 216.638 -> 215.384 h 521 blocks 722 | stretch 0.44/44 omit 0.28/6 hoist 0.27/7 looks 0.10/2 later 0.08/7 tidy 0.03/9 coins 0.03/2 unload 0.02/22 sooner 0.00/15 kitchen 0.00/0 invest 0.00/17 trim 0.00",
   "00:06:51 craft90    38.989 -> 38.727 h 108 blocks 1181 craft99 38.7",
-  "00:07:21 rune10     0.167 -> 0.167 h 4 blocks 10934"
+  "00:07:21 rune10     0.167 -> 0.167 h 4 blocks 10934",
+  "00:07:42 mast_KNIGHT99 160.755 -> 160.476 h 307 blocks 748 | stretch 0.26/34 looks 0.01/2 later 0.00/8 unload 0.00/8 hoist 0.00/3 guards 0.00/1 forgo 0.00/2 sooner 0.00/38 kitchen 0.00/0 omit 0.00/2 coins 0.00/4 relay 0."
  ]
 }
