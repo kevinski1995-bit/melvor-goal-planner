@@ -1,0 +1,13 @@
+0 2026-12-31T09:58:56 machine 13
+CMP49 few 15 41 407
+STAGES 8.1 s first 601.40 | 32.9 s better 427.80 | 42 s better 413.40 | 48.9 s better 410.57 | 72.6 s better 397.89 | 83 s done 398.42
+g15 st29_fk | Herblore 95 + Woodcutting 99 + Fletching 99 + Crafting 90 | first slots 67>73>79>80 8.1 s 601.4 h, 6 plans, 398.4 h 108 steps (of the first 20: 0 under a minute, 4 twice) | 5!: 397.4 -> 405.2 (5.4 s) | 97 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 8.1 s, anew 5.4 s, 100 s of CPU
+CMP49 few2 15 41 407
+STAGES 8.3 s first 640.44 | 40.9 s better 550.65 | 56.8 s better 548.27 | 69.5 s better 514.88 | 79.3 s better 511.36 | 84.7 s done 511.37
+g15 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | first slots 68>74>80>86 8.3 s 640.4 h, 6 plans, 511.4 h 112 steps (of the first 20: 1 under a minute, 0 twice) | 1!: 511.0 -> 574.1 (8.3 s) | 183 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.3 s, anew 8.3 s, 186 s of CPU
+CMP49 herbfarm3 6 41 407
+STAGES 11.2 s first 219.36 | 22.3 s better 218.44 | 86.3 s done 218.55
+g6 real29b_farm2 | all 70 | first slots 68>69>75>82 11.2 s 219.4 h, 3 plans, 218.5 h 309 steps (of the first 20: 0 under a minute, 1 twice) | 76*: 185.2 -> 185.0 (3.4 s) | 106 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.08 %, small steps 0, played after a repair 0, twice 1, slowest first plan 11.2 s, anew 3.4 s, 109 s of CPU

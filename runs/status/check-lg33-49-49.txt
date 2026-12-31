@@ -1,0 +1,9 @@
+0 2026-12-31T09:55:32 machine 13
+CMP49 few 6 42 407
+STAGES 5.6 s first 585.68 | 27.8 s better 516.08 | 39.3 s better 499.21 | 48 s better 491.16 | 69.7 s better 485.93 | 82.3 s better 483.67 | 83.9 s done 483.52
+g6 real29b_farm2 | Herblore 99 + Agility 90 + Astrology 99 | first slots 68>74>82 5.6 s 585.7 h, 7 plans, 483.5 h 117 steps (of the first 20: 0 under a minute, 3 twice) | 1*: 483.0 -> 483.2 (3 s) | 99 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.05 %, small steps 0, played after a repair 0, twice 3, slowest first plan 5.6 s, anew 3 s, 102 s of CPU
+CMP49 few2 24 41 407
+STAGES 3.2 s first 412.98 | 11.8 s better 210.63 | 38.9 s better 200.04 | 66 s better 177.32 | 75.7 s better 175.28 | 81.4 s done 171.48
+g24 real29_fk | Herblore 78 + Runecrafting 99 | first 3.2 s 413.0 h, 6 plans, 171.5 h 78 steps (of the first 20: 1 under a minute, 2 twice) | 22* slots 68>74: 163.9 -> 162.6 (3.4 s) | 95 s
+games 1 plans anew 1 bad 0 longer 0 mean change -0.84 %, small steps 1, played after a repair 0, twice 2, slowest first plan 3.2 s, anew 3.4 s, 98 s of CPU
