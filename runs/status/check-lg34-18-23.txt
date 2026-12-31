@@ -1,0 +1,22 @@
+0 2026-12-31T22:48:58 machine 6
+HOP90 few2 23 81 535
+STAGES 2.4 s first 501.76 | 4.9 s first 497.58 | 42.8 s better 420.98 | 61.2 s better 417.81 | 66.1 s done 417.81
+g23 real29_fk | Herblore 97 + 10000000 GP + Agility 60 + Attack 90 + Firemaking 70 + Fletching 80 | first slots 68>69>75>82>88>101>108 2.4 s 501.8 h, 5 plans, 417.8 h 172 steps (of the first 20: 0 under a minute, 1 twice) | 2*: 416.7 -> 416.4 (3.8 s) | 1*!: 416.1 -> 417.3 (10.8 s) | 146*: 305.1 -> 296.4 (2.8 s) | 1: 294.6 -> 294.2 (2.4 s) | 138 s
+FOUND in 726 steps: [["same twice",6],["tiny step",2],["trains more than needed",13],["made for nobody",5],["tool later than it could be",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.76 %, small steps 0, played after a repair 0, twice 1, slowest first plan 2.4 s, anew 10.8 s, 139 s of CPU
+HOP90 near2 14 85 535
+[Goal Planner] herd TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.bides (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:3283:235)
+    at GoalSearch.mend (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:3334:38)
+    at GoalSearch.mendin (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:3239:75)
+    at GoalSearch.mends (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:3232:46)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:3190:19)
+    at GoalSearch.fix (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:7128:18)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:2841:659)
+    at GoalSearch.repair (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:6992:68)
+    at GoalSearch.lazy (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:4613:311)
+    at GoalSearch.herd (eval at <anonymous> (/tmp/m17/logic.js:99:1), <anonymous>:4607:163)
+STAGES 2.4 s first 622.65 | 6 s first 622.22 | 30.8 s better 621.19 | 40.2 s done 621.08
+g14 real29b_fk | all 85 | first slots 68>91 2.4 s 622.6 h, 4 plans, 621.1 h 472 steps (of the first 20: 1 under a minute, 0 twice) | in 152 slots 91>99: 494.4 -> 494.3 (5.9 s) | 2*: 494.2 -> 490.4 (5.6 s) | 1*: 489.3 -> 488.0 (5.6 s) | in 2*: 487.7 -> 487.7 (4.5 s) | 128 s
+FOUND in 1660 steps: [["same twice",18],["tiny step",5],["collects too much",9],["earns too much",1],["sold, then collected",2],["made for nobody",5]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.27 %, small steps 1, played after a repair 0, twice 0, slowest first plan 2.4 s, anew 5.9 s, 130 s of CPU
