@@ -1,0 +1,13 @@
+0 2026-12-31T14:57:26 machine 8
+CMP68 s99 5 93 456
+STAGES 5.4 s first 326.66 | 27.9 s better 282.39 | 48.4 s better 265.15 | 59.8 s better 262.77 | 70.9 s better 253.23 | 79.9 s better 252.11 | 89.9 s better 242.27 | 98.6 s better 241.52 | 103.4 s done 240.97
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 5.4 s, anew 0 s, 106 s of CPU
+CMP68 s99 5 95 456
+STAGES 4.4 s first 326.66 | 26.1 s better 275.45 | 47.4 s better 274.08 | 61.9 s better 266.59 | 74.2 s better 264.15 | 94.9 s better 262.80 | 103.9 s done 261.84
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 4.4 s, anew 0 s, 106 s of CPU
+HOP68 few 3 84 455
+BAD g3 real29b_farm2 | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first plan only after 52.6 s
+STAGES 52.6 s first 1320.37 | 67.6 s first 1319.57 | 80.9 s done 1315.56
+g3 real29b_farm2 | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 68>80>91>102>113>124>135>164 52.6 s 1320.4 h, 3 plans, 1315.6 h 447 steps (of the first 20: 0 under a minute, 1 twice) | in 117* slots 164>176: 884.1 -> 879.4 (20.8 s) | 1*: 877.7 -> 877.6 (12.1 s) | 1!: 877.5 -> 969.4 (40.7 s) | 117*!: 928.7 -> 933.0 (33.7 s) | 412 s
+FOUND in 1746 steps: [["two in one slot",357],["same twice",19],["tiny step",30],["collects too much",26],["earns too much",1],["trains more than needed",13],["made for nobody",3],["part of a piece",1]]
+games 1 plans anew 4 bad 1 longer 0 mean change -0.14 %, small steps 0, played after a repair 0, twice 1, slowest first plan 52.6 s, anew 40.7 s, 414 s of CPU
