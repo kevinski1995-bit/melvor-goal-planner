@@ -1,0 +1,6 @@
+0 2026-12-31T16:00:33 machine 6
+HOP71 hb 8 89 461
+STAGES 8.9 s first 122.96 | 17.7 s better 120.05 | 27.5 s better 110.75 | 35.8 s done 111.11
+g8 st29_fk | all 60 | first slots 67>69>72>73 8.9 s 123.0 h, 4 plans, 111.1 h 289 steps (of the first 20: 1 under a minute, 2 twice) | in 6*! slots 73>67: 109.7 -> 112.4 (9.2 s) | 2*! slots 67>71: 112.4 -> 116.4 (8 s) | 1: 115.9 -> 115.4 (2.4 s) | 117*: 64.6 -> 63.8 (3.2 s) | 135 s
+FOUND in 1230 steps: [["same twice",6],["tiny step",16],["collects too much",4],["gloves in stock",1],["made for nobody",7],["bank over full",13]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.40 %, small steps 1, played after a repair 0, twice 2, slowest first plan 8.9 s, anew 9.2 s, 138 s of CPU
