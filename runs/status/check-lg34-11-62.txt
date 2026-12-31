@@ -1,0 +1,7 @@
+0 2026-12-31T21:02:56 machine 11
+HOP85 few 3 104 512
+BAD g3 real29b_farm2 | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first plan only after 30.2 s
+STAGES 30.2 s first 1320.82 | 36.6 s first 1319.61 | 55.6 s done 1319.47
+g3 real29b_farm2 | 5x Impending_Darkness + 5x StrongholdOfTheUndead | first slots 68>80>95>109>121>132>165 30.2 s 1320.8 h, 3 plans, 1319.5 h 446 steps (of the first 20: 0 under a minute, 1 twice) | 13: 1313.3 -> 1311.7 (7.6 s) | in 68*: 1250.5 -> 1250.4 (12.8 s) | 1 slots 165>172: 1209.9 -> 1209.9 (12.5 s) | in 109*!: 862.3 -> 905.9 (45.5 s) | 211 s
+FOUND in 1840 steps: [["two in one slot",528],["same twice",26],["tiny step",31],["collects too much",25],["earns too much",3],["trains more than needed",12]]
+games 1 plans anew 4 bad 1 longer 0 mean change -0.03 %, small steps 0, played after a repair 0, twice 1, slowest first plan 30.2 s, anew 45.5 s, 213 s of CPU
