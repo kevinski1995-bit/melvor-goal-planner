@@ -1,0 +1,14 @@
+0 2026-12-31T14:21:02 machine 30
+CMP66 few2 27 45 446
+STAGES 4.2 s first 458.46 | 9.6 s first 458.19 | 43.3 s better 452.43 | 56.6 s better 449.61 | 95.6 s better 448.25 | 103.3 s done 448.25
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 6, slowest first plan 4.2 s, anew 0 s, 106 s of CPU
+HOP66 pairs 3 75 446
+STAGES 5.2 s first 264.46 | 41.2 s done 264.45
+g3 real29b_fk | Summoning 99 + Herblore 90 | first slots 68>69>80 5.2 s 264.5 h, 2 plans, 264.5 h 144 steps (of the first 20: 0 under a minute, 2 twice) | in 7*!: 260.3 -> 262.3 (2.9 s) | in 46*!: 242.3 -> 262.5 (5.3 s) | in 0*: 261.3 -> 260.3 (1.4 s) | 161 s
+FOUND in 511 steps: [["same twice",14],["collects too much",3],["trains more than needed",3],["made for nobody",1],["tiny step",2],["earns too much",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.13 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.2 s, anew 5.3 s, 163 s of CPU
+HOP66 herbfarm3 4 77 446
+STAGES 3.1 s first 22.20 | 40.1 s better 22.19 | 40.3 s done 22.19
+g4 real_h72 | Herblore 78 | first 3.1 s 22.2 h, 3 plans, 22.2 h 67 steps (of the first 20: 0 under a minute, 4 twice) | 1!: 21.7 -> 23.6 (2.1 s) | in 9: 22.1 -> 22.0 (1.4 s) | 2: 21.7 -> 21.7 (1.1 s) | 88 s
+FOUND in 258 steps: [["trains more than needed",9],["made for nobody",1],["tiny step",1],["earns too much",3]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.06 %, small steps 0, played after a repair 0, twice 4, slowest first plan 3.1 s, anew 2.1 s, 90 s of CPU
