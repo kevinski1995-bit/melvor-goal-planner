@@ -1,0 +1,14 @@
+0 2026-12-31T00:12:38 machine 9
+GILD crb item_Fire_Expert_Wizard_Boots 2 46.116 now 46.116 32 clean 46.116 32 gloves 46.116 money 46.116 search 46.116 tidy 46.116 as it was 101 s
+crbu s406 | STAGES 6.5 s first 383.77 | 27.2 s better 378.26 | 37.7 s better 345.26 | 46.9 s better 311.66 | 58.4 s better 301.53 | 61.1 s done 301.52
+crbu s406 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 44 of 180 at 27.03 h, takes 0.009 h | differs in stock: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":605} (0.5 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":933} (1.1 min)
+crbu s406 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 56 of 180 at 31.55 h, takes 0.026 h | differs in stock,inp,each sells Bobbys_Pocket 23,Raw_Magic_Fish 1789: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":797} (1.6 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":2226} (4.8 min)
+crbu s406 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 57 of 180 at 31.57 h, takes 0.079 h | differs in stock,inp,each: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":2226} (4.8 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":3949} (5.7 min)
+crbu s406 | FIND same twice | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 66 of 180 at 39.07 h, takes 0.009 h | differs in inp,each: Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":4102} (0.5 min), then Pig until {"t":"item","item":"Summoning_Familiar_Pig","qty":4161} (0.2 min)
+crbu s406 | FIND collects too much | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 6 of 180 at 0.4 h, takes 1.678 h | Golden_Stardust 40, left over 50, 101 min
+crbu s406 | FIND sold, then collected | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 150 of 180 at 158.75 h, takes 1.711 h | Topaz: 34 sold at step 91, 102.6 min to collect 1940
+crbu s406 | FIND sold, then collected | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 154 of 180 at 161.45 h, takes 3.592 h | Diamond: 7 sold at step 92, 215.5 min to collect 528
+crbu s406 | FIND made for nobody | g4 st29 | pool Firemaking 4275000 + Summoning 99 hop 0 | step 6 of 180 at 0.4 h, takes 1.678 h | Golden_Stardust 50.00, 100.7 min
+crbu s406 | g4 st29 | pool Firemaking 4275000 + Summoning 99 | first 6.5 s 383.8 h, 6 plans, 301.5 h 180 steps (of the first 20: 1 under a minute, 0 twice) | 61 s
+crbu s406 | FOUND in 180 steps: [["same twice",24],["collects too much",1],["sold, then collected",2],["made for nobody",1]]
+crbu s406 | games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.5 s, anew 0 s, 63 s of CPU
