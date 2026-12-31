@@ -1,0 +1,16 @@
+0 2026-12-31T17:20:03 machine 5
+HOP74 few 0 84 475
+STAGES 2.9 s first 354.85 | 4.5 s first 354.85 | 32.3 s done 354.87
+g0 real29b_farm2 | Herblore 99 + Fishing 99 | first slots 68>74>82 2.9 s 354.8 h, 3 plans, 354.9 h 166 steps (of the first 20: 0 under a minute, 2 twice) | 1: 354.7 -> 354.6 (3.6 s) | 1*: 354.4 -> 354.3 (2.3 s) | in 43: 324.5 -> 323.8 (2.6 s) | 2*!: 323.8 -> 330.1 (8.3 s) | 93 s
+FOUND in 725 steps: [["same twice",10],["tiny step",1],["collects too much",11],["earns too much",5],["sold, then collected",1],["trains more than needed",9],["part of a piece",3],["made for nobody",6]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.07 %, small steps 0, played after a repair 0, twice 2, slowest first plan 2.9 s, anew 8.3 s, 95 s of CPU
+HOP74 few2 17 101 475
+STAGES 10.2 s first 251.50 | 32.9 s better 249.55 | 33.7 s done 249.49
+g17 full29_fk | Herblore 88 + 10000000 GP + Magic 80 | first slots 68>69>70>71>72>73>74>75>84>92 10.2 s 251.5 h, 3 plans, 249.5 h 148 steps (of the first 20: 0 under a minute, 7 twice) | 17*: 243.6 -> 238.1 (2.8 s) | 1: 238.0 -> 234.6 (2 s) | 1: 233.3 -> 233.9 (8.5 s) | in 9*: 229.3 -> 228.9 (1.3 s) | 89 s
+FOUND in 548 steps: [["trains more than needed",19],["gloves in stock",1],["made for nobody",5]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.91 %, small steps 0, played after a repair 0, twice 7, slowest first plan 10.2 s, anew 8.5 s, 91 s of CPU
+HOP74 near2 12 105 475
+STAGES 5.3 s first 1259.59 | 9.7 s first 1259.59 | 62.7 s better 1256.39 | 69.6 s done 1256.39
+g12 real29b_fk | all 95 | first slots 68>74>88>99>112>129>142 5.3 s 1259.6 h, 4 plans, 1256.4 h 789 steps (of the first 20: 0 under a minute, 2 twice) | in 421*! slots 142>126: 916.5 -> 918.2 (12.2 s) | 1* slots 126>128: 914.6 -> 911.6 (4.1 s) | 1*! slots 128>124: 911.1 -> 917.6 (13.2 s) | 218! slots 124>141: 647.2 -> 692.1 (12.3 s) | 294 s
+FOUND in 2589 steps: [["bank over full",9],["same twice",52],["tiny step",15],["collects too much",3],["earns too much",4],["sold, then collected",12],["made for nobody",1],["to and fro",9],["two in one slot",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.08 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.3 s, anew 13.2 s, 296 s of CPU
