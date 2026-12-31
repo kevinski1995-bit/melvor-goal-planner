@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T19:18",
- "stage": "check",
+ "time": "2026-12-31T19:23",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 8.4,
- "free": 13,
+ "jobs": 1,
+ "load": 5.3,
+ "free": 8.5,
  "plans": [
-  "18:38:10 str60      14.435 -> 14.415 h 51 blocks 155",
-  "18:38:25 dung_Undead_Graveyard_20 6.116 -> 5.985 h 74 blocks 298",
-  "18:38:29 str70      25.510 -> 25.510 h 89 blocks 754"
+  "19:21:40 def50      8.507 -> 8.506 h 44 blocks 531",
+  "19:22:14 dung_Spider_Forest_20 9.544 -> 9.245 h 78 blocks 328 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "19:22:47 def60      17.810 -> 17.808 h 61 blocks 362"
  ]
 }
