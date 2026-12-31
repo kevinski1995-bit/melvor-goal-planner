@@ -1,0 +1,17 @@
+0 2026-12-31T13:50:35 machine 2
+CMP64 hard7 6 43 437
+STAGES 4.9 s first 540.43 | 13.3 s better 535.52 | 28.2 s better 521.61 | 36.3 s better 511.16 | 43.2 s better 492.08 | 52.5 s better 491.40 | 61.5 s better 490.94 | 88.9 s better 476.67 | 97.5 s better 464.39 | 102.5 s done 464.32
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 4.9 s, anew 0 s, 105 s of CPU
+CMP64 pairs 3 44 437
+STAGES 5.2 s first 264.46 | 97.6 s better 264.32 | 102.7 s done 264.32
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.2 s, anew 0 s, 105 s of CPU
+HOP64 hb 10 64 437
+STAGES 4.6 s first 44.01 | 48 s done 44.00
+g10 real29b_fk | all 50 | first 4.6 s 44.0 h, 2 plans, 44.0 h 128 steps | in 39*: 32.2 -> 32.2 (2 s) | in 17: 30.0 -> 29.9 (1.6 s) | 9*: 28.6 -> 28.6 (1.7 s) | 100 s
+FOUND in 355 steps: [["collects too much",5],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.16 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 2 s, 102 s of CPU
+HOP64 pairs 1 69 437
+STAGES 1.6 s first 397.53 | 3.8 s first 397.53 | 43.5 s done 397.44
+g1 real29b_fk | Summoning 99 + Herblore 99 | first slots 68>74>82 1.6 s 397.5 h, 3 plans, 397.4 h 155 steps (of the first 20: 1 under a minute, 0 twice) | 3: 397.3 -> 397.3 (2.6 s) | 85: 316.2 -> 315.3 (2.9 s) | in 102!: 300.8 -> 305.4 (1.9 s) | 95 s
+FOUND in 476 steps: [["same twice",12],["collects too much",4],["earns too much",3],["trains more than needed",6],["gloves in stock",2],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.10 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.6 s, anew 2.9 s, 97 s of CPU
