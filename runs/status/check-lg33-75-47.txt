@@ -1,0 +1,16 @@
+0 2026-12-31T17:42:49 machine 11
+HOP75 s99 11 82 478
+STAGES 5.7 s first 658.37 | 29 s better 435.57 | 35 s done 435.13
+g11 st29_fk | Ranged 80 + Strength 85 + Cooking 85 + Attack 90 + Summoning 99 | first slots 67>68 5.7 s 658.4 h, 3 plans, 435.1 h 148 steps (of the first 20: 1 under a minute, 0 twice) | 108!: 347.3 -> 353.3 (8.3 s) | 1*: 353.1 -> 344.1 (1.2 s) | 8*: 341.8 -> 338.9 (2 s) | 3*: 338.5 -> 338.1 (1.9 s) | 89 s
+FOUND in 446 steps: [["same twice",25],["tiny step",2],["collects too much",1],["trains more than needed",2],["made for nobody",1],["earns too much",4],["sold, then collected",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.88 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.7 s, anew 8.3 s, 92 s of CPU
+HOP75 few2 5 101 478
+STAGES 6.6 s first 219.11 | 41 s done 219.21
+g5 real29b_fk | Herblore 88 + 10000000 GP + Fletching 80 | first slots 68>74>84 6.6 s 219.1 h, 2 plans, 219.2 h 160 steps | in 76!: 185.8 -> 166.7 (7.4 s) | in 105*: 99.3 -> 89.2 (1.2 s) | 51*: 59.7 -> 55.0 (0.8 s) | 24!: 24.2 -> 30.4 (13 s) | 121 s
+FOUND in 399 steps: [["same twice",3],["tiny step",3],["trains more than needed",5],["gloves in stock",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -4.51 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6.6 s, anew 13 s, 123 s of CPU
+HOP75 near2 0 105 478
+STAGES 15.6 s first 6124.18 | 27.8 s first 6124.18 | 120.7 s better 6114.97 | 141 s done 6113.57
+g0 real29b_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>80>91>105>137>176>209>221>234>247>263>277>302>326>339>351>364>375>432 15.6 s 6124.2 h, 4 plans, 6113.6 h 2109 steps (of the first 20: 1 under a minute, 2 twice) | 346!: 5414.3 -> 5610.7 (68.3 s) | 409: 5027.5 -> 4974.0 (27.5 s) | 603: 4294.8 -> 4251.8 (17 s) | 18* slots 432>433: 4249.0 -> 4242.6 (12.4 s) | 478 s
+FOUND in 7935 steps: [["two in one slot",478],["same twice",399],["tiny step",130],["collects too much",117],["earns too much",4],["sold, then collected",102],["made for nobody",20],["to and fro",1],["bank over full",11]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.55 %, small steps 1, played after a repair 0, twice 2, slowest first plan 15.6 s, anew 68.3 s, 480 s of CPU
