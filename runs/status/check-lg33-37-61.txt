@@ -1,0 +1,6 @@
+0 2026-12-31T07:36:15 machine 7
+HOP herbfarm3.json 1 dist_377 2
+STAGES 2.9 s first 40.28 | 40.3 s done 40.28
+g1 real29b_farm2 | Herblore 70 | first 2.9 s 40.3 h, 2 plans, 40.3 h 48 steps (of the first 20: 0 under a minute, 3 twice) | 2*: 37.1 -> 37.4 (2 s) | 34*: 28.9 -> 28.8 (0.4 s) | 1*: 28.4 -> 28.5 (0.7 s) | 3*!: 27.5 -> 31.6 (5.6 s) | 1!: 30.6 -> 29.1 (0.8 s) | 3*!: 28.8 -> 32.4 (1.8 s) | 115 s
+FOUND in 249 steps: [["collects too much",1],["earns too much",7],["trains more than needed",12],["made for nobody",1],["same twice",6],["sold, then collected",1]]
+games 1 plans anew 6 bad 0 longer 0 mean change 0.10 %, small steps 0, played after a repair 0, twice 3, slowest first plan 2.9 s, anew 5.6 s, 117 s of CPU
