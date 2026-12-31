@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T09:17",
- "stage": "check",
+ "time": "2026-12-31T09:22",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.3,
- "free": 9.1,
+ "jobs": 1,
+ "load": 5.4,
+ "free": 8.3,
  "plans": [
-  "08:45:39 mast_Magic_Shortbow99 142.353 -> 142.213 h 80 blocks 1148 | strive 0.08/30 sooner 0.02/15 later 0.02/1 invest 0.01/15 unload 0.00/0 trim 0.00/0 omit 0.00/12 relay 0.00/6 guards 0.00/1 kitchen 0.00/0 hoist 0.00/2",
-  "08:46:31 fish40     3.270 -> 3.269 h 15 blocks 4039 mast_Raw_Poison_Fish99 3.3",
-  "08:47:01 fish50     5.875 -> 5.874 h 19 blocks 1521"
+  "09:20:43 fish90     43.572 -> 43.510 h 34 blocks 3018 mast_Raw_Whale99 43.5",
+  "09:21:55 mast_Magic_Shortbow_U99 131.354 -> 131.321 h 95 blocks 1886 | strive 0.03/61 omit 0.00/13 invest 0.00/15 anneal 0.00/15 relay 0.00/2 forgo 0.00/3 sooner 0.00/15 tidy 0.00/7 trim 0.00/0 looks 0.00/0 hoist 0.00/3 ",
+  "09:22:43 thiev20    1.881 -> 1.881 h 13 blocks 7532 near 1.9"
  ]
 }
