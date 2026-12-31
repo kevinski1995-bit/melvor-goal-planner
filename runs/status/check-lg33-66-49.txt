@@ -1,0 +1,14 @@
+0 2026-12-31T14:25:51 machine 13
+CMP66 few2 15 45 446
+STAGES 6.2 s first 640.51 | 8.5 s first 640.44 | 52.1 s better 610.49 | 64.6 s better 596.92 | 79.5 s better 544.53 | 104.8 s done 541.62
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 6.2 s, anew 0 s, 108 s of CPU
+HOP66 hard7 3 73 446
+STAGES 6.9 s first 458.50 | 14.1 s first 459.35 | 47 s done 454.64
+g3 full29_fk | Herblore 99 + Cooking 99 + Runecrafting 80 | first slots 68>70>71>72>73>74>75>76>77>83>92>99>100 6.9 s 458.5 h, 3 plans, 454.6 h 217 steps (of the first 20: 0 under a minute, 8 twice) | 4!: 452.8 -> 455.0 (6.5 s) | in 20*: 446.4 -> 441.6 (2.1 s) | 26*: 403.5 -> 381.3 (3.5 s) | 107 s
+FOUND in 812 steps: [["same twice",4],["collects too much",11],["earns too much",4],["sold, then collected",8],["trains more than needed",12],["made for nobody",1],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -2.20 %, small steps 0, played after a repair 0, twice 8, slowest first plan 6.9 s, anew 6.5 s, 110 s of CPU
+HOP66 few2 29 76 446
+STAGES 9.8 s first 598.69 | 37.4 s better 501.05 | 46.4 s better 497.06 | 50.1 s done 496.54
+g29 real29_fk | Herblore 70 + 10000000 GP + Summoning 99 + Thieving 80 + Cooking 85 + Fletching 99 | first slots 68>74 9.8 s 598.7 h, 4 plans, 496.5 h 143 steps (of the first 20: 0 under a minute, 1 twice) | in 70*! slots 74>69: 320.3 -> 306.3 (4.3 s) | 35*!: 240.2 -> 240.0 (3.9 s) | in 14*: 202.1 -> 178.2 (1 s) | 100 s
+FOUND in 310 steps: [["same twice",11],["sold, then collected",1],["trains more than needed",2],["made for nobody",2],["tiny step",1]]
+games 1 plans anew 3 bad 0 longer 0 mean change -3.94 %, small steps 0, played after a repair 0, twice 1, slowest first plan 9.8 s, anew 4.3 s, 103 s of CPU
