@@ -1,0 +1,6 @@
+0 2026-12-31T07:37:28 machine 12
+HOP herbfarm3.json 3 dist_369 1
+STAGES 4.1 s first 82.33 | 40.7 s done 82.33
+g3 real29b_farm2 | Herblore 80 + Thieving 80 | first slots 68>74>80 4.1 s 82.3 h, 2 plans, 82.3 h 71 steps (of the first 20: 1 under a minute, 1 twice) | 2*: 82.0 -> 82.2 (2.5 s) | 3*: 74.5 -> 74.0 (1.2 s) | 2*! slots 80>75: 73.5 -> 77.8 (2.6 s) | in 20: 72.0 -> 70.3 (0.7 s) | 1: 70.0 -> 69.0 (1.6 s) | in 22*!: 60.1 -> 61.3 (1.2 s) | 146 s
+FOUND in 409 steps: [["same twice",6],["trains more than needed",4],["earns too much",4],["sold, then collected",3]]
+games 1 plans anew 6 bad 0 longer 0 mean change -0.70 %, small steps 1, played after a repair 0, twice 1, slowest first plan 4.1 s, anew 2.6 s, 147 s of CPU
