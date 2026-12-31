@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T15:10",
- "stage": "check",
+ "time": "2026-12-31T15:15",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.1,
- "free": 9.8,
+ "jobs": 1,
+ "load": 4.4,
+ "free": 14.9,
  "plans": [
-  "14:36:52 magic70    37.452 -> 37.449 h 33 blocks 1007",
   "14:38:21 mast_Rune_Scimitar99 87.577 -> 87.400 h 90 blocks 1482 near 125.6 | anneal 0.07/45 tidy 0.04/5 trim 0.04/0 sooner 0.02/22 forgo 0.00/2 strive 0.00/16 guards 0.00/0 omit 0.00/22 coins 0.00/0 invest 0.00/15 hoist ",
-  "14:39:27 mast_Rune_Shield99 89.981 -> 88.942 h 118 blocks 2493 near 124.3 | stretch 1.02/52 sooner 0.01/15 tidy 0.01/3 strive 0.00/15 omit 0.00/10 kitchen 0.00/0 forgo 0.00/4 unload 0.00/0 relay 0.00/0 trim 0.00/0 coins "
+  "14:39:27 mast_Rune_Shield99 89.981 -> 88.942 h 118 blocks 2493 near 124.3 | stretch 1.02/52 sooner 0.01/15 tidy 0.01/3 strive 0.00/15 omit 0.00/10 kitchen 0.00/0 forgo 0.00/4 unload 0.00/0 relay 0.00/0 trim 0.00/0 coins ",
+  "15:15:05 round 0: 594 goals, 30 s each"
  ]
 }
