@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:58",
+ "time": "2026-12-31T11:03",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.4,
- "free": 7.5,
+ "load": 4.6,
+ "free": 6.4,
  "plans": [
-  "10:57:05 agi50      9.743 -> 9.742 h 16 blocks 4721  9.7",
-  "10:57:11 mast_Yew50 13.140 -> 13.104 h 34 blocks 4396",
-  "10:57:41 agi70      34.821 -> 34.821 h 40 blocks 1912"
+  "11:00:18 agi80      63.256 -> 63.235 h 53 blocks 4016  63.2 | anneal 0.00/69 hoist 0.00/1 trim 0.00/0 guards 0.00/0 sooner 0.00/31 kitchen 0.00/0 later 0.00/0 forgo 0.00/1 coins 0.00/0 looks 0.00/0 omit 0.00/1 unload 0.0",
+  "11:00:48 mast_Yew_Logs50 20.264 -> 20.264 h 29 blocks 3031",
+  "11:01:37 astro10    0.192 -> 0.192 h 1 blocks 113324 near 0.2"
  ]
 }
