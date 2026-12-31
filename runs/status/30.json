@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:27",
- "stage": "check",
+ "time": "2026-12-31T10:32",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.6,
- "free": 13.8,
+ "load": 5.9,
+ "free": 8.7,
  "plans": [
-  "10:05:50 range20    0.991 -> 0.991 h 16 blocks 1961",
-  "10:12:18 all99m     5920.352 -> 5919.399 h 3007 blocks 0 | ladder 1.76/76 trim 0.74/75 tidy 0.10/75 kitchen 0.01/77 forgo 0.00/75 hoist 0.00/75 shift 0.00/79 sooner 0.00/75 rungs 0.00/75 rotate 0.00/75 unload 0.00/39 loo",
-  "10:12:48 range40    4.954 -> 4.954 h 41 blocks 533"
+  "10:31:29 range70    29.688 -> 29.660 h 157 blocks 65  29.7",
+  "10:32:00 mast_Bronze_Platelegs99 50.227 -> 49.733 h 52 blocks 675",
+  "10:32:19 range80    53.906 -> 53.881 h 190 blocks 313 near 71.3"
  ]
 }
