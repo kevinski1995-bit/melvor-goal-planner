@@ -1,0 +1,16 @@
+0 2026-12-31T17:37:30 machine 0
+HOP75 few2 18 81 478
+STAGES 12.9 s first 751.77 | 32.8 s better 677.66 | 52.1 s better 607.51 | 62.9 s done 605.81
+g18 real29_fk | Herblore 78 + Agility 99 + Fletching 60 + Magic 80 + Ranged 90 | first slots 68>17>83 12.9 s 751.8 h, 4 plans, 605.8 h 255 steps (of the first 20: 0 under a minute, 1 twice) | 232 slots 83>90: 465.4 -> 369.8 (2.6 s) | 5!: 369.4 -> 333.0 (4.4 s) | in 0*: 333.0 -> 330.2 (1.5 s) | 1 slots 90>83: 329.7 -> 324.2 (1.8 s) | 121 s
+FOUND in 636 steps: [["same twice",2],["tiny step",3],["collects too much",6],["earns too much",5],["sold, then collected",4],["trains more than needed",11],["tool later than it could be",1],["made for nobody",4],["bought for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -5.75 %, small steps 0, played after a repair 0, twice 1, slowest first plan 12.9 s, anew 4.4 s, 123 s of CPU
+HOP75 near2 13 85 478
+STAGES 6.8 s first 1279.76 | 12.8 s first 1279.42 | 65.4 s better 1277.40 | 72.5 s done 1277.32
+g13 st29_fk | all 95 | first slots 67>74>85>96>109>130>142 6.8 s 1279.8 h, 4 plans, 1277.3 h 795 steps (of the first 20: 1 under a minute, 1 twice) | 7*: 1277.1 -> 1275.6 (4 s) | in 111* slots 142>141: 1223.8 -> 1220.4 (7.3 s) | in 191: 1038.9 -> 1036.3 (8.1 s) | in 1: 1035.3 -> 1035.2 (5.7 s) | 227 s
+FOUND in 3288 steps: [["same twice",59],["tiny step",11],["collects too much",7],["sold, then collected",13],["made for nobody",8],["bank over full",29],["earns too much",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.16 %, small steps 1, played after a repair 0, twice 1, slowest first plan 6.8 s, anew 8.1 s, 229 s of CPU
+HOP75 s99 12 102 478
+STAGES 9.2 s first 273.29 | 26.9 s better 257.52 | 32.6 s done 252.35
+g12 full29_fk | Cooking 85 + Summoning 99 + Crafting 80 + Fishing 99 | first slots 68>69>70>71>72>73>74 9.2 s 273.3 h, 3 plans, 252.3 h 105 steps (of the first 20: 2 under a minute, 5 twice) | 4* slots 74>69: 251.5 -> 245.3 (1.5 s) | 11 slots 69>70: 243.1 -> 240.8 (1.7 s) | 1: 239.6 -> 238.1 (1.7 s) | 1*! slots 70>69: 237.9 -> 242.1 (5.3 s) | 88 s
+FOUND in 495 steps: [["same twice",52],["tiny step",2],["earns too much",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.99 %, small steps 2, played after a repair 0, twice 5, slowest first plan 9.2 s, anew 5.3 s, 89 s of CPU

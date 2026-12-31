@@ -1,0 +1,21 @@
+0 2026-12-31T17:38:08 machine 0
+HOP75 few2 0 81 478
+STAGES 5.1 s first 424.06 | 15 s better 194.60 | 47.3 s better 182.76 | 55.9 s better 177.98 | 56.8 s done 177.98
+g0 real29b_fk | Herblore 78 + Mining 85 + Agility 90 | first slots 68>77 5.1 s 424.1 h, 5 plans, 178.0 h 70 steps (of the first 20: 0 under a minute, 2 twice) | 3*: 176.2 -> 176.2 (3.4 s) | in 37: 112.1 -> 110.8 (0.5 s) | 3*: 110.7 -> 109.2 (0.4 s) | 2: 108.8 -> 108.8 (0.4 s) | 111 s
+FOUND in 256 steps: [["same twice",3],["earns too much",2],["trains more than needed",2],["collects too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.64 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.1 s, anew 3.4 s, 113 s of CPU
+HOP75 few 13 84 478
+STAGES 7.2 s first 1292.90 | 11.6 s first 1292.27 | 47.3 s better 1283.98 | 53.2 s done 1283.58
+g13 st29_fk | 1x Impending_Darkness + Herblore 90 | first slots 67>74>82>95>109>124>145 7.2 s 1292.9 h, 4 plans, 1283.6 h 508 steps (of the first 20: 0 under a minute, 4 twice) | in 312: 1149.8 -> 1143.9 (6.6 s) | in 82*: 1030.6 -> 1031.0 (9 s) | 219! slots 145>160: 539.8 -> 551.8 (20.3 s) | 12: 382.4 -> 377.4 (5.2 s) | 145 s
+FOUND in 1505 steps: [["two in one slot",225],["bank over full",1],["same twice",15],["tiny step",22],["collects too much",16],["trains more than needed",14],["gloves in stock",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.44 %, small steps 0, played after a repair 0, twice 4, slowest first plan 7.2 s, anew 20.3 s, 147 s of CPU
+HOP75 few2 30 101 478
+STAGES 7.6 s first 364.43 | 28.9 s better 276.61 | 33.7 s done 272.53
+g30 st29_fk | Herblore 78 + Prayer 60 + Summoning 99 + Smithing 80 | first slots 67>68>79 7.6 s 364.4 h, 3 plans, 272.5 h 152 steps (of the first 20: 1 under a minute, 0 twice) | 28! slots 79>80: 263.2 -> 271.7 (8.8 s) | in 7 slots 80>67: 261.6 -> 263.3 (3.9 s) | 1* slots 67>73: 263.3 -> 262.8 (1.4 s) | 11*! slots 73>67: 251.7 -> 257.4 (5.4 s) | 88 s
+FOUND in 634 steps: [["same twice",9],["collects too much",5],["earns too much",2],["sold, then collected",6],["trains more than needed",4],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.12 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.6 s, anew 8.8 s, 90 s of CPU
+HOP75 pairs 6 107 478
+STAGES 4.2 s first 391.67 | 34.1 s done 391.57
+g6 real29b_fk | Herblore 99 + Astrology 99 | first slots 68>74>81 4.2 s 391.7 h, 2 plans, 391.6 h 129 steps (of the first 20: 0 under a minute, 1 twice) | in 14: 382.3 -> 382.6 (3.4 s) | in 16*!: 370.7 -> 371.6 (2.8 s) | 1: 367.5 -> 367.8 (2.9 s) | 2!: 367.5 -> 368.1 (6.6 s) | 98 s
+FOUND in 565 steps: [["same twice",10],["collects too much",2],["earns too much",5],["trains more than needed",10],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.04 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4.2 s, anew 6.6 s, 100 s of CPU
