@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T16:53",
- "stage": "check",
+ "time": "2026-12-31T16:58",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.3,
- "free": 13.8,
+ "load": 5.7,
+ "free": 10.4,
  "plans": [
-  "16:21:43 all99      1457.148 -> 1456.971 h 1024 blocks 86 | trim 0.09/20 stretch 0.05/80 sooner 0.03/75 tidy 0.01/75 later 0.00/75 forgo 0.00/72 kitchen 0.00/16 hoist 0.00/73 unload 0.00/55 relay 0.00/14 omit 0.00/56 coi",
-  "16:22:13 fish60     9.219 -> 9.219 h 22 blocks 1895",
-  "16:23:01 pool_Thieving_25 31.241 -> 31.099 h 18 blocks 2607 near 31.1"
+  "16:23:01 pool_Thieving_25 31.241 -> 31.099 h 18 blocks 2607 near 31.1",
+  "16:57:03 round 0: 594 goals, 30 s each",
+  "16:57:54 pool_Thieving_50 55.661 -> 55.323 h 22 blocks 726 near 55.3"
  ]
 }
