@@ -1,0 +1,34 @@
+0 2026-12-31T16:37:02 machine 13
+CUT72 a5_131 0/6 877
+plan false Infinity h 876 genes waits
+CUT72 k8_170 3/6 910
+plan true 1406.18 h 910 genes waits 
+K 40 rest 1397.40 mended 1398.05 reseed 1398.05 0 ms whilst 1398.05 shed 1398.05 0 ms  waits 0 -> 0 0 ms ok 1398.05
+K 100 rest 1377.75 mended 1378.58 reseed 1378.58 1 ms whilst 1378.58 shed 1378.58 0 ms  waits 0 -> 0 0 ms ok 1378.58
+K 160 rest 1361.78 mended 1364.94 reseed 1364.94 0 ms whilst 1364.94 shed 1364.94 9665 ms 1364.94>1364.94>1364.94, recover 1364.94 9665 waits 0 -> 0 0 ms ok 1364.94
+K 220 rest 1337.14 mended 1339.63 reseed 1339.63 0 ms whilst 1339.63 shed 1339.63 0 ms  waits 0 -> 0 0 ms ok 1339.63
+K 280 rest 1313.01 mended 1315.59 reseed 1315.59 1 ms whilst 1315.59 shed 1315.59 0 ms  waits 0 -> 0 0 ms ok 1315.59
+K 340 rest 1265.20 mended 1266.53 reseed 1266.53 0 ms whilst 1266.53 shed 1266.53 0 ms  waits 0 -> 0 0 ms ok 1266.53
+K 400 rest 1167.87 mended 1168.23 reseed 1168.23 0 ms whilst 1168.23 shed 1168.23 0 ms  waits 0 -> 0 0 ms ok 1168.23
+K 460 rest 1033.46 mended 1033.82 reseed 1033.82 4 ms whilst 1033.82 shed 1033.82 0 ms  waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 520 rest 834.66 mended 835.12 reseed 835.12 0 ms whilst 835.12 shed 835.12 0 ms  waits 0 -> 0 0 ms ok 835.12
+K 580 rest 827.71 mended 828.43 reseed 828.43 1 ms whilst 828.43 shed 828.43 0 ms  waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 640 rest 783.34 mended 785.65 reseed 785.65 0 ms whilst 785.65 shed 785.65 8281 ms 785.65>785.65>785.65>785.65, recover 785.65 8281 waits 0 -> 0 0 ms DOES NOT PLAY ALONE
+K 700 rest 674.65 mended 664.65 reseed 664.65 1 ms whilst 664.65 shed 664.65 0 ms  waits 0 -> 0 0 ms ok 664.65
+K 760 rest 288.16 mended 287.23 reseed 287.23 0 ms whilst 287.23 shed 287.23 0 ms  waits 0 -> 0 0 ms ok 287.23
+K 820 rest 99.71 mended 99.11 reseed 99.11 0 ms whilst 99.11 shed 99.11 0 ms  waits 0 -> 0 0 ms ok 99.11
+K 880 rest 16.18 mended 16.02 reseed 16.02 0 ms whilst 16.02 shed 16.02 0 ms  waits 0 -> 0 0 ms ok 16.02
+SUM 15 cuts, 0 shorter, 0 with more seeds; mended -0.14 % -> whilst -0.14 % longer than the rest, with shed -0.14 %, 0 ms each
+HOP72 few2 11 81 468
+STAGES 2.7 s first 331.14 | 10.1 s first 334.50 | 34.4 s done 331.91
+g11 full29_fk | Herblore 97 + 10000000 GP + Attack 70 | first slots 68>69>70>71>72>73>74>75>82 2.7 s 331.1 h, 3 plans, 331.9 h 135 steps (of the first 20: 0 under a minute, 8 twice) | in 8: 329.8 -> 329.1 (3.8 s) | in 52: 295.0 -> 285.0 (3 s) | 2*!: 284.9 -> 277.7 (5.4 s) | 2! slots 82>83: 277.4 -> 287.9 (11.9 s) | 136 s
+FOUND in 537 steps: [["same twice",7],["trains more than needed",9],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.90 %, small steps 0, played after a repair 0, twice 8, slowest first plan 2.7 s, anew 11.9 s, 139 s of CPU
+HOP72 near2 6 85 468
+STAGES 13.5 s first 1610.15 | 18.5 s first 1609.72 | 30.6 s better 1563.33 | 41 s better 1551.41 | 91 s better 1534.65 | 166 s done 1532.51
+g6 st29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 67>79>97>117>139>182 13.5 s 1610.1 h, 6 plans, 1532.5 h 827 steps (of the first 20: 0 under a minute, 1 twice) | 10!: 1518.6 -> 1539.8 (33.3 s) | in 102*! slots 182>180: 1499.3 -> 1497.0 (11.2 s) | in 89* slots 180>177: 1387.8 -> 1381.1 (10.5 s) | in 21* slots 177>176: 1368.8 -> 1368.5 (6.3 s) | 365 s
+FOUND in 3710 steps: [["two in one slot",25],["same twice",153],["tiny step",53],["collects too much",29],["sold, then collected",77],["bought for nobody",1],["bank over full",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.12 %, small steps 0, played after a repair 0, twice 1, slowest first plan 13.5 s, anew 33.3 s, 369 s of CPU
+CMP70 kk1 2 98 468
+STAGES 3.4 s first 372.13 | 7.8 s first 372.13 | 47.5 s better 371.70 | 59.5 s better 371.85 | 71.8 s better 371.85 | 104.8 s done 371.70
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 3.4 s, anew 0 s, 109 s of CPU
