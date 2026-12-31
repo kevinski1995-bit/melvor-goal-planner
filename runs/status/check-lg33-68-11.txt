@@ -1,0 +1,12 @@
+0 2026-12-31T14:52:12 machine 11
+CMP68 few2 23 93 456
+STAGES 4.1 s first 501.76 | 7 s first 497.44 | 51.6 s better 454.14 | 65.3 s better 449.11 | 83.2 s better 431.10 | 92.3 s better 426.26 | 105.3 s better 411.95 | 107.9 s done 412.00
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.1 s, anew 0 s, 111 s of CPU
+CMP68 few2 23 95 456
+STAGES 3.2 s first 501.76 | 4.9 s first 501.63 | 46.5 s better 452.02 | 57.1 s better 445.77 | 102.8 s better 443.64 | 104.8 s done 443.64
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.2 s, anew 0 s, 107 s of CPU
+HOP68 s99 11 82 455
+STAGES 5 s first 658.47 | 27.6 s better 440.10 | 36.4 s done 439.23
+g11 st29_fk | Ranged 80 + Strength 85 + Cooking 85 + Attack 90 + Summoning 99 | first slots 67>68 5 s 658.5 h, 3 plans, 439.2 h 156 steps (of the first 20: 1 under a minute, 0 twice) | 109!: 304.3 -> 296.8 (3 s) | 2*! slots 68>89: 295.7 -> 294.8 (11.1 s) | in 7*: 290.7 -> 286.4 (2.2 s) | 1*: 286.2 -> 275.2 (1.6 s) | 149 s
+FOUND in 646 steps: [["same twice",22],["collects too much",1],["trains more than needed",5],["made for nobody",1],["tiny step",2],["earns too much",1],["sold, then collected",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.33 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5 s, anew 11.1 s, 151 s of CPU

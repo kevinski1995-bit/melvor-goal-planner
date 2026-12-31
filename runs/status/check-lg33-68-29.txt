@@ -1,0 +1,12 @@
+0 2026-12-31T14:52:51 machine 11
+CMP68 s99 10 93 456
+STAGES 11.1 s first 301.17 | 35.6 s better 295.52 | 58 s better 293.54 | 81.7 s better 290.45 | 110.6 s done 288.04
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 11.1 s, anew 0 s, 114 s of CPU
+CMP68 s99 10 95 456
+STAGES 9.6 s first 301.19 | 35.5 s better 299.73 | 58.8 s better 296.49 | 82 s better 293.81 | 103.6 s better 292.50 | 110.3 s done 292.42
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 9.6 s, anew 0 s, 113 s of CPU
+HOP68 few 6 84 455
+STAGES 4.3 s first 512.00 | 14.1 s better 511.73 | 35.2 s better 500.60 | 37.6 s done 500.40
+g6 real29b_farm2 | Herblore 99 + Agility 90 + Astrology 99 | first slots 68>74>81 4.3 s 512.0 h, 4 plans, 500.4 h 133 steps | 10*: 498.7 -> 489.7 (3 s) | 37: 343.4 -> 328.7 (1.5 s) | 4*! slots 81>86: 273.8 -> 303.9 (2.6 s) | 10*: 228.7 -> 226.6 (1.4 s) | 148 s
+FOUND in 416 steps: [["same twice",1],["collects too much",5],["earns too much",2],["trains more than needed",10],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.74 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.3 s, anew 3 s, 151 s of CPU
