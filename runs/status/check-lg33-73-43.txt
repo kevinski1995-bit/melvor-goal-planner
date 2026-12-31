@@ -1,0 +1,9 @@
+0 2026-12-31T16:59:25 machine 7
+HOP73 s99 7 82 472
+STAGES 5.1 s first 370.24 | 22.3 s better 311.79 | 31.2 s better 303.51 | 32.6 s done 304.09
+g7 st29_fk | Woodcutting 85 + Summoning 99 + Attack 75 + Smithing 70 | first slots 67>73 5.1 s 370.2 h, 4 plans, 304.1 h 156 steps (of the first 20: 1 under a minute, 0 twice) | in 3*: 304.0 -> 303.0 (1.9 s) | 1: 302.9 -> 302.2 (1.7 s) | 1*: 302.0 -> 294.6 (1.6 s) | in 151*!: 138.3 -> 133.5 (1.1 s) | 89 s
+FOUND in 669 steps: [["same twice",18],["collects too much",4],["sold, then collected",9],["trains more than needed",9],["part of a piece",1],["earns too much",1],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.75 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.1 s, anew 1.9 s, 91 s of CPU
+CMP70 allfarm 5 98 472
+STAGES 3.2 s first 836.28 | 6.5 s first 835.54 | 35.7 s better 834.70 | 107.1 s done 834.67
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 2, slowest first plan 3.2 s, anew 0 s, 110 s of CPU
