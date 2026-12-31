@@ -1,7 +1,7 @@
 /* Works off the plan: starts what the current block asks for, buys, sells, changes equipment, and keeps the running activity supplied.
    Only functions that the buttons of the game use as well; nothing is created or shortened. Off by default, every step can be paused. */
 const REALM = 'melvorD:Melvor'
-export function createAuto({ S, G, ctx, recalc, changed }) {
+export function createAuto({ S, G, ctx, recalc, changed, farm }) {
   const bank = () => game.bank, pl = () => game.combat.player, qty = (i) => (i ? bank().getQty(i) : 0), on = () => S.auto && !!S.plan
   /* a fight that the mod has started stays protected until it is over, also after a pause or when the plan is taken away in the middle of it */
   let ours = false, early = null; const safely = () => { if (on()) return true; if (ours && game.activeAction !== game.combat && game.activeAction !== game.thieving) ours = false; return ours }
@@ -174,9 +174,9 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     }
   }
   /* slots that the plan has not counted: n of them and SPARE more, those only with GP that the plan does not spend before its next step for GP (it has its own spare slots in the steps for slots) */
-  const SPARE = 10
+  const SPARE = 10, surplus = () => { let left = game.gp.amount; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { if (b.money || b.cond && b.cond.t === 'gp') break; if (b.k === 'buy') left -= b.gp || 0 } for (const g of S.goals) if (g.t === 'gp') left -= g.qty; return left }
   function slots(n, first) {
-    const p = purchase(G.SLOT), b = bank(); if (!p) return; if (first) { let q = LOW - (b.maximumSlots - b.occupiedSlots); while (q > 0 && gpOf(p, q) > game.gp.amount) q--; if (q > 0) buy(p, q); return } let left = game.gp.amount; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { if (b.money || b.cond && b.cond.t === 'gp') break; if (b.k === 'buy') left -= b.gp || 0 } for (const g of S.goals) if (g.t === 'gp') left -= g.qty
+    const p = purchase(G.SLOT), b = bank(); if (!p) return; if (first) { let q = LOW - (b.maximumSlots - b.occupiedSlots); while (q > 0 && gpOf(p, q) > game.gp.amount) q--; if (q > 0) buy(p, q); return } const left = surplus()
     let q = n + SPARE; while (q > n && gpOf(p, q) > left) q--; if (q > 0) buy(p, q)
   }
   /* the plan counts single pieces of equipment as worn and up to three kinds of food as carried: with a full bank they go to places that are empty */
@@ -592,7 +592,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
     if (S.state === 'work' && !sure && !(p.id === S.id && (S.done > 0 || S.info.elapsed > Math.min(20, S.budget / 4)))) return      // a plan for the present state has to be there; the very first one gets a moment to improve
     if (p.rough && !sure && S.state === 'work' && Date.now() - S.began < 300000) { S.note = 'a_sort'; return }      // what the plan starts with is about to change
     const k = `${b.k}|${b.act || b.item || b.own}|${b.cond ? JSON.stringify(b.cond) : ''}`; if (k !== key) { key = k; fails = 0; fled = 0; ready = null; wentOut = 0; earn = 0; want = null; brew = null; settings(b) } S.note = ''
-    if (Date.now() - slow > 10000) { slow = Date.now(); if (b.money) for (const [i, q] of spare()) sell(i, q); if (!room()) { S.note = 'a_full'; if (Date.now() - full > 600000) { full = Date.now(); recalc(); return } } open() }      // a full bank: the plan gets the chance to buy slots for what it needs
+    if (Date.now() - slow > 10000) { slow = Date.now(); if (b.money) for (const [i, q] of spare()) sell(i, q); if (!room()) { S.note = 'a_full'; if (Date.now() - full > 600000) { full = Date.now(); recalc(); return } } open(); if (S.firm && farm.expand(surplus())) recalc() }      // a full bank: the plan gets the chance to buy slots for what it needs
     if (b.dungeon) { const n = G.clears(b.dungeon); if (n !== cleared) { cleared = n; fled = 0; wentOut = 0 } }
     if (fled > 2) { fled = 0; if (wentOut++) { wentOut = 0; return detour(b, { why: 'y_danger' }) } recalc(); return }
     if (earn) { if (bridge()) return; earn = 0 }
@@ -623,7 +623,7 @@ export function createAuto({ S, G, ctx, recalc, changed }) {
   }
   function around(p, calm = S.skip && S.skip.why === 'y_heal') { const l = p.blocks.map((b, i) => [b, i]).slice(p.ptr + 1).filter((z) => can(z[0]) && !(calm && (z[0].kind === 'combat' || z[0].skill === 'melvorD:Thieving'))), z = l.find((z) => G.activity(z[0]).state === 'match') || l.find((z) => z[0].kind !== 'combat') || l[0]; return z ? z[1] : -1 }
   return {
-    claim, tick() { try { if (S.plan) listed(S.plan); tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
+    claim, surplus, tick() { try { if (S.plan) listed(S.plan); tick() } catch (e) { console.error('[Goal Planner] auto', e); if (++fails > 20) { const b = on() && S.plan.blocks[S.plan.ptr]; if (b) detour(b, { why: 'y_error', e: String(e.message || e) }) } } },
     /* the hours offline are played before the plan is loaded: what the automatic left running is protected there as well. b: its step */
     watch(b) { ours = true; early = b },
     /* the goals are reached and the last action goes on: gloves with charges and, outside of fights, tablets would be used up for nothing */
