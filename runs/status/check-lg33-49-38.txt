@@ -1,0 +1,9 @@
+0 2026-12-31T09:55:02 machine 2
+CMP49 few 1 42 401
+STAGES 5 s first 3059.42 | 11.7 s better 1313.21 | 19 s better 959.65 | 29.1 s better 547.46 | 38.7 s better 541.49 | 51 s better 537.22 | 70.5 s better 508.15 | 82.8 s better 476.87 | 86.2 s done 476.72
+g1 real29b_farm2 | Herblore 99 + Summoning 99 | first slots 68>69>72>75>83 5 s 3059.4 h, 9 plans, 476.7 h 207 steps (of the first 20: 1 under a minute, 0 twice) | 1*: 476.5 -> 470.1 (3 s) | 104 s
+games 1 plans anew 1 bad 0 longer 0 mean change -1.34 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5 s, anew 3 s, 105 s of CPU
+CMP49 few2 19 41 401
+STAGES 3.9 s first 421.62 | 7.5 s better 288.88 | 18.3 s better 207.75 | 28.3 s better 200.73 | 46 s better 196.60 | 55.1 s better 193.83 | 63.8 s better 193.66 | 72.5 s better 193.03 | 81.3 s better 192.79 | 82 s done 192.79
+g19 st29_fk | Herblore 85 + Agility 90 | first 3.9 s 421.6 h, 10 plans, 192.8 h 101 steps (of the first 20: 1 under a minute, 0 twice) | 2*: 191.7 -> 192.2 (3.1 s) | 96 s
+games 1 plans anew 1 bad 0 longer 0 mean change 0.25 %, small steps 1, played after a repair 0, twice 0, slowest first plan 3.9 s, anew 3.1 s, 97 s of CPU
