@@ -1,0 +1,11 @@
+0 2026-12-31T17:46:40 machine 3
+HOP76 few2 21 81 479
+STAGES 1.9 s first 566.01 | 3.5 s first 565.94 | 30.5 s better 464.90 | 34.6 s done 463.67
+g21 real29b_fk | Herblore 99 + Slayer 60 + Firemaking 99 | first slots 68>74>82 1.9 s 566.0 h, 4 plans, 463.7 h 196 steps (of the first 20: 1 under a minute, 0 twice) | in 3: 463.3 -> 434.8 (3.3 s) | in 23*!: 414.5 -> 412.6 (4.2 s) | in 24*: 397.6 -> 386.3 (1.4 s) | in 77: 247.6 -> 239.5 (1.3 s) | 99 s
+FOUND in 688 steps: [["tool without use",1],["same twice",2],["tiny step",2],["collects too much",15],["earns too much",5],["sold, then collected",11],["trains more than needed",12],["made for nobody",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -3.06 %, small steps 1, played after a repair 0, twice 0, slowest first plan 1.9 s, anew 4.2 s, 100 s of CPU
+HOP76 near2 16 85 479
+STAGES 8.9 s first 317.92 | 19.8 s better 317.35 | 36.7 s done 317.47
+g16 real29b_fk | all 75 | first slots 68>69>70>86 8.9 s 317.9 h, 3 plans, 317.5 h 343 steps (of the first 20: 0 under a minute, 2 twice) | 62: 291.1 -> 290.2 (6.6 s) | 93*: 227.6 -> 225.4 (1.9 s) | in 89! slots 86>88: 161.8 -> 168.3 (5.9 s) | 39*!: 111.7 -> 116.8 (2.3 s) | 99 s
+FOUND in 1019 steps: [["bank over full",2],["same twice",5],["collects too much",7],["earns too much",5],["sold, then collected",10],["bought for nobody",1],["made for nobody",1],["tiny step",6]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.32 %, small steps 0, played after a repair 0, twice 2, slowest first plan 8.9 s, anew 6.6 s, 100 s of CPU
