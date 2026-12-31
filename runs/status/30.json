@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T12:07",
+ "time": "2026-12-31T12:12",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.5,
- "free": 9,
+ "load": 4.8,
+ "free": 6.6,
  "plans": [
-  "12:06:20 cook40     3.320 -> 3.318 h 31 blocks 1683 near 3.3",
-  "12:06:35 cook80     52.000 -> 51.261 h 64 blocks 488",
-  "12:07:05 cook70     23.654 -> 23.654 h 49 blocks 517"
+  "12:10:11 fire10     0.084 -> 0.084 h 2 blocks 13908",
+  "12:10:59 fire20     0.244 -> 0.244 h 8 blocks 22570 near 0.3",
+  "12:11:34 mast_Copper_Ore99 73.243 -> 73.239 h 9 blocks 9591  73.2 | unload 0.00/0 omit 0.00/0 trim 0.00/0 coins 0.00/0 later 0.00/0 tidy 0.00/0 forgo 0.00/0 invest 0.00/62 guards 0.00/0 relay 0.00/2 sooner 0.00/24 hoist "
  ]
 }
