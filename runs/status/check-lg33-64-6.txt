@@ -1,0 +1,22 @@
+0 2026-12-31T13:55:24 machine 6
+CMP64 herbfarm3 3 43 437
+STAGES 4.3 s first 79.23 | 59.4 s better 79.13 | 100.7 s done 79.13
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 10, slowest first plan 4.3 s, anew 0 s, 103 s of CPU
+CMP64 herbfarm3 6 44 437
+STAGES 5.9 s first 220.93 | 10.4 s better 218.94 | 84.8 s better 218.33 | 105.3 s done 218.31
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.9 s, anew 0 s, 108 s of CPU
+HOP64 herbfarm3 1 62 437
+STAGES 3.3 s first 39.25 | 40.6 s done 39.25
+g1 real29b_farm2 | Herblore 70 | first 3.3 s 39.2 h, 2 plans, 39.2 h 56 steps (of the first 20: 0 under a minute, 6 twice) | 49: 23.2 -> 23.2 (0.5 s) | 17!: 20.0 -> 24.4 (2.2 s) | 15: 21.3 -> 21.0 (1.2 s) | 87 s
+FOUND in 128 steps: [["collects too much",1],["earns too much",2],["trains more than needed",8],["made for nobody",1],["same twice",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.54 %, small steps 0, played after a repair 0, twice 6, slowest first plan 3.3 s, anew 2.2 s, 89 s of CPU
+HOP64 hb 7 65 437
+STAGES 6 s first 98.92 | 12.8 s better 98.82 | 26.7 s better 98.70 | 35.5 s better 98.29 | 43.1 s done 98.29
+g7 real29_fk | all 60 | first slots 68>71 6 s 98.9 h, 5 plans, 98.3 h 249 steps | 39: 82.2 -> 82.0 (2.5 s) | 1!: 80.3 -> 91.6 (6 s) | in 79: 60.1 -> 59.2 (2 s) | 151 s
+FOUND in 801 steps: [["bank over full",6],["same twice",4],["tiny step",6],["collects too much",3],["made for nobody",3],["sold, then collected",11]]
+games 1 plans anew 3 bad 0 longer 0 mean change -0.58 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6 s, anew 6 s, 153 s of CPU
+HOP64 allfarm 7 70 437
+STAGES 7.3 s first 890.43 | 13.1 s first 888.69 | 27.6 s better 885.74 | 40.6 s better 861.04 | 81.4 s done 859.02
+g7 full29_fk | all 90 | first slots 68>69>70>71>72>73>74>75>76>77>88>99>126 7.3 s 890.4 h, 5 plans, 859.0 h 833 steps (of the first 20: 0 under a minute, 8 twice) | 2*! slots 126>125: 858.1 -> 851.6 (5.7 s) | 637* slots 125>131: 418.1 -> 421.2 (2.8 s) | 72: 344.7 -> 347.9 (6.7 s) | 187 s
+FOUND in 2245 steps: [["same twice",28],["to and fro",4],["tiny step",19],["collects too much",4],["sold, then collected",18],["tool later than it could be",1],["made for nobody",2]]
+games 1 plans anew 3 bad 0 longer 0 mean change 0.56 %, small steps 0, played after a repair 0, twice 8, slowest first plan 7.3 s, anew 6.7 s, 189 s of CPU
