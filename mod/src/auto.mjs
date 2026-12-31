@@ -145,7 +145,7 @@ export function createAuto({ S, G, ctx, recalc, changed, farm }) {
   let named = new Set(), anew = new Set(), of = null, at = -1
   function wanted() {
     const p = S.plan; if (!p) return new Set(); if (of === p && at === p.ptr) return named; of = p; at = p.ptr; named = new Set(); anew = new Set()
-    const walk = (x) => { if (typeof x === 'string') { if (!anew.has(x)) named.add(x) } else if (x && typeof x === 'object') for (const k in x) if (k !== 'sells' && k !== 'product' && k !== 'anew') walk(x[k]) }; p.blocks.slice(p.ptr).forEach((b, n) => { if (n) for (const i of b.anew || []) if (!named.has(i)) anew.add(i); walk(b) }); return named
+    const walk = (x) => { if (typeof x === 'string') { if (!anew.has(x)) named.add(x) } else if (x && typeof x === 'object') for (const k in x) if (k !== 'sells' && k !== 'product' && k !== 'anew' && k !== 'whyby') walk(x[k]) }; p.blocks.slice(p.ptr).forEach((b, n) => { if (n) for (const i of b.anew || []) if (!named.has(i)) anew.add(i); walk(b) }); return named
   }
   /* new loot that no later step needs and that is quick to get again, the quickest first: only whole stacks, because only those free a slot. Of the stock from before the plan (S.old) only small amounts go that are quick to get again as well (kko 24.12. 9:50 CET), never dust, Raw Poison Fish and bonus pieces, see small in planner.js. What also stays: the last piece of anything with a bonus, the goals and what the running step makes */
   /* equipment without any bonus (what has one is never in G.quick): ammunition, and pieces of which a better one of the same kind stays (the best that can be worn now, and the best of all). They go after everything else, ammunition first */
@@ -153,17 +153,19 @@ export function createAuto({ S, G, ctx, recalc, changed, farm }) {
   const needs = (i) => (i.equipRequirements || []).filter((r) => r.type === 'SkillLevel'), family = (i) => [i.validSlots && i.validSlots[0] && i.validSlots[0].id, i.attackType, needs(i)[0] && needs(i)[0].skill.id].join('|')
   const fitting = (i) => game.checkRequirements(i.equipRequirements || []), rank = (i) => [Math.max(0, ...needs(i).map((r) => r.level)), (i.equipmentStats || []).reduce((s, z) => s + (z.key === 'attackSpeed' ? 0 : z.value), 0)], above = (a, b) => { const x = rank(a), y = rank(b), k = x.findIndex((v, n) => v !== y[n]); return k >= 0 ? x[k] > y[k] : a.id > b.id }
   function plain(i) { if (!(i instanceof EquipmentItem)) return false; if (ammo(i)) return true; const f = family(i); return [...bank().items.keys(), ...pl().equipmentSets.flatMap((s) => s.equipment.equippedArray.filter((e) => e.quantity > 0).map((e) => e.item))].some((j) => j !== i && j instanceof EquipmentItem && family(j) === f && (fitting(j) || !fitting(i)) && above(j, i)) }
-  function loot() {
+  /* bare: not a single slot is left. Then what a later step collects again (anew) goes too, however long that takes, but not from the stock before the plan */
+  function loot(bare = false) {
     if (!S.plan || !S.old || S.plan.part) return []; const now = S.plan.blocks[S.plan.ptr], need = wanted(), st = G.stock(), goals = new Set(G.plain(S.goals).map((g) => g.item))
-    return [...bank().items.keys()].filter((i) => { const q = G.quick.get(i.id); return q && qty(i) <= q[0] && !(S.old[i.id] > q[2]) && (!G.keeps(i.id) || plain(i)) && !G.charged(i.id) && !G.grown(i.id) && sellable(i) && !worn(i) && (st.get(i.id) || 0) >= qty(i) && !need.has(i.id) && !goals.has(i.id) && !(now && now.product === i.id) }).sort((a, b) => tier(a) - tier(b) || qty(a) * G.quick.get(a.id)[1] - qty(b) * G.quick.get(b.id)[1])
+    return [...bank().items.keys()].filter((i) => { const q = G.quick.get(i.id); return (q && qty(i) <= q[0] && !(S.old[i.id] > q[2]) || bare && anew.has(i.id) && !(S.old[i.id] > 0)) && (!G.keeps(i.id) || plain(i)) && !G.charged(i.id) && !G.grown(i.id) && sellable(i) && !worn(i) && (st.get(i.id) || 0) >= qty(i) && !need.has(i.id) && !goals.has(i.id) && !(now && now.product === i.id) }).sort((a, b) => tier(a) - tier(b) || cost(a) - cost(b))
   }
+  const cost = (i) => qty(i) * (G.quick.get(i.id) || [0, 1e6])[1]
   function away(i) {
     const q = qty(i), had = (S.sold ||= []).find((z) => z[0] === i.id); S.sold = [[i.id, q + (had ? had[1] : 0)], ...S.sold.filter((z) => z !== had)].slice(0, 40); S.sale = true; bank().processItemSale(i, q); if (S.loot[i.id]) S.loot[i.id] = Math.max(0, S.loot[i.id] - q); if (S.gath[i.id]) S.gath[i.id] = Math.max(0, S.gath[i.id] - q); if (S.mark && S.mark.st[i.id]) S.mark.st[i.id] -= q
   }
   /* the game sells nothing whose goods find no place in the bank */
   function fit(goods) {
     const b = bank(), lack = () => goods.filter((z) => !b.hasItem(z.item)).length - (b.maximumSlots - b.occupiedSlots); if (lack() <= 0) return true
-    for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (lack() <= 0) return true } for (const i of loot()) if (!goods.some((z) => z.item === i)) { away(i); if (lack() <= 0) return true }
+    for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (lack() <= 0) return true } for (const i of loot(true)) if (!goods.some((z) => z.item === i)) { away(i); if (lack() <= 0) return true }
     stow(); if (lack() > 0) slots(lack()); return lack() <= 0
   }
   const LOW = 10      // so many slots are to be free (kko 29.12.): with fewer, slots are bought as soon as there are the GP for one, before anything else, and things go that are without any use or quick to get again
@@ -171,7 +173,7 @@ export function createAuto({ S, G, ctx, recalc, changed, farm }) {
     const b = bank(), free = () => b.maximumSlots - b.occupiedSlots, now = S.plan && S.plan.blocks[S.plan.ptr]; if (free() >= LOW) { if (S.firm) S.wide = true; return true } for (const [i, q] of spare()) { if (q >= qty(i)) sell(i, q); if (free() >= LOW) return true }
     const l = loot(); l.sort((a, b) => anew.has(b.id) - anew.has(a.id)); while (l.length && free() < (S.firm ? LOW : 2)) away(l.shift()); if (free() >= LOW) return true
     if (urgent()) slots(0, true); else if (free() < (S.firm ? 5 : 2) && !(now && (now.money || now.cond && now.cond.t === 'gp'))) slots(0)
-    if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
+    if (free() < 1) for (const i of loot(true)) { away(i); if (free() > 0) break } if (free() < 1) outdone(free); if (free() < 1) stow(); if (free() < 1) slots(1); return free() > 0
   }
   /* until 10 slots were free once (S.wide), they come before everything else that costs GP, except when only GP are wanted and in the last hours of a plan, which they would only make longer. Later the plan buys them: it lies below 10 at times on purpose */
   const urgent = () => !!S.plan && !S.wide && S.goals.some((g) => g.t !== 'gp') && S.plan.seconds - ((S.plan.blocks[S.plan.ptr] || {}).t || 0) > 7200
@@ -241,7 +243,8 @@ export function createAuto({ S, G, ctx, recalc, changed, farm }) {
     const p = pl(), f = p.food, held = frugal(b), worn = (i) => f.slots.reduce((n, z) => n + (z.item === i ? z.quantity : 0), 0), may = (i) => Math.min(more(i), held ? Math.floor(G.own(i.id) + 1e-6) - worn(i) : Infinity)      // what later steps cook or trade (`leave`) is not eaten either
     if (!fixed()) f.slots.forEach((z, k) => { if (z.quantity > 0 && (held && may(z.item) < 0 || stay(z.item) > qty(z.item))) { p.selectFood(k); p.unequipFood() } }); const cur = f.currentSlot, other = cur.quantity > 0 && !b.meal && (b.food || []).length > 0 && !b.food.includes(cur.item.id); if (cur.quantity > 0 && cur.item !== game.emptyFoodItem && qty(cur.item) < 1 && !other) return      // other: left from the step before, the plan wants another kind now
     if (b.meal) { const i = G.item(b.meal), k = f.slots.findIndex((s) => s.item === i && s.quantity > 0); if (k >= 0 && cur.item !== i) p.selectFood(k); if (i && Math.min(qty(i), may(i)) >= 1) { if (cur.item !== i && k < 0 && !f.slots.some((s) => s.quantity === 0)) p.unequipFood(); if (p.equipFood(i, Math.min(qty(i), may(i)))) { const n = f.slots.findIndex((s) => s.item === i); if (n >= 0) p.selectFood(n) } return } if (k >= 0) return }
-    const goals = new Set(S.goals.map((g) => g.item)), first = (l) => l.map(G.item).filter((i) => i && Math.min(qty(i), may(i)) >= 1).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0], best = b.food && b.food.length ? first(b.food) || (b.skill === 'melvorD:Thieving' && !f.slots.some((s) => s.quantity > 0) ? first(G.foods().filter((i) => !goals.has(i))) : undefined) : first(G.foods()); if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
+    const goals = new Set(S.goals.map((g) => g.item)), first = (l) => l.map(G.item).filter((i) => i && Math.min(qty(i), may(i)) >= 1).sort((a, c) => p.getFoodHealing(c) - p.getFoodHealing(a))[0], all = (i) => qty(i) + worn(i), few = (l) => { const o = l.map(G.item).filter((i) => i && Math.min(qty(i), may(i)) >= 1 && !(b.dungeon && healing(i, b) < perRun(b) * 0.95)); return o.sort((a, c) => all(a) - all(c))[0] },      // the smallest stock first: that frees a slot of the bank. In a dungeon it has to last for a run
+      best = b.food && b.food.length ? few(b.food) || first(b.food) || (b.skill === 'melvorD:Thieving' && !f.slots.some((s) => s.quantity > 0) ? first(G.foods().filter((i) => !goals.has(i))) : undefined) : first(G.foods()); if (!best) { const k = f.slots.findIndex((s) => s.quantity > 0); if (!(cur.quantity > 0) && k >= 0) p.selectFood(k); return }
     if (other && !f.slots.some((s) => s.item === best || s.quantity === 0)) p.unequipFood()
     if (cur.quantity > 0 && cur.item !== best && !f.slots.some((s) => s.item === best || s.quantity === 0)) return; if (p.equipFood(best, Math.min(qty(best), may(best)))) { const k = f.slots.findIndex((s) => s.item === best); if (k >= 0 && (other || !(f.currentSlot.quantity > 0))) p.selectFood(k) }
   }
