@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T19:13",
- "stage": "check",
+ "time": "2026-12-31T19:18",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 9.4,
- "free": 12.5,
+ "jobs": 1,
+ "load": 5.6,
+ "free": 8.9,
  "plans": [
-  "18:36:38 round 0: 594 goals, 30 s each",
-  "18:37:29 wc60       11.309 -> 11.311 h 17 blocks 3388 near 11.7",
-  "19:03:11 round 0: 594 goals, 30 s each"
+  "19:15:33 wc70       20.876 -> 20.876 h 33 blocks 767",
+  "19:17:35 mast_TreeHang50 85.305 -> 84.723 h 12 blocks 3109 near 84.7 | looks 0.00/0 trim 0.00/0 tidy 0.00/6 strive 0.00/16 invest 0.00/9 anneal 0.00/60 kitchen 0.00/0 sooner 0.00/41 hoist 0.00/1 coins 0.00/0 guards 0.00/",
+  "19:18:08 wc80       39.505 -> 39.505 h 48 blocks 686"
  ]
 }
