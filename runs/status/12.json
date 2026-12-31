@@ -1,13 +1,13 @@
 {
- "time": "2026-12-29T19:21",
- "stage": "check",
+ "time": "2026-12-31T00:08",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8,
- "free": 10.3,
+ "jobs": 1,
+ "load": 4.7,
+ "free": 7.3,
  "plans": [
-  "18:09:27 item_Worm_Spike 675.998 -> 639.581 h 387 blocks 0 behind dung_StrongholdOfTheGods 655.2 | omit 6.74/15 tidy 5.48/15 stretch 2.48/19 later 0.65/16 looks 0.10/16 trim 0.09/4 sooner 0.04/7 relay 0.00/15 coins 0.00/",
-  "18:10:01 mast_Mithril_Platelegs50 9.296 -> 9.286 h 32 blocks 911",
-  "18:10:48 all99m     5877.834 -> 5874.783 h 2951 blocks 29 | stretch 1.97/85 trim 0.64/77 shift 0.48/77 spread 0.43/75 looks 0.01/92 hoist 0.00/85 invest 0.00/77 rotate 0.00/79 kitchen 0.00/80 unload 0.00/70 tidy 0.00/13"
+  "00:07:28 mast_Mithril_Sword50 5.169 -> 4.982 h 35 blocks 2808  5.2 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "00:07:51 dragonaxe  52.622 -> 52.621 h 18 blocks 1371",
+  "00:07:58 mast_Mithril_Throwing_Knife50 5.149 -> 5.064 h 30 blocks 935"
  ]
 }
