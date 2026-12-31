@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T23:46",
+ "time": "2026-12-31T23:51",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.2,
- "free": 6,
+ "load": 5.1,
+ "free": 5.6,
  "plans": [
-  "23:44:07 item_Dragon_Enhancement_Superior 683.585 -> 674.974 h 296 blocks 47 behind dung_StrongholdOfDragons_100 692.3 | omit 4.77/16 hoist 1.96/15 kitchen 1.66/0 sooner 0.10/15 unload 0.08/11 tidy 0.03/14 stretch 0.01/2",
-  "23:45:01 item_Magic_Shortbow_U 48.166 -> 48.165 h 54 blocks 1504  48.2",
-  "23:45:56 item_Relentless_Fury_Gloves 1337.252 -> 1336.580 h 661 blocks 0 | later 0.37/16 tidy 0.07/12 kitchen 0.07/2 forgo 0.03/16 looks 0.01/15 invest 0.00/19 relay 0.00/15 coins 0.00/10 sooner 0.00/15 hoist 0.00/16"
+  "23:45:56 item_Relentless_Fury_Gloves 1337.252 -> 1336.580 h 661 blocks 0 | later 0.37/16 tidy 0.07/12 kitchen 0.07/2 forgo 0.03/16 looks 0.01/15 invest 0.00/19 relay 0.00/15 coins 0.00/10 sooner 0.00/15 hoist 0.00/16",
+  "23:48:21 item_Relentless_Fury_Ring 1103.024 -> 1102.623 h 589 blocks 37 | stretch 0.22/16 tidy 0.09/16 trim 0.07/2 unload 0.02/11 looks 0.00/15 forgo 0.00/15 sooner 0.00/15 coins 0.00/6 invest 0.00/16 guards 0.00/2 relay",
+  "23:48:43 item_Burning_Madness_Gloves 1266.847 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)"
  ]
 }
