@@ -59,6 +59,7 @@ const cut = (P, p, k, share, luck, s0) => {
     T.marks.forEach((m, i) => { const n = st.marks[i], g = Math.min(n, near(s => s.marks, i, x => x.u[0] === 'marks' && x.u[1] === i)); if (g > 1e-6 && n < 60) st.marks[i] = Math.max(n > 1 ? 1 : 0, n - g + poisson(g)) })
   }
   const K = self.in_.C(), genes = p.genes.slice(k).flatMap(x => { const a = K.to(x); return Array.isArray(a[0]) ? a : x.rank ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note || null, x.rank]] : x.note ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note]] : [a] })
+  { const o = st0.ord; if (o && o.length && !(genes[0] && genes[0][9])) genes.unshift(K.to({ k: 'ord', l: o.map(z => Array.isArray(z) ? z : [z, 1e12]) })) }      // the order of the pools as the game sends it back (index 9 of the genes, see ranked in the worker)
   return { state: { ...format(P, p, st, k, s0), ...farm && { farm } }, genes, seconds: p.T - t, was: p.T - p.snap[k][0], limit: P.loot, dts: p.genes.slice(k).map((_, j) => Math.round((j ? p.snap[k + j + 1][0] - p.snap[k + j][0] : p.snap[k + 1][0] - t))) }
 }
 /* the player does something else for a while: sells things, spends GP, trains and collects at will */
