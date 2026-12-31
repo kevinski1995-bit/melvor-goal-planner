@@ -1,0 +1,6 @@
+0 2026-12-31T15:49:45 machine 30
+HOP71 few2 12 92 461
+STAGES 9.1 s first 410.36 | 30.5 s better 356.74 | 32.4 s done 356.72
+g12 full29_fk | Herblore 78 + Firemaking 70 + Attack 90 + Summoning 99 | first slots 68>69>70>71>72>73>89 9.1 s 410.4 h, 3 plans, 356.7 h 144 steps (of the first 20: 1 under a minute, 4 twice) | 2*: 355.8 -> 353.2 (2.5 s) | 1* slots 89>87: 353.0 -> 348.6 (1.8 s) | in 2*! slots 87>81: 347.8 -> 358.3 (7.9 s) | 41! slots 81>82: 337.1 -> 325.8 (4 s) | 88 s
+FOUND in 694 steps: [["same twice",12],["tiny step",1],["collects too much",10],["earns too much",1],["sold, then collected",6],["trains more than needed",7],["made for nobody",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.50 %, small steps 1, played after a repair 0, twice 4, slowest first plan 9.1 s, anew 7.9 s, 90 s of CPU
