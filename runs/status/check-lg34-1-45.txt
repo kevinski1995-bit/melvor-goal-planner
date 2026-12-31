@@ -1,0 +1,12 @@
+0 2026-12-31T18:25:25 machine 11
+HOP78 s99 9 102 484
+STAGES 6.2 s first 497.47 | 31.1 s better 378.62 | 34.2 s done 378.45
+g9 real29_fk | Summoning 99 + Fletching 90 + Attack 90 | first slots 68>77>80>86>92 6.2 s 497.5 h, 3 plans, 378.4 h 144 steps (of the first 20: 1 under a minute, 0 twice) | in 6! slots 92>86: 376.4 -> 383.2 (8.7 s) | 2*! slots 86>75: 371.6 -> 371.1 (10 s) | 33* slots 75>74: 342.9 -> 348.1 (6.8 s) | in 28* slots 74>77: 215.2 -> 202.3 (1.4 s) | 91 s
+FOUND in 619 steps: [["same twice",13],["tiny step",2],["collects too much",5],["trains more than needed",12],["earns too much",3],["part of a piece",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.11 %, small steps 1, played after a repair 0, twice 0, slowest first plan 6.2 s, anew 10 s, 92 s of CPU
+HOP78 kk1 15 108 484
+CHAP ["fill4",491.01,90.3,"rest",427.21,"alone",112.93,112.92,"together late"]
+STAGES 7.4 s first 491.92 | 21.3 s better 491.01 | 38.2 s done 486.36
+g15 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Defence 99 | first slots 68>70>83 7.4 s 491.9 h, 3 plans, 486.4 h 235 steps (of the first 20: 1 under a minute, 0 twice) | in 228* slots 83>89: 238.4 -> 236.2 (2 s) | 11*: 203.3 -> 203.3 (1.1 s) | in 0: 196.4 -> 196.4 (1.1 s) | 2*: 186.7 -> 186.7 (1.3 s) | 95 s
+FOUND in 486 steps: [["same twice",44],["collects too much",1],["earns too much",5],["sold, then collected",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.23 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.4 s, anew 2 s, 96 s of CPU
