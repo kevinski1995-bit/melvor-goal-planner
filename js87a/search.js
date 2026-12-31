@@ -543,7 +543,7 @@ class Search extends Planner {
   /** Plays a stored plan for a new character as it is: with its own slots, and without asking what its loot takes. Nothing is mended, so nothing is left to chance. False when something is missing (slots are not: with another rule for loot than the plan was made with there can be too few of them) */
   plays(p) { const { lease, loot, under } = this; this.lease = 0; this.loot = Infinity; this.under = false; try { this.simulate(p); return true } catch (e) { if (!(e instanceof Short)) throw e; if (e.kind !== 'bank' || p.snap.length <= p.genes.length) return false; p.T = p.snap[p.genes.length][0]; return true } finally { this.lease = lease; this.loot = loot; this.under = under } }
   /** Takes the purchases of slots out of a plan that was played, and the snapshots with them. The slots come in again where they are missing (adopt) */
-  unslot(p) { const on = p.genes.map(x => x.k !== 'slots'); p.snap = p.snap.filter((_, k) => k === on.length || on[k]); p.uses = p.uses.filter((_, k) => on[k]); p.genes = p.genes.filter((_, k) => on[k]) }
+  unslot(p) { this.unlearn(p); const on = p.genes.map(x => x.k !== 'slots'); p.snap = p.snap.filter((_, k) => k === on.length || on[k]); p.uses = p.uses.filter((_, k) => on[k]); p.genes = p.genes.filter((_, k) => on[k]) }
   /* What a plan gathers for nothing (idle): goods and money that are still there at the end, because what used them up has been done already (a plan that is taken over in the middle of a game). First all of it at once; when that is no gain, one by one, the longest first */
   /* The GP of a goal come last: a block that earns them in the middle of a plan becomes one for money that makes only what is bought behind it, and what is still missing at the end is earned there (tried once for a plan of about this length) */
   goldlast(p, end) {
@@ -1748,9 +1748,9 @@ class Search extends Planner {
   }
   lengthy(p) { return p.T > 360000 && p.genes.length > 60 }
   /* Steps that only run for a time, with no word of what for (stored plans are full of them: eight hours of Raw Shark, there for Summoning), end with what they are there for: the experience that the goal wants, first in their own skill, or what is missing first without them. The plan
-     plays the same; but when that comes from somewhere else later on, the step gets shorter by itself, and other changes know what it is good for. least: seconds */
+     plays the same; but when that comes from somewhere else later on, the step gets shorter by itself, and other changes know what it is good for. least: seconds. Experience in a skill that is at 99 anyway (crested) is no reason: such an end is looked at as if it were a time */
   avow(p, least = 300, secs = 0.6) {
-    if (!(p.snap.length > p.genes.length)) return p; p = this.seeded(p); const G = this.gXp, known = this.avowed_ ||= new WeakMap(), low = this.HP, end = Date.now() + 1000 * secs, L = []; p.genes.forEach((x, k) => { const d = p.snap[k + 1][0] - p.snap[k][0]; if (x.k === 'do' && x.a !== 'AGI' && x.u[0] === 'sec' && !x.u[1] && x.u.length < 4 && known.get(x) !== null && d > least) L.push([d, x]) })
+    if (!(p.snap.length > p.genes.length)) return p; p = this.seeded(this.untied(p)); const G = this.gXp, known = this.avowed_ ||= new WeakMap(), low = this.HP, end = Date.now() + 1000 * secs, L = []; p.genes.forEach((x, k) => { const d = p.snap[k + 1][0] - p.snap[k][0]; if (x.k === 'do' && x.a !== 'AGI' && x.u[0] === 'sec' && !x.u[1] && x.u.length < 4 && known.get(x) !== null && d > least) L.push([d, x]) })
     if (L.length > 1) L.sort((a, b) => b[0] - a[0]); const M = L.length && this.goal.mxp.length ? new Map(this.goal.mxp) : null; for (const [, x] of L) {
       if (Date.now() > end) break; const k = p.genes.indexOf(x), was = known.get(x); known.set(x, null); if (k < 0) continue      // (mended plans have other places)
       const A = p.snap[k][1], B = p.snap[k + 1][1], a = this.act(x.a), own = a.skill, slack = Math.max(5, 0.004 * (p.snap[k + 1][0] - p.snap[k][0])), set = (v, fixes = 0) => { const y = { ...x, u: v }, q = this.clone(p); q.genes[k] = y; if (fixes) { if (!this.repair(q, p.T + slack, k, fixes)) return false } else { try { this.simulate(q, k, p.T + 6) } catch (e) { if (!(e instanceof Short)) throw e; return false } if (!(q.T <= p.T + 5)) return false } known.set(x, [v[0], v[1]]); p = q; return true }
@@ -1760,9 +1760,17 @@ class Search extends Planner {
       for (let s = 0; s < this.nS; s++) { const g = B.xp[s] - A.xp[s], v = g > 1 && s !== low && G[s] > 0 && B.xp[s] <= G[s] + 1 ? g / G[s] + (s === own ? 1 : 0) : 0; if (v > f) { f = v; z = s } } if (z >= 0 && set(['xp', z, B.xp[z]], 12)) continue
       if (F.some(q => pool(q[0]))) continue
       const q = this.clone(p); q.genes.splice(k, 1); let w = null, ok = false; try { this.simulate(q, k) } catch (e) { if (!(e instanceof Short)) throw e; w = e } const i = w ? w.what : -1; if (!w) w = {}
-      if (w.kind === 'xp' && B.xp[i] > A.xp[i] + 1) ok = set(['xp', i, B.xp[i]]); else if (w.kind === 'mxp' && B.mxp[i] > A.mxp[i] + 1) ok = set(['mxp', i, B.mxp[i]]); else if (w.kind === 'item' && B.items[i] > A.items[i] + 1e-3) ok = set(['have', i, B.items[i]]); else if (w.kind === 'marks' && B.marks[i] > A.marks[i] + 1e-3) ok = set(['marks', i, B.marks[i]])
-      if (!ok && own >= 0 && B.xp[own] > A.xp[own] + 1) set(['xp', own, B.xp[own]])
+      if (w.kind === 'xp' && B.xp[i] > A.xp[i] + 1) ok = set(['xp', i, B.xp[i]]); else if (w.kind === 'mxp' && B.mxp[i] > A.mxp[i] + 1) ok = set(['mxp', i, B.mxp[i]]); else if (w.kind === 'item' && B.items[i] > A.items[i] + 1e-3) ok = set(['have', i, B.items[i]]); else if (w.kind === 'marks' && B.marks[i] > A.marks[i] + 1e-3) ok = set(['marks', i, B.marks[i]]); const idle = own >= 0 && this.crested(own, A.xp[own])
+      if (!ok && idle && w.kind === 'gp' && this.funds(B) > this.funds(A) + 1) ok = set(['gp', 0, this.funds(B)]); if (!ok && own >= 0 && !idle && B.xp[own] > A.xp[own] + 1) set(['xp', own, B.xp[own]])
     } return p
+  }
+  /* more than x experience in skill s is of no use: it is at 99, and the goal asks for no more */
+  crested(s, x) { return x >= this.X(99) - 1 && !(this.gXp[s] > x) }
+  /* steps that end at such experience end after the time that they take */
+  untied(p) {
+    const l = p.genes.flatMap((x, k) => x.k === 'do' && x.a !== 'AGI' && x.u[0] === 'xp' && !x.pin && this.crested(x.u[1], p.snap[k][1].xp[x.u[1]]) ? [k] : []); if (!l.length) return p
+    const as = (p, l) => { const q = this.clone(p); for (const k of l) q.genes[k] = { ...q.genes[k], u: ['sec', 0, p.snap[k + 1][0] - p.snap[k][0]] }; try { this.simulate(q, l[0], p.T + 6); return q.T <= p.T + 5 ? q : null } catch (e) { if (!(e instanceof Short)) throw e; return null } }
+    const q = as(p, l); if (q) return q; for (const k of l) p = as(p, [k]) || p; return p
   }
   serves(p) {
     if (!(p.snap.length > p.genes.length)) return p; const G = this.gXp, no = this.aimed_ ||= new WeakSet(); let low = null
