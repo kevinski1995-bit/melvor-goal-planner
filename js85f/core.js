@@ -258,22 +258,22 @@ class Core {
   tended(z, n) {
     while (z.S.length < n) { const M = this.level(z.x), { y, s, b } = z.at(M), k = z.S.length; z.S.push(s); z.Y.push(z.Y[k] + y); z.B.push(z.B[k] + z.per - b); z.x += (this.farm.base + 2.4 * M) * s * y / 6000 }
   }
-  /* herb i up to `need` pieces from the plots, as far as they could be ripe at time t: with the plots as they were left by what was asked for before, and with the seeds that were there when they are planted. true: some came. st.fm: f = when each plot is empty again, n = harvests of each herb so far,
+  /* herb i up to `need` pieces from the plots, as far as they could be ripe at time t: with the plots as they were left by what was asked for before, and with the seeds that were there when they are planted. true: some came. st.fm: f = when each plot is empty again, g = the gaps before that, where a plot waited for seeds, n = harvests of each herb so far,
      s = since when there are how many of its seeds (see sprout), d = crops that stood there at the start, o = the list for whoever plants: [what came before, herb, pieces, harvests, first planted, ripe, asked for]. Nothing in it is ever written to */
   reap(st, i, need, t) {
     let m = st.fm; const h = st.items[i], z = this.farm.of.get(i); if (!m || !(need > h + 1e-9)) return false; if (m.d.length) {
       const d = []; let q = 0, l = z ? m.s[z.j] : null; for (const y of m.d) if (y[1] !== i || y[0] > t) d.push(y); else { q += y[2]; if (z && y[3] > 0) { l = this.regained(z, l, y[0], y[3], st.items[z.seed] - this.saved(z)); st.items[z.seed] += y[3] } }
       if (q > 0) { st.items[i] += q; const s = m.s.slice(); if (z) s[z.j] = l; m = st.fm = { ...m, d, s } } }
     const want = need - st.items[i], L = z ? m.s[z.j] : [], N = m.f.length; if (!L.length || !(want > 1e-9) || !N) return st.items[i] > h + 1e-9
-    const n0 = m.n[z.j], a = st.items[z.seed] - this.saved(z), x = m.f.slice(), ends = [], top = t + 1e-6; this.tended(z, n0 + 1); const b0 = z.B[n0], y1 = z.Y[n0] + want; let k = 0, r = 0, e = 0, now = Math.max(L[0], z.from), lo = Infinity, hi = 0      // plot by plot. k: harvests planted, r: of them ripe, e: seeds since then, now: when the next one is planted
+    const n0 = m.n[z.j], a = st.items[z.seed] - this.saved(z), x = m.f.slice(), ends = [], top = t + 1e-6; this.tended(z, n0 + 1); const b0 = z.B[n0], y1 = z.Y[n0] + want; let k = 0, r = 0, e = 0, now = Math.max(L[0], z.from), lo = Infinity, hi = 0, G = m.g, left = [], gap = (p, q) => { if (q - p > 7200) left.push(p, q) }; if (G) for (let e = 0; e < G.length; e += 2) x.push(G[e])      // plot by plot. k: harvests planted, r: of them ripe, e: seeds since then, now: when the next one is planted. The gaps come behind the plots, each like one that has to be empty by its end
     while (k < 5000 && z.Y[n0 + k] < y1) {
-      let n = 0; for (let j = 1; j < N; j++) if (x[j] < x[n]) n = j; if (x[n] > now) now = x[n]; if (z.S.length < n0 + k + 2) this.tended(z, n0 + k + 64)
+      let n = 0; for (let j = 1; j < x.length; j++) if (x[j] < x[n]) n = j; if (x[n] > now) now = x[n]; if (z.S.length < n0 + k + 2) this.tended(z, n0 + k + 64)
       while (now < top) { while (e + 2 < L.length && L[e + 2] <= now) e += 2; while (r < k && ends[r] <= now + 1e-6) r++; if (Math.min(L[e + 1], a) - z.B[n0 + r] + b0 - z.per * (k - r) >= z.per - 1e-6) break; now = Math.min(r < k ? ends[r] : Infinity, e + 2 < L.length ? L[e + 2] : Infinity) }      // no seed: until the next harvest, or until some come
-      const y = now + z.S[n0 + k]; if (!(y <= top)) break; x[n] = y; ends.push(y); k++; if (now < lo) lo = now; if (y > hi) hi = y
-    } if (!k) return st.items[i] > h + 1e-9
+      const y = now + z.S[n0 + k]; if (n >= N && y > G[2 * (n - N) + 1]) { gap(x[n], G[2 * (n - N) + 1]); x[n] = Infinity; continue } if (!(y <= top)) break; gap(x[n], now); x[n] = y; ends.push(y); k++; if (now < lo) lo = now; if (y > hi) hi = y
+    } if (!k) return st.items[i] > h + 1e-9; for (let n = N; n < x.length; n++) if (x[n] < Infinity) gap(x[n], G[2 * (n - N) + 1]); while (left.length > 48) { let j = 0; for (let e = 2; e < left.length; e += 2) if (left[e + 1] - left[e] < left[j + 1] - left[j]) j = e; left.splice(j, 2) } x.length = N
     const got = z.Y[n0 + k] - z.Y[n0], used = z.B[n0 + k] - b0, n1 = m.n.slice(), s1 = m.s.slice(); n1[z.j] += k; st.items[i] += got; st.items[z.seed] = Math.max(0, st.items[z.seed] - used)
     if (used < 0) s1[z.j] = this.regained(z, L, hi, -used, a); else { const o = s1[z.j] = []; for (let e = 0; e < L.length; e += 2) { const q = Math.min(L[e + 1], a) - used; if (q >= z.per - 1e-9 && !(o.length && q <= o[o.length - 1])) o.push(L[e], q) } }
-    st.fm = { f: x.sort((p, q) => p - q), n: n1, s: s1, d: m.d, o: [m.o, i, got, k, lo, hi, t] }; if (this.usl) this.note(i); return true
+    st.fm = { f: x.sort((p, q) => p - q), g: left.length ? left : undefined, n: n1, s: s1, d: m.d, o: [m.o, i, got, k, lo, hi, t] }; if (this.usl) this.note(i); return true
   }
   /* b more seeds of the herb z from the time t on, in its list l (see sprout). q: how many there are, if the list is empty */
   regained(z, l, t, b, q) {

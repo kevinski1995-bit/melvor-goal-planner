@@ -545,8 +545,16 @@ class Search extends Planner {
   /** Takes the purchases of slots out of a plan that was played, and the snapshots with them. The slots come in again where they are missing (adopt) */
   unslot(p) { const on = p.genes.map(x => x.k !== 'slots'); p.snap = p.snap.filter((_, k) => k === on.length || on[k]); p.uses = p.uses.filter((_, k) => on[k]); p.genes = p.genes.filter((_, k) => on[k]) }
   /* What a plan gathers for nothing (idle): goods and money that are still there at the end, because what used them up has been done already (a plan that is taken over in the middle of a game). First all of it at once; when that is no gain, one by one, the longest first */
+  /* The GP of a goal come last: a block that earns them in the middle of a plan becomes one for money that makes only what is bought behind it, and what is still missing at the end is earned there (tried once for a plan of about this length) */
+  goldlast(p, end) {
+    const G = this.goal, N = p.genes.length, S = p.snap; if (!(G.gp > 0) || !(S.length > N)) return p; const F = S.map(z => this.funds(z[1])), no = this.lasts_ ||= new WeakMap()
+    for (let k = 0; k < N - 1 && Date.now() < end; k++) {
+      const x = p.genes[k]; if (x.k !== 'do' || x.u[0] !== 'goal' || !(S[k + 1][0] - S[k][0] > 60) || !(F[k] < G.gp - 1) || !(F[k + 1] > G.gp - 1) || no.get(x) < 1.03 * p.T) continue; let more = 0, low = Infinity; for (let j = k + 1; j < N; j++) { more += Math.max(0, F[j + 1] - F[j]); low = Math.min(low, F[j + 1]) } if (!(more > 1e3)) continue
+      const need = F[k + 1] - Math.max(0, low - 1), q = this.clone(p); q.genes = [...p.genes.slice(0, k), ...(need > F[k] + 1 ? [{ ...x, u: ['gp', 0, need] }] : []), ...p.genes.slice(k + 1), { ...x }]; if (this.repair(q, 1.004 * p.T + 60, k, 200)) return q; no.set(x, p.T)
+    } return p
+  }
   excess(p, secs = 5) {      // all of them at once (that hardly ever works out in a plan of thousands of blocks), then the ones that save the most, one by one, the small ones in groups (and the halves of a group that does not do)
-    const end = Date.now() + 1000 * secs, no = new Set(), stat = this.exceeded = { from: p.T, tried: 0, ok: 0 }, less = L => {
+    const end = Date.now() + 1000 * secs, no = new Set(), stat = this.exceeded = { from: p.T, tried: 0, ok: 0 }; p = this.goldlast(p, end); const less = L => {
       const m = new Map(L), f = p.genes.findIndex(x => m.has(x)); if (f < 0) return false; const q = this.clone(p); q.genes = p.genes.flatMap(x => m.has(x) ? m.get(x) ? [m.get(x)] : [] : [x]); stat.tried++; if (!this.repair(q, p.T - 1, f, 60) || !(q.T < p.T - 1)) return false; p = q; stat.ok++; return true }
     const work = L => { if (!L.length || Date.now() > end || less(L)) return; if (L.length === 1) { no.add(L[0][0]); return } const m = L.length >> 1; work(L.slice(0, m)); work(L.slice(m)) }
     for (let n = 0; n < 9 && Date.now() < end; n++) { const T0 = p.T, L0 = this.idle(p).filter(z => !no.has(z[0])).sort((a, b) => b[2] - a[2]), l = L0.filter(z => z[0].k === 'do'); if (!L0.length) break; if (l.length < L0.length) work(L0.filter(z => z[0].k !== 'do')); if (!l.length) { if (!(p.T < T0 - 30)) break; continue } if (p.genes.length > 1200 || !less(l)) for (let i = 0, c = 1; i < l.length && Date.now() < end; i += c, c = i < 6 ? 1 : 2 * c) work(l.slice(i, i + c)); if (!(p.T < T0 - 30)) break } stat.to = p.T; return this.curbs_ ? p : this.curb(p, Math.max(0.3, (end - Date.now()) / 1000))
@@ -1855,7 +1863,7 @@ class Search extends Planner {
     let best = p; const S = p.snap, L = p.genes.map((x, k) => [x, S[k + 1][0] - S[k][0]]).filter(([x, d]) => d > 900 && x.k === 'do' && x.a !== 'AGI' && x.u[0] === 'xp' && !had.has(x)).sort((a, b) => b[1] - a[1]).slice(0, 3)
     for (const [x] of L) {
       const k = best.genes.indexOf(x); if (k < 0 || Date.now() >= end) continue; const st = best.snap[k][1], s = x.u[1], by = []; this.glance(best, k)
-      for (const z of this.src(st, 'xp', s) || []) { const a = z[0], c = z[3] || 0; if (a.key === x.a && c === (x.c || 0) || !z[2].every(q => q[0] === 2 || this.has(st, q))) continue; const r = this.rec(st, a, c, this.gearFor(st, a, c, x.u)), v = r ? this.xpr(a, r, s) : 0; if (!(v > 0)) continue; let t = 1; for (const n of r.neg) t -= r.iq[n] * Math.max(0, Math.min(1e6, this.ci[r.it[n]])); by.push([t / v, z]) }
+      for (const z of this.src(st, 'xp', s) || []) { const a = z[0], c = z[3] || 0; if (!a.gear || a.key === x.a && c === (x.c || 0) || !(z[2] || []).every(q => q[0] === 2 || this.has(st, q))) continue; const r = this.rec(st, a, c, this.gearFor(st, a, c, x.u)), v = r ? this.xpr(a, r, s) : 0; if (!(v > 0)) continue; let t = 1; for (const n of r.neg) t -= r.iq[n] * Math.max(0, Math.min(1e6, this.ci[r.it[n]])); by.push([t / v, z]) }
       by.sort((a, b) => a[0] - b[0]); for (const [, z] of by.slice(0, 2)) { if (Date.now() >= end) break; const q = this.clone(best); q.genes[k] = this.do(z, x.u.slice()); if (this.repair(q, best.T - 60, k, 120) && this.score(q) < this.score(best) - 60) { best = q; break } }
     } return best
   }
@@ -1878,6 +1886,33 @@ class Search extends Planner {
     let t = 0; p.genes.forEach((x, k) => { if (x.k === 'do' && x.a !== 'AGI' && !(x.u[0] === 'xp' && this.gXp[x.u[1]] > 0) && has(x.a)) t += p.snap[k + 1][0] - p.snap[k][0] }); return t / p.T
   }
   gleans(p) { let t = 0; p.genes.forEach((x, k) => { if (x.k === 'do' && x.a !== 'AGI' && (x.u[0] === 'have' && this.leaf[x.u[1]] || x.u[0] === 'sec' && x.u[3] === 'have' && this.leaf[x.u[4]])) t += p.snap[k + 1][0] - p.snap[k][0] }); return t / p.T }
+  /* A running plan that has come out longer than it was, by a trifle that the step before brought or did not bring: the quick remedies one after the other, until it is as long as before. What waits for the plots does something else meanwhile (whilst); every step is dressed for what its materials cost as well (attire);
+     small things that are only used much later make room in the bank instead of ten new slots (shed); what nobody needs any more falls away (excess, vend) */
+  recover(p, was, secs = 6) {
+    const end = Date.now() + 1000 * secs, L = [q => this.farm === null ? q : this.whilst(q, 1.5), q => this.attire(q, 1.2), q => q.genes.some(x => x.k === 'slots') ? this.shed(q, 1.5) : q, q => this.excess(q, 0.6), q => this.vend(q, 0.5)], stat = this.recovered = [Math.round(p.T)]
+    for (const f of L) { if (!(p.T > 1.002 * was + 30) || Date.now() > end) break; const q = f(p); if (q && this.score(q) < this.score(p)) p = q; stat.push(Math.round(p.T)) } return p
+  }
+  /* Herbs that were stolen for hours because the seeds do not do until the plots keep themselves up: from about the fortieth crop of a kind on these bring back what they take, and one seed less than planned is enough to never get there. A few more seeds, asked for early, cost minutes.
+     raw: gives the steps as they were before the repair that has put the stealing in, with what it bought for it (without: the steps of p, less the stealing) */
+  reseed(p, raw = null, secs = 3) {
+    const F = this.farm; if (F === null || !(p.snap.length > p.genes.length)) return p; const S = p.snap, g = p.genes, N = g.length, E = S[N][1], end = Date.now() + 1000 * secs, miss = new Map(); if (!E.fm) return p
+    g.forEach((x, k) => { if (x.k !== 'do' || x.a === 'AGI' || x.u[0] !== 'have' || !F.of.has(x.u[1])) return; const i = x.u[1], o = miss.get(i) || { t: 0, q: 0, k, l: [] }; o.t += S[k + 1][0] - S[k][0]; o.q += S[k + 1][1].items[i] - S[k][1].items[i]; o.l.push(x); miss.set(i, o) })
+    const L = [], at = [0, 0.02, 0.05, 0.1, 0.17, 0.25, 0.35, 0.5].map(x => { let k = 0; while (k < N && S[k][0] < x * p.T) k++; return k }).filter((k, n, l) => l.indexOf(k) === n), c = new Map()
+    for (const [i, o] of miss) {
+      if (!(o.t > 900)) continue; const f = F.of.get(i), n0 = (S[0][1].fm || F.start).n[f.j], n1 = E.fm.n[f.j]; if (f.Y.length <= n1 + 1) this.tended(f, n1 + 32); const need = f.Y[n1] - f.Y[n0] + o.q, n = Math.ceil(this.seedling(f, S[0][1], Math.min(need, 40000)) + this.saved(f)), top = S.reduce((m, z) => Math.max(m, z[1].items[f.seed]), 0); if (top >= n) continue
+      let grow = 0; for (let j = n0, y = f.Y[n0]; j < n0 + 5000; j++) { if (f.S.length <= j + 1) this.tended(f, j + 64); grow += f.S[j]; if (!(f.Y[j + 1] - y < need)) break } grow /= F.start.f.length; let b = null
+      for (const k of at) { if (k > o.k) break; if (!c.has(k)) { this.glance(p, k); c.set(k, new Map([...miss.keys()].map(i => [i, this.ci[F.of.get(i).seed]]))) } const x = (n - Math.min(n, S[k][1].items[f.seed])) * c.get(k).get(i), w = x + 0.03 * S[k][0] + Math.max(0, S[k][0] + x + 1.1 * grow - S[o.k][0]); if (!b || w < b[0]) b = [w, k] }
+      if (b && b[0] < 1e7) L.push({ i, seed: f.seed, n, top, k: b[1], t: o.t, l: o.l }) }
+    if (!L.length) return p; L.sort((a, b) => b.t - a.t); const sig = x => x.k + '|' + (x.a ?? '') + '|' + (x.c ?? '') + '|' + JSON.stringify(x.u ?? x.n ?? x.g ?? x.i ?? ''), due = this.due; let best = p
+    const go = l => {      // l: [[herb of L, seeds], ..]
+      const drop = new Set(l.flatMap(z => z[0].l)), y = raw ? raw() : g.filter(x => !drop.has(x)).map(x => ({ ...x })), h = y.map(sig), pos = new Map(); let r = 0; g.forEach((x, k) => { const s = sig(x); for (let j = r; j < Math.min(h.length, r + 60); j++) if (h[j] === s) { r = j + 1; break } pos.set(k, r) })
+      for (const [z, n] of l.slice().sort((a, b) => b[0].k - a[0].k)) y.splice(z.k ? pos.get(z.k - 1) : 0, 0, { k: 'sow', i: z.seed, n }); const q = this.plan(y); if (!this.repair(q, best.T - 60, 0, 900)) return false; const z = this.plan(q.genes.filter(x => x.k !== 'sow')); if (!this.repair(z, Infinity, 0, 60) || !(this.score(z) < this.score(best) - 60)) return false; best = z; return true
+    }
+    this.due = Math.min(due || Infinity, end); try {
+      const ok = go(L.map(z => [z, z.n])); if (!ok && L.length > 1) for (const z of L) if (Date.now() < end) go([[z, z.n]])
+      if (best !== p && L.length === 1 && Date.now() < end) go([[L[0], Math.ceil(L[0].top + 0.35 * (L[0].n - L[0].top))]])      // (as few as will do, with some to spare)
+    } finally { this.due = due } return best
+  }
   /* a step without its potion: [step, item of the potion or -1] */
   sober(x) {
     if (x.k !== 'do' || x.a === 'AGI' || !x.c) return [x, -1]; const a = this.act(x.a); if (!a) return [x, -1]; if (a.kind === 'combat') { const v = this.vars[x.c]; return v.pot >= 0 ? [{ ...x, c: this.vary(v, { pot: -1 }) }, this.T.cpots[v.pot].i] : [x, -1] }
