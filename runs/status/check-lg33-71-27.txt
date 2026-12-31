@@ -1,0 +1,6 @@
+0 2026-12-31T15:54:46 machine 9
+HOP71 hb 11 89 461
+STAGES 4.2 s first 44.01 | 32 s done 43.99
+g11 real29_fk | all 50 | first 4.2 s 44.0 h, 2 plans, 44.0 h 129 steps | 28*: 36.7 -> 36.7 (2.1 s) | in 1*: 35.7 -> 35.6 (1.8 s) | 28: 30.0 -> 29.9 (1.7 s) | 2: 29.9 -> 29.9 (1.7 s) | 89 s
+FOUND in 471 steps: [["collects too much",6],["made for nobody",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.11 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.2 s, anew 2.1 s, 91 s of CPU
