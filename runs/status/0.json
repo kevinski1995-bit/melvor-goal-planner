@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T09:11",
- "stage": "check",
+ "time": "2026-12-31T09:16",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 5.8,
- "free": 9.6,
+ "jobs": 1,
+ "load": 7.1,
+ "free": 13.9,
  "plans": [
-  "08:45:15 range60    17.839 -> 17.839 h 118 blocks 800 near 20.9",
   "08:45:30 hp90       187.692 -> 186.454 h 168 blocks 223 behind item_Ancient_Claw 206.6 | strive 0.70/17 sooner 0.23/20 hoist 0.17/10 relay 0.08/13 stretch 0.03/20 looks 0.02/1 tidy 0.01/13 trim 0.00/2 omit 0.00/5 unload ",
-  "08:45:47 range70    29.690 -> 29.690 h 156 blocks 254"
+  "08:45:47 range70    29.690 -> 29.690 h 156 blocks 254",
+  "09:15:58 round 0: 594 goals, 30 s each"
  ]
 }
