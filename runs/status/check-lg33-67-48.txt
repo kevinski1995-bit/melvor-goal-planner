@@ -1,0 +1,30 @@
+0 2026-12-31T14:31:05 machine 12
+CUT67 h0_63 0/1 57
+plan true 200.30 h 57 genes waits 
+K 10 rest 197.58 mended 197.87 whilst 197.87 waits 0 -> 0 0 ms ok 197.87
+K 20 rest 190.58 mended 209.26 whilst 209.26 waits 0 -> 0 0 ms ok 209.26
+K 30 rest 183.91 mended 198.11 whilst 198.11 waits 0 -> 0 0 ms ok 198.11
+K 40 rest 178.60 mended 178.70 whilst 178.70 waits 0 -> 0 0 ms ok 178.70
+K 50 rest 156.86 mended 157.44 whilst 157.44 waits 0 -> 0 0 ms ok 157.44
+SUM 5 cuts, 0 shorter; mended 3.62 % -> whilst 3.62 % longer than the rest, 0 ms each
+CUT67 n4_160 3/7 1046
+plan true 1565.37 h 1046 genes waits 
+K 40 rest 1531.21 mended 1530.87 whilst 1530.87 waits 0 -> 0 3 ms ok 1530.87
+K 110 rest 1453.24 mended 1456.12 whilst 1456.12 waits 0 -> 0 0 ms ok 1456.12
+K 180 rest 1403.90 mended 1410.26 whilst 1410.26 waits 0 -> 0 4 ms ok 1410.26
+K 250 rest 1215.33 mended 1217.69 whilst 1217.69 waits 0 -> 0 0 ms ok 1217.69
+K 320 rest 1072.29 mended 1070.47 whilst 1070.47 waits 0 -> 0 0 ms ok 1070.47
+K 390 rest 986.39 mended 985.33 whilst 985.33 waits 0 -> 0 0 ms ok 985.33
+K 460 rest 827.54 mended 833.18 whilst 833.18 waits 0 -> 0 0 ms ok 833.18
+K 530 rest 760.14 mended 764.78 whilst 764.78 waits 0 -> 0 0 ms ok 764.78
+K 600 rest 739.88 mended 746.75 whilst 746.75 waits 0 -> 0 0 ms ok 746.75
+K 670 rest 692.42 mended 703.32 whilst 703.32 waits 0 -> 0 0 ms ok 703.32
+K 740 rest 584.24 mended 579.54 whilst 579.54 waits 0 -> 0 0 ms ok 579.54
+K 810 rest 431.91 mended 427.11 whilst 427.11 waits 0 -> 0 0 ms ok 427.11
+K 880 rest 411.92 mended 407.33 whilst 407.33 waits 0 -> 0 0 ms ok 407.33
+K 950 rest 258.99 mended 256.10 whilst 256.10 waits 0 -> 0 0 ms ok 256.10
+K 1020 rest 126.48 mended 125.36 whilst 125.36 waits 0 -> 0 0 ms ok 125.36
+SUM 15 cuts, 0 shorter; mended -0.05 % -> whilst -0.05 % longer than the rest, 0 ms each
+CMP67 s99 14 91 448
+STAGES 4.6 s first 352.24 | 27.5 s better 342.38 | 36.4 s better 323.55 | 44.8 s better 323.27 | 55.2 s better 322.96 | 71.8 s better 321.45 | 80.9 s better 319.46 | 97.8 s better 318.35 | 100.9 s done 318.35
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 0 s, 103 s of CPU
