@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:28",
- "stage": "check",
+ "time": "2026-12-31T10:33",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 4.9,
- "free": 11.5,
+ "jobs": 1,
+ "load": 6.7,
+ "free": 9.5,
  "plans": [
-  "10:12:58 all99m     5880.096 -> 5878.069 h 3061 blocks 45 | rotate 6.43/79 stretch 0.81/81 trim 0.60/79 rungs 0.28/75 forgo 0.25/78 guards 0.13/75 sooner 0.06/83 ladder 0.03/75 omit 0.00/75 shift 0.00/82 coins 0.00/0 rel",
-  "10:13:25 item_Summoning_Familiar_Pig 4.340 -> 4.313 h 36 blocks 2425  4.3",
-  "10:13:29 str40      3.763 -> 3.763 h 32 blocks 457"
+  "10:32:52 item_Summoning_Familiar_Salamander 31.227 -> 30.763 h 87 blocks 378  31.2",
+  "10:33:06 str80      53.624 -> 53.620 h 125 blocks 358",
+  "10:33:23 def10      0.288 -> 0.288 h 9 blocks 4107"
  ]
 }
