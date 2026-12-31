@@ -13,8 +13,8 @@ const { open, start } = require('./game.js'), { loadMod, wait, ok, zip, result }
   await wait(page, 'S => S.plan && S.plan.blocks.some((b) => b.skill === "melvorD:Woodcutting") && game.activeAction', 120000)
   /* steps of other skills, made from the one of Woodcutting */
   await page.evaluate(() => {
-    window.wood = { ...S.plan.blocks.find((b) => b.skill === 'melvorD:Woodcutting') }; window.asks = 0; window.stops = 0
-    window.put = (over, act) => { G.act.auto(false); if (game.activeAction) game.activeAction.stop(); const p = S.plan; window.keep = { ...p, mine: true, rough: false, base: null, ptr: 0, blocks: [{ ...wood, gear: [], tabs: [], cons: [], sells: [], needs: [], mats: [], leave: null, ...over }, ...(window.later || [])] }; S.plan = keep; clearInterval(window.iv); window.iv = setInterval(() => { S.firm = true; if (S.plan && !S.plan.mine) { asks++; S.plan = keep } }, 5); G.act.auto(true) }
+    window.wood = { ...S.plan.blocks.find((b) => b.skill === 'melvorD:Woodcutting') }; window.stops = 0
+    window.put = (over, act) => { G.act.auto(false); if (game.activeAction) game.activeAction.stop(); const p = S.plan; window.keep = { ...p, mine: true, rough: false, base: null, ptr: 0, blocks: [{ ...wood, gear: [], tabs: [], cons: [], sells: [], needs: [], mats: [], leave: null, ...over }, ...(window.later || [])] }; S.plan = keep; clearInterval(window.iv); window.iv = setInterval(() => { S.firm = true; if (S.plan && !S.plan.mine) { S.plan = keep } }, 5); G.act.auto(true) }
     window.clean = () => { for (const p of game.items.potions.allObjects) { give(p.id, 0); if (m.isPotionActive(p)) m.removePotion(p.action, true) } }
     window.active = (a) => { const p = m.getActivePotionForAction(a); return p ? p.id : null }
   })
@@ -27,9 +27,9 @@ const { open, start } = require('./game.js'), { loadMod, wait, ok, zip, result }
   const P = kinds[0][3]; console.log(P)
   const step = (over, stock, goals) => page.evaluate(([P, over, stock, goals]) => { clean(); for (const [i, n] of stock) give(i, n); S.goals.splice(1); S.goals.push(...goals); put({ pot: P, n: 1e4, dt: 5e4, cond: { t: 'xp', skill: wood.skill, xp: 1e6, level: 80 }, ...over }) }, [P, over, stock, goals || []])
   const drain = () => page.evaluate((P) => { const p = m.getActivePotionForAction(game.woodcutting); if (p) m.consumeCharges ? m.consumeCharges(game.woodcutting, 1e4) : m.removePotion(game.woodcutting, true) }, P), at = () => page.evaluate(() => active(game.woodcutting)), is = (w, ms = 12000) => wait(page, `S => active(game.woodcutting) === ${JSON.stringify(w)} && game.activeAction === game.woodcutting`, ms).then(() => true, () => false)
-  await step({ easy: true, needs: [[P, 2]] }, [[P, 2]]); ok(await is(P), 'first potion'); await page.evaluate(() => { asks = 0; const s = game.woodcutting.stop; game.woodcutting.stop = function (...a) { stops++; return s.apply(this, a) }; stops = 0 })
+  await step({ easy: true, needs: [[P, 2]] }, [[P, 2]]); ok(await is(P), 'first potion'); await page.evaluate(() => { window.asked = S.id; const s = game.woodcutting.stop; game.woodcutting.stop = function (...a) { stops++; return s.apply(this, a) }; stops = 0 })
   await drain(); ok(await is(P) && await page.evaluate((P) => has(P) === 0, P), 'the next one of the stock follows'); await drain(); await page.waitForTimeout(9000)
-  const g = await page.evaluate(() => [active(game.woodcutting), game.activeAction === game.woodcutting, stops, asks, S.note || '', S.skip]); console.log(JSON.stringify(g)); ok(!g[0] && g[1] && !g[2] && !g[3] && !g[4] && !g[5], 'used up in an easy step: it goes on without, no stop, no new plan')
+  const g = await page.evaluate(() => [active(game.woodcutting), game.activeAction === game.woodcutting, stops, S.id - asked, S.note || '', S.skip]); console.log(JSON.stringify(g)); ok(!g[0] && g[1] && !g[2] && !g[3] && !g[4] && !g[5], 'used up in an easy step: it goes on without, no stop, no new plan')
   await page.evaluate((P) => give(P, 1), P); ok(await is(P), 'one that turns up later is drunk')
   await step({ easy: true }, [[P + 'I', 2]]); ok(await is(P + 'I'), 'another tier takes over')
   await step({ easy: true }, [[P + 'I', 2]], [{ t: 'item', item: P + 'I', qty: 2 }]); await page.waitForTimeout(7000); ok(await at() === null, 'but not the ones that a goal wants')
