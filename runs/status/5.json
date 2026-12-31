@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T05:48",
- "stage": "check",
+ "time": "2026-12-31T05:53",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.3,
- "free": 5.6,
+ "jobs": 1,
+ "load": 6.4,
+ "free": 11.4,
  "plans": [
-  "00:06:48 mast_MudDive50 12.694 -> 12.420 h 103 blocks 174",
-  "00:07:39 fletch30   1.416 -> 1.416 h 17 blocks 9458  1.4",
-  "00:08:10 gp1m       7.698 -> 7.698 h 15 blocks 1429"
+  "05:52:17 round 0: 594 goals, 30 s each",
+  "05:53:07 att30      2.201 -> 2.201 h 18 blocks 2384 near 2.4",
+  "05:53:09 craft20    0.418 -> 0.418 h 7 blocks 3527  0.4"
  ]
 }
