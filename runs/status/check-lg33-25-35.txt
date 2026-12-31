@@ -1,0 +1,7 @@
+0 2026-12-31T04:35:12 machine 42
+jsra s2 | BAD g7 full29_fk | all 90 | first plan only after 39.4 s
+jsra s2 | STAGES 39.4 s first 928.23 | 58.2 s better 901.26 | 99.5 s better 896.30 | 132.8 s done 896.30
+jsra s2 | g7 full29_fk | all 90 | first slots 68>69>70>71>72>73>74>75>76>77>78>79>93>105>135 39.4 s 928.2 h, 4 plans, 896.3 h 803 steps (of the first 20: 0 under a minute, 12 twice) | 133 s
+jsqm s2 |   NOTE 56.6 sow 7.5 s 305.75 -> 269.54 395
+jsqm s2 | STAGES 8.8 s first 353.70 | 12.2 s better 323.52 | 26.6 s better 305.20 | 44.5 s better 303.54 | 61.3 s better 265.42 | 77.3 s done 254.61
+jsqm s2 | g6 real29b_farm2 | all 70 | first slots 68>70>72>85 8.8 s 353.7 h, 6 plans, 254.6 h 353 steps (of the first 20: 0 under a minute, 3 twice) | 78 s
