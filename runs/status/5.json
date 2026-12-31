@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T10:23",
- "stage": "check",
+ "time": "2026-12-31T10:28",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 6.5,
- "free": 11.8,
+ "jobs": 1,
+ "load": 4.5,
+ "free": 13.8,
  "plans": [
-  "10:06:25 fire20     0.244 -> 0.244 h 8 blocks 6891",
   "10:09:06 mast_Ring_Of_Blade_Echoes50 97.741 -> 97.120 h 153 blocks 3789  97.7 | stretch 0.45/55 omit 0.14/10 invest 0.02/15 tidy 0.01/12 later 0.00/3 unload 0.00/0 guards 0.00/0 relay 0.00/1 trim 0.00/0 forgo 0.00/11 str",
-  "10:11:32 all60      138.940 -> 138.744 h 361 blocks 1231 | stretch 0.13/304 trim 0.03/3 tidy 0.02/121 looks 0.01/5 hoist 0.00/11 omit 0.00/27 forgo 0.00/35 unload 0.00/53 invest 0.00/180 kitchen 0.00/3 later 0.00/12 rela"
+  "10:11:32 all60      138.940 -> 138.744 h 361 blocks 1231 | stretch 0.13/304 trim 0.03/3 tidy 0.02/121 looks 0.01/5 hoist 0.00/11 omit 0.00/27 forgo 0.00/35 unload 0.00/53 invest 0.00/180 kitchen 0.00/3 later 0.00/12 rela",
+  "10:27:58 round 0: 594 goals, 30 s each"
  ]
 }
