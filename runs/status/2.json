@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T16:48",
- "stage": "check",
+ "time": "2026-12-31T16:53",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.1,
- "free": 7.7,
+ "jobs": 1,
+ "load": 6,
+ "free": 9.4,
  "plans": [
-  "16:40:35 cook30     2.351 -> 2.351 h 15 blocks 3068",
-  "16:40:36 cook20     1.275 -> 1.275 h 8 blocks 12636 near 1.3",
-  "16:43:40 item_Dragon_Enhancement_1_Augmented 261.622 -> 260.835 h 201 blocks 322 | stretch 0.26/21 forgo 0.22/14 tidy 0.18/14 omit 0.06/12 later 0.03/1 sooner 0.03/15 hoist 0.00/9 relay 0.00/6 looks 0.00/1 kitchen 0.00/0"
+  "16:52:41 cook40     3.320 -> 3.320 h 31 blocks 924",
+  "16:52:41 cook50     5.568 -> 5.568 h 33 blocks 510",
+  "16:53:12 cook60     11.057 -> 11.057 h 33 blocks 572"
  ]
 }
