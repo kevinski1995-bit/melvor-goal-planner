@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T00:08",
- "stage": "plans",
+ "time": "2026-12-31T00:13",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 5,
- "free": 7.5,
+ "jobs": 2,
+ "load": 8.5,
+ "free": 12,
  "plans": [
-  "00:06:16 agi30      1.962 -> 1.962 h 5 blocks 14600  2.0",
   "00:06:48 mast_MudDive50 12.694 -> 12.420 h 103 blocks 174",
-  "00:07:39 fletch30   1.416 -> 1.416 h 17 blocks 9458  1.4"
+  "00:07:39 fletch30   1.416 -> 1.416 h 17 blocks 9458  1.4",
+  "00:08:10 gp1m       7.698 -> 7.698 h 15 blocks 1429"
  ]
 }
