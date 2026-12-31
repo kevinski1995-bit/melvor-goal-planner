@@ -1,0 +1,67 @@
+0 2026-12-31T14:28:48 machine 8
+CUT67 m3_131 0/1 200
+plan true 79.24 h 200 genes waits 36 41 76 86 138 179
+K 10 rest 77.39 mended 77.57 whilst 77.57 waits 6 -> 6 1998 ms ok 77.57
+K 20 rest 73.45 mended 73.98 whilst 73.98 waits 6 -> 6 1515 ms ok 73.98
+K 30 rest 71.57 mended 72.10 whilst 72.10 waits 6 -> 6 1305 ms ok 72.10
+K 40 rest 68.13 mended 68.23 whilst 68.23 waits 5 -> 5 606 ms ok 68.23
+K 50 rest 66.65 mended 68.67 whilst 68.67 waits 5 -> 5 426 ms ok 68.67
+K 60 rest 66.65 mended 68.67 whilst 68.67 waits 5 -> 5 456 ms ok 68.67
+K 70 rest 62.16 mended 63.05 whilst 63.05 waits 4 -> 4 443 ms ok 63.05
+K 80 rest 61.80 mended 62.85 whilst 62.85 waits 3 -> 3 378 ms ok 62.85
+K 90 rest 53.91 mended 55.84 whilst 55.84 waits 2 -> 2 352 ms ok 55.84
+K 100 rest 53.91 mended 55.84 whilst 55.84 waits 2 -> 2 200 ms ok 55.84
+K 110 rest 53.91 mended 55.84 whilst 55.84 waits 2 -> 2 222 ms ok 55.84
+K 120 rest 41.51 mended 43.42 whilst 43.42 waits 2 -> 2 317 ms ok 43.42
+K 130 rest 38.99 mended 40.90 whilst 40.90 waits 2 -> 2 217 ms ok 40.90
+K 140 rest 32.80 mended 34.51 whilst 34.51 waits 1 -> 1 20 ms ok 34.51
+K 150 rest 30.59 mended 31.50 whilst 31.50 waits 1 -> 1 23 ms ok 31.50
+K 160 rest 16.52 mended 17.83 whilst 17.83 waits 1 -> 1 15 ms ok 17.83
+K 170 rest 16.52 mended 17.83 whilst 17.83 waits 1 -> 1 30 ms ok 17.83
+K 180 rest 6.59 mended 6.59 whilst 6.59 waits 0 -> 0 0 ms ok 6.59
+K 190 rest 4.48 mended 4.48 whilst 4.48 waits 0 -> 0 0 ms ok 4.48
+SUM 19 cuts, 0 shorter; mended 2.92 % -> whilst 2.92 % longer than the rest, 449 ms each
+CUT67 n16_161 0/1 387
+plan true 320.76 h 386 genes waits 
+K 10 rest 316.09 mended 317.13 whilst 317.13 waits 0 -> 0 0 ms ok 317.13
+K 20 rest 304.98 mended 305.99 whilst 305.99 waits 0 -> 0 0 ms ok 305.99
+K 30 rest 291.22 mended 291.69 whilst 291.69 waits 0 -> 0 1 ms ok 291.69
+K 40 rest 287.94 mended 288.42 whilst 288.42 waits 0 -> 0 0 ms ok 288.42
+K 50 rest 287.94 mended 288.42 whilst 288.42 waits 0 -> 0 0 ms ok 288.42
+K 60 rest 285.94 mended 286.12 whilst 286.12 waits 0 -> 0 0 ms ok 286.12
+K 70 rest 282.51 mended 282.69 whilst 282.69 waits 0 -> 0 0 ms ok 282.69
+K 80 rest 279.99 mended 280.16 whilst 280.16 waits 0 -> 0 0 ms ok 280.16
+K 90 rest 262.83 mended 263.08 whilst 263.08 waits 0 -> 0 0 ms ok 263.08
+K 100 rest 258.50 mended 258.77 whilst 258.77 waits 0 -> 0 0 ms ok 258.77
+K 110 rest 256.84 mended 257.08 whilst 257.08 waits 0 -> 0 0 ms ok 257.08
+K 120 rest 246.58 mended 246.58 whilst 246.58 waits 0 -> 0 0 ms ok 246.58
+K 130 rest 240.40 mended 239.94 whilst 239.94 waits 0 -> 0 0 ms ok 239.94
+K 140 rest 237.70 mended 237.46 whilst 237.46 waits 0 -> 0 2 ms ok 237.46
+K 150 rest 228.45 mended 228.24 whilst 228.24 waits 0 -> 0 0 ms ok 228.24
+K 160 rest 222.33 mended 221.98 whilst 221.98 waits 0 -> 0 0 ms ok 221.98
+K 170 rest 215.53 mended 215.31 whilst 215.31 waits 0 -> 0 0 ms ok 215.31
+K 180 rest 205.88 mended 205.21 whilst 205.21 waits 0 -> 0 0 ms ok 205.21
+K 190 rest 204.90 mended 204.14 whilst 204.14 waits 0 -> 0 0 ms ok 204.14
+K 200 rest 203.86 mended 203.09 whilst 203.09 waits 0 -> 0 0 ms ok 203.09
+K 210 rest 202.10 mended 201.09 whilst 201.09 waits 0 -> 0 0 ms ok 201.09
+K 220 rest 201.51 mended 201.18 whilst 201.18 waits 0 -> 0 0 ms ok 201.18
+K 230 rest 197.86 mended 196.88 whilst 196.88 waits 0 -> 0 0 ms ok 196.88
+K 240 rest 185.28 mended 184.40 whilst 184.40 waits 0 -> 0 0 ms ok 184.40
+K 250 rest 182.28 mended 181.36 whilst 181.36 waits 0 -> 0 0 ms ok 181.36
+K 260 rest 167.84 mended 166.80 whilst 166.80 waits 0 -> 0 0 ms ok 166.80
+K 270 rest 165.24 mended 164.18 whilst 164.18 waits 0 -> 0 0 ms ok 164.18
+K 280 rest 154.14 mended 153.05 whilst 153.05 waits 0 -> 0 0 ms ok 153.05
+K 290 rest 135.42 mended 134.49 whilst 134.49 waits 0 -> 0 0 ms ok 134.49
+K 300 rest 112.81 mended 111.88 whilst 111.88 waits 0 -> 0 0 ms ok 111.88
+K 310 rest 93.62 mended 92.82 whilst 92.82 waits 0 -> 0 0 ms ok 92.82
+K 320 rest 79.06 mended 80.07 whilst 80.07 waits 0 -> 0 0 ms ok 80.07
+K 330 rest 78.37 mended 79.41 whilst 79.41 waits 0 -> 0 0 ms ok 79.41
+K 340 rest 63.34 mended 64.29 whilst 64.29 waits 0 -> 0 0 ms ok 64.29
+K 350 rest 56.10 mended 57.98 whilst 57.98 waits 0 -> 0 0 ms ok 57.98
+K 360 rest 26.81 mended 28.52 whilst 28.52 waits 0 -> 0 0 ms ok 28.52
+K 370 rest 13.09 mended 14.86 whilst 14.86 waits 0 -> 0 0 ms ok 14.86
+K 380 rest 9.96 mended 9.96 whilst 9.96 waits 0 -> 0 0 ms ok 9.96
+SUM 38 cuts, 0 shorter; mended 0.55 % -> whilst 0.55 % longer than the rest, 0 ms each
+CMP67 s99 12 91 448
+STAGES 10.3 s first 273.29 | 31.3 s better 252.63 | 41 s better 250.12 | 52.2 s better 248.75 | 62.7 s better 246.46 | 71.8 s better 245.19 | 89.2 s better 242.48 | 100.6 s better 242.28 | 102.7 s done 243.36
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 5, slowest first plan 10.3 s, anew 0 s, 105 s of CPU
