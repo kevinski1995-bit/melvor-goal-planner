@@ -11,7 +11,7 @@ K=sorted({k[1:] for k in R if k[0]==a}&{k[1:] for k in R if k[0]==b}); print(len
 def at(r,s):
     v=[T for A,t,T in r if not A and t<=s]; return v[-1] if v else None
 out=[]
-for s in (20,45,120,200,310):
+for s in (20,45,120,200,310,450,600,750,910):
     D=[]
     for k in K:
         x,y=at(R[(a,)+k],s),at(R[(b,)+k],s)
