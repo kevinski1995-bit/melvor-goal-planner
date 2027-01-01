@@ -1,0 +1,11 @@
+0 2027-01-01T07:29:03 machine 4
+HOP98 few2 4 107 621
+STAGES 6.9 s first 1132.76 | 13.3 s first 1132.76 | 54.7 s better 1131.88 | 73 s done 1131.87
+g4 st29_fk | 5x Impending_Darkness + Ranged 70 | first slots 67>79>91>105>134 6.9 s 1132.8 h, 4 plans, 1131.9 h 439 steps (of the first 20: 0 under a minute, 1 twice) | in 0: 1131.8 -> 1131.1 (7.1 s) | 1*! slots 134>133: 1130.5 -> 1129.9 (7.6 s) | in 361 slots 133>141: 683.7 -> 667.7 (12.1 s) | 2*!: 666.5 -> 722.1 (25.9 s) | 264 s
+FOUND in 1645 steps: [["two in one slot",253],["same twice",27],["tiny step",24],["collects too much",29],["sold, then collected",6],["trains more than needed",12],["made for nobody",6],["bank over full",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.60 %, small steps 0, played after a repair 0, twice 1, slowest first plan 6.9 s, anew 25.9 s, 266 s of CPU
+HOP98 few 13 110 621
+STAGES 11.3 s first 1245.11 | 13.7 s first 1242.88 | 40.3 s better 1177.29 | 51.2 s better 1164.40 | 63.1 s done 1164.37
+g13 st29_fk | 1x Impending_Darkness + Herblore 90 | first slots 67>76>81>94>112>138 11.3 s 1245.1 h, 5 plans, 1164.4 h 377 steps (of the first 20: 0 under a minute, 2 twice) | 262 slots 138>145: 776.6 -> 777.4 (10.8 s) | in 60*: 655.6 -> 650.6 (7.2 s) | 3!: 647.5 -> 687.9 (15.8 s) | in 3*! slots 145>110: 682.2 -> 767.6 (10.4 s) | 340 s
+FOUND in 1061 steps: [["two in one slot",154],["same twice",4],["tiny step",5],["collects too much",17],["trains more than needed",6],["made for nobody",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.16 %, small steps 0, played after a repair 0, twice 2, slowest first plan 11.3 s, anew 15.8 s, 342 s of CPU
