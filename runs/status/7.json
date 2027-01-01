@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T07:39",
- "stage": "check",
+ "time": "2027-01-01T07:44",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 3.3,
- "free": 13.4,
+ "jobs": 1,
+ "load": 5.3,
+ "free": 7.5,
  "plans": [
-  "07:00:02 att50      8.625 -> 8.595 h 58 blocks 1283  8.6",
-  "07:03:23 mast_SQUIRE99 105.479 -> 103.841 h 231 blocks 2524 | stretch 1.49/69 strive 0.11/15 tidy 0.01/10 trim 0.00/0 sooner 0.00/15 unload 0.00/0 hoist 0.00/3 later 0.00/3 guards 0.00/1 looks 0.00/0 forgo 0.00/3 coins 0",
-  "07:04:14 att60      16.210 -> 16.203 h 57 blocks 965 near 17.2"
+  "07:43:22 mast_Sapphire_Bolts99 184.355 -> 181.322 h 101 blocks 1201  184.2 | forgo 1.82/11 strive 0.39/36 tidy 0.32/18 invest 0.23/16 stretch 0.14/19 later 0.00/2 unload 0.00/0 sooner 0.00/24 trim 0.00/0 kitchen 0.00/0 h",
+  "07:43:28 str40      3.732 -> 3.702 h 28 blocks 2494 near 3.8",
+  "07:43:36 att80      56.981 -> 56.968 h 114 blocks 378 | strive 0.01/30 hoist 0.00/5 stretch 0.00/30 relay 0.00/3 omit 0.00/9 kitchen 0.00/0 later 0.00/0 trim 0.00/0 unload 0.00/0 sooner 0.00/30 invest 0.00/15 coins 0.00/"
  ]
 }
