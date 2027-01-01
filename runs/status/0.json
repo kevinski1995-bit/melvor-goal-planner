@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T16:01",
- "stage": "check",
+ "time": "2027-01-01T16:06",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 8.8,
- "free": 11.6,
+ "jobs": 1,
+ "load": 5.5,
+ "free": 7.8,
  "plans": [
-  "15:46:12 item_Performance_Enhancing_Potion_II 13.259 -> 13.252 h 44 blocks 415",
-  "15:46:13 mine70     9.562 -> 9.562 h 19 blocks 1663",
-  "15:46:14 mine80     18.754 -> 18.754 h 25 blocks 818"
+  "16:05:50 item_Pile_Of_Logs 19.341 -> 19.342 h 59 blocks 495",
+  "16:06:06 range90    115.242 -> 115.206 h 184 blocks 56  115.2 | strive 0.01/30 later 0.00/0 trim 0.00/0 hoist 0.00/9 looks 0.00/0 guards 0.00/0 tidy 0.00/13 invest 0.00/15 kitchen 0.00/0 stretch 0.00/17 relay 0.00/2 coin",
+  "16:06:21 smith30    0.999 -> 0.999 h 12 blocks 2939"
  ]
 }
