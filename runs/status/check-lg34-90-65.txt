@@ -1,0 +1,18 @@
+0 2027-01-01T16:21:22 machine 28
+ORDER gr685 groups 2 422 40 | PLAN 50.7 s done 298.26 h 154 genes, roomy false | slots 47: | ORD 298.26 h 154 steps 4 goals jumps 0 long 0 mean 244.84 h early 0.00 h | 8.5:298.61 13.3:298.36 50.7:298.26
+ORDER new685 s99 2 270 40 | PLAN 41.4 s done 234.73 h 126 genes, roomy false | slots 82: | ORD 234.73 h 126 steps 3 goals jumps 0 long 0 mean 216.28 h early 0.00 h | 7.6:236.41 11.3:234.88 32.2:234.73 41.4:234.73
+ORDER new685 dark3 14 271 40 | PLAN 157.3 s done 2032.07 h 1116 genes, roomy false | slots  | ORD 2032.07 h 1116 steps 2 goals jumps 12 long 9 mean 2032.05 h early 79.97 h | 33.0:2202.14 42.2:2149.11 65.8:2082.66 88.7:2068.41 132.9:2033.13 157.3:2032.07
+ORDER mix685 mix40 32 292 40 | PLAN 50.7 s done 336.41 h 180 genes, roomy false | slots 46: | ORD 336.41 h 180 steps 3 goals jumps 0 long 0 mean 254.13 h early 0.00 h | 10.5:359.91 33.8:336.41 50.7:336.41
+ORDER LB685 lateB 53 601 40 | PLAN 40.3 s done 64.28 h 14 genes, roomy false | slots  | Le | ORD 64.28 h 14 steps 1 goals jumps 0 long 0 mean 64.28 h early 0.00 h | 1.2:64.33 17.7:64.28 40.3:64.28
+ORDER nf685 nf31 0 302 40 | PLAN 40.4 s done 229.19 h 52 genes, roomy false | slots  | D | ORD 229.19 h 52 steps 1 goals jumps 0 long 0 mean 229.19 h early 0.00 h | 2.2:242.31 11.2:231.28 19.6:230.19 28.8:229.24 40.4:229.19
+ORDER lv685 lev4 7 281 40 | PLAN 40.6 s done 70.25 h 14 genes, roomy false | slots  | bu | ORD 70.25 h 14 steps 1 goals jumps 0 long 0 mean 70.25 h early 0.00 h | 1.5:70.43 1.7:70.39 5.9:70.34 18.4:70.25 40.6:70.25
+ORDER lv685 lev4 75 281 40 | PLAN 45.2 s done 90.31 h 108 genes, roomy false | slots 97:6 | ORD 90.31 h 108 steps 1 goals jumps 0 long 0 mean 90.31 h early 0.00 h | 6.5:90.82 10.6:90.74 15.0:90.68 28.4:90.40 39.6:90.31 45.2:90.31
+CMP58 pair99 59 301 s40
+STAGES 6.7 s first 134.17 | 9.2 s first 134.42 | 13.6 s better 133.99 | 23.5 s better 133.90 | 41.7 s done 133.88
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 7, slowest first plan 6.7 s, anew 0 s, 43 s of CPU
+CMP58 pair99 127 301 s40
+STAGES 12 s first 434.41 | 14.6 s first 434.26 | 42.3 s better 433.61 | 48.8 s done 433.61
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 12 s, anew 0 s, 51 s of CPU
+CMP58 pair99 195 301 s40
+STAGES 9.1 s first 236.32 | 14.7 s better 235.53 | 37.1 s better 232.92 | 49.4 s done 232.92
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 9.1 s, anew 0 s, 51 s of CPU
