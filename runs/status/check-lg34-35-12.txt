@@ -1,0 +1,11 @@
+0 2027-01-01T05:37:48 machine 12
+HOP95 few2 12 91 602
+STAGES 11.2 s first 433.97 | 38.3 s better 335.86 | 41.9 s done 326.93
+g12 full29_fk | Herblore 78 + Firemaking 70 + Attack 90 + Summoning 99 | first slots 68>69>70>71>72>73>74>80>91 11.2 s 434.0 h, 3 plans, 326.9 h 161 steps (of the first 20: 0 under a minute, 4 twice) | 54! slots 91>81: 290.4 -> 290.0 (5.4 s) | 2: 289.6 -> 288.1 (1.9 s) | in 51*! slots 81>84: 181.2 -> 132.2 (3 s) | 1*: 131.0 -> 129.4 (0.9 s) | 101 s
+FOUND in 481 steps: [["same twice",1],["collects too much",7],["earns too much",3],["trains more than needed",5],["tiny step",1],["sold, then collected",2],["names what is not there",1],["bank over full",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.44 %, small steps 0, played after a repair 0, twice 4, slowest first plan 11.2 s, anew 5.4 s, 103 s of CPU
+HOP95 near2 3 95 602
+STAGES 27.8 s first 6021.46 | 52 s first 6024.64 | 144.7 s better 5948.39 | 180.8 s done 5946.98
+g3 full29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>69>70>71>72>73>74>75>76>77>78>79>90>96>109>126>139>164>180>213>236>263>287>308>324>336>348>361>413>428 27.8 s 6021.5 h, 4 plans, 5947.0 h 2113 steps (of the first 20: 0 under a minute, 12 twice) | in 277! slots 428>429: 5501.3 -> 5645.5 (66.5 s) | 2173 slots 429>440: 2001.2 -> 2007.8 (21.6 s) | 256 slots 440>429: 1589.2 -> 1583.0 (8.6 s) | 1 slots 429>428: 1579.3 -> 1577.3 (8.6 s) | 521 s
+FOUND in 5683 steps: [["two in one slot",275],["bank over full",6],["same twice",253],["tiny step",96],["collects too much",66],["sold, then collected",72],["made for nobody",8],["tool later than it could be",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.05 %, small steps 0, played after a repair 0, twice 12, slowest first plan 27.8 s, anew 66.5 s, 523 s of CPU
