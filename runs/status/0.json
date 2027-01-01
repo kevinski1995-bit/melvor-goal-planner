@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T04:25",
- "stage": "check",
+ "time": "2027-01-01T04:30",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 8.3,
- "free": 10.2,
+ "jobs": 1,
+ "load": 5.5,
+ "free": 7.5,
  "plans": [
-  "01:03:20 item_Miolite_Chest 15.706 -> 15.078 h 143 blocks 325  15.7 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
-  "01:03:50 wc20       0.318 -> 0.318 h 6 blocks 9116",
-  "01:04:40 agi30      1.962 -> 1.962 h 5 blocks 14223 near 2.0"
+  "04:29:59 fletch30   1.415 -> 1.415 h 14 blocks 11543  1.4",
+  "04:30:05 item_Warlock_Amulet 408.501 -> 408.230 h 200 blocks 90 | strive 0.11/15 tidy 0.08/12 looks 0.01/1 omit 0.00/14 kitchen 0.00/0 coins 0.00/0 trim 0.00/0 relay 0.00/3 hoist 0.00/8 unload 0.00/11 stretch 0.00/20 soo",
+  "04:30:30 item_Miolite_Platelegs 17.319 -> 17.305 h 74 blocks 195"
  ]
 }
