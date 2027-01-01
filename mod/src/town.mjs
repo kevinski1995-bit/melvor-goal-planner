@@ -149,9 +149,9 @@ export function createTown({ S, G, budget, strain = () => null, share, keep, wan
     return { slow: s, idle, short, ok: s !== null && s <= (idle ? WEALTH : SLOW) && short === 0 }
   }
   const give = (n = GIFT, self = false) => { const o = own(); note(self ? 'took' : 'gift', null, null, 1, n); o.pot = Math.max(0, o.pot) + n; o.gift = (o.gift || 0) + n; o.given = true; at = -1; changed() }
-  /* for the planner: [[second from now, GP per hour], ..], taxes less repairs as the mean of the four seasons. Empty as long as the town builds with what it earns */
+  /* for the planner: [[second from now, GP per hour], ..], taxes less repairs as the mean of the four seasons. Empty as long as the town builds with what it earns or will do so at a later level, and when it is switched off: nobody knows then what the player spends on it. What the trader brings is left out, rather too little than too much */
   function flow() {
-    if (!there() || on() && (!next || next.first)) return []; const t = T(), of = (z) => (z && z.stats && z.stats.modifiers || []).reduce((n, m) => n + (m.modifier && /:townshipGPProduction$/.test(m.modifier.id) ? m.value : 0), 0), tax = t.getGPGainRate(), m = 100 + game.modifiers.townshipGPProduction, l = t.seasons.filter((z) => z.order < 4), y = on() && own().year || {}
+    if (!there() || !on() || !next || next.first || !mile || mile.lv) return []; const t = T(), of = (z) => (z && z.stats && z.stats.modifiers || []).reduce((n, m) => n + (m.modifier && /:townshipGPProduction$/.test(m.modifier.id) ? m.value : 0), 0), tax = t.getGPGainRate(), m = 100 + game.modifiers.townshipGPProduction, l = t.seasons.filter((z) => z.order < 4), y = own().year || {}
     if (l.length && l.every((z) => z.id in y)) { const g = Math.round(l.reduce((n, z) => n + y[z.id], 0) / l.length); return g > 0 ? [[0, g]] : [] }      // the population changes with the season too: once all four were seen, what they brought
     const mean = m > 0 && l.length ? tax * (m - of(t.townData.season) + l.reduce((n, z) => n + of(z), 0) / l.length) / m : tax, g = Math.round(mean - (tax - income())); return g > 0 ? [[0, g]] : []
   }
