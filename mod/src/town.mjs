@@ -50,9 +50,14 @@ export function createTown({ S, G, budget, strain = () => null, share, keep, wan
     if (post && post.c.gp <= all) {
       if (ready(m, post) && [...post.c.m].every(([r, q]) => q <= r.amount)) return { e: post, n: 1, first: post, poor: false }; gp = Math.max(0, gp - post.c.gp)
     }
-    /* what it is made of has to come within two days */
+    /* what it is made of has to come soon: built is what shortens the time until all of it is there the most. What a building costs of the same material counts against it, and so does what it uses up every hour. Where the best one lacks something itself, that is kept for it, and what brings it is built first */
+    const wish = new Map(), soon = (h) => h / (1 + h / 200)      // 200: whether it takes weeks or for ever makes little difference
     if (post) {
-      const left = some; for (const [r, q] of post.c.m) if ((q - r.amount) / Math.max(0.01, r.generation) > 48) { const of = (e) => (e.makes.find((z) => z[0] === r) || [0, 0])[1], e = m.l.filter((e) => of(e) > 0 && e.c.gp <= left && ready(m, e) && [...e.c.m].every(([x, k]) => k <= x.amount)).sort((a, b) => of(b) / b.c.gp - of(a) / a.c.gp)[0]; if (e) return { e, n: 1, first: e, poor: false } }
+      const can = (e) => e.c.gp <= some && ready(m, e), pays = (e) => [...e.c.m].every(([x, k]) => k <= x.amount), makes = (e, r) => (e.makes.find((z) => z[0] === r) || [0, 0])[1]
+      const eta = (want, e) => { let most = 0, sum = 0; for (const [r, q] of want) { const h = soon(Math.max(0, q + (e && e.c.m.get(r) || 0) - r.amount) / Math.max(0.01, r.generation + (e ? makes(e, r) : 0))); most = Math.max(most, h); sum += h } return most + sum }
+      const pick = (want, ok) => { const t0 = eta(want, null); let best = null, top = 0.1; if (t0 > 2) for (const e of m.l) if (e.makes.some((z) => z[1] > 0 && want.has(z[0])) && can(e) && ok(e)) { const d = t0 - eta(want, e); if (d > top) { top = d; best = e } } return best }
+      let best = pick(post.c.m, () => true); if (best && !pays(best)) { for (const [r, q] of best.c.m) wish.set(r, q); const lacks = (e) => [...e.c.m].some(([r, k]) => wish.has(r) && r.amount - k < wish.get(r)); best = pick(best.c.m, (e) => pays(e)) || pick(post.c.m, (e) => pays(e) && !lacks(e)) }
+      if (best) return { e: best, n: 1, first: post, poor: false }
     }
     if (post && m.level >= 25) gp = Math.max(gp, Math.min(some, whole - 1.1 * post.c.gp - upkeep() * 24 * DAYS) * FEW)      // what is cheap does not stand still meanwhile, as long as enough is left for the repairs until then
     const d = new Map(m.res.map((r) => [r, 0])), pr = new Map(), stock = (r) => Math.max(0, r.amount - m.keep.get(r)); let top = 0, unit = 0
@@ -60,7 +65,7 @@ export function createTown({ S, G, budget, strain = () => null, share, keep, wan
     for (const r of m.res) { const x = Math.max(0, d.get(r) - stock(r)) / (Math.max(0, r.generation) + 3); pr.set(r, x); top = Math.max(top, x) }
     for (const r of m.res) { pr.set(r, 0.02 + Math.pow(pr.get(r) / (top || 1), W.k)); unit += Math.max(0, r.generation) / m.gain.get(r) * pr.get(r) / 100 }
     const val = (e) => e.makes.reduce((v, [r, q]) => v + q * pr.get(r) * W.H, 0) + (e.p.population * m.happy + e.p.happiness / 100 * m.pop / m.happy) * W.V * W.H / 50 + e.p.education * unit * W.H * W.edu, cost = (e) => { let v = e.c.gp * W.G; for (const [r, q] of e.c.m) v += q * pr.get(r); return Math.max(v, 1e-9) }
-    const l = [], held = new Map(m.res.map((r) => [r, post && post.c.gp <= whole ? post.c.m.get(r) || 0 : 0])); let best = post || null, poor = false      // the post is what it waits for, whatever else would be useful
+    const l = [], held = new Map(m.res.map((r) => [r, (post && post.c.gp <= whole ? post.c.m.get(r) || 0 : 0) + (wish.get(r) || 0)])); let best = post || null, poor = false      // the post is what it waits for, whatever else would be useful
     for (const e of m.l) if (e.grows && ready(m, e)) {
       let v = val(e), c = cost(e); if (e.to && e.to.lv <= m.level + 3) { const v2 = v * e.max + val(e.to) * e.to.max, c2 = c * e.max + cost(e.to) * e.to.max; if (v2 / c2 > v / c) { v = v2; c = c2 } }
       if (e.p.storage && m.room < 1e11 && m.used > 0.6 * m.room) v += e.p.storage * W.H / 2000; if (v > 0) l.push([v / c, e])
@@ -117,9 +122,11 @@ export function createTown({ S, G, budget, strain = () => null, share, keep, wan
   }
   /* a full store takes in nothing any more, not even what the repairs need: above four fifths it is cleared to three fifths, so that of everything the same part f of what is still to be built stays. What the trader does not take yet is thrown away */
   function clear(m, swap) {
-    const t = T(), post = first(m); if (t.getUsedStorage() < 0.8 * m.room) return; const near = demand(m, m.level + W.look, (e) => e.grows), far = demand(m, 999, () => true), stay = (r, f) => Math.min(r.amount, m.keep.get(r) + (post ? post.c.m.get(r) || 0 : 0) + f * (near.get(r) + 0.02 * far.get(r) + 1)); let a = 0, b = 1e6
+    const t = T(), post = first(m); if (t.getUsedStorage() < 0.8 * m.room) return; const near = demand(m, m.level + W.look, (e) => e.grows), far = demand(m, 999, () => true), stay = (r, f, k = 1) => Math.min(r.amount, k * m.keep.get(r) + (post ? post.c.m.get(r) || 0 : 0) + f * (near.get(r) + 0.02 * far.get(r) + 1)); let a = 0, b = 1e6
     for (let i = 0; i < 60; i++) { const f = (a + b) / 2; if (m.res.reduce((s, r) => s + stay(r, f), 0) > 0.6 * m.room) b = f; else a = f }
-    for (const r of m.res) { const q = Math.floor(r.amount - stay(r, a)); if (q > 0) { const n = r.amount; swap(r, q); if (n - r.amount < q - 1000) { const k = r.amount; t.processYeet(r, q - (n - r.amount)); if (r.amount < k) note('drop', r.id, null, k - r.amount, 0) } } }
+    /* a badly worn town wants more for its repairs than the store holds: then that is cut, or the store would stay full and nothing would come in for the trading post */
+    let k = 1; if (m.res.reduce((s, r) => s + stay(r, a), 0) > 0.65 * m.room) { let lo = 0, hi = 1; for (let i = 0; i < 20; i++) { const x = (lo + hi) / 2; if (m.res.reduce((s, r) => s + stay(r, 0, x), 0) > 0.6 * m.room) hi = x; else lo = x } k = lo; a = 0 }
+    for (const r of m.res) { const q = Math.floor(r.amount - stay(r, a, k)); if (q > 0) { const n = r.amount; swap(r, q); if (n - r.amount < q - 1000) { const k = r.amount; t.processYeet(r, q - (n - r.amount)); if (r.amount < k) note('drop', r.id, null, k - r.amount, 0) } } }
   }
   let made = 0
   function trade(m, poor) {
