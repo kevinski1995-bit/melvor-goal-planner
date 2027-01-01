@@ -1,0 +1,11 @@
+0 2027-01-01T06:38:57 machine 5
+HOP97 few2 22 99 612
+STAGES 28.7 s first 1307.87 | 39.9 s first 1306.60 | 52.6 s better 1283.93 | 79.7 s done 1275.80
+g22 full29_fk | 5x Impending_Darkness + Magic 60 + Crafting 99 + Runecrafting 80 | first slots 68>69>70>71>72>73>74>75>76>77>78>79>105>123>167 28.7 s 1307.9 h, 4 plans, 1275.8 h 507 steps (of the first 20: 0 under a minute, 11 twice) | 4*: 1275.5 -> 1275.0 (7.7 s) | 343: 945.1 -> 943.1 (11.9 s) | in 32 slots 167>168: 923.6 -> 923.9 (17 s) | 1* slots 168>162: 923.9 -> 922.6 (10.3 s) | 225 s
+FOUND in 1752 steps: [["two in one slot",246],["same twice",20],["tiny step",26],["collects too much",29],["earns too much",2],["sold, then collected",8],["trains more than needed",8],["made for nobody",4],["bank over full",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.09 %, small steps 0, played after a repair 0, twice 11, slowest first plan 28.7 s, anew 17 s, 227 s of CPU
+HOP97 near2 13 103 612
+STAGES 7.6 s first 1215.55 | 11.9 s first 1215.54 | 55.3 s better 1214.06 | 78.6 s done 1213.92
+g13 st29_fk | all 95 | first slots 67>69>83>95>129 7.6 s 1215.5 h, 4 plans, 1213.9 h 808 steps (of the first 20: 3 under a minute, 0 twice) | 252! slots 129>127: 1030.7 -> 1056.6 (18.8 s) | 1: 1056.5 -> 1053.2 (5 s) | 11! slots 127>129: 1035.4 -> 1033.3 (14.2 s) | in 231! slots 129>135: 670.4 -> 715.6 (17.5 s) | 385 s
+FOUND in 3028 steps: [["bank over full",3],["same twice",55],["tiny step",18],["collects too much",11],["earns too much",5],["sold, then collected",61],["bought for nobody",2],["part of a piece",2],["made for nobody",2],["gloves in stock",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.08 %, small steps 3, played after a repair 0, twice 0, slowest first plan 7.6 s, anew 18.8 s, 387 s of CPU
