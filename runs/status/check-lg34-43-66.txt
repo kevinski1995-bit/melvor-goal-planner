@@ -1,0 +1,6 @@
+0 2027-01-01T07:23:15 machine 30
+HOP98 few 7 110 621
+STAGES 7.5 s first 586.84 | 9.3 s first 586.89 | 31.8 s better 405.69 | 37.6 s better 402.06 | 43.8 s done 402.36
+g7 real29b_farm2 | Herblore 95 + Woodcutting 99 + Fletching 99 + Crafting 90 | first slots 68>69>76>83 7.5 s 586.8 h, 5 plans, 402.4 h 106 steps (of the first 20: 0 under a minute, 3 twice) | 3*! slots 83>69: 402.2 -> 404.9 (6.3 s) | 52! slots 69>77: 223.9 -> 223.2 (2.2 s) | 2! slots 77>75: 222.0 -> 220.2 (2 s) | 29*!: 213.7 -> 228.4 (1.7 s) | 158 s
+FOUND in 420 steps: [["same twice",5],["tiny step",1],["collects too much",2],["earns too much",2],["trains more than needed",5],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 3, slowest first plan 7.5 s, anew 6.3 s, 160 s of CPU
