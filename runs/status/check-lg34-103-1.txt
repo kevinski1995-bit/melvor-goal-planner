@@ -1,0 +1,25 @@
+0 2027-01-01T20:52:39 machine 1
+ONRUN ol728 few2 1 711 900 | 14.1:182.43 21.5:178.72 43.6:188.76 57.1:183.06 87.7:181.57 108.2:175.90 121.5:175.04 123.1:174.76 140.7:174.09 149.0:173.53 157.7:172.20 166.8:172.01 194.3:170.64 278.7:166.10 287.8:165.33 A471.7:164.73 
+onrun.sh: line 3: 29768 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_720 hard7 0 270 110 | PLAN 116.7 s done 303.09 h 141 genes, roomy false | slots 4: | ORD 303.09 h 141 steps 4 goals jumps 0 long 0 mean 232.77 h early 0.00 h | 21.1:313.67 29.4:309.02 47.9:307.08 101.6:306.13 116.7:303.09
+ORDER h40_720 few 10 270 40 | PLAN 49.3 s done 255.17 h 403 genes, roomy false | slots 211 | ORD 255.17 h 403 steps 3 goals jumps 8 long 6 mean 223.72 h early 62.58 h | 7.2:309.42 15.4:303.41 17.1:302.87 33.0:260.45 47.8:257.50 49.3:255.17
+ORDER h110_728 few2 27 271 110 | PLAN 115.3 s done 439.30 h 435 genes, roomy false | slots 3: | ORD 439.30 h 435 steps 3 goals jumps 18 long 14 mean 377.49 h early 109.79 h | 5.4:493.52 11.7:464.30 65.4:450.89 92.7:442.96 111.6:439.35 115.3:439.30
+ORDER h110_720 mix40 21 291 110 | PLAN 117.8 s done 672.52 h 324 genes, roomy false | slots 19 | ORD 672.52 h 324 steps 4 goals jumps 9 long 9 mean 399.19 h early 7.60 h | 12.7:675.93 64.7:675.77 80.2:674.09 117.8:672.52
+ORDER new728 hard7 1 270 40 | PLAN 95.6 s done 458.56 h 344 genes, roomy false | slots 34: | ORD 458.56 h 344 steps 5 goals jumps 3 long 2 mean 236.30 h early 49.64 h | 4.3:533.61 11.7:524.00 20.0:491.39 73.1:471.37 90.9:457.85 95.6:458.56
+ORDER new728 few2 12 271 40 | PLAN 44.6 s done 308.26 h 138 genes, roomy false | slots 4:6 | ORD 308.26 h 138 steps 4 goals jumps 2 long 0 mean 239.70 h early 0.00 h | 2.3:358.01 21.6:308.91 28.1:308.37 44.6:308.26
+ORDER mix728 mix40 14 292 40 | PLAN 46.0 s done 383.90 h 218 genes, roomy false | slots 2:6 | ORD 383.90 h 218 steps 3 goals jumps 0 long 0 mean 301.99 h early 0.00 h | 2.5:410.40 18.0:384.46 26.4:384.35 34.2:384.06 46.0:383.90
+ORDER LB728 lateB 17 601 40 | PLAN 40.4 s done 149.86 h 38 genes, roomy false | slots  | b | ORD 151.39 h 38 steps 1 goals jumps 0 long 0 mean 151.39 h early 0.00 h | 3.4:151.36 4.7:149.86 40.4:149.86
+ORDER m60_728 mix60b 25 291 40 | PLAN 40.7 s done 157.87 h 56 genes, roomy false | slots  | M | ORD 157.87 h 56 steps 2 goals jumps 0 long 0 mean 142.91 h early 0.00 h | 6.7:158.40 9.5:158.71 20.7:157.97 32.7:157.86 40.7:157.87
+ORDER nf728 nf31 16 302 40 | PLAN 46.6 s done 296.93 h 155 genes, roomy false | slots 48: | ORD 296.93 h 155 steps 1 goals jumps 0 long 0 mean 296.93 h early 0.00 h | 2.2:296.81 12.1:297.21 22.4:296.99 46.6:296.93
+CMP58 pair99 39 301 s40
+STAGES 3.7 s first 152.63 | 40.4 s done 152.63
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 3.7 s, anew 0 s, 42 s of CPU
+CMP58 pair99 107 301 s40
+STAGES 12 s first 335.45 | 18.4 s first 335.44 | 42.4 s better 335.25 | 43.3 s done 335.25
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 0, slowest first plan 12 s, anew 0 s, 46 s of CPU
+CMP58 pair99 175 301 s40
+STAGES 14.7 s first 366.14 | 25.4 s first 365.87 | 43.7 s done 365.04
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 14.7 s, anew 0 s, 46 s of CPU
+ORDER m62_728 mix60b 7 302 40 | PLAN 40.6 s done 136.90 h 315 genes, roomy false | slots  |  | ORD 136.90 h 315 steps 3 goals jumps 0 long 0 mean 115.56 h early 0.00 h | 8.1:138.56 10.6:137.78 19.6:137.70 29.5:136.90 40.6:136.90
+ORDER m62_713 mix60b 30 302 40 | PLAN 51.6 s done 306.66 h 127 genes, roomy false | slots 65: | ORD 306.66 h 127 steps 5 goals jumps 0 long 0 mean 184.45 h early 0.00 h | 19.2:311.16 35.1:309.17 43.8:307.06 51.6:306.66
+ORDER m62_698 mix60b 53 302 40 | PLAN 40.2 s done 218.56 h 47 genes, roomy false | slots  | b | ORD 218.56 h 47 steps 2 goals jumps 0 long 0 mean 197.08 h early 0.00 h | 6.3:218.93 34.7:218.56 40.2:218.56
