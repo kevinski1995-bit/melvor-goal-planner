@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T06:44",
- "stage": "check",
+ "time": "2027-01-01T06:49",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 5.8,
- "free": 9.6,
+ "jobs": 1,
+ "load": 6,
+ "free": 11.3,
  "plans": [
-  "05:07:05 fire80     35.971 -> 35.942 h 69 blocks 1590  35.9",
-  "05:09:12 fire90     69.056 -> 69.045 h 101 blocks 1306 | omit 0.01/29 strive 0.00/15 stretch 0.00/19 relay 0.00/2 sooner 0.00/30 coins 0.00/0 unload 0.00/0 forgo 0.00/5 looks 0.00/0 tidy 0.00/15 kitchen 0.00/0 guards 0.0",
-  "05:09:20 own_astro_Qimican_u1_1 110.795 -> 110.795 h 25 blocks 16167 | strive 0.00/26 looks 0.00/0 later 0.00/0 hoist 0.00/0 invest 0.00/63 unload 0.00/0 sooner 0.00/15 kitchen 0.00/0 trim 0.00/0 omit 0.00/0 coins 0.00/0"
+  "06:48:25 fletch10   0.308 -> 0.308 h 4 blocks 2511",
+  "06:48:43 fletch40   2.678 -> 2.678 h 20 blocks 1915 near 2.7",
+  "06:48:46 fletch20   0.732 -> 0.732 h 8 blocks 3691  0.7"
  ]
 }
