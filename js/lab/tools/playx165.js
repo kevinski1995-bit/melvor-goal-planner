@@ -1,0 +1,10 @@
+/* blocks taken out of a stored plan, the rest mended: OUT=184,556 (numbers of blocks; a-b for a stretch) SECS= seconds of search after it (the same for the plan as it is with BASE=1). Prints the hours and the largest changes by action */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), h = t => (t / H).toFixed(2); WT.farm = d.state.farm || null; WT.found = d.state.found || null
+  const mk = () => { const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.estimate(); return P }, n = x => String(x).replace(/melvor[A-Za-z]*:/g, '')
+  const gs = () => d.plan.genes.map(x => WC.from(x)), by = p => { const b = {}; p.genes.forEach((x, k) => { const t = p.snap[k + 1][0] - p.snap[k][0], a = x.k === 'do' ? n(WC.to(x)[1]) : x.k; b[a] = (b[a] || 0) + t }); return b }
+  const drop = new Set(); for (const q of (process.env.OUT || '').split(',').filter(Boolean)) { const [a, b] = q.split('-').map(Number); for (let i = a; i <= (b || a); i++) drop.add(i) }
+  const run = D => { const P = mk(), g = gs(); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); let p = P.plan(g.filter((x, i) => !D.has(i))); const ok = P.repair(p, Infinity, 0, +(process.env.FIX || 600)); if (!ok) return out('not mended', JSON.stringify(p.why || '').slice(0, 200)), null; const t0 = p.T, S = +(process.env.SECS || 0), b0 = Date.now(); while ((Date.now() - b0) / 1000 < S - 2) { const q = P.grind(p, Math.min(20, S - (Date.now() - b0) / 1000)), r = q.p || q; if (r.T < p.T) p = r } return [p, t0] }
+  const a = run(new Set()), b = run(drop); if (a) out('as it is', h(a[1]), '->', h(a[0].T), a[0].genes.length); if (b) out('without', process.env.OUT, h(b[1]), '->', h(b[0].T), b[0].genes.length)
+  if (a && b) { const x = by(a[0]), y = by(b[0]); Object.keys({ ...x, ...y }).map(k => [k, (y[k] || 0) - (x[k] || 0)]).sort((u, v) => Math.abs(v[1]) - Math.abs(u[1])).slice(0, +(process.env.TOP || 18)).forEach(([k, t]) => out(k, h(x[k] || 0), '->', h(y[k] || 0), (t > 0 ? '+' : '') + h(t))) }
+}

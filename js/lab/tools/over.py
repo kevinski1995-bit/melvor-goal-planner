@@ -16,3 +16,9 @@ for f,t in src.items():
         if os.path.basename(f) in('search.js','planner.js','core.js'): continue
         s=methods(t,c)&allb
         if s: print(os.path.basename(f),c,'extends',b,sorted(s))
+# mixins: files that hang methods on Core.prototype or Planner.prototype (arms.js ...): a method of the same name in Core, Planner or Search wins or loses by chance (Denkfehler 86: `plainly`)
+mix={}
+for f,t in src.items():
+    m=re.search(r'Object\.assign\((Core|Planner|Search)\.prototype',t)
+    if m: mix[os.path.basename(f)]=set(pat.findall(t[m.end():]))-{'if','for','while','switch','return'}
+print('mixins',{k:len(v) for k,v in mix.items()},'clash:',{k:sorted(v&allb) for k,v in mix.items() if v&allb},{(a,b):sorted(mix[a]&mix[b]) for a in mix for b in mix if a<b and mix[a]&mix[b]})

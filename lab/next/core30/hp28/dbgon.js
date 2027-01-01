@@ -1,0 +1,1 @@
+global.DBG = 1

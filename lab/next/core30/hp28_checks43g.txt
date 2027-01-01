@@ -1,0 +1,8 @@
+
+### Geprüft (1.1.2027)
+- GEGEN DEN KERN AUS 0.5.39 (Cloud, cmp96o, 58 Listen mit je vier Startzahlen, Stand bis Denkfehler 113): Dauer -1.38 % ± 0.46, 35 Listen über 1 % kürzer, 7 über 1 % länger, Rücksprünge 9.3 -> 8.9, mittlere Zeit bis zu einem Ziel 299.0 -> 292.0 h, erster Plan 7.2 -> 7.4 s, immer ein Plan. Die 7 längeren Listen haben 116, 117 und die zweiten Kandidaten ergeben. @LISTS@
+- MITTEN IM SPIEL (Cloud, cmp95, 221 Pläne an 3'631 Stellen, Stand bis 111): im Mittel 0.85 % kürzer als der alte Rest, 45 Stellen über 1 % länger, 3 über 5 %. An 5 Stellen einer einzigen Liste kein Plan: das war 112. Mit anderen Startzahlen und dem Stand bis 115 (cmp97, @CUTS@): das waren 118 und 119.
+- DURCHGESPIELT (Cloud, cmp95h, 112 Fälle, nach jedem Teil neu geplant): 163 Stellen ohne Zufall im Mittel 0.92 % kürzer als geplant, höchstens 2.1 % länger. @HOPS@
+- 16 ZIELE (msgrun.js, die Nachricht des Mods): von Grund auf 355.7 -> @M0@ h, mitten im Plan 377.9 -> @M1@ h, erster Plan nach @M0F@ und @M1F@ s. Mit dem Einkommen aus Township @MI@ h.
+- 79 LISTEN MIT MEHREREN ZIELEN (`mixes` in firsts.json), dreimal 700 s je Liste: zusammen 41'101 -> 39'817 h.
+- GESPEICHERTE PLÄNE: 379 Einzelziele angepasst und nachgesucht 98'851 -> 97'387 h, 301 davon nochmals um 503 h kürzer, 895 Pläne ohne Steps, die nichts zu tun hatten. Alle 2'298 mit dem Kern nachgespielt: 2'258 spielen wie gespeichert, 2 etwas kürzer, 38 brauchen in einem neuen Prozess einen Bank Slot früher und sind danach gleich lang.

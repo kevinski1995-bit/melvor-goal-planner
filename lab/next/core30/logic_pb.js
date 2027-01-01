@@ -18,7 +18,7 @@ const root = (P, s) => {
 }
 /* the state of block k of plan p in the format of the mod; part: that share of the block is done; luck: what fell by the way is there as often as chance wants it */
 const format = (P, p, st, k, s0) => {
-  const fl = Math.floor, q = x => x < 1 ? (x >= 0.3 ? 1 : 0) : Math.floor(x + 1e-6), o = { xp: {}, mxp: {}, pool: {}, items: {}, marks: {}, own: [], gp: fl(st.gp), bank: st.bank, built: [], loot: {}, gath: {} }
+  let even = 0; const fl = Math.floor, q = x => x < 1 ? (process.env.EVEN ? ((even += x) >= 0.5 ? (even -= 1, 1) : 0) : x >= 0.3 ? 1 : 0) : Math.floor(x + 1e-6), o = { xp: {}, mxp: {}, pool: {}, items: {}, marks: {}, own: [], gp: fl(st.gp), bank: st.bank, built: [], loot: {}, gath: {} }
   T.skills.forEach((n, i) => o.xp[n] = st.xp[i]); T.mids.forEach((n, i) => { if (st.mxp[i] > 0) o.mxp[n] = st.mxp[i] }); T.skills.forEach((n, i) => { if (st.pool[i] > 0) o.pool[n] = st.pool[i] })
   T.items.forEach((n, i) => { const a = q(st.items[i]); if (a > 0) { o.items[n] = a; const f = fl(st.free && st.free[i] || 0), g = Math.max(0, fl(a - f - (st.hold ? (typeof st.hold[0] === 'number' ? st.hold[i] : P.heldof(st, i)) || 0 : 0))); if (f > 0) o.loot[n] = f; if (g > 0) o.gath[n] = g; if (s0) { o.old ??= {}; const z = Math.min(a, (s0.old || s0.items)[n] || 0); if (z > 0) o.old[n] = z } } })
   T.marks.forEach((n, i) => { if (st.marks[i] > 0) o.marks[n] = fl(st.marks[i]) }); o.found = T.marks.map((n, i) => st.marks[i] > 1 || P.found[i] ? 1 : 0); T.boosts.forEach((b, g) => { if (st.own[g]) o.own.push(b.key); if (st.bt[g] & 127) o.built.push([b.key, st.bt[g] & 127, !!(st.bt[g] & 128)]) })

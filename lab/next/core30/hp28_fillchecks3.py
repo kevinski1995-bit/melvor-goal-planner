@@ -1,0 +1,12 @@
+"""fillchecks3.py <text on the cuts of the last state>: the checks of 0.5.43 -> into doc_0543.md (in place of @CHECKS@, from /tmp/hp28/doc_0543_before.md)"""
+import sys
+last=sys.argv[1]
+t=f"""### Geprüft (1.1.2027)
+- GEGEN DEN KERN AUS 0.5.39 (Cloud, cmp98o, 58 Listen mit je vier Startzahlen, letzter Stand): Dauer -2.19 % ± 0.38, 35 Listen über 1 % kürzer, 7 länger (1.2 bis 2.9 %, zwei davon wegen der Reihenfolge der gespeicherten Pläne, seither behoben), Rücksprünge 9.1 -> 8.4, mittlere Zeit bis zu einem Ziel 300.0 -> 287.6 h, erster Plan 7.1 -> 7.8 s, immer ein Plan. Früher mit dem Stand bis 113: -1.38 % ± 0.46, bis 115: -1.18 % ± 0.52. Die Listen, die dort bei JEDER Startzahl länger waren, haben 116, 117, die zweiten Kandidaten und `same` ergeben.
+- KKOS 28 ZIELE auf vier nachgebauten Spielständen: 310.9 -> 310.4, 311.6 -> 310.7, 313.4 -> 307.0, 326.2 -> 319.4 h.
+- MITTEN IM SPIEL (Cloud): cmp95, 221 Pläne an 3'631 Stellen, Stand bis 111: im Mittel 0.85 % kürzer als der alte Rest, 45 Stellen über 1 % länger, 3 über 5 %. An 5 Stellen einer einzigen Liste kein Plan: das war 112. cmp97 mit anderen Startzahlen, Stand bis 115, 208 Pläne an 3'427 Stellen: im Mittel 0.60 % kürzer, 45 über 1 %, 4 über 5 %, immer ein Plan. Die grössten davon waren 118, 119 und 120. {last}
+- DURCHGESPIELT (Cloud, nach jedem Teil neu geplant): cmp95h, 112 Fälle, Stand bis 111: 163 Stellen ohne Zufall im Mittel 0.92 % kürzer als geplant, höchstens 2.1 % länger. cmp97h, 107 Fälle, Stand bis 115: 145 Stellen ohne Zufall im Mittel 1.01 % kürzer, höchstens 1.8 % länger, 138 mit Zufall 1.25 % kürzer, höchstens 2.2 % länger.
+- 16 ZIELE (msgrun.js, die Nachricht des Mods, Mittel aus zwei Startzahlen): von Grund auf 351.8 -> 343.6 h, mitten im Plan 368.6 -> 358.2 h, erster Plan nach 8.2 und 5.2 s. Mit dem Einkommen aus Township 343.2 h nach 60 s.
+- 79 LISTEN MIT MEHREREN ZIELEN (`mixes` in firsts.json), dreimal 700 s je Liste: zusammen 41'101 -> 39'817 h.
+- GESPEICHERTE PLÄNE: 379 Einzelziele angepasst und nachgesucht 98'851 -> 97'387 h, 301 davon nochmals um 503 h kürzer, 895 Pläne ohne Steps, die nichts zu tun hatten. Alle 2'298 mit dem Kern nachgespielt: 2'254 spielen wie gespeichert, 6 um höchstens 3.4 min anders, 38 brauchen in einem neuen Prozess einen Bank Slot früher und sind danach gleich lang."""
+s=open('/tmp/hp28/doc_0543_before.md').read(); assert s.count('@CHECKS@')==1; s=s.replace('@CHECKS@',t); open('/tmp/m17/doc_0543.md','w').write(s.rstrip('\n')+'\n'); print(len(s), '@' in t)

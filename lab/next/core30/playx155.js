@@ -1,0 +1,7 @@
+/* rings and weapons with a special attack: what the short form of the fight thinks they are worth, and what they are worth with a bigger hit (MH=300,1000 of HP=700,3000). PLAYB=<plan> */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const nm = x => T.items[x] ? T.items[x].split(':')[1] : x, G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state))
+  const w = (e, iv, mh, own, hp, acc) => { const at = e.atype || (e.spec[0].at || ['melee'])[0], ev = 5000, hc = P.hit(acc, ev), z = P.special(e.spec, { acc, mh, minh: 1, hc, iv, miv: 3000, fac: 1, hp: own, mhp: hp, eva: ev, at, mag: 60 }), y = P.attacksMix(hp, [[hc, 1, mh]]); return y / z.turns * iv / z.iv }
+  for (const e of T.eq) if (e.spec && (e.slot === 'Ring' || process.env.ALL)) { const iv = e.slot === 'Ring' ? 2600 : e.stats.attackSpeed || 4000, odd = e.spec.some(x => x.dmg.some(z => z[0] !== 'Normal') || x.fx.length); if (e.slot !== 'Ring' && !odd) continue
+    out(e.slot, nm(e.i), e.i, e.atype || '', iv, 'worth', P.specWorth(e.spec, iv).toFixed(3), '| real', [[300, 700, 1500], [500, 800, 3000], [800, 900, 3000], [1200, 990, 5000], [2000, 990, 9000]].map(([mh, own, hp]) => w(e, iv, mh, own, hp, 5000).toFixed(3) + '/' + w(e, iv, mh, own, hp, 15000).toFixed(3)).join(' '), e.slot === 'Ring' ? '' : JSON.stringify(e.spec.map(x => [x.p, x.n, x.dmg.map(z => z[0]), x.fx.map(z => z[0])])).slice(0, 150)) }
+}

@@ -1,0 +1,2 @@
+// node eqshow.js <js/> <item,item>: what a piece of equipment brings (stats, mods, special)
+const J = process.argv[2], T = JSON.parse(require('fs').readFileSync(J + 'tables.json')); for (const n of process.argv[3].split(',')) { const e = T.eq.find(e => T.items[e.i].split(':').pop() === n); if (!e) { console.log(n, '-'); continue } const s = {}; for (const k in e.stats || {}) if (e.stats[k]) s[k] = e.stats[k]; console.log(n, e.slot, JSON.stringify(s), JSON.stringify(e.mods).slice(0, 300), e.spec ? 'spec ' + JSON.stringify(e.spec).slice(0, 100) : '', JSON.stringify(e.reqs)) }

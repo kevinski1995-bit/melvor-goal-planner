@@ -121,8 +121,10 @@ function ranked(l) {
   } return out
 }
 /* the rest of a plan as the game sends it back, from the beginning of the step that is running: a block by time goes on for what is left of it, by the experience that is there now, and one that is done falls away. Returns the blocks, the seconds of the plan that lie behind the player by now, and those from the beginning of the whole plan on: the steps of
-   time that a plan is played with grow with these (t0), and only with the same steps the rest takes to the second what it took in the whole plan. Otherwise a few logs are missing somewhere, and the repair moves whole purchases for them */
-function going(l, xp) {
+   time that a plan is played with grow with these (t0), and only with the same steps the rest takes to the second what it took in the whole plan. Otherwise a few logs are missing somewhere, and the repair moves whole purchases for them.
+   A step for experience in a skill that was at 99 long before (Strength 44'665'026: that was a step for so many hours) goes on for the time that it was planned for: when the steps before it end sooner, it does not make up for what they do not bring. more: what the goals ask for */
+function going(l, xp, more = []) {
+  l = l.map(x => { const z = x[0] === 'do' && x[3] && x[3][0] === 'xp' && x[8]; return z && z[0] === x[3][1] && z[1] >= 13034430 && z[3] > 0 && !more.some(([s, y]) => T.skills[s] === z[0] && y > z[1]) ? [...x.slice(0, 3), ['sec', z[3]], ...x.slice(4)] : x })
   let done = 0, at, open = true; const rest = l.flatMap(x => {
     if (at === undefined && x[8] && x[8][4] >= 0) at = x[8][4]; const z = open && x[0] === 'do' && x[8]; if (!z) { if (x[0] === 'do') open = false; return [x] }
     const f = z[2] > z[1] ? Math.min(1, Math.max(0, ((xp[z[0]] || 0) - z[1]) / (z[2] - z[1]))) : 1; done += f * z[3]; if (z[4] >= 0) at = z[4] + f * z[3]; if (f < 0.999) open = false; if (!f) return [x]; if (f >= 0.999 && x[3][0] === 'sec') return []
@@ -132,7 +134,7 @@ function going(l, xp) {
 """)
 r("const won = best; sent = won.T;","const won = fixed(P, best); sent = won.T;")
 r("genes: won.genes.map((x, k) => C.to(short(won, x, k)))","genes: sorted(P, best)")
-r("    let limit = m.limit ?? undefined ","    if (m.genes) { const [l, done, at] = going(ranked(m.genes), m.state.xp); m.genes = l; m.at = at; if (m.was) m.was = Math.max(1, m.was - done) }\n    let limit = m.limit ?? undefined ")
+r("    let limit = m.limit ?? undefined ","    if (m.genes) { const [l, done, at] = going(ranked(m.genes), m.state.xp, goalOf(m.aims || m.goals).xp); m.genes = l; m.at = at; if (m.was) m.was = Math.max(1, m.was - done) }\n    let limit = m.limit ?? undefined ")
 
 # items that are sold because of the bank and collected again later (gene 'anew'): no step of its own; the first step from which on they are kept again names them (anew), steps before it do not need them
 r("function show(P, pl) {\n  const out = [], I = i => T.items[i], S = s => T.skills[s]\n","function show(P, pl) {\n  const out = [], I = i => T.items[i], S = s => T.skills[s]; let gone = []      // gone: sold since they were used last, see `shed` in search.js\n")
@@ -629,26 +631,39 @@ r180("genes: sorted(P, best), masteries:", "genes: sorted(P, out), masteries:")
 r180("function fixed(P, pl) {\n", "function pieces(P, pl) { if (P.pieced) try { return P.pieced(pl) } catch (e) { console.warn('[Goal Planner] pieced', e && e.stack || e) } return pl }\nfunction fixed(P, pl) {\n")
 # pmc192: the goals of the player one after another as far as that costs no time (serial, p86a, kko 31.12. 19:31 CET). What the game gets: `ends`: [[number of the goal in the list the worker was given (aims or goals), seconds until it is reached], ..] in the order in which they are reached; per block `aims`: the goals it serves (at most three, the first one reached first), and `hold`: the GP that have to be there at its start, or the rest takes longer than computed (what is there beyond the hold of this and of the next block is free). state.wide: 10 slots were free once, no money for slots in front any more
 r180("  }, publish = (stage) => { spared = RESERVE; if (P.upfront && !P.extra && !bare) try {", "  }, publish = (stage) => { spared = RESERVE; if (P.upfront && !P.extra && !bare && !m.state.wide) try {")
-r180("console.warn('[Goal Planner] quickpay', e && e.stack || e) } tell();", "console.warn('[Goal Planner] quickpay', e && e.stack || e) } if (P.serial && P.finals && !P.extra && !bare) try { best = P.serial(best, stage === 'first' ? 0.5 : stage === 'done' ? Math.min(8, 3 + best.genes.length / 200) : 0.6) } catch (e) { console.warn('[Goal Planner] serial', e && e.stack || e) } tell();")
-r180("p.occ = m.state.occ || 0; p.mate = m.mate || 0;", "p.occ = m.state.occ || 0; p.mate = m.mate || 0; if (aim === goal) p.finals = finals;")
-r180("core = new Core(T, goal); const make = (spare, aim = goal) => {", "core = new Core(T, goal), finals = (l => l.length > 1 ? l.map(g => goalOf([g])) : undefined)(m.aims || m.goals); const make = (spare, aim = goal) => {")
+r180("console.warn('[Goal Planner] quickpay', e && e.stack || e) } tell();", "console.warn('[Goal Planner] quickpay', e && e.stack || e) } if (P.serial && P.finals && !P.extra && !bare && (stage === 'done' || best.genes.length < 1500)) try { best = P.serial(best, stage === 'first' ? 0.5 : stage === 'done' ? Math.min(15, 3 + best.genes.length / 100) : best.genes.length > 600 ? 1.5 : 0.6) } catch (e) { console.warn('[Goal Planner] serial', e && e.stack || e) } tell();")
+r180("p.occ = m.state.occ || 0; p.mate = m.mate || 0;", "p.occ = m.state.occ || 0; p.mate = m.mate || 0; if (aim === goal) { p.finals = finals; p.finalOf = finalOf }")
+r180("core = new Core(T, goal); const make = (spare, aim = goal) => {", "core = new Core(T, goal), finalOf = [], finals = (l => { const o = []; l.forEach((g, n) => { const G = goalOf([g]); if (g.t !== 'all') { o.push(G); finalOf.push([n]); return } for (const [i, x] of G.xp) { const mx = G.mxp.filter(z => T.mskill[z[0]] === i), st = m.state; if ((st.xp[T.skills[i]] || 0) + 1e-3 >= x && !mx.length) continue; o.push({ ...G, xp: [[i, x]], mxp: mx }); finalOf.push([n, i]) } }); return o.length > 1 ? o : undefined })(m.aims || m.goals); const make = (spare, aim = goal) => {")
 r180("blocks: phases(show(P, won)),", "...headed(P, won, phases(show(P, won))),")
 r180("function fixed(P, pl) {\n", """/* the blocks of a plan with what the game shows and keeps: which goals each one serves, when each goal is reached, and the GP that the rest of the plan counts on */
 function headed(P, pl, blocks) {
   const S = pl.snap, N = pl.genes.length, free = new Float64Array(N + 1); let low = S[N][1].gp - (P.goal.gp || 0); for (let k = N; k >= 0; k--) { if (k < N) { low = Math.min(low, S[k][1].gp); const x = pl.genes[k]; if (x.k === 'do' && x.u[0] === 'gp') low = 0 } free[k] = Math.max(0, low) } for (const b of blocks) b.hold = Math.max(0, Math.ceil(S[b.g0][1].gp - free[b.g0] - 1e-6))
-  if (!P.finals || !P.lineage) return { blocks }; try {
-    P.tell_ = true; const at = P.attained(pl), L = P.lineage(pl), W = P.links_ || []; P.tell_ = undefined; const o = at.map((t, j) => [j, t]).sort((a, b) => a[1] - b[1] || a[0] - b[0]), pos = []; o.forEach(([j], n) => { pos[j] = n }); for (const b of blocks) { const l = new Set(); for (let k = b.g0; k < b.g1; k++) for (const j of L[k]) l.add(j); b.aims = [...l].sort((x, y) => pos[x] - pos[y]).slice(0, 3) }
+  if (!P.finals || !P.lineage || N > 1500 && !P.finalOf.some(z => z.length < 2) || !blocks.length) return { blocks }; try {      // (all skills with their masteries alone: thousands of steps, and no goal beside it)
+    P.tell_ = true; const at = P.attained(pl), L = P.lineage(pl), W = P.links_ || []; P.tell_ = undefined; const Z = P.finalOf || at.map((_, j) => [j]), name = j => Z[j].length > 1 ? [Z[j][0], P.T.skills[Z[j][1]]] : Z[j][0], o = at.map((t, j) => [j, t]).sort((a, b) => a[1] - b[1] || a[0] - b[0]), pos = []; o.forEach(([j], n) => { pos[j] = n }); for (const b of blocks) { const l = new Set(); for (let k = b.g0; k < b.g1; k++) for (const j of L[k]) l.add(j); b.aims = [...l].sort((x, y) => pos[x] - pos[y]).slice(0, 3).map(name); if (b.qty > 0) b.qty = +b.qty.toFixed(6) }
     // the later step that each one is there for: by what it ends with, else by what it brings on the side
     const T = P.T, bl = new Int32Array(N).fill(-1), nm = [T.skills, T.mids, T.items, T.marks, T.boosts.map(b => b.key)], kd = { xp: 0, mxp: 1, have: 2, marks: 3, gp: 5 }, word = ['xp', 'mxp', 'item', 'marks', 'own', 'gp']; blocks.forEach((b, j) => { for (let k = b.g0; k < b.g1; k++) bl[k] = j })
     blocks.forEach((b, j) => {
-      const l = []; for (let k = b.g0; k < b.g1; k++) for (const z of W[k] || []) if (bl[z[0]] > j) l.push(z); if (!l.length) return; const x = pl.genes[b.g1 - 1], u = x.u && (x.u[0] === 'sec' ? x.u.slice(3) : x.u), t = u ? kd[u[0]] : undefined
+      const l = []; for (let k = b.g0; k < b.g1; k++) for (const z of W[k] || []) if (bl[z[0]] > j) l.push(z); if (P.more && P.more.includes(pl.genes[b.g0].g) && pl.genes[b.g0].k === 'buy') { b.whyby = ['bank']; if (l.length) b.why = Math.min(...l.map(z => bl[z[0]])); return } if (!l.length) return; const x = pl.genes[b.g1 - 1], u = x.u && (x.u[0] === 'sec' ? x.u.slice(3) : x.u), t = u ? kd[u[0]] : undefined
       const own = t === undefined ? [] : l.filter(z => z[1] === t && (t === 5 || z[2] === u[1])), sum = new Map(); for (const z of own.length ? own : u && !(x.u[0] === 'sec' && x.u[1] === 1) ? [] : l) { const id = bl[z[0]] + '|' + z[1] + '|' + z[2], y = sum.get(id); if (!y) sum.set(id, z.slice()); else if (z[1] === 2) y[3] += z[3]; else y[3] = Math.max(y[3], z[3]) }
       let best = null; for (const z of sum.values()) if (!best || z[3] > best[3] * (1 + 1e-9)) best = z; if (best) { b.why = bl[best[0]]; b.whyby = best[1] === 5 ? ['gp'] : [word[best[1]], nm[best[1]][best[2]]] }
     })
-    return { blocks, ends: o.map(([j, t]) => [j, +t.toFixed(1)]) }
+    const ends = o.map(([j, t]) => [name(j), +t.toFixed(1)]); for (const n of new Set(Z.filter(z => z.length > 1).map(z => z[0]))) { let i = -1; o.forEach(([j], k) => { if (Z[j][0] === n) i = k }); ends.push([n, +o[i][1].toFixed(1)]) } return { blocks, ends: ends.sort((a, b) => a[1] - b[1]) }      // (all skills: one entry for each skill, [number, skill], and one for the goal itself)
   } catch (e) { console.warn('[Goal Planner] headed', e && e.stack || e); return { blocks } }
 }
 function fixed(P, pl) {
 """)
 r("if (P.honest) try","if (P.herd && !bare) try { best = P.herd(best, stage === 'done' ? Math.min(6, 2 + best.genes.length / 100) : stage === 'first' ? 0.3 : 0.5) } catch (e) { console.warn('[Goal Planner] herd', e && e.stack || e) } if (P.honest) try")
+# pmc197: loot that later blocks bring many times more of takes no slot any more (Denkfehler 74, lasting in planner.js): the first block that brings it again names it (anew), so the mod may sell it before when a slot is missing
+r("  const out = [], I = i => T.items[i], S = s => T.skills[s]; let gone = []","  const out = [], I = i => T.items[i], S = s => T.skills[s], refound = new Map(); if (P.replevin) for (const [i, n] of P.replevin(pl)) refound.set(n, [...(refound.get(n) || []), I(i)]); let gone = []")
+r("return      // marks for the planner, nothing to do\n","return; if (refound.has(k)) gone = [...gone, ...refound.get(k)]      // marks for the planner, nothing to do\n")
+# pmc198: income beside the plan (Township, state.income = [[second from now, GP per hour], ..]) makes the steps for GP shorter
+assert s.count("T.farm = tilled(m);")==2; s=s.replace("T.farm = tilled(m);","T.farm = tilled(m); T.income = m.state && Array.isArray(m.state.income) && m.state.income.length ? m.state.income : null;")
+# pmc201: a stored plan for only a part of the goals was fitted alone, and a second stored plan for the same goals (Summoning 99 + Herblore 78: 225 instead of 261 h at another start) never got its turn. Now both are fitted to the state, and the rest of the goals is put beside the shorter one
+def r201(a, b):
+    global s
+    assert s.count(a) == 1, (s.count(a), a[:90]); s = s.replace(a, b)
+r201("farm: !!z.farm, has: new Set(z.for.map(x => x[0])) }) }", "farm: !!z.farm, has: new Set(z.for.map(x => x[0])), same: z.for.map(x => x.join(':')).sort().join() }) }")
+r201("out = Object.assign(all, { part, rest:", "out = Object.assign(all, { part, same: z.same, rest:")
+r201("if (N < 2) return l[0].part ? l.slice(0, 1) : l;", "if (N < 2) return l[0].part ? l.filter(z => z === l[0] || z.same && z.same === l[0].same) : l;")
+r201("console.warn('[Goal Planner] mixture', e && e.stack || e); return null } }", "console.warn('[Goal Planner] mixture', e && e.stack || e); return null } }; if (begun && begun.part && old && !m.genes) for (const g of mixs.splice(0)) { const was = best; blend(half ? () => brief(g) : g, 0.5); if (best !== was && best.T < was.T - 1) begun = g }")
 open(p,'w').write(s); print('ok')

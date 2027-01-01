@@ -1,0 +1,9 @@
+/* single moves on a stored plan for several goals: MV=posture,zeal,armour,quest SECS= each; what they try (log) and what comes of it */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), h = t => (t / H).toFixed(2), n = x => String(x).replace(/melvor[A-Za-z]*:/g, ''); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); P.estimate(); let p = P.plan(g); if (!P.repair(p, Infinity, 0, 400)) return out('not played'); out('plan', h(p.T), p.genes.length); const S = +(process.env.SECS || 20)
+  for (const m of (process.env.MV || 'posture').split(',')) {
+    const t0 = Date.now(), was = p.T, stat = { rounds: 0, offers: 0, tried: 0, ok: 0, log: (...a) => { const z = a[0]; if (m === 'posture') out('  ', z.k, n(a[1].genes[z.k].a), h(a[1].snap[z.k + 1][0] - a[1].snap[z.k][0]) + ' h', '->', n(z.y), P.vars[z.c].name.replace(/melvor[A-Za-z]*:/g, ''), 'hoped', h(z.g), a[2] ? h(a[2].T) : 'why ' + JSON.stringify(a[3].why || '').slice(0, 90)); else if (m === 'armour') out('   piece', n(T.items[z.i]), 'at', z.k, 'hoped', h(z.v), z.ok, z.T ? h(z.T) : '') } }
+    if (m === 'quest') { P.quest(p, 0.01); P.quest_.log = (o, k, p0, raw, y) => out('   quest', n(o.i === undefined ? T.boosts[o.o].key : T.items[o.i]), 'at', k, 'hoped', h(o.best[0]), 'raw', h(raw), y ? h(y.T) : 'no', o.at.filter(z => z[2]).length) } let q = p; while (Date.now() - t0 < S * 1000) { const r = m === 'quest' ? P.quest(q, Math.min(10, S)) : P[m](q, Math.min(10, S), stat); if (r === q || !(r.T < q.T - 1)) { q = r.T < q.T ? r : q; break } q = r } out(m, h(was), '->', h(q.T), ((Date.now() - t0) / 1000).toFixed(1) + ' s', 'tried', stat.tried || 0); p = q
+  }
+}

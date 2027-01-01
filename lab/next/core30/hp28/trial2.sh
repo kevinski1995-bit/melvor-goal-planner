@@ -1,0 +1,1 @@
+cd /tmp/m17; echo CMP58 mixall 63 181 565; SAVE1=/tmp/hp28/tr_63_181.json STAGES=1 CASES=/tmp/m17/ev/mixall.json ONLY=63 node -r /tmp/m17/cpuclock.js --max-old-space-size=3600 logic.js /tmp/m17/dist_565/ /tmp/m17/js87x/ 0/1 2000 6 1 0 181 2>&1 | grep "^CMP58\|STAGES\|^games\|^BAD" | cut -c1-1200; node pl2.js /tmp/hp28/tr_63_181.json m1_181

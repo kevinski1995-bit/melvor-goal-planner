@@ -1,0 +1,3 @@
+#!/bin/bash
+bash /tmp/hp28/cocmp.sh 3 16 "dist_596 js89c;dist_595 js89b"  /tmp/hp28/bad33b/pairs_12_131.json /tmp/hp28/bad33b/few2_33_131.json /tmp/hp28/bad33b/few_7_131.json /tmp/hp28/bad33b/near2_13_131.json /tmp/hp28/bad33b/dark3_26_131.json /tmp/hp28/bad33b/allfarm_14_131.json /tmp/hp28/bad33b/allfarm_15_131.json
+bash /tmp/hp28/cocmp.sh 4 16 "dist_596 js89c"  /tmp/hp28/bad33b/herbfarm3_4_131.json /tmp/hp28/bad33b/pairs_2_131.json /tmp/hp28/bad33b/pairs_14_131.json /tmp/hp28/bad33b/hard7_0_131.json /tmp/hp28/bad33b/near2_11_131.json /tmp/hp24/cg/dark3_18_130.json /tmp/hp28/bad33b/sm1_0_131.json /tmp/hp24/cg/dark3_21_130.json /tmp/hp24/cg/s99_10_130.json /tmp/hp28/bad33b/dark3_16_131.json /tmp/hp24/cg/allfarm_9_129.json /tmp/hp24/cg/allfarm_12_129.json

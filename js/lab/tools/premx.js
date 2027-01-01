@@ -1,0 +1,6 @@
+/* PRE= for firstly.js: only fits the plans of MIXFILES (comma-separated files {plan: {genes}}) to the goals and the state of the case, as the worker does with a stored mixture from scratch, one line each: [CAND] name hours steps seconds. No search */
+module.exports = s => {
+  const fs = require('fs'), l = process.env.MIXFILES.split(',').map(f => { const d = JSON.parse(fs.readFileSync(f)); return [(f.includes('/cuts/') ? 'old:' : 'new:') + f.split('/').pop().replace('.json', ''), (d.plan || d).genes] }); globalThis.MIXL = l
+  const a = 'let begun = null, half = false, gift = false;'; if (s.split(a).length !== 2) throw new Error('premx')
+  return s.replace(a, () => `for (const [n, g] of globalThis.MIXL) { best = null; const t0 = Date.now(); try { if (g.length > 300) { P = make(1); const slims = P.slims; P.slims = false; let p = null; try { p = fit(g, 0, 0, Infinity, 1) } finally { P.slims = slims } best = p } else { P = make(1.4); const p = tried(g); if (p) polish(p, 0.5) } console.log('[CAND]', n, best ? (best.T / 3600).toFixed(2) : 'DROPPED', best ? best.genes.length : 0, g.length, ((Date.now() - t0) / 1000).toFixed(1)) } catch (e) { console.log('[CAND]', n, 'ERR', e && (e.kind || e.stack)) } } process.exit(0); ` + a)
+}

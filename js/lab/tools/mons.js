@@ -1,0 +1,4 @@
+// node mons.js <js/> <dungeon,dungeon>: the monsters of a dungeon: greatest hit, interval, kind of attack, from when on a stunned player is hit, special attacks
+const J=process.argv[2],{Search}=require(J+'search.js'),T=JSON.parse(require('fs').readFileSync(J+'tables.json')),P=new Search(T,T.goals['all99'],1)
+console.log('share of the damage reduction that counts',JSON.stringify(T.red))
+for(const n of process.argv[3].split(',')){const a=Object.values(T.acts).find(a=>a.dung!==undefined&&a.key.includes(':'+n)),D=a&&T.dung[a.dung];if(!D){console.log(n,'-');continue}console.log(n);for(const [m,q] of D.mons){const x=T.mon[m];console.log('  ',q+'x',m.split(':').pop(),'max',x.off[1],'every',x.off[2],x.off[3],'free',JSON.stringify(P.stunfree?P.stunfree(x):0),(x.sp||[]).map(s=>'p'+s.p+' n'+s.n+' '+JSON.stringify(s.dmg)+' '+s.fx.map(f=>f.slice(0,4).join(':')).join(',')).join(' | ').slice(0,230))}}

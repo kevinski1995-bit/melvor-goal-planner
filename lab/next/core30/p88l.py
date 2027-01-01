@@ -1,0 +1,30 @@
+"""p88l (Denkfehler 107): in a plan that is taken over, a step lacks a herb that stands on the plots and is ripe a little later (Herblore 78: 49 herbs, seconds too late). The herbs were fetched from the Merchant for half an hour or hours
+(Summoning 99 and Herblore 78: 1'088 herbs, 2.8 h), although waiting costs nothing: the step goes as far as its herbs last, the next ones come first, and the rest of it follows when the herbs are ripe."""
+import sys
+J=sys.argv[1]; p=J+'/planner.js'; s=open(p).read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+r("if (this.farm !== null && this.leaf[what]) { const y = this.weeded(pl, k, st, what); if (y >= 0) return y }",
+  "if (this.farm !== null && this.leaf[what]) { const y = this.weeded(pl, k, st, what); if (y >= 0) return y; if (this.close && this.pulled_ && g[k] && this.fairly(pl, st, what, amt) > 60) { const q = this.ripens(pl, k, st, what, amt), x = g[k]; if (q !== null) return q; if (x.k === 'do' && x.u[0] === 'sec' && (x.u[3] === 'xp' || x.u[3] === 'mxp') && this.whole_) { const S = this.spent_ ||= new WeakSet(); if (!S.has(x)) { S.add(x); return k } if (!x.u[1] && this.fairly(pl, st, what, amt) > 2 * x.u[2]) { g.splice(k, 1); return k } } } }")
+# a block by time for experience whose herbs run out ended there, and the last block for this skill had to make up for it with other materials that nobody had counted on: it says so now as the ones that make something do (spent_: nothing to be done)
+r("if (u[0] === 'empty' || u[0] === 'sec' && n && !(this.strict && this.strict.has(g)) && !(this.whole_ && u[3] === 'have' && u[2] - sec > Math.max(60, 0.02 * u[2]))) break",
+  "if (u[0] === 'empty' || u[0] === 'sec' && n && !(this.strict && this.strict.has(g)) && !(this.whole_ && u[2] - sec > Math.max(60, 0.02 * u[2]) && (u[3] === 'have' || (u[3] === 'xp' || u[3] === 'mxp') && this.farm !== null && empty >= 0 && this.leaf[empty] && !(this.spent_ && this.spent_.has(g))))) break")
+r("  /* The state with all the plots that are still free before the time t given to herb i.","""  /* Block k lacks amt of herb i, and the plots bring it a little later: the block goes as far as its herbs last, the blocks behind it come first, and the rest follows when it is ripe (fetching the herbs from a thief takes hours, another order costs
+     nothing). Not past a block that counts on what this one brings. Returns the block from which on the plan is played again, or null */
+  ripens(pl, k, st, i, amt) {
+    const g = pl.genes, x = g[k], B = pl.from; if (this.farm === null || !this.leaf[i] || !x || x.k !== 'do' || x.a === 'AGI' || x.h || !/^(have|xp|mxp|sec|fill|pool)$/.test(x.u[0]) || !B || !(B.snap.length > B.genes.length)) return null
+    const N = pl.ripe_ ||= new Map(), id = x.a + ' ' + (x.u[0] === 'sec' ? '' : x.u.join()), n = N.get(id) || 0, a = this.act(x.a); if (n > 3 || a.kind === 'combat' || a.kind === 'course') return null; const r = this.rec(st, a, x.c || 0, this.gearFor(st, a, x.c || 0, x.u)), q = r && typeof r !== 'string' ? -this.item(r, i) : 0; if (!(q > 0)) return null
+    const t0 = pl.snap[k][0], has = t => this.plotted(st, i, t), sec = x.u[0] === 'sec'; let d1 = has(t0) / q; for (let z = 0; z < 4; z++) d1 = has(t0 + d1) / q; if (sec) d1 = Math.min(d1, x.u[2]); const h1 = has(t0 + d1), run = Math.min(amt / q, sec ? x.u[2] - d1 : Infinity), got = s => Math.min(1, (has(t0 + d1 + s + 0.98 * run) - h1) / Math.max(1e-9, Math.min(amt, q * run)))      // d1: when the herbs run out, got: the share of the rest (run seconds) that is ripe when it waits for s seconds
+    if (!(run > 1) || got(43200) < 0.5) return null; const at = B.at ||= new Map(B.genes.map((y, n) => [y, n])), outs = new Set(), [kind, to] = sec ? x.u.slice(3) : x.u, own = a.skill, X1 = st.xp[own] + this.xpr(a, r, own) * d1, M1 = a.m >= 0 ? st.mxp[a.m] + r.mxp * d1 : 0, xp = kind === 'xp' && to === own; for (const [o] of a.out || NONE_) outs.add(o); if (kind === 'have') outs.add(to)
+    let s = 0, j = k + 1, top = xp && !sec ? x.u[2] : 0, best = null; const pass = []; for (; j < g.length && s < 43200 && !(best && best[0] > 0.999); j++) {
+      const z = g[j], b = at.get(z), u = z.k === 'do' ? z.u[0] === 'sec' ? z.u.slice(3) : z.u : NONE_; if (b === undefined || b >= B.genes.length) { if (z.k === 'do') break; pass.push(z); continue } const d = B.snap[b + 1][0] - B.snap[b][0]; let y = z
+      if (z.k === 'do' && z.u[0] !== 'sec') { if (u[0] === 'goal' || u[0] === 'mxp' && u[1] === a.m) break; if (u[0] === 'xp' && u[1] === own) { if (!xp) break; top = Math.max(top, u[2]); y = { ...z, u: ['sec', 0, Math.max(1, d), 'xp', own] }; at.set(y, b) } }      // (it goes on for as long as it was meant to, and the rest of block k gets its end)
+      if (u[0] === 'have' && outs.has(u[1]) || (B.uses[b] || NONE_).some(v => outs.has(v) && B.snap[b][1].items[v] - B.snap[b + 1][1].items[v] > 1e-6)) break; const hear = this.hear_, l = this.hear_ = []; try { this.play(this.copy(B.snap[b][1]), B.snap[b][0], { ...z }, b, Infinity, null) } catch (e) { if (!(e instanceof Short)) throw e } finally { this.hear_ = hear }
+      if (l.some(v => v[0] === 0 ? v[1] === own && v[2] > X1 : v[0] === 1 ? v[1] === a.m && v[2] > M1 : v[0] === 2 && outs.has(v[1]))) break; s += d; pass.push(y); if (d > 1) { const f = got(s); if (!best || f > best[0] + 0.01) best = [f, pass.length, top] }
+    }
+    if (!best || best[0] < 0.5) return null; N.set(id, n + 1); this.stat.ripens = (this.stat.ripens || 0) + 1; const end = best[2] ? ['xp', own, best[2]] : sec ? ['sec', x.u[1], Math.max(1, x.u[2] - d1), ...x.u.slice(3)] : x.u, rest = end === x.u ? x : { ...x, u: end }; if (rest !== x && at.has(x)) at.set(rest, at.get(x))
+    g.splice(k, 1 + best[1], ...(d1 > 60 ? [{ ...x, u: ['sec', 0, 0.998 * d1, ...(sec ? x.u.slice(3) : /^(have|xp|mxp|pool)$/.test(x.u[0]) ? x.u.slice(0, 2) : [])] }] : []), ...pass.slice(0, best[1]), rest); return k
+  }
+  /* The state with all the plots that are still free before the time t given to herb i.""")
+open(p,'w').write(s)

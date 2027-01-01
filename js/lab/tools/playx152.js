@@ -1,0 +1,12 @@
+/* what reseed asks for and what comes of it, plan cut at K: PLAYB=<plan> K= SECS= */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), K = +process.env.K, mk = (state, loot, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = loot === null ? Infinity : loot || 1800; P.t0 = begun || 0; P.reserve = +(process.env.RES || 1.4); return P }
+  const P0 = mk(d.state, d.plan.loot, d.plan.begun), g0 = d.plan.genes.map(x => WC.from(x)); P0.sure = new WeakSet(g0.filter(x => x.k === 'slots')); const p0 = P0.plan(g0); P0.slims = false; if (!P0.repair(p0, Infinity, 0, 0)) return out('does not play')
+  const m = cut(P0, p0, K, 0, false, d.state), P = mk(m.state, m.limit, p0.snap[K][0]); out('rest', ((p0.T - p0.snap[K][0]) / H).toFixed(2))
+  P.estimate(); const g = m.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); P.fresh_ = true; P.whole_ = true; P.temp = 16; P.until = Date.now() + 60000; const q = P.loan(P.plan(P.stale(g, P.start_, false)).genes); if (!q) return out('no loan'); if (!P.repair(q, Infinity, 0, 2500)) return out('not mended'); out('mended', (q.T / H).toFixed(2))
+  const seedling = P.seedling, repair = P.repair; P.seedling = function (z, st, n) { const r = seedling.call(this, z, st, n); out('  seedling', T.items[z.i ?? 0], 'for', n.toFixed(0), 'herbs:', r, 'saved', this.saved(z)); return r }
+  P.repair = function (p, limit, from, fixes, fresh) { const t = Date.now(), n = p.genes.filter(x => x.k === 'sow').map(x => T.items[x.i].split(':')[1] + ' ' + x.n + '@' + p.genes.indexOf(x)), v = repair.apply(this, arguments); if (n.length || limit > 1e12) out('  repair', n.join(' '), 'limit', limit > 1e12 ? '-' : (limit / H).toFixed(2), '->', v, (p.T / H).toFixed(2), 'fixes', fixes, Date.now() - t, 'ms', v ? '' : JSON.stringify(p.genes.filter(x => x.k === 'do').length)); return v }
+  const r = P.reseed(q, null, +(process.env.SECS || 3)); out('reseed', (r.T / H).toFixed(2)); P.repair = repair
+  const i = T.items.findIndex(x => x.endsWith(':' + (process.env.HERB || 'Poraxx_Herb'))), f = P.farm.of.get(i)
+  for (const n of [1, 2, 3, 5, 8, 12, 18]) for (const b of [0, 5]) { const N = P.now(P.snapAt ? P.start_ : q.snap[b][1], f.seed, n); out('  ', n, 'seeds at block', b, 'cost', (N / 60).toFixed(1), 'min') }
+}

@@ -1,0 +1,6 @@
+'use strict'
+// stat.js <js/> <plans,..>: how often the short form of a fight leaves out the best outfit
+const [, , J, L] = process.argv, fs = require('fs'), path = require('path'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T); global.STAT = {}
+for (const F of L.split(',')) { const d = JSON.parse(fs.readFileSync(F)), g = d.goal || path.basename(F, '.json'); if (!T.goals[g]) { console.log('no goal', g); continue } const P = new Search(T, T.goals[g], 1); if (d.loot !== undefined) P.loot = d.loot ?? Infinity; const p = P.plan(d.genes.map(x => C.from(x))); let e = ''; try { P.simulate(p) } catch (x) { e = x.kind + ' ' + x.k } console.log(g, e || (p.T / 3600).toFixed(2)) }
+for (const [k, e] of Object.entries(global.STAT)) { console.log(k, 'gearUps', e.n); for (const [w, q] of Object.entries(e.W)) console.log('   within', w, 'asks', (q[0] / e.n).toFixed(2), 'mean loss', (100 * q[1] / e.n).toFixed(3) + ' %', 'over 1 %:', q[2], 'over 10 %:', q[3]) }
+(global.BAD || []).sort((a, b) => b[0] - a[0]).slice(0, +(process.env.N || 12)).forEach(z => console.log(z[0].toFixed(3), z[1].replace(/melvor.:/g, ''), 't' + z[2], z[3].replace(/melvor.:/g, '').slice(0, 50), '::', z[4]))

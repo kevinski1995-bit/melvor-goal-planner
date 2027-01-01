@@ -1,0 +1,12 @@
+/* each fix of the repair of a plan cut at K, as the worker does it: the step that lacks something and the steps put in for it with ALL their fields (way to dress, easy, food, reserve), what the shortage says (spare: how much longer without it), and the time the step takes before and after. AT=<k,k> only these steps, N=<fixes> */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), K = +process.env.K, AT = (process.env.AT || '').split(',').filter(Boolean).map(Number), MAX = +(process.env.N || 1e9)
+  const mk = (state, loot, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = loot === null ? Infinity : loot || 1800; P.t0 = begun || 0; P.reserve = +(process.env.RES || 1.4); return P }
+  const P0 = mk(d.state, d.plan.loot, d.plan.begun), g0 = d.plan.genes.map(x => WC.from(x)); P0.sure = new WeakSet(g0.filter(x => x.k === 'slots')); const p0 = P0.plan(g0); if (!P0.repair(p0, Infinity, 0, 0)) return out('does not play')
+  const m = cut(P0, p0, K, 0, false, d.state), P = mk(m.state, m.limit, p0.snap[K][0]); P.estimate(); let n = 0
+  const full = x => { const o = {}; for (const k in x) if (!/^(note|rank)$/.test(k) && x[k] !== undefined && x[k] !== 0 && typeof x[k] !== 'object') o[k] = x[k]; return JSON.stringify(WC.to(x)).slice(0, 420) + ' ' + JSON.stringify(o).slice(0, 200) }
+  const fix = P.fix; P.fix = function (pl, e, ...l) {
+    const at = pl.genes[e.k], old = new Set(pl.genes), r = fix.call(this, pl, e, ...l); n++; if (n <= MAX && (!AT.length || AT.includes(e.k))) { const nm = i => T.items[i] || i
+      out('FIX', n, 'k', e.k, e.kind, e.kind === 'item' ? nm(e.what) : e.what, +(+e.amt || 0).toFixed(2), 'spare', e.spare === undefined ? '-' : (e.spare / H).toFixed(2) + ' h', 'side', JSON.stringify(e.side || null).slice(0, 200), 'raw', e.raw, '=>', r); out('   was', full(at)); pl.genes.forEach((x, k) => { if (!old.has(x)) out('   new', k, full(x)) }) } return r }
+  const g = m.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); P.fresh_ = true; P.whole_ = true; P.temp = 16; P.until = Date.now() + 30000; const q = P.loan(P.plan(P.stale(g, P.start_, false)).genes); if (!q) return out('no loan'); const ok = P.repair(q, Infinity, 0, 2500); out('mended', ok, ok ? (q.T / H).toFixed(2) : '', n, 'fixes')
+}

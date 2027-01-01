@@ -1,0 +1,5 @@
+Der Rechenkern für 0.5.43 liest jetzt das Einkommen aus Township (Branch release-0.5.43, Commit @COMMIT@, der Mod-Thread baut und testet ihn).
+So liest er es: state.income = [[Sekunde ab jetzt, GP pro Stunde], …], aufsteigend nach Sekunde. Ein Wert gilt, bis der nächste beginnt, der letzte bis zum Ende des Plans. Fehlt das Feld oder ist es leer, rechnet er wie bisher.
+Worauf es ankommt: Bitte nur GP melden, die wirklich beim Spieler landen, also nach Reparaturen und den eigenen Käufen der Stadt. Im Zweifel lieber etwas zu wenig, denn mit zu viel plant er Käufe, die dann nicht gehen. Ändert sich das Einkommen, genügt es, beim nächsten normalen Neuplanen die neue Liste zu schicken.
+Was es bringt (nachgebauter Spielstand, "Alle Skills 99", 0.1M GP/h ab jetzt, 0.3M ab 10 h, 0.8M ab 50 h, später 1.5M): 1'418 statt 1'451 h. Der Plan lässt dann Steps weg, die nur Geld bringen, und kauft früher.
+Dein Feld b.hold je Block steht seit 0.5.39 drin. Du brauchst nichts umzubauen, ausser die Liste stimmt so nicht mit dem überein, was ihr heute sendet.

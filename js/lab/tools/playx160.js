@@ -1,0 +1,8 @@
+/* the candidates of gearUp for one monster of a dungeon: block K, MON=<id part>. Needs the env GLOG read by arms.js of a debug build; here gearUp is wrapped and its real is told apart */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.reserve = +(process.env.RES || 1)
+  const g0 = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g0.filter(x => x.k === 'slots')); const p0 = P.plan(g0); P.slims = false; if (!P.repair(p0, Infinity, 0, +(process.env.FIX || 0))) return out('does not play')
+  const nm = x => T.items[x] ? T.items[x].split(':')[1] : x, k = +process.env.K, st = P.copy(p0.snap[k][1]), x = p0.genes[k], a = P.act(x.a), gu = P.gearUp; out(a.key)
+  P.gearUp = function (...z) { const real = z[13], b = z[0], hit = (b.key || '').includes(process.env.MON || 'Ragnar'); if (!hit || !real) return gu.apply(this, z); const l = [], r2 = (g, lv, K) => { const v = real(g, lv, K); l.push([v, g.v === undefined ? '' : g.v, g[1].map(e => nm(e.i)).join(' ')]); return v }; z[13] = r2; const g = gu.apply(this, z); out('tank', z[6], 'levels', z[1].join()); for (const y of l) out('   real', y[0].toFixed(3), 'tell', y[1] === '' ? '' : y[1].toFixed(3), y[2]); return g }
+  T.reg.fights = {}; P.T.reg.fights = {}; P.fights = null; const r = P.fight(st, a, undefined, undefined, undefined, undefined, x.c || 0); out(typeof r === 'string' ? r : 'aps ' + r.aps.toPrecision(4))
+}

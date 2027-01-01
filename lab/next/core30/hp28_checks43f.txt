@@ -1,0 +1,8 @@
+
+### Geprüft (1.1.2027)
+- GEGEN DEN KERN AUS 0.5.39 (Cloud, cmp93o, 58 Listen mit je zwei Startzahlen, Stand bis Denkfehler 98): Dauer -0.87 % ± 0.43, Rücksprünge 9.1 -> 8.7, mittlere Zeit bis zu einem Ziel 300.0 -> 295.5 h, erster Plan 7.1 -> 7.6 s, immer ein Plan.
+- MITTEN IM SPIEL (Cloud, cmp95, 217 Pläne an 3'572 neuen Stellen, Stand bis 111): im Mittel 0.86 % kürzer als der alte Rest (cmp94 mit dem Stand bis 103: 0.60 %), 44 Stellen über 1 % länger, 2 über 5 %. An 5 Stellen einer einzigen Liste kein Plan: das war 112. (Vergleich läuft)
+- DURCHGESPIELT (Cloud, cmp95h, 112 Fälle, Stand bis 111, nach jedem Teil neu geplant): 163 Stellen ohne Zufall im Mittel 0.92 % kürzer als geplant (2 über 1 %, keine über 2.1 %), 157 mit Zufall 1.18 % kürzer.
+- 16 ZIELE (msgrun.js, die Nachricht des Mods): von Grund auf 355.7 -> 348.6 h, mitten im Plan 377.9 -> 367.5 h, erster Plan nach 8.2 und 4.9 s.
+- 79 LISTEN MIT MEHREREN ZIELEN (`mixes` in firsts.json), zweimal 700 s je Liste: zusammen 41'101 -> 39'963 h.
+- GESPEICHERTE PLÄNE: 379 Einzelziele angepasst und nachgesucht 98'851 -> 97'387 h, 301 davon nochmals um 503 h kürzer, 895 Pläne ohne Steps, die nichts zu tun hatten. Alle 2'298 mit dem Kern nachgespielt: 2'258 spielen wie gespeichert, 2 etwas kürzer, 38 brauchen in einem neuen Prozess einen Bank Slot früher und sind danach gleich lang.
