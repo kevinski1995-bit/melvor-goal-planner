@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T02:11",
- "stage": "check",
+ "time": "2027-01-01T02:16",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 2.5,
- "free": 10.8,
+ "jobs": 1,
+ "load": 5.6,
+ "free": 7.6,
  "plans": [
-  "01:05:23 item_Poison_Virulence_Ring 989.157 -> 987.126 h 532 blocks 28 | stretch 1.85/21 tidy 0.09/15 coins 0.05/15 later 0.03/3 looks 0.00/8 relay 0.00/8 guards 0.00/1 kitchen 0.00/0 omit 0.00/15 unload 0.00/12 invest 0",
-  "01:05:52 all99      1457.297 -> 1457.283 h 1035 blocks 224 | stretch 0.01/135 trim 0.00/3 kitchen 0.00/22 later 0.00/70 coins 0.00/16 looks 0.00/75 forgo 0.00/61 tidy 0.00/75 sooner 0.00/75 invest 0.00/81 omit 0.00/55 ho",
-  "01:06:44 mast_FISHERMAN50 14.044 -> 14.019 h 46 blocks 1585  14.0"
+  "02:13:37 round 0: 594 goals, 30 s each",
+  "02:14:32 mast_Famished_Potion50 40.182 -> 40.168 h 126 blocks 204  40.2",
+  "02:16:19 item_Shield_Of_Ranged_Power 1216.637 -> 1211.568 h 632 blocks 0 | trim 0.10/7 kitchen 0.03/1 looks 0.00/15 guards 0.00/2 forgo 0.00/25 hoist 0.00/20 omit 0.00/15 sooner 0.00/15 coins 0.00/15 relay 0.00/9 tidy 0."
  ]
 }
