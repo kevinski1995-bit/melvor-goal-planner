@@ -236,7 +236,7 @@ export function createUI({ S, G, X, A, act, farm, town, showBar, guide }) {
     const e = l.next, x = l.wait.reduce((a, b) => (!a || b[2] > a[2] ? b : a), null), z = l.start
     return {
       what: !l.on ? '' : !e ? t(l.busy ? 'tw_busy' : 'tw_all') : t('tw_build', { b: e.b.name, x: e.x.name }),
-      why: !e || !l.on ? '' : x ? t('tw_wait', { n: num(Math.ceil(x[1])), r: x[0].name }) + (x[2] < Infinity ? ` (${t('in', { x: dur(Math.ceil(x[2] / 3600) * 3600) })})` : '') : l.gp > 0 ? t('tw_gp', { n: num(Math.ceil(l.gp)) }) : '',
+      why: !e || !l.on ? '' : x ? t('tw_wait', { n: num(Math.ceil(x[1])), r: x[0].name }) + (x[2] < Infinity ? ` (${t('in', { x: dur(Math.ceil(x[2] / 3600) * 3600) })})` : '') : l.gp > 0 ? t(l.safe > 0 ? 'tw_gps' : 'tw_gp', { n: num(Math.ceil(l.gp)), r: num(l.safe || 0) }) : '',
       now: t('tw_now', { l: l.level, p: num(l.pop), h: num(Math.round(l.health)) }), rate: t('tw_rate', { n: num(Math.round(l.net)) }), book: l.on || l.spent ? t('tw_book', { a: num(Math.round(l.spent)), b: num(Math.round(l.earned)), c: num(Math.round(l.pot)) }) : '',
       own: z ? z.idle ? t('tw_idle', { n: num(Math.round(town.GIFT / town.WEALTH)) }) : t('tw_self', { m: town.SLOW * 100, x: z.slow === null ? '' : z.slow > town.SLOW ? t('tw_slow', { p: num(Math.ceil(z.slow * 100)) }) : z.short > 0 ? t('tw_short', { n: num(Math.ceil(z.short)) }) : '' }) : l.took && Date.now() - l.took < 7 * 864e5 ? t('tw_took', { n: num(town.GIFT), d: new Date(l.took).toLocaleString() }) : '',
       due: l.due > 0 ? t('tw_due', { n: num(l.due) }) : '',
