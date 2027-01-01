@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T00:19",
+ "time": "2027-01-01T00:24",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.6,
+ "load": 4.9,
  "free": 5.2,
  "plans": [
-  "00:17:01 all99      1454.398 -> 1453.553 h 1013 blocks 68 | tidy 0.65/75 forgo 0.16/75 later 0.03/75 stretch 0.01/78 omit 0.00/44 hoist 0.00/66 sooner 0.00/76 coins 0.00/6 guards 0.00/12 looks 0.00/75 relay 0.00/18 inves",
-  "00:17:20 mast_PitJump99 49.227 -> 49.227 h 44 blocks 1499",
-  "00:17:32 range10    0.355 -> 0.355 h 10 blocks 2243"
+  "00:21:28 all70      264.457 -> 264.386 h 451 blocks 436 | tidy 0.07/233 omit 0.00/56 stretch 0.00/127 coins 0.00/8 guards 0.00/3 forgo 0.00/37 kitchen 0.00/2 looks 0.00/125 hoist 0.00/13 later 0.00/4 sooner 0.00/70 unloa",
+  "00:21:50 range30    2.321 -> 2.321 h 14 blocks 3094  2.3",
+  "00:22:39 range40    4.957 -> 4.957 h 38 blocks 2005 near 6.2"
  ]
 }
