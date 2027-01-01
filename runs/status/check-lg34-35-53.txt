@@ -1,0 +1,6 @@
+0 2027-01-01T05:27:40 machine 2
+HOP95 hard7 1 93 602
+STAGES 4.1 s first 651.49 | 7.3 s first 646.55 | 40.7 s better 510.43 | 52.6 s better 502.96 | 64.8 s better 502.28 | 67 s done 499.38
+g1 real29b_fk | Herblore 99 + Attack 70 + Agility 90 + Fletching 80 + Prayer 80 | first slots 68>69>92>98 4.1 s 651.5 h, 6 plans, 499.4 h 184 steps (of the first 20: 1 under a minute, 0 twice) | 2: 491.4 -> 490.3 (3.3 s) | 3*: 490.1 -> 480.1 (3 s) | in 72*: 426.6 -> 428.1 (3.4 s) | in 1!: 427.9 -> 427.6 (4.3 s) | 133 s
+FOUND in 748 steps: [["same twice",8],["collects too much",16],["earns too much",5],["trains more than needed",21],["bought for nobody",1],["made for nobody",1],["sold, then collected",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.48 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.1 s, anew 4.3 s, 134 s of CPU
