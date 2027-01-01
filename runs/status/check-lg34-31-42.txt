@@ -1,0 +1,12 @@
+0 2027-01-01T03:40:20 machine 8
+HOP93 s99 6 82 579
+STAGES 13.2 s first 471.20 | 54.9 s better 347.17 | 57.2 s done 346.95
+g6 real29b_fk | Summoning 99 + Herblore 60 + Magic 75 + Firemaking 90 + Smithing 85 | first slots 68>74>84 13.2 s 471.2 h, 3 plans, 347.0 h 171 steps (of the first 20: 1 under a minute, 0 twice) | 3!: 346.8 -> 344.5 (8.5 s) | 1!: 344.1 -> 361.6 (11.4 s) | 118*: 101.0 -> 92.1 (1.3 s) | 1: 91.1 -> 91.0 (1.5 s) | 122 s
+FOUND in 595 steps: [["same twice",21],["tiny step",1],["collects too much",4],["sold, then collected",4],["trains more than needed",15],["made for nobody",3],["earns too much",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -2.26 %, small steps 1, played after a repair 0, twice 0, slowest first plan 13.2 s, anew 11.4 s, 124 s of CPU
+HOP93 kk1 6 88 579
+CHAP ["fill4",310.45,91.1,"rest late"]
+STAGES 6.5 s first 311.12 | 22.5 s better 310.45 | 33.8 s done 310.44
+g6 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Firemaking 99 | first slots 68>74>81>82>83 6.5 s 311.1 h, 3 plans, 310.4 h 228 steps (of the first 20: 1 under a minute, 6 twice) | 3*: 310.3 -> 310.7 (4.3 s) | in 81*: 287.8 -> 289.7 (6 s) | in 7*! slots 83>89: 288.3 -> 311.4 (8.7 s) | 188*: 245.9 -> 240.7 (2.5 s) | 145 s
+FOUND in 925 steps: [["same twice",73],["sold, then collected",10],["gloves in stock",2],["tiny step",1],["collects too much",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.33 %, small steps 1, played after a repair 0, twice 6, slowest first plan 6.5 s, anew 8.7 s, 147 s of CPU
