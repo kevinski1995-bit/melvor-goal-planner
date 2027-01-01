@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T04:00",
- "stage": "check",
+ "time": "2027-01-01T04:05",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.6,
- "free": 14.1,
+ "load": 5.4,
+ "free": 7.8,
  "plans": [
-  "03:29:54 str80      51.492 -> 51.492 h 102 blocks 858",
-  "03:30:33 mast_FreezingTrap50 34.298 -> 34.264 h 58 blocks 657  34.3",
-  "03:30:43 def10      0.288 -> 0.288 h 9 blocks 8322 near 0.3"
+  "04:04:48 def70      32.944 -> 32.944 h 100 blocks 198",
+  "04:05:21 mast_Gentle_Hands_Potion50 33.291 -> 33.237 h 110 blocks 136",
+  "04:05:23 hp20       1.362 -> 1.362 h 15 blocks 3778  1.4"
  ]
 }
