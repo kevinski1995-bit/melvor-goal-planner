@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T06:30",
- "stage": "check",
+ "time": "2027-01-01T06:35",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 3.9,
- "free": 13.8,
+ "load": 5.6,
+ "free": 8.6,
  "plans": [
-  "05:09:44 astro90    71.012 -> 71.012 h 9 blocks 28702 | later 0.00/0 guards 0.00/0 forgo 0.00/0 looks 0.00/0 tidy 0.00/0 anneal 0.00/27 trim 0.00/0 omit 0.00/0 unload 0.00/0 invest 0.00/30 strive 0.00/46 kitchen 0.00/0 r",
-  "05:09:53 summ40     5.795 -> 5.793 h 41 blocks 818",
-  "05:10:15 item_Ranged_Strength_Potion_III 15.623 -> 15.338 h 105 blocks 135"
+  "06:34:24 summ60     21.367 -> 21.359 h 50 blocks 1131  21.4",
+  "06:35:11 summ70     38.135 -> 38.130 h 54 blocks 1976 near 42.0",
+  "06:35:52 item_Ranged_Strength_Potion_IV 90.239 -> 89.998 h 141 blocks 627 | stretch 0.14/36 coins 0.04/9 tidy 0.03/19 trim 0.02/1 sooner 0.01/15 kitchen 0.01/0 relay 0.00/3 invest 0.00/15 omit 0.00/11 hoist 0.00/4 unload"
  ]
 }
