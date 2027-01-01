@@ -1,0 +1,66 @@
+0 2027-01-01T05:19:27 machine 4
+CUTG95 hb_1_132 602
+STAGES 3 s first 116.19 | 24.6 s better 116.07 | 30.3 s done 116.07
+g1 st29_fk | Herblore 85 | first 3 s 116.2 h, 3 plans, 116.1 h 69 steps (of the first 20: 0 under a minute, 5 twice) | 31 s
+plan true 116.07 h 254 genes waits 23 30 46 50 63 76 117 134 228
+K 15 rest 110.71 loan 110.42 mended 110.65 reseed 110.65 0 ms whilst 110.65 shed 110.65 0 ms  waits 9 -> 9 1072 ms ok 110.65
+K 30 rest 101.98 loan 101.65 mended 101.66 reseed 101.66 0 ms whilst 101.66 shed 101.66 0 ms  waits 8 -> 8 621 ms ok 101.66
+K 45 rest 99.62 loan 99.47 mended 99.63 reseed 99.63 0 ms whilst 99.63 shed 99.63 0 ms  waits 7 -> 7 526 ms ok 99.63
+K 60 rest 94.56 loan 94.53 mended 94.53 reseed 94.53 0 ms whilst 94.53 shed 94.53 0 ms  waits 5 -> 5 372 ms ok 94.53
+K 75 rest 89.81 loan 89.59 mended 89.94 reseed 89.94 0 ms whilst 89.65 shed 89.65 0 ms  waits 5 -> 4 729 ms ok 89.65
+K 90 rest 87.67 loan 87.45 mended 87.80 reseed 87.80 0 ms whilst 87.51 shed 87.51 0 ms  waits 4 -> 3 428 ms ok 87.51
+K 105 rest 87.67 loan 87.45 mended 87.80 reseed 87.80 0 ms whilst 87.51 shed 87.51 0 ms  waits 4 -> 3 392 ms ok 87.51
+K 120 rest 71.40 loan 71.19 mended 71.63 reseed 71.63 4 ms whilst 71.27 shed 71.27 0 ms  waits 3 -> 2 248 ms ok 71.27
+K 135 rest 66.46 loan 66.25 mended 66.72 reseed 66.72 0 ms whilst 66.33 shed 66.33 0 ms  waits 2 -> 1 240 ms ok 66.33
+K 150 rest 55.47 loan 55.47 mended 55.47 reseed 55.47 0 ms whilst 55.47 shed 55.47 0 ms  waits 1 -> 1 135 ms ok 55.47
+K 165 rest 55.47 loan 55.47 mended 55.47 reseed 55.47 0 ms whilst 55.47 shed 55.47 0 ms  waits 1 -> 1 128 ms ok 55.47
+K 180 rest 55.47 loan 55.47 mended 55.47 reseed 55.47 0 ms whilst 55.47 shed 55.47 0 ms  waits 1 -> 1 97 ms ok 55.47
+K 195 rest 55.47 loan 55.47 mended 55.47 reseed 55.47 1 ms whilst 55.47 shed 55.47 0 ms  waits 1 -> 1 97 ms ok 55.47
+K 210 rest 55.47 loan 55.47 mended 55.47 reseed 55.47 0 ms whilst 55.47 shed 55.47 0 ms  waits 1 -> 1 99 ms ok 55.47
+K 225 rest 55.47 loan 55.47 mended 55.47 reseed 55.47 0 ms whilst 55.47 shed 55.47 0 ms  waits 1 -> 1 145 ms ok 55.47
+K 240 rest 4.87 loan 4.87 mended 4.87 reseed 4.87 0 ms whilst 4.87 shed 4.87 0 ms  waits 0 -> 0 0 ms ok 4.87
+SUM 16 cuts, 5 shorter, 0 with more seeds; mended 0.05 % -> whilst -0.08 % longer than the rest, with shed -0.08 %, 333 ms each
+CUTG95 kk1_2_132 602
+STAGES 4.7 s first 368.32 | 33.3 s done 368.39
+g2 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100
+plan true 368.39 h 446 genes waits 
+K 26 rest 356.71 loan 356.98 mended 357.01 reseed 357.01 4 ms whilst 357.01 shed 357.01 0 ms  waits 0 -> 0 0 ms ok 357.01
+K 52 rest 346.60 loan 346.61 mended 346.63 reseed 346.63 0 ms whilst 346.63 shed 346.63 0 ms  waits 0 -> 0 0 ms ok 346.63
+K 78 rest 334.90 loan 334.84 mended 334.87 reseed 334.87 0 ms whilst 334.87 shed 334.87 0 ms  waits 0 -> 0 0 ms ok 334.87
+K 104 rest 322.59 loan 323.88 mended 324.22 reseed 324.22 1 ms whilst 324.22 shed 323.49 3576 ms 324.22>324.22>324.22>323.88>323.88>323.87>323.87>323.87>323.84>323.84>323.84>323.84>323.49, recover 323.49 3576 waits 0 -> 0 0 ms ok 324.22
+K 130 rest 308.56 loan 308.95 mended 308.98 reseed 308.98 1 ms whilst 308.98 shed 308.98 0 ms  waits 0 -> 0 0 ms ok 308.98
+K 156 rest 304.67 loan 304.87 mended 304.99 reseed 304.99 0 ms whilst 304.99 shed 304.99 0 ms  waits 0 -> 0 2 ms ok 304.99
+K 182 rest 294.14 loan 294.53 mended 294.56 reseed 294.56 0 ms whilst 294.56 shed 294.56 0 ms  waits 0 -> 0 0 ms ok 294.56
+K 208 rest 284.67 loan 285.14 mended 285.17 reseed 285.17 0 ms whilst 285.17 shed 285.17 0 ms  waits 0 -> 0 0 ms ok 285.17
+K 234 rest 281.07 loan 281.08 mended 281.17 reseed 281.17 0 ms whilst 281.17 shed 281.17 0 ms  waits 0 -> 0 0 ms ok 281.17
+K 260 rest 253.42 loan 253.84 mended 253.84 reseed 253.84 0 ms whilst 253.84 shed 253.84 0 ms  waits 0 -> 0 0 ms ok 253.84
+K 286 rest 215.45 loan 216.12 mended 216.12 reseed 216.12 0 ms whilst 216.12 shed 216.06 1769 ms 216.12>216.12>216.06>216.06>216.06>216.06>216.06>216.06>216.06>216.06>216.06>216.06>216.06, recover 216.06 1769 waits 0 -> 0 0 ms ok 216.12
+K 312 rest 177.36 loan 177.85 mended 177.85 reseed 177.85 0 ms whilst 177.85 shed 177.57 945 ms 177.85>177.85>177.77>177.57, recover 177.57 945 waits 0 -> 0 0 ms ok 177.85
+K 338 rest 147.02 loan 147.51 mended 147.51 reseed 147.51 0 ms whilst 147.51 shed 147.32 224 ms 147.51>147.51>147.32, recover 147.32 224 waits 0 -> 0 0 ms ok 147.51
+K 364 rest 139.50 loan 139.45 mended 139.45 reseed 139.45 0 ms whilst 139.45 shed 139.45 0 ms  waits 0 -> 0 0 ms ok 139.45
+K 390 rest 127.23 loan 127.26 mended 127.26 reseed 127.26 0 ms whilst 127.26 shed 127.26 0 ms  waits 0 -> 0 0 ms ok 127.26
+K 416 rest 117.30 loan 117.79 mended 117.80 reseed 117.80 0 ms whilst 117.80 shed 117.80 181 ms 117.80>117.80>117.80>117.80>117.80>117.80>117.80>117.80>117.80>117.80>117.80>117.80>117.80, recover 117.80 181 waits 0 -> 0 0 ms ok 117.80
+K 442 rest 12.85 loan 12.85 mended 12.85 reseed 12.85 0 ms whilst 12.85 shed 12.85 0 ms  waits 0 -> 0 0 ms ok 12.85
+SUM 17 cuts, 0 shorter, 0 with more seeds; mended 0.16 % -> whilst 0.16 % longer than the rest, with shed 0.13 %, 0 ms each
+CUTG95 dark3_7_132 602
+STAGES 16.8 s first 1170.81 | 25.1 s first 1192.38 | 34.7 s better 1168.99 | 68.9 s done 1162.44
+g7 full29_fk | 5x Impending_Darkness | first slots 68>69>70>71>72>73>74>75>76>77>78>79>90>111>137 16.8 s 1170.8 h, 4 plans, 1162.4 h 472 steps (of the first 20: 0 under a minute, 11 twice) | 69 s
+plan true 1162.44 h 634 genes waits 106 112 114 119 132 143 145 181 219 241
+K 37 rest 1145.29 loan 1143.98 mended 1144.16 reseed 1144.16 0 ms whilst 1144.16 shed 1144.16 0 ms  waits 9 -> 9 7517 ms ok 1144.16
+K 74 rest 1131.49 loan 1131.71 mended 1131.71 reseed 1131.71 2 ms whilst 1131.71 shed 1131.71 0 ms  waits 10 -> 10 8509 ms ok 1131.71
+K 111 rest 1087.01 loan 1084.15 mended 1085.12 reseed 1085.12 0 ms whilst 1085.12 shed 1085.12 0 ms  waits 9 -> 9 7601 ms DOES NOT PLAY ALONE
+K 148 rest 1076.74 loan 1076.79 mended 1077.22 reseed 1077.22 0 ms whilst 1077.22 shed 1077.22 0 ms  waits 3 -> 3 8305 ms DOES NOT PLAY ALONE
+K 185 rest 1065.94 loan 1066.00 mended 1066.42 reseed 1066.42 0 ms whilst 1066.42 shed 1066.42 0 ms  waits 2 -> 2 7480 ms DOES NOT PLAY ALONE
+K 222 rest 1051.66 loan 1051.85 mended 1051.84 reseed 1051.84 0 ms whilst 1051.84 shed 1051.84 0 ms  waits 1 -> 1 9644 ms ok 1051.84
+K 259 rest 857.13 loan 856.89 mended 856.90 reseed 856.90 0 ms whilst 856.90 shed 856.90 0 ms  waits 0 -> 0 0 ms ok 856.90
+K 296 rest 849.44 loan 849.32 mended 849.32 reseed 849.32 0 ms whilst 849.32 shed 849.32 0 ms  waits 0 -> 0 0 ms ok 849.32
+K 333 rest 845.18 loan 845.12 mended 845.12 reseed 845.12 0 ms whilst 845.12 shed 845.12 0 ms  waits 0 -> 0 0 ms ok 845.12
+K 370 rest 817.89 loan 818.63 mended 821.17 reseed 821.17 0 ms whilst 821.17 shed 820.75 3141 ms 821.17>821.17>821.17>821.17>821.16>821.15>820.75>820.75>820.75>820.75>820.75>820.75>820.75, recover 820.75 3141 waits 0 -> 0 0 ms ok 821.17
+K 407 rest 772.52 loan 768.16 mended 769.73 reseed 769.73 0 ms whilst 769.73 shed 769.73 0 ms  waits 0 -> 0 0 ms ok 769.73
+K 444 rest 714.98 loan 701.55 mended 701.79 reseed 701.79 4 ms whilst 701.79 shed 701.79 0 ms  waits 0 -> 0 0 ms ok 701.79
+K 481 rest 543.60 loan 545.45 mended 556.25 reseed 556.25 0 ms whilst 556.25 shed 555.14 4133 ms 556.25>556.25>556.25>556.25>556.13>555.15>555.15>555.15>555.15>555.15>555.15>555.14>555.14, recover 555.14 4133 waits 0 -> 0 0 ms DOES NOT PLAY
+K 518 rest 171.18 loan 167.98 mended 168.20 reseed 168.20 0 ms whilst 168.20 shed 168.20 0 ms  waits 0 -> 0 0 ms ok 168.20
+K 555 rest 121.14 loan 117.84 mended 118.06 reseed 118.06 0 ms whilst 118.06 shed 118.06 0 ms  waits 0 -> 0 0 ms ok 118.06
+K 592 rest 107.23 loan 105.92 mended 105.98 reseed 105.98 0 ms whilst 105.98 shed 105.98 0 ms  waits 0 -> 0 0 ms ok 105.98
+K 629 rest 13.21 loan 13.17 mended 13.17 reseed 13.17 0 ms whilst 13.17 shed 13.17 0 ms  waits 0 -> 0 0 ms ok 13.17
+SUM 17 cuts, 0 shorter, 0 with more seeds; mended -0.32 % -> whilst -0.32 % longer than the rest, with shed -0.33 %, 2886 ms each
