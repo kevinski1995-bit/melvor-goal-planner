@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T04:33",
- "stage": "check",
+ "time": "2027-01-01T04:38",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 9.4,
- "free": 10.9,
+ "jobs": 1,
+ "load": 6.2,
+ "free": 10.7,
  "plans": [
-  "01:07:40 all99m     5875.469 -> 5875.224 h 2965 blocks 30 | ladder 0.12/75 stretch 0.06/81 sooner 0.04/75 trim 0.02/76 relay 0.00/0 hoist 0.00/75 invest 0.00/116 later 0.00/77 spread 0.00/77 shift 0.00/75 guards 0.00/77 ",
-  "01:08:03 dung_StrongholdOfTheUndead 7.200 -> 7.200 h 48 blocks 337",
-  "01:08:41 item_Glacia_God_Platelegs 127.713 -> 127.579 h 199 blocks 76 | trim 0.05/4 invest 0.04/15 tidy 0.04/15 strive 0.01/16 forgo 0.00/15 coins 0.00/0 stretch 0.00/19 later 0.00/0 sooner 0.00/16 relay 0.00/4 guards 0."
+  "01:08:41 item_Glacia_God_Platelegs 127.713 -> 127.579 h 199 blocks 76 | trim 0.05/4 invest 0.04/15 tidy 0.04/15 strive 0.01/16 forgo 0.00/15 coins 0.00/0 stretch 0.00/19 later 0.00/0 sooner 0.00/16 relay 0.00/4 guards 0.",
+  "04:37:48 round 0: 594 goals, 30 s each",
+  "04:38:24 dung_StrongholdOfMagic 24.471 -> 24.471 h 74 blocks 78"
  ]
 }
