@@ -1,0 +1,11 @@
+0 2027-01-01T21:52:46 machine 11
+ONRUN ol737 mix40 9 711 900 | 6.3:627.05 13.1:622.58 23.4:565.21 52.7:551.96 82.0:522.57 98.0:460.67 122.8:459.91 128.0:459.90 A353.9:509.33 409.7:458.45 429.5:454.20 448.9:451.58 604.2:451.34 
+onrun.sh: line 3: 17645 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 few2 27 271 110 | PLAN 115.8 s done 444.05 h 431 genes, roomy false | slots 3: | ORD 444.05 h 431 steps 3 goals jumps 18 long 12 mean 360.18 h early 121.80 h | 4.1:493.52 12.5:465.89 55.4:466.41 76.9:451.08 112.5:444.05 115.8:444.05
+ORDER new737 few2 30 270 40 | PLAN 45.1 s done 294.62 h 185 genes, roomy false | slots 55: | ORD 294.62 h 185 steps 4 goals jumps 0 long 0 mean 219.10 h early 0.00 h | 19.1:300.26 28.9:300.20 36.2:297.06 43.5:295.22 45.1:294.62
+ORDER new737 few 16 271 40 | PLAN 74.3 s done 1129.14 h 562 genes, roomy false | slots 15 | ORD 1129.14 h 562 steps 2 goals jumps 6 long 6 mean 724.32 h early 181.48 h | 16.8:1136.31 25.7:1135.19 45.4:1135.19 49.5:1134.85 74.3:1129.14
+ORDER mix737 mix40 22 292 40 | PLAN 46.9 s done 579.72 h 174 genes, roomy false | slots 47: | ORD 579.72 h 174 steps 4 goals jumps 2 long 2 mean 344.32 h early 0.04 h | 13.6:579.29 28.0:579.72 46.9:579.72
+ORDER LB737 lateB 33 601 40 | PLAN 40.1 s done 155.34 h 42 genes, roomy false | slots  | b | ORD 155.34 h 42 steps 1 goals jumps 0 long 0 mean 155.34 h early 0.00 h | 2.9:155.36 40.1:155.34
+ORDER m60_737 mix60b 41 291 40 | PLAN 40.9 s done 90.72 h 36 genes, roomy false | slots  | bu | ORD 90.72 h 36 steps 3 goals jumps 0 long 0 mean 54.97 h early 0.00 h | 5.8:91.18 8.1:91.34 8.8:91.25 14.7:90.72 40.9:90.72
+ORDER nf737 nf31 24 302 40 | PLAN 42.7 s done 142.62 h 89 genes, roomy false | slots 76:6 | ORD 142.62 h 89 steps 1 goals jumps 0 long 0 mean 142.62 h early 0.00 h | 5.6:142.95 11.2:142.77 39.9:142.62 42.7:142.62
+ORDER m62_737 mix60b 55 302 40 | PLAN 41.4 s done 116.08 h 111 genes, roomy false | slots  |  | ORD 116.08 h 111 steps 5 goals jumps 2 long 0 mean 64.28 h early 0.00 h | 7.1:132.14 17.0:128.16 21.8:123.13 34.3:116.08 41.4:116.08
