@@ -1,0 +1,16 @@
+0 2027-01-01T18:27:24 machine 2
+ORDER new698 pairs 2 270 40 | PLAN 44.4 s done 202.74 h 100 genes, roomy false | slots 73: | ORD 202.74 h 100 steps 2 goals jumps 0 long 0 mean 179.95 h early 0.00 h | 5.4:202.90 41.7:202.74 44.4:202.74
+ORDER new698 s99 4 271 40 | PLAN 45.1 s done 310.77 h 165 genes, roomy false | slots 4:6 | ORD 310.77 h 165 steps 5 goals jumps 2 long 0 mean 244.87 h early 0.00 h | 19.4:307.78 35.1:314.45 45.1:310.77
+ORDER mix698 mix40 28 291 40 | PLAN 69.7 s done 410.87 h 542 genes, roomy false | slots 2:6 | ORD 410.87 h 542 steps 3 goals jumps 2 long 2 mean 273.81 h early 0.13 h | 11.9:408.65 31.2:403.56 40.3:411.32 69.7:410.87
+ORDER LB698 lateB 44 601 40 | PLAN 40.1 s done 234.19 h 32 genes, roomy false | slots  | A | ORD 234.19 h 32 steps 1 goals jumps 0 long 0 mean 234.19 h early 0.00 h | 1.9:234.23 40.1:234.19
+ORDER m60_698 mix60b 52 291 40 | PLAN 47.0 s done 174.51 h 126 genes, roomy false | slots 2:6 | ORD 174.51 h 126 steps 4 goals jumps 0 long 0 mean 104.46 h early 0.00 h | 10.0:175.64 20.9:178.32 28.0:175.18 45.8:174.51 47.0:174.51
+ORDER nf698 nf31 30 301 40 | PLAN 40.5 s done 52.61 h 124 genes, roomy false | slots  | b | ORD 52.61 h 124 steps 1 goals jumps 0 long 0 mean 52.61 h early 0.00 h | 5.4:52.61 40.5:52.61
+CMP58 pair99 66 301 s40
+STAGES 9 s first 206.31 | 13 s first 206.01 | 17.9 s better 205.70 | 41.3 s better 205.25 | 43.9 s done 205.25
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 9 s, anew 0 s, 47 s of CPU
+CMP58 pair99 134 301 s40
+STAGES 6.8 s first 365.77 | 44.7 s first 361.10 | 49.7 s first 359.78 | 61.4 s better 356.13 | 70 s done 356.06
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6.8 s, anew 0 s, 73 s of CPU
+CMP58 pair99 202 301 s40
+STAGES 14 s first 297.29 | 25.6 s better 297.02 | 49.5 s done 297.02
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 14 s, anew 0 s, 52 s of CPU
