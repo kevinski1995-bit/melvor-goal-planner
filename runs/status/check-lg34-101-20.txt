@@ -1,0 +1,5 @@
+0 2027-01-01T19:42:06 machine 3
+ONRUN ol715 few2 20 711 900 | 11.7:336.98 50.6:336.82 68.2:303.89 82.3:281.95 102.5:277.74 113.8:272.82 123.3:272.82 A346.8:277.50 
+onrun.sh: line 3: 13214 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ONRUN ol718 few2 20 711 900 | 8.4:336.98 40.3:331.76 59.4:288.36 67.7:288.11 74.0:282.26 94.0:278.84 113.6:277.20 122.0:277.21 A336.8:278.98 397.6:275.25 415.1:272.84 434.0:270.20 503.6:268.47 530.3:268.34 556.5:267.72 576.4:266.93 
+onrun.sh: line 3: 14608 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
