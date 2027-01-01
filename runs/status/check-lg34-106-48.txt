@@ -1,0 +1,11 @@
+0 2027-01-01T21:17:22 machine 28
+ONRUN ol737 mix40 12 711 900 | 6.3:206.31 11.0:206.01 15.8:205.68 34.0:205.26 74.6:205.07 122.0:205.04 197.1:204.90 212.3:204.79 270.7:204.65 A424.9:206.09 458.8:204.52 476.8:204.40 505.8:204.30 
+onrun.sh: line 3: 14152 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 few 0 271 110 | PLAN 114.9 s done 349.98 h 544 genes, roomy false | slots 46 | ORD 349.98 h 544 steps 2 goals jumps 12 long 6 mean 271.45 h early 88.76 h | 2.6:350.07 15.8:350.07 18.6:350.46 88.2:349.99 114.9:349.98
+ORDER new737 few 2 270 40 | PLAN 54.4 s done 260.60 h 317 genes, roomy false | slots 265 | ORD 260.60 h 317 steps 3 goals jumps 0 long 0 mean 206.04 h early 0.00 h | 5.0:313.13 11.7:279.12 43.1:264.38 53.2:260.66 54.4:260.60
+ORDER new737 pairs 6 271 40 | PLAN 42.0 s done 388.34 h 434 genes, roomy false | slots 172 | ORD 388.34 h 434 steps 2 goals jumps 0 long 0 mean 271.05 h early 0.00 h | 2.9:388.43 13.0:388.35 42.0:388.34
+ORDER mix737 mix40 24 291 40 | PLAN 42.6 s done 155.35 h 190 genes, roomy false | slots 2:6 | ORD 155.35 h 190 steps 2 goals jumps 0 long 0 mean 154.68 h early 0.00 h | 5.9:150.65 11.9:155.40 42.6:155.35
+ORDER LB737 lateB 36 601 40 | PLAN 186.9 s done 1424.35 h 876 genes, roomy false | slots 7 | ORD 1424.35 h 876 steps 1 goals jumps 0 long 0 mean 1424.35 h early 0.00 h | 11.9:1444.66 22.5:1440.70 25.6:1440.52 46.7:1433.08 119.3:1424.65 186.9:1424.35
+ORDER m60_737 mix60b 44 291 40 | PLAN 46.9 s done 314.96 h 174 genes, roomy false | slots 2:6 | ORD 314.96 h 174 steps 2 goals jumps 2 long 0 mean 191.81 h early 0.00 h | 2.8:347.79 26.4:321.75 34.6:314.97 46.9:314.96
+ORDER nf737 nf31 26 301 40 | PLAN 41.8 s done 70.90 h 66 genes, roomy false | slots  | Co | ORD 70.90 h 66 steps 1 goals jumps 0 long 0 mean 70.90 h early 0.00 h | 4.9:71.48 7.7:71.09 17.2:71.00 30.6:70.90 41.8:70.90
+ORDER m62_737 mix60b 58 302 40 | PLAN 40.2 s done 27.31 h 23 genes, roomy false | slots  | De | ORD 27.31 h 23 steps 3 goals jumps 2 long 0 mean 22.78 h early 3.13 h | 3.6:27.49 4.5:27.39 33.9:27.31 40.2:27.31
