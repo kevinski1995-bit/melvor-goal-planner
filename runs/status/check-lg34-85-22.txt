@@ -1,0 +1,8 @@
+0 2027-01-01T15:05:01 machine 5
+ORDER pr680 pair99 200 302 40 | PLAN 51.2 s done 292.13 h 146 genes, roomy false | slots 72: | ORD 292.13 h 146 steps 2 goals jumps 2 long 0 mean 286.43 h early 0.00 h | 9.3:292.84 18.3:292.64 51.2:292.13
+ORDER pr680 pair99 135 302 40 | PLAN 46.6 s done 343.11 h 115 genes, roomy false | slots 63: | ORD 343.11 h 115 steps 2 goals jumps 0 long 0 mean 281.67 h early 0.00 h | 7.7:343.24 46.6:343.11
+ORDER gr680 groups 9 422 40 | PLAN 74.9 s done 903.50 h 380 genes, roomy false | slots 33: | ORD 903.50 h 380 steps 8 goals jumps 3 long 3 mean 531.66 h early 4.08 h | 8.2:951.38 50.9:943.35 70.5:903.53 74.9:903.50
+ORDER new681 s99 12 270 40 | PLAN 43.3 s done 239.76 h 111 genes, roomy false | slots 3:6 | ORD 239.76 h 111 steps 4 goals jumps 8 long 6 mean 146.06 h early 4.13 h | 5.7:261.55 15.3:264.14 20.2:261.21 32.8:243.85 43.3:239.76
+ORDER mix681 mix40 1 291 40 | PLAN 48.0 s done 452.41 h 147 genes, roomy false | slots 47: | ORD 452.41 h 147 steps 4 goals jumps 2 long 2 mean 302.29 h early 0.73 h | 16.6:475.75 30.1:467.48 41.7:452.41 48.0:452.41
+ORDER mix681 mix40 35 291 40 | PLAN 98.6 s done 516.22 h 355 genes, roomy false | slots 2:6 | ORD 516.22 h 355 steps 4 goals jumps 8 long 6 mean 374.88 h early 101.99 h | 10.3:542.50 39.6:542.73 42.4:542.61 64.4:518.59 90.5:517.54 98.6:516.22
+ORDER LB681 lateB 58 601 40 | PLAN 40.0 s done 130.19 h 24 genes, roomy false | slots 0:84 | ORD 130.19 h 24 steps 1 goals jumps 0 long 0 mean 130.19 h early 0.00 h | 2.0:132.14 10.0:130.22 40.0:130.19
