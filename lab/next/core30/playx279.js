@@ -1,0 +1,8 @@
+/* playx279.js: what the herb plots do in a plan: at HR=<h,h,..> (default: tenths of the plan) harvests and herbs of each kind so far, and the share of the plots' time that is used */
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const E = process.env, G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null
+  const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot ?? 1800; P.t0 = d.plan.begun || 0; P.estimate(); P.until = Infinity
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g); if (!P.repair(p, Infinity, 0, 2500)) return out('PLAN does not play', p.why && p.why.kind)
+  const sh = s => String(s).replace(/melvor\w+:/g, '').replace('_Herb', ''), S = p.snap, at = E.HR ? E.HR.split(',').map(Number) : [...Array(10)].map((_, n) => p.T / H * (n + 1) / 10), F = P.farm; out('PLAN', (p.T / H).toFixed(2), 'h, plots', F ? S[0][1].fm.f.length : 'none'); if (!F) return
+  for (const h of at) { let k = 0; while (k < S.length - 1 && S[k][0] < h * H) k++; const st = S[k][1], m = st.fm; let busy = 0; const l = []; for (const [i, z] of F.of) { const n = m.n[z.j]; if (!n) continue; P.tended(z, n); let t = 0; for (let q = 0; q < n; q++) t += z.S[q]; busy += t; l.push(sh(WT.items[i]) + ' ' + n + 'x ' + Math.round(z.Y[n]) + ' (' + (t / 3600).toFixed(0) + ' h)') } out('H', (S[k][0] / H).toFixed(0).padStart(5), 'h plots', m.f.length, 'busy', (100 * busy / (m.f.length * Math.max(1, S[k][0]))).toFixed(1) + ' %', 'free from', m.f.map(x => (x / H).toFixed(0)).join(' ').slice(0, 80), '|', l.join(', ')) }
+}

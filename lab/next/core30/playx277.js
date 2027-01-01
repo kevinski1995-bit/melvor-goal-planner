@@ -1,0 +1,10 @@
+/* playx277.js: where the hours of a plan go: by skill (and how much of it after the skill is 99), and the actions with the most hours: N=<how many>, FROM=,UPTO=<hours> */
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const E = process.env, G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null
+  const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot ?? 1800; P.t0 = d.plan.begun || 0; P.estimate(); P.until = Infinity
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g); if (!P.repair(p, Infinity, 0, 2500)) return out('PLAN does not play', p.why && p.why.kind)
+  const sh = s => String(s).replace(/melvor\w+:/g, ''), S = p.snap, X = 13034431, sk = new Map(), ac = new Map(), a0 = +(E.FROM || 0) * H, a1 = E.UPTO ? +E.UPTO * H : Infinity; out('PLAN', (p.T / H).toFixed(2), 'h', p.genes.length)
+  p.genes.forEach((x, k) => { const t = S[k + 1][0] - S[k][0]; if (!(t > 0) || S[k][0] < a0 || S[k][0] >= a1) return; const a = x.k === 'do' ? P.act(x.a) : null, s = a ? a.skill ?? -1 : -1, nm = a ? (a.kind === 'combat' ? 'Combat' : s >= 0 ? sh(WT.skills[s]) : sh(x.a).split(':')[0]) : x.k, z = sk.get(nm) || [0, 0, {}]; z[0] += t; if (s >= 0 && S[k][1].xp[s] >= X - 1) z[1] += t; const u = x.k === 'do' ? x.u[0] : x.k; z[2][u] = (z[2][u] || 0) + t; sk.set(nm, z); if (a) { const n = sh(x.a), y = ac.get(n) || [0, 0, nm, {}]; y[0] += t; y[1]++; y[3][u] = (y[3][u] || 0) + t; ac.set(n, y) } })
+  for (const [n, z] of [...sk].sort((a, b) => b[1][0] - a[1][0])) out('S', n.padEnd(14), (z[0] / H).toFixed(1).padStart(7), 'h', 'at 99:', (z[1] / H).toFixed(1), '|', Object.entries(z[2]).sort((a, b) => b[1] - a[1]).map(([u, t]) => u + ' ' + (t / H).toFixed(1)).join(', '))
+  for (const [n, y] of [...ac].sort((a, b) => b[1][0] - a[1][0]).slice(0, +(E.N || 30))) out('A', n.slice(0, 44).padEnd(44), (y[0] / H).toFixed(1).padStart(7), 'h', y[1] + 'x', y[2], Object.entries(y[3]).sort((a, b) => b[1] - a[1]).map(([u, t]) => u + ' ' + (t / H).toFixed(1)).join(', '))
+}

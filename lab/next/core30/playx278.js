@@ -1,0 +1,9 @@
+/* playx278.js: the ways of one recipe at step K of a plan (AT=<k> or HR=<hours>, ACT=<regex on the key>): what an action uses and brings, mastery a second, and the price of the material (seconds an action by unit prices) */
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const E = process.env, G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null
+  const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot ?? 1800; P.t0 = d.plan.begun || 0; P.estimate(); P.until = Infinity
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g); if (!P.repair(p, Infinity, 0, 2500)) return out('PLAN does not play', p.why && p.why.kind)
+  const sh = s => String(s).replace(/melvor\w+:/g, ''), K = E.AT !== undefined ? +E.AT : p.snap.findIndex(s => s[0] >= +E.HR * H), st = P.copy(p.snap[K][1]), re = new RegExp('^(' + E.ACT + ')$'); P.glance && P.glance(p, K); P.prices && P.prices(st); out('PLAN', (p.T / H).toFixed(1), 'h, step', K, 'at', (p.snap[K][0] / H).toFixed(1))
+  for (const a0 of WT.acts) { if (!re.test(sh(a0.key))) continue; const a = P.act(a0.key); if (!a) { out(sh(a0.key), 'no act'); continue } const gear = P.gearFor(st, a, 0, ['mxp', a.m, 13034431]), r = P.rec(st, a, 0, gear); if (!r || typeof r === 'string') { out(sh(a0.key), 'cannot', r); continue }
+    const l = []; let c = 0; for (const n of r.neg) { const i = r.it[n], q = -r.iq[n], u = P.unit(i); c += q * Math.min(u, 1e7); l.push(sh(WT.items[i]) + ' ' + (q).toFixed(3) + '/s x ' + u.toFixed(2) + ' s') } out('R', sh(a0.key).padEnd(12), 'mxp/s', r.mxp.toFixed(3), 'pool/s', r.pool.toFixed(3), 'xp/s', P.xpr(a, r, a.skill).toFixed(2), 'material', c.toFixed(2), 's per s |', l.join(', ')) }
+}
