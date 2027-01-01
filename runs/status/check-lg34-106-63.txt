@@ -1,0 +1,10 @@
+0 2027-01-01T21:55:39 machine 12
+ONRUN ol737 s99 7 711 900 | 7.7:292.08 22.2:287.77 27.8:285.66 45.9:277.54 54.7:276.47 73.8:275.76 118.0:274.26 122.4:274.23 A345.1:281.97 355.1:272.05 372.0:271.60 455.0:271.38 515.4:271.19 548.8:268.91 567.0:267.02 601.7:266.49 620.4:266.10 671.0:265.95 
+onrun.sh: line 3:  8923 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 mix40 13 292 110 | PLAN 119.0 s done 538.14 h 245 genes, roomy false | slots 29 | ORD 538.14 h 245 steps 3 goals jumps 2 long 2 mean 456.08 h early 8.89 h | 2.7:553.40 15.7:549.04 44.9:547.76 65.0:541.75 92.3:538.14 119.0:538.14
+ORDER new737 pairs 16 270 40 | PLAN 43.4 s done 249.67 h 313 genes, roomy false | slots 36: | ORD 249.67 h 313 steps 2 goals jumps 2 long 2 mean 219.64 h early 0.41 h | 5.3:249.67 43.4:249.67
+ORDER new737 near2 7 271 40 | PLAN 230.0 s done 1560.74 h 900 genes, roomy false | slots 4 | ORD 1560.74 h 900 steps 29 goals jumps 43 long 33 mean 558.70 h early 217.70 h | 15.9:1605.52 31.5:1582.38 53.2:1571.81 60.0:1570.44 162.9:1560.77 230.0:1560.74
+ORDER mix737 mix40 31 292 40 | PLAN 41.6 s done 239.09 h 73 genes, roomy false | slots  | b | ORD 239.09 h 73 steps 3 goals jumps 0 long 0 mean 180.94 h early 0.00 h | 8.2:239.83 17.7:239.42 20.5:239.23 34.0:239.09 41.6:239.09
+ORDER LB737 lateB 51 601 40 | PLAN 217.3 s done 1363.21 h 790 genes, roomy false | slots 6 | ORD 1363.21 h 790 steps 1 goals jumps 0 long 0 mean 1363.21 h early 0.00 h | 14.8:1390.91 27.2:1385.27 51.0:1368.97 54.8:1368.67 149.2:1365.67 217.3:1363.21
+ORDER m60_737 mix60b 59 291 40 | PLAN 43.2 s done 69.32 h 52 genes, roomy false | slots  | bu | ORD 69.32 h 52 steps 3 goals jumps 4 long 4 mean 45.55 h early 4.29 h | 5.4:80.33 11.9:77.08 13.4:75.88 18.2:72.79 23.4:69.38 27.9:69.32 43.2:69.32
+ORDER m62_737 mix60b 5 302 40 | PLAN 44.5 s done 191.66 h 107 genes, roomy false | slots 69: | ORD 191.66 h 107 steps 2 goals jumps 0 long 0 mean 167.36 h early 0.00 h | 9.9:192.12 12.5:192.04 20.4:191.69 44.5:191.66
