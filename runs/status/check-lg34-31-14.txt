@@ -1,0 +1,11 @@
+0 2027-01-01T03:26:45 machine 28
+HOP93 few2 14 81 579
+STAGES 6.1 s first 286.35 | 35.9 s better 266.04 | 40.2 s done 266.00
+g14 st29_fk | Herblore 92 + Mining 70 + Fishing 90 + Ranged 70 | first slots 67>69>78>87 6.1 s 286.3 h, 3 plans, 266.0 h 166 steps (of the first 20: 3 under a minute, 0 twice) | 5*: 265.8 -> 256.5 (7.4 s) | 23: 243.6 -> 243.4 (3.4 s) | 2*!: 240.0 -> 239.1 (6.2 s) | 18*: 231.0 -> 224.8 (3.5 s) | 99 s
+FOUND in 652 steps: [["same twice",11],["collects too much",14],["earns too much",5],["sold, then collected",3],["trains more than needed",10],["gloves in stock",1],["made for nobody",6],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.57 %, small steps 3, played after a repair 0, twice 0, slowest first plan 6.1 s, anew 7.4 s, 101 s of CPU
+HOP93 near2 5 85 579
+STAGES 8.3 s first 1584.58 | 13.7 s first 1581.34 | 45.5 s better 1560.18 | 71.4 s better 1546.61 | 200 s better 1541.03 | 223.8 s done 1540.88
+g5 real29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>84>107>120>133>156>171 8.3 s 1584.6 h, 6 plans, 1540.9 h 729 steps (of the first 20: 0 under a minute, 2 twice) | 663* slots 171>177: 441.9 -> 443.2 (10.2 s) | 2: 432.9 -> 431.8 (6.3 s) | 1*: 429.6 -> 427.3 (3.8 s) | 3*: 416.7 -> 416.7 (3.9 s) | 296 s
+FOUND in 1183 steps: [["two in one slot",28],["same twice",25],["tiny step",10],["collects too much",9],["sold, then collected",19]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.13 %, small steps 0, played after a repair 0, twice 2, slowest first plan 8.3 s, anew 10.2 s, 299 s of CPU
