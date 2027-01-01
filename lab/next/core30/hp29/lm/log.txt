@@ -1,0 +1,8 @@
+Terminated
+Terminated
+Terminated
+/tmp/hp29/lm.sh: line 3:  3461 Killed                  ON=$3 SAVE=/tmp/hp29/lm/$1_$2_$3_$4.plan.json timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $2/ /tmp/hp29/lm/$1.json 0 - 120 $4 > $f.part 2>&1 < /dev/null
+/tmp/hp29/lm.sh: line 3:  3462 Killed                  ON=$3 SAVE=/tmp/hp29/lm/$1_$2_$3_$4.plan.json timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $2/ /tmp/hp29/lm/$1.json 0 - 120 $4 > $f.part 2>&1 < /dev/null
+/tmp/hp29/lm.sh: line 3:  3446 Killed                  ON=$3 SAVE=/tmp/hp29/lm/$1_$2_$3_$4.plan.json timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $2/ /tmp/hp29/lm/$1.json 0 - 120 $4 > $f.part 2>&1 < /dev/null
+/tmp/hp29/lm.sh: line 3: 21506 Killed                  ON=$3 SAVE=/tmp/hp29/lm/$1_$2_$3_$4.plan.json timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $2/ /tmp/hp29/lm/$1.json 0 - 120 $4 > $f.part 2>&1 < /dev/null
+/tmp/hp29/lm.sh: line 3: 21516 Killed                  ON=$3 SAVE=/tmp/hp29/lm/$1_$2_$3_$4.plan.json timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $2/ /tmp/hp29/lm/$1.json 0 - 120 $4 > $f.part 2>&1 < /dev/null

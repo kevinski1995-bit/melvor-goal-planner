@@ -1,0 +1,11 @@
+/* playx224.js: an extra set for 10M GP replaced by M more bank slots at the same place (all later purchases of slots as many more): how long is the plan then? */
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const E = process.env, G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null
+  const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.loot !== undefined ? d.loot ?? Infinity : Infinity; P.t0 = d.plan?.begun || 0; P.reserve = +(E.RES || 1); P.estimate(); P.until = Infinity
+  const genes = (d.plan || d).genes.map(x => WC.from(x)), run = (l, k, n) => { const p = P.plan(l), t = Date.now(), ok = P.repair(p, Infinity, 0, n); p.ms = Date.now() - t; p.ok = ok; return p }, p = run(genes, 0, 2500); if (!p.ok) return out('S', 'does not play')
+  const info = q => q.ok ? (q.T / H).toFixed(2) + ' h slots ' + q.snap[q.snap.length - 1][1].bank + ' buys ' + q.genes.filter(x => x.k === 'slots').map(x => x.n).join(',') + ' GP left ' + (P.funds(q.snap[q.snap.length - 1][1]) / 1e6).toFixed(1) + 'M ' + q.ms + ' ms' : 'no ' + JSON.stringify(q.why || P.why || {}).slice(0, 100)
+  out('S', E.NAME || '', 'as it is', info(p)); const k = p.genes.findIndex(x => x.k === 'buy' && P.more.includes(x.g)); if (k < 0) return; const b = p.snap[k][1].bank, x = p.genes[k]
+  out('S', 'set', WT.boosts[x.g].key.split(':').pop(), 'step', k, 'at', (p.snap[k][0] / H).toFixed(1), 'bank', b)
+  { const t = Date.now(), r = P.excess(p, 3); r.ok = true; r.ms = Date.now() - t; out('S', '   excess of the plan as it is', info(r), ((r.T / p.T - 1) * 100).toFixed(2) + ' %') }
+  for (const m of (E.M || '0,3,6,10,14').split(',').map(Number)) { const l = p.genes.flatMap((y, j) => j === k ? m ? [{ k: 'slots', n: b + m }] : [] : j > k && y.k === 'slots' ? [{ ...y, n: y.n + m }] : [y]), q = run(l, k, 300); out('S', 'with', m, 'more', info(q), q.ok ? ((q.T / p.T - 1) * 100).toFixed(2) + ' %' : '', q.ok && q.genes.some(y => y.k === 'buy' && y.g === x.g) ? 'AGAIN' : ''); if (q.ok) { const t = Date.now(), r = P.excess(q, 3); r.ok = true; r.ms = Date.now() - t; out('S', '   then excess', info(r), ((r.T / p.T - 1) * 100).toFixed(2) + ' %') } }
+}

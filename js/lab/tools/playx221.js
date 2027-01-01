@@ -1,0 +1,14 @@
+/* A stored plan for several goals against the plans of its parts one behind the other (error 134). PLAYB=<plan with all goals> FILES=<a.json+b.json,a2.json+b2.json,..> (sets of plans for the parts, same state) T1=40 T2=80 T3=200 [SEED=1] [OWN=0 without the plan itself] SAVE=<out.json>:
+   every order of every set and the plan itself are mended and polished for T1 seconds, the best two for T2, the best one for T3 */
+const fs = require('fs')
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const E = process.env, G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null
+  const perms = l => l.length < 2 ? [l] : l.flatMap((x, i) => perms([...l.slice(0, i), ...l.slice(i + 1)]).map(r => [x, ...r])), L = E.OWN === '0' ? [] : [['own', d.plan.genes]], read = f => JSON.parse(fs.readFileSync(f)).plan.genes
+  for (const [n, s] of (E.FILES || '').split(',').filter(Boolean).entries()) { const F = s.split('+').map(read); for (const o of perms(F.map((_, i) => i))) L.push([String.fromCharCode(97 + n) + o.join(''), o.flatMap(i => F[i])]) }
+  const mk = () => { const P = new (I.GS())(WT, G, +(E.SEED || 1), I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = 1800; P.reserve = +(E.RES || 1); P.estimate(); P.until = Infinity; return P }
+  const all = [], t0 = Date.now(), el = () => ((Date.now() - t0) / 1000).toFixed(0), on = (z, s) => { const end = Date.now() + 1000 * s; while (Date.now() < end - 300) { const left = (end - Date.now()) / 1000, q = z.p.genes.length > 450 ? z.P.grind(z.p, Math.min(40, left)) : z.P.strive(z.p, Math.min(40, left)); if (q && z.P.score(q) < z.P.score(z.p)) z.p = q } z.s = z.P.score(z.p); z.log += ' ' + (z.p.T / H).toFixed(1) }
+  for (const [n, l] of L) { const P = mk(); let p; try { p = P.plan(l.map(x => WC.from(x))); if (!P.repair(p, Infinity, 0, 3000)) { out('JOIN', n, 'does not work', JSON.stringify(P.why || {}).slice(0, 100)); continue } const q = P.vend(P.excess(p, 2), 2); if (P.score(q) < P.score(p)) p = q } catch (e) { out('JOIN', n, String(e && e.message || e).slice(0, 100)); continue } all.push({ n, P, p, s: P.score(p), log: (p.T / H).toFixed(1) }) }
+  if (!all.length) return; for (const z of all) on(z, +(E.T1 || 40)); all.sort((a, b) => a.s - b.s); const two = all.slice(0, 2); for (const z of two) on(z, +(E.T2 || 80)); two.sort((a, b) => a.s - b.s); on(two[0], +(E.T3 || 200))
+  const b = two[0], own = d.plan.seconds / H; out('JOINED', E.NAME || '', own.toFixed(2), '->', (b.p.T / H).toFixed(2), 'h', (100 * (b.p.T / H / own - 1)).toFixed(2) + ' %', 'from', b.n, b.p.genes.length, 'steps', el() + ' s', '|', all.map(z => z.n + ' ' + z.log).join(' | '))
+  if (E.SAVE) fs.writeFileSync(E.SAVE, JSON.stringify({ state: d.state, goals: d.goals, plan: { genes: b.p.genes.map(x => WC.to(x)), seconds: b.p.T, loot: 1800 } }))
+}

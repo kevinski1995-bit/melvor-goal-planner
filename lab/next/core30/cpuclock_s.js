@@ -1,0 +1,2 @@
+// cpuclock_s.js: as cpuclock.js, but the clock runs SLOW times as fast (a slower machine: fewer tries in the same time)
+{ const f = +(process.env.SLOW || 1), B = Date.now(), C0 = process.threadCpuUsage(), cpu = () => { const u = process.threadCpuUsage(); return f * (u.user - C0.user + u.system - C0.system) / 1000 }; Date.now = () => B + Math.floor(cpu()); performance.now = cpu; globalThis.cpu_ = cpu; process.cpuUsage = () => ({ user: cpu() * 1000, system: 0 }) }

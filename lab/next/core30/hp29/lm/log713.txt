@@ -1,0 +1,3 @@
+/tmp/hp29/lm.sh: line 3:  9303 Killed                  ON=$3 SAVE=/tmp/hp29/lm/$1_$2_$3_$4.plan.json timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $2/ /tmp/hp29/lm/$1.json 0 - 120 $4 > $f.part 2>&1 < /dev/null
+/tmp/hp29/lm.sh: line 3:  9302 Killed                  ON=$3 SAVE=/tmp/hp29/lm/$1_$2_$3_$4.plan.json timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $2/ /tmp/hp29/lm/$1.json 0 - 120 $4 > $f.part 2>&1 < /dev/null
+/tmp/hp29/lm.sh: line 3:  9305 Killed                  ON=$3 SAVE=/tmp/hp29/lm/$1_$2_$3_$4.plan.json timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $2/ /tmp/hp29/lm/$1.json 0 - 120 $4 > $f.part 2>&1 < /dev/null

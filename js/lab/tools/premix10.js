@@ -1,0 +1,5 @@
+/* PRE= for firstly.js: [T] lines: every stored plan that is made to fit (tried, fit), when, how long it is then, and the best plan at that time */
+module.exports = s => { const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) console.log('[T] pattern', n, a.slice(0, 70)); s = s.replace(a, () => b) }, h = "(p ? (p.T / 3600).toFixed(2) : 'no'), 'best', best ? (best.T / 3600).toFixed(2) : '-'"
+  rep("const tried = (l, near = 0.95, was = 0, turn = 0) => {", "const tried = (...a) => { const t = el(), p = tried0(...a); console.log('[T] tried', t.toFixed(1), '->', el().toFixed(1), 's', a[0].length, 'steps', " + h + "); return p }, tried0 = (l, near = 0.95, was = 0, turn = 0) => {")
+  rep("fit = (l, was = 0, turn = 0, most = Infinity, part = 0) => {", "fit = (...a) => { const t = el(), p = fit0(...a); console.log('[T] fit', t.toFixed(1), '->', el().toFixed(1), 's', a[0].length, 'steps', JSON.stringify(a.slice(1)), " + h + "); return p }, fit0 = (l, was = 0, turn = 0, most = Infinity, part = 0) => {")
+  return s }

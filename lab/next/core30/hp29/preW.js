@@ -1,0 +1,5 @@
+// preW.js: counts in leavings/unspent/ration how often tryout asks the same question again (157) and the time that goes into it
+module.exports = s => { const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) console.log('[W] pattern', n, a.slice(0, 80)); s = s.replace(a, () => b) }
+  rep("const work = may => {\n      if (Date.now() > end) return; const z = plan(p, may);", "const W0 = Date.now(), K = globalThis.TRY ||= { n: 0, t: 0, again: 0, ta: 0 }; K.n++; const keyOf = m => m && m.size === 1 ? [...m][0] : null; let lastk = null, a0 = 0; const work = may => {\n      const kk = keyOf(may); if (kk && kk === lastk) { K.again++; if (!a0) a0 = Date.now() } lastk = kk;\n      if (Date.now() > end) return; const z = plan(p, may);")
+  rep("}; work(only); stat.to = p.T; return p\n  }", "}; try { work(only) } catch (e) { K.full = (K.full || 0) + 1; if (a0) K.ta += Date.now() - a0; K.t += Date.now() - W0; console.log('[W]', JSON.stringify(K)); throw e } if (a0) K.ta += Date.now() - a0; K.t += Date.now() - W0; if (K.n % 20 === 0 || a0) console.log('[W]', JSON.stringify(K)); stat.to = p.T; return p\n  }")
+  return s }
