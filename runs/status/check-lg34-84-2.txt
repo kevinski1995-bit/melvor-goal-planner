@@ -1,0 +1,19 @@
+0 2027-01-01T15:29:50 machine 2
+ORDER mix678 mix40 2 291 40 | PLAN 53.0 s done 557.96 h 318 genes, roomy false | slots 37: | ORD 557.96 h 318 steps 4 goals jumps 4 long 4 mean 399.52 h early 5.54 h | 9.5:556.66 32.4:559.57 51.6:558.00 53.0:557.96
+ORDER mix678 mix40 30 292 40 | PLAN 45.9 s done 297.10 h 132 genes, roomy false | slots 69: | ORD 297.10 h 132 steps 3 goals jumps 0 long 0 mean 241.40 h early 0.00 h | 9.5:297.13 45.9:297.10
+ORDER m60_669 mix60b 22 291 40 | PLAN 44.1 s done 311.20 h 164 genes, roomy false | slots 75: | ORD 311.20 h 164 steps 3 goals jumps 0 long 0 mean 242.79 h early 0.00 h | 7.6:321.78 11.5:321.55 21.1:311.91 44.1:311.20
+ORDER m60_669 mix60b 56 291 40 | PLAN 43.7 s done 107.14 h 103 genes, roomy false | slots 2:6 | ORD 107.14 h 103 steps 4 goals jumps 4 long 4 mean 70.36 h early 5.15 h | 9.1:114.66 18.0:108.87 43.1:107.14 43.7:107.14
+ORDER nf678 nf31 15 301 40 | PLAN 44.6 s done 183.88 h 102 genes, roomy false | slots 90: | ORD 183.88 h 102 steps 1 goals jumps 0 long 0 mean 183.88 h early 0.00 h | 5.2:185.59 12.1:183.88 44.6:183.88
+ORDER new678 kk1 1 270 40 | PLAN 44.0 s done 329.60 h 446 genes, roomy false | slots 42: | ORD 329.60 h 446 steps 29 goals jumps 7 long 7 mean 69.57 h early 12.38 h | 5.5:329.65 44.0:329.60
+ORDER new678 hard7 6 271 40 | PLAN 42.0 s done 473.20 h 213 genes, roomy false | slots 37: | ORD 473.20 h 213 steps 3 goals jumps 3 long 3 mean 338.41 h early 25.50 h | 5.7:515.17 8.9:515.17 10.0:515.03 22.8:508.02 30.3:484.95 40.9:473.95 42.0:473.20
+CMP58 pair99 24 301 s40
+STAGES 7.4 s first 358.78 | 43.5 s done 358.78
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 7.4 s, anew 0 s, 45 s of CPU
+CMP58 pair99 92 301 s40
+STAGES 4 s first 132.05 | 41.9 s better 131.92 | 42.8 s done 131.92
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 4 s, anew 0 s, 45 s of CPU
+CMP58 pair99 160 301 s40
+STAGES 8.3 s first 300.29 | 35.1 s better 299.57 | 45.2 s done 298.70
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 8.3 s, anew 0 s, 48 s of CPU
+ORDER LB678 lateB 8 601 40 | PLAN 40.3 s done 52.58 h 188 genes, roomy false | slots 7:13 | ORD 52.58 h 188 steps 1 goals jumps 0 long 0 mean 52.58 h early 0.00 h | 3.9:59.58 4.3:59.54 10.3:59.50 16.8:58.02 26.4:56.24 31.3:55.47 35.8:53.23 40.1:52.58 40.3:52.58
+ORDER lv678 lev4 16 281 40 | PLAN 40.1 s done 2.94 h 5 genes, roomy false | slots  | buy  | ORD 2.94 h 5 steps 1 goals jumps 0 long 0 mean 2.94 h early 0.00 h | 0.8:2.96 40.1:2.94 40.1:2.94
