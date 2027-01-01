@@ -1,0 +1,10 @@
+/* playx287.js: what a fight brings in an hour by its record, and what its steps bring when they are played: FOE=<monster> STY=Stab AT=<k>; V=<name of the variant> */
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const E = process.env, G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null
+  const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot ?? 1800; P.t0 = d.plan.begun || 0; P.estimate(); P.until = Infinity
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g); if (!P.repair(p, Infinity, 0, 2500)) return out('PLAN does not play', p.why && p.why.kind)
+  const nm = i => WT.items[i].split(':')[1]; out('PLAN', (p.T / H).toFixed(2), 'h', p.genes.length, 'genes')
+  const show = (r, t) => { out('   ', t, 'gp/h', Math.round(r.gp * H), 'value/h', Math.round(P.value(r) * H), 'xp/h', Math.round((r.xp || 0) * H)); for (let n = 0; n < r.n; n++) if (Math.abs(r.iq[n]) * H > 0.5) out('      ', nm(r.it[n]), (r.iq[n] * H).toFixed(1), 'an hour, sell', WT.sell[r.it[n]], '/', P.sell[r.it[n]]) }
+  p.genes.forEach((x, k) => { if (x.k !== 'do' || !String(x.a).includes(':' + E.FOE + ':')) return; const [t0, s0] = p.snap[k], [t1, s1] = p.snap[k + 1], h = (t1 - t0) / H; if (h < 0.3) return; out('STEP', k, x.a, P.vars[x.c || 0].name, x.u[0], h.toFixed(2), 'h; funds', ((P.funds(s1) - P.funds(s0)) / 1e6 / h).toFixed(3), 'M/h; cash', ((s1.gp - s0.gp) / 1e6 / h).toFixed(3)); const l = []; for (let i = 0; i < s0.items.length; i++) { const q = (s1.items[i] - s0.items[i]) / h; if (Math.abs(q) > 1) l.push([Math.abs(q * WT.sell[i]), nm(i) + ' ' + q.toFixed(0)]) } l.sort((a, b) => b[0] - a[0]); out('      ', l.slice(0, 9).map(z => z[1]).join(', '))
+    const a = P.act(x.a), r = P.fight(s0, a, undefined, undefined, undefined, null, x.c || 0); if (typeof r === 'string') out('     fight says', r); else show(r, 'record') })
+}
