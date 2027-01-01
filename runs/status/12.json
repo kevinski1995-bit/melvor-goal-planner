@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T16:06",
- "stage": "check",
+ "time": "2027-01-01T16:11",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2,
- "free": 15,
+ "load": 5.3,
+ "free": 8,
  "plans": [
-  "15:45:15 rune10     0.167 -> 0.167 h 4 blocks 11207",
-  "15:45:46 mast_Lava_Rune50 11.091 -> 11.061 h 22 blocks 1680",
-  "15:45:55 mast_LavaWaterfallDodge50 124.885 -> 124.882 h 54 blocks 900 | sooner 0.00/44 hoist 0.00/2 tidy 0.00/6 later 0.00/0 forgo 0.00/1 trim 0.00/0 relay 0.00/0 anneal 0.00/15 guards 0.00/1 looks 0.00/0 coins 0.00/0 in"
+  "16:09:38 mast_MARAUDER50 4.941 -> 4.936 h 16 blocks 2918  4.9",
+  "16:10:26 herb20     1.962 -> 1.962 h 22 blocks 3381 near 2.2",
+  "16:10:56 herb30     3.059 -> 3.059 h 24 blocks 1306"
  ]
 }
