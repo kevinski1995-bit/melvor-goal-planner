@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T06:28",
- "stage": "check",
+ "time": "2027-01-01T06:33",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.6,
- "free": 13.6,
+ "load": 5.7,
+ "free": 7.6,
  "plans": [
-  "05:50:10 mast_Steel_Bar99 32.595 -> 32.593 h 31 blocks 1639",
-  "05:50:29 hp40       6.827 -> 6.819 h 41 blocks 1792  6.8",
-  "05:51:03 hp50       14.128 -> 14.128 h 58 blocks 166"
+  "06:32:24 mast_Steel_Battleaxe99 60.979 -> 60.953 h 32 blocks 1732 | tidy 0.01/4 sooner 0.01/36 strive 0.00/30 hoist 0.00/1 kitchen 0.00/0 anneal 0.00/30 relay 0.00/1 coins 0.00/0 later 0.00/0 trim 0.00/0 forgo 0.00/1 gua",
+  "06:32:30 def80      62.723 -> 62.671 h 109 blocks 513 | stretch 0.05/40 tidy 0.00/11 hoist 0.00/2 unload 0.00/11 coins 0.00/0 relay 0.00/4 omit 0.00/5 forgo 0.00/5 looks 0.00/1 invest 0.00/16 sooner 0.00/15 kitchen 0.00/",
+  "06:32:55 mast_Steel_Boots99 47.383 -> 47.383 h 32 blocks 1010"
  ]
 }
