@@ -1,0 +1,2 @@
+// PRE= for msgrun.js: what each job of the search took and gained until 'done' (and every 20 s of it)
+module.exports = c => { const a = "if (me === run) post('done')"; if (c.split(a).length !== 2) throw new Error('done'); const show = "console.log('JOBS', ((Date.now() - t0) / 1000).toFixed(1), (best.T / 3600).toFixed(2), Object.entries(P.offer().count).sort((a, b) => b[1][2] - a[1][2]).map(([k, v]) => k + ' ' + v[0] + 'x ' + v[1].toFixed(1) + 's ' + (100 * v[2]).toFixed(2) + '%').join(', '))"; return c.replace(a, show + '; ' + a) }

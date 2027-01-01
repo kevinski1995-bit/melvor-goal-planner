@@ -1,0 +1,3 @@
+// PRE= for msgrun.js (node --expose-gc): heap after a full collection before a new start, at its end and after it
+module.exports = c => { const r = (a, b) => { if (c.split(a).length !== 2) throw new Error(a); c = c.replace(a, b) }, say = s => `{ global.gc(); console.log('HEAP', '${s}', Math.round(process.memoryUsage().heapUsed / 1e6), 'MB', Math.round(process.memoryUsage().external / 1e6)) }`
+  r("milled = null; slack = 1 / share - 1;", say('before') + " milled = null; slack = 1 / share - 1;"); r("if (me !== run) return; reserve(kept[0]);", "if (me !== run) return; " + say('end') + " reserve(kept[0]);"); r("if (me !== run) return; next = n + 9;", "if (me !== run) return; " + say('after') + " next = n + 9;"); return c }

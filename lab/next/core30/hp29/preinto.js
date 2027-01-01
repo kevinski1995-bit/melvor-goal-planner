@@ -1,0 +1,2 @@
+// PRE= for msgrun.js: shows what a new start of its own (into) reports
+module.exports = c => { const a = "into: x => { if (x.type === 'end') z = x;"; if (c.split(a).length !== 2) throw new Error('into'); return c.replace(a, "into: x => { if (x.type !== 'work') console.log('INTO', ((Date.now() - t0) / 1000).toFixed(1), x.type, x.stage || '', x.seconds ? (x.seconds / 3600).toFixed(2) : '', x.kind || '', x.genes && x.genes.length || ''); if (x.type === 'end') z = x;") }
