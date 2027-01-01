@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T04:04",
- "stage": "check",
+ "time": "2027-01-01T04:09",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 3,
- "free": 14.2,
+ "load": 5.2,
+ "free": 8.6,
  "plans": [
-  "02:27:56 all99      1453.339 -> 1453.316 h 1011 blocks 44 | sooner 0.01/75 trim 0.01/2 later 0.00/75 stretch 0.00/79 unload 0.00/53 kitchen 0.00/24 forgo 0.00/69 looks 0.00/75 hoist 0.00/69 relay 0.00/19 coins 0.00/6 gua",
-  "02:28:50 cook70     23.655 -> 23.654 h 49 blocks 1320  23.7",
-  "02:29:20 cook80     52.617 -> 52.617 h 45 blocks 992"
+  "04:08:27 mast_Ring_Of_Blade_Echoes99 119.467 -> 119.292 h 167 blocks 3474 | stretch 0.16/57 tidy 0.01/14 strive 0.00/15 hoist 0.00/1 trim 0.00/0 later 0.00/0 relay 0.00/1 kitchen 0.00/0 invest 0.00/15 unload 0.00/0 guard",
+  "04:08:58 fire40     1.450 -> 1.450 h 14 blocks 3615",
+  "04:09:02 fire50     3.457 -> 3.457 h 19 blocks 8046 near 3.5"
  ]
 }
