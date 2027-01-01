@@ -1,0 +1,11 @@
+0 2027-01-01T05:25:31 machine 5
+HOP95 s99 3 92 602
+STAGES 4.3 s first 238.38 | 14.6 s better 235.25 | 24.3 s better 229.14 | 30.9 s better 225.90 | 31.4 s done 226.12
+g3 st29_fk | Crafting 70 + 10000000 GP + Summoning 99 + Thieving 70 + Agility 60 | first 4.3 s 238.4 h, 5 plans, 226.1 h 92 steps (of the first 20: 1 under a minute, 2 twice) | 8*: 225.9 -> 224.6 (1.8 s) | 1*: 224.5 -> 222.6 (1.6 s) | 14*: 206.1 -> 206.0 (1.5 s) | in 0!: 206.0 -> 206.8 (8.2 s) | 88 s
+FOUND in 425 steps: [["same twice",6],["trains more than needed",6]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.36 %, small steps 1, played after a repair 0, twice 2, slowest first plan 4.3 s, anew 8.2 s, 89 s of CPU
+HOP95 pairs 16 97 602
+STAGES 4.4 s first 249.67 | 33.2 s done 249.67
+g16 real29b_fk | Summoning 99 + Smithing 99 | first slots 68>69>71>77 4.4 s 249.7 h, 2 plans, 249.7 h 153 steps (of the first 20: 1 under a minute, 1 twice) | in 50: 229.3 -> 229.2 (7 s) | 47*: 152.5 -> 152.2 (2.4 s) | 1: 152.1 -> 152.3 (2.4 s) | 158*: 76.8 -> 76.2 (1.3 s) | 90 s
+FOUND in 416 steps: [["same twice",12],["sold, then collected",9],["trains more than needed",3],["gloves in stock",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.23 %, small steps 1, played after a repair 0, twice 1, slowest first plan 4.4 s, anew 7 s, 91 s of CPU
