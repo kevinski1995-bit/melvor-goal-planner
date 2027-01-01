@@ -1,0 +1,11 @@
+0 2027-01-01T06:26:07 machine 30
+HOP97 few2 32 99 612
+STAGES 7.5 s first 432.09 | 50.4 s better 299.44 | 73.9 s done 297.94
+g32 real29b_fk | Herblore 92 + Smithing 99 + Astrology 80 + Mining 70 + Prayer 60 | first slots 68>83>89>74>98 7.5 s 432.1 h, 3 plans, 297.9 h 210 steps | 161*: 228.9 -> 220.1 (3 s) | in 43!: 178.2 -> 180.3 (3.9 s) | 1*: 179.6 -> 179.2 (2 s) | in 135*: 61.1 -> 57.1 (0.8 s) | 132 s
+FOUND in 581 steps: [["same twice",6],["collects too much",2],["earns too much",1],["trains more than needed",4],["bought for nobody",7],["made for nobody",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -2.66 %, small steps 0, played after a repair 0, twice 0, slowest first plan 7.5 s, anew 3.9 s, 133 s of CPU
+HOP97 pairs 2 105 612
+STAGES 4.6 s first 203.72 | 31.2 s done 203.70
+g2 real29b_fk | Summoning 99 + Herblore 78 | first slots 68>78 4.6 s 203.7 h, 2 plans, 203.7 h 92 steps (of the first 20: 1 under a minute, 2 twice) | in 24!: 198.0 -> 198.2 (2.4 s) | in 35*!: 181.2 -> 202.8 (3.9 s) | 1*: 202.7 -> 200.6 (1.9 s) | in 36: 91.7 -> 91.7 (0.7 s) | 98 s
+FOUND in 315 steps: [["same twice",13],["trains more than needed",1],["earns too much",2],["sold, then collected",4],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.26 %, small steps 1, played after a repair 0, twice 2, slowest first plan 4.6 s, anew 3.9 s, 100 s of CPU
