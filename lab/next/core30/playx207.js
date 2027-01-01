@@ -1,0 +1,6 @@
+/* the first N shortages of a repair of a stored plan that plays as it is: FIX=50 N=12 */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.t0 = d.plan.begun || 0; P.reserve = +(process.env.RES || 1); P.estimate()
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g); let n = 0; const sim = P.simulate; P.simulate = function (pl, k, lim) { try { const r = sim.call(this, pl, k, lim); if (n < 40) out('SIM', ++n, 'from', k, 'ok', (pl.T / H).toFixed(2), pl.genes.length); return r } catch (e) { if (++n < +(process.env.N || 12)) out('SIM', n, 'from', k, 'short', e.kind, e.k, e.what, WT.items[e.what] || '', e.amt, 'rest', e.rest, 'at', pl.snap[e.k] && (pl.snap[e.k][0] / H).toFixed(2), JSON.stringify(pl.genes[e.k] && WC.to(pl.genes[e.k])).slice(0, 140), 'genes', pl.genes.length); throw e } }
+  const ok = P.repair(p, Infinity, 0, +(process.env.FIX || 50)); out('END', ok, (p.T / H).toFixed(2), 'sims', n)
+}

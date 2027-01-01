@@ -1,0 +1,5 @@
+'use strict'
+/* node hrst.js <js/> <plans> <goal> [n]: hours per action of a stored plan (from a new character) */
+const [, , J, A, g, n = 20] = process.argv, fs = require('fs'), { Search } = require(J + 'search.js'), { Conv } = require(J + 'convert.js'), T = JSON.parse(fs.readFileSync(J + 'tables.json')), C = new Conv(T), H = 3600
+const d = JSON.parse(fs.readFileSync(A + '/' + g + '.json')), P = new Search(T, T.goals[g], 1); if (d.loot !== undefined) P.loot = d.loot ?? Infinity; const p = P.plan(d.genes.map(x => C.from(x))), t = P.simulate(p), by = {}; console.log(g, (t / H).toFixed(2), 'h', p.genes.length, 'steps, slots', JSON.stringify(p.genes.map((x, k) => x.k === 'slots' ? [+(p.snap[k][0] / H).toFixed(1), x.n] : 0).filter(Boolean)).slice(0, 300))
+p.genes.forEach((x, k) => { if (x.k !== 'do') return; const w = C.to(x), q = w[1] + ' ' + w[2] + ' ' + w[3][0]; by[q] = (by[q] || 0) + (p.snap[k + 1][0] - p.snap[k][0]) / H }); for (const [k, v] of Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, +n)) console.log(v.toFixed(2).padStart(8), k.slice(0, 150))

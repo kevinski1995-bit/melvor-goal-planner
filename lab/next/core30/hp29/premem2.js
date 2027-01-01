@@ -1,0 +1,4 @@
+// PRE= for msgrun.js (node --expose-gc): heap after a full collection before a new start, at its end and after it (the code of the worker has no process of its own: the sizes come from here)
+globalThis.memMB = () => { const m = process.memoryUsage(); return Math.round(m.heapUsed / 1e6) + ' MB, outside ' + Math.round(m.external / 1e6) + ', all ' + Math.round(m.rss / 1e6) }
+module.exports = c => { const r = (a, b) => { if (c.split(a).length !== 2) throw new Error(a); c = c.replace(a, b) }, say = s => `{ globalThis.gc(); console.log('HEAP', '${s}', globalThis.memMB()) }`
+  r("milled = null; slack = 1 / share - 1;", say('before') + " milled = null; slack = 1 / share - 1;"); r("if (me !== run) return; reserve(kept[0]);", "if (me !== run) return; " + say('end') + " reserve(kept[0]);"); r("if (me !== run) return; next = n + 9;", "if (me !== run) return; " + say('after') + " next = n + 9;"); return c }
