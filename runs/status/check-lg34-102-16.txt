@@ -1,0 +1,6 @@
+0 2027-01-01T19:44:50 machine 34
+CNT ct713 few2 16 713 COUNT 1 1117.45 564 brisk false long true all undefined side undefined | m.outset 3x 18.1s 0.0, m.sow 1x 13.8s 0.0, m.armour 1x 6.6s 0.0, m.whilst 1x 3.2s 0.0, m.ration 1x 3.1s 12.9, m.quaff 1x 2.9s 0.0, m.excess 2x 2.8s 0.2, m.tidy 1x 2.2s 0.0, m.tonics 1x 2.0s 0.0, m.bounded 1x 0.7s 0.0
+CNT ct713 few2 16 713 COUNT 7 1114.64 590 brisk false long true all undefined side undefined | m.outset 3x 11.5s 0.0, m.ripen 2x 6.3s 0.4, m.assay 1x 5.0s 0.2, m.vend 1x 2.9s 1.4, m.ration 1x 2.2s 0.5, m.strip 1x 2.0s 0.0, m.attire 1x 1.8s 0.1, m.campaign 1x 0.4s 0.0
+CNT ct713 few2 16 713 COUNT 13 1114.64 596 brisk false long true all undefined side undefined | m.omit 3x 14.5s 0.0, m.outset 2x 7.7s 0.3, m.pave 1x 4.8s 0.0, m.strip 1x 1.2s 0.0, m.sift 1x 0.5s 0.0
+ONRUN ct713 few2 16 713 300 | 18.3:1156.27 32.4:1142.88 36.1:1142.61 58.8:1133.12 97.8:1132.44 127.3:1117.70 140.0:1117.45 196.9:1114.64 
+cntrun.sh: line 3: 28980 Killed                  PRE=/tmp/m17/preC.js ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
