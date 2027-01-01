@@ -1,0 +1,10 @@
+0 2027-01-01T22:23:23 machine 7
+ONRUN ol737 s99 2 711 900 | 7.0:241.15 19.3:234.88 41.2:234.73 87.7:233.36 125.0:233.26 150.5:232.91 194.3:231.37 212.4:228.97 229.4:228.64 239.5:228.52 264.9:228.33 A441.2:238.25 477.9:227.56 496.6:221.01 523.1:220.63 574.9:220.50 
+onrun.sh: line 3:  3459 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 mix40 2 291 110 | PLAN 123.9 s done 532.97 h 291 genes, roomy false | slots 33 | ORD 532.97 h 291 steps 4 goals jumps 18 long 16 mean 393.48 h early 186.01 h | 4.0:556.91 11.4:557.47 51.0:557.82 76.1:556.64 100.0:544.44 111.1:540.60 123.9:532.97
+ORDER new737 pairs 6 270 40 | PLAN 43.3 s done 388.35 h 434 genes, roomy false | slots 172 | ORD 388.35 h 434 steps 2 goals jumps 0 long 0 mean 270.94 h early 0.00 h | 3.9:388.43 13.5:388.35 43.3:388.35
+ORDER new737 s99 8 271 40 | PLAN 45.1 s done 265.09 h 140 genes, roomy false | slots 6:6 | ORD 265.09 h 140 steps 3 goals jumps 0 long 0 mean 231.56 h early 0.00 h | 14.0:268.79 32.1:267.88 39.7:265.50 45.1:265.09
+ORDER mix737 mix40 29 291 40 | PLAN 44.4 s done 294.37 h 258 genes, roomy false | slots 64: | ORD 294.37 h 258 steps 3 goals jumps 0 long 0 mean 243.68 h early 0.00 h | 14.1:297.58 26.2:297.37 32.8:295.56 44.4:294.37
+ORDER LB737 lateB 46 601 40 | PLAN 166.7 s done 1416.25 h 783 genes, roomy false | slots 9 | ORD 1416.25 h 783 steps 1 goals jumps 0 long 0 mean 1416.25 h early 0.00 h | 9.7:1426.37 21.1:1423.52 25.8:1422.73 56.4:1418.83 108.9:1416.26 166.7:1416.25
+ORDER m60_737 mix60b 54 291 40 | PLAN 45.2 s done 82.00 h 79 genes, roomy false | slots  | bu | ORD 82.00 h 79 steps 2 goals jumps 0 long 0 mean 63.76 h early 0.00 h | 6.3:94.80 11.4:85.49 15.9:84.17 20.5:83.92 29.8:82.41 35.7:82.00 45.2:82.00
+ORDER m62_737 mix60b 0 302 40 | PLAN 51.1 s done 129.69 h 193 genes, roomy false | slots 2:6 | ORD 129.69 h 193 steps 2 goals jumps 0 long 0 mean 93.21 h early 0.00 h | 9.2:140.20 16.7:127.81 32.5:131.61 40.0:130.58 49.9:129.69 51.1:129.69

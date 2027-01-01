@@ -1,0 +1,11 @@
+0 2027-01-01T22:22:20 machine 7
+ONRUN ol737 few2 24 711 900 | 9.6:192.11 16.0:178.67 26.9:159.57 40.9:158.80 58.3:156.89 66.7:156.71 115.7:156.56 120.2:156.54 145.6:156.39 214.4:155.88 279.3:155.65 A425.7:158.83 
+onrun.sh: line 3:  3458 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 few 14 270 110 | PLAN 116.3 s done 463.39 h 333 genes, roomy false | slots 31 | ORD 463.39 h 333 steps 3 goals jumps 0 long 0 mean 283.25 h early 0.00 h | 3.2:527.05 8.3:514.03 14.6:499.95 43.0:471.32 44.3:471.28 54.8:467.83 70.2:464.86 87.8:464.54 105.5:463.49 116.3:463.39
+ORDER new737 kk1 1 270 40 | PLAN 45.5 s done 329.59 h 447 genes, roomy false | slots 42: | ORD 329.59 h 447 steps 29 goals jumps 7 long 7 mean 69.56 h early 12.38 h | 5.9:329.65 45.5:329.59
+ORDER new737 hard7 6 271 40 | PLAN 51.2 s done 461.45 h 338 genes, roomy false | slots 248 | ORD 461.45 h 338 steps 3 goals jumps 0 long 0 mean 283.55 h early 0.00 h | 2.6:515.17 5.9:514.17 35.7:467.68 36.9:467.67 50.2:461.49 51.2:461.45
+ORDER mix737 mix40 12 291 40 | PLAN 42.5 s done 205.32 h 96 genes, roomy false | slots 62:6 | ORD 205.32 h 96 steps 3 goals jumps 0 long 0 mean 147.25 h early 0.00 h | 9.2:206.57 13.1:206.34 17.9:205.95 29.5:205.32 42.5:205.32
+ORDER LB737 lateB 12 601 40 | PLAN 40.5 s done 28.02 h 6 genes, roomy false | slots  | buy | ORD 28.02 h 6 steps 1 goals jumps 0 long 0 mean 28.02 h early 0.00 h | 1.5:28.24 1.5:28.04 9.6:28.02 40.5:28.02
+ORDER m60_737 mix60b 20 291 40 | PLAN 48.3 s done 199.58 h 358 genes, roomy false | slots 3:6 | ORD 199.58 h 358 steps 2 goals jumps 0 long 0 mean 154.50 h early 0.00 h | 5.3:207.14 12.3:207.14 18.5:218.72 25.5:200.39 46.3:199.58 48.3:199.58
+ORDER nf737 nf31 14 301 40 | PLAN 43.7 s done 142.46 h 83 genes, roomy false | slots 81:7 | ORD 142.46 h 83 steps 1 goals jumps 0 long 0 mean 142.46 h early 0.00 h | 7.3:143.48 11.8:143.20 20.4:142.46 43.7:142.46
+ORDER m62_737 mix60b 34 302 40 | PLAN 43.6 s done 246.93 h 111 genes, roomy false | slots 40: | ORD 246.93 h 111 steps 5 goals jumps 2 long 0 mean 175.13 h early 0.00 h | 10.1:250.51 19.8:249.52 24.7:248.70 37.8:247.01 43.6:246.93
