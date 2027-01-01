@@ -1,0 +1,15 @@
+0 2027-01-01T17:05:48 machine 7
+ORDER new698 farmkko 0 271 40 | PLAN 50.8 s done 310.38 h 432 genes, roomy false | slots 41: | ORD 310.38 h 432 steps 28 goals jumps 17 long 15 mean 59.87 h early 22.03 h | 5.5:312.65 17.3:311.17 27.0:310.38 50.8:310.38
+ORDER mix698 mix40 5 291 40 | PLAN 64.1 s done 403.16 h 260 genes, roomy false | slots 61: | ORD 403.16 h 260 steps 3 goals jumps 0 long 0 mean 292.18 h early 0.00 h | 12.3:412.82 46.0:412.34 61.1:403.17 64.1:403.16
+ORDER mix698 mix40 39 291 40 | PLAN 63.6 s done 427.92 h 312 genes, roomy false | slots 2:6 | ORD 427.92 h 312 steps 3 goals jumps 2 long 0 mean 259.91 h early 0.00 h | 10.6:436.92 42.0:432.51 55.0:428.08 63.6:427.92
+ORDER m60_698 mix60b 6 291 40 | PLAN 44.1 s done 103.16 h 89 genes, roomy false | slots 68:6 | ORD 103.16 h 89 steps 2 goals jumps 0 long 0 mean 91.16 h early 0.00 h | 6.3:104.34 10.6:103.94 20.7:103.42 32.3:103.14 44.1:103.16
+ORDER nf698 nf31 7 301 40 | PLAN 45.4 s done 220.00 h 102 genes, roomy false | slots 73: | ORD 220.00 h 102 steps 1 goals jumps 0 long 0 mean 220.00 h early 0.00 h | 8.2:220.24 12.3:220.24 37.8:220.00 45.4:220.00
+CMP58 pair99 20 301 s40
+STAGES 3.6 s first 200.73 | 12.6 s better 200.55 | 37.9 s better 200.42 | 40.2 s done 200.42
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 3.6 s, anew 0 s, 42 s of CPU
+CMP58 pair99 88 301 s40
+STAGES 5.6 s first 213.99 | 11.4 s first 208.24 | 13.1 s better 207.31 | 23.6 s better 206.62 | 33.1 s better 205.94 | 40.4 s better 205.76 | 40.7 s done 205.76
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.6 s, anew 0 s, 43 s of CPU
+CMP58 pair99 156 301 s40
+STAGES 9 s first 267.77 | 13.5 s first 263.57 | 14.6 s first 261.62 | 26.5 s better 261.29 | 35.6 s better 261.28 | 43 s done 261.16
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 8, slowest first plan 9 s, anew 0 s, 45 s of CPU
