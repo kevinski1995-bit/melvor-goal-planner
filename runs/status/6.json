@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T06:45",
+ "time": "2027-01-01T06:50",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.1,
- "free": 5.7,
+ "load": 5.7,
+ "free": 5.5,
  "plans": [
-  "06:40:03 range40    4.957 -> 4.957 h 39 blocks 651",
-  "06:42:20 mast_Centaur99 304.174 -> 302.897 h 170 blocks 16 | later 0.66/7 tidy 0.33/16 hoist 0.24/6 strive 0.02/30 sooner 0.01/15 unload 0.01/11 forgo 0.00/6 looks 0.00/0 kitchen 0.00/0 omit 0.00/6 relay 0.00/6 invest 0.",
-  "06:42:51 range50    9.905 -> 9.903 h 60 blocks 490"
+  "06:48:14 range70    29.690 -> 29.690 h 156 blocks 58",
+  "06:48:54 range80    53.910 -> 53.837 h 184 blocks 106  53.9",
+  "06:50:14 all90      878.416 -> 878.154 h 786 blocks 72 | tidy 0.12/202 trim 0.09/5 later 0.03/109 stretch 0.02/80 sooner 0.00/76 unload 0.00/54 looks 0.00/75 guards 0.00/6 omit 0.00/43 forgo 0.00/53 invest 0.00/75 kitche"
  ]
 }
