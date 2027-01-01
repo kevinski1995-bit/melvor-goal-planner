@@ -1,0 +1,11 @@
+0 2027-01-01T07:27:30 machine 3
+HOP98 few2 3 107 621
+STAGES 3 s first 767.10 | 6.1 s first 766.94 | 35.3 s better 407.43 | 42.8 s done 405.00
+g3 st29_fk | Herblore 99 + Crafting 60 + Prayer 80 + Firemaking 70 | first slots 67>77>82 3 s 767.1 h, 4 plans, 405.0 h 220 steps (of the first 20: 1 under a minute, 1 twice) | 120!: 312.2 -> 306.5 (3.1 s) | in 1*!: 305.9 -> 303.4 (2.8 s) | 2!: 303.1 -> 306.0 (6.4 s) | 1: 304.0 -> 301.4 (1.9 s) | 100 s
+FOUND in 636 steps: [["same twice",3],["collects too much",12],["earns too much",5],["sold, then collected",5],["trains more than needed",11],["gloves in stock",5],["made for nobody",7]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.21 %, small steps 1, played after a repair 0, twice 1, slowest first plan 3 s, anew 6.4 s, 101 s of CPU
+HOP98 few 12 110 621
+STAGES 5.7 s first 1094.62 | 9.3 s first 1094.62 | 61.5 s done 1094.61
+g12 st29_fk | 1x Impending_Darkness + Slayer 60 | first slots 67>78>92>107>120>125 5.7 s 1094.6 h, 3 plans, 1094.6 h 386 steps (of the first 20: 0 under a minute, 4 twice) | 1! slots 125>115: 1094.4 -> 1099.4 (13.1 s) | 1*!: 1099.2 -> 1112.0 (13.4 s) | in 194! slots 115>140: 980.5 -> 1012.2 (15.9 s) | 1: 1011.7 -> 1011.6 (6.1 s) | 238 s
+FOUND in 1758 steps: [["two in one slot",156],["same twice",16],["tiny step",33],["collects too much",27],["trains more than needed",19],["sold, then collected",8]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.7 s, anew 15.9 s, 240 s of CPU
