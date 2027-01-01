@@ -1,0 +1,43 @@
+0 2027-01-01T13:32:29 machine 1
+CUTG110 herbfarm3_2_135 663
+STAGES 5.9 s first 324.65 | 34.9 s done 324.65
+g2 real29b_farm2 | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 
+plan true 324.65 h 423 genes waits 
+K 25 rest 319.01 loan 318.98 mended 319.00 reseed 319.00 0 ms whilst 319.00 shed 319.00 0 ms  waits 0 -> 0 0 ms ok 319.00
+K 50 rest 309.66 loan 309.82 mended 309.82 reseed 309.82 0 ms whilst 309.82 shed 309.82 0 ms  waits 0 -> 0 0 ms ok 309.82
+K 75 rest 296.69 loan 297.22 mended 297.22 reseed 297.22 0 ms whilst 297.22 shed 297.22 0 ms  waits 0 -> 0 0 ms ok 297.22
+K 100 rest 292.71 loan 293.00 mended 293.00 reseed 293.00 0 ms whilst 293.00 shed 293.00 0 ms  waits 0 -> 0 0 ms ok 293.00
+K 125 rest 286.59 loan 287.02 mended 287.02 reseed 287.02 0 ms whilst 287.02 shed 287.02 0 ms  waits 0 -> 0 0 ms ok 287.02
+K 150 rest 279.41 loan 279.59 mended 279.60 reseed 279.60 0 ms whilst 279.60 shed 279.60 0 ms  waits 0 -> 0 0 ms ok 279.60
+K 175 rest 262.52 loan 263.92 mended 263.92 reseed 263.92 0 ms whilst 263.92 shed 263.67 6550 ms 263.92>263.92>263.92>263.92>263.92>263.77>263.76>263.76>263.76>263.76>263.76>263.75>263.67, recover 263.67 6550 waits 0 -> 0 0 ms ok 263.92
+K 200 rest 253.64 loan 254.20 mended 254.22 reseed 254.22 0 ms whilst 254.22 shed 254.02 2971 ms 254.22>254.22>254.22>254.22>254.22>254.02, recover 254.02 2971 waits 0 -> 0 2 ms ok 254.22
+K 225 rest 243.81 loan 244.52 mended 244.57 reseed 244.57 0 ms whilst 244.57 shed 244.35 5844 ms 244.57>244.57>244.57>244.57>244.57>244.35>244.35>244.35>244.35>244.35>244.35>244.35>244.35, recover 244.35 5844 waits 0 -> 0 0 ms ok 244.57
+K 250 rest 206.81 loan 206.71 mended 206.75 reseed 206.75 1 ms whilst 206.75 shed 206.75 0 ms  waits 0 -> 0 0 ms ok 206.75
+K 275 rest 167.95 loan 168.20 mended 168.42 reseed 168.42 0 ms whilst 168.42 shed 168.30 5140 ms 168.42>168.42>168.30>168.30>168.30>168.30>168.30>168.30>168.30>168.30>168.30>168.30>168.30, recover 168.30 5140 waits 0 -> 0 2 ms ok 168.42
+K 300 rest 148.53 loan 148.74 mended 148.74 reseed 148.74 0 ms whilst 148.74 shed 148.74 0 ms  waits 0 -> 0 0 ms ok 148.74
+K 325 rest 144.66 loan 145.03 mended 145.03 reseed 145.03 0 ms whilst 145.03 shed 144.91 1579 ms 145.03>145.03>144.91, recover 144.91 1579 waits 0 -> 0 0 ms ok 145.03
+K 350 rest 134.22 loan 134.21 mended 134.21 reseed 134.21 0 ms whilst 134.21 shed 134.21 0 ms  waits 0 -> 0 0 ms ok 134.21
+K 375 rest 127.28 loan 127.32 mended 127.36 reseed 127.36 0 ms whilst 127.36 shed 127.36 0 ms  waits 0 -> 0 0 ms ok 127.36
+K 400 rest 110.69 loan 110.69 mended 110.69 reseed 110.69 0 ms whilst 110.69 shed 110.69 0 ms  waits 0 -> 0 0 ms ok 110.69
+SUM 16 cuts, 0 shorter, 0 with more seeds; mended 0.15 % -> whilst 0.15 % longer than the rest, with shed 0.12 %, 0 ms each
+CUTG110 dark3_22_135 663
+STAGES 2.3 s first 460.28 | 6.2 s first 460.28 | 49.2 s done 460.34
+g22 st29_fk | all 70 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_See
+plan true 460.34 h 645 genes waits 
+K 38 rest 453.54 loan 453.97 mended 454.87 reseed 454.87 0 ms whilst 454.87 shed 454.76 6616 ms 454.87>454.87>454.87>454.87>454.76>454.76>454.76>454.76>454.76>454.76>454.76, recover 454.76 6616 waits 0 -> 0 4 ms ok 454.87
+K 76 rest 440.25 loan 440.54 mended 440.63 reseed 440.63 0 ms whilst 440.63 shed 440.63 0 ms  waits 0 -> 0 0 ms ok 440.63
+K 114 rest 429.49 loan 429.94 mended 430.09 reseed 430.09 4 ms whilst 430.09 shed 430.09 0 ms  waits 0 -> 0 0 ms ok 430.09
+K 152 rest 424.41 loan 424.75 mended 424.90 reseed 424.90 0 ms whilst 424.90 shed 424.90 0 ms  waits 0 -> 0 0 ms ok 424.90
+K 190 rest 409.74 loan 411.77 mended 411.33 reseed 411.33 0 ms whilst 411.33 shed 411.29 4832 ms 411.33>411.33>411.33>411.33>411.33>411.33>411.33>411.33>411.33>411.33>411.33>411.29>411.29, recover 411.29 4832 waits 0 -> 0 1 ms ok 411.33
+K 228 rest 386.31 loan 386.69 mended 386.78 reseed 386.78 0 ms whilst 386.78 shed 386.78 0 ms  waits 0 -> 0 0 ms ok 386.78
+K 266 rest 370.12 loan 371.38 mended 371.44 reseed 371.44 0 ms whilst 371.44 shed 371.44 3801 ms 371.44>371.44>371.44>371.44>371.44>371.44>371.44>371.44>371.44>371.44>371.44>371.44>371.44, recover 371.44 3801 waits 0 -> 0 0 ms ok 371.44
+K 304 rest 319.19 loan 319.99 mended 320.08 reseed 320.08 0 ms whilst 320.08 shed 316.61 2758 ms 320.08>320.08>320.08>320.08>320.08>320.07>316.61, recover 316.61 2758 waits 0 -> 0 0 ms ok 320.08
+K 342 rest 287.06 loan 287.23 mended 287.23 reseed 287.23 0 ms whilst 287.23 shed 287.23 0 ms  waits 0 -> 0 0 ms ok 287.23
+K 380 rest 243.53 loan 243.68 mended 243.69 reseed 243.69 0 ms whilst 243.69 shed 243.69 0 ms  waits 0 -> 0 0 ms ok 243.69
+K 418 rest 188.89 loan 188.59 mended 188.60 reseed 188.60 0 ms whilst 188.60 shed 188.60 0 ms  waits 0 -> 0 0 ms ok 188.60
+K 456 rest 123.52 loan 123.31 mended 123.31 reseed 123.31 0 ms whilst 123.31 shed 123.31 0 ms  waits 0 -> 0 2 ms ok 123.31
+K 494 rest 101.70 loan 101.48 mended 101.48 reseed 101.48 0 ms whilst 101.48 shed 101.48 0 ms  waits 0 -> 0 0 ms ok 101.48
+K 532 rest 91.82 loan 91.57 mended 91.59 reseed 91.59 0 ms whilst 91.59 shed 91.59 0 ms  waits 0 -> 0 0 ms ok 91.59
+K 570 rest 48.94 loan 48.32 mended 48.83 reseed 48.83 0 ms whilst 48.83 shed 48.83 0 ms  waits 0 -> 0 0 ms ok 48.83
+K 608 rest 21.68 loan 21.44 mended 21.46 reseed 21.46 0 ms whilst 21.46 shed 21.46 0 ms  waits 0 -> 0 0 ms ok 21.46
+SUM 16 cuts, 0 shorter, 0 with more seeds; mended -0.01 % -> whilst -0.01 % longer than the rest, with shed -0.08 %, 0 ms each
