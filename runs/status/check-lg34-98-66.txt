@@ -1,0 +1,18 @@
+0 2027-01-01T18:38:01 machine 30
+ONRUN on710 s99 10 711 300 | 33.3:269.31 53.8:269.18 74.3:266.99 103.4:266.78 127.4:266.79 
+onrun.sh: line 3: 20990 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER new710 hard7 0 271 40 | PLAN 52.9 s done 316.11 h 158 genes, roomy false | slots 2:6 | ORD 316.11 h 158 steps 4 goals jumps 0 long 0 mean 246.76 h early 0.00 h | 33.5:316.44 47.6:316.20 52.9:316.11
+ORDER mix710 mix40 9 291 40 | PLAN 122.6 s done 512.90 h 158 genes, roomy false | slots 57 | ORD 512.90 h 158 steps 3 goals jumps 2 long 2 mean 392.57 h early 1.18 h | 19.8:622.61 75.8:551.47 103.3:525.38 116.4:512.96 122.6:512.90
+ORDER LB710 lateB 6 601 40 | PLAN 158.1 s done 871.57 h 574 genes, roomy false | slots 83 | ORD 871.57 h 574 steps 1 goals jumps 0 long 0 mean 871.57 h early 0.00 h | 30.2:892.51 40.7:883.20 77.1:876.74 132.9:871.64 158.1:871.57
+ORDER m60_710 mix60b 14 291 40 | PLAN 123.2 s done 341.79 h 455 genes, roomy false | slots 38 | ORD 341.79 h 455 steps 5 goals jumps 8 long 6 mean 188.30 h early 8.54 h | 17.4:366.62 88.0:362.03 90.9:361.25 118.8:346.87 123.2:341.79
+ORDER nf710 nf31 11 301 40 | PLAN 42.8 s done 141.46 h 429 genes, roomy false | slots 158 | ORD 141.46 h 429 steps 1 goals jumps 0 long 0 mean 141.46 h early 0.00 h | 7.5:142.11 14.4:142.06 40.8:141.49 42.8:141.46
+CMP58 pair99 28 301 s40
+STAGES 5.9 s first 273.44 | 12.5 s first 273.91 | 17.2 s better 273.40 | 41.3 s done 273.40
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 2, slowest first plan 5.9 s, anew 0 s, 46 s of CPU
+CMP58 pair99 96 301 s40
+STAGES 8.9 s first 182.16 | 19.4 s first 181.88 | 26 s better 181.73 | 42.6 s better 181.30 | 47.5 s done 180.95
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 8.9 s, anew 0 s, 51 s of CPU
+CMP58 pair99 164 301 s40
+BAD g164 real29b_fk | Runecrafting 99 + Slayer 99 | first plan only after 32.9 s
+STAGES 32.9 s first 398.91 | 62.4 s first 391.69 | 90.6 s done 391.69
+games 1 plans anew 0 bad 1 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 32.9 s, anew 0 s, 94 s of CPU
