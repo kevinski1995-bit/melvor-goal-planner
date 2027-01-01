@@ -1,0 +1,1 @@
+cd /tmp/m17; echo "$1" | tr ' ' '\n' | xargs -P ${NP:-2} -L 1 bash -c 'f=$0; [ -f $f ] || f=/tmp/m17/mxp44/$0.json; NAME=$(basename $f .json) PLAYX=/tmp/m17/playx226.js PLAYB=$f timeout 100 node -r ./cpuclock.js --max-old-space-size=1800 logic_pb.js /tmp/m17/dist_658/ /tmp/m17/js90p/ 0/1 2000 5 5 1 1 2>&1 | grep "^.*S \|rror" | cut -c1-260'

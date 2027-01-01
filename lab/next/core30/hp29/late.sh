@@ -1,0 +1,1 @@
+cd /tmp/m17; for f in a1_132 a8_130 q2_130 h0_150; do RES=1 FR=0.15,0.4,0.7 OUT=/tmp/m17/ev/late/$f PLAYX=/tmp/m17/playx234.js PLAYB=/tmp/m17/cuts/$f.json timeout 100 node -r ./cpuclock.js --max-old-space-size=1500 logic_pb.js /tmp/m17/dist_662/ /tmp/m17/js90s/ 0/1 2000 5 5 1 1 2>&1 | grep -v FIND | cut -c1-420; done; echo end

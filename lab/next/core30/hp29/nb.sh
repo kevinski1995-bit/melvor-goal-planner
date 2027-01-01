@@ -1,0 +1,1 @@
+cd /tmp/m17; echo "$1" | tr ' ' '\n' | xargs -P ${NP:-1} -L 1 bash -c 'f=$0; [ -f $f ] || f=mxp44/$0.json; NAME=$(basename $f .json) RES=1 SECS=40 PLAYX=/tmp/m17/playx223.js PLAYB=/tmp/m17/$f timeout 200 node -r ./cpuclock.js --max-old-space-size=1800 logic_pb.js /tmp/m17/dist_657/ /tmp/m17/js90o/ 0/1 2000 5 5 1 1 2>&1 | grep "NB " | cut -c1-900'

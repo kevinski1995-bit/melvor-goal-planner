@@ -1,0 +1,7 @@
+/* playx232.js: what each long step uses up and brings (items, more than N=3 worth showing), MIN hours */
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const E = process.env, G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null
+  const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan?.loot === null ? Infinity : d.plan?.loot || 1800; P.reserve = +(E.RES || 1); P.estimate(); P.until = Infinity
+  const p = P.plan((d.plan || d).genes.map(x => WC.from(x))); if (!P.repair(p, Infinity, 0, 2500)) return out('M does not play'); const sh = s => String(s).replace(/melvor\w+:/g, ''), min = +(E.MIN || 2), heal = new Map(WT.food)
+  p.genes.forEach((x, k) => { const a = p.snap[k], b = p.snap[k + 1], dt = (b[0] - a[0]) / H; if (x.k !== 'do' || dt < min) return; const A = a[1].items, B = b[1].items, l = []; for (let i = 0; i < A.length; i++) { const q = B[i] - A[i]; if (Math.abs(q) > 0.5) l.push([q, i]) } l.sort((u, v) => u[0] - v[0]); out('U', k, (a[0] / H).toFixed(1), dt.toFixed(2), sh(x.a), sh(P.vars[x.c || 0]?.name || ''), '| eats', l.filter(z => z[0] < 0).slice(0, 7).map(z => sh(WT.items[z[1]]) + ' ' + Math.round(z[0]) + (heal.get(z[1]) ? '*' : '')).join(', '), '| left', l.filter(z => z[0] < 0 && heal.get(z[1])).map(z => sh(WT.items[z[1]]) + ' ' + Math.round(B[z[1]])).join(' '), '| gets', l.filter(z => z[0] > 0).slice(-5).map(z => sh(WT.items[z[1]]) + ' ' + Math.round(z[0])).join(', ')) })
+}

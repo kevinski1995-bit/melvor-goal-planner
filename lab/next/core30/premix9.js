@@ -1,0 +1,9 @@
+/* PRE= for firstly.js: [RO] lines: what roomy does to the best plan at every stage, and to the plan that was shown before (error 138) */
+module.exports = code => {
+  const rep = (a, b) => { const n = code.split(a).length - 1; if (n !== 1) console.log('[RO] pattern', n, a.slice(0, 60)); code = code.split(a).join(b) }
+  rep("best = P.roomy(best, stage === 'first' ? 3 : 5, 300, 0.025, 1e6, m.genes && (!roomed || !P.slotsBy) || more && Math.abs(best.T - roomed) <= 0.06 * roomed);", "const b0 = best.T, n0 = best.genes.length; best = P.roomy(best, stage === 'first' ? 3 : 5, 300, 0.025, 1e6, m.genes && (!roomed || !P.slotsBy) || more && Math.abs(best.T - roomed) <= 0.06 * roomed); console.log('[RO]', stage, el().toFixed(1), 's', (b0 / 3600).toFixed(2), n0, '->', (best.T / 3600).toFixed(2), best.genes.length, 'slots', best.genes.map((x, k) => x.k === 'slots' ? k + ':' + x.n : '').filter(x => x).join(' '), 'early', JSON.stringify(P.early_ || null).slice(0, 200));")
+  rep("q = P.roomy(posted[0], 5, 300, 0.025, 1e6, false);", "q = P.roomy(posted[0], 5, 300, 0.025, 1e6, false); console.log('[RO] posted', (posted[0].T / 3600).toFixed(2), '->', (q.T / 3600).toFixed(2), q.genes.length, 'score', (P.score(q) / 3600).toFixed(2), 'best', (P.score(best) / 3600).toFixed(2), 'open', !!(P.early_ && P.early_.open));")
+  rep("posted = best.genes.length < 700 ? [best, P] : null;", "posted = best.genes.length < 700 ? [best, P] : null; console.log('[RO] shown', stage, (best.T / 3600).toFixed(2), best.genes.length);")
+  rep("if (stage === 'done' && P.roomy && !P.extra && !long && posted && posted[1] === P", "if (stage === 'done') console.log('[RO] done: best', (best.T / 3600).toFixed(2), 'posted', posted && (posted[0].T / 3600).toFixed(2), 'same P', posted && posted[1] === P, 'extra', !!P.extra, 'long', long); if (stage === 'done' && P.roomy && !P.extra && !long && posted && posted[1] === P")
+  return code
+}

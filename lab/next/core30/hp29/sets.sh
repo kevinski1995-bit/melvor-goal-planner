@@ -1,0 +1,1 @@
+cd /tmp/m17; for n in $1; do f=$n; [ -f $f ] || f=mxp44/$n.json; NAME=$(basename $n .json) RES=1 PLAYX=/tmp/m17/playx222.js PLAYB=/tmp/m17/$f timeout 200 node -r ./cpuclock.js --max-old-space-size=1800 logic_pb.js /tmp/m17/dist_657/ /tmp/m17/js90o/ 0/1 2000 5 5 1 1 2>&1 | grep "^.*SET\|no {" | cut -c1-260; done
