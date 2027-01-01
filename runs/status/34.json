@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T00:09",
+ "time": "2027-01-01T00:14",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.9,
+ "load": 5.1,
  "free": 5.2,
  "plans": [
-  "00:06:49 hp40       6.834 -> 6.832 h 38 blocks 503",
-  "00:07:20 mast_PipeClimb99 34.678 -> 34.675 h 50 blocks 543",
-  "00:07:51 hp50       14.143 -> 14.143 h 55 blocks 420"
+  "00:11:21 all99m_over 5758.479 -> 5752.383 h 3190 blocks 0 | hoist 4.45/78 rotate 1.23/76 ladder 0.86/76 rungs 0.39/76 tidy 0.26/77 spread 0.08/78 looks 0.05/75 invest 0.00/88 later 0.00/76 guards 0.00/76 shift 0.00/38",
+  "00:11:55 hp60       26.289 -> 26.277 h 87 blocks 177",
+  "00:13:39 all80      519.096 -> 511.489 h 643 blocks 843 | stretch 6.01/283 looks 0.82/70 tidy 0.10/74 omit 0.01/31 trim 0.01/5 later 0.01/20 unload 0.00/54 relay 0.00/3 coins 0.00/4 forgo 0.00/61 sooner 0.00/105 hoist 0."
  ]
 }
