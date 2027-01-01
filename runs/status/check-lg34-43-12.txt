@@ -1,0 +1,11 @@
+0 2027-01-01T07:39:25 machine 12
+HOP98 few2 12 107 621
+STAGES 19.6 s first 449.02 | 40.6 s better 399.11 | 69 s done 396.57
+g12 full29_fk | Herblore 78 + Firemaking 70 + Attack 90 + Summoning 99 | first slots 68>69>70>71>72>79>90>99 19.6 s 449.0 h, 3 plans, 396.6 h 197 steps (of the first 20: 2 under a minute, 4 twice) | 2*! slots 99>82: 395.7 -> 379.4 (9.6 s) | 1: 379.1 -> 378.4 (3 s) | 2*! slots 82>70: 378.0 -> 366.8 (6.9 s) | 8: 357.0 -> 348.2 (3.6 s) | 139 s
+FOUND in 870 steps: [["same twice",9],["tiny step",14],["collects too much",10],["trains more than needed",4],["made for nobody",1],["tool later than it could be",2],["sold, then collected",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.67 %, small steps 2, played after a repair 0, twice 4, slowest first plan 19.6 s, anew 9.6 s, 141 s of CPU
+HOP98 near2 3 111 621
+STAGES 24.4 s first 6016.83 | 56.3 s first 6021.67 | 173.9 s better 5909.14 | 198.3 s done 5908.36
+g3 full29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>69>70>71>72>73>74>75>76>77>78>79>80>91>103>114>130>160>171>200>212>238>266>287>309>327>340>430 24.4 s 6016.8 h, 4 plans, 5908.4 h 2136 steps (of the first 20: 0 under a minute, 13 twice) | in 2044*! slots 430>391: 2272.3 -> 2417.9 (24.9 s) | 1* slots 391>390: 2417.0 -> 2414.6 (9.5 s) | in 15 slots 390>392: 2370.1 -> 2374.8 (17 s) | 335: 2108.0 -> 2112.5 (19.6 s) | 542 s
+FOUND in 5062 steps: [["two in one slot",160],["same twice",174],["to and fro",1],["tiny step",71],["collects too much",39],["sold, then collected",41],["made for nobody",5]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.08 %, small steps 0, played after a repair 0, twice 13, slowest first plan 24.4 s, anew 24.9 s, 544 s of CPU
