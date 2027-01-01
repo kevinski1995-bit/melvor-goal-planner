@@ -1,0 +1,6 @@
+0 2027-01-01T19:41:49 machine 0
+CNT ct713 mix40 15 713 COUNT 1 570.52 330 brisk true long false all undefined side 0 | 
+CNT ct713 mix40 15 713 COUNT 5 561.22 341 brisk true long false all 32 side 0 | sow 1x 7.0s 0.0, vend 3x 6.1s 1.8, sprees 4x 5.2s 10.5, forgo 3x 5.0s 0.0, quaff 2x 4.5s 0.0, whilst 2x 4.5s 0.0, sole 1x 2.2s 0.0, excess 1x 1.5s 0.4, seed 1x 1.3s 0.0, medley 3x 0.5s 0.0
+CNT ct713 mix40 15 713 COUNT 8 557.73 348 brisk true long false all 56 side 0 | zeal 3x 9.5s 1.3, forgo 2x 6.8s 3.8, sprees 4x 2.4s 0.0, medley 6x 2.4s 0.0, whilst 1x 2.4s 0.0, seed 1x 2.3s 0.0, vend 1x 1.6s 0.1
+ONRUN ct713 mix40 15 713 300 | 15.3:609.65 74.1:578.08 83.7:580.07 121.4:570.52 130.2:570.52 169.2:561.22 191.1:558.23 
+cntrun.sh: line 3: 14204 Killed                  PRE=/tmp/m17/preC.js ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
