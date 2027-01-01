@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T05:43",
- "stage": "check",
+ "time": "2027-01-01T05:48",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 6.4,
- "free": 5.8,
+ "jobs": 1,
+ "load": 6.3,
+ "free": 8.2,
  "plans": [
-  "05:12:03 def20      0.979 -> 0.978 h 12 blocks 4560  1.0",
-  "05:12:35 def50      8.509 -> 8.507 h 44 blocks 625",
-  "05:13:06 mast_Silver_Bar99 17.257 -> 17.098 h 45 blocks 977"
+  "05:46:21 def30      2.376 -> 2.375 h 17 blocks 2201  2.4",
+  "05:46:53 def40      4.486 -> 4.486 h 35 blocks 558",
+  "05:47:43 mast_Silver_Ore99 74.981 -> 74.981 h 15 blocks 4652 | tidy 0.00/1 strive 0.00/30 forgo 0.00/0 hoist 0.00/4 unload 0.00/0 guards 0.00/0 trim 0.00/0 sooner 0.00/15 looks 0.00/0 anneal 0.00/45 invest 0.00/30 later "
  ]
 }
