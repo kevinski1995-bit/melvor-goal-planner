@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T00:20",
+ "time": "2027-01-01T00:25",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5,
- "free": 5.6,
+ "load": 5.1,
+ "free": 5.2,
  "plans": [
-  "00:17:12 cook10     0.541 -> 0.541 h 6 blocks 16077  0.5",
-  "00:17:43 item_Necromancer_Potion_I 8.918 -> 8.918 h 37 blocks 621",
-  "00:18:31 cook20     1.275 -> 1.275 h 8 blocks 14390 near 1.3"
+  "00:24:49 cook30     2.351 -> 2.351 h 15 blocks 9712 near 2.4",
+  "00:25:20 cook40     3.320 -> 3.320 h 31 blocks 1422",
+  "00:25:45 all99      1457.982 -> 1457.982 h 999 blocks 86 | tidy 0.00/115 relay 0.00/10 stretch 0.00/78 kitchen 0.00/11 looks 0.00/77 hoist 0.00/68 invest 0.00/77 guards 0.00/5 unload 0.00/54 forgo 0.00/75 omit 0.00/52 tr"
  ]
 }
