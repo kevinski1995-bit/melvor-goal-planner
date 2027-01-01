@@ -1,0 +1,16 @@
+0 2027-01-01T16:55:21 machine 3
+ORDER new696 farmkko 3 270 40 | PLAN 50.7 s done 319.23 h 439 genes, roomy false | slots 6:6 | ORD 319.23 h 439 steps 28 goals jumps 41 long 17 mean 69.50 h early 18.25 h | 17.8:330.03 33.5:319.23 50.7:319.23
+ORDER new696 hard7 5 271 40 | PLAN 47.5 s done 387.80 h 538 genes, roomy false | slots 356 | ORD 387.80 h 538 steps 2 goals jumps 2 long 2 mean 387.76 h early 0.12 h | 8.2:388.83 12.4:388.83 40.1:387.80 47.5:387.80
+ORDER mix696 mix40 11 292 40 | PLAN 48.7 s done 274.70 h 138 genes, roomy false | slots 40: | ORD 274.70 h 138 steps 3 goals jumps 2 long 0 mean 232.58 h early 0.01 h | 12.0:276.43 18.3:277.05 28.3:275.83 48.7:274.70
+ORDER LB696 lateB 11 601 40 | PLAN 69.0 s done 488.54 h 274 genes, roomy false | slots 1:1 | ORD 488.54 h 274 steps 1 goals jumps 0 long 0 mean 488.54 h early 0.00 h | 7.5:624.92 10.5:624.68 54.4:491.37 69.0:488.54
+ORDER m60_696 mix60b 19 291 40 | PLAN 41.1 s done 40.06 h 22 genes, roomy false | slots  | bu | ORD 40.06 h 22 steps 2 goals jumps 0 long 0 mean 20.03 h early 0.00 h | 3.7:41.18 4.3:41.12 13.5:40.98 17.6:40.54 22.2:40.27 26.3:40.20 30.4:40.11 34.4:40.06 41.1:40.06
+ORDER nf696 nf31 13 302 40 | PLAN 46.9 s done 159.17 h 89 genes, roomy false | slots  | b | ORD 159.17 h 89 steps 1 goals jumps 0 long 0 mean 159.17 h early 0.00 h | 10.5:159.17 46.9:159.17
+CMP58 pair99 33 301 s40
+STAGES 12.2 s first 436.94 | 29.7 s first 436.54 | 52.9 s done 436.54
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 12.2 s, anew 0 s, 56 s of CPU
+CMP58 pair99 101 301 s40
+STAGES 13.2 s first 309.27 | 35.8 s first 307.92 | 57.2 s done 307.92
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 13.2 s, anew 0 s, 60 s of CPU
+CMP58 pair99 169 301 s40
+STAGES 12.5 s first 260.67 | 29.8 s first 260.33 | 37.5 s better 260.15 | 46.9 s done 260.15
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 12.5 s, anew 0 s, 49 s of CPU
