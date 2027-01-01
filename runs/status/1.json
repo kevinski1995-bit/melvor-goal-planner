@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T04:15",
+ "time": "2027-01-01T04:20",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.1,
- "free": 5.5,
+ "load": 4.9,
+ "free": 5.4,
  "plans": [
-  "04:09:45 herb10     1.642 -> 1.641 h 19 blocks 1502",
-  "04:10:18 item_Poisoned_Dagger 54.403 -> 54.387 h 143 blocks 51",
-  "04:10:49 herb20     1.959 -> 1.959 h 22 blocks 2000"
+  "04:20:00 herb50     7.966 -> 7.963 h 35 blocks 1753  8.0",
+  "04:20:14 all90      877.292 -> 876.982 h 839 blocks 120 | tidy 0.13/145 stretch 0.10/104 trim 0.04/7 unload 0.02/57 sooner 0.01/77 later 0.01/127 looks 0.00/75 hoist 0.00/27 kitchen 0.00/6 relay 0.00/1 forgo 0.00/51 omit",
+  "04:20:45 herb60     10.453 -> 10.453 h 32 blocks 334"
  ]
 }
