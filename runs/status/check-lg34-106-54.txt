@@ -1,0 +1,11 @@
+0 2027-01-01T21:42:00 machine 3
+ONRUN ol737 mix40 18 711 900 | 6.8:696.83 41.5:636.50 97.3:631.99 114.8:628.82 143.7:628.70 222.6:591.65 277.8:586.19 308.3:579.88 349.8:578.89 A488.7:628.17 523.8:578.42 562.7:577.72 595.3:577.08 626.8:576.66 
+onrun.sh: line 3: 25905 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 pairs 2 271 110 | PLAN 113.4 s done 208.57 h 87 genes, roomy false | slots 57: | ORD 208.57 h 87 steps 2 goals jumps 0 long 0 mean 202.53 h early 0.00 h | 10.1:285.88 16.8:251.25 25.5:211.47 29.8:210.94 39.7:210.76 48.9:209.80 59.3:209.66 76.9:209.28 94.4:208.89 111.0:208.57 113.4:208.57
+ORDER new737 few 14 270 40 | PLAN 71.8 s done 472.26 h 179 genes, roomy false | slots 120 | ORD 472.26 h 179 steps 3 goals jumps 7 long 7 mean 317.58 h early 27.58 h | 2.9:527.05 8.3:514.03 14.8:499.95 41.3:495.48 43.7:495.48 59.3:489.43 68.8:474.14 71.8:472.26
+ORDER new737 s99 0 271 40 | PLAN 44.2 s done 226.75 h 82 genes, roomy false | slots 4:69 | ORD 226.75 h 82 steps 3 goals jumps 0 long 0 mean 212.60 h early 0.00 h | 6.6:233.14 17.5:225.41 39.9:227.45 44.2:226.75
+ORDER mix737 mix40 27 291 40 | PLAN 64.9 s done 309.33 h 274 genes, roomy false | slots 2:6 | ORD 309.33 h 274 steps 3 goals jumps 0 long 0 mean 225.55 h early 0.00 h | 3.2:324.93 19.7:309.04 49.0:310.57 58.3:309.63 64.9:309.33
+ORDER LB737 lateB 42 601 40 | PLAN 48.3 s done 295.00 h 144 genes, roomy false | slots 83: | ORD 295.00 h 144 steps 1 goals jumps 0 long 0 mean 295.00 h early 0.00 h | 2.8:299.38 11.1:295.47 16.0:295.27 43.9:295.00 48.3:295.00
+ORDER m60_737 mix60b 50 291 40 | PLAN 40.6 s done 118.65 h 33 genes, roomy false | slots  | b | ORD 118.65 h 33 steps 2 goals jumps 0 long 0 mean 107.46 h early 0.00 h | 5.9:118.91 8.9:118.91 18.6:118.65 40.6:118.65
+ORDER nf737 nf31 29 301 40 | PLAN 40.9 s done 37.47 h 40 genes, roomy false | slots  | Ir | ORD 37.47 h 40 steps 1 goals jumps 0 long 0 mean 37.47 h early 0.00 h | 5.9:38.56 6.7:38.24 15.1:38.21 28.9:38.10 33.5:37.80 37.8:37.62 40.7:37.47 40.9:37.47
+ORDER am737 allfarm 16 271 200 | PLAN 244.2 s done 5793.42 h 3045 genes, roomy false | slots  | ORD 5795.98 h 3050 steps 1 goals jumps 0 long 0 mean 5795.98 h early 0.00 h | 14.4:5805.82 17.0:5805.82 36.9:5805.81 176.5:5795.03 244.2:5793.42

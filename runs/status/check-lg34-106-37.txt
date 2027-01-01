@@ -1,0 +1,11 @@
+0 2027-01-01T21:39:58 machine 3
+ONRUN ol737 mix40 1 711 900 | 2.8:412.06 12.7:412.06 32.0:411.86 131.4:411.86 A355.4:411.86 
+onrun.sh: line 3: 25903 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 few2 3 271 110 | PLAN 137.3 s done 402.45 h 503 genes, roomy false | slots 21 | ORD 402.45 h 503 steps 4 goals jumps 6 long 4 mean 219.25 h early 62.62 h | 4.1:431.40 19.6:421.37 97.3:417.18 99.4:416.97 117.9:403.11 137.3:402.45
+ORDER new737 few2 6 270 40 | PLAN 43.2 s done 107.47 h 177 genes, roomy false | slots 2:6 | ORD 107.47 h 177 steps 3 goals jumps 6 long 5 mean 98.18 h early 10.29 h | 6.1:112.02 10.9:105.74 32.7:108.36 43.2:107.47
+ORDER new737 few 0 271 40 | PLAN 48.9 s done 350.46 h 541 genes, roomy false | slots 159 | ORD 350.46 h 541 steps 2 goals jumps 10 long 6 mean 277.25 h early 73.57 h | 3.7:350.07 18.8:350.07 22.0:350.46 48.9:350.46
+ORDER mix737 mix40 18 292 40 | PLAN 106.5 s done 637.18 h 265 genes, roomy false | slots 2: | ORD 637.18 h 265 steps 3 goals jumps 7 long 7 mean 601.42 h early 11.41 h | 5.5:718.73 34.2:658.93 81.1:657.79 97.2:637.18 106.5:637.18
+ORDER LB737 lateB 25 601 40 | PLAN 57.0 s done 267.01 h 197 genes, roomy false | slots 94: | ORD 267.01 h 197 steps 28 goals jumps 17 long 12 mean 53.69 h early 39.20 h | 4.4:294.16 10.3:280.43 13.2:280.22 38.5:270.07 52.3:267.10 57.0:267.01
+ORDER m60_737 mix60b 33 291 40 | PLAN 99.6 s done 84.43 h 197 genes, roomy false | slots 53:6 | ORD 84.43 h 197 steps 3 goals jumps 3 long 3 mean 63.58 h early 38.18 h | 2.7:101.74 16.4:98.74 58.3:97.87 79.8:92.57 89.0:89.01 97.5:84.45 99.6:84.43
+ORDER nf737 nf31 20 302 40 | PLAN 40.6 s done 195.51 h 59 genes, roomy false | slots  | b | ORD 195.51 h 59 steps 1 goals jumps 0 long 0 mean 195.51 h early 0.00 h | 7.7:195.63 32.9:195.53 40.6:195.51
+ORDER m62_737 mix60b 47 302 40 | PLAN 41.4 s done 109.59 h 88 genes, roomy false | slots  | S | ORD 109.59 h 88 steps 3 goals jumps 0 long 0 mean 74.66 h early 0.00 h | 9.9:113.59 21.4:112.32 35.1:109.96 41.4:109.59
