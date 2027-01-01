@@ -1,0 +1,6 @@
+0 2027-01-01T06:40:55 machine 13
+HOP97 few 5 102 612
+STAGES 19.4 s first 1287.19 | 26.5 s first 1286.56 | 83.8 s better 1270.60 | 103.8 s done 1270.23
+g5 real29b_farm2 | 1x Impending_Darkness + Herblore 90 | first slots 68>80>93>104>116>134 19.4 s 1287.2 h, 4 plans, 1270.2 h 466 steps (of the first 20: 0 under a minute, 6 twice) | 2*! slots 134>129: 1269.4 -> 1268.1 (11.7 s) | 3*! slots 129>131: 1265.0 -> 1270.8 (33.1 s) | in 74*: 1174.9 -> 1171.5 (11.8 s) | in 89* slots 131>144: 1142.3 -> 1142.2 (22.8 s) | 398 s
+FOUND in 1972 steps: [["two in one slot",163],["same twice",18],["tiny step",43],["collects too much",35],["trains more than needed",16],["made for nobody",6],["sold, then collected",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.08 %, small steps 0, played after a repair 0, twice 6, slowest first plan 19.4 s, anew 33.1 s, 401 s of CPU
