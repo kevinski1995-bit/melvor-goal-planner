@@ -1,0 +1,11 @@
+0 2027-01-01T07:40:58 machine 2
+HOP98 s99 0 108 621
+STAGES 6.8 s first 247.12 | 18.2 s better 235.90 | 28.3 s better 235.16 | 31.1 s done 234.97
+g0 full29_fk | Slayer 50 + Summoning 99 + Strength 75 | first slots 68>69>70>71>72>73>81 6.8 s 247.1 h, 4 plans, 235.0 h 100 steps (of the first 20: 2 under a minute, 3 twice) | in 9: 231.3 -> 230.6 (1.8 s) | 1: 230.6 -> 230.5 (1.7 s) | in 1!: 230.0 -> 229.6 (1.4 s) | in 0!: 229.6 -> 228.9 (1.4 s) | 83 s
+FOUND in 437 steps: [["same twice",7],["collects too much",6],["sold, then collected",7],["trains more than needed",9],["earns too much",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.08 %, small steps 2, played after a repair 0, twice 3, slowest first plan 6.8 s, anew 1.8 s, 85 s of CPU
+HOP98 pairs 10 113 621
+STAGES 4.7 s first 224.93 | 7.1 s better 224.80 | 32.3 s done 224.65
+g10 real29b_fk | Summoning 99 + Cooking 99 | first slots 68>74 4.7 s 224.9 h, 3 plans, 224.7 h 113 steps | 18*! slots 74>70: 216.9 -> 236.8 (6.7 s) | 1: 235.2 -> 234.8 (5.4 s) | 1*: 234.5 -> 233.8 (1.4 s) | in 6* slots 70>68: 213.1 -> 212.9 (4.1 s) | 113 s
+FOUND in 530 steps: [["same twice",47],["earns too much",2],["sold, then collected",10],["trains more than needed",9]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.15 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.7 s, anew 6.7 s, 114 s of CPU
