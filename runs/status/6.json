@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T03:55",
- "stage": "check",
+ "time": "2027-01-01T04:00",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.9,
- "free": 10.2,
+ "jobs": 1,
+ "load": 4.9,
+ "free": 13.1,
  "plans": [
-  "02:28:11 item_Worm_Spike 675.881 -> 675.700 h 463 blocks 9 | stretch 0.18/18 forgo 0.00/15 unload 0.00/11 looks 0.00/5 sooner 0.00/15 later 0.00/5 invest 0.00/21 omit 0.00/15 relay 0.00/5 coins 0.00/0 hoist 0.00/16 tidy ",
-  "02:29:31 all99m     5871.038 -> 5870.491 h 3076 blocks 20 | invest 3.29/75 stretch 0.29/81 forgo 0.23/75 sooner 0.00/75 spread 0.00/82 later 0.00/77 guards 0.00/78 shift 0.00/82 coins 0.00/0 relay 0.00/0 hoist 0.00/76 lo",
-  "02:30:01 mast_BalanceBeam99 32.913 -> 32.913 h 16 blocks 2544"
+  "04:00:17 wc40       1.989 -> 1.989 h 12 blocks 4335",
+  "04:00:17 mast_BalanceSeesaw99 42.208 -> 42.194 h 28 blocks 862",
+  "04:00:18 fish60     9.219 -> 9.219 h 22 blocks 2106"
  ]
 }
