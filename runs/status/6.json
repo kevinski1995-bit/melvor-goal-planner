@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T07:30",
- "stage": "check",
+ "time": "2027-01-01T07:35",
+ "stage": "plans",
  "cores": 4,
- "jobs": 3,
- "load": 5.6,
- "free": 9.1,
+ "jobs": 1,
+ "load": 5.1,
+ "free": 8.3,
  "plans": [
-  "07:03:17 mast_Controlled_Heat_Potion99 160.546 -> 155.392 h 69 blocks 2189 | strive 3.00/40 tidy 1.41/13 stretch 0.33/19 sooner 0.14/21 omit 0.09/6 later 0.06/0 trim 0.06/0 relay 0.04/0 invest 0.03/31 guards 0.00/0 forgo",
-  "07:03:51 mast_Crafting_Potion99 52.508 -> 52.508 h 59 blocks 475",
-  "07:05:21 all99      1454.169 -> 1453.920 h 983 blocks 92 | later 0.10/75 tidy 0.07/107 stretch 0.07/77 looks 0.02/75 guards 0.00/7 trim 0.00/1 kitchen 0.00/3 coins 0.00/6 relay 0.00/18 forgo 0.00/139 omit 0.00/48 sooner "
+  "07:34:46 mast_Crow99 228.861 -> 225.819 h 141 blocks 221  229.0 | stretch 1.39/22 strive 0.97/15 tidy 0.44/24 forgo 0.16/5 trim 0.06/1 sooner 0.01/15 omit 0.01/10 looks 0.00/5 relay 0.00/2 guards 0.00/0 unload 0.00/0 kit",
+  "07:34:50 range90    115.989 -> 115.876 h 182 blocks 184 near 119.4 | stretch 0.06/21 sooner 0.02/15 tidy 0.01/15 hoist 0.01/10 omit 0.00/15 unload 0.00/11 coins 0.00/0 strive 0.00/15 guards 0.00/0 later 0.00/0 kitchen 0.",
+  "07:35:17 smith50    4.405 -> 4.405 h 16 blocks 1424"
  ]
 }
