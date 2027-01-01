@@ -1,0 +1,19 @@
+0 2027-01-01T03:39:45 machine 5
+HOP93 few2 22 81 579
+BAD g22 full29_fk | 5x Impending_Darkness + Magic 60 + Crafting 99 + Runecrafting 80 | first plan only after 32.2 s
+STAGES 32.2 s first 1344.30 | 50.5 s first 1357.50 | 74.7 s better 1312.88 | 99.2 s done 1309.80
+[Goal Planner] search ended early TypeError: Cannot read properties of undefined (reading '0')
+    at GoalSearch.act (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:1579:80)
+    at GoalSearch.restyle (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6261:80)
+    at GoalSearch.fray (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6550:223)
+    at GoalSearch.strive (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:6018:62)
+    at GoalSearch.strive (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7206:40)
+    at plan (eval at <anonymous> (/tmp/m17/logic.js:1:1), <anonymous>:7757:951)
+g22 full29_fk | 5x Impending_Darkness + Magic 60 + Crafting 99 + Runecrafting 80 | first slots 68>69>70>71>72>73>74>75>76>77>78>79>90>105>117>128>142>169 32.2 s 1344.3 h, 4 plans, 1309.8 h 518 steps (of the first 20: 0 under a minute, 11 twice) | 534 slots 169>177: 195.5 -> 192.8 (14.4 s) | 19! slots 177>181: 162.4 -> 171.5 (17.9 s) | in 0: 170.8 -> 170.8 (7.3 s) | in 39: 149.5 -> 149.5 (5.8 s) | 177 s
+FOUND in 774 steps: [["two in one slot",131],["same twice",8],["tiny step",9],["collects too much",8],["sold, then collected",2],["trains more than needed",4],["made for nobody",3]]
+games 1 plans anew 4 bad 1 longer 0 mean change -0.34 %, small steps 0, played after a repair 0, twice 11, slowest first plan 32.2 s, anew 17.9 s, 178 s of CPU
+HOP93 near2 13 85 579
+STAGES 8.2 s first 1228.44 | 13.1 s first 1228.33 | 65.5 s better 1226.32 | 87.9 s done 1225.80
+g13 st29_fk | all 95 | first slots 67>78>90>125 8.2 s 1228.4 h, 4 plans, 1225.8 h 809 steps (of the first 20: 3 under a minute, 0 twice) | 4* slots 125>123: 1225.4 -> 1224.1 (6 s) | in 123 slots 123>122: 1170.5 -> 1169.3 (7.1 s) | in 245! slots 122>143: 880.4 -> 922.1 (15.4 s) | 20: 913.7 -> 910.6 (4.9 s) | 280 s
+FOUND in 3369 steps: [["same twice",65],["tiny step",8],["collects too much",9],["earns too much",4],["sold, then collected",47],["made for nobody",4],["bought for nobody",4],["bank over full",9]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.13 %, small steps 3, played after a repair 0, twice 0, slowest first plan 8.2 s, anew 15.4 s, 282 s of CPU
