@@ -1,0 +1,3 @@
+#!/bin/bash
+# notes_dir.sh <part> <of> <list file: lines "<plan file> <out file>"> <log prefix>: notes (playx239, dist_663/js90t) for plan files
+cd /tmp/m17; awk -v n=$2 -v p=$1 'NR%n==p' $3 | while read f o; do [ -s $o ] && continue; r=1; [ "$(python3 -I -c "import json,sys; print(len(json.load(open(sys.argv[1]))['plan']['genes']))" $f)" -lt 300 ] && r=1.4; OUT=$o RES=$r PLAYX=/tmp/m17/playx239.js PLAYB=$f timeout 200 node -r ./cpuclock.js --max-old-space-size=2000 logic_pb.js /tmp/m17/dist_663/ /tmp/m17/js90t/ 0/1 2000 5 5 1 1 2>&1 < /dev/null | grep "^N " | cut -c1-300 >> $4_$1.txt; done; echo done >> $4_$1.txt

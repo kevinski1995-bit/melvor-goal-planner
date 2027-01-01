@@ -1,0 +1,2 @@
+/* vn.js: index of variants by short name (NAMES=a|b) */
+module.exports = ({ d, I, WT, WC, goalOf, out }) => { const P = new (I.GS())(WT, goalOf(d.goals), 1, I.root(new (I.Core())(WT, goalOf(d.goals)), d.state)); P.estimate(); const p = P.plan(d.plan.genes.map(x => WC.from(x))); P.repair(p, Infinity, 0, 2500); const K = +process.env.K, st = p.snap[K][1]; P.hymns(st, P.act(p.genes[K].a), p.genes[K].c || 0); for (const n of process.env.NAMES.split('|')) out('V', n, P.vars.findIndex(v => v.name.replace(/melvor\w+:/g, '') === n), P.vars.length) }
