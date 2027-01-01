@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T02:10",
- "stage": "check",
+ "time": "2027-01-01T02:15",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 2.6,
- "free": 13.6,
+ "load": 5.4,
+ "free": 8.2,
  "plans": [
-  "01:05:24 fletch60   9.379 -> 9.373 h 38 blocks 3319 gp1m@1.7 9.4",
-  "01:05:45 all90      878.003 -> 877.427 h 855 blocks 403 | stretch 0.49/156 sooner 0.05/151 trim 0.02/7 later 0.00/36 omit 0.00/34 looks 0.00/75 coins 0.00/23 guards 0.00/6 relay 0.00/2 forgo 0.00/50 hoist 0.00/48 kitchen",
-  "01:05:55 fletch80   45.905 -> 45.848 h 46 blocks 315"
+  "02:15:02 craft60    9.599 -> 9.598 h 37 blocks 1036",
+  "02:15:32 item_Performance_Enhancing_Potion_II 13.259 -> 13.253 h 43 blocks 248",
+  "02:15:45 craft80    19.611 -> 19.611 h 101 blocks 961  19.6"
  ]
 }
