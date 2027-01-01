@@ -1,0 +1,7 @@
+/* step AT=<k> of a plan as it is played: which variant it really uses at the start, and why not its own (requirements, stock of the supplies) */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.t0 = d.plan.begun || 0; P.reserve = +(process.env.RES || 1); P.estimate()
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g), ok = P.repair(p, Infinity, 0, 50); out('PLAN', ok, (p.T / H).toFixed(2), 'h', p.genes.length); if (!ok) return
+  for (const k of process.env.AT.split(',').map(Number)) { const x = p.genes[k], st = p.snap[k][1], a = P.act(x.a), c = x.c || 0, z = a.combos[c], n = P.what(st, a, c, new Set(), x.u); out('AT', k, x.a, z.name, 'plays', a.combos[n].name, 'flags', JSON.stringify({ e: x.e, p: x.p, h: x.h, w: x.w, b: x.b }))
+    for (const m of [c, n]) { const y = a.combos[m], r = P.rec(st, a, m, P.gearFor(st, a, m, x.u)); out('  ', y.name, 'reqs', y.reqs.map(q => JSON.stringify(q) + (P.has(st, q) ? '' : ' MISSING')).join(' '), 'supplies', P.supplies(a, m).map(i => T.items[i].split(':').pop() + ' ' + Math.round(st.items[i])).join(', '), typeof r === 'string' ? r : 'worth ' + (P.worth(a, r, x.u) * 3600).toFixed(0)) } }
+}

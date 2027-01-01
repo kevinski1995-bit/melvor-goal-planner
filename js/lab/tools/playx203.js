@@ -1,0 +1,7 @@
+/* the longest steps of a plan (N=20), with what they bring per hour; GOALS=<json> other goals */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(process.env.GOALS ? JSON.parse(process.env.GOALS) : d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.t0 = d.plan.begun || 0; P.reserve = +(process.env.RES || 1); P.estimate()
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g), ok = P.repair(p, Infinity, 0, 50); out('PLAN', ok, (p.T / H).toFixed(2), 'h', p.genes.length)
+  const l = p.genes.map((x, k) => [p.snap[k + 1][0] - p.snap[k][0], x, k]).filter(z => z[1].k === 'do').sort((a, b) => b[0] - a[0]).slice(0, +(process.env.N || 20)).sort((a, b) => a[2] - b[2])
+  for (const [t, x, k] of l) { const A = p.snap[k][1], B = p.snap[k + 1][1], w = WC.to(x), xp = []; for (let s = 0; s < 23; s++) if (B.xp[s] > A.xp[s] + 1) xp.push(String(T.skills[s]).split(':').pop() + ' ' + Math.round((B.xp[s] - A.xp[s]) / (t / H)) + '/h'); out('TOP', k, (p.snap[k][0] / H).toFixed(1), 'h +', (t / H).toFixed(2), w[1], '|', w[2] || '', '|', JSON.stringify(w[3]).slice(0, 60), '|', xp.join(' '), '| GP', Math.round((P.funds(B) - P.funds(A)) / (t / H)) + '/h') }
+}
