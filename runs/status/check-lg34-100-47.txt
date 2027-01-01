@@ -1,0 +1,3 @@
+0 2027-01-01T19:52:38 machine 13
+ONRUN ol698 mix40 11 711 900 | 9.7:275.97 15.5:275.90 26.5:273.02 66.5:272.65 125.6:272.59 264.2:272.04 372.2:270.82 392.1:270.15 A499.8:269.13 547.8:269.75 568.3:268.57 
+onrun.sh: line 3:  8017 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
