@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T00:43",
- "stage": "check",
+ "time": "2027-01-01T00:48",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.1,
- "free": 15.2,
+ "load": 5.2,
+ "free": 9.9,
  "plans": [
-  "00:29:49 magic99    302.384 -> 302.378 h 95 blocks 842 | strive 0.01/15 omit 0.00/13 forgo 0.00/3 tidy 0.00/17 unload 0.00/0 sooner 0.00/30 anneal 0.00/16 looks 0.00/0 relay 0.00/2 trim 0.00/0 later 0.00/2 hoist 0.00/10 ",
   "00:30:41 fish99     76.038 -> 76.038 h 36 blocks 3632 | strive 0.00/15 omit 0.00/1 invest 0.00/38 relay 0.00/4 later 0.00/0 guards 0.00/0 tidy 0.00/2 unload 0.00/0 looks 0.00/0 anneal 0.00/30 hoist 0.00/4 coins 0.00/0 tr",
-  "00:33:20 thiev99    174.217 -> 172.235 h 516 blocks 1278 | forgo 1.18/17 omit 0.46/22 hoist 0.30/10 tidy 0.01/6 trim 0.01/0 later 0.01/4 stretch 0.00/17 sooner 0.00/19 looks 0.00/2 kitchen 0.00/0 invest 0.00/29 guards 0."
+  "00:33:20 thiev99    174.217 -> 172.235 h 516 blocks 1278 | forgo 1.18/17 omit 0.46/22 hoist 0.30/10 tidy 0.01/6 trim 0.01/0 later 0.01/4 stretch 0.00/17 sooner 0.00/19 looks 0.00/2 kitchen 0.00/0 invest 0.00/29 guards 0.",
+  "00:46:57 round 0: 594 goals, 30 s each"
  ]
 }
