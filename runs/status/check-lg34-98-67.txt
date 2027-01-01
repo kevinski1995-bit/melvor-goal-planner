@@ -1,0 +1,17 @@
+0 2027-01-01T18:17:34 machine 34
+ONRUN on710 s99 11 711 300 | 21.1:415.17 42.2:414.98 51.5:413.44 73.1:395.64 95.0:384.33 125.0:372.24 130.8:369.46 166.8:368.16 198.0:367.56 
+onrun.sh: line 3: 18676 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER new710 hard7 1 271 40 | PLAN 117.4 s done 495.02 h 326 genes, roomy false | slots 24 | ORD 495.02 h 326 steps 5 goals jumps 13 long 11 mean 229.43 h early 27.40 h | 10.5:524.37 59.3:519.10 61.6:519.07 85.7:495.71 111.6:495.04 117.4:495.02
+ORDER mix710 mix40 9 292 40 | PLAN 82.7 s done 508.59 h 216 genes, roomy false | slots 59: | ORD 514.42 h 219 steps 3 goals jumps 2 long 2 mean 361.28 h early 2.94 h | 11.7:622.22 50.3:550.48 77.8:510.12 82.7:508.59
+ORDER LB710 lateB 7 601 40 | PLAN 40.8 s done 164.14 h 53 genes, roomy false | slots 1:13 | ORD 164.14 h 53 steps 1 goals jumps 0 long 0 mean 164.14 h early 0.00 h | 11.1:166.45 20.3:166.12 34.4:164.23 40.8:164.14
+ORDER m60_710 mix60b 15 291 40 | PLAN 90.4 s done 294.17 h 281 genes, roomy false | slots 17: | ORD 294.17 h 281 steps 4 goals jumps 1 long 1 mean 231.39 h early 2.69 h | 10.3:408.13 43.7:367.76 46.3:367.69 64.0:309.83 75.3:296.56 87.4:294.22 90.4:294.17
+ORDER nf710 nf31 11 302 40 | PLAN 41.7 s done 141.65 h 423 genes, roomy false | slots 155 | ORD 141.65 h 423 steps 1 goals jumps 0 long 0 mean 141.65 h early 0.00 h | 7.7:142.11 10.2:142.13 21.5:141.95 31.1:141.65 41.7:141.65
+CMP58 pair99 29 301 s40
+STAGES 5.4 s first 271.29 | 7.3 s first 271.29 | 8.5 s better 266.18 | 16.9 s better 265.84 | 34.6 s better 265.57 | 40.2 s done 265.57
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.4 s, anew 0 s, 42 s of CPU
+CMP58 pair99 97 301 s40
+STAGES 9.4 s first 214.55 | 17.8 s first 214.25 | 44 s done 214.25
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 9.4 s, anew 0 s, 47 s of CPU
+CMP58 pair99 165 301 s40
+STAGES 5.3 s first 217.40 | 7.5 s first 217.40 | 9.2 s first 217.40 | 23.6 s better 217.28 | 42.8 s done 217.28
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 4, slowest first plan 5.3 s, anew 0 s, 45 s of CPU
