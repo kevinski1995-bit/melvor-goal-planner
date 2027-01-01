@@ -1,0 +1,7 @@
+0 2027-01-01T21:11:04 machine 30
+ORDER rndJ rnd1J 66 401 50 | PLAN 52.1 s done 204.55 h 62 genes, roomy false | slots  | b | ORD 204.55 h 62 steps 4 goals jumps 0 long 0 mean 162.31 h early 0.00 h | 5.6:211.34 7.1:256.79 9.4:244.91 9.8:257.68 9.9:230.40 12.0:318.59 16.5:207.06 18.1:206.93 22.3:204.55 52.1:204.55
+ORDER rndJ rnd1J 44 402 50 | PLAN 118.2 s done 333.02 h 870 genes, roomy false | slots 2: | ORD 333.02 h 870 steps 4 goals jumps 16 long 0 mean 211.76 h early 0.02 h | 44.0:343.13 82.6:321.29 90.6:321.94 118.2:333.02
+ORDER rndS rnd1S 22 401 30 | PLAN 38.4 s done 347.28 h 126 genes, roomy false | slots 44: | ORD 347.28 h 126 steps 1 goals jumps 0 long 0 mean 347.28 h early 0.00 h | 5.7:362.01 14.0:358.37 33.2:347.44 38.4:347.28
+ORDER rndS rnd1S 90 401 30 | PLAN 31.0 s done 1.21 h 2 genes, roomy false | slots  | Slas | ORD 1.21 h 2 steps 1 goals jumps 0 long 0 mean 1.21 h early 0.00 h | 5.3:3.96 8.0:1.33 8.7:1.28 13.2:1.24 17.8:1.22 21.9:1.21 25.9:1.21 31.0:1.21
+ORDER rndS rnd1S 158 401 30 | PLAN 30.3 s done 82.49 h 11 genes, roomy false | slots  | bu | ORD 82.49 h 11 steps 1 goals jumps 0 long 0 mean 82.49 h early 0.00 h | 3.1:82.51 7.8:82.51 30.3:82.49
+ORDER rndS rnd1S 226 401 30 |  | BAD crash  | Error: ENOENT: no such file or directory, open '/tmp/ord_rndS_rnd1S_226_401.json' |
