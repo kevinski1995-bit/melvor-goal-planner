@@ -1,0 +1,11 @@
+0 2027-01-01T06:30:24 machine 1
+HOP97 few2 35 99 612
+STAGES 7.2 s first 225.39 | 27 s better 220.99 | 49.1 s done 220.94
+g35 st29_fk | Herblore 88 + 10000000 GP + Fletching 80 + Attack 70 | first slots 67>73 7.2 s 225.4 h, 3 plans, 220.9 h 91 steps (of the first 20: 1 under a minute, 1 twice) | 34*: 111.7 -> 101.0 (1.7 s) | 3: 100.6 -> 100.3 (1.8 s) | 2: 99.8 -> 99.8 (0.8 s) | in 72*: 75.4 -> 75.1 (0.9 s) | 100 s
+FOUND in 314 steps: [["trains more than needed",8],["bought for nobody",109],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -2.57 %, small steps 1, played after a repair 0, twice 1, slowest first plan 7.2 s, anew 1.8 s, 102 s of CPU
+HOP97 pairs 8 105 612
+STAGES 4.5 s first 232.29 | 31.8 s done 232.27
+g8 real29b_fk | Summoning 99 + Firemaking 99 | first 4.5 s 232.3 h, 2 plans, 232.3 h 167 steps (of the first 20: 1 under a minute, 1 twice) | in 21!: 224.4 -> 234.9 (8.9 s) | 74*: 130.0 -> 129.7 (1.8 s) | 2!: 129.3 -> 140.2 (3.6 s) | in 28: 89.2 -> 88.4 (1.2 s) | 94 s
+FOUND in 482 steps: [["same twice",29],["collects too much",1],["sold, then collected",10],["trains more than needed",7],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.28 %, small steps 1, played after a repair 0, twice 1, slowest first plan 4.5 s, anew 8.9 s, 96 s of CPU
