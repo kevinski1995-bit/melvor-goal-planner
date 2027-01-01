@@ -1,0 +1,6 @@
+0 2027-01-01T19:50:40 machine 9
+CNT ct713 mix40 7 713 COUNT 1 481.40 475 brisk false long true all undefined side undefined | m.outset 6x 25.6s 4.3, m.front 1x 4.0s 0.0, m.sole 1x 3.4s 0.0, m.pave 1x 2.6s 0.0, m.clearing 3x 2.5s 0.1, m.armour 1x 2.4s 0.0, m.attune 2x 1.7s 0.3, m.tidy 1x 1.4s 0.0, m.remade 1x 1.4s 0.0, m.sprees 1x 1.3s 9.2, m.assay 1x 1.3s 0.1, m.excess 4x 1.3s 1.5, m.vista 1x 1.0s 0.0, m.attire 2x 0.9s 0.0, m.whilst 1x 0.6s 0.0, m.tooled 1x 0.6s 0.0
+CNT ct713 mix40 7 713 COUNT 7 481.40 475 brisk false long true all undefined side undefined | m.outset 3x 12.8s 1.4, m.style 1x 5.5s 0.1, m.rival 1x 3.8s 0.0, m.armour 1x 2.2s 0.0, m.capes 1x 2.1s 0.0, m.sift 1x 1.7s 0.1, m.campaign 1x 1.3s 0.0, m.excess 1x 0.5s 0.0, m.zeal 1x 0.5s 0.0
+CNT ct713 mix40 7 713 COUNT 13 478.13 476 brisk false long true all undefined side undefined | m.omit 2x 7.8s 0.0, m.outset 3x 7.0s 0.0, m.forgo 1x 5.2s 0.6, m.seize 2x 5.1s 4.1, m.zeal 1x 2.1s 0.0, m.ration 1x 0.7s 0.0
+ONRUN ct713 mix40 7 713 300 | 17.9:509.60 30.2:495.79 39.1:508.89 55.0:490.95 67.3:489.22 77.1:489.07 97.5:487.12 108.2:481.96 118.1:481.96 124.1:481.40 180.7:478.13 195.8:478.11 203.5:478.08 
+cntrun.sh: line 3: 22356 Killed                  PRE=/tmp/m17/preC.js ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
