@@ -1,0 +1,11 @@
+0 2027-01-01T22:06:45 machine 9
+ONRUN ol737 few2 26 711 900 | 3.1:233.50 5.3:224.73 26.7:224.71 40.4:223.11 50.5:212.83 69.0:212.46 121.1:212.46 A335.2:210.11 335.9:210.11 361.4:209.98 379.9:209.62 485.7:209.51 517.8:209.24 578.8:209.14 
+onrun.sh: line 3: 24690 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 pairs 4 270 110 | PLAN 114.2 s done 413.25 h 422 genes, roomy false | slots 33 | ORD 413.25 h 422 steps 2 goals jumps 2 long 2 mean 317.11 h early 3.99 h | 8.4:413.33 21.1:413.33 114.2:413.25
+ORDER new737 kk1 10 270 40 | PLAN 47.5 s done 437.55 h 474 genes, roomy false | slots 44: | ORD 437.55 h 474 steps 29 goals jumps 13 long 11 mean 78.15 h early 13.72 h | 2.0:437.56 5.7:437.56 47.5:437.55
+ORDER new737 few2 3 271 40 | PLAN 123.4 s done 409.57 h 466 genes, roomy false | slots 20 | ORD 409.57 h 466 steps 4 goals jumps 7 long 5 mean 191.20 h early 40.78 h | 3.6:431.40 12.0:428.67 21.3:412.64 112.9:409.68 123.4:409.57
+ORDER mix737 mix40 13 291 40 | PLAN 53.9 s done 546.01 h 246 genes, roomy false | slots 27: | ORD 546.01 h 246 steps 3 goals jumps 2 long 2 mean 519.08 h early 1.28 h | 2.5:553.40 14.1:549.03 39.2:547.76 49.0:546.14 53.9:546.01
+ORDER LB737 lateB 14 601 40 | PLAN 41.6 s done 76.49 h 20 genes, roomy false | slots  | bu | ORD 76.49 h 20 steps 1 goals jumps 0 long 0 mean 76.49 h early 0.00 h | 2.1:110.91 8.5:89.17 9.0:88.60 13.1:83.55 17.8:81.64 24.3:78.38 28.7:77.83 33.4:76.86 38.7:76.49 41.6:76.49
+ORDER m60_737 mix60b 22 291 40 | PLAN 44.5 s done 304.26 h 153 genes, roomy false | slots 75: | ORD 304.26 h 153 steps 3 goals jumps 0 long 0 mean 225.87 h early 0.00 h | 8.3:307.84 21.7:304.55 44.5:304.26
+ORDER nf737 nf31 15 301 40 | PLAN 43.8 s done 176.42 h 94 genes, roomy false | slots 65:6 | ORD 176.42 h 94 steps 1 goals jumps 0 long 0 mean 176.42 h early 0.00 h | 9.3:176.43 43.8:176.42
+ORDER m62_737 mix60b 36 302 40 | PLAN 48.8 s done 302.87 h 133 genes, roomy false | slots 2:6 | ORD 302.87 h 133 steps 3 goals jumps 2 long 2 mean 207.57 h early 2.11 h | 8.0:316.53 20.1:316.83 28.9:302.87 48.8:302.87
