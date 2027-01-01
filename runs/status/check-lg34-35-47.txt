@@ -1,0 +1,6 @@
+0 2027-01-01T05:29:14 machine 13
+HOP95 s99 11 92 602
+STAGES 7 s first 633.00 | 34 s better 426.04 | 40.7 s done 425.28
+g11 st29_fk | Ranged 80 + Strength 85 + Cooking 85 + Attack 90 + Summoning 99 | first slots 67>68 7 s 633.0 h, 3 plans, 425.3 h 159 steps (of the first 20: 2 under a minute, 0 twice) | in 24 slots 68>69: 422.2 -> 419.3 (3.7 s) | 2! slots 69>68: 419.2 -> 418.6 (10.7 s) | 9!: 416.8 -> 422.9 (11.9 s) | in 42: 394.4 -> 393.0 (4.8 s) | 117 s
+FOUND in 638 steps: [["same twice",8],["tiny step",3],["collects too much",4],["trains more than needed",1],["earns too much",4],["sold, then collected",3]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.26 %, small steps 2, played after a repair 0, twice 0, slowest first plan 7 s, anew 11.9 s, 120 s of CPU
