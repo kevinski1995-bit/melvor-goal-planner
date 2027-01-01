@@ -1,0 +1,6 @@
+0 2027-01-01T07:21:53 machine 30
+HOP98 s99 13 108 621
+STAGES 5.6 s first 324.32 | 31.3 s better 321.22 | 31.8 s done 321.22
+g13 real29_fk | Summoning 99 + Magic 80 + Fletching 80 | first slots 68>69 5.6 s 324.3 h, 3 plans, 321.2 h 113 steps (of the first 20: 3 under a minute, 1 twice) | 4*: 320.9 -> 319.6 (2 s) | 2*: 319.4 -> 316.7 (1.4 s) | 1*: 316.3 -> 316.2 (1.6 s) | 1*: 315.5 -> 311.7 (1.4 s) | 89 s
+FOUND in 562 steps: [["same twice",9],["collects too much",4],["trains more than needed",13],["tiny step",4],["sold, then collected",4]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.63 %, small steps 3, played after a repair 0, twice 1, slowest first plan 5.6 s, anew 2 s, 90 s of CPU
