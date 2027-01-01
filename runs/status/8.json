@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T00:29",
+ "time": "2027-01-01T00:34",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.4,
- "free": 5.5,
+ "load": 5.1,
+ "free": 5.6,
  "plans": [
-  "00:24:15 def10      0.288 -> 0.288 h 9 blocks 4829",
-  "00:25:04 def20      0.979 -> 0.978 h 12 blocks 5401 near 1.0",
-  "00:28:40 all99m     5905.647 -> 5905.607 h 3100 blocks 33 | rungs 0.02/77 stretch 0.02/65 kitchen 0.00/80 later 0.00/77 sooner 0.00/75 omit 0.00/76 spread 0.00/79 rotate 0.00/78 unload 0.00/55 hoist 0.00/76 forgo 0.00/75"
+  "00:31:47 str80      53.328 -> 52.947 h 126 blocks 260",
+  "00:32:08 def30      2.376 -> 2.376 h 17 blocks 3317 near 2.4",
+  "00:34:03 own_astro_Ko_u2_1 84.256 -> 84.245 h 22 blocks 12396 | sooner 0.01/49 hoist 0.00/0 anneal 0.00/37 omit 0.00/0 coins 0.00/0 later 0.00/0 strive 0.00/15 looks 0.00/0 kitchen 0.00/0 tidy 0.00/0 guards 0.00/0 forgo "
  ]
 }
