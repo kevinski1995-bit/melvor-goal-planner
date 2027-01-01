@@ -186,9 +186,11 @@ export function createAuto({ S, G, ctx, recalc, changed, farm }) {
   }
   /* slots that the plan has not counted: n of them and SPARE more, those only with GP that the plan does not spend before its next step for GP (it has its own spare slots in the steps for slots) */
   const SPARE = 10, surplus = () => { let left = game.gp.amount; for (const b of S.plan ? S.plan.blocks.slice(S.plan.ptr) : []) { if (b.money || b.cond && b.cond.t === 'gp') break; if (b.k === 'buy') left -= b.gp || 0 } for (const g of S.goals) if (g.t === 'gp') left -= g.qty; return left }
+  /* late in the game a slot costs millions, and the planner leaves fewer than 10 free there on purpose (0.5.43). So spare ones cost at most 2 % of what the plan still buys. Without purchases to come GP are of no use otherwise */
+  const cushion = () => { const gp = (S.plan ? S.plan.blocks.slice(S.plan.ptr) : []).reduce((s, b) => s + (b.k === 'buy' ? b.gp || 0 : 0), 0); return gp > 0 ? gp * 0.02 : Infinity }
   function slots(n, first) {
     const p = purchase(G.SLOT), b = bank(); if (!p) return; if (first) { let q = LOW - (b.maximumSlots - b.occupiedSlots); while (q > 0 && gpOf(p, q) > game.gp.amount) q--; if (q > 0) buy(p, q); return } const left = surplus()
-    let q = n + SPARE; while (q > n && gpOf(p, q) > left) q--; if (q > 0) buy(p, q)
+    const least = n > 0 ? gpOf(p, n) : 0; let q = n + SPARE; while (q > n && (gpOf(p, q) > left || gpOf(p, q) - least > cushion())) q--; if (q > 0) buy(p, q)
   }
   /* the plan counts single pieces of equipment as worn and up to three kinds of food as carried: with a full bank they go to places that are empty */
   function stow() {
