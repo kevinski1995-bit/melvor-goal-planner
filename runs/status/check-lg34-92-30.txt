@@ -1,0 +1,16 @@
+0 2027-01-01T17:23:42 machine 13
+ORDER new696 few 6 270 40 | PLAN 53.3 s done 459.43 h 338 genes, roomy false | slots 68: | ORD 459.43 h 338 steps 3 goals jumps 0 long 0 mean 281.55 h early 0.00 h | 5.9:484.74 27.6:465.94 29.3:465.63 51.2:459.54 53.3:459.43
+ORDER new696 pairs 10 271 40 | PLAN 46.4 s done 224.84 h 117 genes, roomy false | slots 55: | ORD 224.84 h 117 steps 2 goals jumps 0 long 0 mean 224.28 h early 0.00 h | 7.5:225.10 16.0:224.97 46.4:224.84
+ORDER mix696 mix40 25 291 40 | PLAN 71.1 s done 471.10 h 299 genes, roomy false | slots 4:6 | ORD 471.10 h 299 steps 2 goals jumps 0 long 0 mean 354.35 h early 0.00 h | 17.8:467.66 38.2:471.19 71.1:471.10
+ORDER LB696 lateB 38 601 40 | PLAN 41.6 s done 193.66 h 43 genes, roomy false | slots  | D | ORD 193.66 h 43 steps 1 goals jumps 0 long 0 mean 193.66 h early 0.00 h | 5.8:194.66 11.5:194.66 24.3:193.95 34.1:193.65 41.6:193.66
+ORDER m60_696 mix60b 46 291 40 | PLAN 46.2 s done 148.07 h 118 genes, roomy false | slots 55: | ORD 148.07 h 118 steps 3 goals jumps 0 long 0 mean 117.29 h early 0.00 h | 14.4:150.73 26.7:150.73 34.8:148.40 46.2:148.07
+ORDER nf696 nf31 27 301 40 | PLAN 40.4 s done 72.58 h 27 genes, roomy false | slots  | bu | ORD 72.58 h 27 steps 1 goals jumps 0 long 0 mean 72.58 h early 0.00 h | 4.3:72.84 20.5:72.61 40.4:72.58
+CMP58 pair99 60 301 s40
+STAGES 7.9 s first 192.79 | 14.2 s first 192.79 | 40.4 s done 192.78
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 7.9 s, anew 0 s, 44 s of CPU
+CMP58 pair99 128 301 s40
+STAGES 14 s first 446.00 | 31.6 s first 445.99 | 61.7 s done 445.88
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 14 s, anew 0 s, 66 s of CPU
+CMP58 pair99 196 301 s40
+STAGES 10.2 s first 277.38 | 19.5 s first 277.38 | 25.5 s better 276.91 | 45.1 s done 276.19
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 3, slowest first plan 10.2 s, anew 0 s, 49 s of CPU
