@@ -3,17 +3,19 @@ import json,sys,os,re,math
 F=json.load(open(sys.argv[1])); CL=sys.argv[2] if len(sys.argv)>2 else '/tmp/hp29/cand.list'; AT=sys.argv[3] if len(sys.argv)>3 else '/tmp/hp29/at'; X=json.load(open('/tmp/m17/dist_669/tables.json'))['xpt']; XP=lambda L:X[L-1]; MIN=float(os.environ.get('MIN','0.03'))
 pw=lambda x: max(0,x)**0.7
 class E: pass
+BASE={k.split(':')[1]:v for k,v in (lambda z: z.get('state',z))(json.load(open('/tmp/m17/ev/real29b_fk.json')))['xp'].items()}
 def load(name,f):
     a=f'{AT}/{name}.json'
     if not os.path.exists(a): return None
     d=json.load(open(f)); e=E(); e.name=name; e.file=f; e.secs=d['plan']['seconds']; e.at=json.load(open(a))['at']; e.T=json.load(open(a))['T']; e.secs=max(e.secs,e.T); e.fr={}; e.all=None; e.size=len(json.dumps(d['plan']['genes'],separators=(',',':'))); e.goals=d['goals']
+    e.late=any(e.at.get(k,[0])[0]>1.5*v+2000 for k,v in BASE.items())
     for g in d['goals']:
         if g['t']=='level': e.fr[g['skill'].split(':')[1]]=XP(g['level'])
         elif g['t']=='all': e.all=g['level']
         else: return None
     return e
 disc=lambda n: 0.96**min(n,4)*0.99**max(0,n-4)      # what n further plans behind the first one save
-def reach(e,s,q):
+def reach(e,s,q,sure=False):      # sure: only what the plan really reaches (a plan for Herblore 85 was taken for one that reaches 90 after 172 h, and the plan for 90 went: 177 -> 195 h)
     a=e.at.get(s); x0=a[0] if a else 0
     if a and q>x0:
         b=x0; t=0
@@ -21,15 +23,15 @@ def reach(e,s,q):
             z=XP(a[n]); u=60*a[n+2]
             if z>=0.999*q: return t+(u-t)*max(0,(q-b)/(z-b)) if z>b else u
             b=z; t=u
-    if s in e.fr and e.fr[s]>0.6*q: return 1.05*e.secs*min(4,max(0.05,(pw(q)-pw(x0))/max(1,pw(e.fr[s])-pw(min(x0,0.9*e.fr[s])))))
+    if not sure and s in e.fr and e.fr[s]>0.6*q: return 1.05*e.secs*min(4,max(0.05,(pw(q)-pw(x0))/max(1,pw(e.fr[s])-pw(min(x0,0.9*e.fr[s])))))
     return None
-def cost(goals,P,skip=None,cap=1e99):      # goals: [(skill, experience)]; returns (seconds, [names])
+def cost(goals,P,skip=None,cap=1e99,sure=False):      # goals: [(skill, experience)]; returns (seconds, [names])
     N=len(goals); o=[]
     for e in P:
-        if e is skip: continue
+        if e is skip or e.late: continue      # (151: a plan that begins further on than the others lacks the way up to there)
         c=[]
         for i,(s,q) in enumerate(goals):
-            r=reach(e,s,q)
+            r=reach(e,s,q,sure)
             if r is not None: c.append((r,i))
         c.sort(); m=0
         for n,(t,i) in enumerate(c):
@@ -80,6 +82,6 @@ if __name__=='__main__':
     print(len(add),'added',sum(e.size for e in add)/1e6,'MB'); gone=[]
     for e in sorted(P,key=lambda e:-e.secs):
         if e.all: continue
-        r=cost(need(e),P,skip=e)
+        r=cost(need(e),P,skip=e,sure=True)
         if r and r[0]<=float(os.environ.get("DROP","1.0"))*e.secs and len(r[1] or [0,0])==1: P.remove(e); gone.append(e.name)
     print('needless now',len(gone),' '.join(gone)[:600]); json.dump([[e.name,e.file] for e in P],open(os.environ.get('SEL','/tmp/hp29/sel.json'),'w'))

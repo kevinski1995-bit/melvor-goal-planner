@@ -1,0 +1,4 @@
+module.exports = s => { const p12 = require('/tmp/m17/premix12.js'); s = p12(s); const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) console.log('[B] pattern', n, a.slice(0, 70)); s = s.replace(a, () => b) }
+  rep("let p = part === 2 ? best : turn === 2 ? null : was > 0 && lent() || go(far && P.firstly(), far ? 16 : 4, Infinity)", "const nk = (n, g) => console.log('[B] cameof', n, g.filter(x => x.k === 'do' && cameof.get(x)).length, 'of', g.filter(x => x.k === 'do').length); { const g = from(l); nk('from', g); nk('stale', P.stale(g, P.start_, false)); nk('plan', P.plan(P.stale(g, P.start_, false)).genes) } let p = part === 2 ? best : turn === 2 ? null : was > 0 && lent() || go(far && P.firstly(), far ? 16 : 4, Infinity); if (p) nk('go', p.genes)")
+  rep("if (p && turn !== 2) try { p = P.reseed(p, () => ours().genes, far ? 6 : 3) }", "if (p && turn !== 2) try { p = P.reseed(p, () => ours().genes, far ? 6 : 3); nk('reseed', p.genes) }")
+  return s }
