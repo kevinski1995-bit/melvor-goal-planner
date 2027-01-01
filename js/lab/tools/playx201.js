@@ -1,0 +1,5 @@
+/* how many actions of T and of the worker's WT have a requirement that never comes true, and which of them have the same list of requirements (one object) */
+module.exports = ({ WT, out, T }) => {
+  for (const [n, t] of [['T', T], ['WT', WT]]) { const l = t.acts.filter(a => a.reqs && a.reqs.some(q => q[0] === 9)), al = t.acts.filter(a => /:ItemAlchemy/.test(a.key)), by = new Map(); for (const a of t.acts) { if (!a.reqs || !a.reqs.length) continue; by.has(a.reqs) ? by.get(a.reqs).push(a.key) : by.set(a.reqs, [a.key]) }
+    out(n, 'blocked', l.length, 'of', t.acts.length, '| alchemy', al.length, 'blocked', al.filter(a => a.reqs.some(q => q[0] === 9)).length, 'with seeds', al.filter(a => a.inp.some(z => /_Seeds?$|:Bird_Nest$|:Herb_Sack$/.test(t.items[z[0]]))).length, '| shared lists', [...by.values()].filter(z => z.length > 1).map(z => z[0].split(':').pop() + ' x' + z.length).slice(0, 12).join(', '), '| blocked others', l.filter(a => !/:ItemAlchemy/.test(a.key)).map(a => a.key).slice(0, 10).join(',')) }
+}

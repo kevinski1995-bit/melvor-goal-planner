@@ -1,0 +1,11 @@
+// retain.js <snapshot> <value of mark_>: the shortest way from the root to the object whose property mark_ has this value (weak edges left out)
+const fs = require('fs'), S = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), M = S.snapshot.meta, N = S.nodes, E = S.edges, str = S.strings, nf = M.node_fields.length, ef = M.edge_fields.length, nt = M.node_types[0], et = M.edge_types[0], cnt = N.length / nf
+const first = new Uint32Array(cnt + 1); { let e = 0; for (let n = 0; n < cnt; n++) { first[n] = e; e += N[n * nf + M.node_fields.indexOf('edge_count')] } first[cnt] = e }
+const type = n => nt[N[n * nf]], name = n => str[N[n * nf + 1]], size = n => N[n * nf + 3]
+const want = process.argv[3]; let objs = [], all = []; for (let n = 0; n < cnt; n++) for (let e = first[n]; e < first[n + 1]; e++) { const b = e * ef; if (et[E[b]] === 'property' && str[E[b + 1]] === 'mark_') { const t = E[b + 2] / nf; let v = name(t); if (/concat/.test(type(t))) { v = ''; for (let c = first[t]; c < first[t + 1]; c++) if (/first|second/.test(str[E[c * ef + 1]])) v += name(E[c * ef + 2] / nf) } all.push(type(n) + ' ' + name(n) + ' ' + v); if (v === want) objs.push(n) } }
+console.log('marked', all.join(' | ')); console.log('objects', objs.length, objs.map(n => type(n) + ' ' + name(n)).join(', '))
+const from = new Int32Array(cnt).fill(-1), by = new Int32Array(cnt).fill(-1), q = new Uint32Array(cnt); let h = 0, t = 0; q[t++] = 0; from[0] = 0; while (h < t) { const n = q[h++]; for (let e = first[n]; e < first[n + 1]; e++) { const b = e * ef; if (et[E[b]] === 'weak') continue; const m = E[b + 2] / nf; if (from[m] < 0) { from[m] = n; by[m] = e; q[t++] = m } } }
+const lab = e => { const b = e * ef, y = et[E[b]]; return y + ':' + (y === 'element' || y === 'hidden' ? E[b + 1] : str[E[b + 1]]) }
+for (const o of objs) { let n = o, l = []; while (n !== 0 && from[n] >= 0) { l.push(lab(by[n]) + ' -> ' + type(n) + ' ' + name(n).slice(0, 90)); n = from[n] } console.log('WAY to', want, '\n  ' + l.reverse().join('\n  ')) }
+// every direct holder of the object
+for (const o of objs) { const L = []; for (let n = 0; n < cnt && L.length < 40; n++) for (let e = first[n]; e < first[n + 1]; e++) if (E[e * ef + 2] / nf === o && et[E[e * ef]] !== 'weak') L.push(lab(e) + ' of ' + type(n) + ' ' + name(n).slice(0, 60)); console.log('HOLDERS', L.length, '\n  ' + L.join('\n  ')) }

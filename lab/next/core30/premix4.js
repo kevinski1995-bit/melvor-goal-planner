@@ -1,0 +1,6 @@
+/* like premix3.js, and what launch does ([L]) */
+const base = require('/tmp/m17/premix3.js')
+module.exports = s => { s = base(s); const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(n + 'x ' + a.slice(0, 80)); s = s.replace(a, () => b) }
+  rep("for (const z of S.open.splice(0)) { const ok = fit.length && el() > secs * 0.7 ? null : this.resume(z, Math.max(3, secs * 0.6), 3 * least());", "console.log('[L] launch', secs.toFixed(1), S.open.map(z => (z.g || []).length).join()); for (const z of S.open.splice(0)) { const a_ = Date.now(), ok = fit.length && el() > secs * 0.7 ? null : this.resume(z, Math.max(3, secs * 0.6), 3 * least()); console.log('[L] resume', el().toFixed(1), ((Date.now() - a_) / 1000).toFixed(1), ok, z.p && (z.p.T / 3600).toFixed(1));")
+  rep("else add(z.p, z, Date.now()); fit.length = 0", "else { const a_ = Date.now(); add(z.p, z, Date.now()); console.log('[L] add', el().toFixed(1), ((Date.now() - a_) / 1000).toFixed(1), (top / 3600).toFixed(1)) } fit.length = 0")
+  rep("this.due = 0; if (p) add(p, null, t); else if (!l.length)", "this.due = 0; console.log('[L] fitted', el().toFixed(1), p && (p.T / 3600).toFixed(1)); if (p) { add(p, null, t); console.log('[L] added', el().toFixed(1), (top / 3600).toFixed(1)) } else if (!l.length)"); return s }

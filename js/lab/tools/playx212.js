@@ -1,0 +1,12 @@
+/* block AT=<k> of a plan with tablets: every variant with tablets, made of its own goods first (ownwares), from what is at hand (athand), paid in parts (paying), plain; the length after the repair, after lessen and curb. ONLY=<regex of variant names> */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot || 1800; P.t0 = d.plan.begun || 0; P.reserve = +(process.env.RES || 1); P.estimate()
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g), ok = P.repair(p, Infinity, 0, 50); out('PLAN', ok, (p.T / H).toFixed(2), 'h', p.genes.length); if (!ok) return
+  for (const k of process.env.AT.split(',').map(Number)) {
+    const x = p.genes[k], a = P.act(x.a), re = new RegExp(process.env.ONLY || '.'), D = (p.snap[k + 1][0] - p.snap[k][0]) / H, room = P.costs(p, k).room.get(P.SUM); out('BLOCK', k, x.a, (a.combos[x.c || 0] || {}).name, JSON.stringify(x.u), D.toFixed(2), 'h, room for Summoning', Math.round(room || 0), 'e', x.e, 'p', x.p, 'h', x.h); const rows = []
+    for (let c = 1; c < a.combos.length; c++) { const C = a.combos[c]; if (!C.tabs || !C.tabs.length || !re.test(C.name)) continue; if (rows.length > +(process.env.MAX || 24)) break
+      for (const [n, f] of [['own', () => P.ownwares(p, k, c)], ['hand', () => P.athand(p, k, c)], ['pay', () => P.paying(p, k, c)], ['plain', () => [{ ...x, c, e: undefined }]]]) { let l = null; try { l = f() } catch (e) { rows.push([Infinity, n, C.name, 'error ' + (e.kind || e.message)]); continue } if (!l) continue
+        let q = P.clone(p); q.genes.splice(k, 1, ...l); const bold = P.bold; P.bold = true; let ok; try { ok = P.repair(q, 1.3 * p.T, k, 60); } finally { P.bold = bold } if (!ok) { rows.push([Infinity, n, C.name, l.length + ' blocks, no: ' + (q.why && q.why.kind || P.why_ || '')]); continue } const t0 = q.T; let q1 = P.lessen(q) || q; const t1 = q1.T; q1 = P.curb(q1, 0.4); const t2 = q1.T; let z = P.excess(q1, 0.6); rows.push([z.T, n, C.name, l.map(y => (y.a || y.k).split(':').pop() + ' ' + JSON.stringify(y.u).slice(0, 60)).join(' ; '), (t0 / H).toFixed(2), (t1 / H).toFixed(2), (t2 / H).toFixed(2), (z.T / H).toFixed(2)]) } }
+    rows.sort((a, b) => a[0] - b[0]); for (const r of rows.slice(0, +(process.env.TOP || 10))) out('ROW', r.slice(1).join(' | '))
+  }
+}

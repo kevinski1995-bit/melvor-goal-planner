@@ -1,0 +1,3 @@
+#!/bin/bash
+# medall.sh <out> "<dist:js> .." <files..>: medley alone (playx215) on saved plans with several builds
+O=$1 D="$2"; shift 2; cd /tmp/m17; : > $O; for f in "$@"; do for d in $D; do echo "$d $f"; done; done | xargs -P ${NP:-3} -L 1 bash -c 'd=${0%%:*} j=${0##*:}; n=$(python3 -c "import json;print(len(json.load(open(\"$1\"))[\"plan\"][\"genes\"]))"); r=1.4; [ $n -gt 300 ] && r=1; l=$(RES=$r SECS=5 PLAYX=/tmp/m17/playx215.js PLAYB=$1 timeout 200 node -r ./cpuclock.js --max-old-space-size=2200 logic_pb.js /tmp/m17/$d/ /tmp/m17/$j/ 0/1 2000 5 5 1 1 2>&1 < /dev/null | grep "^PLAN\|^MEDLEY" | cut -c1-100 | tr "\n" " "); echo "$d $(basename $1) $l" >> '$O; echo done >> $O
