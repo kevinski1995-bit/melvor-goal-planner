@@ -1,0 +1,10 @@
+0 2027-01-01T21:55:57 machine 30
+ONRUN ol737 s99 10 711 900 | 6.8:273.49 28.7:267.96 44.2:267.94 80.4:267.36 102.4:266.52 126.9:265.86 174.9:265.01 A426.0:291.43 620.3:264.83 669.1:264.67 
+onrun.sh: line 3: 10352 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 mix40 16 291 110 | PLAN 125.7 s done 428.91 h 498 genes, roomy false | slots 73 | ORD 428.91 h 498 steps 3 goals jumps 14 long 12 mean 315.22 h early 161.36 h | 6.5:435.72 18.9:431.01 72.5:430.60 75.6:430.15 105.3:428.91 125.7:428.91
+ORDER new737 s99 4 270 40 | PLAN 59.4 s done 301.39 h 147 genes, roomy false | slots 4:6 | ORD 301.39 h 147 steps 5 goals jumps 2 long 2 mean 254.24 h early 0.62 h | 10.0:334.74 30.9:314.53 50.5:304.73 59.4:301.39
+ORDER new737 sm1 0 271 40 | PLAN 79.4 s done 308.87 h 345 genes, roomy false | slots 37: | ORD 308.87 h 345 steps 3 goals jumps 14 long 14 mean 305.43 h early 58.96 h | 6.8:320.93 21.7:318.54 61.3:309.13 79.4:308.87
+ORDER mix737 mix40 33 291 40 | PLAN 49.6 s done 371.99 h 157 genes, roomy false | slots 66: | ORD 371.99 h 157 steps 3 goals jumps 0 long 0 mean 270.14 h early 0.00 h | 12.9:376.22 30.3:372.49 38.0:372.01 49.6:371.99
+ORDER LB737 lateB 54 601 40 | PLAN 40.0 s done 144.03 h 10 genes, roomy false | slots  | R | ORD 144.03 h 10 steps 1 goals jumps 0 long 0 mean 144.03 h early 0.00 h | 4.4:144.05 40.0:144.03
+ORDER nf737 nf31 1 301 40 | PLAN 41.0 s done 146.91 h 17 genes, roomy false | slots  | b | ORD 146.91 h 17 steps 1 goals jumps 0 long 0 mean 146.91 h early 0.00 h | 5.3:146.91 5.9:146.91 41.0:146.91
+ORDER m62_737 mix60b 8 302 40 | PLAN 46.9 s done 121.27 h 81 genes, roomy false | slots 2:69 | ORD 121.27 h 81 steps 4 goals jumps 0 long 0 mean 44.64 h early 0.00 h | 2.4:125.18 12.6:124.33 26.5:123.54 31.1:123.11 43.1:121.27 46.9:121.27
