@@ -1,0 +1,11 @@
+0 2027-01-01T07:32:25 machine 34
+HOP98 few2 16 107 621
+STAGES 13.3 s first 1204.85 | 18.3 s first 1199.58 | 50.7 s done 1188.88
+g16 real29b_fk | 1x Impending_Darkness + Fletching 60 + Woodcutting 85 | first slots 68>79>96>126 13.3 s 1204.8 h, 3 plans, 1188.9 h 427 steps (of the first 20: 0 under a minute, 6 twice) | 127* slots 126>141: 1081.6 -> 1081.8 (6.8 s) | 66*! slots 141>166: 1060.1 -> 1102.8 (14.5 s) | 1: 1101.8 -> 1102.0 (5.3 s) | 89*: 837.8 -> 838.4 (5.6 s) | 179 s
+FOUND in 1592 steps: [["two in one slot",113],["bank over full",2],["same twice",6],["tiny step",33],["collects too much",25],["sold, then collected",7],["trains more than needed",10]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.03 %, small steps 0, played after a repair 0, twice 6, slowest first plan 13.3 s, anew 14.5 s, 180 s of CPU
+HOP98 near2 7 111 621
+STAGES 15.8 s first 1585.96 | 31.9 s first 1630.45 | 45.4 s better 1592.45 | 138.8 s better 1578.98 | 179.8 s better 1574.89 | 195.6 s done 1574.34
+g7 full29_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>69>70>71>72>73>74>75>76>87>102>121>147>172 15.8 s 1586.0 h, 6 plans, 1574.3 h 774 steps (of the first 20: 0 under a minute, 9 twice) | 16*! slots 172>168: 1566.4 -> 1545.0 (12.2 s) | 475 slots 168>169: 779.8 -> 767.4 (5.7 s) | in 146* slots 169>182: 663.0 -> 661.3 (6 s) | in 124*: 274.7 -> 277.7 (3.7 s) | 306 s
+FOUND in 2130 steps: [["two in one slot",37],["same twice",49],["tiny step",24],["collects too much",24],["sold, then collected",36],["made for nobody",3],["bank over full",2],["earns too much",2]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.19 %, small steps 0, played after a repair 0, twice 9, slowest first plan 15.8 s, anew 12.2 s, 308 s of CPU
