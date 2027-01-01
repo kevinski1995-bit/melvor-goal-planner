@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T00:05",
+ "time": "2027-01-01T00:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.1,
- "free": 5.8,
+ "load": 5.5,
+ "free": 5.7,
  "plans": [
-  "00:03:11 all99m     5866.309 -> 5866.010 h 2874 blocks 30 | sooner 0.14/77 stretch 0.07/75 later 0.07/77 rungs 0.04/75 trim 0.04/76 kitchen 0.00/77 guards 0.00/86 relay 0.00/0 rotate 0.00/80 unload 0.00/69 omit 0.00/75 c",
-  "00:04:03 mast_Ent50 23.801 -> 23.123 h 50 blocks 1392  23.6",
-  "00:05:05 item_Poison_Virulence_Ring 989.996 -> 988.547 h 548 blocks 16 | unload 1.16/13 later 0.15/17 stretch 0.10/21 tidy 0.02/16 sooner 0.01/16 trim 0.00/4 forgo 0.00/16 hoist 0.00/17 omit 0.00/15"
+  "00:07:29 item_Shield_Of_Magic_Power 1221.975 -> 1221.579 h 636 blocks 117 | stretch 0.34/22 looks 0.06/15 tidy 0.00/15 guards 0.00/1 sooner 0.00/15 coins 0.00/16 hoist 0.00/15 invest 0.00/21 relay 0.00/6 forgo 0.00/24",
+  "00:08:29 mast_FISHERMAN50 14.044 -> 13.143 h 49 blocks 1688 item_Redwood_Logs@11.8 13.5 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "00:09:57 item_Shield_Of_Ranged_Power 1220.908 -> 1220.828 h 631 blocks 0 | looks 0.08/15 trim 0.00/3 forgo 0.00/34 coins 0.00/16 unload 0.00/13 guards 0.00/1 invest 0.00/17 sooner 0.00/16 omit 0.00/16 later 0.00/4"
  ]
 }
