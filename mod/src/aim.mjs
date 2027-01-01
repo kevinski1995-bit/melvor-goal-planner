@@ -44,7 +44,9 @@ export function told(blocks, l, list, goals) {
   if (!list || !blocks.some((b) => b.aims && b.aims.length)) return l; const ks = keys(list, goals), mine = new Set(goals.filter((g) => g[1].skill).map(([k, g]) => `${k}|${g.skill}`))
   return blocks.map((b, i) => {
     const c = (b.aims || []).map((j) => at_(ks, j)).filter((k) => k.length); if (!c.length) return l[i]; const more = [...new Set(c.filter((z) => z.length < 2 && !z[0].includes(' ')).map((z) => z[0]))]; if (c.some((z) => z.length > 1) && l[i][0] !== SHARED) return [l[i][0], l[i][1], more]
-    const k = c[0], key = k.length < 2 ? k[0] : k.find((z) => z.split(' ')[1] === b.skill) || SHARED
+    const k = c[0]; let key = k.length < 2 ? k[0] : k.find((z) => z.split(' ')[1] === b.skill) || SHARED
+    /* beyond the level of a goal on all skills it trains for a goal of its own on that skill */
+    if (key.endsWith(` ${b.skill}`) && b.cond && b.cond.t === 'xp' && b.cond.skill === b.skill) { const all = goals.find((g) => g[0] === key && g[1].level), far = all && b.cond.level > all[1].level && goals.find(([n, g]) => !n.includes(' ') && g.skill === b.skill && g.t === 'level' && g.level >= b.cond.level); if (far) key = far[0] }
     return [key, b.why > i && blocks[b.why] && !(b.skill && mine.has(`${key}|${b.skill}`)) ? b.why : undefined, more.filter((z) => z !== key)]
   })
 }
