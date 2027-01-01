@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T00:18",
+ "time": "2027-01-01T00:23",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.5,
+ "load": 5.1,
  "free": 5.4,
  "plans": [
-  "00:12:48 slay70     57.130 -> 57.095 h 112 blocks 280 | stretch 0.02/19 hoist 0.01/8 looks 0.00/1 guards 0.00/0 later 0.00/0 tidy 0.00/10 sooner 0.00/17 forgo 0.00/3 trim 0.00/0 strive 0.00/15 invest 0.00/33 kitchen 0.00",
-  "00:15:23 slay80     105.640 -> 105.639 h 170 blocks 364 near 131.4 | strive 0.00/29 omit 0.00/17 hoist 0.00/9 sooner 0.00/16 looks 0.00/0 relay 0.00/3 forgo 0.00/7 unload 0.00/11 kitchen 0.00/0 trim 0.00/0 invest 0.00/15",
-  "00:15:56 item_Water_Expert_Wizard_Robes 44.191 -> 44.184 h 32 blocks 904"
+  "00:20:18 all70      263.717 -> 263.340 h 455 blocks 871 | stretch 0.29/280 tidy 0.08/117 sooner 0.01/63 omit 0.00/30 hoist 0.00/19 coins 0.00/4 relay 0.00/1 trim 0.00/1 looks 0.00/58 forgo 0.00/39 guards 0.00/2 unload 0.",
+  "00:23:18 pray80     85.699 -> 84.996 h 154 blocks 373 | stretch 0.66/39 forgo 0.02/9 omit 0.01/11 strive 0.01/15 hoist 0.00/3 trim 0.00/0 unload 0.00/11 coins 0.00/0 invest 0.00/15 relay 0.00/5 kitchen 0.00/1 looks 0.00/",
+  "00:23:32 all99      1458.455 -> 1457.962 h 1016 blocks 29 chain 2175.3 -> 2175.3 | trim 0.47/7 stretch 0.01/83 later 0.01/76 tidy 0.00/77 hoist 0.00/77 relay 0.00/11 guards 0.00/7 kitchen 0.00/6 looks 0.00/75 invest 0.00"
  ]
 }
