@@ -1,0 +1,16 @@
+0 2027-01-01T17:03:58 machine 28
+ORDER new698 few 8 270 40 | PLAN 47.8 s done 355.30 h 527 genes, roomy false | slots 232 | ORD 355.30 h 527 steps 2 goals jumps 10 long 6 mean 245.26 h early 31.74 h | 7.0:357.98 21.0:356.03 23.4:355.99 46.4:355.33 47.8:355.30
+ORDER new698 pairs 12 271 40 | PLAN 40.9 s done 284.95 h 97 genes, roomy false | slots  | b | ORD 284.95 h 97 steps 2 goals jumps 0 long 0 mean 244.65 h early 0.00 h | 4.7:284.99 40.9:284.95
+ORDER mix698 mix40 25 292 40 | PLAN 44.9 s done 467.54 h 293 genes, roomy false | slots 3:6 | ORD 467.54 h 293 steps 2 goals jumps 2 long 2 mean 344.64 h early 0.99 h | 9.0:471.64 19.3:471.45 41.7:468.01 44.9:467.54
+ORDER LB698 lateB 39 601 40 | PLAN 48.6 s done 295.19 h 150 genes, roomy false | slots 43: | ORD 295.19 h 150 steps 1 goals jumps 0 long 0 mean 295.19 h early 0.00 h | 9.1:295.40 14.2:295.19 48.6:295.19
+ORDER m60_698 mix60b 47 291 40 | PLAN 40.6 s done 107.44 h 73 genes, roomy false | slots  | D | ORD 107.44 h 73 steps 3 goals jumps 0 long 0 mean 82.88 h early 0.00 h | 6.8:112.49 14.6:112.39 17.2:112.17 26.5:111.62 35.2:107.63 40.5:107.44 40.6:107.44
+ORDER nf698 nf31 27 302 40 | PLAN 40.3 s done 72.83 h 31 genes, roomy false | slots  | bu | ORD 72.83 h 31 steps 1 goals jumps 0 long 0 mean 72.83 h early 0.00 h | 2.7:72.84 40.3:72.83
+CMP58 pair99 61 301 s40
+STAGES 4.9 s first 150.75 | 41.3 s done 150.71
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 2, slowest first plan 4.9 s, anew 0 s, 43 s of CPU
+CMP58 pair99 129 301 s40
+STAGES 9.8 s first 498.82 | 28.8 s better 497.98 | 45.3 s done 497.51
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 9.8 s, anew 0 s, 47 s of CPU
+CMP58 pair99 197 301 s40
+STAGES 9.2 s first 297.29 | 17.6 s better 297.09 | 51.2 s done 297.09
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 9.2 s, anew 0 s, 53 s of CPU
