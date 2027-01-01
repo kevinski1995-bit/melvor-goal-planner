@@ -1,0 +1,11 @@
+0 2027-01-01T05:32:47 machine 4
+HOP95 s99 2 92 602
+STAGES 4.6 s first 259.69 | 25.6 s better 249.68 | 30.6 s better 247.03 | 31.2 s done 247.03
+g2 real29b_fk | Strength 75 + Smithing 75 + Summoning 99 | first slots 68>71 4.6 s 259.7 h, 4 plans, 247.0 h 109 steps (of the first 20: 1 under a minute, 0 twice) | 3*: 246.8 -> 245.7 (2.1 s) | 15: 242.3 -> 240.8 (1.6 s) | in 15!: 231.6 -> 229.4 (2.4 s) | 31: 154.2 -> 155.0 (1.6 s) | 87 s
+FOUND in 442 steps: [["same twice",13],["sold, then collected",7],["trains more than needed",2],["earns too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.15 %, small steps 1, played after a repair 0, twice 0, slowest first plan 4.6 s, anew 2.4 s, 88 s of CPU
+HOP95 pairs 14 97 602
+STAGES 3.1 s first 325.40 | 30.6 s done 325.40
+g14 real29b_fk | Summoning 99 + Astrology 99 | first 3.1 s 325.4 h, 2 plans, 325.4 h 70 steps (of the first 20: 2 under a minute, 0 twice) | 5*!: 325.2 -> 324.9 (1.8 s) | 1*: 324.7 -> 324.7 (0.8 s) | in 4: 322.6 -> 322.7 (0.8 s) | 1: 322.5 -> 322.5 (0.8 s) | 83 s
+FOUND in 294 steps: [["same twice",11],["collects too much",5],["earns too much",5],["sold, then collected",5],["tiny step",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 3.1 s, anew 1.8 s, 84 s of CPU
