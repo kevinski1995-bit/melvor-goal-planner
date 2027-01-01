@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T01:14",
- "stage": "check",
+ "time": "2027-01-01T01:19",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.4,
- "free": 12.1,
+ "jobs": 1,
+ "load": 4.4,
+ "free": 13.6,
  "plans": [
-  "01:03:08 smith20    0.530 -> 0.530 h 11 blocks 10123  0.5",
   "01:03:29 all99      1453.368 -> 1453.339 h 1006 blocks 77 | tidy 0.01/130 later 0.01/75 trim 0.00/7 sooner 0.00/82 stretch 0.00/77 hoist 0.00/61 relay 0.00/18 guards 0.00/2 coins 0.00/7 unload 0.00/54 kitchen 0.00/18 inv",
-  "01:04:18 smith30    0.999 -> 0.999 h 12 blocks 6256 near 1.1"
+  "01:04:18 smith30    0.999 -> 0.999 h 12 blocks 6256 near 1.1",
+  "01:18:53 round 0: 594 goals, 30 s each"
  ]
 }
