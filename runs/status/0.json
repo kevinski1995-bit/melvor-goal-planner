@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T06:41",
+ "time": "2027-01-01T06:46",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.1,
- "free": 5.5,
+ "load": 5.2,
+ "free": 5.2,
  "plans": [
-  "06:34:06 def60      17.801 -> 17.769 h 60 blocks 1147 near 19.1",
-  "06:41:01 all50      66.786 -> 66.476 h 285 blocks 2206 | strive 0.17/227 stretch 0.13/209 forgo 0.00/15 looks 0.00/5 trim 0.00/1 omit 0.00/8 hoist 0.00/4 kitchen 0.00/4 later 0.00/2 tidy 0.00/41 unload 0.00/106 invest 0.",
-  "06:41:08 all60      138.708 -> 138.696 h 354 blocks 2011 | stretch 0.01/374 tidy 0.00/80 looks 0.00/4 coins 0.00/1 sooner 0.00/54 trim 0.00/0 forgo 0.00/32 invest 0.00/75 unload 0.00/105 kitchen 0.00/2 omit 0.00/68 relay"
+  "06:44:01 hp30       3.473 -> 3.408 h 50 blocks 3839 near 3.9",
+  "06:44:14 def80      62.989 -> 62.981 h 107 blocks 586 near 67.8 | stretch 0.00/19 sooner 0.00/43 strive 0.00/31 tidy 0.00/10 looks 0.00/1 forgo 0.00/5 coins 0.00/0 unload 0.00/0 trim 0.00/0 invest 0.00/15 later 0.00/0 re",
+  "06:45:06 hp40       6.791 -> 6.728 h 43 blocks 1533  6.7"
  ]
 }
