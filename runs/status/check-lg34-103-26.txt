@@ -1,0 +1,24 @@
+0 2027-01-01T20:35:02 machine 9
+ONRUN ol728 few2 26 711 900 | 3.5:233.50 6.2:224.73 28.1:224.71 45.3:223.37 54.7:212.65 74.3:212.28 121.6:211.96 139.8:210.36 148.6:209.59 158.8:209.42 175.9:209.28 193.3:209.11 A380.7:209.95 585.9:208.77 611.6:207.57 629.7:206.68 647.5:206.35 666.9:206.22 
+onrun.sh: line 3: 22995 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_728 few2 3 270 110 | PLAN 124.0 s done 393.88 h 508 genes, roomy false | slots 21 | ORD 393.88 h 508 steps 4 goals jumps 6 long 2 mean 194.80 h early 35.23 h | 4.1:428.95 19.5:418.85 90.0:416.91 92.1:416.64 112.6:405.55 120.8:394.76 124.0:393.88
+ORDER h110_720 hard7 2 271 110 | PLAN 117.3 s done 442.12 h 191 genes, roomy false | slots 4: | ORD 443.11 h 196 steps 5 goals jumps 5 long 5 mean 264.07 h early 3.76 h | 13.3:486.60 31.8:480.01 55.3:455.64 64.7:454.42 86.7:443.31 117.3:442.12
+ORDER h40_720 pairs 2 271 40 | PLAN 42.7 s done 202.72 h 109 genes, roomy false | slots 79: | ORD 202.72 h 109 steps 2 goals jumps 0 long 0 mean 179.92 h early 0.00 h | 6.0:202.90 41.4:202.72 42.7:202.72
+ORDER h110_728 mix40 36 291 110 | PLAN 121.7 s done 458.92 h 509 genes, roomy false | slots 2: | ORD 458.92 h 509 steps 3 goals jumps 6 long 6 mean 325.84 h early 24.33 h | 5.6:467.44 10.2:467.01 57.7:459.30 65.8:458.91 121.7:458.92
+ORDER new728 few 14 270 40 | PLAN 64.1 s done 462.56 h 183 genes, roomy false | slots 135 | ORD 462.56 h 183 steps 3 goals jumps 3 long 3 mean 308.45 h early 9.49 h | 2.6:527.05 7.3:514.03 13.5:499.95 38.2:495.34 39.9:495.21 53.5:491.24 63.2:462.61 64.1:462.56
+ORDER new728 s99 0 271 40 | PLAN 44.5 s done 225.89 h 101 genes, roomy false | slots 2:6 | ORD 225.89 h 101 steps 3 goals jumps 0 long 0 mean 154.48 h early 0.00 h | 4.0:233.14 12.2:225.46 32.8:226.63 44.5:225.89
+ORDER mix728 mix40 27 291 40 | PLAN 54.3 s done 309.71 h 283 genes, roomy false | slots 2:6 | ORD 309.71 h 283 steps 3 goals jumps 0 long 0 mean 218.59 h early 0.00 h | 2.5:324.93 17.5:309.68 43.4:309.98 50.5:309.71 54.3:309.71
+ORDER LB728 lateB 42 601 40 | PLAN 47.1 s done 295.01 h 144 genes, roomy false | slots 83: | ORD 295.01 h 144 steps 1 goals jumps 0 long 0 mean 295.01 h early 0.00 h | 2.4:299.38 10.9:295.47 15.9:295.27 42.6:295.01 47.1:295.01
+ORDER m60_728 mix60b 50 291 40 | PLAN 40.4 s done 118.83 h 34 genes, roomy false | slots  | b | ORD 118.83 h 34 steps 2 goals jumps 0 long 0 mean 107.58 h early 0.00 h | 6.1:118.89 7.3:118.89 40.4:118.83
+ORDER nf728 nf31 29 301 40 | PLAN 40.2 s done 38.08 h 46 genes, roomy false | slots  | bu | ORD 38.08 h 46 steps 1 goals jumps 0 long 0 mean 38.08 h early 0.00 h | 5.5:38.83 15.4:38.75 19.8:38.40 24.9:38.35 29.1:38.08 40.2:38.08
+CMP58 pair99 64 301 s40
+STAGES 5.8 s first 192.63 | 7.4 s first 192.71 | 26.2 s better 192.61 | 34.5 s better 192.35 | 40.3 s better 192.25 | 40.4 s done 192.25
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.8 s, anew 0 s, 42 s of CPU
+CMP58 pair99 132 301 s40
+STAGES 13.9 s first 308.83 | 31.7 s first 308.71 | 40.5 s better 307.65 | 42.8 s done 307.64
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 13.9 s, anew 0 s, 45 s of CPU
+CMP58 pair99 200 301 s40
+STAGES 11 s first 269.19 | 19.6 s better 268.98 | 46.1 s done 268.39
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 11 s, anew 0 s, 48 s of CPU
+ORDER m62_698 mix60b 16 302 40 | PLAN 52.0 s done 273.97 h 369 genes, roomy false | slots 4:6 | ORD 273.97 h 369 steps 2 goals jumps 0 long 0 mean 229.16 h early 0.00 h | 6.8:283.20 38.9:274.61 50.5:273.97 52.0:273.97
+ORDER m62_728 mix60b 38 302 40 | PLAN 47.8 s done 258.05 h 452 genes, roomy false | slots 71: | ORD 258.05 h 452 steps 3 goals jumps 0 long 0 mean 205.85 h early 0.00 h | 2.7:261.45 6.1:260.21 21.7:260.21 24.2:259.97 43.8:258.36 47.8:258.05
