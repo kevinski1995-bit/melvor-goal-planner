@@ -1,0 +1,26 @@
+0 2027-01-01T20:30:44 machine 11
+ONRUN ol728 mix40 9 711 900 | 4.6:627.05 10.2:622.61 23.5:519.00 74.6:504.81 86.9:499.98 102.7:497.71 123.8:497.29 158.1:494.22 169.7:483.18 205.4:481.85 257.9:480.50 291.7:480.00 311.5:479.06 329.6:474.29 A523.1:534.34 533.6:473.40 658.1:473.03 
+onrun.sh: line 3:  6667 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h40_720 few2 24 270 40 | PLAN 40.7 s done 158.32 h 85 genes, roomy false | slots 60:6 | ORD 158.32 h 85 steps 2 goals jumps 0 long 0 mean 148.88 h early 0.00 h | 9.0:192.15 12.9:172.10 21.5:161.15 25.0:160.09 34.2:159.98 40.4:158.40 40.7:158.32
+ORDER h110_728 few2 3 271 110 | PLAN 122.4 s done 410.49 h 485 genes, roomy false | slots 21 | ORD 410.49 h 485 steps 4 goals jumps 5 long 5 mean 198.88 h early 73.53 h | 2.8:428.97 17.2:419.09 26.6:410.63 118.6:410.61 122.4:410.49
+ORDER h110_720 mix40 9 291 110 | PLAN 119.4 s done 473.99 h 205 genes, roomy false | slots 55 | ORD 473.99 h 205 steps 3 goals jumps 2 long 2 mean 429.87 h early 12.62 h | 9.8:622.61 37.2:550.56 61.7:509.06 87.4:480.77 114.8:474.13 119.4:473.99
+ORDER h40_720 mix60b 23 291 40 | PLAN 41.1 s done 151.50 h 81 genes, roomy false | slots  | S | ORD 151.50 h 81 steps 3 goals jumps 5 long 4 mean 114.60 h early 0.52 h | 8.3:191.86 13.3:191.78 19.8:165.77 23.4:164.33 25.5:156.04 36.0:154.73 40.6:151.50 41.1:151.50
+ORDER new728 near2 7 270 40 | PLAN 356.1 s done 1572.12 h 907 genes, roomy false | slots 4 | ORD 1572.12 h 907 steps 29 goals jumps 42 long 34 mean 554.34 h early 210.96 h | 14.9:1593.44 31.1:1591.76 63.6:1591.76 70.4:1588.40 93.9:1577.78 206.4:1572.49 356.1:1572.12
+ORDER mix728 mix40 2 292 40 | PLAN 58.4 s done 556.35 h 322 genes, roomy false | slots 35: | ORD 556.35 h 322 steps 4 goals jumps 2 long 2 mean 395.67 h early 1.00 h | 3.3:556.91 10.1:557.00 44.6:557.88 56.1:556.49 58.4:556.35
+ORDER mix728 mix40 36 292 40 | PLAN 98.2 s done 459.07 h 535 genes, roomy false | slots 1:6 | ORD 459.07 h 535 steps 3 goals jumps 6 long 6 mean 325.83 h early 24.81 h | 5.0:467.44 9.4:467.29 56.8:459.37 64.5:459.07 98.2:459.07
+ORDER m60_728 mix60b 1 291 40 | PLAN 45.0 s done 99.55 h 142 genes, roomy false | slots 102: | ORD 99.55 h 142 steps 2 goals jumps 0 long 0 mean 95.01 h early 0.00 h | 11.8:99.75 20.7:99.62 31.6:99.55 45.0:99.55
+ORDER nf728 nf31 4 302 40 | PLAN 40.2 s done 114.18 h 36 genes, roomy false | slots  | b | ORD 114.18 h 36 steps 1 goals jumps 0 long 0 mean 114.18 h early 0.00 h | 2.9:114.19 40.2:114.18
+CMP58 pair99 15 301 s40
+STAGES 10.2 s first 531.41 | 22.6 s first 509.24 | 31.8 s better 508.70 | 43.6 s done 508.37
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 10.2 s, anew 0 s, 46 s of CPU
+CMP58 pair99 83 301 s40
+STAGES 8.3 s first 285.86 | 13.2 s first 285.85 | 42.9 s done 285.85
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 8.3 s, anew 0 s, 45 s of CPU
+CMP58 pair99 151 301 s40
+STAGES 12.5 s first 230.54 | 26.8 s first 228.77 | 34.4 s better 228.33 | 47 s done 228.26
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 12.5 s, anew 0 s, 49 s of CPU
+CMP58 pair99 219 301 s40
+STAGES 4.3 s first 600.49 | 4.7 s first 600.49 | 9.2 s first 600.48 | 43.5 s better 596.86 | 52.8 s done 596.24
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 2, slowest first plan 4.3 s, anew 0 s, 55 s of CPU
+ORDER m62_713 mix60b 22 302 40 | PLAN 43.6 s done 304.69 h 148 genes, roomy false | slots 76: | ORD 304.69 h 148 steps 3 goals jumps 0 long 0 mean 227.01 h early 0.00 h | 9.6:307.46 21.2:305.15 26.7:304.71 43.6:304.69
+ORDER m62_698 mix60b 45 302 40 | PLAN 43.2 s done 184.38 h 125 genes, roomy false | slots 64: | ORD 184.38 h 125 steps 4 goals jumps 0 long 0 mean 146.88 h early 0.00 h | 8.0:188.18 16.6:188.19 24.1:184.67 43.2:184.38
