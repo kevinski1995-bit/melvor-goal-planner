@@ -1,0 +1,5 @@
+0 2027-01-01T17:40:25 machine 9
+ONRUN on654 s99 4 711 300 | 17.7:317.11 35.4:311.05 78.1:304.25 111.1:294.64 128.5:291.27 164.4:290.46 196.0:289.98 222.7:288.91 
+onrun.sh: line 3:  8584 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ONRUN on698 s99 4 711 300 | 21.7:303.32 36.4:306.00 73.5:295.91 100.7:290.91 113.0:288.97 124.1:288.56 203.0:288.15 
+onrun.sh: line 3:  8976 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
