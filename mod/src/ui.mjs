@@ -239,6 +239,7 @@ export function createUI({ S, G, X, A, act, farm, town, showBar, guide }) {
       why: !e || !l.on ? '' : x ? t('tw_wait', { n: num(Math.ceil(x[1])), r: x[0].name }) + (x[2] < Infinity ? ` (${t('in', { x: dur(Math.ceil(x[2] / 3600) * 3600) })})` : '') : l.gp > 0 ? t('tw_gp', { n: num(Math.ceil(l.gp)) }) : '',
       now: t('tw_now', { l: l.level, p: num(l.pop), h: num(Math.round(l.health)) }), rate: t('tw_rate', { n: num(Math.round(l.net)) }), book: l.on || l.spent ? t('tw_book', { a: num(Math.round(l.spent)), b: num(Math.round(l.earned)), c: num(Math.round(l.pot)) }) : '',
       own: z ? z.idle ? t('tw_idle', { n: num(Math.round(town.GIFT / town.WEALTH)) }) : t('tw_self', { m: town.SLOW * 100, x: z.slow === null ? '' : z.slow > town.SLOW ? t('tw_slow', { p: num(Math.ceil(z.slow * 100)) }) : z.short > 0 ? t('tw_short', { n: num(Math.ceil(z.short)) }) : '' }) : l.took && Date.now() - l.took < 7 * 864e5 ? t('tw_took', { n: num(town.GIFT), d: new Date(l.took).toLocaleString() }) : '',
+      due: l.due > 0 ? t('tw_due', { n: num(l.due) }) : '',
       gift: l.ask && game.gp.amount >= town.GIFT,
     }
   }
@@ -247,7 +248,7 @@ export function createUI({ S, G, X, A, act, farm, town, showBar, guide }) {
   const drawTowns = () => { drawTown(); drawHome() }
   function drawTown() {
     const l = town.look(); if (!l) { townKey = ''; E.town.replaceChildren(); return } const w = townWords(l), key = JSON.stringify([l.on, w]); if (key === townKey && E.town.firstChild) return; townKey = key
-    E.town.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', townIcon(), 'Township'), townBtns(l, w)), h('div', 'gp-dim', t(l.on ? 'tw_on' : 'tw_off')), l.ask && h('div', 'gp-dim', t('tw_ask', { n: num(town.GIFT) })), w.own && h('div', 'gp-dim', w.own), townRow('tw_town', w.now), townRow('tw_gain', w.rate), w.what && townRow('tw_next', w.why ? `${w.what}, ${w.why}` : w.what), w.book && townRow('tw_money', w.book)))
+    E.town.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', townIcon(), 'Township'), townBtns(l, w)), h('div', 'gp-dim', t(l.on ? 'tw_on' : 'tw_off')), l.ask && h('div', 'gp-dim', t('tw_ask', { n: num(town.GIFT) })), w.own && h('div', 'gp-dim', w.own), w.due && h('div', 'gp-dim', w.due), townRow('tw_town', w.now), townRow('tw_gain', w.rate), w.what && townRow('tw_next', w.why ? `${w.what}, ${w.why}` : w.what), w.book && townRow('tw_money', w.book)))
   }
   const named = (r, id) => { const o = id && r.getObjectByID(id); return o ? o.name : '' }
   function logLine(e) { const T = game.township; const l = e.k === 'sell' ? e.a.split(',').map((a) => named(T.resources, a)) : []; if (l.length > 1) return t('tw_l_sells', { a: l.join(', '), g: num(Math.round(e.gp)) }); return t((e.k === 'task' || e.k === 'repair') && e.n === 1 ? `tw_l_${e.k}1` : `tw_l_${e.k}`, { n: num(Math.round(e.n)), g: num(Math.round(e.gp)), a: e.k === 'build' ? named(T.buildings, e.a) : named(T.resources, e.a), x: named(T.biomes, e.x) }) }
@@ -258,7 +259,7 @@ export function createUI({ S, G, X, A, act, farm, town, showBar, guide }) {
     const key = JSON.stringify([l.on, w, l.aim, lines, state, gain, far, logs]); if (key === homeKey && home.firstChild) return; homeKey = key
     const list = h('details', 'gp-town-log', h('summary', '', t('tw_log'), lines.length ? h('span', 'gp-dim', ` ${lines[0][0]} ${lines[0][1]}`) : h('span', 'gp-dim', ` ${t('tw_none')}`)), h('ul', '', ...lines.map(([a, b]) => h('li', '', h('span', 'gp-dim', a), h('span', '', b))))); list.open = logs && lines.length > 0
     list.addEventListener('toggle', () => { if (!lines.length || logs === list.open) return; logs = list.open; try { localStorage.setItem('goalPlanner:townLog', logs ? '1' : '0') } catch { /* no room */ } })
-    home.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', townIcon(), t(l.on ? 'tw_run' : 'tw_halt')), townBtns(l, w)), townRow('tw_state', state), l.on && e && townRow('tw_next', `${w.what}, ${t('tw_for', { x: t(`tw_a_${l.aim[0]}`, { x: l.aim[1] || '' }) })}`), l.on && l.ask && h('div', 'gp-dim', t('tw_ask', { n: num(town.GIFT) })), l.on && w.own && h('div', 'gp-dim', w.own), townRow('tw_gain', gain), far && townRow('tw_mile', far), w.book && townRow('tw_money', w.book), list))
+    home.replaceChildren(h('div', 'gp-box', h('div', 'gp-h', h('h3', '', townIcon(), t(l.on ? 'tw_run' : 'tw_halt')), townBtns(l, w)), townRow('tw_state', state), l.on && e && townRow('tw_next', `${w.what}, ${t('tw_for', { x: t(`tw_a_${l.aim[0]}`, { x: l.aim[1] || '' }) })}`), l.on && l.ask && h('div', 'gp-dim', t('tw_ask', { n: num(town.GIFT) })), l.on && w.own && h('div', 'gp-dim', w.own), w.due && h('div', 'gp-dim', w.due), townRow('tw_gain', gain), far && townRow('tw_mile', far), w.book && townRow('tw_money', w.book), list))
   }
 
   /* ---- bar on the other pages */
