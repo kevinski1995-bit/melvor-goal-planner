@@ -1,0 +1,12 @@
+0 2027-01-01T06:43:16 machine 9
+HOP97 s99 7 100 612
+STAGES 5 s first 349.89 | 24.5 s better 303.49 | 33.5 s done 298.22
+g7 st29_fk | Woodcutting 85 + Summoning 99 + Attack 75 + Smithing 70 | first slots 67>70 5 s 349.9 h, 3 plans, 298.2 h 116 steps (of the first 20: 2 under a minute, 0 twice) | 11: 295.6 -> 294.3 (2.2 s) | 1*: 292.4 -> 291.7 (1.8 s) | 1! slots 70>73: 290.6 -> 274.8 (5.5 s) | in 12: 268.6 -> 261.4 (3 s) | 90 s
+FOUND in 534 steps: [["same twice",6],["collects too much",6],["sold, then collected",5],["trains more than needed",4],["tool without use",2],["tiny step",1],["earns too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.84 %, small steps 2, played after a repair 0, twice 0, slowest first plan 5 s, anew 5.5 s, 91 s of CPU
+HOP97 kk1 9 106 612
+CHAP ["fill4",362.68,91.1,"rest late"]
+STAGES 5.7 s first 362.68 | 34.6 s done 362.68
+g9 real29b_fk | 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills + Crafting 99 | first slots 68>74>81 5.7 s 362.7 h, 2 plans, 362.7 h 229 steps (of the first 20: 2 under a minute, 4 twice) | 49*! slots 81>78: 348.9 -> 386.1 (10.1 s) | 260 slots 78>84: 211.0 -> 207.4 (3.2 s) | 4: 206.3 -> 204.9 (2.6 s) | 1*!: 204.2 -> 209.3 (7.1 s) | 151 s
+FOUND in 631 steps: [["same twice",44],["sold, then collected",4],["collects too much",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.61 %, small steps 2, played after a repair 0, twice 4, slowest first plan 5.7 s, anew 10.1 s, 153 s of CPU
