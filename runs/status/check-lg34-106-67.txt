@@ -1,0 +1,10 @@
+0 2027-01-01T21:21:05 machine 34
+ONRUN ol737 s99 11 711 900 | 3.1:429.39 23.0:417.99 47.5:412.23 56.3:410.58 81.1:384.50 118.5:377.37 132.2:377.03 171.8:364.36 190.6:356.90 200.4:355.41 222.5:354.86 261.5:354.42 313.8:354.08 A439.3:370.71 476.5:350.75 486.9:347.88 497.6:344.92 526.6:343.77 566.5:343.45 604.1:342.90 678.0:341.96 
+onrun.sh: line 3:  6036 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 mix40 16 292 110 | PLAN 116.0 s done 428.33 h 505 genes, roomy false | slots 74 | ORD 428.33 h 505 steps 3 goals jumps 2 long 1 mean 428.33 h early 21.02 h | 4.6:435.72 13.5:431.05 61.6:429.93 64.5:429.81 95.2:428.44 116.0:428.33
+ORDER new737 s99 6 270 40 | PLAN 72.2 s done 330.74 h 212 genes, roomy false | slots 44: | ORD 330.74 h 212 steps 5 goals jumps 4 long 2 mean 278.87 h early 0.96 h | 4.5:419.02 19.1:398.97 48.9:342.87 69.3:331.06 72.2:330.74
+ORDER new737 sm1 2 271 40 | PLAN 54.0 s done 260.49 h 320 genes, roomy false | slots 25: | ORD 260.49 h 320 steps 3 goals jumps 13 long 13 mean 251.29 h early 14.39 h | 11.0:261.55 33.9:260.51 54.0:260.49
+ORDER mix737 mix40 33 292 40 | PLAN 44.8 s done 374.44 h 189 genes, roomy false | slots 65: | ORD 374.44 h 189 steps 3 goals jumps 0 long 0 mean 273.45 h early 0.00 h | 10.4:374.38 19.0:374.60 44.8:374.44
+ORDER LB737 lateB 55 601 40 | PLAN 40.3 s done 59.21 h 28 genes, roomy false | slots  | Pi | ORD 59.21 h 28 steps 28 goals jumps 0 long 0 mean 4.09 h early 0.00 h | 2.5:269.79 9.8:63.60 15.0:63.07 30.9:61.56 36.8:59.52 40.1:59.21 40.3:59.21
+ORDER nf737 nf31 1 302 40 | PLAN 40.3 s done 146.91 h 17 genes, roomy false | slots  | b | ORD 146.91 h 17 steps 1 goals jumps 0 long 0 mean 146.91 h early 0.00 h | 3.8:146.91 40.3:146.91
+ORDER m62_737 mix60b 9 302 40 | PLAN 40.9 s done 34.03 h 67 genes, roomy false | slots  | bu | ORD 34.03 h 67 steps 2 goals jumps 0 long 0 mean 24.37 h early 0.00 h | 2.8:34.83 3.8:34.36 39.2:34.05 40.6:34.03 40.9:34.03
