@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T06:55",
+ "time": "2027-01-01T07:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.8,
- "free": 6,
+ "load": 4.9,
+ "free": 5.5,
  "plans": [
-  "06:49:02 cook80     51.478 -> 51.440 h 50 blocks 676",
-  "06:54:52 all99      1460.096 -> 1459.909 h 1019 blocks 70 | tidy 0.16/75 trim 0.02/5 stretch 0.00/79 later 0.00/75 looks 0.00/75 hoist 0.00/34 sooner 0.00/75 relay 0.00/14 kitchen 0.00/28 forgo 0.00/73 invest 0.00/161 om",
-  "06:55:23 fire10     0.084 -> 0.084 h 2 blocks 10669"
+  "06:59:31 mast_Iron_Arrows50 4.721 -> 4.710 h 29 blocks 1219",
+  "07:00:01 fire30     0.593 -> 0.593 h 9 blocks 4278",
+  "07:00:25 all99m     5863.735 -> 5863.616 h 2859 blocks 62 | ladder 7.30/75 kitchen 0.03/78 stretch 0.02/80 spread 0.01/78 hoist 0.00/88 shift 0.00/77 forgo 0.00/77 invest 0.00/76 guards 0.00/83 rotate 0.00/88 unload 0.00"
  ]
 }
