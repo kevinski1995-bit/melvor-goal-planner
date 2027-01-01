@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T02:09",
- "stage": "check",
+ "time": "2027-01-01T02:14",
+ "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 1.4,
- "free": 13.9,
+ "load": 5.8,
+ "free": 8.1,
  "plans": [
-  "01:18:46 hp50       14.126 -> 14.126 h 56 blocks 148",
-  "01:19:00 range10    0.355 -> 0.355 h 10 blocks 3978 near 0.4",
-  "01:19:03 range20    0.991 -> 0.991 h 17 blocks 2392  1.0"
+  "02:13:21 hp90       187.072 -> 186.874 h 165 blocks 81  187.1 | strive 0.07/15 forgo 0.04/8 stretch 0.03/18 omit 0.02/9 kitchen 0.01/1 trim 0.00/0 relay 0.00/12 later 0.00/0 hoist 0.00/9 invest 0.00/15 tidy 0.00/15 soone",
+  "02:13:43 range40    4.949 -> 4.940 h 47 blocks 1339 near 6.1",
+  "02:14:00 hp80       94.815 -> 94.429 h 138 blocks 193 | strive 0.23/24 forgo 0.11/18 tidy 0.03/22 coins 0.01/2 trim 0.01/0 looks 0.01/1 unload 0.00/0 invest 0.00/15 sooner 0.00/15 kitchen 0.00/0 guards 0.00/0 later 0.00/"
  ]
 }
