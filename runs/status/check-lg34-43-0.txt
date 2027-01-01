@@ -1,0 +1,11 @@
+0 2027-01-01T07:25:53 machine 0
+HOP98 few2 0 107 621
+STAGES 4.4 s first 412.89 | 10 s better 203.51 | 14.4 s better 172.93 | 40.7 s better 171.20 | 41.3 s done 171.20
+g0 real29b_fk | Herblore 78 + Mining 85 + Agility 90 | first slots 68>83 4.4 s 412.9 h, 5 plans, 171.2 h 76 steps | in 20*: 156.7 -> 156.2 (2.9 s) | 1*! slots 83>68: 155.6 -> 165.9 (2.7 s) | 13*: 149.8 -> 146.8 (1.6 s) | 4: 143.4 -> 140.0 (1.6 s) | 114 s
+FOUND in 260 steps: [["collects too much",4],["made for nobody",3],["same twice",1],["earns too much",3],["sold, then collected",1],["bought for nobody",11],["tool later than it could be",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -1.16 %, small steps 0, played after a repair 0, twice 0, slowest first plan 4.4 s, anew 2.9 s, 115 s of CPU
+HOP98 few 9 110 621
+STAGES 5.1 s first 433.75 | 7.6 s first 411.18 | 27.1 s better 406.17 | 33.7 s done 405.91
+g9 st29_fk | Herblore 99 + Summoning 99 | first slots 67>78 5.1 s 433.8 h, 4 plans, 405.9 h 162 steps (of the first 20: 1 under a minute, 0 twice) | in 7*: 404.3 -> 404.2 (3.4 s) | in 43!: 370.0 -> 363.5 (3 s) | 1*: 363.4 -> 363.4 (2.3 s) | 39: 327.4 -> 327.4 (2.2 s) | 93 s
+FOUND in 596 steps: [["same twice",4],["collects too much",5],["earns too much",5],["sold, then collected",8],["trains more than needed",5],["made for nobody",5]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.01 %, small steps 1, played after a repair 0, twice 0, slowest first plan 5.1 s, anew 3.4 s, 95 s of CPU
