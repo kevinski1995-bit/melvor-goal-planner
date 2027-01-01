@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T06:55",
+ "time": "2027-01-01T07:00",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.1,
- "free": 5.4,
+ "load": 5,
+ "free": 5.3,
  "plans": [
-  "06:51:35 mine20     0.406 -> 0.406 h 6 blocks 9899  0.4",
-  "06:54:04 mast_CliffClimb99 64.141 -> 63.423 h 92 blocks 330 | stretch 0.23/17 forgo 0.13/7 relay 0.12/4 hoist 0.12/25 sooner 0.07/28 tidy 0.04/20 trim 0.01/0 later 0.00/1 kitchen 0.00/0 looks 0.00/0 coins 0.00/0 strive 0",
-  "06:54:35 mine30     0.912 -> 0.912 h 7 blocks 2838"
+  "06:58:50 mine50     3.224 -> 3.224 h 14 blocks 4077 near 3.2",
+  "06:59:08 all99m_over 5762.650 -> 5755.625 h 3245 blocks 0 | spread 4.72/79 rotate 3.73/79 coins 2.26/77 trim 0.82/83 forgo 0.54/78 shift 0.16/93 rungs 0.05/75 ladder 0.01/15 kitchen 0.01/77 later 0.00/75 guards 0.00/81",
+  "07:00:00 mine60     5.139 -> 5.138 h 19 blocks 3056 mine70 5.1"
  ]
 }
