@@ -1,0 +1,11 @@
+0 2027-01-01T21:36:14 machine 5
+ONRUN ol737 s99 0 711 900 | 5.7:233.64 16.4:232.45 37.0:223.40 102.4:221.89 120.9:221.38 163.4:220.47 229.6:219.91 297.6:219.61 A479.6:222.56 644.8:219.30 
+onrun.sh: line 3: 16489 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_737 pairs 6 271 110 | PLAN 112.3 s done 388.35 h 434 genes, roomy false | slots 17 | ORD 388.35 h 434 steps 2 goals jumps 0 long 0 mean 270.94 h early 0.00 h | 4.4:388.43 15.5:388.35 112.3:388.35
+ORDER new737 pairs 2 270 40 | PLAN 43.6 s done 210.46 h 98 genes, roomy false | slots 65:6 | ORD 210.46 h 98 steps 2 goals jumps 0 long 0 mean 203.85 h early 0.00 h | 11.1:285.46 19.1:252.45 27.9:210.74 31.4:210.47 43.6:210.46
+ORDER new737 s99 4 271 40 | PLAN 63.5 s done 313.34 h 172 genes, roomy false | slots 6:6 | ORD 313.34 h 172 steps 5 goals jumps 11 long 11 mean 279.52 h early 5.44 h | 7.9:537.66 25.3:308.03 42.8:314.31 63.5:313.34
+ORDER mix737 mix40 28 291 40 | PLAN 93.2 s done 418.94 h 567 genes, roomy false | slots 3:6 | ORD 418.94 h 567 steps 3 goals jumps 2 long 2 mean 277.02 h early 0.11 h | 4.7:734.15 16.7:446.40 58.6:421.37 63.0:423.31 89.3:419.18 93.2:418.94
+ORDER LB737 lateB 44 601 40 | PLAN 40.6 s done 234.18 h 30 genes, roomy false | slots  | A | ORD 234.18 h 30 steps 1 goals jumps 0 long 0 mean 234.18 h early 0.00 h | 2.1:234.23 40.6:234.18
+ORDER m60_737 mix60b 52 291 40 | PLAN 48.7 s done 173.87 h 108 genes, roomy false | slots 2:6 | ORD 173.87 h 108 steps 4 goals jumps 0 long 0 mean 109.16 h early 0.00 h | 11.6:182.59 36.1:180.54 47.1:174.15 48.7:173.87
+ORDER nf737 nf31 30 301 40 | PLAN 41.0 s done 52.61 h 124 genes, roomy false | slots  | b | ORD 52.61 h 124 steps 1 goals jumps 0 long 0 mean 52.61 h early 0.00 h | 5.0:52.61 41.0:52.61
+ORDER am737 allfarm 18 271 200 | PLAN 283.0 s done 5807.45 h 3042 genes, roomy false | slots  | ORD 5811.58 h 3051 steps 1 goals jumps 0 long 0 mean 5811.58 h early 0.00 h | 15.5:5821.05 38.9:5821.05 55.5:5821.24 240.3:5807.48 283.0:5807.45
