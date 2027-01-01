@@ -1,0 +1,17 @@
+0 2027-01-01T18:33:17 machine 6
+ONRUN on710 s99 1 711 300 | 19.4:404.35 56.3:394.52 82.0:388.54 127.2:388.54 174.0:387.32 
+onrun.sh: line 3: 10894 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER new710 sm1 2 270 40 | PLAN 64.0 s done 260.45 h 323 genes, roomy false | slots 26: | ORD 260.45 h 323 steps 3 goals jumps 15 long 11 mean 239.86 h early 29.34 h | 15.8:261.52 51.9:260.75 64.0:260.45
+ORDER mix710 mix40 4 292 40 | PLAN 164.0 s done 617.50 h 241 genes, roomy false | slots 48 | ORD 617.50 h 242 steps 3 goals jumps 0 long 0 mean 439.55 h early 0.00 h | 25.7:671.65 123.2:621.16 152.3:618.22 164.0:617.50
+ORDER mix710 mix40 38 292 40 | PLAN 43.9 s done 269.00 h 57 genes, roomy false | slots  | b | ORD 269.00 h 57 steps 3 goals jumps 0 long 0 mean 181.84 h early 0.00 h | 6.7:271.15 12.0:270.01 14.1:269.80 24.7:269.00 43.9:269.00
+ORDER m60_710 mix60b 5 291 40 | PLAN 46.1 s done 191.56 h 108 genes, roomy false | slots  |  | ORD 191.56 h 108 steps 2 goals jumps 0 long 0 mean 167.13 h early 0.00 h | 11.6:191.56 17.9:191.56 46.1:191.56
+ORDER nf710 nf31 6 302 40 | PLAN 40.9 s done 162.77 h 60 genes, roomy false | slots  | b | ORD 162.77 h 60 steps 1 goals jumps 0 long 0 mean 162.77 h early 0.00 h | 4.4:162.77 40.9:162.77
+CMP58 pair99 19 301 s40
+STAGES 7.3 s first 278.52 | 10.3 s first 278.41 | 40.8 s done 278.29
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.3 s, anew 0 s, 45 s of CPU
+CMP58 pair99 87 301 s40
+STAGES 16.1 s first 378.12 | 37.6 s first 377.71 | 57.7 s done 377.65
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 16.1 s, anew 0 s, 61 s of CPU
+CMP58 pair99 155 301 s40
+STAGES 7.1 s first 248.42 | 43.5 s better 248.21 | 45.1 s done 248.21
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 7.1 s, anew 0 s, 48 s of CPU
