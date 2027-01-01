@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T15:59",
- "stage": "check",
+ "time": "2027-01-01T16:04",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 9.3,
- "free": 11.7,
+ "jobs": 1,
+ "load": 6,
+ "free": 9,
  "plans": [
-  "15:43:02 thiev90    94.722 -> 94.525 h 188 blocks 1905 all99@0.4 94.7 | strive 0.18/67 stretch 0.01/19 tidy 0.00/6 hoist 0.00/3 coins 0.00/0 omit 0.00/1 guards 0.00/2 forgo 0.00/1 relay 0.00/2 trim 0.00/0 looks 0.00/1 la",
-  "15:43:32 wc80       39.466 -> 39.466 h 50 blocks 1325",
-  "15:44:25 wc70       20.876 -> 20.876 h 33 blocks 3102  20.9"
+  "15:44:25 wc70       20.876 -> 20.876 h 33 blocks 3102  20.9",
+  "16:01:55 round 0: 594 goals, 30 s each",
+  "16:02:45 slay10     0.774 -> 0.773 h 17 blocks 2739 near 0.8"
  ]
 }
