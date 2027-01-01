@@ -1,0 +1,24 @@
+0 2027-01-01T20:27:57 machine 34
+ONRUN ol728 s99 11 711 900 | 2.7:429.39 21.9:416.49 45.9:412.05 54.9:408.61 75.6:400.00 101.2:377.54 124.5:367.87 148.6:358.29 185.2:357.70 209.3:356.13 249.4:355.83 273.3:351.39 340.9:345.77 357.8:344.52 A544.7:379.68 695.2:344.19 
+onrun.sh: line 3: 29980 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_720 few 8 270 110 | PLAN 119.9 s done 349.19 h 528 genes, roomy false | slots 50 | ORD 349.19 h 528 steps 2 goals jumps 6 long 6 mean 342.71 h early 239.12 h | 9.1:358.15 27.9:358.15 30.1:358.42 50.0:357.98 69.4:356.42 80.6:351.54 98.9:349.19 119.9:349.19
+ORDER h40_720 few2 27 271 40 | PLAN 73.1 s done 443.31 h 399 genes, roomy false | slots 3:6 | ORD 443.31 h 399 steps 3 goals jumps 18 long 16 mean 441.55 h early 169.69 h | 10.2:465.04 47.3:451.63 70.2:443.33 73.1:443.31
+ORDER h110_728 mix40 16 292 110 | PLAN 121.5 s done 427.34 h 538 genes, roomy false | slots 75 | ORD 427.34 h 538 steps 3 goals jumps 20 long 12 mean 309.56 h early 200.82 h | 3.1:435.72 8.9:431.07 50.7:430.63 53.4:430.51 83.1:428.29 121.5:427.34
+ORDER new728 kk1 15 270 40 | PLAN 69.0 s done 483.40 h 368 genes, roomy false | slots 120 | ORD 483.40 h 368 steps 29 goals jumps 4 long 4 mean 225.08 h early 2.77 h | 3.5:485.27 16.3:483.40 69.0:483.40
+ORDER new728 few2 6 271 40 | PLAN 40.9 s done 107.49 h 184 genes, roomy false | slots 2:6 | ORD 107.49 h 184 steps 3 goals jumps 10 long 5 mean 98.54 h early 10.03 h | 6.6:112.03 12.1:104.85 31.9:108.07 40.9:107.49
+ORDER mix728 mix40 13 292 40 | PLAN 61.4 s done 546.14 h 248 genes, roomy false | slots 27: | ORD 546.14 h 248 steps 3 goals jumps 2 long 2 mean 519.35 h early 1.28 h | 15.4:549.03 45.0:547.76 55.9:546.15 61.4:546.14
+ORDER LB728 lateB 15 601 40 | PLAN 41.8 s done 293.66 h 322 genes, roomy false | slots 76: | ORD 293.66 h 322 steps 28 goals jumps 13 long 12 mean 69.45 h early 20.55 h | 3.7:322.63 11.8:298.99 40.3:293.66 41.8:293.66
+ORDER m60_728 mix60b 23 291 40 | PLAN 41.6 s done 161.58 h 130 genes, roomy false | slots 128 | ORD 161.58 h 130 steps 3 goals jumps 4 long 4 mean 114.92 h early 5.52 h | 8.0:191.86 12.2:172.46 23.8:170.98 27.5:169.74 39.1:161.64 41.6:161.58
+ORDER nf728 nf31 15 302 40 | PLAN 42.0 s done 176.42 h 94 genes, roomy false | slots 65:6 | ORD 176.42 h 94 steps 1 goals jumps 0 long 0 mean 176.42 h early 0.00 h | 8.3:176.43 42.0:176.42
+CMP58 pair99 37 301 s40
+STAGES 6.8 s first 219.07 | 8.9 s better 218.94 | 19.3 s better 214.81 | 38.6 s better 212.64 | 41.1 s done 211.99
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 6.8 s, anew 0 s, 43 s of CPU
+CMP58 pair99 105 301 s40
+STAGES 6.6 s first 289.15 | 9.7 s first 286.45 | 12.1 s better 285.55 | 21.7 s better 285.30 | 42.1 s done 284.96
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 6.6 s, anew 0 s, 44 s of CPU
+CMP58 pair99 173 301 s40
+STAGES 3.8 s first 359.69 | 11.9 s first 359.24 | 49.7 s first 358.65 | 64.5 s better 355.61 | 69.9 s done 355.61
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.8 s, anew 0 s, 72 s of CPU
+ORDER m62_698 mix60b 7 302 40 | PLAN 40.8 s done 137.38 h 320 genes, roomy false | slots  |  | ORD 137.38 h 320 steps 3 goals jumps 0 long 0 mean 116.63 h early 0.00 h | 7.2:139.10 8.4:139.04 11.1:137.84 29.7:137.51 40.4:137.38 40.8:137.38
+ORDER m62_728 mix60b 29 302 40 | PLAN 46.0 s done 219.15 h 157 genes, roomy false | slots 83: | ORD 219.15 h 157 steps 5 goals jumps 4 long 4 mean 171.83 h early 61.23 h | 15.2:221.27 27.2:220.39 35.6:219.70 46.0:219.15
+ORDER m62_713 mix60b 52 302 40 | PLAN 43.1 s done 175.44 h 136 genes, roomy false | slots 2:6 | ORD 175.44 h 136 steps 4 goals jumps 0 long 0 mean 104.92 h early 0.00 h | 10.1:185.78 31.6:178.56 39.4:175.48 43.1:175.44
