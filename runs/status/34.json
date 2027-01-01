@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T16:24",
- "stage": "check",
+ "time": "2027-01-01T16:29",
+ "stage": "plans",
  "cores": 4,
- "jobs": 2,
- "load": 7.3,
- "free": 13.7,
+ "jobs": 1,
+ "load": 5.4,
+ "free": 7.5,
  "plans": [
-  "16:12:20 mast_TreeClimb99 93.957 -> 92.791 h 89 blocks 2796  93.4 | tidy 0.27/4 sooner 0.22/15 strive 0.11/60 forgo 0.00/1 hoist 0.00/3 stretch 0.00/17 unload 0.00/0 guards 0.00/1 looks 0.00/0 later 0.00/0 coins 0.00/0 k",
-  "16:12:56 pray30     7.121 -> 6.835 h 47 blocks 718 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
-  "16:13:29 slay40     8.733 -> 8.733 h 37 blocks 380"
+  "16:28:31 pray70     45.864 -> 45.419 h 107 blocks 178 near 57.4",
+  "16:28:36 mast_TreeHang99 123.698 -> 123.685 h 12 blocks 4403  123.7 | strive 0.01/76 guards 0.00/0 kitchen 0.00/0 forgo 0.00/1 sooner 0.00/15 anneal 0.00/30 unload 0.00/0 omit 0.00/2 later 0.00/0 coins 0.00/0 tidy 0.00/1",
+  "16:29:16 mast_TreeHop99 86.956 -> 86.015 h 110 blocks 730  86.9 | stretch 0.72/35 strive 0.07/31 tidy 0.07/21 forgo 0.05/4 later 0.01/0 hoist 0.01/6 guards 0.00/0 invest 0.00/17 sooner 0.00/15 omit 0.00/3 unload 0.00/0 r"
  ]
 }
