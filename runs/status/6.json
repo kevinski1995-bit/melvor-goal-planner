@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T00:10",
+ "time": "2027-01-01T00:15",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.1,
- "free": 5.6,
+ "load": 4.8,
+ "free": 5.5,
  "plans": [
-  "00:03:38 item_Ancient_Platelegs_T_G 138.588 -> 138.180 h 170 blocks 103  138.3 | hoist 0.08/15 stretch 0.02/20 tidy 0.01/19 omit 0.00/11 coins 0.00/0 invest 0.00/16 guards 0.00/0 later 0.00/0 forgo 0.00/13 sooner 0.00/15",
-  "00:06:07 mast_Air_Battlestaff99 116.731 -> 116.219 h 15 blocks 2051 | hoist 0.29/14 sooner 0.16/29 forgo 0.04/1 invest 0.02/31 tidy 0.00/2 omit 0.00/2 guards 0.00/0 unload 0.00/0 trim 0.00/0 kitchen 0.00/0 later 0.00/0 r",
-  "00:08:31 all99m_over 5772.508 -> 5770.501 h 3222 blocks 0 | trim 6.61/75 coins 1.09/12 hoist 0.39/75 looks 0.27/77 ladder 0.03/75 spread 0.00/76 relay 0.00/0 invest 0.00/83 rotate 0.00/75 sooner 0.00/76 later 0.00/76 omi"
+  "00:12:29 item_Burning_Madness_Gloves 1268.164 -> FAIL TypeError: Cannot read properties of null (reading 'two')     at climb (/home/user/gpw/js/arms.js:86:82)     at Search.gearUp (/home/user/gpw/js/arms.js:92:509)",
+  "00:12:56 mast_Air_Expert_Wizard_Boots99 106.645 -> 106.475 h 28 blocks 1966 | tidy 0.07/4 strive 0.06/64 later 0.04/0 trim 0.00/0 hoist 0.00/2 guards 0.00/0 relay 0.00/0 kitchen 0.00/0 unload 0.00/0 invest 0.00/25 omit 0",
+  "00:15:15 item_Gods_Enhancement_Superior 943.431 -> 935.900 h 454 blocks 50  943.3 | sooner 2.65/16 looks 2.40/13 stretch 1.18/20 kitchen 0.65/5 tidy 0.38/15 later 0.16/4 guards 0.00/1 unload 0.00/11 coins 0.00/0 trim 0.0"
  ]
 }
