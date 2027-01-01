@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T05:05",
+ "time": "2027-01-01T05:10",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.8,
+ "load": 5,
  "free": 5.3,
  "plans": [
-  "05:02:14 def70      32.944 -> 32.944 h 100 blocks 191",
-  "05:02:18 mast_CHEF99 52.802 -> 52.781 h 144 blocks 1738 near 69.7",
-  "05:04:49 def80      62.972 -> 62.536 h 114 blocks 553 all99@0.5 62.8 | stretch 0.25/37 tidy 0.01/10 unload 0.00/11 sooner 0.00/15 forgo 0.00/10 hoist 0.00/4 relay 0.00/2 later 0.00/0 guards 0.00/0 trim 0.00/0 kitchen 0.0"
+  "05:08:13 all99m_over 5765.788 -> 5762.650 h 3244 blocks 0 | trim 10.78/79 omit 0.93/75 looks 0.54/76 spread 0.26/77 ladder 0.25/75 shift 0.10/89 kitchen 0.10/81 hoist 0.10/77 rungs 0.10/76 sooner 0.03/75 coins 0.00/2 for",
+  "05:09:01 hp20       1.360 -> 1.360 h 16 blocks 4819  1.4",
+  "05:09:51 hp30       3.473 -> 3.472 h 34 blocks 2911 near 3.8"
  ]
 }
