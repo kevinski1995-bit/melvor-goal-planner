@@ -1,179 +1,179 @@
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 195 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 195 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 195 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 195 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 196 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 196 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 196 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 196 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 197 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 197 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 197 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 197 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 198 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 198 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 198 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 198 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 199 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 199 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 199 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 199 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 200 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 200 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 200 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 200 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 201 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 201 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 201 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 201 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 202 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 202 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 202 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 202 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 203 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 203 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 203 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 203 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 204 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 204 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 204 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 204 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 205 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 205 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 205 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 205 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 206 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 206 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 206 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 206 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 207 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 207 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 207 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 207 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 208 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 208 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 208 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 208 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 209 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 209 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 209 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 209 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 210 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 210 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 210 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 210 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 211 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 211 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 211 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 211 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 212 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 212 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 212 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 212 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 213 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 213 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 213 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 213 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 214 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 214 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 214 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 214 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 215 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 215 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 215 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 215 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 134 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 134 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 134 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 134 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 135 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 135 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 135 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 135 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 136 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 136 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 136 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 136 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 137 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 137 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 137 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 137 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 138 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 138 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 138 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 138 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 139 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 139 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 139 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 139 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 140 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 140 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 140 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 140 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 141 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 141 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 141 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 141 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 142 40 301 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 142 40 301 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 pair99 142 40 302 pr680
-cd /tmp/m17; bash ordrun.sh dist_681 pair99 142 40 302 pr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 0 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 0 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 0 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 0 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 1 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 1 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 1 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 1 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 2 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 2 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 2 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 2 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 3 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 3 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 3 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 3 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 4 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 4 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 4 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 4 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 5 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 5 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 5 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 5 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 6 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 6 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 6 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 6 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 7 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 7 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 7 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 7 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 8 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 8 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 8 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 8 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 9 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 9 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 9 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 9 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 10 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 10 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 10 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 10 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 11 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 11 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 11 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 11 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 12 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 12 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 12 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 12 40 422 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 13 40 421 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 13 40 421 gr681
-cd /tmp/m17; bash ordrun.sh dist_680 groups 13 40 422 gr680
-cd /tmp/m17; bash ordrun.sh dist_681 groups 13 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 195 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 195 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 195 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 195 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 196 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 196 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 196 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 196 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 197 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 197 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 197 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 197 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 198 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 198 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 198 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 198 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 199 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 199 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 199 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 199 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 200 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 200 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 200 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 200 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 201 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 201 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 201 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 201 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 202 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 202 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 202 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 202 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 203 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 203 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 203 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 203 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 204 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 204 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 204 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 204 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 205 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 205 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 205 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 205 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 206 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 206 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 206 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 206 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 207 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 207 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 207 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 207 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 208 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 208 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 208 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 208 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 209 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 209 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 209 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 209 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 210 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 210 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 210 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 210 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 211 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 211 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 211 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 211 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 212 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 212 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 212 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 212 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 213 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 213 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 213 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 213 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 214 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 214 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 214 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 214 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 215 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 215 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 215 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 215 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 134 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 134 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 134 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 134 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 135 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 135 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 135 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 135 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 136 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 136 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 136 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 136 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 137 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 137 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 137 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 137 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 138 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 138 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 138 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 138 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 139 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 139 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 139 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 139 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 140 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 140 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 140 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 140 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 141 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 141 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 141 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 141 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 142 40 301 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 142 40 301 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 pair99 142 40 302 pr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 pair99 142 40 302 pr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 0 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 0 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 0 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 0 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 1 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 1 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 1 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 1 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 2 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 2 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 2 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 2 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 3 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 3 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 3 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 3 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 4 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 4 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 4 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 4 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 5 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 5 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 5 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 5 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 6 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 6 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 6 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 6 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 7 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 7 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 7 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 7 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 8 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 8 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 8 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 8 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 9 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 9 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 9 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 9 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 10 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 10 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 10 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 10 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 11 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 11 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 11 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 11 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 12 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 12 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 12 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 12 40 422 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 13 40 421 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 13 40 421 gr681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_680 groups 13 40 422 gr680
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 groups 13 40 422 gr681
 cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 farmkko 0 40 270 new681
 cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 farmkko 1 40 270 new681
 cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 farmkko 2 40 270 new681
@@ -290,86 +290,86 @@ cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 near2 9 40 271 new68
 cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 dark3 14 40 271 new681
 cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 sm1 0 40 271 new681
 cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 sm1 2 40 271 new681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 0 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 0 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 1 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 1 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 2 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 2 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 3 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 3 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 4 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 4 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 5 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 5 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 6 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 6 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 7 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 7 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 8 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 8 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 9 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 9 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 10 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 10 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 11 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 11 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 12 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 12 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 13 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 13 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 14 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 14 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 15 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 15 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 16 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 16 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 17 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 17 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 18 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 18 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 19 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 19 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 20 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 20 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 21 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 21 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 22 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 22 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 23 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 23 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 24 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 24 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 25 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 25 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 26 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 26 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 27 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 27 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 28 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 28 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 29 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 29 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 30 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 30 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 31 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 31 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 32 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 32 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 33 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 33 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 34 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 34 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 35 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 35 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 36 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 36 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 37 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 37 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 38 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 38 40 292 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 39 40 291 mix681
-cd /tmp/m17; bash ordrun.sh dist_681 mix40 39 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 0 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 0 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 1 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 1 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 2 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 2 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 3 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 3 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 4 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 4 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 5 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 5 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 6 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 6 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 7 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 7 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 8 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 8 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 9 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 9 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 10 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 10 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 11 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 11 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 12 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 12 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 13 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 13 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 14 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 14 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 15 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 15 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 16 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 16 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 17 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 17 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 18 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 18 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 19 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 19 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 20 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 20 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 21 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 21 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 22 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 22 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 23 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 23 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 24 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 24 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 25 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 25 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 26 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 26 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 27 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 27 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 28 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 28 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 29 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 29 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 30 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 30 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 31 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 31 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 32 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 32 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 33 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 33 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 34 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 34 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 35 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 35 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 36 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 36 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 37 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 37 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 38 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 38 40 292 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 39 40 291 mix681
+cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 mix40 39 40 292 mix681
 cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 lateB 0 40 601 LB681
 cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 lateB 1 40 601 LB681
 cd /tmp/m17; EVD=dist_663 EVJ=js90t bash ordrun.sh dist_681 lateB 2 40 601 LB681
