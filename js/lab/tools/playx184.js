@@ -1,0 +1,13 @@
+/* which method of the repair makes a step: PLAYB=<plan> K= WHO=<regex on the action of the new step> [NS=20] [FIX=40]: every method whose answer holds a step with that action and a new end, innermost first */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), K = +process.env.K, re = new RegExp(process.env.WHO || '.'), NS = +(process.env.NS || 20), FIX = +(process.env.FIX || 40)
+  const mk = (state, loot, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = loot === null ? Infinity : loot || 1800; P.t0 = begun || 0; P.reserve = +(process.env.RES || 1.4); return P }
+  const P0 = mk(d.state, d.plan.loot, d.plan.begun), g0 = d.plan.genes.map(x => WC.from(x)); P0.sure = new WeakSet(g0.filter(x => x.k === 'slots')); const p0 = P0.plan(g0); if (!P0.repair(p0, Infinity, 0, 0)) return out('does not play')
+  const m = cut(P0, p0, K, 0, false, d.state), P = mk(m.state, m.limit, p0.snap[K][0]); P.estimate(); let n = 0, on = false
+  const names = new Set(); for (let o = P; (o = Object.getPrototypeOf(o)) && o !== Object.prototype;) for (const x of Object.getOwnPropertyNames(o)) names.add(x)
+  const seen = new WeakSet(), say = z => z && z.k === 'do' && re.test(z.a) ? `${z.a}#${z.c || 0} ${JSON.stringify(z.u)} w${z.w || 0}${z.e ? ' e' : ''}${z.h ? ' h' : ''}` : null
+  for (const w of names) { let f; try { f = P[w] } catch { continue } if (typeof f !== 'function' || w === 'constructor' || /^(X|nm|level|unit|has|act|tier|quick|live|src|rec|item|xpr|value|copy|clone|plan|simulate|play|from|to|do)$/.test(w)) continue
+    P[w] = function (...l) { const r = f.apply(this, l); if (on && n < NS && r && typeof r === 'object') for (const z of Array.isArray(r) ? r.flat ? r.flat(1) : r : [r]) { if (!z || typeof z !== 'object' || seen.has(z)) continue; const t = say(z); if (t) { seen.add(z); n++; out('MADE BY', w, t) } } return r } }
+  const dd = P.do; P.do = function (...l) { const r = dd.apply(this, l), t = on && n < NS && say(r); if (t) { n++; out('do()', t, (new Error().stack || '').split('\n').slice(2, 7).map(x => x.trim().replace(/\(.*[\\/]/, '(').slice(0, 70)).join(' < ')) } return r }
+  const g = m.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); P.fresh_ = true; P.whole_ = true; P.temp = 16; P.until = Date.now() + 30000; const q = P.loan(P.plan(P.stale(g, P.start_, false)).genes); if (!q) return out('no loan'); on = true; const ok = P.repair(q, Infinity, 0, FIX); out('mended', ok, ok ? (q.T / H).toFixed(2) : '')
+}

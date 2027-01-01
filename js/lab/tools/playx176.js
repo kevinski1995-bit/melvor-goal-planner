@@ -1,0 +1,15 @@
+/* what grows on the plots after a cut at K, in the plan that runs (P0), in the loan and in the mended plan: per window of W hours (from the cut) the hours of plots every herb takes, and the herbs of ITEM= that are ripe by then. PLAYB=<plan> K= W=24 ITEM=Poraxx_Herb */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T, cut }) => {
+  const G = goalOf(d.goals), K = +process.env.K, W = +(process.env.W || 24) * H, mk = (state, loot, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = loot === null ? Infinity : loot || 1800; P.t0 = begun || 0; P.reserve = +(process.env.RES || 1); return P }
+  const P0 = mk(d.state, d.plan.loot, d.plan.begun), g0 = d.plan.genes.map(x => WC.from(x)); P0.sure = new WeakSet(g0.filter(x => x.k === 'slots')); const p0 = P0.plan(g0); P0.slims = false; if (!P0.repair(p0, Infinity, 0, 0)) return out('does not play')
+  const t0 = p0.snap[K][0], nm = i => T.items[i].replace(/^.*?:/, '').replace('_Herb', ''), IT = T.items.findIndex(x => x.endsWith(':' + (process.env.ITEM || 'Poraxx_Herb')))
+  const show = (name, p, off) => {
+    const S = p.snap[p.genes.length][1].fm, rows = []; for (let o = S && S.o; o; o = o[0]) rows.push(o); rows.reverse(); const use = new Map(), got = new Map(); let n = 0
+    for (const [, i, q, k, , , , pl] of rows) for (let c = 0; c < k; c++) { const a = pl[2 * c] - off, b = pl[2 * c + 1] - off; n++; if (i === IT) { const w = Math.floor(Math.max(0, b) / W); if (b >= 0) got.set(w, (got.get(w) || 0) + q / k) } for (let u = Math.max(0, a); u < b;) { const w = Math.floor(u / W), e = Math.min(b, (w + 1) * W), z = use.get(w) || new Map(); use.set(w, z); z.set(i, (z.get(i) || 0) + (e - u) / H); u = e } }
+    out(name, (p.T / H).toFixed(2), 'h', rows.length, 'series', n, 'crops'); let sum = 0; for (let w = 0; w * W < p.T - off; w++) { const z = use.get(w) || new Map(), l = [...z].sort((x, y) => y[1] - x[1]); sum += got.get(w) || 0; out('  ', (w * W / H).toFixed(0) + 'h', 'plots', (l.reduce((a, x) => a + x[1], 0) / (W / H)).toFixed(2), '|', l.map(x => nm(x[0]) + ' ' + x[1].toFixed(0)).join(' '), '| ' + nm(IT) + ' ripe', sum.toFixed(0)) }
+  }
+  show('plan', p0, t0)
+  const m = cut(P0, p0, K, 0, false, d.state), P = mk(m.state, m.limit, t0); P.estimate(); const g = m.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); P.fresh_ = true; P.whole_ = true; P.temp = 16; P.until = Date.now() + 60000; const F = m.state.farm; out('cut: free in', F.free.map(x => (x / H).toFixed(1)).join(' '), 'level', F.level, 'rate', F.rate, 'more', JSON.stringify(F.more), 'stock', m.state.items[T.items[IT]] || 0, 'in the plan', p0.snap[K][1].items[IT].toFixed(0), 'seeds', F.grow.map(z => nm(T.items.indexOf(z.item)) + ' ' + (m.state.items[z.seed] || 0)).join(' '))
+  const q = P.loan(P.plan(P.stale(g, P.start_, false)).genes); if (!q) return out('no loan'); const B = q.from || q; if (B.snap) show('loan', B, 0)
+  if (!P.repair(q, Infinity, 0, 2500)) return out('not mended'); show('mended', q, 0)
+}

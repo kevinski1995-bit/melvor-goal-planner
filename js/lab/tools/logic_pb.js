@@ -18,7 +18,7 @@ const root = (P, s) => {
 }
 /* the state of block k of plan p in the format of the mod; part: that share of the block is done; luck: what fell by the way is there as often as chance wants it */
 const format = (P, p, st, k, s0) => {
-  const fl = Math.floor, q = x => x < 1 ? (x >= 0.3 ? 1 : 0) : Math.floor(x + 1e-6), o = { xp: {}, mxp: {}, pool: {}, items: {}, marks: {}, own: [], gp: fl(st.gp), bank: st.bank, built: [], loot: {}, gath: {} }
+  let even = 0; const fl = Math.floor, q = x => x < 1 ? (process.env.EVEN ? ((even += x) >= 0.5 ? (even -= 1, 1) : 0) : x >= 0.3 ? 1 : 0) : Math.floor(x + 1e-6), o = { xp: {}, mxp: {}, pool: {}, items: {}, marks: {}, own: [], gp: fl(st.gp), bank: st.bank, built: [], loot: {}, gath: {} }
   T.skills.forEach((n, i) => o.xp[n] = st.xp[i]); T.mids.forEach((n, i) => { if (st.mxp[i] > 0) o.mxp[n] = st.mxp[i] }); T.skills.forEach((n, i) => { if (st.pool[i] > 0) o.pool[n] = st.pool[i] })
   T.items.forEach((n, i) => { const a = q(st.items[i]); if (a > 0) { o.items[n] = a; const f = fl(st.free && st.free[i] || 0), g = Math.max(0, fl(a - f - (st.hold ? (typeof st.hold[0] === 'number' ? st.hold[i] : P.heldof(st, i)) || 0 : 0))); if (f > 0) o.loot[n] = f; if (g > 0) o.gath[n] = g; if (s0) { o.old ??= {}; const z = Math.min(a, (s0.old || s0.items)[n] || 0); if (z > 0) o.old[n] = z } } })
   T.marks.forEach((n, i) => { if (st.marks[i] > 0) o.marks[n] = fl(st.marks[i]) }); o.found = T.marks.map((n, i) => st.marks[i] > 1 || P.found[i] ? 1 : 0); T.boosts.forEach((b, g) => { if (st.own[g]) o.own.push(b.key); if (st.bt[g] & 127) o.built.push([b.key, st.bt[g] & 127, !!(st.bt[g] & 128)]) })
@@ -27,11 +27,12 @@ const format = (P, p, st, k, s0) => {
 }
 /* the herb plots at time t of plan p, as the mod reports them: what has grown by then for later steps is in the bank, one crop stands on every plot */
 const farmed = (P, p, st, t, F) => {
-  const I = i => T.items.indexOf(i), l = F.grow.map(g => ({ ...g, i: I(g.item), seed: I(g.seed) })), when = P.risen(F, l), S = p.snap[p.genes.length][1].fm, rows = [], n0 = new Map(), n1 = new Map(), ready = [], of = P.farm.of; let L = F.level; while (L < 99 && when(L + 1) <= t) L++
+  const I = i => T.items.indexOf(i), l = F.grow.map(g => ({ ...g, i: I(g.item), seed: I(g.seed) })), when = P.risen(F, l), S = p.snap[p.genes.length][1].fm, rows = [], n0 = new Map(), n1 = new Map(), soon = new Map(), ready = [], of = P.farm.of; let L = F.level; while (L < 99 && when(L + 1) <= t) L++
   for (let o = S && S.o; o; o = o[0]) rows.push(o); rows.reverse(); const stand = (i, y, q) => ready.push([T.items[i], Math.max(1, Math.round(y - t)), Math.max(1, Math.round(q))])
   for (const [s, i, q, b] of st.fm ? st.fm.d : []) if (s <= t) { st.items[i] += q; if (of.get(i)) st.items[of.get(i).seed] += b } else stand(i, s, q)
   for (const [, i, , k, , , , pl] of rows) { const z = of.get(i), a = n0.get(i) || 0, had = st.fm ? st.fm.n[z.j] : 0; n0.set(i, a + k); P.tended(z, a + k + 1)      // had: harvests that the state counts already
-    for (let c = 0; c < k; c++) { const n = a + c; if (n < had) n1.set(i, (n1.get(i) || 0) + 1); else if (pl[2 * c + 1] <= t) { n1.set(i, (n1.get(i) || 0) + 1); st.items[i] += z.Y[n + 1] - z.Y[n]; st.items[z.seed] -= z.B[n + 1] - z.B[n] } else if (pl[2 * c] <= t) { stand(i, pl[2 * c + 1], z.Y[n + 1] - z.Y[n]); st.items[z.seed] -= z.per } } }
+    for (let c = 0; c < k; c++) { const n = a + c; if (n < had) n1.set(i, (n1.get(i) || 0) + 1); else if (pl[2 * c] <= t) { if (!soon.has(i)) soon.set(i, []); soon.get(i).push(pl[2 * c + 1]) } } }
+  for (const [i, l] of soon) { const z = of.get(i); let n = st.fm ? st.fm.n[z.j] : 0; for (const y of l.sort((p, q) => p - q)) { if (y <= t) { n1.set(i, (n1.get(i) || 0) + 1); st.items[i] += z.Y[n + 1] - z.Y[n]; st.items[z.seed] -= z.B[n + 1] - z.B[n] } else { stand(i, y, z.Y[n + 1] - z.Y[n]); st.items[z.seed] -= z.per } n++ } }      // in the order of their time: the first ones have the mastery of the start
   const idle = new Map(); let xpi = 0; {      // plots without a crop of the plan: what gives the most experience
     const XH = { Garum: 9, Sourweed: 12, Mantalyme: 16, Lemontyle: 28, Oxilyme: 35, Poraxx: 48, Pigtayle: 69, Barrentoe: 92 }, wx = n => XH[n.replace(/^.*:|_Herb$/g, '')] || 0, lvl = x => T.xpt.filter(y => y <= x).length, sh = M => (5 + 0.4 * M) * (M >= 99 ? 1.2 : 1), iv = [], crop = []
     for (const [s, i, q] of st.fm ? p.snap[0][1].fm.d : []) crop.push([s, q * wx(T.items[i]), i, 0]); for (const [, i, q, k, , , , pl] of rows) for (let c = 0; c < k; c++) { iv.push([pl[2 * c], pl[2 * c + 1]]); const z = of.get(i), n = k > 0 ? q / k : 0; crop.push([pl[2 * c + 1], n * wx(T.items[i]), i, z ? n * (pl[2 * c + 1] - pl[2 * c]) : 0]) }
@@ -58,6 +59,7 @@ const cut = (P, p, k, share, luck, s0) => {
     T.marks.forEach((m, i) => { const n = st.marks[i], g = Math.min(n, near(s => s.marks, i, x => x.u[0] === 'marks' && x.u[1] === i)); if (g > 1e-6 && n < 60) st.marks[i] = Math.max(n > 1 ? 1 : 0, n - g + poisson(g)) })
   }
   const K = self.in_.C(), genes = p.genes.slice(k).flatMap(x => { const a = K.to(x); return Array.isArray(a[0]) ? a : x.rank ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note || null, x.rank]] : x.note ? [[...a, ...[0, '', '', 0].slice(a.length - 4), x.note]] : [a] })
+  { const o = st0.ord; if (o && o.length && !(genes[0] && genes[0][9])) genes.unshift(K.to({ k: 'ord', l: o.map(z => Array.isArray(z) ? z : [z, 1e12]) })) }      // the order of the pools as the game sends it back (index 9 of the genes, see ranked in the worker)
   return { state: { ...format(P, p, st, k, s0), ...farm && { farm } }, genes, seconds: p.T - t, was: p.T - p.snap[k][0], limit: P.loot, dts: p.genes.slice(k).map((_, j) => Math.round((j ? p.snap[k + j + 1][0] - p.snap[k + j][0] : p.snap[k + 1][0] - t))) }
 }
 /* the player does something else for a while: sells things, spends GP, trains and collects at will */

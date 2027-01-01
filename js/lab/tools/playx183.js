@@ -1,0 +1,7 @@
+/* steps of a plan that take no time at all (left over by the search): how many, which, and is the plan the same without them? PLAYB=<plan> */
+module.exports = ({ d, I, WT, WC, H, goalOf, out, T }) => {
+  const G = goalOf(d.goals), mk = (state, loot, begun) => { WT.farm = state.farm || null; WT.found = state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), state)); P.occ = state.occ || 0; P.loot = loot === null ? Infinity : loot || 1800; P.t0 = begun || 0; P.reserve = 1; return P }
+  const P = mk(d.state, d.plan.loot, d.plan.begun), g0 = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g0.filter(x => x.k === 'slots')); const p = P.plan(g0); P.slims = false; if (!P.repair(p, Infinity, 0, 0)) return out('does not play', p.why && p.why.kind)
+  const S = p.snap, idle = p.genes.map((x, k) => x.k === 'do' && !(S[k + 1][0] - S[k][0] > 1e-6)), n = idle.filter(Boolean).length, q = P.plan(p.genes.filter((_, k) => !idle[k])), ok = P.repair(q, Infinity, 0, 0)
+  out('IDLE', p.genes.length, 'do', p.genes.filter(x => x.k === 'do').length, 'idle', n, 'T', (p.T / H).toFixed(4), 'without', ok ? (q.T / H).toFixed(4) : 'no ' + (q.why && q.why.kind), '|', p.genes.map((x, k) => [x, k]).filter(([, k]) => idle[k]).slice(0, 12).map(([x, k]) => k + ' ' + String(x.a).replace(/^.*?:/, '') + ' ' + x.u.map((y, i) => i === 1 && x.u[0] === 'have' ? T.items[y].replace(/^.*?:/, '') : typeof y === 'number' ? +y.toFixed(1) : y).join(' ')).join('; '))
+}
