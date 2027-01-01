@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T01:14",
- "stage": "check",
+ "time": "2027-01-01T01:19",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 9.7,
- "free": 11.4,
+ "jobs": 1,
+ "load": 6.8,
+ "free": 10.9,
  "plans": [
-  "01:03:14 all99m     5905.607 -> 5905.336 h 3098 blocks 35 | tidy 0.26/75 stretch 0.01/81 omit 0.00/75 rungs 0.00/75 hoist 0.00/75 unload 0.00/53 kitchen 0.00/80 invest 0.00/84 forgo 0.00/75 coins 0.00/3 spread 0.00/81 ro",
-  "01:04:04 hp70       53.871 -> 53.871 h 139 blocks 269 near 54.9",
-  "01:04:13 all99      1460.630 -> 1460.616 h 1039 blocks 119 | stretch 0.01/112 later 0.00/75 sooner 0.00/75 hoist 0.00/62 relay 0.00/20 omit 0.00/63 guards 0.00/16 tidy 0.00/75 unload 0.00/53 invest 0.00/77 trim 0.00/6 ki"
+  "01:18:46 hp50       14.126 -> 14.126 h 56 blocks 148",
+  "01:19:00 range10    0.355 -> 0.355 h 10 blocks 3978 near 0.4",
+  "01:19:03 range20    0.991 -> 0.991 h 17 blocks 2392  1.0"
  ]
 }
