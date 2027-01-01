@@ -1,0 +1,16 @@
+0 2027-01-01T16:51:38 machine 9
+ORDER new696 few2 33 270 40 | PLAN 44.1 s done 352.12 h 490 genes, roomy false | slots 5:6 | ORD 352.12 h 490 steps 2 goals jumps 2 long 2 mean 349.66 h early 17.75 h | 6.8:361.27 20.6:350.05 26.2:366.84 43.0:352.12 44.1:352.12
+ORDER new696 pairs 2 271 40 | PLAN 42.6 s done 202.89 h 99 genes, roomy false | slots 74:7 | ORD 202.89 h 99 steps 2 goals jumps 0 long 0 mean 180.01 h early 0.00 h | 6.0:202.90 42.6:202.89
+ORDER mix696 mix40 23 291 40 | PLAN 43.6 s done 480.24 h 190 genes, roomy false | slots 2:6 | ORD 480.24 h 190 steps 3 goals jumps 0 long 0 mean 330.05 h early 0.00 h | 10.5:485.60 29.6:481.73 37.1:480.41 43.6:480.24
+ORDER LB696 lateB 34 601 40 | PLAN 42.4 s done 142.55 h 76 genes, roomy false | slots 62:7 | ORD 142.55 h 76 steps 1 goals jumps 0 long 0 mean 142.55 h early 0.00 h | 9.7:143.65 14.3:143.06 41.5:142.55 42.4:142.55
+ORDER m60_696 mix60b 42 291 40 | PLAN 52.1 s done 296.46 h 138 genes, roomy false | slots 51: | ORD 296.46 h 138 steps 4 goals jumps 0 long 0 mean 232.86 h early 0.00 h | 9.9:302.93 19.2:301.52 27.9:299.54 41.5:296.46 52.1:296.46
+ORDER nf696 nf31 25 301 40 | PLAN 41.4 s done 69.22 h 203 genes, roomy false | slots  | b | ORD 69.22 h 203 steps 1 goals jumps 0 long 0 mean 69.22 h early 0.00 h | 6.2:69.26 41.4:69.22
+CMP58 pair99 56 301 s40
+STAGES 5.6 s first 228.04 | 10 s first 228.24 | 40.5 s better 227.32 | 40.8 s done 227.32
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 5.6 s, anew 0 s, 43 s of CPU
+CMP58 pair99 124 301 s40
+STAGES 12.5 s first 409.32 | 36.4 s better 408.14 | 44.5 s done 407.44
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 0, slowest first plan 12.5 s, anew 0 s, 47 s of CPU
+CMP58 pair99 192 301 s40
+STAGES 13 s first 287.84 | 26.7 s first 287.23 | 47.4 s done 286.23
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 13 s, anew 0 s, 50 s of CPU
