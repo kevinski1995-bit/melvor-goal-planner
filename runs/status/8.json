@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T04:44",
+ "time": "2027-01-01T04:49",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.1,
- "free": 5.8,
+ "load": 4.8,
+ "free": 5.7,
  "plans": [
-  "04:42:32 cook10     0.541 -> 0.541 h 6 blocks 8441",
-  "04:43:12 all99      1460.609 -> 1460.606 h 1039 blocks 153 chain 2360.0 -> 2360.0 | stretch 0.00/97 unload 0.00/97 forgo 0.00/68 omit 0.00/61 hoist 0.00/54 trim 0.00/3 sooner 0.00/75 relay 0.00/13 kitchen 0.00/15 coins 0",
-  "04:43:44 cook50     5.568 -> 5.568 h 33 blocks 860"
+  "04:47:23 cook70     23.655 -> 23.653 h 49 blocks 351",
+  "04:48:12 cook80     52.617 -> 52.613 h 47 blocks 2304 near 61.2",
+  "04:48:16 own_astro_Qimican_s2_8 121.329 -> 121.188 h 53 blocks 22734 agi30@0.1 121.2 | strive 0.02/45 sooner 0.00/37 hoist 0.00/0 forgo 0.00/0 relay 0.00/4 tidy 0.00/0 later 0.00/0 anneal 0.00/30 looks 0.00/0 trim 0.00/0"
  ]
 }
