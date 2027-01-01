@@ -1,0 +1,25 @@
+0 2027-01-01T20:28:33 machine 12
+ONRUN ol728 few2 12 711 900 | 3.2:358.89 25.8:315.58 38.2:307.45 74.5:302.17 112.3:299.92 124.1:299.92 A338.5:303.68 
+onrun.sh: line 3: 31103 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h40_720 hard7 4 270 40 | PLAN 44.0 s done 267.07 h 196 genes, roomy false | slots 56: | ORD 267.07 h 196 steps 4 goals jumps 0 long 0 mean 174.67 h early 0.00 h | 14.0:271.10 26.6:270.95 35.5:267.47 44.0:267.07
+ORDER h110_728 pairs 4 270 110 | PLAN 112.9 s done 413.26 h 424 genes, roomy false | slots 31 | ORD 413.26 h 424 steps 2 goals jumps 2 long 2 mean 317.15 h early 3.48 h | 7.9:413.33 20.6:413.33 112.9:413.26
+ORDER h110_720 few 2 271 110 | PLAN 113.5 s done 250.69 h 487 genes, roomy false | slots 40 | ORD 250.69 h 487 steps 3 goals jumps 5 long 5 mean 214.26 h early 41.79 h | 7.3:313.19 25.9:308.24 27.8:305.27 51.1:255.30 79.3:253.00 88.1:252.10 105.4:250.69 113.5:250.69
+ORDER h40_720 mix40 28 291 40 | PLAN 87.3 s done 405.35 h 576 genes, roomy false | slots 2:6 | ORD 405.35 h 576 steps 3 goals jumps 2 long 0 mean 267.01 h early 0.01 h | 17.2:424.12 41.4:403.17 47.0:409.24 80.4:407.66 87.3:405.35
+ORDER new728 few2 15 270 40 | PLAN 104.0 s done 469.26 h 297 genes, roomy false | slots 30 | ORD 469.53 h 297 steps 5 goals jumps 6 long 6 mean 238.03 h early 67.32 h | 5.4:533.61 20.5:518.35 30.8:493.47 72.2:468.69 104.0:469.26
+ORDER new728 few 6 271 40 | PLAN 55.9 s done 475.92 h 290 genes, roomy false | slots 101 | ORD 476.11 h 290 steps 3 goals jumps 9 long 5 mean 321.26 h early 53.61 h | 3.7:484.74 33.5:479.77 35.5:479.75 46.2:477.55 54.4:475.94 55.9:475.92
+ORDER mix728 mix40 20 291 40 | PLAN 51.9 s done 377.86 h 181 genes, roomy false | slots 47: | ORD 377.86 h 181 steps 3 goals jumps 0 long 0 mean 292.66 h early 0.00 h | 2.8:377.37 14.6:378.05 30.4:378.16 51.9:377.86
+ORDER LB728 lateB 28 601 40 | PLAN 40.1 s done 105.36 h 27 genes, roomy false | slots  | b | ORD 105.36 h 27 steps 1 goals jumps 0 long 0 mean 105.36 h early 0.00 h | 4.3:112.73 5.4:110.91 14.0:105.58 22.3:105.47 39.1:105.41 40.1:105.36
+ORDER m60_728 mix60b 36 291 40 | PLAN 49.2 s done 300.85 h 139 genes, roomy false | slots 2:6 | ORD 300.85 h 139 steps 3 goals jumps 2 long 2 mean 206.96 h early 2.11 h | 10.1:315.64 24.0:316.99 31.1:300.85 49.2:300.85
+ORDER nf728 nf31 22 301 40 | PLAN 41.4 s done 61.32 h 71 genes, roomy false | slots  | bu | ORD 61.32 h 71 steps 1 goals jumps 0 long 0 mean 61.32 h early 0.00 h | 6.4:61.37 14.7:61.30 41.4:61.32
+CMP58 pair99 50 301 s40
+STAGES 3.5 s first 451.78 | 19.1 s first 442.57 | 26.1 s first 441.33 | 35.8 s better 437.43 | 47.8 s done 437.40
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.5 s, anew 0 s, 51 s of CPU
+CMP58 pair99 118 301 s40
+STAGES 3.6 s first 356.98 | 16.2 s first 356.98 | 18.3 s first 356.98 | 46.3 s done 356.98
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 3.6 s, anew 0 s, 49 s of CPU
+CMP58 pair99 186 301 s40
+STAGES 5.7 s first 319.80 | 18.2 s first 317.91 | 20.9 s first 316.30 | 43.8 s better 315.90 | 48.6 s done 315.81
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 5.7 s, anew 0 s, 51 s of CPU
+ORDER m62_713 mix60b 11 302 40 | PLAN 40.5 s done 148.81 h 46 genes, roomy false | slots  | b | ORD 148.81 h 46 steps 2 goals jumps 0 long 0 mean 138.54 h early 0.00 h | 6.8:149.71 11.1:149.42 22.1:149.28 40.2:148.81 40.5:148.81
+ORDER m62_698 mix60b 34 302 40 | PLAN 41.3 s done 246.82 h 110 genes, roomy false | slots 40: | ORD 246.82 h 110 steps 5 goals jumps 0 long 0 mean 148.03 h early 0.00 h | 10.8:250.51 21.4:249.73 27.8:248.80 40.4:246.82 41.3:246.82
+ORDER m62_728 mix60b 56 302 40 | PLAN 42.4 s done 97.91 h 89 genes, roomy false | slots 2:69  | ORD 97.91 h 89 steps 4 goals jumps 0 long 0 mean 78.43 h early 0.00 h | 12.1:96.76 30.3:100.00 36.1:97.95 42.4:97.91

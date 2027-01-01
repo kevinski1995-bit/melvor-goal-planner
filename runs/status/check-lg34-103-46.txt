@@ -1,0 +1,24 @@
+0 2027-01-01T20:28:12 machine 12
+ONRUN ol728 mix40 10 711 900 | 2.8:376.30 11.5:375.67 28.4:373.35 37.6:367.42 58.2:363.18 86.0:360.46 95.2:357.58 105.7:351.83 121.6:349.85 125.5:349.72 143.9:346.93 162.6:346.08 305.7:343.61 332.8:342.97 363.3:342.79 A494.1:350.36 540.6:342.59 
+onrun.sh: line 3: 31116 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER h110_720 few2 24 270 110 | PLAN 111.5 s done 157.02 h 82 genes, roomy false | slots 61: | ORD 157.02 h 82 steps 2 goals jumps 0 long 0 mean 147.12 h early 0.00 h | 11.1:192.11 15.4:172.28 26.7:159.05 43.1:158.36 51.7:158.18 77.8:157.63 95.3:157.28 103.8:157.15 110.9:157.04 111.5:157.02
+ORDER h40_720 few2 6 271 40 | PLAN 41.9 s done 109.97 h 185 genes, roomy false | slots 2:6 | ORD 109.97 h 185 steps 3 goals jumps 8 long 8 mean 100.87 h early 9.75 h | 6.7:112.03 13.0:116.60 20.7:116.19 41.9:109.97
+ORDER h110_728 mix40 9 291 110 | PLAN 117.5 s done 498.74 h 241 genes, roomy false | slots 64 | ORD 498.74 h 241 steps 3 goals jumps 0 long 0 mean 454.67 h early 0.00 h | 5.4:627.05 12.2:622.61 23.4:535.98 72.6:528.25 88.6:506.92 117.5:498.74
+ORDER h110_720 mix60b 23 291 110 | PLAN 110.9 s done 157.86 h 155 genes, roomy false | slots 97 | ORD 157.86 h 155 steps 3 goals jumps 4 long 4 mean 111.14 h early 5.74 h | 7.3:192.05 14.0:191.96 22.7:169.13 34.3:165.57 43.2:163.79 52.4:159.41 63.2:158.71 73.6:158.06 99.2:157.88 110.9:157.86
+ORDER new728 near2 9 270 40 | PLAN 170.7 s done 954.66 h 1165 genes, roomy false | slots 5 | ORD 954.66 h 1165 steps 29 goals jumps 42 long 31 mean 129.56 h early 68.85 h | 10.6:985.07 20.5:985.07 26.5:984.98 77.2:970.08 97.4:962.51 146.0:955.50 170.7:954.66
+ORDER mix728 mix40 3 291 40 | PLAN 41.1 s done 207.04 h 54 genes, roomy false | slots 2:69 | ORD 207.04 h 54 steps 3 goals jumps 0 long 0 mean 184.43 h early 0.00 h | 6.6:209.66 12.9:213.33 14.2:207.20 31.8:207.04 41.1:207.04
+ORDER mix728 mix40 37 291 40 | PLAN 49.1 s done 535.73 h 199 genes, roomy false | slots 45: | ORD 535.73 h 199 steps 3 goals jumps 4 long 4 mean 395.53 h early 59.14 h | 2.3:566.73 11.6:563.16 24.0:563.75 38.9:537.71 49.1:535.73
+ORDER m60_728 mix60b 2 291 40 | PLAN 44.3 s done 247.99 h 132 genes, roomy false | slots 55: | ORD 247.99 h 132 steps 2 goals jumps 0 long 0 mean 195.65 h early 0.00 h | 10.4:249.35 16.0:248.41 24.2:248.07 44.3:247.99
+ORDER nf728 nf31 5 301 40 | PLAN 41.3 s done 52.55 h 14 genes, roomy false | slots  | De | ORD 52.55 h 14 steps 1 goals jumps 0 long 0 mean 52.55 h early 0.00 h | 2.3:52.55 41.3:52.55
+CMP58 pair99 16 301 s40
+STAGES 2.5 s first 388.79 | 10.7 s first 386.29 | 26 s first 385.49 | 39.7 s better 372.87 | 54.1 s done 372.87
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 2.5 s, anew 0 s, 57 s of CPU
+CMP58 pair99 84 301 s40
+STAGES 2.3 s first 405.28 | 14.7 s first 405.96 | 29.4 s first 406.47 | 41.4 s better 406.25 | 48.8 s done 406.25
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 2.3 s, anew 0 s, 51 s of CPU
+CMP58 pair99 152 301 s40
+STAGES 10.5 s first 248.61 | 19.7 s first 247.77 | 26.7 s better 247.20 | 47 s done 246.98
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 10.5 s, anew 0 s, 50 s of CPU
+ORDER m62_698 mix60b 0 302 40 | PLAN 45.3 s done 130.75 h 243 genes, roomy false | slots 2:6 | ORD 130.75 h 243 steps 2 goals jumps 0 long 0 mean 91.53 h early 0.00 h | 9.0:139.15 19.5:133.82 31.5:132.52 41.9:130.76 45.3:130.75
+ORDER m62_728 mix60b 22 302 40 | PLAN 44.8 s done 303.81 h 149 genes, roomy false | slots 72: | ORD 303.81 h 149 steps 3 goals jumps 0 long 0 mean 226.16 h early 0.00 h | 13.4:308.17 25.3:304.43 33.7:304.25 44.8:303.81
+ORDER m62_713 mix60b 45 302 40 | PLAN 47.0 s done 190.66 h 127 genes, roomy false | slots 77: | ORD 190.66 h 127 steps 4 goals jumps 0 long 0 mean 140.54 h early 0.00 h | 10.5:190.85 19.4:190.66 47.0:190.66
