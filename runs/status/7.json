@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T00:04",
+ "time": "2027-01-01T00:09",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.9,
- "free": 5.4,
+ "load": 5,
+ "free": 5.5,
  "plans": [
-  "00:00:18 all99m     5908.685 -> 5907.460 h 3086 blocks 67 | trim 0.68/76 stretch 0.54/78 spread 0.04/83 unload 0.00/65 invest 0.00/83 rungs 0.00/77 rotate 0.00/76 kitchen 0.00/76 later 0.00/75 relay 0.00/0 forgo 0.00/75 ",
-  "00:02:06 summ99m    1653.399 -> 1652.582 h 1082 blocks 37 | looks 0.78/16 ladder 0.04/15 stretch 0.00/21 tidy 0.00/15 unload 0.00/12 rotate 0.00/16 relay 0.00/0 omit 0.00/15 hoist 0.00/16 forgo 0.00/15",
-  "00:02:23 all99      1446.291 -> 1446.152 h 1005 blocks 113 | stretch 0.09/146 tidy 0.05/75 sooner 0.00/76 guards 0.00/9 forgo 0.00/53 later 0.00/58 omit 0.00/50 kitchen 0.00/8 looks 0.00/75 invest 0.00/81 trim 0.00/1 coi"
+  "00:07:23 all90      879.438 -> 878.832 h 821 blocks 125 | omit 0.37/48 tidy 0.21/75 hoist 0.11/46 later 0.07/51 sooner 0.07/129 coins 0.01/24 stretch 0.01/78 forgo 0.01/59 looks 0.01/75 trim 0.00/3 kitchen 0.00/20 unload",
+  "00:07:55 mast_PitJump99 49.227 -> 49.227 h 44 blocks 983",
+  "00:08:01 smith99m_over 743.575 -> 741.738 h 658 blocks 0 | rungs 1.50/15 tidy 0.15/17 trim 0.07/1 forgo 0.05/15 later 0.04/14 sooner 0.01/15 shift 0.00/15 invest 0.00/27 coins 0.00/0 ladder 0.00/15 rotate 0.00/0 unload 0"
  ]
 }
