@@ -1,0 +1,16 @@
+0 2027-01-01T17:41:11 machine 1
+ORDER new654 few 16 270 40 | PLAN 69.7 s done 1137.72 h 547 genes, roomy false | slots 16 | ORD 1137.72 h 547 steps 2 goals jumps 14 long 12 mean 729.12 h early 186.91 h | 12.2:1252.79 19.0:1250.84 48.2:1138.64 69.7:1137.72
+ORDER new654 s99 2 271 40 | PLAN 42.9 s done 253.17 h 131 genes, roomy false | slots 60: | ORD 253.17 h 131 steps 3 goals jumps 2 long 2 mean 226.52 h early 0.04 h | 12.2:254.45 20.5:253.19 42.9:253.17
+ORDER mix654 mix40 27 292 40 | PLAN 47.6 s done 424.22 h 283 genes, roomy false | slots 2:6 | ORD 424.22 h 283 steps 3 goals jumps 3 long 3 mean 353.58 h early 0.22 h | 18.0:450.11 31.2:433.42 47.6:424.22
+ORDER LB654 lateB 43 601 40 | PLAN 43.4 s done 193.43 h 127 genes, roomy false | slots 99: | ORD 193.43 h 127 steps 1 goals jumps 0 long 0 mean 193.43 h early 0.00 h | 8.0:199.19 12.4:197.85 35.3:193.94 43.4:193.43
+ORDER m60_654 mix60b 51 291 40 | PLAN 54.5 s done 380.98 h 262 genes, roomy false | slots 115 | ORD 380.98 h 262 steps 5 goals jumps 17 long 15 mean 232.91 h early 67.63 h | 10.8:413.51 18.6:402.81 33.5:381.44 52.7:380.98 54.5:380.98
+ORDER nf654 nf31 29 302 40 | PLAN 40.7 s done 40.63 h 52 genes, roomy false | slots  | bu | ORD 40.63 h 52 steps 1 goals jumps 0 long 0 mean 40.63 h early 0.00 h | 4.8:56.98 9.8:46.52 12.4:46.39 18.2:45.45 24.5:43.56 33.7:40.83 40.3:40.65 40.7:40.63
+CMP58 pair99 65 301 s40
+STAGES 6.4 s first 234.93 | 46.6 s better 236.02 | 48.9 s done 235.98
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 6.4 s, anew 0 s, 51 s of CPU
+CMP58 pair99 133 301 s40
+STAGES 7.6 s first 476.23 | 15.1 s better 473.20 | 41.5 s better 472.73 | 42.6 s done 472.73
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 0, slowest first plan 7.6 s, anew 0 s, 45 s of CPU
+CMP58 pair99 201 301 s40
+STAGES 9 s first 369.47 | 17.8 s better 298.23 | 44.3 s better 264.33 | 60.9 s done 263.95
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 1, slowest first plan 9 s, anew 0 s, 63 s of CPU

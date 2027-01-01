@@ -1,0 +1,16 @@
+0 2027-01-01T17:40:44 machine 1
+ORDER new654 farmkko 1 270 40 | PLAN 42.4 s done 310.69 h 421 genes, roomy false | slots 43: | ORD 310.69 h 421 steps 28 goals jumps 15 long 13 mean 64.56 h early 15.56 h | 5.3:310.69 42.4:310.69
+ORDER new654 hard7 3 271 40 | PLAN 47.2 s done 455.95 h 303 genes, roomy false | slots 3:6 | ORD 455.95 h 303 steps 3 goals jumps 8 long 8 mean 453.15 h early 17.25 h | 10.4:463.90 14.7:464.00 34.7:458.61 47.2:455.95
+ORDER mix654 mix40 10 292 40 | PLAN 45.0 s done 362.59 h 152 genes, roomy false | slots 50: | ORD 362.59 h 152 steps 3 goals jumps 0 long 0 mean 190.34 h early 0.00 h | 10.2:373.48 19.8:371.79 36.5:362.26 45.0:362.59
+ORDER LB654 lateB 9 601 40 | PLAN 40.2 s done 64.51 h 27 genes, roomy false | slots 16:13 | ORD 64.51 h 27 steps 1 goals jumps 0 long 0 mean 64.51 h early 0.00 h | 4.4:66.82 7.6:65.58 13.4:64.57 17.5:64.51 40.2:64.51
+ORDER m60_654 mix60b 17 291 40 | PLAN 49.8 s done 260.19 h 105 genes, roomy false | slots  |  | ORD 260.19 h 105 steps 5 goals jumps 0 long 0 mean 151.96 h early 0.00 h | 7.4:271.39 38.6:261.57 49.8:260.19
+ORDER nf654 nf31 12 302 40 | PLAN 40.2 s done 130.40 h 25 genes, roomy false | slots  | b | ORD 130.40 h 25 steps 1 goals jumps 0 long 0 mean 130.40 h early 0.00 h | 3.1:130.41 7.5:130.17 40.2:130.40
+CMP58 pair99 31 301 s40
+STAGES 6.3 s first 285.83 | 48.5 s better 285.66 | 51.2 s done 285.57
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 1, slowest first plan 6.3 s, anew 0 s, 54 s of CPU
+CMP58 pair99 99 301 s40
+STAGES 10.3 s first 250.92 | 22 s better 231.24 | 47.3 s better 221.17 | 57.5 s done 221.14
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 10.3 s, anew 0 s, 60 s of CPU
+CMP58 pair99 167 301 s40
+STAGES 8.5 s first 282.53 | 36.3 s better 267.08 | 53.1 s done 262.62
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 1, played after a repair 0, twice 0, slowest first plan 8.5 s, anew 0 s, 56 s of CPU
