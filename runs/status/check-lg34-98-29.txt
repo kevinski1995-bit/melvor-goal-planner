@@ -1,0 +1,19 @@
+0 2027-01-01T18:14:38 machine 12
+ONRUN on710 few2 29 711 300 | 16.9:435.22 40.9:433.41 57.0:425.32 78.6:421.52 100.9:400.51 122.8:394.62 125.1:394.61 134.9:391.07 154.1:386.90 174.0:384.06 191.8:382.24 207.6:381.63 
+onrun.sh: line 3: 20914 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER new710 few 4 270 40 | PLAN 82.6 s done 1102.95 h 526 genes, roomy false | slots 19 | ORD 1102.95 h 526 steps 2 goals jumps 14 long 14 mean 725.79 h early 191.98 h | 20.1:1107.17 35.1:1107.17 40.0:1107.06 69.0:1104.15 82.6:1102.95
+ORDER new710 pairs 8 271 40 | PLAN 45.1 s done 231.19 h 162 genes, roomy false | slots  |  | ORD 231.19 h 162 steps 2 goals jumps 0 long 0 mean 227.18 h early 0.00 h | 5.9:231.19 45.1:231.19
+ORDER mix710 mix40 24 292 40 | PLAN 41.0 s done 155.63 h 191 genes, roomy false | slots 2:6 | ORD 155.63 h 191 steps 2 goals jumps 0 long 0 mean 154.55 h early 0.00 h | 6.6:150.66 15.2:155.69 41.0:155.63
+ORDER LB710 lateB 37 601 40 | PLAN 40.7 s done 153.23 h 44 genes, roomy false | slots  | b | ORD 154.65 h 44 steps 1 goals jumps 0 long 0 mean 154.65 h early 0.00 h | 3.1:155.24 4.5:153.23 40.7:153.23 
+[Goal Planner] move left failed RangeError: Maximum call stack size exceeded
+ORDER m60_710 mix60b 45 291 40 | PLAN 43.9 s done 185.25 h 127 genes, roomy false | slots 67: | ORD 185.25 h 127 steps 4 goals jumps 0 long 0 mean 147.95 h early 0.00 h | 9.9:190.49 18.0:190.49 26.2:185.36 43.9:185.25
+ORDER nf710 nf31 26 302 40 | PLAN 41.1 s done 68.57 h 65 genes, roomy false | slots  | Co | ORD 68.57 h 65 steps 1 goals jumps 0 long 0 mean 68.57 h early 0.00 h | 6.3:70.90 9.6:70.49 14.8:69.86 19.7:69.15 27.2:68.97 36.2:68.57 41.1:68.57
+CMP58 pair99 59 301 s40
+STAGES 5.4 s first 133.82 | 13.7 s first 134.07 | 19.1 s better 133.93 | 30.1 s better 130.47 | 43.1 s done 130.45
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 0, played after a repair 0, twice 4, slowest first plan 5.4 s, anew 0 s, 45 s of CPU
+CMP58 pair99 127 301 s40
+STAGES 6.8 s first 434.41 | 9.8 s first 434.41 | 13.8 s first 434.27 | 43 s better 433.62 | 51 s done 433.61
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 3, played after a repair 0, twice 1, slowest first plan 6.8 s, anew 0 s, 54 s of CPU
+CMP58 pair99 195 301 s40
+STAGES 23.6 s first 236.99 | 46.1 s done 235.32
+games 1 plans anew 0 bad 0 longer 0 mean change 0.00 %, small steps 2, played after a repair 0, twice 1, slowest first plan 23.6 s, anew 0 s, 49 s of CPU
