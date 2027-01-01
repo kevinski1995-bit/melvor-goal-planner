@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T07:34",
+ "time": "2027-01-01T07:39",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 5.6,
- "free": 12,
+ "load": 5.3,
+ "free": 6.7,
  "plans": [
-  "07:33:37 round 0: 594 goals, 30 s each",
-  "07:34:08 summ40     5.752 -> 5.744 h 31 blocks 794",
-  "07:34:10 summ50     11.085 -> 11.084 h 44 blocks 489"
+  "07:36:15 mast_SpikeJump99 123.698 -> 123.697 h 12 blocks 4559  123.7 | sooner 0.00/46 anneal 0.00/45 trim 0.00/0 coins 0.00/0 omit 0.00/1 tidy 0.00/2 kitchen 0.00/0 looks 0.00/0 relay 0.00/0 hoist 0.00/3 unload 0.00/0 gu",
+  "07:37:03 mast_SpikeTrap99 113.363 -> 110.534 h 45 blocks 2182  113.3 | strive 2.76/60 sooner 0.02/20 tidy 0.00/4 trim 0.00/0 omit 0.00/1 forgo 0.00/1 coins 0.00/0 hoist 0.00/2 later 0.00/0 anneal 0.00/15 unload 0.00/0 ki",
+  "07:38:53 mast_Spirit_Rune99 59.677 -> 58.735 h 38 blocks 4840  59.7 | later 0.63/3 strive 0.11/30 trim 0.08/0 hoist 0.06/7 tidy 0.03/5 sooner 0.02/18 anneal 0.00/38 omit 0.00/12 unload 0.00/0 invest 0.00/15 guards 0.00/0"
  ]
 }
