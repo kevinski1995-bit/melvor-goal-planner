@@ -1,0 +1,5 @@
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot ?? 1800; P.estimate(); P.until = Infinity
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g); if (!P.repair(p, Infinity, 0, 2500)) return out('no'); out('PLAN', (p.T / H).toFixed(2), 'start slots', d.state.bank + 20, 'occ', d.state.occ, 'used', P.slots ? '' : '')
+  p.genes.forEach((x, k) => { if (x.k === 'slots') out('SL', k, 'at h', (p.snap[k][0] / H).toFixed(1), 'n', x.n ?? x.g ?? JSON.stringify(WC.to(x)).slice(0, 60), 'gp before', Math.round(p.snap[k][1].gp), 'after', Math.round(p.snap[k + 1][1].gp)); if (x.k === 'do' && x.u && x.u[0] === 'gp' && p.snap[k + 1][0] - p.snap[k][0] > 1800) out('GP', k, 'at h', (p.snap[k][0] / H).toFixed(1), x.a, ((p.snap[k + 1][0] - p.snap[k][0]) / H).toFixed(2), 'until', x.u[1]) })
+}

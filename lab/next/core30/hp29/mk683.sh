@@ -1,0 +1,1 @@
+cd /tmp/m17; cp -r js90x js90y && python3 p90a.py js90y && for f in js90y/planner.js; do node --check $f; done; A268=a268k PLANS=pl80 FIRSTS=/tmp/m17/lab/firsts80s.json PATCH=/tmp/m17/pmc214.py timeout 170 bash mkdistk.sh /tmp/m17/js90y /tmp/m17/dist_683
