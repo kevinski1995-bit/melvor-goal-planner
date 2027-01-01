@@ -1,0 +1,4 @@
+0 2027-01-01T18:08:15 machine 6
+ONRUN on707 s99 1 711 300 | 14.5:404.35 47.1:393.40 67.3:390.55 111.8:390.09 124.0:389.74 
+onrun.sh: line 3:  9213 Killed                  ON=$3 timeout 1500 node -r ./cpuclock.js --max-old-space-size=2400 msgrun.js $1/ ev/onmsg.json $2 - 120 $4 > $f.log 2>&1 < /dev/null
+ORDER LB707 lateB 57 601 40 | PLAN 41.3 s done 294.01 h 390 genes, roomy false | slots 1:8 | ORD 294.01 h 390 steps 1 goals jumps 0 long 0 mean 294.01 h early 0.00 h | 6.2:313.83 13.8:303.28 16.4:302.76 36.7:301.78 41.3:294.01
