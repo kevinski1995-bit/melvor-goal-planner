@@ -1,0 +1,10 @@
+/* playx254.js: when does a stored plan reach which level of which skill, and in which of its steps (147): {Attack: [experience at the start, level, step, minutes, level, step, minutes, ...]}. PLAYB=<plan> OUT=<json> */
+const fs = require('fs')
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const E = process.env, G = goalOf(d.goals), res = d.plan.genes.length > 300 ? [1, 1.4] : [1.4, 1], LV = [...new Set([50, 60, 65, 70, 75, 80, 85, 90, 95, 99, ...d.goals.filter(z => z.t === 'level').map(z => z.level)])].sort((a, b) => a - b); let P, p, g
+  for (const r of res) { WT.farm = d.state.farm || null; WT.found = d.state.found || null; P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot ?? 1800; P.reserve = r; P.t0 = d.plan.begun || 0; P.estimate(); P.until = Infinity; g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); p = P.plan(g); if (P.repair(p, Infinity, 0, 300)) break; p = null }
+  if (!p) return out('A does not play', E.OUT)
+  const of = new Map(g.map((x, j) => [x, j])), N = p.genes.length, idx = []; let j = 0; for (let k = 0; k < N; k++) { j = Math.max(j, of.get(p.genes[k]) ?? j); idx.push(j) }      // (a step that the repair put in counts to the one before it)
+  const at = {}; WT.skills.forEach((id, s) => { const x0 = p.snap[0][1].xp[s], l = [Math.round(x0)]; for (const L of LV) { const X = WT.xpt[L - 1]; if (!(X > x0 + 1) || p.snap[N][1].xp[s] < X * 0.999) continue; let k = 0; while (k < N - 1 && p.snap[k + 1][1].xp[s] < X * 0.999) k++; const A = p.snap[k], B = p.snap[k + 1], a = A[1].xp[s], b = B[1].xp[s]; l.push(L, idx[k], Math.round((A[0] + (B[0] - A[0]) * Math.min(1, Math.max(0, (X - a) / (b - a || 1)))) / 60)) } if (l.length > 1) at[id.slice(id.indexOf(':') + 1)] = l })
+  out('A', E.OUT, (d.plan.seconds / H).toFixed(2), '->', (p.T / H).toFixed(2), 'h', g.length, 'genes', N, JSON.stringify(at).length, 'characters'); if (E.OUT) fs.writeFileSync(E.OUT, JSON.stringify({ at, T: p.T }))
+}

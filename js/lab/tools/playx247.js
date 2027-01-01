@@ -1,0 +1,6 @@
+/* playx247.js: the cushion of every purchase of bank slots in a plan: when, how many there are then, the most that a block needs until the next purchase, and what is left over (kko: 10) */
+module.exports = ({ d, I, WT, WC, H, goalOf, out }) => {
+  const E = process.env, G = goalOf(d.goals); WT.farm = d.state.farm || null; WT.found = d.state.found || null; const P = new (I.GS())(WT, G, 1, I.root(new (I.Core())(WT, G), d.state)); P.occ = d.state.occ || 0; P.loot = d.plan.loot === null ? Infinity : d.plan.loot ?? 1800; P.t0 = d.plan.begun || 0; P.estimate(); P.until = Infinity
+  const g = d.plan.genes.map(x => WC.from(x)); P.sure = new WeakSet(g.filter(x => x.k === 'slots')); const p = P.plan(g), ok = P.repair(p, Infinity, 0, 2500), R = P.room(p), N = p.genes.length, J = p.genes.map((x, k) => x.k === 'slots' ? k : -1).filter(k => k >= 0); out('C', ok, (d.plan.seconds / H).toFixed(2), '->', (p.T / H).toFixed(2), 'slots at the start', p.snap[0][1].bank + 20, "bought", J.length, 'times to', p.snap[N][1].bank + 20)
+  const l = J.map((j, n) => { const e = n + 1 < J.length ? J[n + 1] : N; let m = 0; for (let k = j + 1; k < e; k++) m = Math.max(m, R[k]); const b = p.snap[j + 1][1].bank; return [(p.snap[j][0] / H).toFixed(1), b + 20, m, b + 20 - m] }); out('C', l.map(z => `${z[0]}h ${z[1]}-${z[2]}=${z[3]}`).join(', '))
+}
