@@ -1,0 +1,11 @@
+0 2027-01-01T05:36:16 machine 9
+HOP95 few2 9 91 602
+STAGES 1.4 s first 371.05 | 3.9 s first 368.26 | 31.5 s better 355.16 | 34.3 s done 354.69
+g9 st29_fk | Herblore 99 + Astrology 60 + Runecrafting 60 + Slayer 60 | first slots 67>74>82 1.4 s 371.0 h, 4 plans, 354.7 h 168 steps (of the first 20: 2 under a minute, 0 twice) | in 25*!: 342.7 -> 340.1 (2.6 s) | in 4*: 336.7 -> 336.5 (2.2 s) | 1: 336.2 -> 336.2 (1.9 s) | 2*!: 335.0 -> 337.8 (7.1 s) | 94 s
+FOUND in 700 steps: [["same twice",4],["collects too much",8],["earns too much",5],["sold, then collected",5],["trains more than needed",6],["gloves in stock",1],["made for nobody",1]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.02 %, small steps 2, played after a repair 0, twice 0, slowest first plan 1.4 s, anew 7.1 s, 95 s of CPU
+HOP95 near2 0 95 602
+STAGES 14.1 s first 5975.75 | 29 s first 5975.46 | 134 s better 5961.49 | 171.7 s done 5960.96
+g0 real29b_fk | all 99 + 100 Magic_Tree_Seed + 100 Apple_Tree_Seeds + 100 Cabbage_Seed + 100 Carrot_Seeds + 100 Cherry_Seeds + 100 Garum_Seed + 100 Lemontyle_Seed + 100 Mantalyme_Seed + 100 Barrentoe_Seed + 100 Maple_Tree_Seed + 100 Oak_Tree_Seed + 100 Onion_Seed + 100 Oxilyme_Seed + 100 Pigtayle_Seed + 100 Poraxx_Seed + 100 Potato_Seed + 100 Snape_Grass_Seed + 100 Sourweed_Seed + 100 Strawberry_Seed + 100 Sweetcorn_Seed + 100 Tomato_Seed + 100 Watermelon_Seed + 100 Willow_Tree_Seed + 1 Bobs_Gloves + 1 Bobs_Rake + pool Firemaking 4275000 + Summoning 99 + 1 Ancient_Ring_Of_Skills | first slots 68>79>90>103>125>163>205>233>260>283>309>323>335>346>358>414>429 14.1 s 5975.8 h, 4 plans, 5961.0 h 2123 steps (of the first 20: 0 under a minute, 1 twice) | 2: 5960.7 -> 5961.8 (18.5 s) | in 1434 slots 429>430: 3836.4 -> 3810.7 (14.1 s) | in 689 slots 430>434: 1985.1 -> 1995.1 (19.5 s) | 1*! slots 434>431: 1990.3 -> 2169.7 (26.2 s) | 552 s
+FOUND in 6626 steps: [["two in one slot",286],["bank over full",6],["same twice",288],["to and fro",2],["tiny step",102],["collects too much",77],["sold, then collected",91],["made for nobody",7]]
+games 1 plans anew 4 bad 0 longer 0 mean change -0.04 %, small steps 0, played after a repair 0, twice 1, slowest first plan 14.1 s, anew 26.2 s, 553 s of CPU
