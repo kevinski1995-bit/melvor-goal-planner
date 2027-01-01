@@ -1,13 +1,13 @@
 {
- "time": "2026-12-31T23:57",
+ "time": "2027-01-01T00:02",
  "stage": "plans",
  "cores": 4,
  "jobs": 1,
- "load": 4.8,
- "free": 5.4,
+ "load": 4.6,
+ "free": 5.5,
  "plans": [
-  "23:55:27 all99      1457.596 -> 1457.514 h 1024 blocks 108 | kitchen 0.03/39 stretch 0.03/78 tidy 0.01/76 later 0.01/116 sooner 0.01/75 trim 0.00/3 unload 0.00/53 hoist 0.00/69 guards 0.00/6 omit 0.00/41 looks 0.00/75 in",
-  "23:55:57 mast_Raw_Fanfish99 41.161 -> 41.161 h 24 blocks 2129",
-  "23:57:55 fire99m_over 779.138 -> 779.087 h 175 blocks 745 | sooner 0.03/16 stretch 0.02/17 tidy 0.00/5 strive 0.00/15 hoist 0.00/5 forgo 0.00/1 omit 0.00/4 looks 0.00/1 ladder 0.00/15 kitchen 0.00/0 shift 0.00/16 trim 0."
+  "00:00:33 cook99m_over 698.917 -> 698.143 h 245 blocks 57  698.7 | omit 0.19/6 later 0.12/12 strive 0.09/15 forgo 0.06/5 tidy 0.06/12 looks 0.02/7 spread 0.00/15 rungs 0.00/15 unload 0.00/11 ladder 0.00/15 rotate 0.00/0 c",
+  "00:00:45 mast_Raw_Herring99 34.784 -> 34.784 h 10 blocks 4487",
+  "00:02:47 craft99m_over 873.655 -> 873.495 h 202 blocks 319 | ladder 0.06/15 looks 0.03/3 spread 0.03/15 stretch 0.02/19 tidy 0.01/13 trim 0.01/0 strive 0.00/15 omit 0.00/4 sooner 0.00/16 guards 0.00/0 rungs 0.00/15 kitch"
  ]
 }
