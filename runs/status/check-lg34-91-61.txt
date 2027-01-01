@@ -1,0 +1,7 @@
+0 2027-01-01T16:24:08 machine 10
+ORDER new692 farmkko 3 271 40 | PLAN 50.4 s done 319.23 h 439 genes, roomy false | slots 6:6 | ORD 319.23 h 439 steps 28 goals jumps 41 long 17 mean 69.50 h early 18.25 h | 13.4:328.68 25.1:319.23 50.4:319.23
+ORDER mix692 mix40 6 292 40 | PLAN 43.7 s done 349.45 h 105 genes, roomy false | slots 102 | ORD 349.45 h 105 steps 4 goals jumps 4 long 4 mean 220.32 h early 1.36 h | 7.8:351.32 22.9:350.64 30.6:349.72 43.7:349.45
+ORDER LB692 lateB 1 601 40 | PLAN 172.1 s done 1207.48 h 705 genes, roomy false | slots 2 | ORD 1207.48 h 705 steps 1 goals jumps 0 long 0 mean 1207.48 h early 0.00 h | 14.3:1250.60 21.5:1244.65 47.5:1235.11 89.3:1208.80 172.1:1207.48
+ORDER m60_692 mix60b 9 291 40 | PLAN 40.4 s done 34.36 h 51 genes, roomy false | slots  | bu | ORD 34.36 h 51 steps 2 goals jumps 0 long 0 mean 22.24 h early 0.00 h | 2.2:34.83 2.8:34.36 40.4:34.36 
+[Goal Planner] move left failed RangeError: Maximum call stack size exceeded
+ORDER nf692 nf31 8 302 40 | PLAN 40.7 s done 69.50 h 47 genes, roomy false | slots  | bu | ORD 69.50 h 47 steps 1 goals jumps 0 long 0 mean 69.50 h early 0.00 h | 3.2:69.74 7.2:69.59 32.0:69.53 40.5:69.50 40.7:69.50
