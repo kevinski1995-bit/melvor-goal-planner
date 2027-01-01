@@ -41,6 +41,22 @@ export function createTown({ S, G, budget, strain = () => null, share, keep, wan
   /* resources for everything of a kind that is still to be built up to a level */
   function demand(m, level, which) { const d = new Map(m.res.map((r) => [r, 0])); for (const e of m.l) if (e.n < e.max && e.lv <= level && which(e)) for (const [r, q] of e.c.m) d.set(r, d.get(r) + (e.max - e.n) * q); return d }
 
+  /* ---- how long material takes. The seasons change what comes in a lot: in winter herbs and potions come at a fraction of what spring brings, so the rate of this hour says little about the next days */
+  const months = new Map(); let month = ''      // of each resource: what it gets in this season and in the following ones, [hours, factor on what the buildings bring], and what they bring and use up at a factor of 1
+  function course(r) {
+    const t = T(), s = t.townData.season, n = t.seasons.filter((z) => z.order < 4).length, key = `${t.totalTicks} ${t.townData.seasonTicksRemaining} ${s && s.id}`; if (month !== key) { months.clear(); month = key } const gen = r.generation, gain = t.getResourceGainModifier(r), old = months.get(r); if (old && old.gen === gen && old.g === gain) return old
+    const of = (z) => (z && z.stats && z.stats.modifiers || []).reduce((v, m) => v + (m.modifier && (/:flatTownshipEducation$/.test(m.modifier.id) || /:townshipResourceProduction$/.test(m.modifier.id) && (!m.action || m.action === r)) ? m.value : 0), 0)
+    const f = (z) => 1 + (gain - of(s) + of(z)) / 100, l = [[Math.max(1, t.townData.seasonTicksRemaining || 1), f(s)]]; let o = s ? s.order : 0; if (o > 3) o = t.townData.previousSeason ? t.townData.previousSeason.order : 0
+    for (let i = 1; i <= n; i++) { const z = t.seasons.find((y) => y.order === (o + i) % 4); if (z) l.push([z.seasonLength, f(z)]) }
+    let plus = 0, minus = 0; for (const x of t.biomes.allObjects) for (const [b, k] of x.buildingsBuilt) { const p = k > 0 && b.provides.get(x), q = p ? p.resourceCount(r) : 0; if (q > 0) plus += k * q * Math.max(0, 1 + t.getBuildingProductionModifier(x, b) / 100) * x.getBuildingEfficiency(x.getCurrentBuildingInUpgradeChain(b)) / 100; else if (q < 0) minus -= k * q }
+    const c = { gen, g: gain, l, plus, minus }; months.set(r, c); return c
+  }
+  /* hours until so much more of it is there. plus, minus: what another building would bring (at a factor of 1) and use up, edu: points of education more */
+  function hours(r, q, plus = 0, minus = 0, edu = 0) {
+    if (!(q > 0)) return 0; const c = course(r), rate = (f) => (c.plus + plus) * Math.max(0, f + edu / 100) - c.minus - minus; let h = 0
+    for (let i = 0; i < c.l.length + 40; i++) { const [n, f] = c.l[i < c.l.length ? i : c.l.length - 4 + (i - c.l.length) % 4] || c.l[0], v = rate(f); if (v > 0 && v * n >= q) return h + q / v; q -= v * n; h += n } return Infinity
+  }
+
   /* ---- what to build next: the building whose use for population and scarce resources is highest for its price. A better one that lacks something keeps part of the resources for itself */
   const first = (m) => (trades() ? null : m.l.filter((e) => e.b.id === POST && e.lv <= m.level + 5).sort((a, b) => a.c.gp - b.c.gp || a.c.m.size - b.c.m.size)[0])
   function choose(m, all) {
@@ -53,9 +69,9 @@ export function createTown({ S, G, budget, strain = () => null, share, keep, wan
     /* what it is made of has to come soon: built is what shortens the time until all of it is there the most. What a building costs of the same material counts against it, and so does what it uses up every hour. Where the best one lacks something itself, that is kept for it, and what brings it is built first */
     const wish = new Map(), soon = (h) => h / (1 + h / 200)      // 200: whether it takes weeks or for ever makes little difference
     if (post) {
-      const can = (e) => e.c.gp <= some && ready(m, e), pays = (e) => [...e.c.m].every(([x, k]) => k <= x.amount), makes = (e, r) => (e.makes.find((z) => z[0] === r) || [0, 0])[1]
-      const eta = (want, e) => { let most = 0, sum = 0; for (const [r, q] of want) { const h = soon(Math.max(0, q + (e && e.c.m.get(r) || 0) - r.amount) / Math.max(0.01, r.generation + (e ? makes(e, r) : 0))); most = Math.max(most, h); sum += h } return most + sum }
-      const pick = (want, ok) => { const t0 = eta(want, null); let best = null, top = 0.1; if (t0 > 2) for (const e of m.l) if (e.makes.some((z) => z[1] > 0 && want.has(z[0])) && can(e) && ok(e)) { const d = t0 - eta(want, e); if (d > top) { top = d; best = e } } return best }
+      const can = (e) => e.c.gp <= some && ready(m, e), pays = (e) => [...e.c.m].every(([x, k]) => k <= x.amount), makes = (e, r) => { const q = (e.makes.find((z) => z[0] === r) || [0, 0])[1]; return q > 0 ? [q / m.gain.get(r), 0] : [0, -q] }
+      const eta = (want, e) => { let most = 0, sum = 0; for (const [r, q] of want) { const h = soon(Math.min(1e5, hours(r, q + (e && e.c.m.get(r) || 0) - r.amount, ...(e ? makes(e, r) : [0, 0]), e ? e.p.education : 0))); most = Math.max(most, h); sum += h } return most + sum }
+      const pick = (want, ok) => { const t0 = eta(want, null); let best = null, top = 0.1; if (t0 > 2) for (const e of m.l) if ((e.p.education > 0 || e.makes.some((z) => z[1] > 0 && want.has(z[0]))) && can(e) && ok(e)) { const d = t0 - eta(want, e); if (d > top) { top = d; best = e } } return best }
       let best = pick(post.c.m, () => true); if (best && !pays(best)) { for (const [r, q] of best.c.m) wish.set(r, q); const lacks = (e) => [...e.c.m].some(([r, k]) => wish.has(r) && r.amount - k < wish.get(r)); best = pick(best.c.m, (e) => pays(e)) || pick(post.c.m, (e) => pays(e) && !lacks(e)) }
       if (best) return { e: best, n: 1, first: post, poor: false }
     }
@@ -178,7 +194,7 @@ export function createTown({ S, G, budget, strain = () => null, share, keep, wan
   /* for the screen. wait: what the next building lacks, [resource, how much, seconds] */
   function look() {
     if (!there()) return null; const t = T(), o = own(), e = next && next.first && next.first.n < next.first.max ? next.first : null, wait = []; let gp = 0, safe = 0
-    if (e) { for (const [r, q] of e.c.m) if (r.amount < q) wait.push([r, q - r.amount, r.generation > 0 ? (q - r.amount) / r.generation * 3600 : Infinity]); safe = e.b.id === POST && !trades() ? 0 : reserve(); gp = Math.max(0, e.c.gp + safe - purse().all) }
+    if (e) { for (const [r, q] of e.c.m) if (r.amount < q) wait.push([r, q - r.amount, hours(r, q - r.amount) * 3600]); safe = e.b.id === POST && !trades() ? 0 : reserve(); gp = Math.max(0, e.c.gp + safe - purse().all) }
     return { on: on(), level: t.level, pop: t.currentPopulation, health: t.townData.health, tax: t.getGPGainRate(), net: (on() ? rate : income()) + (on() ? o.sold || 0 : 0), spent: o.spent, earned: o.earned, pot: Math.max(0, Math.min(o.pot, game.gp.amount)), ask: asks(), start: start(), took: o.took || null, due: on() ? Math.max(0, Math.round((o.gift || 0) - game.gp.amount)) : 0, next: e, aim: e ? aim(e) : null, sold: on() ? Math.round(o.sold || 0) : 0, keep: Math.round(upkeep()), log: o.log || [], mile: on() && mile ? { ...mile, s: mile.lv ? until(mile.lv) : null } : null, wait, gp, safe: Math.round(safe), busy: stage > 0 }
   }
   return { GIFT, SLOW, WEALTH, give, there, on, tick, look, income, flow, pays, set(v) { const o = own(); o.on = v; o.at = v ? T().totalTicks : null; at = -1; stage = 0; next = null; mile = null; seen = null; changed() } }
