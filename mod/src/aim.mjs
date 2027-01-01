@@ -36,19 +36,20 @@ export function serves(blocks, goals, xpFor, helps = () => [], plots = () => fal
   for (let i = 0; i < out.length; i++) if (out[i][0] === SHARED) { let j = i, buys = true; for (; j < out.length && out[j][0] === SHARED; j++) buys &&= blocks[j].k === 'buy'; if (buys && i && j < out.length && out[i - 1][0] === out[j][0]) for (let k = i; k < j; k++) out[k] = [out[j][0], out[k][1] ?? SHARED]; i = j }
   return out
 }
-/* the planner itself says which goals a step serves (aims: numbers in the list of goals that it was given, the one reached first in front) and for which later step (why): that counts more than what is read from the steps. A goal on all skills is one goal for it and nearly every step serves it, there l, what `serves` says, is finer */
+/* the planner itself says which goals a step serves (aims: numbers in the list of goals that it was given, the one reached first in front) and for which later step (why): that counts more than what is read from the steps. A goal on all skills is one goal for it and nearly every step serves it, there l, what `serves` says, is finer, unless the planner names the skill: [number, skill]. Those skills are not listed as further goals of a step, there are too many of them */
 const FIELDS = ['skill', 'item', 'monster', 'dungeon', 'key', 'action', 'level']
 export const keys = (list, goals) => list.map((x) => (x.t === 'all' ? [...new Set(goals.map((g) => g[0]).filter((k) => k.includes(' ')))] : goals.filter(([, g]) => g.t === x.t && FIELDS.every((f) => g[f] === x[f])).map((g) => g[0]).slice(0, 1)))
+const at_ = (ks, j) => (Array.isArray(j) ? (ks[j[0]] || []).filter((k) => k.split(' ')[1] === j[1]) : ks[j] || [])
 export function told(blocks, l, list, goals) {
   if (!list || !blocks.some((b) => b.aims && b.aims.length)) return l; const ks = keys(list, goals), mine = new Set(goals.filter((g) => g[1].skill).map(([k, g]) => `${k}|${g.skill}`))
   return blocks.map((b, i) => {
-    const c = (b.aims || []).map((j) => ks[j] || []).filter((k) => k.length); if (!c.length) return l[i]; const more = c.filter((z) => z.length < 2).map((z) => z[0]); if (c.some((z) => z.length > 1) && l[i][0] !== SHARED) return [l[i][0], l[i][1], more]
+    const c = (b.aims || []).map((j) => at_(ks, j)).filter((k) => k.length); if (!c.length) return l[i]; const more = [...new Set(c.filter((z) => z.length < 2 && !z[0].includes(' ')).map((z) => z[0]))]; if (c.some((z) => z.length > 1) && l[i][0] !== SHARED) return [l[i][0], l[i][1], more]
     const k = c[0], key = k.length < 2 ? k[0] : k.find((z) => z.split(' ')[1] === b.skill) || SHARED
     return [key, b.why > i && blocks[b.why] && !(b.skill && mine.has(`${key}|${b.skill}`)) ? b.why : undefined, more.filter((z) => z !== key)]
   })
 }
 /* when each goal is reached, in seconds from the start of the plan: Map of number of the goal -> seconds */
-export function times(ends, list, goals) { const o = new Map(); if (ends && list) { const ks = keys(list, goals); for (const [j, t] of ends) for (const k of ks[j] || []) { const n = +k.split(' ')[0]; o.set(n, Math.max(o.get(n) || 0, t)) } } return o }
+export function times(ends, list, goals) { const o = new Map(); if (ends && list) { const ks = keys(list, goals); for (const [j, t] of ends) for (const k of at_(ks, j)) { const n = +k.split(' ')[0]; o.set(n, Math.max(o.get(n) || 0, t)) } } return o }
 /* neighbours with the same goal: [[goal, first step, how many], ...] */
 export const runs = (l) => { const o = []; l.forEach((n, i) => { const z = o[o.length - 1]; if (z && z[0] === n) z[2]++; else o.push([n, i, 1]) }); return o }
 /* a long plan changes between its goals all the time (194 times in 728 steps), so short stretches join the next long one. What counts as short grows with the distance: fine for the next hours, coarse for later. time(i): the seconds that step i takes.
