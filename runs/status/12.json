@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T15:36",
- "stage": "check",
+ "time": "2027-01-01T15:41",
+ "stage": "plans",
  "cores": 4,
- "jobs": 4,
- "load": 7.9,
- "free": 10.3,
+ "jobs": 1,
+ "load": 5.7,
+ "free": 13.9,
  "plans": [
-  "07:46:49 mast_KNIGHT50 96.397 -> 96.037 h 275 blocks 1738 | tidy 0.26/27 omit 0.04/5 stretch 0.04/38 sooner 0.02/15 looks 0.00/1 hoist 0.00/4 coins 0.00/0 later 0.00/6 guards 0.00/2 trim 0.00/0 invest 0.00/16 kitchen 0.0",
   "07:47:38 craft30    0.957 -> 0.957 h 7 blocks 3272 near 1.0",
-  "07:50:12 fire90     69.036 -> 68.971 h 114 blocks 2361 | strive 0.06/42 hoist 0.00/3 kitchen 0.00/0 looks 0.00/0 forgo 0.00/2 stretch 0.00/41 unload 0.00/0 guards 0.00/0 invest 0.00/17 coins 0.00/0 trim 0.00/0 later 0.00"
+  "07:50:12 fire90     69.036 -> 68.971 h 114 blocks 2361 | strive 0.06/42 hoist 0.00/3 kitchen 0.00/0 looks 0.00/0 forgo 0.00/2 stretch 0.00/41 unload 0.00/0 guards 0.00/0 invest 0.00/17 coins 0.00/0 trim 0.00/0 later 0.00",
+  "15:40:47 round 0: 594 goals, 30 s each"
  ]
 }
