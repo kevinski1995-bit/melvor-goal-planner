@@ -1,13 +1,13 @@
 {
- "time": "2027-01-01T01:01",
- "stage": "plans",
+ "time": "2027-01-01T01:11",
+ "stage": "check",
  "cores": 4,
- "jobs": 1,
- "load": 5.3,
- "free": 5.5,
+ "jobs": 4,
+ "load": 7.8,
+ "free": 9.5,
  "plans": [
-  "01:00:51 item_Burning_Essence 850.487 -> 847.723 h 468 blocks 23 | stretch 2.45/16 tidy 0.17/16 kitchen 0.08/3 unload 0.03/11 looks 0.03/14 trim 0.00/3 hoist 0.00/15 coins 0.00/0 invest 0.00/17 relay 0.00/2 omit 0.00/15 ",
-  "01:00:52 all99m     5869.438 -> 5869.111 h 3026 blocks 0 | invest 0.91/79 kitchen 0.26/75 tidy 0.06/76 trim 0.01/53 guards 0.00/69 forgo 0.00/75 rungs 0.00/76 hoist 0.00/76 later 0.00/76 unload 0.00/54 shift 0.00/76 rota",
-  "01:01:22 thiev50    8.522 -> 8.522 h 29 blocks 1043"
+  "01:03:20 item_Miolite_Chest 15.706 -> 15.078 h 143 blocks 325  15.7 | on top of it: own_astro_Qimican_s1_1 108.7 stays, own_astro_Qimican_s1_2 108.7 stays",
+  "01:03:50 wc20       0.318 -> 0.318 h 6 blocks 9116",
+  "01:04:40 agi30      1.962 -> 1.962 h 5 blocks 14223 near 2.0"
  ]
 }
